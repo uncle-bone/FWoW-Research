@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1707,
+    "name": "Stormwind Brie",
+    "source_url": "https://everloot.app/database/items/1707",
+    "observed_build": "unrecorded",
+    "observed_as_of": "2026-12-20T12:01:11.806Z",
+    "method": "Everloot public player observations (name agreed by 3+ installs)",
+    "license": "CC-BY-SA-4.0",
+    "confidence": "community-observed",
+    "sold_by_npc_ids": [6746, 2352],
+    "page_detail": {
+      "drop_rows": 31,
+      "agreed_pins": 0,
+      "reported_item_numbers": [],
+      "note": "No item numbers confirmed by 3 agreeing installs."
+    }
+  },
+  {
+    "id": 2589,
+    "name": "Linen Cloth",
+    "source_url": "https://everloot.app/database/items/2589",
+    "observed_build": "unrecorded",
+    "observed_as_of": "2026-12-20T12:01:11.806Z",
+    "method": "Everloot public player observations (name agreed by 3+ installs)",
+    "license": "CC-BY-SA-4.0",
+    "confidence": "community-observed",
+    "page_detail": {
+      "note": "Item page has a long observed drop list; not copied in full here."
+    }
+  },
+  {
+    "id": 2996,
+    "name": "Bolt of Linen Cloth",
+    "source_url": "https://everloot.app/database/items/2996",
+    "observed_build": "unrecorded",
+    "observed_as_of": "2026-12-20T12:01:11.806Z",
+    "method": "Everloot public player observations (name agreed by 3+ installs)",
+    "license": "CC-BY-SA-4.0",
+    "confidence": "community-observed"
+  },
+  {
+    "id": 118,
+    "name": "Minor Healing Potion",
+    "source_url": "https://everloot.app/database/items/118",
+    "observed_build": "unrecorded",
+    "observed_as_of": "2026-12-20T12:01:11.806Z",
+    "method": "Everloot public player observations (name agreed by 3+ installs)",
+    "license": "CC-BY-SA-4.0",
+    "confidence": "community-observed"
+  },
+  {
+    "id": 2770,
+    "name": "Copper Ore",
+    "source_url": "https://everloot.app/database/items/2770",
+    "observed_build": "unrecorded",
+    "observed_as_of": "2026-12-20T12:01:11.806Z",
+    "method": "Everloot public player observations (name agreed by 3+ installs)",
+    "license": "CC-BY-SA-4.0",
+    "confidence": "community-observed"
+  }
+]

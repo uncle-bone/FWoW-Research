@@ -1,0 +1,5 @@
+[
+  {"id": 1429, "name": "Elwynn Forest", "ui_map_id": 1429, "source_url": "https://everloot.app/database/zones/1429-elwynn-forest", "observed_build": "1.60.1.71346", "method": "Everloot game-files export (found in game files, unconfirmed; column names from WoWDBDefs)", "license": "Game data (c) Blizzard Entertainment, Inc.; not under Everloot's licence", "confidence": "unverified"},
+  {"id": 1453, "name": "Stormwind City", "ui_map_id": 1453, "source_url": "https://everloot.app/database/zones/1453-stormwind-city", "observed_build": "1.60.1.71346", "method": "Everloot game-files export (found in game files, unconfirmed; column names from WoWDBDefs)", "license": "Game data (c) Blizzard Entertainment, Inc.; not under Everloot's licence", "confidence": "unverified"},
+  {"id": 1436, "name": "Westfall", "ui_map_id": 1436, "source_url": "https://everloot.app/database/zones/1436-westfall", "observed_build": "1.60.1.71346", "method": "Everloot game-files export (found in game files, unconfirmed; column names from WoWDBDefs)", "license": "Game data (c) Blizzard Entertainment, Inc.; not under Everloot's licence", "confidence": "unverified"}
+]

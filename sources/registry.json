@@ -24,6 +24,19 @@
       "license_note": "AGPL-3.0 code; CC BY-SA 4.0 data"
     },
     {
+      "name": "Everloot WoW Forever data",
+      "url": "https://everloot.app/",
+      "role": "public player observations and game-file records for WoW Forever (queried through the connected data service on 2026-12-20)",
+      "license_note": "Player-observed data: CC BY-SA 4.0. Game-file data: (c) Blizzard Entertainment, Inc., not under Everloot's licence; column names from WoWDBDefs (CC BY-SA 4.0)"
+    },
+    {
+      "name": "ForeverDB",
+      "url": "https://foreverdb.net/",
+      "manifest_url": "https://foreverdb.net/downloads/addon-manifest.json",
+      "role": "game client data and player observations from the free ForeverDB addon Data folder",
+      "license_note": "GPL-3.0 with ForeverDB.net attribution term: keep notices and credit 'Data from ForeverDB.net (https://foreverdb.net)'. Embedded third-party data keeps its own licence; see data/foreverdb/NOTICE.txt. The paid API is not used."
+    },
+    {
       "name": "Forever Addon Kit",
       "url": "https://github.com/Thunderz96/forever-addon-kit",
       "role": "beta API snapshot"

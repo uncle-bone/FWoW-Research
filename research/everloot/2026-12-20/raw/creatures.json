@@ -1,0 +1,32 @@
+[
+  {
+    "id": 68,
+    "name": "Stormwind City Guard",
+    "source_url": "https://everloot.app/database/npcs/68",
+    "observed_build": "unrecorded",
+    "observed_as_of": "2026-12-20T12:01:11.806Z",
+    "method": "Everloot public player observations (name and pins agreed by 3+ installs)",
+    "license": "CC-BY-SA-4.0",
+    "confidence": "community-observed",
+    "pins": [{"map_id": 1453, "x": 63.7, "y": 71.7, "reporters": 5}]
+  },
+  {"id": 1423, "name": "Stormwind Guard", "source_url": "https://everloot.app/database/npcs/1423", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 267007, "name": "Stormwind Harbor Guard", "source_url": "https://everloot.app/database/npcs/267007", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 1976, "name": "Stormwind City Patroller", "source_url": "https://everloot.app/database/npcs/1976", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 269863, "name": "Stormwind Crier", "source_url": "https://everloot.app/database/npcs/269863", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 274902, "name": "Stormwind City Defender", "source_url": "https://everloot.app/database/npcs/274902", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 94, "name": "Defias Cutpurse", "source_url": "https://everloot.app/database/npcs/94", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 95, "name": "Defias Smuggler", "source_url": "https://everloot.app/database/npcs/95", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 467, "name": "The Defias Traitor", "source_url": "https://everloot.app/database/npcs/467", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 909, "name": "Defias Night Blade", "source_url": "https://everloot.app/database/npcs/909", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 1669, "name": "Defias Profiteer", "source_url": "https://everloot.app/database/npcs/1669", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 122, "name": "Defias Highwayman", "source_url": "https://everloot.app/database/npcs/122", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 449, "name": "Defias Knuckleduster", "source_url": "https://everloot.app/database/npcs/449", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 121, "name": "Defias Pathstalker", "source_url": "https://everloot.app/database/npcs/121", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 590, "name": "Defias Looter", "source_url": "https://everloot.app/database/npcs/590", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 589, "name": "Defias Pillager", "source_url": "https://everloot.app/database/npcs/589", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 504, "name": "Defias Trapper", "source_url": "https://everloot.app/database/npcs/504", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 481, "name": "Defias Footpad", "source_url": "https://everloot.app/database/npcs/481", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 550, "name": "Defias Messenger", "source_url": "https://everloot.app/database/npcs/550", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"},
+  {"id": 38, "name": "Defias Thug", "source_url": "https://everloot.app/database/npcs/38", "observed_build": "unrecorded", "observed_as_of": "2026-12-20T12:01:11.806Z", "method": "Everloot public player observations (name agreed by 3+ installs)", "license": "CC-BY-SA-4.0", "confidence": "community-observed"}
+]

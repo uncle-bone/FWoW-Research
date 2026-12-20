@@ -1,0 +1,14 @@
+[
+  {
+    "id": 2855,
+    "name": "Solid Chest",
+    "source_url": "https://everloot.app/database/objects/2855",
+    "observed_build": "unrecorded",
+    "observed_as_of": "2026-12-20T12:01:11.806Z",
+    "method": "Everloot public player observations (name and loot windows agreed by 3+ installs)",
+    "license": "CC-BY-SA-4.0",
+    "confidence": "community-observed",
+    "observed_loot_windows": 9,
+    "loot_rows": 16
+  }
+]

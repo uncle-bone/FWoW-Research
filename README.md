@@ -62,3 +62,17 @@ Two source-audit workstreams are underway in this repository. See the [addon res
 - [Dreadwatch 0.1.1 packaged core inventory](research/addons/dreadwatch/dreadwatch-v0.1.1-core-inventory-2026-11-04.md)
 
 - [Dreadwatch HEAD vs engine ZIP](research/addons/dreadwatch/github-head-vs-bigtest-2026-11-04.md) and [registry/encounter/scheduler call graph](research/addons/dreadwatch/registry-activation-scheduler-trace-2026-11-04.md) — pinned source comparison and prototype execution paths.
+
+## Everloot game-data seed import (2026-12-20)
+
+The first normalized game-data rows from the connected Everloot service are in `data/`. The [import note](research/everloot/2026-12-20/README.md) lists the raw inputs, provenance rules and gaps. The seed has 5 items, 20 NPCs, 11 quests, 1 object, 3 zones and 47 loot rows. It has no spells, because Everloot has no Forever spell records. Player-observed rows are `community-observed` with `observed_build: unrecorded` and the Everloot snapshot time; zone rows are `unverified` game-file records for build `1.60.1.71346`. This is a small sample, not a full database or a full game dump.
+
+## ForeverDB data import (2026-12-20)
+
+The ForeverDB game database now comes from its **free addon data** under GPL-3.0, not from the paid API. `tools/import_foreverdb.py` downloads the addon manifest and zip from `foreverdb.net`, checks the SHA-256, and converts every credited `ForeverDB/Data/*.lua` table.
+
+- Raw tables, one JSONL per data file: `data/foreverdb/<File>.jsonl` (66 files, 140,212 rows, addon version `0.92.2`, client build `1.60.1.71542`, data version `2026-12-20.169e842a`).
+- Normalized category views: `data/items.jsonl` (24,267 ForeverDB items), `data/spells.jsonl` (1,314 class spells), `data/quests.jsonl` (1,183 new Forever quests), `data/creatures.jsonl` (1,656 NPCs), `data/zones.jsonl` (50 zones), `data/recipes.jsonl` (2,494 recipes), `data/talents.jsonl` (9 classes) and `data/api.jsonl` (meta and data sources). The Everloot seed rows stay in the same files, marked by their own `source_url`.
+- Run `python tools/import_foreverdb.py` to refresh. The script also writes `data/foreverdb/_manifest.json`, the addon's `LICENSE.txt`, `NOTICE.txt` and `COPYING.txt`, and a credit README.
+
+**Data from ForeverDB.net (https://foreverdb.net).** The data is GPL-3.0 with ForeverDB.net's attribution term. Some records include third-party data with its own licence; see [NOTICE.md](NOTICE.md) and `data/foreverdb/NOTICE.txt`.
