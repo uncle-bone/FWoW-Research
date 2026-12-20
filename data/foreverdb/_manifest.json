@@ -1,0 +1,125 @@
+{
+ "credit": "Data from ForeverDB.net (https://foreverdb.net)",
+ "license": "GPL-3.0 with ForeverDB.net attribution term (see LICENSE.txt, NOTICE.txt, COPYING.txt)",
+ "addon_version": "0.92.2",
+ "data_version": "2026-12-20.169e842a",
+ "client_build": "1.60.1.71542",
+ "zip_sha256": "f0dc59f44c43a87324a3c5e6b50daac00054f4cb4cc4ab77397ac74849131778",
+ "zip_url": "downloads/ForeverDB.zip?v=f0dc59f44c",
+ "manifest_url": "https://foreverdb.net/downloads/addon-manifest.json",
+ "collected_at": "2026-12-20T19:40:43+00:00",
+ "raw_files": {
+  "Answers": 21,
+  "Assist": 2423,
+  "Atlas": 12,
+  "Battlegrounds": 5,
+  "Books": 4,
+  "Camp": 39,
+  "ClassQuests": 9,
+  "Coach": 5,
+  "Collections": 262,
+  "Consumables": 819,
+  "DataSources": 9,
+  "DungeonBosses": 37,
+  "DungeonMaps": 40,
+  "Dungeons": 4215,
+  "Enhance": 170,
+  "Favor": 9,
+  "Gather": 4,
+  "Gear": 12445,
+  "GearFinder": 12,
+  "GearSetBonus": 231,
+  "GearSets": 3,
+  "GearSources": 928,
+  "Items": 19782,
+  "L10n_es": 18,
+  "LevelRoutes": 8,
+  "LevelSteps": 5,
+  "Leylines": 2,
+  "Loot": 6,
+  "LootCommunity": 140,
+  "MapLayers": 6,
+  "MapOverlays": 45,
+  "Market": 3,
+  "Meta": 6,
+  "NPCs": 8482,
+  "NewData": 9,
+  "Ninja": 0,
+  "Pets": 602,
+  "QuestAtt": 31,
+  "QuestClassic": 9629,
+  "QuestCompletist": 68,
+  "QuestEvidence": 28,
+  "QuestForever": 17678,
+  "QuestGuide": 18362,
+  "QuestOffers": 0,
+  "QuestQuestie": 4502,
+  "QuestRates": 552,
+  "QuestXP": 5725,
+  "Quests": 1183,
+  "Raids": 3,
+  "Rares": 459,
+  "Recipes": 6634,
+  "Rotations": 14,
+  "RouteMaps": 79,
+  "Routes_0": 1,
+  "Routes_1": 1,
+  "Routes_2991": 1,
+  "SearchNames": 24267,
+  "ServerRealms": 39,
+  "SpecialQuests": 3,
+  "Spells": 18,
+  "Starts": 6,
+  "Supplies": 5,
+  "Talents": 18,
+  "Travel": 9,
+  "TravelCommunity": 29,
+  "Zones": 52
+ },
+ "category_files": {
+  "items": {
+   "foreverdb_rows": 24267,
+   "merged_total_rows": 24272
+  },
+  "spells": {
+   "foreverdb_rows": 1314,
+   "merged_total_rows": 1314
+  },
+  "quests": {
+   "foreverdb_rows": 1183,
+   "merged_total_rows": 1194
+  },
+  "creatures": {
+   "foreverdb_rows": 1656,
+   "merged_total_rows": 1676
+  },
+  "zones": {
+   "foreverdb_rows": 50,
+   "merged_total_rows": 53
+  },
+  "recipes": {
+   "foreverdb_rows": 2494,
+   "merged_total_rows": 2494
+  },
+  "talents": {
+   "foreverdb_rows": 9,
+   "merged_total_rows": 9
+  },
+  "api": {
+   "foreverdb_rows": 2,
+   "merged_total_rows": 2
+  }
+ },
+ "skipped_files": [
+  "FeedbackReplies.lua",
+  "Helper.lua",
+  "Live.lua",
+  "Personal.lua",
+  "Reserves.lua",
+  "UploadAck.lua"
+ ],
+ "removed_stale_files": [
+  "OldStaleTable.jsonl"
+ ],
+ "note": "Raw tables are in data/foreverdb/<File>.jsonl (kind=api). Category files data/<kind>.jsonl hold normalized views; non-ForeverDB rows are kept."
+}
