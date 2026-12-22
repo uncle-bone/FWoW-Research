@@ -4,11 +4,6 @@ on:
   schedule:
     - cron: "42 7 * * *"   # daily, after the upstream daily rebuild (06:17 UTC)
   workflow_dispatch:
-    inputs:
-      with_db:
-        description: "Also mirror wow_forever.db (about 23 MB SQLite)"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -20,6 +15,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -28,14 +24,7 @@ jobs:
           python-version: "3.12"
 
       - name: Sync mirror from gBlaku/wow-forever-kb
-        env:
-          WITH_DB: ${{ inputs.with_db }}
-        run: |
-          if [ "$WITH_DB" = "true" ]; then
-            python tools/sync_wow_forever_kb.py --with-db
-          else
-            python tools/sync_wow_forever_kb.py
-          fi
+        run: python tools/sync_wow_forever_kb.py --jobs 16
 
       - name: Commit changes
         run: |
