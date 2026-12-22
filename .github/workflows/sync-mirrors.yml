@@ -23,29 +23,28 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sync repos listed in tools/mirror_repos.json
-        run: python tools/sync_mirrors.py
-
-      - name: Rebuild MCP manifest and search index
-        run: |
-          python tools/build_manifest.py
-          python tools/build_search_index.py
-
-      - name: Commit changes
+      - name: Sync repos, rebuild manifest and search index, commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data docs/manifest.json docs/search
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-          else
+          for i in 1 2 3 4 5; do
+            python tools/sync_mirrors.py
+            python tools/build_manifest.py
+            python tools/build_search_index.py
+            git add -A data docs/manifest.json docs/search
+            if git diff --cached --quiet; then
+              echo "No changes to commit."
+              exit 0
+            fi
             git commit -m "chore: sync mirrored WoW Forever repos"
-            pushed=0
-            for i in 1 2 3 4 5; do
-              if git push --no-verify; then pushed=1; break; fi
-              echo "push rejected; rebasing (attempt $i)"
-              git pull --rebase --autostash origin main || true
-              sleep $((i * 3))
-            done
-            test "$pushed" = "1"
-          fi
+            if git push; then
+              echo "Pushed."
+              exit 0
+            fi
+            echo "push rejected; resetting to origin/main and rebuilding (attempt $i)"
+            git fetch origin main
+            git reset --hard origin/main
+            sleep $((i * 5))
+          done
+          echo "could not push after 5 attempts"
+          exit 1
