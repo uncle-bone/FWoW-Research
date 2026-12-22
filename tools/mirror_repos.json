@@ -1,0 +1,10 @@
+{
+  "_comment": "GitHub repos copied into this repository by the daily Sync mirrors workflow. Add one entry per repo: the whole repo goes into dest, files gone upstream are removed, and _sync.json records the upstream commit and SHA-256 of each file. Keep each repo modest in size: the whole repo is copied here.",
+  "repos": [
+    { "repo": "Thunderz96/forever-addon-kit", "branch": "main", "dest": "data/forever-addon-kit", "note": "WoW Forever beta API baseline, findings and porting tools (MIT)" },
+    { "repo": "mparke/forever-addons", "branch": "main", "dest": "data/mparke-forever-addons", "note": "Small WoW Forever addons with an API lint and release pipeline (GPL-3.0)" },
+    { "repo": "neroxrw/foreverauras", "branch": "main", "dest": "data/foreverauras", "note": "ForeverAuras addon source (GPL-2.0)" },
+    { "repo": "xIGBClutchIx/ForeverPlusPlus", "branch": "main", "dest": "data/forever-plus-plus", "note": "ForeverPlusPlus UI modules addon source (MIT)" },
+    { "repo": "uncle-bone/Dreadwatch", "branch": "main", "dest": "data/dreadwatch", "note": "Dreadwatch addon source (uncle-bone)" }
+  ]
+}
