@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "manifest.json"
-OMIT_PREFIXES = ("data/wow-forever-kb/ai/item/", ".git/")
+OMIT_PREFIXES = ("data/wow-forever-kb/ai/item/",)
+SKIP_PREFIXES = (".git/",)
 SKIP_FILES = {"docs/manifest.json"}
 TEXT_EXT = {
     ".md", ".txt", ".json", ".jsonl", ".lua", ".py", ".yml", ".yaml", ".csv", ".toml",
@@ -44,7 +45,7 @@ def main() -> int:
         if not path.is_file():
             continue
         rel = path.relative_to(ROOT).as_posix()
-        if rel in SKIP_FILES:
+        if rel in SKIP_FILES or rel.startswith(SKIP_PREFIXES):
             continue
         skip = next((p for p in OMIT_PREFIXES if rel.startswith(p)), None)
         if skip:
