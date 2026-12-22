@@ -1,0 +1,3078 @@
+{
+ "branch": "main",
+ "file_count": 766,
+ "files": {
+  ".claude/release-gate.off": {
+   "bytes": 344,
+   "sha256": "b667d8425b37718f4a4a7336c9467a2d208edf9cdebcf6829ebe5b7e257ff180"
+  },
+  ".gitattributes": {
+   "bytes": 66,
+   "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b"
+  },
+  ".github/scripts/check_docs.py": {
+   "bytes": 6895,
+   "sha256": "7ce8d3f5dd326251829e3c89607b20239c2c177e4f97e579c5c46cab76ad56ee"
+  },
+  ".github/workflows/docs-check.yml": {
+   "bytes": 2542,
+   "sha256": "c5a43cdc4e532d02d8307751231140c0222a70a0a7fffcfc495a4e5737e33d15"
+  },
+  "DATASETS.md": {
+   "bytes": 52530,
+   "sha256": "a8858c65b7058ae061ee08708f254765ca768da21ce4514e8452fd34a2295a10"
+  },
+  "LICENSE": {
+   "bytes": 18659,
+   "sha256": "5eebefd3682e32d661f307a28539b304e5e52fb1eb33ba214e61d7a57663e4f0"
+  },
+  "README.md": {
+   "bytes": 5907,
+   "sha256": "b03434e1f2f4c4ea1809914e342021338310515b95a5fb4e90d616d4f89d3721"
+  },
+  "data/index.json": {
+   "bytes": 80956,
+   "sha256": "97814d0a91fd2d4858ffa762bc93dd2dcd5275a2def7bdab90637fd447d01791"
+  },
+  "data/wow_classic_beta/1.60.1.70009/creatures.json": {
+   "bytes": 352750,
+   "sha256": "51715fbc93bef7496c6e1202c5fdb589f000aa3cd3d60ddc532e44aff44d2f39"
+  },
+  "data/wow_classic_beta/1.60.1.70009/encounters.json": {
+   "bytes": 3301,
+   "sha256": "550a3ee011e8d6153a880d658210d289141b22e20b0b6bceffcddc26cecdd5c2"
+  },
+  "data/wow_classic_beta/1.60.1.70009/flights.json": {
+   "bytes": 6706,
+   "sha256": "48309373949c5fe6606693f949f4c3bc3920c524500e2b21ca9ca6fb23bba539"
+  },
+  "data/wow_classic_beta/1.60.1.70009/loot.json": {
+   "bytes": 122581,
+   "sha256": "c01e0d87bc48e77e4f9de9b57b08313562c68701c6813197619d9c1d73a4ff2d"
+  },
+  "data/wow_classic_beta/1.60.1.70009/npcs.json": {
+   "bytes": 120611,
+   "sha256": "f1cafca7d20b45e4628994e18847afeb3dc34070527bb769da2cebf6eb56f98b"
+  },
+  "data/wow_classic_beta/1.60.1.70009/objectives.json": {
+   "bytes": 44876,
+   "sha256": "444822660225436bafeb480dce4ba641aaba79b3b542df1f80f10db2da9aaf5a"
+  },
+  "data/wow_classic_beta/1.60.1.70009/quest_scan.json": {
+   "bytes": 187173,
+   "sha256": "2b7a8c98c9809654ffc48398563e89340c4e159e21f2cb32823a86c79d1917c3"
+  },
+  "data/wow_classic_beta/1.60.1.70009/trainers.json": {
+   "bytes": 193554,
+   "sha256": "fab3446fdce6f704e1d86c83e71ae5c1a72429b1315121ed1f9d326b14f4bed7"
+  },
+  "data/wow_classic_beta/1.60.1.70009/turn_ins.json": {
+   "bytes": 25235,
+   "sha256": "a55d73bbb23b83c55c749d2d8b0b369e0c6f3b3b51173d41c1860c03a3b430e8"
+  },
+  "data/wow_classic_beta/1.60.1.70009/vendors.json": {
+   "bytes": 83057,
+   "sha256": "38c4bb0cb4733c618954dd0914fb878e60a714e23a3dcec6c2fc655938d8c36b"
+  },
+  "data/wow_classic_beta/1.60.1.70124/broadcast_text.enUS.json": {
+   "bytes": 3579,
+   "sha256": "8c9b129161a02d390cf5dd5d641895fd06e94fbc23fa312f6fda62cb07949498"
+  },
+  "data/wow_classic_beta/1.60.1.70124/creature_details.enUS.json": {
+   "bytes": 364984,
+   "sha256": "6371c9a2bba384d8b8bfa2e74278c84cb25732ad14228e952e03045855c253fc"
+  },
+  "data/wow_classic_beta/1.60.1.70124/creatures.json": {
+   "bytes": 95263,
+   "sha256": "d567b756d26a2ac2d4a10b86605ac8b37d3110b82ab15e18dbfb0778d6d95123"
+  },
+  "data/wow_classic_beta/1.60.1.70124/flights.json": {
+   "bytes": 3193,
+   "sha256": "da2748d791792b72f4c846bb0c47b113c063670ca1feb29e04663542a54b1ff0"
+  },
+  "data/wow_classic_beta/1.60.1.70124/hotfixes.enUS.json": {
+   "bytes": 618307,
+   "sha256": "fd455eb58d5326a3f7bbf4da6e0b3d0939e2f85fb6a8533ace985a638d34e1d8"
+  },
+  "data/wow_classic_beta/1.60.1.70124/item_hotfixes.enUS.json": {
+   "bytes": 516096,
+   "sha256": "46e31a42d08a28a49c5e069f26d74c6d741d8ee4963ba54de940e79e990f4306"
+  },
+  "data/wow_classic_beta/1.60.1.70124/loot.json": {
+   "bytes": 16592,
+   "sha256": "a4cf0f530cd942e92ec9a03bbcab7083011d749084cde8646d38799186c8752c"
+  },
+  "data/wow_classic_beta/1.60.1.70124/npcs.json": {
+   "bytes": 19928,
+   "sha256": "6b943a5f2484dd223d96877f9d2c4b24428cfa0478d97143f4c8334ba64a30d6"
+  },
+  "data/wow_classic_beta/1.60.1.70124/object_details.enUS.json": {
+   "bytes": 279901,
+   "sha256": "80cae78f50aad73184acb21e06bad2995d585821226f441f89df399087087a58"
+  },
+  "data/wow_classic_beta/1.60.1.70124/objectives.json": {
+   "bytes": 4250,
+   "sha256": "f558b25152615517763c1a4d943d158620232eccbb1c3f7d8ee6081114e2cc3c"
+  },
+  "data/wow_classic_beta/1.60.1.70124/quests.enUS.json": {
+   "bytes": 62808,
+   "sha256": "59f3683dc54aee61c7f4a19fd149d75282cfc5c8c9f7ea351792b1d013cb628f"
+  },
+  "data/wow_classic_beta/1.60.1.70124/trainers.json": {
+   "bytes": 48153,
+   "sha256": "a4fba614cbafa488c0acbeb8fbb274530031939be62cf9daa9446ac232a4f6b0"
+  },
+  "data/wow_classic_beta/1.60.1.70124/turn_ins.json": {
+   "bytes": 3076,
+   "sha256": "50fbb41f09012cf22f974a46791c5c05c68e6fd6a6d95c81c6344599ea895dea"
+  },
+  "data/wow_classic_beta/1.60.1.70124/vendors.json": {
+   "bytes": 10181,
+   "sha256": "ec5c25b5aff624d55b8a14c35ae3ad2b023ae30a66d2e7ee7b4093d3863f71df"
+  },
+  "data/wow_classic_beta/1.60.1.70170/broadcast_text.enUS.json": {
+   "bytes": 9091,
+   "sha256": "9d7ccca684808333fa189893ed0f487b88cdcbc559a1d74fdb6ecb5a612f42e7"
+  },
+  "data/wow_classic_beta/1.60.1.70170/creature_details.enUS.json": {
+   "bytes": 185323,
+   "sha256": "ae3ab78fefc5cee1aa3caec4b63250d36543be5bb01c802c5a76f62b4d1bc071"
+  },
+  "data/wow_classic_beta/1.60.1.70170/creatures.json": {
+   "bytes": 98019,
+   "sha256": "865ecc8f42f1fbf176fce611cafe4c6a10063dd694d040e555c510ee603579da"
+  },
+  "data/wow_classic_beta/1.60.1.70170/durability.json": {
+   "bytes": 3340,
+   "sha256": "63c2048217ada0d24c3414bf7478dc6f85543f1c7c303abf9e5210675039f3dd"
+  },
+  "data/wow_classic_beta/1.60.1.70170/encounters.json": {
+   "bytes": 3581,
+   "sha256": "e742191cd3fe2d782cbf0e481bdac6fb35842bf42b21ea97e8abed6f5b434f46"
+  },
+  "data/wow_classic_beta/1.60.1.70170/flights.json": {
+   "bytes": 1649,
+   "sha256": "fd00aa63507523e57b49f4f6bb8a8fcfd9b6756758f01a5b65982192263111e5"
+  },
+  "data/wow_classic_beta/1.60.1.70170/hotfixes.enUS.json": {
+   "bytes": 732096,
+   "sha256": "5fb87d6b010af017440e40fa4e9acbb2d3adf4469c94df45d03befdd14e967ed"
+  },
+  "data/wow_classic_beta/1.60.1.70170/item_hotfixes.enUS.json": {
+   "bytes": 515263,
+   "sha256": "35533d32007bb3259ebc9aaa3c02cd4c5d37f690b90b4f36c041858988e0e45d"
+  },
+  "data/wow_classic_beta/1.60.1.70170/loot.json": {
+   "bytes": 33388,
+   "sha256": "c11f87213a2c934c67cffb74e3a7e88df33fe29a6b32c0e196c6d254674b8c78"
+  },
+  "data/wow_classic_beta/1.60.1.70170/npcs.json": {
+   "bytes": 34199,
+   "sha256": "791d6978c2d5ab521aa798a6ddbcfb4059840aa49aca1c972259334ad284b212"
+  },
+  "data/wow_classic_beta/1.60.1.70170/object_details.enUS.json": {
+   "bytes": 81696,
+   "sha256": "2c75a9d1c50430e352f8a6e0b617eb22e3ef703bccff27c0162ff52a39ca48a7"
+  },
+  "data/wow_classic_beta/1.60.1.70170/objectives.json": {
+   "bytes": 11020,
+   "sha256": "8335ebc80e057728ee31b9ec7f16c8ab0dc628ed3067dbcdba7696b2a84c963f"
+  },
+  "data/wow_classic_beta/1.60.1.70170/quest_scan.json": {
+   "bytes": 302837,
+   "sha256": "64cf95a764733ec2850fb51b4790a1b65255df0446ec604af9e0690921d75b71"
+  },
+  "data/wow_classic_beta/1.60.1.70170/quests.enUS.json": {
+   "bytes": 2333811,
+   "sha256": "63602964b08f78c9ac40b5d402ca6c0f7294359bacb91244774b9c02fa81b3dc"
+  },
+  "data/wow_classic_beta/1.60.1.70170/stat_scan.enUS.json": {
+   "bytes": 71470,
+   "sha256": "f6dc2c03845c1e0bc3d6f01be952313f6f4086c78aa144aba5a2674d9bf36063"
+  },
+  "data/wow_classic_beta/1.60.1.70170/talent_scan.enUS.json": {
+   "bytes": 1509625,
+   "sha256": "9756cb5931e57b59e929325f4dcbd76c92fec3c7ecb0c23f3b2542886df21328"
+  },
+  "data/wow_classic_beta/1.60.1.70170/texts.enUS.json": {
+   "bytes": 8670,
+   "sha256": "4dd63a7303ccc3164784dc8404e46733147b69586db498c97a02801cc6c89d0d"
+  },
+  "data/wow_classic_beta/1.60.1.70170/tooltip_scan.enUS.json": {
+   "bytes": 1047909,
+   "sha256": "85e0d1a0baf2d25e079884e0405744cef48f148133c21d9d739f4fdccaff1146"
+  },
+  "data/wow_classic_beta/1.60.1.70170/trainers.json": {
+   "bytes": 66860,
+   "sha256": "31e2db6d9d1bef7dc6f1b8b7f41354f60150c8c60eb8a3d61aac8b38e96344a3"
+  },
+  "data/wow_classic_beta/1.60.1.70170/turn_ins.json": {
+   "bytes": 2499,
+   "sha256": "9208974117b615cd196d24b0f0f76a2d88b9559c313bc097480f74d55de9ea30"
+  },
+  "data/wow_classic_beta/1.60.1.70170/vendors.json": {
+   "bytes": 34833,
+   "sha256": "579a62001ea970d1eaf0cd638b91eb056dc6cda1983299b595793a817ef8c9fe"
+  },
+  "data/wow_classic_beta/1.60.1.70205/broadcast_text.enUS.json": {
+   "bytes": 46749,
+   "sha256": "3ad94b8838ba32adb4a5a6f26a45af0a15494ab55bb47f60aa1ede4d33404e3b"
+  },
+  "data/wow_classic_beta/1.60.1.70205/creature_details.enUS.json": {
+   "bytes": 532532,
+   "sha256": "fca749a40a77afa1c29fd782305ec406a370a868356289a4a5f43b2b658054fe"
+  },
+  "data/wow_classic_beta/1.60.1.70205/creatures.json": {
+   "bytes": 194316,
+   "sha256": "46e50fbb181fa05e59aecb00c7f00813a5927ca9e0d67bfa61b8d046ef03d2b1"
+  },
+  "data/wow_classic_beta/1.60.1.70205/durability.json": {
+   "bytes": 6861,
+   "sha256": "3fd663123224526e86f1f41441c94f57886a73424142e2d43e0504101c4e9e06"
+  },
+  "data/wow_classic_beta/1.60.1.70205/encounters.json": {
+   "bytes": 3914,
+   "sha256": "a9e76814e43178abade6ea220da4c0aacc63f1b6231d194cdc0cd35d8b328d5b"
+  },
+  "data/wow_classic_beta/1.60.1.70205/flights.json": {
+   "bytes": 7727,
+   "sha256": "3ecfd4440448661cdceb2734ff92d923662e8a2d8f570d19e6146e5d6a04515a"
+  },
+  "data/wow_classic_beta/1.60.1.70205/game_rules.json": {
+   "bytes": 9896,
+   "sha256": "97183f6cc58aba0d57656c23d115c7c27e4c5bd8420aff49155c9b9b1982a75b"
+  },
+  "data/wow_classic_beta/1.60.1.70205/hotfixes.enUS.json": {
+   "bytes": 767228,
+   "sha256": "2b1815b946c79ff0ef42095392245df446235b17f0f565313a38cb7649e23fcb"
+  },
+  "data/wow_classic_beta/1.60.1.70205/item_hotfixes.enUS.json": {
+   "bytes": 544775,
+   "sha256": "b9fc872421086b74b8ccce3a4d78153f907a229bd4660464b95911cc930ecd88"
+  },
+  "data/wow_classic_beta/1.60.1.70205/item_uses.json": {
+   "bytes": 4101,
+   "sha256": "f377c7ff1fdf3420fe921bc5dda68b988e419edacfefbc47e07b1e11e681e168"
+  },
+  "data/wow_classic_beta/1.60.1.70205/loot.json": {
+   "bytes": 122148,
+   "sha256": "92aaa0b4e45164ec612945fdef784a47dd8d68e1930adf9fbd854419819ff30d"
+  },
+  "data/wow_classic_beta/1.60.1.70205/npcs.json": {
+   "bytes": 106910,
+   "sha256": "4ed43216bb5576874fd54b30ff99ef1d0dcbb74c89a295ff76591cd1b6b4f371"
+  },
+  "data/wow_classic_beta/1.60.1.70205/object_details.enUS.json": {
+   "bytes": 368767,
+   "sha256": "47e01b5f9ef578861b6bac0bcf8da3a1fac9d3915b42b4dd2dd321f924f324bd"
+  },
+  "data/wow_classic_beta/1.60.1.70205/objectives.json": {
+   "bytes": 50476,
+   "sha256": "850e97348e662e677c7d2ed3ab223ea5e173018640725917ad9e007cc986f499"
+  },
+  "data/wow_classic_beta/1.60.1.70205/quest_scan.json": {
+   "bytes": 424163,
+   "sha256": "117218acd4133f9b27adf1c83ba3b9f6819359d257878a575a54bc11b8b3b0f4"
+  },
+  "data/wow_classic_beta/1.60.1.70205/quests.enUS.json": {
+   "bytes": 2970863,
+   "sha256": "57165cb9b48a0a44a64fc0957034e1f58896e27cc6c150d35b5bfb6fad43a348"
+  },
+  "data/wow_classic_beta/1.60.1.70205/stat_scan.enUS.json": {
+   "bytes": 67419,
+   "sha256": "6fed2c03233c9ea39bb63c57420440396627267324ae270fa0b6a5253f323dee"
+  },
+  "data/wow_classic_beta/1.60.1.70205/talent_scan.enUS.json": {
+   "bytes": 1509068,
+   "sha256": "a3b6c8899754bc8bf5b6ef3e776ad7eb0f4f9bae49f5482ffa69d1bcd5fc0c3d"
+  },
+  "data/wow_classic_beta/1.60.1.70205/texts.enUS.json": {
+   "bytes": 159221,
+   "sha256": "b398f929a50077d0d6e6246208acda7f2150e841b810b73e89546a42a5482291"
+  },
+  "data/wow_classic_beta/1.60.1.70205/tooltip_scan.enUS.json": {
+   "bytes": 823482,
+   "sha256": "0665dc0eb9d522c13acd50a7244146b14eaa632e3794b8f761e78b7e98073d07"
+  },
+  "data/wow_classic_beta/1.60.1.70205/trainers.json": {
+   "bytes": 283224,
+   "sha256": "e5211e96cdc1bec72f24c3279214c734b601d1c85da386d34ddb5936957e81ce"
+  },
+  "data/wow_classic_beta/1.60.1.70205/turn_ins.json": {
+   "bytes": 20380,
+   "sha256": "6d5cf0d203a67325d4bb0b1769bae2c218972bae043aa29e00994025327924f9"
+  },
+  "data/wow_classic_beta/1.60.1.70205/vendors.json": {
+   "bytes": 86572,
+   "sha256": "359ef5deafac8dbd80b470c72a36540e9f9943d5420f8515b5443d2822d28453"
+  },
+  "data/wow_classic_beta/1.60.1.70235/broadcast_text.enUS.json": {
+   "bytes": 16721,
+   "sha256": "7e6c04b2bfbbe2bc35758efeda9d6be2ef3d91211217d7da81c9bd2024ddd1eb"
+  },
+  "data/wow_classic_beta/1.60.1.70235/creature_details.enUS.json": {
+   "bytes": 304537,
+   "sha256": "5e0e08edb3ba3dd71252730dd4818781065936e9c8517c417967a4b142778288"
+  },
+  "data/wow_classic_beta/1.60.1.70235/creatures.json": {
+   "bytes": 138616,
+   "sha256": "2d5e3487a06cc1a8a5d6f12c1faa5d8597fa4beafc0e788444276bbe2f8775c2"
+  },
+  "data/wow_classic_beta/1.60.1.70235/durability.json": {
+   "bytes": 4381,
+   "sha256": "8d40075e28230c3b32f71bd6558174b2f17fa5aa9679f548d167d2e468258c96"
+  },
+  "data/wow_classic_beta/1.60.1.70235/game_rules.json": {
+   "bytes": 12748,
+   "sha256": "1669361edaec74e06d65d37567796609300daa82e345483433d6866a3d1043b0"
+  },
+  "data/wow_classic_beta/1.60.1.70235/hotfixes.enUS.json": {
+   "bytes": 750124,
+   "sha256": "991369f2cecc6a97c030c2df5bead0dbee2e7b83dfa7d38919d3f7f5acf1d0ee"
+  },
+  "data/wow_classic_beta/1.60.1.70235/item_hotfixes.enUS.json": {
+   "bytes": 529687,
+   "sha256": "325d7c83772b54df352a30b94ba5c01ec7f35197696d2efa557d83bd607e941a"
+  },
+  "data/wow_classic_beta/1.60.1.70235/item_uses.json": {
+   "bytes": 4812,
+   "sha256": "ce391bec6e87cd07acffc67d7f5f33beaca7f6449f998dbc173176c227667bfa"
+  },
+  "data/wow_classic_beta/1.60.1.70235/loot.json": {
+   "bytes": 133130,
+   "sha256": "279c5fc3b1e03287a4966f5c6efca025256d020c30a1f16f227e2eb12d0af573"
+  },
+  "data/wow_classic_beta/1.60.1.70235/npcs.json": {
+   "bytes": 119073,
+   "sha256": "081d3af2112b3e53d8bce22d884579f1a8383df4e2f36ee88ec1ef1080771798"
+  },
+  "data/wow_classic_beta/1.60.1.70235/object_details.enUS.json": {
+   "bytes": 140892,
+   "sha256": "87af87e9a58a2cd3a581e2aad38317f30af9f7ac101c42a7e214c7bcf2e26b92"
+  },
+  "data/wow_classic_beta/1.60.1.70235/objectives.json": {
+   "bytes": 53244,
+   "sha256": "a5141c037cde7ffb5d112aea86eda57b49bdc70ccf84c180eef5d4fe2b391947"
+  },
+  "data/wow_classic_beta/1.60.1.70235/quest_scan.json": {
+   "bytes": 415097,
+   "sha256": "392b10b7686c9dd3aa1164a04326ff5ca30d3be0a12b717715c12377a8a084fc"
+  },
+  "data/wow_classic_beta/1.60.1.70235/quests.enUS.json": {
+   "bytes": 51629,
+   "sha256": "c0ab20cc7a15cff59df0e4f295d957fc7f2181e50a543c84f5b52b1148e4e05e"
+  },
+  "data/wow_classic_beta/1.60.1.70235/stat_scan.enUS.json": {
+   "bytes": 65917,
+   "sha256": "a437645a7087246757afcfc206cf5de2302d080260d93fe81d7537463676df37"
+  },
+  "data/wow_classic_beta/1.60.1.70235/talent_scan.enUS.json": {
+   "bytes": 1509542,
+   "sha256": "4499c34505895b17bf693b3c62a6583a7dcc5a7c7a79da2d99908eb317954e7a"
+  },
+  "data/wow_classic_beta/1.60.1.70235/texts.enUS.json": {
+   "bytes": 139772,
+   "sha256": "788ee8f79e432784207769742b846c4fc98fe694f7e1400b672424dcb927f542"
+  },
+  "data/wow_classic_beta/1.60.1.70235/tooltip_scan.enUS.json": {
+   "bytes": 759561,
+   "sha256": "9baae526a59f8b38160fbfac7c29eca9ddec43863cceedbaa4a2b1b622dcf595"
+  },
+  "data/wow_classic_beta/1.60.1.70235/trainers.json": {
+   "bytes": 175366,
+   "sha256": "b77242e3650e8bacf7e0b0deff9d40025fe53e9e96c7d50ee0d36b944c99a3c2"
+  },
+  "data/wow_classic_beta/1.60.1.70235/turn_ins.json": {
+   "bytes": 17113,
+   "sha256": "361b947859c91acabaac8a9112932442dcdca47b145f17ee2ceda6170d2bd10d"
+  },
+  "data/wow_classic_beta/1.60.1.70235/vendors.json": {
+   "bytes": 63263,
+   "sha256": "577737e1cfd93096f1a824adfb0277768c8f294129c0a14e5ae3d16ed2d131ee"
+  },
+  "data/wow_classic_beta/1.60.1.70245/broadcast_text.enUS.json": {
+   "bytes": 56573,
+   "sha256": "adc292c872abcc1f0f704875c734895e6d469e477a39383c6e8a6fc8b500eea4"
+  },
+  "data/wow_classic_beta/1.60.1.70245/creature_details.enUS.json": {
+   "bytes": 619999,
+   "sha256": "b4a39dca5a39c21aeb7b8ae471e42c369a75057ee89d2bf60a154bcc5c2729d7"
+  },
+  "data/wow_classic_beta/1.60.1.70245/creatures.json": {
+   "bytes": 255637,
+   "sha256": "9011677c8665244c2ace0c7912f7cc52248ae35511ac468e0e599ea40b0ec61c"
+  },
+  "data/wow_classic_beta/1.60.1.70245/durability.json": {
+   "bytes": 5822,
+   "sha256": "6b20be505c9b8d57042de11ffa382d58989458faefe452072dd8e058b7e68d6e"
+  },
+  "data/wow_classic_beta/1.60.1.70245/flights.json": {
+   "bytes": 2603,
+   "sha256": "9ebbe6c337c8d7acf2a0bca11b13d6d03abe6e14f0e09abf708ce7f7084eba0f"
+  },
+  "data/wow_classic_beta/1.60.1.70245/game_rules.json": {
+   "bytes": 13754,
+   "sha256": "dc79d66b23874a83a60bbeecff0bd29033bf95514ce7c97a01453861eca55567"
+  },
+  "data/wow_classic_beta/1.60.1.70245/hotfixes.enUS.json": {
+   "bytes": 754605,
+   "sha256": "d94294d86a1ef4d30cb4772a84f0685e9c98a5013780cfebcd14ca73cc791cf9"
+  },
+  "data/wow_classic_beta/1.60.1.70245/item_hotfixes.enUS.json": {
+   "bytes": 531753,
+   "sha256": "e99d3814feea9b1807c9170520dbb6e029637811c76268890483b90c8f25c364"
+  },
+  "data/wow_classic_beta/1.60.1.70245/item_uses.json": {
+   "bytes": 2980,
+   "sha256": "0867a6a90bcf7f2859e2402e48e0debb65bff5460bdba79da22045c7d4e398dd"
+  },
+  "data/wow_classic_beta/1.60.1.70245/loot.json": {
+   "bytes": 235970,
+   "sha256": "364f0e6b98f9a7c23fddbd23d965ea6bbd11776caf880a3b951cff0444e24d2e"
+  },
+  "data/wow_classic_beta/1.60.1.70245/npcs.json": {
+   "bytes": 206084,
+   "sha256": "f6ce46b8935115b1205e116d0e02551c4ea424b7162ef298bac0cd4fbef07765"
+  },
+  "data/wow_classic_beta/1.60.1.70245/object_details.enUS.json": {
+   "bytes": 666275,
+   "sha256": "43005c8c197d9feab7d0d0fce33656579ad855795d23c2bfd6e2ecc22ce930e5"
+  },
+  "data/wow_classic_beta/1.60.1.70245/objectives.json": {
+   "bytes": 89866,
+   "sha256": "51508485a239ab2cc552e049bb816961f0e61be15f870eb0532aff7627ca0fdf"
+  },
+  "data/wow_classic_beta/1.60.1.70245/quest_scan.json": {
+   "bytes": 428292,
+   "sha256": "a3f922afd0de5fece36a1906d10d7065b5f0f97fbe122d54142e463bda4096fd"
+  },
+  "data/wow_classic_beta/1.60.1.70245/quests.enUS.json": {
+   "bytes": 3037466,
+   "sha256": "aada3cbe8d8ba12bafac0d530646cb8b89ae528c7442d060e6f4750b83ad7d49"
+  },
+  "data/wow_classic_beta/1.60.1.70245/stat_scan.enUS.json": {
+   "bytes": 66020,
+   "sha256": "59a1511300951982d51c4c8c135870bbdf82cfe01ba3e2e1dc3e79150d43ed35"
+  },
+  "data/wow_classic_beta/1.60.1.70245/talent_scan.enUS.json": {
+   "bytes": 1509539,
+   "sha256": "57f7e4cf661790ca85b1b5dc4ba422f9a183734c1fbc353d969711fe23eab8ed"
+  },
+  "data/wow_classic_beta/1.60.1.70245/texts.enUS.json": {
+   "bytes": 293783,
+   "sha256": "5f12b38f312ce44119720f371df9f5f638829d152623054535afd30317475685"
+  },
+  "data/wow_classic_beta/1.60.1.70245/tooltip_scan.enUS.json": {
+   "bytes": 810362,
+   "sha256": "c63ba3bb81986a8fcf7caef47778806df074c17646ef3aa0c854d664c5b07d2b"
+  },
+  "data/wow_classic_beta/1.60.1.70245/trainers.json": {
+   "bytes": 247101,
+   "sha256": "8634a6723eb5c61bb205b1b9cb14c5c9d5b2c82a3c5faabc2ba3ead49297c433"
+  },
+  "data/wow_classic_beta/1.60.1.70245/turn_ins.json": {
+   "bytes": 41439,
+   "sha256": "75533e67a3b25d724410928d624c37386618c0e5f7efbcc8403f8c9a094b79a3"
+  },
+  "data/wow_classic_beta/1.60.1.70245/vendors.json": {
+   "bytes": 98149,
+   "sha256": "8359472e18b349dbe169989569af2390df7bbb86d4170d94ed959d846fe51068"
+  },
+  "data/wow_classic_beta/1.60.1.70291/broadcast_text.enUS.json": {
+   "bytes": 39753,
+   "sha256": "63117daaaf3797c04114c630aae9c1c6e6812244cecb4f3305b2d8c47011fa00"
+  },
+  "data/wow_classic_beta/1.60.1.70291/creature_details.enUS.json": {
+   "bytes": 655637,
+   "sha256": "0a2e90502970134c46ad5641eb5ccadfb81b2b17483f7d6d951ef657e42eb8d2"
+  },
+  "data/wow_classic_beta/1.60.1.70291/creatures.json": {
+   "bytes": 247389,
+   "sha256": "db5f459caa235abee7a87103e7dbc7aa4320abe1d4b5d4904d6d63291e8ecf7d"
+  },
+  "data/wow_classic_beta/1.60.1.70291/durability.json": {
+   "bytes": 6690,
+   "sha256": "a444047e16ace403f8010a92fd6aecfe674a4289430ded1dcf9613b54d3aa5de"
+  },
+  "data/wow_classic_beta/1.60.1.70291/encounters.json": {
+   "bytes": 1907,
+   "sha256": "32d00cf808bbfbd078c7d454960807969140282169ac49ad37f309455571d377"
+  },
+  "data/wow_classic_beta/1.60.1.70291/flights.json": {
+   "bytes": 8712,
+   "sha256": "306e49b904c7d41e783a035c58fa918cf4be1e2b61831e5b8b46b41ac201dab4"
+  },
+  "data/wow_classic_beta/1.60.1.70291/game_rules.json": {
+   "bytes": 14153,
+   "sha256": "0edc1e6c1feb54e3906698363a4e99e8a8a4cfbdb282eb3fefeba92609f9aadc"
+  },
+  "data/wow_classic_beta/1.60.1.70291/hotfixes.enUS.json": {
+   "bytes": 711680,
+   "sha256": "d4064bc8c8de78dd34ec9b303a8e97ddd63e463abe8046d8fdb9defc181e7c1a"
+  },
+  "data/wow_classic_beta/1.60.1.70291/item_hotfixes.enUS.json": {
+   "bytes": 538313,
+   "sha256": "78be885f9a0d0b092014757a25d049453fef3a0c65ef1f42a46a230e42c60af0"
+  },
+  "data/wow_classic_beta/1.60.1.70291/item_uses.json": {
+   "bytes": 1116,
+   "sha256": "523ffd0114b848b84c39c94b366a3e4e3ec5e58bce41207fbf45f47788122d38"
+  },
+  "data/wow_classic_beta/1.60.1.70291/loot.json": {
+   "bytes": 188221,
+   "sha256": "31bee22412819e4e163676f84f7b4b2c63c5edc8145607519b8a0dd109f04b0a"
+  },
+  "data/wow_classic_beta/1.60.1.70291/npcs.json": {
+   "bytes": 121032,
+   "sha256": "bec6d5a79e1a6b376d7797a7cbfeb6d9edea0a11002f25a63061798e410f1042"
+  },
+  "data/wow_classic_beta/1.60.1.70291/object_details.enUS.json": {
+   "bytes": 606823,
+   "sha256": "bcfbfe742322006140b3de2cdef03704b8f72b6d6baa29e22c38ea0c7d24f3b4"
+  },
+  "data/wow_classic_beta/1.60.1.70291/objectives.json": {
+   "bytes": 53500,
+   "sha256": "33a2167d2818c0f54eb310f21e352399e2c961c2e327cfc990b6527c9e504903"
+  },
+  "data/wow_classic_beta/1.60.1.70291/quest_scan.json": {
+   "bytes": 458878,
+   "sha256": "cd6fda7f8b58100971303a52915e6d6094224c1234af9576d12ef5cc3a3bc4ad"
+  },
+  "data/wow_classic_beta/1.60.1.70291/quests.enUS.json": {
+   "bytes": 3048617,
+   "sha256": "4a4ae9a4566c42bafc3e44a715d259967b95ce4bde7c20d38eb8e887f684ee2c"
+  },
+  "data/wow_classic_beta/1.60.1.70291/stat_scan.enUS.json": {
+   "bytes": 68586,
+   "sha256": "4f17a40e710402df55abab732c93e7731b58a8c5017ba0f125c97d82076fa265"
+  },
+  "data/wow_classic_beta/1.60.1.70291/talent_scan.enUS.json": {
+   "bytes": 1512495,
+   "sha256": "6285468e9c44ae971a82bfe4d0be6f043660bbe35fa35b64def8fc6cab7f686d"
+  },
+  "data/wow_classic_beta/1.60.1.70291/texts.enUS.json": {
+   "bytes": 210650,
+   "sha256": "cd9f23671a0a2a8bbd205652e3fa702aedcb1e56aaf3bb72874627c044bc6f12"
+  },
+  "data/wow_classic_beta/1.60.1.70291/tooltip_scan.enUS.json": {
+   "bytes": 805837,
+   "sha256": "b8847f66b8cfd9987ba2552c82af787ed86940dcfbba46bf9810b7b575e768c8"
+  },
+  "data/wow_classic_beta/1.60.1.70291/trainers.json": {
+   "bytes": 187227,
+   "sha256": "f0ab23bedfbd5ff7c1b84f7a987bda34495e8b813256e7dd1253b1d1d97ec11a"
+  },
+  "data/wow_classic_beta/1.60.1.70291/turn_ins.json": {
+   "bytes": 37999,
+   "sha256": "4a1f25c677e6c6ddc6e726857ce5a99fe6d5e6fd0934b3cb87794aa0a543658b"
+  },
+  "data/wow_classic_beta/1.60.1.70291/vendors.json": {
+   "bytes": 104956,
+   "sha256": "641e28780ebb410abcaa7ee51d570ee33ca3e24a10d04d8aa42d0ce11fdaa450"
+  },
+  "data/wow_classic_beta/1.60.1.70334/broadcast_text.enUS.json": {
+   "bytes": 3813,
+   "sha256": "aeb4dabbd6f802e60d3e1eb2e6572bc882eaa5e56e6917301a3e1dd8be35c121"
+  },
+  "data/wow_classic_beta/1.60.1.70334/creature_details.enUS.json": {
+   "bytes": 357372,
+   "sha256": "397804771809f28a70c37e144e91b4372c0c5f36cb687a5c97cec45973a07e97"
+  },
+  "data/wow_classic_beta/1.60.1.70334/creatures.json": {
+   "bytes": 88955,
+   "sha256": "29a676ce7537f2754b56372e62ea0056a12693402b123ccffba1a45fd0e511a9"
+  },
+  "data/wow_classic_beta/1.60.1.70334/durability.json": {
+   "bytes": 2590,
+   "sha256": "504c5d60569780ae9cbac7a2f028e7d220055a2b8fb15b63dc8301c45d57a779"
+  },
+  "data/wow_classic_beta/1.60.1.70334/encounters.json": {
+   "bytes": 1665,
+   "sha256": "accf818565f504e16df1554f35fcc550ad280fdd792ee4674fdde3de397d10fa"
+  },
+  "data/wow_classic_beta/1.60.1.70334/flights.json": {
+   "bytes": 3669,
+   "sha256": "0c8b6d3bbcc0967212a3e112ded6064dae8bbab635195ae01a62510be08b56c3"
+  },
+  "data/wow_classic_beta/1.60.1.70334/game_rules.json": {
+   "bytes": 12572,
+   "sha256": "a621d4073b64f0365f23a8735a9a8d825d32813ab985cd9c38484904d6e91924"
+  },
+  "data/wow_classic_beta/1.60.1.70334/hotfixes.enUS.json": {
+   "bytes": 611452,
+   "sha256": "74e5fe0e4bf6971e969c1557848eb55508da4eb4ffe036ad040c1bd20a02ed5f"
+  },
+  "data/wow_classic_beta/1.60.1.70334/item_hotfixes.enUS.json": {
+   "bytes": 539048,
+   "sha256": "b7861a61726d5d9badf926d4bfec96abc60fa7d80b86f3c0fbed93c473945146"
+  },
+  "data/wow_classic_beta/1.60.1.70334/item_uses.json": {
+   "bytes": 1338,
+   "sha256": "be3422d91f219555945b7451edceecd3f0efb9951af39a70906763f04c5d63a5"
+  },
+  "data/wow_classic_beta/1.60.1.70334/loot.json": {
+   "bytes": 53661,
+   "sha256": "443a2753d2cc6c8a72ccc93312027fa9367562600a76b47e524b4dac74fb6a1e"
+  },
+  "data/wow_classic_beta/1.60.1.70334/npcs.json": {
+   "bytes": 26287,
+   "sha256": "5153933e40c4d9b4fabf50f7a61b99f246b44e45aa5067160919e6b5a921708d"
+  },
+  "data/wow_classic_beta/1.60.1.70334/object_details.enUS.json": {
+   "bytes": 316996,
+   "sha256": "1219ddf1683236bd2b1d9dd8945e6b56afaac41e49f318bb0644b5d8ea54ff72"
+  },
+  "data/wow_classic_beta/1.60.1.70334/objectives.json": {
+   "bytes": 24440,
+   "sha256": "cf47d9c25caaacdfcdcde89843c03230dcce5f78a9effd0bccfd7a4b986afd01"
+  },
+  "data/wow_classic_beta/1.60.1.70334/quest_scan.json": {
+   "bytes": 3969,
+   "sha256": "f3c51f8d4fdf34e6187c72106dc63c237d86e566f216cd1354cbf8c8bba99d9a"
+  },
+  "data/wow_classic_beta/1.60.1.70334/quests.enUS.json": {
+   "bytes": 199787,
+   "sha256": "672abdb9f055a133056d6f4e3e283c71f331512b305d803031af763fd00659e9"
+  },
+  "data/wow_classic_beta/1.60.1.70334/texts.enUS.json": {
+   "bytes": 36157,
+   "sha256": "252bddb46c98deec8307de01e93ee9f92d42f3ff21e0ad082468809d2b33ddd1"
+  },
+  "data/wow_classic_beta/1.60.1.70334/trainers.json": {
+   "bytes": 70837,
+   "sha256": "b5a1fa1c82a6b1245a096a64dcb956c8a457219f05ecf205f6ed518f894e715c"
+  },
+  "data/wow_classic_beta/1.60.1.70334/turn_ins.json": {
+   "bytes": 7839,
+   "sha256": "3eabc1c88c06aac3b7253b8dac9d4d479a1772cee973a2c2adafbbc8ac2e44a6"
+  },
+  "data/wow_classic_beta/1.60.1.70334/vendors.json": {
+   "bytes": 16485,
+   "sha256": "495b2bcf72c670996df6d8ae6cdc0c9820c2b98016e367722758842b5215403a"
+  },
+  "data/wow_classic_beta/1.60.1.70338/barber.json": {
+   "bytes": 148952,
+   "sha256": "cf3cb29756bc15880525d0f2a99168f3a1737ee8ef77b8e0d784d6e1c3d5bdab"
+  },
+  "data/wow_classic_beta/1.60.1.70338/broadcast_text.enUS.json": {
+   "bytes": 31592,
+   "sha256": "4e327c3736116629c3b82a918dc4fc2516efb23d77ecf107f25b2d5d301ad507"
+  },
+  "data/wow_classic_beta/1.60.1.70338/creature_details.enUS.json": {
+   "bytes": 1520688,
+   "sha256": "cae15ee263ddef42f9d5133a79b23d9865e62ed8495d171eee343b074140295a"
+  },
+  "data/wow_classic_beta/1.60.1.70338/creatures.json": {
+   "bytes": 743487,
+   "sha256": "576491c111697a7322e09569469e6768719df722638901dcbfbe088e00a7a617"
+  },
+  "data/wow_classic_beta/1.60.1.70338/durability.json": {
+   "bytes": 18141,
+   "sha256": "f3803234a3e6d024cc4127157a35b27a2429a3f7b034eb3164eab527ee8571ca"
+  },
+  "data/wow_classic_beta/1.60.1.70338/encounters.json": {
+   "bytes": 15025,
+   "sha256": "75a5175fc4d26abcd38acefb9a3b9b3f1e1036e5bf409ec741da4e42201df4bf"
+  },
+  "data/wow_classic_beta/1.60.1.70338/flights.json": {
+   "bytes": 19897,
+   "sha256": "b798520b961210b52663f685a6ae8c96599ffdb3426b6f397d63ba8385a6b406"
+  },
+  "data/wow_classic_beta/1.60.1.70338/game_rules.json": {
+   "bytes": 21021,
+   "sha256": "097e4f8137625f58524e5c21aeb8a7fc0ba97b640569387eaa55416faf4d63dc"
+  },
+  "data/wow_classic_beta/1.60.1.70338/hotfixes.enUS.json": {
+   "bytes": 720877,
+   "sha256": "6cd899273678ad43733759432f37de32c7d7ee739e4d4e6908d4377802128fa8"
+  },
+  "data/wow_classic_beta/1.60.1.70338/item_hotfixes.enUS.json": {
+   "bytes": 546328,
+   "sha256": "3f07a7cb6e3de22ce222004e8d5151a78b0277d29ca75c7612e97eca8d781aaf"
+  },
+  "data/wow_classic_beta/1.60.1.70338/item_uses.json": {
+   "bytes": 6772,
+   "sha256": "03576ef4d274a97a20c788db2daa2611eac0b3f663f473f41b6ea81c0a1e5dcc"
+  },
+  "data/wow_classic_beta/1.60.1.70338/loot.json": {
+   "bytes": 561132,
+   "sha256": "f0071b3120a869aaa7aae0b8189d9db0a7b7a3e42d62198bae4df163bdd1ea68"
+  },
+  "data/wow_classic_beta/1.60.1.70338/npcs.json": {
+   "bytes": 321220,
+   "sha256": "c78cac80388f57ba6a70148b888b4ce31b0c36c1a12b8de223733238cd88b439"
+  },
+  "data/wow_classic_beta/1.60.1.70338/object_details.enUS.json": {
+   "bytes": 1270257,
+   "sha256": "5500c5fcf6fd49baf23cd6786fc051988c6f51cad9b0c9c4391da5ce4dc221ed"
+  },
+  "data/wow_classic_beta/1.60.1.70338/objectives.json": {
+   "bytes": 144232,
+   "sha256": "476c3af5528f9f90566a707e6c3940af91056a249d6c83509d13579ffaacad1a"
+  },
+  "data/wow_classic_beta/1.60.1.70338/quest_scan.json": {
+   "bytes": 434071,
+   "sha256": "75d05bd8d2efd58e722d0bce368b7c1467cb19915cd6cbb86d728e12c95feec0"
+  },
+  "data/wow_classic_beta/1.60.1.70338/quests.enUS.json": {
+   "bytes": 3068622,
+   "sha256": "c366dc64f47807c25f820eee9a126b5d48363723f6bfbba733080fab55d75126"
+  },
+  "data/wow_classic_beta/1.60.1.70338/stat_scan.enUS.json": {
+   "bytes": 67543,
+   "sha256": "6f3fc238b24cb4cd888844dea9c3471205007ab6061572e951bb1f1b8cf785e0"
+  },
+  "data/wow_classic_beta/1.60.1.70338/talent_scan.enUS.json": {
+   "bytes": 1512680,
+   "sha256": "437efe8af98a922cd6ee8a3dd2c42ded1cd118dee7505cfe78bc58936ee8fd26"
+  },
+  "data/wow_classic_beta/1.60.1.70338/texts.enUS.json": {
+   "bytes": 409284,
+   "sha256": "097c0cf1d040d439e39d3d773630970622553ccf780eb818a8b77fe1985e8fe9"
+  },
+  "data/wow_classic_beta/1.60.1.70338/tooltip_scan.enUS.json": {
+   "bytes": 826682,
+   "sha256": "bb3c28c9679cf2bad98dc102f7c93c67d8592268bae3784cceddb1ec8b096ac4"
+  },
+  "data/wow_classic_beta/1.60.1.70338/trainers.json": {
+   "bytes": 473442,
+   "sha256": "2fc790670e831b7aa63d9c10e9bfb3eb91fdafbba0ce29259a7902da50465960"
+  },
+  "data/wow_classic_beta/1.60.1.70338/turn_ins.json": {
+   "bytes": 116809,
+   "sha256": "471a31886c092bafba746bf353082046b9644a9ad1c1ffedcbdb286968dff20b"
+  },
+  "data/wow_classic_beta/1.60.1.70338/vendors.json": {
+   "bytes": 195576,
+   "sha256": "6c061253e3eba03b76d2d1f983b1ba9ab6abae701cac217d144298d8edd8b898"
+  },
+  "data/wow_classic_beta/1.60.1.70374/barber.json": {
+   "bytes": 25393,
+   "sha256": "79d68f57953b6ed2c72721a015ea04cb35af71d3251ba458c00e29525592002c"
+  },
+  "data/wow_classic_beta/1.60.1.70374/broadcast_text.enUS.json": {
+   "bytes": 8530,
+   "sha256": "a718be4e0810a8880641e3f245e2fe39dc0a95da7bf9dee0bacd5e0feb88c49a"
+  },
+  "data/wow_classic_beta/1.60.1.70374/character_stats.json": {
+   "bytes": 7972,
+   "sha256": "7e45d5d3d7b092772ba4580e6fd1721621460c6fd27f83e8441e44bbdff30f62"
+  },
+  "data/wow_classic_beta/1.60.1.70374/creature_details.enUS.json": {
+   "bytes": 284247,
+   "sha256": "9eb595c6ca3902fd04423c21c6c4a93605271df70735e66896f7ee3f691e5735"
+  },
+  "data/wow_classic_beta/1.60.1.70374/creatures.json": {
+   "bytes": 90255,
+   "sha256": "ad175aa3bb5144fa9b93f9bfa3bf44669d04aeef55f2ff991e1086ee9dcccf4a"
+  },
+  "data/wow_classic_beta/1.60.1.70374/durability.json": {
+   "bytes": 6642,
+   "sha256": "f305d47c8664115e44e5c9b632dfcabc9bc19f530dde9c1437dfc4ff06868560"
+  },
+  "data/wow_classic_beta/1.60.1.70374/encounters.json": {
+   "bytes": 1096,
+   "sha256": "ea3708e009e8a2c7865cb4edf787d8d058b840abdb160947df16ae1a21063713"
+  },
+  "data/wow_classic_beta/1.60.1.70374/game_rules.json": {
+   "bytes": 12022,
+   "sha256": "53b4c97d483d6804411a1aadd1619fe3a1957c86de91fd27ab2fc065a7c0ec4d"
+  },
+  "data/wow_classic_beta/1.60.1.70374/hotfixes.enUS.json": {
+   "bytes": 726195,
+   "sha256": "210e40d013a79495ed4581d1619436e29ef36fc35f6998c78d32af503eaa30e9"
+  },
+  "data/wow_classic_beta/1.60.1.70374/hunter_pets.json": {
+   "bytes": 2499,
+   "sha256": "33bc02dcb8a67d77c9b0ca73d35890f1bf4d4a411f82cbe28766488e3d28eba8"
+  },
+  "data/wow_classic_beta/1.60.1.70374/item_hotfixes.enUS.json": {
+   "bytes": 544597,
+   "sha256": "3abd3f2c2a47f4d62212f7d8b4f73c4ed2f14a8f994d8066c2770d05692ccde3"
+  },
+  "data/wow_classic_beta/1.60.1.70374/item_uses.json": {
+   "bytes": 3755,
+   "sha256": "505e17a10086ab19f8476ee3def85a42d4eaff12fb06496cc3afcc9fe9fe9673"
+  },
+  "data/wow_classic_beta/1.60.1.70374/loot.json": {
+   "bytes": 79180,
+   "sha256": "705d512ede92862e105f97ee29aacaadd687b825af46bea8143c21da62a87d12"
+  },
+  "data/wow_classic_beta/1.60.1.70374/npcs.json": {
+   "bytes": 68601,
+   "sha256": "1e2256eb5c96bd26cc6e08c2b26f645631072714c1c411365a0342953ea8c395"
+  },
+  "data/wow_classic_beta/1.60.1.70374/object_details.enUS.json": {
+   "bytes": 212380,
+   "sha256": "1b6082a7a48d0a2b4a675bdd3d8361c1f3172a5cab857b1d8eb65e21db39f232"
+  },
+  "data/wow_classic_beta/1.60.1.70374/objectives.json": {
+   "bytes": 34099,
+   "sha256": "168989e42bba0b1c14a71d8803080ca3a567211cd0d224767d37fd792c3a225c"
+  },
+  "data/wow_classic_beta/1.60.1.70374/quest_scan.json": {
+   "bytes": 358538,
+   "sha256": "f4211a6e0802d17f88316defc1c9fbed229996cbd85bb5b043d7d0e524cda6c9"
+  },
+  "data/wow_classic_beta/1.60.1.70374/quests.enUS.json": {
+   "bytes": 2585689,
+   "sha256": "b9743bde1e55d302ccfb962048b8615ec3f0e3aeb65131bc6db7ca39d08091a1"
+  },
+  "data/wow_classic_beta/1.60.1.70374/rank_scan.enUS.json": {
+   "bytes": 8121,
+   "sha256": "39e4fddaf30d241d2c19efed9e66596f63a0e2e94796e6040e9d246191e5912a"
+  },
+  "data/wow_classic_beta/1.60.1.70374/stat_scan.enUS.json": {
+   "bytes": 66002,
+   "sha256": "df255914291652fa753b487315d071f224f74849c4c5e6a36380e238bbd2c2e5"
+  },
+  "data/wow_classic_beta/1.60.1.70374/talent_scan.enUS.json": {
+   "bytes": 1504244,
+   "sha256": "94823683a97cc1c2c93862df809b91d128a7e5991f8a493543277177c1f26812"
+  },
+  "data/wow_classic_beta/1.60.1.70374/texts.enUS.json": {
+   "bytes": 35744,
+   "sha256": "8cdcea0764cdf60af38541d8725669c1c756db71fffbeeaf5b7e3f2ad0d46687"
+  },
+  "data/wow_classic_beta/1.60.1.70374/tooltip_scan.enUS.json": {
+   "bytes": 805011,
+   "sha256": "158ae62609c3946d5430ad445c6a754e25d8641a165c4c1c976e314768e4c3f4"
+  },
+  "data/wow_classic_beta/1.60.1.70374/trainers.json": {
+   "bytes": 79109,
+   "sha256": "4d157c7285919586e10cdab55ccdfefddcdc6fe1e3b6c2a6913f3c62bf069e3f"
+  },
+  "data/wow_classic_beta/1.60.1.70374/turn_ins.json": {
+   "bytes": 10285,
+   "sha256": "32e88c1e6492fcdd7684ecdc8691e5d9899e80519d959fc03af844ca9d8fd8a4"
+  },
+  "data/wow_classic_beta/1.60.1.70374/vendors.json": {
+   "bytes": 18836,
+   "sha256": "f4a26cbe634bfec3298cbb4d3933a6713ab6e3da9a6ef42becfe40496ae44696"
+  },
+  "data/wow_classic_beta/1.60.1.70425/broadcast_text.enUS.json": {
+   "bytes": 16615,
+   "sha256": "81a11e0d9834393dadaf0e9b0297747ae7714370665d08c5a7fd347efb6e0ae5"
+  },
+  "data/wow_classic_beta/1.60.1.70425/character_stats.json": {
+   "bytes": 39065,
+   "sha256": "7d222167943e990cd67ed323e66f696d958d0aa0b8d56759f4a45cdc8a30506c"
+  },
+  "data/wow_classic_beta/1.60.1.70425/creature_details.enUS.json": {
+   "bytes": 403476,
+   "sha256": "7693e004bd2edca75557dcf6d3e5f2ac3a17b433fa6ffb566c0f6ffedcdefeb2"
+  },
+  "data/wow_classic_beta/1.60.1.70425/creatures.json": {
+   "bytes": 101482,
+   "sha256": "7ed5ef1431e4fc7e8add8770dcf1752560d575d80369d9eb22804050b9fc0a79"
+  },
+  "data/wow_classic_beta/1.60.1.70425/durability.json": {
+   "bytes": 7298,
+   "sha256": "91e6e05bfc92afc86c5a5b9f0d6e35b63c74fb96644ec33184dc820306d0b935"
+  },
+  "data/wow_classic_beta/1.60.1.70425/flights.json": {
+   "bytes": 5368,
+   "sha256": "e698bb1c5638d5af2c17b42fbbd8f16d2e9d2ec931836caa33049bf56a785a88"
+  },
+  "data/wow_classic_beta/1.60.1.70425/game_rules.json": {
+   "bytes": 13130,
+   "sha256": "3b0f8c3c556587a237416919ea5156de447240c76337d71bd40d1bbe312dbba9"
+  },
+  "data/wow_classic_beta/1.60.1.70425/hotfixes.enUS.json": {
+   "bytes": 767450,
+   "sha256": "8b19bce1226a5748d62c3fd7048421aa831830108ca8953d0a443cd331ee4f1c"
+  },
+  "data/wow_classic_beta/1.60.1.70425/hunter_pets.json": {
+   "bytes": 1941,
+   "sha256": "576c011b093e04adf60652360812708882264764ce8b87edc340062448d2cb2a"
+  },
+  "data/wow_classic_beta/1.60.1.70425/item_hotfixes.enUS.json": {
+   "bytes": 546884,
+   "sha256": "bf80273a91780968d5d58088da52d43eda39bb3737e5b791bbc2e13f8687a3a1"
+  },
+  "data/wow_classic_beta/1.60.1.70425/loot.json": {
+   "bytes": 88130,
+   "sha256": "faef9e2aa35b03bb469d40b1fe03b3b25c2c9c044261b97fd47755081d2639fd"
+  },
+  "data/wow_classic_beta/1.60.1.70425/npcs.json": {
+   "bytes": 82607,
+   "sha256": "e75c46768232ffa153182f05ad97eb582d2604cf00fcf323ded9d2418d4e2a13"
+  },
+  "data/wow_classic_beta/1.60.1.70425/object_details.enUS.json": {
+   "bytes": 315197,
+   "sha256": "c651651708d85e78a88be4093f5b367e0e682b465edfd7cbe85055b3085d6b18"
+  },
+  "data/wow_classic_beta/1.60.1.70425/objectives.json": {
+   "bytes": 26939,
+   "sha256": "18a5f84e3e29b055bf99ba99a3b1ac2eca7b474d945702da0a660791c5d13dec"
+  },
+  "data/wow_classic_beta/1.60.1.70425/quest_scan.json": {
+   "bytes": 416225,
+   "sha256": "db3fc40fc81ba76103d4cba00ade5fb978aae0cd729f7eb981ed79f90453a00d"
+  },
+  "data/wow_classic_beta/1.60.1.70425/quests.enUS.json": {
+   "bytes": 2783459,
+   "sha256": "84be871247e9e2d3fb0c62dccca34c4d9942865ca2d5502307a87b01dc54a919"
+  },
+  "data/wow_classic_beta/1.60.1.70425/texts.enUS.json": {
+   "bytes": 43443,
+   "sha256": "34ba9a673ff7b9d204c735af254551f327323b3df4335a768e4ab8584f443df9"
+  },
+  "data/wow_classic_beta/1.60.1.70425/trainers.json": {
+   "bytes": 148737,
+   "sha256": "16e8257aab8a975de69a1fb9a7de8c2af45eaa473f5acd698c4c93b3f4a909ad"
+  },
+  "data/wow_classic_beta/1.60.1.70425/turn_ins.json": {
+   "bytes": 16995,
+   "sha256": "202ef2bbafe8efe324741b8dc649da5f9ed2e41a1c973fe454c70e4e4473e830"
+  },
+  "data/wow_classic_beta/1.60.1.70425/vendors.json": {
+   "bytes": 61685,
+   "sha256": "92adc5339bf9a357f9114808a2efc8202c2b8b7e78cc19682fd5367185214660"
+  },
+  "data/wow_classic_beta/1.60.1.70450/barber.json": {
+   "bytes": 49492,
+   "sha256": "382e907175d44e1b0527c19fb6a4fe54db16d640aed41bc2223d9bcadcd8d694"
+  },
+  "data/wow_classic_beta/1.60.1.70450/broadcast_text.enUS.json": {
+   "bytes": 38588,
+   "sha256": "7cd7be4e79e5b2c07eb9dffd8878bfe10cdd07fe495148fc336477682f477f9c"
+  },
+  "data/wow_classic_beta/1.60.1.70450/character_stats.json": {
+   "bytes": 104682,
+   "sha256": "838b29d9253139f6d18ae7362cf8fd38ddc60d3acfee0cbf18222b7a4cc85fab"
+  },
+  "data/wow_classic_beta/1.60.1.70450/creature_details.enUS.json": {
+   "bytes": 969085,
+   "sha256": "4248cc0acaf6eedfc9aa5680dc89809d858b47eac2bab8ac335b1ea9ce0a4e03"
+  },
+  "data/wow_classic_beta/1.60.1.70450/creatures.json": {
+   "bytes": 229461,
+   "sha256": "ca2a0502537d1cdf9d503bd050c7b96a949a518dfd33e140f20bc4310f150181"
+  },
+  "data/wow_classic_beta/1.60.1.70450/durability.json": {
+   "bytes": 11836,
+   "sha256": "ad61345048fb943ae4bf7d06811ff98fb2fb306c556bd623ba84dda57830878f"
+  },
+  "data/wow_classic_beta/1.60.1.70450/flights.json": {
+   "bytes": 5097,
+   "sha256": "165b65f1c7d7d3da2d1c1c2ab0e3cf3d5bc1c1d8ba7cffef17d0e4afc74b37a8"
+  },
+  "data/wow_classic_beta/1.60.1.70450/game_rules.json": {
+   "bytes": 17543,
+   "sha256": "728d8d303ed5aff6d8ae7dd735e710b346b997d04f21f7688eacaed4fd6d3a9c"
+  },
+  "data/wow_classic_beta/1.60.1.70450/hotfixes.enUS.json": {
+   "bytes": 1229616,
+   "sha256": "faf7990f76f844a283e174054cde2a6c85095139fe0ecf52dbd8b4112b3d2289"
+  },
+  "data/wow_classic_beta/1.60.1.70450/item_hotfixes.enUS.json": {
+   "bytes": 582916,
+   "sha256": "0a6d90410354f765fd4bc7e5114d93994ec130da872876aed69d1165be02aca5"
+  },
+  "data/wow_classic_beta/1.60.1.70450/item_uses.json": {
+   "bytes": 2443,
+   "sha256": "4576a54d9aa1c6272b0f4871876d4edcaecef8a6a5c52cc46a21261200e33e6d"
+  },
+  "data/wow_classic_beta/1.60.1.70450/loot.json": {
+   "bytes": 228809,
+   "sha256": "6128bc6b18b21ca62ed4ae784b8f3588ea718d6bfc864adc771147127f4b520c"
+  },
+  "data/wow_classic_beta/1.60.1.70450/npcs.json": {
+   "bytes": 166825,
+   "sha256": "d73c15b9b03dea93d768e41067346fd6d446023482b1a2d44e361eb802db14e9"
+  },
+  "data/wow_classic_beta/1.60.1.70450/object_details.enUS.json": {
+   "bytes": 893717,
+   "sha256": "a8fea187c1409c11d1a1beaddef65aa62b2a9636065e7c37db65214cb8c40f0d"
+  },
+  "data/wow_classic_beta/1.60.1.70450/objectives.json": {
+   "bytes": 80200,
+   "sha256": "3454f858d5360c03cebe17e6f899b4cb9b6fbd5bd69fabe9b152980b0bf508d6"
+  },
+  "data/wow_classic_beta/1.60.1.70450/probes.json": {
+   "bytes": 584,
+   "sha256": "f40c16805c8aba775587c9b7819fb641f9c880e504853d69f62913ea86b4aa1e"
+  },
+  "data/wow_classic_beta/1.60.1.70450/quest_scan.json": {
+   "bytes": 487707,
+   "sha256": "13cbb064cbe761101ee8711f8cf7674d3d38bbe2c3cc1f7170e8b15dbc9e62b0"
+  },
+  "data/wow_classic_beta/1.60.1.70450/quests.enUS.json": {
+   "bytes": 3092480,
+   "sha256": "5f8ededc65c514c79da12c7d2719d3516e0ca42fd8637857c3f285f9c6255fb7"
+  },
+  "data/wow_classic_beta/1.60.1.70450/rank_scan.enUS.json": {
+   "bytes": 26953,
+   "sha256": "52492145452a5750e9926ea1c00272fb7184bdeb933ea961b587465de4c82587"
+  },
+  "data/wow_classic_beta/1.60.1.70450/stat_scan.enUS.json": {
+   "bytes": 67008,
+   "sha256": "00443557b91183ecdcb6aaa87385c5884300d18c91c1ae6b0db8e82a3b293db1"
+  },
+  "data/wow_classic_beta/1.60.1.70450/talent_scan.enUS.json": {
+   "bytes": 1522054,
+   "sha256": "7d8107c7d5f5adeb24057fa9b90a5608838f79682ade8cdf74e73fe791cc74ac"
+  },
+  "data/wow_classic_beta/1.60.1.70450/texts.enUS.json": {
+   "bytes": 109653,
+   "sha256": "0893ef7ab6b7f6e7a10086a81caa9ede1794684f5c0810fedfe7f1f1a89fec6f"
+  },
+  "data/wow_classic_beta/1.60.1.70450/tooltip_scan.enUS.json": {
+   "bytes": 830086,
+   "sha256": "506baccbda7744ec83b254417196e7cde87044a6ffd0970c463334dfe4a36381"
+  },
+  "data/wow_classic_beta/1.60.1.70450/trainers.json": {
+   "bytes": 176859,
+   "sha256": "c653c95337039076e9bc173f10476ecc591dc9f866b20fd8c141e4b2ba3357ed"
+  },
+  "data/wow_classic_beta/1.60.1.70450/turn_ins.json": {
+   "bytes": 41730,
+   "sha256": "d67c6840930b01c34ce9ffd24c6d2efa79965725bfd2cf9b57f8fba9af11e8ea"
+  },
+  "data/wow_classic_beta/1.60.1.70450/vendors.json": {
+   "bytes": 113266,
+   "sha256": "e6cc22ac32af209f2130d0133b1d2e0dec022669fe6a9b74f2fe99304196e5e2"
+  },
+  "data/wow_classic_beta/1.60.1.70532/broadcast_text.enUS.json": {
+   "bytes": 10687,
+   "sha256": "1ba7f9d1174a78f38a1e0a20fca8597e84e9455e4c9c117eaeee7f96bb959606"
+  },
+  "data/wow_classic_beta/1.60.1.70532/character_stats.json": {
+   "bytes": 46434,
+   "sha256": "f93d090738e237954da4b0846083e20609512c5a68782ab0234e20624e0eeeb8"
+  },
+  "data/wow_classic_beta/1.60.1.70532/creature_details.enUS.json": {
+   "bytes": 37425,
+   "sha256": "ffc5b3df5f9fb8717fc1fa69494755b6c7641691c438050ac6b4715d7b63712e"
+  },
+  "data/wow_classic_beta/1.60.1.70532/creatures.json": {
+   "bytes": 36805,
+   "sha256": "5f6ba235bc3c0cc30cb18bac34737f0564b55717266dac7fb7ec3a8878c1efb7"
+  },
+  "data/wow_classic_beta/1.60.1.70532/durability.json": {
+   "bytes": 5932,
+   "sha256": "10620114a7536aa6aa219049b56193afc51c98722920f5446501ae0e1719cd8b"
+  },
+  "data/wow_classic_beta/1.60.1.70532/flights.json": {
+   "bytes": 3028,
+   "sha256": "92af18cb03e845e367d86e2ba672a4916525016877a64e0f77a5f564811ac57e"
+  },
+  "data/wow_classic_beta/1.60.1.70532/game_rules.json": {
+   "bytes": 10174,
+   "sha256": "2b86b481fbb938d5a5b60f83d9e6b2380ebeb2d4cee4e5a8c0b44c5d92306f57"
+  },
+  "data/wow_classic_beta/1.60.1.70532/hotfixes.enUS.json": {
+   "bytes": 1500418,
+   "sha256": "e36efbbe500449c53c2553d0b4794cad83369244a23fb0ae96b544d0dbad00e1"
+  },
+  "data/wow_classic_beta/1.60.1.70532/item_hotfixes.enUS.json": {
+   "bytes": 578200,
+   "sha256": "b05478ecb9d95a86dcddbe65e13c20a6d04f0afd86b94a2bfaae9bf1fa4fd159"
+  },
+  "data/wow_classic_beta/1.60.1.70532/loot.json": {
+   "bytes": 60611,
+   "sha256": "ff6776f0e5afb876103b96a0d1839c18ba809b64a61fb7fd310837349ba848f9"
+  },
+  "data/wow_classic_beta/1.60.1.70532/npcs.json": {
+   "bytes": 12143,
+   "sha256": "4cea3ce6211cc9a7102d0c5715ddf0fa6de852bf418b9a5905c8860380972118"
+  },
+  "data/wow_classic_beta/1.60.1.70532/object_details.enUS.json": {
+   "bytes": 71698,
+   "sha256": "05edd5cc4e57a4dafaf69508c2a6d668f365b21b4188f25e6c76364833f42801"
+  },
+  "data/wow_classic_beta/1.60.1.70532/objectives.json": {
+   "bytes": 5094,
+   "sha256": "2b2005a6982dcda864849c019f357286912eeab435838ca24a1058fa79a0f395"
+  },
+  "data/wow_classic_beta/1.60.1.70532/probes.json": {
+   "bytes": 614,
+   "sha256": "ebe6af82b860c3af9d0a966a7af3ffcf4f2828fc64a65b6175d54bd359cc5d1d"
+  },
+  "data/wow_classic_beta/1.60.1.70532/quest_scan.json": {
+   "bytes": 218340,
+   "sha256": "c8899a92218172e1980a9c8e9f0750abb5b02817d2dc27ea4902c0b54d5809e6"
+  },
+  "data/wow_classic_beta/1.60.1.70532/quests.enUS.json": {
+   "bytes": 641608,
+   "sha256": "e5e35261906729422136c2df84e076a99a4e9521e8ab14566c73637bdc3c6f3c"
+  },
+  "data/wow_classic_beta/1.60.1.70532/rank_scan.enUS.json": {
+   "bytes": 7038,
+   "sha256": "e45fe3bd79884e52f528f357734e1270e25db5f8fefbe4d71ed3b50c6fcc7a5a"
+  },
+  "data/wow_classic_beta/1.60.1.70532/stat_scan.enUS.json": {
+   "bytes": 67652,
+   "sha256": "f35376d19bbda54294fad008eefba65c07175439ac6c16ad406db94250bc2dde"
+  },
+  "data/wow_classic_beta/1.60.1.70532/talent_scan.enUS.json": {
+   "bytes": 1484068,
+   "sha256": "f29a0041bf563e4ae36f7f1b566eb1caa76a3274ec3d10b095b0b9c5b3a54bee"
+  },
+  "data/wow_classic_beta/1.60.1.70532/texts.enUS.json": {
+   "bytes": 6260,
+   "sha256": "eedbf8873026dbf271f52407635876e55124097431f67be689dd8ac73ba277ee"
+  },
+  "data/wow_classic_beta/1.60.1.70532/tooltip_scan.enUS.json": {
+   "bytes": 788958,
+   "sha256": "77a9fd2b93fb34ca6c475afca9de628bf782a914a7b97d99214cc58a14a83616"
+  },
+  "data/wow_classic_beta/1.60.1.70532/trainers.json": {
+   "bytes": 3394,
+   "sha256": "d0d7c878f3ce5bfff606382085afed29b49f90828c1d48c026fccdf8d3ee732d"
+  },
+  "data/wow_classic_beta/1.60.1.70532/turn_ins.json": {
+   "bytes": 1253,
+   "sha256": "74dee4fb08b05c2c8280ba61cb741652f17f511cad13232de9f1a13dd318cc16"
+  },
+  "data/wow_classic_beta/1.60.1.70532/vendors.json": {
+   "bytes": 19842,
+   "sha256": "4af7a66ae2e516225049fa5470f43b32dddba242c44598f03b3a9328e3fb4f6a"
+  },
+  "data/wowf/1.60.1.70205/creatures.json": {
+   "bytes": 53951,
+   "sha256": "d280db273f61d077767c94e769df7aed9011a8380522fedc4b297e57e2f077d1"
+  },
+  "data/wowf/1.60.1.70205/flights.json": {
+   "bytes": 6125,
+   "sha256": "37d85618f4d0468c3a2197e4c07a54b97a405526937df09a147cb00c74430512"
+  },
+  "data/wowf/1.60.1.70205/item_uses.json": {
+   "bytes": 2387,
+   "sha256": "89b1c878de15a2a616556d69eeb8ca9b4e20fb1a72c299be1ef2ad496ca16f90"
+  },
+  "data/wowf/1.60.1.70205/loot.json": {
+   "bytes": 36898,
+   "sha256": "77c9a182def9deaf4453b9127bdb4fb7b1748142e66e830e035b409f053e2a14"
+  },
+  "data/wowf/1.60.1.70205/npcs.json": {
+   "bytes": 14260,
+   "sha256": "39475f6f55c87bdbe0ca66e1fe6dab51b297b376c0ac5b538586b95e80a16eea"
+  },
+  "data/wowf/1.60.1.70205/objectives.json": {
+   "bytes": 12583,
+   "sha256": "33f26fc9cae2afa45b2f81fb69767d202f530829441a05afc5902ca01092cd20"
+  },
+  "data/wowf/1.60.1.70205/texts.enUS.json": {
+   "bytes": 15985,
+   "sha256": "a105cfe9fed666ddee70a21550d5162415a5c0fd6fdb913e608a647ebe40aec6"
+  },
+  "data/wowf/1.60.1.70205/trainers.json": {
+   "bytes": 42039,
+   "sha256": "e849ce929670674f2ffcf8ed2c217b7143f53d3d493a81cbd97a3b43ff4d549f"
+  },
+  "data/wowf/1.60.1.70205/turn_ins.json": {
+   "bytes": 6515,
+   "sha256": "783d39c0160e139618fe8e84f3d6a97a02b86dc788a72e8ab068a3fb6e148ad6"
+  },
+  "data/wowf/1.60.1.70205/vendors.json": {
+   "bytes": 12646,
+   "sha256": "180f968d727ce30b25df296e5075b96a9fb333e693b1f62cb19b44ab2b93bd08"
+  },
+  "data/wowf/1.60.1.70291/creatures.json": {
+   "bytes": 17596,
+   "sha256": "c44abf279cbb07f1d299053df070b0ca045dc277a1cd6bfaa625cff119c2632a"
+  },
+  "data/wowf/1.60.1.70291/flights.json": {
+   "bytes": 1272,
+   "sha256": "1f5ce6fb6b21aa096967be8f4d96bf3975b1a52268f18be5153642aa46886099"
+  },
+  "data/wowf/1.60.1.70291/game_rules.json": {
+   "bytes": 9473,
+   "sha256": "62e1a93c714fe155237d88331516c67b2c0be177334d1e25fad268552ae93d12"
+  },
+  "data/wowf/1.60.1.70291/loot.json": {
+   "bytes": 8590,
+   "sha256": "136a059dbfa11a5bbc5f2a412b7bc4f04c8e3cbe4004bda7b38dc19405489a1f"
+  },
+  "data/wowf/1.60.1.70291/npcs.json": {
+   "bytes": 5536,
+   "sha256": "d6b6a30fbaa33626f5983461da13383e546753ac2f07992e570ebb9baff63924"
+  },
+  "data/wowf/1.60.1.70291/objectives.json": {
+   "bytes": 1807,
+   "sha256": "cc3d4fff476de5f88a55165ac5e176edfc161a4196d4e0c56462cec814a88167"
+  },
+  "data/wowf/1.60.1.70291/texts.enUS.json": {
+   "bytes": 9209,
+   "sha256": "4990eedc3588768644631aa8699556ba531025b38b5635c9101c4aae1626cfe7"
+  },
+  "data/wowf/1.60.1.70291/trainers.json": {
+   "bytes": 55172,
+   "sha256": "6827bd2cbd8c259b8c86019d240e4bbf2c3944cf7f695af699d7942be0836d63"
+  },
+  "data/wowf/1.60.1.70291/turn_ins.json": {
+   "bytes": 3777,
+   "sha256": "8f2c26c7ee7452bcddc8373fa7d418b652f12354d356a1abc5d3b94bc7b524aa"
+  },
+  "data/wowf/1.60.1.70291/vendors.json": {
+   "bytes": 3831,
+   "sha256": "34e5fc2bbad341747e3a3213b2a8b37d4440b25766c8e8695793d96838e796b6"
+  },
+  "data/wowf/1.60.1.70334/creatures.json": {
+   "bytes": 56899,
+   "sha256": "bc74d2fbd273cb0e1cdd3eb67aa08d669bcf545a30bb6845b7b7ef237303289e"
+  },
+  "data/wowf/1.60.1.70334/flights.json": {
+   "bytes": 2641,
+   "sha256": "1e743b13e9e51267f0e8f48feea2118153e9dc20e4c796fe7e10579cadd3e59e"
+  },
+  "data/wowf/1.60.1.70334/game_rules.json": {
+   "bytes": 10669,
+   "sha256": "1e1da0e65674b6d92b3c284d183536eadfa7e781ad42ea318a1e0ab3369ef551"
+  },
+  "data/wowf/1.60.1.70334/item_uses.json": {
+   "bytes": 1092,
+   "sha256": "85c712fc759193aef8be6e304dc1ac662b0bf6b0b354908502388689f017e986"
+  },
+  "data/wowf/1.60.1.70334/loot.json": {
+   "bytes": 43880,
+   "sha256": "a5cd84cea7a5a7e780a420a0ad1fec953fcf2ecfbb8fe06c64bb26be1cbcf350"
+  },
+  "data/wowf/1.60.1.70334/npcs.json": {
+   "bytes": 19116,
+   "sha256": "ed759dc3c65584d95f4b702543505107a4c0dbe1fd08dd06935fec9db4e89faf"
+  },
+  "data/wowf/1.60.1.70334/objectives.json": {
+   "bytes": 20017,
+   "sha256": "55a55fbfa7c600fcd1e9d38e3726b99a9f08cb2df8792fcfa652d37eb5843c11"
+  },
+  "data/wowf/1.60.1.70334/texts.enUS.json": {
+   "bytes": 28359,
+   "sha256": "a8d06d13164d54c352792503db404de6126f2aecd7039510e2f2608d0f0c26c1"
+  },
+  "data/wowf/1.60.1.70334/trainers.json": {
+   "bytes": 44600,
+   "sha256": "6916df845f775845980d1a6ec9bfccda6ef1d89c6fe3646f15df53f11f9890d2"
+  },
+  "data/wowf/1.60.1.70334/turn_ins.json": {
+   "bytes": 6959,
+   "sha256": "5c468bfd8e6c4ccfda7965108373ad9a771d1a0498fe8e696d6ab91808415d02"
+  },
+  "data/wowf/1.60.1.70334/vendors.json": {
+   "bytes": 13455,
+   "sha256": "ab89ae7db1351395a784e9f18ea1a3923dde05ba3ce32dba08c6967e191cef60"
+  },
+  "data/wowf/1.60.1.70338/creatures.json": {
+   "bytes": 100261,
+   "sha256": "4c7b359afba5a9be8a7d4391e49a996120cfb701abdd9b95050ac1dfc1985599"
+  },
+  "data/wowf/1.60.1.70338/flights.json": {
+   "bytes": 6280,
+   "sha256": "6719ebbc9a0309613339daf8940f81c39e153b831b95f8310045823810bbf872"
+  },
+  "data/wowf/1.60.1.70338/game_rules.json": {
+   "bytes": 10458,
+   "sha256": "7056d9786832d7d6acc87c076d0f69d3b284e668167ed3b0a4622655155f98eb"
+  },
+  "data/wowf/1.60.1.70338/item_uses.json": {
+   "bytes": 3090,
+   "sha256": "0c879f1bae5458c667095c983c3b2952d4a703a5066eb67b4d2707eb992bc4c9"
+  },
+  "data/wowf/1.60.1.70338/loot.json": {
+   "bytes": 86498,
+   "sha256": "1aa02a580fbc55c0804a027df9da9907101406d11a24bfaf26a03bae5835d6bc"
+  },
+  "data/wowf/1.60.1.70338/npcs.json": {
+   "bytes": 72171,
+   "sha256": "52062c8dca586d9d7cd7c558835c96946b8271917c9d636ec486591855c180e0"
+  },
+  "data/wowf/1.60.1.70338/objectives.json": {
+   "bytes": 29899,
+   "sha256": "3a1ded2cc98121a33b7619d041245fb472d795b6cd302f291f76dae2146c9a16"
+  },
+  "data/wowf/1.60.1.70338/texts.enUS.json": {
+   "bytes": 41526,
+   "sha256": "062f2c822c6b5f02efcd57739425fcb0aa7a867bf0df16793ec42de50150170d"
+  },
+  "data/wowf/1.60.1.70338/trainers.json": {
+   "bytes": 98975,
+   "sha256": "c333216a4ed64c761dc8b6a3d9e98e1438b33fe5eaf615135119d63616c4fd19"
+  },
+  "data/wowf/1.60.1.70338/turn_ins.json": {
+   "bytes": 16541,
+   "sha256": "0c2fbd21b19d3b701f5d24a481cfde851cc984efc95fdebf9a1dbc17acfdc2a5"
+  },
+  "data/wowf/1.60.1.70338/vendors.json": {
+   "bytes": 48918,
+   "sha256": "c29da4b685a050b2f850dba9d8fda0a545621552edc2ac0fca7f6445dbadf236"
+  },
+  "data/wowf/1.60.1.70374/creatures.json": {
+   "bytes": 62296,
+   "sha256": "52ead128fc2932a478d9f0a92c23b34279d11e89e68fc03184693a26bd9cdd08"
+  },
+  "data/wowf/1.60.1.70374/game_rules.json": {
+   "bytes": 10555,
+   "sha256": "639d9568c47fd5901f5af91e8a196cac1538d7614e6be1493d51fd16f9b65724"
+  },
+  "data/wowf/1.60.1.70374/item_uses.json": {
+   "bytes": 3743,
+   "sha256": "355af6fffc66943fab39b93559e5df7c1866b35222aff375ad33588f3932bd1c"
+  },
+  "data/wowf/1.60.1.70374/loot.json": {
+   "bytes": 77451,
+   "sha256": "993d181778ac4f460ec2ba91f595d646cbc1c8079bf602871cc3b95599786c99"
+  },
+  "data/wowf/1.60.1.70374/npcs.json": {
+   "bytes": 57402,
+   "sha256": "0670960ce400fe78453a526433232b1800c3547d4836e911a9176221cda7a3fc"
+  },
+  "data/wowf/1.60.1.70374/objectives.json": {
+   "bytes": 34087,
+   "sha256": "96cf3b377bf2354105561f9d5e08513d8074b9727194225a1c8a2b8b1b1d039a"
+  },
+  "data/wowf/1.60.1.70374/texts.enUS.json": {
+   "bytes": 26235,
+   "sha256": "10ac643b8d086df9ee99286bfda065415b7eb0442e0863a6927af6373606403e"
+  },
+  "data/wowf/1.60.1.70374/trainers.json": {
+   "bytes": 47044,
+   "sha256": "410c3bf0342577919afa605ba82161c519f04f00ea3e3e45dc8305ef31f7ed14"
+  },
+  "data/wowf/1.60.1.70374/turn_ins.json": {
+   "bytes": 9533,
+   "sha256": "e673cabc5da1e4fd1f0208c6503763322b5eea00d6da5236f7bd720e1bb0b4bf"
+  },
+  "data/wowf/1.60.1.70374/vendors.json": {
+   "bytes": 10964,
+   "sha256": "d7c70a7dd3bc393f5c94281e1f353e33e3b83bb0da027351a6fb67eb55586a97"
+  },
+  "data/wowf/1.60.1.70425/character_stats.json": {
+   "bytes": 16506,
+   "sha256": "ad29b3fd4c12e1ebcf32036f53db29037ac926663ecbbad48c423ce86a256317"
+  },
+  "data/wowf/1.60.1.70425/creatures.json": {
+   "bytes": 76305,
+   "sha256": "c2b0153fe90cf73168eaf0b0f9f40318ccd120a7168a4fd43d838ec7c11f92f8"
+  },
+  "data/wowf/1.60.1.70425/game_rules.json": {
+   "bytes": 10530,
+   "sha256": "28da214cb80f5f5af2eb7ab0beaea73ac49f4dfa340bac1b590b7691a1afe6e0"
+  },
+  "data/wowf/1.60.1.70425/loot.json": {
+   "bytes": 82887,
+   "sha256": "43139174a12238333015afe2b7c3f09f353226c4be4e675b0cfc28172fc3856f"
+  },
+  "data/wowf/1.60.1.70425/npcs.json": {
+   "bytes": 69776,
+   "sha256": "db09796e535d698a7c6bf328637623a75b6b47b61f56b7c1cb1729a63c27ec35"
+  },
+  "data/wowf/1.60.1.70425/objectives.json": {
+   "bytes": 24585,
+   "sha256": "115e1ce4fc1f539aeec90ca1865e62106ecfa1e5f6a06c0d42e771b019735ed1"
+  },
+  "data/wowf/1.60.1.70425/texts.enUS.json": {
+   "bytes": 34247,
+   "sha256": "a4b37a665778a2089a8e70bb11873d73f7a5b4488653f22dd4f1d742136acd96"
+  },
+  "data/wowf/1.60.1.70425/trainers.json": {
+   "bytes": 117013,
+   "sha256": "8c4c0983eda7e5757a7e59c45236f21517fd2cf7ffe184638bec8315bb4c54e8"
+  },
+  "data/wowf/1.60.1.70425/turn_ins.json": {
+   "bytes": 16654,
+   "sha256": "bbcb39576ef06b84239fd59b4516cbec59aa8edacb7e97e1e85d0eeade943785"
+  },
+  "data/wowf/1.60.1.70425/vendors.json": {
+   "bytes": 39529,
+   "sha256": "a32bf086fa290bfe9f26efa61eea9de48fa86f70c72cf832cc8ff3c10a205430"
+  },
+  "data/wowf/1.60.1.70450/character_stats.json": {
+   "bytes": 38816,
+   "sha256": "a8928149d3f5f9d6e880ff3d1deb2fff42b008243ac715935967f086687c3633"
+  },
+  "data/wowf/1.60.1.70450/creatures.json": {
+   "bytes": 162403,
+   "sha256": "7dd5eb4fcd991fa861d960c24ae1ce56f105c24e2b5e3a5c7f819e52d3ca3740"
+  },
+  "data/wowf/1.60.1.70450/flights.json": {
+   "bytes": 536,
+   "sha256": "9191ddf895649c26ad4600878eea482516525baee77e0f924aa50a0378995e11"
+  },
+  "data/wowf/1.60.1.70450/game_rules.json": {
+   "bytes": 12701,
+   "sha256": "6095459fb088c9b934340ec909b5f51e9db3cc34e3f1b3fe1215a267cc9f278c"
+  },
+  "data/wowf/1.60.1.70450/item_uses.json": {
+   "bytes": 2431,
+   "sha256": "6c5836d887f5a46a27089d06dd139b61acd45e3f576ddf82ffa73d10a5bd9abe"
+  },
+  "data/wowf/1.60.1.70450/loot.json": {
+   "bytes": 191263,
+   "sha256": "0f9db67d80ea999cecfb70ab44847d542a709155cae8f21320d69b5a56bc4d48"
+  },
+  "data/wowf/1.60.1.70450/npcs.json": {
+   "bytes": 140729,
+   "sha256": "5b33b3cf86272a4a4524be5006eba9ffe85433a17899f5992ecc51ee7ac4bc2a"
+  },
+  "data/wowf/1.60.1.70450/objectives.json": {
+   "bytes": 70490,
+   "sha256": "efa34da20fb4f95ea4c8d1de51314b786efb7683312538653fd2cf9bc064441f"
+  },
+  "data/wowf/1.60.1.70450/probes.json": {
+   "bytes": 572,
+   "sha256": "03dc5cecdd2ab9838bd829515789632801a7931dfd46d780320488523e4c234e"
+  },
+  "data/wowf/1.60.1.70450/texts.enUS.json": {
+   "bytes": 75644,
+   "sha256": "dbe5e2d01ece49ff8aaefda5777992ebc765e0b17b20669407af28f9f158a51d"
+  },
+  "data/wowf/1.60.1.70450/trainers.json": {
+   "bytes": 72384,
+   "sha256": "005f9a6fb1b3e784792a033e6f3e0fe9876a29834d1aa510fce3182c3747b8ff"
+  },
+  "data/wowf/1.60.1.70450/turn_ins.json": {
+   "bytes": 35958,
+   "sha256": "184c56fcc31f3d165825290fd80235e6ff61e58d0be1d4f29eed1187d6e7dc51"
+  },
+  "data/wowf/1.60.1.70450/vendors.json": {
+   "bytes": 67318,
+   "sha256": "30dd36ac21cbb70bc36d909c78fa16ad2a158814d848fb72be2ca89d50af1df0"
+  },
+  "data/wowf/1.60.1.70532/broadcast_text.enUS.json": {
+   "bytes": 8093,
+   "sha256": "ab24da75da57ca277e321bdfc9c307dc0f9e45f2c69b5728a7f250a8daa366da"
+  },
+  "data/wowf/1.60.1.70532/character_stats.json": {
+   "bytes": 11617,
+   "sha256": "f49992828b70b1856afabd33856814d75661059e740538a1857fb44bb250b1d0"
+  },
+  "data/wowf/1.60.1.70532/creature_details.enUS.json": {
+   "bytes": 5789,
+   "sha256": "2a6f7bdd958936193839fbcef7d0cbd3febcbfe48d8cf5a2e3c694122e516d59"
+  },
+  "data/wowf/1.60.1.70532/creatures.json": {
+   "bytes": 4939,
+   "sha256": "58566485e790709774a39af9e6a7185498d984e1ccebceb7f9005e9f55dbb9d2"
+  },
+  "data/wowf/1.60.1.70532/durability.json": {
+   "bytes": 1268,
+   "sha256": "a96009c89b7feabb47e742d9460efed5dccdfb3e5609d377e4868499e060b192"
+  },
+  "data/wowf/1.60.1.70532/game_rules.json": {
+   "bytes": 8517,
+   "sha256": "8eefdc83abbc56d8c4dc80b1b8e46772f7803dce3e00d7afe758989cbcf1da9e"
+  },
+  "data/wowf/1.60.1.70532/hotfixes.enUS.json": {
+   "bytes": 643683,
+   "sha256": "6681eccecc82aaec2c753f3842f324d0b1a4209dc5e0a454fbba472d384b5129"
+  },
+  "data/wowf/1.60.1.70532/item_hotfixes.enUS.json": {
+   "bytes": 181712,
+   "sha256": "fe59cea04f631a8566c1093fa2aa036cd950fd5217ee57e1d66a1e8ae32e361b"
+  },
+  "data/wowf/1.60.1.70532/loot.json": {
+   "bytes": 8411,
+   "sha256": "7a9fa2946c7e39eca0807e8bfba3713646fecdd81c63dd99828b0c7ce23cb302"
+  },
+  "data/wowf/1.60.1.70532/npcs.json": {
+   "bytes": 5422,
+   "sha256": "964e04ca4918ad79e7240ee019076cec2a46bace97791f1d88f58efd59cc4d21"
+  },
+  "data/wowf/1.60.1.70532/object_details.enUS.json": {
+   "bytes": 3899,
+   "sha256": "6d374be82514761bea4539673a39b664674c5b81af906c5b02ec8a2dec5ab21f"
+  },
+  "data/wowf/1.60.1.70532/objectives.json": {
+   "bytes": 2284,
+   "sha256": "53db17263dd9be5db942fb44a96faf6c322796cbbd1b7cf5b9e18a84870e6fad"
+  },
+  "data/wowf/1.60.1.70532/quests.enUS.json": {
+   "bytes": 587503,
+   "sha256": "a764178c9b48822ec62e244176eb929053a3baf7533da23b415ffff3bec8b32f"
+  },
+  "data/wowf/1.60.1.70532/stat_scan.enUS.json": {
+   "bytes": 66820,
+   "sha256": "c9aefb8a1cfbc1b7a2fee340af40366ec476914e1687632a438037f9ff49c78f"
+  },
+  "data/wowf/1.60.1.70532/talent_scan.enUS.json": {
+   "bytes": 1475073,
+   "sha256": "fa78674e3c73e015f7c0c22f325254d621651d204211e5ca854b72ab216ae651"
+  },
+  "data/wowf/1.60.1.70532/texts.enUS.json": {
+   "bytes": 2498,
+   "sha256": "eeb86efb748e375414ee4c6ab29fef53054dedd625e4e6c257fc60183d64de73"
+  },
+  "data/wowf/1.60.1.70532/tooltip_scan.enUS.json": {
+   "bytes": 788946,
+   "sha256": "f68f130cf3148133ed4aefe321fcb741eb5fb23476237108a501eaab41abe81c"
+  },
+  "data/wowf/1.60.1.70532/trainers.json": {
+   "bytes": 1448,
+   "sha256": "e797821f4356302b72316eedc88db2dc8929d448456f84218304d4d08710cedb"
+  },
+  "data/wowf/1.60.1.70532/turn_ins.json": {
+   "bytes": 718,
+   "sha256": "b87daebb06c7379bb61a4610057d1c047492c29e8c15b067f0b8454d282d5961"
+  },
+  "data/wowf/1.60.1.70532/vendors.json": {
+   "bytes": 6346,
+   "sha256": "dbd55d3f3763b5272800aa6dd1573d3a8e28a9141b9cb2ac96433acb0829d8b1"
+  },
+  "data/wowf/1.60.1.70634/hotfixes.enUS.json": {
+   "bytes": 572329,
+   "sha256": "609400b088f8f6077d5f1551e3bd0cac7e639a7e0f88eca658b66040b22a5c24"
+  },
+  "data/wowf/1.60.1.70634/item_hotfixes.enUS.json": {
+   "bytes": 71348,
+   "sha256": "9cf115869700d4c14db8d7e6030a0dd9254983609fe8abd8d136e4c5fe5ba777"
+  },
+  "data/wowf/1.60.1.70658/hotfixes.enUS.json": {
+   "bytes": 900507,
+   "sha256": "0f0ac9859ce4c6a4fb7a39115da6c6a169ea5a5dda91bf8414a24b1691b2c46c"
+  },
+  "data/wowf/1.60.1.70658/item_hotfixes.enUS.json": {
+   "bytes": 86385,
+   "sha256": "cf65a09017272ce88b7f2b5075f81310ba518e2139ca77a27c36bf71700bb2e3"
+  },
+  "data/wowf/1.60.1.70685/hotfixes.enUS.json": {
+   "bytes": 914014,
+   "sha256": "9afc9dacf59e803f3220241e191de756d1a593904167df6b9132c6b42387c12e"
+  },
+  "data/wowf/1.60.1.70685/item_hotfixes.enUS.json": {
+   "bytes": 86976,
+   "sha256": "c92810e68a2b349b8b765a2bb4e4de5d0d66618d50d195a8227bde2c5c45b118"
+  },
+  "data/wowf/1.60.1.70707/broadcast_text.enUS.json": {
+   "bytes": 586,
+   "sha256": "277463b6fb8a14abe383ca7a9266f8a0457c655ec08a6a881d824fbf6f9e639a"
+  },
+  "data/wowf/1.60.1.70707/hotfixes.enUS.json": {
+   "bytes": 1818767,
+   "sha256": "20ad6df960a0b9d690eaf6604cb6225645db2435990c0093032a2b9faca80027"
+  },
+  "data/wowf/1.60.1.70707/item_hotfixes.enUS.json": {
+   "bytes": 97227,
+   "sha256": "562453fa9d212f89e378f5582213f117c71dcd5b9739423feeb717bc59e94650"
+  },
+  "data/wowf/1.60.1.70755/hotfixes.enUS.json": {
+   "bytes": 2242048,
+   "sha256": "16f5d47e39009d5257eb9568ef087434815a9dfc300f388b50d11836703ecba6"
+  },
+  "data/wowf/1.60.1.70755/item_hotfixes.enUS.json": {
+   "bytes": 98590,
+   "sha256": "067ce1178953aae8983d4987b394580bb6317c8f6b14d2c0ea8d883423b3e0b3"
+  },
+  "data/wowf/1.60.1.70790/barber.json": {
+   "bytes": 6160,
+   "sha256": "97b4b09e3abf4caed668506486c977a40946bb4745297d51b823299ce4f3b32d"
+  },
+  "data/wowf/1.60.1.70790/broadcast_text.enUS.json": {
+   "bytes": 92393,
+   "sha256": "acc2e67b08fece673b69f2517d5585a5683b29f0c9d6a4585fba9b279c306b9f"
+  },
+  "data/wowf/1.60.1.70790/character_stats.json": {
+   "bytes": 283170,
+   "sha256": "13be28634c98c58449f0c34e9b25c640560040674114735ff30b365af434c022"
+  },
+  "data/wowf/1.60.1.70790/creature_details.enUS.json": {
+   "bytes": 1161673,
+   "sha256": "b4a08094d881edb18f168bee8b71acc2e9d41165d590a1eefcb011a94a9e6762"
+  },
+  "data/wowf/1.60.1.70790/creatures.json": {
+   "bytes": 1122140,
+   "sha256": "53a792c56a04d81ec1b0c649a3be8a2729f7f235fe208d25bc6d063ef4bf70a6"
+  },
+  "data/wowf/1.60.1.70790/durability.json": {
+   "bytes": 18065,
+   "sha256": "85b7a706abb95d33181dc49a872faf1c020d211557c2bbf36441f66750ebcf2f"
+  },
+  "data/wowf/1.60.1.70790/encounters.json": {
+   "bytes": 12221,
+   "sha256": "49ad0c8080821a8ccee7e6d714ad27f04f72c85d4eff88223be520c4060cf600"
+  },
+  "data/wowf/1.60.1.70790/flights.json": {
+   "bytes": 12198,
+   "sha256": "8918141ad93ea1b1a24d867b852d2b6b90e0ca05d3d12041a0d79afb6d8e731a"
+  },
+  "data/wowf/1.60.1.70790/game_rules.json": {
+   "bytes": 30270,
+   "sha256": "67edf1c1514c28f8aad533d543dbf722696de92e539d5ca7205221983fc4f74e"
+  },
+  "data/wowf/1.60.1.70790/hotfixes.enUS.json": {
+   "bytes": 3196436,
+   "sha256": "ffeeae3e3d202e302a44f3fc7e4292c500b9e22b20db7ea614bf2fdfcd8b5dac"
+  },
+  "data/wowf/1.60.1.70790/hunter_pets.json": {
+   "bytes": 4923,
+   "sha256": "c0c56095e7f3e250c12c7cd6288f92f31e6ac8a155d51aa91ec5e7adc8f06556"
+  },
+  "data/wowf/1.60.1.70790/item_hotfixes.enUS.json": {
+   "bytes": 584596,
+   "sha256": "7f26b09eaa33062e3102f89ff64be0a555a82612e94db50c396250ae2ab8abee"
+  },
+  "data/wowf/1.60.1.70790/item_uses.json": {
+   "bytes": 16511,
+   "sha256": "9da6044fc9adbb293178f9348eeed98d1fda5276dbb3d4dce68758ef6f07f03b"
+  },
+  "data/wowf/1.60.1.70790/loot.json": {
+   "bytes": 1836473,
+   "sha256": "34e139f15333c0ac12fbdb0d65f2b297f764ccff70969d12c1823f1ed9be06fc"
+  },
+  "data/wowf/1.60.1.70790/npcs.json": {
+   "bytes": 882838,
+   "sha256": "660e7384dd2f469e480403949b19e4385b3e5b065e95960b1a63f46793e29a23"
+  },
+  "data/wowf/1.60.1.70790/object_details.enUS.json": {
+   "bytes": 565175,
+   "sha256": "e42b3fabea8b6808c425dc34fb318612416bf696c3410920aa73a393b25eb56f"
+  },
+  "data/wowf/1.60.1.70790/objectives.json": {
+   "bytes": 401154,
+   "sha256": "fffa7f0e96006d48129a7682e2bdc4f0a8f5cfaed559d25d2d15d8060dd9f287"
+  },
+  "data/wowf/1.60.1.70790/probes.json": {
+   "bytes": 1053,
+   "sha256": "d78cbf3732b2d9ac001549d198e35e71da453a334355afc9155b177e678a1213"
+  },
+  "data/wowf/1.60.1.70790/quest_prerequisites.json": {
+   "bytes": 53081,
+   "sha256": "aa02ef4f407423294bb6498449c6e1ea6922dd16c5682a2cd528d0c2dfbbc4ab"
+  },
+  "data/wowf/1.60.1.70790/quest_scan.json": {
+   "bytes": 163811,
+   "sha256": "61dcbb4de5f9b08fe65c091080bb3af8eeff0c4a4ced8f31b27ef0e449f17e56"
+  },
+  "data/wowf/1.60.1.70790/quests.enUS.json": {
+   "bytes": 1278106,
+   "sha256": "1d338604744f0100ec58ea14c904f1b1c676b826d832bc747c90eae27b569bc7"
+  },
+  "data/wowf/1.60.1.70790/rank_scan.enUS.json": {
+   "bytes": 95468,
+   "sha256": "03eb90597eb2a014620fa4928922fd3b0fd2f139b3ff390a548793cee527f5e4"
+  },
+  "data/wowf/1.60.1.70790/stat_scan.enUS.json": {
+   "bytes": 69065,
+   "sha256": "a74e2ef7c45a7922e30a7dba410223c697e7444007e0bc6f077a91103a762b27"
+  },
+  "data/wowf/1.60.1.70790/talent_scan.enUS.json": {
+   "bytes": 1520466,
+   "sha256": "a5039140577bef5a31314f7959ec46958004102afc26743c4777bb2096b25a19"
+  },
+  "data/wowf/1.60.1.70790/texts.enUS.json": {
+   "bytes": 882041,
+   "sha256": "1a77ddd006973ecf29783081cb02dec260d5ba680450e435a17544f0be51cf70"
+  },
+  "data/wowf/1.60.1.70790/tooltip_scan.enUS.json": {
+   "bytes": 825683,
+   "sha256": "c5d782bcbde133101ffb1d39b030181d1b48adc64d3a662878711a6fe8231cde"
+  },
+  "data/wowf/1.60.1.70790/trainers.json": {
+   "bytes": 1113381,
+   "sha256": "578ff3b37135d8cc16e52a0c4f20524691148fde146de01141e47ed261a70ec7"
+  },
+  "data/wowf/1.60.1.70790/turn_ins.json": {
+   "bytes": 243162,
+   "sha256": "a462e92603a2a64a420dfbc383a3c62196da14f83fb2771ffd759fce8be9d795"
+  },
+  "data/wowf/1.60.1.70790/vendors.json": {
+   "bytes": 445005,
+   "sha256": "ec485be4a11e31370d028f012ee3c8a60bd6a76402baf907de3de68a72f7d6da"
+  },
+  "data/wowf/1.60.1.70840/broadcast_text.enUS.json": {
+   "bytes": 25148,
+   "sha256": "51aa1d2d9feeecf03a347adc5f8195e6ae7a2c2d85468a5c90221d259e896606"
+  },
+  "data/wowf/1.60.1.70840/character_stats.json": {
+   "bytes": 79824,
+   "sha256": "b525bd85fc73ca679221e3eb1a1ad769b19c9f732f04c26e9feb8a845320cb61"
+  },
+  "data/wowf/1.60.1.70840/creature_details.enUS.json": {
+   "bytes": 688886,
+   "sha256": "76371579fa90a2cc67a334c9367bdc243a97fdb852f5feef396f16a9a948c40f"
+  },
+  "data/wowf/1.60.1.70840/creatures.json": {
+   "bytes": 195916,
+   "sha256": "88d70d4da4d28b4a2c8a1292e8bfd9b7a63a154f7ce03357c752eecd6b1091a6"
+  },
+  "data/wowf/1.60.1.70840/durability.json": {
+   "bytes": 4458,
+   "sha256": "fe19337ae088123a9cc8ba04395ff88f378e747f492278a28c1e25409192123f"
+  },
+  "data/wowf/1.60.1.70840/flights.json": {
+   "bytes": 7898,
+   "sha256": "bd7ae1b3910afb82925578ad3aa5e46096edfa7d8fb04514c707a3d41ff0e9dc"
+  },
+  "data/wowf/1.60.1.70840/game_rules.json": {
+   "bytes": 13143,
+   "sha256": "b09f5d02810a88c4649b819b7d6ab7d8c4c8ebd59bc3f1cb4280c908bd402e20"
+  },
+  "data/wowf/1.60.1.70840/hotfixes.enUS.json": {
+   "bytes": 2989850,
+   "sha256": "8a8f559359ed66eea96eb0834e89a2403f07b562efe35e15897a92d29f55e456"
+  },
+  "data/wowf/1.60.1.70840/hunter_pets.json": {
+   "bytes": 1395,
+   "sha256": "a073476e0c9aa1c69b7151d4e6cabacc1b7631aa8215128e1759cb3cf859ebfb"
+  },
+  "data/wowf/1.60.1.70840/item_hotfixes.enUS.json": {
+   "bytes": 510641,
+   "sha256": "a09bbcc400ad2aecca0d938612775e70c0a0462f09f4ef5089e988146ddf28d6"
+  },
+  "data/wowf/1.60.1.70840/item_uses.json": {
+   "bytes": 2602,
+   "sha256": "db98d72488968b2ffbcb729cc5f599ed23103155beda85ce163124c049dfbb6b"
+  },
+  "data/wowf/1.60.1.70840/loot.json": {
+   "bytes": 223033,
+   "sha256": "74e369fea75bdaf976877015802280411566e73da000fb8108643b35cf0addd6"
+  },
+  "data/wowf/1.60.1.70840/npcs.json": {
+   "bytes": 123073,
+   "sha256": "3ba7a2488d3dc034ea54bb461f3c811aa6411d88d0c9d1b3970a7e96256efb23"
+  },
+  "data/wowf/1.60.1.70840/object_details.enUS.json": {
+   "bytes": 455797,
+   "sha256": "4cd9c671024e8a715dfc1ce7ae51ded8cfbaf9662349fcd2d5b098154a1c0323"
+  },
+  "data/wowf/1.60.1.70840/objectives.json": {
+   "bytes": 65472,
+   "sha256": "059568451ffbf09adb2a025f3355cbb479f600cce1175038e9511a449c4c897e"
+  },
+  "data/wowf/1.60.1.70840/probes.json": {
+   "bytes": 696,
+   "sha256": "742d8aa26315efb123e270661a37d2add8c0dd20be5fc7493e9ba2949c5ad92e"
+  },
+  "data/wowf/1.60.1.70840/quest_prerequisites.json": {
+   "bytes": 63576,
+   "sha256": "de2eca54634cd8800a3c6434bd2543cd782b750c79de0751f3b5be3bf06ea32b"
+  },
+  "data/wowf/1.60.1.70840/quest_scan.json": {
+   "bytes": 348745,
+   "sha256": "a33a0c1eb0eee42c747b6355ba38fad4892456ab44a7671b7fa944af8bd6b319"
+  },
+  "data/wowf/1.60.1.70840/quests.enUS.json": {
+   "bytes": 2686938,
+   "sha256": "e78aaae3aee37b26a47de4eef4b171910a04e77b9cb85bc3985a25bd0c058294"
+  },
+  "data/wowf/1.60.1.70840/texts.enUS.json": {
+   "bytes": 83419,
+   "sha256": "327a7e24b631b11bddb25923b6e734922b4b346ee03c055b0e1db99a8b2e3a8b"
+  },
+  "data/wowf/1.60.1.70840/trainers.json": {
+   "bytes": 169606,
+   "sha256": "91a5b9fb19e58b369649e06d1ab8c3412cb7028dbf3c4f23055ad432d859cc88"
+  },
+  "data/wowf/1.60.1.70840/turn_ins.json": {
+   "bytes": 21994,
+   "sha256": "5580cc6050524a9b94ede61acf1f9af6a4678aacbf367569be668d68b611ba2a"
+  },
+  "data/wowf/1.60.1.70840/vendors.json": {
+   "bytes": 68777,
+   "sha256": "351300cfc7c8f0c640a3305c7985daeae7e8b30c1244462dbd9703a9b02a825e"
+  },
+  "data/wowf/1.60.1.70862/broadcast_text.enUS.json": {
+   "bytes": 77626,
+   "sha256": "e987211c3201165b8b10dddc818ed120c6c19a35ecc20aa84d9c210f57482e85"
+  },
+  "data/wowf/1.60.1.70862/character_stats.json": {
+   "bytes": 162558,
+   "sha256": "2b769bc2c8f55f0671910787ed1cc935af012de4c04b79e008cde5477f6cc6c5"
+  },
+  "data/wowf/1.60.1.70862/creature_details.enUS.json": {
+   "bytes": 1906616,
+   "sha256": "a610bf0a92892394364ae2b7d8205bbe66281b00d35ca95438756db13354c83d"
+  },
+  "data/wowf/1.60.1.70862/creatures.json": {
+   "bytes": 1154158,
+   "sha256": "950d90482d3990b0d6444219de01ce79976a57ba93bf7a4d33ebbf72a87c4f58"
+  },
+  "data/wowf/1.60.1.70862/durability.json": {
+   "bytes": 22883,
+   "sha256": "5bcd3f7fee9c0f3f07027ac256f5dc561393c536dbdf88114f21f5d6afd52b4f"
+  },
+  "data/wowf/1.60.1.70862/encounters.json": {
+   "bytes": 24298,
+   "sha256": "6a0aa51ef84bf7e003439bc0ae6ac7dbb5ef9411e70f3e920cfbeb4c91006ad0"
+  },
+  "data/wowf/1.60.1.70862/flights.json": {
+   "bytes": 27676,
+   "sha256": "94c5181c0f5dc9a095d5ad02b8f20c615e5bdc6e068c20b020f0f482c2ee6291"
+  },
+  "data/wowf/1.60.1.70862/game_rules.json": {
+   "bytes": 26050,
+   "sha256": "c379669454fca5e35b54a042a762f3928c94b238c0aa8bf1146bc0f0b4f4b5c8"
+  },
+  "data/wowf/1.60.1.70862/hotfixes.enUS.json": {
+   "bytes": 3283888,
+   "sha256": "90b98ef3c55d394285e9f88ed8f70f12f4f3a3e286c96ad489b9fac4978d1d99"
+  },
+  "data/wowf/1.60.1.70862/hunter_pets.json": {
+   "bytes": 829,
+   "sha256": "1ef4564dc1df9d418232d35ab03befaf0c503b41f2b04bf5c6671344f66303f6"
+  },
+  "data/wowf/1.60.1.70862/item_hotfixes.enUS.json": {
+   "bytes": 706706,
+   "sha256": "71bab433efbfd3bd04f579ef0a701c11a2a3ce0bc8daae8d3d5d8efcf5192ce2"
+  },
+  "data/wowf/1.60.1.70862/item_uses.json": {
+   "bytes": 19671,
+   "sha256": "214e3c4ce7fd8e63468d2f2b2f0edf3eca5efc976578aa7c754739e136c5d7e4"
+  },
+  "data/wowf/1.60.1.70862/loot.json": {
+   "bytes": 1658259,
+   "sha256": "4cc7fdbfe691b20b029d4417a5d6354637ac3890647b700f45046e5576cb6585"
+  },
+  "data/wowf/1.60.1.70862/npcs.json": {
+   "bytes": 732524,
+   "sha256": "97e020fd8a4822a3da9c612eb2e7dbb9910c480a231dacecb042324e7df58795"
+  },
+  "data/wowf/1.60.1.70862/object_details.enUS.json": {
+   "bytes": 1330189,
+   "sha256": "1893042e0bb79b2b9de959fa4eaaa668010cf03c04e25d64d8795782850fbf1e"
+  },
+  "data/wowf/1.60.1.70862/objectives.json": {
+   "bytes": 308738,
+   "sha256": "1a8e4fce53d3ac9d4f9a2e92f12c92b0084c11a3d3a9879163fba63d6494b076"
+  },
+  "data/wowf/1.60.1.70862/probes.json": {
+   "bytes": 868,
+   "sha256": "706d28c8f5d4c285e17686c84245a3531982198e8651caabb58ca5030e1f04d6"
+  },
+  "data/wowf/1.60.1.70862/quest_prerequisites.json": {
+   "bytes": 163743,
+   "sha256": "f7b4eb840c79bcd37eb158781389e29584681cad96c9bae334ad73382859a5cd"
+  },
+  "data/wowf/1.60.1.70862/quest_scan.json": {
+   "bytes": 654933,
+   "sha256": "c237d72377bad9904bf4ad49d1121cc73ae3f2aa94847cfcc8d75e28268fbae3"
+  },
+  "data/wowf/1.60.1.70862/quests.enUS.json": {
+   "bytes": 4204753,
+   "sha256": "7b96a1e976a6746492f8a17e8de9ab1b014f236ebfb01e5f03dbe81880777877"
+  },
+  "data/wowf/1.60.1.70862/texts.enUS.json": {
+   "bytes": 720967,
+   "sha256": "8db18a702c06f57190ab5096fc03b0393b2bd680834bca78fef138ac64731099"
+  },
+  "data/wowf/1.60.1.70862/trainers.json": {
+   "bytes": 855550,
+   "sha256": "7afdbfada777b97fb1bfe97cb1dddf3c2ca475126a3d83420213f78b586c2ce2"
+  },
+  "data/wowf/1.60.1.70862/turn_ins.json": {
+   "bytes": 227867,
+   "sha256": "7d54c980222a6154bec6afb0413fb8cf39a172fd146ece3a6024504b7687ea5b"
+  },
+  "data/wowf/1.60.1.70862/vendors.json": {
+   "bytes": 375050,
+   "sha256": "7d87dd1b6bfef2236883d07e49fe21f4b1a9437d71aae4a85d470c3196537095"
+  },
+  "data/wowf/1.60.1.70888/broadcast_text.enUS.json": {
+   "bytes": 77961,
+   "sha256": "86706d55e408f688ef503e90c71d04816b3d36778fcde5d0525abcaa91fafa75"
+  },
+  "data/wowf/1.60.1.70888/character_stats.json": {
+   "bytes": 92839,
+   "sha256": "2eefc6512deb24af0dd0cdb93be2943354a5574e2f9d84a99f51561d09ad81de"
+  },
+  "data/wowf/1.60.1.70888/creature_details.enUS.json": {
+   "bytes": 1768103,
+   "sha256": "6ae97be6d3b0dec269c840ce10ff695fbdb04dd315b13599f1e99bb3231793dd"
+  },
+  "data/wowf/1.60.1.70888/creatures.json": {
+   "bytes": 892316,
+   "sha256": "5eb4de9246d15f2109586786502672e875b1da2f005534ac4a8a9293754a9b97"
+  },
+  "data/wowf/1.60.1.70888/durability.json": {
+   "bytes": 11327,
+   "sha256": "6d675f59580e4eb6e9b06acf8afa859198dd389623e9bc845d729b9b7d773182"
+  },
+  "data/wowf/1.60.1.70888/encounters.json": {
+   "bytes": 14666,
+   "sha256": "72ad74380dac607bc8511fe0f2e078bd48cb3815c6c5858fdd61377aecfcbc71"
+  },
+  "data/wowf/1.60.1.70888/flights.json": {
+   "bytes": 28319,
+   "sha256": "438a576ee44a876b807b3f3f42d1138e6a7fcd24c71ea94be84cc854cf1bdeab"
+  },
+  "data/wowf/1.60.1.70888/game_rules.json": {
+   "bytes": 19481,
+   "sha256": "38eedd37e203dfaf51ec3a838f7cd79f15a694984c8e125d52e3fe062c92b481"
+  },
+  "data/wowf/1.60.1.70888/hotfixes.enUS.json": {
+   "bytes": 3844226,
+   "sha256": "6172012a1b107bae3c919d52d81c969811d614ce53a5641c019bc6e2ebcc36b5"
+  },
+  "data/wowf/1.60.1.70888/hunter_pets.json": {
+   "bytes": 2532,
+   "sha256": "8d7495979e6354d5a082fbe66b35ecdd430ee7409cbd344593e811afdbfa7893"
+  },
+  "data/wowf/1.60.1.70888/item_hotfixes.enUS.json": {
+   "bytes": 1007041,
+   "sha256": "5ae9f65b7c12f2cc4710604d46adeab59f8f1e1db84510426bb62bea714321d7"
+  },
+  "data/wowf/1.60.1.70888/item_uses.json": {
+   "bytes": 8307,
+   "sha256": "bc5575c396ad187faf8f2c73292a9ec9e850d37254ecdd070147f11d1aa2749f"
+  },
+  "data/wowf/1.60.1.70888/loot.json": {
+   "bytes": 1321394,
+   "sha256": "abe9293f45806c82d9c483aa97566a3c70ae47824a2aaaaf8b5d49387e737e71"
+  },
+  "data/wowf/1.60.1.70888/npcs.json": {
+   "bytes": 363633,
+   "sha256": "36521287c59121280868b7c925343b6eb3a0460bd97677a97eb2cd27d4104470"
+  },
+  "data/wowf/1.60.1.70888/object_details.enUS.json": {
+   "bytes": 1347629,
+   "sha256": "639f8167e9b9bb3abe4596dcf536ca430cccc4ff9a775b82503d7a9298d6ab84"
+  },
+  "data/wowf/1.60.1.70888/objectives.json": {
+   "bytes": 218978,
+   "sha256": "a7f1336fb9118efdead981b16889ca0c6721dc20e336a48fdf6f076186db5be9"
+  },
+  "data/wowf/1.60.1.70888/probes.json": {
+   "bytes": 1075,
+   "sha256": "98ccaec47c71678134b24832d54e429c7b7f5a54a6d25a9957dd496cf2af4f29"
+  },
+  "data/wowf/1.60.1.70888/quest_prerequisites.json": {
+   "bytes": 288133,
+   "sha256": "10d5ff440aa42a8ea3477ddf43c39f84f4ce97a156f022f8ac49145c6c2b4d83"
+  },
+  "data/wowf/1.60.1.70888/quest_scan.json": {
+   "bytes": 765508,
+   "sha256": "f7bd32186f15993c6bdb42b1c4dfcf68e9bbdeca31834a4460a52d4854716fd9"
+  },
+  "data/wowf/1.60.1.70888/quests.enUS.json": {
+   "bytes": 5286308,
+   "sha256": "c3b3a6aeee4a6c90c0d88a1e8ec468a43957fd46a7153b927c9a41b0e67faf7d"
+  },
+  "data/wowf/1.60.1.70888/rank_scan.enUS.json": {
+   "bytes": 32919,
+   "sha256": "20665e9d56665eafc1b06be2ce7a0ea070045b06c9c5384a2a9b42de027a885c"
+  },
+  "data/wowf/1.60.1.70888/stat_scan.enUS.json": {
+   "bytes": 67763,
+   "sha256": "08202d4f2905923c8b6632be67391dedac4437da2d73a00b7acf954561f3be27"
+  },
+  "data/wowf/1.60.1.70888/talent_scan.enUS.json": {
+   "bytes": 1521366,
+   "sha256": "6e344cab8c3c624a966aa24d02d7eeb4cea1fbba4f9e859571a29783860fd0d7"
+  },
+  "data/wowf/1.60.1.70888/texts.enUS.json": {
+   "bytes": 499753,
+   "sha256": "29ae675edf5bfeafb3a78f02818e522a6ab0c8539bedcf89317a759c248877d6"
+  },
+  "data/wowf/1.60.1.70888/trainers.json": {
+   "bytes": 454477,
+   "sha256": "e124fe1bea28066f65c9061e7a79e91ab9b94f867ceea26f2e0ffe6b5915d2bd"
+  },
+  "data/wowf/1.60.1.70888/turn_ins.json": {
+   "bytes": 120651,
+   "sha256": "b9cc57d19b126a9696ddc1cd7ebe70e7674f739d2af039915f3cc60b5fd78549"
+  },
+  "data/wowf/1.60.1.70888/vendors.json": {
+   "bytes": 334509,
+   "sha256": "1b5b94179bb9d839d7e15264c89b68028cc572fe7bc6c6bdfd45807b13cf8300"
+  },
+  "data/wowf/1.60.1.70938/barber.json": {
+   "bytes": 6598,
+   "sha256": "65c263e1f5194e385b461629a2fd9f4bdfef7e4899a5b81d04a4fc1ae6d7fae9"
+  },
+  "data/wowf/1.60.1.70938/broadcast_text.enUS.json": {
+   "bytes": 113272,
+   "sha256": "56089fe04cbb2622cd831f780d84a51053dffd1a5870a77cec2478ce62305102"
+  },
+  "data/wowf/1.60.1.70938/character_stats.json": {
+   "bytes": 214623,
+   "sha256": "2a01d841c3406449e07d720252a0aa118f932c16bcd03f7a123875a7f5cab273"
+  },
+  "data/wowf/1.60.1.70938/creature_details.enUS.json": {
+   "bytes": 2380693,
+   "sha256": "33d9c2f933e488a1ad212af8963a6ffcfc1a925982c4339b972cee3baa169bb3"
+  },
+  "data/wowf/1.60.1.70938/creatures.json": {
+   "bytes": 1543619,
+   "sha256": "679d1f39aabbafe1fcde53742f864e414a8a27ded7ebe503d9c16803c35dcfeb"
+  },
+  "data/wowf/1.60.1.70938/durability.json": {
+   "bytes": 19132,
+   "sha256": "824302e4c66cbeb72c25c123076d6ad1fb6636e636ffa4843b61eb78307ee71f"
+  },
+  "data/wowf/1.60.1.70938/encounters.json": {
+   "bytes": 25401,
+   "sha256": "2baba6a581429e5b8612cf4b82189f9e3cba4b3dbd46e6fedd8da05f8f8af359"
+  },
+  "data/wowf/1.60.1.70938/flights.json": {
+   "bytes": 38566,
+   "sha256": "4a41e20949714627eca7d422bd94210f652a0574529b474f2745335371939cc0"
+  },
+  "data/wowf/1.60.1.70938/game_rules.json": {
+   "bytes": 27055,
+   "sha256": "0fbfb0a806b46001e19a02df1b43529bbdd2d5c1e5b3982e5d644cc2b7d0725b"
+  },
+  "data/wowf/1.60.1.70938/hotfixes.enUS.json": {
+   "bytes": 3771043,
+   "sha256": "99f1816b6584fda16d9d490012b82205b656907c6c94dd1a01ec75f789475016"
+  },
+  "data/wowf/1.60.1.70938/hunter_pets.json": {
+   "bytes": 6255,
+   "sha256": "a482e040ad05626af2eafbb9ccbbe0fc448507d4a114b8fa421c5340a0971d7e"
+  },
+  "data/wowf/1.60.1.70938/item_hotfixes.enUS.json": {
+   "bytes": 920054,
+   "sha256": "000112c568dade2a5461586eeb644dbc086b56c65dad2ea11b921ceded8ed87d"
+  },
+  "data/wowf/1.60.1.70938/item_uses.json": {
+   "bytes": 14957,
+   "sha256": "69146ff497d00627c25a6353c4aac33e23d8578aba8671c3c8da33587cdcd1a3"
+  },
+  "data/wowf/1.60.1.70938/loot.json": {
+   "bytes": 1851171,
+   "sha256": "d4878eadaa1a33daeab2425ff5a7d8808e33b53686d82ec842403c9b6f1e8ea0"
+  },
+  "data/wowf/1.60.1.70938/npcs.json": {
+   "bytes": 591477,
+   "sha256": "c57b5ea2c6fe59cec9a8f0a540ea910156e30e6d9ebab5de45c120ba6bbd297c"
+  },
+  "data/wowf/1.60.1.70938/object_details.enUS.json": {
+   "bytes": 1740935,
+   "sha256": "0028abb6a7b013a1edc3ffabbd91615f22ffcfc0cfe5445e77a5b1b1d8f7d355"
+  },
+  "data/wowf/1.60.1.70938/objectives.json": {
+   "bytes": 402669,
+   "sha256": "960eabb7cec1b1dc7a08e7013e44a5d882f52249c49b7429bf784ed057a60af6"
+  },
+  "data/wowf/1.60.1.70938/probes.json": {
+   "bytes": 902,
+   "sha256": "5c51fec7c0967657214785268900033d961e1ea4f9841394d27184c44ba5facd"
+  },
+  "data/wowf/1.60.1.70938/quest_prerequisites.json": {
+   "bytes": 309521,
+   "sha256": "6e6cecc0a651aa4262b67ccc365863be2a90446bcc6f84058b100fb5f521ba90"
+  },
+  "data/wowf/1.60.1.70938/quest_scan.json": {
+   "bytes": 807101,
+   "sha256": "af6b820712da671450c7149ab9b41b5a085ec56e763cc58be53845f241c229e7"
+  },
+  "data/wowf/1.60.1.70938/quests.enUS.json": {
+   "bytes": 5615296,
+   "sha256": "cc038ecb07f37a74b4bde7e6663950288205487b26d11fdd30687e2811b870f7"
+  },
+  "data/wowf/1.60.1.70938/texts.enUS.json": {
+   "bytes": 894577,
+   "sha256": "654586ddd0be1238f5e78790d630dcab5873ee71ec21183a5b7004f59396ae16"
+  },
+  "data/wowf/1.60.1.70938/trainers.json": {
+   "bytes": 763721,
+   "sha256": "4d94357ea0fde25af338781e72c372489a6a0c5cf7a3c316b344953ced6420ad"
+  },
+  "data/wowf/1.60.1.70938/turn_ins.json": {
+   "bytes": 209004,
+   "sha256": "b0bdb851d6790e590323432d9f08bef811613a829c03cd68414ad2ecec8899f1"
+  },
+  "data/wowf/1.60.1.70938/vendors.json": {
+   "bytes": 404459,
+   "sha256": "5681d56f4a010e9948be2ee0628cdd418c94d88c8b3c8b1ac95b439ebae0165b"
+  },
+  "data/wowf/1.60.1.70959/broadcast_text.enUS.json": {
+   "bytes": 113946,
+   "sha256": "3c978b2fc0fd4261c59ca737b36e0afbf3ef7af0d8ca9f6cd7e3ef1a7ea8b611"
+  },
+  "data/wowf/1.60.1.70959/character_stats.json": {
+   "bytes": 280621,
+   "sha256": "a39bd3e495529f8c89f5b64045b3c0a63a6093545fc3eff5bce3ff768371ae73"
+  },
+  "data/wowf/1.60.1.70959/creature_details.enUS.json": {
+   "bytes": 2304704,
+   "sha256": "51ae2bbfee92d672410332dceaec2ea11da0551a90cb72207f0fcb92e7b8c72d"
+  },
+  "data/wowf/1.60.1.70959/creatures.json": {
+   "bytes": 1352123,
+   "sha256": "0edcb3ac45c26bdf5c11f0d6b9885da8571e5aef39c6f38fd6ffff452715f0d6"
+  },
+  "data/wowf/1.60.1.70959/durability.json": {
+   "bytes": 30269,
+   "sha256": "62dd7d42f5a7124e3dc9ddd0a34ae3ce780826e84c5287568d28e30060626df5"
+  },
+  "data/wowf/1.60.1.70959/encounters.json": {
+   "bytes": 11857,
+   "sha256": "b4c4471103360064c1b607954d599413df275d6caf9561aa34e10d85134845cc"
+  },
+  "data/wowf/1.60.1.70959/flights.json": {
+   "bytes": 44806,
+   "sha256": "392d2016c041717d036951dea839276eb871bd8a6dbbb9476d5cdb8e770553f5"
+  },
+  "data/wowf/1.60.1.70959/game_rules.json": {
+   "bytes": 27909,
+   "sha256": "9bc40b60ec38928db011610f00303a547a004202050e65e03a9a4b3d4a7f8dfa"
+  },
+  "data/wowf/1.60.1.70959/hotfixes.enUS.json": {
+   "bytes": 4157957,
+   "sha256": "8aa47caf1ca04e4f3b67a0e91344d7612402f49e79371397f616af55ce6a75ea"
+  },
+  "data/wowf/1.60.1.70959/hunter_pets.json": {
+   "bytes": 3096,
+   "sha256": "ce4f82e2f2fe68df266faa9ce20a2cd717e8fc32ffb0efa579d9e7fb55afe972"
+  },
+  "data/wowf/1.60.1.70959/item_hotfixes.enUS.json": {
+   "bytes": 929758,
+   "sha256": "8c870f90be6c3bb82e6ff8a79176a33010a8fd18d964f442c1d83303629d7d94"
+  },
+  "data/wowf/1.60.1.70959/item_uses.json": {
+   "bytes": 19595,
+   "sha256": "efeb6279566b01ea01dc65c964e3dd4a689346988f6c4e9ca062e2febdb8e59f"
+  },
+  "data/wowf/1.60.1.70959/loot.json": {
+   "bytes": 1898815,
+   "sha256": "e7dde9dd20be29b9eac3b67adb9c3ba885aee40f244644ac67e51e4e98b370a0"
+  },
+  "data/wowf/1.60.1.70959/npcs.json": {
+   "bytes": 555151,
+   "sha256": "e6e0c78bdc6159efd17c83112497e3d7a562a722d4c2ed31256a4feb5abd1245"
+  },
+  "data/wowf/1.60.1.70959/object_details.enUS.json": {
+   "bytes": 1833689,
+   "sha256": "28b48e5c1d893eefe56ee31ccdf05d507574e1545f6be4b55f27307a03e292bb"
+  },
+  "data/wowf/1.60.1.70959/objectives.json": {
+   "bytes": 422619,
+   "sha256": "d04a7715b3b23013bf546075e3a97d4063c4db7323fad3f4deae77d96567b47c"
+  },
+  "data/wowf/1.60.1.70959/probes.json": {
+   "bytes": 764,
+   "sha256": "a71742c4c21702422aa575445e98edd3821e0bb775ab62b86cc4d17fc0584cea"
+  },
+  "data/wowf/1.60.1.70959/quest_prerequisites.json": {
+   "bytes": 934656,
+   "sha256": "db21d94f2303050935ee178e8fdb7d7c07277d91ebefa6b3d9f5e6c13d8f3633"
+  },
+  "data/wowf/1.60.1.70959/quest_scan.json": {
+   "bytes": 831577,
+   "sha256": "d765048784e3c9a2259869982a2da0fce7a2913712fc1aa618315f6647d429a2"
+  },
+  "data/wowf/1.60.1.70959/quests.enUS.json": {
+   "bytes": 5436599,
+   "sha256": "7d462939d968f129ca05346867b668f05d9e9326a0ea57476781058bff60a97f"
+  },
+  "data/wowf/1.60.1.70959/rank_scan.enUS.json": {
+   "bytes": 621910,
+   "sha256": "a7c6a0d37b09bdbb9326bbb43af418ea06f22f2b83cf777e5642dbb71348b4ce"
+  },
+  "data/wowf/1.60.1.70959/stat_scan.enUS.json": {
+   "bytes": 69403,
+   "sha256": "07aa69ff57021754bd980f5ba96cb6a2bd847b11b8912eb66a3d08a66bc9121c"
+  },
+  "data/wowf/1.60.1.70959/talent_scan.enUS.json": {
+   "bytes": 1520904,
+   "sha256": "87b702531160d56a7fde9f0e91223bc6b88827f56e6f35b5449662e75aad1343"
+  },
+  "data/wowf/1.60.1.70959/texts.enUS.json": {
+   "bytes": 873108,
+   "sha256": "7d5937d03dcc522ebfed2d258dffe5544b27f73fb2bb608ce34e8fd44a1dbdc8"
+  },
+  "data/wowf/1.60.1.70959/tooltip_scan.enUS.json": {
+   "bytes": 863075,
+   "sha256": "2f88ae39d722af881203ebefb892ef1ffe14c848fe451cc0f4f0d2c65f6f3933"
+  },
+  "data/wowf/1.60.1.70959/trainers.json": {
+   "bytes": 878945,
+   "sha256": "8bf2c52bc0e3dbeeedd562b0b8db9bf52df47f42fd8c7578032cb8d3220454f8"
+  },
+  "data/wowf/1.60.1.70959/turn_ins.json": {
+   "bytes": 232686,
+   "sha256": "329efdcf27854b9a851ed5e0c09712aaa7feeae63de3344a6441e228b19e8659"
+  },
+  "data/wowf/1.60.1.70959/vendors.json": {
+   "bytes": 421962,
+   "sha256": "0bab9c949e60477d88341b3039cc121930e2afcc49bc708a1c40dc1a398abe0c"
+  },
+  "data/wowf/1.60.1.71037/broadcast_text.enUS.json": {
+   "bytes": 119653,
+   "sha256": "8d14607168ce27d1dd5e29ec408125e98267234defbacdc755ecdad8863828a9"
+  },
+  "data/wowf/1.60.1.71037/broadcast_text.koKR.json": {
+   "bytes": 32294,
+   "sha256": "46b0c3a28ad142f105cfdcf9648484e099926f555bed2117a0f8b1f42aaf55f8"
+  },
+  "data/wowf/1.60.1.71037/character_stats.json": {
+   "bytes": 171684,
+   "sha256": "74ad1290834ce38ac5a82248bc3ef9aa2c6c61f433d7bbfe2008254ff51dc594"
+  },
+  "data/wowf/1.60.1.71037/creature_details.enUS.json": {
+   "bytes": 2409834,
+   "sha256": "b35ab413d51e3c08552cdae80457b40e5ea3d11be194a64753718b942cfe1df5"
+  },
+  "data/wowf/1.60.1.71037/creature_details.koKR.json": {
+   "bytes": 169462,
+   "sha256": "4b776e35bffc60af74c7aa0e5dbed3608b1e2147c677ead8ac20def3105e7a59"
+  },
+  "data/wowf/1.60.1.71037/creatures.json": {
+   "bytes": 1235456,
+   "sha256": "4616a41c8f55287c604f4b073caca4ffeccf8af734858bc4f1d0c114f9b0806b"
+  },
+  "data/wowf/1.60.1.71037/durability.json": {
+   "bytes": 25876,
+   "sha256": "0329daa2b8a1a6d1eb19b5dd3061ebdfcb5b7b32a57528e3997109eaa9b97574"
+  },
+  "data/wowf/1.60.1.71037/encounters.json": {
+   "bytes": 15753,
+   "sha256": "d92f9c791cf3fa55b60082e8f081813d62c55df57325d2fe25c1808ea439842e"
+  },
+  "data/wowf/1.60.1.71037/flights.json": {
+   "bytes": 56578,
+   "sha256": "a324ecbf05c48e32b033e8411abafa2165cecc843d70e44ed3bbf293c29eae18"
+  },
+  "data/wowf/1.60.1.71037/game_rules.json": {
+   "bytes": 26607,
+   "sha256": "741aacb7ac858cc1b07e31f33e9a8c3ab3945bf7cb8d79b109702ad46917137b"
+  },
+  "data/wowf/1.60.1.71037/hotfixes.enUS.json": {
+   "bytes": 4208794,
+   "sha256": "98924ffe4e357c4a8f7bf285ac30a33a618265f3ab9a4538f5ab47adea196891"
+  },
+  "data/wowf/1.60.1.71037/hotfixes.koKR.json": {
+   "bytes": 4543254,
+   "sha256": "033c088487ba68f437ccb732c7b3e19b81d80670fb19e7132e80e822197797be"
+  },
+  "data/wowf/1.60.1.71037/hunter_pets.json": {
+   "bytes": 5276,
+   "sha256": "7110e1401682544849182038db047886b098a3c80f24b13e7d41899af7e5f51e"
+  },
+  "data/wowf/1.60.1.71037/item_hotfixes.enUS.json": {
+   "bytes": 961042,
+   "sha256": "2e63be84b03f3d12587d432164760d02258a36ac70e041ee734ae501e3af3800"
+  },
+  "data/wowf/1.60.1.71037/item_hotfixes.koKR.json": {
+   "bytes": 1249812,
+   "sha256": "db80ba54a7dc1e592ccf4776dc85c2547716933795418a3ef0eef510ca7b9f9c"
+  },
+  "data/wowf/1.60.1.71037/item_uses.json": {
+   "bytes": 34220,
+   "sha256": "2d56fd0884d577294e7d3a2c235892634fda59fa331643769d2ede4a089f683e"
+  },
+  "data/wowf/1.60.1.71037/loot.json": {
+   "bytes": 1720058,
+   "sha256": "f80d0f67ebbccdf3c17f1533780b57047da15242b7a59b1d4e8c182dcc6901e4"
+  },
+  "data/wowf/1.60.1.71037/npcs.json": {
+   "bytes": 486994,
+   "sha256": "a993c319fa98ce99a0aa28d48bec101687c077dd138f6638ace916465e368032"
+  },
+  "data/wowf/1.60.1.71037/object_details.enUS.json": {
+   "bytes": 1974683,
+   "sha256": "168517cb6c75743cca7c020120f2d96da91bcc83aac406fece09297f78f9cb86"
+  },
+  "data/wowf/1.60.1.71037/object_details.koKR.json": {
+   "bytes": 88230,
+   "sha256": "ae4b2237e6698bfe003716a72fac18833ea156c4d77f83f440e21ee4893ab401"
+  },
+  "data/wowf/1.60.1.71037/objectives.json": {
+   "bytes": 309266,
+   "sha256": "6c9da4636ec156e39b22915a8691ee39e9999caaed0f40af97dac82deb468b60"
+  },
+  "data/wowf/1.60.1.71037/probes.json": {
+   "bytes": 942,
+   "sha256": "8e3033cdfae00e320cee4f69e3d1dd572ac70665fb9136c06f658c9c2deb717d"
+  },
+  "data/wowf/1.60.1.71037/quest_prerequisites.json": {
+   "bytes": 1216530,
+   "sha256": "66fe82c4ee3dbff588d0704ad1cdf85a33603b8086324e8787417798494dfbaa"
+  },
+  "data/wowf/1.60.1.71037/quest_scan.json": {
+   "bytes": 840550,
+   "sha256": "b6ae30fd9ba776b587f425c221b7b4d41faa1e9bfa7e50f8d0e177650bc28e40"
+  },
+  "data/wowf/1.60.1.71037/quests.enUS.json": {
+   "bytes": 5695078,
+   "sha256": "1229fc898ddf774f7c314805929b5e5ba15673effe7f707af46b07b5ab104f27"
+  },
+  "data/wowf/1.60.1.71037/quests.koKR.json": {
+   "bytes": 3468326,
+   "sha256": "cae84162662567ea8741c842ba4ec1e252e8cdb31077b02d86f09cfad269ee0d"
+  },
+  "data/wowf/1.60.1.71037/rank_scan.enUS.json": {
+   "bytes": 33227,
+   "sha256": "3f8a15fb4c23c90b62654683f1484f1cb524fd207f3c2f55f3f9303e6cc780f7"
+  },
+  "data/wowf/1.60.1.71037/stat_scan.enUS.json": {
+   "bytes": 64209,
+   "sha256": "f5332bac8d06bad134484f26d2bb9aa2cdb0c869902537186ea9ad6fd9c5b7f4"
+  },
+  "data/wowf/1.60.1.71037/talent_scan.enUS.json": {
+   "bytes": 1520909,
+   "sha256": "9372196dcc27a21b446c6a07e4f6caf0329af35eb116dc081e1b2f1423512d56"
+  },
+  "data/wowf/1.60.1.71037/texts.enUS.json": {
+   "bytes": 664108,
+   "sha256": "e9780c83a507c1dbdb15cca1ea256e5f1832059de033a30b66d461238613393e"
+  },
+  "data/wowf/1.60.1.71037/texts.koKR.json": {
+   "bytes": 93733,
+   "sha256": "ced14abcbdd4a20ce4732cb061ee715403fc0793fde36fd176c79a4b05051ed8"
+  },
+  "data/wowf/1.60.1.71037/tooltip_scan.enUS.json": {
+   "bytes": 788998,
+   "sha256": "510301d1022f8d777f44e19f7928f78a1480c36a1dc070273befd44317968fac"
+  },
+  "data/wowf/1.60.1.71037/trainers.json": {
+   "bytes": 939086,
+   "sha256": "71fd4341a65d9b5a645c4527578c765f0605a72e104cc05ec928a7744e00cfc4"
+  },
+  "data/wowf/1.60.1.71037/turn_ins.json": {
+   "bytes": 176350,
+   "sha256": "051c3a7648bd5ae9b412549797f30096393e784310724f1d0c771006546dcfa5"
+  },
+  "data/wowf/1.60.1.71037/vendors.json": {
+   "bytes": 381228,
+   "sha256": "410b7d278f04ae7521862b766e3a82eb4830f38be896c3737d0d016dd31a2b65"
+  },
+  "data/wowf/1.60.1.71091/broadcast_text.enUS.json": {
+   "bytes": 78684,
+   "sha256": "70040102dd55f132e161712a2dc65d3b50f5c8af07ec2910d94402208fd23ca2"
+  },
+  "data/wowf/1.60.1.71091/character_stats.json": {
+   "bytes": 130445,
+   "sha256": "23d5ce7027d8e195ed26499fc275d6ebaf6ed6952415401cc7096ee12e6bb717"
+  },
+  "data/wowf/1.60.1.71091/creature_details.enUS.json": {
+   "bytes": 1679347,
+   "sha256": "9aea883f73f27c6eb58d3f6cae1ee8246baa842a51d5b4df5bfa93a5d5618809"
+  },
+  "data/wowf/1.60.1.71091/creatures.json": {
+   "bytes": 745900,
+   "sha256": "96d539a28b9eeafd8c7521ce8da809adb196f67ff04cea87d9fd161d871971d9"
+  },
+  "data/wowf/1.60.1.71091/durability.json": {
+   "bytes": 17409,
+   "sha256": "b7b7226f1e61cea546e33ecf55dce8da11b510128fcef3aada794286d1b22242"
+  },
+  "data/wowf/1.60.1.71091/encounters.json": {
+   "bytes": 13287,
+   "sha256": "4308b044043d718b184aee4536b2f988b810fc210b6089a98e21abbb64c4773a"
+  },
+  "data/wowf/1.60.1.71091/flights.json": {
+   "bytes": 41632,
+   "sha256": "061503e48ed4cb5c7d8165a4ec414d3b597c15bc36ccc548a5bcc0ba13594fa5"
+  },
+  "data/wowf/1.60.1.71091/game_rules.json": {
+   "bytes": 19194,
+   "sha256": "ef98c18332c028d95e6920f0b473a7490b8363199d0c4430acab614bf04e2224"
+  },
+  "data/wowf/1.60.1.71091/hotfixes.enUS.json": {
+   "bytes": 4565546,
+   "sha256": "ac281004f8cbf49d4aa608b015c7e682af82831c1a3cb1c1e3aae24c48ca8fa4"
+  },
+  "data/wowf/1.60.1.71091/hunter_pets.json": {
+   "bytes": 4290,
+   "sha256": "ac150efef3f69bd7f4f5be09f53bae040aec5e74e38d5f17258f301270b4eb29"
+  },
+  "data/wowf/1.60.1.71091/item_hotfixes.enUS.json": {
+   "bytes": 1267420,
+   "sha256": "392150ce7f00cb2b6424670675c9140724fdf4674a7a0af2d4c7594c01f9da1e"
+  },
+  "data/wowf/1.60.1.71091/item_uses.json": {
+   "bytes": 10147,
+   "sha256": "cb1453bd93e98969466f32e1315750af5c1f25c8e4267fa51702d0b0d54d1e50"
+  },
+  "data/wowf/1.60.1.71091/loot.json": {
+   "bytes": 658936,
+   "sha256": "455c74fe1e6ef02abe85cd64590fd8d1b85981547c7a4441397ee4937b1baba9"
+  },
+  "data/wowf/1.60.1.71091/npcs.json": {
+   "bytes": 319621,
+   "sha256": "10dae99356d63e527d513231d01604c923ba4968acc5d3b40665f4f0e228feac"
+  },
+  "data/wowf/1.60.1.71091/object_details.enUS.json": {
+   "bytes": 1428660,
+   "sha256": "2804826b4dd2451b2bc5b79467acb4334ead38401e4c6934f67af6b0b12858a0"
+  },
+  "data/wowf/1.60.1.71091/objectives.json": {
+   "bytes": 150727,
+   "sha256": "bfe2ffc2ab33f8c7cb49aca68c8beb95300174ea13ceeec331624ee2dcccd1b6"
+  },
+  "data/wowf/1.60.1.71091/probes.json": {
+   "bytes": 943,
+   "sha256": "bc9692f815b96eb6b571e637e7e0eca5bd0a4bd6858785c8f465e0f94704c2f2"
+  },
+  "data/wowf/1.60.1.71091/quest_prerequisites.json": {
+   "bytes": 1431452,
+   "sha256": "7f17ee898680a8e440f7251b373772cefb39ac7da15b47537215647eb71549b4"
+  },
+  "data/wowf/1.60.1.71091/quest_scan.json": {
+   "bytes": 593206,
+   "sha256": "9f4014be6fb5a33208564a23d1e062cf0283a48c4fff1a93a419a3bb7129bea5"
+  },
+  "data/wowf/1.60.1.71091/quests.enUS.json": {
+   "bytes": 2630804,
+   "sha256": "0a165ea1fb58188b4f62e05a5c618838430c190a094366418674db5ee66023b4"
+  },
+  "data/wowf/1.60.1.71091/rank_scan.enUS.json": {
+   "bytes": 88794,
+   "sha256": "1a6b89b2edadefbad3c84ae4855cdd449188191c7c1ed1bba623ae9e9137776b"
+  },
+  "data/wowf/1.60.1.71091/texts.enUS.json": {
+   "bytes": 388931,
+   "sha256": "f0eee3e81a5d77d834ed5592d0a640b40c1b897468316363f51e1c6dec1b0e01"
+  },
+  "data/wowf/1.60.1.71091/tooltip_scan.enUS.json": {
+   "bytes": 777476,
+   "sha256": "44d1bdfc4c89bc58620c9e8976d705ec45c5ace0f5fd8ac84b394fcde0c7c720"
+  },
+  "data/wowf/1.60.1.71091/trainers.json": {
+   "bytes": 419906,
+   "sha256": "f6d8877d12cdc1a785fb8c048bedde16bea48da17eca353b70d630219191c663"
+  },
+  "data/wowf/1.60.1.71091/turn_ins.json": {
+   "bytes": 97650,
+   "sha256": "a4d601dc9c8f4be298cd777ea57e75c1dfbd04f6d5d04ea3ff97819527b32729"
+  },
+  "data/wowf/1.60.1.71091/vendors.json": {
+   "bytes": 237282,
+   "sha256": "e47ab1fb156b9f7bccd056e3981e2bdfc6471b83e2ec2fb4d30652babfb5f13c"
+  },
+  "data/wowf/1.60.1.71139/barber.json": {
+   "bytes": 20693,
+   "sha256": "c04015886fc77bba78b33f2f325ad2c2842193f869898fe243ae9cf1e636202d"
+  },
+  "data/wowf/1.60.1.71139/broadcast_text.deDE.json": {
+   "bytes": 31271,
+   "sha256": "de82a7163df3e6b7ba0b06f4584ab3ff9688bc330657d20516cc7614df004beb"
+  },
+  "data/wowf/1.60.1.71139/broadcast_text.enUS.json": {
+   "bytes": 256911,
+   "sha256": "46019c79c83e9a591577d109ab1047962ce3a5c4b398382705c786f7fe72b699"
+  },
+  "data/wowf/1.60.1.71139/broadcast_text.koKR.json": {
+   "bytes": 97849,
+   "sha256": "63cbfa06a9f9341b3802ace186d4733aff3e788ab7fd816ccca3c95f5dfbbff6"
+  },
+  "data/wowf/1.60.1.71139/character_stats.json": {
+   "bytes": 391465,
+   "sha256": "5d481946160e03ef23d90f9b1b07de6aeca070007f72a633f903e884d9ab5470"
+  },
+  "data/wowf/1.60.1.71139/creature_details.deDE.json": {
+   "bytes": 89111,
+   "sha256": "8d82017e54025f28c997f26fbd174202d7e8cdea505c508d92275b5379666dd3"
+  },
+  "data/wowf/1.60.1.71139/creature_details.enUS.json": {
+   "bytes": 3781687,
+   "sha256": "b1b676cb6cc2d149a00ea0a696274f88d6b13b7d3489e89db6ab275aa607c404"
+  },
+  "data/wowf/1.60.1.71139/creature_details.koKR.json": {
+   "bytes": 2084248,
+   "sha256": "325277cdb7a28165f0f83994621cfda96599cb22cc1409ac4c780f7361b1fc55"
+  },
+  "data/wowf/1.60.1.71139/creatures.json": {
+   "bytes": 2525627,
+   "sha256": "103e70d933fbb464c635d203fe9973cc6ad0d30e3b2bae48c2ca955b9d87897f"
+  },
+  "data/wowf/1.60.1.71139/durability.json": {
+   "bytes": 45678,
+   "sha256": "b7d5fecddcf55152df2e5fb417f5f0688a087eb4d7166ba2eed05b1063220973"
+  },
+  "data/wowf/1.60.1.71139/encounters.json": {
+   "bytes": 62138,
+   "sha256": "35f33623c930203df382e46a3d9c770ab32034623fa643acbf017067dc69be79"
+  },
+  "data/wowf/1.60.1.71139/flights.json": {
+   "bytes": 89504,
+   "sha256": "b8c66d9685343a003b16b928e64d9a4be78db9d0a05b69c0550d0a98ccfd924e"
+  },
+  "data/wowf/1.60.1.71139/game_rules.json": {
+   "bytes": 42841,
+   "sha256": "dc14b772b3617d5dccd4c31901fa3b6e5202012bb87437a42e41adedb6fe1b5f"
+  },
+  "data/wowf/1.60.1.71139/hotfixes.deDE.json": {
+   "bytes": 4213425,
+   "sha256": "03e56c49fe488bff58295fb80e8452b3fa8ca42ff679eaf0f09db4f301ed48a9"
+  },
+  "data/wowf/1.60.1.71139/hotfixes.enUS.json": {
+   "bytes": 4449836,
+   "sha256": "bfb0f99cfe8bdbddd468d31091f5f53cf98a6791dd4347ba139e777c9156c110"
+  },
+  "data/wowf/1.60.1.71139/hotfixes.koKR.json": {
+   "bytes": 4446933,
+   "sha256": "26dc6dccca14dd4bc896bcfd6f2ba3ffa47df002e023e31c3684d9c81801a685"
+  },
+  "data/wowf/1.60.1.71139/hunter_pets.json": {
+   "bytes": 7092,
+   "sha256": "79288570e57ca55342b60568bb496c46b2614f89197486d3488b9841d2557196"
+  },
+  "data/wowf/1.60.1.71139/item_hotfixes.deDE.json": {
+   "bytes": 925541,
+   "sha256": "334fdd78077122f0694dd89db8acb430105ee2bbd2b6e758535602a5c01229ec"
+  },
+  "data/wowf/1.60.1.71139/item_hotfixes.enUS.json": {
+   "bytes": 1006840,
+   "sha256": "5e77398a24596bc393514c6ebaca68e3ba2297ccf1dd2044673fd5def71b6aa9"
+  },
+  "data/wowf/1.60.1.71139/item_hotfixes.koKR.json": {
+   "bytes": 1027235,
+   "sha256": "ed42e5a850409fba47ec2983c20ae48c06866b7e7136448770ecb478f8c93d2d"
+  },
+  "data/wowf/1.60.1.71139/item_uses.json": {
+   "bytes": 44515,
+   "sha256": "d8f113755b619487004e62e019a453c0739d89d103fa0bb44a8b359a1393760a"
+  },
+  "data/wowf/1.60.1.71139/loot.json": {
+   "bytes": 2766323,
+   "sha256": "c8468184501decee35c29ba3bb4f2540052cd5be16696c997139235029fcda8d"
+  },
+  "data/wowf/1.60.1.71139/npcs.json": {
+   "bytes": 1269305,
+   "sha256": "f483667d5312cea90fdb281ae4b6687cf747386fb492775e8fe1cd8a6a1ba687"
+  },
+  "data/wowf/1.60.1.71139/object_details.deDE.json": {
+   "bytes": 121177,
+   "sha256": "997a6c5d768c0c3dbe3f2355b09b2f63ae56fa0002bd4e74f6bebd602f78236e"
+  },
+  "data/wowf/1.60.1.71139/object_details.enUS.json": {
+   "bytes": 2783314,
+   "sha256": "19bfb2f21c2e6dbbc8354215389a7ff44a58811553f2056197d9d14266e88116"
+  },
+  "data/wowf/1.60.1.71139/object_details.koKR.json": {
+   "bytes": 1178677,
+   "sha256": "7c04e1cfeae96a5b83641a62eaed49efe37678d46356c56a5bccd6ce6cadcdd5"
+  },
+  "data/wowf/1.60.1.71139/objectives.json": {
+   "bytes": 617854,
+   "sha256": "e5a183808774170cba95cadc019a2b7759563dccc2b6bdecf47462530c8b8297"
+  },
+  "data/wowf/1.60.1.71139/probes.json": {
+   "bytes": 1197,
+   "sha256": "60fccee7d77f565d4081756dbe2316d4ac49e64f030b422771dd0abc0a4b0917"
+  },
+  "data/wowf/1.60.1.71139/quest_prerequisites.json": {
+   "bytes": 2564688,
+   "sha256": "acd95211d905a5c541eec1df10fe6571681deb934bdee89a5d6a4c91060a5818"
+  },
+  "data/wowf/1.60.1.71139/quest_scan.json": {
+   "bytes": 850990,
+   "sha256": "c33230607f21a37a68722b8e00ba80c39becb0d348b181ab1630107c01d586c9"
+  },
+  "data/wowf/1.60.1.71139/quests.deDE.json": {
+   "bytes": 141909,
+   "sha256": "8fe690a1d222b3f09b8e25a704f52522ed7a42d6b6bd103352b9d38b3cbee4d2"
+  },
+  "data/wowf/1.60.1.71139/quests.enUS.json": {
+   "bytes": 5664529,
+   "sha256": "da16f71b06c74354b38a0fca7170b1b23ae7ce704a4cb685debcc85fc6fc3739"
+  },
+  "data/wowf/1.60.1.71139/quests.koKR.json": {
+   "bytes": 4593475,
+   "sha256": "0564d75861532bcab103ecd3dd8558928ed8de60eaf52a6e75caa28298141b7c"
+  },
+  "data/wowf/1.60.1.71139/rank_scan.enUS.json": {
+   "bytes": 842547,
+   "sha256": "a4a1f64ebbf9a9474e0dc096f84eb40f5aa2a15e6b8b3399263a590daf886c0d"
+  },
+  "data/wowf/1.60.1.71139/stat_scan.enUS.json": {
+   "bytes": 68791,
+   "sha256": "e45fe210d4b9d724103be21e8ec340c1aaebf933bd6a373b67099fd3793f976d"
+  },
+  "data/wowf/1.60.1.71139/talent_scan.enUS.json": {
+   "bytes": 1522456,
+   "sha256": "809b9a1353dc2634ddbf576c2a944bd883d358bb843b2409527ab28b9cfb93bb"
+  },
+  "data/wowf/1.60.1.71139/texts.enUS.json": {
+   "bytes": 1591221,
+   "sha256": "52a4f5f56e9326f779a8ef23f15bf99cdab70df0d70dd6b770319a51c9761cca"
+  },
+  "data/wowf/1.60.1.71139/texts.koKR.json": {
+   "bytes": 35896,
+   "sha256": "d943b64bfa0b2946ab7808ccae5356ff9399691233d53f6c6cef7c549da02b63"
+  },
+  "data/wowf/1.60.1.71139/tooltip_scan.enUS.json": {
+   "bytes": 802043,
+   "sha256": "100b9b905631246e8bd1d52d1074af0e83bcb9a7221521b440d28b20a01b2c2b"
+  },
+  "data/wowf/1.60.1.71139/trainers.json": {
+   "bytes": 1471528,
+   "sha256": "de5f24a7068f6de96b31e4b76960592e3d22080b4eada80179fb2255387f86b7"
+  },
+  "data/wowf/1.60.1.71139/turn_ins.json": {
+   "bytes": 347972,
+   "sha256": "c2c73582a3f0a6e4d7c27cb0324ab0faacfb21c95febe734954598f8e16e48c5"
+  },
+  "data/wowf/1.60.1.71139/vendors.json": {
+   "bytes": 640545,
+   "sha256": "44d4a074e9efb6913055a37737c3bd8260f76442ba77ceae1a2bc841b0ad5670"
+  },
+  "data/wowf/1.60.1.71309/barber.json": {
+   "bytes": 22876,
+   "sha256": "10f852a78ebe4467c6be9f7af2505a08f03837d7b5c53e81faad59d257c63e1b"
+  },
+  "data/wowf/1.60.1.71309/broadcast_text.enUS.json": {
+   "bytes": 113044,
+   "sha256": "883d785b8f1cfd28c5e32b4f05d62b55224c171495c6ca14f0813393aea1729a"
+  },
+  "data/wowf/1.60.1.71309/broadcast_text.koKR.json": {
+   "bytes": 131599,
+   "sha256": "7130de59dabc7cd6dff105d4331cb146ef8a24b410ee24506d586e259bb18b49"
+  },
+  "data/wowf/1.60.1.71309/character_stats.json": {
+   "bytes": 173979,
+   "sha256": "8b7023b2acb0dd8993d8566843a05076ce43e98ee851740c012ea9712b524bdb"
+  },
+  "data/wowf/1.60.1.71309/creature_details.enUS.json": {
+   "bytes": 2913616,
+   "sha256": "c03d21b7031cb3d787c565a6b8e53287683a569ca80779107db86078853b05ce"
+  },
+  "data/wowf/1.60.1.71309/creature_details.koKR.json": {
+   "bytes": 1852041,
+   "sha256": "ce66e3f79ff808ec8a3272f837c5862ede7dd2a87c96a5621a275e41c798c339"
+  },
+  "data/wowf/1.60.1.71309/creatures.json": {
+   "bytes": 1495388,
+   "sha256": "75d98be962945875834275f0b7a40443d513fddb66db115760c35c4cffe5e772"
+  },
+  "data/wowf/1.60.1.71309/durability.json": {
+   "bytes": 30165,
+   "sha256": "49ed833fb39874a81e8301ed1e8601cf224292b7dbe953c6458a1cb1f5cb60b7"
+  },
+  "data/wowf/1.60.1.71309/encounters.json": {
+   "bytes": 47539,
+   "sha256": "edba09f18d36f7c5eb1d61dbfba49047cf1807c890c0d5e26e57afef7aaa64d1"
+  },
+  "data/wowf/1.60.1.71309/flights.json": {
+   "bytes": 75970,
+   "sha256": "529e55d70e72b12d1961d67293accd281c0e0663acb1df09a0a2574f9c13e3c4"
+  },
+  "data/wowf/1.60.1.71309/game_rules.json": {
+   "bytes": 27086,
+   "sha256": "25c06a44cbd13b85a72c4a93f0468d42fa0408e34c22af6e64e70f05855e16d6"
+  },
+  "data/wowf/1.60.1.71309/hotfixes.enUS.json": {
+   "bytes": 4953504,
+   "sha256": "c61526582b6060a4fc9118de44b96ab9d238bb0a57502f3a2d1a25737060cf60"
+  },
+  "data/wowf/1.60.1.71309/hotfixes.koKR.json": {
+   "bytes": 4830270,
+   "sha256": "6681018ffe743012515f0aaf037954dd237c3ee5ebdceb08993aa2f9b2f8b9ae"
+  },
+  "data/wowf/1.60.1.71309/hunter_pets.json": {
+   "bytes": 6347,
+   "sha256": "0b923666cd576bc871dc2ef2a7e824bfd00df318c04cc52887150fd2ff35757f"
+  },
+  "data/wowf/1.60.1.71309/item_hotfixes.enUS.json": {
+   "bytes": 1033228,
+   "sha256": "9144cb0627d86708070a2458be35d44acd22f6dcb03ad70b6e5533111a40ffed"
+  },
+  "data/wowf/1.60.1.71309/item_hotfixes.koKR.json": {
+   "bytes": 982587,
+   "sha256": "8e44b2bac29ef571ea861c3b22aedf38806fd177c6e2e67b13d76ab24c933374"
+  },
+  "data/wowf/1.60.1.71309/item_uses.json": {
+   "bytes": 8621,
+   "sha256": "9487ae525db942e8e0a634aece473e46faa71b5bbfabba48e7fa253cddf1a1d2"
+  },
+  "data/wowf/1.60.1.71309/loot.json": {
+   "bytes": 1145055,
+   "sha256": "53c64d9b9bafd7395cecb9b84440ddaed2fc047e6fccb87f5e9a0391eb4ab511"
+  },
+  "data/wowf/1.60.1.71309/npcs.json": {
+   "bytes": 643136,
+   "sha256": "ce6659c65cd24ccf2e67b07cae22d7d22e13d8a7c8744b1658a2555bb4df6836"
+  },
+  "data/wowf/1.60.1.71309/object_details.enUS.json": {
+   "bytes": 2165933,
+   "sha256": "28d3ffe653adc6ad8c36bc224a52d95724b7955cb5283ed9992df3ab86ad8ee0"
+  },
+  "data/wowf/1.60.1.71309/object_details.koKR.json": {
+   "bytes": 1698613,
+   "sha256": "c3c7a1b612362de9037a61acc4f2312fcb1f5fda057170eb6273c397bd9d2dc4"
+  },
+  "data/wowf/1.60.1.71309/objectives.json": {
+   "bytes": 198238,
+   "sha256": "29694481ff44e01d987069946b6a7e7454a31f4dd33affcc2d1b4643f0113158"
+  },
+  "data/wowf/1.60.1.71309/probes.json": {
+   "bytes": 871,
+   "sha256": "e79ab4d1ae5367e5696fbadccc41d72c38261b66137d44cc4c21459aa22387da"
+  },
+  "data/wowf/1.60.1.71309/quest_prerequisites.json": {
+   "bytes": 2683130,
+   "sha256": "902d122297aa16815168078c1a55d7cca3fdcef5c835595045465b51c8e2dc53"
+  },
+  "data/wowf/1.60.1.71309/quest_scan.json": {
+   "bytes": 824694,
+   "sha256": "1b2c0e0d5feffa8d8d04e510dc3fc826c54dbea9cb42a48eac9182bf66659972"
+  },
+  "data/wowf/1.60.1.71309/quests.enUS.json": {
+   "bytes": 5429646,
+   "sha256": "3909350ee0cfedb3dd8e93e32ae145e420ed4f456d19aca16c1b58ff41b45409"
+  },
+  "data/wowf/1.60.1.71309/quests.koKR.json": {
+   "bytes": 2141425,
+   "sha256": "24ed7533b3ecaa430a81b3850458bbb37d826fbeefb1c80e6266eff00ddfea85"
+  },
+  "data/wowf/1.60.1.71309/texts.enUS.json": {
+   "bytes": 519483,
+   "sha256": "45266633b5c2ce442f4c8f42f60b3bf646aaa75d3c90c86f67b665f6cd4807fc"
+  },
+  "data/wowf/1.60.1.71309/texts.koKR.json": {
+   "bytes": 96935,
+   "sha256": "6e533f5a149d057e07673ac2e8bd3946e1ccec35764721198e679c12b850be92"
+  },
+  "data/wowf/1.60.1.71309/trainers.json": {
+   "bytes": 650262,
+   "sha256": "d9d3bd50a60438d1c197fe7b6131c550b8abac51b25929df63f22be64191b394"
+  },
+  "data/wowf/1.60.1.71309/turn_ins.json": {
+   "bytes": 140246,
+   "sha256": "f6ab5c3fddd417dae8fd961b718161739c960a5a15a14c0f8534a79ddea6553b"
+  },
+  "data/wowf/1.60.1.71309/vendors.json": {
+   "bytes": 318666,
+   "sha256": "79a2a8c7459166f0001db38bf5257e1fb33538d140822af9beb6709e00779b9e"
+  },
+  "data/wowf/1.60.1.71346/barber.json": {
+   "bytes": 19794,
+   "sha256": "877746d57768014a3010cbb32957b84abbe249195936c8bcfc8ce79bcef29a40"
+  },
+  "data/wowf/1.60.1.71346/broadcast_text.enUS.json": {
+   "bytes": 172851,
+   "sha256": "8bf2a6984ff5c24e4cd307f96e5757ab203ad67ca47aa2480d9b448a21adf5ba"
+  },
+  "data/wowf/1.60.1.71346/broadcast_text.koKR.json": {
+   "bytes": 74831,
+   "sha256": "a7b67cd01dc4157117b89de74f4e0f4325229274b35cd9e1e7efe6cbd6420211"
+  },
+  "data/wowf/1.60.1.71346/character_stats.json": {
+   "bytes": 365752,
+   "sha256": "6e3a2098361571bdbecf050b20b8b472c9edf5a39d92d784b2947e2ff975c098"
+  },
+  "data/wowf/1.60.1.71346/creature_details.enUS.json": {
+   "bytes": 3430855,
+   "sha256": "4549c041a1a54c68a8e4bb2c95b2d75103e029f2dec7bb385ce4a36f1f456e41"
+  },
+  "data/wowf/1.60.1.71346/creature_details.koKR.json": {
+   "bytes": 1555067,
+   "sha256": "e65d79af97531c315ae1ee078ad83c69413c332919054963c206fec12ea81896"
+  },
+  "data/wowf/1.60.1.71346/creatures.json": {
+   "bytes": 1849862,
+   "sha256": "b76e537d123c8ac0cbb0ad62c0ae2aeeeb66d3857440ed72e4d477d20fc90f06"
+  },
+  "data/wowf/1.60.1.71346/durability.json": {
+   "bytes": 40455,
+   "sha256": "bf03f10014dc712eab4c38688bca966d0c5b085a21ff3a28f6e2c4b43ce2dab5"
+  },
+  "data/wowf/1.60.1.71346/encounters.json": {
+   "bytes": 33879,
+   "sha256": "f838075279d3f223056853ac223492bf5893746688d2aff4c2f39e789f768ae3"
+  },
+  "data/wowf/1.60.1.71346/flights.json": {
+   "bytes": 99218,
+   "sha256": "da8e5db0dbd832c44947accffdcd0d8334dcc7cabe9c5507cdc70203714b9822"
+  },
+  "data/wowf/1.60.1.71346/game_rules.json": {
+   "bytes": 35457,
+   "sha256": "dbf81fd275b912b400aedde0228105ec6e34ff263577364d66df0a28b7c91729"
+  },
+  "data/wowf/1.60.1.71346/hotfixes.enUS.json": {
+   "bytes": 5184019,
+   "sha256": "9f2323649d6bc643cddcd3d13930d261ecd941980464f4bd98a43bb3b83501db"
+  },
+  "data/wowf/1.60.1.71346/hotfixes.koKR.json": {
+   "bytes": 5120477,
+   "sha256": "c7c4475e1d02c3d20fe87d275a06fdf52871faf820e13c49d54340d756f86b39"
+  },
+  "data/wowf/1.60.1.71346/hunter_pets.json": {
+   "bytes": 5590,
+   "sha256": "6f3468ae2eca4148661f86d828b9fb53f690c28cd124b06fd2eee6c670c028b2"
+  },
+  "data/wowf/1.60.1.71346/item_hotfixes.enUS.json": {
+   "bytes": 1217699,
+   "sha256": "d00c7e28bc70013275785d399f2944de07b0f3342e1eecfa6a8f5d32f0bdd6a5"
+  },
+  "data/wowf/1.60.1.71346/item_hotfixes.koKR.json": {
+   "bytes": 1112637,
+   "sha256": "28b5226fa09a4f7218c85732f602e3cf6fe6f94cc50d646d7a53cb5f99be933d"
+  },
+  "data/wowf/1.60.1.71346/item_uses.json": {
+   "bytes": 15062,
+   "sha256": "55964dee57ac901cb65bf0489583b2caab3262971c669a2fa12ffbd38eb94a2d"
+  },
+  "data/wowf/1.60.1.71346/loot.json": {
+   "bytes": 2141658,
+   "sha256": "2317a1ba28658b988001ae6361b875405da359e628d7654890edafd848248232"
+  },
+  "data/wowf/1.60.1.71346/npcs.json": {
+   "bytes": 1029145,
+   "sha256": "f2630a15890d2d3f99dffbb692a12921be7ff4c58ffdc8eab76e92700d4da2d4"
+  },
+  "data/wowf/1.60.1.71346/object_details.enUS.json": {
+   "bytes": 2576713,
+   "sha256": "13115532270fcb4b476c71d38f5d3465feeb9c521030f29d6be61f1d1cf254fa"
+  },
+  "data/wowf/1.60.1.71346/object_details.koKR.json": {
+   "bytes": 1264453,
+   "sha256": "bc620d93c876495fc13e948930ef41e105882f23906694a2917027582b19ab5d"
+  },
+  "data/wowf/1.60.1.71346/objectives.json": {
+   "bytes": 434254,
+   "sha256": "6cc5c826a0b4b198742288f4a971a27bf392a6282ac9278510b129a48666973f"
+  },
+  "data/wowf/1.60.1.71346/probes.json": {
+   "bytes": 1120,
+   "sha256": "94cfe1e557264f93190e9762518235514aa2e5576a417538b146f2365f9e282b"
+  },
+  "data/wowf/1.60.1.71346/quest_prerequisites.json": {
+   "bytes": 3037738,
+   "sha256": "8e4529ef0ded7ffaa22113316cf84aee7eb724b9f18dbadef0f3fcd0568219f5"
+  },
+  "data/wowf/1.60.1.71346/quest_scan.json": {
+   "bytes": 839641,
+   "sha256": "d799252ee6bd509b3d88afe63691bda6c9c6fffbe40971425126f44f2c93c673"
+  },
+  "data/wowf/1.60.1.71346/quests.enUS.json": {
+   "bytes": 5816359,
+   "sha256": "c21b0d47195aa1f41d30a00ee151a560add947dca895c89354b545e04faea0eb"
+  },
+  "data/wowf/1.60.1.71346/quests.koKR.json": {
+   "bytes": 3394732,
+   "sha256": "3b0b6df817055a0bbff18e432ee26e6e781d1efd7f3f7763b6a8986cd08765d5"
+  },
+  "data/wowf/1.60.1.71346/texts.enUS.json": {
+   "bytes": 852808,
+   "sha256": "afd155448fd6e60e481be725c0b25ff48148682f38278dd9107075552b8d6723"
+  },
+  "data/wowf/1.60.1.71346/texts.koKR.json": {
+   "bytes": 367661,
+   "sha256": "f40df022f593bc0f23fca43538a0292413ebe3faf7906b32a16ca83ac03ec9a0"
+  },
+  "data/wowf/1.60.1.71346/trainers.json": {
+   "bytes": 1123283,
+   "sha256": "e20ec8b0b8670df77ec5f5034ad4c6c10335ae75a31987e0824c1385a22f105a"
+  },
+  "data/wowf/1.60.1.71346/turn_ins.json": {
+   "bytes": 260534,
+   "sha256": "3483d4beb3a84cab38ce34f6f214227562cd5135e16b4caa50753d1cdd30fbf2"
+  },
+  "data/wowf/1.60.1.71346/vendors.json": {
+   "bytes": 568738,
+   "sha256": "c46d11fc377e2884bfad6cada193a02168e80dcabdae64ef28d8a398c1cb39d0"
+  },
+  "data/wowf/1.60.1.71427/broadcast_text.enUS.json": {
+   "bytes": 90060,
+   "sha256": "822920cc4daddb645386a8abbc4735a67f07af91d68eb45cad172e30ea13ea92"
+  },
+  "data/wowf/1.60.1.71427/character_stats.json": {
+   "bytes": 163444,
+   "sha256": "c8361a21b53a0a9911bc1edd79e9d4f3c37be31f9781c554ebc307be85b9df6d"
+  },
+  "data/wowf/1.60.1.71427/creature_details.enUS.json": {
+   "bytes": 2807977,
+   "sha256": "604b00370c73641ef6a52a191cbc26c3c5e89e11d4a86d6c40fec98fe17edd34"
+  },
+  "data/wowf/1.60.1.71427/creatures.json": {
+   "bytes": 820406,
+   "sha256": "5e5e4d4d9eec9ac26fef5496b2ab974b7578871483e462418f7350f5c1aad868"
+  },
+  "data/wowf/1.60.1.71427/durability.json": {
+   "bytes": 20701,
+   "sha256": "85926ed213cf2e1d70bbff3a983a4926942c641f797231452383cde2c42b3825"
+  },
+  "data/wowf/1.60.1.71427/encounters.json": {
+   "bytes": 21842,
+   "sha256": "a0d0945b539e49ac8ea60c70f9f78813326d7037c0ec704532b0d9c47b154cf7"
+  },
+  "data/wowf/1.60.1.71427/flights.json": {
+   "bytes": 58726,
+   "sha256": "9a10b95c31ed960167494518811444e493430f788fb413b99ba9f1fab4d5dce1"
+  },
+  "data/wowf/1.60.1.71427/game_rules.json": {
+   "bytes": 17620,
+   "sha256": "6eab51999f66417dfc54d6330ac679c075103cd19dccb7e19ca9c1b6f09db101"
+  },
+  "data/wowf/1.60.1.71427/hotfixes.enUS.json": {
+   "bytes": 5283137,
+   "sha256": "bc455e88bea5d3a74beb8d63671efe90ba95c1f6a355d950b19074a8d44c3e4e"
+  },
+  "data/wowf/1.60.1.71427/hunter_pets.json": {
+   "bytes": 1228,
+   "sha256": "ae711860626b9a74ed094952ce2931ddecea7c1351a56e0747669529e173399d"
+  },
+  "data/wowf/1.60.1.71427/item_hotfixes.enUS.json": {
+   "bytes": 1161211,
+   "sha256": "abd4a28702385304f66a3c84612941dfe78da00a47194956802fa3feeed13c3f"
+  },
+  "data/wowf/1.60.1.71427/item_uses.json": {
+   "bytes": 8446,
+   "sha256": "fe39976ecbe7a9bf33d1f33f4a7dcd22b540f6b173198a7fc7cb6aaab441e465"
+  },
+  "data/wowf/1.60.1.71427/loot.json": {
+   "bytes": 483357,
+   "sha256": "05bb6e6d275e52839eacc22b4d6916278ccf7473283a53ed89003c24af4e8531"
+  },
+  "data/wowf/1.60.1.71427/npcs.json": {
+   "bytes": 401774,
+   "sha256": "323fd140891a4265197c612175d1355b9eb90ff4c46011e8d56974fbe6a2e856"
+  },
+  "data/wowf/1.60.1.71427/object_details.enUS.json": {
+   "bytes": 2155130,
+   "sha256": "2ec85d023d483b5ed3a669a616018069b1432d614fa3f2cddc030201532e26a9"
+  },
+  "data/wowf/1.60.1.71427/objectives.json": {
+   "bytes": 119703,
+   "sha256": "66831f158d7f364c3396529bd942788b7185d47590e56f5bb1aba4c962a829c8"
+  },
+  "data/wowf/1.60.1.71427/probes.json": {
+   "bytes": 735,
+   "sha256": "38e274a8fa9a6f78d22962fc9702af1edb9ba5a46fbbfc9c72c8d9ce8f868f47"
+  },
+  "data/wowf/1.60.1.71427/quest_prerequisites.json": {
+   "bytes": 3219000,
+   "sha256": "5b6c54910739a6a20e65380f4606f9834eee3aa74f66b1a378426c56eafcafcb"
+  },
+  "data/wowf/1.60.1.71427/quest_scan.json": {
+   "bytes": 792332,
+   "sha256": "5826af64878a98a92405ed15cc614d5fd4c7bbb9de984374062b8bdcd890000c"
+  },
+  "data/wowf/1.60.1.71427/quests.enUS.json": {
+   "bytes": 5631899,
+   "sha256": "d42a0e7702fa118f44d6efb5738d500012bacb89b08bc7971423a6d14283b134"
+  },
+  "data/wowf/1.60.1.71427/rank_scan.enUS.json": {
+   "bytes": 137651,
+   "sha256": "55dc435b33ce2a6cb5ce8102e41b53b5b57dca7f799338c38907ef7eeac43aab"
+  },
+  "data/wowf/1.60.1.71427/stat_scan.enUS.json": {
+   "bytes": 65469,
+   "sha256": "995618c083f9eff2ae06c29951a79e7e77b0fac28610cc56bb11264bea3509da"
+  },
+  "data/wowf/1.60.1.71427/talent_scan.enUS.json": {
+   "bytes": 1524223,
+   "sha256": "e2fe679e5e4d55ae4d225d2a0a7031b9c0abba545ccdf0815cc3e318e14a273b"
+  },
+  "data/wowf/1.60.1.71427/texts.enUS.json": {
+   "bytes": 428896,
+   "sha256": "996769082718ca75a7ac52370ecf6df2067d666c3d05d2afdb2187b74f0c37b8"
+  },
+  "data/wowf/1.60.1.71427/tooltip_scan.enUS.json": {
+   "bytes": 788964,
+   "sha256": "556bc1d0f7a3db54bfbd98b528f96d2015726f73455983840600b51b5f2b0d3a"
+  },
+  "data/wowf/1.60.1.71427/trainers.json": {
+   "bytes": 58806,
+   "sha256": "95ec2a8f2926654833c915d444ba69c80fa811a263df95b1b3269250be364491"
+  },
+  "data/wowf/1.60.1.71427/turn_ins.json": {
+   "bytes": 66648,
+   "sha256": "b0202743150db5cd8f755fa65aeb6f71e9cb95bf2f2f5b40a7cc364380253c00"
+  },
+  "data/wowf/1.60.1.71427/vendors.json": {
+   "bytes": 224756,
+   "sha256": "f79518ba3bb19b03432cb2112f69c036f43732cf407e542d929aae91fb8521c4"
+  },
+  "data/wowf/1.60.1.71542/broadcast_text.enUS.json": {
+   "bytes": 93870,
+   "sha256": "b6764e16f185b388fde61a36d4e8d370cb2b31d87099186ae581bd01725962ba"
+  },
+  "data/wowf/1.60.1.71542/character_stats.json": {
+   "bytes": 147827,
+   "sha256": "5f704b3f09d2e833a3ab3cb5fc4879162e1a4fc6d01391d8caa4f631212db3e4"
+  },
+  "data/wowf/1.60.1.71542/creature_details.enUS.json": {
+   "bytes": 2876365,
+   "sha256": "b32223af2c89b0b2b8ee80f6264baae19120e421ab792c37f605dcd1bb628bc7"
+  },
+  "data/wowf/1.60.1.71542/creatures.json": {
+   "bytes": 789796,
+   "sha256": "4645072c04bd70642e31f7a6cd87699caf0a47653998f96872e8b10c972bce9f"
+  },
+  "data/wowf/1.60.1.71542/durability.json": {
+   "bytes": 24078,
+   "sha256": "37aafa019e4b3b9df0ae7f7dc79439ba8e80d4e996555c535129ad08f6838a1a"
+  },
+  "data/wowf/1.60.1.71542/encounters.json": {
+   "bytes": 17902,
+   "sha256": "401e223137f57051806f772418dc5927df0a5fac09ce19bd6f7789fb3503d970"
+  },
+  "data/wowf/1.60.1.71542/flights.json": {
+   "bytes": 72946,
+   "sha256": "f672056981d6091d82c19f37c63892a031cdb7b79f5cfe331a1dfa356565bf12"
+  },
+  "data/wowf/1.60.1.71542/game_rules.json": {
+   "bytes": 18744,
+   "sha256": "2561c95325fe053cddfc1133634150a3ea2d6ab1f8f36d60ea36e96fea63ee75"
+  },
+  "data/wowf/1.60.1.71542/hotfixes.enUS.json": {
+   "bytes": 5227655,
+   "sha256": "19c43bcfc56e8590c2483a9f22fae75314c425817f8d32e654e39c9c9cf7ba38"
+  },
+  "data/wowf/1.60.1.71542/item_hotfixes.enUS.json": {
+   "bytes": 1157088,
+   "sha256": "4f36988f6dd3c7f8f46ff17f3bd365b60ea6555d23140d8d616a9a25e3871e7c"
+  },
+  "data/wowf/1.60.1.71542/item_uses.json": {
+   "bytes": 6923,
+   "sha256": "b2c5583c52fe77149e3acdcad734d96909aec1b250324f7358bc984f22daae17"
+  },
+  "data/wowf/1.60.1.71542/loot.json": {
+   "bytes": 453815,
+   "sha256": "c6accbe3a1e408d2f905a1a89ce85568b29e15a5658376efffccf6fcdc67d2e5"
+  },
+  "data/wowf/1.60.1.71542/npcs.json": {
+   "bytes": 437032,
+   "sha256": "5bf19679f651ffb33231bb1a5cc97ac4b56d222918b0abac47162571d6c5bdb5"
+  },
+  "data/wowf/1.60.1.71542/object_details.enUS.json": {
+   "bytes": 2369232,
+   "sha256": "13b81d431b23210bc13ee18616af7b356a8e26bd828cf52e3a6aa416ac745382"
+  },
+  "data/wowf/1.60.1.71542/objectives.json": {
+   "bytes": 65128,
+   "sha256": "c813c6c67fec067086a9f9ac0fc997b9df101fe69e1953c5501c1596b659252b"
+  },
+  "data/wowf/1.60.1.71542/probes.json": {
+   "bytes": 706,
+   "sha256": "35c58faf4bf80945506bc1dc78c3015734bdd17817104967a6065f4c23eb5fbc"
+  },
+  "data/wowf/1.60.1.71542/quest_prerequisites.json": {
+   "bytes": 3230182,
+   "sha256": "20e8917e4ca102f3d3d0a416bb97bef32869146d647491e9b84b32e485cfdb9a"
+  },
+  "data/wowf/1.60.1.71542/quest_scan.json": {
+   "bytes": 804505,
+   "sha256": "653ae4dcd9285a1718ea2e9030e17c305aa39a69b7bbe3afbc62620d014fc8bf"
+  },
+  "data/wowf/1.60.1.71542/quests.enUS.json": {
+   "bytes": 5767373,
+   "sha256": "61171002891a6abe10a19da0014f8c8cbca8e6aea8f6c3a23d43452e7c12446c"
+  },
+  "data/wowf/1.60.1.71542/rank_scan.enUS.json": {
+   "bytes": 160736,
+   "sha256": "0be7c56046d0365b982c75aed7cdf09fae3f56b9853bc0d433314423a689c2c7"
+  },
+  "data/wowf/1.60.1.71542/stat_scan.enUS.json": {
+   "bytes": 66073,
+   "sha256": "02f81f897c2a7c8835f849085b367012b6decd43b71b9945f3008f179af456de"
+  },
+  "data/wowf/1.60.1.71542/talent_scan.enUS.json": {
+   "bytes": 1524228,
+   "sha256": "40c56d5d7726e0fa92ae9ba79f04e7bb44d57a2cd297f90fe4c1507e37cde1c6"
+  },
+  "data/wowf/1.60.1.71542/texts.enUS.json": {
+   "bytes": 323714,
+   "sha256": "bdb80af6130681b90576ea48d76c4df9fe26f55cab1a916295367b3cfaca8876"
+  },
+  "data/wowf/1.60.1.71542/tooltip_scan.enUS.json": {
+   "bytes": 804428,
+   "sha256": "270dafd5da3bc189f342e3c1528313857935a60a55c6bc12c31fed574c0a59a1"
+  },
+  "data/wowf/1.60.1.71542/trainers.json": {
+   "bytes": 227089,
+   "sha256": "48c6216102a0e0d75763dd045cd650dfd641a619a2c8836104511f64502b9bc6"
+  },
+  "data/wowf/1.60.1.71542/turn_ins.json": {
+   "bytes": 62463,
+   "sha256": "1cdb76a3250789adffeab0d1ca5e030a77b061dd1a30e3b3cfa032610eeacf4e"
+  },
+  "data/wowf/1.60.1.71542/vendors.json": {
+   "bytes": 211305,
+   "sha256": "a0527c5d178eb3ca38db3ec498dfcac6ee5c23b8c9de5b4c1a9c956872802263"
+  }
+ },
+ "last_changed_utc": "2026-12-22T19:56:55Z",
+ "source": "https://github.com/JIVESCORP/eg-link-output-wowf",
+ "total_bytes": 461844964,
+ "upstream_commit": {
+  "date": "2026-12-22T11:27:59Z",
+  "message": "Data to 2026-12-22: 758 datasets, 38 sources",
+  "sha": "36695d3301cdd49d4787ae2cca20547ae95e7a7e"
+ }
+}

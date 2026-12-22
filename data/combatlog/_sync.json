@@ -1,0 +1,122 @@
+{
+ "branch": "main",
+ "file_count": 27,
+ "files": {
+  ".dockerignore": {
+   "bytes": 43,
+   "sha256": "f0396bf760d723674e36e0334bab30e4e9f2c17f85a4004453139a42729542c4"
+  },
+  ".github/workflows/app.yml": {
+   "bytes": 2778,
+   "sha256": "efc1841a8fffb8d87b0f8da28d866129c3b2eb6b0f67f4906b7c69d6900b4c1c"
+  },
+  ".github/workflows/web.yml": {
+   "bytes": 534,
+   "sha256": "872aafecc077fead0096fbdc009a19297f75bb86cd64eb92f812075a3f717fcb"
+  },
+  ".gitignore": {
+   "bytes": 431,
+   "sha256": "0531264206ca3cb8b9bb6e61f1a1617c49e05d1f72b0010e83df3ddc755323f6"
+  },
+  "LICENSE": {
+   "bytes": 1066,
+   "sha256": "57e2cc66c984de3780ec85bdfa37023150bcb26b334800f25205715a236e2a89"
+  },
+  "README.md": {
+   "bytes": 2910,
+   "sha256": "9a3c8f369bd603d4c1393f6353111385750b8efcb22666a686b91464d005d5ca"
+  },
+  "app/scripts/prepare-sidecar.sh": {
+   "bytes": 2426,
+   "sha256": "8f8a83d942fdcf7b57af39cac946f2fb34f913f2d7e221114cc53f08acb1e4f7"
+  },
+  "app/src-tauri/Cargo.lock": {
+   "bytes": 139978,
+   "sha256": "3962f260c6a6a15cd82019c71cf9dde67dda0e96e694b633e00aa9112599be25"
+  },
+  "app/src-tauri/Cargo.toml": {
+   "bytes": 1037,
+   "sha256": "df675f75167d088a699de9217a77be1ba17dd3252111f4b20388e6e7113756f1"
+  },
+  "app/src-tauri/build.rs": {
+   "bytes": 40,
+   "sha256": "6aeeab41bc35efde4e3c2b644a6248f7fc06d24ae30b75c0d33491cbb0c1fa31"
+  },
+  "app/src-tauri/capabilities/default.json": {
+   "bytes": 215,
+   "sha256": "40708248d789b615b10ba81f2aa9ca9617e2d44c8078c4e1002f62f7ac1542ba"
+  },
+  "app/src-tauri/icons/.gitkeep": {
+   "bytes": 149,
+   "sha256": "342970eda17eb516a6df091c9c3888865f7463e460ea349bd2baf1c57898381c"
+  },
+  "app/src-tauri/icons/icon.png": {
+   "bytes": 186289,
+   "sha256": "a6c1c493eb5dd5d08896116d70a08d6b58c81a5dde6c917ac16635ee35467e49"
+  },
+  "app/src-tauri/src/live.rs": {
+   "bytes": 20269,
+   "sha256": "aabd7a03852cb518ca792349ab2f65946e05c4103cf17139d1fb2438d69aec55"
+  },
+  "app/src-tauri/src/main.rs": {
+   "bytes": 17103,
+   "sha256": "8b6a18a63f05f66ba55a0e20db93c8ca0fa3b9912efa70c70790975eae9c18ad"
+  },
+  "app/src-tauri/src/parser.rs": {
+   "bytes": 7932,
+   "sha256": "423e4253c952149e88a750642daf0024cd2b03aee9e946a4a746e8a7b1458105"
+  },
+  "app/src-tauri/src/updater.rs": {
+   "bytes": 11663,
+   "sha256": "b2535166994072047b0d93475f69382d4fb002cc5ec260820b42af8a1b888614"
+  },
+  "app/src-tauri/src/wcl.rs": {
+   "bytes": 21920,
+   "sha256": "2b454b0c77a148b4591d6c59e76893881310b866436a4cd0354478f3c4a593e6"
+  },
+  "app/src-tauri/tauri.conf.json": {
+   "bytes": 847,
+   "sha256": "f3c555c0e1d5c82ecbe1bbb460ff572705865ff94ebe95ae8b1938a5df4c9e88"
+  },
+  "app/src/index.html": {
+   "bytes": 68148,
+   "sha256": "d799c607efe74844fc8ff26d9e92f84b01b96f98097cf96a9d4ac484afd129a4"
+  },
+  "docker-compose.local.yml": {
+   "bytes": 185,
+   "sha256": "6823ecfde5d2840734ab984461ebcd66df510812d37caaaf591133d181f5bd6d"
+  },
+  "docker-compose.yml": {
+   "bytes": 254,
+   "sha256": "2c69128d15c54d1ed67d84e0506d475633377eeabd2db76877951d36401073e8"
+  },
+  "parser-harness.js": {
+   "bytes": 9498,
+   "sha256": "797e1eb72679ef5a4ed64790a30b50251529487f8765bca2e9b2092bda92a6fe"
+  },
+  "wcl-upload.py": {
+   "bytes": 18744,
+   "sha256": "fa58cdafbb259b0c8477186e7745523c030d64d36002d22860c3a39b884093b3"
+  },
+  "web/Dockerfile": {
+   "bytes": 471,
+   "sha256": "3dbe04b4c56a4d503ba417dbf9a4b67136b255758e45bbe563d8434ca01445e8"
+  },
+  "web/Dockerfile.local": {
+   "bytes": 471,
+   "sha256": "3dbe04b4c56a4d503ba417dbf9a4b67136b255758e45bbe563d8434ca01445e8"
+  },
+  "web/webapp.py": {
+   "bytes": 18374,
+   "sha256": "2c0fca75aa9338bd04d53095c35118d5d124f785a7272c3fe95d9b8531cd5159"
+  }
+ },
+ "last_changed_utc": "2026-12-22T19:57:00Z",
+ "source": "https://github.com/thevinter/combatlog",
+ "total_bytes": 533775,
+ "upstream_commit": {
+  "date": "2026-12-15T21:46:23Z",
+  "message": "Fix Windows sidecar unzip, bump Cargo version to 0.5.0",
+  "sha": "cb1535bcf547ff9f28c810b7e03d70a190d42be8"
+ }
+}

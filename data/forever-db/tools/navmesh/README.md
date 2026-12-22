@@ -1,0 +1,89 @@
+# ForeverDB_Nav - the walking map (navmesh)
+
+Built on a PC that has the WoW Forever client (the game's world files are read straight from its CASC storage),
+with [Recast](https://github.com/recastnavigation/recastnavigation) (zlib licence; not shipped, only used to build).
+Not built in GitHub Actions: it needs the client's files. **Rebuild when Forever ships a new client build** - the
+toc's `X-Client-Build` says which build it came from (1.60.1.71346 now).
+
+## What's in it
+`ForeverDBNav[mapID] = { v = 2, o = 17066.67, tile = 533.333, tiles = { ["tx_ty"] = "<string>" } }` - Kalimdor (1)
+and the Eastern Kingdoms (0), one string per ADT tile (533 yd). The format, and a reader with A* and string pulling,
+are in `NavMesh_reference.lua` (EyeKneed's NavMesh.lua - copy it freely). v2: a tile with more than 4,095 vertices
+writes its polygons' vertex indices with 3 characters (2 otherwise) - readers older than 2026-12-10 misread those 6 tiles.
+The reader also takes the target's floor from ForeverDB `spwz` (spawn heights) when the caller gives none (`M.SpawnZ`).
+- Ground: terrain heights (holes cut, per map chunk), buildings' collision (WMO faces flagged collision or render-not-detail;
+  faces with the 0x40 flag are walk-through), objects' collision meshes (M2s 4 yd across or more).
+- Placement: world X = 32 x 533.333 - pos.z, Y = 32 x 533.333 - pos.x, Z = pos.y; turned by rot.y + 180 degrees
+  (checked against Orgrimmar's vendors).
+- Areas: 1 ground, 2 deep water (over 1.5 yd: you swim), 3 road (ground textures whose names say road, cobble,
+  path, street, trail, brick, walkway, pave, flagstone - `roadfids.txt`, from the community listfile).
+- Recast (v2): cell 0.5 yd, height 0.25 yd, slope 50 degrees, head room 1.6 yd, step 1.6 yd, radius 0.5 yd, outline
+  error 6 cells (3 yd), islands under 12 yd across dropped, polygons up to 6 corners. (v1 had cell 1 yd: the 0.5 yd
+  radius then took a whole yard off each side, and narrow stairs - Andorhal - vanished.)
+- Checked (v2): paths between vendors connect in Stormwind 19/20 (the Mage Tower's spiral is too narrow), Ironforge
+  20/20, Undercity 20/20, Orgrimmar 20/20, Thunder Bluff 18/18, Darnassus 20/20 (v1: Ironforge 7/20).
+- **Floor check (`reach.py`, report in `ISLANDS.md`):** spawns with a height (`spwz`) whose floor no path reaches -
+  Eastern Kingdoms 231 (v1: 2,296), Kalimdor 254 (v1: 1,546); the places left are listed there, worst first.
+- Not in it: lifts / boats / zeppelins / portals (the path planners' own links), doodads inside buildings
+  (furniture), buildings' own water, other maps (dungeons, Zephras Isle ...).
+
+## Building (on the PC's Linux VM)
+1. CascLib (`~/work/CascLib/build/libcasc.so`, the `casc.py` wrapper) and Recast (`~/work/recastnavigation`).
+2. `g++ -O2 -std=c++11 -I$R/Recast/Include $R/Recast/Source/*.cpp navtile.cpp -o navtile`
+3. `python3 batch.py "<WoW folder>" 1 160` (and `0`) - repeat until nothing is left (it builds what isn't done yet;
+   about 10 minutes a continent; two continents can run side by side). Output: `out<map>/<tx>_<ty>.txt` (vertices +
+   polygons). Settings: env `SET` = cell, height, outline error (cells), island, edge, head room, step, radius, slope.
+4. Check: `python3 reach.py out0 0` / `out1 1` (needs `spwz<map>.txt` = `key x y z` lines: `python3 spwz_dump.py <ForeverDB folder>`;
+   `TOP=n` lists the island spawns), `python3 islands.py out0` (upper-floor islands per tile, no spawns needed).
+   A single place: `python3 probe.py "<WoW folder>" <tx> <ty> <x> <y> <setting> ...` rebuilds one tile with each
+   setting and says which floors under the spot join the big area; `draw2.py` draws it from above.
+5. `python3 encode.py out1 1 ForeverDB_Nav_Kalimdor.lua`, `... out0 0 ForeverDB_Nav_EasternKingdoms.lua`.
+Sizes (v2): Kalimdor 13.2 MB, Eastern Kingdoms 11.0 MB of Lua (strings); about 0.42 MB of memory a tile once read
+(the readers keep 40).
+
+## Shared toolkit for every chat (2026-12-11)
+The same tools, ready to run, plus prebuilt CascLib / navtile, the raw tiles of the shipped build, spawn heights,
+Lua path tests and a request list are in the shared PC folder
+`C:\Users\dalej\Documents\ForeverDB Bug Tickets\_Navmesh\` (README.md there: set up with `setup.sh`, look at a place
+with probe.py / draw2.py / drawc.py / section.py, check with reach.py / islands.py / lua/citytest.lua, rebuild and ship).
+Any chat (EverArrow, Questicus, EyeKneed, ForeverDB ...) can work on the navmesh from there; keep `tools/` here and there
+the same. geom.py switches added 2026-12-11 (off by default = v2): `DOODADS=1` (a WMO's own doodads), `COL40=1` (keep
+0x40 faces that are also collision).
+
+## v3 (2026-12-11, EverArrow chat) - stairs, spirals, buildings, and every instance
+User: "address stairs, spirals, and stairs inside buildings ... every single little piece of this game needs to be in
+the navmesh for accuracy ... include any dungeons possible even."
+
+- **Cause of the lost stairs:** the outline (contour) simplification of 6 cells = 3 yd. Narrow spiral and tower stairs
+  lost their outline and the floors above them became islands. Tiles with 200+ WMO faces (buildings, caves, cities,
+  dungeons) now use **2 cells** (`SETW`); open terrain keeps 6. Stormwind tower floor 102 joins (30_48); city vendor
+  paths Stormwind 19/20 -> 20/20, no other city path lost. reach.py: Eastern Kingdoms 84.3% -> 86.1% (off 3,198 ->
+  2,813), Kalimdor 80.3% -> 81.9% (off 3,870 -> 3,515). Tried and NOT used (worse on 18 sample tiles): DOODADS=1
+  (the WMOs' own doodads: furniture makes islands), COL40=1, slope 60 / step 2.0. Files: EK 11.0 -> 22.5 MB,
+  Kalimdor 13.2 -> 25.5 MB.
+- **Instances (new folder `ForeverDB_Nav_Instances`, LoadOnDemand):** 53 maps - every classic dungeon and raid, the
+  three battlegrounds, Deeprun Tram, and WoW Forever's own instances (`dungeons.txt`: map id, WDT file id, name; from
+  wago.tools Map.db2 product wowf). geom.py reads the WDT's own `MODF` (a map made of one WMO): placed at the map's
+  middle like any WMO, so world x, y = minus the model's x, y (checked against spawns in Blackrock Depths / Spire,
+  Wailing Caverns, Ragefire Chasm); every tile its bounds touch is built. reach.py per map 67-100% (most 90%+;
+  `spwz_all.py` dumps spwz<map>.txt for every map). Not built: 2970, 2974, 2994, 3001, 3039, 3109 (WDT not in the
+  client's files). 27.7 MB. Readers load it for any instance other than 0 / 1 (EverArrow f3fb717).
+- Build: `MAPF=<wdt> OUT=~/work/nav/dg/m<id> python3 batch.py "$W" <id> 150`, then encode each and join them into
+  one file with a single `ForeverDBNav = ForeverDBNav or {}` line at the top.
+
+## v4 (2026-12-19, EyeKneed chat) - walls flagged 0x40 (N-3: Thunder Bluff's tents)
+- WMO faces flagged 0x40 are the "wall surface" faces (TrinityCore's name); v1-v3 left every one out (taken for
+  walk-through), so tent / longhouse / inn walls with that flag were missing and routes went through them.
+- geom.py `WALL40=1` (default): a 0x40 render face is kept as a wall when it is steeper than 50 degrees, at least
+  2 yd tall (`WALL40_H`) and 1.5 yd wide horizontally (`WALL40_W`; thinner = pillar facets / rails, which cut
+  Ironforge's narrow stairs) - detail (0x04) or not. Flat 0x40 faces still left out.
+- reach: EK 86.1 -> 85.2 %, Kalimdor 81.9 -> 81.8 % (new islands: mostly objects, underwater / trigger spawns, NPCs
+  behind desks). EverArrow paths between 66 key NPCs of the 6 capitals + 6 towns: 231 / 252 on v3 and v4, none lost;
+  routes that went through inn / tent walls now go round to the door (Lakeshire, Crossroads, Razor Hill, Goldshire,
+  Thunder Bluff). Ironforge Golnir Bouldertoe (c4256): a longer way (x1.5 - 1.9) - check in game.
+- Reader: EverArrow r73 M.Candidates (a spot with a height doesn't snap to a roof far above it).
+
+## Hand-made links (2026-12-12)
+
+`ForeverDB_Nav/ForeverDB_Nav_Links.lua`: 461 ways the geometry has but the map lost (tower / spiral stairs, bridge
+ends), walked through the world's own floors. How, and how readers use them: `links/README.md`.

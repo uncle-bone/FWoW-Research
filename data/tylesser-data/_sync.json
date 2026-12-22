@@ -1,0 +1,198 @@
+{
+ "branch": "main",
+ "file_count": 46,
+ "files": {
+  ".gitattributes": {
+   "bytes": 19,
+   "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+  },
+  ".github/ISSUE_TEMPLATE/bug.yml": {
+   "bytes": 1488,
+   "sha256": "bf70267d7e5f085e2d45b1409bfedbeda8e529be765c5a37bb0507eee9d2078c"
+  },
+  ".github/ISSUE_TEMPLATE/config.yml": {
+   "bytes": 175,
+   "sha256": "253912d474ed9fd12854a5d99bfe77832edd95d66c8abd3b20141842e126c7d9"
+  },
+  ".github/ISSUE_TEMPLATE/idea.yml": {
+   "bytes": 751,
+   "sha256": "3bd5f4fcd8ce2e16abaff204589538f6622edc6e95836db9aaddf521869bbacc"
+  },
+  ".github/dependabot.yml": {
+   "bytes": 263,
+   "sha256": "8f4de41f1c31305a585e65cc4b87bcc5bc2ba0b838a53bf826542c7b5f7e4c6f"
+  },
+  ".github/workflows/release.yml": {
+   "bytes": 3507,
+   "sha256": "7bd716cd08e350a704317baedf6ec336c71329ff8f9811e7b7a03d695efb173d"
+  },
+  ".github/workflows/weekly.yml": {
+   "bytes": 3588,
+   "sha256": "abf8595a8caa99cd816248ad90de83be02c65a4be1ef30a18d357c4d670730a6"
+  },
+  ".gitignore": {
+   "bytes": 51,
+   "sha256": "75dbd1d6e24e3c30a5cad76c557d4e0f501dddac0656ec1caaf52af71b286ac5"
+  },
+  ".pkgmeta": {
+   "bytes": 153,
+   "sha256": "8ebb276344497c7d9756f14cce7e731064c524a4de9d74ed2173e46fd026d381"
+  },
+  "CHANGELOG.md": {
+   "bytes": 1084,
+   "sha256": "c12433964a5581814b21c0aeef4ccfadf21b8fb930676926f16d6f4bc5cd38fc"
+  },
+  "CLAUDE.md": {
+   "bytes": 2295,
+   "sha256": "5196992f5eeb3923c2bcaf63b75d6ab1dd969486688f67c1ab617d2293696e39"
+  },
+  "Data/areas.lua": {
+   "bytes": 142401,
+   "sha256": "8789cefe9e12006cab800e93998cd593cc376746d095cd6e0f1d41ffa0d05914"
+  },
+  "Data/built.lua": {
+   "bytes": 315,
+   "sha256": "756f36ab2843a082f2cbd817c6daec799ecf33101db456034982c5d3ea87b3d0"
+  },
+  "Data/discovered.lua": {
+   "bytes": 7130,
+   "sha256": "17bb67cd05db6e1c82c44d6609680b4616a1096ce0cec09979ae67cd80036639"
+  },
+  "Data/encounters.lua": {
+   "bytes": 13796,
+   "sha256": "1c829abd4235e31cdd6fd4aff6f998a74d1b20772b5cd5660ec0b8ad51e34cb7"
+  },
+  "Data/flights.lua": {
+   "bytes": 359,
+   "sha256": "9e7e2c0f2c03f969b7fa23606cf5cecdf0df44034d6a136aca339447c96fe8d3"
+  },
+  "Data/graveyards.lua": {
+   "bytes": 869,
+   "sha256": "ab4d320f71759f93686cbbc763bc841d729a157d7bcffd453a73392e0e4d1402"
+  },
+  "Data/instances.lua": {
+   "bytes": 2365,
+   "sha256": "e5e90e513767eaa62f51ab10cc4cbcb732e91469a09478557fc7e93def21fa89"
+  },
+  "Data/loot.lua": {
+   "bytes": 84090,
+   "sha256": "9c842f49002e7d71d482d0bb5d62e825e07cc2c3d9f0a20954298bce857ad607"
+  },
+  "Data/mail.lua": {
+   "bytes": 10218,
+   "sha256": "8ee5586b45fc1ef86eceda0dd3b0ca21f40584edf1f6c0231517dddf0c730362"
+  },
+  "Data/npcs.lua": {
+   "bytes": 697983,
+   "sha256": "d333d67f28b5060bf393bf94fbdbb13ba5503396190e863a77f30c83f650b955"
+  },
+  "Data/objects.lua": {
+   "bytes": 63219,
+   "sha256": "2400d5e0da1d02d1459e3fefa1aca7a8ff964161e8bd523272a881b22e9eef09"
+  },
+  "Data/pois.lua": {
+   "bytes": 2520,
+   "sha256": "f315a8a5083c1fb019ee760be7d665bc9f1e56236e7df961d9e5dac6edffd753"
+  },
+  "Data/prices.lua": {
+   "bytes": 1211499,
+   "sha256": "78211713ad190fc1af1f98e344c74b637589a3ef47092ddc440f872b209ba84b"
+  },
+  "Data/questItems.lua": {
+   "bytes": 4062,
+   "sha256": "0e254cb47d00b506c2998b21b3d52a254efd1abcdbd7099e53e311b052282e2f"
+  },
+  "Data/quests.lua": {
+   "bytes": 879495,
+   "sha256": "9a7bce871823de6c6a0f5e19cb724da15c8d8e8029e61a3d359231e21013b87e"
+  },
+  "Data/recipes.lua": {
+   "bytes": 719269,
+   "sha256": "db8cf1f24b8d93566be6f19b1948f6e2a2c5f6c87c661ab73525e3d22f621290"
+  },
+  "Data/speech.lua": {
+   "bytes": 37854,
+   "sha256": "1c06a0013fc8c36619dde64e9e51f6a43e32260def41311a82741af756e8d6e7"
+  },
+  "Data/taxi.lua": {
+   "bytes": 16067,
+   "sha256": "873b381e36fdb0ebe8da09fe1a3407150583256a597c34d3998a957b43a57276"
+  },
+  "Data/texts.lua": {
+   "bytes": 19010,
+   "sha256": "542c391279ba4f53da7a565ae12ee1e1013037157c10c58e3dec80c74d4a1970"
+  },
+  "Data/trainers.lua": {
+   "bytes": 149379,
+   "sha256": "a0470cbcd1b17900ec8eeb5e47bef72208cab642ca5ee7c32470c803c561b0de"
+  },
+  "Data/vendors.lua": {
+   "bytes": 97411,
+   "sha256": "2ef20d1d9c0e9a99b8abf24b47be36e596399d82e9d011454086f44e258a0403"
+  },
+  "Data/vignettes.lua": {
+   "bytes": 210,
+   "sha256": "d037193821089221b5665a4c630d9397767d85e959c2edad90f6f402ff087f0a"
+  },
+  "LICENSE": {
+   "bytes": 1065,
+   "sha256": "f90c2736df3759600b8b8d5415e7f77e9e7ea9b741f36fde911c33e4bbd4346f"
+  },
+  "Media/Icon.tga": {
+   "bytes": 16402,
+   "sha256": "3b7ee44e304b433e10f7adfea2815a81a51752879ca43de2ed669f95a1cb5acd"
+  },
+  "README.md": {
+   "bytes": 3920,
+   "sha256": "f51be17cca75533fb0809d16ee5a1c07f2d3c4d53cc44b4e0056ab6c4fb61863"
+  },
+  "TylesserData.lua": {
+   "bytes": 17169,
+   "sha256": "4474c3b23a358e74a6f1fc1264dec1a2abca5e917d26e3ef0f975b7a1729e6c6"
+  },
+  "TylesserData.toc": {
+   "bytes": 900,
+   "sha256": "d850abee74009b27c5e20553593a5c97540910228c3b64d66855e35e748376f7"
+  },
+  "branding/source/icons.js": {
+   "bytes": 26844,
+   "sha256": "358a84cce38c88100bf12fc1f60f3a10fb7de0ada54196c4fd76b7efce8d2c52"
+  },
+  "branding/tylesser-logo-512.png": {
+   "bytes": 321298,
+   "sha256": "dd78bde8adbe30b71bfdfe40074388dd340eae112de722c4474ffc84e2e30396"
+  },
+  "branding/tylesser-logo.svg": {
+   "bytes": 13528,
+   "sha256": "4d01b32cf1f6e1911b1bcb7e6ed0b64afd588e7ebdabaf861ef9fd3bf18da417"
+  },
+  "branding/tylesserdata-icon-400.png": {
+   "bytes": 215722,
+   "sha256": "6cf052d3a9ba59dccd4fd9cec840601595b10b943996d187ac8b3c6898f483eb"
+  },
+  "branding/tylesserdata-icon-512.png": {
+   "bytes": 300785,
+   "sha256": "6a1511e0d9eff6561156d660e5889ea383e7cbc574bedc9ab1da74748230a944"
+  },
+  "branding/tylesserdata-icon.svg": {
+   "bytes": 15473,
+   "sha256": "c52797c03c9ceff7ad0f0f8f1b88dde2aab4beffc6d16ac3fb774806ef3158d3"
+  },
+  "build/collect.py": {
+   "bytes": 47391,
+   "sha256": "db1f24e5b8225099f4d5d5e9c57e56a62e63105b5ddaaf857c170e231ee0a867"
+  },
+  "build/exclude.txt": {
+   "bytes": 236,
+   "sha256": "4ae8eb1cd318da2dcbc749280deb64a899104450196667bd5b6e083602a724fd"
+  }
+ },
+ "last_changed_utc": "2026-12-22T19:56:27Z",
+ "source": "https://github.com/Tylesser/TylesserData",
+ "total_bytes": 5153628,
+ "upstream_commit": {
+  "date": "2026-12-15T00:14:27Z",
+  "message": "Data update 1.3.1",
+  "sha": "56daa4e8a281ccc8a094e4643bf4bdee29b0945c"
+ }
+}

@@ -1,0 +1,59 @@
+name: Build ForeverDB Companion
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'companion/**'
+      - 'scripts/build-current-casclib.ps1'
+      - '.github/workflows/companion-build.yml'
+
+permissions:
+  contents: read
+
+env:
+  COMPANION_BUILD_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+
+concurrency:
+  group: companion-normal-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.COMPANION_BUILD_COMMIT }}
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        run: dotnet restore companion/ForeverDB.Companion/ForeverDB.Companion.csproj -r win-x64
+
+      - name: Build current CascLib native
+        shell: pwsh
+        run: ./scripts/build-current-casclib.ps1
+
+      - name: Publish x64
+        run: >
+          dotnet publish companion/ForeverDB.Companion/ForeverDB.Companion.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          --no-restore
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:BuildCommit=${{ env.COMPANION_BUILD_COMMIT }}
+          -o artifacts/ForeverDB-Companion-0.9.11-alpha-${{ env.COMPANION_BUILD_COMMIT }}-win-x64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ForeverDB-Companion-0.9.11-alpha-${{ env.COMPANION_BUILD_COMMIT }}-win-x64
+          path: artifacts/ForeverDB-Companion-0.9.11-alpha-${{ env.COMPANION_BUILD_COMMIT }}-win-x64

@@ -1,0 +1,23 @@
+## Interface: 16001, 120007
+## Title: ForeverDB - Languages
+## Category: ForeverDB
+## Group: ForeverDB
+## Notes: Names of NPCs, objects, items and quests in 9 languages for ForeverDB. Loaded only when an addon asks for it (global ForeverDBLocale).
+## Author: Fatedfr
+## Version: 2026.12.22.302
+## LoadOnDemand: 1
+## X-License: GPL-3.0 - sources and their licences in LICENSE-DATA.txt
+## X-Website: https://github.com/foreverfraddons/forever-db
+
+ForeverDB_Locales.lua
+ForeverDB_Locales_2.lua
+ForeverDB_Locales_3.lua
+ForeverDB_Locales_4.lua
+ForeverDB_Locales_5.lua
+ForeverDB_Locales_6.lua
+ForeverDB_Locales_7.lua
+ForeverDB_Locales_8.lua
+ForeverDB_Locales_9.lua
+ForeverDB_Locales_10.lua
+ForeverDB_Locales_11.lua
+ForeverDB_Locales_12.lua

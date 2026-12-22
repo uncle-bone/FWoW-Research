@@ -1,0 +1,4 @@
+{
+  "$comment": "Owner-approved, time-limited dependency-audit exceptions. Read by web/scripts/audit-gate.mjs; rules in web/scripts/lib/audit-policy.mjs; record in docs/web/dependency-audit-exceptions.md. An entry that expires, goes obsolete or stops matching the verified dependency graph FAILS the Dependency audit job. Never add an entry without the owner's recorded decision.",
+  "exceptions": []
+}

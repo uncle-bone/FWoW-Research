@@ -1,0 +1,245 @@
+name: Update game data
+
+# Exports the Forever client's class spells and items and records what changed since the last run.
+#
+# Each run reads the build Blizzard's CDN serves for wowf and the newest raidbots forever hotfix
+# cache for that build or an older one, carried onto the CDN build (see wowsims/forever's
+# docs/spell_data/partial-updates.md).
+# If neither moved since state.json, it stops there.
+# Otherwise it checks out wowsims/forever, extracts the client database with its db2tool, dumps
+# every class spell with tools/spelldata (split per spec by scripts/split_spells.py), every item
+# with scripts/export_items.py and every other table forever extracts with scripts/export_tables.py
+# (ExpectedStat, talent trees, maps, armor tables and the rest no spell or item card shows), and writes
+# the difference to patches/<version>/<patch | hotfix-N>/. The pull request carries CHANGES.md as
+# its body and is merged straight away, so the list of merged pull requests is the changelog. A merged
+# patch or hotfix is posted to Discord through the DISCORD_WEBHOOK_URL secret; a resync is not.
+#
+# A run that finds nothing new stops after the version check and the hotfix cache download (about
+# 10 seconds), so checking every 30 minutes costs little.
+on:
+    schedule:
+        - cron: '7,37 * * * *'
+    workflow_dispatch:
+        inputs:
+            forever_ref:
+                description: 'wowsims/forever branch, tag or commit to export with'
+                default: master
+            force:
+                description: 'Export and record even if the build and hotfixes have not moved'
+                type: boolean
+                default: false
+
+concurrency:
+    group: update-game-data
+    cancel-in-progress: false
+
+env:
+    PRODUCT: wowf
+    DBCACHE_LIST_URL: https://www.raidbots.com/api/dbcache/verified
+
+jobs:
+    update:
+        runs-on: ubuntu-latest
+        timeout-minutes: 6
+        permissions:
+            contents: write
+            pull-requests: write
+        steps:
+            - name: Checkout gamedata 🛎️
+              uses: actions/checkout@v5
+              with:
+                  path: gamedata
+
+            - name: Resolve the current build and hotfixes 🔎
+              id: build
+              run: |
+                  row=$(curl -fsS "https://us.version.battle.net/$PRODUCT/versions" | awk -F'|' '$1 == "us"')
+                  config=$(echo "$row" | cut -d'|' -f2)
+                  build=$(echo "$row" | cut -d'|' -f5)
+                  version=$(echo "$row" | cut -d'|' -f6)
+                  test -n "$config" && test -n "$build" && test -n "$version"
+
+                  # The newest forever cache for the CDN build or an older one. The list is read
+                  # first so a failed request stops the run instead of exporting without hotfixes.
+                  mkdir -p "$RUNNER_TEMP/caches"
+                  list=$(curl -fsS "$DBCACHE_LIST_URL")
+                  cache_url=$(echo "$list" | BUILD="$build" python3 -c '
+                  import json, os, sys
+                  rows = [r for r in json.load(sys.stdin)["data"] if r["version"] == "forever" and r["build"] <= int(os.environ["BUILD"])]
+                  print(max(rows, key=lambda r: r["created"])["url"] if rows else "")
+                  ')
+                  dbcache=""
+                  if [ -n "$cache_url" ]; then
+                      dbcache="$RUNNER_TEMP/caches/DBCache.bin"
+                      curl -fsSL -o "$dbcache" "$cache_url"
+                      # Push ids are not in time order, so what is compared is the whole list of pushes.
+                      eval "$(python3 gamedata/scripts/dbcache_info.py "$dbcache" "$RUNNER_TEMP/pushes.txt" | sed 's/^/cache_/')"
+                      hotfixes="applied, $cache_pushes pushes ($cache_entries entries)"
+                      if [ "$cache_build" != "$build" ]; then
+                          hotfixes="$hotfixes, carried from build $cache_build"
+                      fi
+                  else
+                      : > "$RUNNER_TEMP/pushes.txt"
+                      hotfixes="none: no raidbots forever cache for build <= $build"
+                  fi
+
+                  echo "Current $PRODUCT build: $version, hotfixes: $hotfixes"
+                  {
+                      echo "config=$config"
+                      echo "build=$build"
+                      echo "version=$version"
+                      echo "hotfixes=$hotfixes"
+                      echo "dbcache=$dbcache"
+                  } >> "$GITHUB_OUTPUT"
+
+            - name: Check whether anything moved 🧭
+              id: moved
+              env:
+                  VERSION: ${{ steps.build.outputs.version }}
+                  FORCE: ${{ inputs.force }}
+              run: |
+                  last=$(python3 -c 'import json; print(json.load(open("gamedata/state.json"))["version"])' 2>/dev/null || echo none)
+                  if [ "$last" = "$VERSION" ] && cmp -s "$RUNNER_TEMP/pushes.txt" gamedata/hotfix-pushes.txt && [ "$FORCE" != "true" ]; then
+                      echo "Still on $VERSION with the same hotfix pushes, nothing to record."
+                      echo "run=false" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "Last recorded: $last, now: $VERSION. New or changed pushes:"
+                      diff gamedata/hotfix-pushes.txt "$RUNNER_TEMP/pushes.txt" | grep '^>' || true
+                      echo "run=true" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - name: Checkout forever 🛎️
+              if: steps.moved.outputs.run == 'true'
+              uses: actions/checkout@v5
+              with:
+                  repository: wowsims/forever
+                  ref: ${{ inputs.forever_ref || 'master' }}
+                  path: forever
+                  # wowsims/forever is private: a read-only deploy key on it, the job token reaches gamedata only.
+                  ssh-key: ${{ secrets.FOREVER_DEPLOY_KEY }}
+
+            - name: Install Go
+              if: steps.moved.outputs.run == 'true'
+              uses: actions/setup-go@v6
+              with:
+                  # Its toolchain line, so the Go version follows forever's; GOTOOLCHAIN=local runs no other.
+                  go-version-file: forever/go.mod
+                  cache-dependency-path: forever/go.sum
+
+            - name: Install Protoc
+              if: steps.moved.outputs.run == 'true'
+              uses: arduino/setup-protoc@v3
+              with:
+                  version: 3.x
+                  repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Install Protoc Go plugin
+              if: steps.moved.outputs.run == 'true'
+              run: go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+
+            # Keyed on the build config, so a run for new hotfixes alone fetches nothing from the CDN.
+            - name: Cache CDN downloads and definitions 📦
+              if: steps.moved.outputs.run == 'true'
+              uses: actions/cache@v4
+              with:
+                  path: |
+                      forever/tools/db2tool/cdncache
+                      forever/tools/db2tool/DBDCache
+                      forever/tools/db2tool/listfile.csv
+                      forever/tools/db2tool/TACTKeys.txt
+                  key: db2tool-${{ env.PRODUCT }}-${{ steps.build.outputs.config }}
+
+            # db2tool is what `make db` runs first. The rest of `make db` builds the sim's own
+            # database, which the export does not read.
+            - name: Extract the client database 🔧
+              if: steps.moved.outputs.run == 'true'
+              working-directory: forever
+              env:
+                  DBCACHE: ${{ steps.build.outputs.dbcache }}
+              run: |
+                  make sim/core/proto/api.pb.go binary_dist/dist.go
+                  args=()
+                  test -n "$DBCACHE" && args+=(--dbcache "$DBCACHE" --carry-hotfixes)
+                  go run ./tools/db2tool -s "$PWD/tools/database/generator-settings.json" --output "$PWD/tools/database/wowsims.db" --cdn "${args[@]}"
+
+            # -everyClassSpell roots the store at every class spell, not only what the sim reaches,
+            # and -unchecked skips type-checking the class packages against it: the store is thrown
+            # away after the dump, and the dump compiling against it is the check that matters.
+            # When forever already took later hotfixes than raidbots' newest cache holds, gen_spelldata
+            # refuses the database. Nothing is recorded then, and a later run retries once the cache
+            # catches up.
+            - name: Export class spells and items 📜
+              if: steps.moved.outputs.run == 'true'
+              id: export
+              run: |
+                  export_dir="$RUNNER_TEMP/export"
+                  mkdir -p "$export_dir/items"
+                  if ! (cd forever && go run ./tools/database/gen_spelldata -everyClassSpell -unchecked) 2> "$RUNNER_TEMP/gen.err"; then
+                      cat "$RUNNER_TEMP/gen.err" >&2
+                      if grep -q "the committed inputs hold later hotfixes" "$RUNNER_TEMP/gen.err"; then
+                          echo "::notice::wowsims/forever holds later hotfixes than the newest raidbots cache; nothing recorded, a later run retries."
+                          echo "behind=true" >> "$GITHUB_OUTPUT"
+                          exit 0
+                      fi
+                      exit 1
+                  fi
+                  (cd forever && go run ./tools/spelldata -dump "$RUNNER_TEMP/dump")
+                  python3 gamedata/scripts/split_spells.py forever forever/tools/database/wowsims.db "$RUNNER_TEMP/dump" "$export_dir/spells"
+                  python3 gamedata/scripts/export_items.py forever/tools/database/wowsims.db "$export_dir/items/items.txt"
+                  python3 gamedata/scripts/export_tables.py forever/tools/database/wowsims.db "$export_dir/tables"
+
+            - name: Record the update 📝
+              if: steps.moved.outputs.run == 'true' && steps.export.outputs.behind != 'true'
+              id: record
+              env:
+                  VERSION: ${{ steps.build.outputs.version }}
+                  BUILD: ${{ steps.build.outputs.build }}
+                  HOTFIXES: ${{ steps.build.outputs.hotfixes }}
+              run: |
+                  sha=$(git -C forever rev-parse HEAD)
+                  python3 gamedata/scripts/record_update.py --repo gamedata --export "$RUNNER_TEMP/export" \
+                      --product "$PRODUCT" --version "$VERSION" --build "$BUILD" --pushes "$RUNNER_TEMP/pushes.txt" --hotfixes "$HOTFIXES" \
+                      --forever "$sha" --body "$RUNNER_TEMP/body.md" >> "$GITHUB_OUTPUT"
+
+            - name: Create Pull Request 🚀
+              if: steps.moved.outputs.run == 'true' && steps.export.outputs.behind != 'true'
+              id: pr
+              uses: peter-evans/create-pull-request@v7
+              with:
+                  path: gamedata
+                  branch: update-game-data
+                  delete-branch: true
+                  commit-message: ${{ steps.record.outputs.title }}
+                  title: ${{ steps.record.outputs.title }}
+                  body-path: ${{ runner.temp }}/body.md
+
+            - name: Merge the Pull Request 🔀
+              if: steps.pr.outputs.pull-request-number != ''
+              working-directory: gamedata
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: gh pr merge "${{ steps.pr.outputs.pull-request-number }}" --squash --delete-branch
+
+            # After the merge, so the links reach main. Without the secret (a fork) the step says so and passes.
+            # create-pull-request leaves the checkout on main as it was before the update, so the update
+            # folder is read from the merged main.
+            - name: Post to Discord 📣
+              if: steps.pr.outputs.pull-request-number != '' && !startsWith(steps.record.outputs.title, 'Resync')
+              env:
+                  DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+                  TITLE: ${{ steps.record.outputs.title }}
+                  FOLDER: ${{ steps.record.outputs.folder }}
+                  PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+                  DISCORD_MARKS: ${{ vars.DISCORD_MARKS }}
+              run: |
+                  if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+                      echo "No DISCORD_WEBHOOK_URL secret, nothing posted."
+                      exit 0
+                  fi
+                  git -C gamedata pull --ff-only origin main
+                  python3 gamedata/scripts/discord_message.py "gamedata/$FOLDER" "$TITLE" "$PR_URL" \
+                      "https://github.com/$GITHUB_REPOSITORY/blob/main/$FOLDER/CHANGES.md" "$RUNNER_TEMP/discord"
+                  for message in $(ls "$RUNNER_TEMP/discord" | sort -n); do
+                      curl -fsS -H 'Content-Type: application/json' --data-binary @"$RUNNER_TEMP/discord/$message" "$DISCORD_WEBHOOK_URL"
+                      sleep 1
+                  done

@@ -1,0 +1,34 @@
+/* Hover card for a spell or item: Wowhead's text, then what the log says. */
+.info-card {
+  position:fixed; z-index:50; width:330px; max-width:calc(100vw - 20px); padding:13px 14px 11px;
+  max-height:calc(100vh - 20px); overflow-y:auto;
+  background:var(--panel-2); border:1px solid var(--control-line); border-radius:6px; box-shadow:0 12px 32px #000b;
+  font-size:13px; line-height:1.5;
+}
+.info-card header { display:flex; align-items:center; gap:10px; }
+.info-card header > div { min-width:0; line-height:1.3; }
+.info-card header strong { display:block; font-size:16px; }
+.info-card .quality-0 { color:#9d9d9d; }
+.info-card .quality-2 { color:#1eff00; }
+.info-card .quality-3 { color:#3a8fe8; }
+.info-card .quality-4 { color:#b86bf2; }
+.info-card .quality-5 { color:#ff8000; }
+.info-card .warn { color:#e0b050; }
+.info-card header span { color:var(--secondary); font-size:12px; }
+.info-card header img, .info-card .mechanic-icon { width:40px; height:40px; border-radius:4px; }
+.info-card p { margin:9px 0 0; }
+.info-card-facts { display:flex; flex-wrap:wrap; gap:2px 14px; font-size:12px; color:var(--secondary); }
+.info-card .info-card-label { font-size:12px; color:var(--secondary); }
+.info-card-label + .info-card-text { margin-top:1px; }
+.info-card-text { color:#d3d2d9; }
+.info-card-text b { color:var(--gold); font-weight:600; }
+.info-card-text.item { margin-top:9px; }
+.info-card-text.item p { margin:2px 0 0; }
+.info-card-text.item b { color:var(--kill); font-weight:400; }
+.info-card section:empty { display:none; }
+.info-card section { margin-top:11px; padding-top:9px; border-top:1px solid var(--line); }
+.info-card-cast { display:flex; justify-content:space-between; gap:10px; font-variant-numeric:tabular-nums; }
+.info-card-cast > :last-child { color:var(--secondary); }
+.info-card ul { list-style:none; margin:5px 0 0; padding:0; }
+.info-card li { display:flex; justify-content:space-between; gap:10px; font-variant-numeric:tabular-nums; }
+.info-card footer { margin-top:9px; font-size:11px; color:var(--muted); }

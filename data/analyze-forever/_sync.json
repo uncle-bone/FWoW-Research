@@ -1,0 +1,3006 @@
+{
+ "branch": "main",
+ "file_count": 748,
+ "files": {
+  ".claude/launch.json": {
+   "bytes": 147,
+   "sha256": "af6393642bdffd05577728844e82b1f1afcb9404ff5ce777d34b31aae57fe62a"
+  },
+  ".dev.vars.example": {
+   "bytes": 888,
+   "sha256": "5ae49bfab24274d1b5d072a71159b89aa166fb17fc341600c0d9d781e5a1eeec"
+  },
+  ".env.example": {
+   "bytes": 184,
+   "sha256": "23c609ec8f4ad9557a8909a821453622a43456c45b42ed47df9415d757a9cb56"
+  },
+  ".env.production": {
+   "bytes": 228,
+   "sha256": "b695341f2daf65c5770af009efd1781e0db9c4103827d96d8f1bdaf9df43d33c"
+  },
+  ".github/workflows/ci.yml": {
+   "bytes": 940,
+   "sha256": "26ba50a8d3ff5d8621e2b51f64fab29ef9b4f923740114be4493f15b39d090fa"
+  },
+  ".gitignore": {
+   "bytes": 93,
+   "sha256": "854ae2cf5d5cb208418a06da0ff635b39ee4d0c0c9907446044c9f1b1de82940"
+  },
+  ".nvmrc": {
+   "bytes": 8,
+   "sha256": "2722b61f414f07f08be7f1f1316012813818f26f1c40d6a24a748686cec7d2ff"
+  },
+  "AGENTS.md": {
+   "bytes": 629,
+   "sha256": "53ba399d1bba26095f9054cb9c6941cf8440b38854f5531d9d7f24a53df6cd95"
+  },
+  "README.md": {
+   "bytes": 9391,
+   "sha256": "e46532102b0497d4438d3520c1892baeb46a95d45031d34b027e1550c8659edc"
+  },
+  "docs/DECISIONS.md": {
+   "bytes": 5915,
+   "sha256": "a9cb1b8150f99993176cd0a1a48bffb466aecd513be0b5254c011b8cdf5f01d3"
+  },
+  "docs/NON_FUNCTIONAL_REQUIREMENTS.md": {
+   "bytes": 21176,
+   "sha256": "6469bb90d86f4136fe4bd067f02e724c6d94e8095331ef89d10dab72de24f329"
+  },
+  "docs/THIRD_PARTY.md": {
+   "bytes": 9194,
+   "sha256": "4e4729272ab4098cd5f1e9b06799e4c287e34fa6d1a292acffc7e80b482773d8"
+  },
+  "docs/design.md": {
+   "bytes": 8588,
+   "sha256": "0699b45590f8463ea54e8d35bea292fd037313b0c3dd8c343386ddef4ec02682"
+  },
+  "docs/discord-bot.md": {
+   "bytes": 5559,
+   "sha256": "b71ab4d6f220c4b2b259362efcba4908e12d9176d0f8563fe62d9668949c6513"
+  },
+  "docs/game-versions.md": {
+   "bytes": 2163,
+   "sha256": "85bbdb505ca3648c59d1decff5d2e7c6ec76fcacaa7f5602c4b728fdf3dbaed5"
+  },
+  "docs/live-logging.md": {
+   "bytes": 2107,
+   "sha256": "595edfc9b5aeb9fdc7199bdf77280ef9e5bd48033ec6546817a90bb4bff3466a"
+  },
+  "docs/replay.md": {
+   "bytes": 8551,
+   "sha256": "0d33e500d206b28e17a387b7936be686e6813bb709fcc54d8a9b24ee3d58349d"
+  },
+  "index.html": {
+   "bytes": 604,
+   "sha256": "15115c427b2a8ec3e2109147c63513b852ebe4860910d94ecfe5e20befdb7fd7"
+  },
+  "package-lock.json": {
+   "bytes": 119681,
+   "sha256": "1f5ea6d69780a069164223c7a5bf4a04d962129b797c72ea017a4879bb51d6de"
+  },
+  "package.json": {
+   "bytes": 1096,
+   "sha256": "d57987c5df3063771b914433c3dcc4f5b6c3787b516aedf83ea1b62e48a790af"
+  },
+  "public/_headers": {
+   "bytes": 138,
+   "sha256": "15ef738bc2577528b8893cf75a3761f66525e786a28e13344de8dd14d14457bf"
+  },
+  "public/favicon-16.png": {
+   "bytes": 394,
+   "sha256": "f33b9dcd4430fc66b3148072e7b1dda616e6bcdf034e91e923534a32fe97801c"
+  },
+  "public/favicon-32.png": {
+   "bytes": 518,
+   "sha256": "c8a8d043d796e56b7977ff20a12db09d18e90b0ae6925b00ecb5716a2900ab29"
+  },
+  "public/favicon-48.png": {
+   "bytes": 729,
+   "sha256": "46d58c1a94a700de162f320dcae874dd1fdd584dd568cbfa473b8947bc247c40"
+  },
+  "public/favicon.svg": {
+   "bytes": 491,
+   "sha256": "93dd1cdba886b295e4afc0f2b5d3c3484648a6d3660cdc96ae4f7cfd0ae2bc5e"
+  },
+  "public/wowf/3d/amethrax/amethrax.json": {
+   "bytes": 84824,
+   "sha256": "cd24437039505f107eab31eb5837cd2a20a8993a918cbe6227a1f34a6cf845eb"
+  },
+  "public/wowf/3d/amethrax/arena.json": {
+   "bytes": 103539,
+   "sha256": "e9755e9148e91a289571f2b0e0217469ff733e73f913f9af97cec541ac9e2101"
+  },
+  "public/wowf/3d/amethrax/context.json": {
+   "bytes": 30563,
+   "sha256": "3b9d15dbdcc0ede8fe3effa74c3ed521b44f608577d7a1bbb03bd19f55dee3c2"
+  },
+  "public/wowf/3d/amethrax/crystal.json": {
+   "bytes": 5836,
+   "sha256": "e3f8fd51b8c075e057eb99be97f5e86843cf463af4e6aae15864c0a3f2aa9cfd"
+  },
+  "public/wowf/3d/amethrax/t_124960.png": {
+   "bytes": 27458,
+   "sha256": "b068d276a839e3c66e7b293f8245594e9d57a4a2235ac730d2ac6a175cfd959e"
+  },
+  "public/wowf/3d/amethrax/t_124968.jpg": {
+   "bytes": 39859,
+   "sha256": "761438b85d19da84e4ec8f0e41ec087763f4c8279fafcc7648050f838d9265a3"
+  },
+  "public/wowf/3d/amethrax/wmo_1031577.jpg": {
+   "bytes": 10871,
+   "sha256": "0c39b2c5cef77d852825590ea840ce54b645798d38ca08833fcf987109698d8a"
+  },
+  "public/wowf/3d/amethrax/wmo_128514.jpg": {
+   "bytes": 4539,
+   "sha256": "c8ebbb094dfe5904780739c30e829b039440410ab3a232ace22c14ef880b9a1f"
+  },
+  "public/wowf/3d/amethrax/wmo_128523.jpg": {
+   "bytes": 10616,
+   "sha256": "51c488bbd7605e7858b31f0ee593cd622df6f5a33128c58937ace30b36f5e0f5"
+  },
+  "public/wowf/3d/amethrax/wmo_191351.jpg": {
+   "bytes": 4711,
+   "sha256": "b134d6017e320c09f9feae4c4d591254d3fc1020e754bd4b68ffefef976d6922"
+  },
+  "public/wowf/3d/amethrax/wmo_235180.jpg": {
+   "bytes": 7048,
+   "sha256": "dc8af3d1448e96d1658f900f378a04af473318ecddf870ed2e157b1cd3685dac"
+  },
+  "public/wowf/3d/amethrax/wmo_7897106.jpg": {
+   "bytes": 11904,
+   "sha256": "e2bfc682a878ea67ee66cb1bf48147c0ff068fcea9c201d3d7350178c2f1dc78"
+  },
+  "public/wowf/3d/anara/anara.json": {
+   "bytes": 97477,
+   "sha256": "8d04922d2a22d852e2bae179559a33705115241a68244f66bf8945000e293f3e"
+  },
+  "public/wowf/3d/anara/arena.json": {
+   "bytes": 390026,
+   "sha256": "49bf5694b515d34630e4e41aefdba8a16c77f761883913e4e463acb339b98acc"
+  },
+  "public/wowf/3d/anara/context.json": {
+   "bytes": 501166,
+   "sha256": "fea029a418fe45aacbfb7d3e2f22fab6f62187b9f483b49890978ad26f210299"
+  },
+  "public/wowf/3d/anara/ground.jpg": {
+   "bytes": 106030,
+   "sha256": "c32fd6bfc762789f1ac78077d2146879776d22754d95f5cc7c2cdec4c9bd210b"
+  },
+  "public/wowf/3d/anara/zone.jpg": {
+   "bytes": 195031,
+   "sha256": "fb9595c13c280ae430aa499dbc538ce35df574fe2f73238d27a407847f855e1b"
+  },
+  "public/wowf/3d/ancientofdecay/aod.json": {
+   "bytes": 33399,
+   "sha256": "3fef488dd46de975f8d772d12ec9bf96dcd5c27f3976aa7de735867538a70885"
+  },
+  "public/wowf/3d/ancientofdecay/arena.json": {
+   "bytes": 208223,
+   "sha256": "76387fbdacfa79e68d73543d2624f7e81f1287de7119b87b88064fc2890463ed"
+  },
+  "public/wowf/3d/ancientofdecay/context.json": {
+   "bytes": 1113103,
+   "sha256": "975851afb6ad1aa67b65b5a861725542bc9379d4a6ed3e97e12c3bb0c11e8f69"
+  },
+  "public/wowf/3d/ancientofdecay/fungus.json": {
+   "bytes": 9108,
+   "sha256": "f3c7b507a87e271f73b3e87a72e76411efe30b909879cf7aee1c0df6d27d8ead"
+  },
+  "public/wowf/3d/ancientofdecay/ground.jpg": {
+   "bytes": 171285,
+   "sha256": "4a81908c5dcf501eae406708e8b8b5e1133f850a4d282d5fd64689e76e01d3c3"
+  },
+  "public/wowf/3d/ancientofdecay/t_122897.png": {
+   "bytes": 84378,
+   "sha256": "7f45d5df442368751cd5353d359a18d62edb797dd3cec79e1eeb87954e83b06d"
+  },
+  "public/wowf/3d/ancientofdecay/zone.jpg": {
+   "bytes": 196235,
+   "sha256": "321af4ddc71004cdf7e5528e663747ada089077b52ed5d8f279101f2a304bd26"
+  },
+  "public/wowf/3d/bandalar/arena.json": {
+   "bytes": 118143,
+   "sha256": "136aec7b4dfaa732392024971177faf329d4840999de46321b5c2f53f8b646c6"
+  },
+  "public/wowf/3d/bandalar/bandalar.json": {
+   "bytes": 199946,
+   "sha256": "2b12b7b7d9b808adc99c5165a06b55adfbdb431e5cfbd92f0f0f8a5f925c1d43"
+  },
+  "public/wowf/3d/bandalar/context.json": {
+   "bytes": 946253,
+   "sha256": "b812ff63077ef7de55de5e8e8e058379e2377aafc37d8dc0d8085a03db6c2ec8"
+  },
+  "public/wowf/3d/bandalar/ground.jpg": {
+   "bytes": 166784,
+   "sha256": "e9150008098fff08ea7182e6b3cc78307786d2313e175b604837bac513f87fa2"
+  },
+  "public/wowf/3d/bandalar/treant.json": {
+   "bytes": 68067,
+   "sha256": "e9814993df5e9741e2d1a3de500ed060d1f9af3404facfa8695ef40ebfaf700f"
+  },
+  "public/wowf/3d/bandalar/zone.jpg": {
+   "bytes": 198598,
+   "sha256": "5d562fb4a96a7949527bbf6f3b615e1ad2b4b3c6ce3add28d9d660d0364c2b2f"
+  },
+  "public/wowf/3d/battalion/archer.json": {
+   "bytes": 57091,
+   "sha256": "6c88a72d78f34c8e6d913217d36cb8bc576f257a1c0a2c27ecce73874b04d09a"
+  },
+  "public/wowf/3d/battalion/arena.json": {
+   "bytes": 205523,
+   "sha256": "26acab38ff326545ccd059ec49b143d65791f678c0045f24b6ea5202527f9abb"
+  },
+  "public/wowf/3d/battalion/astraea.json": {
+   "bytes": 74904,
+   "sha256": "8fb7a7f8b55f76f7efaf7b5ca87b7772f50b24224d596c438d9b17f72814af15"
+  },
+  "public/wowf/3d/battalion/basaltus.json": {
+   "bytes": 68701,
+   "sha256": "5cb14e15fafe0ea9268d232a49279cf6a1aa34d822809d40fe558cbbafe1a58c"
+  },
+  "public/wowf/3d/battalion/context.json": {
+   "bytes": 849528,
+   "sha256": "601c320d9f0a1923d4dc7be2388aea8e04c740808c804aceac763dca7118c6d2"
+  },
+  "public/wowf/3d/battalion/dryad.json": {
+   "bytes": 53488,
+   "sha256": "3bb66cb5b7378875aff612e8ffc25d5c6f5fd7cc837452b4113762b0f46d4018"
+  },
+  "public/wowf/3d/battalion/ground.jpg": {
+   "bytes": 189247,
+   "sha256": "2a68958f2a309a9c25f3a8f1ae1492672a0679371cedd192d13b107a5f9bdbed"
+  },
+  "public/wowf/3d/battalion/sapling.json": {
+   "bytes": 57246,
+   "sha256": "1156c1edc1cae202c67dd0b8d0a6c752a64b6e741d4b4164b10da1e9b1400ef1"
+  },
+  "public/wowf/3d/battalion/t_1001761.png": {
+   "bytes": 16622,
+   "sha256": "e577b4ff2544bc8fc4c324a3982b2b727c7d06292d137413d04fb54195792dee"
+  },
+  "public/wowf/3d/battalion/t_1001763.png": {
+   "bytes": 18139,
+   "sha256": "ed71a5185105f5b7ac30dd20362a8705ab90a80a5d5edc554804609313b41756"
+  },
+  "public/wowf/3d/battalion/t_3621927.png": {
+   "bytes": 21699,
+   "sha256": "efe23b0ddb7708f6c9aa0d96cb19d33c42cfdb16175c93effd31e9030205c3d3"
+  },
+  "public/wowf/3d/battalion/t_3621937.png": {
+   "bytes": 15264,
+   "sha256": "8259b9b8b1c402600e2f7bbbaebc147bd696c16bbc9edca922a039d774e4ae26"
+  },
+  "public/wowf/3d/battalion/t_7344024.jpg": {
+   "bytes": 20321,
+   "sha256": "f34ba8f232c403c716a6e413d61deca2cd3705b73c51ee1ddf038db2d37f91db"
+  },
+  "public/wowf/3d/battalion/t_7872492.jpg": {
+   "bytes": 7153,
+   "sha256": "46cc9d79cb63955cdf2b0988f23d30d62403d84fb83f49a85b0546443ac5d2b6"
+  },
+  "public/wowf/3d/battalion/t_7872713.jpg": {
+   "bytes": 7059,
+   "sha256": "0979f5d2ee4e3179c4a11963fa3cd2c09480459d3e4db283d8258c4130f09bba"
+  },
+  "public/wowf/3d/battalion/t_7872935.jpg": {
+   "bytes": 7983,
+   "sha256": "90c485d1f6db79a0a2bc95bb7899425c7daa105d390c8cbc4f0bc0c7f258efc0"
+  },
+  "public/wowf/3d/battalion/vaelorian.json": {
+   "bytes": 69599,
+   "sha256": "de8644882983fd646846b773531a6251ea9411fff8d90562753506b4a136ebed"
+  },
+  "public/wowf/3d/battalion/zone.jpg": {
+   "bytes": 183713,
+   "sha256": "61f0d8b0623c55c86f13b2980a987d9efa2235f72728e6d563c27a4c35f45943"
+  },
+  "public/wowf/3d/chillhowl/arena.json": {
+   "bytes": 87752,
+   "sha256": "65711954ec3a312ab13947a7ad00e8b879735c68c0006dcc82f902a082bf18eb"
+  },
+  "public/wowf/3d/chillhowl/chillhowl.json": {
+   "bytes": 74041,
+   "sha256": "cc9b4a07e40361a8dda08797da2a5e8b6c0f3829f819e59806c29acbff66706c"
+  },
+  "public/wowf/3d/chillhowl/context.json": {
+   "bytes": 47868,
+   "sha256": "4c172e8125f68e9b5fce486d281af57e1d85de66cdb56db57a5aa270c15aee89"
+  },
+  "public/wowf/3d/chillhowl/t_1044317.png": {
+   "bytes": 786,
+   "sha256": "ec6bba696f85c02fdb2da5aa0c675d70ea91e985eb3d0e97759c01c15ae913b5"
+  },
+  "public/wowf/3d/chillhowl/t_126548.png": {
+   "bytes": 78140,
+   "sha256": "3f0321592eb1cee1040c9037b07552722045f35f013ace1580ea171c45a6bbeb"
+  },
+  "public/wowf/3d/chillhowl/t_126554.png": {
+   "bytes": 59623,
+   "sha256": "d0b29fd538f2836a05d024b44828aaa9a806ff36338aae5558d3be0bd1360599"
+  },
+  "public/wowf/3d/chillhowl/wmo_128514.jpg": {
+   "bytes": 4539,
+   "sha256": "c8ebbb094dfe5904780739c30e829b039440410ab3a232ace22c14ef880b9a1f"
+  },
+  "public/wowf/3d/chillhowl/wmo_128522.jpg": {
+   "bytes": 11619,
+   "sha256": "39ac15551c974a171fe2758017f63d35507284bdb712a43d36ed1fa1559e77e0"
+  },
+  "public/wowf/3d/chillhowl/wmo_128523.jpg": {
+   "bytes": 10616,
+   "sha256": "51c488bbd7605e7858b31f0ee593cd622df6f5a33128c58937ace30b36f5e0f5"
+  },
+  "public/wowf/3d/chillhowl/wmo_191351.jpg": {
+   "bytes": 4711,
+   "sha256": "b134d6017e320c09f9feae4c4d591254d3fc1020e754bd4b68ffefef976d6922"
+  },
+  "public/wowf/3d/chillhowl/wmo_2823606.jpg": {
+   "bytes": 6538,
+   "sha256": "622232da9369efb10dca98aa3d3c3e143d3c18e381111c9546daeb52967c263b"
+  },
+  "public/wowf/3d/chillhowl/wmo_327688.jpg": {
+   "bytes": 12188,
+   "sha256": "d35e901d790b2b7202182ae4e93e263cfc91c7767c70305800af9544d3b7c6b7"
+  },
+  "public/wowf/3d/chillhowl/wmo_327689.jpg": {
+   "bytes": 12469,
+   "sha256": "436006d08fac7fbe6fc6804a175b0eee82c9e0d99e1ca1f5f7c0aa1be4846f31"
+  },
+  "public/wowf/3d/chillhowl/wmo_327691.jpg": {
+   "bytes": 14218,
+   "sha256": "89c75aab9fade71b45aa064e7bc4d01312e42337058586817029cd34f9ca747a"
+  },
+  "public/wowf/3d/council/arena.json": {
+   "bytes": 628029,
+   "sha256": "67feecb0a2d3ccaa039ad7cdd12887bdf354fbd4f422bc43cbcb2754b5a0cc73"
+  },
+  "public/wowf/3d/council/baelin.json": {
+   "bytes": 85026,
+   "sha256": "ad6f49116545912f59ff2e5e08fc727f42b2ba68d68e5a6ab56ff00226629418"
+  },
+  "public/wowf/3d/council/mave.json": {
+   "bytes": 99460,
+   "sha256": "bae9f640b6259be430ff00dc651ec57c43bbd2195a8ee361b6a87e3fff21c9f5"
+  },
+  "public/wowf/3d/council/sendariel.json": {
+   "bytes": 64976,
+   "sha256": "03af640a1f155d4e0c8672a0e7c1da7c26bf3aa8e1131447f11675757bd42fee"
+  },
+  "public/wowf/3d/council/starsong.json": {
+   "bytes": 103999,
+   "sha256": "6c1e85c9edd5742e250970e22bc10e9db43789358fc7f7736be3e41a39f4abc5"
+  },
+  "public/wowf/3d/council/t_3621937.png": {
+   "bytes": 15264,
+   "sha256": "8259b9b8b1c402600e2f7bbbaebc147bd696c16bbc9edca922a039d774e4ae26"
+  },
+  "public/wowf/3d/council/treant2.json": {
+   "bytes": 70606,
+   "sha256": "1c5b60c771cab0ab360bb42749196caa4a68d2db174dba993f06a32c4baeb5b8"
+  },
+  "public/wowf/3d/dellynar/arena.json": {
+   "bytes": 45664,
+   "sha256": "4b81b56243cf233880c6b3bbdf85aea2ae69818c8d7dcfb3db4aca3050c99d19"
+  },
+  "public/wowf/3d/dellynar/context.json": {
+   "bytes": 19377,
+   "sha256": "0667d2e3a58d613fb94a1a560ca47a5b6bdacf579abd46c3edb293c9008563e7"
+  },
+  "public/wowf/3d/dellynar/dellynar.json": {
+   "bytes": 81515,
+   "sha256": "6481857a982ebe31d734f06e65b3f737142269247797b809e5daf2c065e71c5e"
+  },
+  "public/wowf/3d/dellynar/t_3621931.png": {
+   "bytes": 16110,
+   "sha256": "2de392c1d64ab6204c14462456ab57e63d1e695dfe5df95062c3cb4b03d37bc8"
+  },
+  "public/wowf/3d/dellynar/t_7644029.jpg": {
+   "bytes": 23783,
+   "sha256": "34cd787f0fc8b9ddfd227b206c2af9393d4c2ba1af78deded37d425f151b7fb5"
+  },
+  "public/wowf/3d/dellynar/wmo_127759.jpg": {
+   "bytes": 13336,
+   "sha256": "68d6f965db268346fddbd84b8d7777cbef29617b5dbe5ada0583a22cdc116d10"
+  },
+  "public/wowf/3d/dellynar/wmo_330869.jpg": {
+   "bytes": 13047,
+   "sha256": "927bf1024da9bb27957d7688587dfd2b053cb98c0f087fb202d35a49c549abf4"
+  },
+  "public/wowf/3d/dellynar/wmo_330870.jpg": {
+   "bytes": 13149,
+   "sha256": "96ec525d3b5eaa0d834105cff2c188f1ce0bda1e755b0376ab3bf1347c0aec09"
+  },
+  "public/wowf/3d/dellynar/wmo_330872.jpg": {
+   "bytes": 13514,
+   "sha256": "bc58df32438ba2488f4d706f79451ef5e55f1c40abb92ab31b7ec765399bc93c"
+  },
+  "public/wowf/3d/dellynar/wmo_330873.jpg": {
+   "bytes": 13297,
+   "sha256": "b38d719336df29559f1491faee41ec54c4cf60a68f442ffaa7fae68a6168c35c"
+  },
+  "public/wowf/3d/dellynar/wmo_330874.jpg": {
+   "bytes": 11506,
+   "sha256": "cdad424db984a8b2a525e7bb4f425c315ba8c32daa1ea8f9e7473927271edd29"
+  },
+  "public/wowf/3d/dellynar/wmo_330879.jpg": {
+   "bytes": 13982,
+   "sha256": "f35f2681bf188fec775cd209ef6bc7a36b72180940decce4d4f50b3030910a5f"
+  },
+  "public/wowf/3d/dellynar/wmo_330882.jpg": {
+   "bytes": 11785,
+   "sha256": "53efaa583703ff1decfd999ef8121600c46d70b064968d35c34b48ddc472bbdc"
+  },
+  "public/wowf/3d/gharalis/arena.json": {
+   "bytes": 295475,
+   "sha256": "9757f41139a0cacc32c2642d45ef48128c90c3c4841d5ad478ada2b59d562b2d"
+  },
+  "public/wowf/3d/gharalis/gharalis.json": {
+   "bytes": 102284,
+   "sha256": "7b2c4972bce3088b15345a54155c7156ff2370553cfefb989f5532c1b243516a"
+  },
+  "public/wowf/3d/gharalis/kathris.json": {
+   "bytes": 137397,
+   "sha256": "92b1b7654f30e0250b78aaaf875c6b702c4dcee52b8ced387d290ddf629be884"
+  },
+  "public/wowf/3d/gloomlurker/arena.json": {
+   "bytes": 69182,
+   "sha256": "8ea727338230ad24079dfd366d89d1fbcef00f46f2164f32bcb3e8997e426c1d"
+  },
+  "public/wowf/3d/gloomlurker/context.json": {
+   "bytes": 736782,
+   "sha256": "62c296c3c0d81b67f29bdb34dd6b2a25a51e802698810eadbd0bd7eb46b3ba18"
+  },
+  "public/wowf/3d/gloomlurker/gloomlurker.json": {
+   "bytes": 135480,
+   "sha256": "9f268236cfce2daeff1f230b10d19979814659288a198b02b6ed803b6bfc979d"
+  },
+  "public/wowf/3d/gloomlurker/ground.jpg": {
+   "bytes": 112807,
+   "sha256": "14211ddb09e9948e6f9bc9c7467ab7713ffbf2cb591c77a00003912f33d924d4"
+  },
+  "public/wowf/3d/gloomlurker/t_589866.jpg": {
+   "bytes": 16125,
+   "sha256": "a700fc51171fb0b46dc793026769812cc4eb537c937f101c56577aadfabc34c7"
+  },
+  "public/wowf/3d/gloomlurker/t_589867.png": {
+   "bytes": 12166,
+   "sha256": "4f63ed243c1e5420a0c8354f099a684cf5e7e933de41786847f7df780629b742"
+  },
+  "public/wowf/3d/gloomlurker/t_589869.jpg": {
+   "bytes": 15383,
+   "sha256": "88e6d5e1dabdf5e26b445d2c2fec994c5bf63a6ca242169e53ba29e2f83b081f"
+  },
+  "public/wowf/3d/gloomlurker/t_589870.png": {
+   "bytes": 9565,
+   "sha256": "4b63348a8b599129f311370656c7751494b4f3c08c2498c27f113d876eca41ce"
+  },
+  "public/wowf/3d/gloomlurker/zone.jpg": {
+   "bytes": 165304,
+   "sha256": "74325ca95502baaa1b7445aacd66d64613e607c36218e29dee98c64128ddb6a6"
+  },
+  "public/wowf/3d/haunted/arena.json": {
+   "bytes": 348299,
+   "sha256": "cdcb7fd9b86fe64608a3d5d39f949ca01cd71bc23d5f0e74719d955aa3f27d60"
+  },
+  "public/wowf/3d/haunted/kathris.json": {
+   "bytes": 137397,
+   "sha256": "92b1b7654f30e0250b78aaaf875c6b702c4dcee52b8ced387d290ddf629be884"
+  },
+  "public/wowf/3d/haunted/soul.json": {
+   "bytes": 23958,
+   "sha256": "a5ffc928e5ce2e4de4e815719a6940af8fe75e5cec0e3330031522a0c1bb509c"
+  },
+  "public/wowf/3d/hippogryph/arena.json": {
+   "bytes": 401748,
+   "sha256": "437ad6871ba9053c70e9f57fe6f676952c892cbb58078392bdb7d04a601df2ed"
+  },
+  "public/wowf/3d/hippogryph/context.json": {
+   "bytes": 614483,
+   "sha256": "d1d038a01f155f24844e82a1ee2a9f55094a6301bccf9f0d23ffbc19fff803c7"
+  },
+  "public/wowf/3d/hippogryph/ground.jpg": {
+   "bytes": 94622,
+   "sha256": "0ab2689a57ed864cf5d9342f520dfb0c91df018b3d142e1a69c41b45b56fb5f3"
+  },
+  "public/wowf/3d/hippogryph/stormwraith.json": {
+   "bytes": 152121,
+   "sha256": "c49fdf13daac64aefb6d3f7010ec633a644796121cdd9fe5025c378dbb0ec922"
+  },
+  "public/wowf/3d/hippogryph/syl.json": {
+   "bytes": 108560,
+   "sha256": "217158f9de1307575a520f674f68f553555063f79fb74d857303431f1a709953"
+  },
+  "public/wowf/3d/hippogryph/t_124404.jpg": {
+   "bytes": 49252,
+   "sha256": "9f824baafec8355f1874fc3908ab7feed6740d2686861096a525a1c66b77dce2"
+  },
+  "public/wowf/3d/hippogryph/zone.jpg": {
+   "bytes": 130925,
+   "sha256": "7c90fb376a08a31511794feb015217f24aac1310906f0c719fb7aa3afd86c9e1"
+  },
+  "public/wowf/3d/hyjalmap/w000.jpg": {
+   "bytes": 1207,
+   "sha256": "2e702d24fbc44f7518f7a640f291f634ee88b159e12ac34970c8114a9960a5bd"
+  },
+  "public/wowf/3d/hyjalmap/w001.jpg": {
+   "bytes": 974,
+   "sha256": "1f9ef483abce30cf85e7075787eb73e3f069fa5b89f3f9a3f86bb3fd971de0cf"
+  },
+  "public/wowf/3d/hyjalmap/w002.jpg": {
+   "bytes": 1187,
+   "sha256": "2d4c66e4b9fcc9cad7ecb42beae099b64082407d09c2ace6e889ea2aac37ad91"
+  },
+  "public/wowf/3d/hyjalmap/w003.jpg": {
+   "bytes": 1496,
+   "sha256": "fbdb5d9f983e336c8c6a7ffc83854a9b35bea4e6c9db1cd3e479edd54ead6fbd"
+  },
+  "public/wowf/3d/hyjalmap/w004.jpg": {
+   "bytes": 1305,
+   "sha256": "07cb63b1023c53d231788c7e6637eaed440845144930a01f937a3f2b6645bd2b"
+  },
+  "public/wowf/3d/hyjalmap/w005.jpg": {
+   "bytes": 1334,
+   "sha256": "64673f9ae9aa37c1a847a33606285189048c7f6e5d1028afd87f2acf393b1d9e"
+  },
+  "public/wowf/3d/hyjalmap/w006.jpg": {
+   "bytes": 1466,
+   "sha256": "879ae6557f0f4cad0e96c800357e3db414ef774d1f5b3280a2ee1be8afab2d62"
+  },
+  "public/wowf/3d/hyjalmap/w007.jpg": {
+   "bytes": 1507,
+   "sha256": "0cdb8b901633e4c4d905fd2e54c96458bd36212722983aa05d5435601c434f6b"
+  },
+  "public/wowf/3d/hyjalmap/w008.jpg": {
+   "bytes": 1301,
+   "sha256": "7255591712e552f1e809f34230e7a009c9e142e61fc2850890218fd10bde05fc"
+  },
+  "public/wowf/3d/hyjalmap/w009.jpg": {
+   "bytes": 1377,
+   "sha256": "924d3ab2cea589bdbdaed6a98c570557eb646d2cfe4238e60bb6f348e8381172"
+  },
+  "public/wowf/3d/hyjalmap/w010.jpg": {
+   "bytes": 1500,
+   "sha256": "e378239821fba5a83c1ea24fcdcb0018dbd4a7725f729ea5afc4c2f3f27bfd6d"
+  },
+  "public/wowf/3d/hyjalmap/w011.jpg": {
+   "bytes": 1351,
+   "sha256": "8226a8d0e29f0c22edc0d14da000f856be4c88e1215c9a68d3c39a790ff95fe0"
+  },
+  "public/wowf/3d/hyjalmap/w012.jpg": {
+   "bytes": 1416,
+   "sha256": "8cd7847d1ff0e56e85ce4636b81eeb16a4164bae698e91f3e917a326c5fcddfa"
+  },
+  "public/wowf/3d/hyjalmap/w013.jpg": {
+   "bytes": 1253,
+   "sha256": "d6e6692d642e64d992da317f2e435d2c754b00f2d33a58f98d191757936916c1"
+  },
+  "public/wowf/3d/hyjalmap/w014.jpg": {
+   "bytes": 1295,
+   "sha256": "a93fab1dc91cac2b9028af905407b746b1d475b4ecf35466a5a34dadf3a78361"
+  },
+  "public/wowf/3d/hyjalmap/w015.jpg": {
+   "bytes": 1420,
+   "sha256": "36272bb6d8cbfa1c4549ca3e8ff66d5dcdaacd7be660aa855a629632e840b58b"
+  },
+  "public/wowf/3d/hyjalmap/w016.jpg": {
+   "bytes": 1477,
+   "sha256": "e99a6281a5f2850404bea0b9a7b13ba2cf86450367f30b749befcdc8cd812124"
+  },
+  "public/wowf/3d/hyjalmap/w017.jpg": {
+   "bytes": 1243,
+   "sha256": "be3af474f44a99562cd9d787a9b0ef2569ed3561ff4ce98e9576462a9621021e"
+  },
+  "public/wowf/3d/hyjalmap/w018.jpg": {
+   "bytes": 1346,
+   "sha256": "4bc29fdbca3b1059f51b95e1534351a26037138efc1ba1fb82d4597837c1b26b"
+  },
+  "public/wowf/3d/hyjalmap/w019.jpg": {
+   "bytes": 1488,
+   "sha256": "9934d21ca1b6d41a66b6457a9db5aeaea2b74248ef9fe00a20bb6ea578c23045"
+  },
+  "public/wowf/3d/hyjalmap/w020.jpg": {
+   "bytes": 1520,
+   "sha256": "355f7e121c9c3f55f5c973279ef99a04c10d81e16ac08b7a7f8ae1a9d31a8935"
+  },
+  "public/wowf/3d/hyjalmap/w021.jpg": {
+   "bytes": 1458,
+   "sha256": "1d4035c1ada69361c2d85fec416f08cfe7f9003c5301ab7635be3164dba8829b"
+  },
+  "public/wowf/3d/hyjalmap/w022.jpg": {
+   "bytes": 1309,
+   "sha256": "bd35df0c671f479b6fbae538571e2efb337a74379d5ffe5978b24759d099996f"
+  },
+  "public/wowf/3d/hyjalmap/w023.jpg": {
+   "bytes": 1272,
+   "sha256": "ffb6f76106300af7092fc99e452eb44eec42db92c6d2cf2b446ebcc1ef1239ad"
+  },
+  "public/wowf/3d/hyjalmap/w024.jpg": {
+   "bytes": 1378,
+   "sha256": "8d40c676a5bf2cf24f290db4ff5ab25a1ce9f414ee24f863de2a9aafbb468bd7"
+  },
+  "public/wowf/3d/hyjalmap/w025.jpg": {
+   "bytes": 1377,
+   "sha256": "cb5e0086aa4b3560512aa5a0d9516aac1547e957aad7b9de86681ce0a1ed68b5"
+  },
+  "public/wowf/3d/hyjalmap/w026.jpg": {
+   "bytes": 1187,
+   "sha256": "924f3914fba519362d5b40ca08e06985ca496114957a98fb59091597524bfd94"
+  },
+  "public/wowf/3d/hyjalmap/w027.jpg": {
+   "bytes": 1272,
+   "sha256": "ffc5d41d0b3ba45fc2ae8e279ce6a623534e214a78da2cc2d97a852ce9de8f33"
+  },
+  "public/wowf/3d/hyjalmap/w028.jpg": {
+   "bytes": 1361,
+   "sha256": "3857843d872060395f10c9e9e77e1e4bb4612281dbff7bb51fe22257e73dda31"
+  },
+  "public/wowf/3d/hyjalmap/w029.jpg": {
+   "bytes": 1496,
+   "sha256": "1c067e6b4a9c93f50b9d17d3177cff4d02df197c14cfa58af88e04f39b01cff4"
+  },
+  "public/wowf/3d/hyjalmap/w030.jpg": {
+   "bytes": 1274,
+   "sha256": "a927a13bff71594f9aeca40b094b6becf0d37270551a952e9ec149cca71c5ae7"
+  },
+  "public/wowf/3d/hyjalmap/w031.jpg": {
+   "bytes": 1366,
+   "sha256": "1d73b95509f7a309ebe80519283c703cc0b2a538383ec71a7ecea15b95ab3573"
+  },
+  "public/wowf/3d/hyjalmap/w032.jpg": {
+   "bytes": 1533,
+   "sha256": "8b2039b871490d15382442e4b7264c20ec791c9e13bbff66ea929c666f60772d"
+  },
+  "public/wowf/3d/hyjalmap/w033.jpg": {
+   "bytes": 1434,
+   "sha256": "cc566d9b43a26ab8ac5f87d128a01c25e697fb598f47e39f3ae31b42f64ddb8b"
+  },
+  "public/wowf/3d/hyjalmap/w034.jpg": {
+   "bytes": 1424,
+   "sha256": "8478ce6d24ca1220592affc8624db1c8cc6e32ff10b96caf483ede15a44cf5b1"
+  },
+  "public/wowf/3d/hyjalmap/w035.jpg": {
+   "bytes": 1432,
+   "sha256": "d43432276b48d6a536017bfb88a39300c923eeedf8db0061b52edd16cef77352"
+  },
+  "public/wowf/3d/hyjalmap/w036.jpg": {
+   "bytes": 895,
+   "sha256": "7716700ff13bcce0399d970194d17f698a2471bec36abd8c56db1e1cde32f2aa"
+  },
+  "public/wowf/3d/hyjalmap/w037.jpg": {
+   "bytes": 1298,
+   "sha256": "4b5f809affac7834026db06fcec27d72f96001c453c0a82216605bdb271e9d61"
+  },
+  "public/wowf/3d/hyjalmap/w038.jpg": {
+   "bytes": 1352,
+   "sha256": "43d286c64659ed998a3af7c1c99236ee59c96a04e329a4f366414f02ac54691c"
+  },
+  "public/wowf/3d/hyjalmap/w039.jpg": {
+   "bytes": 1205,
+   "sha256": "cbcefc135a37968757b2a0511610b9f0023ef6a693093c3732301b608e1b77c9"
+  },
+  "public/wowf/3d/hyjalmap/w040.jpg": {
+   "bytes": 1154,
+   "sha256": "db68e7446e4bcd27129961d20d3c4100ad623413311cb689618de1b838a99aea"
+  },
+  "public/wowf/3d/hyjalmap/w041.jpg": {
+   "bytes": 744,
+   "sha256": "af42a48522e15c5541f184bb208bd1bbcab0186c3901900e2c69db4f24658e25"
+  },
+  "public/wowf/3d/hyjalmap/w042.jpg": {
+   "bytes": 686,
+   "sha256": "a0697d2e236949d85de9ce1bbbdb7da2d92a7a184a19ad647950fccb28c30f74"
+  },
+  "public/wowf/3d/hyjalmap/w043.jpg": {
+   "bytes": 861,
+   "sha256": "9f92851d615a76368b90341e51379331b9c2b04b82f559eba0e9ac25e006c067"
+  },
+  "public/wowf/3d/hyjalmap/w044.jpg": {
+   "bytes": 1291,
+   "sha256": "7223f0f37092f1758e5d1ce38abbf57fcf5a30c0c0d0c4ab747bec38991822be"
+  },
+  "public/wowf/3d/hyjalmap/w045.jpg": {
+   "bytes": 1039,
+   "sha256": "db3ee25f431b03ce789ce443205bf2ac35f98a713fd9689bb432f4f24bd0f47c"
+  },
+  "public/wowf/3d/hyjalmap/w046.jpg": {
+   "bytes": 1213,
+   "sha256": "cb0300728fa9eb956279607267fd8f33d34d63bc2a6b5bd9af37640a49cfe756"
+  },
+  "public/wowf/3d/hyjalmap/w047.jpg": {
+   "bytes": 1198,
+   "sha256": "80ae0edd79e942db41c816e80bae988c0af957d7d52e9ae963c1b5b2d1323630"
+  },
+  "public/wowf/3d/hyjalmap/w048.jpg": {
+   "bytes": 1147,
+   "sha256": "441fa4a497306aec6f2b7e9c56663731c40d09fdcc4b74f09b0d1b3a4b4f7880"
+  },
+  "public/wowf/3d/hyjalmap/w049.jpg": {
+   "bytes": 1124,
+   "sha256": "32b26932d98263f76c7002b5bb7aa58298f1b76dfd9c9d4f96dab007cf83efe3"
+  },
+  "public/wowf/3d/hyjalmap/w050.jpg": {
+   "bytes": 1203,
+   "sha256": "914bc44feb8f5b0b8066260aa83625fc2d804240eca8ce74649898e99ba68be5"
+  },
+  "public/wowf/3d/hyjalmap/w051.jpg": {
+   "bytes": 1131,
+   "sha256": "e84268382afd52a451271480a532f6dbbbc30a80a756a9d99d48204b9fc1242a"
+  },
+  "public/wowf/3d/hyjalmap/w052.jpg": {
+   "bytes": 1093,
+   "sha256": "bbbd0e08aacdddeeb4eb52d43d73ce769f849c40d96cda90d7585f943d0694af"
+  },
+  "public/wowf/3d/hyjalmap/w053.jpg": {
+   "bytes": 1052,
+   "sha256": "681ff932cf75e741b8b83b011dc5cbaabe99561523716604d1015317505438ac"
+  },
+  "public/wowf/3d/hyjalmap/w054.jpg": {
+   "bytes": 1293,
+   "sha256": "faec533eeefb29efec96e4ee52786cde2668cbedec1fc7e9fca7aac516a94663"
+  },
+  "public/wowf/3d/hyjalmap/w055.jpg": {
+   "bytes": 706,
+   "sha256": "b0b614d942e67f992d6b054929863667bc3b08255f0c6d8faf8632ea5996f4c1"
+  },
+  "public/wowf/3d/hyjalmap/w056.jpg": {
+   "bytes": 1350,
+   "sha256": "c99ae684ac17bc3565477e5b5d56346a57d0c08bee6000632b82bbb65f492a84"
+  },
+  "public/wowf/3d/hyjalmap/w057.jpg": {
+   "bytes": 1595,
+   "sha256": "f0d4f73a9a0157f067a9b7e6b9f96fda2648c3899e736d4679c1dcc449375877"
+  },
+  "public/wowf/3d/khalith/arena.json": {
+   "bytes": 60957,
+   "sha256": "34ca46eea5e565f5ddcde71490f56f80cbb460139ee40ef4630436e0f529b552"
+  },
+  "public/wowf/3d/khalith/arrax.json": {
+   "bytes": 41487,
+   "sha256": "b857172ef03721150844859d777a58f78abd7eed94ec8b38f88890412f926385"
+  },
+  "public/wowf/3d/khalith/context.json": {
+   "bytes": 11974,
+   "sha256": "256a579c04a451f95774e7344599521f103c9ced586ee982d6a99a5e0b248274"
+  },
+  "public/wowf/3d/khalith/gallows.json": {
+   "bytes": 17228,
+   "sha256": "0255d05863a9df072ba31af170d77505eefb3318ab79a16bf66d19490735fe4f"
+  },
+  "public/wowf/3d/khalith/khalith.json": {
+   "bytes": 41487,
+   "sha256": "077b73eea2009b59183e0d81a72efa408cf30eeef2a8eab82fe477a5fa4bc344"
+  },
+  "public/wowf/3d/khalith/t_123286.jpg": {
+   "bytes": 8128,
+   "sha256": "fdcc8fb46013b5c5ccad66ca32818d77a5a9b05c30b2f31901bf8c5ea2337989"
+  },
+  "public/wowf/3d/khalith/t_124167.jpg": {
+   "bytes": 24833,
+   "sha256": "13421007c46d9dd7868dbd3a3edfe5ca32b11a36356c5a71ee04caf50235676e"
+  },
+  "public/wowf/3d/khalith/t_124168.jpg": {
+   "bytes": 9598,
+   "sha256": "958d2f3d5dc631139f6cb7b93b9f683d7303da31980e344f9d7caf3b7288554c"
+  },
+  "public/wowf/3d/khalith/t_190878.png": {
+   "bytes": 14293,
+   "sha256": "488e468105cb45ecbf03de91a7c80f6e29cd6e9721282c377193fc8deb298bac"
+  },
+  "public/wowf/3d/khalith/wmo_127819.jpg": {
+   "bytes": 8872,
+   "sha256": "1bf51088ae06820622db5e21ded7efec1f18acad6e56e2c666c2ac6450c7e635"
+  },
+  "public/wowf/3d/khalith/wmo_7839834.jpg": {
+   "bytes": 11984,
+   "sha256": "aee1ac407d6bc512482632c047e8ea76d28186979bfabbe1be27919f724771b9"
+  },
+  "public/wowf/3d/khalith/wmo_7845180.jpg": {
+   "bytes": 12602,
+   "sha256": "973b42df78c315284f60f63f5fe9cf84a40c859181cfa69adda41789b98676f6"
+  },
+  "public/wowf/3d/khalith/wmo_7897105.jpg": {
+   "bytes": 12487,
+   "sha256": "98411bcbabd3ccfa3ae6719964feda7d506faea4c15ffd85b5ee529b3e3013c7"
+  },
+  "public/wowf/3d/map/m_1031577.jpg": {
+   "bytes": 1283,
+   "sha256": "3522a000c4cf4855d751086ed16523da66031c96e6960bbb11d83bb51e4bc066"
+  },
+  "public/wowf/3d/map/m_127128.jpg": {
+   "bytes": 1078,
+   "sha256": "0567b557edf465bce5a46dc803c73d0c2e45e5595fd4b1ec0bbd0a05c5f77507"
+  },
+  "public/wowf/3d/map/m_127703.jpg": {
+   "bytes": 1158,
+   "sha256": "ee86e1a291503b8ee47c28376449d2bc0c41c791b6ba5cacb7666c54e6d61b66"
+  },
+  "public/wowf/3d/map/m_127704.jpg": {
+   "bytes": 1137,
+   "sha256": "c7f9b11119b161f64525e304063de4c69c6db8e8bba4a9dbfcd85cfac07409e7"
+  },
+  "public/wowf/3d/map/m_127706.jpg": {
+   "bytes": 928,
+   "sha256": "4a49e9380c0cbbfd39108bda4f1daaa2d1e60eab4981ce4163377516185413c2"
+  },
+  "public/wowf/3d/map/m_127707.jpg": {
+   "bytes": 961,
+   "sha256": "e9553f4739fe7e9e0f026e6293c8b67a12b7eda3e6f0171fd6882cdd30a7b352"
+  },
+  "public/wowf/3d/map/m_127729.jpg": {
+   "bytes": 1039,
+   "sha256": "ab7af37f59cace946342e7670ba2e7a6cab370845409ffd9f4af5e5dcdeba43c"
+  },
+  "public/wowf/3d/map/m_127770.jpg": {
+   "bytes": 1114,
+   "sha256": "fb35b0f73729220f8a5d44ecc639b1e5f6670be6fc38b1c3631ad3fb081f0630"
+  },
+  "public/wowf/3d/map/m_127771.jpg": {
+   "bytes": 945,
+   "sha256": "85ee97988b0e167abb06016547b777ccbc9b4270bd0010f0e1d58e4f242f9f70"
+  },
+  "public/wowf/3d/map/m_127772.jpg": {
+   "bytes": 1104,
+   "sha256": "5efe28100282e3dbd6e391eb6dc97abe20b0072f30f136847e8efbd41e91b5a4"
+  },
+  "public/wowf/3d/map/m_127773.jpg": {
+   "bytes": 1077,
+   "sha256": "2b471bf93e065b1fa50cecf9d894f6123ddd15fafe63920128e5d8091578734a"
+  },
+  "public/wowf/3d/map/m_127774.jpg": {
+   "bytes": 952,
+   "sha256": "1ed324decf9f8906adac2da40ce2d3c9ee8d15628c5a52c52886236ba5f42a1e"
+  },
+  "public/wowf/3d/map/m_127775.jpg": {
+   "bytes": 1335,
+   "sha256": "8c8a15a8e785567a48e1b8322a049e8fd5c7426c322ad88237cfe72bbbf586ae"
+  },
+  "public/wowf/3d/map/m_127819.jpg": {
+   "bytes": 933,
+   "sha256": "f45fba7497c7720e9c06509331acc9bdf40b0b789a7cef4249af49c2a18c1568"
+  },
+  "public/wowf/3d/map/m_127881.jpg": {
+   "bytes": 1003,
+   "sha256": "3178ee448d9ea0e3176229e045e56436435e84100ba36ddb72bfdca31357a65f"
+  },
+  "public/wowf/3d/map/m_128447.jpg": {
+   "bytes": 1446,
+   "sha256": "c15ebefb9114bca9c3749ad403b35489cde436254499e9a191400da4ad2fabc1"
+  },
+  "public/wowf/3d/map/m_128514.jpg": {
+   "bytes": 663,
+   "sha256": "66ebdc326fa15894358a53b402a126ac6297b40ecba3703065be441b06e125af"
+  },
+  "public/wowf/3d/map/m_128522.jpg": {
+   "bytes": 1323,
+   "sha256": "30bf02db57e9313d27d13c98220d64f960c06b66c04ce303f0f92b5639a64d9b"
+  },
+  "public/wowf/3d/map/m_128536.jpg": {
+   "bytes": 1250,
+   "sha256": "662acbf6041796b4933b368445894f62cbc9c7cc49e9adb35f5363b871ae3512"
+  },
+  "public/wowf/3d/map/m_128537.jpg": {
+   "bytes": 1112,
+   "sha256": "d12e0efa1e5ab369daabb9f38f345fdfa053f69592b416eeb8291007a89278c3"
+  },
+  "public/wowf/3d/map/m_128538.jpg": {
+   "bytes": 1255,
+   "sha256": "f54746ef4bf09e8ebb32d17c4bec73e5dd4a35ceeadcdc94ad6adb68ac1d41ed"
+  },
+  "public/wowf/3d/map/m_128540.jpg": {
+   "bytes": 1120,
+   "sha256": "d37748f8c34f449973380ecad7a7538760c64100aa559eb97d4014507eb929a6"
+  },
+  "public/wowf/3d/map/m_128652.jpg": {
+   "bytes": 1243,
+   "sha256": "8bc260af040bbfa511e1955a1adc6dafde63362bd934cdc16fa04c2219da9ecf"
+  },
+  "public/wowf/3d/map/m_128898.jpg": {
+   "bytes": 1668,
+   "sha256": "8a81eb1867576f2602575b620c5780e20dd388dce4acca45d49e97427a960b9a"
+  },
+  "public/wowf/3d/map/m_129034.jpg": {
+   "bytes": 928,
+   "sha256": "fd22c3cb380d01292d459e9d0c2fd352d198c5a4168d8a8df21c3ac0a88bcd32"
+  },
+  "public/wowf/3d/map/m_129037.jpg": {
+   "bytes": 1046,
+   "sha256": "4849fd33975311b4f5a62cbfe318b950013163395ac3f08f063424b8a326dc11"
+  },
+  "public/wowf/3d/map/m_129039.jpg": {
+   "bytes": 1002,
+   "sha256": "d9eaec66c47330fd11c162ff8ba8d158bc570f40a4d034c27dba34096f20e959"
+  },
+  "public/wowf/3d/map/m_129040.jpg": {
+   "bytes": 1146,
+   "sha256": "800d7c12ac23920e7d650374f3e0940663b4b965c210d72589868fa6d374e888"
+  },
+  "public/wowf/3d/map/m_129041.jpg": {
+   "bytes": 1071,
+   "sha256": "0370707f6433838309cb7cc9d375d23a4db7fdf7d4a12c884e3ffd06f9865265"
+  },
+  "public/wowf/3d/map/m_129042.jpg": {
+   "bytes": 1029,
+   "sha256": "555c9c108c41d9d77a450d8aeb7309ae980f450822a213662307b6cc53fb77b5"
+  },
+  "public/wowf/3d/map/m_129119.jpg": {
+   "bytes": 1114,
+   "sha256": "68cc2db1d06d9ed2dd9d24686e3988c7557f307dacfcecc3de23ccbfaa65f423"
+  },
+  "public/wowf/3d/map/m_129678.jpg": {
+   "bytes": 1140,
+   "sha256": "fd7192dd6a3435cd1e8d49b272fac413c903b3596ca628a1b5af2f614a7404b3"
+  },
+  "public/wowf/3d/map/m_129679.jpg": {
+   "bytes": 1006,
+   "sha256": "a17e552a524ad4c45caf82e7142e95817e5b6cf2b6370d4a9d893fee084a1052"
+  },
+  "public/wowf/3d/map/m_129680.jpg": {
+   "bytes": 1073,
+   "sha256": "d45ce606ee6eb250ecec1d02171fbae8fa81711f9cec677484c0d5d98387086f"
+  },
+  "public/wowf/3d/map/m_129759.jpg": {
+   "bytes": 1059,
+   "sha256": "4303352e8f8843037dad120fbf94d867fa0c75fc43eac0d36059828cbe46ceeb"
+  },
+  "public/wowf/3d/map/m_130239.jpg": {
+   "bytes": 834,
+   "sha256": "b6c5893bc7db7efb018ec05c787a06179e2f603a16554ac27fe3157d181af398"
+  },
+  "public/wowf/3d/map/m_130265.jpg": {
+   "bytes": 965,
+   "sha256": "999cb14397f824114d219b7e558d8df9f138630462c753dddb65447ec8b5d763"
+  },
+  "public/wowf/3d/map/m_130268.jpg": {
+   "bytes": 1251,
+   "sha256": "61ecc12d3a5c43e7feea0159e0fe483aad4a93f67fb9fb6d9fa07fb41a680d87"
+  },
+  "public/wowf/3d/map/m_130269.jpg": {
+   "bytes": 1098,
+   "sha256": "9614a4fa51e50b61acf8fd2b01a293a367b7ad2dca6767a517473c7e1200b319"
+  },
+  "public/wowf/3d/map/m_130270.jpg": {
+   "bytes": 900,
+   "sha256": "4a3d9a5f490514687f1ac01ea1b595dda34db5f97492e8d29ddcfbda3fe29f59"
+  },
+  "public/wowf/3d/map/m_130273.jpg": {
+   "bytes": 1042,
+   "sha256": "c6768aedcb5813fda17cd6aa71850faaf9704404f68716c29fb4212dc941c4be"
+  },
+  "public/wowf/3d/map/m_191112.jpg": {
+   "bytes": 925,
+   "sha256": "8e36ebbcbac68b9ef1cf17952659f6e7b6675dfd4fb81a097e5fc47e0dac77d2"
+  },
+  "public/wowf/3d/map/m_191351.jpg": {
+   "bytes": 703,
+   "sha256": "0daf179077fee1f8e90083f69e69dcb9396931cf5ee1aa494cc9d7675f0918d4"
+  },
+  "public/wowf/3d/map/m_235180.jpg": {
+   "bytes": 928,
+   "sha256": "bb56e03170407a6dc14ccb86692eece278ec4fe9ae589e27632ece7b580a8476"
+  },
+  "public/wowf/3d/map/m_2392222.jpg": {
+   "bytes": 1268,
+   "sha256": "c29d4da132b9c8c2fec415f3d6524c54ab1118539462c7aa46b8013848047436"
+  },
+  "public/wowf/3d/map/m_2823606.jpg": {
+   "bytes": 957,
+   "sha256": "56b823f206cad1387e9ee65fa8c9a36de58ee0f7e902d32ae9cea78d77a56759"
+  },
+  "public/wowf/3d/map/m_327688.jpg": {
+   "bytes": 1253,
+   "sha256": "d6e6692d642e64d992da317f2e435d2c754b00f2d33a58f98d191757936916c1"
+  },
+  "public/wowf/3d/map/m_327690.jpg": {
+   "bytes": 1420,
+   "sha256": "36272bb6d8cbfa1c4549ca3e8ff66d5dcdaacd7be660aa855a629632e840b58b"
+  },
+  "public/wowf/3d/map/m_327691.jpg": {
+   "bytes": 1477,
+   "sha256": "e99a6281a5f2850404bea0b9a7b13ba2cf86450367f30b749befcdc8cd812124"
+  },
+  "public/wowf/3d/map/m_329878.jpg": {
+   "bytes": 1458,
+   "sha256": "1d4035c1ada69361c2d85fec416f08cfe7f9003c5301ab7635be3164dba8829b"
+  },
+  "public/wowf/3d/map/m_330869.jpg": {
+   "bytes": 1309,
+   "sha256": "bd35df0c671f479b6fbae538571e2efb337a74379d5ffe5978b24759d099996f"
+  },
+  "public/wowf/3d/map/m_330870.jpg": {
+   "bytes": 1272,
+   "sha256": "ffb6f76106300af7092fc99e452eb44eec42db92c6d2cf2b446ebcc1ef1239ad"
+  },
+  "public/wowf/3d/map/m_330871.jpg": {
+   "bytes": 1378,
+   "sha256": "8d40c676a5bf2cf24f290db4ff5ab25a1ce9f414ee24f863de2a9aafbb468bd7"
+  },
+  "public/wowf/3d/map/m_330872.jpg": {
+   "bytes": 1324,
+   "sha256": "c0cbcff4e2f9d520cc3ac9b0c074a3f94bf912491e8ce0ff93b8ba5c64e44552"
+  },
+  "public/wowf/3d/map/m_330873.jpg": {
+   "bytes": 1377,
+   "sha256": "cb5e0086aa4b3560512aa5a0d9516aac1547e957aad7b9de86681ce0a1ed68b5"
+  },
+  "public/wowf/3d/map/m_330874.jpg": {
+   "bytes": 1187,
+   "sha256": "924f3914fba519362d5b40ca08e06985ca496114957a98fb59091597524bfd94"
+  },
+  "public/wowf/3d/map/m_330877.jpg": {
+   "bytes": 1272,
+   "sha256": "ffc5d41d0b3ba45fc2ae8e279ce6a623534e214a78da2cc2d97a852ce9de8f33"
+  },
+  "public/wowf/3d/map/m_330879.jpg": {
+   "bytes": 1367,
+   "sha256": "9849aa7819d5c3dd44cc145223106394229239e160acc1d667df8cba2dd74e8b"
+  },
+  "public/wowf/3d/map/m_330882.jpg": {
+   "bytes": 1215,
+   "sha256": "8bea66861703999c89db2399f0e46d4af15c5deb42dabea5a7e0bbe10ed8a43a"
+  },
+  "public/wowf/3d/map/m_335026.jpg": {
+   "bytes": 1289,
+   "sha256": "dc80ef374a247b3c29bcee26c8e8860c1c2472840e5d32aeff197f1507c4f794"
+  },
+  "public/wowf/3d/map/m_7349008.jpg": {
+   "bytes": 1037,
+   "sha256": "cc676f9e2b73e1462240c83d008fb586562305c54fa44ecd71fc6cda665ca07d"
+  },
+  "public/wowf/3d/map/m_7474829.jpg": {
+   "bytes": 971,
+   "sha256": "fd12b86b909c1f04e9bb937fbc4ea545eda67908eb769154268658da82bb70c3"
+  },
+  "public/wowf/3d/map/m_7474830.jpg": {
+   "bytes": 988,
+   "sha256": "918c11cc8474d446bc73e7a9703e65649311f1e673b6c537bc262ff6659c9fe6"
+  },
+  "public/wowf/3d/map/m_7474831.jpg": {
+   "bytes": 1021,
+   "sha256": "0192f42c8e71d6c0f16c287fed2340be2a7bdf31e03bb820366f5c35940c08e0"
+  },
+  "public/wowf/3d/map/m_7474833.jpg": {
+   "bytes": 1008,
+   "sha256": "32d9959a8d52c590877ecd38c5e483921ebd71e517322ac7f36475f94ace0450"
+  },
+  "public/wowf/3d/map/m_7839834.jpg": {
+   "bytes": 1329,
+   "sha256": "331cf4caf752fcc8161e4a249b423551681b4baf1212fb60795918899ab01e83"
+  },
+  "public/wowf/3d/map/m_7845177.jpg": {
+   "bytes": 1472,
+   "sha256": "b4590069d79c8a1a4733daf3efe6867fcd4ee5fd00a88b32b6c571e12a8be4d3"
+  },
+  "public/wowf/3d/map/m_7845178.jpg": {
+   "bytes": 1001,
+   "sha256": "e0fa0d4839321d19efb39264c7e350c2a4f9126d14e8873f511b05db9b97476f"
+  },
+  "public/wowf/3d/map/m_7845180.jpg": {
+   "bytes": 1360,
+   "sha256": "af1d1aa23947194e65be8ac5f3b7c656eff1150bc4824fe922c2c6dd0b5b7e0f"
+  },
+  "public/wowf/3d/map/m_7897105.jpg": {
+   "bytes": 1385,
+   "sha256": "9a6676afaf6d89f1ccf4844f55bceaba8ced8ffc4d1a57b839fe145bbdb16a66"
+  },
+  "public/wowf/3d/map/m_7897106.jpg": {
+   "bytes": 1441,
+   "sha256": "94bc2fb4c81ad51a3b04bf972ca3576f12e35ee3fb2fa08453957a722ed57a65"
+  },
+  "public/wowf/3d/map/m_7897109.jpg": {
+   "bytes": 945,
+   "sha256": "02b004cdcd9f1a4a6f0c2f9de6e4aa843f237dd3d2a3bc50b4b3eb620bfb5b56"
+  },
+  "public/wowf/3d/map/m_7939903.jpg": {
+   "bytes": 1271,
+   "sha256": "bce62273914b588827cd3bd3336f70a2f860da668784a90514f6e1f66435aa37"
+  },
+  "public/wowf/3d/map/m_7940099.jpg": {
+   "bytes": 1296,
+   "sha256": "20346632a2c9566a28036492baebf06a79f9a669e35f3877547d750e200421c1"
+  },
+  "public/wowf/3d/map/m_7966433.jpg": {
+   "bytes": 955,
+   "sha256": "2689b1b2b3d176978db517d8edee196f5fbf2e0410c8bd50c120554c47a62133"
+  },
+  "public/wowf/3d/minderel/aelandra.json": {
+   "bytes": 85212,
+   "sha256": "67c9d4b947e0a3da992bbe6313bc5528a67021cd65ce0a95d7092cf29f369734"
+  },
+  "public/wowf/3d/minderel/arena.json": {
+   "bytes": 298174,
+   "sha256": "a69f633c6297612f3e36c672b72885f788d8afbb7c877720d9c38966645d13bc"
+  },
+  "public/wowf/3d/minderel/claw.json": {
+   "bytes": 64545,
+   "sha256": "f1c53e7ffbaf0929a4dd0bac50f37b3c382c5b93c9b704ab60be8168e7b52112"
+  },
+  "public/wowf/3d/minderel/context.json": {
+   "bytes": 295123,
+   "sha256": "72b527110fb64dcf74ffae97bf220b8325cace0f4e64cdb73eaab9c59119af28"
+  },
+  "public/wowf/3d/minderel/ground.jpg": {
+   "bytes": 126052,
+   "sha256": "b8364d5b199faa9619485697aab2fa2bacf123d46c1d13e58150a03df58addac"
+  },
+  "public/wowf/3d/minderel/minderel.json": {
+   "bytes": 74067,
+   "sha256": "7f170ea0f23ef3ea609a0832881871970a4b6f2dc27754812de2fcb9c1e191b4"
+  },
+  "public/wowf/3d/minderel/owl.json": {
+   "bytes": 65736,
+   "sha256": "4301cbd377783580115d908aaf37a3d8f1f14616e3f8f8b5635e587cd39537e2"
+  },
+  "public/wowf/3d/minderel/sentinel.json": {
+   "bytes": 87572,
+   "sha256": "23909dec867de386b20b34e077977858aa66aa954ffb746036ee043ef5f81c9b"
+  },
+  "public/wowf/3d/minderel/sylandris.json": {
+   "bytes": 83020,
+   "sha256": "f640e7157acf0c119cd4d87e28c21aa9590890caf0d4247e2b535778afc6ee98"
+  },
+  "public/wowf/3d/minderel/t_3621937.png": {
+   "bytes": 15264,
+   "sha256": "8259b9b8b1c402600e2f7bbbaebc147bd696c16bbc9edca922a039d774e4ae26"
+  },
+  "public/wowf/3d/minderel/zone.jpg": {
+   "bytes": 157501,
+   "sha256": "7a0843ed0ecb70b27c489aa8e6c110e115ff8961e1b40838618aee72f360db8d"
+  },
+  "public/wowf/3d/nythus/arena.json": {
+   "bytes": 274823,
+   "sha256": "2aeda502fadb6ecd94588ed10ef72da69a54fbfec608e872123d50c269feda83"
+  },
+  "public/wowf/3d/nythus/nythus.json": {
+   "bytes": 183564,
+   "sha256": "852a44066cdb95afb19fbcbf2eca9ea333f8a9dbb9c5fc1e5e4441a8237e62cb"
+  },
+  "public/wowf/3d/nythus/t_7728162.png": {
+   "bytes": 81225,
+   "sha256": "fed66104c9f5e32cc72f4243e26cd15d0c96ab95bd51bc4e22c26e51f23c4b8a"
+  },
+  "public/wowf/3d/nythus/t_7728170.jpg": {
+   "bytes": 58950,
+   "sha256": "fef27c187b9f62772eda73a2efba3369b4fcca157fb10f7ef23afabf7628121b"
+  },
+  "public/wowf/3d/nythus/thorn03.json": {
+   "bytes": 12238,
+   "sha256": "a3161596b9209a7425a7ec0331bbd67a1afeac6b7f8f3f277b37bc1550f966ae"
+  },
+  "public/wowf/3d/onyxia/arena.json": {
+   "bytes": 358869,
+   "sha256": "777d266015feba3a4ae25c8c464c6112aa359c97c2961497e2440e196c9b5fec"
+  },
+  "public/wowf/3d/onyxia/guard.json": {
+   "bytes": 44466,
+   "sha256": "899aa635e09d2b08d1f017b08e4ae2fb28a92852db768d84d8127798f16c864b"
+  },
+  "public/wowf/3d/onyxia/onyfly.json": {
+   "bytes": 76505,
+   "sha256": "f6fc2def88f23c05ad10894d0bfa258fea42ac277c9c0a52d1624d461d07b871"
+  },
+  "public/wowf/3d/onyxia/onyxia.json": {
+   "bytes": 76503,
+   "sha256": "d8d9bfec997db8e80593b593ad3a0075c1136d7ed35dff96f80685773db6e7b2"
+  },
+  "public/wowf/3d/onyxia/t_123466.png": {
+   "bytes": 62733,
+   "sha256": "6f16e0ecf814dad8a7a9502101fdd3f32daf4d7bc37bfed4cd963dafbba4a5fd"
+  },
+  "public/wowf/3d/onyxia/t_123467.png": {
+   "bytes": 71381,
+   "sha256": "3038f2105bdfaea6af090fd7dd8482e1d9d6f5159cc239e5b063e5eef191490a"
+  },
+  "public/wowf/3d/onyxia/t_123468.png": {
+   "bytes": 37784,
+   "sha256": "8c710e24ff732b6af8175c1ce31a1a470ffadab2a7c17a007191ce186591d0ed"
+  },
+  "public/wowf/3d/onyxia/t_123545.png": {
+   "bytes": 11641,
+   "sha256": "cd64f346682ca7f1b38f9de8f3e37e57989e3f2cef92c3cf18e3a93a95edc367"
+  },
+  "public/wowf/3d/onyxia/t_123561.png": {
+   "bytes": 25822,
+   "sha256": "d6c491e2d0efbc09804c61664b64e277e2cfe9367539569f454507648ef97993"
+  },
+  "public/wowf/3d/onyxia/t_123611.png": {
+   "bytes": 7947,
+   "sha256": "31b41437abe4970001dcf915160be97440311ec276b493ea2700cb02c354653b"
+  },
+  "public/wowf/3d/onyxia/whelp.json": {
+   "bytes": 11669,
+   "sha256": "5fa5716b72a747d11d73efeb345691798a01a1c9fca24fe311c8f97b9ccbfac9"
+  },
+  "public/wowf/3d/onyxia/wmo_127871.jpg": {
+   "bytes": 9342,
+   "sha256": "bb563c3d4b831ff76645b25d4694781b1feeab4a429f6c79f56b781f5663d708"
+  },
+  "public/wowf/3d/onyxia/wmo_127872.jpg": {
+   "bytes": 12802,
+   "sha256": "2340381af115d2250b3501ce4233c0722a2a4439f11eae44a2c684ab717be289"
+  },
+  "public/wowf/3d/onyxia/wmo_128574.jpg": {
+   "bytes": 9109,
+   "sha256": "8d4ec4cfce83ea9198c385db69d8faefff11eec1bc9cb23d6f0ef13133f47366"
+  },
+  "public/wowf/3d/onyxia/wmo_128578.jpg": {
+   "bytes": 12488,
+   "sha256": "9cd113f2df2a7b4637cf70586385d300a170bce9feb420b529a5e0e373508ec1"
+  },
+  "public/wowf/3d/onyxia/wmo_128579.jpg": {
+   "bytes": 10638,
+   "sha256": "0e0f568a81f9302d4689660a88a3ff5286665313d348c18e88b1cf832e2e96b2"
+  },
+  "public/wowf/3d/onyxia/wmo_128581.jpg": {
+   "bytes": 12449,
+   "sha256": "1a268d9d952975dc8ae9df4eca65465fb344252ff586a16860c4f297dca37cea"
+  },
+  "public/wowf/3d/onyxia/wmo_128583.jpg": {
+   "bytes": 9911,
+   "sha256": "461ffef7f9d000835dbb4c3812c2ac0390ac7120a441474bd93d6a9ab71c13aa"
+  },
+  "public/wowf/3d/props/bannerstand.json": {
+   "bytes": 14513,
+   "sha256": "19902d40c99bdd144b96cd01d7acf93df17e6a827b1b5dacd15dbf2997923000"
+  },
+  "public/wowf/3d/props/brazier.json": {
+   "bytes": 14994,
+   "sha256": "6d7dd1769697309f55a1473d868666ad551a629c5bcf05a730b2900eec33a5fc"
+  },
+  "public/wowf/3d/props/bush01.json": {
+   "bytes": 20605,
+   "sha256": "027e40fd4a1c54ea0e2d2e525123f964bfdbcae6664c3e941c4959033c7c0c44"
+  },
+  "public/wowf/3d/props/dsbush02.json": {
+   "bytes": 8504,
+   "sha256": "3c475954dd5a8a7fe467c321027811e1171e47c2cf19278223fbc79798482383"
+  },
+  "public/wowf/3d/props/fwmush01.json": {
+   "bytes": 31284,
+   "sha256": "ac6fd6cf77caa3073886a9940c7c0ee18fadec9b6ef55402ca47c7f4cb96a296"
+  },
+  "public/wowf/3d/props/fwmush02.json": {
+   "bytes": 16157,
+   "sha256": "7e134b0691a5161b6a9cb06246f107a97c199d54bfcd4344f03ed87539afd4ca"
+  },
+  "public/wowf/3d/props/nebanner.json": {
+   "bytes": 13227,
+   "sha256": "21d3335af255d53da3d9e13b08caa738f94becbdad28cef0abab608a774eb9b9"
+  },
+  "public/wowf/3d/props/nebarricade.json": {
+   "bytes": 46855,
+   "sha256": "342b08a63a45e6da844859d66b418b580d3009a025e37fffb8f001004dac0a1d"
+  },
+  "public/wowf/3d/props/nebrazier.json": {
+   "bytes": 18270,
+   "sha256": "04ed17d83d3d9095a7d2b6693432769e30fc7c5e3a6d203ca4696b4275e3afe7"
+  },
+  "public/wowf/3d/props/newagon.json": {
+   "bytes": 40066,
+   "sha256": "43b68bc1d70c2eeec0946d79c0c1f0de2f64c8e809c19ecc75848123c4a0559c"
+  },
+  "public/wowf/3d/props/p1837210.json": {
+   "bytes": 21710,
+   "sha256": "97bcb3372ff32f1df75d65a651a51a39a38a6bc8732dee5f5117c67253654b77"
+  },
+  "public/wowf/3d/props/p195045.json": {
+   "bytes": 18914,
+   "sha256": "244bfe349e8504de6797f9c4c2b31efc1b296e9bb534f6de792b25b1e6bc1248"
+  },
+  "public/wowf/3d/props/p198801.json": {
+   "bytes": 7838,
+   "sha256": "d5a3d5188ae3f24a3daf43f47af83ad3fae1f080299d20a8d689981f9b144d56"
+  },
+  "public/wowf/3d/props/p198804.json": {
+   "bytes": 8481,
+   "sha256": "49b73c074af78a19318bf7299ac65885a1781e8a618d5cbb9a4f2d130c5e0ab3"
+  },
+  "public/wowf/3d/props/p202868.json": {
+   "bytes": 11554,
+   "sha256": "d1dd444e9e8708d494bfb2acb75ed528391be199ab0a7aa19ebc16e895ae1ef3"
+  },
+  "public/wowf/3d/props/p203257.json": {
+   "bytes": 48433,
+   "sha256": "ffb14894673f53f78dc7b9ebce679a51a7402208c53869d252b650df23dfe1f9"
+  },
+  "public/wowf/3d/props/p352435.json": {
+   "bytes": 14027,
+   "sha256": "a63860783803bed47d6ed9d72301c3ce7d16f8477ba33432b9b3c30e5c4e84da"
+  },
+  "public/wowf/3d/props/p352436.json": {
+   "bytes": 23040,
+   "sha256": "7a86ad6d7bf405d1becb0e0e4f6ad9d5a3bd5e0cacfdcb7c97a78a3867f37575"
+  },
+  "public/wowf/3d/props/p352437.json": {
+   "bytes": 30581,
+   "sha256": "63ecfb62f8e267072c19be85bed7523113f47e4494af75ff853ae14156c2bb77"
+  },
+  "public/wowf/3d/props/p7840124.json": {
+   "bytes": 7187,
+   "sha256": "7837198f22118f76665ad6e5dc4ad14a713f1f2eef406781a5478b6f1580699e"
+  },
+  "public/wowf/3d/props/plant01.json": {
+   "bytes": 29005,
+   "sha256": "a2b802f23058ef99c5b7afc8db70e73599454b981b88b8d9b75147f60dd8728c"
+  },
+  "public/wowf/3d/props/plant06.json": {
+   "bytes": 11364,
+   "sha256": "ef12662ba60e1e164f8e7096f22bfa7938115f417f288d58efb2842f3826d861"
+  },
+  "public/wowf/3d/props/ruin03.json": {
+   "bytes": 21244,
+   "sha256": "83a01f254913d5d092c84a78e1b3eaaee71f94d0fa7a4be2532c1493cf944bcb"
+  },
+  "public/wowf/3d/props/ruin04.json": {
+   "bytes": 20658,
+   "sha256": "3d633dfff3afbfe38bcce4ff530e1ba191a00d86b3377ab0170ba9cb8c5b570a"
+  },
+  "public/wowf/3d/props/ruin05.json": {
+   "bytes": 20439,
+   "sha256": "bd6ce2a50e3ab0c2d88470352c34e1b9992e8082792d6c98c6fa8b9db401015b"
+  },
+  "public/wowf/3d/props/ruin06.json": {
+   "bytes": 14267,
+   "sha256": "26ea15cc402bd2b54d56b3d8748b1c3482d15a85fcc07f1b67cc906e9d82e908"
+  },
+  "public/wowf/3d/props/ruin08.json": {
+   "bytes": 31089,
+   "sha256": "aa259093ff0ca353cc450226937c0768fcc107d11e55a3da3da5953d0358d6c8"
+  },
+  "public/wowf/3d/props/ruin10.json": {
+   "bytes": 29360,
+   "sha256": "b482dc6d9b091015d33de2381bb5220c2a54eab7715c58066b50af9865342919"
+  },
+  "public/wowf/3d/props/sstump02.json": {
+   "bytes": 33686,
+   "sha256": "39ad54088c81fc4b28c0fa4bc80f93d2b0439654eb4e6d2febbf83a91bb1c749"
+  },
+  "public/wowf/3d/props/statue02.json": {
+   "bytes": 31494,
+   "sha256": "0c598396d091e94451207de4a82ce66e32ba15e7c39c18580364a62e127d2d57"
+  },
+  "public/wowf/3d/props/tree03.json": {
+   "bytes": 37547,
+   "sha256": "adb48700151e8316073e562091c93a0b7187c599f30b14bf1e57f5ce9aeff705"
+  },
+  "public/wowf/3d/props/tree05.json": {
+   "bytes": 37986,
+   "sha256": "35b2263843e356301b6d60e2044c6835d0abaa783c85dc81190b4ae7a0298188"
+  },
+  "public/wowf/3d/props/unk7561408.json": {
+   "bytes": 31058,
+   "sha256": "5cb503879172bf9a67d9ff0d01de1fdd588c442289cebc9c33208d5b2c88c8fb"
+  },
+  "public/wowf/3d/props/zmush06.json": {
+   "bytes": 17899,
+   "sha256": "aaef51438491544a8e784128f1e4071f39d6b5d6fab3b358de00dc247b43c257"
+  },
+  "public/wowf/3d/props/zmush07.json": {
+   "bytes": 11490,
+   "sha256": "2a18e883431a6313d80b4713faec83bb1706889519cb399073b7753d1f10b8f8"
+  },
+  "public/wowf/3d/ravus/arena.json": {
+   "bytes": 72819,
+   "sha256": "dd328df6d280a15d5e82748318f96fcd5c3af76c2efba0de48e1cbbceb25e6be"
+  },
+  "public/wowf/3d/ravus/context.json": {
+   "bytes": 15262,
+   "sha256": "3854eee3f78bf075042176b9348b2f4f5f03ff2b2b3c3e7eb201ebf543662483"
+  },
+  "public/wowf/3d/ravus/darlissa.json": {
+   "bytes": 51643,
+   "sha256": "0ea1ce6161f4d1072b87c551aec1f01675c2540d3e47f8227c4a9dfab69647d2"
+  },
+  "public/wowf/3d/ravus/ravus.json": {
+   "bytes": 71252,
+   "sha256": "e4c2a86f5a2a75fc05a669e9d567d35085dc66e87c4e0993a3b5b0d205f573da"
+  },
+  "public/wowf/3d/ravus/t_126085.png": {
+   "bytes": 19994,
+   "sha256": "8e50afb65c9c78d61190ecdd543c38d149e754d79fe99fbc6daeca6c2c77476b"
+  },
+  "public/wowf/3d/ravus/t_126089.jpg": {
+   "bytes": 40645,
+   "sha256": "640a16d1fa994a89cefc253b61d59c8ddeb38b310687b0d12b987bcc326fbdd6"
+  },
+  "public/wowf/3d/ravus/t_126098.png": {
+   "bytes": 25309,
+   "sha256": "5cd56dafbf0d89087b0a8aecc836ef3467ec03ebe53c9f102362095479fb189d"
+  },
+  "public/wowf/3d/ravus/t_4383261.png": {
+   "bytes": 35601,
+   "sha256": "e6740ee968823f1a7821420857f9a79a0cf6c1dd513fcc284e903a484e7581a4"
+  },
+  "public/wowf/3d/ravus/wmo_127759.jpg": {
+   "bytes": 13336,
+   "sha256": "68d6f965db268346fddbd84b8d7777cbef29617b5dbe5ada0583a22cdc116d10"
+  },
+  "public/wowf/3d/ravus/wmo_330869.jpg": {
+   "bytes": 13047,
+   "sha256": "927bf1024da9bb27957d7688587dfd2b053cb98c0f087fb202d35a49c549abf4"
+  },
+  "public/wowf/3d/ravus/wmo_330870.jpg": {
+   "bytes": 13149,
+   "sha256": "96ec525d3b5eaa0d834105cff2c188f1ce0bda1e755b0376ab3bf1347c0aec09"
+  },
+  "public/wowf/3d/ravus/wmo_330872.jpg": {
+   "bytes": 13514,
+   "sha256": "bc58df32438ba2488f4d706f79451ef5e55f1c40abb92ab31b7ec765399bc93c"
+  },
+  "public/wowf/3d/ravus/wmo_330873.jpg": {
+   "bytes": 13297,
+   "sha256": "b38d719336df29559f1491faee41ec54c4cf60a68f442ffaa7fae68a6168c35c"
+  },
+  "public/wowf/3d/ravus/wmo_330874.jpg": {
+   "bytes": 11506,
+   "sha256": "cdad424db984a8b2a525e7bb4f425c315ba8c32daa1ea8f9e7473927271edd29"
+  },
+  "public/wowf/3d/ravus/wmo_330879.jpg": {
+   "bytes": 13982,
+   "sha256": "f35f2681bf188fec775cd209ef6bc7a36b72180940decce4d4f50b3030910a5f"
+  },
+  "public/wowf/3d/ravus/wmo_330882.jpg": {
+   "bytes": 11785,
+   "sha256": "53efaa583703ff1decfd999ef8121600c46d70b064968d35c34b48ddc472bbdc"
+  },
+  "public/wowf/3d/ravus/wmo_7939903.jpg": {
+   "bytes": 12720,
+   "sha256": "83daa5441d0ee680860d6a7df3caa8a9a4564a4be52001a740461d6e85276921"
+  },
+  "public/wowf/3d/sonya/arena.json": {
+   "bytes": 78276,
+   "sha256": "4ff350be24258151561bc93d8cef0160f393e705ab0c6a15d3024c3f131c84a7"
+  },
+  "public/wowf/3d/sonya/context.json": {
+   "bytes": 53724,
+   "sha256": "f9cb20ddf8876aebe7ac1b87c8d5ebe0eb2781bf54b60a968eb169a0c64bbeba"
+  },
+  "public/wowf/3d/sonya/effigy.json": {
+   "bytes": 13918,
+   "sha256": "45c989b6293afee20b5937ff563f0cf7cb74a184e0c60d7c51711e5e575217a0"
+  },
+  "public/wowf/3d/sonya/sonya.json": {
+   "bytes": 149111,
+   "sha256": "79952cb65e695801ea754ad1abf7c29bed5c2db854dec03bcd3ba02f3872ae05"
+  },
+  "public/wowf/3d/sonya/spirit.json": {
+   "bytes": 51887,
+   "sha256": "a8bbff144ef68b25df332b660dbe0b56220d23c5c3273db725045ae1d44e8743"
+  },
+  "public/wowf/3d/sonya/t_1001761.png": {
+   "bytes": 16622,
+   "sha256": "e577b4ff2544bc8fc4c324a3982b2b727c7d06292d137413d04fb54195792dee"
+  },
+  "public/wowf/3d/sonya/t_7645411.jpg": {
+   "bytes": 18483,
+   "sha256": "4e582fccde66c3df1dc12375f61e5febbd56fc13a78d1e8f073b4ff161e8d6a0"
+  },
+  "public/wowf/3d/sonya/t_7835503.jpg": {
+   "bytes": 8336,
+   "sha256": "7fa89e8b7d63e54441a1ea8af98d4417b68552ddc791761e5f355673590e9ddd"
+  },
+  "public/wowf/3d/sonya/t_7866991.jpg": {
+   "bytes": 13758,
+   "sha256": "749690e558fa8605b99ca5760a43be1bdfcf1aa6c660cf1d5ac483e5a10a99fa"
+  },
+  "public/wowf/3d/sonya/t_7866993.jpg": {
+   "bytes": 13534,
+   "sha256": "9403d9852421b103d35ada4a5f4709b4f218d5665a41791bf1c6fbde35ea9c7f"
+  },
+  "public/wowf/3d/sonya/t_7867030.jpg": {
+   "bytes": 17233,
+   "sha256": "621d0a7df447a3d7010af77b44ca404ddead94314ac566c181b1412a2ac35168"
+  },
+  "public/wowf/3d/sonya/t_7867087.jpg": {
+   "bytes": 12551,
+   "sha256": "862bc6c341e2cab4f5b788970697fac15e32f68a2dfc12b5db1ad06db7d031f4"
+  },
+  "public/wowf/3d/sonya/t_7867093.png": {
+   "bytes": 3450,
+   "sha256": "e0a1879e3134f08cf782411f9410d87476e7d25041c2dea0cc1dbd95359b60ca"
+  },
+  "public/wowf/3d/sonya/wmo_127759.jpg": {
+   "bytes": 13336,
+   "sha256": "68d6f965db268346fddbd84b8d7777cbef29617b5dbe5ada0583a22cdc116d10"
+  },
+  "public/wowf/3d/sonya/wmo_330869.jpg": {
+   "bytes": 13047,
+   "sha256": "927bf1024da9bb27957d7688587dfd2b053cb98c0f087fb202d35a49c549abf4"
+  },
+  "public/wowf/3d/sonya/wmo_330870.jpg": {
+   "bytes": 13149,
+   "sha256": "96ec525d3b5eaa0d834105cff2c188f1ce0bda1e755b0376ab3bf1347c0aec09"
+  },
+  "public/wowf/3d/sonya/wmo_330872.jpg": {
+   "bytes": 13514,
+   "sha256": "bc58df32438ba2488f4d706f79451ef5e55f1c40abb92ab31b7ec765399bc93c"
+  },
+  "public/wowf/3d/sonya/wmo_330873.jpg": {
+   "bytes": 13297,
+   "sha256": "b38d719336df29559f1491faee41ec54c4cf60a68f442ffaa7fae68a6168c35c"
+  },
+  "public/wowf/3d/sonya/wmo_330874.jpg": {
+   "bytes": 11506,
+   "sha256": "cdad424db984a8b2a525e7bb4f425c315ba8c32daa1ea8f9e7473927271edd29"
+  },
+  "public/wowf/3d/sonya/wmo_330877.jpg": {
+   "bytes": 12808,
+   "sha256": "3c4fc05fc5f040458bf7fdd46ea8070e320c45796bb05be326cb79be7f1b67ba"
+  },
+  "public/wowf/3d/sonya/wmo_330879.jpg": {
+   "bytes": 13982,
+   "sha256": "f35f2681bf188fec775cd209ef6bc7a36b72180940decce4d4f50b3030910a5f"
+  },
+  "public/wowf/3d/sonya/wmo_330882.jpg": {
+   "bytes": 11785,
+   "sha256": "53efaa583703ff1decfd999ef8121600c46d70b064968d35c34b48ddc472bbdc"
+  },
+  "public/wowf/3d/sonya/wmo_331462.jpg": {
+   "bytes": 8135,
+   "sha256": "52e88974403904e969773473e29dd1d48c6cd5b891fa573d23fd7526e1ebd02e"
+  },
+  "public/wowf/3d/sonya/wmo_335026.jpg": {
+   "bytes": 13386,
+   "sha256": "9052d2a7f17842a7ef376609ea543419ac0cab8acce5c0025afc5230775eb568"
+  },
+  "public/wowf/3d/sonya/wmo_7939903.jpg": {
+   "bytes": 12720,
+   "sha256": "83daa5441d0ee680860d6a7df3caa8a9a4564a4be52001a740461d6e85276921"
+  },
+  "public/wowf/3d/sonya/wmo_8245719.jpg": {
+   "bytes": 5199,
+   "sha256": "d29f9ec387514d32455fe339b90c9e2b061ee5cc0902fd024c65dbab89b6dd05"
+  },
+  "public/wowf/3d/stillwind/arena.json": {
+   "bytes": 260922,
+   "sha256": "19ea47d0477e0905c2d9e07e623c5b3d447cecb72e0f4ac410301534401c44d2"
+  },
+  "public/wowf/3d/stillwind/context.json": {
+   "bytes": 295443,
+   "sha256": "eccedbcb3e312ff84a4f63466a9f73e13cf8971198ac4ecc94a2ee1609989647"
+  },
+  "public/wowf/3d/stillwind/ground.jpg": {
+   "bytes": 65494,
+   "sha256": "622cc2523af40006894c24fda063735b57c56571cc58e106ccb00a06dae70262"
+  },
+  "public/wowf/3d/stillwind/stillwind.json": {
+   "bytes": 81642,
+   "sha256": "8ee1f6bfc200c23f1b6c26c43c674bd811fac4c42a42e7f644a8c910ce74f992"
+  },
+  "public/wowf/3d/stillwind/t_3621927.png": {
+   "bytes": 21699,
+   "sha256": "efe23b0ddb7708f6c9aa0d96cb19d33c42cfdb16175c93effd31e9030205c3d3"
+  },
+  "public/wowf/3d/stillwind/wind.json": {
+   "bytes": 344177,
+   "sha256": "dc6d21b475edc44a2494291d54c57da62ca6e7279c6aa0f94e4d43b713477667"
+  },
+  "public/wowf/3d/stillwind/zone.jpg": {
+   "bytes": 164037,
+   "sha256": "04482c9f5f65685dc4aef3b6447d3ec185a07d9952b12fa85e9d789958147c3c"
+  },
+  "public/wowf/3d/tangleclaw/arena.json": {
+   "bytes": 65465,
+   "sha256": "361da08c918f0222b035934b78f9ca79c19a5635a697ca996f8c7fcd2bdad243"
+  },
+  "public/wowf/3d/tangleclaw/context.json": {
+   "bytes": 76191,
+   "sha256": "d38561e24336ae0ea9827d3988cfdc20a1e62a710a343b99ef34da06b9829448"
+  },
+  "public/wowf/3d/tangleclaw/earthtotem.json": {
+   "bytes": 6045,
+   "sha256": "914ffc641d470f2b54bb2bed9e1fc7baa7e70ca0112f6c1b623d5e2ab45f53d1"
+  },
+  "public/wowf/3d/tangleclaw/firetotem.json": {
+   "bytes": 6060,
+   "sha256": "28a06b5339e7e2f9110c85ae46589d1894662e3594e184e3eb37bc4ae20b945c"
+  },
+  "public/wowf/3d/tangleclaw/rumbler.json": {
+   "bytes": 36144,
+   "sha256": "f16d3d8f6a5a3b1d38a097c87bb75fcd64270adcea1f96e8bc0c18346084c513"
+  },
+  "public/wowf/3d/tangleclaw/t_123750.jpg": {
+   "bytes": 13840,
+   "sha256": "0d8940de0aa85222173c50789c3e61a898d2e433fdf5e242992be016824717d6"
+  },
+  "public/wowf/3d/tangleclaw/t_200424.jpg": {
+   "bytes": 4411,
+   "sha256": "e6b947a97e093e7eeaa5b7d54363f5fd0334c757b3e1b0e8d29a294414cdfa03"
+  },
+  "public/wowf/3d/tangleclaw/t_7788858.png": {
+   "bytes": 6088,
+   "sha256": "311ebf797953792f7d687e19bbfefbe4fcc3a373480ee9113a9d39afc15047e3"
+  },
+  "public/wowf/3d/tangleclaw/t_7788859.png": {
+   "bytes": 2856,
+   "sha256": "d71ca88e08b5cb85a9e5afc12dad40550d2ee6ee41cc6457ad81d1e5be908e9f"
+  },
+  "public/wowf/3d/tangleclaw/t_7788860.png": {
+   "bytes": 23998,
+   "sha256": "405e5c2bbfae91ac7ff38d9b9b2b9b11cb47a4d4f6f448e2e1961c96172a0b68"
+  },
+  "public/wowf/3d/tangleclaw/t_7966978.jpg": {
+   "bytes": 4680,
+   "sha256": "e8ae908dcf078d6ccd0cea6210e0fadc32157412e9d78c31b84104517fa173c4"
+  },
+  "public/wowf/3d/tangleclaw/tangleclaw.json": {
+   "bytes": 38385,
+   "sha256": "185302c9a3780a529b1283f08b8b595931f0a4bdb70b058d43319d20b1ac5717"
+  },
+  "public/wowf/3d/tangleclaw/watertotem.json": {
+   "bytes": 6178,
+   "sha256": "d04143626944b3027d8204d7659c4655ce07b6fc2b35316ce007e2f522328acd"
+  },
+  "public/wowf/3d/tangleclaw/windtotem.json": {
+   "bytes": 6178,
+   "sha256": "9e894278de2656f68b77d9596a3c7c64d1e59f84cce9e7635831cf0ac4783f01"
+  },
+  "public/wowf/3d/tangleclaw/wmo_127771.jpg": {
+   "bytes": 9619,
+   "sha256": "5f8bb818fd91596b9ef9cc48a7ce9f1e8eb9591ea15ffcabe7b66087fb22bda9"
+  },
+  "public/wowf/3d/tangleclaw/wmo_127772.jpg": {
+   "bytes": 11771,
+   "sha256": "9e38829c896da9ba2aaa66144ee4c95c413df457b8d57a8ff30e60a6f656a16f"
+  },
+  "public/wowf/3d/tangleclaw/wmo_129759.jpg": {
+   "bytes": 10212,
+   "sha256": "1f94ed2746bf29cb18228ab48f4305f494c6f7989ae2545697bd7dc79675c7da"
+  },
+  "public/wowf/3d/tangleclaw/wmo_130270.jpg": {
+   "bytes": 9577,
+   "sha256": "e0548bd22286b1ed4095ae8a3d52066978e47fb61e7506a9a8397c6b2a3f521f"
+  },
+  "public/wowf/3d/tangleclaw/wmo_2392221.jpg": {
+   "bytes": 11832,
+   "sha256": "261e58b00a5551e7a14a6cc4ad98aa4a990294ff40cbc15f8666cc8dbfb6a296"
+  },
+  "public/wowf/3d/tangleclaw/wmo_7349008.jpg": {
+   "bytes": 9667,
+   "sha256": "d20eaa76d26315c79f85041c0f856a9df0543ec684db2325ce3c5a11d2432568"
+  },
+  "public/wowf/3d/tangleclaw/wmo_7474833.jpg": {
+   "bytes": 9247,
+   "sha256": "6a337ef5c03887b8ef4acd4187a79b53468551db6b7207f6976b273e85d0d21e"
+  },
+  "public/wowf/3d/umbrinoth/arena.json": {
+   "bytes": 93348,
+   "sha256": "9ed3731b18f5d8cdab1225db4fbc72d0cfca5d45cbf13a8f39015228ca1656c4"
+  },
+  "public/wowf/3d/umbrinoth/context.json": {
+   "bytes": 20920,
+   "sha256": "e5f9537dbb1b768c633218cb5e0f8100b172abc7caf84cf148d105a92e3c3992"
+  },
+  "public/wowf/3d/umbrinoth/felguard.json": {
+   "bytes": 26944,
+   "sha256": "27158ef731ced02b9530585ebe96ce92ceec4fd0e42ea2e75a287244ac4d4539"
+  },
+  "public/wowf/3d/umbrinoth/felhunter.json": {
+   "bytes": 20059,
+   "sha256": "45611e89bc2dcf748f8d4d907035370b4047c845e2860824b41f18bae60df08b"
+  },
+  "public/wowf/3d/umbrinoth/felimp.json": {
+   "bytes": 14293,
+   "sha256": "7ec303d59b876f6954c5c8a97ebc4c068990bd3c2f1998b23d71199e01032232"
+  },
+  "public/wowf/3d/umbrinoth/infernal.json": {
+   "bytes": 40067,
+   "sha256": "7629b5162c78eedf2e42ef9ea78d9aaffc2bcfe52a9f92b60556f80355c695dc"
+  },
+  "public/wowf/3d/umbrinoth/t_123871.png": {
+   "bytes": 22118,
+   "sha256": "82a3957082bd587c2d8f904ce73511db67d0e7273e4fdb024bd034259f3cb67f"
+  },
+  "public/wowf/3d/umbrinoth/t_123879.png": {
+   "bytes": 26979,
+   "sha256": "83238c18b98cf28a066ec5a650db5ed6dc04c5b9d34bfb7f5734ab9f73c7a852"
+  },
+  "public/wowf/3d/umbrinoth/t_124274.png": {
+   "bytes": 23772,
+   "sha256": "2b83708eaa31450df18e5f6a3315f1e792832bc9b064eee5aeee7731b0d1843d"
+  },
+  "public/wowf/3d/umbrinoth/t_124638.jpg": {
+   "bytes": 14497,
+   "sha256": "4c881aedcc5f7e3951082cc1e5614c79f452570914bf2b54b0b2406c1bf61133"
+  },
+  "public/wowf/3d/umbrinoth/t_125428.jpg": {
+   "bytes": 37738,
+   "sha256": "bf19cb90dc65797ba3aa43ab3f128f2ff63b4a182f36b3e088da023bc152306a"
+  },
+  "public/wowf/3d/umbrinoth/t_125429.jpg": {
+   "bytes": 45851,
+   "sha256": "824beea316750269da855af225d72d4373fa7d7ec452e2505d6d22d5f7795e30"
+  },
+  "public/wowf/3d/umbrinoth/umbrinoth.json": {
+   "bytes": 65275,
+   "sha256": "a56ac717134810ce6b9d86417a46e5122b0590b8fef96619525a4ea48ec2ba82"
+  },
+  "public/wowf/3d/umbrinoth/wmo_330869.jpg": {
+   "bytes": 13047,
+   "sha256": "927bf1024da9bb27957d7688587dfd2b053cb98c0f087fb202d35a49c549abf4"
+  },
+  "public/wowf/3d/umbrinoth/wmo_330870.jpg": {
+   "bytes": 13149,
+   "sha256": "96ec525d3b5eaa0d834105cff2c188f1ce0bda1e755b0376ab3bf1347c0aec09"
+  },
+  "public/wowf/3d/umbrinoth/wmo_330871.jpg": {
+   "bytes": 13676,
+   "sha256": "31b948a5165924ac7081b3e8e415c4e4d66b1c4cf267ff92552547c69e37b90c"
+  },
+  "public/wowf/3d/umbrinoth/wmo_330873.jpg": {
+   "bytes": 13297,
+   "sha256": "b38d719336df29559f1491faee41ec54c4cf60a68f442ffaa7fae68a6168c35c"
+  },
+  "public/wowf/3d/umbrinoth/wmo_330874.jpg": {
+   "bytes": 11506,
+   "sha256": "cdad424db984a8b2a525e7bb4f425c315ba8c32daa1ea8f9e7473927271edd29"
+  },
+  "public/wowf/3d/umbrinoth/wmo_7939903.jpg": {
+   "bytes": 12720,
+   "sha256": "83daa5441d0ee680860d6a7df3caa8a9a4564a4be52001a740461d6e85276921"
+  },
+  "public/wowf/3d/umbrinoth/wmo_7940099.jpg": {
+   "bytes": 13789,
+   "sha256": "371c046539f65c6282b36833ead83a817e8635280a78d7e5f24e1d8bb46d8f89"
+  },
+  "public/wowf/3d/umbrinoth/wmo_7966433.jpg": {
+   "bytes": 9868,
+   "sha256": "a25fd9bdf882b64695c786efa7839aff7eef82cd68cc798a0fdf4f621abb143f"
+  },
+  "public/wowf/3d/well/arena.json": {
+   "bytes": 81398,
+   "sha256": "994efece8d30f7dca24fb339df7112cb78979702acbddc4d8748e949fc55d497"
+  },
+  "public/wowf/3d/well/context.json": {
+   "bytes": 99694,
+   "sha256": "b5e216b46ecb6246ed2561159066d08d428055644f4b64b47aa320f07c38cbbb"
+  },
+  "public/wowf/3d/well/t_1069039.png": {
+   "bytes": 3504,
+   "sha256": "98691628caf9e8683186605a863b4d4fdd5352da515614a23c7bbf652dc06074"
+  },
+  "public/wowf/3d/well/t_125962.png": {
+   "bytes": 16983,
+   "sha256": "55f173b0814014ef165a2903f6824691ab6ccca4e2fd1e0dc2315475f9d9b076"
+  },
+  "public/wowf/3d/well/t_7754564.jpg": {
+   "bytes": 14036,
+   "sha256": "7fa1eb7959a1ac8472f3b8b7e13cac081d8d92762214f7ce5c939852be7169ac"
+  },
+  "public/wowf/3d/well/t_893775.png": {
+   "bytes": 12336,
+   "sha256": "2598f814ba32c2891c42cbb7a80fb2028aeb5881250a459c7809928c29d8a623"
+  },
+  "public/wowf/3d/well/tear.json": {
+   "bytes": 8276,
+   "sha256": "b722e1ff6af5d38c80c56a60c6b29fcdbf3f740141707a32ea702017a28108b6"
+  },
+  "public/wowf/3d/well/well.json": {
+   "bytes": 52734,
+   "sha256": "440dd86bdb53019eed880d36af3a9b19ab0631f8078484f7fb1c60aa4692bc3a"
+  },
+  "public/wowf/3d/well/wmo_127706.jpg": {
+   "bytes": 9961,
+   "sha256": "dbcf9f1921b3086e5f7a1b33f8e733787790b99ed36e7d9bc9e54239d378f647"
+  },
+  "public/wowf/3d/well/wmo_127707.jpg": {
+   "bytes": 9159,
+   "sha256": "e2ade8cdc3fcb0ce3cc09130613fbbf9534aaaf19fa56f6d6c0c23e086cbbce2"
+  },
+  "public/wowf/3d/well/wmo_127819.jpg": {
+   "bytes": 8872,
+   "sha256": "1bf51088ae06820622db5e21ded7efec1f18acad6e56e2c666c2ac6450c7e635"
+  },
+  "public/wowf/3d/well/wmo_127938.jpg": {
+   "bytes": 11480,
+   "sha256": "4f00381850a26a0c629a7475baa4f518b61cc191b0ab7b471c1121d2d3e098ea"
+  },
+  "public/wowf/3d/well/wmo_127941.jpg": {
+   "bytes": 12867,
+   "sha256": "37c48018293909bf06fa3a66396cbf34a5d19c46487b77f916dfc6387312078c"
+  },
+  "public/wowf/3d/well/wmo_128536.jpg": {
+   "bytes": 13438,
+   "sha256": "3e373511ed11fb13d8b7468d063c9da8aed96122cc121db0a3bdba9ef0745cd8"
+  },
+  "public/wowf/3d/well/wmo_128537.jpg": {
+   "bytes": 11107,
+   "sha256": "a690eeedb03d2751b18d64ac38cc7b96c3a512289e09cc8db473b4e188a6b6f6"
+  },
+  "public/wowf/3d/well/wmo_128538.jpg": {
+   "bytes": 13469,
+   "sha256": "8b84b152aa73c5418df965a500bff8fc93eb897d317a86d7a024a4701ed16c4e"
+  },
+  "public/wowf/3d/well/wmo_128540.jpg": {
+   "bytes": 10693,
+   "sha256": "07d46efe73ff0baf74c6c20fbe671dee223d66952bca67b09097105997d0e17d"
+  },
+  "public/wowf/3d/well/wmo_128617.jpg": {
+   "bytes": 9628,
+   "sha256": "68ee699f2ca242fa118e7217e0083c96a0c65bc7faa2b358b4810488a197d173"
+  },
+  "public/wowf/3d/well/wmo_129017.jpg": {
+   "bytes": 11501,
+   "sha256": "43ece43b7aacc68ba3c173a3706a4e9488238eb2b9139c917234d103e1796e3d"
+  },
+  "public/wowf/3d/well/wmo_129034.jpg": {
+   "bytes": 9494,
+   "sha256": "7a6c0956a38a2af5e0ba3b7804386f3284b56c29df07cfde2bf938da8486a9c8"
+  },
+  "public/wowf/3d/well/wmo_129040.jpg": {
+   "bytes": 12569,
+   "sha256": "d4bb365bf2b7cae93946679fb7b04e41e2d365dca6e904ed9e0f658c89149d80"
+  },
+  "public/wowf/3d/well/wmo_129334.jpg": {
+   "bytes": 12366,
+   "sha256": "b5eae8d596196f224d82d65e4f5307309ffb4dc29d64d4bba44d0aae3842c832"
+  },
+  "public/wowf/3d/well/wmo_129335.jpg": {
+   "bytes": 12124,
+   "sha256": "2ac7dcd363a3bcd6ba7f26298c790a13677a0790c66869fa34de408281ae92f7"
+  },
+  "public/wowf/3d/wildking/arena.json": {
+   "bytes": 558836,
+   "sha256": "0bb4ff2684e4d25c3d6f79caa3bb65225561d06ccb970ba5303e2f3af2ee23cd"
+  },
+  "public/wowf/3d/wildking/orb.json": {
+   "bytes": 5466,
+   "sha256": "6c41f30958b4897663a83e8631baa65cb5ef9ca878724075a31cf20aa9dd7f6f"
+  },
+  "public/wowf/3d/wildking/raven.json": {
+   "bytes": 157058,
+   "sha256": "fe8237665c74f88da25ccc2dda9ee88c8051fb3799b03799078dd7b3cfb20dd6"
+  },
+  "public/wowf/3d/wildking/spider.json": {
+   "bytes": 99180,
+   "sha256": "d5923e6713eb291973302f773e4dfa563ab0dd9c1e6d6bdee6baccbde2b4ddf9"
+  },
+  "public/wowf/3d/wildking/t_7749927.jpg": {
+   "bytes": 55055,
+   "sha256": "64b092dfdfe46a081b8cde060a90b0c4a376d7b722e6a29bb49117c98ce8f931"
+  },
+  "public/wowf/3d/wildking/tlizard.json": {
+   "bytes": 83296,
+   "sha256": "27a757bca4198ac2757c8b65237c0b233f522a90541195147570c8da78da3c85"
+  },
+  "public/wowf/3d/wildking/tomb.json": {
+   "bytes": 17751,
+   "sha256": "7834c69c5088c5d31eaa80be4ecde9c4e89eb74d37d105e282f60599b79fb0b8"
+  },
+  "public/wowf/3d/wildking/valdrus.json": {
+   "bytes": 118535,
+   "sha256": "875150cbb1ef1273eae6f4eab2ad784fc8d065839969f0bab504eae37ea242fd"
+  },
+  "public/wowf/3d/wildking/wildform.json": {
+   "bytes": 147904,
+   "sha256": "2fcb4e19741f61aded228b17f21eaccb5f69f9cdb463c92a8fa9f83bfecea6c7"
+  },
+  "public/wowf/CREDITS.md": {
+   "bytes": 4237,
+   "sha256": "e73048d6b298fee9652ea2c512c5eb4629e588c4761904780d71fd16ccd34b9a"
+  },
+  "public/wowf/img/amethrax/attune.jpg": {
+   "bytes": 1785,
+   "sha256": "00336f0d428e361d0a68c5ebf57f43a4baa526bce95e96c3ada0a918f6eb17ef"
+  },
+  "public/wowf/img/amethrax/boss-face.png": {
+   "bytes": 61434,
+   "sha256": "1b93731d5073296b43833cdfd8d202beca55568f65ed3ba1211f68d4b7017a3c"
+  },
+  "public/wowf/img/amethrax/breaker.jpg": {
+   "bytes": 1709,
+   "sha256": "c7e9639ab812f47d0ea119e7ab4ff5a18af759fec12954bbf734c6eb05e320a2"
+  },
+  "public/wowf/img/amethrax/expulsion.jpg": {
+   "bytes": 1446,
+   "sha256": "2ffc76ceb99dd156506c35632bbad16bb9501c644ed407dc460f8a8db640f80d"
+  },
+  "public/wowf/img/amethrax/geode.jpg": {
+   "bytes": 2021,
+   "sha256": "688267cd286d548b0c0cbb73a005dd30cb42cb76937229814749013b0bea83d0"
+  },
+  "public/wowf/img/amethrax/unstable.jpg": {
+   "bytes": 2197,
+   "sha256": "2a4524d284f66a26d3256ffaf7ba81e450a42ca325584e2f58f7161ee4460efe"
+  },
+  "public/wowf/img/anara/boss-face.png": {
+   "bytes": 6768,
+   "sha256": "586288fae9e300c535e1e8f47b7d5df015884aaa9da609b459cc4124e90ce894"
+  },
+  "public/wowf/img/anara/bulwark.jpg": {
+   "bytes": 1813,
+   "sha256": "981dabb8dc07a42d348d56e217e59daaaed4dc33d4d702b7829e66c2a3c3d89b"
+  },
+  "public/wowf/img/anara/cascade.jpg": {
+   "bytes": 2045,
+   "sha256": "60e0ad33a1772e6de86dbf97f5c994d452cd713d6c10096255ae6e92b2e6d230"
+  },
+  "public/wowf/img/anara/lfire.jpg": {
+   "bytes": 1617,
+   "sha256": "82d18428ab4ce8f23af1f7180e028b69913a405dcd2e924ea78f24e8408fc9f8"
+  },
+  "public/wowf/img/anara/lmark.jpg": {
+   "bytes": 1198,
+   "sha256": "a96e662d3583441f1d807d6ba983c78aca2645840d47fc80227da7d047fcdbf1"
+  },
+  "public/wowf/img/anara/sing.jpg": {
+   "bytes": 1535,
+   "sha256": "69bb5c63ec3549bba381097a06874323826019869697964e08b9fe9db7629bbc"
+  },
+  "public/wowf/img/anara/starfall.jpg": {
+   "bytes": 1556,
+   "sha256": "a180002dcc47eb62537417144405d46d67cc0014df7737589c34ae985f7d3d49"
+  },
+  "public/wowf/img/anara/ufire.jpg": {
+   "bytes": 1633,
+   "sha256": "8a5caa2bf7bd467bde70473a7c4e8efcbfadb9ca7342146dde1724aeb2cdbbc6"
+  },
+  "public/wowf/img/anara/umark.jpg": {
+   "bytes": 1393,
+   "sha256": "cea33179d793ed5467f93ee0438cf5699cb6b59661f5c9c15e0896ffa9b3d524"
+  },
+  "public/wowf/img/ancientofdecay/boss-face.png": {
+   "bytes": 23241,
+   "sha256": "5a636b351e1465f5d42de909300961b0b0378eef4f4fbe293098ce15ccf058c6"
+  },
+  "public/wowf/img/ancientofdecay/breath.jpg": {
+   "bytes": 2160,
+   "sha256": "5a6d362607bfd41db0eee97006215a398aba096bcd3db0138a4daaa8763606eb"
+  },
+  "public/wowf/img/ancientofdecay/mycosis.jpg": {
+   "bytes": 1816,
+   "sha256": "225d7ca76e87d24ea7c014fac158379775ee43f683a4cc1ea8cc2b86b3d60088"
+  },
+  "public/wowf/img/ancientofdecay/putre.jpg": {
+   "bytes": 1939,
+   "sha256": "9941fe9a91078c9974b3c4b27ff83aab0797af6536a56d0098ffa6009a6411c6"
+  },
+  "public/wowf/img/ancientofdecay/strike.jpg": {
+   "bytes": 1947,
+   "sha256": "6bf1ffe46c64b6598512574e6512087f4808e6d9fb3522c52e6662a361d49fc9"
+  },
+  "public/wowf/img/bandalar/boss-face.png": {
+   "bytes": 38602,
+   "sha256": "66d4efb2f3df2a1fc38ad83df587157914b06da3b720ad89a69fa5a6511146af"
+  },
+  "public/wowf/img/bandalar/fon.jpg": {
+   "bytes": 1997,
+   "sha256": "753cb1a8e7d520a489314dfa442d7dab6ce6bd5a4b6b4d3e712a6c69a73e4d3f"
+  },
+  "public/wowf/img/bandalar/roots.jpg": {
+   "bytes": 1947,
+   "sha256": "1f95d943f651625427a94dacf362cc4c88161d71f48a0577ff1100239fa5d91a"
+  },
+  "public/wowf/img/bandalar/thorns.jpg": {
+   "bytes": 1759,
+   "sha256": "3061cd655ea57f6ffd05beda1cef05b0ba10c5a4e7ec789170a7bd60f76777b1"
+  },
+  "public/wowf/img/bandalar/wildslash.jpg": {
+   "bytes": 1828,
+   "sha256": "fddf8196051494f5e1188d6e3c81fe034806d6be54ec67ca72b74c198353dd0d"
+  },
+  "public/wowf/img/bandalar/wrath.jpg": {
+   "bytes": 1927,
+   "sha256": "8d5f78956c1d52a1e79c9e3e07e309239ba88849f023c735ad1b562b146bc135"
+  },
+  "public/wowf/img/battalion/aegis.jpg": {
+   "bytes": 1813,
+   "sha256": "981dabb8dc07a42d348d56e217e59daaaed4dc33d4d702b7829e66c2a3c3d89b"
+  },
+  "public/wowf/img/battalion/boss-face.png": {
+   "bytes": 13055,
+   "sha256": "a6d6d4a84a57f3b9e90a41f815d0991b20252b64c9a6a4baa83bbc10de4541c2"
+  },
+  "public/wowf/img/battalion/boulder.jpg": {
+   "bytes": 1354,
+   "sha256": "1e144034f952a1d4c4cda05f321ac77857da9c80e3a30e5e718dff0131967a9c"
+  },
+  "public/wowf/img/battalion/brand.jpg": {
+   "bytes": 1586,
+   "sha256": "1a75ba4caf29ad4259f78daef33bff5355f805f869ad466905879cea0e9402eb"
+  },
+  "public/wowf/img/battalion/meta.jpg": {
+   "bytes": 1640,
+   "sha256": "3f51128aaf5e207962169f5592db29b8403913d57a4a1ea4c52c7430b2565d0b"
+  },
+  "public/wowf/img/battalion/wave.jpg": {
+   "bytes": 1720,
+   "sha256": "ef9c2bc4abf2d2b78cb046e9e755695589250f7ebb8a710f761e0c9e36ff0d35"
+  },
+  "public/wowf/img/chillhowl/bitter.jpg": {
+   "bytes": 1779,
+   "sha256": "c2c5cc0a88e20ca8cd99fede4428c56a41c2432afca475098da5e2db81d5f3a9"
+  },
+  "public/wowf/img/chillhowl/boss-face.png": {
+   "bytes": 56136,
+   "sha256": "73d933d58a8a546fb456ea250528a13d845abf8485da9199ee34281c5270b3dd"
+  },
+  "public/wowf/img/chillhowl/rime.jpg": {
+   "bytes": 1970,
+   "sha256": "233f2d200a733b46c3ae83439711c9cae8706d3c21f402d540ff8a6c48d60ba9"
+  },
+  "public/wowf/img/chillhowl/smash.jpg": {
+   "bytes": 2161,
+   "sha256": "2a10dc9eddbaad79e8f8c500ff5db80a24a39272399669684b47ac70b37ae459"
+  },
+  "public/wowf/img/chillhowl/snowdrift.jpg": {
+   "bytes": 1875,
+   "sha256": "4a7b991659af0400815794cb8b8cf7eb6d566ab05922e7057b648302d40aca8c"
+  },
+  "public/wowf/img/chillhowl/snowlder.jpg": {
+   "bytes": 1404,
+   "sha256": "bfa2dd767a394a535c7f7ec721021090a8f629389bf76afbb7d9fb810a884a89"
+  },
+  "public/wowf/img/chillhowl/squall.jpg": {
+   "bytes": 1759,
+   "sha256": "02476e531ef6563d9ed9b1cf162831755ca1642299de84eceeeb44bfd591639d"
+  },
+  "public/wowf/img/chillhowl/stalag.jpg": {
+   "bytes": 1907,
+   "sha256": "04bbafd901d9d799a04be05ec8f4c4816d3189dcef6947c330d33b3e002b959b"
+  },
+  "public/wowf/img/council/fon.jpg": {
+   "bytes": 2059,
+   "sha256": "1d2cf582bd41db2e5ac98a610d617402f041c98fde46187f766d8bd9d02f0c47"
+  },
+  "public/wowf/img/council/gear-pendant.png": {
+   "bytes": 5081,
+   "sha256": "dea30dfeb02e89e653ec27ae68afbfe8c37f5a4cba059c988a7c7f471e6074ae"
+  },
+  "public/wowf/img/council/gear-ring-blue.png": {
+   "bytes": 2826,
+   "sha256": "90b588fca6642dce9159a172ddaf8bb120e720db8ddaa8a13847b5a360c610e3"
+  },
+  "public/wowf/img/council/gear-ring-gold.png": {
+   "bytes": 4252,
+   "sha256": "80ec4a05056ce683da713764d81999e62d686f7db5f02950440115fac8ffb705"
+  },
+  "public/wowf/img/council/hurricane.jpg": {
+   "bytes": 1506,
+   "sha256": "d83c25e2c8f0cdeec4e64461b25a954528bef8fc2b5447deb32e39ba31ff833b"
+  },
+  "public/wowf/img/council/roar.jpg": {
+   "bytes": 1793,
+   "sha256": "49ec188cd77bc1e3acce179ec5c63c484512c5574dbe0a027c4ecc86b1142d05"
+  },
+  "public/wowf/img/council/sendariel-face.png": {
+   "bytes": 5979,
+   "sha256": "b4cfc12771064dabd4b2e8da463d714e6c7ffafe9d4c9e9658023631b23fc908"
+  },
+  "public/wowf/img/council/soul-link.png": {
+   "bytes": 5695,
+   "sha256": "a995f0975bb40502603f7b0f9f2b1e4bc74dbc9f07610b574c2b0f9f4ea2de49"
+  },
+  "public/wowf/img/council/surge.jpg": {
+   "bytes": 1708,
+   "sha256": "371f87474dee3ad3ecd22a700590d7e7a0aeca3062f3c455f26e9dbeaec48b15"
+  },
+  "public/wowf/img/council/tranq.jpg": {
+   "bytes": 1307,
+   "sha256": "d57de757544a64e8f34e58cfdf95e88bab2e76cf1cb1b238a44d0c62091adca5"
+  },
+  "public/wowf/img/dellynar/advance.jpg": {
+   "bytes": 2757,
+   "sha256": "d80e2c38f5f8c70a0cb37ff7a1028a804105920987be70cfab8458871d440d3a"
+  },
+  "public/wowf/img/dellynar/boss-face.png": {
+   "bytes": 36389,
+   "sha256": "b3f37a6b010dc7110c63bf106b96ffa64796304f2defc68249bc494e4268e501"
+  },
+  "public/wowf/img/dellynar/cascade.jpg": {
+   "bytes": 2020,
+   "sha256": "5e6e4d355eab2c6873c43af78596b7a29542007d73ae539f7ff010a904de2b39"
+  },
+  "public/wowf/img/dellynar/dellynar-face.png": {
+   "bytes": 36389,
+   "sha256": "b3f37a6b010dc7110c63bf106b96ffa64796304f2defc68249bc494e4268e501"
+  },
+  "public/wowf/img/dellynar/orb.jpg": {
+   "bytes": 2356,
+   "sha256": "c9eb7d80e85ceb65e35fb9d4ffed70f09b23b036300ea3d6617a67ac942645a4"
+  },
+  "public/wowf/img/dellynar/tempest.jpg": {
+   "bytes": 2741,
+   "sha256": "c4b7f160c1b0ca6ad05f367c4519036d467da558a06da4e5655ff3aa960f9338"
+  },
+  "public/wowf/img/dellynar/timestop.jpg": {
+   "bytes": 2506,
+   "sha256": "a0fb703534a1fa56fb7aeff96909fd5d83b73c94847e9c861c7e7fc5e04de660"
+  },
+  "public/wowf/img/dellynar/vuln.jpg": {
+   "bytes": 2053,
+   "sha256": "4899a5edebef7342ef9d179a71b2fc99ffb5f1b8ec42e0dcb0532377721f06fc"
+  },
+  "public/wowf/img/gharalis/bite.jpg": {
+   "bytes": 2188,
+   "sha256": "5b4292eb7393d74b0c49e69022c1e7d4c0d739c0c142821283335ea665a81503"
+  },
+  "public/wowf/img/gharalis/boss-face.png": {
+   "bytes": 92777,
+   "sha256": "72969a74bb291136bf0342fc0f9abe9da71544983cab214fb3731116812ae853"
+  },
+  "public/wowf/img/gharalis/kathris-face.png": {
+   "bytes": 113665,
+   "sha256": "cac963146042bf82b353a0caec53e149fe8d5055f1fbf92d341605d54ef1c693"
+  },
+  "public/wowf/img/gharalis/miasma.jpg": {
+   "bytes": 1984,
+   "sha256": "eb7a34f5ae4cf01ee114597f225bc8c7a868ca74cf98adf9c8f604f9624623db"
+  },
+  "public/wowf/img/gharalis/possession.jpg": {
+   "bytes": 1760,
+   "sha256": "a4b83d27a613e4e949bf1e2fcf1eb14d1b3486628a1a75ffae130f9c5fe90c31"
+  },
+  "public/wowf/img/gharalis/scream.jpg": {
+   "bytes": 1731,
+   "sha256": "ec162a18832037605f607d4ac4511e6e26d3923d4cc66cce332db2cf5543f935"
+  },
+  "public/wowf/img/gharalis/spit.jpg": {
+   "bytes": 1988,
+   "sha256": "7043f18dbe834ee853413663c37abdc2ec43320b8f1a95243b65e72316dabee5"
+  },
+  "public/wowf/img/gharalis/wail.jpg": {
+   "bytes": 1714,
+   "sha256": "f0ec1329825cc4e72995e5dcabd502f3fdfa65f28995b751ee52f7206f6c8dd5"
+  },
+  "public/wowf/img/gloomlurker/beseech.jpg": {
+   "bytes": 1043,
+   "sha256": "727436dc35839e76966f9d94320da118f3aba65c33b352ff24123871974b5842"
+  },
+  "public/wowf/img/gloomlurker/blow.jpg": {
+   "bytes": 1556,
+   "sha256": "f4d0761df3163b086da179d5011db94abfbd748125c87f893b6804b592a42f08"
+  },
+  "public/wowf/img/gloomlurker/boss-face.png": {
+   "bytes": 59196,
+   "sha256": "d47498bee8b0f0b851c190da907d1e74525d0b48a2c18d58b8544fd0ce271026"
+  },
+  "public/wowf/img/gloomlurker/fog.jpg": {
+   "bytes": 1286,
+   "sha256": "1fd486de896145a55a8a2052c1b6f0b2958e335003eb156289a95afacf423551"
+  },
+  "public/wowf/img/gloomlurker/horror-face.png": {
+   "bytes": 57774,
+   "sha256": "9d7c4cf97cd47abf4c1319d7736bfc711fe5c288de57c85053604c6f7a7effc9"
+  },
+  "public/wowf/img/gloomlurker/wail.jpg": {
+   "bytes": 1791,
+   "sha256": "5c499e00896ec1b653a9bf63d19fc2467a23035ee8f2ce45fbd4eba84aa3b544"
+  },
+  "public/wowf/img/haunted/bolt.jpg": {
+   "bytes": 1633,
+   "sha256": "8a5caa2bf7bd467bde70473a7c4e8efcbfadb9ca7342146dde1724aeb2cdbbc6"
+  },
+  "public/wowf/img/haunted/boss-face.png": {
+   "bytes": 25539,
+   "sha256": "8d3b23d65b7ed9bcb02eca70090025ab381c29a889434466c9e982c006a71bdf"
+  },
+  "public/wowf/img/haunted/haunt.jpg": {
+   "bytes": 2202,
+   "sha256": "892f143541835c66d3c49d29b4f7233020e4cf3bfe86fcaea1ae809f42f95d6b"
+  },
+  "public/wowf/img/haunted/mind.jpg": {
+   "bytes": 1497,
+   "sha256": "c0b25325fb2053c662477a4566a558464e2f14e9e8307c263a8e414630d95af3"
+  },
+  "public/wowf/img/haunted/rip.jpg": {
+   "bytes": 1633,
+   "sha256": "cca7ceac5d5bea1208956ddfe01d434ee53a7aadb0f9d663616541ab24cbd8a3"
+  },
+  "public/wowf/img/haunted/shriek.jpg": {
+   "bytes": 2124,
+   "sha256": "b5a9957c6721e4f77b554684feda0e3f83d223dcf4ceaac26a99b101b5224ab6"
+  },
+  "public/wowf/img/haunted/soul-face.png": {
+   "bytes": 5335,
+   "sha256": "db7bb50a187a28fef67c2e8ce96b9b4a9bbb91f51078da8a278d67f2129ee4fb"
+  },
+  "public/wowf/img/haunted/tether.jpg": {
+   "bytes": 1484,
+   "sha256": "6486c011df7fd1ac4b8bd6e0c1936e509efbc8883516e8b989ab863c18e1de05"
+  },
+  "public/wowf/img/hippogryph/boss-face.png": {
+   "bytes": 6886,
+   "sha256": "f03727bb8b8148c60531031ce5a163e13cb7e4ef561d83df55dbcfa5ef2fafa6"
+  },
+  "public/wowf/img/hippogryph/charged.jpg": {
+   "bytes": 1940,
+   "sha256": "89c590fff3833a22026123911ac7f4cc654fedcf46381ebac07bff6f16a46337"
+  },
+  "public/wowf/img/hippogryph/grace.jpg": {
+   "bytes": 1403,
+   "sha256": "6307646018ee41587f22006743477104bcc2fb1ecec43f9336726d9c93e1cab7"
+  },
+  "public/wowf/img/hippogryph/leap.jpg": {
+   "bytes": 2146,
+   "sha256": "a085af84929f8ff0e889806eb184420428d65e207298760b3a6f11ef0824065a"
+  },
+  "public/wowf/img/hippogryph/rain.jpg": {
+   "bytes": 2059,
+   "sha256": "94a16bbb8a2253a18261ed0ebeb57851fc119f93937c3d1d4e6be858a90be354"
+  },
+  "public/wowf/img/hippogryph/rico.jpg": {
+   "bytes": 1880,
+   "sha256": "4e1682f32e6fdf518e2162b6142e635b49ae56790be23cbe2ce228643d4d1034"
+  },
+  "public/wowf/img/hippogryph/ruin.jpg": {
+   "bytes": 1993,
+   "sha256": "f644b213f8ab5caa9a1b587c60f7a37757ec840c9755fc673f2d92fbcc5a78b1"
+  },
+  "public/wowf/img/hippogryph/storm-face.png": {
+   "bytes": 4610,
+   "sha256": "e4587eb552802cd08b32f717f2e62c21bdf7c0a786d72761c3e45290c01fa277"
+  },
+  "public/wowf/img/khalith/blight.jpg": {
+   "bytes": 1815,
+   "sha256": "000ce2752afbd093907b1068be124e5d81bff4163371fd16636f31e195ba2bdc"
+  },
+  "public/wowf/img/khalith/boss-face.png": {
+   "bytes": 36011,
+   "sha256": "23d15e8850e9a87397040cb49ea8f7e5bb3f08724cc1dc00aeb9ba10e39ef4b5"
+  },
+  "public/wowf/img/khalith/fixate.jpg": {
+   "bytes": 1489,
+   "sha256": "aff7cf24a97a3f7d84422b73e3f9ceb3ac1971df42c1c476ff655c1cff460972"
+  },
+  "public/wowf/img/khalith/gallows.jpg": {
+   "bytes": 2195,
+   "sha256": "f971d8253d172507576093910981255b25a679ae21fde113d1994f2b5b7a59f4"
+  },
+  "public/wowf/img/khalith/khalith-face.png": {
+   "bytes": 38320,
+   "sha256": "29675bbf1f10cb54bed71a86c1b21e9735f9e7d76933a287386b7f920df87a11"
+  },
+  "public/wowf/img/khalith/pierce.jpg": {
+   "bytes": 1758,
+   "sha256": "673831fa88105fb37bb2cc911bd1c859bb7e1b16621c49646e252d170c6e6e75"
+  },
+  "public/wowf/img/minderel/boss-face.png": {
+   "bytes": 5969,
+   "sha256": "49fdb2d385ff379ab5980be5bb155b15009f3fadca47adb8522b92b4acabdd22"
+  },
+  "public/wowf/img/minderel/claw-face.png": {
+   "bytes": 4858,
+   "sha256": "7b23d6682e9a96a1dcc12f848682dd1e49f9bca162347fe9c78c94548440a432"
+  },
+  "public/wowf/img/minderel/crys.jpg": {
+   "bytes": 1963,
+   "sha256": "32313d268b7db7cd0a104d84967263374f2311cd6abed9c1390d6a883f2dee3d"
+  },
+  "public/wowf/img/minderel/cyclone.jpg": {
+   "bytes": 1982,
+   "sha256": "3b94771c491cc93d2ec5bd9ce10f73286e8d445a39444b5822165b630f4b6b99"
+  },
+  "public/wowf/img/minderel/prism.jpg": {
+   "bytes": 1499,
+   "sha256": "29a930e50e71ab7ef9449a76de104f5dd4788ee4c3ced4732ffbc456289dea5c"
+  },
+  "public/wowf/img/minderel/rage.jpg": {
+   "bytes": 1767,
+   "sha256": "dab47e4b31bac7e91af63868114703729b06abaa8ba259b4fa70f73dcba9ef37"
+  },
+  "public/wowf/img/minderel/sentinel-face.png": {
+   "bytes": 6724,
+   "sha256": "7de8ac45a5c25768fe37a5a00ba4cf7f4ad3567d39772305054ba9eef19f4d51"
+  },
+  "public/wowf/img/minderel/sylandris-face.png": {
+   "bytes": 7052,
+   "sha256": "e8d7a85f58d32908db3e22ea64a66238af603d4d1b663f6a7fae8f5722ff5b13"
+  },
+  "public/wowf/img/minderel/talon-face.png": {
+   "bytes": 2295,
+   "sha256": "6f22191ec5ed288536bcec8324de1add0ae65af4751e86f547a256f4c3a42ea3"
+  },
+  "public/wowf/img/nythus/boss-face.png": {
+   "bytes": 5643,
+   "sha256": "3389073cad4cf4f5cd58aca600c2201011a0a3a421787806d19d8c4fb951cdc2"
+  },
+  "public/wowf/img/nythus/bramble.jpg": {
+   "bytes": 1947,
+   "sha256": "1f95d943f651625427a94dacf362cc4c88161d71f48a0577ff1100239fa5d91a"
+  },
+  "public/wowf/img/nythus/breath.jpg": {
+   "bytes": 2160,
+   "sha256": "5a6d362607bfd41db0eee97006215a398aba096bcd3db0138a4daaa8763606eb"
+  },
+  "public/wowf/img/nythus/dream.jpg": {
+   "bytes": 1880,
+   "sha256": "9fe451407ed74816e39f10adb635dcbcbf2130140d60bafbfe5f0760951deaba"
+  },
+  "public/wowf/img/nythus/lightning.jpg": {
+   "bytes": 1903,
+   "sha256": "3d27715be1aee80acf93bcc6590883495d1bffc9d9e59760a3040c4ae7d525ab"
+  },
+  "public/wowf/img/nythus/waking.jpg": {
+   "bytes": 1717,
+   "sha256": "1d942a41a348a053c85d010ac21badb76467f4933c7c3d71a459ac4c3c6b1dd7"
+  },
+  "public/wowf/img/onyxia/blastnova.jpg": {
+   "bytes": 2184,
+   "sha256": "0bb8c88296da186d13ab10965bebcfc8503e4f3362ae684288690619c44f16f7"
+  },
+  "public/wowf/img/onyxia/boss-face.png": {
+   "bytes": 40899,
+   "sha256": "3d46634af65764bdff567c492cb2e7c94ae99bbac4887cceac68a5c8516529c3"
+  },
+  "public/wowf/img/onyxia/deepbreath.jpg": {
+   "bytes": 1307,
+   "sha256": "ee796390a25a940415c02006a13d9576ed04d57e1c5ed7003fb83e95c67ddac3"
+  },
+  "public/wowf/img/onyxia/fireball.jpg": {
+   "bytes": 1823,
+   "sha256": "78428f6aeca7b8e146032c6e15dd257cfa30584d3911b019b7e5a6af6f2be1bf"
+  },
+  "public/wowf/img/onyxia/flamebreath.jpg": {
+   "bytes": 1307,
+   "sha256": "ee796390a25a940415c02006a13d9576ed04d57e1c5ed7003fb83e95c67ddac3"
+  },
+  "public/wowf/img/onyxia/ignite.jpg": {
+   "bytes": 2209,
+   "sha256": "32144e816e9f6d24e1745e50cc1c38d8c0c957d3273adac9dc0ec14ecfe2046c"
+  },
+  "public/wowf/img/onyxia/roar.jpg": {
+   "bytes": 1465,
+   "sha256": "c424e5b28f48d0acb90036bcf1987f4709227e53f648f3b6f674c10160d308db"
+  },
+  "public/wowf/img/onyxia/tailsweep.jpg": {
+   "bytes": 1607,
+   "sha256": "6f925bdd3b1380931e7a0a0d6a2a82c9cc33b0274235edea48df0735b95e9d7e"
+  },
+  "public/wowf/img/onyxia/wingbuffet.jpg": {
+   "bytes": 1460,
+   "sha256": "35851adabfdbb9a0567de875a28b9a97d7dd23c2aab3bd132e9fdfdf2d6d03dc"
+  },
+  "public/wowf/img/ravus/attraction.jpg": {
+   "bytes": 1872,
+   "sha256": "c115146e246e2d4fba781a146280b02f023bf0f347d0316dac3039623b9e25d9"
+  },
+  "public/wowf/img/ravus/bang.jpg": {
+   "bytes": 2401,
+   "sha256": "53ad1bd225029eae063d3313206896f7031ca6af72d6a6ab84fade8172f0a01d"
+  },
+  "public/wowf/img/ravus/boss-face.png": {
+   "bytes": 43987,
+   "sha256": "ede707925493109eeef370b66d23c196c91ead9bcfb228d0e86cbfc0966074c0"
+  },
+  "public/wowf/img/ravus/crazed.jpg": {
+   "bytes": 2548,
+   "sha256": "d4afc07d81d57c7fffdd25e3ca06ade07c2fd344a6aea35bdf0341334668fbd8"
+  },
+  "public/wowf/img/ravus/darlissa-face.png": {
+   "bytes": 41383,
+   "sha256": "0170080adc79c364fa9bd623342348f23aaa9f5b5c5fe8fa2d129034a2c98823"
+  },
+  "public/wowf/img/ravus/heartbreak.jpg": {
+   "bytes": 2497,
+   "sha256": "3bc687a34f72d562385ac0cae90781e8bf7c2664d5c9226cff9c9b2dc189e89a"
+  },
+  "public/wowf/img/ravus/nova.jpg": {
+   "bytes": 2180,
+   "sha256": "05afa186a700b022d4cd6e501468eca76635670fd2416459ea8921cc4a706f57"
+  },
+  "public/wowf/img/ravus/ravish.jpg": {
+   "bytes": 2314,
+   "sha256": "394ce3548491f4addf2fd28459b5c7ff64e7a49678dec2be5d8f9f3d7322707f"
+  },
+  "public/wowf/img/ravus/ravus-face.png": {
+   "bytes": 43987,
+   "sha256": "ede707925493109eeef370b66d23c196c91ead9bcfb228d0e86cbfc0966074c0"
+  },
+  "public/wowf/img/role-healer.png": {
+   "bytes": 5484,
+   "sha256": "59603e58eb73ea3b0671555dd43fdbf110edd0c3d507407b22c7a7ed3562b246"
+  },
+  "public/wowf/img/role-melee.png": {
+   "bytes": 5675,
+   "sha256": "a46b3ec011eee04f955bccee61e383b8cc2ac96188913f69f8b35fd8742fe5f1"
+  },
+  "public/wowf/img/role-ranged.png": {
+   "bytes": 7283,
+   "sha256": "d3873186373e7bdf55000ca629b6cd542713c23ac751c17d133656193185d276"
+  },
+  "public/wowf/img/role-tank.png": {
+   "bytes": 6093,
+   "sha256": "b8673005f61cbbb2a6d2da64bf1dd925bd84ccff54a59990226bc97051ab5155"
+  },
+  "public/wowf/img/sonya/assimilate.jpg": {
+   "bytes": 2186,
+   "sha256": "741663fed7593c9d83631f8773601630d70a4e2d080454f395037a43476e032a"
+  },
+  "public/wowf/img/sonya/avatar.jpg": {
+   "bytes": 2442,
+   "sha256": "f649daa0d53bd275e85da20e2a74822127426b913b254f418444421a4a9fbc22"
+  },
+  "public/wowf/img/sonya/barrage.jpg": {
+   "bytes": 2778,
+   "sha256": "90758839565dc4064dbe81e5f41562900904ed23443c85e0bdcdffceb56822f5"
+  },
+  "public/wowf/img/sonya/boss-face.png": {
+   "bytes": 42394,
+   "sha256": "bcb0bc2614c42a1959ca54d159360c3e2670001d3184f0f1d6c7284606df969d"
+  },
+  "public/wowf/img/sonya/deepening.jpg": {
+   "bytes": 1999,
+   "sha256": "faf8218f307552a62ca51ba411b30750cb716963483ebc4652532ba386d4a045"
+  },
+  "public/wowf/img/sonya/envelop.jpg": {
+   "bytes": 2267,
+   "sha256": "97bede3816e9c78a674423c4f6d8e4b161a57855f59b30941f00935f56ca66c4"
+  },
+  "public/wowf/img/sonya/knives.jpg": {
+   "bytes": 2694,
+   "sha256": "4bf0174a89314dd555044a481505bdaeb80abe164948c10441588ae88f0f43e1"
+  },
+  "public/wowf/img/sonya/raven.jpg": {
+   "bytes": 2298,
+   "sha256": "cf5c582e2ff43fd8dbb94b55598f7cab0b27a6e3989807f45bf246077e2944ef"
+  },
+  "public/wowf/img/sonya/sonya-face.png": {
+   "bytes": 42394,
+   "sha256": "bcb0bc2614c42a1959ca54d159360c3e2670001d3184f0f1d6c7284606df969d"
+  },
+  "public/wowf/img/sonya/spirits.jpg": {
+   "bytes": 2268,
+   "sha256": "6f6b7b704c5fb72447213d029e6df9814458ab35b54344c72f9456eb520e4fbc"
+  },
+  "public/wowf/img/sonya/strike.jpg": {
+   "bytes": 2242,
+   "sha256": "d63bdff7d336017c66eacd8481d7fc12ad8226490b5d623aa5c72104fcdacddc"
+  },
+  "public/wowf/img/stillwind/arrow.jpg": {
+   "bytes": 1874,
+   "sha256": "9c78efb13450b426431508d1eef2c33d4e53ea0bc991820a93e5246eaa7d978a"
+  },
+  "public/wowf/img/stillwind/barb.jpg": {
+   "bytes": 1973,
+   "sha256": "0624c60a5556f42fa70bfb4a3a49642226200139169a255f5455e21fc3971d47"
+  },
+  "public/wowf/img/stillwind/bblade.jpg": {
+   "bytes": 2110,
+   "sha256": "0b8690bce57eb57b699cf1d48299bfb9a7edfac2f6bcff6467e0964059a071ff"
+  },
+  "public/wowf/img/stillwind/boss-face.png": {
+   "bytes": 5554,
+   "sha256": "54a2c3cfddb58d221f02351e4e996f125bb343b4341e097b05af750d7d482f8d"
+  },
+  "public/wowf/img/stillwind/enrage.jpg": {
+   "bytes": 2057,
+   "sha256": "512af008b0c3bf8802692dbcee48d1ee0a1ae33777cb774d1a8b867a7a76b39c"
+  },
+  "public/wowf/img/stillwind/fire.jpg": {
+   "bytes": 1727,
+   "sha256": "ac78f0774185993b9797377bc6860ae05c5617c7da4f854040f4dd666e93aaee"
+  },
+  "public/wowf/img/stillwind/frost.jpg": {
+   "bytes": 1780,
+   "sha256": "f08c507fdb96f4cf322c2732e7fbf5abf6381b9376f1d17d48ba1a2e851c672a"
+  },
+  "public/wowf/img/stillwind/howl.jpg": {
+   "bytes": 1506,
+   "sha256": "d83c25e2c8f0cdeec4e64461b25a954528bef8fc2b5447deb32e39ba31ff833b"
+  },
+  "public/wowf/img/stillwind/multi.jpg": {
+   "bytes": 1902,
+   "sha256": "6621a6f09e87ee1bf47b0269a9138a56ae61a75fb5163a87f7f74a771d708ed2"
+  },
+  "public/wowf/img/tangleclaw/boss-face.png": {
+   "bytes": 50728,
+   "sha256": "56ff0ce391f9582110ea3b06bc09f9ff2ace465dce6763d3d513bccd89b44e8a"
+  },
+  "public/wowf/img/tangleclaw/chain.jpg": {
+   "bytes": 1871,
+   "sha256": "592e7d1d74baaac9341f396384c574d5f9d6c0917b77822e2f0030104209bf6c"
+  },
+  "public/wowf/img/tangleclaw/earth.jpg": {
+   "bytes": 2113,
+   "sha256": "e0f450a46c3649189fb4e2439d4a44845da184d0ee219be29d57c773b7d35d69"
+  },
+  "public/wowf/img/tangleclaw/fire.jpg": {
+   "bytes": 2263,
+   "sha256": "419b439cdd4de7b27d29adf9fbd3687744e221722f5281a9be84dd470afa65c3"
+  },
+  "public/wowf/img/tangleclaw/resurgence.jpg": {
+   "bytes": 1807,
+   "sha256": "f298edf0fe150c24bb0e8ac4974464637c775756092bb0e7ba133f737feefe44"
+  },
+  "public/wowf/img/tangleclaw/summon.jpg": {
+   "bytes": 2429,
+   "sha256": "aa710067b510239097b5ad3f887f5d105c724660b1d646462b4a8c154f66fd7b"
+  },
+  "public/wowf/img/tangleclaw/water.jpg": {
+   "bytes": 1819,
+   "sha256": "b4652a37ef3a2b4d2900329108bbd72df01d709ed8a794cb1b8100f5584ca512"
+  },
+  "public/wowf/img/tangleclaw/wind.jpg": {
+   "bytes": 1696,
+   "sha256": "ca2d910674aca0f0cacb634c8f1fe72739c7167a0be13a532c7034c6622a001b"
+  },
+  "public/wowf/img/umbrinoth/boss-face.png": {
+   "bytes": 50597,
+   "sha256": "0cce223feb612932f3e081137f0071216eee2ccdbd9c5a6ebd769d4f43245b62"
+  },
+  "public/wowf/img/umbrinoth/chaos.jpg": {
+   "bytes": 2838,
+   "sha256": "2cfcfe53f580f9df5d66776bf28efac9b742a191e812421fe5076bb9cc42e945"
+  },
+  "public/wowf/img/umbrinoth/doom.jpg": {
+   "bytes": 2602,
+   "sha256": "604ca1bb8785a0a4e16f80a931f32d89a239eb7145dd9d88b5b8f3d2979ce42d"
+  },
+  "public/wowf/img/umbrinoth/hellfire.jpg": {
+   "bytes": 2511,
+   "sha256": "1710c86907ffc10b5ba7b16709eeae47ff13ea9134fc119d4766d41e6fb26b4e"
+  },
+  "public/wowf/img/umbrinoth/impsum.jpg": {
+   "bytes": 2753,
+   "sha256": "531f9bf900497d02389b26a1fa764417b16452597fe6f6e68b07a4386f9c614a"
+  },
+  "public/wowf/img/umbrinoth/infusion.jpg": {
+   "bytes": 2299,
+   "sha256": "bd6fa829492e39b771d91f8683fdee450068d61f32c67efcd1cb5ed649f92801"
+  },
+  "public/wowf/img/umbrinoth/phasex.jpg": {
+   "bytes": 2187,
+   "sha256": "25ebdfb57d75032f3985c6f89bc8cdea772b78c0a4ad211d7e7697c45e1c0348"
+  },
+  "public/wowf/img/umbrinoth/rain.jpg": {
+   "bytes": 2970,
+   "sha256": "2b668978ab908f94479169d743bd9d136c228c49165ceb2f77fe788b7b6c7c46"
+  },
+  "public/wowf/img/umbrinoth/slash.jpg": {
+   "bytes": 2793,
+   "sha256": "3f40742f8685eb3be62bd401391d84fff1deae697e3a9894c9b073f07b9bc2c1"
+  },
+  "public/wowf/img/umbrinoth/tear.jpg": {
+   "bytes": 2444,
+   "sha256": "e494229b40ebb030f917a0477613716b3ff136aaed12b8e3224252fd03d82b86"
+  },
+  "public/wowf/img/umbrinoth/umbrinoth-face.png": {
+   "bytes": 50597,
+   "sha256": "0cce223feb612932f3e081137f0071216eee2ccdbd9c5a6ebd769d4f43245b62"
+  },
+  "public/wowf/img/well/boss-face.png": {
+   "bytes": 33121,
+   "sha256": "1cf10baab0cd092a5f9300a90d8800eaa5f3c7bd62909b08201c71cc90b29309"
+  },
+  "public/wowf/img/well/fel.jpg": {
+   "bytes": 1588,
+   "sha256": "8335444a9352f936ef7db2eb74b10935fd3d0a15089323f00ccb52f65a369934"
+  },
+  "public/wowf/img/well/flood.jpg": {
+   "bytes": 1815,
+   "sha256": "0c07be8f13962133cd85de6be72f7f167d652fce5588a903aa2972aaa15168ba"
+  },
+  "public/wowf/img/well/po.jpg": {
+   "bytes": 1516,
+   "sha256": "e2b7620a598ac1dfd3cd3c5dc35b79790c0c481c3f3ce60e37264fe4d9d4d5f7"
+  },
+  "public/wowf/img/well/press.jpg": {
+   "bytes": 1885,
+   "sha256": "262057bfa387859376506e28370004879e9d750d3c0c1c81aafa28d4709499d7"
+  },
+  "public/wowf/img/well/tears.jpg": {
+   "bytes": 1399,
+   "sha256": "055f52dd55b50a8b6fb40ab58dce0a68c6829d2565ec8f4b4636bd1e99a659ca"
+  },
+  "public/wowf/img/wildking/boss-face.png": {
+   "bytes": 6742,
+   "sha256": "482666fd4fa27b8654d5374e010fb4c2f7e0b6b1da6da2c3bfe05a76b4f03c0c"
+  },
+  "public/wowf/img/wildking/cosmic.jpg": {
+   "bytes": 1473,
+   "sha256": "32b03501d89d266eaf29914a6b9e42cf8aed8735de632156e91b6dd7b7d66af2"
+  },
+  "public/wowf/img/wildking/dreamfall.jpg": {
+   "bytes": 1766,
+   "sha256": "44d6a1107677305844de7ade5a20ada08c3a2cb2b96238994a44a0f4cb3c9bf0"
+  },
+  "public/wowf/img/wildking/fixate.jpg": {
+   "bytes": 1346,
+   "sha256": "15ec8c8330646734178805a23bb48fd77091f9f2fa94615b0b8750206d33c8fa"
+  },
+  "public/wowf/img/wildking/lizard-face.png": {
+   "bytes": 3770,
+   "sha256": "e9204fb933a5812f76142fa3a789eaab06093b49d51d6f67b37707e1b13285b8"
+  },
+  "public/wowf/img/wildking/lizard.jpg": {
+   "bytes": 2136,
+   "sha256": "4b58b6b98045d543f664c562a3e7a3c8cd6f8a71fa6de1263fb6a3931b3ed633"
+  },
+  "public/wowf/img/wildking/raven-face.png": {
+   "bytes": 4068,
+   "sha256": "5fe3eb14a6fbdc9e74d4db598ef95fd63a3e3b4c3c461a080b440153c7bec2a3"
+  },
+  "public/wowf/img/wildking/raven.jpg": {
+   "bytes": 1637,
+   "sha256": "0ce0820738312f9ebe01ddb702ab62d7c9a924e048b937170bab2880dfdeb2ad"
+  },
+  "public/wowf/img/wildking/slam.jpg": {
+   "bytes": 1817,
+   "sha256": "c77bac26059d2d74b5a3db9f6769f9c907be56ddd0a97b74cfbdc006e8e8f6d6"
+  },
+  "public/wowf/img/wildking/spider-face.png": {
+   "bytes": 4451,
+   "sha256": "b7cd02406fbfb5adf03938392007d25ee1362b53c2b10240d40425c8cc91b7d1"
+  },
+  "public/wowf/img/wildking/spider.jpg": {
+   "bytes": 1744,
+   "sha256": "7da25db26645bb2e6491cc072e40459229acc48748af0788230799f82ef0cc27"
+  },
+  "public/wowf/img/wildking/wild-face.png": {
+   "bytes": 4398,
+   "sha256": "29fda12f0b298e3458077845847b0fc502cfa354392ed55f14ac5e08913b19b1"
+  },
+  "public/wowf/img/wildking/wild.jpg": {
+   "bytes": 2052,
+   "sha256": "4403ac7895fd58c6f246095a07cb654079859a277dabcc90c27873f55d8d8d36"
+  },
+  "public/wowf/manifest.json": {
+   "bytes": 13634,
+   "sha256": "998a30bfdb4c518c33d046bbe8a2867fa84964d963fe28abac1a58285dbfc5b8"
+  },
+  "scripts/build-item-ids.py": {
+   "bytes": 5766,
+   "sha256": "05f1f444a79708022ad72d1c04614e65d103f6461fdf7964c4a814bd626523b4"
+  },
+  "scripts/bundle-size.mjs": {
+   "bytes": 743,
+   "sha256": "a2b11bfc5f499a8520b7286b5f1775028a2e4775023503374e0adee868c152c2"
+  },
+  "scripts/check.mjs": {
+   "bytes": 1910,
+   "sha256": "cad1ca2b164506523c65c1b417e18d6a6f1abe0c752b516905b33b0e87bcf1eb"
+  },
+  "scripts/secret-scan-excludes.txt": {
+   "bytes": 153,
+   "sha256": "e0f65e9ae1bb29ce0affaeee9b54b17b8a8e45b9dd101052a54556217a1f86cd"
+  },
+  "scripts/secret-scan.mjs": {
+   "bytes": 964,
+   "sha256": "4483e2960e83efa94bf088c0f6ab6ee246918b9642a642e1cdbf68808e3c5108"
+  },
+  "scripts/third-party.mjs": {
+   "bytes": 1110,
+   "sha256": "ef164a789ec82b2d9a9e24c1d38a61e47747f38473c40ad55e4f93890fe9b6b4"
+  },
+  "scripts/wowf/build_context.py": {
+   "bytes": 6430,
+   "sha256": "5fc1b82b8fd33fc9b7be92a577823e78653cc4dedbe06a1df404cbb556108a7a"
+  },
+  "scripts/wowf/build_zone.py": {
+   "bytes": 14072,
+   "sha256": "bd426e5b15e9e138f2b0490edfd0e867c514e6a428599efc3446161f07d4f381"
+  },
+  "scripts/wowf/casc.py": {
+   "bytes": 9496,
+   "sha256": "7d0230a8aa55dc8a4aee59cec55a1c9f6f1718c2bf06117bf8d98fcdd61f68f5"
+  },
+  "scripts/wowf/db2.py": {
+   "bytes": 4172,
+   "sha256": "6fd766179ab649d2bf9987737abd27bc7878133b42f3a540c94220dff7303668"
+  },
+  "scripts/wowf/fetch_wowf.py": {
+   "bytes": 4442,
+   "sha256": "10380e226fabd81768b50b6192e14e9bc2b5be0e79011923e5add5c1ffbb6c82"
+  },
+  "scripts/wowf/game_terrain.py": {
+   "bytes": 6073,
+   "sha256": "64cf917cdfcdd9c5a6fb75e7c0ba6e6bf2dd95e3b86c87ed3dab539de4ce0456"
+  },
+  "src/App.tsx": {
+   "bytes": 3446,
+   "sha256": "726d0db898e77f18b2c077519579316b180682a5fe545229b5e617fb68ecd7e0"
+  },
+  "src/analysis/adds.ts": {
+   "bytes": 7556,
+   "sha256": "21afc2f1a0634cdb569d905d69e6cc8fbd410f978951a9f8bf8f87395f2f2c81"
+  },
+  "src/analysis/bossSummary.ts": {
+   "bytes": 3102,
+   "sha256": "ebab8e59ad720d773d377b10079f488a99f259510a14eb340442db7629e0a0ba"
+  },
+  "src/analysis/gameVersion.ts": {
+   "bytes": 2214,
+   "sha256": "f19a68c02d33b89613dcb4b3d443952eb0ff24902fac58e2168afce78718283d"
+  },
+  "src/analysis/gameplay.ts": {
+   "bytes": 11721,
+   "sha256": "5c84836f27278df31916b3ffdec48d6f9a962ad985c5dfa4967c9f902be8b57f"
+  },
+  "src/analysis/gearHit.ts": {
+   "bytes": 2776,
+   "sha256": "d45c77d74fd45e89f667d710f338d1b950cc9d2e11215cbc3afb85c49fefb65c"
+  },
+  "src/analysis/itemIds.ts": {
+   "bytes": 19515,
+   "sha256": "7820ca3f031921bbbb38e575ae85ea72fe6f1c8def7739c133a3bbce2ac8f29b"
+  },
+  "src/analysis/mechanicRules.ts": {
+   "bytes": 11721,
+   "sha256": "15b258bbce6115712a879a87901921ce714f9fe859b18a02756a8c63b08e410b"
+  },
+  "src/analysis/onyxia.ts": {
+   "bytes": 3832,
+   "sha256": "52f68e73a178e384c74f857be22935e883a93728facbf2e25b7af73b008a5a1f"
+  },
+  "src/analysis/overview.ts": {
+   "bytes": 7232,
+   "sha256": "305e62cc9ee0dc4b3fee404aa4620d09f99e2f7fafa80fcf11c56136a4073b7d"
+  },
+  "src/analysis/preparation.ts": {
+   "bytes": 33490,
+   "sha256": "2d21e7a8148b42cc2180905cf55ff3dd084e5dfdebf991feaed152605c31836b"
+  },
+  "src/analysis/pullList.ts": {
+   "bytes": 1101,
+   "sha256": "bdd76c53e74a1f4a17dd247977840d3d6815256d0c56fc58cba69fb63c6f196a"
+  },
+  "src/analysis/raidBuffs.ts": {
+   "bytes": 6370,
+   "sha256": "6e64882efa7783e6a5d0ace61f3eb1dde21a2a3fc19450497b1d96e6c0012073"
+  },
+  "src/analysis/replay.ts": {
+   "bytes": 24700,
+   "sha256": "4d41a6441e71b0fa5d4a5067e834ad8f6ac78f1d5b2913dd3c70e89a967d2041"
+  },
+  "src/analysis/rotation.ts": {
+   "bytes": 4263,
+   "sha256": "310d69b13c80f781013c8a81a701bdb0cd332e68faeb631a08f2bdcc60dde4cd"
+  },
+  "src/analysis/rotationReference.ts": {
+   "bytes": 14782,
+   "sha256": "b066d72801a6bdd330b57460971f83a844c7ead9ef13b2f6f7639ea0b836adde"
+  },
+  "src/analysis/statPriorities.ts": {
+   "bytes": 8979,
+   "sha256": "77f6af92c7950d3fc1e0c4c524d7f7d9c250e2cb7da7b273fb477c447b0bfdf3"
+  },
+  "src/components/AddPanel.tsx": {
+   "bytes": 4277,
+   "sha256": "8b255dfd3e39d3214d690c3c1c553b82ca5660bf60fecd8c0ec883d793d5255e"
+  },
+  "src/components/BackToFights.tsx": {
+   "bytes": 420,
+   "sha256": "ba6bcaa80611f22b2a492ee9c48a0422d0be6ddf30fdc25d1951f2cf12468c02"
+  },
+  "src/components/ErrorBoundary.tsx": {
+   "bytes": 3038,
+   "sha256": "2e0ef3a760daca0aa04be42efab60e99609c1c79329864c197acce3f010ee65a"
+  },
+  "src/components/GameVersion.tsx": {
+   "bytes": 617,
+   "sha256": "25e7fe451dce9876b45407846af6f8678a59fd5ed5fe9d0f7f945aec12bdf92c"
+  },
+  "src/components/Gameplay.tsx": {
+   "bytes": 8243,
+   "sha256": "6cfed52e2ea67cdf87e16a9a0f41a71cba038fddbdc5faba2aa588bb5b7858a8"
+  },
+  "src/components/InfoCard.tsx": {
+   "bytes": 5102,
+   "sha256": "bc65b80563a7ad0b2c1ebf1dd530f04687b04e97ed72c7603b5cb5099c2b23f9"
+  },
+  "src/components/LoadError.tsx": {
+   "bytes": 716,
+   "sha256": "bb3a986f85e78709a46e7f81935ecdd7ac6619615cce3e938bea0cf2ee6df155"
+  },
+  "src/components/Loading.tsx": {
+   "bytes": 252,
+   "sha256": "2b8c84b1369f9308fc3d81012a6832f516d45df2fbec6e21bb6a6c407d19aecb"
+  },
+  "src/components/Overview.tsx": {
+   "bytes": 10574,
+   "sha256": "eb6ba6dc0de543aabfebc0a469e697aaae5c2f8466509a4bd333b037455e737a"
+  },
+  "src/components/Preparation.tsx": {
+   "bytes": 25996,
+   "sha256": "2c4feff160e971653a7359c240ba6bc08553e93f1d7317a729077f2daa422e72"
+  },
+  "src/components/RefreshPulls.tsx": {
+   "bytes": 1806,
+   "sha256": "a6d7d7ecf4901e161a5b7483991a6aa9df6b583c8b97280482186b986b70c8e2"
+  },
+  "src/components/Replay.tsx": {
+   "bytes": 34314,
+   "sha256": "be1e382e8ce199e73b3439e2761466d5e7ba6819e2416fc4dbe56ab3c0996af5"
+  },
+  "src/components/ReplayStage.tsx": {
+   "bytes": 12170,
+   "sha256": "2f859b9f67a71a011f49510847fe5e5818643e05db6068619c304462645fca93"
+  },
+  "src/components/ReportProblem.tsx": {
+   "bytes": 8863,
+   "sha256": "96c75dbc211939f04647b6b7e1dfdfa599fcf7e52d46525f5e3ea2b558fff46d"
+  },
+  "src/components/RotationCompare.tsx": {
+   "bytes": 4834,
+   "sha256": "09d6b07994ce121bce38628d24d4e675c55e1b9aa74dcf5a869f0d541844eab2"
+  },
+  "src/components/Turnstile.tsx": {
+   "bytes": 2172,
+   "sha256": "dd928c7661d8e0ae9da2366f4449aed59826e24b19ca73a6b43af93c1a9a78fd"
+  },
+  "src/components/info-card.css": {
+   "bytes": 2031,
+   "sha256": "288a7e0e1c98dbd840f2afd78b15cfa2842d88d5d4c0e8070a50932eb265c010"
+  },
+  "src/components/useHoverCard.ts": {
+   "bytes": 2171,
+   "sha256": "6f2ced730d102b90c5d77745e661e9b72a695257da0f5a38fa1b050c22cef0d2"
+  },
+  "src/data.ts": {
+   "bytes": 556,
+   "sha256": "e0496c45d5d7d9e6db4649658d405995a2a991e43719953b7c9afc87926d6318"
+  },
+  "src/globals.d.ts": {
+   "bytes": 104,
+   "sha256": "1bc9055debff70224cc36cc5ea8c7bb8fe39ba8f428e8b77f8010002d4263cb5"
+  },
+  "src/main.tsx": {
+   "bytes": 282,
+   "sha256": "46c317f5f7b064ca55f57571133010b81c70255d3fcedd05471535ca4af41924"
+  },
+  "src/pages/BossPage.tsx": {
+   "bytes": 7893,
+   "sha256": "25c2426168c8401ce16efbd93ea9eab3ecda3056ce87580691980b922f38d091"
+  },
+  "src/pages/FightPage.tsx": {
+   "bytes": 5381,
+   "sha256": "eb0c7d266c0dd2eb73b5e1950c23c03730036002690aefb424f02931afff1298"
+  },
+  "src/pages/Home.tsx": {
+   "bytes": 4564,
+   "sha256": "14074867854238b883fcfa27dc989365356f13251dcc42b82f286e531dcc67a8"
+  },
+  "src/pages/ReportPage.tsx": {
+   "bytes": 5306,
+   "sha256": "d6750fb72375be669a90c25cd9e5a1682af74c3e112d4443930a7a8e2fe08cfa"
+  },
+  "src/replay/cues.ts": {
+   "bytes": 3121,
+   "sha256": "3aa247f532eb258872ad78333532abe65876c2933b91382d59f209649c80a8f6"
+  },
+  "src/replay/effects.ts": {
+   "bytes": 67392,
+   "sha256": "7186f0ac63e0e7aaf3a105c361e762c6602c4668bf828c4097b771323e8a1b92"
+  },
+  "src/replay/follow.ts": {
+   "bytes": 4196,
+   "sha256": "66531cdbd6dabff824c40eb71eaf4cf3f39e4e6c45e5af6cc70027dffe626783"
+  },
+  "src/replay/markers.ts": {
+   "bytes": 4010,
+   "sha256": "c4b44226dcbce4cf11aed67b729fa140bf2ae5ae70a0a51a5549bc4bef4bcba9"
+  },
+  "src/replay/raidMarkers.ts": {
+   "bytes": 3760,
+   "sha256": "52f89edeeafd4a450ee13caae082c8c68f185b83fcd80eed9f1af00e728d7ad1"
+  },
+  "src/replay/rooms.ts": {
+   "bytes": 18803,
+   "sha256": "76fe8764712bc49f06c1f387131f6f4307ce5639fad5d7542d864da7826b0d16"
+  },
+  "src/replay/scene.ts": {
+   "bytes": 40002,
+   "sha256": "2a1014793069608daaa92bdc8fb0a87c3f18e921e5f536670ca83beb0049a232"
+  },
+  "src/replay/theme.css": {
+   "bytes": 13465,
+   "sha256": "77944a61706fb485a3ce1c2c511879d33b07765ac1ed9d51007e887ce1121e9d"
+  },
+  "src/replay/wowf.ts": {
+   "bytes": 26968,
+   "sha256": "fcccd66e27130343277f5a879a7af8e5e6268186657ca794939a72c342081d1b"
+  },
+  "src/styles.css": {
+   "bytes": 22342,
+   "sha256": "3586efc9b2dd012304fb6eb3cc238dbffde08788d9ee969deead22a77969ff56"
+  },
+  "src/types.ts": {
+   "bytes": 2667,
+   "sha256": "e1fb87136521dd77e1bc0a40d003073ace83b59503c31edbb792030dfbb9cc18"
+  },
+  "src/wcl/api.ts": {
+   "bytes": 20798,
+   "sha256": "0e39392ee917c22f18d4ef5d3cc51d66d7b812f21416a11a089515a585fa3c52"
+  },
+  "src/wcl/auth.ts": {
+   "bytes": 4496,
+   "sha256": "9525a6121aeeebd061c2d9093dc245c46672a2e318764e1a6e33beea4d2b97ed"
+  },
+  "src/wcl/marks.ts": {
+   "bytes": 2424,
+   "sha256": "ae08d23a7c43c966fef810550fd4b01279096b3cdb195514b236ee87d1410eea"
+  },
+  "src/wcl/queries.ts": {
+   "bytes": 1909,
+   "sha256": "5d3d94c1bc93d09ae203ebd22bf183023a8f8ea5f24e111ae89315cdb9acec6f"
+  },
+  "src/wcl/wowhead.ts": {
+   "bytes": 6575,
+   "sha256": "5abe08a4ae2e1ea41da16549d215252cabf85512db80603343780c6791162cb0"
+  },
+  "test/bot.test.mjs": {
+   "bytes": 16329,
+   "sha256": "7c9f4234589c0d4dfcb475183f3f3ed3952a14d8b5193b10af616c6ad04fc79e"
+  },
+  "test/game-version.test.mjs": {
+   "bytes": 2421,
+   "sha256": "256528498501c0f2c7f68aed34fb8c9ecae47ed79a9c126b9f8facb70cd10721"
+  },
+  "test/pull-list.test.mjs": {
+   "bytes": 1150,
+   "sha256": "9b76831227f797127cc94b9c240cc4f6dd8de970d4c1104491d98e7109efda1b"
+  },
+  "test/raid-buffs.test.mjs": {
+   "bytes": 3419,
+   "sha256": "f0884fbff8f3e451aa8d24bff5b02862e4b7d52cb8ac46ef425ed01808a8603e"
+  },
+  "test/raid-markers.test.mjs": {
+   "bytes": 1774,
+   "sha256": "ee29234f5388b8e9670dce86e823b5df83c1e3c952287c7204fdb618d55d41ce"
+  },
+  "test/ring-check.js": {
+   "bytes": 1573,
+   "sha256": "0328b80e6cf0c8825348881410397b2dda88b0c95a4f67009a2322531522a515"
+  },
+  "test/worker.test.mjs": {
+   "bytes": 8005,
+   "sha256": "efd0e88595d5e26a72d0ba47114ff639b6d09a41c977ecadd5aa7f2bb415c21b"
+  },
+  "tsconfig.json": {
+   "bytes": 368,
+   "sha256": "d484ce6df883d111f1739ef499039be8e6b49fb96e2c24784e8d6b1ac3a6eb63"
+  },
+  "vite.config.ts": {
+   "bytes": 510,
+   "sha256": "c9b817d5facb3013d9bb6c1c2d7c606e23816c967f080057a4eabd17e8577ddf"
+  },
+  "worker/claude-fix-task.md": {
+   "bytes": 1873,
+   "sha256": "fde88d028973548b3a3bb508e5a1c4b52cd30af05b6bee19deb55fc7e63755f0"
+  },
+  "worker/claude-task.md": {
+   "bytes": 1892,
+   "sha256": "137facb38f3c5e5eba4f280780872680f65bb35835d0080ac02ada5b6a04e47d"
+  },
+  "worker/gateway.ts": {
+   "bytes": 8183,
+   "sha256": "8f037aee3aecc0c58fa1f5789374843fcd58abe9ec4f452248a72c44a8047bb9"
+  },
+  "worker/inbox.ts": {
+   "bytes": 3510,
+   "sha256": "ed921ad7c95b2eeb01e6dabb1dfb6d52a1ecca76bbc15f9fd8d18abf8ed55b6e"
+  },
+  "worker/index.ts": {
+   "bytes": 7065,
+   "sha256": "4e732f60ea06cd77c8726ce4280c13da25cb1f45975126f99eedfd51d3d14d1f"
+  },
+  "worker/runs.ts": {
+   "bytes": 11130,
+   "sha256": "c0dfd53078a488b2cd84600582dc8ecc4c9f3f1fc196dea4685d924eb5ac296d"
+  },
+  "worker/shared.ts": {
+   "bytes": 2056,
+   "sha256": "f4fddb6fb27dcb0069bbab088dac1f9656575c3d8064da3517fb48fb973af09f"
+  },
+  "worker/tsconfig.json": {
+   "bytes": 126,
+   "sha256": "9f49ee8adba4face818315ddc1a37c044aa150bdcea2bd05356c9a6ef1975456"
+  },
+  "worker/wcl.ts": {
+   "bytes": 5308,
+   "sha256": "edc46fcd2be5317da6459d5784fcc3263d2e7862382fe8cf2c80e126a69fbb40"
+  },
+  "wrangler.jsonc": {
+   "bytes": 1413,
+   "sha256": "b25a24bfe88e4f4ef74747aa67c127a53398ee67f45e7c891a66956c62dbf42f"
+  }
+ },
+ "last_changed_utc": "2026-12-22T19:57:00Z",
+ "source": "https://github.com/aronbodogai/AnalyzeForever",
+ "total_bytes": 24129767,
+ "upstream_commit": {
+  "date": "2026-12-22T18:46:36Z",
+  "message": "Merge pull request #12 from aronbodogai/replay-zone",
+  "sha": "91ce3a02bc27cfa7f1bc217a19ba9ddf874145e2"
+ }
+}

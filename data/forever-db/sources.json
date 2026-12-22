@@ -1,0 +1,83 @@
+[
+ {
+  "name": "questie",
+  "title": "QuestieDB (WoW Forever)",
+  "repo": "Questie/QuestieDB",
+  "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
+  "forever": true
+ },
+ {
+  "name": "vmangos",
+  "title": "VMaNGOS world database",
+  "repo": "vmangos/core",
+  "release": "db_latest",
+  "licence": "GPL-2.0-or-later"
+ },
+ {
+  "name": "cmangos",
+  "title": "cMaNGOS classic-db",
+  "repo": "cmangos/classic-db",
+  "licence": "GPL-3.0"
+ },
+ {
+  "name": "pfquest",
+  "title": "pfQuest database",
+  "repo": "shagu/pfQuest",
+  "licence": "MIT"
+ },
+ {
+  "name": "client",
+  "title": "WoW Forever client tables (wago.tools CSV, via AllTheThings)",
+  "repo": "ATTWoWAddon/AllTheThings",
+  "licence": "Blizzard Entertainment's game data",
+  "forever": true
+ },
+ {
+  "name": "att",
+  "title": "AllTheThings (WoW Forever database)",
+  "repo": "ATTWoWAddon/AllTheThings",
+  "licence": "MIT",
+  "forever": true
+ },
+ {
+  "name": "legacy",
+  "title": "LegacyForever",
+  "repo": "cjber/legacy-forever",
+  "licence": "GPL-3.0-or-later",
+  "forever": true
+ },
+ {
+  "name": "spf",
+  "title": "Shortest Path Forever",
+  "repo": "cjber/shortest-path-forever",
+  "licence": "GPL-3.0-or-later",
+  "forever": true
+ },
+ {
+  "name": "droptables",
+  "title": "Drop Tables (WoW Forever loot counts)",
+  "repo": "valcheffnet/DropTables",
+  "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
+  "forever": true
+ },
+ {
+  "name": "terrain",
+  "title": "WoW Forever client terrain (zone borders)",
+  "repo": "wago.tools (client files by file ID)",
+  "licence": "game data; method after OpenMap (MIT)",
+  "forever": true
+ },
+ {
+  "name": "inflight",
+  "title": "InFlight Taxi Timer - built-in flight times (Classic Era + WoW Forever)",
+  "repo": "LudiusMaximus/InFlight",
+  "licence": "MIT"
+ },
+ {
+  "name": "kovarel",
+  "title": "Kovarel - WoW Forever reputation reference (used with permission)",
+  "repo": "https://kovarel.com/wow-forever/factions",
+  "licence": "used with Kovarel's permission; game facts are Blizzard's",
+  "forever": true
+ }
+]

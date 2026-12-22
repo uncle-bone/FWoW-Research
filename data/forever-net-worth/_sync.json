@@ -1,0 +1,206 @@
+{
+ "branch": "master",
+ "file_count": 48,
+ "files": {
+  ".env.example": {
+   "bytes": 479,
+   "sha256": "72671e8c5d7ef527b54730c180706c0a52d8d0c6ac29bef0bd565dbd9462a6ad"
+  },
+  ".github/CODEOWNERS": {
+   "bytes": 11,
+   "sha256": "8a6e1f83af3b65c9a0fec2574045e740201437722598ce988bf5fa9a67d60913"
+  },
+  ".github/ISSUE_TEMPLATE/bug.yml": {
+   "bytes": 761,
+   "sha256": "fce222c102c6d34ff39afc0c0e87d392f396634f910386c456a2ffa0e1b167f5"
+  },
+  ".github/ISSUE_TEMPLATE/config.yml": {
+   "bytes": 176,
+   "sha256": "9af071df0ba82b7c0b67a9cb1a4562c6d2be9b5079839bd2a296accb5212f3c3"
+  },
+  ".github/ISSUE_TEMPLATE/data-fix.yml": {
+   "bytes": 864,
+   "sha256": "893d1a6521063fa24c8d44b8406b45eff5db8cef7f4ad04d9b54fbf9e2ccfea9"
+  },
+  ".github/dependabot.yml": {
+   "bytes": 194,
+   "sha256": "277fc50cc80e192313f18832a4b3849544b02d0b14a1d69a82502bc7c4d8f28e"
+  },
+  ".github/pull_request_template.md": {
+   "bytes": 358,
+   "sha256": "3631ec25811874e2f818798e595d4603e790b4c4cbec4f7acfcfbfe497f324d6"
+  },
+  ".github/workflows/docker-publish.yml": {
+   "bytes": 1177,
+   "sha256": "48d488701c8dca74ea4f8ee43653025ed71ad74b72def2bae4d4572279f84675"
+  },
+  ".github/workflows/test.yml": {
+   "bytes": 515,
+   "sha256": "6038e9b3621ae184c17d4f088755725e144ef5ec1f9b98c555a685303f7bcc26"
+  },
+  ".gitignore": {
+   "bytes": 234,
+   "sha256": "5dff6ba90b9b52f4f8b5fa4913da7602a1a224fad8f0d5c36a97cdd5919ffa7d"
+  },
+  "CHANGELOG.md": {
+   "bytes": 11461,
+   "sha256": "b4ebed7423a36e0440055721bc722426fd8fd47504a1c6267232e280640b54b4"
+  },
+  "CLAUDE.md": {
+   "bytes": 11921,
+   "sha256": "eee89d9f9fdaa16e3d62a336167f376928017a303aa275ebf0f813799def2218"
+  },
+  "CODE_OF_CONDUCT.md": {
+   "bytes": 620,
+   "sha256": "ca86404d1303aa1b7cff54863fb3021a928c75723f3c5a8fd26f81d0abbe9fa9"
+  },
+  "CONTRIBUTING.md": {
+   "bytes": 2138,
+   "sha256": "e5e54efeb928390d5c88d84e0e5cbb1ff9c0e6eeb0bb375dc9d19e65c271199a"
+  },
+  "Dockerfile": {
+   "bytes": 376,
+   "sha256": "ca3afe0d8c878a46943eadebce379a268348c522eebf381502ecb85e70a84d4d"
+  },
+  "LICENSE": {
+   "bytes": 4608,
+   "sha256": "a87fb3098a4032812d66aeee30fe3bf5619fe5a1271b8d18844bcf84533b5831"
+  },
+  "README.md": {
+   "bytes": 5229,
+   "sha256": "3dd4f0eddf34e1d421388331f27fa012c392084ceec95583aac1baf18ebf9449"
+  },
+  "SECURITY.md": {
+   "bytes": 491,
+   "sha256": "40e34cd7ab5b8586d5c2534c73f59ea120dbec1efa79dc579e5f3904a3d9e4a2"
+  },
+  "VERSION": {
+   "bytes": 6,
+   "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+  },
+  "docker-compose.yml": {
+   "bytes": 315,
+   "sha256": "55fddb5ff3110f3c84c47262cd6d704fb3d7745c3a52febfe2863ea9a424b1aa"
+  },
+  "docs/model.md": {
+   "bytes": 17749,
+   "sha256": "8b2188f759d25012c08d9108bb35d18b6c430ab83a3d51646a4e252fbec11874"
+  },
+  "package-lock.json": {
+   "bytes": 13461,
+   "sha256": "9420fb0bbcc810acb8f5539852a84c40fd82eb05984a3442c7f3643fc73be8ff"
+  },
+  "package.json": {
+   "bytes": 480,
+   "sha256": "27c012140b2ea75cf58f5e650857b20831caabfa09ded2773c77fd82abc70494"
+  },
+  "public/analysis.js": {
+   "bytes": 16656,
+   "sha256": "19f46a9753fa2967ead684d9c9116d2ae67603d740c6ef8375a8f36ae9bf1f2b"
+  },
+  "public/index.html": {
+   "bytes": 108199,
+   "sha256": "9cac824da6e761b6d2ddc7ee6d3c93762f7fd01113e4b5356ed9848c6cd3cad2"
+  },
+  "public/log.html": {
+   "bytes": 21606,
+   "sha256": "5ee59007bc0d780c8a5f28323194f179e03cfcc0e04058896f60ab0c7693c2c9"
+  },
+  "public/og.png": {
+   "bytes": 479579,
+   "sha256": "877f2debbdd95bf66a654d655b984427df87287384d5cb225292bfa5748ba3e9"
+  },
+  "public/privacy.html": {
+   "bytes": 3144,
+   "sha256": "100c3d8c4fd018b6de46e7209c883030d602ca6b96cf43dd1e5780f6c5dfff53"
+  },
+  "public/robots.txt": {
+   "bytes": 81,
+   "sha256": "e959a6e6a1b10ec33a810cd62a071b36f75be260bd215741d507af00cfbc8485"
+  },
+  "public/sitemap.xml": {
+   "bytes": 400,
+   "sha256": "b7579abc1f9f760f0f5999ff743cff57d097ff90371ed488649d001441eda35a"
+  },
+  "scripts/check-buffs.js": {
+   "bytes": 1235,
+   "sha256": "803b819f3e6e84df83b033e0e426219207752f760ea4c10ee0ba01721584bbad"
+  },
+  "scripts/refresh-dps.js": {
+   "bytes": 13461,
+   "sha256": "c6a57084ba995d71a74cd0a911bb01d514d81a4e6b34d8eadf5a0e8fb5adccc6"
+  },
+  "scripts/save-fight.js": {
+   "bytes": 1252,
+   "sha256": "512cd693e95671d733728454bd1a47c4338039e0c2692e3655b872ded0cad47a"
+  },
+  "server.js": {
+   "bytes": 10535,
+   "sha256": "b695d1c9074030c034d30f3a418dbf0b98dd7fb3ee28269802a6cbdc632f23be"
+  },
+  "test/buffs.test.js": {
+   "bytes": 361,
+   "sha256": "2dcc5b0411242a20e76d6dce5130514320a51d8f1fda332522d9948c7c5a3be9"
+  },
+  "test/calculator.test.js": {
+   "bytes": 9963,
+   "sha256": "bd2a19908d0a29b4c9df37096a39220a8b0f4f44d41635e130a18880f868ed4b"
+  },
+  "test/fight.js": {
+   "bytes": 3605,
+   "sha256": "ed54804ed1b6f8643e9bb3259cf4bea0f7c63be002d57c31134fe9c677ec4de8"
+  },
+  "test/fixtures/calculator-totals.json": {
+   "bytes": 561,
+   "sha256": "f25d43a1cad64ff507e1d4d521afa72ff64cd1681c5f072870323e17d85e7568"
+  },
+  "test/fixtures/fight-ZV3m82wGgCbQyx9A-1.json": {
+   "bytes": 529,
+   "sha256": "bb010d6ca5da02cd47bc89271f2cd5379b3cef83b3ae6ae94761d9fccdd44056"
+  },
+  "test/fixtures/fight-hLj7AYdk19FyZJKX-4.json": {
+   "bytes": 520,
+   "sha256": "8dbf7d8d05edb823f4cc335fc34aa234e419d369eabee28c1235432ce12da992"
+  },
+  "test/fixtures/fight-pVFc1zkCqPQmZ6A8-7.json": {
+   "bytes": 289,
+   "sha256": "10e6da8d35c8fc1013e90a4fa4d744b4440fb688f27c316d3c4142b5426c1592"
+  },
+  "test/fixtures/fights/README.md": {
+   "bytes": 466,
+   "sha256": "f00de130cfbebfb75e0c5720b7e114b5a2f0fcd70926018293e0d212de5346cd"
+  },
+  "test/fixtures/fights/ZV3m82wGgCbQyx9A-1.json.gz": {
+   "bytes": 62429,
+   "sha256": "393832a840bc7cba3c7fa0873dcb714bfc0d8686222df1cc132183eb2f98fc0f"
+  },
+  "test/fixtures/fights/hLj7AYdk19FyZJKX-4.json.gz": {
+   "bytes": 222515,
+   "sha256": "10bd6f403cf53c55fb9743cb715ff917fdcb45d5f712ee9ebac8085fe3dc72a9"
+  },
+  "test/fixtures/fights/pVFc1zkCqPQmZ6A8-7.json.gz": {
+   "bytes": 26104,
+   "sha256": "aeaa54fa73a38acda7f8594a6de5ae707db9395a804297badeb6eb48fbb01d11"
+  },
+  "test/fixtures/log-synthetic.json": {
+   "bytes": 1146,
+   "sha256": "e6e1ee793abf871481d907ffee88756e43de3e07ed1c0c87f3a509402c75d237"
+  },
+  "test/helpers.js": {
+   "bytes": 2914,
+   "sha256": "33c6abdb6f3457f30cae42edb8fbc1d0eff6c4ad267d974258de30d2ebd244ce"
+  },
+  "test/log.test.js": {
+   "bytes": 8304,
+   "sha256": "8eabdba2e422ba8abfd5570a4c6abfead9a29395c67b31a18c5086ab78c5511f"
+  }
+ },
+ "last_changed_utc": "2026-12-22T19:57:01Z",
+ "source": "https://github.com/grizmin/forever-net-worth",
+ "total_bytes": 1069478,
+ "upstream_commit": {
+  "date": "2026-12-20T17:17:45Z",
+  "message": "Spec chart opens on the damage meter with others' buffs in the giver's colour; Net worth button",
+  "sha": "0f991eb1054b662a3bd130baf9ad34cef34ec1e66f8d374c2897d060a1b83deb"
+ }
+}

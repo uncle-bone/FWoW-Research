@@ -1,0 +1,6416 @@
+{
+ "approached": {
+  "1617": {
+   "name": "Silverleaf",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4923,
+     "mapY": 0.372,
+     "uiMap": 2521,
+     "worldX": 3576.6,
+     "worldY": 1492.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3794,
+     "mapY": 0.2931,
+     "uiMap": 2521,
+     "worldX": 3869.3,
+     "worldY": 2120.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3806,
+     "mapY": 0.2922,
+     "uiMap": 2521,
+     "worldX": 3872.6,
+     "worldY": 2114.3
+    }
+   ],
+   "sources": 1,
+   "times": 4
+  },
+  "1618": {
+   "name": "Peacebloom",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4207,
+     "mapY": 0.5623,
+     "uiMap": 2521,
+     "worldX": 2871.2,
+     "worldY": 1891
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4227,
+     "mapY": 0.4624,
+     "uiMap": 2521,
+     "worldX": 3241.5,
+     "worldY": 1879.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4259,
+     "mapY": 0.41,
+     "uiMap": 2521,
+     "worldX": 3435.8,
+     "worldY": 1862
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4274,
+     "mapY": 0.4093,
+     "uiMap": 2521,
+     "worldX": 3438.6,
+     "worldY": 1853.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4405,
+     "mapY": 0.2801,
+     "uiMap": 2521,
+     "worldX": 3917.7,
+     "worldY": 1780.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4421,
+     "mapY": 0.2798,
+     "uiMap": 2521,
+     "worldX": 3918.8,
+     "worldY": 1771.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4393,
+     "mapY": 0.2793,
+     "uiMap": 2521,
+     "worldX": 3920.4,
+     "worldY": 1787.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.443,
+     "mapY": 0.2781,
+     "uiMap": 2521,
+     "worldX": 3924.9,
+     "worldY": 1767.3
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4727,
+     "mapY": 0.2169,
+     "uiMap": 2521,
+     "worldX": 4151.7,
+     "worldY": 1601.8
+    }
+   ],
+   "sources": 1,
+   "times": 10
+  },
+  "1619": {
+   "name": "Earthroot",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4529,
+     "mapY": 0.5576,
+     "uiMap": 2521,
+     "worldX": 2888.3,
+     "worldY": 1712.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4869,
+     "mapY": 0.5554,
+     "uiMap": 2521,
+     "worldX": 2896.7,
+     "worldY": 1522.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4877,
+     "mapY": 0.5543,
+     "uiMap": 2521,
+     "worldX": 2900.6,
+     "worldY": 1518.3
+    }
+   ],
+   "sources": 1,
+   "times": 3
+  },
+  "1620": {
+   "name": "Mageroyal",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5221,
+     "mapY": 0.5462,
+     "uiMap": 1414,
+     "worldX": -600.6,
+     "worldY": -2146.9
+    },
+    {
+     "instance": 1,
+     "mapX": 0.5223,
+     "mapY": 0.5461,
+     "uiMap": 1414,
+     "worldX": -597.4,
+     "worldY": -2153.7
+    }
+   ],
+   "sources": 1,
+   "times": 2
+  },
+  "1622": {
+   "name": "Bruiseweed",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5188,
+     "mapY": 0.5484,
+     "uiMap": 1414,
+     "worldX": -654.4,
+     "worldY": -2023.8
+    },
+    {
+     "instance": 1,
+     "mapX": 0.5187,
+     "mapY": 0.5482,
+     "uiMap": 1414,
+     "worldX": -649.5,
+     "worldY": -2021.7
+    }
+   ],
+   "sources": 1,
+   "times": 3
+  },
+  "1731": {
+   "name": "Copper Vein",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4755,
+     "mapY": 0.7038,
+     "uiMap": 2521,
+     "worldX": 2346.2,
+     "worldY": 1586.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4759,
+     "mapY": 0.7017,
+     "uiMap": 2521,
+     "worldX": 2354.2,
+     "worldY": 1584.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4526,
+     "mapY": 0.6592,
+     "uiMap": 2521,
+     "worldX": 2511.9,
+     "worldY": 1713.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.453,
+     "mapY": 0.6572,
+     "uiMap": 2521,
+     "worldX": 2519.1,
+     "worldY": 1711.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4671,
+     "mapY": 0.6027,
+     "uiMap": 2521,
+     "worldX": 2721.4,
+     "worldY": 1632.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4657,
+     "mapY": 0.6018,
+     "uiMap": 2521,
+     "worldX": 2724.6,
+     "worldY": 1640.7
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4897,
+     "mapY": 0.5939,
+     "uiMap": 2521,
+     "worldX": 2753.8,
+     "worldY": 1507.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.491,
+     "mapY": 0.5935,
+     "uiMap": 2521,
+     "worldX": 2755.2,
+     "worldY": 1500.3
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4592,
+     "mapY": 0.5924,
+     "uiMap": 2521,
+     "worldX": 2759.3,
+     "worldY": 1676.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4895,
+     "mapY": 0.5901,
+     "uiMap": 2521,
+     "worldX": 2768.1,
+     "worldY": 1508.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4746,
+     "mapY": 0.581,
+     "uiMap": 2521,
+     "worldX": 2801.5,
+     "worldY": 1591.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4754,
+     "mapY": 0.5793,
+     "uiMap": 2521,
+     "worldX": 2808,
+     "worldY": 1586.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4538,
+     "mapY": 0.5524,
+     "uiMap": 2521,
+     "worldX": 2907.8,
+     "worldY": 1707
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4538,
+     "mapY": 0.5508,
+     "uiMap": 2521,
+     "worldX": 2913.7,
+     "worldY": 1707.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4535,
+     "mapY": 0.55,
+     "uiMap": 2521,
+     "worldX": 2916.7,
+     "worldY": 1708.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.472,
+     "mapY": 0.5493,
+     "uiMap": 2521,
+     "worldX": 2919.2,
+     "worldY": 1605.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4702,
+     "mapY": 0.5492,
+     "uiMap": 2521,
+     "worldX": 2919.5,
+     "worldY": 1615.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.47,
+     "mapY": 0.5472,
+     "uiMap": 2521,
+     "worldX": 2927.1,
+     "worldY": 1616.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3717,
+     "mapY": 0.5428,
+     "uiMap": 2521,
+     "worldX": 2943.5,
+     "worldY": 2163.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3712,
+     "mapY": 0.541,
+     "uiMap": 2521,
+     "worldX": 2950.1,
+     "worldY": 2166.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.37,
+     "mapY": 0.5242,
+     "uiMap": 2521,
+     "worldX": 3012.3,
+     "worldY": 2172.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3699,
+     "mapY": 0.5221,
+     "uiMap": 2521,
+     "worldX": 3020.1,
+     "worldY": 2173.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4284,
+     "mapY": 0.5214,
+     "uiMap": 2521,
+     "worldX": 3022.7,
+     "worldY": 1848.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3697,
+     "mapY": 0.5206,
+     "uiMap": 2521,
+     "worldX": 3025.7,
+     "worldY": 2174.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4286,
+     "mapY": 0.5205,
+     "uiMap": 2521,
+     "worldX": 3026,
+     "worldY": 1847.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4289,
+     "mapY": 0.5193,
+     "uiMap": 2521,
+     "worldX": 3030.4,
+     "worldY": 1845.7
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4448,
+     "mapY": 0.4934,
+     "uiMap": 2521,
+     "worldX": 3126.4,
+     "worldY": 1756.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4448,
+     "mapY": 0.4915,
+     "uiMap": 2521,
+     "worldX": 3133.6,
+     "worldY": 1756.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4379,
+     "mapY": 0.4889,
+     "uiMap": 2521,
+     "worldX": 3143.1,
+     "worldY": 1795.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4379,
+     "mapY": 0.4874,
+     "uiMap": 2521,
+     "worldX": 3148.6,
+     "worldY": 1795.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4376,
+     "mapY": 0.4848,
+     "uiMap": 2521,
+     "worldX": 3158.3,
+     "worldY": 1797.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4383,
+     "mapY": 0.4846,
+     "uiMap": 2521,
+     "worldX": 3159.3,
+     "worldY": 1793
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4383,
+     "mapY": 0.4834,
+     "uiMap": 2521,
+     "worldX": 3163.7,
+     "worldY": 1793.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4629,
+     "mapY": 0.4649,
+     "uiMap": 2521,
+     "worldX": 3232.3,
+     "worldY": 1656.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4626,
+     "mapY": 0.4634,
+     "uiMap": 2521,
+     "worldX": 3237.7,
+     "worldY": 1657.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4633,
+     "mapY": 0.4631,
+     "uiMap": 2521,
+     "worldX": 3239,
+     "worldY": 1654.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4643,
+     "mapY": 0.4621,
+     "uiMap": 2521,
+     "worldX": 3242.7,
+     "worldY": 1648.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4646,
+     "mapY": 0.4598,
+     "uiMap": 2521,
+     "worldX": 3251,
+     "worldY": 1646.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4659,
+     "mapY": 0.4573,
+     "uiMap": 2521,
+     "worldX": 3260.3,
+     "worldY": 1639.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4963,
+     "mapY": 0.3914,
+     "uiMap": 2521,
+     "worldX": 3504.8,
+     "worldY": 1470.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4956,
+     "mapY": 0.3896,
+     "uiMap": 2521,
+     "worldX": 3511.6,
+     "worldY": 1474.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4497,
+     "mapY": 0.3575,
+     "uiMap": 2521,
+     "worldX": 3630.6,
+     "worldY": 1730.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4491,
+     "mapY": 0.3558,
+     "uiMap": 2521,
+     "worldX": 3636.9,
+     "worldY": 1733.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4589,
+     "mapY": 0.2927,
+     "uiMap": 2521,
+     "worldX": 3870.9,
+     "worldY": 1678.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4574,
+     "mapY": 0.2916,
+     "uiMap": 2521,
+     "worldX": 3874.8,
+     "worldY": 1686.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4538,
+     "mapY": 0.2911,
+     "uiMap": 2521,
+     "worldX": 3876.9,
+     "worldY": 1706.9
+    }
+   ],
+   "sources": 1,
+   "times": 143
+  },
+  "3658": {
+   "name": "Water Barrel",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4989,
+     "mapY": 0.5623,
+     "uiMap": 2521,
+     "worldX": 2871.1,
+     "worldY": 1455.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4992,
+     "mapY": 0.5614,
+     "uiMap": 2521,
+     "worldX": 2874.3,
+     "worldY": 1454.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4959,
+     "mapY": 0.5602,
+     "uiMap": 2521,
+     "worldX": 2878.8,
+     "worldY": 1472.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.5068,
+     "mapY": 0.3432,
+     "uiMap": 2521,
+     "worldX": 3683.4,
+     "worldY": 1412.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.506,
+     "mapY": 0.3423,
+     "uiMap": 2521,
+     "worldX": 3686.9,
+     "worldY": 1416.5
+    }
+   ],
+   "sources": 1,
+   "times": 15
+  },
+  "3726": {
+   "name": "Earthroot",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.424,
+     "mapY": 0.1923,
+     "uiMap": 1413,
+     "worldX": 313.3,
+     "worldY": -1673.5
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4236,
+     "mapY": 0.1913,
+     "uiMap": 1413,
+     "worldX": 320.3,
+     "worldY": -1669.7
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4186,
+     "mapY": 0.1698,
+     "uiMap": 1413,
+     "worldX": 465.4,
+     "worldY": -1619.1
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4185,
+     "mapY": 0.1689,
+     "uiMap": 1413,
+     "worldX": 471.4,
+     "worldY": -1617.6
+    }
+   ],
+   "sources": 1,
+   "times": 8
+  },
+  "13891": {
+   "name": "Serpentbloom",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5215,
+     "mapY": 0.546,
+     "uiMap": 1414,
+     "worldX": -594.4,
+     "worldY": -2123.6
+    },
+    {
+     "instance": 1,
+     "mapX": 0.5213,
+     "mapY": 0.5458,
+     "uiMap": 1414,
+     "worldX": -591.5,
+     "worldY": -2117.4
+    }
+   ],
+   "sources": 1,
+   "times": 3
+  },
+  "143982": {
+   "name": "Mailbox",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5188,
+     "mapY": 0.3041,
+     "uiMap": 1413,
+     "worldX": -441.8,
+     "worldY": -2634.5
+    },
+    {
+     "instance": 1,
+     "mapX": 0.5204,
+     "mapY": 0.3034,
+     "uiMap": 1413,
+     "worldX": -437.4,
+     "worldY": -2650.9
+    },
+    {
+     "instance": 1,
+     "mapX": 0.5204,
+     "mapY": 0.3022,
+     "uiMap": 1413,
+     "worldX": -429.2,
+     "worldY": -2650.3
+    }
+   ],
+   "sources": 1,
+   "times": 5
+  },
+  "143985": {
+   "name": "Mailbox",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4483,
+     "mapY": 0.6075,
+     "uiMap": 1456,
+     "worldX": -1272.7,
+     "worldY": 48.8
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4473,
+     "mapY": 0.603,
+     "uiMap": 1456,
+     "worldX": -1269.6,
+     "worldY": 49.8
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4391,
+     "mapY": 0.6003,
+     "uiMap": 1456,
+     "worldX": -1267.7,
+     "worldY": 58.4
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4516,
+     "mapY": 0.5909,
+     "uiMap": 1456,
+     "worldX": -1261.2,
+     "worldY": 45.3
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4489,
+     "mapY": 0.5891,
+     "uiMap": 1456,
+     "worldX": -1259.9,
+     "worldY": 48.1
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4577,
+     "mapY": 0.5877,
+     "uiMap": 1456,
+     "worldX": -1259,
+     "worldY": 38.9
+    },
+    {
+     "instance": 1,
+     "mapX": 0.465,
+     "mapY": 0.5856,
+     "uiMap": 1456,
+     "worldX": -1257.5,
+     "worldY": 31.3
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4456,
+     "mapY": 0.5753,
+     "uiMap": 1456,
+     "worldX": -1250.3,
+     "worldY": 51.6
+    }
+   ],
+   "sources": 1,
+   "times": 36
+  },
+  "177207": {
+   "name": "Mists of Dawn",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.7533,
+     "mapY": 0.2825,
+     "uiMap": 1456,
+     "worldX": -1046.6,
+     "worldY": -269.6
+    },
+    {
+     "instance": 1,
+     "mapX": 0.7591,
+     "mapY": 0.2784,
+     "uiMap": 1456,
+     "worldX": -1043.8,
+     "worldY": -275.6
+    }
+   ],
+   "sources": 1,
+   "times": 5
+  },
+  "576179": {
+   "name": "Supply Cache",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4981,
+     "mapY": 0.5667,
+     "uiMap": 2521,
+     "worldX": 2854.7,
+     "worldY": 1460.3
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4981,
+     "mapY": 0.5659,
+     "uiMap": 2521,
+     "worldX": 2857.7,
+     "worldY": 1460.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4984,
+     "mapY": 0.5651,
+     "uiMap": 2521,
+     "worldX": 2860.8,
+     "worldY": 1458.7
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4984,
+     "mapY": 0.5632,
+     "uiMap": 2521,
+     "worldX": 2867.8,
+     "worldY": 1458.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4989,
+     "mapY": 0.5613,
+     "uiMap": 2521,
+     "worldX": 2874.9,
+     "worldY": 1456.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4951,
+     "mapY": 0.5588,
+     "uiMap": 2521,
+     "worldX": 2883.9,
+     "worldY": 1477.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4948,
+     "mapY": 0.5455,
+     "uiMap": 2521,
+     "worldX": 2933.5,
+     "worldY": 1479.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.495,
+     "mapY": 0.5433,
+     "uiMap": 2521,
+     "worldX": 2941.5,
+     "worldY": 1477.6
+    }
+   ],
+   "sources": 1,
+   "times": 15
+  },
+  "610954": {
+   "name": "Bounty Available: Vulgara the Insatiable!",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4319,
+     "mapY": 0.4615,
+     "uiMap": 2521,
+     "worldX": 3245,
+     "worldY": 1828.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4329,
+     "mapY": 0.4601,
+     "uiMap": 2521,
+     "worldX": 3250.2,
+     "worldY": 1823.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4333,
+     "mapY": 0.4593,
+     "uiMap": 2521,
+     "worldX": 3253,
+     "worldY": 1821.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4333,
+     "mapY": 0.4549,
+     "uiMap": 2521,
+     "worldX": 3269.5,
+     "worldY": 1820.8
+    }
+   ],
+   "sources": 1,
+   "times": 6
+  },
+  "612275": {
+   "name": "Chair",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5189,
+     "mapY": 0.3058,
+     "uiMap": 1413,
+     "worldX": -453.8,
+     "worldY": -2635
+    }
+   ],
+   "sources": 1,
+   "times": 1
+  },
+  "613286": {
+   "name": "Raw Windstone",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4789,
+     "mapY": 0.2939,
+     "uiMap": 2521,
+     "worldX": 3866.2,
+     "worldY": 1567.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4805,
+     "mapY": 0.2937,
+     "uiMap": 2521,
+     "worldX": 3867.2,
+     "worldY": 1558.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.456,
+     "mapY": 0.2914,
+     "uiMap": 2521,
+     "worldX": 3875.7,
+     "worldY": 1694.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4543,
+     "mapY": 0.2911,
+     "uiMap": 2521,
+     "worldX": 3876.6,
+     "worldY": 1704
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4524,
+     "mapY": 0.2902,
+     "uiMap": 2521,
+     "worldX": 3880.1,
+     "worldY": 1714.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4513,
+     "mapY": 0.2889,
+     "uiMap": 2521,
+     "worldX": 3885,
+     "worldY": 1720.7
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4654,
+     "mapY": 0.2815,
+     "uiMap": 2521,
+     "worldX": 3912.2,
+     "worldY": 1642.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4668,
+     "mapY": 0.2804,
+     "uiMap": 2521,
+     "worldX": 3916.5,
+     "worldY": 1634.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4444,
+     "mapY": 0.2755,
+     "uiMap": 2521,
+     "worldX": 3934.5,
+     "worldY": 1759.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4435,
+     "mapY": 0.2739,
+     "uiMap": 2521,
+     "worldX": 3940.4,
+     "worldY": 1764.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4177,
+     "mapY": 0.2699,
+     "uiMap": 2521,
+     "worldX": 3955.5,
+     "worldY": 1908
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4164,
+     "mapY": 0.2697,
+     "uiMap": 2521,
+     "worldX": 3956,
+     "worldY": 1915.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4344,
+     "mapY": 0.2423,
+     "uiMap": 2521,
+     "worldX": 4057.7,
+     "worldY": 1815
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4332,
+     "mapY": 0.2415,
+     "uiMap": 2521,
+     "worldX": 4060.7,
+     "worldY": 1821.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4442,
+     "mapY": 0.2223,
+     "uiMap": 2521,
+     "worldX": 4132,
+     "worldY": 1760.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4427,
+     "mapY": 0.2223,
+     "uiMap": 2521,
+     "worldX": 4132,
+     "worldY": 1768.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4308,
+     "mapY": 0.2223,
+     "uiMap": 2521,
+     "worldX": 4132.1,
+     "worldY": 1834.8
+    }
+   ],
+   "sources": 1,
+   "times": 24
+  },
+  "616907": {
+   "name": "Windstone",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4177,
+     "mapY": 0.6235,
+     "uiMap": 2521,
+     "worldX": 2644.2,
+     "worldY": 1908
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4191,
+     "mapY": 0.623,
+     "uiMap": 2521,
+     "worldX": 2646,
+     "worldY": 1899.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4347,
+     "mapY": 0.4786,
+     "uiMap": 2521,
+     "worldX": 3181.3,
+     "worldY": 1813.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.435,
+     "mapY": 0.4764,
+     "uiMap": 2521,
+     "worldX": 3189.6,
+     "worldY": 1811.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4635,
+     "mapY": 0.3828,
+     "uiMap": 2521,
+     "worldX": 3536.9,
+     "worldY": 1652.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4741,
+     "mapY": 0.3635,
+     "uiMap": 2521,
+     "worldX": 3608.2,
+     "worldY": 1594.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4737,
+     "mapY": 0.3603,
+     "uiMap": 2521,
+     "worldX": 3620.1,
+     "worldY": 1596.1
+    }
+   ],
+   "sources": 1,
+   "times": 10
+  },
+  "617599": {
+   "name": "Sturdy Cage",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4314,
+     "mapY": 0.4631,
+     "uiMap": 2521,
+     "worldX": 3238.8,
+     "worldY": 1831.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4319,
+     "mapY": 0.4613,
+     "uiMap": 2521,
+     "worldX": 3245.6,
+     "worldY": 1828.9
+    }
+   ],
+   "sources": 1,
+   "times": 3
+  },
+  "617674": {
+   "name": "Arvensus Shadowsong",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4095,
+     "mapY": 0.6425,
+     "uiMap": 2521,
+     "worldX": 2573.5,
+     "worldY": 1953.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4112,
+     "mapY": 0.6376,
+     "uiMap": 2521,
+     "worldX": 2591.7,
+     "worldY": 1943.7
+    }
+   ],
+   "sources": 1,
+   "times": 3
+  },
+  "617675": {
+   "name": "Raani Windgazer",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4112,
+     "mapY": 0.6378,
+     "uiMap": 2521,
+     "worldX": 2591,
+     "worldY": 1944
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4115,
+     "mapY": 0.6366,
+     "uiMap": 2521,
+     "worldX": 2595.4,
+     "worldY": 1942
+    }
+   ],
+   "sources": 1,
+   "times": 3
+  },
+  "617839": {
+   "name": "Hippogryph Down",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.3609,
+     "mapY": 0.5412,
+     "uiMap": 2521,
+     "worldX": 2949.2,
+     "worldY": 2223.7
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3617,
+     "mapY": 0.5395,
+     "uiMap": 2521,
+     "worldX": 2955.5,
+     "worldY": 2219.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3912,
+     "mapY": 0.5392,
+     "uiMap": 2521,
+     "worldX": 2956.7,
+     "worldY": 2055.3
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3924,
+     "mapY": 0.5386,
+     "uiMap": 2521,
+     "worldX": 2958.8,
+     "worldY": 2048.7
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3898,
+     "mapY": 0.5343,
+     "uiMap": 2521,
+     "worldX": 2974.8,
+     "worldY": 2063
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3886,
+     "mapY": 0.5329,
+     "uiMap": 2521,
+     "worldX": 2980,
+     "worldY": 2069.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3684,
+     "mapY": 0.5316,
+     "uiMap": 2521,
+     "worldX": 2985.1,
+     "worldY": 2182.3
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3687,
+     "mapY": 0.5293,
+     "uiMap": 2521,
+     "worldX": 2993.5,
+     "worldY": 2180.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3692,
+     "mapY": 0.5237,
+     "uiMap": 2521,
+     "worldX": 3014.1,
+     "worldY": 2177.3
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3705,
+     "mapY": 0.5228,
+     "uiMap": 2521,
+     "worldX": 3017.7,
+     "worldY": 2170.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3857,
+     "mapY": 0.522,
+     "uiMap": 2521,
+     "worldX": 3020.6,
+     "worldY": 2085.7
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3854,
+     "mapY": 0.52,
+     "uiMap": 2521,
+     "worldX": 3028,
+     "worldY": 2087.3
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3795,
+     "mapY": 0.5138,
+     "uiMap": 2521,
+     "worldX": 3050.9,
+     "worldY": 2120.3
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3788,
+     "mapY": 0.512,
+     "uiMap": 2521,
+     "worldX": 3057.5,
+     "worldY": 2124.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3731,
+     "mapY": 0.5118,
+     "uiMap": 2521,
+     "worldX": 3058.4,
+     "worldY": 2155.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3744,
+     "mapY": 0.5113,
+     "uiMap": 2521,
+     "worldX": 3060,
+     "worldY": 2148.8
+    }
+   ],
+   "sources": 1,
+   "times": 24
+  },
+  "626752": {
+   "name": "Dented Chest",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4281,
+     "mapY": 0.5724,
+     "uiMap": 2521,
+     "worldX": 2833.6,
+     "worldY": 1849.7
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4269,
+     "mapY": 0.5697,
+     "uiMap": 2521,
+     "worldX": 2843.7,
+     "worldY": 1856.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4939,
+     "mapY": 0.5624,
+     "uiMap": 2521,
+     "worldX": 2870.8,
+     "worldY": 1484
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4947,
+     "mapY": 0.5617,
+     "uiMap": 2521,
+     "worldX": 2873.1,
+     "worldY": 1479.7
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4937,
+     "mapY": 0.5594,
+     "uiMap": 2521,
+     "worldX": 2881.9,
+     "worldY": 1484.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4951,
+     "mapY": 0.5588,
+     "uiMap": 2521,
+     "worldX": 2883.9,
+     "worldY": 1477.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4959,
+     "mapY": 0.558,
+     "uiMap": 2521,
+     "worldX": 2886.9,
+     "worldY": 1473
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3513,
+     "mapY": 0.5406,
+     "uiMap": 2521,
+     "worldX": 2951.5,
+     "worldY": 2277.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.3517,
+     "mapY": 0.5383,
+     "uiMap": 2521,
+     "worldX": 2960.1,
+     "worldY": 2275.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.5071,
+     "mapY": 0.3435,
+     "uiMap": 2521,
+     "worldX": 3682.4,
+     "worldY": 1410.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.5072,
+     "mapY": 0.3416,
+     "uiMap": 2521,
+     "worldX": 3689.3,
+     "worldY": 1409.9
+    }
+   ],
+   "sources": 1,
+   "times": 18
+  },
+  "652323": {
+   "name": "Mailbox",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4346,
+     "mapY": 0.4456,
+     "uiMap": 2521,
+     "worldX": 3304,
+     "worldY": 1814
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4355,
+     "mapY": 0.4442,
+     "uiMap": 2521,
+     "worldX": 3309,
+     "worldY": 1808.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4309,
+     "mapY": 0.4434,
+     "uiMap": 2521,
+     "worldX": 3311.9,
+     "worldY": 1834.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4341,
+     "mapY": 0.4431,
+     "uiMap": 2521,
+     "worldX": 3313,
+     "worldY": 1816.6
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4321,
+     "mapY": 0.4425,
+     "uiMap": 2521,
+     "worldX": 3315.4,
+     "worldY": 1827.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4331,
+     "mapY": 0.4401,
+     "uiMap": 2521,
+     "worldX": 3324.3,
+     "worldY": 1822.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.433,
+     "mapY": 0.4393,
+     "uiMap": 2521,
+     "worldX": 3327.3,
+     "worldY": 1822.9
+    }
+   ],
+   "sources": 1,
+   "times": 17
+  },
+  "652324": {
+   "name": "Mailbox",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6222,
+     "mapY": 0.7397,
+     "uiMap": 2521,
+     "worldX": 2213.2,
+     "worldY": 770.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.6217,
+     "mapY": 0.7386,
+     "uiMap": 2521,
+     "worldX": 2217.3,
+     "worldY": 772.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.622,
+     "mapY": 0.7366,
+     "uiMap": 2521,
+     "worldX": 2224.8,
+     "worldY": 771.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.6222,
+     "mapY": 0.7356,
+     "uiMap": 2521,
+     "worldX": 2228.2,
+     "worldY": 770.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.6221,
+     "mapY": 0.7348,
+     "uiMap": 2521,
+     "worldX": 2231.2,
+     "worldY": 770.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.6218,
+     "mapY": 0.7338,
+     "uiMap": 2521,
+     "worldX": 2235.1,
+     "worldY": 772.6
+    }
+   ],
+   "sources": 1,
+   "times": 15
+  },
+  "656399": {
+   "name": "Guild Vault",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4478,
+     "mapY": 0.5903,
+     "uiMap": 1456,
+     "worldX": -1260.8,
+     "worldY": 49.3
+    }
+   ],
+   "sources": 1,
+   "times": 2
+  },
+  "658837": {
+   "name": "The Shal'nan's Abdication",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4509,
+     "mapY": 0.4492,
+     "uiMap": 2521,
+     "worldX": 3290.3,
+     "worldY": 1723.2
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4519,
+     "mapY": 0.444,
+     "uiMap": 2521,
+     "worldX": 3309.8,
+     "worldY": 1717.7
+    }
+   ],
+   "sources": 1,
+   "times": 5
+  },
+  "658838": {
+   "name": "The Rebellion In Eldre'Thalas, Part 1",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4983,
+     "mapY": 0.5679,
+     "uiMap": 2521,
+     "worldX": 2850.3,
+     "worldY": 1459.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4984,
+     "mapY": 0.5629,
+     "uiMap": 2521,
+     "worldX": 2869,
+     "worldY": 1458.7
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4993,
+     "mapY": 0.561,
+     "uiMap": 2521,
+     "worldX": 2875.9,
+     "worldY": 1453.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4987,
+     "mapY": 0.5607,
+     "uiMap": 2521,
+     "worldX": 2877,
+     "worldY": 1457.3
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.498,
+     "mapY": 0.5606,
+     "uiMap": 2521,
+     "worldX": 2877.4,
+     "worldY": 1461.2
+    }
+   ],
+   "sources": 1,
+   "times": 10
+  },
+  "672821": {
+   "name": "Relic of the Fang",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.7239,
+     "mapY": 0.6614,
+     "uiMap": 1450,
+     "worldX": 7473.3,
+     "worldY": -3052.2
+    }
+   ],
+   "sources": 1,
+   "times": 2
+  },
+  "673093": {
+   "name": "Relic of the Claw",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.7527,
+     "mapY": 0.6709,
+     "uiMap": 1450,
+     "worldX": 7458.7,
+     "worldY": -3118.7
+    },
+    {
+     "instance": 1,
+     "mapX": 0.752,
+     "mapY": 0.6678,
+     "uiMap": 1450,
+     "worldX": 7463.5,
+     "worldY": -3117
+    }
+   ],
+   "sources": 1,
+   "times": 3
+  },
+  "673094": {
+   "name": "Relic of the Silent Shadow",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.7438,
+     "mapY": 0.657,
+     "uiMap": 1450,
+     "worldX": 7480.2,
+     "worldY": -3098.2
+    },
+    {
+     "instance": 1,
+     "mapX": 0.7451,
+     "mapY": 0.6526,
+     "uiMap": 1450,
+     "worldX": 7486.9,
+     "worldY": -3101.2
+    }
+   ],
+   "sources": 1,
+   "times": 7
+  },
+  "673394": {
+   "name": "Great Cat Spirit Statue",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.7223,
+     "mapY": 0.6273,
+     "uiMap": 1450,
+     "worldX": 7525.9,
+     "worldY": -3048.5
+    },
+    {
+     "instance": 1,
+     "mapX": 0.7172,
+     "mapY": 0.6191,
+     "uiMap": 1450,
+     "worldX": 7538.5,
+     "worldY": -3036.8
+    },
+    {
+     "instance": 1,
+     "mapX": 0.7153,
+     "mapY": 0.6178,
+     "uiMap": 1450,
+     "worldX": 7540.5,
+     "worldY": -3032.4
+    }
+   ],
+   "sources": 1,
+   "times": 6
+  }
+ },
+ "hidden": {},
+ "meta": {
+  "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+  "clientBuild": "1.60.1.70205",
+  "collectedOn": {
+   "first": "2026-10-22",
+   "last": "2026-10-23"
+  },
+  "dataset": "npcs",
+  "license": "CC BY 4.0",
+  "product": "wow_classic_beta",
+  "schemaVersion": 1,
+  "sources": 2
+ },
+ "npcs": {
+  "1568": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    5
+   ],
+   "name": "Undertaker Mordo",
+   "offers": {
+    "363": {
+     "title": "Rude Awakening"
+    }
+   },
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.3025,
+     "mapY": 0.7168,
+     "uiMap": 1420,
+     "worldX": 1678.1,
+     "worldY": 1666.3
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 0
+  },
+  "1569": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Shadow Priest Sarvis",
+   "offers": {
+    "364": {
+     "title": "The Mindless Ones"
+    },
+    "3099": {
+     "level": 1,
+     "title": "Tainted Scroll"
+    },
+    "3901": {
+     "level": 3,
+     "title": "Rattling the Rattlecages"
+    }
+   },
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.309,
+     "mapY": 0.6626,
+     "uiMap": 1420,
+     "worldX": 1841.4,
+     "worldY": 1637
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "363": {
+     "level": 1,
+     "title": "Rude Awakening"
+    },
+    "364": {
+     "level": 2,
+     "title": "The Mindless Ones"
+    },
+    "3901": {
+     "level": 3,
+     "title": "Rattling the Rattlecages"
+    }
+   },
+   "windows": 4
+  },
+  "1661": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    3
+   ],
+   "name": "Novice Elreth",
+   "offers": {
+    "376": {
+     "title": "The Damned"
+    }
+   },
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.3091,
+     "mapY": 0.6614,
+     "uiMap": 1420,
+     "worldX": 1844.9,
+     "worldY": 1636.6
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 0
+  },
+  "2126": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Maximillion",
+   "options": {
+    "98050": {
+     "icon": 132058,
+     "name": "I submit myself for further training my master."
+    }
+   },
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.3096,
+     "mapY": 0.6627,
+     "uiMap": 1420,
+     "worldX": 1841.3,
+     "worldY": 1634.3
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "3099": {
+     "level": 1,
+     "title": "Tainted Scroll"
+    }
+   },
+   "windows": 3
+  },
+  "2140": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    18
+   ],
+   "name": "Edwin Harly",
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.4395,
+     "mapY": 0.4002,
+     "uiMap": 1421,
+     "worldX": 546.1,
+     "worldY": 1603.9
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "2995": {
+   "interactions": [
+    "Gossip",
+    "TaxiNode"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    55
+   ],
+   "name": "Tal",
+   "options": {
+    "98025": {
+     "icon": 132057,
+     "name": "I need a ride."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4667,
+     "mapY": 0.5011,
+     "uiMap": 1456,
+     "worldX": -1198.7,
+     "worldY": 29.5
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 4
+  },
+  "2997": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    30
+   ],
+   "name": "Jyn Stonehoof",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4142,
+     "mapY": 0.6225,
+     "uiMap": 1456,
+     "worldX": -1283.1,
+     "worldY": 84.4
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 2
+  },
+  "3005": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    30
+   ],
+   "name": "Mahu",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4369,
+     "mapY": 0.4502,
+     "uiMap": 1456,
+     "worldX": -1163.3,
+     "worldY": 60.7
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 8
+  },
+  "3007": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    46
+   ],
+   "name": "Una",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4195,
+     "mapY": 0.4272,
+     "uiMap": 1456,
+     "worldX": -1147.3,
+     "worldY": 78.8
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "3008": {
+   "interactions": [
+    "Gossip",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    24
+   ],
+   "name": "Mak",
+   "options": {
+    "96259": {
+     "icon": 132058,
+     "name": "Train me."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4237,
+     "mapY": 0.4329,
+     "uiMap": 1456,
+     "worldX": -1151.2,
+     "worldY": 74.4
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 3
+  },
+  "3012": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    30
+   ],
+   "name": "Nata Dawnstrider",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4507,
+     "mapY": 0.391,
+     "uiMap": 1456,
+     "worldX": -1122,
+     "worldY": 46.2
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "3015": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    30
+   ],
+   "name": "Kuna Thunderhorn",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4679,
+     "mapY": 0.4562,
+     "uiMap": 1456,
+     "worldX": -1167.5,
+     "worldY": 28.3
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "3029": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    40
+   ],
+   "name": "Sewa Mistrunner",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5625,
+     "mapY": 0.474,
+     "uiMap": 1456,
+     "worldX": -1179.9,
+     "worldY": -70.5
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "3033": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    50
+   ],
+   "name": "Turak Runetotem",
+   "offers": {
+    "98340": {
+     "level": 20,
+     "title": "The Great Cat Spirit"
+    }
+   },
+   "options": {
+    "95969": {
+     "icon": 132053,
+     "name": "I wish to unlearn my class or legacy talents."
+    },
+    "95970": {
+     "icon": 132058,
+     "name": "I seek training as a druid."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.7633,
+     "mapY": 0.2759,
+     "uiMap": 1456,
+     "worldX": -1042,
+     "worldY": -280.1
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "6130": {
+     "level": 14,
+     "title": "Power over Poison"
+    },
+    "98362": {
+     "level": 20,
+     "title": "To Thunder Bluff"
+    }
+   },
+   "windows": 10
+  },
+  "3084": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    55
+   ],
+   "name": "Bluffwatcher",
+   "options": {
+    "95717": {
+     "icon": 132053,
+     "name": "Tailoring"
+    },
+    "95718": {
+     "icon": 132053,
+     "name": "Skinning"
+    },
+    "95719": {
+     "icon": 132053,
+     "name": "Mining"
+    },
+    "95720": {
+     "icon": 132053,
+     "name": "Leatherworking"
+    },
+    "95721": {
+     "icon": 132053,
+     "name": "Herbalism"
+    },
+    "95722": {
+     "icon": 132053,
+     "name": "Fishing"
+    },
+    "95723": {
+     "icon": 132053,
+     "name": "First Aid"
+    },
+    "95724": {
+     "icon": 132053,
+     "name": "Enchanting"
+    },
+    "95725": {
+     "icon": 132053,
+     "name": "Cooking"
+    },
+    "95726": {
+     "icon": 132053,
+     "name": "Blacksmithing"
+    },
+    "95727": {
+     "icon": 132053,
+     "name": "Alchemy"
+    },
+    "96458": {
+     "icon": 132053,
+     "name": "A profession trainer"
+    },
+    "96459": {
+     "icon": 132053,
+     "name": "A class trainer"
+    },
+    "96460": {
+     "icon": 132053,
+     "name": "The battlemaster"
+    },
+    "96461": {
+     "icon": 132053,
+     "name": "The stable master"
+    },
+    "96462": {
+     "icon": 132053,
+     "name": "The weapon master"
+    },
+    "96463": {
+     "icon": 132053,
+     "name": "The auction house"
+    },
+    "96464": {
+     "icon": 132053,
+     "name": "The mailbox"
+    },
+    "96465": {
+     "icon": 132053,
+     "name": "The inn"
+    },
+    "96466": {
+     "icon": 132053,
+     "name": "The guild master"
+    },
+    "96467": {
+     "icon": 132053,
+     "name": "The wind rider master"
+    },
+    "96468": {
+     "icon": 132053,
+     "name": "The bank"
+    },
+    "143292": {
+     "icon": 132053,
+     "name": "The barbershop"
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5861,
+     "mapY": 0.4809,
+     "uiMap": 1456,
+     "worldX": -1184.6,
+     "worldY": -95.1
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 7
+  },
+  "3092": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    30
+   ],
+   "name": "Tagain",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4355,
+     "mapY": 0.4459,
+     "uiMap": 1456,
+     "worldX": -1160.3,
+     "worldY": 62.1
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 3
+  },
+  "3093": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    30
+   ],
+   "name": "Grod",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4246,
+     "mapY": 0.4325,
+     "uiMap": 1456,
+     "worldX": -1150.9,
+     "worldY": 73.5
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "3310": {
+   "interactions": [
+    "Gossip",
+    "TaxiNode"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    55
+   ],
+   "name": "Doras",
+   "options": {
+    "98541": {
+     "icon": 132057,
+     "name": "I need a ride."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.453,
+     "mapY": 0.6402,
+     "uiMap": 1454,
+     "worldX": 1675,
+     "worldY": -4316
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 2
+  },
+  "3318": {
+   "interactions": [
+    "Banker",
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    45
+   ],
+   "name": "Koma",
+   "options": {
+    "96317": {
+     "icon": 132050,
+     "name": "I would like to check my deposit box."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5011,
+     "mapY": 0.69,
+     "uiMap": 1454,
+     "worldX": 1628.5,
+     "worldY": -4383.4
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 2
+  },
+  "3322": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    30
+   ],
+   "name": "Kaja",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5209,
+     "mapY": 0.6256,
+     "uiMap": 1454,
+     "worldX": 1688.7,
+     "worldY": -4411.2
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 3
+  },
+  "3338": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    60
+   ],
+   "name": "Sergra Darkthorn",
+   "offers": {
+    "3261": {
+     "title": "Jorn Skyseer"
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5221,
+     "mapY": 0.3097,
+     "uiMap": 1413,
+     "worldX": -479.6,
+     "worldY": -2667.8
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "905": {
+     "title": "The Angry Scytheclaws"
+    }
+   },
+   "windows": 0
+  },
+  "3339": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    25
+   ],
+   "name": "Captain Thalo'thas Brightsun",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.623,
+     "mapY": 0.3908,
+     "uiMap": 1413,
+     "worldX": -1028.2,
+     "worldY": -3689.7
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "891": {
+     "title": "The Guns of Northwatch"
+    }
+   },
+   "windows": 0
+  },
+  "3387": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    32
+   ],
+   "name": "Jorn Skyseer",
+   "offers": {
+    "882": {
+     "title": "Ishamuhale"
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4481,
+     "mapY": 0.5911,
+     "uiMap": 1413,
+     "worldX": -2380.8,
+     "worldY": -1917.9
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4488,
+     "mapY": 0.5909,
+     "uiMap": 1413,
+     "worldX": -2379.6,
+     "worldY": -1925.2
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "882": {
+     "level": 19,
+     "title": "Ishamuhale"
+    },
+    "884": {
+     "level": 24,
+     "title": "Owatanka"
+    },
+    "3261": {
+     "level": 18,
+     "title": "Jorn Skyseer"
+    }
+   },
+   "windows": 2
+  },
+  "3419": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    22
+   ],
+   "name": "Apothecary Zamah",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.2299,
+     "mapY": 0.2112,
+     "uiMap": 1456,
+     "worldX": -996.9,
+     "worldY": 276.7
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "962": {
+     "title": "Serpentbloom"
+    }
+   },
+   "windows": 0
+  },
+  "3428": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    12
+   ],
+   "name": "Korran",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.511,
+     "mapY": 0.2967,
+     "uiMap": 1413,
+     "worldX": -391.8,
+     "worldY": -2555.7
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "868": {
+     "title": "Egg Hunt"
+    }
+   },
+   "windows": 0
+  },
+  "3429": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    42
+   ],
+   "name": "Thork",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5149,
+     "mapY": 0.3082,
+     "uiMap": 1413,
+     "worldX": -469.7,
+     "worldY": -2594.9
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "906": {
+     "level": 25,
+     "title": "Betrayal from Within"
+    }
+   },
+   "windows": 1
+  },
+  "3430": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    17
+   ],
+   "name": "Mangletooth",
+   "offers": {
+    "889": {
+     "level": 20,
+     "title": "Spirit of the Wind"
+    },
+    "906": {
+     "title": "Betrayal from Within"
+    },
+    "5042": {
+     "level": 20,
+     "title": "Agamaggan's Strength"
+    },
+    "5043": {
+     "level": 20,
+     "title": "Agamaggan's Agility"
+    },
+    "5044": {
+     "level": 20,
+     "title": "Wisdom of Agamaggan"
+    },
+    "5045": {
+     "level": 20,
+     "title": "Rising Spirit"
+    },
+    "5046": {
+     "level": 20,
+     "title": "Razorhide"
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4456,
+     "mapY": 0.5923,
+     "uiMap": 1413,
+     "worldX": -2389.3,
+     "worldY": -1892.9
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "879": {
+     "level": 25,
+     "title": "Betrayal from Within"
+    },
+    "889": {
+     "title": "Spirit of the Wind"
+    }
+   },
+   "windows": 7
+  },
+  "3432": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    15
+   ],
+   "name": "Mankrik",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5197,
+     "mapY": 0.3153,
+     "uiMap": 1413,
+     "worldX": -517.8,
+     "worldY": -2643.8
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "899": {
+     "level": 20,
+     "title": "Consumed by Hatred"
+    }
+   },
+   "windows": 1
+  },
+  "3433": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    14
+   ],
+   "name": "Tatternack Steelforge",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4512,
+     "mapY": 0.5775,
+     "uiMap": 1413,
+     "worldX": -2289.1,
+     "worldY": -1949.1
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "893": {
+     "level": 24,
+     "title": "Weapons of Choice"
+    }
+   },
+   "windows": 1
+  },
+  "3446": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    17
+   ],
+   "name": "Mebok Mizzyrix",
+   "offers": {
+    "865": {
+     "title": "Raptor Horns"
+    },
+    "1221": {
+     "infoId": 81,
+     "title": "Blueleaf Tubers"
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.6238,
+     "mapY": 0.3769,
+     "uiMap": 1413,
+     "worldX": -934.1,
+     "worldY": -3697.8
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "865": {
+     "title": "Raptor Horns"
+    },
+    "1069": {
+     "title": "Deepmoss Spider Eggs"
+    }
+   },
+   "windows": 0
+  },
+  "3448": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    22
+   ],
+   "name": "Tonga Runetotem",
+   "offers": {
+    "877": {
+     "level": 16,
+     "title": "The Stagnant Oasis"
+    },
+    "6129": {
+     "title": "Curing the Sick"
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5223,
+     "mapY": 0.3192,
+     "uiMap": 1413,
+     "worldX": -543.9,
+     "worldY": -2670
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "6128": {
+     "level": 14,
+     "title": "Gathering the Cure"
+    }
+   },
+   "windows": 2
+  },
+  "3464": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    25
+   ],
+   "name": "Gazrog",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5189,
+     "mapY": 0.3035,
+     "uiMap": 1413,
+     "worldX": -438.3,
+     "worldY": -2635.6
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "3281": {
+     "title": "Stolen Silver"
+    }
+   },
+   "windows": 0
+  },
+  "3615": {
+   "interactions": [
+    "Gossip",
+    "TaxiNode"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    55
+   ],
+   "name": "Devrak",
+   "options": {
+    "95583": {
+     "icon": 132057,
+     "name": "I need a ride."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5154,
+     "mapY": 0.3036,
+     "uiMap": 1413,
+     "worldX": -438.9,
+     "worldY": -2599.7
+    }
+   ],
+   "side": "Horde",
+   "sources": 2,
+   "windows": 6
+  },
+  "3665": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    18
+   ],
+   "name": "Crane Operator Bigglefuzz",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.6306,
+     "mapY": 0.3757,
+     "uiMap": 1413,
+     "worldX": -925.6,
+     "worldY": -3767.2
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "959": {
+     "title": "Trouble at the Docks"
+    }
+   },
+   "windows": 0
+  },
+  "3705": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    25
+   ],
+   "name": "Gahroot",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4477,
+     "mapY": 0.5938,
+     "uiMap": 1413,
+     "worldX": -2399.6,
+     "worldY": -1913.5
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "3934": {
+   "interactions": [
+    "Gossip",
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    30
+   ],
+   "name": "Innkeeper Boorand Plainswind",
+   "options": {
+    "96518": {
+     "icon": 132053,
+     "name": "Tell me about dungeons I could explore."
+    },
+    "96519": {
+     "icon": 132060,
+     "name": "Let me browse your goods."
+    },
+    "96520": {
+     "icon": 132052,
+     "name": "Make this inn your home."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5196,
+     "mapY": 0.2992,
+     "uiMap": 1413,
+     "worldX": -408.7,
+     "worldY": -2642.6
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 2
+  },
+  "4551": {
+   "interactions": [
+    "Gossip",
+    "TaxiNode"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    55
+   ],
+   "name": "Michael Garrett",
+   "options": {
+    "95550": {
+     "icon": 132057,
+     "name": "I need a ride."
+    }
+   },
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.6329,
+     "mapY": 0.4839,
+     "uiMap": 1458,
+     "worldX": 1568.2,
+     "worldY": 266
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 2
+  },
+  "4568": {
+   "interactions": [
+    "Gossip",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    40
+   ],
+   "name": "Anastasia Hartwell",
+   "options": {
+    "97294": {
+     "icon": 132053,
+     "name": "I wish to unlearn my class or legacy talents."
+    },
+    "97295": {
+     "icon": 132058,
+     "name": "I am interested in mage training."
+    }
+   },
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.8491,
+     "mapY": 0.1064,
+     "uiMap": 1458,
+     "worldX": 1809.8,
+     "worldY": 58.6
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 3
+  },
+  "4581": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    30
+   ],
+   "name": "Salazar Bloch",
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.7733,
+     "mapY": 0.3868,
+     "uiMap": 1458,
+     "worldX": 1630.3,
+     "worldY": 131.4
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "5543": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    17
+   ],
+   "name": "Clarice Foster",
+   "offers": {
+    "264": {
+     "title": "Until Death Do Us Part"
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.2757,
+     "mapY": 0.2489,
+     "uiMap": 1456,
+     "worldX": -1023.2,
+     "worldY": 228.9
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 0
+  },
+  "5667": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Venya Marthand",
+   "offers": {
+    "1470": {
+     "title": "Piercing the Veil"
+    }
+   },
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.3099,
+     "mapY": 0.6637,
+     "uiMap": 1420,
+     "worldX": 1838.2,
+     "worldY": 1633.2
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "1470": {
+     "title": "Piercing the Veil"
+    }
+   },
+   "windows": 0
+  },
+  "5749": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    10
+   ],
+   "name": "Kayla Smithe",
+   "options": {
+    "97874": {
+     "icon": 132060,
+     "name": "Show me your selection of grimoires."
+    }
+   },
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.3089,
+     "mapY": 0.6629,
+     "uiMap": 1420,
+     "worldX": 1840.4,
+     "worldY": 1637.5
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "5767": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    14
+   ],
+   "name": "Nalpak",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5191,
+     "mapY": 0.5543,
+     "uiMap": 1414,
+     "worldX": -797.6,
+     "worldY": -2034.7
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "1486": {
+     "title": "Deviate Hides"
+    }
+   },
+   "windows": 0
+  },
+  "5768": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    14
+   ],
+   "name": "Ebru",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5191,
+     "mapY": 0.5545,
+     "uiMap": 1414,
+     "worldX": -803,
+     "worldY": -2035.4
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "1487": {
+     "title": "Deviate Eradication"
+    }
+   },
+   "windows": 0
+  },
+  "6746": {
+   "interactions": [
+    "Gossip",
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    30
+   ],
+   "name": "Innkeeper Pala",
+   "options": {
+    "96518": {
+     "icon": 132053,
+     "name": "Tell me about dungeons I could explore."
+    },
+    "96519": {
+     "icon": 132060,
+     "name": "Let me browse your goods."
+    },
+    "96520": {
+     "icon": 132052,
+     "name": "Make this inn your home."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4579,
+     "mapY": 0.6448,
+     "uiMap": 1456,
+     "worldX": -1298.6,
+     "worldY": 38.7
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 4
+  },
+  "7714": {
+   "interactions": [
+    "Gossip",
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    30
+   ],
+   "name": "Innkeeper Byula",
+   "options": {
+    "96518": {
+     "icon": 132053,
+     "name": "Tell me about dungeons I could explore."
+    },
+    "96519": {
+     "icon": 132060,
+     "name": "Let me browse your goods."
+    },
+    "96520": {
+     "icon": 132052,
+     "name": "Make this inn your home."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4554,
+     "mapY": 0.5899,
+     "uiMap": 1413,
+     "worldX": -2372.9,
+     "worldY": -1991.4
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 4
+  },
+  "8356": {
+   "interactions": [
+    "CharacterBanker"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    45
+   ],
+   "name": "Chesmu",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4678,
+     "mapY": 0.5823,
+     "uiMap": 1456,
+     "worldX": -1255.2,
+     "worldY": 28.4
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 7
+  },
+  "8724": {
+   "interactions": [
+    "Auctioneer"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    50
+   ],
+   "name": "Auctioneer Wabang",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5551,
+     "mapY": 0.6494,
+     "uiMap": 1454,
+     "worldX": 1666.5,
+     "worldY": -4459.2
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 2
+  },
+  "10378": {
+   "interactions": [
+    "Gossip",
+    "TaxiNode"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    55
+   ],
+   "name": "Omusa Thunderhorn",
+   "options": {
+    "95853": {
+     "icon": 132057,
+     "name": "I need a ride."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4448,
+     "mapY": 0.5915,
+     "uiMap": 1413,
+     "worldX": -2384,
+     "worldY": -1884.5
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 2
+  },
+  "11084": {
+   "interactions": [
+    "Gossip",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    36
+   ],
+   "name": "Tarn",
+   "options": {
+    "98550": {
+     "icon": 132058,
+     "name": "Train me."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.422,
+     "mapY": 0.4314,
+     "uiMap": 1456,
+     "worldX": -1150.2,
+     "worldY": 76.2
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 18
+  },
+  "11798": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    60
+   ],
+   "name": "Bunthen Plainswind",
+   "options": {
+    "97069": {
+     "icon": 132053,
+     "name": "I'd like to fly to Thunder Bluff."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4434,
+     "mapY": 0.4576,
+     "uiMap": 1450,
+     "worldX": 7787.2,
+     "worldY": -2404.8
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  },
+  "11802": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    60
+   ],
+   "name": "Dendrite Starblaze",
+   "offers": {
+    "6130": {
+     "title": "Power over Poison"
+    },
+    "98341": {
+     "title": "The Great Windborne Cat Spirit"
+    },
+    "98362": {
+     "level": 20,
+     "title": "To Thunder Bluff"
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5618,
+     "mapY": 0.3069,
+     "uiMap": 1450,
+     "worldX": 8019.1,
+     "worldY": -2678.1
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "6129": {
+     "level": 14,
+     "title": "Curing the Sick"
+    },
+    "98340": {
+     "level": 20,
+     "title": "The Great Cat Spirit"
+    },
+    "98738": {
+     "level": 20,
+     "title": "Blessings of the Great Windborne Cat Spirit"
+    }
+   },
+   "windows": 4
+  },
+  "11833": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    20
+   ],
+   "name": "Rahauro",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.7064,
+     "mapY": 0.3168,
+     "uiMap": 1456,
+     "worldX": -1070.4,
+     "worldY": -220.6
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "12023": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    51
+   ],
+   "name": "Kharedon",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5664,
+     "mapY": 0.2976,
+     "uiMap": 1450,
+     "worldX": 8033.5,
+     "worldY": -2688.7
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "12042": {
+   "interactions": [
+    "Gossip",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    51
+   ],
+   "name": "Loganaar",
+   "options": {
+    "96803": {
+     "icon": 132058,
+     "name": "I seek training as a druid."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5243,
+     "mapY": 0.4036,
+     "uiMap": 1450,
+     "worldX": 7870.4,
+     "worldY": -2591.5
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  },
+  "14728": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    35
+   ],
+   "name": "Rumstag Proudstrider",
+   "offers": {
+    "7820": {
+     "level": 60,
+     "title": "A Donation of Wool"
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4276,
+     "mapY": 0.4301,
+     "uiMap": 1456,
+     "worldX": -1149.3,
+     "worldY": 70.4
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "16227": {
+   "interactions": [
+    "Gossip",
+    "TaxiNode"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    55
+   ],
+   "name": "Bragok",
+   "options": {
+    "95852": {
+     "icon": 132057,
+     "name": "Show me where I can fly."
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.6308,
+     "mapY": 0.3723,
+     "uiMap": 1413,
+     "worldX": -902.6,
+     "worldY": -3769.6
+    },
+    {
+     "instance": 1,
+     "mapX": 0.6304,
+     "mapY": 0.3715,
+     "uiMap": 1413,
+     "worldX": -897.7,
+     "worldY": -3765.6
+    }
+   ],
+   "sources": 2,
+   "windows": 6
+  },
+  "249363": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Yala Windwatcher",
+   "offers": {
+    "92465": {
+     "level": 3,
+     "title": "Agitators"
+    },
+    "92469": {
+     "title": "Return to Rorian"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4724,
+     "mapY": 0.2188,
+     "uiMap": 2521,
+     "worldX": 4144.7,
+     "worldY": 1603.6
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92464": {
+     "level": 3,
+     "title": "Elemental Unrest"
+    },
+    "92465": {
+     "level": 3,
+     "title": "Agitators"
+    }
+   },
+   "windows": 3
+  },
+  "251361": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    20
+   ],
+   "name": "Rorian the Dayseeker",
+   "offers": {
+    "92461": {
+     "title": "Harmony in Balance"
+    },
+    "92464": {
+     "level": 3,
+     "title": "Elemental Unrest"
+    },
+    "92471": {
+     "level": 4,
+     "title": "Aetheen of the Gales"
+    },
+    "92482": {
+     "level": 2,
+     "title": "The Way of the Hunter"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4214,
+     "mapY": 0.2353,
+     "uiMap": 2521,
+     "worldX": 4083.6,
+     "worldY": 1887.3
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92460": {
+     "level": 1,
+     "title": "Coming of Age"
+    },
+    "92461": {
+     "level": 1,
+     "title": "Harmony in Balance"
+    },
+    "92469": {
+     "level": 4,
+     "title": "Return to Rorian"
+    },
+    "92474": {
+     "level": 2,
+     "title": "Falling With Style"
+    }
+   },
+   "windows": 11
+  },
+  "251362": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    1
+   ],
+   "name": "Ailee Farheart",
+   "offers": {
+    "92460": {
+     "level": 1,
+     "title": "Coming of Age"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4279,
+     "mapY": 0.2339,
+     "uiMap": 2521,
+     "worldX": 4088.9,
+     "worldY": 1850.8
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  },
+  "251363": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    1
+   ],
+   "name": "Dalia the Collector",
+   "offers": {
+    "93552": {
+     "title": "Harvesting Windstones"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4332,
+     "mapY": 0.2404,
+     "uiMap": 2521,
+     "worldX": 4064.7,
+     "worldY": 1821.7
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "93552": {
+     "title": "Harvesting Windstones"
+    }
+   },
+   "windows": 0
+  },
+  "251364": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Destin Thriceforged",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4343,
+     "mapY": 0.2356,
+     "uiMap": 2521,
+     "worldX": 4082.6,
+     "worldY": 1815.4
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "251365": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Jolee Brightmeadows",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4348,
+     "mapY": 0.2363,
+     "uiMap": 2521,
+     "worldX": 4079.8,
+     "worldY": 1812.9
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "251366": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Aetheen of the Gales",
+   "offers": {
+    "92470": {
+     "title": "Foul Matriarch"
+    },
+    "92472": {
+     "title": "The Next Step"
+    },
+    "96638": {
+     "title": "The Adventurer"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4274,
+     "mapY": 0.2368,
+     "uiMap": 2521,
+     "worldX": 4077.9,
+     "worldY": 1853.8
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92470": {
+     "title": "Foul Matriarch"
+    },
+    "92471": {
+     "title": "Aetheen of the Gales"
+    }
+   },
+   "windows": 0
+  },
+  "251368": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    20
+   ],
+   "name": "Elatrell Featherlight",
+   "offers": {
+    "92462": {
+     "title": "Infestation Investigation"
+    },
+    "92463": {
+     "title": "The Cirrusfly Queen"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.434,
+     "mapY": 0.2482,
+     "uiMap": 2521,
+     "worldX": 4036,
+     "worldY": 1817
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92462": {
+     "title": "Infestation Investigation"
+    },
+    "92463": {
+     "title": "The Cirrusfly Queen"
+    }
+   },
+   "windows": 0
+  },
+  "251371": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Falorne Fallwind",
+   "options": {
+    "137406": {
+     "icon": 132053,
+     "name": "What can you tell me about the status of the High Order?"
+    },
+    "137407": {
+     "icon": 132053,
+     "name": "May you tell me more about the state of Zephras Isle and the High Order?"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4332,
+     "mapY": 0.2487,
+     "uiMap": 2521,
+     "worldX": 4033.8,
+     "worldY": 1821.3
+    }
+   ],
+   "side": "Alliance",
+   "sources": 1,
+   "windows": 5
+  },
+  "251374": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Windshaper Boro",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4278,
+     "mapY": 0.236,
+     "uiMap": 2521,
+     "worldX": 4081.2,
+     "worldY": 1851.6
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "251376": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Tai'ree Farsight",
+   "options": {
+    "136808": {
+     "icon": 132058,
+     "name": "I'd like training!"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4251,
+     "mapY": 0.2378,
+     "uiMap": 2521,
+     "worldX": 4074.3,
+     "worldY": 1866.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4246,
+     "mapY": 0.2363,
+     "uiMap": 2521,
+     "worldX": 4079.9,
+     "worldY": 1869.2
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92482": {
+     "level": 2,
+     "title": "The Way of the Hunter"
+    }
+   },
+   "windows": 9
+  },
+  "251389": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Akeri Duskblade",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4372,
+     "mapY": 0.2427,
+     "uiMap": 2521,
+     "worldX": 4056.2,
+     "worldY": 1799.4
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "251487": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Ventaari Brightwish",
+   "offers": {
+    "92598": {
+     "level": 4,
+     "title": "The Gift of Skysight"
+    }
+   },
+   "options": {
+    "137403": {
+     "icon": 132053,
+     "name": "What can you tell me about the status of the Windshapers?"
+    },
+    "137404": {
+     "icon": 132053,
+     "name": "May you tell me more about the state of Zephras Isle and the Windshapers?"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4265,
+     "mapY": 0.2438,
+     "uiMap": 2521,
+     "worldX": 4052.1,
+     "worldY": 1858.9
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "92598": {
+     "level": 4,
+     "title": "The Gift of Skysight"
+    }
+   },
+   "windows": 8
+  },
+  "251523": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    20
+   ],
+   "name": "Constable Aonda",
+   "offers": {
+    "92514": {
+     "level": 6,
+     "title": "Welcome to Shen'dar Village"
+    },
+    "92517": {
+     "title": "The Criminal Element"
+    },
+    "92550": {
+     "title": "Havoc in the Highlands"
+    },
+    "92579": {
+     "level": 8,
+     "title": "To Valanaar"
+    },
+    "93036": {
+     "level": 8,
+     "title": "Infiltrating the Cult"
+    },
+    "93926": {
+     "level": 8,
+     "title": "The Western Watch"
+    },
+    "93948": {
+     "level": 9,
+     "title": "Deliver the Signet"
+    }
+   },
+   "options": {
+    "137282": {
+     "icon": 132053,
+     "name": "Constable, can you tell me what is happening here in the Shen'dar Highlands?"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4562,
+     "mapY": 0.4551,
+     "uiMap": 2521,
+     "worldX": 3268.7,
+     "worldY": 1693.5
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92472": {
+     "level": 5,
+     "title": "The Next Step"
+    },
+    "92514": {
+     "level": 6,
+     "title": "Welcome to Shen'dar Village"
+    },
+    "92517": {
+     "level": 7,
+     "title": "The Criminal Element"
+    },
+    "92528": {
+     "level": 8,
+     "title": "Among the Faithful"
+    },
+    "92550": {
+     "level": 8,
+     "title": "Havoc in the Highlands"
+    },
+    "93927": {
+     "level": 8,
+     "title": "A Last Request"
+    }
+   },
+   "windows": 16
+  },
+  "251537": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Uualia Suncrest",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4278,
+     "mapY": 0.2459,
+     "uiMap": 2521,
+     "worldX": 4044.4,
+     "worldY": 1851.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4274,
+     "mapY": 0.2445,
+     "uiMap": 2521,
+     "worldX": 4049.4,
+     "worldY": 1853.7
+    }
+   ],
+   "sources": 1,
+   "windows": 6
+  },
+  "251902": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    20
+   ],
+   "name": "Illaya Amberwind",
+   "offers": {
+    "92595": {
+     "level": 6,
+     "title": "The Windshapers"
+    },
+    "94411": {
+     "level": 6,
+     "title": "Meddlesome Mages"
+    }
+   },
+   "options": {
+    "135857": {
+     "icon": 132053,
+     "name": "I wish to ask you something else."
+    },
+    "135858": {
+     "icon": 132053,
+     "name": "<Remain Silent>"
+    },
+    "135859": {
+     "icon": 132053,
+     "name": "How can you be so sure? If we've never dealt with the windlord directly, surely it's worth a try?"
+    },
+    "135860": {
+     "icon": 132053,
+     "name": "What of this \"Windlord\"? Is Al'Akir real, or a creation of the cult?"
+    },
+    "135861": {
+     "icon": 132053,
+     "name": "What about the Al'Aketh? Can they help?"
+    },
+    "135862": {
+     "icon": 132053,
+     "name": "How do we solve this?"
+    },
+    "135863": {
+     "icon": 132053,
+     "name": "Do we know why?"
+    },
+    "135864": {
+     "icon": 132053,
+     "name": "Can you tell me what is happening on Zephras Isle?"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4348,
+     "mapY": 0.4482,
+     "uiMap": 2521,
+     "worldX": 3294.3,
+     "worldY": 1812.9
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4351,
+     "mapY": 0.4468,
+     "uiMap": 2521,
+     "worldX": 3299.2,
+     "worldY": 1811.2
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "92595": {
+     "level": 6,
+     "title": "The Windshapers"
+    },
+    "94411": {
+     "level": 6,
+     "title": "Meddlesome Mages"
+    }
+   },
+   "windows": 22
+  },
+  "251903": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    20
+   ],
+   "name": "Rathiril Sunlance",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4498,
+     "mapY": 0.4628,
+     "uiMap": 2521,
+     "worldX": 3240.2,
+     "worldY": 1729
+    }
+   ],
+   "side": "Alliance",
+   "sources": 1,
+   "windows": 1
+  },
+  "251904": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    7
+   ],
+   "name": "Sania Silverstream",
+   "offers": {
+    "92529": {
+     "title": "Falaath Village"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4485,
+     "mapY": 0.4552,
+     "uiMap": 2521,
+     "worldX": 3268.2,
+     "worldY": 1736.3
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "93036": {
+     "level": 8,
+     "title": "Infiltrating the Cult"
+    }
+   },
+   "windows": 2
+  },
+  "251905": {
+   "interactions": [
+    "Gossip",
+    "Merchant",
+    "QuestGiver",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    20
+   ],
+   "name": "Zerril Softbreeze",
+   "offers": {
+    "92553": {
+     "level": 6,
+     "title": "Restocking the Larders"
+    }
+   },
+   "options": {
+    "137550": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    },
+    "137551": {
+     "icon": 132058,
+     "name": "Train me."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4387,
+     "mapY": 0.4389,
+     "uiMap": 2521,
+     "worldX": 3328.8,
+     "worldY": 1791
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92553": {
+     "level": 6,
+     "title": "Restocking the Larders"
+    },
+    "96646": {
+     "level": 6,
+     "title": "Camping 101: Cooking"
+    }
+   },
+   "windows": 13
+  },
+  "251906": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    20
+   ],
+   "name": "Teeri Wellwind",
+   "offers": {
+    "92516": {
+     "level": 7,
+     "title": "Hippogryph Harassment"
+    },
+    "93319": {
+     "level": 7,
+     "title": "Pilfered Windstones"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4442,
+     "mapY": 0.4498,
+     "uiMap": 2521,
+     "worldX": 3288.4,
+     "worldY": 1760.6
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92516": {
+     "level": 7,
+     "title": "Hippogryph Harassment"
+    },
+    "93319": {
+     "level": 7,
+     "title": "Pilfered Windstones"
+    }
+   },
+   "windows": 5
+  },
+  "251913": {
+   "interactions": [
+    "Gossip",
+    "Merchant",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    20
+   ],
+   "name": "Aedi Thriceforged",
+   "options": {
+    "137548": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    },
+    "137549": {
+     "icon": 132058,
+     "name": "Train me."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4484,
+     "mapY": 0.4434,
+     "uiMap": 2521,
+     "worldX": 3312,
+     "worldY": 1736.8
+    }
+   ],
+   "sources": 1,
+   "windows": 6
+  },
+  "251964": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Blademaster Ren",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4365,
+     "mapY": 0.2416,
+     "uiMap": 2521,
+     "worldX": 4060.4,
+     "worldY": 1803.1
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "251965": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Fevrath Skyhammer",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4339,
+     "mapY": 0.2352,
+     "uiMap": 2521,
+     "worldX": 4084.1,
+     "worldY": 1817.5
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "251968": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    -1
+   ],
+   "name": "Ayessa Dawnsinger",
+   "offers": {
+    "92708": {
+     "level": 12,
+     "title": "A Grand Adventure"
+    },
+    "93735": {
+     "level": 9,
+     "title": "The Broken Construct"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.5919,
+     "mapY": 0.7978,
+     "uiMap": 2521,
+     "worldX": 1997.9,
+     "worldY": 938.6
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "takes": {
+    "92700": {
+     "level": 9,
+     "title": "The Grand Skyseer"
+    },
+    "92708": {
+     "level": 12,
+     "title": "A Grand Adventure"
+    }
+   },
+   "windows": 3
+  },
+  "251991": {
+   "interactions": [
+    "Gossip",
+    "Merchant",
+    "QuestGiver",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    20
+   ],
+   "name": "Taleen Shimmerthread",
+   "offers": {
+    "93951": {
+     "level": 7,
+     "title": "A Little Beauty"
+    }
+   },
+   "options": {
+    "136803": {
+     "icon": 132058,
+     "name": "I'd like training!"
+    },
+    "137547": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.448,
+     "mapY": 0.4424,
+     "uiMap": 2521,
+     "worldX": 3315.7,
+     "worldY": 1739.3
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "93951": {
+     "level": 7,
+     "title": "A Little Beauty"
+    }
+   },
+   "windows": 6
+  },
+  "251993": {
+   "interactions": [
+    "Gossip",
+    "Merchant",
+    "QuestGiver",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Indari Sunseam",
+   "offers": {
+    "92515": {
+     "level": 6,
+     "title": "The Problem With Prideclaws"
+    }
+   },
+   "options": {
+    "137545": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    },
+    "137546": {
+     "icon": 132058,
+     "name": "Train me."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4464,
+     "mapY": 0.4453,
+     "uiMap": 2521,
+     "worldX": 3304.9,
+     "worldY": 1747.9
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92515": {
+     "level": 6,
+     "title": "The Problem With Prideclaws"
+    }
+   },
+   "windows": 8
+  },
+  "252095": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Hanaa Nightwind",
+   "offers": {
+    "92544": {
+     "title": "Al'Aketh Thugs"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.383,
+     "mapY": 0.3025,
+     "uiMap": 2521,
+     "worldX": 3834.6,
+     "worldY": 2100.8
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92544": {
+     "title": "Al'Aketh Thugs"
+    }
+   },
+   "windows": 0
+  },
+  "252155": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    5
+   ],
+   "name": "Peacekeeper Vaaniel",
+   "offers": {
+    "93927": {
+     "title": "A Last Request"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4235,
+     "mapY": 0.6205,
+     "uiMap": 2521,
+     "worldX": 2655.3,
+     "worldY": 1875.6
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "93926": {
+     "level": 8,
+     "title": "The Western Watch"
+    }
+   },
+   "windows": 1
+  },
+  "252172": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Danarii Bellowveil",
+   "offers": {
+    "92551": {
+     "title": "Stolen Supplies"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4518,
+     "mapY": 0.4522,
+     "uiMap": 2521,
+     "worldX": 3279.2,
+     "worldY": 1718.1
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92551": {
+     "title": "Stolen Supplies"
+    },
+    "93318": {
+     "title": "WANTED: Vulgara the Insatiable"
+    }
+   },
+   "windows": 0
+  },
+  "252359": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Lotheluum Starbreeze",
+   "offers": {
+    "94484": {
+     "level": 11,
+     "title": "Unnerving Silence"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6403,
+     "mapY": 0.7511,
+     "uiMap": 2521,
+     "worldX": 2170.8,
+     "worldY": 669.5
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "252377": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Seena Skybreaker",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.5984,
+     "mapY": 0.7284,
+     "uiMap": 2521,
+     "worldX": 2255.1,
+     "worldY": 902.6
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "252379": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Eltheen Nightbreeze",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.5982,
+     "mapY": 0.7251,
+     "uiMap": 2521,
+     "worldX": 2267.3,
+     "worldY": 903.9
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "252383": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    20
+   ],
+   "name": "Valennia Stormfist",
+   "offers": {
+    "92700": {
+     "level": 9,
+     "title": "The Grand Skyseer"
+    },
+    "93949": {
+     "level": 8,
+     "title": "Bugged"
+    }
+   },
+   "options": {
+    "140117": {
+     "icon": 132053,
+     "name": "Do you know why he left? Why the spirits left us?"
+    },
+    "140118": {
+     "icon": 132053,
+     "name": "It sounds like you were very fond of him. Did you know him personally?"
+    },
+    "140119": {
+     "icon": 132053,
+     "name": "I've heard that the Shal'nan vanished along with the wind spirits. Can you tell me more about him?"
+    },
+    "140120": {
+     "icon": 132053,
+     "name": "Your armor looks much different than the other peacekeepers I've seen on Zephras Isle..."
+    },
+    "140121": {
+     "icon": 132053,
+     "name": "Thank you, Valennia. I want to ask you something else."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6623,
+     "mapY": 0.7662,
+     "uiMap": 2521,
+     "worldX": 2114.8,
+     "worldY": 547.1
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92579": {
+     "level": 8,
+     "title": "To Valanaar"
+    }
+   },
+   "windows": 11
+  },
+  "252389": {
+   "interactions": [
+    "Gossip",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Quel'ana Quickgale",
+   "options": {
+    "136808": {
+     "icon": 132058,
+     "name": "I'd like training!"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.5963,
+     "mapY": 0.7263,
+     "uiMap": 2521,
+     "worldX": 2262.9,
+     "worldY": 914.5
+    }
+   ],
+   "sources": 1,
+   "windows": 3
+  },
+  "252390": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Antelariaa Cloudgaze",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6305,
+     "mapY": 0.7776,
+     "uiMap": 2521,
+     "worldX": 2072.6,
+     "worldY": 724
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "252448": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Alvarion Windfield",
+   "offers": {
+    "92679": {
+     "level": 9,
+     "title": "Blood Tithe"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6216,
+     "mapY": 0.7337,
+     "uiMap": 2521,
+     "worldX": 2235.6,
+     "worldY": 773.8
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "252476": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    13
+   ],
+   "name": "Talaanis Shadowsong",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6623,
+     "mapY": 0.766,
+     "uiMap": 2521,
+     "worldX": 2115.6,
+     "worldY": 547.2
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "93948": {
+     "level": 9,
+     "title": "Deliver the Signet"
+    }
+   },
+   "windows": 1
+  },
+  "252478": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Xy'aaria Streamrunner",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6317,
+     "mapY": 0.774,
+     "uiMap": 2521,
+     "worldX": 2086,
+     "worldY": 717.7
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "253474": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    10
+   ],
+   "name": "Peacekeeper",
+   "options": {
+    "139958": {
+     "icon": 132053,
+     "name": "The Windshapers' transport to Mulgore"
+    },
+    "139960": {
+     "icon": 132053,
+     "name": "The auction house"
+    },
+    "139961": {
+     "icon": 132053,
+     "name": "The mailbox"
+    },
+    "139962": {
+     "icon": 132053,
+     "name": "The inn"
+    },
+    "139963": {
+     "icon": 132053,
+     "name": "The bank"
+    },
+    "141564": {
+     "icon": 132053,
+     "name": "Enchanting"
+    },
+    "141565": {
+     "icon": 132053,
+     "name": "Alchemy"
+    },
+    "141566": {
+     "icon": 132053,
+     "name": "First Aid"
+    },
+    "141567": {
+     "icon": 132053,
+     "name": "Fishing"
+    },
+    "141568": {
+     "icon": 132053,
+     "name": "Cooking"
+    },
+    "141569": {
+     "icon": 132053,
+     "name": "Engineering"
+    },
+    "141570": {
+     "icon": 132053,
+     "name": "Leatherworking"
+    },
+    "141571": {
+     "icon": 132053,
+     "name": "Blacksmithing"
+    },
+    "141572": {
+     "icon": 132053,
+     "name": "Tailoring"
+    },
+    "141573": {
+     "icon": 132053,
+     "name": "Herbalism"
+    },
+    "141574": {
+     "icon": 132053,
+     "name": "Skinning"
+    },
+    "141575": {
+     "icon": 132053,
+     "name": "Mining"
+    },
+    "141576": {
+     "icon": 132053,
+     "name": "A profession trainer"
+    },
+    "141583": {
+     "icon": 132053,
+     "name": "A class trainer"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6206,
+     "mapY": 0.7373,
+     "uiMap": 2521,
+     "worldX": 2222.2,
+     "worldY": 778.9
+    }
+   ],
+   "sources": 1,
+   "windows": 5
+  },
+  "254081": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Naeluna Swiftmend",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4517,
+     "mapY": 0.443,
+     "uiMap": 2521,
+     "worldX": 3313.6,
+     "worldY": 1718.8
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  },
+  "254082": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Aarnor Galestrike",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4348,
+     "mapY": 0.4482,
+     "uiMap": 2521,
+     "worldX": 3294.3,
+     "worldY": 1812.9
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "254084": {
+   "interactions": [
+    "Gossip",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Elayaa Easewind",
+   "options": {
+    "136808": {
+     "icon": 132058,
+     "name": "I'd like training!"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4521,
+     "mapY": 0.4429,
+     "uiMap": 2521,
+     "worldX": 3314,
+     "worldY": 1716.6
+    }
+   ],
+   "sources": 1,
+   "windows": 4
+  },
+  "254086": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Shenaan Spellwind",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4509,
+     "mapY": 0.4585,
+     "uiMap": 2521,
+     "worldX": 3256.1,
+     "worldY": 1723
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "254087": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Miriaan Mistblade",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4318,
+     "mapY": 0.4325,
+     "uiMap": 2521,
+     "worldX": 3352.3,
+     "worldY": 1829.6
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "254088": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Corsan Earthrazer",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.449,
+     "mapY": 0.4515,
+     "uiMap": 2521,
+     "worldX": 3282,
+     "worldY": 1733.8
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "254089": {
+   "interactions": [
+    "Binder",
+    "Gossip",
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Coriella Calmbreeze",
+   "options": {
+    "137078": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    },
+    "137079": {
+     "icon": 132052,
+     "name": "Make this inn your home."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4304,
+     "mapY": 0.4331,
+     "uiMap": 2521,
+     "worldX": 3350,
+     "worldY": 1837.2
+    }
+   ],
+   "sources": 1,
+   "windows": 6
+  },
+  "254100": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Zephras Citizen",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.5953,
+     "mapY": 0.7418,
+     "uiMap": 2521,
+     "worldX": 2205.5,
+     "worldY": 920
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4434,
+     "mapY": 0.4486,
+     "uiMap": 2521,
+     "worldX": 3292.6,
+     "worldY": 1765
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.451,
+     "mapY": 0.4482,
+     "uiMap": 2521,
+     "worldX": 3294.1,
+     "worldY": 1722.8
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.439,
+     "mapY": 0.4391,
+     "uiMap": 2521,
+     "worldX": 3328,
+     "worldY": 1789.4
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4324,
+     "mapY": 0.4376,
+     "uiMap": 2521,
+     "worldX": 3333.6,
+     "worldY": 1825.7
+    }
+   ],
+   "sources": 1,
+   "windows": 9
+  },
+  "254128": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    1
+   ],
+   "name": "Wardrobe",
+   "options": {
+    "136768": {
+     "icon": 132053,
+     "name": "<Hide behind the wardrobe and try to listen in on the cultists' conversation.>"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4884,
+     "mapY": 0.5384,
+     "uiMap": 2521,
+     "worldX": 2959.8,
+     "worldY": 1514.8
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "254149": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Sirocca \"Swimmers\" Starfeather",
+   "options": {
+    "137569": {
+     "icon": 132053,
+     "name": "What is it that you had to say about the forest?"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6221,
+     "mapY": 0.728,
+     "uiMap": 2521,
+     "worldX": 2256.8,
+     "worldY": 770.8
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  },
+  "254358": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Veena Vericloud",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4475,
+     "mapY": 0.454,
+     "uiMap": 2521,
+     "worldX": 3272.7,
+     "worldY": 1742.3
+    }
+   ],
+   "sources": 1,
+   "windows": 3
+  },
+  "254360": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Belandiel Farflight",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4478,
+     "mapY": 0.4517,
+     "uiMap": 2521,
+     "worldX": 3281.2,
+     "worldY": 1740.3
+    }
+   ],
+   "sources": 1,
+   "windows": 4
+  },
+  "254411": {
+   "interactions": [
+    "Gossip",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Quel'dora Quickgale",
+   "options": {
+    "97875": {
+     "icon": 132053,
+     "name": "I wish to untrain my pet."
+    },
+    "97876": {
+     "icon": 132058,
+     "name": "Train me in the ways of the beast."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.5963,
+     "mapY": 0.7263,
+     "uiMap": 2521,
+     "worldX": 2262.9,
+     "worldY": 914.5
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  },
+  "255940": {
+   "interactions": [
+    "Binder",
+    "Gossip",
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Donaal Downbreeze",
+   "options": {
+    "137078": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    },
+    "137079": {
+     "icon": 132052,
+     "name": "Make this inn your home."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6218,
+     "mapY": 0.727,
+     "uiMap": 2521,
+     "worldX": 2260.2,
+     "worldY": 772.7
+    }
+   ],
+   "sources": 1,
+   "windows": 4
+  },
+  "256076": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Damaged Construct",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.5906,
+     "mapY": 0.7301,
+     "uiMap": 2521,
+     "worldX": 2248.9,
+     "worldY": 945.9
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "256083": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    12
+   ],
+   "name": "Riaani Nightwind",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.5907,
+     "mapY": 0.7303,
+     "uiMap": 2521,
+     "worldX": 2248.2,
+     "worldY": 945.6
+    }
+   ],
+   "side": "Horde",
+   "sources": 1,
+   "windows": 1
+  },
+  "256507": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    30
+   ],
+   "name": "Belann Windwood",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6288,
+     "mapY": 0.7735,
+     "uiMap": 2521,
+     "worldX": 2087.8,
+     "worldY": 733.3
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "256930": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Captured Bandit",
+   "options": {
+    "137497": {
+     "icon": 132053,
+     "name": "Very interesting. Thank you for sharing."
+    },
+    "137498": {
+     "icon": 132053,
+     "name": "Are all bandits in the highlands refugees?"
+    },
+    "137499": {
+     "icon": 132053,
+     "name": "You lost your home?"
+    },
+    "137500": {
+     "icon": 132053,
+     "name": "Why did you do it?"
+    },
+    "137501": {
+     "icon": 132053,
+     "name": "You seem very \"matter-of-fact\" about that."
+    },
+    "137502": {
+     "icon": 132053,
+     "name": "Why are you in this cage?"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4312,
+     "mapY": 0.4643,
+     "uiMap": 2521,
+     "worldX": 3234.4,
+     "worldY": 1832.8
+    }
+   ],
+   "sources": 1,
+   "windows": 7
+  },
+  "257003": {
+   "interactions": [
+    "Gossip",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    10
+   ],
+   "name": "Ishlee Breezewhisper",
+   "options": {
+    "137520": {
+     "icon": 132058,
+     "name": "Train me."
+    },
+    "137537": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.5962,
+     "mapY": 0.7596,
+     "uiMap": 2521,
+     "worldX": 2139.4,
+     "worldY": 914.7
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  },
+  "257006": {
+   "interactions": [
+    "Gossip",
+    "Merchant",
+    "QuestGiver",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Nyalah Brightfire",
+   "offers": {
+    "93317": {
+     "level": 9,
+     "title": "Crab Season"
+    }
+   },
+   "options": {
+    "137526": {
+     "icon": 132058,
+     "name": "Train me."
+    },
+    "137535": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    },
+    "137677": {
+     "icon": 132053,
+     "name": "Can you tell me more about the recipes you teach?"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6065,
+     "mapY": 0.7273,
+     "uiMap": 2521,
+     "worldX": 2259.1,
+     "worldY": 857.5
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "93317": {
+     "level": 9,
+     "title": "Crab Season"
+    }
+   },
+   "windows": 5
+  },
+  "257007": {
+   "interactions": [
+    "Gossip",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-05",
+   "levels": [
+    10
+   ],
+   "name": "Melasa Fairmend",
+   "options": {
+    "137527": {
+     "icon": 132058,
+     "name": "Train me."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6313,
+     "mapY": 0.726,
+     "uiMap": 2521,
+     "worldX": 2263.9,
+     "worldY": 719.4
+    }
+   ],
+   "sources": 1,
+   "windows": 3
+  },
+  "257019": {
+   "interactions": [
+    "Gossip",
+    "Merchant",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Nyassa Swiftdraught",
+   "options": {
+    "137556": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    },
+    "137557": {
+     "icon": 132058,
+     "name": "Train me."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4372,
+     "mapY": 0.4349,
+     "uiMap": 2521,
+     "worldX": 3343.4,
+     "worldY": 1799.3
+    }
+   ],
+   "sources": 1,
+   "windows": 4
+  },
+  "257020": {
+   "interactions": [
+    "Gossip",
+    "Merchant",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Nasalanna Windsinger",
+   "options": {
+    "137558": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    },
+    "137559": {
+     "icon": 132058,
+     "name": "Train me."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4324,
+     "mapY": 0.4326,
+     "uiMap": 2521,
+     "worldX": 3351.9,
+     "worldY": 1826.1
+    }
+   ],
+   "sources": 1,
+   "windows": 4
+  },
+  "257021": {
+   "interactions": [
+    "Gossip",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Halassa Fernbreeze",
+   "options": {
+    "137560": {
+     "icon": 132058,
+     "name": "Train me."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4303,
+     "mapY": 0.4353,
+     "uiMap": 2521,
+     "worldX": 3342.1,
+     "worldY": 1837.5
+    }
+   ],
+   "sources": 1,
+   "windows": 3
+  },
+  "257022": {
+   "interactions": [
+    "Gossip",
+    "Merchant",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Messana Crestwind",
+   "options": {
+    "137561": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    },
+    "137562": {
+     "icon": 132058,
+     "name": "I'd like training!"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4476,
+     "mapY": 0.4458,
+     "uiMap": 2521,
+     "worldX": 3303.1,
+     "worldY": 1741.6
+    }
+   ],
+   "sources": 1,
+   "windows": 8
+  },
+  "257024": {
+   "interactions": [
+    "Gossip",
+    "Merchant",
+    "QuestGiver",
+    "Trainer"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Mendalass Tattermend",
+   "options": {
+    "137563": {
+     "icon": 132060,
+     "name": "I would like to buy from you."
+    },
+    "137564": {
+     "icon": 132058,
+     "name": "Train me."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4324,
+     "mapY": 0.4342,
+     "uiMap": 2521,
+     "worldX": 3345.9,
+     "worldY": 1825.8
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "97971": {
+     "level": 6,
+     "title": "Camping 101: Skinning"
+    }
+   },
+   "windows": 9
+  },
+  "257065": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    7
+   ],
+   "name": "Missionary Jasaan",
+   "offers": {
+    "92528": {
+     "title": "Among the Faithful"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4688,
+     "mapY": 0.5623,
+     "uiMap": 2521,
+     "worldX": 2871.2,
+     "worldY": 1623.4
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92529": {
+     "level": 8,
+     "title": "Falaath Village"
+    }
+   },
+   "windows": 2
+  },
+  "257421": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    7
+   ],
+   "name": "Tephri Thriceforged",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4481,
+     "mapY": 0.442,
+     "uiMap": 2521,
+     "worldX": 3317.2,
+     "worldY": 1738.5
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "257551": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Valreaa Valewind",
+   "offers": {
+    "92473": {
+     "title": "Aggressive Encroachment"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4245,
+     "mapY": 0.2513,
+     "uiMap": 2521,
+     "worldX": 4024.3,
+     "worldY": 1870.1
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "92473": {
+     "title": "Aggressive Encroachment"
+    }
+   },
+   "windows": 0
+  },
+  "257554": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Halaan Hawk-Eye",
+   "offers": {
+    "94414": {
+     "level": 2,
+     "title": "The Anchors of Zephras"
+    }
+   },
+   "options": {
+    "137720": {
+     "icon": 132053,
+     "name": "Halaan, please lend me your gift."
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4376,
+     "mapY": 0.2412,
+     "uiMap": 2521,
+     "worldX": 4061.9,
+     "worldY": 1797.3
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "94414": {
+     "level": 2,
+     "title": "The Anchors of Zephras"
+    }
+   },
+   "windows": 12
+  },
+  "259011": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Ban'aethal Refugee",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6604,
+     "mapY": 0.7446,
+     "uiMap": 2521,
+     "worldX": 2194.9,
+     "worldY": 557.5
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "259012": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Ealaane Nimbuswalker",
+   "offers": {
+    "94896": {
+     "level": 11,
+     "title": "Aid For The Refugees"
+    },
+    "94897": {
+     "level": 11,
+     "title": "The Fate of a Loved One"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6595,
+     "mapY": 0.7437,
+     "uiMap": 2521,
+     "worldX": 2198.5,
+     "worldY": 562.6
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "94896": {
+     "level": 11,
+     "title": "Aid For The Refugees"
+    }
+   },
+   "windows": 2
+  },
+  "263113": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Myriaal Mistwake",
+   "offers": {
+    "92474": {
+     "level": 2,
+     "title": "Falling With Style"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.437,
+     "mapY": 0.2413,
+     "uiMap": 2521,
+     "worldX": 4061.3,
+     "worldY": 1800.5
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "263664": {
+   "interactions": [
+    "Gossip",
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    12
+   ],
+   "name": "Raan Wildwind",
+   "offers": {
+    "96101": {
+     "title": "The Great Outdoors"
+    },
+    "96646": {
+     "level": 6,
+     "title": "Camping 101: Cooking"
+    },
+    "97970": {
+     "level": 6,
+     "title": "Camping 101: Mining"
+    },
+    "97971": {
+     "level": 6,
+     "title": "Camping 101: Skinning"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4172,
+     "mapY": 0.4484,
+     "uiMap": 2521,
+     "worldX": 3293.5,
+     "worldY": 1910.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4166,
+     "mapY": 0.4472,
+     "uiMap": 2521,
+     "worldX": 3297.9,
+     "worldY": 1914.1
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "96101": {
+     "level": 6,
+     "title": "The Great Outdoors"
+    },
+    "96638": {
+     "level": 6,
+     "title": "The Adventurer"
+    }
+   },
+   "windows": 6
+  },
+  "265574": {
+   "interactions": [
+    "Merchant"
+   ],
+   "lastSeen": "2026-10-03",
+   "levels": [
+    22
+   ],
+   "name": "Winklespark",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.6253,
+     "mapY": 0.3762,
+     "uiMap": 1413,
+     "worldX": -929,
+     "worldY": -3713.9
+    },
+    {
+     "instance": 1,
+     "mapX": 0.626,
+     "mapY": 0.3755,
+     "uiMap": 1413,
+     "worldX": -924.7,
+     "worldY": -3720.8
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  },
+  "265654": {
+   "interactions": [
+    "Gossip"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    10
+   ],
+   "name": "Faladriaal Featherfall",
+   "options": {
+    "139956": {
+     "icon": 132056,
+     "name": "I want to create a guild crest."
+    },
+    "139957": {
+     "icon": 132055,
+     "name": "How do I form a guild?"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6116,
+     "mapY": 0.7667,
+     "uiMap": 2521,
+     "worldX": 2113,
+     "worldY": 829.3
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "272054": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "levels": [
+    60
+   ],
+   "name": "Avatar of Saeyleenan",
+   "offers": {
+    "98404": {
+     "title": "The Great Windborne Cat Spirit"
+    },
+    "98738": {
+     "title": "Blessings of the Great Windborne Cat Spirit"
+    }
+   },
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4393,
+     "mapY": 0.7352,
+     "uiMap": 1450,
+     "worldX": 7359.7,
+     "worldY": -2395.3
+    }
+   ],
+   "sources": 1,
+   "takes": {
+    "98341": {
+     "title": "The Great Windborne Cat Spirit"
+    },
+    "98404": {
+     "title": "The Great Windborne Cat Spirit"
+    }
+   },
+   "windows": 0
+  }
+ },
+ "objects": {
+  "143982": {
+   "interactions": [
+    "MailInfo"
+   ],
+   "lastSeen": "2026-10-05",
+   "name": "Mailbox",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.52,
+     "mapY": 0.3047,
+     "uiMap": 1413,
+     "worldX": -446.2,
+     "worldY": -2646.6
+    },
+    {
+     "instance": 1,
+     "mapX": 0.5204,
+     "mapY": 0.3039,
+     "uiMap": 1413,
+     "worldX": -440.7,
+     "worldY": -2650
+    }
+   ],
+   "sources": 2,
+   "windows": 2
+  },
+  "143985": {
+   "interactions": [
+    "MailInfo"
+   ],
+   "lastSeen": "2026-10-05",
+   "name": "Mailbox",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4472,
+     "mapY": 0.5916,
+     "uiMap": 1456,
+     "worldX": -1261.7,
+     "worldY": 49.9
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  },
+  "610954": {
+   "interactions": [
+    "QuestGiver"
+   ],
+   "lastSeen": "2026-10-04",
+   "name": "Bounty Available: Vulgara the Insatiable!",
+   "offers": {
+    "93318": {
+     "title": "WANTED: Vulgara the Insatiable"
+    }
+   },
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4333,
+     "mapY": 0.4593,
+     "uiMap": 2521,
+     "worldX": 3253,
+     "worldY": 1821.2
+    }
+   ],
+   "sources": 1,
+   "windows": 0
+  },
+  "652323": {
+   "interactions": [
+    "MailInfo"
+   ],
+   "lastSeen": "2026-10-04",
+   "name": "Mailbox",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4339,
+     "mapY": 0.4425,
+     "uiMap": 2521,
+     "worldX": 3315.4,
+     "worldY": 1817.5
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.4336,
+     "mapY": 0.4412,
+     "uiMap": 2521,
+     "worldX": 3320.3,
+     "worldY": 1819.2
+    }
+   ],
+   "sources": 1,
+   "windows": 4
+  },
+  "652324": {
+   "interactions": [
+    "MailInfo"
+   ],
+   "lastSeen": "2026-10-05",
+   "name": "Mailbox",
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.6229,
+     "mapY": 0.7385,
+     "uiMap": 2521,
+     "worldX": 2217.7,
+     "worldY": 766.1
+    },
+    {
+     "instance": 2991,
+     "mapX": 0.6223,
+     "mapY": 0.7368,
+     "uiMap": 2521,
+     "worldX": 2224.1,
+     "worldY": 769.5
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  },
+  "658919": {
+   "interactions": [
+    "MailInfo"
+   ],
+   "lastSeen": "2026-10-03",
+   "name": "Mailbox",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5343,
+     "mapY": 0.661,
+     "uiMap": 1454,
+     "worldX": 1655.6,
+     "worldY": -4430
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  },
+  "658920": {
+   "interactions": [
+    "MailInfo"
+   ],
+   "lastSeen": "2026-10-03",
+   "name": "Mailbox",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.3825,
+     "mapY": 0.7501,
+     "uiMap": 1454,
+     "worldX": 1572.2,
+     "worldY": -4217
+    }
+   ],
+   "sources": 1,
+   "windows": 1
+  },
+  "659159": {
+   "interactions": [
+    "MailInfo"
+   ],
+   "lastSeen": "2026-10-03",
+   "name": "Mailbox",
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5079,
+     "mapY": 0.7061,
+     "uiMap": 1454,
+     "worldX": 1613.4,
+     "worldY": -4392.9
+    }
+   ],
+   "sources": 1,
+   "windows": 2
+  }
+ }
+}

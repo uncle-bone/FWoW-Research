@@ -1,0 +1,1863 @@
+{
+ "encounters": {
+  "422": {
+   "bosses": [
+    13282
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 349,
+   "name": "Noxxion",
+   "positions": [
+    {
+     "map": 349,
+     "uiMap": 0,
+     "x": 1130.43,
+     "y": -194.68
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "423": 1,
+    "424": 1
+   },
+   "sources": 1
+  },
+  "423": {
+   "bosses": [
+    12258
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 349,
+   "name": "Razorlash",
+   "positions": [
+    {
+     "map": 349,
+     "uiMap": 0,
+     "x": 977.99,
+     "y": -12.59
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "422": 1,
+    "424": 1
+   },
+   "sources": 1
+  },
+  "424": {
+   "bosses": [
+    12236
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 349,
+   "name": "Lord Vyletongue",
+   "positions": [
+    {
+     "map": 349,
+     "uiMap": 0,
+     "x": 748.87,
+     "y": -219.65
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "422": 1,
+    "423": 1
+   },
+   "sources": 1
+  },
+  "425": {
+   "bosses": [
+    12225
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 349,
+   "name": "Celebras the Cursed",
+   "positions": [
+    {
+     "map": 349,
+     "uiMap": 0,
+     "x": 726.11,
+     "y": 77.98
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "426": 1,
+    "427": 1,
+    "428": 1,
+    "429": 1
+   },
+   "sources": 1
+  },
+  "426": {
+   "bosses": [
+    12203
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 349,
+   "name": "Landslide",
+   "positions": [
+    {
+     "map": 349,
+     "uiMap": 0,
+     "x": 352.51,
+     "y": -186.08
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "425": 1,
+    "427": 1,
+    "428": 1,
+    "429": 1
+   },
+   "sources": 1
+  },
+  "427": {
+   "bosses": [
+    13601
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 349,
+   "name": "Tinkerer Gizlock",
+   "positions": [
+    {
+     "map": 349,
+     "uiMap": 0,
+     "x": 134.9,
+     "y": -313.73
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "425": 1,
+    "426": 1,
+    "428": 1,
+    "429": 1
+   },
+   "sources": 1
+  },
+  "428": {
+   "bosses": [
+    13596
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 349,
+   "name": "Rotgrip",
+   "positions": [
+    {
+     "map": 349,
+     "uiMap": 0,
+     "x": 20.37,
+     "y": -210.32
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "425": 1,
+    "426": 1,
+    "427": 1,
+    "429": 1
+   },
+   "sources": 1
+  },
+  "429": {
+   "bosses": [
+    12201
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 349,
+   "name": "Princess Theradras",
+   "positions": [
+    {
+     "map": 349,
+     "uiMap": 0,
+     "x": 15.93,
+     "y": 25.93
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "425": 1,
+    "426": 1,
+    "427": 1,
+    "428": 1
+   },
+   "sources": 1
+  },
+  "449": {
+   "bosses": [
+    4542
+   ],
+   "difficulties": {
+    "1": 9
+   },
+   "entries": 6,
+   "kills": 9,
+   "map": 189,
+   "name": "High Inquisitor Fairbanks",
+   "positions": [
+    {
+     "map": 189,
+     "uiMap": 0,
+     "x": 1158.86,
+     "y": 1354.27
+    }
+   ],
+   "pulls": 9,
+   "runs": 9,
+   "sameRun": {
+    "450": 9
+   },
+   "sources": 2
+  },
+  "450": {
+   "bosses": [
+    3977
+   ],
+   "difficulties": {
+    "1": 9
+   },
+   "entries": 6,
+   "kills": 8,
+   "map": 189,
+   "name": "High Inquisitor Whitemane",
+   "positions": [
+    {
+     "map": 189,
+     "uiMap": 0,
+     "x": 1169.15,
+     "y": 1398.38
+    },
+    {
+     "map": 189,
+     "uiMap": 0,
+     "x": 1175.85,
+     "y": 1399.83
+    },
+    {
+     "map": 189,
+     "uiMap": 0,
+     "x": 1192.18,
+     "y": 1399.06
+    }
+   ],
+   "pulls": 9,
+   "runs": 9,
+   "sameRun": {
+    "449": 9
+   },
+   "sources": 2
+  },
+  "547": {
+   "bosses": [
+    6910
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 70,
+   "name": "Revelosh",
+   "positions": [
+    {
+     "map": 70,
+     "uiMap": 0,
+     "x": -226.78,
+     "y": 176.95
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "548": 1,
+    "549": 1,
+    "551": 1,
+    "552": 1,
+    "553": 1,
+    "554": 1
+   },
+   "sources": 1
+  },
+  "548": {
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 70,
+   "name": "The Lost Dwarves",
+   "positions": [
+    {
+     "map": 70,
+     "uiMap": 0,
+     "x": -356.99,
+     "y": 132.09
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "547": 1,
+    "549": 1,
+    "551": 1,
+    "552": 1,
+    "553": 1,
+    "554": 1
+   },
+   "sources": 1
+  },
+  "549": {
+   "bosses": [
+    7228
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 70,
+   "name": "Ironaya",
+   "positions": [
+    {
+     "map": 70,
+     "uiMap": 0,
+     "x": -235.18,
+     "y": 279.59
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "547": 1,
+    "548": 1,
+    "551": 1,
+    "552": 1,
+    "553": 1,
+    "554": 1
+   },
+   "sources": 1
+  },
+  "551": {
+   "bosses": [
+    7206
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 70,
+   "name": "Ancient Stone Keeper",
+   "positions": [
+    {
+     "map": 70,
+     "uiMap": 0,
+     "x": -54.9,
+     "y": 220.64
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "547": 1,
+    "548": 1,
+    "549": 1,
+    "552": 1,
+    "553": 1,
+    "554": 1
+   },
+   "sources": 1
+  },
+  "552": {
+   "bosses": [
+    7291
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 70,
+   "name": "Galgann Firehammer",
+   "positions": [
+    {
+     "map": 70,
+     "uiMap": 0,
+     "x": 0.17,
+     "y": 405.52
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "547": 1,
+    "548": 1,
+    "549": 1,
+    "551": 1,
+    "553": 1,
+    "554": 1
+   },
+   "sources": 1
+  },
+  "553": {
+   "bosses": [
+    4854
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 70,
+   "name": "Grimlok",
+   "positions": [
+    {
+     "map": 70,
+     "uiMap": 0,
+     "x": 56.71,
+     "y": 455.3
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "547": 1,
+    "548": 1,
+    "549": 1,
+    "551": 1,
+    "552": 1,
+    "554": 1
+   },
+   "sources": 1
+  },
+  "554": {
+   "bosses": [
+    2748
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 70,
+   "name": "Archaedas",
+   "positions": [
+    {
+     "map": 70,
+     "uiMap": 0,
+     "x": 104.34,
+     "y": 272.31
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "547": 1,
+    "548": 1,
+    "549": 1,
+    "551": 1,
+    "552": 1,
+    "553": 1
+   },
+   "sources": 1
+  },
+  "593": {
+   "bosses": [
+    7795
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 209,
+   "name": "Hydromancer Velratha",
+   "positions": [
+    {
+     "map": 209,
+     "uiMap": 0,
+     "x": 1690.27,
+     "y": 1186.65
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "594": 1,
+    "595": 1,
+    "596": 1,
+    "597": 1,
+    "598": 1,
+    "600": 1
+   },
+   "sources": 1
+  },
+  "594": {
+   "bosses": [
+    7273
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 0,
+   "map": 209,
+   "name": "Gahz'rilla",
+   "positions": [
+    {
+     "map": 209,
+     "uiMap": 0,
+     "x": 1700.24,
+     "y": 1216.53
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "593": 1,
+    "595": 1,
+    "596": 1,
+    "597": 1,
+    "598": 1,
+    "600": 1
+   },
+   "sources": 1
+  },
+  "595": {
+   "bosses": [
+    8127
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 209,
+   "name": "Antu'sul",
+   "positions": [
+    {
+     "map": 209,
+     "uiMap": 0,
+     "x": 1800.96,
+     "y": 731.18
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "593": 1,
+    "594": 1,
+    "596": 1,
+    "597": 1,
+    "598": 1,
+    "600": 1
+   },
+   "sources": 1
+  },
+  "596": {
+   "bosses": [
+    7272
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 209,
+   "name": "Theka the Martyr",
+   "positions": [
+    {
+     "map": 209,
+     "uiMap": 0,
+     "x": 1793.53,
+     "y": 887.62
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "593": 1,
+    "594": 1,
+    "595": 1,
+    "597": 1,
+    "598": 1,
+    "600": 1
+   },
+   "sources": 1
+  },
+  "597": {
+   "bosses": [
+    7271
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 209,
+   "name": "Witch Doctor Zum'rah",
+   "positions": [
+    {
+     "map": 209,
+     "uiMap": 0,
+     "x": 1912.17,
+     "y": 1016.11
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "593": 1,
+    "594": 1,
+    "595": 1,
+    "596": 1,
+    "598": 1,
+    "600": 1
+   },
+   "sources": 1
+  },
+  "598": {
+   "bosses": [
+    7796
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 209,
+   "name": "Nekrum Gutchewer",
+   "positions": [
+    {
+     "map": 209,
+     "uiMap": 0,
+     "x": 1883.04,
+     "y": 1202.87
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "593": 1,
+    "594": 1,
+    "595": 1,
+    "596": 1,
+    "597": 1,
+    "600": 1
+   },
+   "sources": 1
+  },
+  "599": {
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 0,
+   "map": 209,
+   "name": "Shadowpriest Sezz'ziz",
+   "pulls": 1,
+   "runs": 0,
+   "sources": 1
+  },
+  "600": {
+   "bosses": [
+    7267
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 209,
+   "name": "Chief Ukorz Sandscalp",
+   "positions": [
+    {
+     "map": 209,
+     "uiMap": 0,
+     "x": 1726.73,
+     "y": 1018.31
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "593": 1,
+    "594": 1,
+    "595": 1,
+    "596": 1,
+    "597": 1,
+    "598": 1
+   },
+   "sources": 1
+  },
+  "2732": {
+   "bosses": [
+    11517
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 389,
+   "name": "Oggleflint",
+   "positions": [
+    {
+     "map": 389,
+     "uiMap": 0,
+     "x": -148.85,
+     "y": 15.2
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2733": 1,
+    "2734": 1,
+    "2735": 1
+   },
+   "sources": 1
+  },
+  "2733": {
+   "bosses": [
+    11520
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 389,
+   "name": "Taragaman the Hungerer",
+   "positions": [
+    {
+     "map": 389,
+     "uiMap": 0,
+     "x": -243.37,
+     "y": 149.43
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2732": 1,
+    "2734": 1,
+    "2735": 1
+   },
+   "sources": 1
+  },
+  "2734": {
+   "bosses": [
+    11518
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 389,
+   "name": "Jergosh the Invoker",
+   "positions": [
+    {
+     "map": 389,
+     "uiMap": 0,
+     "x": -376.81,
+     "y": 209.22
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2732": 1,
+    "2733": 1,
+    "2735": 1
+   },
+   "sources": 1
+  },
+  "2735": {
+   "bosses": [
+    11519
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 389,
+   "name": "Bazzalan",
+   "positions": [
+    {
+     "map": 389,
+     "uiMap": 0,
+     "x": -397.96,
+     "y": 155.17
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2732": 1,
+    "2733": 1,
+    "2734": 1
+   },
+   "sources": 1
+  },
+  "2741": {
+   "bosses": [
+    644
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 36,
+   "name": "Rhahk'Zor",
+   "positions": [
+    {
+     "map": 36,
+     "uiMap": 0,
+     "x": -191.74,
+     "y": -439.56
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2742": 1,
+    "2743": 1,
+    "2744": 1,
+    "2745": 1,
+    "2746": 1,
+    "2747": 1
+   },
+   "sources": 1
+  },
+  "2742": {
+   "bosses": [
+    643
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 36,
+   "name": "Sneed",
+   "positions": [
+    {
+     "map": 36,
+     "uiMap": 0,
+     "x": -285.76,
+     "y": -502.73
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2741": 1,
+    "2743": 1,
+    "2744": 1,
+    "2745": 1,
+    "2746": 1,
+    "2747": 1
+   },
+   "sources": 1
+  },
+  "2743": {
+   "bosses": [
+    1763
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 36,
+   "name": "Gilnid",
+   "positions": [
+    {
+     "map": 36,
+     "uiMap": 0,
+     "x": -176.89,
+     "y": -571.14
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2741": 1,
+    "2742": 1,
+    "2744": 1,
+    "2745": 1,
+    "2746": 1,
+    "2747": 1
+   },
+   "sources": 1
+  },
+  "2744": {
+   "bosses": [
+    647
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 36,
+   "name": "Captain Greenskin",
+   "positions": [
+    {
+     "map": 36,
+     "uiMap": 0,
+     "x": -51.18,
+     "y": -810.05
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2741": 1,
+    "2742": 1,
+    "2743": 1,
+    "2745": 1,
+    "2746": 1,
+    "2747": 1
+   },
+   "sources": 1
+  },
+  "2745": {
+   "bosses": [
+    646
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 36,
+   "name": "Mr. Smite",
+   "positions": [
+    {
+     "map": 36,
+     "uiMap": 0,
+     "x": -2.11,
+     "y": -763.52
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2741": 1,
+    "2742": 1,
+    "2743": 1,
+    "2744": 1,
+    "2746": 1,
+    "2747": 1
+   },
+   "sources": 1
+  },
+  "2746": {
+   "bosses": [
+    645
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 36,
+   "name": "Cookie",
+   "positions": [
+    {
+     "map": 36,
+     "uiMap": 0,
+     "x": -67.62,
+     "y": -867.97
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2741": 1,
+    "2742": 1,
+    "2743": 1,
+    "2744": 1,
+    "2745": 1,
+    "2747": 1
+   },
+   "sources": 1
+  },
+  "2747": {
+   "bosses": [
+    639
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 36,
+   "name": "Edwin VanCleef",
+   "positions": [
+    {
+     "map": 36,
+     "uiMap": 0,
+     "x": -84.95,
+     "y": -819.49
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2741": 1,
+    "2742": 1,
+    "2743": 1,
+    "2744": 1,
+    "2745": 1,
+    "2746": 1
+   },
+   "sources": 1
+  },
+  "2756": {
+   "bosses": [
+    1696
+   ],
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 34,
+   "name": "Targorr the Dread",
+   "positions": [
+    {
+     "map": 34,
+     "uiMap": 0,
+     "x": 87.97,
+     "y": -16.68
+    },
+    {
+     "map": 34,
+     "uiMap": 0,
+     "x": 160.24,
+     "y": -0.25
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "2757": 2,
+    "2758": 1,
+    "2759": 2,
+    "2760": 1
+   },
+   "sources": 1
+  },
+  "2757": {
+   "bosses": [
+    1666
+   ],
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 34,
+   "name": "Kam Deepfury",
+   "positions": [
+    {
+     "map": 34,
+     "uiMap": 0,
+     "x": 136.13,
+     "y": -69.67
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "2756": 2,
+    "2758": 1,
+    "2759": 2,
+    "2760": 1
+   },
+   "sources": 1
+  },
+  "2758": {
+   "bosses": [
+    1717
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 34,
+   "name": "Hamhock",
+   "positions": [
+    {
+     "map": 34,
+     "uiMap": 0,
+     "x": 109.11,
+     "y": -99.07
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2756": 1,
+    "2757": 1,
+    "2759": 1,
+    "2760": 1
+   },
+   "sources": 1
+  },
+  "2759": {
+   "bosses": [
+    1663
+   ],
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 34,
+   "name": "Dextren Ward",
+   "positions": [
+    {
+     "map": 34,
+     "uiMap": 0,
+     "x": 155.33,
+     "y": 112.34
+    },
+    {
+     "map": 34,
+     "uiMap": 0,
+     "x": 167.07,
+     "y": 134.18
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "2756": 2,
+    "2757": 2,
+    "2758": 1,
+    "2760": 1
+   },
+   "sources": 1
+  },
+  "2760": {
+   "bosses": [
+    1716
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 34,
+   "name": "Bazil Thredd",
+   "positions": [
+    {
+     "map": 34,
+     "uiMap": 0,
+     "x": 101.39,
+     "y": -111.87
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2756": 1,
+    "2757": 1,
+    "2758": 1,
+    "2759": 1
+   },
+   "sources": 1
+  },
+  "2768": {
+   "bosses": [
+    7361
+   ],
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 90,
+   "name": "Grubbis",
+   "positions": [
+    {
+     "map": 90,
+     "uiMap": 0,
+     "x": -499.74,
+     "y": -91.68
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "2769": 2,
+    "2770": 2,
+    "2772": 2
+   },
+   "sources": 2
+  },
+  "2769": {
+   "bosses": [
+    7079
+   ],
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 90,
+   "name": "Viscous Fallout",
+   "positions": [
+    {
+     "map": 90,
+     "uiMap": 0,
+     "x": -372.46,
+     "y": 127.2
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "2768": 2,
+    "2770": 2,
+    "2772": 2
+   },
+   "sources": 2
+  },
+  "2770": {
+   "bosses": [
+    6235
+   ],
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 90,
+   "name": "Electrocutioner 6000",
+   "positions": [
+    {
+     "map": 90,
+     "uiMap": 0,
+     "x": -552.63,
+     "y": 513.11
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "2768": 2,
+    "2769": 2,
+    "2772": 2
+   },
+   "sources": 2
+  },
+  "2772": {
+   "bosses": [
+    7800
+   ],
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 90,
+   "name": "Mekgineer Thermaplugg",
+   "positions": [
+    {
+     "map": 90,
+     "uiMap": 0,
+     "x": -531.62,
+     "y": 669.98
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "2768": 2,
+    "2769": 2,
+    "2770": 2
+   },
+   "sources": 2
+  },
+  "2773": {
+   "bosses": [
+    6168
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 47,
+   "name": "Roogug",
+   "positions": [
+    {
+     "map": 47,
+     "uiMap": 0,
+     "x": 2066.05,
+     "y": 1734.65
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2774": 1,
+    "2775": 1,
+    "2776": 1,
+    "2777": 1,
+    "2778": 1
+   },
+   "sources": 1
+  },
+  "2774": {
+   "bosses": [
+    4424
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 47,
+   "name": "Aggem Thorncurse",
+   "positions": [
+    {
+     "map": 47,
+     "uiMap": 0,
+     "x": 2082.31,
+     "y": 1463.54
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2773": 1,
+    "2775": 1,
+    "2776": 1,
+    "2777": 1,
+    "2778": 1
+   },
+   "sources": 1
+  },
+  "2775": {
+   "bosses": [
+    4428
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 47,
+   "name": "Death Speaker Jargba",
+   "positions": [
+    {
+     "map": 47,
+     "uiMap": 0,
+     "x": 2146.43,
+     "y": 1411.24
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2773": 1,
+    "2774": 1,
+    "2776": 1,
+    "2777": 1,
+    "2778": 1
+   },
+   "sources": 1
+  },
+  "2776": {
+   "bosses": [
+    4420
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 47,
+   "name": "Overlord Ramtusk",
+   "positions": [
+    {
+     "map": 47,
+     "uiMap": 0,
+     "x": 2204.07,
+     "y": 1637.9
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2773": 1,
+    "2774": 1,
+    "2775": 1,
+    "2777": 1,
+    "2778": 1
+   },
+   "sources": 1
+  },
+  "2777": {
+   "bosses": [
+    4422
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 47,
+   "name": "Agathelos the Raging",
+   "positions": [
+    {
+     "map": 47,
+     "uiMap": 0,
+     "x": 2008.5,
+     "y": 1991.72
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2773": 1,
+    "2774": 1,
+    "2775": 1,
+    "2776": 1,
+    "2778": 1
+   },
+   "sources": 1
+  },
+  "2778": {
+   "bosses": [
+    4421
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 47,
+   "name": "Charlga Razorflank",
+   "positions": [
+    {
+     "map": 47,
+     "uiMap": 0,
+     "x": 2190.4,
+     "y": 1864.29
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "2773": 1,
+    "2774": 1,
+    "2775": 1,
+    "2776": 1,
+    "2777": 1
+   },
+   "sources": 1
+  },
+  "3449": {
+   "bosses": [
+    258964
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 3039,
+   "name": "Nar'gurk",
+   "positions": [
+    {
+     "map": 3039,
+     "uiMap": 1415,
+     "x": -7317.86,
+     "y": -4019.73
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "3450": 1,
+    "3451": 1,
+    "3452": 1,
+    "3453": 1
+   },
+   "sources": 1
+  },
+  "3450": {
+   "bosses": [
+    258966
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 3039,
+   "name": "Slavecrusher Grox",
+   "positions": [
+    {
+     "map": 3039,
+     "uiMap": 1415,
+     "x": -7488.82,
+     "y": -3874.41
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "3449": 1,
+    "3451": 1,
+    "3452": 1,
+    "3453": 1
+   },
+   "sources": 1
+  },
+  "3451": {
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 3039,
+   "name": "Overseer Mugg",
+   "positions": [
+    {
+     "map": 3039,
+     "uiMap": 1415,
+     "x": -6831.8,
+     "y": -4583.32
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "3449": 1,
+    "3450": 1,
+    "3452": 1,
+    "3453": 1
+   },
+   "sources": 1
+  },
+  "3452": {
+   "bosses": [
+    258972
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 3039,
+   "name": "Twilight Commander Zarmok",
+   "positions": [
+    {
+     "map": 3039,
+     "uiMap": 1415,
+     "x": -7504.29,
+     "y": -4082.36
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "3449": 1,
+    "3450": 1,
+    "3451": 1,
+    "3453": 1
+   },
+   "sources": 1
+  },
+  "3453": {
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 3039,
+   "name": "Handler Ashka",
+   "positions": [
+    {
+     "map": 3039,
+     "uiMap": 1415,
+     "x": -7247.87,
+     "y": -4493.94
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "3449": 1,
+    "3450": 1,
+    "3451": 1,
+    "3452": 1
+   },
+   "sources": 1
+  },
+  "3474": {
+   "bosses": [
+    258905
+   ],
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 2970,
+   "name": "Zul'Alai",
+   "positions": [
+    {
+     "map": 2970,
+     "uiMap": 0,
+     "x": -13324.88,
+     "y": 2466.1
+    },
+    {
+     "map": 2970,
+     "uiMap": 0,
+     "x": -13321.56,
+     "y": 2460.82
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "3475": 2,
+    "3476": 2,
+    "3478": 2,
+    "3479": 2,
+    "3511": 1
+   },
+   "sources": 2
+  },
+  "3475": {
+   "bosses": [
+    258924
+   ],
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 2970,
+   "name": "Var'Taka",
+   "positions": [
+    {
+     "map": 2970,
+     "uiMap": 0,
+     "x": -13515.43,
+     "y": 2787.81
+    },
+    {
+     "map": 2970,
+     "uiMap": 0,
+     "x": -13502.71,
+     "y": 2783.3
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "3474": 2,
+    "3476": 2,
+    "3478": 2,
+    "3479": 2,
+    "3511": 1
+   },
+   "sources": 2
+  },
+  "3476": {
+   "bosses": [
+    260042
+   ],
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 2970,
+   "name": "Captain Dreadrise",
+   "positions": [
+    {
+     "map": 2970,
+     "uiMap": 0,
+     "x": -13093.97,
+     "y": 2739.33
+    },
+    {
+     "map": 2970,
+     "uiMap": 0,
+     "x": -13078.47,
+     "y": 2742.85
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "3474": 2,
+    "3475": 2,
+    "3478": 2,
+    "3479": 2,
+    "3511": 1
+   },
+   "sources": 2
+  },
+  "3478": {
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 2970,
+   "name": "Deathless Guardians",
+   "positions": [
+    {
+     "map": 2970,
+     "uiMap": 0,
+     "x": -13322.97,
+     "y": 3073.15
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "3474": 2,
+    "3475": 2,
+    "3476": 2,
+    "3479": 2,
+    "3511": 1
+   },
+   "sources": 2
+  },
+  "3479": {
+   "bosses": [
+    260243
+   ],
+   "difficulties": {
+    "1": 2
+   },
+   "entries": 2,
+   "kills": 2,
+   "map": 2970,
+   "name": "Min'loth the Serpent",
+   "positions": [
+    {
+     "map": 2970,
+     "uiMap": 0,
+     "x": -13322.56,
+     "y": 3335.65
+    }
+   ],
+   "pulls": 2,
+   "runs": 2,
+   "sameRun": {
+    "3474": 2,
+    "3475": 2,
+    "3476": 2,
+    "3478": 2,
+    "3511": 1
+   },
+   "sources": 2
+  },
+  "3511": {
+   "bosses": [
+    263886
+   ],
+   "difficulties": {
+    "1": 1
+   },
+   "entries": 1,
+   "kills": 1,
+   "map": 2970,
+   "name": "Primeval Elemental",
+   "positions": [
+    {
+     "map": 2970,
+     "uiMap": 0,
+     "x": -13486.77,
+     "y": 2586.12
+    }
+   ],
+   "pulls": 1,
+   "runs": 1,
+   "sameRun": {
+    "3474": 1,
+    "3475": 1,
+    "3476": 1,
+    "3478": 1,
+    "3479": 1
+   },
+   "sources": 1
+  }
+ },
+ "meta": {
+  "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+  "clientBuild": "1.60.1.70938",
+  "collectedOn": {
+   "first": "2026-11-13",
+   "last": "2026-11-17"
+  },
+  "combatLogUploads": 15,
+  "dataset": "encounters",
+  "license": "CC BY 4.0",
+  "product": "wowf",
+  "schemaVersion": 1,
+  "sources": 5
+ }
+}

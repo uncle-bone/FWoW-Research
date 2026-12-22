@@ -1,0 +1,246 @@
+{
+ "updated": "2026-12-09",
+ "note": "Consensus of fan PvP tier lists for World of Warcraft: Forever. No sim, log or official source ranks PvP. Letters are each site's own; the site averages them.",
+ "scale": {
+  "S": 4,
+  "A": 3,
+  "B": 2,
+  "C": 1,
+  "D": 0,
+  "F": 0
+ },
+ "sources": [
+  {
+   "id": "cc",
+   "name": "Conquest Capped",
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-pvp-tier-list/",
+   "date": "2026-12-05",
+   "mode": {
+    "en": "Battlegrounds",
+    "pt": "Battlegrounds"
+   },
+   "basis": {
+    "en": "Editors' picks",
+    "pt": "Opinião dos editores"
+   },
+   "ranks": {
+    "hunter-marksmanship": "S",
+    "mage-arcane": "S",
+    "mage-frost": "S",
+    "priest-shadow": "S",
+    "druid-restoration": "S",
+    "rogue-subtlety": "S",
+    "hunter-beast-mastery": "A",
+    "hunter-survival": "A",
+    "priest-discipline": "A",
+    "paladin-retribution": "A",
+    "warlock-affliction": "A",
+    "warlock-demonology": "A",
+    "druid-feral-dps": "A",
+    "paladin-protection": "B",
+    "warrior-protection": "B",
+    "druid-feral-tank": "B",
+    "druid-balance": "B",
+    "shaman-elemental": "B",
+    "shaman-enhancement": "B",
+    "shaman-restoration": "B",
+    "paladin-holy": "B",
+    "mage-fire": "B",
+    "warlock-destruction": "C",
+    "rogue-assassination": "C",
+    "rogue-combat": "C",
+    "priest-holy": "C",
+    "warrior-fury": "C",
+    "warrior-arms": "D"
+   }
+  },
+  {
+   "id": "wfi",
+   "name": "WoW Forever Info",
+   "url": "https://wowforeverinfo.com/tier-lists/pvp/",
+   "date": "2026-11-26",
+   "mode": {
+    "en": "Battlegrounds",
+    "pt": "Battlegrounds"
+   },
+   "basis": {
+    "en": "Editors' picks",
+    "pt": "Opinião dos editores"
+   },
+   "ranks": {
+    "priest-discipline": "S",
+    "rogue-subtlety": "S",
+    "warlock-demonology": "S",
+    "rogue-assassination": "S",
+    "druid-restoration": "A",
+    "paladin-holy": "A",
+    "mage-arcane": "A",
+    "druid-feral-dps": "A",
+    "paladin-retribution": "A",
+    "hunter-survival": "A",
+    "hunter-marksmanship": "A",
+    "priest-shadow": "A",
+    "warlock-affliction": "A",
+    "mage-frost": "A",
+    "shaman-enhancement": "A",
+    "hunter-beast-mastery": "A",
+    "druid-feral-tank": "A",
+    "warlock-destruction": "B",
+    "warrior-arms": "B",
+    "rogue-combat": "B",
+    "mage-fire": "B",
+    "shaman-restoration": "B",
+    "priest-holy": "C",
+    "shaman-elemental": "C",
+    "warrior-fury": "C",
+    "druid-balance": "C",
+    "warrior-protection": "C",
+    "paladin-protection": "D"
+   }
+  },
+  {
+   "id": "ts",
+   "name": "Timesaver",
+   "url": "https://timesaver.gg/guides/wow-forever/tier-list/pvp",
+   "date": "2026-12-09",
+   "mode": {
+    "en": "Battlegrounds, duels and world PvP",
+    "pt": "Battlegrounds, duelos e mundo aberto"
+   },
+   "basis": {
+    "en": "Player data (K/D and win rate of the top 25 per spec)",
+    "pt": "Dados de jogadores (K/D e taxa de vitória dos 25 melhores de cada spec)"
+   },
+   "ranks": {
+    "warrior-fury": "S",
+    "druid-feral-dps": "S",
+    "priest-shadow": "A",
+    "paladin-retribution": "A",
+    "mage-frost": "A",
+    "warlock-affliction": "A",
+    "hunter-beast-mastery": "A",
+    "shaman-enhancement": "A",
+    "druid-balance": "A",
+    "mage-arcane": "A",
+    "rogue-assassination": "A",
+    "warlock-demonology": "A",
+    "priest-holy": "A",
+    "shaman-restoration": "A",
+    "druid-restoration": "A",
+    "priest-discipline": "A",
+    "paladin-holy": "A",
+    "hunter-marksmanship": "B",
+    "shaman-elemental": "B",
+    "rogue-combat": "B",
+    "rogue-subtlety": "B",
+    "hunter-survival": "B",
+    "warlock-destruction": "B",
+    "warrior-arms": "C",
+    "mage-fire": "C"
+   }
+  },
+  {
+   "id": "wft",
+   "name": "WoW Forever Tier List",
+   "url": "https://wowforevertierlist.com/tier-list/pvp",
+   "date": "2026-12-08",
+   "mode": {
+    "en": "Battlegrounds and world PvP",
+    "pt": "Battlegrounds e mundo aberto"
+   },
+   "basis": {
+    "en": "Editors' picks",
+    "pt": "Opinião dos editores"
+   },
+   "ranks": {
+    "paladin-retribution": "S",
+    "druid-feral-tank": "A",
+    "druid-restoration": "A",
+    "paladin-holy": "A",
+    "priest-discipline": "A",
+    "shaman-restoration": "A",
+    "druid-feral-dps": "A",
+    "rogue-subtlety": "A",
+    "warrior-arms": "A",
+    "priest-shadow": "A",
+    "warlock-affliction": "A",
+    "paladin-protection": "B",
+    "priest-holy": "B",
+    "hunter-survival": "B",
+    "rogue-assassination": "B",
+    "rogue-combat": "B",
+    "druid-balance": "B",
+    "hunter-beast-mastery": "B",
+    "hunter-marksmanship": "B",
+    "mage-fire": "B",
+    "mage-frost": "B",
+    "shaman-elemental": "B",
+    "warlock-demonology": "B",
+    "warlock-destruction": "B",
+    "warrior-protection": "C",
+    "shaman-enhancement": "C",
+    "warrior-fury": "C",
+    "mage-arcane": "C"
+   }
+  },
+  {
+   "id": "sky",
+   "name": "Skycoach",
+   "url": "https://skycoach.gg/blog/wow-forever/articles/best-pvp-specs",
+   "date": "2026-11-30",
+   "mode": {
+    "en": "General PvP",
+    "pt": "PvP geral"
+   },
+   "basis": {
+    "en": "Editors' picks",
+    "pt": "Opinião dos editores"
+   },
+   "ranks": {
+    "warlock-demonology": "S",
+    "paladin-retribution": "S",
+    "rogue-subtlety": "S",
+    "priest-discipline": "S",
+    "druid-restoration": "S",
+    "priest-shadow": "A",
+    "mage-arcane": "A",
+    "hunter-survival": "A",
+    "hunter-marksmanship": "A",
+    "hunter-beast-mastery": "A",
+    "shaman-enhancement": "A",
+    "druid-feral-dps": "A",
+    "mage-frost": "B",
+    "mage-fire": "B",
+    "warlock-destruction": "B",
+    "warlock-affliction": "B",
+    "warrior-arms": "B",
+    "paladin-holy": "B",
+    "paladin-protection": "B",
+    "warrior-protection": "B",
+    "rogue-combat": "C",
+    "rogue-assassination": "C",
+    "druid-balance": "C",
+    "priest-holy": "C",
+    "warrior-fury": "D",
+    "shaman-elemental": "F",
+    "shaman-restoration": "F"
+   }
+  }
+ ],
+ "world": {
+  "name": "Conquest Capped",
+  "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-world-pvp-tier-list/",
+  "date": "2026-11-19",
+  "classes": {
+   "hunter": "S",
+   "druid": "S",
+   "rogue": "A",
+   "mage": "A",
+   "shaman": "B",
+   "warlock": "B",
+   "priest": "B",
+   "paladin": "C",
+   "warrior": "D"
+  }
+ }
+}

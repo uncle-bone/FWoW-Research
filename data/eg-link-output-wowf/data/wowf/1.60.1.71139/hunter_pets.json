@@ -1,0 +1,569 @@
+{
+ "beasts": {
+  "687": {
+   "lore": {
+    "count": 2,
+    "diet": {
+     "enUS": {
+      "Meat": 2
+     }
+    },
+    "levels": {
+     "40": 1,
+     "41": 1
+    },
+    "sources": 1,
+    "tameable": {
+     "enUS": {
+      "Tameable": 2
+     }
+    }
+   },
+   "sources": 1
+  },
+  "1550": {
+   "lore": {
+    "count": 1,
+    "levels": {
+     "42": 1
+    },
+    "sources": 1,
+    "tameable": {
+     "enUS": {
+      "Cannot Be Tamed": 1
+     }
+    }
+   },
+   "sources": 1
+  },
+  "3099": {
+   "sources": 1,
+   "tames": {
+    "attackSpeed": {
+     "1.74": 1
+    },
+    "count": 1,
+    "diet": {
+     "enUS": {
+      "Bread": 1,
+      "Cheese": 1,
+      "Fish": 1,
+      "Fruit": 1,
+      "Fungus": 1,
+      "Meat": 1
+     }
+    },
+    "families": {
+     "5": 1
+    },
+    "levels": {
+     "7": 1
+    },
+    "petLevels": {
+     "7": 1
+    },
+    "sources": 1,
+    "spells": {
+     "7371": {
+      "count": 1,
+      "passive": false
+     }
+    },
+    "trainingPoints": {
+     "7:0:5": 1
+    }
+   }
+  },
+  "5422": {
+   "sources": 1,
+   "tames": {
+    "count": 1,
+    "diet": {
+     "enUS": {
+      "Meat": 1
+     }
+    },
+    "families": {
+     "20": 1
+    },
+    "levels": {
+     "40": 1
+    },
+    "petLevels": {
+     "40": 1
+    },
+    "sources": 1,
+    "spells": {
+     "16832": {
+      "count": 1,
+      "passive": false
+     },
+     "24586": {
+      "count": 1,
+      "passive": false
+     }
+    },
+    "trainingPoints": {
+     "40:0:37": 1
+    }
+   }
+  },
+  "5425": {
+   "sources": 1,
+   "tames": {
+    "attackSpeed": {
+     "2.00": 1
+    },
+    "count": 1,
+    "diet": {
+     "enUS": {
+      "Fruit": 1,
+      "Meat": 1
+     }
+    },
+    "families": {
+     "25": 1
+    },
+    "levels": {
+     "41": 1
+    },
+    "petLevels": {
+     "41": 1
+    },
+    "sources": 1,
+    "spells": {
+     "23109": {
+      "count": 1,
+      "passive": false
+     }
+    },
+    "trainingPoints": {
+     "41:0:20": 1
+    }
+   }
+  },
+  "263343": {
+   "sources": 1,
+   "tames": {
+    "attackSpeed": {
+     "2.00": 1
+    },
+    "count": 1,
+    "diet": {
+     "enUS": {
+      "Fish": 1,
+      "Meat": 1
+     }
+    },
+    "families": {
+     "7": 1
+    },
+    "levels": {
+     "37": 1
+    },
+    "petLevels": {
+     "37": 1
+    },
+    "sources": 1,
+    "spells": {
+     "16831": {
+      "count": 1,
+      "passive": false
+     }
+    },
+    "trainingPoints": {
+     "37:0:13": 1
+    }
+   }
+  }
+ },
+ "meta": {
+  "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+  "clientBuild": "1.60.1.71139",
+  "collectedOn": {
+   "first": "2026-12-05",
+   "last": "2026-12-21"
+  },
+  "dataset": "hunter_pets",
+  "license": "CC BY 4.0",
+  "product": "wowf",
+  "schemaVersion": 1,
+  "sources": 11
+ },
+ "training": {
+  "1742": {
+   "costs": {
+    "0": 1,
+    "8": 30
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 5,
+   "sources": 1
+  },
+  "1753": {
+   "costs": {
+    "2": 1,
+    "10": 30
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 15,
+   "sources": 1
+  },
+  "1754": {
+   "costs": {
+    "0": 28,
+    "4": 1,
+    "12": 2
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 25,
+   "sources": 1
+  },
+  "2649": {
+   "costs": {
+    "0": 35
+   },
+   "families": {
+    "2": 31,
+    "5": 4
+   },
+   "level": 1,
+   "sources": 2
+  },
+  "4187": {
+   "costs": {
+    "5": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 1,
+   "sources": 1
+  },
+  "4188": {
+   "costs": {
+    "10": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 12,
+   "sources": 1
+  },
+  "4189": {
+   "costs": {
+    "15": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 18,
+   "sources": 1
+  },
+  "4190": {
+   "costs": {
+    "25": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 24,
+   "sources": 1
+  },
+  "4191": {
+   "costs": {
+    "0": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 30,
+   "sources": 1
+  },
+  "4192": {
+   "costs": {
+    "25": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 36,
+   "sources": 1
+  },
+  "7371": {
+   "costs": {
+    "0": 3
+   },
+   "families": {
+    "5": 3
+   },
+   "level": 1,
+   "sources": 1
+  },
+  "14916": {
+   "costs": {
+    "0": 35
+   },
+   "families": {
+    "2": 31,
+    "5": 4
+   },
+   "level": 10,
+   "sources": 2
+  },
+  "14917": {
+   "costs": {
+    "0": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 20,
+   "sources": 1
+  },
+  "14918": {
+   "costs": {
+    "0": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 30,
+   "sources": 1
+  },
+  "16828": {
+   "costs": {
+    "4": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 8,
+   "sources": 1
+  },
+  "16829": {
+   "costs": {
+    "7": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 16,
+   "sources": 1
+  },
+  "16830": {
+   "costs": {
+    "0": 5,
+    "10": 26
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 24,
+   "sources": 1
+  },
+  "16831": {
+   "costs": {
+    "0": 12,
+    "3": 1,
+    "13": 14
+   },
+   "families": {
+    "2": 27
+   },
+   "level": 32,
+   "sources": 1
+  },
+  "16832": {
+   "costs": {
+    "0": 14,
+    "4": 1
+   },
+   "families": {
+    "2": 15
+   },
+   "level": 40,
+   "sources": 1
+  },
+  "17253": {
+   "costs": {
+    "1": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 1,
+   "sources": 1
+  },
+  "17255": {
+   "costs": {
+    "4": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 8,
+   "sources": 1
+  },
+  "17256": {
+   "costs": {
+    "7": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 16,
+   "sources": 1
+  },
+  "17257": {
+   "costs": {
+    "10": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 24,
+   "sources": 1
+  },
+  "17258": {
+   "costs": {
+    "0": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 32,
+   "sources": 1
+  },
+  "23099": {
+   "costs": {
+    "0": 17,
+    "15": 14
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 30,
+   "sources": 1
+  },
+  "23109": {
+   "costs": {
+    "0": 14,
+    "5": 1
+   },
+   "families": {
+    "2": 15
+   },
+   "level": 40,
+   "sources": 1
+  },
+  "24492": {
+   "costs": {
+    "5": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 20,
+   "sources": 1
+  },
+  "24493": {
+   "costs": {
+    "5": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 20,
+   "sources": 1
+  },
+  "24497": {
+   "costs": {
+    "0": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 30,
+   "sources": 1
+  },
+  "24502": {
+   "costs": {
+    "0": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 30,
+   "sources": 1
+  },
+  "24545": {
+   "costs": {
+    "1": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 1,
+   "sources": 1
+  },
+  "24549": {
+   "costs": {
+    "5": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 12,
+   "sources": 1
+  },
+  "24550": {
+   "costs": {
+    "10": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 18,
+   "sources": 1
+  },
+  "24551": {
+   "costs": {
+    "15": 31
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 24,
+   "sources": 1
+  },
+  "24552": {
+   "costs": {
+    "0": 1,
+    "25": 30
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 30,
+   "sources": 1
+  },
+  "24553": {
+   "costs": {
+    "0": 30,
+    "25": 1
+   },
+   "families": {
+    "2": 31
+   },
+   "level": 36,
+   "sources": 1
+  }
+ }
+}

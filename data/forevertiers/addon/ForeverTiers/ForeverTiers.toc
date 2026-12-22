@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: Forever Tiers
+## Notes: Best gear per raid, pre-BiS, BiS and consumables for every spec, chosen by the WoWSims sim (forevertiers.github.io).
+## Notes-ptBR: Melhor equipamento por raide, pré-BiS, BiS e consumíveis de cada spec, escolhidos pelo simulador WoWSims (forevertiers.github.io).
+## Author: Forever Tiers
+## Version: @VERSION@
+## Category: Inventory
+## IconTexture: Interface\AddOns\ForeverTiers\icon
+## SavedVariables: ForeverTiersDB
+## AddonCompartmentFunc: ForeverTiers_OnCompartmentClick
+## X-Website: https://forevertiers.github.io
+
+Locale.lua
+Data.lua
+Core.lua

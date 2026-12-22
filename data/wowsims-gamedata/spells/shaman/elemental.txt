@@ -1,0 +1,2076 @@
+409333 Ancestral Guidance
+school    nature
+defense   magic
+range     40 yd
+refs      409324 Ancestral Guidance
+
+effect 1  51–57 healing to the party in the target area
+          E_HEAL base=54 variance=0.11111111 radius=15 target=[18,34]
+tooltip   For the next $409324d, $409324s1% of your damage is converted to healing on up to 3 nearby party members, and $409324s2% of your healing is converted to damage on your most recent Flame Shock target.
+
+https://www.wowhead.com/forever/spell=409333
+=======
+409337 Ancestral Guidance
+school    nature
+defense   magic
+range     40 yd
+refs      409324 Ancestral Guidance
+
+effect 1  51–57 nature damage to the enemy
+          E_SCHOOL_DAMAGE base=54 variance=0.11111111 target=[6,0]
+tooltip   For the next $409324d, $409324s1% of your damage is converted to healing on up to 3 nearby party members, and $409324s2% of your healing is converted to damage on your most recent Flame Shock target.
+
+https://www.wowhead.com/forever/spell=409337
+=======
+409944 Ancestral Guidance
+school    physical
+attrs     passive
+
+effect 1  replaces an action bar spell with 399966
+          E_APPLY_AURA A_OVERRIDE_ACTIONBAR_SPELLS base=409324 misc=399966 target=[1,0]
+tooltip   Gain the Ancestral Guidance ability:
+
+          $@spellicon409324
+          $@spelldesc409324
+
+https://www.wowhead.com/forever/spell=409944
+=======
+16038 Call of Flame
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_DAMAGE +15% on family 11 mask 0x50000000,0x1000
+          E_APPLY_AURA A_ADD_PCT_MODIFIER base=15 sp=1 family=11 mask=0x50000000,0x1000 target=[1,0]
+effect 2  SPELLMOD_DOT +15% on family 11 mask 0x10000000
+          E_APPLY_AURA A_ADD_PCT_MODIFIER base=15 sp=1 misc=22 family=11 mask=0x10000000 target=[1,0]
+effect 3  SPELLMOD_DURATION +9 s on family 11 mask 0x10000000
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=9000 sp=1 misc=1 family=11 mask=0x10000000 target=[1,0]
+tooltip   Increases the damage done by your Fire Totems and by your Flame Shock and Fire Nova spells by $m1%, as well as increases the duration of your Flame Shock spell by ${$m3/1000} sec.
+
+https://www.wowhead.com/forever/spell=16038
+=======
+16120 Call of Thunder
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_CRITICAL_CHANCE +5% on family 11 mask 0x3
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=5 sp=1 misc=7 family=11 mask=0x3 target=[1,0]
+effect 2  SPELLMOD_COST -50% on family 11 mask 0x3
+          E_APPLY_AURA A_ADD_PCT_MODIFIER base=-50 sp=1 misc=14 family=11 mask=0x3 target=[1,0]
+tooltip   Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by $s1% and reduces their Mana cost by $s2%.
+
+https://www.wowhead.com/forever/spell=16120
+=======
+66843 Call of the Ancestors
+school    fire+nature+frost
+defense   magic
+cast      3 s
+gcd       1.5 s
+labels    24
+
+effect 1  unrecognised shape
+          E_CAST_BUTTON base=0 misc=4 misc2=4 target=[0,0]
+tooltip   Simultaneously places up to 4 totems specified in the Totem Bar. Can call different totems than Call of the Elements.
+
+https://www.wowhead.com/forever/spell=66843
+=======
+66842 Call of the Elements
+school    fire+nature+frost
+defense   magic
+cast      3 s
+gcd       1.5 s
+labels    24
+
+effect 1  unrecognised shape
+          E_CAST_BUTTON base=0 misc2=4 target=[0,0]
+tooltip   Simultaneously places up to 4 totems specified in the Totem Bar.
+
+https://www.wowhead.com/forever/spell=66842
+=======
+66844 Call of the Spirits
+school    fire+nature+frost
+defense   magic
+cast      3 s
+gcd       1.5 s
+labels    24
+
+effect 1  unrecognised shape
+          E_CAST_BUTTON base=0 misc=8 misc2=4 target=[0,0]
+tooltip   Simultaneously places up to 4 totems specified in the Totem Bar. Can call different totems than Call of the Elements or Call of the Ancestors.
+
+https://www.wowhead.com/forever/spell=66844
+=======
+421 Chain Lightning (Rank 1)
+school    nature
+defense   magic
+cast      2.5 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      245 mana
+range     30 yd
+labels    24
+
+effect 1  208–236 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=215 ppl=1.4 variance=0.12745099 sp=0.714 chain=3 target=[6,0]
+tooltip   Hurls a lightning bolt at the enemy, dealing $s1 Nature damage and then jumping to additional nearby enemies.  Each jump reduces the damage by $?a415096[20%][30%].  Affects $x1 total targets.
+
+https://www.wowhead.com/forever/spell=421
+=======
+930 Chain Lightning (Rank 2)
+school    nature
+defense   magic
+cast      2.5 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      360 mana
+range     30 yd
+labels    24
+
+effect 1  339–379 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=348 ppl=2.2 variance=0.11564626 sp=0.714 chain=3 target=[6,0]
+tooltip   Hurls a lightning bolt at the enemy, dealing $s1 Nature damage and then jumping to additional nearby enemies.  Each jump reduces the damage by $?a415096[20%][30%].  Affects $x1 total targets.
+
+https://www.wowhead.com/forever/spell=930
+=======
+2860 Chain Lightning (Rank 3)
+school    nature
+defense   magic
+cast      2.5 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      425 mana
+range     30 yd
+labels    24
+
+effect 1  416–467 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=428 ppl=2.7 variance=0.11471321 sp=0.714 chain=3 target=[6,0]
+tooltip   Hurls a lightning bolt at the enemy, dealing $s1 Nature damage and then jumping to additional nearby enemies.  Each jump reduces the damage by $?a415096[20%][30%].  Affects $x1 total targets.
+
+https://www.wowhead.com/forever/spell=2860
+=======
+10605 Chain Lightning (Rank 4)
+school    nature
+defense   magic
+cast      2.5 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      495 mana
+range     30 yd
+labels    24
+
+effect 1  495–552 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=510 ppl=3.3 variance=0.11111111 sp=0.714 chain=3 target=[6,0]
+tooltip   Hurls a lightning bolt at the enemy, dealing $s1 Nature damage and then jumping to additional nearby enemies.  Each jump reduces the damage by $?a415096[20%][30%].  Affects $x1 total targets.
+
+https://www.wowhead.com/forever/spell=10605
+=======
+408479 Chain Lightning (Rank 1)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  103–119 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=107.5 ppl=0.7 variance=0.13725491 sp=0.357 chain=3 target=[6,0]
+tooltip   Hurls a lightning bolt at the enemy, dealing $s1 Nature damage and then jumping to additional nearby enemies.  Each jump reduces the damage by 30%.  Affects $x1 total targets.
+
+https://www.wowhead.com/forever/spell=408479
+=======
+408481 Chain Lightning (Rank 2)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  168–191 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=174 ppl=1.1 variance=0.12244898 sp=0.357 chain=3 target=[6,0]
+tooltip   Hurls a lightning bolt at the enemy, dealing $s1 Nature damage and then jumping to additional nearby enemies.  Each jump reduces the damage by 30%.  Affects $x1 total targets.
+
+https://www.wowhead.com/forever/spell=408481
+=======
+408482 Chain Lightning (Rank 3)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  208–233 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=214 ppl=1.35 variance=0.115 sp=0.357 chain=3 target=[6,0]
+tooltip   Hurls a lightning bolt at the enemy, dealing $s1 Nature damage and then jumping to additional nearby enemies.  Each jump reduces the damage by 30%.  Affects $x1 total targets.
+
+https://www.wowhead.com/forever/spell=408482
+=======
+408484 Chain Lightning (Rank 4)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  246–277 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=255 ppl=1.65 variance=0.11494253 sp=0.357 chain=3 target=[6,0]
+tooltip   Hurls a lightning bolt at the enemy, dealing $s1 Nature damage and then jumping to additional nearby enemies.  Each jump reduces the damage by 30%.  Affects $x1 total targets.
+
+https://www.wowhead.com/forever/spell=408484
+=======
+16246 Clearcasting
+school    arcane
+defense   magic
+duration  15 s
+range     100 yd
+charges   1
+labels    24
+proc      hears PROC_FLAG_DEAL_MELEE_ABILITY, PROC_FLAG_DEAL_RANGED_ATTACK, PROC_FLAG_DEAL_RANGED_ABILITY, PROC_FLAG_DEAL_HELPFUL_ABILITY, PROC_FLAG_DEAL_HARMFUL_ABILITY, PROC_FLAG_DEAL_HELPFUL_SPELL, PROC_FLAG_DEAL_HARMFUL_SPELL; no roll, it fires whenever its condition is met; tooltip says damaging spells only
+
+effect 1  SPELLMOD_COST -100% on family 11 mask 0x98100003,0x1000
+          E_APPLY_AURA A_ADD_PCT_MODIFIER base=-100 misc=14 family=11 mask=0x98100003,0x1000 target=[1,0]
+tooltip   Your next elemental damage spell has its mana cost reduced by $s1%.
+aura      Your next elemental damage spell has its mana cost reduced by $s1%.
+
+https://www.wowhead.com/forever/spell=16246
+=======
+16035 Concussion
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_DAMAGE +1% on family 11 mask 0x100003
+          E_APPLY_AURA A_ADD_PCT_MODIFIER base=1 sp=1 family=11 mask=0x100003 target=[1,0]
+tooltip   Increases the damage done by your Lightning Bolt, Chain Lightning, and Earth Shock spells by $m1%.
+
+https://www.wowhead.com/forever/spell=16035
+=======
+16039 Convection
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_COST -2% on family 11 mask 0x90100003,0x1000
+          E_APPLY_AURA A_ADD_PCT_MODIFIER base=-2 sp=1 misc=14 family=11 mask=0x90100003,0x1000 target=[1,0]
+tooltip   Reduces the mana cost of your Shock, Lightning Bolt, and Chain Lightning spells by $m1%.
+
+https://www.wowhead.com/forever/spell=16039
+=======
+8042 Earth Shock (Rank 1)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      30 mana
+range     20 yd
+labels    24
+
+effect 1  21–24 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=20 ppl=0.5 variance=0.11111111 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat.
+
+https://www.wowhead.com/forever/spell=8042
+=======
+8044 Earth Shock (Rank 2)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      50 mana
+range     20 yd
+labels    24
+
+effect 1  38–41 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=36 ppl=0.7 variance=0.060606062 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat.
+
+https://www.wowhead.com/forever/spell=8044
+=======
+8045 Earth Shock (Rank 3)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      85 mana
+range     20 yd
+labels    24
+
+effect 1  69–74 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=67 ppl=0.9 variance=0.06451613 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat.
+
+https://www.wowhead.com/forever/spell=8045
+=======
+8046 Earth Shock (Rank 4)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      145 mana
+range     20 yd
+labels    24
+
+effect 1  131–140 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=130 ppl=1.1 variance=0.06504065 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat.
+
+https://www.wowhead.com/forever/spell=8046
+=======
+10412 Earth Shock (Rank 5)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      240 mana
+range     20 yd
+labels    24
+
+effect 1  241–256 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=242 ppl=1.3 variance=0.060344826 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat.
+
+https://www.wowhead.com/forever/spell=10412
+=======
+10413 Earth Shock (Rank 6)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      345 mana
+range     20 yd
+labels    24
+
+effect 1  380–402 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=383 ppl=1.6 variance=0.05945946 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat.
+
+https://www.wowhead.com/forever/spell=10413
+=======
+10414 Earth Shock (Rank 7)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      450 mana
+range     20 yd
+labels    24
+
+effect 1  517–545 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=531 ppl=3.4 variance=0.0527307 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat.
+
+https://www.wowhead.com/forever/spell=10414
+=======
+408681 Earth Shock (Rank 1)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      30 mana
+range     5 yd
+
+effect 1  21–24 nature damage to the enemy (at level 60, +0.154 spell power)
+          E_SCHOOL_DAMAGE base=18 ppl=0.5 variance=0.11111111 sp=0.154 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=408681
+=======
+408683 Earth Shock (Rank 2)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      50 mana
+range     5 yd
+
+effect 1  41–44 nature damage to the enemy (at level 60, +0.212 spell power)
+          E_SCHOOL_DAMAGE base=33 ppl=0.7 variance=0.060606062 sp=0.212 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=408683
+=======
+408685 Earth Shock (Rank 3)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      85 mana
+range     5 yd
+
+effect 1  79–83 nature damage to the enemy (at level 60, +0.299 spell power)
+          E_SCHOOL_DAMAGE base=62 ppl=1 variance=0.06451613 sp=0.299 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=408685
+=======
+408687 Earth Shock (Rank 4)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      145 mana
+range     5 yd
+
+effect 1  159–168 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=123 ppl=1.4 variance=0.06504065 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=408687
+=======
+408688 Earth Shock (Rank 5)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      240 mana
+range     5 yd
+
+effect 1  307–321 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=232 ppl=2 variance=0.060344826 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=408688
+=======
+408689 Earth Shock (Rank 6)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      345 mana
+range     5 yd
+
+effect 1  496–519 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=370 ppl=2.6 variance=0.05945946 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=408689
+=======
+408690 Earth Shock (Rank 7)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      450 mana
+range     5 yd
+
+effect 1  703–731 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=531 ppl=3.1 variance=0.0527307 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=408690
+=======
+408693 Earth Shock
+school    physical
+defense   magic
+duration  3 s
+range     5 yd
+
+effect 1  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 2  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Taunts the target to attack you, but has no effect if the target is already attacking you.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=408693
+=======
+1219379 Earth Shock
+school    physical
+defense   magic
+duration  3 s
+range     5 yd
+
+effect 1  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 2  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Taunts the target to attack you, but has no effect if the target is already attacking you.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=1219379
+=======
+1220744 Earth Shock (Rank 1)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      30 mana
+range     5 yd
+
+effect 1  21–24 nature damage to the enemy (at level 60, +0.154 spell power)
+          E_SCHOOL_DAMAGE base=18 ppl=0.5 variance=0.11111111 sp=0.154 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=1220744
+=======
+1220746 Earth Shock (Rank 2)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      50 mana
+range     5 yd
+
+effect 1  41–44 nature damage to the enemy (at level 60, +0.212 spell power)
+          E_SCHOOL_DAMAGE base=33 ppl=0.7 variance=0.060606062 sp=0.212 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=1220746
+=======
+1220747 Earth Shock (Rank 3)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      85 mana
+range     5 yd
+
+effect 1  79–83 nature damage to the enemy (at level 60, +0.299 spell power)
+          E_SCHOOL_DAMAGE base=62 ppl=1 variance=0.06451613 sp=0.299 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=1220747
+=======
+1220748 Earth Shock (Rank 4)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      145 mana
+range     5 yd
+
+effect 1  159–168 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=123 ppl=1.4 variance=0.06504065 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=1220748
+=======
+1220749 Earth Shock (Rank 5)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      240 mana
+range     5 yd
+
+effect 1  307–321 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=232 ppl=2 variance=0.060344826 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=1220749
+=======
+1220750 Earth Shock (Rank 6)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      345 mana
+range     5 yd
+
+effect 1  496–519 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=370 ppl=2.6 variance=0.05945946 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=1220750
+=======
+1220751 Earth Shock (Rank 7)
+school    nature
+defense   magic
+duration  2 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      450 mana
+range     5 yd
+
+effect 1  703–731 nature damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=531 ppl=3.1 variance=0.0527307 sp=0.386 target=[6,0]
+effect 2  interrupts the cast to the enemy
+          E_INTERRUPT_CAST base=0 mechanic=26 target=[6,0]
+effect 3  taunts to the enemy
+          E_ATTACK_ME base=0 sp=1 target=[6,0]
+effect 4  taunts to the enemy
+          E_APPLY_AURA A_MOD_TAUNT base=0 target=[6,0]
+tooltip   Instantly shocks the target with concussive force, causing $s1 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for $d.  Causes a high amount of threat and taunts the target.
+aura      Taunted.
+
+https://www.wowhead.com/forever/spell=1220751
+=======
+2484 Earthbind Totem
+school    nature
+defense   magic
+duration  45 s
+cooldown  15 s
+gcd       1 s
+cost      6% of base mana
+labels    24
+refs      3600 Earthbind
+
+effect 1  summons creature 2630 to target 41
+          E_SUMMON base=5 misc=2630 misc2=81 target=[41,0]
+tooltip   Summons an Earthbind Totem with $s1 health at the feet of the caster for $d that slows the movement speed of enemies within $3600a1 yards.
+
+https://www.wowhead.com/forever/spell=2484
+=======
+16578 Elemental Alacrity
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_CASTING_TIME -0.2 s on family 11 mask 0x3,0x1000
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=-200 sp=1 misc=10 family=11 mask=0x3,0x1000 target=[1,0]
+tooltip   Reduces the cast time of your Lightning Bolt and Chain Lightning spells by ${$m1/-1000}.2 sec.
+
+https://www.wowhead.com/forever/spell=16578
+=======
+30160 Elemental Devastation
+school    physical
+attrs     passive
+labels    24
+proc      hears PROC_FLAG_DEAL_HARMFUL_SPELL; no roll, it fires whenever its condition is met; tooltip says on a crit, damaging spells only
+refs      30165 Elemental Devastation
+
+effect 1  a dummy aura
+          E_APPLY_AURA A_DUMMY base=0 sp=1 target=[1,0]
+tooltip   Your Critical Strikes with direct damage spells increase your chance to get a Critical Strike with melee attacks by $m1% for $30165d.
+
+https://www.wowhead.com/forever/spell=30160
+=======
+30165 Elemental Devastation
+school    physical
+duration  10 s
+labels    24
+
+effect 1  +3% physical crit
+          E_APPLY_AURA A_MOD_WEAPON_CRIT_PERCENT base=3 sp=1 target=[1,0]
+aura      Increases your chance to get a critical strike with melee attacks by $w1%.
+
+https://www.wowhead.com/forever/spell=30165
+=======
+16164 Elemental Focus
+school    physical
+attrs     passive, can proc from procs
+labels    24
+proc      hears PROC_FLAG_DEAL_MELEE_ABILITY, PROC_FLAG_DEAL_RANGED_ATTACK, PROC_FLAG_DEAL_RANGED_ABILITY, PROC_FLAG_DEAL_HELPFUL_ABILITY, PROC_FLAG_DEAL_HARMFUL_ABILITY, PROC_FLAG_DEAL_HELPFUL_SPELL, PROC_FLAG_DEAL_HARMFUL_SPELL; 10% chance, from effect 1; tooltip says damaging spells only
+refs      16246 Clearcasting
+
+effect 1  casts 16246 Clearcasting on its trigger
+          E_APPLY_AURA A_PROC_TRIGGER_SPELL base=10 trigger=16246 target=[1,0]
+tooltip   Gives you a $s1% chance to enter a Clearcasting state after casting any Fire, Frost, or Nature damage spell.  The Clearcasting state reduces the mana cost of your next damage spell by $16246s1%.
+
+https://www.wowhead.com/forever/spell=16164
+=======
+16089 Elemental Fury
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_CRIT_DAMAGE_BONUS +100% on family 11 mask 0xd1300403,0x1000,0x0,0x40000000
+          E_APPLY_AURA A_ADD_PCT_MODIFIER base=100 sp=1 misc=15 family=11 mask=0xd1300403,0x1000,0x0,0x40000000 target=[1,0]
+tooltip   Increases the critical strike damage bonus of your Searing and Magma Totems and your Fire, Frost, and Nature spells by $m1%.
+
+https://www.wowhead.com/forever/spell=16089
+=======
+28999 Elemental Reach
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_RANGE +6 on family 11 mask 0x3,0x41000
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=6 sp=1 misc=5 family=11 mask=0x3,0x41000 target=[1,0]
+effect 2  a dummy aura holding 15
+          E_APPLY_AURA A_DUMMY base=15 sp=1 target=[1,0]
+effect 3  a dummy aura holding -20000
+          E_APPLY_AURA A_DUMMY base=-20000 sp=1 target=[1,0]
+tooltip   Increases the range of your Lightning Bolt, Chain Lightning, and Fire Nova spells by $m1 yards.
+
+https://www.wowhead.com/forever/spell=28999
+=======
+29062 Eye of the Storm
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_NOT_LOSE_CASTING_TIME +70% on family 11 mask 0x3,0x1000
+          E_APPLY_AURA A_ADD_PCT_MODIFIER base=70 misc=9 family=11 mask=0x3,0x1000 target=[1,0]
+tooltip   Gives your Lightning Bolt and Chain Lightning spells a $m1% chance to not lose casting time when you take damage.
+
+https://www.wowhead.com/forever/spell=29062
+=======
+8349 Fire Nova (Rank 1)
+school    fire
+defense   magic
+labels    24
+
+effect 1  53–62 fire damage to every enemy around the caster (at level 60, +0.1 spell power)
+          E_SCHOOL_DAMAGE base=52 ppl=1.1 variance=0.15384616 sp=0.1 radius=10 target=[22,15]
+
+https://www.wowhead.com/forever/spell=8349
+=======
+8443 Fire Nova (Rank 1)
+school    fire
+defense   magic
+attrs     passive
+labels    24
+
+effect 1  casts 8349 Fire Nova every 4 s
+          E_APPLY_AURA A_PERIODIC_TRIGGER_SPELL base=0 period=4000ms trigger=8349 target=[1,0]
+
+https://www.wowhead.com/forever/spell=8443
+=======
+8502 Fire Nova (Rank 2)
+school    fire
+defense   magic
+labels    24
+
+effect 1  110–124 fire damage to every enemy around the caster (at level 60, +0.143 spell power)
+          E_SCHOOL_DAMAGE base=109 ppl=1.6 variance=0.12844037 sp=0.143 radius=10 target=[22,15]
+
+https://www.wowhead.com/forever/spell=8502
+=======
+8503 Fire Nova (Rank 3)
+school    fire
+defense   magic
+labels    24
+
+effect 1  195–219 fire damage to every enemy around the caster (at level 60, +0.143 spell power)
+          E_SCHOOL_DAMAGE base=196 ppl=2.2 variance=0.12244898 sp=0.143 radius=10 target=[22,15]
+
+https://www.wowhead.com/forever/spell=8503
+=======
+8504 Fire Nova (Rank 2)
+school    fire
+defense   magic
+attrs     passive
+labels    24
+
+effect 1  casts 8502 Fire Nova every 4 s
+          E_APPLY_AURA A_PERIODIC_TRIGGER_SPELL base=0 period=4000ms trigger=8502 target=[1,0]
+
+https://www.wowhead.com/forever/spell=8504
+=======
+8505 Fire Nova (Rank 3)
+school    fire
+defense   magic
+attrs     passive
+labels    24
+
+effect 1  casts 8503 Fire Nova every 4 s
+          E_APPLY_AURA A_PERIODIC_TRIGGER_SPELL base=0 period=4000ms trigger=8503 target=[1,0]
+
+https://www.wowhead.com/forever/spell=8505
+=======
+11306 Fire Nova (Rank 4)
+school    fire
+defense   magic
+labels    24
+
+effect 1  295–331 fire damage to every enemy around the caster (at level 60, +0.143 spell power)
+          E_SCHOOL_DAMAGE base=299 ppl=2.8 variance=0.12040134 sp=0.143 radius=10 target=[22,15]
+
+https://www.wowhead.com/forever/spell=11306
+=======
+11307 Fire Nova (Rank 5)
+school    fire
+defense   magic
+labels    24
+
+effect 1  413–459 fire damage to every enemy around the caster (at level 60, +0.143 spell power)
+          E_SCHOOL_DAMAGE base=419 ppl=3.4 variance=0.1097852 sp=0.143 radius=10 target=[22,15]
+
+https://www.wowhead.com/forever/spell=11307
+=======
+11310 Fire Nova (Rank 4)
+school    fire
+defense   magic
+attrs     passive
+labels    24
+
+effect 1  casts 11306 Fire Nova every 4 s
+          E_APPLY_AURA A_PERIODIC_TRIGGER_SPELL base=0 period=4000ms trigger=11306 target=[1,0]
+
+https://www.wowhead.com/forever/spell=11310
+=======
+11311 Fire Nova (Rank 5)
+school    fire
+defense   magic
+attrs     passive
+labels    24
+
+effect 1  casts 11307 Fire Nova every 4 s
+          E_APPLY_AURA A_PERIODIC_TRIGGER_SPELL base=0 period=4000ms trigger=11307 target=[1,0]
+
+https://www.wowhead.com/forever/spell=11311
+=======
+408339 Fire Nova
+school    physical
+attrs     passive
+labels    3096
+
+effect 1  replaces an action bar spell with 1535
+          E_APPLY_AURA A_OVERRIDE_ACTIONBAR_SPELLS base=408341 misc=1535 target=[1,0]
+effect 2  replaces an action bar spell with 8498
+          E_APPLY_AURA A_OVERRIDE_ACTIONBAR_SPELLS base=408342 misc=8498 target=[1,0]
+effect 3  replaces an action bar spell with 8499
+          E_APPLY_AURA A_OVERRIDE_ACTIONBAR_SPELLS base=408343 misc=8499 target=[1,0]
+effect 4  replaces an action bar spell with 11314
+          E_APPLY_AURA A_OVERRIDE_ACTIONBAR_SPELLS base=408344 misc=11314 target=[1,0]
+effect 5  replaces an action bar spell with 11315
+          E_APPLY_AURA A_OVERRIDE_ACTIONBAR_SPELLS base=408345 misc=11315 target=[1,0]
+tooltip   Your Fire Nova Totem spell is replaced with Fire Nova, which causes your current Fire totem to emit damage at its location.
+
+https://www.wowhead.com/forever/spell=408339
+=======
+408341 Fire Nova (Rank 1)
+school    fire
+defense   magic
+cooldown  10 s (category)
+gcd       1.5 s
+cost      65 mana
+range     30 yd
+labels    24
+refs      408423 Fire Nova
+
+effect 1  a dummy effect holding 5 to the caster
+          E_DUMMY base=5 target=[1,0]
+tooltip   Instantly inflicts $408423s1 fire damage to enemies within $408423a1 yd of your active Fire totem.
+
+https://www.wowhead.com/forever/spell=408341
+=======
+408342 Fire Nova (Rank 2)
+school    fire
+defense   magic
+cooldown  10 s (category)
+gcd       1.5 s
+cost      120 mana
+range     30 yd
+labels    24
+refs      408424 Fire Nova
+
+effect 1  a dummy effect holding 5 to the caster
+          E_DUMMY base=5 target=[1,0]
+tooltip   Instantly inflicts $408424s1 fire damage to enemies within $408424a1 yd of your active Fire totem.
+
+https://www.wowhead.com/forever/spell=408342
+=======
+408343 Fire Nova (Rank 3)
+school    fire
+defense   magic
+cooldown  10 s (category)
+gcd       1.5 s
+cost      210 mana
+range     30 yd
+labels    24
+refs      408426 Fire Nova
+
+effect 1  a dummy effect holding 5 to the caster
+          E_DUMMY base=5 target=[1,0]
+tooltip   Instantly inflicts $408426s1 fire damage to enemies within $408426a1 yd of your active Fire totem.
+
+https://www.wowhead.com/forever/spell=408343
+=======
+408344 Fire Nova (Rank 4)
+school    fire
+defense   magic
+cooldown  10 s (category)
+gcd       1.5 s
+cost      290 mana
+range     30 yd
+labels    24
+refs      408427 Fire Nova
+
+effect 1  a dummy effect holding 5 to the caster
+          E_DUMMY base=5 target=[1,0]
+tooltip   Instantly inflicts $408427s1 fire damage to enemies within $408427a1 yd of your active Fire totem.
+
+https://www.wowhead.com/forever/spell=408344
+=======
+408345 Fire Nova (Rank 5)
+school    fire
+defense   magic
+cooldown  10 s (category)
+gcd       1.5 s
+cost      375 mana
+range     30 yd
+labels    24
+refs      408428 Fire Nova
+
+effect 1  a dummy effect holding 5 to the caster
+          E_DUMMY base=5 target=[1,0]
+tooltip   Instantly inflicts $408428s1 fire damage to enemies within $408428a1 yd of your active Fire totem.
+
+https://www.wowhead.com/forever/spell=408345
+=======
+408423 Fire Nova (Rank 1)
+school    fire
+defense   magic
+range     36 yd
+labels    24
+
+effect 1  32–38 fire damage to target 87 (at level 60, +0.143 spell power)
+          E_SCHOOL_DAMAGE base=33 ppl=0.4 variance=0.15384616 sp=0.143 radius=10 target=[87,16]
+
+https://www.wowhead.com/forever/spell=408423
+=======
+408424 Fire Nova (Rank 2)
+school    fire
+defense   magic
+range     36 yd
+labels    24
+
+effect 1  54–62 fire damage to target 87 (at level 60, +0.143 spell power)
+          E_SCHOOL_DAMAGE base=55 ppl=0.6 variance=0.12844037 sp=0.143 radius=10 target=[87,16]
+
+https://www.wowhead.com/forever/spell=408424
+=======
+408426 Fire Nova (Rank 3)
+school    fire
+defense   magic
+range     36 yd
+labels    24
+
+effect 1  126–143 fire damage to target 87 (at level 60, +0.143 spell power)
+          E_SCHOOL_DAMAGE base=130 ppl=0.9 variance=0.12244898 sp=0.143 radius=10 target=[87,16]
+
+https://www.wowhead.com/forever/spell=408426
+=======
+408427 Fire Nova (Rank 4)
+school    fire
+defense   magic
+range     36 yd
+labels    24
+
+effect 1  173–196 fire damage to target 87 (at level 60, +0.143 spell power)
+          E_SCHOOL_DAMAGE base=179 ppl=1.1 variance=0.12040134 sp=0.143 radius=10 target=[87,16]
+
+https://www.wowhead.com/forever/spell=408427
+=======
+408428 Fire Nova (Rank 5)
+school    fire
+defense   magic
+range     36 yd
+labels    24
+
+effect 1  232–259 fire damage to target 87 (at level 60, +0.143 spell power)
+          E_SCHOOL_DAMAGE base=239 ppl=1.3 variance=0.1097852 sp=0.143 radius=10 target=[87,16]
+
+https://www.wowhead.com/forever/spell=408428
+=======
+409938 Fire Nova
+school    physical
+attrs     passive
+labels    3096
+
+effect 1  replaces an action bar spell with 415449
+          E_APPLY_AURA A_OVERRIDE_ACTIONBAR_SPELLS base=408339 misc=415449 target=[1,0]
+tooltip   Gain the Fire Nova ability, replacing your Fire Nova Totem:
+
+          $@spellicon408339
+          $@spelldesc408339
+
+https://www.wowhead.com/forever/spell=409938
+=======
+1299910 Fire Nova
+school    fire
+defense   magic
+
+effect 1  61–69 fire damage to every enemy around the caster (+0.143 spell power)
+          E_SCHOOL_DAMAGE base=65 variance=0.1097852 sp=0.143 radius=10 target=[22,15]
+
+https://www.wowhead.com/forever/spell=1299910
+=======
+8050 Flame Shock (Rank 1)
+school    fire
+defense   magic
+duration  12 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      55 mana
+range     20 yd
+attrs     periodic can crit
+labels    24
+
+effect 1  29 fire damage to the enemy (at level 60, +0.214 spell power)
+          E_SCHOOL_DAMAGE base=25 ppl=0.8 sp=0.214 target=[6,0]
+effect 2  7 fire damage every 3 s to the enemy (4 ticks, +0.1 spell power)
+          E_APPLY_AURA A_PERIODIC_DAMAGE base=7 sp=0.1 period=3000ms target=[6,0]
+effect 3  a dummy aura to the enemy
+          E_APPLY_AURA A_DUMMY base=0 target=[6,0]
+tooltip   Instantly sears the target with fire, causing $s1 Fire damage immediately and $o2 Fire damage over $d.
+aura      $s2 Fire damage every $t2 seconds.
+
+https://www.wowhead.com/forever/spell=8050
+=======
+8052 Flame Shock (Rank 2)
+school    fire
+defense   magic
+duration  12 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      95 mana
+range     20 yd
+attrs     periodic can crit
+labels    24
+
+effect 1  56 fire damage to the enemy (at level 60, +0.214 spell power)
+          E_SCHOOL_DAMAGE base=51 ppl=1 sp=0.214 target=[6,0]
+effect 2  12 fire damage every 3 s to the enemy (4 ticks, +0.1 spell power)
+          E_APPLY_AURA A_PERIODIC_DAMAGE base=12 sp=0.1 period=3000ms target=[6,0]
+effect 3  a dummy aura to the enemy
+          E_APPLY_AURA A_DUMMY base=0 target=[6,0]
+tooltip   Instantly sears the target with fire, causing $s1 Fire damage immediately and $o2 Fire damage over $d.
+aura      $s2 Fire damage every $t2 seconds.
+
+https://www.wowhead.com/forever/spell=8052
+=======
+8053 Flame Shock (Rank 3)
+school    fire
+defense   magic
+duration  12 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      160 mana
+range     20 yd
+attrs     periodic can crit
+labels    24
+
+effect 1  101 fire damage to the enemy (at level 60, +0.214 spell power)
+          E_SCHOOL_DAMAGE base=95 ppl=1.2 sp=0.214 target=[6,0]
+effect 2  24 fire damage every 3 s to the enemy (4 ticks, +0.1 spell power)
+          E_APPLY_AURA A_PERIODIC_DAMAGE base=24 sp=0.1 period=3000ms target=[6,0]
+effect 3  a dummy aura to the enemy
+          E_APPLY_AURA A_DUMMY base=0 target=[6,0]
+tooltip   Instantly sears the target with fire, causing $s1 Fire damage immediately and $o2 Fire damage over $d.
+aura      $s2 Fire damage every $t2 seconds.
+
+https://www.wowhead.com/forever/spell=8053
+=======
+10447 Flame Shock (Rank 4)
+school    fire
+defense   magic
+duration  12 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      250 mana
+range     20 yd
+attrs     periodic can crit
+labels    24
+
+effect 1  171 fire damage to the enemy (at level 60, +0.214 spell power)
+          E_SCHOOL_DAMAGE base=164 ppl=1.4 sp=0.214 target=[6,0]
+effect 2  42 fire damage every 3 s to the enemy (4 ticks, +0.1 spell power)
+          E_APPLY_AURA A_PERIODIC_DAMAGE base=42 sp=0.1 period=3000ms target=[6,0]
+effect 3  a dummy aura to the enemy
+          E_APPLY_AURA A_DUMMY base=0 target=[6,0]
+tooltip   Instantly sears the target with fire, causing $s1 Fire damage immediately and $o2 Fire damage over $d.
+aura      $s2 Fire damage every $t2 seconds.
+
+https://www.wowhead.com/forever/spell=10447
+=======
+10448 Flame Shock (Rank 5)
+school    fire
+defense   magic
+duration  12 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      345 mana
+range     20 yd
+attrs     periodic can crit
+labels    24
+
+effect 1  253.5 fire damage to the enemy (at level 60, +0.214 spell power)
+          E_SCHOOL_DAMAGE base=245 ppl=1.7 sp=0.214 target=[6,0]
+effect 2  64 fire damage every 3 s to the enemy (4 ticks, +0.1 spell power)
+          E_APPLY_AURA A_PERIODIC_DAMAGE base=64 sp=0.1 period=3000ms target=[6,0]
+effect 3  a dummy aura to the enemy
+          E_APPLY_AURA A_DUMMY base=0 target=[6,0]
+tooltip   Instantly sears the target with fire, causing $s1 Fire damage immediately and $o2 Fire damage over $d.
+aura      $s2 Fire damage every $t2 seconds.
+
+https://www.wowhead.com/forever/spell=10448
+=======
+29228 Flame Shock (Rank 6)
+school    fire
+defense   magic
+duration  12 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      410 mana
+range     20 yd
+attrs     periodic can crit
+labels    24
+
+effect 1  292 fire damage to the enemy (at level 60, +0.214 spell power)
+          E_SCHOOL_DAMAGE base=292 ppl=3.8 sp=0.214 target=[6,0]
+effect 2  80 fire damage every 3 s to the enemy (4 ticks, +0.1 spell power)
+          E_APPLY_AURA A_PERIODIC_DAMAGE base=80 sp=0.1 period=3000ms target=[6,0]
+effect 3  a dummy aura to the enemy
+          E_APPLY_AURA A_DUMMY base=0 target=[6,0]
+tooltip   Instantly sears the target with fire, causing $s1 Fire damage immediately and $o2 Fire damage over $d.
+aura      $s2 Fire damage every $t2 seconds.
+
+https://www.wowhead.com/forever/spell=29228
+=======
+1226963 Flame Shock
+school    fire
+defense   magic
+range     100 yd
+attrs     cannot crit
+
+effect 1  80 fire damage to the enemy (+0.1 spell power)
+          E_SCHOOL_DAMAGE base=80 sp=0.1 target=[6,0]
+
+https://www.wowhead.com/forever/spell=1226963
+=======
+1226972 Flame Shock
+school    fire
+defense   magic
+range     100 yd
+attrs     cannot crit
+
+effect 1  64 fire damage to the enemy (+0.1 spell power)
+          E_SCHOOL_DAMAGE base=64 sp=0.1 target=[6,0]
+
+https://www.wowhead.com/forever/spell=1226972
+=======
+8056 Frost Shock (Rank 1)
+school    frost
+defense   magic
+duration  8 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      115 mana
+range     20 yd
+labels    24
+
+effect 1  -50% movement speed to the enemy
+          E_APPLY_AURA A_MOD_DECREASE_SPEED base=-50 mechanic=11 target=[6,0]
+effect 2  99–106 frost damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=98 ppl=0.9 variance=0.06521739 sp=0.386 target=[6,0]
+tooltip   Instantly shocks the target with frost, causing $s2 Frost damage and slowing movement speed by $s1%.  Lasts $d.
+aura      Movement slowed by $s1%.
+
+https://www.wowhead.com/forever/spell=8056
+=======
+8058 Frost Shock (Rank 2)
+school    frost
+defense   magic
+duration  8 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      225 mana
+range     20 yd
+labels    24
+
+effect 1  -50% movement speed to the enemy
+          E_APPLY_AURA A_MOD_DECREASE_SPEED base=-50 mechanic=11 target=[6,0]
+effect 2  221–236 frost damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=222 ppl=1.3 variance=0.065727696 sp=0.386 target=[6,0]
+tooltip   Instantly shocks the target with frost, causing $s2 Frost damage and slowing movement speed by $s1%.  Lasts $d.
+aura      Movement slowed by $s1%.
+
+https://www.wowhead.com/forever/spell=8058
+=======
+10472 Frost Shock (Rank 3)
+school    frost
+defense   magic
+duration  8 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      325 mana
+range     20 yd
+labels    24
+
+effect 1  -50% movement speed to the enemy
+          E_APPLY_AURA A_MOD_DECREASE_SPEED base=-50 mechanic=11 target=[6,0]
+effect 2  352–373 frost damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=355 ppl=1.5 variance=0.058309037 sp=0.386 target=[6,0]
+tooltip   Instantly shocks the target with frost, causing $s2 Frost damage and slowing movement speed by $s1%.  Lasts $d.
+aura      Movement slowed by $s1%.
+
+https://www.wowhead.com/forever/spell=10472
+=======
+10473 Frost Shock (Rank 4)
+school    frost
+defense   magic
+duration  8 s
+cooldown  6 s (category)
+gcd       1.5 s
+cost      430 mana
+range     20 yd
+labels    24
+
+effect 1  -50% movement speed to the enemy
+          E_APPLY_AURA A_MOD_DECREASE_SPEED base=-50 mechanic=11 target=[6,0]
+effect 2  495–524 frost damage to the enemy (at level 60, +0.386 spell power)
+          E_SCHOOL_DAMAGE base=506 ppl=1.8 variance=0.056 sp=0.386 target=[6,0]
+tooltip   Instantly shocks the target with frost, causing $s2 Frost damage and slowing movement speed by $s1%.  Lasts $d.
+aura      Movement slowed by $s1%.
+
+https://www.wowhead.com/forever/spell=10473
+=======
+403 Lightning Bolt (Rank 1)
+school    nature
+defense   magic
+cast      1.5 s
+gcd       1.5 s
+cost      15 mana
+range     30 yd
+labels    24
+
+effect 1  15–18 nature damage to the enemy (at level 60, +0.429 spell power)
+          E_SCHOOL_DAMAGE base=16 ppl=0.1 variance=0.14285715 sp=0.429 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=403
+=======
+529 Lightning Bolt (Rank 2)
+school    nature
+defense   magic
+cast      2 s
+gcd       1.5 s
+cost      30 mana
+range     30 yd
+labels    24
+
+effect 1  28–33 nature damage to the enemy (at level 60, +0.571 spell power)
+          E_SCHOOL_DAMAGE base=30 ppl=0.1 variance=0.14285715 sp=0.571 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=529
+=======
+548 Lightning Bolt (Rank 3)
+school    nature
+defense   magic
+cast      2.5 s
+gcd       1.5 s
+cost      45 mana
+range     30 yd
+labels    24
+
+effect 1  49–58 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=52 ppl=0.3 variance=0.1632653 sp=0.714 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=548
+=======
+915 Lightning Bolt (Rank 4)
+school    nature
+defense   magic
+cast      2.5 s
+gcd       1.5 s
+cost      60 mana
+range     30 yd
+labels    24
+
+effect 1  70–81 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=73 ppl=0.5 variance=0.13483146 sp=0.714 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=915
+=======
+943 Lightning Bolt (Rank 5)
+school    nature
+defense   magic
+cast      2.5 s
+gcd       1.5 s
+cost      85 mana
+range     30 yd
+labels    24
+
+effect 1  105–120 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=109 ppl=0.7 variance=0.13432837 sp=0.714 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=943
+=======
+6041 Lightning Bolt (Rank 6)
+school    nature
+defense   magic
+cast      2.5 s
+gcd       1.5 s
+cost      110 mana
+range     30 yd
+labels    24
+
+effect 1  144–162 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=148 ppl=1 variance=0.12021858 sp=0.714 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=6041
+=======
+10391 Lightning Bolt (Rank 7)
+school    nature
+defense   magic
+cast      2.5 s
+gcd       1.5 s
+cost      135 mana
+range     30 yd
+labels    24
+
+effect 1  188–210 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=194 ppl=1 variance=0.11618257 sp=0.714 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=10391
+=======
+10392 Lightning Bolt (Rank 8)
+school    nature
+defense   magic
+cast      2.5 s
+gcd       1.5 s
+cost      160 mana
+range     30 yd
+labels    24
+
+effect 1  233–262 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=240 ppl=1.5 variance=0.11371238 sp=0.714 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=10392
+=======
+15207 Lightning Bolt (Rank 9)
+school    nature
+defense   magic
+cast      2.5 s
+gcd       1.5 s
+cost      190 mana
+range     30 yd
+labels    24
+
+effect 1  286–320 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=295 ppl=1.6 variance=0.11413044 sp=0.714 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=15207
+=======
+15208 Lightning Bolt (Rank 10)
+school    nature
+defense   magic
+cast      2.5 s
+gcd       1.5 s
+cost      220 mana
+range     30 yd
+labels    24
+
+effect 1  342–381 nature damage to the enemy (at level 60, +0.714 spell power)
+          E_SCHOOL_DAMAGE base=353 ppl=2.1 variance=0.10835215 sp=0.714 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=15208
+=======
+408439 Lightning Bolt (Rank 1)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  7–10 nature damage to the enemy (at level 60, +0.2145 spell power)
+          E_SCHOOL_DAMAGE base=8 ppl=0.05 variance=0.142857 sp=0.2145 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=408439
+=======
+408440 Lightning Bolt (Rank 2)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  14–17 nature damage to the enemy (at level 60, +0.2855 spell power)
+          E_SCHOOL_DAMAGE base=15 ppl=0.05 variance=0.14285715 sp=0.2855 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=408440
+=======
+408441 Lightning Bolt (Rank 3)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  24–29 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=26 ppl=0.15 variance=0.163265 sp=0.357 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=408441
+=======
+408442 Lightning Bolt (Rank 4)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  35–41 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=36.5 ppl=0.25 variance=0.134831 sp=0.357 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=408442
+=======
+408443 Lightning Bolt (Rank 5)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  52–60 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=54.5 ppl=0.35 variance=0.134328 sp=0.357 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=408443
+=======
+408472 Lightning Bolt (Rank 6)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  72–81 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=74 ppl=0.5 variance=0.12087912 sp=0.357 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=408472
+=======
+408473 Lightning Bolt (Rank 7)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  93–106 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=97 ppl=0.5 variance=0.125 sp=0.357 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=408473
+=======
+408474 Lightning Bolt (Rank 8)
+school    nature
+defense   magic
+cast      3 s
+range     30 yd
+labels    24
+
+effect 1  116–131 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=120 ppl=0.75 variance=0.11409396 sp=0.357 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=408474
+=======
+408475 Lightning Bolt (Rank 9)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  143–160 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=147.5 ppl=0.8 variance=0.11956522 sp=0.357 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=408475
+=======
+408477 Lightning Bolt (Rank 10)
+school    nature
+defense   magic
+range     30 yd
+labels    24
+
+effect 1  171–191 nature damage to the enemy (at level 60, +0.357 spell power)
+          E_SCHOOL_DAMAGE base=176.5 ppl=1.05 variance=0.11312217 sp=0.357 target=[6,0]
+tooltip   Casts a bolt of lightning at the target for $s1 Nature damage.
+
+https://www.wowhead.com/forever/spell=408477
+=======
+16166 Lightning Mastery
+school    nature
+defense   magic
+duration  15 s
+cooldown  120 s
+charges   1
+proc      hears PROC_FLAG_DEAL_MELEE_ABILITY, PROC_FLAG_DEAL_RANGED_ATTACK, PROC_FLAG_DEAL_RANGED_ABILITY, PROC_FLAG_DEAL_HELPFUL_ABILITY, PROC_FLAG_DEAL_HARMFUL_ABILITY, PROC_FLAG_DEAL_HELPFUL_SPELL, PROC_FLAG_DEAL_HARMFUL_SPELL; no roll, it fires whenever its condition is met; tooltip says one named ability
+
+effect 1  SPELLMOD_CASTING_TIME -0.5 s on family 11 mask 0x1,0x1000
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=-500 misc=10 family=11 mask=0x1,0x1000 target=[1,0]
+effect 2  SPELLMOD_COOLDOWN -100% on family 11 mask 0x2
+          E_APPLY_AURA A_ADD_PCT_MODIFIER base=-100 misc=11 family=11 mask=0x2 target=[1,0]
+tooltip   Gain mastery over Lightning, reducing the cast time of your Lightning Bolt spell by ${$m1/-1000}.1 sec, and removing the cooldown from your Chain Lightning spell. Lasts $d.
+aura      Lightning Bolt cast time reduced by ${$m1/-1000}.1 sec and Chain Lightning has no cooldown.
+
+https://www.wowhead.com/forever/spell=16166
+=======
+16579 Lightning Mastery (Rank 2)
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_CASTING_TIME -0.4 s on family 11 mask 0x3
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=-400 sp=1 misc=10 family=11 mask=0x3 target=[1,0]
+tooltip   Reduces the cast time of your Lightning Bolt and Chain Lightning spells by $/1000;S1 sec.
+
+https://www.wowhead.com/forever/spell=16579
+=======
+16580 Lightning Mastery (Rank 3)
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_CASTING_TIME -0.6 s on family 11 mask 0x3
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=-600 sp=1 misc=10 family=11 mask=0x3 target=[1,0]
+tooltip   Reduces the cast time of your Lightning Bolt and Chain Lightning spells by $/1000;S1 sec.
+
+https://www.wowhead.com/forever/spell=16580
+=======
+16581 Lightning Mastery (Rank 4)
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_CASTING_TIME -0.8 s on family 11 mask 0x3
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=-800 sp=1 misc=10 family=11 mask=0x3 target=[1,0]
+tooltip   Reduces the cast time of your Lightning Bolt and Chain Lightning spells by $/1000;S1 sec.
+
+https://www.wowhead.com/forever/spell=16581
+=======
+16582 Lightning Mastery (Rank 5)
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_CASTING_TIME -1 s on family 11 mask 0x3
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=-1000 sp=1 misc=10 family=11 mask=0x3 target=[1,0]
+tooltip   Reduces the cast time of your Lightning Bolt and Chain Lightning spells by $/1000;S1 sec.
+
+https://www.wowhead.com/forever/spell=16582
+=======
+408438 Lightning Overload
+school    nature
+attrs     passive
+labels    24
+proc      hears PROC_FLAG_DEAL_HARMFUL_SPELL; 30% chance, from effect 1
+
+effect 1  a dummy aura holding 30
+          E_APPLY_AURA A_DUMMY base=30 target=[1,0]
+tooltip   Gives your Lightning Bolt and Chain Lightning spells a $m1% chance to cast a second, similar spell on the same target at no additional cost that causes half damage and no threat.
+
+https://www.wowhead.com/forever/spell=408438
+=======
+8187 Magma Totem (Rank 1)
+school    fire
+defense   magic
+labels    24
+
+effect 1  20 fire damage to every enemy around the caster (+0.033 spell power)
+          E_SCHOOL_DAMAGE base=20 sp=0.033 radius=8 target=[22,15]
+
+https://www.wowhead.com/forever/spell=8187
+=======
+8190 Magma Totem (Rank 1)
+school    fire
+defense   magic
+duration  20 s
+gcd       1 s
+cost      230 mana
+labels    24
+refs      8187 Magma Totem, 8188 Magma Totem Passive
+
+effect 1  summons creature 5929 to target 44
+          E_SUMMON base=5 misc=5929 misc2=63 target=[44,0]
+tooltip   Summons a Magma Totem with $s1 health at the feet of the caster for $d that causes $8187s1 Fire damage to creatures within $8187a1 yards every $8188t1 seconds.
+
+https://www.wowhead.com/forever/spell=8190
+=======
+10579 Magma Totem (Rank 2)
+school    fire
+defense   magic
+labels    24
+
+effect 1  35 fire damage to every enemy around the caster (+0.033 spell power)
+          E_SCHOOL_DAMAGE base=35 sp=0.033 radius=8 target=[22,15]
+
+https://www.wowhead.com/forever/spell=10579
+=======
+10580 Magma Totem (Rank 3)
+school    fire
+defense   magic
+labels    24
+
+effect 1  52 fire damage to every enemy around the caster (+0.033 spell power)
+          E_SCHOOL_DAMAGE base=52 sp=0.033 radius=8 target=[22,15]
+
+https://www.wowhead.com/forever/spell=10580
+=======
+10581 Magma Totem (Rank 4)
+school    fire
+defense   magic
+labels    24
+
+effect 1  73 fire damage to every enemy around the caster (+0.033 spell power)
+          E_SCHOOL_DAMAGE base=73 sp=0.033 radius=8 target=[22,15]
+
+https://www.wowhead.com/forever/spell=10581
+=======
+10585 Magma Totem (Rank 2)
+school    fire
+defense   magic
+duration  20 s
+gcd       1 s
+cost      360 mana
+labels    24
+refs      10579 Magma Totem, 10582 Magma Totem Passive
+
+effect 1  summons creature 7464 to target 44
+          E_SUMMON base=5 misc=7464 misc2=63 target=[44,0]
+tooltip   Summons a Magma Totem with $s1 health at the feet of the caster for $d that causes $10579s1 Fire damage to creatures within $10579a1 yards every $10582t1 seconds.
+
+https://www.wowhead.com/forever/spell=10585
+=======
+10586 Magma Totem (Rank 3)
+school    fire
+defense   magic
+duration  20 s
+gcd       1 s
+cost      500 mana
+labels    24
+refs      10580 Magma Totem, 10583 Magma Totem Passive
+
+effect 1  summons creature 7465 to target 44
+          E_SUMMON base=5 misc=7465 misc2=63 target=[44,0]
+tooltip   Summons a Magma Totem with $s1 health at the feet of the caster for $d that causes $10580s1 Fire damage to creatures within $10580a1 yards every $10583t1 seconds.
+
+https://www.wowhead.com/forever/spell=10586
+=======
+10587 Magma Totem (Rank 4)
+school    fire
+defense   magic
+duration  20 s
+gcd       1 s
+cost      650 mana
+labels    24
+refs      10581 Magma Totem, 10584 Magma Totem Passive
+
+effect 1  summons creature 7466 to target 44
+          E_SUMMON base=5 misc=7466 misc2=63 target=[44,0]
+tooltip   Summons a Magma Totem with $s1 health at the feet of the caster for $d that causes $10581s1 Fire damage to creatures within $10581a1 yards every $10584t1 seconds.
+
+https://www.wowhead.com/forever/spell=10587
+=======
+425339 Molten Blast
+school    fire
+defense   magic
+cooldown  6 s
+gcd       1.5 s
+cost      18% of base mana
+targets   up to 10
+
+effect 1  72–108 fire damage to a cone of enemies in front of the caster (+0.143 spell power)
+          E_SCHOOL_DAMAGE base=90 variance=0.4 sp=0.143 radius=10 target=[24,0]
+effect 2  a dummy effect holding 5 to a cone of enemies in front of the caster
+          E_DUMMY base=5 radius=10 target=[24,0]
+effect 3  a dummy effect holding 10 to a cone of enemies in front of the caster
+          E_DUMMY base=10 radius=10 target=[24,0]
+tooltip   Blast up to $i enemies in a cone in front of you for ${$<damagepower>*$m1/100+$m2/100*$AP} to ${$<damagepower>*$M1/100+$m2/100*$AP} Fire damage. This ability generates a high amount of threat. Flame Shock periodic damage has a $s3% chance to reset the cooldown on Molten Blast.
+vars      $damagepower=${7.583798+0.471881*$PL+0.036599*$PL*$PL}
+          $healpower=${29.888200+0.690312*$PL+0.136267*$PL*$PL}
+
+https://www.wowhead.com/forever/spell=425339
+=======
+425340 Molten Blast
+school    physical
+attrs     passive
+
+effect 1  replaces an action bar spell with 399967
+          E_APPLY_AURA A_OVERRIDE_ACTIONBAR_SPELLS base=425339 misc=399967 target=[1,0]
+tooltip   Gain the Molten Blast ability:
+
+          $@spellicon425339
+          $@spelldesc425339
+
+https://www.wowhead.com/forever/spell=425340
+=======
+370 Purge (Rank 1)
+school    nature
+defense   magic
+gcd       1.5 s
+cost      10% of base mana
+range     30 yd
+labels    24
+
+effect 1  dispels 1 magic effect to the enemy
+          E_DISPEL base=1 misc=1 target=[6,0]
+tooltip   Purges the enemy target, removing $m1 magic $leffect:effects;.
+
+https://www.wowhead.com/forever/spell=370
+=======
+8012 Purge (Rank 2)
+school    nature
+defense   magic
+gcd       1.5 s
+cost      10% of base mana
+range     30 yd
+labels    24
+
+effect 1  dispels 2 magic effect to the enemy
+          E_DISPEL base=2 misc=1 target=[6,0]
+tooltip   Purges the enemy target, removing $m1 beneficial magic $leffect:effects;.
+
+https://www.wowhead.com/forever/spell=8012
+=======
+27626 Purge (Rank 2)
+school    nature
+defense   magic
+gcd       1.5 s
+cost      5% of base mana
+range     30 yd
+
+effect 1  dispels 2 magic effect to the enemy
+          E_DISPEL base=2 misc=1 target=[6,0]
+tooltip   Purges the enemy target, removing $m1 beneficial magic $leffect:effects;.
+
+https://www.wowhead.com/forever/spell=27626
+=======
+16040 Reverberation
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_COOLDOWN -0.2 s on family 11 mask 0x90100000
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=-200 sp=1 misc=11 family=11 mask=0x90100000 target=[1,0]
+tooltip   Reduces the cooldown of your Shock spells by ${$m1/-1000}.1 sec.
+
+https://www.wowhead.com/forever/spell=16040
+=======
+3599 Searing Totem (Rank 1)
+school    fire
+duration  30 s
+gcd       1 s
+cost      25 mana
+labels    24
+refs      3606 Attack
+
+effect 1  summons creature 2523 to target 44
+          E_SUMMON base=5 misc=2523 misc2=63 target=[44,0]
+tooltip   Summons a Searing Totem with $s1 health at your feet for $d that repeatedly attacks an enemy within $3606r yards for $3606s1 Fire damage.
+
+https://www.wowhead.com/forever/spell=3599
+=======
+6363 Searing Totem (Rank 2)
+school    fire
+duration  35 s
+gcd       1 s
+cost      45 mana
+labels    24
+refs      6350 Attack
+
+effect 1  summons creature 3902 to target 44
+          E_SUMMON base=5 misc=3902 misc2=63 target=[44,0]
+tooltip   Summons a Searing Totem with $s1 health at your feet for $d that repeatedly attacks an enemy within $6350r yards for $6350s1 Fire damage.
+
+https://www.wowhead.com/forever/spell=6363
+=======
+6364 Searing Totem (Rank 3)
+school    fire
+duration  40 s
+gcd       1 s
+cost      75 mana
+labels    24
+refs      6351 Attack
+
+effect 1  summons creature 3903 to target 44
+          E_SUMMON base=5 misc=3903 misc2=63 target=[44,0]
+tooltip   Summons a Searing Totem with $s1 health at your feet for $d that repeatedly attacks an enemy within $6351r yards for $6351s1 Fire damage.
+
+https://www.wowhead.com/forever/spell=6364
+=======
+6365 Searing Totem (Rank 4)
+school    fire
+duration  45 s
+gcd       1 s
+cost      110 mana
+labels    24
+refs      6352 Attack
+
+effect 1  summons creature 3904 to target 44
+          E_SUMMON base=5 misc=3904 misc2=63 target=[44,0]
+tooltip   Summons a Searing Totem with $s1 health at your feet for $d that repeatedly attacks an enemy within $6352r yards for $6352s1 Fire damage.
+
+https://www.wowhead.com/forever/spell=6365
+=======
+10437 Searing Totem (Rank 5)
+school    fire
+duration  50 s
+gcd       1 s
+cost      145 mana
+labels    24
+refs      10435 Attack
+
+effect 1  summons creature 7400 to target 44
+          E_SUMMON base=5 misc=7400 misc2=63 target=[44,0]
+tooltip   Summons a Searing Totem with $s1 health at your feet for $d that repeatedly attacks an enemy within $10435r yards for $10435s1 Fire damage.
+
+https://www.wowhead.com/forever/spell=10437
+=======
+10438 Searing Totem (Rank 6)
+school    fire
+duration  55 s
+gcd       1 s
+cost      170 mana
+labels    24
+refs      10436 Attack
+
+effect 1  summons creature 7402 to target 44
+          E_SUMMON base=5 misc=7402 misc2=63 target=[44,0]
+tooltip   Summons a Searing Totem with $s1 health at your feet for $d that repeatedly attacks an enemy within $10436r yards for $10436s1 Fire damage.
+
+https://www.wowhead.com/forever/spell=10438
+=======
+5730 Stoneclaw Totem (Rank 1)
+school    nature
+defense   magic
+duration  15 s
+cooldown  30 s (category)
+gcd       1 s
+cost      15 mana
+labels    24
+refs      5729 Stoneclaw Totem Effect
+
+effect 1  summons creature 3579 to target 41
+          E_SUMMON base=50 ppl=3 misc=3579 misc2=81 target=[41,0]
+tooltip   Summons a Stoneclaw Totem with $s1 health at the feet of the caster for $d that taunts creatures within $5729a1 yards to attack it.
+
+https://www.wowhead.com/forever/spell=5730
+=======
+6390 Stoneclaw Totem (Rank 2)
+school    nature
+defense   magic
+duration  15 s
+cooldown  30 s (category)
+gcd       1 s
+cost      30 mana
+labels    24
+refs      6393 Stoneclaw Totem Effect
+
+effect 1  summons creature 3911 to target 41
+          E_SUMMON base=150 ppl=3 misc=3911 misc2=81 target=[41,0]
+tooltip   Summons a Stoneclaw Totem with $s1 health at the feet of the caster for $d that taunts creatures within $6393a1 yards to attack it.
+
+https://www.wowhead.com/forever/spell=6390
+=======
+6391 Stoneclaw Totem (Rank 3)
+school    nature
+defense   magic
+duration  15 s
+cooldown  30 s (category)
+gcd       1 s
+cost      55 mana
+labels    24
+refs      6394 Stoneclaw Totem Effect
+
+effect 1  summons creature 3912 to target 41
+          E_SUMMON base=220 ppl=3 misc=3912 misc2=81 target=[41,0]
+tooltip   Summons a Stoneclaw Totem with $s1 health at the feet of the caster for $d that taunts creatures within $6394a1 yards to attack it.
+
+https://www.wowhead.com/forever/spell=6391
+=======
+6392 Stoneclaw Totem (Rank 4)
+school    nature
+defense   magic
+duration  15 s
+cooldown  30 s (category)
+gcd       1 s
+cost      75 mana
+labels    24
+refs      6395 Stoneclaw Totem Effect
+
+effect 1  summons creature 3913 to target 41
+          E_SUMMON base=280 ppl=3 misc=3913 misc2=81 target=[41,0]
+tooltip   Summons a Stoneclaw Totem with $s1 health at the feet of the caster for $d that taunts creatures within $6395a1 yards to attack it.
+
+https://www.wowhead.com/forever/spell=6392
+=======
+10427 Stoneclaw Totem (Rank 5)
+school    nature
+defense   magic
+duration  15 s
+cooldown  30 s (category)
+gcd       1 s
+cost      105 mana
+labels    24
+refs      10423 Stoneclaw Totem Effect
+
+effect 1  summons creature 7398 to target 41
+          E_SUMMON base=390 ppl=3 misc=7398 misc2=81 target=[41,0]
+tooltip   Summons a Stoneclaw Totem with $s1 health at the feet of the caster for $d that taunts creatures within $10423a1 yards to attack it.
+
+https://www.wowhead.com/forever/spell=10427
+=======
+10428 Stoneclaw Totem (Rank 6)
+school    nature
+defense   magic
+duration  15 s
+cooldown  30 s (category)
+gcd       1 s
+cost      140 mana
+labels    24
+refs      10424 Stoneclaw Totem Effect
+
+effect 1  summons creature 7399 to target 41
+          E_SUMMON base=480 ppl=3 misc=7399 misc2=81 target=[41,0]
+tooltip   Summons a Stoneclaw Totem with $s1 health at the feet of the caster for $d that taunts creatures within $10424a1 yards to attack it.
+
+https://www.wowhead.com/forever/spell=10428
+=======
+36936 Totemic Recall
+school    nature
+gcd       1.5 s
+
+effect 1  unrecognised shape
+          E_DESTROY_ALL_TOTEMS base=25 target=[0,0]
+tooltip   Returns your totems to the earth, giving you $s1% of the mana required to cast each totem destroyed by Totemic Recall.
+
+https://www.wowhead.com/forever/spell=36936
+=======
+1323420 Totemic Recall
+school    nature
+gcd       1.5 s
+
+effect 1  restores 0 mana to the caster
+          E_ENERGIZE base=0 target=[1,0]
+effect 2  a dummy effect
+          E_DUMMY base=0 target=[0,0]
+tooltip   Returns your totems to the earth, giving you $s1% of the mana required to cast each totem destroyed by Totemic Recall.
+
+https://www.wowhead.com/forever/spell=1323420
+=======
+16086 Trial by Fire
+school    physical
+attrs     passive
+labels    24
+
+effect 1  SPELLMOD_DAMAGE +20% on family 11 mask 0x0,0x40000
+          E_APPLY_AURA A_ADD_PCT_MODIFIER base=20 sp=1 family=11 mask=0x0,0x40000 target=[1,0]
+effect 2  SPELLMOD_COOLDOWN -2 s on family 11 mask 0x0,0x40000
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=-2000 sp=1 misc=11 family=11 mask=0x0,0x40000 target=[1,0]
+effect 3  SPELLMOD_DURATION +20 s on family 11 mask 0x1000
+          E_APPLY_AURA A_ADD_FLAT_MODIFIER base=20000 sp=1 misc=1 family=11 mask=0x1000 target=[1,0]
+tooltip   Increases the damage done by your Fire Nova spell by $m1% and reduces its cooldown by ${$m2/-1000} sec, and increases the duration of your Magma Totem by ${$m3/1000} sec.
+
+https://www.wowhead.com/forever/spell=16086

@@ -1,0 +1,274 @@
+{
+ "branch": "main",
+ "file_count": 65,
+ "files": {
+  ".github/workflows/check-guides.yml": {
+   "bytes": 3659,
+   "sha256": "82501af8c5d1186c4c3fe92e99a341cdf424a9289fc8913405bf4487fefc9e4a"
+  },
+  ".github/workflows/pages.yml": {
+   "bytes": 2201,
+   "sha256": "00c913c8c4155f24a8c0e2455ee871b2d0fd6f7fcc5272949f71fd6b1a1c0886"
+  },
+  ".github/workflows/update-gear.yml": {
+   "bytes": 4668,
+   "sha256": "0d2ade9b5d34a16c7b99f435428d5405db484aee079de64797f7364f9f3b1e6f"
+  },
+  ".github/workflows/update-logs.yml": {
+   "bytes": 1403,
+   "sha256": "3a654c1524c93f143a8d797b849a3b01d72846241cb54e30682deb86a19ed934"
+  },
+  ".github/workflows/update-sims.yml": {
+   "bytes": 4579,
+   "sha256": "28c644e474cc7301867de932acd7631965947904d3dac8f1c6fcb1b772cc0a8d"
+  },
+  ".gitignore": {
+   "bytes": 61,
+   "sha256": "7811e330fb93bb6df4197eba8dc43b26aa2160591eebd1e3c27d124c6a88f895"
+  },
+  ".nojekyll": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "LICENSE": {
+   "bytes": 1144,
+   "sha256": "4eda64b722dd0995c710aa1d8d521ca7e574f0447848653739bd98ded02258b4"
+  },
+  "README.md": {
+   "bytes": 16372,
+   "sha256": "2bc221300615aaad92f9262c97e7b592212c2be4e7b988baae23067b7365e047"
+  },
+  "addon/ForeverTiers/Core.lua": {
+   "bytes": 19367,
+   "sha256": "5c9c956aac5e1fbb538f577fa9b67c10880cbbf89cc36609d89cc279504ac6fe"
+  },
+  "addon/ForeverTiers/ForeverTiers.toc": {
+   "bytes": 606,
+   "sha256": "83b7f607379c1217589d7bf276a95c6b49309d3a8331d2b4404618ad779aa68b"
+  },
+  "addon/ForeverTiers/Locale.lua": {
+   "bytes": 3520,
+   "sha256": "dfbfa9d4de495789ab6b48d57766d7fb83531073f263b5f439f4acbc6597eac9"
+  },
+  "addon/ForeverTiers/icon.tga": {
+   "bytes": 16428,
+   "sha256": "5ec9a0f39034ac589807eba58cb86330ba8701cdb82e297a0e0cb6f3eeed9b3a"
+  },
+  "assets/css/style.css": {
+   "bytes": 47312,
+   "sha256": "ccd89b26fc3876b53e1cc319bc302136784ed55c4c5af40c976a9b08aee00078"
+  },
+  "assets/img/banner-raid.webp": {
+   "bytes": 142558,
+   "sha256": "43b818d25cc28f2842b20e232f2d514990d27c53a53e5e8dfb9a7e5608657f64"
+  },
+  "assets/img/favicon.png": {
+   "bytes": 5237,
+   "sha256": "8794e4525fd214ce2f1e1e3fd961635f041ec5db2065e997081e7fc25268ad61"
+  },
+  "assets/img/hero.webp": {
+   "bytes": 115280,
+   "sha256": "c32fbb3965fcc4b82b23e4a861a1cb7512a8a6c4c139ff2d68b56147c92f2480"
+  },
+  "assets/img/logo-mark.webp": {
+   "bytes": 35244,
+   "sha256": "a9bf5e7c543b31ba0272a384a8254dadc5824691df7c86001ce2fdf1178fb06e"
+  },
+  "assets/img/src/banner-raid.png": {
+   "bytes": 1859043,
+   "sha256": "7d0210669031a552c9ac3459fcc589af2c0f22000d8a5d706250c565c7ed138b"
+  },
+  "assets/img/src/hero.png": {
+   "bytes": 1950224,
+   "sha256": "2d7fd4d3859f29e9191dccaf09d2a78023ba129e9c9fd12803a9577b8d540c27"
+  },
+  "assets/img/src/logo-mark.png": {
+   "bytes": 1497345,
+   "sha256": "e9f68d9fd87ac078b39c732bc078f1acc80c64827f90a83c2eb3a09a96814155"
+  },
+  "assets/img/wow-forever-logo.png": {
+   "bytes": 590321,
+   "sha256": "59a4db9183e9ebe7c8d32e3e5e0bd4dfacb91d0a8675d6ce9fffa882e449e43f"
+  },
+  "assets/js/app.js": {
+   "bytes": 68776,
+   "sha256": "31afa5e60b7a31a1532b2086f7ab0d1e3e2e1c16520662f13dc7acddfe469f6b"
+  },
+  "assets/js/i18n.js": {
+   "bytes": 31104,
+   "sha256": "f5bf3eaf0586636d64d523b582b083004fcb1f60976059a9fc4654165d11a623"
+  },
+  "assets/js/specs.js": {
+   "bytes": 20083,
+   "sha256": "51b1e749721dcace505d22f937e70f85bc8fdd754ce5149f2a103542db848978"
+  },
+  "data/bis.json": {
+   "bytes": 190604,
+   "sha256": "febfb81df99c98b788542e5703b49ad2e4d04c5796621e43fec090788ee8b518"
+  },
+  "data/enchants.json": {
+   "bytes": 77022,
+   "sha256": "e5a23bb8674a48e6cd5f16ee799ade7909bd9cfeef0ce87e3203f68731a96e48"
+  },
+  "data/gear.json": {
+   "bytes": 129987,
+   "sha256": "c3975778b0fe9cb6db30e4aabbae2dcf35646ddc5004bb21419bf297bbf6a4d8"
+  },
+  "data/items.json": {
+   "bytes": 144384,
+   "sha256": "63cec8701059aac70b0f526e50c5f099c5e9fcd243fbf6f0a4878e386fdbf797"
+  },
+  "data/logs.json": {
+   "bytes": 33075,
+   "sha256": "3bf6a704e4ec0ef5bcf9df007611c72dd47a80f536c20d8885e09d686015662c"
+  },
+  "data/pvp.json": {
+   "bytes": 6225,
+   "sha256": "5c81fd9c670fb3dadd99cbbe7a8810f92c5eceb8bfa5fcb05e4adf3a39b2f245"
+  },
+  "data/raids.json": {
+   "bytes": 26664,
+   "sha256": "aa70e29bb0a704ce632c0d7767f0631168f02b3bbd8b8fd337d111c58f4f2672"
+  },
+  "data/sims.json": {
+   "bytes": 47471,
+   "sha256": "3b40dae9f3471b1e7ebdb02c0d9f34576d803f09641c4acc6fa59699d28af5ba"
+  },
+  "data/spells.json": {
+   "bytes": 93187,
+   "sha256": "e8be6f910da5a9c838e92b08a1738ceefc44370b9e9a90139709fb828704f7cc"
+  },
+  "data/stats.json": {
+   "bytes": 25801,
+   "sha256": "fb24fbee2b167ba472d4023f639be25156bf982d1b3aac7535763d3756ffb6da"
+  },
+  "data/talent-builds.json": {
+   "bytes": 19492,
+   "sha256": "71ecd585af04ceeb7a7ac81efa213fad6ed4ab225db75fe8b07c740d817e35a5"
+  },
+  "data/talents.json": {
+   "bytes": 56238,
+   "sha256": "2575efd2b11c864d2e5b12839c67b824c60dd048c181874bc3b10757ec3320f4"
+  },
+  "index.html": {
+   "bytes": 6031,
+   "sha256": "651fdac0883a4ad4f64f71c65d276db0b016be0b41d4b08b1b92da23fc77f272"
+  },
+  "tools/addon/build_addon.py": {
+   "bytes": 5564,
+   "sha256": "6264ec9e5435ca6d6ba9ff64cd1a60ad6baf2077311e76323130eee80ef3e6ca"
+  },
+  "tools/addon/make_icon.py": {
+   "bytes": 1713,
+   "sha256": "30ef739130b05e8bdb486c6e2f6ca0adad34e2f58f4342ca40bbb3d5b9802c25"
+  },
+  "tools/addon/test_addon.py": {
+   "bytes": 11271,
+   "sha256": "0cad917bbb45337584e1670a7e9a6e16782c226fd2ee70adad4beb70b23f5cd7"
+  },
+  "tools/bis/build_bis.py": {
+   "bytes": 6147,
+   "sha256": "febaaf9f196d8f5423d7b26b4f7cf843dc279435ee0f8ad841ba38253b96ca82"
+  },
+  "tools/bis/names.json": {
+   "bytes": 3006,
+   "sha256": "6d66490c77cbd4705782dc901cc854ec4af1108ddfc3215bd006c01ab6354d52"
+  },
+  "tools/bis/parse.py": {
+   "bytes": 4254,
+   "sha256": "ba41070b25463977aaf5c6bfaf91de113b03320473cf3acd5b67c21f2887b152"
+  },
+  "tools/enchants/build_enchants.py": {
+   "bytes": 10585,
+   "sha256": "e6cf26655a2396ac4e0f42b34b8180a0087dc84ac74c6f7bb56d8c3852fe3970"
+  },
+  "tools/enchants/parse.py": {
+   "bytes": 5207,
+   "sha256": "17e238fad47223fb3efba40a8cd543189150064ee127ca2a9bd87b29e9df0d1d"
+  },
+  "tools/enchants/refresh.py": {
+   "bytes": 1213,
+   "sha256": "cd4716cd933ee94e11b514b92aa1457c666910884f7e6055c4c5ee60e5e01654"
+  },
+  "tools/enchants/wowhead_enchants.json": {
+   "bytes": 40495,
+   "sha256": "09c8b7a25aa7c10db7d527d9f8a23fc3dacbbe86c5e686a624fc43c48b55872d"
+  },
+  "tools/guides/check.py": {
+   "bytes": 5714,
+   "sha256": "ebf13d2776bb901208549a1ebf45975cd267e7b3458dedc5cf5114dc23142666"
+  },
+  "tools/guides/synced.json": {
+   "bytes": 1279,
+   "sha256": "91550397c68fdfe1f559068eebf8538e3c36e068aaf8ceae8a5440045a970799"
+  },
+  "tools/guides/update.py": {
+   "bytes": 6921,
+   "sha256": "12e9cf691e0656a0fe6249e97fb3b0210115121e4e846252a190f336983b9a05"
+  },
+  "tools/guides/wowhead.py": {
+   "bytes": 2325,
+   "sha256": "7f845783fdc0a45acd78d6a3f678e60dec221dee9affc3ed8760522dca9e53f9"
+  },
+  "tools/logs/refresh.py": {
+   "bytes": 12024,
+   "sha256": "14b57e68d155fc461250f0791319f9e25963d274e3ba79cec2057d6bbb6977cc"
+  },
+  "tools/raids/build_raids.py": {
+   "bytes": 12013,
+   "sha256": "b7145811d6596426d35ecc53d5d87db95725fabc6c2360c7a16120cf78bae7e7"
+  },
+  "tools/sims/builds.py": {
+   "bytes": 17238,
+   "sha256": "c606047fbd7d04bc4ddeee81f706ebfe630cd4540bf0f0c559d45fc60142bc82"
+  },
+  "tools/sims/gear.py": {
+   "bytes": 18846,
+   "sha256": "9b31f08856da58894e2c3985efd3177c261b9c7f454b0aa8308c847aa8aa25a9"
+  },
+  "tools/sims/run.py": {
+   "bytes": 14605,
+   "sha256": "51fe5580e964a67ad8f883cb01042fa58d3dd43830f8093ef00f37192cc9622c"
+  },
+  "tools/sims/talents.py": {
+   "bytes": 4588,
+   "sha256": "a12fc7cba6e3f469e260824792f69ffc29e60dceb749faf72215d4a1bec0a74a"
+  },
+  "tools/sims/watch.py": {
+   "bytes": 3775,
+   "sha256": "6a6edb32900782dfb735ab65b0513206733739126d6bace79fa0ebcf5e46b292"
+  },
+  "tools/stats/build_stats.py": {
+   "bytes": 6613,
+   "sha256": "47d868777d8ff5dd6ff29db2a2c4a7c2f5bc44e671ba655a5384e3b89dafebea"
+  },
+  "tools/stats/refresh.py": {
+   "bytes": 3257,
+   "sha256": "48d9edbbe5b9185a0052cbe6e8a4483dc6cb5f3c98b99578c60f230334459306"
+  },
+  "tools/stats/wowhead_stats.json": {
+   "bytes": 11244,
+   "sha256": "0a556b564969c5011c3079427ffdefbc7c5793c554c5bf2beade70faea195728"
+  },
+  "tools/talents/build_guides.py": {
+   "bytes": 4510,
+   "sha256": "5363d58661b77c6e3b14c846c70ab2e2f84c969ca873b94fff6cc688ad28726e"
+  },
+  "tools/talents/refresh.py": {
+   "bytes": 2824,
+   "sha256": "c96a54124dbd8b0dafe4b90a6e22cd66ac6dcb1a96bcec093699e6e8171222db"
+  },
+  "tools/talents/wowhead_raw.txt": {
+   "bytes": 11416,
+   "sha256": "9b23664a218913e9ee4ca1bb5bcc190f2bf917a637a3bc5d40cdc7e53c0fff9f"
+  }
+ },
+ "last_changed_utc": "2026-12-22T19:57:02Z",
+ "source": "https://github.com/forevertiers/forevertiers.github.io",
+ "total_bytes": 7521363,
+ "upstream_commit": {
+  "date": "2026-12-22T18:05:19Z",
+  "message": "Guides: re-read the Wowhead guides edited since the last sync",
+  "sha": "c99589ef419d69f1b72f64f96a24d6b1962de8c9"
+ }
+}

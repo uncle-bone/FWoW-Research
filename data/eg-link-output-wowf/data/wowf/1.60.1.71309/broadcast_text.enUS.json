@@ -1,0 +1,1604 @@
+{
+ "meta": {
+  "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+  "cacheFiles": 239,
+  "cachesLeftOut": 0,
+  "clientBuild": "1.60.1.71309",
+  "collectedOn": {
+   "first": "2026-12-05",
+   "last": "2026-12-09"
+  },
+  "dataset": "broadcast_text",
+  "license": "CC BY 4.0",
+  "locale": "enUS",
+  "product": "wowf",
+  "schemaVersion": 1,
+  "sources": 8
+ },
+ "texts": {
+  "2527": {
+   "sources": 2,
+   "text": "Greetings.  I'm an undead mage trainer, and you're a mage.",
+   "text1": "Greetings.  I'm an undead mage trainer, and you're a mage."
+  },
+  "2529": {
+   "sources": 1,
+   "text": "Greetings, $c.  Are you here to learn of the hidden arts?",
+   "text1": "Greetings, $c.  Are you here to learn of the hidden arts?"
+  },
+  "2545": {
+   "sources": 3,
+   "text1": "It is not yet your time. I shall aid your journey back to the realm of the living... for a price."
+  },
+  "2821": {
+   "sources": 1,
+   "text": "Welcome to my Inn, weary traveler. What can I do for you?",
+   "text1": "Welcome to my Inn, weary traveler. What can I do for you?"
+  },
+  "2824": {
+   "sources": 3,
+   "text": "Rest your weary bones for a spell.",
+   "text1": "Rest your weary bones for a spell."
+  },
+  "3003": {
+   "sources": 2,
+   "text": "If we are to make these new lands ours then we must have places to rest our battle weary bodies. Lay your axe by the fire and share the stories of your mighty battles.",
+   "text1": "If we are to make these new lands ours then we must have places to rest our battle weary bodies. Lay your axe by the fire and share the stories of your mighty battles."
+  },
+  "3172": {
+   "sources": 1,
+   "text": "Salutations.  My function is to offer access to and, when permissible, insight into information regarding the Creators' synthesis of the Earthen on the world designated as Azeroth.  I am ready to share this information with you now at your leisure."
+  },
+  "3173": {
+   "sources": 1,
+   "text": "The Earthen are a synthesized race engineered by the Creators, functioning as one of the seed races in the initial population of the world designated as Azeroth.  The Earthen were created to aid the Creators' efforts in shaping the deep regions of this world.$B$BThey are a modification of the standard subterranean being matrix used on other worlds that the Creators have seeded.  The construction of this prototype race created various anomalies that were observed after initial synthesis."
+  },
+  "3174": {
+   "sources": 1,
+   "text": "It is one of the synthesis matrices the Creators use when seeding a world.  Each synthesis matrix is used to achieve the Creators' goals.  For Azeroth, a subterranean being matrix was modified to create a being with increased durability with an affinity for deep region shaping; the Earthen are the product of this modification.$B$BAfter the Earthen had been put into service for the Creators, unforeseen anomalies were discovered that affected their synthesis matrix due to high-stress environments."
+  },
+  "3175": {
+   "sources": 1,
+   "text": "Additional background information on the Earthen must be given to you before this question may be answered properly.$B$BProcessing.$B$BTo understand the anomalies of the Earthen, it is first important to understand what the Earthen represent in their design intent.  The Earthen represent the Creators' attempt at improving the survivability paradigm of the standard subterranean being matrix.  This was done by incorporating a resilient foundation of construction inherent to the world into said matrix."
+  },
+  "3176": {
+   "sources": 1,
+   "text": "It is the baseline material used in race synthesis.  A cross-section of Azeroth's crust was used as the foundation for the Earthen's synthesis rather than the typical biomass construction foundation used by the Creators.$B$BResearch on the world's composition led the Creators to theorize that an enhanced being could be synthesized that would epitomize the resiliency of this world's essence.  This was accomplished by choosing to use a blend of Azeroth's various stone core compounds as the foundation."
+  },
+  "3177": {
+   "sources": 1,
+   "text": "Simply stated, this is correct.$B$BThe Earthen's physical features are that of a smaller stature humanoid, though their composition is that of Azeroth's various stone core compounds.  Their design maximizes strength and stamina without sacrificing cognitive processing power.  Their skin and musculature are nearly impervious to physical damage, and with very minor modifications the Earthen display a remarkable resiliency to unwanted magical forces."
+  },
+  "3178": {
+   "sources": 1,
+   "text": "It is integral to the assimilation of this data that it is understood that the Creators wanted to synthesize a race that would long be an integral part of this world's development cycle after they had departed.  This race would be instrumental in fulfilling the Creators' long-term development objectives for Azeroth.  $B$BAs an ancillary note, the nomenclature \"Earthen\" was deemed apropos for the new race by the Creators, based on the Earthen's composition."
+  },
+  "3179": {
+   "sources": 1,
+   "text": "The Earthen's only anomaly in synthesis is the tendency for matrix destabilization while being utilized in high-stress environments.$B$BAddendum: deep earth sculpting was naturally suited to the new matrix design and thus never met the qualifications of duplicating a high-stress environment.$B$BDestabilization was not discovered until well into the Earthen's primary service cycle for the Creators.  The Creators began work on post-synthesis modification, rather than recall and re-synthesis."
+  },
+  "3180": {
+   "sources": 1,
+   "text": "[There is a noticeable pause after you ask this question.]$B$BThe information you request is not currently available in this repository's data cycling.  I sincerely apologize for this omission.$B$BPlease request this information after a data cycling update has been performed on this information repository.  You may also request this information from another information repository located on Azeroth."
+  },
+  "3181": {
+   "sources": 1,
+   "text": "There are two potential results when the Earthen's synthesis matrix destabilizes.  Initiating visual aid representation number one.$B$BThe first variant matrix is a degenerative product of synthesis, hereby designated with the common nomenclature of \"Trogg\".  This variant maintains strength and stamina comparable to the Earthen, but its cognitive processing power has been almost completely compromised.  Force of will and a strong sense of cunning are the only driving factors in the psyche of the trogg."
+  },
+  "3182": {
+   "sources": 1,
+   "text": "I am unable to process your chronological reference in comparison to the recording of this data, my apologies.$B$BThe trogg retains some composition of Azeroth's various stone core compounds, but the loss of cognitive power makes this variant unacceptable to the Creators.$B$BThe trogg procreates as per a standard biomass.  By default it consumes stone and anything else it can acquire, including other troggs.  Cannibalism is considered unacceptable by the Creators."
+  },
+  "3183": {
+   "sources": 1,
+   "text": "Initiating visual aid representation number two.$B$BThe second resultant variance of the Earthen matrix retains many desired elements when compared to the standard subterranean matrix.  The common nomenclature for this variant is \"Dwarf\".$B$BThis variant retains strength and stamina inherent to the Earthen.  In some cases, the dwarf even exceeds the cognitive powers of the Earthen's matrix.  The dwarf, however, retains none of the physical composition of Azeroth's various stone core compounds."
+  },
+  "3184": {
+   "sources": 1,
+   "text": "The data stored in this repository does indeed correlate with your astute proclamation.$B$BThe dwarf maintains an affinity for the stone composition of Azeroth, but due to the high-stress environmental anomaly within the Earthen's synthesis matrix, the dwarf reverts to a default biomass composition as seen in the standard subterranean matrix.$B$BErgo, the dwarf variant does synthesize from the degeneration of the Earthen creation matrix, as you inferred with your query."
+  },
+  "3185": {
+   "sources": 1,
+   "text": "I am unable to process your chronological reference in comparison to the recording of this data, my apologies.$B$BThough the dwarf maintains most of the Earthen's mental attunement to Azeroth's stone composition, the reversion back into living biomass remains the main degeneration of the matrix.  Dwarves eat and procreate through means typical to other standard biomasses.$B$BThe Creators view the dwarf as an acceptable variant, worthy of genesis in its own right."
+  },
+  "3186": {
+   "sources": 1,
+   "text": "The Creators are... the Creators.$B$BThey are the beings that seeded and shaped this world by their own design.  They are the reason for this world's existence, as well as many other worlds.  They are the wellspring from which Azeroth flows."
+  },
+  "3187": {
+   "sources": 1,
+   "text": "The Creators are cognizant of the magnitude of the information housed in this repository.  Subsequently, a portable copy of the data stored here will be made available to you once you are attuned with the Discs of Norgannon.$B$BPlease consider your cursory requirements for the assimilation of this knowledge to be complete.  At your leisure, access the Discs of Norgannon to begin synthesis of your discs."
+  },
+  "3355": {
+   "sources": 1,
+   "text": "The warrior's role is one of protection.  Just as we protect our compatriots in battle, we must also protect the interests of the Forsaken.",
+   "text1": "The warrior's role is one of protection.  Just as we protect our compatriots in battle, we must also protect the interests of the Forsaken."
+  },
+  "3376": {
+   "sources": 1,
+   "text": "Best deals in all of Stormwind my friend, won't find any better. Now, what can I help you with?",
+   "text1": "Best deals in all of Stormwind my friend, won't find any better. Now, what can I help you with?"
+  },
+  "3377": {
+   "sources": 1,
+   "text": "Best deals in all of Stormwind my friend, won't find any better. Now, what can I help you with?",
+   "text1": "Best deals in all of Stormwind my friend, won't find any better. Now, what can I help you with?"
+  },
+  "3378": {
+   "sources": 1,
+   "text": "Just browsing my wares or is there something specific I can help you find today?",
+   "text1": "Just browsing my wares or is there something specific I can help you find today?"
+  },
+  "3382": {
+   "sources": 1,
+   "text": "Best deals in all of Stormwind my friend, won't find any better. Now, what can I help you with?",
+   "text1": "Best deals in all of Stormwind my friend, won't find any better. Now, what can I help you with?"
+  },
+  "3383": {
+   "sources": 1,
+   "text": "Best deals in all of Stormwind my friend, won't find any better. Now, what can I help you with?",
+   "text1": "Best deals in all of Stormwind my friend, won't find any better. Now, what can I help you with?"
+  },
+  "3384": {
+   "sources": 1,
+   "text": "Just browsing my wares or is there something specific I can help you find today?",
+   "text1": "Just browsing my wares or is there something specific I can help you find today?"
+  },
+  "3397": {
+   "sources": 1,
+   "text": "No one's ever stolen anything out of here. Not in the whole history of... the whole history!",
+   "text1": "No one's ever stolen anything out of here. Not in the whole history of... the whole history!"
+  },
+  "3405": {
+   "sources": 1,
+   "text": "Welcome to the Bank of Stormwind. We offer financial accounts and safety deposit boxes for valuable items. Do you already have an account with us $g sir : ma'am;?",
+   "text1": "Welcome to the Bank of Stormwind. We offer financial accounts and safety deposit boxes for valuable items. Do you already have an account with us $g sir : ma'am;?"
+  },
+  "3407": {
+   "sources": 1,
+   "text": "Where is it ye would like to go $g lad : lass;? For just a few coin my Gryphons can get ye there faster than even the swiftest horse.",
+   "text1": "Where is it ye would like to go $g lad : lass;? For just a few coin my Gryphons can get ye there faster than even the swiftest horse."
+  },
+  "3408": {
+   "sources": 1,
+   "text": "These great beasts know paths that ye can't find on foot, they'll get ye there fast and maybe show ye something new at the same time.",
+   "text1": "These great beasts know paths that ye can't find on foot, they'll get ye there fast and maybe show ye something new at the same time."
+  },
+  "3742": {
+   "sources": 2,
+   "text": "In need of some alchemy supplies, are we?  Or do you have other business with me?"
+  },
+  "3792": {
+   "sources": 2,
+   "text": "Living out here in the desert is rough! I get so thirsty standing outside in this heat."
+  },
+  "3901": {
+   "sources": 1,
+   "text": "Hello, $n! If you don't see it in my shop, chances are good I can get it!"
+  },
+  "3954": {
+   "sources": 1,
+   "text": "Everything has a spirit, if you learn to listen to it you can get it to take any shape you want. Blacksmithing isn't about beating metal, forcing it to do your will. It's about listening to the spirit within the steel and guiding it to the shape you know it wants to take."
+  },
+  "3955": {
+   "sources": 1,
+   "text": "You have the look of a $g man : woman; who seeks knowledge. Perhaps you seek the teachings of the forge, and the hammer. Perhaps I can guide you down that path. But only once you have accepted the spirits, and listened to their calling."
+  },
+  "3982": {
+   "sources": 1,
+   "text": "What is it? Can't you see I'm busy?"
+  },
+  "3992": {
+   "sources": 1,
+   "text": "Brzzzzt!$B$BWelcome to Matrix Punchograph 3005 stroke B, a security level beta terminal.$B$BYou must posses a yellow punch card to access terminal functions.\r\n\r\n01000111 01101110 01101111 01101101 01100101 01110010 01100011 01111001 00100001"
+  },
+  "3994": {
+   "sources": 1,
+   "text": "Brzzzzt!$B$BWelcome to Matrix Punchograph 3005 stroke C, a security level chi terminal.$B$BYou must posses a blue punch card to access terminal functions.\r\n\r\n01010010 01100101 01100011 01101001 01110000 01100101 00111010 00100000 01001101 01100101 01100011 01101000 01100001 01101110 01101001 01100011 01100001 01101100 00100000 01000011 01101000 01101001 01100011 01101011 01100101 01101110 00100000 01010011 01101111 01110101 01110000"
+  },
+  "4139": {
+   "sources": 1,
+   "text": "Welcome to Blue Moon Odds and Ends, $c.  If you have any questions, please let me know."
+  },
+  "4350": {
+   "sources": 1,
+   "text": "Although we call this land the Barrens, to one who knows where to look this place teems with life."
+  },
+  "4423": {
+   "sources": 1,
+   "text": "If tailoring is your thing, Vizzklick will most definitely have your supplies. Take a look around, $n, and let me know if you wish to purchase something!"
+  },
+  "4469": {
+   "sources": 1,
+   "text": "Greetings, $Gsir:miss;. I am Master Xylem's apprentice Nyrill. If you have any concerns, please feel free to bring them up with the master.$B$BI will be here to serve you when you're ready to return down to the base of the mountain."
+  },
+  "4498": {
+   "sources": 1,
+   "text1": "I am not here because of honor, $n. I am here because of one orc's pride.$B$BIf I had not rejected Belgrom's offers, then I'm sure I'd still be in Orgrimmar taking care of real business.$B$BHis debauchery is no secret to the female warriors in Durotar, but that certainly doesn't stop him from being his charming self.$B$BHe's lucky he didn't pursue his desire for me much longer though--he'd be short more than just the digits on his hands."
+  },
+  "4511": {
+   "sources": 1,
+   "text": "I know, I know, I'm out here in the middle of nowhere!$B$BMy home is actually in Ratchet, but after crashing my zeppelin here, I thought I might as well start the research I came here to do!"
+  },
+  "4563": {
+   "sources": 2,
+   "text": "Through my studies, I see that defeating the god Hakkar's avatar has weakened him.  But the bulk of his strength remains, lurking at the far end of the Nether.$B$BYou have defeated his avatar once, $n.  Perhaps if you defeat it again you can further weaken the god so that, one day, we might face his true self.$B$BI have prepared a spell that you may use to again summon an avatar of Hakkar within the Sanctum of the Fallen God.  Do you want to confront it once again?"
+  },
+  "4565": {
+   "sources": 1,
+   "text": "Greetings, $c.  Though time and drink have dulled my outer senses, my inner eyes remain strong."
+  },
+  "4617": {
+   "sources": 4,
+   "text": "Besides the Grunts outside, my brothers and I fought at the battle of Hyjal. Any who seek to steal from the bank must face us first.",
+   "text1": "Besides the Grunts outside, my brothers and I fought at the battle of Hyjal. Any who seek to steal from the bank must face us first."
+  },
+  "4619": {
+   "sources": 5,
+   "text": "I guarantee this bank's security with my own blood, is that good enough for you?",
+   "text1": "I guarantee this bank's security with my own blood, is that good enough for you?"
+  },
+  "4621": {
+   "sources": 4,
+   "text": "Would you rather trust your goods with a goblin?",
+   "text1": "Would you rather trust your goods with a goblin?"
+  },
+  "4629": {
+   "sources": 1,
+   "text": "Even in peace there is still war, and many clans still fight beneath the banner of the Warchief. Are you here to add your clan to those that fight for Orgrimmar?",
+   "text1": "Even in peace there is still war, and many clans still fight beneath the banner of the Warchief. Are you here to add your clan to those that fight for Orgrimmar?"
+  },
+  "4632": {
+   "sources": 1,
+   "text": "Hello, $n! I am master engineer, Scooty."
+  },
+  "4719": {
+   "sources": 1,
+   "text": "Hi there! The name's Gregan. What can I do for ya?"
+  },
+  "4722": {
+   "sources": 1,
+   "text": "Sure thing, $n. You look like you can be trusted... Trustworthy! I can spot that a mile away...$B$BAnyway, back to what I was sayin'. Takes one Evoroot plant to make the Videre Elixir. The rest 'a the ingredients are trivial really, but the Evoroot, well, that can be a bit tricky to get."
+  },
+  "4760": {
+   "sources": 1,
+   "text": "Grumble, grumble..."
+  },
+  "4825": {
+   "sources": 1,
+   "text": "Very few seek me out... What may I do for you?"
+  },
+  "4828": {
+   "sources": 1,
+   "text": "Heh, heh... Quite the inquisitive one, aren't ya, $n? Well, here's what you need to do.$B$BNorth of here, in the old ruins, lives a very disagreeable gnoll by the name of Miblon Snarltooth. He guards the only Evoroot I know of, but he watches it night and day! Seems like he never even sleeps!$B$BWhat you can do, is bribe him. I can sell you some bait that he'll find tasty -- just put it down near him and that will distract him long enough for you to grab the Evoroot. Good luck!"
+  },
+  "4937": {
+   "sources": 1,
+   "text": "Pay me and I'll talk...$B$BOh hey, it's you, $n! Nevermind about that..."
+  },
+  "4939": {
+   "sources": 1,
+   "text": "Hi there! I'm glad you came back, $n. Tell me, have you completed the first quest I gave you? If you have, I might have a second quest for you..."
+  },
+  "4940": {
+   "sources": 1,
+   "text": "When I was wandering the crater after I crashed here, I remembered something that I once was told... \"Go up, up the mountain ahead,\" said the voice in my head.$B$BListening to it is how I ended up here, $n!"
+  },
+  "4942": {
+   "sources": 1,
+   "text": "It's a secret to everybody... including me!$B$BI'm glad you found me -- it's a good thing I'm not hiding in a bush or underneath a rock, isn't it?"
+  },
+  "4963": {
+   "sources": 2,
+   "text": "Of course there's no danger in everything catching flames and exploding like a huge helium bomb. This baby will get you to Undercity faster and safer than any boat, and the view is truly breathtaking. Speaking of breath, smoking is not allowed while on board the zeppelin, and fire spells are banned from being cast during the trip.",
+   "text1": "Of course there's no danger in everything catching flames and exploding like a huge helium bomb. This baby will get you to Undercity faster and safer than any boat, and the view is truly breathtaking. Speaking of breath, smoking is not allowed while on board the zeppelin"
+  },
+  "5006": {
+   "sources": 2,
+   "text": "What you be wanting? *hic*"
+  },
+  "5051": {
+   "sources": 1,
+   "text1": "My master, Plugger Spazzring, is a good boss.  And he makes a lot of money.  His pockets are bursting!"
+  },
+  "5052": {
+   "sources": 1,
+   "text": "This here is the finest, most state of the art mode of transportation money can build. What? Deeprun Tram? Gnomes? Listen pal, If you believe that garbage then I've got a statue down in Stranglethorn to sell ya. Now, are you walking to Grom'Gol or are you gonna ride in style in this fine flying machine? Your choice."
+  },
+  "5182": {
+   "sources": 1,
+   "text": "I give you warm greetin's, $c, as does the Shattered Hand.$B$BDo not look so surprised, $n. There be shadows even on the highest perches of Orgrimmar--somethin' must hide there. The Shattered Hand take that role willingly. Thrall, even in his good heart, acknowledge that the Hand be necessary to ensure orc and troll safety.$B$BBut you not here to talk 'bout my business, you here for somethin' else."
+  },
+  "5185": {
+   "sources": 1,
+   "text1": "Thanks to you, we can now unlock the secrets of the crystals and the mysterious pylons, $n. If you need more information at any time, please come back and visit me again!"
+  },
+  "5274": {
+   "sources": 1,
+   "text": "Welcome to Tanaris, $n. How can I be of service to you today? You don't look like a blacksmith to me, but I know how looks can be deceiving."
+  },
+  "5298": {
+   "sources": 1,
+   "text": "May the Light protect you this day.",
+   "text1": "May the Light protect you this day."
+  },
+  "5520": {
+   "sources": 1,
+   "text": "Lady Sylvanas has ordered the investigation of some of the natural phenomena of Azeroth. She feels there is something great to be learned from its secretive past.$B$BI know not how she learned such things, but I trust her completely, so I will do my best.$B$BI am currently investigating slimes, oozes and such. The creatures all seem to be similar in make up, but greatly affected by their environment.$B$BI could use your help in gathering samples of the creatures.."
+  },
+  "5551": {
+   "sources": 1,
+   "text1": "Hi $n!$B$BI have to work on my devices, but eventually... I'm going to need someone to get me dragon eggs!"
+  },
+  "5588": {
+   "sources": 1,
+   "text": "Do not bring it any closer, mortal. I can sense the evil coursing through the seal from where I stand.$B$BGive me a moment to inspect the item - hold it firmly."
+  },
+  "5659": {
+   "sources": 1,
+   "text1": "Ah, $r... I possess great knowledge a' da world and how ta create charms a' great power. "
+  },
+  "5747": {
+   "sources": 1,
+   "text": "I guess the spirits like you better than me, I still have not heard their call but you seem to have gathered their lessons well. Go speak to Karn, he will be excited to see one who hears them as he does."
+  },
+  "5834": {
+   "sources": 1,
+   "text": "With pleasure... just let me savor this moment for a minute longer."
+  },
+  "5907": {
+   "sources": 1,
+   "text": "What are you looking for?"
+  },
+  "5970": {
+   "sources": 1,
+   "text": "<Goretooth spits.>$B$BI am a warrior of the Horde, $n. It fills me with rage to know that our enemies sit in a fortress, less than a day's ride from Kargath, plotting against us.$B$BHow I long to break free from the bonds of duty and destroy them all in the name of the Warchief.$B$BAlas, we all have roles we must fulfill.\r\n"
+  },
+  "5983": {
+   "sources": 2,
+   "text": "Ah a visitor! Must be an adventurer, we don't get many tourists down this way. Grab a chair and a drink, make yourself comfortable. Say, you look like you have some meat on your bones. You thinkin about competing in the cage matches?",
+   "text1": "Ah a visitor! Must be an adventurer, we don't get many tourists down this way. Grab a chair and a drink, make yourself comfortable. Say, you look like you have some meat on your bones. You thinkin about competing in the cage matches?"
+  },
+  "5989": {
+   "sources": 2,
+   "text": "Greetings, young $c."
+  },
+  "5991": {
+   "sources": 2,
+   "text": "Rend, son of Blackhand: Impotent chieftain of the Blackrock clan. A more stubborn bastard does not exist.$B$BAt the end of the second War, Rend and his brother, Maim, fled to find sanctuary within the mountainous stronghold of Blackrock Spire. It was there that Rend declared himself Warchief of the weakened Blackrock clan."
+  },
+  "5993": {
+   "sources": 2,
+   "text": "Yes, young one, you need not convince me of such things, the Warchief and I have much history. Your dedication, however, is noted.$B$BAs I was saying, Rend had found a new home for his people, and I was among those who would wearily follow.$B$BFrom one conflict arose others... countless others. It was in those battles for Blackrock Spire between the Blackrock clan and the Dark Iron dwarves that my sons were both slain. It was then that I realized my time among the Blackrock clan had come to an end."
+  },
+  "5995": {
+   "sources": 2,
+   "text": "I left. I would not remain with the Blackrock. No, the deaths of my children would not be in vain. I would not serve under an inept, power hungry maniac such as Rend.$B$BI took shelter in the woods of Lordaeron, living as a hermit near Hearthglen."
+  },
+  "5997": {
+   "sources": 2,
+   "text": "<Eitrigg laughs.>$B$BYoung one, the world has not always been in such disarray. It was a time before the Scourge had sacked the land. Before those parts of Lordaeron were known as the Plaguelands.$B$BIt was there that Thrall rescued me from death and it was then that I joined the new Horde... but I digress. This is a story for another time. Yes, another time... Perhaps..."
+  },
+  "5999": {
+   "sources": 2,
+   "text": "I'm certain you will. Perhaps one day you could deliver a message to an old friend of mine. I hear he still wanders those woods.$B$B<Eitrigg bows his head for a moment, as if in prayer.>$B$BSo Rend, yes... Rend and his brother Maim ruled the Spire, in constant conflict with the Dark Iron dwarves. They managed to displace the dwarves in the upper portion of the city, but only after the dragons came and only after the death of Maim."
+  },
+  "6001": {
+   "sources": 2,
+   "text": "Indeed. Nefarian, brood of Deathwing, rules the Spire now. Rend is under the command of the dragon.$B$BIf only you could somehow manage to pass through the Halls of Ascension.$B$B<Eitrigg sighs.>$B$BAlas, only those deemed worthy by the black flight earn privilege to ascend.\r\n"
+  },
+  "6003": {
+   "sources": 2,
+   "text": "Perhaps. Go now, young one. Seek council with the Warchief. He will surely wish to know of your discovery."
+  },
+  "6018": {
+   "sources": 1,
+   "text1": "Hello there, $n.  I am known as Chronormu, but you may call me Chromie.  I am comfortable with such familiarity.$B$BNow - how did I know your name, you ask?  I am one of the bronze dragonflight, forever attuned to the ebb and flow of time.  You could say that we have met before.  To that end, we shall also meet again.$B$BI hope that my choice of visual demeanor does not disturb you; while I might be charged to be a sentry of sorrowful places, I choose not to drown in the sorrow of the locale."
+  },
+  "6235": {
+   "sources": 1,
+   "text": "It is good to see others who fight the Scourge in Stratholme, for it is here they are strongest.$B$BGreetings.  I am Aurius.  I was once a paladin of the Silver Hand, but like others whose faith wavered... I fell from grace.  The Scourge seduced me and nearly transformed me into a death knight!$B$BFinally sensing my peril, I fled to this chapel.  It is a sacred place, where the first paladin, Uther the Lightbringer, was ordained into the order of the Silver Hand."
+  },
+  "6273": {
+   "sources": 2,
+   "text": "I... I am badly injured... "
+  },
+  "6276": {
+   "sources": 1,
+   "text": "Listen, $r. Listen well...$B$BThe dragon riders came in the night, mounted atop the black flight. They struck fast and with deadly precision, taking young whelps - such as me - and escaping under the veil of darkness.$B$BI watched in horror as they used my brothers and sisters in their experiments. From our essence would be created the chromatic flight."
+  },
+  "6278": {
+   "sources": 1,
+   "text": "Nefarian had ordered that unsuitable subjects be destroyed immediately, but these retched beasts would not do so without first inflicting an 'ample' amount of torture.$B$BWhen we were thoroughly 'broken,' they would round up what remained and throw us to these thugs. Our bodies used as instruments in their sick game: thrown into the lava or worse; to the open and waiting arms of the bloodthirsty legion below."
+  },
+  "6280": {
+   "sources": 1,
+   "text": "You came along just as they were about to throw me to the fiends below - for that, I thank you. Perhaps, I - rather - we, of the blue flight, can assist you further?$B$BYou have come this far, $r, risked much. Will you go a ways further to battle Nefarian and his legion of Blackrock? "
+  },
+  "6295": {
+   "sources": 1,
+   "text": "How you doin' mon!"
+  },
+  "6345": {
+   "sources": 1,
+   "text": "The book tells of dragons uniting against another, more powerful dragon, named Deathwing. From what you can make out, the chromatic dragonflight had almost been unleashed upon the world. The Aspects were prepared.\r\n"
+  },
+  "6432": {
+   "sources": 1,
+   "text1": "The Emerald Circle strives to heal the wounded land of Felwood. Although the land is named for the very thing that has corrupted it, we hope that one day we will be able to eradicate the corruption from this land."
+  },
+  "6464": {
+   "sources": 1,
+   "text": "They hand the corpses to me, I toss them in the pit."
+  },
+  "6515": {
+   "sources": 1,
+   "text": "Well now $n, let's get to work on those cauldrons!  If you're going to collect the components we need, then get a vitreous focuser from me.  You'll need to have it on you to identify the necessary resources found on the Scourge that will turn those cauldrons.$B$BYou'll also need a dose of arcane quickener for the cauldrons.  It's not cheap, nor is it stable.  Once you have it, you'll only have thirty minutes to use it before it expires on you; be smart about buying it."
+  },
+  "6520": {
+   "sources": 1,
+   "text": "Based on the sample of the toxin you provided for us, we think you will need the following: an arcane quickener, six osseous agitators, and four pieces of runecloth.  With the vitreous focuser in tow, acquire the agitators from skeletal undead here in the Plaguelands!$B$BOnce you have these items, you should be able to load the counter agent into that cauldron."
+  },
+  "6521": {
+   "sources": 1,
+   "text": "Based on the sample of the toxin you provided for us, we think you will need the following: an arcane quickener, five somatic intensifiers, and and four pieces of runecloth.  With the vitreous focuser in tow, acquire the intensifiers from zombie or ghoul undead here in the Plaguelands!$B$BOnce you have these items, you should be able to load the counter agent into that cauldron."
+  },
+  "6522": {
+   "sources": 1,
+   "text": "Based on the sample of the toxin you provided for us, we think you will need the following: an arcane quickener, five somatic intensifiers, and and four pieces of runecloth.  With the vitreous focuser in tow, acquire the intensifiers from zombie or ghoul undead here in the Plaguelands!$B$BOnce you have these items, you should be able to load the counter agent into that cauldron."
+  },
+  "6642": {
+   "sources": 1,
+   "text1": "With the cauldrons breeched, we are now able to introduce the counter agent into the environment.  This should give the scourge a taste of their own medicine, as it were!$B$BCheck with Apothecary Dithers on information regarding the reagents needed to use in the cauldrons.  I will be handling all information reports on how we are doing overall in turning the plague against the Scourge!"
+  },
+  "6644": {
+   "sources": 2,
+   "text1": "Hello young $g Master:Mistress;. I am Eva Sarkhoff and this is my husband, Lucien. It is a pleasure to make your acquaintance."
+  },
+  "6646": {
+   "sources": 1,
+   "text1": "Certainly, $g sir:miss;. We were once servants of the house Barov: What is now known as the Scholomance.$B$BI was the head maid and Lucien was Master Barov's butler.$B$BWe had worked for the Barovs for decades, until...$B$B<Eva weeps.>"
+  },
+  "6648": {
+   "sources": 1,
+   "text1": "Oh it's just so horrible, $g sir:miss;. The house Barov was once full of life... full of splendor. The manor was the Barov's primary residence amidst their far reaching empire.$B$BLucien and I noticed that as the days progressed, the Barovs became depressed. Despondent. Paranoia and rage often overcame the master and missus. At night, we could hear the Barovs arguing in their chambers. From what we understood, their greed had 'broken the dam,' so to speak. "
+  },
+  "6650": {
+   "sources": 1,
+   "text1": "We suspect that in order to preserve their fortune and hold of the land - well past their lifespan - the Barovs made a deal with a powerful human mage named Kel'Thuzad.$B$B<Eva shudders.>$B$BFrom this deal sprang the school of necromancy: A place which bore the Cult of the Damned and would become their capital.$B$BAs each week passed, the house Barov became more and more decrepit...$B$BDark beings began to take residence in the various wings of the house. Upkeep became impossible... and disgusting."
+  },
+  "6652": {
+   "sources": 1,
+   "text1": "And go where? It was all that we knew; all that we had known and all that we would ever know.$B$BEventually, we lost contact with the Barovs and ultimately, were separated from the household. We knew not what happened to the other servants, only that there were screams. Tortured screams.$B$BKnowing that we had nowhere to go, Lucien and I were forced to hide in our quarters. During the day, when the school was relatively quiet, Lucien would sneak out to scrounge up food and drink."
+  },
+  "6654": {
+   "sources": 1,
+   "text1": "We did this for about six months and watched as the house went through horrifying changes. Foul monsters roamed through the manor at will. Dark cultists populated every inch with various paraphernalia relating to rituals and sacrifices. We knew that we could not hide much longer.$B$BAs expected, we were found and captured. They stripped us of all our clothes and laid us out inside a circle of blood. We sat there for days, naked and terrified."
+  },
+  "6656": {
+   "sources": 1,
+   "text1": "Restraints? There are things in this world far more restraining than bars and shackles, young $g master:mistress;. The undead surrounded us, constantly tormenting us with horrifying acts of depravity.$B$BFinally, he came. He introduced himself as Doctor Theolen Krastinov. We came to know him as 'The Butcher.'\r\n"
+  },
+  "6658": {
+   "sources": 1,
+   "text1": "We finally understood what the screams were from. The Butcher exposed us to pain that we did not know existed. He used us in countless experiments, attempting to devise a plague.$B$BThe days turned to weeks. We would have died on the first day had it not been for that cruel bastard keeping us alive through magical means."
+  },
+  "6660": {
+   "sources": 1,
+   "text1": "The Butcher would speak of 'the blood of innocents,' and his dark master, 'Kirtonos.' Of how he must appease his master.$B$BFinally, the beast was done with his experiments. We had been drained of all life. Our spirits shattered. The sweet embrace of death was upon us and we welcomed it with open arms. But in his infinite cruelty, the Butcher revived us from death's door.$B$BWe were to be kept alive and thrown to his ravenous ghouls. He laughed as he watched the fiends devour our flesh."
+  },
+  "6662": {
+   "sources": 1,
+   "text1": "We feel nothing. Our souls remain here, in limbo. We are unable to leave until our remains are found and spirits laid to rest."
+  },
+  "6869": {
+   "sources": 2,
+   "text": "Well met, friend.  I am Officer Garush, and I am a proud member of a world-wide organization known as the Argent Dawn.  Our cause is to fight swiftly and mercilessly against any element of evil that surfaces in Azeroth.  We are not a political body, nor do we ever wish to become one.  Our cause is singular, and to that end we call both the Horde and Alliance as friends - friends in the cause of stamping out evil!$B$BFor the Dawn, my $g brother : sister;!"
+  },
+  "6882": {
+   "sources": 2,
+   "text1": "Greetings, $c.  I am Miranda Breechlock - one of but a few authorized equipment and materiel quartermasters for the Dawn.$B$BAs you fight evil under our commission - all the while earning our respect and trust - you'll earn valor tokens from Duke Zverenhoff.  Tokens serve two purposes: use them to gain increased standing within our ranks, or use them as tender in acquiring special items.$B$BAs you improve your standing with the Dawn, you'll discover that more items will be made available to you."
+  },
+  "7057": {
+   "sources": 8,
+   "text": "The skinners usually take all their hides into Ironforge to dry out.  Why don't you head there and see if you can find one to train ye?",
+   "text1": "The skinners usually take all their hides into Ironforge to dry out.  Why don't you head there and see if you can find one to train ye?"
+  },
+  "7125": {
+   "sources": 1,
+   "text": "Hello, $c. I've set up camp here at the Bulwark to make my preparations for my journey into the Plaguelands. I've heard rumor that a great human wizard took up residency in Hearthglen not terribly long ago. He was commissioned by the Scarlet Crusade to fashion their warriors and hunters new bows and guns. It's said that he completed a remarkable weapon before the Crusade killed him.$B$BI guess their mistrust of the arcane has grown."
+  },
+  "7138": {
+   "sources": 1,
+   "text": "We Timbermaw can grant you safe passage through the hold, however, you must prove yourself worthy of our aid."
+  },
+  "7156": {
+   "sources": 1,
+   "text": "I trust the Light is with you, $n. Is there something that I can I help you with?",
+   "text1": "I trust the Light is with you, $n. Is there something that I can I help you with?"
+  },
+  "7162": {
+   "sources": 1,
+   "text": "I do what me can to train you in the priestly ways, if that what you be here for.",
+   "text1": "I do what me can to train you in the priestly ways, if that what you be here for."
+  },
+  "7164": {
+   "sources": 1,
+   "text": "What can this insignificant servant do for you, $n? Training perhaps?",
+   "text1": "What can this insignificant servant do for you, $n? Training perhaps?"
+  },
+  "7197": {
+   "sources": 4,
+   "text1": "The plaguelands are an excellent place to strike against the Scourge!"
+  },
+  "7214": {
+   "sources": 1,
+   "text": "Well met, $c. You may speak to me unless you have direct business with my mistress Magatha.$B$BI deal with most of her tasks for her so she can concentrate on more important matters. Perhaps there are some things we could discuss before you seek audience with her?"
+  },
+  "7216": {
+   "sources": 1,
+   "text": "Please, feel free to speak to me anytime, $n. You have served Magatha well. I am sure she will call upon you in the future."
+  },
+  "7217": {
+   "sources": 2,
+   "text": "Do not presume to speak to me as though you are my equal, $c. Sylvanas is my queen, and I will do as she bids.$B$BIf you do not show the proper respect, I assure you, we can find a more than suitable place for you in the Nether.$B$BBut there is no reason we cannot have words if you wish to aid the Dark Lady..."
+  },
+  "7218": {
+   "sources": 2,
+   "text": "All members of the Horde are equal in my eyes, $n. We have all suffered many burdens, and if it were not for wisdom and honor, then we would be no better than the Scourge or my people while our blood was tainted by the demon Mannoroth.$B$BIt is your duty to aid the Horde and to defend our way of life. But it is also your duty to know when quarter and compassion should be given to friend and foe alike.$B$BUnderstand this well. This is the new Horde, not some demon-spawned army who lack freewill."
+  },
+  "7228": {
+   "sources": 2,
+   "text": "Listen closely to what you are told and do not quickly trust, or distrust.  For even friends serve their own ends, $c.$B$BOur great Warchief knows this, and to prove that there are warlocks within the Horde who do not wish to destroy it from within or gain control over it, I have volunteered to aid our young leader in anyway I can."
+  },
+  "7257": {
+   "sources": 1,
+   "text": "Archibald who you look for.  He outside weapon merchant shop on inner ring of War Quarter."
+  },
+  "7260": {
+   "sources": 4,
+   "text": "It would be wise to explain to you the depths at which our enemies will go to to hide themselves under our noses.$B$BKnow this first and foremost: our enemy is the Shadow Council. No matter what task I give you, or who I ask you to act against, know that one simple fact.$B$BMany cults exist within the Council, but only to hide its actions against the foolish.$B$BGroups like the Burning Blade, the Argus Wake, and the Searing Blade are all tools of the Council. Consider them one and the same."
+  },
+  "7262": {
+   "sources": 2,
+   "text": "Ah, one of our own. It is good to see our numbers are growing so rapidly that I can no longer keep track of the faces of our members.$B$BThat fool Thrall thinks I am working hard to cleanse the image of warlocks and prove we are his servants. Idiot! The Burning Legion will make ash of this entire world after it drains it completely."
+  },
+  "7263": {
+   "sources": 2,
+   "text": "Naive fool. The Burning Blade IS the Shadow Council! There are many cults and organizations under the Council's rule, but all of them are just extensions of their will. I may lead the Burning Blade, but I am still just as much a pawn to the Council as you are to me!$B$BLook at the Searing Blade--most of them think they are becoming the next rising group of powerful warlocks that they will replace the Shadow Council."
+  },
+  "7264": {
+   "sources": 2,
+   "text": "Haha! Save for their leaders--the satyr, Bazzalan, and the warlock Jergosh--yes, all of them. That is why I constantly send Thrall's worshippers at them. It gives Thrall the impression that I am weeding out the evil in the bowels of his great city. The victory is in reality two-fold: kill Thrall's faithful and test the strength of those in the Searing Blade to see if they are truly worthy of joining me."
+  },
+  "7265": {
+   "sources": 2,
+   "text": "I will make it known to you. You are obviously already proving yourself in our ranks to become a lieutenant so quickly. Perhaps you can return to me later and I will have tasks for you. The council adores those skilled in the arcane, but servants of all kinds are always welcome, no matter their profession."
+  },
+  "7305": {
+   "sources": 3,
+   "text1": "These are dangerous times, adventurer. Walk lightly."
+  },
+  "7307": {
+   "sources": 1,
+   "text1": "Hello! What brings you to Winterspring? These cold and vast lands may seem dismal, but this is a place of many secrets..."
+  },
+  "7376": {
+   "sources": 2,
+   "text": "$g Hey there cutie, you looking for a ride to Grom'gol? I hear it gets mighty steamy down in those jungles, maybe I could join you for a short vacation, show you a real jungle cat. : Come, take a trip to the wonderful, gorgeous, tropical jungles of Stranglethorn. That's right, you too can be spending your time sunbathing by the crystal blue waters while I stand here in this unbearable heat with nothing to look at but my brother Frezza all day! Enjoy your trip!;",
+   "text1": "$g Hey there cutie, you looking for a ride to Grom'gol? I hear it gets mighty steamy down in those jungles, maybe I could join you for a short vacation, show you a real jungle cat. : Come, take a trip to the wonderful, gorgeous, tropical jungles of Stranglethorn. That's right, you too can be spending your time sunbathing by the crystal blue waters while I stand here in this unbearable heat with nothing to look at but my brother Frezza all day! Enjoy your trip!;"
+  },
+  "7377": {
+   "sources": 2,
+   "text": "Slip a little coin into the boss's hand and look what it gets ya. I love my job. Though, if I could find a way to get that little firecracker Snurk reassigned to this port....well, I can't imagine it any better. But I'm betting that you aren't here about my business practices. You're looking for the Zeppelin to Undercity, am I right? Well that's great, because it docks right here behind me. Oh and hey, if you see Snurk, put a good word in for me, would ya?",
+   "text1": "Slip a little coin into the boss's hand and look what it gets ya. I love my job. Though, if I could find a way to get that little firecracker Snurk reassigned to this port....well, I can't imagine it any better. But I'm betting that you aren't here about my business practices. You're looking for the Zeppelin to Undercity, am I right? Well that's great, because it docks right here behind me. Oh and hey, if you see Snurk, put a good word in for me, would ya?"
+  },
+  "7408": {
+   "sources": 1,
+   "text": "We have all been witness to terrible tragedies, but we must not let them drag us to despair.$B$BInstead, hold those memories close so that one day, we might find a reckoning."
+  },
+  "7460": {
+   "sources": 1,
+   "text": "Even within cold, stone walls such as the ones that shelter this town, one may find tranquility and peace.  In fact, you may find them everywhere you are... simply look inside yourself for such balance.",
+   "text1": "Even within cold, stone walls such as the ones that shelter this town, one may find tranquility and peace.  In fact, you may find them everywhere you are... simply look inside yourself for such balance."
+  },
+  "7488": {
+   "sources": 1,
+   "text": "This just happens to be your lucky day; I just completed Super-Seller 680's maintenance. There are tons of items for sell at great low-low prices. Go ahead and see for yourself... my brother Cork thinks his Vendor-Tron 1000 will out sell my bot."
+  },
+  "7504": {
+   "sources": 1,
+   "text": "I am the latest incarnation of automated vendors... we will rule the world one day... don't tell my boss that I am skimming money off his merchandise..."
+  },
+  "7534": {
+   "sources": 1,
+   "text": "I can teach you the finer points of Raptor Riding, provided you have enough gold to cover the lesson!",
+   "text1": "I can teach you the finer points of Raptor Riding, provided you have enough gold to cover the lesson!"
+  },
+  "7614": {
+   "sources": 1,
+   "text": "I am Ulysses Rackmore, captain of the Gallant.  And this is the log of the last few days of my doomed ship.$B$BWe were sailing to Feathermoon Stronghold with a shipment of supplies when naga stormed the sides of the Gallant.  We drove them back but we knew they'd return.  Fearing the loss of my most precious belongings, I steered the Gallant to an island off the coast of Desolace, one with old, night elf ruins.  And there I left my treasure chest."
+  },
+  "7620": {
+   "sources": 1,
+   "text": "Before the Scourge came, I had a great business.  I bought and sold everything.  Everything!$B$BAnd my prices were INSANE!$B$BJust ask anyone.  Anyone who's not dead."
+  },
+  "7652": {
+   "sources": 1,
+   "text": "What?",
+   "text1": "What?"
+  },
+  "7659": {
+   "sources": 1,
+   "text": "The spirits have guided you to me. How may I be of service?",
+   "text1": "The spirits have guided you to me. How may I be of service?"
+  },
+  "7710": {
+   "sources": 1,
+   "text": "Once, it is true, I was human. What might otherwise be a shortcoming works to our advantage, $n, for I know human weaknesses intimately."
+  },
+  "7743": {
+   "sources": 1,
+   "text1": "When I first saw the undead, I wept, for I could not imagine their horror and loneliness. The Earth Mother spoke to me then; she sang in my blood. And she told me, \"Save them.\""
+  },
+  "7829": {
+   "sources": 8,
+   "text": "Hmm... well, I can't help you quite yet! You have to learn the basics first. Why don't you go see Sprite Jumpsprocket in Stormwind!"
+  },
+  "7834": {
+   "sources": 8,
+   "text": "You can learn from me in time... but not yet! Why don't you start out by talking to Sprite Jumpsprocket to my right here. You can check in with me after you've gotten your feet wet!"
+  },
+  "7841": {
+   "sources": 1,
+   "text": "If there were just a few more hours in a day..."
+  },
+  "7918": {
+   "sources": 1,
+   "text1": "If I wasn't stuck here day in and day out, I would have attained the mastery required to train the likes of you! Unfortunately that's not the case. Go talk to Hgarth at the Sun Rock Retreat in the Stonetalon Mountains."
+  },
+  "7941": {
+   "sources": 1,
+   "text": "You have reached new heights in your path to mastery. Let us see if we can take you even further..."
+  },
+  "7961": {
+   "sources": 1,
+   "text1": "You like the rug? I killed and skinned the beast myself. May all the centaur fall as easily."
+  },
+  "8094": {
+   "sources": 2,
+   "text": "Greetings.  Our bats are well trained and fed.  You'll not find faster."
+  },
+  "8095": {
+   "sources": 7,
+   "text": "How may I be of service?"
+  },
+  "8096": {
+   "sources": 2,
+   "text": "Greetings, and welcome.  I am not very good at smiling, but trust me; I am happy to serve you."
+  },
+  "8111": {
+   "sources": 2,
+   "text": "My wind riders are trained to fly quickly through the hot Barrens air."
+  },
+  "8116": {
+   "sources": 7,
+   "text": "When mounted on the back of a wind rider, one sees that its reputation for strength and speed is well earned."
+  },
+  "8122": {
+   "sources": 6,
+   "text": "You haven't lived until you've looked down on the world from the back of a wind rider."
+  },
+  "8148": {
+   "sources": 1,
+   "text": "You need to learn from someone who knows more than I do. Go talk to Josef Gregorian in Undercity. Well, what are you still doing here?"
+  },
+  "8178": {
+   "sources": 1,
+   "text1": "You have worked your way up... time to see the boss. Go to Josef and tell him you are ready."
+  },
+  "8194": {
+   "sources": 1,
+   "text": "Good! I can tell that my efforts will not be wasted!"
+  },
+  "8202": {
+   "sources": 1,
+   "text": "You're doing very well in the art of tailoring, I must admit. Now, let's see how good you REALLY are..."
+  },
+  "8260": {
+   "sources": 1,
+   "text": "Through rigorous retraining I have had to break many students of all they had previously learned so that I might teach them anew.  The service I offer becomes increasingly difficult to perform each time it is done.  It is for that reason that it becomes increasingly expensive with each retraining.  Do you desire that I break you of the talents you have learned?",
+   "text1": "Through rigorous retraining I have had to break many students of all they had previously learned so that I might teach them anew.  The service I offer becomes increasingly difficult to perform each time it is done.  It is for that reason that it becomes increasingly expensive with each retraining.  Do you desire that I break you of the talents you have learned?"
+  },
+  "8263": {
+   "sources": 2,
+   "text": "If you desire, in addition to training, I have it within my power to erase the knowledge of your talents from your mind.  Be warned that every time you undergo this procedure the more difficult it is to perform, and therefore the more expensive it becomes.",
+   "text1": "If you desire, in addition to training, I have it within my power to erase the knowledge of your talents from your mind.  Be warned that every time you undergo this procedure the more difficult it is to perform, and therefore the more expensive it becomes."
+  },
+  "8309": {
+   "sources": 1,
+   "text": "The Shattered Hand has been able to place spies throughout the upper citadel of Blackrock. Though the information gathering process has been slow, we have made discoveries that cannot be ignored."
+  },
+  "8311": {
+   "sources": 1,
+   "text": "It would appear as if the influence of the Black Dragonflight had extended beyond the borders of the Burning Steppes and into the kingdom of Stormwind itself! The usurper has since been unmasked and ousted."
+  },
+  "8313": {
+   "sources": 1,
+   "text": "Indeed. The brood mother of the Black Dragonflight had used illusion and trickery to disguise herself as a member of the royal court. Worse yet, she had assumed control of the current Highlord of Stormwind, Bolvar Fordragon.$B$BIt is no wonder that such foolish military decisions had been made. The movement of the Alliance forces as of late had left us scratching our heads. We now understand that the Black Flight was attempting to divide the empire - destroy it from within."
+  },
+  "8315": {
+   "sources": 1,
+   "text": "<Thrall laughs.>$B$BSo much to learn still, $r.$B$BYou are too young to remember the wars and bloodshed of ages past. Too young to remember the burden of the curse carried by our people.$B$BOur position with the Alliance right now is a tenuous one. Skirmishes and smaller battles do take place, but there is peace - something our people have not known for millennia. Would you give this up and plunge us into the maw of chaos again but against a new foe? One that will not rest until we are all destroyed?"
+  },
+  "8317": {
+   "sources": 1,
+   "text": "No, $n, you did not. I do not fault you, however, as yours is a mind much like mine was as a youth: Impetuous, rebellious, and often without a single coherent thought! Traits I can no longer afford to express.$B$BEnough lamenting. $R, I have a task for you; one that you may not survive. "
+  },
+  "8319": {
+   "sources": 1,
+   "text": "<Thrall laughs.>$B$BNoted... Now pay attention, $n. The Black Dragonflight brood mother, Onyxia, has been flushed out from her position of power in Stormwind. She has escaped, fleeing to her lair in Dustwallow Marsh.$B$BShe cannot be allowed to live in such close proximity to our capital cities. We must strike before being struck!$B$BI want her destroyed, $n. "
+  },
+  "8344": {
+   "sources": 2,
+   "text": "We may have been suffering a drought but there's no shortage of meat! Care to browse my goods?"
+  },
+  "8406": {
+   "sources": 1,
+   "text": "You've come for training in order to pass it on to your pets?",
+   "text1": "You've come for training in order to pass it on to your pets?"
+  },
+  "8414": {
+   "sources": 1,
+   "text": "I only make my mounts available to those who are considered exalted to Orgrimmar and the Orcish race.  Go prove yourself to us, and I'll make my mighty wolves available for your inspection.",
+   "text1": "I only make my mounts available to those who are considered exalted to Orgrimmar and the Orcish race.  Go prove yourself to us, and I'll make my mighty wolves available for your inspection."
+  },
+  "8436": {
+   "sources": 1,
+   "text": "You need to be exalted with the orcs of Orgrimmar before I will teach you a riding skill, $c.",
+   "text1": "You need to be exalted with the orcs of Orgrimmar before I will teach you a riding skill, $c."
+  },
+  "8453": {
+   "sources": 2,
+   "text1": "As a mage, you are one of a select group that can conjure a portal to transport you back to this very place.  I can teach you if you are ready."
+  },
+  "8455": {
+   "sources": 1,
+   "text": "As a mage, you are one of a select group that can conjure a portal to transport you back to this very place.  I can teach you if you are ready."
+  },
+  "8694": {
+   "sources": 1,
+   "text": "If you're looking for information that the Cenarion Circle might have archived somewhere, then I'm the one to talk to.  Then again, you need to know what information you're looking for first before I can really help you.$B$BSee how that works?  Brilliant!"
+  },
+  "8695": {
+   "sources": 2,
+   "text": "Don't listen to the hearts of the world - the answer lies within.  You know the truth."
+  },
+  "8696": {
+   "sources": 1,
+   "text": "The past lives in these wastes, $c.  We must be careful to not awaken it."
+  },
+  "8810": {
+   "sources": 2,
+   "text": "Here to learn how to wield a new weapon, or just to waste my time?"
+  },
+  "8862": {
+   "sources": 2,
+   "text": "Heya mon.  You come right place learn how ta wield a new weapon."
+  },
+  "8873": {
+   "sources": 2,
+   "text": "I suppose you are here to be trained in the use of a new weapon?  Make it fast, I'm very busy!"
+  },
+  "9013": {
+   "sources": 4,
+   "text": "Greetings, $c. I am Rexxar, champion of the Horde, servant of Thrall, master to the beasts of the wilds."
+  },
+  "9015": {
+   "sources": 1,
+   "text1": "What is it you ask of the Blue Flight?"
+  },
+  "9017": {
+   "sources": 1,
+   "text": "Master Nesingwary has a big hunt ahead of him.  I find helping him prepare for a day in the jungle is much more relaxing than helping him ready for combat.  Although I do miss some of those glorious moments on the battlefield."
+  },
+  "9036": {
+   "sources": 2,
+   "text1": "Need some supplies?"
+  },
+  "9557": {
+   "sources": 2,
+   "text": "I can teach you fishing skills.",
+   "text1": "I can teach you fishing skills."
+  },
+  "9685": {
+   "sources": 1,
+   "text": "Cooking is a life long pursuit and I see we share the same passion!",
+   "text1": "Cooking is a life long pursuit and I see we share the same passion!"
+  },
+  "9697": {
+   "sources": 1,
+   "text": "Only the renowned Doctor Gregory Victor can improve your skill now.  He can be found in Arathi Highlands at Hammerfall.",
+   "text1": "Only the renowned Doctor Gregory Victor can improve your skill now.  He can be found in Arathi Highlands at Hammerfall."
+  },
+  "9819": {
+   "sources": 1,
+   "text": "Burninate's the name, smithin's my game."
+  },
+  "9841": {
+   "sources": 2,
+   "text1": "As long as those dwarves stay over there we'll have no trouble.  Where are you heading $n?"
+  },
+  "9865": {
+   "sources": 1,
+   "text": "What can I do for you $c?"
+  },
+  "9866": {
+   "sources": 1,
+   "text": "I'm going to stay here until I catch a 68 Pound Grouper!  You on the other hand want to fly off somewhere, am I right?"
+  },
+  "9926": {
+   "sources": 1,
+   "text": "Lard keep peace here. Lard also sell fish. Want fish?",
+   "text1": "Lard keep peace here. Lard also sell fish. Want fish?"
+  },
+  "9975": {
+   "sources": 1,
+   "text": "I've got all the cooking supplies you'll ever need, mon!"
+  },
+  "9977": {
+   "sources": 1,
+   "text": "If it's broke, Slagtree can fix it!"
+  },
+  "9978": {
+   "sources": 1,
+   "text1": "Mystical goods and commodities is my business, stranger."
+  },
+  "9979": {
+   "sources": 1,
+   "text": "Fishing is just so pleasant, mon. You know? I owe my state of bliss to my mentor, the greatest angler in the whole world - Nat Pagle. Have you heard of him, mon?$B$BIf you be looking for enlightenment, Nat Pagle be the one who gonna show you the way. "
+  },
+  "9981": {
+   "sources": 1,
+   "text": "Zul'jin shall return one day, $r. Mark my words. Until then, we all hold our positions and do what we can to keep the forest troll population intact.$B$BWith that said, as master huntsman of Revantusk Village, it is my responsibility to insure that the world around us is safe for habitation.$B$BThe beasts of this area must be kept in check.$B$BAre you looking for work?\r\n"
+  },
+  "10028": {
+   "sources": 1,
+   "text": "Welcome!  Welcome to Yebb Neblegear's Darkmoon Zoo Bizarre - a Trove of Living Legends and Mythical Oddities!  Enjoy your visit, friend!$B$BBut be mindful of what you touch!  These exhibits hold artifacts and beasts both dire and divine!  They might burn the wayward hand of an over-curious onlooker..."
+  },
+  "10037": {
+   "sources": 1,
+   "text": "Step right up, step right up! If you have tickets from the Darkmoon Faire you'd like redeemed, then just say so! You can redeem tickets in various denominations for wondrous and fantastic prizes. Don't be shy, give it a try!"
+  },
+  "10046": {
+   "sources": 1,
+   "text": "I have long known you'd seek me out, $n.$B$BEvery sentient being in this world is driven by the choices they make.  Choices begat further choices, and these in turn make someone who they are.  This is where your fortune is drawn from - who you are, and the choices you make.$B$BAre you ready to discover where your fortune lies?"
+  },
+  "10048": {
+   "sources": 1,
+   "text": "Very well then...$B$BYou have been tasked by your liege to guard his fields of corn from poachers and thieves.  One night on patrol, you stumble across a haggard man in thread-bare clothing stealing corn from the field.  You quickly confront him, and he immediately begs for his life.  He claims he is stealing the corn to feed his family since the lord of the land - your liege - demands too much in taxes.  Your liege is indeed known for his harsh taxes throughout the land.$B$BMake your choice.\r\n"
+  },
+  "10059": {
+   "sources": 1,
+   "text": "Faire's a coming!",
+   "text1": "Faire's a coming!"
+  },
+  "10062": {
+   "sources": 1,
+   "text": "Welcome to the Faire young one!   We have collected wonders from all over the world for your perusal.   Oh and please let me know if you manage to collect a set of the lesser darkmoon cards, as the master...I mean I would be keenly interested in them."
+  },
+  "10065": {
+   "sources": 1,
+   "text": "We have seeded Darkmoon Cards around the world to see if any worthy individuals could complete a set of any of the four suits.    If you manage to collect all eight cards of one of the suits we will reward you with one of the Greater Darkmoon cards that functions as a powerful trinket as well as a link to the Darkmoon Faire."
+  },
+  "10086": {
+   "sources": 1,
+   "text": "Your next choice awaits.$B$BYou alone have defeated a terrible beast that has been ravaging the countryside, taking its ear as a trophy.  You later learn that your liege had offered a reward for the beast's death, and that a kind but destitute knight who you know is trying to support a family by meager means claims the beast's kill as his own.  You have no real need for money yourself, but you know that the destitute knight is lying for his own personal gain.$B$BMake your choice.\r\n\r\n"
+  },
+  "10090": {
+   "sources": 1,
+   "text": "Your fortune is cast, $c.  For the next few hours, you will find your spirit in tune with your true nature.  Be careful, as your fortune - and your fate - are never as clear as you might think them to be.$B$BIf you would like a small glimpse of something to ponder in your future, by all means let me know.  I'd be happy to give you a written fortune, provided you have room in your inventory.  It is one drawn from the insight you have shown in answering my questions."
+  },
+  "10092": {
+   "sources": 1,
+   "text": "Here is your fortune, $n.  May it serve you well.\r\n"
+  },
+  "10093": {
+   "sources": 1,
+   "text": "The Darkmoon Faire is coming to town!  Don't miss it!"
+  },
+  "10095": {
+   "sources": 2,
+   "text": "The Darkmoon Faire is coming!  There is fun for children of ALL ages!  Come one, come all!"
+  },
+  "10123": {
+   "sources": 1,
+   "text1": "Welcome to the Darkmoon Faire, $c!$B$BMy name is Kerri Hicks and I'd shake your hand but I'm afraid I'd break it, because I'm the strongest woman alive!"
+  },
+  "10143": {
+   "sources": 1,
+   "text1": "Come and take a look at my wares while you still can.  We're here all week, and then we're off to some far off land."
+  },
+  "10159": {
+   "sources": 1,
+   "text": "Alas... I am sorry to say I cannot currently give you your fortune, as you have recently received a fortune reading from me.$B$BReturn to me several hours from when you first received your fortune.  The forces of Fate will have properly recalibrated themselves, and I will be able to see into your future."
+  },
+  "10162": {
+   "sources": 1,
+   "text": "Greetings.  I am Chronos - He Who Never Forgets.  My memory is without flaw, and exact to the most minor detail.$B$BTrust me."
+  },
+  "10164": {
+   "sources": 1,
+   "text": "Hello!  And welcome!  I'm afraid my booth is not open... many repairs are needed...$B$BBut I am still bound by blood oath to put a smile on your face.  So please, smile, or I must cut off my hand and consume no living flesh until it regenerates..."
+  },
+  "10168": {
+   "sources": 1,
+   "text1": "I can't find my pet frog, Jubjub.  She loves Dark Iron Ale, it's all she ever drinks, but can be so hard to get!  Now I'm out... and Jubjub must have run away to find more!$B$BI wish she would come back..."
+  },
+  "10174": {
+   "sources": 1,
+   "text": "These are dangerous times, $r.  An ancient evil is rising, and it cares not if you're Horde or Alliance."
+  },
+  "10268": {
+   "sources": 1,
+   "text": "If you have come to save the world then you have come to the right place. The faceless one - the Blood God, Hakkar - has been brought back into our world!"
+  },
+  "10475": {
+   "sources": 1,
+   "text": "Welcome to the Stranglethorn Fishing Extravaganza where each week we choose the finest fisherman to be the Master Angler!\r\n\r\nWhen the tournament is being held, schools of tastyfish will appear up and down the coast of Stranglethorn. While fishing, if your fishing bobber lands in a tastyfish school, then you will catch something from the school rather than the normal Stranglethorn fishing fare."
+  },
+  "10493": {
+   "sources": 1,
+   "text": "*Whirr* *CLANK*\r\n\r\nI have been instructed to accept high quality rare fish and return valuable Nat Pagle fishing accessories.   Fish Requested.\r\n\r\n*THUMP* *Buzz*\r\n"
+  },
+  "10520": {
+   "sources": 1,
+   "text": "Throm'ka $c!  Are you ready to fight for the Horde at Warsong Gulch?"
+  },
+  "10548": {
+   "sources": 2,
+   "text": "Heya Heya Heya!   If you want to test your fishing skills then I have just the place for you!   This Sunday we have a fishing tournament in Stranglethorn!\r\n\r\n"
+  },
+  "10564": {
+   "sources": 2,
+   "text": "$C, we have a great need for your help in Warsong Gulch against the Silverwing Sentinels.  And there is even greater honor and reputation with the Warsong Outriders to be gained as well!  Do you have the courage to enter battle?",
+   "text1": "$C, we have a great need for your help in Warsong Gulch against the Silverwing Sentinels.  And there is even greater honor and reputation with the Warsong Outriders to be gained as well!  Do you have the courage to enter battle?"
+  },
+  "10571": {
+   "sources": 1,
+   "text1": "Fishmaster Bassbait has had the waters here seeded with high quality tastyfish so he can have his weekly tournament.\r\n\r\nMe? I'm here to hand out the prizes! Whether you win or simply have a few tastyfish to spare, I'm your gal."
+  },
+  "10622": {
+   "sources": 1,
+   "text": "You can't teach an old dog new tricks.  At least that's what someone once told me.  Lucky for you, I've discovered it to be untrue.$b$bHowever, pets do tend to get resistant to the technique, and I need more food each time to keep them happy.  What that means is that you'll owe me more money the more times I untrain the same pet.$b$bNow then, would you like me to start untraining?",
+   "text1": "You can't teach an old dog new tricks.  At least that's what someone once told me.  Lucky for you, I've discovered it to be untrue.$b$bHowever, pets do tend to get resistant to the technique, and I need more food each time to keep them happy.  What that means is that you'll owe me more money the more times I untrain the same pet.$b$bNow then, would you like me to start untraining?"
+  },
+  "10649": {
+   "sources": 1,
+   "text": "A great evil stirs, $r. Can you feel it?$B$BBah! Of course you cannot. Hand me your armor and weapons and I shall renew their vigor."
+  },
+  "10687": {
+   "sources": 1,
+   "text1": "Greetings, $c.  Welcome to Cenarion Hold.  From here we will strike against the silithid where they're at their strongest.  I hope you've come to lend a hand."
+  },
+  "10753": {
+   "sources": 8,
+   "text": "Where would you like to fly to?",
+   "text1": "Where would you like to fly to?"
+  },
+  "10772": {
+   "sources": 1,
+   "text1": "Hello $c, and welcome to the Darkmoon Faire. There is so much to do here at the faire that it can be a little overwhelming for our first time visitors. That's why I'm here to help. Do you have any questions?"
+  },
+  "10774": {
+   "sources": 1,
+   "text1": "An excellent question! We have many things for sale here at the faire. If you are interested in food and drink, then head over to Stamp and Sylannia's booth. My favorite is the Darkmoon Special Reserve.\r\n\r\nIf you'd rather purchase something more exotic, then Lhara may have just the thing for you. She specializes in rarities from all over the world.\r\n\r\nAnd then there is Flik running around here somewhere. If you can grab him he sells balls for throwing and frogs to keep as pets.\r\n"
+  },
+  "10776": {
+   "sources": 1,
+   "text1": "Glad you asked. Darkmoon Faire Prize Tickets are our way of letting you help with the faire, and in return you can turn in your tickets for special prizes!\r\n\r\nTo get started you'll want to talk to Chronos, Kerri Hicks, Ringling and Yebb Nebblegear to see who you can best help. They always have something that needs doing to improve and expand our attractions.\r\n\r\nThen when you have enough tickets, speak with Gelvas Grimegate and he will give you a list of prizes to choose from.\r\n"
+  },
+  "10862": {
+   "sources": 1,
+   "text": "The war against the Horde has reached full tilt, $n.  This is a time of great need for the Alliance and it's quite necessary that all of us do our part to help."
+  },
+  "10863": {
+   "sources": 1,
+   "text": "War is upon us, $n.  It's time for every member of the Horde to answer the call and join the fight against the cowardly Alliance."
+  },
+  "11086": {
+   "sources": 1,
+   "text1": "I find the ocean floor to be very peaceful."
+  },
+  "11405": {
+   "sources": 2,
+   "text1": "The journal of Jandice Barov is filled with rantings and ravings about the undead. Towards the end of the book is what appears to be a tailoring pattern for the creation of a bag of some sort. Your understanding of tailoring is insufficient to decipher the pattern."
+  },
+  "11484": {
+   "sources": 1,
+   "text1": "Invention, my dear $c, is two percent bottled inspiration, four percent solar exposure, six percent chance of thunderstorms clearing by mid-afternoon, and ninety-three percent Rumplesnicker.$B$BWait, did that add to one hundred? I've got my notes around here somewhere."
+  },
+  "11862": {
+   "sources": 1,
+   "text": "Very clever how you got in here like that, $n.$B$BWhat? Surprised that I know your name? I'm a demon, that's what we do. I also know your true name, so you'd better buy something expensive."
+  },
+  "11863": {
+   "sources": 1,
+   "text": "Here for the rod? Or, maybe you're simply stocking up on runes?$B$BWait a minute! Are you just trying to offload a whole bunch of junk on me?! Curse my never-ending compulsion to buy, buy, buy!"
+  },
+  "11865": {
+   "sources": 1,
+   "text": "Can I show you what I have for sale?\r\n\r\n"
+  },
+  "11903": {
+   "sources": 4,
+   "text": "Thrall has shown great kindness in granting me sanctuary within his domain.  I do not wish to overstay my welcome, at any rate.  It would be a great dishonor if I brought any trouble to our leader."
+  },
+  "11905": {
+   "sources": 2,
+   "text": "Losing my life was a danger I had come to terms with.  Losing Ysida is something I cannot endure, even after my own death."
+  },
+  "11906": {
+   "sources": 4,
+   "text": "Greetings, friend!  Can I interest you in some ectoplasmic capacitors?  Or perhaps a nice omni-directional spectral assimilator? "
+  },
+  "11930": {
+   "sources": 3,
+   "text1": "I'll be fine for now, don't worry about me.  I'll find a way out of here once I've performed some cleansing rituals in this room.  Foul magic taints this place, $n."
+  },
+  "11969": {
+   "sources": 3,
+   "text": "I'm what you call a capitalist, $r."
+  },
+  "12152": {
+   "sources": 2,
+   "text": "I've got too much to do and not enough time to do it in, $r! Please, get out of my way.",
+   "text1": "I've got too much to do and not enough time to do it in, $r! Please, get out of my way."
+  },
+  "212752": {
+   "sources": 1,
+   "text": "Knowledge is both tool and weapon to those with the will to use it.",
+   "text1": "Knowledge is both tool and weapon to those with the will to use it."
+  },
+  "254676": {
+   "sources": 1,
+   "text": "Greetings, young $c."
+  },
+  "257508": {
+   "sources": 1,
+   "text": "We already have the winners for our contest, but Jang is willing to purchase any Tastyfish that you have fished up!\r\n\r\nThere is always next week for you to show off your angling skill!\r\n\r\nNow scram!"
+  },
+  "262590": {
+   "sources": 2,
+   "text": "What can I do for ya?"
+  },
+  "269460": {
+   "sources": 1,
+   "text": "The operation is expanding all the time! Say, maybe there's a job for you as head of security?",
+   "text1": "The operation is expanding all the time! Say, maybe there's a job for you as head of security?"
+  },
+  "269462": {
+   "sources": 1,
+   "text": "Dreams, mostly, the visions that come to me most nights. I saw strange worlds and wonderful machines, and I remembered them when I woke up. I followed my dreams, and made them real.",
+   "text1": "Dreams, mostly, the visions that come to me most nights. I saw strange worlds and wonderful machines, and I remembered them when I woke up. I followed my dreams, and made them real."
+  },
+  "269463": {
+   "sources": 1,
+   "text": "Ha! You think this is cool? You should see some of the other gadgets I have in my lab. This is not a mere radio, it's a device that allows me to control some of my creations remotely. I designed, built, and tooled it myself. It took me months of experimentation and refinement to get it working!",
+   "text1": "Ha! You think this is cool? You should see some of the other gadgets I have in my lab. This is not a mere radio, it's a device that allows me to control some of my creations remotely. I designed, built, and tooled it myself. It took me months of experimentation and refinement to get it working!"
+  },
+  "269614": {
+   "sources": 1,
+   "text": "<Nami is preoccupied, adjusting the viewfinder of the gigantic telescope.>",
+   "text1": "<Nami is preoccupied, adjusting the viewfinder of the gigantic telescope.>"
+  },
+  "276311": {
+   "sources": 3,
+   "text": "Impulse purchases are the most fun kind of purchases!",
+   "text1": "Impulse purchases are the most fun kind of purchases!"
+  },
+  "288470": {
+   "sources": 3,
+   "text": "Through knowledge, may we find salvation.",
+   "text1": "Through knowledge, may we find salvation."
+  },
+  "292961": {
+   "sources": 8,
+   "text": "Professions are divided between two main categories: primary and secondary.\r\n\r\nYou are limited to a maximum of two primary professions at a time. You can abandon your skill in a primary profession at any time; however, the wealth of knowledge you gathered for it will be lost. If you choose to return to your original profession, you will need to train from the basics and seek out recipes you previously acquired to refamiliarize yourself with them.\r\n\r\nSecondary professions do not have such a limit. These skills tend to err towards self-sufficiency with your basic survival needs. You are free to train any or all of these, but may find fewer opportunities to turn a profit.",
+   "text1": "Professions are divided between two main categories: primary and secondary.\r\n\r\nYou are limited to a maximum of two primary professions at a time. You can abandon your skill in a primary profession at any time; however, the wealth of knowledge you gathered for it will be lost. If you choose to return to your original profession, you will need to train from the basics and seek out recipes you previously acquired to refamiliarize yourself with them.\r\n\r\nSecondary professions do not have such a limit. These skills tend to err towards self-sufficiency with your basic survival needs. You are free to train any or all of these, but may find fewer opportunities to turn a profit."
+  },
+  "296783": {
+   "sources": 1,
+   "text": "The Dark Lady has put the challenge forth. Now it is up to the Royal Apothecary Society to develop a new plague. We shall bring Arthas and his wretched army to their knees."
+  },
+  "297468": {
+   "sources": 1,
+   "text": "Aka'Magos, outsider."
+  },
+  "299234": {
+   "sources": 1,
+   "text1": "Praise to the Banshee Queen, it isn't often I have visitors out here."
+  },
+  "299683": {
+   "sources": 8,
+   "text": "Hail and well met, traveler.$B$BI wish my arrival was met with good tidings but the realm of Dalaran is in need of aid from the kingdoms of the Alliance."
+  },
+  "299703": {
+   "sources": 8,
+   "text": "Unfortunately, the rumor of our plight is true. Disruptions to our leylines have unveiled a disturbance amongst the arcane forces of our city.\r\n\r\nWith Dalaran on the cusp of reopening its borders to our allies, we are in dire need of immediate solutions."
+  },
+  "299962": {
+   "sources": 1,
+   "text": "Well met"
+  },
+  "300665": {
+   "sources": 8,
+   "text1": "I'm in charge of Shen'dar Village operations, and there's a lot of things to keep track of around here. Between bandits, cultists, and other random incidents that pop up, keeping this village afloat is a lot of work."
+  },
+  "300702": {
+   "sources": 1,
+   "text1": "The clothcraft of the Shen'dorei is a harmonious imitation of the flowing, carefree currents of the winds. While the spirits have left us, and I know not when I may see them dance once more... I find great comfort in my art, if only as a distraction.\r\n\r\nI can teach you to work the cloth as well, if you'd like to learn?"
+  },
+  "300714": {
+   "sources": 1,
+   "text": "<The corpse lying before you is covered in scorches and burn marks. He seems to be clutching something in his hand.>",
+   "text1": "<The corpse lying before you is covered in scorches and burn marks. He seems to be clutching something in his hand.>"
+  },
+  "301833": {
+   "sources": 8,
+   "text1": "Something's wrong... where's the explosion?"
+  },
+  "301834": {
+   "sources": 8,
+   "text": "There won't be an explosion. The detonator I gave you was designed to fail."
+  },
+  "301835": {
+   "sources": 8,
+   "text1": "What? Why?"
+  },
+  "301836": {
+   "sources": 8,
+   "text": "SI:7 will take things from here. The forge and warship you liberated from the Defias have strategic value and we are taking control of them."
+  },
+  "301837": {
+   "sources": 8,
+   "text1": "You don't understand. That forge is poisoning the farms of Westfall! If it isn't destroyed, nothing will grow here for generations. You're risking a major famine!"
+  },
+  "301838": {
+   "sources": 8,
+   "text": "Thank you for your concern, elf, but this is now a Stormwind internal matter. Your help is no longer needed at this time."
+  },
+  "302214": {
+   "sources": 8,
+   "text": "The full story requires time that I suspect you do not have, so I will attempt to be brief.\r\n\r\nPerhaps the simplest way I can put it: these crystals are anchors. They can be used to permanently--well, so long as the crystals hold I suppose--bind something, someone, or even somewhere onto our plane of Azeroth. Prince Tortheldrin ordered the creation of similar pylons when he chose to bind the demon Immol'thar. Some of the Shen'dralar protested this decision and proposed a compelling alternative, but ultimately the prince was uninterested in debate and eager to silence dissent.\r\n\r\nI had an opportunity to study their design before it became too unsafe for me to stay within the city's walls and I fled back to Shen'dralas."
+  },
+  "302215": {
+   "sources": 8,
+   "text": "The proposed alternative to demonic entanglement was at odds with what Tortheldrin had already set in motion. Given that he was working with power that tends to cloud one's judgment, it's no surprise that his first instinct was to lash out.\r\n\r\nMost everyone who pushed back against his plans to summon and bind a demon were slain that day. Some escaped, including some of my own kin that stood in opposition to the prince, but I have yet to meet other survivors of that schism even after all these thousands of years."
+  },
+  "302860": {
+   "sources": 1,
+   "text1": "The centaur clans rule the wastes of Desolace. If united, they would be a terrible force. It is then good that the centaur clans are not united but instead bicker and war amongst themselves."
+  },
+  "303445": {
+   "sources": 1,
+   "text": "Greetings, traveler.",
+   "text1": "Greetings, traveler."
+  },
+  "303592": {
+   "sources": 1,
+   "text": "If you come bearing totems of the Desolace clans, then I am willing to trade."
+  },
+  "305021": {
+   "sources": 8,
+   "text": "You don't look like much, but something tells me you are right. I think I'll just sit here a bit longer. Thanks for the chat, stranger.",
+   "text1": "You don't look like much, but something tells me you are right. I think I'll just sit here a bit longer. Thanks for the chat, stranger."
+  },
+  "305124": {
+   "sources": 1,
+   "text1": "Come to trade with the Barkskin, have you?"
+  },
+  "305554": {
+   "sources": 1,
+   "text": "We are last of our kind. Barkskin still stand, with no rot like Deadwood. Yet same doom weigh on us. You folk think all furbolg foul.\r\n\r\nDoubt makes hearts hard. My kin strike at all who come near, in fear of tricks.\r\n\r\nBut, you may walk soft, show true, grow trust. Prove self strong. Then Barkskin call you friend, not foe.",
+   "text1": "We are last of our kind. Barkskin still stand, with no rot like Deadwood. Yet same doom weigh on us. You folk think all furbolg foul.\r\n\r\nDoubt makes hearts hard. My kin strike at all who come near, in fear of tricks.\r\n\r\nBut, you may walk soft, show true, grow trust. Prove self strong. Then Barkskin call you friend, not foe."
+  },
+  "305555": {
+   "sources": 1,
+   "text": "You must find way to show you both fight same side. Barkskin may strike now, but if you stay strong, you will find ways.\r\n\r\nDo not harm barkskin kin, or you lose all hope to make them friend.\r\n\r\nStart with Deadwood. They roam much of Hyjal. Deadwood are foe of pure furbolg kin. Slay them, and Barkskin see you true.",
+   "text1": "You must find way to show you both fight same side. Barkskin may strike now, but if you stay strong, you will find ways.\r\n\r\nDo not harm barkskin kin, or you lose all hope to make them friend.\r\n\r\nStart with Deadwood. They roam much of Hyjal. Deadwood are foe of pure furbolg kin. Slay them, and Barkskin see you true."
+  },
+  "306499": {
+   "sources": 1,
+   "text": "Hey, mon. You be speaking with Mor'vek, the first to tame a Venomhide Ravasaur. I've been keeping my methods a secret for quite some time, but now I be getting old. It's time to train others in the ways of the ravasaur, so that my legacy can continue to live on.\r\n\r\nIf you be wanting to learn the technique for yourself, I gotta warn ya', it is not easy. You must earn not just my respect, but the loyalty of the ravasaurs themselves."
+  },
+  "307136": {
+   "sources": 8,
+   "text": "This was once a part of Eldre'Thalas - the ancient city of my people that lies just over the southern mountains. Dire Maul, I believe it is commonly called these days. Perhaps you have heard of it.\r\n\r\nOver time, the elements have worn away at our marvelous structures and smothered our gardens. I yearn to return to the halls of Eldre'Thalas, but I am still haunted by memories of the past.\r\n\r\nFor now, I am content merely watching over these lands and reminiscing over what once was."
+  },
+  "309393": {
+   "sources": 1,
+   "text1": "I'm bored already."
+  },
+  "309569": {
+   "sources": 1,
+   "text1": "Orcs don't kill humans. Weapons do. And I make weapons."
+  },
+  "309779": {
+   "sources": 8,
+   "text": "No fights goin' on today, pal. The Horde and the Alliance are too busy killin' each other out in the fields when there's perfectly good coin to be made doin' that in my arena! Go figure.\r\n\r\nCome back when I get this place up and runnin'."
+  },
+  "309803": {
+   "sources": 1,
+   "text": "I have seen your kind, like folk that make their homes above ours. Our fight is with the Deadwood, not you, one of short-claws.",
+   "text1": "I have seen your kind, like folk that make their homes above ours. Our fight is with the Deadwood, not you, one of short-claws."
+  },
+  "309817": {
+   "sources": 1,
+   "text": "If you wish to learn, show us how you are here to help.",
+   "text1": "If you wish to learn, show us how you are here to help."
+  },
+  "309858": {
+   "sources": 1,
+   "text": "You won't find better equipment anywhere else!"
+  },
+  "310113": {
+   "sources": 1,
+   "text": "Mount Hyjal's woods and eyes have much to teach. We have more to learn, and you the same."
+  },
+  "310771": {
+   "sources": 8,
+   "text": "They are going to see somethin' really scary!"
+  },
+  "311268": {
+   "sources": 8,
+   "text": "In the northwestern mountain range of Azshara, due north of the Ruins of Eldarath, there is an old passage that leads into the heart of Blackmaw Hold.",
+   "text1": "In the northwestern mountain range of Azshara, due north of the Ruins of Eldarath, there is an old passage that leads into the heart of Blackmaw Hold."
+  },
+  "311269": {
+   "sources": 8,
+   "text": "The Blackmaw tribe holds this stronghold as their home. If you are journeying into northern Azshara, be on your guard, as the Blackmaw tribe is wary of all strangers as many of their kin have fallen to corruption and the animosity that we show them is returned by the Blackmaw as a measure of safety.",
+   "text1": "The Blackmaw tribe holds this stronghold as their home. If you are journeying into northern Azshara, be on your guard, as the Blackmaw tribe is wary of all strangers as many of their kin have fallen to corruption and the animosity that we show them is returned by the Blackmaw as a measure of safety."
+  },
+  "311861": {
+   "sources": 1,
+   "text": "What can these old bones do for you, $c? Perhaps you would like to hear of a troll legend?"
+  },
+  "313610": {
+   "sources": 8,
+   "text": "I'm inclined to agree. Despite our people coming together to survive the Great Sundering it seems as though the city was nonetheless doomed. How pedantic is it that its fall from grace would come from something so mundane as internal strife?\r\n\r\nMy loyalty was unquestionable in those days, but in the years since I've come to realize that the rebellion was the moment that we truly lost Prince Tortheldrin. Everything that came after is but a consequence of that wound upon his soul.\r\n \r\nFor my part, I try to avoid dwelling on the past, particularly my role in those events.\r\n\r\nTry as I might though... it still haunts me."
+  },
+  "313613": {
+   "sources": 8,
+   "text": "Celebrating my own life as I stare toward the mass grave of so many of my kin feels... selfish. Many among my order remain cloistered in Prince Tortheldrin's inner sanctum, I suspect to hide from their own guilt. Seeing the city from this perspective makes it difficult to avoid painful truths.\r\n\r\nI still count myself among the Shen'dralar, but these days I am long estranged from the library I once called home."
+  },
+  "313979": {
+   "sources": 1,
+   "text": "Once you have a true stake in the war between the Magram and the Gelkis, speak with me again. Until then, farewell, outsider."
+  },
+  "313982": {
+   "sources": 1,
+   "text": "An outsider approaches me?\r\n\r\nI doubt we have much to discuss, unless you are here to aid an old Kolkar."
+  },
+  "314543": {
+   "sources": 1,
+   "text1": "Dem great battles come an' go. Now alls we left wit be da pains o' war and da cleanup needed to make sure none of them scourge be creepin' towards us no longer."
+  },
+  "314587": {
+   "sources": 1,
+   "text": "The wild provides, but it also devours. Where do you tread?",
+   "text1": "The wild provides, but it also devours. Where do you tread?"
+  },
+  "314588": {
+   "sources": 1,
+   "text": "Barkskin survive because we honor the mountain, and heed what it says. Are you calm enough inside to listen?",
+   "text1": "Barkskin survive because we honor the mountain, and heed what it says. Are you calm enough inside to listen?"
+  },
+  "314765": {
+   "sources": 1,
+   "text": "Welcome to the Xizzix Asset Recovery Service! If you lost it, we probably found it! \r\n\r\nCheck my stock to see if we've recovered anything that you might have carelessly discarded and have since decided you just can't live without.",
+   "text1": "Welcome to the Xizzix Asset Recovery Service! If you lost it, we probably found it! \r\n\r\nCheck my stock to see if we've recovered anything that you might have carelessly discarded and have since decided you just can't live without."
+  },
+  "314852": {
+   "sources": 1,
+   "text": "It takes a well-trained mount to navigate Mount Hyjal's squalls."
+  },
+  "315466": {
+   "sources": 1,
+   "text": "There is more to put to rest. Conversations to have. Swords to lay down.",
+   "text1": "There is more to put to rest. Conversations to have. Swords to lay down."
+  },
+  "315614": {
+   "sources": 1,
+   "text1": "Every day it's the same thing: Pound this bar, grind this metal. One of these days I'd like a chance to use these axes and hammers in combat! Blacksmithing may be an honorable profession, but there's nothing to get the blood pumping like a real fight."
+  },
+  "316061": {
+   "sources": 1,
+   "text": "The removal of a venom so thick may seem impossible, like a tide that cannot be stemmed. But with gradual changes and daily effort, we will heal what has been scarred. Mount Hyjal will see growth where there have been burns and return to magnificent beauty and strength.",
+   "text1": "The removal of a venom so thick may seem impossible, like a tide that cannot be stemmed. But with gradual changes and daily effort, we will heal what has been scarred. Mount Hyjal will see growth where there have been burns and return to magnificent beauty and strength."
+  },
+  "316076": {
+   "sources": 1,
+   "text": "We paladins must earn our place amongst our Forsaken kin each day, lest we be judged as fanatics like the Scarlet Crusade. The light is not simply a tool of our foes, but a conduit for our righteous fury! It is in our devotion to the Dark Lady and the love of our home that we may channel the light to bring justice to our enemies.\r\n\r\nThe Banshee Queen keeps a close eye on us. Let her. She will see that our resolve shall never waver. We are Forsaken!"
+  },
+  "316103": {
+   "sources": 1,
+   "text": "All of Kalimdor gazes upon the peaks of Hyjal. With our guiding hands, we must ensure nature has these pristine snow-packed mountains to drink from for our future, as well.",
+   "text1": "All of Kalimdor gazes upon the peaks of Hyjal. With our guiding hands, we must ensure nature has these pristine snow-packed mountains to drink from for our future, as well."
+  },
+  "317087": {
+   "sources": 8,
+   "text": "Wanna join a battle out in Darkspear Islands?",
+   "text1": "Wanna join a battle out in Darkspear Islands?"
+  },
+  "317948": {
+   "sources": 1,
+   "text": "Only the most arrogant of fools would try to subjugate nature herself to the yoke of control.",
+   "text1": "Only the most arrogant of fools would try to subjugate nature herself to the yoke of control."
+  },
+  "318641": {
+   "sources": 1,
+   "text": "How do you do, fellow Dalaranian? Sure is a lotta ruckus today, eh?",
+   "text1": "How do you do, fellow Dalaranian? Sure is a lotta ruckus today, eh?"
+  },
+  "319820": {
+   "sources": 1,
+   "text1": "If you're looking for plate armor, mail armor or shields, I've got the finest in all of Undercity. Most of these pieces are made and repaired here locally, though some are scavenged.\r\n\r\nFeel free to browse."
+  },
+  "320568": {
+   "sources": 1,
+   "text": "Greetings.",
+   "text1": "Greetings."
+  },
+  "320921": {
+   "sources": 1,
+   "text": "The roots and ferns speak well of you, small one. Although I have many names, I answer to few. But you may call me Rethiel.$B$BAnd you must harken... for these lands weep from festered wounds, and I would charge you to heal them."
+  },
+  "320922": {
+   "sources": 1,
+   "text1": "You've likely heard that Dalaran is suffering from a magical outbreak, and all of our mages are too preoccupied maintaining the city's wards to effectively contain it.\r\n\r\nI'd do anything to protect my city, $r. Even consorting with the likes of you."
+  },
+  "321055": {
+   "sources": 3,
+   "text": "Greetings, $c.\r\n\r\nI can show you how to weave magic about yourself to change the appearance of your equipment, if you so desire. Do you wish to utilize my services?",
+   "text1": "Greetings, $c.\r\n\r\nI can show you how to weave magic about yourself to change the appearance of your equipment, if you so desire. Do you wish to utilize my services?"
+  },
+  "322129": {
+   "sources": 8,
+   "text": "The panel emits intense heat. The access point has a silvered bowl that is lined with soot and some blackened shards.",
+   "text1": "The panel emits intense heat. The access point has a silvered bowl that is lined with soot and some blackened shards."
+  },
+  "322132": {
+   "sources": 1,
+   "text": "Greetings, $c! I have but one goal: the cataloging and recording of all knowledge related to the history of Duskwood and Darkshire. Perhaps you could help me in my endeavor?",
+   "text1": "Greetings, $c! I have but one goal: the cataloging and recording of all knowledge related to the history of Duskwood and Darkshire. Perhaps you could help me in my endeavor?"
+  },
+  "322510": {
+   "sources": 3,
+   "text": "First drink's on me! The coin to pay for it, that is. On my hand. From you."
+  },
+  "324570": {
+   "sources": 8,
+   "text": "Excellent. Go to the font where arcane magic is at its strongest. In the absence of proper Highborne sorcerers walking the world freely once more it is your best bet of having the energy required to cleanse the globe after it has rotted for so long.\r\n\r\nI have nearly finished poring over the tome you brought me to finish the blade once you have it. Perhaps there is hope yet that we may witness this masterwork in its intended form."
+  },
+  "324693": {
+   "sources": 8,
+   "text": "The Night Dancer is here, untarnished by time! Curious. I suppose you came here seeking aid in restoring the Dawn Waker, then. Very well. For now, our interests align.\r\n\r\nMy subjects have safeguarded countless pages of knowledge here in the Athenaeum. Perhaps one exists detailing Eluvi'tor's construction that may be of aid. My Lorekeeper may assist with such inquiries--for a mortal such as yourself to pore over the tomes would take many lifetimes. Though he may need convincing; few are as gracious as I am to uninvited interlopers.\r\n\r\nDo so, and only then will I consult my own personal archive on what you seek."
+  },
+  "324740": {
+   "sources": 8,
+   "text": "Ah, the Arcanum of Binding! I thought it would be the cornerstone of the ritual to bind--never mind. Such knowledge would melt an inferior intellect.\r\n\r\nConnecting it to Luminarian's works... yes, it makes sense. How did we not see it before? He did not earn the title of Magesmith merely by his arcane acumen, notable as it was; each of his masterworks involves powerful magic running through the very fibres of the metal. Truly unparalleled craftsmanship!\r\n\r\nThe power to make what never was, mine..."
+  },
+  "324742": {
+   "sources": 8,
+   "text": "Silence, mortal. You would do well to know the punishment for interrupting the ruler of this kingdom.\r\n\r\nHow fortunate--I do possess the passage containing the ritual for the blade, taken from a series of... talks... I had with Luminarian many, many eons ago. The joy of seeing the shift in their eyes as they realize who they contend with. But I digress. It reads:\r\n\r\nAs night dances on, so must day wake\r\nTo rejoin one, its pair must await\r\nSo only pure of heart may wield\r\nBlade high or perfect dark must yield\r\n\r\nIn flames born of air it must be cast\r\nOnly then will the spirit bind last\r\n\r\n-L"
+  },
+  "324914": {
+   "sources": 2,
+   "text": "The ebb and flow of magic has been disrupted, of late. I hear that even the mages of Dalaran are perplexed. Is this disturbance arcane in nature, or are the elements themselves in unrest?",
+   "text1": "The ebb and flow of magic has been disrupted, of late. I hear that even the mages of Dalaran are perplexed. Is this disturbance arcane in nature, or are the elements themselves in unrest?"
+  },
+  "325026": {
+   "sources": 1,
+   "text": "What do you want?"
+  },
+  "325823": {
+   "sources": 1,
+   "text": "Welcome to Stormwind Keep, citizen."
+  },
+  "326949": {
+   "sources": 1,
+   "text": "I am Muln Earthfury of the Earthen Ring. What brings you before me today?"
+  },
+  "327773": {
+   "sources": 8,
+   "text": "<As you near this saber, it growls menacingly. Its long tail lashes behind it.\r\n\r\nIt bares its teeth while digging its nails into the soft earth. It would seem its temperament is as stormy as its namesake.\r\n\r\nIt gently sniffs the air around you, then after a moment, huffs. It seems impressed when you stand your ground.\r\n\r\nIt seems this saber senses your determination and approves. It will accept you as a worthy rider and champion, should you choose it.>"
+  },
+  "327777": {
+   "sources": 8,
+   "text1": "<The great cat stretches its long, nimble legs as you approach, making no sound with the motion.>"
+  },
+  "327778": {
+   "sources": 8,
+   "text1": "<The great cat stretches its long, nimble legs as you approach, making no sound with the motion.\r\n\r\nIt shakes its head, the armor on its body fitting it snugly so as to also be completely silent with its movements.\r\n\r\nIt watches you closely, as it flexes its sharp claws. This silent saber eyes you and sniffs the air around you.\r\n\r\nIn a slight bow it inclines its head toward you, impressed with all you have accomplished. It seems to have found you a worthy champion and rider should you choose it.>"
+  },
+  "327780": {
+   "sources": 8,
+   "text1": "<As you approach, the saber turns its great head to regard you.\r\n\r\nThrough the glowing visor of its helm, you can feel its piercing eyes evaluating you. It stands stock-still, the rustling of its fur in the gentle Teldrassil wind being the only movement. It almost seems as if it can sense how you have grown, and all the adventures and trials you have overcome.\r\n\r\nAfter a long moment, it lets out a low growl and inclines its armored head.\r\n\r\nIt would appear this saber has accepted you as both a stalwart champion and confident rider should you choose it.>"
+  },
+  "327782": {
+   "sources": 8,
+   "text": "<As you walk up to this strider, its tailpipes glimmer and release slightly less dense gas than the ones nearest to it. You hear a whirring sound as it seems to recalibrate its settings in your presence. The tag on the mechanostrider reads:\r\n\r\nMecha-Titanium Eco-strider 9000! Now with elongated wing shields and eco-friendly tailpipe dampers.>"
+  },
+  "327783": {
+   "sources": 8,
+   "text": "<The tag on the mechanostrider reads:\r\n\r\nH4z4rd Flashdasher 3X 4000. Now with new radiation sensors, and decontamination misters!>"
+  },
+  "327784": {
+   "sources": 8,
+   "text": "<This strider swivels its head to regard you. A small light on its tailpipe lights up and blinks as you near, then the vents on its neck and legs open to emit a faint mist. The tag on the mechanostrider reads:\r\n\r\nH4z4rd Flashdasher 3X 4000. Now with new radiation sensors, and decontamination misters!>"
+  },
+  "327788": {
+   "sources": 8,
+   "text": "<As you walk up to this ram, it watches you with interest before lowering its head and pointing its horns at you. It gazes steadily at you for a long moment with a challenging snort, then relaxes as recognition flickers in its eyes.\r\n\r\nIt snorts and shakes the snow from its armored head; its thick ram horns gleam with new nicks and dents from all of the battles it has fought and won since you last met.\r\n\r\nThis fierce ram seems to sense your determination and approves. It will accept you as its rider and champion.>"
+  },
+  "327796": {
+   "sources": 8,
+   "text": "<The raptor turns to fix you with two vibrant orange eyes.>"
+  },
+  "327799": {
+   "sources": 8,
+   "text": "<Upon walking up to this kodo, it stands tall and proud next to its kin. Its strong legs cause the earth to shake slightly as it stamps them into the ground. The kodo grunts happily when you near.\r\n\r\nIt would seem this once timid kodo has found its confidence and is proud of both its strength and fearlessness.\r\n \r\nIt is clear your presence here excites it, and it would be proud to bear you into the grand world as its rider and champion.>"
+  },
+  "327800": {
+   "sources": 8,
+   "text": "<As you near this kodo, it swivels its powerful neck to regard you, staring you down with keen eyes from under its helmet. It would seem the passage of time has done little to temper its brave and challenging nature.\r\n\r\nLong thick scars run the length of its hide and horn. It is clear in your time apart it has become victorious in every battle it has entered against both friend and foe.\r\n\r\nAs it sizes you up, it relaxes when you don't back down. It seems impressed by your bravery and foes and feats you have overcome in your long journey. It would be proud to bear you as its champion and rider.>"
+  },
+  "327801": {
+   "sources": 8,
+   "text": "<Nearing this strider, you notice the bird tapping its talons against the moist soil. It stills as you near, perhaps sensing a familiarity about you.\r\n\r\nIt lets out a soft warble as it regards you, clearly curious about you and the things you have seen since you parted. It seems impressed by all the challenges you have surmounted and the long journey you have been on to get here.\r\n\r\nThis gentle-natured strider seems fond of you and will happily bear you as its champion and rider.>"
+  },
+  "327802": {
+   "sources": 8,
+   "text": "<As you approach this strider, the creature lets out a warble and almost seems to bounce with excitement as it recognizes you from before. Even though this strider has matured, it seems it has kept its coloration from the time it was a hatchling, which is unusual.\r\n\r\nIt stills its agitated movements and fixes you with its golden eyes. After a moment it lets out a gentle warble, clearly impressed at your ability to overcome all that has stood in your path thus far.\r\n\r\nAfter a moment it gently clacks its beak at you, letting out a few more soft warbles. It seems this strider is impressed by your determination and will bear you as its champion and rider.>"
+  },
+  "327803": {
+   "sources": 8,
+   "text": "<As you near this strider it fixes you with golden eyes, and after a moment it lets out a familiar warble.\r\n\r\nThis strider has seen more combat since you parted; its legs and beak bear the marks of battle, and its armor shows wear under the polish.\r\n\r\nIt would seem this adventurous strider approves of you and would delight in traveling to new worlds with you as its champion and rider.>"
+  },
+  "327804": {
+   "sources": 8,
+   "text": "<Even through the visor on its helm, you can feel its gaze as it studies you.>",
+   "text1": "<The wolf turns its head to regard you as you draw near. Even through the visor on its helm, you can feel its gaze as it studies you. It sniffs you gently, and after a moment lets out a low but not unfriendly growl in recognition. \r\n\r\n \r\nIt stands up straighter, seemingly to show off the heavy armor adorning its body. The freshly polished metal gleams, even under a coat of Durotar dust kicked up by the hot winds. \r\n\r\nSomething within you stirs and you sense that this wolf approves of your bravery and would be proud to bear you as its friend and rider.>"
+  },
+  "327805": {
+   "sources": 8,
+   "text": "<As you approach this wolf it shakes its great head; its armor glints gently against its ashen fur.>"
+  },
+  "327806": {
+   "sources": 8,
+   "text": "<The wolf stands tall and strong, even with the added weight of the armor.>",
+   "text1": "<Just as the freshly hewed timbers of a cedar tree fade from red to grey, so too has this timber wolf's fur changed with maturity. Its once boisterous personality is focused, and it stands tall and strong, even with the added weight of the armor. \r\n \r\nIts long tail still wags in familiarity as you approach and lets out a knowing whine. Through the glowing enchantment of the helmet's visor, you see its eyes shine with determination; its thirst for adventure is undiminished. \r\n\r\nAfter a moment it lets out an excited growl. You get the sense that this wolf admires your adventurous spirit and is impressed by all the challenges you have surmounted. It would gladly accept you as a rider and companion.>"
+  },
+  "327809": {
+   "sources": 8,
+   "text": "Oh aye, up in the back of the tavern there's a visitor from Aerie Peak who can probably help you with spiritual guidance or whatever it is that shamans do. Ingol? Ir... Ingrid! That was her name, Ingrid.",
+   "text1": "Oh aye, up in the back of the tavern there's a visitor from Aerie Peak who can probably help you with spiritual guidance or whatever it is that shamans do. Ingol? Ir... Ingrid! That was her name, Ingrid."
+  },
+  "328220": {
+   "sources": 8,
+   "text": "Ah, need a wee trim do ye? It's been a bit fer me as well. I might head that way after my shift!\r\n\r\nYe can find the barber northwest from the entrance to Ironforge.",
+   "text1": "Ah, need a wee trim do ye? It's been a bit fer me as well. I might head that way after my shift!\r\n\r\nYe can find the barber northwest from the entrance to Ironforge."
+  },
+  "328221": {
+   "sources": 8,
+   "text": "Not to worry, the barbershop just northwest from the entrance to Ironforge.\r\n\r\nThey'll have ye looking sharp in no time!",
+   "text1": "Not to worry, the barbershop just northwest from the entrance to Ironforge.\r\n\r\nThey'll have ye looking sharp in no time!"
+  },
+  "328240": {
+   "sources": 8,
+   "text": "Ah, are you looking perhaps to change your markings, or prepare for a hunt? There is no better place.\r\n\r\nYou will find the barber in the Tradesman's Terrace, near the auction house.",
+   "text1": "Ah, are you looking perhaps to change your markings, or prepare for a hunt? There is no better place.\r\n\r\nYou will find the barber in the Tradesman's Terrace, near the auction house."
+  },
+  "328241": {
+   "sources": 8,
+   "text": "One must take care of themselves before entering the temple. Do stop by the barber, you will find them at the Tradesman's Terrace.",
+   "text1": "One must take care of themselves before entering the temple. Do stop by the barber, you will find them at the Tradesman's Terrace."
+  },
+  "328287": {
+   "sources": 8,
+   "text": "Horns need sharpening, hm? You will find a goblin who can aid you on the lowest section of the central bluff.",
+   "text1": "Horns need sharpening, hm? You will find a goblin who can aid you on the lowest section of the central bluff."
+  },
+  "328288": {
+   "sources": 8,
+   "text": "Look on the lower rise opposite the auctioneers if you would like to get your mane trimmed.",
+   "text1": "Look on the lower rise opposite the auctioneers if you would like to get your mane trimmed."
+  },
+  "328594": {
+   "sources": 8,
+   "text": "<The haggard-looking man mutters to himself incoherently.>",
+   "text1": "<The haggard-looking man mutters to himself incoherently.>"
+  },
+  "328596": {
+   "sources": 8,
+   "text": "Huh? What...? Yes... Yes... escaped. I have escaped. Yes... I... I am the King of Stormwind! Varian Wrynn!",
+   "text1": "Huh? What...? Yes... Yes... escaped. I have escaped. Yes... I... I am the King of Stormwind! Varian Wrynn!"
+  },
+  "328598": {
+   "sources": 8,
+   "text": "What? How dare you! I... well yes of course I am!\r\n\r\nI am, aren't I? Rupert... my good man Rupert... he swore his oath of fealty to me through the cell doors. Pledged himself to me for all of time, he did! I must be the king!\r\n\r\nYes... yes of course. I am Rupert. Wait, no... I am the king! Rupert is my man. A very good man.",
+   "text1": "What? How dare you! I... well yes of course I am!\r\n\r\nI am, aren't I? Rupert... my good man Rupert... he swore his oath of fealty to me through the cell doors. Pledged himself to me for all of time, he did! I must be the king!\r\n\r\nYes... yes of course. I am Rupert. Wait, no... I am the king! Rupert is my man. A very good man."
+  },
+  "328600": {
+   "sources": 8,
+   "text": "Ah yes. Rupert. My good man, Rupert. He... helped me escape, you see. He distracted the naga while I climbed up on that cliff. Then, I jumped to freedom. Yes, I did.\r\n\r\nThen, the naga hit me... oh she hit me so very hard. Told me I needed to tell them which way the king went...\r\n\r\n I... wait, no, I got away... It was Rupert that was caught. I slipped from the cliffs, into the waters below. I... wait... there was so much blood. Then... darkness.",
+   "text1": "Ah yes. Rupert. My good man, Rupert. He... helped me escape, you see. He distracted the naga while I climbed up on that cliff. Then, I jumped to freedom. Yes, I did.\r\n\r\nThen, the naga hit me... oh she hit me so very hard. Told me I needed to tell them which way the king went...\r\n\r\n I... wait, no, I got away... It was Rupert that was caught. I slipped from the cliffs, into the waters below. I... wait... there was so much blood. Then... darkness."
+  },
+  "328602": {
+   "sources": 8,
+   "text": "The naga... the witch. She smelled of brine and rot... she caused me... such pain. Oh, my liege... you fell so far... the rocks below...\r\n\r\nWait... no, I fell so far. I... escaped... I...\r\n\r\n<The man turns away, returning to his incoherent ramblings.>",
+   "text1": "The naga... the witch. She smelled of brine and rot... she caused me... such pain. Oh, my liege... you fell so far... the rocks below...\r\n\r\nWait... no, I fell so far. I... escaped... I...\r\n\r\n<The man turns away, returning to his incoherent ramblings.>"
+  },
+  "329302": {
+   "sources": 8,
+   "text": "Hidden within their impregnable stronghold of Ironforge mountain, they rarely ventured beyond the wintry peaks of Dun Morogh."
+  },
+  "329312": {
+   "sources": 8,
+   "text": "Ruled by the child king Anduin Wrynn, the people of Stormwind remain steadfast in their commitment to the Grand Alliance."
+  },
+  "329336": {
+   "sources": 8,
+   "text": "Scattered across the lands, the wandering tribes were united only by their common hatred for their sworn enemy--the marauding centaur."
+  },
+  "329343": {
+   "sources": 8,
+   "text": "The vicious trolls that populate the numerous jungle isles of the South Seas are renowned for their cruelty and dark mysticism."
+  },
+  "329728": {
+   "sources": 8,
+   "text": "<The Wild God lying motionless before you is transparent and incorporeal, as if he is simply... fading away. He shifts slightly as you approach, its glassy eyes following your movement weakly.>"
+  },
+  "329730": {
+   "sources": 8,
+   "text": "Step back, mortal. I will channel magic so that you may see what I saw..."
+  },
+  "329731": {
+   "sources": 8,
+   "text": "No, Ve'han! Do not do this! You are betraying your oath as a protector of the mountain!"
+  },
+  "329732": {
+   "sources": 8,
+   "text": "Oaths are meaningless if those we serve betray us! Know this before you die, lesser god. Our Pact is strong. We will reclaim what was stolen from us!"
+  },
+  "329733": {
+   "sources": 8,
+   "text": "Wait, no... stop... AGGGHHHHHH!"
+  },
+  "329734": {
+   "sources": 8,
+   "text": "Yes... I can feel it. The power! I can feel the ancient power returning. I am... invincible!"
+  },
+  "329735": {
+   "sources": 8,
+   "text": "I have never seen magic such as this. He absorbed that demigod's power. Invincible indeed..."
+  },
+  "329736": {
+   "sources": 8,
+   "text": "Even a lesser Wild God contains a font of immense energy. No mortal should have this power."
+  },
+  "329737": {
+   "sources": 8,
+   "text": "Return to Starblaze and tell him what you've learned, little mortal."
+  },
+  "329738": {
+   "sources": 8,
+   "text1": "As soon as I recover I will take flight for the summit. If I am able, I will find out what became of the other Wild Gods there. Be well, $n."
+  },
+  "329786": {
+   "sources": 8,
+   "text1": "<Jereman fall silent for a long moment bows her head.>  \r\n\r\nVelician. She was one of the few on this mountain that was a constant voice of reason. One that always sought to find answers when questions arose. I suspect she caught on to the cult long before any of us and went to investigate herself. Which is probably what ultimately led to her demise. \r\n\r\nI... do not know if her spirit will be in the Dream. I do not know what happens to those once their power is taken. I hope she heals and is able to remanifest herself as the rest of us do when we die."
+  }
+ }
+}

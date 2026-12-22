@@ -1,0 +1,1109 @@
+{
+ "source": "Wowhead",
+ "checked": "2026-12-22",
+ "specs": {
+  "warrior-fury": {
+   "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/stat-priority-pve-dps",
+   "updated": "2026-12-19",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Perícia com Arma até 305",
+      "Chance de Acerto até 8%",
+      "Especialização",
+      "Chance de Acerto Crítico",
+      "Força",
+      "Agilidade",
+      "Vigor"
+     ],
+     "en": [
+      "Weapon Skill until 305",
+      "Hit Chance until 8%",
+      "Expertise",
+      "Critical Strike Chance",
+      "Strength",
+      "Agility",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "paladin-holy": {
+   "url": "https://www.wowhead.com/forever/guide/classes/paladin/holy/stat-priority-pve-healer",
+   "updated": "2026-12-06",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Poder de Cura",
+      "Intelecto",
+      "Acerto Crítico",
+      "Espírito = Mp5"
+     ],
+     "en": [
+      "Healing Power",
+      "Intellect",
+      "Critical Strike",
+      "Spirit = Mp5"
+     ]
+    }
+   ]
+  },
+  "hunter-beast-mastery": {
+   "url": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/stat-priority-pve-dps",
+   "updated": "2026-12-13",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "% Chance de Acerto até 8%",
+      "% Chance de Acerto Crítico",
+      "% Aceleração",
+      "Agilidade",
+      "Intelecto",
+      "Poder de Ataque (à distância)",
+      "Espírito",
+      "Vigor"
+     ],
+     "en": [
+      "% Hit Chance until 8%",
+      "% Critical Strike Chance",
+      "% Haste",
+      "Agility",
+      "Intellect",
+      "(Ranged) Attack Power",
+      "Spirit",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "hunter-marksmanship": {
+   "url": "https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/stat-priority-pve-dps",
+   "updated": "2026-12-17",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "% Chance de Acerto até 8%",
+      "% Chance de Acerto Crítico",
+      "% Aceleração",
+      "Agilidade",
+      "Intelecto",
+      "Poder de Ataque (à distância)",
+      "Espírito",
+      "Vigor"
+     ],
+     "en": [
+      "% Hit Chance until 8%",
+      "% Critical Strike Chance",
+      "% Haste",
+      "Agility",
+      "Intellect",
+      "(Ranged) Attack Power",
+      "Spirit",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "warrior-protection": {
+   "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/stat-priority-pve-tank",
+   "updated": "2026-11-21",
+   "speculative": false,
+   "lists": [
+    {
+     "h": {
+      "pt": "Prioridade defensiva",
+      "en": "Defensive priority"
+     },
+     "pt": [
+      "Vigor",
+      "Defesa até 440",
+      "Armadura",
+      "Agilidade",
+      "Defesa acima de 440",
+      "Aparar",
+      "Esquiva",
+      "Valor de Bloqueio",
+      "Especialização (6,5%) — limite inicial",
+      "Chance de Bloqueio",
+      "Poder de Ataque/Força",
+      "Acerto (8%) — limite corpo a corpo",
+      "Crítico",
+      "Especialização (14%) — limite máximo",
+      "Aceleração"
+     ],
+     "en": [
+      "Stamina",
+      "Defense until 440",
+      "Armor",
+      "Agility",
+      "Defense after 440",
+      "Parry",
+      "Dodge",
+      "Block Value",
+      "Expertise (6.5%) — Soft Cap",
+      "Block Chance",
+      "Attack Power/Strength",
+      "Hit (8%) — Melee Cap",
+      "Crit",
+      "Expertise (14%) — Hard Cap",
+      "Haste"
+     ]
+    },
+    {
+     "h": {
+      "pt": "Prioridade equilibrada",
+      "en": "Balanced priority"
+     },
+     "pt": [
+      "Especialização (6,5%) — limite inicial",
+      "Vigor",
+      "Acerto (8%) — limite corpo a corpo",
+      "Especialização (14%) — limite máximo",
+      "Crítico",
+      "Armadura",
+      "Agilidade",
+      "Valor de Bloqueio",
+      "Poder de Ataque/Força",
+      "Defesa até 440",
+      "Aceleração",
+      "Defesa acima de 440",
+      "Aparar",
+      "Esquiva",
+      "Chance de Bloqueio"
+     ],
+     "en": [
+      "Expertise (6.5%) — Soft Cap",
+      "Stamina",
+      "Hit (8%) — Melee Cap",
+      "Expertise (14%) — Hard Cap",
+      "Crit",
+      "Armor",
+      "Agility",
+      "Block Value",
+      "Attack Power/Strength",
+      "Defense until 440",
+      "Haste",
+      "Defense after 440",
+      "Parry",
+      "Dodge",
+      "Block Chance"
+     ]
+    },
+    {
+     "h": {
+      "pt": "Prioridade ofensiva",
+      "en": "Offensive priority"
+     },
+     "pt": [
+      "Especialização (6,5%) — limite inicial",
+      "Acerto (8%) — limite corpo a corpo",
+      "Especialização (14%) — limite máximo",
+      "Crítico",
+      "Poder de Ataque/Força",
+      "Vigor (ainda precisa sobreviver)",
+      "Aceleração",
+      "Agilidade",
+      "Valor de Bloqueio",
+      "Defesa antes de 440",
+      "Armadura",
+      "Defesa acima de 440",
+      "Aparar",
+      "Esquiva",
+      "Chance de Bloqueio"
+     ],
+     "en": [
+      "Expertise (6.5%) — Soft Cap",
+      "Hit (8%) — Melee Cap",
+      "Expertise (14%) — Hard Cap",
+      "Crit",
+      "Attack Power/Strength",
+      "Stamina (Still need to survive)",
+      "Haste",
+      "Agility",
+      "Block Value",
+      "Defense before 440",
+      "Armor",
+      "Defense after 440",
+      "Parry",
+      "Dodge",
+      "Block Chance"
+     ]
+    }
+   ],
+   "default": 1,
+   "byBuild": {
+    "w0": 1,
+    "w1": 1,
+    "w2": 2,
+    "w3": 2
+   }
+  },
+  "rogue-assassination": {
+   "url": "https://www.wowhead.com/forever/guide/classes/rogue/assassination/stat-priority-pve-dps",
+   "updated": "2026-12-02",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Chance de Acerto até 8% (limite das habilidades)",
+      "Especialização até 6,5%",
+      "Perícia com Arma até 308",
+      "Acerto até 17% (limite dos venenos)",
+      "Agilidade",
+      "Chance de Acerto Crítico",
+      "Aceleração",
+      "Força",
+      "Poder de Ataque",
+      "Vigor"
+     ],
+     "en": [
+      "Hit Chance until 8% (Ability cap)",
+      "Expertise to 6.5%",
+      "Weapon skill to 308",
+      "Hit to 17% (Poison cap)",
+      "Agility",
+      "Critical Strike Chance",
+      "Haste Rating",
+      "Strength",
+      "Attack Power",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "rogue-combat": {
+   "url": "https://www.wowhead.com/forever/guide/classes/rogue/combat/stat-priority-pve-dps",
+   "updated": "2026-12-02",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Chance de Acerto até 8% (limite das habilidades)",
+      "Especialização até 6,5%",
+      "Perícia com Arma até 308",
+      "Acerto até 17% (limite dos venenos)",
+      "Agilidade",
+      "Chance de Acerto Crítico",
+      "Aceleração",
+      "Força",
+      "Poder de Ataque",
+      "Vigor"
+     ],
+     "en": [
+      "Hit Chance until 8% (Ability cap)",
+      "Expertise to 6.5%",
+      "Weapon skill to 308",
+      "Hit to 17% (Poison cap)",
+      "Agility",
+      "Critical Strike Chance",
+      "Haste Rating",
+      "Strength",
+      "Attack Power",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "paladin-retribution": {
+   "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/stat-priority-pve-dps",
+   "updated": "2026-11-23",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Chance de Acerto (1%)",
+      "Especialização (1%)",
+      "Acerto Crítico (1%)",
+      "Aceleração (1%)",
+      "Perícia com Arma (+1)",
+      "DPS da Arma (+1)",
+      "Força",
+      "Dano Mágico",
+      "Agilidade",
+      "Intelecto",
+      "Poder de Ataque",
+      "Penetração Mágica",
+      "Vigor"
+     ],
+     "en": [
+      "Hit Chance (1%)",
+      "Expertise (1%)",
+      "Critical Strike (1%)",
+      "Haste (1%)",
+      "Weapon Skill (+1)",
+      "Weapon DPS (+1)",
+      "Strength",
+      "Spell Damage",
+      "Agility",
+      "Intellect",
+      "Attack Power",
+      "Spell Piercing",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "paladin-protection": {
+   "url": "https://www.wowhead.com/forever/guide/classes/paladin/protection/stat-priority-pve-tank",
+   "updated": "2026-10-28",
+   "speculative": false,
+   "lists": [
+    {
+     "h": {
+      "pt": "Prioridade defensiva",
+      "en": "Defensive priority"
+     },
+     "pt": [
+      "Vigor",
+      "Defesa até 440",
+      "Armadura",
+      "Agilidade",
+      "Chance de Bloqueio",
+      "Defesa acima de 440",
+      "Poder Mágico (ainda precisa de ameaça)",
+      "Aparar",
+      "Esquiva",
+      "Força",
+      "Acerto (8%) — limite corpo a corpo",
+      "Especialização (6,5%) — limite inicial",
+      "Crítico",
+      "Acerto (17%) — limite de feitiços",
+      "Especialização (14%) — limite máximo",
+      "Aceleração",
+      "Intelecto"
+     ],
+     "en": [
+      "Stamina",
+      "Defense until 440",
+      "Armor",
+      "Agility",
+      "Block Chance",
+      "Defense after 440",
+      "Spell Power (Still need some threat)",
+      "Parry",
+      "Dodge",
+      "Strength",
+      "Hit (8%) — Melee Cap",
+      "Expertise (6.5%) — Soft Cap",
+      "Crit",
+      "Hit (17%) — Spell Cap",
+      "Expertise (14%) — Hard Cap",
+      "Haste",
+      "Intellect"
+     ]
+    },
+    {
+     "h": {
+      "pt": "Prioridade equilibrada",
+      "en": "Balanced priority"
+     },
+     "pt": [
+      "Vigor",
+      "Poder Mágico",
+      "Acerto (8%) — limite corpo a corpo",
+      "Defesa até 440",
+      "Armadura",
+      "Especialização (6,5%) — limite inicial",
+      "Agilidade",
+      "Chance de Bloqueio",
+      "Defesa acima de 440",
+      "Aparar",
+      "Esquiva",
+      "Crítico",
+      "Acerto (17%) — limite de feitiços",
+      "Especialização (14%) — limite máximo",
+      "Aceleração",
+      "Força",
+      "Intelecto"
+     ],
+     "en": [
+      "Stamina",
+      "Spell Power",
+      "Hit (8%) — Melee Cap",
+      "Defense until 440",
+      "Armor",
+      "Expertise (6.5%) — Soft Cap",
+      "Agility",
+      "Block Chance",
+      "Defense after 440",
+      "Parry",
+      "Dodge",
+      "Crit",
+      "Hit (17%) — Spell Cap",
+      "Expertise (14%) — Hard Cap",
+      "Haste",
+      "Strength",
+      "Intellect"
+     ]
+    },
+    {
+     "h": {
+      "pt": "Prioridade ofensiva",
+      "en": "Offensive priority"
+     },
+     "pt": [
+      "Poder Mágico",
+      "Acerto (8%) — limite corpo a corpo",
+      "Especialização (6,5%) — limite inicial",
+      "Crítico",
+      "Vigor (ainda precisa sobreviver)",
+      "Acerto (17%) — limite de feitiços",
+      "Especialização (14%) — limite máximo",
+      "Aceleração",
+      "Força",
+      "Agilidade",
+      "Defesa antes de 440",
+      "Armadura",
+      "Chance de Bloqueio",
+      "Defesa acima de 440",
+      "Aparar",
+      "Esquiva",
+      "Intelecto"
+     ],
+     "en": [
+      "Spell Power",
+      "Hit (8%) — Melee Cap",
+      "Expertise (6.5%) — Soft Cap",
+      "Crit",
+      "Stamina (Still need to survive)",
+      "Hit (17%) — Spell Cap",
+      "Expertise (14%) — Hard Cap",
+      "Haste",
+      "Strength",
+      "Agility",
+      "Defense before 440",
+      "Armor",
+      "Block Chance",
+      "Defense after 440",
+      "Parry",
+      "Dodge",
+      "Intellect"
+     ]
+    }
+   ],
+   "default": 1,
+   "byBuild": {
+    "w0": 1,
+    "w1": 2,
+    "w2": 1,
+    "w3": 2
+   }
+  },
+  "rogue-subtlety": {
+   "url": "https://www.wowhead.com/forever/guide/classes/rogue/subtlety/stat-priority-pve-dps",
+   "updated": "2026-10-30",
+   "speculative": true,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Chance de Acerto até 8% (limite das habilidades)",
+      "Especialização até 6,5%",
+      "Perícia com Arma até 308",
+      "Acerto até 17% (limite dos venenos)",
+      "Agilidade",
+      "Chance de Acerto Crítico",
+      "Aceleração",
+      "Força",
+      "Poder de Ataque",
+      "Vigor"
+     ],
+     "en": [
+      "Hit Chance until 8% (Ability cap)",
+      "Expertise to 6.5%",
+      "Weapon skill to 308",
+      "Hit to 17% (Poison cap)",
+      "Agility",
+      "Critical Strike Chance",
+      "Haste Rating",
+      "Strength",
+      "Attack Power",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "hunter-survival": {
+   "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/stat-priority-pve-dps",
+   "updated": "2026-12-19",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "% Chance de Acerto",
+      "% Chance de Acerto Crítico",
+      "% Aceleração",
+      "Agilidade",
+      "Intelecto",
+      "Força",
+      "Poder de Ataque",
+      "Espírito",
+      "Vigor"
+     ],
+     "en": [
+      "% Hit Chance",
+      "% Critical Strike Chance",
+      "% Haste",
+      "Agility",
+      "Intellect",
+      "Strength",
+      "Attack Power",
+      "Spirit",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "mage-frost": {
+   "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/stat-priority-pve-dps",
+   "updated": "2026-12-15",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Chance de Acerto até 11-12% (5-6% vêm dos talentos)",
+      "Chance de Acerto Crítico",
+      "Dano Mágico (+Dano de Gelo e Arcano)",
+      "Intelecto",
+      "Espírito",
+      "Vigor"
+     ],
+     "en": [
+      "Hit Chance until 11-12% (you'll get 5-6 from talents)",
+      "Critical Strike Chance",
+      "Spell Damage (+Frost and Arcane Damage)",
+      "Intellect",
+      "Spirit",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "priest-shadow": {
+   "url": "https://www.wowhead.com/forever/guide/classes/priest/shadow/stat-priority-pve-dps",
+   "updated": "2026-12-08",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Chance de Acerto até 17%",
+      "Chance de Crítico com Feitiços",
+      "Dano Mágico (Dano de Sombra)",
+      "Penetração Mágica",
+      "Intelecto",
+      "Espírito",
+      "Vigor"
+     ],
+     "en": [
+      "Hit Chance until 17%",
+      "Spell Critical Strike Chance",
+      "Spell Damage (Shadow Damage)",
+      "Spell Pierce",
+      "Intellect",
+      "Spirit",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "priest-holy": {
+   "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/stat-priority-pve-healer",
+   "updated": "2026-12-11",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Poder de Cura",
+      "Intelecto",
+      "Espírito",
+      "Mana a cada 5 segundos",
+      "Chance de Crítico com Feitiços",
+      "Vigor"
+     ],
+     "en": [
+      "Healing Power",
+      "Intellect",
+      "Spirit",
+      "Mana per 5 seconds",
+      "Spell Critical Strike Chance",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "shaman-enhancement": {
+   "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/stat-priority-pve-dps",
+   "updated": "2026-12-06",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Chance de Acerto até no mínimo 8%",
+      "Especialização até 6,5%",
+      "Chance de Acerto Crítico",
+      "Aceleração",
+      "Intelecto",
+      "Força",
+      "Dano Mágico",
+      "Penetração Mágica",
+      "Agilidade",
+      "Poder de Ataque",
+      "Espírito",
+      "Vigor"
+     ],
+     "en": [
+      "Hit Chance to minimum 8%",
+      "Expertise to 6.5%",
+      "Critical Strike Chance",
+      "Haste",
+      "Intellect",
+      "Strength",
+      "Spell Damage",
+      "Spell Piercing",
+      "Agility",
+      "Attack Power",
+      "Spirit",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "mage-fire": {
+   "url": "https://www.wowhead.com/forever/guide/classes/mage/fire/stat-priority-pve-dps",
+   "updated": "2026-12-05",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Chance de Acerto até 17%",
+      "Dano Mágico (+ Dano de Fogo)",
+      "Chance de Acerto Crítico",
+      "Aceleração",
+      "Penetração Mágica",
+      "Intelecto",
+      "Espírito",
+      "Vigor"
+     ],
+     "en": [
+      "Hit Chance until 17%",
+      "Spell Damage (+ Fire Damage)",
+      "Critical Strike Chance",
+      "Haste",
+      "Spell Piercing",
+      "Intellect",
+      "Spirit",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "mage-arcane": {
+   "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/stat-priority-pve-dps",
+   "updated": "2026-12-05",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Chance de Acerto até 17%",
+      "Dano Mágico",
+      "Chance de Acerto Crítico",
+      "Aceleração",
+      "Penetração Mágica",
+      "Intelecto",
+      "Espírito",
+      "Vigor"
+     ],
+     "en": [
+      "Hit Chance until 17%",
+      "Spell Damage",
+      "Critical Strike Chance",
+      "Haste",
+      "Spell Piercing",
+      "Intellect",
+      "Spirit",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "warlock-demonology": {
+   "url": "https://www.wowhead.com/forever/guide/classes/warlock/demonology/stat-priority-pve-dps",
+   "updated": "2026-12-22",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Poder Mágico / + Dano de Fogo ou + Dano de Sombra (conforme a sua build)",
+      "Chance de Acerto (17% de equipamento, menos 1% por ponto em Supressão)",
+      "Chance de Crítico",
+      "Aceleração",
+      "Penetração Mágica",
+      "Intelecto",
+      "Espírito"
+     ],
+     "en": [
+      "Spell Power / + Fire Damage or + Shadow Damage (matching your build)",
+      "Hit Chance (17% from gear, minus 1% per point in Suppression)",
+      "Crit Chance",
+      "Haste",
+      "Spell Pierce",
+      "Intellect",
+      "Spirit"
+     ]
+    }
+   ]
+  },
+  "shaman-elemental": {
+   "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/stat-priority-pve-dps",
+   "updated": "2026-11-22",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Aceleração / Velocidade de Lançamento",
+      "Chance de Acerto até 17%",
+      "Chance de Acerto Crítico",
+      "Penetração Mágica",
+      "Dano Mágico",
+      "Dano de Natureza / Dano de Fogo",
+      "Intelecto",
+      "Espírito",
+      "Força (só ao subir de nível)",
+      "Vigor"
+     ],
+     "en": [
+      "Haste / Cast Speed",
+      "Hit Chance until 17%",
+      "Critical Strike Chance",
+      "Spell Piercing",
+      "Spell Damage",
+      "Nature Damage / Fire Damage",
+      "Intellect",
+      "Spirit",
+      "Strength (Only while leveling)",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "warlock-affliction": {
+   "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/stat-priority-pve-dps",
+   "updated": "2026-12-05",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Poder Mágico / + Dano de Sombra",
+      "Chance de Crítico",
+      "Chance de Acerto (até 12% de equipamento com 5/5 em Supressão)",
+      "Aceleração",
+      "Intelecto",
+      "Penetração Mágica",
+      "Espírito"
+     ],
+     "en": [
+      "Spell Power / + Shadow Damage",
+      "Crit Chance",
+      "Hit Chance (up to 12% from gear with 5/5 Suppression)",
+      "Haste",
+      "Intellect",
+      "Spell Pierce",
+      "Spirit"
+     ]
+    }
+   ]
+  },
+  "shaman-restoration": {
+   "url": "https://www.wowhead.com/forever/guide/classes/shaman/restoration/stat-priority-pve-healer",
+   "updated": "2026-11-01",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Cura com Feitiços",
+      "Chance de Acerto Crítico",
+      "Aceleração / Velocidade de Lançamento",
+      "Intelecto",
+      "Espírito",
+      "Mp5",
+      "Dano Mágico (só ao subir de nível)",
+      "Chance de Acerto até 17% (só ao subir de nível)",
+      "Penetração Mágica (só ao subir de nível)",
+      "Força (só ao subir de nível)",
+      "Vigor"
+     ],
+     "en": [
+      "Spell Healing",
+      "Critical Strike Chance",
+      "Haste / Cast Speed",
+      "Intellect",
+      "Spirit",
+      "Mp5",
+      "Spell Damage (Only while leveling)",
+      "Hit Chance until 17% (Only while leveling)",
+      "Spell Piercing (Only while leveling)",
+      "Strength (Only while leveling)",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "druid-feral-dps": {
+   "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/stat-priority-pve-dps",
+   "updated": "2026-12-04",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "1% Chance de Acerto Crítico",
+      "1% Chance de Acerto (limite de 8%)",
+      "1% a menos de Esquiva/Aparo do alvo (limite de 6,5%)",
+      "1% Aceleração",
+      "DPS da Arma",
+      "Agilidade = Força",
+      "Poder de Ataque",
+      "Intelecto",
+      "Espírito",
+      "Vigor"
+     ],
+     "en": [
+      "1% Critical Strike Chance",
+      "1% Hit Chance (8% cap)",
+      "1% Reduced Dodge/Parry Chance (6.5% cap)",
+      "1% Haste",
+      "Weapon DPS",
+      "Agility = Strength",
+      "Attack Power",
+      "Intellect",
+      "Spirit",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "druid-restoration": {
+   "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/stat-priority-pve-healer",
+   "updated": "2026-12-13",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Espírito",
+      "Cura com Feitiços",
+      "Chance de Acerto Crítico",
+      "Aceleração de Feitiços",
+      "MP5",
+      "Intelecto",
+      "Vigor"
+     ],
+     "en": [
+      "Spirit",
+      "Spell Healing",
+      "Critical Strike Chance",
+      "Spell Haste",
+      "MP5",
+      "Intellect",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "druid-feral-tank": {
+   "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/stat-priority-pve-tank",
+   "updated": "2026-12-06",
+   "speculative": false,
+   "lists": [
+    {
+     "h": {
+      "pt": "Prioridade defensiva",
+      "en": "Defensive priority"
+     },
+     "pt": [
+      "Vigor",
+      "Defesa (<440 Skill, Couro Grosso)",
+      "Armadura",
+      "Defesa (>440, Couro Grosso)",
+      "Agilidade",
+      "Evasão",
+      "Defesa (restante)"
+     ],
+     "en": [
+      "Stamina",
+      "Defense (<440 Skill, Thick Hide)",
+      "Armor",
+      "Defense (>440, Thick Hide)",
+      "Agility",
+      "Avoidance",
+      "Defense (Otherwise)"
+     ]
+    },
+    {
+     "h": {
+      "pt": "Prioridade ofensiva",
+      "en": "Offensive priority"
+     },
+     "pt": [
+      "Especialização (reduz a chance de Esquiva/Aparo do alvo)",
+      "Acerto",
+      "Crítico",
+      "Aceleração",
+      "DPS da Arma",
+      "Força",
+      "Agilidade",
+      "Perícia em Combate Feral"
+     ],
+     "en": [
+      "Expertise (Reduced Chance to be Dodged/Parried)",
+      "Hit",
+      "Crit",
+      "Haste",
+      "Weapon DPS",
+      "Strength",
+      "Agility",
+      "Feral Combat Skill"
+     ]
+    }
+   ]
+  },
+  "druid-balance": {
+   "url": "https://www.wowhead.com/forever/guide/classes/druid/balance/stat-priority-pve-dps",
+   "updated": "2026-12-05",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Penetração Mágica - 1,98 PM por Penetração Mágica",
+      "Chance de Acerto até 17% - 11,73 PM por 1% de Acerto",
+      "Chance de Acerto Crítico - 10,82 PM por 1% de Chance de Acerto Crítico",
+      "Aceleração - 9,66 PM por 1% de Aceleração",
+      "Dano Mágico",
+      "Dano Arcano - 0,62 PM por Dano Arcano",
+      "Dano de Natureza - 0,38 PM por Dano de Natureza",
+      "Intelecto 0,27 PM por ponto de Intelecto",
+      "Espírito - 0,05 PM por Espírito",
+      "Vigor"
+     ],
+     "en": [
+      "Spell Penetration - 1.98 sp per Spell Pierce",
+      "Hit Chance until 17% - 11.73 sp per 1% of hit",
+      "Critical Strike Chance - 10.82 sp per 1% of Critical Strike Chance",
+      "Haste - 9.66 sp per 1% of Haste",
+      "Spell Damage",
+      "Arcane Damage - 0.62 sp per Arcane Damage",
+      "Nature Damage - 0.38 sp per Nature Damage",
+      "Intellect 0.27 sp per int",
+      "Spirit - 0.05 sp per Spirit",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "warrior-arms": {
+   "url": "https://www.wowhead.com/forever/guide/classes/warrior/arms/stat-priority-pve-dps",
+   "updated": "2026-12-13",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Chance de Acerto até 8%",
+      "Especialização",
+      "Chance de Acerto Crítico",
+      "Força",
+      "Agilidade",
+      "Aceleração",
+      "Chance de Acerto acima de 8%"
+     ],
+     "en": [
+      "Hit Chance until 8%",
+      "Expertise",
+      "Critical Strike Chance",
+      "Strength",
+      "Agility",
+      "Haste",
+      "Hit Chance after 8%"
+     ]
+    }
+   ]
+  },
+  "priest-discipline": {
+   "url": "https://www.wowhead.com/forever/guide/classes/priest/discipline/stat-priority-pve-healer",
+   "updated": "2026-12-20",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Poder de Cura",
+      "Intelecto",
+      "Espírito",
+      "Chance de Acerto Crítico",
+      "Dano Mágico",
+      "Vigor"
+     ],
+     "en": [
+      "Healing Power",
+      "Intellect",
+      "Spirit",
+      "Critical Strike Chance",
+      "Spell Damage",
+      "Stamina"
+     ]
+    }
+   ]
+  },
+  "warlock-destruction": {
+   "url": "https://www.wowhead.com/forever/guide/classes/warlock/destruction/stat-priority-pve-dps",
+   "updated": "2026-12-05",
+   "speculative": false,
+   "lists": [
+    {
+     "h": null,
+     "pt": [
+      "Poder Mágico / + Dano de Fogo",
+      "Chance de Acerto (até 12% de equipamento com 5/5 em Supressão)",
+      "Chance de Crítico",
+      "Aceleração",
+      "Penetração Mágica",
+      "Intelecto",
+      "Espírito"
+     ],
+     "en": [
+      "Spell Power / + Fire Damage",
+      "Hit Chance (up to 12% from gear with 5/5 Suppression)",
+      "Crit Chance",
+      "Haste",
+      "Spell Pierce",
+      "Intellect",
+      "Spirit"
+     ]
+    }
+   ]
+  }
+ }
+}

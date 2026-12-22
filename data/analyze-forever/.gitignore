@@ -1,0 +1,8 @@
+node_modules
+dist
+.env.local
+public/replay-assets/
+.wrangler
+.dev.vars
+*.tsbuildinfo
+.tools/

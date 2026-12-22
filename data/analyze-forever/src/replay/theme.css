@@ -1,0 +1,184 @@
+/* Position review */
+.position-review { --stage: #07090d; --stage-line: #1b222d; }
+.replay-toolbar, .replay-toolbar-group, .replay-options { display:flex; gap:9px; flex-wrap:wrap; align-items:center; }
+.replay-toolbar { justify-content:space-between; margin-bottom:12px; }
+.replay-toolbar .select-inline { display:flex; gap:6px; align-items:center; color:var(--secondary); font-size:12px; }
+.replay-toolbar button,.replay-toolbar select,.replay-transport select { min-height:34px; }
+.replay-toolbar .compare-button { color:var(--text); border-color:var(--control-line); }
+.replay-toolbar .compare-button[aria-pressed=true] { border-color:var(--gold); background:var(--selected); }
+.replay-options label { display:flex; align-items:center; gap:4px; color:var(--secondary); font-size:13px; }
+.replay-options input { margin:0; }
+.replay-toolbar select,.replay-transport select {
+  max-width:210px; padding:4px 8px; border:1px solid var(--control-line);
+  border-radius:4px; background:var(--panel); color:var(--text); font:inherit;
+}
+.replay-sync { display:flex; flex-wrap:wrap; align-items:center; gap:9px; color:var(--secondary); padding:0 2px 9px; }
+.sync-dot { width:7px; height:7px; border-radius:50%; background:var(--gold); }
+.sync-offset { font-variant-numeric:tabular-nums; min-width:106px; }
+.replay-message { margin:7px 0; }
+.replay-layout {
+  display:grid; grid-template-columns:minmax(0,1fr) 250px;
+  grid-template-areas:'maps sidebar' 'transport sidebar';
+  background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden;
+}
+.replay-maps { grid-area:maps; display:grid; grid-template-columns:minmax(0,1fr); min-width:0; }
+.replay-maps.comparing { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.replay-maps.comparing .replay-stage + .replay-stage { border-left:1px solid var(--line); }
+.replay-stage { height:clamp(355px,53vh,620px); position:relative; min-width:0; overflow:hidden; background:var(--stage); }
+.replay-drawing { position:absolute; inset:0; }
+.replay-drawing canvas { width:100%; height:100%; display:block; cursor:grab; }
+.replay-drawing canvas:active { cursor:grabbing; }
+.stage-head {
+  position:absolute; top:12px; left:12px; pointer-events:none; padding:9px 11px;
+  background:#101013e8; border:1px solid var(--line); border-radius:5px;
+  max-width:calc(100% - 24px);
+}
+.stage-kicker { display:flex; gap:8px; align-items:center; color:var(--secondary); font-size:12px; }
+.stage-clock { font-variant-numeric:tabular-nums; font-size:21px; font-weight:650; line-height:1.35; }
+.stage-clock span { font-size:12px; font-weight:400; color:var(--muted); }
+.stage-head strong { display:block; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.stage-footer {
+  position:absolute; bottom:10px; left:12px; max-width:calc(100% - 24px); color:var(--secondary);
+  display:grid; gap:4px; font-size:12px; background:#101013e8; padding:4px 7px; border:1px solid var(--line); border-radius:4px;
+}
+.stage-footer label { display:flex; align-items:center; gap:5px; color:var(--text); cursor:pointer; }
+.stage-footer input { margin:0; }
+.camera-hints { display:flex; flex-wrap:wrap; gap:2px 14px; }
+.camera-hints span { display:flex; align-items:center; gap:5px; }
+.camera-hints svg { width:14px; height:14px; flex:none; fill:none; stroke:var(--gold); stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; }
+.stage-loading { position:absolute; top:12px; left:0; right:0; margin:0 auto; width:max-content; padding:9px 14px; display:flex; align-items:center; gap:10px; color:var(--text); background:#101013ea; border:1px solid var(--line); border-radius:4px; font-size:13px; pointer-events:none; animation:appear .3s ease-out .15s backwards; }
+.stage-loading .spinner { width:18px; height:18px; }
+.stage-cast { position:absolute; bottom:70px; left:12px; right:12px; margin:auto; max-width:410px; padding:6px 9px; display:flex; align-items:center; gap:9px; color:var(--text); background:#101013ea; border:1px solid var(--line); border-radius:4px; font-size:12px; pointer-events:none; font-variant-numeric:tabular-nums; }
+.stage-cast progress { flex:1; min-width:30px; height:8px; accent-color:var(--gold); }
+.stage-cast span { white-space:nowrap; }
+.stage-hit-list { position:absolute; top:91px; left:12px; max-width:calc(100% - 24px); pointer-events:none;
+  display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+.stage-hits { padding:4px 7px; background:#25181bea; color:var(--wipe); border:1px solid #543238; border-radius:4px; font-size:12px; }
+.stage-hits.hazard { background:#2a2214ea; color:#ffc566; border-color:#5a4422; }
+.stage-hits.pulse { background:#1e1a2cea; color:#c2adff; border-color:#3f3560; }
+.impact-jump { color:var(--gold); border:0; padding:0; background:none; font:inherit; font-variant-numeric:tabular-nums; }
+.impact-jump:hover { text-decoration:underline; }
+.stage-inspect { position:absolute; bottom:10px; right:12px; padding:4px 7px; color:var(--text); background:#101013ea; border:1px solid var(--line); border-radius:4px; font-size:12px; pointer-events:none; }
+.replay-sidebar { grid-area:sidebar; display:flex; flex-direction:column; min-height:0; max-height:calc(clamp(355px,53vh,620px) + 56px); border-left:1px solid var(--line); }
+.mechanic-list-head { display:flex; justify-content:space-between; gap:7px; align-items:center; padding:10px 12px; border-bottom:1px solid var(--line); }
+.replay-sidebar h3,.replay-details h3 { margin:0; font-size:15px; }
+.mechanic-list { flex:1; min-height:95px; overflow:auto; padding:5px 6px; scrollbar-color:var(--line) var(--panel); }
+.mechanic-row {
+  display:grid; grid-template-columns:34px 20px minmax(0,1fr); width:100%; min-height:35px;
+  align-items:center; gap:7px; text-align:left; color:var(--text); background:transparent;
+  border:1px solid transparent; border-left:2px solid transparent; border-radius:4px; padding:4px 5px;
+}
+.mechanic-row:hover { background:var(--hover); }
+.mechanic-row[aria-current] { background:var(--selected); border-left-color:var(--gold); }
+.mechanic-row.anchor:not([aria-current]) { border-left-color:var(--control-line); }
+.mechanic-row:focus-visible { outline-offset:-2px; }
+.mechanic-icon { width:20px; height:20px; object-fit:cover; border-radius:3px; border:1px solid var(--line); vertical-align:middle; }
+.mechanic-dot { width:8px; height:8px; border-radius:50%; display:inline-block; justify-self:center; margin:0 6px; }
+.event-time { font-variant-numeric:tabular-nums; color:var(--secondary); font-size:12px; }
+.event-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; }
+.death-list { border-top:1px solid var(--line); padding:7px; min-height:55px; max-height:124px; overflow:auto; }
+.death-list h3,.death-list p { margin:4px 6px; }
+.death-symbol { color:var(--wipe); text-align:center; }
+.empty-events { margin:10px; }
+.replay-transport {
+  grid-area:transport; min-width:0; display:flex; gap:8px; align-items:center; padding:9px 11px;
+  border-top:1px solid var(--line); background:var(--panel);
+}
+.replay-transport .transport-icon { padding:3px 6px; width:34px; height:35px; font-weight:700; font-size:15px; }
+.replay-scrub { position:relative; z-index:0; flex:1; display:flex; min-width:48px; align-items:center; }
+.replay-track { position:absolute; left:0; right:0; height:7px; background:#282d37; z-index:-1; }
+.replay-progress { height:100%; background:#686f80; }
+.replay-track i { position:absolute; top:-2px; width:2px; height:11px; transform:translateX(-1px); }
+.replay-track .death-mark {
+  width:0; height:0; border-top:6px solid var(--wipe); background:transparent;
+  border-left:4px solid transparent; border-right:4px solid transparent; top:-7px; transform:translateX(-4px);
+}
+.replay-scrub input {
+  width:100%; height:26px; appearance:none; padding:0; background:transparent; margin:0; cursor:pointer;
+}
+.replay-scrub input::-webkit-slider-thumb { appearance:none; width:3px; height:24px; background:var(--gold); }
+.replay-scrub input::-moz-range-thumb { width:3px; height:24px; border-radius:0; border:0; background:var(--gold); }
+.transport-time { white-space:nowrap; font-variant-numeric:tabular-nums; font-size:13px; }
+.replay-details { margin-top:13px; }
+.replay-details h3 { display:flex; align-items:center; gap:7px; margin-bottom:10px; }
+.replay-comparison-facts { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.replay-comparison-facts.comparing { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.facts-pull { font-size:12px; margin-bottom:4px; }
+.mechanic-facts { display:flex; align-items:flex-start; flex-wrap:wrap; gap:7px 18px; margin:0; }
+.mechanic-facts dt { font-size:12px; color:var(--secondary); }
+.mechanic-facts dd { margin:2px 0 0; font-variant-numeric:tabular-nums; font-size:13px; }
+.replay-details summary { font-weight:650; }
+.replay-details[open] summary { margin-bottom:8px; }
+.replay-damage-sources { list-style:none; margin:4px 0 0; padding:0; }
+.replay-damage-sources li { display:grid; grid-template-columns: minmax(0,1fr) minmax(44px,100px) 36px; gap:8px; align-items:center; max-width:440px; padding:3px 0; }
+.replay-damage-sources meter { width:100%; height:12px; }
+.replay-damage-sources li > :last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.replay-help { margin:9px 0 0; display:flex; gap:4px 16px; flex-wrap:wrap; justify-content:space-between; }
+
+@media (max-width: 1030px) {
+  .replay-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:'maps' 'transport' 'sidebar'; }
+  .replay-sidebar { border-left:0; border-top:1px solid var(--line); max-height:345px; }
+  .mechanic-list { min-height:65px; }
+}
+@media (max-width: 650px) {
+  main { padding:19px 16px; }
+  .topbar { flex-wrap:wrap; gap:10px; padding:11px 16px; }
+  .home { margin:26px auto; }
+  .hero { font-size:32px; }
+  .analyze-row { flex-direction:column; gap:6px; }
+  .analyze-row input { min-width:0; min-height:44px; }
+  .home-actions button,.analyze-row button { min-height:44px; }
+  .fight-head { flex-wrap:wrap; gap:8px; }
+  .boss-head { flex-wrap:wrap; }
+  .pull { grid-template-columns:32px 50px 1fr 44px; gap:7px; }
+  .pull-pct { grid-column:2/-1; }
+  .pull-switch { flex-wrap:wrap; }
+  .replay-stage { height:340px; }
+  .replay-maps.comparing { grid-template-columns:minmax(0,1fr); }
+  .replay-maps.comparing .replay-stage + .replay-stage { border-left:0; border-top:1px solid var(--line); }
+  .replay-transport { flex-wrap:wrap; }
+  .replay-transport button.transport-icon,.replay-transport select { min-height:44px; }
+  .replay-scrub { order:5; flex-basis:100%; }
+  .replay-comparison-facts.comparing { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Who a cast hit, under its name in the Mechanics list and in the details. */
+.mechanic-hits { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; color:var(--secondary); margin-top:1px; }
+.mechanic-hit + .mechanic-hit::before { content:' · '; color:var(--secondary); }
+.mechanic-facts .mechanic-hits { white-space:normal; font-size:12px; }
+.mechanic-facts-hits { grid-column:1 / -1; }
+
+/* Adds: who is on them while they live, and who did the damage once they die. */
+.add-panel { position:absolute; top:12px; right:12px; width:236px; max-height:calc(100% - 56px); overflow:hidden; pointer-events:none;
+  display:flex; flex-direction:column; gap:6px; font-size:12px; }
+.add-panel section { padding:7px 9px; background:#101013e8; border:1px solid var(--line); border-radius:5px; }
+.add-panel header { display:flex; justify-content:space-between; gap:8px; font-variant-numeric:tabular-nums; }
+.add-panel header strong { font-size:13px; }
+.add-panel .add-killed { border-color:var(--gold); }
+.add-health { height:4px; margin:4px 0; background:#282d37; border-radius:2px; overflow:hidden; }
+.add-health i { display:block; height:100%; background:var(--kill); }
+.add-damage { width:100%; table-layout:fixed; border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums; }
+.add-damage th { padding:2px 0; font-weight:400; color:var(--secondary); text-align:right; }
+.add-damage td { padding:2px 0; text-align:right; vertical-align:top; }
+.add-damage th:first-child,.add-damage td:first-child { width:48%; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.add-damage th + th,.add-damage td + td { padding-left:10px; }
+.add-damage i { display:block; height:2px; margin-top:1px; border-radius:1px; }
+.add-idle { margin-top:4px; }
+.add-idle b { color:var(--wipe); font-weight:600; }
+.add-list { max-height:168px; flex-shrink:0; }
+.add-row { grid-template-columns:34px minmax(0,1fr); }
+.add-panel header span { white-space:nowrap; }
+.replay-maps.comparing .add-panel { width:214px; }
+.role-mark { width:.85em; height:.85em; margin-right:3px; vertical-align:-1px; fill:currentColor; }
+.role-mark.tank { color:#8fb4e8; }
+.role-mark.healer { color:#7fd18b; }
+.wrong-hit { text-decoration: underline wavy #e5534b; text-underline-offset: 3px; }
+.mechanic-rule { font-size: 12px; line-height: 1.45; margin: 6px 0; }
+.mechanic-rule a { color: inherit; text-decoration: underline dotted; }
+
+/* Fingers need 44 px targets, as in styles.css. */
+@media (max-width: 650px), (pointer: coarse) {
+  .replay-toolbar button, .replay-toolbar select, .replay-transport select, .replay-options label, .mechanic-row { min-height:44px; }
+  .replay-transport .transport-icon { width:44px; height:44px; }
+  .replay-scrub input { height:44px; }
+}

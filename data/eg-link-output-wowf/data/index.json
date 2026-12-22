@@ -1,0 +1,3879 @@
+{
+ "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+ "license": "CC BY 4.0",
+ "products": {
+  "wow_classic_beta": {
+   "1.60.1.70009": {
+    "creatures": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 749,
+     "sources": 1
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-09-30",
+     "records": 7,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 46,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 207,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 193,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 40,
+     "sources": 1
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-09-30",
+     "records": 6605,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 17,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 74,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 38,
+     "sources": 1
+    }
+   },
+   "1.60.1.70124": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-01",
+     "records": 13,
+     "sources": 1
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-01",
+     "records": 824,
+     "sources": 1
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 375,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 23,
+     "sources": 1
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-01",
+     "records": 4835,
+     "sources": 1
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-01",
+     "records": 4613,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 37,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 42,
+     "sources": 1
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-01",
+     "records": 733,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 7,
+     "sources": 1
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-01",
+     "records": 50,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 1,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 9,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 5,
+     "sources": 1
+    }
+   },
+   "1.60.1.70170": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-02",
+     "records": 32,
+     "sources": 1
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-02",
+     "records": 416,
+     "sources": 1
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 264,
+     "sources": 1
+    },
+    "durability": {
+     "lastCollectedOn": "2026-10-02",
+     "records": 63,
+     "sources": 1
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-10-02",
+     "records": 8,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 11,
+     "sources": 1
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-02",
+     "records": 5800,
+     "sources": 1
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-02",
+     "records": 4541,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 75,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 63,
+     "sources": 1
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-02",
+     "records": 213,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 11,
+     "sources": 1
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-10-02",
+     "records": 6609,
+     "sources": 1
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-02",
+     "records": 2240,
+     "sources": 1
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-10-02",
+     "records": 112,
+     "sources": 1
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-10-04",
+     "records": 3919,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 23,
+     "sources": 1
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-10-02",
+     "records": 2396,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 8,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 8,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 14,
+     "sources": 1
+    }
+   },
+   "1.60.1.70205": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-05",
+     "records": 157,
+     "sources": 2
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-05",
+     "records": 1189,
+     "sources": 2
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 567,
+     "sources": 2
+    },
+    "durability": {
+     "lastCollectedOn": "2026-10-09",
+     "records": 137,
+     "sources": 2
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-10-03",
+     "records": 8,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 58,
+     "sources": 2
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 25,
+     "sources": 1
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-05",
+     "records": 6147,
+     "sources": 2
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-05",
+     "records": 4880,
+     "sources": 2
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 4,
+     "sources": 2
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 207,
+     "sources": 2
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 172,
+     "sources": 2
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-05",
+     "records": 964,
+     "sources": 2
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 50,
+     "sources": 2
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-10-09",
+     "records": 6609,
+     "sources": 2
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-05",
+     "records": 2852,
+     "sources": 2
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-10-10",
+     "records": 107,
+     "sources": 2
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-10-17",
+     "records": 3919,
+     "sources": 2
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 176,
+     "sources": 2
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-10-11",
+     "records": 1925,
+     "sources": 2
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 22,
+     "sources": 2
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 67,
+     "sources": 2
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 36,
+     "sources": 2
+    }
+   },
+   "1.60.1.70235": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-06",
+     "records": 73,
+     "sources": 1
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-06",
+     "records": 667,
+     "sources": 1
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 423,
+     "sources": 1
+    },
+    "durability": {
+     "lastCollectedOn": "2026-10-06",
+     "records": 85,
+     "sources": 1
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 45,
+     "sources": 1
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-06",
+     "records": 5939,
+     "sources": 1
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-06",
+     "records": 4668,
+     "sources": 1
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 7,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 164,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 172,
+     "sources": 1
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-06",
+     "records": 367,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 54,
+     "sources": 1
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-10-06",
+     "records": 6609,
+     "sources": 1
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-06",
+     "records": 45,
+     "sources": 1
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-10-07",
+     "records": 105,
+     "sources": 1
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-10-07",
+     "records": 3919,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 152,
+     "sources": 1
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-10-07",
+     "records": 1781,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 16,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 70,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 23,
+     "sources": 1
+    }
+   },
+   "1.60.1.70245": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-08",
+     "records": 238,
+     "sources": 1
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-08",
+     "records": 1373,
+     "sources": 1
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 764,
+     "sources": 1
+    },
+    "durability": {
+     "lastCollectedOn": "2026-10-08",
+     "records": 115,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 19,
+     "sources": 1
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 55,
+     "sources": 1
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-08",
+     "records": 5967,
+     "sources": 1
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-08",
+     "records": 4686,
+     "sources": 1
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 5,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 325,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 308,
+     "sources": 1
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-08",
+     "records": 1753,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 98,
+     "sources": 1
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-10-08",
+     "records": 6609,
+     "sources": 1
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-08",
+     "records": 2903,
+     "sources": 1
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-10-08",
+     "records": 105,
+     "sources": 1
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-10-08",
+     "records": 3919,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 293,
+     "sources": 1
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-10-08",
+     "records": 1896,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 30,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 146,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 42,
+     "sources": 1
+    }
+   },
+   "1.60.1.70291": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-09",
+     "records": 172,
+     "sources": 2
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-09",
+     "records": 1457,
+     "sources": 2
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 764,
+     "sources": 3
+    },
+    "durability": {
+     "lastCollectedOn": "2026-10-09",
+     "records": 133,
+     "sources": 3
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-10-09",
+     "records": 4,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 65,
+     "sources": 3
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 50,
+     "sources": 3
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-09",
+     "records": 5765,
+     "sources": 2
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-09",
+     "records": 4752,
+     "sources": 2
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 1,
+     "sources": 3
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 148,
+     "sources": 3
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 239,
+     "sources": 3
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-09",
+     "records": 1595,
+     "sources": 2
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 45,
+     "sources": 3
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-10-09",
+     "records": 6610,
+     "sources": 3
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-09",
+     "records": 2919,
+     "sources": 2
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-10-17",
+     "records": 108,
+     "sources": 2
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-10-12",
+     "records": 3919,
+     "sources": 2
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 246,
+     "sources": 3
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-10-17",
+     "records": 1886,
+     "sources": 2
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 10,
+     "sources": 3
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 81,
+     "sources": 3
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 44,
+     "sources": 3
+    }
+   },
+   "1.60.1.70334": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-10",
+     "records": 20,
+     "sources": 1
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-10",
+     "records": 805,
+     "sources": 1
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 234,
+     "sources": 2
+    },
+    "durability": {
+     "lastCollectedOn": "2026-10-10",
+     "records": 47,
+     "sources": 1
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-10-10",
+     "records": 3,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 27,
+     "sources": 2
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 49,
+     "sources": 2
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-10",
+     "records": 4784,
+     "sources": 1
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-10",
+     "records": 4761,
+     "sources": 1
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 3,
+     "sources": 2
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 77,
+     "sources": 2
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 47,
+     "sources": 2
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-10",
+     "records": 830,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 18,
+     "sources": 2
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-10-10",
+     "records": 54,
+     "sources": 1
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-10",
+     "records": 162,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 53,
+     "sources": 2
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 4,
+     "sources": 2
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 26,
+     "sources": 2
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 10,
+     "sources": 2
+    }
+   },
+   "1.60.1.70338": {
+    "barber": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 19,
+     "sources": 1
+    },
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-13",
+     "records": 139,
+     "sources": 4
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-13",
+     "records": 3428,
+     "sources": 4
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 1798,
+     "sources": 4
+    },
+    "durability": {
+     "lastCollectedOn": "2026-10-14",
+     "records": 375,
+     "sources": 4
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-10-13",
+     "records": 36,
+     "sources": 3
+    },
+    "flights": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 133,
+     "sources": 4
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 77,
+     "sources": 4
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-13",
+     "records": 5853,
+     "sources": 4
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-13",
+     "records": 4840,
+     "sources": 4
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 14,
+     "sources": 4
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 861,
+     "sources": 4
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 528,
+     "sources": 4
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-13",
+     "records": 3337,
+     "sources": 4
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 147,
+     "sources": 4
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-10-14",
+     "records": 6610,
+     "sources": 4
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-13",
+     "records": 2944,
+     "sources": 4
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 107,
+     "sources": 3
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 3919,
+     "sources": 3
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 442,
+     "sources": 4
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-10-17",
+     "records": 1927,
+     "sources": 3
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 25,
+     "sources": 4
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 224,
+     "sources": 4
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 68,
+     "sources": 4
+    }
+   },
+   "1.60.1.70374": {
+    "barber": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 2,
+     "sources": 1
+    },
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-15",
+     "records": 37,
+     "sources": 4
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 1,
+     "sources": 1
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-15",
+     "records": 644,
+     "sources": 4
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 214,
+     "sources": 4
+    },
+    "durability": {
+     "lastCollectedOn": "2026-10-15",
+     "records": 132,
+     "sources": 4
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-10-15",
+     "records": 2,
+     "sources": 2
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 53,
+     "sources": 4
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-15",
+     "records": 5852,
+     "sources": 4
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 10,
+     "sources": 1
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-15",
+     "records": 4810,
+     "sources": 4
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 4,
+     "sources": 4
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 102,
+     "sources": 4
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 101,
+     "sources": 4
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-15",
+     "records": 556,
+     "sources": 4
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 33,
+     "sources": 4
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-10-15",
+     "records": 5488,
+     "sources": 4
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-15",
+     "records": 2467,
+     "sources": 4
+    },
+    "rank_scan.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 1,
+     "sources": 1
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-10-17",
+     "records": 105,
+     "sources": 1
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-10-17",
+     "records": 3919,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 67,
+     "sources": 4
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 1883,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 6,
+     "sources": 4
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 39,
+     "sources": 4
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 8,
+     "sources": 4
+    }
+   },
+   "1.60.1.70425": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-16",
+     "records": 67,
+     "sources": 3
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 19,
+     "sources": 3
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-16",
+     "records": 916,
+     "sources": 3
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 287,
+     "sources": 3
+    },
+    "durability": {
+     "lastCollectedOn": "2026-10-16",
+     "records": 146,
+     "sources": 3
+    },
+    "flights": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 42,
+     "sources": 3
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 51,
+     "sources": 3
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-16",
+     "records": 5381,
+     "sources": 3
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 6,
+     "sources": 3
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-16",
+     "records": 4826,
+     "sources": 3
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 127,
+     "sources": 3
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 147,
+     "sources": 3
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-16",
+     "records": 826,
+     "sources": 3
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 22,
+     "sources": 3
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-10-16",
+     "records": 6423,
+     "sources": 3
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-16",
+     "records": 2654,
+     "sources": 3
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 84,
+     "sources": 3
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 13,
+     "sources": 3
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 46,
+     "sources": 3
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 21,
+     "sources": 3
+    }
+   },
+   "1.60.1.70450": {
+    "barber": {
+     "lastCollectedOn": "2026-10-20",
+     "records": 4,
+     "sources": 1
+    },
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 166,
+     "sources": 5
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 30,
+     "sources": 5
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 2204,
+     "sources": 5
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 560,
+     "sources": 5
+    },
+    "durability": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 242,
+     "sources": 5
+    },
+    "flights": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 40,
+     "sources": 5
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 75,
+     "sources": 5
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 8379,
+     "sources": 5
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 5233,
+     "sources": 5
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 3,
+     "sources": 5
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 334,
+     "sources": 5
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 265,
+     "sources": 5
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 2353,
+     "sources": 5
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 79,
+     "sources": 5
+    },
+    "probes": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 1,
+     "sources": 1
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 6614,
+     "sources": 5
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 2966,
+     "sources": 5
+    },
+    "rank_scan.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 4,
+     "sources": 3
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 106,
+     "sources": 3
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 3929,
+     "sources": 3
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 205,
+     "sources": 5
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-10-22",
+     "records": 1935,
+     "sources": 4
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 11,
+     "sources": 5
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 116,
+     "sources": 5
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 33,
+     "sources": 5
+    }
+   },
+   "1.60.1.70532": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 37,
+     "sources": 3
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 9,
+     "sources": 3
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 86,
+     "sources": 2
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 66,
+     "sources": 3
+    },
+    "durability": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 115,
+     "sources": 3
+    },
+    "flights": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 23,
+     "sources": 3
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 30,
+     "sources": 3
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 9460,
+     "sources": 3
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 5103,
+     "sources": 3
+    },
+    "loot": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 41,
+     "sources": 3
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 19,
+     "sources": 3
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 187,
+     "sources": 2
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 5,
+     "sources": 3
+    },
+    "probes": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 1,
+     "sources": 1
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 3373,
+     "sources": 3
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 598,
+     "sources": 2
+    },
+    "rank_scan.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 1,
+     "sources": 1
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 107,
+     "sources": 2
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 3928,
+     "sources": 2
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 13,
+     "sources": 3
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 1845,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 1,
+     "sources": 3
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 3,
+     "sources": 3
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 7,
+     "sources": 3
+    }
+   }
+  },
+  "wowf": {
+   "1.60.1.70205": {
+    "creatures": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 148,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 46,
+     "sources": 1
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 3,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 77,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 29,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 9,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 28,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 1,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 11,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 7,
+     "sources": 1
+    }
+   },
+   "1.60.1.70291": {
+    "creatures": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 47,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 7,
+     "sources": 1
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 19,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 17,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 9,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 4,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 13,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 2,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 6,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 1,
+     "sources": 1
+    }
+   },
+   "1.60.1.70334": {
+    "creatures": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 180,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 19,
+     "sources": 1
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 32,
+     "sources": 1
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 2,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 57,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 35,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 15,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 42,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 3,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 22,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 9,
+     "sources": 1
+    }
+   },
+   "1.60.1.70338": {
+    "creatures": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 275,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 49,
+     "sources": 1
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 24,
+     "sources": 1
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 5,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 146,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 124,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 23,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 72,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 3,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 35,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 9,
+     "sources": 1
+    }
+   },
+   "1.60.1.70374": {
+    "creatures": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 120,
+     "sources": 1
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 39,
+     "sources": 1
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 4,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 94,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 82,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 33,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 55,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 4,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 37,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 5,
+     "sources": 1
+    }
+   },
+   "1.60.1.70425": {
+    "character_stats": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 8,
+     "sources": 1
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 180,
+     "sources": 1
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 38,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 115,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 123,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 20,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 74,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 12,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 45,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 18,
+     "sources": 1
+    }
+   },
+   "1.60.1.70450": {
+    "character_stats": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 13,
+     "sources": 1
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 341,
+     "sources": 1
+    },
+    "flights": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 2,
+     "sources": 1
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 55,
+     "sources": 1
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 3,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 268,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 213,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 67,
+     "sources": 1
+    },
+    "probes": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 1,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 161,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 8,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 104,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 23,
+     "sources": 1
+    }
+   },
+   "1.60.1.70532": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 20,
+     "sources": 1
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 2,
+     "sources": 1
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 11,
+     "sources": 1
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 11,
+     "sources": 1
+    },
+    "durability": {
+     "lastCollectedOn": "2026-11-04",
+     "records": 19,
+     "sources": 1
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 12,
+     "sources": 1
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 3722,
+     "sources": 1
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 1642,
+     "sources": 1
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 6,
+     "sources": 1
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 4,
+     "sources": 1
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 9,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 2,
+     "sources": 1
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-10-23",
+     "records": 546,
+     "sources": 1
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-11-20",
+     "records": 106,
+     "sources": 1
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-11-06",
+     "records": 3928,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 4,
+     "sources": 1
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-11-06",
+     "records": 1845,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 1,
+     "sources": 1
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 1,
+     "sources": 1
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 1,
+     "sources": 1
+    }
+   },
+   "1.60.1.70634": {
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-27",
+     "records": 2926,
+     "sources": 3
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-27",
+     "records": 628,
+     "sources": 3
+    }
+   },
+   "1.60.1.70658": {
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-28",
+     "records": 4440,
+     "sources": 2
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-28",
+     "records": 790,
+     "sources": 2
+    }
+   },
+   "1.60.1.70685": {
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-28",
+     "records": 4523,
+     "sources": 1
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-10-28",
+     "records": 797,
+     "sources": 1
+    }
+   },
+   "1.60.1.70707": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-11-03",
+     "records": 1,
+     "sources": 3
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-03",
+     "records": 7540,
+     "sources": 3
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-03",
+     "records": 866,
+     "sources": 3
+    }
+   },
+   "1.60.1.70755": {
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-04",
+     "records": 9880,
+     "sources": 3
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-04",
+     "records": 878,
+     "sources": 3
+    }
+   },
+   "1.60.1.70790": {
+    "barber": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1,
+     "sources": 1
+    },
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-11-06",
+     "records": 404,
+     "sources": 3
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 73,
+     "sources": 4
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-11-06",
+     "records": 2604,
+     "sources": 3
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1999,
+     "sources": 4
+    },
+    "durability": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 374,
+     "sources": 3
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 26,
+     "sources": 4
+    },
+    "flights": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 77,
+     "sources": 4
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 111,
+     "sources": 4
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-06",
+     "records": 16873,
+     "sources": 3
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 17,
+     "sources": 4
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-06",
+     "records": 5594,
+     "sources": 3
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 31,
+     "sources": 4
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1714,
+     "sources": 4
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1119,
+     "sources": 4
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-11-06",
+     "records": 1478,
+     "sources": 3
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 334,
+     "sources": 4
+    },
+    "probes": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1,
+     "sources": 4
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-11-06",
+     "records": 152,
+     "sources": 3
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 6614,
+     "sources": 3
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-11-06",
+     "records": 1194,
+     "sources": 3
+    },
+    "rank_scan.enUS": {
+     "lastCollectedOn": "2026-11-20",
+     "records": 17,
+     "sources": 3
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-11-13",
+     "records": 108,
+     "sources": 2
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 3931,
+     "sources": 2
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 906,
+     "sources": 4
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-11-20",
+     "records": 1924,
+     "sources": 2
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 94,
+     "sources": 4
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 523,
+     "sources": 4
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 178,
+     "sources": 4
+    }
+   },
+   "1.60.1.70840": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 97,
+     "sources": 2
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 17,
+     "sources": 3
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 1570,
+     "sources": 2
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 599,
+     "sources": 3
+    },
+    "durability": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 87,
+     "sources": 2
+    },
+    "flights": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 59,
+     "sources": 3
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 52,
+     "sources": 3
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 14853,
+     "sources": 2
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 9,
+     "sources": 3
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 4549,
+     "sources": 2
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 2,
+     "sources": 3
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 225,
+     "sources": 3
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 203,
+     "sources": 3
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 1195,
+     "sources": 2
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 53,
+     "sources": 3
+    },
+    "probes": {
+     "lastCollectedOn": "2026-11-20",
+     "records": 1,
+     "sources": 2
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 171,
+     "sources": 3
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 4594,
+     "sources": 2
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-11-07",
+     "records": 2527,
+     "sources": 2
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 140,
+     "sources": 3
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 14,
+     "sources": 3
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 62,
+     "sources": 3
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 29,
+     "sources": 3
+    }
+   },
+   "1.60.1.70862": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 328,
+     "sources": 5
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 35,
+     "sources": 5
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 4306,
+     "sources": 5
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 2314,
+     "sources": 5
+    },
+    "durability": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 476,
+     "sources": 5
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 56,
+     "sources": 4
+    },
+    "flights": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 173,
+     "sources": 5
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 102,
+     "sources": 5
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 17199,
+     "sources": 5
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 4,
+     "sources": 5
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 6561,
+     "sources": 5
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 32,
+     "sources": 5
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1895,
+     "sources": 5
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1061,
+     "sources": 5
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 3497,
+     "sources": 5
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 277,
+     "sources": 5
+    },
+    "probes": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1,
+     "sources": 4
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 330,
+     "sources": 5
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 6614,
+     "sources": 5
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-11-10",
+     "records": 3944,
+     "sources": 5
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 767,
+     "sources": 5
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 54,
+     "sources": 5
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 434,
+     "sources": 5
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 129,
+     "sources": 5
+    }
+   },
+   "1.60.1.70888": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-11-13",
+     "records": 293,
+     "sources": 5
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 19,
+     "sources": 4
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-11-13",
+     "records": 3987,
+     "sources": 5
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1687,
+     "sources": 4
+    },
+    "durability": {
+     "lastCollectedOn": "2026-11-13",
+     "records": 231,
+     "sources": 4
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-11-13",
+     "records": 35,
+     "sources": 5
+    },
+    "flights": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 190,
+     "sources": 4
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 74,
+     "sources": 4
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-13",
+     "records": 21931,
+     "sources": 5
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 14,
+     "sources": 4
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-13",
+     "records": 9756,
+     "sources": 5
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 11,
+     "sources": 4
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1225,
+     "sources": 4
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 613,
+     "sources": 4
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-11-13",
+     "records": 3541,
+     "sources": 5
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 179,
+     "sources": 4
+    },
+    "probes": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1,
+     "sources": 4
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-11-13",
+     "records": 314,
+     "sources": 4
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-11-13",
+     "records": 6577,
+     "sources": 4
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-11-13",
+     "records": 4943,
+     "sources": 5
+    },
+    "rank_scan.enUS": {
+     "lastCollectedOn": "2026-11-20",
+     "records": 2,
+     "sources": 2
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-11-20",
+     "records": 108,
+     "sources": 1
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-11-20",
+     "records": 3931,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 497,
+     "sources": 4
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 34,
+     "sources": 4
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 249,
+     "sources": 4
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 111,
+     "sources": 4
+    }
+   },
+   "1.60.1.70938": {
+    "barber": {
+     "lastCollectedOn": "2026-11-20",
+     "records": 1,
+     "sources": 1
+    },
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-11-17",
+     "records": 434,
+     "sources": 6
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 48,
+     "sources": 8
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-11-17",
+     "records": 5345,
+     "sources": 6
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 2651,
+     "sources": 8
+    },
+    "durability": {
+     "lastCollectedOn": "2026-11-17",
+     "records": 397,
+     "sources": 7
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-11-17",
+     "records": 62,
+     "sources": 5
+    },
+    "flights": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 260,
+     "sources": 8
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 110,
+     "sources": 8
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-17",
+     "records": 20242,
+     "sources": 6
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 26,
+     "sources": 8
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-17",
+     "records": 8473,
+     "sources": 6
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 23,
+     "sources": 8
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1858,
+     "sources": 8
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 959,
+     "sources": 8
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-11-17",
+     "records": 4570,
+     "sources": 6
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 331,
+     "sources": 8
+    },
+    "probes": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 1,
+     "sources": 8
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-11-17",
+     "records": 233,
+     "sources": 7
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-11-17",
+     "records": 6614,
+     "sources": 7
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-11-17",
+     "records": 5378,
+     "sources": 6
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 959,
+     "sources": 8
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 62,
+     "sources": 8
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 520,
+     "sources": 8
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-21",
+     "records": 137,
+     "sources": 8
+    }
+   },
+   "1.60.1.70959": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-11-23",
+     "records": 456,
+     "sources": 7
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 54,
+     "sources": 10
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-11-23",
+     "records": 5167,
+     "sources": 7
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 2912,
+     "sources": 10
+    },
+    "durability": {
+     "lastCollectedOn": "2026-11-23",
+     "records": 630,
+     "sources": 10
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-11-20",
+     "records": 28,
+     "sources": 3
+    },
+    "flights": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 316,
+     "sources": 10
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 112,
+     "sources": 10
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-23",
+     "records": 22657,
+     "sources": 7
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 22,
+     "sources": 10
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-23",
+     "records": 8568,
+     "sources": 7
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 22,
+     "sources": 10
+    },
+    "loot": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 1827,
+     "sources": 10
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 1009,
+     "sources": 10
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-11-23",
+     "records": 4816,
+     "sources": 7
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 347,
+     "sources": 10
+    },
+    "probes": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 1,
+     "sources": 7
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-11-23",
+     "records": 818,
+     "sources": 10
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-11-23",
+     "records": 6613,
+     "sources": 10
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-11-23",
+     "records": 5051,
+     "sources": 7
+    },
+    "rank_scan.enUS": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 35,
+     "sources": 3
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 109,
+     "sources": 5
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 3931,
+     "sources": 5
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 957,
+     "sources": 10
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 1990,
+     "sources": 6
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 67,
+     "sources": 10
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 591,
+     "sources": 10
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 154,
+     "sources": 10
+    }
+   },
+   "1.60.1.71037": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 449,
+     "sources": 6
+    },
+    "broadcast_text.koKR": {
+     "lastCollectedOn": "2026-11-25",
+     "records": 86,
+     "sources": 1
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 33,
+     "sources": 10
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 5402,
+     "sources": 6
+    },
+    "creature_details.koKR": {
+     "lastCollectedOn": "2026-11-25",
+     "records": 382,
+     "sources": 1
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 2534,
+     "sources": 10
+    },
+    "durability": {
+     "lastCollectedOn": "2026-12-03",
+     "records": 537,
+     "sources": 10
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 37,
+     "sources": 5
+    },
+    "flights": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 408,
+     "sources": 10
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 91,
+     "sources": 10
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 23146,
+     "sources": 6
+    },
+    "hotfixes.koKR": {
+     "lastCollectedOn": "2026-11-25",
+     "records": 25685,
+     "sources": 1
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 29,
+     "sources": 10
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 8965,
+     "sources": 6
+    },
+    "item_hotfixes.koKR": {
+     "lastCollectedOn": "2026-11-25",
+     "records": 12345,
+     "sources": 1
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 36,
+     "sources": 10
+    },
+    "loot": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 1612,
+     "sources": 10
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 847,
+     "sources": 10
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 5179,
+     "sources": 6
+    },
+    "object_details.koKR": {
+     "lastCollectedOn": "2026-11-25",
+     "records": 229,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 298,
+     "sources": 10
+    },
+    "probes": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 1,
+     "sources": 5
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-11-25",
+     "records": 919,
+     "sources": 10
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-12-03",
+     "records": 6609,
+     "sources": 10
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-11-24",
+     "records": 5362,
+     "sources": 6
+    },
+    "quests.koKR": {
+     "lastCollectedOn": "2026-11-25",
+     "records": 2836,
+     "sources": 1
+    },
+    "rank_scan.enUS": {
+     "lastCollectedOn": "2026-11-25",
+     "records": 2,
+     "sources": 1
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-11-30",
+     "records": 102,
+     "sources": 1
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-12-19",
+     "records": 3931,
+     "sources": 3
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 804,
+     "sources": 9
+    },
+    "texts.koKR": {
+     "lastCollectedOn": "2026-11-27",
+     "records": 78,
+     "sources": 1
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-12-20",
+     "records": 1833,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 46,
+     "sources": 10
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 475,
+     "sources": 10
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 138,
+     "sources": 10
+    }
+   },
+   "1.60.1.71091": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 247,
+     "sources": 6
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 25,
+     "sources": 8
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 3804,
+     "sources": 5
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 1949,
+     "sources": 8
+    },
+    "durability": {
+     "lastCollectedOn": "2026-12-14",
+     "records": 358,
+     "sources": 8
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 31,
+     "sources": 4
+    },
+    "flights": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 300,
+     "sources": 8
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 74,
+     "sources": 8
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 26512,
+     "sources": 6
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 32,
+     "sources": 8
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 12988,
+     "sources": 6
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 18,
+     "sources": 8
+    },
+    "loot": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 720,
+     "sources": 8
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 598,
+     "sources": 8
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 3753,
+     "sources": 5
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 166,
+     "sources": 8
+    },
+    "probes": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 1,
+     "sources": 5
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 966,
+     "sources": 9
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-12-14",
+     "records": 5136,
+     "sources": 8
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 2424,
+     "sources": 5
+    },
+    "rank_scan.enUS": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 4,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 517,
+     "sources": 8
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-11-30",
+     "records": 1808,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 28,
+     "sources": 8
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 270,
+     "sources": 8
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 91,
+     "sources": 8
+    }
+   },
+   "1.60.1.71139": {
+    "barber": {
+     "lastCollectedOn": "2026-12-05",
+     "records": 3,
+     "sources": 3
+    },
+    "broadcast_text.deDE": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 71,
+     "sources": 1
+    },
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-12-06",
+     "records": 1025,
+     "sources": 7
+    },
+    "broadcast_text.koKR": {
+     "lastCollectedOn": "2026-12-04",
+     "records": 281,
+     "sources": 2
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 84,
+     "sources": 11
+    },
+    "creature_details.deDE": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 201,
+     "sources": 1
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-12-06",
+     "records": 8451,
+     "sources": 7
+    },
+    "creature_details.koKR": {
+     "lastCollectedOn": "2026-12-04",
+     "records": 4591,
+     "sources": 2
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 4425,
+     "sources": 11
+    },
+    "durability": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 952,
+     "sources": 11
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-12-04",
+     "records": 123,
+     "sources": 4
+    },
+    "flights": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 619,
+     "sources": 11
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 157,
+     "sources": 11
+    },
+    "hotfixes.deDE": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 21641,
+     "sources": 1
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-12-06",
+     "records": 23861,
+     "sources": 7
+    },
+    "hotfixes.koKR": {
+     "lastCollectedOn": "2026-12-04",
+     "records": 23439,
+     "sources": 2
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 42,
+     "sources": 11
+    },
+    "item_hotfixes.deDE": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 8099,
+     "sources": 1
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-12-06",
+     "records": 9551,
+     "sources": 7
+    },
+    "item_hotfixes.koKR": {
+     "lastCollectedOn": "2026-12-04",
+     "records": 9408,
+     "sources": 2
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 69,
+     "sources": 11
+    },
+    "loot": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 3119,
+     "sources": 11
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 1804,
+     "sources": 11
+    },
+    "object_details.deDE": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 319,
+     "sources": 1
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-12-06",
+     "records": 7302,
+     "sources": 7
+    },
+    "object_details.koKR": {
+     "lastCollectedOn": "2026-12-04",
+     "records": 3080,
+     "sources": 2
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 571,
+     "sources": 11
+    },
+    "probes": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 1,
+     "sources": 7
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-12-06",
+     "records": 1314,
+     "sources": 11
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 6614,
+     "sources": 11
+    },
+    "quests.deDE": {
+     "lastCollectedOn": "2026-11-26",
+     "records": 126,
+     "sources": 1
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-12-06",
+     "records": 5279,
+     "sources": 7
+    },
+    "quests.koKR": {
+     "lastCollectedOn": "2026-12-04",
+     "records": 3757,
+     "sources": 2
+    },
+    "rank_scan.enUS": {
+     "lastCollectedOn": "2026-12-05",
+     "records": 30,
+     "sources": 1
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 108,
+     "sources": 3
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 3932,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 1668,
+     "sources": 9
+    },
+    "texts.koKR": {
+     "lastCollectedOn": "2026-12-05",
+     "records": 45,
+     "sources": 2
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 1859,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 97,
+     "sources": 11
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 1001,
+     "sources": 11
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 239,
+     "sources": 11
+    }
+   },
+   "1.60.1.71309": {
+    "barber": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 2,
+     "sources": 2
+    },
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 373,
+     "sources": 8
+    },
+    "broadcast_text.koKR": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 372,
+     "sources": 2
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 31,
+     "sources": 9
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 6529,
+     "sources": 8
+    },
+    "creature_details.koKR": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 4067,
+     "sources": 2
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 2986,
+     "sources": 9
+    },
+    "durability": {
+     "lastCollectedOn": "2026-12-10",
+     "records": 626,
+     "sources": 9
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 93,
+     "sources": 6
+    },
+    "flights": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 523,
+     "sources": 9
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 92,
+     "sources": 9
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 25756,
+     "sources": 8
+    },
+    "hotfixes.koKR": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 24393,
+     "sources": 2
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 51,
+     "sources": 9
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 9522,
+     "sources": 8
+    },
+    "item_hotfixes.koKR": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 8374,
+     "sources": 2
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 21,
+     "sources": 9
+    },
+    "loot": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 1596,
+     "sources": 9
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 1037,
+     "sources": 9
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 5684,
+     "sources": 8
+    },
+    "object_details.koKR": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 4440,
+     "sources": 2
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 224,
+     "sources": 9
+    },
+    "probes": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 1,
+     "sources": 6
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 1352,
+     "sources": 13
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-12-10",
+     "records": 6575,
+     "sources": 9
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 5055,
+     "sources": 8
+    },
+    "quests.koKR": {
+     "lastCollectedOn": "2026-12-09",
+     "records": 1691,
+     "sources": 2
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 621,
+     "sources": 7
+    },
+    "texts.koKR": {
+     "lastCollectedOn": "2026-12-11",
+     "records": 136,
+     "sources": 2
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 35,
+     "sources": 9
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 350,
+     "sources": 9
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 114,
+     "sources": 9
+    }
+   },
+   "1.60.1.71346": {
+    "barber": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 2,
+     "sources": 2
+    },
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 675,
+     "sources": 8
+    },
+    "broadcast_text.koKR": {
+     "lastCollectedOn": "2026-12-12",
+     "records": 207,
+     "sources": 1
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 68,
+     "sources": 8
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 7673,
+     "sources": 8
+    },
+    "creature_details.koKR": {
+     "lastCollectedOn": "2026-12-12",
+     "records": 3442,
+     "sources": 1
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 3697,
+     "sources": 8
+    },
+    "durability": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 842,
+     "sources": 8
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-12-14",
+     "records": 73,
+     "sources": 5
+    },
+    "flights": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 679,
+     "sources": 8
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 120,
+     "sources": 8
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 28184,
+     "sources": 8
+    },
+    "hotfixes.koKR": {
+     "lastCollectedOn": "2026-12-12",
+     "records": 26268,
+     "sources": 1
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 24,
+     "sources": 8
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 11733,
+     "sources": 8
+    },
+    "item_hotfixes.koKR": {
+     "lastCollectedOn": "2026-12-12",
+     "records": 9861,
+     "sources": 1
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 29,
+     "sources": 8
+    },
+    "loot": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 2211,
+     "sources": 8
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 1533,
+     "sources": 8
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 6753,
+     "sources": 8
+    },
+    "object_details.koKR": {
+     "lastCollectedOn": "2026-12-12",
+     "records": 3311,
+     "sources": 1
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 405,
+     "sources": 8
+    },
+    "probes": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 1,
+     "sources": 6
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 1514,
+     "sources": 12
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 6613,
+     "sources": 8
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-12-15",
+     "records": 5442,
+     "sources": 8
+    },
+    "quests.koKR": {
+     "lastCollectedOn": "2026-12-12",
+     "records": 2741,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 943,
+     "sources": 7
+    },
+    "texts.koKR": {
+     "lastCollectedOn": "2026-12-12",
+     "records": 294,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 83,
+     "sources": 8
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 612,
+     "sources": 8
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-12-16",
+     "records": 186,
+     "sources": 8
+    }
+   },
+   "1.60.1.71427": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-12-18",
+     "records": 395,
+     "sources": 7
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 29,
+     "sources": 8
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-12-18",
+     "records": 6288,
+     "sources": 7
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 1995,
+     "sources": 8
+    },
+    "durability": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 426,
+     "sources": 8
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-12-18",
+     "records": 46,
+     "sources": 3
+    },
+    "flights": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 433,
+     "sources": 8
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 63,
+     "sources": 8
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-12-18",
+     "records": 28591,
+     "sources": 7
+    },
+    "hunter_pets": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 7,
+     "sources": 8
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-12-18",
+     "records": 10804,
+     "sources": 7
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 19,
+     "sources": 8
+    },
+    "loot": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 811,
+     "sources": 8
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 698,
+     "sources": 8
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-12-18",
+     "records": 5650,
+     "sources": 7
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 143,
+     "sources": 8
+    },
+    "probes": {
+     "lastCollectedOn": "2026-12-19",
+     "records": 1,
+     "sources": 4
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-12-18",
+     "records": 1433,
+     "sources": 10
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 6429,
+     "sources": 8
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-12-18",
+     "records": 5250,
+     "sources": 7
+    },
+    "rank_scan.enUS": {
+     "lastCollectedOn": "2026-12-19",
+     "records": 6,
+     "sources": 1
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 103,
+     "sources": 2
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 3929,
+     "sources": 1
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 478,
+     "sources": 8
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 1833,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 10,
+     "sources": 8
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 197,
+     "sources": 8
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-12-21",
+     "records": 74,
+     "sources": 8
+    }
+   },
+   "1.60.1.71542": {
+    "broadcast_text.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 360,
+     "sources": 7
+    },
+    "character_stats": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 27,
+     "sources": 6
+    },
+    "creature_details.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 6398,
+     "sources": 7
+    },
+    "creatures": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 2058,
+     "sources": 6
+    },
+    "durability": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 496,
+     "sources": 6
+    },
+    "encounters": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 41,
+     "sources": 4
+    },
+    "flights": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 518,
+     "sources": 6
+    },
+    "game_rules": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 72,
+     "sources": 6
+    },
+    "hotfixes.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 27748,
+     "sources": 7
+    },
+    "item_hotfixes.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 10740,
+     "sources": 7
+    },
+    "item_uses": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 16,
+     "sources": 6
+    },
+    "loot": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 796,
+     "sources": 6
+    },
+    "npcs": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 701,
+     "sources": 6
+    },
+    "object_details.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 6212,
+     "sources": 7
+    },
+    "objectives": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 98,
+     "sources": 6
+    },
+    "probes": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 1,
+     "sources": 5
+    },
+    "quest_prerequisites": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 1450,
+     "sources": 9
+    },
+    "quest_scan": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 6557,
+     "sources": 6
+    },
+    "quests.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 5378,
+     "sources": 7
+    },
+    "rank_scan.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 7,
+     "sources": 2
+    },
+    "stat_scan.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 104,
+     "sources": 1
+    },
+    "talent_scan.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 3929,
+     "sources": 2
+    },
+    "texts.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 427,
+     "sources": 6
+    },
+    "tooltip_scan.enUS": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 1863,
+     "sources": 1
+    },
+    "trainers": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 15,
+     "sources": 6
+    },
+    "turn_ins": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 153,
+     "sources": 6
+    },
+    "vendors": {
+     "lastCollectedOn": "2026-12-22",
+     "records": 68,
+     "sources": 6
+    }
+   }
+  }
+ },
+ "schemaVersion": 1
+}

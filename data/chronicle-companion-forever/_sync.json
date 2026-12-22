@@ -1,0 +1,106 @@
+{
+ "branch": "main",
+ "file_count": 23,
+ "files": {
+  ".github/workflows/release.yml": {
+   "bytes": 695,
+   "sha256": "b063271950155a4611d1b543e21e701cafbb0e06d390ab7dbbbdb3133a924b36"
+  },
+  ".pkgmeta": {
+   "bytes": 94,
+   "sha256": "52ee7f52998280a3f2a1926440e18df238083391f5b683b0fc5ccbb4e2e4dbac"
+  },
+  "ChronicleCompanionForever.lua": {
+   "bytes": 4458,
+   "sha256": "d059266e0b9eacb7c40389d3d455e5e2ed2bf4280a3779fb882c95858193b2f7"
+  },
+  "ChronicleCompanionForever.toc": {
+   "bytes": 420,
+   "sha256": "c54111156b48daf05a59974fbb176257a49cf9e802fed2c79206b05e3f088e7f"
+  },
+  "LICENSE": {
+   "bytes": 1087,
+   "sha256": "32b55a86d22bce68391c0ae9348819c8cc1be934b19b8b3c1f33f70684cae6d7"
+  },
+  "Media/icon.tga": {
+   "bytes": 16402,
+   "sha256": "c4c381eb9273207af1ba9eceb7ddd83c65134231ef8ddfc30415763c371269f4"
+  },
+  "MinimapButton.lua": {
+   "bytes": 4161,
+   "sha256": "95dd21ea5d6b79d73fb8b7364ff2614e279f284dba5d27ca39af73ca5da5fe30"
+  },
+  "README.md": {
+   "bytes": 4165,
+   "sha256": "9ad368ab209e62be56b5a442fd492aca9efea00b33e2dedf54bde64c08e1f749"
+  },
+  "ScoutingNearby.lua": {
+   "bytes": 3951,
+   "sha256": "28ca241cf887a6679add13682c23b92e34a9227b782c4340b4745f8aabfe9d0e"
+  },
+  "ScoutingRoster.lua": {
+   "bytes": 6280,
+   "sha256": "ddfe4f41bb186bd6d0dadd7e820b8becd70cd8e42a275dc4d684f7168d9d4118"
+  },
+  "ScoutingStorage.lua": {
+   "bytes": 8931,
+   "sha256": "b8819d9da451a89acac251e95db4665e86e25fda03bea4bf4977d8b859a2a79a"
+  },
+  "assets/ChronicleLogoCenter.svg": {
+   "bytes": 246439,
+   "sha256": "fa0b776e0ccb353e7ba3ac6c54cd52188afe19576bb0d523f324b82b7f5e8e74"
+  },
+  "docs/scouting.md": {
+   "bytes": 20858,
+   "sha256": "b12e96e850e8598f8b6eff9a086afc6afa2b15487b97d83fc84ed760cb081eac"
+  },
+  "tests/test_addon.lua": {
+   "bytes": 4118,
+   "sha256": "2a5f1a18ef99fbc507531b845968581eca19800ee7532b56e4a8a65337a9b2a7"
+  },
+  "tests/test_collections.lua": {
+   "bytes": 3059,
+   "sha256": "de04aac0f0a8dc1c302bec115bc7012526aef579b28192812178bbfa985a38f9"
+  },
+  "tests/test_diagnostics.lua": {
+   "bytes": 3753,
+   "sha256": "d8639ddcd275f9978f3b07981b47a1f3c3f827bb6fa7811763a34564fa6f04a7"
+  },
+  "tests/test_minimap.lua": {
+   "bytes": 5166,
+   "sha256": "ff4dc9a3abc837a7ba21acb4318b34d0094ad4a4897b0574a1943c519cc40ea2"
+  },
+  "tests/test_scouting_identity.lua": {
+   "bytes": 7303,
+   "sha256": "e62f9da18925c663536ef9e9d73b821491dd26ec6c904892b454c8d3ed0072e4"
+  },
+  "tests/test_scouting_nearby.lua": {
+   "bytes": 3930,
+   "sha256": "5a67fbf71f806e22134f496b617010c413ad2f02168c2a37ba8f5a89aea7e3a4"
+  },
+  "tests/test_scouting_roster.lua": {
+   "bytes": 4031,
+   "sha256": "a5ac90f6504fe912e1e27b272bda323889bc39e05fc72d940ec35e980e502515"
+  },
+  "tests/test_scouting_storage.lua": {
+   "bytes": 6261,
+   "sha256": "9df4d2458257c16597a7236dc87a46ead8f595db2af31ef344863a01239a219d"
+  },
+  "textures/Off.tga": {
+   "bytes": 16402,
+   "sha256": "9b01a08a87257bc49fa68281ca9c400fd6c90bca1c2ab295d7d54597e4eb1838"
+  },
+  "textures/On.tga": {
+   "bytes": 16402,
+   "sha256": "d525537e15801ebb430e3d96772027a54cf9bd122af783fb4acf9bc055d8701a"
+  }
+ },
+ "last_changed_utc": "2026-12-22T19:57:02Z",
+ "source": "https://github.com/Emyrk/ChronicleCompanionForever",
+ "total_bytes": 388366,
+ "upstream_commit": {
+  "date": "2026-12-17T02:38:38Z",
+  "message": "Merge pull request #12 from Emyrk/fix/combat-log-status",
+  "sha": "09c84e47ee87547f23da71736048c0f7168d640e"
+ }
+}

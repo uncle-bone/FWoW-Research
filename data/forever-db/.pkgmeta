@@ -1,0 +1,37 @@
+package-as: ForeverDB
+
+move-folders:
+  ForeverDB/ForeverDB: ForeverDB
+  ForeverDB/ForeverDB_Full: ForeverDB_Full
+  ForeverDB/ForeverDB_Locales: ForeverDB_Locales
+  ForeverDB/ForeverDB_Collector: ForeverDB_Collector
+  ForeverDB/ForeverDB_BugButton: ForeverDB_BugButton
+  ForeverDB/ForeverDB_Nav: ForeverDB_Nav
+  ForeverDB/ForeverDB_Nav_Instances: ForeverDB_Nav_Instances
+
+ignore:
+  - tools
+  - tests
+  - slices
+  - collected
+  - recorded
+  - incoming
+  - combed
+  - kovarel
+  - COMB.md
+  - comb.json
+  - work
+  - dist
+  - out
+  - REPORT.md
+  - COVERAGE.md
+  - API.md
+  - TRUST.md
+  - sources.json
+  - README.md
+  - LICENSE-DATA.txt
+  - manifest.json
+  - sync-app
+  - server
+  - app-uploads
+  - .github

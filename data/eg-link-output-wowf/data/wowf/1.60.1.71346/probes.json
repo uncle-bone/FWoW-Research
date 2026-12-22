@@ -1,0 +1,45 @@
+{
+ "meta": {
+  "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+  "clientBuild": "1.60.1.71346",
+  "collectedOn": {
+   "first": "2026-12-12",
+   "last": "2026-12-16"
+  },
+  "dataset": "probes",
+  "license": "CC BY 4.0",
+  "product": "wowf",
+  "schemaVersion": 1,
+  "sources": 6
+ },
+ "probes": {
+  "groupChecks": {
+   "collectedOn": {
+    "first": "2026-12-12",
+    "last": "2026-12-16"
+   },
+   "keys": {
+    "Freeforall|no|none|none": 73,
+    "Freeforall|no|self|more": 59,
+    "Freeforall|no|self|quest": 1,
+    "Freeforall|yes|none|more": 336,
+    "Freeforall|yes|none|none": 183,
+    "Freeforall|yes|none|quest": 11,
+    "Freeforall|yes|self|more": 67,
+    "Group|no|none|more": 85,
+    "Group|no|none|none": 797,
+    "Group|no|self|more": 12,
+    "Group|no|self|quest": 1,
+    "Group|unknown|none|none": 1,
+    "Group|yes|none|more": 579,
+    "Group|yes|none|none": 72,
+    "Group|yes|none|quest": 51,
+    "Group|yes|self|more": 64,
+    "Group|yes|self|quest": 6,
+    "Masterlooter|no|none|none": 1,
+    "Masterlooter|yes|none|none": 1
+   },
+   "sources": 6
+  }
+ }
+}

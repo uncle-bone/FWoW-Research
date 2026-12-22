@@ -1,0 +1,106 @@
+# Reruns every build whenever WoWSims Forever ships a new version (it follows each patch and hotfix),
+# and whenever the builds or the guide talents change, then commits data/sims.json. GitHub Pages republishes the site on the push.
+name: Update sim numbers
+
+on:
+  schedule:
+    - cron: '17 */6 * * *' # every 6 hours; it only sims when there is a new sim version
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Sim again even if the sim version did not change'
+        type: boolean
+        default: false
+  push: # the builds or the guide talents changed: sim again on the same version
+    branches: [main]
+    paths:
+      - 'tools/sims/**'
+      - 'data/talent-builds.json'
+
+permissions:
+  contents: write
+  issues: write # tools/sims/watch.py opens one when a spec without numbers becomes simulable
+
+concurrency:
+  group: update-sims
+  cancel-in-progress: false
+
+jobs:
+  sims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the latest WoWSims Forever release
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/wowsims/forever/releases/latest | jq -r .tag_name)
+          cur=$(jq -r '.sim // "none"' data/sims.json 2>/dev/null || echo none)
+          echo "latest=$tag current=$cur"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ "$tag" = "$cur" ] && [ "${{ inputs.force }}" != "true" ] && [ "${{ github.event_name }}" != "push" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download the sim and its presets
+        if: steps.rel.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          curl -fsSL -o cli.zip "https://github.com/wowsims/forever/releases/download/$TAG/wowsimcli_linux_amd64.zip"
+          unzip -o -q cli.zip -d simbin
+          bin=$(find simbin -type f -name 'wowsimcli*' | head -1)
+          chmod +x "$bin"; echo "SIMCLI=$PWD/$bin" >> "$GITHUB_ENV"
+          git clone --quiet --depth 1 --branch "$TAG" --filter=blob:none --sparse https://github.com/wowsims/forever wowsims
+          git -C wowsims sparse-checkout set ui/specs ui/sim/talents/trees
+
+      - name: Watch for specs WoWSims starts simulating
+        if: steps.rel.outputs.skip != 'true'
+        continue-on-error: true # a failed warning must not stop the sims
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          python3 tools/sims/watch.py --specs wowsims/ui/specs --version "$TAG" --out watch.json
+          jq -c '.[]' watch.json | while read -r f; do
+            title=$(echo "$f" | jq -r .title)
+            # one issue per finding, ever: an issue already opened (or closed) with this title is enough
+            n=$(gh issue list --state all --search "in:title \"$title\"" --json title --jq "map(select(.title == \"$title\")) | length")
+            if [ "$n" = "0" ]; then echo "$f" | jq -r .body > body.md; gh issue create --title "$title" --body-file body.md; fi
+          done
+
+      - name: Sim every build
+        id: sim
+        if: steps.rel.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          set +e
+          python3 tools/sims/run.py --cli "$SIMCLI" --specs wowsims/ui/specs --version "$TAG" --iterations 25000 --jobs 4
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          python3 tools/sims/talents.py --trees wowsims/ui/sim/talents/trees --version "$TAG" || echo "::warning::talent trees not updated"
+
+      - name: Commit the new numbers
+        if: steps.rel.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          git config user.name "forever-tiers-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sims.json data/spells.json data/talents.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "Sim numbers: WoWSims Forever $TAG"
+          git pull --rebase --quiet origin main
+          git push
+
+      - name: Fail when some builds did not sim
+        if: steps.rel.outputs.skip != 'true'
+        run: |
+          errs=$(jq '.errors | length' data/sims.json)
+          if [ "$errs" != "0" ]; then
+            echo "::warning::$errs build(s) failed and kept their previous numbers:"; jq -r '.errors | keys[]' data/sims.json
+            exit 1
+          fi

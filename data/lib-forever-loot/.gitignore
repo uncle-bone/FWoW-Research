@@ -1,0 +1,8 @@
+__pycache__/
+# dLootTable's checkout and the data sources the update workflow builds from.
+/dlt/
+/cache/
+# Made by the workflows and by local runs of the packager.
+RELEASE-NOTES.md
+github-notes.md
+.release/

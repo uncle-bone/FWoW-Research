@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The app's ◭ mark: a gold triangle with its left half filled, on a transparent background. Darker on light tabs. -->
+  <style>.line { stroke: #e4b66b } .half { fill: #e4b66b } @media (prefers-color-scheme: light) { .line { stroke: #a06a14 } .half { fill: #a06a14 } }</style>
+  <path class="line" d="M32 5 L60 57 H4 Z" fill="none" stroke-width="6" stroke-linejoin="round"/>
+  <path class="half" d="M32 5 V57 H4 Z"/>
+</svg>

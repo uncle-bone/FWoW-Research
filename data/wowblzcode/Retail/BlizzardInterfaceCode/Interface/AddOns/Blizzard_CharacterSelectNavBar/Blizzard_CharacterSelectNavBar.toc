@@ -1,0 +1,10 @@
+## Title: Blizzard_CharacterSelectNavBar
+## Author: Blizzard Entertainment
+## Dep: Blizzard_SharedXML
+## Dep: Blizzard_GameModeSelect
+## AllowLoad: Glue
+CharacterSelectNavBar.lua
+[Game]\CharacterSelectNavBar.lua	[AllowLoadGameType camelot]
+CharacterSelectNavBar.xml
+CharacterSelectNavTemplates.xml	[ExcludeLoadGameType camelot]
+[Game]\CharacterSelectNavTemplates.xml		[AllowLoadGameType camelot]

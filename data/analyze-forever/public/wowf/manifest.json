@@ -1,0 +1,637 @@
+{
+ "source": "https://wowfguides.com/",
+ "bosses": {
+  "chillhowl": {
+   "name": "Chillhowl",
+   "dir": "3d/chillhowl/",
+   "origin": [
+    20.9,
+    -19.5
+   ],
+   "boss": "chillhowl.json",
+   "files": [
+    "chillhowl.json"
+   ]
+  },
+  "tangleclaw": {
+   "name": "Elder Tangleclaw",
+   "dir": "3d/tangleclaw/",
+   "origin": [
+    15.0,
+    -0.2
+   ],
+   "boss": "tangleclaw.json",
+   "files": [
+    "earthtotem.json",
+    "firetotem.json",
+    "rumbler.json",
+    "tangleclaw.json",
+    "watertotem.json",
+    "windtotem.json"
+   ]
+  },
+  "amethrax": {
+   "name": "Amethrax",
+   "dir": "3d/amethrax/",
+   "origin": [
+    -10.0,
+    -34.8
+   ],
+   "boss": "amethrax.json",
+   "files": [
+    "amethrax.json",
+    "crystal.json"
+   ]
+  },
+  "khalith": {
+   "name": "Khalith the Dreadspinner",
+   "dir": "3d/khalith/",
+   "origin": [
+    2.6,
+    -13.5
+   ],
+   "boss": "arrax.json",
+   "files": [
+    "arrax.json",
+    "gallows.json",
+    "khalith.json"
+   ]
+  },
+  "well": {
+   "name": "Well of Sorrow",
+   "dir": "3d/well/",
+   "origin": [
+    11.1,
+    -0.2
+   ],
+   "boss": "well.json",
+   "files": [
+    "tear.json",
+    "well.json"
+   ]
+  },
+  "dellynar": {
+   "name": "Del'lynar Songwood",
+   "dir": "3d/dellynar/",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "boss": "dellynar.json",
+   "files": [
+    "dellynar.json"
+   ]
+  },
+  "ravus": {
+   "name": "Ravus and Darlissa",
+   "dir": "3d/ravus/",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "boss": "ravus.json",
+   "files": [
+    "darlissa.json",
+    "ravus.json"
+   ]
+  },
+  "sonya": {
+   "name": "Sonya Darkhallow",
+   "dir": "3d/sonya/",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "boss": "sonya.json",
+   "files": [
+    "effigy.json",
+    "sonya.json",
+    "spirit.json"
+   ]
+  },
+  "umbrinoth": {
+   "name": "Umbrinoth",
+   "dir": "3d/umbrinoth/",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "boss": "umbrinoth.json",
+   "files": [
+    "felguard.json",
+    "felhunter.json",
+    "felimp.json",
+    "infernal.json",
+    "umbrinoth.json"
+   ]
+  },
+  "onyxia": {
+   "name": "Onyxia",
+   "dir": "3d/onyxia/",
+   "origin": [
+    0.0,
+    -30.0
+   ],
+   "boss": "onyxia.json",
+   "files": [
+    "guard.json",
+    "onyfly.json",
+    "onyxia.json",
+    "whelp.json"
+   ],
+   "page": "onyxias-lair"
+  },
+  "bandalar": {
+   "name": "Bandalar",
+   "dir": "3d/bandalar/",
+   "origin": [
+    9.3,
+    0.3
+   ],
+   "boss": "bandalar.json",
+   "files": [
+    "bandalar.json",
+    "treant.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "ancientofdecay": {
+   "name": "Ancient of Decay",
+   "dir": "3d/ancientofdecay/",
+   "origin": [
+    20.0,
+    -10.0
+   ],
+   "boss": "aod.json",
+   "files": [
+    "aod.json",
+    "fungus.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "gloomlurker": {
+   "name": "Old Gloomlurker",
+   "dir": "3d/gloomlurker/",
+   "origin": [
+    -14.0,
+    -4.0
+   ],
+   "boss": "gloomlurker.json",
+   "files": [
+    "gloomlurker.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "gharalis": {
+   "name": "Gharalis the Abyssal",
+   "dir": "3d/gharalis/",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "boss": "gharalis.json",
+   "files": [
+    "gharalis.json",
+    "kathris.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "haunted": {
+   "name": "The Haunted",
+   "dir": "3d/haunted/",
+   "origin": null,
+   "boss": "kathris.json",
+   "files": [
+    "kathris.json",
+    "soul.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "battalion": {
+   "name": "Time-Lost Battalion",
+   "dir": "3d/battalion/",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "boss": "vaelorian.json",
+   "files": [
+    "archer.json",
+    "astraea.json",
+    "basaltus.json",
+    "dryad.json",
+    "sapling.json",
+    "vaelorian.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "hippogryph": {
+   "name": "Sylvestris Dusksong",
+   "dir": "3d/hippogryph/",
+   "origin": [
+    -1.0,
+    3.0
+   ],
+   "boss": "syl.json",
+   "files": [
+    "stormwraith.json",
+    "syl.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "anara": {
+   "name": "Anara Chillwind",
+   "dir": "3d/anara/",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "boss": "anara.json",
+   "files": [
+    "anara.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "minderel": {
+   "name": "Elder Minderel",
+   "dir": "3d/minderel/",
+   "origin": [
+    11.0,
+    0.0
+   ],
+   "boss": "minderel.json",
+   "files": [
+    "aelandra.json",
+    "claw.json",
+    "minderel.json",
+    "owl.json",
+    "sentinel.json",
+    "sylandris.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "stillwind": {
+   "name": "Tracker Stillwind",
+   "dir": "3d/stillwind/",
+   "origin": [
+    8.0,
+    -2.0
+   ],
+   "boss": "stillwind.json",
+   "files": [
+    "stillwind.json",
+    "wind.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "council": {
+   "name": "Council of Thorns",
+   "dir": "3d/council/",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "boss": "sendariel.json",
+   "files": [
+    "baelin.json",
+    "mave.json",
+    "sendariel.json",
+    "starsong.json",
+    "treant2.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "nythus": {
+   "name": "Nythus the Dreambound",
+   "dir": "3d/nythus/",
+   "origin": [
+    -15.3,
+    2.1
+   ],
+   "boss": "nythus.json",
+   "files": [
+    "nythus.json",
+    "thorn03.json"
+   ],
+   "page": "hyjal-summit"
+  },
+  "wildking": {
+   "name": "The Wild King",
+   "dir": "3d/wildking/",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "boss": "valdrus.json",
+   "files": [
+    "orb.json",
+    "raven.json",
+    "spider.json",
+    "tlizard.json",
+    "tomb.json",
+    "valdrus.json",
+    "wildform.json"
+   ],
+   "page": "hyjal-summit"
+  }
+ },
+ "pins": {
+  "chillhowl": [
+   -232,
+   800,
+   595.4
+  ],
+  "tangleclaw": [
+   21,
+   417,
+   639.3
+  ],
+  "amethrax": [
+   15,
+   790,
+   639.8
+  ],
+  "khalith": [
+   -285,
+   1200,
+   529.3
+  ],
+  "well": [
+   -590,
+   1004,
+   660.3
+  ],
+  "dellynar": [
+   101.3,
+   982.0,
+   523.9
+  ],
+  "ravus": [
+   115.5,
+   574.5,
+   523.8
+  ],
+  "sonya": [
+   447.5,
+   1044,
+   542.1
+  ],
+  "umbrinoth": [
+   450.0,
+   1352.0,
+   542.3
+  ],
+  "bandalar": [
+   -4871.4,
+   -5048.7,
+   1194.6
+  ],
+  "ancientofdecay": [
+   -4465.6,
+   -5079.1,
+   1126.8
+  ],
+  "gloomlurker": [
+   -4601.2,
+   -4705.1,
+   1068.3
+  ],
+  "gharalis": [
+   -4418.5,
+   -4907.2,
+   446.6
+  ],
+  "haunted": [
+   -3705.3,
+   -5365.5,
+   373.4
+  ],
+  "battalion": [
+   -4179.2,
+   -5035.4,
+   1144.3
+  ],
+  "sylvestris": [
+   -3855.6,
+   -5052.9,
+   1190.1
+  ],
+  "anara": [
+   -5010.3,
+   -5320.6,
+   1251.8
+  ],
+  "minderel": [
+   -5149.4,
+   -5642.2,
+   1334.5
+  ],
+  "stillwind": [
+   -5348.0,
+   -5575.0,
+   1409.7
+  ],
+  "council": [
+   -5014.0,
+   -5045.0,
+   1042.0
+  ],
+  "nythus": [
+   -5065.4,
+   -5047.1,
+   1022.9
+  ],
+  "wildking": [
+   -5760.0,
+   -4795.0,
+   916.6
+  ]
+ },
+ "abilityArt": {
+  "chillhowl": {
+   "Rime Slam": "img/chillhowl/rime.jpg",
+   "Stalagmite Upheaval": "img/chillhowl/stalag.jpg",
+   "Snowlder Toss": "img/chillhowl/snowlder.jpg",
+   "Frigid Squall": "img/chillhowl/squall.jpg",
+   "Furious Smash": "img/chillhowl/smash.jpg",
+   "Snowdrift": "img/chillhowl/snowdrift.jpg",
+   "Bitter Cold": "img/chillhowl/bitter.jpg"
+  },
+  "tangleclaw": {
+   "Chain Lightning": "img/tangleclaw/chain.jpg",
+   "Summon Totem": "img/tangleclaw/summon.jpg",
+   "Flame Nova": "img/tangleclaw/fire.jpg",
+   "Crushing Waters": "img/tangleclaw/water.jpg",
+   "Furious Assault": "img/tangleclaw/wind.jpg",
+   "Call of the Earth": "img/tangleclaw/earth.jpg",
+   "Totemic Resurgence": "img/tangleclaw/resurgence.jpg"
+  },
+  "amethrax": {
+   "Geode Pulse": "img/amethrax/geode.jpg",
+   "Amethyst Attunement": "img/amethrax/attune.jpg",
+   "Crystal Breaker": "img/amethrax/breaker.jpg",
+   "Amethyst Expulsion": "img/amethrax/expulsion.jpg",
+   "Unstable Amethyst": "img/amethrax/unstable.jpg"
+  },
+  "khalith": {
+   "Fixate": "img/khalith/fixate.jpg",
+   "Coiled Gallows": "img/khalith/gallows.jpg",
+   "Dreadful Pierce": "img/khalith/pierce.jpg",
+   "Ruinous Blight": "img/khalith/blight.jpg"
+  },
+  "well": {
+   "Power Overwhelming": "img/well/po.jpg",
+   "Summon Tears": "img/well/tears.jpg",
+   "Fel Drenched": "img/well/fel.jpg",
+   "Merciless Flood": "img/well/flood.jpg",
+   "Hydraulic Press": "img/well/press.jpg"
+  },
+  "dellynar": {
+   "Arcane Orb": "img/dellynar/orb.jpg",
+   "Arcane Vulnerability": "img/dellynar/vuln.jpg",
+   "Runic Tempest": "img/dellynar/tempest.jpg",
+   "Inexorable Advance": "img/dellynar/advance.jpg",
+   "Time Stop": "img/dellynar/timestop.jpg",
+   "Arcane Cascade": "img/dellynar/cascade.jpg"
+  },
+  "ravus": {
+   "Love Crazed": "img/ravus/crazed.jpg",
+   "Ravish": "img/ravus/ravish.jpg",
+   "Passion Nova": "img/ravus/nova.jpg",
+   "Out With a Bang": "img/ravus/bang.jpg",
+   "Primal Attraction": "img/ravus/attraction.jpg",
+   "Heartbreak": "img/ravus/heartbreak.jpg"
+  },
+  "sonya": {
+   "Shadow Strike": "img/sonya/strike.jpg",
+   "Fan of Knives": "img/sonya/knives.jpg",
+   "Enveloping Shadows": "img/sonya/envelop.jpg",
+   "Deepening Shadows": "img/sonya/deepening.jpg",
+   "Shadow Barrage": "img/sonya/barrage.jpg",
+   "Mark of the Raven": "img/sonya/raven.jpg",
+   "Avatar of Vengeance": "img/sonya/avatar.jpg",
+   "Spirits of Vengeance": "img/sonya/spirits.jpg",
+   "Assimilate": "img/sonya/assimilate.jpg"
+  },
+  "umbrinoth": {
+   "Infernal Slash": "img/umbrinoth/slash.jpg",
+   "Rain of Chaos": "img/umbrinoth/rain.jpg",
+   "Mark of Doom": "img/umbrinoth/doom.jpg",
+   "Mark of Chaos": "img/umbrinoth/hellfire.jpg",
+   "Nether Tear": "img/umbrinoth/tear.jpg",
+   "Fel Infusion": "img/umbrinoth/infusion.jpg",
+   "Phase Explosion": "img/umbrinoth/phasex.jpg"
+  },
+  "onyxia": {
+   "Flame Breath": "img/onyxia/flamebreath.jpg",
+   "Tail Sweep": "img/onyxia/tailsweep.jpg",
+   "Ignite Weapon": "img/onyxia/ignite.jpg",
+   "Fireball": "img/onyxia/fireball.jpg",
+   "Breath": "img/onyxia/deepbreath.jpg",
+   "Bellowing Roar": "img/onyxia/roar.jpg",
+   "Blast Nova": "img/onyxia/blastnova.jpg",
+   "Wing Buffet": "img/onyxia/wingbuffet.jpg"
+  },
+  "bandalar": {
+   "Entangling Roots": "img/bandalar/roots.jpg",
+   "Heaven's Wrath": "img/bandalar/wrath.jpg",
+   "Force of Nature": "img/bandalar/fon.jpg",
+   "Thorns Aura": "img/bandalar/thorns.jpg",
+   "Wild Slash": "img/bandalar/wildslash.jpg"
+  },
+  "ancientofdecay": {
+   "Putrid Strike": "img/ancientofdecay/strike.jpg",
+   "Mycosis": "img/ancientofdecay/mycosis.jpg",
+   "Rotting Breath": "img/ancientofdecay/breath.jpg",
+   "Putrefaction": "img/ancientofdecay/putre.jpg"
+  },
+  "gloomlurker": {
+   "Gruesome Wail": "img/gloomlurker/wail.jpg",
+   "Beseech the Mists": "img/gloomlurker/beseech.jpg",
+   "Renewing Fog": "img/gloomlurker/fog.jpg",
+   "Mournful Blow": "img/gloomlurker/blow.jpg"
+  },
+  "gharalis": {
+   "Rotting Spit": "img/gharalis/spit.jpg",
+   "Boiling Scream": "img/gharalis/scream.jpg",
+   "Reeking Miasma": "img/gharalis/miasma.jpg",
+   "Vicious Bite": "img/gharalis/bite.jpg",
+   "Unstable Possession": "img/gharalis/possession.jpg",
+   "Piercing Wail": "img/gharalis/wail.jpg"
+  },
+  "haunted": {
+   "Shriek": "img/haunted/shriek.jpg",
+   "Shrouding Bolt": "img/haunted/bolt.jpg",
+   "Haunt": "img/haunted/haunt.jpg",
+   "Tortured Mind": "img/haunted/mind.jpg",
+   "Soul Tether": "img/haunted/tether.jpg",
+   "Soul Rip": "img/haunted/rip.jpg"
+  },
+  "battalion": {
+   "Chaos Brand": "img/battalion/brand-face.png",
+   "Metamorphosis": "img/battalion/meta-face.png",
+   "Boulder Toss": "img/battalion/boulder-face.png",
+   "Prismatic Aegis": "img/battalion/aegis-face.png",
+   "Avalanche Wave": "img/battalion/wave-face.png"
+  },
+  "hippogryph": {
+   "Ricochet": "img/hippogryph/rico.jpg",
+   "Charged Shot": "img/hippogryph/charged.jpg",
+   "Rain of Arrows": "img/hippogryph/rain.jpg",
+   "Elune's Grace": "img/hippogryph/grace.jpg",
+   "Storm Leap": "img/hippogryph/leap.jpg",
+   "Ruination": "img/hippogryph/ruin.jpg"
+  },
+  "anara": {
+   "Lunar Mark": "img/anara/lmark.jpg",
+   "Lunar Fire": "img/anara/lfire.jpg",
+   "Starfall": "img/anara/starfall.jpg",
+   "Lunar Cascade": "img/anara/cascade.jpg",
+   "Umbral Mark": "img/anara/umark.jpg",
+   "Singularity": "img/anara/sing.jpg",
+   "Astral Bulwark": "img/anara/bulwark.jpg",
+   "Umbral Fire": "img/anara/ufire.jpg"
+  },
+  "minderel": {
+   "Lunar Rage": "img/minderel/rage.jpg",
+   "Crystallize": "img/minderel/crys.jpg",
+   "Cyclone": "img/minderel/cyclone.jpg",
+   "Prismatic Affliction": "img/minderel/prism.jpg"
+  },
+  "stillwind": {
+   "Burning Blade": "img/stillwind/bblade.jpg",
+   "Serrated Barb": "img/stillwind/barb.jpg",
+   "Multi-Shot": "img/stillwind/multi.jpg",
+   "Frosted Armaments": "img/stillwind/frost.jpg",
+   "Freezing Arrow": "img/stillwind/arrow.jpg",
+   "Howling Wind": "img/stillwind/howl.jpg",
+   "Fiery Armaments": "img/stillwind/fire.jpg",
+   "Enrage": "img/stillwind/enrage.jpg"
+  },
+  "council": {
+   "Force of Nature": "img/council/fon-face.png",
+   "Hurricane": "img/council/hurricane-face.png",
+   "Tranquility": "img/council/tranq-face.png",
+   "Empowering Roar": "img/council/roar-face.png",
+   "Starsurge": "img/council/surge-face.png"
+  },
+  "nythus": {
+   "Emerald Lightning": "img/nythus/lightning.jpg",
+   "Breath of Decay": "img/nythus/breath.jpg",
+   "Crushing Brambles": "img/nythus/bramble.jpg",
+   "Unstable Dream": "img/nythus/dream.jpg",
+   "Dreamless Waking": "img/nythus/waking.jpg"
+  },
+  "wildking": {
+   "Cosmic Wrath": "img/wildking/cosmic-face.png",
+   "Spider Form": "img/wildking/spider-face.png",
+   "Thunder Lizard Form": "img/wildking/lizard-face.png",
+   "Savage Slam": "img/wildking/slam-face.png",
+   "Dread Raven Form": "img/wildking/raven-face.png",
+   "Dreamfall": "img/wildking/dreamfall-face.png",
+   "Convoke the Spirits": "img/wildking/fixate-face.png",
+   "Wild Form": "img/wildking/wild.jpg"
+  }
+ },
+ "contextTextures": "3d/map/"
+}

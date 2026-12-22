@@ -1,0 +1,43 @@
+# Reads real raid parses from the Warcraft Logs API once a day and commits data/logs.json (tools/logs/refresh.py).
+# It needs the repo secrets WCL_CLIENT_ID and WCL_CLIENT_SECRET (a free API client: see tools/logs/refresh.py);
+# without them it does nothing and the site just shows no logs block.
+name: Update raid logs
+
+on:
+  schedule:
+    - cron: '41 */2 * * *' # every 2 hours: the API's rankings points let one run read only some bosses
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/logs/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-logs
+  cancel-in-progress: false
+
+jobs:
+  logs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the Warcraft Logs rankings
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+        run: python3 tools/logs/refresh.py
+
+      - name: Commit the new numbers
+        run: |
+          git config user.name "forever-tiers-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/logs.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "Raid logs: Warcraft Logs rankings"
+          git pull --rebase --quiet origin main
+          git push

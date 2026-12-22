@@ -1,0 +1,148 @@
+/**
+ * The site's only server code. /api/wcl reads public reports (wcl.ts); /api/report takes a problem
+ * report, checks its CAPTCHA and posts it to Discord. The Discord bot (gateway.ts)
+ * reads what arrives in the reports channel; /api/bot starts it and says whether it is connected, and
+ * /api/answer takes what Claude found out (runs.ts).
+ * Everything else is static files, served without running this Worker (see wrangler.jsonc).
+ */
+import { type Env, record, reply } from './shared';
+import { handleWcl } from './wcl';
+
+export { DiscordConnection } from './gateway';
+
+const MAX_BODY = 1_000_000;
+const MAX_ANSWER = 20_000;
+const ACTION = 'report';
+/** Cloudflare's public test key, for local runs. It accepts only a dummy answer and names no action or site. */
+const TEST_SECRET = '1x0000000000000000000000000000000AA';
+
+export default {
+  async fetch(request: Request, env: Env, ctx: { waitUntil(work: Promise<unknown>): void }): Promise<Response> {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/api/wcl') {
+      if (request.method !== 'GET') return reply(405, 'Use GET.');
+      try {
+        return await handleWcl(request, env, ctx);
+      } catch (error) {
+        console.error('Warcraft Logs request failed', error instanceof Error ? error.message : 'unknown error');
+        return reply(502, 'Warcraft Logs did not answer. Try again in a minute, or sign in with Warcraft Logs.', { signIn: true });
+      }
+    }
+    if (pathname === '/api/bot') {
+      if (request.method !== 'GET') return reply(405, 'Use GET.');
+      return bot(env);
+    }
+    if (pathname === '/api/answer') {
+      if (request.method !== 'POST') return reply(405, 'Use POST.');
+      return handleAnswer(request, env);
+    }
+    if (pathname !== '/api/report') return reply(404, 'Not found.');
+    if (request.method !== 'POST') return reply(405, 'Use POST.');
+    try {
+      const answer = await handleReport(request, env);
+      // In case the bot was never started. A report must not fail because of it.
+      if (answer.ok) ctx.waitUntil(bot(env).catch(error => console.error('The Discord bot did not start', String(error))));
+      return answer;
+    } catch (error) {
+      console.error('Report failed', error instanceof Error ? error.message : 'unknown error');
+      return reply(502, 'The report could not be sent. Try again in a minute.');
+    }
+  },
+};
+
+/** There is one bot, whoever asks. */
+const bot = (env: Env) => env.BOT.get(env.BOT.idFromName('bot')).fetch('https://bot/');
+
+/** Only keys that look right reach the bot, which knows the ones it gave out. */
+async function handleAnswer(request: Request, env: Env) {
+  if (Number(request.headers.get('Content-Length') ?? 0) > MAX_ANSWER) return reply(413, 'The answer is too large.');
+  const text = await request.text();
+  if (text.length > MAX_ANSWER) return reply(413, 'The answer is too large.');
+  let key: unknown;
+  try {
+    key = record(JSON.parse(text)).key;
+  } catch {
+    return reply(400, 'The answer is not valid JSON.');
+  }
+  if (typeof key !== 'string' || !/^[\da-f-]{36}$/.test(key)) return reply(400, '"key" is missing or incomplete.');
+  return env.BOT.get(env.BOT.idFromName('bot')).fetch('https://bot/answer', { method: 'POST', body: text });
+}
+
+async function handleReport(request: Request, env: Env) {
+  if (!env.TURNSTILE_SECRET || !env.DISCORD_WEBHOOK_URL) return reply(503, 'Problem reports are not set up yet.');
+  const ip = request.headers.get('CF-Connecting-IP') ?? '';
+  if (!(await env.REPORT_LIMIT.limit({ key: ip })).success) return reply(429, 'Too many reports. Try again in a minute.');
+
+  if (Number(request.headers.get('Content-Length') ?? 0) > MAX_BODY) return reply(413, 'The report is too large.');
+  const text = await request.text();
+  if (text.length > MAX_BODY) return reply(413, 'The report is too large.');
+  let body: Record<string, unknown>;
+  try {
+    body = record(JSON.parse(text));
+  } catch {
+    return reply(400, 'The report could not be read.');
+  }
+  const report = record(body.report);
+  const id = field(report.id, 24), description = field(report.description, 3500);
+  if (!/^AF-\d{8}-[A-Z0-9]{4}$/.test(id) || !description) return reply(400, 'The report is incomplete.');
+  if (!(await isHuman(body.token, ip, env))) return reply(403, 'The CAPTCHA check failed. Try again.');
+
+  const sent = await fetch(env.DISCORD_WEBHOOK_URL, {
+    method: 'POST',
+    body: discordMessage(report, id, description, env.PUBLIC_ORIGIN),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!sent.ok) throw new Error('Discord answered ' + sent.status);
+  return reply(200);
+}
+
+async function isHuman(token: unknown, ip: string, env: Env) {
+  if (typeof token !== 'string' || !token || token.length > 2048) return false;
+  const answer = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    body: new URLSearchParams({ secret: env.TURNSTILE_SECRET!, response: token, remoteip: ip }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!answer.ok) throw new Error('Turnstile answered ' + answer.status);
+  const result = record(await answer.json());
+  if (env.TURNSTILE_SECRET === TEST_SECRET) return result.success === true;
+  return result.success === true && result.action === ACTION && result.hostname === new URL(env.PUBLIC_ORIGIN).hostname;
+}
+
+function discordMessage(report: Record<string, unknown>, id: string, description: string, origin: string) {
+  const context = record(report.context);
+  const url = field(context.url, 500);
+  const fields = ([
+    ['Kind', field(report.kind, 100)],
+    ['Player', field(report.player, 100)],
+    ['Where', [field(context.tab, 100), field(context.section, 100)].filter(Boolean).join(' › ')],
+    ['Pull', [field(context.fightName, 100), typeof context.fightID === 'number' ? `#${context.fightID}` : ''].filter(Boolean).join(' ')],
+    ['Log', field(context.reportCode, 40)],
+    ['App', [field(context.appVersion, 20), field(context.viewport, 20)].filter(Boolean).join(' · ')],
+  ] as [string, string][]).filter(([, value]) => value).map(([name, value]) => ({ name, value: plain(value), inline: true }));
+
+  const form = new FormData();
+  form.set('payload_json', JSON.stringify({
+    username: 'AnalyzeForever',
+    // A report can never ping anyone.
+    allowed_mentions: { parse: [] },
+    embeds: [{
+      title: id,
+      // Only links back to this site.
+      url: url.startsWith(origin + '/') ? url : undefined,
+      description: plain(description).slice(0, 4096),
+      color: 0xe4b66b,
+      fields,
+      timestamp: new Date().toISOString(),
+    }],
+  }));
+  if (report.snapshot !== undefined) {
+    form.set('files[0]', new Blob([JSON.stringify(report.snapshot, null, 1)], { type: 'application/json' }), id + '.json');
+  }
+  return form;
+}
+
+/** Escapes Discord formatting, so a report cannot hide a link behind other text. */
+const plain = (text: string) => text.replace(/[\\*_~`|>[\]()#]/g, '\\$&').slice(0, 7000);
+
+const field = (value: unknown, max: number) => typeof value === 'string' ? value.trim().slice(0, max) : '';

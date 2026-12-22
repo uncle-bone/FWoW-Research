@@ -1,0 +1,86 @@
+# Once a day, checks whether the Wowhead guides the site copies from (tier lists, stat priority,
+# enchants, talents, pre-BiS) were edited after we read them. Then:
+#  - re-reads the edited guides (tools/guides/update.py) and publishes the new data straight to main, which
+#    deploys the site (and re-runs the sims when talents changed); no one has to merge anything;
+#  - keeps one open issue only for what a person must do: tier lists (a judgment call) and any section the
+#    updater refused (a guide changed shape, a phrase with no Portuguese yet). It closes once that is done.
+name: Check Wowhead guides
+
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+  push: # re-check right after the data is refreshed, so a stale issue closes
+    branches: [main]
+    paths:
+      - 'tools/guides/**'
+      - '.github/workflows/check-guides.yml'
+      - 'data/stats.json'
+      - 'data/enchants.json'
+      - 'data/talent-builds.json'
+      - 'data/bis.json'
+      - 'data/raids.json'
+      - 'assets/js/specs.js'
+
+permissions:
+  contents: write
+  actions: write # start the deploy and the sims after publishing: a push by this token does not start them
+  issues: write
+
+concurrency:
+  group: check-guides
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: 'Guias do Wowhead atualizados'
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compare guide dates
+        run: python3 tools/guides/check.py --out report.md --json changed.json
+
+      - name: Re-read the edited guides and publish them
+        timeout-minutes: 15
+        continue-on-error: true # if this fails, the issue below still lists every edited guide
+        run: |
+          [ -s report.md ] || exit 0
+          python3 tools/guides/update.py changed.json --commit commit.txt --manual manual.md
+          git config user.name "forever-tiers-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data tools
+          if ! git diff --cached --quiet; then
+            sims=$(git diff --cached --name-only | grep -c talent-builds || true)
+            git commit -q -F commit.txt
+            git pull --rebase --quiet origin main
+            git push origin HEAD:main
+            gh workflow run pages.yml
+            if [ "$sims" != "0" ]; then gh workflow run update-sims.yml -f force=true; fi
+          fi
+          cp manual.md report.md # the issue keeps only what a person still has to do
+
+      - name: Open, update or close the issue
+        run: |
+          num=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+                --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
+          if [ ! -s report.md ]; then
+            if [ -n "$num" ]; then gh issue close "$num" --comment "Todos os guias estão em dia de novo."; fi
+            echo "all guides in sync"; exit 0
+          fi
+          if [ -z "$num" ]; then
+            gh issue create --title "$TITLE" --body-file report.md
+            exit 0
+          fi
+          old=$(gh issue view "$num" --json body --jq .body)
+          # Comment (which notifies) only when a guide shows up that the issue did not list yet.
+          new=$(grep -o '](https://www.wowhead.com/[^)]*)' report.md | sort -u | while read -r l; do
+                  case "$old" in *"$l"*) ;; *) echo "$l";; esac; done)
+          gh issue edit "$num" --body-file report.md
+          if [ -n "$new" ]; then
+            n=$(echo "$new" | wc -l)
+            gh issue comment "$num" --body "$n guia(s) novo(s) na lista acima."
+          fi

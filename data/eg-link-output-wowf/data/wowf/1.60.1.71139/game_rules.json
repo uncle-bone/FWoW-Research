@@ -1,0 +1,3316 @@
+{
+ "levelCap": {
+  "maxLevelForLatestExpansion": {
+   "60": 11
+  },
+  "maxLevelForPlayerExpansion": {
+   "60": 11
+  },
+  "maxPlayerLevel": {
+   "60": 11
+  }
+ },
+ "meta": {
+  "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+  "clientBuild": "1.60.1.71139",
+  "collectedOn": {
+   "first": "2026-12-05",
+   "last": "2026-12-21"
+  },
+  "dataset": "game_rules",
+  "license": "CC BY 4.0",
+  "product": "wowf",
+  "schemaVersion": 1,
+  "sources": 11
+ },
+ "professionCaps": {
+  "129": {
+   "1": {
+    "75": 6
+   },
+   "2": {
+    "150": 2
+   },
+   "3": {
+    "225": 1
+   },
+   "4": {
+    "300": 2
+   }
+  },
+  "164": {
+   "2": {
+    "150": 2
+   },
+   "3": {
+    "225": 1
+   },
+   "4": {
+    "300": 1
+   }
+  },
+  "165": {
+   "1": {
+    "75": 2
+   },
+   "2": {
+    "150": 2
+   },
+   "3": {
+    "225": 1
+   },
+   "4": {
+    "300": 2
+   }
+  },
+  "171": {
+   "1": {
+    "75": 2
+   },
+   "2": {
+    "150": 3
+   },
+   "3": {
+    "225": 2
+   },
+   "4": {
+    "300": 1
+   }
+  },
+  "182": {
+   "1": {
+    "75": 4
+   },
+   "2": {
+    "150": 2
+   },
+   "3": {
+    "225": 1
+   }
+  },
+  "185": {
+   "1": {
+    "75": 6
+   },
+   "2": {
+    "150": 1
+   },
+   "3": {
+    "225": 3
+   },
+   "4": {
+    "300": 4
+   }
+  },
+  "186": {
+   "1": {
+    "75": 3
+   },
+   "2": {
+    "150": 3
+   },
+   "3": {
+    "225": 1
+   },
+   "4": {
+    "300": 2
+   }
+  },
+  "197": {
+   "1": {
+    "75": 3
+   },
+   "2": {
+    "150": 3
+   },
+   "3": {
+    "225": 2
+   },
+   "4": {
+    "300": 1
+   }
+  },
+  "202": {
+   "1": {
+    "75": 1
+   },
+   "2": {
+    "150": 3
+   },
+   "3": {
+    "225": 1
+   }
+  },
+  "333": {
+   "1": {
+    "75": 3
+   },
+   "2": {
+    "150": 2
+   },
+   "3": {
+    "225": 1
+   }
+  },
+  "356": {
+   "1": {
+    "75": 4
+   },
+   "2": {
+    "150": 2
+   },
+   "3": {
+    "225": 3
+   }
+  },
+  "393": {
+   "1": {
+    "75": 2
+   },
+   "2": {
+    "150": 1
+   },
+   "3": {
+    "225": 1
+   },
+   "4": {
+    "300": 2
+   }
+  }
+ },
+ "questDifficulty": {
+  "1": {
+   "1": {
+    "2": 2
+   },
+   "2": {
+    "2": 2
+   },
+   "3": {
+    "2": 1
+   },
+   "4": {
+    "3": 1
+   },
+   "5": {
+    "3": 1
+   }
+  },
+  "2": {
+   "1": {
+    "2": 2
+   },
+   "2": {
+    "2": 2
+   },
+   "3": {
+    "2": 2
+   },
+   "4": {
+    "2": 2
+   },
+   "5": {
+    "3": 1
+   }
+  },
+  "3": {
+   "1": {
+    "2": 1
+   },
+   "2": {
+    "2": 1
+   },
+   "3": {
+    "2": 2
+   },
+   "4": {
+    "2": 2
+   },
+   "5": {
+    "2": 1
+   }
+  },
+  "4": {
+   "3": {
+    "2": 2
+   },
+   "4": {
+    "2": 2
+   },
+   "5": {
+    "2": 2
+   }
+  },
+  "5": {
+   "3": {
+    "2": 1
+   },
+   "4": {
+    "2": 2
+   },
+   "5": {
+    "2": 3
+   },
+   "6": {
+    "2": 3
+   },
+   "7": {
+    "2": 3
+   },
+   "9": {
+    "3": 1
+   }
+  },
+  "6": {
+   "4": {
+    "2": 1
+   },
+   "5": {
+    "2": 2
+   },
+   "6": {
+    "2": 3
+   },
+   "7": {
+    "2": 3
+   },
+   "8": {
+    "2": 2
+   },
+   "9": {
+    "3": 3
+   },
+   "10": {
+    "3": 2
+   },
+   "11": {
+    "4": 1
+   }
+  },
+  "7": {
+   "4": {
+    "1": 1
+   },
+   "5": {
+    "2": 1
+   },
+   "6": {
+    "2": 3
+   },
+   "7": {
+    "2": 3
+   },
+   "8": {
+    "2": 2
+   },
+   "9": {
+    "2": 2
+   },
+   "10": {
+    "3": 2
+   },
+   "11": {
+    "3": 1
+   }
+  },
+  "8": {
+   "4": {
+    "1": 1
+   },
+   "6": {
+    "2": 2
+   },
+   "7": {
+    "2": 3
+   },
+   "8": {
+    "2": 3
+   },
+   "9": {
+    "2": 3
+   },
+   "10": {
+    "2": 2
+   },
+   "11": {
+    "3": 1
+   },
+   "12": {
+    "3": 1
+   }
+  },
+  "9": {
+   "6": {
+    "1": 2
+   },
+   "7": {
+    "2": 2
+   },
+   "8": {
+    "2": 2
+   },
+   "9": {
+    "2": 2
+   },
+   "10": {
+    "2": 2
+   },
+   "11": {
+    "2": 1
+   },
+   "12": {
+    "3": 1
+   }
+  },
+  "10": {
+   "6": {
+    "1": 7
+   },
+   "7": {
+    "1": 7
+   },
+   "8": {
+    "2": 5
+   },
+   "9": {
+    "2": 6
+   },
+   "10": {
+    "2": 8
+   },
+   "11": {
+    "2": 4
+   },
+   "12": {
+    "2": 5
+   },
+   "13": {
+    "3": 2
+   },
+   "14": {
+    "3": 1
+   },
+   "15": {
+    "4": 1
+   },
+   "16": {
+    "4": 1
+   }
+  },
+  "11": {
+   "6": {
+    "1": 4
+   },
+   "7": {
+    "1": 2
+   },
+   "8": {
+    "1": 2
+   },
+   "9": {
+    "2": 3
+   },
+   "10": {
+    "2": 4
+   },
+   "11": {
+    "2": 4
+   },
+   "12": {
+    "2": 4
+   },
+   "13": {
+    "2": 2
+   },
+   "14": {
+    "3": 1
+   },
+   "15": {
+    "3": 4
+   },
+   "16": {
+    "4": 1
+   },
+   "60": {
+    "4": 1
+   }
+  },
+  "12": {
+   "6": {
+    "0": 1
+   },
+   "7": {
+    "1": 1
+   },
+   "8": {
+    "1": 2
+   },
+   "9": {
+    "1": 2
+   },
+   "10": {
+    "2": 3
+   },
+   "11": {
+    "2": 3
+   },
+   "12": {
+    "2": 3
+   },
+   "13": {
+    "2": 2
+   },
+   "14": {
+    "2": 2
+   },
+   "15": {
+    "3": 2
+   },
+   "16": {
+    "3": 1
+   }
+  },
+  "13": {
+   "6": {
+    "0": 1
+   },
+   "9": {
+    "1": 1
+   },
+   "10": {
+    "1": 2
+   },
+   "11": {
+    "2": 3
+   },
+   "12": {
+    "2": 3
+   },
+   "13": {
+    "2": 2
+   },
+   "14": {
+    "2": 3
+   },
+   "15": {
+    "2": 2
+   },
+   "16": {
+    "3": 2
+   },
+   "20": {
+    "4": 1
+   }
+  },
+  "14": {
+   "6": {
+    "0": 1
+   },
+   "10": {
+    "1": 3
+   },
+   "11": {
+    "1": 2
+   },
+   "12": {
+    "2": 2
+   },
+   "13": {
+    "2": 3
+   },
+   "14": {
+    "2": 3
+   },
+   "15": {
+    "2": 3
+   },
+   "16": {
+    "2": 3
+   },
+   "18": {
+    "3": 1
+   },
+   "20": {
+    "4": 1
+   }
+  },
+  "15": {
+   "6": {
+    "0": 1
+   },
+   "10": {
+    "1": 2
+   },
+   "11": {
+    "1": 2
+   },
+   "12": {
+    "1": 1
+   },
+   "13": {
+    "2": 2
+   },
+   "14": {
+    "2": 2
+   },
+   "15": {
+    "2": 2
+   },
+   "16": {
+    "2": 1
+   },
+   "18": {
+    "3": 2
+   }
+  },
+  "16": {
+   "10": {
+    "0": 1
+   },
+   "12": {
+    "1": 2
+   },
+   "13": {
+    "1": 2
+   },
+   "14": {
+    "2": 3
+   },
+   "15": {
+    "2": 2
+   },
+   "16": {
+    "2": 3
+   },
+   "17": {
+    "2": 2
+   },
+   "18": {
+    "2": 3
+   },
+   "19": {
+    "3": 1
+   },
+   "20": {
+    "3": 2
+   },
+   "22": {
+    "4": 1
+   },
+   "26": {
+    "4": 1
+   }
+  },
+  "17": {
+   "10": {
+    "0": 1
+   },
+   "12": {
+    "1": 2
+   },
+   "13": {
+    "1": 2
+   },
+   "14": {
+    "1": 2
+   },
+   "15": {
+    "2": 3
+   },
+   "16": {
+    "2": 3
+   },
+   "17": {
+    "2": 2
+   },
+   "18": {
+    "2": 3
+   },
+   "19": {
+    "2": 1
+   },
+   "20": {
+    "3": 2
+   },
+   "22": {
+    "4": 1
+   },
+   "26": {
+    "4": 1
+   }
+  },
+  "18": {
+   "12": {
+    "0": 1
+   },
+   "13": {
+    "1": 1
+   },
+   "14": {
+    "1": 1
+   },
+   "15": {
+    "1": 1
+   },
+   "16": {
+    "2": 1
+   },
+   "17": {
+    "2": 1
+   },
+   "18": {
+    "2": 1
+   },
+   "20": {
+    "2": 1
+   },
+   "22": {
+    "3": 1
+   },
+   "23": {
+    "4": 1
+   },
+   "26": {
+    "4": 1
+   }
+  },
+  "19": {
+   "12": {
+    "0": 1
+   },
+   "13": {
+    "0": 1
+   },
+   "14": {
+    "1": 1
+   },
+   "15": {
+    "1": 1
+   },
+   "16": {
+    "1": 1
+   },
+   "17": {
+    "2": 1
+   },
+   "18": {
+    "2": 1
+   },
+   "20": {
+    "2": 1
+   },
+   "22": {
+    "3": 1
+   },
+   "23": {
+    "3": 1
+   },
+   "26": {
+    "4": 1
+   }
+  },
+  "20": {
+   "12": {
+    "0": 1
+   },
+   "13": {
+    "0": 1
+   },
+   "14": {
+    "1": 1
+   },
+   "15": {
+    "1": 1
+   },
+   "16": {
+    "1": 1
+   },
+   "17": {
+    "1": 1
+   },
+   "18": {
+    "2": 1
+   },
+   "20": {
+    "2": 1
+   },
+   "22": {
+    "2": 1
+   },
+   "23": {
+    "3": 1
+   },
+   "24": {
+    "3": 1
+   },
+   "25": {
+    "4": 1
+   },
+   "26": {
+    "4": 1
+   },
+   "27": {
+    "4": 1
+   },
+   "30": {
+    "4": 1
+   }
+  },
+  "21": {
+   "12": {
+    "0": 1
+   },
+   "13": {
+    "0": 1
+   },
+   "14": {
+    "0": 2
+   },
+   "15": {
+    "1": 2
+   },
+   "16": {
+    "1": 3
+   },
+   "17": {
+    "1": 3
+   },
+   "18": {
+    "1": 3
+   },
+   "19": {
+    "2": 1
+   },
+   "20": {
+    "2": 3
+   },
+   "21": {
+    "2": 3
+   },
+   "22": {
+    "2": 3
+   },
+   "23": {
+    "2": 2
+   },
+   "24": {
+    "3": 2
+   },
+   "25": {
+    "3": 3
+   },
+   "26": {
+    "4": 2
+   },
+   "27": {
+    "4": 2
+   },
+   "29": {
+    "4": 1
+   },
+   "30": {
+    "4": 1
+   }
+  },
+  "22": {
+   "15": {
+    "0": 1
+   },
+   "16": {
+    "1": 1
+   },
+   "17": {
+    "1": 1
+   },
+   "18": {
+    "1": 1
+   },
+   "19": {
+    "1": 1
+   },
+   "20": {
+    "2": 1
+   },
+   "21": {
+    "2": 1
+   },
+   "22": {
+    "2": 1
+   },
+   "23": {
+    "2": 1
+   },
+   "24": {
+    "2": 1
+   },
+   "26": {
+    "3": 1
+   },
+   "27": {
+    "4": 1
+   },
+   "30": {
+    "4": 1
+   }
+  },
+  "24": {
+   "16": {
+    "0": 1
+   },
+   "18": {
+    "1": 1
+   },
+   "21": {
+    "1": 1
+   },
+   "22": {
+    "2": 1
+   },
+   "24": {
+    "2": 1
+   },
+   "26": {
+    "2": 1
+   },
+   "27": {
+    "3": 1
+   },
+   "28": {
+    "3": 1
+   },
+   "29": {
+    "4": 1
+   },
+   "30": {
+    "4": 1
+   },
+   "31": {
+    "4": 1
+   }
+  },
+  "25": {
+   "18": {
+    "0": 1
+   },
+   "21": {
+    "1": 1
+   },
+   "22": {
+    "1": 1
+   },
+   "24": {
+    "2": 1
+   },
+   "26": {
+    "2": 1
+   },
+   "27": {
+    "2": 1
+   },
+   "28": {
+    "3": 1
+   },
+   "29": {
+    "3": 1
+   },
+   "30": {
+    "4": 1
+   },
+   "31": {
+    "4": 1
+   }
+  },
+  "28": {
+   "6": {
+    "0": 1
+   },
+   "20": {
+    "0": 1
+   },
+   "22": {
+    "1": 1
+   },
+   "23": {
+    "1": 1
+   },
+   "24": {
+    "1": 1
+   },
+   "25": {
+    "1": 1
+   },
+   "26": {
+    "2": 1
+   },
+   "27": {
+    "2": 1
+   },
+   "28": {
+    "2": 1
+   },
+   "29": {
+    "2": 1
+   },
+   "30": {
+    "2": 1
+   },
+   "33": {
+    "4": 1
+   }
+  },
+  "29": {
+   "22": {
+    "0": 1
+   },
+   "24": {
+    "1": 1
+   },
+   "25": {
+    "1": 1
+   },
+   "26": {
+    "1": 1
+   },
+   "27": {
+    "2": 1
+   },
+   "29": {
+    "2": 1
+   },
+   "30": {
+    "2": 1
+   },
+   "33": {
+    "3": 1
+   }
+  },
+  "30": {
+   "18": {
+    "0": 1
+   },
+   "19": {
+    "0": 1
+   },
+   "22": {
+    "0": 2
+   },
+   "24": {
+    "1": 1
+   },
+   "25": {
+    "1": 1
+   },
+   "26": {
+    "1": 1
+   },
+   "28": {
+    "2": 1
+   },
+   "29": {
+    "2": 2
+   },
+   "30": {
+    "2": 2
+   },
+   "33": {
+    "3": 2
+   },
+   "34": {
+    "3": 2
+   },
+   "35": {
+    "4": 1
+   },
+   "37": {
+    "4": 1
+   },
+   "38": {
+    "4": 1
+   },
+   "40": {
+    "4": 2
+   }
+  },
+  "31": {
+   "22": {
+    "0": 1
+   },
+   "30": {
+    "2": 1
+   },
+   "33": {
+    "2": 1
+   },
+   "34": {
+    "3": 1
+   },
+   "36": {
+    "4": 1
+   },
+   "40": {
+    "4": 1
+   }
+  },
+  "36": {
+   "22": {
+    "0": 1
+   },
+   "24": {
+    "0": 1
+   },
+   "27": {
+    "0": 1
+   },
+   "28": {
+    "0": 1
+   },
+   "30": {
+    "1": 1
+   },
+   "31": {
+    "1": 1
+   },
+   "33": {
+    "1": 1
+   },
+   "35": {
+    "2": 1
+   },
+   "36": {
+    "2": 1
+   },
+   "37": {
+    "2": 1
+   },
+   "38": {
+    "2": 1
+   },
+   "39": {
+    "3": 1
+   },
+   "40": {
+    "3": 1
+   }
+  },
+  "37": {
+   "22": {
+    "0": 1
+   },
+   "24": {
+    "0": 1
+   },
+   "27": {
+    "0": 1
+   },
+   "28": {
+    "0": 1
+   },
+   "30": {
+    "1": 1
+   },
+   "31": {
+    "1": 1
+   },
+   "33": {
+    "1": 1
+   },
+   "35": {
+    "2": 1
+   },
+   "36": {
+    "2": 1
+   },
+   "37": {
+    "2": 1
+   },
+   "38": {
+    "2": 1
+   },
+   "39": {
+    "2": 1
+   },
+   "40": {
+    "3": 1
+   },
+   "44": {
+    "4": 1
+   },
+   "47": {
+    "4": 1
+   }
+  },
+  "38": {
+   "22": {
+    "0": 1
+   },
+   "24": {
+    "0": 1
+   },
+   "27": {
+    "0": 1
+   },
+   "28": {
+    "0": 1
+   },
+   "30": {
+    "0": 1
+   },
+   "31": {
+    "1": 1
+   },
+   "33": {
+    "1": 1
+   },
+   "35": {
+    "1": 1
+   },
+   "36": {
+    "2": 1
+   },
+   "37": {
+    "2": 1
+   },
+   "38": {
+    "2": 1
+   },
+   "39": {
+    "2": 1
+   },
+   "40": {
+    "2": 1
+   },
+   "41": {
+    "3": 1
+   },
+   "42": {
+    "3": 1
+   },
+   "43": {
+    "4": 1
+   },
+   "44": {
+    "4": 1
+   },
+   "47": {
+    "4": 1
+   }
+  },
+  "39": {
+   "22": {
+    "0": 1
+   },
+   "24": {
+    "0": 1
+   },
+   "27": {
+    "0": 1
+   },
+   "28": {
+    "0": 1
+   },
+   "30": {
+    "0": 1
+   },
+   "31": {
+    "0": 1
+   },
+   "33": {
+    "1": 1
+   },
+   "35": {
+    "1": 1
+   },
+   "36": {
+    "1": 1
+   },
+   "37": {
+    "2": 1
+   },
+   "38": {
+    "2": 1
+   },
+   "39": {
+    "2": 1
+   },
+   "40": {
+    "2": 1
+   },
+   "41": {
+    "2": 1
+   },
+   "42": {
+    "3": 1
+   },
+   "43": {
+    "3": 1
+   },
+   "44": {
+    "4": 1
+   },
+   "45": {
+    "4": 1
+   },
+   "47": {
+    "4": 1
+   }
+  },
+  "40": {
+   "36": {
+    "1": 1
+   },
+   "37": {
+    "1": 1
+   },
+   "38": {
+    "2": 1
+   },
+   "39": {
+    "2": 1
+   },
+   "40": {
+    "2": 1
+   },
+   "41": {
+    "2": 1
+   },
+   "42": {
+    "2": 1
+   },
+   "43": {
+    "3": 1
+   },
+   "44": {
+    "3": 1
+   },
+   "47": {
+    "4": 1
+   },
+   "50": {
+    "4": 1
+   }
+  },
+  "41": {
+   "36": {
+    "1": 1
+   },
+   "37": {
+    "1": 1
+   },
+   "38": {
+    "1": 1
+   },
+   "39": {
+    "2": 1
+   },
+   "40": {
+    "2": 1
+   },
+   "41": {
+    "2": 1
+   },
+   "42": {
+    "2": 1
+   },
+   "43": {
+    "2": 1
+   },
+   "44": {
+    "3": 1
+   },
+   "46": {
+    "4": 1
+   },
+   "47": {
+    "4": 1
+   },
+   "50": {
+    "4": 1
+   }
+  },
+  "42": {
+   "35": {
+    "1": 1
+   },
+   "36": {
+    "1": 1
+   },
+   "37": {
+    "1": 1
+   },
+   "38": {
+    "1": 1
+   },
+   "39": {
+    "1": 1
+   },
+   "40": {
+    "2": 1
+   },
+   "41": {
+    "2": 1
+   },
+   "42": {
+    "2": 1
+   },
+   "43": {
+    "2": 1
+   },
+   "44": {
+    "2": 1
+   },
+   "45": {
+    "3": 1
+   },
+   "46": {
+    "3": 1
+   },
+   "47": {
+    "4": 1
+   },
+   "50": {
+    "4": 1
+   }
+  },
+  "43": {
+   "35": {
+    "1": 1
+   },
+   "36": {
+    "1": 1
+   },
+   "37": {
+    "1": 1
+   },
+   "38": {
+    "1": 1
+   },
+   "39": {
+    "1": 1
+   },
+   "40": {
+    "1": 1
+   },
+   "41": {
+    "2": 1
+   },
+   "42": {
+    "2": 1
+   },
+   "43": {
+    "2": 1
+   },
+   "44": {
+    "2": 1
+   },
+   "45": {
+    "2": 1
+   },
+   "46": {
+    "3": 1
+   },
+   "47": {
+    "3": 1
+   },
+   "50": {
+    "4": 1
+   }
+  },
+  "44": {
+   "35": {
+    "0": 1
+   },
+   "36": {
+    "1": 1
+   },
+   "37": {
+    "1": 1
+   },
+   "38": {
+    "1": 1
+   },
+   "39": {
+    "1": 1
+   },
+   "40": {
+    "1": 1
+   },
+   "41": {
+    "1": 1
+   },
+   "42": {
+    "2": 1
+   },
+   "43": {
+    "2": 1
+   },
+   "44": {
+    "2": 1
+   },
+   "45": {
+    "2": 1
+   },
+   "46": {
+    "2": 1
+   },
+   "47": {
+    "3": 1
+   },
+   "50": {
+    "4": 1
+   }
+  },
+  "50": {
+   "30": {
+    "0": 1
+   },
+   "37": {
+    "0": 1
+   },
+   "40": {
+    "1": 1
+   },
+   "41": {
+    "1": 1
+   },
+   "42": {
+    "1": 1
+   },
+   "43": {
+    "1": 1
+   },
+   "45": {
+    "1": 1
+   },
+   "46": {
+    "1": 1
+   },
+   "47": {
+    "1": 1
+   },
+   "48": {
+    "2": 1
+   },
+   "49": {
+    "2": 1
+   },
+   "50": {
+    "2": 1
+   },
+   "51": {
+    "2": 1
+   },
+   "52": {
+    "2": 1
+   },
+   "54": {
+    "3": 1
+   },
+   "55": {
+    "4": 1
+   },
+   "60": {
+    "4": 1
+   }
+  },
+  "51": {
+   "30": {
+    "0": 1
+   },
+   "40": {
+    "0": 1
+   },
+   "41": {
+    "1": 1
+   },
+   "42": {
+    "1": 1
+   },
+   "45": {
+    "1": 1
+   },
+   "46": {
+    "1": 1
+   },
+   "47": {
+    "1": 1
+   },
+   "48": {
+    "1": 1
+   },
+   "49": {
+    "2": 1
+   },
+   "50": {
+    "2": 1
+   },
+   "51": {
+    "2": 1
+   },
+   "52": {
+    "2": 1
+   },
+   "54": {
+    "3": 1
+   },
+   "55": {
+    "3": 1
+   },
+   "60": {
+    "4": 1
+   }
+  },
+  "52": {
+   "30": {
+    "0": 1
+   },
+   "36": {
+    "0": 1
+   },
+   "40": {
+    "0": 1
+   },
+   "41": {
+    "0": 2
+   },
+   "42": {
+    "1": 2
+   },
+   "45": {
+    "1": 1
+   },
+   "47": {
+    "1": 2
+   },
+   "48": {
+    "1": 2
+   },
+   "49": {
+    "1": 2
+   },
+   "50": {
+    "2": 2
+   },
+   "51": {
+    "2": 2
+   },
+   "52": {
+    "2": 2
+   },
+   "53": {
+    "2": 1
+   },
+   "54": {
+    "2": 1
+   },
+   "55": {
+    "3": 2
+   },
+   "60": {
+    "4": 1
+   }
+  },
+  "53": {
+   "30": {
+    "0": 1
+   },
+   "35": {
+    "0": 1
+   },
+   "36": {
+    "0": 1
+   },
+   "40": {
+    "0": 1
+   },
+   "41": {
+    "0": 2
+   },
+   "42": {
+    "0": 3
+   },
+   "43": {
+    "1": 1
+   },
+   "44": {
+    "1": 1
+   },
+   "45": {
+    "1": 3
+   },
+   "46": {
+    "1": 1
+   },
+   "47": {
+    "1": 3
+   },
+   "48": {
+    "1": 3
+   },
+   "49": {
+    "1": 3
+   },
+   "50": {
+    "1": 3
+   },
+   "51": {
+    "2": 2
+   },
+   "52": {
+    "2": 3
+   },
+   "53": {
+    "2": 3
+   },
+   "54": {
+    "2": 3
+   },
+   "55": {
+    "2": 3
+   },
+   "56": {
+    "3": 1
+   },
+   "58": {
+    "4": 1
+   },
+   "59": {
+    "4": 1
+   },
+   "60": {
+    "4": 1
+   }
+  },
+  "54": {
+   "30": {
+    "0": 1
+   },
+   "36": {
+    "0": 1
+   },
+   "40": {
+    "0": 1
+   },
+   "41": {
+    "0": 2
+   },
+   "42": {
+    "0": 2
+   },
+   "45": {
+    "1": 2
+   },
+   "46": {
+    "1": 1
+   },
+   "47": {
+    "1": 2
+   },
+   "48": {
+    "1": 2
+   },
+   "49": {
+    "1": 1
+   },
+   "50": {
+    "1": 2
+   },
+   "51": {
+    "1": 2
+   },
+   "52": {
+    "2": 2
+   },
+   "53": {
+    "2": 2
+   },
+   "54": {
+    "2": 2
+   },
+   "55": {
+    "2": 2
+   },
+   "56": {
+    "2": 1
+   },
+   "57": {
+    "3": 2
+   },
+   "60": {
+    "4": 2
+   }
+  },
+  "55": {
+   "30": {
+    "0": 1
+   },
+   "35": {
+    "0": 1
+   },
+   "36": {
+    "0": 1
+   },
+   "40": {
+    "0": 1
+   },
+   "41": {
+    "0": 2
+   },
+   "45": {
+    "1": 2
+   },
+   "47": {
+    "1": 1
+   },
+   "48": {
+    "1": 2
+   },
+   "50": {
+    "1": 2
+   },
+   "51": {
+    "1": 2
+   },
+   "52": {
+    "1": 2
+   },
+   "53": {
+    "2": 2
+   },
+   "54": {
+    "2": 2
+   },
+   "55": {
+    "2": 2
+   },
+   "56": {
+    "2": 2
+   },
+   "57": {
+    "2": 2
+   },
+   "58": {
+    "3": 1
+   },
+   "60": {
+    "4": 2
+   }
+  },
+  "56": {
+   "30": {
+    "0": 1
+   },
+   "36": {
+    "0": 1
+   },
+   "40": {
+    "0": 1
+   },
+   "41": {
+    "0": 2
+   },
+   "45": {
+    "1": 2
+   },
+   "47": {
+    "1": 1
+   },
+   "48": {
+    "1": 1
+   },
+   "50": {
+    "1": 2
+   },
+   "51": {
+    "1": 2
+   },
+   "52": {
+    "1": 2
+   },
+   "53": {
+    "1": 2
+   },
+   "54": {
+    "2": 2
+   },
+   "55": {
+    "2": 2
+   },
+   "56": {
+    "2": 2
+   },
+   "57": {
+    "2": 2
+   },
+   "58": {
+    "2": 2
+   },
+   "59": {
+    "3": 1
+   },
+   "60": {
+    "3": 2
+   }
+  },
+  "57": {
+   "30": {
+    "0": 1
+   },
+   "36": {
+    "0": 1
+   },
+   "40": {
+    "0": 1
+   },
+   "41": {
+    "0": 2
+   },
+   "43": {
+    "0": 1
+   },
+   "44": {
+    "0": 1
+   },
+   "45": {
+    "0": 2
+   },
+   "48": {
+    "1": 1
+   },
+   "50": {
+    "1": 2
+   },
+   "51": {
+    "1": 1
+   },
+   "52": {
+    "1": 2
+   },
+   "53": {
+    "1": 2
+   },
+   "54": {
+    "1": 2
+   },
+   "55": {
+    "2": 2
+   },
+   "56": {
+    "2": 2
+   },
+   "57": {
+    "2": 2
+   },
+   "58": {
+    "2": 2
+   },
+   "59": {
+    "2": 2
+   },
+   "60": {
+    "3": 2
+   }
+  },
+  "58": {
+   "30": {
+    "0": 2
+   },
+   "36": {
+    "0": 1
+   },
+   "40": {
+    "0": 2
+   },
+   "41": {
+    "0": 1
+   },
+   "45": {
+    "0": 2
+   },
+   "48": {
+    "1": 1
+   },
+   "50": {
+    "1": 2
+   },
+   "51": {
+    "1": 1
+   },
+   "52": {
+    "1": 2
+   },
+   "53": {
+    "1": 1
+   },
+   "54": {
+    "1": 2
+   },
+   "55": {
+    "1": 2
+   },
+   "56": {
+    "2": 2
+   },
+   "57": {
+    "2": 2
+   },
+   "58": {
+    "2": 2
+   },
+   "59": {
+    "2": 2
+   },
+   "60": {
+    "2": 2
+   }
+  },
+  "59": {
+   "30": {
+    "0": 1
+   },
+   "36": {
+    "0": 1
+   },
+   "40": {
+    "0": 1
+   },
+   "41": {
+    "0": 1
+   },
+   "45": {
+    "0": 1
+   },
+   "50": {
+    "1": 2
+   },
+   "52": {
+    "1": 2
+   },
+   "53": {
+    "1": 1
+   },
+   "54": {
+    "1": 2
+   },
+   "55": {
+    "1": 2
+   },
+   "56": {
+    "1": 2
+   },
+   "57": {
+    "2": 2
+   },
+   "58": {
+    "2": 2
+   },
+   "59": {
+    "2": 2
+   },
+   "60": {
+    "2": 2
+   }
+  },
+  "60": {
+   "36": {
+    "0": 1
+   },
+   "40": {
+    "0": 1
+   },
+   "41": {
+    "0": 1
+   },
+   "45": {
+    "0": 1
+   },
+   "46": {
+    "0": 1
+   },
+   "50": {
+    "1": 2
+   },
+   "52": {
+    "1": 3
+   },
+   "53": {
+    "1": 1
+   },
+   "54": {
+    "1": 3
+   },
+   "55": {
+    "1": 3
+   },
+   "56": {
+    "1": 3
+   },
+   "57": {
+    "1": 3
+   },
+   "58": {
+    "2": 3
+   },
+   "59": {
+    "2": 2
+   },
+   "60": {
+    "2": 3
+   }
+  }
+ },
+ "renown": {
+  "2800": {
+   "expansionID": 0,
+   "factionID": 2800,
+   "levels": {
+    "1": {
+     "rewards": [
+      {
+       "description": "Faction Tabard",
+       "icon": 135026,
+       "isAccountUnlock": false,
+       "name": "Rank 1 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "진영 휘장",
+       "icon": 135026,
+       "isAccountUnlock": false,
+       "name": "1 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 750
+    },
+    "2": {
+     "rewards": [
+      {
+       "description": "Insignia Trinket",
+       "icon": 133453,
+       "isAccountUnlock": false,
+       "name": "Rank 2 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "계급장 장신구",
+       "icon": 133453,
+       "isAccountUnlock": false,
+       "name": "2 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 1650
+    },
+    "3": {
+     "rewards": [
+      {
+       "description": "Faction Cloak",
+       "icon": 461814,
+       "isAccountUnlock": false,
+       "name": "Rank 3 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "진영 망토",
+       "icon": 461814,
+       "isAccountUnlock": false,
+       "name": "3 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 2700
+    },
+    "4": {
+     "rewards": [
+      {
+       "description": "Faction Necklace",
+       "icon": 133303,
+       "isAccountUnlock": false,
+       "name": "Rank 4 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "진영 목걸이",
+       "icon": 133303,
+       "isAccountUnlock": false,
+       "name": "4 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 3900
+    },
+    "5": {
+     "rewards": [
+      {
+       "description": "Combat Potions",
+       "icon": 134715,
+       "isAccountUnlock": false,
+       "name": "Rank 5 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "전투 물약",
+       "icon": 134715,
+       "isAccountUnlock": false,
+       "name": "5 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 5250
+    },
+    "6": {
+     "rewards": [
+      {
+       "description": "Elite Faction Tabard",
+       "icon": 514261,
+       "isAccountUnlock": false,
+       "name": "Rank 6 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "정예 진영 휘장",
+       "icon": 514261,
+       "isAccountUnlock": false,
+       "name": "6 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 6750
+    },
+    "7": {
+     "rewards": [
+      {
+       "description": "Battle Standard",
+       "icon": 132484,
+       "isAccountUnlock": false,
+       "name": "Rank 7 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "전투 깃발",
+       "icon": 132484,
+       "isAccountUnlock": false,
+       "name": "7 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 8400
+    },
+    "8": {
+     "rewards": [
+      {
+       "description": "Elite Waist Upgrade",
+       "icon": 132501,
+       "isAccountUnlock": false,
+       "name": "Rank 8 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "정예 허리보호구 강화",
+       "icon": 132501,
+       "isAccountUnlock": false,
+       "name": "8 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      },
+      {
+       "description": "Elite Wrist Upgrade",
+       "icon": 236972,
+       "isAccountUnlock": false,
+       "name": "Rank 8 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "정예 손목보호구 강화",
+       "icon": 236972,
+       "isAccountUnlock": false,
+       "name": "8 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 10200
+    },
+    "9": {
+     "rewards": [
+      {
+       "description": "Elite Boot Upgrade",
+       "icon": 795709,
+       "isAccountUnlock": false,
+       "name": "Rank 9 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "정예 발보호구 강화",
+       "icon": 795709,
+       "isAccountUnlock": false,
+       "name": "9 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 12150
+    },
+    "10": {
+     "rewards": [
+      {
+       "description": "Elite Glove Upgrade",
+       "icon": 133832,
+       "isAccountUnlock": false,
+       "name": "Rank 10 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "정예 손보호구 강화",
+       "icon": 133832,
+       "isAccountUnlock": false,
+       "name": "10 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 14250
+    },
+    "11": {
+     "rewards": [
+      {
+       "description": "Black War Mounts",
+       "icon": 132224,
+       "isAccountUnlock": false,
+       "name": "Rank 11 Rewards",
+       "renownRewardID": 0,
+       "sources": 5,
+       "uiOrder": 0
+      },
+      {
+       "description": "Black War Mounts",
+       "icon": 132251,
+       "isAccountUnlock": false,
+       "name": "Rank 11 Rewards",
+       "renownRewardID": 0,
+       "sources": 4,
+       "uiOrder": 0
+      },
+      {
+       "description": "검은색 전쟁 탈것",
+       "icon": 132251,
+       "isAccountUnlock": false,
+       "name": "11 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 16600
+    },
+    "12": {
+     "rewards": [
+      {
+       "description": "Elite Leg Upgrade",
+       "icon": 134628,
+       "isAccountUnlock": false,
+       "name": "Rank 12 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "정예 다리보호구 강화",
+       "icon": 134628,
+       "isAccountUnlock": false,
+       "name": "12 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      },
+      {
+       "description": "Elite Shoulder Upgrade",
+       "icon": 135055,
+       "isAccountUnlock": false,
+       "name": "Rank 12 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "정예 어깨보호구 강화",
+       "icon": 135055,
+       "isAccountUnlock": false,
+       "name": "12 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 19100
+    },
+    "13": {
+     "rewards": [
+      {
+       "description": "Elite Chest Upgrade",
+       "icon": 132717,
+       "isAccountUnlock": false,
+       "name": "Rank 13 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "정예 가슴보호구 강화",
+       "icon": 132717,
+       "isAccountUnlock": false,
+       "name": "13 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      },
+      {
+       "description": "Elite Helmet Upgrade",
+       "icon": 133074,
+       "isAccountUnlock": false,
+       "name": "Rank 13 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "정예 머리보호구 강화",
+       "icon": 133074,
+       "isAccountUnlock": false,
+       "name": "13 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 21750
+    },
+    "14": {
+     "rewards": [
+      {
+       "description": "Weapon Arsenal",
+       "icon": 135979,
+       "isAccountUnlock": false,
+       "name": "Rank 14 Rewards",
+       "renownRewardID": 0,
+       "sources": 9,
+       "uiOrder": 0
+      },
+      {
+       "description": "무기고",
+       "icon": 135979,
+       "isAccountUnlock": false,
+       "name": "14 등급 보상",
+       "renownRewardID": 0,
+       "sources": 2,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 24750
+    }
+   },
+   "maxLevel": 14,
+   "name": "플레이어 간 전투 등급 점수",
+   "renownLevelThreshold": 750,
+   "sources": 11
+  },
+  "2802": {
+   "expansionID": 0,
+   "factionID": 2802,
+   "levels": {
+    "15": {
+     "rewards": [
+      {
+       "description": "공기총으로 총격전에 참여할 수 있도록 합니다. 자신을 비롯해 공기총을 가진 플레이어는 서로를 기절시킬 수 있습니다. 심지어 점수도 기록됩니다!|n|n|cFFFFFFFF보상을 획득하려면 톱니항에 있는 여관주인 와일리를 찾아가야 합니다.|R",
+       "icon": 135614,
+       "isAccountUnlock": false,
+       "itemID": 276236,
+       "renownRewardID": 0,
+       "rewardType": 1,
+       "sources": 11,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 15
+    },
+    "25": {
+     "rewards": [
+      {
+       "description": "작은 새끼 유령 곰 친구를 소환합니다.|n|n|cFFFFFFFF보상을 획득하려면 톱니항에 있는 여관주인 와일리를 찾아가야 합니다.|R",
+       "icon": 294471,
+       "isAccountUnlock": false,
+       "itemID": 277714,
+       "name": "Spectral Bear Cub",
+       "renownRewardID": 0,
+       "rewardType": 1,
+       "sources": 11,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 25
+    },
+    "40": {
+     "rewards": [
+      {
+       "description": "테마 휘장으로 유령 곰을 향한 헌신을 드러냅니다.|n|n|cFFFFFFFF보상을 획득하려면 톱니항에 있는 여관주인 와일리를 찾아가야 합니다.|R",
+       "icon": 7941423,
+       "isAccountUnlock": false,
+       "itemID": 277717,
+       "name": "Spectral Bear Tabard",
+       "renownRewardID": 0,
+       "rewardType": 1,
+       "sources": 11,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 40
+    },
+    "55": {
+     "rewards": [
+      {
+       "description": "영웅 등급의 유령 곰 탈것에 올라타거나 내립니다. 탑승 시 이동 속도가 100%만큼 증가합니다.|n|n|cFFFFFFFF보상을 획득하려면 톱니항에 있는 여관주인 와일리를 찾아가야 합니다.|R",
+       "icon": 3753812,
+       "isAccountUnlock": false,
+       "itemID": 277718,
+       "name": "Reins of the Spectral Bear",
+       "renownRewardID": 0,
+       "rewardType": 1,
+       "sources": 11,
+       "uiOrder": 0
+      }
+     ],
+     "sources": 11,
+     "totalReputation": 55
+    }
+   },
+   "maxLevel": 90,
+   "name": "유산 경로",
+   "renownLevelThreshold": 1,
+   "sources": 11
+  }
+ },
+ "rewardSpells": {
+  "889": {
+   "16618": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 0
+   }
+  },
+  "1598": {
+   "688": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "5046": {
+   "16610": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 0
+   }
+  },
+  "5061": {
+   "1066": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "5148": {
+   "10660": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "5302": {
+   "9787": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "5305": {
+   "17040": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "5306": {
+   "17041": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "5307": {
+   "17039": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "5658": {
+   "2652": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "5676": {
+   "13896": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "6081": {
+   "982": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   },
+   "5149": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   },
+   "6991": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "6082": {
+   "883": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   },
+   "1515": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   },
+   "2641": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "6125": {
+   "8946": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "6610": {
+   "18260": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "7463": {
+   "10140": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "65604": {
+   "713": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "94468": {
+   "3599": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "96031": {
+   "1229432": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": true,
+    "sources": 1,
+    "type": 2
+   }
+  },
+  "97286": {
+   "1302508": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  },
+  "97921": {
+   "1229705": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": true,
+    "sources": 1,
+    "type": 2
+   }
+  },
+  "97924": {
+   "1229517": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": true,
+    "sources": 1,
+    "type": 2
+   }
+  },
+  "97935": {
+   "1230161": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": true,
+    "sources": 1,
+    "type": 2
+   }
+  },
+  "97957": {
+   "1229705": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": true,
+    "sources": 1,
+    "type": 2
+   }
+  },
+  "97961": {
+   "1229504": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": true,
+    "sources": 1,
+    "type": 2
+   }
+  },
+  "97970": {
+   "1230161": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": true,
+    "sources": 1,
+    "type": 2
+   }
+  },
+  "98397": {
+   "768": {
+    "genericUnlock": false,
+    "hideSpellLearnText": false,
+    "isBoostSpell": false,
+    "isSpellLearned": false,
+    "isTradeskill": false,
+    "sources": 1,
+    "type": 3
+   }
+  }
+ },
+ "standings": {
+  "1": {
+   "-42000..-6000": 5
+  },
+  "2": {
+   "-6000..-3000": 1
+  },
+  "3": {
+   "-3000..0": 2
+  },
+  "4": {
+   "0..3000": 9
+  },
+  "5": {
+   "3000..9000": 11
+  },
+  "6": {
+   "9000..21000": 7
+  },
+  "7": {
+   "21000..42000": 1
+  }
+ },
+ "starts": {
+  "Dwarf|Alliance|WARRIOR": {
+   "count": 1,
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.2987,
+     "mapY": 0.7198,
+     "uiMap": 1426,
+     "worldX": -6240.3,
+     "worldY": 331
+    }
+   ],
+   "sources": 1,
+   "subZones": {
+    "enUS": {
+     "Coldridge Valley": 1
+    }
+   },
+   "zones": {
+    "enUS": {
+     "Dun Morogh": 1
+    }
+   }
+  },
+  "Gnome|Alliance|ROGUE": {
+   "count": 1,
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.2987,
+     "mapY": 0.7198,
+     "uiMap": 1426,
+     "worldX": -6240.3,
+     "worldY": 331
+    }
+   ],
+   "sources": 1,
+   "subZones": {
+    "enUS": {
+     "Coldridge Valley": 1
+    }
+   },
+   "zones": {
+    "enUS": {
+     "Dun Morogh": 1
+    }
+   }
+  },
+  "Human|Alliance|WARLOCK": {
+   "count": 1,
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.4806,
+     "mapY": 0.4365,
+     "uiMap": 1429,
+     "worldX": -8950,
+     "worldY": -132.5
+    }
+   ],
+   "sources": 1,
+   "subZones": {
+    "enUS": {
+     "Northshire Valley": 1
+    }
+   },
+   "zones": {
+    "enUS": {
+     "Elwynn Forest": 1
+    }
+   }
+  },
+  "NightElf|Alliance|HUNTER": {
+   "count": 1,
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5859,
+     "mapY": 0.4479,
+     "uiMap": 1438,
+     "worldX": 10311.3,
+     "worldY": 831.5
+    }
+   ],
+   "sources": 1,
+   "subZones": {
+    "enUS": {
+     "Shadowglen": 1
+    }
+   },
+   "zones": {
+    "enUS": {
+     "Teldrassil": 1
+    }
+   }
+  },
+  "NightElf|Alliance|PRIEST": {
+   "count": 1,
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5859,
+     "mapY": 0.4479,
+     "uiMap": 1438,
+     "worldX": 10311.3,
+     "worldY": 831.5
+    }
+   ],
+   "sources": 1,
+   "subZones": {
+    "enUS": {
+     "Shadowglen": 1
+    }
+   },
+   "zones": {
+    "enUS": {
+     "Teldrassil": 1
+    }
+   }
+  },
+  "Scourge|Horde|PRIEST": {
+   "count": 1,
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.3001,
+     "mapY": 0.7174,
+     "uiMap": 1420,
+     "worldX": 1676.4,
+     "worldY": 1677.5
+    }
+   ],
+   "sources": 1,
+   "subZones": {
+    "enUS": {
+     "Shadow Grave": 1
+    }
+   },
+   "zones": {
+    "enUS": {
+     "Tirisfal Glades": 1
+    }
+   }
+  },
+  "Skyborne|Horde|HUNTER": {
+   "count": 1,
+   "positions": [
+    {
+     "instance": 2991,
+     "mapX": 0.4281,
+     "mapY": 0.2314,
+     "uiMap": 2521,
+     "worldX": 4098.1,
+     "worldY": 1849.7
+    }
+   ],
+   "sources": 1,
+   "subZones": {
+    "enUS": {
+     "Thendal Village": 1
+    }
+   },
+   "zones": {
+    "enUS": {
+     "Zephras Isle": 1
+    }
+   }
+  },
+  "Tauren|Horde|WARRIOR": {
+   "count": 1,
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4448,
+     "mapY": 0.7763,
+     "uiMap": 1412,
+     "worldX": -2917.6,
+     "worldY": -258
+    }
+   ],
+   "sources": 1,
+   "subZones": {
+    "enUS": {
+     "Camp Narache": 1
+    }
+   },
+   "zones": {
+    "enUS": {
+     "Mulgore": 1
+    }
+   }
+  }
+ },
+ "teleports": {
+  "3563": {
+   "count": 1,
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.4528,
+     "mapY": 0.2426,
+     "uiMap": 1415,
+     "worldX": 1773.4,
+     "worldY": 61.7
+    }
+   ],
+   "sources": 1,
+   "subZones": {
+    "enUS": {
+     "Booty Bay": 1
+    }
+   },
+   "zones": {
+    "enUS": {
+     "Stranglethorn Vale": 1
+    }
+   }
+  },
+  "18960": {
+   "count": 16,
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5366,
+     "mapY": 0.1959,
+     "uiMap": 1414,
+     "worldX": 7992.6,
+     "worldY": -2680
+    },
+    {
+     "instance": 1,
+     "mapX": 0.5622,
+     "mapY": 0.3222,
+     "uiMap": 1450,
+     "worldX": 7995.5,
+     "worldY": -2679
+    }
+   ],
+   "sources": 2,
+   "subZones": {
+    "enUS": {
+     "Ironband's Compound": 1,
+     "Nighthaven": 10,
+     "Sentinel Hill": 1,
+     "Stonard": 1,
+     "The Bulwark": 1,
+     "The Forlorn Cavern": 1,
+     "Tinker Town": 1
+    }
+   },
+   "zones": {
+    "enUS": {
+     "Dun Morogh": 1,
+     "Ironforge": 2,
+     "Moonglade": 10,
+     "Swamp of Sorrows": 1,
+     "Tirisfal Glades": 1,
+     "Westfall": 1
+    }
+   }
+  }
+ },
+ "trivialRange": {
+  "1": {
+   "5": 2
+  },
+  "2": {
+   "5": 2
+  },
+  "3": {
+   "5": 2
+  },
+  "4": {
+   "5": 2
+  },
+  "5": {
+   "5": 3
+  },
+  "6": {
+   "5": 3
+  },
+  "7": {
+   "5": 3
+  },
+  "8": {
+   "5": 3
+  },
+  "9": {
+   "5": 2
+  },
+  "10": {
+   "5": 8
+  },
+  "11": {
+   "5": 4
+  },
+  "12": {
+   "5": 3
+  },
+  "13": {
+   "5": 3
+  },
+  "14": {
+   "5": 3
+  },
+  "15": {
+   "5": 2
+  },
+  "16": {
+   "5": 3
+  },
+  "17": {
+   "5": 3
+  },
+  "18": {
+   "5": 1
+  },
+  "19": {
+   "5": 1
+  },
+  "20": {
+   "5": 1
+  },
+  "21": {
+   "5": 3
+  },
+  "22": {
+   "5": 1
+  },
+  "24": {
+   "5": 1
+  },
+  "25": {
+   "5": 1
+  },
+  "28": {
+   "5": 1
+  },
+  "29": {
+   "5": 1
+  },
+  "30": {
+   "5": 2
+  },
+  "31": {
+   "5": 1
+  },
+  "36": {
+   "5": 1
+  },
+  "37": {
+   "5": 1
+  },
+  "38": {
+   "5": 1
+  },
+  "39": {
+   "5": 1
+  },
+  "40": {
+   "5": 1
+  },
+  "41": {
+   "5": 1
+  },
+  "42": {
+   "5": 1
+  },
+  "43": {
+   "5": 1
+  },
+  "44": {
+   "5": 1
+  },
+  "50": {
+   "5": 1
+  },
+  "51": {
+   "5": 1
+  },
+  "52": {
+   "5": 2
+  },
+  "53": {
+   "5": 3
+  },
+  "54": {
+   "5": 2
+  },
+  "55": {
+   "5": 2
+  },
+  "56": {
+   "5": 2
+  },
+  "57": {
+   "5": 2
+  },
+  "58": {
+   "5": 2
+  },
+  "59": {
+   "5": 2
+  },
+  "60": {
+   "5": 3
+  }
+ }
+}

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>ForeverDB.Companion</AssemblyName>
+    <RootNamespace>ForeverDB.Companion</RootNamespace>
+    <Version>0.9.11-alpha</Version>
+    <BuildCommit Condition="'$(BuildCommit)' == ''">local</BuildCommit>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <InformationalVersion>$(Version)+$(BuildCommit)</InformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CascLib.NET" Version="1.50.0.206-alpha.3" />
+    <PackageReference Include="War3Net.Drawing.Blp" Version="6.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../ForeverDB.Companion.Account/ForeverDB.Companion.Account.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/FullRevealOverlays-70009.json"
+                      LogicalName="ForeverDB.Companion.FullRevealOverlays.json" />
+  </ItemGroup>
+
+</Project>

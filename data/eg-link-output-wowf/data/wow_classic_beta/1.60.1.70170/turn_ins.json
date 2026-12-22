@@ -1,0 +1,167 @@
+{
+ "meta": {
+  "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+  "clientBuild": "1.60.1.70170",
+  "collectedOn": {
+   "first": "2026-10-22",
+   "last": "2026-10-22"
+  },
+  "dataset": "turn_ins",
+  "license": "CC BY 4.0",
+  "product": "wow_classic_beta",
+  "schemaVersion": 1,
+  "sources": 1
+ },
+ "quests": {
+  "363": [
+   {
+    "faction": "Horde",
+    "level": 1,
+    "money": 0,
+    "race": "Scourge",
+    "rep": [
+     {
+      "change": 50,
+      "factionId": 68,
+      "to": 4050
+     }
+    ],
+    "repFrom": "event",
+    "sources": 1,
+    "xp": 40
+   }
+  ],
+  "364": [
+   {
+    "faction": "Horde",
+    "level": 2,
+    "money": 17,
+    "race": "Scourge",
+    "rep": [
+     {
+      "change": 100,
+      "factionId": 68,
+      "to": 4225
+     }
+    ],
+    "repFrom": "event",
+    "sources": 1,
+    "xp": 170
+   }
+  ],
+  "376": [
+   {
+    "faction": "Horde",
+    "level": 4,
+    "money": 0,
+    "race": "Scourge",
+    "rep": [
+     {
+      "change": 100,
+      "factionId": 68,
+      "to": 4475
+     }
+    ],
+    "repFrom": "event",
+    "sources": 1,
+    "xp": 170
+   }
+  ],
+  "1470": [
+   {
+    "faction": "Horde",
+    "level": 2,
+    "money": 0,
+    "race": "Scourge",
+    "rep": [
+     {
+      "change": 75,
+      "factionId": 68,
+      "to": 4125
+     }
+    ],
+    "repFrom": "event",
+    "sources": 1,
+    "xp": 190
+   }
+  ],
+  "3099": [
+   {
+    "faction": "Horde",
+    "level": 3,
+    "money": 0,
+    "race": "Scourge",
+    "rep": [
+     {
+      "change": 50,
+      "factionId": 68,
+      "to": 4275
+     }
+    ],
+    "repFrom": "event",
+    "sources": 1,
+    "xp": 40
+   }
+  ],
+  "3901": [
+   {
+    "faction": "Horde",
+    "level": 3,
+    "money": 0,
+    "race": "Scourge",
+    "rep": [
+     {
+      "change": 100,
+      "factionId": 68,
+      "to": 4375
+     }
+    ],
+    "repFrom": "event",
+    "sources": 1,
+    "xp": 250
+   }
+  ],
+  "3902": [
+   {
+    "faction": "Horde",
+    "level": 4,
+    "money": 0,
+    "race": "Scourge",
+    "rep": [
+     {
+      "change": 150,
+      "factionId": 68,
+      "to": 4625
+     }
+    ],
+    "repFrom": "event",
+    "sources": 1,
+    "xp": 320
+   }
+  ],
+  "4641": [
+   {
+    "faction": "Horde",
+    "level": 1,
+    "money": 0,
+    "race": "Orc",
+    "rep": [
+     {
+      "change": 50,
+      "factionId": 76,
+      "to": 4050
+     },
+     {
+      "change": 50,
+      "factionId": 530,
+      "to": 3150
+     }
+    ],
+    "repFrom": "event",
+    "sources": 1,
+    "xp": 40
+   }
+  ]
+ },
+ "withLegacy": {}
+}

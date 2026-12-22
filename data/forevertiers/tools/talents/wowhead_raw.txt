@@ -1,0 +1,110 @@
+warrior/arms|Best Arms Warrior PVE Build||30303213132215201-05050005012-1|2026/12/13
+warrior/arms|Best Arms Warrior PVP Build||03303213132215231-55000105|2026/12/13
+warrior/arms|Best Arms Warrior Leveling Build||05323213032215201-05500105|2026/12/13
+warrior/fury|Best Fury Warrior PvE Raid Build||30303213002-050530045122100231|2026/12/14
+warrior/fury|Best Fury Warrior PvE Raid Build||30303213032-050500250122102231|2026/12/14
+warrior/fury|Best Fury Warrior PvE Dungeon Build||30303213002-051530055120100231|2026/12/14
+warrior/fury|Best Fury Warrior PvP Build||03303213002-550011350102122231|2026/12/14
+warrior/protection|Best Protection Warrior PvE Raid Builds||04-05050005-050530120301021351|2026/11/04
+warrior/protection|Best Protection Warrior PvE Raid Builds||35301003002-02-050530120301021351|2026/11/04
+warrior/protection|Best Protection Warrior PvE Raid Builds||3-050501350122120031-050230120301|2026/11/04
+warrior/protection|Best Protection Warrior PvE Raid Builds||35303013002-050530055120100031|2026/11/04
+warrior/protection|Best Protection Warrior PvE Dungeon Build||04-05050005-050233120301021351|2026/11/04
+warrior/protection|Best Protection Warrior PvE Dungeon Build||353030130020152-05-050033120301|2026/11/04
+warrior/protection|Best Protection Warrior PvP Build||-05050135-055030123001201351|2026/11/04
+paladin/holy|Best Holy Paladin PvE Raid Build||50320115022101251-50002-050330002|2026/11/04
+paladin/holy|Best Holy Paladin PvE Dungeon Build||50320015222121251-5-052300002|2026/11/04
+paladin/holy|Best Holy Paladin PvP Build||50320215022101251-5002-052300002|2026/11/04
+paladin/protection|Best Protection Paladin PvE Raid Builds||-05302102313501531-50233000201|2026/11/04
+paladin/protection|Best Protection Paladin PvE Raid Builds||05025211220021-0530210221310152|2026/11/04
+paladin/protection|Best Protection Paladin PvE Raid Builds||-05302102213101-5223330120100035|2026/11/04
+paladin/protection|Best Protection Paladin PvE Raid Builds||05025211220021--5523300120100033|2026/11/04
+paladin/protection|Best Protection Paladin PvE Dungeon Build||-05322102313001531-50233300201|2026/11/04
+paladin/protection|Best Protection Paladin PvP Build||50325210020021-503221300130215|2026/11/04
+paladin/retribution|Best Retribution Paladin PvE Raid Build|Retribution (Unsealed Wrath)|050050002-503-05233011201301351|2026/12/13
+paladin/retribution|Best Retribution Paladin PvE Raid Build|Holy (Shockadin)|05025210221021--0523320120130033|2026/12/13
+paladin/retribution|Best Retribution Paladin PvP Build|Retribution|050050002-503-50233011201301351|2026/12/13
+paladin/retribution|Best Retribution Paladin PvP Build|Holy (Shockadin)|50025010222101--5023310120130135|2026/12/13
+hunter/beast-mastery|Best Beast Mastery Hunter PvE Dungeon and Raid Build||5320001505101251-00530520014|2026/12/06
+hunter/beast-mastery|Best Beast Mastery Hunter PvP Build||5023001505121231-0550050001-4|2026/12/06
+hunter/marksmanship|Best Marksmanship Hunter PvE Dungeon and Raid Build||502-0053552501520051-5|2026/12/04
+hunter/marksmanship|Best Marksmanship Hunter PvP Build||-0553050511503151-500050001|2026/12/04
+hunter/survival|Best Survival Hunter Melee PvE Dungeon and Raid Build||51202005001-005005-5002302300502201|2026/12/06
+hunter/survival|Best Survival Hunter Weaving PvE Dungeon and Raid Build||-00530501114-500230230050221051|2026/12/06
+hunter/survival|Best Survival Hunter PvP Build||5023001504101--5022030310512221|2026/12/06
+rogue/assassination|Best Assassination Rogue PvE Dungeon and Raid Build||00530311231251031-32030302020103-001|2026/11/24
+rogue/assassination|Best Assassination Rogue PvP Build|Standard PvP|32501020201-3203002202-023213231020101|2026/11/24
+rogue/assassination|Best Assassination Rogue PvP Build|Mutilate PVP|30520021251301231-3203-0250300011|2026/11/24
+rogue/combat|Best Combat Rogue PvE Dungeon and Raid Build|Combat Sinister Strike|00530320201-3200132202012321551|2026/11/24
+rogue/combat|Best Combat Rogue PvE Dungeon and Raid Build|Combat Backstab|005303002-3203030202012221451-005|2026/11/24
+rogue/combat|Best Combat Rogue PvE Dungeon and Raid Build|Combat Venom|00530320241001-320013220201232115|2026/11/24
+rogue/combat|Best Combat Rogue PvP Build||32501020201-3203002202-023213231020101|2026/11/24
+rogue/subtlety|Best Subtlety Rogue PvE Dungeon and Raid Build|Deep Sub|005320011-320003-035230031321001151|2026/12/05
+rogue/subtlety|Best Subtlety Rogue PvE Dungeon and Raid Build|Hemo Seal Fate|0053031121135102-02-0052030313210001|2026/12/05
+rogue/subtlety|Best Subtlety Rogue PvP Build||32501020201-3203002202-023213231020101|2026/12/05
+priest/discipline|Best Discipline Priest PvE Raid Build||005005031330011531-0350501303|2026/11/23
+priest/discipline|Best Discipline Priest PvE Dungeon Build||025015021330011531-0150510303|2026/11/23
+priest/discipline|Best Discipline Priest PvP Build||0053002013332115-320500330001-05|2026/11/23
+priest/holy|Best Holy Priest PvE Raid Build||00500503103-23505003030121531|2026/12/05
+priest/holy|Best Holy Priest PvE Dungeon Build||005005031330001-0350500303012143|2026/12/05
+priest/holy|Best Holy Priest PvP Build||005305201333011331-3020511302|2026/12/05
+priest/shadow|Best Shadow Priest PvE Raid Build||00530200103-3-50042201251312051|2026/12/09
+priest/shadow|Best Shadow Priest PvE Dungeon Build||00530200003--40542201251312051|2026/12/09
+priest/shadow|Best Shadow Priest PvP Build||00530020033-3-45002221211312051|2026/12/09
+shaman/elemental|Best Elemental Shaman PvE Raid Build|Mana Tide Totem|3500331023101351-04-053150001001|2026/12/05
+shaman/elemental|Best Elemental Shaman PvE Raid Build|Shamanistic Focus|4500331023101351-05500001-053|2026/12/05
+shaman/elemental|Best Elemental Shaman PvE Dungeon Build||3500331023101351-04-053150001001|2026/12/05
+shaman/elemental|Best Elemental Shaman PvP Build|Traditional Elemental|0505301303121351-2522000130012|2026/12/05
+shaman/elemental|Best Elemental Shaman PvP Build|Ele/Resto Hybrid|050530120312134--05300213140101|2026/12/05
+shaman/enhancement|Best Enhancement Shaman PvE Raid Build||053303102-053030310051212151-01|2026/12/12
+shaman/enhancement|Best Enhancement Shaman PvE Dungeon Build||053303102-053030310031202251-03|2026/12/12
+shaman/enhancement|Best Enhancement Shaman PvP Build||05350310001-2502300130212122-050002|2026/12/12
+shaman/enhancement|Best Enhancement Shaman PvP Build||-0512300131012-0530523315003101|2026/12/12
+shaman/restoration|Best Restoration Shaman PvE Raid Build|Ghost Wolf|-2552000100002-5330003315013151|2026/11/24
+shaman/restoration|Best Restoration Shaman PvE Raid Build|Restorative Totems|-055-5530003315513151|2026/11/24
+shaman/restoration|Best Restoration Shaman PvE Dungeon Build||-2552000100002-5330003315013151|2026/11/24
+shaman/restoration|Best Restoration Shaman PvP Build|Deep Restoration|-2552000100002-5330003315013151|2026/11/24
+mage/arcane|Best Arcane Mage PvE Raid and Dungeon Build|Arcane Fire|050205203100311531-525000012001-003|2026/12/13
+mage/arcane|Best Arcane Mage PvP Build||050205220102211531-505230012001|2026/12/13
+mage/fire|Best Fire Mage PvE Raid and Dungeon Build|Standard Deep Fire|0502052001001-55500001230133031-003|2026/12/13
+mage/fire|Best Fire Mage PvE Raid and Dungeon Build|Scorch Deep Fire|0502052001002-50500301230133131-003|2026/12/13
+mage/fire|Best Fire Mage PvE Raid and Dungeon Build|Frostfire|-5550000123011303-2035000311113002|2026/12/13
+mage/fire|Best Fire Mage PvP Build||050205220002201-35523001230103-002|2026/12/13
+mage/frost|Best Frost Mage PvE Raid Build|Raid Boss Build|2032250100003--053500020120331251|2026/11/30
+mage/frost|Best Frost Mage PvE Dungeon Build|Dungeon Build|2032250100003--053530001100331251|2026/11/30
+mage/frost|Best Frost Mage PvE Dungeon Build|AOE Farm Build|2032050030003--250501333121301201|2026/11/30
+mage/frost|Best Frost Mage PvE Dungeon Build|Solo Build|-3-253532333121331251|2026/11/30
+mage/frost|Best Frost Mage PvP Build|PvP Boss Build|203204220002--050530300121331241|2026/11/30
+warlock/affliction|Best Affliction Warlock PvE Raid Build|Wrack|25500020135201351-0050203001-05|2026/11/11
+warlock/affliction|Best Affliction Warlock PvE Raid Build|SM Ruin|2550001013520105--0550305003|2026/11/11
+warlock/affliction|Best Affliction Warlock PvE Dungeon Build||2550001013520105--0550205103|2026/11/11
+warlock/affliction|Best Affliction Warlock PvP Build|SM/SL|2252002013421105-0050233201201101|2026/11/11
+warlock/affliction|Best Affliction Warlock PvP Build|SM Ruin|2152002013521104--20500551031|2026/11/11
+warlock/affliction|Best Affliction Warlock PvP Build|Wrack|00520303131211351-00502-25050001|2026/11/11
+warlock/demonology|Best Demonology Warlock PvE Raid Build|Fire Build|011-0305003201220301351-0050055003|2026/11/04
+warlock/demonology|Best Demonology Warlock PvE Raid Build|Shadow Build|011-0005003231220301351-0550005003|2026/11/04
+warlock/demonology|Best Demonology Warlock PvE Dungeon Build||011-0305003201220301351-0050055003|2026/11/04
+warlock/demonology|Best Demonology Warlock PvP Build|Demonic Pact/Affliction|0052030313021-0050233201201131151|2026/11/04
+warlock/demonology|Best Demonology Warlock PvP Build|Demonic Pact/Shadowburn|0052-0050233201201131351-00550001|2026/11/04
+warlock/demonology|Best Demonology Warlock PvP Build|Tri-spec|2252000013001-0050203201221231-20530001|2026/11/04
+warlock/destruction|Best Destruction Warlock PvE Raid Build|Sayaad Build|2530000013-0004-0050355103101351|2026/11/04
+warlock/destruction|Best Destruction Warlock PvE Raid Build|Imp Build|2530000013-03020001-0050335103101351|2026/11/04
+warlock/destruction|Best Destruction Warlock PvE Raid Build|Demonic Sacrifice Build|205-0050203001-0050355103101351|2026/11/04
+warlock/destruction|Best Destruction Warlock PvE Dungeon Build||2350000013-0004-0050355103101351|2026/11/04
+warlock/destruction|Best Destruction Warlock PvP Build|SL/Conflagrate|-1050203201221101-20550551031003|2026/11/04
+warlock/destruction|Best Destruction Warlock PvP Build|Fel Domination/Destruction|-0050203201201-2050055133101351|2026/11/04
+warlock/destruction|Best Destruction Warlock PvP Build|Curse of Exhaustion/Destruction|2252000013021--2051055103101351|2026/11/04
+druid/balance|Best Balance Druid PvE Raid and Dungeon Build||5532220115001301--5053|2026/11/26
+druid/balance|Best Balance Druid PvE Raid and Dungeon Build||5532223115221301--5053|2026/11/26
+druid/balance|Best Balance Druid PvE Raid and Dungeon Build||5532220115001341--505303|2026/11/26
+druid/balance|Best Balance Druid PvP Build||5532220115021301--50533001001|2026/11/26
+druid/feral|Best Feral Druid High Mana Regen/Openworld Build||050022-55200002123112124011-054|2026/12/02
+druid/feral|Best Feral Druid PvE Dungeon/Raid Build||050022-53200032123012124001-055|2026/12/02
+druid/feral|Best Feral Druid Hybrid Tank PvE Build||050022-50230302123110124011-055|2026/12/02
+druid/feral|Best Feral Druid PvP Build||-55202002123112124011-05433000001|2026/12/02
+druid/restoration|Best Restoration Druid PvE Raid Builds||55002001--5553005103113051|2026/12/15
+druid/restoration|Best Restoration Druid PvE Raid Builds||5530203110001--055300510311105|2026/12/15
+druid/restoration|Best Restoration Druid PvE Dungeon Build||552022011--0553005103113051|2026/12/15
+druid/restoration|Best Restoration Druid PvE Dungeon Build||55322201150013--055300510011|2026/12/15
+druid/restoration|Best Restoration Druid PvE Dungeon Build||-55000032023012125001-05530011031|2026/12/15
+druid/restoration|Best Restoration Druid PvP Build||500222311-052021001-555330010011|2026/12/15

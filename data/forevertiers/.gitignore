@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.claude/
+/simbin/
+/wowsims/
+cli.zip
+dist/

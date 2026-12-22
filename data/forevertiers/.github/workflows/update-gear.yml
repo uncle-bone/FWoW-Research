@@ -1,0 +1,110 @@
+# Picks the best gear and consumables of every build with the WoWSims Forever sim (tools/sims/gear.py) and commits
+# data/gear.json. It runs when the sim numbers were updated, and once a day, but only sims when the sim version or one
+# of its inputs (raid loot, pre-BiS lists, builds, the script) changed since the last data/gear.json.
+# The builds are split in 4 shards that run at once; a merge job joins them. GitHub Pages republishes on the push.
+name: Update sim gear
+
+on:
+  workflow_run:
+    workflows: ['Update sim numbers']
+    types: [completed]
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Sim again even if nothing changed'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sims/gear.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-gear
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.rel.outputs.tag }}
+      run: ${{ steps.rel.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/wowsims/forever/releases/latest | jq -r .tag_name)
+          need=$(python3 tools/sims/gear.py --version "$tag" --needed)
+          if [ "${{ inputs.force }}" = "true" ]; then need=true; fi
+          echo "latest=$tag needed=$need"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "run=$need" >> "$GITHUB_OUTPUT"
+          if [ "$need" != "true" ]; then echo "::notice::Gear is up to date with WoWSims $tag"; fi
+
+  gear:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download the sim and its presets
+        env:
+          TAG: ${{ needs.check.outputs.tag }}
+        run: |
+          curl -fsSL -o cli.zip "https://github.com/wowsims/forever/releases/download/$TAG/wowsimcli_linux_amd64.zip"
+          unzip -o -q cli.zip -d simbin
+          bin=$(find simbin -type f -name 'wowsimcli*' | head -1)
+          chmod +x "$bin"; echo "SIMCLI=$PWD/$bin" >> "$GITHUB_ENV"
+          git clone --quiet --depth 1 --branch "$TAG" --filter=blob:none --sparse https://github.com/wowsims/forever wowsims
+          git -C wowsims sparse-checkout set ui/specs
+      - name: Pick the gear of this shard's builds
+        env:
+          TAG: ${{ needs.check.outputs.tag }}
+        run: python3 tools/sims/gear.py --cli "$SIMCLI" --specs wowsims/ui/specs --version "$TAG" --iterations 1000 --jobs 4 --shard ${{ matrix.shard }}/4 --out gear-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gear-${{ matrix.shard }}
+          path: gear-${{ matrix.shard }}.json
+
+  merge:
+    needs: [check, gear]
+    if: always() && needs.check.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gear-*
+          merge-multiple: true
+      - name: Join the shards and name the new items
+        run: |
+          ls gear-*.json
+          python3 tools/sims/gear.py --merge gear-*.json
+          n=$(jq '.errors | length' data/gear.json); b=$(jq '.builds | length' data/gear.json)
+          echo "::notice::Sim gear: $b builds, $n errors (WoWSims ${{ needs.check.outputs.tag }})"
+      - name: Commit
+        run: |
+          git config user.name "forever-tiers-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Another bot may have pushed meanwhile (even another gear run for the same sim version): start from the
+          # newest main, put this run's gear.json on it and join the item names, so the push never conflicts.
+          cp data/gear.json /tmp/gear.json; cp data/items.json /tmp/items.json
+          git fetch --quiet origin main && git reset --quiet --hard origin/main
+          cp /tmp/gear.json data/gear.json
+          python3 -c "import json; a = json.load(open('/tmp/items.json')); b = json.load(open('data/items.json')); a.update(b); json.dump({k: a[k] for k in sorted(a, key=int)}, open('data/items.json', 'w'), ensure_ascii=False, separators=(',', ':'))"
+          git add data/gear.json data/items.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "Sim gear: WoWSims Forever ${{ needs.check.outputs.tag }}"
+          git push

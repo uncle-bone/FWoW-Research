@@ -1,0 +1,2631 @@
+{
+ "meta": {
+  "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+  "clientBuild": "1.60.1.71139",
+  "collectedOn": {
+   "first": "2026-12-05",
+   "last": "2026-12-21"
+  },
+  "dataset": "item_uses",
+  "license": "CC BY 4.0",
+  "product": "wowf",
+  "schemaVersion": 1,
+  "sources": 11
+ },
+ "quests": {
+  "29": {
+   "15877": {
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.3637,
+      "mapY": 0.4199,
+      "uiMap": 1450,
+      "worldX": 7845.2,
+      "worldY": -2220.9
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 19719,
+    "uses": 1
+   }
+  },
+  "272": {
+   "15883": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.3636,
+      "mapY": 0.4197,
+      "uiMap": 1450,
+      "worldX": 7845.5,
+      "worldY": -2220.7
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 19720,
+    "uses": 1
+   }
+  },
+  "592": {
+   "3912": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.3906,
+      "mapY": 0.5828,
+      "uiMap": 1434,
+      "worldX": -13648.2,
+      "worldY": -271.8
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 3607,
+    "targets": {
+     "npc:2530": 1
+    },
+    "uses": 1
+   }
+  },
+  "924": {
+   "4986": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.4793,
+      "mapY": 0.1911,
+      "uiMap": 1413,
+      "worldX": 321.1,
+      "worldY": -2234.2
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 5099,
+    "targets": {
+     "other": 1
+    },
+    "uses": 1
+   }
+  },
+  "974": {
+   "12472": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.4539,
+      "mapY": 0.4846,
+      "uiMap": 1449,
+      "worldX": -7161.9,
+      "worldY": -1146.1
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4963,
+      "mapY": 0.4582,
+      "uiMap": 1449,
+      "worldX": -7096.8,
+      "worldY": -1303
+     }
+    ],
+    "progressed": 1,
+    "sources": 2,
+    "spellId": 16378,
+    "uses": 4
+   }
+  },
+  "1861": {
+   "7207": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.2879,
+      "mapY": 0.6146,
+      "uiMap": 1429,
+      "worldX": -9362.2,
+      "worldY": 536.1
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 8919,
+    "uses": 1
+   }
+  },
+  "2932": {
+   "15002": {
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.2337,
+      "mapY": 0.5801,
+      "uiMap": 1425,
+      "worldX": -22.2,
+      "worldY": -2474.9
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 18887,
+    "uses": 1
+   }
+  },
+  "2937": {
+   "9323": {
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.3421,
+      "mapY": 0.7294,
+      "uiMap": 1425,
+      "worldX": -405.5,
+      "worldY": -2892.1
+     }
+    ],
+    "progressed": 0,
+    "sources": 1,
+    "spellId": 11548,
+    "uses": 1
+   }
+  },
+  "3123": {
+   "9618": {
+    "objectives": {
+     "1": 20
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.454,
+      "mapY": 0.6108,
+      "uiMap": 1425,
+      "worldX": -101,
+      "worldY": -3322.7
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4483,
+      "mapY": 0.5967,
+      "uiMap": 1425,
+      "worldX": -64.9,
+      "worldY": -3300.9
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4476,
+      "mapY": 0.5918,
+      "uiMap": 1425,
+      "worldX": -52.2,
+      "worldY": -3298.3
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4724,
+      "mapY": 0.5845,
+      "uiMap": 1425,
+      "worldX": -33.4,
+      "worldY": -3393.8
+     },
+     {
+      "instance": 0,
+      "mapX": 0.5131,
+      "mapY": 0.582,
+      "uiMap": 1425,
+      "worldX": -27.1,
+      "worldY": -3550.6
+     },
+     {
+      "instance": 0,
+      "mapX": 0.6528,
+      "mapY": 0.5745,
+      "uiMap": 1425,
+      "worldX": -8,
+      "worldY": -4088.4
+     },
+     {
+      "instance": 0,
+      "mapX": 0.615,
+      "mapY": 0.5596,
+      "uiMap": 1425,
+      "worldX": 30.3,
+      "worldY": -3942.7
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4435,
+      "mapY": 0.5491,
+      "uiMap": 1425,
+      "worldX": 57.3,
+      "worldY": -3282.6
+     },
+     {
+      "instance": 0,
+      "mapX": 0.5212,
+      "mapY": 0.5435,
+      "uiMap": 1425,
+      "worldX": 71.6,
+      "worldY": -3581.7
+     },
+     {
+      "instance": 0,
+      "mapX": 0.5908,
+      "mapY": 0.5349,
+      "uiMap": 1425,
+      "worldX": 93.8,
+      "worldY": -3849.8
+     },
+     {
+      "instance": 0,
+      "mapX": 0.5889,
+      "mapY": 0.5335,
+      "uiMap": 1425,
+      "worldX": 97.5,
+      "worldY": -3842.2
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4573,
+      "mapY": 0.5157,
+      "uiMap": 1425,
+      "worldX": 143.1,
+      "worldY": -3335.5
+     },
+     {
+      "instance": 0,
+      "mapX": 0.5934,
+      "mapY": 0.5066,
+      "uiMap": 1425,
+      "worldX": 166.3,
+      "worldY": -3859.6
+     },
+     {
+      "instance": 0,
+      "mapX": 0.5857,
+      "mapY": 0.4948,
+      "uiMap": 1425,
+      "worldX": 196.7,
+      "worldY": -3829.8
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4747,
+      "mapY": 0.4836,
+      "uiMap": 1425,
+      "worldX": 225.4,
+      "worldY": -3402.8
+     },
+     {
+      "instance": 0,
+      "mapX": 0.5865,
+      "mapY": 0.475,
+      "uiMap": 1425,
+      "worldX": 247.5,
+      "worldY": -3833
+     },
+     {
+      "instance": 0,
+      "mapX": 0.6181,
+      "mapY": 0.4708,
+      "uiMap": 1425,
+      "worldX": 258.3,
+      "worldY": -3954.6
+     },
+     {
+      "instance": 0,
+      "mapX": 0.5266,
+      "mapY": 0.4689,
+      "uiMap": 1425,
+      "worldX": 263.2,
+      "worldY": -3602.3
+     },
+     {
+      "instance": 0,
+      "mapX": 0.5047,
+      "mapY": 0.4575,
+      "uiMap": 1425,
+      "worldX": 292.4,
+      "worldY": -3518.1
+     }
+    ],
+    "progressed": 20,
+    "sources": 2,
+    "spellId": 11886,
+    "targets": {
+     "npc:2928": 10,
+     "npc:2929": 10
+    },
+    "uses": 20
+   }
+  },
+  "3124": {
+   "9619": {
+    "objectives": {
+     "1": 10
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.5579,
+      "mapY": 0.6699,
+      "uiMap": 1444,
+      "worldX": -5470.7,
+      "worldY": 1564.1
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5519,
+      "mapY": 0.6608,
+      "uiMap": 1444,
+      "worldX": -5428.5,
+      "worldY": 1605.7
+     },
+     {
+      "instance": 1,
+      "mapX": 0.557,
+      "mapY": 0.6417,
+      "uiMap": 1444,
+      "worldX": -5339.7,
+      "worldY": 1570.8
+     },
+     {
+      "instance": 1,
+      "mapX": 0.555,
+      "mapY": 0.6391,
+      "uiMap": 1444,
+      "worldX": -5328,
+      "worldY": 1584.5
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5655,
+      "mapY": 0.6235,
+      "uiMap": 1444,
+      "worldX": -5255.4,
+      "worldY": 1511.6
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5654,
+      "mapY": 0.6221,
+      "uiMap": 1444,
+      "worldX": -5249,
+      "worldY": 1512.3
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5533,
+      "mapY": 0.6197,
+      "uiMap": 1444,
+      "worldX": -5238,
+      "worldY": 1596.5
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5618,
+      "mapY": 0.6178,
+      "uiMap": 1444,
+      "worldX": -5229.3,
+      "worldY": 1537.4
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5517,
+      "mapY": 0.6106,
+      "uiMap": 1444,
+      "worldX": -5196,
+      "worldY": 1607.5
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5483,
+      "mapY": 0.6058,
+      "uiMap": 1444,
+      "worldX": -5173.7,
+      "worldY": 1631.1
+     }
+    ],
+    "progressed": 10,
+    "sources": 1,
+    "spellId": 11887,
+    "targets": {
+     "npc:5300": 6,
+     "npc:5304": 4
+    },
+    "uses": 10
+   }
+  },
+  "3125": {
+   "9620": {
+    "objectives": {
+     "1": 8
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.6864,
+      "mapY": 0.4862,
+      "uiMap": 1444,
+      "worldX": -4619.6,
+      "worldY": 670.9
+     },
+     {
+      "instance": 1,
+      "mapX": 0.6851,
+      "mapY": 0.4842,
+      "uiMap": 1444,
+      "worldX": -4610.2,
+      "worldY": 680.1
+     },
+     {
+      "instance": 1,
+      "mapX": 0.6904,
+      "mapY": 0.4828,
+      "uiMap": 1444,
+      "worldX": -4603.8,
+      "worldY": 643.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.6792,
+      "mapY": 0.4816,
+      "uiMap": 1444,
+      "worldX": -4598.3,
+      "worldY": 721.6
+     },
+     {
+      "instance": 1,
+      "mapX": 0.6729,
+      "mapY": 0.4762,
+      "uiMap": 1444,
+      "worldX": -4572.9,
+      "worldY": 765.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.6943,
+      "mapY": 0.4705,
+      "uiMap": 1444,
+      "worldX": -4546.5,
+      "worldY": 616.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.6996,
+      "mapY": 0.4693,
+      "uiMap": 1444,
+      "worldX": -4541.2,
+      "worldY": 579.6
+     },
+     {
+      "instance": 1,
+      "mapX": 0.7014,
+      "mapY": 0.4663,
+      "uiMap": 1444,
+      "worldX": -4527,
+      "worldY": 566.7
+     }
+    ],
+    "progressed": 8,
+    "sources": 1,
+    "spellId": 11888,
+    "targets": {
+     "npc:5278": 8
+    },
+    "uses": 8
+   }
+  },
+  "3126": {
+   "9606": {
+    "objectives": {
+     "1": 3
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.7394,
+      "mapY": 0.5791,
+      "uiMap": 1444,
+      "worldX": -5050,
+      "worldY": 302.8
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5764,
+      "mapY": 0.4726,
+      "uiMap": 1444,
+      "worldX": -4556.2,
+      "worldY": 1436
+     },
+     {
+      "instance": 1,
+      "mapX": 0.7523,
+      "mapY": 0.3876,
+      "uiMap": 1444,
+      "worldX": -4162.4,
+      "worldY": 212.8
+     }
+    ],
+    "progressed": 3,
+    "sources": 1,
+    "spellId": 11885,
+    "targets": {
+     "npc:7584": 3
+    },
+    "uses": 3
+   }
+  },
+  "3127": {
+   "9621": {
+    "objectives": {
+     "1": 7
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.4143,
+      "mapY": 0.2546,
+      "uiMap": 1444,
+      "worldX": -3546.4,
+      "worldY": 2562.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4114,
+      "mapY": 0.2493,
+      "uiMap": 1444,
+      "worldX": -3521.9,
+      "worldY": 2582.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4058,
+      "mapY": 0.2455,
+      "uiMap": 1444,
+      "worldX": -3504.1,
+      "worldY": 2621.1
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3881,
+      "mapY": 0.2429,
+      "uiMap": 1444,
+      "worldX": -3492.1,
+      "worldY": 2744.1
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4024,
+      "mapY": 0.2326,
+      "uiMap": 1444,
+      "worldX": -3444.3,
+      "worldY": 2645.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3871,
+      "mapY": 0.2261,
+      "uiMap": 1444,
+      "worldX": -3414.2,
+      "worldY": 2751.6
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3834,
+      "mapY": 0.2177,
+      "uiMap": 1444,
+      "worldX": -3375.6,
+      "worldY": 2777.3
+     }
+    ],
+    "progressed": 7,
+    "sources": 1,
+    "spellId": 11889,
+    "targets": {
+     "npc:5357": 4,
+     "npc:5358": 3
+    },
+    "uses": 7
+   }
+  },
+  "3128": {
+   "9618": {
+    "objectives": {
+     "4": 6
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.454,
+      "mapY": 0.6108,
+      "uiMap": 1425,
+      "worldX": -101,
+      "worldY": -3322.7
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4483,
+      "mapY": 0.5967,
+      "uiMap": 1425,
+      "worldX": -64.9,
+      "worldY": -3300.9
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4476,
+      "mapY": 0.5918,
+      "uiMap": 1425,
+      "worldX": -52.2,
+      "worldY": -3298.3
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4724,
+      "mapY": 0.5845,
+      "uiMap": 1425,
+      "worldX": -33.4,
+      "worldY": -3393.8
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4435,
+      "mapY": 0.5491,
+      "uiMap": 1425,
+      "worldX": 57.3,
+      "worldY": -3282.6
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4573,
+      "mapY": 0.5157,
+      "uiMap": 1425,
+      "worldX": 143.1,
+      "worldY": -3335.5
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4747,
+      "mapY": 0.4836,
+      "uiMap": 1425,
+      "worldX": 225.4,
+      "worldY": -3402.8
+     },
+     {
+      "instance": 0,
+      "mapX": 0.5266,
+      "mapY": 0.4689,
+      "uiMap": 1425,
+      "worldX": 263.2,
+      "worldY": -3602.3
+     },
+     {
+      "instance": 0,
+      "mapX": 0.5047,
+      "mapY": 0.4575,
+      "uiMap": 1425,
+      "worldX": 292.4,
+      "worldY": -3518.1
+     }
+    ],
+    "progressed": 6,
+    "sources": 1,
+    "spellId": 11886,
+    "targets": {
+     "npc:2928": 9,
+     "npc:2929": 1
+    },
+    "uses": 10
+   }
+  },
+  "3528": {
+   "10465": {
+    "progressed": 0,
+    "sources": 1,
+    "spellId": 12346,
+    "uses": 1
+   }
+  },
+  "3883": {
+   "11132": {
+    "objectives": {
+     "1": 2
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.486,
+      "mapY": 0.8532,
+      "uiMap": 1449,
+      "worldX": -8071.3,
+      "worldY": -1264.8
+     }
+    ],
+    "progressed": 2,
+    "sources": 2,
+    "spellId": 13630,
+    "uses": 2
+   }
+  },
+  "4024": {
+   "11231": {
+    "objectives": {
+     "1": 2
+    },
+    "progressed": 2,
+    "sources": 2,
+    "spellId": 13982,
+    "uses": 2
+   }
+  },
+  "4123": {
+   "12284": {
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.85,
+      "mapY": 0.6246,
+      "uiMap": 1428,
+      "worldX": -8250.5,
+      "worldY": -2756.4
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8678,
+      "mapY": 0.6145,
+      "uiMap": 1428,
+      "worldX": -8230.7,
+      "worldY": -2808.6
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8889,
+      "mapY": 0.591,
+      "uiMap": 1428,
+      "worldX": -8185,
+      "worldY": -2870.4
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8842,
+      "mapY": 0.5741,
+      "uiMap": 1428,
+      "worldX": -8151.8,
+      "worldY": -2856.5
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8892,
+      "mapY": 0.497,
+      "uiMap": 1428,
+      "worldX": -8001.4,
+      "worldY": -2871.3
+     },
+     {
+      "instance": 0,
+      "mapX": 0.9058,
+      "mapY": 0.4412,
+      "uiMap": 1428,
+      "worldX": -7892.5,
+      "worldY": -2919.9
+     },
+     {
+      "instance": 0,
+      "mapX": 0.9052,
+      "mapY": 0.4369,
+      "uiMap": 1428,
+      "worldX": -7884.1,
+      "worldY": -2918.2
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8997,
+      "mapY": 0.4369,
+      "uiMap": 1428,
+      "worldX": -7884.1,
+      "worldY": -2902
+     },
+     {
+      "instance": 0,
+      "mapX": 0.895,
+      "mapY": 0.4258,
+      "uiMap": 1428,
+      "worldX": -7862.3,
+      "worldY": -2888.3
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8985,
+      "mapY": 0.4225,
+      "uiMap": 1428,
+      "worldX": -7855.9,
+      "worldY": -2898.5
+     },
+     {
+      "instance": 0,
+      "mapX": 0.9218,
+      "mapY": 0.391,
+      "uiMap": 1428,
+      "worldX": -7794.6,
+      "worldY": -2966.8
+     },
+     {
+      "instance": 0,
+      "mapX": 0.9166,
+      "mapY": 0.3756,
+      "uiMap": 1428,
+      "worldX": -7764.4,
+      "worldY": -2951.7
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8964,
+      "mapY": 0.3425,
+      "uiMap": 1428,
+      "worldX": -7699.9,
+      "worldY": -2892.5
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8695,
+      "mapY": 0.3258,
+      "uiMap": 1428,
+      "worldX": -7667.3,
+      "worldY": -2813.7
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8653,
+      "mapY": 0.3234,
+      "uiMap": 1428,
+      "worldX": -7662.5,
+      "worldY": -2801.4
+     },
+     {
+      "instance": 0,
+      "mapX": 0.9185,
+      "mapY": 0.3161,
+      "uiMap": 1428,
+      "worldX": -7648.3,
+      "worldY": -2957
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8988,
+      "mapY": 0.314,
+      "uiMap": 1428,
+      "worldX": -7644.2,
+      "worldY": -2899.3
+     }
+    ],
+    "progressed": 0,
+    "sources": 2,
+    "spellId": 16007,
+    "targets": {
+     "npc:7047": 6
+    },
+    "uses": 19
+   }
+  },
+  "4491": {
+   "11804": {
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.5294,
+      "mapY": 0.5106,
+      "uiMap": 1449,
+      "worldX": -7226.2,
+      "worldY": -1425.4
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4543,
+      "mapY": 0.5091,
+      "uiMap": 1449,
+      "worldX": -7222.3,
+      "worldY": -1147.6
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5195,
+      "mapY": 0.5007,
+      "uiMap": 1449,
+      "worldX": -7201.8,
+      "worldY": -1388.8
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5566,
+      "mapY": 0.3701,
+      "uiMap": 1449,
+      "worldX": -6879.7,
+      "worldY": -1526
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5355,
+      "mapY": 0.2942,
+      "uiMap": 1449,
+      "worldX": -6692.4,
+      "worldY": -1447.9
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4695,
+      "mapY": 0.2839,
+      "uiMap": 1449,
+      "worldX": -6667,
+      "worldY": -1203.7
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4563,
+      "mapY": 0.1293,
+      "uiMap": 1449,
+      "worldX": -6285.6,
+      "worldY": -1155.1
+     }
+    ],
+    "progressed": 1,
+    "sources": 2,
+    "spellId": 15591,
+    "uses": 7
+   }
+  },
+  "4505": {
+   "12566": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.3234,
+      "mapY": 0.666,
+      "uiMap": 1448,
+      "worldX": 4580.2,
+      "worldY": -217.7
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 15649,
+    "uses": 1
+   }
+  },
+  "4507": {
+   "11833": {
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.436,
+      "mapY": 0.8121,
+      "uiMap": 1449,
+      "worldX": -7969.7,
+      "worldY": -1080
+     }
+    ],
+    "progressed": 0,
+    "sources": 1,
+    "spellId": 15627,
+    "uses": 1
+   }
+  },
+  "4726": {
+   "12284": {
+    "objectives": {
+     "1": 15
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.85,
+      "mapY": 0.6246,
+      "uiMap": 1428,
+      "worldX": -8250.5,
+      "worldY": -2756.4
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8678,
+      "mapY": 0.6145,
+      "uiMap": 1428,
+      "worldX": -8230.7,
+      "worldY": -2808.6
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8889,
+      "mapY": 0.591,
+      "uiMap": 1428,
+      "worldX": -8185,
+      "worldY": -2870.4
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8842,
+      "mapY": 0.5741,
+      "uiMap": 1428,
+      "worldX": -8151.8,
+      "worldY": -2856.5
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8892,
+      "mapY": 0.497,
+      "uiMap": 1428,
+      "worldX": -8001.4,
+      "worldY": -2871.3
+     },
+     {
+      "instance": 0,
+      "mapX": 0.9058,
+      "mapY": 0.4412,
+      "uiMap": 1428,
+      "worldX": -7892.5,
+      "worldY": -2919.9
+     },
+     {
+      "instance": 0,
+      "mapX": 0.9052,
+      "mapY": 0.4369,
+      "uiMap": 1428,
+      "worldX": -7884.1,
+      "worldY": -2918.2
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8997,
+      "mapY": 0.4369,
+      "uiMap": 1428,
+      "worldX": -7884.1,
+      "worldY": -2902
+     },
+     {
+      "instance": 0,
+      "mapX": 0.895,
+      "mapY": 0.4258,
+      "uiMap": 1428,
+      "worldX": -7862.3,
+      "worldY": -2888.3
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8985,
+      "mapY": 0.4225,
+      "uiMap": 1428,
+      "worldX": -7855.9,
+      "worldY": -2898.5
+     },
+     {
+      "instance": 0,
+      "mapX": 0.9218,
+      "mapY": 0.391,
+      "uiMap": 1428,
+      "worldX": -7794.6,
+      "worldY": -2966.8
+     },
+     {
+      "instance": 0,
+      "mapX": 0.9166,
+      "mapY": 0.3756,
+      "uiMap": 1428,
+      "worldX": -7764.4,
+      "worldY": -2951.7
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8964,
+      "mapY": 0.3425,
+      "uiMap": 1428,
+      "worldX": -7699.9,
+      "worldY": -2892.5
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8695,
+      "mapY": 0.3258,
+      "uiMap": 1428,
+      "worldX": -7667.3,
+      "worldY": -2813.7
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8653,
+      "mapY": 0.3234,
+      "uiMap": 1428,
+      "worldX": -7662.5,
+      "worldY": -2801.4
+     },
+     {
+      "instance": 0,
+      "mapX": 0.9185,
+      "mapY": 0.3161,
+      "uiMap": 1428,
+      "worldX": -7648.3,
+      "worldY": -2957
+     },
+     {
+      "instance": 0,
+      "mapX": 0.8988,
+      "mapY": 0.314,
+      "uiMap": 1428,
+      "worldX": -7644.2,
+      "worldY": -2899.3
+     }
+    ],
+    "progressed": 15,
+    "sources": 2,
+    "spellId": 16007,
+    "targets": {
+     "npc:7047": 6
+    },
+    "uses": 19
+   }
+  },
+  "4729": {
+   "12262": {
+    "objectives": {
+     "1": 2
+    },
+    "progressed": 2,
+    "sources": 2,
+    "spellId": 15998,
+    "uses": 2
+   }
+  },
+  "4763": {
+   "12346": {
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.3777,
+      "mapY": 0.4402,
+      "uiMap": 1439,
+      "worldX": 6411.3,
+      "worldY": 468.1
+     }
+    ],
+    "progressed": 0,
+    "sources": 2,
+    "spellId": 16073,
+    "uses": 2
+   }
+  },
+  "4862": {
+   "12262": {
+    "progressed": 0,
+    "sources": 1,
+    "spellId": 15998,
+    "uses": 1
+   }
+  },
+  "5096": {
+   "12807": {
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.408,
+      "mapY": 0.5177,
+      "uiMap": 1422,
+      "worldX": 1882.6,
+      "worldY": -1337.6
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 16989,
+    "uses": 1
+   }
+  },
+  "5098": {
+   "12815": {
+    "objectives": {
+     "2": 1,
+     "3": 1,
+     "4": 1
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.4005,
+      "mapY": 0.7152,
+      "uiMap": 1422,
+      "worldX": 1316.4,
+      "worldY": -1305.4
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4669,
+      "mapY": 0.7105,
+      "uiMap": 1422,
+      "worldX": 1329.9,
+      "worldY": -1591.2
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4233,
+      "mapY": 0.6614,
+      "uiMap": 1422,
+      "worldX": 1470.5,
+      "worldY": -1403.4
+     },
+     {
+      "instance": 0,
+      "mapX": 0.4428,
+      "mapY": 0.6334,
+      "uiMap": 1422,
+      "worldX": 1550.8,
+      "worldY": -1487.5
+     }
+    ],
+    "progressed": 3,
+    "sources": 1,
+    "spellId": 17016,
+    "uses": 4
+   }
+  },
+  "5157": {
+   "12922": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.3524,
+      "mapY": 0.5994,
+      "uiMap": 1448,
+      "worldX": 4835.6,
+      "worldY": -384.8
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 17161,
+    "uses": 1
+   }
+  },
+  "6062": {
+   "15917": {
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.5325,
+      "mapY": 0.4656,
+      "uiMap": 1411,
+      "worldX": 166.9,
+      "worldY": -4778.1
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 19694,
+    "targets": {
+     "npc:3099": 1
+    },
+    "uses": 1
+   }
+  },
+  "6082": {
+   "15920": {
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.4294,
+      "mapY": 0.4862,
+      "uiMap": 1411,
+      "worldX": 94.4,
+      "worldY": -4232.8
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 19697,
+    "targets": {
+     "npc:3126": 1
+    },
+    "uses": 1
+   }
+  },
+  "6083": {
+   "15919": {
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.5904,
+      "mapY": 0.289,
+      "uiMap": 1411,
+      "worldX": 789.6,
+      "worldY": -5084.5
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 19696,
+    "targets": {
+     "npc:3107": 1
+    },
+    "uses": 1
+   }
+  },
+  "6122": {
+   "15844": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.5485,
+      "mapY": 0.3325,
+      "uiMap": 1439,
+      "worldX": 6881.5,
+      "worldY": -651
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 19564,
+    "uses": 1
+   }
+  },
+  "6124": {
+   "15826": {
+    "objectives": {
+     "1": 10
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.4916,
+      "mapY": 0.3591,
+      "uiMap": 1439,
+      "worldX": 6765.1,
+      "worldY": -278.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4108,
+      "mapY": 0.3491,
+      "uiMap": 1439,
+      "worldX": 6809,
+      "worldY": 251.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4841,
+      "mapY": 0.34,
+      "uiMap": 1439,
+      "worldX": 6848.6,
+      "worldY": -229.4
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5102,
+      "mapY": 0.335,
+      "uiMap": 1439,
+      "worldX": 6870.5,
+      "worldY": -399.9
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4391,
+      "mapY": 0.3136,
+      "uiMap": 1439,
+      "worldX": 6963.8,
+      "worldY": 65.6
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4578,
+      "mapY": 0.3123,
+      "uiMap": 1439,
+      "worldX": 6969.6,
+      "worldY": -56.9
+     },
+     {
+      "instance": 1,
+      "mapX": 0.5107,
+      "mapY": 0.302,
+      "uiMap": 1439,
+      "worldX": 7014.6,
+      "worldY": -403.4
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4951,
+      "mapY": 0.2907,
+      "uiMap": 1439,
+      "worldX": 7064.1,
+      "worldY": -301.4
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4755,
+      "mapY": 0.2754,
+      "uiMap": 1439,
+      "worldX": 7130.5,
+      "worldY": -173
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4654,
+      "mapY": 0.2465,
+      "uiMap": 1439,
+      "worldX": 7256.8,
+      "worldY": -106.8
+     }
+    ],
+    "progressed": 10,
+    "sources": 1,
+    "spellId": 19512,
+    "targets": {
+     "npc:12298": 10
+    },
+    "uses": 10
+   }
+  },
+  "6395": {
+   "16333": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.3121,
+      "mapY": 0.6507,
+      "uiMap": 1420,
+      "worldX": 1877.3,
+      "worldY": 1622.8
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 20364,
+    "targets": {
+     "object:178090": 1
+    },
+    "uses": 1
+   }
+  },
+  "6504": {
+   "16645": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.8464,
+      "mapY": 0.6746,
+      "uiMap": 1440,
+      "worldX": 2079.8,
+      "worldY": -3180.9
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 20529,
+    "uses": 1
+   },
+   "16652": {
+    "objectives": {
+     "1": 1,
+     "2": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.8477,
+      "mapY": 0.6783,
+      "uiMap": 1440,
+      "worldX": 2065.6,
+      "worldY": -3188.6
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 20530,
+    "uses": 1
+   },
+   "16656": {
+    "objectives": {
+     "2": 1,
+     "3": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.8502,
+      "mapY": 0.6805,
+      "uiMap": 1440,
+      "worldX": 2057.1,
+      "worldY": -3202.7
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 20531,
+    "uses": 1
+   }
+  },
+  "7003": {
+   "18904": {
+    "objectives": {
+     "1": 16
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.4352,
+      "mapY": 0.5485,
+      "uiMap": 1444,
+      "worldX": -4908.1,
+      "worldY": 2417.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4326,
+      "mapY": 0.5381,
+      "uiMap": 1444,
+      "worldX": -4859.8,
+      "worldY": 2434.8
+     },
+     {
+      "instance": 1,
+      "mapX": 0.432,
+      "mapY": 0.5356,
+      "uiMap": 1444,
+      "worldX": -4848.2,
+      "worldY": 2439.3
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4556,
+      "mapY": 0.5319,
+      "uiMap": 1444,
+      "worldX": -4831.2,
+      "worldY": 2275.1
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4275,
+      "mapY": 0.5213,
+      "uiMap": 1444,
+      "worldX": -4781.9,
+      "worldY": 2470.5
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4395,
+      "mapY": 0.5099,
+      "uiMap": 1444,
+      "worldX": -4729.4,
+      "worldY": 2386.8
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4275,
+      "mapY": 0.5023,
+      "uiMap": 1444,
+      "worldX": -4693.9,
+      "worldY": 2470.7
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4452,
+      "mapY": 0.4576,
+      "uiMap": 1444,
+      "worldX": -4486.8,
+      "worldY": 2347.5
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4176,
+      "mapY": 0.2559,
+      "uiMap": 1444,
+      "worldX": -3552.2,
+      "worldY": 2539.3
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4093,
+      "mapY": 0.2525,
+      "uiMap": 1444,
+      "worldX": -3536.7,
+      "worldY": 2597.1
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4114,
+      "mapY": 0.2493,
+      "uiMap": 1444,
+      "worldX": -3521.9,
+      "worldY": 2582.4
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3888,
+      "mapY": 0.2445,
+      "uiMap": 1444,
+      "worldX": -3499.7,
+      "worldY": 2739.5
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4065,
+      "mapY": 0.2442,
+      "uiMap": 1444,
+      "worldX": -3497.9,
+      "worldY": 2616.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3846,
+      "mapY": 0.2288,
+      "uiMap": 1444,
+      "worldX": -3427,
+      "worldY": 2768.6
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3988,
+      "mapY": 0.2247,
+      "uiMap": 1444,
+      "worldX": -3407.9,
+      "worldY": 2670.3
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3834,
+      "mapY": 0.2181,
+      "uiMap": 1444,
+      "worldX": -3377.3,
+      "worldY": 2777.3
+     }
+    ],
+    "progressed": 16,
+    "sources": 2,
+    "spellId": 23359,
+    "targets": {
+     "npc:5357": 5,
+     "npc:5358": 3,
+     "npc:5359": 3,
+     "npc:5360": 4,
+     "npc:5361": 1
+    },
+    "uses": 16
+   }
+  },
+  "7029": {
+   "17693": {
+    "objectives": {
+     "2": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.3892,
+      "mapY": 0.5835,
+      "uiMap": 1414,
+      "worldX": -1515,
+      "worldY": 2745.3
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 21884,
+    "uses": 1
+   }
+  },
+  "7067": {
+   "17761": {
+    "objectives": {
+     "1": 2
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.3835,
+      "mapY": 0.5735,
+      "uiMap": 1414,
+      "worldX": -1269.4,
+      "worldY": 2953
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3849,
+      "mapY": 0.5731,
+      "uiMap": 1414,
+      "worldX": -1261,
+      "worldY": 2903.5
+     }
+    ],
+    "progressed": 2,
+    "sources": 2,
+    "spellId": 21957,
+    "uses": 2
+   }
+  },
+  "7721": {
+   "18904": {
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.4352,
+      "mapY": 0.5485,
+      "uiMap": 1444,
+      "worldX": -4908.1,
+      "worldY": 2417.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4326,
+      "mapY": 0.5381,
+      "uiMap": 1444,
+      "worldX": -4859.8,
+      "worldY": 2434.8
+     },
+     {
+      "instance": 1,
+      "mapX": 0.432,
+      "mapY": 0.5356,
+      "uiMap": 1444,
+      "worldX": -4848.2,
+      "worldY": 2439.3
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4556,
+      "mapY": 0.5319,
+      "uiMap": 1444,
+      "worldX": -4831.2,
+      "worldY": 2275.1
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4275,
+      "mapY": 0.5213,
+      "uiMap": 1444,
+      "worldX": -4781.9,
+      "worldY": 2470.5
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4395,
+      "mapY": 0.5099,
+      "uiMap": 1444,
+      "worldX": -4729.4,
+      "worldY": 2386.8
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4275,
+      "mapY": 0.5023,
+      "uiMap": 1444,
+      "worldX": -4693.9,
+      "worldY": 2470.7
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4452,
+      "mapY": 0.4576,
+      "uiMap": 1444,
+      "worldX": -4486.8,
+      "worldY": 2347.5
+     }
+    ],
+    "progressed": 0,
+    "sources": 2,
+    "spellId": 23359,
+    "targets": {
+     "npc:5359": 3,
+     "npc:5360": 4,
+     "npc:5361": 1
+    },
+    "uses": 8
+   }
+  },
+  "7843": {
+   "19036": {
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.1445,
+      "mapY": 0.4798,
+      "uiMap": 1425,
+      "worldX": 235.3,
+      "worldY": -2131.4
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 23514,
+    "uses": 1
+   }
+  },
+  "9051": {
+   "22432": {
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.3687,
+      "mapY": 0.307,
+      "uiMap": 1449,
+      "worldX": -6723.8,
+      "worldY": -830.9
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 7211,
+    "targets": {
+     "npc:6500": 1
+    },
+    "uses": 1
+   }
+  },
+  "65604": {
+   "190187": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.4951,
+      "mapY": 0.5018,
+      "uiMap": 1454,
+      "worldX": 1804.5,
+      "worldY": -4375.1
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 366902,
+    "uses": 1
+   }
+  },
+  "86667": {
+   "279380": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.1987,
+      "mapY": 0.6318,
+      "uiMap": 1432,
+      "worldX": -5649.8,
+      "worldY": -2541.8
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 1306628,
+    "uses": 1
+   }
+  },
+  "92020": {
+   "11132": {
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.486,
+      "mapY": 0.8532,
+      "uiMap": 1449,
+      "worldX": -8071.3,
+      "worldY": -1264.8
+     }
+    ],
+    "progressed": 0,
+    "sources": 1,
+    "spellId": 13630,
+    "uses": 1
+   }
+  },
+  "92753": {
+   "254553": {
+    "objectives": {
+     "1": 1
+    },
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 1258822,
+    "uses": 1
+   }
+  },
+  "93404": {
+   "258296": {
+    "objectives": {
+     "2": 2
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.69,
+      "mapY": 0.7084,
+      "uiMap": 2652,
+      "worldX": -2868.1,
+      "worldY": 610.4
+     },
+     {
+      "instance": 1,
+      "mapX": 0.6872,
+      "mapY": 0.7033,
+      "uiMap": 2652,
+      "worldX": -2861.2,
+      "worldY": 616.2
+     }
+    ],
+    "progressed": 2,
+    "sources": 2,
+    "spellId": 1265776,
+    "uses": 2
+   }
+  },
+  "94843": {
+   "266161": {
+    "objectives": {
+     "1": 5
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.3824,
+      "mapY": 0.6347,
+      "uiMap": 2548,
+      "worldX": -8518.9,
+      "worldY": -3746.4
+     },
+     {
+      "instance": 0,
+      "mapX": 0.3869,
+      "mapY": 0.6261,
+      "uiMap": 2548,
+      "worldX": -8491,
+      "worldY": -3768
+     },
+     {
+      "instance": 0,
+      "mapX": 0.3768,
+      "mapY": 0.6122,
+      "uiMap": 2548,
+      "worldX": -8446,
+      "worldY": -3719
+     },
+     {
+      "instance": 0,
+      "mapX": 0.3782,
+      "mapY": 0.6012,
+      "uiMap": 2548,
+      "worldX": -8410.7,
+      "worldY": -3725.8
+     },
+     {
+      "instance": 0,
+      "mapX": 0.3895,
+      "mapY": 0.5974,
+      "uiMap": 2548,
+      "worldX": -8398.2,
+      "worldY": -3780.6
+     }
+    ],
+    "progressed": 5,
+    "sources": 1,
+    "spellId": 1277808,
+    "targets": {
+     "other": 5
+    },
+    "uses": 5
+   }
+  },
+  "94888": {
+   "265821": {
+    "objectives": {
+     "1": 4
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.2907,
+      "mapY": 0.4534,
+      "uiMap": 2548,
+      "worldX": -7932.7,
+      "worldY": -3301.4
+     },
+     {
+      "instance": 0,
+      "mapX": 0.2574,
+      "mapY": 0.4131,
+      "uiMap": 2548,
+      "worldX": -7802.2,
+      "worldY": -3140.1
+     },
+     {
+      "instance": 0,
+      "mapX": 0.2747,
+      "mapY": 0.3883,
+      "uiMap": 2548,
+      "worldX": -7722.2,
+      "worldY": -3224
+     }
+    ],
+    "progressed": 4,
+    "sources": 1,
+    "spellId": 1277271,
+    "targets": {
+     "object:620625": 4
+    },
+    "uses": 4
+   }
+  },
+  "95986": {
+   "271779": {
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.5955,
+      "mapY": 0.534,
+      "uiMap": 2548,
+      "worldX": -8193.2,
+      "worldY": -4779.7
+     }
+    ],
+    "progressed": 0,
+    "sources": 1,
+    "spellId": 1289490,
+    "uses": 1
+   }
+  },
+  "96018": {
+   "271882": {
+    "objectives": {
+     "2": 1,
+     "3": 1
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.4393,
+      "mapY": 0.3541,
+      "uiMap": 2652,
+      "worldX": -2384,
+      "worldY": 1124.5
+     },
+     {
+      "instance": 1,
+      "mapX": 0.7328,
+      "mapY": 0.2306,
+      "uiMap": 2652,
+      "worldX": -2215.2,
+      "worldY": 522.8
+     }
+    ],
+    "progressed": 2,
+    "sources": 1,
+    "spellId": 1289727,
+    "uses": 2
+   }
+  },
+  "96082": {
+   "272126": {
+    "objectives": {
+     "1": 3
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.6531,
+      "mapY": 0.7941,
+      "uiMap": 2548,
+      "worldX": -9034.1,
+      "worldY": -5059
+     },
+     {
+      "instance": 0,
+      "mapX": 0.6551,
+      "mapY": 0.7912,
+      "uiMap": 2548,
+      "worldX": -9024.8,
+      "worldY": -5068.9
+     },
+     {
+      "instance": 0,
+      "mapX": 0.6534,
+      "mapY": 0.7887,
+      "uiMap": 2548,
+      "worldX": -9017,
+      "worldY": -5060.5
+     }
+    ],
+    "progressed": 3,
+    "sources": 1,
+    "spellId": 1290242,
+    "targets": {
+     "other": 2
+    },
+    "uses": 3
+   }
+  },
+  "96084": {
+   "281229": {
+    "objectives": {
+     "1": 1
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.6198,
+      "mapY": 0.5627,
+      "uiMap": 2548,
+      "worldX": -8286.1,
+      "worldY": -4897.9
+     }
+    ],
+    "progressed": 1,
+    "sources": 1,
+    "spellId": 1310594,
+    "uses": 1
+   }
+  },
+  "96241": {
+   "273015": {
+    "objectives": {
+     "1": 4
+    },
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.3359,
+      "mapY": 0.1159,
+      "uiMap": 1412,
+      "worldX": -208.8,
+      "worldY": 411.8
+     },
+     {
+      "instance": 1,
+      "mapX": 0.339,
+      "mapY": 0.1128,
+      "uiMap": 1412,
+      "worldX": -196,
+      "worldY": 392.8
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3394,
+      "mapY": 0.1104,
+      "uiMap": 1412,
+      "worldX": -186.3,
+      "worldY": 390.3
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3482,
+      "mapY": 0.1031,
+      "uiMap": 1412,
+      "worldX": -156.2,
+      "worldY": 336.1
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3373,
+      "mapY": 0.1017,
+      "uiMap": 1412,
+      "worldX": -150.7,
+      "worldY": 403.2
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3441,
+      "mapY": 0.1008,
+      "uiMap": 1412,
+      "worldX": -147,
+      "worldY": 361.8
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3376,
+      "mapY": 0.0995,
+      "uiMap": 1412,
+      "worldX": -141.5,
+      "worldY": 401.5
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3317,
+      "mapY": 0.0976,
+      "uiMap": 1412,
+      "worldX": -133.8,
+      "worldY": 437.8
+     },
+     {
+      "instance": 1,
+      "mapX": 0.3358,
+      "mapY": 0.0962,
+      "uiMap": 1412,
+      "worldX": -127.8,
+      "worldY": 412.8
+     }
+    ],
+    "progressed": 4,
+    "sources": 1,
+    "spellId": 1291549,
+    "uses": 9
+   }
+  },
+  "98477": {
+   "281371": {
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.7158,
+      "mapY": 0.5025,
+      "uiMap": 1423,
+      "worldX": 2251.3,
+      "worldY": -5335.7
+     },
+     {
+      "instance": 1,
+      "mapX": 0.59,
+      "mapY": 0.3924,
+      "uiMap": 1413,
+      "worldX": -1038.6,
+      "worldY": -3356.1
+     }
+    ],
+    "progressed": 0,
+    "sources": 2,
+    "spellId": 1297774,
+    "uses": 8
+   }
+  },
+  "99134": {
+   "286176": {
+    "objectives": {
+     "1": 5
+    },
+    "positions": [
+     {
+      "instance": 0,
+      "mapX": 0.6025,
+      "mapY": 0.5234,
+      "uiMap": 1420,
+      "worldX": 2260.6,
+      "worldY": 310.8
+     },
+     {
+      "instance": 0,
+      "mapX": 0.6089,
+      "mapY": 0.5208,
+      "uiMap": 1420,
+      "worldX": 2268.7,
+      "worldY": 281.7
+     },
+     {
+      "instance": 0,
+      "mapX": 0.6068,
+      "mapY": 0.52,
+      "uiMap": 1420,
+      "worldX": 2271,
+      "worldY": 291.2
+     }
+    ],
+    "progressed": 5,
+    "sources": 1,
+    "spellId": 1319421,
+    "targets": {
+     "npc:1652": 2,
+     "npc:1745": 1,
+     "npc:1746": 2
+    },
+    "uses": 5
+   }
+  }
+ },
+ "untied": {
+  "9252": {
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.7533,
+     "mapY": 0.4533,
+     "uiMap": 1446,
+     "worldX": -7960.1,
+     "worldY": -5416.2
+    }
+   ],
+   "sources": 1,
+   "spellId": 11438,
+   "uses": 1
+  },
+  "9530": {
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4042,
+     "mapY": 0.0875,
+     "uiMap": 1444,
+     "worldX": -2772.3,
+     "worldY": 2632.8
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4063,
+     "mapY": 0.0849,
+     "uiMap": 1444,
+     "worldX": -2759.8,
+     "worldY": 2617.6
+    }
+   ],
+   "sources": 2,
+   "spellId": 11840,
+   "uses": 2
+  },
+  "11320": {
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.4474,
+     "mapY": 0.1017,
+     "uiMap": 1449,
+     "worldX": -6217.6,
+     "worldY": -1121.9
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4467,
+     "mapY": 0.0994,
+     "uiMap": 1449,
+     "worldX": -6211.9,
+     "worldY": -1119.3
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4428,
+     "mapY": 0.0993,
+     "uiMap": 1449,
+     "worldX": -6211.7,
+     "worldY": -1104.9
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4457,
+     "mapY": 0.097,
+     "uiMap": 1449,
+     "worldX": -6205.9,
+     "worldY": -1115.8
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4424,
+     "mapY": 0.0949,
+     "uiMap": 1449,
+     "worldX": -6200.7,
+     "worldY": -1103.6
+    },
+    {
+     "instance": 1,
+     "mapX": 0.4421,
+     "mapY": 0.0838,
+     "uiMap": 1449,
+     "worldX": -6173.3,
+     "worldY": -1102.4
+    }
+   ],
+   "sources": 1,
+   "spellId": 14806,
+   "uses": 14
+  },
+  "11569": {
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.7995,
+     "mapY": 0.4981,
+     "uiMap": 1449,
+     "worldX": -7195.3,
+     "worldY": -2424.7
+    }
+   ],
+   "sources": 2,
+   "spellId": 15118,
+   "uses": 2
+  },
+  "11570": {
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.7999,
+     "mapY": 0.4993,
+     "uiMap": 1449,
+     "worldX": -7198.4,
+     "worldY": -2426.5
+    }
+   ],
+   "sources": 2,
+   "spellId": 15119,
+   "uses": 2
+  },
+  "11885": {
+   "sources": 1,
+   "spellId": 3366,
+   "uses": 1
+  },
+  "12347": {
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5238,
+     "mapY": 0.3351,
+     "uiMap": 1439,
+     "worldX": 6870.2,
+     "worldY": -489.5
+    },
+    {
+     "instance": 1,
+     "mapX": 0.525,
+     "mapY": 0.3339,
+     "uiMap": 1439,
+     "worldX": 6875.4,
+     "worldY": -496.8
+    }
+   ],
+   "sources": 2,
+   "spellId": 16072,
+   "uses": 2
+  },
+  "12534": {
+   "sources": 2,
+   "spellId": 16447,
+   "uses": 2
+  },
+  "16648": {
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5049,
+     "mapY": 0.6142,
+     "uiMap": 1454,
+     "worldX": 1699.3,
+     "worldY": -4388.8
+    }
+   ],
+   "sources": 1,
+   "spellId": 20529,
+   "uses": 1
+  },
+  "16649": {
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5049,
+     "mapY": 0.6142,
+     "uiMap": 1454,
+     "worldX": 1699.3,
+     "worldY": -4388.8
+    }
+   ],
+   "sources": 1,
+   "spellId": 20530,
+   "uses": 1
+  },
+  "16655": {
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.5049,
+     "mapY": 0.6142,
+     "uiMap": 1454,
+     "worldX": 1699.3,
+     "worldY": -4388.8
+    }
+   ],
+   "sources": 1,
+   "spellId": 20531,
+   "uses": 1
+  },
+  "17191": {
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.3845,
+     "mapY": 0.578,
+     "uiMap": 1414,
+     "worldX": -1381,
+     "worldY": 2918.3
+    }
+   ],
+   "sources": 1,
+   "spellId": 21127,
+   "uses": 1
+  },
+  "17757": {
+   "positions": [
+    {
+     "instance": 1,
+     "mapX": 0.3851,
+     "mapY": 0.577,
+     "uiMap": 1414,
+     "worldX": -1356.6,
+     "worldY": 2896.7
+    },
+    {
+     "instance": 1,
+     "mapX": 0.3921,
+     "mapY": 0.5769,
+     "uiMap": 1414,
+     "worldX": -1352.4,
+     "worldY": 2637.4
+    },
+    {
+     "instance": 1,
+     "mapX": 0.3851,
+     "mapY": 0.5764,
+     "uiMap": 1414,
+     "worldX": -1340.6,
+     "worldY": 2895.4
+    },
+    {
+     "instance": 1,
+     "mapX": 0.3836,
+     "mapY": 0.5739,
+     "uiMap": 1414,
+     "worldX": -1280.4,
+     "worldY": 2951.2
+    },
+    {
+     "instance": 1,
+     "mapX": 0.3849,
+     "mapY": 0.5731,
+     "uiMap": 1414,
+     "worldX": -1260.4,
+     "worldY": 2902.9
+    }
+   ],
+   "sources": 2,
+   "spellId": 21960,
+   "targets": {
+    "npc:12239": 2,
+    "npc:12240": 2,
+    "npc:12241": 2
+   },
+   "uses": 8
+  },
+  "265821": {
+   "positions": [
+    {
+     "instance": 0,
+     "mapX": 0.2671,
+     "mapY": 0.4798,
+     "uiMap": 2548,
+     "worldX": -8017.9,
+     "worldY": -3187.3
+    }
+   ],
+   "sources": 1,
+   "spellId": 1277271,
+   "uses": 1
+  }
+ }
+}

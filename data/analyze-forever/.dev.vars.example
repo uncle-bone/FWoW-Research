@@ -1,0 +1,19 @@
+# Secrets for the local Worker (npm run dev:worker). Copy to .dev.vars, which Git ignores.
+# The live site has its own copies, set with `npx wrangler secret put <name>`.
+
+# Cloudflare's public test key: accepts the dummy CAPTCHA answer the dev server sends.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# The same webhook as the live site: channel settings > Integrations > Webhooks > Copy Webhook URL.
+DISCORD_WEBHOOK_URL=
+
+# The rest runs the bot locally as well. Leave it empty while the live bot runs, or every message starts
+# two Claude runs.
+# Developer Portal > the app > Bot > Reset Token.
+DISCORD_BOT_TOKEN=
+# Right-click the channel > Copy Channel ID (needs Developer Mode in Discord's Advanced settings).
+DISCORD_CHANNEL_ID=
+# The API triggers of the two Claude Code tasks (README, "Discord bot").
+CLAUDE_FIRE_URL=
+CLAUDE_FIRE_TOKEN=
+CLAUDE_FIX_URL=
+CLAUDE_FIX_TOKEN=

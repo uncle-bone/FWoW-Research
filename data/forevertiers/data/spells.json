@@ -1,0 +1,4533 @@
+{
+"item:10305": {
+"en": "Scroll of Protection IV",
+"ic": "inv_scroll_07",
+"pt": "Pergaminho de Proteção IV",
+"q": 1
+},
+"item:10548": {
+"en": "Sniper Scope",
+"ic": "inv_misc_spyglass_02",
+"pt": "Mira de Francoatirador",
+"q": 1
+},
+"item:10646": {
+"en": "Goblin Sapper Charge",
+"ic": "spell_fire_selfdestruct",
+"pt": "Carga Sapadora Goblínica"
+},
+"item:10724": {
+"en": "Gnomish Rocket Boots",
+"ic": "inv_boots_02",
+"pt": "Botas-foguete Gnômicas",
+"q": 2
+},
+"item:11563": {
+"en": "Crystal Force",
+"ic": "inv_misc_gem_crystal_02",
+"pt": "Força de Cristal",
+"q": 1
+},
+"item:11645": {
+"en": "Lesser Arcanum of Voracity",
+"ic": "inv_misc_gem_03",
+"pt": "Arcano Inferior da Voracidade",
+"q": 2
+},
+"item:11646": {
+"en": "Lesser Arcanum of Voracity",
+"ic": "inv_misc_gem_03",
+"pt": "Arcano Inferior da Voracidade",
+"q": 2
+},
+"item:11647": {
+"en": "Lesser Arcanum of Voracity",
+"ic": "inv_misc_gem_03",
+"pt": "Arcano Inferior da Voracidade",
+"q": 2
+},
+"item:11649": {
+"en": "Lesser Arcanum of Voracity",
+"ic": "inv_misc_gem_03",
+"pt": "Arcano Inferior da Voracidade",
+"q": 2
+},
+"item:11951": {
+"en": "Whipper Root Tuber",
+"ic": "inv_misc_food_55",
+"pt": "Tubérculo de Raiz-açoite",
+"q": 1
+},
+"item:11952": {
+"en": "Night Dragon's Breath",
+"ic": "inv_misc_food_45",
+"pt": "Sopro de Dragão Noturno",
+"q": 1
+},
+"item:12217": {
+"en": "Dragonbreath Chili",
+"ic": "inv_drink_17",
+"pt": "Chili Bafo de Dragão",
+"q": 1
+},
+"item:12404": {
+"en": "Dense Sharpening Stone",
+"ic": "inv_stone_sharpeningstone_05",
+"pt": "Pedra de Afiar Densa",
+"q": 1
+},
+"item:12451": {
+"en": "Juju Power",
+"ic": "inv_misc_monsterscales_11",
+"pt": "Poderio Juju",
+"q": 1
+},
+"item:12460": {
+"en": "Juju Might",
+"ic": "inv_misc_monsterscales_07",
+"pt": "Poder Juju",
+"q": 1
+},
+"item:12643": {
+"en": "Dense Weightstone",
+"ic": "inv_stone_weightstone_05",
+"pt": "Contrapeso Denso",
+"q": 1
+},
+"item:12645": {
+"en": "Thorium Shield Spike",
+"ic": "inv_misc_armorkit_20",
+"pt": "Espigão de Escudo de Tório",
+"q": 2
+},
+"item:12662": {
+"en": "Demonic Rune",
+"ic": "inv_misc_rune_04",
+"pt": "Runa Demoníaca"
+},
+"item:12820": {
+"en": "Winterfall Firewater",
+"ic": "inv_potion_92",
+"pt": "Aguardente Invernosa",
+"q": 1
+},
+"item:13180": {
+"en": "Stratholme Holy Water",
+"ic": "inv_potion_75",
+"pt": "Água Benta de Stratholme",
+"q": 1
+},
+"item:13442": {
+"en": "Mighty Rage Potion",
+"ic": "inv_potion_41",
+"pt": "Poção Potente de Raiva",
+"q": 1
+},
+"item:13443": {
+"en": "Superior Mana Potion",
+"ic": "inv_potion_74",
+"pt": "Poção Superior de Mana",
+"q": 1
+},
+"item:13444": {
+"en": "Major Mana Potion",
+"ic": "inv_potion_76",
+"pt": "Poção Elevada de Mana",
+"q": 1
+},
+"item:13445": {
+"en": "Elixir of Greater Defense",
+"ic": "inv_potion_66",
+"pt": "Elixir de Defesa Maior",
+"q": 1
+},
+"item:13446": {
+"en": "Major Healing Potion",
+"ic": "inv_potion_54",
+"pt": "Poção Elevada de Cura",
+"q": 1
+},
+"item:13447": {
+"en": "Elixir of the Sages",
+"ic": "inv_potion_29",
+"pt": "Elixir dos Sábios",
+"q": 1
+},
+"item:13452": {
+"en": "Elixir of the Mongoose",
+"ic": "inv_potion_32",
+"pt": "Elixir do Mangusto",
+"q": 1
+},
+"item:13454": {
+"en": "Greater Arcane Elixir",
+"ic": "inv_potion_109",
+"pt": "Elixir Arcano Maior",
+"q": 1
+},
+"item:13455": {
+"en": "Greater Stoneshield Potion",
+"ic": "inv_potion_69",
+"pt": "Poção Maior de Escudopétreo",
+"q": 1
+},
+"item:13456": {
+"en": "Greater Frost Protection Potion",
+"ic": "inv_potion_20",
+"pt": "Poção Maior de Proteção contra o Gelo",
+"q": 1
+},
+"item:13457": {
+"en": "Greater Fire Protection Potion",
+"ic": "inv_potion_24",
+"pt": "Poção Maior de Proteção contra o Fogo",
+"q": 1
+},
+"item:13458": {
+"en": "Greater Nature Protection Potion",
+"ic": "inv_potion_22",
+"pt": "Poção Maior de Proteção contra a Natureza",
+"q": 1
+},
+"item:13459": {
+"en": "Greater Shadow Protection Potion",
+"ic": "inv_potion_23",
+"pt": "Poção Maior de Proteção contra a Sombra",
+"q": 1
+},
+"item:13460": {
+"en": "Greater Holy Protection Potion",
+"ic": "inv_potion_09",
+"pt": "Poção Maior de Proteção contra o Sagrado",
+"q": 1
+},
+"item:13461": {
+"en": "Greater Arcane Protection Potion",
+"ic": "inv_potion_83",
+"pt": "Poção Maior de Proteção contra o Arcano",
+"q": 1
+},
+"item:13506": {
+"en": "Flask of Petrification",
+"ic": "inv_potion_26",
+"pt": "Frasco de Petrificação",
+"q": 1
+},
+"item:13510": {
+"en": "Flask of the Titans",
+"ic": "inv_potion_62",
+"pt": "Frasco dos Titãs",
+"q": 1
+},
+"item:13511": {
+"en": "Flask of Distilled Wisdom",
+"ic": "inv_potion_97",
+"pt": "Frasco de Sabedoria Destilada",
+"q": 1
+},
+"item:13512": {
+"en": "Flask of Supreme Power",
+"ic": "inv_potion_41",
+"pt": "Frasco de Poder Supremo",
+"q": 1
+},
+"item:13513": {
+"en": "Flask of Chromatic Resistance",
+"ic": "inv_potion_48",
+"pt": "Frasco de Resistência Cromática",
+"q": 1
+},
+"item:13603": {
+"en": "Major Spellstone",
+"ic": "inv_misc_gem_sapphire_01",
+"pt": "Pedra Mágica Elevada",
+"q": 1
+},
+"item:13701": {
+"en": "Major Firestone",
+"ic": "inv_misc_gem_bloodstone_02",
+"pt": "Pedra de Fogo Elevada",
+"q": 1
+},
+"item:13724": {
+"en": "Enriched Manna Biscuit",
+"ic": "inv_misc_food_33",
+"pt": "Biscoito de Maná Enriquecido",
+"q": 1
+},
+"item:13810": {
+"en": "Blessed Sunfruit",
+"ic": "inv_misc_food_41",
+"pt": "Frutassol Abençoada",
+"q": 1
+},
+"item:13928": {
+"en": "Grilled Squid",
+"ic": "inv_misc_fish_13",
+"pt": "Lula Grelhada",
+"q": 1
+},
+"item:13931": {
+"en": "Nightfin Soup",
+"ic": "inv_drink_17",
+"pt": "Sopa de Pinoturno",
+"q": 1
+},
+"item:13932": {
+"en": "Poached Sunscale Salmon",
+"ic": "inv_misc_fish_19",
+"pt": "Salmão Helióscamo Poché",
+"q": 1
+},
+"item:13933": {
+"en": "Lobster Stew",
+"ic": "inv_drink_17",
+"pt": "Ensopado de Lagosta",
+"q": 1
+},
+"item:13934": {
+"en": "Mightfish Steak",
+"ic": "inv_misc_food_47",
+"pt": "Filé de Parrudo",
+"q": 1
+},
+"item:13935": {
+"en": "Baked Salmon",
+"ic": "inv_misc_fish_20",
+"pt": "Salmão Assado",
+"q": 1
+},
+"item:15564": {
+"en": "Rugged Armor Kit",
+"ic": "inv_misc_armorkit_09",
+"pt": "Kit de Armadura Rústica",
+"q": 1
+},
+"item:15723": {
+"en": "Tea with Sugar",
+"ic": "inv_drink_15",
+"pt": "Chá com Açúcar",
+"q": 2
+},
+"item:15993": {
+"en": "Thorium Grenade",
+"ic": "inv_misc_bomb_08",
+"pt": "Granada de Tório",
+"q": 1
+},
+"item:16005": {
+"en": "Dark Iron Bomb",
+"ic": "inv_misc_bomb_05",
+"pt": "Bomba de Ferro Negro",
+"q": 1
+},
+"item:16023": {
+"en": "Masterwork Target Dummy",
+"ic": "inv_crate_02",
+"pt": "Boneco-alvo Magistral",
+"q": 1
+},
+"item:16040": {
+"en": "Arcane Bomb",
+"ic": "spell_shadow_mindbomb",
+"pt": "Bomba Arcana",
+"q": 1
+},
+"item:16245": {
+"en": "Formula: Enchant Boots - Greater Agility",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento Maior de Agilidade - Botas",
+"q": 2
+},
+"item:16246": {
+"en": "Formula: Enchant Bracer - Superior Strength",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento Superior de Força - Braçadeiras",
+"q": 2
+},
+"item:16253": {
+"en": "Formula: Enchant Chest - Greater Stats",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento Maior de Atributos - Torso",
+"q": 2
+},
+"item:16766": {
+"en": "Undermine Clam Chowder",
+"ic": "inv_drink_17",
+"pt": "Ensopado de Marisco Inframina",
+"q": 1
+},
+"item:17222": {
+"en": "Spider Sausage",
+"ic": "inv_misc_food_66",
+"pt": "Linguiça de Aranha",
+"q": 1
+},
+"item:17708": {
+"en": "Elixir of Frost Power",
+"ic": "inv_potion_76",
+"pt": "Elixir de Poder Gélido",
+"q": 1
+},
+"item:18172": {
+"en": "Nature Mantle of the Dawn",
+"ic": "spell_nature_protectionformnature",
+"pt": "Dragonas Naturais da Aurora",
+"q": 2
+},
+"item:18173": {
+"en": "Shadow Mantle of the Dawn",
+"ic": "spell_shadow_ragingscream",
+"pt": "Dragonas Sombrias da Aurora",
+"q": 2
+},
+"item:18182": {
+"en": "Chromatic Mantle of the Dawn",
+"ic": "inv_misc_gem_variety_02",
+"pt": "Dragonas Cromáticas da Aurora",
+"q": 2
+},
+"item:18253": {
+"en": "Major Rejuvenation Potion",
+"ic": "inv_potion_47",
+"pt": "Poção Elevada de Rejuvenescimento",
+"q": 1
+},
+"item:18262": {
+"en": "Elemental Sharpening Stone",
+"ic": "inv_stone_02",
+"pt": "Pedra de Afiar Elemental",
+"q": 2
+},
+"item:18269": {
+"en": "Gordok Green Grog",
+"ic": "inv_drink_03",
+"pt": "Grogue Verde dos Gordok",
+"q": 2
+},
+"item:18284": {
+"en": "Kreeg's Stout Beatdown",
+"ic": "inv_drink_05",
+"pt": "Engasga-gato do Kreeg",
+"q": 2
+},
+"item:18329": {
+"en": "Arcanum of Rapidity",
+"ic": "inv_misc_gem_02",
+"pt": "Arcano de Rapidez",
+"q": 2
+},
+"item:18330": {
+"en": "Arcanum of Focus",
+"ic": "inv_misc_gem_02",
+"pt": "Arcano de Concentração",
+"q": 2
+},
+"item:18587": {
+"en": "Goblin Jumper Cables XL",
+"ic": "inv_misc_enggizmos_11",
+"pt": "Cabo de Chupeta Goblínico XG",
+"q": 1
+},
+"item:18588": {
+"en": "Ez-Thro Dynamite II",
+"ic": "inv_misc_bomb_03",
+"pt": "Dinamite Taca-fácil II"
+},
+"item:18641": {
+"en": "Dense Dynamite",
+"ic": "inv_misc_bomb_06",
+"pt": "Dinamite Densa",
+"q": 1
+},
+"item:19301": {
+"en": "Alterac Manna Biscuit",
+"ic": "inv_misc_food_33",
+"pt": "Biscoito de Maná de Alterac",
+"q": 1
+},
+"item:20007": {
+"en": "Mageblood Elixir",
+"ic": "inv_potion_137",
+"pt": "Elixir de Sangue de Mago",
+"q": 1
+},
+"item:20008": {
+"en": "Living Action Potion",
+"ic": "inv_potion_07",
+"pt": "Poção de Ação Vivaz",
+"q": 1
+},
+"item:20452": {
+"en": "Smoked Desert Dumplings",
+"ic": "inv_misc_food_64",
+"pt": "Bolinhos Defumados do Deserto",
+"q": 1
+},
+"item:20520": {
+"en": "Dark Rune",
+"ic": "spell_shadow_sealofkings",
+"pt": "Runa Negra",
+"q": 2
+},
+"item:20735": {
+"en": "Formula: Enchant Cloak - Subtlety",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento de Sutileza - Manto",
+"q": 3
+},
+"item:20744": {
+"en": "Minor Wizard Oil",
+"ic": "inv_poison_mindnumbing",
+"pt": "Óleo Menor de Teurgo",
+"q": 1
+},
+"item:20746": {
+"en": "Lesser Wizard Oil",
+"ic": "inv_potion_103",
+"pt": "Óleo Inferior de Teurgo",
+"q": 1
+},
+"item:20747": {
+"en": "Lesser Mana Oil",
+"ic": "inv_potion_99",
+"pt": "Óleo Inferior de Mana",
+"q": 1
+},
+"item:20749": {
+"en": "Brilliant Wizard Oil",
+"ic": "inv_potion_105",
+"pt": "Óleo Brilhante de Teurgo",
+"q": 1
+},
+"item:20750": {
+"en": "Wizard Oil",
+"ic": "inv_potion_104",
+"pt": "Óleo de Teurgo",
+"q": 1
+},
+"item:21072": {
+"en": "Smoked Sagefish",
+"ic": "inv_misc_fish_20",
+"pt": "Sabichão Defumado",
+"q": 1
+},
+"item:21114": {
+"en": "Rumsey Rum Dark",
+"ic": "inv_drink_04",
+"pt": "Rum Rumsey Carta Ouro",
+"q": 1
+},
+"item:21151": {
+"en": "Rumsey Rum Black Label",
+"ic": "inv_drink_04",
+"pt": "Rum Rumsey Carta Negra",
+"q": 1
+},
+"item:21519": {
+"en": "Mistletoe",
+"ic": "inv_misc_herb_09",
+"pt": "Visco",
+"q": 1
+},
+"item:21537": {
+"en": "Festival Dumplings",
+"ic": "inv_misc_food_dimsum",
+"pt": "Bolinhos do Festival",
+"q": 1
+},
+"item:21546": {
+"en": "Elixir of Holy Power",
+"ic": "inv_potion_62",
+"pt": "Elixir de Poder Sagrado",
+"q": 1
+},
+"item:22261": {
+"en": "Love Fool",
+"ic": "inv_crate_03",
+"pt": "Tolo Apaixonado",
+"q": 1
+},
+"item:227286": {
+"en": "Warmed Rumsey Rum with Cream",
+"ic": "inv_drink_03",
+"pt": "Rum Rumsey Aquecido com Creme",
+"q": 1
+},
+"item:241650": {
+"en": "Major Discolored Healing Potion",
+"ic": "inv_potion_40",
+"pt": "Poção Elevada Descolorida de Cura",
+"q": 1
+},
+"item:2459": {
+"en": "Swiftness Potion",
+"ic": "inv_potion_95",
+"pt": "Poção de Rapidez",
+"q": 1
+},
+"item:246948": {
+"en": "Distilled Firewater",
+"ic": "inv_potion_92",
+"pt": "Aguardente Destilada",
+"q": 1
+},
+"item:247754": {
+"en": "Minor Arcane Elixir",
+"ic": "inv_potion_106",
+"pt": "Elixir Arcano Menor",
+"q": 1
+},
+"item:247755": {
+"en": "Elixir of Minor Force",
+"ic": "inv_potion_77",
+"pt": "Elixir de Potência Menor",
+"q": 1
+},
+"item:249496": {
+"en": "Formula: Enchant Necklace - Strength",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento de Força - Colar",
+"q": 2
+},
+"item:249870": {
+"en": "Sage's Tea",
+"ic": "inv_drink_15",
+"pt": "Chá do Sábio",
+"q": 1
+},
+"item:249876": {
+"en": "Wicked Smoothie",
+"ic": "inv_drink_15_color04",
+"pt": "Vitamina Perversa",
+"q": 1
+},
+"item:250065": {
+"en": "Savory Stag Sliders",
+"ic": "inv_misc_food_122_steak",
+"pt": "Sanduichinhos Saborosos de Cervo",
+"q": 1
+},
+"item:250066": {
+"en": "Soaring Pamplona",
+"ic": "inv_misc_food_meat_cooked_05",
+"pt": "Pamplona Alada",
+"q": 1
+},
+"item:250067": {
+"en": "Bat Hachee",
+"ic": "inv_misc_food_115_condorsoup",
+"pt": "Hachee de Morcego",
+"q": 1
+},
+"item:250068": {
+"en": "Savory Turtle Stew",
+"ic": "inv_misc_food_cooked_braisedturtle",
+"pt": "Ensopado Saboroso de Tartaruga",
+"q": 1
+},
+"item:250069": {
+"en": "Flank au Poivre",
+"ic": "inv_misc_food_meat_cooked_06",
+"pt": "Bife de Flanco au Poivre",
+"q": 1
+},
+"item:250070": {
+"en": "Bear Bruscitti",
+"ic": "inv_misc_food_legion_fighterchow",
+"pt": "Bruscitti de Urso",
+"q": 1
+},
+"item:250071": {
+"en": "Steaming Stag Steak",
+"ic": "inv_misc_food_meat_cooked_01",
+"pt": "Bife Fumegante de Cervo",
+"q": 1
+},
+"item:250072": {
+"en": "Swiftstrike Steak",
+"ic": "inv_misc_food_49",
+"pt": "Bife Golpepresto",
+"q": 1
+},
+"item:250081": {
+"en": "Clam Linguine",
+"ic": "inv_misc_bowl_01",
+"pt": "Linguine com Mariscos",
+"q": 1
+},
+"item:250328": {
+"en": "Elixir of Cunning",
+"ic": "inv_potion_166",
+"pt": "Elixir da Astúcia",
+"q": 1
+},
+"item:250329": {
+"en": "Elixir of the Phalanx",
+"ic": "trade_alchemy_dpotion_a25",
+"pt": "Elixir da Falange",
+"q": 1
+},
+"item:250333": {
+"en": "Greater Cleric's Elixir",
+"ic": "inv_potion_150",
+"pt": "Elixir Maior do Clérigo",
+"q": 1
+},
+"item:250335": {
+"en": "Elixir of Greater Fortitude",
+"ic": "inv_potion_45",
+"pt": "Elixir de Fortitude Maior",
+"q": 1
+},
+"item:250336": {
+"en": "Elixir of Wicked Regeneration",
+"ic": "trade_alchemy_dpotion_a22",
+"pt": "Elixir da Regeneração Perversa",
+"q": 1
+},
+"item:250337": {
+"en": "Elixir of the Owl",
+"ic": "inv_potion_164",
+"pt": "Elixir da Coruja",
+"q": 1
+},
+"item:250338": {
+"en": "Elixir of Sages",
+"ic": "inv_potion_165",
+"pt": "Elixir dos Sábios",
+"q": 1
+},
+"item:250339": {
+"en": "Minor Mageblood Elixir",
+"ic": "trade_alchemy_dpotion_a12",
+"pt": "Elixir Menor de Sangue de Mago",
+"q": 1
+},
+"item:250340": {
+"en": "Lesser Mageblood Elixir",
+"ic": "inv_potion_126",
+"pt": "Elixir Inferior de Sangue de Mago",
+"q": 1
+},
+"item:250341": {
+"en": "Greater Mageblood Elixir",
+"ic": "inv_potion_168",
+"pt": "Elixir Maior de Sangue de Mago",
+"q": 1
+},
+"item:250342": {
+"en": "Lesser Arcane Elixir",
+"ic": "inv_potion_107",
+"pt": "Elixir Arcano Inferior",
+"q": 1
+},
+"item:250343": {
+"en": "Elixir of Nature Power",
+"ic": "inv_potion_97",
+"pt": "Elixir de Poder da Natureza",
+"q": 1
+},
+"item:250347": {
+"en": "Elixir of Greater Spirit",
+"ic": "inv_potion_116",
+"pt": "Elixir de Espírito Maior",
+"q": 1
+},
+"item:250348": {
+"en": "Elixir of the Whale",
+"ic": "inv_potion_163",
+"pt": "Elixir da Baleia",
+"q": 1
+},
+"item:250351": {
+"en": "Elixir of the Grizzly",
+"ic": "inv_potion_160",
+"pt": "Elixir do Cinzento",
+"q": 1
+},
+"item:250353": {
+"en": "Elixir of Lesser Intellect",
+"ic": "inv_potion_43",
+"pt": "Elixir de Intelecto Inferior",
+"q": 1
+},
+"item:250354": {
+"en": "Elixir of Intellect",
+"ic": "inv_potion_44",
+"pt": "Elixir de Intelecto",
+"q": 1
+},
+"item:250932": {
+"en": "Minor Spellblasting Potion",
+"ic": "trade_alchemy_dpotion_d14",
+"pt": "Poção Menor de Impacto Mágico",
+"q": 1
+},
+"item:250933": {
+"en": "Lesser Spellblasting Potion",
+"ic": "inv_misc_potionsetc",
+"pt": "Poção Inferior de Impacto Mágico",
+"q": 1
+},
+"item:250934": {
+"en": "Spellblasting Potion",
+"ic": "inv_potiond_2",
+"pt": "Poção de Impacto Mágico",
+"q": 1
+},
+"item:250935": {
+"en": "Greater Spellblasting Potion",
+"ic": "inv_potionf_4",
+"pt": "Poção Maior de Impacto Mágico",
+"q": 1
+},
+"item:250936": {
+"en": "Superior Spellblasting Potion",
+"ic": "inv_misc_potiona2",
+"pt": "Poção de Superior Impacto Mágico",
+"q": 1
+},
+"item:250937": {
+"en": "Major Spellblasting Potion",
+"ic": "inv_potione_4",
+"pt": "Poção Elevada de Impacto Mágico",
+"q": 1
+},
+"item:250943": {
+"en": "Major Frenzy Potion",
+"ic": "inv_potione_6",
+"pt": "Poção Elevada de Frenesi",
+"q": 1
+},
+"item:250949": {
+"en": "Major Mender's Potion",
+"ic": "inv_potione_2",
+"pt": "Poção Elevada do Reparador",
+"q": 1
+},
+"item:250950": {
+"en": "Potion of Venomous Blood",
+"ic": "inv_potion_19",
+"pt": "Poção de Sangue Peçonhento",
+"q": 1
+},
+"item:250951": {
+"en": "Caustic Smog Potion",
+"ic": "trade_alchemy_dpotion_c26",
+"pt": "Poção de Névoa Cáustica",
+"q": 1
+},
+"item:250953": {
+"en": "Dragonfire Potion",
+"ic": "inv_potion_33",
+"pt": "Poção de Fogo de Dragão",
+"q": 1
+},
+"item:250954": {
+"en": "Potion of Elemental Purging",
+"ic": "inv_alchemy_80_potion02blue",
+"pt": "Poção da Purga Elemental",
+"q": 1
+},
+"item:250955": {
+"en": "Potion of Beast Slaying",
+"ic": "inv_alchemy_80_potion02yellow",
+"pt": "Poção da Matança de Feras",
+"q": 1
+},
+"item:252487": {
+"en": "Mystic Rugged Armor Kit",
+"ic": "inv_misc_armorkit_09",
+"pt": "Kit de Armadura Rústica Mística",
+"q": 2
+},
+"item:252488": {
+"en": "Forceful Rugged Armor Kit",
+"ic": "inv_misc_armorkit_09",
+"pt": "Kit de Armadura Rústica Vigorosa",
+"q": 2
+},
+"item:260814": {
+"en": "SAF-T Clever Dynamite",
+"ic": "inv_misc_bomb_06",
+"pt": "Dinamite Esperto SGR-O"
+},
+"item:260816": {
+"en": "EZ-Thro Thorium Grenade",
+"ic": "inv_misc_bomb_08",
+"pt": "Granada de Tório Taca-fácil",
+"q": 1
+},
+"item:260817": {
+"en": "EZ-Thro Dark Bomb",
+"ic": "inv_misc_bomb_05",
+"pt": "Bomba Negra Taca-fácil",
+"q": 1
+},
+"item:260818": {
+"en": "EZ-Thro Mana Bomb",
+"ic": "spell_shadow_mindbomb",
+"pt": "Bomba de Mana Taca-fácil",
+"q": 1
+},
+"item:260825": {
+"en": "Ultralight Goblin Glider",
+"ic": "inv_misc_clothscrap_01",
+"pt": "Planador Goblínico Ultraleve",
+"q": 2
+},
+"item:260830": {
+"en": "SAF-T Teleport",
+"ic": "inv_misc_enggizmos_16",
+"pt": "Teleporte SGR-O",
+"q": 2
+},
+"item:267341": {
+"en": "Sweetpaw Jam",
+"ic": "inv_misc_bowl_01",
+"pt": "Geleia de Patadoce",
+"q": 1
+},
+"item:273604": {
+"en": "Enchant Cloak - Agility",
+"ic": "inv_misc_enchantedscroll",
+"pt": "Encantamento de Agilidade - Manto",
+"q": 1
+},
+"item:273606": {
+"en": "Enchant Bracer - Greater Spellpower",
+"ic": "inv_misc_enchantedscroll",
+"pt": "Encantamento Maior de Poder Mágico - Braçadeiras",
+"q": 1
+},
+"item:273623": {
+"en": "Enchant Gloves - Superior Strength",
+"ic": "inv_misc_enchantedscroll",
+"pt": "Encantamento Superior de Força - Luvas",
+"q": 1
+},
+"item:274273": {
+"en": "Flask of Natural Accuracy",
+"ic": "inv_potionc_5",
+"pt": "Frasco da Exatidão Natural",
+"q": 2
+},
+"item:274274": {
+"en": "Flask of Natural Aggression",
+"ic": "inv_potionc_1",
+"pt": "Frasco da Agressão Natural",
+"q": 2
+},
+"item:274275": {
+"en": "Flask of Natural Precision",
+"ic": "inv_potionc_3",
+"pt": "Frasco da Precisão Natural",
+"q": 2
+},
+"item:274276": {
+"en": "Flask of Natural Swiftness",
+"ic": "inv_potionc_4",
+"pt": "Frasco da Rapidez Natural",
+"q": 2
+},
+"item:274387": {
+"en": "Swiftfeather Arrow",
+"ic": "inv_ammo_arrow_06",
+"pt": "Flecha Penaveloz",
+"q": 4
+},
+"item:274388": {
+"en": "Swiftstrike Shot",
+"ic": "inv_ammo_bullet_06",
+"pt": "Projétil Tiroveloz",
+"q": 4
+},
+"item:274401": {
+"en": "Formula: Enchant Bracer - Greater Spellpower",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Fórmula: Encantamento Maior de Poder Mágico - Braçadeiras",
+"q": 3
+},
+"item:274971": {
+"en": "Briny Seafood Stew",
+"ic": "inv_misc_food_154_fish_77green",
+"pt": "Ensopado Salgado de Frutos do Mar",
+"q": 1
+},
+"item:277493": {
+"en": "Scroll of Cat Familiar",
+"ic": "inv_10_inscription2_repcontracts_scroll_02_uprez_color1",
+"pt": "Pergaminho de Familiar Gato",
+"q": 1
+},
+"item:277499": {
+"en": "Scroll of Greater Cryoblast",
+"ic": "inv_10_inscription2_repcontracts_scroll_02_uprez",
+"pt": "Pergaminho de Crioimpacto Maior",
+"q": 1
+},
+"item:277500": {
+"en": "Scroll of Imbue Greater Flame",
+"ic": "inv_10_inscription2_repcontracts_scroll_02_uprez_color2",
+"pt": "Pergaminho de Imbuir Chama Maior",
+"q": 2
+},
+"item:277502": {
+"en": "Scroll of Imbue Precision",
+"ic": "inv_10_inscription2_repcontracts_scroll_02_uprez_color4",
+"pt": "Pergaminho de Imbuir Precisão",
+"q": 2
+},
+"item:282013": {
+"en": "Restored Mana Potion",
+"ic": "inv_potion_17",
+"pt": "Poção de Mana Recuperada",
+"q": 1
+},
+"item:289560": {
+"en": "Formula: Enchant Boots - Speed",
+"ic": "inv_misc_note_01",
+"pt": "Fórmula: Encantamento de Velocidade - Botas",
+"q": 2
+},
+"item:3385": {
+"en": "Lesser Mana Potion",
+"ic": "inv_potion_71",
+"pt": "Poção Inferior de Mana",
+"q": 1
+},
+"item:3387": {
+"en": "Limited Invulnerability Potion",
+"ic": "inv_potion_62",
+"pt": "Poção de Invulnerabilidade Limitada",
+"q": 1
+},
+"item:3824": {
+"en": "Shadow Oil",
+"ic": "inv_potion_23",
+"pt": "Óleo de Sombra",
+"q": 1
+},
+"item:3826": {
+"en": "Troll's Blood Elixir",
+"ic": "inv_potion_80",
+"pt": "Elixir de Sangue de Troll",
+"q": 1
+},
+"item:3827": {
+"en": "Mana Potion",
+"ic": "inv_potion_72",
+"pt": "Poção de Mana",
+"q": 1
+},
+"item:3829": {
+"en": "Frost Oil",
+"ic": "inv_potion_20",
+"pt": "Óleo Gélido",
+"q": 1
+},
+"item:5206": {
+"en": "Bogling Root",
+"ic": "inv_misc_herb_07",
+"pt": "Raiz de Brejicola",
+"q": 1
+},
+"item:5421": {
+"en": "Fiery Blaze Enchantment",
+"ic": "inv_jewelry_talisman_01",
+"pt": "Encantamento de Labareda Abrasadora",
+"q": 1
+},
+"item:5513": {
+"en": "Mana Jade",
+"ic": "inv_misc_gem_emerald_02",
+"pt": "Jade de Mana",
+"q": 1
+},
+"item:5514": {
+"en": "Mana Agate",
+"ic": "inv_misc_gem_emerald_01",
+"pt": "Ágata de Mana",
+"q": 1
+},
+"item:5633": {
+"en": "Great Rage Potion",
+"ic": "inv_potion_21",
+"pt": "Poção Grandiosa de Raiva",
+"q": 1
+},
+"item:5634": {
+"en": "Free Action Potion",
+"ic": "inv_potion_04",
+"pt": "Poção de Ação Desimpedida",
+"q": 1
+},
+"item:6043": {
+"en": "Iron Counterweight",
+"ic": "inv_misc_orb_01",
+"pt": "Contrapeso de Ferro",
+"q": 1
+},
+"item:6149": {
+"en": "Greater Mana Potion",
+"ic": "inv_potion_73",
+"pt": "Poção Maior de Mana",
+"q": 1
+},
+"item:6373": {
+"en": "Elixir of Fire Power",
+"ic": "inv_potion_55",
+"pt": "Elixir de Poder do Fogo",
+"q": 1
+},
+"item:6887": {
+"en": "Spotted Yellowtail",
+"ic": "inv_misc_fish_01",
+"pt": "Rabo-amarelo Mosqueado",
+"q": 1
+},
+"item:7676": {
+"en": "Thistle Tea",
+"ic": "inv_drink_milk_05",
+"pt": "Chá de Cardo",
+"q": 1
+},
+"item:7967": {
+"en": "Mithril Shield Spike",
+"ic": "inv_misc_armorkit_02",
+"pt": "Espigão de Escudo de Mithril",
+"q": 2
+},
+"item:8007": {
+"en": "Mana Citrine",
+"ic": "inv_misc_gem_opal_01",
+"pt": "Citrino de Mana",
+"q": 1
+},
+"item:8008": {
+"en": "Mana Ruby",
+"ic": "inv_misc_gem_ruby_01",
+"pt": "Rubi de Mana",
+"q": 1
+},
+"item:8079": {
+"en": "Conjured Crystal Water",
+"ic": "inv_drink_18",
+"pt": "Água Cristalina Conjurada",
+"q": 1
+},
+"item:8410": {
+"en": "R.O.I.D.S.",
+"ic": "inv_stone_15",
+"pt": "B.O.M.B.A.",
+"q": 1
+},
+"item:8411": {
+"en": "Lung Juice Cocktail",
+"ic": "inv_drink_12",
+"pt": "Coquetel de Sumo de Pulmão",
+"q": 1
+},
+"item:8412": {
+"en": "Ground Scorpok Assay",
+"ic": "inv_misc_dust_02",
+"pt": "Amostra de Escórpode Macerado",
+"q": 1
+},
+"item:8423": {
+"en": "Cerebral Cortex Compound",
+"ic": "inv_potion_32",
+"pt": "Composto de Córtex Cerebral",
+"q": 1
+},
+"item:8424": {
+"en": "Gizzard Gum",
+"ic": "inv_misc_food_30",
+"pt": "Chiclete de Moela",
+"q": 1
+},
+"item:8928": {
+"en": "Instant Poison VI",
+"ic": "ability_poisons",
+"pt": "Veneno Instantâneo VI",
+"q": 1
+},
+"item:8985": {
+"en": "Deadly Poison IV",
+"ic": "ability_rogue_dualweild",
+"pt": "Veneno Mortal IV",
+"q": 1
+},
+"item:9088": {
+"en": "Gift of Arthas",
+"ic": "inv_potion_28",
+"pt": "Dádiva de Arthas",
+"q": 1
+},
+"item:9155": {
+"en": "Arcane Elixir",
+"ic": "inv_potion_30",
+"pt": "Elixir Arcano",
+"q": 1
+},
+"item:9172": {
+"en": "Invisibility Potion",
+"ic": "inv_potion_25",
+"pt": "Poção de Invisibilidade",
+"q": 1
+},
+"item:9179": {
+"en": "Elixir of Greater Intellect",
+"ic": "inv_potion_10",
+"pt": "Elixir de Intelecto Maior",
+"q": 1
+},
+"item:9187": {
+"en": "Elixir of Greater Agility",
+"ic": "inv_potion_94",
+"pt": "Elixir de Agilidade Maior",
+"q": 1
+},
+"item:9206": {
+"en": "Elixir of Greater Strength",
+"ic": "inv_potion_59",
+"pt": "Elixir de Força Maior",
+"q": 1
+},
+"item:9224": {
+"en": "Potion of Demon Slaying",
+"ic": "inv_potion_27",
+"pt": "Poção da Matança de Demônios",
+"q": 1
+},
+"item:9264": {
+"en": "Elixir of Shadow Power",
+"ic": "inv_potion_48",
+"pt": "Elixir de Poder Sombrio",
+"q": 1
+},
+"item:9421": {
+"en": "Major Healthstone",
+"ic": "inv_stone_04",
+"pt": "Pedra de Vida Elevada",
+"q": 1
+},
+"spell:10060": {
+"en": "Power Infusion",
+"ic": "spell_holy_powerinfusion",
+"pt": "Infusão de Poder"
+},
+"spell:10151": {
+"en": "Fireball",
+"ic": "spell_fire_flamebolt",
+"pt": "Bola de Fogo"
+},
+"spell:10161": {
+"en": "Cone of Cold",
+"ic": "spell_frost_glacier",
+"pt": "Cone de Frio"
+},
+"spell:10181": {
+"en": "Frostbolt",
+"ic": "spell_frost_frostbolt02",
+"pt": "Seta de Gelo"
+},
+"spell:10199": {
+"en": "Fire Blast",
+"ic": "spell_fire_fireball",
+"pt": "Impacto de Fogo"
+},
+"spell:10207": {
+"en": "Scorch",
+"ic": "spell_fire_soulburn",
+"pt": "Calcinar"
+},
+"spell:10274": {
+"en": "Arcane Missiles",
+"ic": "spell_nature_starfall",
+"pt": "Mísseis Arcanos"
+},
+"spell:10329": {
+"en": "Holy Light",
+"ic": "spell_holy_holybolt",
+"pt": "Luz Sagrada"
+},
+"spell:10333": {
+"en": "Holy Strike",
+"ic": "classicon_paladin",
+"pt": "Golpe Sagrado"
+},
+"spell:10414": {
+"en": "Earth Shock",
+"ic": "spell_nature_earthshock",
+"pt": "Choque Terreno"
+},
+"spell:10438": {
+"en": "Searing Totem",
+"ic": "spell_fire_searingtotem",
+"pt": "Totem Calcinante"
+},
+"spell:10448": {
+"en": "Flame Shock",
+"ic": "spell_fire_flameshock",
+"pt": "Choque Flamejante"
+},
+"spell:10587": {
+"en": "Magma Totem",
+"ic": "spell_fire_selfdestruct",
+"pt": "Totem de Magma"
+},
+"spell:10605": {
+"en": "Chain Lightning",
+"ic": "spell_nature_chainlightning",
+"pt": "Cadeia de Raios"
+},
+"spell:10610": {
+"en": "Windfury Totem",
+"ic": "spell_nature_windfury",
+"pt": "Totem de Fúria dos Ventos"
+},
+"spell:10894": {
+"en": "Shadow Word: Pain",
+"ic": "spell_shadow_shadowwordpain",
+"pt": "Palavra Sombria: Dor"
+},
+"spell:10899": {
+"en": "Power Word: Shield",
+"ic": "spell_holy_powerwordshield",
+"pt": "Palavra de Poder: Escudo"
+},
+"spell:10915": {
+"en": "Flash Heal",
+"ic": "spell_holy_flashheal",
+"pt": "Cura Célere"
+},
+"spell:10928": {
+"en": "Renew",
+"ic": "spell_holy_renew",
+"pt": "Renovar"
+},
+"spell:10947": {
+"en": "Mind Blast",
+"ic": "spell_shadow_unholyfrenzy",
+"pt": "Impacto Mental"
+},
+"spell:11069": {
+"en": "Accelerant",
+"ic": "spell_fire_flamebolt",
+"pt": "Catalisador"
+},
+"spell:11070": {
+"en": "Improved Frostbolt",
+"ic": "spell_frost_frostbolt02",
+"pt": "Seta de Gelo Aprimorada"
+},
+"spell:11071": {
+"en": "Frostbite",
+"ic": "spell_frost_frostarmor",
+"pt": "Queimadura de Frio"
+},
+"spell:11078": {
+"en": "Improved Fire Blast",
+"ic": "spell_fire_lavaspawn",
+"pt": "Impacto de Fogo Aprimorado"
+},
+"spell:11083": {
+"en": "Burning Soul",
+"ic": "spell_fire_fire",
+"pt": "Alma Ardente"
+},
+"spell:11094": {
+"en": "Improved Fire Ward",
+"ic": "spell_fire_firearmor",
+"pt": "Proteção contra Fogo Aprimorada"
+},
+"spell:11095": {
+"en": "Improved Scorch",
+"ic": "spell_fire_soulburn",
+"pt": "Calcinar Aprimorado"
+},
+"spell:11100": {
+"en": "Flame Throwing",
+"ic": "spell_fire_flare",
+"pt": "Arremesso Flamejante"
+},
+"spell:11103": {
+"en": "Impact",
+"ic": "spell_fire_meteorstorm",
+"pt": "Impacto"
+},
+"spell:11108": {
+"en": "Improved Flamestrike",
+"ic": "spell_fire_selfdestruct",
+"pt": "Golpe Flamejante Aprimorado"
+},
+"spell:11113": {
+"en": "Blast Wave",
+"ic": "spell_holy_excorcism_02",
+"pt": "Onda de Impacto"
+},
+"spell:11115": {
+"en": "Critical Mass",
+"ic": "spell_nature_wispheal",
+"pt": "Massa Crítica"
+},
+"spell:11119": {
+"en": "Ignite",
+"ic": "spell_fire_incinerate",
+"pt": "Incendiar"
+},
+"spell:11124": {
+"en": "Fire Power",
+"ic": "spell_fire_immolation",
+"pt": "Poder de Fogo"
+},
+"spell:11129": {
+"en": "Combustion",
+"ic": "spell_fire_sealoffire",
+"pt": "Combustão"
+},
+"spell:11160": {
+"en": "Frost Channeling",
+"ic": "spell_frost_stun",
+"pt": "Canalização Glacial"
+},
+"spell:11165": {
+"en": "Improved Frost Nova",
+"ic": "spell_frost_freezingbreath",
+"pt": "Nova Congelante Aprimorada"
+},
+"spell:11170": {
+"en": "Shatter",
+"ic": "spell_frost_frostshock",
+"pt": "Estilhaçar"
+},
+"spell:11175": {
+"en": "Permafrost",
+"ic": "spell_frost_wisp",
+"pt": "Permafrio"
+},
+"spell:11180": {
+"en": "Winter's Chill",
+"ic": "spell_frost_chillingblast",
+"pt": "Calafrio do Inverno"
+},
+"spell:11185": {
+"en": "Improved Blizzard",
+"ic": "spell_frost_icestorm",
+"pt": "Nevasca Aprimorada"
+},
+"spell:11189": {
+"en": "Frost Warding",
+"ic": "spell_frost_frostward",
+"pt": "Proteção Gélida"
+},
+"spell:11190": {
+"en": "Improved Cone of Cold",
+"ic": "spell_frost_glacier",
+"pt": "Cone de Frio Aprimorado"
+},
+"spell:11207": {
+"en": "Ice Shards",
+"ic": "spell_frost_iceshard",
+"pt": "Estilhaços de Gelo"
+},
+"spell:11210": {
+"en": "Arcane Subtlety",
+"ic": "spell_holy_dispelmagic",
+"pt": "Subterfúgio Arcano"
+},
+"spell:11213": {
+"en": "Arcane Concentration",
+"ic": "spell_shadow_manaburn",
+"pt": "Concentração Arcana"
+},
+"spell:11232": {
+"en": "Arcane Mind",
+"ic": "spell_shadow_charm",
+"pt": "Mente Arcana"
+},
+"spell:11237": {
+"en": "Improved Channeling",
+"ic": "spell_nature_starfall",
+"pt": "Canalização Aprimorada"
+},
+"spell:11242": {
+"en": "Arcane Impact",
+"ic": "spell_nature_wispsplode",
+"pt": "Impacto Arcano"
+},
+"spell:11247": {
+"en": "Arcane Geometry",
+"ic": "inv_ability_mage_radiantspark",
+"pt": "Geometria Arcana"
+},
+"spell:11252": {
+"en": "Arcane Shielding",
+"ic": "spell_shadow_detectlesserinvisibility",
+"pt": "Anteparo Arcano"
+},
+"spell:11255": {
+"en": "Improved Counterspell",
+"ic": "spell_frost_iceshock",
+"pt": "Contrafeitiço Aprimorado"
+},
+"spell:11275": {
+"en": "Rupture",
+"ic": "ability_rogue_rupture",
+"pt": "Ruptura"
+},
+"spell:11281": {
+"en": "Backstab",
+"ic": "ability_backstab",
+"pt": "Punhalada pelas Costas"
+},
+"spell:11290": {
+"en": "Garrote",
+"ic": "ability_rogue_garrote",
+"pt": "Garrote"
+},
+"spell:11294": {
+"en": "Sinister Strike",
+"ic": "spell_shadow_ritualofsacrifice",
+"pt": "Golpe Sinistro"
+},
+"spell:11300": {
+"en": "Eviscerate",
+"ic": "ability_rogue_eviscerate",
+"pt": "Eviscerar"
+},
+"spell:11337": {
+"en": "Instant Poison VI",
+"ic": "ability_poisons",
+"pt": "Veneno Instantâneo VI"
+},
+"spell:11354": {
+"en": "Deadly Poison IV",
+"ic": "ability_rogue_dualweild",
+"pt": "Veneno Mortal IV"
+},
+"spell:11366": {
+"en": "Pyroblast",
+"ic": "spell_fire_fireball02",
+"pt": "Ignimpacto"
+},
+"spell:11426": {
+"en": "Ice Barrier",
+"ic": "spell_ice_lament",
+"pt": "Barreira de Gelo"
+},
+"spell:11567": {
+"en": "Heroic Strike",
+"ic": "ability_rogue_ambush",
+"pt": "Golpe Heroico"
+},
+"spell:11574": {
+"en": "Rend",
+"ic": "ability_gouge",
+"pt": "Dilacerar"
+},
+"spell:11581": {
+"en": "Thunder Clap",
+"ic": "spell_nature_thunderclap",
+"pt": "Trovoada"
+},
+"spell:11585": {
+"en": "Overpower",
+"ic": "ability_meleedamage",
+"pt": "Subjugar"
+},
+"spell:11601": {
+"en": "Revenge",
+"ic": "ability_warrior_revenge",
+"pt": "Revanche"
+},
+"spell:11605": {
+"en": "Slam",
+"ic": "ability_warrior_decisivestrike",
+"pt": "Batida"
+},
+"spell:11661": {
+"en": "Shadow Bolt",
+"ic": "spell_shadow_shadowbolt",
+"pt": "Seta Sombria"
+},
+"spell:11668": {
+"en": "Immolate",
+"ic": "spell_fire_immolation",
+"pt": "Imolação"
+},
+"spell:11672": {
+"en": "Corruption",
+"ic": "spell_shadow_abominationexplosion",
+"pt": "Corrupção"
+},
+"spell:11713": {
+"en": "Bane of Agony",
+"ic": "spell_shadow_curseofsargeras",
+"pt": "Ruína da Agonia"
+},
+"spell:11958": {
+"en": "Ice Block",
+"ic": "spell_frost_frost",
+"pt": "Bloco de Gelo"
+},
+"spell:12042": {
+"en": "Arcane Power",
+"ic": "spell_nature_lightning",
+"pt": "Poder Arcano"
+},
+"spell:12043": {
+"en": "Presence of Mind",
+"ic": "spell_nature_enchantarmor",
+"pt": "Presença de Espírito"
+},
+"spell:1213622": {
+"en": "Enchant Gloves - Holy Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Poder Sagrado - Luvas",
+"q": -1
+},
+"spell:1213626": {
+"en": "Enchant Gloves - Arcane Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Poder Arcano - Luvas",
+"q": -1
+},
+"spell:12163": {
+"en": "Two-Handed Weapon Specialization",
+"ic": "inv_axe_09",
+"pt": "Especialização em Arma de Duas Mãos"
+},
+"spell:1219577": {
+"en": "Enchant Off-Hand - Superior Intellect",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Intelecto Superior - Mão Secundária",
+"q": -1
+},
+"spell:1219578": {
+"en": "Enchant Off-Hand - Excellent Spirit",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento Excelente de Espírito - Mão Secundária",
+"q": -1
+},
+"spell:1219579": {
+"en": "Enchant Off-Hand - Wisdom",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Sabedoria - Mão Secundária",
+"q": -1
+},
+"spell:1219580": {
+"en": "Enchant 2H Weapon - Spellblasting",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Impacto Mágico - Arma de 2M",
+"q": -1
+},
+"spell:1219587": {
+"en": "Enchant Cloak - Agility",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Agilidade - Manto",
+"q": -1
+},
+"spell:1220623": {
+"en": "Enchant Shield - Critical Strike",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Acerto Crítico - Escudo",
+"q": -1
+},
+"spell:1220624": {
+"en": "Enchant Bracer - Greater Spellpower",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento Maior de Poder Mágico - Braçadeiras",
+"q": -1
+},
+"spell:1222988": {
+"en": "Earthbound",
+"ic": "spell_nature_stranglevines",
+"pt": "Prisão Terrena"
+},
+"spell:1223030": {
+"en": "Shamanistic Focus",
+"ic": "spell_nature_elementalabsorption",
+"pt": "Concentração Xamanística"
+},
+"spell:1223031": {
+"en": "Improved Stormstrike",
+"ic": "spell_shaman_improvedstormstrike",
+"pt": "Ataque da Tempestade Aprimorado"
+},
+"spell:1223033": {
+"en": "Mindfulness",
+"ic": "spell_nature_sleep",
+"pt": "Atenção Plena"
+},
+"spell:1223081": {
+"en": "Genesis",
+"ic": "spell_arcane_arcane03",
+"pt": "Gênese"
+},
+"spell:1223082": {
+"en": "Nature's Majesty",
+"ic": "inv_staff_01",
+"pt": "Majestade da Natureza"
+},
+"spell:1223083": {
+"en": "Nature's Splendor",
+"ic": "spell_nature_natureresistancetotem",
+"pt": "Esplendor da Natureza"
+},
+"spell:1223242": {
+"en": "Natural Instinct",
+"ic": "ability_druid_predatoryinstincts",
+"pt": "Instinto Natural"
+},
+"spell:1223246": {
+"en": "Rend and Tear",
+"ic": "ability_druid_primalagression",
+"pt": "Rasgar e Despedaçar"
+},
+"spell:1223755": {
+"en": "Focused Fire",
+"ic": "inv_weapon_crossbow_10",
+"pt": "Fogo Focalizado"
+},
+"spell:1223984": {
+"en": "Careful Aim",
+"ic": "ability_hunter_zenarchery",
+"pt": "Mira Cuidadosa"
+},
+"spell:1223987": {
+"en": "Rapid Recuperation",
+"ic": "ability_hunter_rapidregeneration",
+"pt": "Recuperação Veloz"
+},
+"spell:1224697": {
+"en": "Sacred Duty",
+"ic": "spell_holy_divineintervention",
+"pt": "Dever Sagrado"
+},
+"spell:1224716": {
+"en": "Puncturing Wounds",
+"ic": "ability_backstab",
+"pt": "Feridas Perfurantes"
+},
+"spell:1224782": {
+"en": "Dirty Tricks",
+"ic": "ability_sap",
+"pt": "Truques Sujos"
+},
+"spell:1225132": {
+"en": "Twin Disciplines",
+"ic": "spell_holy_sealofvengeance",
+"pt": "Disciplinas Gêmeas"
+},
+"spell:1225139": {
+"en": "Improved Mind Flay",
+"ic": "spell_shadow_soulleech_2",
+"pt": "Açoite Mental Aprimorado"
+},
+"spell:1225214": {
+"en": "Demonic Energies",
+"ic": "spell_shadow_felmending",
+"pt": "Energias Demoníacas"
+},
+"spell:1225217": {
+"en": "Improved Felhunter",
+"ic": "spell_shadow_summonfelhunter",
+"pt": "Caçador Vil Aprimorado"
+},
+"spell:1225220": {
+"en": "Molten Skin",
+"ic": "ability_mage_moltenarmor",
+"pt": "Pele Derretida"
+},
+"spell:1225228": {
+"en": "Bane of Havoc",
+"ic": "ability_warlock_baneofhavoc",
+"pt": "Ruína Devastadora"
+},
+"spell:12282": {
+"en": "Improved Heroic Strike",
+"ic": "ability_rogue_ambush",
+"pt": "Golpe Heroico Aprimorado"
+},
+"spell:12285": {
+"en": "Improved Charge",
+"ic": "ability_warrior_charge",
+"pt": "Investida Aprimorada"
+},
+"spell:12286": {
+"en": "Improved Rend",
+"ic": "ability_gouge",
+"pt": "Dilacerar Aprimorado"
+},
+"spell:12287": {
+"en": "Improved Thunder Clap",
+"ic": "ability_thunderclap",
+"pt": "Trovoada Aprimorada"
+},
+"spell:12289": {
+"en": "Improved Hamstring",
+"ic": "ability_shockwave",
+"pt": "Cortar Tendão Aprimorado"
+},
+"spell:12290": {
+"en": "Improved Overpower",
+"ic": "inv_sword_05",
+"pt": "Subjugar Aprimorado"
+},
+"spell:12292": {
+"en": "Sweeping Strikes",
+"ic": "ability_rogue_slicedice",
+"pt": "Golpes a Esmo"
+},
+"spell:12294": {
+"en": "Mortal Strike",
+"ic": "ability_warrior_savageblow",
+"pt": "Golpe Mortal"
+},
+"spell:12295": {
+"en": "Improved Tactical Mastery",
+"ic": "spell_nature_enchantarmor",
+"pt": "Proficiência Tática Aprimorada"
+},
+"spell:12296": {
+"en": "Anger Management",
+"ic": "spell_holy_blessingofstamina",
+"pt": "Controle de Raiva"
+},
+"spell:12297": {
+"en": "Anticipation",
+"ic": "spell_nature_mirrorimage",
+"pt": "Antecipação"
+},
+"spell:12298": {
+"en": "Shield Specialization",
+"ic": "inv_shield_06",
+"pt": "Especialização em Escudo"
+},
+"spell:12301": {
+"en": "Improved Bloodrage",
+"ic": "ability_racial_bloodrage",
+"pt": "Fúria Sanguinária Aprimorada"
+},
+"spell:12308": {
+"en": "Improved Sunder Armor",
+"ic": "ability_warrior_sunder",
+"pt": "Fender Armadura Aprimorado"
+},
+"spell:12311": {
+"en": "Improved Shield Bash",
+"ic": "ability_warrior_shieldbash",
+"pt": "Trombada com Escudo Aprimorada"
+},
+"spell:12312": {
+"en": "Improved Shield Wall",
+"ic": "ability_warrior_shieldwall",
+"pt": "Muralha de Escudos Aprimorada"
+},
+"spell:12313": {
+"en": "Improved Disarm",
+"ic": "ability_warrior_disarm",
+"pt": "Desarmar Aprimorado"
+},
+"spell:12317": {
+"en": "Enrage",
+"ic": "spell_shadow_unholyfrenzy",
+"pt": "Enfurecer"
+},
+"spell:12319": {
+"en": "Flurry",
+"ic": "ability_ghoulfrenzy",
+"pt": "Ímpeto"
+},
+"spell:12320": {
+"en": "Cruelty",
+"ic": "ability_rogue_eviscerate",
+"pt": "Crueldade"
+},
+"spell:12321": {
+"en": "Booming Voice",
+"ic": "spell_nature_purge",
+"pt": "Voz Estrondosa"
+},
+"spell:12322": {
+"en": "Unbridled Wrath",
+"ic": "spell_nature_stoneclawtotem",
+"pt": "Ira Descontrolada"
+},
+"spell:12323": {
+"en": "Piercing Howl",
+"ic": "spell_shadow_deathscream",
+"pt": "Uivo Perfurante"
+},
+"spell:12328": {
+"en": "Death Wish",
+"ic": "spell_shadow_deathpact",
+"pt": "Desejo de Matar"
+},
+"spell:1235316": {
+"en": "Demonic Aegis",
+"ic": "spell_shadow_ragingscream",
+"pt": "Égide Demoníaca"
+},
+"spell:1235827": {
+"en": "Lacerate",
+"ic": "ability_druid_lacerate",
+"pt": "Lacerar"
+},
+"spell:1237268": {
+"en": "Holy Conduit",
+"ic": "spell_holy_devineaegis",
+"pt": "Conduíte Sagrado"
+},
+"spell:1237313": {
+"en": "Frostfire Bolt",
+"ic": "ability_mage_frostfirebolt",
+"pt": "Seta de Fogofrio"
+},
+"spell:1238070": {
+"en": "Primal Bite",
+"ic": "ability_racial_cannibalize",
+"pt": "Mordida Primeva"
+},
+"spell:1238122": {
+"en": "Feral Charge",
+"ic": "ability_hunter_pet_bear",
+"pt": "Investida Feral"
+},
+"spell:1239570": {
+"en": "Holy Shield",
+"ic": "spell_holy_blessingofprotection",
+"pt": "Escudo Sagrado"
+},
+"spell:1239700": {
+"en": "Arcane Blast",
+"ic": "spell_arcane_blast",
+"pt": "Impacto Arcano"
+},
+"spell:1240047": {
+"en": "Ice Lance",
+"ic": "spell_frost_frostblast",
+"pt": "Lança de Gelo"
+},
+"spell:1240827": {
+"en": "Prayer of Mending",
+"ic": "spell_holy_prayerofmendingtga",
+"pt": "Prece da Recomposição"
+},
+"spell:1241584": {
+"en": "Mutilate",
+"ic": "ability_rogue_deadlybrew",
+"pt": "Mutilar"
+},
+"spell:12472": {
+"en": "Cold Snap",
+"ic": "spell_frost_wizardmark",
+"pt": "Ruptura do Gelo"
+},
+"spell:1248498": {
+"en": "Enchant Bracer - Lesser Healing Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Inferior de Poder de Cura - Braçadeiras",
+"q": -1
+},
+"spell:1248500": {
+"en": "Enchant Bracer - Greater Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Agilidade - Braçadeiras",
+"q": -1
+},
+"spell:1248599": {
+"en": "Enchant Bracer - Superior Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Agilidade - Braçadeiras",
+"q": -1
+},
+"spell:1248607": {
+"en": "Enchant 2H Weapon - Mighty Spell Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Enchant 2H Weapon - Mighty Spell Power",
+"q": -1
+},
+"spell:1248636": {
+"en": "Enchant 2H Weapon - Mighty Healing Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Enchant 2H Weapon - Mighty Healing Power",
+"q": -1
+},
+"spell:1248640": {
+"en": "Enchant Gloves - Superior Strength",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento Superior de Força - Luvas",
+"q": -1
+},
+"spell:1248645": {
+"en": "Enchant Gloves - Natural Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Poder Natural - Luvas",
+"q": -1
+},
+"spell:1248661": {
+"en": "Enchant Bracer - Superior Intellect",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Intelecto - Braçadeiras",
+"q": -1
+},
+"spell:1248665": {
+"en": "Enchant Bracer - Superior Deflection",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Deflexão - Braçadeiras",
+"q": -1
+},
+"spell:1248757": {
+"en": "Enchant Weapon - Insight",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Percepção - Arma",
+"q": -1
+},
+"spell:1248760": {
+"en": "Enchant Weapon - Recovery",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Recuperação - Arma",
+"q": -1
+},
+"spell:1248805": {
+"en": "Enchant Weapon - Revelation",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Revelação - Arma",
+"q": -1
+},
+"spell:1249019": {
+"en": "Enchant Necklace - Strength",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Força - Colar",
+"q": -1
+},
+"spell:1249057": {
+"en": "Enchant Necklace - Spell Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Poder Mágico - Colar",
+"q": -1
+},
+"spell:1249058": {
+"en": "Enchant Necklace - Healing Power",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Poder de Cura - Colar",
+"q": -1
+},
+"spell:1249059": {
+"en": "Enchant Necklace - Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Agilidade - Colar",
+"q": -1
+},
+"spell:1249060": {
+"en": "Enchant Necklace - Deflection",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Deflexão - Colar",
+"q": -1
+},
+"spell:1254770": {
+"en": "Mystic Rugged Armor Kit",
+"ic": "temp",
+"pt": "Kit de Armadura Rústica Mística",
+"q": -1
+},
+"spell:1254965": {
+"en": "Forceful Rugged Armor Kit",
+"ic": "inv_misc_armorkit_09",
+"pt": "Kit de Armadura Rústica Vigorosa",
+"q": 2
+},
+"spell:1254966": {
+"en": "Mystic Rugged Armor Kit",
+"ic": "inv_misc_armorkit_09",
+"pt": "Kit de Armadura Rústica Mística",
+"q": 2
+},
+"spell:12792": {
+"en": "Defiance",
+"ic": "ability_warrior_innerrage",
+"pt": "Desafio"
+},
+"spell:12797": {
+"en": "Improved Revenge",
+"ic": "ability_warrior_revenge",
+"pt": "Revanche Aprimorada"
+},
+"spell:1280349": {
+"en": "Consecration",
+"ic": "spell_holy_innerfire",
+"pt": "Consagração"
+},
+"spell:12809": {
+"en": "Concussion Blow",
+"ic": "ability_thunderbolt",
+"pt": "Pancada de Concussão"
+},
+"spell:12834": {
+"en": "Deep Wounds",
+"ic": "ability_backstab",
+"pt": "Feridas Profundas"
+},
+"spell:12862": {
+"en": "Improved Slam",
+"ic": "ability_warrior_decisivestrike",
+"pt": "Batida Aprimorada"
+},
+"spell:1289682": {
+"en": "Bloodthrill",
+"ic": "inv_sword_01",
+"pt": "Euforia Sanguínea"
+},
+"spell:1290261": {
+"en": "Weaponmaster",
+"ic": "garrison_weaponupgrade",
+"pt": "Mestre de Armas"
+},
+"spell:1293241": {
+"en": "Summon Hawk",
+"ic": "ability_hunter_animalhandler",
+"pt": "Evocar Falcão"
+},
+"spell:1293527": {
+"en": "Summon Hawk",
+"ic": "ability_hunter_animalhandler",
+"pt": "Evocar Falcão"
+},
+"spell:1293695": {
+"en": "Demonic Brand",
+"ic": "ability_demonhunter_chaoticimprint_fire",
+"pt": "Marca Demoníaca"
+},
+"spell:1293813": {
+"en": "Incinerate",
+"ic": "spell_fire_burnout",
+"pt": "Incinerar"
+},
+"spell:1293817": {
+"en": "Conflagrate",
+"ic": "spell_fire_fireball",
+"pt": "Conflagrar"
+},
+"spell:12962": {
+"en": "Iron Will",
+"ic": "spell_magic_magearmor",
+"pt": "Determinação Férrea"
+},
+"spell:12975": {
+"en": "Last Stand",
+"ic": "spell_holy_ashestoashes",
+"pt": "Último Recurso"
+},
+"spell:1299346": {
+"en": "Trueshot Aura",
+"ic": "ability_trueshot",
+"pt": "Aura de Tiro Certeiro"
+},
+"spell:1307288": {
+"en": "Soulrip",
+"ic": "inv_staff_2h_raidhyjalc60_d_01",
+"pt": "Rasgo na Alma"
+},
+"spell:1308131": {
+"en": "Prism of Duality",
+"ic": "ability_druid_eclipse",
+"pt": "Prisma da Dualidade"
+},
+"spell:1308132": {
+"en": "Prism of Duality",
+"ic": "ability_druid_eclipse",
+"pt": "Prisma da Dualidade"
+},
+"spell:1308777": {
+"en": "Shield Spike",
+"ic": "temp",
+"pt": "Espigão de Escudo"
+},
+"spell:1309631": {
+"en": "Living Spirit",
+"ic": "spell_nature_giftofthewaterspirit",
+"pt": "Espírito Vivo"
+},
+"spell:1309636": {
+"en": "Shadow Word: Death",
+"ic": "spell_shadow_demonicfortitude",
+"pt": "Palavra Sombria: Morte"
+},
+"spell:1309950": {
+"en": "Devouring Contagion",
+"ic": "spell_shadow_devouringplague",
+"pt": "Contágio Devorador"
+},
+"spell:1309957": {
+"en": "Holy Precision",
+"ic": "spell_holy_divineillumination",
+"pt": "Precisão Sagrada"
+},
+"spell:1309969": {
+"en": "Power in Light",
+"ic": "spell_holy_searinglight",
+"pt": "Poder na Luz"
+},
+"spell:1310076": {
+"en": "Early Demise",
+"ic": "spell_shadow_demonicfortitude",
+"pt": "Morte Prematura"
+},
+"spell:1310222": {
+"en": "Spearing Strike",
+"ic": "inv_spear_01",
+"pt": "Golpe Lanceador"
+},
+"spell:1310315": {
+"en": "Improved Whirlwind",
+"ic": "ability_whirlwind",
+"pt": "Redemoinho Aprimorado"
+},
+"spell:1310316": {
+"en": "Master of Defense",
+"ic": "ability_warrior_shieldguard",
+"pt": "Mestre da Defesa"
+},
+"spell:1310317": {
+"en": "Vanguard",
+"ic": "ability_warrior_shieldcharge",
+"pt": "Vanguarda"
+},
+"spell:1310496": {
+"en": "Survivalist's Discipline",
+"ic": "ability_hunter_mastertactitian",
+"pt": "Disciplina de Sobrevivencialista"
+},
+"spell:1310532": {
+"en": "Expose Prey",
+"ic": "ability_hunter_swiftstrike",
+"pt": "Expor Presa"
+},
+"spell:1310533": {
+"en": "Lacerating Strikes",
+"ic": "ability_gouge",
+"pt": "Ataques Lacerantes"
+},
+"spell:1310627": {
+"en": "Predator's Edge",
+"ic": "ability_dualwield",
+"pt": "Gume do Predador"
+},
+"spell:1310661": {
+"en": "Improved Stings",
+"ic": "ability_hunter_quickshot",
+"pt": "Picadas Aprimoradas"
+},
+"spell:1310687": {
+"en": "Sniper Shot",
+"ic": "hunter_pvp_snipershot",
+"pt": "Tiro de Franco-atirador"
+},
+"spell:1310711": {
+"en": "Flawless Execution",
+"ic": "inv_sword_35",
+"pt": "Execução Impecável"
+},
+"spell:1310728": {
+"en": "Quick Getaway",
+"ic": "ability_rogue_blackjack",
+"pt": "Fuga Rápida"
+},
+"spell:1310735": {
+"en": "Unsealed Wrath",
+"ic": "spell_holy_blessedresillience",
+"pt": "Ira Desatada"
+},
+"spell:1310786": {
+"en": "Sniper Shot",
+"ic": "hunter_pvp_snipershot",
+"pt": "Tiro de Franco-atirador"
+},
+"spell:1310899": {
+"en": "Reverence",
+"ic": "spell_holy_divineillumination",
+"pt": "Reverência"
+},
+"spell:1310904": {
+"en": "Divine Precision",
+"ic": "spell_holy_mindsooth",
+"pt": "Precisão Divina"
+},
+"spell:1310905": {
+"en": "Consecrated Ground",
+"ic": "spell_holy_innerfire",
+"pt": "Solo Consagrado"
+},
+"spell:1310911": {
+"en": "Light's Vigil",
+"ic": "ability_paladin_judgementofthepure",
+"pt": "Luz Zelosa"
+},
+"spell:1310949": {
+"en": "Malevolence",
+"ic": "spell_shadow_focusedpower",
+"pt": "Malevolência"
+},
+"spell:1310994": {
+"en": "Swift Judgement",
+"ic": "ability_paladin_judgementred",
+"pt": "Julgamento Célere"
+},
+"spell:1311015": {
+"en": "Templar's Bulwark",
+"ic": "ability_paladin_shieldofthetemplar",
+"pt": "Baluarte do Templário"
+},
+"spell:1311034": {
+"en": "Iron Creed",
+"ic": "spell_holy_improvedresistanceauras",
+"pt": "Doutrina do Ferro"
+},
+"spell:1311074": {
+"en": "Sanctified Judgement",
+"ic": "ability_paladin_judgementblue",
+"pt": "Julgamento Santificado"
+},
+"spell:1311084": {
+"en": "Champion of the Light",
+"ic": "ability_paladin_enlightenedjudgements",
+"pt": "Campeão da Luz"
+},
+"spell:1311087": {
+"en": "Sacred Arbiter",
+"ic": "inv_sword_08",
+"pt": "Arbítrio Sagrado"
+},
+"spell:1311596": {
+"en": "Light's Vigil",
+"ic": "ability_paladin_judgementofthepure",
+"pt": "Luz Zelosa"
+},
+"spell:1311606": {
+"en": "Holy Shock",
+"ic": "spell_holy_searinglight",
+"pt": "Choque Sagrado"
+},
+"spell:1312002": {
+"en": "Ice Lance",
+"ic": "spell_frost_frostblast",
+"pt": "Lança de Gelo"
+},
+"spell:1316697": {
+"en": "Wrack",
+"ic": "ability_deathknight_hemorrhagicfever",
+"pt": "Destruição"
+},
+"spell:1316709": {
+"en": "Death Mark",
+"ic": "ability_creature_cursed_02",
+"pt": "Marca da Morte"
+},
+"spell:1316991": {
+"en": "Penance",
+"ic": "spell_holy_penance",
+"pt": "Penitência"
+},
+"spell:1317006": {
+"en": "Litany of Light",
+"ic": "inv_scroll_07",
+"pt": "Litania da Luz"
+},
+"spell:1317257": {
+"en": "Strider Kick",
+"ic": "ability_hunter_pet_tallstrider",
+"pt": "Chute de Moa"
+},
+"spell:1322605": {
+"en": "Shifting Power",
+"ic": "spell_druid_displacement",
+"pt": "Poder Cambiante"
+},
+"spell:1323963": {
+"en": "Furious Precision",
+"ic": "ability_warrior_incite",
+"pt": "Precisão Furiosa"
+},
+"spell:1323964": {
+"en": "Lingering Rage",
+"ic": "ability_warrior_secondwind",
+"pt": "Raiva Duradoura"
+},
+"spell:1323967": {
+"en": "Gore Drinker",
+"ic": "racial_troll_berserk",
+"pt": "Bebedor de Sangue"
+},
+"spell:1325758": {
+"en": "Death Mark",
+"ic": "ability_creature_cursed_02",
+"pt": "Marca da Morte"
+},
+"spell:1326079": {
+"en": "Arcane Wrath",
+"ic": "ability_mage_netherwindpresence",
+"pt": "Ira Arcana"
+},
+"spell:1326082": {
+"en": "Arcane Wrath",
+"ic": "ability_mage_netherwindpresence",
+"pt": "Ira Arcana"
+},
+"spell:1326159": {
+"en": "Dark Inspiration",
+"ic": "spell_warlock_demonsoul",
+"pt": "Inspiração Sombria"
+},
+"spell:1328370": {
+"en": "Turn Evil",
+"ic": "spell_holy_turnundead",
+"pt": "Esconjurar o Mal"
+},
+"spell:1328544": {
+"en": "Shieldsworn",
+"ic": "spell_holy_greaterblessingofsanctuary",
+"pt": "Juramentado do Escudo"
+},
+"spell:1328546": {
+"en": "Stoicism",
+"ic": "spell_holy_stoicism",
+"pt": "Estoicismo"
+},
+"spell:1328548": {
+"en": "Oath of Light",
+"ic": "spell_holy_greaterblessingoflight",
+"pt": "Juramento de Luz"
+},
+"spell:1328550": {
+"en": "Boundless Light",
+"ic": "ability_paladin_sacredcleansing",
+"pt": "Luz Irrestrita"
+},
+"spell:1328569": {
+"en": "Holy Binding",
+"ic": "spell_holy_blindingheal",
+"pt": "Vínculo Sagrado"
+},
+"spell:1328570": {
+"en": "Holy Binding",
+"ic": "spell_holy_flashheal",
+"pt": "Vínculo Sagrado"
+},
+"spell:1328613": {
+"en": "Predatory Discipline",
+"ic": "spell_druid_savagery",
+"pt": "Disciplina Predatória"
+},
+"spell:1328617": {
+"en": "Lacerate",
+"ic": "ability_druid_lacerate",
+"pt": "Lacerar"
+},
+"spell:1328621": {
+"en": "Bloom",
+"ic": "inv_misc_herb_felblossom",
+"pt": "Florir"
+},
+"spell:1328948": {
+"en": "Enchant Boots - Speed",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Velocidade - Botas",
+"q": -1
+},
+"spell:1329256": {
+"en": "Blood Splatter",
+"ic": "ability_rogue_rupture",
+"pt": "Borrifada de Sangue"
+},
+"spell:1329265": {
+"en": "Composure",
+"ic": "ability_rogue_fleetfooted",
+"pt": "Compostura"
+},
+"spell:1329284": {
+"en": "Flash of Steel",
+"ic": "ability_rogue_restlessblades",
+"pt": "Clarão de Aço"
+},
+"spell:1329286": {
+"en": "Boot Knife",
+"ic": "inv_sword_32",
+"pt": "Faca de Bota"
+},
+"spell:1329328": {
+"en": "Venom",
+"ic": "inv_sword_31",
+"pt": "Peçonha"
+},
+"spell:1329549": {
+"en": "Shank",
+"ic": "ability_theblackarrow",
+"pt": "Estocar"
+},
+"spell:1329555": {
+"en": "Reckless Swings",
+"ic": "ability_warrior_bloodfrenzy",
+"pt": "Golpes Imprudentes"
+},
+"spell:13522": {
+"en": "Enchant Cloak - Lesser Shadow Resistance",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Inferior de Resistência à Sombra - Manto",
+"q": -1
+},
+"spell:13555": {
+"en": "Serpent Sting",
+"ic": "ability_hunter_quickshot",
+"pt": "Picada de Serpente"
+},
+"spell:13689": {
+"en": "Enchant Shield - Lesser Block",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Inferior de Bloqueio - Escudo",
+"q": -1
+},
+"spell:13705": {
+"en": "Precision",
+"ic": "ability_marksmanship",
+"pt": "Precisão"
+},
+"spell:13712": {
+"en": "Lightning Reflexes",
+"ic": "spell_nature_invisibilty",
+"pt": "Reflexo Relâmpago"
+},
+"spell:13713": {
+"en": "Deflection",
+"ic": "ability_parry",
+"pt": "Deflexão"
+},
+"spell:13715": {
+"en": "Dual Wield Specialization",
+"ic": "ability_dualwield",
+"pt": "Especialização em Duas Armas"
+},
+"spell:13732": {
+"en": "Efficient Strikes",
+"ic": "spell_shadow_ritualofsacrifice",
+"pt": "Golpes Eficientes"
+},
+"spell:13741": {
+"en": "Improved Gouge",
+"ic": "ability_gouge",
+"pt": "Esfaquear Aprimorado"
+},
+"spell:13742": {
+"en": "Endurance",
+"ic": "spell_shadow_shadowward",
+"pt": "Resistência"
+},
+"spell:13743": {
+"en": "Improved Sprint",
+"ic": "ability_rogue_sprint",
+"pt": "Disparada Aprimorada"
+},
+"spell:13746": {
+"en": "Enchant Cloak - Greater Defense",
+"ic": "spell_holy_greaterheal",
+"pt": "Encantamento Maior de Defesa - Manto",
+"q": -1
+},
+"spell:13750": {
+"en": "Adrenaline Rush",
+"ic": "spell_shadow_shadowworddominate",
+"pt": "Adrenalina"
+},
+"spell:13754": {
+"en": "Improved Kick",
+"ic": "ability_kick",
+"pt": "Chute Aprimorado"
+},
+"spell:13815": {
+"en": "Enchant Gloves - Agility",
+"ic": "spell_holy_greaterheal",
+"pt": "Encantamento de Agilidade – Luvas",
+"q": -1
+},
+"spell:13817": {
+"en": "Enchant Shield - Stamina",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Vigor - Escudo",
+"q": -1
+},
+"spell:13877": {
+"en": "Blade Flurry",
+"ic": "ability_warrior_punishingblow",
+"pt": "Rajada de Lâminas"
+},
+"spell:13882": {
+"en": "Enchant Cloak - Lesser Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Inferior de Agilidade - Manto",
+"q": -1
+},
+"spell:13898": {
+"en": "Enchant Weapon - Fiery Weapon",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento de Arma Ígnea - Arma",
+"q": -1
+},
+"spell:13935": {
+"en": "Enchant Boots - Agility",
+"ic": "spell_holy_greaterheal",
+"pt": "Encantamento de Agilidade – Botas",
+"q": -1
+},
+"spell:13941": {
+"en": "Enchant Chest - Stats",
+"ic": "spell_holy_greaterheal",
+"pt": "Encantamento de Atributos - Torso",
+"q": -1
+},
+"spell:13948": {
+"en": "Enchant Gloves - Minor Haste",
+"ic": "spell_holy_greaterheal",
+"pt": "Encantamento Menor de Aceleração - Luvas",
+"q": -1
+},
+"spell:13958": {
+"en": "Master of Deception",
+"ic": "spell_shadow_charm",
+"pt": "Mestre da Enganação"
+},
+"spell:13960": {
+"en": "Hack and Slash",
+"ic": "inv_sword_27",
+"pt": "Carnificina"
+},
+"spell:13975": {
+"en": "Camouflage",
+"ic": "ability_stealth",
+"pt": "Camuflagem"
+},
+"spell:13976": {
+"en": "Initiative",
+"ic": "spell_shadow_fumble",
+"pt": "Iniciativa"
+},
+"spell:13981": {
+"en": "Elusiveness",
+"ic": "spell_magic_lesserinvisibilty",
+"pt": "Escorregadio"
+},
+"spell:13983": {
+"en": "Setup",
+"ic": "spell_nature_mirrorimage",
+"pt": "Armação"
+},
+"spell:14057": {
+"en": "Opportunity",
+"ic": "ability_warrior_warcry",
+"pt": "Oportunidade"
+},
+"spell:14079": {
+"en": "Improved Ambush",
+"ic": "ability_rogue_ambush",
+"pt": "Emboscada Aprimorada"
+},
+"spell:14082": {
+"en": "Dirty Deeds",
+"ic": "spell_shadow_summonsuccubus",
+"pt": "Vigarice"
+},
+"spell:14113": {
+"en": "Improved Poisons",
+"ic": "ability_poisons",
+"pt": "Venenos Aprimorados"
+},
+"spell:14128": {
+"en": "Lethality",
+"ic": "ability_criticalstrike",
+"pt": "Letalidade"
+},
+"spell:14138": {
+"en": "Malice",
+"ic": "ability_racial_bloodrage",
+"pt": "Malícia"
+},
+"spell:14144": {
+"en": "Remorseless Attacks",
+"ic": "ability_fiegndead",
+"pt": "Ataques Impiedosos"
+},
+"spell:14156": {
+"en": "Ruthlessness",
+"ic": "ability_druid_disembowel",
+"pt": "Malevolência"
+},
+"spell:14162": {
+"en": "Coup de Grace",
+"ic": "ability_rogue_eviscerate",
+"pt": "Golpe de Misericórdia"
+},
+"spell:14165": {
+"en": "Improved Slice and Dice",
+"ic": "ability_rogue_slicedice",
+"pt": "Retalhar Aprimorado"
+},
+"spell:14168": {
+"en": "Improved Expose Armor",
+"ic": "ability_warrior_riposte",
+"pt": "Expor Armadura Aprimorado"
+},
+"spell:14171": {
+"en": "Serrated Blades",
+"ic": "inv_sword_17",
+"pt": "Lâminas Serrilhadas"
+},
+"spell:14174": {
+"en": "Improved Kidney Shot",
+"ic": "ability_rogue_kidneyshot",
+"pt": "Golpe no Rim Aprimorado"
+},
+"spell:14177": {
+"en": "Cold Blood",
+"ic": "spell_ice_lament",
+"pt": "Sangue Frio"
+},
+"spell:14179": {
+"en": "Relentless Strikes",
+"ic": "ability_warrior_decisivestrike",
+"pt": "Golpes Implacáveis"
+},
+"spell:14183": {
+"en": "Premeditation",
+"ic": "spell_shadow_possession",
+"pt": "Premeditação"
+},
+"spell:14185": {
+"en": "Preparation",
+"ic": "spell_shadow_antishadow",
+"pt": "Preparação"
+},
+"spell:14186": {
+"en": "Seal Fate",
+"ic": "spell_shadow_chilltouch",
+"pt": "Selar o Destino"
+},
+"spell:14251": {
+"en": "Riposte",
+"ic": "ability_warrior_challange",
+"pt": "Ripostar"
+},
+"spell:14266": {
+"en": "Raptor Strike",
+"ic": "ability_meleedamage",
+"pt": "Golpe do Raptor"
+},
+"spell:14271": {
+"en": "Mongoose Bite",
+"ic": "ability_hunter_swiftstrike",
+"pt": "Mordida de Mangusto"
+},
+"spell:14278": {
+"en": "Ghostly Strike",
+"ic": "spell_shadow_curse",
+"pt": "Golpe Fantasmagórico"
+},
+"spell:14287": {
+"en": "Arcane Shot",
+"ic": "ability_impalingbolt",
+"pt": "Tiro Arcano"
+},
+"spell:14305": {
+"en": "Immolation Trap",
+"ic": "spell_fire_flameshock",
+"pt": "Armadilha Imolante"
+},
+"spell:14520": {
+"en": "Mental Agility",
+"ic": "ability_hibernation",
+"pt": "Agilidade Mental"
+},
+"spell:14521": {
+"en": "Meditation",
+"ic": "spell_nature_sleep",
+"pt": "Meditação"
+},
+"spell:14523": {
+"en": "Silent Resolve",
+"ic": "spell_nature_manaregentotem",
+"pt": "Determinação Silenciosa"
+},
+"spell:14524": {
+"en": "Wand Specialization",
+"ic": "inv_wand_01",
+"pt": "Especialização em Varinha"
+},
+"spell:14531": {
+"en": "Martyrdom",
+"ic": "spell_nature_tranquility",
+"pt": "Martírio"
+},
+"spell:14747": {
+"en": "Improved Inner Fire",
+"ic": "spell_holy_innerfire",
+"pt": "Fogo Interior Aprimorado"
+},
+"spell:14748": {
+"en": "Improved Power Word: Shield",
+"ic": "spell_holy_powerwordshield",
+"pt": "Palavra de Poder Aprimorada: Escudo"
+},
+"spell:14750": {
+"en": "Improved Mana Burn",
+"ic": "spell_shadow_manaburn",
+"pt": "Exaurir Mana Aprimorado"
+},
+"spell:14751": {
+"en": "Inner Focus",
+"ic": "spell_frost_windwalkon",
+"pt": "Concentração Interior"
+},
+"spell:14889": {
+"en": "Holy Specialization",
+"ic": "spell_holy_sealofsalvation",
+"pt": "Especialização Sagrada"
+},
+"spell:14892": {
+"en": "Inspiration",
+"ic": "spell_holy_layonhands",
+"pt": "Inspiração"
+},
+"spell:14898": {
+"en": "Spiritual Healing",
+"ic": "spell_nature_moonglow",
+"pt": "Cura Espiritual"
+},
+"spell:14901": {
+"en": "Spiritual Guidance",
+"ic": "spell_holy_spiritualguidence",
+"pt": "Orientação Espiritual"
+},
+"spell:14908": {
+"en": "Improved Renew",
+"ic": "spell_holy_renew",
+"pt": "Renovar Aprimorado"
+},
+"spell:14909": {
+"en": "Searing Light",
+"ic": "spell_holy_searinglightpriest",
+"pt": "Luz Calcinante"
+},
+"spell:14912": {
+"en": "Improved Healing",
+"ic": "spell_holy_heal02",
+"pt": "Cura Aprimorada"
+},
+"spell:14913": {
+"en": "Twilight Focus",
+"ic": "spell_holy_healingfocus",
+"pt": "Foco do Crepúsculo"
+},
+"spell:14983": {
+"en": "Vigor",
+"ic": "spell_nature_earthbindtotem",
+"pt": "Viril"
+},
+"spell:15058": {
+"en": "Arcane Instability",
+"ic": "spell_shadow_teleport",
+"pt": "Instabilidade Arcana"
+},
+"spell:15208": {
+"en": "Lightning Bolt",
+"ic": "spell_nature_lightning",
+"pt": "Raio"
+},
+"spell:15237": {
+"en": "Holy Nova",
+"ic": "spell_holy_holynova",
+"pt": "Nova Sagrada"
+},
+"spell:15257": {
+"en": "Shadow Weaving",
+"ic": "spell_shadow_blackplague",
+"pt": "Trama Sombria"
+},
+"spell:15259": {
+"en": "Darkness",
+"ic": "spell_shadow_twilight",
+"pt": "Trevas"
+},
+"spell:15260": {
+"en": "Shadow Focus",
+"ic": "spell_shadow_burningspirit",
+"pt": "Concentração Sombria"
+},
+"spell:15270": {
+"en": "Spirit Tap",
+"ic": "spell_shadow_requiem",
+"pt": "Transfusão de Espírito"
+},
+"spell:15273": {
+"en": "Improved Mind Blast",
+"ic": "spell_shadow_unholyfrenzy",
+"pt": "Impacto Mental Aprimorado"
+},
+"spell:15275": {
+"en": "Improved Shadow Word: Pain",
+"ic": "spell_shadow_shadowwordpain",
+"pt": "Palavra Sombria Aprimorada: Dor"
+},
+"spell:15286": {
+"en": "Vampiric Embrace",
+"ic": "spell_shadow_unsummonbuilding",
+"pt": "Abraço Vampírico"
+},
+"spell:15326": {
+"en": "Blackout",
+"ic": "spell_shadow_gathershadows",
+"pt": "Apagão"
+},
+"spell:15392": {
+"en": "Improved Psychic Scream",
+"ic": "spell_shadow_psychicscream",
+"pt": "Grito Psíquico Aprimorado"
+},
+"spell:15406": {
+"en": "Lesser Arcane Amalgamation",
+"ic": "temp",
+"pt": "Amalgamação Arcana Inferior",
+"q": -1
+},
+"spell:15407": {
+"en": "Mind Flay",
+"ic": "spell_shadow_siphonmana",
+"pt": "Açoite Mental"
+},
+"spell:15473": {
+"en": "Shadowform",
+"ic": "spell_shadow_shadowform",
+"pt": "Forma de Sombra"
+},
+"spell:15487": {
+"en": "Silence",
+"ic": "spell_shadow_impphaseshift",
+"pt": "Silêncio"
+},
+"spell:15851": {
+"en": "Dragonbreath Chili",
+"ic": "spell_fire_incinerate",
+"pt": "Chili Bafo de Dragão"
+},
+"spell:16035": {
+"en": "Concussion",
+"ic": "spell_nature_earthshock",
+"pt": "Concussão"
+},
+"spell:16038": {
+"en": "Call of Flame",
+"ic": "spell_fire_immolation",
+"pt": "Clamor da Chama"
+},
+"spell:16039": {
+"en": "Convection",
+"ic": "spell_nature_wispsplode",
+"pt": "Convecção"
+},
+"spell:16040": {
+"en": "Reverberation",
+"ic": "spell_frost_frostward",
+"pt": "Reverberação"
+},
+"spell:16043": {
+"en": "Earth's Grasp",
+"ic": "spell_nature_stoneclawtotem",
+"pt": "Domínio da Terra"
+},
+"spell:16086": {
+"en": "Trial by Fire",
+"ic": "spell_fire_sealoffire",
+"pt": "Prova de Fogo"
+},
+"spell:16089": {
+"en": "Elemental Fury",
+"ic": "spell_fire_volcano",
+"pt": "Fúria Elemental"
+},
+"spell:16120": {
+"en": "Call of Thunder",
+"ic": "spell_nature_callstorm",
+"pt": "Chamado do Trovão"
+},
+"spell:16164": {
+"en": "Elemental Focus",
+"ic": "spell_shadow_manaburn",
+"pt": "Concentração Elemental"
+},
+"spell:16166": {
+"en": "Lightning Mastery",
+"ic": "spell_nature_unrelentingstorm",
+"pt": "Maestria em Raio"
+},
+"spell:16173": {
+"en": "Totemic Focus",
+"ic": "spell_nature_moonglow",
+"pt": "Concentração Totêmica"
+},
+"spell:16176": {
+"en": "Ancestral Healing",
+"ic": "spell_nature_undyingstrength",
+"pt": "Cura Ancestral"
+},
+"spell:16178": {
+"en": "Purification",
+"ic": "spell_frost_wizardmark",
+"pt": "Purificação"
+},
+"spell:16179": {
+"en": "Tidal Focus",
+"ic": "spell_frost_manarecharge",
+"pt": "Concentração das Marés"
+},
+"spell:16181": {
+"en": "Healing Focus",
+"ic": "spell_nature_healingwavelesser",
+"pt": "Foco de Cura"
+},
+"spell:16182": {
+"en": "Improved Healing Wave",
+"ic": "spell_nature_magicimmunity",
+"pt": "Onda Curativa Aprimorada"
+},
+"spell:16184": {
+"en": "Improved Reincarnation",
+"ic": "spell_nature_reincarnation",
+"pt": "Reencarnação Aprimorada"
+},
+"spell:16187": {
+"en": "Restorative Totems",
+"ic": "spell_nature_manaregentotem",
+"pt": "Totens Restauradores"
+},
+"spell:16188": {
+"en": "Nature's Swiftness",
+"ic": "spell_nature_ravenform",
+"pt": "Rapidez da Natureza"
+},
+"spell:16190": {
+"en": "Mana Tide Totem",
+"ic": "spell_frost_summonwaterelemental",
+"pt": "Totem de Vagalhão de Mana"
+},
+"spell:16194": {
+"en": "Tidal Mastery",
+"ic": "spell_nature_tranquility",
+"pt": "Maestria das Marés"
+},
+"spell:16252": {
+"en": "Toughness",
+"ic": "spell_holy_devotion",
+"pt": "Resistência"
+},
+"spell:16254": {
+"en": "Anticipation",
+"ic": "spell_nature_mirrorimage",
+"pt": "Antecipação"
+},
+"spell:16255": {
+"en": "Thundering Strikes",
+"ic": "ability_thunderbolt",
+"pt": "Golpes Trovejantes"
+},
+"spell:16256": {
+"en": "Flurry",
+"ic": "ability_ghoulfrenzy",
+"pt": "Ímpeto"
+},
+"spell:16258": {
+"en": "Guardian Totems",
+"ic": "spell_nature_stoneskintotem",
+"pt": "Totens Guardiões"
+},
+"spell:16261": {
+"en": "Improved Lightning Shield",
+"ic": "spell_nature_lightningshield",
+"pt": "Escudo de Raios Aprimorado"
+},
+"spell:16262": {
+"en": "Improved Ghost Wolf",
+"ic": "spell_nature_spiritwolf",
+"pt": "Lobo Fantasma Aprimorado"
+},
+"spell:16266": {
+"en": "Elemental Weapons",
+"ic": "spell_fire_flametounge",
+"pt": "Armas Elementais"
+},
+"spell:16268": {
+"en": "Spirit Weapons",
+"ic": "ability_parry",
+"pt": "Armas Espirituais"
+},
+"spell:16462": {
+"en": "Deflection",
+"ic": "ability_parry",
+"pt": "Deflexão"
+},
+"spell:16487": {
+"en": "Blood Craze",
+"ic": "spell_shadow_summonimp",
+"pt": "Fervor Sangrento"
+},
+"spell:16493": {
+"en": "Impale",
+"ic": "ability_searingarrow",
+"pt": "Empalar"
+},
+"spell:16511": {
+"en": "Hemorrhage",
+"ic": "spell_shadow_lifedrain",
+"pt": "Hemorragia"
+},
+"spell:16513": {
+"en": "Vile Poisons",
+"ic": "ability_rogue_feigndeath",
+"pt": "Venenos Torpes"
+},
+"spell:16538": {
+"en": "Bastion",
+"ic": "inv_shield_04",
+"pt": "Bastião"
+},
+"spell:16578": {
+"en": "Elemental Alacrity",
+"ic": "spell_lightning_lightningbolt01",
+"pt": "Diligência Elemental"
+},
+"spell:16624": {
+"en": "Thorium Shield Spike",
+"ic": "temp",
+"pt": "Espigão de Escudo de Tório"
+},
+"spell:16640": {
+"en": "Dense Weightstone",
+"ic": "inv_stone_weightstone_05",
+"pt": "Contrapeso Denso",
+"q": 1
+},
+"spell:16757": {
+"en": "Arctic Reach",
+"ic": "spell_shadow_darkritual",
+"pt": "Alcance Ártico"
+},
+"spell:1680": {
+"en": "Whirlwind",
+"ic": "ability_whirlwind",
+"pt": "Redemoinho"
+},
+"spell:16814": {
+"en": "Starlight Wrath",
+"ic": "spell_nature_abolishmagic",
+"pt": "Ira da Luz Estelar"
+},
+"spell:16819": {
+"en": "Nature's Reach",
+"ic": "spell_nature_naturetouchgrow",
+"pt": "Alcance da Natureza"
+},
+"spell:16821": {
+"en": "Moon and Stars",
+"ic": "spell_nature_starfall",
+"pt": "Lua e Estrelas"
+},
+"spell:16833": {
+"en": "Natural Shapeshifter",
+"ic": "spell_nature_wispsplode",
+"pt": "Metamorfo Natural"
+},
+"spell:16845": {
+"en": "Moonglow",
+"ic": "spell_nature_sentinal",
+"pt": "Brilho da Lua"
+},
+"spell:16850": {
+"en": "Improved Starfire",
+"ic": "spell_arcane_starfire",
+"pt": "Fogo Estelar Aprimorado"
+},
+"spell:16880": {
+"en": "Nature's Grace",
+"ic": "spell_nature_naturesblessing",
+"pt": "Graça da Natureza"
+},
+"spell:16909": {
+"en": "Vengeance",
+"ic": "spell_nature_purge",
+"pt": "Vingança"
+},
+"spell:16918": {
+"en": "Improved Entangling Roots",
+"ic": "spell_nature_stranglevines",
+"pt": "Raízes Enredantes Aprimoradas"
+},
+"spell:16929": {
+"en": "Thick Hide",
+"ic": "inv_misc_pelt_bear_03",
+"pt": "Pelego Grosso"
+},
+"spell:16934": {
+"en": "Ferocity",
+"ic": "ability_hunter_pet_hyena",
+"pt": "Ferocidade"
+},
+"spell:16940": {
+"en": "Brutal Impact",
+"ic": "ability_druid_bash",
+"pt": "Impacto Brutal"
+},
+"spell:16942": {
+"en": "Sharpened Claws",
+"ic": "inv_misc_monsterclaw_04",
+"pt": "Garras Afiadas"
+},
+"spell:16947": {
+"en": "Feral Instinct",
+"ic": "ability_ambush",
+"pt": "Instinto Feral"
+},
+"spell:16958": {
+"en": "Blood Frenzy",
+"ic": "ability_ghoulfrenzy",
+"pt": "Frenesi de Sangue"
+},
+"spell:16966": {
+"en": "Shredding Attacks",
+"ic": "spell_shadow_vampiricaura",
+"pt": "Ataques Retalhadores"
+},
+"spell:16972": {
+"en": "Predatory Strikes",
+"ic": "ability_hunter_pet_cat",
+"pt": "Golpes Predatórios"
+},
+"spell:16998": {
+"en": "Savage Fury",
+"ic": "ability_druid_ravage",
+"pt": "Fúria Selvagem"
+},
+"spell:17002": {
+"en": "Feral Swiftness",
+"ic": "spell_nature_spiritwolf",
+"pt": "Rapidez Feral"
+},
+"spell:17003": {
+"en": "Heart of the Wild",
+"ic": "spell_holy_blessingofagility",
+"pt": "Coração das Selvas"
+},
+"spell:17007": {
+"en": "Leader of the Pack",
+"ic": "spell_nature_unyeildingstamina",
+"pt": "Líder do Bando"
+},
+"spell:17056": {
+"en": "Furor",
+"ic": "spell_holy_blessingofstamina",
+"pt": "Furor"
+},
+"spell:17063": {
+"en": "Nature's Focus",
+"ic": "spell_nature_healingwavegreater",
+"pt": "Concentração da Natureza"
+},
+"spell:17069": {
+"en": "Naturalist",
+"ic": "spell_nature_healingtouch",
+"pt": "Naturalista"
+},
+"spell:17074": {
+"en": "Improved Regrowth",
+"ic": "spell_nature_resistnature",
+"pt": "Recrescimento Aprimorado"
+},
+"spell:17104": {
+"en": "Gift of Nature",
+"ic": "spell_nature_protectionformnature",
+"pt": "Dom da Natureza"
+},
+"spell:17106": {
+"en": "Reflection",
+"ic": "spell_frost_windwalkon",
+"pt": "Reflexão"
+},
+"spell:17111": {
+"en": "Improved Rejuvenation",
+"ic": "spell_nature_rejuvenation",
+"pt": "Rejuvenescimento Aprimorado"
+},
+"spell:17116": {
+"en": "Nature's Swiftness",
+"ic": "spell_nature_ravenform",
+"pt": "Rapidez da Natureza"
+},
+"spell:17118": {
+"en": "Subtlety",
+"ic": "ability_eyeoftheowl",
+"pt": "Subterfúgio"
+},
+"spell:17123": {
+"en": "Improved Tranquility",
+"ic": "spell_nature_tranquility",
+"pt": "Tranquilidade Aprimorada"
+},
+"spell:17245": {
+"en": "Overgrowth",
+"ic": "inv_misc_herb_15",
+"pt": "Exuberância"
+},
+"spell:17322": {
+"en": "Shadow Reach",
+"ic": "spell_shadow_chilltouch",
+"pt": "Alcance Sombrio"
+},
+"spell:17364": {
+"en": "Stormstrike",
+"ic": "ability_shaman_stormstrike",
+"pt": "Ataque da Tempestade"
+},
+"spell:17485": {
+"en": "Ancestral Knowledge",
+"ic": "spell_shadow_grimward",
+"pt": "Conhecimento Ancestral"
+},
+"spell:17553": {
+"en": "Superior Mana Potion",
+"ic": "inv_potion_74",
+"pt": "Poção Superior de Mana",
+"q": 1
+},
+"spell:17778": {
+"en": "Cataclysm",
+"ic": "spell_fire_windsofwoe",
+"pt": "Cataclismo"
+},
+"spell:17783": {
+"en": "Fel Concentration",
+"ic": "spell_shadow_fingerofdeath",
+"pt": "Concentração Vil"
+},
+"spell:17788": {
+"en": "Bane",
+"ic": "spell_shadow_deathpact",
+"pt": "Ruína"
+},
+"spell:17793": {
+"en": "Improved Shadow Bolt",
+"ic": "spell_shadow_shadowbolt",
+"pt": "Seta Sombria Aprimorada"
+},
+"spell:17804": {
+"en": "Soul Siphon",
+"ic": "spell_shadow_lifedrain02",
+"pt": "Sifão da Alma"
+},
+"spell:17810": {
+"en": "Improved Corruption",
+"ic": "spell_shadow_abominationexplosion",
+"pt": "Corrupção Aprimorada"
+},
+"spell:17877": {
+"en": "Shadowburn",
+"ic": "spell_shadow_scourgebuild",
+"pt": "Sombra Ardente"
+},
+"spell:17917": {
+"en": "Destructive Reach",
+"ic": "spell_shadow_corpseexplode",
+"pt": "Alcance Destrutivo"
+},
+"spell:17923": {
+"en": "Searing Pain",
+"ic": "spell_fire_soulburn",
+"pt": "Dor Lancinante"
+},
+"spell:17924": {
+"en": "Soul Fire",
+"ic": "spell_fire_fireball02",
+"pt": "Fogo d'Alma"
+},
+"spell:17926": {
+"en": "Death Coil",
+"ic": "spell_shadow_deathcoil",
+"pt": "Espiral da Morte"
+},
+"spell:17927": {
+"en": "Agonizing Flames",
+"ic": "spell_fire_soulburn",
+"pt": "Chamas Agonizantes"
+},
+"spell:17959": {
+"en": "Ruin",
+"ic": "spell_shadow_shadowwordpain",
+"pt": "Ruína"
+},
+"spell:18073": {
+"en": "Pyroclasm",
+"ic": "spell_fire_volcano",
+"pt": "Piroclasma"
+},
+"spell:18094": {
+"en": "Nightfall",
+"ic": "spell_shadow_twilight",
+"pt": "Martelo do Ocaso"
+},
+"spell:18119": {
+"en": "Aftermath",
+"ic": "spell_fire_fire",
+"pt": "Consequência"
+},
+"spell:18135": {
+"en": "Intensity",
+"ic": "spell_fire_lavaspawn",
+"pt": "Intensidade"
+},
+"spell:18174": {
+"en": "Suppression",
+"ic": "spell_shadow_unsummonbuilding",
+"pt": "Supressão"
+},
+"spell:18182": {
+"en": "Improved Life Tap",
+"ic": "spell_shadow_burningspirit",
+"pt": "Conversão de Vida Aprimorada"
+},
+"spell:18218": {
+"en": "Grim Reach",
+"ic": "spell_shadow_callofbone",
+"pt": "Borda Sinistra"
+},
+"spell:18223": {
+"en": "Curse of Exhaustion",
+"ic": "spell_shadow_grimward",
+"pt": "Maldição da Exaustão"
+},
+"spell:18265": {
+"en": "Siphon Life",
+"ic": "spell_shadow_requiem",
+"pt": "Sifão de Vida"
+},
+"spell:18271": {
+"en": "Shadow Mastery",
+"ic": "spell_shadow_shadetruesight",
+"pt": "Maestria em Sombras"
+},
+"spell:18288": {
+"en": "Amplify Curse",
+"ic": "spell_shadow_contagion",
+"pt": "Amplificar Maldição"
+},
+"spell:18427": {
+"en": "Aggression",
+"ic": "ability_racial_avatar",
+"pt": "Agressão"
+},
+"spell:18459": {
+"en": "Incineration",
+"ic": "spell_fire_flameshock",
+"pt": "Incineração"
+},
+"spell:18462": {
+"en": "Arcane Meditation",
+"ic": "spell_shadow_siphonmana",
+"pt": "Meditação Arcana"
+},
+"spell:18530": {
+"en": "Divine Fury",
+"ic": "spell_holy_sealofwrath",
+"pt": "Fúria Divina"
+},
+"spell:18551": {
+"en": "Mental Strength",
+"ic": "spell_nature_enchantarmor",
+"pt": "Força Mental"
+},
+"spell:18562": {
+"en": "Swiftmend",
+"ic": "inv_relics_idolofrejuvenation",
+"pt": "Recomposição Rápida"
+},
+"spell:18694": {
+"en": "Improved Imp",
+"ic": "spell_shadow_summonimp",
+"pt": "Diabrete Aprimorado"
+},
+"spell:18697": {
+"en": "Demonic Embrace",
+"ic": "spell_shadow_metamorphosis",
+"pt": "Abraço Demoníaco"
+},
+"spell:18703": {
+"en": "Improved Health Funnel",
+"ic": "spell_shadow_lifedrain",
+"pt": "Funil de Vida Aprimorado"
+},
+"spell:18705": {
+"en": "Improved Voidwalker",
+"ic": "spell_shadow_summonvoidwalker",
+"pt": "Emissário do Caos Aprimorado"
+},
+"spell:18708": {
+"en": "Fel Domination",
+"ic": "spell_nature_removecurse",
+"pt": "Dominância Vil"
+},
+"spell:18709": {
+"en": "Master Summoner",
+"ic": "spell_shadow_impphaseshift",
+"pt": "Mestre-evocador"
+},
+"spell:18731": {
+"en": "Fel Vitality",
+"ic": "spell_shadow_demonictactics",
+"pt": "Vitalidade Vil"
+},
+"spell:18754": {
+"en": "Improved Sayaad",
+"ic": "ability_warlock_randomizesuccubusincubus",
+"pt": "Sayaad Aprimorado"
+},
+"spell:18769": {
+"en": "Unholy Power",
+"ic": "spell_shadow_shadowworddominate",
+"pt": "Poder Profano"
+},
+"spell:18788": {
+"en": "Demonic Sacrifice",
+"ic": "spell_shadow_psychicscream",
+"pt": "Sacrifício Demoníaco"
+},
+"spell:18807": {
+"en": "Mind Flay",
+"ic": "spell_shadow_siphonmana",
+"pt": "Açoite Mental"
+},
+"spell:18809": {
+"en": "Pyroblast",
+"ic": "spell_fire_fireball02",
+"pt": "Ignimpacto"
+},
+"spell:18827": {
+"en": "Improved Bane of Agony",
+"ic": "spell_shadow_curseofsargeras",
+"pt": "Ruína da Agonia Aprimorada"
+},
+"spell:18871": {
+"en": "Shadowburn",
+"ic": "spell_shadow_scourgebuild",
+"pt": "Sombra Ardente"
+},
+"spell:18881": {
+"en": "Siphon Life",
+"ic": "spell_shadow_requiem",
+"pt": "Sifão de Vida"
+},
+"spell:18932": {
+"en": "Conflagrate",
+"ic": "spell_fire_fireball",
+"pt": "Conflagrar"
+},
+"spell:19028": {
+"en": "Soul Link",
+"ic": "spell_shadow_gathershadows",
+"pt": "Vínculo Anímico"
+},
+"spell:19057": {
+"en": "Rugged Armor Kit",
+"ic": "temp",
+"pt": "Kit de Armadura Rústica",
+"q": -1
+},
+"spell:19159": {
+"en": "Savage Strikes",
+"ic": "ability_racial_bloodrage",
+"pt": "Golpes Selvagens"
+},
+"spell:19168": {
+"en": "Lightning Reflexes",
+"ic": "spell_nature_invisibilty",
+"pt": "Reflexo Relâmpago"
+},
+"spell:19184": {
+"en": "Entrapment",
+"ic": "spell_nature_stranglevines",
+"pt": "Cilada"
+},
+"spell:19228": {
+"en": "Improved Wing Clip",
+"ic": "ability_rogue_trip",
+"pt": "Tosquiar Asas Aprimorado"
+},
+"spell:19239": {
+"en": "Clever Traps",
+"ic": "spell_nature_timestop",
+"pt": "Armadilhas Espertas"
+},
+"spell:19255": {
+"en": "Survivalist",
+"ic": "spell_shadow_twilight",
+"pt": "Sobrevivencialista"
+},
+"spell:19263": {
+"en": "Deterrence",
+"ic": "ability_whirlwind",
+"pt": "Coibição"
+},
+"spell:19280": {
+"en": "Devouring Plague",
+"ic": "spell_shadow_devouringplague",
+"pt": "Peste Devoradora"
+},
+"spell:19290": {
+"en": "Surefooted",
+"ic": "ability_kick",
+"pt": "Firmeza"
+},
+"spell:19295": {
+"en": "Deflection",
+"ic": "ability_parry",
+"pt": "Deflexão"
+},
+"spell:19306": {
+"en": "Counterattack",
+"ic": "ability_warrior_challange",
+"pt": "Contra-ataque"
+},
+"spell:19376": {
+"en": "Survival Tactics",
+"ic": "ability_ensnare",
+"pt": "Táticas de Sobrevivência"
+},
+"spell:19407": {
+"en": "Improved Concussive Shot",
+"ic": "spell_frost_stun",
+"pt": "Tiro de Concussão Aprimorado"
+},
+"spell:19416": {
+"en": "Efficiency",
+"ic": "spell_frost_wizardmark",
+"pt": "Eficiência"
+},
+"spell:19426": {
+"en": "Lethal Attacks",
+"ic": "ability_searingarrow",
+"pt": "Ataques Letais"
+},
+"spell:19434": {
+"en": "Aimed Shot",
+"ic": "inv_spear_07",
+"pt": "Tiro Certo"
+},
+"spell:19454": {
+"en": "Improved Arcane Shot",
+"ic": "ability_impalingbolt",
+"pt": "Tiro Arcano Aprimorado"
+},
+"spell:19461": {
+"en": "Barrage",
+"ic": "ability_upgrademoonglaive",
+"pt": "Barragem"
+},
+"spell:19485": {
+"en": "Mortal Shots",
+"ic": "ability_piercedamage",
+"pt": "Tiros Mortais"
+},
+"spell:19498": {
+"en": "Hawk Eye",
+"ic": "ability_townwatch",
+"pt": "Olho de Águia"
+},
+"spell:19503": {
+"en": "Scatter Shot",
+"ic": "ability_golemstormbolt",
+"pt": "Tiro de Dispersão"
+},
+"spell:19507": {
+"en": "Ranged Weapon Specialization",
+"ic": "inv_weapon_rifle_06",
+"pt": "Especialização em Arma de Longo Alcance"
+},
+"spell:19549": {
+"en": "Improved Aspect of the Monkey",
+"ic": "ability_hunter_aspectofthemonkey",
+"pt": "Aspecto do Macaco Aprimorado"
+},
+"spell:19552": {
+"en": "Deadly Aspects",
+"ic": "spell_nature_ravenform",
+"pt": "Aspectos Mortais"
+},
+"spell:19559": {
+"en": "Pathfinding",
+"ic": "ability_mount_jungletiger",
+"pt": "Desbravamento"
+},
+"spell:19572": {
+"en": "Improved Mend Pet",
+"ic": "ability_hunter_mendpet",
+"pt": "Curar Ajudante Aprimorado"
+},
+"spell:19574": {
+"en": "Bestial Wrath",
+"ic": "ability_druid_ferociousbite",
+"pt": "Ira Bestial"
+},
+"spell:19577": {
+"en": "Intimidation",
+"ic": "ability_devour",
+"pt": "Intimidação"
+},
+"spell:19578": {
+"en": "Spirit Bond",
+"ic": "ability_druid_demoralizingroar",
+"pt": "Vínculo Espiritual"
+},
+"spell:19583": {
+"en": "Endurance Training",
+"ic": "spell_nature_reincarnation",
+"pt": "Treinamento de Resistência"
+},
+"spell:19590": {
+"en": "Bestial Discipline",
+"ic": "spell_nature_abolishmagic",
+"pt": "Disciplina das Feras"
+},
+"spell:19596": {
+"en": "Bestial Swiftness",
+"ic": "ability_druid_dash",
+"pt": "Rapidez Bestial"
+},
+"spell:19598": {
+"en": "Ferocity",
+"ic": "inv_misc_monsterclaw_04",
+"pt": "Ferocidade"
+},
+"spell:19616": {
+"en": "Unleashed Fury",
+"ic": "ability_bullrush",
+"pt": "Fúria Liberada"
+},
+"spell:19621": {
+"en": "Frenzy",
+"ic": "inv_misc_monsterclaw_03",
+"pt": "Frenesi"
+},
+"spell:19943": {
+"en": "Flash of Light",
+"ic": "spell_holy_flashheal",
+"pt": "Clarão de Luz"
+},
+"spell:20004": {
+"en": "Life Steal",
+"ic": "temp",
+"pt": "Roubar Vida",
+"q": -1
+},
+"spell:20010": {
+"en": "Enchant Bracer - Superior Strength",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Força - Braçadeiras",
+"q": -1
+},
+"spell:20011": {
+"en": "Enchant Bracer - Superior Stamina",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Vigor - Braçadeiras",
+"q": -1
+},
+"spell:20012": {
+"en": "Enchant Gloves - Greater Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Agilidade - Luvas",
+"q": -1
+},
+"spell:20013": {
+"en": "Enchant Gloves - Greater Strength",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Força - Luvas",
+"q": -1
+},
+"spell:20014": {
+"en": "Enchant Cloak - Greater Resistance",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Resistência - Manto",
+"q": -1
+},
+"spell:20015": {
+"en": "Enchant Cloak - Superior Defense",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento Superior de Defesa - Manto",
+"q": -1
+},
+"spell:20017": {
+"en": "Enchant Shield - Greater Stamina",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento Maior de Vigor - Escudo",
+"q": -1
+},
+"spell:20020": {
+"en": "Enchant Boots - Greater Stamina",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Vigor - Botas",
+"q": -1
+},
+"spell:20023": {
+"en": "Enchant Boots - Greater Agility",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Agilidade - Botas",
+"q": -1
+},
+"spell:20025": {
+"en": "Enchant Chest - Greater Stats",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Maior de Atributos – Torso",
+"q": -1
+},
+"spell:20026": {
+"en": "Enchant Chest - Major Stamina",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento Elevado de Vigor - Torso",
+"q": -1
+},
+"spell:20028": {
+"en": "Enchant Chest - Major Intellect",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Elevado de Intelecto - Torso",
+"q": -1
+},
+"spell:20030": {
+"en": "Enchant 2H Weapon - Superior Impact",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento Superior de Impacto - Arma de 2M",
+"q": -1
+},
+"spell:20034": {
+"en": "Enchant Weapon - Crusader",
+"ic": "inv_enchant_formulagood_01",
+"pt": "Encantamento do Cruzado – Arma",
+"q": -1
+},
+"spell:20049": {
+"en": "Vengeance",
+"ic": "ability_racial_avatar",
+"pt": "Vingança"
+},
+"spell:20060": {
+"en": "Deflection",
+"ic": "ability_parry",
+"pt": "Deflexão"
+},
+"spell:20066": {
+"en": "Repentance",
+"ic": "spell_holy_prayerofhealing",
+"pt": "Contrição"
+},
+"spell:20096": {
+"en": "Anticipation",
+"ic": "spell_magic_lesserinvisibilty",
+"pt": "Antecipação"
+},
+"spell:20101": {
+"en": "Benediction",
+"ic": "spell_frost_windwalkon",
+"pt": "Bênção"
+},
+"spell:20111": {
+"en": "Two-Handed Weapon Specialization",
+"ic": "inv_hammer_04",
+"pt": "Especialização em Arma de Duas Mãos"
+},
+"spell:20117": {
+"en": "Conviction",
+"ic": "spell_holy_retributionaura",
+"pt": "Convicção"
+},
+"spell:20127": {
+"en": "Redoubt",
+"ic": "ability_defend",
+"pt": "Reduto"
+},
+"spell:20143": {
+"en": "Toughness",
+"ic": "spell_holy_devotion",
+"pt": "Resistência"
+},
+"spell:20150": {
+"en": "Shield Specialization",
+"ic": "inv_shield_06",
+"pt": "Especialização em Escudo"
+},
+"spell:20174": {
+"en": "Guardian's Favor",
+"ic": "spell_holy_sealofprotection",
+"pt": "Estima do Guardião"
+},
+"spell:20177": {
+"en": "Reckoning",
+"ic": "spell_holy_blessingofstrength",
+"pt": "Ajuste de Contas"
+},
+"spell:20189": {
+"en": "Precision",
+"ic": "ability_rogue_ambush",
+"pt": "Precisão"
+},
+"spell:20205": {
+"en": "Spiritual Focus",
+"ic": "spell_arcane_blink",
+"pt": "Foco Espiritual"
+},
+"spell:20210": {
+"en": "Illumination",
+"ic": "spell_holy_greaterheal",
+"pt": "Iluminação"
+},
+"spell:20216": {
+"en": "Divine Favor",
+"ic": "spell_holy_heal",
+"pt": "Favorecimento Divino"
+},
+"spell:20224": {
+"en": "Improved Seals",
+"ic": "ability_thunderbolt",
+"pt": "Selos Aprimorados"
+},
+"spell:20237": {
+"en": "Healing Light",
+"ic": "spell_holy_holybolt",
+"pt": "Luz Curativa"
+},
+"spell:20240": {
+"en": "Retaliation",
+"ic": "ability_warrior_challange",
+"pt": "Retaliação"
+},
+"spell:20257": {
+"en": "Divine Intellect",
+"ic": "spell_nature_sleep",
+"pt": "Intelecto Divino"
+},
+"spell:20262": {
+"en": "Divine Strength",
+"ic": "ability_golemthunderclap",
+"pt": "Força Divina"
+},
+"spell:20375": {
+"en": "Seal of Command",
+"ic": "ability_warrior_innerrage",
+"pt": "Selo de Comando"
+},
+"spell:20414": {
+"en": "Judgement of Fury",
+"ic": "spell_holy_retributionaura",
+"pt": "Julgamento da Fúria"
+},
+"spell:20418": {
+"en": "Seal of Fury",
+"ic": "spell_holy_retributionaura",
+"pt": "Selo da Fúria"
+},
+"spell:20424": {
+"en": "Seal of Command",
+"ic": "ability_warrior_innerrage",
+"pt": "Selo de Comando"
+},
+"spell:20468": {
+"en": "Improved Righteous Fury",
+"ic": "spell_holy_sealoffury",
+"pt": "Fúria Íntegra Aprimorada"
+},
+"spell:20487": {
+"en": "Improved Hammer of Justice",
+"ic": "spell_holy_sealofmight",
+"pt": "Martelo da Justiça Aprimorado"
+},
+"spell:20500": {
+"en": "Improved Berserker Rage",
+"ic": "spell_nature_ancestralguardian",
+"pt": "Raiva Incontrolada Aprimorada"
+},
+"spell:20502": {
+"en": "Improved Execute",
+"ic": "inv_sword_48",
+"pt": "Executar Aprimorado"
+},
+"spell:20504": {
+"en": "Improved Intercept",
+"ic": "ability_rogue_sprint",
+"pt": "Interceptar Aprimorado"
+},
+"spell:20662": {
+"en": "Execute",
+"ic": "inv_sword_48",
+"pt": "Executar"
+},
+"spell:20711": {
+"en": "Spirit of Redemption",
+"ic": "inv_enchant_essenceeternallarge",
+"pt": "Espírito da Redenção"
+},
+"spell:20904": {
+"en": "Aimed Shot",
+"ic": "inv_spear_07",
+"pt": "Tiro Certo"
+},
+"spell:20925": {
+"en": "Holy Shield",
+"ic": "spell_holy_blessingofprotection",
+"pt": "Escudo Sagrado"
+},
+"spell:20968": {
+"en": "Judgement of Command",
+"ic": "ability_warrior_innerrage",
+"pt": "Julgamento de Comando"
+},
+"spell:21553": {
+"en": "Mortal Strike",
+"ic": "ability_warrior_savageblow",
+"pt": "Golpe Mortal"
+},
+"spell:22749": {
+"en": "Enchant Weapon - Spell Power",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Poder Mágico - Arma",
+"q": -1
+},
+"spell:22829": {
+"en": "Ferocious Bite",
+"ic": "ability_druid_ferociousbite",
+"pt": "Mordida Feroz"
+},
+"spell:22844": {
+"en": "Arcanum of Focus",
+"ic": "temp",
+"pt": "Arcano de Concentração",
+"q": -1
+},
+"spell:23584": {
+"en": "Dual Wield Specialization",
+"ic": "ability_dualwield",
+"pt": "Especialização em Duas Armas"
+},
+"spell:23785": {
+"en": "Master Demonologist",
+"ic": "spell_shadow_shadowpact",
+"pt": "Mestre Demonologista"
+},
+"spell:23799": {
+"en": "Enchant Weapon - Strength",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento de Força - Arma",
+"q": -1
+},
+"spell:23800": {
+"en": "Enchant Weapon - Agility",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento de Agilidade - Arma",
+"q": -1
+},
+"spell:23802": {
+"en": "Enchant Bracer - Healing Power",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento de Poder de Cura – Braçadeiras",
+"q": -1
+},
+"spell:23881": {
+"en": "Bloodthirst",
+"ic": "spell_nature_bloodlust",
+"pt": "Sede de Sangue"
+},
+"spell:23894": {
+"en": "Bloodthirst",
+"ic": "spell_nature_bloodlust",
+"pt": "Sede de Sangue"
+},
+"spell:23922": {
+"en": "Shield Slam",
+"ic": "inv_shield_05",
+"pt": "Escudada"
+},
+"spell:23925": {
+"en": "Shield Slam",
+"ic": "inv_shield_05",
+"pt": "Escudada"
+},
+"spell:24239": {
+"en": "Hammer of Wrath",
+"ic": "ability_thunderclap",
+"pt": "Martelo da Ira"
+},
+"spell:24293": {
+"en": "Improved Tracking",
+"ic": "inv_misc_head_dragon_black",
+"pt": "Rastreamento Aprimorado"
+},
+"spell:24443": {
+"en": "Improved Revive Pet",
+"ic": "ability_hunter_beastsoothe",
+"pt": "Reviver Ajudante Aprimorado"
+},
+"spell:24858": {
+"en": "Moonkin Form",
+"ic": "spell_nature_forceofnature",
+"pt": "Forma de Luniscante"
+},
+"spell:24968": {
+"en": "Tranquil Spirit",
+"ic": "spell_holy_elunesgrace",
+"pt": "Espírito Tranquilo"
+},
+"spell:24977": {
+"en": "Insect Swarm",
+"ic": "spell_nature_insectswarm",
+"pt": "Nuvem de Insetos"
+},
+"spell:25074": {
+"en": "Enchant Gloves - Frost Power",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento de Poder Gélido – Luvas",
+"q": -1
+},
+"spell:25080": {
+"en": "Enchant Gloves - Superior Agility",
+"ic": "inv_enchant_formulasuperior_01",
+"pt": "Encantamento Superior de Agilidade – Luvas",
+"q": -1
+},
+"spell:25713": {
+"en": "Seal of Righteousness",
+"ic": "ability_thunderbolt",
+"pt": "Selo da Retidão"
+},
+"spell:25902": {
+"en": "Holy Shock",
+"ic": "spell_holy_searinglight",
+"pt": "Choque Sagrado"
+},
+"spell:25903": {
+"en": "Holy Shock",
+"ic": "spell_holy_searinglight",
+"pt": "Choque Sagrado"
+},
+"spell:25956": {
+"en": "Improved Judgement",
+"ic": "spell_holy_righteousfury",
+"pt": "Julgamento Aprimorado"
+},
+"spell:26022": {
+"en": "Pursuit of Justice",
+"ic": "spell_holy_persuitofjustice",
+"pt": "Busca de Justiça"
+},
+"spell:2643": {
+"en": "Multi-Shot",
+"ic": "ability_upgrademoonglaive",
+"pt": "Tiro Múltiplo"
+},
+"spell:27655": {
+"en": "Flame Lash",
+"ic": "spell_fire_flameshock",
+"pt": "Açoite Flamejante"
+},
+"spell:27789": {
+"en": "Holy Reach",
+"ic": "spell_holy_purify",
+"pt": "Alcance Sagrado"
+},
+"spell:27811": {
+"en": "Blessed Recovery",
+"ic": "spell_holy_blessedrecovery",
+"pt": "Recuperação Abençoada"
+},
+"spell:27837": {
+"en": "Enchant 2H Weapon - Agility",
+"ic": "inv_misc_note_01",
+"pt": "Encantamento de Agilidade - Arma de 2M",
+"q": -1
+},
+"spell:27900": {
+"en": "Spell Warding",
+"ic": "spell_holy_spellwarding",
+"pt": "Proteção contra Feitiços"
+},
+"spell:28574": {
+"en": "Arcane Resilience",
+"ic": "spell_arcane_arcaneresilience",
+"pt": "Resiliência Arcana"
+},
+"spell:28996": {
+"en": "Elemental Warding",
+"ic": "spell_nature_spiritarmor",
+"pt": "Proteção Elemental"
+},
+"spell:28999": {
+"en": "Elemental Reach",
+"ic": "spell_nature_stormreach",
+"pt": "Alcance Elemental"
+},
+"spell:29062": {
+"en": "Eye of the Storm",
+"ic": "spell_nature_eyeofthestorm",
+"pt": "Olho da Tormenta"
+},
+"spell:29074": {
+"en": "Master of Elements",
+"ic": "spell_fire_masterofelements",
+"pt": "Domínio dos Elementos"
+},
+"spell:29187": {
+"en": "Natural Grace",
+"ic": "spell_nature_healingtouch",
+"pt": "Graça Natural"
+},
+"spell:29206": {
+"en": "Healing Way",
+"ic": "spell_nature_healingway",
+"pt": "Caminho da Cura"
+},
+"spell:29438": {
+"en": "Precision",
+"ic": "spell_ice_magicdamage",
+"pt": "Precisão"
+},
+"spell:29441": {
+"en": "Magic Absorption",
+"ic": "spell_nature_astralrecalgroup",
+"pt": "Absorção Mágica"
+},
+"spell:29787": {
+"en": "Focused Rage",
+"ic": "ability_warrior_focusedrage",
+"pt": "Raiva Concentrada"
+},
+"spell:30160": {
+"en": "Elemental Devastation",
+"ic": "spell_fire_elementaldevastation",
+"pt": "Devastação Elemental"
+},
+"spell:30812": {
+"en": "Mental Quickness",
+"ic": "spell_nature_sleep",
+"pt": "Rapidez Mental"
+},
+"spell:30894": {
+"en": "Heightened Senses",
+"ic": "ability_ambush",
+"pt": "Sentidos Aguçados"
+},
+"spell:30919": {
+"en": "Weapon Expertise",
+"ic": "spell_holy_blessingofstrength",
+"pt": "Aptidão com Arma"
+},
+"spell:350026": {
+"en": "Shadow Bolt",
+"ic": "spell_shadow_shadowbolt",
+"pt": "Seta Sombria"
+},
+"spell:399956": {
+"en": "Mutilate",
+"ic": "ability_rogue_deadlybrew",
+"pt": "Mutilar"
+},
+"spell:400574": {
+"en": "Arcane Blast",
+"ic": "spell_arcane_blast",
+"pt": "Impacto Arcano"
+},
+"spell:400588": {
+"en": "Missile Barrage",
+"ic": "ability_mage_missilebarrage",
+"pt": "Salva de Mísseis"
+},
+"spell:400624": {
+"en": "Heating Up",
+"ic": "spell_fire_firebolt",
+"pt": "Aquecendo"
+},
+"spell:400647": {
+"en": "Fingers of Frost",
+"ic": "ability_mage_wintersgrasp",
+"pt": "Dedos Glaciais"
+},
+"spell:401859": {
+"en": "Prayer of Mending",
+"ic": "spell_holy_prayerofmendingtga",
+"pt": "Prece da Recomposição"
+},
+"spell:402000": {
+"en": "Soul Warding",
+"ic": "spell_holy_pureofheart",
+"pt": "Proteção Anímica"
+},
+"spell:402174": {
+"en": "Penance",
+"ic": "spell_holy_penance",
+"pt": "Penitência"
+},
+"spell:403511": {
+"en": "Improved Drains",
+"ic": "spell_shadow_haunting",
+"pt": "Drenagens Aprimoradas"
+},
+"spell:407995": {
+"en": "Primal Bite",
+"ic": "ability_racial_cannibalize",
+"pt": "Mordida Primeva"
+},
+"spell:408120": {
+"en": "Wild Growth",
+"ic": "ability_druid_flourish",
+"pt": "Crescimento Silvestre"
+},
+"spell:408248": {
+"en": "Eclipse",
+"ic": "ability_druid_eclipse",
+"pt": "Eclipse"
+},
+"spell:408258": {
+"en": "Dreamstate",
+"ic": "ability_druid_dreamstate",
+"pt": "Estado Onírico"
+},
+"spell:408345": {
+"en": "Fire Nova",
+"ic": "spell_fire_sealoffire",
+"pt": "Nova de Fogo"
+},
+"spell:408438": {
+"en": "Lightning Overload",
+"ic": "spell_nature_lightningoverload",
+"pt": "Raios Sobrecarregados"
+},
+"spell:408498": {
+"en": "Maelstrom Weapon",
+"ic": "spell_shaman_maelstromweapon",
+"pt": "Arma da Voragem"
+},
+"spell:408510": {
+"en": "Water Shield",
+"ic": "ability_shaman_watershield",
+"pt": "Escudo de Água"
+},
+"spell:408521": {
+"en": "Riptide",
+"ic": "spell_nature_riptide",
+"pt": "Contracorrente"
+},
+"spell:412538": {
+"en": "Ignite",
+"ic": "spell_fire_incinerate",
+"pt": "Incendiar"
+},
+"spell:412609": {
+"en": "Deep Wound",
+"ic": "ability_backstab",
+"pt": "Ferida Profunda"
+},
+"spell:412732": {
+"en": "Demonic Knowledge",
+"ic": "spell_shadow_improvedvampiricembrace",
+"pt": "Conhecimento Demoníaco"
+},
+"spell:412751": {
+"en": "Fire and Brimstone",
+"ic": "spell_fire_meteorstorm",
+"pt": "Fogo e Enxofre"
+},
+"spell:412758": {
+"en": "Incinerate",
+"ic": "spell_fire_burnout",
+"pt": "Incinerar"
+},
+"spell:414647": {
+"en": "Lacerate",
+"ic": "ability_druid_lacerate",
+"pt": "Lacerar"
+},
+"spell:415140": {
+"en": "Mental Dexterity",
+"ic": "spell_nature_mentalquickness",
+"pt": "Destreza Mental"
+},
+"spell:415370": {
+"en": "Lone Wolf",
+"ic": "ability_mount_whitedirewolf",
+"pt": "Lobo Solitário"
+},
+"spell:415405": {
+"en": "Rapid Killing",
+"ic": "ability_hunter_rapidkilling",
+"pt": "Matança Veloz"
+},
+"spell:417051": {
+"en": "Natural Reaction",
+"ic": "ability_bullrush",
+"pt": "Reação Natural"
+},
+"spell:425280": {
+"en": "Renewed Hope",
+"ic": "spell_holy_holyprotection",
+"pt": "Esperança Renovada"
+},
+"spell:425336": {
+"en": "Rage of the Farseer",
+"ic": "spell_nature_bloodlust",
+"pt": "Fúria do Clarividente"
+},
+"spell:425464": {
+"en": "Demonic Pact",
+"ic": "inv_ability_soulharvesterwarlock_demonicsoul",
+"pt": "Pacto Demoníaco"
+},
+"spell:426065": {
+"en": "Infusion of Light",
+"ic": "ability_paladin_infusionoflight",
+"pt": "Infusão de Luz"
+},
+"spell:426316": {
+"en": "Shadow and Flame",
+"ic": "spell_fire_playingwithfire",
+"pt": "Sombra e Chama"
+},
+"spell:427712": {
+"en": "Pandemic",
+"ic": "spell_shadow_unstableaffliction_2",
+"pt": "Pandemia"
+},
+"spell:429144": {
+"en": "Purifying Power",
+"ic": "spell_holy_purifyingpower",
+"pt": "Poder Purificador"
+},
+"spell:431622": {
+"en": "Divine Aegis",
+"ic": "spell_holy_devineaegis",
+"pt": "Égide Divina"
+},
+"spell:431624": {
+"en": "Divine Aegis",
+"ic": "spell_holy_devineaegis",
+"pt": "Égide Divina"
+},
+"spell:437032": {
+"en": "Soul Harvest",
+"ic": "inv_elemental_primal_shadow",
+"pt": "Colheita de Almas"
+},
+"spell:439440": {
+"en": "Windfury Weapon",
+"ic": "spell_nature_cyclone",
+"pt": "Arma de Fúria dos Ventos"
+},
+"spell:440529": {
+"en": "Resourcefulness",
+"ic": "ability_hunter_resourcefulness",
+"pt": "Desenvoltura"
+},
+"spell:440870": {
+"en": "Decimation",
+"ic": "spell_fire_fireball02",
+"pt": "Dizimação"
+},
+"spell:456544": {
+"en": "Holy Shield",
+"ic": "spell_holy_blessingofprotection",
+"pt": "Escudo Sagrado"
+},
+"spell:5570": {
+"en": "Insect Swarm",
+"ic": "spell_nature_insectswarm",
+"pt": "Nuvem de Insetos"
+},
+"spell:5923": {
+"en": "Holy Power",
+"ic": "spell_holy_power",
+"pt": "Poder Sagrado"
+},
+"spell:603": {
+"en": "Bane of Doom",
+"ic": "spell_shadow_auraofdarkness",
+"pt": "Ruína do Destino"
+},
+"spell:6057": {
+"en": "Wand Specialization",
+"ic": "inv_wand_01",
+"pt": "Especialização em Varinha"
+},
+"spell:6063": {
+"en": "Heal",
+"ic": "spell_holy_heal02",
+"pt": "Cura"
+},
+"spell:6064": {
+"en": "Heal",
+"ic": "spell_holy_heal02",
+"pt": "Cura"
+},
+"spell:9452": {
+"en": "Vindication",
+"ic": "spell_holy_vindication",
+"pt": "Vindicação"
+},
+"spell:9453": {
+"en": "Unyielding Faith",
+"ic": "spell_holy_unyieldingfaith",
+"pt": "Fé Inabalável"
+},
+"spell:9799": {
+"en": "Eye for an Eye",
+"ic": "spell_holy_eyeforaneye",
+"pt": "Olho por Olho"
+},
+"spell:9830": {
+"en": "Shred",
+"ic": "spell_shadow_vampiricaura",
+"pt": "Despedaçar"
+},
+"spell:9835": {
+"en": "Moonfire",
+"ic": "spell_nature_starfall",
+"pt": "Fogo Lunar"
+},
+"spell:9876": {
+"en": "Starfire",
+"ic": "spell_arcane_starfire",
+"pt": "Fogo Estelar"
+},
+"spell:9881": {
+"en": "Maul",
+"ic": "ability_druid_maul",
+"pt": "Malho"
+},
+"spell:9896": {
+"en": "Rip",
+"ic": "ability_ghoulfrenzy",
+"pt": "Rasgar"
+},
+"spell:9904": {
+"en": "Rake",
+"ic": "ability_druid_disembowel",
+"pt": "Estraçalhar"
+},
+"spell:9910": {
+"en": "Thorns",
+"ic": "spell_nature_thorns",
+"pt": "Espinhos"
+},
+"spell:9912": {
+"en": "Wrath",
+"ic": "spell_nature_abolishmagic",
+"pt": "Ira"
+}
+}

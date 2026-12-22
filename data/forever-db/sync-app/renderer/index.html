@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src wss: ws://localhost:*; img-src 'self' data: blob:; media-src blob:">
+<title>ForeverDB Sync</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="bgimg" id="bgImg" hidden></div>
+<canvas id="fx" hidden aria-hidden="true"></canvas>
+<div class="shell">
+  <aside class="side">
+    <div class="brand drag">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><ellipse cx="16" cy="9" rx="10" ry="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9v7c0 2.3 4.5 4.2 10 4.2s10-1.900 10-4.200V9M6 16v7c0 2.300 4.500 4.200 10 4.200s10-1.900 10-4.200v-7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21.500 3.500l3 3-3 3" fill="none" stroke="#7ef0cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>FOREVERDB</b><span>Sync</span></div>
+    </div>
+    <nav id="nav">
+      <button data-page="dashboard" class="on"><i class="ic ic-grid"></i>Dashboard</button>
+      <button data-page="uploads"><i class="ic ic-up"></i>My uploads</button>
+      <button data-page="database"><i class="ic ic-db"></i>Database</button>
+      <button data-page="chat"><i class="ic ic-chat"></i>Chat <em id="navOnline"></em></button>
+      <button data-page="reports"><i class="ic ic-bug"></i>Bug reports <em id="navReports"></em><em class="count" id="navRepUnread" hidden></em></button>
+      <button data-page="messages"><i class="ic ic-mail"></i>Messages <em class="count" id="navMsgCount" hidden></em></button>
+      <button data-page="collectors" id="navCollectors" hidden><i class="ic ic-people"></i>Collectors <em id="navCollectorsOn"></em></button>
+      <button data-page="tickets" id="navTickets" hidden><i class="ic ic-ticket"></i>Bug tickets <em class="count" id="navTicketCount" hidden></em></button>
+      <button data-page="dev" id="navDev" hidden><i class="ic ic-dev"></i>Dev portal <em class="devdot">DEV</em></button>
+      <hr>
+      <button data-page="settings"><i class="ic ic-cog"></i>Settings <em class="dot" id="navUpd" hidden></em></button>
+      <button data-link="https://github.com/foreverfraddons/forever-db"><i class="ic ic-help"></i>Help</button>
+    </nav>
+    <div class="who">
+      <div class="avatar" id="avatar">?</div>
+      <div><b id="whoName">Collector</b><span id="whoSub">not connected</span></div>
+    </div>
+    <div class="credits">
+      <span>Made by <b>Fatedfr</b></span>
+      <span><button data-link="https://www.curseforge.com/wow/addons/forever-db">CurseForge</button><i>·</i><button data-link="https://github.com/foreverfraddons/forever-db">GitHub</button></span>
+    </div>
+  </aside>
+
+  <main>
+    <header class="top drag">
+      <h1 id="title">Dashboard</h1>
+      <div class="top-right nodrag">
+        <span class="pill" id="statusPill"><i></i><span class="clip"><span id="statusText">Starting ...</span></span></span>
+        <button class="btn update" id="updateBtn" hidden>Restart to update</button>
+        <button class="btn primary" id="syncBtn">Sync now</button>
+        <div class="notibtns" id="notiBtns">
+          <button id="wnBtn" aria-label="What's new" title="What's new in this version"><i class="ic ic-gift"></i><em class="wndot" id="wnDot" hidden></em></button>
+          <button id="bellBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" title="Notifications"><i class="ic ic-bell"></i><em class="bellcount" id="bellCount" hidden></em></button>
+        </div>
+        <div class="winbtns"><button data-win="min" aria-label="Minimise">&#x2013;</button><button data-win="max" aria-label="Maximise">&#x25A1;</button><button data-win="close" aria-label="Close">&#x2715;</button></div>
+      </div>
+    </header>
+    <div class="bellpanel" id="bellPanel" hidden role="dialog" aria-label="Notifications">
+      <div class="bellhead"><b>Notifications</b><button class="btn ghost" id="bellAll">Mark all read</button></div>
+      <div class="belllist" id="bellList"></div>
+    </div>
+    <div class="modal" id="wnModal" hidden role="dialog" aria-modal="true" aria-labelledby="wnTitle">
+      <div class="modalbox">
+        <div class="card-head"><h2 id="wnTitle">What's new</h2><button class="btn ghost" id="wnClose">Close</button></div>
+        <div class="wnlist" id="wnList"></div>
+      </div>
+    </div>
+    <div class="updbar" id="updBar" hidden role="status">
+      <span class="updicon" aria-hidden="true">&#x2191;</span>
+      <div><b id="updTitle">An update is ready</b><span id="updText">Restart ForeverDB Sync to finish installing it.</span></div>
+      <button class="btn dark" id="updNow">Restart now</button><button class="btn plain" id="updLater">Later</button>
+    </div>
+    <div class="demo" id="demo" hidden>Preview with made-up sample data - not real numbers</div>
+
+    <section class="page" id="page-dashboard">
+      <div class="notice" id="setupNotice" hidden></div>
+      <div class="notice bugbar" id="bugBar" hidden><span id="bugBarText"></span><button class="btn primary" id="bugBarSend">Send now</button></div>
+      <div class="addonbar" id="addonBar">
+        <i class="light" id="addonLight" aria-hidden="true"></i>
+        <div><b id="addonTitle">ForeverDB addon</b><span id="addonText">Checking ...</span></div>
+        <button class="btn primary" id="addonAct" hidden>Update</button>
+      </div>
+      <div class="row r1">
+        <div class="tiles">
+          <div class="tile hero"><span>Entries you sent</span><b id="tEntries">0</b><em id="tEntriesSub"></em></div>
+          <div class="tile"><span>Syncs</span><b id="tSyncs">0</b><em id="tSyncsSub"></em></div>
+          <div class="tile"><span>Your share of player data</span><b id="tShare">-</b><em id="tShareSub"></em></div>
+          <div class="tile"><span>Waiting to send</span><b id="tWaiting">0</b><em id="tWaitingSub"></em></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-head"><h2>Entries sent per day</h2>
+            <div class="legend"><span><i class="sw s-all"></i>All collectors</span><span><i class="sw s-you"></i>You</span></div></div>
+          <div class="chart" id="chart"></div>
+        </div>
+      </div>
+      <div class="row r2">
+        <div class="card">
+          <div class="card-head"><h2>Recent uploads</h2><button class="btn ghost" data-go="uploads">See all</button></div>
+          <table class="tbl" id="recentTbl"><thead><tr><th>When</th><th>Batch</th><th class="num">New entries</th><th>What</th><th>Result</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="card chat-card">
+          <div class="card-head"><h2>Chat</h2><span class="muted" id="chatOnline"></span></div>
+          <div class="chat-log" id="chatLogMini"></div>
+          <form class="chat-form" data-chat><input maxlength="300" placeholder="Say something to other collectors ..." aria-label="Chat message"><button class="btn primary" type="submit">Send</button></form>
+        </div>
+      </div>
+      <div class="row r3">
+        <div class="card">
+          <div class="card-head"><h2>The database, all time</h2><button class="btn ghost" data-go="database">Browse tables</button></div>
+          <div class="life">
+            <div><b id="lTotal">-</b><span>entries in ForeverDB</span></div>
+            <div><b id="lTables">-</b><span>tables</span></div>
+            <div><b id="lPlayers">-</b><span>entries sent by players</span></div>
+            <div><b id="lUsers">-</b><span>collectors with the app</span></div>
+          </div>
+          <div class="bars" id="tableBars"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Top collectors</h2></div>
+          <ol class="board" id="board"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-uploads" hidden>
+      <div class="row r-split">
+        <div class="card">
+          <div class="card-head"><h2>On this PC</h2></div>
+          <div id="batches"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>What you sent, by table</h2></div>
+          <div class="bars" id="myBars"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Upload history</h2><span class="muted" id="histCount"></span></div>
+        <table class="tbl" id="histTbl"><thead><tr><th>When</th><th>Batch</th><th class="num">New entries</th><th class="num">Size</th><th>What</th><th>Result</th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section class="page" id="page-database" hidden>
+      <div class="dbwrap">
+        <div class="card dblist">
+          <div class="card-head"><h2>Tables</h2><span class="muted" id="dbBuild"></span></div>
+          <input class="in" id="tableSearch" placeholder="Find a table ..." aria-label="Find a table">
+          <div class="tlist" id="tlist"></div>
+        </div>
+        <div class="card dbview">
+          <div class="card-head"><h2 id="dbTitle">Pick a table</h2><span class="muted" id="dbAbout"></span></div>
+          <div class="filters">
+            <input class="in grow" id="rowSearch" placeholder="Search by id, name or anything in a row ..." aria-label="Search rows">
+            <select class="in" id="rowKind" aria-label="Kind" hidden><option value="">Creatures and objects</option><option value="c">Creatures only</option><option value="o">Objects only</option></select>
+            <input class="in small" id="rowMin" type="number" placeholder="Id from" aria-label="Lowest id">
+            <input class="in small" id="rowMax" type="number" placeholder="Id to" aria-label="Highest id">
+            <select class="in" id="rowSort" aria-label="Sort"><option value="key">Sort by id</option><option value="key-d">Id, highest first</option><option value="name">Sort by name</option><option value="name-d">Name, Z to A</option></select>
+          </div>
+          <div class="tscroll"><table class="tbl" id="rowsTbl"><thead><tr><th>Id</th><th>Name</th><th>Data</th></tr></thead><tbody></tbody></table></div>
+          <div class="pager"><span class="muted" id="rowCount"></span><span><button class="btn ghost" id="prevPage">Previous</button><button class="btn ghost" id="nextPage">Next</button></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-chat" hidden>
+      <div class="card chat-full">
+        <div class="card-head"><h2>Collectors' chatroom</h2><span class="muted" id="chatOnline2"></span></div>
+        <div class="chat-log" id="chatLog"></div>
+        <form class="chat-form" data-chat><input maxlength="300" placeholder="Say something to other collectors ..." aria-label="Chat message"><button class="btn primary" type="submit">Send</button></form>
+      </div>
+    </section>
+
+    <section class="page" id="page-settings" hidden>
+      <div class="card set">
+        <h2>Game</h2>
+        <div class="setrow"><div><b>WoW: Forever folder</b><span id="sPath" class="muted"></span></div><button class="btn" id="pickBtn">Choose folder</button></div>
+        <div class="setrow"><div><b>Collector addon</b><span id="sCollector" class="muted"></span></div></div>
+        <div class="setrow"><div><b>ForeverDB addon</b><span id="sAddon" class="muted"></span></div><button class="btn" id="addonBtn">Check now</button></div>
+        <label class="setrow"><div><b>Keep the ForeverDB addon up to date</b><span class="muted">While this app runs it looks for a newly published ForeverDB every 30 seconds and installs it into your AddOns folder. Type /reload in game to use the new one.</span></div><input type="checkbox" class="sw-in" id="sAddonAuto"></label>
+      </div>
+      <div class="card set">
+        <h2>Look</h2>
+        <div class="setrow"><div><b>Theme</b><span class="muted">Colours after places in WoW: Forever.</span></div><div class="themes" id="themes"></div></div>
+        <div class="setrow"><div><b>Animated background</b><span class="muted">A quiet moving scene behind the pages.</span></div>
+          <select class="in" id="sFx"><option value="none">None</option><option value="fireflies">Fireflies</option><option value="embers">Embers</option><option value="snow">Snowfall</option><option value="starlight">Starlight</option></select></div>
+        <div class="setrow"><div><b>Background picture</b><span class="muted" id="bgName">Use one of your own in-game screenshots, or any picture on this PC.</span></div>
+          <span class="inline"><button class="btn" id="bgShots">My screenshots</button><button class="btn" id="bgFile">Choose a file</button><button class="btn ghost" id="bgNone">None</button></span></div>
+        <div class="shots" id="shots" hidden></div>
+        <div class="setrow" id="dimRow" hidden><div><b>Darken the picture</b><span class="muted">So text stays easy to read.</span></div><input type="range" id="sDim" min="30" max="90" step="5" aria-label="Darken the picture"></div>
+      </div>
+      <div class="card set">
+        <h2>Syncing</h2>
+        <div class="setrow"><div><b>Send automatically every</b><span class="muted">Also sends a few seconds after you log out or /reload.</span></div>
+          <select class="in" id="sEvery"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">hour</option><option value="180">3 hours</option><option value="720">12 hours</option></select></div>
+        <label class="setrow"><div><b>Clear recorded data after sending</b><span class="muted">Once a batch has arrived, the collector drops it at your next login and starts a fresh one. Nothing is sent twice either way.</span></div><input type="checkbox" class="sw-in" id="sClear"></label>
+        <label class="setrow"><div><b>Start with Windows</b><span class="muted">Runs quietly in the tray.</span></div><input type="checkbox" class="sw-in" id="sStart"></label>
+        <label class="setrow"><div><b>Keep running when I close the window</b><span class="muted">Right-click the tray icon to quit.</span></div><input type="checkbox" class="sw-in" id="sTray"></label>
+      </div>
+      <div class="card set">
+        <h2>You</h2>
+        <div class="setrow"><div><b>Name in chat and on the board</b><span class="muted" id="nickMsg">3 to 16 letters or numbers. No account needed.</span></div>
+          <form id="nickForm" class="inline"><input class="in" id="sNick" maxlength="16" aria-label="Name"><button class="btn" type="submit">Save</button></form></div>
+        <div class="setrow"><div><b>What is sent</b><span class="muted">Game data the collector noted: loot, vendors, quests, NPCs, items and map spots. While the app is open it also tells the ForeverDB developer whether the game is running, when you last played, your game and app versions and your list of installed addons (to help with support). Never your character or account name, chat or settings. A bug report you make with /bug also carries what you wrote, its screenshots, your addon list, recent Lua errors and where you were - your character name only if you tick that box.</span></div></div>
+        <div class="setrow"><div><b>Credits</b><span class="muted">ForeverDB and ForeverDB Sync are made by Fatedfr. The database's sources and their licences are listed on the GitHub page.</span></div>
+          <span class="inline"><button class="btn" data-link="https://www.curseforge.com/wow/addons/forever-db">CurseForge</button><button class="btn" data-link="https://github.com/foreverfraddons/forever-db">GitHub</button></span></div>
+        <div class="setrow"><div><b>Version</b><span class="muted" id="sVersion"></span></div><button class="btn" id="updCheck">Check for updates</button></div>
+        <label class="setrow"><div><b>Download updates automatically</b><span class="muted">New versions come from the forever-db releases on GitHub. You choose when to restart.</span></div><input type="checkbox" class="sw-in" id="sAuto"></label>
+      </div>
+    </section>
+    <section class="page" id="page-reports" hidden>
+      <div class="card how">
+        <div class="howbug"><span class="bugmark" aria-hidden="true"><i class="ic ic-bug"></i></span>
+          <div><h2>Found a bug in one of Fatedfr's addons?</h2>
+          <p class="muted">Type <code>/bug</code> in game (or <code>/bugreport</code>). Pick the addon, say what happened, add a screenshot if it helps, then <code>/reload</code> - this app sends it a few seconds later. Your report, its status and any reply from the developer show up here.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Waiting to send</h2><span class="muted" id="repWaitNote"></span><button class="btn primary" id="repSendNow" hidden>Send now</button></div>
+        <div id="repWaiting"></div>
+      </div>
+      <div class="repwrap">
+        <div class="card">
+          <div class="card-head"><h2>Your reports</h2><span class="inline"><span class="muted" id="repMineAt"></span><button class="btn ghost" id="repRefresh">Refresh</button></span></div>
+          <div id="repMine"></div>
+        </div>
+        <div class="card thread" id="repThread"><div class="empty">Pick one of your reports to see its conversation with the developer.</div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-messages" hidden>
+      <div class="msgwrap" id="msgWrap">
+        <div class="card msglist" id="msgListCard" hidden>
+          <div class="card-head"><h2>Conversations</h2><span class="muted" id="msgListAt"></span></div>
+          <div class="msgrows" id="msgRows"></div>
+        </div>
+        <div class="card thread" id="msgView"><div class="empty">Loading ...</div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-collectors" hidden>
+      <div class="coltiles" id="colTiles"></div>
+      <div class="colwrap">
+        <div class="card collist">
+          <div class="card-head"><h2>Collectors</h2><span class="muted" id="colAt"></span></div>
+          <div class="filters">
+            <select class="in" id="colFilter" aria-label="Which collectors">
+              <option value="all">Everyone</option><option value="online">App open</option><option value="playing">Playing now</option>
+              <option value="today">Active today</option><option value="week">Active this week</option>
+            </select>
+            <input class="in grow" id="colSearch" placeholder="Search name or version ..." aria-label="Search collectors">
+          </div>
+          <div class="colrows" id="colRows"></div>
+          <div class="tixfoot"><button class="btn ghost" id="colOverview">Overview</button><span class="muted">Only you see this page.</span></div>
+        </div>
+        <div class="card colview" id="colView"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-tickets" hidden>
+      <div class="tixwrap">
+        <div class="card tixlist">
+          <div class="card-head"><h2>Tickets</h2><span class="muted" id="tixCounts"></span></div>
+          <div class="filters">
+            <select class="in" id="tixStatus" aria-label="Which tickets">
+              <option value="open">Open</option><option value="new">New</option><option value="looking">Looking into it</option><option value="fixing">Being fixed</option>
+              <option value="need-info">Need more info</option><option value="fixed">Fixed</option><option value="wontfix">Won't fix</option><option value="duplicate">Duplicate</option><option value="">All</option>
+            </select>
+            <input class="in grow" id="tixSearch" placeholder="Search title, addon, player ..." aria-label="Search tickets">
+          </div>
+          <div class="tixrows" id="tixRows"></div>
+          <div class="tixfoot"><button class="btn" id="tixExportAll" title="Writes every open ticket to Documents\ForeverDB Bug Tickets and copies the list - it does not send them to a chat">Export all open (files only)</button><span class="muted" id="tixMsg"></span></div>
+        </div>
+        <div class="card tixview" id="tixView"><div class="empty">Pick a ticket on the left.</div></div>
+      </div>
+      <div class="lightbox" id="lightbox" hidden><img id="lightImg" alt="Screenshot, full size"><button class="btn" id="lightClose">Close</button></div>
+    </section>
+
+    <section class="page" id="page-dev" hidden>
+      <div class="card devlock" id="devLock">
+        <div class="devbadge">DEV</div>
+        <h2>Dev portal</h2>
+        <p class="muted">For testers only. Sign in once with the name and password you were given - this PC then stays unlocked.</p>
+        <form id="devForm" autocomplete="off">
+          <input class="in" id="devName" placeholder="Name" aria-label="Name" autocomplete="off" spellcheck="false">
+          <input class="in" id="devPass" type="password" placeholder="Password" aria-label="Password" autocomplete="off">
+          <button class="btn primary" type="submit" id="devGo">Unlock</button>
+        </form>
+        <p class="muted" id="devMsg"></p>
+      </div>
+      <div id="devOpen" hidden>
+        <div class="devhead"><div><span class="devbadge">DEV</span> Signed in as <b id="devWho"></b> <span class="muted" id="devApp"></span></div><span class="muted" id="devStatus"></span><button class="btn ghost" id="devRefresh" title="The page also refreshes by itself every 30 seconds">Refresh now</button></div>
+        <div class="howto">
+          <div><b>1</b><span>Press <em>Get the newest test update</em> on the addon you're testing.</span></div>
+          <div><b>2</b><span>Type <em>/reload</em> in game.</span></div>
+          <div><b>3</b><span>Done testing? <em>Back to the release version</em> puts the CurseForge one back.</span></div>
+        </div>
+        <div id="devRepos"></div>
+      </div>
+      <div class="card ownercard" id="ownerCard">
+        <div class="card-head"><h2>Bug tickets <span class="ownbadge">OWNER</span></h2></div>
+        <div id="ownerLocked">
+          <p class="muted">Only for the addons' owner. Unlock this PC once with your admin key (the one your dev admin tool uses) - it isn't kept on this PC; the server remembers this PC instead. A "Bug tickets" tab then shows in the sidebar.</p>
+          <form id="ownerForm" class="inline" autocomplete="off"><input class="in grow" id="ownerKey" type="password" placeholder="Admin key" aria-label="Admin key" autocomplete="off"><button class="btn primary" type="submit" id="ownerGo">Unlock bug tickets</button></form>
+        </div>
+        <div id="ownerOpen" hidden>
+          <p class="muted">This PC is unlocked: new bug reports arrive in the "Bug tickets" tab, with a Windows notification.</p>
+          <span class="inline"><button class="btn" data-go="tickets">Open bug tickets</button><button class="btn ghost" id="ownerOut">Lock this PC</button></span>
+        </div>
+        <p class="muted" id="ownerMsg"></p>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script src="demo.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+<script src="talk.js"></script>
+</body>
+</html>

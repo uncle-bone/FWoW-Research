@@ -1,0 +1,708 @@
+import type { FightData, Report } from '../types';
+import type { GearItem, PlayerPrep, PlayerStats, PullAura } from '../wcl/api';
+import { raidBuffsAtPull, type BuffProof, type EarlierBuff } from './raidBuffs';
+import { guideFor, versionOf, type Guides } from './gameVersion';
+import { ITEM_BY_NAME, ITEM_BY_SPELL, ITEM_ICON, itemName } from './itemIds';
+
+// Everything here is inferred from names and spell IDs, because Warcraft Logs'
+// API does not say which auras are consumables (its site keeps that table to
+// itself). Item choices follow Wowhead's WoW: Forever consumables guide
+// (patch 1.60.1): https://www.wowhead.com/forever/guide/consumables-elixirs-stacking-overview-guide
+
+// ---------- Role groups ----------
+export type Group = 'tank' | 'melee' | 'ranged' | 'healer';
+export const GROUPS: { key: Group; label: string }[] = [
+  { key: 'tank', label: 'Tanks' },
+  { key: 'melee', label: 'Melee' },
+  { key: 'ranged', label: 'Ranged' },
+  { key: 'healer', label: 'Healers' },
+];
+
+const MELEE_CLASSES = new Set(['Warrior', 'Rogue', 'DeathKnight', 'DemonHunter', 'Monk']);
+const MELEE_SPECS = new Set(['Retribution', 'Enhancement', 'Feral', 'Guardian', 'Survival']);
+
+export function groupOf(p: PlayerPrep): Group {
+  if (p.role === 'tank') return 'tank';
+  if (p.role === 'healer') return 'healer';
+  if (MELEE_CLASSES.has(p.className) || (p.spec && MELEE_SPECS.has(p.spec))) return 'melee';
+  return 'ranged';
+}
+
+/** What a player wants from consumables: finer than the role group. */
+export type Profile = 'tank' | 'physical' | 'hybrid' | 'hunter' | 'caster' | 'healer';
+
+export function profileOf(p: PlayerPrep): Profile {
+  if (p.role === 'tank') return 'tank';
+  if (p.role === 'healer') return 'healer';
+  if (p.className === 'Hunter') return 'hunter';
+  if (p.spec === 'Retribution' || p.spec === 'Enhancement') return 'hybrid';
+  if (groupOf(p) === 'melee') return 'physical';
+  return 'caster';
+}
+
+const MANA_USERS = (p: PlayerPrep) => !['Warrior', 'Rogue', 'DeathKnight', 'DemonHunter'].includes(p.className) && !(p.className === 'Druid' && p.role === 'tank');
+
+// ---------- Consumable catalog ----------
+export type Column = 'flask' | 'elixir' | 'food' | 'extra' | 'weapon' | 'potion';
+export const COLUMNS: { key: Column; label: string }[] = [
+  { key: 'flask', label: 'Flask' },
+  { key: 'elixir', label: 'Elixirs' },
+  { key: 'food', label: 'Food and drink' },
+  { key: 'extra', label: 'Other buffs' },
+  { key: 'weapon', label: 'Weapon' },
+  { key: 'potion', label: 'Potions and runes' },
+];
+
+/** Elixir stat groups: only the strongest elixir of each group counts. */
+export const ELIXIR_GROUPS: Record<string, string> = {
+  str: 'Strength',
+  agi: 'Agility',
+  crit: '2% crit',
+  ap: 'Attack power',
+  sp: 'Spell power',
+  heal: 'Healing',
+  int: 'Intellect',
+  health: 'Max health',
+  armor: 'Armor',
+  mregen: 'Mana regen',
+  hregen: 'Health regen',
+  shadow: 'Shadow damage',
+  fire: 'Fire damage',
+  frost: 'Frost damage',
+  nature: 'Nature damage',
+};
+
+export interface Item {
+  key: string;
+  name: string;
+  /** One short line on what it does. */
+  note: string;
+  column: Column;
+  icon?: string;
+  /** Elixir stat groups it fills. */
+  groups?: string[];
+  /** Matches the buff name the game logs (buff items only). */
+  re?: RegExp;
+}
+
+const I = (key: string, name: string, column: Column, note: string, re?: RegExp, icon?: string, groups?: string[]): Item => ({ key, name, column, note, re, icon, groups });
+
+export const ITEMS: Item[] = [
+  // Flasks (2 hours, persist through death)
+  I('titans', 'Flask of the Titans', 'flask', '+400 max health. Tanks and melee.', /^flask of the titans$/i, 'inv_potion_62'),
+  I('supreme', 'Flask of Supreme Power', 'flask', '+150 spell damage. Casters and Retribution.', /^(flask of )?supreme power$/i, 'inv_potion_41'),
+  I('wisdom', 'Flask of Distilled Wisdom', 'flask', '+2000 max mana. Healers.', /^(flask of )?distilled wisdom$/i, 'inv_potion_97'),
+  I('chromatic', 'Flask of Chromatic Resistance', 'flask', '+25 to all resistances. Tanks, magic-heavy fights.', /^(flask of )?chromatic resistance$/i, 'inv_potion_48'),
+  I('petrify', 'Flask of Petrification', 'flask', 'Immune to damage but cannot act. Niche.', /^(flask of )?petrification$/i, 'inv_potion_26'),
+  I('nat-acc', 'Flask of Natural Accuracy', 'flask', '+30 Stamina and hit in Hyjal and Barrow Deeps. Casters, hunters.', /natural accuracy/i),
+  I('nat-agg', 'Flask of Natural Aggression', 'flask', '+30 Stamina and 2% crit in Hyjal and Barrow Deeps. Healers, hunters.', /natural aggression/i),
+  I('nat-pre', 'Flask of Natural Precision', 'flask', '+30 Stamina and expertise in Hyjal and Barrow Deeps. Melee only.', /natural precision/i),
+  I('nat-swi', 'Flask of Natural Swiftness', 'flask', '+30 Stamina and 2% haste in Hyjal and Barrow Deeps. Healers, casters.', /natural swiftness/i),
+
+  // Elixirs and juju (one per stat group)
+  I('juju-power', 'Juju Power', 'elixir', '+30 Strength. Overwrites Elixir of Greater Strength.', /^juju power$/i, 'inv_misc_monsterscales_11', ['str']),
+  I('giants', 'Elixir of Greater Strength', 'elixir', '+25 Strength.', /^(greater strength|elixir of giants)$/i, 'inv_potion_61', ['str']),
+  I('grizzly', 'Elixir of the Grizzly', 'elixir', 'Strength and 2% crit (only one elixir crit bonus counts).', /grizzly/i, undefined, ['str', 'crit']),
+  I('mongoose', 'Elixir of the Mongoose', 'elixir', '+25 Agility and 2% crit.', /^elixir of the mongoose$/i, 'inv_potion_32', ['agi', 'crit']),
+  I('greater-agi', 'Elixir of Greater Agility', 'elixir', '+25 Agility.', /^greater agility$|^elixir of greater agility$/i, 'inv_potion_94', ['agi']),
+  I('juju-might', 'Juju Might', 'elixir', '+40 attack power.', /^juju might$/i, 'inv_misc_monsterscales_07', ['ap']),
+  I('firewater', 'Winterfall Firewater', 'elixir', '+35 attack power.', /^winterfall firewater$/i, 'inv_potion_92', ['ap']),
+  I('distilled-fw', 'Distilled Firewater', 'elixir', 'Attack power.', /^distilled firewater$/i, undefined, ['ap']),
+  I('arcane', 'Greater Arcane Elixir', 'elixir', '+35 spell damage.', /arcane elixir$/i, 'inv_potion_25', ['sp']),
+  I('cleric', "Greater Cleric's Elixir", 'elixir', 'More healing. The only elixir that raises healing directly.', /cleric's elixir/i, undefined, ['heal']),
+  I('owl', 'Elixir of the Owl', 'elixir', '2% spell crit, plus a stat.', /^elixir of the owl$/i, undefined, ['crit']),
+  I('sages', 'Elixir of Sages', 'elixir', '2% crit, plus a stat.', /^elixir of (the )?sages$/i, undefined, ['crit']),
+  I('whale', 'Elixir of the Whale', 'elixir', '2% crit, plus a stat.', /^elixir of the whale$/i, undefined, ['crit']),
+  I('intellect', 'Elixir of Greater Intellect', 'elixir', 'Intellect. Does not stack with Arcane Intellect.', /^greater intellect$|^elixir of (greater )?intellect$/i, undefined, ['int']),
+  I('phalanx', 'Elixir of the Phalanx', 'elixir', 'Max health and armor (fills both groups).', /phalanx/i, undefined, ['health', 'armor']),
+  I('greater-fort', 'Elixir of Greater Fortitude', 'elixir', 'Raises max health.', /^elixir of greater fortitude$/i, undefined, ['health']),
+  I('fortitude', 'Elixir of Fortitude', 'elixir', '+120 max health.', /^health ii$|^elixir of fortitude$/i, 'inv_potion_44', ['health']),
+  I('defense', 'Elixir of Greater Defense', 'elixir', '+450 armor.', /^greater armor$|^elixir of (superior|greater) defense$/i, 'inv_potion_66', ['armor']),
+  I('mageblood', 'Mageblood Elixir', 'elixir', 'Mana every 5 seconds.', /mageblood|^mana regeneration$/i, 'inv_potion_45', ['mregen']),
+  I('trolls', "Troll's Blood Elixir", 'elixir', 'Health every 5 seconds.', /troll's blood/i, undefined, ['hregen']),
+  I('wicked', 'Elixir of Wicked Regeneration', 'elixir', 'Health and mana regen.', /wicked regeneration/i, undefined, ['mregen', 'hregen']),
+  I('shadow-power', 'Elixir of Shadow Power', 'elixir', '+40 shadow damage.', /^shadow power$/i, 'inv_potion_46', ['shadow']),
+  I('fire-power', 'Elixir of Fire Power', 'elixir', 'Fire damage. Also boosts Dragonbreath Chili.', /^(greater )?fire ?power$|^elixir of holy power$/i, 'inv_potion_60', ['fire']),
+  I('frost-power', 'Elixir of Frost Power', 'elixir', '+15 frost damage.', /^frost power$/i, 'inv_potion_03', ['frost']),
+  I('nature-power', 'Elixir of Nature Power', 'elixir', 'Nature damage. New in WoW: Forever.', /^elixir of nature power$/i, undefined, ['nature']),
+  I('minor-force', 'Elixir of Minor Force', 'elixir', 'Physical damage.', /minor force|bogling root/i),
+
+  // Food and drink
+  I('well-fed', 'Well Fed food', 'food', 'One Well Fed buff at a time. The log does not say which food.', /^well fed$/i),
+  I('chili', 'Dragonbreath Chili', 'food', 'Fire proc that scales with spell power. Stacks with Well Fed. Tanks, Retribution, Enhancement.', /dragonbreath chili/i),
+  I('rumsey', 'Rumsey Rum Black Label', 'food', '+15 Stamina. Alcohol: stacks with food and elixirs.', /rumsey rum/i, 'inv_drink_04'),
+  I('kreeg', "Kreeg's Stout Beatdown", 'food', 'Spirit. Alcohol: stacks with food and elixirs.', /kreeg's stout/i),
+  I('grog', 'Gordok Green Grog', 'food', 'Stamina. Alcohol.', /gordok green grog/i),
+  I('manna', 'Alterac Manna Biscuit', 'food', 'Food that restores mana while you drink.', /^mana regeneration \(food\)$|nightfin/i),
+
+  // Other buffs: Blasted Lands, scrolls, zanza, Gift of Arthas
+  I('roids', 'R.O.I.D.S.', 'extra', 'Strength (Blasted Lands, one at a time).', /^rage of ages$/i),
+  I('lung', 'Lung Juice Cocktail', 'extra', 'Stamina (Blasted Lands).', /^spirit of the boar$/i),
+  I('scorpok', 'Ground Scorpok Assay', 'extra', 'Agility (Blasted Lands).', /^strike of the scorpok$/i),
+  I('cortex', 'Cerebral Cortex Compound', 'extra', 'Intellect (Blasted Lands).', /^infallible mind$/i),
+  I('gizzard', 'Gizzard Gum', 'extra', 'Spirit (Blasted Lands).', /^spiritual domination$/i),
+  I('arthas', 'Gift of Arthas', 'extra', 'Enemies that hit you take more damage.', /^gift of arthas$/i, 'inv_potion_28'),
+  I('zanza', 'Zanza', 'extra', 'Zandalar potion.', /of zanza$/i),
+  I('scroll', 'Scroll', 'extra', 'Scroll buff.', /^(strength|agility|intellect|spirit|stamina|protection)$/i, 'inv_scroll_02'),
+  I('slaying', 'Slaying potion', 'potion', 'Bonus damage against one creature type.', /^potion of .* (slaying|purging)$/i),
+  I('prepot', 'Potion', 'potion', 'Potion buff active at the pull.', /potion|^mighty rage$|^restore mana$/i),
+];
+const ITEM = new Map(ITEMS.map((i) => [i.key, i]));
+
+/** Item for a buff name, or null when it is not a consumable. */
+export function itemForAura(name: string): Item | null {
+  const n = name.replace(/ \(Rank \d+\)$/, '');
+  if (/xp boost/i.test(n)) return null;
+  if (RAID_BUFFS.some((b) => b.re.test(name))) return null;
+  return ITEMS.find((i) => i.re?.test(n)) ?? null;
+}
+
+// ---------- Weapon oils and stones ----------
+const STONE_TIER: Record<string, string> = { '2': 'Rough', '3': 'Coarse', '4': 'Heavy', '6': 'Solid', '8': 'Dense' };
+const TEMP_ENCHANT: Record<number, { name: string; icon?: string }> = {
+  25: { name: 'Shadow Oil', icon: 'inv_potion_23' },
+  26: { name: 'Frost Oil', icon: 'inv_potion_20' },
+  2506: { name: 'Elemental Sharpening Stone', icon: 'inv_stone_02' },
+  2623: { name: 'Minor Wizard Oil' },
+  2624: { name: 'Minor Mana Oil' },
+  2625: { name: 'Lesser Mana Oil', icon: 'inv_potion_101' },
+  2626: { name: 'Lesser Wizard Oil' },
+  2627: { name: 'Wizard Oil', icon: 'inv_potion_104' },
+  2628: { name: 'Brilliant Wizard Oil', icon: 'inv_potion_105' },
+  2629: { name: 'Brilliant Mana Oil', icon: 'inv_potion_100' },
+  2684: { name: 'Consecrated Sharpening Stone' },
+  2685: { name: 'Blessed Wizard Oil' },
+};
+
+export interface WeaponBuff {
+  slot: number;
+  /** Item that made the buff, e.g. "Dense Sharpening Stone". */
+  name: string;
+  /** What the game shows on the weapon, e.g. "Sharpened +8". */
+  effect: string;
+  icon?: string;
+  kind: 'stone' | 'oil' | 'other';
+}
+
+export function weaponBuff(g: GearItem): WeaponBuff | null {
+  if (!g.temporaryEnchant) return null;
+  const effect = g.temporaryEnchantName ?? `Enchant ${g.temporaryEnchant}`;
+  const known = TEMP_ENCHANT[g.temporaryEnchant];
+  let name = known?.name;
+  let icon = known?.icon;
+  const m = /^(Sharpened|Weighted) \+(\d+)/i.exec(effect);
+  if (!name && m) {
+    const tier = STONE_TIER[m[2]!];
+    const stone = m[1]!.toLowerCase() === 'weighted' ? 'Weightstone' : 'Sharpening Stone';
+    name = tier ? `${tier} ${stone}` : stone;
+    if (tier === 'Dense') icon = stone === 'Weightstone' ? 'inv_stone_weightstone_05' : 'inv_stone_sharpeningstone_05';
+  }
+  name ??= effect;
+  const kind = /stone/i.test(name) ? 'stone' : /oil/i.test(name) ? 'oil' : 'other';
+  return { slot: g.slot, name, effect, icon, kind };
+}
+
+// ---------- Potions, runes and explosives used in the pull ----------
+export type UseKind = 'potion' | 'healing' | 'rune' | 'explosive' | 'gem';
+
+/** Cast spell ID -> the item, where the spell name hides which rank was used. */
+const USE_ITEM: Record<number, string> = {
+  17534: 'Major Healing Potion',
+  4042: 'Superior Healing Potion',
+  2024: 'Greater Healing Potion',
+  441: 'Healing Potion',
+  17531: 'Major Mana Potion',
+  17530: 'Superior Mana Potion',
+  11903: 'Greater Mana Potion',
+  2023: 'Mana Potion',
+  10058: 'Mana Ruby',
+  10057: 'Mana Citrine',
+  10052: 'Mana Jade',
+  5405: 'Mana Agate',
+  16666: 'Demonic Rune',
+  27869: 'Dark Rune',
+  17528: 'Mighty Rage Potion',
+  6613: 'Great Rage Potion',
+};
+
+export function useKind(name: string): UseKind | null {
+  if (/healthstone|heal(ing)? potion|discolored healing|healing draught|^restore health$|whipper root/i.test(name)) return 'healing';
+  if (/^(demonic|dark) rune$/i.test(name)) return 'rune';
+  if (/sapper|dynamite|bomb|grenade|explosive|thorium|cryoblast|holy water/i.test(name)) return 'explosive';
+  if (/^replenish mana$|^mana (ruby|citrine|jade|agate)$/i.test(name)) return 'gem';
+  if (/potion|^restore mana$|^rage$|^mighty rage$|spellblasting|free action|living action|stoneshield|^invulnerability$|thistle tea/i.test(name)) return 'potion';
+  return null;
+}
+
+const USE_LABEL: Record<string, string> = {
+  'Restore Mana': 'Mana Potion',
+  'Replenish Mana': 'Mana Gem',
+  Rage: 'Rage Potion',
+  'Mighty Rage': 'Mighty Rage Potion',
+};
+
+export interface Use {
+  t: number;
+  /** Spell the item cast. */
+  ability: number;
+  name: string;
+  kind: UseKind;
+  icon?: string;
+}
+
+// ---------- What each profile should use ----------
+export interface Need {
+  column: Column;
+  /** Short label for the gray placeholder, e.g. "Agility elixir". */
+  label: string;
+  /** Satisfied by any of these items... */
+  items?: string[];
+  /** ...or any elixir in this stat group. */
+  group?: string;
+  /** Nice to have; shown fainter when missing. */
+  optional?: boolean;
+}
+
+const STONES = ['Dense Sharpening Stone', 'Dense Weightstone', 'Elemental Sharpening Stone'];
+
+const flask = (items: string[]): Need => ({ column: 'flask', label: 'Flask', items });
+const elixir = (group: string, optional = false): Need => ({ column: 'elixir', label: `${ELIXIR_GROUPS[group]} elixir`, group, optional });
+const food: Need = { column: 'food', label: 'Well Fed food', items: ['well-fed'] };
+const weapon = (items: string[]): Need => ({ column: 'weapon', label: items[0]!, items });
+const potion: Need = { column: 'potion', label: 'Combat potion', optional: true };
+
+/** What each profile should bring, from Wowhead's consumables guide. */
+const NEEDS: Guides<(p: PlayerPrep) => Need[]> = {
+  '1.60.1': {
+    tank: (p) => {
+      const pal = p.className === 'Paladin';
+      return [
+        flask(['titans', 'chromatic', 'petrify', 'nat-pre']),
+        elixir('health'),
+        elixir('armor'),
+        ...(pal ? [] : [elixir('agi')]),
+        food,
+        { column: 'food', label: 'Dragonbreath Chili', items: ['chili'], optional: true },
+        { column: 'food', label: 'Rumsey Rum Black Label', items: ['rumsey', 'grog'], optional: true },
+        weapon(pal ? ['Shadow Oil', 'Frost Oil', ...STONES] : STONES),
+        potion,
+      ];
+    },
+    physical: (p) => {
+      const rogue = p.className === 'Rogue';
+      return [
+        flask(['titans', 'nat-pre']),
+        ...(rogue ? [] : [elixir('str')]),
+        elixir('agi'),
+        elixir('ap'),
+        food,
+        weapon(STONES),
+        potion,
+      ];
+    },
+    hybrid: () => [
+      flask(['supreme', 'titans', 'nat-pre']),
+      elixir('str'),
+      elixir('agi'),
+      elixir('ap'),
+      food,
+      { column: 'food', label: 'Dragonbreath Chili', items: ['chili'], optional: true },
+      weapon(['Shadow Oil', 'Frost Oil', ...STONES]),
+      potion,
+    ],
+    hunter: () => [flask(['nat-acc', 'nat-agg']), elixir('agi'), food, potion],
+    caster: (p) => {
+      const school =
+        p.className === 'Warlock' || p.spec === 'Shadow' ? 'shadow'
+        : p.spec === 'Fire' ? 'fire'
+        : p.spec === 'Frost' ? 'frost'
+        : p.spec === 'Balance' || p.spec === 'Elemental' ? 'nature'
+        : null;
+      return [
+        flask(['supreme', 'nat-acc', 'nat-swi']),
+        elixir('sp'),
+        ...(school ? [elixir(school)] : []),
+        elixir('crit', true),
+        food,
+        weapon(['Brilliant Wizard Oil', 'Wizard Oil', 'Blessed Wizard Oil']),
+        potion,
+      ];
+    },
+    healer: () => [
+      flask(['wisdom', 'nat-agg', 'nat-swi']),
+      elixir('heal'),
+      elixir('mregen'),
+      food,
+      { column: 'food', label: "Kreeg's Stout Beatdown", items: ['kreeg'], optional: true },
+      weapon(['Brilliant Mana Oil', 'Lesser Mana Oil']),
+      potion,
+    ],
+  },
+};
+
+// ---------- Buff timeline in the pull ----------
+export type Fate =
+  | { kind: 'kept' }
+  /** Ran out or was removed while the player lived. */
+  | { kind: 'fell'; t: number; beforeEnd: number; back?: number }
+  /** Removed because the player died. */
+  | { kind: 'death'; t: number };
+
+export interface Owned {
+  item: Item;
+  aura?: PullAura;
+  /** In-game item, when its spell or name identifies one. */
+  itemID?: number;
+  /** Label shown on the chip (item name, or the buff name for generic items). */
+  label: string;
+  icon?: string;
+  fate: Fate;
+  /** Not one of the items recommended for this player's role. */
+  offRole?: boolean;
+  /** Same elixir group already filled by a stronger buff. */
+  wasted?: boolean;
+  weapon?: WeaponBuff;
+  uses?: Use[];
+}
+
+export interface ColumnCell {
+  owned: Owned[];
+  missing: Need[];
+}
+
+// ---------- Raid buffs ----------
+export const RAID_BUFFS: { key: string; label: string; re: RegExp; from: string;
+  /** Expected only when someone in the raid had it (needs a talent, or each paladin gives one blessing). */
+  talent?: boolean; who?: (p: PlayerPrep) => boolean }[] = [
+  { key: 'stamina', label: 'Fortitude', from: 'Priest', re: /fortitude \(rank|^power word: fortitude|^prayer of fortitude/i },
+  { key: 'wild', label: 'Mark of the Wild', from: 'Druid', re: /^(gift|mark) of the wild/i },
+  { key: 'int', label: 'Arcane Intellect', from: 'Mage', re: /^arcane (brilliance|intellect)/i, who: MANA_USERS },
+  { key: 'spirit', label: 'Divine Spirit', from: 'Priest', talent: true, re: /^(prayer of spirit|divine spirit)/i, who: MANA_USERS },
+  { key: 'shadow', label: 'Shadow Protection', from: 'Priest', re: /shadow protection/i },
+  { key: 'kings', label: 'Blessing of Kings', from: 'Paladin', talent: true, re: /blessing of kings/i },
+  { key: 'might', label: 'Blessing of Might', from: 'Paladin', talent: true, re: /blessing of might/i, who: (p) => !MANA_USERS(p) || p.className === 'Hunter' || groupOf(p) === 'melee' },
+  { key: 'wisdom', label: 'Blessing of Wisdom', from: 'Paladin', talent: true, re: /blessing of wisdom/i, who: MANA_USERS },
+  { key: 'salv', label: 'Blessing of Salvation', from: 'Paladin', talent: true, re: /blessing of salvation/i, who: (p) => p.role !== 'tank' },
+  { key: 'thorns', label: 'Thorns', from: 'Druid', talent: true, re: /^thorns/i, who: (p) => p.role === 'tank' },
+];
+
+export interface RaidWarning {
+  level: 'bad' | 'warn';
+  text: string;
+}
+
+// ---------- Enchants ----------
+export const SLOTS: { slot: number; label: string; core: boolean }[] = [
+  { slot: 0, label: 'Head', core: false },
+  { slot: 1, label: 'Neck', core: false },
+  { slot: 2, label: 'Shoulder', core: false },
+  { slot: 14, label: 'Back', core: true },
+  { slot: 4, label: 'Chest', core: true },
+  { slot: 8, label: 'Wrist', core: true },
+  { slot: 9, label: 'Hands', core: true },
+  { slot: 6, label: 'Legs', core: true },
+  { slot: 7, label: 'Feet', core: true },
+  { slot: 15, label: 'Main hand', core: true },
+  { slot: 16, label: 'Off hand', core: false },
+  { slot: 17, label: 'Ranged', core: false },
+];
+
+// ---------- Rows ----------
+export interface PrepRow extends PlayerPrep {
+  group: Group;
+  profile: Profile;
+  cells: Record<Column, ColumnCell>;
+  /** Game version of the guide the missing consumables come from. */
+  needsVersion?: string;
+  /** Raid buff key -> the aura that gave it, or null when the player lacked it or the log does not show it. */
+  raid: Record<string, PullAura | null>;
+  /** Raid buff key -> how the log shows the player had it. */
+  raidProof: Record<string, BuffProof>;
+  /** Raid buff keys the log says nothing about for this player. */
+  raidUnseen: Set<string>;
+  /** Raid buff keys this player should have had. */
+  raidExpected: Set<string>;
+  bySlot: Map<number, GearItem>;
+  /** Core slots holding an item with no permanent enchant. */
+  missingEnchants: string[];
+  deaths: number[];
+}
+
+export interface Preparation {
+  rows: PrepRow[];
+  warnings: RaidWarning[];
+  fightLength: number;
+}
+
+/** The item's own icon; spells cast by items often carry only the game's "temp" placeholder. */
+const spellIcon = (spell: number, logged?: string) => ITEM_ICON[ITEM_BY_SPELL[spell] ?? -1] ?? (logged && !/^temp\b/.test(logged) ? logged : undefined);
+
+const DEATH_WINDOW = 20000;
+
+export function buildPreparation(report: Report, data: FightData, players: PlayerPrep[], earlier: EarlierBuff[] = []): Preparation {
+  const fightLength = data ? data.fight.endTime - data.fight.startTime : 0;
+  const uses = new Map<number, Use[]>();
+  const deaths = new Map<number, number[]>();
+  // removals.get(player)?.get(spell) -> times; applies likewise.
+  const removals = new Map<number, Map<number, number[]>>();
+  const applies = new Map<number, Map<number, number[]>>();
+  const push = (m: Map<number, Map<number, number[]>>, who: number, id: number, t: number) => {
+    const inner = m.get(who) ?? new Map<number, number[]>();
+    inner.set(id, [...(inner.get(id) ?? []), t]);
+    m.set(who, inner);
+  };
+  if (data) {
+    for (const e of data.events) {
+      if (e.type === 'cast') {
+        const ab = report.abilities[e.abilityID]!;
+        const kind = ab ? useKind(ab.name) : null;
+        if (!kind) continue;
+        const list = uses.get(e.sourceID) ?? [];
+        list.push({ t: e.t, ability: e.abilityID, name: itemName(e.abilityID) ?? USE_ITEM[e.abilityID] ?? USE_LABEL[ab.name] ?? ab.name, kind, icon: ab.icon });
+        uses.set(e.sourceID, list);
+      } else if (e.type === 'death') {
+        deaths.set(e.targetID, [...(deaths.get(e.targetID) ?? []), e.t]);
+      } else if (e.type === 'removebuff') {
+        push(removals, e.targetID, e.abilityID, e.t);
+      } else if (e.type === 'applybuff') {
+        push(applies, e.targetID, e.abilityID, e.t);
+      }
+    }
+  }
+
+  const fateOf = (who: number, spell: number): Fate => {
+    const t = removals.get(who)?.get(spell)?.[0];
+    if (t === undefined) return { kind: 'kept' };
+    // Dying strips buffs; a priest's Spirit of Redemption logs the death later.
+    if ((deaths.get(who) ?? []).some((d) => d >= t - 1000 && d <= t + DEATH_WINDOW)) return { kind: 'death', t };
+    const back = applies.get(who)?.get(spell)?.find((a) => a > t);
+    return { kind: 'fell', t, beforeEnd: Math.max(0, fightLength - t), back };
+  };
+
+  const buffStates = raidBuffsAtPull(RAID_BUFFS, players, data.events, earlier, report.abilities);
+  const present = new Set(players.map((p) => p.className));
+
+  const version = versionOf(report, data.fight);
+
+  const rows: PrepRow[] = players.map((p) => {
+    const profile = profileOf(p);
+    const role = guideFor(NEEDS, profile, version);
+    const needs = role?.guide(p) ?? [];
+    const cells = Object.fromEntries(COLUMNS.map((c) => [c.key, { owned: [], missing: [] } as ColumnCell])) as Record<Column, ColumnCell>;
+
+    // Buffs at the pull.
+    for (const a of p.auras) {
+      const item = itemForAura(a.name);
+      if (!item) continue;
+      const generic = item.key === 'prepot' || item.key === 'slaying' || item.key === 'scroll' || item.key === 'zanza';
+      cells[item.column].owned.push({
+        item,
+        aura: a,
+        itemID: ITEM_BY_SPELL[a.ability],
+        // The spell names the exact item; the catalog entry can cover several ranks.
+        label: itemName(a.ability) ?? (generic ? a.name : item.name),
+        icon: spellIcon(a.ability, a.icon) ?? item.icon,
+        fate: data ? fateOf(p.id, a.ability) : { kind: 'kept' },
+      });
+    }
+    // Weapon oils and stones from the logged gear.
+    for (const g of p.gear) {
+      const w = weaponBuff(g);
+      if (!w) continue;
+      const same = cells.weapon.owned.find((o) => o.weapon?.name === w.name);
+      if (same) continue;
+      cells.weapon.owned.push({
+        item: { key: `w-${w.name}`, name: w.name, note: '', column: 'weapon' },
+        label: w.name,
+        itemID: ITEM_BY_NAME[w.name],
+        icon: ITEM_ICON[ITEM_BY_NAME[w.name] ?? -1] ?? w.icon,
+        fate: { kind: 'kept' },
+        weapon: w,
+      });
+    }
+    // Potions and runes used in the pull, one chip per item.
+    const byName = new Map<string, Use[]>();
+    for (const u of uses.get(p.id) ?? []) byName.set(u.name, [...(byName.get(u.name) ?? []), u]);
+    for (const [name, list] of byName) {
+      cells.potion.owned.push({
+        item: { key: `u-${name}`, name, note: '', column: 'potion' },
+        label: name,
+        itemID: ITEM_BY_SPELL[list[0]!.ability],
+        icon: spellIcon(list[0]!.ability, list[0]!.icon),
+        fate: { kind: 'kept' },
+        uses: list,
+      });
+    }
+
+    // Elixirs: the second of a stat group adds only its other stats.
+    const seen = new Set<string>();
+    for (const o of cells.elixir.owned) {
+      const groups = o.item.groups ?? [];
+      if (groups.length && groups.every((g) => seen.has(g))) o.wasted = true;
+      groups.forEach((g) => seen.add(g));
+    }
+
+    // Placeholders for what this role should have used.
+    const ownedKeys = new Set(Object.values(cells).flatMap((c) => c.owned.map((o) => o.item.key)));
+    const weaponNames = new Set(cells.weapon.owned.map((o) => o.label));
+    for (const n of needs) {
+      let ok: boolean;
+      if (n.group) ok = cells.elixir.owned.some((o) => o.item.groups?.includes(n.group!));
+      else if (n.column === 'weapon') ok = cells.weapon.owned.length > 0;
+      else if (n.column === 'flask') ok = cells.flask.owned.length > 0;
+      else if (n.column === 'potion') ok = cells.potion.owned.length > 0;
+      else ok = (n.items ?? []).some((k) => ownedKeys.has(k)) || weaponNames.has(n.items?.[0] ?? '');
+      if (!ok) cells[n.column].missing.push(n);
+    }
+    // A flask outside the role's list is still a flask, but worth a note.
+    const flaskNeed = needs.find((n) => n.column === 'flask');
+    for (const o of cells.flask.owned) if (flaskNeed?.items && !flaskNeed.items.includes(o.item.key)) o.offRole = true;
+
+    const raid: PrepRow['raid'] = {};
+    const raidProof: PrepRow['raidProof'] = {};
+    const raidUnseen = new Set<string>();
+    for (const b of RAID_BUFFS) {
+      const state = buffStates.get(p.id)?.get(b.key);
+      raid[b.key] = state?.had ? state.aura : null;
+      if (state?.had) raidProof[b.key] = state.proof;
+      if (!state) raidUnseen.add(b.key);
+    }
+    const bySlot = new Map(p.gear.filter((g) => g.id).map((g) => [g.slot, g]));
+    const missingEnchants = SLOTS.filter((s) => s.core && bySlot.has(s.slot) && !bySlot.get(s.slot)!.permanentEnchant).map((s) => s.label);
+    return {
+      ...p,
+      group: groupOf(p),
+      profile,
+      cells,
+      needsVersion: role?.version,
+      raid,
+      raidProof,
+      raidUnseen,
+      raidExpected: new Set(),
+      bySlot,
+      missingEnchants,
+      deaths: deaths.get(p.id) ?? [],
+    };
+  });
+
+  // A raid buff is expected when someone in the raid had it, or when its class
+  // is here and the buff needs no talent.
+  const warnings: RaidWarning[] = [];
+  for (const b of RAID_BUFFS) {
+    const had = rows.filter((r) => r.raid[b.key]);
+    const classHere = present.has(b.from);
+    if (had.length || (classHere && !b.talent)) {
+      for (const r of rows) if (!b.who || b.who(r)) r.raidExpected.add(b.key);
+    }
+    const lacking = rows.filter((r) => r.raidExpected.has(b.key) && !r.raid[b.key]);
+    if (!had.length && !classHere) continue; // grouped per class below
+    const missing = lacking.filter((r) => !r.raidUnseen.has(b.key));
+    const unseen = lacking.filter((r) => r.raidUnseen.has(b.key));
+    const of = rows.filter((r) => r.raidExpected.has(b.key)).length;
+    const names = (list: PrepRow[]) => list.map((r) => r.name).join(', ');
+    if (!had.length) {
+      if (b.talent) continue;
+      warnings.push(missing.length
+        ? { level: 'bad', text: `${b.from} in the raid, but nobody had ${b.label}.` }
+        : { level: 'warn', text: `${b.from} in the raid, but the log does not show ${b.label} on anyone.` });
+      continue;
+    }
+    if (missing.length) warnings.push({ level: 'warn', text: `${b.label} missing on ${missing.length} of ${of}: ${names(missing)}.` });
+    if (unseen.length) warnings.push({ level: 'warn', text: `${b.label} not seen in the log on ${unseen.length} of ${of}: ${names(unseen)}.` });
+  }
+  const absent = new Map<string, string[]>();
+  for (const b of RAID_BUFFS) {
+    if (present.has(b.from) || rows.some((r) => r.raid[b.key])) continue;
+    absent.set(b.from, [...(absent.get(b.from) ?? []), b.label]);
+  }
+  for (const [cls, buffs] of absent) warnings.unshift({ level: 'bad', text: `No ${cls} in the raid, so nobody had ${listText(buffs)}.` });
+
+  const order = GROUPS.map((g) => g.key);
+  rows.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || a.className.localeCompare(b.className) || a.name.localeCompare(b.name));
+  return { rows, warnings, fightLength };
+}
+
+function listText(xs: string[]): string {
+  return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}`;
+}
+
+// ---------- Stats ----------
+/**
+ * Stat profiles: specs that want the same stats share a table, so a low value can be
+ * compared with players who gear the same way.
+ */
+export type StatProfile = 'tank' | 'strength' | 'agility' | 'caster' | 'healer';
+
+export interface StatColumn {
+  key: keyof PlayerStats;
+  label: string;
+}
+
+export const STAT_PROFILES: { key: StatProfile; label: string; specs: string; columns: StatColumn[] }[] = [
+  {
+    key: 'tank', label: 'Tanks', specs: 'Protection Warrior, Protection Paladin, Feral (bear)',
+    columns: [
+      { key: 'stamina', label: 'Stamina' },
+      { key: 'armor', label: 'Armor' },
+      { key: 'dodge', label: 'Dodge rating' },
+      { key: 'parry', label: 'Parry rating' },
+      { key: 'block', label: 'Block rating' },
+    ],
+  },
+  {
+    key: 'strength', label: 'Strength melee', specs: 'Arms, Fury, Retribution, Enhancement',
+    columns: [
+      { key: 'strength', label: 'Strength' },
+      { key: 'agility', label: 'Agility' },
+      { key: 'critMelee', label: 'Melee crit rating' },
+      { key: 'hasteMelee', label: 'Melee haste rating' },
+      { key: 'stamina', label: 'Stamina' },
+    ],
+  },
+  {
+    key: 'agility', label: 'Agility melee and ranged', specs: 'Rogue, Feral (cat), Hunter',
+    columns: [
+      { key: 'agility', label: 'Agility' },
+      { key: 'strength', label: 'Strength' },
+      { key: 'critMelee', label: 'Melee crit rating' },
+      { key: 'critRanged', label: 'Ranged crit rating' },
+      { key: 'hasteMelee', label: 'Melee haste rating' },
+      { key: 'stamina', label: 'Stamina' },
+    ],
+  },
+  {
+    key: 'caster', label: 'Casters', specs: 'Mage, Warlock, Shadow, Balance, Elemental',
+    columns: [
+      { key: 'intellect', label: 'Intellect' },
+      { key: 'critSpell', label: 'Spell crit rating' },
+      { key: 'hasteSpell', label: 'Spell haste rating' },
+      { key: 'spirit', label: 'Spirit' },
+      { key: 'stamina', label: 'Stamina' },
+    ],
+  },
+  {
+    key: 'healer', label: 'Healers', specs: 'Holy and Discipline Priest, Holy Paladin, Restoration Druid and Shaman',
+    columns: [
+      { key: 'intellect', label: 'Intellect' },
+      { key: 'spirit', label: 'Spirit' },
+      { key: 'critSpell', label: 'Spell crit rating' },
+      { key: 'hasteSpell', label: 'Spell haste rating' },
+      { key: 'stamina', label: 'Stamina' },
+    ],
+  },
+];
+
+// Enhancement Shamans stack Strength here (347 Strength against 112 Agility in the test log).
+const STRENGTH_CLASSES = new Set(['Warrior', 'Paladin', 'DeathKnight', 'Shaman']);
+
+export function statProfileOf(p: PlayerPrep): StatProfile {
+  if (p.role === 'tank') return 'tank';
+  if (p.role === 'healer') return 'healer';
+  if (groupOf(p) === 'melee') return STRENGTH_CLASSES.has(p.className) ? 'strength' : 'agility';
+  return p.className === 'Hunter' ? 'agility' : 'caster';
+}
+
+/** "Fury Warrior", or the class alone when the log names no spec. */
+export const specLabel = (p: Pick<PlayerPrep, 'className' | 'spec'>) => (p.spec ? `${p.spec} ${p.className}` : p.className);
+
+export { ITEM };

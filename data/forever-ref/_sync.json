@@ -1,0 +1,430 @@
+{
+ "branch": "main",
+ "file_count": 104,
+ "files": {
+  ".github/workflows/pages.yml": {
+   "bytes": 1862,
+   "sha256": "05819d067c184220ef45b83bd4aa5dd26c3e32c87181448378ed96009e206785"
+  },
+  ".gitignore": {
+   "bytes": 31,
+   "sha256": "9378cb99a2ab999f9d74c083b76e4f27cbeb45bf1ec88ca26d4d77d4fa49ca2c"
+  },
+  "README.md": {
+   "bytes": 6715,
+   "sha256": "d3ffc97ab43fe1a30ec6457adbd0aee2223face1d5203a3aea8ca829c1e9b576"
+  },
+  "build.py": {
+   "bytes": 44228,
+   "sha256": "7dfcb21f86abf5ce21bcc6b91f48e480f41c3797174dcb713826b6ceba3c28fa"
+  },
+  "builds/1.60.1.69893.json.gz": {
+   "bytes": 1295554,
+   "sha256": "3f8d73acbf84ac84f7f30d06fe9a613045ceab56e08effdcea79f02a6db8b961"
+  },
+  "builds/1.60.1.69913.json.gz": {
+   "bytes": 1295554,
+   "sha256": "4601bf413332c1fa5de2cffcace73ea8471a1527af5270859c5c4b6053408e5b"
+  },
+  "builds/1.60.1.69977.json.gz": {
+   "bytes": 1295554,
+   "sha256": "ad1159a1a267030611ce730c1625b522c83a47d26fba960da14302cde6f4c30d"
+  },
+  "builds/1.60.1.70009.json.gz": {
+   "bytes": 1294355,
+   "sha256": "e5dd451eec9fe79a740c1cd62a302b34af81d7761873a92727eb596c5ca121b9"
+  },
+  "builds/1.60.1.70124.json.gz": {
+   "bytes": 1294355,
+   "sha256": "367ce83c0635d624b67c17e48f9ff396ac3e9ded9bf09276b18823ac549f8a08"
+  },
+  "builds/1.60.1.70170.json.gz": {
+   "bytes": 1294547,
+   "sha256": "4d60b511051bf3706efa329d7401ff9d1275b4b5a997bb30586437a9870d5dca"
+  },
+  "builds/1.60.1.70205.json.gz": {
+   "bytes": 1294547,
+   "sha256": "91de5293b6854847252f05d0741a9c5bd9f62af7654b7d1da51f3de31438f843"
+  },
+  "builds/1.60.1.70235.json.gz": {
+   "bytes": 1294546,
+   "sha256": "e770fe5ac44c77878780765822dc7a35dfd50e51f67d8fa3f5d98804f7212fe7"
+  },
+  "builds/1.60.1.70245.json.gz": {
+   "bytes": 1294546,
+   "sha256": "23e4f89cd16999f8ed228ad0315ae2e6710f1a6d6d9baaf47c0f6669dbb88010"
+  },
+  "builds/1.60.1.70291.json.gz": {
+   "bytes": 1298500,
+   "sha256": "0704c7cd4a827eba7931a6789909bfc2c9ae196e4b7cd8f5b0ea2ab305c42a26"
+  },
+  "builds/1.60.1.70338.json.gz": {
+   "bytes": 1298601,
+   "sha256": "eb82e8c8cf40acef7d779816b0c0bca496fcc586da3f3c2985e758447d7eb174"
+  },
+  "builds/1.60.1.70374.json.gz": {
+   "bytes": 1298600,
+   "sha256": "0a4946230834db190c6efa2d3f53201f02e090ba8df06101caac5171ac3fb63f"
+  },
+  "builds/1.60.1.70425.json.gz": {
+   "bytes": 1300603,
+   "sha256": "de2244b2af4d72ea6ed07d5e7fc22f329ef41a6f7ec927617634390f659f3df5"
+  },
+  "builds/1.60.1.70450.json.gz": {
+   "bytes": 1301708,
+   "sha256": "8d818878c1c81825ebcce5dfbb007a1d96424503532aaba6335d3b139fedbbb4"
+  },
+  "builds/1.60.1.70532.json.gz": {
+   "bytes": 1301708,
+   "sha256": "ed783be9c9cbaa30c2f80c01cbef3ba02eec47373c3cc720f974c709ca295256"
+  },
+  "builds/1.60.1.71091.json.gz": {
+   "bytes": 1319269,
+   "sha256": "451d631f9cb884675529c025103823bdfd90983289d0824e7b007b0314b6c2e4"
+  },
+  "builds/1.60.2.71347.json.gz": {
+   "bytes": 1340634,
+   "sha256": "a916b7a2c724e027d28411c7a4fe5fe3973225bee86869486db4922cc6cdb010"
+  },
+  "builds/LATEST": {
+   "bytes": 13,
+   "sha256": "364d7fb5980f7eba8fd449991905e5ad14c4e900946ca4f459a8cc0c28ffc0ee"
+  },
+  "guide-quests.json": {
+   "bytes": 1546,
+   "sha256": "2bd1e42c522a973fca346031bbbd64e005824b9233780f74204a6fed9f99a364"
+  },
+  "harvest/npc-pos-16593.json": {
+   "bytes": 3997,
+   "sha256": "7a1c9aab288b7d743dc36b1dbf55bd36ccd445e28055aa3e5af75e06a1082466"
+  },
+  "harvest/zone-16593-info.json": {
+   "bytes": 58325,
+   "sha256": "60d78b6832daf1df333202bfdca7ec8e8bd4dacd0c55b90f614f82bbfa1bb001"
+  },
+  "harvest/zone-16593.json": {
+   "bytes": 31361,
+   "sha256": "f75d066c988737bbdf7db9de440cdf2efca18f9ceb4b79db293976508968bbca"
+  },
+  "ingest.py": {
+   "bytes": 8937,
+   "sha256": "e74eb93a3e2765bb1f153709fd760803426beb707d5735822a542af6cfd76303"
+  },
+  "maps.py": {
+   "bytes": 7820,
+   "sha256": "6fb03b069de3fd0dd1fd2ccfa85cf500ad5aa3f2c5b44c1dd63c7fcb9e2e25d2"
+  },
+  "questie.py": {
+   "bytes": 8808,
+   "sha256": "2b2c57644c2af9532d5e25c9b395ad543efa719f10e23db17e64640b402527c7"
+  },
+  "quests.py": {
+   "bytes": 14471,
+   "sha256": "04dd2921b2aceb4d3af2f1f6d76ea0d8279e85e65a931470c3b8e05853f47e75"
+  },
+  "route.py": {
+   "bytes": 50739,
+   "sha256": "8a3d6194ae07ec2260ad891110837457eb349921fe39f9711b01d1a22346bed9"
+  },
+  "site/app.js": {
+   "bytes": 131981,
+   "sha256": "098add8e8482721d368a3090e3a76ad4e176302a54bc41c7ab56ee3b8f83e62d"
+  },
+  "site/collect/collect.js": {
+   "bytes": 191948,
+   "sha256": "083aea588ab25108c9363e767c980be634853953382d38c8f7a382014a10ca0d"
+  },
+  "site/guides/prep.js": {
+   "bytes": 22565,
+   "sha256": "9480f8d5efbaa904391dbd50ba5d26a304e27b4bd31a614450d8ea4a0c3bec21"
+  },
+  "site/index.html": {
+   "bytes": 1986,
+   "sha256": "f055b58f63c732c8d38edf2ddca1a88c9738f53d6cd2a7f36e9869947f0bc804"
+  },
+  "site/maps/1411.jpg": {
+   "bytes": 216277,
+   "sha256": "2d46f5c2523df67fba2612512d8d3ac2483af6c42289b90cbb902dab57a7d688"
+  },
+  "site/maps/1412.jpg": {
+   "bytes": 186261,
+   "sha256": "81ca8385252744b3477870478fbc7a5480dd625d4a04fac2003be58a44f3c748"
+  },
+  "site/maps/1413.jpg": {
+   "bytes": 201991,
+   "sha256": "eeadc34b9d10238576f29e4320721c2416c4ecb9576b23124e097a2f8d08ccd4"
+  },
+  "site/maps/1414.jpg": {
+   "bytes": 200918,
+   "sha256": "2ecbd1ebac2ed17f7ee562b8e974cc19f972a96603edf6aad65fc957ee9f7924"
+  },
+  "site/maps/1415.jpg": {
+   "bytes": 201147,
+   "sha256": "d20131836bafa8ec01c89d36ff238712f05a1b939b64e87bd439ecd6b56ff621"
+  },
+  "site/maps/1416.jpg": {
+   "bytes": 222866,
+   "sha256": "b5f8b5762b949fceb7aebba38b382a1e4d3508fdc8ba4ab4983314378fa8b5e1"
+  },
+  "site/maps/1417.jpg": {
+   "bytes": 208514,
+   "sha256": "792d46a5089f8f2b3310e20645ecb51ef26dd4cad2974d121c462fb6848729cb"
+  },
+  "site/maps/1418.jpg": {
+   "bytes": 184440,
+   "sha256": "3a52c68cca37dc5731fb6bb12d5e37281ff1aa6dc8031c5254ef3308161580eb"
+  },
+  "site/maps/1419.jpg": {
+   "bytes": 193553,
+   "sha256": "c2faf204834ffaf64e83ff092c6832d4807800a4106b3a8294c455de43d28422"
+  },
+  "site/maps/1420.jpg": {
+   "bytes": 211654,
+   "sha256": "0d34a77723b016c8e97581ad73bc03cbf1979f55111d14e77c49488ae37b2eb4"
+  },
+  "site/maps/1421.jpg": {
+   "bytes": 215583,
+   "sha256": "e7b56568d7e595fee0256f9506b6bd45e9c8408e0bd89ebbc58efd16ade80380"
+  },
+  "site/maps/1422.jpg": {
+   "bytes": 200083,
+   "sha256": "77d2676b0903f3bf2dac27d8dc5a56a48f9503ef569726d846534e92e9b1453e"
+  },
+  "site/maps/1423.jpg": {
+   "bytes": 169230,
+   "sha256": "e92e605f4e429c3f2cfa1ef9117f8cf18462fb29c28e2261bacb53c0c460ad5b"
+  },
+  "site/maps/1424.jpg": {
+   "bytes": 194976,
+   "sha256": "806a359a0505bce9ba5b37fd69d2ce1994b595c959da8bc7bf54f53175caf586"
+  },
+  "site/maps/1425.jpg": {
+   "bytes": 212150,
+   "sha256": "8c2ebde0f7eb64529d67db4968546425ee69d9296bf075ff9e7f8affb996e1a6"
+  },
+  "site/maps/1426.jpg": {
+   "bytes": 225400,
+   "sha256": "8e6ac990f8422dda13661b04e8f650bc1980b217bd5d0b85651c2f357a95512d"
+  },
+  "site/maps/1427.jpg": {
+   "bytes": 177742,
+   "sha256": "ffb3b919350e7d56c8e27df3adccd5d5d9a0297edc6a3904a65b7babf8d4def0"
+  },
+  "site/maps/1428.jpg": {
+   "bytes": 189386,
+   "sha256": "8beaf77582f7a4a60acb1a7b1e0e3ca788e84d7e227148e52528570f1b59bf53"
+  },
+  "site/maps/1429.jpg": {
+   "bytes": 215682,
+   "sha256": "979c78ef62d9efab489048d68b68550158cad614922b508a07f4e79ac0080992"
+  },
+  "site/maps/1430.jpg": {
+   "bytes": 186857,
+   "sha256": "20eb6d55cb0c39cb4ba544e5a58c24a3da3a832e213d6e13693dbc9ec951ac54"
+  },
+  "site/maps/1431.jpg": {
+   "bytes": 214258,
+   "sha256": "5c32a3b242a8d9258d9614e26636f99066d9e220de38e8e3d76af551a2eb1505"
+  },
+  "site/maps/1432.jpg": {
+   "bytes": 217298,
+   "sha256": "97d1a070ad01587ab868e142bae4b5479d1cf4fafc52755feeed56634d51bc17"
+  },
+  "site/maps/1433.jpg": {
+   "bytes": 187645,
+   "sha256": "ba046f6f10692b4364f66beb72b3541afd665e93e4ca7e2790235d1584d64fb0"
+  },
+  "site/maps/1434.jpg": {
+   "bytes": 219470,
+   "sha256": "ac90819735a29178abd915ca663f512ba0a942c0f82ddd43126eab34b9ff70e9"
+  },
+  "site/maps/1435.jpg": {
+   "bytes": 217221,
+   "sha256": "aaa3152d9e100dcd0ffa218cee5f8c022d7721634c1a8069a7853d14d33ff96f"
+  },
+  "site/maps/1436.jpg": {
+   "bytes": 207178,
+   "sha256": "c1c1cb87a0fb79694695e13c2c5ded7e1124ea89f7b2ea53a120a0d29d0d39bf"
+  },
+  "site/maps/1437.jpg": {
+   "bytes": 212575,
+   "sha256": "3743ec7d30f2a22d8ba8f1da531502e602aeccd928b7e6f8a99c4ac561cfb55f"
+  },
+  "site/maps/1438.jpg": {
+   "bytes": 233221,
+   "sha256": "641a27af8419bde7d56224b891d8a88ad291f1132dfc8d698708720ddee79111"
+  },
+  "site/maps/1439.jpg": {
+   "bytes": 199168,
+   "sha256": "d1181af29100a4c3f87c1990774086a6880e1a9fbbcec856f76fdb8f55da0105"
+  },
+  "site/maps/1440.jpg": {
+   "bytes": 207788,
+   "sha256": "ab89635832fddd5409cae3726eeb730ab1293a36635eea7263626a48368b184a"
+  },
+  "site/maps/1441.jpg": {
+   "bytes": 173922,
+   "sha256": "1ee2fedce9c8754834845ea8575fb8b8d5bffe5d016fd947153bb5cbadcbaa68"
+  },
+  "site/maps/1442.jpg": {
+   "bytes": 200827,
+   "sha256": "85f3b11a048ad1bb72d33464b40f6753158844a77e14e6cbef332d9696bf1a3b"
+  },
+  "site/maps/1443.jpg": {
+   "bytes": 209471,
+   "sha256": "8ed0ca8c710facfaa2f18ade25002cfe93fdad0e22cf27d519116420b9591cab"
+  },
+  "site/maps/1444.jpg": {
+   "bytes": 195305,
+   "sha256": "9b883eb6a503259c2cb1df1a29c085de0a2f3cba32c430700fcc83d37c619a39"
+  },
+  "site/maps/1445.jpg": {
+   "bytes": 206259,
+   "sha256": "55d68d8a380dc5b6b46e8133f12cc31dbeec90b27610937ba38cdece413f38f2"
+  },
+  "site/maps/1446.jpg": {
+   "bytes": 208115,
+   "sha256": "a149d405259aa977cbc9ac8e5a35103bf05e7b8427aa780bd592dd854a17e6c9"
+  },
+  "site/maps/1447.jpg": {
+   "bytes": 201053,
+   "sha256": "99352561a82f1aaeb082f9f97472e39fb98da38f892acc38ebd98d483f39e283"
+  },
+  "site/maps/1448.jpg": {
+   "bytes": 185088,
+   "sha256": "86e0c7a331ff2638c8039e39bf344ce2655acc9f0487aae40a796839a09ca61f"
+  },
+  "site/maps/1449.jpg": {
+   "bytes": 204872,
+   "sha256": "519f97d88bbfb5a878e765f74ef5051fb79d17deaafea7aceee47aa237445efb"
+  },
+  "site/maps/1450.jpg": {
+   "bytes": 184570,
+   "sha256": "2bbc1c365c1213d84f7002b52cad2ad7a91e74d515bfd51376ce9952f2b0cf74"
+  },
+  "site/maps/1451.jpg": {
+   "bytes": 181484,
+   "sha256": "1b17917a844a76d9714c0bf2b1032e20188054cbe6a79656a17171b6acae961e"
+  },
+  "site/maps/1452.jpg": {
+   "bytes": 192845,
+   "sha256": "0c7a081e6b31657f9e900bcb8549a8e5054f4ea1fb82c768993ac268812c4eb8"
+  },
+  "site/maps/1453.jpg": {
+   "bytes": 179576,
+   "sha256": "9ec3904e72726a6cb4cc1260f1dd3b4ac9eef403426b7ae574efa5ac713aefa8"
+  },
+  "site/maps/1454.jpg": {
+   "bytes": 181152,
+   "sha256": "260dce33f9f29daf3c6019503d663580559894607aa8fa2e50dfc3cd4df5c952"
+  },
+  "site/maps/1455.jpg": {
+   "bytes": 177551,
+   "sha256": "dd42de75bd9a8a99219f83a9ec4a7ff7ab74af47a954cef9b2f0ecfdd2d7bde9"
+  },
+  "site/maps/1456.jpg": {
+   "bytes": 171333,
+   "sha256": "a4d59434a7959581a7c411f4b735940785e0dd9251039b2f1d66dce425e0cdf4"
+  },
+  "site/maps/1457.jpg": {
+   "bytes": 173079,
+   "sha256": "4efa60c44774430b9c60a31f355a4e639e01d07cdec7db21d5f5a4d2a858c081"
+  },
+  "site/maps/1458.jpg": {
+   "bytes": 165500,
+   "sha256": "b96e49dc223c9d2180f33fb3529e8757bc8c0591795eacf315c98e8c73876ae9"
+  },
+  "site/maps/1459.jpg": {
+   "bytes": 191247,
+   "sha256": "7046b55bdd21391ff19125b8eccaca913b7e3821d142dc2ea8a7e87aa867df51"
+  },
+  "site/maps/1460.jpg": {
+   "bytes": 147394,
+   "sha256": "5daa18a8d5a3a918358816fe65b1c4201df4afdd07eed78a68ce294db0b28121"
+  },
+  "site/maps/1461.jpg": {
+   "bytes": 184964,
+   "sha256": "e83e28ed87433091d85f4a57cd62242ee0310d8a090fe4f015af670e86c28582"
+  },
+  "site/maps/1463.jpg": {
+   "bytes": 62154,
+   "sha256": "4ab06954e3a240eba20b8690737a2a4c27661835855d391ea8d8cb31023060fa"
+  },
+  "site/maps/1464.jpg": {
+   "bytes": 58976,
+   "sha256": "75b4ca1b3ac6fef8dffdd53d6d15b4a9eaf96acdedc5ed33361cd70fe54ea7fd"
+  },
+  "site/maps/2482.jpg": {
+   "bytes": 208650,
+   "sha256": "72c79da264b3449002e7c500ed343d920b30b6e91ca21c44a62cc82a15c6d1f7"
+  },
+  "site/maps/2521.jpg": {
+   "bytes": 198947,
+   "sha256": "ef5c9222666c056a7469146871f7a779b9e03514a97c74af06ab110c62fcb66b"
+  },
+  "site/maps/2524.jpg": {
+   "bytes": 182848,
+   "sha256": "3b0774a759124913a7174778c99d6b8200c4db278c8e25f705a14f72db9bb386"
+  },
+  "site/maps/2548.jpg": {
+   "bytes": 194816,
+   "sha256": "81e9f9409d2eb61d06509a826ac0197b68c5881b73551c0dc58c79b27a797965"
+  },
+  "site/maps/2652.jpg": {
+   "bytes": 191824,
+   "sha256": "4ce9992af783fdcee33b23cb4f9dea9c4c69192fa3e5789c3f7d7e3d2608a1b3"
+  },
+  "site/maps/2665.jpg": {
+   "bytes": 65038,
+   "sha256": "5a41ae90e5171dfaa378d6b74b39167dfbfe1bbe3a28eaa6fad78bb06117e11f"
+  },
+  "site/maps/947.jpg": {
+   "bytes": 210767,
+   "sha256": "c6378a1346ae520146072e73e32d0195e914d2707de8d39718a496878762e4c5"
+  },
+  "site/maps/maps.js": {
+   "bytes": 26780,
+   "sha256": "7343f792af16e337b63c7fbd8b8d9d2a79998fe6abb21fd31e3f26f8d7679c3a"
+  },
+  "site/questie/questie.js": {
+   "bytes": 6227976,
+   "sha256": "bc409e0bdce9b7735f2eea4b74c0a0585d9ef5c7ac425acf3ff50365dd5289cc"
+  },
+  "site/quests/quests.js": {
+   "bytes": 213683,
+   "sha256": "3e0bfb5c2b978f8c4eb14582e05f98993d457edc7b752ee775ecbae176df6924"
+  },
+  "site/style.css": {
+   "bytes": 13352,
+   "sha256": "408f3b7dad7885c904122301e8522b216a5e6f30e83b6d8783a8ec5c9409df91"
+  },
+  "tools/harvest.js": {
+   "bytes": 7803,
+   "sha256": "158810d4a264937fdf2333e957b582fc7874ff498a3f5b01531f21ec0174d592"
+  },
+  "tools/mobalytics_split.py": {
+   "bytes": 1980,
+   "sha256": "839d5e63beafdaa477efa63e42e7b9700560018adc66bb7a486576c6f19e9b37"
+  },
+  "tools/recv.py": {
+   "bytes": 2670,
+   "sha256": "ff390ed3139de3f74ee063beb7b01abeb7982ee9ebf46e5390b69cd67e649134"
+  },
+  "tools/update_questie.py": {
+   "bytes": 2099,
+   "sha256": "482968bf828ec4576d47aeb97737abec27461283bb07bdea827553bf881082cc"
+  },
+  "validate.py": {
+   "bytes": 2502,
+   "sha256": "47b330f355518a0295246fec6d1f62cfc8a19e50d447f52243240af2efcd5ccc"
+  }
+ },
+ "last_changed_utc": "2026-12-22T19:56:58Z",
+ "source": "https://github.com/alcaras/forever-ref",
+ "total_bytes": 40619518,
+ "upstream_commit": {
+  "date": "2026-12-16T02:20:54Z",
+  "message": "Data refresh: build 1.60.2.71347, QuestieDB 5c14272",
+  "sha": "83b16814351da72f283c73d72bb6cf13eb979737"
+ }
+}

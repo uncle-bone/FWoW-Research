@@ -1,0 +1,286 @@
+{
+ "completed": {},
+ "failed": {},
+ "gossip": {},
+ "meta": {
+  "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+  "clientBuild": "1.60.1.70532",
+  "collectedOn": {
+   "first": "2026-10-22",
+   "last": "2026-10-23"
+  },
+  "dataset": "objectives",
+  "license": "CC BY 4.0",
+  "product": "wow_classic_beta",
+  "schemaVersion": 1,
+  "sources": 3
+ },
+ "quests": {
+  "788": {
+   "1": {
+    "gains": 10,
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.4388,
+      "mapY": 0.6543,
+      "uiMap": 1411,
+      "worldX": -498,
+      "worldY": -4282.6
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4346,
+      "mapY": 0.6487,
+      "uiMap": 1411,
+      "worldX": -478.3,
+      "worldY": -4260.6
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4441,
+      "mapY": 0.6451,
+      "uiMap": 1411,
+      "worldX": -465.7,
+      "worldY": -4310.5
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4337,
+      "mapY": 0.6444,
+      "uiMap": 1411,
+      "worldX": -463.1,
+      "worldY": -4255.9
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4452,
+      "mapY": 0.6422,
+      "uiMap": 1411,
+      "worldX": -455.4,
+      "worldY": -4316.7
+     },
+     {
+      "instance": 1,
+      "mapX": 0.447,
+      "mapY": 0.637,
+      "uiMap": 1411,
+      "worldX": -437,
+      "worldY": -4326
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4493,
+      "mapY": 0.6345,
+      "uiMap": 1411,
+      "worldX": -428.4,
+      "worldY": -4338.4
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4501,
+      "mapY": 0.6331,
+      "uiMap": 1411,
+      "worldX": -423.4,
+      "worldY": -4342.6
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4546,
+      "mapY": 0.626,
+      "uiMap": 1411,
+      "worldX": -398.4,
+      "worldY": -4366
+     },
+     {
+      "instance": 1,
+      "mapX": 0.4565,
+      "mapY": 0.6226,
+      "uiMap": 1411,
+      "worldX": -386.4,
+      "worldY": -4376.4
+     }
+    ],
+    "required": 10,
+    "sources": 1,
+    "type": "monster"
+   }
+  },
+  "844": {
+   "1": {
+    "gains": 1,
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.5386,
+      "mapY": 0.2884,
+      "uiMap": 1413,
+      "worldX": -335.7,
+      "worldY": -2835.3
+     }
+    ],
+    "required": 7,
+    "sources": 1,
+    "type": "item"
+   }
+  },
+  "92461": {
+   "1": {
+    "gains": 7,
+    "positions": [
+     {
+      "instance": 2991,
+      "mapX": 0.4476,
+      "mapY": 0.2537,
+      "uiMap": 2521,
+      "worldX": 4015.5,
+      "worldY": 1741.3
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4617,
+      "mapY": 0.2504,
+      "uiMap": 2521,
+      "worldX": 4027.6,
+      "worldY": 1663.1
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4489,
+      "mapY": 0.25,
+      "uiMap": 2521,
+      "worldX": 4029.3,
+      "worldY": 1734.5
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4617,
+      "mapY": 0.2451,
+      "uiMap": 2521,
+      "worldX": 4047.5,
+      "worldY": 1662.9
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4597,
+      "mapY": 0.2412,
+      "uiMap": 2521,
+      "worldX": 4061.8,
+      "worldY": 1674.2
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4587,
+      "mapY": 0.2357,
+      "uiMap": 2521,
+      "worldX": 4082.2,
+      "worldY": 1680
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4533,
+      "mapY": 0.2336,
+      "uiMap": 2521,
+      "worldX": 4090.1,
+      "worldY": 1709.7
+     }
+    ],
+    "required": 8,
+    "sources": 1,
+    "type": "monster"
+   }
+  },
+  "92462": {
+   "1": {
+    "gains": 8,
+    "positions": [
+     {
+      "instance": 2991,
+      "mapX": 0.4673,
+      "mapY": 0.2945,
+      "uiMap": 2521,
+      "worldX": 3864,
+      "worldY": 1631.9
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4622,
+      "mapY": 0.2941,
+      "uiMap": 2521,
+      "worldX": 3865.7,
+      "worldY": 1660.1
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4672,
+      "mapY": 0.2882,
+      "uiMap": 2521,
+      "worldX": 3887.6,
+      "worldY": 1632.7
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4704,
+      "mapY": 0.2869,
+      "uiMap": 2521,
+      "worldX": 3892.4,
+      "worldY": 1614.7
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4693,
+      "mapY": 0.2844,
+      "uiMap": 2521,
+      "worldX": 3901.4,
+      "worldY": 1620.7
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4674,
+      "mapY": 0.2842,
+      "uiMap": 2521,
+      "worldX": 3902.2,
+      "worldY": 1631.4
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4552,
+      "mapY": 0.2791,
+      "uiMap": 2521,
+      "worldX": 3921.1,
+      "worldY": 1699
+     },
+     {
+      "instance": 2991,
+      "mapX": 0.4617,
+      "mapY": 0.2778,
+      "uiMap": 2521,
+      "worldX": 3926,
+      "worldY": 1662.8
+     }
+    ],
+    "required": 8,
+    "sources": 1,
+    "type": "monster"
+   }
+  },
+  "97279": {
+   "1": {
+    "gains": 1,
+    "positions": [
+     {
+      "instance": 1,
+      "mapX": 0.44,
+      "mapY": 0.6571,
+      "uiMap": 1411,
+      "worldX": -508,
+      "worldY": -4289
+     }
+    ],
+    "required": 6,
+    "sources": 1,
+    "type": "item"
+   }
+  }
+ }
+}

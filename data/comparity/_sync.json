@@ -1,0 +1,198 @@
+{
+ "branch": "main",
+ "file_count": 46,
+ "files": {
+  ".env.example": {
+   "bytes": 547,
+   "sha256": "1ac572351fb3b5dcfd309cd4a6a788541cd5858da461ba94b0bd4a120068a0de"
+  },
+  ".gitattributes": {
+   "bytes": 30,
+   "sha256": "620a22997de9ee9201d9d8e8e3815a1335960ed3ebf02ab1fcb0e7db9ca1f937"
+  },
+  ".gitignore": {
+   "bytes": 189,
+   "sha256": "651925ec3484ba6a0a165ddf6c2d83c4f82530f8f8fb914e63a85358eedd0ff1"
+  },
+  "README.md": {
+   "bytes": 7832,
+   "sha256": "32e6b57f735051f69253fa46d037c611c652faef8729f8f1b3561c3733704057"
+  },
+  "THIRD_PARTY_LICENSES.md": {
+   "bytes": 1362,
+   "sha256": "55bf4182f07db94d406ef47aa72cf375a9ec8cce306a918ea86b373dd0abd628"
+  },
+  "data/github-sources.json": {
+   "bytes": 526055,
+   "sha256": "a8bd1771313c7413755c4643fe3f9e95dbdcbbb0e66ae65db2982948c6c03980"
+  },
+  "data/local-rotations.json": {
+   "bytes": 824816,
+   "sha256": "9f4113289d9bbe56f8c705a07e0bf62f5fdec5167f38ab17164d714d45d37e62"
+  },
+  "data/rotations.json": {
+   "bytes": 1635335,
+   "sha256": "a56675808229f4eb1427fcb81966ae5d512081f052acb10bd707efac6a1c3ae2"
+  },
+  "data/sim-names.json": {
+   "bytes": 354291,
+   "sha256": "4c169cda4ef9f76580564a3b0801cece310a4e4fe670c79b01e45999d555da8f"
+  },
+  "data/spell-data.json": {
+   "bytes": 206261,
+   "sha256": "68cb4d6d9b982e30412922b6fc3c32d18d32131b23dd3e22c01c5eeab0638f65"
+  },
+  "package.json": {
+   "bytes": 510,
+   "sha256": "9e06d7e899c623543ef739da6f0eb940588edf60ed0a1f75938c48745309988d"
+  },
+  "public/app.js": {
+   "bytes": 4236,
+   "sha256": "f3cda343f62646d4e1c77084c508ed08b137322453642c075e9642de44e1a86e"
+  },
+  "public/extract.html": {
+   "bytes": 822,
+   "sha256": "9210b8ebdc57c4e9e4677d64ac2de7f9aaa3c3486420c0847ef59039da276da5"
+  },
+  "public/extract.js": {
+   "bytes": 4949,
+   "sha256": "10083d348ff1802ff1881015b16db95594b849d68e95f4eed9db06c6280c84ba"
+  },
+  "public/index.html": {
+   "bytes": 1123,
+   "sha256": "f24852ed66c868d736a1cbc3f39f2d698ba61490f30ae7f099379259803ce0bc"
+  },
+  "public/lib.js": {
+   "bytes": 4448,
+   "sha256": "38b3ee943883ddbcfde4f83bd9a13bb697f422cb1eba129ea89348767cb96951"
+  },
+  "public/shared/apl-text.js": {
+   "bytes": 7596,
+   "sha256": "7e5a47f3c96ebeb14d3252470f81a523a0893047eb34834df688ac5e29b4e7fc"
+  },
+  "public/style.css": {
+   "bytes": 16415,
+   "sha256": "1a7039a57ef8f0d27263d59dec165a510e751c3084cc10f527cd7e8008468604"
+  },
+  "public/views/castlist.js": {
+   "bytes": 4779,
+   "sha256": "59ec28b56ad1a973405645b9af2144886587147cf98876d3e1541852eb3e87ad"
+  },
+  "public/views/compare.js": {
+   "bytes": 12523,
+   "sha256": "1df3b031c0eab2fba59e09f2351a9b9a7ad65ae60a1c2ec62c491f193d51aea4"
+  },
+  "public/views/players.js": {
+   "bytes": 14525,
+   "sha256": "148299908fb23339053d97ad239eb0ce93e9e3aff726c3b4265d5b0e9a83fe45"
+  },
+  "public/views/rankings.js": {
+   "bytes": 5630,
+   "sha256": "1041dfe807a76d7c9965e4ca6456aa37035108d356c2d14e9348ebac4d3a73f5"
+  },
+  "public/views/report.js": {
+   "bytes": 24537,
+   "sha256": "0f28078c6bf2e294cecdc8a2c5fc0e68a2850ef13aa13a89fbd05d0f18bc2a74"
+  },
+  "public/views/rotation-render.js": {
+   "bytes": 4333,
+   "sha256": "aeaa97c22906ab02b6a5f7d3b425e3993368ee7285459ab9ad069aad3d93773e"
+  },
+  "public/views/rotations.js": {
+   "bytes": 3361,
+   "sha256": "50a6b76e50f0f3fc117bb6865c0df776fa57d76c5b79e1b6982b15e448565af9"
+  },
+  "public/views/timeline.js": {
+   "bytes": 15146,
+   "sha256": "b93027d9741cd9026e2050384967f556f08e946b1aefd47d4e3f02d2009d7f32"
+  },
+  "server/analysis/analyze.js": {
+   "bytes": 13398,
+   "sha256": "855e5b09c1fccf36ce5fda88c96ccdcf338c2b5ab2c458106fce817107d5ef1a"
+  },
+  "server/analysis/apl-eval.js": {
+   "bytes": 38170,
+   "sha256": "c18a7f0570ea99009e4b08dc56a65ca8142cc3e5d0473c4165269d3de559435d"
+  },
+  "server/analysis/timeline.js": {
+   "bytes": 11500,
+   "sha256": "1bdd0691279a0bb2a38f28707d1b3e63f60ce080c42578866dee1988b5b40e73"
+  },
+  "server/characters.js": {
+   "bytes": 13149,
+   "sha256": "176b31ec26a950e679abda8f44699651e2566016c7e22048a09b7e7d0a689571"
+  },
+  "server/config.js": {
+   "bytes": 1065,
+   "sha256": "f450af7925cfda7f879981f08fec49704057c650b3083fae7c7e6be1c5bbc3f6"
+  },
+  "server/github.js": {
+   "bytes": 2216,
+   "sha256": "a5a450be93abc058b9ed2b9caa2af84c19932151711ec5d3ca01824cbf2a7a62"
+  },
+  "server/index.js": {
+   "bytes": 8582,
+   "sha256": "d1092528fca5a3d9ae805e311bcfd14f604ba88fd8fb88885a9b36ba126e3760"
+  },
+  "server/library.js": {
+   "bytes": 4058,
+   "sha256": "ea82d5a73fcd51b2e12cf1ba66d9f49576025e88da899429727eee4c9f87ae34"
+  },
+  "server/names.js": {
+   "bytes": 1358,
+   "sha256": "ff2029ba6ed6dd2d5e0bf25dabbc1d63bfbe10fc4fbcab8839d33c28d0aa727e"
+  },
+  "server/reports.js": {
+   "bytes": 16625,
+   "sha256": "d4a0f7376cc33e138021497f93a679e964c9b1ed99818a7522d67c5a18416eef"
+  },
+  "server/rotations.js": {
+   "bytes": 9636,
+   "sha256": "b201755e2856b1d9f7c7dc2992cf6c6cdcfd39990f108ddca8456ab0cab156bd"
+  },
+  "server/siml.js": {
+   "bytes": 4448,
+   "sha256": "3d41db7ac1a152d3d1f635c382b2e965007ace7815e4494f7bb2e2e0b0265829"
+  },
+  "server/specmap.js": {
+   "bytes": 2968,
+   "sha256": "07c7ecd3673e5d79f0973238847991379447766653237e8fc1d22c70dfbed19a"
+  },
+  "server/spelldata.js": {
+   "bytes": 4973,
+   "sha256": "ce5359139e48d141e6bda32e819227ba2d853a2cf56f8a9e856d81433a82c805"
+  },
+  "server/wcl.js": {
+   "bytes": 5495,
+   "sha256": "e07197cb7547a43839975082031130dd88e1258d25ac481cb3bb84be6386a14f"
+  },
+  "test/analysis.test.js": {
+   "bytes": 9595,
+   "sha256": "8bc3d7db82681a1102c0eceeaa501a1b7ab69f8f76ceb69c9e7746490a177a34"
+  },
+  "tools/fetch-github.js": {
+   "bytes": 571,
+   "sha256": "95fbc1b59d4823c3725e12c625cc7938e4e28467555afee63f4df57a83909d47"
+  },
+  "tools/launcher/Comparity.cs": {
+   "bytes": 4657,
+   "sha256": "02cb971303682a7732c6b98c377fda2d7dc63f4ec476dbf6dc263474a8245cbb"
+  },
+  "tools/launcher/build.ps1": {
+   "bytes": 403,
+   "sha256": "68a3c85a2c3090d10434bedb9c6665ccb6de654c08803ca580997bc4541a03c9"
+  },
+  "tools/release.ps1": {
+   "bytes": 1389,
+   "sha256": "0ef738075223ea18b5081162c5a694fa50f032246a843db0816ce587e3826d97"
+  }
+ },
+ "last_changed_utc": "2026-12-22T19:57:01Z",
+ "source": "https://github.com/Nibbelz/Comparity",
+ "total_bytes": 3835907,
+ "upstream_commit": {
+  "date": "2026-12-22T18:24:16Z",
+  "message": "Comparity 1.1.0: genauere Rotationspr\u00fcfung",
+  "sha": "7c2610db69a26910ab877d8c93941e4d5220f6f2"
+ }
+}
