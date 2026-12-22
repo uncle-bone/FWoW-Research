@@ -1,0 +1,39 @@
+name: Sync Forever Leveling BiS API
+
+on:
+  schedule:
+    - cron: "27 8 * * *"   # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-forever-leveling-bis-api
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync thunder426/ForeverLevelingBiS-API
+        run: python tools/sync_small_repo.py --repo thunder426/ForeverLevelingBiS-API --branch main --dest data/forever-leveling-bis-api
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/forever-leveling-bis-api
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: sync ForeverLevelingBiS-API mirror"
+            git push
+          fi
