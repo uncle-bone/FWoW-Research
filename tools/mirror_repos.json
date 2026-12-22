@@ -23,6 +23,8 @@
     { "repo": "forevertiers/forevertiers.github.io", "branch": "main", "dest": "data/forevertiers", "note": "Forever tier list, pre-BiS and sim numbers fan site" },
     { "repo": "Emyrk/ChronicleCompanionForever", "branch": "main", "dest": "data/chronicle-companion-forever", "note": "Automatic combat logging addon for Chronicle Forever (MIT)" },
     { "repo": "wowsims/gamedata", "branch": "main", "dest": "data/wowsims-gamedata", "note": "Forever client data tables (spells, items, other tables) with build and hotfix diffs, refreshed every 30 minutes" },
-    { "repo": "reckhou/WoWBlzCode", "branch": "main", "dest": "data/wowblzcode", "note": "Dump of Blizzard UI code (FrameXML) for Forever 1.60.1 and Retail; archived" }
+    { "repo": "reckhou/WoWBlzCode", "branch": "main", "dest": "data/wowblzcode", "note": "Dump of Blizzard UI code (FrameXML) for Forever 1.60.1 and Retail; archived" },
+    { "repo": "wowsims/forever", "branch": "master", "dest": "data/wowsims-forever", "note": "WoW Forever simulator source: Go sim, web UI, DB2 extraction tools (MIT). Large repo" },
+    { "repo": "Emyrk/chronicle", "branch": "main", "dest": "data/chronicle", "note": "Chronicle combat log site and server source, used for Classic and WoW Forever logs. Large repo" }
   ]
 }
