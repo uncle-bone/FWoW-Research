@@ -1,0 +1,99 @@
+# Item names starting with PREMIER_L
+
+Name · slot/type · required level
+
+- [Premier Lamellar Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/274257.md) · Wrist Plate · req 55
+- [Premier Lamellar Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/274244.md) · Chest Plate · req 55
+- [Premier Lamellar Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/274259.md) · Waist Plate · req 55
+- [Premier Lamellar Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/274256.md) · Hands Plate · req 55
+- [Premier Lamellar Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/274246.md) · Head Plate · req 55
+- [Premier Lamellar Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/274245.md) · Legs Plate · req 55
+- [Premier Lamellar Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/274258.md) · Feet Plate · req 55
+- [Premier Lamellar Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/274247.md) · Shoulder Plate · req 55
+- [Premier Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/272726.md) · Chest Leather · req 55
+- [Premier Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/272710.md) · Waist Leather · req 55
+- [Premier Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272704.md) · Feet Leather · req 55
+- [Premier Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272706.md) · Wrist Leather · req 55
+- [Premier Leather Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/272708.md) · Hands Leather · req 55
+- [Premier Leather Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/272728.md) · Legs Leather · req 55
+- [Premier Leather Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/272729.md) · Shoulder Leather · req 55
+- [Premier Leather Veil](https://gblaku.github.io/wow-forever-kb/ai/item/272727.md) · Head Leather · req 55
+- [Premier Legionnaire's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/272537.md) · Waist Mail · req 60
+- [Premier Legionnaire's Chain Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/272535.md) · Wrist Mail · req 60
+- [Premier Legionnaire's Dragonhide Belt](https://gblaku.github.io/wow-forever-kb/ai/item/272521.md) · Waist Leather · req 60
+- [Premier Legionnaire's Dragonhide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272518.md) · Wrist Leather · req 60
+- [Premier Legionnaire's Felweave Belt](https://gblaku.github.io/wow-forever-kb/ai/item/272557.md) · Waist Cloth · req 60
+- [Premier Legionnaire's Felweave Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272555.md) · Wrist Cloth · req 60
+- [Premier Legionnaire's Kodohide Belt](https://gblaku.github.io/wow-forever-kb/ai/item/273420.md) · Waist Leather · req 60
+- [Premier Legionnaire's Kodohide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/273417.md) · Wrist Leather · req 60
+- [Premier Legionnaire's Lamellar Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/274248.md) · Wrist Plate · req 60
+- [Premier Legionnaire's Lamellar Belt](https://gblaku.github.io/wow-forever-kb/ai/item/274249.md) · Waist Plate · req 60
+- [Premier Legionnaire's Linked Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272541.md) · Wrist Mail · req 60
+- [Premier Legionnaire's Linked Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/272540.md) · Waist Mail · req 60
+- [Premier Legionnaire's Magus Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/272503.md) · Wrist Cloth · req 60
+- [Premier Legionnaire's Magus Sash](https://gblaku.github.io/wow-forever-kb/ai/item/272502.md) · Waist Cloth · req 60
+- [Premier Legionnaire's Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/273339.md) · Wrist Mail · req 60
+- [Premier Legionnaire's Mail Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/273338.md) · Waist Mail · req 60
+- [Premier Legionnaire's Mortarplate Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/272511.md) · Wrist Plate · req 60
+- [Premier Legionnaire's Mortarplate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/272512.md) · Waist Plate · req 60
+- [Premier Legionnaire's Ringmail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/273347.md) · Wrist Mail · req 60
+- [Premier Legionnaire's Ringmail Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/273346.md) · Waist Mail · req 60
+- [Premier Legionnaire's Satin Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272571.md) · Wrist Cloth · req 60
+- [Premier Legionnaire's Satin Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/272573.md) · Waist Cloth · req 60
+- [Premier Legionnaire's Scaled Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/274234.md) · Wrist Plate · req 60
+- [Premier Legionnaire's Scaled Belt](https://gblaku.github.io/wow-forever-kb/ai/item/274235.md) · Waist Plate · req 60
+- [Premier Legionnaire's Shadowhide Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/272524.md) · Wrist Leather · req 60
+- [Premier Legionnaire's Shadowhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/272522.md) · Waist Leather · req 60
+- [Premier Legionnaire's Silken Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/273430.md) · Wrist Cloth · req 60
+- [Premier Legionnaire's Silken Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/273432.md) · Waist Cloth · req 60
+- [Premier Legionnaire's Wyrmhide Belt](https://gblaku.github.io/wow-forever-kb/ai/item/273412.md) · Waist Leather · req 60
+- [Premier Legionnaire's Wyrmhide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/273409.md) · Wrist Leather · req 60
+- [Premier Lieutenant Commander's Beasthide Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/272757.md) · Hands Leather · req 60
+- [Premier Lieutenant Commander's Chainmail Grips](https://gblaku.github.io/wow-forever-kb/ai/item/272772.md) · Hands Mail · req 60
+- [Premier Lieutenant Commander's Chevalier Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272780.md) · Hands Plate · req 60
+- [Premier Lieutenant Commander's Dreadweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272808.md) · Hands Cloth · req 60
+- [Premier Lieutenant Commander's Dreamhide Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/273399.md) · Hands Leather · req 60
+- [Premier Lieutenant Commander's Flatmail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/274184.md) · Hands Mail · req 60
+- [Premier Lieutenant Commander's Leather Handgrips](https://gblaku.github.io/wow-forever-kb/ai/item/272763.md) · Hands Leather · req 60
+- [Premier Lieutenant Commander's Linkmail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/274207.md) · Hands Mail · req 60
+- [Premier Lieutenant Commander's Luminous Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/273329.md) · Hands Plate · req 60
+- [Premier Lieutenant Commander's Lunarhide Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/273391.md) · Hands Leather · req 60
+- [Premier Lieutenant Commander's Mooncloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/273427.md) · Hands Cloth · req 60
+- [Premier Lieutenant Commander's Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/272793.md) · Hands Plate · req 60
+- [Premier Lieutenant Commander's Scalemail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/274199.md) · Hands Mail · req 60
+- [Premier Lieutenant Commander's Silk Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272749.md) · Hands Cloth · req 60
+- [Premier Lieutenant Commander's Voidcloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272824.md) · Hands Cloth · req 60
+- [Premier Linked Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/273352.md) · Waist Mail · req 55
+- [Premier Linked Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/272609.md) · Feet Mail · req 55
+- [Premier Linked Grips](https://gblaku.github.io/wow-forever-kb/ai/item/272485.md) · Hands Mail · req 55
+- [Premier Linked Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/272625.md) · Chest Mail · req 55
+- [Premier Linked Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/272647.md) · Head Mail · req 55
+- [Premier Linked Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272488.md) · Legs Mail · req 55
+- [Premier Linked Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/272489.md) · Shoulder Mail · req 55
+- [Premier Linked Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/272497.md) · Wrist Mail · req 55
+- [Premier Linkmail Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/274219.md) · Chest Mail · req 55
+- [Premier Linkmail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/274224.md) · Waist Mail · req 55
+- [Premier Linkmail Helm](https://gblaku.github.io/wow-forever-kb/ai/item/274218.md) · Head Mail · req 55
+- [Premier Linkmail Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/274221.md) · Legs Mail · req 55
+- [Premier Linkmail Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/274222.md) · Shoulder Mail · req 55
+- [Premier Linkmail Vices](https://gblaku.github.io/wow-forever-kb/ai/item/274220.md) · Hands Mail · req 55
+- [Premier Linkmail Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/274217.md) · Feet Mail · req 55
+- [Premier Linkmail Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/274223.md) · Wrist Mail · req 55
+- [Premier Luminous Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/273364.md) · Wrist Plate · req 55
+- [Premier Luminous Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/272852.md) · Chest Plate · req 55
+- [Premier Luminous Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/273366.md) · Waist Plate · req 55
+- [Premier Luminous Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/273363.md) · Hands Plate · req 55
+- [Premier Luminous Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/272854.md) · Head Plate · req 55
+- [Premier Luminous Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272853.md) · Legs Plate · req 55
+- [Premier Luminous Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/273365.md) · Feet Plate · req 55
+- [Premier Luminous Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/272855.md) · Shoulder Plate · req 55
+- [Premier Lunarhide Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/272835.md) · Wrist Leather · req 55
+- [Premier Lunarhide Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/273370.md) · Feet Leather · req 55
+- [Premier Lunarhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/273369.md) · Waist Leather · req 55
+- [Premier Lunarhide Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/273368.md) · Hands Leather · req 55
+- [Premier Lunarhide Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/272669.md) · Head Leather · req 55
+- [Premier Lunarhide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272656.md) · Legs Leather · req 55
+- [Premier Lunarhide Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/272670.md) · Shoulder Leather · req 55
+- [Premier Lunarhide Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/273371.md) · Chest Leather · req 55
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,59 @@
+# Item names starting with PATTERN__R
+
+Name · slot/type · required level
+
+- [Pattern: Rad-Resistant Scale Hood](https://gblaku.github.io/wow-forever-kb/ai/item/215424.md) · Non-equippable Leatherworking · req -
+- [Pattern: Radiant Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254048.md) · Non-equippable Tailoring · req 1
+- [Pattern: Radiant Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254106.md) · Non-equippable Tailoring · req 1
+- [Pattern: Radiant Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/254032.md) · Non-equippable Tailoring · req 1
+- [Pattern: Radiant Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/254118.md) · Non-equippable Tailoring · req 1
+- [Pattern: Radiant Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254012.md) · Non-equippable Tailoring · req 1
+- [Pattern: Radiant Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254092.md) · Non-equippable Tailoring · req 1
+- [Pattern: Raptor Hide Belt](https://gblaku.github.io/wow-forever-kb/ai/item/13288.md) · Non-equippable Leatherworking · req -
+- [Pattern: Raptor Hide Harness](https://gblaku.github.io/wow-forever-kb/ai/item/13287.md) · Non-equippable Leatherworking · req -
+- [Pattern: Red Dragonscale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15730.md) · Non-equippable Leatherworking · req -
+- [Pattern: Red Dragonscale Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/252937.md) · Non-equippable Leatherworking · req -
+- [Pattern: Red Linen Bag](https://gblaku.github.io/wow-forever-kb/ai/item/5771.md) · Non-equippable Tailoring · req -
+- [Pattern: Red Linen Robe](https://gblaku.github.io/wow-forever-kb/ai/item/2598.md) · Non-equippable Tailoring · req -
+- [Pattern: Red Linen Vest](https://gblaku.github.io/wow-forever-kb/ai/item/6271.md) · Non-equippable Tailoring · req -
+- [Pattern: Red Mageweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10312.md) · Non-equippable Tailoring · req -
+- [Pattern: Red Mageweave Headband](https://gblaku.github.io/wow-forever-kb/ai/item/10320.md) · Non-equippable Tailoring · req -
+- [Pattern: Red Mageweave Pants](https://gblaku.github.io/wow-forever-kb/ai/item/10302.md) · Non-equippable Tailoring · req -
+- [Pattern: Red Mageweave Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/10315.md) · Non-equippable Tailoring · req -
+- [Pattern: Red Mageweave Vest](https://gblaku.github.io/wow-forever-kb/ai/item/10300.md) · Non-equippable Tailoring · req -
+- [Pattern: Red Whelp Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7290.md) · Non-equippable Leatherworking · req -
+- [Pattern: Red Winter Clothes](https://gblaku.github.io/wow-forever-kb/ai/item/34319.md) · Non-equippable Tailoring · req -
+- [Pattern: Red Woolen Bag](https://gblaku.github.io/wow-forever-kb/ai/item/5772.md) · Non-equippable Tailoring · req -
+- [Pattern: Red Woolen Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4345.md) · Non-equippable Tailoring · req -
+- [Pattern: Reinforced Woolen Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/4347.md) · Non-equippable Tailoring · req -
+- [Pattern: Rich Purple Silk Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/4354.md) · Non-equippable Tailoring · req -
+- [Pattern: Rime-encrusted Boots](https://gblaku.github.io/wow-forever-kb/ai/item/279317.md) · Non-equippable Tailoring · req -
+- [Pattern: Robe of the Archmage](https://gblaku.github.io/wow-forever-kb/ai/item/14513.md) · Non-equippable Tailoring · req -
+- [Pattern: Robe of the Void](https://gblaku.github.io/wow-forever-kb/ai/item/14514.md) · Non-equippable Tailoring · req -
+- [Pattern: Robe of Winter Night](https://gblaku.github.io/wow-forever-kb/ai/item/14493.md) · Non-equippable Tailoring · req -
+- [Pattern: Robes of Arcana](https://gblaku.github.io/wow-forever-kb/ai/item/5773.md) · Non-equippable Tailoring · req -
+- [Pattern: Robes of Fiery Devastation](https://gblaku.github.io/wow-forever-kb/ai/item/279315.md) · Non-equippable Tailoring · req -
+- [Pattern: Rugged Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/7288.md) · Non-equippable Leatherworking · req -
+- [Pattern: Runecloth Bag](https://gblaku.github.io/wow-forever-kb/ai/item/14468.md) · Non-equippable Tailoring · req -
+- [Pattern: Runecloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14488.md) · Non-equippable Tailoring · req -
+- [Pattern: Runecloth Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14472.md) · Non-equippable Tailoring · req -
+- [Pattern: Runecloth Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/254124.md) · Non-equippable Tailoring · req 1
+- [Pattern: Runecloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14481.md) · Non-equippable Tailoring · req -
+- [Pattern: Runecloth Headband](https://gblaku.github.io/wow-forever-kb/ai/item/14498.md) · Non-equippable Tailoring · req -
+- [Pattern: Runecloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14491.md) · Non-equippable Tailoring · req -
+- [Pattern: Runecloth Reagent Bag](https://gblaku.github.io/wow-forever-kb/ai/item/254080.md) · Non-equippable Tailoring · req 1
+- [Pattern: Runecloth Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14469.md) · Non-equippable Tailoring · req -
+- [Pattern: Runecloth Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/14504.md) · Non-equippable Tailoring · req -
+- [Pattern: Runecloth Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/14470.md) · Non-equippable Tailoring · req -
+- [Pattern: Runed Stygian Belt](https://gblaku.github.io/wow-forever-kb/ai/item/20548.md) · Non-equippable Tailoring · req -
+- [Pattern: Runed Stygian Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20547.md) · Non-equippable Tailoring · req -
+- [Pattern: Runed Stygian Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/20546.md) · Non-equippable Tailoring · req -
+- [Pattern: Runic Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/15776.md) · Non-equippable Leatherworking · req -
+- [Pattern: Runic Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15745.md) · Non-equippable Leatherworking · req -
+- [Pattern: Runic Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15739.md) · Non-equippable Leatherworking · req -
+- [Pattern: Runic Leather Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15731.md) · Non-equippable Leatherworking · req -
+- [Pattern: Runic Leather Headband](https://gblaku.github.io/wow-forever-kb/ai/item/15756.md) · Non-equippable Leatherworking · req -
+- [Pattern: Runic Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/15765.md) · Non-equippable Leatherworking · req -
+- [Pattern: Runic Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15777.md) · Non-equippable Leatherworking · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

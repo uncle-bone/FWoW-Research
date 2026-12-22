@@ -1,0 +1,59 @@
+# Item names starting with PREMIER_S
+
+Name · slot/type · required level
+
+- [Premier Satin Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272568.md) · Feet Cloth · req 55
+- [Premier Satin Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/272562.md) · Head Cloth · req 55
+- [Premier Satin Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/272567.md) · Wrist Cloth · req 55
+- [Premier Satin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272569.md) · Hands Cloth · req 55
+- [Premier Satin Sash](https://gblaku.github.io/wow-forever-kb/ai/item/272566.md) · Waist Cloth · req 55
+- [Premier Satin Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/272565.md) · Shoulder Cloth · req 55
+- [Premier Satin Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/272563.md) · Legs Cloth · req 55
+- [Premier Satin Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/272564.md) · Chest Cloth · req 55
+- [Premier Scaled Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/274229.md) · Wrist Plate · req 55
+- [Premier Scaled Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/274230.md) · Chest Plate · req 55
+- [Premier Scaled Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/274228.md) · Waist Plate · req 55
+- [Premier Scaled Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/274227.md) · Hands Plate · req 55
+- [Premier Scaled Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/274231.md) · Head Plate · req 55
+- [Premier Scaled Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/274232.md) · Legs Plate · req 55
+- [Premier Scaled Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/274226.md) · Feet Plate · req 55
+- [Premier Scaled Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/274233.md) · Shoulder Plate · req 55
+- [Premier Scalemail Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/274179.md) · Chest Mail · req 55
+- [Premier Scalemail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/274225.md) · Waist Mail · req 55
+- [Premier Scalemail Helm](https://gblaku.github.io/wow-forever-kb/ai/item/274178.md) · Head Mail · req 55
+- [Premier Scalemail Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/274195.md) · Legs Mail · req 55
+- [Premier Scalemail Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/274197.md) · Shoulder Mail · req 55
+- [Premier Scalemail Vices](https://gblaku.github.io/wow-forever-kb/ai/item/274193.md) · Hands Mail · req 55
+- [Premier Scalemail Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/274176.md) · Feet Mail · req 55
+- [Premier Scalemail Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/274215.md) · Wrist Mail · req 55
+- [Premier Senior Sergeant's Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/274968.md) · Neck Miscellaneous · req 55
+- [Premier Sergeant's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/272589.md) · Back Cloth · req 55
+- [Premier Sergeant's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/272699.md) · Back Cloth · req 55
+- [Premier Sergeant's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/272578.md) · Back Cloth · req 55
+- [Premier Sergeant's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/272698.md) · Back Cloth · req 55
+- [Premier Shadowhide Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/272465.md) · Wrist Leather · req 55
+- [Premier Shadowhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/272468.md) · Waist Leather · req 55
+- [Premier Shadowhide Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/272473.md) · Chest Leather · req 55
+- [Premier Shadowhide Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/272474.md) · Head Leather · req 55
+- [Premier Shadowhide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272476.md) · Legs Leather · req 55
+- [Premier Shadowhide Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/272475.md) · Shoulder Leather · req 55
+- [Premier Shadowhide Vices](https://gblaku.github.io/wow-forever-kb/ai/item/272467.md) · Hands Leather · req 55
+- [Premier Shadowhide Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/272608.md) · Feet Leather · req 55
+- [Premier Silk Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272701.md) · Feet Cloth · req 55
+- [Premier Silk Crown](https://gblaku.github.io/wow-forever-kb/ai/item/272725.md) · Head Cloth · req 55
+- [Premier Silk Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/272702.md) · Wrist Cloth · req 55
+- [Premier Silk Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272703.md) · Hands Cloth · req 55
+- [Premier Silk Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272723.md) · Legs Cloth · req 55
+- [Premier Silk Raiment](https://gblaku.github.io/wow-forever-kb/ai/item/272722.md) · Chest Cloth · req 55
+- [Premier Silk Sash](https://gblaku.github.io/wow-forever-kb/ai/item/272700.md) · Waist Cloth · req 55
+- [Premier Silk Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/272724.md) · Shoulder Cloth · req 55
+- [Premier Silken Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/273450.md) · Wrist Cloth · req 55
+- [Premier Silken Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/272619.md) · Hands Cloth · req 55
+- [Premier Silken Hood](https://gblaku.github.io/wow-forever-kb/ai/item/272649.md) · Head Cloth · req 55
+- [Premier Silken Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/272663.md) · Legs Cloth · req 55
+- [Premier Silken Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/272650.md) · Shoulder Cloth · req 55
+- [Premier Silken Sash](https://gblaku.github.io/wow-forever-kb/ai/item/275437.md) · Waist Cloth · req 55
+- [Premier Silken Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/272634.md) · Chest Cloth · req 55
+- [Premier Silken Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/272611.md) · Feet Cloth · req 55
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,59 @@
+# Item names starting with PREMIER_C
+
+Name · slot/type · required level
+
+- [Premier Centurion's Chain Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/272534.md) · Feet Mail · req 60
+- [Premier Centurion's Dragonhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272519.md) · Feet Leather · req 60
+- [Premier Centurion's Felweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272554.md) · Feet Cloth · req 60
+- [Premier Centurion's Kodohide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273418.md) · Feet Leather · req 60
+- [Premier Centurion's Lamellar Boots](https://gblaku.github.io/wow-forever-kb/ai/item/274251.md) · Feet Plate · req 60
+- [Premier Centurion's Linked Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272538.md) · Feet Mail · req 60
+- [Premier Centurion's Magus Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272504.md) · Feet Cloth · req 60
+- [Premier Centurion's Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273336.md) · Feet Mail · req 60
+- [Premier Centurion's Mortarplate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272510.md) · Feet Plate · req 60
+- [Premier Centurion's Ringmail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273344.md) · Feet Mail · req 60
+- [Premier Centurion's Satin Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272570.md) · Feet Cloth · req 60
+- [Premier Centurion's Scaled Boots](https://gblaku.github.io/wow-forever-kb/ai/item/274237.md) · Feet Plate · req 60
+- [Premier Centurion's Shadowhide Treads](https://gblaku.github.io/wow-forever-kb/ai/item/272523.md) · Feet Leather · req 60
+- [Premier Centurion's Silken Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273429.md) · Feet Cloth · req 60
+- [Premier Centurion's Wyrmhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273410.md) · Feet Leather · req 60
+- [Premier Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272496.md) · Feet Mail · req 55
+- [Premier Chain Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272483.md) · Wrist Mail · req 55
+- [Premier Chain Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/272490.md) · Chest Mail · req 55
+- [Premier Chain Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/272495.md) · Hands Mail · req 55
+- [Premier Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/272494.md) · Waist Mail · req 55
+- [Premier Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272492.md) · Legs Mail · req 55
+- [Premier Chain Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/272640.md) · Shoulder Mail · req 55
+- [Premier Chainmail Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/272830.md) · Wrist Mail · req 55
+- [Premier Chainmail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272713.md) · Feet Mail · req 55
+- [Premier Chainmail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/272715.md) · Hands Mail · req 55
+- [Premier Chainmail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/272712.md) · Waist Mail · req 55
+- [Premier Chainmail Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/272734.md) · Chest Mail · req 55
+- [Premier Chainmail Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/272737.md) · Head Mail · req 55
+- [Premier Chainmail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272735.md) · Legs Mail · req 55
+- [Premier Chainmail Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/272736.md) · Shoulder Mail · req 55
+- [Premier Champion's Chain Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272536.md) · Hands Mail · req 60
+- [Premier Champion's Dragonhide Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272520.md) · Hands Leather · req 60
+- [Premier Champion's Felweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272556.md) · Hands Cloth · req 60
+- [Premier Champion's Kodohide Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/273419.md) · Hands Leather · req 60
+- [Premier Champion's Lamellar Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/274250.md) · Hands Plate · req 60
+- [Premier Champion's Linked Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/272539.md) · Hands Mail · req 60
+- [Premier Champion's Magus Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/272505.md) · Hands Cloth · req 60
+- [Premier Champion's Mail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/273337.md) · Hands Mail · req 60
+- [Premier Champion's Mortarplate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/272513.md) · Hands Plate · req 60
+- [Premier Champion's Ringmail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/273345.md) · Hands Mail · req 60
+- [Premier Champion's Satin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272572.md) · Hands Cloth · req 60
+- [Premier Champion's Scaled Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/274236.md) · Hands Plate · req 60
+- [Premier Champion's Shadowhide Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/272525.md) · Hands Leather · req 60
+- [Premier Champion's Silken Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/273431.md) · Hands Cloth · req 60
+- [Premier Champion's Wyrmhide Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/273411.md) · Hands Leather · req 60
+- [Premier Chevalier Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/272721.md) · Wrist Plate · req 55
+- [Premier Chevalier Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/272742.md) · Chest Plate · req 55
+- [Premier Chevalier Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/272720.md) · Waist Plate · req 55
+- [Premier Chevalier Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/272719.md) · Hands Plate · req 55
+- [Premier Chevalier Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/272743.md) · Head Plate · req 55
+- [Premier Chevalier Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272744.md) · Legs Plate · req 55
+- [Premier Chevalier Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/272718.md) · Feet Plate · req 55
+- [Premier Chevalier Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/272745.md) · Shoulder Plate · req 55
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,74 @@
+# Item names starting with PATTERN__F
+
+Name · slot/type · required level
+
+- [Pattern: Faintly Glowing Leather](https://gblaku.github.io/wow-forever-kb/ai/item/215367.md) · Non-equippable Leatherworking · req -
+- [Pattern: Fel Cape](https://gblaku.github.io/wow-forever-kb/ai/item/279318.md) · Non-equippable Tailoring · req -
+- [Pattern: Felblood Soul Bag](https://gblaku.github.io/wow-forever-kb/ai/item/279320.md) · Non-equippable Tailoring · req -
+- [Pattern: Felcloth Bag](https://gblaku.github.io/wow-forever-kb/ai/item/21369.md) · Non-equippable Tailoring · req -
+- [Pattern: Felcloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14492.md) · Non-equippable Tailoring · req -
+- [Pattern: Felcloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/18415.md) · Non-equippable Tailoring · req -
+- [Pattern: Felcloth Hood](https://gblaku.github.io/wow-forever-kb/ai/item/14496.md) · Non-equippable Tailoring · req -
+- [Pattern: Felcloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14483.md) · Non-equippable Tailoring · req -
+- [Pattern: Felcloth Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14506.md) · Non-equippable Tailoring · req -
+- [Pattern: Felcloth Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/14508.md) · Non-equippable Tailoring · req -
+- [Pattern: Festival Dress](https://gblaku.github.io/wow-forever-kb/ai/item/21722.md) · Non-equippable Tailoring · req -
+- [Pattern: Festival Suit](https://gblaku.github.io/wow-forever-kb/ai/item/21723.md) · Non-equippable Tailoring · req -
+- [Pattern: Fiery Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254042.md) · Non-equippable Tailoring · req 1
+- [Pattern: Fiery Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254100.md) · Non-equippable Tailoring · req 1
+- [Pattern: Fiery Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/254026.md) · Non-equippable Tailoring · req 1
+- [Pattern: Fiery Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/254112.md) · Non-equippable Tailoring · req 1
+- [Pattern: Fiery Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254006.md) · Non-equippable Tailoring · req 1
+- [Pattern: Fiery Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254086.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Flame Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253980.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Flame Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253906.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Flame Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253942.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Pearly Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253984.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Pearly Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253910.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Pearly Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253946.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Pristine Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253976.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Pristine Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253902.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Pristine Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253938.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Shadow Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253982.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Shadow Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253908.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Shadow Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253944.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Shining Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253986.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Shining Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253912.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Shining Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253948.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Silky Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253978.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Silky Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253904.md) · Non-equippable Tailoring · req 1
+- [Pattern: Filigreed Silky Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253940.md) · Non-equippable Tailoring · req 1
+- [Pattern: Fine Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2406.md) · Non-equippable Leatherworking · req -
+- [Pattern: Fine Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2408.md) · Non-equippable Leatherworking · req -
+- [Pattern: Fine Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/5972.md) · Non-equippable Leatherworking · req -
+- [Pattern: Flame Boots](https://gblaku.github.io/wow-forever-kb/ai/item/253894.md) · Non-equippable Tailoring · req 1
+- [Pattern: Flame Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253954.md) · Non-equippable Tailoring · req 1
+- [Pattern: Flame Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/253918.md) · Non-equippable Tailoring · req 1
+- [Pattern: Flame Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253966.md) · Non-equippable Tailoring · req 1
+- [Pattern: Flame Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253992.md) · Non-equippable Tailoring · req 1
+- [Pattern: Flame Sash](https://gblaku.github.io/wow-forever-kb/ai/item/253930.md) · Non-equippable Tailoring · req 1
+- [Pattern: Flarecore Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/17018.md) · Non-equippable Tailoring · req -
+- [Pattern: Flarecore Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/19220.md) · Non-equippable Tailoring · req -
+- [Pattern: Flarecore Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/17017.md) · Non-equippable Tailoring · req -
+- [Pattern: Flarecore Robe](https://gblaku.github.io/wow-forever-kb/ai/item/19219.md) · Non-equippable Tailoring · req -
+- [Pattern: Flarecore Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/18265.md) · Non-equippable Tailoring · req -
+- [Pattern: Forceful Heavy Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252812.md) · Non-equippable Leatherworking · req -
+- [Pattern: Forceful Medium Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252784.md) · Non-equippable Leatherworking · req -
+- [Pattern: Forceful Rugged Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252942.md) · Non-equippable Leatherworking · req -
+- [Pattern: Forceful Thick Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252834.md) · Non-equippable Leatherworking · req -
+- [Pattern: Frostsaber Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15740.md) · Non-equippable Leatherworking · req -
+- [Pattern: Frostsaber Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15761.md) · Non-equippable Leatherworking · req -
+- [Pattern: Frostsaber Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15747.md) · Non-equippable Leatherworking · req -
+- [Pattern: Frostsaber Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/15779.md) · Non-equippable Leatherworking · req -
+- [Pattern: Frostweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14474.md) · Non-equippable Tailoring · req -
+- [Pattern: Frostweave Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14489.md) · Non-equippable Tailoring · req -
+- [Pattern: Frostweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14467.md) · Non-equippable Tailoring · req -
+- [Pattern: Frostweave Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/14466.md) · Non-equippable Tailoring · req -
+- [Pattern: Frothing Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254040.md) · Non-equippable Tailoring · req 1
+- [Pattern: Frothing Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254098.md) · Non-equippable Tailoring · req 1
+- [Pattern: Frothing Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/254024.md) · Non-equippable Tailoring · req 1
+- [Pattern: Frothing Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/254110.md) · Non-equippable Tailoring · req 1
+- [Pattern: Frothing Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254004.md) · Non-equippable Tailoring · req 1
+- [Pattern: Frothing Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254084.md) · Non-equippable Tailoring · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,59 @@
+# Item names starting with PREMIER_K
+
+Name · slot/type · required level
+
+- [Premier Knight-Captain's Beasthide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272754.md) · Wrist Leather · req 60
+- [Premier Knight-Captain's Beasthide Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/272756.md) · Waist Leather · req 60
+- [Premier Knight-Captain's Chainmail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272770.md) · Wrist Mail · req 60
+- [Premier Knight-Captain's Chainmail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/272773.md) · Waist Mail · req 60
+- [Premier Knight-Captain's Chevalier Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/272778.md) · Wrist Plate · req 60
+- [Premier Knight-Captain's Chevalier Belt](https://gblaku.github.io/wow-forever-kb/ai/item/272779.md) · Waist Plate · req 60
+- [Premier Knight-Captain's Dreadweave Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/272806.md) · Wrist Cloth · req 60
+- [Premier Knight-Captain's Dreadweave Sash](https://gblaku.github.io/wow-forever-kb/ai/item/272809.md) · Waist Cloth · req 60
+- [Premier Knight-Captain's Dreamhide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/273397.md) · Wrist Leather · req 60
+- [Premier Knight-Captain's Dreamhide Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/273398.md) · Waist Leather · req 60
+- [Premier Knight-Captain's Flatmail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/274186.md) · Wrist Mail · req 60
+- [Premier Knight-Captain's Flatmail Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/274185.md) · Waist Mail · req 60
+- [Premier Knight-Captain's Leather Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/272769.md) · Wrist Leather · req 60
+- [Premier Knight-Captain's Leather Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/272767.md) · Waist Leather · req 60
+- [Premier Knight-Captain's Linkmail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/274209.md) · Wrist Mail · req 60
+- [Premier Knight-Captain's Linkmail Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/274208.md) · Waist Mail · req 60
+- [Premier Knight-Captain's Luminous Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/273327.md) · Wrist Plate · req 60
+- [Premier Knight-Captain's Luminous Belt](https://gblaku.github.io/wow-forever-kb/ai/item/273328.md) · Waist Plate · req 60
+- [Premier Knight-Captain's Lunarhide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/273389.md) · Wrist Leather · req 60
+- [Premier Knight-Captain's Lunarhide Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/273390.md) · Waist Leather · req 60
+- [Premier Knight-Captain's Mooncloth Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/273425.md) · Wrist Cloth · req 60
+- [Premier Knight-Captain's Mooncloth Sash](https://gblaku.github.io/wow-forever-kb/ai/item/273428.md) · Waist Cloth · req 60
+- [Premier Knight-Captain's Plate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272790.md) · Wrist Plate · req 60
+- [Premier Knight-Captain's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/272791.md) · Waist Plate · req 60
+- [Premier Knight-Captain's Scalemail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/274201.md) · Wrist Mail · req 60
+- [Premier Knight-Captain's Scalemail Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/274200.md) · Waist Mail · req 60
+- [Premier Knight-Captain's Silk Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272747.md) · Wrist Cloth · req 60
+- [Premier Knight-Captain's Silk Sash](https://gblaku.github.io/wow-forever-kb/ai/item/272748.md) · Waist Cloth · req 60
+- [Premier Knight-Captain's Voidcloth Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272822.md) · Wrist Cloth · req 60
+- [Premier Knight-Captain's Voidcloth Sash](https://gblaku.github.io/wow-forever-kb/ai/item/272825.md) · Waist Cloth · req 60
+- [Premier Knight-Champion's Beasthide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272768.md) · Feet Leather · req 60
+- [Premier Knight-Champion's Chainmail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272771.md) · Feet Mail · req 60
+- [Premier Knight-Champion's Chevalier Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272781.md) · Feet Plate · req 60
+- [Premier Knight-Champion's Dreadweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272807.md) · Feet Cloth · req 60
+- [Premier Knight-Champion's Dreamhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273404.md) · Feet Leather · req 60
+- [Premier Knight-Champion's Flatmail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/274183.md) · Feet Mail · req 60
+- [Premier Knight-Champion's Leather Footguards](https://gblaku.github.io/wow-forever-kb/ai/item/272755.md) · Feet Leather · req 60
+- [Premier Knight-Champion's Linkmail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/274206.md) · Feet Mail · req 60
+- [Premier Knight-Champion's Luminous Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273330.md) · Feet Plate · req 60
+- [Premier Knight-Champion's Lunarhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273396.md) · Feet Leather · req 60
+- [Premier Knight-Champion's Mooncloth Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/273426.md) · Feet Cloth · req 60
+- [Premier Knight-Champion's Plate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272792.md) · Feet Plate · req 60
+- [Premier Knight-Champion's Scalemail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/274198.md) · Feet Mail · req 60
+- [Premier Knight-Champion's Silk Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/272746.md) · Feet Cloth · req 60
+- [Premier Knight-Champion's Voidcloth Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/272823.md) · Feet Cloth · req 60
+- [Premier Kodohide Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/272461.md) · Wrist Leather · req 55
+- [Premier Kodohide Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/272626.md) · Chest Leather · req 55
+- [Premier Kodohide Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/272464.md) · Hands Leather · req 55
+- [Premier Kodohide Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/272641.md) · Head Leather · req 55
+- [Premier Kodohide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272627.md) · Legs Leather · req 55
+- [Premier Kodohide Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/272642.md) · Shoulder Leather · req 55
+- [Premier Kodohide Treads](https://gblaku.github.io/wow-forever-kb/ai/item/272606.md) · Feet Leather · req 55
+- [Premier Kodohide Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/273367.md) · Waist Leather · req 55
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

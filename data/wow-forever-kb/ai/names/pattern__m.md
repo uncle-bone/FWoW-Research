@@ -1,0 +1,56 @@
+# Item names starting with PATTERN__M
+
+Name · slot/type · required level
+
+- [Pattern: Mageweave Reagent Bag](https://gblaku.github.io/wow-forever-kb/ai/item/254036.md) · Non-equippable Tailoring · req 1
+- [Pattern: Mana-infused Cord](https://gblaku.github.io/wow-forever-kb/ai/item/279316.md) · Non-equippable Tailoring · req -
+- [Pattern: Manaflare Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273975.md) · Non-equippable Tailoring · req 1
+- [Pattern: Manaflare Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/273973.md) · Non-equippable Tailoring · req 1
+- [Pattern: Manaflare Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/273974.md) · Non-equippable Tailoring · req 1
+- [Pattern: Manaflare Pants](https://gblaku.github.io/wow-forever-kb/ai/item/273972.md) · Non-equippable Tailoring · req 1
+- [Pattern: Mantle of Conviction](https://gblaku.github.io/wow-forever-kb/ai/item/273990.md) · Non-equippable Tailoring · req 1
+- [Pattern: Mantle of the Timbermaw](https://gblaku.github.io/wow-forever-kb/ai/item/19218.md) · Non-equippable Tailoring · req -
+- [Pattern: Mastercrafted Shifting Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/228276.md) · Non-equippable Leatherworking · req -
+- [Pattern: Masterwork Volcanic Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/227906.md) · Non-equippable Leatherworking · req -
+- [Pattern: Masterwork Volcanic Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/227908.md) · Non-equippable Leatherworking · req -
+- [Pattern: Masterwork Volcanic Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/227907.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252832.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252864.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252857.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Leather Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252871.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252842.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Leather Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/252847.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252852.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Leather Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/252876.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Mail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252925.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252899.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252907.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Mail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252921.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Mail Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/252913.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mender's Mail Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252903.md) · Non-equippable Leatherworking · req -
+- [Pattern: Might of the Timbermaw](https://gblaku.github.io/wow-forever-kb/ai/item/19326.md) · Non-equippable Leatherworking · req -
+- [Pattern: Molten Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19333.md) · Non-equippable Leatherworking · req -
+- [Pattern: Molten Helm](https://gblaku.github.io/wow-forever-kb/ai/item/17023.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mongoose Boots](https://gblaku.github.io/wow-forever-kb/ai/item/18515.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mooncloth](https://gblaku.github.io/wow-forever-kb/ai/item/14526.md) · Non-equippable Tailoring · req -
+- [Pattern: Mooncloth Bag](https://gblaku.github.io/wow-forever-kb/ai/item/14499.md) · Non-equippable Tailoring · req -
+- [Pattern: Mooncloth Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/14509.md) · Non-equippable Tailoring · req -
+- [Pattern: Mooncloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/18417.md) · Non-equippable Tailoring · req -
+- [Pattern: Mooncloth Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14497.md) · Non-equippable Tailoring · req -
+- [Pattern: Mooncloth Reagent Bag](https://gblaku.github.io/wow-forever-kb/ai/item/254134.md) · Non-equippable Tailoring · req 1
+- [Pattern: Mooncloth Robe](https://gblaku.github.io/wow-forever-kb/ai/item/18487.md) · Non-equippable Tailoring · req -
+- [Pattern: Mooncloth Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/14507.md) · Non-equippable Tailoring · req -
+- [Pattern: Mooncloth Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14501.md) · Non-equippable Tailoring · req -
+- [Pattern: Moonglow Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252764.md) · Non-equippable Leatherworking · req -
+- [Pattern: Moonglow Vest](https://gblaku.github.io/wow-forever-kb/ai/item/6710.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mourning Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/279306.md) · Non-equippable Leatherworking · req -
+- [Pattern: Murloc Scale Belt](https://gblaku.github.io/wow-forever-kb/ai/item/5786.md) · Non-equippable Leatherworking · req -
+- [Pattern: Murloc Scale Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/5789.md) · Non-equippable Leatherworking · req -
+- [Pattern: Murloc Scale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/5787.md) · Non-equippable Leatherworking · req -
+- [Pattern: Murloc Scale Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/252763.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mystic Heavy Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252811.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mystic Medium Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252783.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mystic Rugged Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252941.md) · Non-equippable Leatherworking · req -
+- [Pattern: Mystic Thick Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252833.md) · Non-equippable Leatherworking · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

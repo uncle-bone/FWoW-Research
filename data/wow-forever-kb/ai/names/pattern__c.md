@@ -1,0 +1,66 @@
+# Item names starting with PATTERN__C
+
+Name · slot/type · required level
+
+- [Pattern: Cenarion Herb Bag](https://gblaku.github.io/wow-forever-kb/ai/item/22310.md) · Non-equippable Tailoring · req -
+- [Pattern: Centaur Hoofwarmers](https://gblaku.github.io/wow-forever-kb/ai/item/274491.md) · Non-equippable Leatherworking · req -
+- [Pattern: Charged Scorpid Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252909.md) · Non-equippable Leatherworking · req -
+- [Pattern: Charged Scorpid Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252936.md) · Non-equippable Leatherworking · req -
+- [Pattern: Charged Scorpid Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252927.md) · Non-equippable Leatherworking · req -
+- [Pattern: Charged Scorpid Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252930.md) · Non-equippable Leatherworking · req -
+- [Pattern: Charged Scorpid Helm](https://gblaku.github.io/wow-forever-kb/ai/item/252915.md) · Non-equippable Leatherworking · req -
+- [Pattern: Charged Scorpid Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/252934.md) · Non-equippable Leatherworking · req -
+- [Pattern: Charged Scorpid Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252917.md) · Non-equippable Leatherworking · req -
+- [Pattern: Charged Scorpid Vest](https://gblaku.github.io/wow-forever-kb/ai/item/252932.md) · Non-equippable Leatherworking · req -
+- [Pattern: Chimeric Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15737.md) · Non-equippable Leatherworking · req -
+- [Pattern: Chimeric Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15729.md) · Non-equippable Leatherworking · req -
+- [Pattern: Chimeric Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15746.md) · Non-equippable Leatherworking · req -
+- [Pattern: Chimeric Vest](https://gblaku.github.io/wow-forever-kb/ai/item/15755.md) · Non-equippable Leatherworking · req -
+- [Pattern: Chromatic Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/18517.md) · Non-equippable Leatherworking · req -
+- [Pattern: Chromatic Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/19331.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cindercloth Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14482.md) · Non-equippable Tailoring · req -
+- [Pattern: Cindercloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14476.md) · Non-equippable Tailoring · req -
+- [Pattern: Cindercloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14490.md) · Non-equippable Tailoring · req -
+- [Pattern: Cindercloth Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14471.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloak of Earth and Sky](https://gblaku.github.io/wow-forever-kb/ai/item/279319.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloak of Fire](https://gblaku.github.io/wow-forever-kb/ai/item/14486.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloak of Warding](https://gblaku.github.io/wow-forever-kb/ai/item/18418.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloudy Gustwoven Belt](https://gblaku.github.io/wow-forever-kb/ai/item/276937.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Gustwoven Boots](https://gblaku.github.io/wow-forever-kb/ai/item/276939.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Gustwoven Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/276935.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Gustwoven Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/276936.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Gustwoven Harness](https://gblaku.github.io/wow-forever-kb/ai/item/276934.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Gustwoven Hood](https://gblaku.github.io/wow-forever-kb/ai/item/276978.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Gustwoven Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/276979.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Gustwoven Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/276938.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Stormsewn Cord](https://gblaku.github.io/wow-forever-kb/ai/item/276949.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloudy Stormsewn Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/276982.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloudy Stormsewn Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/276947.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloudy Stormsewn Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/276983.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloudy Stormsewn Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/276948.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloudy Stormsewn Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/276950.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloudy Stormsewn Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/276951.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloudy Stormsewn Vest](https://gblaku.github.io/wow-forever-kb/ai/item/276946.md) · Non-equippable Tailoring · req -
+- [Pattern: Cloudy Windraveled Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/276941.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Windraveled Cover](https://gblaku.github.io/wow-forever-kb/ai/item/276980.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Windraveled Drapes](https://gblaku.github.io/wow-forever-kb/ai/item/276981.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Windraveled Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/276945.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Windraveled Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/276940.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Windraveled Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/276942.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Windraveled Pants](https://gblaku.github.io/wow-forever-kb/ai/item/276944.md) · Non-equippable Leatherworking · req -
+- [Pattern: Cloudy Windraveled Strap](https://gblaku.github.io/wow-forever-kb/ai/item/276943.md) · Non-equippable Leatherworking · req -
+- [Pattern: Colorful Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/10316.md) · Non-equippable Tailoring · req -
+- [Pattern: Comfortable Leather Hat](https://gblaku.github.io/wow-forever-kb/ai/item/8384.md) · Non-equippable Leatherworking · req -
+- [Pattern: Core Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/18252.md) · Non-equippable Leatherworking · req -
+- [Pattern: Core Felcloth Bag](https://gblaku.github.io/wow-forever-kb/ai/item/21371.md) · Non-equippable Tailoring · req -
+- [Pattern: Corehound Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19332.md) · Non-equippable Leatherworking · req -
+- [Pattern: Corehound Boots](https://gblaku.github.io/wow-forever-kb/ai/item/17022.md) · Non-equippable Leatherworking · req -
+- [Pattern: Crimson Dawnwoven Bag](https://gblaku.github.io/wow-forever-kb/ai/item/239150.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Crimson Silk Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7087.md) · Non-equippable Tailoring · req -
+- [Pattern: Crimson Silk Robe](https://gblaku.github.io/wow-forever-kb/ai/item/7088.md) · Non-equippable Tailoring · req -
+- [Pattern: Crimson Silk Robe](https://gblaku.github.io/wow-forever-kb/ai/item/217244.md) · Non-equippable Tailoring · req -
+- [Pattern: Crimson Silk Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7084.md) · Non-equippable Tailoring · req -
+- [Pattern: Crimson Silk Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/217251.md) · Non-equippable Tailoring · req -
+- [Pattern: Crusader's Knapsack](https://gblaku.github.io/wow-forever-kb/ai/item/239149.md) · Non-equippable Tailoring · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

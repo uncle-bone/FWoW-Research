@@ -1,0 +1,55 @@
+# Item names starting with PLANS__S
+
+Name · slot/type · required level
+
+- [Plans: Sabatons of Glory](https://gblaku.github.io/wow-forever-kb/ai/item/274019.md) · Non-equippable Blacksmithing · req 1
+- [Plans: Sageblade](https://gblaku.github.io/wow-forever-kb/ai/item/22389.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sageblade of the Archmagus](https://gblaku.github.io/wow-forever-kb/ai/item/228315.md) · Non-equippable Blacksmithing · req -
+- [Plans: Scarlet Soldier's Chestplate](https://gblaku.github.io/wow-forever-kb/ai/item/238324.md) · Non-equippable Blacksmithing · req 1
+- [Plans: Scarlet Soldier's Grips](https://gblaku.github.io/wow-forever-kb/ai/item/238326.md) · Non-equippable Blacksmithing · req 1
+- [Plans: Scarlet Soldier's Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/238322.md) · Non-equippable Blacksmithing · req 1
+- [Plans: Scarlet Soldier's Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/238328.md) · Non-equippable Blacksmithing · req 1
+- [Plans: Scarlet Soldier's Protectors](https://gblaku.github.io/wow-forever-kb/ai/item/238325.md) · Non-equippable Blacksmithing · req 1
+- [Plans: Scarlet Soldier's Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/238323.md) · Non-equippable Blacksmithing · req 1
+- [Plans: Scarlet Soldier's Stompers](https://gblaku.github.io/wow-forever-kb/ai/item/238329.md) · Non-equippable Blacksmithing · req 1
+- [Plans: Scarlet Soldier's Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/238327.md) · Non-equippable Blacksmithing · req 1
+- [Plans: Searing Golden Blade](https://gblaku.github.io/wow-forever-kb/ai/item/12261.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sentinel's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/251409.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sentinel's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/251399.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sentinel's Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/251419.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sentinel's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/251404.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sentinel's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/251429.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sentinel's Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/251414.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sentinel's Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/251424.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sentinel's Wristguard](https://gblaku.github.io/wow-forever-kb/ai/item/251434.md) · Non-equippable Blacksmithing · req -
+- [Plans: Serenity](https://gblaku.github.io/wow-forever-kb/ai/item/12827.md) · Non-equippable Blacksmithing · req -
+- [Plans: Shadow Crescent Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3869.md) · Non-equippable Blacksmithing · req -
+- [Plans: Shining Mithril Boots](https://gblaku.github.io/wow-forever-kb/ai/item/251394.md) · Non-equippable Blacksmithing · req -
+- [Plans: Shining Mithril Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/251392.md) · Non-equippable Blacksmithing · req -
+- [Plans: Shining Mithril Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/251397.md) · Non-equippable Blacksmithing · req -
+- [Plans: Shining Mithril Helm](https://gblaku.github.io/wow-forever-kb/ai/item/251395.md) · Non-equippable Blacksmithing · req -
+- [Plans: Shining Mithril Pants](https://gblaku.github.io/wow-forever-kb/ai/item/251396.md) · Non-equippable Blacksmithing · req -
+- [Plans: Shining Mithril Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/251393.md) · Non-equippable Blacksmithing · req -
+- [Plans: Shoulders of Glory](https://gblaku.github.io/wow-forever-kb/ai/item/274014.md) · Non-equippable Blacksmithing · req 1
+- [Plans: Silvered Bronze Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/5578.md) · Non-equippable Blacksmithing · req -
+- [Plans: Silvered Bronze Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10424.md) · Non-equippable Blacksmithing · req -
+- [Plans: Silvered Bronze Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/2882.md) · Non-equippable Blacksmithing · req -
+- [Plans: Skyrider's Masterwork Stormhammer](https://gblaku.github.io/wow-forever-kb/ai/item/227905.md) · Non-equippable Blacksmithing · req -
+- [Plans: Solid Iron Maul](https://gblaku.github.io/wow-forever-kb/ai/item/10858.md) · Non-equippable Blacksmithing · req -
+- [Plans: Stalwart Helm](https://gblaku.github.io/wow-forever-kb/ai/item/251451.md) · Non-equippable Blacksmithing · req -
+- [Plans: Steel Spear](https://gblaku.github.io/wow-forever-kb/ai/item/251457.md) · Non-equippable Blacksmithing · req -
+- [Plans: Steel Weapon Chain](https://gblaku.github.io/wow-forever-kb/ai/item/6046.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sterling Silver Boots](https://gblaku.github.io/wow-forever-kb/ai/item/251335.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sterling Silver Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/251339.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sterling Silver Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/251337.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sterling Silver Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/251336.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sterling Silver Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/251338.md) · Non-equippable Blacksmithing · req -
+- [Plans: Stormcarver](https://gblaku.github.io/wow-forever-kb/ai/item/251469.md) · Non-equippable Blacksmithing · req -
+- [Plans: Strange Copper Boots](https://gblaku.github.io/wow-forever-kb/ai/item/251333.md) · Non-equippable Blacksmithing · req -
+- [Plans: Stronger-hold Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/228118.md) · Non-equippable Blacksmithing · req -
+- [Plans: Stronger-hold Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/228250.md) · Non-equippable Blacksmithing · req -
+- [Plans: Stronghold Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/12720.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sulfuron Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/18592.md) · Non-equippable Blacksmithing · req -
+- [Plans: Sulfuron Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/227727.md) · Non-equippable Blacksmithing · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

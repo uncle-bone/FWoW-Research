@@ -1,0 +1,82 @@
+# Item names starting with PATTERN__G
+
+Name · slot/type · required level
+
+- [Pattern: Gaea's Embrace](https://gblaku.github.io/wow-forever-kb/ai/item/22683.md) · Non-equippable Tailoring · req -
+- [Pattern: Gem-studded Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14635.md) · Non-equippable Leatherworking · req -
+- [Pattern: Ghostweave Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14473.md) · Non-equippable Tailoring · req -
+- [Pattern: Ghostweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/254130.md) · Non-equippable Tailoring · req 1
+- [Pattern: Ghostweave Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254074.md) · Non-equippable Tailoring · req 1
+- [Pattern: Ghostweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14477.md) · Non-equippable Tailoring · req -
+- [Pattern: Ghostweave Hood](https://gblaku.github.io/wow-forever-kb/ai/item/254136.md) · Non-equippable Tailoring · req 1
+- [Pattern: Ghostweave Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/254128.md) · Non-equippable Tailoring · req 1
+- [Pattern: Ghostweave Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14495.md) · Non-equippable Tailoring · req -
+- [Pattern: Ghostweave Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14480.md) · Non-equippable Tailoring · req -
+- [Pattern: Gilded Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254038.md) · Non-equippable Tailoring · req 1
+- [Pattern: Gilded Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254096.md) · Non-equippable Tailoring · req 1
+- [Pattern: Gilded Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/254022.md) · Non-equippable Tailoring · req 1
+- [Pattern: Gilded Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/254108.md) · Non-equippable Tailoring · req 1
+- [Pattern: Gilded Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254002.md) · Non-equippable Tailoring · req 1
+- [Pattern: Gilded Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254082.md) · Non-equippable Tailoring · req 1
+- [Pattern: Girdle of Arcane Insight](https://gblaku.github.io/wow-forever-kb/ai/item/228319.md) · Non-equippable Leatherworking · req -
+- [Pattern: Girdle of Insight](https://gblaku.github.io/wow-forever-kb/ai/item/18514.md) · Non-equippable Leatherworking · req -
+- [Pattern: Glacial Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/22685.md) · Non-equippable Tailoring · req -
+- [Pattern: Glacial Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/22684.md) · Non-equippable Tailoring · req -
+- [Pattern: Glacial Vest](https://gblaku.github.io/wow-forever-kb/ai/item/22686.md) · Non-equippable Tailoring · req -
+- [Pattern: Glacial Wrists](https://gblaku.github.io/wow-forever-kb/ai/item/22687.md) · Non-equippable Tailoring · req -
+- [Pattern: Gloves of Conviction](https://gblaku.github.io/wow-forever-kb/ai/item/273989.md) · Non-equippable Tailoring · req 1
+- [Pattern: Gloves of Spell Mastery](https://gblaku.github.io/wow-forever-kb/ai/item/14511.md) · Non-equippable Tailoring · req -
+- [Pattern: Gloves of the Greatfather](https://gblaku.github.io/wow-forever-kb/ai/item/17722.md) · Non-equippable Leatherworking · req -
+- [Pattern: Glowing Gneuro-Linked Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/215152.md) · Non-equippable Leatherworking · req -
+- [Pattern: Glowing Hyperconductive Scale Coif](https://gblaku.github.io/wow-forever-kb/ai/item/215422.md) · Non-equippable Leatherworking · req -
+- [Pattern: Gneuro-Conductive Channeler's Hood](https://gblaku.github.io/wow-forever-kb/ai/item/215423.md) · Non-equippable Leatherworking · req -
+- [Pattern: Gneuro-Linked Arcano-Filament Monocle](https://gblaku.github.io/wow-forever-kb/ai/item/215149.md) · Non-equippable Leatherworking · req -
+- [Pattern: Golden Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254046.md) · Non-equippable Tailoring · req 1
+- [Pattern: Golden Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254104.md) · Non-equippable Tailoring · req 1
+- [Pattern: Golden Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/254030.md) · Non-equippable Tailoring · req 1
+- [Pattern: Golden Mantle of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/19329.md) · Non-equippable Leatherworking · req -
+- [Pattern: Golden Mantle of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/227895.md) · Non-equippable Leatherworking · req -
+- [Pattern: Golden Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/254116.md) · Non-equippable Tailoring · req 1
+- [Pattern: Golden Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254010.md) · Non-equippable Tailoring · req 1
+- [Pattern: Golden Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254090.md) · Non-equippable Tailoring · req 1
+- [Pattern: Gray Woolen Robe](https://gblaku.github.io/wow-forever-kb/ai/item/2601.md) · Non-equippable Tailoring · req -
+- [Pattern: Greater Adept's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6275.md) · Non-equippable Tailoring · req -
+- [Pattern: Green Dragonscale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15726.md) · Non-equippable Leatherworking · req -
+- [Pattern: Green Dragonscale Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15733.md) · Non-equippable Leatherworking · req -
+- [Pattern: Green Holiday Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/17724.md) · Non-equippable Tailoring · req -
+- [Pattern: Green Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7613.md) · Non-equippable Leatherworking · req -
+- [Pattern: Green Silk Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7090.md) · Non-equippable Tailoring · req -
+- [Pattern: Green Silk Pack](https://gblaku.github.io/wow-forever-kb/ai/item/5774.md) · Non-equippable Tailoring · req -
+- [Pattern: Green Whelp Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7450.md) · Non-equippable Leatherworking · req -
+- [Pattern: Green Whelp Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7451.md) · Non-equippable Leatherworking · req -
+- [Pattern: Green Winter Clothes](https://gblaku.github.io/wow-forever-kb/ai/item/34261.md) · Non-equippable Tailoring · req -
+- [Pattern: Green Woolen Bag](https://gblaku.github.io/wow-forever-kb/ai/item/4292.md) · Non-equippable Tailoring · req -
+- [Pattern: Green Woolen Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6273.md) · Non-equippable Tailoring · req -
+- [Pattern: Grimstitch Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273999.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grimstitch Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/273997.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grimstitch Pants](https://gblaku.github.io/wow-forever-kb/ai/item/273996.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grimstitch Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/273998.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273963.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/273965.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Grips](https://gblaku.github.io/wow-forever-kb/ai/item/273953.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/273961.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/273956.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/273964.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/273960.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/273958.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/273957.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/273962.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/273959.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/273954.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/273966.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Stompers](https://gblaku.github.io/wow-forever-kb/ai/item/273955.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Treads](https://gblaku.github.io/wow-forever-kb/ai/item/273967.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Grovekeeper Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/273952.md) · Non-equippable Leatherworking · req 1
+- [Pattern: Guardian Armor](https://gblaku.github.io/wow-forever-kb/ai/item/4299.md) · Non-equippable Leatherworking · req -
+- [Pattern: Guardian Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4298.md) · Non-equippable Leatherworking · req -
+- [Pattern: Guardian Belt](https://gblaku.github.io/wow-forever-kb/ai/item/217266.md) · Non-equippable Leatherworking · req -
+- [Pattern: Guardian Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/5974.md) · Non-equippable Leatherworking · req -
+- [Pattern: Guardian Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4300.md) · Non-equippable Leatherworking · req -
+- [Pattern: Guardian Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/217264.md) · Non-equippable Leatherworking · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

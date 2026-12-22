@@ -1,0 +1,69 @@
+# Item names starting with PREMIER_M
+
+Name · slot/type · required level
+
+- [Premier Magus Belt](https://gblaku.github.io/wow-forever-kb/ai/item/272456.md) · Waist Cloth · req 55
+- [Premier Magus Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/272454.md) · Wrist Cloth · req 55
+- [Premier Magus Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/272453.md) · Feet Cloth · req 55
+- [Premier Magus Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272455.md) · Hands Cloth · req 55
+- [Premier Magus Hood](https://gblaku.github.io/wow-forever-kb/ai/item/272457.md) · Head Cloth · req 55
+- [Premier Magus Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/272680.md) · Shoulder Cloth · req 55
+- [Premier Magus Pants](https://gblaku.github.io/wow-forever-kb/ai/item/272458.md) · Legs Cloth · req 55
+- [Premier Magus Robes](https://gblaku.github.io/wow-forever-kb/ai/item/272459.md) · Chest Cloth · req 55
+- [Premier Mail Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/272487.md) · Chest Mail · req 55
+- [Premier Mail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/273372.md) · Waist Mail · req 55
+- [Premier Mail Helm](https://gblaku.github.io/wow-forever-kb/ai/item/272486.md) · Head Mail · req 55
+- [Premier Mail Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/272636.md) · Legs Mail · req 55
+- [Premier Mail Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/272648.md) · Shoulder Mail · req 55
+- [Premier Mail Vices](https://gblaku.github.io/wow-forever-kb/ai/item/272617.md) · Hands Mail · req 55
+- [Premier Mail Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/272484.md) · Feet Mail · req 55
+- [Premier Mail Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/273353.md) · Wrist Mail · req 55
+- [Premier Marshal's Beasthide Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/272759.md) · Legs Leather · req 60
+- [Premier Marshal's Beasthide Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/272758.md) · Shoulder Leather · req 60
+- [Premier Marshal's Chainmail Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/272776.md) · Legs Mail · req 60
+- [Premier Marshal's Chainmail Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/272777.md) · Shoulder Mail · req 60
+- [Premier Marshal's Chevalier Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/272784.md) · Legs Plate · req 60
+- [Premier Marshal's Chevalier Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/272785.md) · Shoulder Plate · req 60
+- [Premier Marshal's Dreadweave Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272803.md) · Legs Cloth · req 60
+- [Premier Marshal's Dreadweave Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/272804.md) · Shoulder Cloth · req 60
+- [Premier Marshal's Dreamhide Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/273401.md) · Legs Leather · req 60
+- [Premier Marshal's Dreamhide Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/273400.md) · Shoulder Leather · req 60
+- [Premier Marshal's Flatmail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/274189.md) · Legs Mail · req 60
+- [Premier Marshal's Flatmail Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/274190.md) · Shoulder Mail · req 60
+- [Premier Marshal's Leather Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/272766.md) · Shoulder Leather · req 60
+- [Premier Marshal's Leather Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272765.md) · Legs Leather · req 60
+- [Premier Marshal's Linkmail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/274212.md) · Legs Mail · req 60
+- [Premier Marshal's Linkmail Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/274213.md) · Shoulder Mail · req 60
+- [Premier Marshal's Luminous Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/273333.md) · Legs Plate · req 60
+- [Premier Marshal's Luminous Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/273334.md) · Shoulder Plate · req 60
+- [Premier Marshal's Lunarhide Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/273393.md) · Legs Leather · req 60
+- [Premier Marshal's Lunarhide Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/273392.md) · Shoulder Leather · req 60
+- [Premier Marshal's Mooncloth Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/273423.md) · Shoulder Cloth · req 60
+- [Premier Marshal's Mooncloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/273422.md) · Legs Cloth · req 60
+- [Premier Marshal's Plate Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/272788.md) · Legs Plate · req 60
+- [Premier Marshal's Plate Shoulderguards](https://gblaku.github.io/wow-forever-kb/ai/item/272789.md) · Shoulder Plate · req 60
+- [Premier Marshal's Scalemail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/274204.md) · Legs Mail · req 60
+- [Premier Marshal's Scalemail Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/274205.md) · Shoulder Mail · req 60
+- [Premier Marshal's Silk Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272751.md) · Legs Cloth · req 60
+- [Premier Marshal's Silk Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/272753.md) · Shoulder Cloth · req 60
+- [Premier Marshal's Voidcloth Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/272820.md) · Shoulder Cloth · req 60
+- [Premier Marshal's Voidcloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/272819.md) · Legs Cloth · req 60
+- [Premier Master Sergeant's Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/274969.md) · Neck Miscellaneous · req 55
+- [Premier Mooncloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/273443.md) · Feet Cloth · req 55
+- [Premier Mooncloth Cord](https://gblaku.github.io/wow-forever-kb/ai/item/273449.md) · Waist Cloth · req 55
+- [Premier Mooncloth Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/273444.md) · Wrist Cloth · req 55
+- [Premier Mooncloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/273445.md) · Hands Cloth · req 55
+- [Premier Mooncloth Hood](https://gblaku.github.io/wow-forever-kb/ai/item/272677.md) · Head Cloth · req 55
+- [Premier Mooncloth Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/273447.md) · Legs Cloth · req 55
+- [Premier Mooncloth Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/272678.md) · Shoulder Cloth · req 55
+- [Premier Mooncloth Robes](https://gblaku.github.io/wow-forever-kb/ai/item/273448.md) · Chest Cloth · req 55
+- [Premier Mortarplate Armor](https://gblaku.github.io/wow-forever-kb/ai/item/272479.md) · Chest Plate · req 55
+- [Premier Mortarplate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272477.md) · Feet Plate · req 55
+- [Premier Mortarplate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272579.md) · Wrist Plate · req 55
+- [Premier Mortarplate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/273324.md) · Waist Plate · req 55
+- [Premier Mortarplate Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272478.md) · Hands Plate · req 55
+- [Premier Mortarplate Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/272480.md) · Head Plate · req 55
+- [Premier Mortarplate Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/272481.md) · Legs Plate · req 55
+- [Premier Mortarplate Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/272637.md) · Shoulder Plate · req 55
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

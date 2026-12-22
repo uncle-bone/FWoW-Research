@@ -1,0 +1,58 @@
+# Item names starting with PREMIER_G
+
+Name · slot/type · required level
+
+- [Premier General's Chain Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/272532.md) · Legs Mail · req 60
+- [Premier General's Chain Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/272533.md) · Shoulder Mail · req 60
+- [Premier General's Dragonhide Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/272516.md) · Shoulder Leather · req 60
+- [Premier General's Dragonhide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272517.md) · Legs Leather · req 60
+- [Premier General's Felweave Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/272558.md) · Shoulder Cloth · req 60
+- [Premier General's Felweave Pants](https://gblaku.github.io/wow-forever-kb/ai/item/272561.md) · Legs Cloth · req 60
+- [Premier General's Kodohide Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/273415.md) · Shoulder Leather · req 60
+- [Premier General's Kodohide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/273416.md) · Legs Leather · req 60
+- [Premier General's Lamellar Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/274254.md) · Legs Plate · req 60
+- [Premier General's Lamellar Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/274255.md) · Shoulder Plate · req 60
+- [Premier General's Linked Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272544.md) · Legs Mail · req 60
+- [Premier General's Linked Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/272545.md) · Shoulder Mail · req 60
+- [Premier General's Magus Amice](https://gblaku.github.io/wow-forever-kb/ai/item/272501.md) · Shoulder Cloth · req 60
+- [Premier General's Magus Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/272499.md) · Legs Cloth · req 60
+- [Premier General's Mail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/273342.md) · Legs Mail · req 60
+- [Premier General's Mail Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/273343.md) · Shoulder Mail · req 60
+- [Premier General's Mortarplate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272508.md) · Legs Plate · req 60
+- [Premier General's Mortarplate Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/272509.md) · Shoulder Plate · req 60
+- [Premier General's Ringmail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/273350.md) · Legs Mail · req 60
+- [Premier General's Ringmail Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/273351.md) · Shoulder Mail · req 60
+- [Premier General's Satin Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/272577.md) · Legs Cloth · req 60
+- [Premier General's Satin Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/272574.md) · Shoulder Cloth · req 60
+- [Premier General's Scaled Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/274240.md) · Legs Plate · req 60
+- [Premier General's Scaled Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/274241.md) · Shoulder Plate · req 60
+- [Premier General's Shadowhide Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/272529.md) · Legs Leather · req 60
+- [Premier General's Shadowhide Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/272527.md) · Shoulder Leather · req 60
+- [Premier General's Silken Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/273436.md) · Legs Cloth · req 60
+- [Premier General's Silken Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/273433.md) · Shoulder Cloth · req 60
+- [Premier General's Wyrmhide Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/273407.md) · Shoulder Leather · req 60
+- [Premier General's Wyrmhide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/273408.md) · Legs Leather · req 60
+- [Premier Grand Marshal's Aegis](https://gblaku.github.io/wow-forever-kb/ai/item/272838.md) · Shield Shield · req 60
+- [Premier Grand Marshal's Barricade](https://gblaku.github.io/wow-forever-kb/ai/item/278468.md) · Shield Shield · req 60
+- [Premier Grand Marshal's Battle Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/272848.md) · Two-Hand Two-Handed Mace · req 60
+- [Premier Grand Marshal's Bullseye](https://gblaku.github.io/wow-forever-kb/ai/item/272841.md) · Ranged Bow · req 60
+- [Premier Grand Marshal's Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/272851.md) · Two-Hand Two-Handed Sword · req 60
+- [Premier Grand Marshal's Demolisher](https://gblaku.github.io/wow-forever-kb/ai/item/272858.md) · Two-Hand Two-Handed Mace · req 60
+- [Premier Grand Marshal's Dirk](https://gblaku.github.io/wow-forever-kb/ai/item/272843.md) · One-Hand Dagger · req 60
+- [Premier Grand Marshal's Glaive](https://gblaku.github.io/wow-forever-kb/ai/item/272849.md) · Two-Hand Polearm · req 60
+- [Premier Grand Marshal's Hand Cannon](https://gblaku.github.io/wow-forever-kb/ai/item/272846.md) · Ranged Gun · req 60
+- [Premier Grand Marshal's Handaxe](https://gblaku.github.io/wow-forever-kb/ai/item/272839.md) · One-Hand One-Handed Axe · req 60
+- [Premier Grand Marshal's Left Hand Blade](https://gblaku.github.io/wow-forever-kb/ai/item/272845.md) · Off Hand Fist Weapon · req 60
+- [Premier Grand Marshal's Longsword](https://gblaku.github.io/wow-forever-kb/ai/item/272693.md) · One-Hand One-Handed Sword · req 60
+- [Premier Grand Marshal's Mageblade](https://gblaku.github.io/wow-forever-kb/ai/item/272856.md) · Main Hand Dagger · req 60
+- [Premier Grand Marshal's Punisher](https://gblaku.github.io/wow-forever-kb/ai/item/272847.md) · One-Hand One-Handed Mace · req 60
+- [Premier Grand Marshal's Repeater](https://gblaku.github.io/wow-forever-kb/ai/item/272842.md) · Ranged Crossbow · req 60
+- [Premier Grand Marshal's Right Hand Blade](https://gblaku.github.io/wow-forever-kb/ai/item/272844.md) · Main Hand Fist Weapon · req 60
+- [Premier Grand Marshal's Stave](https://gblaku.github.io/wow-forever-kb/ai/item/272850.md) · Two-Hand Staff · req 60
+- [Premier Grand Marshal's Sunderer](https://gblaku.github.io/wow-forever-kb/ai/item/272840.md) · Two-Hand Two-Handed Axe · req 60
+- [Premier Grand Marshal's Swiftblade](https://gblaku.github.io/wow-forever-kb/ai/item/272859.md) · One-Hand One-Handed Sword · req 60
+- [Premier Grand Marshal's Tome of Power](https://gblaku.github.io/wow-forever-kb/ai/item/278158.md) · Held In Off-hand Miscellaneous · req 60
+- [Premier Grand Marshal's Tome of Restoration](https://gblaku.github.io/wow-forever-kb/ai/item/278157.md) · Held In Off-hand Miscellaneous · req 60
+- [Premier Grand Marshal's Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/272857.md) · Main Hand One-Handed Mace · req 60
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

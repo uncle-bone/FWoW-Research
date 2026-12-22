@@ -1,0 +1,51 @@
+# Item names starting with PATTERN__T
+
+Name · slot/type · required level
+
+- [Pattern: Thick Murloc Armor](https://gblaku.github.io/wow-forever-kb/ai/item/5788.md) · Non-equippable Leatherworking · req -
+- [Pattern: Timbermaw Brawlers](https://gblaku.github.io/wow-forever-kb/ai/item/19327.md) · Non-equippable Leatherworking · req -
+- [Pattern: Timbermaw Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/252893.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tooled Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/252877.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tooled Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252858.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tooled Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252865.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tooled Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252885.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tooled Leather Crown](https://gblaku.github.io/wow-forever-kb/ai/item/252882.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tooled Leather Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/252887.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tooled Leather Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252880.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tooled Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/252889.md) · Non-equippable Leatherworking · req -
+- [Pattern: Totemic Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/252774.md) · Non-equippable Leatherworking · req -
+- [Pattern: Totemic Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252768.md) · Non-equippable Leatherworking · req -
+- [Pattern: Totemic Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252789.md) · Non-equippable Leatherworking · req -
+- [Pattern: Totemic Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252780.md) · Non-equippable Leatherworking · req -
+- [Pattern: Totemic Leather Helm](https://gblaku.github.io/wow-forever-kb/ai/item/252817.md) · Non-equippable Leatherworking · req -
+- [Pattern: Totemic Leather Hood](https://gblaku.github.io/wow-forever-kb/ai/item/252801.md) · Non-equippable Leatherworking · req -
+- [Pattern: Totemic Leather Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/252823.md) · Non-equippable Leatherworking · req -
+- [Pattern: Totemic Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/252795.md) · Non-equippable Leatherworking · req -
+- [Pattern: Totemic Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/252808.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tough Scorpid Boots](https://gblaku.github.io/wow-forever-kb/ai/item/8399.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tough Scorpid Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/8397.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tough Scorpid Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/8395.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tough Scorpid Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/8398.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tough Scorpid Helm](https://gblaku.github.io/wow-forever-kb/ai/item/8402.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tough Scorpid Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/8401.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tough Scorpid Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/8400.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tranquil Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/279305.md) · Non-equippable Leatherworking · req -
+- [Pattern: Trapper's Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/252772.md) · Non-equippable Leatherworking · req -
+- [Pattern: Trapper's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252766.md) · Non-equippable Leatherworking · req -
+- [Pattern: Trapper's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252787.md) · Non-equippable Leatherworking · req -
+- [Pattern: Trapper's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252778.md) · Non-equippable Leatherworking · req -
+- [Pattern: Trapper's Leather Helm](https://gblaku.github.io/wow-forever-kb/ai/item/252815.md) · Non-equippable Leatherworking · req -
+- [Pattern: Trapper's Leather Hood](https://gblaku.github.io/wow-forever-kb/ai/item/252799.md) · Non-equippable Leatherworking · req -
+- [Pattern: Trapper's Leather Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/252821.md) · Non-equippable Leatherworking · req -
+- [Pattern: Trapper's Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/252793.md) · Non-equippable Leatherworking · req -
+- [Pattern: Trapper's Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/252806.md) · Non-equippable Leatherworking · req -
+- [Pattern: Treads of Conviction](https://gblaku.github.io/wow-forever-kb/ai/item/273991.md) · Non-equippable Tailoring · req 1
+- [Pattern: Truefaith Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7091.md) · Non-equippable Tailoring · req -
+- [Pattern: Truefaith Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/14512.md) · Non-equippable Tailoring · req -
+- [Pattern: Turtle Scale Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/8385.md) · Non-equippable Leatherworking · req -
+- [Pattern: Turtle Scale Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/217271.md) · Non-equippable Leatherworking · req -
+- [Pattern: Tuxedo Jacket](https://gblaku.github.io/wow-forever-kb/ai/item/10326.md) · Non-equippable Tailoring · req -
+- [Pattern: Tuxedo Pants](https://gblaku.github.io/wow-forever-kb/ai/item/10323.md) · Non-equippable Tailoring · req -
+- [Pattern: Tuxedo Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/10321.md) · Non-equippable Tailoring · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,52 @@
+# Item names starting with PREMIER_F
+
+Name · slot/type · required level
+
+- [Premier Felweave Belt](https://gblaku.github.io/wow-forever-kb/ai/item/272550.md) · Waist Cloth · req 55
+- [Premier Felweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/272552.md) · Feet Cloth · req 55
+- [Premier Felweave Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272551.md) · Wrist Cloth · req 55
+- [Premier Felweave Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/272643.md) · Head Cloth · req 55
+- [Premier Felweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/272553.md) · Hands Cloth · req 55
+- [Premier Felweave Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/272630.md) · Legs Cloth · req 55
+- [Premier Felweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/272548.md) · Chest Cloth · req 55
+- [Premier Felweave Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/272549.md) · Shoulder Cloth · req 55
+- [Premier Field Marshal's Beasthide Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/272761.md) · Chest Leather · req 60
+- [Premier Field Marshal's Beasthide Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/272760.md) · Head Leather · req 60
+- [Premier Field Marshal's Chainmail Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/272775.md) · Chest Mail · req 60
+- [Premier Field Marshal's Chainmail Helm](https://gblaku.github.io/wow-forever-kb/ai/item/272774.md) · Head Mail · req 60
+- [Premier Field Marshal's Chevalier Chestplate](https://gblaku.github.io/wow-forever-kb/ai/item/272782.md) · Chest Plate · req 60
+- [Premier Field Marshal's Chevalier Faceguard](https://gblaku.github.io/wow-forever-kb/ai/item/272783.md) · Head Plate · req 60
+- [Premier Field Marshal's Dreadweave Coronal](https://gblaku.github.io/wow-forever-kb/ai/item/272802.md) · Head Cloth · req 60
+- [Premier Field Marshal's Dreadweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/272805.md) · Chest Cloth · req 60
+- [Premier Field Marshal's Dreamhide Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/273403.md) · Chest Leather · req 60
+- [Premier Field Marshal's Dreamhide Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/273402.md) · Head Leather · req 60
+- [Premier Field Marshal's Flatmail Armor](https://gblaku.github.io/wow-forever-kb/ai/item/274187.md) · Chest Mail · req 60
+- [Premier Field Marshal's Flatmail Helm](https://gblaku.github.io/wow-forever-kb/ai/item/274188.md) · Head Mail · req 60
+- [Premier Field Marshal's Leather Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/272762.md) · Chest Leather · req 60
+- [Premier Field Marshal's Leather Mask](https://gblaku.github.io/wow-forever-kb/ai/item/272764.md) · Head Leather · req 60
+- [Premier Field Marshal's Linkmail Armor](https://gblaku.github.io/wow-forever-kb/ai/item/274210.md) · Chest Mail · req 60
+- [Premier Field Marshal's Linkmail Helm](https://gblaku.github.io/wow-forever-kb/ai/item/274211.md) · Head Mail · req 60
+- [Premier Field Marshal's Luminous Chestplate](https://gblaku.github.io/wow-forever-kb/ai/item/273331.md) · Chest Plate · req 60
+- [Premier Field Marshal's Luminous Faceguard](https://gblaku.github.io/wow-forever-kb/ai/item/273332.md) · Head Plate · req 60
+- [Premier Field Marshal's Lunarhide Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/273395.md) · Chest Leather · req 60
+- [Premier Field Marshal's Lunarhide Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/273394.md) · Head Leather · req 60
+- [Premier Field Marshal's Mooncloth Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/273421.md) · Head Cloth · req 60
+- [Premier Field Marshal's Mooncloth Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/273424.md) · Chest Cloth · req 60
+- [Premier Field Marshal's Plate Armor](https://gblaku.github.io/wow-forever-kb/ai/item/272786.md) · Chest Plate · req 60
+- [Premier Field Marshal's Plate Helm](https://gblaku.github.io/wow-forever-kb/ai/item/272787.md) · Head Plate · req 60
+- [Premier Field Marshal's Scalemail Armor](https://gblaku.github.io/wow-forever-kb/ai/item/274202.md) · Chest Mail · req 60
+- [Premier Field Marshal's Scalemail Helm](https://gblaku.github.io/wow-forever-kb/ai/item/274203.md) · Head Mail · req 60
+- [Premier Field Marshal's Silk Coronet](https://gblaku.github.io/wow-forever-kb/ai/item/272750.md) · Head Cloth · req 60
+- [Premier Field Marshal's Silk Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/272752.md) · Chest Cloth · req 60
+- [Premier Field Marshal's Voidcloth Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/272818.md) · Head Cloth · req 60
+- [Premier Field Marshal's Voidcloth Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/272821.md) · Chest Cloth · req 60
+- [Premier Flatmail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/274214.md) · Waist Mail · req 55
+- [Premier Flatmail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/274192.md) · Feet Mail · req 55
+- [Premier Flatmail Grips](https://gblaku.github.io/wow-forever-kb/ai/item/274177.md) · Hands Mail · req 55
+- [Premier Flatmail Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/274194.md) · Chest Mail · req 55
+- [Premier Flatmail Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/274196.md) · Head Mail · req 55
+- [Premier Flatmail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/274180.md) · Legs Mail · req 55
+- [Premier Flatmail Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/274181.md) · Shoulder Mail · req 55
+- [Premier Flatmail Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/274182.md) · Wrist Mail · req 55
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
