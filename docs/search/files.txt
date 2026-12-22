@@ -6034,7 +6034,6 @@ data/foreverauras/.github/workflows/remove-noted-label.yml
 data/foreverauras/.github/workflows/tests.yml
 data/foreverauras/.gitignore
 data/foreverauras/CHANGELOG.MD
-data/foreverauras/ForeverAuras/AGENTS.md
 data/foreverauras/ForeverAuras/API.lua
 data/foreverauras/ForeverAuras/ActionRange.lua
 data/foreverauras/ForeverAuras/AnchorToForeverAuras.lua
