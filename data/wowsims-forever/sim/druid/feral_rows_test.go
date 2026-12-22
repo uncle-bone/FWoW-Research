@@ -1,0 +1,21 @@
+package druid
+
+import (
+	"testing"
+
+	"github.com/wowsims/forever/sim/core/spelldata"
+)
+
+// No attack power share for Ferocious Bite in game files. Every rank carries the top rank's measured one,
+// so a lower rank registered later does not read 0.
+func TestFerociousBiteRanksShareTheAttackPowerPerComboPoint(t *testing.T) {
+	top := spellData.FerociousBite.Highest().DamageEffect().APCoeff()
+	if top <= 0 {
+		t.Fatalf("Ferocious Bite's top rank has no attack power per combo point")
+	}
+	spellData.FerociousBite.Each(func(rank int32, s *spelldata.Spell) {
+		if got := s.DamageEffect().APCoeff(); got != top {
+			t.Errorf("Ferocious Bite rank %d (%d) attack power per combo point = %v, want the top rank's %v", rank, s.ID, got, top)
+		}
+	})
+}

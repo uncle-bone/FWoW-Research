@@ -1,0 +1,104 @@
+import * as BuffDebuffInputs from '@features/settings/model/buffs_debuffs';
+import * as OtherInputs from '@features/settings/model/other_inputs';
+import { APLRotation, APLRotation_Type } from '@generated/proto/apl';
+import { ItemSlot, PseudoStat, Spec, Stat } from '@generated/proto/common';
+import { PlayerClasses } from '@sim/player/classes';
+import { WeaponSkillGroup } from '@sim/player/weapon_skill_groups';
+import { Stats, UnitStat } from '@sim/proto/stats';
+import { defineSpec } from '@sim/spec_config';
+
+import * as PriestSharedInputs from '../shared/inputs';
+import * as PriestInputs from './inputs';
+import * as Presets from './presets';
+
+export default defineSpec<Spec.SpecDpsPriest>({
+	spec: Spec.SpecDpsPriest,
+
+	className: 'priest-sim-ui',
+	cssScheme: PlayerClasses.getCssScheme(PlayerClasses.Priest),
+	// List any known bugs / issues here and they'll be shown on the site.
+	knownIssues: ['Some items may display and use stats a litle higher than their original value.'],
+
+	// All stats for which EP should be calculated.
+	epStats: [
+		Stat.StatIntellect,
+		Stat.StatSpellDamage,
+		Stat.StatShadowDamage,
+		Stat.StatHolyDamage,
+		Stat.StatSpellPiercing,
+		Stat.StatHitRating,
+		Stat.StatCritRating,
+		Stat.StatHasteRating,
+		Stat.StatMana,
+		Stat.StatMP5,
+		Stat.StatSpirit,
+	],
+	epPseudoStats: [PseudoStat.PseudoStatSchoolHitPercentShadow, PseudoStat.PseudoStatSchoolHitPercentHoly],
+	// Reference stat against which to calculate EP. I think all classes use either spell power or attack power.
+	epReferenceStat: Stat.StatSpellDamage,
+	// Which stats to display in the Character Stats section, at the bottom of the left-hand sidebar.
+	displayStats: UnitStat.createDisplayStatArray(
+		[
+			Stat.StatHealth,
+			Stat.StatMana,
+			Stat.StatMP5,
+			Stat.StatSpirit,
+			Stat.StatStamina,
+			Stat.StatIntellect,
+			Stat.StatSpirit,
+			Stat.StatSpellDamage,
+			Stat.StatShadowDamage,
+			Stat.StatHolyDamage,
+			Stat.StatSpellPiercing,
+		],
+		[
+			PseudoStat.PseudoStatSpellHitPercent,
+			PseudoStat.PseudoStatSpellCritPercent,
+			PseudoStat.PseudoStatSpellHastePercent,
+			PseudoStat.PseudoStatSchoolHitPercentShadow,
+			PseudoStat.PseudoStatSchoolHitPercentHoly,
+		],
+	),
+	displayWeaponSkillGroups: [WeaponSkillGroup.Wands],
+
+	defaults: {
+		...Presets.Defaults,
+		// Default EP weights for sorting gear in the gear picker.
+		epWeights: Presets.ShadowEpWeights.epWeights,
+		statCaps: (() => {
+			return new Stats().withPseudoStat(PseudoStat.PseudoStatSchoolHitPercentShadow, 17).withPseudoStat(PseudoStat.PseudoStatSchoolHitPercentHoly, 17);
+		})(),
+		// defaults.siml's rotation would make the page start on the APL. Instead it starts on Auto, which runs the same APL.
+		rotationType: APLRotation_Type.TypeAuto,
+	},
+
+	// IconInputs to include in the 'Player' section on the settings tab.
+	playerIconInputs: [PriestSharedInputs.ArmorInput(), PriestInputs.ShadowformInput()],
+	// Buff and Debuff inputs to include/exclude, overriding the EP-based defaults.
+	includeBuffDebuffInputs: [],
+	excludeBuffDebuffInputs: [BuffDebuffInputs.AtieshDruid, BuffDebuffInputs.AtieshMage, BuffDebuffInputs.AtieshWarlock],
+	// Inputs to include in the 'Other' section on the settings tab.
+	otherInputs: {
+		inputs: [OtherInputs.InputDelay, OtherInputs.ChannelClipDelay, OtherInputs.TankAssignment, OtherInputs.DistanceFromTarget],
+	},
+	itemSwapSlots: [ItemSlot.ItemSlotMainHand, ItemSlot.ItemSlotOffHand, ItemSlot.ItemSlotTrinket1, ItemSlot.ItemSlotTrinket2],
+	encounterPicker: {
+		// Whether to include 'Execute Duration (%)' in the 'Encounter' section of the settings tab.
+		showExecuteProportion: false,
+	},
+
+	presets: {
+		epWeights: [Presets.ShadowEpWeights, Presets.SmiteEpWeights],
+		// Preset talents that the user can quickly select.
+		talents: [Presets.StandardTalents],
+		rotations: [Presets.ROTATION_PRESET_DEFAULT],
+		// Preset gear configurations that the user can quickly select.
+		gear: [Presets.Phase1BisGear, Presets.PreRaidGear],
+		// Preset builds that the user can quickly select.
+		builds: [Presets.ShadowBuild],
+	},
+
+	autoRotation: (): APLRotation => Presets.ROTATION_PRESET_DEFAULT.rotation.rotation!,
+
+	reforge: {},
+});

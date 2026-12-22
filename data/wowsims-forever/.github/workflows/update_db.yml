@@ -1,0 +1,249 @@
+name: Update DB
+
+# Regenerates everything derived from the game files without a WoW install:
+# db2tool reads the current wowf build off Blizzard's CDN, overlays
+# the latest hotfix cache (raidbots' mirror of the game files' DBCache.bin), the
+# newest QuestieDB release and AllTheThings commit give the item sources, and
+# every generator runs as it would after a local `make db` — the database
+# assets, the .proto talent enums, the auto-generated Go and TypeScript, the
+# spell data tables and the base stats. Whatever changed lands in a pull
+# request; nothing changed means no pull request.
+on:
+    workflow_dispatch:
+    # To also refresh the hotfixes on a schedule:
+    # schedule:
+    #     - cron: '0 6 * * *'
+
+env:
+    PRODUCT: wowf
+    # Raidbots' Forever cache (docs/spell_data/partial-updates.md).
+    DBCACHE_URL: https://storage.googleapis.com/raidbots-static/wow/forever/enUS/DBCache.bin
+
+jobs:
+    update-db:
+        runs-on: ubuntu-latest
+        timeout-minutes: 60
+        permissions:
+            contents: write
+            pull-requests: write
+        outputs:
+            pull-request-operation: ${{ steps.pr.outputs.pull-request-operation }}
+        steps:
+            - name: Checkout 🛎️
+              uses: actions/checkout@v5
+
+            - name: Install Go
+              uses: actions/setup-go@v6
+              with:
+                  go-version: 1.27.x
+
+            - name: Install Protoc
+              uses: ./.github/actions/setup-protoc
+
+            - name: Install Protoc Go plugin
+              run: go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+
+            - name: Install Node
+              uses: actions/setup-node@v5
+              with:
+                  node-version: 26
+                  cache: npm
+
+            - name: Install npm dependencies
+              run: npm ci
+
+            # The version service names the build the CDN currently serves. Its
+            # build config hash keys the download cache below, so a re-run for
+            # the same build (new hotfixes only) fetches nothing from the CDN.
+            - name: Resolve the current build 🔎
+              id: build
+              run: |
+                  row=$(curl -fsS "https://us.version.battle.net/$PRODUCT/versions" | awk -F'|' '$1 == "us"')
+                  config=$(echo "$row" | cut -d'|' -f2)
+                  version=$(echo "$row" | cut -d'|' -f6)
+                  test -n "$config" && test -n "$version"
+                  echo "Current $PRODUCT build: $version (build config $config)"
+                  echo "config=$config" >> "$GITHUB_OUTPUT"
+                  echo "version=$version" >> "$GITHUB_OUTPUT"
+
+            - name: Cache CDN downloads and definitions 📦
+              uses: actions/cache@v5
+              with:
+                  path: |
+                      tools/db2tool/cdncache
+                      tools/db2tool/DBDCache
+                      tools/db2tool/listfile.csv
+                      tools/db2tool/TACTKeys.txt
+                  key: db2tool-${{ env.PRODUCT }}-${{ steps.build.outputs.config }}
+
+            - name: Download the latest hotfix cache ⚡
+              run: |
+                  mkdir -p tools/db2tool/caches
+                  curl -fsSL -o tools/db2tool/caches/DBCache.bin "$DBCACHE_URL"
+            # gen_db imports the Go protos, so they are generated from the
+            # committed .proto files first; `make proto` runs again further
+            # down, once gen_db has rewritten the talent enums in them.
+            - name: Bootstrap the Go protos and the dist stub 🧬
+              run: make sim/core/proto/api.pb.go binary_dist/dist.go
+
+            # --carry-hotfixes carries an older build's cache onto the CDN
+            # build (docs/spell_data/partial-updates.md). db2tool's Hotfixes
+            # line, which names any carried build, and the spell data change
+            # report go into the pull request body.
+            - name: Extract game files data and regenerate the database 🔧
+              id: db
+              run: |
+                  set -o pipefail
+                  make db SOURCES=1 DB2TOOL_FLAGS="--cdn --dbcache tools/db2tool/caches/DBCache.bin --carry-hotfixes" 2>&1 | tee "$RUNNER_TEMP/db.log"
+                  line=$(grep -m1 '^Hotfixes: ' "$RUNNER_TEMP/db.log")
+                  case "$line" in
+                      "Hotfixes: none applied"*) echo "hotfixes=${line#Hotfixes: }" >> "$GITHUB_OUTPUT" ;;
+                      *) echo "hotfixes=applied (${line#Hotfixes: })" >> "$GITHUB_OUTPUT" ;;
+                  esac
+                  {
+                      echo "report<<REPORT_EOF"
+                      python3 tools/spelldata_report_markdown.py < "$RUNNER_TEMP/db.log" || echo "The spell data change report could not be formatted; the build log has it."
+                      echo "REPORT_EOF"
+                      echo "sources<<SOURCES_EOF"
+                      sed -n 's/^sources: /- /p' tools/database/sources.log
+                      echo "SOURCES_EOF"
+                  } >> "$GITHUB_OUTPUT"
+
+            - name: Regenerate the derived Go, protos and TypeScript 📐
+              run: make derived
+
+            - name: Check the regenerated code builds 🧪
+              run: |
+                  go build ./...
+                  go test ./tools/database/ -skip '^TestItemSpellTextsCompile$'
+                  npm run type-check
+
+            # A spell the item database names whose game files text the tooltip compiler cannot read shows no text
+            # on the site. Like the tests below, a failure still opens the pull request, which names the spells, and
+            # fails the job after.
+            - name: Check the item spells' tooltips 💬
+              id: tooltips
+              continue-on-error: true
+              run: |
+                  set -o pipefail
+                  status=0
+                  go test ./tools/database/ -run '^TestItemSpellTextsCompile$' -count=1 2>&1 | tee "$RUNNER_TEMP/tooltips.log" || status=1
+                  {
+                      echo "summary<<TOOLTIPS_EOF"
+                      if [ "$status" -eq 0 ]; then
+                          echo "Every spell the item database names has its tooltip text (\`TestItemSpellTextsCompile\`)."
+                      else
+                          echo "Spells the item database names that have no tooltip text (\`TestItemSpellTextsCompile\`):"
+                          echo
+                          echo '```'
+                          grep -E 'no tooltip text|^(FAIL|panic:)' "$RUNNER_TEMP/tooltips.log" | head -n 100 || true
+                          echo '```'
+                      fi
+                      echo "TOOLTIPS_EOF"
+                  } >> "$GITHUB_OUTPUT"
+                  exit "$status"
+
+            # The SIML name table names every item, enchant and suffix of the database and every spell the sim
+            # registers, so the pull request carries the names a new row adds (sim/siml/SPEC.md §7.4). Like the
+            # tests below, a failure still opens the pull request, with the committed table, and fails the job after.
+            - name: Regenerate the SIML name table
+              id: names
+              continue-on-error: true
+              run: go run --tags=with_db ./sim/siml/cmd/simlnames -w
+
+            # A new build often moves .results numbers, and the pull request is where they are reviewed,
+            # so a failing test still opens it: the summary goes into its body and the job fails after.
+            - name: Run the Go tests 🧪
+              id: tests
+              continue-on-error: true
+              env:
+                  GOARCH: amd64
+              run: |
+                  set -o pipefail
+                  status=0
+                  go list ./sim/... | xargs -r go test --tags=with_db 2>&1 | tee "$RUNNER_TEMP/test.log" || status=1
+                  {
+                      echo "summary<<TESTS_EOF"
+                      if [ "$status" -eq 0 ]; then
+                          echo "All Go tests pass (\`go test --tags=with_db ./sim/...\`)."
+                      else
+                          echo "Go tests fail (\`go test --tags=with_db ./sim/...\`):"
+                          echo
+                          echo '```'
+                          grep -E '^(--- FAIL|FAIL|panic:)' "$RUNNER_TEMP/test.log" | head -n 100 || true
+                          echo '```'
+                      fi
+                      echo "TESTS_EOF"
+                  } >> "$GITHUB_OUTPUT"
+                  exit "$status"
+
+            # Runs even when a step above failed, so the build log always ends with
+            # what the run changed; a failed run opens no pull request to show it.
+            - name: List what changed 📋
+              if: always()
+              run: |
+                  git status --short
+                  git diff --stat
+
+            - name: Set date
+              id: date
+              run: echo "date=$(date -u +'%Y-%m-%d')" >> "$GITHUB_OUTPUT"
+
+            - name: Create Pull Request 🚀
+              id: pr
+              uses: peter-evans/create-pull-request@v8
+              with:
+                  branch: update_db
+                  delete-branch: true
+                  commit-message: '[DB] Update to ${{ steps.build.outputs.version }} with hotfixes as of ${{ steps.date.outputs.date }}'
+                  title: '[DB] Update to ${{ steps.build.outputs.version }} with hotfixes as of ${{ steps.date.outputs.date }}'
+                  body: |
+                      Game files data and everything generated from it, regenerated from the `${{ env.PRODUCT }}` build on Blizzard's CDN.
+
+                      - Build: ${{ steps.build.outputs.version }}
+                      - Hotfixes: ${{ steps.db.outputs.hotfixes }} (from ${{ env.DBCACHE_URL }})
+                      - Ran `make db SOURCES=1 --cdn`, `make derived` and `simlnames`; the Go builds, the generator tests pass and the UI type-checks
+
+                      Item sources:
+
+                      ${{ steps.db.outputs.sources }}
+
+                      ${{ steps.tooltips.outputs.summary }}
+
+                      ${{ steps.tests.outputs.summary }}
+
+                      ${{ steps.db.outputs.report }}
+
+            - name: Fail on an item source
+              run: |
+                  make check-sources || {
+                      echo "::error::An item source could not be updated and keeps its committed file; the pull request names it"
+                      exit 1
+                  }
+
+            - name: Fail on the SIML name table
+              if: steps.names.outcome == 'failure'
+              run: |
+                  echo "::error::simlnames fails; the pull request carries the committed name table"
+                  exit 1
+
+            - name: Fail on the Go tests
+              if: steps.tests.outcome == 'failure'
+              run: |
+                  echo "::error::Go tests fail; the pull request lists them"
+                  exit 1
+
+            - name: Fail on the item spells' tooltips
+              if: steps.tooltips.outcome == 'failure'
+              run: |
+                  echo "::error::Spells the item database names have no tooltip text; the pull request lists them"
+                  exit 1
+
+    # The pull request checks do not run for a pull request the workflow token
+    # opened, so run the same test suite against the branch here.
+    #test:
+    #    needs: update-db
+    #    if: needs.update-db.outputs.pull-request-operation == 'created' || needs.update-db.outputs.pull-request-operation == 'updated'
+    #    uses: ./.github/workflows/run_tests.yml
+    #    with:
+    #        ref: update_db

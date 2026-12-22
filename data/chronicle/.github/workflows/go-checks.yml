@@ -1,0 +1,344 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+    paths:
+      - '**.go'
+      - 'go.mod'
+      - 'go.sum'
+      - 'services/og/**'
+      - 'frontend/instance-config.json'
+      - 'frontend/chronicle/public/c/images/loadingscreens/**'
+      - '.github/workflows/go-checks.yml'
+  push:
+    branches:
+      - main
+      - develop
+    tags:
+      - '*'
+  workflow_dispatch:
+
+# Cancel in-progress runs when a new workflow with the same SHA is triggered
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  golangci-lint:
+    name: Lint (golangci-lint)
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: 'go.mod'
+          cache: true
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: "v2.6.2"
+          args: --timeout=10m --verbose
+          # Avoid making lint availability depend on the remote JSON schema endpoint.
+          verify: false
+          # Optional: show only new issues if it's a pull request
+          only-new-issues: ${{ github.event_name == 'pull_request' }}
+
+  test:
+    name: Test (gotestsum)
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: 'go.mod'
+          cache: true
+
+      - name: Install gotestsum
+        run: go install gotest.tools/gotestsum@latest
+
+      - name: Run postgres
+        run: make test-postgres-docker
+
+      - name: Run tests with gotestsum
+        env:
+          # The race detector otherwise sleeps for one second as every package exits.
+          GORACE: atexit_sleep_ms=100
+        run: |
+          make test
+
+  # Summary job that all branch protection rules should target
+  go-checks-summary:
+    name: Go Checks Summary
+    runs-on: ubuntu-latest
+    needs: [golangci-lint, test]
+    if: always()
+    
+    steps:
+      - name: Check all jobs status
+        run: |
+          if [[ "${{ needs.golangci-lint.result }}" != "success" ]] || \
+             [[ "${{ needs.test.result }}" != "success" ]]; then
+            echo "One or more checks failed:"
+            echo "  Lint (golangci-lint): ${{ needs.golangci-lint.result }}"
+            echo "  Test (gotestsum): ${{ needs.test.result }}"
+            exit 1
+          fi
+          echo "All Go checks passed! ✅"
+
+  docker-push:
+    name: Build and Push Docker Image (${{ matrix.server }})
+    if: github.ref_type == 'tag'
+    needs: [golangci-lint, test]
+    runs-on: ubuntu-latest
+    environment: actions
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [azerothcore] # [azerothcore, tutle]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Full history for git describe
+
+      - name: Get version info
+        id: version
+        run: |
+          {
+            echo "GIT_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo 'unknown')"
+            echo "GIT_COMMIT=$(git describe --always)"
+            echo "BUILD_TIME=$(TZ='America/Chicago' date +'%m-%d-%y_%H:%M')"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set Docker tags
+        id: docker-tags
+        uses: docker/metadata-action@v5
+        with:
+          images: emyrk/chronicled
+          tags: |
+            type=raw,value=latest
+            type=ref,event=tag
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: services/chronicled/Dockerfile
+          push: true
+          tags: ${{ steps.docker-tags.outputs.tags }}
+          labels: ${{ steps.docker-tags.outputs.labels }}
+          cache-from: type=gha,scope=${{ matrix.server }}
+          # mode=max exported the full frontend and Go build cache on every release,
+          # adding about 4.5 minutes after the image had already been pushed.
+          cache-to: type=gha,mode=min,scope=${{ matrix.server }}
+          build-args: |
+            GIT_TAG=${{ steps.version.outputs.GIT_TAG }}
+            GIT_COMMIT=${{ steps.version.outputs.GIT_COMMIT }}
+            BUILD_TIME=${{ steps.version.outputs.BUILD_TIME }}
+            SERVER=${{ matrix.server }}
+
+  docker-push-live-signaling:
+    name: Build live signaling image
+    needs: [golangci-lint, test]
+    runs-on: ubuntu-latest
+    environment: actions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        if: github.ref_type == 'tag'
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/metadata-action@v5
+        id: tags
+        with:
+          images: emyrk/livesessiond
+          tags: |
+            type=raw,value=latest
+            type=ref,event=tag
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: services/livesessiond/Dockerfile
+          load: ${{ github.ref_type != 'tag' }}
+          push: ${{ github.ref_type == 'tag' }}
+          tags: ${{ steps.tags.outputs.tags }}
+          labels: ${{ steps.tags.outputs.labels }}
+          cache-from: type=gha,scope=livesessiond
+          cache-to: type=gha,mode=max,scope=livesessiond
+
+      - name: Smoke test live signaling container
+        if: github.ref_type != 'tag'
+        run: |
+          docker run --detach --rm --name livesessiond-smoke \
+            --env LIVESESSION_INTERNAL_SECRET=test-secret \
+            --env LIVESESSION_ALLOWED_ORIGINS=https://chronicle.example \
+            --env CHRONICLE_ACCESS_URL=https://chronicle.example \
+            --publish 18080:8080 \
+            --publish 18081:8081 \
+            emyrk/livesessiond:latest
+          trap 'docker stop livesessiond-smoke' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:18080/healthz >/dev/null; then
+              break
+            fi
+            if [[ "$attempt" == 30 ]]; then
+              docker logs livesessiond-smoke
+              exit 1
+            fi
+            sleep 1
+          done
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --request POST http://127.0.0.1:18081/internal/live-sessions)
+          test "$status" = 401
+
+  docker-push-og:
+    name: Build OG renderer image
+    needs: [golangci-lint, test]
+    runs-on: ubuntu-latest
+    environment: actions
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: services/og/.node-version
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Install OG renderer dependencies
+        working-directory: services/og
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck OG renderer
+        working-directory: services/og
+        run: pnpm typecheck
+
+      - name: Test OG renderer
+        working-directory: services/og
+        run: pnpm test
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        if: github.ref_type == 'tag'
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - uses: docker/metadata-action@v5
+        id: tags
+        with:
+          images: emyrk/chronicle-og
+          tags: |
+            type=raw,value=latest
+            type=ref,event=tag
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: services/og/Dockerfile
+          load: ${{ github.ref_type != 'tag' }}
+          push: ${{ github.ref_type == 'tag' }}
+          tags: ${{ steps.tags.outputs.tags }}
+          labels: ${{ steps.tags.outputs.labels }}
+          cache-from: type=gha,scope=chronicle-og
+          cache-to: type=gha,mode=max,scope=chronicle-og
+
+      - name: Smoke test OG renderer container
+        if: github.ref_type != 'tag'
+        run: services/og/scripts/smoke-container.sh emyrk/chronicle-og:latest
+
+  deploy-og:
+    name: Deploy OG renderer to Railway
+    if: github.ref_type == 'tag'
+    needs: docker-push-og
+    runs-on: ubuntu-latest
+    environment: railway
+    steps:
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Redeploy OG renderer on Railway
+        run: railway redeploy --service chronicle-og --yes
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN_LEGACY }}
+
+  deploy-live-signaling:
+    name: Deploy live signaling to Railway
+    if: github.ref_type == 'tag'
+    needs: docker-push-live-signaling
+    runs-on: ubuntu-latest
+    environment: railway
+    steps:
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Redeploy live signaling on Railway
+        run: railway redeploy --service livesessiond --yes
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN_LEGACY }}
+
+  deploy-railway:
+    name: Deploy to Railway (${{ matrix.server }})
+    if: github.ref_type == 'tag'
+    needs: [docker-push, deploy-live-signaling, deploy-og]
+    runs-on: ubuntu-latest
+    environment: railway
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+#          - server: turtle
+#            railway_service: chronicled
+#            railway_token_secret: RAILWAY_TOKEN
+#          - server: epoch
+#            railway_service: chronicled
+#            railway_token_secret: RAILWAY_TOKEN_EPOCH
+#          - server: vanillaplus
+#            railway_service: chronicled
+#            railway_token_secret: RAILWAY_TOKEN_VANILLAPLUS
+#          - server: azerothcore
+#            railway_service: chronicled
+#            railway_token_secret: RAILWAY_TOKEN_WARMANE
+#          - server: ascension
+#            railway_service: chronicled
+#            railway_token_secret: RAILWAY_TOKEN_ASCENSION
+#          - server: octowow
+#            railway_service: chronicled
+#            railway_token_secret: RAILWAY_TOKEN_OCTOWOW
+          - server: legacy
+            railway_service: chronicled
+            railway_token_secret: RAILWAY_TOKEN_LEGACY
+    steps:
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Redeploy ${{ matrix.server }} on Railway
+        run: railway redeploy --service ${{ matrix.railway_service }} --yes
+        env:
+          RAILWAY_TOKEN: ${{ secrets[matrix.railway_token_secret] }}

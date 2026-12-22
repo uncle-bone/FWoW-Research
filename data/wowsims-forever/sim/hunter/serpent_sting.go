@@ -1,0 +1,55 @@
+package hunter
+
+import (
+	"github.com/wowsims/forever/sim/core"
+	"github.com/wowsims/forever/sim/core/spelldata"
+)
+
+// Rank 8 is the last rank the trainer teaches. Rank 9 comes from the Guide: Serpent Sting IX book.
+var serpentStingTrainerRank = spellData.SerpentSting.Trained().Highest()
+var serpentStingBookRank = spellData.SerpentSting.BookRank()
+
+// Attack power share in EV-0068.
+const serpentStingTickAPShare = 0.05
+
+// Every rank, for downranking.
+func (hunter *Hunter) registerSerpentSting() {
+	spellData.SerpentSting.Each(func(_ int32, rank *spelldata.Spell) {
+		hunter.registerSerpentStingRank(rank)
+	})
+}
+
+func (hunter *Hunter) registerSerpentStingRank(rank *spelldata.Spell) {
+	tick := rank.PeriodicEffect()
+
+	config := spelldata.SpellConfig(&hunter.Unit, rank, spelldata.Flags(core.SpellFlagAPL))
+	// A ranged ability, as the game files' ranged-ability procs (Rapid Recuperation) see it, so the
+	// ticks crit at the ranged crit. The application deals no damage, so the on-hit listeners that
+	// require damage skip it, and the ticks reach only periodic listeners.
+	config.ProcMask = core.ProcMaskRangedSpecial
+	config.DamageMultiplier = 1
+	config.ThreatMultiplier = 1
+
+	config.Dot = spelldata.DotConfig(rank, tick)
+	config.Dot.Aura.Tag = hunter.stingTag()
+	config.Dot.OnTick = func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
+		baseDamage := tick.Average() + serpentStingTickAPShare*dot.Spell.RangedAttackPower(target)
+		dot.Spell.CalcAndDealPeriodicDamage(sim, target, baseDamage, rank.TickOutcome(dot))
+	}
+
+	config.ApplyEffects = func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+		result := spell.CalcOutcome(sim, target, spell.OutcomeRangedHit)
+		spell.DealCastResult(sim, result)
+
+		spell.WaitTravelTime(sim, func(sim *core.Simulation) {
+			if result.Landed() {
+				dot := spell.Dot(target)
+				dropOtherSting(sim, dot.Aura)
+				dot.Apply(sim)
+			}
+			spell.DealOutcome(sim, result)
+		})
+	}
+
+	hunter.RegisterSpell(config)
+}

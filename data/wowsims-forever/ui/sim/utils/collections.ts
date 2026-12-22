@@ -1,0 +1,119 @@
+// Array, object and enum helpers.
+
+export const omitDeep = <T>(collection: T, excludeKeys: string[]): T => {
+	const clonedCollection = structuredClone(collection);
+
+	const omitFn = (value: any) => {
+		if (value && typeof value === 'object' && !Array.isArray(value)) {
+			excludeKeys.forEach(key => {
+				delete value[key];
+			});
+		}
+	};
+
+	const traverse = (value: any) => {
+		if (Array.isArray(value)) {
+			value.forEach(traverse);
+		} else if (value && typeof value === 'object') {
+			omitFn(value);
+			Object.keys(value).forEach(key => traverse(value[key]));
+		}
+	};
+
+	traverse(clonedCollection);
+	return clonedCollection;
+};
+
+// Returns if the two items are equal, or if both are null / undefined.
+export function equalsOrBothNull<T>(a: T, b: T, comparator?: (_a: NonNullable<T>, _b: NonNullable<T>) => boolean): boolean {
+	if (a == null && b == null) return true;
+
+	if (a == null || b == null) return false;
+
+	return (comparator || ((_a: NonNullable<T>, _b: NonNullable<T>) => a == b))(a!, b!);
+}
+
+// Default comparator function for strings. Used with functions like Array.sort().
+export function stringComparator(a: string, b: string): number {
+	if (a < b) {
+		return -1;
+	} else if (b < a) {
+		return 1;
+	} else {
+		return 0;
+	}
+}
+export function swap<T>(arr: Array<T>, i: number, j: number) {
+	[arr[i], arr[j]] = [arr[j], arr[i]];
+}
+
+export function arrayEquals<T>(a: Array<T>, b: Array<T>, comparator?: (a: T, b: T) => boolean): boolean {
+	comparator = comparator || ((a: T, b: T) => a == b);
+	return a.length == b.length && a.every((val, i) => comparator!(val, b[i]));
+}
+
+// Whether every field `patch` sets already holds that value in `current`, comparing a field `equals` names with its own test.
+export function isUnchangedPatch<T extends object>(current: T, patch: Partial<T>, equals: { [K in keyof T]?: (a: T[K], b: T[K]) => boolean } = {}): boolean {
+	return (Object.keys(patch) as Array<keyof T>).every(key => {
+		const equal = equals[key] ?? ((a: T[typeof key], b: T[typeof key]) => a === b);
+		return equal(patch[key] as T[typeof key], current[key]);
+	});
+}
+
+// Returns a new array containing only elements present in both a and b.
+export function intersection<T>(a: Array<T>, b: Array<T>): Array<T> {
+	return a.filter(value => b.includes(value));
+}
+
+// Returns a new array containing only distinct elements of arr.
+// comparator should return true if the two elements are considered equal, and false otherwise.
+export function distinct<T>(arr: Array<T>, comparator?: (a: T, b: T) => boolean): Array<T> {
+	comparator = comparator || ((a: T, b: T) => a == b);
+	const distinctArr: Array<T> = [];
+	arr.forEach(val => {
+		if (distinctArr.find(dVal => comparator!(dVal, val)) == null) {
+			distinctArr.push(val);
+		}
+	});
+	return distinctArr;
+}
+
+// Splits an array into buckets, where elements are placed in the same bucket if the
+// toString function returns the same value.
+export function bucket<T>(arr: Array<T>, toString: (val: T) => string): Record<string, Array<T>> {
+	const buckets: Record<string, Array<T>> = {};
+	arr.forEach(val => {
+		const valString = toString(val);
+		if (buckets[valString]) {
+			buckets[valString].push(val);
+		} else {
+			buckets[valString] = [val];
+		}
+	});
+	return buckets;
+}
+
+export const pushTo = <K, V>(map: Map<K, V[]>, key: K, value: V) => {
+	const list = map.get(key);
+	if (list) list.push(value);
+	else map.set(key, [value]);
+};
+
+// Each object is keyed once, so a list that shows again keys only the entries it has not seen.
+export const keyedOnce = <T extends object>(key: (value: T) => string): ((value: T) => string) => {
+	const keys = new WeakMap<T, string>();
+	return value => {
+		if (!keys.has(value)) keys.set(value, key(value));
+		return keys.get(value)!;
+	};
+};
+
+export function getEnumValues<E>(enumType: any): Array<E> {
+	return Object.keys(enumType)
+		.filter(key => !isNaN(Number(enumType[key])))
+		.map(key => parseInt(enumType[key]) as unknown as E);
+}
+
+export const getEnumKeyFromValue = <T extends Record<string, string | number>>(enumObj: T, value: number): string | undefined => {
+	return (enumObj as any)[value];
+};

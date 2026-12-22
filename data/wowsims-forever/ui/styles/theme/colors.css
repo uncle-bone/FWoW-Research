@@ -1,0 +1,162 @@
+@theme static {
+	--color-black: #000;
+	--color-white: #fff;
+	--color-grey: #808080;
+	--color-blue: #0d6efd;
+	--color-gold: #ffd100;
+	--color-light-yellow: #ff9;
+	--color-silver: #c0c0c0;
+	--color-copper: #b87333;
+
+	--color-gray-300: #dee2e6;
+	--color-gray-400: #ced4da;
+	--color-gray-500: #adb5bd;
+	--color-gray-600: #6c757d;
+	--color-gray-700: #495057;
+	--color-gray-800: #343a40;
+	--color-gray-900: #212529;
+
+	--color-background: #15171e;
+	--color-foreground: var(--color-white);
+	--color-foreground-disabled: --alpha(var(--color-white) / 60%);
+	--color-surface: #1e2633;
+	--color-surface-border: #373d57;
+	--color-surface-raised: color-mix(in srgb, var(--color-background), var(--color-white) 5%);
+	--color-surface-hover: color-mix(in srgb, var(--color-background), var(--color-black) 30%);
+	--color-overlay: color-mix(in srgb, var(--color-background), var(--color-white) 5%);
+	--color-game-tooltip-fill: color-mix(in srgb, var(--color-background) 95%, transparent);
+	--color-panel: color-mix(in srgb, var(--color-background) 80%, transparent);
+	--color-panel-hover: color-mix(in srgb, var(--color-background) 85%, transparent);
+	--color-border: var(--color-gray-600);
+	--color-border-muted: color-mix(in srgb, var(--color-border) 50%, transparent);
+	--color-primary: var(--color-blue);
+	--color-primary-foreground: var(--color-white);
+	--color-primary-disabled-foreground: var(--color-white);
+	--color-secondary: var(--color-gray-600);
+	--color-secondary-hover: #4c5258;
+	--color-secondary-active: #565e64;
+	--color-orange: #fd7e14;
+	--color-success: #1eff00;
+	--color-danger: #dc3545;
+	--color-danger-hover: #9a2530;
+	--color-danger-active: #b02a37;
+	--color-warning: #ffc107;
+	--color-info: #0dcaf0;
+	--color-cancel: #e68066;
+	--color-cancel-hover: #ea937d;
+	--color-cancel-active: #eb9985;
+
+	--color-brand: #f8b700;
+	--color-expansion: #4fc3f7;
+	--color-discord: #5865f2;
+	--color-discord-hover: #4752c4;
+	--color-battle-net: #009ae4;
+	--color-landing-sheen-tint: rgb(255 250 235 / 0.3);
+	--color-landing-action-hover: color-mix(in srgb, var(--color-background) 75%, var(--color-white) 10%);
+
+	--color-muted: #dee2e6bf;
+	--color-link: #a5b1d6;
+	--color-link-hover: var(--color-white);
+	--color-link-danger: #ef9eaa;
+	--color-link-warning: #faf07f;
+
+	--color-frozen: red;
+	--color-maroon: maroon;
+
+	--color-class-druid: rgb(255, 125, 10);
+	--color-class-hunter: rgb(171, 212, 115);
+	--color-class-mage: rgb(105, 204, 240);
+	--color-class-paladin: rgb(245, 140, 186);
+	--color-class-priest: rgb(255, 255, 255);
+	--color-class-rogue: rgb(255, 245, 105);
+	--color-class-shaman: rgb(36, 89, 255);
+	--color-class-warlock: rgb(148, 130, 201);
+	--color-class-warrior: rgb(199, 156, 110);
+
+	--color-class-druid-foreground: var(--color-black);
+	--color-class-hunter-foreground: var(--color-black);
+	--color-class-mage-foreground: var(--color-black);
+	--color-class-paladin-foreground: var(--color-black);
+	--color-class-priest-foreground: var(--color-black);
+	--color-class-rogue-foreground: var(--color-black);
+	--color-class-shaman-foreground: var(--color-white);
+	--color-class-warlock-foreground: var(--color-black);
+	--color-class-warrior-foreground: var(--color-black);
+
+	--color-school-physical: #e5cc80;
+	--color-school-arcane: #8ff2ff;
+	--color-school-fire: #eb4561;
+	--color-school-frost: #4a80ff;
+	--color-school-holy: #ffff8f;
+	--color-school-nature: #d1fa99;
+	--color-school-shadow: #b8a8f0;
+
+	--color-quality-junk: #9d9d9d;
+	--color-quality-common: var(--color-white);
+	--color-quality-uncommon: #1eff00;
+	--color-quality-rare: #0070dd;
+	--color-quality-epic: #a335ee;
+	--color-quality-legendary: #ff8000;
+	--color-quality-artifact: #e5cc80;
+	--color-quality-heirloom: #0cf;
+
+	--color-resource-health: #22ba00;
+	--color-resource-mana: #2e93fa;
+	--color-resource-energy: #ffd700;
+	--color-resource-rage: #f00;
+	--color-resource-focus: #cd853f;
+	--color-resource-combo-points: #ffa07a;
+	--color-resource-lunar-energy: #4a8aff;
+	--color-resource-solar-energy: #d2952b;
+
+	--color-damage-hit: green;
+	--color-damage-crit: blue;
+	--color-damage-partial: yellow;
+	--color-damage-miss: red;
+	--color-damage-dps: #ed5653;
+	--color-damage-threat: #b56d07;
+
+	--color-timeline-cast: rgb(229 204 128 / 0.7);
+	--color-timeline-cast-cancelled: rgb(230 128 102 / 0.7);
+	--color-timeline-travel: rgb(249 192 255 / 0.6);
+	--color-timeline-aura: rgb(0 0 255 / 0.52);
+
+	--color-chart-series-1: #3987e5;
+	--color-chart-series-2: #d95926;
+	--color-chart-series-3: #199e70;
+	--color-chart-series-4: #c98500;
+	--color-chart-series-5: #d55181;
+	--color-chart-series-6: #008300;
+	--color-chart-series-7: #9085e9;
+	--color-chart-series-8: #e66767;
+
+	--color-talent-full: var(--color-gold);
+	--color-talent-partial: #40bf40;
+
+	--color-input-disabled: color-mix(in srgb, var(--color-background), var(--color-white) 20%);
+	--color-scrim: --alpha(var(--color-black) / 50%);
+	--color-spinner: var(--color-white);
+	--color-spinner-strong: var(--color-foreground);
+
+	--color-cr-scene-glow: color-mix(in srgb, var(--color-background) 65%, var(--color-warning) 35%);
+	--color-cr-dmg-num: color-mix(in srgb, var(--color-warning) 80%, var(--color-white));
+	--color-cr-hp-fill-end: color-mix(in srgb, var(--color-success) 70%, var(--color-white));
+	--color-cr-hit-flash-mid: color-mix(in srgb, var(--color-warning) 60%, transparent);
+	--color-cr-hit-glow: color-mix(in srgb, var(--color-damage-crit) 40%, transparent);
+}
+
+@theme static inline {
+	--color-light: var(--color-gray-50);
+	--color-off-white: var(--color-zinc-100);
+	--color-table-even: var(--color-zinc-900);
+	--color-table-odd: var(--color-zinc-800);
+	--color-spinner-track: var(--color-surface-border);
+	--color-primary-hover: color-mix(in srgb, var(--color-primary) 70%, var(--color-black));
+	--color-primary-active: color-mix(in srgb, var(--color-primary) 80%, var(--color-black));
+	--color-primary-dampened: color-mix(in srgb, var(--color-primary) 25%, var(--color-black));
+	--color-primary-disabled: color-mix(in srgb, var(--color-gray-600) 50%, var(--color-primary));
+	--color-sim-backdrop: color-mix(in srgb, var(--theme-background-color) calc(var(--theme-background-opacity) * 100%), transparent);
+	--color-cr-cast-fill-end: color-mix(in srgb, var(--color-primary) 78%, var(--color-white));
+	--color-input-focus-border: color-mix(in srgb, var(--color-surface-border), var(--color-white) 20%);
+	--color-table-row-even-hover: color-mix(in srgb, var(--table-row-even-bg) 90%, transparent);
+}

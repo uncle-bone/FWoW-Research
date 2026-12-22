@@ -1,0 +1,120 @@
+name: Build and Deploy
+on:
+    push:
+        branches:
+            - master
+    # Update Items dispatches this after it merges; a merge by the workflow token starts no push run.
+    workflow_dispatch:
+        inputs:
+            proto_baseline:
+                description: 'The master tip before the merge'
+                required: true
+                type: string
+jobs:
+    tests:
+        uses: ./.github/workflows/run_tests.yml
+        permissions:
+            contents: read
+            pull-requests: write
+        with:
+            # The master tip before this push: what is deployed, and what the protos must stay
+            # compatible with unless the version is bumped.
+            proto_baseline: ${{ github.event.before || inputs.proto_baseline }}
+            # The site build-and-deploy deploys, built by build-ui with the icons and an optimized lib.wasm.
+            site-artifact: true
+            wasm-opt: true
+            icons: true
+            sentry-environment: production
+        secrets:
+            SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+
+    # restore-keys pick the newest Go cache of each job, so the older ones only take space.
+    prune-go-caches:
+        needs: tests
+        # Two runs at once would list the same caches, and the second delete of one fails.
+        concurrency:
+            group: go-cache-prune
+            cancel-in-progress: false
+        runs-on: ubuntu-latest
+        permissions:
+            actions: write
+        steps:
+            - name: Delete the older Go caches
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+              run: |
+                  gh cache list --ref refs/heads/master --key go- --limit 1000 --sort created_at --order desc --json id,key \
+                      --jq 'group_by(.key | sub("-[0-9a-f]{40}$"; "")) | .[] | .[1:][] | .id' \
+                    | xargs -r -n1 gh cache delete
+
+    build-and-deploy:
+        needs: tests
+        # One deploy at a time, so no other run deploys between the newer-deploy check below and this run's push.
+        concurrency:
+            group: pages-deploy
+            cancel-in-progress: false
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            pull-requests: write
+        steps:
+            - name: Checkout 🛎️
+              uses: actions/checkout@v5
+              with:
+                  persist-credentials: false
+                  # The full history, so the newer-deploy check below can compare this commit with the deployed one.
+                  # git merge-base reads commits only, so the file contents stay out of it.
+                  fetch-depth: 0
+                  filter: blob:none
+
+            - name: Download the site
+              uses: actions/download-artifact@v8
+              with:
+                  name: site
+                  path: dist/forever
+
+            - name: Update proto version file
+              run: |
+                  cp sim/core/TestProtoVersioning.results .deployedprotoversion
+
+            # Runs finish out of order when their tests take different times. A run whose commit is older than the
+            # deployed one would put the older build back live, so it deploys nothing.
+            - name: Check for a newer deploy
+              id: newer
+              run: |
+                  deployed=$(gh api repos/wowsims/pages-deploy/contents/forever/version.json -H 'Accept: application/vnd.github.raw' --jq .commit 2>/dev/null) || deployed=""
+                  if [ -n "$deployed" ] && [ "$deployed" != "$GITHUB_SHA" ] && git merge-base --is-ancestor "$GITHUB_SHA" "$deployed"; then
+                      echo "::notice::$deployed is newer than $GITHUB_SHA and already deployed; skipping the deploy."
+                      echo "deployed=true" >> "$GITHUB_OUTPUT"
+                  fi
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Commit updated version file
+              if: steps.newer.outputs.deployed != 'true'
+              run: |
+                  git config --local user.name "github-actions[bot]"
+                  git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  if ! git diff --exit-code -- .deployedprotoversion; then
+                      git checkout -b github-actions
+                      git add .deployedprotoversion
+                      git commit -m "Auto-update .deployedprotoversion file due to API version increase"
+                      git remote set-url origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
+                      git push --set-upstream origin github-actions
+                      gh pr create --fill
+                      gh pr merge --merge --delete-branch
+                  fi
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Deploy 🚀
+              if: steps.newer.outputs.deployed != 'true'
+              uses: JamesIves/github-pages-deploy-action@v4
+              with:
+                  repository-name: wowsims/pages-deploy
+                  branch: main
+                  folder: dist/forever
+                  target-folder: forever
+                  single-commit: true
+                  token: ${{ secrets.DEPLOY_REPO_TOKEN }}

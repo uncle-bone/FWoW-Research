@@ -1,0 +1,80 @@
+package cmd
+
+import (
+	"fmt"
+	"log"
+	"os"
+
+	"github.com/spf13/cobra"
+	"github.com/wowsims/forever/sim/core"
+	"github.com/wowsims/forever/sim/core/proto"
+	"github.com/wowsims/forever/sim/errorreport"
+	"google.golang.org/protobuf/encoding/protojson"
+)
+
+var (
+	infile  string
+	outfile string
+	verbose bool
+)
+
+var simCmd = &cobra.Command{
+	Use:   "sim",
+	Short: "simulate items & settings",
+	Run:   simMain,
+}
+
+func init() {
+	simCmd.Flags().StringVar(&infile, "infile", "input.json", "location of input file (RaidSimRequest in protojson format, or an x.siml: a full setup, or a preset build loaded over its spec's defaults.siml, simmed without the potions and conjured items the site adds for its APL)")
+	simCmd.Flags().StringVar(&outfile, "outfile", "", "location of output file, defaults to stdout")
+	simCmd.Flags().BoolVar(&verbose, "verbose", false, "print information during runtime")
+	simCmd.MarkFlagRequired("infile")
+}
+
+func simMain(cmd *cobra.Command, args []string) {
+	input, warnings, err := readSimRequest(infile)
+	if err != nil {
+		log.Fatalf("failed to load input file %q:\n%v", infile, err)
+	}
+	for _, w := range warnings {
+		fmt.Fprintln(os.Stderr, w)
+	}
+
+	var output []byte
+	reporter := make(chan *proto.ProgressMetrics, 10)
+	core.RunRaidSimConcurrentAsync(input, reporter, "cmd-raid-sim")
+
+	var finalResult *proto.RaidSimResult
+	for v := range reporter {
+		if v.FinalRaidResult != nil {
+			finalResult = v.FinalRaidResult
+			break
+		}
+		if verbose {
+			fmt.Printf("Sim Progress: %d / %d\n", v.CompletedIterations, v.TotalIterations)
+		}
+	}
+
+	if finalResult.GetError() != nil {
+		errorreport.SimError(finalResult.Error)
+		// A log.Fatalf below would skip the flush in main.
+		errorreport.Flush()
+	}
+
+	output, err = protojson.MarshalOptions{EmitUnpopulated: true}.Marshal(finalResult)
+	if err != nil {
+		log.Fatalf("failed to marshal final results: %s", err)
+	}
+
+	if outfile == "" {
+		fmt.Print(string(output))
+	} else {
+		err = os.WriteFile(outfile, output, 0666)
+		if err != nil {
+			log.Fatalf("failed to write output file:: %s", err)
+		}
+		if verbose {
+			fmt.Printf("Wrote output file: `%s` successfully.\n", outfile)
+		}
+	}
+}

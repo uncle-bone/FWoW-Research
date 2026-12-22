@@ -1,0 +1,20 @@
+// Minimal event emitter for things that *happen* (not state). State change
+// notification belongs to the store.
+export class Emitter<T = void> {
+	private listeners: Array<(value: T) => void> = [];
+
+	// Arrow property so `emitter.on` can be passed around unbound.
+	readonly on = (listener: (value: T) => void): (() => void) => {
+		this.listeners.push(listener);
+		return () => this.off(listener);
+	};
+
+	private off(listener: (value: T) => void) {
+		const idx = this.listeners.indexOf(listener);
+		if (idx != -1) this.listeners.splice(idx, 1);
+	}
+
+	emit(value: T) {
+		this.listeners.slice().forEach(listener => listener(value));
+	}
+}

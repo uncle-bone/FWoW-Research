@@ -1,0 +1,50 @@
+package druid
+
+import (
+	"github.com/wowsims/forever/sim/core"
+	"github.com/wowsims/forever/sim/core/spelldata"
+)
+
+func (druid *Druid) registerPounceSpell() {
+	rank := spellData.Pounce.Highest()
+	bleedRank := spellData.PounceBleed.Highest()
+
+	// Natural Instinct's mask covers the bleed 9826's class flags, so its crit ticks take the talent's crit
+	// damage.
+	// Genesis' class flags cover the bleed 9826's, so the bleed takes Genesis (EV-0036).
+	bleedConfig := spelldata.SpellConfig(&druid.Unit, bleedRank, spelldata.Melee(core.ProcMaskMeleeMHSpecial), spelldata.Proc())
+	bleedTick := bleedRank.PeriodicDamageEffect()
+	bleedConfig.Dot = spelldata.DotConfig(bleedRank, bleedTick)
+	// Rend and Tear counts the bleed itself as the bleed on the target.
+	bleedConfig.Dot.OnTick = func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
+		damage := (bleedTick.AverageAt(druid.level()) + bleedTick.APCoeff()*dot.Spell.MeleeAttackPower(target)) * druid.rendAndTearMultiplier(target)
+		dot.Spell.CalcAndDealPeriodicDamage(sim, target, damage, bleedRank.TickOutcome(dot))
+	}
+	druid.PounceBleed = druid.RegisterSpell(bleedConfig)
+
+	stuns := druid.NewEnemyAuraArray(func(target *core.Unit) *core.Aura {
+		return target.RegisterAura(spelldata.AuraConfig(rank, spelldata.Label(rank.Name+" Stun - "+druid.Label)))
+	})
+	config := spelldata.SpellConfig(&druid.Unit, rank, spelldata.Melee(core.ProcMaskMeleeMHSpecial))
+	// CastRequirement does not enforce ATTR_REQ_STEALTH. These attacks require Prowl;
+	// Shadowmeld does not meet that requirement.
+	config.ExtraCastCondition = func(_ *core.Simulation, _ *core.Unit) bool {
+		return druid.ProwlAura.IsActive() && druid.BehindTarget()
+	}
+	// No Active Defense (Attributes 0x200000): the cast is never dodged, parried or blocked, but it can
+	// miss. The bleed rolls its own miss and dodge.
+	config.ApplyEffects = func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+		result := spell.CalcAndDealOutcome(sim, target, spell.OutcomeMeleeSpecialHit)
+		if !result.Landed() {
+			druid.refundOnMiss(sim, spell, result)
+			return
+		}
+		stuns.Get(target).Activate(sim)
+		druid.awardComboPoints(sim, target, spell, rank)
+		bleed := druid.PounceBleed.CalcOutcome(sim, target, druid.PounceBleed.OutcomeMeleeSpecialHitNoHitCounter)
+		if bleed.Landed() {
+			druid.PounceBleed.Dot(target).Apply(sim)
+		}
+	}
+	druid.Pounce = druid.RegisterSpell(config)
+}

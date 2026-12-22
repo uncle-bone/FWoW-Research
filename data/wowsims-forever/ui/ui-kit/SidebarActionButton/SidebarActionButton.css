@@ -1,0 +1,17 @@
+@layer components {
+	.ui-reforge-sidebar-actions button {
+		position: relative;
+	}
+
+	.ui-sidebar-action {
+		@apply relative;
+
+		&[data-loading] {
+			@apply text-primary-disabled transition-none;
+		}
+	}
+
+	.ui-sidebar-action-spinner {
+		@apply absolute inset-0 m-auto;
+	}
+}

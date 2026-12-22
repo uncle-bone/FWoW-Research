@@ -1,0 +1,123 @@
+// Turning values into the strings and colours the UI shows.
+
+import i18n from '@i18n/config';
+
+export const sanitizeId = (id: string) => id.split(' ').join('').toLocaleLowerCase();
+
+export interface FormatDurationSecondsOptions {
+	showMilliseconds?: boolean;
+	millisecondDigits?: 1 | 2 | 3;
+	separatorStyle?: 'colon' | 'unit';
+	minimumUnit?: 'seconds' | 'minutes' | 'hours';
+}
+
+export function formatDurationSeconds(seconds: number, options: FormatDurationSecondsOptions = {}): string {
+	const showMilliseconds = options.showMilliseconds ?? false;
+	const millisecondDigits = options.millisecondDigits ?? 1;
+	const precision = showMilliseconds ? Math.pow(10, millisecondDigits) : 1;
+	const totalUnits = Math.max(0, Math.round(seconds * precision));
+	const totalSeconds = Math.floor(totalUnits / precision);
+	const fractionalUnits = totalUnits % precision;
+	const hours = Math.floor(totalSeconds / 3600);
+	const minutes = Math.floor((totalSeconds % 3600) / 60);
+	const remainingSeconds = totalSeconds % 60;
+	const secondsSuffix = showMilliseconds ? `.${String(fractionalUnits).padStart(millisecondDigits, '0')}` : '';
+	const paddedSeconds = String(remainingSeconds).padStart(2, '0');
+
+	if (options.separatorStyle === 'colon') {
+		const showHours = hours > 0 || options.minimumUnit === 'hours';
+		const showMinutes = showHours || minutes > 0 || options.minimumUnit === 'minutes';
+
+		if (showHours) {
+			return `${hours}:${String(minutes).padStart(2, '0')}:${paddedSeconds}${secondsSuffix}`;
+		}
+		if (showMinutes) {
+			return `${minutes}:${paddedSeconds}${secondsSuffix}`;
+		}
+		return `${remainingSeconds}${secondsSuffix}s`;
+	}
+
+	if (hours > 0) {
+		return `${hours}h ${String(minutes).padStart(2, '0')}m ${paddedSeconds}${secondsSuffix}s`;
+	}
+	if (minutes > 0) {
+		return `${minutes}m ${paddedSeconds}${secondsSuffix}s`;
+	}
+	return `${remainingSeconds}${secondsSuffix}s`;
+}
+export interface DeltaText {
+	text: string;
+	tone: 'positive' | 'negative' | null;
+}
+
+/** The sentence both delta tooltips carry, built once so the sidebar's and the bulk row's wording cannot drift. Takes a `zTest` result. */
+export const formatSignificance = ({ z, isDiff }: { z: number; isDiff: boolean }): string =>
+	isDiff ? i18n.t('common.significance.significant', { z: z.toFixed(3) }) : i18n.t('common.significance.not_significant', { z: z.toFixed(3) });
+
+/** `value` against `reference`, the percentage of the reference's value either way: 1000 → 800 and 1000 → 1200 are both 20%. A 0 reference gets no percentage. */
+export function formatDeltaText(
+	reference: number,
+	value: number,
+	precision: number,
+	lowerIsBetter?: boolean,
+	noColor?: boolean,
+	showPercentage?: boolean,
+): DeltaText {
+	const delta = value - reference;
+	let text = delta.toFixed(precision);
+	if (delta >= 0) {
+		text = `+${text}`;
+	}
+	if (showPercentage && reference !== 0) {
+		text = `${text} (${Math.abs((delta / reference) * 100).toFixed(precision)}%)`;
+	}
+
+	if (noColor || delta == 0) return { text, tone: null };
+	return { text, tone: delta > 0 != Boolean(lowerIsBetter) ? 'positive' : 'negative' };
+}
+
+// JavaScript's built in modulo (%) has several issues. This is a fix that works similar to the intuitive way modulo works in most languages
+export const formatToCompactNumber: typeof formatToNumber = (number, options) => formatToNumber(number, { notation: 'compact', ...options });
+
+export const formatToPercent: typeof formatToNumber = (number, options) => formatToNumber(number / 100, { style: 'percent', ...options });
+
+const numberFormatters = new Map<string, Intl.NumberFormat>();
+
+const numberFormatterKey = (options: Intl.NumberFormatOptions) =>
+	JSON.stringify(
+		Object.entries(options)
+			.sort(([a], [b]) => (a < b ? -1 : 1))
+			.map(([name, value]) => [name, value === undefined ? '\u0000' : value]),
+	);
+
+const numberFormatter = (options: Intl.NumberFormatOptions) => {
+	const key = numberFormatterKey(options);
+	let formatter = numberFormatters.get(key);
+	if (!formatter) {
+		formatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2, ...options });
+		numberFormatters.set(key, formatter);
+	}
+	return formatter;
+};
+
+export const formatToNumber = (number: number, options?: Intl.NumberFormatOptions & { fallbackString?: string }) => {
+	if (!number && options?.fallbackString) return options.fallbackString;
+	const { fallbackString: _fallbackString, ...intlOptions } = options ?? {};
+	return numberFormatter(intlOptions).format(number);
+};
+
+export const normalizeName = (name: string): string => {
+	return name
+		.replace(/[^\w\s]/g, '')
+		.split(/\s+/)
+		.map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+		.join('');
+};
+export const formatName = (name: string): string => {
+	return name.replace('Food', '');
+};
+
+export const kebabCase = (text: string): string => text.toLowerCase().replaceAll(' ', '-');
+
+/** "Undead and Demon", in the language's own list. */
+export const formatList = (names: ReadonlyArray<string>) => new Intl.ListFormat(i18n.language || 'en', { type: 'conjunction' }).format(names);

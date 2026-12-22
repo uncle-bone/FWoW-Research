@@ -1,0 +1,570 @@
+[
+  {
+    "id": "brand-default",
+    "group": "Brand",
+    "label": "Brand fallback",
+    "description": "Default Chronicle identity when a route has no dedicated image or a card lookup fails.",
+    "pageExample": "/",
+    "note": "Used across static pages and as the safe fallback.",
+    "params": {
+      "template": "brand",
+      "title": "Every pull, every parse, every wipe.",
+      "excerpt": "Free raid log analysis for World of Warcraft",
+      "host": "chronicleclassic.com"
+    }
+  },
+  {
+    "id": "brand-stats",
+    "group": "Brand",
+    "label": "Brand with site stats",
+    "description": "Brand card after the asynchronous site totals cache has loaded.",
+    "pageExample": "/recent",
+    "note": "Count pills disappear independently when a value is unavailable.",
+    "params": {
+      "template": "brand",
+      "title": "Every pull, every parse, every wipe.",
+      "excerpt": "Free raid log analysis for WoW Forever",
+      "stat1": "18427:raids logged",
+      "stat2": "263904:bosses killed",
+      "host": "forever.chronicleclassic.com",
+      "product": "WoW Forever"
+    }
+  },
+  {
+    "id": "talents-empty",
+    "group": "Talents",
+    "label": "Talent calculator",
+    "description": "Class calculator before a build has allocated any points.",
+    "pageExample": "/talents/mage",
+    "params": {
+      "template": "talents",
+      "class": "mage",
+      "host": "chronicleclassic.com"
+    }
+  },
+  {
+    "id": "talents-build",
+    "group": "Talents",
+    "label": "Talent build",
+    "description": "A shared class build with inferred spec and points per tree.",
+    "pageExample": "/talents/mage?build=2305000000000000000000-0055300002032501312-",
+    "params": {
+      "template": "talents",
+      "class": "mage",
+      "spec": "Fire",
+      "points": "10-32-0",
+      "host": "chronicleclassic.com"
+    }
+  },
+  {
+    "id": "talents-pet",
+    "group": "Talents",
+    "label": "Hunter pet build",
+    "description": "Pet calculators use one point total instead of three class trees.",
+    "pageExample": "/talents/pet?build=5551--",
+    "params": {
+      "template": "talents",
+      "class": "pet",
+      "points": "16",
+      "host": "chronicleclassic.com"
+    }
+  },
+  {
+    "id": "character-ratings",
+    "group": "Character",
+    "label": "Character ratings",
+    "description": "Armory card for a character with career ratings: Mastery, Peak, and Renown for the spec with the highest Mastery.",
+    "pageExample": "/armory/turtle/Playername",
+    "params": {
+      "template": "character",
+      "name": "Ravenshield",
+      "class": "warrior",
+      "spec": "Fury",
+      "race": "Dwarf",
+      "gender": "female",
+      "level": "60",
+      "guild": "No Quarter",
+      "mastery": "43.9",
+      "peak": "53.9",
+      "renown": "524",
+      "host": "chronicleclassic.com"
+    }
+  },
+  {
+    "id": "character-history",
+    "group": "Character",
+    "label": "Character history",
+    "description": "Armory card for a character without career ratings, showing stable history signals.",
+    "pageExample": "/armory/turtle/Playername",
+    "params": {
+      "template": "character",
+      "name": "Aeloria",
+      "class": "priest",
+      "spec": "Holy",
+      "race": "Night Elf",
+      "gender": "female",
+      "level": "60",
+      "guild": "Moonlit Vanguard",
+      "ilvl": "72",
+      "seen": "Nov 2026",
+      "host": "chronicleclassic.com",
+      "logs": "14"
+    }
+  },
+  {
+    "id": "character-parse",
+    "group": "Character",
+    "label": "Character performance",
+    "description": "Preserved parse-card design for review. Not selected by Chronicle; characters with ratings use the ratings card.",
+    "pageExample": "/armory/turtle/Playername",
+    "params": {
+      "template": "character",
+      "name": "Ravenshield",
+      "class": "warrior",
+      "spec": "Fury",
+      "race": "Human",
+      "gender": "male",
+      "level": "60",
+      "guild": "No Quarter",
+      "parse": "96.4",
+      "ilvl": "79",
+      "kills": "37",
+      "best": "Patchwerk:99,Loatheb:97,Nefarian:96",
+      "host": "chronicleclassic.com"
+    },
+    "status": "Not released"
+  },
+  {
+    "id": "guild-roster",
+    "group": "Guild",
+    "label": "Guild activity fallback",
+    "description": "Fallback for a guild with no logged boss kills in a recognized progression raid.",
+    "pageExample": "/g/{guild-id}",
+    "params": {
+      "template": "guild",
+      "name": "Adventure Company",
+      "members": "54",
+      "since": "2025-03",
+      "raids": "42",
+      "accent": "#5f8fa6",
+      "host": "chronicleclassic.com"
+    },
+    "note": "Current rule: shown only when no progression rows can be built. It shows estimated raid nights without player names or aggregate scores."
+  },
+  {
+    "id": "guild-progression",
+    "group": "Guild",
+    "label": "Guild progression",
+    "description": "Guild card after at least one boss kill is logged in a recognized progression raid.",
+    "pageExample": "/g/{guild-id}",
+    "params": {
+      "template": "guild",
+      "name": "No Quarter",
+      "members": "68",
+      "since": "2024-08",
+      "prog": "MC:10:10,BWL:8:8,AQ40:9:9,NAXX:13:15",
+      "best": "4237",
+      "bestraid": "Naxxramas",
+      "icon": "https://cdn.discordapp.com/icons/1470042728896139468/1339c5e33f0cb237475752c52d20e5fc.png?size=1024",
+      "accent": "#89744d",
+      "host": "chronicleclassic.com"
+    },
+    "note": "Current rule: any recognized progression boss kill selects this variant. It shows up to four of the furthest raids with kills."
+  },
+  {
+    "id": "raid-report",
+    "group": "Raid",
+    "label": "Raid report",
+    "description": "General raid report selected when the run does not qualify for a fast-clear card.",
+    "pageExample": "/instances/{id-or-slug}",
+    "note": "This is the normal instance-page card.",
+    "params": {
+      "template": "raid",
+      "guild": "No Quarter",
+      "raid": "Naxxramas",
+      "date": "2026-11-07",
+      "dur": "8924",
+      "wipes": "8",
+      "players": "40",
+      "killparses": "78,84,91,67,95,88,72,93,86,81,97,75,90",
+      "killavg": "84",
+      "top": "Ravenshield:warrior:1343,Aeloria:priest:1288,Starcaller:mage:1255",
+      "heal": "Aeloria:priest:1102",
+      "comp": "warrior:8,priest:6,mage:6,rogue:5,warlock:4,hunter:4,paladin:4,druid:3",
+      "art": "naxxramas",
+      "host": "chronicleclassic.com",
+      "kills": "13",
+      "bosses": "15"
+    }
+  },
+  {
+    "id": "parse-ranked",
+    "group": "Boss share",
+    "label": "Ranked damage parse",
+    "description": "Preserved player-parse design. Not selected by Chronicle: boss shares ignore selected players and use the boss kill card.",
+    "pageExample": "/s/{share-code}",
+    "status": "Not released",
+    "params": {
+      "template": "parse",
+      "player": "Ravenshield",
+      "class": "warrior",
+      "spec": "Fury",
+      "boss": "Patchwerk",
+      "raid": "Naxxramas",
+      "guild": "No Quarter",
+      "metric": "dps",
+      "value": "1342.6",
+      "dur": "188",
+      "score": "99",
+      "rank": "12",
+      "of": "8421",
+      "host": "chronicleclassic.com"
+    }
+  },
+  {
+    "id": "parse-unranked",
+    "group": "Boss share",
+    "label": "Boss kill",
+    "description": "Any share of one boss kill: kill time and the fight's top DPS and top HPS. Selected players are ignored.",
+    "pageExample": "/s/{share-code}",
+    "note": "Selected when a share link contains one boss kill, whatever players it selects.",
+    "params": {
+      "template": "parse",
+      "boss": "Nefarian",
+      "raid": "Blackwing Lair",
+      "guild": "Adventure Company",
+      "dur": "326",
+      "top": "Ravenshield:warrior:1102",
+      "heal": "Aeloria:priest:964",
+      "host": "chronicleclassic.com"
+    }
+  },
+  {
+    "id": "parse-healing",
+    "group": "Boss share",
+    "label": "Ranked healing parse",
+    "description": "Preserved healer variant of the player-parse design. Not selected by Chronicle.",
+    "pageExample": "/s/{share-code}",
+    "status": "Not released",
+    "params": {
+      "template": "parse",
+      "player": "Aeloria",
+      "class": "priest",
+      "spec": "Holy",
+      "boss": "Loatheb",
+      "raid": "Naxxramas",
+      "guild": "Moonlit Vanguard",
+      "metric": "hps",
+      "value": "1128.4",
+      "dur": "291",
+      "score": "97",
+      "rank": "34",
+      "of": "6932",
+      "host": "chronicleclassic.com"
+    }
+  },
+  {
+    "id": "clear-realm-rank",
+    "group": "Fast clear",
+    "label": "Realm-ranked clear",
+    "description": "Qualified clear with an explicit realm rank and record delta.",
+    "pageExample": "/instances/{id-or-slug}",
+    "note": "Selected instead of the raid card when the time parse is 90 or higher.",
+    "params": {
+      "template": "clear",
+      "guild": "No Quarter",
+      "raid": "Blackwing Lair",
+      "ms": "2945000",
+      "score": "99",
+      "rank": "6",
+      "of": "1248",
+      "realmrank": "2",
+      "delta": "-84",
+      "wipes": "0",
+      "players": "40",
+      "splits": "Razorgore:284,Vaelastrasz:426,Broodlord:711,Firemaw:1054,Ebonroc:1268,Flamegor:1442,Chromaggus:1948,Nefarian:2945",
+      "host": "chronicleclassic.com"
+    }
+  },
+  {
+    "id": "clear-percentile",
+    "group": "Fast clear",
+    "label": "Percentile clear",
+    "description": "Qualified clear without a realm rank, using the time-parse percentile fallback.",
+    "pageExample": "/instances/{id-or-slug}",
+    "params": {
+      "template": "clear",
+      "guild": "Moonlit Vanguard",
+      "raid": "Molten Core",
+      "ms": "3712000",
+      "score": "93",
+      "rank": "77",
+      "of": "1167",
+      "wipes": "2",
+      "players": "38",
+      "splits": "Lucifron:331,Magmadar:627,Gehennas:1004,Garr:1358,Baron Geddon:1692,Shazzrah:1908,Sulfuron:2291,Golemagg:2604,Majordomo:3120,Ragnaros:3712",
+      "host": "chronicleclassic.com"
+    }
+  },
+  {
+    "id": "leaderboard-hub",
+    "group": "Leaderboards",
+    "label": "Hub landing",
+    "description": "The three highest-progression raids, each with its top Peak player, top Mastery player and fastest-clear guild.",
+    "pageExample": "/leaderboards",
+    "note": "Real CapybaraCraft highlights, captured 2026-11-10.",
+    "params": {
+      "template": "leaderboard",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft",
+      "chip": "Leaderboards",
+      "path": "/leaderboards",
+      "view": "Top raids",
+      "art": "upper-tower-of-karazhan",
+      "b1": "Upper Karazhan",
+      "r1": "双缝干涉:hunter:98.3:peak:Peak,双缝干涉:hunter:89.0:mastery:Mastery,南北:guild:2252:time:Fastest clear",
+      "b2": "Lower Karazhan",
+      "r2": "Thazdingo:shaman:100.0:peak:Peak,Gredash:hunter:91.5:mastery:Mastery,Hearthstone:guild:2166:time:Fastest clear",
+      "b3": "Timbermaw Hold",
+      "r3": "左脚:priest:90.0:peak:Peak,左脚:priest:27.0:mastery:Mastery"
+    }
+  },
+  {
+    "id": "leaderboard-instance",
+    "group": "Leaderboards",
+    "label": "Raid overview",
+    "description": "One raid's headline leaders: Peak, Mastery and fastest clears.",
+    "pageExample": "/leaderboards/Naxxramas",
+    "note": "Real CapybaraCraft highlights, captured 2026-11-10.",
+    "params": {
+      "template": "leaderboard",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft",
+      "raid": "Naxxramas",
+      "art": "naxxramas",
+      "chip": "Leaderboards",
+      "path": "/leaderboards/Naxxramas",
+      "b1": "Peak",
+      "r1": "阿竒寶:shaman:97.8:peak:,巨刁:shaman:94.1:peak:Elemental,叫我小哥哥:priest:93.3:peak:",
+      "b2": "Mastery",
+      "r2": "天使之殤:warlock:82.7:mastery:Destruction,叶雯洁:paladin:80.4:mastery:Retribution,晴天喵喵:priest:77.2:mastery:Shadow",
+      "b3": "Fastest clear",
+      "r3": "烟沙屠魔:guild:5233:time:41 players,南北:guild:5492:time:36 players,天空之城:guild:5820:time:40 players"
+    }
+  },
+  {
+    "id": "leaderboard-peak",
+    "group": "Leaderboards",
+    "label": "Ratings: Peak",
+    "description": "A shared Peak board.",
+    "pageExample": "/leaderboards/Naxxramas/ratings?rating=peak",
+    "note": "Real CapybaraCraft highlights, captured 2026-11-10.",
+    "params": {
+      "template": "leaderboard",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft",
+      "raid": "Naxxramas",
+      "art": "naxxramas",
+      "chip": "Ratings",
+      "view": "Peak",
+      "path": "/leaderboards/Naxxramas/ratings",
+      "b1": "Peak",
+      "r1": "阿竒寶:shaman:97.8:peak:,巨刁:shaman:94.1:peak:Elemental,叫我小哥哥:priest:93.3:peak:"
+    }
+  },
+  {
+    "id": "leaderboard-guild-renown",
+    "group": "Leaderboards",
+    "label": "Ratings: Guild Renown",
+    "description": "A shared guild Renown board.",
+    "pageExample": "/leaderboards/Molten-Core/ratings?rating=renown&subject=guild",
+    "note": "Real CapybaraCraft highlights, captured 2026-11-10.",
+    "params": {
+      "template": "leaderboard",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft",
+      "raid": "Molten Core",
+      "art": "molten-core",
+      "chip": "Ratings",
+      "view": "Guild Renown",
+      "path": "/leaderboards/Molten-Core/ratings",
+      "b1": "Guild Renown",
+      "r1": "Zug Zug:guild:1118:renown:,下周见:guild:434:renown:,南北:guild:379:renown:"
+    }
+  },
+  {
+    "id": "leaderboard-career",
+    "group": "Leaderboards",
+    "label": "Career",
+    "description": "The overall career board: Peak and Mastery from each character's strongest spec, Renown across every spec.",
+    "pageExample": "/leaderboards/career",
+    "note": "Illustrative characters.",
+    "params": {
+      "template": "leaderboard",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft",
+      "raid": "Career",
+      "chip": "Leaderboards",
+      "view": "Every raid, weighted",
+      "path": "/leaderboards/career",
+      "b1": "Peak",
+      "r1": "Kelthis:mage:81.5:peak:Fire,Ravenshield:warrior:79.1:peak:Fury,Aeloria:priest:74.8:peak:Holy",
+      "b2": "Mastery",
+      "r2": "Aeloria:priest:61.2:mastery:Holy,Ravenshield:warrior:58.7:mastery:Fury,Moonbrew:druid:55.3:mastery:Feral",
+      "b3": "Renown",
+      "r3": "Thornwick:rogue:1530:renown:,Orrik:warrior:1388:renown:,Ravenshield:warrior:1204:renown:"
+    }
+  },
+  {
+    "id": "leaderboard-speedruns",
+    "group": "Leaderboards",
+    "label": "Speedruns",
+    "description": "Fastest full clears.",
+    "pageExample": "/leaderboards/Blackwing-Lair/speedruns",
+    "note": "Real CapybaraCraft highlights, captured 2026-11-10.",
+    "params": {
+      "template": "leaderboard",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft",
+      "raid": "Blackwing Lair",
+      "art": "blackwing-lair",
+      "chip": "Speedruns",
+      "view": "Fastest full clears",
+      "path": "/leaderboards/Blackwing-Lair/speedruns",
+      "b1": "Full clear",
+      "r1": "梦巴黎国际水汇:guild:2620:time:19 players,下周见:guild:2857:time:24 players,老伙计酒馆:guild:3024:time:32 players"
+    }
+  },
+  {
+    "id": "leaderboard-performances",
+    "group": "Leaderboards",
+    "label": "Performances",
+    "description": "Best single-fight DPS.",
+    "pageExample": "/leaderboards/Naxxramas/performances",
+    "note": "Real CapybaraCraft highlights, captured 2026-11-10.",
+    "params": {
+      "template": "leaderboard",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft",
+      "raid": "Naxxramas",
+      "art": "naxxramas",
+      "chip": "Performances",
+      "view": "Best single-fight DPS",
+      "path": "/leaderboards/Naxxramas/performances",
+      "b1": "DPS",
+      "r1": "暗影剑锋:rogue:1636:gold:Thaddius,无彩李白:rogue:1566:gold:Thaddius,色孽欲魔:rogue:1515:gold:Thaddius"
+    }
+  },
+  {
+    "id": "leaderboard-parsing-hub",
+    "group": "Leaderboards",
+    "label": "Parsing (hub)",
+    "description": "The top raid's highest-Renown boss: the DPS each spec needs per parse tier.",
+    "pageExample": "/leaderboards/parsing",
+    "note": "Real CapybaraCraft highlights, captured 2026-11-10.",
+    "params": {
+      "template": "leaderboard",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft",
+      "raid": "Upper Karazhan",
+      "art": "upper-tower-of-karazhan",
+      "chip": "Parsing",
+      "view": "Kruul · last 60 days",
+      "path": "/leaderboards/parsing",
+      "spreadtitle": "DPS by parse tier",
+      "spread": "Fire Mage:mage:1180:1491:1733:2232:2527:2555,Arcane Mage:mage:1158:1321:1493:1713:1829:1923,Demonology Warlock:warlock:1055:1261:1363:1459:1554:1554,Destruction Warlock:warlock:1025:1200:1394:1669:1839:2062,Marksmanship Hunter:hunter:941:1156:1351:1641:1899:2060"
+    }
+  },
+  {
+    "id": "leaderboard-parsing",
+    "group": "Leaderboards",
+    "label": "Parsing",
+    "description": "The raid's highest-Renown boss: the DPS each spec needs per parse tier.",
+    "pageExample": "/leaderboards/Naxxramas/parsing",
+    "note": "Real CapybaraCraft highlights, captured 2026-11-10.",
+    "params": {
+      "template": "leaderboard",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft",
+      "raid": "Naxxramas",
+      "art": "naxxramas",
+      "chip": "Parsing",
+      "view": "Kel'Thuzad · last 60 days",
+      "path": "/leaderboards/Naxxramas/parsing",
+      "spreadtitle": "DPS by parse tier",
+      "spread": "Combat Rogue:rogue:516:617:720:859:964:1053,Destruction Warlock:warlock:441:560:711:925:1036:1121,Retribution Paladin:paladin:449:560:669:789:942:963,Arms Warrior:warrior:448:559:689:822:875:918,Enhancement Shaman:shaman:438:553:641:745:797:835"
+    }
+  },
+  {
+    "id": "leaderboard-rulesets",
+    "group": "Leaderboards",
+    "label": "Rulesets",
+    "description": "What counts in one raid: ranked bosses, speedrun kills and the Renown each boss awards.",
+    "pageExample": "/leaderboards/Naxxramas/rulesets",
+    "note": "Real CapybaraCraft highlights, captured 2026-11-10.",
+    "params": {
+      "template": "leaderboard",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft",
+      "raid": "Naxxramas",
+      "art": "naxxramas",
+      "chip": "Rulesets",
+      "view": "What counts",
+      "path": "/leaderboards/Naxxramas/rulesets",
+      "b1": "Rules",
+      "r1": "Ranked bosses::15:plain:,Speedrun kills::20:plain:18 bosses and 2 adds,Renown per clear::50:renown:",
+      "awards": "Anub'Rekhan:3,Grand Widow Faerlina:3,Maexxna:3,Noth the Plaguebringer:3,Heigan the Unclean:3,Loatheb:3,Instructor Razuvious:3,Gothik the Harvester:3,Four Horsemen:3,Patchwerk:3,Grobbulus:3,Gluth:3,Thaddius:3,Sapphiron:3,Kel'Thuzad:8"
+    }
+  },
+  {
+    "id": "leaderboard-rulesets-hub",
+    "group": "Leaderboards",
+    "label": "Rulesets (hub)",
+    "description": "Renown per full clear for the top raids.",
+    "pageExample": "/leaderboards/rulesets",
+    "note": "Real CapybaraCraft highlights, captured 2026-11-10.",
+    "params": {
+      "template": "leaderboard",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft",
+      "chip": "Rulesets",
+      "view": "Renown per full clear",
+      "path": "/leaderboards/rulesets",
+      "art": "upper-tower-of-karazhan",
+      "b1": "Renown per clear",
+      "r1": "Upper Karazhan::55:renown:9 bosses,Lower Karazhan::6:renown:5 bosses,Timbermaw Hold::35:renown:10 bosses"
+    }
+  },
+  {
+    "id": "census-capy",
+    "group": "Census",
+    "label": "Census · CapybaraCraft",
+    "description": "Horde versus Alliance among characters seen in raid logs over the last 90 days.",
+    "pageExample": "/census",
+    "note": "Real CapybaraCraft census, captured 2026-11-10. High Elves count for the Alliance on Nightmare of Ursol flavors.",
+    "params": {
+      "template": "census",
+      "horde": "8955",
+      "alliance": "14665",
+      "days": "90",
+      "host": "capy.chronicleclassic.com",
+      "product": "CapybaraCraft"
+    }
+  },
+  {
+    "id": "census-octo",
+    "group": "Census",
+    "label": "Census · OctoWoW",
+    "description": "Horde versus Alliance among characters seen in raid logs over the last 90 days.",
+    "pageExample": "/census",
+    "note": "Real OctoWoW census, captured 2026-11-10. High Elves count for the Alliance on Nightmare of Ursol flavors.",
+    "params": {
+      "template": "census",
+      "horde": "2746",
+      "alliance": "3747",
+      "days": "90",
+      "host": "octo.chronicleclassic.com",
+      "product": "OctoWoW"
+    }
+  }
+]

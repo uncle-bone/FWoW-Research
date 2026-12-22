@@ -1,0 +1,31 @@
+@theme static {
+	--breakpoint-*: initial;
+
+	--breakpoint-sm: 576px;
+	--breakpoint-md: 768px;
+	--breakpoint-lg: 1024px;
+	--breakpoint-xl: 1280px;
+	--breakpoint-xxl: 1440px;
+	--breakpoint-xxxl: 1640px;
+	--breakpoint-fhd: 1920px;
+	--breakpoint-qhd: 2560px;
+	--breakpoint-uhd: 3840px;
+}
+
+:root {
+	@variant lg {
+		--spacing-page: --spacing(4);
+		--spacing-sidebar: --spacing(4);
+		--spacing-section: --spacing(6);
+	}
+
+	@variant xxl {
+		--spacing-page: --spacing(8);
+		--spacing-section: --spacing(8);
+	}
+
+	@variant max-lg {
+		--spacing-sim-header: --spacing(14);
+		--spacing-sim-dock: calc(var(--spacing-sim-dock-bar) + var(--spacing-sim-dock-nav) + 1px);
+	}
+}

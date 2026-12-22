@@ -1,0 +1,20 @@
+import { useMemo } from 'react';
+
+import type { StoreSubscribe } from '../state/subscriptions';
+import { useStoreSubscribe } from './useStoreSubscribe';
+
+const NEVER: StoreSubscribe = () => () => {};
+
+/**
+ * `useStoreSubscribe` for a snapshot that cannot run before the sim is initialised: anything
+ * reaching `sim.db`, which is null until then.
+ *
+ * Gating the read alone is not enough. `useSyncExternalStore` calls `getSnapshot` on the
+ * **first render**, and `useStoreSubscribe` then caches whatever it got until the *subscription*
+ * changes. So `ready` is folded into the subscription's identity, which is what makes the cached
+ * `null` get dropped the moment the database lands.
+ */
+export const useReadyStoreSubscribe = <T>(subscribe: StoreSubscribe, read: () => T, ready: boolean): T | null => {
+	const gated = useMemo(() => (ready ? subscribe : NEVER), [subscribe, ready]);
+	return useStoreSubscribe<T | null>(gated, () => (ready ? read() : null));
+};

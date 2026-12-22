@@ -1,0 +1,308 @@
+# The names simlnames -repin gave another meaning, one line each, as the run reports them (sim/siml/SPEC.md §7.4).
+# The check against a pull request's base branch accepts a name of the base's table that means something else, or
+# nothing, only when the pull request adds the name's line here. simlnames -w -repin writes the lines; keep them.
+druid.spell.primal_bite: was spell 1238073 rank 4, now spell 1238070 rank 3
+druid.aura.strength_of_earth: was spell 25362 tag -1, now spell 10441 tag -1
+druid.aura.grace_of_air: was spell 25360 tag -1, now spell 10626 tag -1
+hunter.aura.strength_of_earth: was spell 25362 tag -1, now spell 10441 tag -1
+hunter.aura.grace_of_air: was spell 25360 tag -1, now spell 10626 tag -1
+mage.aura.strength_of_earth: was spell 25362 tag -1, now spell 10441 tag -1
+mage.aura.grace_of_air: was spell 25360 tag -1, now spell 10626 tag -1
+paladin.aura.strength_of_earth: was spell 25362 tag -1, now spell 10441 tag -1
+paladin.aura.grace_of_air: was spell 25360 tag -1, now spell 10626 tag -1
+priest.aura.strength_of_earth: was spell 25362 tag -1, now spell 10441 tag -1
+priest.aura.grace_of_air: was spell 25360 tag -1, now spell 10626 tag -1
+rogue.aura.strength_of_earth: was spell 25362 tag -1, now spell 10441 tag -1
+rogue.aura.grace_of_air: was spell 25360 tag -1, now spell 10626 tag -1
+warlock.aura.strength_of_earth: was spell 25362 tag -1, now spell 10441 tag -1
+warlock.aura.grace_of_air: was spell 25360 tag -1, now spell 10626 tag -1
+warrior.aura.strength_of_earth: was spell 25362 tag -1, now spell 10441 tag -1
+warrior.aura.grace_of_air: was spell 25360 tag -1, now spell 10626 tag -1
+shaman.aura.strength_of_earth_external: was spell 25362 tag -1, now spell 10441 tag -1
+shaman.aura.grace_of_air_external: was spell 25360 tag -1, now spell 10626 tag -1
+hunter.spell.serpent_sting: was spell 25295 rank 9, now spell 13555 rank 8
+hunter.spell.aspect_of_the_hawk: was spell 25296 rank 7, now spell 14322 rank 6
+shaman.spell.flame_shock: was spell 29228 rank 6, now spell 10448 rank 5
+shaman.spell.flame_shock_rank5: was spell 10448 rank 5, now nothing
+shaman.spell.grace_of_air_totem: was spell 25359 rank 3, now spell 10627 rank 2
+shaman.spell.strength_of_earth_totem: was spell 25361 rank 5, now spell 10442 rank 4
+warrior.spell.battle_shout: was spell 25289 rank 7, now spell 11551 rank 6
+warrior.spell.battle_shout_rank6: was spell 11551 rank 6, now nothing
+warrior.spell.revenge: was spell 25288 rank 6, now spell 11601 rank 5
+warrior.spell.revenge_rank5: was spell 11601 rank 5, now nothing
+warrior.spell.heroic_strike: was spell 25286 tag 1, now spell 11567 tag 1
+warrior.spell.heroic_strike_11567_tag1: was spell 11567 tag 1, now nothing
+warrior.spell.heroic_strike_tag0: was spell 25286 rank 9, now nothing
+warlock.spell.corruption: was spell 25311 rank 7, now spell 11672 rank 6
+warlock.spell.corruption_rank6: was spell 11672 rank 6, now nothing
+warlock.spell.immolate: was spell 25309 rank 8, now spell 11668 rank 7
+warlock.spell.immolate_rank7: was spell 11668 rank 7, now nothing
+druid.spell.starfire: was spell 25298 rank 7, now spell 9876 rank 6
+druid.spell.starfire_rank6: was spell 9876 rank 6, now nothing
+druid.spell.ferocious_bite: was spell 22829 rank 4, now spell 22829 rank 5
+priest.spell.renew: was spell 25315 rank 10, now spell 10929 rank 9
+priest.spell.renew_rank9: was spell 10929 rank 9, now nothing
+priest.spell.greater_heal: was spell 25314 rank 5, now spell 10965 rank 4
+priest.spell.greater_heal_rank4: was spell 10965 rank 4, now nothing
+priest.spell.prayer_of_healing: was spell 25316 rank 5, now spell 10961 rank 4
+priest.spell.prayer_of_healing_rank4: was spell 10961 rank 4, now nothing
+paladin.spell.holy_light: was spell 25292 rank 9, now spell 10329 rank 8
+paladin.spell.holy_light_rank8: was spell 10329 rank 8, now nothing
+mage.spell.fireball_tag1: was spell 10151 tag 1 rank 11, now nothing
+mage.spell.frost_ward: was spell 28609 rank 5, now spell 10177 rank 4
+hunter.aura.aspect_of_the_hawk: was spell 25296, now spell 14322 rank 6
+hunter.target_aura.serpent_sting: was spell 25295, now spell 13555
+warlock.target_aura.corruption: was spell 25311, now spell 11672
+warlock.target_aura.corruption_11672: was spell 11672, now nothing
+warlock.target_aura.immolate: was spell 25309, now spell 11668
+warlock.target_aura.immolate_11668: was spell 11668, now nothing
+warrior.aura.battle_shout: was spell 25289, now spell 11551 rank 6
+warrior.aura.battle_shout_rank6: was spell 11551 rank 6, now nothing
+warrior.aura.heroic_strike: was spell 25286 tag 1, now spell 11567 tag 1
+warrior.aura.heroic_strike_11567: was spell 11567 tag 1, now nothing
+warrior.aura.greater_blessing_of_might: was spell 25916 tag -1, now spell 25782 tag -1
+warrior.aura.greater_blessing_of_wisdom: was spell 25918 tag -1, now spell 25894 tag -1
+paladin.aura.greater_blessing_of_might: was spell 25916 tag -1, now spell 25782 tag -1
+paladin.aura.greater_blessing_of_wisdom: was spell 25918 tag -1, now spell 25894 tag -1
+hunter.aura.greater_blessing_of_might: was spell 25916 tag -1, now spell 25782 tag -1
+hunter.aura.greater_blessing_of_wisdom: was spell 25918 tag -1, now spell 25894 tag -1
+rogue.aura.greater_blessing_of_might: was spell 25916 tag -1, now spell 25782 tag -1
+rogue.aura.greater_blessing_of_wisdom: was spell 25918 tag -1, now spell 25894 tag -1
+priest.aura.greater_blessing_of_might: was spell 25916 tag -1, now spell 25782 tag -1
+priest.aura.greater_blessing_of_wisdom: was spell 25918 tag -1, now spell 25894 tag -1
+priest.aura.prayer_of_fortitude: was spell 21564 tag -1, now spell 21564 rank 2
+priest.aura.prayer_of_fortitude_tag0: was spell 21564 rank 2, now nothing
+priest.aura.prayer_of_shadow_protection: was spell 27683 tag -1, now spell 27683
+priest.aura.prayer_of_shadow_protection_tag0: was spell 27683, now nothing
+shaman.aura.greater_blessing_of_might: was spell 25916 tag -1, now spell 25782 tag -1
+shaman.aura.greater_blessing_of_wisdom: was spell 25918 tag -1, now spell 25894 tag -1
+mage.aura.greater_blessing_of_might: was spell 25916 tag -1, now spell 25782 tag -1
+mage.aura.greater_blessing_of_wisdom: was spell 25918 tag -1, now spell 25894 tag -1
+warlock.aura.greater_blessing_of_might: was spell 25916 tag -1, now spell 25782 tag -1
+warlock.aura.greater_blessing_of_wisdom: was spell 25918 tag -1, now spell 25894 tag -1
+druid.aura.greater_blessing_of_might: was spell 25916 tag -1, now spell 25782 tag -1
+druid.aura.greater_blessing_of_wisdom: was spell 25918 tag -1, now spell 25894 tag -1
+shaman.aura.strength_of_earth: was spell 25362, now spell 10441
+shaman.aura.strength_of_earth_external: was spell 10441 tag -1, now nothing
+shaman.aura.grace_of_air: was spell 25360, now spell 10626
+shaman.aura.grace_of_air_external: was spell 10626 tag -1, now nothing
+shaman.spell.lava_burst: was spell 1326047 rank 4, now spell 408490
+shaman.spell.lava_burst_408490: was spell 408490, now nothing
+shaman.spell.lava_burst_rank3: was spell 1238300 rank 3, now nothing
+warrior.spell.raging_blows: was spell 1310315, now nothing
+paladin.spell.holy_shield: was spell 20928 rank 3, now spell 1239570 rank 4
+paladin.aura.holy_shield: was spell 20925, now spell 1239570 rank 4
+paladin.aura.holy_shield_20927: was spell 20927, now nothing
+paladin.aura.holy_shield_20928: was spell 20928, now nothing
+rogue.spell.death_mark: was spell 1316709, now spell 1325758 rank 4
+rogue.spell.death_mark_rank4: was spell 1325758 rank 4, now nothing
+rogue.spell.venom: was spell 1310703, now spell 1329328
+rogue.spell.venom_1329328: was spell 1329328, now nothing
+item.totem_of_the_storm_272432: was item 272432, now nothing
+druid.spell.improved_wrath: was spell 16814, now nothing
+druid.spell.improved_moonfire: was spell 16821, now nothing
+druid.spell.moonfury: was spell 16896, now nothing
+warlock.spell.incinerate_412758: was spell 412758, now nothing
+warlock.spell.siphon_life_18265: was spell 18265, now nothing
+warlock.spell.conflagrate_1293817: was spell 1293817, now nothing
+warlock.spell.shadowburn_17877: was spell 17877, now nothing
+druid.spell.insect_swarm_5570: was spell 5570, now nothing
+mage.spell.blizzard_10185_tag0: was spell 10185 rank 4, now nothing
+mage.spell.blizzard_10185_tag1: was spell 10185 tag 1 rank 4, now nothing
+mage.spell.blizzard_10186_tag0: was spell 10186 rank 5, now nothing
+mage.spell.blizzard_10186_tag1: was spell 10186 tag 1 rank 5, now nothing
+mage.spell.blizzard_10_tag0: was spell 10 rank 1, now nothing
+mage.spell.blizzard_10_tag1: was spell 10 tag 1 rank 1, now nothing
+mage.spell.blizzard_6141_tag0: was spell 6141 rank 2, now nothing
+mage.spell.blizzard_6141_tag1: was spell 6141 tag 1 rank 2, now nothing
+mage.spell.blizzard_8427_tag0: was spell 8427 rank 3, now nothing
+mage.spell.blizzard_8427_tag1: was spell 8427 tag 1 rank 3, now nothing
+mage.spell.blizzard_tag1: was spell 10187 tag 1 rank 6, now nothing
+mage.spell.fireball_10148_tag0: was spell 10148 rank 8, now nothing
+mage.spell.fireball_10148_tag1: was spell 10148 tag 1 rank 8, now nothing
+mage.spell.fireball_10149_tag0: was spell 10149 rank 9, now nothing
+mage.spell.fireball_10149_tag1: was spell 10149 tag 1 rank 9, now nothing
+mage.spell.fireball_10150_tag0: was spell 10150 rank 10, now nothing
+mage.spell.fireball_10150_tag1: was spell 10150 tag 1 rank 10, now nothing
+mage.spell.fireball_10151_tag1: was spell 10151 tag 1 rank 11, now nothing
+mage.spell.fireball_133_tag0: was spell 133 rank 1, now nothing
+mage.spell.fireball_133_tag1: was spell 133 tag 1 rank 1, now nothing
+mage.spell.fireball_143_tag0: was spell 143 rank 2, now nothing
+mage.spell.fireball_143_tag1: was spell 143 tag 1 rank 2, now nothing
+mage.spell.fireball_145_tag0: was spell 145 rank 3, now nothing
+mage.spell.fireball_145_tag1: was spell 145 tag 1 rank 3, now nothing
+mage.spell.fireball_25306_tag0: was spell 25306 rank 12, now nothing
+mage.spell.fireball_25306_tag1: was spell 25306 tag 1 rank 12, now nothing
+mage.spell.fireball_3140_tag0: was spell 3140 rank 4, now nothing
+mage.spell.fireball_3140_tag1: was spell 3140 tag 1 rank 4, now nothing
+mage.spell.fireball_8400_tag0: was spell 8400 rank 5, now nothing
+mage.spell.fireball_8400_tag1: was spell 8400 tag 1 rank 5, now nothing
+mage.spell.fireball_8401_tag0: was spell 8401 rank 6, now nothing
+mage.spell.fireball_8401_tag1: was spell 8401 tag 1 rank 6, now nothing
+mage.spell.fireball_8402_tag0: was spell 8402 rank 7, now nothing
+mage.spell.fireball_8402_tag1: was spell 8402 tag 1 rank 7, now nothing
+mage.spell.flamestrike_10215_tag0: was spell 10215 rank 5, now nothing
+mage.spell.flamestrike_10215_tag1: was spell 10215 tag 1 rank 5, now nothing
+mage.spell.flamestrike_2120_tag0: was spell 2120 rank 1, now nothing
+mage.spell.flamestrike_2120_tag1: was spell 2120 tag 1 rank 1, now nothing
+mage.spell.flamestrike_2121_tag0: was spell 2121 rank 2, now nothing
+mage.spell.flamestrike_2121_tag1: was spell 2121 tag 1 rank 2, now nothing
+mage.spell.flamestrike_8422_tag0: was spell 8422 rank 3, now nothing
+mage.spell.flamestrike_8422_tag1: was spell 8422 tag 1 rank 3, now nothing
+mage.spell.flamestrike_8423_tag0: was spell 8423 rank 4, now nothing
+mage.spell.flamestrike_8423_tag1: was spell 8423 tag 1 rank 4, now nothing
+mage.spell.flamestrike_tag1: was spell 10216 tag 1 rank 6, now nothing
+mage.spell.frostfire_bolt_1237312_tag0: was spell 1237312 rank 2, now nothing
+mage.spell.frostfire_bolt_1237312_tag1: was spell 1237312 tag 1 rank 2, now nothing
+mage.spell.frostfire_bolt_401502_tag0: was spell 401502 rank 1, now nothing
+mage.spell.frostfire_bolt_401502_tag1: was spell 401502 tag 1 rank 1, now nothing
+mage.spell.frostfire_bolt_tag1: was spell 1237313 tag 1 rank 3, now nothing
+mage.spell.arcane_missiles_10211: was spell 10211 rank 6, now nothing
+mage.spell.arcane_missiles_25345: was spell 25345 rank 8, now nothing
+mage.spell.arcane_missiles_5144: was spell 5144 rank 2, now nothing
+mage.spell.arcane_missiles_5145: was spell 5145 rank 3, now nothing
+mage.spell.arcane_missiles_8416: was spell 8416 rank 4, now nothing
+mage.spell.arcane_missiles_8417: was spell 8417 rank 5, now nothing
+mage.spell.arcane_blast_400574: was spell 400574, now nothing
+mage.spell.arcane_wrath_1326079: was spell 1326079, now nothing
+mage.spell.blast_wave_11113: was spell 11113, now nothing
+mage.spell.ice_lance_1312002: was spell 1312002, now nothing
+shaman.spell.fire_nova_408341_tag0: was spell 408341 rank 1, now nothing
+shaman.spell.fire_nova_408341_tag1: was spell 408341 tag 1 rank 1, now nothing
+shaman.spell.fire_nova_408342_tag0: was spell 408342 rank 2, now nothing
+shaman.spell.fire_nova_408342_tag1: was spell 408342 tag 1 rank 2, now nothing
+shaman.spell.fire_nova_408343_tag0: was spell 408343 rank 3, now nothing
+shaman.spell.fire_nova_408343_tag1: was spell 408343 tag 1 rank 3, now nothing
+shaman.spell.fire_nova_408344_tag0: was spell 408344 rank 4, now nothing
+shaman.spell.fire_nova_408344_tag1: was spell 408344 tag 1 rank 4, now nothing
+shaman.spell.fire_nova_tag1: was spell 408345 tag 1 rank 5, now nothing
+shaman.spell.lightning_bolt_10391_tag0: was spell 10391 rank 7, now nothing
+shaman.spell.lightning_bolt_10391_tag6: was spell 10391 tag 6 rank 7, now nothing
+shaman.spell.lightning_bolt_10392_tag0: was spell 10392 rank 8, now nothing
+shaman.spell.lightning_bolt_10392_tag6: was spell 10392 tag 6 rank 8, now nothing
+shaman.spell.lightning_bolt_15207_tag0: was spell 15207 rank 9, now nothing
+shaman.spell.lightning_bolt_15207_tag6: was spell 15207 tag 6 rank 9, now nothing
+shaman.spell.lightning_bolt_15208_tag6: was spell 15208 tag 6 rank 10, now nothing
+shaman.spell.lightning_bolt_403_tag0: was spell 403 rank 1, now nothing
+shaman.spell.lightning_bolt_403_tag6: was spell 403 tag 6 rank 1, now nothing
+shaman.spell.lightning_bolt_529_tag0: was spell 529 rank 2, now nothing
+shaman.spell.lightning_bolt_529_tag6: was spell 529 tag 6 rank 2, now nothing
+shaman.spell.lightning_bolt_548_tag0: was spell 548 rank 3, now nothing
+shaman.spell.lightning_bolt_548_tag6: was spell 548 tag 6 rank 3, now nothing
+shaman.spell.lightning_bolt_6041_tag0: was spell 6041 rank 6, now nothing
+shaman.spell.lightning_bolt_6041_tag6: was spell 6041 tag 6 rank 6, now nothing
+shaman.spell.lightning_bolt_915_tag0: was spell 915 rank 4, now nothing
+shaman.spell.lightning_bolt_915_tag6: was spell 915 tag 6 rank 4, now nothing
+shaman.spell.lightning_bolt_943_tag0: was spell 943 rank 5, now nothing
+shaman.spell.lightning_bolt_943_tag6: was spell 943 tag 6 rank 5, now nothing
+shaman.spell.magma_totem_10585_tag0: was spell 10585 rank 2, now nothing
+shaman.spell.magma_totem_10585_tag1: was spell 10585 tag 1 rank 2, now nothing
+shaman.spell.magma_totem_10586_tag0: was spell 10586 rank 3, now nothing
+shaman.spell.magma_totem_10586_tag1: was spell 10586 tag 1 rank 3, now nothing
+shaman.spell.magma_totem_8190_tag0: was spell 8190 rank 1, now nothing
+shaman.spell.magma_totem_8190_tag1: was spell 8190 tag 1 rank 1, now nothing
+shaman.spell.magma_totem_tag1: was spell 10587 tag 1 rank 4, now nothing
+shaman.spell.chain_lightning_10605_tag6: was spell 10605 tag 6 rank 4, now nothing
+shaman.spell.chain_lightning_2860_tag0: was spell 2860 rank 3, now nothing
+shaman.spell.chain_lightning_2860_tag6: was spell 2860 tag 6 rank 3, now nothing
+shaman.spell.chain_lightning_421_tag0: was spell 421 rank 1, now nothing
+shaman.spell.chain_lightning_421_tag6: was spell 421 tag 6 rank 1, now nothing
+shaman.spell.chain_lightning_930_tag0: was spell 930 rank 2, now nothing
+shaman.spell.chain_lightning_930_tag6: was spell 930 tag 6 rank 2, now nothing
+warlock.spell.rain_of_fire_11677_tag0: was spell 11677 rank 3, now nothing
+warlock.spell.rain_of_fire_11677_tag1: was spell 11677 tag 1 rank 3, now nothing
+warlock.spell.rain_of_fire_5740_tag0: was spell 5740 rank 1, now nothing
+warlock.spell.rain_of_fire_5740_tag1: was spell 5740 tag 1 rank 1, now nothing
+warlock.spell.rain_of_fire_6219_tag0: was spell 6219 rank 2, now nothing
+warlock.spell.rain_of_fire_6219_tag1: was spell 6219 tag 1 rank 2, now nothing
+warlock.spell.rain_of_fire_tag1: was spell 11678 tag 1 rank 4, now nothing
+warlock.spell.siphon_life_18265_tag99996: was spell 18265 tag 99996 rank 1, now nothing
+warlock.spell.siphon_life_18879_tag99996: was spell 18879 tag 99996 rank 2, now nothing
+warlock.spell.siphon_life_18880_tag99996: was spell 18880 tag 99996 rank 3, now nothing
+warlock.spell.siphon_life_18881_tag99996: was spell 18881 tag 99996 rank 4, now nothing
+paladin.spell.consecration_20116_tag1: was spell 20116 tag 1 rank 2, now nothing
+paladin.spell.consecration_20922_tag1: was spell 20922 tag 1 rank 3, now nothing
+paladin.spell.consecration_20923_tag1: was spell 20923 tag 1 rank 4, now nothing
+paladin.spell.consecration_20924_tag1: was spell 20924 tag 1 rank 5, now nothing
+paladin.spell.consecration_26573_tag1: was spell 26573 tag 1 rank 1, now nothing
+paladin.spell.judgement_of_command_20425_tag1: was spell 20425 tag 1 rank 1, now nothing
+paladin.spell.judgement_of_command_20961_tag1: was spell 20961 tag 1 rank 3, now nothing
+paladin.spell.judgement_of_command_20962_tag1: was spell 20962 tag 1 rank 2, now nothing
+paladin.spell.judgement_of_command_20967_tag1: was spell 20967 tag 1 rank 4, now nothing
+paladin.spell.judgement_of_command_20968_tag1: was spell 20968 tag 1 rank 5, now nothing
+paladin.spell.holy_shield_1239570_tag1328544: was spell 1239570 tag 1328544 rank 4, now nothing
+paladin.spell.holy_shield_1239570_tag2: was spell 1239570 tag 2 rank 4, now nothing
+paladin.spell.holy_shield_20925_tag0: was spell 20925 rank 1, now nothing
+paladin.spell.holy_shield_20925_tag1328544: was spell 20925 tag 1328544 rank 1, now nothing
+paladin.spell.holy_shield_20925_tag2: was spell 20925 tag 2 rank 1, now nothing
+paladin.spell.holy_shield_20927_tag0: was spell 20927 rank 2, now nothing
+paladin.spell.holy_shield_20927_tag1328544: was spell 20927 tag 1328544 rank 2, now nothing
+paladin.spell.holy_shield_20927_tag2: was spell 20927 tag 2 rank 2, now nothing
+paladin.spell.holy_shield_20928_tag0: was spell 20928 rank 3, now nothing
+paladin.spell.holy_shield_20928_tag1328544: was spell 20928 tag 1328544 rank 3, now nothing
+paladin.spell.holy_shield_20928_tag2: was spell 20928 tag 2 rank 3, now nothing
+paladin.spell.holy_shock_1311604: was spell 1311604 rank 1, now nothing
+paladin.spell.holy_shock_25911: was spell 25911 rank 3, now nothing
+paladin.spell.holy_shock_25912: was spell 25912 rank 2, now nothing
+paladin.spell.lights_vigil_1310911: was spell 1310911 rank 1, now nothing
+paladin.spell.lights_vigil_1311590: was spell 1311590 rank 2, now nothing
+paladin.spell.seal_of_light_20165: was spell 20165 rank 1, now nothing
+paladin.spell.seal_of_light_20347: was spell 20347 rank 2, now nothing
+paladin.spell.seal_of_light_20348: was spell 20348 rank 3, now nothing
+paladin.spell.seal_of_wisdom_20166: was spell 20166 rank 1, now nothing
+paladin.spell.seal_of_wisdom_20356: was spell 20356 rank 2, now nothing
+paladin.spell.seal_of_fury_1311647: was spell 1311647 rank 1, now nothing
+paladin.spell.seal_of_fury_1311647_tag1311701: was spell 1311647 tag 1311701 rank 1, now nothing
+paladin.spell.seal_of_fury_1311649: was spell 1311649 rank 1, now nothing
+paladin.spell.seal_of_fury_1311654: was spell 1311654 rank 2, now nothing
+paladin.spell.seal_of_fury_1311654_tag1311701: was spell 1311654 tag 1311701 rank 2, now nothing
+paladin.spell.seal_of_fury_1311656: was spell 1311656 rank 2, now nothing
+paladin.spell.seal_of_fury_20163: was spell 20163 rank 3, now nothing
+paladin.spell.seal_of_fury_20231: was spell 20231 rank 3, now nothing
+paladin.spell.seal_of_fury_20231_tag1311701: was spell 20231 tag 1311701 rank 3, now nothing
+paladin.spell.seal_of_fury_20415: was spell 20415 rank 4, now nothing
+paladin.spell.seal_of_fury_20415_tag1311701: was spell 20415 tag 1311701 rank 4, now nothing
+paladin.spell.seal_of_fury_20416: was spell 20416 rank 5, now nothing
+paladin.spell.seal_of_fury_20416_tag1311701: was spell 20416 tag 1311701 rank 5, now nothing
+paladin.spell.seal_of_fury_20417: was spell 20417 rank 6, now nothing
+paladin.spell.seal_of_fury_20417_tag1311701: was spell 20417 tag 1311701 rank 6, now nothing
+paladin.spell.seal_of_fury_20418: was spell 20418 rank 7, now nothing
+paladin.spell.seal_of_fury_20418_tag1311701: was spell 20418 tag 1311701 rank 7, now nothing
+paladin.spell.seal_of_fury_20419: was spell 20419 rank 4, now nothing
+paladin.spell.seal_of_fury_20421: was spell 20421 rank 5, now nothing
+paladin.spell.seal_of_fury_20422: was spell 20422 rank 6, now nothing
+priest.spell.devouring_plague_19276_tag99996: was spell 19276 tag 99996 rank 2, now nothing
+priest.spell.devouring_plague_19277_tag99996: was spell 19277 tag 99996 rank 3, now nothing
+priest.spell.devouring_plague_19278_tag99996: was spell 19278 tag 99996 rank 4, now nothing
+priest.spell.devouring_plague_19279_tag99996: was spell 19279 tag 99996 rank 5, now nothing
+priest.spell.devouring_plague_19280_tag99996: was spell 19280 tag 99996 rank 6, now nothing
+priest.spell.devouring_plague_2944_tag99996: was spell 2944 tag 99996 rank 1, now nothing
+priest.spell.penance_1240720: was spell 1240720 rank 2, now nothing
+priest.spell.penance_1240721: was spell 1240721 rank 3, now nothing
+priest.spell.penance_1240723_tag1: was spell 1240723 tag 1 rank 2, now nothing
+priest.spell.penance_1240724_tag1: was spell 1240724 tag 1 rank 3, now nothing
+priest.spell.penance_1316991_tag1: was spell 1316991 tag 1 rank 4, now nothing
+priest.spell.penance_402174: was spell 402174 rank 1, now nothing
+priest.spell.penance_402289_tag1: was spell 402289 tag 1 rank 1, now nothing
+priest.spell.holy_nova_15237: was spell 15237 rank 1, now nothing
+priest.spell.holy_nova_15430: was spell 15430 rank 2, now nothing
+priest.spell.holy_nova_15431: was spell 15431 rank 3, now nothing
+priest.spell.holy_nova_27799: was spell 27799 rank 4, now nothing
+priest.spell.holy_nova_27800: was spell 27800 rank 5, now nothing
+priest.spell.shadowguard_18137: was spell 18137 rank 1, now nothing
+priest.spell.shadowguard_19308: was spell 19308 rank 2, now nothing
+priest.spell.shadowguard_19309: was spell 19309 rank 3, now nothing
+priest.spell.shadowguard_19310: was spell 19310 rank 4, now nothing
+priest.spell.shadowguard_19311: was spell 19311 rank 5, now nothing
+priest.spell.touch_of_weakness_19261: was spell 19261 rank 2, now nothing
+priest.spell.touch_of_weakness_19262: was spell 19262 rank 3, now nothing
+priest.spell.touch_of_weakness_19264: was spell 19264 rank 4, now nothing
+priest.spell.touch_of_weakness_19265: was spell 19265 rank 5, now nothing
+priest.spell.touch_of_weakness_2652: was spell 2652 rank 1, now nothing
+warlock.spell.drain_life_11699_tag99996: was spell 11699 tag 99996 rank 5, now nothing
+warlock.spell.drain_life_11700_tag99996: was spell 11700 tag 99996 rank 6, now nothing
+warlock.spell.drain_life_689_tag99996: was spell 689 tag 99996 rank 1, now nothing
+warlock.spell.drain_life_699_tag99996: was spell 699 tag 99996 rank 2, now nothing
+warlock.spell.drain_life_709_tag99996: was spell 709 tag 99996 rank 3, now nothing
+warlock.spell.drain_life_7651_tag99996: was spell 7651 tag 99996 rank 4, now nothing
+shaman.spell.riptide: was spell 408521, now spell 1239243 rank 3

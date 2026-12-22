@@ -1,0 +1,2 @@
+X	Warrior	Paladin	Hunter	Rogue	Priest	Death Knight	Shaman	Mage	Warlock	Monk	Druid
+1	0.000000	0.035000	0.036000	0.000000	0.008000	0.200000	0.023000	0.002000	0.017000	0.200000	0.018000

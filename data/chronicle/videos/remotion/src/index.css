@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "../../../frontend/chronicle/src/custom.css";
+@source "../../../frontend/chronicle/src/**/*.{ts,tsx}";
+@source "./**/*.{ts,tsx}";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+/* The app reserves a scrollbar gutter on <html>; in rendered frames that shows
+   up as a dark strip down the right edge. */
+html {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}

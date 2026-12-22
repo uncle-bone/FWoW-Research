@@ -1,0 +1,5 @@
+@layer components {
+	.ui-tooltip {
+		@apply rounded-none border border-surface-border bg-overlay p-0 text-sm font-normal text-white;
+	}
+}

@@ -1,0 +1,73 @@
+import type { SidebarRegistry } from '@app/sidebar_registry';
+import type { ReforgeOptimizerModel, ReforgeOptimizerOptions } from '@features/reforge/model/reforge_optimizer';
+import type { ResultChannel } from '@features/results/model/result_channel';
+import type { ResultsPanelHandle } from '@features/results/model/results_panel_handle';
+import type { ErrorOutcome, RaidSimRequest, RaidSimResult } from '@generated/proto/api';
+import type { Spec } from '@generated/proto/common';
+import type { IndividualSimSettings } from '@generated/proto/ui';
+
+import type { SimSettingCategories } from './constants/sim_settings';
+import type { Player } from './player/player';
+import type { Gear } from './proto/gear';
+import type { SimResult } from './proto/sim_result';
+import type { RunSimOptions, Sim } from './sim';
+import type { IndividualSimUIConfig } from './spec_config';
+import type { StoreSubscribe } from './state/subscriptions';
+import type { WorkerProgressCallback } from './workers/worker_pool';
+
+// Config for displaying a warning to the user whenever a condition is met.
+export interface SimWarningAction {
+	label: string;
+	run: () => void;
+}
+
+export interface SimWarning {
+	updateOn: StoreSubscribe;
+	getContent: () => string | Array<string>;
+	/** A one-click fix, shown as a button under the warning's text. */
+	action?: SimWarningAction;
+}
+
+// The slice of the sim host (app/individual_sim_ui.tsx) that features reach for.
+// Features must not name the host itself (see ui/README.md dependency
+// direction).
+export interface SimHost {
+	readonly sim: Sim;
+	readonly rootElem: HTMLElement;
+	// Unlaunched sim outside dev mode: every sidebar action is off and the results panel shows the unlaunched notice.
+	readonly disabled: boolean;
+	// The simulation controls (Simulate, iterations, stat weight calculation, the rotation, results and bulk tabs) are
+	// hidden. True for `disabled` sims and always for gear planners, dev mode included. Stat weights can still be edited.
+	readonly simDisabled: boolean;
+	readonly config: { className: string; cssScheme: string };
+	readonly resultsViewer: ResultsPanelHandle;
+	readonly sidebar: SidebarRegistry;
+	runIndividualSim(onProgress: WorkerProgressCallback, options?: RunSimOptions): Promise<SimResult | ErrorOutcome | undefined>;
+	runGearSim(gear: Gear, onProgress: WorkerProgressCallback, options?: RunSimOptions): Promise<[RaidSimRequest, RaidSimResult] | ErrorOutcome | undefined>;
+	runSingleIteration(options?: RunSimOptions): Promise<SimResult | ErrorOutcome | undefined>;
+	handleCrash(error: any): Promise<void>;
+}
+
+export interface IndividualSimHost<SpecType extends Spec> extends SimHost {
+	readonly player: Player<SpecType>;
+	readonly individualConfig: IndividualSimUIConfig<SpecType>;
+	reforger: ReforgeOptimizerModel | null;
+	readonly reforgeOptions: ReforgeOptimizerOptions | null;
+	readonly resultChannel: ResultChannel;
+	applyEmptyAplRotation(): void;
+	toProto(exportCategories?: Array<SimSettingCategories>): IndividualSimSettings;
+	fromProto(settings: IndividualSimSettings, includeCategories?: Array<SimSettingCategories>): void;
+	getStorageKey(keyPart: string): string;
+	getSavedEPWeightsStorageKey(): string;
+	getSavedGearStorageKey(): string;
+	getSavedTalentsStorageKey(): string;
+	getSavedEncounterStorageKey(): string;
+	getSavedRotationStorageKey(): string;
+	getSavedSettingsStorageKey(): string;
+}
+
+// `instanceof SimHostObject` is not available to features (the host lives
+// in app/). Narrow structurally instead.
+export function isIndividualSimHost(simUI: SimHost): simUI is IndividualSimHost<any> {
+	return 'player' in simUI;
+}
