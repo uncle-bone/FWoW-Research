@@ -1,0 +1,3656 @@
+{
+  "$id": "https://everloot.app/schema/api/intakeRequest.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "addonVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20
+    },
+    "clientBuild": {
+      "type": "string"
+    },
+    "protocol": {
+      "type": "string"
+    },
+    "records": {
+      "minItems": 1,
+      "maxItems": 2000,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "npc_sighting"
+              },
+              "npcId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "mapId": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "level": {
+                "description": "The NPC's level. Absent when the source did not record it, as in a converted Polestar Recorder file.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "reaction": {
+                "description": "How the NPC stood toward the player. Absent when the source did not record it, as in a converted Polestar Recorder file.",
+                "type": "string",
+                "enum": [
+                  "friendly",
+                  "neutral",
+                  "hostile"
+                ]
+              },
+              "positionKind": {
+                "description": "Whose coordinates were measured; legacy unknown positions never become spawn pins. `interaction` is the player's position while the NPC's window was open, a few yards from the NPC. `vignette` is the NPC's own position, as the game's vignette API gave it for a rare on the minimap.",
+                "type": "string",
+                "enum": [
+                  "player",
+                  "npc",
+                  "interaction",
+                  "vignette"
+                ]
+              },
+              "role": {
+                "description": "With `interaction`: the window that opened (`NPC_ROLES`). Absent for a gossip window that names no service and from older addons.",
+                "type": "string",
+                "enum": [
+                  "vendor",
+                  "trainer",
+                  "questgiver",
+                  "flightmaster",
+                  "banker",
+                  "auctioneer",
+                  "stablemaster",
+                  "innkeeper",
+                  "repair"
+                ]
+              },
+              "creatureType": {
+                "description": "The creature type the game shows, as `UnitCreatureType` reports it in English. Older addons send none.",
+                "type": "string",
+                "enum": [
+                  "Beast",
+                  "Dragonkin",
+                  "Demon",
+                  "Elemental",
+                  "Giant",
+                  "Undead",
+                  "Humanoid",
+                  "Critter",
+                  "Mechanical",
+                  "Not specified",
+                  "Totem",
+                  "Non-combat Pet",
+                  "Gas Cloud"
+                ]
+              },
+              "rank": {
+                "description": "`UnitClassification`: normal, elite, rare, rare_elite or boss (`worldboss`). Older addons send none.",
+                "type": "string",
+                "enum": [
+                  "normal",
+                  "elite",
+                  "rare",
+                  "rare_elite",
+                  "boss"
+                ]
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "npcId",
+              "name",
+              "mapId",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "loot"
+              },
+              "sourceNpcId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "sourceObjectId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "sourceItemId": {
+                "description": "The item that was disenchanted or opened (a lockbox, a clam, a bag). Older addons send none.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "lootType": {
+                "description": "What opened the window, from the spell cast just before it (`LOOT_TYPES`). Absent on windows from older addons and converted Recorder files; those are never sorted into a type by guessing.",
+                "type": "string",
+                "enum": [
+                  "kill",
+                  "pickpocket",
+                  "skinning",
+                  "gather",
+                  "disenchant",
+                  "container",
+                  "fishing"
+                ]
+              },
+              "copper": {
+                "description": "The coin in the window, in copper. Absent when the window held none or the addon could not read it.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000000000
+              },
+              "sourceEvidence": {
+                "description": "Where the source came from (`loot-api`: the loot API named it; `empty-window`: a kill window with nothing in it, which the loot API cannot name, so the addon took the one dead creature the player could loot, and the row has no items and no coin, so it only adds a window to the count of its source). Legacy target guesses are withheld from public loot observations.",
+                "type": "string",
+                "enum": [
+                  "loot-api",
+                  "empty-window"
+                ]
+              },
+              "items": {
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "itemId": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    }
+                  },
+                  "required": [
+                    "itemId",
+                    "count"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "mapId": {
+                "description": "The map the player stood on: with an object source, when the object was opened; with a kill window (`lootType` `kill`), when the corpse was looted, a few yards from where the creature died. Absent when the client gave no position (an instance), on other windows and from older addons.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "x": {
+                "description": "The player's x on that map, 0 to 100.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "y": {
+                "description": "The player's y on that map, 0 to 100.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "gatherKind": {
+                "description": "How the object was opened, from the spell cast on it (`GATHER_KINDS`); `other` when the spell is not one the addon knows.",
+                "type": "string",
+                "enum": [
+                  "herb",
+                  "ore",
+                  "chest",
+                  "fishing",
+                  "other"
+                ]
+              },
+              "sourceObjectName": {
+                "description": "The object's name as the game showed it. Public only when 3 installs agree on it.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "gatherSkill": {
+                "description": "With a gather or skinning window: the player's own rank in the skill the cast used (Herbalism, Mining or Skinning), with the bonus from race and gear added, the value a node's requirement is checked against. Absent when the client could not read it, for other windows and from older addons.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "instanceMapId": {
+                "description": "Inside a dungeon or raid: the instance's map id, as the encounter rows give it. Absent outside one and from older addons. A creature with a copy on another map can then be told apart by where its window opened.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "encounterId": {
+                "description": "With instanceMapId: the encounter in progress when the window opened, or the one killed in that instance within the two minutes before it, as the encounter rows give it, which ties a boss's loot to its kill. Absent when there was none, after a /reload and from older addons.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "clientBuild": {
+                "description": "The game build the window opened on, from GetBuildInfo(), stamped on each loot event by the addon, so one upload can hold windows from more than one build. Absent from older addons and from legacy or converted files; never filled in from the upload's own build.",
+                "type": "string",
+                "maxLength": 32,
+                "pattern": "^\\d+(\\.\\d+)+$"
+              },
+              "region": {
+                "description": "The region the window opened in, US or EU only, stamped on each loot event by the addon. Absent from older addons and from legacy or converted files. No realm, ruleset or other install detail goes with it.",
+                "type": "string",
+                "enum": [
+                  "US",
+                  "EU"
+                ]
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "quest"
+              },
+              "questId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "giverNpcId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "turnInNpcId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "rewardItemIds": {
+                "default": [],
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "category": {
+                "description": "The quest log header the quest sits under, a zone or a category. Older addons send none.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "faction": {
+                "description": "The faction of the character that accepted it. Never the character's name.",
+                "type": "string",
+                "enum": [
+                  "alliance",
+                  "horde"
+                ]
+              },
+              "suggestedGroup": {
+                "description": "The suggested group size the quest log shows; absent for a solo quest.",
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 40
+              },
+              "tag": {
+                "description": "The quest tag the game reports, when it reports one.",
+                "type": "string",
+                "enum": [
+                  "group",
+                  "dungeon",
+                  "raid",
+                  "pvp"
+                ]
+              },
+              "giverItemId": {
+                "description": "The item the player used to start the quest, when the quest window opened from an item and not an NPC (then `giverNpcId` is absent). Older addons send none.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "objectives": {
+                "description": "Up to 8 of the quest's objectives, read at accept. Older addons send none.",
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "description": "The objective line as the game's own quest log shows it (\"Kill 10 boars: 0/10\"); it names creatures, items and places, never a player."
+                    },
+                    "type": {
+                      "description": "The game's objective type when it gives one: monster, item, object, event, reputation, spell, player, ...",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20
+                    },
+                    "needed": {
+                      "description": "The count the objective asks for, from the API or the line's own \"x/y\".",
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "xp": {
+                "description": "The experience the turn-in gave, on the row the addon writes at turn-in. Older addons send none.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "copper": {
+                "description": "The money the turn-in gave, in copper, on the row the addon writes at turn-in. Older addons send none.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000000
+              },
+              "reputation": {
+                "description": "The reputation the turn-in gave, on the row the addon writes at turn-in. Older addons send none.",
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "factionId": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "amount": {
+                      "type": "integer",
+                      "minimum": -1000000,
+                      "maximum": 1000000,
+                      "description": "The standing the turn-in gave with the faction, as the game lists the reward; negative when it costs standing."
+                    },
+                    "name": {
+                      "description": "The faction's name as the client shows it, when the API gave it cheaply.",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  },
+                  "required": [
+                    "factionId",
+                    "amount"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "choiceItemIds": {
+                "description": "The items the reward window offered a choice of; `rewardItemIds` holds the ones every player gets. Older addons send none.",
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "questId",
+              "title",
+              "level",
+              "rewardItemIds"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "vendor"
+              },
+              "vendorNpcId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "items": {
+                "minItems": 1,
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "itemId": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "priceCopper": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "limitedStock": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "itemId",
+                    "priceCopper"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "vendorNpcId",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "item_seen"
+              },
+              "itemId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "quality": {
+                "type": "string",
+                "enum": [
+                  "poor",
+                  "common",
+                  "uncommon",
+                  "rare",
+                  "epic",
+                  "legendary",
+                  "artifact",
+                  "heirloom"
+                ]
+              },
+              "itemLevel": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "itemId",
+              "name",
+              "quality"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "instance_entrance"
+              },
+              "instanceMapId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "description": "The instance's map id, the 8th return of `GetInstanceInfo`: a map, not a UiMap."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "description": "The instance's name as the game showed it, in the client's language. Public only when 3 installs agree on it."
+              },
+              "instanceType": {
+                "type": "string",
+                "enum": [
+                  "party",
+                  "raid"
+                ]
+              },
+              "difficulty": {
+                "description": "The difficulty id `GetInstanceInfo` reports. Absent when the source did not record it.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "mapId": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "The UiMap the player stood on last before zoning in."
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "The player's x there, 0 to 100."
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "The player's y there, 0 to 100."
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "instanceMapId",
+              "name",
+              "instanceType",
+              "mapId",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "encounter"
+              },
+              "encounterId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "description": "The encounter's name in the client's language. Public only when 3 installs agree on it."
+              },
+              "instanceMapId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "description": "The instance's map id, the 8th return of `GetInstanceInfo`: a map, not a UiMap."
+              },
+              "difficulty": {
+                "description": "The difficulty id `GetInstanceInfo` reports. Absent when the source did not record it.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "size": {
+                "description": "The group size the encounter reports.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 40
+              },
+              "success": {
+                "type": "boolean",
+                "description": "True for a kill, false for a wipe."
+              },
+              "npcIds": {
+                "description": "The bosses' creature ids the client listed for the encounter, or the creatures that died in it. Absent when there were none.",
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "startedAt": {
+                "description": "When `ENCOUNTER_START` fired for this pull. Absent when the addon did not see the start (older addons, a client restarted mid-fight).",
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "durationSeconds": {
+                "description": "Whole seconds from `ENCOUNTER_START` to `ENCOUNTER_END`. Present only with `startedAt`.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 86400
+              },
+              "runId": {
+                "description": "The `instance_run` this pull belongs to. Absent when the addon had no run open.",
+                "type": "string",
+                "pattern": "^[0-9a-f]{16}$"
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "encounterId",
+              "name",
+              "instanceMapId",
+              "success"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "object_sighting"
+              },
+              "objectId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "description": "The object's name in the client's language. Public only when 3 installs agree on it."
+              },
+              "mapId": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "The object's own x on that map, 0 to 100, from the vignette: not the player's."
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "The object's own y on that map, 0 to 100."
+              },
+              "instanceMapId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "description": "The instance's map id, the 8th return of `GetInstanceInfo`: a map, not a UiMap."
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "objectId",
+              "name",
+              "mapId",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "item_fact"
+              },
+              "itemId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "fact": {
+                "type": "string",
+                "enum": [
+                  "armor",
+                  "block",
+                  "damage_per_second",
+                  "health",
+                  "mana",
+                  "agility",
+                  "strength",
+                  "intellect",
+                  "spirit",
+                  "stamina",
+                  "defense_rating",
+                  "dodge_rating",
+                  "parry_rating",
+                  "block_rating",
+                  "hit_rating",
+                  "crit_rating",
+                  "haste_rating",
+                  "expertise_rating",
+                  "resilience_rating",
+                  "attack_power",
+                  "mana_regeneration",
+                  "spell_power",
+                  "holy_resistance",
+                  "fire_resistance",
+                  "nature_resistance",
+                  "frost_resistance",
+                  "shadow_resistance",
+                  "arcane_resistance"
+                ],
+                "description": "Which tooltip line the value is (`ITEM_FACTS`)."
+              },
+              "value": {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000,
+                "description": "The number on that line. A whole number, except damage_per_second, which has one decimal."
+              },
+              "clientBuild": {
+                "type": "string",
+                "maxLength": 32,
+                "pattern": "^\\d+(\\.\\d+)+$",
+                "description": "The build of the client that showed it, from GetBuildInfo(): a patch can change an item's numbers."
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "itemId",
+              "fact",
+              "value",
+              "clientBuild"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "guild_snapshot"
+              },
+              "guildName": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "faction": {
+                "type": "string",
+                "enum": [
+                  "alliance",
+                  "horde"
+                ]
+              },
+              "claimToken": {
+                "description": "Legacy field; never proof of officer authority.",
+                "type": "string",
+                "minLength": 16
+              },
+              "members": {
+                "minItems": 1,
+                "maxItems": 2000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 30
+                    },
+                    "rank": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    "level": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "class": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30
+                    },
+                    "lastOnlineDays": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 3650
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "rank",
+                    "level",
+                    "class",
+                    "lastOnlineDays"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "guildName",
+              "realm",
+              "faction",
+              "members"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "raid_lockout"
+              },
+              "guildName": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "instance": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "difficulty": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "bossesKilled": {
+                "maxItems": 60,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "resetAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "guildName",
+              "realm",
+              "instance",
+              "difficulty",
+              "bossesKilled",
+              "resetAt"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "attendance"
+              },
+              "guildName": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "instance": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "present": {
+                "minItems": 1,
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 30
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "guildName",
+              "realm",
+              "instance",
+              "present"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "loot_award"
+              },
+              "guildName": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "itemId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "itemName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "recipient": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 30
+              },
+              "sourceBoss": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "guildName",
+              "realm",
+              "itemId",
+              "itemName",
+              "recipient",
+              "sourceBoss"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "gear_snapshot"
+              },
+              "character": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 30
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "equipped": {
+                "minItems": 1,
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "slot": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    "itemId": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "itemLevel": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    }
+                  },
+                  "required": [
+                    "slot",
+                    "itemId",
+                    "itemLevel"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "character",
+              "realm",
+              "equipped"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "collection_catalog"
+              },
+              "collection": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "itemId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "collection",
+              "source",
+              "itemId"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "collection_owned"
+              },
+              "collection": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "itemId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "collection",
+              "itemId"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "achievement_catalog"
+              },
+              "achievementId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2000000000
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "categoryId": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2000000000
+              },
+              "category": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "parentCategory": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "criteriaCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000,
+                "description": "The achievement's real criteria count; `criteria` keeps the first 100."
+              },
+              "criteria": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "required": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2000000000
+                    }
+                  },
+                  "required": [
+                    "text",
+                    "required"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "achievementId",
+              "name",
+              "categoryId",
+              "category",
+              "points",
+              "criteriaCount",
+              "criteria"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "reputation_catalog"
+              },
+              "factionId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2000000000
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "header": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "major": {
+                "description": "A renown faction: its ranks are not the eight standings.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "factionId",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "title_catalog"
+              },
+              "titleId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 5000
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "titleId",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "quest_chain_catalog"
+              },
+              "questLineId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2000000000
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "questIds": {
+                "minItems": 1,
+                "maxItems": 80,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 2000000000
+                }
+              },
+              "truncated": {
+                "description": "The chain has more quests than the 80 kept: it is never called finished.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "questLineId",
+              "name",
+              "questIds"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "characterKey": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}$"
+              },
+              "class": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 20,
+                "pattern": "^[A-Za-z]+$",
+                "description": "Class token from UnitClass, e.g. MAGE."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "kind": {
+                "type": "string",
+                "const": "achievement_owned"
+              },
+              "achievementId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2000000000
+              },
+              "completed": {
+                "type": "boolean"
+              },
+              "earnedByMe": {
+                "description": "False when the achievement is complete on the account but not by this character.",
+                "type": "boolean"
+              },
+              "earnedOn": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "criteriaMet": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000
+              },
+              "criteriaTotal": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000
+              },
+              "quantity": {
+                "description": "A progress-bar achievement's current amount.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2000000000
+              },
+              "required": {
+                "description": "A progress-bar achievement's target amount.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2000000000
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "characterKey",
+              "class",
+              "level",
+              "kind",
+              "achievementId",
+              "completed",
+              "criteriaMet",
+              "criteriaTotal"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "characterKey": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}$"
+              },
+              "class": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 20,
+                "pattern": "^[A-Za-z]+$",
+                "description": "Class token from UnitClass, e.g. MAGE."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "kind": {
+                "type": "string",
+                "const": "reputation_owned"
+              },
+              "factionId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2000000000
+              },
+              "reaction": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "The client's standing index: 1 Hated up to 8 Exalted."
+              },
+              "standing": {
+                "type": "integer",
+                "minimum": -1000000,
+                "maximum": 10000000
+              },
+              "floor": {
+                "type": "integer",
+                "minimum": -1000000,
+                "maximum": 10000000
+              },
+              "ceiling": {
+                "type": "integer",
+                "minimum": -1000000,
+                "maximum": 10000000
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "characterKey",
+              "class",
+              "level",
+              "kind",
+              "factionId",
+              "reaction",
+              "standing",
+              "floor",
+              "ceiling"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "characterKey": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}$"
+              },
+              "class": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 20,
+                "pattern": "^[A-Za-z]+$",
+                "description": "Class token from UnitClass, e.g. MAGE."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "kind": {
+                "type": "string",
+                "const": "title_owned"
+              },
+              "titleIds": {
+                "minItems": 1,
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 5000
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "characterKey",
+              "class",
+              "level",
+              "kind",
+              "titleIds"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "characterKey": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}$"
+              },
+              "class": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 20,
+                "pattern": "^[A-Za-z]+$",
+                "description": "Class token from UnitClass, e.g. MAGE."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "kind": {
+                "type": "string",
+                "const": "quest_owned"
+              },
+              "questIds": {
+                "minItems": 1,
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 2000000000
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "characterKey",
+              "class",
+              "level",
+              "kind",
+              "questIds"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "auction_scan"
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "itemId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "copper": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "priceBasis": {
+                "type": "string",
+                "const": "unit"
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "realm",
+              "itemId",
+              "copper"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "auction_snapshot"
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "faction": {
+                "description": "The scanning character's faction. Scans from addons up to 0.3.3 have none.",
+                "type": "string",
+                "enum": [
+                  "Alliance",
+                  "Horde"
+                ]
+              },
+              "house": {
+                "description": "The auction house the scan read, from the auctioneer's faction: Neutral for a goblin house. Absent in older scans and when the addon could not tell.",
+                "type": "string",
+                "enum": [
+                  "Alliance",
+                  "Horde",
+                  "Neutral"
+                ]
+              },
+              "scanId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "part": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "parts": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "items": {
+                "minItems": 1,
+                "maxItems": 1000,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "realm",
+              "scanId",
+              "part",
+              "parts",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "recipe_seen"
+              },
+              "profession": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "recipe": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "skillMin": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "skillMax": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              },
+              "reagents": {
+                "minItems": 1,
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    }
+                  },
+                  "required": [
+                    "item",
+                    "count"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "profession",
+              "recipe",
+              "skillMin",
+              "skillMax",
+              "points",
+              "reagents"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "price_seen"
+              },
+              "item": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "copper": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "item",
+              "copper"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "recipe_observed"
+              },
+              "profession": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "skillLineId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "rank": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "maxRank": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "recipe": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "recipeId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "learned": {
+                "type": "boolean"
+              },
+              "difficulty": {
+                "type": "string",
+                "enum": [
+                  "optimal",
+                  "medium",
+                  "easy",
+                  "trivial"
+                ]
+              },
+              "productItemId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "reagents": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    }
+                  },
+                  "required": [
+                    "item",
+                    "count"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "profession",
+              "rank",
+              "recipe",
+              "difficulty",
+              "reagents"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "trainer_seen"
+              },
+              "profession": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "skillLineId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "recipe": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "spellId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "productItemId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "requiredRank": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "costCopper": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2000000000
+              },
+              "trainerNpcId": {
+                "description": "The trainer whose window listed it. Older addons send none.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "profession",
+              "recipe",
+              "requiredRank"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "gold_snapshot"
+              },
+              "character": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 30
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "currentCopper": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2000000000
+              },
+              "peakCopper": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2000000000
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "character",
+              "realm",
+              "currentCopper",
+              "peakCopper"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "money_event"
+              },
+              "character": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 30
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "loot",
+                  "quest",
+                  "vendor",
+                  "auction",
+                  "flight",
+                  "postage",
+                  "barber",
+                  "respec",
+                  "auction_spend"
+                ]
+              },
+              "copper": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2000000000
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "character",
+              "realm",
+              "category",
+              "copper"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "addon_seen"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "description": "The addon's folder name."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "version": {
+                "description": "The .toc Version field.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "loaded": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "name",
+              "title",
+              "loaded"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "map_bounds"
+              },
+              "mapId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "continentId": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "left": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "top": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "right": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              },
+              "bottom": {
+                "type": "number",
+                "minimum": -100000,
+                "maximum": 100000
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "mapId",
+              "continentId",
+              "left",
+              "top",
+              "right",
+              "bottom"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "talent_snapshot"
+              },
+              "class": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 20,
+                "pattern": "^[A-Za-z]+$",
+                "description": "Class token from UnitClass, e.g. MAGE."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "group": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2,
+                "description": "Spec group: 1 primary, 2 secondary (dual spec from level 40)."
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "configId": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "treeId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "specId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "clientBuild": {
+                "type": "string",
+                "maxLength": 32,
+                "pattern": "^\\d+(\\.\\d+)+$"
+              },
+              "serializationVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "loadoutString": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "^[A-Za-z0-9+/]+$"
+              },
+              "exportStatus": {
+                "type": "string",
+                "enum": [
+                  "ok",
+                  "unavailable",
+                  "failed",
+                  "empty",
+                  "unexpected"
+                ]
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 500
+              },
+              "nodes": {
+                "maxItems": 600,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "nodeId": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "ranks": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 50
+                    },
+                    "choice": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 3
+                    }
+                  },
+                  "required": [
+                    "nodeId",
+                    "ranks"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "class",
+              "level",
+              "group",
+              "active",
+              "configId",
+              "treeId",
+              "exportStatus",
+              "points",
+              "nodes"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "guid": {
+                "type": "string",
+                "pattern": "^Player-[1-9]\\d*-[0-9A-F]+$",
+                "description": "The player GUID, in transit only: the server replaces it with a keyed hash before anything is stored."
+              },
+              "race": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{2,24}$",
+                "description": "Race file token, UnitRace's second return, e.g. Scourge."
+              },
+              "class": {
+                "type": "string",
+                "pattern": "^[A-Z]{3,16}$",
+                "description": "Class token, UnitClass's second return, e.g. HUNTER."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              },
+              "faction": {
+                "type": "string",
+                "enum": [
+                  "Alliance",
+                  "Horde"
+                ]
+              },
+              "kind": {
+                "type": "string",
+                "const": "census_self"
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60,
+                "description": "GetRealmName() for your own character."
+              },
+              "via": {
+                "description": "Absent on your own characters.",
+                "not": {}
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "guid",
+              "race",
+              "class",
+              "level",
+              "faction",
+              "kind",
+              "realm"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "guid": {
+                "type": "string",
+                "pattern": "^Player-[1-9]\\d*-[0-9A-F]+$",
+                "description": "The player GUID, in transit only: the server replaces it with a keyed hash before anything is stored."
+              },
+              "race": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{2,24}$",
+                "description": "Race file token, UnitRace's second return, e.g. Scourge."
+              },
+              "class": {
+                "type": "string",
+                "pattern": "^[A-Z]{3,16}$",
+                "description": "Class token, UnitClass's second return, e.g. HUNTER."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              },
+              "faction": {
+                "type": "string",
+                "enum": [
+                  "Alliance",
+                  "Horde"
+                ]
+              },
+              "kind": {
+                "type": "string",
+                "const": "census_seen"
+              },
+              "via": {
+                "type": "string",
+                "enum": [
+                  "target",
+                  "mouseover",
+                  "group",
+                  "nameplate"
+                ],
+                "description": "How the addon saw the player. nameplate: a player the game drew a nameplate for (NAME_PLATE_UNIT_ADDED)."
+              },
+              "realm": {
+                "description": "Absent: the server id in the GUID says where a player you see is from.",
+                "not": {}
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "guid",
+              "race",
+              "class",
+              "level",
+              "faction",
+              "kind",
+              "via"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "player_seen"
+              },
+              "surname": {
+                "description": "Forever's surname, UnitName's second return: 2 to 24 letters. Optional for older uploads; used only for named armory discovery.",
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 96
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 48,
+                "description": "UnitName: letters only, 2 to 12 of them."
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60,
+                "description": "GetRealmName(): the realm the addon runs on. Players from another realm are not recorded."
+              },
+              "race": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{2,24}$",
+                "description": "Race file token, UnitRace's second return, e.g. Scourge."
+              },
+              "class": {
+                "type": "string",
+                "pattern": "^[A-Z]{3,16}$",
+                "description": "Class token, UnitClass's second return, e.g. HUNTER."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              },
+              "guild": {
+                "description": "GetGuildInfo: the guild name, when the game showed one.",
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 96
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "name",
+              "realm",
+              "race",
+              "class",
+              "level"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "character_link"
+              },
+              "code": {
+                "type": "string",
+                "pattern": "^EL-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{2}$",
+                "description": "The code the site showed, as typed in game, e.g. EL-7K3Q-9P. Upper or lower case."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 48,
+                "description": "UnitName: letters only, 2 to 12 of them."
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60,
+                "description": "GetRealmName() for your own character."
+              },
+              "race": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{2,24}$",
+                "description": "Race file token, UnitRace's second return, e.g. Scourge."
+              },
+              "class": {
+                "type": "string",
+                "pattern": "^[A-Z]{3,16}$",
+                "description": "Class token, UnitClass's second return, e.g. HUNTER."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              },
+              "faction": {
+                "type": "string",
+                "enum": [
+                  "Alliance",
+                  "Horde"
+                ]
+              },
+              "guid": {
+                "type": "string",
+                "pattern": "^Player-[1-9]\\d*-[0-9A-F]+$",
+                "description": "The player GUID, in transit only: the server replaces it with a keyed hash before anything is stored."
+              },
+              "completionKey": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}$",
+                "description": "The completion module's 8-hex key for this character, so its completion rows can be joined."
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "code",
+              "name",
+              "realm",
+              "race",
+              "class",
+              "level",
+              "faction",
+              "guid",
+              "completionKey"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "guild_kill"
+              },
+              "guildName": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60,
+                "description": "GetGuildInfo for your own character: the guild the kill is credited to."
+              },
+              "realm": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60,
+                "description": "GetRealmName(): the realm the addon runs on, the guild's realm."
+              },
+              "faction": {
+                "type": "string",
+                "enum": [
+                  "alliance",
+                  "horde"
+                ],
+                "description": "UnitFactionGroup for your own character: the guild's faction."
+              },
+              "encounterId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "description": "The encounter id `ENCOUNTER_END` reports."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "description": "The encounter's name in the client's language."
+              },
+              "instanceMapId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "description": "The instance's map id, the 8th return of `GetInstanceInfo`: a map, not a UiMap."
+              },
+              "difficulty": {
+                "description": "The difficulty id `GetInstanceInfo` reports. Absent when the source did not record it.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "size": {
+                "description": "The group size the encounter reports.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 40
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "guildName",
+              "realm",
+              "faction",
+              "encounterId",
+              "name",
+              "instanceMapId"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "instance_run"
+              },
+              "runId": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{16}$",
+                "description": "Random id for this run, shared with its `encounter` and `pull_summary` rows."
+              },
+              "instanceMapId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "description": "The instance's map id, the 8th return of `GetInstanceInfo`: a map, not a UiMap."
+              },
+              "name": {
+                "description": "The instance's name as the game showed it, in the client's language.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "instanceType": {
+                "type": "string",
+                "enum": [
+                  "party",
+                  "raid"
+                ]
+              },
+              "difficulty": {
+                "description": "The difficulty id `GetInstanceInfo` reports. Absent when the source did not record it.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "enteredAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "When the player zoned in (or logged in inside it)."
+              },
+              "leftAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "When the player was last seen inside, or zoned out for good."
+              },
+              "firstPullAt": {
+                "description": "The first boss pull's start.",
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "lastKillAt": {
+                "description": "The last boss kill. Absent when nothing died.",
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "pulls": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000,
+                "description": "Boss pulls, kills and wipes together."
+              },
+              "kills": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "wipes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "size": {
+                "description": "The largest group size an encounter reported.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 40
+              },
+              "killedEncounterIds": {
+                "description": "The encounters killed, in order.",
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "endReason": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "new_instance",
+                  "reset"
+                ]
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "runId",
+              "instanceMapId",
+              "instanceType",
+              "enteredAt",
+              "leftAt",
+              "pulls",
+              "kills",
+              "wipes",
+              "endReason"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "installId": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 64,
+                "description": "Random install id, no account needed."
+              },
+              "eventId": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 96,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "capturedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "description": "ISO time the event happened in-game."
+              },
+              "kind": {
+                "type": "string",
+                "const": "pull_summary"
+              },
+              "encounterId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "description": "The encounter's name in the client's language."
+              },
+              "instanceMapId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "description": "The instance's map id, the 8th return of `GetInstanceInfo`: a map, not a UiMap."
+              },
+              "difficulty": {
+                "description": "The difficulty id `GetInstanceInfo` reports. Absent when the source did not record it.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 40
+              },
+              "success": {
+                "type": "boolean",
+                "description": "True for a kill, false for a wipe."
+              },
+              "startedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "durationSeconds": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 86400
+              },
+              "runId": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{16}$"
+              },
+              "realm": {
+                "description": "GetRealmName(): the realm the addon runs on.",
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 60
+              },
+              "meterSeconds": {
+                "description": "The damage meter's own length for the fight it totalled. Far from `durationSeconds` means the totals cover more or less than the pull.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 86400
+              },
+              "members": {
+                "minItems": 1,
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 48,
+                      "description": "UnitName: letters only, 2 to 12 of them."
+                    },
+                    "realm": {
+                      "description": "Only for a member from another realm than the row's.",
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 60
+                    },
+                    "class": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{3,16}$",
+                      "description": "Class token, UnitClass's second return, e.g. HUNTER."
+                    },
+                    "self": {
+                      "description": "The uploader's own character.",
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "tank",
+                        "healer",
+                        "damage"
+                      ]
+                    },
+                    "roleSource": {
+                      "description": "`assigned`: UnitGroupRolesAssigned. `inferred`: healer when healing done was larger than damage done, else damage. A tank is never inferred.",
+                      "type": "string",
+                      "enum": [
+                        "assigned",
+                        "inferred"
+                      ]
+                    },
+                    "damageDone": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "healingDone": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "damageTaken": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "deaths": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "class"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "installId",
+              "capturedAt",
+              "kind",
+              "encounterId",
+              "name",
+              "instanceMapId",
+              "success",
+              "members"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "sharing": {
+      "description": "Named categories the player chose to share: guild, gear, gold, collection.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "grantTokens": {
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    }
+  },
+  "required": [
+    "addonVersion",
+    "records"
+  ],
+  "additionalProperties": false
+}

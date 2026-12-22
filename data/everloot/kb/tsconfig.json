@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    // Bundler resolution, not NodeNext: the server runs under tsx (see Dockerfile and serve:mcp), and it
+    // imports the site's talent modules (web/src/lib/talents), whose relative imports carry no extension.
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["src", "test"]
+}

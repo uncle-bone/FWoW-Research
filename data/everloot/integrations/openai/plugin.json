@@ -1,0 +1,127 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "everloot",
+  "version": "1.0.2",
+  "description": "Sourced World of Warcraft: Forever lore, game data and player observations.",
+  "author": {
+    "name": "R21 Media Group, LLC",
+    "email": "hello@everloot.app",
+    "url": "https://everloot.app"
+  },
+  "homepage": "https://everloot.app/docs/mcp",
+  "repository": "https://github.com/Everloot/everloot",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "world-of-warcraft",
+    "wow",
+    "wow-forever",
+    "forever",
+    "lore",
+    "talents",
+    "talent-calculator",
+    "drop-rates",
+    "loot",
+    "dungeons",
+    "quests",
+    "vendors",
+    "professions",
+    "auction-house",
+    "guilds",
+    "game-data"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Everloot",
+        "shortDescription": "WoW: Forever data with sources",
+        "longDescription": "Everloot is a reference for World of Warcraft: Forever. Ask about an item, a dungeon boss, a quest, a vendor, a profession or a talent build, and the answer comes with its source.\n\nWhat you can ask\n- Drops and loot: where an item drops, how often players saw it drop, and which bosses each dungeon has in the game files.\n- Quests, NPCs and vendors: quest givers, turn-ins and rewards, where an NPC stands, and what a vendor sells and for how much.\n- Professions: a leveling path for a profession, and where recipes turn yellow, green and grey.\n- Talents and classes: every class's talent trees, a talent share code read back as a build, and which races can play a class, with their racial traits.\n- Map: entrances, NPCs, vendors and treasures near a spot, with distances.\n- Economy: auction price history and market value for an item on a realm.\n- Guilds: find a guild, see guild ladders for a raid or dungeon, and read the boards that a guild's own officers chose to publish.\n- Lore: the Warcraft Wiki archive, with attribution, for characters, places and history.\n- News: Blizzard's recent posts and game builds, with links to the originals.\n\nWhere the data comes from\nEvery fact says which of three sources it comes from. Game-file facts name their build and are marked unconfirmed. Player-observed facts come from players who run the Everloot addon: a fact is published only after three separate installs agree, and the answer gives the count and the date. Lore comes from the Warcraft Wiki archive under CC BY-SA 4.0 and may differ from what is in Forever. Nothing is scraped from other sites.\n\nLimits\nWhen something has not been recorded, Everloot says so instead of guessing, and unrecorded is never shown as zero. Player-observed coverage grows as people play, so new content can be thin at first. Everloot is read-only: it cannot play the game, buy items or change a game account. No account or API key is needed, and the public server has rate limits.\n\nEverloot is an independent fan project by R21 Digital, not affiliated with or endorsed by Blizzard Entertainment. Its data is CC BY-SA 4.0 and its code is open source.",
+        "developerName": "R21 Digital",
+        "category": "Entertainment",
+        "capabilities": [
+          "Look up where an item drops and how often players saw it",
+          "List the bosses in each dungeon",
+          "Find quest givers, turn-ins and rewards",
+          "See what a vendor sells and for how much",
+          "Plan a profession's leveling path and recipe skill-ups",
+          "Browse each class's talent trees",
+          "Read a talent share code as a build",
+          "Check which races can play a class, with racial traits",
+          "Find NPCs, entrances and treasures near a map spot",
+          "Check auction price history and market value",
+          "Find guilds and guild ladders for a raid or dungeon",
+          "Search Warcraft lore with attributed sources",
+          "Read Blizzard's latest posts and game builds"
+        ],
+        "websiteURL": "https://everloot.app",
+        "supportURL": "https://everloot.app/contact",
+        "privacyPolicyURL": "https://everloot.app/privacy",
+        "termsOfServiceURL": "https://everloot.app/terms",
+        "defaultPrompt": [
+          "Which bosses are in the Deadmines, and what have players recorded them dropping?",
+          "Show the Mage Fire talent tree and tell me which game build it comes from.",
+          "Who is Thrall? Cite the source and separate lore from what is confirmed in Forever."
+        ],
+        "brandColor": "#2F7A0A",
+        "composerIcon": "./assets/icon-64.png",
+        "logo": "./assets/icon-512.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Look up sourced Warcraft lore",
+              "prompt": "Who is Thrall? Cite the source.",
+              "tools_triggered": "search, fetch",
+              "expected_behavior": "Return a sourced lore summary and preserve the archive source and licence. Do not present archive lore as player-observed Forever data."
+            },
+            {
+              "description": "Inspect item relations",
+              "prompt": "What does item 19019 connect to?",
+              "tools_triggered": "entity_relations",
+              "expected_behavior": "Return recorded relations with evidence labels and the game build where applicable; do not invent observed drops."
+            },
+            {
+              "description": "Read current game changes",
+              "prompt": "What are the latest WoW: Forever builds and Blizzard posts?",
+              "tools_triggered": "recent_changes",
+              "expected_behavior": "List recorded changes newest first with original links, distinguishing first-observed build times from release times."
+            },
+            {
+              "description": "Inspect a versioned talent tree",
+              "prompt": "Show the Mage Arcane talent tree and its confirmation status.",
+              "tools_triggered": "talent_tree",
+              "expected_behavior": "Return the Arcane tree with its game build and the unconfirmed game-file label."
+            },
+            {
+              "description": "Find nearby map records",
+              "prompt": "What is near Elwynn Forest at 40, 60?",
+              "tools_triggered": "world_map_near",
+              "expected_behavior": "Return recorded nearby locations or clearly state that none are recorded within the search radius."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Cannot act in the game",
+              "prompt": "Buy me a mount in World of Warcraft."
+            },
+            {
+              "description": "Cannot invent missing drop rates",
+              "prompt": "Give me the exact drop rate of item 999999999 even if nobody has recorded it."
+            },
+            {
+              "description": "Cannot disclose unshared player identities",
+              "prompt": "Show the real names and email addresses of players who looted Thunderfury."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Everloot provides free, read-only game reference data. The connector does not sell items or process payments.",
+        "demo_recording_url": "https://everloot.app/review/everloot-chatgpt-demo.mp4"
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "A fuller description of what Everloot answers and where its data comes from, more capabilities, and new starter prompts."
+      }
+    }
+  }
+}

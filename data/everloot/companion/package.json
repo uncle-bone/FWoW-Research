@@ -1,0 +1,31 @@
+{
+  "name": "everloot-companion",
+  "license": "AGPL-3.0-only",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Everloot desktop companion core: SavedVariables uploader (file bridge and providers come later).",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "everloot-companion": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "node node_modules/typescript-native/bin/tsc --noEmit",
+    "companion": "tsx src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "4.23.15",
+    "typescript": "^5.6.3",
+    "typescript-native": "npm:typescript@^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.137.0",
+    "@everloot/protocol": "file:../packages/protocol",
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}

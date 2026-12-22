@@ -1,0 +1,169 @@
+{
+  "$id": "https://everloot.app/schema/records/loot.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "installId": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 64,
+      "description": "Random install id, no account needed."
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9:_-]+$"
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+      "description": "ISO time the event happened in-game."
+    },
+    "kind": {
+      "type": "string",
+      "const": "loot"
+    },
+    "sourceNpcId": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "sourceObjectId": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "sourceItemId": {
+      "description": "The item that was disenchanted or opened (a lockbox, a clam, a bag). Older addons send none.",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "lootType": {
+      "description": "What opened the window, from the spell cast just before it (`LOOT_TYPES`). Absent on windows from older addons and converted Recorder files; those are never sorted into a type by guessing.",
+      "type": "string",
+      "enum": [
+        "kill",
+        "pickpocket",
+        "skinning",
+        "gather",
+        "disenchant",
+        "container",
+        "fishing"
+      ]
+    },
+    "copper": {
+      "description": "The coin in the window, in copper. Absent when the window held none or the addon could not read it.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000000000
+    },
+    "sourceEvidence": {
+      "description": "Where the source came from (`loot-api`: the loot API named it; `empty-window`: a kill window with nothing in it, which the loot API cannot name, so the addon took the one dead creature the player could loot, and the row has no items and no coin, so it only adds a window to the count of its source). Legacy target guesses are withheld from public loot observations.",
+      "type": "string",
+      "enum": [
+        "loot-api",
+        "empty-window"
+      ]
+    },
+    "items": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "itemId",
+          "count"
+        ]
+      }
+    },
+    "mapId": {
+      "description": "The map the player stood on: with an object source, when the object was opened; with a kill window (`lootType` `kill`), when the corpse was looted, a few yards from where the creature died. Absent when the client gave no position (an instance), on other windows and from older addons.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "x": {
+      "description": "The player's x on that map, 0 to 100.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "y": {
+      "description": "The player's y on that map, 0 to 100.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "gatherKind": {
+      "description": "How the object was opened, from the spell cast on it (`GATHER_KINDS`); `other` when the spell is not one the addon knows.",
+      "type": "string",
+      "enum": [
+        "herb",
+        "ore",
+        "chest",
+        "fishing",
+        "other"
+      ]
+    },
+    "sourceObjectName": {
+      "description": "The object's name as the game showed it. Public only when 3 installs agree on it.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "gatherSkill": {
+      "description": "With a gather or skinning window: the player's own rank in the skill the cast used (Herbalism, Mining or Skinning), with the bonus from race and gear added, the value a node's requirement is checked against. Absent when the client could not read it, for other windows and from older addons.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "instanceMapId": {
+      "description": "Inside a dungeon or raid: the instance's map id, as the encounter rows give it. Absent outside one and from older addons. A creature with a copy on another map can then be told apart by where its window opened.",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "encounterId": {
+      "description": "With instanceMapId: the encounter in progress when the window opened, or the one killed in that instance within the two minutes before it, as the encounter rows give it, which ties a boss's loot to its kill. Absent when there was none, after a /reload and from older addons.",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "clientBuild": {
+      "description": "The game build the window opened on, from GetBuildInfo(), stamped on each loot event by the addon, so one upload can hold windows from more than one build. Absent from older addons and from legacy or converted files; never filled in from the upload's own build.",
+      "type": "string",
+      "maxLength": 32,
+      "pattern": "^\\d+(\\.\\d+)+$"
+    },
+    "region": {
+      "description": "The region the window opened in, US or EU only, stamped on each loot event by the addon. Absent from older addons and from legacy or converted files. No realm, ruleset or other install detail goes with it.",
+      "type": "string",
+      "enum": [
+        "US",
+        "EU"
+      ]
+    }
+  },
+  "required": [
+    "installId",
+    "capturedAt",
+    "kind",
+    "items"
+  ],
+  "description": "Everloot upload record: loot. The server also checks: loot needs a source: npc, object or item; a loot position needs mapId, x and y together; an empty-window row is a kill window on an npc with no items and no coin."
+}

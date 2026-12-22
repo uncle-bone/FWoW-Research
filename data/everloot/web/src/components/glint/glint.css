@@ -1,0 +1,39 @@
+/* Preserve the painted silhouette; motion stays on the whole illustration. */
+@keyframes glint-bob {
+  to {
+    transform: translateY(-2px);
+  }
+}
+.glint-bob {
+  animation: glint-bob var(--dur-glint-bob) var(--ease-glint) infinite alternate;
+}
+
+@keyframes glint-greeting {
+  25% {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+  65% {
+    transform: translateY(-1px) rotate(1deg);
+  }
+}
+.glint-response {
+  transform-origin: 108px 196px;
+}
+.glint[data-flap] .glint-response {
+  animation: glint-greeting var(--dur-glint-flap) var(--ease-out);
+}
+
+.glint[data-still] * {
+  animation: none !important;
+}
+.glint[data-paused] * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glint *,
+  .glint-line {
+    animation: none !important;
+    transition: none !important;
+  }
+}

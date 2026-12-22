@@ -1,0 +1,82 @@
+# --- secrets ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.p12
+*.cer
+*.mobileprovision
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Node / Next.js (web/) ---
+node_modules/
+# Everloot Desktop bundle and installers (desktop/)
+desktop/dist/
+desktop/release/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Swift / Xcode (ios/) ---
+build/
+# The desktop icons live in a build/ folder and are committed (a later rule wins).
+!desktop/build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcuserdatad/
+.swiftpm/
+Package.resolved
+
+# --- Python (scripts/) ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.python-version
+
+# --- Supabase ---
+supabase/.branches/
+supabase/.temp/
+
+# --- scratch / experiments (gitignored to keep noise out) ---
+scratch/
+*.local
+
+# --- kb/ (knowledge base) ---
+kb/data/
+# CDN download cache written by @rhyster/wow-casc-dbc (npm run kb -- client-extract). The library
+# puts it in ./cache under whatever folder the command runs from: kb/ through npm, the root otherwise.
+kb/cache/
+/cache/
+web/data/
+web/.data/
+.vercel
+.env*
+!.env.example
+!web/.env.example
+!kb/.env.example
+kb/changes/*.tmp
+
+# Blizzard textures and the asset folders made from them live in asset storage, never in git (docs/ASSETS.md).
+*.blp
+kb/data/assets/
+
+# In-game saved variables are never committed; players upload them at everloot.app/upload
+WTF/
+**/SavedVariables/

@@ -1,0 +1,238 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, test } from "vitest";
+import { armoryCharacter } from "@/lib/armory.fixture";
+import ProgressionMatrix from "@/components/progression/ProgressionMatrix";
+import { characterProgression, progressionCatalogue } from "@kb/progression";
+import { loadingArt, type SiteAssets } from "@/lib/game-assets";
+import { dungeonsAndRaids } from "@/lib/dungeon-clears";
+import { CHARACTER_TABS, characterPanel, isCharacterTab } from "./character-tabs";
+import { CharacterFacts, DungeonRaidSlot, RankBadges, SheetSummary } from "./[region]/[slug]/sheet";
+import { rankBadges, shownRanks } from "./[region]/[slug]/character-data";
+import { CharacterCompletion, ProgressionSummary } from "./[region]/[slug]/tracking";
+
+const at = "2026-11-23T14:40:00.000Z";
+const noKills = { synced: false, summary: null, instances: [] };
+/** Blizzard's play history with a boss-kill group, as Kaz Sneaks's read has. */
+const history = { asOf: at, ranked: { quests: 988, dungeons: 42 }, groups: [
+  { name: "Dungeons & Raids · Boss Kills", rows: [{ id: 1, name: "Baron Rivendare kills (Stratholme)", value: 4 }] },
+  { name: "Quests", rows: [{ id: 98, name: "Quests completed", value: 988 }] },
+] };
+const kaz = armoryCharacter({ details: { revision: 1, playHistory: history, quests: { asOf: at, completed: [1, 2, 3] } } });
+
+test("the two item levels each say what they are: the ranked 17-slot number and Blizzard's own average", () => {
+  const facts = renderToStaticMarkup(<CharacterFacts character={armoryCharacter()} lastRead={null} now={0} />);
+  expect(facts).toMatch(/Ranked item level<\/dt><dd[^>]*>57\.41</);
+  expect(facts).toContain("17 slots, an empty one counting 0");
+  const summary = renderToStaticMarkup(<SheetSummary character={armoryCharacter()} />);
+  expect(summary).toMatch(/Blizzard&#x27;s average item level<\/dt><dd[^>]*>58</);
+});
+
+test("a ranked item level and Gear Score computed from the game files' levels say so on the page", () => {
+  const c = armoryCharacter({ itemLevel: 7, gearScore: 8 });
+  const facts = renderToStaticMarkup(<CharacterFacts character={c} lastRead={null} now={0} computed={{ itemLevel: true, gearScore: true, slots: 15, withheld: false }} />);
+  expect(facts).toMatch(/Ranked item level<\/dt><dd[^>]*>7</);
+  expect(facts).toContain("Ranked item level and Gear Score are computed on this page from the game files&#x27; item levels");
+  // Only from the slots whose level is known, and it says how many.
+  expect(facts).toContain("computed from 15 of 17 slots");
+  expect(facts).toContain("not ranked until a read stores them");
+  // Stored numbers say nothing of the kind.
+  expect(renderToStaticMarkup(<CharacterFacts character={c} lastRead={null} now={0} />)).not.toContain("computed on this page");
+});
+
+test("an item level of 0 while gear is worn shows a dash, not 0", () => {
+  const c = armoryCharacter({ level: 1, itemLevel: 0, averageItemLevel: 0 });
+  expect(renderToStaticMarkup(<CharacterFacts character={c} lastRead={null} now={0} />)).toMatch(/Ranked item level<\/dt><dd[^>]*><span[^>]*>—</);
+  expect(renderToStaticMarkup(<SheetSummary character={c} />)).toMatch(/average item level<\/dt><dd[^>]*><span[^>]*>—</);
+});
+
+test("with nothing synced there is no boss-kill line above the tabs: the Progress tab says it once", () => {
+  expect(renderToStaticMarkup(<DungeonRaidSlot data={noKills} href="#progress" character={kaz} />)).toBe("");
+  // Synced with no kill yet keeps its one line, naming Blizzard's counts when it has them.
+  const line = renderToStaticMarkup(<DungeonRaidSlot data={{ ...noKills, synced: true }} href="#progress" character={kaz} />);
+  expect(line).toContain("no boss kill is recorded in this character&#x27;s synced history yet");
+  expect(line).toContain("Blizzard&#x27;s API lists boss kills in Play history, read 2026-11-23");
+});
+
+test("the Progress tab's empty line names its source and says where Blizzard's kills are", () => {
+  const html = renderToStaticMarkup(<>{characterPanel(kaz, "progress", {})}</>);
+  expect(html).toContain("No boss kills synced yet. Kills come from the Everloot Desktop App.");
+  expect(html).toContain("Blizzard&#x27;s API lists boss kills in Play history, read 2026-11-23");
+});
+
+test("Play history says it is Blizzard's API, when it was read, and why its quest count can differ", () => {
+  const html = renderToStaticMarkup(<>{characterPanel(kaz, "history", {})}</>);
+  expect(html).toMatch(/From Blizzard&#x27;s API play history, read (?:<[^>]*>)*2026-11-23/);
+  expect(html).toContain("completed-quest list");
+});
+
+test("a boss count of one reads 1 boss", () => {
+  const instances = characterProgression([
+    { id: 1, name: "One Room", group: "Dungeons", typeKnown: true, unconfirmed: false, bosses: [{ id: 9, name: "Ogre" }], availability: "open" },
+  ], null);
+  const html = renderToStaticMarkup(<ProgressionMatrix instances={instances} />);
+  expect(html).toContain("1 boss<");
+  expect(html).not.toContain("1 bosses");
+});
+
+test("below level 10 the Talents tab says there are no talent points yet", () => {
+  const html = renderToStaticMarkup(<>{characterPanel(armoryCharacter({ level: 1 }), "talents", {})}</>);
+  expect(html).toContain("No talent points before level 10.");
+  expect(html).not.toContain("did not include talents");
+});
+
+test("there is no Professions tab: its bars live in the overview above the gear, and an old tab address opens the default", () => {
+  expect(CHARACTER_TABS.map(([id]) => id)).not.toContain("professions");
+  expect(isCharacterTab("professions")).toBe(false);
+});
+
+test("a zero count gets no rank: no badge, no PvP rank and no play-history rank for 0", () => {
+  const c = armoryCharacter({ honorableKills: 0, details: { revision: 1, playHistory: { ...history, ranked: { quests: 988, deaths: 0 } } } });
+  const ranks = [
+    { metric: "item_level" as const, rank: 6, of: 20 }, { metric: "honorable_kills" as const, rank: 5705, of: 24403 },
+    { metric: "quests_completed" as const, rank: 90, of: 15620 }, { metric: "total_deaths" as const, rank: 4159, of: 15037 },
+  ];
+  expect(rankBadges(c, ranks).map((b) => b.label)).toEqual(["EU Normal · Item level #6 of 20"]);
+  expect(shownRanks(c, ranks).map((r) => r.metric)).toEqual(["item_level", "quests_completed"]);
+});
+
+test("reputations are ordered by standing, Exalted first, then by name", () => {
+  const c = armoryCharacter({ details: { revision: 1, reputations: { asOf: at, rows: [
+    { id: 1, name: "Zandalar Tribe", standing: "Friendly", tier: 4 },
+    { id: 2, name: "Orgrimmar", standing: "Exalted", tier: 7 },
+    { id: 3, name: "Darkspear Trolls", standing: "Friendly", tier: 4 },
+  ] } } });
+  const html = renderToStaticMarkup(<>{characterPanel(c, "reputations", {})}</>);
+  const order = ["Orgrimmar", "Darkspear Trolls", "Zandalar Tribe"].map((n) => html.indexOf(n));
+  expect(order).toEqual([...order].sort((a, b) => a - b));
+});
+
+test("the rank strip compares against the dated placement on the same board", () => {
+  const c = armoryCharacter();
+  const ranks = [{ metric: "item_level" as const, rank: 6, of: 20 }];
+  const badges = rankBadges(c, ranks, [
+    { metric: "item_level", position: 8, population: 16, captured_on: "2026-12-02" },
+    { metric: "honorable_kills", position: 1, population: 16, captured_on: "2026-12-02" },
+  ]);
+  const html = renderToStaticMarkup(<RankBadges ranks={badges} />);
+  expect(html).toContain('Up 2 since <time dateTime="2026-12-02">2026-12-02</time>');
+  expect(html).toContain("Item level #6 of 20");
+  expect(html).not.toContain("Honorable kills");
+});
+
+test("a public history with no kills shows zero dungeons and holds back an incomplete raid checklist", () => {
+  const emptyHistory = { synced: true, summary: { cleared: 0, total: 5 }, instances: [] };
+  const afterOpening = new Date("2026-12-10T12:00:00Z");
+  const out = renderToStaticMarkup(<ProgressionSummary data={emptyHistory} instances={[]} now={afterOpening} />);
+  expect(out).toMatch(/Dungeons cleared <span[^>]*>0 \/ 5/);
+  expect(out).toMatch(/Current-tier raids cleared <span[^>]*>— \/ 3/);
+  expect(out).toContain("Boss list unverified");
+});
+
+test("Completionist shows distinct collection counts and a recorded final attunement quest", () => {
+  const character = armoryCharacter({ faction: "Horde", details: {
+    revision: 1, quests: { asOf: at, completed: [6602] },
+    playHistory: { ...history, collections: { mounts: 3, pets: 6 } },
+  } });
+  const out = renderToStaticMarkup(<CharacterCompletion character={character} />);
+  expect(out).toMatch(/Mounts listed<\/span><span[^>]*>3</);
+  expect(out).toMatch(/Pet species listed<\/span><span[^>]*>6</);
+  expect(out).toContain("Final quest recorded");
+  expect(out).toContain('href="#attunements"');
+});
+
+test("the Attunements tab shows faction quest evidence and a separate inventory reminder", () => {
+  const c = armoryCharacter({ faction: "Horde", details: { revision: 1, quests: { asOf: at, completed: [6602] } } });
+  const html = renderToStaticMarkup(<>{characterPanel(c, "attunements", {})}</>);
+  expect(html).toContain("Final quest recorded");
+  expect(html).toContain('href="/database/quests/6602"');
+  expect(html).not.toContain('href="/database/quests/6502"');
+  expect(html).toContain("Bring the");
+  expect(html).toContain("Drakefire Amulet");
+  expect(html).toContain('href="/news/wow-forever-raids-dec-9-onyxia-attunement"');
+  expect(html).toContain("Tracked quest progress");
+  expect(html).toContain("Quest prerequisites unverified.");
+  expect(html).toContain(`dateTime="${at}"`);
+});
+
+test("the Attunements tab keeps announced raids visible with unverified requirements and missing quest evidence", () => {
+  const html = renderToStaticMarkup(<>{characterPanel(armoryCharacter(), "attunements", {})}</>);
+  expect(html).toContain("Barrow Deeps");
+  expect(html).toContain("Hyjal Summit");
+  expect(html).toContain("Entry requirements unverified");
+  expect(html).toContain("Quest progress unavailable");
+});
+
+test("progression cards use the small released map art and keep held-back artwork out", () => {
+  const thumbnail = (mapId: number, heldBack: boolean) => ({
+    mapId, name: "Loading screen", kind: "dungeon" as const, heldBack,
+    url: `https://assets.everloot.app/loading/${mapId}.webp`, width: 1600,
+    small: { url: `https://assets.everloot.app/loading/${mapId}-small.webp`, width: 640 },
+  });
+  const assets: Pick<SiteAssets, "loadingScreens"> = { loadingScreens: new Map([[33, thumbnail(33, false)], [249, thumbnail(249, true)]]) };
+  const instances = characterProgression(progressionCatalogue(null), null);
+  const html = renderToStaticMarkup(<ProgressionSummary data={noKills} instances={instances} now={new Date("2026-12-03")} thumbnailFor={(id) => {
+    const art = loadingArt(assets, id);
+    return art?.small?.url ?? art?.url;
+  }} />);
+  expect(html).toMatch(/role="tablist"[^>]*aria-label="Progression type"/);
+  expect(html).toContain("33-small.webp");
+  expect(html).not.toContain("249-small.webp");
+  expect(html).toContain("Shadowfang Keep");
+  expect(html).toContain("Boss checklist");
+});
+
+test("a synced dungeon card shows partial boss progress and its recorded dates", () => {
+  const catalogue = progressionCatalogue(null);
+  const shadowfang = catalogue.find((instance) => instance.id === 33)!;
+  const kills = shadowfang.bosses.slice(0, 4).map(({ id }) => ({
+    instanceMapId: 33, encounterId: id, firstKillAt: "2026-12-01T15:00:00Z", lastKillAt: "2026-12-02T15:00:00Z", killCount: 2,
+  }));
+  const instances = characterProgression(catalogue, kills);
+  const data = dungeonsAndRaids(instances, kills, {});
+  const html = renderToStaticMarkup(<ProgressionSummary data={data} instances={instances} now={new Date("2026-12-03")} />);
+  expect(html).toMatch(/>4 \/ 8<\/span> bosses defeated/);
+  expect(html).toContain('aria-label="Shadowfang Keep bosses defeated"');
+  expect(html).toContain('First <time dateTime="2026-12-01">2026-12-01</time>');
+  expect(html).toContain('Latest <time dateTime="2026-12-02">2026-12-02</time>');
+  expect(html).toContain("No kill recorded");
+});
+
+test("QA round 2: an empty item level and a Gear Score of 0 both read as a dash, never 0", () => {
+  const worn = renderToStaticMarkup(<CharacterFacts character={armoryCharacter({ level: 1, itemLevel: 0, gearScore: 0 })} lastRead={null} now={0} />);
+  expect(worn).toMatch(/Gear Score<\/dt><dd[^>]*>(?:<span[^>]*>)?—</);
+  expect(worn).not.toMatch(/Gear Score<\/dt><dd[^>]*>0</);
+  const bare = renderToStaticMarkup(<CharacterFacts character={armoryCharacter({ level: 1, itemLevel: 0, gearScore: 0, equipment: [] })} lastRead={null} now={0} />);
+  expect(bare).toMatch(/Ranked item level<\/dt><dd[^>]*>(?:<span[^>]*>)?—</);
+  expect(bare).toMatch(/Gear Score<\/dt><dd[^>]*>(?:<span[^>]*>)?—</);
+});
+
+test("QA round 4: Gear Score on the character page says it is Everloot's weighted item level", () => {
+  const facts = renderToStaticMarkup(<CharacterFacts character={armoryCharacter()} lastRead={null} now={0} />);
+  expect(facts).toMatch(/title="Everloot&#x27;s weighted item level: [^"]*Not the GearScore addon&#x27;s number\.">Gear Score<\/dt>/);
+});
+
+test("with too few known item levels the page shows no ranked item level or Gear Score, and says why", () => {
+  const c = armoryCharacter({ itemLevel: null, gearScore: null });
+  const facts = renderToStaticMarkup(<CharacterFacts character={c} lastRead={null} now={0} computed={{ itemLevel: false, gearScore: false, slots: 3, withheld: true }} />);
+  expect(facts).toMatch(/Ranked item level<\/dt><dd[^>]*>(?:<[^>]*>)*Not enough item levels known yet</);
+  expect(facts).toContain("Item levels are known for 3 of 17 slots");
+  expect(facts).not.toContain("computed on this page");
+});
+
+// QA round 14: set pieces worn are counted against the set the game files list, and an equal Gear Score says why.
+test("QA round 14: the gear names each item set worn with its pieces, 3/8, linked to the set's page", async () => {
+  const { Equipment } = await import("./profile");
+  const piece = (slot: string, itemId: number) => ({ slot, itemId, name: `Piece ${itemId}`, level: 66, quality: "EPIC", inventoryType: slot });
+  const c = armoryCharacter({ equipment: [piece("HEAD", 16846), piece("CHEST", 16845), piece("LEGS", 16847), piece("NECK", 1)] });
+  const gear = renderToStaticMarkup(<Equipment character={c} tips={new Map()} setNames={(id) => (id === 206 ? "Hunter Set Name" : undefined)} />);
+  expect(gear).toMatch(/data-item-sets[^>]*>(?:\s|<[^>]*>)*Sets:(?:\s|<[^>]*>)*<a [^>]*href="\/database\/item-sets\/206"[^>]*>Hunter Set Name<\/a>(?:\s|<[^>]*>)*3\/8/);
+  // Without set names (another page's gear), no line.
+  expect(renderToStaticMarkup(<Equipment character={c} tips={new Map()} />)).not.toContain("data-item-sets");
+});
+
+test("QA round 14: a Gear Score equal to the ranked item level says why the two match", () => {
+  const same = renderToStaticMarkup(<CharacterFacts character={armoryCharacter({ itemLevel: 63, gearScore: 63 })} lastRead={null} now={0} />);
+  expect(same).toContain("Gear Score weighs the same 17 item levels by each slot&#x27;s stat budget, so it matches the ranked item level when the gear&#x27;s levels are close.");
+  const apart = renderToStaticMarkup(<CharacterFacts character={armoryCharacter({ itemLevel: 60, gearScore: 63 })} lastRead={null} now={0} />);
+  expect(apart).not.toContain("so it matches");
+});

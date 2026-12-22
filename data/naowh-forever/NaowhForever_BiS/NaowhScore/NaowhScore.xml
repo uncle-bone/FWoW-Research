@@ -1,0 +1,8 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <!-- NaowhScore.xml: the Naowh Score's files, in load order. -->
+    <Script file="Data\Formula.lua"/>
+    <Script file="NaowhScore.lua"/>
+    <Script file="Inspect.lua"/>
+    <Script file="Share.lua"/>
+    <Script file="UI\SettingsPage.lua"/>
+</Ui>

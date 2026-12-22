@@ -1,0 +1,452 @@
+{
+  "builds": [
+    {
+      "key": "wow_classic_beta:84bea4233331e390fda8724c6f91ffa5",
+      "product": "wow_classic_beta",
+      "buildConfig": "84bea4233331e390fda8724c6f91ffa5",
+      "buildId": 70450,
+      "version": "1.60.1.70450",
+      "regions": [
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-10-17T09:14:36.180Z",
+      "lastSeen": "2026-10-22T15:35:10.495Z",
+      "status": "queued"
+    },
+    {
+      "key": "wow_classic_era:2417084b8b041ee120d02d4adf31b0bc",
+      "product": "wow_classic_era",
+      "buildConfig": "2417084b8b041ee120d02d4adf31b0bc",
+      "buildId": 70003,
+      "version": "1.15.9.70003",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-10-17T09:14:36.180Z",
+      "lastSeen": "2026-10-23T20:19:57.398Z",
+      "status": "queued"
+    },
+    {
+      "key": "wow_classic_beta:ad1802f4455e427ed8b7769aab25b0c0",
+      "product": "wow_classic_beta",
+      "buildConfig": "ad1802f4455e427ed8b7769aab25b0c0",
+      "buildId": 70532,
+      "version": "1.60.1.70532",
+      "regions": [
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-10-22T19:27:13.893Z",
+      "lastSeen": "2026-11-26T02:47:00.703Z",
+      "status": "queued"
+    },
+    {
+      "key": "wow_classic_era:5604ce35a8644bdcf0e26c1daf979c15",
+      "product": "wow_classic_era",
+      "buildConfig": "5604ce35a8644bdcf0e26c1daf979c15",
+      "buildId": 70576,
+      "version": "1.15.9.70576",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-10-27T00:45:35.450Z",
+      "lastSeen": "2026-12-04T02:20:42.336Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:644ffedb0d59bb0da2af9011b36f44db",
+      "product": "wowf",
+      "buildConfig": "644ffedb0d59bb0da2af9011b36f44db",
+      "buildId": 70630,
+      "version": "1.60.1.70630",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-10-27T12:37:19.051Z",
+      "lastSeen": "2026-10-27T12:37:19.051Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:7d8ae4cd9c1f639a3ea04fd47e21c746",
+      "product": "wowf",
+      "buildConfig": "7d8ae4cd9c1f639a3ea04fd47e21c746",
+      "buildId": 70634,
+      "version": "1.60.1.70634",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-10-27T18:15:10.286Z",
+      "lastSeen": "2026-10-27T18:15:10.286Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:165410aca770316ea0f88100bb4830c2",
+      "product": "wowf",
+      "buildConfig": "165410aca770316ea0f88100bb4830c2",
+      "buildId": 70658,
+      "version": "1.60.1.70658",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-10-28T01:38:22.445Z",
+      "lastSeen": "2026-10-28T01:38:22.445Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:002a8047a7c3a53de5e981936db76cce",
+      "product": "wowf",
+      "buildConfig": "002a8047a7c3a53de5e981936db76cce",
+      "buildId": 70685,
+      "version": "1.60.1.70685",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-10-29T00:19:26.988Z",
+      "lastSeen": "2026-10-30T21:26:01.730Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:7feb61f3c994bcb168526b8db521514a",
+      "product": "wowf",
+      "buildConfig": "7feb61f3c994bcb168526b8db521514a",
+      "buildId": 70707,
+      "version": "1.60.1.70707",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-10-30T09:52:50.540Z",
+      "lastSeen": "2026-11-03T02:36:19.618Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:6f9eae5f3c64806ec89add7ee8526830",
+      "product": "wowf",
+      "buildConfig": "6f9eae5f3c64806ec89add7ee8526830",
+      "buildId": 70753,
+      "version": "1.60.1.70753",
+      "regions": [
+        "cn"
+      ],
+      "firstSeen": "2026-11-03T02:36:19.618Z",
+      "lastSeen": "2026-11-03T02:36:19.618Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:9d9888f2d89a2dcc9eacc68a2d7cb3dc",
+      "product": "wowf",
+      "buildConfig": "9d9888f2d89a2dcc9eacc68a2d7cb3dc",
+      "buildId": 70755,
+      "version": "1.60.1.70755",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-11-03T23:12:55.796Z",
+      "lastSeen": "2026-11-03T23:12:55.796Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:9006ba6948388dd0d4a0578e64b8a92e",
+      "product": "wowf",
+      "buildConfig": "9006ba6948388dd0d4a0578e64b8a92e",
+      "buildId": 70790,
+      "version": "1.60.1.70790",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-11-04T18:49:44.993Z",
+      "lastSeen": "2026-11-04T18:49:44.993Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:6ca8f0e6eae877c8346388d55601a1bc",
+      "product": "wowf",
+      "buildConfig": "6ca8f0e6eae877c8346388d55601a1bc",
+      "buildId": 70840,
+      "version": "1.60.1.70840",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-11-07T02:18:47.961Z",
+      "lastSeen": "2026-11-07T02:18:47.961Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:5ada954223f7c409ea172361f5c9e565",
+      "product": "wowf",
+      "buildConfig": "5ada954223f7c409ea172361f5c9e565",
+      "buildId": 70862,
+      "version": "1.60.1.70862",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-11-07T09:10:39.582Z",
+      "lastSeen": "2026-11-11T07:00:35.886Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:0597e74b01a3f779d849ffe9b3270196",
+      "product": "wowf",
+      "buildConfig": "0597e74b01a3f779d849ffe9b3270196",
+      "buildId": 70888,
+      "version": "1.60.1.70888",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-11-10T19:38:04.346Z",
+      "lastSeen": "2026-11-11T21:51:27.115Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:3627b099867bfde3e37a17cf44f69cdc",
+      "product": "wowf",
+      "buildConfig": "3627b099867bfde3e37a17cf44f69cdc",
+      "buildId": 70938,
+      "version": "1.60.1.70938",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-11-13T06:31:32.580Z",
+      "lastSeen": "2026-11-18T09:02:08.525Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:ad887adcf63b8746155dd40e1930b80f",
+      "product": "wowf",
+      "buildConfig": "ad887adcf63b8746155dd40e1930b80f",
+      "buildId": 70959,
+      "version": "1.60.1.70959",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-11-17T18:25:53.464Z",
+      "lastSeen": "2026-11-19T00:13:42.444Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:0acab1e6aa41b46165d2ca66853b417b",
+      "product": "wowf",
+      "buildConfig": "0acab1e6aa41b46165d2ca66853b417b",
+      "buildId": 71037,
+      "version": "1.60.1.71037",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-11-20T22:36:56.748Z",
+      "lastSeen": "2026-11-25T20:06:51.120Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:3cd52a7a64f9bad078020b1e95af8a00",
+      "product": "wowf",
+      "buildConfig": "3cd52a7a64f9bad078020b1e95af8a00",
+      "buildId": 71091,
+      "version": "1.60.1.71091",
+      "regions": [
+        "eu",
+        "us"
+      ],
+      "firstSeen": "2026-11-24T17:29:28.157Z",
+      "lastSeen": "2026-11-25T10:22:35.958Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:7a16decda3672d84db0d34d0784fda98",
+      "product": "wowf",
+      "buildConfig": "7a16decda3672d84db0d34d0784fda98",
+      "buildId": 71139,
+      "version": "1.60.1.71139",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-11-25T20:06:51.120Z",
+      "lastSeen": "2026-12-04T02:20:42.336Z",
+      "status": "queued"
+    },
+    {
+      "key": "wow_classic_beta:93d19ad7d600ccdc2afcb1515d087d38",
+      "product": "wow_classic_beta",
+      "buildConfig": "93d19ad7d600ccdc2afcb1515d087d38",
+      "buildId": 71091,
+      "version": "1.60.1.71091",
+      "regions": [
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-12-01T03:02:14.479Z",
+      "lastSeen": "2026-12-14T23:15:53.963Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:666c7832e5a35439957638c4004bca20",
+      "product": "wowf",
+      "buildConfig": "666c7832e5a35439957638c4004bca20",
+      "buildId": 71309,
+      "version": "1.60.1.71309",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-12-05T01:42:06.650Z",
+      "lastSeen": "2026-12-05T01:42:06.650Z",
+      "status": "queued"
+    },
+    {
+      "key": "wow_classic_era:e9ece7b81caa1e36953fda756d341de7",
+      "product": "wow_classic_era",
+      "buildConfig": "e9ece7b81caa1e36953fda756d341de7",
+      "buildId": 71313,
+      "version": "1.15.9.71313",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-12-05T01:42:06.650Z",
+      "lastSeen": "2026-12-18T02:05:00.589Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:c92e92629e8cc3b3e5c28db0b6429cc4",
+      "product": "wowf",
+      "buildConfig": "c92e92629e8cc3b3e5c28db0b6429cc4",
+      "buildId": 71346,
+      "version": "1.60.1.71346",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-12-09T04:41:26.274Z",
+      "lastSeen": "2026-12-09T04:41:26.274Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:8ef148828ac83e009f604e5db1c4eddb",
+      "product": "wowf",
+      "buildConfig": "8ef148828ac83e009f604e5db1c4eddb",
+      "buildId": 71427,
+      "version": "1.60.1.71427",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-12-14T23:15:53.963Z",
+      "lastSeen": "2026-12-17T14:13:25.542Z",
+      "status": "queued"
+    },
+    {
+      "key": "wow_classic_beta:98ba3fcec234f806d9f5cf631c85dd4f",
+      "product": "wow_classic_beta",
+      "buildConfig": "98ba3fcec234f806d9f5cf631c85dd4f",
+      "buildId": 71347,
+      "version": "1.60.2.71347",
+      "regions": [
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-12-16T07:58:04.669Z",
+      "lastSeen": "2026-12-18T02:05:00.589Z",
+      "status": "queued"
+    },
+    {
+      "key": "wowf:8974db196b2e67b4609f41ce1a88f552",
+      "product": "wowf",
+      "buildConfig": "8974db196b2e67b4609f41ce1a88f552",
+      "buildId": 71542,
+      "version": "1.60.1.71542",
+      "regions": [
+        "cn",
+        "eu",
+        "kr",
+        "tw",
+        "us"
+      ],
+      "firstSeen": "2026-12-18T02:05:00.589Z",
+      "lastSeen": "2026-12-18T02:05:00.589Z",
+      "status": "queued"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+import { useId, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import type { ShellCharacter } from "@/lib/account-shell-types";
+import type { SavedProvider } from "@/lib/chat/store";
+import { crossesDocumentBoundary } from "@/lib/document-boundary";
+import ChatKeys, { modelOptions } from "./ChatKeys";
+import DictationButton from "./Dictation";
+
+const MAX_HEIGHT = 240;
+const chip = "inline-flex min-h-8 items-center gap-1 rounded-full border border-line px-3 text-xs text-fg-2";
+const menu = "min-h-8 max-w-[14rem] rounded-full border border-line bg-panel px-2 text-xs text-fg-2 hover:border-edge focus:border-accent";
+
+const className = (slug: string) => slug.charAt(0).toUpperCase() + slug.slice(1);
+export type ChatMode = "provider" | "free" | "search";
+
+/**
+ * The question box grows with the text, Enter sends and Shift+Enter
+ * starts a new line, and Stop replaces Send while an answer streams.
+ */
+export default function Composer(p: {
+  box: RefObject<HTMLTextAreaElement | null>;
+  value: string;
+  onValue: (v: string) => void;
+  onSend: () => void;
+  onStop: () => void;
+  empty: boolean;
+  busy: boolean;
+  suggestion?: { text: string; spanish: boolean };
+  providers: SavedProvider[];
+  onPickModel: (kind: SavedProvider["kind"], model: string) => void;
+  onProvidersChange: (providers: SavedProvider[]) => void;
+  /** The free model's providers, in the order they are tried; empty while it is off. */
+  free?: string[];
+  mode: ChatMode;
+  onMode: (mode: ChatMode) => void;
+  characters: ShellCharacter[];
+  context: ShellCharacter | null;
+  onContext: (c: ShellCharacter | null) => void;
+  /** With the workspace on: the chat or project the draft belongs to. Dictation shows and stops when it changes. */
+  sessionKey?: string;
+  /** A project note the player attached to the next question. */
+  note?: { title: string } | null;
+  onRemoveNote?: () => void;
+}) {
+  const active = p.mode === "provider" ? p.providers[0] : undefined;
+  const names = p.free ?? [];
+  const free = names.length > 0;
+  const mode = free && p.mode === "search" ? "search" : "free";
+  const models = modelOptions(p.providers);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [setupOpen, setSetupOpen] = useState(false);
+  const heading = useId();
+  const modeHelp = useId();
+  const suggestionHelp = useId();
+  const suggestion = !p.value && !p.busy ? p.suggestion : undefined;
+  const suggestionText = suggestion?.text;
+  function fillSuggestion() {
+    if (!suggestion) return;
+    p.onValue(suggestion.text);
+    p.box.current?.focus();
+  }
+
+  // Grow with the text up to MAX_HEIGHT, then scroll inside.
+  useLayoutEffect(() => {
+    const t = p.box.current;
+    if (!t) return;
+    t.style.height = "auto";
+    if (!suggestionText) t.style.height = `${Math.min(t.scrollHeight, MAX_HEIGHT)}px`;
+  }, [p.empty, p.value, p.box, suggestionText]);
+
+  return (<>
+    <form className={`mx-auto w-full max-w-reading shrink-0 px-4 ${p.empty ? "" : "pt-2"}`} aria-label="Ask Everloot"
+      onSubmit={(e) => { e.preventDefault(); p.onSend(); }}>
+      <div className="rounded-card border border-edge bg-panel focus-within:border-accent">
+        <div className={suggestion ? "grid" : undefined}>
+          {suggestion && <span aria-hidden="true" lang={suggestion.spanish ? "es" : "en"}
+            className="pointer-events-none col-start-1 row-start-1 min-w-0 whitespace-pre-wrap break-words px-4 pt-4 text-base text-muted sm:px-5">{suggestion.text}</span>}
+          <textarea ref={p.box} rows={1} value={p.value} aria-label="Your question" aria-keyshortcuts={suggestion ? "Enter Shift+Enter Space" : "Enter Shift+Enter"}
+            aria-describedby={suggestion ? suggestionHelp : undefined}
+            placeholder={suggestionText ?? (p.empty ? "Ask a question…" : "Ask a follow-up…")} maxLength={2000}
+            className={`block max-h-[min(15rem,35dvh)] w-full resize-none border-0 bg-transparent px-4 pt-4 text-base text-fg focus:outline-none sm:px-5 ${p.empty ? "min-h-16" : "min-h-11"} ${suggestion ? "col-start-1 row-start-1 placeholder:text-transparent" : "placeholder:text-muted"}`}
+            onChange={(e) => p.onValue(e.target.value)}
+            onKeyDown={(e) => {
+              if (suggestion && e.key === " " && !e.repeat && !e.nativeEvent.isComposing && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+                e.preventDefault();
+                fillSuggestion();
+              }
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); if (!p.busy) p.onSend(); }
+              if (e.key === "Escape" && p.busy) { e.preventDefault(); p.onStop(); }
+            }} />
+        </div>
+        {suggestion && <button id={suggestionHelp} type="button" className="ml-4 inline-flex min-h-9 items-center gap-1.5 rounded-control px-1 text-xs text-muted hover:text-fg sm:ml-5"
+          lang={suggestion.spanish ? "es" : "en"}
+          aria-label={suggestion.spanish ? `Usar sugerencia: ${suggestion.text}` : `Use suggestion: ${suggestion.text}`}
+          onClick={fillSuggestion}>
+          {suggestion.spanish ? "Usar sugerencia" : "Use suggestion"}
+          <kbd className="rounded-control border border-line px-1.5 font-mono">{suggestion.spanish ? "Espacio" : "Space"}</kbd>
+        </button>}
+        <div className="flex flex-wrap items-center gap-2 px-3 pb-3 pt-2">
+          {free || models.length > 0 ? (
+            <select aria-label="Model" aria-describedby={modeHelp} className={`${menu} min-h-11 min-w-0 max-w-[min(12rem,50vw)]`} disabled={p.busy}
+              value={active ? `${active.kind}|${active.model}` : mode} onChange={(e) => {
+                const value = e.target.value;
+                if (value === "free" || value === "search") p.onMode(value);
+                else {
+                  const [kind, model] = value.split("|");
+                  p.onPickModel(kind as SavedProvider["kind"], model);
+                }
+              }}>
+              <option value="free">Everloot Free</option>
+              {free && <option value="search">Search only</option>}
+              {models.map((g) => <optgroup key={g.kind} label={g.label}>
+                {g.models.map((m) => <option key={m.id} value={`${g.kind}|${m.id}`}>{m.label}</option>)}
+              </optgroup>)}
+            </select>
+          ) : <span className={`${chip} border-accent/40 text-fg`}>Everloot Free</span>}
+          <button type="button" aria-haspopup="dialog" disabled={p.busy} className="ctl min-h-11 px-2 text-xs text-fg-2 hover:text-fg"
+            onClick={() => {
+              if (crossesDocumentBoundary(window.location.pathname)) return;
+              dialog.current?.showModal();
+              setSetupOpen(true);
+            }}>{models.length ? "Manage AI" : "Connect AI"}</button>
+          {p.note && (
+            <span className={chip}>
+              Note: {p.note.title}
+              <button type="button" className="min-h-6 px-1 text-muted hover:text-fg" aria-label={`Remove note ${p.note.title} from the question`} onClick={p.onRemoveNote}>×</button>
+            </span>
+          )}
+          {p.context ? (
+            <span className={chip}>
+              {p.context.name} · {className(p.context.classSlug)}
+              <button type="button" className="min-h-6 px-1 text-muted hover:text-fg" aria-label={`Remove ${p.context.name} from the question`} onClick={() => p.onContext(null)}>×</button>
+            </span>
+          ) : p.characters.length > 0 && (
+            <select aria-label="Add a character to the question" className={menu} value="" disabled={p.busy}
+              onChange={(e) => p.onContext(p.characters.find((c) => c.id === e.target.value) ?? null)}>
+              <option value="">Add a character</option>
+              {p.characters.map((c) => <option key={c.id} value={c.id}>{c.name} · {className(c.classSlug)}</option>)}
+            </select>
+          )}
+          {p.sessionKey !== undefined && <DictationButton value={p.value} onChange={p.onValue} disabled={p.busy} sessionKey={p.sessionKey} />}
+          {p.busy ? (
+            <button type="button" aria-label="Stop" title="Stop" className="btn ml-auto size-11 shrink-0 px-0" aria-keyshortcuts="Escape" onClick={p.onStop}>
+              <svg aria-hidden="true" className="size-4" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="3" width="10" height="10" rx="1.5" /></svg>
+            </button>
+          ) : (
+            <button type="submit" aria-label="Send" title="Send" className="btn btn-primary ml-auto size-11 shrink-0 px-0" disabled={!p.value.trim()}>
+              <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+            </button>
+          )}
+        </div>
+      </div>
+      <p id={modeHelp} className="mt-1.5 px-1 text-xs text-muted">
+        {active ? "Your provider receives the question, chat history and attached context. Its pricing applies."
+          : free && mode === "free" ? `Free AI can send your chat and attached context to ${names.join(" or ")}. Everloot search takes over when AI is unavailable.`
+            : "Sourced game data · No AI provider"}
+      </p>
+    </form>
+    <dialog ref={dialog} aria-labelledby={heading} onClose={() => setSetupOpen(false)}
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-card border border-edge bg-panel p-4 text-fg backdrop:bg-canvas/80 sm:p-6">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h2 id={heading} className="text-lg font-semibold">Bring your key</h2>
+        <button type="button" className="ctl min-h-11 px-3 text-sm text-fg-2" onClick={() => dialog.current?.close()}>Close</button>
+      </div>
+      {setupOpen && <ChatKeys onProvidersChange={p.onProvidersChange} onUse={(providers) => {
+        p.onProvidersChange(providers);
+        p.onMode("provider");
+        dialog.current?.close();
+        p.box.current?.focus();
+      }} />}
+      <a href="/docs/mcp/clients" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm text-fg-2 underline decoration-edge underline-offset-4 hover:text-fg">
+        Use Everloot in another AI app<span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </dialog>
+  </>);
+}

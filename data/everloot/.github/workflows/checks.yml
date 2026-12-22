@@ -1,0 +1,166 @@
+name: Release checks
+on:
+  pull_request:
+    # The default activities plus ready_for_review, so a pull request marked ready gets a run the auto-merge workflow
+    # can act on.
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # The verified tarball is kept between runs so a release-download 504 cannot fail the job before the scan.
+      - name: Restore the gitleaks tarball
+        id: gitleaks-cache
+        uses: actions/cache@v6
+        with:
+          path: gitleaks.tar.gz
+          key: gitleaks-${{ env.GITLEAKS_VERSION }}-${{ env.GITLEAKS_SHA256 }}
+      - name: Download the gitleaks tarball
+        if: steps.gitleaks-cache.outputs.cache-hit != 'true'
+        run: |
+          for wait in 5 10 20 0; do
+            if curl -fsSLo gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz; then
+              break
+            fi
+            if [ "$wait" = 0 ]; then
+              echo "::error::The gitleaks download failed four times."
+              exit 1
+            fi
+            echo "The download failed; retrying in ${wait}s."
+            sleep "$wait"
+          done
+      - name: No secrets in any commit (gitleaks 8.30.1, checksum-verified)
+        run: |
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz' | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+          # Only the history behind HEAD: a push to main checks main, a pull request checks main plus its commits.
+          # Without --log-opts gitleaks scans every ref the checkout fetched, so an unmerged branch could fail main.
+          ./gitleaks git --redact --no-banner --log-opts="--full-history HEAD" .
+      - name: No private workspace paths
+        run: python scripts/test_check_internal_paths.py && python scripts/check_internal_paths.py
+      - name: Relative links in Markdown files resolve
+        run: python scripts/check_md_links.py
+      - name: The CurseForge listing and docs/ADDON_FEATURES.md name every addon command and switch, and every command has a visible control
+        run: python scripts/test_check_curseforge_listing.py && python scripts/check_curseforge_listing.py && python scripts/test_check_controls.py && python scripts/check_controls.py
+      - name: docs/ENVIRONMENT.md lists every variable and secret the project reads
+        run: python scripts/test_check_env_names.py && python scripts/check_env_names.py
+      - name: The data pull request merges itself only for its two data files
+        run: python scripts/test_check_changes_files.py
+      - name: Auto-merge takes only pull requests whose every file is low risk
+        run: python scripts/test_auto_merge_eligible.py
+      - name: The Discord bridge maps posts, issues and feeds correctly
+        run: python scripts/test_discord_bridge.py
+      - name: Player reports file as issues correctly, and the report form's tool list is current
+        run: python scripts/test_file_player_reports.py && python scripts/report-tools.py --check
+      - name: CurseForge upload metadata and archive bytes
+        run: python scripts/test_upload_curseforge.py
+      - name: Wago upload metadata, archive bytes and the release's -forever copy
+        run: python scripts/test_upload_wago.py
+      - name: The launch smoke list judges each answer correctly
+        run: python scripts/test_launch_smoke.py
+      # Game data for a new build blanks every item name until that build's asset folder is uploaded, so a pull
+      # request that changes the client layer waits for the folder. Other pull requests skip the network call.
+      - name: New game data has its asset folder uploaded
+        if: github.event_name == 'pull_request'
+        run: |
+          python scripts/test_check_asset_folder.py
+          if git diff --quiet "origin/${{ github.base_ref }}" HEAD -- web/src/data/game-data/client-layer.json; then
+            echo "The client layer is unchanged."
+          else
+            python scripts/check_asset_folder.py
+          fi
+      - name: Every commit is signed off (DCO)
+        if: github.event_name == 'pull_request'
+        run: python scripts/test_check_dco.py && python scripts/check_dco.py "origin/${{ github.base_ref }}" HEAD
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.2'
+          cache: npm
+          cache-dependency-path: |
+            packages/protocol/package-lock.json
+            kb/package-lock.json
+            web/package-lock.json
+            companion/package-lock.json
+            desktop/package-lock.json
+      - run: npm ci && npm test && npm run typecheck && npm run build && git diff --exit-code -- dist schema
+        working-directory: packages/protocol
+      - name: The protocol version follows its semver rule against what is published
+        run: npx tsx scripts/check-semver.ts
+        working-directory: packages/protocol
+      - run: npm ci
+        working-directory: kb
+      - run: npm ci
+        working-directory: web
+      - run: npm test -- --maxWorkers=2 && npm run typecheck
+        working-directory: kb
+      # On every run, not only when kb/wiki changes: new game data can also break a page's bindings.
+      - name: Wiki pages pass the page check
+        run: npm run kb -- wiki-check
+        working-directory: kb
+      - name: News posts pass the post check
+        run: npm run kb -- news-check
+        working-directory: kb
+      # Published guides stay as they were, and so do the class chooser's reviewed files, so the check compares with
+      # kb/guides at the base: a pull request's base, the commit a push to main replaced, or a manual run's parent. The
+      # base's Markdown and YAML files are read from git as data; nothing from them is checked out or run. A base
+      # without the folder compares with an empty one; a base that does not fetch, list or read fails the step.
+      - name: Guides pass the guide check, published versions and reviewed chooser files as at the base
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            git fetch --quiet --no-tags --depth=2 origin "$GITHUB_SHA"
+            BASE_SHA=$(git rev-parse "$GITHUB_SHA^")
+          fi
+          python3 scripts/test_export_base_guides.py
+          python3 scripts/export_base_guides.py "$BASE_SHA" "$RUNNER_TEMP/base-guides"
+          cd kb && npm run kb -- guide-check --previous "$RUNNER_TEMP/base-guides"
+      - run: npm test && npm run typecheck && npm run lint && npm run build
+        working-directory: web
+      - run: npm ci && npm test && npm run typecheck
+        working-directory: companion
+      - run: npm ci && npm test && npm run typecheck && npm run build
+        working-directory: desktop
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install lupa==2.6 jsonschema==4.25.1
+      - run: python addon/tests/run_all.py
+      - name: Website plans import into the addon workspace
+        run: python addon/tests/raid_plan_contract.py && python addon/tests/planner_contract.py
+      - name: Alpha releases stay pre-releases
+        run: python scripts/test_alpha_release.py
+      # A released version's zip is the published download: rebuild it to prove the source packages, then
+      # put the published one back. An unreleased version's zip must match the source byte for byte.
+      # release.yml stays strict.
+      - name: The addon zip matches the source, or the version is already released
+        run: |
+          version=$(sed -n 's/^## Version: *//p' addon/Everloot.toc | tr -d '[:space:]')
+          git fetch --quiet --depth=1 origin "+refs/tags/addon-v*:refs/tags/addon-v*"
+          python scripts/package-addon.py
+          if git rev-parse --quiet --verify "refs/tags/addon-v$version" >/dev/null; then
+            echo "addon-v$version is released: the zip builds, and the published one stays as it is."
+            git checkout -- web/public/downloads
+          else
+            git diff --exit-code -- web/public/downloads
+          fi

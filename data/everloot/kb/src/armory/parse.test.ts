@@ -1,0 +1,377 @@
+import { it, expect } from "vitest";
+import profile from "./fixtures/character.json";
+import equipment from "./fixtures/equipment.json";
+import noLevel from "./fixtures/equipment-no-level.json";
+import tooltipEquipment from "./fixtures/equipment-tooltip.json";
+import pvp from "./fixtures/pvp.json";
+import guild from "./fixtures/guild.json";
+import roster from "./fixtures/roster.json";
+import {
+  characterSlug,
+  guildSlugFromHref,
+  parseCharacter,
+  parseGuild,
+} from "./parse.js";
+import { gearNumbers } from "./gear.js";
+it("preserves a valid in-game crest and ignores malformed optional crest data", () => {
+  const color = { rgba: { r: 10, g: 20, b: 30, a: 1 } };
+  const crest = { emblem: { id: 1, color }, border: { id: 2, color }, background: { color } };
+  expect(parseGuild({ ...guild, crest }, roster, null).guild.crest).toEqual(crest);
+  expect(parseGuild({ ...guild, crest: { emblem: { id: -1 } } }, roster, null).guild.crest).toBeUndefined();
+});
+it("slug helpers", () => {
+  expect(characterSlug("Ember", "Vale")).toBe("ember-vale");
+  expect(guildSlugFromHref(profile.guild.key.href)).toBe("copper-owls");
+});
+it("parses the character row", () => {
+  expect(parseCharacter(profile, equipment, pvp, "date", "ember-vale")).toEqual(
+    {
+      slug: "ember-vale",
+      character_id: 900001,
+      name: "Ember",
+      surname: "Vale",
+      level: 60,
+      ruleset_id: 1,
+      ruleset: "PvP",
+      race_id: 8,
+      race: "Troll",
+      class_id: 3,
+      class: "Hunter",
+      faction: "Horde",
+      gender: "MALE",
+      guild_slug: "copper-owls",
+      guild_name: "Copper Owls",
+      guild_id: 900010,
+      last_login: new Date(profile.last_login_timestamp).toISOString(),
+      equipped_item_level: 57,
+      average_item_level: 59,
+      item_level: 57,
+      gear_score: 57,
+      honorable_kills: 15,
+      pvp_rank: 0,
+      equipment: equipment.equipped_items.map((e) => ({
+        slot: e.slot.type,
+        item_id: e.item.id,
+        name: e.name,
+        level: e.level.value,
+        quality: e.quality.type,
+        inventory_type: e.inventory_type.type,
+      })),
+      last_modified: "date",
+    },
+  );
+});
+it("parses guild and members", () => {
+  const r = parseGuild(guild, roster, null);
+  expect(r.guild).toEqual({
+    slug: "copper-owls",
+    guild_id: 900010,
+    name: "Copper Owls",
+    faction: "Horde",
+    ruleset_id: 1,
+    ruleset: "PvP",
+    member_count: 12,
+    created_at: new Date(guild.created_timestamp).toISOString(),
+    last_modified: null,
+  });
+  expect(r.members[0]).toEqual({
+    character_slug: "ember-vale",
+    name: "Ember",
+    surname: "Vale",
+    level: roster.members[0].character.level,
+    class_id: roster.members[0].character.playable_class.id,
+    race_id: roster.members[0].character.playable_race.id,
+    rank: roster.members[0].rank,
+  });
+});
+it("rejects bad payloads", () => {
+  expect(() => parseCharacter({}, {}, {}, null)).toThrow();
+});
+const item = (slot: string, type: string, level = 60, id = 1) => ({
+  slot: { type: slot },
+  inventory_type: { type },
+  level: { value: level },
+  item: { id },
+  name: "Invented item",
+  quality: { type: "RARE" },
+});
+it("uses the 17 slot weights", () => {
+  const slots = [
+    "HEAD",
+    "NECK",
+    "SHOULDER",
+    "CHEST",
+    "WAIST",
+    "LEGS",
+    "FEET",
+    "WRIST",
+    "HANDS",
+    "FINGER_1",
+    "FINGER_2",
+    "TRINKET_1",
+    "TRINKET_2",
+    "BACK",
+    "MAIN_HAND",
+    "OFF_HAND",
+    "RANGED",
+  ];
+  const types = [
+    "HEAD",
+    "NECK",
+    "SHOULDER",
+    "CHEST",
+    "WAIST",
+    "LEGS",
+    "FEET",
+    "WRIST",
+    "HAND",
+    "FINGER",
+    "FINGER",
+    "TRINKET",
+    "TRINKET",
+    "CLOAK",
+    "WEAPONMAINHAND",
+    "SHIELD",
+    "RANGED",
+  ];
+  // Full kit 17*60/17 and 512*60/512; lone head floor(60/17), floor(44*60/512).
+  expect(
+    gearNumbers(slots.map((s, i) => item(s, types[i], 60, i + 1))),
+  ).toEqual({ item_level: 60, gear_score: 60 });
+  expect(gearNumbers([item("HEAD", "HEAD")])).toEqual({
+    item_level: 3,
+    gear_score: 5,
+  });
+});
+it("an equipped item Blizzard gives no level is kept with none and counts as an empty slot", () => {
+  // Seen 2026-11-17: a common head item (4491) came without `level`, and the whole character failed validation.
+  const items = equipment.equipped_items.map((i) => (i.slot.type === "HEAD" ? { ...i, level: undefined } : i));
+  const row = parseCharacter(profile, { ...equipment, equipped_items: items }, pvp, "date", "ember-vale");
+  expect(row.equipment.find((e) => e.slot === "HEAD")?.level).toBeNull();
+  expect(row.equipment.filter((e) => e.level === null)).toHaveLength(1);
+  // Ranked levels without the head's 51 sum to 924 (the two-hander's 63 fills the off hand): floor(924 / 17) = 54.
+  expect(row.item_level).toBe(54);
+  expect(parseCharacter(profile, equipment, pvp, "date", "ember-vale").item_level).toBe(57);
+  expect(row.gear_score).toBe(gearNumbers(items.filter((i) => i.slot.type !== "HEAD")).gear_score);
+});
+it("two hands, ignored shirt, empty set", () => {
+  expect(
+    gearNumbers([
+      item("MAIN_HAND", "TWOHWEAPON"),
+      item("SHIRT", "BODY", 90, 2),
+    ]),
+  ).toEqual({ item_level: 7, gear_score: 5 });
+  expect(gearNumbers([])).toEqual({ item_level: null, gear_score: null });
+});
+
+it("decodes guild slugs without changing guild display names", () => {
+  for (const slug of ["Zw\u00f6lf-Ritter", "Zw%C3%B6lf-Ritter"])
+    expect(guildSlugFromHref(`https://example.test/guild/${slug}?x=1`)).toBe(
+      "zw\u00f6lf-ritter",
+    );
+  const row = parseCharacter(
+    {
+      ...profile,
+      guild: {
+        ...profile.guild,
+        name: "Zw\u00f6lf Ritter",
+        key: { href: "https://example.test/guild/Zw%C3%B6lf-Ritter" },
+      },
+    },
+    equipment,
+    pvp,
+    null,
+    "ember-vale",
+  );
+  expect(row.guild_name).toBe("Zw\u00f6lf Ritter");
+  expect(row.guild_slug).toBe("zw\u00f6lf-ritter");
+});
+it.each([undefined, null, "", " "])(
+  "skips a profile with surname %s",
+  (surname) => {
+    expect(() =>
+      parseCharacter(
+        { ...profile, surname },
+        equipment,
+        pvp,
+        null,
+        "ember-vale",
+      ),
+    ).toThrow("no_surname");
+  },
+);
+it("keeps the API slug, including Unicode and single words", () => {
+  expect(
+    parseCharacter(
+      { ...profile, slug: "\u00c9mber7" },
+      equipment,
+      pvp,
+      null,
+      "wrong-guess",
+    ).slug,
+  ).toBe("\u00e9mber7");
+});
+it.each(["bad%20slug", "bad--slug", "bad-", "x".repeat(65)])(
+  "skips invalid slug %s",
+  (slug) => {
+    expect(() =>
+      parseCharacter({ ...profile, slug }, equipment, pvp, null, "ember-vale"),
+    ).toThrow("invalid_slug");
+  },
+);
+it("skips individual roster members without a surname or valid slug", () => {
+  const members = [
+    ...roster.members,
+    ...[undefined, null, "", " "].map((surname) => ({
+      ...roster.members[0],
+      character: { ...roster.members[0].character, surname },
+    })),
+    {
+      ...roster.members[0],
+      character: { ...roster.members[0].character, slug: "bad--slug" },
+    },
+  ];
+  const parsed = parseGuild(guild, { members }, null);
+  expect(parsed.members).toHaveLength(2);
+  expect(parsed.skipped).toEqual({ no_surname: 5, invalid_slug: 1 });
+});
+it("every captured inventory type produces a score in its real slot", () => {
+  for (const e of equipment.equipped_items.filter(
+    (e) => !["SHIRT", "TABARD", "AMMO"].includes(e.slot.type),
+  ))
+    expect(gearNumbers([e]).gear_score).not.toBeNull();
+});
+
+it.each([
+  ["HEAD", "HEAD", 5],
+  ["NECK", "NECK", 2],
+  ["SHOULDER", "SHOULDER", 3],
+  ["CHEST", "CHEST", 5],
+  ["WAIST", "WAIST", 3],
+  ["LEGS", "LEGS", 5],
+  ["FEET", "FEET", 3],
+  ["WRIST", "WRIST", 2],
+  ["HANDS", "HAND", 3],
+  ["HAND", "HAND", 3],
+  ["FINGER_1", "FINGER", 2],
+  ["FINGER_2", "FINGER", 2],
+  ["TRINKET_1", "TRINKET", 3],
+  ["TRINKET_2", "TRINKET", 3],
+  ["BACK", "CLOAK", 2],
+  ["MAIN_HAND", "WEAPONMAINHAND", 2],
+  ["OFF_HAND", "SHIELD", 2],
+  ["RANGED", "RANGED", 1],
+] as const)(
+  "maps real slot %s with its hand-computed weight",
+  (slot, type, expected) => {
+    expect(gearNumbers([item(slot, type)])).toEqual({
+      item_level: 3,
+      gear_score: expected,
+    });
+  },
+);
+it.each([
+  ["SHIRT", "BODY"],
+  ["TABARD", "TABARD"],
+  ["AMMO", "AMMO"],
+])("ignores unranked slot %s", (slot, type) => {
+  expect(gearNumbers([item(slot, type)])).toEqual({
+    item_level: null,
+    gear_score: null,
+  });
+});
+
+it("uses the slot for scoring, with the sole two-handed main-hand exception", () => {
+  expect(gearNumbers([item("RANGED", "RELIC")])).toEqual({
+    item_level: 3,
+    gear_score: 1,
+  });
+  expect(gearNumbers([item("RANGED", "UNRECOGNISED")])).toEqual({
+    item_level: 3,
+    gear_score: 1,
+  });
+  expect(gearNumbers([item("HANDS", "RELIC")])).toEqual({
+    item_level: 3,
+    gear_score: 3,
+  });
+  expect(gearNumbers([item("MAIN_HAND", "TWOHWEAPON")])).toEqual({
+    item_level: 7,
+    gear_score: 5,
+  });
+});
+
+// Blizzard's Forever equipment answer of 2026-11-27 (mognu-vrot, EU, links trimmed): no item has `level`, and the
+// profile summary has no equipped or average item level either.
+const liveProfile = { ...profile, equipped_item_level: undefined, average_item_level: undefined };
+// The row the armory stored before: every slot's level from an earlier read.
+const storedLevels: Record<string, number> = {
+  HEAD: 63, NECK: 63, SHOULDER: 65, SHIRT: 1, CHEST: 62, WAIST: 65, LEGS: 66, FEET: 60, WRIST: 61, HANDS: 55,
+  FINGER_1: 65, FINGER_2: 63, TRINKET_1: 63, TRINKET_2: 60, BACK: 65, MAIN_HAND: 66, RANGED: 66, AMMO: 60,
+};
+const stored = {
+  item_level: 61, gear_score: 61.4, equipped_item_level: 62, average_item_level: 62,
+  equipment: noLevel.equipped_items.map((i) => ({ slot: i.slot.type, item_id: i.item.id, level: storedLevels[i.slot.type] })),
+};
+
+it("before: a re-read of the live answer, with nothing kept, has no item level at all", () => {
+  const row = parseCharacter(liveProfile, noLevel, pvp, "date", "ember-vale");
+  expect(row.equipment.every((e) => e.level === null)).toBe(true);
+  expect(row.item_level).toBeNull();
+});
+it("a re-read keeps each item's stored level when the same item is in the same slot, and the numbers from them", () => {
+  const row = parseCharacter(liveProfile, noLevel, pvp, "date", "ember-vale", { stored });
+  expect(row.equipment.find((e) => e.slot === "SHOULDER")?.level).toBe(65);
+  expect(row.equipment.every((e) => e.level !== null)).toBe(true);
+  const withLevels = noLevel.equipped_items.map((i) => ({ ...i, level: { value: storedLevels[i.slot.type] } }));
+  expect({ item_level: row.item_level, gear_score: row.gear_score }).toEqual(gearNumbers(withLevels));
+  expect(row.item_level).toBeGreaterThan(0);
+  // Blizzard's own numbers, absent from the summary now, keep their stored values rather than going blank.
+  expect(row.equipped_item_level).toBe(62);
+  expect(row.average_item_level).toBe(62);
+});
+it("a swapped item takes the game files' level for its id, else none; a level Blizzard sends always wins", () => {
+  const swapped = { ...noLevel, equipped_items: noLevel.equipped_items.map((i) => (i.slot.type === "HEAD" ? { ...i, item: { id: 999001 } } : i)) };
+  const files = (id: number) => (id === 999001 ? 58 : null);
+  expect(parseCharacter(liveProfile, swapped, pvp, "date", "ember-vale", { stored, fileLevel: files }).equipment.find((e) => e.slot === "HEAD")?.level).toBe(58);
+  expect(parseCharacter(liveProfile, swapped, pvp, "date", "ember-vale", { stored }).equipment.find((e) => e.slot === "HEAD")?.level).toBeNull();
+  const sent = { ...noLevel, equipped_items: noLevel.equipped_items.map((i) => (i.slot.type === "SHOULDER" ? { ...i, level: { value: 70 } } : i)) };
+  expect(parseCharacter(liveProfile, sent, pvp, "date", "ember-vale", { stored }).equipment.find((e) => e.slot === "SHOULDER")?.level).toBe(70);
+});
+it("when no level can be found for any item, the stored item level and Gear Score are kept, never written as nothing", () => {
+  const all = { ...noLevel, equipped_items: noLevel.equipped_items.map((i) => ({ ...i, item: { id: i.item.id + 5_000_000 } })) };
+  const row = parseCharacter(liveProfile, all, pvp, "date", "ember-vale", { stored });
+  expect(row.equipment.every((e) => e.level === null)).toBe(true);
+  expect({ item_level: row.item_level, gear_score: row.gear_score }).toEqual({ item_level: 61, gear_score: 61.4 });
+  // A stored row of another shape is ignored, not fatal.
+  expect(parseCharacter(liveProfile, noLevel, pvp, "date", "ember-vale", { stored: { equipment: "broken" } }).item_level).toBeNull();
+});
+it("keeps the tooltip lines Blizzard gives for each equipped item: type, binding, armor, weapon, stats, Equip lines and set", () => {
+  // Three items as Blizzard's Forever API sent them on 2026-11-27 (links trimmed): no item level on any.
+  const row = parseCharacter(profile, tooltipEquipment, pvp, "date", "ember-vale");
+  const mantle = row.equipment.find((e) => e.name === "Beastmaster's Mantle")!;
+  expect(mantle.level).toBeNull();
+  expect(mantle.tip).toEqual({
+    binding: "Binds when picked up", slot: "Shoulder", kind: "Mail", armor: 286,
+    stats: ["+12 Intellect", "+13 Agility", "+18 Stamina"],
+    set: {
+      name: "Beastmaster Armor",
+      pieces: expect.arrayContaining([{ name: "Beastmaster's Treads", equipped: true }, { name: "Beastmaster's Chest", equipped: false }]),
+      bonuses: expect.arrayContaining([{ text: "Set: +8 All Resistances.", count: 2, active: true }]),
+    },
+  });
+  expect(mantle.tip!.set!.pieces).toHaveLength(8);
+  const blade = row.equipment.find((e) => e.slot === "MAIN_HAND")!;
+  expect(blade.tip).toMatchObject({ damage: expect.stringMatching(/^\d+ - \d+ Damage$/), speed: expect.stringMatching(/^Speed \d+\.\d\d$/), dps: expect.stringMatching(/damage per second/) });
+  expect(blade.tip!.bonus_stats!.length).toBeGreaterThan(0);
+  // A hidden subclass (a ring's "Miscellaneous") is not printed, as the game does not.
+  const hidden = parseCharacter(profile, { equipped_items: [{ ...tooltipEquipment.equipped_items[0], is_subclass_hidden: true }] }, pvp, "date", "ember-vale");
+  expect(hidden.equipment[0].tip).not.toHaveProperty("kind");
+  const treads = row.equipment.find((e) => e.name === "Beastmaster's Treads")!;
+  expect(treads.tip!.effects).toEqual(["Equip: Increases damage dealt by your pet by 3%."]);
+});
+it("an item from the old fixture keeps its six fields and no tip; a malformed tooltip field never fails the character", () => {
+  expect(parseCharacter(profile, equipment, pvp, "date", "ember-vale").equipment.every((e) => !("tip" in e))).toBe(true);
+  const odd = tooltipEquipment.equipped_items.map((i) => ({ ...i, stats: "broken", set: { items: 3 } }));
+  const row = parseCharacter(profile, { equipped_items: odd }, pvp, "date", "ember-vale");
+  expect(row.equipment.find((e) => e.name === "Beastmaster's Mantle")!.tip).toEqual({ binding: "Binds when picked up", slot: "Shoulder", kind: "Mail", armor: 286 });
+});

@@ -1,0 +1,141 @@
+// The site on Cloudflare Workers through OpenNext (decision 2026-10-28: move off Vercel before the launch).
+// It serves everloot.app and www.everloot.app (docs/2026-10-28-cloudflare-workers-migration.md, "Switch runbook").
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "everloot-web",
+  // scripts/cf-entry.mjs, copied here by scripts/cf-bundle-files.mjs: OpenNext's worker plus the scheduled jobs.
+  "main": ".open-next/cf-entry.mjs",
+  // The cron routes run as self-requests (scripts/cf-entry.mjs), so the per-request CPU limit applies to them.
+  // Thirty seconds of CPU, the Workers default; cron requests must fit this ceiling too.
+  "limits": { "cpu_ms": 30000 },
+  "routes": [
+    { "pattern": "everloot.app/*", "zone_name": "everloot.app" },
+    { "pattern": "www.everloot.app/*", "zone_name": "everloot.app" }
+  ],
+  // The workers.dev host would serve production with no Access in front of it.
+  "workers_dev": false,
+  // The schedules in src/lib/cf-crons.ts (cf-crons.test.ts holds this list, wrangler.cron.jsonc's and that file's equal).
+  // The cron Worker (wrangler.cron.jsonc) carries the same triggers; EVERLOOT_CRON_WORKER below says which one runs them.
+  "triggers": { "crons": ["*/10 * * * *", "23 * * * *", "7,37 * * * *"] },
+  // Wrangler 4.165 uploads source maps by default; ours passed Cloudflare's 60 MiB cap on 2026-11-26 (deploy
+  // 45818284592: 62,920 KiB, error 10021) and every deploy failed. Before 4.165 none were uploaded.
+  "upload_source_maps": false,
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "everloot-web" }
+  ],
+  // The page cache: pre-built and ISR pages (OpenNext incremental cache), the revalidation queue and the tags
+  // revalidateTag and revalidatePath write.
+  "r2_buckets": [
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "everloot-next-cache" }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }
+  ],
+  "d1_databases": [
+    { "binding": "NEXT_TAG_CACHE_D1", "database_name": "everloot-next-tags", "database_id": "807622c4-4651-476c-b86a-d2cfd41ad59c" },
+    // The knowledge release (lore pages, search, /api/tools, /mcp), one database per release, imported from the SQL
+    // files scripts/cf-release-d1.mjs writes. Placeholder id until the database is created; set
+    // KNOWLEDGE_RELEASE_SHA256 below to the same release, here and in wrangler.cron.jsonc.
+    { "binding": "KNOWLEDGE_D1", "database_name": "everloot-knowledge-2026-11-01", "database_id": "47ac29c7-c9f8-4574-bb31-c27774de1e7e" }
+  ],
+  // Name lookups per address per minute on /search/people (src/app/search/people/route.ts), counted at each
+  // Cloudflare location. The zone's one rate-limiting rule (Free plan) is the /database/* scraper rule.
+  "ratelimits": [
+    { "name": "PEOPLE_SEARCH_LIMIT", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }
+  ],
+  // Repository files the pages read at run time (news, guides, wiki pages), copied into .open-next/repo by
+  // scripts/cf-bundle-files.mjs and uploaded as text modules, so node:fs finds them under /bundle/repo.
+  "find_additional_modules": true,
+  "rules": [
+    { "type": "Text", "globs": ["repo/**/*.md", "repo/**/*.yaml", "repo/**/*.yml", "repo/**/*.json"], "fallthrough": true }
+  ],
+  "vars": {
+    // web/src/lib/platform.ts: trust cf-connecting-ip, and name the environment for analytics.
+    // Workers sets no NODE_ENV, and code that reads it through a variable (secure cookies, the stores' production
+    // checks) would take the development path (runtime audit, 10/28).
+    "NODE_ENV": "production",
+    // OpenNext's revalidation queue retries a page whose background refresh fails (a timeout, a 5xx) up to 6 times with
+    // growing pauses, and each try renders the page again. A page that outlasts the queue's 10 s limit fails every try, so two
+    // tries cost a third of that work, and the next visitor to the stale page starts a fresh attempt anyway.
+    "NEXT_CACHE_DO_QUEUE_MAX_RETRIES": "2",
+    "EVERLOOT_PLATFORM": "cloudflare",
+    "EVERLOOT_DEPLOY_ENV": "production",
+    // Feature switches, as in production. Pages built ahead of time read them during the build too, so
+    // scripts/cf-deploy.mjs passes every var except the *_DIR paths to the build.
+    "EVERLOOT_DATA_GUARD": "1",
+    // The public MCP counts against its own hourly global bucket (5,000), not the uploads' 10,000
+    // (src/lib/intake-quota.ts). Its "mcp" scope is in 20261019120000_data_guard.sql, which production runs.
+    "EVERLOOT_MCP_QUOTA_SCOPE": "mcp",
+    // Forms use their own allowance after 20261030120000_form_quota_scope.sql is applied.
+    "EVERLOOT_FORM_QUOTA_SCOPE": "form",
+    // Market prices get their own hourly global bucket (5,000), so price polls cannot use up the MCP's. Merge only
+    // after 20261104120000_market_quota_scope.sql is applied: before it, the database rejects the "market" scope.
+    "EVERLOOT_MARKET_QUOTA_SCOPE": "market",
+    // The in-game guild directory counts against its own hourly bucket (20,000 global, 200 per address) instead of the
+    // uploads' 10,000. Merge only after 20261203160000_guild_directory_revision.sql is applied (applied 2026-12-04): before
+    // it, the database rejects the "guild-directory" scope.
+    "EVERLOOT_GUILD_DIRECTORY_QUOTA_SCOPE": "guild-directory",
+    "EVERLOOT_MCP_PUBLIC": "1",
+    "EVERLOOT_PLAYER_PAGES": "1",
+    "EVERLOOT_SAVED_BUILDS": "1",
+    "EVERLOOT_GUILDS": "1",
+    // A character's page shows the officers' rank, loot and attendance for that character (owner, 2026-11-06).
+    "EVERLOOT_CHARACTER_GUILD_FACTS": "1",
+    "EVERLOOT_PROFILES": "1",
+    "EVERLOOT_CHAT_WORKSPACE": "1",
+    "EVERLOOT_CHARACTER_LINKS": "1",
+    "EVERLOOT_SHOWCASE": "1",
+    // Armory: a page for every Forever character and guild from the Blizzard API; unset means /armory answers 404 (owner, 2026-11-09).
+    "EVERLOOT_ARMORY": "1",
+    // /search looks up a full "First Surname" nobody stored in Blizzard's character API, US then EU, on the site's
+    // Battle.net client (BNET_CLIENT_ID/SECRET, shared with sign-in); 20/h per address, 300/h site-wide (owner, 2026-11-18).
+    "EVERLOOT_ARMORY_LOOKUP": "1",
+    "EVERLOOT_PRIVATE_SYNC": "1",
+    // Owners can grant private bag and bank counts per linked character, and "Read my linked characters" keys and their
+    // MCP tools read the owner projection. Needs 20261207180000_owner_character_inventory.sql (applied 2026-12-17).
+    "EVERLOOT_CHARACTER_INVENTORY": "1",
+    "EVERLOOT_OWNER_CHARACTER_TOOLS": "1",
+    // ChatGPT and Claude sign in at /mcp/character to read one approved character's item stock (docs/assistant-connections.md).
+    // Needs the inventory switch and 20261217090000_assistant_oauth.sql (applied 2026-12-17).
+    "EVERLOOT_ASSISTANT_OAUTH": "1",
+    "EVERLOOT_BOSS_KILL_SYNC": "1",
+    "EVERLOOT_DUNGEON_PROGRESS": "1",
+    "EVERLOOT_INSTANCE_CLEARS": "1",
+    // Item level and Gear Score boards for linked characters whose owner chose "Rank my gear" (owner, 2026-11-06).
+    "EVERLOOT_LEADERBOARDS": "1",
+    // The cron Worker (wrangler.cron.jsonc) runs the scheduled jobs since 2026-11-20: this Worker's triggers run only
+    // the jobs that stay here (SITE_JOBS in src/lib/cf-crons.ts). Removed, this Worker runs them all again
+    // (docs/OPERATIONS.md, "The cron Worker").
+    "EVERLOOT_CRON_WORKER": "1",
+    // The snapshot cron ends at its heartbeat and the stored-views job (.github/workflows/stored-views.yml) builds the
+    // views, since 2026-11-22. The site never runs the snapshot cron; removed, the cron Worker builds them again (#1354).
+    "EVERLOOT_STORED_VIEWS": "job",
+    // Runs with uploads to fold hand them to the stored-views job, which folds them on a GitHub runner: writing the
+    // corpus means holding all of it, and it outgrew the cron Worker's 128 MB. Removed, the cron Worker folds them (#1354).
+    "EVERLOOT_SNAPSHOT": "job",
+    "NEWS_DIR": "/bundle/repo/kb/news",
+    "GUIDES_DIR": "/bundle/repo/kb/guides",
+    "WIKI_DIR": "/bundle/repo/kb/wiki",
+    "PROTOCOL_SCHEMA_DIR": "/bundle/repo/protocol-schema",
+    // web/src/lib/release.ts serves KNOWLEDGE_D1 only when its release_meta row names this sha256 (the release's
+    // manifest), so a database from another release, or a half-finished import, answers "unavailable".
+    "KNOWLEDGE_RELEASE_SHA256": "6bcd27976d32ce83ccd392e3753d41e2951fcd1004c6a67b3014777eb3861a38"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    // Public search and Ask requests carry user text in the query string.
+    "redact_query_string": true
+  }
+}

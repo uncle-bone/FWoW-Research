@@ -1,0 +1,4 @@
+{
+  "served": "live",
+  "prefixes": { "ptr": "/ptr", "beta": "/beta" }
+}

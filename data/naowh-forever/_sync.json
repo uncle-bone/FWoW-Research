@@ -1,0 +1,3566 @@
+{
+ "branch": "main",
+ "file_count": 888,
+ "files": {
+  ".gitattributes": {
+   "bytes": 169,
+   "sha256": "e1e1e082aff53f0c6bd589a70361ebd281dbe6e9da6ba6befd782eafcf4c2e79"
+  },
+  ".github/CODEOWNERS": {
+   "bytes": 22,
+   "sha256": "6d9a22aff1cf05fb074177a5777b2e21c6d4ce01ffc5387456f339917ec7a578"
+  },
+  ".github/CONTRIBUTING.md": {
+   "bytes": 14623,
+   "sha256": "db740cad313413d2d17406d24af5f5ea23f9bd940cb73d0317373fb5c3334ce0"
+  },
+  ".github/PULL_REQUEST_TEMPLATE.md": {
+   "bytes": 3069,
+   "sha256": "d8ad8aefa13ee1fbba2446c693a68581b368fafb2224cd983454755685f6f9dd"
+  },
+  ".github/STYLE.md": {
+   "bytes": 14437,
+   "sha256": "1c91d17bd1c8a236530d7555b9c151a11a5ff247607df346a6ce1bef1078c190"
+  },
+  ".github/assets/logo.png": {
+   "bytes": 27926,
+   "sha256": "ff34aeedf974e21001ab3d599a6d060299a7693baf15fcf5c9de10f95728b514"
+  },
+  ".github/dependabot.yml": {
+   "bytes": 535,
+   "sha256": "916ca4ce686359daceef18aa33b7d5ca05c5d3e39d427649aed484ae22ab3b6b"
+  },
+  ".github/workflows/badges.yml": {
+   "bytes": 2083,
+   "sha256": "884d8db1fddc3c8959065a0c59920d818768684383c1e6a5da60a60e16876788"
+  },
+  ".github/workflows/checks.yml": {
+   "bytes": 2403,
+   "sha256": "3bbdf60f01d70f28f84db5f3015c0f96e751ec3a76a910afa759c6aaf65fb318"
+  },
+  ".github/workflows/daily-watch.yml": {
+   "bytes": 16358,
+   "sha256": "a2adcffd70acbaa47c0e7c34c32a5912bd2448f42462936f33f6ed952dd1ec14"
+  },
+  ".github/workflows/pr-title.yml": {
+   "bytes": 1652,
+   "sha256": "4b35f3c8d2336462e54f9a9d77891931f703953e7b40d1cffafd1c49c23c913d"
+  },
+  ".github/workflows/release.yml": {
+   "bytes": 9061,
+   "sha256": "648d4d94290c061fb5d0954a7470b7fe19d379fd9c66e9d24b5b5a05314fc0ce"
+  },
+  ".gitignore": {
+   "bytes": 355,
+   "sha256": "7dbe0c5cd11faf41cf5d946fa1941b81cf7d5825bb899f5de9611d6030be5b51"
+  },
+  ".luacheckrc": {
+   "bytes": 13376,
+   "sha256": "c97b728b9070ace8276f40feeec6b10a4e56f1eeb6c8c2eb87358bea0989d595"
+  },
+  ".luarc.json": {
+   "bytes": 474,
+   "sha256": "d1e08f0317969d7bef4746277487bbd280af955bdff6ff76fc184996245e4ac4"
+  },
+  ".pkgmeta": {
+   "bytes": 2070,
+   "sha256": "19e31b9b3708a4af3e9871ff769ddc7ffc91ace8e7ee4be402526122dfeddbd9"
+  },
+  ".pre-commit-config.yaml": {
+   "bytes": 2119,
+   "sha256": "4b79bb5a234c7e31ee583acbc9ee4babe7adbb258cdaba1e69ac2a80afc2663a"
+  },
+  "Bindings.xml": {
+   "bytes": 1288,
+   "sha256": "033a358731e5ec94261998fe22bc338832994b97b270a68ca9e727aefd5b800b"
+  },
+  "CHANGELOG.md": {
+   "bytes": 191156,
+   "sha256": "322335ded9902acdf9fcdc715a3ff1dee927687a006398c88a68c2a3510b4e46"
+  },
+  "Core/AlertStack.lua": {
+   "bytes": 3268,
+   "sha256": "c92aa6fcff8b24811dcfa29efaa50a7721b31dfcf40ee10d61576dddf02b634a"
+  },
+  "Core/Badges/Badges.lua": {
+   "bytes": 32824,
+   "sha256": "f7167f7f21586fa8e9cce7370a8f2adb0eb2ebc07ae63d82f901c85f2a4827b4"
+  },
+  "Core/Badges/Badges.xml": {
+   "bytes": 238,
+   "sha256": "6b8ceaf4fcb2d0811692fd83bed0413091324ae64ff7d6ef1beb15c092e7c86c"
+  },
+  "Core/Badges/Media/BadgeDeveloperChat.tga": {
+   "bytes": 16428,
+   "sha256": "5fbec968fa15d49c40100d74eeb7b13dc1b6cc3e46b971732101150f8b437021"
+  },
+  "Core/Badges/Media/BadgeDeveloperLarge.tga": {
+   "bytes": 65580,
+   "sha256": "d09fcbec2d47cc98dc4c6003afcab29b73b609d569b1d6a5f94181130e9839f3"
+  },
+  "Core/Badges/Media/BadgeEllesmereChat.tga": {
+   "bytes": 16428,
+   "sha256": "2ee98c2ba7d64ab005d0f2f06be75b2260b12a23ca2d55b357721236e0e1841a"
+  },
+  "Core/Badges/Media/BadgeEllesmereLarge.tga": {
+   "bytes": 65580,
+   "sha256": "6ef76c9c5092c20c7b6d1f3cc076d2b8ebb1b1e2cb8f728dea7ad438b9beb2fa"
+  },
+  "Core/Badges/Media/BadgeLegendaryChat.tga": {
+   "bytes": 16428,
+   "sha256": "6ca82e58222cba8fb50986344b84f89f4236b69d33ab786851ff5a3278af05b3"
+  },
+  "Core/Badges/Media/BadgeLegendaryLarge.tga": {
+   "bytes": 65580,
+   "sha256": "d9238304f6bd01a5b76c45fbd692481e7080260e23b349ae8671577050def4de"
+  },
+  "Core/Badges/Media/BadgeModeratorChat.tga": {
+   "bytes": 16428,
+   "sha256": "7329df29b8c2971bd7b1a1d3e9247f319aca3cf5ddf0df7120573019fb4183ad"
+  },
+  "Core/Badges/Media/BadgeModeratorLarge.tga": {
+   "bytes": 65580,
+   "sha256": "2ae92cffa30b789e6b5ceed59ea28c10618e62d647a394665a5f2bc4a6044954"
+  },
+  "Core/Badges/Media/BadgeNaowhChat.tga": {
+   "bytes": 16428,
+   "sha256": "a59a1d0e3e7ffae0718262b4b62aec18fe1d305755a93a1f849b8a4c7709bb74"
+  },
+  "Core/Badges/Media/BadgeNaowhLarge.tga": {
+   "bytes": 65580,
+   "sha256": "57fe5c17fc3fd043137e65df9d15fbca3596405b1d12abd60ebb7f960401c90b"
+  },
+  "Core/Badges/Patrons.lua": {
+   "bytes": 146,
+   "sha256": "c38ca66015a322908a957c66f2d81240168a600379a8e74354e1453ae8b26065"
+  },
+  "Core/Badges/README.md": {
+   "bytes": 3835,
+   "sha256": "e76c11da23eb1917ae4ad57b54d5489a62ab9a19cf74ed5fabd382f14bb6ab3a"
+  },
+  "Core/Badges/Staff.lua": {
+   "bytes": 380,
+   "sha256": "2dbcb22b37c33c5146f0c56b9c98c7bea79cd3e5544288bae13791c56abefb54"
+  },
+  "Core/Commands.lua": {
+   "bytes": 6308,
+   "sha256": "a68d0ca60062e2831dc223cf0d9ab8defab85ca8b4fa0ae4b89155b1c70c259c"
+  },
+  "Core/Core.lua": {
+   "bytes": 53830,
+   "sha256": "886d6e0b1679cf1534c34cbf9a4f48cf0b250357cc3cc46cef478fb1b4c1dbfe"
+  },
+  "Core/Core.xml": {
+   "bytes": 332,
+   "sha256": "4fb1cf0af47549d06efd4b531ba4b4363f3d13d356fd590a286772a34f8bb5c5"
+  },
+  "Core/Features.lua": {
+   "bytes": 5384,
+   "sha256": "48aad782e5b3127722a955a6ac64a55a93b1ae459564be241cba368ff4e5ae63"
+  },
+  "Core/Integrations/RestedXP/Media/rxp_arrow.tga": {
+   "bytes": 65554,
+   "sha256": "8f4ad96414e4f580e0f7e79ec82da8587406a7795f73b4d898838a5468f6230e"
+  },
+  "Core/Integrations/RestedXP/Media/rxp_arrow_glow.tga": {
+   "bytes": 65554,
+   "sha256": "496aaa6fcb6db54277f4e356470d50886100766b73bf1ada0067ac293d3a3f86"
+  },
+  "Core/Integrations/RestedXP/Media/rxp_arrow_wide.tga": {
+   "bytes": 65554,
+   "sha256": "a1d9ea55daddedd7b0b66ec32e1f953610326fe9e95eab0fc3f036832c5ad1ee"
+  },
+  "Core/Integrations/RestedXP/Media/rxp_arrow_wide_glow.tga": {
+   "bytes": 65554,
+   "sha256": "d01039a5b150f7d2e958eb42e714f1ac28f04c0d36f776c91db0e4e0ec55953f"
+  },
+  "Core/Integrations/RestedXP/Media/rxp_frame.tga": {
+   "bytes": 32786,
+   "sha256": "982864f0ced19a03638bd921a0e590e9e91d6ce0c6814734c2024bbcab0ebf8a"
+  },
+  "Core/Integrations/RestedXP/Media/rxp_grip.tga": {
+   "bytes": 16402,
+   "sha256": "b87144ffb7bf31f7a70348de89e6024419271e1b6a59a4390348e9ad2fdaaad7"
+  },
+  "Core/Integrations/RestedXP/README.md": {
+   "bytes": 2773,
+   "sha256": "5d66ffc9973ec990bf678a8c6978c757eb4d2cc55a5a607e07055aa7c0939150"
+  },
+  "Core/Integrations/RestedXP/RestedXP.xml": {
+   "bytes": 151,
+   "sha256": "d074199245070636afde1d0325e5ca5ec418e6174243dd183f3a3b6e426cbf3b"
+  },
+  "Core/Integrations/RestedXP/Themes.lua": {
+   "bytes": 19113,
+   "sha256": "ef07fdff9b99122e3f74e0e49fe68b2915d2a7e978093bd33c1391f8629c12e7"
+  },
+  "Core/Locales/README.md": {
+   "bytes": 1168,
+   "sha256": "2047c98d9471c04b66923a1406c4d0bbe25e5d407368b27a2c9cd5fead3dd64b"
+  },
+  "Core/Locales/deDE.lua": {
+   "bytes": 815,
+   "sha256": "4066e8c01ee610f135392897ab4434f275354316387667a030f226f369e5d707"
+  },
+  "Core/Locales/enUS.lua": {
+   "bytes": 581,
+   "sha256": "5f287d133c8627a47abfdefa13adc07b27da37b2d0c61da41538c930b0d6bf3b"
+  },
+  "Core/Locales/ruRU.lua": {
+   "bytes": 1060,
+   "sha256": "bc1cedf1da42a08178851f72701da8e13b066397e27a8732a543a785622b7d45"
+  },
+  "Core/Media/BrandLogo.tga": {
+   "bytes": 524332,
+   "sha256": "9f11adb0c2ac23f07e045c854d099fb5cc0733ab07dcaa2aa9d2f3a1956cc3a8"
+  },
+  "Core/Media/Campfire.tga": {
+   "bytes": 1048620,
+   "sha256": "269bd0dad37c7d3ea41eeba51c171356dc2200c3e7e3ad17ce82a9bc3279fafa"
+  },
+  "Core/Media/Fonts/JetBrainsMono-OFL.txt": {
+   "bytes": 4398,
+   "sha256": "60d55f23c6ce05a81099a762cb67ca2c9b6ea251c7912720998b4c89ebfd4faa"
+  },
+  "Core/Media/Fonts/JetBrainsMonoNL-Regular.ttf": {
+   "bytes": 208576,
+   "sha256": "fb3b2575d7b0657359707993288f12a7360344d39387bb26050e276d61f6bd2a"
+  },
+  "Core/Media/Fonts/Naowh.ttf": {
+   "bytes": 89592,
+   "sha256": "5c8fb4a5015f4744262754d00e11d424462f3644f38ec1c15c80bf8529d9ab18"
+  },
+  "Core/Media/Links/discord.tga": {
+   "bytes": 16428,
+   "sha256": "411084efbb80f127120094b807dd0cf5d307149db19287caffc2d0c5310119e4"
+  },
+  "Core/Media/Links/github.tga": {
+   "bytes": 16428,
+   "sha256": "6b653a3240de79ca1bf89b28d6ddd1acf773452c46ce061ad1efd0452b63f980"
+  },
+  "Core/Media/Links/website.tga": {
+   "bytes": 16428,
+   "sha256": "5c6f95719d095c5debbc6fd347e616a4da4582d8084ed28d384c78be1811d5c1"
+  },
+  "Core/Media/LogoAddon.tga": {
+   "bytes": 262188,
+   "sha256": "6ccb63625bf21dcd55b4cd42cf0cc98514060c8d5bc157f017b72f6f70d679ec"
+  },
+  "Core/Media/LogoSmall.tga": {
+   "bytes": 2748,
+   "sha256": "97953cd0e4b5b2dfb3e64387414cf5a737b287d0295d8040db40bde671184c97"
+  },
+  "Core/Media/NaowhGradient.tga": {
+   "bytes": 32812,
+   "sha256": "4a3c35a74d0ea6c49b7c028d39fa8ab969097d39617f33799b53fa12ecedcebe"
+  },
+  "Core/Media/Navigation/aura.tga": {
+   "bytes": 16402,
+   "sha256": "c52d95d6574cbb1063a696f9aaa7a028bbcfda84abda063d813d3b4a0d8d76f7"
+  },
+  "Core/Media/Navigation/bars.tga": {
+   "bytes": 16402,
+   "sha256": "913c9c86d950f1ab75d69442d959fe5603bc202de34ebe0d8b4647e91f2c0c0a"
+  },
+  "Core/Media/Navigation/bell.tga": {
+   "bytes": 16402,
+   "sha256": "581ae47697b0cb463d2798b94d84956d0c371249e413f9911be7a1da2a52f987"
+  },
+  "Core/Media/Navigation/checklist.tga": {
+   "bytes": 16402,
+   "sha256": "9bcb87dc599182db71bfa57bb7695a470483d1db99a9518e6f29232f558c5be8"
+  },
+  "Core/Media/Navigation/compass.tga": {
+   "bytes": 16402,
+   "sha256": "e66a1af910f0710a2d3597533d149ee75ee6de63a676cbeb4bb8a1ef33d65021"
+  },
+  "Core/Media/Navigation/grid.tga": {
+   "bytes": 16402,
+   "sha256": "4495991e72720db80ac56b29a0d47a3ddf74cddee8fde3dfb1a9c9ba93f1ab51"
+  },
+  "Core/Media/Navigation/group.tga": {
+   "bytes": 16428,
+   "sha256": "ddb6564c0ed32fd7695c2dfa480c5247bd04ad9a5d7a9a6a2be69e6a17ab1018"
+  },
+  "Core/Media/Navigation/hammer.tga": {
+   "bytes": 16402,
+   "sha256": "9d57485d85bcecee007c1a93b44e480474ebf5e6e39f8ec37a21683dc7447221"
+  },
+  "Core/Media/Navigation/heart.tga": {
+   "bytes": 16428,
+   "sha256": "4f2d88f63001fb9916efbed5afd638aa2b3025702159058a8f1d1ab44162d14d"
+  },
+  "Core/Media/Navigation/infinity.tga": {
+   "bytes": 16402,
+   "sha256": "68e06ddc10bbe2c033d7598ba26b5073e75a653fafa82222e4527c8ec750f822"
+  },
+  "Core/Media/Navigation/map.tga": {
+   "bytes": 16402,
+   "sha256": "3ad73ada233d1614245b414de821024ab7b367d0cc989a8bcecce6b084245ab2"
+  },
+  "Core/Media/Navigation/notes.tga": {
+   "bytes": 16402,
+   "sha256": "58720355952f48029016b3b241523212f56a4081176069a237215f78f2e25a2c"
+  },
+  "Core/Media/Navigation/pen.tga": {
+   "bytes": 16402,
+   "sha256": "ba34380de4c1a699e0e9f48fba307761c8b68a714a88d315f6d6365f669e39b7"
+  },
+  "Core/Media/Navigation/person.tga": {
+   "bytes": 16402,
+   "sha256": "84281f4b1fc6cabbdfb53e4dcba60a13a5dfbbcb5f1073344d15d3b604a632fb"
+  },
+  "Core/Media/Navigation/search.tga": {
+   "bytes": 16402,
+   "sha256": "e69d59662d4c7a4b6af0a5ca185e551b23c7eeb159b693e3dd533ac01e022dcb"
+  },
+  "Core/Media/Navigation/settings.tga": {
+   "bytes": 16402,
+   "sha256": "4b7c85b5050663844040bf8280d7a446441320aee8781a2b661da084b4d93477"
+  },
+  "Core/Media/Navigation/shield.tga": {
+   "bytes": 16402,
+   "sha256": "e04f5377e53cb5198eb006b0b5333fa237341a698fe6c47d6c8626348efd049c"
+  },
+  "Core/Media/Navigation/spark.tga": {
+   "bytes": 16402,
+   "sha256": "834145018b6fa948ab6d51b048eb0e345f50a025c29c5b6801f41e703b2c798e"
+  },
+  "Core/Media/Navigation/swords.tga": {
+   "bytes": 16402,
+   "sha256": "2f6ef81082ef74c131f225abd246584ed4706cbd591bdea5c6464be8b84936ae"
+  },
+  "Core/Media/Navigation/trophy.tga": {
+   "bytes": 16402,
+   "sha256": "3abdd55c813255edbcf2817bc54cbf4eceb6332af45a97798153148b4d6beed0"
+  },
+  "Core/Media/Navigation/window.tga": {
+   "bytes": 16402,
+   "sha256": "5f0315d84e5c2a0d205d15417312c654a5607c985dd5b67f2e68be8ebfaa7c1a"
+  },
+  "Core/Media/Voice/README.md": {
+   "bytes": 1180,
+   "sha256": "87189808e7355e21289b6b2fef7a8a5341d7b143205c414509e28f6f36a69a93"
+  },
+  "Core/Media/Voice/combat.ogg": {
+   "bytes": 8087,
+   "sha256": "ee3ea572c7b30feddaf5d986076299427ccfb32d59c376b01109f7f10e55c356"
+  },
+  "Core/Media/Voice/dispel-me.ogg": {
+   "bytes": 8512,
+   "sha256": "a389f5433727c05a5fadcf1bdfdeff6a59994d8e75bf2e8a53835fda4d31cc99"
+  },
+  "Core/Media/Voice/move-out.ogg": {
+   "bytes": 7826,
+   "sha256": "2150b3a1c0b0faa43339f8b102aaccebc947f6ff0050f6a0f2f9649a4de37d6c"
+  },
+  "Core/Media/Voice/safe.ogg": {
+   "bytes": 7536,
+   "sha256": "483d123aa548da1ae70e7fc613c87a2917eb3c9db8da96a634b15dc29db6e3c6"
+  },
+  "Core/Media/Voice/shadowmeld-preview.ogg": {
+   "bytes": 9912,
+   "sha256": "ba8cd2f17c6fb2391449abe0af50a07becf64f102c7174b8af17c9f68266e008"
+  },
+  "Core/Media/Voice/shadowmeld-ready.ogg": {
+   "bytes": 9912,
+   "sha256": "ba8cd2f17c6fb2391449abe0af50a07becf64f102c7174b8af17c9f68266e008"
+  },
+  "Core/Media/Voice/stoneform-preview.ogg": {
+   "bytes": 12956,
+   "sha256": "cd29e6c4c6e3ad378c0debdf389c2793bb3526d5522fafcf926fa3980f85b183"
+  },
+  "Core/Media/Voice/stoneform-ready.ogg": {
+   "bytes": 12956,
+   "sha256": "cd29e6c4c6e3ad378c0debdf389c2793bb3526d5522fafcf926fa3980f85b183"
+  },
+  "Core/Media/Voice/use-a-defensive.ogg": {
+   "bytes": 10235,
+   "sha256": "5aa73bab5bf2bcfae8b233337ed7193a3a78346c91ea4bdaebc8499ad9e88533"
+  },
+  "Core/Media/align_across.tga": {
+   "bytes": 16402,
+   "sha256": "58439216fdd37e1b3947f18cff762960ad43999a596bdd6e68e55f9bf06f7942"
+  },
+  "Core/Media/align_bottom.tga": {
+   "bytes": 16402,
+   "sha256": "5e7157f5e1a6624e609ca271e7ee9b5cf1c69beb4f78f35edacdb0983ea6b11b"
+  },
+  "Core/Media/align_down.tga": {
+   "bytes": 16402,
+   "sha256": "74ef5f6a21be5209ad556d0daf741181c2d5f977f622268c0ac538ff06c68b44"
+  },
+  "Core/Media/align_hcenter.tga": {
+   "bytes": 16402,
+   "sha256": "17c4e8d015f1f46b7c29493d1c387bbe8365e383666d240eb0bfd61e055aa22c"
+  },
+  "Core/Media/align_left.tga": {
+   "bytes": 16402,
+   "sha256": "6feb491c608896ef409ae1838397da93f880667820c1dafad926f53ae4e83783"
+  },
+  "Core/Media/align_right.tga": {
+   "bytes": 16402,
+   "sha256": "93a260e36ef16f2eb9f9eba5f58502c8c2c5bcf3650bb166373381c906283fff"
+  },
+  "Core/Media/align_top.tga": {
+   "bytes": 16402,
+   "sha256": "a54b548639e7e788fad8fd13629ca58f4fd55fd3747b802370b3475d18d984d2"
+  },
+  "Core/Media/align_vcenter.tga": {
+   "bytes": 16402,
+   "sha256": "c9873b55faa7a9872089edf80f4a08ad5dba6b5518955402424e47a712fdd330"
+  },
+  "Core/Media/bag.tga": {
+   "bytes": 16402,
+   "sha256": "faca8d94f33bd2cad84bd524c6298d05b9dd2fd93a20bee317b72b594c4677fa"
+  },
+  "Core/Media/chain.tga": {
+   "bytes": 16402,
+   "sha256": "46c03dbe4ce80c49ebc7ddf1a8c8f8a51846a6e2847337f6b28d20bdde0c17fd"
+  },
+  "Core/Media/check.tga": {
+   "bytes": 16402,
+   "sha256": "8cd046b6b9ab32e928053c5983504ea59f35aa90cad110fbfd65b95ff52632f5"
+  },
+  "Core/Media/chevron.tga": {
+   "bytes": 16402,
+   "sha256": "b6a6a89ca191a99fa88d920d38636f0c3005326e7878eef9545fe7cc219ae89e"
+  },
+  "Core/Media/chevron_up.tga": {
+   "bytes": 16402,
+   "sha256": "dbe392aa5040f09580c3176cfe42c03b714aaf4b2002a6d4b6b30b8c2a4bee0e"
+  },
+  "Core/Media/circle_half.tga": {
+   "bytes": 262162,
+   "sha256": "97ebadf141c85fc621be0e94e1c14616dbe38a13b206b59e376369ddb2bf6448"
+  },
+  "Core/Media/circle_hole.tga": {
+   "bytes": 262162,
+   "sha256": "55db273f1f6abfcca06a93322508a17822df49335c74c1e430cedd8ae259e599"
+  },
+  "Core/Media/circle_mask.tga": {
+   "bytes": 65554,
+   "sha256": "74eecbf512bf941f8b97360b55aa92f53ed114b5e524baf8c34a0da769baa839"
+  },
+  "Core/Media/circle_ring.tga": {
+   "bytes": 65554,
+   "sha256": "a9ea45d36eb107cec34a4349168a64c95031a66f0eaf9a56883c62f97c28602a"
+  },
+  "Core/Media/cog.tga": {
+   "bytes": 16402,
+   "sha256": "afe20bbfa850db03c9352194bdba3567b7be18f169a34b3abf49fbf3b2abd84a"
+  },
+  "Core/Media/cross.tga": {
+   "bytes": 16402,
+   "sha256": "3d29170919452fc3e80ca2fb1b37a2e53ad0b2a3886961a1629140d0746e4a9c"
+  },
+  "Core/Media/elbow.tga": {
+   "bytes": 274,
+   "sha256": "d38e85d90ec449d7cda4a5cf16235d9083bd8249fb95905f89895844ddcb5174"
+  },
+  "Core/Media/export.tga": {
+   "bytes": 16402,
+   "sha256": "30c0bc5dbfadb5fd09aa3df5d8caaba7e460d2117e0fef0cae0ee701f188c4b2"
+  },
+  "Core/Media/eye.tga": {
+   "bytes": 16402,
+   "sha256": "00fcc574371d205418c5cdf6ad37d944bbae8049653a663c0af3eb190d6ecde6"
+  },
+  "Core/Media/eye_off.tga": {
+   "bytes": 16402,
+   "sha256": "8214e54f98a3c4b5af8ba698da23f48b8e4d7ee3b78dd168b58f07e88c1e99aa"
+  },
+  "Core/Media/funnel.tga": {
+   "bytes": 16402,
+   "sha256": "db4aaf404570c40de219d1c15c8698a73289c4138c7a57df9e8591c62b0d1c3b"
+  },
+  "Core/Media/hanger.tga": {
+   "bytes": 16402,
+   "sha256": "f456b00a022fae41fab6def21eee238bdb071e67a89bc14e06605b84fbaabcf5"
+  },
+  "Core/Media/icon.tga": {
+   "bytes": 16402,
+   "sha256": "1f9d1113a56ceb0a757ebd45e8be1d1f463874d060dcdf4daadee79882084cf2"
+  },
+  "Core/Media/import.tga": {
+   "bytes": 16402,
+   "sha256": "31ce1fd20526ed13364df0250562c3755c146c0b986416091284619d2e4eedef"
+  },
+  "Core/Media/infinity.tga": {
+   "bytes": 2066,
+   "sha256": "487e2f493804238253c7064b67493c0893e3c7267fa34a5e21127fd4e8d65d60"
+  },
+  "Core/Media/infinity_outlined.tga": {
+   "bytes": 2066,
+   "sha256": "0071977e0644d0851e3a48c3a0eda870082048541619d03cbb7e88482f996fb5"
+  },
+  "Core/Media/info.tga": {
+   "bytes": 16402,
+   "sha256": "f196fb4b69afdf13b82cebc489fdb4019b421e27cb6c25347c7761d544922020"
+  },
+  "Core/Media/lock.tga": {
+   "bytes": 16402,
+   "sha256": "75eba94ab871a3b93ba3726de87f438d233e9541f167397a1fb3e66730552b21"
+  },
+  "Core/Media/opacity.tga": {
+   "bytes": 16402,
+   "sha256": "f0a356cc12d2bb4d5b8dd7a7b958dab04aa0c7bfebb96ffba2fe40fb3d242823"
+  },
+  "Core/Media/pause.tga": {
+   "bytes": 16402,
+   "sha256": "2a557c3eb3c2431c6fb0139aaab42b95c2069c3818f13673210e22e61eca7ddc"
+  },
+  "Core/Media/people.tga": {
+   "bytes": 16402,
+   "sha256": "dd569d8ea477571b0c017a4d784bbc35c0009c9b89ca4cd433068326f6328ab8"
+  },
+  "Core/Media/pin.tga": {
+   "bytes": 16402,
+   "sha256": "2082d1b94e1af5a5705c97a1e1486cfab62ea71f7224923df748aa3265afd3ca"
+  },
+  "Core/Media/play.tga": {
+   "bytes": 16402,
+   "sha256": "40414f8d7ce9d442ea13e8c463e26989208f536a3497011f3165521a1bcf03ac"
+  },
+  "Core/Media/plus.tga": {
+   "bytes": 16402,
+   "sha256": "61a7772362df2a1d57d695887ed8ee258403ffac88fed77a4c08223503e0eb55"
+  },
+  "Core/Media/reset.tga": {
+   "bytes": 16402,
+   "sha256": "b09f927fc213121fbedcd8b63f07e79b21ccb485e45fc18b640e1198653edc70"
+  },
+  "Core/Media/scales.tga": {
+   "bytes": 16402,
+   "sha256": "2953631cad0a81739065d8ae3098c736454fbaec1fbc18cadda703ec659c67b3"
+  },
+  "Core/Media/sidebar_hidden.tga": {
+   "bytes": 16402,
+   "sha256": "d7105b9ff9e85ace33c9d7e6e82e494cae7d7544eed84620087b2c81ae69e231"
+  },
+  "Core/Media/sidebar_shown.tga": {
+   "bytes": 16402,
+   "sha256": "aad3c54fb252f1cb0618f85e6cd763129e5e3d60bd693a3ac28f80bd86e32a0f"
+  },
+  "Core/Media/skull.tga": {
+   "bytes": 16402,
+   "sha256": "042bb2dcb03ffc7ea51372766728d70c32ce467c36779a72176139d3a1d6dcca"
+  },
+  "Core/Media/soft_shade.tga": {
+   "bytes": 16402,
+   "sha256": "4a5038c09a373f37fa99c490e7c63a9dd1970773bcdac9e25df8713f2120bd05"
+  },
+  "Core/Media/speaker.tga": {
+   "bytes": 16402,
+   "sha256": "d5a5d5242565e33f5a3ebfc6bc7732bbc7978b2c5655ce1e2ac8716eb7760fbd"
+  },
+  "Core/Media/star.tga": {
+   "bytes": 16402,
+   "sha256": "ab0fba97d4c211aba8c40e906a31b0055c7862137409f5de85289666f5e10298"
+  },
+  "Core/Media/swords.tga": {
+   "bytes": 16402,
+   "sha256": "d96f7e70dca1fd70d00ba9251832c0f2c9909c871f2095d127629bae789912c4"
+  },
+  "Core/Media/toggle_knob.tga": {
+   "bytes": 16402,
+   "sha256": "60b3e59eaefd986e92d0716931afb64e87418f82d4f2dae53465dd892b9440f8"
+  },
+  "Core/Media/toggle_track.tga": {
+   "bytes": 32786,
+   "sha256": "ccee3c91ca5c2932fc9b83c00708c4db87a7bf64444c63f058aba6475101ccde"
+  },
+  "Core/Media/wand.tga": {
+   "bytes": 16402,
+   "sha256": "a07694cb62d84e86fe05619da51aea234a1d1df95ee28fc724ba1e0f145e911b"
+  },
+  "Core/Media/waypoint_diamond.tga": {
+   "bytes": 65554,
+   "sha256": "89265750b81bf2d87348b0f19a775167df0f131a137b2a716adace70e12a342d"
+  },
+  "Core/Media/waypoint_diamond_ring.tga": {
+   "bytes": 65554,
+   "sha256": "f7061c20012c68198ead4f23edcb03d19b4bc6450d6b8661261f871eba4a6881"
+  },
+  "Core/Media/waypoint_hex.tga": {
+   "bytes": 65554,
+   "sha256": "c5fc9ffffcf3e011eae9bf735cc128c53799067b775123ec665c38d25b31dd14"
+  },
+  "Core/Media/waypoint_hex_ring.tga": {
+   "bytes": 65554,
+   "sha256": "804ef7c788938dd15516f2e254151ce511a3eb18a738a350815b990ab7e859e7"
+  },
+  "Core/Onboarding/FirstLogin.lua": {
+   "bytes": 1931,
+   "sha256": "038dbeaffb43b94e02d1cc3983c9d691f404b2b51fab85067c5609749fff8539"
+  },
+  "Core/Onboarding/Media/Setup/back.tga": {
+   "bytes": 16402,
+   "sha256": "4b73700c15a7e635b92b898dbb318107e4485055cf06ee04d6e2df5e0b7a4bdb"
+  },
+  "Core/Onboarding/Media/Setup/changes.tga": {
+   "bytes": 16402,
+   "sha256": "e9365cd30adc3c7ed5a16443453dfa51079f34e9f2e0ebd4fc89d8e9bac51b2b"
+  },
+  "Core/Onboarding/Media/Setup/essentials.tga": {
+   "bytes": 16402,
+   "sha256": "71ce330d4127a178a7307ca9f2a0f0daa52c62909d7a6ac20e6fe0a89380d3f7"
+  },
+  "Core/Onboarding/Media/Setup/everything.tga": {
+   "bytes": 16402,
+   "sha256": "cadba7620c8af41ab87b96cbcbe66e3c5a67560270ef16c1c3342616df3ddbc1"
+  },
+  "Core/Onboarding/Media/Setup/interface.tga": {
+   "bytes": 16402,
+   "sha256": "78bc19c81fa9abf568266cfeae8c69266a3d2dcc13087466778171de9b170339"
+  },
+  "Core/Onboarding/Media/Setup/next.tga": {
+   "bytes": 16402,
+   "sha256": "d18c21731a0dc2c5f3224579aea1a6425559a5b6687c33f5f36da85b564ab374"
+  },
+  "Core/Onboarding/Media/Setup/none.tga": {
+   "bytes": 16402,
+   "sha256": "8841911bd5eaba3edc1e1996b754aa2bb21d93f3cf91e433a0f2e680d25643bb"
+  },
+  "Core/Onboarding/Media/Setup/purist.tga": {
+   "bytes": 16402,
+   "sha256": "b5902b85c016629268212b324580a2f9a5a05786cd91eda4b164ec97b8f1bfdc"
+  },
+  "Core/Onboarding/Media/Setup/questions.tga": {
+   "bytes": 16402,
+   "sha256": "c8520d14a31944219a301bb86a6780367c28d2a4decaee3d0df855355cd20f88"
+  },
+  "Core/Onboarding/Media/Setup/review.tga": {
+   "bytes": 16402,
+   "sha256": "d928c5df731ca1c83a18b6d57e63e233af7486e05de05e2534c11451a75a84b6"
+  },
+  "Core/Onboarding/Media/Setup/undo.tga": {
+   "bytes": 16402,
+   "sha256": "025651bd8776e054b774c68fc3d043c2d3b6d54ce8b3bb3572bcc19a4775fdfd"
+  },
+  "Core/Onboarding/Media/glow_dot.tga": {
+   "bytes": 16402,
+   "sha256": "ac8e9b0216ac6a4c8f9065f9767a564755ff2ef5336e384a5b735435ed07e4ad"
+  },
+  "Core/Onboarding/Media/infinity_track.tga": {
+   "bytes": 131090,
+   "sha256": "f4e6dfc890624e12d8bd2dffe3dcaf1463b7390ae0f6fa7b0971e4545bf59d6b"
+  },
+  "Core/Onboarding/Setup.lua": {
+   "bytes": 11709,
+   "sha256": "bbad3f3d0caf66ff35772fd3ebbe37d47e06df797a8a43ceb578861b0ff03898"
+  },
+  "Core/Onboarding/SetupWindow.lua": {
+   "bytes": 37347,
+   "sha256": "3736c10b048b3ff4fb95af533082ccc188480123899786c38cec6cb13d32db39"
+  },
+  "Core/Options.xml": {
+   "bytes": 1002,
+   "sha256": "9290b5cb257be2066b2fac686dabfb34706e59d301cb83798475774224e8730c"
+  },
+  "Core/Options/GameMenu.lua": {
+   "bytes": 2440,
+   "sha256": "4168d0c99031fca028269f1531b826eb2aadbfb50af1d80b4edd0b7835542640"
+  },
+  "Core/Options/Launchers.lua": {
+   "bytes": 2889,
+   "sha256": "070d96d67234b69a077054447ae0c70b5395111c215b104ef71edf78395d3fdd"
+  },
+  "Core/Options/Modules.lua": {
+   "bytes": 14418,
+   "sha256": "bf91935a9869c1281d862b6b0fda79bbca656447cd2d7fdd4a95db4c87161e4b"
+  },
+  "Core/Options/ProfilesPage.lua": {
+   "bytes": 24620,
+   "sha256": "a18a32300b9ff28ee2406e96a1e7e3f6204bcab2abb75a8b8ee06b55b9853f06"
+  },
+  "Core/Options/Search.lua": {
+   "bytes": 6669,
+   "sha256": "fca9048c4fe408439a85c404439d403d479234bf9eb15172554de4847ffdfa69"
+  },
+  "Core/Options/SettingsPage.lua": {
+   "bytes": 18361,
+   "sha256": "b99711f020f486bd576114b9b9ef5df05d31966e7719e39b8e89cca8e69af11e"
+  },
+  "Core/Options/Widgets.lua": {
+   "bytes": 60882,
+   "sha256": "ed050d3a17a349becb38348a13b82f602817704171aaacd29dd331e13964c62a"
+  },
+  "Core/Options/Window.lua": {
+   "bytes": 39628,
+   "sha256": "2ece8e6cfe63aedb731630c9a2fc45863d8aebd9db387731a9b964a33b964e5d"
+  },
+  "Core/Pages.xml": {
+   "bytes": 403,
+   "sha256": "a85104f6b3fe98d4c07d3d8b0eb599f5df9f12cf0feb245a01eca619c1a61349"
+  },
+  "Core/Pages/Credits.lua": {
+   "bytes": 10222,
+   "sha256": "40ef3cb6f75fdbd3b0d6afa884308537c4157ca1306fe89f6662198ed0c54a83"
+  },
+  "Core/Pages/PatchNotes.lua": {
+   "bytes": 15686,
+   "sha256": "fe96d840ecc7a67a7e4cdf423f44d5cce4c9fdafd1dd0618a109b8ba5bd1d5db"
+  },
+  "Core/Profiles.xml": {
+   "bytes": 302,
+   "sha256": "e5a55cd7c5377ae8b8d9f9e7f03fc1195c7338c507f90ea15a23d50a05a83dff"
+  },
+  "Core/Profiles/Presets.lua": {
+   "bytes": 21702,
+   "sha256": "7ff83c75027ea7fe09a6fe8afaddf90d1a88757658bc8971c29e1b41bbd88f15"
+  },
+  "Core/Profiles/ProfileDialogs.lua": {
+   "bytes": 11750,
+   "sha256": "4bb9f25948eff3e6d5d145cc906b7dea1b3e0d819dde3e87b2a3ac82084a4751"
+  },
+  "Core/Profiles/ProfileShare.lua": {
+   "bytes": 27422,
+   "sha256": "8e02f6e8e950a53cc9679c339da7d50dad7f0b1078dfc99a1b038716db1b6e72"
+  },
+  "Core/Profiles/Setups.lua": {
+   "bytes": 4901,
+   "sha256": "28ffef3f54a79e82ef334906b97a3d80a981862fa0f9ae93dd0c02288ee74286"
+  },
+  "Core/Profiles/SetupsCard.lua": {
+   "bytes": 2110,
+   "sha256": "3f636fb7550d8192b8550d79ba9c7e9a36e0aaa63874b3f6d604eb3176b28497"
+  },
+  "Core/README.md": {
+   "bytes": 30489,
+   "sha256": "0936b5d989c222db22c412a396d2ec08534b21ad5aeb0fef1c6f5808dc25cc30"
+  },
+  "Core/Senders.lua": {
+   "bytes": 4973,
+   "sha256": "1958c80dd67610480458ff3798e8743423ab57fde5275654cdac7f12f2e393c3"
+  },
+  "Core/Settings.lua": {
+   "bytes": 18730,
+   "sha256": "9423cac7eec8ea296f532a493bc97191f0b60779584687a0ef11288898ddb61a"
+  },
+  "Core/Settings.xml": {
+   "bytes": 271,
+   "sha256": "8703d5890d2eea2ff0ac29e4c461b02d6b46305a282a80afae148e0c2d22871c"
+  },
+  "Core/Unlock/Grid.lua": {
+   "bytes": 2716,
+   "sha256": "2fb7570cbece8ddd4b12996796ede169fed0eed7bb2af7450a97c03fceb3b0b2"
+  },
+  "Core/Unlock/Group.lua": {
+   "bytes": 9240,
+   "sha256": "7efcc0d63f5fe162ad9b265d6c7ef8959676733f9fe0dd6a00dc07d7736aed87"
+  },
+  "Core/Unlock/Guides.lua": {
+   "bytes": 12693,
+   "sha256": "b95f4441a46eb15218c06b04d7f4216cd989f8b6b462ddd8abafe5f24612f5ae"
+  },
+  "Core/Unlock/History.lua": {
+   "bytes": 2957,
+   "sha256": "322a830c63466626b4d71648567c063bebec982f05f498bd27f787056d7c8f8d"
+  },
+  "Core/Unlock/Layouts.lua": {
+   "bytes": 4376,
+   "sha256": "2e5771d11e6f55a73694a9ee7677e2a116b7fbdd4ad3d07e435780eecd422b43"
+  },
+  "Core/Unlock/Mode.lua": {
+   "bytes": 9280,
+   "sha256": "0798ffee90f358028638c73a9c2bbd8857153a416a205acee4a13924fe861d07"
+  },
+  "Core/Unlock/Movers.lua": {
+   "bytes": 6036,
+   "sha256": "4b60f1a222a2b2d27b30c5d6bd5d98af4aabc0b962e4d3553a657028eb519a60"
+  },
+  "Core/Unlock/Panel.lua": {
+   "bytes": 8689,
+   "sha256": "aed7c6ab9f4172bc6ba06bb82b852e4990d5e914728d6bc8190f46d01d17232f"
+  },
+  "Core/Unlock/Selection.lua": {
+   "bytes": 11371,
+   "sha256": "f5a8dcf5b5658a5c76c334a625892afb81d13d455e3d80885e9c05b726c0cda4"
+  },
+  "Core/Unlock/Tag.lua": {
+   "bytes": 12175,
+   "sha256": "e65ad1093f226a9e5aa4f4c17c8f3f1114f2132f5c34a98e251199cac27cd4dd"
+  },
+  "Core/Unlock/Toolbar.lua": {
+   "bytes": 8330,
+   "sha256": "783e62d846d7f5366de684b4ba5d2ef260ea3a6f1091700f40fec672b88b41fd"
+  },
+  "Core/Waypoint.lua": {
+   "bytes": 6177,
+   "sha256": "5769315abaa994ae0caa523522c6b95e0e1b06c07bdd402798345ea1fcf3e627"
+  },
+  "LICENSE.md": {
+   "bytes": 45103,
+   "sha256": "0346bdc566572873fa35e5090e7c76f6e1bd19bb0bdfcc5f32c21634c6dd6770"
+  },
+  "Libs/embeds.xml": {
+   "bytes": 669,
+   "sha256": "797fb068a6bbab3f1c7c98cfcd3144fcb5762243622f00359a613b3105a4c595"
+  },
+  "NaowhForever.toc": {
+   "bytes": 999,
+   "sha256": "e20c16274c981ebb18083741829019c86c01e52bb5821dd9e5b536b3d445b79a"
+  },
+  "NaowhForever_ActionBars/ActionBars.lua": {
+   "bytes": 1825,
+   "sha256": "15ebff391e4b58ec4cf509c78c490872af0190f16ef6aaa8882e2da35c712d4d"
+  },
+  "NaowhForever_ActionBars/ActionBars.xml": {
+   "bytes": 635,
+   "sha256": "8681d4488dc45a0f8a5afa2f9af2586fddf1cb7855f67686fd645c9a798f6b7e"
+  },
+  "NaowhForever_ActionBars/Capture.lua": {
+   "bytes": 4386,
+   "sha256": "3365da368c8bf3ad99fd2b384799599afc02e748e5c9eb5d184f44e17b201588"
+  },
+  "NaowhForever_ActionBars/Constants.lua": {
+   "bytes": 226,
+   "sha256": "296582bb4c0c2bc9bef15adf2c1cb08c814ee3cfedcbedb89a7c8484ce65e443"
+  },
+  "NaowhForever_ActionBars/Data/Bars.lua": {
+   "bytes": 1278,
+   "sha256": "adc65809300ebeeeab652ea51175eeab928fb203a43e3fc765db2cb155883a41"
+  },
+  "NaowhForever_ActionBars/Import.lua": {
+   "bytes": 6961,
+   "sha256": "eda417d8fe7bdc7985e4651a2bcf2eaa21f95efb73c67f10b3ff8af117181f22"
+  },
+  "NaowhForever_ActionBars/NaowhForever_ActionBars.toc": {
+   "bytes": 307,
+   "sha256": "53c47821369b5a7a9329a124a35d8673216f076d8c8faa5147b2f92d74c1ae72"
+  },
+  "NaowhForever_ActionBars/Pending.lua": {
+   "bytes": 3026,
+   "sha256": "07cfb8a0cc5b85d2b7bc871c910dbb007e96b246ce24294ea4e5b97f496f1eb6"
+  },
+  "NaowhForever_ActionBars/README.md": {
+   "bytes": 5322,
+   "sha256": "0d9669bf4dc400adf1186c0d8c8a150c650d08f1990ca10ae285ef2b4d72d1ed"
+  },
+  "NaowhForever_ActionBars/Sets.lua": {
+   "bytes": 7609,
+   "sha256": "78e393faaeb0b757871dbbcb5d0a9b217130c446498c65f3353fb0b5e57eaed6"
+  },
+  "NaowhForever_ActionBars/UI/Builder.lua": {
+   "bytes": 14608,
+   "sha256": "15e943a2189fc30032c57926db71f11f945eadeb2a934849624d1056207d702b"
+  },
+  "NaowhForever_ActionBars/UI/Preview.lua": {
+   "bytes": 17476,
+   "sha256": "6031444d99a669edc2f7877d4c2d5e335bdd40f9a6c8823676f67f0ee176ae1f"
+  },
+  "NaowhForever_ActionBars/UI/SetsPage.lua": {
+   "bytes": 4631,
+   "sha256": "8ec95b531bcb272998212e4b0b5192024896f477c654ff0f1c3ee5d83c6de8a8"
+  },
+  "NaowhForever_ActionBars/UI/SettingsPage.lua": {
+   "bytes": 3466,
+   "sha256": "68fa9623359cea29bd9118a62327b9c3bbdd07ff8de523b465c17c89ad1157ce"
+  },
+  "NaowhForever_ActionBars/UI/Window.lua": {
+   "bytes": 4853,
+   "sha256": "4d3e36d98bc2c1701e8b290ceb20efbfdf9bba953e127d5c85d50bb53a21f532"
+  },
+  "NaowhForever_ActionBars/View/Parts.lua": {
+   "bytes": 6649,
+   "sha256": "5ee50f48387810b92d984e4a7d49e106c28abeb1cc2d8b4b1869aabc84fafbd5"
+  },
+  "NaowhForever_ActionBars/View/Style.lua": {
+   "bytes": 934,
+   "sha256": "976858e1fd4496d1e57fed25b53b3c2125f65159cf914988c005d29bce6681a7"
+  },
+  "NaowhForever_AuraBuffs/AuraBuffs.lua": {
+   "bytes": 5502,
+   "sha256": "14e3d13939352e6de10019ac2ab67e5a93204995964f7dce1bd9b66d90ac4d50"
+  },
+  "NaowhForever_AuraBuffs/AuraBuffs.xml": {
+   "bytes": 1041,
+   "sha256": "8f75c506adbfd58b364541473a89b1e260693bbb5fe810cb85c602a7bb06bfd0"
+  },
+  "NaowhForever_AuraBuffs/BuffReminders.lua": {
+   "bytes": 7475,
+   "sha256": "fc2a4fb03e05b2e63b5663509fff1e3941f29f753c8fed97f624985ab7440d6e"
+  },
+  "NaowhForever_AuraBuffs/CampReader.lua": {
+   "bytes": 11697,
+   "sha256": "69832c015b8b6a7230e20bb7ccdebecfa376170aa7f230482d367b7561de95cd"
+  },
+  "NaowhForever_AuraBuffs/Constants.lua": {
+   "bytes": 178,
+   "sha256": "6dba9b419b702850aa35e7d46f926da08d7f899150f3603b948dc9f5c3a3a0c7"
+  },
+  "NaowhForever_AuraBuffs/Data/BuffReminders.lua": {
+   "bytes": 3305,
+   "sha256": "8bd9b95d999264c2b4d1eca97756ddaf5cab96e5e5bf74593fb0d1c8f462f6bf"
+  },
+  "NaowhForever_AuraBuffs/Data/Campfire.lua": {
+   "bytes": 3234,
+   "sha256": "61c7fb0f396e33c5e9050ea478858bacbb20de4a66b5925f1a708572861a657e"
+  },
+  "NaowhForever_AuraBuffs/LowHealth.lua": {
+   "bytes": 1201,
+   "sha256": "64f94d1bbf6cc7c0eec28fc1c7669b2176ded5d52b3d296fb8080cd4ac0b105f"
+  },
+  "NaowhForever_AuraBuffs/Media/CampfireHD.tga": {
+   "bytes": 4194348,
+   "sha256": "9403c2bf8b98c16fad0ffac5588d0b5ce622ab423d22e03fbe47bac4ab45c487"
+  },
+  "NaowhForever_AuraBuffs/NaowhForever_AuraBuffs.toc": {
+   "bytes": 302,
+   "sha256": "87a3eb3576bcd66d93b28f092d13a8154fc2bd046e169436ebb73a0f17f546e2"
+  },
+  "NaowhForever_AuraBuffs/README.md": {
+   "bytes": 11520,
+   "sha256": "f059947b12cc181625bf43e6cabb7b6619ed5d9d7019d08851d0518820964197"
+  },
+  "NaowhForever_AuraBuffs/UI/BuffMenu.lua": {
+   "bytes": 3361,
+   "sha256": "703052faed3ef7eaa2949ceb9ebf2da3140099484f8f6d53dfecd6160b1f4e42"
+  },
+  "NaowhForever_AuraBuffs/UI/BuffReminders.lua": {
+   "bytes": 6215,
+   "sha256": "d6d38c06a53b7e251ae895107c6c919c259d2b6125eb7aa3b8bd43943f3ccd1e"
+  },
+  "NaowhForever_AuraBuffs/UI/BuffsCard.lua": {
+   "bytes": 7185,
+   "sha256": "94d3cc8adf1d5dc6a2ba06808ae515d9c0aefd6b74cc87b3f23d498192bd1fcd"
+  },
+  "NaowhForever_AuraBuffs/UI/Campfire.lua": {
+   "bytes": 18285,
+   "sha256": "fe583933cc6567fc56d4cd1df69d503a725fbc86769304b44ec9b7857b6b3afe"
+  },
+  "NaowhForever_AuraBuffs/UI/CampfireCards.lua": {
+   "bytes": 20975,
+   "sha256": "02b1ba5b465590ceee44299ea890765aa9f88773e158c2f4cff91e0ced2b3695"
+  },
+  "NaowhForever_AuraBuffs/UI/LowHealth.lua": {
+   "bytes": 4322,
+   "sha256": "eaf5c01b190f55767a023f0ed9df7b8fe9848b61e34425ba44d7e506c230b18e"
+  },
+  "NaowhForever_AuraBuffs/UI/LowHealthCard.lua": {
+   "bytes": 4293,
+   "sha256": "e78c77ec1aea6713bf8f0c972b3a2de39bec1b508d205fba94cf2fb816a2322f"
+  },
+  "NaowhForever_AuraBuffs/UI/SettingsPage.lua": {
+   "bytes": 1841,
+   "sha256": "62f18854d3ba44f2ebbef309d9c7dd0e56204a565a26016eb566b3783b1cc26c"
+  },
+  "NaowhForever_AuraBuffs/UI/Window.lua": {
+   "bytes": 3937,
+   "sha256": "5b1c90c1a70d848501a11544a3bd1141e6526c5c9f1611e5b809e3127d926f09"
+  },
+  "NaowhForever_AuraBuffs/UI/WindowPages.lua": {
+   "bytes": 5522,
+   "sha256": "428759e494aa3bb072d7202b2dda9d3838b4f3499a8ad9e681281b2d84281b05"
+  },
+  "NaowhForever_AuraBuffs/View/BuffCell.lua": {
+   "bytes": 1254,
+   "sha256": "42b27bea0b882a119c7bb757ca7e99f8a42bb4f5088c0926ce683c1d9da24544"
+  },
+  "NaowhForever_AuraBuffs/View/CampAlert.lua": {
+   "bytes": 1784,
+   "sha256": "662beb120cfe5a6859e346aec44408c6dfbef735bf7c0b60bf31aa1d5b0de725"
+  },
+  "NaowhForever_AuraBuffs/View/CampBar.lua": {
+   "bytes": 10227,
+   "sha256": "8964c5f2eeabbf55b7247d67e00fd3137cc2657548d541fe5f0fd48fc36bfa39"
+  },
+  "NaowhForever_AuraBuffs/View/CampIcon.lua": {
+   "bytes": 5232,
+   "sha256": "4c6a518e811030e858328d9eb687364ce579f72ef06450bdbd49444fe79f7462"
+  },
+  "NaowhForever_AuraBuffs/View/LowHealthLook.lua": {
+   "bytes": 1557,
+   "sha256": "dd719852c889d3382d18ef4d92076e0ca24bf6e7d602541d2585d9fe1bf3d22a"
+  },
+  "NaowhForever_AuraBuffs/View/Style.lua": {
+   "bytes": 1693,
+   "sha256": "ba8a1b610e99e1b1d5e9365dbcae49e70b805d1bf31df1c6ff0faebe81816210"
+  },
+  "NaowhForever_BiS/BiS.xml": {
+   "bytes": 366,
+   "sha256": "66c6f34ee73645af5d81416c69a5a7710fb3bc5d80818adf6741be37f5ea5a34"
+  },
+  "NaowhForever_BiS/BiS/Alerts.lua": {
+   "bytes": 4602,
+   "sha256": "476b37648ea383b6883d6b2eea7a63c1ca6049911acae4e665b3d8e9db971177"
+  },
+  "NaowhForever_BiS/BiS/BiS.lua": {
+   "bytes": 1094,
+   "sha256": "7d47fd82ef1fcf0464dd6315879dad91993ef6ff618edf5176236b83232cffa2"
+  },
+  "NaowhForever_BiS/BiS/BiS.xml": {
+   "bytes": 1448,
+   "sha256": "433076f86f9ec2991dca722a50c10efd8e978372362ddc556fa19dd4c2e6cadb"
+  },
+  "NaowhForever_BiS/BiS/Constants.lua": {
+   "bytes": 286,
+   "sha256": "03feb313779cf5477c5d12fdce49129190e887db2b07fd91055dda91754b7d4f"
+  },
+  "NaowhForever_BiS/BiS/Data/BiS.lua": {
+   "bytes": 81841,
+   "sha256": "c7bfde3bec1f947cf4801c9b382c8210d40b9dc193a4b52bd7ab537d528914f6"
+  },
+  "NaowhForever_BiS/BiS/Data/Enchants.lua": {
+   "bytes": 21866,
+   "sha256": "05932a32f481f2973fde2b7d70b29c07dbbcd6c805dcb7e19a06a03876b7471d"
+  },
+  "NaowhForever_BiS/BiS/Data/Spots.lua": {
+   "bytes": 2775,
+   "sha256": "b489b1b9d75ba511999b79e34759af1ca561d9421c7b2d4d2c9da63917211fdb"
+  },
+  "NaowhForever_BiS/BiS/Enchants.lua": {
+   "bytes": 5511,
+   "sha256": "a164d6b956f6097ecdbe04c17bb668273d1ffd963d2194d63ca694670831e7df"
+  },
+  "NaowhForever_BiS/BiS/Gains.lua": {
+   "bytes": 1949,
+   "sha256": "ae8e0be061b4fd869aab43232929e905016d3130ca46c7008a1392030e2b68b5"
+  },
+  "NaowhForever_BiS/BiS/Lists.lua": {
+   "bytes": 9354,
+   "sha256": "34fcbde49e9134a69ef12d78fb30a0227470ee24a4e05524c37a2b551cce7458"
+  },
+  "NaowhForever_BiS/BiS/Marks.lua": {
+   "bytes": 1057,
+   "sha256": "22245e6c559619f82564ce80f0fbb4520e8cc4973ff9de47f7688e416fe61333"
+  },
+  "NaowhForever_BiS/BiS/Quests.lua": {
+   "bytes": 3767,
+   "sha256": "72a69ec2fc4c94fbb0586453af277115295556c65471704a694bac540e13a0db"
+  },
+  "NaowhForever_BiS/BiS/README.md": {
+   "bytes": 13354,
+   "sha256": "e779d61753d6e3804d11d7f4f814493e0cb0f8c53ca891c8725b774946a21f7a"
+  },
+  "NaowhForever_BiS/BiS/Rankings.lua": {
+   "bytes": 7898,
+   "sha256": "e1b9649084c858482efe4a5bd7f7cd004c934fcaf902f6e88d5da8cb92738439"
+  },
+  "NaowhForever_BiS/BiS/Sharing.lua": {
+   "bytes": 4166,
+   "sha256": "efd4940e97082be954f5426aae4ad34e00df797375191e47a8db952ec414f535"
+  },
+  "NaowhForever_BiS/BiS/Sources.lua": {
+   "bytes": 4244,
+   "sha256": "f827eb43a1d744d8d29fb0b0035d770287c789522fa43463e3aa663e51c99cfa"
+  },
+  "NaowhForever_BiS/BiS/UI/Actions.lua": {
+   "bytes": 2341,
+   "sha256": "0f2f634d2e37a45b9072d3dc51a9131850874211cf741d387667fbaf9b73b6b9"
+  },
+  "NaowhForever_BiS/BiS/UI/AlertPreview.lua": {
+   "bytes": 2801,
+   "sha256": "f7ce6ace08316139397855250914c2aebd73a1ede1be58f07da061de77904cf3"
+  },
+  "NaowhForever_BiS/BiS/UI/AlertTest.lua": {
+   "bytes": 2447,
+   "sha256": "80c35968f46d00534e75492859bd8528d9678a48b0458c4f79346fbb09458e90"
+  },
+  "NaowhForever_BiS/BiS/UI/Picker.lua": {
+   "bytes": 2621,
+   "sha256": "a3f365d124184728cc7b2ec99f7819e773d1217cc17434440fca04f4fdb4e299"
+  },
+  "NaowhForever_BiS/BiS/UI/SettingsPage.lua": {
+   "bytes": 10463,
+   "sha256": "903d2eb2d7c3145b4e81b1e932d08512500cd0fb6c8f08c47e4454c002acbe8b"
+  },
+  "NaowhForever_BiS/BiS/UI/Window.lua": {
+   "bytes": 10473,
+   "sha256": "c6485a0bc77a624e83faf0e5999e4a8f4a0f64bb09bbc106b4f70e1cd10efab2"
+  },
+  "NaowhForever_BiS/BiS/Upgrades.lua": {
+   "bytes": 1252,
+   "sha256": "f66c1c5dffaa1722d458d68a58d8f8a730af18ee8b46c209443ad593713ddb1f"
+  },
+  "NaowhForever_BiS/BiS/View/BackupRow.lua": {
+   "bytes": 4774,
+   "sha256": "ddfdf3897fed56fded5921cc774e085cd5c5c8e5bc7ac0549d3bde431df7d681"
+  },
+  "NaowhForever_BiS/BiS/View/Bags.lua": {
+   "bytes": 4927,
+   "sha256": "aefcab3e03897a9845e215b6c1a197b8915b5ae01ed602fbdb2ee13408bad70c"
+  },
+  "NaowhForever_BiS/BiS/View/Cells.lua": {
+   "bytes": 6741,
+   "sha256": "b0fb2451247fc71bff19e2c47f0fc7a2180d733a4692b5f4c209e6454612426b"
+  },
+  "NaowhForever_BiS/BiS/View/EnchantBadge.lua": {
+   "bytes": 5174,
+   "sha256": "ba6e44c17a5297fde5ed859983a356bafdad70e75f3e84566a05c2b16beea9b5"
+  },
+  "NaowhForever_BiS/BiS/View/Paperdoll.lua": {
+   "bytes": 11306,
+   "sha256": "a562a7af9e082623bfc99cb089c7417875bd55e1becfdf31967d2947afa81151"
+  },
+  "NaowhForever_BiS/BiS/View/PickRow.lua": {
+   "bytes": 6347,
+   "sha256": "de7d0e52dc789f678956bdb7665f9936de877043096623730dec22fc4c83639c"
+  },
+  "NaowhForever_BiS/BiS/View/PlaceRow.lua": {
+   "bytes": 10117,
+   "sha256": "0f47c244cd27e5d707615024d5adaf929c55c024eb0584f1df6298db604905d4"
+  },
+  "NaowhForever_BiS/BiS/View/QuestsPage.lua": {
+   "bytes": 1763,
+   "sha256": "d99a5a0df35fa5a770d1f717027c33577d8dbe1bd8404c15d94363c44e84765e"
+  },
+  "NaowhForever_BiS/BiS/View/RollBadge.lua": {
+   "bytes": 2705,
+   "sha256": "9671f700368e4f89986abbcdaf1f13313e14214ee23de75aa35d09d1fb810ec5"
+  },
+  "NaowhForever_BiS/BiS/View/ScoreCard.lua": {
+   "bytes": 13779,
+   "sha256": "c074e9f770d62966b45d05d10a6ce0e0e00aaf42ad4837cc360bc43af7c360d4"
+  },
+  "NaowhForever_BiS/BiS/View/SlotRow.lua": {
+   "bytes": 7082,
+   "sha256": "bf75a7c2072114f75d2a974b8c451f1cb7356a24297d56efed7917fff465576d"
+  },
+  "NaowhForever_BiS/BiS/View/Style.lua": {
+   "bytes": 1122,
+   "sha256": "eb6aa3128e6937b3d2ed3a9096a1b7fe5ac0666b2c3746a911fdd962999d96a9"
+  },
+  "NaowhForever_BiS/BiS/View/Summary.lua": {
+   "bytes": 4534,
+   "sha256": "18fc2b02eb2c078774da04567016550a707db0dd3546052eeae3aeba78f01cc0"
+  },
+  "NaowhForever_BiS/BiS/View/Toast.lua": {
+   "bytes": 8312,
+   "sha256": "fb12c34c2e3d7bea25bbf283398803439e176abf8fefd270c8085173e16e78e9"
+  },
+  "NaowhForever_BiS/BiS/View/View.lua": {
+   "bytes": 9519,
+   "sha256": "ba807e314b479ca3bfc3912697f52d5f25e57efaf27ca046e3689371a05f6908"
+  },
+  "NaowhForever_BiS/CharacterPanel/Badge.lua": {
+   "bytes": 3883,
+   "sha256": "067e513e5fdaad8b5d78ccac6cd711b56c2fe8ec36f85f8e25f7df39bf4cb907"
+  },
+  "NaowhForever_BiS/CharacterPanel/CharacterPanel.lua": {
+   "bytes": 4104,
+   "sha256": "03503ee32c6e27655239f44f0775a452b073bd5ccb1c7bec09d86561c115d116"
+  },
+  "NaowhForever_BiS/CharacterPanel/CharacterPanel.xml": {
+   "bytes": 806,
+   "sha256": "9916e4c67673458adb0cc0c392bd4a120bf9aaaa47be062da607718619095327"
+  },
+  "NaowhForever_BiS/CharacterPanel/Chrome.lua": {
+   "bytes": 5531,
+   "sha256": "1c0857fcc20519f5a9951aef204db00931b0fc7a07d2df75b4feb6a5a4f1a898"
+  },
+  "NaowhForever_BiS/CharacterPanel/Constants.lua": {
+   "bytes": 836,
+   "sha256": "87c2ebce2a52b89d7fc7dcc11b839508f0d40ffc4b37919419279534ff4a05c9"
+  },
+  "NaowhForever_BiS/CharacterPanel/Data/Slots.lua": {
+   "bytes": 535,
+   "sha256": "8e169dba1bdd02fb04c288ef4f22162edeac9298bc1f6cde56b0542c0a9ad80c"
+  },
+  "NaowhForever_BiS/CharacterPanel/Data/Stats.lua": {
+   "bytes": 2321,
+   "sha256": "d7edfa3a7968c8634669c8cb1208e36707475190b33835a8de8e946d1bd1c4d4"
+  },
+  "NaowhForever_BiS/CharacterPanel/Frame.lua": {
+   "bytes": 2434,
+   "sha256": "ecbc08bfa7eb6a3489b72fb516f35e04b5875bc26cc9a07d806b9d37c9d9acb2"
+  },
+  "NaowhForever_BiS/CharacterPanel/README.md": {
+   "bytes": 8821,
+   "sha256": "baf5d72724123488f681f389ba7062bf1a1ad167b24d6e04e8073798deacb8c2"
+  },
+  "NaowhForever_BiS/CharacterPanel/Restyler.lua": {
+   "bytes": 2911,
+   "sha256": "f9f21a9d134c7a3cf08eaee7304e31dd9daeee3eed050d75035523f8b91cd139"
+  },
+  "NaowhForever_BiS/CharacterPanel/Score.lua": {
+   "bytes": 5181,
+   "sha256": "1169c53cba283155e12f55ec424a0b5b1e790572957c2e843ce642f0fa42e875"
+  },
+  "NaowhForever_BiS/CharacterPanel/Slots.lua": {
+   "bytes": 1673,
+   "sha256": "5eb4d5e63a7dd2007d84056551b6e14e090701771e8eae9bb150455952496c07"
+  },
+  "NaowhForever_BiS/CharacterPanel/SpecStats.lua": {
+   "bytes": 5333,
+   "sha256": "c5c4885793ad3ca81f4d7d36de988cbde0e5d496eff7ce5d9a795ec9106e746a"
+  },
+  "NaowhForever_BiS/CharacterPanel/StatRows.lua": {
+   "bytes": 5922,
+   "sha256": "ec9bd53c59f6d02ee5e41cc4f416e578a6b32d11841a725e0c65d94cf609be78"
+  },
+  "NaowhForever_BiS/CharacterPanel/StatsLook.lua": {
+   "bytes": 2275,
+   "sha256": "7c01b7d926b7bbd2adc0606b7c5da70a473097727f8ae4fe4ed9817a55cb0e21"
+  },
+  "NaowhForever_BiS/CharacterPanel/Totals.lua": {
+   "bytes": 3581,
+   "sha256": "ca1846b55ea0c0c0d6c264dc3478b13434162b3d5748a3e878295deb128fb2a0"
+  },
+  "NaowhForever_BiS/CharacterPanel/UI/SettingsPage.lua": {
+   "bytes": 4244,
+   "sha256": "102f0a19ba064a582d88611e8bce987e9051070a213f7531c31bb333219d6159"
+  },
+  "NaowhForever_BiS/CharacterPanel/Worth.lua": {
+   "bytes": 2390,
+   "sha256": "45394b5ae98f57ad822a9e919831295ddd74f7d56eccd10f09f9de78f98c18aa"
+  },
+  "NaowhForever_BiS/CharacterPanel/YourBadge.lua": {
+   "bytes": 2006,
+   "sha256": "d6bfbe8288d5c0bbb835918d1be6b8038737cf7010485f5ca337feed053f56f8"
+  },
+  "NaowhForever_BiS/CharacterPanel/YourScore.lua": {
+   "bytes": 3428,
+   "sha256": "b7044b135b7b9cbd9a39734b03b9ee0819c039a0ffda3727e5534d4ef06fd33b"
+  },
+  "NaowhForever_BiS/CharacterPanel/YourSlots.lua": {
+   "bytes": 2854,
+   "sha256": "d1a70ab513950c2c01a957847decde9eb41e351c38434ba31e9c0b6f08e93adb"
+  },
+  "NaowhForever_BiS/InspectPanel/Card.lua": {
+   "bytes": 4081,
+   "sha256": "2ccf7cdf90e4df84d69a192dfdd0010f2f6db527adfbb43e03dd6a270290297d"
+  },
+  "NaowhForever_BiS/InspectPanel/Details.lua": {
+   "bytes": 13110,
+   "sha256": "342974b545f28f2d249199788417c3f4e69a44f59d2a6c604103a480c7357930"
+  },
+  "NaowhForever_BiS/InspectPanel/History.lua": {
+   "bytes": 7431,
+   "sha256": "deb7ab1376c52ced16d6cb305f8c81ab43483e628197a6950c2fc534d251eb93"
+  },
+  "NaowhForever_BiS/InspectPanel/InspectPanel.lua": {
+   "bytes": 9106,
+   "sha256": "9015581ddb53805e9ff12290b0d3f974ee73291ea7904a13cc9469284761e076"
+  },
+  "NaowhForever_BiS/InspectPanel/InspectPanel.xml": {
+   "bytes": 380,
+   "sha256": "73a3ae53845715352fc0e743d098a633c772d799be007f808d24078760be6157"
+  },
+  "NaowhForever_BiS/InspectPanel/README.md": {
+   "bytes": 7547,
+   "sha256": "657540a63b04d5537ddaa0ff095224442df9dbbfada0b1fd91bd0777a6a98078"
+  },
+  "NaowhForever_BiS/InspectPanel/Slots.lua": {
+   "bytes": 4818,
+   "sha256": "2fbfa32c0c3ae43d9f14f62b61080d2b5d75a404e759cd0d7c8e948987448708"
+  },
+  "NaowhForever_BiS/InspectPanel/TheirBiS.lua": {
+   "bytes": 7530,
+   "sha256": "574cbfd58909c9e4bd6ecedb5cebe5d8dc62efc89ef3e8302061d5216a8413bf"
+  },
+  "NaowhForever_BiS/InspectPanel/UI/SettingsPage.lua": {
+   "bytes": 2117,
+   "sha256": "df5104e74873011122fe6ca867cafc0881ca7f3bd16adba98532e14a9f2798f9"
+  },
+  "NaowhForever_BiS/NaowhForever_BiS.toc": {
+   "bytes": 345,
+   "sha256": "99ccdd452fc2135eb808a8c5d085c441deaea6f187e1289af628c6b373669b49"
+  },
+  "NaowhForever_BiS/NaowhScore/Data/Formula.lua": {
+   "bytes": 614,
+   "sha256": "cda528d9063e8ef318b62137653850efe944c643bf12b3b87346605eba4a4a37"
+  },
+  "NaowhForever_BiS/NaowhScore/Inspect.lua": {
+   "bytes": 15667,
+   "sha256": "acdc7723b81c46efb5cd0f979be728e8106e256e736c92a2d7ae98c625bc8439"
+  },
+  "NaowhForever_BiS/NaowhScore/NaowhScore.lua": {
+   "bytes": 8961,
+   "sha256": "61f50c22e467c6a7338b4d0a32881d086a2d3384e85688e727692df73bb5010d"
+  },
+  "NaowhForever_BiS/NaowhScore/NaowhScore.xml": {
+   "bytes": 307,
+   "sha256": "3e05ce567b45fbb8bae773504fed8e607b322c750c04670ccb5d7edba4465a05"
+  },
+  "NaowhForever_BiS/NaowhScore/README.md": {
+   "bytes": 8674,
+   "sha256": "c1c43caa2fe60058e095853b0ea875da1e3db55365c264e1f3fb3a3de346ca07"
+  },
+  "NaowhForever_BiS/NaowhScore/Share.lua": {
+   "bytes": 5423,
+   "sha256": "bc7a147be723da60431d0f6c9712b951228c5ae5ea8d2d8c59c4fb3cb5847c02"
+  },
+  "NaowhForever_BiS/NaowhScore/UI/SettingsPage.lua": {
+   "bytes": 2201,
+   "sha256": "4c0b2aac1558e252d38923527a456fb027b0f131d12389a0e3a06935858eb8b9"
+  },
+  "NaowhForever_BiS/README.md": {
+   "bytes": 1828,
+   "sha256": "596ccdb3dd543af7686884bfcc3f239459c773a21a8fc7d82e0b7079e64d83a4"
+  },
+  "NaowhForever_BiS/StatWeights/Data/Defaults.lua": {
+   "bytes": 5214,
+   "sha256": "ef52934a2362133868f899540610a00cc08f053ff1b772a02eef70cf73c4e7a8"
+  },
+  "NaowhForever_BiS/StatWeights/README.md": {
+   "bytes": 6463,
+   "sha256": "6a6872027b81822385d59920b77f890e9e31bdd5ac44256eb5790444e5613a0b"
+  },
+  "NaowhForever_BiS/StatWeights/Sharing.lua": {
+   "bytes": 4506,
+   "sha256": "f55f8628e357198f8d522d1f924b8088df49cb16c51ba96a5fe3711baa3fd089"
+  },
+  "NaowhForever_BiS/StatWeights/StatWeights.lua": {
+   "bytes": 9135,
+   "sha256": "85e191089d421ae45a8fc37443c065a4a201d00e15f17476ef8559aec5857ceb"
+  },
+  "NaowhForever_BiS/StatWeights/StatWeights.xml": {
+   "bytes": 376,
+   "sha256": "00e41b61b9fe73266323946f632a9a369b9ec37b40118bb2a35c3070feae38d4"
+  },
+  "NaowhForever_BiS/StatWeights/Tooltip.lua": {
+   "bytes": 1291,
+   "sha256": "fffaca751f9a09ddf857b349ffb33f8d2c2c11d698f0c565afc9ad7923823efa"
+  },
+  "NaowhForever_BiS/StatWeights/UI/SettingsPage.lua": {
+   "bytes": 2341,
+   "sha256": "83a6ba8ece574fb466cd542e9cd6246520f379c9e7a466d13c36a07a7f92d131"
+  },
+  "NaowhForever_BiS/StatWeights/UI/Window.lua": {
+   "bytes": 20103,
+   "sha256": "ac11f3b14b977ae3a8dff66a9869be716eeca82c6b41cb4cada7d00eaa0c1a81"
+  },
+  "NaowhForever_BiS/StatWeights/Worth.lua": {
+   "bytes": 5748,
+   "sha256": "cd726a0617f928eab2fdb1a1112227b4350b450ac1493817c889358aa8f1a88d"
+  },
+  "NaowhForever_Blessings/AutoAssign.lua": {
+   "bytes": 5158,
+   "sha256": "d7d4c6e3acca59750c8c6da640cf14c1bf7b9f4f71f5e2a54315e9f20193b981"
+  },
+  "NaowhForever_Blessings/Blessings.lua": {
+   "bytes": 1728,
+   "sha256": "962741f0b0bb1b1a19ecab2160af0e892f06c5cd91f09b313ecd8a14fb5b4a62"
+  },
+  "NaowhForever_Blessings/Blessings.xml": {
+   "bytes": 782,
+   "sha256": "4fd70353eca981cc09df6a53495a44bebd70efccce2ffcfab1488aa442b32c88"
+  },
+  "NaowhForever_Blessings/Buffs.lua": {
+   "bytes": 5578,
+   "sha256": "706a533865a27a3f8fc77eaa76e214019401877ed46bf8a1e853d2c76bcd0646"
+  },
+  "NaowhForever_Blessings/Data/Spells.lua": {
+   "bytes": 1285,
+   "sha256": "73335ee10024ad0157613ad3f6516cfd4fadb3a90b064f21c5fb265e05196e48"
+  },
+  "NaowhForever_Blessings/Group.lua": {
+   "bytes": 3353,
+   "sha256": "887cc10f635318c538ef31264ff2b60d962938709c544b8c6f13fe21402efd51"
+  },
+  "NaowhForever_Blessings/Lookup.lua": {
+   "bytes": 1446,
+   "sha256": "60dcf9937817276ae89bfc080581ccdb6064c8cab3639c3f330c12948e3bc573"
+  },
+  "NaowhForever_Blessings/NaowhForever_Blessings.toc": {
+   "bytes": 305,
+   "sha256": "dea8ee1ef22ca8d53906a24e4e5d0e0841d26802db18b78e6ebc9bd1b1e3de43"
+  },
+  "NaowhForever_Blessings/Plans.lua": {
+   "bytes": 6891,
+   "sha256": "d208a003f8c4cd9c8cddcbc985878c3541ee7b017537b594c5733dad6cf86c8b"
+  },
+  "NaowhForever_Blessings/README.md": {
+   "bytes": 10551,
+   "sha256": "194b9de83633d5ba66f750f6730ba7ce0cd4fed21a34ccdb096cc77dc6478d7b"
+  },
+  "NaowhForever_Blessings/UI/Assignments.lua": {
+   "bytes": 9051,
+   "sha256": "65ab90c077e550d248de52f0a7faeceb3ef911b3883cf19bf3d86d51a28073e9"
+  },
+  "NaowhForever_Blessings/UI/Bar.lua": {
+   "bytes": 13758,
+   "sha256": "e67757537c97c16bfce086eb177f6683653e0d3096ba37a96f3a0634bd63fcc7"
+  },
+  "NaowhForever_Blessings/UI/BlessButton.xml": {
+   "bytes": 306,
+   "sha256": "a671f282bc249bf93d61cd25d6ae51a0352bcc4d9a3d71d3662925d2618d72e5"
+  },
+  "NaowhForever_Blessings/UI/Keys.lua": {
+   "bytes": 3165,
+   "sha256": "7e178303c00511ce19d6f409ef3af0241ab0a34df7062a086c4d7ae747accf69"
+  },
+  "NaowhForever_Blessings/UI/Menus.lua": {
+   "bytes": 3336,
+   "sha256": "db4afde808afca40dcd4b2080b1ac58c9fcc17684a3866cc74a8e03cda50587d"
+  },
+  "NaowhForever_Blessings/UI/PlayerList.lua": {
+   "bytes": 5206,
+   "sha256": "5d2867ff705cc59a14ee145acdbbb80795da67f715769acc113cc0e647cc8645"
+  },
+  "NaowhForever_Blessings/UI/Recipient.lua": {
+   "bytes": 1457,
+   "sha256": "e163fd089acf9e2136b8fb7d799f09591ef729490d1d9c066ff5c09eb6ad429a"
+  },
+  "NaowhForever_Blessings/UI/SettingsPage.lua": {
+   "bytes": 21533,
+   "sha256": "7dd7ad1536f7357094a472727b1a789e3a80cf39a1ccd59f707724be86cfa557"
+  },
+  "NaowhForever_Blessings/UI/Window.lua": {
+   "bytes": 2948,
+   "sha256": "9179b68d5b6f5632a067782d18c3819b2ae031d64d93a65775a9e96c472a223a"
+  },
+  "NaowhForever_Blessings/View/Look.lua": {
+   "bytes": 6986,
+   "sha256": "5694ca3cda5ff89676a781fe563f71264a9df40443c1d72dbba8f4c0ff171feb"
+  },
+  "NaowhForever_Blessings/View/Watch.lua": {
+   "bytes": 2057,
+   "sha256": "49d6d63b749e9747f97334e90533f0c326a3fdc006b11b705489c98456a73b29"
+  },
+  "NaowhForever_Completo/Completo.lua": {
+   "bytes": 1470,
+   "sha256": "ee67d0c6ca1ad6d450ee23f341607d280ecd921d814c57dd19b0cc24e75ac85f"
+  },
+  "NaowhForever_Completo/Completo.xml": {
+   "bytes": 1135,
+   "sha256": "958940f19a5c5b4ceb54d25e624387b2976e7fd3705d3bcce64ffbb25d14135d"
+  },
+  "NaowhForever_Completo/Constants.lua": {
+   "bytes": 419,
+   "sha256": "1ecdebfbfafb0dff31a1a3158966252622eb05e80c77d9b40c9f163d66bcfcc5"
+  },
+  "NaowhForever_Completo/Data/AlertSounds.lua": {
+   "bytes": 613,
+   "sha256": "8250e4148f8be3fff08fb4c792174b2bb11eb5209344c0569a97781cfff2086a"
+  },
+  "NaowhForever_Completo/Data/Quests.lua": {
+   "bytes": 359787,
+   "sha256": "6252db70e1afb9638938d36e4e861c2146ac72668c6c37c7f76722d34e07d870"
+  },
+  "NaowhForever_Completo/Data/Rares.lua": {
+   "bytes": 94236,
+   "sha256": "8675b2ec9fabb92827e05e387d261bd67767b97128659234fbf2edfcb395c884"
+  },
+  "NaowhForever_Completo/Givers.lua": {
+   "bytes": 3005,
+   "sha256": "3a4e03023f9f76462f8ede5e02a711be982f386223a232ad95807961335392c5"
+  },
+  "NaowhForever_Completo/KeyBinding.lua": {
+   "bytes": 1514,
+   "sha256": "ac9a6210411629b81a3f4e1a3b1c1a7c546871b0ba7050e34255e51561413ffa"
+  },
+  "NaowhForever_Completo/Kills.lua": {
+   "bytes": 2990,
+   "sha256": "01709998b4f95dead1df0665f536e87f9e372f5d26b086f1c3c711da1b523489"
+  },
+  "NaowhForever_Completo/NaowhForever_Completo.toc": {
+   "bytes": 380,
+   "sha256": "d6b11552f1dd5c6afe91b4486e62878841176483846bc7b7e8b633ff4481fa58"
+  },
+  "NaowhForever_Completo/Quests.lua": {
+   "bytes": 12183,
+   "sha256": "65cee01319bd16533342b1820f1c5cc7d0c9322fc9120fa33299e98995435d15"
+  },
+  "NaowhForever_Completo/README.md": {
+   "bytes": 12926,
+   "sha256": "0ed3af4ec883169a14bca28faedc2be4877132afeca689db9abf726d0d9aeaab"
+  },
+  "NaowhForever_Completo/Rares.lua": {
+   "bytes": 9038,
+   "sha256": "711a58bd1f2b1268bcf65006d421899ac66168d4419e12b6def14d49c139b1f3"
+  },
+  "NaowhForever_Completo/Sounds.lua": {
+   "bytes": 2063,
+   "sha256": "3adddfc7625d12dbd450490d188327bfb3ec0ac67f4dab3ed439e29615ed754c"
+  },
+  "NaowhForever_Completo/UI/GeneralSettings.lua": {
+   "bytes": 2097,
+   "sha256": "c36cfca9b220bcd8a01529b655ace97bbf960441cfaaa8605cbeb6edcc3bcf7b"
+  },
+  "NaowhForever_Completo/UI/QuestPins.lua": {
+   "bytes": 5276,
+   "sha256": "6ffa753363c5d39b40164883fb6240893764de133c48b46fb1f84679e8aaa987"
+  },
+  "NaowhForever_Completo/UI/QuestPins.xml": {
+   "bytes": 569,
+   "sha256": "10f05396f04dfc68901ce39039b83e2c073a7544ddf926bbc6058e488455d789"
+  },
+  "NaowhForever_Completo/UI/QuestsSettings.lua": {
+   "bytes": 2765,
+   "sha256": "a2a66dbe8cbae9d46543981b2191ca038b81ee3d2ebae5152b62120b54f40ac8"
+  },
+  "NaowhForever_Completo/UI/RareAlert.lua": {
+   "bytes": 11391,
+   "sha256": "f0909fcdf4ca324a3023d41bdc8be3825d8e30f1467379318f65695f8ceefbc3"
+  },
+  "NaowhForever_Completo/UI/RarePins.lua": {
+   "bytes": 6826,
+   "sha256": "3646c16301ebc0429128bd61ad3e6b71db47a4d715278163240dc5bc1e5f21f1"
+  },
+  "NaowhForever_Completo/UI/RarePins.xml": {
+   "bytes": 596,
+   "sha256": "0acada22c2710ea496cf1d571569d2faf6abbd7ec5a3c7c092f9968189e3271a"
+  },
+  "NaowhForever_Completo/UI/RaresSettings.lua": {
+   "bytes": 7798,
+   "sha256": "965f88c9227814a79af7bbefcd12b264d568291e1bfb7b2e08b3844b02b5241c"
+  },
+  "NaowhForever_Completo/UI/Window.lua": {
+   "bytes": 15187,
+   "sha256": "dc4e477926cf20215223dc00c763c921095e8517bf0b8d5e38565612f0693e23"
+  },
+  "NaowhForever_Completo/View/AlertCard.lua": {
+   "bytes": 6195,
+   "sha256": "e908005e1848fa7a096ea1f544476932ebd97a239f4d3b411f5048f2fe7aeec3"
+  },
+  "NaowhForever_Completo/View/DropRow.lua": {
+   "bytes": 3347,
+   "sha256": "1e778e72c3b8e63092a3b2652a0cd94eb0c2a0799f617490d82285813e12f07c"
+  },
+  "NaowhForever_Completo/View/Hero.lua": {
+   "bytes": 1514,
+   "sha256": "53243c68306877ee7d1c0e3d91d49c6c62bcd664a7e0c30ccbab8452f0c63217"
+  },
+  "NaowhForever_Completo/View/PartRow.lua": {
+   "bytes": 1110,
+   "sha256": "0acfcb2510fb8ee1ce27ddf4ec717609d94d1c96c0d8e6d8d0563655a184d6eb"
+  },
+  "NaowhForever_Completo/View/QuestRow.lua": {
+   "bytes": 8106,
+   "sha256": "3ccea09675363a768fda4b6ba9d36ab1bf7f2bb07ec26a744d64d7568427d064"
+  },
+  "NaowhForever_Completo/View/RareRow.lua": {
+   "bytes": 6177,
+   "sha256": "791db48e63ac8007af2e218be61b22caef286368954bf5d40024428b184561dc"
+  },
+  "NaowhForever_Completo/View/Style.lua": {
+   "bytes": 1080,
+   "sha256": "3fe07eb7448197640646f3ad382d6de85f12dcc3308fff6e8d015971980d0ee3"
+  },
+  "NaowhForever_Completo/View/View.lua": {
+   "bytes": 2200,
+   "sha256": "410daece204dabd0e0e01cad9f0baaceb479707f2d0343a9f23b35c700546621"
+  },
+  "NaowhForever_Completo/View/ZoneRow.lua": {
+   "bytes": 2756,
+   "sha256": "7974da269967f55f86b0e558aec9889fa32a43cd0371d976e023e01d98dc5805"
+  },
+  "NaowhForever_Discovery/Constants.lua": {
+   "bytes": 317,
+   "sha256": "434c9c43733727c46dbd74d76ac0e74a618c471349b121dd8c8e06bd9443c88f"
+  },
+  "NaowhForever_Discovery/Data/Books.lua": {
+   "bytes": 10501,
+   "sha256": "979117bffc7edc7247d760f013dc9d1ed51fcafa2e942d585f8014ef24d799ae"
+  },
+  "NaowhForever_Discovery/Data/SleepingBag.lua": {
+   "bytes": 2664,
+   "sha256": "36c6c463c0989329db8ecfd5fecfa2a59a37cbd53118c90de7210050b60b7b78"
+  },
+  "NaowhForever_Discovery/Discovery.lua": {
+   "bytes": 1014,
+   "sha256": "dc0a076ea8616d112c06df7f8458c0a3ad51d6358b72a24c20921ce07de93b3c"
+  },
+  "NaowhForever_Discovery/Discovery.xml": {
+   "bytes": 882,
+   "sha256": "dd80099659105f0adac3cc9bbcd5959a6750804d3f58343855358a3250c29c00"
+  },
+  "NaowhForever_Discovery/Library.lua": {
+   "bytes": 4877,
+   "sha256": "1528951d2786a02a176a70575e9223eb9d4d432a62d57ad553b0bd9fdf44dae6"
+  },
+  "NaowhForever_Discovery/NaowhForever_Discovery.toc": {
+   "bytes": 353,
+   "sha256": "d32a0110b2d17a62ac928f40f385c6f7516c7bb33ce9d56726c2439921e3d212"
+  },
+  "NaowhForever_Discovery/Nearby.lua": {
+   "bytes": 4046,
+   "sha256": "4dac674817b6d2030b933ca5f89bd72934482eb8adf940e3375bb7a08068c059"
+  },
+  "NaowhForever_Discovery/README.md": {
+   "bytes": 8265,
+   "sha256": "289b56b7d6162ca83153ddfe5c73461976777c2580e560bb718124fab02422c9"
+  },
+  "NaowhForever_Discovery/SleepingBag.lua": {
+   "bytes": 2086,
+   "sha256": "bb92bfee5ffc2e758513d7df5ea9cbb1828012f4c3a6d1177eebeb637fed73bc"
+  },
+  "NaowhForever_Discovery/UI/BagPins.lua": {
+   "bytes": 5053,
+   "sha256": "024dee4557023b55ce1f2ef498a9fc6404755f0d5231b12fd3bd713d2c17ac15"
+  },
+  "NaowhForever_Discovery/UI/BagPins.xml": {
+   "bytes": 958,
+   "sha256": "0c2fb4b4c6616d51674d7a4ebfeffd9b5e242a8834ee285a46f8840af305d91d"
+  },
+  "NaowhForever_Discovery/UI/BagSettings.lua": {
+   "bytes": 2798,
+   "sha256": "0526d2b00720e75ed72a7b07c4630880afd993bb54b779ac79897cc682cbb7c4"
+  },
+  "NaowhForever_Discovery/UI/BagTracker.lua": {
+   "bytes": 5239,
+   "sha256": "20d6e27b7eb06e0b50939c2e52c823f33b248ed56826ddb473368eb2d4be171a"
+  },
+  "NaowhForever_Discovery/UI/BookPins.lua": {
+   "bytes": 5224,
+   "sha256": "bb1d9cf0751dddc80bab1e2a2d9d77b2bae144c0bb78970fd33385103b449272"
+  },
+  "NaowhForever_Discovery/UI/BookPins.xml": {
+   "bytes": 947,
+   "sha256": "69868d174219dbc14e902310772c75a27d9333281c24abd491a9b6d3cb6cc622"
+  },
+  "NaowhForever_Discovery/UI/BookTracker.lua": {
+   "bytes": 14150,
+   "sha256": "ad853929394d5e497c4c0b20c7cd2c15b6b2e7998a50b038742516050904c10d"
+  },
+  "NaowhForever_Discovery/UI/BooksSettings.lua": {
+   "bytes": 5691,
+   "sha256": "de1208d84d38d2c918da41ddc36eaff86d97552522fd10e2055e98317a07db93"
+  },
+  "NaowhForever_Discovery/UI/Window.lua": {
+   "bytes": 6727,
+   "sha256": "d290a7ebc5b5e13797f0e0a6becd575c172286b74cc6538164944e5737bfdf94"
+  },
+  "NaowhForever_Discovery/View/BagHero.lua": {
+   "bytes": 3002,
+   "sha256": "f3186e9f7d6cc5e520ae166e20d74a99c9fe0024af84ab424a20d73a112f088d"
+  },
+  "NaowhForever_Discovery/View/BookRow.lua": {
+   "bytes": 3254,
+   "sha256": "f463fc1bcb61dff8037d02701359c5c2149e28ccbbbde41381c4a24be63278a1"
+  },
+  "NaowhForever_Discovery/View/BooksHero.lua": {
+   "bytes": 8763,
+   "sha256": "fd25e06e0c64019cb9785a01d56de05d2ae62383d31bd4307ff11fec095db3ab"
+  },
+  "NaowhForever_Discovery/View/StepRow.lua": {
+   "bytes": 2235,
+   "sha256": "4d32ec997931c4492adbcbf55b4899c57a4ebca22d7b064e5856bad8b050009a"
+  },
+  "NaowhForever_Discovery/View/Style.lua": {
+   "bytes": 888,
+   "sha256": "555a2845b7d3f8176d4c38faafba5d9b1df9bea4ca541d674ce785bc36acf617"
+  },
+  "NaowhForever_Discovery/View/View.lua": {
+   "bytes": 3157,
+   "sha256": "0b85d2d2f8217c69fdd9b6aafc8797f4df429fafc62e149eafebcee9d94d21a4"
+  },
+  "NaowhForever_DungeonJournal/AcceptShared.lua": {
+   "bytes": 2042,
+   "sha256": "739e4aa99df4c7459b11187d25c6898ba4f8260e935c416a62689022b864ea8e"
+  },
+  "NaowhForever_DungeonJournal/Constants.lua": {
+   "bytes": 468,
+   "sha256": "0797629e64c3c3b960f5198d4f63a59afaaa2e43909b30cc221c769ea1fb1562"
+  },
+  "NaowhForever_DungeonJournal/Data/Abilities.lua": {
+   "bytes": 9554,
+   "sha256": "cdf065e4bdfd97cf1fcd47cae9632cecd46155ad01f09c7375a5109e7bcdb88d"
+  },
+  "NaowhForever_DungeonJournal/Data/BiSQuests.lua": {
+   "bytes": 25086,
+   "sha256": "a5bffd24c23187a0c54bfe593174611ce3dc6947b35e40adca8b6cefdaf9533b"
+  },
+  "NaowhForever_DungeonJournal/Data/BossInfo.lua": {
+   "bytes": 10424,
+   "sha256": "d0e772f2407ea74bebf561650c7443fa7a4c01bc814150d7fd937e6276a6d530"
+  },
+  "NaowhForever_DungeonJournal/Data/BossQuests.lua": {
+   "bytes": 1980,
+   "sha256": "3ee9fd8390c7803d623abc09ac52945c381715052ecd632c47333061a4511be6"
+  },
+  "NaowhForever_DungeonJournal/Data/Build.lua": {
+   "bytes": 220,
+   "sha256": "300934b43ff42d9d1b07f966425d4d20448210725b7c1ec88b9d01b71cc41a91"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/AlcazPrison.lua": {
+   "bytes": 398,
+   "sha256": "f161cae9e1423f9e218c91ff86fd806f62517615f3d0bc8d07b3e24df5de0b63"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/BarrowDeeps.lua": {
+   "bytes": 1047,
+   "sha256": "3d23bc64430b9de8a2462e97f548505d29f5a5eb64e172036ab5e7edd037706f"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/BlackfathomDeeps.lua": {
+   "bytes": 1661,
+   "sha256": "a0ced1118b4289539a1fcd035cdd4a7c8ac724432cf352b0f5fc8869eee12756"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/BlackmawHold.lua": {
+   "bytes": 309,
+   "sha256": "95011620ec40d1e5010f1ee5e7eb8c7a756f9960a5e5fb2f010405fd89cd5161"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/BlackrockDepths.lua": {
+   "bytes": 5131,
+   "sha256": "3792527523c2504bb378551f7c211f54ee06302a76ed1940b5971a0f5b2d6c1f"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/Dalaran.lua": {
+   "bytes": 1353,
+   "sha256": "10e9a57639dd22f24981dab15c7adba248014eb5b0d0247b514b13c2da9d454f"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/Deadmines.lua": {
+   "bytes": 1859,
+   "sha256": "9644ae9f7ebce653dfc50a981d7818eea7c778a52c160982b4cbb0c58971611e"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/DireMaul.lua": {
+   "bytes": 5095,
+   "sha256": "68f90a187d40bcf361448dfa413171439da7601168cede1718ca0481acfcb283"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/DrownedCity.lua": {
+   "bytes": 771,
+   "sha256": "1e93d12bfc4d2c92c5dbc7dd35dd30c1b3a75a9b818c7fd289629fbc3e1e9382"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/ExcavationSite.lua": {
+   "bytes": 970,
+   "sha256": "dafe69b05f3bd1b215d45f13f5b27df83913d87c4b020040e82a3600d30b8b8f"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/Gnomeregan.lua": {
+   "bytes": 1429,
+   "sha256": "adf2b9c7c31a8dead7f7766baadf91dc98e4445843479e588110ceb38764ae77"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/HallOfThanes.lua": {
+   "bytes": 999,
+   "sha256": "23127d4c2446c8f9d1ad996b5b6f85f53f60fc88232f59afbdc6f92b223df75b"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/HyjalSummit.lua": {
+   "bytes": 1327,
+   "sha256": "eb9d8fe34dc102fe6a04a82bc6d5ba70baeb2a020407e65c77432d49e59882fc"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/Kroldok.lua": {
+   "bytes": 315,
+   "sha256": "9d1deac1c5cf513b0bc01736edc54471f1f59ff63de4646c7b3d1f6bbd95d1ad"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/LowerBlackrockSpire.lua": {
+   "bytes": 3246,
+   "sha256": "2626fb7e3fe6f02f68db0148995916d2cb72880fd1c3f215e68f8ad8bcb27833"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/Maraudon.lua": {
+   "bytes": 1764,
+   "sha256": "cb2134ca107ca3c886c8f559093959549b7416f689bd2d4b958879cad0db53c8"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/OnyxiasLair.lua": {
+   "bytes": 585,
+   "sha256": "6fcb435d552903e241085bc31036cd54fe72f976daad0636f561d271176893f0"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/RagefireChasm.lua": {
+   "bytes": 919,
+   "sha256": "afcc00752f55b295b66af0a596e38405d5abfbb7afc66ebcb2f2d9ee9a4d9354"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/RazorfenDowns.lua": {
+   "bytes": 1558,
+   "sha256": "b6d1a9b91f4c1efec644d9791557e7a65a092d6ed6b922a7a460ea32cb84fd97"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/RazorfenKraul.lua": {
+   "bytes": 1851,
+   "sha256": "242ded77e24cdc8c83493c13f5b5fc967d4071f474f914aa3df9a8d768ea6916"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/RuinsOfLordaeron.lua": {
+   "bytes": 1440,
+   "sha256": "401e27b0fb47356149d6485109104aa0e8bb4cce7e177cf2400fce77e043267a"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/ScarletMonasteryArmory.lua": {
+   "bytes": 886,
+   "sha256": "da43939900527f220fcd483915611eedfd70d68ab9099d54b7c860cfc9469fa9"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/ScarletMonasteryCathedral.lua": {
+   "bytes": 1210,
+   "sha256": "df2fb10378ba09d40f8be4fe8a6bb8badccec1fe10abaaa3c2d7c6d640efe1f4"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/ScarletMonasteryGraveyard.lua": {
+   "bytes": 1604,
+   "sha256": "684cd79ec5135b349c21218526642e689b2f3f6daabdd3e98d17229626485ee3"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/ScarletMonasteryLibrary.lua": {
+   "bytes": 1056,
+   "sha256": "3860e13566d4f06204b31c375923f6c8ffa96563e99766ef4ae4bcd711b19e5b"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/Scholomance.lua": {
+   "bytes": 3809,
+   "sha256": "faadff2d2c489446a0c6294eef1361ce9fad078346e31bf399cebf526a4ab620"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/ShadowfangKeep.lua": {
+   "bytes": 2242,
+   "sha256": "e8a2041b324add1a0555ac52b396e87b6c5011a227b9b4c5a7e709e4905b5f1b"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/ShapersTerrace.lua": {
+   "bytes": 595,
+   "sha256": "5327b6fb578998ad239485e80a322ddd204341c9faa99a3c2c8a4411dd0083fa"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/Stockade.lua": {
+   "bytes": 1225,
+   "sha256": "a57c4f912c0f26eea86e35956cf8869d5004ba9bacd769f4d571bce54bc3a566"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/Stratholme.lua": {
+   "bytes": 3927,
+   "sha256": "8675fdf8ea97513fc9ea22324c4b97140a598754078ba383f7d2d376a2922420"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/SunkenTemple.lua": {
+   "bytes": 2238,
+   "sha256": "8a3b2a430b22715d0581a979804a259b6b918ad70fe7a9154a40dcc633724345"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/Uldaman.lua": {
+   "bytes": 1834,
+   "sha256": "e176902bec0fbdb47cd75c2068c36e7c4c4a9f29803a4495dc7db8546ec8eee3"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/UpperBlackrockSpire.lua": {
+   "bytes": 2356,
+   "sha256": "1c68a6a43826f7036916c295ea23a7803dce60af1d5914eca6c11280f4e28279"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/WailingCaverns.lua": {
+   "bytes": 1751,
+   "sha256": "4ee3a74deaf7232580dcebf5705d1b076ab3043246dbc879b5edd0f32a264481"
+  },
+  "NaowhForever_DungeonJournal/Data/Dungeons/ZulFarrak.lua": {
+   "bytes": 1797,
+   "sha256": "7db95569144b74889d563414c52c56a7edb49200511f6f3bd1dd21b975b648d0"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/ArgentDawn.lua": {
+   "bytes": 5585,
+   "sha256": "8d8b22ed63a751875cecd2cdb3e0eafba17eb51d26c336a9fdd6418622f1975b"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/AzerothCommerceAuthority.lua": {
+   "bytes": 643,
+   "sha256": "1d707ddc0b90ba19ca5cdf33609be263ae76590804db60d16a81443f9585fc71"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/BootyBay.lua": {
+   "bytes": 763,
+   "sha256": "d1dd0fed13d7be69972cb7c8409c6ceb42b07192f00d935505a9c58e988f710e"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/BroodOfNozdormu.lua": {
+   "bytes": 918,
+   "sha256": "c6b2da27405ae7d947806753611935f847cf561dce580cc10ebf81d2fb620c88"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/CenarionCircle.lua": {
+   "bytes": 3675,
+   "sha256": "b405f933ad485b4f891241a7089d9411a6bee35645b960ce10fbb2dbe287bf94"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/DarkspearRaiders.lua": {
+   "bytes": 2513,
+   "sha256": "1643ec896e74a15774664d4bd2ff92b9de745f8c9707fbd0b493d7d6689613eb"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/DarkspearTrolls.lua": {
+   "bytes": 613,
+   "sha256": "ead1dac038a60f705275a0c76edc38b79100190d6196cb798d78bbb68ef18c70"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/Darnassus.lua": {
+   "bytes": 1087,
+   "sha256": "b39f94f58f776e1f20c8c5ec6e58949174e46fbd79c7415b212c602f748e2fd2"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/Defilers.lua": {
+   "bytes": 3177,
+   "sha256": "2eba14da4b7c670848f8a95ce8d9a8ede51c132df28b4a751a2577c48a8c8fd6"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/DurotarSupplyAndLogistics.lua": {
+   "bytes": 597,
+   "sha256": "e1eb24a203b54c12f9a5b97b033cbfd408d18c7156be6bb2b844e6245e38d555"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/EarthenRing.lua": {
+   "bytes": 752,
+   "sha256": "0ae0b74caf7b18291e4aebbbcd316404bef6b3609ad14d7c89e5fcd565be14d2"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/Everlook.lua": {
+   "bytes": 829,
+   "sha256": "7e326ab1df78f219d5d5846cb3cf0a9a35656517304d9f20072144fc03eca344"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/Gadgetzan.lua": {
+   "bytes": 1224,
+   "sha256": "18ed3829da26a4de67cedb0c1c21305645b5d28279f5fcc221cf3a7d82dea4fe"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/GnomereganExiles.lua": {
+   "bytes": 621,
+   "sha256": "e25c8ce632c1ddf848ab3d71e4823d82a60216348e4b8acd5515f8e35b01e9d6"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/GuardiansOfHyjal.lua": {
+   "bytes": 599,
+   "sha256": "ac43a4b2339ff9d140025f955c9020036ae3531d217168185375082b8f44fb0b"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/HydraxianWaterlords.lua": {
+   "bytes": 485,
+   "sha256": "3eb74467533495b638309eb1bf5db3384abadc70b7844fca19df8cf4dfc6b7d7"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/Ironforge.lua": {
+   "bytes": 592,
+   "sha256": "a451aba868ec55997e39bed13d5da3aca7449519ade892aa61d25feb6da6bfc8"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/KirinTor.lua": {
+   "bytes": 812,
+   "sha256": "91d8d60652c9c3700ba16f7f0f36d5a3bef242bb8d3a261a03770f368811b5ef"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/LeagueOfArathor.lua": {
+   "bytes": 3241,
+   "sha256": "f72eecaaecf1832de93496479d98780e7a417db657bcbe2914049721c855acba"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/NightclawDruids.lua": {
+   "bytes": 2283,
+   "sha256": "0fbf2835d99f18eff9ac4bdb698b9138af4785c022fca3f3b3a5cca770e4394b"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/Orgrimmar.lua": {
+   "bytes": 1021,
+   "sha256": "e66848c075e28b27c18d438d1793194b49392b8fce5b11cd838bb3c5644fc86a"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/Powderfuse.lua": {
+   "bytes": 747,
+   "sha256": "320b72812c00e4443c60aac50fa16dbfa0fb12e664fe9b658250898b3ed06e8a"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/Ratchet.lua": {
+   "bytes": 744,
+   "sha256": "6d52c49c110e3387864fe87b7943172e0de61079a9b2b973f628152ce9d7fb03"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/Stormwind.lua": {
+   "bytes": 711,
+   "sha256": "e97efbc06f451316606bfedfebe0d76e5cb2f7aa65b0ddfda159d33a1592ff7a"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/TheWatchers.lua": {
+   "bytes": 1090,
+   "sha256": "9a8aee003257810ce78a388c7ebc966b625e5fc37226c08fbfbf7bacb68f79d3"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/TheramoreExpeditionaryForce.lua": {
+   "bytes": 2483,
+   "sha256": "8566808646b0aec2e236c582c2659e92eb1559db43739652be1033e49c4461ea"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/ThoriumBrotherhood.lua": {
+   "bytes": 5152,
+   "sha256": "d14392e3d9645fc433e3d5d152fc75f9a38d4085b969b16fe36e41af8cf32a12"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/ThunderBluff.lua": {
+   "bytes": 869,
+   "sha256": "596130734e1055d8ba5caf27a0b4c340e5b763a78d1354e1969ce63206b89b9e"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/TimbermawHold.lua": {
+   "bytes": 2375,
+   "sha256": "489797fd6191a89a2714b97502fd2f7a6db0b64b7cda6037d276a269588261f5"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/Undercity.lua": {
+   "bytes": 590,
+   "sha256": "60bab13d3d6be48e73b499e8f1497b02f7fbcf54ebfb22f832320481b6a6218d"
+  },
+  "NaowhForever_DungeonJournal/Data/Factions/ZandalarTribe.lua": {
+   "bytes": 1281,
+   "sha256": "80e0e9de9dfbae8c28fb6abb9060e025a96c1dd0da74f8b664f9ee8572e673d6"
+  },
+  "NaowhForever_DungeonJournal/Data/Items.lua": {
+   "bytes": 49757,
+   "sha256": "56298f7ba68055dd5d2dd52da313a49fc6246294474ec56e8b58e377c324f18d"
+  },
+  "NaowhForever_DungeonJournal/Data/Maps.lua": {
+   "bytes": 12990,
+   "sha256": "e82338726d2d884235d5c76a3b383760c0707aca89c6a623682c493382d036bf"
+  },
+  "NaowhForever_DungeonJournal/Data/QuestChains.lua": {
+   "bytes": 57080,
+   "sha256": "46eef8213973d489a7d5ebc398f5e79ddf5bf65fda44b8cf7a35c9b4e05f57a0"
+  },
+  "NaowhForever_DungeonJournal/Data/Quests.lua": {
+   "bytes": 42837,
+   "sha256": "4607a98c04463731b6a4b7713175a8e2b654222ac0abf83d74b48d6231641190"
+  },
+  "NaowhForever_DungeonJournal/Data/Tips.lua": {
+   "bytes": 24538,
+   "sha256": "16ed6254bbd959a70d6c7f2b5d8d69658210326f9b2b02f3bd3f794222d26505"
+  },
+  "NaowhForever_DungeonJournal/DungeonJournal.lua": {
+   "bytes": 11873,
+   "sha256": "7b06759f9968e54e30b5e9e393dc2742c0a63bd9da3e986936db2cba02683cb8"
+  },
+  "NaowhForever_DungeonJournal/DungeonJournal.xml": {
+   "bytes": 6643,
+   "sha256": "abe6c1b2f0942f08a6687233e39d2c0398c4dde83ccf961873b085aea3fa538c"
+  },
+  "NaowhForever_DungeonJournal/ItemProbe.lua": {
+   "bytes": 2894,
+   "sha256": "233394de9905ad5c237f8306e89991f7373c900d90dc8f89e25c2907d1aea054"
+  },
+  "NaowhForever_DungeonJournal/Kills.lua": {
+   "bytes": 9869,
+   "sha256": "79aa14cddb4a3a14501a539cc351a3e81c919023e1ebe8b5fc92a2f305fc7aa3"
+  },
+  "NaowhForever_DungeonJournal/Loot.lua": {
+   "bytes": 8590,
+   "sha256": "9f88d66bff7c6e266cae7eb9cf03e08a9bc10e4441fdc3047944e8ffbd0c7fee"
+  },
+  "NaowhForever_DungeonJournal/Looted.lua": {
+   "bytes": 5579,
+   "sha256": "6d017a0663a07a9edf871b381bd2c3d13c8e97b4365b7b0f18b9ab0194e0326b"
+  },
+  "NaowhForever_DungeonJournal/Media/Maps/Dalaran.tga": {
+   "bytes": 3145772,
+   "sha256": "d1ef0fdca99fd1ef17ec5f58e6077e6d70985d8ebde9f67d3b379349c1c120fe"
+  },
+  "NaowhForever_DungeonJournal/Media/Maps/Dalaran2.tga": {
+   "bytes": 3145772,
+   "sha256": "a063bb9495d453c084dbecb394700a2d986dddc65a178aec0df1ba020a7cc65f"
+  },
+  "NaowhForever_DungeonJournal/Media/Maps/ExcavationSite.tga": {
+   "bytes": 3145746,
+   "sha256": "f09da770ea3f2260cae72e2812a6bf7dddd3d3840f9bf64e021cad81d127ac2a"
+  },
+  "NaowhForever_DungeonJournal/Media/Maps/HallOfThanes.tga": {
+   "bytes": 3145772,
+   "sha256": "18d4cc8095d4085a3a4d04f7325b7cc8fb98211d838626e0dd010df55e5657c0"
+  },
+  "NaowhForever_DungeonJournal/Media/Maps/RuinsOfLordaeron.tga": {
+   "bytes": 3145772,
+   "sha256": "b21c0b39a5128d32c605ce764cec7d888c8b4dc0df5d6d3e6fe72ab5b22837c8"
+  },
+  "NaowhForever_DungeonJournal/Media/Maps/UpperBlackrockSpire8.tga": {
+   "bytes": 3145772,
+   "sha256": "bceaf189a54fc5a85597a54bea8eb7070ddf33566fcc4cd060e20586e0310a3f"
+  },
+  "NaowhForever_DungeonJournal/Media/Maps/UpperBlackrockSpire9.tga": {
+   "bytes": 3145772,
+   "sha256": "bc90094835a9cbf32a98b63677b96933938ecd783f301c92cc00f1a38d4a7827"
+  },
+  "NaowhForever_DungeonJournal/Media/Maps/WailingCaverns.tga": {
+   "bytes": 3145772,
+   "sha256": "084c3600f695e107abe3880dd55bca9c75d4bd725c25b21a000ed27420bfa5b4"
+  },
+  "NaowhForever_DungeonJournal/NaowhForever_DungeonJournal.toc": {
+   "bytes": 348,
+   "sha256": "126acf43ecb655366ab3ebaeedb77cbb1262d30eee334e08cb329dbe338e5dc1"
+  },
+  "NaowhForever_DungeonJournal/Quartermasters.lua": {
+   "bytes": 3305,
+   "sha256": "9c04c0c8b02406713149b6d3822380c07ce199c3b6e380feaea05c605d454f27"
+  },
+  "NaowhForever_DungeonJournal/Quests.lua": {
+   "bytes": 16316,
+   "sha256": "4a703717b2d0169c047bf19c1071f7e2ac832131a90a8b04c238e89b90cceb53"
+  },
+  "NaowhForever_DungeonJournal/README.md": {
+   "bytes": 39586,
+   "sha256": "9b7f5fe584aaf635c020d3b0cee66e601e2d8caa1116db6fa34d66fbe802674b"
+  },
+  "NaowhForever_DungeonJournal/Reputation.lua": {
+   "bytes": 7257,
+   "sha256": "251b4589054ce65ff08a009f7baccc14323103006e69930c663b179f7bf80bea"
+  },
+  "NaowhForever_DungeonJournal/ShareQuests.lua": {
+   "bytes": 5919,
+   "sha256": "c5f88298116f9b090f448a5d8ada17460131295845dfd9883fea8fa8e25ac696"
+  },
+  "NaowhForever_DungeonJournal/Sharing.lua": {
+   "bytes": 9005,
+   "sha256": "24c556232bcbaaa04f88f75b4a786a37593e30472aba1e13480be2d112a4e965"
+  },
+  "NaowhForever_DungeonJournal/Team.lua": {
+   "bytes": 3661,
+   "sha256": "5514af1107ef3313adfd59420ed7eb3045f221084815d8af1a37a3c2f9fb25ef"
+  },
+  "NaowhForever_DungeonJournal/UI/DungeonList.lua": {
+   "bytes": 10248,
+   "sha256": "550fb52cd484b6b69e051283be06e19d6662a3da5d7418fdd80dd7dc1c8f775a"
+  },
+  "NaowhForever_DungeonJournal/UI/EntrancePins.lua": {
+   "bytes": 7635,
+   "sha256": "8ae177d21a9aa87f1aef0dfe1f213f917ad5a2de45fb7d7d32eecf5e5ef2366c"
+  },
+  "NaowhForever_DungeonJournal/UI/EntrancePins.xml": {
+   "bytes": 555,
+   "sha256": "3a5de5406229d53d75fbe9558d85877e6c6a3932cbe541be0ba60b83e421c392"
+  },
+  "NaowhForever_DungeonJournal/UI/FactionList.lua": {
+   "bytes": 13292,
+   "sha256": "29efbd483f5234a2b62c622433f6efdac5afa5753aae9df2bf593249f5f86908"
+  },
+  "NaowhForever_DungeonJournal/UI/FactionSwitch.lua": {
+   "bytes": 3625,
+   "sha256": "a99e4b7c413feba8fbacaa900d639435909c6addecdb2dcbbd3eace6904cdb41"
+  },
+  "NaowhForever_DungeonJournal/UI/FiltersMenu.lua": {
+   "bytes": 6627,
+   "sha256": "ef11dcdc93d064778e6eae19e1261334425321bfa51a25c1e5afd3f17a64e794"
+  },
+  "NaowhForever_DungeonJournal/UI/GameTrackerFade.lua": {
+   "bytes": 1114,
+   "sha256": "50e923ccccdfe622a6e26d57b4f25bf22323211258d672cbe2ae7921dfdc640e"
+  },
+  "NaowhForever_DungeonJournal/UI/ListParts.lua": {
+   "bytes": 4506,
+   "sha256": "7553b710ee0b5468620a0edf9a6740fb45a99d43d148f7490ff44a2e5e0861d7"
+  },
+  "NaowhForever_DungeonJournal/UI/MapList.lua": {
+   "bytes": 10269,
+   "sha256": "60c596336751849ec077d05e9360d39844f178e903cf1dcd4ddad977e40d7182"
+  },
+  "NaowhForever_DungeonJournal/UI/MapOverlay.lua": {
+   "bytes": 4309,
+   "sha256": "099de6675b40c9c1040e4b645a6280c70d6d62575b6ad9270c61f88387821ac4"
+  },
+  "NaowhForever_DungeonJournal/UI/MapPanel.lua": {
+   "bytes": 8836,
+   "sha256": "88b0e1901f83296ee88b211fd7ee88c95fb91122ba8990473ec16bfa28533251"
+  },
+  "NaowhForever_DungeonJournal/UI/MapTools.lua": {
+   "bytes": 5423,
+   "sha256": "5731dea28bfbf79845bb9811e34f883fe36134091864f5f47ac5de3ac38e2a3e"
+  },
+  "NaowhForever_DungeonJournal/UI/MapView.lua": {
+   "bytes": 20016,
+   "sha256": "085dd4031fb5c29439daf93dd32b652642bda6b30a7b4715192af5c8742db9dc"
+  },
+  "NaowhForever_DungeonJournal/UI/MapWindow.lua": {
+   "bytes": 15389,
+   "sha256": "01579d72ac828fddccddbd1afb246fea464c633e5207d39bc798b154cef0ca4d"
+  },
+  "NaowhForever_DungeonJournal/UI/Popup.lua": {
+   "bytes": 2810,
+   "sha256": "38df1ac037834aa7000539dd48bad61623fd13a1edb6f89dafc051610202513b"
+  },
+  "NaowhForever_DungeonJournal/UI/QuestTracker.lua": {
+   "bytes": 7596,
+   "sha256": "4370c3bc0ba6111b72837cfa9e8c2bcc3609371f52f275b5eea8a4b827cc4287"
+  },
+  "NaowhForever_DungeonJournal/UI/Recent.lua": {
+   "bytes": 9667,
+   "sha256": "90879308876e7d8671c1e9dd0c5b137c1790ddb4b1a4d2913b34d3e013d81a4d"
+  },
+  "NaowhForever_DungeonJournal/UI/SettingsPage.lua": {
+   "bytes": 12320,
+   "sha256": "db4a340ce59e4db22254691d96478b56648292ec90b6daf54eb64214380953d9"
+  },
+  "NaowhForever_DungeonJournal/UI/TrackerAuto.lua": {
+   "bytes": 2310,
+   "sha256": "4b9497097c2c3c504d9627a42f8628edb2880a9864ac1ad78a3d5adeddff17b4"
+  },
+  "NaowhForever_DungeonJournal/UI/Window.lua": {
+   "bytes": 13465,
+   "sha256": "dcc32731ccdc38d2493427761b7b1b5e39fc6c50dea6929fe321da87efda7370"
+  },
+  "NaowhForever_DungeonJournal/View/AbilityRows.lua": {
+   "bytes": 5062,
+   "sha256": "ecbf8928c264e04835a2b70b263d8154557841d1751aa286b13091c5c5d55e81"
+  },
+  "NaowhForever_DungeonJournal/View/BossCards.lua": {
+   "bytes": 7748,
+   "sha256": "1ee3b0f6bfa636fa53f9a0cc741037ff24e7f97ff409363a2bd6a755c67dffe0"
+  },
+  "NaowhForever_DungeonJournal/View/BossChips.lua": {
+   "bytes": 5021,
+   "sha256": "795f6f66ba7138bfff9febc5ae6712aa6d99a99bbf8ab8af3cab5cc12c50c388"
+  },
+  "NaowhForever_DungeonJournal/View/BossHeader.lua": {
+   "bytes": 4649,
+   "sha256": "85c7b39c7826db633820eee7995d2ffae23cf423fc5240d69cd25677d8a53e38"
+  },
+  "NaowhForever_DungeonJournal/View/BossPage.lua": {
+   "bytes": 7351,
+   "sha256": "cbcc7b1bc4778d85d66aed1456eda6bb2217b1ac57a15708192588b515b6c461"
+  },
+  "NaowhForever_DungeonJournal/View/BossPanel.lua": {
+   "bytes": 8012,
+   "sha256": "e909bee94c5f956e12adeacfcfd16347c697e33f0893d079867a945daf738cea"
+  },
+  "NaowhForever_DungeonJournal/View/BossQuestRows.lua": {
+   "bytes": 5565,
+   "sha256": "b968647b526d64794296921437383bc986f3517ff4afa5de28a239e9eb78edfa"
+  },
+  "NaowhForever_DungeonJournal/View/BossTips.lua": {
+   "bytes": 3016,
+   "sha256": "f8d3f8c0143f350f907ec811bf11565534b9f7a13c17894f18cb26bdea86f774"
+  },
+  "NaowhForever_DungeonJournal/View/DungeonHeader.lua": {
+   "bytes": 11779,
+   "sha256": "9ff9b0775907636eeed44c876a405bc9e9154cdda90b40781be5f3f0b60cac9d"
+  },
+  "NaowhForever_DungeonJournal/View/DungeonPage.lua": {
+   "bytes": 7846,
+   "sha256": "7dbc27b3cb7418797b70e1b967810f4a3668a12024a2585fef96a9243c0a87e8"
+  },
+  "NaowhForever_DungeonJournal/View/FactionHeader.lua": {
+   "bytes": 8639,
+   "sha256": "944490a83d38e3927ed9b7bd0c5308c54ee7c3d43b8b0d041fb3de4a56cb2d08"
+  },
+  "NaowhForever_DungeonJournal/View/FactionLinks.lua": {
+   "bytes": 2690,
+   "sha256": "23b7dfc016b7c4452ad89335f8c84889f7b35cb1d1d39ec6f04d256b6ae37f2c"
+  },
+  "NaowhForever_DungeonJournal/View/FactionPage.lua": {
+   "bytes": 12847,
+   "sha256": "64391227f9780229ff5f79d2bdb589d633f7d2bb3e68eb70f5fd5f2298e8c28e"
+  },
+  "NaowhForever_DungeonJournal/View/HistoryRows.lua": {
+   "bytes": 2287,
+   "sha256": "9c711508378c0e4a29816d57cb15425c94a25acd89105ba69839e746e0a490fc"
+  },
+  "NaowhForever_DungeonJournal/View/IconLine.lua": {
+   "bytes": 1938,
+   "sha256": "442e55c6e723f3b6ec85b567d612fe84c096887a9bf57956a617bf2da16d6d40"
+  },
+  "NaowhForever_DungeonJournal/View/ItemMenu.lua": {
+   "bytes": 1616,
+   "sha256": "bfc9bf6fec817730f2cb90cb364e1c140f9145dde5e98a79347c03e3442f38cf"
+  },
+  "NaowhForever_DungeonJournal/View/ItemRows.lua": {
+   "bytes": 18455,
+   "sha256": "1b9bfbfb4b27ef4b9ce62cae58757b57d5c7d6b663b178a9518f4d0c92b6c947"
+  },
+  "NaowhForever_DungeonJournal/View/KillCount.lua": {
+   "bytes": 4347,
+   "sha256": "a056e512b69a9d55521dc970d9fad818661ca99b0e62fa92c3c2c05081e571cc"
+  },
+  "NaowhForever_DungeonJournal/View/Parts.lua": {
+   "bytes": 1141,
+   "sha256": "a6f82e64d3c310776e5d7e60952496513f717705fcdfde670277c1bec3e30896"
+  },
+  "NaowhForever_DungeonJournal/View/QuestDetailRows.lua": {
+   "bytes": 4147,
+   "sha256": "312d01695f408331dcf58fe538f9c543685b80e750ae915e970546af95865266"
+  },
+  "NaowhForever_DungeonJournal/View/QuestPanel.lua": {
+   "bytes": 6481,
+   "sha256": "70d07bbdde5b834909c23f460115aaefba8261a67e720f026989544733934113"
+  },
+  "NaowhForever_DungeonJournal/View/QuestRows.lua": {
+   "bytes": 25588,
+   "sha256": "302a636f9587484d66ce4cb7b432b469a81ef01448fc179dac0b55d0cc4e337d"
+  },
+  "NaowhForever_DungeonJournal/View/RankReward.lua": {
+   "bytes": 3928,
+   "sha256": "ed6cda51436bacad5ab0d82ea8d246059840ca391a638f80b73031f2ed25e20c"
+  },
+  "NaowhForever_DungeonJournal/View/RankTrack.lua": {
+   "bytes": 4587,
+   "sha256": "ccc9aa2f08685039c542f5e75f599553fb5086a216f660d0679753b71e3aee3b"
+  },
+  "NaowhForever_DungeonJournal/View/RewardGroup.lua": {
+   "bytes": 2579,
+   "sha256": "47acab406322c72f54c6d29e6b72dc39a6abd41ae9fc4d690dd9c21bd0d8cec6"
+  },
+  "NaowhForever_DungeonJournal/View/RollRows.lua": {
+   "bytes": 4839,
+   "sha256": "6387cca68bfce0484122504c6a3af1828dcc8c86e326256c6cad8690d4945578"
+  },
+  "NaowhForever_DungeonJournal/View/SearchPage.lua": {
+   "bytes": 2567,
+   "sha256": "3929a6c90852c75150e32a98e0d91e471fb6659c7f78e87077b0a14baf8ae807"
+  },
+  "NaowhForever_DungeonJournal/View/StandingTrack.lua": {
+   "bytes": 6879,
+   "sha256": "7d847aa9df4b15a0dbfed3f2eef7747d7c0c07dda1dae75d012014bb0cecef62"
+  },
+  "NaowhForever_DungeonJournal/View/Style.lua": {
+   "bytes": 3841,
+   "sha256": "2041c025dbb3322797b422301de5d58601d12687cdac06e4d5e58027910793a9"
+  },
+  "NaowhForever_DungeonJournal/View/TeamRow.lua": {
+   "bytes": 2302,
+   "sha256": "5429e30b761b494fdea15e9216ded60d8d492337338bc1d2ea92491a8f1dde36"
+  },
+  "NaowhForever_DungeonJournal/View/TierHeader.lua": {
+   "bytes": 2048,
+   "sha256": "796fbee9a495ddaa82591baf96bf137b3344a4870d6f2e22649d7536561ab869"
+  },
+  "NaowhForever_DungeonJournal/View/View.lua": {
+   "bytes": 9537,
+   "sha256": "426048186ada997c07a8c91f2908e99a99d13aa51d597c33560540317a5e2d43"
+  },
+  "NaowhForever_GearSets/Constants.lua": {
+   "bytes": 257,
+   "sha256": "76e78d6271caf3b91c97f16e47146207ff0395cd25106220eb95f62dc208c647"
+  },
+  "NaowhForever_GearSets/GearSets.lua": {
+   "bytes": 2464,
+   "sha256": "1621dc08c4ca12cb0e5b31941b348b2051cd4b55090cab123852df902e511d49"
+  },
+  "NaowhForever_GearSets/GearSets.xml": {
+   "bytes": 464,
+   "sha256": "052ed604aa4797a8ebbb2543f1e5091627aa827ae4898ca72f8639728d19e75b"
+  },
+  "NaowhForever_GearSets/NaowhForever_GearSets.toc": {
+   "bytes": 295,
+   "sha256": "12e666aa0c97616df139403ebdd6d1b3933e2ad37e135796204997fa4421e4eb"
+  },
+  "NaowhForever_GearSets/README.md": {
+   "bytes": 3558,
+   "sha256": "f3182d70abc13307252ef0efbb27be8cfdd7184c8bf7ae211241a119c741364b"
+  },
+  "NaowhForever_GearSets/UI/Bar.lua": {
+   "bytes": 5859,
+   "sha256": "f423287f34b8bac53ed0e96b2bb1a5c7c29267c7837f8e85bddfebb13b76e873"
+  },
+  "NaowhForever_GearSets/UI/Dialogs.lua": {
+   "bytes": 6400,
+   "sha256": "7e18d15492a70c29ef778b3df7cc1d28745b5c9e163694436cbbbcece7282b85"
+  },
+  "NaowhForever_GearSets/UI/SettingsPage.lua": {
+   "bytes": 7824,
+   "sha256": "aee80cf1b9595fcff84054bb135d2cbd2be0b1eeeb35ae9ea5752fc154b83ee1"
+  },
+  "NaowhForever_GearSets/UI/TrinketBar.lua": {
+   "bytes": 7603,
+   "sha256": "ea6be26fb2a97765268c7e0c3d30bcf29dc6f34d9c175632ab46e8486ad8ac54"
+  },
+  "NaowhForever_GearSets/UI/Window.lua": {
+   "bytes": 6723,
+   "sha256": "3026bdf25a2fb6ab0e0c2a776790a9525a73d0b1d4f3da652f4975a168600a12"
+  },
+  "NaowhForever_GearSets/View/Look.lua": {
+   "bytes": 1571,
+   "sha256": "4536822572a35b47b34c279930e3098cfbf384e6478020c43b94bde14484c7bd"
+  },
+  "NaowhForever_GearSets/View/Style.lua": {
+   "bytes": 465,
+   "sha256": "7fe7f7ac81921aa95125b0176303b22d2965d96bf7c07c33fb83cea97988a40f"
+  },
+  "NaowhForever_GroupInspect/Constants.lua": {
+   "bytes": 679,
+   "sha256": "bf80bca4382c62c11e7809a949af389679f40f0ecac0c9c27b439a294c8bf167"
+  },
+  "NaowhForever_GroupInspect/Data/Preview.lua": {
+   "bytes": 11411,
+   "sha256": "dcfa08b3ca9ed3106a9b4a93e05f8e020489ca1e1e3bf3e66d5be1ace75e2f5e"
+  },
+  "NaowhForever_GroupInspect/GroupInspect.lua": {
+   "bytes": 2299,
+   "sha256": "a8c91e8b525601cf6fb53279b5c5eb992bdb270710fd88810382e31a67c513a8"
+  },
+  "NaowhForever_GroupInspect/GroupInspect.xml": {
+   "bytes": 1073,
+   "sha256": "406dc5c4d8d03095259e38780fd3ce2df9aae36daa1afb336124c5c2f373ff9d"
+  },
+  "NaowhForever_GroupInspect/Inspect.lua": {
+   "bytes": 9499,
+   "sha256": "05d2b55f6e9eab40378bb1b5ec292e339ec5e82eb37b6cca086115845b8342c9"
+  },
+  "NaowhForever_GroupInspect/Message.lua": {
+   "bytes": 4235,
+   "sha256": "d4df512163a9cf864a11b8b49bbfcbb10afb5a109cce0fb86b36a0d88bc6ed8c"
+  },
+  "NaowhForever_GroupInspect/NaowhForever_GroupInspect.toc": {
+   "bytes": 356,
+   "sha256": "f01a83e829bc1ff3150643019ebb84c07a1ee6e36bad57234045519d5fe6c9d7"
+  },
+  "NaowhForever_GroupInspect/OwnStats.lua": {
+   "bytes": 3816,
+   "sha256": "898634ab5fd0e04d55fe9cbd94086698469e2d8a68103ce8ae3e186877e78639"
+  },
+  "NaowhForever_GroupInspect/PreviewGroup.lua": {
+   "bytes": 4248,
+   "sha256": "3c4417b290c5a8ca0ac73018a6d27b4df6c23db6f97154a39a2ace8ad4b1a5f8"
+  },
+  "NaowhForever_GroupInspect/README.md": {
+   "bytes": 11426,
+   "sha256": "29cd481d9ea8ddb7f8364e2711aa76cd477d178d4a119871857b26f5545f9458"
+  },
+  "NaowhForever_GroupInspect/Records.lua": {
+   "bytes": 6673,
+   "sha256": "4617a5f1a6ff04ec6d556d5d23f970407fde42852e01481a95e9bb6d536005a3"
+  },
+  "NaowhForever_GroupInspect/Share.lua": {
+   "bytes": 7530,
+   "sha256": "bbfc9aced04505bd5168394ee5839d68786e9f92a151859f74bd5efea82d583e"
+  },
+  "NaowhForever_GroupInspect/Stats.lua": {
+   "bytes": 3710,
+   "sha256": "201049cfbde489b60be26433263d015d95a5dd41e771ceb389c8ef0dba172d85"
+  },
+  "NaowhForever_GroupInspect/UI/Menu.lua": {
+   "bytes": 1161,
+   "sha256": "5c88f38459bbbea590649f029cc18978a27bc9bf407fce6c84bcad24f2f86dd6"
+  },
+  "NaowhForever_GroupInspect/UI/SettingsPage.lua": {
+   "bytes": 5501,
+   "sha256": "fd69a7ed7c0e9ebeedc8f0e6f960432b15effeb197e4275b4e26f63879ea7c7d"
+  },
+  "NaowhForever_GroupInspect/UI/Window.lua": {
+   "bytes": 6172,
+   "sha256": "affc5e2e8049e703c694c8904f7c483a233ba9c248b4914c9dc3ca8469a687bd"
+  },
+  "NaowhForever_GroupInspect/View/Card.lua": {
+   "bytes": 8108,
+   "sha256": "390ef2b425e43b5de2086e39854e8bc6287311ea6ef26a58d0da41c9f477818d"
+  },
+  "NaowhForever_GroupInspect/View/CardPaint.lua": {
+   "bytes": 4239,
+   "sha256": "e0c027fbe5bcbdd972cef18e533b7f4fba5402704905a40748d5b46d2c534e68"
+  },
+  "NaowhForever_GroupInspect/View/Gear.lua": {
+   "bytes": 3160,
+   "sha256": "baa23f0a07932d58cb36ae95087c760cfc11b0de5f9e9a20f0ed908f524556d8"
+  },
+  "NaowhForever_GroupInspect/View/Parts.lua": {
+   "bytes": 3873,
+   "sha256": "9399f73690a97e29fd4de66624c4b752e135ffe1182bdad9e617cdfa610ad20f"
+  },
+  "NaowhForever_GroupInspect/View/Party.lua": {
+   "bytes": 1712,
+   "sha256": "ef463c74e6ed90e3210b12e759ffae01e0aef91d40fe929fe8d279d4fd76ebe3"
+  },
+  "NaowhForever_GroupInspect/View/Pill.lua": {
+   "bytes": 2218,
+   "sha256": "7570da8eff8d15143a5e8e323702d3803d7f504c1594b748eb0c8a453c4037b2"
+  },
+  "NaowhForever_GroupInspect/View/Raid.lua": {
+   "bytes": 4096,
+   "sha256": "c6f470b63fc4a3fab0b3162cf088daf0a29388deb0fcb7187634549fd49ccc4d"
+  },
+  "NaowhForever_GroupInspect/View/RaidBar.lua": {
+   "bytes": 4141,
+   "sha256": "3d2163d7c5787b61d211f3b977dfff5973583f0f5e951a555ad2420c9b526fc0"
+  },
+  "NaowhForever_GroupInspect/View/RaidOrder.lua": {
+   "bytes": 3167,
+   "sha256": "524172358a706f993b84870044322ca31d1509c1040ff07c67fb300bf52437e3"
+  },
+  "NaowhForever_GroupInspect/View/Row.lua": {
+   "bytes": 6614,
+   "sha256": "93a8b622198aec50826b1c02b63d0158a200adca0fde8c5df76fee657d9ea580"
+  },
+  "NaowhForever_GroupInspect/View/Solo.lua": {
+   "bytes": 1294,
+   "sha256": "ff6fec6399ebfb48971403e72da7b263219bae78d3f612d76e8ebd45cb6686db"
+  },
+  "NaowhForever_GroupInspect/View/Style.lua": {
+   "bytes": 3336,
+   "sha256": "a4f5dc1d2dfdd2bdd1709a820603212fffe8c392d748b1179d04bf1583dbeefc"
+  },
+  "NaowhForever_GroupInspect/View/Texts.lua": {
+   "bytes": 6224,
+   "sha256": "67528c3a63bd89dd675aa62b855ed7c1eda91c5fe4e345ea7d8afc51385fc638"
+  },
+  "NaowhForever_Macros/Commands.lua": {
+   "bytes": 2932,
+   "sha256": "4d7a6c3d3caf2371bba3d133b288cd1f10afd821be0456248b4475e7c42b6e26"
+  },
+  "NaowhForever_Macros/Constants.lua": {
+   "bytes": 343,
+   "sha256": "4943c826625b45b32ebd9970c426374895d34500ebf5e415199e4533b05ce833"
+  },
+  "NaowhForever_Macros/Data/Items.lua": {
+   "bytes": 307,
+   "sha256": "81095750fd9da12dcf26e0a407d51117df9e626657cd058b56db1a7c6013f7af"
+  },
+  "NaowhForever_Macros/Macros.lua": {
+   "bytes": 2010,
+   "sha256": "cc0ad379067bf0308848f10fa654b377ed0880b699b18da3123ce502dc94e58a"
+  },
+  "NaowhForever_Macros/Macros.xml": {
+   "bytes": 767,
+   "sha256": "8331e6b135c1a72e8086855c47122c5a615dbba6a4b3947c405c65dd8dbfda24"
+  },
+  "NaowhForever_Macros/NaowhForever_Macros.toc": {
+   "bytes": 314,
+   "sha256": "6ddd1febfcbf3335b57b3d38655a0676b1be246b71ba9b58f518b85984e3cd08"
+  },
+  "NaowhForever_Macros/Profile.lua": {
+   "bytes": 1831,
+   "sha256": "1e1f6e85a35800ac1d54c20c85e63e2b872022d2d595fb2b484ac3b6a1e1b0d9"
+  },
+  "NaowhForever_Macros/README.md": {
+   "bytes": 6974,
+   "sha256": "ef1142f546a81228f68d15f4e92f3c45067d2b51feaa638dfe6b8299af5be33a"
+  },
+  "NaowhForever_Macros/Sharing.lua": {
+   "bytes": 5443,
+   "sha256": "a50648eedf16f348a4574f836309dd7fec84e6c571fdbfddb2ed32dcb581a535"
+  },
+  "NaowhForever_Macros/Smart.lua": {
+   "bytes": 8790,
+   "sha256": "59dc4adf36b2b685e783e6341f004adfafcbe58895fe00f9c5a175482d184d0c"
+  },
+  "NaowhForever_Macros/Store.lua": {
+   "bytes": 2968,
+   "sha256": "9cbe7c4dff7d274e3b6deff3d793851f56333a9e1a00cec8ff26900d85f26176"
+  },
+  "NaowhForever_Macros/Text.lua": {
+   "bytes": 16889,
+   "sha256": "0140fb628eb12f24b66f9c50c0501df3a231b22624cfbadb814d0221721ebec6"
+  },
+  "NaowhForever_Macros/UI/Editor.lua": {
+   "bytes": 21503,
+   "sha256": "33da5f6c064cab3a34805d52c06cf7a1e9240304e3f91a7cc75480614da4b9b0"
+  },
+  "NaowhForever_Macros/UI/Inspector.lua": {
+   "bytes": 14111,
+   "sha256": "594ddbfa57b85fe5195681e3f3aec28a78ea82238c5aa98bc0907ac7df1aa9dd"
+  },
+  "NaowhForever_Macros/UI/Library.lua": {
+   "bytes": 9205,
+   "sha256": "daa35fceb769e941a348c48b245745a6800aaddd4a7d368e0bc3593df4451df9"
+  },
+  "NaowhForever_Macros/UI/MacroList.lua": {
+   "bytes": 5317,
+   "sha256": "c7d8b02d1901e84469fc3a76747ff323eb5ef2382f2e6ff62affeb8479015a16"
+  },
+  "NaowhForever_Macros/UI/SettingsPage.lua": {
+   "bytes": 5318,
+   "sha256": "8de8e9f853f4cbbeb5f13349eaeb866f9b513a9483b5c59e853e6c7692dc7903"
+  },
+  "NaowhForever_Macros/UI/SmartPage.lua": {
+   "bytes": 6720,
+   "sha256": "4655cfae55d5c7eddf5eb4749bcd97227a892dfcf08ec6810a88ba0c765bfd5c"
+  },
+  "NaowhForever_Macros/UI/Window.lua": {
+   "bytes": 13025,
+   "sha256": "d62668f54ab545986f292de611d45d5f1be8e7fdb10a117d7849d58adb68fdc3"
+  },
+  "NaowhForever_Macros/View/Parts.lua": {
+   "bytes": 3235,
+   "sha256": "16c63111a484e8bed035951216f2412e357eab6e47f09b6b4fe6e365240076fb"
+  },
+  "NaowhForever_Macros/View/Style.lua": {
+   "bytes": 747,
+   "sha256": "a21d3ee9b4811bb21dd20d1c6ac5d6fc9c5ab724f42320f8aecb1913c1aaaea1"
+  },
+  "NaowhForever_Professions/AuctionHouse.lua": {
+   "bytes": 1251,
+   "sha256": "d028b8ddef90609e9f10102b738d750edbd0b6d15cd5c60e83b60cb2b194077f"
+  },
+  "NaowhForever_Professions/BagRoom.lua": {
+   "bytes": 4067,
+   "sha256": "c8e97d7c7bd88e94a8b1ee263187e30f222b323314d230761ff324e69726ae6a"
+  },
+  "NaowhForever_Professions/Constants.lua": {
+   "bytes": 497,
+   "sha256": "b64ddef7cbd8e48d33bf89b378552078e96b6145932ce3f615767e70a2a71c83"
+  },
+  "NaowhForever_Professions/Data/CooldownRecipes.lua": {
+   "bytes": 396,
+   "sha256": "1b408984ce0a89ed80002885ee32565206d184d144e207845f156198b520841b"
+  },
+  "NaowhForever_Professions/Data/RecipeData.lua": {
+   "bytes": 389065,
+   "sha256": "fa47b43dcd44f7463711e88dabf447e9e57775530da9cedddc4e7fddd658271a"
+  },
+  "NaowhForever_Professions/Data/VendorReagents.lua": {
+   "bytes": 688,
+   "sha256": "269fa08e6e895d8070af3b12d0979a993a3ba9c81989cff41971ad315fbdb701"
+  },
+  "NaowhForever_Professions/Entries.lua": {
+   "bytes": 6117,
+   "sha256": "0c325fcd19c17eddd2574800e611768298588c598dfbd6391e92eed1e5541bfc"
+  },
+  "NaowhForever_Professions/Favorites.lua": {
+   "bytes": 982,
+   "sha256": "ef514f64b84789428c74f62f7b63bdfdd8b67679263da46e22a9d99764599b24"
+  },
+  "NaowhForever_Professions/Filters.lua": {
+   "bytes": 2896,
+   "sha256": "674a0a6d4579a58853283d528b2ea58e6a35d4179602cfde99743c32bb3fc837"
+  },
+  "NaowhForever_Professions/LinkView.lua": {
+   "bytes": 2515,
+   "sha256": "28beb0c816fb12350d4ae204ab7597575450af5eed69819af78e8cc50697f468"
+  },
+  "NaowhForever_Professions/NaowhForever_Professions.toc": {
+   "bytes": 354,
+   "sha256": "30e057e3d0d123261dd36d9c15c4cd9ee266432a71567076910f04e1b572bf11"
+  },
+  "NaowhForever_Professions/Orders.lua": {
+   "bytes": 9832,
+   "sha256": "6d80a8d0c062789906c0b484929687d47d90753ea92941c5ed22fc4d4c0ec49d"
+  },
+  "NaowhForever_Professions/Patterns.lua": {
+   "bytes": 4792,
+   "sha256": "bad4ef5d545d0c8290e9229b413dfaac6c5a1ff7f1c74bec148288f3ab69efd6"
+  },
+  "NaowhForever_Professions/Prices.lua": {
+   "bytes": 3073,
+   "sha256": "4444690947fc181f23e4669b56b7f12b57d6f7257becedf6bbd27a629d25be2d"
+  },
+  "NaowhForever_Professions/Professions.lua": {
+   "bytes": 1505,
+   "sha256": "067d2fca82b12916357b9d225a2e4d9cc8bda755951b5cd28a26613bffcb6dc3"
+  },
+  "NaowhForever_Professions/Professions.xml": {
+   "bytes": 1688,
+   "sha256": "57de0bf484b2de103747e7db0a172f84668c9e47703016cc991bfce94eeadbd8"
+  },
+  "NaowhForever_Professions/README.md": {
+   "bytes": 14869,
+   "sha256": "66db7e077a1eaeccc14ecb0f8fa7e9ad1efcd9ebd5de04df4e1b9e4e0ca3c98e"
+  },
+  "NaowhForever_Professions/RankAlert.lua": {
+   "bytes": 6478,
+   "sha256": "afd340f2ab2ae8ec682a20809afa6cb587839915e965907d725e10e4c316bbdf"
+  },
+  "NaowhForever_Professions/RecipeFinder.lua": {
+   "bytes": 17560,
+   "sha256": "ff9fdad98e322902a06ba3b2200e3e5b1c04beb445e0b20ad6ee4970a6e5fa6a"
+  },
+  "NaowhForever_Professions/Recipes.lua": {
+   "bytes": 6040,
+   "sha256": "5989994366ab98f710bdfc35da1187869dd82d55e0ea744d637da871ddefcd2b"
+  },
+  "NaowhForever_Professions/ShoppingPlan.lua": {
+   "bytes": 12940,
+   "sha256": "7935d2b24b4ade9a225df154a47673e8953ab2ebb19885f50584d8bc8ebe9fbf"
+  },
+  "NaowhForever_Professions/Text.lua": {
+   "bytes": 1556,
+   "sha256": "fc9bd89589ff23393885d4b909d36a6fed4be512ae8ef57ca8ddc09928ab04d2"
+  },
+  "NaowhForever_Professions/UI/Book.lua": {
+   "bytes": 8141,
+   "sha256": "692b79b493da5dd2bc8dca3177bc4cf0b460545c62514e3c61fc912848ae15d0"
+  },
+  "NaowhForever_Professions/UI/BuyRow.lua": {
+   "bytes": 6650,
+   "sha256": "b54d206dbf48899f124dfd3c22d4363c93b87fa25090f0bb9417e0926d7c7bf8"
+  },
+  "NaowhForever_Professions/UI/Buyer.lua": {
+   "bytes": 13924,
+   "sha256": "64c7f2d5ca2c1354b94c46fd5379237caeca764c6dbb0492640af54a9d37ff11"
+  },
+  "NaowhForever_Professions/UI/CraftTimer.lua": {
+   "bytes": 8098,
+   "sha256": "941b6cd69c7389e9986888c4983ac3488584be5ae37339eb19eb096169f112ee"
+  },
+  "NaowhForever_Professions/UI/Detail.lua": {
+   "bytes": 11877,
+   "sha256": "4efd1d7c03e0073d53c2c4368af129e0cfb6daca06cca2357f6f75927527be5b"
+  },
+  "NaowhForever_Professions/UI/FavoritePatterns.lua": {
+   "bytes": 14155,
+   "sha256": "4feafd60b5473a5ae44b5bdb12d8df7d29fb5b65e3ace5602790b8931126c005"
+  },
+  "NaowhForever_Professions/UI/GatherTracking.lua": {
+   "bytes": 6871,
+   "sha256": "6152daefa4a32bb46a76556a38c4455e34838be3cf1e7d2cefd024bdedf5cc52"
+  },
+  "NaowhForever_Professions/UI/Learn.lua": {
+   "bytes": 9326,
+   "sha256": "b64cdd28a05fb695a4355ae678eb55edecc2605458d44cd962052d7c21c01dc1"
+  },
+  "NaowhForever_Professions/UI/OrderPanel.lua": {
+   "bytes": 16645,
+   "sha256": "9f229f16f8f0cc665b698c7802cb6cd8080908b01d7d83fd7c7f9cc9b657278a"
+  },
+  "NaowhForever_Professions/UI/ProfitLines.lua": {
+   "bytes": 5971,
+   "sha256": "53dd05672ecb2e5bdc6feb9394b642845aacf6daa8eaed159d350fb7ac944948"
+  },
+  "NaowhForever_Professions/UI/Reagents.lua": {
+   "bytes": 10941,
+   "sha256": "3d34787698ca40f039db583491b0f8782e6e3cd13b3b32d660558dde282b3c33"
+  },
+  "NaowhForever_Professions/UI/RecipeList.lua": {
+   "bytes": 10740,
+   "sha256": "1177343a9a470fc240c4e18df06bb8caf05a3926120b849e6f9ad90a29592158"
+  },
+  "NaowhForever_Professions/UI/SettingsPage.lua": {
+   "bytes": 14570,
+   "sha256": "a1dc714a4762f3967511236dbcd9dc5b08903575136b3e5edd23eff90bd5f720"
+  },
+  "NaowhForever_Professions/UI/ShoppingList.lua": {
+   "bytes": 22874,
+   "sha256": "723106e856ee35cdf104f4e4a35320cc6c0dba3ae2fa2e994b3891bb23d38c1d"
+  },
+  "NaowhForever_Professions/UI/ShoppingSide.lua": {
+   "bytes": 14328,
+   "sha256": "58010b614de3f2604c7d28dc18005539e419a502a5466fe83a429788a8013c79"
+  },
+  "NaowhForever_Professions/UI/Takeover.lua": {
+   "bytes": 13236,
+   "sha256": "1179ed7546912035859fe06e0af18dc68896e1a1b5ffb2f74af55be2dca6e89d"
+  },
+  "NaowhForever_Professions/UI/TrainFavorites.lua": {
+   "bytes": 5233,
+   "sha256": "1993e219dab34a89e2b967108403f1069996a4c45a29e1bdb1bd488bbe541d1c"
+  },
+  "NaowhForever_Professions/UI/Window.lua": {
+   "bytes": 10757,
+   "sha256": "e6f40ccf30309dd677b7d54f6fcd96faa468aa01b0267ee4fb48f176b13a0323"
+  },
+  "NaowhForever_Professions/Vendors.lua": {
+   "bytes": 5833,
+   "sha256": "6a915f6db607423b5a9e16b6726b6db8e47c546c0b5a7eafb20f809ea04266cf"
+  },
+  "NaowhForever_Professions/View/Popup.lua": {
+   "bytes": 3191,
+   "sha256": "e34daf51410993f7c16c50fe6a1852b34ee49567920b61b1d459bb76d4a9dd14"
+  },
+  "NaowhForever_Professions/View/Style.lua": {
+   "bytes": 2352,
+   "sha256": "6ce810bc7ad493aecfb81f6f7d8b974e1ead6af6b1a3336027b8fd6f5a61e5c4"
+  },
+  "NaowhForever_Professions/View/Widgets.lua": {
+   "bytes": 3739,
+   "sha256": "a78874971750fc4824121fe8d850b7f379b30f36853808ce19335c49978c36e2"
+  },
+  "NaowhForever_PvP/AuraRows.lua": {
+   "bytes": 3062,
+   "sha256": "c6dca131e02b092475e51a488220c2d164f98a0cc8d2a6a0c36d152e7318c6f4"
+  },
+  "NaowhForever_PvP/Auras.lua": {
+   "bytes": 3373,
+   "sha256": "c8e3894fb301067cb1030a66abcf5f7cc0841d9cb2da5b0814e1b9eb5f03d541"
+  },
+  "NaowhForever_PvP/Data/Spells.lua": {
+   "bytes": 34467,
+   "sha256": "6f1b8aebd49d338d0c319ff35d4475a30fb5ea7641a15916faa2c90d88ab878b"
+  },
+  "NaowhForever_PvP/Displays.lua": {
+   "bytes": 3510,
+   "sha256": "f46ba7fee2b0eb30fb5357f456731b4e012012b00ef0d9422bc8aed0536642b9"
+  },
+  "NaowhForever_PvP/FlagButton.lua": {
+   "bytes": 4235,
+   "sha256": "a3a6d5459c0f9a92c1662f33b2c5b68b2122df0568d4a0c249dae7bf3e8873b7"
+  },
+  "NaowhForever_PvP/NaowhForever_PvP.toc": {
+   "bytes": 358,
+   "sha256": "a751af0810e5c0e7e0ca7d73fbc3c77c2bda02ff695eb950728ddc797a2fba74"
+  },
+  "NaowhForever_PvP/PvP.lua": {
+   "bytes": 1575,
+   "sha256": "cd8c5193f41e67e819f28bf6adf9bed2a0bf8717315e3a63606dd051e3e5512b"
+  },
+  "NaowhForever_PvP/PvP.xml": {
+   "bytes": 641,
+   "sha256": "f98f82e42c832f0306a25d988f2aae929c92fb19d174e4a602282f6fabd6672b"
+  },
+  "NaowhForever_PvP/README.md": {
+   "bytes": 5424,
+   "sha256": "5ed912cf718e683596a2770e19db65fcfd44053b771a2d3bdbe2789fbeac9159"
+  },
+  "NaowhForever_PvP/UI/AurasPage.lua": {
+   "bytes": 8086,
+   "sha256": "6c1cb33133936aa0274a2afc577a5358576f75f414803054b242205aa34319c8"
+  },
+  "NaowhForever_PvP/UI/AurasPreview.lua": {
+   "bytes": 8035,
+   "sha256": "dcf9910846f693a68c5ce381f7071efdfd11bc7affe47949c533ccda239a8292"
+  },
+  "NaowhForever_PvP/UI/BattlegroundsPage.lua": {
+   "bytes": 681,
+   "sha256": "73791acd6e61417fbd6aeb617cea7513342782295bd9212ae9b1cf1705192cde"
+  },
+  "NaowhForever_PvP/UI/FlagPage.lua": {
+   "bytes": 502,
+   "sha256": "d3a6a51ae4a6b1b7d428c9e763da01118649dc62f5db829b909de545efed9515"
+  },
+  "NaowhForever_PvP/UI/SpellGrid.lua": {
+   "bytes": 4423,
+   "sha256": "6b927f00af733ee160d4457f2c171699ea3cf8efc9d83e1a0dae918de79b80bf"
+  },
+  "NaowhForever_PvP/View/AuraPanel.lua": {
+   "bytes": 6808,
+   "sha256": "95d88c5c67b7a6ff72741ab8b455d83a3c1e24627add0a609f230297df0f3e97"
+  },
+  "NaowhForever_PvP/View/Icon.lua": {
+   "bytes": 4591,
+   "sha256": "c26e31fc2efb6e3d8764edf41524db8e25b94cf2d22165b70169f20100431e4c"
+  },
+  "NaowhForever_PvP/View/Style.lua": {
+   "bytes": 894,
+   "sha256": "14767689bc17d65ced464af7544766e3f115b8de2f5e5fba1d187bc4af9cb9d8"
+  },
+  "NaowhForever_QoL/Combat/CoTank.lua": {
+   "bytes": 23068,
+   "sha256": "902e0e2a809c954b8d687355242d8f90adaf193e3e31a1f1f443b1319c706235"
+  },
+  "NaowhForever_QoL/Combat/CombatAlert.lua": {
+   "bytes": 7787,
+   "sha256": "3212a725e4d74aa661b59ef78195376e7106570a1b5bb346d9a7e9f8081289b3"
+  },
+  "NaowhForever_QoL/Combat/CombatTimer.lua": {
+   "bytes": 7428,
+   "sha256": "1ff43c8b11df82e037e799f3fe61e9d81c6b7d970351c18336578945dd69eefb"
+  },
+  "NaowhForever_QoL/Combat/CursorCooldown.lua": {
+   "bytes": 8249,
+   "sha256": "f246c73364d75218645b8545b60b10da5504c4f6a458dc8b0a7f70a046df0efc"
+  },
+  "NaowhForever_QoL/Combat/DeathRelease.lua": {
+   "bytes": 3455,
+   "sha256": "6ea3d5b8ba504a493a6ee26b18ec4d6d39fb1ec3afe18deb62046a04886851b0"
+  },
+  "NaowhForever_QoL/Combat/FocusCastBar.lua": {
+   "bytes": 28137,
+   "sha256": "bd1753bcbfafde24fe67819d5f2684c1d3236c0b7db09dafadf4dd194ed9cf8a"
+  },
+  "NaowhForever_QoL/Combat/GcdTracker.lua": {
+   "bytes": 17936,
+   "sha256": "7a8bd4e57c0a01b09034447f1aa32fcedaae291e94f7eab8931393dfa536731a"
+  },
+  "NaowhForever_QoL/Combat/HealerMana.lua": {
+   "bytes": 16784,
+   "sha256": "25adf9316398e42072b7a25962a7653effc2d5c292e586cb602ecb25a73cdf76"
+  },
+  "NaowhForever_QoL/Combat/PetTracker.lua": {
+   "bytes": 9836,
+   "sha256": "ab14d80f1b36e35cb58860563f382e7a65681d880a5cfdf11c93702a9e588798"
+  },
+  "NaowhForever_QoL/Combat/StealthReminder.lua": {
+   "bytes": 7579,
+   "sha256": "a9f6648601336b8b8c88ee796cc9660665d2f06000017d3b17f24c58791f6100"
+  },
+  "NaowhForever_QoL/Combat/SummonEmote.lua": {
+   "bytes": 2876,
+   "sha256": "901ccb721a2241d1909858cba2db6d21324ef3f124d0953ed42903ff831a5158"
+  },
+  "NaowhForever_QoL/Constants.lua": {
+   "bytes": 1007,
+   "sha256": "e123cb2881e153a6c946fea3f1834e8c2936f8e00768d7342525a879ebb9247f"
+  },
+  "NaowhForever_QoL/Cursor/Crosshair.lua": {
+   "bytes": 15557,
+   "sha256": "5d250e9f4f15b466f85b90e923a020422b53af62175524af0b48bd43e82ea825"
+  },
+  "NaowhForever_QoL/Cursor/CursorClip.lua": {
+   "bytes": 1871,
+   "sha256": "2d49d3239107b7ffbfc6f3859608fbb59290de90e5e8f1655c72323ac809b3ad"
+  },
+  "NaowhForever_QoL/Cursor/MouseRing.lua": {
+   "bytes": 33476,
+   "sha256": "9ed453240b0ed324993da4c7295671711f6402ef418c5d9e1287fd053df93e53"
+  },
+  "NaowhForever_QoL/Interface/ChatZones.lua": {
+   "bytes": 19680,
+   "sha256": "2ae7a342583f93d6dc244f981e04c86d5dad9c0aa1d6f7d4d87f4cbc9c500c3f"
+  },
+  "NaowhForever_QoL/Interface/GlobalCopy.lua": {
+   "bytes": 17210,
+   "sha256": "46647fcd4cbe946f70414f921d092edf746688901738bbc498bd0ac123bfbcfc"
+  },
+  "NaowhForever_QoL/Interface/HideClutter.lua": {
+   "bytes": 7096,
+   "sha256": "871f6ed048563026719301fab41f0ee1c5e69cbef04ef2287f5cdce54ae513ac"
+  },
+  "NaowhForever_QoL/Interface/MapOverlays.lua": {
+   "bytes": 28628,
+   "sha256": "51da308660d76a49685c8c09d106d7684b658c324c06489858965fc67591709d"
+  },
+  "NaowhForever_QoL/Interface/MapPinsPanel.lua": {
+   "bytes": 8364,
+   "sha256": "2cece2da91cfb42f88ce0684cfa10fce60361ac07f92c91334455e1d34b19569"
+  },
+  "NaowhForever_QoL/Interface/MapSize.lua": {
+   "bytes": 8842,
+   "sha256": "bd84300c00c77ac7d3a45dc43a7449ea77c4361e4fd0886e85a96fe40c8dda3f"
+  },
+  "NaowhForever_QoL/Interface/SkyborneData.lua": {
+   "bytes": 3577,
+   "sha256": "c39c9065af0a4d36130f1b1b8021431c7d84019b20f7b220dd9dbddbff8df927"
+  },
+  "NaowhForever_QoL/Interface/SkyborneSpots.lua": {
+   "bytes": 12106,
+   "sha256": "cdb4e06641023cf0bd45797f2cc83c46001ad70802c5e2b3ae9ad0cd95e40ab4"
+  },
+  "NaowhForever_QoL/Interface/SkyborneSpots.xml": {
+   "bytes": 619,
+   "sha256": "7dc06713036544add4e8f4a2f59494d57839d69b2412dc4833ffa472a07a828b"
+  },
+  "NaowhForever_QoL/Interface/SpellEfficiency.lua": {
+   "bytes": 13341,
+   "sha256": "97fc77e7c6ba69ba0924859a3c66859abe490c7c2c01dfee0193bc80d6837483"
+  },
+  "NaowhForever_QoL/Interface/SpellEfficiencyData.lua": {
+   "bytes": 24317,
+   "sha256": "7bca7037fdb78eadb48aa2311dc68a37ca549c4ef32a93f1ed898bf894a119e5"
+  },
+  "NaowhForever_QoL/Interface/TownMailboxes.lua": {
+   "bytes": 7117,
+   "sha256": "03fdc71f9e1683e4e0e5104fbc6a1b9b135b96be2a897cd94661af25b7a3a40e"
+  },
+  "NaowhForever_QoL/Interface/TownMap.lua": {
+   "bytes": 22180,
+   "sha256": "8b8146276bb745f03589a6e6a8917c9b8c2ce2b26507426bc752961d03ede3c3"
+  },
+  "NaowhForever_QoL/Interface/TownMap.xml": {
+   "bytes": 1376,
+   "sha256": "c1c4275bbe1d2bc4d5849b1b724f9af601caaaee74a6ff606249b2a7ffb795b0"
+  },
+  "NaowhForever_QoL/Interface/TownSpiritHealers.lua": {
+   "bytes": 9074,
+   "sha256": "5a57a7f732e137f55368804f9c75555aaef0df8aa0a6e801cdc1975ac9381fb3"
+  },
+  "NaowhForever_QoL/Interface/TownTravel.lua": {
+   "bytes": 1257,
+   "sha256": "1f072a39a9a77e4b6dc98e714e63e02cc284aa8386d8cec221e12878c0ad5b2b"
+  },
+  "NaowhForever_QoL/Interface/Unexplored.lua": {
+   "bytes": 5111,
+   "sha256": "4b5d87132ae285190b1fd08dab7078c1042a59f74dd98b693ef9bc4cf39c5b8d"
+  },
+  "NaowhForever_QoL/Interface/Unexplored.xml": {
+   "bytes": 289,
+   "sha256": "df199de39d6a6699000e32eb47cb1436492a5cfb88331ae1b807ba231b25e002"
+  },
+  "NaowhForever_QoL/Interface/Waypoints.lua": {
+   "bytes": 24780,
+   "sha256": "003dcdc669ddd31bb5adc108c0cf5d1ba4a4524fb9d6312cc98165776eb0b000"
+  },
+  "NaowhForever_QoL/Interface/ZoneExits.lua": {
+   "bytes": 4813,
+   "sha256": "3c572b7a7b7e880af2b4e83d32df0c6d8644bb01083fc2cd9d89806be5e37423"
+  },
+  "NaowhForever_QoL/Interface/ZoneLevels.lua": {
+   "bytes": 2845,
+   "sha256": "702153e20500d1d0f516522677ad3d278b6f664df01e47b5fb1ac4574dcdd2c2"
+  },
+  "NaowhForever_QoL/Interface/ZoneLevelsData.lua": {
+   "bytes": 1200,
+   "sha256": "466534cc4d5be46b4ef96193b40a52e6b336b916fb8d4c357c1513b885038fde"
+  },
+  "NaowhForever_QoL/Loot/Alts.lua": {
+   "bytes": 8568,
+   "sha256": "a57431aa345b8e2d2b601bfa235e4d91b54780c70eec50e1edcec5b1bfb37bc4"
+  },
+  "NaowhForever_QoL/Loot/AuctionPrices.lua": {
+   "bytes": 9177,
+   "sha256": "88f754b480b2e361fc3847f4ea26506fdc58284a45af4a198325122c785708b3"
+  },
+  "NaowhForever_QoL/Loot/BagSpace.lua": {
+   "bytes": 40102,
+   "sha256": "26ed1f4e50134e3010a39bd7b3abfd868c789bf43b3d9b9ebefeede935399505"
+  },
+  "NaowhForever_QoL/Loot/BagSpaceIgnore.lua": {
+   "bytes": 8754,
+   "sha256": "abfd9926e3636aee80b6fa0fb59fd607be7c36c6e879bf361a23a35e29898b97"
+  },
+  "NaowhForever_QoL/Loot/DeleteConfirm.lua": {
+   "bytes": 2847,
+   "sha256": "3aafbf40aea6b656fa751bde5e497ac78d553ed55e7269f7f44b7fafe02ae2e4"
+  },
+  "NaowhForever_QoL/Loot/Durability.lua": {
+   "bytes": 4935,
+   "sha256": "b8e894ea5c34485c6c1c14f2367ee0ac815135baaaab717903eb8bf19a8afb0e"
+  },
+  "NaowhForever_QoL/Loot/EquipmentReminder.lua": {
+   "bytes": 11957,
+   "sha256": "6770b46f4f01a371988b70a835e5288a52bc744d136be7d8c5f22cc3e5a1554d"
+  },
+  "NaowhForever_QoL/Loot/FoodBar.lua": {
+   "bytes": 7369,
+   "sha256": "f6940fafc442833ad0c0f5d8f8d1f2d633d3199af28be1ec82d9b52a80d7f6af"
+  },
+  "NaowhForever_QoL/Loot/LootConfirm.lua": {
+   "bytes": 1759,
+   "sha256": "ba6255305385d1d94e9870691ab475bf96219c1ac698bd70657b1b17916653b8"
+  },
+  "NaowhForever_QoL/Loot/LootFeed.lua": {
+   "bytes": 40578,
+   "sha256": "c024bd317dde467082a6236630f4067c702ac21ba313aa0b884593f25c1810ae"
+  },
+  "NaowhForever_QoL/Loot/Mail.lua": {
+   "bytes": 13156,
+   "sha256": "8ce80c4d944e8d8ab383bacacca66669d1965d38622472601b493718412d405a"
+  },
+  "NaowhForever_QoL/Loot/Restock.lua": {
+   "bytes": 19976,
+   "sha256": "b0aace93d6c7331ee6cd7bb7bbdbd8d29a7f5da6c5afdad90a04aa6b69156767"
+  },
+  "NaowhForever_QoL/Loot/ScrapList.lua": {
+   "bytes": 12895,
+   "sha256": "956dfe142a542944dedcc4973840a6199dd7a530a6ed5ce92613f6240ed3c9f2"
+  },
+  "NaowhForever_QoL/Loot/ScrapMarker.lua": {
+   "bytes": 22410,
+   "sha256": "dea8d0ce696bcbba869df4aa740eaa75b3d9ca69516246758af3043a2d57951a"
+  },
+  "NaowhForever_QoL/Media/MouseRing/half_disk.tga": {
+   "bytes": 262188,
+   "sha256": "7f15a4288c54427127007b109e96d6e8064f8ac7a79b7bc770d6097c7f9cc6ce"
+  },
+  "NaowhForever_QoL/Media/MouseRing/half_disk_clip.tga": {
+   "bytes": 262188,
+   "sha256": "7f15a4288c54427127007b109e96d6e8064f8ac7a79b7bc770d6097c7f9cc6ce"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_circle.tga": {
+   "bytes": 65554,
+   "sha256": "8d0ae7442146a06f5fe17bbeae6fcd761a8272797e25e514e2a3f85943a0fe7a"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_circle_hard.tga": {
+   "bytes": 65554,
+   "sha256": "66aacc78c064d72db7f2e928185fe4da88a738068ac947bedd884a0978519869"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_cross1.tga": {
+   "bytes": 65554,
+   "sha256": "efee74ed915468f9c263eac6ea958b75e1587e08ffb05f55e11e2b39632f822e"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_cross2.tga": {
+   "bytes": 65554,
+   "sha256": "b74b72c10e1935ac8364df1af41ac27d1e5d3883b71a1b8d8baece6b3624552d"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_cross3.tga": {
+   "bytes": 65554,
+   "sha256": "70fa9d3bd610fd96637abae2348b58601c444de7d55f7d1118f636289c00f50f"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_glow.tga": {
+   "bytes": 65554,
+   "sha256": "cd9665b79769029e839a4621634ab0b6ce70994d638d70480860f5013cf1e0e3"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_glow_large.tga": {
+   "bytes": 65554,
+   "sha256": "e9c04c15cc440dc61b21e47cb136332b999a14d88306ede286d6b2ac12de6f80"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_glow_reversed.tga": {
+   "bytes": 65554,
+   "sha256": "3879eddd87623b005707555c8fffe4857508711ce4ff408b70c04cf5e3965b3b"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_ring1.tga": {
+   "bytes": 65554,
+   "sha256": "0551dc39b2d2674df7197337e3bd85142454c7b9569b3dd0bfe89c1afc9c412a"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_ring2.tga": {
+   "bytes": 65554,
+   "sha256": "c5fa90ccb60eafec2d5782bd2a2a8db701096cc35f8315a1ed839277c82461b0"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_ring3.tga": {
+   "bytes": 65554,
+   "sha256": "7b9fa889b8eb6c69472b991e3ca28d9d1992fa44c446cc4e18053fa3876b2c98"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_ring4.tga": {
+   "bytes": 65554,
+   "sha256": "8698857e295f0ff3d698b8a864b951fd8f666a382f159db832cc48918a58aebd"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_ring_soft1.tga": {
+   "bytes": 65554,
+   "sha256": "54c5d23c04abb65ea81e9f8dcf57754be87abcdbf90a32f9911ce88d7559e7ee"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_ring_soft2.tga": {
+   "bytes": 65554,
+   "sha256": "93cc478bcc78777df8af40d0648789588110ab763ae31f85eb03a7f87c22bde8"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_ring_soft3.tga": {
+   "bytes": 65554,
+   "sha256": "b10dd4d43b6d5e8f8faae66e045159c1ca3b52aad67b4aff2e860499c91b89f7"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_ring_soft4.tga": {
+   "bytes": 65554,
+   "sha256": "5b15b400516b44d60cf6904437f3a51c372524b20d0c4daaa8eae69f36a480e5"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_sphere.tga": {
+   "bytes": 65554,
+   "sha256": "264d98f66297d6738ae4afbcf3448c89e1209256638d2f0952c91b1bff8a9426"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_star.tga": {
+   "bytes": 65554,
+   "sha256": "2504e7255e4a3cbd7d859f641706e737cec534d836b2096f875223ae2e0c3a51"
+  },
+  "NaowhForever_QoL/Media/MouseRing/nq_swirl.tga": {
+   "bytes": 65554,
+   "sha256": "58d9f1decaf05f0fea8bfe4fd40cb021a54327582d423ebb4cfd4cc1ec912564"
+  },
+  "NaowhForever_QoL/Media/MouseRing/ring.tga": {
+   "bytes": 1048620,
+   "sha256": "c60920193e76efb21d1f8ba593869659f8ba21051dc68b5f42f6737c686be26d"
+  },
+  "NaowhForever_QoL/Media/MouseRing/sparkle.tga": {
+   "bytes": 5430,
+   "sha256": "3492e4e60fdd2b4af371ca087f2d62a32c549a497c290fc0564d3597c274ce1e"
+  },
+  "NaowhForever_QoL/Media/MouseRing/thick_ring.tga": {
+   "bytes": 1048620,
+   "sha256": "2d3c7e0c527bf23c4487d3ecb78724b1f22ff657b6cf0fb2f2de6c58cb996609"
+  },
+  "NaowhForever_QoL/Media/MouseRing/thin_ring.tga": {
+   "bytes": 1048620,
+   "sha256": "c722b924bfd1e9d556e2768ab68c45bfa5ec3b8a5d932fdb32f060fea533e899"
+  },
+  "NaowhForever_QoL/Media/MouseRing/trail_glow.tga": {
+   "bytes": 35084,
+   "sha256": "caefffe6a0471995f4ba0202a17b97532731f0b90afc70d17e8233364802f516"
+  },
+  "NaowhForever_QoL/Media/crosshair_ring.tga": {
+   "bytes": 1048620,
+   "sha256": "c60920193e76efb21d1f8ba593869659f8ba21051dc68b5f42f6737c686be26d"
+  },
+  "NaowhForever_QoL/NaowhForever_QoL.toc": {
+   "bytes": 322,
+   "sha256": "d4fec82b2a0e49a1fbea2795902c3dd720206e8614f9b5e368c3c213e1282f6c"
+  },
+  "NaowhForever_QoL/QoL.xml": {
+   "bytes": 3057,
+   "sha256": "0f3c4f4697315f61c97e6d1dd2d9c4f22fd99fe577c32607771d7da5dd4d5416"
+  },
+  "NaowhForever_QoL/Questing/BuffThanks.lua": {
+   "bytes": 9543,
+   "sha256": "a38ca31739b412d6079c9387de5b358637a212edf875dca9ffb03824f0ea8162"
+  },
+  "NaowhForever_QoL/Questing/Disband.lua": {
+   "bytes": 988,
+   "sha256": "f0e3dd41385590fed7c26133dac385db00de025d98840a36619a1b223a6f873e"
+  },
+  "NaowhForever_QoL/Questing/GroupButtons.lua": {
+   "bytes": 7197,
+   "sha256": "79d8cfd2198439cc72a1a44cd4e004acbfbf06766dc59206ee9ee343859170ee"
+  },
+  "NaowhForever_QoL/Questing/PlayerHistory.lua": {
+   "bytes": 23027,
+   "sha256": "37e0cf3e95c624d1a3d170ce87cf458ea9cf26f596a443e7fc5aa90faefd4a12"
+  },
+  "NaowhForever_QoL/Questing/QuestAutomation.lua": {
+   "bytes": 8714,
+   "sha256": "6070f7d62917a5cebc6a5b6f1e9a5d720fe2436b3232ed23f1fb7c22b470a625"
+  },
+  "NaowhForever_QoL/Questing/TalentPoints.lua": {
+   "bytes": 3882,
+   "sha256": "abc487eae0161647762e9e322c0299c23a4ac59887a5b24342e1c6e189f69d1c"
+  },
+  "NaowhForever_QoL/Questing/Trainer.lua": {
+   "bytes": 18921,
+   "sha256": "2936f9bc3ef6393ff42ab7e6b088f5e10f80ebecf7e38c370e6e8047710f19e9"
+  },
+  "NaowhForever_QoL/README.md": {
+   "bytes": 73314,
+   "sha256": "805fbcfca82418c6e1773df9e7252084ae5fa12922845e6fc7d0880db72aa86e"
+  },
+  "NaowhForever_QoL/System/CombatLogger.lua": {
+   "bytes": 8079,
+   "sha256": "eb6eef8a08d7b4d85abf9b490e2e654d3ac75de16c9e57d50e4a34d7525f5333"
+  },
+  "NaowhForever_QoL/System/Performance.lua": {
+   "bytes": 11006,
+   "sha256": "331b29a52bacffe11ba9bc52caaa00b4a06bb8c8716472ca21d5d7fd288f770d"
+  },
+  "NaowhForever_QoL/System/SlashCommands.lua": {
+   "bytes": 16340,
+   "sha256": "35b35ea46a48f636af955b4556e1820525004bc5ca7af11250c0d2131582453e"
+  },
+  "NaowhForever_QoL/Travel/AimBoard.lua": {
+   "bytes": 20018,
+   "sha256": "54e02a8afb63e490c7e0414df90b082f50a76a9c3381075495c74e90fba71bf7"
+  },
+  "NaowhForever_QoL/Travel/AimTrainer.lua": {
+   "bytes": 33814,
+   "sha256": "dacc271c97deae83e53d85231fb388358356ba197e4b4868d289c5c0f1c4d32f"
+  },
+  "NaowhForever_QoL/Travel/Flight.lua": {
+   "bytes": 30685,
+   "sha256": "cf3227dd9acce2cb0d85dc338bb32386cc6ce50426ad4b6d95fbee25c4f11d74"
+  },
+  "NaowhForever_QoL/Travel/FlightData.lua": {
+   "bytes": 6837,
+   "sha256": "dcfef2af35a554dd730296eef6ead008411355237dbdbde27dda44486611d6fd"
+  },
+  "NaowhForever_QoL/Travel/Quiz.lua": {
+   "bytes": 8681,
+   "sha256": "fcceeda297a4e1f053555dea6add842536bef44377afe6622dd682a8eb949e13"
+  },
+  "NaowhForever_QoL/Travel/QuizData.lua": {
+   "bytes": 21556,
+   "sha256": "058a1730ad4f0bdc6bf906822422740b0590601421973c60d8f773573be4605d"
+  },
+  "NaowhForever_QoL/XP/GroupXP.lua": {
+   "bytes": 13606,
+   "sha256": "e7036def030f3ff5647e5a72d7dad6fd4f17c1c6266edccc17f4720b1eb3df54"
+  },
+  "NaowhForever_QoL/XP/XPBar.lua": {
+   "bytes": 41742,
+   "sha256": "4aba1ba3c5c16673a381101477be44089f3de6a64c88c4bc2cf7285393fddb53"
+  },
+  "NaowhForever_QoL/XP/XPTicker.lua": {
+   "bytes": 48072,
+   "sha256": "ce1d02eb0778139526ed06d6606fe5cc1ced0629cf7a16b3384c76a0350cfef9"
+  },
+  "NaowhForever_SwingTimer/Constants.lua": {
+   "bytes": 426,
+   "sha256": "ef3460859849f5dd2c84c8310c2fc32504c0e6da7dc09179b6ff49f172517206"
+  },
+  "NaowhForever_SwingTimer/Data/Spells.lua": {
+   "bytes": 1011,
+   "sha256": "761c95d50dda64b145715abbb2ec4439531d3de87e1a44fc9c5b58b51ac2361c"
+  },
+  "NaowhForever_SwingTimer/NaowhForever_SwingTimer.toc": {
+   "bytes": 293,
+   "sha256": "621d5dff001b15a0868fa308695a560301b95b1a9e1a1acd8f55ac3f029f1bae"
+  },
+  "NaowhForever_SwingTimer/README.md": {
+   "bytes": 6383,
+   "sha256": "385dbb41b021e22cdf85a8a66a2c6bb897cef7eb4e9b5f1083811bbb837bf275"
+  },
+  "NaowhForever_SwingTimer/SwingTimer.lua": {
+   "bytes": 3466,
+   "sha256": "b4f0667287a0542b03244c844096db80914a6394353f1d07f31d078f3e76a959"
+  },
+  "NaowhForever_SwingTimer/SwingTimer.xml": {
+   "bytes": 345,
+   "sha256": "51ddd777b59225e822c5bc0cc3d32b79e227d2f28267224e1aba91b98a8a5e95"
+  },
+  "NaowhForever_SwingTimer/UI/Bars.lua": {
+   "bytes": 19993,
+   "sha256": "346108373deaa4f337297a48190c53d74afbc247ba5361dcfce978e1efbb9adf"
+  },
+  "NaowhForever_SwingTimer/UI/SettingsPage.lua": {
+   "bytes": 17991,
+   "sha256": "ec82e5d45fdc1eb9c50bae858f00b8d93adad97cbae37c23ca9d9e367ee12ab7"
+  },
+  "NaowhForever_SwingTimer/View/Bar.lua": {
+   "bytes": 4121,
+   "sha256": "cf8d54df22b9bcc441dfa2bda64452920863bfda02b3709c96bab7d005b22a5a"
+  },
+  "NaowhForever_ThreatMeter/Constants.lua": {
+   "bytes": 641,
+   "sha256": "59e42b867f2071e054a101f3e4c83b6ece31a3e22204590765ff025803a8a0e4"
+  },
+  "NaowhForever_ThreatMeter/Data/Samples.lua": {
+   "bytes": 1068,
+   "sha256": "3e9d8e4739071b92e1d989a7b05ea1142fc4198f7d731162b437c68fda928c43"
+  },
+  "NaowhForever_ThreatMeter/NaowhForever_ThreatMeter.toc": {
+   "bytes": 323,
+   "sha256": "5220243c07d737c4855e73851e0b75ef0664e5edf6ce08d1add72996ef602740"
+  },
+  "NaowhForever_ThreatMeter/README.md": {
+   "bytes": 4345,
+   "sha256": "e466160dacff20a30f5b2c795bf3d06aab7a65019faa2340123a2cfed2b82b78"
+  },
+  "NaowhForever_ThreatMeter/Threat.lua": {
+   "bytes": 5614,
+   "sha256": "b98a334b08bcbd6a37c1c567bfd5ce91b9aa8e6df58559c3b1bf62d6f2d97cbf"
+  },
+  "NaowhForever_ThreatMeter/ThreatMeter.lua": {
+   "bytes": 2155,
+   "sha256": "d0ac6d7987ffe012821f67290f62e5c506eca61a8ca7e67ec68acb282a608250"
+  },
+  "NaowhForever_ThreatMeter/ThreatMeter.xml": {
+   "bytes": 385,
+   "sha256": "3cf69a743f6753c54e56a1c518f5092693e76e1891df34a6f446557fb8ff6c50"
+  },
+  "NaowhForever_ThreatMeter/UI/Meter.lua": {
+   "bytes": 13523,
+   "sha256": "b90c45328b826d70756c361a60664d4ddb77ff6b603504f7a8a464fb3f6dd9b6"
+  },
+  "NaowhForever_ThreatMeter/UI/SettingsPage.lua": {
+   "bytes": 19544,
+   "sha256": "a26ef27a08f0ff8e048eae83476aa0433ea7dd653148d2cbfe3661bc1aca64da"
+  },
+  "NaowhForever_ThreatMeter/View/Meter.lua": {
+   "bytes": 14707,
+   "sha256": "07600fb3de936941c4aac4b1432a70566c641cb0749d5e03be2a1b80633da3f3"
+  },
+  "NaowhForever_TopBar/Constants.lua": {
+   "bytes": 348,
+   "sha256": "636666b6a14a56116912ffe111b1789ae45672c2c34cb0bbec85253a2e279e67"
+  },
+  "NaowhForever_TopBar/Info.lua": {
+   "bytes": 3182,
+   "sha256": "c0d1a3fde7fd90d414ec77cb2951a5674a9be6ba4eed95b759d614de1b9a392b"
+  },
+  "NaowhForever_TopBar/Layout.lua": {
+   "bytes": 4408,
+   "sha256": "1b61a57e2f70e66cfe54a95d3016c7d8baa52aca9635315d006393db17d0a0f7"
+  },
+  "NaowhForever_TopBar/Media/icon-bis.png": {
+   "bytes": 1175,
+   "sha256": "961b073441faeb3a7fa46a98c934c07ef4b7de1e704712eda7b9d33bcbfe7b1a"
+  },
+  "NaowhForever_TopBar/Media/icon-discovery.png": {
+   "bytes": 3084,
+   "sha256": "fe66fdd5f30ecc4b03f48865a0023ea90c848e419920f3e4b160d72c48b5e760"
+  },
+  "NaowhForever_TopBar/Media/icon-friends.png": {
+   "bytes": 1690,
+   "sha256": "89bfab3298b16986e8b6bce6006ec8d66bcd716611f742ae872f0e7332f1ab8f"
+  },
+  "NaowhForever_TopBar/Media/icon-group.png": {
+   "bytes": 2088,
+   "sha256": "cf0a619a0791c419049c8a4e5d09247d1f29396fd7d489e782e49531b9b082a9"
+  },
+  "NaowhForever_TopBar/Media/icon-guild.png": {
+   "bytes": 2315,
+   "sha256": "a12d5338a84f6d40ea0785d8d2a17495f09b2b826e192cba84ad29d7363b511a"
+  },
+  "NaowhForever_TopBar/Media/icon-hearth.png": {
+   "bytes": 1939,
+   "sha256": "4a7e5f6e406423829851e960271fc55d67900014b026b6ccc7485b932f58bc13"
+  },
+  "NaowhForever_TopBar/Media/icon-journal.png": {
+   "bytes": 1113,
+   "sha256": "3cbc2bed34cb008cfb15a73fc14ae5ac7682da83ecd9b6f2e3dbda699711faf2"
+  },
+  "NaowhForever_TopBar/Media/icon-training.png": {
+   "bytes": 1384,
+   "sha256": "11ef8352d1223ad3c91d6a5be96b7e0826074bf0a45890befa32dcdc5f9c1a0c"
+  },
+  "NaowhForever_TopBar/Media/resting.blp": {
+   "bytes": 525460,
+   "sha256": "f978e3b71a9fbc5ade4c7685ceaf0438af6e8032c130f94698cc7621cfdc0864"
+  },
+  "NaowhForever_TopBar/NaowhForever_TopBar.toc": {
+   "bytes": 357,
+   "sha256": "b4a5bb05af03bfaae8ce1cd6a83de0474f050dc9d31e297e8b12d6dfcc840088"
+  },
+  "NaowhForever_TopBar/README.md": {
+   "bytes": 6386,
+   "sha256": "b718f52beb15b14f7a8080cb1f1fd097af93b69441eb441d27809900af25a63f"
+  },
+  "NaowhForever_TopBar/TopBar.lua": {
+   "bytes": 950,
+   "sha256": "43a7d24691e30637d869f91e5985dc6072b0eed901f318f98f7e5b9809e5bfbd"
+  },
+  "NaowhForever_TopBar/TopBar.xml": {
+   "bytes": 545,
+   "sha256": "ab73033d2c524b1958fc2627b239a4413c0e72351b4046eb6daefcc7a919bc9a"
+  },
+  "NaowhForever_TopBar/UI/Bar.lua": {
+   "bytes": 11960,
+   "sha256": "73e1d51c52823ccd8ec23deba9e80bd16a5ddd4604d3b92d957cb42e5c69ab15"
+  },
+  "NaowhForever_TopBar/UI/Buttons.lua": {
+   "bytes": 3876,
+   "sha256": "2baae472bcb68213653899346f12a3e01183825cd7397ef898009982f5e14300"
+  },
+  "NaowhForever_TopBar/UI/Preview.lua": {
+   "bytes": 17329,
+   "sha256": "065e6b075a9535b8eb586f52789fe9b82bcf1bc780e5437c347e03a51f9af579"
+  },
+  "NaowhForever_TopBar/UI/SettingsPage.lua": {
+   "bytes": 4905,
+   "sha256": "bd005ee6b5b304c5fd6b0b236d7a3912c711de52f76f0c19610d4fe376fbd6fd"
+  },
+  "NaowhForever_TopBar/UI/Tooltips.lua": {
+   "bytes": 9605,
+   "sha256": "50c8c4e375abb82fb9d17c46c713290be0284d3de53c10ba901be1f8ef0e3556"
+  },
+  "NaowhForever_TopBar/UI/Widgets.lua": {
+   "bytes": 2092,
+   "sha256": "7881f9a795f104e9c32784bf8074443ff6b733845bc1016e5f7a16edfc28abe7"
+  },
+  "NaowhForever_TopBar/View/Look.lua": {
+   "bytes": 8112,
+   "sha256": "bce5c1287139da6e7a607920d3d97d2f7e51007cf125cc9afeabe9434e320968"
+  },
+  "NaowhForever_TopBar/View/Style.lua": {
+   "bytes": 1768,
+   "sha256": "943b9b975801cb0ea3848d4c7387a5aba5ed360a982208adbdd78db2ffc07997"
+  },
+  "NaowhForever_Training/Builds.lua": {
+   "bytes": 10875,
+   "sha256": "a25b8ffbcbd750f709c52da4d32b324f20ecac4b78981711662d6a8f620896b0"
+  },
+  "NaowhForever_Training/Coins.lua": {
+   "bytes": 859,
+   "sha256": "ea11d661b8bff5d62df57c9681c2ff3f1d0b20a36292398401134eb075971796"
+  },
+  "NaowhForever_Training/Constants.lua": {
+   "bytes": 495,
+   "sha256": "364cf35b1383eb884b3dd91f68a710dc07238667783c7c39d47d05918136d767"
+  },
+  "NaowhForever_Training/Data/TrainingBuilds.lua": {
+   "bytes": 23857,
+   "sha256": "f97c5a9827e9f5b25c38f2b149a9e1c1a52de23585a23641c35756646c500c5d"
+  },
+  "NaowhForever_Training/Data/TrainingData.lua": {
+   "bytes": 58165,
+   "sha256": "1bcfc0708a44d6da1593f6540d462cdb78bd495f10d6152fe6e8b09546b0ba32"
+  },
+  "NaowhForever_Training/NaowhForever_Training.toc": {
+   "bytes": 353,
+   "sha256": "45999bdc5c6754886bbea61d045238b8e73f7f2778ad81c936f721d2a6ff6ffe"
+  },
+  "NaowhForever_Training/Plan.lua": {
+   "bytes": 3226,
+   "sha256": "f6929b86f37fc19d17d7659884b19cf0389952fe9b24bfac0b62e05ec9b1768b"
+  },
+  "NaowhForever_Training/README.md": {
+   "bytes": 6260,
+   "sha256": "be56bdbf799d99777503dd6624acb4868a8aba53e1338b738b0d5d90fa884927"
+  },
+  "NaowhForever_Training/Route.lua": {
+   "bytes": 4748,
+   "sha256": "36ca73edd0489c78e6071dc0808dda39421ea1c1eac49b5bedd8de08fc4d53fb"
+  },
+  "NaowhForever_Training/Trainer.lua": {
+   "bytes": 3397,
+   "sha256": "f2ded038289765dfec3dc4b39298003d656a8104a30823130399898d6bd0f9b7"
+  },
+  "NaowhForever_Training/Training.lua": {
+   "bytes": 1702,
+   "sha256": "0c16712c34a9f2ec52588c999776d994645a4248311ecb249cf510be3e88aacd"
+  },
+  "NaowhForever_Training/Training.xml": {
+   "bytes": 860,
+   "sha256": "0c4c15c8d2c5f769178c98b4991717f2ccadd816aff3cf3e1a6f8429459d848a"
+  },
+  "NaowhForever_Training/UI/MiniBar.lua": {
+   "bytes": 4897,
+   "sha256": "0b09b33ec4a3afc507104d9cd4583579bf9940bd3b3c1a5c39fe2bc52d679126"
+  },
+  "NaowhForever_Training/UI/Place.lua": {
+   "bytes": 926,
+   "sha256": "82d249f752d11fbba228aee5c7f72751b91e48ef29f1edc12b628bbdd446496c"
+  },
+  "NaowhForever_Training/UI/SettingsPage.lua": {
+   "bytes": 5932,
+   "sha256": "24503c5d75f643865f8c37e194876fbd5485eabeddeeb2e4de1794cebe50df85"
+  },
+  "NaowhForever_Training/UI/Toast.lua": {
+   "bytes": 6330,
+   "sha256": "f2b2c8f35e6d1e5092fae7d85fe4eb1e16266ec0bf5c38bec8caafa38d5d3cc9"
+  },
+  "NaowhForever_Training/UI/TrainerPanel.lua": {
+   "bytes": 13363,
+   "sha256": "9412d4f9f8b3bff1200c6f52de83af49847dd133a405a874543f21dfb9e72a4e"
+  },
+  "NaowhForever_Training/UI/Window.lua": {
+   "bytes": 15385,
+   "sha256": "3d9e952a0bad84fdd245eb74ae7359b6413602a6feddb25c8de982705abac223"
+  },
+  "NaowhForever_Training/Upgrades.lua": {
+   "bytes": 3703,
+   "sha256": "8074d3474a32ab908f0ca693ef111e2c52ae82f6f4ca10af325e4666e05a4204"
+  },
+  "NaowhForever_Training/View/Builds.lua": {
+   "bytes": 17679,
+   "sha256": "35520671768ff3fddb6a250dc8e476d491138512d585659ca7c6e64a3b563f4f"
+  },
+  "NaowhForever_Training/View/Rows.lua": {
+   "bytes": 12806,
+   "sha256": "19cb2b9a6aba272030e59dacee2a756bcb2d51d42994e5e09285edaf18d24321"
+  },
+  "NaowhForever_Training/View/Spells.lua": {
+   "bytes": 11898,
+   "sha256": "8c0eab33cd03f5f55b49b5f9ccaa74b33a2746099e0a8272e333fac644d17ad5"
+  },
+  "NaowhForever_Training/View/Style.lua": {
+   "bytes": 686,
+   "sha256": "7d2b76a333cbc03ba93f2dfe1f5e05f3f5f7ada65ca720759a84c180f09d5a11"
+  },
+  "README.md": {
+   "bytes": 12357,
+   "sha256": "a0bde56c745820db3b3276b366c2a569c720e864e538fcb3a3110d8b8d2ce10c"
+  },
+  "Shared/Data/FactionItems.lua": {
+   "bytes": 20452,
+   "sha256": "559eb39f43673a9639d7d91c3cb012fe6e783c08d6fedcb8a214939786c55827"
+  },
+  "Shared/Data/Forever.lua": {
+   "bytes": 12676,
+   "sha256": "e00029a70174617c1012030f7822d75145711a85e7e42080dc6f230b0c194e74"
+  },
+  "Shared/Data/ItemFacts.lua": {
+   "bytes": 14502,
+   "sha256": "7902d691da14fab34a70d5f78d0725deee0e0d31f729b10f91575c6d1e762774"
+  },
+  "Shared/Decode.lua": {
+   "bytes": 9823,
+   "sha256": "162310a383c67697e08ff640838a2f6eebaff6a529b4e2685d9836d05971becc"
+  },
+  "Shared/Game/Bags.lua": {
+   "bytes": 1540,
+   "sha256": "08b896bf640aeb1231f2eee9b5a2eb40661020a30f4f80420957ec03759c3c99"
+  },
+  "Shared/Game/Consumables.lua": {
+   "bytes": 1750,
+   "sha256": "5a76e4611dec9ab58397afdfa3db42f079393bc51f9d7b38d0c1d280887c1be1"
+  },
+  "Shared/Game/Gear.lua": {
+   "bytes": 5179,
+   "sha256": "e7dae652537cd4bb7cdf9560ee7d22cc21eea2462fc5bc123b67bf375c865935"
+  },
+  "Shared/Game/Items.lua": {
+   "bytes": 3164,
+   "sha256": "b266b058bfc4a243f3909ee1238c4832b93b69e42eb4f98c1dd8cffc1a0228df"
+  },
+  "Shared/Game/Places.lua": {
+   "bytes": 1017,
+   "sha256": "e6a1eaedd6bc4ec6832e0a1235931330f4b6fa236c01e4be10e9ec5ac289a46c"
+  },
+  "Shared/Game/Played.lua": {
+   "bytes": 2526,
+   "sha256": "1e83c024f26e0717bd38a6fc5fe3afe763aa1da3a3ec4aa124f1f51b2fbeaa03"
+  },
+  "Shared/Game/Roster.lua": {
+   "bytes": 5005,
+   "sha256": "85dbc07a70d9c8a5258c610d85502ee27537c77cab7490d967bf0ff3cfc45093"
+  },
+  "Shared/Game/Towns.lua": {
+   "bytes": 118113,
+   "sha256": "de69629d18f3f9a860d884b798f28a56c429a4710305a69271bdd6d4a8433f10"
+  },
+  "Shared/README.md": {
+   "bytes": 35649,
+   "sha256": "d2aae3007a770343bd0d8d3f68ec3bbdcf4d1c1af964f9e9b817be78f4a9f83e"
+  },
+  "Shared/Settings/Controls.lua": {
+   "bytes": 7654,
+   "sha256": "fcb3e52547637e852a13bd0cc2f3239810e2a595ca87726a11c3deaf870cf7c0"
+  },
+  "Shared/Settings/EditZone.lua": {
+   "bytes": 3732,
+   "sha256": "d1ebc665d71f748e10b03ed87122b1616bf652fd3be117390793c1018cccbb71"
+  },
+  "Shared/Settings/Page.lua": {
+   "bytes": 11303,
+   "sha256": "b7d883b68468de9ff4ecbd6c1a05ff5c6c7b7da2c18fb95937d28c7f5fb1130c"
+  },
+  "Shared/Settings/Rows.lua": {
+   "bytes": 14549,
+   "sha256": "a097e3d985ef1379f33440358d0f5f298c434710eaf0094b3be5089308183d69"
+  },
+  "Shared/Settings/Settings.lua": {
+   "bytes": 13009,
+   "sha256": "34e943193f3b4acfa8bc8b9601aaebc05084732c7a4f1382281e845e7372d339"
+  },
+  "Shared/Settings/Studio.lua": {
+   "bytes": 3306,
+   "sha256": "088fc9e49db0c7bf2b00de4595a04999a8ec0d3ffcbd893051d73e9405bc33ff"
+  },
+  "Shared/Settings/Style.lua": {
+   "bytes": 370,
+   "sha256": "8fe8ffb1c2494213e9c141c39a200dbb82de185fb3d5781a12a701ae4e7bebd1"
+  },
+  "Shared/Shared.lua": {
+   "bytes": 1481,
+   "sha256": "84ac844cb5e5172abc4b38bce6bd85d47e4e5edc08a50a820d1e8692217973e7"
+  },
+  "Shared/Shared.xml": {
+   "bytes": 1443,
+   "sha256": "6c4862baad7f2bf1932fcdf488f39acd5da6eaca51f7fa765b831120ef625bc5"
+  },
+  "Shared/Style.lua": {
+   "bytes": 9190,
+   "sha256": "cb4afac2ae2ecb9ee3d8b6fe80aa1a8f6953d50124571e1530197924878a76e8"
+  },
+  "Shared/UI/CopyCard.lua": {
+   "bytes": 5876,
+   "sha256": "67805678bcdc9ee880329570689ecb7e985b420f275e31ae3f1ef42eca6b56ca"
+  },
+  "Shared/UI/Hud.lua": {
+   "bytes": 6407,
+   "sha256": "01988c48313cf9d3729646a2043750bf5b01cdc9055f0fba064deac3298e59b5"
+  },
+  "Shared/UI/Marks.lua": {
+   "bytes": 7631,
+   "sha256": "bf172dd2d92364b8024f93724e31ba0f8789b6753f4b7bccf67bd715fe769e1b"
+  },
+  "Shared/UI/Panels.lua": {
+   "bytes": 6853,
+   "sha256": "94c57f83d405726305d2a0b2e20306cc02ca6bf9b7bcb95b9fe48c39fea8b72a"
+  },
+  "Shared/UI/Parts.lua": {
+   "bytes": 6228,
+   "sha256": "f8331a0c962c33eda129e1ee9e692bb4494fc069bc2d97e1e2e102a8597d0af3"
+  },
+  "Shared/UI/SettingsCard.lua": {
+   "bytes": 2955,
+   "sha256": "473bce5eba33248fe4af6bcd169fe616b34b1c1529a0500230afac2e9e535b6f"
+  },
+  "Shared/UI/Share.lua": {
+   "bytes": 3205,
+   "sha256": "ba6cba70150f8719413813de0c703d4501e39df527cc30efebb1dd94c7888768"
+  },
+  "Shared/UI/Tabs.lua": {
+   "bytes": 5907,
+   "sha256": "953f2072d71140d348e90e5275043d9c1e30906033d8e1405c3acc1864e21f4a"
+  },
+  "Shared/UI/Text.lua": {
+   "bytes": 7438,
+   "sha256": "65a1cdb09bb95bf8e4fcbc1c7235228e11cd76b523b3fd86a5c4216e4a0e0bd5"
+  },
+  "Shared/UI/Timer.lua": {
+   "bytes": 5192,
+   "sha256": "767e0df89d23382988e14851644a68b7c10ed5af29636a872b4a895b6fdcbb5c"
+  },
+  "Shared/UI/Tracker.lua": {
+   "bytes": 11467,
+   "sha256": "68956271f7fb7d9f8a06ca58d4bc5f49299dd84373f11775c936fd90f395647f"
+  },
+  "Shared/UI/Window.lua": {
+   "bytes": 16971,
+   "sha256": "88df567976ce9978fd388f5b943e32f729cb64a344fe2fc49deba6b999dbe012"
+  },
+  "Shared/View/Kinds.lua": {
+   "bytes": 7676,
+   "sha256": "2b2d561b3d699b6679dddc1e09f26e6932277d38002f6c54d3928a33f967a7f2"
+  },
+  "Shared/View/View.lua": {
+   "bytes": 6821,
+   "sha256": "e7cbefb820998912c2652772ddf1cdba433d05fc79cf875b641c03d6b8afd74d"
+  }
+ },
+ "last_changed_utc": "2026-12-22T19:14:16Z",
+ "source": "https://github.com/Checkov23/NaowhForever",
+ "total_bytes": 47505145,
+ "upstream_commit": {
+  "date": "2026-10-10T03:40:25Z",
+  "message": "fix(completo): the rare scan no longer sets raid marks, which Forever keeps to Blizzard's UI (#334)",
+  "sha": "b579474467700c6b576f39806211075f9a0dd02b"
+ }
+}

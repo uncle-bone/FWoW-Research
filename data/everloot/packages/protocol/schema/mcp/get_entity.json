@@ -1,0 +1,237 @@
+{
+  "$id": "https://everloot.app/schema/mcp/get_entity.json",
+  "title": "Get one knowledge record by id",
+  "description": "Returns one knowledge record's summary, by the numeric id a search_knowledge or get_by_name hit gave: title, a short excerpt in the source's words, the URL to cite, source, licence and date. Gameplay metadata separates recordId from gameId and labels sourceKind, build or observed snapshot support. A game-file record carries its build and says when player uploads confirm it. Use it to read one hit again by its id; for the whole text, call fetch with the same id as a string. An id no record has returns a null hit, not an error. Give field, a JSON pointer such as /questIds, to read one value of the record's data instead of the excerpt; an array comes in pages of up to 48 rows, and nextOffset says where the next page starts. A pointer that leads nowhere answers with the keys it could have used, not an error. Pass only recordId here; a verified gameId from gameplay metadata goes to item_page, npc_page, object_page or quest_page. Lore archive ids are never game ids.",
+  "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991,
+        "description": "The numeric id of a search_knowledge or get_by_name hit."
+      },
+      "field": {
+        "description": "A JSON pointer into the record's data, such as /criteria or /reagents/0. Without it, the whole record.",
+        "type": "string",
+        "maxLength": 200
+      },
+      "offset": {
+        "description": "Row to start at when the field is an array; default 0. Use nextOffset from the last answer.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "limit": {
+        "description": "Rows per answer, default and at most 48.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 48
+      }
+    },
+    "required": [
+      "id"
+    ]
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "hit": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "The record id, for get_entity."
+              },
+              "recordId": {
+                "description": "Alias of id. Pass to get_entity or fetch, never a gameplay tool.",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "gameId": {
+                "description": "Gameplay id: itemId for item_page, npcId for npc_page, questId for quest_page, objectId for object_page; a zone is a UiMap id for world_map_near.zone. Absent for lore, reference and other catalog kinds (including instances, whose extId is a Map.db map id, not a UiMap id).",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "sourceKind": {
+                "description": "Observed names are agreed by 3 installs; game-files facts remain unconfirmed. Lore is historical archive text, not current gameplay evidence.",
+                "type": "string",
+                "enum": [
+                  "observed",
+                  "game-files",
+                  "lore",
+                  "reference"
+                ]
+              },
+              "build": {
+                "description": "Game-file build this metadata was read from; not inferred for observed names.",
+                "type": "string"
+              },
+              "observed": {
+                "description": "Name agreed by 3 or more installs. asOf is the corpus snapshot time, not the last observation time.",
+                "type": "object",
+                "properties": {
+                  "asOf": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "asOf"
+                ],
+                "additionalProperties": false
+              },
+              "extId": {
+                "type": "string",
+                "description": "The source's own id, such as a wiki page title."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "item",
+                  "npc",
+                  "object",
+                  "quest",
+                  "zone",
+                  "spell",
+                  "lore_page",
+                  "creator",
+                  "realm",
+                  "achievement",
+                  "faction",
+                  "title",
+                  "quest_chain",
+                  "mount",
+                  "legacy_perk",
+                  "race",
+                  "instance",
+                  "build"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "snippet": {
+                "type": "string",
+                "description": "A short excerpt, in the source's words."
+              },
+              "gameVersion": {
+                "type": "string",
+                "enum": [
+                  "forever",
+                  "classic",
+                  "retail",
+                  "lore"
+                ]
+              },
+              "sourceUrl": {
+                "type": "string",
+                "description": "Where the record came from. Keep it with the text."
+              },
+              "sourceId": {
+                "type": "string"
+              },
+              "licence": {
+                "type": "string",
+                "description": "The source's licence, such as CC-BY-SA-4.0."
+              },
+              "retrievedAt": {
+                "type": "string",
+                "description": "When the source was read."
+              },
+              "url": {
+                "description": "The record's page on everloot.app, absolute: an indexed lore page or a catalog page. Absent for a record the site has no page for.",
+                "type": "string"
+              },
+              "confirmed": {
+                "description": "Present when player uploads confirm this game-file entry (3 or more installs agree). asOf is the date the rollup was current.",
+                "type": "object",
+                "properties": {
+                  "asOf": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "asOf"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "extId",
+              "kind",
+              "name",
+              "snippet",
+              "gameVersion",
+              "sourceUrl",
+              "sourceId",
+              "licence",
+              "retrievedAt"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "field": {
+        "description": "Present when field was given and found.",
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "value": {
+            "description": "The value at the pointer. An array is one page of up to 48 rows."
+          },
+          "nextOffset": {
+            "description": "Present when more rows remain: pass it as offset.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "pointer",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "keys": {
+        "description": "Present when field was given and not found: the keys of the deepest object the pointer reached. Empty when the record has no structured data.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "hit"
+    ],
+    "additionalProperties": false
+  },
+  "x-everloot-output": {
+    "type": "text"
+  }
+}
