@@ -1,0 +1,562 @@
+# AGENTS.md
+
+Rules for anyone changing this repository, human or AI. `CLAUDE.md` imports this file; edit rules here only.
+
+Keep this file short. It says what exists and what the rules are. The detail is in other docs, and nothing we've learned gets dropped: move it there instead.
+
+| For | Read |
+| --- | --- |
+| What each `Lib/` file, `Core.lua`, and each module holds, function by function, and the CI, data, and test details | [docs/architecture.md](docs/architecture.md) |
+| Every Settings rule in full, with reasons, edge cases, and examples | [docs/settings.md](docs/settings.md) |
+| What we know about the Forever client, with sources | [docs/forever-api.md](docs/forever-api.md) |
+| What each module does for players, and "Add a module" step by step | [README.md](README.md) |
+| Languages: whose words a string is, the notes in the locale files, the checks, and how to change a string | [docs/translations.md](docs/translations.md) |
+
+## What Forever++ is
+
+A World of Warcraft addon for **WoW: Forever** that adds to and changes the default UI in small, separate modules.
+
+- It enhances Blizzard's UI. It is **not** a UI replacement: no new unit frames, action bars, or skins of the whole interface.
+- Every change should look like Blizzard shipped it: Blizzard fonts, atlases, templates, colors, and spacing. A player should not be able to tell where Blizzard stops and Forever++ starts.
+- Every change should be seamless: no setup, no popups at login, sensible defaults, and nothing that breaks when a module is off.
+  - The one exception is a fresh install's first login, which asks once which preset to start from (`ns.OfferPresets`), so a player with a UI replacement can start with nothing on. Cancel keeps Recommended Defaults. Never add another.
+
+| What | Value |
+| --- | --- |
+| Folder / addon name | `ForeverPlusPlus` |
+| Display name | `Forever++` |
+| Slash commands | `/fpp`, `/forever++` |
+| SavedVariables | `ForeverPlusPlusDB`, `ForeverPlusPlusPlayersDB` (players seen), and `ForeverPlusPlusCharDB` per character |
+| Interface | `16001` |
+
+## Project map
+
+There is no build step or library folder. Plain Lua, loaded straight from the TOC; CI only zips the folder.
+
+### Repository
+
+| Path | What it is |
+| --- | --- |
+| `ForeverPlusPlus/` | The shipped addon, linked into the client's `Interface\AddOns`. |
+| `README.md` | For players and contributors: the module list, install, settings, commands, and "Add a module". |
+| `CHANGELOG.md` | Each release's notes, read by the release jobs. `ForeverPlusPlus/Changelog.lua` has the same notes for the game. |
+| `docs/architecture.md` | The detail behind this project map: what every part of the addon holds. |
+| `docs/settings.md` | The Settings rules in full. |
+| `docs/settings-audit.md` | Where the modules' look options differed, what was made the same, and what was left and why. |
+| `docs/settings-groups.md` | The 2.0 Settings page's map: the nine groups, each one's modules, and which of 1.10.0's modules became their parts. |
+| `docs/settings-layout.md` | The 2.0 Settings page's layout, with diagrams: the list and the module's page, in Blizzard's panel, our own window, and with a controller. The panel's page and the window are built; the controller form is not. Its Home tab, Favorites, and What's New tour were built and taken out. |
+| `docs/forever-api.md` | What we know about the Forever client API, with sources and how sure we are. |
+| `docs/api.md` | The public API for addon authors. Keep it the same as `API.lua`. |
+| `docs/questiedb.md` | The QuestieDB addon's API as read from its source, how `Lib/QuestieDB.lua` uses it, and the in-game checks still to do. |
+| `docs/stat-weights.md` | Upgrade Arrows' default stat weights, how each was worked out, and the sources. |
+| `docs/description.md` | The project description on CurseForge and Wago. Nothing syncs it; paste it into both by hand after it changes. |
+| `docs/table-survey.md` | What the client's tables hold for data kept by hand, for one build (`tools/datagen/survey.lua`). |
+| `docs/translations.md` | How the languages work: the notes in the locale files, the checks, changing a string, and adding a language. |
+| `tests/` | Offline tests (see Verification and `tests/README.md`). |
+| `tools/datagen/` | Generates data files from the client's database tables (see Generated data). Not shipped. |
+| `tools/board/` | The Forever++ Board, a private Claude artifact: `index.html` is its page, and `build.mjs` (Node) writes its data from git, the release notes and TOC, GitHub, CurseForge, and the inbox task's state into `out/`, which git ignores. Its header says how to run and publish it. Not shipped. |
+| `tools/check.sh` | What CI checks, run locally: the offline tests (with CI's syntax, ASCII, and TOC steps in them), and wowlua-ls (the version `check.yml` pins, downloaded once into `tools/check-cache/`, which git ignores) against its baseline. Not shipped. |
+| `.githooks/pre-commit` | Runs `tools/check.sh` before every commit. Turned on once per clone, for all its worktrees: `git config core.hooksPath .githooks`. |
+| `.github/workflows/check.yml` | CI and releases (see Releases). |
+| `.github/workflows/table-data.yml` | Regenerates the table data for a new game build and opens a pull request. |
+| `.github/ISSUE_TEMPLATE/` | The bug report and feature request forms. |
+| `.luarc.json` | LuaLS settings: Lua 5.1 and the known globals. |
+| `.wowluarc.json` | Settings for [wowlua-ls](https://github.com/TradeSkillMaster/wowlua-ls), the WoW-aware checker: Forever flavor, and the folders it skips. |
+| `LICENSE` | MIT. |
+
+### The addon folder
+
+Load order is the TOC's: `Core.lua`, `Commands.lua`, `Locales/`, `Data/`, `Lib/`, `Modules/`, `API.lua`, `Changelog.lua`, `Settings/`, `Init.lua`.
+
+| Path | What it is |
+| --- | --- |
+| `ForeverPlusPlus.toc` | Metadata and load order. |
+| `Bindings.xml` | Keys in Blizzard's Key Bindings, in a Forever++ section of their own (`category="BINDING_HEADER_FOREVERPLUSPLUS"`: Target Markers' ring, Quest Item Button, Fishing's Fishing Mode, Lib/GameToggles' switches, Chat Toggle, Quick Disenchant, Bank Snapshot). The game loads it by itself; it isn't in the TOC. |
+| `Core.lua` | The shared `ns`: events, modules and parts, saved settings, hooks, timers, migrations, printing, and the locale table `ns.L`. |
+| `Commands.lua` | `/fpp` and its subcommands, `/fpp set` and `toggle`, and the Defaults popup's resets (`ns.ApplyPreset`, `ns.UsePreset`). |
+| `Locales/<language>/*.lua` | Player-facing text, a file per category. `enUS/` has every key and is the fallback, and its comments say whose words each string is. Another language (`ruRU/`, `zhCN/`, `zhTW/`, `deDE/`, `koKR/`) has every key outside enUS's `[english]` blocks, and `Places.lua` for place names. |
+| `Data/*.lua` | Game data kept by hand, in one place so a patch's change is one edit: plain tables on `ns.Data`, with where each came from. `Instances.lua` (the dungeons and raids, and their map art), `Professions.lua` (herbs, veins, chests, pools, fishing gear, tools, skeleton keys), `Spells.lua` (spell IDs more than one file uses, through `ns.Data.Spell`), `Items.lua` (the containers Auto Open Containers leaves, the sleeping bags, and each class's reagents with the spells that use them), `Buffs.lua` (Smart Buff's), `PointsOfInterest.lua` (where dungeon entrances, flight masters, boats, and spirit healers are on each zone's map), `ZoneInfo.lua` (each zone's levels, fishing skill, herbs, and ores), `Townsfolk.lua` (the words in NPC titles that tell trainers and vendors apart), `ZoneCrossings.lua` (Zone Crossings' arrows added by hand, and the generated ones to leave out), `TrainerSpells.lua` (per class, the generated class spells no trainer sells, those a quest teaches, and the few a trainer sells from another skill line), `HitCaps.lua` (the hit caps the game's Hit Chance tooltip states, behind what `Lib/HitCap.lua` reads from it), `Overlaps.lua` (other addons that do the same job as one of our modules or parts, for Settings' notice: `ns.OtherAddons.Overlap`). No logic, but the small reads in `Overlaps.lua` of whether the other addon has that feature on. |
+| `Lib/*.lua` | Shared services any module can use. They cost nothing until a module uses them. |
+| `Modules/<Category>/` | One change each. |
+| `API.lua` | The public API, `ForeverPlusPlusAPI.v1`. |
+| `Changelog.lua` | The release notes as data (`ns.changelog`) for the Changelog page. An entry is `{ name, text }`, `name` a module's title (or `L.CHANGELOG_SETTINGS`, `L.CHANGELOG_COMMANDS`); a plain line goes under General. |
+| `Settings/` | The Settings pages: `Model.lua` (what the Settings page shows, with no frames: `ns.SettingsModel`), `Settings.lua` (what the pages share as `ns.SettingsUI`, and opening at a place), `Page.lua` (the Settings page: group tabs, the list, a module's page), `Window.lua` (the same page in a window of our own, which `/fpp` opens), `Profiles.lua`, `Debug.lua`, `Changelog.lua`, `About.lua`. |
+| `Init.lua` | Loaded last; calls `ns.Start()` at `PLAYER_LOGIN`. |
+| `Media/Icon.tga` | The addon icon (64x64, 32-bit uncompressed TGA), made from `docs/project-icon.png`. |
+
+### Core
+
+What `Core.lua` gives every file through `ns`:
+
+- **Events:** `ns.On`, `ns.Off`, `ns.OnUnit` (a UNIT_* event of one or two units), `ns.HasEvent` (before an event a patch may add or drop).
+- **Modules:** `ns.NewModule`, `ns.SetEnabled`, `ns.OnModuleChanged`. A module made of parts uses `module:NewPart`; `ns.PartOn` says whether one is on, and `ns.OptionOn` whether an option does anything as things are set (what Settings greys out by). A part declares its notices, buttons, presets, kept data, and availability on itself, as a module does ([docs/settings.md](docs/settings.md#parts)). `ns.Switches` and `ns.Switch(id)` give every module and checkbox part as one kind of thing to list and turn on and off.
+- **While a module is on:** `module:On`, `module:OnUnit`, `module:OnWhile(when, events)`, `module:Hook`, `module:HookScript`, `module:TooltipPostCall`, `module:TooltipLinePreCall`. These stop or do nothing while the module is off, and skip a target this client doesn't have.
+- **Timers:** `ns.Frames.Timer(module)` and `ns.Frames.Coalesce(fn, delay, module)` are cancelled when their module turns off.
+- **Settings:** `module.db`, `ns.Options` (a list of options with groups opened out), `ns.SetOption`, `ns.ResetOption`, `ns.BaseValue`, `ns.Migrate`, `ns.MigrateCharacter`, `ns.MoveSettings`, `ns.ChangeProfile`.
+- **Combat:** `ns.AfterCombat(fn)` runs it now or once combat ends.
+- **Chat:** `ns.Print`, `module:Print` with `ns.ChatOption` (Global, Off, Forever++ Style, or Game Style, `ns.PrintSystem`; Global is Text Style's choice, `ns.ChatGlobal`), and `ns.QuietModules` (Chat Filters' switch that quiets every `module:Print` at once).
+
+### Lib
+
+One line here says what each file is for and the `ns` name it sets. [docs/architecture.md](docs/architecture.md) lists every function each one offers: read its section before writing a helper a Lib file may already have. The file's header comment says how it works.
+
+Rules the Lib files carry, for code anywhere:
+
+- Popups go through `ns.Confirm`, `ns.ConfirmChoice`, `ns.Prompt` (`Confirm.lua`), never `StaticPopup_Show` or `StaticPopup_Hide` directly. Context menus go through `ns.Menus.Open`, and a dropdown's through `Menus.SetupDropdown`, never `MenuUtil.CreateContextMenu` or a dropdown's `SetupMenu` directly. Blizzard's, opened by an addon, break the controller's focus.
+- A chat line is taken out by emptying it (`Chat.EmptyLines`), never `RemoveMessagesByPredicate`, which taints the window. The window the player is looking at is `Chat.Selected`, never `SELECTED_CHAT_FRAME`, which can name a closed tab.
+- A color on an action button is `ActionButtons.Tints`, and on an item button `ItemButtons.Tint`, never a mark's frame.
+- Code that reads another addon asks `ns.OtherAddons` first, and a new addon we work with gets a part there. QuestieDB is read only in `QuestieDB.lua`, and Forever Leveling BiS only in `LevelingBiS.lua`.
+- `Options.lua` is the first Lib file, so every option helper can use it as it loads.
+
+**Saved data and settings**
+
+| File | `ns` | For |
+| --- | --- | --- |
+| `Options.lua` | `OptionWith`, `Prefixed`, `IsChoice` | What every option helper builds on, whether a dropdown takes a value, and a part's settings under its prefix. |
+| `OtherAddons.lua` | `OtherAddons` | Whether we work with each other addon (Compatible Addons' parts), and another addon doing a module's job (`Data/Overlaps.lua`). |
+| `Store.lua` | `Store` | The saved variables' layout and version, the moves for a merge or rename, and where a module or option went. |
+| `Presets.lua` | `Presets` | Named presets on top of the defaults, and the popup's preset menu button. |
+| `Profiles.lua` | `Profiles` | Profiles: made, copied, renamed, deleted, switched live. |
+| `ProfileShare.lua` | `ProfileShare` | A profile as one line of text, and checking pasted text before importing it. |
+| `GameData.lua` | `GameData` | Game data a patch can change: a shipped seed plus what play taught it. |
+| `CVars.lua` | `CVars` | Setting CVars and putting the player's values back, waiting out combat. |
+| `FishingSound.lua` | `FishingSound` | Louder Bobber for Fishing's two parts. |
+| `GameToggles.lua` | `GameToggles` | Quick toggles for the game's settings or a module's option, with key bindings. |
+| `Providers.lua` | `Providers` | What a module offers outside itself while on, for `API.lua`. |
+| `Plugins.lua` | `Plugins` | Modules another addon adds through the public API. |
+| `StandIns.lua` | `StandIns` | Standing in for Auctionator, Pawn, and TomTom when they aren't installed. |
+| `Players.lua` | `Players` | Class, level, race, and guild of players seen, kept by kind. |
+| `Characters.lua` | `Characters` | This account's characters: gold, level, item counts in bags and bank, bank slots. |
+| `Prices.lua` | `Prices` | Auction and vendor prices, the price worth posting at, and the bag items worth posting. |
+
+**Values and text**
+
+| File | `ns` | For |
+| --- | --- | --- |
+| `Secret.lua` | `IsReadable`, `IsText`, `IsNumber`, `IsTrue`, `IsTrueOrSecret`, `AurasReadable`, `AuraMaybeSecret`, `EachAura`, `HealthStepCurve`, `EmptyStepCurve` | Guards for values that may be secret, and curves that turn secret health or power into a widget value. |
+| `Colors.lua` | `Colors` | Shared colors (class, difficulty, reaction, quality, stats), and the color option every color dropdown is. |
+| `Text.lua` | `Text` | Numbers, durations, yards, versions, lowercase, and the client's format strings as patterns. |
+| `Money.lua` | `Money`, `MoneyShort` | Copper as coin text. |
+| `Fonts.lua` | `Fonts` | Font choices and the shared Outline and Smooth Text options, with Global read from Text Style. |
+| `Keys.lua` | `Keys` | The Skip Key dropdown, key names, and key labels on our buttons. |
+| `Gamepad.lua` | `Gamepad` | The controller interface: whether it's on, its buttons, and click hints for it. |
+| `Sounds.lua` | `Sounds` | The alert sounds and the Sound dropdown. |
+| `RealmTime.lua` | `RealmTime` | Realm time moved to the player's clock. |
+| `Slash.lua` | `Slash` | Slash commands a module adds and takes away live. |
+| `Profiler.lua` | `Profiler` | Times and counts memory of calls into each module's code. |
+| `Errors.lua` | `Errors` | Error Catcher's counts and window, and calls the game may refuse. |
+| `Taint.lua` | `Taint` | Which of Blizzard's stored values an addon wrote. |
+| `AddOns.lua` | `AddOns` | Waiting for a load-on-demand addon, and the character's addons as a set. |
+
+**Frames and windows**
+
+| File | `ns` | For |
+| --- | --- | --- |
+| `Frames.lua` | `Frames` | Styled boxes and their options, size and opacity sliders, our windows, Escape to close, timers, and held alpha. |
+| `Menus.lua` | `Menus` | Context menus and dropdown menus, Blizzard's or our own with the controller on. |
+| `Confirm.lua` | `Confirm`, `ConfirmChoice`, `ConfirmButtons`, `Prompt`, `PromptName`, `ClosePopup` | Yes/no, choice, and text popups, Blizzard's or our own with the controller on. |
+| `EditMode.lua` | `EditMode` | Our frames in Blizzard's Edit Mode, the shared Scale, and Blizzard's layouts. |
+| `SettingsKit.lua` | `SettingsKit` | What a drawn Settings page is made of: groups, Blizzard's panel art, tabs, sliders, dropdowns. |
+| `Chat.lua` | `Chat` | The chat windows: rewriting and filtering lines, words and links in them, fading, and the button column. |
+| `ActionButtons.lua` | `ActionButtons` | Blizzard's action buttons, what each slot holds, our marks and tints, and key labels. |
+| `IconStyle.lua` | `IconStyle` | How a module's own icon button is drawn, with the Icon Style and Glow dropdowns. |
+| `Previews.lua` | `Previews` | A module's preview on its Settings page: stages of Blizzard look-alikes our code draws on. |
+| `PreviewBars.lua` | | The `bag`, `actionbar`, and `buffs` stages. |
+| `PreviewUnits.lua` | | The `nameplate` and `unitframes` stages. |
+| `PreviewChat.lua` | | The `chat` stage. |
+| `PreviewStatus.lua` | | The `statusbar` stage. |
+| `PreviewTracker.lua` | | The `questtracker` stage. |
+| `PreviewTooltip.lua` | | The live `unittooltip` and `itemtooltip` stages, and the sample items. |
+| `PreviewMap.lua` | | The `worldmap` stage. |
+| `PreviewMinimap.lua` | | The `minimap` stage. |
+| `PreviewScreen.lua` | | The `screen` stage: a sketch of the whole screen. |
+| `PreviewWindow.lua` | | The `window` stage: a Blizzard list window with rows a module declares. |
+| `Cooldowns.lua` | `Cooldowns` | The game's own cooldown numbers: their size, and a module's own button's cooldown. |
+| `StatusBars.lua` | `StatusBars` | Blizzard's experience and reputation bars: Solid Bar and our bar text. |
+| `AuctionPanel.lua` | `AuctionPanel` | The one panel beside the auction house that modules share, also used by Mail's Bank Alt panel. |
+
+**Items**
+
+| File | `ns` | For |
+| --- | --- | --- |
+| `ItemTooltip.lua` | `ItemTooltip` | Our lines on item tooltips, kept together at the sell price, and the border color. |
+| `Bags.lua` | `Bags` | Walking the bags, free slots, room for an item, quest items, and junk. |
+| `ItemButtons.lua` | `ItemButtons` | Every item button we mark (bags, bank, merchant, loot, Bank Snapshot, other addons' windows) and the mark options. |
+| `BagClicks.lua` | `BagClicks` | Secure overlays on bag items for a right click that uses or casts on one. |
+| `BagAddons.lua` | `BagAddons` | The item buttons of bag addons that replace Blizzard's bags. |
+| `ItemStats.lua` | `ItemStats` | An item's stats in short keys, and a stat weight score. |
+| `LevelingBiS.lua` | `LevelingBiS` | The Forever Leveling BiS addon's stat weights, through its public API. |
+| `Equipment.lua` | `Equipment` | Item level, slots, what's worn, swapping gear, armor types, and equipment sets. |
+| `Durability.lua` | `Durability` | How whole each equipped item is. |
+| `Ammo.lua` | `Ammo` | Ammo left for the ranged weapon. |
+| `Reagents.lua` | `Reagents` | The class reagents this character uses, how many are held, and how many to buy. |
+| `Disenchant.lua` | `Disenchant` | Which items disenchant, into what, and their value. |
+| `NewItems.lua` | `NewItems` | Which items Classic never had. |
+| `Loot.lua` | `Loot` | Chat's loot, money, and reputation lines read back into what they say. |
+| `Consumables.lua` | `Consumables` | Potions, food and drink, bandages, Well Fed food, elixirs, and stones: what each gives and the best to use. |
+| `AuctionSearch.lua` | `AuctionSearch` | Searches of the auction house for one item, queued across modules. |
+
+**Character**
+
+| File | `ns` | For |
+| --- | --- | --- |
+| `Professions.lua` | `Professions` | Profession skills, recipes and their rows, and what tracked recipes still need. |
+| `Spellbook.lua` | `Spellbook` | The spells the player knows, with every rank. |
+| `TrainerSpells.lua` | `TrainerSpells` | The class spells a trainer teaches, and their costs. |
+| `Talents.lua` | `Talents` | Talent tabs and points, the player's or the last inspected. |
+| `Inspect.lua` | `Inspect` | Another player's item level and talents, throttled and kept by GUID. |
+| `HitCap.lua` | `HitCap` | The hit caps from the game's tooltip, and how far a character is from one. |
+| `TalentPlan.lua` | `TalentPlan` | An ordered talent plan, share strings, and build links. |
+| `Units.lua` | `Units` | Who a unit is (group, friend, guildmate), whether the player is busy, and how a character fights. |
+| `GroupInvites.lua` | `GroupInvites` | Party invites answered by more than one module, and invites the player sends. |
+
+**Nameplates**
+
+| File | `ns` | For |
+| --- | --- | --- |
+| `Nameplates.lua` | `Nameplates` | Plate callbacks, Forever's plate parts, and the nameplate font families. |
+| `PlateLabel.lua`, `FriendlyPlates.lua` | `PlateLabel`, `FriendlyPlates` | The name-only friendly plates Player Nameplates and NPC Nameplates share. |
+
+**Maps and the world**
+
+| File | `ns` | For |
+| --- | --- | --- |
+| `WorldMap.lua` | `WorldMap` | The world map, map names, the map pin, where things are, and our filter menu group. |
+| `MapTooltip.lua` | `MapTooltip` | How every tooltip over the world map looks. |
+| `MapPins.lua` | `MapPins` | Layers of our own icons on the world map, their clicks and options. |
+| `MinimapPins.lua` | `MinimapPins` | Icons on the minimap, yards from the player, and the minimap's shape and tracking. |
+| `Instances.lua` | `Instances` | The dungeons and raids, and the kind of instance the player is in. |
+| `DungeonMaps.lua` | `DungeonMaps` | A dungeon's map over the world map. |
+| `Gathering.lua` | `Gathering` | What the player gathers, remembered nodes, and nodes as shareable text. |
+| `Taxi.lua` | `Taxi` | Flight points and a flight's estimated time. |
+| `Arrival.lua` | `Arrival` | Time left until the player reaches something. |
+| `Quests.lua` | `Quests` | Quest windows, quest levels and tags, quest text, and quest log headers. |
+| `QuestieDB.lua` | `QuestieDB` | The QuestieDB addon: item sources, quest spots, and quest XP. |
+
+**Generated**, in `Lib/Generated/` (never edit by hand): `InstanceLevels.lua`, `DisenchantBrackets.lua`, `LockboxSkills.lua`, `ComprehendScrolls.lua`, `WeaponBuffs.lua`, `Restores.lua`, `WellFed.lua`, `BuffItems.lua`, `TaxiRoutes.lua`, `NewItems.lua`, `ExplorableMaps.lua`, `ZoneCrossings.lua`, `ClassSpells.lua`, `RecipeKinds.lua`.
+
+### Modules
+
+- The module list, and what each does for players, is the table in `README.md`. What each is in the code's terms is in [docs/architecture.md](docs/architecture.md).
+- A module is in `Modules/<Category>/`: `Automation`, `Character`, `Chat`, `Interface`, `Items`, `Map`, `Quests`, `System`, `Units`, or `Tools`. A small module is one file. A bigger one gets a folder of files that share `module.internal`.
+- A module made of parts (World Map, Item Tooltips, Professions, Fishing, and Vendors, Mounts, Minimap, Quest Givers, Trainers, Enchanting, Gathering, Gear Warnings, Chat Tools, Invites, XP and Reputation Bars, Action Bars, Edit Mode, Windows, Small Helpers, Loot, Bags, Quest Details, Chat Text, Unit Frames, Auction House, Chat Window, Hide and Fade, Item Marks, Nameplates, API Compatibility, and Smart Macros: Smart Buff, and Health and Mana, and Character Window: Hit Cap, and Mail) has a file per part in its folder.
+- A few module names differ from their titles: `Commands` (Slash Commands), `Macros` (Smart Macros), `MountGear` (Mount Speed Gear), `Profiler` (CPU Profiler), `XPRepBars` (XP and Reputation Bars), and the merged module that kept one old module's name: `FishingKey` (Fishing).
+- Self Test, Gear Probe, Memory Test, and Screenshots have no toggle: each is a button on the Debug page and a `/fpp` command while Debug is on. A module adds its own screenshot scene with `module.screenshot`.
+
+### The public API
+
+`API.lua` sets the global `ForeverPlusPlusAPI.v1`, documented in `docs/api.md`: thin wrappers over `Lib/` and `ns.Providers`, and callbacks. [docs/architecture.md](docs/architecture.md#apilua) has what it covers.
+
+- It reads modules and options but never changes them: they're the player's. The one thing a caller adds is a module of its own (`RegisterModule`, `GetPluginKit`, through `Lib/Plugins.lua`), experimental since 1.6.0.
+- Every call is wrapped, so an error of ours returns nil instead of breaking the caller. It returns copies, never our tables.
+- `v1` only grows: never rename, remove, or change what a function or return value means. A breaking change is a `v2` beside it.
+- Add a function when `Lib/` gains data another addon could want, and add it to `docs/api.md` and the offline tests too.
+
+### Releases
+
+`check.yml` checks every push (Lua 5.1 syntax, `tests/run.lua`, ASCII, the TOC against the files, and wowlua-ls against `tests/wowlua-baseline.txt`) and uploads the addon folder as a zip artifact. Pushing a `v*` tag also makes a GitHub release and a CurseForge upload, and Wago imports the GitHub release by itself. [docs/architecture.md](docs/architecture.md#ci-and-releases-checkyml) has the jobs, their secrets, and pre-releases.
+
+- Before tagging, bump `## Version` in the TOC to match, and add the release's notes to `CHANGELOG.md` and `Changelog.lua`. The release stops if any of those is missing.
+- Re-running the release job replaces the zip and notes. Re-run the CurseForge job only when it failed, or CurseForge gets a second file.
+
+### Generated data
+
+`lua5.1 tools/datagen/generate.lua [build]` downloads the tables a `wowf` build needs from wago.tools and writes every generated file: Unexplored Areas' and Professions' `Data.lua`, the thirteen files in `Lib/Generated/` made from tables (with `--terrain`, also `ZoneCrossings.lua`, worked out from the continents' map files), `tests/data/GameText.lua` (the client's own text in each language we ship, for the locales spec), `Locales/Game.lua` (the keys read from the game at run time), and `Reference.txt` (what the tables say about data kept by hand, so a new build's diff shows what to check). [docs/architecture.md](docs/architecture.md#generated-data-toolsdatagen) has what each comes from, `summary.lua` and `survey.lua`, and the `table-data.yml` workflow that regenerates for a new build and opens a pull request.
+
+- **Never edit a generated file by hand.** Change the generator (one module per file, listed in `generators.lua`) and run it again.
+- `BUILD` is the build they came from. Output is sorted, so the same build gives the same bytes.
+
+## The client
+
+- Client folder: `D:\BattleNet\World of Warcraft\_forever_\` (product `wowf`, version 1.60.1).
+- `Interface\AddOns\ForeverPlusPlus` there is a link to `ForeverPlusPlus/` in this repo, so edits show up after `/reload`.
+- **Treat the client folder as read only.** Never create, edit, or delete anything in it, including `WTF`, `Logs`, `Cache`, and other addons. Reading is fine.
+- Useful things to read there:
+  - `Logs\FrameXML.log`: Lua and XML load errors.
+  - `Interface\AddOns\*`: other Forever addons show which APIs work on this client.
+  - `WTF\Account\*\SavedVariables\ForeverPlusPlus.lua`: what the addon saved.
+
+## How Forever differs from Classic
+
+Forever is a Classic+ game (level 60 content) that runs the **modern Mainline (12.x "Midnight") client and UI**, not the Classic Era API. Assume Retail APIs and Retail rules, then check.
+
+- **Detecting Forever.** `WOW_PROJECT_ID` is `WOW_PROJECT_CAMELOT` (18) since build 70170. Don't use it to detect Forever. If a difference matters, use the interface number from `GetBuildInfo()` (range `[16000, 17000)`, never "starts with 1": Classic Era is 11509), or better, probe for the API.
+- **Classic-only globals are gone:** `GetItemInfo`, `GetSpellInfo`, `UnitAura`, `SetDesaturation`, and similar. Use `C_Item`, `C_Spell`, `C_UnitAuras`, `C_Container`, `C_AddOns`, `C_Timer`.
+- **The UI is Mainline's:** Edit Mode, the Settings panel, the `Menu` / `MenuUtil` context menus (`Menu.ModifyMenu` to add to Blizzard's), `TooltipDataProcessor.AddTooltipPostCall`, `MicroMenu`, `AddonCompartmentFrame`, `ChatFrameUtil`, `BackdropTemplate`.
+- **Secret values apply** (`issecretvalue`, `C_Secrets`). Unit health, power, identity, auras, cooldowns, and casts can come back secret, mostly in combat and instances.
+  - Never compare, test (`if v then`), do arithmetic on, concatenate, `#`, or use as a table key a value that might be secret.
+  - Pass it straight to widget setters (`SetText`, `SetValue`, `SetMinMaxValues`).
+  - Don't read state back from Blizzard widgets (`GetText`, `GetValue`, `IsShown`, sizes) and branch on it.
+- **`COMBAT_LOG_EVENT_UNFILTERED` never fires for addons.** There is `C_DamageMeter` instead.
+- **`UnitName` returns a surname**, not a realm, as its second value. Don't treat it as a realm.
+- **Talents and specs** go through `C_SpecializationInfo`.
+- **One plain TOC.** Ship `ForeverPlusPlus.toc` with no suffixes; this addon targets Forever only.
+- **It is a beta.** APIs appear, change, and break between patches. Probe (`if C_Foo and C_Foo.Bar then`) instead of assuming, and when something only works on Forever, say so in a comment.
+
+When unsure whether an API exists, check it in game (`/dump C_Foo`, `/api`) or find an installed Forever addon that uses it. Don't guess from Classic Era or old Retail documentation. [docs/forever-api.md](docs/forever-api.md) has the evidence behind this section; keep the rules here short and record the detail there.
+
+## Working rules
+
+- Keep changes scoped to the request. Don't reformat or revert unrelated code.
+- One module per change the player can see. A module must work, and be removable, on its own.
+- Plumbing that a second module could want goes in `Lib/`, not inside a module. Modules never reach into each other; they share only `Lib/`, `Core.lua`, and `Commands.lua`.
+- Everything new is off by default: a new module, a new part, and a new option that changes what the player sees or what the addon does. The NEW mark tells players it's there. Players asked for this (CurseForge, 2026-12-04): features turning on by themselves after an update kept causing them problems. A fix to something that's already on isn't a new thing, and what a release shipped on stays on.
+- When replacing behavior, delete the old path: no shims or renamed-key fallbacks in module code. Rename or drop a setting freely; the core clears settings for modules and options that no longer exist, and a dropdown whose saved value isn't a choice any more goes back to its default.
+- Add a new file to the TOC, after `Core.lua` and `Commands.lua` and before `Init.lua`: `Locales/` first (`enUS/` before other languages), then `Data/`, then `Lib/`, then `Modules/`.
+- Record things learned about the Forever client in `docs/forever-api.md`, tagged with how you know. Promote a fact to "How Forever differs from Classic" only when it changes how code must be written.
+
+**Docs to update with a change:**
+
+- A module added, removed, or changed in what it does or its default: its row in `README.md`, and the same text in `docs/description.md`. Keep a row to a sentence or two; options are explained in Settings.
+- Commands or install steps: `README.md` and `docs/description.md` (which leaves out the developer-only commands).
+- A new `Lib/` file, or one that gains something another module could use: a row in the Lib tables above, and its section in `docs/architecture.md`.
+- A new module, or one whose structure changes: its line in `docs/architecture.md`.
+- A new Settings rule or option field: the tables under Settings here, and the full rule in `docs/settings.md`.
+- The description has no New section; what's new is in the changelog.
+
+**Game data a patch can change** (item, spell, map, and quest IDs, node and NPC names, the skill something needs) goes through `ns.GameData`, not a bare table.
+
+- Read it from the game where an API or tooltip line says it.
+- Otherwise ship it as a seed with `ns.GameData.New(name, seed, { kind = "item" })` and `set:Learn` what play shows, so a patch mends itself instead of breaking the module.
+- A seed kept by hand is a table in `Data/` (`ns.Data.<name>`), not in the Lib file or module that uses it. That file makes the `ns.GameData` set from it. Never keep the same list or ID in two places.
+- A lone ID gets `ns.GameData.Spell(id, "Name")` (or `Item`, `Map`), which Self Test checks. One that a second file needs goes in `Data/Spells.lua` and is read with `ns.Data.Spell("KEY")`.
+- Say where a seed came from (build and source) in a comment, beside the data.
+
+**Migrations.** When a release renames or merges a module or setting the player chose, or one holding data they built up, migrate it.
+
+- `ns.Migrate(version, fn)`, in the module that now owns it, moves the old saved values at login, before the core clears them.
+- The saved file has a layout version (`Lib/Store.lua`), so each step runs once: give a new step the next version and raise `Store.VERSION` to it.
+- Move values in every profile: `for _, root in ipairs(ns.Store.Roots(db))`, each with `root.settings` and `root.data` (`Store.Rename` already does). Data kept per character uses `ns.MigrateCharacter`.
+- A merge or rename of modules or options uses `ns.Store.Move(version, fn(root, db))` instead of `ns.Migrate`: written once, it runs on every profile at login and on a profile imported from text exported before that version, so an old export imports as the player had it. Modules that become checkbox parts of another are one `Store.MergeParts` call, which also takes a part out of a module that stays (`stays`, with `Store.MoveKeys`). `Store.MoveModule` takes one module's settings and data into another's; `Store.Rekey` moves its entries in tables kept by module name (`Store.KeyedByModule`: the Minimap Button's quick toggles) and `seenModules`.
+- Beside the move, `ns.Store.ModuleMoved(old, to)` says where a module went (a part, a checkbox option, a dropdown's value, or a new name), so the public API and `/fpp` keep answering its old name, and `ns.Store.OptionMoved` the same for an option that left a module still there. [docs/architecture.md](docs/architecture.md#libstorelua-moves) has an example.
+- Only migrate from what a release shipped, not from unreleased work. A dropped setting needs nothing.
+- Keep every migration, so a player updating from any older release keeps their settings.
+- Dropping data that holds the player's own CVar values (a `saved` table) needs a step that puts them back first.
+
+## Lua rules
+
+- Lua 5.1. ASCII only in `.lua` and `.toc` files, except another language's locale files (`Locales/ruRU/`, ...), which are UTF-8. Four-space indents, LF endings (`.editorconfig`).
+- Start every file with `local addonName, ns = ...` (or `local _, ns = ...`). Modules share state through `ns`, never `_G`.
+- Cache hot globals as file-level locals: `local pairs, CreateFrame = pairs, CreateFrame`.
+- Annotate public functions with LuaLS `---@param` / `---@return`. Match the comment style of `Core.lua`: short, plain, and saying why.
+
+**Globals.** The addon sets only these. Add any new client global you read to `.luarc.json`; the `globals` spec fails on a read that isn't Lua's or listed there, and on a write that isn't one of these.
+
+| Global | Why |
+| --- | --- |
+| `ForeverPlusPlusDB`, `ForeverPlusPlusPlayersDB`, `ForeverPlusPlusCharDB` | Saved variables. |
+| `ForeverPlusPlusAPI` | The public API, set only by `API.lua`. |
+| `SLASH_FOREVERPLUSPLUS*`, `SlashCmdList.FOREVERPLUSPLUS*` | `/fpp`, and commands a module adds only while its option is on (`/way`, `/rl`). |
+| `ForeverPlusPlusScreenshotButton`, `ForeverPlusPlusSmartBuffButton`, `ForeverPlusPlusMarkerButton`, `ForeverPlusPlusQuestItemButton`, `ForeverPlusPlusFishingButton`, `ForeverPlusPlusNPCNamesButton`, `ForeverPlusPlusInteractKeyButton`, `ForeverPlusPlusNPCPlatesButton`, `ForeverPlusPlusWaypointsButton`, `ForeverPlusPlusChatToggleButton`, `ForeverPlusPlusDisenchantButton`, `ForeverPlusPlusBankSnapshotButton` | Buttons a key binding or `/click` needs by name. |
+| `BINDING_HEADER_FOREVERPLUSPLUS`, `BINDING_NAME_CLICK ...` | Blizzard's Key Bindings reads them. |
+| `ForeverPlusPlusErrorCatcher`, `ForeverPlusPlusChatCopy`, `ForeverPlusPlusWhisperWindow`, `ForeverPlusPlusSettings`, `ForeverPlusPlusBankSnapshot` | Windows Escape closes; `UISpecialFrames` holds names (`ns.Frames.CloseOnEscape`). |
+| `ForeverPlusPlusUnitPreview`, `ForeverPlusPlusItemPreview` | The preview tooltips (`Lib/Previews.lua`); a tooltip's lines are found by its name. |
+| `GetMinimapShape` | Set by Square Minimap only while it squares the minimap and no other addon defines it. |
+| `Auctionator` | Auctionator's, set by API Compatibility's Auctionator only while it's on and Auctionator isn't installed (`ns.StandIns`), so addons made for Auctionator read our prices. |
+| `PawnCommon`, `PawnVersion`, `PawnIsReady`, `PawnGetItemData`, `PawnGetItemValue`, ... (the list at the top of `Modules/System/APICompatibility/Pawn.lua`) | Pawn's, set by API Compatibility's Pawn only while it's on and Pawn isn't installed (`ns.StandIns`), so addons made for Pawn read Upgrade Arrows' weights and upgrades. |
+| `TomTom` | TomTom's, set by API Compatibility's TomTom only while it's on and TomTom (or another stand-in for it) isn't installed (`ns.StandIns`), so addons that send waypoints to TomTom put the map pin there. It registers no slash, so `/way` stays Waypoints'. |
+| `MERCHANT_ITEMS_PER_PAGE` | Blizzard's; set by Wide Vendor Window only while the vendor window is closed, the one way to a bigger page. It taints Blizzard's merchant code, which has nothing protected. |
+
+Another addon's global the addon only reads is in `.luarc.json`, never in this table: `LibQuestieDB` (`Lib/QuestieDB.lua`), `ForeverLevelingBiS_API` (`Lib/LevelingBiS.lua`). Code reads one by name through `_G` (`Lib/BagAddons.lua`, `Lib/LevelingBiS.lua`, `Data/Overlaps.lua`), which wowlua-ls, knowing no other addon's globals, leaves be.
+
+**Events and lifecycle**
+
+- Use `ns.On` / `ns.Off` for events, not a new frame per module. For events a module listens to while it's on, use `self:On(event, fn)`; they stop by themselves when it turns off.
+- A module that is off costs nothing: no frames, hooks, events, or `OnUpdate` until `OnEnable`.
+- Every module turns on and off live, with no `/reload`: `OnDisable` undoes what `OnEnable` did. A module that only uses `self:On`, `self:OnWhile`, `self:Hook`, and timers given the module needs no `OnDisable`.
+- A hook can't be removed, so add it with `self:Hook` / `self:HookScript`, which hook once and do nothing while the module is off. A hook made another way checks `module.enabled` itself.
+- For events heard only while an option is on, declare them once at file load with `module:OnWhile(key, { EVENT = fn })` (or a function of `db` for `key`). A handler given to `OnWhile` mustn't also be added with `module:On`.
+
+**Saved settings**
+
+- Read settings from `module.db`, which reads the defaults passed to `ns.NewModule` for anything the player hasn't set.
+- What the player sets is saved even when it equals the default, so changing a default in a later release never overrides their choice. Only a reset forgets it (`ns.ResetOption`, the undo arrow, Defaults, `module.db[key] = nil`).
+- Code that puts a setting back by itself (a reset button, an invalid value) sets it to nil, never to the default.
+- A default that is a table is data the module collects (prices, times): saved apart from settings and never reset by Defaults.
+  - List a data key in `module.perCharacter` to save it for each character on its own.
+  - List it in `module.perProfile` when it's a choice like a setting that each profile keeps its own of (Movable Windows' positions).
+- Settings and `perProfile` data follow the profile in use. A switch turns the modules off and on again, so a module mustn't keep a reference to its settings or profile data past `OnDisable`.
+
+**Text**
+
+- Every player-facing string is `ns.L.KEY`, with the English in `Locales/enUS/` (the file for the module's category). Prefix a module's keys with its name (`FRIENDLYPLATES_...`).
+- Use `%s` placeholders instead of joining pieces, since word order differs between languages.
+- A string that counts something is a list of forms, `L.KEY = { "%d spot", "%d spots" }`, read with `format(ns.Text.Plural(L.KEY, n), n)`. Never pick a form with `n == 1` or write "(s)": a language can have three forms.
+- Don't put a name into a sentence where it would need another case ("%s Territory"): give each name its own string, or write a label and a value ("Source: %s").
+
+**Languages.** The addon ships more than one, and every one is kept whole: a change to `Locales/enUS/` changes every other language in the same commit. The tests fail otherwise. [docs/translations.md](docs/translations.md) has the steps.
+
+- A new key gets its translation in each language, at the same place in the same file. Reworded English means reading each translation of that key again. Then record it: `lua tests/locales.lua --update <code> KEY`. Never run `--update` to quiet the test without reading the string.
+- Say whose words a string is, in its comment in enUS:
+  - No note: ours. A translator words it.
+  - `[game: TAG]`: the game's own text, word for word (a stat, a profession, a Blizzard setting we mirror). At run time it's read from the game in the player's language (`ns.GameText`, from the generated `Locales/Game.lua`), with the language file's copy and then enUS behind it. Not for a general word that happens to match one.
+  - `[quotes: TAG]`: a sentence of ours that names something of the game's. Every language writes the client's text for the tag in it.
+  - Between `-- [english]` and `-- [/english]`: stays English everywhere. Only what someone debugging reads, or a name that mustn't change.
+- Take the game's terms from `tests/data/GameText.lua` or the client's tables (wago.tools, `&locale=<code>`), never from memory. A new tag means running `tools/datagen/generate.lua` so `GameText.lua` has it.
+- `lua tests/locales.lua` prints what each language still has to do.
+- Player-facing text goes through `ns.Print` and stays short.
+- Anything a module says in chat by itself (not in reply to a command) goes through `module:Print`, with `chat = "global"` (`ns.CHAT_GLOBAL`) in its defaults and `ns.ChatOption({ description = ... })` in `module.options`, so the player gets a Chat Messages dropdown: Global (Text Style's Chat Messages Style), Off, Forever++ Style (the addon's name in front), or Game Style (as the game's own system messages).
+
+## Touching Blizzard's UI
+
+The goal is to add to Blizzard frames without tainting or breaking them.
+
+- **Hook, don't replace:** `hooksecurefunc(obj, "Method", fn)`, `frame:HookScript("OnShow", fn)`. Never `SetScript` on a Blizzard object and never overwrite a Blizzard function or mixin method.
+- **Never write fields onto Blizzard frames.** Keep per-frame state in a weak-keyed table (`setmetatable({}, { __mode = "k" })`).
+- **Add your own regions and child frames** instead of changing Blizzard's. To hide Blizzard art, prefer `SetAlpha(0)` over `Hide()` / `SetParent`.
+- **Calling Blizzard's own functions taints.** One of Blizzard's functions or mixin methods runs in our tainted call, so whatever it touches becomes ours. Call one only when nothing else does the job, never one that moves, shows, or sets up Blizzard's frames in combat, and check the source first.
+- **Protected frames in combat.** Don't move, resize, reparent, show, or hide action buttons, unit frames, or anything secure in combat. Wrap the change in `ns.AfterCombat(fn)`.
+- **Load-on-demand windows.** Many Blizzard windows are `Blizzard_*` addons. Hook them after they load: check `C_AddOns.IsAddOnLoaded` and otherwise wait for `ADDON_LOADED` with that name.
+- **Look native:** `GameFontNormal` and related font objects, Blizzard atlases (`SetAtlas`), and Blizzard templates (`UIPanelButtonTemplate`, `UICheckButtonTemplate`, `BackdropTemplate` with Blizzard's own backdrop info), not custom art or fonts.
+- **Options live on the Settings page,** which one piece of code draws in two places: Blizzard's Settings panel and the Forever++ window (`Settings/Window.lua`). Every option is in both. A module never makes a settings window or Settings UI of its own.
+
+**Tooltip lines** we add look like Blizzard's Sell Price line:
+
+- A white `Label:` on the left and its value at the right edge (`AddDoubleLine`), with details about the value in gray. The one exception is a module's Alignment option (`ns.ItemTooltip.AlignOption`) set to After the Label (Item Tooltips', Tooltips'), for a narrower tooltip: one line, the value right after the label.
+- Color carries meaning only (difficulty, age, class, faction), never decoration. Icons are Blizzard's art at text height (`|A:atlas:0:0|a`).
+- On item tooltips, go through `ns.ItemTooltip`: facts with `OnInfo` and `AddInfo`, prices with `OnPrices` and `AddPrice`, so our lines sit together at the sell price.
+- Recoloring Blizzard's own line beats adding a second one.
+
+**Icons on the world map** all behave alike, through `ns.MapPins`:
+
+- Ctrl+click puts the map pin on the icon (`waypoint = true`, or `ctrlClick`), as the game's own Ctrl+click does. Never another key for a waypoint.
+- A module's own action on an icon is Shift+right-click (`shiftClick`), or a plain click (`click`) when the icon opens something.
+- A module's entries in the map's filter menu go through `ns.WorldMap.AddFilter`, under the one Forever++ title. A layer of icons is one checkbox with its kinds in a submenu (`FilterLayer`). Never `Menu.ModifyMenu` on that menu directly.
+- Click hints show only while Shift is held, and `ns.MapPins` writes them. A module gives the words for its own action (`shiftHint`, `clickHint`) and never adds hint lines or a hints option itself.
+
+**Click hints**, on any tooltip, are written as Blizzard's own instruction lines are: green (`GREEN_FONT_COLOR`), in angle brackets, the keys and the click as separate words with no hyphen or plus, no full stop, one click to a line. `<Ctrl click to set a map pin>`, `<Shift right click to forget this node>` (the client's own: `<Ctrl click directly on the map>`, `<Right click for Frame Settings>`). On a map tooltip use `ns.MapTooltip.Hint`. Prose in Settings descriptions keeps "Ctrl+click". A tooltip that is a legend of several clicks (the Minimap Button's) lists the action on the left and the click in green on the right, with the same words: "Click", "Right click", "Shift click", "Drag".
+
+## Settings
+
+`Settings/` builds every page from what modules declare. Modules don't create Settings UI themselves, except a `BuildPage` tool page drawn with `ns.SettingsKit`. "Add a module" in `README.md` has the step-by-step, and [docs/settings.md](docs/settings.md) has every rule below in full.
+
+### Pages
+
+- The Settings page is drawn in Blizzard's panel and in the Forever++ window, by the same `S.NewPage` at each one's sizes. `/fpp`, the Minimap Button, and `ns.OpenSettings` open the one that's on screen, else the window. Never write a second copy of a row or a page for one of them.
+- Blizzard's sidebar has four entries and gets no more: the Settings page (the top Forever++ entry), Profiles, Changelog, About. A module never gets a sidebar entry, for its options or for a page it draws. The window has the last three as tabs at the right end of its tab row, each the same page built a second time inside it and laid out as the group tabs are (its builder's `shape`).
+- The Settings page (`Settings/Page.lua`, drawn from `Settings/Model.lua`) is the only place modules turn on and off. A tab per group across the top with the search box at its end; the open group's modules in a list on the left, the picked one's parts under it; and the module's page on the right: a head (its checkbox and title, "on of total" parts, Defaults) over its `description` (kept to four lines), notices, preview, options, and a band per part. All of it in Blizzard's own Settings panel art (`ns.SettingsKit.ART`, each atlas probed): the list's rows are its category buttons under a plate naming the group, a module's minus folding its parts away, and a band is its expand bar, which folds the part's rows for the session.
+- Give every module a `module.group`, one of the nine in `ns.SettingsKit.GROUPS`: `interface`, `units`, `items`, `map`, `quests`, `chat`, `character`, `system`, or `developer` (the tools for finding what's wrong: CPU Profiler, Taint Watcher, Debug, Console Variables). It's often its folder but needn't be: [docs/settings-groups.md](docs/settings-groups.md) has each group's modules. A group holds nine modules at most, and its order in the list is `Model.ORDER`'s, so a new module is added there too.
+- A tool page (`BuildPage`, named by `pageTitle` or the title) is a module's, or a part's own. Every one is on the Tools tab, after the nine group tabs (`Model.Tools`): not a tenth group, and no module's `group`. In our window its pages are a list in the list's place, in a group list's own rows (`newListRow`), in the panel a row of small tabs over the page, and the picked one shows beside or under it, in the page order, player-facing before Developer's. A Developer group module's page is listed only while its module is on, with no checkbox: it's turned on on the Developer tab. Every other page is always listed, its row's checkbox the same switch as its module's or part's (`Model.SetToolOn`: off turns off only the part for a part's page); while it's off the page's place says what to turn on, with a Turn On button (`Model.TurnOnTool`), the only way in the panel, whose tabs have no checkbox. A page fills the place it's shown in and follows its size: anchor to its frame's edges, or follow the frame's `OnSizeChanged`, never a fixed width. A locked or unavailable module's or part's page isn't listed. Every way in lands there: the module's Open Page button, the Open row under its part's band, a search result, `ns.OpenPage(name, partKey)`, and each page's `/fpp` command; a page the tab doesn't list opens its module instead. There is no Back and no second place a page shows; a group's tab goes back to the module last picked in it.
+- `ns.OpenSettings(name, key)` opens the page at a module and scrolls to a part or option of it. A name or key from any release leads to where it is now (`Model.Resolve`). A notice's Go To and `/fpp <module>` go through it.
+
+### What a module declares
+
+| Field | What it does |
+| --- | --- |
+| `module.quickToggle = "loot"` | Puts it in that group of the Minimap Button's quick toggles by default (`loot`, `npcs`, `world`, `nameplates`, `gathering`, `other`). |
+| `module.presets = { developer = { enabled, options } }` | What each preset does to it. Nothing elsewhere lists modules by name. |
+| `module.alwaysOn = true` | A tool with nothing to turn off; no checkbox. |
+| `module:IsAvailable()` | False at login keeps it off and out of Settings and `/fpp`. |
+| `module.added = "x.y.z"` | The version it first ships in; marks it NEW. |
+| `module.notice` | A gray row above its options (see Notices). |
+| `module:Problem()` | True while it can't work: its name shows red. |
+| `module.locked = true` | The game broke it outright: kept off, a padlock for a checkbox. |
+| `module.actions` | Buttons after the options. One with a `section` sits at the top of that section. |
+| `module.preview = { stage, paint }` | A sample of what it changes, over its options (`ns.Previews`): `paint(stage, on)` draws on the stage's samples with the code that draws on the real frames. An item mark's is `walk:Preview()`. `situations` lists the stage's situations its page shows (all without it, none with `{}`). `tab` names it on a page with more than one preview, for what the sample is (Quest Givers), where its stage has no name of its own (`def.tab`: Quest Tracker); without either it's named for its module or part. A live stage (`unittooltip`, `itemtooltip`) needs no `paint`; `start = { item = ns.Previews.ITEM.lockbox }` is the item its page starts on, and a part's the item the page's sample goes to when the player picks or turns on the part (New in Forever's). A frame of our own (Currency Bar's box) is `{ stage = "frame", build = fn(parent), paint = fn(stage) }`: `build` makes a second one with the function that makes the real one, and `paint` draws `stage.sample`. A tall one of those sets `side = true`, to go beside the options in the window as the tall stages do (a frame stage goes beside only with it), and `side = false` keeps any preview over them. Only a big preview goes beside: a tall stage, `side = true`, or a stage at least 150 high. A part's goes beside its own band. `show = { mouseover = false }` is what a part's listed `situations` are set to when the player picks the part or turns it on (each on without it). |
+| `module:example()` | What a module that acts by itself says in chat, for a row on its page (a part's under its band): the line or lines its own `module:Print` would, from the same function that builds them, with made-up values, or nil when it would say nothing as the options are now. The page shows it in the style Chat Messages picks (`ns.ChatText`) and hides it while that is Off. |
+| `module:OnOptionChanged(key)` | Called when an option changes. |
+
+A profile based on a preset reads the preset's values for whatever the player hasn't set. So anything asking whether a setting is "at its default" compares with `ns.BaseValue(module, key)`, never `module.defaults[key]`.
+
+### Options
+
+An option is `{ key, name, description }` in `module.options`, with its default in the defaults table. It is a checkbox, a dropdown with `choices`, or a slider with `min`, `max`, `step`, and `format`. Options are greyed out while the module is off, and one that isn't at its default gets an undo arrow by itself.
+
+| Field | What it does |
+| --- | --- |
+| `requires = key` | Nests it under a checkbox option (or a dropdown, on while it isn't `"off"`). |
+| `slider = key` | Puts a checkbox's slider in its row. |
+| `shown = fn(db)` | Shows its row only while true. |
+| `available = fn` | Greyed out while `fn()` is false (another addon, module, or client API it needs isn't there). Always give it `needs`. |
+| `needs = text` | What an `available` option needs, shown in red in its tooltip while it's greyed out (`L.SETTINGS_NEEDS_ADDON`, `L.SETTINGS_NEEDS_MODULE`, `L.SETTINGS_NEEDS_CLIENT`, `L.SETTINGS_NEEDS_LANGUAGE`, `L.SETTINGS_NEEDS_CLASS`). Greying out by class beats hiding: never `shown` for a class. |
+| `section` | The header it sits under (see Sections). |
+| `added`, `changed` | The version it first shipped or last changed in; marks it NEW. Options of a new module aren't marked. |
+| `cvar = "name"` | A checkbox that is one of Blizzard's own settings: it reads and sets that CVar and saves nothing of ours. Say so in its description. |
+| `linked = { get, set }` | Its value is kept somewhere else that isn't a CVar (a setting in Blizzard's Edit Mode layout, another module's checkbox): it reads `get()` and writes `set(value)`, and saves nothing of ours. `set(nil)` is a reset. |
+| `debug = true` | Moves it to the Debug page (a checkbox or dropdown only), under its `debugSection`. `section` is only ever a header on the module's own page. |
+| `swatches = true` | A color option: a dropdown whose choices are colors, each with its square, and Custom... after them for a color of the player's own, saved in the same key as `"#rrggbb"`. Made with `ns.Colors.Option(key, choices, extra)`, never set by hand, and read with `ns.Colors.Read(choices, value)`. Every dropdown that picks a color is one. |
+| `conflicts = { { key, when = fn(db), text } }` | A gray row under it while it and option `key` can't both work as set. With `module = "Name"`, `key` is another module's option. Put it on the newer or rarer of the two. |
+
+- **NEW marks** stay until the player has clicked the module. One not released yet (a version after the last release in `Changelog.lua`) goes on a click too, and comes back when a later build adds or changes something of that module.
+- **Debug sections** (`debugSection`) are `L.DEBUG_SECTION_DIAGNOSTICS` (a look at the addon's state), `_TOOLS` (a check or capture that runs), `_PREVIEWS` (made-up content), `_LAYOUT` (guides), and `_LOGGING` (printing what it does). `module.debugActions` takes the same.
+- **A `cvar` option** set in combat reads the player's choice until combat ends. Prefer it to a notice when the setting is a plain on/off the module's options would naturally include.
+- **Every option is in Settings**, where the panel's search finds it. Edit Mode only places and scales a frame of ours: its dialog has the Scale slider and Reset To Default Position, as Blizzard's frames have. That Scale is in Settings too (`ns.EditMode.ScaleOption`, on the same key). A module with more for its frame (layout, a box's look) puts them under `L.EDITMODE_SECTION`, after its other options.
+
+### Notices, problems, and locks
+
+- **Notice:** a module that silently depends on a Blizzard setting sets `module.notice`, a gray row with a button that turns the setting on. For a CVar, use `ns.CVars.OffNotice`, one notice per CVar. `module.notice` can be a list.
+- A notice with no `button` only says why the module does less. One with no `shown` is always there: put a module's warnings and limits (out of combat only, an estimate) in one, not in its description. The page keeps a module's limits in the tooltip of an info icon after its title, and a part's notices under that part's band, so only what needs a look or a click is a row at the top.
+- Give each thing one way in: a notice's tooltip says what doesn't work, not where else to turn it on, and a description doesn't repeat a notice.
+- A notice about one option of the module's own gives `option = key`: it sits under that option's row, shown while the option is on (or by its `shown`), never at the top.
+- A notice about another module's option being off gives `goTo = { module, key }` in place of a `button`: a "Go to" button that opens that module at the option.
+- **Overlap:** another addon doing the same job as a module or part is an entry in `Data/Overlaps.lua`, never a notice of the module's own. Settings gives it one gray row (`L.OVERLAP_NOTICE`, `Model.OverlapNotices`) while ours and the other addon's feature are on: no popup, and no setting changed in either addon. An entry's `on` only reads the other addon's own setting.
+- **Words:** names, descriptions, choices, notices, and buttons follow the Text style rules in [docs/settings.md](docs/settings.md#text-style): imperative one- or two-sentence descriptions, the shared `L.POSITION_*` choices and notice strings, a notice as one sentence with a period.
+- **Problem:** a module that has found it can't work gives `module:Problem()`, with a notice saying why, and calls `ns.RefreshSetting(module.name)` when that changes.
+- **Locked:** `module.locked = true` keeps it off whatever was saved. Settings shows only its description and notices. It says nothing in chat about it.
+- **QuestieDB:** a module that needs it calls `ns.QuestieDB.Require(module)` as its file loads instead of setting these itself.
+
+### Sliders
+
+Use the same units and steps for the same kind of thing.
+
+| Kind | Unit | Range |
+| --- | --- | --- |
+| A mark on an item or action button icon | px (`L.ICONMARK_PIXELS`), `ItemButtons.MarkOptions` (or `SizeOption`) | 8 to 32, step 2 |
+| Padding | px, `ItemButtons.PaddingOption` | 0 to 10, step 1 |
+| Nameplate parts, Edit Mode scale, any size in percent | `%d%%`, `Frames.ScaleOption`, `EditMode.Scale`, `EditMode.ScaleOption` | 50 to 200, step 10 (`Frames.SCALE`) |
+| Icons on the world map | `MapPins.LayerOptions` (or `SizeOption`, `OpacityOption`, `ContinentOption` alone) | 50 to 200, step 10; opacity 10 to 100 |
+| Opacity | `%d%%`, `Frames.OpacityOption` | 10 to 100 unless the module stops it sooner, step 5 |
+| A box's border and background | `Frames.BorderOption`, `BackgroundOption` | 0 to 100, step 5, default 80 |
+| A box's border size | `%d%%`, `Frames.BorderSizeOption` | 50 to 200, step 10, default 100 |
+| Times | `ns.Text.Seconds`, `Minutes`, `Hours` | |
+
+Pixels are for something on an icon or frame of a known size. A percent is for a size that follows something the game or the player sizes.
+
+Text a module styles takes its outline from `ns.Fonts.OutlineOption` and Slug from `ns.Fonts.SmoothOption`, both defaulting to `ns.Fonts.GLOBAL` (Text Style's choice, each text's own look while it's off), never a list of its own; `ns.Fonts.TextOptions(prefix, extra)` gives the pair, which is how a module lists them. A box of ours whose look the player sets lists `ns.Frames.BoxOptions(prefix, extra)`, both in an `ns.Options` list. It reads them through `ns.Fonts` and calls `ns.Fonts.Follow` so a Text Style change reaches it.
+
+A module's Chat Messages (`ns.ChatOption`) defaults to Global (`ns.CHAT_GLOBAL`), Text Style's Chat Messages Style, which is Forever++ Style while Text Style is off or at its default; a module that's quiet unless asked defaults to Off instead, and Off is never Global's. A choice the player saved, Forever++ Style too, beats Global, and `module:ChatStyle()` resolves it, so `module:Print` and the example rows show the style Global stands for. A plugin's Chat Messages stays a checkbox in Forever++ Style.
+
+An icon button a module draws itself takes Icon Style and Glow from `ns.IconStyle.StyleOption` and `GlowOption` and draws through `ns.IconStyle.New`, never a look of its own.
+
+### Sections
+
+For a module with more than about five options, give them a `section` (an `ns.L` string). A header more than one module uses is a shared string, never a copy of the module's own: `L.SECTION_TOOLTIPS`, `_TEXT`, `_ICONS`, `_MINIMAP`, `_WORLDMAP`, `_CHAT`, `_NAMECOLORS`, `_BAR_TOOLTIP`, `_MORE_LINES`, `L.EDITMODE_SECTION` (Frame), `L.ICONMARK_SECTION_MARK` and `_SHOW`. Each change of section starts a header, and options before the first section go under Options. List options in the order they should show: the general ones first with no section (never a General header), the options most players change before the rare ones, and Chat Messages last.
+
+A part is a band on its module's page, after the module's own options: Blizzard's expand bar with its checkbox (or dropdown) and its name, a click on the bar folding what's under it for the session, with its options, its Open row for a page of its own, and its buttons under it, all greyed out while it's off. Name a part for what it adds, never "Show X": the band and the list's row under the module both show that name. An option's own `section` inside a part is a smaller header in its band. A part with no options is its band and its description in gray under it. [docs/settings.md](docs/settings.md#parts) has the rest.
+
+## Git
+
+- Conventional Commits, lowercase: `type(scope): summary`, for example `feat(tooltip): show item level on gear`. Scopes: `core`, a module name in lowercase, `docs`, `toc`.
+- Never commit SavedVariables, zips, or anything from the client folder.
+- "Commit" means verify, stage, commit, and confirm a clean tree. Don't push unless asked.
+- Every commit passes `tools/check.sh` first. The pre-commit hook runs it (`git config core.hooksPath .githooks`, once per clone); never commit with `--no-verify`. In a checkout where the hook isn't on, run the script by hand before committing.
+
+## Verification
+
+`tests/` holds the offline tests. They need only Lua 5.1, no client:
+
+```
+lua5.1 tests/run.lua          # every spec
+lua5.1 tests/run.lua store    # the specs with that in their name
+```
+
+- A spec in `tests/spec/` covers each area of pure-logic `Lib/` code, Core's module lifecycle on stub frames and a stub clock, and the public API.
+- Checks across the addon:
+  - `globals`: no file writes a global the Lua rules don't allow, and every global it reads is Lua's or in `.luarc.json`.
+  - `locales`: every `L.KEY` the code uses is defined in `Locales/enUS/`, and every other language is whole, translated from the English as it is now, and uses the client's own text where enUS says `[game]` or `[quotes]` (`tests/data/GameText.lua`).
+  - `docs`: every Lib file has a row in the Lib tables here and a place in `docs/architecture.md`, and every click hint is written as Blizzard's are.
+  - `modules`: every file loads offline, makes no frame, hook, timer, or event listener as it loads, and every module's settings are well formed.
+  - `release`: the TOC's version, `Changelog.lua`, and `CHANGELOG.md` agree.
+  - `snapshot`: every module, part, option, default, and kept data is what `tests/data/Snapshot.txt` records. Record a change that was meant with `lua tests/snapshot.lua --update`, in the same commit, and read that file's diff first.
+  - `fixture`: a saved file as 1.10.0 wrote it, with every setting changed, still reads what the player chose after every step and move, at login, in a profile, and imported, and every 1.10.0 module name still leads somewhere. `fixture_kept` does the same for its settings that are no option (frame places and scales) and every module's data, the account's, a profile's, and each character's.
+  - `rules`: each file's first line, no removed Classic globals, no `COMBAT_LOG_EVENT_UNFILTERED`, `WOW_PROJECT_ID`, `print`, and `IsInInstance` only where allowed, no tabs or trailing spaces, and CI's ASCII and Lua 5.1 syntax steps over the same files (`T.RepoFiles`).
+- Each spec gets a fresh copy of the addon with the real `Lib/` and `Locales/enUS/` files against stubbed WoW globals, so specs can't depend on each other. A Lib file that caches a global at load needs that global stubbed before it loads. `tests/README.md` says how to write one.
+- What to add: a check when you change or add Lib logic that has no frames in it, a spec when you add a Lib file, and a check in the `core_*` specs (each on a fresh real Core, `T.Core()`) when you change how Core turns modules on and off. Don't test frame or UI code.
+- `tools/check.sh` and CI also run wowlua-ls (`wowlua_ls check .`) for types and secret values. `tests/wowlua.lua` compares its findings with `tests/wowlua-baseline.txt` and fails on a new one. A new finding is usually a real problem: fix it, or, when it's the checker's mistake, add it with `--update` and say why in the commit. Fixing one means taking it out of the baseline too (`--update` does it).
+
+Before calling a change done:
+
+1. Run `bash tools/check.sh`: the offline tests (which also hold CI's syntax, ASCII, and TOC steps) and wowlua-ls, everything CI fails a push on. It is not optional and "wowlua-ls isn't installed" is not a reason to skip it: the script downloads the pinned version itself.
+2. In the Forever client: `/reload`, then check `/fpp` lists the module, toggle it off and on, and check BugSack and `Logs\FrameXML.log` for errors.
+3. For anything that touches unit, aura, cast, or combat data, also test in combat, where secret values apply.
+4. Report exactly what was checked. Name every step that still needs someone in the live client, and never claim in-game testing that didn't happen.

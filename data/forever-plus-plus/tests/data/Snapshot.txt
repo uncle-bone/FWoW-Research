@@ -1,0 +1,1458 @@
+# Every module, part, option, default, and kept data. Written by `lua tests/snapshot.lua --update`;
+# never edited by hand. tests/lib/snapshot.lua says what a line holds.
+data AuctionHouse.crafts | character
+data AuctionHouse.houses | account
+data AuctionHouse.postHidden | character
+data AuctionHouse.shopHidden | character
+data AutoScreenshot.saved | account
+data Bags.bankSnapshotLayout | account
+data ChatTools.copyLayout | account
+data ChatTools.historyLines | character
+data ChatWindow.chatHidden | character
+data ConsoleVariables.favorites | account
+data ConsoleVariables.locks | account
+data ConsoleVariables.snapshot | profile
+data ControllerMode.applied | character
+data ControllerMode.modes | account
+data EditMode.profiles | account
+data EditMode.shared | account
+data ErrorCatcher.layout | account
+data ErrorCatcher.saved | account
+data FishingKey.saved | account
+data FishingKey.worn | character
+data FlightTimer.resume | character
+data FlightTimer.times | account
+data Gathering.saved | account
+data GatheringMap.hidden | character
+data GatheringMap.hiddenKinds | character
+data GatheringMap.hiddenMinimap | character
+data GatheringMap.hiddenWorld | character
+data GatheringMap.nodes | account
+data GearProbe.log | account
+data HideAndFade.layouts | profile
+data ItemMarks.trees | character
+data ItemMarks.weights | account
+data Macros.smartBuffPetState | character
+data Mail.bankAltKept | character
+data Mail.bankAltTo | account
+data Mail.recentRecipients | account
+data Minimap.sun | account
+data MinimapButton.gameToggles | profile
+data MinimapButton.quickToggles | profile
+data MinimapButton.saved | account
+data Mounts.saved | account
+data Mounts.worn | character
+data Nameplates.dungeonSaved | account
+data Nameplates.npcSaved | account
+data Nameplates.playerSaved | account
+data Professions.vendor | account
+data QuestDetails.saved | account
+data QuestItemButton.hidden | character
+data QuestPins.hidden | character
+data QuestTracker.done | character
+data QuestTracker.hidden | character
+data QuestTracker.state | character
+data QuestTracker.zoneCollapsed | character
+data Screenshots.cvars | account
+data Screenshots.pending | account
+data SmallHelpers.last | character
+data SmallHelpers.seen | account
+data SmallHelpers.talentGearSets | character
+data TalentPlanner.builds | character
+data Trainers.closed | character
+data Vendors.restockLast | character
+data Waypoints.hidden | character
+data WhisperWindow.conversations | character
+data WhisperWindow.layout | account
+data Windows.positions | profile
+data Windows.scales | profile
+data Windows.sets | account
+data WorldMap.learnedNodes | character
+data WorldMap.leyLineSpots | account
+data WorldMap.unlearnedNodes | character
+module APICompatibility | API Compatibility | system | off
+module ActionBars | Action Bars | interface | on
+module AuctionHouse | Auction House | items | on
+module AutoScreenshot | Auto Screenshot | system | off
+module Bags | Bags | items | on
+module BuffTimers | Buff Timers | interface | on
+module CharacterWindow | Character Window | character | on
+module ChatSounds | Chat Sounds | chat | off
+module ChatText | Chat Text | chat | on
+module ChatTools | Chat Tools | chat | on
+module ChatWindow | Chat Window | chat | on
+module CombatAlert | Combat Alert | interface | off
+module Commands | Slash Commands | system | on
+module CompassBar | Compass Bar | map | off
+module CompatibleAddons | Compatible Addons | system | on
+module ConsoleVariables | Console Variables | developer | off
+module ControllerMode | Controller Mode | system | off
+module CurrencyBar | Currency Bar | interface | off
+module Debug | Debug | developer | off
+module EditMode | Edit Mode | interface | on
+module Enchanting | Enchanting | character | on
+module ErrorCatcher | Error Catcher | system | on
+module FishingKey | Fishing | character | off
+module FlightTimer | Flight Timer | map | on
+module Gathering | Gathering | character | on
+module GatheringMap | Gathering Map | map | on
+module GearProbe | Gear Probe | nil | always
+module GearWarnings | Gear Warnings | character | on
+module HideAndFade | Hide and Fade | interface | on
+module Invites | Invites | chat | on
+module ItemMarks | Item Marks | items | on
+module ItemTooltips | Item Tooltips | items | on
+module Loot | Loot | items | on
+module Macros | Smart Macros | character | off
+module Mail | Mail | items | off
+module MemoryTest | Memory Test | nil | always
+module Minimap | Minimap | map | on
+module MinimapButton | Minimap Button | system | on
+module Mounts | Mounts | map | on
+module Nameplates | Nameplates | units | on
+module Professions | Professions | character | on
+module Profiler | CPU Profiler | developer | off
+module QuestDetails | Quest Details | quests | on
+module QuestGivers | Quest Givers | quests | on
+module QuestItemButton | Quest Item Button | quests | off
+module QuestPins | Quest Pins | map | off
+module QuestTracker | Quest Tracker | quests | on
+module RareAlert | Rare Alert | units | off
+module Screenshots | Screenshots | nil | always
+module SelfTest | Self Test | nil | always
+module SmallHelpers | Small Helpers | system | on
+module TaintWatcher | Taint Watcher | developer | off
+module TalentPlanner | Talent Planner | character | on
+module TargetMarkers | Target Markers | units | off
+module TextStyle | Text Style | interface | off
+module Tooltips | Tooltips | units | on
+module Townsfolk | Townsfolk | map | off
+module Trainers | Trainers | character | on
+module UnitFrames | Unit Frames | units | on
+module Vendors | Vendors | items | on
+module Waypoints | Waypoints | map | on
+module WhisperWindow | Whisper Window | chat | off
+module Windows | Windows | interface | on
+module WorldMap | World Map | map | on
+module XPRepBars | XP and Reputation Bars | interface | on
+option ActionBars.cooldownSize | slider 100 in 50..200 step 10 | part cooldownNumbers
+option ActionBars.corner | dropdown "TOPRIGHT" of TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part spellRanks
+option ActionBars.fit | checkbox true | part cooldownNumbers
+option ActionBars.hideMacroNames | checkbox false | part keybindText
+option ActionBars.keybindOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part keybindText
+option ActionBars.keybindSize | slider 100 in 50..200 step 10 | part keybindText
+option ActionBars.keybindSmooth | dropdown "global" of global,on,off | part keybindText
+option ActionBars.padding | slider 1 in 0..10 step 1 | part spellRanks
+option ActionBars.range | checkbox true | part colors
+option ActionBars.rankSize | slider 18 in 8..32 step 2 | part spellRanks
+option ActionBars.replace | checkbox false | part spellRanks
+option ActionBars.resource | checkbox true | part colors
+option ActionBars.short | checkbox true | part keybindText
+option ActionBars.spellRanksChat | dropdown "global" of global,off,addon,game | part spellRanks
+option ActionBars.style | dropdown "badge" of badge,tint | part spellRanks
+option ActionBars.tooltip | checkbox true | part spellRanks
+option AuctionHouse.auctionColor | dropdown "gold" of gray,white,gold,#rrggbb | part auctionPrices
+option AuctionHouse.auctionator | checkbox false | part auctionPrices
+option AuctionHouse.bundleCostsPosition | dropdown "beside" of below,beside | part bundleCosts
+option AuctionHouse.crateListPosition | dropdown "bottom" of top,bottom | part crateList
+option AuctionHouse.hideJunk | checkbox false | part auctionPrices
+option AuctionHouse.postPrice | dropdown "seen" of seen,check | part quickPost
+option AuctionHouse.postQuest | checkbox false | part quickPost
+option AuctionHouse.scanAge | dropdown "right" of right,inline,price,off | part auctionPrices
+option AuctionHouse.scanAgeColor | dropdown "age" of age,gray,white,gold,#rrggbb | part auctionPrices
+option AuctionHouse.scanAgeRedHours | slider 12 in 1..48 step 1 | part auctionPrices
+option AuctionHouse.scanButton | checkbox false | part auctionPrices
+option AuctionHouse.scanChat | dropdown "global" of global,off,addon,game | part auctionPrices
+option AuctionHouse.scanInterval | slider 15 in 15..120 step 15 | part auctionPrices
+option AuctionHouse.scanOnOpen | checkbox true | part auctionPrices
+option AuctionHouse.shopHave | checkbox false | part recipeShopping
+option AuctionHouse.shopVendor | checkbox true | part recipeShopping
+option AuctionHouse.tipCut | checkbox true | part quickPost
+option AuctionHouse.tipVendor | checkbox true | part quickPost
+option AuctionHouse.totalsOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part auctionTotals
+option AuctionHouse.totalsSmooth | dropdown "global" of global,on,off | part auctionTotals
+option AutoScreenshot.achievement | checkbox true
+option AutoScreenshot.battleground | checkbox false
+option AutoScreenshot.bossKill | checkbox true
+option AutoScreenshot.chat | dropdown "global" of global,off,addon,game
+option AutoScreenshot.death | checkbox false
+option AutoScreenshot.hideOwn | checkbox false
+option AutoScreenshot.hideUI | checkbox false
+option AutoScreenshot.levelUp | checkbox true
+option AutoScreenshot.loot | checkbox false
+option AutoScreenshot.lootQuality | dropdown "4" of 3,4,5
+option AutoScreenshot.noHDR | checkbox false
+option AutoScreenshot.playedTime | checkbox false
+option AutoScreenshot.pvpRank | checkbox false
+option AutoScreenshot.reputation | checkbox false
+option AutoScreenshot.title | checkbox false
+option Bags.autoOpenChat | dropdown "global" of global,off,addon,game | part autoOpen
+option Bags.bankButton | dropdown "topright" of topright,topleft,off | part bankSnapshot
+option Bags.color | checkbox true | part bagSlotCounter
+option Bags.common | checkbox false | part junkDelete
+option Bags.confirm | checkbox true | part junkDelete
+option Bags.controller | checkbox true | part bagSlotCounter
+option Bags.countSpecial | checkbox true | part bagSlotCounter
+option Bags.freeSlots | slider 4 in 1..10 step 1 | part autoOpen
+option Bags.junkDeleteChat | dropdown "global" of global,off,addon,game | part junkDelete
+option Bags.lowSlots | slider 4 in 0..20 step 1 | part bagSlotCounter
+option Bags.onButton | checkbox false | part junkDelete
+option Bags.openSpecial | checkbox false | part autoOpen
+option Bags.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part bagSlotCounter
+option Bags.pickLocks | checkbox false | part autoOpen
+option Bags.place | dropdown "corner" of corner,below | part junkDelete
+option Bags.position | dropdown "bottomright" of bottomright,bottomleft,topright,topleft,bottom,top,center | part bagSlotCounter
+option Bags.printSteps | checkbox false | part autoWeaponBuff | debug
+option Bags.reagent | dropdown "own" of own,total,off | part bagSlotCounter
+option Bags.scale | slider 100 in 50..200 step 10 | part bagSlotCounter
+option Bags.show | dropdown "backpack" of backpack,each | part bagSlotCounter
+option Bags.size | dropdown "large" of small,normal,large,huge | part bagSlotCounter
+option Bags.smooth | dropdown "global" of global,on,off | part bagSlotCounter
+option Bags.warnNoFit | checkbox true | part autoWeaponBuff
+option BuffTimers.hideTracking | checkbox false
+option BuffTimers.limit | dropdown "10m" of 1m,10m,hour,all
+option BuffTimers.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option BuffTimers.smooth | dropdown "global" of global,on,off
+option BuffTimers.sort | dropdown "off" of off,left,right
+option CharacterWindow.colorTitle | checkbox true
+option CharacterWindow.durability | dropdown "always" of always,worn,half,quarter,off
+option CharacterWindow.enchants | checkbox false
+option CharacterWindow.inspect | checkbox true
+option CharacterWindow.itemLevel | checkbox false
+option CharacterWindow.itemLevelOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option CharacterWindow.itemLevelSize | slider 14 in 8..32 step 2
+option CharacterWindow.itemLevelSmooth | dropdown "global" of global,on,off
+option CharacterWindow.sideTabs | checkbox true
+option CharacterWindow.weaponSkills | checkbox true
+option ChatSounds.guild | checkbox true
+option ChatSounds.guildSound | dropdown "whisper" of buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
+option ChatSounds.officer | checkbox false
+option ChatSounds.officerSound | dropdown "gm" of buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
+option ChatSounds.party | checkbox false
+option ChatSounds.partySound | dropdown "whisper" of buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
+option ChatSounds.raid | checkbox false
+option ChatSounds.raidSound | dropdown "whisper" of buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
+option ChatSounds.whisper | checkbox false
+option ChatSounds.whisperSound | dropdown "readycheck" of buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
+option ChatText.addon | checkbox false | part chatFilters
+option ChatText.away | checkbox false | part chatFilters
+option ChatText.channels | checkbox true | part chatFilters
+option ChatText.chatTypes | checkbox true | part shortChannelNames
+option ChatText.drunk | checkbox true | part chatFilters
+option ChatText.duels | checkbox true | part chatFilters
+option ChatText.learned | checkbox true | part chatFilters
+option ChatText.levels | checkbox false | part questLinks
+option ChatText.lookup | checkbox true | part chatLevels
+option ChatText.mentionColor | dropdown "orange" of orange,gold,red,green,white,#rrggbb | part mentions
+option ChatText.mentionFlash | checkbox false | part mentions
+option ChatText.mentionName | checkbox true | part mentions
+option ChatText.mentionSound | dropdown "whisper" of off,buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck | part mentions
+option ChatText.online | checkbox false | part chatFilters
+option ChatText.position | dropdown "cursor" of cursor,default | part chatLinkTooltips
+option ChatText.style | dropdown "numberInitials" of number,letter,initials,name,both,numberInitials,numberName | part shortChannelNames
+option ChatTools.divider | checkbox true | part history
+option ChatTools.lines | slider 100 in 25..125 step 25 | part history
+option ChatTools.stamps | checkbox false | part copy
+option ChatWindow.borderColor | dropdown "default" of default,class,gold,gray,black,blue,green,red,#rrggbb | part chatBorder
+option ChatWindow.borderEditBox | checkbox true | part chatBorder
+option ChatWindow.borderEditBoxChannel | checkbox true | part chatBorder
+option ChatWindow.borderFade | checkbox true | part chatBorder
+option ChatWindow.borderFadeOpacity | slider 40 in 0..100 step 5 | part chatBorder
+option ChatWindow.borderOpacity | slider 100 in 10..100 step 5 | part chatBorder
+option ChatWindow.borderStyle | dropdown "tooltip" of tooltip,dialog,gold | part chatBorder
+option ChatWindow.combatLogMode | dropdown "movable" of movable,hidden | part combatLog
+option ChatWindow.font | dropdown "Fonts\\FRIZQT__.TTF" of Fonts\FRIZQT__.TTF,Fonts\ARIALN.TTF,Fonts\skurri.ttf,Fonts\MORPHEUS.TTF | part chatFont
+option ChatWindow.fontInputBox | checkbox true | part chatFont
+option ChatWindow.fontOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part chatFont
+option ChatWindow.fontResize | checkbox false | part chatFont
+option ChatWindow.fontSize | slider 12 in 8..27 step 1 | part chatFont
+option ChatWindow.fontSmooth | dropdown "global" of global,on,off | part chatFont
+option ChatWindow.keepVisibleFor | slider 610 in 10..610 step 10 | part keepVisible
+option ChatWindow.resizeSave | checkbox true | part resize
+option CombatAlert.duration | slider 2 in 1..5 step 1
+option CombatAlert.enterSound | dropdown "raidwarning" of buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
+option CombatAlert.entering | checkbox true
+option CombatAlert.leaveSound | dropdown "whisper" of buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
+option CombatAlert.leaving | checkbox true
+option CombatAlert.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option CombatAlert.scale | slider 100 in 50..200 step 10
+option CombatAlert.smooth | dropdown "global" of global,on,off
+option CombatAlert.sound | checkbox false
+option Commands.clear | checkbox true
+option Commands.keybind | checkbox true
+option Commands.pull | checkbox true
+option Commands.reload | checkbox true
+option CompassBar.background | dropdown "frame" of shade,frame,none
+option CompassBar.combat | dropdown "show" of show,fade,hide
+option CompassBar.combatOpacity | slider 30 in 0..80 step 5
+option CompassBar.corpse | checkbox true
+option CompassBar.distanceFade | checkbox true
+option CompassBar.distanceText | dropdown "selected" of selected,all,off
+option CompassBar.edgeArrows | checkbox true
+option CompassBar.fadeEdges | checkbox true
+option CompassBar.flights | checkbox false
+option CompassBar.fov | slider 180 in 90..360 step 15
+option CompassBar.frameBackground | slider 100 in 0..100 step 5
+option CompassBar.frameBorder | checkbox true
+option CompassBar.frameBorderSize | slider 100 in 50..200 step 10
+option CompassBar.frameBorderStyle | dropdown "tooltip" of hud,tooltip
+option CompassBar.gathering | checkbox false
+option CompassBar.group | checkbox true
+option CompassBar.heading | checkbox false
+option CompassBar.height | slider 24 in 16..48 step 2
+option CompassBar.hideEmpty | checkbox false
+option CompassBar.hideTaxi | checkbox true
+option CompassBar.letters | dropdown "all" of all,cardinal,off
+option CompassBar.markerSize | slider 16 in 12..24 step 2
+option CompassBar.maxDistance | slider 500 in 100..2000 step 50
+option CompassBar.names | checkbox false
+option CompassBar.numbers | checkbox true
+option CompassBar.opacity | slider 100 in 10..100 step 5
+option CompassBar.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option CompassBar.pin | checkbox true
+option CompassBar.quests | dropdown "selected" of selected,all,off
+option CompassBar.rares | checkbox false
+option CompassBar.scale | slider 100 in 50..200 step 10
+option CompassBar.smooth | dropdown "global" of global,on,off
+option CompassBar.ticks | dropdown "dots" of dots,lines,off
+option CompassBar.width | slider 600 in 300..1200 step 20
+option CompatibleAddons.journalAppearance | checkbox false | part journal
+option CompatibleAddons.journalBind | checkbox false | part journal
+option CompatibleAddons.journalKnown | checkbox false | part journal
+option CompatibleAddons.journalLevel | checkbox false | part journal
+option CompatibleAddons.journalUnusable | checkbox false | part journal
+option CompatibleAddons.journalUpgrade | checkbox false | part journal
+option CompatibleAddons.polestarAppearance | checkbox false | part polestar
+option CompatibleAddons.polestarBind | checkbox false | part polestar
+option CompatibleAddons.polestarKnown | checkbox false | part polestar
+option CompatibleAddons.polestarLevel | checkbox false | part polestar
+option CompatibleAddons.polestarUnusable | checkbox false | part polestar
+option CompatibleAddons.polestarUpgrade | checkbox true | part polestar
+option ConsoleVariables.chat | dropdown "global" of global,off,addon,game
+option CurrencyBar.background | slider 100 in 0..100 step 5
+option CurrencyBar.border | checkbox true
+option CurrencyBar.borderSize | slider 100 in 50..200 step 10
+option CurrencyBar.borderStyle | dropdown "tooltip" of hud,tooltip
+option CurrencyBar.characters | checkbox false
+option CurrencyBar.currencies | checkbox false
+option CurrencyBar.money | checkbox true
+option CurrencyBar.mouseover | checkbox false
+option CurrencyBar.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option CurrencyBar.perHour | checkbox true
+option CurrencyBar.scale | slider 120 in 50..200 step 10
+option CurrencyBar.session | checkbox true
+option CurrencyBar.smooth | dropdown "global" of global,on,off
+option CurrencyBar.tooltip | checkbox true
+option CurrencyBar.vertical | checkbox false
+option EditMode.byProfile | checkbox false | part sharedLayout
+option EditMode.opacity | slider 40 in 0..100 step 5 | part dimBoxes
+option EditMode.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part framerate
+option EditMode.panel | checkbox true | part dimBoxes
+option EditMode.scale | slider 100 in 50..200 step 10 | part framerate
+option EditMode.sharedLayoutChat | dropdown "global" of global,off,addon,game | part sharedLayout
+option EditMode.smooth | dropdown "global" of global,on,off | part framerate
+option Enchanting.bind | checkbox false | part autoConfirm
+option Enchanting.equipBind | checkbox false | part autoConfirm
+option Enchanting.quality | dropdown "blue" of green,blue,purple | part quickDisenchant
+option Enchanting.replace | checkbox true | part autoConfirm
+option Enchanting.tradeBind | checkbox false | part autoConfirm
+option ErrorCatcher.chat | dropdown "off" of global,off,addon,game
+option ErrorCatcher.sound | dropdown "off" of off,buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
+option ErrorCatcher.taintLog | cvar taintLog | debug
+option FishingKey.button | checkbox false | part modeKey
+option FishingKey.chat | dropdown "global" of global,off,addon,game | part modeKey
+option FishingKey.combatWarning | checkbox true | part doubleClick
+option FishingKey.gear | checkbox true | part modeKey
+option FishingKey.glow | dropdown "edge" of none,edge,alert | part modeKey
+option FishingKey.iconStyle | dropdown "action" of action,cropped,plain | part modeKey
+option FishingKey.interact | checkbox true | part modeKey
+option FishingKey.key | dropdown "SPACE" of SPACE,BUTTON3,BUTTON4,BUTTON5 | part modeKey
+option FishingKey.louderBobber | checkbox false
+option FishingKey.musicVolume | slider 10 in 0..50 step 5
+option FishingKey.scale | slider 100 in 50..200 step 10 | part modeKey
+option FishingKey.speed | slider 400 in 200..600 step 50 | part doubleClick
+option FlightTimer.bar | checkbox true
+option FlightTimer.barBackground | slider 80 in 0..100 step 5
+option FlightTimer.barBorder | checkbox true
+option FlightTimer.barBorderSize | slider 100 in 50..200 step 10
+option FlightTimer.barBorderStyle | dropdown "tooltip" of hud,tooltip
+option FlightTimer.barColor | dropdown "gold" of gold,class,blue,green,red,purple,gray,#rrggbb
+option FlightTimer.estimates | checkbox true
+option FlightTimer.landingSound | checkbox false
+option FlightTimer.landingSoundKind | dropdown "readycheck" of buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
+option FlightTimer.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option FlightTimer.scale | slider 100 in 50..200 step 10
+option FlightTimer.smooth | dropdown "global" of global,on,off
+option FlightTimer.tooltip | checkbox true
+option FlightTimer.tooltipStyle | dropdown "double" of double,line,gray
+option Gathering.announce | checkbox false | part keepTracking
+option Gathering.blacksmithing | checkbox true | part skillTooltips
+option Gathering.chat | dropdown "global" of global,off,addon,game | part keepTracking
+option Gathering.herbalism | checkbox true | part skillTooltips
+option Gathering.items | checkbox true | part skillTooltips
+option Gathering.lockpicking | checkbox true | part skillTooltips
+option Gathering.mining | checkbox true | part skillTooltips
+option Gathering.muteSwap | checkbox false | part keepTracking
+option Gathering.reapply | checkbox true | part keepTracking
+option Gathering.show | dropdown "known" of known,always | part skillTooltips
+option Gathering.skinning | checkbox true | part skillTooltips
+option Gathering.swap | checkbox false | part keepTracking
+option Gathering.swapEvery | slider 10 in 3..30 step 1 | part keepTracking
+option Gathering.track | dropdown "both" of both,minerals,herbs | part keepTracking
+option Gathering.treasure | checkbox false | part keepTracking
+option GatheringMap.chat | dropdown "global" of global,off,addon,game
+option GatheringMap.icon | dropdown "item" of item,circle
+option GatheringMap.justMinimap | dropdown "ring" of faded,ring,hide,show
+option GatheringMap.justMinimapAlpha | slider 70 in 10..100 step 5
+option GatheringMap.justMinutes | slider 5 in 1..30 step 1
+option GatheringMap.justWorld | dropdown "faded" of faded,ring,hide,show
+option GatheringMap.justWorldAlpha | slider 65 in 10..100 step 5
+option GatheringMap.log | checkbox false | debug
+option GatheringMap.mapAlpha | slider 85 in 10..100 step 5
+option GatheringMap.mapContinents | checkbox false
+option GatheringMap.mapSize | slider 70 in 50..200 step 10
+option GatheringMap.minimap | checkbox true
+option GatheringMap.minimapAlpha | slider 100 in 10..100 step 5
+option GatheringMap.minimapEdge | checkbox false
+option GatheringMap.minimapEmptyTips | checkbox true
+option GatheringMap.minimapSize | slider 10 in 8..32 step 2
+option GatheringMap.minimapTooltips | checkbox true
+option GatheringMap.nearYards | slider 150 in 10..200 step 10
+option GatheringMap.nearby | dropdown "ring" of ring,hide,all,show
+option GatheringMap.onlyMine | checkbox true
+option GatheringMap.onlyTracking | checkbox true
+option GatheringMap.ring | checkbox true
+option GatheringMap.ringAlpha | slider 70 in 10..100 step 5
+option GatheringMap.tipAlso | dropdown "always" of always,shift,never
+option GatheringMap.tipDistance | dropdown "shift" of always,shift,never
+option GatheringMap.tipGathered | dropdown "always" of always,shift,never
+option GatheringMap.tipLast | dropdown "always" of always,shift,never
+option GatheringMap.tipSkill | dropdown "always" of always,shift,never
+option GatheringMap.tooHigh | dropdown "gray" of show,gray,hide
+option GatheringMap.trivial | dropdown "show" of show,gray,hide
+option GatheringMap.worldMap | checkbox true
+option GearWarnings.broken | checkbox true | part durability
+option GearWarnings.durabilityAlert | checkbox true | part durability
+option GearWarnings.durabilityChat | dropdown "off" of global,off,addon,game | part durability
+option GearWarnings.durabilitySound | dropdown "off" of off,buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck | part durability
+option GearWarnings.durabilityThreshold | slider 25 in 5..50 step 5 | part durability
+option GearWarnings.keep | checkbox true | part lowAmmo
+option GearWarnings.lowAmmoAlert | checkbox true | part lowAmmo
+option GearWarnings.lowAmmoChat | dropdown "off" of global,off,addon,game | part lowAmmo
+option GearWarnings.lowAmmoSound | dropdown "off" of off,buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck | part lowAmmo
+option GearWarnings.lowAmmoThreshold | slider 200 in 50..1000 step 50 | part lowAmmo
+option GearWarnings.lowReagentsAlert | checkbox true | part lowReagents
+option GearWarnings.lowReagentsChat | dropdown "off" of global,off,addon,game | part lowReagents
+option GearWarnings.lowReagentsOut | checkbox true | part lowReagents
+option GearWarnings.lowReagentsSound | dropdown "off" of off,buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck | part lowReagents
+option GearWarnings.lowReagentsThreshold | slider 5 in 1..20 step 1 | part lowReagents
+option GearWarnings.out | checkbox true | part lowAmmo
+option GearWarnings.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part lowAmmo
+option GearWarnings.scale | slider 100 in 50..200 step 10 | part lowAmmo
+option GearWarnings.smooth | dropdown "global" of global,on,off | part lowAmmo
+option HideAndFade.betaButton | checkbox true | part betaFeedback
+option HideAndFade.betaQuest | checkbox true | part betaFeedback
+option HideAndFade.betaTooltip | checkbox true | part betaFeedback
+option HideAndFade.errorsHide | dropdown "ability" of ability,all | part errorMessages
+option HideAndFade.fadeAlpha | slider 0 in 0..90 step 5 | part fadeActionBars
+option HideAndFade.fadeBar1 | checkbox true | part fadeActionBars
+option HideAndFade.fadeBar2 | checkbox true | part fadeActionBars
+option HideAndFade.fadeBar3 | checkbox true | part fadeActionBars
+option HideAndFade.fadeBar4 | checkbox true | part fadeActionBars
+option HideAndFade.fadeBar5 | checkbox true | part fadeActionBars
+option HideAndFade.fadeBar6 | checkbox true | part fadeActionBars
+option HideAndFade.fadeBar7 | checkbox true | part fadeActionBars
+option HideAndFade.fadeBar8 | checkbox true | part fadeActionBars
+option HideAndFade.fadeCombat | checkbox true | part fadeActionBars
+option HideAndFade.fadeMouseover | checkbox true | part fadeActionBars
+option HideAndFade.fadePet | checkbox true | part fadeActionBars
+option HideAndFade.fadeTarget | checkbox false | part fadeActionBars
+option HideAndFade.fadeTogether | checkbox false | part fadeActionBars
+option HideAndFade.layoutBags | linked | part layoutVisibility
+option HideAndFade.layoutBar1 | linked | part layoutVisibility
+option HideAndFade.layoutBar2 | linked | part layoutVisibility
+option HideAndFade.layoutBar3 | linked | part layoutVisibility
+option HideAndFade.layoutBar4 | linked | part layoutVisibility
+option HideAndFade.layoutBar5 | linked | part layoutVisibility
+option HideAndFade.layoutBar6 | linked | part layoutVisibility
+option HideAndFade.layoutBar7 | linked | part layoutVisibility
+option HideAndFade.layoutBar8 | linked | part layoutVisibility
+option HideAndFade.layoutCooldowns | linked | part layoutVisibility
+option HideAndFade.layoutMeter | linked | part layoutVisibility
+option HideAndFade.layoutMicro | linked | part layoutVisibility
+option HideAndFade.layoutPlayer | linked | part layoutVisibility
+option HideAndFade.layoutResource | linked | part layoutVisibility
+option HideAndFade.layoutSwing | linked | part layoutVisibility
+option HideAndFade.layoutTarget | linked | part layoutVisibility
+option HideAndFade.menuBags | checkbox true | part menuBars
+option HideAndFade.menuMicro | checkbox true | part menuBars
+option HideAndFade.menuMouseover | checkbox true | part menuBars
+option HideAndFade.meterCombat | checkbox true | part damageMeter
+option HideAndFade.stanceMouseover | checkbox false | part stanceBar
+option HideAndFade.swingHunters | checkbox false | part swingTimer
+option HideAndFade.textPvp | checkbox true | part zoneText
+option HideAndFade.textSubzone | checkbox true | part zoneText
+option HideAndFade.textZone | checkbox true | part zoneText
+option HideAndFade.unitAlpha | slider 0 in 0..90 step 5 | part unitFrames
+option HideAndFade.unitCombat | checkbox true | part unitFrames
+option HideAndFade.unitHurt | checkbox true | part unitFrames
+option HideAndFade.unitPlayer | checkbox true | part unitFrames
+option HideAndFade.unitPower | checkbox true | part unitFrames
+option HideAndFade.unitTarget | checkbox true | part unitFrames
+option HideAndFade.unitWithTarget | checkbox false | part unitFrames
+option Invites.allowFriends | checkbox false | part autoDecline
+option Invites.autoDeclineChat | dropdown "global" of global,off,addon,game | part autoDecline
+option Invites.convert | checkbox false | part whisperInvite
+option Invites.declineOthers | checkbox false | part partyInvites
+option Invites.duels | checkbox true | part autoDecline
+option Invites.friends | checkbox true | part partyInvites
+option Invites.from | dropdown "known" of known,friends,anyone | part whisperInvite
+option Invites.guild | checkbox false | part partyInvites
+option Invites.guildCharters | checkbox false | part autoDecline
+option Invites.guildInvites | checkbox false | part autoDecline
+option Invites.partyInvitesChat | dropdown "global" of global,off,addon,game | part partyInvites
+option Invites.spareFriends | checkbox false | part partyInvites
+option Invites.whisperInviteChat | dropdown "global" of global,off,addon,game | part whisperInvite
+option ItemMarks.appearanceAuction | checkbox true | part appearanceIcons
+option ItemMarks.appearanceBags | checkbox true | part appearanceIcons
+option ItemMarks.appearanceBank | checkbox true | part appearanceIcons
+option ItemMarks.appearanceCorner | dropdown "TOPRIGHT" of TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part appearanceIcons
+option ItemMarks.appearanceHideLine | checkbox false | part appearanceIcons
+option ItemMarks.appearanceLoot | checkbox true | part appearanceIcons
+option ItemMarks.appearanceMerchant | checkbox true | part appearanceIcons
+option ItemMarks.appearancePadding | slider 1 in 0..10 step 1 | part appearanceIcons
+option ItemMarks.appearanceProfessions | checkbox true | part appearanceIcons
+option ItemMarks.appearanceRecipeSpot | dropdown "right" of right,before,after | part appearanceIcons
+option ItemMarks.appearanceSize | slider 18 in 8..32 step 2 | part appearanceIcons
+option ItemMarks.bindBags | checkbox true | part bindMarks
+option ItemMarks.bindBank | checkbox true | part bindMarks
+option ItemMarks.bindCommon | checkbox false | part bindMarks
+option ItemMarks.bindCorner | dropdown "BOTTOMLEFT" of TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part bindMarks
+option ItemMarks.bindLoot | checkbox true | part bindMarks
+option ItemMarks.bindOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part bindMarks
+option ItemMarks.bindPadding | slider 1 in 0..10 step 1 | part bindMarks
+option ItemMarks.bindSize | slider 12 in 8..32 step 2 | part bindMarks
+option ItemMarks.bindSmooth | dropdown "global" of global,on,off | part bindMarks
+option ItemMarks.bindStyle | dropdown "text" of text,coin | part bindMarks
+option ItemMarks.disenchantAuction | checkbox false | part disenchantIcons
+option ItemMarks.disenchantBags | checkbox true | part disenchantIcons
+option ItemMarks.disenchantBank | checkbox true | part disenchantIcons
+option ItemMarks.disenchantBorder | dropdown "off" of off,purple,blue,green,gold,white,#rrggbb | part disenchantIcons
+option ItemMarks.disenchantCorner | dropdown "BOTTOMRIGHT" of TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part disenchantIcons
+option ItemMarks.disenchantEnchanter | checkbox true | part disenchantIcons
+option ItemMarks.disenchantIcon | dropdown "roll" of roll,rune,none | part disenchantIcons
+option ItemMarks.disenchantLoot | checkbox true | part disenchantIcons
+option ItemMarks.disenchantOpacity | slider 100 in 10..100 step 5 | part disenchantIcons
+option ItemMarks.disenchantPadding | slider 1 in 0..10 step 1 | part disenchantIcons
+option ItemMarks.disenchantSize | slider 18 in 8..32 step 2 | part disenchantIcons
+option ItemMarks.disenchantSkipSold | checkbox false | part disenchantIcons
+option ItemMarks.disenchantTooltip | checkbox true | part disenchantIcons
+option ItemMarks.knownAuction | checkbox true | part alreadyKnown
+option ItemMarks.knownBags | checkbox true | part alreadyKnown
+option ItemMarks.knownCorner | dropdown "BOTTOMLEFT" of TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part alreadyKnown
+option ItemMarks.knownLoot | checkbox true | part alreadyKnown
+option ItemMarks.knownMail | checkbox true | part alreadyKnown
+option ItemMarks.knownMerchant | checkbox true | part alreadyKnown
+option ItemMarks.knownPadding | slider 1 in 0..10 step 1 | part alreadyKnown
+option ItemMarks.knownSize | slider 18 in 8..32 step 2 | part alreadyKnown
+option ItemMarks.knownStyle | dropdown "check" of check,tint,both | part alreadyKnown
+option ItemMarks.knownTint | dropdown "green" of green,dark,red,gold,blue,#rrggbb | part alreadyKnown
+option ItemMarks.levelAuction | checkbox false | part itemLevels
+option ItemMarks.levelBags | checkbox true | part itemLevels
+option ItemMarks.levelBank | checkbox true | part itemLevels
+option ItemMarks.levelCorner | dropdown "TOPLEFT" of TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part itemLevels
+option ItemMarks.levelLoot | checkbox true | part itemLevels
+option ItemMarks.levelMerchant | checkbox true | part itemLevels
+option ItemMarks.levelOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part itemLevels
+option ItemMarks.levelOverAddon | checkbox false | part itemLevels
+option ItemMarks.levelPadding | slider 1 in 0..10 step 1 | part itemLevels
+option ItemMarks.levelSize | slider 14 in 8..32 step 2 | part itemLevels
+option ItemMarks.levelSmooth | dropdown "global" of global,on,off | part itemLevels
+option ItemMarks.setBags | checkbox true | part equipmentSetIcons
+option ItemMarks.setBank | checkbox true | part equipmentSetIcons
+option ItemMarks.setColor | dropdown "art" of art,gold,blue,green,red,#rrggbb | part equipmentSetIcons
+option ItemMarks.setCorner | dropdown "BOTTOMLEFT" of TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part equipmentSetIcons
+option ItemMarks.setIcon | dropdown "shield" of shield,manager,bags,check,star | part equipmentSetIcons
+option ItemMarks.setPadding | slider 1 in 0..10 step 1 | part equipmentSetIcons
+option ItemMarks.setSize | slider 16 in 8..32 step 2 | part equipmentSetIcons
+option ItemMarks.unusableAuction | checkbox false | part unusableTint
+option ItemMarks.unusableBags | checkbox true | part unusableTint
+option ItemMarks.unusableBandages | checkbox false | part unusableTint
+option ItemMarks.unusableBank | checkbox true | part unusableTint
+option ItemMarks.unusableLoot | checkbox false | part unusableTint
+option ItemMarks.unusableMerchant | checkbox true | part unusableTint
+option ItemMarks.upgradeAhead | slider 5 in 1..20 step 1 | part upgradeArrows
+option ItemMarks.upgradeArmorType | checkbox false | part upgradeArrows
+option ItemMarks.upgradeAuction | checkbox true | part upgradeArrows
+option ItemMarks.upgradeBags | checkbox true | part upgradeArrows
+option ItemMarks.upgradeBank | checkbox true | part upgradeArrows
+option ItemMarks.upgradeCorner | dropdown "TOPLEFT" of TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part upgradeArrows
+option ItemMarks.upgradeDownCorner | dropdown "TOPLEFT" of TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part upgradeArrows
+option ItemMarks.upgradeDowngrades | checkbox true | part upgradeArrows
+option ItemMarks.upgradeHigher | checkbox true | part upgradeArrows
+option ItemMarks.upgradeHitCap | checkbox false | part upgradeArrows
+option ItemMarks.upgradeLater | dropdown "gray" of gray,same | part upgradeArrows
+option ItemMarks.upgradeLoot | checkbox true | part upgradeArrows
+option ItemMarks.upgradeMerchant | checkbox true | part upgradeArrows
+option ItemMarks.upgradeOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part upgradeArrows
+option ItemMarks.upgradePadding | slider 1 in 0..10 step 1 | part upgradeArrows
+option ItemMarks.upgradePercent | checkbox false | part upgradeArrows
+option ItemMarks.upgradeQuests | checkbox true | part upgradeArrows
+option ItemMarks.upgradeReagentBag | checkbox true | part upgradeArrows
+option ItemMarks.upgradeScores | checkbox false | part upgradeArrows
+option ItemMarks.upgradeSize | slider 18 in 12..32 step 2 | part upgradeArrows
+option ItemMarks.upgradeSmooth | dropdown "global" of global,on,off | part upgradeArrows
+option ItemMarks.upgradeTankDamage | slider 100 in 50..200 step 10 | part upgradeArrows
+option ItemMarks.upgradeThreshold | slider 0 in 0..25 step 1 | part upgradeArrows
+option ItemMarks.upgradeTools | checkbox true | part upgradeArrows
+option ItemMarks.upgradeTooltip | dropdown "name" of name,line,off | part upgradeArrows
+option ItemTooltips.align | dropdown "right" of right,inline
+option ItemTooltips.bank | checkbox true | part itemCount
+option ItemTooltips.craftedCompareFor | dropdown "usable" of usable,professions | part craftedCompare
+option ItemTooltips.disenchantEnchanter | checkbox false | part disenchant
+option ItemTooltips.labels | dropdown "icons" of icons,words | part itemCount
+option ItemTooltips.mode | dropdown "stack" of stack,one
+option ItemTooltips.others | checkbox false | part itemCount
+option ItemTooltips.questLines | slider 3 in 1..10 step 1 | part itemQuests
+option ItemTooltips.questsDone | checkbox true | part itemQuests
+option ItemTooltips.questsInLog | checkbox true | part itemQuests
+option ItemTooltips.questsOpen | checkbox false | part itemQuests
+option ItemTooltips.sellPriceColor | dropdown "white" of gray,white,gold,#rrggbb | part sellPrice
+option ItemTooltips.shortCombat | checkbox true | part shortStats
+option ItemTooltips.shortRegen | checkbox true | part shortStats
+option ItemTooltips.shortSkill | checkbox true | part shortStats
+option ItemTooltips.shortSpell | checkbox true | part shortStats
+option Loot.align | dropdown "left" of left,right | part lootLog
+option Loot.autoRollChat | dropdown "global" of global,off,addon,game | part autoRoll
+option Loot.autoRollGreens | dropdown "off" of greed,off | part autoRoll
+option Loot.autoRollRaids | checkbox true | part autoRoll
+option Loot.autoRollSkipKey | dropdown "shift" of shift,ctrl,alt,none | part autoRoll
+option Loot.autoRollUnusable | dropdown "greed" of greed,pass,off | part autoRoll
+option Loot.background | slider 0 in 0..100 step 5 | part lootLog
+option Loot.border | checkbox false | part lootLog
+option Loot.borderSize | slider 100 in 50..200 step 10 | part lootLog
+option Loot.borderStyle | dropdown "tooltip" of hud,tooltip | part lootLog
+option Loot.chatDock | dropdown "off" of off,top,right | part lootLog
+option Loot.counts | checkbox true | part lootRolls
+option Loot.currency | checkbox true | part lootLog
+option Loot.duration | slider 10 in 5..60 step 5 | part lootLog
+option Loot.experience | checkbox false | part lootLog
+option Loot.fade | checkbox true | part lootLog
+option Loot.fastLootLog | checkbox false | part fastLoot | debug
+option Loot.group | checkbox false | part lootLog
+option Loot.hideInChat | checkbox false | part lootLog
+option Loot.hideWindow | checkbox false | part fastLoot
+option Loot.items | checkbox true | part lootLog
+option Loot.keep | checkbox false | part lootLog
+option Loot.keepDuration | slider 30 in 15..300 step 15 | part lootLog
+option Loot.keepQuality | dropdown 3 of 0,1,2,3,4 | part lootLog
+option Loot.lines | slider 8 in 3..20 step 1 | part lootLog
+option Loot.logGrow | dropdown "up" of up,down | part lootLog
+option Loot.logOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part lootLog
+option Loot.logScale | slider 100 in 50..200 step 10 | part lootLog
+option Loot.logSmooth | dropdown "global" of global,on,off | part lootLog
+option Loot.money | checkbox true | part lootLog
+option Loot.mouse | checkbox false | part lootLog
+option Loot.names | checkbox true | part lootRolls
+option Loot.preview | slider 1 in 1..4 step 1 | part lootRolls
+option Loot.quality | dropdown 0 of 0,1,2,3,4 | part lootLog
+option Loot.reputation | checkbox false | part lootLog
+option Loot.rollsGrow | dropdown "up" of up,down,left,right | part lootRolls
+option Loot.rollsOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part lootRolls
+option Loot.rollsScale | slider 100 in 50..200 step 10 | part lootRolls
+option Loot.rollsSmooth | dropdown "global" of global,on,off | part lootRolls
+option Loot.sound | dropdown "off" of off,buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck | part lootLog
+option Loot.soundQuality | dropdown 3 of 0,1,2,3,4 | part lootLog
+option Loot.spacing | slider 4 in 0..30 step 2 | part lootRolls
+option Loot.timer | checkbox true | part lootRolls
+option Loot.total | checkbox false | part lootLog
+option Loot.value | dropdown "off" of off,vendor,auction | part lootLog
+option Loot.width | slider 300 in 150..500 step 10 | part lootLog
+option Macros.restoreConjure | checkbox false | part restore
+option Macros.restoreConjured | checkbox true | part restore
+option Macros.restoreHealth | checkbox true | part restore
+option Macros.restoreMana | checkbox true | part restore
+option Macros.restoreSequence | checkbox false | part restore
+option Macros.restoreStones | checkbox true | part restore
+option Macros.smartBuffBackground | checkbox true | part smartBuff
+option Macros.smartBuffBag | checkbox false | part smartBuff
+option Macros.smartBuffBagStacks | checkbox false | part smartBuff
+option Macros.smartBuffBorder | checkbox true | part smartBuff
+option Macros.smartBuffBorderSize | slider 100 in 50..200 step 10 | part smartBuff
+option Macros.smartBuffBorderStyle | dropdown "hud" of hud,tooltip | part smartBuff
+option Macros.smartBuffCombat | checkbox false | part smartBuff
+option Macros.smartBuffDismiss | slider 5 in 1..31 step 1 | part smartBuff
+option Macros.smartBuffElixirs | checkbox false | part smartBuff
+option Macros.smartBuffFood | checkbox false | part smartBuff
+option Macros.smartBuffFoodLeveling | checkbox true | part smartBuff
+option Macros.smartBuffGlow | dropdown "none" of none,edge,alert | part smartBuff
+option Macros.smartBuffGroup | checkbox false | part smartBuff
+option Macros.smartBuffIconStyle | dropdown "action" of action,cropped,plain | part smartBuff
+option Macros.smartBuffKey | checkbox true | part smartBuff
+option Macros.smartBuffNPCs | checkbox false | part smartBuff
+option Macros.smartBuffOpacity | slider 80 in 0..100 step 5 | part smartBuff
+option Macros.smartBuffOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part smartBuff
+option Macros.smartBuffPet | checkbox false | part smartBuff
+option Macros.smartBuffRecast | slider 50 in 0..90 step 5 | part smartBuff
+option Macros.smartBuffReminder | checkbox false | part smartBuff
+option Macros.smartBuffReminderWhen | dropdown "always" of always,group,solo | part smartBuff
+option Macros.smartBuffScale | slider 100 in 50..200 step 10 | part smartBuff
+option Macros.smartBuffSmooth | dropdown "global" of global,on,off | part smartBuff
+option Macros.smartBuffTanks | dropdown "tanksOrYou" of tanksOrYou,tanksAndYou,you,everyone | part smartBuff
+option Macros.smartBuffWide | checkbox true | part smartBuff
+option Macros.smartBuffWideMin | slider 3 in 2..10 step 1 | part smartBuff
+option Mail.bankAltQuest | checkbox false | part bankAlt
+option Mail.expressItemList | checkbox true | part expressClicks
+option Mail.summaryChat | dropdown "global" of global,off,addon,game | part summary
+option Minimap.blizzard | checkbox false | part hideButtons
+option Minimap.border | dropdown "gold" of gold,metal,diamond,wood,faction,dragon,oribos,dialog,achievement,tooltip,none | part square
+option Minimap.borderScale | slider 100 in 50..150 step 10 | part square
+option Minimap.gap | slider 6 in 0..40 step 1 | part square
+option Minimap.headerScale | checkbox false | part square
+option Minimap.mail | dropdown "topleft" of topleft,topright,bottomleft,bottomright,blizzard | part square
+option Minimap.own | checkbox false | part hideButtons
+option Minimap.sunButton | dropdown "off" of off,fade,hide | part hideButtons
+option Minimap.sunKey | dropdown "shift" of shift,ctrl,alt,off | part square
+option MinimapButton.clearAllKey | dropdown "alt" of shift,ctrl,alt,none
+option MinimapButton.clearModifier | dropdown "ctrl" of shift,ctrl,alt,none
+option MinimapButton.errorsKey | dropdown "shift" of shift,ctrl,alt,none
+option MinimapButton.keysLeftClick | checkbox true
+option MinimapButton.menuCustomize | checkbox true
+option MinimapButton.menuOrder | dropdown "groups" of groups,category,title
+option MinimapButton.menuProfiles | checkbox true
+option MinimapButton.menuSide | dropdown "auto" of auto,left,right
+option MinimapButton.menuWeights | checkbox false
+option MinimapButton.onEdge | checkbox false
+option MinimapButton.swapClicks | checkbox true
+option MinimapButton.where | dropdown "minimap" of minimap,compartment,both
+option Mounts.boots | checkbox true | part mountGear
+option Mounts.chat | dropdown "global" of global,off,addon,game | part mountGear
+option Mounts.dismount | checkbox true | part autoDismount
+option Mounts.gloves | checkbox true | part mountGear
+option Mounts.instances | checkbox false | part mountGear
+option Mounts.stand | checkbox true | part autoDismount
+option Mounts.trinket | checkbox true | part mountGear
+option Mounts.trinketNoUse | checkbox true | part mountGear
+option Mounts.trinketSlot | dropdown "14" of 13,14 | part mountGear
+option Mounts.unshift | checkbox false | part autoDismount
+option Nameplates.colorBoss | dropdown "purple" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
+option Nameplates.colorCaster | dropdown "blue" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
+option Nameplates.colorElite | dropdown "orange" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
+option Nameplates.colorPreview | dropdown "off" of off,boss,rare,elite,caster | part colors | debug
+option Nameplates.colorRare | dropdown "lightblue" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
+option Nameplates.comboIcon | dropdown "classic" of classic,rogue,rogueBlue,red,yellow,green | part comboPoints
+option Nameplates.comboOffset | slider 0 in 0..40 step 2 | part comboPoints
+option Nameplates.comboPosition | dropdown "below" of above,below | part comboPoints
+option Nameplates.comboPreview | checkbox false | part comboPoints | debug
+option Nameplates.comboSize | slider 100 in 50..200 step 10 | part comboPoints
+option Nameplates.dungeonBattlegrounds | checkbox false | part dungeons
+option Nameplates.dungeonFriendlyNpcs | checkbox true | part dungeons
+option Nameplates.dungeonFriendlyPlayers | checkbox true | part dungeons
+option Nameplates.dungeonMinions | checkbox false | part dungeons
+option Nameplates.dungeonMinorEnemies | checkbox false | part dungeons
+option Nameplates.highlightStrength | slider 25 in 10..100 step 5 | part highlight
+option Nameplates.npcBuffs | dropdown "above" of above,before,after,blizzard | part npcs
+option Nameplates.npcCenterLine | checkbox false | part npcs | debug
+option Nameplates.npcHealthBar | dropdown "hurt" of always,hurt,combat,never | part npcs
+option Nameplates.npcLevel | dropdown "before" of before,after,off | part npcs
+option Nameplates.npcLevelFrame | dropdown "none" of none,badge,round | part npcs
+option Nameplates.npcLevelSize | slider 100 in 50..200 step 10 | part npcs
+option Nameplates.npcNameColor | dropdown "reaction" of green,white,reaction,#rrggbb | part npcs
+option Nameplates.npcNameSize | slider 80 in 50..200 step 10 | part npcs
+option Nameplates.npcOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part npcs
+option Nameplates.npcSkipCompanions | checkbox false | part npcs
+option Nameplates.npcSkipPets | checkbox false | part npcs
+option Nameplates.npcSkipTotems | checkbox false | part npcs
+option Nameplates.npcTitleColor | dropdown "name" of name,gray,green,#rrggbb | part npcs
+option Nameplates.npcTitles | dropdown "always" of always,hidden,off | part npcs
+option Nameplates.playerBuffs | dropdown "above" of above,before,after,blizzard | part players
+option Nameplates.playerCenterLine | checkbox false | part players | debug
+option Nameplates.playerClassIcon | dropdown "off" of before,after,off | part players
+option Nameplates.playerClassIconOrder | dropdown "inside" of inside,outside | part players
+option Nameplates.playerClassIconStyle | dropdown "ring" of ring,round,square | part players
+option Nameplates.playerDimAmount | slider 30 in 10..60 step 5 | part players
+option Nameplates.playerDimOthers | checkbox true | part players
+option Nameplates.playerEnemyBar | checkbox false | part players
+option Nameplates.playerEnemyClassIcon | checkbox false | part players
+option Nameplates.playerEnemyColor | dropdown "off" of off,class,level,red,orange,yellow,green,blue,purple,pink,white,#rrggbb | part players
+option Nameplates.playerEnemyFlagged | checkbox false | part players
+option Nameplates.playerFriendBar | checkbox false | part players
+option Nameplates.playerFriendColor | dropdown "off" of off,class,red,orange,yellow,green,blue,purple,pink,white,#rrggbb | part players
+option Nameplates.playerGroupBar | checkbox false | part players
+option Nameplates.playerGroupColor | dropdown "off" of off,class,red,orange,yellow,green,blue,purple,pink,white,#rrggbb | part players
+option Nameplates.playerGroupIcon | dropdown "role" of role,looking | part players
+option Nameplates.playerGuildColor | dropdown "gray" of gray,green,#rrggbb | part players
+option Nameplates.playerGuildHighlight | checkbox true | part players
+option Nameplates.playerGuildNames | dropdown "always" of always,hidden,off | part players
+option Nameplates.playerHealthBar | dropdown "hurt" of always,hurt,combat,never | part players
+option Nameplates.playerIconSide | dropdown "after" of before,after | part players
+option Nameplates.playerIconSize | slider 80 in 50..200 step 10 | part players
+option Nameplates.playerInstanceNames | checkbox false | part players
+option Nameplates.playerLevel | dropdown "before" of before,after,off | part players
+option Nameplates.playerLevelFrame | dropdown "none" of none,badge,round | part players
+option Nameplates.playerLevelSize | slider 100 in 50..200 step 10 | part players
+option Nameplates.playerLightRogue | checkbox false | part players
+option Nameplates.playerNameColor | dropdown "class" of class,white,#rrggbb | part players
+option Nameplates.playerNameSize | slider 80 in 50..200 step 10 | part players
+option Nameplates.playerOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part players
+option Nameplates.playerRecentAllies | dropdown "icon" of off,color,icon | part players
+option Nameplates.playerRoleplayColor | checkbox true | part players
+option Nameplates.playerRoleplayIcon | checkbox true | part players
+option Nameplates.playerRoleplayName | checkbox true | part players
+option Nameplates.playerSocialIcons | checkbox true | part players
+option Nameplates.playerTestIcons | dropdown "off" of off,group,friend | part players | debug
+option Nameplates.playerTitles | checkbox false | part players
+option Nameplates.questColor | dropdown "gold" of gold,white,#rrggbb | part quests
+option Nameplates.questCompleted | checkbox true | part quests
+option Nameplates.questCompletedCount | checkbox true | part quests
+option Nameplates.questDrops | checkbox true | part quests
+option Nameplates.questIcon | dropdown "type" of type,exclamation | part quests
+option Nameplates.questOutline | dropdown "global" of global,,OUTLINE,THICKOUTLINE | part quests
+option Nameplates.questParty | dropdown "combined" of own,combined,lowest | part quests
+option Nameplates.questProgress | dropdown "count" of count,remaining,off | part quests
+option Nameplates.questSide | dropdown "left" of left,right | part quests
+option Nameplates.questSize | slider 90 in 50..200 step 10 | part quests
+option Nameplates.questSmooth | dropdown "global" of global,on,off | part quests
+option Nameplates.questSpacing | slider 8 in 0..10 step 1 | part quests
+option Nameplates.questTestIcons | checkbox false | part quests | debug
+option Professions.craftingFlat | checkbox false | part crafting
+option Professions.craftingOutdated | checkbox false | part crafting
+option Professions.craftingRows | checkbox true | part crafting
+option Professions.craftingSell | dropdown "auction" of auction,vendor,best | part crafting
+option Professions.craftingSort | dropdown "off" of off,profit,cost,kind | part crafting
+option Professions.craftingTooltip | checkbox true | part crafting
+option Professions.craftingWrits | checkbox true | part crafting
+option Professions.gray | checkbox true | part recipeColors
+option Professions.highlight | checkbox true | part recipeColors
+option Professions.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option Professions.skillBarLevels | checkbox true | part skillBar
+option Professions.skillBarStyle | dropdown "bar" of bar,levels,left | part skillBar
+option Professions.skillUpsDetail | checkbox true | part skillUps
+option Professions.skillUpsRows | dropdown "left" of left,gray,off | part skillUps
+option Professions.smooth | dropdown "global" of global,on,off
+option Professions.unlearnedBags | checkbox false | part unlearnedRecipes
+option Professions.unlearnedItems | checkbox true | part unlearnedRecipes
+option Professions.unlearnedLater | checkbox true | part unlearnedRecipes
+option Professions.unlearnedLearned | checkbox true | part unlearnedRecipes
+option Professions.unlearnedNow | checkbox true | part unlearnedRecipes
+option Professions.unlearnedOthers | checkbox true | part unlearnedRecipes
+option Professions.unlearnedShow | checkbox false | part unlearnedRecipes
+option Professions.unlearnedSoon | checkbox true | part unlearnedRecipes
+option Professions.unlearnedTips | checkbox false | part unlearnedRecipes
+option Professions.unlearnedUnknown | checkbox true | part unlearnedRecipes
+option Professions.unlearnedVendors | checkbox false | part unlearnedRecipes
+option Professions.unlearnedWithin | slider 25 in 5..75 step 5 | part unlearnedRecipes
+option QuestDetails.color | dropdown "blue" of art,gold,blue,#rrggbb | part foreverIcons
+option QuestDetails.corner | dropdown "BOTTOMLEFT" of TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT | part bestQuestReward
+option QuestDetails.details | checkbox true | part foreverIcons
+option QuestDetails.detailsSize | slider 60 in 50..300 step 10 | part foreverIcons
+option QuestDetails.foreverIcon | dropdown "logo" of medallion,infinity,logo,coin,star | part foreverIcons
+option QuestDetails.givers | checkbox true | part foreverIcons
+option QuestDetails.giversSize | slider 80 in 50..300 step 10 | part foreverIcons
+option QuestDetails.levelColor | checkbox false | part questLevels
+option QuestDetails.log | checkbox true | part foreverIcons
+option QuestDetails.logSize | slider 100 in 50..300 step 10 | part foreverIcons
+option QuestDetails.reputationIcon | dropdown "handshake" of handshake,banner | part questReputation
+option QuestDetails.show | dropdown "rewards" of rewards,description | part questReputation
+option QuestDetails.tracker | checkbox true | part foreverIcons
+option QuestDetails.trackerSize | slider 100 in 50..300 step 10 | part foreverIcons
+option QuestGivers.accept | checkbox true | part autoQuest
+option QuestGivers.banker | checkbox true | part autoGossip
+option QuestGivers.leavePaid | checkbox true | part autoQuest
+option QuestGivers.other | checkbox false | part autoGossip
+option QuestGivers.pauseKey | dropdown "shift" of shift,ctrl,alt,none | part autoQuest
+option QuestGivers.printOptions | checkbox false | part autoGossip | debug
+option QuestGivers.repeatable | checkbox true | part autoQuest
+option QuestGivers.shared | checkbox false | part autoQuest
+option QuestGivers.skipKey | dropdown "shift" of shift,ctrl,alt,none | part autoGossip
+option QuestGivers.stable | checkbox true | part autoGossip
+option QuestGivers.taxi | checkbox true | part autoGossip
+option QuestGivers.trainer | checkbox true | part autoGossip
+option QuestGivers.trivial | checkbox false | part autoQuest
+option QuestGivers.turnIn | checkbox true | part autoQuest
+option QuestGivers.vendor | checkbox true | part autoGossip
+option QuestItemButton.bags | checkbox true
+option QuestItemButton.button | checkbox true
+option QuestItemButton.finished | checkbox true
+option QuestItemButton.glow | dropdown "none" of none,edge,alert
+option QuestItemButton.iconStyle | dropdown "action" of action,cropped,plain
+option QuestItemButton.near | checkbox true
+option QuestItemButton.nearYards | slider 500 in 100..2000 step 100
+option QuestItemButton.nowhere | checkbox true
+option QuestItemButton.scale | slider 100 in 50..200 step 10
+option QuestItemButton.selected | checkbox true
+option QuestPins.alpha | slider 100 in 10..100 step 5
+option QuestPins.areasAlpha | slider 80 in 10..100 step 5 | part objectiveAreas
+option QuestPins.areasColor | dropdown "quest" of quest,gold,red,blue,green,purple,#rrggbb | part objectiveAreas
+option QuestPins.areasDrops | checkbox true | part objectiveAreas
+option QuestPins.areasGroup | dropdown "medium" of small,medium,large,off | part objectiveAreas
+option QuestPins.areasKills | checkbox true | part objectiveAreas
+option QuestPins.areasLimit | slider 10 in 1..30 step 1 | part objectiveAreas
+option QuestPins.areasMinimap | checkbox false | part objectiveAreas
+option QuestPins.areasMinimapOwnSize | checkbox false | part objectiveAreas
+option QuestPins.areasMinimapSize | slider 100 in 50..200 step 10 | part objectiveAreas
+option QuestPins.areasObjects | checkbox true | part objectiveAreas
+option QuestPins.areasQuests | dropdown "all" of all,tracked,selected | part objectiveAreas
+option QuestPins.areasSize | slider 100 in 50..200 step 10 | part objectiveAreas
+option QuestPins.areasWorldMap | checkbox false | part objectiveAreas
+option QuestPins.chat | dropdown "global" of global,off,addon,game
+option QuestPins.class | checkbox true
+option QuestPins.clusterLimit | slider 6 in 1..12 step 1
+option QuestPins.clusters | checkbox true
+option QuestPins.color | dropdown "kind" of kind,difficulty,plain
+option QuestPins.debug | checkbox false | debug
+option QuestPins.detailCount | slider 3 in 1..10 step 1
+option QuestPins.detailNext | checkbox true
+option QuestPins.detailObjectives | checkbox true
+option QuestPins.detailTurnIn | checkbox true
+option QuestPins.detailXP | checkbox false
+option QuestPins.detailsAlways | checkbox false
+option QuestPins.dungeon | checkbox false
+option QuestPins.explored | checkbox false
+option QuestPins.fadeAlpha | slider 50 in 20..100 step 5
+option QuestPins.hideHigh | checkbox true
+option QuestPins.highGap | slider 5 in 3..14 step 1
+option QuestPins.holiday | checkbox false
+option QuestPins.low | dropdown "hide" of hide,fade,off
+option QuestPins.lowGap | slider 6 in 3..15 step 1
+option QuestPins.minimap | checkbox false
+option QuestPins.normal | checkbox true
+option QuestPins.npcTooltips | checkbox true
+option QuestPins.pins | checkbox true
+option QuestPins.profession | checkbox true
+option QuestPins.pvp | checkbox true
+option QuestPins.repeatable | checkbox false
+option QuestPins.reputation | checkbox true
+option QuestPins.size | slider 60 in 50..200 step 10
+option QuestPins.tooltipDetails | checkbox true
+option QuestPins.tooltipGiver | checkbox true
+option QuestPins.tooltipMax | slider 8 in 3..20 step 1
+option QuestPins.turnIns | checkbox true
+option QuestPins.turnInsWorldMap | checkbox true
+option QuestPins.upcoming | checkbox true
+option QuestPins.upcomingLevels | slider 3 in 1..10 step 1
+option QuestPins.warEffort | checkbox false
+option QuestPins.warEffortAlways | checkbox false
+option QuestPins.worldMap | checkbox true
+option QuestTracker.background | checkbox true
+option QuestTracker.border | checkbox false
+option QuestTracker.borderSize | slider 100 in 50..200 step 10
+option QuestTracker.borderStyle | dropdown "tooltip" of hud,tooltip
+option QuestTracker.buttonOnly | checkbox false
+option QuestTracker.completed | checkbox false
+option QuestTracker.count | checkbox false
+option QuestTracker.difficulty | cvar showQuestDifficultyColor
+option QuestTracker.dim | checkbox false
+option QuestTracker.dimOpacity | slider 40 in 10..80 step 5
+option QuestTracker.fade | checkbox false
+option QuestTracker.fadeOpacity | slider 30 in 0..80 step 5
+option QuestTracker.font | dropdown "global" of global,default,Fonts\FRIZQT__.TTF,Fonts\ARIALN.TTF,Fonts\skurri.ttf,Fonts\MORPHEUS.TTF
+option QuestTracker.interactKey | checkbox false
+option QuestTracker.interactKeySwap | checkbox false
+option QuestTracker.login | dropdown "off" of off,collapse,remember
+option QuestTracker.npcNames | checkbox false
+option QuestTracker.npcNamesSwap | checkbox false
+option QuestTracker.opacity | slider 40 in 10..100 step 5
+option QuestTracker.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option QuestTracker.padding | slider 10 in 0..24 step 2
+option QuestTracker.progress | checkbox false
+option QuestTracker.smooth | dropdown "global" of global,on,off
+option QuestTracker.sort | dropdown "off" of off,low,high,zone
+option QuestTracker.tooltip | checkbox false
+option QuestTracker.waypointStyle | checkbox false
+option QuestTracker.waypointStyleSwap | checkbox false
+option QuestTracker.zone | checkbox false
+option QuestTracker.zoneAlign | dropdown "left" of left,quest,center
+option QuestTracker.zoneBelow | slider 5 in 0..20 step 1
+option QuestTracker.zoneCollapse | dropdown "right" of off,left,right
+option QuestTracker.zoneColor | dropdown "gold" of white,gold,gray,#rrggbb
+option QuestTracker.zoneCount | dropdown "name" of off,before,name,right
+option QuestTracker.zoneHeaders | checkbox false
+option QuestTracker.zoneLine | checkbox true
+option QuestTracker.zoneLone | checkbox false
+option QuestTracker.zoneOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option QuestTracker.zoneSize | slider 110 in 50..200 step 10
+option QuestTracker.zoneSmooth | dropdown "global" of global,on,off
+option QuestTracker.zoneSpace | slider 2 in 0..20 step 1
+option QuestTracker.zones | checkbox false
+option RareAlert.chat | dropdown "global" of global,off,addon,game
+option RareAlert.eliteOnly | checkbox false
+option RareAlert.minutes | slider 10 in 1..60 step 1
+option RareAlert.nameplate | checkbox true
+option RareAlert.pin | checkbox false
+option RareAlert.sound | dropdown "raidwarning" of off,buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck
+option RareAlert.target | checkbox true
+option RareAlert.vignette | checkbox true
+option RareAlert.warning | checkbox true
+option SmallHelpers.autoReleaseChat | dropdown "global" of global,off,addon,game | part autoRelease
+option SmallHelpers.instances | checkbox true | part autoCompanion
+option SmallHelpers.logSheath | checkbox false | part autoStow | debug
+option SmallHelpers.noAsk | checkbox false | part skipCinematics
+option SmallHelpers.outsideOnly | checkbox false | part autoStow
+option SmallHelpers.pet | dropdown "last" of last,favorite,random | part autoCompanion
+option SmallHelpers.printKeys | checkbox false | part skipCinematics | debug
+option SmallHelpers.releaseDelay | slider 0 in 0..10 step 1 | part autoRelease
+option SmallHelpers.skip | dropdown "seen" of seen,all | part skipCinematics
+option SmallHelpers.skipCinematicsChat | dropdown "global" of global,off,addon,game | part skipCinematics
+option SmallHelpers.skipKey | dropdown "none" of shift,ctrl,alt,none | part autoRelease
+option SmallHelpers.soundDeviceLog | checkbox false | part followSoundDevice | debug
+option SmallHelpers.stowDelay | slider 5 in 3..30 step 1 | part autoStow
+option SmallHelpers.talentGearChat | dropdown "global" of global,off,addon,game | part talentGear
+option SmallHelpers.talentGearPrimary | linked | part talentGear
+option SmallHelpers.talentGearSecondary | linked | part talentGear
+option SmallHelpers.watchKey | dropdown "shift" of shift,ctrl,alt,none | part skipCinematics
+option TaintWatcher.chat | dropdown "global" of global,off,addon,game | debug
+option TaintWatcher.others | checkbox false | debug
+option TalentPlanner.glow | checkbox true
+option TalentPlanner.reminder | checkbox false
+option TalentPlanner.tooltip | checkbox true
+option TargetMarkers.mouseover | checkbox true
+option TargetMarkers.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option TargetMarkers.scale | slider 90 in 50..200 step 10
+option TargetMarkers.smooth | dropdown "global" of global,on,off
+option TextStyle.chatStyle | dropdown "addon" of addon,game
+option TextStyle.font | dropdown "default" of default,Fonts\FRIZQT__.TTF,Fonts\ARIALN.TTF,Fonts\skurri.ttf,Fonts\MORPHEUS.TTF
+option TextStyle.outline | dropdown "default" of default,,OUTLINE,THICKOUTLINE
+option TextStyle.smooth | checkbox false
+option Tooltips.anchorCursor | checkbox false
+option Tooltips.border | dropdown "class" of class,reaction,off
+option Tooltips.classColor | checkbox true
+option Tooltips.classSide | checkbox true
+option Tooltips.cursorCombat | checkbox false
+option Tooltips.cursorInstances | checkbox false
+option Tooltips.cursorSide | dropdown "TOP" of TOP,BOTTOM,LEFT,RIGHT,TOPLEFT,TOPRIGHT,BOTTOMLEFT,BOTTOMRIGHT
+option Tooltips.cursorX | slider 0 in -100..100 step 2
+option Tooltips.cursorY | slider 0 in -100..100 step 2
+option Tooltips.dropChance | checkbox true
+option Tooltips.factionColor | checkbox true
+option Tooltips.friends | checkbox true
+option Tooltips.guildColor | dropdown "all" of mine,all,off
+option Tooltips.guildRank | checkbox false
+option Tooltips.guildRankColor | dropdown "same" of same,gray,white,#rrggbb
+option Tooltips.guildRankMine | checkbox false
+option Tooltips.guildRankStyle | dropdown "brackets" of brackets,dash,before
+option Tooltips.healthFit | dropdown "shorten" of shorten,widen
+option Tooltips.healthOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option Tooltips.healthSmooth | dropdown "global" of global,on,off
+option Tooltips.healthText | dropdown "both" of off,percent,value,both
+option Tooltips.hideClass | checkbox false
+option Tooltips.hideClickHint | checkbox false
+option Tooltips.hideFishing | checkbox false
+option Tooltips.hideHealthBar | checkbox false
+option Tooltips.hideInCombat | checkbox false
+option Tooltips.hideTabTooltip | checkbox false
+option Tooltips.inspectFar | checkbox false
+option Tooltips.inspectLast | checkbox false
+option Tooltips.itemBorder | checkbox true
+option Tooltips.itemLevel | checkbox false
+option Tooltips.itemLevelColor | checkbox true
+option Tooltips.levelColor | checkbox true
+option Tooltips.levelLine | dropdown "game" of game,race,class
+option Tooltips.lineAlign | dropdown "right" of right,inline
+option Tooltips.nameColor | dropdown "class" of class,reaction,off
+option Tooltips.nameIcon | checkbox true
+option Tooltips.questCounts | checkbox false
+option Tooltips.questLines | dropdown "show" of show,party,units,all
+option Tooltips.scale | slider 100 in 50..200 step 10
+option Tooltips.shortLabels | checkbox false
+option Tooltips.sideIcon | checkbox false
+option Tooltips.spec | checkbox true
+option Tooltips.specText | dropdown "both" of both,name,icon,points
+option Tooltips.target | checkbox true
+option Tooltips.title | checkbox true
+option Townsfolk.allProfessions | checkbox false
+option Townsfolk.alpha | slider 100 in 10..100 step 5
+option Townsfolk.ammo | checkbox false
+option Townsfolk.auctioneer | checkbox true
+option Townsfolk.banker | checkbox true
+option Townsfolk.battlemaster | checkbox false
+option Townsfolk.class | checkbox true
+option Townsfolk.continents | checkbox false
+option Townsfolk.food | checkbox false
+option Townsfolk.innkeeper | checkbox true
+option Townsfolk.mailbox | checkbox true
+option Townsfolk.pins | checkbox true
+option Townsfolk.poison | checkbox false
+option Townsfolk.profession | checkbox true
+option Townsfolk.reagent | checkbox false
+option Townsfolk.repair | checkbox true
+option Townsfolk.size | slider 80 in 50..200 step 10
+option Townsfolk.stable | checkbox false
+option Trainers.available | checkbox true | part trainerSpells
+option Trainers.known | checkbox false | part trainerSpells
+option Trainers.outranked | checkbox false | part trainerSpells
+option Trainers.upcoming | checkbox true | part trainerSpells
+option UnitFrames.brightFill | checkbox true | part classColors
+option UnitFrames.chain | dropdown "elite" of off,elite,rare,rareelite | part portraitDragons
+option UnitFrames.clickFocus | checkbox false | part clickCastExceptions
+option UnitFrames.clickParty | checkbox false | part clickCastExceptions
+option UnitFrames.clickPet | checkbox false | part clickCastExceptions
+option UnitFrames.clickPlayer | checkbox true | part clickCastExceptions
+option UnitFrames.clickTarget | checkbox true | part clickCastExceptions
+option UnitFrames.clickTot | checkbox false | part clickCastExceptions
+option UnitFrames.colorFocus | checkbox true | part classColors
+option UnitFrames.colorParty | checkbox true | part classColors
+option UnitFrames.colorPlayer | checkbox true | part classColors
+option UnitFrames.colorTarget | checkbox true | part classColors
+option UnitFrames.colorTargetOfTarget | checkbox true | part classColors
+option UnitFrames.everyForm | checkbox false | part druidManaBar
+option UnitFrames.formColor | checkbox true | part druidManaBar
+option UnitFrames.healthBars | checkbox true | part classColors
+option UnitFrames.levelSize | slider 80 in 50..200 step 10 | part portraitDragons
+option UnitFrames.liftColors | checkbox false | part classColors
+option UnitFrames.nameBackgrounds | checkbox true | part classColors
+option UnitFrames.nameColor | dropdown "default" of default,white,class,#rrggbb | part classColors
+option UnitFrames.npcBars | checkbox true | part classColors
+option UnitFrames.offlineFriends | checkbox true | part classColors
+option UnitFrames.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part druidManaBar
+option UnitFrames.smooth | dropdown "global" of global,on,off | part druidManaBar
+option UnitFrames.socialNames | checkbox true | part classColors
+option UnitFrames.targetChain | dropdown "off" of off,elite,rare,rareelite | part portraitDragons
+option UnitFrames.targetLevelPlayers | checkbox false | part portraitDragons
+option UnitFrames.targetLevelSize | slider 100 in 50..200 step 10 | part portraitDragons
+option UnitFrames.text | checkbox true | part druidManaBar
+option UnitFrames.textSize | slider 100 in 50..200 step 10 | part partyFrameText
+option Vendors.buybackOnly | checkbox true | part sellJunk
+option Vendors.funds | dropdown "guildFirst" of guildFirst,guild,own | part repair
+option Vendors.minCost | dropdown "0" of 0,100,1000,10000 | part repair
+option Vendors.repairChat | dropdown "global" of global,off,addon,game | part repair
+option Vendors.repairSkipKey | dropdown "shift" of shift,ctrl,alt,none | part repair
+option Vendors.restockAmmo | checkbox true | part restock
+option Vendors.restockAmmoCount | slider 1000 in 200..4000 step 200 | part restock
+option Vendors.restockChat | dropdown "global" of global,off,addon,game | part restock
+option Vendors.restockLimit | dropdown "100000" of 10000,50000,100000,500000,0 | part restock
+option Vendors.restockReagents | checkbox true | part restock
+option Vendors.restockSkipKey | dropdown "shift" of shift,ctrl,alt,none | part restock
+option Vendors.restockStacks | slider 1 in 1..5 step 1 | part restock
+option Vendors.sellJunkChat | dropdown "global" of global,off,addon,game | part sellJunk
+option Vendors.sellJunkSkipKey | dropdown "shift" of shift,ctrl,alt,none | part sellJunk
+option Waypoints.arriveYards | slider 10 in 5..100 step 5
+option Waypoints.arrow | checkbox true
+option Waypoints.clearOnArrival | checkbox true
+option Waypoints.corpse | checkbox true
+option Waypoints.dismiss | checkbox false
+option Waypoints.dismissFor | slider 5 in 1..31 step 1
+option Waypoints.dismissTooltip | checkbox true
+option Waypoints.eta | checkbox false
+option Waypoints.hideGame | checkbox true
+option Waypoints.markerScale | slider 100 in 50..200 step 10
+option Waypoints.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE
+option Waypoints.quest | checkbox true
+option Waypoints.questName | checkbox true
+option Waypoints.scale | slider 100 in 50..200 step 10
+option Waypoints.smooth | dropdown "global" of global,on,off
+option Waypoints.style | dropdown "arrow" of arrow,world,both
+option Waypoints.way | checkbox true
+option WhisperWindow.alpha | slider 100 in 10..100 step 5
+option WhisperWindow.chatButton | checkbox true
+option WhisperWindow.combatAlpha | slider 40 in 10..100 step 5
+option WhisperWindow.hideInChat | checkbox false
+option WhisperWindow.movingAlpha | slider 60 in 10..100 step 5
+option WhisperWindow.openOnWhisper | checkbox true
+option Windows.addonsListChat | dropdown "global" of global,off,addon,game | part addonsList
+option Windows.area | dropdown "anywhere" of anywhere,title | part movableWindows
+option Windows.dragOpacity | slider 100 in 10..100 step 5 | part movableWindows
+option Windows.enabledFirst | checkbox true | part addonsList
+option Windows.localTime | cvar timeMgrUseLocalTime | part localCalendar
+option Windows.moveKey | dropdown "shift" of shift,ctrl,alt,none | part movableWindows
+option Windows.notes | checkbox true | part addonsList
+option Windows.remember | dropdown "always" of always,session,never | part movableWindows
+option Windows.resetClick | dropdown "right" of right,middle,left,off | part movableWindows
+option Windows.resetKey | dropdown "ctrl" of shift,ctrl,alt,none | part movableWindows
+option Windows.scaleKey | dropdown "ctrl" of shift,ctrl,alt,off | part movableWindows
+option Windows.showSets | checkbox false | part addonsList
+option Windows.ungroup | checkbox false | part addonsList
+option WorldMap.capitalSize | slider 50 in 50..200 step 10 | part pointsOfInterest
+option WorldMap.capitals | dropdown "ours" of ours,blizzard,off | part pointsOfInterest
+option WorldMap.capitalsWorld | checkbox true | part pointsOfInterest
+option WorldMap.chat | dropdown "global" of global,off,addon,game | part pointsOfInterest
+option WorldMap.coordsCursor | cvar worldMapShowCursorCoords | part coordinates
+option WorldMap.coordsOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part coordinates
+option WorldMap.coordsPlayer | cvar worldMapShowPlayerCoords | part coordinates
+option WorldMap.coordsSmooth | dropdown "global" of global,on,off | part coordinates
+option WorldMap.coordsTenths | cvar coordsByTenths | part coordinates
+option WorldMap.corner | dropdown "BOTTOMLEFT" of TOPLEFT,TOP,TOPRIGHT,LEFT,RIGHT,BOTTOMLEFT,BOTTOM,BOTTOMRIGHT | part zoneInfo
+option WorldMap.crossingAlpha | slider 100 in 10..100 step 5 | part pointsOfInterest
+option WorldMap.crossingIcon | dropdown "gold" of gold,green,large | part pointsOfInterest
+option WorldMap.crossingRough | checkbox false | part pointsOfInterest
+option WorldMap.crossingSize | slider 100 in 50..200 step 10 | part pointsOfInterest
+option WorldMap.crossings | checkbox false | part pointsOfInterest
+option WorldMap.detailKey | dropdown "shift" of shift,ctrl,alt | part zoneInfo
+option WorldMap.dungeonMaps | checkbox true | part pointsOfInterest
+option WorldMap.dungeonMapsFirst | dropdown "game" of game,journal | part pointsOfInterest
+option WorldMap.dungeonSize | slider 90 in 50..200 step 10 | part pointsOfInterest
+option WorldMap.dungeons | checkbox true | part pointsOfInterest
+option WorldMap.dungeonsWorld | checkbox true | part pointsOfInterest
+option WorldMap.faction | dropdown "name" of off,name,line | part zoneInfo
+option WorldMap.fadeOpacity | slider 50 in 10..90 step 5
+option WorldMap.fishing | dropdown "known" of always,known,key,off | part zoneInfo
+option WorldMap.flightGray | checkbox false | part pointsOfInterest
+option WorldMap.flightMasters | checkbox true | part pointsOfInterest
+option WorldMap.flightMastersWorld | checkbox false | part pointsOfInterest
+option WorldMap.flightSize | slider 80 in 50..200 step 10 | part pointsOfInterest
+option WorldMap.foldButton | checkbox false | part zoneInfo
+option WorldMap.foldTo | dropdown "title" of title,button | part zoneInfo
+option WorldMap.gameCorpseAlpha | slider 100 in 10..100 step 5 | part gameIcons
+option WorldMap.gameCorpseSize | slider 100 in 50..200 step 10 | part gameIcons
+option WorldMap.gameDungeonAlpha | slider 100 in 10..100 step 5 | part gameIcons
+option WorldMap.gameDungeonSize | slider 100 in 50..200 step 10 | part gameIcons
+option WorldMap.gameFlightAlpha | slider 100 in 10..100 step 5 | part gameIcons
+option WorldMap.gameFlightSize | slider 100 in 50..200 step 10 | part gameIcons
+option WorldMap.gameGiverAlpha | slider 100 in 10..100 step 5 | part gameIcons
+option WorldMap.gameGiverSize | slider 100 in 50..200 step 10 | part gameIcons
+option WorldMap.gameGroupSize | slider 100 in 50..200 step 10 | part gameIcons
+option WorldMap.gamePinAlpha | slider 100 in 10..100 step 5 | part gameIcons
+option WorldMap.gamePinSize | slider 100 in 50..200 step 10 | part gameIcons
+option WorldMap.gamePlayerSize | slider 100 in 50..200 step 10 | part gameIcons
+option WorldMap.gameQuestAlpha | slider 100 in 10..100 step 5 | part gameIcons
+option WorldMap.gameQuestSize | slider 100 in 50..200 step 10 | part gameIcons
+option WorldMap.gameRareAlpha | slider 100 in 10..100 step 5 | part gameIcons
+option WorldMap.gameRareSize | slider 100 in 50..200 step 10 | part gameIcons
+option WorldMap.gameTownAlpha | slider 100 in 10..100 step 5 | part gameIcons
+option WorldMap.gameTownSize | slider 100 in 50..200 step 10 | part gameIcons
+option WorldMap.herbs | dropdown "known" of always,known,key,off | part zoneInfo
+option WorldMap.hideLabel | checkbox true | part zoneInfo
+option WorldMap.hover | checkbox true | part zoneInfo
+option WorldMap.levels | checkbox true | part zoneInfo
+option WorldMap.leyLineIcon | dropdown "portal" of portal,orb | part pointsOfInterest
+option WorldMap.leyLineSize | slider 80 in 50..200 step 10 | part pointsOfInterest
+option WorldMap.leyLines | dropdown "skyborne" of skyborne,everyone,off | part pointsOfInterest
+option WorldMap.leyLinesWorld | checkbox false | part pointsOfInterest
+option WorldMap.mapFade | cvar mapFade
+option WorldMap.minimapInstances | checkbox false | part pointsOfInterest
+option WorldMap.minimapTravel | checkbox false | part pointsOfInterest
+option WorldMap.opacity | slider 80 in 10..100 step 5 | part zoneInfo
+option WorldMap.ore | dropdown "known" of always,known,key,off | part zoneInfo
+option WorldMap.otherFaction | checkbox false | part pointsOfInterest
+option WorldMap.raidSize | slider 80 in 50..200 step 10 | part pointsOfInterest
+option WorldMap.raids | checkbox true | part pointsOfInterest
+option WorldMap.raidsWorld | checkbox true | part pointsOfInterest
+option WorldMap.scale | slider 100 in 70..150 step 10 | part zoneInfo
+option WorldMap.shipSize | slider 80 in 50..200 step 10 | part pointsOfInterest
+option WorldMap.ships | checkbox true | part pointsOfInterest
+option WorldMap.shipsWorld | checkbox false | part pointsOfInterest
+option WorldMap.skinning | dropdown "known" of always,known,key,off | part zoneInfo
+option WorldMap.spiritHealers | checkbox true | part pointsOfInterest
+option WorldMap.spiritHealersWorld | checkbox false | part pointsOfInterest
+option WorldMap.spiritSize | slider 70 in 50..200 step 10 | part pointsOfInterest
+option WorldMap.tint | checkbox true | part unexploredAreas
+option WorldMap.tintColor | dropdown "gray" of gray,blue,gold,green,red,purple,#rrggbb | part unexploredAreas
+option WorldMap.tintStrength | slider 70 in 10..100 step 10 | part unexploredAreas
+option WorldMap.trams | checkbox true | part pointsOfInterest
+option WorldMap.travelClicks | checkbox true | part pointsOfInterest
+option WorldMap.zeppelinSize | slider 80 in 50..200 step 10 | part pointsOfInterest
+option WorldMap.zeppelins | checkbox true | part pointsOfInterest
+option WorldMap.zeppelinsWorld | checkbox false | part pointsOfInterest
+option WorldMap.zoneDungeons | dropdown "always" of always,key,off | part zoneInfo
+option WorldMap.zoneInfoOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part zoneInfo
+option WorldMap.zoneInfoSmooth | dropdown "global" of global,on,off | part zoneInfo
+option XPRepBars.autoWatch | checkbox false | part repText
+option XPRepBars.questBar | checkbox true | part xpText
+option XPRepBars.questColor | checkbox true | part xpText
+option XPRepBars.quests | dropdown "complete" of complete,all,off | part xpText
+option XPRepBars.repAlways | checkbox true | part repText
+option XPRepBars.repClick | checkbox false | part repText
+option XPRepBars.repOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part repText
+option XPRepBars.repPercent | checkbox true | part repText
+option XPRepBars.repRate | checkbox false | part repText
+option XPRepBars.repSmooth | dropdown "global" of global,on,off | part repText
+option XPRepBars.repSolid | checkbox false | part repText
+option XPRepBars.repTooltip | checkbox true | part repText
+option XPRepBars.rested | checkbox true | part xpText
+option XPRepBars.standing | checkbox true | part repText
+option XPRepBars.xpAlways | checkbox true | part xpText
+option XPRepBars.xpOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part xpText
+option XPRepBars.xpPercent | checkbox true | part xpText
+option XPRepBars.xpRate | checkbox false | part xpText
+option XPRepBars.xpSmooth | dropdown "global" of global,on,off | part xpText
+option XPRepBars.xpSolid | checkbox false | part xpText
+option XPRepBars.xpTooltip | checkbox true | part xpText
+part APICompatibility.auctionator | checkbox false
+part APICompatibility.pawn | checkbox false
+part APICompatibility.tomtom | checkbox false
+part ActionBars.colors | checkbox false
+part ActionBars.cooldownNumbers | checkbox false
+part ActionBars.keybindText | checkbox false
+part ActionBars.spellRanks | checkbox true
+part AuctionHouse.auctionPrices | checkbox true
+part AuctionHouse.auctionTotals | checkbox true
+part AuctionHouse.bundleCosts | checkbox true
+part AuctionHouse.crateList | checkbox true
+part AuctionHouse.quickPost | checkbox false
+part AuctionHouse.recipeShopping | checkbox false
+part Bags.autoOpen | checkbox false
+part Bags.autoWeaponBuff | checkbox false
+part Bags.bagSlotCounter | checkbox true
+part Bags.bankSnapshot | checkbox false
+part Bags.comprehendScrolls | checkbox true
+part Bags.easyDelete | checkbox false
+part Bags.junkDelete | checkbox false
+part CharacterWindow.hitCap | checkbox false
+part ChatText.chatFilters | checkbox false
+part ChatText.chatLevels | checkbox false
+part ChatText.chatLinkTooltips | checkbox true
+part ChatText.mentions | checkbox false
+part ChatText.questLinks | checkbox true
+part ChatText.shortChannelNames | checkbox false
+part ChatTools.arrowKeys | checkbox true
+part ChatTools.copy | checkbox true
+part ChatTools.history | checkbox true
+part ChatTools.webLinks | checkbox false
+part ChatWindow.chatBorder | checkbox false
+part ChatWindow.chatFont | checkbox true
+part ChatWindow.chatToggle | checkbox false
+part ChatWindow.combatLog | checkbox false
+part ChatWindow.editBoxOnTop | checkbox false
+part ChatWindow.everyTab | checkbox true
+part ChatWindow.hideButtons | checkbox false
+part ChatWindow.hideTabs | checkbox false
+part ChatWindow.keepVisible | checkbox true
+part ChatWindow.resize | checkbox true
+part ChatWindow.socialButton | checkbox true
+part ChatWindow.undimmedEditBox | checkbox false
+part CompatibleAddons.bagAddons | checkbox true
+part CompatibleAddons.journal | checkbox true
+part CompatibleAddons.levelingBiS | checkbox false
+part CompatibleAddons.openMap | checkbox true
+part CompatibleAddons.polestar | checkbox false
+part CompatibleAddons.questieDB | checkbox true
+part CompatibleAddons.totalRP3 | checkbox true
+part EditMode.dimBoxes | checkbox false
+part EditMode.framerate | checkbox false
+part EditMode.sharedLayout | checkbox false
+part Enchanting.autoConfirm | checkbox false
+part Enchanting.quickDisenchant | checkbox false
+part FishingKey.doubleClick | checkbox true
+part FishingKey.modeKey | checkbox true
+part Gathering.keepTracking | checkbox true
+part Gathering.skillTooltips | checkbox true
+part GearWarnings.durability | checkbox true
+part GearWarnings.lowAmmo | checkbox false
+part GearWarnings.lowReagents | checkbox false
+part HideAndFade.betaFeedback | checkbox false
+part HideAndFade.damageMeter | checkbox false
+part HideAndFade.errorMessages | checkbox false
+part HideAndFade.fadeActionBars | checkbox false
+part HideAndFade.layoutVisibility | checkbox false
+part HideAndFade.menuBars | checkbox false
+part HideAndFade.stanceBar | checkbox false
+part HideAndFade.swingTimer | checkbox false
+part HideAndFade.unitFrames | checkbox false
+part HideAndFade.zoneText | checkbox false
+part Invites.autoDecline | checkbox false
+part Invites.partyInvites | checkbox false
+part Invites.whisperInvite | checkbox false
+part ItemMarks.alreadyKnown | checkbox true
+part ItemMarks.appearanceIcons | checkbox true
+part ItemMarks.bindMarks | checkbox false
+part ItemMarks.disenchantIcons | checkbox false
+part ItemMarks.equipmentSetIcons | checkbox false
+part ItemMarks.itemLevels | checkbox false
+part ItemMarks.unusableTint | checkbox true
+part ItemMarks.upgradeArrows | checkbox false
+part ItemTooltips.craftedCompare | checkbox true
+part ItemTooltips.disenchant | checkbox false
+part ItemTooltips.itemCount | checkbox false
+part ItemTooltips.itemQuests | checkbox true
+part ItemTooltips.newItem | checkbox false
+part ItemTooltips.pairLines | checkbox true
+part ItemTooltips.repairCost | checkbox false
+part ItemTooltips.sellPrice | checkbox true
+part ItemTooltips.shortStats | checkbox true
+part ItemTooltips.statColors | checkbox true
+part Loot.autoRoll | checkbox false
+part Loot.fastLoot | checkbox true
+part Loot.lootLog | checkbox false
+part Loot.lootRolls | checkbox false
+part Macros.restore | checkbox false
+part Macros.smartBuff | checkbox true
+part Mail.bankAlt | checkbox false
+part Mail.expressClicks | checkbox false
+part Mail.recipients | checkbox false
+part Mail.select | checkbox false
+part Mail.summary | checkbox false
+part Minimap.hideButtons | checkbox false
+part Minimap.square | checkbox false
+part Mounts.autoDismount | checkbox true
+part Mounts.mountGear | checkbox false
+part Nameplates.colors | checkbox false
+part Nameplates.comboPoints | checkbox true
+part Nameplates.dungeons | checkbox false
+part Nameplates.highlight | checkbox false
+part Nameplates.npcs | checkbox true
+part Nameplates.players | checkbox true
+part Nameplates.quests | checkbox true
+part Professions.crafting | checkbox true
+part Professions.recipeColors | checkbox true
+part Professions.skillBar | checkbox true
+part Professions.skillUps | checkbox true
+part Professions.unlearnedRecipes | checkbox true
+part QuestDetails.bestQuestReward | checkbox true
+part QuestDetails.foreverIcons | checkbox true
+part QuestDetails.grayIcons | checkbox false
+part QuestDetails.questItemSparkles | checkbox false
+part QuestDetails.questLevels | checkbox true
+part QuestDetails.questReputation | checkbox false
+part QuestGivers.autoGossip | checkbox false
+part QuestGivers.autoQuest | checkbox false
+part QuestPins.objectiveAreas | checkbox false
+part SmallHelpers.autoCompanion | checkbox false
+part SmallHelpers.autoRelease | checkbox false
+part SmallHelpers.autoStow | checkbox true
+part SmallHelpers.followSoundDevice | checkbox true
+part SmallHelpers.skipCinematics | checkbox false
+part SmallHelpers.talentGear | checkbox false
+part Trainers.trainAll | checkbox false
+part Trainers.trainerSpells | checkbox false
+part UnitFrames.classColors | checkbox true
+part UnitFrames.clickCastExceptions | checkbox false
+part UnitFrames.druidManaBar | checkbox true
+part UnitFrames.partyFrameText | checkbox false
+part UnitFrames.portraitDragons | checkbox false
+part Vendors.bulkBuy | checkbox true
+part Vendors.repair | checkbox true
+part Vendors.restock | checkbox false
+part Vendors.sellJunk | checkbox false
+part Vendors.wideWindow | checkbox false
+part Windows.addonsList | checkbox true
+part Windows.localCalendar | checkbox true
+part Windows.macroIconSearch | checkbox true
+part Windows.movableWindows | checkbox false
+part WorldMap.coordinates | checkbox true
+part WorldMap.gameIcons | checkbox false
+part WorldMap.hideFilterReset | checkbox true
+part WorldMap.pointsOfInterest | checkbox true
+part WorldMap.unexploredAreas | checkbox true
+part WorldMap.zoneInfo | checkbox true
+part XPRepBars.repText | checkbox true
+part XPRepBars.xpText | checkbox true
+setting Bags.x | 330
+setting Bags.y | -330
+setting ChatText.mentionWords | ""
+setting CombatAlert.x | 0
+setting CombatAlert.y | 120
+setting CompassBar.x | 0
+setting CompassBar.y | 366
+setting CurrencyBar.x | 977
+setting CurrencyBar.y | -462
+setting EditMode.moved | false
+setting EditMode.x | 0
+setting EditMode.y | 0
+setting FishingKey.x | 0
+setting FishingKey.y | -200
+setting FlightTimer.x | 0
+setting FlightTimer.y | 250
+setting GearWarnings.x | 0
+setting GearWarnings.y | 200
+setting Invites.keyword | ""
+setting Loot.logX | -450
+setting Loot.logY | -60
+setting Loot.rollsX | 0
+setting Loot.rollsY | -170
+setting Macros.smartBuffX | 0
+setting Macros.smartBuffY | -180
+setting QuestItemButton.x | 0
+setting QuestItemButton.y | -150
+setting Waypoints.x | 0
+setting Waypoints.y | 296
+setting WorldMap.folded | false

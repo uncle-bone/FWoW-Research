@@ -1,0 +1,2666 @@
+{
+ "branch": "main",
+ "file_count": 663,
+ "files": {
+  ".editorconfig": {
+   "bytes": 171,
+   "sha256": "a2614748e529b561301064cceff99b1265ed8ae7412d50418f1816e7cfa1aa9f"
+  },
+  ".githooks/pre-commit": {
+   "bytes": 301,
+   "sha256": "0c4d2868aa429209fac7ad032b622f909de27512b78bbf98dc11cf9f0d581cee"
+  },
+  ".github/ISSUE_TEMPLATE/bug_report.yml": {
+   "bytes": 1202,
+   "sha256": "ac0010a43d989ae03d73fd4ef49e1486a79cf702028a12636b9b653a453f8eec"
+  },
+  ".github/ISSUE_TEMPLATE/config.yml": {
+   "bytes": 198,
+   "sha256": "7c6b428b3d03a7d1da393fdfd92a4ae41cfa034a37a11094b05cf004403902f1"
+  },
+  ".github/ISSUE_TEMPLATE/feature_request.yml": {
+   "bytes": 669,
+   "sha256": "38980d51ec2d9c7432fd7cebde305d8046ef2c691e874bb1eb36a0b423105cd6"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 10066,
+   "sha256": "f4ddeb991e3763ddb8a0761444d890fd410fab03ae61e2d39eeb81fecf3e1f3e"
+  },
+  ".github/workflows/table-data.yml": {
+   "bytes": 8214,
+   "sha256": "c125ad449e5f2efcbd99499dfbf6a08703cceb99026751b8b899cc2725d9a9f0"
+  },
+  ".gitignore": {
+   "bytes": 105,
+   "sha256": "ab65e4d19a6a8ca3a99dd082c3c7e7df94d45ae3f311b100ef9f2001ca9c7296"
+  },
+  ".luarc.json": {
+   "bytes": 15623,
+   "sha256": "b672ef01d224df22354975373f9ccd782aa131dd7252587c351a52e8473bd8de"
+  },
+  ".wowluarc.json": {
+   "bytes": 75,
+   "sha256": "48598ebb36d75e2af07f09a084a8b1e35050a4fa45de2b083fac6ebb58329674"
+  },
+  "AGENTS.md": {
+   "bytes": 67009,
+   "sha256": "88b4d82a2483ac6d76ff970aab7bca4eea7871f80be4f83668f5a291fbbb01de"
+  },
+  "CHANGELOG.md": {
+   "bytes": 194451,
+   "sha256": "b0424cda292281528e4fd86ca07cd1910c680bd29e626f2a848c19d4248a1dc1"
+  },
+  "CLAUDE.md": {
+   "bytes": 11,
+   "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  "ForeverPlusPlus/API.lua": {
+   "bytes": 47556,
+   "sha256": "0136e4dfa13a8a2294d01c5847ac7620cb207c1d95482c35ba380ee3128f0ce6"
+  },
+  "ForeverPlusPlus/Bindings.xml": {
+   "bytes": 3709,
+   "sha256": "9f4f96237b96ac3875d4a82c14547b1dcd620a88ea1845f34855d4ca3ecbf38b"
+  },
+  "ForeverPlusPlus/Changelog.lua": {
+   "bytes": 274957,
+   "sha256": "f4d2bdfee9a06f88bba33a9494c38ea0bffe05f1cce66efebde904e37ba6f0a1"
+  },
+  "ForeverPlusPlus/Commands.lua": {
+   "bytes": 16042,
+   "sha256": "ce124d0c744a6cb3f31e3b9ee3d7a95a83c79e69a57868127218624446f736fc"
+  },
+  "ForeverPlusPlus/Core.lua": {
+   "bytes": 71648,
+   "sha256": "e7a1fa7f0ab263144e48f880a96507d073a7e6ed5f045e8f2382693c50dcfc80"
+  },
+  "ForeverPlusPlus/Data/Buffs.lua": {
+   "bytes": 6760,
+   "sha256": "1cdccfe218178158ce5c6cf84621f1ac33765408a3188db1652fbb00d229509c"
+  },
+  "ForeverPlusPlus/Data/HitCaps.lua": {
+   "bytes": 923,
+   "sha256": "d299e7e9a7b2d0793e45c10cdf097ef1e7a4d32b634d6c84d76c1e4986b11374"
+  },
+  "ForeverPlusPlus/Data/Instances.lua": {
+   "bytes": 7825,
+   "sha256": "ee091663e59182cd5ee5361d281fbbd933f206e8b0bdb491a4ca3ec70d316ae0"
+  },
+  "ForeverPlusPlus/Data/Items.lua": {
+   "bytes": 8779,
+   "sha256": "f65cbbc0ff99ae76c023be5b1130a4e349cc63efc39ebc02a80ebea05152bafa"
+  },
+  "ForeverPlusPlus/Data/Overlaps.lua": {
+   "bytes": 10569,
+   "sha256": "55c2dca228208a09adacc0a4c9f8e5fbeb00da895b1ee1aa52afedba7faef02f"
+  },
+  "ForeverPlusPlus/Data/PointsOfInterest.lua": {
+   "bytes": 19599,
+   "sha256": "784e8d78cf0212bcc9e9fdfd010a960e6b586d912766be1faefaf489e21452d7"
+  },
+  "ForeverPlusPlus/Data/Professions.lua": {
+   "bytes": 8114,
+   "sha256": "cbe27d59c6ab8fe9c1d620b0527f92bc63fe48efa6e3ff29ff3b3fae8b39981b"
+  },
+  "ForeverPlusPlus/Data/Spells.lua": {
+   "bytes": 1309,
+   "sha256": "75a7006286a7dc0d962302e890382a5229c1bf52522116765d27b274f5f103de"
+  },
+  "ForeverPlusPlus/Data/Townsfolk.lua": {
+   "bytes": 2631,
+   "sha256": "2f0ba7b253d9cb98aa73eb8123de0ca37d14d4c9c6f60997f9fdb286892c6cba"
+  },
+  "ForeverPlusPlus/Data/TrainerSpells.lua": {
+   "bytes": 13338,
+   "sha256": "0e40bcd29277cf422a294cd3c96123cd73ea7072ad164a125649e15c2878094c"
+  },
+  "ForeverPlusPlus/Data/ZoneCrossings.lua": {
+   "bytes": 5411,
+   "sha256": "79a89b3c876889ca660bac42fd074da10121415f564f10bb94d42bbd6439498d"
+  },
+  "ForeverPlusPlus/Data/ZoneInfo.lua": {
+   "bytes": 10939,
+   "sha256": "50ec9d1d2e52d0f269ffd8486888dee36d97975864af9165f48f2bb45c48445a"
+  },
+  "ForeverPlusPlus/ForeverPlusPlus.toc": {
+   "bytes": 15252,
+   "sha256": "74fac0e04661f472984b7ad1f46294a92a53fc22597ff21fe755d14b30de7b37"
+  },
+  "ForeverPlusPlus/Init.lua": {
+   "bytes": 540,
+   "sha256": "57821e999e7ee071a9e610efcb7a0d9fc8b9eae775d3d10e7b8f6292a0e43c40"
+  },
+  "ForeverPlusPlus/Lib/ActionButtons.lua": {
+   "bytes": 14677,
+   "sha256": "af7309bcb307d44159eb50471dc34fe24d63294ab772145e694acfb52c015d66"
+  },
+  "ForeverPlusPlus/Lib/AddOns.lua": {
+   "bytes": 4266,
+   "sha256": "2293c5bf8f2cb5e71e895d014be3462005d26789b3cacc9197baafc71940f269"
+  },
+  "ForeverPlusPlus/Lib/Ammo.lua": {
+   "bytes": 7534,
+   "sha256": "c0ae83cd3f441e0e819096a644ebc8f3382be8547c5d5c8b97a729b158152165"
+  },
+  "ForeverPlusPlus/Lib/Arrival.lua": {
+   "bytes": 5976,
+   "sha256": "eb5cf9882794dd1f51fdc275058edcd63ebd070d46c938e23c994f50006d8f45"
+  },
+  "ForeverPlusPlus/Lib/AuctionPanel.lua": {
+   "bytes": 16711,
+   "sha256": "dffd35cc35eb544d83fcf714d5708d20e622c7e42d5727ef56ab12054d89e81b"
+  },
+  "ForeverPlusPlus/Lib/AuctionSearch.lua": {
+   "bytes": 17489,
+   "sha256": "625cb2e34e262bbb8230fcced949703cbc75695ad7a7c2d530ecd6b30726806b"
+  },
+  "ForeverPlusPlus/Lib/BagAddons.lua": {
+   "bytes": 21527,
+   "sha256": "1bec009baf49012df85c7fba07d7a6b7e92b611c7da4e1ac356cd0535a46f9fa"
+  },
+  "ForeverPlusPlus/Lib/BagClicks.lua": {
+   "bytes": 13522,
+   "sha256": "31d13ac56523eb189fd688f7c95148e653dd73473ee8cf7b6fe7b5590bd0cce6"
+  },
+  "ForeverPlusPlus/Lib/Bags.lua": {
+   "bytes": 10099,
+   "sha256": "d2effc8ac49e2e444d86da70c3207b9771fd9def5a07e2aaeb41939742aea5ac"
+  },
+  "ForeverPlusPlus/Lib/CVars.lua": {
+   "bytes": 15569,
+   "sha256": "1d032653104cce2df6edf8fe21017496c6176d75d118978b9cfa9f773ffe5410"
+  },
+  "ForeverPlusPlus/Lib/Characters.lua": {
+   "bytes": 28854,
+   "sha256": "331f712883d17c6e03aaaf67c124c6f549c2e30cc330c68eb6516c9d8534bdb5"
+  },
+  "ForeverPlusPlus/Lib/Chat.lua": {
+   "bytes": 52135,
+   "sha256": "82170d1e91de85398188d34448830d843d48fbe3cd636be6d87c5cabc6c7a98d"
+  },
+  "ForeverPlusPlus/Lib/Colors.lua": {
+   "bytes": 16751,
+   "sha256": "0700b165bc100678f3d978614148ae7efa7708f8545195712dfdc419f9d7909b"
+  },
+  "ForeverPlusPlus/Lib/Confirm.lua": {
+   "bytes": 16822,
+   "sha256": "d2dbf03b8635a3226d57d910815836042a2957867cea90b5526e4b0fa93edfff"
+  },
+  "ForeverPlusPlus/Lib/Consumables.lua": {
+   "bytes": 20276,
+   "sha256": "8d8f71f459f47be2af64bbc2f7904d938aabef1e1e6037bbf295e89fd40f039c"
+  },
+  "ForeverPlusPlus/Lib/Cooldowns.lua": {
+   "bytes": 5827,
+   "sha256": "dfcf99b5869b3d775bf76a4e14731b678fb6138f773d46ccdba1a8db1ebb5b33"
+  },
+  "ForeverPlusPlus/Lib/Disenchant.lua": {
+   "bytes": 15071,
+   "sha256": "1d89edc3caed187c4d619f5cee3bf308e2e58470bad26db70cd6823664f07da9"
+  },
+  "ForeverPlusPlus/Lib/DungeonMaps.lua": {
+   "bytes": 16058,
+   "sha256": "9c15bce3b0b994a98c4a91108a913d5ebaf245333de209cf7ab40b0c22421f6c"
+  },
+  "ForeverPlusPlus/Lib/Durability.lua": {
+   "bytes": 3058,
+   "sha256": "a38d19dba646c2020c545811001b13f86e58fd7ec7365dd0dbd73689013ea886"
+  },
+  "ForeverPlusPlus/Lib/EditMode.lua": {
+   "bytes": 53038,
+   "sha256": "ecd988ecd79759ba4f983462a236b179960886644e460d1cdc20cf5978f91828"
+  },
+  "ForeverPlusPlus/Lib/Equipment.lua": {
+   "bytes": 37357,
+   "sha256": "025e096970b22bd379d04ae084d4f79e15a82e12e4aece82fcdf5a0c071d64d9"
+  },
+  "ForeverPlusPlus/Lib/Errors.lua": {
+   "bytes": 4863,
+   "sha256": "6439be56f8041be457fb744885db567277dcd367ac7f635bd95fa8fa67d92b05"
+  },
+  "ForeverPlusPlus/Lib/FishingSound.lua": {
+   "bytes": 4552,
+   "sha256": "8b5341068a23e9cb14892f15bbc34339fb3c20d6f424106ad969b385169fda31"
+  },
+  "ForeverPlusPlus/Lib/Fonts.lua": {
+   "bytes": 15383,
+   "sha256": "81463e4dcab512fa0909eaf6c16a6a6eb519413dc11c47b07c9e2af49575992d"
+  },
+  "ForeverPlusPlus/Lib/Frames.lua": {
+   "bytes": 42038,
+   "sha256": "628cf3492db147d04719cb018f68d94d3e713a766dfc68d5839f13793c354ede"
+  },
+  "ForeverPlusPlus/Lib/FriendlyPlates.lua": {
+   "bytes": 41491,
+   "sha256": "37d6a6eb04581b0408efab3960da1fc5104e7f98ffae6fa339f069d0171ca8b3"
+  },
+  "ForeverPlusPlus/Lib/GameData.lua": {
+   "bytes": 11353,
+   "sha256": "5e5e18697c7b58441803a1403c7917c67dc2f97c04dde0b17f9e19f3aa08ae98"
+  },
+  "ForeverPlusPlus/Lib/GameToggles.lua": {
+   "bytes": 8464,
+   "sha256": "9ee76fe6db5d10a02d456130d4eab563b27084ff9b5539dc373fa8d7e6c7b17c"
+  },
+  "ForeverPlusPlus/Lib/Gamepad.lua": {
+   "bytes": 7018,
+   "sha256": "168ff48a6ebe04b3c4074d8426779c4ad8edf3c2f372ddd556ed6d46b1d4b451"
+  },
+  "ForeverPlusPlus/Lib/Gathering.lua": {
+   "bytes": 37304,
+   "sha256": "39951023df8c4c3f1bd4d49a14c981ce00c063827ee0f6ce9a164e2f8d7bf0d8"
+  },
+  "ForeverPlusPlus/Lib/Generated/BuffItems.lua": {
+   "bytes": 5619,
+   "sha256": "0aa383b7415f0868f93a19db5fe595741b736d2c18fce14c6f51af05c1b8bb7e"
+  },
+  "ForeverPlusPlus/Lib/Generated/ClassSpells.lua": {
+   "bytes": 91855,
+   "sha256": "d8abd7c264d4fb1bcadd2b006813935f690135db0e85f76ef8c64ca1aa5a0817"
+  },
+  "ForeverPlusPlus/Lib/Generated/ComprehendScrolls.lua": {
+   "bytes": 1114,
+   "sha256": "7d2b838deb7e7caaf020f5ae3a5c42e5c7b06d835941efe90e3bc33c43d937e4"
+  },
+  "ForeverPlusPlus/Lib/Generated/DisenchantBrackets.lua": {
+   "bytes": 2556,
+   "sha256": "0b5d543f9e6a92e4f4c0a4822789bd2d7c300f0ce4d87e2808b032029cc58254"
+  },
+  "ForeverPlusPlus/Lib/Generated/ExplorableMaps.lua": {
+   "bytes": 2371,
+   "sha256": "a85496a7c4dfa6e7fb38c6b585e3f6b67d069cc4218a018c36e792ad6ef260fa"
+  },
+  "ForeverPlusPlus/Lib/Generated/InstanceLevels.lua": {
+   "bytes": 1607,
+   "sha256": "0155fd816c39d01d1aeba4b31dd5fc6d6943849e16b2eef2d5d5c960c6cfbb4d"
+  },
+  "ForeverPlusPlus/Lib/Generated/LockboxSkills.lua": {
+   "bytes": 1380,
+   "sha256": "791209031c700f0b6bf10af4976c0686b4ac8039d4acab09dd2e263f3dc436b1"
+  },
+  "ForeverPlusPlus/Lib/Generated/NewItems.lua": {
+   "bytes": 49465,
+   "sha256": "ff715e3c1eb88a0351ba4fe6af9aecf8ef5893d782b68e8a1462e4f4395d9a1e"
+  },
+  "ForeverPlusPlus/Lib/Generated/RecipeKinds.lua": {
+   "bytes": 32425,
+   "sha256": "2fd1ffb22acaaba1bd759de91417ccd2cbcd0ad6957418a9d55d096b55d73a9a"
+  },
+  "ForeverPlusPlus/Lib/Generated/Restores.lua": {
+   "bytes": 12530,
+   "sha256": "f1c93da61acabca43a6197b60d4dec6657bb252f417932c9dc2290d6cfefceb5"
+  },
+  "ForeverPlusPlus/Lib/Generated/TaxiRoutes.lua": {
+   "bytes": 35042,
+   "sha256": "e55c3861388a8665cab77830648634c30b23297fd2448373f74edfcebb9c16e7"
+  },
+  "ForeverPlusPlus/Lib/Generated/WeaponBuffs.lua": {
+   "bytes": 4177,
+   "sha256": "73c6b31aac6cbf8f58296e7e50abc007f2c10572ccb04944e325b29c6344bebc"
+  },
+  "ForeverPlusPlus/Lib/Generated/WellFed.lua": {
+   "bytes": 6744,
+   "sha256": "df9ef56d99692bcc0ce87eed31b28016f420f74129dc50c052053896cef2c000"
+  },
+  "ForeverPlusPlus/Lib/Generated/ZoneCrossings.lua": {
+   "bytes": 14287,
+   "sha256": "882f9b74b1021db33928ddd6cd1748ae626b75ca89154e7f871ebbecf8e4d265"
+  },
+  "ForeverPlusPlus/Lib/GroupInvites.lua": {
+   "bytes": 8961,
+   "sha256": "b5eddc667b6ede72ba086b9e9652f1deaff37e17c01a1ac5b5d12c5ff278f056"
+  },
+  "ForeverPlusPlus/Lib/HitCap.lua": {
+   "bytes": 8720,
+   "sha256": "70494e88d0aabe515b99b5ecff846ab3c85e5436a4b7bb8e65f03f472c948663"
+  },
+  "ForeverPlusPlus/Lib/IconStyle.lua": {
+   "bytes": 15196,
+   "sha256": "db6e3335313c719f684a94c4758e804843389c1e213fc1f9e8c9cc6b2076b714"
+  },
+  "ForeverPlusPlus/Lib/Inspect.lua": {
+   "bytes": 13731,
+   "sha256": "165233dfcb038a911c89e5922ee20d5cfaeccf761fb025a9ea609b635aab723b"
+  },
+  "ForeverPlusPlus/Lib/Instances.lua": {
+   "bytes": 9817,
+   "sha256": "ef5872432976d5e3f94467934e5dbb9d2e1cf649def257a6a6d161a103eb557f"
+  },
+  "ForeverPlusPlus/Lib/ItemButtons.lua": {
+   "bytes": 60911,
+   "sha256": "bab3b6691f6204275aac960e24e13db7e87c32bf27aa333080f3aac4a695e988"
+  },
+  "ForeverPlusPlus/Lib/ItemStats.lua": {
+   "bytes": 44180,
+   "sha256": "cc49fc8693cc47cb68d5d3da8909a29b2b98bb759e03144dfffe354ddbe7dd3c"
+  },
+  "ForeverPlusPlus/Lib/ItemTooltip.lua": {
+   "bytes": 23639,
+   "sha256": "028ecafa4ee445d41179fb5a20beb8c5425b5e10277d3d4b8b3787135d57ca6b"
+  },
+  "ForeverPlusPlus/Lib/Keys.lua": {
+   "bytes": 10043,
+   "sha256": "d5c87a7cea80dfd54168785d0be751caaa1ab53a19d80ca2d021f3be17972de6"
+  },
+  "ForeverPlusPlus/Lib/LevelingBiS.lua": {
+   "bytes": 7706,
+   "sha256": "d440d21a2a77e7fb17d689fdfe3c15e78400cee25bfd3dc84b464a594ba07ac4"
+  },
+  "ForeverPlusPlus/Lib/Loot.lua": {
+   "bytes": 10990,
+   "sha256": "c52b50a14229c974f67576f8abbbc863bc0a1a37aa25fb0326ed14c19a56a6d5"
+  },
+  "ForeverPlusPlus/Lib/MapPins.lua": {
+   "bytes": 37518,
+   "sha256": "fda13730ca29c8de61f95dff5a2328773aaf0776261afe74fd10e240565e6515"
+  },
+  "ForeverPlusPlus/Lib/MapTooltip.lua": {
+   "bytes": 4389,
+   "sha256": "e96883efe2cee311f9e397da3625f6be8c5a529af083fbf0ea561faf6d406a4f"
+  },
+  "ForeverPlusPlus/Lib/Menus.lua": {
+   "bytes": 18576,
+   "sha256": "1a03131b355e9d91acb101af6d170f788d6102797f096fb3e123eed11ec373af"
+  },
+  "ForeverPlusPlus/Lib/MinimapPins.lua": {
+   "bytes": 24487,
+   "sha256": "0e991997d2a7968a9c5cb669af44b08a14c502c3b74c038fabb4cd40dd343ded"
+  },
+  "ForeverPlusPlus/Lib/Money.lua": {
+   "bytes": 1186,
+   "sha256": "baa2b6470dba5b92cafb6c43e22fe1d5a723bce03a31ef03f4041684a970e905"
+  },
+  "ForeverPlusPlus/Lib/Nameplates.lua": {
+   "bytes": 10508,
+   "sha256": "3738a262fd14f85963343c5641f7c8ebe8728dec7f1a46097d45a0264498a276"
+  },
+  "ForeverPlusPlus/Lib/NewItems.lua": {
+   "bytes": 1290,
+   "sha256": "ba47e65ccce76428aa2029fa22f69ebb84a74ce25d590f85c5556a30e1088e78"
+  },
+  "ForeverPlusPlus/Lib/Options.lua": {
+   "bytes": 6959,
+   "sha256": "37e390128fd63dfa6ac43b32f5e8b25e12601e0c1414ec62af81ebfa71601cfa"
+  },
+  "ForeverPlusPlus/Lib/OtherAddons.lua": {
+   "bytes": 6580,
+   "sha256": "b9cad59ed4da85493940eba720c7ac67e5640dd5b875156cecb3bea6907a397c"
+  },
+  "ForeverPlusPlus/Lib/PlateLabel.lua": {
+   "bytes": 40305,
+   "sha256": "0f0142c9672dc834a88ef5ec2c4fc4766cab19f3ef12872963132748d9e2984f"
+  },
+  "ForeverPlusPlus/Lib/Players.lua": {
+   "bytes": 38077,
+   "sha256": "385bdbfa308cd2ad9d69a4fe0e00ac53e98e739039d42f896333ba6ace5e6eb3"
+  },
+  "ForeverPlusPlus/Lib/Plugins.lua": {
+   "bytes": 56671,
+   "sha256": "889675a4ddc8ed4a5b067abe1e14e00d001452b9c608de2b3cdde39a587dc871"
+  },
+  "ForeverPlusPlus/Lib/Presets.lua": {
+   "bytes": 11867,
+   "sha256": "8c5d806b1f0769bbab8c9cfd7b3a529ecad3057d91973ce2f31d01f0f2728415"
+  },
+  "ForeverPlusPlus/Lib/PreviewBars.lua": {
+   "bytes": 16582,
+   "sha256": "0f3fed1fb70f60085f86c244c22df7325bf7e14dc79f2b568a522b8d07da4b30"
+  },
+  "ForeverPlusPlus/Lib/PreviewChat.lua": {
+   "bytes": 24460,
+   "sha256": "7f87ccef06c73f0df6b97c5cd107417721b3833904778fd305da9ab80c25bbe9"
+  },
+  "ForeverPlusPlus/Lib/PreviewMap.lua": {
+   "bytes": 13770,
+   "sha256": "056ebc04cc89a4be3bfa1a5ef0f1cade69de0e65f52f2993a51d019df89f67a5"
+  },
+  "ForeverPlusPlus/Lib/PreviewMinimap.lua": {
+   "bytes": 15670,
+   "sha256": "c0cc2bb1a3d57e65d62c944a21ebae84c1e489b7c4cdc7d678f13f1d508f1be8"
+  },
+  "ForeverPlusPlus/Lib/PreviewScreen.lua": {
+   "bytes": 15345,
+   "sha256": "bb198f3f2cf9eccf6a2d4e69619c288dfd1bfd1d1b67f64ffe8f1483e0b1e3d8"
+  },
+  "ForeverPlusPlus/Lib/PreviewStatus.lua": {
+   "bytes": 8383,
+   "sha256": "d5e2935f535d7dd95752f059aef9e7fbf3d7e572a7534e3a8dd852be2d2ee526"
+  },
+  "ForeverPlusPlus/Lib/PreviewTooltip.lua": {
+   "bytes": 13604,
+   "sha256": "2f067bb1fc1a3b11610548a9542b408e2c15cd70f8e211a887ef370672e34df5"
+  },
+  "ForeverPlusPlus/Lib/PreviewTracker.lua": {
+   "bytes": 12686,
+   "sha256": "0f30c8b6a9fd90615c1cff61fba0daed8ea270c422d8bb17e3c63d2bae4d0431"
+  },
+  "ForeverPlusPlus/Lib/PreviewUnits.lua": {
+   "bytes": 34151,
+   "sha256": "23dc7c2b9a57ddf63b065496c996f1c2aae209886ca0bdf299cf1b42e06997d8"
+  },
+  "ForeverPlusPlus/Lib/PreviewWindow.lua": {
+   "bytes": 21038,
+   "sha256": "8ec6dfe779024c7cfc959f9c14efa1cc142518b6fc53f09998970d5e5495e40e"
+  },
+  "ForeverPlusPlus/Lib/Previews.lua": {
+   "bytes": 52310,
+   "sha256": "7045b83514fe71a6acda53fee79fb91b875eed9ad8fd0de1be452fa7575c2c22"
+  },
+  "ForeverPlusPlus/Lib/Prices.lua": {
+   "bytes": 17622,
+   "sha256": "889394b801ba593543150464e01a8e7eb29f89a541f7788c370cea28be25d85d"
+  },
+  "ForeverPlusPlus/Lib/Professions.lua": {
+   "bytes": 60662,
+   "sha256": "d42d6c5994d8510fee690b671bf7e0c08c5160a57d2b33483f0592049f087cb4"
+  },
+  "ForeverPlusPlus/Lib/ProfileShare.lua": {
+   "bytes": 15662,
+   "sha256": "b32c0f4f6f19e72d30ef224270d429ee18a2db853e407800081f1efcf859ad3d"
+  },
+  "ForeverPlusPlus/Lib/Profiler.lua": {
+   "bytes": 15694,
+   "sha256": "77327bf842afca691b587cdbd7d2e18e0d722c6b1ccf3e66c6f9d4779d084340"
+  },
+  "ForeverPlusPlus/Lib/Profiles.lua": {
+   "bytes": 25791,
+   "sha256": "443b86205bccc435ef785bdcc4e52fbd9b9ea6741880b2605766d80cd72b675e"
+  },
+  "ForeverPlusPlus/Lib/Providers.lua": {
+   "bytes": 1637,
+   "sha256": "a5415f1e754636c631e59c56c80e88cb61ea1d4361d6f0dd02cc10f05730a6f1"
+  },
+  "ForeverPlusPlus/Lib/QuestieDB.lua": {
+   "bytes": 62372,
+   "sha256": "275554acdcd0c3aa010623ffe71ec5a9b4511fcbdc9585cdfaa36d07e6368caa"
+  },
+  "ForeverPlusPlus/Lib/Quests.lua": {
+   "bytes": 9912,
+   "sha256": "1c7362026af3e8b532bab8ef979aff99fb9e70ba3c3c94e641a3abe9146c7915"
+  },
+  "ForeverPlusPlus/Lib/Reagents.lua": {
+   "bytes": 6489,
+   "sha256": "8f59be8a648612b5e2da293955f86ab017867812b6eb52764e1d998b481c1208"
+  },
+  "ForeverPlusPlus/Lib/RealmTime.lua": {
+   "bytes": 4155,
+   "sha256": "05c5386f9f861a95e91d502efe28064054896ff82926ff93621244c121c620bf"
+  },
+  "ForeverPlusPlus/Lib/Secret.lua": {
+   "bytes": 6537,
+   "sha256": "3d7b99005e465bddfbdb7e620dd01e423af2a816067896852fa9cc1851fa2b76"
+  },
+  "ForeverPlusPlus/Lib/SettingsKit.lua": {
+   "bytes": 35339,
+   "sha256": "eca8942cc1bb479d209676fb560b24bac80ea97cc17ab40ae755ebc2bd696cdd"
+  },
+  "ForeverPlusPlus/Lib/Slash.lua": {
+   "bytes": 3693,
+   "sha256": "c996a244673d2623096426e090eb81fffdea2237381d2a874adb2d296b45459c"
+  },
+  "ForeverPlusPlus/Lib/Sounds.lua": {
+   "bytes": 5170,
+   "sha256": "adf00e27ce3011d18f9054489d58c663f641cff2cabf6b4ea2346ca14ed59380"
+  },
+  "ForeverPlusPlus/Lib/Spellbook.lua": {
+   "bytes": 4180,
+   "sha256": "6ab7b8ed527c59670f166cce783bd017f1b5f466d6ed8cd438774d45f9acbba8"
+  },
+  "ForeverPlusPlus/Lib/StandIns.lua": {
+   "bytes": 8314,
+   "sha256": "bd682f7a1b47de5efe1c7a83f35cfec415f056711043ff66ddb8d05f3a248bbf"
+  },
+  "ForeverPlusPlus/Lib/StatusBars.lua": {
+   "bytes": 11916,
+   "sha256": "5317b232cc87e121e1ff43a2656e32ec191e134f96755c48bded354c58cfce08"
+  },
+  "ForeverPlusPlus/Lib/Store.lua": {
+   "bytes": 46084,
+   "sha256": "2169566b5b000cd95166c8d1e5a48093cf008f766e1422bbb2694fc9b8edda66"
+  },
+  "ForeverPlusPlus/Lib/Taint.lua": {
+   "bytes": 6709,
+   "sha256": "381c39d286d8f7b469430e8901c5399f4712e6dc454320242b93ac68e5fcac02"
+  },
+  "ForeverPlusPlus/Lib/TalentPlan.lua": {
+   "bytes": 27563,
+   "sha256": "09b7449dade0c9e7b5bc2232685c03080716f424498495e768897ca65983e117"
+  },
+  "ForeverPlusPlus/Lib/Talents.lua": {
+   "bytes": 4878,
+   "sha256": "7e8f9910408db3c3670278527cf9bf6da23e74526238cc8e424918ee8a38500a"
+  },
+  "ForeverPlusPlus/Lib/Taxi.lua": {
+   "bytes": 5675,
+   "sha256": "2ff36a23ce090b8e3fa7d3f8e9c3cd9b6dd472c474b21db469143a964a3a5522"
+  },
+  "ForeverPlusPlus/Lib/Text.lua": {
+   "bytes": 16456,
+   "sha256": "e1905f9c64b04a2248fe3e7c060074d0f51c758920d28426a42ddeb3b2219ced"
+  },
+  "ForeverPlusPlus/Lib/TrainerSpells.lua": {
+   "bytes": 11019,
+   "sha256": "0ebbfd45d167404ab338f9e942da938fa45f46a7a19b8ccc728a5da0ad39060a"
+  },
+  "ForeverPlusPlus/Lib/Units.lua": {
+   "bytes": 14229,
+   "sha256": "c69236cfe80245ef5d2a7241d0c6333bfca3c842170243e473efe6faa5654f02"
+  },
+  "ForeverPlusPlus/Lib/WorldMap.lua": {
+   "bytes": 37656,
+   "sha256": "0f59d3bb212b1ea5368eaacdc0ef0031cf61aa941afe11903194633186eda89a"
+  },
+  "ForeverPlusPlus/Locales/Game.lua": {
+   "bytes": 9468,
+   "sha256": "37c16daca0f159262a551036df764fb5f4b94dce6732377ac11fb36191667b0b"
+  },
+  "ForeverPlusPlus/Locales/deDE/Automation.lua": {
+   "bytes": 34567,
+   "sha256": "324e28fa04f4f87644bfd2794574127c76577c82d050c22646afd5acdbe2b210"
+  },
+  "ForeverPlusPlus/Locales/deDE/Character.lua": {
+   "bytes": 49976,
+   "sha256": "0fea03ed505caeabfa610bb22326a6ae5575a918b638fe4657d2f535c4db004b"
+  },
+  "ForeverPlusPlus/Locales/deDE/Chat.lua": {
+   "bytes": 25100,
+   "sha256": "3dc281cb926a316a9dc517e4a512a784cd7676de0ccec42d46d70ec658079bce"
+  },
+  "ForeverPlusPlus/Locales/deDE/Core.lua": {
+   "bytes": 33286,
+   "sha256": "67f1b95db5a52c3fe1d3db5092e0c13ad18e0d31f082909a21f4851605f05688"
+  },
+  "ForeverPlusPlus/Locales/deDE/Interface.lua": {
+   "bytes": 38904,
+   "sha256": "56462fc0a6f250384c823a7101c6476e5f31e94b0efb9155030226d541a684c6"
+  },
+  "ForeverPlusPlus/Locales/deDE/Items.lua": {
+   "bytes": 76399,
+   "sha256": "d554a5d505e1ecac30aeca4f96cf3bcaff68cf100786386763662ab7512b4417"
+  },
+  "ForeverPlusPlus/Locales/deDE/Map.lua": {
+   "bytes": 50412,
+   "sha256": "86d1bf81d713736e8c406d503291e8ae7ca42a2db8bd0828eaabc2ae6c976066"
+  },
+  "ForeverPlusPlus/Locales/deDE/Places.lua": {
+   "bytes": 2998,
+   "sha256": "b48d8d23d8bc20ac533a846cfce635567fe822a5eae015117390cbb755aa4314"
+  },
+  "ForeverPlusPlus/Locales/deDE/Quests.lua": {
+   "bytes": 37771,
+   "sha256": "a835adc6d09932b3fb11104194b882b58e74ba507e46e51298a0be9a89f1d2dc"
+  },
+  "ForeverPlusPlus/Locales/deDE/System.lua": {
+   "bytes": 23872,
+   "sha256": "561961a3520ead090aa18aaec542d596f5fad724d62bad6e782ddebfb375bdc9"
+  },
+  "ForeverPlusPlus/Locales/deDE/Tools.lua": {
+   "bytes": 18369,
+   "sha256": "442597788d53756a5141ac87cd9a8dcc7642c2263cb514c72ef48f9648a8df33"
+  },
+  "ForeverPlusPlus/Locales/deDE/Units.lua": {
+   "bytes": 35360,
+   "sha256": "9384923eb881786f59a12be4aae2da7f12e528f2b2ba498f1b5acafddf8e08e3"
+  },
+  "ForeverPlusPlus/Locales/enUS/Automation.lua": {
+   "bytes": 35140,
+   "sha256": "310eeb938775296d29b2b28f8220821e797a6c4610bc09ede94e6b1b86874539"
+  },
+  "ForeverPlusPlus/Locales/enUS/Character.lua": {
+   "bytes": 51337,
+   "sha256": "ba1808a504fd2702fdec4acd83215448d34f557a824fd86f702cef9c977a5f4f"
+  },
+  "ForeverPlusPlus/Locales/enUS/Chat.lua": {
+   "bytes": 23340,
+   "sha256": "8958e7e7f62c160ddf53254dece5f03febd3661b40370019ae8f3ec9f2ae4f65"
+  },
+  "ForeverPlusPlus/Locales/enUS/Core.lua": {
+   "bytes": 39380,
+   "sha256": "8c3767f00fe8f17c898c6e24ebe4dc516eea8e92748dd9e8d0ec5f5823101c10"
+  },
+  "ForeverPlusPlus/Locales/enUS/Interface.lua": {
+   "bytes": 36924,
+   "sha256": "f311252920668cff66b7fd6c6367e2febc8234746016518cdca17ff129d2584f"
+  },
+  "ForeverPlusPlus/Locales/enUS/Items.lua": {
+   "bytes": 72450,
+   "sha256": "a2e4038f36c32ea359ad9d1405e68b8e1bbe03b59215e7e70f2408f01ee99b72"
+  },
+  "ForeverPlusPlus/Locales/enUS/Map.lua": {
+   "bytes": 50748,
+   "sha256": "065496e4157926648fb06fc7035a25018556130935e2221c60f460047f9c0255"
+  },
+  "ForeverPlusPlus/Locales/enUS/Quests.lua": {
+   "bytes": 36574,
+   "sha256": "19b335797c7ba14f237c29578d31dafbb5950579835c66d727c418cbe96b8ea3"
+  },
+  "ForeverPlusPlus/Locales/enUS/System.lua": {
+   "bytes": 23871,
+   "sha256": "7bbf6f9aedbb31938858c9a52cc6731e675238106c3b960fdc8b0981d05e657f"
+  },
+  "ForeverPlusPlus/Locales/enUS/Tools.lua": {
+   "bytes": 26876,
+   "sha256": "7b0fc473d672918a1a9cd9a13ef6a46c5d0c6baddfdd3f803944cf514eb37aa6"
+  },
+  "ForeverPlusPlus/Locales/enUS/Units.lua": {
+   "bytes": 35752,
+   "sha256": "810daac7417245db1ec5f74eafd1b32525a0fd8250af4a7970e5492fa9283946"
+  },
+  "ForeverPlusPlus/Locales/koKR/Automation.lua": {
+   "bytes": 35077,
+   "sha256": "21bc85e4e47b3fb35d1fbd0f95020665e731e8600304e63a2f34b226ac04c243"
+  },
+  "ForeverPlusPlus/Locales/koKR/Character.lua": {
+   "bytes": 51829,
+   "sha256": "311e0d214a557bd2d17dfc7cc81e8be73c2f15f52a08a22e97416ec9c63f91f5"
+  },
+  "ForeverPlusPlus/Locales/koKR/Chat.lua": {
+   "bytes": 25830,
+   "sha256": "3071af38847905a61e4f544d3dfa072c9227f5eb96d7b1936efbae7f35d75426"
+  },
+  "ForeverPlusPlus/Locales/koKR/Core.lua": {
+   "bytes": 34543,
+   "sha256": "b485b8de46023012e8aa778de4e1be520f8e1ea80796966419be1ceb820e13a3"
+  },
+  "ForeverPlusPlus/Locales/koKR/Interface.lua": {
+   "bytes": 39469,
+   "sha256": "30c90af12f9e0326c7b08df33dcc6e771632d3e7f8cedc2a39eb609411332aca"
+  },
+  "ForeverPlusPlus/Locales/koKR/Items.lua": {
+   "bytes": 77521,
+   "sha256": "4d015150dc809fefaff0f5c3354c763ed75a60b358b9b4f65127d3d6eb8605b7"
+  },
+  "ForeverPlusPlus/Locales/koKR/Map.lua": {
+   "bytes": 51987,
+   "sha256": "93a2a7398a01e5b83865ffbe072e5849fb5f935efc07acc8a06ef4868c398cad"
+  },
+  "ForeverPlusPlus/Locales/koKR/Places.lua": {
+   "bytes": 3196,
+   "sha256": "e0e47c4a56be495df07068fc3a20e74637aa1c46ee3d6d16c36eb36ef35c1b41"
+  },
+  "ForeverPlusPlus/Locales/koKR/Quests.lua": {
+   "bytes": 38514,
+   "sha256": "0023bc932db0be159eebfb2726cabebc77a1f013f5cab087fa06b282a2fac2c6"
+  },
+  "ForeverPlusPlus/Locales/koKR/System.lua": {
+   "bytes": 24624,
+   "sha256": "95da71d008eae204b7cda69d92b12b65c49e65c5dcc0c164d5a5d9c3416b0cd8"
+  },
+  "ForeverPlusPlus/Locales/koKR/Tools.lua": {
+   "bytes": 18705,
+   "sha256": "3a2dfd2fb1d7599f0d49d719ec3151cb3fabe9f793ba70df594e5635b73bd755"
+  },
+  "ForeverPlusPlus/Locales/koKR/Units.lua": {
+   "bytes": 36693,
+   "sha256": "ce0f8b0d8be2ea97a73a00cbbc59703a0188ca938aa36317cc7781fe165a39ce"
+  },
+  "ForeverPlusPlus/Locales/ruRU/Automation.lua": {
+   "bytes": 48516,
+   "sha256": "28347c37af966d2c5872700aa1a8a4b33481c7d03128038025c49af3ce837c69"
+  },
+  "ForeverPlusPlus/Locales/ruRU/Character.lua": {
+   "bytes": 71028,
+   "sha256": "4a3bdcfbec2b34c9e66d426a3665090d3bdf30d8cab75a6a053b39b4044c5dad"
+  },
+  "ForeverPlusPlus/Locales/ruRU/Chat.lua": {
+   "bytes": 33701,
+   "sha256": "8dc5a6375c75ba1eca65c8fd8ab9280378e3150cdd2a630f220262781f86cb9f"
+  },
+  "ForeverPlusPlus/Locales/ruRU/Core.lua": {
+   "bytes": 42292,
+   "sha256": "7ac089599dd592117e63473588511643e4079a273a0dad24f567a10ee8fbb268"
+  },
+  "ForeverPlusPlus/Locales/ruRU/Interface.lua": {
+   "bytes": 54206,
+   "sha256": "ea7d54afc0be8785e2bd79662ad150785e001d2aa05f80bedff7a322f8b8d3fe"
+  },
+  "ForeverPlusPlus/Locales/ruRU/Items.lua": {
+   "bytes": 105800,
+   "sha256": "5e1cc82c4fd0ed8da256299195b4a16d17044467109f98f3f3aaa2189ada89fe"
+  },
+  "ForeverPlusPlus/Locales/ruRU/Map.lua": {
+   "bytes": 68651,
+   "sha256": "e143c53369d2e780a2aa71077f870753d11817fdead618c3cac51ddfa1590482"
+  },
+  "ForeverPlusPlus/Locales/ruRU/Places.lua": {
+   "bytes": 4036,
+   "sha256": "b6497facd6c94fe82d91d7b56206e39d48bd29d2be6eeb1aec30f032b27d5c9e"
+  },
+  "ForeverPlusPlus/Locales/ruRU/Quests.lua": {
+   "bytes": 53291,
+   "sha256": "83472847a4c090912de87cb5b37c0d0b92c4dfa1f0ec797f243998ef4025febf"
+  },
+  "ForeverPlusPlus/Locales/ruRU/System.lua": {
+   "bytes": 33338,
+   "sha256": "96ffa491caecab178634157fac0c05a0000f766e6dea361c145e3813a119945c"
+  },
+  "ForeverPlusPlus/Locales/ruRU/Tools.lua": {
+   "bytes": 26072,
+   "sha256": "e81aa58134c37265123648edc8a07a76b0a450e7e262ef7f36a2f9a8a4127f54"
+  },
+  "ForeverPlusPlus/Locales/ruRU/Units.lua": {
+   "bytes": 48183,
+   "sha256": "2fccf2d0a818fdc9eab50e8f65e6913cbc1cfe9e84ae8b859aaccf5435104675"
+  },
+  "ForeverPlusPlus/Locales/zhCN/Automation.lua": {
+   "bytes": 29044,
+   "sha256": "25c784ca8c614febbc45129e78166c3cd3473d8fba840012280dcd15af9dbb3c"
+  },
+  "ForeverPlusPlus/Locales/zhCN/Character.lua": {
+   "bytes": 44256,
+   "sha256": "6bcbc43bed241d7f1598d7e7daf9b4c1cdffe628b5208d6e540353ac90d6f628"
+  },
+  "ForeverPlusPlus/Locales/zhCN/Chat.lua": {
+   "bytes": 22185,
+   "sha256": "eb2d9c4446f03e4913c0f660e868912f667f7a6fb78ebf780007e9600c171f78"
+  },
+  "ForeverPlusPlus/Locales/zhCN/Core.lua": {
+   "bytes": 30518,
+   "sha256": "306eb2f459ebc29e6bb7485333f11ae22b029716faa5934493bc14da96a0240d"
+  },
+  "ForeverPlusPlus/Locales/zhCN/Interface.lua": {
+   "bytes": 33489,
+   "sha256": "7d75fe493babe8dadea287e5610aa89af19cbb5b7b639d4ef577675abd62728b"
+  },
+  "ForeverPlusPlus/Locales/zhCN/Items.lua": {
+   "bytes": 65876,
+   "sha256": "d219f54fb7fe41f1aa1f921c194398c57aaced9121aab6eeb8f02037bf02938e"
+  },
+  "ForeverPlusPlus/Locales/zhCN/Map.lua": {
+   "bytes": 45467,
+   "sha256": "47bcb7dff3f8218c4014246421e83e88374823525b7d85b6515420400e2115c0"
+  },
+  "ForeverPlusPlus/Locales/zhCN/Places.lua": {
+   "bytes": 2894,
+   "sha256": "d90db2273a612edd46c3543cfb2bcd6bca2ced17ce8e8f496fe55ac243165aa2"
+  },
+  "ForeverPlusPlus/Locales/zhCN/Quests.lua": {
+   "bytes": 32833,
+   "sha256": "cc13f3b9711b8d2b7c11a8e4ede03e3d1214ff2535d806cfe17d7cdaf11439c5"
+  },
+  "ForeverPlusPlus/Locales/zhCN/System.lua": {
+   "bytes": 21303,
+   "sha256": "cd183a5d30d7299126e5c76e166050eb93155ddb7eb3a03175f53a3560fbc87e"
+  },
+  "ForeverPlusPlus/Locales/zhCN/Tools.lua": {
+   "bytes": 15823,
+   "sha256": "68a4cb025f15632b927aa538fe6e1ee361d6705d8aeedf271cabf37b3c27caa9"
+  },
+  "ForeverPlusPlus/Locales/zhCN/Units.lua": {
+   "bytes": 30702,
+   "sha256": "037d200611ab90df1c64a34e355c67e6680e4ac6ba9ef965dd3c379f840e7cc4"
+  },
+  "ForeverPlusPlus/Locales/zhTW/Automation.lua": {
+   "bytes": 28646,
+   "sha256": "98c12003b28b4a3316ea8e8d54956405c81459e1366ae2092cbb10166f7d25db"
+  },
+  "ForeverPlusPlus/Locales/zhTW/Character.lua": {
+   "bytes": 44531,
+   "sha256": "a698c136f16318c1e33e9c8159a683a7f819de1e50bfeb67b4f5bb50ce09eb78"
+  },
+  "ForeverPlusPlus/Locales/zhTW/Chat.lua": {
+   "bytes": 22198,
+   "sha256": "ca9fae042c0baf200db9ab41466093dad525a5f7c4dd00a70bd90c18bbe97732"
+  },
+  "ForeverPlusPlus/Locales/zhTW/Core.lua": {
+   "bytes": 30817,
+   "sha256": "f94ecaa3e690ddcce2e70e4b5e1586f75c4f38501f015c4221dfa3fdc79e3148"
+  },
+  "ForeverPlusPlus/Locales/zhTW/Interface.lua": {
+   "bytes": 33505,
+   "sha256": "3b1089ae2331ced1fc16b2ed094f219272356745052066bad6814abbd0f81a6b"
+  },
+  "ForeverPlusPlus/Locales/zhTW/Items.lua": {
+   "bytes": 65798,
+   "sha256": "94310f1a685b4ccff01955160074de311bc10fe796c1d7e1cbfc02cdef92e168"
+  },
+  "ForeverPlusPlus/Locales/zhTW/Map.lua": {
+   "bytes": 45333,
+   "sha256": "2c5dce5ef104c882827e5ae04dfdc3c02a589d9793d7ccab4ee4cb82417e0f40"
+  },
+  "ForeverPlusPlus/Locales/zhTW/Places.lua": {
+   "bytes": 3045,
+   "sha256": "d776cd4524269d84f8b4ce5eb126c05c7f8ae17362494644252d9338d151f5b3"
+  },
+  "ForeverPlusPlus/Locales/zhTW/Quests.lua": {
+   "bytes": 32872,
+   "sha256": "c606c600a5bc4f93837730cadc09c086cfff9a837e555f39367e80d6e4a3ef37"
+  },
+  "ForeverPlusPlus/Locales/zhTW/System.lua": {
+   "bytes": 21448,
+   "sha256": "540b732fc688bb4800c792cf6903f289afcc20287ed4ee400496b58852dc4ef0"
+  },
+  "ForeverPlusPlus/Locales/zhTW/Tools.lua": {
+   "bytes": 16047,
+   "sha256": "49cd5b2b5881bf5396f2ee16fee4a7c9ec765cc4a53cb2111ee27b1d771da333"
+  },
+  "ForeverPlusPlus/Locales/zhTW/Units.lua": {
+   "bytes": 30480,
+   "sha256": "2d740b5d9377ae968d46bf67e872097f52237d9b2c4ca2201515f03e6144ccbb"
+  },
+  "ForeverPlusPlus/Media/Icon.tga": {
+   "bytes": 16428,
+   "sha256": "017152c01b64e01a40634f973f2c06dac954cf6c66437a43afc960d56fe3d0b0"
+  },
+  "ForeverPlusPlus/Modules/Automation/AutoScreenshot.lua": {
+   "bytes": 16771,
+   "sha256": "d3c2c50f7c9e0c593d3ae98103f14fd0cac40a35e17859ec55fce7d0285fe414"
+  },
+  "ForeverPlusPlus/Modules/Automation/Fishing/DoubleClick.lua": {
+   "bytes": 7405,
+   "sha256": "3a56a2f8bca5dc21537702e86957693c4041d100bff85b6131d3c49dc7bb1628"
+  },
+  "ForeverPlusPlus/Modules/Automation/Fishing/Fishing.lua": {
+   "bytes": 5730,
+   "sha256": "7f3b3e191ae227ed2e6f5294469b5be359d0ae4266da9b1fcbda92c29ff6af9c"
+  },
+  "ForeverPlusPlus/Modules/Automation/Fishing/ModeKey.lua": {
+   "bytes": 30725,
+   "sha256": "a3856c06b000fd553f90fc774862ad909f0a873c03895cc736f20ffb799979f3"
+  },
+  "ForeverPlusPlus/Modules/Automation/Invites/AutoDecline.lua": {
+   "bytes": 4913,
+   "sha256": "1cd4a014b04a2c1f50d45691547fea016f9971de5fbe35ef4ff46ad7d568f798"
+  },
+  "ForeverPlusPlus/Modules/Automation/Invites/Decline.lua": {
+   "bytes": 2128,
+   "sha256": "749cc107ecfb0f05669fc89653f0fbe1a9765fa383c89f1efc7ef56498a8e7c3"
+  },
+  "ForeverPlusPlus/Modules/Automation/Invites/Invites.lua": {
+   "bytes": 3964,
+   "sha256": "1996d9be069689d07b8ef948d9b27f2736602998efc99429b3c17fbf01c10da9"
+  },
+  "ForeverPlusPlus/Modules/Automation/Invites/PartyInvites.lua": {
+   "bytes": 6438,
+   "sha256": "8e80226b0ebf3cdfe0e9de3c3c5d1db8598e5415038b7048622f9410237ca3b9"
+  },
+  "ForeverPlusPlus/Modules/Automation/Invites/WhisperInvite.lua": {
+   "bytes": 8106,
+   "sha256": "ad570bebcd562421964ee2cb40cb117e2a58217f9e042e3f1a715b90376d8358"
+  },
+  "ForeverPlusPlus/Modules/Automation/Invites/WhisperRules.lua": {
+   "bytes": 3739,
+   "sha256": "4071082860f6c994c27fb7fb84c73033ad3a71c1f452e438ed155e45a0500de4"
+  },
+  "ForeverPlusPlus/Modules/Automation/SmallHelpers/AutoCompanion.lua": {
+   "bytes": 10674,
+   "sha256": "6f735f81995f89cd19869d5c9f82109c124917137d7f19280988df4b1678c45b"
+  },
+  "ForeverPlusPlus/Modules/Automation/SmallHelpers/AutoRelease.lua": {
+   "bytes": 4064,
+   "sha256": "28c277e2ab31a3f28a452d72798efc49604271fce50d13f2c8db336662825938"
+  },
+  "ForeverPlusPlus/Modules/Automation/SmallHelpers/AutoStow.lua": {
+   "bytes": 7773,
+   "sha256": "6455e789bd56184dbe0ddf3b466c7104f6901b7767e2ee8cf730063f2d117bd9"
+  },
+  "ForeverPlusPlus/Modules/Automation/SmallHelpers/FollowSoundDevice.lua": {
+   "bytes": 9087,
+   "sha256": "75a0bd0169b0ae02e2254a69fdf68f976af21782ad5ea1bd624768696a52fa63"
+  },
+  "ForeverPlusPlus/Modules/Automation/SmallHelpers/SkipCinematics.lua": {
+   "bytes": 6864,
+   "sha256": "3394b193bc233e0de5419cc9a175223a42dd0500b94c31a14728a6293f9bcb40"
+  },
+  "ForeverPlusPlus/Modules/Automation/SmallHelpers/SmallHelpers.lua": {
+   "bytes": 3071,
+   "sha256": "74e12b8b0850ebe91bfaada28f88597be7c711044c200cb53af05bea83779ee0"
+  },
+  "ForeverPlusPlus/Modules/Automation/SmallHelpers/TalentGear.lua": {
+   "bytes": 5497,
+   "sha256": "a5805d729ccca65a9a243117adec78f48008a1c0cc4e2ba53a0afc3de8841139"
+  },
+  "ForeverPlusPlus/Modules/Character/BuffTimers.lua": {
+   "bytes": 21778,
+   "sha256": "2f1aad689418e60540a90eee31a603886ab64b10bacb1fceee6b635420c57123"
+  },
+  "ForeverPlusPlus/Modules/Character/CharacterWindow/CharacterWindow.lua": {
+   "bytes": 21051,
+   "sha256": "87add769376d8768891d7787de4f196306a18ec904c3f84eb39ea0b857c71cf2"
+  },
+  "ForeverPlusPlus/Modules/Character/CharacterWindow/Details.lua": {
+   "bytes": 10403,
+   "sha256": "6ad681a2f8eea74f969fb69a4984c59eb563c4d67b34c1772c18a249ea84d47c"
+  },
+  "ForeverPlusPlus/Modules/Character/CharacterWindow/Durability.lua": {
+   "bytes": 4750,
+   "sha256": "04b5deb92617a4b38eff7501ecce2fc8c6a6c8ef57f283c4f195014d6c765f24"
+  },
+  "ForeverPlusPlus/Modules/Character/CharacterWindow/HitCap.lua": {
+   "bytes": 3742,
+   "sha256": "389f5990e90cf9910e9ffe629935048734bfdf0006b2d92ed34e77fd4f77661a"
+  },
+  "ForeverPlusPlus/Modules/Character/CharacterWindow/Skills.lua": {
+   "bytes": 5048,
+   "sha256": "e3d831f85a5c1a451c41a0db9b39f4e8ef90510cf1e49186947541a831241c17"
+  },
+  "ForeverPlusPlus/Modules/Character/Enchanting/AutoConfirm.lua": {
+   "bytes": 5766,
+   "sha256": "7a4b08aa384c32a4aec79bbd624fee7214fe7e9f78f91757ad9c86aecccfb0e9"
+  },
+  "ForeverPlusPlus/Modules/Character/Enchanting/Enchanting.lua": {
+   "bytes": 1387,
+   "sha256": "dcb4f48955716b9cbce9709ccf82ba550d2d96ecd995cdf1f4e7b20eedb0c8c0"
+  },
+  "ForeverPlusPlus/Modules/Character/Enchanting/QuickDisenchant.lua": {
+   "bytes": 9561,
+   "sha256": "fd278fd21f3fa86bb960bbc1a662508ad75ef4d825602061d6f2bd6195f57baf"
+  },
+  "ForeverPlusPlus/Modules/Character/Gathering/Gathering.lua": {
+   "bytes": 2121,
+   "sha256": "68356255c66957b356558af803cf447131f674d5442f9bfc6c668236e94bdf3d"
+  },
+  "ForeverPlusPlus/Modules/Character/Gathering/KeepTracking.lua": {
+   "bytes": 13853,
+   "sha256": "cd0a462269417876fe78cf6807bc04713a83072d294ea743ed085b1d04774b6c"
+  },
+  "ForeverPlusPlus/Modules/Character/Gathering/SkillTooltips.lua": {
+   "bytes": 25363,
+   "sha256": "261350704dc92e7b9c67e38895d8dcdd0afe8cc789f2e070c1e105217c8b0228"
+  },
+  "ForeverPlusPlus/Modules/Character/GearWarnings/Durability.lua": {
+   "bytes": 7948,
+   "sha256": "f39f2e0f4055878f03d5524fc27ec4599792622bbf46cc4ccf7e6ccec337c23b"
+  },
+  "ForeverPlusPlus/Modules/Character/GearWarnings/GearWarnings.lua": {
+   "bytes": 1690,
+   "sha256": "dac2de29bc33323c42a62e6cebfcd3e0c954fb6828456115183595ace215ef35"
+  },
+  "ForeverPlusPlus/Modules/Character/GearWarnings/LowAmmo.lua": {
+   "bytes": 13343,
+   "sha256": "69ebe920036cbc42a7c55177d0c35f266dd42aa771f38ab32cc630a26176c711"
+  },
+  "ForeverPlusPlus/Modules/Character/GearWarnings/LowReagents.lua": {
+   "bytes": 8653,
+   "sha256": "dddb1702b433c3b19e495fedfd836c11886cb12701da6437ff4b94a36f336cc5"
+  },
+  "ForeverPlusPlus/Modules/Character/Macros/Macros.lua": {
+   "bytes": 8505,
+   "sha256": "1d7ff53873cd157e0d5c586e0c5af5b0ad4d78fd30e15f988a30e9717d1e6339"
+  },
+  "ForeverPlusPlus/Modules/Character/Macros/Restore.lua": {
+   "bytes": 12818,
+   "sha256": "95b3923e58616a0f84d5c3f4eadca855965d0e6250345ad405059eebc396168c"
+  },
+  "ForeverPlusPlus/Modules/Character/Macros/SmartBuff.lua": {
+   "bytes": 91012,
+   "sha256": "985fa80e549ad3a730296010ec9b3978cf21daf15ecfb7c8ae6ce2ac14a2eba0"
+  },
+  "ForeverPlusPlus/Modules/Character/Macros/SmartBuffCombat.lua": {
+   "bytes": 8153,
+   "sha256": "489c16ca312c0efe938b25400282f1562c38c9f647420866b04f6413667c3c46"
+  },
+  "ForeverPlusPlus/Modules/Character/Macros/SmartBuffGroup.lua": {
+   "bytes": 5771,
+   "sha256": "e8ac584b5a74e413f5719da915943aca3d4ae79e37826eda694251e5c12dec58"
+  },
+  "ForeverPlusPlus/Modules/Character/Macros/SmartBuffItems.lua": {
+   "bytes": 11419,
+   "sha256": "e33bfc3a2564c05ca00378e2f3167d872ec82b856fa82f8b7f202e3a851b64b6"
+  },
+  "ForeverPlusPlus/Modules/Character/Macros/SmartBuffPet.lua": {
+   "bytes": 2571,
+   "sha256": "37c4940be74d6a262a423642b66ce82096ed973f05941fb72d7b3a8291ff888e"
+  },
+  "ForeverPlusPlus/Modules/Character/Professions/CraftingCosts.lua": {
+   "bytes": 36377,
+   "sha256": "cb292e3398a6cdaa14a70c5fa1b0e59737ee791bc9bc4f3c16e558927e5d5005"
+  },
+  "ForeverPlusPlus/Modules/Character/Professions/Data.lua": {
+   "bytes": 140245,
+   "sha256": "55ba5f63cf15de2c5f47332b69fa2560599575255e6d26cafd14e7d76e3d2761"
+  },
+  "ForeverPlusPlus/Modules/Character/Professions/Professions.lua": {
+   "bytes": 15549,
+   "sha256": "f859dc4995a749255229eb7f55c4d96da81159aa0cd42f931f1c1d9dc70d2e5d"
+  },
+  "ForeverPlusPlus/Modules/Character/Professions/RecipeColors.lua": {
+   "bytes": 5139,
+   "sha256": "e87c0ac01f36fbe25b42ecdce4976f0805fb4b0190b12c2644af291f88e28549"
+  },
+  "ForeverPlusPlus/Modules/Character/Professions/RecipeList.lua": {
+   "bytes": 15121,
+   "sha256": "b82256dfcf58985e9ac21f70d2cfa937db2644ebcdb0160565eb88efe1a4f1fd"
+  },
+  "ForeverPlusPlus/Modules/Character/Professions/SkillBar.lua": {
+   "bytes": 18794,
+   "sha256": "4db5f19aa3d87a4a0d618a5f136edb9fe3bd540a017d1cc8dde00e73db7cc0bf"
+  },
+  "ForeverPlusPlus/Modules/Character/Professions/SkillUps.lua": {
+   "bytes": 12019,
+   "sha256": "e3409e85373c5a53f232ad4406c85c37761ed4a2e12bcd724af84cecfb34a8f8"
+  },
+  "ForeverPlusPlus/Modules/Character/Professions/UnlearnedRecipes.lua": {
+   "bytes": 38402,
+   "sha256": "061131cc9b298c1d4758112fd335ff192b4eed3c13c4729b6c90edd3a2d6edbc"
+  },
+  "ForeverPlusPlus/Modules/Character/TalentPlanner/Bar.lua": {
+   "bytes": 15554,
+   "sha256": "5a84547f8a6109b42eeb530e7f5f2208c989cb0becdfc0a0f579b725a9400711"
+  },
+  "ForeverPlusPlus/Modules/Character/TalentPlanner/Draw.lua": {
+   "bytes": 15926,
+   "sha256": "d95da7d1dc8db4d4ee91af582f0e86e98f77e0c3ebcb737ba730bd9a1728a98e"
+  },
+  "ForeverPlusPlus/Modules/Character/TalentPlanner/Reminder.lua": {
+   "bytes": 2148,
+   "sha256": "176811a8dee23feb10bcfcdba02a5f6f9d3ed9a06e4741fa18ca82737ee1662c"
+  },
+  "ForeverPlusPlus/Modules/Character/TalentPlanner/TalentPlanner.lua": {
+   "bytes": 8887,
+   "sha256": "3538bc4287d9e533eafca75fc0e41f708bcc8e2d1a1ce42c97a4e1e67830d111"
+  },
+  "ForeverPlusPlus/Modules/Character/TalentPlanner/Tree.lua": {
+   "bytes": 9587,
+   "sha256": "7b8d2b15d79c6524cba9ab7f127e0518363f560b816daa2c932e13ca1adc7104"
+  },
+  "ForeverPlusPlus/Modules/Character/Trainers/TrainAll.lua": {
+   "bytes": 5012,
+   "sha256": "aa3207725440a37a6802062d361c3821c9a176018d91d2838fe9bf2aefe82155"
+  },
+  "ForeverPlusPlus/Modules/Character/Trainers/TrainerSpells.lua": {
+   "bytes": 3774,
+   "sha256": "bd3669eca4ba81b5dcb0722ad7ee1b5fec1bce5e94d986f0edf51501bac0151f"
+  },
+  "ForeverPlusPlus/Modules/Character/Trainers/TrainerSpellsPanel.lua": {
+   "bytes": 32959,
+   "sha256": "63650031aabe9511085c239b44fa7b8de56120713f91998fd52f89eee8879542"
+  },
+  "ForeverPlusPlus/Modules/Character/Trainers/Trainers.lua": {
+   "bytes": 1211,
+   "sha256": "353a9589b425fbe8dfb52ce57d917fe45ab2c725fcd0774c240dc883ea9314f4"
+  },
+  "ForeverPlusPlus/Modules/Character/XPRepBars/RepBarText.lua": {
+   "bytes": 15965,
+   "sha256": "0e9faa9a69949006763a301344863df96c22f53ed37a8a2691b8c96f09385130"
+  },
+  "ForeverPlusPlus/Modules/Character/XPRepBars/XPBarText.lua": {
+   "bytes": 17808,
+   "sha256": "d73fd4b4a44855b53e4355b0791b1db69197b0b99c11b5a7c9d76a2f6f364199"
+  },
+  "ForeverPlusPlus/Modules/Character/XPRepBars/XPRepBars.lua": {
+   "bytes": 2548,
+   "sha256": "c04e976319a37cb5d306824efb6e3717002f2d9f499ef63cd463ef503486edf4"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatSounds.lua": {
+   "bytes": 3686,
+   "sha256": "f4b6d9b760f2a50ff0bb86e7d9fccd3bfcee0bc7f757fbb85b38e2fe3ef269ff"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatText/ChatFilters.lua": {
+   "bytes": 7250,
+   "sha256": "b2dfe965ebd3ebe3c26cc7b756204b8e8dbbe8290d42b6f1c53ee78b9ccd05e0"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatText/ChatLevels.lua": {
+   "bytes": 8722,
+   "sha256": "271ab1e16741502ca4382885a7f1db717a07758644c15716149bdd4317ea4440"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatText/ChatLinkTooltips.lua": {
+   "bytes": 3361,
+   "sha256": "c893e0dfcd41fb2fa3b594751a6c6b099e9dd4a137ed425708f11f782746aae0"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatText/ChatText.lua": {
+   "bytes": 2926,
+   "sha256": "8bba2034777cd62f3f5b3eedd48bdfb7376d567d251cb3c7520587ee63e88289"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatText/Mentions.lua": {
+   "bytes": 9847,
+   "sha256": "4772e9f57b5e4be65edf03c8bb176c61574db7c7023422aa71d69cce228b2c24"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatText/QuestLinks.lua": {
+   "bytes": 9160,
+   "sha256": "1c0f1c7f9e075a6450a66fb09009d702c95a9aa9dd742d8637ec42cfb8951ef2"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatText/ShortChannelNames.lua": {
+   "bytes": 12626,
+   "sha256": "93a358076f5df139fa92ab98faa288519297ed9d0f242680fcc0b932ad706fc9"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatTools/ArrowKeys.lua": {
+   "bytes": 4026,
+   "sha256": "d6f6969a287de6bb7ed217b048f5882497be53d2052eee3543c04eb54d92b7f6"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatTools/ChatTools.lua": {
+   "bytes": 1997,
+   "sha256": "48eda352291d1a235650933d1ef8abb1c60881b528e2b6356e8ab93b1ad79af1"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatTools/Copy.lua": {
+   "bytes": 12920,
+   "sha256": "8c696478e1d118af76ae07049eedafa2131b7143b878104c3f627af813fdc38d"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatTools/History.lua": {
+   "bytes": 7027,
+   "sha256": "3456422b2147e247226f46ec5488c90a1f70af1a8fd9de504cd4cdde347a79ce"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatTools/WebLinks.lua": {
+   "bytes": 5044,
+   "sha256": "5fc1733a01fc3eaab82d9709ba3ebd2a2ea70f55acf0d73ca7da8e61de9f5623"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/Border.lua": {
+   "bytes": 15467,
+   "sha256": "e426fe9f25fce8960039751df0df2b7bb2c0a51ada188950b544a1de1fbd1ec7"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/ButtonsEveryTab.lua": {
+   "bytes": 3147,
+   "sha256": "086e0afbfdd5b1ff842d02adc15df270bcd1b9fc3875b5f0bc8770bfe7093b01"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/ChatWindow.lua": {
+   "bytes": 10417,
+   "sha256": "e9a040e5dbf3272345a2cbcc175696e1b5ac12a025f122c2f56ba264f46e819b"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/CombatLogTab.lua": {
+   "bytes": 7931,
+   "sha256": "e9a9562c1ada950fce7d1c90a22898ccb918d02edc8c79b718b3905c19d910ba"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/EditBoxOnTop.lua": {
+   "bytes": 3309,
+   "sha256": "4b3de5d0a87e588cbc843e6609c94ad28395d3de1dc7eacb3b597cee243b32e0"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/Font.lua": {
+   "bytes": 10791,
+   "sha256": "d5b118c1b5c72732842b074afa57650fe944629eefd64960fdac918f64384196"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/HideButtons.lua": {
+   "bytes": 4946,
+   "sha256": "8ed3ff409b98c57314b9ad31767414928746febc45c98f4276994b5c9cb7aa20"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/HideTabs.lua": {
+   "bytes": 3083,
+   "sha256": "e5dc0c7347310bcdc5473a1824d2d0561d0b2c68d9f2c6ed1bcef1a564f44d94"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/KeepVisible.lua": {
+   "bytes": 3618,
+   "sha256": "4b68fca7f0993ff9e4a884a148d96313d1489c7abed75bfabe0c2deaa33c1ad0"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/ResizeTabs.lua": {
+   "bytes": 5278,
+   "sha256": "f9c5bd7685d4a6eca7d8e01681ecdae394fbcdfc5be612520e059e768b14b3eb"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/SocialButton.lua": {
+   "bytes": 3968,
+   "sha256": "3712a4706592f3e84190d2bcc78dfcfc2715d20e1e0683f651afb59c519c3a58"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/Toggle.lua": {
+   "bytes": 9217,
+   "sha256": "36845883b390a00ca2330fd73a862ef1c8f12acc4f881c98062b1254c313bf3b"
+  },
+  "ForeverPlusPlus/Modules/Chat/ChatWindow/UndimmedEditBox.lua": {
+   "bytes": 3740,
+   "sha256": "f6477a7673cb0d545e3895337d1ab3855fed4e207a9c6ea9693193f0cd8f2383"
+  },
+  "ForeverPlusPlus/Modules/Chat/WhisperWindow/WhisperWindow.lua": {
+   "bytes": 27338,
+   "sha256": "cd96f0ce3ed69dcf9eb37a4c295b486f6405d283d37a66243ca15b857bdfd476"
+  },
+  "ForeverPlusPlus/Modules/Chat/WhisperWindow/Window.lua": {
+   "bytes": 38108,
+   "sha256": "2641c25fd325a2ddfbde9ad2b06198ddc4f12a18a2f1df45f43e8c5e8c6887de"
+  },
+  "ForeverPlusPlus/Modules/Interface/ActionBars/ActionBars.lua": {
+   "bytes": 2573,
+   "sha256": "e7322f7f76f7ebf5ebbdfad0b83d4dc79405401c5234ef5673f05bb0ece42f23"
+  },
+  "ForeverPlusPlus/Modules/Interface/ActionBars/Colors.lua": {
+   "bytes": 10899,
+   "sha256": "23d253b72abc2aa3aaadfbb75f7644499879cae3ed1c1fa714fede12a9795ca6"
+  },
+  "ForeverPlusPlus/Modules/Interface/ActionBars/CooldownNumbers.lua": {
+   "bytes": 4945,
+   "sha256": "d404692fc3e68cb987d4ab89349094036339fb7da021019270bd9daf5a77400e"
+  },
+  "ForeverPlusPlus/Modules/Interface/ActionBars/KeybindText.lua": {
+   "bytes": 11572,
+   "sha256": "cc32acc81b67b9e19b9fba5379d8f224715b62bd4dd848f345a2a3fcce0ae414"
+  },
+  "ForeverPlusPlus/Modules/Interface/ActionBars/SpellRanks.lua": {
+   "bytes": 14334,
+   "sha256": "2c6d6d2396532ec24fe3926df4663fccb81c484487dc1cd2bd0efe5360319a69"
+  },
+  "ForeverPlusPlus/Modules/Interface/CombatAlert.lua": {
+   "bytes": 7668,
+   "sha256": "897a9ffba93f20f6d8ac77c60b7529abefa44be6453206948042315eb64ef6a9"
+  },
+  "ForeverPlusPlus/Modules/Interface/CurrencyBar.lua": {
+   "bytes": 14533,
+   "sha256": "8f512c1c013d5c5ac2a4934dd74189b2bb76b6de91e7fc4db3deb2d178f1ed9c"
+  },
+  "ForeverPlusPlus/Modules/Interface/EditMode/DimBoxes.lua": {
+   "bytes": 7301,
+   "sha256": "647fe32779ac1206dd9c78fdfa65efdc4a54530ea55d0572f74b5c9bf2b82bfb"
+  },
+  "ForeverPlusPlus/Modules/Interface/EditMode/EditMode.lua": {
+   "bytes": 1909,
+   "sha256": "5d54397498aa8a4100e9abc3186734a45d9c059394cc5428f8c90c2c6169f7c1"
+  },
+  "ForeverPlusPlus/Modules/Interface/EditMode/Framerate.lua": {
+   "bytes": 9015,
+   "sha256": "cde2a7a17dc6a38c0f21ca2abe8a31efb0a281d5a07563c88605e2963ba1fd79"
+  },
+  "ForeverPlusPlus/Modules/Interface/EditMode/SharedLayout.lua": {
+   "bytes": 7273,
+   "sha256": "5d511e7ac9d4cafdc6840a8ee0eda20fa75d340f9a03eae04522a27bc8228e7e"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/BarFader.lua": {
+   "bytes": 12841,
+   "sha256": "c203773f3f5cdb1950d98f4c6081388c287970dffc2ac3a9896ba6a5f6108120"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/BetaFeedback.lua": {
+   "bytes": 12765,
+   "sha256": "7bf9724baf7dc7714c2584f1df49c0cd1713493e1d9fbfa206be6b93fbe84771"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/DamageMeter.lua": {
+   "bytes": 6493,
+   "sha256": "ae367feaeacd4bf73f1f4a867ad20968edcbda2c00b65af42e02ce2a3f182c37"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/Errors.lua": {
+   "bytes": 5349,
+   "sha256": "ba18bd80fd7192b5d2c372e43a346140d9bb6e7b44af0b51eb1037d67b3bd7a1"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/FadeActionBars.lua": {
+   "bytes": 8218,
+   "sha256": "001282ece0d8b6b6de880a1766deda5637f377204f226037f5933cc8da60e5f3"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/HideAndFade.lua": {
+   "bytes": 6327,
+   "sha256": "62f134bb7a1ca1cfef1e185d3c832489de25e0a1062270a6d19ca717b72b840e"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/LayoutVisibility.lua": {
+   "bytes": 21240,
+   "sha256": "066b54ec4bdc79339a2307da6bdd690eeaccad26366707d21a94ec7f76fc14b1"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/MenuBars.lua": {
+   "bytes": 6155,
+   "sha256": "02a435b50c8c25559ce16d1276a9bb0d158b024014f60b8d5c1cb788ec6fe08a"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/StanceBar.lua": {
+   "bytes": 3976,
+   "sha256": "3b8903643de261ca3992b63bc9c5066f38c2287bc91c9f59c55c976eb06a8ebf"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/SwingTimer.lua": {
+   "bytes": 3742,
+   "sha256": "bcdef84f5c08f717d0c0598ad198ccab869f82f0b5b89de5ce94cd27d2bbdd7c"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/UnitFrames.lua": {
+   "bytes": 18451,
+   "sha256": "05dc04808cb60b9536526b046e9b038f548f11d5be08d3e06a71dce5e31a1559"
+  },
+  "ForeverPlusPlus/Modules/Interface/HideAndFade/ZoneText.lua": {
+   "bytes": 2486,
+   "sha256": "a3b4be8aebbe6647857dd72b8b84bb58375ece6c126a44e66aa3d3082cee1fd3"
+  },
+  "ForeverPlusPlus/Modules/Interface/TextStyle.lua": {
+   "bytes": 3768,
+   "sha256": "4c5c0fa069d872392cd0d8754f26a4ed8f848ae7f92a0bc458ee9a1bf0ddd85c"
+  },
+  "ForeverPlusPlus/Modules/Interface/Tooltips.lua": {
+   "bytes": 97385,
+   "sha256": "e2542b0348b6d1cb68453817a3ddba1f4695365cb0c710033093187155487064"
+  },
+  "ForeverPlusPlus/Modules/Interface/Windows/AddOnsList.lua": {
+   "bytes": 13155,
+   "sha256": "bdb825a3e018f4a1638451e6f1d285c8253dbe01f8aca23a3ee42fca0a5d461c"
+  },
+  "ForeverPlusPlus/Modules/Interface/Windows/LocalTime.lua": {
+   "bytes": 17498,
+   "sha256": "4a190e654595e5422b268ce4bf4f5067a29592d47f27e54a665074011d5bd578"
+  },
+  "ForeverPlusPlus/Modules/Interface/Windows/MacroIconSearch.lua": {
+   "bytes": 8166,
+   "sha256": "86b95a512577c16de8210640695723db06543ae9acc1e88dd91d23845e7ea82a"
+  },
+  "ForeverPlusPlus/Modules/Interface/Windows/MovableWindows.lua": {
+   "bytes": 38520,
+   "sha256": "2272a39af1bfe2ee5bcf528769a21f8f3702da674e8a5be31f31c801ef5cba6e"
+  },
+  "ForeverPlusPlus/Modules/Interface/Windows/Windows.lua": {
+   "bytes": 2731,
+   "sha256": "f3d1b095351b18a36a14587bcd2b3c4bbe5a4c3ff6157d9b117831b22ac15e42"
+  },
+  "ForeverPlusPlus/Modules/Items/AuctionHouse/AuctionHouse.lua": {
+   "bytes": 5320,
+   "sha256": "c57bdc5f0251849fbdf315a7d0d5b0ff6d2ae56a540ad21e69e4c0b3df52d540"
+  },
+  "ForeverPlusPlus/Modules/Items/AuctionHouse/AuctionPrices.lua": {
+   "bytes": 14116,
+   "sha256": "2df4da2efbc6e0a1bc3c7384cf1bddbd6e4dc1bbccb3335a9465cf3ba35390eb"
+  },
+  "ForeverPlusPlus/Modules/Items/AuctionHouse/AuctionTotals.lua": {
+   "bytes": 5268,
+   "sha256": "1288cd777fb13a8075fa0759f5f1bb8f3049ffed6123cda010e612004357c727"
+  },
+  "ForeverPlusPlus/Modules/Items/AuctionHouse/BundleCosts.lua": {
+   "bytes": 5988,
+   "sha256": "8a55d0076c1581d5bf01749a0e2d001519963331aa724cee56cbc91308057359"
+  },
+  "ForeverPlusPlus/Modules/Items/AuctionHouse/CrateCategory.lua": {
+   "bytes": 15057,
+   "sha256": "3590f86988a04729fc7ea0d4ba6573a2cf27fbde03418cd2d22a3c73f613b386"
+  },
+  "ForeverPlusPlus/Modules/Items/AuctionHouse/Crates.lua": {
+   "bytes": 4681,
+   "sha256": "4d987cb8352ecb0d21c6b50b930c925d7ffb260a64d66447b487e7a6444d3ea4"
+  },
+  "ForeverPlusPlus/Modules/Items/AuctionHouse/QuickPost.lua": {
+   "bytes": 40076,
+   "sha256": "aabd45edcccb29c024ca155b6a9ab162068664ac3b8787dc5e70f101ea8df075"
+  },
+  "ForeverPlusPlus/Modules/Items/AuctionHouse/RecipeShopping.lua": {
+   "bytes": 55981,
+   "sha256": "ec662f2e54edd81d98cb7b094011aa689d58a91944be686c4174d210d772e7ba"
+  },
+  "ForeverPlusPlus/Modules/Items/AuctionHouse/Scan.lua": {
+   "bytes": 17495,
+   "sha256": "bad00055f416aa291368ffee9b2ceffb5a55649b74901f695672fa7ec1ccab8e"
+  },
+  "ForeverPlusPlus/Modules/Items/Bags/AutoOpen.lua": {
+   "bytes": 12039,
+   "sha256": "b5c5dc4c33ca0373becaeeacf64ee93bae53e67b77e0a9995b70dc377675f024"
+  },
+  "ForeverPlusPlus/Modules/Items/Bags/AutoWeaponBuff.lua": {
+   "bytes": 15604,
+   "sha256": "4cf23cb2ba875ece2a56e34d5ab33f1a47d9f3cbb94272e950512aff6ba67f97"
+  },
+  "ForeverPlusPlus/Modules/Items/Bags/BagSlotCounter.lua": {
+   "bytes": 17579,
+   "sha256": "c2bd88be4f4d4069117dfbc9510da0be60b809c3512ea9ceffa29760dbfbcae7"
+  },
+  "ForeverPlusPlus/Modules/Items/Bags/Bags.lua": {
+   "bytes": 3753,
+   "sha256": "95e3bbc58549741e07543d9fcfa521b0fde57e85d9e4501d9437d68e7f43edd1"
+  },
+  "ForeverPlusPlus/Modules/Items/Bags/BankSnapshot.lua": {
+   "bytes": 19400,
+   "sha256": "2a4b91eecb8ca36c0fa481280598ac160309dc8c95129608198b97383df0ff75"
+  },
+  "ForeverPlusPlus/Modules/Items/Bags/ComprehendScrolls.lua": {
+   "bytes": 5106,
+   "sha256": "c40de64a8d0d896eb682a47407f075becfb23bdaac3bbe941f9562bdf5e6ba78"
+  },
+  "ForeverPlusPlus/Modules/Items/Bags/EasyDelete.lua": {
+   "bytes": 1353,
+   "sha256": "ee733eda898a56c9426cdf241839452a4ff29affb3f2bcea2bdb51c9e219e817"
+  },
+  "ForeverPlusPlus/Modules/Items/Bags/JunkDelete.lua": {
+   "bytes": 23133,
+   "sha256": "049fcac413a770d741693264a6f96dd7791d75da2a8886dab7e6798f28a59add"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemMarks/AlreadyKnown.lua": {
+   "bytes": 14145,
+   "sha256": "5d4f6a1672be820c52fda42fda3fcd33b355ff4c96c0ea4979fd82b8e3251b52"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemMarks/AppearanceIcons.lua": {
+   "bytes": 15008,
+   "sha256": "806e388ca15179be617ef4403c01670d38cf5e45d1a232d3cdfd2320d132f12c"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemMarks/BindMarks.lua": {
+   "bytes": 6434,
+   "sha256": "a1e3907277de2d2a8f42398804a2551a7ee5479c50b1ed1b228b8ef0eeacfdc8"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemMarks/DisenchantIcons.lua": {
+   "bytes": 16060,
+   "sha256": "f2d4a80ae3e88960c95f854e7d064afe5b4f638a1b9e7924d87480278400aaf3"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemMarks/EquipmentSetIcons.lua": {
+   "bytes": 9389,
+   "sha256": "bdbc9c53368fd6dcc8c26a2fadb03e8771d969bd2ec84fac2217782120d5ec7d"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemMarks/ItemLevels.lua": {
+   "bytes": 6837,
+   "sha256": "7cc6d74b24ec3738be3e710eeed74c4e7dc0d9c8c2416a7dd4aec232934df3bf"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemMarks/ItemMarks.lua": {
+   "bytes": 4945,
+   "sha256": "899ce6d7433e17f5ea0dce2a6f7a0a10e4d3b43bbd7e1c4334757622bfd3e212"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemMarks/UnusableItemsTint.lua": {
+   "bytes": 17902,
+   "sha256": "af701a1bfc34dded49c876cd9f058c8b49bfe887d447de77afeab9d275466880"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemMarks/UpgradeArrows.lua": {
+   "bytes": 47822,
+   "sha256": "bdb7ea279af96825eba098abaf15a55f3420d72cdd84ad0ece36d4af9dc74e2c"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemMarks/UpgradePage.lua": {
+   "bytes": 20070,
+   "sha256": "d123dc994b477afa454701c18737eddb5b3e62bd82fcc7764b2c7407942602ca"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemMarks/UpgradeWeights.lua": {
+   "bytes": 17811,
+   "sha256": "91e042ae050a0f7708b35b3c8339761d3718960fcd40fab979a1f911e998fd74"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemTooltips/CraftedCompare.lua": {
+   "bytes": 5551,
+   "sha256": "0b491e45e46998eb4865b4c401284eef67ce1789b2075b47d829ef547a63027b"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemTooltips/Disenchant.lua": {
+   "bytes": 9341,
+   "sha256": "9a05db9fb60d97c43e44268e234d481d1bebebd4fe444ccc928c7ba5b8c3b2a0"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemTooltips/ItemCount.lua": {
+   "bytes": 6272,
+   "sha256": "32cb8ca902e2eb48b5580a1add2231f06afd92cde54855e0ed7dc8be841b7f27"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemTooltips/ItemQuests.lua": {
+   "bytes": 7399,
+   "sha256": "ae8f1908fcab645c38b96b71e9497d8730f778950fb859fff25de278f4abc7a7"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemTooltips/ItemTooltips.lua": {
+   "bytes": 3845,
+   "sha256": "60420e17f8f342217f10069f468762c763a589cc296a4c2b2bb9c5aa88421593"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemTooltips/NewItem.lua": {
+   "bytes": 1130,
+   "sha256": "e0a7a66d33a12647e4a577a574e784d3f1b1ec9df0d3895d3cae00a345a6ab56"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemTooltips/PairLines.lua": {
+   "bytes": 4841,
+   "sha256": "419ef40b07803ba1a5c33c31d9ba8f704e8da08946755a952f93fc11c89a2bfb"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemTooltips/RepairCost.lua": {
+   "bytes": 1281,
+   "sha256": "73f504d6a11aa47b6dc6fc891c3d3b7c64caf4a2ce28ce89f50a37722c6a70cb"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemTooltips/SellPrice.lua": {
+   "bytes": 1795,
+   "sha256": "4e582b85f60cbab52d19adb72ef54a704c95665a0469964c00e41a5fabdae676"
+  },
+  "ForeverPlusPlus/Modules/Items/ItemTooltips/StatColors.lua": {
+   "bytes": 5618,
+   "sha256": "5b41385085dcde5b39526189116a4649b142c44a0e80be60de4f0ae98b203239"
+  },
+  "ForeverPlusPlus/Modules/Items/Loot/AutoRoll.lua": {
+   "bytes": 8471,
+   "sha256": "00fb9daf1f959fec5408a5d9922654821093c5cef307ada8ae4d38196ea783d1"
+  },
+  "ForeverPlusPlus/Modules/Items/Loot/AutoRollRules.lua": {
+   "bytes": 2346,
+   "sha256": "40823c201d6757a20d677f70b1ae69d7e3dd056d87e35a36d291b45464fa463c"
+  },
+  "ForeverPlusPlus/Modules/Items/Loot/FastLoot.lua": {
+   "bytes": 10864,
+   "sha256": "9329dcf6bc02d4b89c0a0e9897391bbd82ab287c74114c898a7ed2fec29da119"
+  },
+  "ForeverPlusPlus/Modules/Items/Loot/Loot.lua": {
+   "bytes": 2878,
+   "sha256": "a436324fede7febb0d5e32eca780f1eacc4e98795763d169ad5f63a70e7685ff"
+  },
+  "ForeverPlusPlus/Modules/Items/Loot/LootLog.lua": {
+   "bytes": 37609,
+   "sha256": "6e57a3c6d8084966bca859563a1687e6c15596c985c7ab111df53aadc1e78f85"
+  },
+  "ForeverPlusPlus/Modules/Items/Loot/LootRolls.lua": {
+   "bytes": 27448,
+   "sha256": "909db73fc8b752b638134a667e91debe3eee4209ee9e20bcd645818709de1ed3"
+  },
+  "ForeverPlusPlus/Modules/Items/Mail/BankAlt.lua": {
+   "bytes": 24994,
+   "sha256": "2e2dd779872e63be6ea2f183030f35b63f5e7ed0f2a2c7616d3b8593c3c166c6"
+  },
+  "ForeverPlusPlus/Modules/Items/Mail/Express.lua": {
+   "bytes": 7551,
+   "sha256": "219a511d910e6dfca8c0946d111684c3a1cac8d4a61510fa78489a9987738c95"
+  },
+  "ForeverPlusPlus/Modules/Items/Mail/Mail.lua": {
+   "bytes": 6422,
+   "sha256": "e986b062c20c4410418f957bffb3322f7909f7dd6b45487cc9e814440295b2cc"
+  },
+  "ForeverPlusPlus/Modules/Items/Mail/Recipients.lua": {
+   "bytes": 8038,
+   "sha256": "fbe166693a279b100ee62c70eeb30ae0d071ad750a504bbc9c7ffd0ce5517e54"
+  },
+  "ForeverPlusPlus/Modules/Items/Mail/Rules.lua": {
+   "bytes": 17321,
+   "sha256": "4e81f74f44723d18d3b4ed9001ad20b59575230ab9aedec4e670b3c8158b9165"
+  },
+  "ForeverPlusPlus/Modules/Items/Mail/Select.lua": {
+   "bytes": 11464,
+   "sha256": "6d07de22201a9358259242903393bbf88828e803923d125920a269e0e32ec1cb"
+  },
+  "ForeverPlusPlus/Modules/Items/Mail/Summary.lua": {
+   "bytes": 4576,
+   "sha256": "c90f85d0daaa6017d7a68b94e30a46fa4b0fc319780c282c9be4a23e6ae0613e"
+  },
+  "ForeverPlusPlus/Modules/Items/Vendors/BulkBuy.lua": {
+   "bytes": 13543,
+   "sha256": "0a4be2ba055a9376155ab741803cddd4fb8b782b342c9c4b7f752bcb0c08a852"
+  },
+  "ForeverPlusPlus/Modules/Items/Vendors/Repair.lua": {
+   "bytes": 5484,
+   "sha256": "bab20fc7c3a24ac320db065ffed02f8623f73f2de01aaf831980aa0442264ec7"
+  },
+  "ForeverPlusPlus/Modules/Items/Vendors/Restock.lua": {
+   "bytes": 13814,
+   "sha256": "45c18af0d32b62cf2dcf0589cbfaf4ac88e8817d394a2d4507f52468335b19db"
+  },
+  "ForeverPlusPlus/Modules/Items/Vendors/SellJunk.lua": {
+   "bytes": 3770,
+   "sha256": "dc2fa5ae4671595080807f3e0d341cdf3dffe6939d1bcf45357245cc1e457b03"
+  },
+  "ForeverPlusPlus/Modules/Items/Vendors/Vendors.lua": {
+   "bytes": 2388,
+   "sha256": "dd2b8139073d8aa69c5b01b760961bd2a7ef88a2ed65160ab5287e0e1acd2e78"
+  },
+  "ForeverPlusPlus/Modules/Items/Vendors/WideWindow.lua": {
+   "bytes": 6839,
+   "sha256": "be32ceb2bb0983cc027985d2a24e719cc0fcbfe3855ab35a678fc0cb1b5606f5"
+  },
+  "ForeverPlusPlus/Modules/Map/CompassBar.lua": {
+   "bytes": 47687,
+   "sha256": "493aaf023ed7ffbeea0ac5978fae6f9e571f464cf1def7ddc9698619601ca5c4"
+  },
+  "ForeverPlusPlus/Modules/Map/FlightTimer.lua": {
+   "bytes": 25813,
+   "sha256": "19a543e01e1d3740e4389bbe5d8284df03b6c561db6f9882e5b541e2868d0d8d"
+  },
+  "ForeverPlusPlus/Modules/Map/GatheringMap/Filter.lua": {
+   "bytes": 1950,
+   "sha256": "ae7ff0e5b1f32818c49941dc93a2c6545f4171f01e2f95453af92f9ce1ec089f"
+  },
+  "ForeverPlusPlus/Modules/Map/GatheringMap/GatheringMap.lua": {
+   "bytes": 39792,
+   "sha256": "b2e3aba1fdc994c013c643efa1ca2544812c9c08710544232f89525dcca9ff87"
+  },
+  "ForeverPlusPlus/Modules/Map/GatheringMap/Map.lua": {
+   "bytes": 5637,
+   "sha256": "9ab3414697d01cf14b38268c5702d6bd3e22ada0f934ea46524a667a16a3c186"
+  },
+  "ForeverPlusPlus/Modules/Map/GatheringMap/Minimap.lua": {
+   "bytes": 3639,
+   "sha256": "f8f20318e54e9661081cd5989325fa9355ad3cb7e12124c8124f8fdf9625dbe4"
+  },
+  "ForeverPlusPlus/Modules/Map/GatheringMap/Page.lua": {
+   "bytes": 34221,
+   "sha256": "5537ebc7809e301f912d9480d79173f0ac4a66e33b1011507b17a494ed3356eb"
+  },
+  "ForeverPlusPlus/Modules/Map/Minimap/HideButtons.lua": {
+   "bytes": 12654,
+   "sha256": "44c6bc87afa37079a25f43b2aaa7b10fc496ebb269cad7354ef78747d67928be"
+  },
+  "ForeverPlusPlus/Modules/Map/Minimap/Minimap.lua": {
+   "bytes": 1729,
+   "sha256": "a8a1eb8a91d9b4dda24427f62c1038442d2ffdeed03d3f7d8812f76c358a31f6"
+  },
+  "ForeverPlusPlus/Modules/Map/Minimap/Square.lua": {
+   "bytes": 32131,
+   "sha256": "7f6ffa07a19e4d83252b9d31c46edc74d41a8d40669208105960fa6d52476974"
+  },
+  "ForeverPlusPlus/Modules/Map/Mounts/AutoDismount.lua": {
+   "bytes": 3747,
+   "sha256": "4b3ce2915414e272d15fca67df4c5c2492912f13e19e4f3ea433daab5cec288d"
+  },
+  "ForeverPlusPlus/Modules/Map/Mounts/MountGear.lua": {
+   "bytes": 13782,
+   "sha256": "5e4c1ec79a73d7abdc1fc7ba4f7d4d86c0a51d23dcd54df3f739efaa5c8d1546"
+  },
+  "ForeverPlusPlus/Modules/Map/Mounts/Mounts.lua": {
+   "bytes": 2008,
+   "sha256": "93add040db444246d9f6079d3f5b4486a507b55f3c9865805ed8fd54f38ecd8d"
+  },
+  "ForeverPlusPlus/Modules/Map/Townsfolk/Index.lua": {
+   "bytes": 6566,
+   "sha256": "c4609ccf3d05019dba21c1786a2007484f97b73a4e5c533e7877420920d10843"
+  },
+  "ForeverPlusPlus/Modules/Map/Townsfolk/Townsfolk.lua": {
+   "bytes": 12157,
+   "sha256": "976c8d9517b6123f2c6dd28b72ccc7d1409a9e378567c673c23edcef5b70d02c"
+  },
+  "ForeverPlusPlus/Modules/Map/Waypoints.lua": {
+   "bytes": 59248,
+   "sha256": "cdeb7624f5940801c655c398b09bc5a68c6868f1e59d662de6de0614453800b8"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/Coordinates.lua": {
+   "bytes": 8818,
+   "sha256": "06d0f9f09ab199fcc841e671fe724cd1748d76adb40f87aeb28bc95ff73e8332"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/Filter.lua": {
+   "bytes": 2822,
+   "sha256": "476ceb7cf35b9e1d0f64ff9db178063de1640983a4341ecbecc574bde2aa1b99"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/GameIcons.lua": {
+   "bytes": 10195,
+   "sha256": "674fa7511ffef133fe240683028384e6b59060d72cd0d1248f3888dba92430cd"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/HideFilterReset.lua": {
+   "bytes": 2201,
+   "sha256": "1e8dc279b4efb5ea231ee472845dcd84f011b0c125e477ffb186f236c8015117"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/PointsOfInterest/BlizzardIcons.lua": {
+   "bytes": 3268,
+   "sha256": "b906164a74e0a84acb5f8a1edcd903d4caad81043046b8c1d7ac07f637324018"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/PointsOfInterest/Flights.lua": {
+   "bytes": 10815,
+   "sha256": "19afabc400993f6a03d4da396c51ac41c44f97d9ed12ca813db9940f31ed4871"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/PointsOfInterest/LeyLines.lua": {
+   "bytes": 10998,
+   "sha256": "bf1d33b77d729d16c88887ebca7f7519618e955a8d072625c03e707b75eb8a86"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/PointsOfInterest/Minimap.lua": {
+   "bytes": 5321,
+   "sha256": "b84ec07507c4e264ca6e76f7e32714efb0ca2f9ce45f6cad8c61a53e0e52c6ec"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/PointsOfInterest/PointsOfInterest.lua": {
+   "bytes": 44393,
+   "sha256": "9ceb5a5dbd53b88c32d3249fff75517e572a67300cd5596a1060a9dade92cc80"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/UnexploredAreas/Data.lua": {
+   "bytes": 29479,
+   "sha256": "da425d5e38b46b4e248afd99867951773807c22f7c74dfff393100110e8f6728"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/UnexploredAreas/UnexploredAreas.lua": {
+   "bytes": 12025,
+   "sha256": "0037866e99ded73c836794cccca45ece6766bda2f752f7733a378df92bc5496d"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/WorldMap.lua": {
+   "bytes": 7647,
+   "sha256": "0ba5945e70ac9c6335e8f1b29aa1b477f875e2b7ff95237c870072a60e189f3e"
+  },
+  "ForeverPlusPlus/Modules/Map/WorldMap/ZoneInfo/ZoneInfo.lua": {
+   "bytes": 35006,
+   "sha256": "023501b0953a93bfe7d501032a62d7107595a21c68bbbc351b6374be159ef372"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestDetails/BestQuestReward.lua": {
+   "bytes": 9258,
+   "sha256": "517baf9a4bf8ea2d0a75712edc353d26fe9bf654fb0b86115f1b97ba1bf013bd"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestDetails/ForeverIcons.lua": {
+   "bytes": 14726,
+   "sha256": "9fca47a9147ed050eae6b07507e1248eab10e5e3e54385c79e0db52a17ef6494"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestDetails/GrayIcons.lua": {
+   "bytes": 5609,
+   "sha256": "b610870f43e631b2c9760f02735ce2c0ec2b81723c2e24b1ae64e1dc2d4e5eb2"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestDetails/QuestDetails.lua": {
+   "bytes": 5025,
+   "sha256": "f4b9d9dd8ca02a5e18834f583d25b4d662264b10198fd31c9ba6ef205eb83b72"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestDetails/QuestItemSparkles.lua": {
+   "bytes": 2339,
+   "sha256": "24a37e2188bd6686db52c40854d0b55d038bf1fb043cb9b61451c89e72ee0965"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestDetails/QuestLevels.lua": {
+   "bytes": 8610,
+   "sha256": "ba5e6583aad48284bf40e5ecb21808a16eb9ba7b18576dc1c7376d2d3c7cba35"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestDetails/QuestReputation.lua": {
+   "bytes": 13223,
+   "sha256": "f995ff6ee09e5d383cbe700071ae89904c39051bf8a4f9bba7ed8c11d8a7eec7"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestGivers/AutoGossip.lua": {
+   "bytes": 10735,
+   "sha256": "90076e1d34bedd39c05fa594b0439201aafeba9ba14ebcc28ce5448ae115d87e"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestGivers/AutoQuest.lua": {
+   "bytes": 6388,
+   "sha256": "4c1302b8a41d5dfcbf4314bc8d558341962371e6715b003c29c9afcd3794eeee"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestGivers/QuestGivers.lua": {
+   "bytes": 1918,
+   "sha256": "64f9de88466bba293756fee2a6ce4dea5c9b6199046565072a441679ecd988f6"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestItemButton.lua": {
+   "bytes": 38328,
+   "sha256": "e7a72ff0da6da954799e2eb216f2e7e094ebc67e09a22dc8eb77d20588d1adab"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestPins/Index.lua": {
+   "bytes": 5277,
+   "sha256": "771e4d2da3390445fcb2e0ef979925377af4fa5e25e45181bbe2e8041772bede"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestPins/Map.lua": {
+   "bytes": 27810,
+   "sha256": "acbddaebd49b011704c8564b73d4c3e9112c076b5d232fd14c51cc72c0dc5a78"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestPins/Minimap.lua": {
+   "bytes": 6227,
+   "sha256": "bb224aaa51faa096a49a008f01b9cc5d3844b674bf60830cfd11d6852787a4a2"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestPins/Objectives.lua": {
+   "bytes": 21282,
+   "sha256": "b821cb7b0cd2faaff9623a8362b7a510660b7c69bcae166083a3b30f604c1936"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestPins/QuestPins.lua": {
+   "bytes": 17786,
+   "sha256": "8b9d53ccba93dcf4a1b8df3d9c0bd705626f11a3169319d7e75b5c1f7489e209"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestPins/Rules.lua": {
+   "bytes": 12211,
+   "sha256": "e8bdabef94fd635bcb89e1248095bcf9e15743d71900d43f33d5cee71a435ba3"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestPins/Tooltips.lua": {
+   "bytes": 2309,
+   "sha256": "6fe8cc7af7c610658cd394f766df52612576c1b65205e54fc2413746d3189bd4"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestPins/TurnIns.lua": {
+   "bytes": 4598,
+   "sha256": "bf61b9dde0edd6578456c5afcf76f7875492eeb3e1a907e721b561b61f110f1e"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestTracker/Header.lua": {
+   "bytes": 24804,
+   "sha256": "26bc0819b08fc6015d516b2ba52a9547099ba747d1d4aae6171171fdb6406244"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestTracker/QuestTracker.lua": {
+   "bytes": 80677,
+   "sha256": "345adb9e1d99cad591f0bad7d2211cbf5b2975e552a5b88f0ba4c3303173143f"
+  },
+  "ForeverPlusPlus/Modules/Quests/QuestTracker/ZoneHeaders.lua": {
+   "bytes": 25410,
+   "sha256": "49e94e11ccbdb4954cae6fb4a6b90a5f456cc6bc152e0480c9d3a316aa65519f"
+  },
+  "ForeverPlusPlus/Modules/System/APICompatibility/APICompatibility.lua": {
+   "bytes": 969,
+   "sha256": "bb78c172ddb9fae90b3ba86ae8f9ee332f336561fca00df10babdb14f6b66e5c"
+  },
+  "ForeverPlusPlus/Modules/System/APICompatibility/Auctionator.lua": {
+   "bytes": 10136,
+   "sha256": "8d6ca2bb396c63f69b3ebc5730d1b042bdaa7d78527f0f11a4692efd6211e0f9"
+  },
+  "ForeverPlusPlus/Modules/System/APICompatibility/Pawn.lua": {
+   "bytes": 11090,
+   "sha256": "ee79d6893a9d9705047dff26eb8e28bcc82ea38c3ad534a4869409af063cbdfe"
+  },
+  "ForeverPlusPlus/Modules/System/APICompatibility/TomTom.lua": {
+   "bytes": 9519,
+   "sha256": "28866968192a1cdaad39e5545f2de26db8d827ec067c191d4e249ce71404e5c8"
+  },
+  "ForeverPlusPlus/Modules/System/Commands.lua": {
+   "bytes": 5412,
+   "sha256": "0d8461a4c0e93b4605d19408808b17e3d816bee6f6d207d97327121d9a3f2eea"
+  },
+  "ForeverPlusPlus/Modules/System/CompatibleAddons/CompatibleAddons.lua": {
+   "bytes": 9620,
+   "sha256": "1f527f4d2a487440df958a80a8824b79701ea0c6e059d20b65a42e87f1422677"
+  },
+  "ForeverPlusPlus/Modules/System/ErrorCatcher.lua": {
+   "bytes": 51002,
+   "sha256": "adc1d32e97a3109b0e9232f67b63be40ffac2ba89d281ed554895f46fa874020"
+  },
+  "ForeverPlusPlus/Modules/System/MinimapButton.lua": {
+   "bytes": 41364,
+   "sha256": "34ede0558b528805570647ef9e6960fbfb5496e4ba8ce749121cf7653d4b4993"
+  },
+  "ForeverPlusPlus/Modules/Tools/ConsoleVariables/ConsoleVariables.lua": {
+   "bytes": 35283,
+   "sha256": "6eece5bc2a3efaf65a470ca5a64a3d3624ce5f0e29464090e1ebc4556017584d"
+  },
+  "ForeverPlusPlus/Modules/Tools/ConsoleVariables/Locks.lua": {
+   "bytes": 6131,
+   "sha256": "2216846cf94b4c504d2bdaef0a508b1241a7fb5e9e0a803e2a0c34ed0550ee47"
+  },
+  "ForeverPlusPlus/Modules/Tools/ConsoleVariables/Popular.lua": {
+   "bytes": 6327,
+   "sha256": "7ac2986bdc5ee51b09a4d3291be075ff7c3d7149d7b08e91a4669bb0736e34b5"
+  },
+  "ForeverPlusPlus/Modules/Tools/ConsoleVariables/Snapshot.lua": {
+   "bytes": 7425,
+   "sha256": "f358a5598a095ed4a5bbe516885ce57e2c1a93c88f81a5963cea0523bcb8da24"
+  },
+  "ForeverPlusPlus/Modules/Tools/ControllerMode.lua": {
+   "bytes": 11591,
+   "sha256": "651b7e2cb5c572ef53cfeab661e7528642178599d70f4f41b9a94f8c4cb79c70"
+  },
+  "ForeverPlusPlus/Modules/Tools/Debug.lua": {
+   "bytes": 1705,
+   "sha256": "89e4a54f5c6afa877eaeda73c5ce5d610ff3c0a1661ea8cc4e252517c0a8335f"
+  },
+  "ForeverPlusPlus/Modules/Tools/GearProbe.lua": {
+   "bytes": 22744,
+   "sha256": "417f524a193b6f84b6decdc2492b5472833a38a6a440fe8da72e3bc565208de2"
+  },
+  "ForeverPlusPlus/Modules/Tools/MemoryTest.lua": {
+   "bytes": 7073,
+   "sha256": "5d8d2ce0b95a3eab657146a5891913631a9b902b6bd5827bcd86c1cb9aa3ed77"
+  },
+  "ForeverPlusPlus/Modules/Tools/Profiler.lua": {
+   "bytes": 17995,
+   "sha256": "5f34ab2c36c1e2df119f1285018faa235f81fc3a30775ef5724064567d58365a"
+  },
+  "ForeverPlusPlus/Modules/Tools/Screenshots.lua": {
+   "bytes": 16967,
+   "sha256": "116b289dce11a42c159a0b66b6ea61487b6b071f716cf63f661e7b0398ddfd91"
+  },
+  "ForeverPlusPlus/Modules/Tools/SelfTest.lua": {
+   "bytes": 50542,
+   "sha256": "b5a43be048efeb7ae645836fe016fa64001ac84e753da8df1aafd4d3717823ed"
+  },
+  "ForeverPlusPlus/Modules/Tools/TaintWatcher.lua": {
+   "bytes": 6950,
+   "sha256": "de94007203a20d55be2b9b157df9f4d15b0078d12269d2836c25cd2b30712d74"
+  },
+  "ForeverPlusPlus/Modules/Units/Nameplates/DungeonNameplates.lua": {
+   "bytes": 6747,
+   "sha256": "5e1bfb32e362fd242bf2754dde7acc2c2b074d9abe741f1b718622f5aef3d0e2"
+  },
+  "ForeverPlusPlus/Modules/Units/Nameplates/NameplateColors.lua": {
+   "bytes": 13646,
+   "sha256": "5f18329952b72ec1879a844f3b2af7ab4ca12c67664a64111a5665be65ef2fe6"
+  },
+  "ForeverPlusPlus/Modules/Units/Nameplates/NameplateComboPoints.lua": {
+   "bytes": 18127,
+   "sha256": "124e0760850f41976c97d73a65d7aeaf2d601372ed3fbc208e5b5f7bd0e45dd2"
+  },
+  "ForeverPlusPlus/Modules/Units/Nameplates/NameplateHighlight.lua": {
+   "bytes": 7372,
+   "sha256": "e00658db07dd3e49d045d05457d5ccdd1428faacffd57f6365926bbc6c02db3f"
+  },
+  "ForeverPlusPlus/Modules/Units/Nameplates/Nameplates.lua": {
+   "bytes": 5613,
+   "sha256": "b0bbb3646258f73e3278621cf3836aecdcf69bfeadcee88a16207221edf16e9d"
+  },
+  "ForeverPlusPlus/Modules/Units/Nameplates/NpcNameplates.lua": {
+   "bytes": 10062,
+   "sha256": "3034236e2290efe75696c7519fdd5bfd84e7f762785ea601057d92ccb3a247a9"
+  },
+  "ForeverPlusPlus/Modules/Units/Nameplates/PlayerNameplates.lua": {
+   "bytes": 34596,
+   "sha256": "daad36343f6da80c2bc30457d38fc5d2447ced1e05d5a8583cb595c38d1c4c55"
+  },
+  "ForeverPlusPlus/Modules/Units/Nameplates/QuestNameplates.lua": {
+   "bytes": 34132,
+   "sha256": "f5735b8d20f4a074eaa6d0b8eb0b84dceddf4d94386269ff6f07e46dc6975bd3"
+  },
+  "ForeverPlusPlus/Modules/Units/RareAlert/RareAlert.lua": {
+   "bytes": 9920,
+   "sha256": "386ff7b9531197e75d3261aea2f069f16499571adffaefec34e0f9877390a960"
+  },
+  "ForeverPlusPlus/Modules/Units/RareAlert/RareRules.lua": {
+   "bytes": 5779,
+   "sha256": "08a0837ac3adfc3d25ee770e404d44d3bb48ee712daa143edfa140259fc1cab2"
+  },
+  "ForeverPlusPlus/Modules/Units/TargetMarkers.lua": {
+   "bytes": 19325,
+   "sha256": "b7d2ab83c7a4648d7ef8586e5b2e833f6f01e89f0e9fca69e13d58de8d634d6b"
+  },
+  "ForeverPlusPlus/Modules/Units/UnitFrames/ClassColors.lua": {
+   "bytes": 26315,
+   "sha256": "27c934931d72bb21aed7dd20eaa60a0953da5c2f13adce3299283c1ffd9891b2"
+  },
+  "ForeverPlusPlus/Modules/Units/UnitFrames/ClickCastExceptions.lua": {
+   "bytes": 10218,
+   "sha256": "86e0f41b61fd5489432eeaaf924b77f6c4df864f0c87ec8f6e6c948322bdc82a"
+  },
+  "ForeverPlusPlus/Modules/Units/UnitFrames/DruidManaBar.lua": {
+   "bytes": 15270,
+   "sha256": "831bb84d26a0b9511b8637094f4d954700ece3b06ec0ccd424ad943a71fcb7b9"
+  },
+  "ForeverPlusPlus/Modules/Units/UnitFrames/PartyFrameText.lua": {
+   "bytes": 5050,
+   "sha256": "4d09a24f398d41eb936a590b89dba3fdb0463ef07c5c8cfd9a24f9262284b043"
+  },
+  "ForeverPlusPlus/Modules/Units/UnitFrames/PortraitDragons.lua": {
+   "bytes": 18445,
+   "sha256": "1886d7bdd4908cf6161c4fe4d3bfd5b53be1c1580dc4354f9c1d58033f5d886c"
+  },
+  "ForeverPlusPlus/Modules/Units/UnitFrames/UnitFrames.lua": {
+   "bytes": 3486,
+   "sha256": "0c3dbee5a3bbf5d8fb487de5c8a1668a33667b38b473ca2cd68b76500fd78dec"
+  },
+  "ForeverPlusPlus/Settings/About.lua": {
+   "bytes": 20192,
+   "sha256": "4f8428f5aad7579d0288353c82d06832ecc63d3a8adb5f7b102b407cb5c45d1e"
+  },
+  "ForeverPlusPlus/Settings/Changelog.lua": {
+   "bytes": 17467,
+   "sha256": "0ea1328dcb16518e23e940b482e1c0012345a9a89a879581035ae1baca206fd6"
+  },
+  "ForeverPlusPlus/Settings/Debug.lua": {
+   "bytes": 7976,
+   "sha256": "4a12763c3b425cf60a524c7eafb7357d300a244e7893bdafda5846c32f1fe8c8"
+  },
+  "ForeverPlusPlus/Settings/Model.lua": {
+   "bytes": 48848,
+   "sha256": "12df8a81218ab76495e302cfa50b97b2c4955c3699e3ffae84b515e09f678336"
+  },
+  "ForeverPlusPlus/Settings/Page.lua": {
+   "bytes": 109721,
+   "sha256": "81d128f2c4b5d46f72e53b4196ef94a8b4332a769d245a851579dd5c726ae0a0"
+  },
+  "ForeverPlusPlus/Settings/Profiles.lua": {
+   "bytes": 22240,
+   "sha256": "879ef291e62c311b4ae2b700d2ff80a8ac0b0c546ffe85ee8dca9f0bdba9e060"
+  },
+  "ForeverPlusPlus/Settings/Settings.lua": {
+   "bytes": 41402,
+   "sha256": "9c7a3860f1e8d42660a0173948f113c7ae9dd26836c36704515f588b9fce14a3"
+  },
+  "ForeverPlusPlus/Settings/Window.lua": {
+   "bytes": 4153,
+   "sha256": "93b42b0f869ac862c53c368740a5f592705709bb0f374b2f777b7d212b4a5cd3"
+  },
+  "LICENSE": {
+   "bytes": 1071,
+   "sha256": "26f8bdd3f2a266c232a618c71528cf8388de781dea86791be463c251464586e7"
+  },
+  "README.md": {
+   "bytes": 51095,
+   "sha256": "d7ba61fa4adc014d7054d96f83c7afca2d0fe7900a801a7dd27d63cd1628e6e4"
+  },
+  "docs/api.md": {
+   "bytes": 49562,
+   "sha256": "6793046348e04baabed5fe51831487906f01ce605591de18dd0c5fe6b6166405"
+  },
+  "docs/architecture.md": {
+   "bytes": 321174,
+   "sha256": "7928aa479a1e1a7f725b0d8f76b4360d2fe1a9b1778266d9e631b2bdaaa5225d"
+  },
+  "docs/description.md": {
+   "bytes": 42717,
+   "sha256": "e5ec179d32663398f5bb5638a779571db7aa9c6a497c536f17a2dca489867715"
+  },
+  "docs/forever-api.md": {
+   "bytes": 478574,
+   "sha256": "ecc8ecbfd4f09778eb5c781bc09bee27602f6adcfabbcec14902ea1d914c96f2"
+  },
+  "docs/project-icon.png": {
+   "bytes": 623286,
+   "sha256": "69f5618216b93f7e5060504959fe8cf8b79dd86606c02d2af5d3a3b161e53f1a"
+  },
+  "docs/questiedb.md": {
+   "bytes": 27209,
+   "sha256": "0e93541bcb331e75e719c1dd4184b2db430d300ccf08222678dc729d31d65663"
+  },
+  "docs/settings-audit.md": {
+   "bytes": 42932,
+   "sha256": "5d2804a2c108c0344644dd01ce96a2003a03c649905b2a6c8dee7d336e3b61c2"
+  },
+  "docs/settings-groups.md": {
+   "bytes": 12429,
+   "sha256": "4f1fcf67ad76db1bf584e99c314cb33458eace16f48926b6cec123c1ecc53c2a"
+  },
+  "docs/settings-layout.md": {
+   "bytes": 28973,
+   "sha256": "62178f7cc18d6761d668a52cfca8b09efa0f9d6149c1c80121751cab80b85e46"
+  },
+  "docs/settings.md": {
+   "bytes": 70478,
+   "sha256": "3f338f476b63c7c07b3a69716739cb1ca35b922761fb1907844afc170a9a1e85"
+  },
+  "docs/stat-weights.md": {
+   "bytes": 28383,
+   "sha256": "79d24dfacc0fe89adcf7f69aba3e9302fb8922f144a9ae5d6b7726b3b8f615ca"
+  },
+  "docs/table-survey.md": {
+   "bytes": 25312,
+   "sha256": "587754230bb246275192c2aee720cbcc08d897a3612ec9674661bdba627dcdb7"
+  },
+  "docs/translations.md": {
+   "bytes": 16099,
+   "sha256": "1493e46913a1571982180fd9d4f55f4c221eee090b4e4bb502f389a7019c4e1f"
+  },
+  "tests/README.md": {
+   "bytes": 14070,
+   "sha256": "f95e788e8f3c6bd7c0f884b4ca1a70fd8e648ca01bad07084af2854475831a81"
+  },
+  "tests/data/GameText.lua": {
+   "bytes": 93317,
+   "sha256": "fa449731bade29d2e4217fde97394ff2157cc62895ef80c05fa6b869a10a26b7"
+  },
+  "tests/data/Saved-1.10.0.lua": {
+   "bytes": 40932,
+   "sha256": "e1cf6d29227e573d1a1d99bbb2f01592f6c50a4672b104a8736f0e516792b7a7"
+  },
+  "tests/data/Snapshot.txt": {
+   "bytes": 91476,
+   "sha256": "50a3ff8562fb68ff3ba2d4112805b79f305c77aee92a6fdce0cf2305799c9683"
+  },
+  "tests/fixture.lua": {
+   "bytes": 6401,
+   "sha256": "ad85ebadbb82b7701789250c126375732538cc41990742f22289e63d9ad53723"
+  },
+  "tests/lib/bytecode.lua": {
+   "bytes": 3752,
+   "sha256": "1bd25315978a4f60831d0de3778f738693c12398edb3dc3564ed52892c6d3dd0"
+  },
+  "tests/lib/core.lua": {
+   "bytes": 8058,
+   "sha256": "9069f3f01e86d20f15dd99090af101318df00201455e8a8ce85a95266ed63abe"
+  },
+  "tests/lib/env.lua": {
+   "bytes": 10608,
+   "sha256": "a1c1fcaeb3d81fca9e471399119e43c7f812c38b1b4c2e4c9b14be550b786b35"
+  },
+  "tests/lib/harness.lua": {
+   "bytes": 4372,
+   "sha256": "d8e5355de81bac99e596d24ca54a5ca6c71f2bc2b6bfe5a92930d49ee6c99967"
+  },
+  "tests/lib/locales.lua": {
+   "bytes": 8929,
+   "sha256": "6b087541f52f4000ed830ea9c54691780bb3a4fdfa3ce11c8bfb8414c3a9a36b"
+  },
+  "tests/lib/snapshot.lua": {
+   "bytes": 5074,
+   "sha256": "0359704c97189648d0aea06b81685c840f14ee8b9319f56f1b91b276ee695866"
+  },
+  "tests/lib/standin.lua": {
+   "bytes": 6093,
+   "sha256": "0aeba0592a5c9cb89e12a03904aec09cf734a61c3491fdb7444bb29b74163879"
+  },
+  "tests/locales.lua": {
+   "bytes": 3664,
+   "sha256": "cef08e19c1de604635e3970f8b7f027a829c7486a3a3647641d7486c41d9a06b"
+  },
+  "tests/locales/deDE.txt": {
+   "bytes": 145685,
+   "sha256": "acbf890287dafe20a65ec8b187b0cf185e03376d56ca926b4eb46b363fd8b3bf"
+  },
+  "tests/locales/koKR.txt": {
+   "bytes": 145685,
+   "sha256": "3f5f20e8c73efcd459f72f9fd9ce7b28eb7d93c9fecdffc1873459cbf4997586"
+  },
+  "tests/locales/ruRU.txt": {
+   "bytes": 145685,
+   "sha256": "0bb4bd631516939b7c1e4b087633483c78b06544d0568a213c8b433bb5b2ec95"
+  },
+  "tests/locales/zhCN.txt": {
+   "bytes": 145685,
+   "sha256": "a8f7d75c64c04f2414a3c9dcca0549a1f9946439db18f31cdace8f6d6be6d3d7"
+  },
+  "tests/locales/zhTW.txt": {
+   "bytes": 145685,
+   "sha256": "e8df5f3c890855442a3be1188e02d5ec2b8e377550b21592e05e4a05debe41d6"
+  },
+  "tests/run.lua": {
+   "bytes": 3546,
+   "sha256": "d19f8ed745c913d2a086228899a0094f85e6e19f4b12fa6bcb19188c9a719ea1"
+  },
+  "tests/snapshot.lua": {
+   "bytes": 1505,
+   "sha256": "614d236ac3d5cc8cf141b9a2c9b00794ad26a97177d34c83981182b1458c2dca"
+  },
+  "tests/spec/addons.lua": {
+   "bytes": 2489,
+   "sha256": "7dae813c8cc9a7f0f978d1da7d5578b41586cb810731ec5a7cb7d843b99e7e17"
+  },
+  "tests/spec/ammo.lua": {
+   "bytes": 4686,
+   "sha256": "5f18a4e274359946bdeb1ea18655d4eb16704b61323a8bcbb5c8a3bb6d551313"
+  },
+  "tests/spec/api.lua": {
+   "bytes": 36010,
+   "sha256": "b32b42e7555bf0d1a962c10791c32aa9f4331e15a556d329e44ef2efb6ea332e"
+  },
+  "tests/spec/arrival.lua": {
+   "bytes": 5431,
+   "sha256": "ca660978f8a81747ad0b6a8eaad1890e305e3fe8e820ff6961a58019b173ea40"
+  },
+  "tests/spec/auctionsearch.lua": {
+   "bytes": 2091,
+   "sha256": "f5b3bf1a67a426714c92e0beebe286637a41e484db7924e4412e073419c67816"
+  },
+  "tests/spec/autoroll.lua": {
+   "bytes": 6102,
+   "sha256": "3ba607d162a0bec70986f1fc4caa3eb224fe04959f6d371680d95862b7629f1d"
+  },
+  "tests/spec/bagaddons.lua": {
+   "bytes": 14185,
+   "sha256": "ced3a11297c7aa379976fdcf28dc9888d6fd521ecc1de6de4cc50944e5d3f89b"
+  },
+  "tests/spec/bags.lua": {
+   "bytes": 10106,
+   "sha256": "ad1df7f8b83710ab4c01cef6d48278fc51e96389411cede80227f3f83722d0bb"
+  },
+  "tests/spec/barfader.lua": {
+   "bytes": 6411,
+   "sha256": "c5dd75b142f31e4ad7cdaee501c392ac031de19c72be55eaa19da640ac7ea9d8"
+  },
+  "tests/spec/characters.lua": {
+   "bytes": 13984,
+   "sha256": "688bd689dc8d98ac56654480067935f73ca2c40fa4f5e95d58787bcb8bf429c2"
+  },
+  "tests/spec/chat.lua": {
+   "bytes": 18732,
+   "sha256": "a65c2b71e960a9acad86f5f4ff800eb0944a8c05bdf9b22da9470dc807d22d2d"
+  },
+  "tests/spec/colors.lua": {
+   "bytes": 6810,
+   "sha256": "2a1fae6d1816565d9fef2b79b9a992786de7a3667ac633b4651e40026563291f"
+  },
+  "tests/spec/consumables.lua": {
+   "bytes": 16465,
+   "sha256": "e7b0d2ddd4a3d41cb1c2b991923915dde63616d2fd5ff6e631aca19665fbecb2"
+  },
+  "tests/spec/cooldowns.lua": {
+   "bytes": 2730,
+   "sha256": "dc7633a6fefa3f47d8f11ae58886e8566140067fdb9887e882867a696d2f41cb"
+  },
+  "tests/spec/core_coloroptions.lua": {
+   "bytes": 2283,
+   "sha256": "e205175d3fb8284c99b6007144408b98b86632c7df1bc74428563a68860fc12a"
+  },
+  "tests/spec/core_commands.lua": {
+   "bytes": 3137,
+   "sha256": "ac716e8d15c615221334186443be372ceecd8dee96219db7ab3f112031dc780c"
+  },
+  "tests/spec/core_frames.lua": {
+   "bytes": 4990,
+   "sha256": "ccbdba0397db44da5a5e7f4a8dc863e7acd1977f40a484ca3bbb05e13149c7ad"
+  },
+  "tests/spec/core_hooks.lua": {
+   "bytes": 1342,
+   "sha256": "3bfc499c1fea990e6f1cb525a9ef067ca14c1114716bde028d9a5e2595036cfc"
+  },
+  "tests/spec/core_language.lua": {
+   "bytes": 2042,
+   "sha256": "82e7f0f3eb1777e82fecef2bf0e4b9bb192c3cd6be6a4abc1dca26aa6ba59167"
+  },
+  "tests/spec/core_modules.lua": {
+   "bytes": 8262,
+   "sha256": "6754e67977fcd4a26c0cde487bd63a98729a3cf0d2b512d3f22d4290927c428a"
+  },
+  "tests/spec/core_parts.lua": {
+   "bytes": 9870,
+   "sha256": "e000aff25eeb30f053e9210bb6c4c35bf0b895bc4c34b1c5f08aa87f888a2cc0"
+  },
+  "tests/spec/core_pluginkit.lua": {
+   "bytes": 16986,
+   "sha256": "86f3561fbcd3737c3cc3167fdcebf023936c54fe91422e2de8b0d53553c4ae9b"
+  },
+  "tests/spec/core_plugins.lua": {
+   "bytes": 5640,
+   "sha256": "deb2192ea673f264d49f93fd2412ff2eb0b5eacc083fc1deea35e2c87bb7e50c"
+  },
+  "tests/spec/core_presets.lua": {
+   "bytes": 5369,
+   "sha256": "38776b99a7f24b2378f37f6b408ca6f19acbb0ddf6ee270883b9d4c4bd6adada"
+  },
+  "tests/spec/core_print.lua": {
+   "bytes": 4580,
+   "sha256": "51e754a0dd8907919fcdfb1e246d26945defb6dec824caf73358e52913b2df8f"
+  },
+  "tests/spec/core_profiles.lua": {
+   "bytes": 3445,
+   "sha256": "ca6dc4e8831d5704c0cfaa12dc6ad92499ceb7f2258ab549ddc4e004dee7f675"
+  },
+  "tests/spec/core_settings.lua": {
+   "bytes": 3785,
+   "sha256": "009b62715947952906d569d42d85a08e8fcb136cf5df7fe3723894bc91f72fba"
+  },
+  "tests/spec/cvars.lua": {
+   "bytes": 14569,
+   "sha256": "7669ebac53b13c983c636a21d53e91d0868d406bc235d61be5bbb432898957bc"
+  },
+  "tests/spec/disenchant.lua": {
+   "bytes": 8972,
+   "sha256": "39e770f2360c1af5954b32607501ef70bc7070bd072720f6b1c84353f078e47c"
+  },
+  "tests/spec/docs.lua": {
+   "bytes": 3705,
+   "sha256": "1d7401aedb10ac65ca36a1be2c8ea524b22631eb30b93e938a8fc9dedbcb9ea0"
+  },
+  "tests/spec/dungeonmaps.lua": {
+   "bytes": 4412,
+   "sha256": "4b684ba05fff0cf5655b9a8cfa258be76d0344bb04ca3249d498bae7f4f3de92"
+  },
+  "tests/spec/durability.lua": {
+   "bytes": 2021,
+   "sha256": "844432dfe2f193441e24b12f870c2f36de65f2984ac8f4e9d1bf6d86288c5327"
+  },
+  "tests/spec/editmode.lua": {
+   "bytes": 8446,
+   "sha256": "ca587fe33650ad27691c7f9f20566d7563b1b3117b048712619d98dd7942f9ab"
+  },
+  "tests/spec/equipment.lua": {
+   "bytes": 41759,
+   "sha256": "0d02d4c12ce1482587353346b22a47d2db5fcaa1e87cd08023bd5c5b7b89b70e"
+  },
+  "tests/spec/errors.lua": {
+   "bytes": 2568,
+   "sha256": "2db7fda501c6a60502296aea4476a5dda8bf0ef4481c84476061d77c519d0b7c"
+  },
+  "tests/spec/fishingsound.lua": {
+   "bytes": 5273,
+   "sha256": "95521d2838b8da538fbb5cef60bda6b077a272d5a7033ac049f67865e8607ae7"
+  },
+  "tests/spec/fixture.lua": {
+   "bytes": 8527,
+   "sha256": "5b70d9b627d6fb273c798fe3573cafbdb95bdcba37cf0a1cc71f767ec46ed429"
+  },
+  "tests/spec/fixture_kept.lua": {
+   "bytes": 8512,
+   "sha256": "a1d009d6e8f0c7b151ba5240f77ce87ea525eddc6d988444854b6ba50cb3d86b"
+  },
+  "tests/spec/fonts.lua": {
+   "bytes": 9762,
+   "sha256": "cb60e49d62fc363db62d0abdc209168249646616da25d8e0e71de3d58371131f"
+  },
+  "tests/spec/gamedata.lua": {
+   "bytes": 13134,
+   "sha256": "cd185d3c7a8800ce370a7bd88c2ae5df13845d9306cee616593a3e6242d941c7"
+  },
+  "tests/spec/gamepad.lua": {
+   "bytes": 4923,
+   "sha256": "368c89b2bd56799e021126c20af56c592104bf3500bf4757c0ab8d3039dcfcc0"
+  },
+  "tests/spec/gametoggles.lua": {
+   "bytes": 6433,
+   "sha256": "c55659cddb811bd3095f03b5c71f19a5bc1ed99c95811171bce73b3d44ab3c83"
+  },
+  "tests/spec/gathering.lua": {
+   "bytes": 8770,
+   "sha256": "a9020e9c8cf6e71edad1a5da2ee3d12d6e280b81c252f75ac8f730c703eea2ba"
+  },
+  "tests/spec/gatherlisten.lua": {
+   "bytes": 12488,
+   "sha256": "a0ce373fa65a67c5058588df10d5f3e917c4ab0b1a46f68d0f72913f35e7e6e5"
+  },
+  "tests/spec/globals.lua": {
+   "bytes": 5454,
+   "sha256": "64691354309c55665c507a28985fedef40b1db114b74e028cfca6dc1ce535458"
+  },
+  "tests/spec/groupinvites.lua": {
+   "bytes": 7832,
+   "sha256": "1e70b54337764862fad9d80eed1882b70d79bf2d6d5376778d9b1e836160b73f"
+  },
+  "tests/spec/hitcap.lua": {
+   "bytes": 6226,
+   "sha256": "a684a2f18faec59ff55c40d47f8f641a576f0ab409471983563b8fbf0082b0c4"
+  },
+  "tests/spec/inspect.lua": {
+   "bytes": 8272,
+   "sha256": "682a6a137d177767a0a9aace2037bbfc35e6d6ac6942ea03961fdaf24ec0e993"
+  },
+  "tests/spec/instances.lua": {
+   "bytes": 3134,
+   "sha256": "b2ae5629bb917cafc254ce4487afc47c2053a390498dce56d54c9d528276fb91"
+  },
+  "tests/spec/itembuttons.lua": {
+   "bytes": 2463,
+   "sha256": "d890fdcf200da0b76f8e00466a7305547025c58b6596e82c7754e47509b88c56"
+  },
+  "tests/spec/items.lua": {
+   "bytes": 36249,
+   "sha256": "07053b6a10322714d58dfb17da1d83589ac7de36fe126eae3ed2c0833a013e06"
+  },
+  "tests/spec/itemtooltip.lua": {
+   "bytes": 4071,
+   "sha256": "1ecc75c452c6cf50685da7bff897da80741b81e6f047e62e21a25eb3ffb268aa"
+  },
+  "tests/spec/keys.lua": {
+   "bytes": 5665,
+   "sha256": "d0a9cc04a17c9e62101b89a540221458f4719d286a3ef43af6608cd855e25e28"
+  },
+  "tests/spec/levelingbis.lua": {
+   "bytes": 6211,
+   "sha256": "dc9db64ae9f0534e5683ae04396147c9c7005dc72ca62f6fa0425b4706b73a59"
+  },
+  "tests/spec/locales.lua": {
+   "bytes": 11454,
+   "sha256": "07742be0f118b3908949c68954acb2f123c0913b0d0d9f79f7ea50843fa2a5bb"
+  },
+  "tests/spec/loot.lua": {
+   "bytes": 7726,
+   "sha256": "80e18d266a3a9635fbd364ab2c7d8263c55c64b30c1a6308be6936fdb78b3c8d"
+  },
+  "tests/spec/mail.lua": {
+   "bytes": 13527,
+   "sha256": "9fce1edc940d15cccdca969860c47ce50649ab948c52f91be82e2ed641b1ba92"
+  },
+  "tests/spec/mappins.lua": {
+   "bytes": 4253,
+   "sha256": "bbe6cb571bfad7a4fafaeae1c3f6abbdbf4a7e9f55f80798ab18324fe13834ad"
+  },
+  "tests/spec/menus.lua": {
+   "bytes": 3090,
+   "sha256": "fd3d6abfcd6e6681eaa610b11f3051baad7a654633a37835528f0e31196f7749"
+  },
+  "tests/spec/merges.lua": {
+   "bytes": 96639,
+   "sha256": "2fb80756a72c41bb94a1d07d1770633e6eac8d4c9ae6556db36cd4efe1ca6b25"
+  },
+  "tests/spec/migrations.lua": {
+   "bytes": 31826,
+   "sha256": "18400243127c99962b58df4c2fa9e72e87abaa4723bbcdd0b03587b02a8d59c3"
+  },
+  "tests/spec/minimappins.lua": {
+   "bytes": 12312,
+   "sha256": "add6b7e7bd19ea185fa1157f37bbba95d0c7ffb7f7b5bce12338400ea871b41f"
+  },
+  "tests/spec/modules.lua": {
+   "bytes": 29067,
+   "sha256": "acc6ea2924ae5d82373278a787bcfdc4211100119b975a7f6305525cf4d137e5"
+  },
+  "tests/spec/money.lua": {
+   "bytes": 1108,
+   "sha256": "26edcb797a56c7ed0991017a5cc3ba5fee00550fcad2b719d1d1197424db9f7d"
+  },
+  "tests/spec/otheraddons.lua": {
+   "bytes": 10645,
+   "sha256": "b08998e51a6bfa9201880ae776bce371b17767beef7a8fee3f523b7a61ac0d11"
+  },
+  "tests/spec/players.lua": {
+   "bytes": 30317,
+   "sha256": "95031ab36e550781321e445fa65ac81da5af4169303007a5680cced5c6f1a5cb"
+  },
+  "tests/spec/plugins.lua": {
+   "bytes": 25456,
+   "sha256": "6f87b9879fd7c7efa30c85e16bdb1dbdee17e62b56fc9f56d240a97fac80d3c3"
+  },
+  "tests/spec/prefixed.lua": {
+   "bytes": 4382,
+   "sha256": "1f34e838ffa8b031decf137292f047f9b36653aed987cfd1952f3b3ec9618dd4"
+  },
+  "tests/spec/presets.lua": {
+   "bytes": 11177,
+   "sha256": "175868d455c0c5e72a90303329910b18e5d08539012722e6232326a9752fbff1"
+  },
+  "tests/spec/previews.lua": {
+   "bytes": 3696,
+   "sha256": "702d5a488d0aa391abd16782e3d5fc38e810c29a69a64e02dcccaa9f2cd28b0f"
+  },
+  "tests/spec/prices.lua": {
+   "bytes": 15441,
+   "sha256": "3650e12b7d42a9d108076563eecb0f4fa051506f241912fa386f78e40ef36505"
+  },
+  "tests/spec/profiler.lua": {
+   "bytes": 6414,
+   "sha256": "46af0504597c2a6c1071d45156d2e4e4e9a69d13bdc1fcfd979b6ca2be40030f"
+  },
+  "tests/spec/profiles.lua": {
+   "bytes": 14761,
+   "sha256": "2caa394bdeb62d103377f70b091c93fbadccf876155a15b37b21b11b9b6cc3cb"
+  },
+  "tests/spec/profileshare.lua": {
+   "bytes": 9710,
+   "sha256": "62738f4c9bec8c7776984c1228ec00bcc4b0444af2cae6462145727886aecbeb"
+  },
+  "tests/spec/questiedb.lua": {
+   "bytes": 27888,
+   "sha256": "da7e0afe6fb5bc21b92c0e5393b9e4349ed5f2dfed47a2dc44db4d4cbd7734d8"
+  },
+  "tests/spec/questpins.lua": {
+   "bytes": 17513,
+   "sha256": "83710c7a81b6615f4b532327a1599304a40ceeca7ac79a2127ab50916b87e313"
+  },
+  "tests/spec/quests.lua": {
+   "bytes": 7546,
+   "sha256": "5bf7e642f746456005667e90e29d07e902915d26cffbd197153ec85ebe238a2c"
+  },
+  "tests/spec/questspots.lua": {
+   "bytes": 12951,
+   "sha256": "d6d92895718baca37b68257f843716318cfb8a765956c9bf7700365f7ad76196"
+  },
+  "tests/spec/rarealert.lua": {
+   "bytes": 7525,
+   "sha256": "5e277defb6eea9967fb88d10c7d3af31cbfb42ffa950c8dea4c437063ccc54ed"
+  },
+  "tests/spec/reagents.lua": {
+   "bytes": 6629,
+   "sha256": "a9eff86dd289500c458a19a8309883dc819b4dd612b2102afbc757207d7fe629"
+  },
+  "tests/spec/realmtime.lua": {
+   "bytes": 2736,
+   "sha256": "2baffbf8f6419f84947a5fc4fc7696111f4938a906983d0e9e28ff32fe637281"
+  },
+  "tests/spec/recipekinds.lua": {
+   "bytes": 5071,
+   "sha256": "40a9a15281130c66e2fcb1883775013020675da2ccffbad28f336d53a3244c20"
+  },
+  "tests/spec/recipelevels.lua": {
+   "bytes": 9032,
+   "sha256": "4ec77c77ca9a2a09c5eefa41cfdd1d79f01a0cb541db22d0204d4eecf7baa82d"
+  },
+  "tests/spec/recipeorder.lua": {
+   "bytes": 4053,
+   "sha256": "25b9b261661891acfc3a308f8f007cab16cefe65874bb162945e3de08fb16d8b"
+  },
+  "tests/spec/reciperows.lua": {
+   "bytes": 7242,
+   "sha256": "74e4b9c2f3cefdfac9e748f9c4d1c0407e4c8c0d96006723df64995e5a061819"
+  },
+  "tests/spec/release.lua": {
+   "bytes": 3653,
+   "sha256": "bc4b0542b0e69a5e23066d01e7834433b11d4cccf35aee10d5e53f97091c996a"
+  },
+  "tests/spec/rules.lua": {
+   "bytes": 7593,
+   "sha256": "bb4ee7aaa689cc47d3341b22e38573b8c950d97764378d63ef7f9d161cba01ef"
+  },
+  "tests/spec/secret.lua": {
+   "bytes": 1152,
+   "sha256": "f5a411fb6c920b7ff02fddef3af7390cfaf1fd02885565c1a91626290c689ea5"
+  },
+  "tests/spec/settings_model.lua": {
+   "bytes": 30350,
+   "sha256": "ae24c6ed2c65003b0358ff552d7c39e120b5522f59e2338d88ddf01fc8db9b46"
+  },
+  "tests/spec/skillcolors.lua": {
+   "bytes": 3937,
+   "sha256": "85c7ad58afee9b33badf929769d78bdfcf1cdea2e11d459ab8adb2e10b6dcc5c"
+  },
+  "tests/spec/slash.lua": {
+   "bytes": 2713,
+   "sha256": "17c3ee6b60e8fcee568c085c2c0db2fa02503797fe3756398c4b7343e3be3a58"
+  },
+  "tests/spec/smartbuffcombat.lua": {
+   "bytes": 8779,
+   "sha256": "b2a12179d6123b10cf7d8e25eb9bff86b6dce9734309c6092dfbede960d09ae8"
+  },
+  "tests/spec/smartbuffgroup.lua": {
+   "bytes": 7342,
+   "sha256": "53917217a0e1defe4492ad09550de02a8d7a475b3bb3eab28a5d0e77c0685e51"
+  },
+  "tests/spec/smartbuffpet.lua": {
+   "bytes": 3086,
+   "sha256": "057da0e3affc7c736cbfc1c9ad2356a43bbd3e43132215b802df55bcda2dbfdf"
+  },
+  "tests/spec/snapshot.lua": {
+   "bytes": 1151,
+   "sha256": "104ff7957abe9b781fb6a7a7ccd18ac00c87210a7202c87868558a6ec013d78c"
+  },
+  "tests/spec/sounds.lua": {
+   "bytes": 3052,
+   "sha256": "40b186bde9af0ac0d69282a55a2b3f4e49ace87d953946ff6f17c017c03da115"
+  },
+  "tests/spec/spellbook.lua": {
+   "bytes": 3316,
+   "sha256": "fa9f7abb24ad751eba6e05c9073285061b1cfb2caaa0de1806da559bd97f2940"
+  },
+  "tests/spec/standins.lua": {
+   "bytes": 6404,
+   "sha256": "11a5ea649a9d259712ddf78f3f2678a05ded458e1e190cea60ca5c563bc7cd26"
+  },
+  "tests/spec/store.lua": {
+   "bytes": 24897,
+   "sha256": "e4de6702ef497a8e35a5d8930c18d38a7db4102eb2d77f00f9d299c46ab7b3e9"
+  },
+  "tests/spec/taint.lua": {
+   "bytes": 3372,
+   "sha256": "4559064726e0bc0e08a6157bb548f574f72f2687c42a5ae9280cfa245cd69a39"
+  },
+  "tests/spec/talentplan.lua": {
+   "bytes": 17906,
+   "sha256": "59481e9730ba2027ece59ae304271e7a64a729233efc1ee87e8cbfbb4c976012"
+  },
+  "tests/spec/talents.lua": {
+   "bytes": 2798,
+   "sha256": "bc89aeb6046380ea97bee7cf3bfee3ebbd0b03f8b6426ed91cf98d2dbc6fc20d"
+  },
+  "tests/spec/taxi.lua": {
+   "bytes": 4935,
+   "sha256": "63a4673e6ff60a10a0c49ca1f91dbb39998ff605e3970666ba5d41067735832f"
+  },
+  "tests/spec/text.lua": {
+   "bytes": 10463,
+   "sha256": "e678ca07223cde61be49c4117ead31f5bc5d202507018d0cbedab2d6d3cdc6e3"
+  },
+  "tests/spec/tomtom.lua": {
+   "bytes": 13275,
+   "sha256": "90f2694876638e21ce290bf8568f5813421625f97b3d587f35dec1b1f09ce3bf"
+  },
+  "tests/spec/trackedneeds.lua": {
+   "bytes": 5056,
+   "sha256": "90302e634a844b4a701cd088a5bbee67a7c16bffdcd252cc025ec63e02f4a1c1"
+  },
+  "tests/spec/trainerspells.lua": {
+   "bytes": 6340,
+   "sha256": "7813706e846bc0211ba729f9c5bd589a5359042b23df3ca61624c35af385eb39"
+  },
+  "tests/spec/units.lua": {
+   "bytes": 10401,
+   "sha256": "b212f5a069fc727821c223d807a66be8c5f7d95f9313106685fc03e50b6624a9"
+  },
+  "tests/spec/unlearnedrecipes.lua": {
+   "bytes": 8818,
+   "sha256": "57ccb7bde2ae478b543e97b6a71d485fe8686b551a848d1f979ac90ec9876424"
+  },
+  "tests/spec/whisperinvite.lua": {
+   "bytes": 4537,
+   "sha256": "6d0f2c6ed42eb981629af2ba34b6f9dce9bce3a7b8493147ea422547a3a70520"
+  },
+  "tests/spec/worldmap.lua": {
+   "bytes": 11255,
+   "sha256": "56d11b3888dc42ac392305e25c57687272e6858f19815634f331356124b5a7b7"
+  },
+  "tests/spec/zonecrossings.lua": {
+   "bytes": 25297,
+   "sha256": "40f485f63a3c8eab59ad2b275fd911ccf9c8d753fcd3b23ddfc7b86ec55c4fa8"
+  },
+  "tests/wowlua-baseline.txt": {
+   "bytes": 11146,
+   "sha256": "f6c11731a9e6458377c029f64f5fc367044b71447650bc8bdb0498babaa26c9b"
+  },
+  "tests/wowlua.lua": {
+   "bytes": 5199,
+   "sha256": "fc82e13b11df6b5024bdf9a882f71716bfb118b92a4bae0cd7f546697b3ad9e5"
+  },
+  "tools/board/build.mjs": {
+   "bytes": 40147,
+   "sha256": "6c26b950d8a036d686b4d413500e0ff979f5418480b22944230e6972fe93ec9c"
+  },
+  "tools/board/icon.png": {
+   "bytes": 24348,
+   "sha256": "32ae2b77c068ea5345fcb1af75f2a0d4828f9a8753d4371c476a5c96db21529a"
+  },
+  "tools/board/index.html": {
+   "bytes": 100762,
+   "sha256": "82a9613b774d44f14f2e0cb0d78939b52af83242efbd0aabbba59c601708c23a"
+  },
+  "tools/check.sh": {
+   "bytes": 3040,
+   "sha256": "a6cbc7c4ab3e41482c0dec12b178234080f867fbf6cd8a2f78261e376d41bed4"
+  },
+  "tools/datagen/BUILD": {
+   "bytes": 13,
+   "sha256": "ec572b1646f777815f61fcea1952ec99a8c1ca135eb0c7e0a1aeaab2900ef280"
+  },
+  "tools/datagen/Reference.txt": {
+   "bytes": 16563,
+   "sha256": "797218a13baba7313631b5b231848411676803e630b56263f503d75fe33a75b9"
+  },
+  "tools/datagen/buffitems.lua": {
+   "bytes": 9437,
+   "sha256": "1b91a103c3f3f07e8ddf028605bb6916bb99b99d16853883bca4da8d4c3a33d2"
+  },
+  "tools/datagen/classspells.lua": {
+   "bytes": 14760,
+   "sha256": "1143b0cc703280d55bca9bb53c0115069ef38ba007cd50e164d0fae6f3ed61e8"
+  },
+  "tools/datagen/csv.lua": {
+   "bytes": 4876,
+   "sha256": "feae2a056d5e9eec789dcd344d41e7a389d74d0a99e07bc98c3b19336c5739ec"
+  },
+  "tools/datagen/disenchant.lua": {
+   "bytes": 3058,
+   "sha256": "d718e7514a9a24e7a0f2ae7e7ed49c3505c57625d1e1860fbacdacfd283cda3f"
+  },
+  "tools/datagen/explorable.lua": {
+   "bytes": 2883,
+   "sha256": "2639f7e6471d0da45f59d99197fb1353d2fc4c1ad29e88c090926bf7f08009c4"
+  },
+  "tools/datagen/gamekeys.lua": {
+   "bytes": 2506,
+   "sha256": "4eb79719fd1d5dbf06b5a550707e3fa40850135cc3607ef6487bf5ef48e7ccba"
+  },
+  "tools/datagen/gametext.lua": {
+   "bytes": 7474,
+   "sha256": "810fb72da29e0403b11253db4b6ee5b404d97309b88e1a0ae6135e0bdd93c253"
+  },
+  "tools/datagen/generate.lua": {
+   "bytes": 12727,
+   "sha256": "1c9e29109909c61c0ea4cba7ba8013e34fcb70a6db1e84c57a935409970575ff"
+  },
+  "tools/datagen/generators.lua": {
+   "bytes": 953,
+   "sha256": "d6da2e0c17b6e9656b38b61f293768bd15a901b5158096581099061edf19dc48"
+  },
+  "tools/datagen/instancelevels.lua": {
+   "bytes": 4985,
+   "sha256": "e728d43f82cc0aaf3054b6c00776e22b310d0b45148bb86b8c8393ff19c8b69b"
+  },
+  "tools/datagen/localenotes.lua": {
+   "bytes": 4114,
+   "sha256": "c6f87ced20af5a79d54c1f35f5e7f2c02f574aff45b7aa0d16c877bbd324e3fd"
+  },
+  "tools/datagen/lockboxes.lua": {
+   "bytes": 2764,
+   "sha256": "c82013e50050c2d3b12b502c369ea4ad66106bb2cdf0326a83bb8cc72d9ce3c4"
+  },
+  "tools/datagen/luaout.lua": {
+   "bytes": 665,
+   "sha256": "a207c5406067bc7df4367359b45bb62ad02bd6df8d80fb1ff805472a3215be54"
+  },
+  "tools/datagen/newitems.lua": {
+   "bytes": 2526,
+   "sha256": "6c194937621e5acb6902368db86535829ec094bec0877d3fb54cb67b8799385b"
+  },
+  "tools/datagen/recipekinds.lua": {
+   "bytes": 21108,
+   "sha256": "1de34236f223667dc85ce71b859795a1ee8728ea1eb492057c2aabf2c7fe297d"
+  },
+  "tools/datagen/reference.lua": {
+   "bytes": 9554,
+   "sha256": "954ceb759c6ed777e48c6052edc7cc7a6058dca9164c4f0b1d10b250dcc2c65b"
+  },
+  "tools/datagen/restores.lua": {
+   "bytes": 8414,
+   "sha256": "df42cbe407e3a22c58d9d81bc1f95c45d521cd86d28bcbddf82770437b473823"
+  },
+  "tools/datagen/scrolls.lua": {
+   "bytes": 1888,
+   "sha256": "3a7c874e37dda385646e283a4b2f1e05f36559e6c6e74f62fa2b7474a4249fa1"
+  },
+  "tools/datagen/skilllevels.lua": {
+   "bytes": 11438,
+   "sha256": "dd026cb27a6ddc4cda8f0363d96500fe138ea13681f8e8670554372127d74f85"
+  },
+  "tools/datagen/summary.lua": {
+   "bytes": 1899,
+   "sha256": "973331d686a11281036cfbe099e14c7e402325135cc772a9fe9fb27f4531ce91"
+  },
+  "tools/datagen/survey.lua": {
+   "bytes": 20039,
+   "sha256": "5a53838acabbd08a4a5fdd901e41f6b6b0a86d5321f24ca4ec4e41c4a27defd7"
+  },
+  "tools/datagen/taxiroutes.lua": {
+   "bytes": 8691,
+   "sha256": "27b20dc11982b119b7888ecb401add5959d3ac6f1ab8d6c87a6d7ec32ebcfbfb"
+  },
+  "tools/datagen/terrain.lua": {
+   "bytes": 21963,
+   "sha256": "04159e9072d7583ad5f563d77695fc2d4fc7f0cb95517148e0d90484452313de"
+  },
+  "tools/datagen/unexplored.lua": {
+   "bytes": 5337,
+   "sha256": "3cec0dbc62c3a5b9d7430095d63007420f2f08a2f3ed93ad4f57bde86308c341"
+  },
+  "tools/datagen/weaponbuffs.lua": {
+   "bytes": 5485,
+   "sha256": "c9566ac77c91ee67970552c34c2f2d0c31ec6302da34ace8d3da3071127357f8"
+  },
+  "tools/datagen/wellfed.lua": {
+   "bytes": 5657,
+   "sha256": "f5ee8b03113466f2243d9f608778b008fe3bbd0fce5e24ce59a9e448c3890f96"
+  },
+  "tools/datagen/zonecrossings.lua": {
+   "bytes": 92771,
+   "sha256": "13b266efe2347222ed9686a0d6b1845d76c480bf73922f81643583220a5fafae"
+  }
+ },
+ "last_changed_utc": "2026-12-22T18:59:42Z",
+ "source": "https://github.com/xIGBClutchIx/ForeverPlusPlus",
+ "total_bytes": 13811499,
+ "upstream_commit": {
+  "date": "2026-12-09T21:35:46Z",
+  "message": "fix(nameplates): quest icon sits past a creature's buffs",
+  "sha": "025753faff864311ff778539a12a42bf5ddf5f1c"
+ }
+}

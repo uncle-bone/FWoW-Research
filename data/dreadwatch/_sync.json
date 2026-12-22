@@ -1,0 +1,30 @@
+{
+ "branch": "main",
+ "file_count": 4,
+ "files": {
+  "README.md": {
+   "bytes": 45,
+   "sha256": "d5b62569d998c295940daafd2b6c2da328a64a4eac1990656c64581ef395eb2a"
+  },
+  "research/warcraft-forever/CLIENT-API-COMPATIBILITY.md": {
+   "bytes": 4863,
+   "sha256": "b9b57d4e8002db42edd8216af254b51af0280d049ca677387f79c7431d71284c"
+  },
+  "research/warcraft-forever/MASTER-RESEARCH-REPORT.md": {
+   "bytes": 4084,
+   "sha256": "3512fa9a20e7d4d73df70d2037f288119392548e2ff71a9eb17939d6554135fd"
+  },
+  "research/warcraft-forever/UNRESOLVED-RESEARCH-GAPS.md": {
+   "bytes": 2101,
+   "sha256": "d6e54135da72abcb15b7a76b9fe539e72294ecb0273f5cb8042e613dd7213a56"
+  }
+ },
+ "last_changed_utc": "2026-12-22T18:59:42Z",
+ "source": "https://github.com/uncle-bone/Dreadwatch",
+ "total_bytes": 11093,
+ "upstream_commit": {
+  "date": "2026-11-04T03:36:51Z",
+  "message": "Retain historical client findings without retired probe instructions",
+  "sha": "5002ef2fd2c64b0ebdac588f143da5ed412463ad"
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "branch": "main",
+ "file_count": 55,
+ "files": {
+  ".gitignore": {
+   "bytes": 176,
+   "sha256": "bec2f6d2a77d9b39eef12b93da455f3504fd1f4d5093a0ec15fec136121e4839"
+  },
+  "LICENSE": {
+   "bytes": 1065,
+   "sha256": "073b09f64cbff5fed77d0ed204a95575fd7bd8bcb547975f951010d38f6b00ab"
+  },
+  "README.md": {
+   "bytes": 18832,
+   "sha256": "2673b494751ca59965e85c618897ac0c3799b3d4d8e32182ea2689d85b50cddb"
+  },
+  "addons/FBSVTest/FBSVTest.lua": {
+   "bytes": 2844,
+   "sha256": "990011bb1fa5ed1257a59a178911978df69cd6df81644db6b1736740c97e3864"
+  },
+  "addons/FBSVTest/FBSVTest.toc": {
+   "bytes": 280,
+   "sha256": "1cc63f8a8b1acb837c8e77a47eb7ee76a231d9d4abe14d736e1ca22efe3f86fa"
+  },
+  "addons/ForeverBeacon/FB_Core.lua": {
+   "bytes": 32335,
+   "sha256": "5ab0d3eb76c9dd7b460099161be00465b7c6169d1b7bab41c5760fd48e5498a4"
+  },
+  "addons/ForeverBeacon/FB_Datamine.lua": {
+   "bytes": 9671,
+   "sha256": "e19023c3a4416eda4295e3bfcb3d7d0e6964b6d8937cb3da14e849d1acc141f9"
+  },
+  "addons/ForeverBeacon/FB_Fight.lua": {
+   "bytes": 4047,
+   "sha256": "d86a10a914d28e9a21c9c46dad23006ab8ea50af79d7dfd54c28f7376fd0e818"
+  },
+  "addons/ForeverBeacon/FB_Items.lua": {
+   "bytes": 6362,
+   "sha256": "f759e0b0eb167fa8814d2120a8838876d667fd549ab0ad9a98c1b3ded7b7c9fd"
+  },
+  "addons/ForeverBeacon/FB_JSON.lua": {
+   "bytes": 3481,
+   "sha256": "5546a05b206779bc9b2ff5bfd425513439de4e5244898f4edfb9fc32a6a5bfba"
+  },
+  "addons/ForeverBeacon/FB_Probe.lua": {
+   "bytes": 12141,
+   "sha256": "33aed2a91dfec3370cb81c3608de8fa81851e393bfe2f6aa2f5c11a77f1c8cff"
+  },
+  "addons/ForeverBeacon/FB_Quests.lua": {
+   "bytes": 8995,
+   "sha256": "e8d1c2d094e33cfad8d0b455e5d998dfed4451c22a8950d21bebda50e3985b62"
+  },
+  "addons/ForeverBeacon/FB_Range.lua": {
+   "bytes": 7873,
+   "sha256": "c2ab84e948864db999935cc452447d917dc132bbd81f90ec4c6b9ff6c012145e"
+  },
+  "addons/ForeverBeacon/FB_Spells.lua": {
+   "bytes": 16288,
+   "sha256": "049102056b7273515eba283b53a3ae9cc7197d244f5132628d57cde5a1da3dd2"
+  },
+  "addons/ForeverBeacon/FB_Units.lua": {
+   "bytes": 8545,
+   "sha256": "1507a9d8c2cb8e79e89fe61908bcc4289eaa8829884f4e8a91f8d4e7e6a4fafd"
+  },
+  "addons/ForeverBeacon/FB_World.lua": {
+   "bytes": 4780,
+   "sha256": "de157491f4cf2ab5696f3ddc8436c355d63909fd09a8f51ef4acf37d67fe1bd6"
+  },
+  "addons/ForeverBeacon/ForeverBeacon.toc": {
+   "bytes": 583,
+   "sha256": "6bd16a152c75971fa2b93f83c2af8c3b5e2c981ac9bd5af850f02c6ebea3a6df"
+  },
+  "addons/ForeverBeacon/README.md": {
+   "bytes": 8267,
+   "sha256": "df50efdc08de4560ec3e73acefd1a67941015960f0457de6381f7f85d48491db"
+  },
+  "addons/ForeverCDM/CHANGELOG.md": {
+   "bytes": 7164,
+   "sha256": "6509035405e49cfe46ca64ed29555b384f27a36d6977c941204a4660c7b11b77"
+  },
+  "addons/ForeverCDM/ForeverCDM.lua": {
+   "bytes": 74669,
+   "sha256": "5480dfb102bf64a7c69546f315fef575f7daab7c5b2ad532cb842250d6c4de36"
+  },
+  "addons/ForeverCDM/ForeverCDM.toc": {
+   "bytes": 436,
+   "sha256": "22bbc164e09425c2b6d7c99c88487382a7854e2f53095c31a4d54be4e4483812"
+  },
+  "addons/ForeverCDM/ForeverCDM_UI.lua": {
+   "bytes": 30386,
+   "sha256": "255cf9747361aebb13442049ef3f4f5fff3ae389043460c384a044332f77ef8e"
+  },
+  "addons/ForeverCDM/README.md": {
+   "bytes": 5424,
+   "sha256": "60858be3740dc38f640724c8561a9bf410931eeeaffe1fc02f8990c2c589c344"
+  },
+  "addons/ForeverCDM/media/icon.tga": {
+   "bytes": 16428,
+   "sha256": "df974104f8f09cb6eadd866a7e096e43948319db7ca474fae666f382102c7919"
+  },
+  "addons/ForeverCDM/tests/test_cast_tracking.lua": {
+   "bytes": 6755,
+   "sha256": "13403ea5813c47173edd5b46453e18fcabf5d742250d434a8ffd4b104d1ad40a"
+  },
+  "addons/ForeverCDM/tests/test_debuffs.lua": {
+   "bytes": 9312,
+   "sha256": "6a2b331434bb2720dac08ba6f048a6b0a9c925e7cda2fdecd5a7e568861db0f2"
+  },
+  "addons/ForeverCDM/tests/test_persist.lua": {
+   "bytes": 13228,
+   "sha256": "7652697eee82f6cfb3fa75418815103341bd7de09a84c0acbefed7b20d79c8a6"
+  },
+  "addons/ForeverCDM/tests/test_runtime.lua": {
+   "bytes": 31234,
+   "sha256": "e3c72ce622345313adc3addfbb65816fa00e6570b0b3a0ad4f59bff5dd62d5aa"
+  },
+  "addons/ForeverCDM/tests/test_secret_duration.lua": {
+   "bytes": 5461,
+   "sha256": "4b44ddfa4877698954be4218483f2dc7af02ce2171afe163e0f7cba12929a234"
+  },
+  "addons/ForeverCompat/!!ForeverCompat.toc": {
+   "bytes": 429,
+   "sha256": "60744922492f55f65dc7363d473bc3babff582ed527ad5480919e2c518022e47"
+  },
+  "addons/ForeverCompat/ActionPlace.lua": {
+   "bytes": 5310,
+   "sha256": "11a322de5a0b00fcdd613e30bba013e7a77547cbc98bf3bc10b09a0d23d66a5b"
+  },
+  "addons/ForeverCompat/Compat.lua": {
+   "bytes": 11820,
+   "sha256": "c2a763e9ab011f2b26fc2d640be7daf2bc6a7b7f883da2cc73f5593e4ab42173"
+  },
+  "addons/ForeverCompat/seeds/.gitkeep": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "data/forever_api.json": {
+   "bytes": 765584,
+   "sha256": "9338ff128715bc2627598ffe598a8ff116f4d68e82a5718ceb6181016e76b101"
+  },
+  "docs/BETA_WATCHLIST.md": {
+   "bytes": 8340,
+   "sha256": "98c6c62dc0d5cf4d782d7546b704241c2b3170356dd5fb942020f45953b84f43"
+  },
+  "docs/BUG_REPORTS.md": {
+   "bytes": 5147,
+   "sha256": "926cb5fb04bc916955af586515877f2058d0f97cc26d602c18f8199eee7f3e1c"
+  },
+  "docs/QUESTIE_OVERLAY_DATA_SPEC.md": {
+   "bytes": 7236,
+   "sha256": "e282c7788ca6613b81f28d3bb728c276983977114dcd4b8aca7de8630c09122a"
+  },
+  "docs/retail_addon_portability.csv": {
+   "bytes": 7088,
+   "sha256": "9179d6a483c4e479160bdf0d9bf55c7dd6338044fd6d56f364b4faf2bf5b7c70"
+  },
+  "tools/Sync-ForeverBeacon-hidden.vbs": {
+   "bytes": 352,
+   "sha256": "748781ef9590395ac2f049f798a98d8dff18727e204f6ead1410dd4c952ad5ed"
+  },
+  "tools/Sync-ForeverBeacon.ps1": {
+   "bytes": 5538,
+   "sha256": "fc28de6d76b9e194df1daa75f0281ef37803ded805961ae9d723e54ad0d49117"
+  },
+  "tools/api_scan.py": {
+   "bytes": 7261,
+   "sha256": "7a916f85e7ff5d8c3ae10c9bc0c56be2020c80564f863bae18ccfc1754c584ef"
+  },
+  "tools/api_scan_all.py": {
+   "bytes": 5734,
+   "sha256": "bd16a9bc1a32ca915f4dbd930c5647231fe40b60c0e50db03d0237f76719c14d"
+  },
+  "tools/apply_eui_fixes.py": {
+   "bytes": 21238,
+   "sha256": "d9f02d79fadf61160d1af861920d4ebf6f07c358d1560a9e47d7687102a5d079"
+  },
+  "tools/eui_audit.py": {
+   "bytes": 5811,
+   "sha256": "506e7b29ca2825786170464af6478792cd513b3e5b3f0deee8f5a5fd535c987b"
+  },
+  "tools/fb_extract.py": {
+   "bytes": 8211,
+   "sha256": "be8c8548bb8a5fbc372c7b1cf25720668406c99b39d18b8e8a529d7ed0f9167a"
+  },
+  "tools/guard_secure_snippets.py": {
+   "bytes": 5921,
+   "sha256": "2b014c24036ab83d71bd5cb9d28b223be19a6c3f22ce307b7e4fa962d510418f"
+  },
+  "tools/import_configs_now.py": {
+   "bytes": 2825,
+   "sha256": "00813c09ec243aacef32b989e1132e4535b3068dc9fe4b128bc51cab330b3c53"
+  },
+  "tools/port_to_beta.py": {
+   "bytes": 3969,
+   "sha256": "6ea289a5df815135bb0928d80dd59086b216aedb0173a338ae6f51af2e186057"
+  },
+  "tools/questie_overlay.py": {
+   "bytes": 36053,
+   "sha256": "30dcacf88e395aaddeb4da43d2014e61f3f18e324e8b13cdc9f6a2ea7e0391d7"
+  },
+  "tools/read_bugs.py": {
+   "bytes": 1105,
+   "sha256": "21b3e96e6f982d749180760c9248d5199346f165db8ce7df98062e3268578bfb"
+  },
+  "tools/sv_bridge-hidden.vbs": {
+   "bytes": 309,
+   "sha256": "32215d2c57d0adc2e9c1157bf51fd8a50574c3e5bb030674218475aff320594d"
+  },
+  "tools/sv_bridge.py": {
+   "bytes": 7315,
+   "sha256": "fc6a2c4efcb13364c168ead4570dc8f9e815d9fc775dbecf458b42f74c652942"
+  },
+  "tools/sv_diff.py": {
+   "bytes": 4462,
+   "sha256": "e7673a77d5f33b1ab47700651298f0f5d76db736a4dcfa6518dcca295e9678ce"
+  },
+  "tools/sv_watch.py": {
+   "bytes": 3278,
+   "sha256": "441415d52e2370d34fb3387101e2080db97ec7d5cb7371ef6309c7352862bee7"
+  },
+  "tools/wdb_zone_report.py": {
+   "bytes": 7889,
+   "sha256": "6be7da36514e98376c84c974ba30a77ef0a398679a32eeac7559771157e7d46d"
+  }
+ },
+ "last_changed_utc": "2026-12-22T18:59:37Z",
+ "source": "https://github.com/Thunderz96/forever-addon-kit",
+ "total_bytes": 1285287,
+ "upstream_commit": {
+  "date": "2026-09-25T11:27:35Z",
+  "message": "README: EllesmereUI 9.2.9 removed its secure-snippet checks (#2143 closed)",
+  "sha": "8dc297689059dd204bf8663a05aaa36d6a628b76"
+ }
+}

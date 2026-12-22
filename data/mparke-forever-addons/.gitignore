@@ -1,0 +1,10 @@
+# Toolchain, build output and local config: never committed.
+/.tools
+/.build
+/.release
+/deploy.local
+luacov.stats.out
+luacov.report.out
+*.zip
+.DS_Store
+Thumbs.db

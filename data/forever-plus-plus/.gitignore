@@ -1,0 +1,7 @@
+*.zip
+.DS_Store
+Thumbs.db
+tools/datagen/cache/
+tools/board/out/
+tools/check-cache/
+tools/check-cache.log

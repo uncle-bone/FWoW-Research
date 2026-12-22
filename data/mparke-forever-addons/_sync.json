@@ -1,0 +1,418 @@
+{
+ "branch": "main",
+ "file_count": 101,
+ "files": {
+  ".busted": {
+   "bytes": 212,
+   "sha256": "25c3f469659b025b06e2a86cc0cbaefbfee9e26657efdb5123902e3d5952bb4b"
+  },
+  ".editorconfig": {
+   "bytes": 178,
+   "sha256": "4c0d9cf6510247bf62ced607c3004af33cc7e92503d195d4c18cb0f15aabd5e1"
+  },
+  ".githooks/pre-commit": {
+   "bytes": 1163,
+   "sha256": "4548fb4babb29d02c4162f118201d928976bff04ddbf173674c41ee74155a2f5"
+  },
+  ".github/ISSUE_TEMPLATE/bug.yml": {
+   "bytes": 1008,
+   "sha256": "c1fffd91e8bef6d3be7ba6b82b1c7ff50b259344c39d297199cbd65eaa85802d"
+  },
+  ".github/ISSUE_TEMPLATE/config.yml": {
+   "bytes": 28,
+   "sha256": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb"
+  },
+  ".github/ISSUE_TEMPLATE/task.yml": {
+   "bytes": 940,
+   "sha256": "b9535648d678404e548b920d3551602aaf19142d9d993716b5db54c7e614f606"
+  },
+  ".github/pull_request_template.md": {
+   "bytes": 415,
+   "sha256": "e20d18ab8282eccd8dbf170fdd26df809ffae48e01a16f84ce37840132120d22"
+  },
+  ".github/workflows/ci.yml": {
+   "bytes": 841,
+   "sha256": "504a5b585cd837960faaefd848c786ad8456d6bc80b4b709a2fd202704b4919b"
+  },
+  ".github/workflows/release.yml": {
+   "bytes": 3530,
+   "sha256": "5c6ea6391cb0a13814c1c312ef735f0873f9b38c1cf4835ca4773e15086e7307"
+  },
+  ".gitignore": {
+   "bytes": 162,
+   "sha256": "50ac883352d2a525b2075c095ddb7ec60612a4257301eabb5fd185716cff2fcd"
+  },
+  ".luacheckrc": {
+   "bytes": 3455,
+   "sha256": "571ee400e7565c706b8a9034ec9d6fcd45911f42802044fc307db1dc964778fb"
+  },
+  ".luacov": {
+   "bytes": 379,
+   "sha256": "c847d8c19d7f74ea681151c511034a5b12117b8decbe1c274d33785f299874c1"
+  },
+  ".luarc.json": {
+   "bytes": 662,
+   "sha256": "85e32af4317f0f16b87a09fb77b187dec2550f7426b2f53076da289d27e6c594"
+  },
+  ".styluaignore": {
+   "bytes": 52,
+   "sha256": "56fb52331ea16000c66fa942f9bee9b90767519807e950184ab78031d220f9e5"
+  },
+  "CLAUDE.md": {
+   "bytes": 2550,
+   "sha256": "1527d2aa5d7fba1a7fff81892983dc1afa14160fb7e50a7cdc06fc793d4a55e5"
+  },
+  "LICENSE": {
+   "bytes": 35150,
+   "sha256": "e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052"
+  },
+  "Makefile": {
+   "bytes": 1617,
+   "sha256": "df0a96bf6c06d3d9dd6151599a90da1f937ccba1905c2c4c0ada6458e28509ad"
+  },
+  "README.md": {
+   "bytes": 1622,
+   "sha256": "f757de0c90c8e3758247e12592d862f93efcfcf3ba96c11527d4f12b9f422a49"
+  },
+  "addons/ForeverProbe/Core/Probe.lua": {
+   "bytes": 2594,
+   "sha256": "2100a1d9b5a5e41a80193b5e25277fa889c525beceee2cb29319ef5302c00073"
+  },
+  "addons/ForeverProbe/ForeverProbe.lua": {
+   "bytes": 2544,
+   "sha256": "2b8e5a56449612ca49755cd2957adb880d5ada1e9c1e81f807fda8e76e80990e"
+  },
+  "addons/ForeverProbe/ForeverProbe.toc": {
+   "bytes": 309,
+   "sha256": "4bd44532bc0530022938e9746c11cc6bc58717ab1c8ae04e35bd595dfa453e98"
+  },
+  "addons/ForeverProbe/README.md": {
+   "bytes": 1304,
+   "sha256": "f59d4b379c046884f8d52d6ec5cf076ded04a624c872a78b7a3bedd8f64947c9"
+  },
+  "addons/HelloForever/HelloForever.lua": {
+   "bytes": 7142,
+   "sha256": "457f873ba3ea52ad4d1127fc635025304323439658b3225e2fbe2895cf2081b9"
+  },
+  "addons/HelloForever/HelloForever.toc": {
+   "bytes": 366,
+   "sha256": "3fa72c6fc8a6609eb81cb5779daf83618eda35d5dac8739671cd2bfbc05f2df8"
+  },
+  "addons/HelloForever/README.md": {
+   "bytes": 2163,
+   "sha256": "abf8b9e2f91892fad8ccd5fc036139274d7f354de1bad9bdb13a2111240fad3f"
+  },
+  "addons/Travelogue/.pkgmeta": {
+   "bytes": 54,
+   "sha256": "0e51705f1ae3d754c87bb915f425dc2d43202aeb310fdc2b06bc8f98743aef4b"
+  },
+  "addons/Travelogue/Core/Journal.lua": {
+   "bytes": 2745,
+   "sha256": "85dd83daec336f232bad324fc0e51179e3e57546d02fe5e0704ee59e0c8afb93"
+  },
+  "addons/Travelogue/Core/Migrations.lua": {
+   "bytes": 1818,
+   "sha256": "7a6c85d6db32f0c0185653a76889a78e22155e1c7d5882b02189805e888ef2df"
+  },
+  "addons/Travelogue/Locales/enUS.lua": {
+   "bytes": 234,
+   "sha256": "b7b7cf9cafe159eea549057a39c2cb7183abd20edceb5ea7635c30b7ea3b3d5a"
+  },
+  "addons/Travelogue/README.md": {
+   "bytes": 1012,
+   "sha256": "63739e172eaf3b421678c00d9bd67e75a051b82b0dff03dd7279d4b09614339d"
+  },
+  "addons/Travelogue/Travelogue.toc": {
+   "bytes": 351,
+   "sha256": "d876346cbb7ce7cce1f8a84fabb9f0fca9a9e971f98efc0cb02ee19eef9698c6"
+  },
+  "cliff.toml": {
+   "bytes": 1082,
+   "sha256": "cdf71b70c8cc6b9d8d08c6b93212a509b74909a20fba4ddade0fbd903d86113f"
+  },
+  "docs/README.md": {
+   "bytes": 2733,
+   "sha256": "05b2300bf3cec42b63022e1797df109fc50efef4c449d8e1edd47fbabee00693"
+  },
+  "docs/decisions/DECISION-001-repo-foundations.md": {
+   "bytes": 6612,
+   "sha256": "a320881ffcfffb728e6cd83201f35abd070555c7dbf8c8d2c2b667758978e7fc"
+  },
+  "docs/decisions/DECISION-002-feature-set.md": {
+   "bytes": 17200,
+   "sha256": "457b737b22dac31c92cf1371a8cb527ed5de40033f5d2a6ad0309b4c7c28b87e"
+  },
+  "docs/design/Travelogue.md": {
+   "bytes": 6937,
+   "sha256": "1f009b1444a816b7e81ece1acf6511f51d463a90aca48cc3894592cbe35bf757"
+  },
+  "docs/process/local-loop.md": {
+   "bytes": 2869,
+   "sha256": "a579a5002e3db47051a329745f1ddee02bac60e9b9e9f1d6e50eb074a7c24644"
+  },
+  "docs/process/lua.md": {
+   "bytes": 3409,
+   "sha256": "be7d7f56b6381dc761ebb2c7d0b5473821be7544b2e26f1a43fd7f1d9ba81992"
+  },
+  "docs/process/production.md": {
+   "bytes": 5116,
+   "sha256": "3542b10a7d8c633d95d198f838d7de87fecdd5e8f8675907ac6ce5d470468a97"
+  },
+  "docs/process/releasing.md": {
+   "bytes": 4168,
+   "sha256": "2cd9194477d47c1349f60838456759f29c3fcaa3c339651ef1b3bc35e90de098"
+  },
+  "docs/process/testing.md": {
+   "bytes": 4079,
+   "sha256": "2dbd5da2316e99ee014b7b3e9afb66c8fe28e63e8e1fda4b9e93d06a6b62f5e9"
+  },
+  "docs/process/toolchain.md": {
+   "bytes": 2460,
+   "sha256": "0b8f750fa62240cf3abb31d943e49cae56d2c9b7dfce03b5c00aa3fb80bec654"
+  },
+  "docs/process/workflow.md": {
+   "bytes": 2900,
+   "sha256": "e162261fe01f6534021c8dabba97461d4e341b10c163e8fa4d80a7ca5dcbd4b8"
+  },
+  "docs/research/forever-addon-field-guide.md": {
+   "bytes": 39847,
+   "sha256": "7467aeb2a6111f79be789bfa8b1c0c044262402a8f297b2ee9b39827fadbe08a"
+  },
+  "docs/research/journey-addon-landscape.md": {
+   "bytes": 4963,
+   "sha256": "040fad6372b9702d33c6ad1b44501f12411cc2acf20d47351d247f92bac75834"
+  },
+  "docs/research/memento-deep-dive.md": {
+   "bytes": 9026,
+   "sha256": "439c5f29c9c8d5fabb9c1f4062403188fc4ddb26035c2b1aa3aec0fe12071d10"
+  },
+  "libs/ForeverKit/Core/Locale.lua": {
+   "bytes": 1862,
+   "sha256": "7ae826012e8071a59bafa05c03e246c2b0166db1aedbb446e3429c0290170802"
+  },
+  "libs/ForeverKit/Core/SavedData.lua": {
+   "bytes": 3222,
+   "sha256": "e77a212110e58ad06aa495215cd081b4295ee5909aec40f01b2d8ec7b3f86324"
+  },
+  "libs/ForeverKit/Events.lua": {
+   "bytes": 1963,
+   "sha256": "d0c946d8e070279e199a0da0b37a240488fcb00fee528d57399c47b87537a703"
+  },
+  "libs/ForeverKit/ForeverKit.xml": {
+   "bytes": 242,
+   "sha256": "41a766199d6f3069b31696882d064df582e67588dde00bdf7ad3671575c924d5"
+  },
+  "libs/ForeverKit/README.md": {
+   "bytes": 873,
+   "sha256": "3f76a63cd281163bb80e698fdae3e3c520a7bdd37d97b4605837ad89ed3b2bec"
+  },
+  "spec/ForeverKit/Core/Locale_spec.lua": {
+   "bytes": 1945,
+   "sha256": "bbe61fbd9f058c3f8c00e815242106fdceca1f7466aa4f51aa62472cfb54980f"
+  },
+  "spec/ForeverKit/Core/SavedData_spec.lua": {
+   "bytes": 5852,
+   "sha256": "a9e78367953cb4c39e182596a566cba513cc6252c8548b6903453cac923bc6ca"
+  },
+  "spec/ForeverKit/Events_spec.lua": {
+   "bytes": 3175,
+   "sha256": "ca601c17e1ef43d6471ae347e90f6c431b313bf0a57c27d9db8a1a0e60e2c632"
+  },
+  "spec/ForeverKit/ForeverKit_spec.lua": {
+   "bytes": 473,
+   "sha256": "1cacf628042a14201bbd4c87daefd8bbb9f710c55e8edcf8de72a344232f6541"
+  },
+  "spec/ForeverProbe/Core/Probe_spec.lua": {
+   "bytes": 3353,
+   "sha256": "2696b0ebd1fb04f204c3875ae378d138f8678553d8270a7877fc6d63b8cf4798"
+  },
+  "spec/ForeverProbe/ForeverProbe_spec.lua": {
+   "bytes": 2723,
+   "sha256": "8274bb36f696974652165275b8667a4ff11b87bbd4b0e4cbdf768143ac15df08"
+  },
+  "spec/HelloForever/HelloForever_spec.lua": {
+   "bytes": 2317,
+   "sha256": "568e5306c47955d7d88bf9263438490d983bbb7c817ebf8f221b6e5782dcc3dc"
+  },
+  "spec/Travelogue/Core/Journal_spec.lua": {
+   "bytes": 6201,
+   "sha256": "dd7092c9fee044dca9bb351f51c65ed4ea7e51fe4d00da80513a4b099f0d4645"
+  },
+  "spec/Travelogue/Core/Migrations_spec.lua": {
+   "bytes": 2698,
+   "sha256": "fcd8baee681e84e60ba1d5e1311299a987bdf5fe9582ca85530e32b67007b0f5"
+  },
+  "spec/Travelogue/Travelogue_spec.lua": {
+   "bytes": 963,
+   "sha256": "7177dd0fb2880de48e9181568a9cc89bec39fd3f480d473ca7ca9e1c33731faa"
+  },
+  "spec/fixtures/Core/Impure.lua": {
+   "bytes": 50,
+   "sha256": "4345d9be9657e58d03751e3903292caae6e64cbf21ba1c69f9a8509a5cc719d2"
+  },
+  "spec/fixtures/Core/Pure.lua": {
+   "bytes": 99,
+   "sha256": "b418c9aad8069a29a5238b1a918c5864ff8b18d0654373b7692a7d6e5cde4411"
+  },
+  "spec/fixtures/KitUser/KitUser.toc": {
+   "bytes": 51,
+   "sha256": "f4999d64de25ae64fa65d9cda313e56ca3c1dfb239ff7c36aaca83159138b5f1"
+  },
+  "spec/fixtures/NoLibAddon/Main.lua": {
+   "bytes": 278,
+   "sha256": "114961e2b9e539fc1fce953d2a7fdf26d0660fc986060048c3fa18c74c677e44"
+  },
+  "spec/fixtures/NoLibAddon/NoLibAddon.toc": {
+   "bytes": 97,
+   "sha256": "b92ccfc31fa2c44f1c673bc8e26fc54cae196b76d5b388523a30b6e246f4f4ad"
+  },
+  "spec/fixtures/PackFixture/.pkgmeta": {
+   "bytes": 55,
+   "sha256": "81f28ecf146a23139c0ddf5bd953e7845388fff99627d5a60c9033c6347a4348"
+  },
+  "spec/fixtures/PackFixture/Main.lua": {
+   "bytes": 158,
+   "sha256": "8cec1bb3f2e3a70b03850b513b5e41a5efb8d9c0a2e41f71d8583332a9728ca1"
+  },
+  "spec/fixtures/PackFixture/PackFixture.toc": {
+   "bytes": 113,
+   "sha256": "06667995fe8b7a13a0ac6112fd044c624df39ca7b39a8f4599b8625ebf84dafc"
+  },
+  "spec/fixtures/TocFixture/Core.lua": {
+   "bytes": 82,
+   "sha256": "a2a2701840b546029ba8244986cf97f7a9b455c61f4af06a9b7be9dc0636cfdc"
+  },
+  "spec/fixtures/TocFixture/Libs/Kit/Core/A.lua": {
+   "bytes": 93,
+   "sha256": "0ddb549659d6f3e0217cd6d5c15aae9c77cdbbfd9629986912bc26c6d37eeeed"
+  },
+  "spec/fixtures/TocFixture/Libs/Kit/Core/B.lua": {
+   "bytes": 93,
+   "sha256": "e8e41a3176189459e1134bfed1dd87863173376ec9afb83530db3d2e1b6cbb52"
+  },
+  "spec/fixtures/TocFixture/Libs/Kit/Core/Core.xml": {
+   "bytes": 102,
+   "sha256": "e4b8d92680080ed8ad7b38f5f674b09bde46532a78d470b5c1f91d8a8d5d997d"
+  },
+  "spec/fixtures/TocFixture/Libs/Kit/Kit.lua": {
+   "bytes": 90,
+   "sha256": "fd91f49d36819f64b042308cbc0ae18db48988af860212eb87ea1e9863249d99"
+  },
+  "spec/fixtures/TocFixture/Libs/Kit/Kit.xml": {
+   "bytes": 170,
+   "sha256": "038c4ace11ec14a6b8601d2ea5287dff601ddb5fd86899152b301a7f38c08d12"
+  },
+  "spec/fixtures/TocFixture/TocFixture.toc": {
+   "bytes": 185,
+   "sha256": "d48a24c520647fdafcb97abd4d034a478f59bc0c8671a3e79d4d83869e8312ee"
+  },
+  "spec/fixtures/TocFixture/UI/Frame.lua": {
+   "bytes": 86,
+   "sha256": "47efad46386ce474d2068946359361f19c69a7c7d77864f30f5afa951a179350"
+  },
+  "spec/fixtures/libs/FixLib/FixLib.lua": {
+   "bytes": 35,
+   "sha256": "45f4760e7ecd2523d0f8fcd1677a26740a150e911c6a465547bf4c3d288806e4"
+  },
+  "spec/support/wow.lua": {
+   "bytes": 18603,
+   "sha256": "6fe2643a3bfd61246ad5fe4f98e8f816587495e9609504d78984366b415736fd"
+  },
+  "spec/support/wow_spec.lua": {
+   "bytes": 8698,
+   "sha256": "b2e6f594f038e80e5e2b3dfc602b79f0650d5a3e319a3dbf7d7e4b59e7aa10a4"
+  },
+  "spec/tools/forever_api_spec.lua": {
+   "bytes": 3440,
+   "sha256": "b36abf6a337b19cbead6d97014e471d05daf1da6adee7207af27d2b3ae1fd5f0"
+  },
+  "spec/tools/package_spec.lua": {
+   "bytes": 2178,
+   "sha256": "432260b3810fd2ffa6a4903b6bf255c4665c8cee0097e07924c738fe6a05526a"
+  },
+  "spec/tools/toc_spec.lua": {
+   "bytes": 3008,
+   "sha256": "6257cff4071f995e59d8ac587a7009e345be790cec900b4e5145a995b904d437"
+  },
+  "spec/tools/version_spec.lua": {
+   "bytes": 3725,
+   "sha256": "c2f1f3b60b1a8d422270e4700b2182b4b90f8ae2f69d64364dbc4d9d373c7691"
+  },
+  "stylua.toml": {
+   "bytes": 195,
+   "sha256": "9aa2650d4d2c8afcd41598b4e13603e8ca436aa224e2e1950666dbdb5a6e719f"
+  },
+  "tools/bootstrap": {
+   "bytes": 5600,
+   "sha256": "105910f23612b7979b91373d3a32db5cd9d2e5952614c76b63c67dbfbbe62c48"
+  },
+  "tools/build": {
+   "bytes": 1657,
+   "sha256": "771e0ef47210d4ad280fdda276769a7c9166e400ba639e89983d1e969419d417"
+  },
+  "tools/changelog": {
+   "bytes": 2238,
+   "sha256": "cc9e7dc606a2283f6671c534955766b35aa92507f6d898b7d36fcc756202d962"
+  },
+  "tools/coverage.lua": {
+   "bytes": 1884,
+   "sha256": "f8aa06085af723823554f55e92a0252b189a9c1ce7604e4c4a36e8f098cd8e8c"
+  },
+  "tools/deploy": {
+   "bytes": 2509,
+   "sha256": "83230ba38578c87003d72aa020d3e06c50f7442fcac58197ab32a0d05a3ae6dd"
+  },
+  "tools/gen-wow-api": {
+   "bytes": 915,
+   "sha256": "cf6272ecb4f7093b8e31bfb01f846a504bd313248f5f67104bce380decf243f6"
+  },
+  "tools/package": {
+   "bytes": 2728,
+   "sha256": "d80f0fd8febf51b6949c56a895692355eb9e843b2332e42785c6b040ec30aaa7"
+  },
+  "tools/release": {
+   "bytes": 2208,
+   "sha256": "b6c3d4d5eb21895f53a37de1dcfe579d527e685a079147cd59784cf83fc0b1c0"
+  },
+  "tools/toc.lua": {
+   "bytes": 3754,
+   "sha256": "834157d30ab4c2f042fa8421900ac7f3c70310add6394d0deb41bed9a45556f6"
+  },
+  "tools/typecheck": {
+   "bytes": 643,
+   "sha256": "996c4ea6aa01c6c41e6d79d7f26ebd35da702bb9cfde3ea6ab60fe9bc1b8f9b9"
+  },
+  "tools/version.lua": {
+   "bytes": 4296,
+   "sha256": "51bbaf75a5d2009b4932c3b009731470f6eddb7f00b72f1f7079335481e62c79"
+  },
+  "tools/versions": {
+   "bytes": 1766,
+   "sha256": "122f1a0469c57f4f5f370fcf5c7c3afa6e5afc236c8e9519fbdbf099a475a0e6"
+  },
+  "tools/watch": {
+   "bytes": 796,
+   "sha256": "8b73a24c84c874c78b3738c6e6ceab510b17c45fa0e23a637f286a4aa7d6ff58"
+  },
+  "tools/wow/annotations/extras.lua": {
+   "bytes": 478,
+   "sha256": "bfb6c047d9660d9cbfee2912907a3048bafffc9c7af19f2f100f5ecaacecf774"
+  },
+  "tools/wow/forever_api.lua": {
+   "bytes": 603775,
+   "sha256": "6ef76bdd6f420fdfba846da87459c69ad926ad55cffa32f86c3653ad5c9f0143"
+  },
+  "tools/wow/gen.lua": {
+   "bytes": 4880,
+   "sha256": "3fba3cebbd8185124342ddeecf093ac4d00120bfb54c8c56ff661e2384efbd18"
+  }
+ },
+ "last_changed_utc": "2026-12-22T18:59:37Z",
+ "source": "https://github.com/mparke/forever-addons",
+ "total_bytes": 909674,
+ "upstream_commit": {
+  "date": "2026-09-25T16:07:33Z",
+  "message": "feat(travelogue): scaffold the addon with its journal and saved data (#16)",
+  "sha": "ed95f751d3185526971dba302e9f6344274ec435"
+ }
+}

@@ -1,0 +1,93 @@
+# wowlua-ls findings known when this was written (tests/wowlua.lua --update), under why each
+# stays. None is a bug: every one was read on 2026-11-13.
+# count<TAB>file: severity[code] message
+
+# Meant: the public API is the one global the addon sets on purpose.
+1	ForeverPlusPlus/API.lua: warning[create-global] implicit global creation 'ForeverPlusPlusAPI'
+
+# Forever has it and the checker's definitions don't: fields, globals, and methods that exist on
+# this client (or on another addon), each read behind a check that it's there.
+1	ForeverPlusPlus/Lib/Chat.lua: warning[undefined-field] undefined field 'CHAT_TIMESTAMP_FORMAT' on class '_G'
+2	ForeverPlusPlus/Lib/Frames.lua: warning[undefined-global] undefined global 'BACKDROP_TOOLTIP_16_16_5555'
+1	ForeverPlusPlus/Lib/ItemStats.lua: warning[undefined-field] undefined field 'BLOCK_VALUE_PER_STRENGTH' on class '_G'
+1	ForeverPlusPlus/Lib/Players.lua: warning[undefined-field] undefined field 'guid' on class 'WhoInfo'
+3	ForeverPlusPlus/Lib/QuestieDB.lua: warning[undefined-global] undefined global 'LibQuestieDB'
+1	ForeverPlusPlus/Lib/SettingsKit.lua: warning[undefined-field] undefined field 'SetScrollChild' on class 'Frame'
+1	ForeverPlusPlus/Modules/Character/CharacterWindow/CharacterWindow.lua: warning[undefined-field] undefined field 'CharacterFrameLeftPaneHost' on class '_G'
+1	ForeverPlusPlus/Modules/Character/CharacterWindow/CharacterWindow.lua: warning[undefined-field] undefined field 'CharacterModelScene' on class 'PaperDollFrame'
+3	ForeverPlusPlus/Modules/Character/CharacterWindow/CharacterWindow.lua: warning[undefined-field] undefined field 'ModeTabs' on class 'CharacterFrame'
+1	ForeverPlusPlus/Modules/Character/CharacterWindow/CharacterWindow.lua: warning[undefined-field] undefined field 'RightPaneHost' on class 'CharacterFrame'
+1	ForeverPlusPlus/Modules/Character/CharacterWindow/CharacterWindow.lua: warning[undefined-field] undefined field 'TopBackgroundStripHost' on class 'PaperDollFrame'
+1	ForeverPlusPlus/Modules/Character/CharacterWindow/Skills.lua: warning[undefined-field] undefined field 'ColorType' on class 'ColoredProgressBarMixin'
+1	ForeverPlusPlus/Modules/Character/TalentPlanner/Tree.lua: warning[undefined-field] undefined field 'LegacyConsts' on class 'Constants'
+1	ForeverPlusPlus/Modules/Chat/WhisperWindow/WhisperWindow.lua: warning[undefined-global] undefined global 'CHAT_TELL_ALERT_TIME'
+2	ForeverPlusPlus/Modules/Items/Loot/LootRolls.lua: warning[undefined-field] undefined field 'rollFrames' on class 'GroupLootContainer'
+1	ForeverPlusPlus/Modules/Map/Minimap/HideButtons.lua: warning[undefined-field] undefined field 'DielFrame' on class 'MinimapCluster'
+1	ForeverPlusPlus/Modules/Map/Minimap/Square.lua: warning[undefined-field] undefined field 'DielFrame' on class 'MinimapCluster'
+1	ForeverPlusPlus/Modules/Quests/QuestDetails/ForeverIcons.lua: warning[undefined-field] undefined field 'titleButtonPool' on class 'QuestFrameGreetingPanel'
+1	ForeverPlusPlus/Modules/Quests/QuestDetails/GrayIcons.lua: warning[undefined-field] undefined field 'titleButtonPool' on class 'QuestFrameGreetingPanel'
+1	ForeverPlusPlus/Modules/Quests/QuestDetails/QuestLevels.lua: warning[undefined-field] undefined field 'titleButtonPool' on class 'QuestFrameGreetingPanel'
+1	ForeverPlusPlus/Modules/System/ErrorCatcher.lua: warning[undefined-field] undefined field 'GetOpenMenuTags' on class 'MenuManagerProxy'
+1	ForeverPlusPlus/Modules/Interface/HideAndFade/BetaFeedback.lua: warning[undefined-field] undefined field 'IsShown' on class 'PTR_IssueReporter'
+1	ForeverPlusPlus/Modules/Interface/HideAndFade/BetaFeedback.lua: warning[undefined-field] undefined field 'PTRIssueReporterAlertFrame' on class '_G'
+1	ForeverPlusPlus/Modules/Interface/HideAndFade/BetaFeedback.lua: warning[undefined-field] undefined field 'Show' on class 'PTR_IssueReporter'
+2	ForeverPlusPlus/Modules/Tools/ConsoleVariables/ConsoleVariables.lua: warning[undefined-global] undefined global 'C_Console'
+1	ForeverPlusPlus/Modules/Tools/SelfTest.lua: warning[undefined-field] undefined field 'renownLevel' on type 'string'
+
+# The older call, used only where the newer one is missing: Crafting Costs tries
+# C_MerchantFrame.GetItemInfo first and checks GetMerchantItemInfo is there before calling it.
+1	ForeverPlusPlus/Modules/Character/Professions/CraftingCosts.lua: warning[deprecated] 'GetMerchantItemInfo' is deprecated
+1	ForeverPlusPlus/Modules/Character/Professions/CraftingCosts.lua: warning[wrong-flavor-api] API 'GetMerchantItemInfo' not available in flavor 'Forever' (available in: Classic, Classic Era)
+
+# Secret values we guard our own way: each is checked with ns.IsReadable or ns.IsNumber
+# (Lib/Secret.lua) before it's used, and the checker only knows canaccessvalue.
+1	ForeverPlusPlus/Lib/FriendlyPlates.lua: warning[secret-condition] boolean from `UnitIsUnit` may be secret; testing it errors in addon code; guard with `canaccessvalue` or use a `...FromBoolean` API
+2	ForeverPlusPlus/Lib/PlateLabel.lua: warning[secret-table-key] value from `UnitClass` may be secret; using it as a table key errors in addon code; guard with `canaccessvalue`
+1	ForeverPlusPlus/Lib/RealmTime.lua: warning[secret-arithmetic] value from `CalendarTime.hour` may be secret; arithmetic on it errors in addon code; guard with `canaccessvalue` or pass it to a widget
+1	ForeverPlusPlus/Lib/RealmTime.lua: warning[secret-arithmetic] value from `CalendarTime.minute` may be secret; arithmetic on it errors in addon code; guard with `canaccessvalue` or pass it to a widget
+1	ForeverPlusPlus/Lib/Units.lua: warning[secret-argument] `C_RecentAllies.IsRecentAllyByGUID` does not accept secret values from addon code, but this value from `UnitGUID` may be secret; guard with `canaccessvalue`
+1	ForeverPlusPlus/Lib/Units.lua: warning[secret-argument] `UnitLevel` does not accept secret values from addon code, but this value from `UnitTokenFromGUID` may be secret; guard with `canaccessvalue`
+
+# The checker's types for the game's own functions are stricter than the game: an argument the
+# game doesn't need (a year, a callback, an item level), a number where it takes text too, a
+# frame or mixin it won't take as the kind the function is given everywhere.
+1	ForeverPlusPlus/Core.lua: warning[type-mismatch] expected `string` for parameter 'name', got `_G | string | function`
+1	ForeverPlusPlus/Core.lua: warning[type-mismatch] expected `table` for parameter 'tbl', got `function`
+1	ForeverPlusPlus/Lib/ActionButtons.lua: warning[return-mismatch] expected return type `number?`, got `number | string`
+2	ForeverPlusPlus/Lib/Chat.lua: warning[return-mismatch] expected return type `string`, got `string | osdate`
+1	ForeverPlusPlus/Lib/EditMode.lua: warning[type-mismatch] expected `table` for parameter 'tbl', got `function`
+1	ForeverPlusPlus/Lib/Equipment.lua: warning[missing-fields] missing required field 'overrideItemLevel' in class 'TooltipComparisonItem'
+1	ForeverPlusPlus/Lib/Frames.lua: warning[return-mismatch] expected return type `table`, got `Frame & BasicFrameTemplateWithInset | T | string`
+1	ForeverPlusPlus/Lib/Frames.lua: warning[return-mismatch] expected return type `table`, got `T | string`
+1	ForeverPlusPlus/Lib/Prices.lua: warning[return-mismatch] expected return type `number?`, got `string?`
+1	ForeverPlusPlus/Lib/PreviewBars.lua: warning[type-mismatch] expected `string?` for parameter 'prefix', got `number`
+1	ForeverPlusPlus/Lib/Secret.lua: warning[type-mismatch] expected `table` for parameter 'aura', got `AuraData | nil | string`
+1	ForeverPlusPlus/Lib/WorldMap.lua: warning[type-mismatch] expected `UiMapPoint` for parameter 'point', got `UiMapPoint | {position: Vector2DMixin, uiMapID: number}`
+1	ForeverPlusPlus/Modules/Character/Professions/UnlearnedRecipes.lua: warning[missing-parameter] missing argument for parameter 'callback'
+1	ForeverPlusPlus/Modules/Interface/ActionBars/KeybindText.lua: warning[type-mismatch] expected `string?` for parameter 'prefix', got `number`
+1	ForeverPlusPlus/Modules/Interface/CurrencyBar.lua: warning[type-mismatch] expected `string?` for parameter 'textR', got `string | number`
+1	ForeverPlusPlus/Modules/Interface/Tooltips.lua: warning[type-mismatch] expected `string | number` for parameter '...', got `secret<number> | colorRGBA | string`
+2	ForeverPlusPlus/Modules/Interface/Windows/LocalTime.lua: warning[missing-parameter] missing argument for parameter 'year'
+1	ForeverPlusPlus/Modules/Items/ItemTooltips/CraftedCompare.lua: warning[missing-fields] missing required field 'overrideItemLevel' in class 'TooltipComparisonItem'
+1	ForeverPlusPlus/Modules/System/MinimapButton.lua: warning[type-mismatch] expected `RootMenuDescriptionProxy` for parameter 'description', got `RootMenuDescriptionProxy | MenuStyle1Mixin`
+1	ForeverPlusPlus/Modules/System/MinimapButton.lua: warning[type-mismatch] expected `RootMenuDescriptionProxy` for parameter 'menuDescriptionProxy', got `RootMenuDescriptionProxy | MenuStyle1Mixin`
+1	ForeverPlusPlus/Modules/Tools/SelfTest.lua: warning[type-mismatch] expected `CurveObjectBase?` for parameter '...', got `string`
+1	ForeverPlusPlus/Modules/Tools/SelfTest.lua: warning[type-mismatch] expected `number` for parameter '...', got `secret<number> | colorRGBA | string`
+
+# The checker loses track of our own tables: a value already checked for nil or false a line
+# above, or a table holding both text and numbers that it types as either for every entry.
+1	ForeverPlusPlus/Lib/Gathering.lua: warning[type-mismatch] expected `table` for parameter 'gather', got `false | {... 16 fields} | nil | {... 8 fields}`
+2	ForeverPlusPlus/Lib/Inspect.lua: warning[secret-comparison] value from `guid` may be secret; comparing it errors in addon code; guard with `canaccessvalue`
+1	ForeverPlusPlus/Lib/Instances.lua: warning[return-mismatch] expected return type `string`, got `string?`
+1	ForeverPlusPlus/Modules/Character/CharacterWindow/Skills.lua: warning[type-mismatch] expected `number` for parameter 'invSlotId', got `number | string`
+1	ForeverPlusPlus/Modules/Interface/Windows/LocalTime.lua: warning[type-mismatch] expected `string | number` for parameter 's', got `string | false`
+1	ForeverPlusPlus/Modules/Map/WorldMap/WorldMap.lua: warning[type-mismatch] expected `table` for parameter 'keys', got `string | string[]`
+
+# Our own fields on frames we made, which the checker types as Blizzard's plain Frame or Button.
+1	ForeverPlusPlus/Modules/Map/GatheringMap/Page.lua: warning[undefined-field] undefined field 'entry' on class 'Frame'
+1	ForeverPlusPlus/Modules/Map/GatheringMap/Page.lua: warning[undefined-field] undefined field 'kind' on class 'Frame'
+3	ForeverPlusPlus/Settings/Profiles.lua: warning[undefined-field] undefined field 'character' on class 'Button'
+
+# Not sorted yet: move each under the comment that says why it stays, or fix it.
+1	ForeverPlusPlus/Modules/Chat/ChatWindow/CombatLogTab.lua: warning[undefined-field] undefined field 'GENERAL_CHAT_DOCK' on class '_G'
+1	ForeverPlusPlus/Modules/Character/Gathering/SkillTooltips.lua: warning[secret-argument] `CanLootUnit` does not accept secret values from addon code, but this value from `UnitGUID` may be secret; guard with `canaccessvalue`

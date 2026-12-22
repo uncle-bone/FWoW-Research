@@ -1,0 +1,41 @@
+<Bindings>
+    <!-- Every key here is in its own Forever++ section of Blizzard's Key Bindings: the client makes
+         a section per `category` and titles it _G[category] (Lib/GameToggles.lua sets
+         BINDING_HEADER_FOREVERPLUSPLUS), as Blizzard's own Bindings.xml files name theirs. Not a
+         `header` under category="ADDONS": on this client a header only draws an empty gap, never
+         its title (Blizzard_SettingsDefinitions_Frame/Keybindings.lua). A binding's `name` is what
+         the saved bindings keep, so never rename one. -->
+    <!-- Target Markers' key (Modules/Units/TargetMarkers.lua). It clicks a secure button the module
+         makes while it's on. -->
+    <Binding name="CLICK ForeverPlusPlusMarkerButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+    <!-- Quest Item Button's key (Modules/Quests/QuestItemButton.lua): it clicks a secure button
+         that uses the closest quest's item. -->
+    <Binding name="CLICK ForeverPlusPlusQuestItemButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+    <!-- Fishing Key's Fishing Mode (Modules/Automation/FishingKey.lua): the right click of its
+         secure button turns fishing mode on and off. The left click, the cast, is bound only
+         while the mode is on, to the key chosen in the module's settings (an override binding). -->
+    <Binding name="CLICK ForeverPlusPlusFishingButton:RightButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+    <!-- The game setting toggles Quest Tracker declares (Modules/Quests/QuestTracker/Header.lua):
+         NPC Names between Quest NPCs and All NPCs, and Enable Interact Key on and off. Each clicks
+         a hidden button Lib/GameToggles.lua makes at login, so it works whether or not the
+         tracker's buttons show and whether or not Quest Tracker is on. -->
+    <Binding name="CLICK ForeverPlusPlusNPCNamesButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+    <Binding name="CLICK ForeverPlusPlusInteractKeyButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+    <!-- NPC Nameplates' game setting toggle (Modules/Units/NpcNameplates.lua): Friendly NPC
+         Nameplates on and off, the one kind of nameplate the game's own keys don't switch. -->
+    <Binding name="CLICK ForeverPlusPlusNPCPlatesButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+    <!-- Waypoints' Hide Waypoints (Modules/Map/Waypoints.lua): hides its arrow and marker, and
+         shows them again, the same as a right click on Quest Tracker's Waypoint Style Button. -->
+    <Binding name="CLICK ForeverPlusPlusWaypointsButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+    <!-- Chat Window's Chat Toggle (Modules/Chat/ChatWindow/Toggle.lua): hides the chat windows, their
+         tabs, and their buttons, and shows them again, the same as a click on the part's button. -->
+    <Binding name="CLICK ForeverPlusPlusChatToggleButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+    <!-- Quick Disenchant (Modules/Items/QuickDisenchant.lua): casts Disenchant on the bag item
+         under the mouse, through a secure button the module makes while it's on and points at
+         that item out of combat. -->
+    <Binding name="CLICK ForeverPlusPlusDisenchantButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+    <!-- Bags' Bank Snapshot (Modules/Items/Bags/BankSnapshot.lua): shows the bank as last seen, and
+         hides it again, the same as the bag window's bank button and /fpp bank. It clicks a hidden
+         button the part makes the first time it turns on. -->
+    <Binding name="CLICK ForeverPlusPlusBankSnapshotButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+</Bindings>
