@@ -15,7 +15,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/forever-addon-kit data/mparke-forever-addons data/foreverauras data/forever-plus-plus data/dreadwatch
+          git add -A data
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

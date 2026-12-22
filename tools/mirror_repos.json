@@ -5,6 +5,8 @@
     { "repo": "mparke/forever-addons", "branch": "main", "dest": "data/mparke-forever-addons", "note": "Small WoW Forever addons with an API lint and release pipeline (GPL-3.0)" },
     { "repo": "neroxrw/foreverauras", "branch": "main", "dest": "data/foreverauras", "note": "ForeverAuras addon source (GPL-2.0)" },
     { "repo": "xIGBClutchIx/ForeverPlusPlus", "branch": "main", "dest": "data/forever-plus-plus", "note": "ForeverPlusPlus UI modules addon source (MIT)" },
-    { "repo": "uncle-bone/Dreadwatch", "branch": "main", "dest": "data/dreadwatch", "note": "Dreadwatch addon source (uncle-bone)" }
+    { "repo": "uncle-bone/Dreadwatch", "branch": "main", "dest": "data/dreadwatch", "note": "Dreadwatch addon source (uncle-bone)" },
+    { "repo": "Everloot/everloot", "branch": "main", "dest": "data/everloot", "note": "Everloot addon, site, desktop app and MCP server source (AGPL-3.0 code, CC BY-SA 4.0 data)" },
+    { "repo": "Checkov23/NaowhForever", "branch": "main", "dest": "data/naowh-forever", "note": "Naowh's all-in-one companion addon for WoW Forever (source; check the repo licence before reuse)" }
   ]
 }
