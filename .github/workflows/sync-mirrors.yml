@@ -26,18 +26,23 @@ jobs:
       - name: Sync repos listed in tools/mirror_repos.json
         run: python tools/sync_mirrors.py
 
+      - name: Rebuild MCP manifest and search index
+        run: |
+          python tools/build_manifest.py
+          python tools/build_search_index.py
+
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data
+          git add -A data docs/manifest.json docs/search
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
             git commit -m "chore: sync mirrored WoW Forever repos"
             pushed=0
             for i in 1 2 3 4 5; do
-              if git push; then pushed=1; break; fi
+              if git push --no-verify; then pushed=1; break; fi
               echo "push rejected; rebasing (attempt $i)"
               git pull --rebase --autostash origin main || true
               sleep $((i * 3))
