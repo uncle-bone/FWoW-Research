@@ -1,0 +1,54 @@
+# Item names starting with CRU
+
+Name · slot/type · required level
+
+- [Crude Bastard Sword](https://gblaku.github.io/wow-forever-kb/ai/item/1412.md) · Two-Hand Two-Handed Sword · req 2
+- [Crude Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1512.md) · Two-Hand Two-Handed Axe · req 7
+- [Crude Charm](https://gblaku.github.io/wow-forever-kb/ai/item/6079.md) · Non-equippable Quest · req -
+- [Crude Flint](https://gblaku.github.io/wow-forever-kb/ai/item/2611.md) · Non-equippable Quest · req -
+- [Crude Map](https://gblaku.github.io/wow-forever-kb/ai/item/21037.md) · Non-equippable Junk · req -
+- [Crude Pocket Watch](https://gblaku.github.io/wow-forever-kb/ai/item/5427.md) · Non-equippable Junk · req -
+- [Crude Scope](https://gblaku.github.io/wow-forever-kb/ai/item/4405.md) · Non-equippable Device · req 5
+- [Crude Throwing Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3111.md) · Thrown Thrown · req 1
+- [Crude Wax Effigy](https://gblaku.github.io/wow-forever-kb/ai/item/247883.md) · Non-equippable Enchanting · req -
+- [Crudely Dried Meat](https://gblaku.github.io/wow-forever-kb/ai/item/6069.md) · Non-equippable Quest · req -
+- [Crudely Fashioned Report](https://gblaku.github.io/wow-forever-kb/ai/item/263931.md) · Non-equippable Quest · req 1
+- [Crudely-written Log](https://gblaku.github.io/wow-forever-kb/ai/item/12842.md) · Non-equippable Quest · req 52
+- [Cruel Barb](https://gblaku.github.io/wow-forever-kb/ai/item/5191.md) · One-Hand One-Handed Sword · req 19
+- [Crul'shorukh, Edge of Chaos](https://gblaku.github.io/wow-forever-kb/ai/item/19363.md) · One-Hand One-Handed Axe · req 60
+- [Crumbling Hearthstone](https://gblaku.github.io/wow-forever-kb/ai/item/282006.md) · Non-equippable Other · req 1
+- [Crumpled Note](https://gblaku.github.io/wow-forever-kb/ai/item/4100.md) · Non-equippable Junk · req -
+- [Crumpled Note](https://gblaku.github.io/wow-forever-kb/ai/item/282419.md) · Non-equippable Quest · req -
+- [Crumpled Scroll Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/4519.md) · Non-equippable Quest · req -
+- [Crunchy Frog](https://gblaku.github.io/wow-forever-kb/ai/item/19306.md) · Non-equippable Food & Drink · req 35
+- [Crusader Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3758.md) · Waist Mail · req -
+- [Crusader Bow](https://gblaku.github.io/wow-forever-kb/ai/item/15287.md) · Ranged Bow · req 40
+- [Crusader's Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/10191.md) · Wrist Mail · req 46
+- [Crusader's Armor](https://gblaku.github.io/wow-forever-kb/ai/item/10193.md) · Chest Mail · req 50
+- [Crusader's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/10197.md) · Waist Mail · req 47
+- [Crusader's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10192.md) · Feet Mail · req 48
+- [Crusader's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250507.md) · Feet Mail · req 17
+- [Crusader's Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/250517.md) · Waist Mail · req 12
+- [Crusader's Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250502.md) · Head Mail · req 25
+- [Crusader's Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250497.md) · Legs Mail · req 20
+- [Crusader's Chain Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/250492.md) · Chest Mail · req 15
+- [Crusader's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/10194.md) · Back Cloth · req 45
+- [Crusader's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10196.md) · Hands Mail · req 47
+- [Crusader's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/250512.md) · Hands Mail · req 15
+- [Crusader's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/10198.md) · Head Mail · req 48
+- [Crusader's Knapsack](https://gblaku.github.io/wow-forever-kb/ai/item/239147.md) · Bag Bag · req 1
+- [Crusader's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10199.md) · Legs Mail · req 49
+- [Crusader's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/10200.md) · Shoulder Mail · req 48
+- [Crusader's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/10195.md) · Shield Shield · req 50
+- [Crusader's Silvered Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250532.md) · Head Mail · req 20
+- [Crusader's Silvered Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250527.md) · Legs Mail · req 25
+- [Crusader's Silvered Chain Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/250522.md) · Chest Mail · req 22
+- [Crusaders' Square Postbox Key](https://gblaku.github.io/wow-forever-kb/ai/item/13303.md) · Non-equippable Key · req -
+- [Crushed Elemental Bracer](https://gblaku.github.io/wow-forever-kb/ai/item/5451.md) · Non-equippable Junk · req -
+- [Crushing Maul](https://gblaku.github.io/wow-forever-kb/ai/item/4022.md) · Two-Hand Two-Handed Mace · req 45
+- [Crushridge Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/13199.md) · Wrist Mail · req 36
+- [Crustacean Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15406.md) · Feet Mail · req -
+- [Crusted Bandages](https://gblaku.github.io/wow-forever-kb/ai/item/9332.md) · Non-equippable Junk · req -
+- [Crusty Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/277214.md) · Wrist Cloth · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

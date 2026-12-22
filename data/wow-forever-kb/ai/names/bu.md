@@ -1,0 +1,115 @@
+# Item names starting with BU
+
+Name · slot/type · required level
+
+- [Bubbling Green Ichor](https://gblaku.github.io/wow-forever-kb/ai/item/20770.md) · Non-equippable Junk · req -
+- [Bubbling Water](https://gblaku.github.io/wow-forever-kb/ai/item/9451.md) · Non-equippable Food & Drink · req 15
+- [Bubbly Beverage](https://gblaku.github.io/wow-forever-kb/ai/item/23164.md) · Non-equippable Other · req -
+- [Buccaneer's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14174.md) · Feet Cloth · req 14
+- [Buccaneer's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/14166.md) · Wrist Cloth · req 14
+- [Buccaneer's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14167.md) · Back Cloth · req 14
+- [Buccaneer's Cord](https://gblaku.github.io/wow-forever-kb/ai/item/14173.md) · Waist Cloth · req 15
+- [Buccaneer's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14168.md) · Hands Cloth · req 15
+- [Buccaneer's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14170.md) · Shoulder Cloth · req 17
+- [Buccaneer's Matchbox](https://gblaku.github.io/wow-forever-kb/ai/item/208768.md) · Non-equippable Junk · req 1
+- [Buccaneer's Orb](https://gblaku.github.io/wow-forever-kb/ai/item/15912.md) · Held In Off-hand Miscellaneous · req 18
+- [Buccaneer's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14171.md) · Legs Cloth · req 17
+- [Buccaneer's Robes](https://gblaku.github.io/wow-forever-kb/ai/item/14172.md) · Chest Cloth · req 18
+- [Buccaneer's Uniform](https://gblaku.github.io/wow-forever-kb/ai/item/22746.md) · Non-equippable Junk · req -
+- [Buccaneer's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14175.md) · Chest Cloth · req 18
+- [Buckled Boots](https://gblaku.github.io/wow-forever-kb/ai/item/5311.md) · Feet Leather · req -
+- [Buckled Harness](https://gblaku.github.io/wow-forever-kb/ai/item/6523.md) · Chest Leather · req 12
+- [Buckler of the Seas](https://gblaku.github.io/wow-forever-kb/ai/item/1557.md) · Shield Shield · req -
+- [Buckskin Cape](https://gblaku.github.io/wow-forever-kb/ai/item/1355.md) · Back Cloth · req 10
+- [Bug Eye](https://gblaku.github.io/wow-forever-kb/ai/item/7101.md) · Non-equippable Junk · req -
+- [Bulky Bludgeon](https://gblaku.github.io/wow-forever-kb/ai/item/1825.md) · Main Hand One-Handed Mace · req 23
+- [Bulky Iron Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/18493.md) · Shoulder Plate · req 55
+- [Bulky Maul](https://gblaku.github.io/wow-forever-kb/ai/item/13821.md) · Two-Hand Two-Handed Mace · req 52
+- [Bullova](https://gblaku.github.io/wow-forever-kb/ai/item/2523.md) · Two-Hand Two-Handed Axe · req 30
+- [Bulwark Icon](https://gblaku.github.io/wow-forever-kb/ai/item/206376.md) · Relic Totem · req 3
+- [Bundle of Akiris Reeds](https://gblaku.github.io/wow-forever-kb/ai/item/4028.md) · Non-equippable Quest · req -
+- [Bundle of Atal'ai Artifacts](https://gblaku.github.io/wow-forever-kb/ai/item/6193.md) · Non-equippable Quest · req -
+- [Bundle of Blacksmithing Materials](https://gblaku.github.io/wow-forever-kb/ai/item/268192.md) · Non-equippable Quest · req -
+- [Bundle of Boar Meat](https://gblaku.github.io/wow-forever-kb/ai/item/268549.md) · Non-equippable Quest · req -
+- [Bundle of Candles](https://gblaku.github.io/wow-forever-kb/ai/item/269997.md) · Non-equippable Quest · req 1
+- [Bundle of Cards](https://gblaku.github.io/wow-forever-kb/ai/item/22284.md) · Non-equippable Holiday · req -
+- [Bundle of Charred Oak](https://gblaku.github.io/wow-forever-kb/ai/item/743.md) · Non-equippable Quest · req -
+- [Bundle of Crocolisk Skins](https://gblaku.github.io/wow-forever-kb/ai/item/3347.md) · Non-equippable Quest · req -
+- [Bundle of Dried Cedar Twigs](https://gblaku.github.io/wow-forever-kb/ai/item/278080.md) · Non-equippable Quest · req -
+- [Bundle of Dried Cedar Twigs](https://gblaku.github.io/wow-forever-kb/ai/item/281042.md) · Non-equippable Other · req -
+- [Bundle of Furs](https://gblaku.github.io/wow-forever-kb/ai/item/7626.md) · Non-equippable Quest · req 1
+- [Bundle of Goods](https://gblaku.github.io/wow-forever-kb/ai/item/20020.md) · Non-equippable Quest · req -
+- [Bundle of Hay](https://gblaku.github.io/wow-forever-kb/ai/item/268536.md) · Non-equippable Quest · req -
+- [Bundle of Herbs](https://gblaku.github.io/wow-forever-kb/ai/item/278079.md) · Non-equippable Quest · req -
+- [Bundle of Herbs](https://gblaku.github.io/wow-forever-kb/ai/item/281041.md) · Non-equippable Other · req -
+- [Bundle of Hides](https://gblaku.github.io/wow-forever-kb/ai/item/16282.md) · Non-equippable Other · req -
+- [Bundle of Hides](https://gblaku.github.io/wow-forever-kb/ai/item/269718.md) · Non-equippable Quest · req -
+- [Bundle of I'lalai Findings](https://gblaku.github.io/wow-forever-kb/ai/item/270339.md) · Non-equippable Quest · req -
+- [Bundle of Lion Pelts](https://gblaku.github.io/wow-forever-kb/ai/item/267263.md) · Non-equippable Quest · req 1
+- [Bundle of Relics](https://gblaku.github.io/wow-forever-kb/ai/item/15314.md) · Non-equippable Other · req -
+- [Bundle of Reports](https://gblaku.github.io/wow-forever-kb/ai/item/16783.md) · Non-equippable Quest · req -
+- [Bundle of Scrolls](https://gblaku.github.io/wow-forever-kb/ai/item/277651.md) · Non-equippable Junk · req -
+- [Bundle of Steppe Lumber](https://gblaku.github.io/wow-forever-kb/ai/item/268872.md) · Non-equippable Quest · req -
+- [Bundle of Wood](https://gblaku.github.io/wow-forever-kb/ai/item/13872.md) · Non-equippable Quest · req -
+- [Burial Shawl](https://gblaku.github.io/wow-forever-kb/ai/item/18681.md) · Shoulder Cloth · req 56
+- [Burning Blade Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/4859.md) · Non-equippable Quest · req -
+- [Burning Blood](https://gblaku.github.io/wow-forever-kb/ai/item/6844.md) · Non-equippable Quest · req -
+- [Burning Blossom](https://gblaku.github.io/wow-forever-kb/ai/item/23247.md) · Non-equippable Junk · req -
+- [Burning Charm](https://gblaku.github.io/wow-forever-kb/ai/item/4479.md) · Non-equippable Other · req 25
+- [Burning Essence](https://gblaku.github.io/wow-forever-kb/ai/item/11751.md) · Non-equippable Quest · req -
+- [Burning Eye](https://gblaku.github.io/wow-forever-kb/ai/item/223337.md) · Non-equippable Quest · req -
+- [Burning Gem](https://gblaku.github.io/wow-forever-kb/ai/item/6436.md) · Non-equippable Quest · req -
+- [Burning Key](https://gblaku.github.io/wow-forever-kb/ai/item/4483.md) · Non-equippable Key · req -
+- [Burning Keystone](https://gblaku.github.io/wow-forever-kb/ai/item/259357.md) · Non-equippable Junk · req 1
+- [Burning Obsidian Band](https://gblaku.github.io/wow-forever-kb/ai/item/4988.md) · Finger Miscellaneous · req -
+- [Burning Pitch](https://gblaku.github.io/wow-forever-kb/ai/item/4787.md) · Non-equippable Junk · req -
+- [Burning Robes](https://gblaku.github.io/wow-forever-kb/ai/item/2617.md) · Chest Cloth · req 32
+- [Burning Rock](https://gblaku.github.io/wow-forever-kb/ai/item/6845.md) · Non-equippable Quest · req -
+- [Burning Sliver](https://gblaku.github.io/wow-forever-kb/ai/item/5249.md) · Ranged Wand · req -
+- [Burning Torch](https://gblaku.github.io/wow-forever-kb/ai/item/190308.md) · Non-equippable Quest · req -
+- [Burning Totem](https://gblaku.github.io/wow-forever-kb/ai/item/272433.md) · Relic Totem · req 60
+- [Burning Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5210.md) · Ranged Wand · req 20
+- [Burning War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2299.md) · Two-Hand Two-Handed Axe · req 28
+- [Burnished Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2991.md) · Feet Mail · req 16
+- [Burnished Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3211.md) · Wrist Mail · req 14
+- [Burnished Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4695.md) · Back Cloth · req 13
+- [Burnished Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/4697.md) · Waist Mail · req 15
+- [Burnished Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2992.md) · Hands Mail · req 15
+- [Burnished Gold Key](https://gblaku.github.io/wow-forever-kb/ai/item/3499.md) · Non-equippable Key · req -
+- [Burnished Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/2990.md) · Legs Mail · req 16
+- [Burnished Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/4694.md) · Shoulder Mail · req 17
+- [Burnished Shield](https://gblaku.github.io/wow-forever-kb/ai/item/3655.md) · Shield Shield · req 16
+- [Burnished Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/2989.md) · Chest Mail · req 16
+- [Burnside Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/15324.md) · Ranged Gun · req 51
+- [Burnt Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15895.md) · Shield Shield · req 3
+- [Burnt Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4665.md) · Back Cloth · req 3
+- [Burnt Hide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3158.md) · Wrist Leather · req -
+- [Burnt Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4666.md) · Waist Leather · req 4
+- [Burnt Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2963.md) · Feet Leather · req 4
+- [Burnt Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3200.md) · Wrist Leather · req 3
+- [Burnt Leather Breeches](https://gblaku.github.io/wow-forever-kb/ai/item/2962.md) · Legs Leather · req 5
+- [Burnt Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2964.md) · Hands Leather · req 5
+- [Burnt Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2961.md) · Chest Leather · req 6
+- [Burnt Out Torch](https://gblaku.github.io/wow-forever-kb/ai/item/3675.md) · Held In Off-hand Junk · req -
+- [Burnt Page](https://gblaku.github.io/wow-forever-kb/ai/item/281356.md) · Non-equippable Junk · req -
+- [Burrow Barricade](https://gblaku.github.io/wow-forever-kb/ai/item/274418.md) · Shield Shield · req 53
+- [Burrow Beetle Bits](https://gblaku.github.io/wow-forever-kb/ai/item/262803.md) · Non-equippable Quest · req -
+- [Burrower Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/21611.md) · Wrist Cloth · req 60
+- [Burrowing Shovel](https://gblaku.github.io/wow-forever-kb/ai/item/6205.md) · Two-Hand Two-Handed Mace · req 10
+- [Burst of Knowledge](https://gblaku.github.io/wow-forever-kb/ai/item/11832.md) · Trinket Miscellaneous · req 53
+- [Burstshot Harquebus](https://gblaku.github.io/wow-forever-kb/ai/item/13248.md) · Ranged Gun · req 51
+- [Buru's Skull Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/21485.md) · Shield Shield · req 60
+- [Busted Gizmo](https://gblaku.github.io/wow-forever-kb/ai/item/226526.md) · Non-equippable Quest · req 1
+- [Butcher's Apron](https://gblaku.github.io/wow-forever-kb/ai/item/12608.md) · Back Cloth · req 53
+- [Butcher's Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/1292.md) · One-Hand One-Handed Axe · req 20
+- [Butcher's Slicer](https://gblaku.github.io/wow-forever-kb/ai/item/6633.md) · One-Hand One-Handed Sword · req 18
+- [Buttermilk Delight](https://gblaku.github.io/wow-forever-kb/ai/item/22236.md) · Non-equippable Other · req -
+- [Buzz Saw](https://gblaku.github.io/wow-forever-kb/ai/item/1937.md) · One-Hand One-Handed Sword · req 16
+- [Buzzard Beak](https://gblaku.github.io/wow-forever-kb/ai/item/556.md) · Non-equippable Junk · req -
+- [Buzzard Feather](https://gblaku.github.io/wow-forever-kb/ai/item/3882.md) · Non-equippable Junk · req -
+- [Buzzard Gizzard](https://gblaku.github.io/wow-forever-kb/ai/item/7847.md) · Non-equippable Quest · req -
+- [Buzzard Talon](https://gblaku.github.io/wow-forever-kb/ai/item/1464.md) · Non-equippable Junk · req -
+- [Buzzard Wing](https://gblaku.github.io/wow-forever-kb/ai/item/3404.md) · Non-equippable Cooking · req -
+- [Buzzer Blade](https://gblaku.github.io/wow-forever-kb/ai/item/2169.md) · Main Hand Dagger · req 16
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

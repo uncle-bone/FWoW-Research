@@ -1,0 +1,86 @@
+# Item names starting with FA
+
+Name · slot/type · required level
+
+- [Fabled Steed](https://gblaku.github.io/wow-forever-kb/ai/item/20221.md) · Non-equippable Junk · req 60
+- [Face Smasher](https://gblaku.github.io/wow-forever-kb/ai/item/1483.md) · One-Hand One-Handed Mace · req 16
+- [Faction Banner](https://gblaku.github.io/wow-forever-kb/ai/item/279972.md) · Non-equippable Other · req -
+- [Faction Banner](https://gblaku.github.io/wow-forever-kb/ai/item/279973.md) · Non-equippable Other · req -
+- [Faded Hakkari Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/20218.md) · Back Cloth · req -
+- [Faded Photograph](https://gblaku.github.io/wow-forever-kb/ai/item/11108.md) · Non-equippable Quest · req -
+- [Faded Shadowhide Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/1956.md) · Non-equippable Quest · req -
+- [Fadeleaf](https://gblaku.github.io/wow-forever-kb/ai/item/3818.md) · Non-equippable Herb · req -
+- [Fading Echo](https://gblaku.github.io/wow-forever-kb/ai/item/275895.md) · Non-equippable Junk · req -
+- [Faerie Dragon Muisek](https://gblaku.github.io/wow-forever-kb/ai/item/9596.md) · Non-equippable Quest · req -
+- [Faerie Dragon Muisek Vessel](https://gblaku.github.io/wow-forever-kb/ai/item/9620.md) · Non-equippable Quest · req -
+- [Faerie Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/5820.md) · Shoulder Cloth · req -
+- [Faerleia's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/3450.md) · Shield Shield · req -
+- [Fahrad's Reloading Repeater](https://gblaku.github.io/wow-forever-kb/ai/item/22347.md) · Ranged Crossbow · req -
+- [Failed Flying Experiment](https://gblaku.github.io/wow-forever-kb/ai/item/9647.md) · Shoulder Leather · req -
+- [Failsafe Phylactery](https://gblaku.github.io/wow-forever-kb/ai/item/191312.md) · Trinket Miscellaneous · req 60
+- [Faint Necrotic Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/22950.md) · Non-equippable Quest · req 1
+- [Faintly Glowing Bone](https://gblaku.github.io/wow-forever-kb/ai/item/286259.md) · Non-equippable Quest · req -
+- [Faintly Glowing Leather](https://gblaku.github.io/wow-forever-kb/ai/item/213369.md) · Non-equippable Leather · req -
+- [Faintly Glowing Skull](https://gblaku.github.io/wow-forever-kb/ai/item/4945.md) · Non-equippable Other · req -
+- [Faintly Glowing Staff](https://gblaku.github.io/wow-forever-kb/ai/item/273845.md) · Non-equippable Quest · req -
+- [Fairy's Embrace](https://gblaku.github.io/wow-forever-kb/ai/item/7549.md) · Neck Miscellaneous · req 42
+- [Fairywing Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/9536.md) · Shoulder Cloth · req -
+- [Faith Healer's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22247.md) · Feet Cloth · req 58
+- [Faladiel's Heart](https://gblaku.github.io/wow-forever-kb/ai/item/277267.md) · Non-equippable Quest · req -
+- [Falchion](https://gblaku.github.io/wow-forever-kb/ai/item/2528.md) · Main Hand One-Handed Sword · req 41
+- [Falcon's Call](https://gblaku.github.io/wow-forever-kb/ai/item/19785.md) · Non-equippable Junk · req 60
+- [Falcon's Hook](https://gblaku.github.io/wow-forever-kb/ai/item/7552.md) · Finger Miscellaneous · req 39
+- [Falconcrest's Head](https://gblaku.github.io/wow-forever-kb/ai/item/4517.md) · Non-equippable Quest · req -
+- [Fall/Winter Afternoon](https://gblaku.github.io/wow-forever-kb/ai/item/13843.md) · Held In Off-hand Junk · req -
+- [Fall/Winter Evening](https://gblaku.github.io/wow-forever-kb/ai/item/13844.md) · Held In Off-hand Junk · req -
+- [Fall/Winter Morning](https://gblaku.github.io/wow-forever-kb/ai/item/13842.md) · Held In Off-hand Junk · req -
+- [Fall/Winter Night](https://gblaku.github.io/wow-forever-kb/ai/item/13845.md) · Held In Off-hand Junk · req -
+- [Fallbrush Handgrips](https://gblaku.github.io/wow-forever-kb/ai/item/13184.md) · Hands Leather · req 56
+- [Fallen Adventurer's Femur](https://gblaku.github.io/wow-forever-kb/ai/item/282559.md) · Non-equippable Junk · req -
+- [Fallen Dragon's Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/281312.md) · Two-Hand Staff · req -
+- [Fallen Moonstone](https://gblaku.github.io/wow-forever-kb/ai/item/5508.md) · Non-equippable Quest · req -
+- [Fallia's Field Report](https://gblaku.github.io/wow-forever-kb/ai/item/219772.md) · Non-equippable Quest · req -
+- [Falorne's Homemade Tart](https://gblaku.github.io/wow-forever-kb/ai/item/251917.md) · Non-equippable Other · req 1
+- [False Documents](https://gblaku.github.io/wow-forever-kb/ai/item/11941.md) · Non-equippable Junk · req -
+- [Falstad Wildhammer's Copper Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286311.md) · Non-equippable Junk · req -
+- [Familiar Claw](https://gblaku.github.io/wow-forever-kb/ai/item/3724.md) · Non-equippable Junk · req -
+- [Familiar Fang](https://gblaku.github.io/wow-forever-kb/ai/item/3723.md) · Non-equippable Junk · req -
+- [Familiar Hide](https://gblaku.github.io/wow-forever-kb/ai/item/3722.md) · Non-equippable Junk · req -
+- [Familiar Horn](https://gblaku.github.io/wow-forever-kb/ai/item/3725.md) · Non-equippable Junk · req -
+- [Family Heirloom](https://gblaku.github.io/wow-forever-kb/ai/item/227745.md) · Non-equippable Quest · req -
+- [Family Records](https://gblaku.github.io/wow-forever-kb/ai/item/227747.md) · Non-equippable Quest · req -
+- [Fandral Staghelm's Silver Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286268.md) · Non-equippable Junk · req -
+- [Fandral's Message](https://gblaku.github.io/wow-forever-kb/ai/item/5390.md) · Non-equippable Quest · req -
+- [Fang of Bhag'thera](https://gblaku.github.io/wow-forever-kb/ai/item/3876.md) · Non-equippable Quest · req -
+- [Fang of Githyiss](https://gblaku.github.io/wow-forever-kb/ai/item/277190.md) · Non-equippable Quest · req 1
+- [Fang of Korialstrasz](https://gblaku.github.io/wow-forever-kb/ai/item/21523.md) · Main Hand Dagger · req 60
+- [Fang of the Crystal Spider](https://gblaku.github.io/wow-forever-kb/ai/item/13218.md) · One-Hand Dagger · req 56
+- [Fang of the Faceless](https://gblaku.github.io/wow-forever-kb/ai/item/19859.md) · One-Hand Dagger · req 60
+- [Fang of the Mystics](https://gblaku.github.io/wow-forever-kb/ai/item/17070.md) · One-Hand Dagger · req 60
+- [Fang of Vagash](https://gblaku.github.io/wow-forever-kb/ai/item/3627.md) · Non-equippable Quest · req -
+- [Fang of Venoxis](https://gblaku.github.io/wow-forever-kb/ai/item/19903.md) · Main Hand Dagger · req 60
+- [Fangdrip Runners](https://gblaku.github.io/wow-forever-kb/ai/item/13530.md) · Feet Cloth · req 56
+- [Fangore's Paw](https://gblaku.github.io/wow-forever-kb/ai/item/3632.md) · Non-equippable Quest · req -
+- [Fantastic Inventions](https://gblaku.github.io/wow-forever-kb/ai/item/227285.md) · Non-equippable Quest · req -
+- [Faranell's Parcel](https://gblaku.github.io/wow-forever-kb/ai/item/9436.md) · Non-equippable Quest · req -
+- [Fardel's Head](https://gblaku.github.io/wow-forever-kb/ai/item/5831.md) · Non-equippable Quest · req -
+- [Farholde Bastion](https://gblaku.github.io/wow-forever-kb/ai/item/275049.md) · Shield Shield · req -
+- [Farholde Keep Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/275042.md) · Tabard Miscellaneous · req -
+- [Farholde Scouting Report](https://gblaku.github.io/wow-forever-kb/ai/item/263930.md) · Non-equippable Quest · req 38
+- [Farmer Dalson's Shotgun](https://gblaku.github.io/wow-forever-kb/ai/item/13474.md) · Ranged Gun · req -
+- [Farmer's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/11191.md) · Feet Cloth · req -
+- [Farmer's Broom](https://gblaku.github.io/wow-forever-kb/ai/item/3335.md) · Two-Hand Staff · req 3
+- [Farmer's Field Boots](https://gblaku.github.io/wow-forever-kb/ai/item/257340.md) · Feet Cloth · req -
+- [Farmer's Shovel](https://gblaku.github.io/wow-forever-kb/ai/item/3334.md) · Two-Hand Two-Handed Mace · req 2
+- [Farmers' Mementos](https://gblaku.github.io/wow-forever-kb/ai/item/266148.md) · Non-equippable Quest · req -
+- [Farraki Papyrus](https://gblaku.github.io/wow-forever-kb/ai/item/221360.md) · Non-equippable Quest · req -
+- [Farren's Report](https://gblaku.github.io/wow-forever-kb/ai/item/3721.md) · Non-equippable Quest · req -
+- [Farseer's Forgotten Shield](https://gblaku.github.io/wow-forever-kb/ai/item/270065.md) · Shield Shield · req -
+- [Fast-growing Flower](https://gblaku.github.io/wow-forever-kb/ai/item/15586.md) · Non-equippable Quest · req -
+- [Fat Sack of Coins](https://gblaku.github.io/wow-forever-kb/ai/item/11937.md) · Non-equippable Junk · req -
+- [Fate of Ramaladni](https://gblaku.github.io/wow-forever-kb/ai/item/22708.md) · Non-equippable Quest · req -
+- [Father Flame](https://gblaku.github.io/wow-forever-kb/ai/item/13371.md) · Held In Off-hand Miscellaneous · req -
+- [Fathom Core](https://gblaku.github.io/wow-forever-kb/ai/item/16762.md) · Non-equippable Quest · req -
+- [Faustin's Truth Serum](https://gblaku.github.io/wow-forever-kb/ai/item/6086.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

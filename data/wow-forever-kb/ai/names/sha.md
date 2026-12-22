@@ -1,0 +1,143 @@
+# Item names starting with SHA
+
+Name · slot/type · required level
+
+- [Sha'ni's Nose-Ring](https://gblaku.github.io/wow-forever-kb/ai/item/11058.md) · Non-equippable Quest · req -
+- [Sha'ni's Ring](https://gblaku.github.io/wow-forever-kb/ai/item/11869.md) · Finger Miscellaneous · req -
+- [Shabby Knot](https://gblaku.github.io/wow-forever-kb/ai/item/24232.md) · Non-equippable Junk · req -
+- [Shabby Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/277220.md) · Shoulder Leather · req -
+- [Shackle Key](https://gblaku.github.io/wow-forever-kb/ai/item/4103.md) · Non-equippable Key · req -
+- [Shackle Key](https://gblaku.github.io/wow-forever-kb/ai/item/19064.md) · Non-equippable Quest · req -
+- [Shackled Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/5592.md) · Waist Mail · req -
+- [Shackles of the Unscarred](https://gblaku.github.io/wow-forever-kb/ai/item/21464.md) · Wrist Cloth · req 60
+- [Shadefiend Boots](https://gblaku.github.io/wow-forever-kb/ai/item/11675.md) · Feet Leather · req 50
+- [Shadeleaf](https://gblaku.github.io/wow-forever-kb/ai/item/210045.md) · Non-equippable Quest · req 1
+- [Shadewood Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/18328.md) · Back Cloth · req 54
+- [Shadow Boots](https://gblaku.github.io/wow-forever-kb/ai/item/253895.md) · Feet Cloth · req 12
+- [Shadow Carving](https://gblaku.github.io/wow-forever-kb/ai/item/231837.md) · Non-equippable Quest · req 1
+- [Shadow Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253955.md) · Head Cloth · req 20
+- [Shadow Crescent Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3856.md) · Two-Hand Two-Handed Axe · req 35
+- [Shadow Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/270034.md) · Hands Mail · req -
+- [Shadow Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/253919.md) · Hands Cloth · req 15
+- [Shadow Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/4373.md) · Head Cloth · req -
+- [Shadow Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253967.md) · Chest Cloth · req 22
+- [Shadow Guard](https://gblaku.github.io/wow-forever-kb/ai/item/22638.md) · Non-equippable Junk · req 55
+- [Shadow Hood](https://gblaku.github.io/wow-forever-kb/ai/item/4323.md) · Head Cloth · req 29
+- [Shadow Hunter Knife](https://gblaku.github.io/wow-forever-kb/ai/item/5040.md) · One-Hand Dagger · req 27
+- [Shadow Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253993.md) · Legs Cloth · req 25
+- [Shadow Lord Fel'dan's Head](https://gblaku.github.io/wow-forever-kb/ai/item/13207.md) · Non-equippable Quest · req -
+- [Shadow Mantle of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/18173.md) · Non-equippable Quest · req -
+- [Shadow Oil](https://gblaku.github.io/wow-forever-kb/ai/item/3824.md) · Non-equippable Other · req 24
+- [Shadow Panther Heart](https://gblaku.github.io/wow-forever-kb/ai/item/6080.md) · Non-equippable Quest · req -
+- [Shadow Panther Hide Belt](https://gblaku.github.io/wow-forever-kb/ai/item/20261.md) · Waist Leather · req 60
+- [Shadow Panther Hide Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/20259.md) · Hands Leather · req 60
+- [Shadow Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/6048.md) · Non-equippable Potions · req 17
+- [Shadow Prowler's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/22269.md) · Back Cloth · req 58
+- [Shadow Sash](https://gblaku.github.io/wow-forever-kb/ai/item/253931.md) · Waist Cloth · req 17
+- [Shadow Silk](https://gblaku.github.io/wow-forever-kb/ai/item/10285.md) · Non-equippable Cloth · req -
+- [Shadow Sword](https://gblaku.github.io/wow-forever-kb/ai/item/945.md) · Main Hand One-Handed Sword · req 1
+- [Shadow Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5071.md) · Ranged Wand · req 9
+- [Shadow Weaver Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/2233.md) · Legs Leather · req 22
+- [Shadow Wing Focus Staff](https://gblaku.github.io/wow-forever-kb/ai/item/19355.md) · Two-Hand Staff · req 60
+- [Shadowblade](https://gblaku.github.io/wow-forever-kb/ai/item/2163.md) · One-Hand Dagger · req 48
+- [Shadowcat Hide](https://gblaku.github.io/wow-forever-kb/ai/item/7428.md) · Non-equippable Leather · req -
+- [Shadowcraft Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16713.md) · Waist Leather · req 53
+- [Shadowcraft Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16711.md) · Feet Leather · req 54
+- [Shadowcraft Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16710.md) · Wrist Leather · req 52
+- [Shadowcraft Cap](https://gblaku.github.io/wow-forever-kb/ai/item/16707.md) · Head Leather · req 57
+- [Shadowcraft Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16712.md) · Hands Leather · req 54
+- [Shadowcraft Pants](https://gblaku.github.io/wow-forever-kb/ai/item/16709.md) · Legs Leather · req 56
+- [Shadowcraft Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16708.md) · Shoulder Leather · req 55
+- [Shadowcraft Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/16721.md) · Chest Leather · req 58
+- [Shadoweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10031.md) · Feet Cloth · req 43
+- [Shadoweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10023.md) · Hands Cloth · req 40
+- [Shadoweave Mask](https://gblaku.github.io/wow-forever-kb/ai/item/10025.md) · Head Cloth · req 44
+- [Shadoweave Pants](https://gblaku.github.io/wow-forever-kb/ai/item/10002.md) · Legs Cloth · req 37
+- [Shadoweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/10004.md) · Chest Cloth · req 38
+- [Shadoweave Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/10028.md) · Shoulder Cloth · req 42
+- [Shadowfang](https://gblaku.github.io/wow-forever-kb/ai/item/1482.md) · Main Hand One-Handed Sword · req 19
+- [Shadowforge Bushmaster](https://gblaku.github.io/wow-forever-kb/ai/item/9422.md) · Ranged Gun · req 38
+- [Shadowforge Key](https://gblaku.github.io/wow-forever-kb/ai/item/11000.md) · Non-equippable Key · req -
+- [Shadowforge Torch](https://gblaku.github.io/wow-forever-kb/ai/item/11885.md) · Non-equippable Quest · req -
+- [Shadowgale Pants](https://gblaku.github.io/wow-forever-kb/ai/item/263307.md) · Legs Cloth · req -
+- [Shadowgale Squirrel](https://gblaku.github.io/wow-forever-kb/ai/item/280347.md) · Non-equippable Pet · req -
+- [Shadowgem](https://gblaku.github.io/wow-forever-kb/ai/item/1210.md) · Non-equippable Other · req -
+- [Shadowglen Gift Voucher](https://gblaku.github.io/wow-forever-kb/ai/item/14648.md) · Non-equippable Quest · req 1
+- [Shadowhide Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2175.md) · Two-Hand Two-Handed Axe · req 18
+- [Shadowhide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/20523.md) · Legs Leather · req -
+- [Shadowhide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/20524.md) · Legs Leather · req -
+- [Shadowhide Mace](https://gblaku.github.io/wow-forever-kb/ai/item/1457.md) · Main Hand One-Handed Mace · req 17
+- [Shadowhide Maul](https://gblaku.github.io/wow-forever-kb/ai/item/1458.md) · Two-Hand Two-Handed Mace · req 18
+- [Shadowhide Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/1075.md) · Non-equippable Quest · req -
+- [Shadowhide Scalper](https://gblaku.github.io/wow-forever-kb/ai/item/1459.md) · Main Hand One-Handed Axe · req 19
+- [Shadowhide Two-handed Sword](https://gblaku.github.io/wow-forever-kb/ai/item/1460.md) · Two-Hand Two-Handed Sword · req 15
+- [Shadowmaw Claw](https://gblaku.github.io/wow-forever-kb/ai/item/3838.md) · Non-equippable Quest · req -
+- [Shadowscythe](https://gblaku.github.io/wow-forever-kb/ai/item/219404.md) · Non-equippable Quest · req -
+- [Shadowshard Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/17756.md) · Non-equippable Quest · req -
+- [Shadowskin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/18238.md) · Hands Leather · req 35
+- [Shadowskin Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/15822.md) · Shoulder Leather · req -
+- [Shadowsong Family Signet](https://gblaku.github.io/wow-forever-kb/ai/item/263418.md) · Non-equippable Quest · req -
+- [Shadowsong Family Signet](https://gblaku.github.io/wow-forever-kb/ai/item/263491.md) · Non-equippable Quest · req -
+- [Shadowsong's Sorrow](https://gblaku.github.io/wow-forever-kb/ai/item/21522.md) · One-Hand Dagger · req 60
+- [Shadowstalker Scalp](https://gblaku.github.io/wow-forever-kb/ai/item/6441.md) · Non-equippable Quest · req -
+- [Shadowstrike](https://gblaku.github.io/wow-forever-kb/ai/item/17074.md) · Two-Hand Polearm · req 58
+- [Shadowsworn Note](https://gblaku.github.io/wow-forever-kb/ai/item/227658.md) · Non-equippable Quest · req 1
+- [Shadowtooth Bag](https://gblaku.github.io/wow-forever-kb/ai/item/221491.md) · Non-equippable Other · req -
+- [Shadowy Belt](https://gblaku.github.io/wow-forever-kb/ai/item/10462.md) · Waist Cloth · req -
+- [Shadowy Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10461.md) · Wrist Cloth · req -
+- [Shadowy Laced Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/18730.md) · Hands Cloth · req 55
+- [Shadowy Mail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/18694.md) · Feet Mail · req 57
+- [Shadowy Potion](https://gblaku.github.io/wow-forever-kb/ai/item/18802.md) · Non-equippable Quest · req -
+- [Shadra's Venom](https://gblaku.github.io/wow-forever-kb/ai/item/9324.md) · Non-equippable Quest · req -
+- [Shadumbra's Head](https://gblaku.github.io/wow-forever-kb/ai/item/16304.md) · Non-equippable Quest · req 20
+- [Shafety Sheep](https://gblaku.github.io/wow-forever-kb/ai/item/260800.md) · Non-equippable Explosives · req 1
+- [Shaggy Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/18477.md) · Legs Leather · req 55
+- [Shaky's Payment](https://gblaku.github.io/wow-forever-kb/ai/item/3922.md) · Non-equippable Quest · req -
+- [Shalehusk Boots](https://gblaku.github.io/wow-forever-kb/ai/item/11787.md) · Feet Plate · req 53
+- [Shaleskin Cape](https://gblaku.github.io/wow-forever-kb/ai/item/12066.md) · Back Cloth · req -
+- [Shallow Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/275390.md) · Wrist Cloth · req -
+- [Shaman Voodoo Charm](https://gblaku.github.io/wow-forever-kb/ai/item/8363.md) · Non-equippable Quest · req -
+- [Shard of Crystallized Light](https://gblaku.github.io/wow-forever-kb/ai/item/239011.md) · Non-equippable Trade Goods (OBSOLETE) · req -
+- [Shard of Light](https://gblaku.github.io/wow-forever-kb/ai/item/227938.md) · Non-equippable Quest · req -
+- [Shard of Light](https://gblaku.github.io/wow-forever-kb/ai/item/227939.md) · Non-equippable Quest · req -
+- [Shard of the Defiler](https://gblaku.github.io/wow-forever-kb/ai/item/17142.md) · One-Hand Dagger · req 60
+- [Shard of the Fallen Star](https://gblaku.github.io/wow-forever-kb/ai/item/21891.md) · Trinket Miscellaneous · req 60
+- [Shard of the Flame](https://gblaku.github.io/wow-forever-kb/ai/item/17082.md) · Trinket Miscellaneous · req 60
+- [Shard of the Green Flame](https://gblaku.github.io/wow-forever-kb/ai/item/18762.md) · Held In Off-hand Miscellaneous · req -
+- [Shard of the Scale](https://gblaku.github.io/wow-forever-kb/ai/item/17064.md) · Trinket Miscellaneous · req 60
+- [Shard of the Splithooves](https://gblaku.github.io/wow-forever-kb/ai/item/10659.md) · Trinket Miscellaneous · req -
+- [Shard of Water](https://gblaku.github.io/wow-forever-kb/ai/item/7813.md) · Non-equippable Quest · req 1
+- [Shardtooth E'ko](https://gblaku.github.io/wow-forever-kb/ai/item/12432.md) · Non-equippable Quest · req -
+- [Shardtooth Meat](https://gblaku.github.io/wow-forever-kb/ai/item/12622.md) · Non-equippable Quest · req -
+- [Sharp Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/2515.md) · Ammo Arrow · req 10
+- [Sharp Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1011.md) · Main Hand One-Handed Axe · req -
+- [Sharp Canine](https://gblaku.github.io/wow-forever-kb/ai/item/3301.md) · Non-equippable Junk · req -
+- [Sharp Claw](https://gblaku.github.io/wow-forever-kb/ai/item/5635.md) · Non-equippable Other · req -
+- [Sharp Kitchen Knife](https://gblaku.github.io/wow-forever-kb/ai/item/2225.md) · One-Hand Dagger · req -
+- [Sharp Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/4017.md) · Main Hand One-Handed Sword · req 41
+- [Sharp Throwing Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3135.md) · Thrown Thrown · req 11
+- [Sharp Ursera Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/263183.md) · Non-equippable Junk · req -
+- [Sharpbeak's Feather](https://gblaku.github.io/wow-forever-kb/ai/item/9468.md) · Non-equippable Quest · req -
+- [Sharpened Letter Opener](https://gblaku.github.io/wow-forever-kb/ai/item/2138.md) · One-Hand Dagger · req 2
+- [Sharpened Silithid Femur](https://gblaku.github.io/wow-forever-kb/ai/item/21622.md) · Main Hand One-Handed Sword · req 60
+- [Sharpening Wheel](https://gblaku.github.io/wow-forever-kb/ai/item/279944.md) · Non-equippable Other · req -
+- [Sharpshooter Harquebus](https://gblaku.github.io/wow-forever-kb/ai/item/15325.md) · Ranged Gun · req 55
+- [Sharptalon's Claw](https://gblaku.github.io/wow-forever-kb/ai/item/16305.md) · Non-equippable Quest · req 20
+- [Shattered Eggshells](https://gblaku.github.io/wow-forever-kb/ai/item/219414.md) · Non-equippable Junk · req -
+- [Shattered Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/7666.md) · Non-equippable Quest · req 37
+- [Shattered Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/7716.md) · Non-equippable Quest · req -
+- [Shattered Necklace Power Source](https://gblaku.github.io/wow-forever-kb/ai/item/7672.md) · Non-equippable Quest · req -
+- [Shattered Necklace Ruby](https://gblaku.github.io/wow-forever-kb/ai/item/7669.md) · Non-equippable Quest · req -
+- [Shattered Necklace Sapphire](https://gblaku.github.io/wow-forever-kb/ai/item/7670.md) · Non-equippable Quest · req -
+- [Shattered Necklace Topaz](https://gblaku.github.io/wow-forever-kb/ai/item/7671.md) · Non-equippable Quest · req -
+- [Shattered Orb Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/215443.md) · Non-equippable Quest · req -
+- [Shattered Pauldron of Rivendare](https://gblaku.github.io/wow-forever-kb/ai/item/285873.md) · Non-equippable Quest · req -
+- [Shattered Phylactery](https://gblaku.github.io/wow-forever-kb/ai/item/191458.md) · Trinket Miscellaneous · req 60
+- [Shattered Sword of Marduk](https://gblaku.github.io/wow-forever-kb/ai/item/12957.md) · Non-equippable Quest · req -
+- [Shatterspear Offering](https://gblaku.github.io/wow-forever-kb/ai/item/211482.md) · Non-equippable Key · req -
+- [Shaw's Report](https://gblaku.github.io/wow-forever-kb/ai/item/1353.md) · Non-equippable Quest · req -
+- [Shawarmageddon](https://gblaku.github.io/wow-forever-kb/ai/item/213105.md) · One-Hand One-Handed Mace · req -
+- [Shawn's Super Special Swami Hat](https://gblaku.github.io/wow-forever-kb/ai/item/12904.md) · Head Cloth · req 61
+- [Shay's Bell](https://gblaku.github.io/wow-forever-kb/ai/item/9189.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,95 @@
+# Item names starting with PE
+
+Name · slot/type · required level
+
+- [Peace Tea](https://gblaku.github.io/wow-forever-kb/ai/item/249865.md) · Non-equippable Food & Drink · req 1
+- [Peacebloom](https://gblaku.github.io/wow-forever-kb/ai/item/2447.md) · Non-equippable Herb · req -
+- [Peacekeeper Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20265.md) · Feet Plate · req 60
+- [Peacekeeper Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/20264.md) · Hands Plate · req 60
+- [Peacekeeper Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/20266.md) · Legs Plate · req 60
+- [Peacekeeper's Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/257336.md) · Shield Shield · req -
+- [Peacekeeper's Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/263340.md) · Legs Mail · req -
+- [Peacekeeper's Mail](https://gblaku.github.io/wow-forever-kb/ai/item/263333.md) · Chest Mail · req -
+- [Peacekeeper's Pickhammer](https://gblaku.github.io/wow-forever-kb/ai/item/257276.md) · Main Hand One-Handed Mace · req -
+- [Peacemaker](https://gblaku.github.io/wow-forever-kb/ai/item/18725.md) · Two-Hand Polearm · req 54
+- [Pearl-clasped Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/5542.md) · Back Cloth · req 14
+- [Pearl-encrusted Spear](https://gblaku.github.io/wow-forever-kb/ai/item/1406.md) · Two-Hand Polearm · req 20
+- [Pearl-handled Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/5540.md) · One-Hand Dagger · req 18
+- [Pearly Boots](https://gblaku.github.io/wow-forever-kb/ai/item/253897.md) · Feet Cloth · req 12
+- [Pearly Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253957.md) · Head Cloth · req 20
+- [Pearly Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/253921.md) · Hands Cloth · req 15
+- [Pearly Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253969.md) · Chest Cloth · req 22
+- [Pearly Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253995.md) · Legs Cloth · req 25
+- [Pearly Sash](https://gblaku.github.io/wow-forever-kb/ai/item/253933.md) · Waist Cloth · req 17
+- [Pebble of Kajaro](https://gblaku.github.io/wow-forever-kb/ai/item/19598.md) · Neck Miscellaneous · req -
+- [Pebble of Kajaro](https://gblaku.github.io/wow-forever-kb/ai/item/19599.md) · Neck Miscellaneous · req -
+- [Pebble of Kajaro](https://gblaku.github.io/wow-forever-kb/ai/item/19600.md) · Neck Miscellaneous · req -
+- [Peculiar Fungus](https://gblaku.github.io/wow-forever-kb/ai/item/266138.md) · Non-equippable Other · req 1
+- [Peeling the Onion](https://gblaku.github.io/wow-forever-kb/ai/item/19483.md) · Non-equippable Junk · req -
+- [Peerless Armor](https://gblaku.github.io/wow-forever-kb/ai/item/15433.md) · Chest Leather · req 56
+- [Peerless Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15428.md) · Waist Leather · req 51
+- [Peerless Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15426.md) · Feet Leather · req 53
+- [Peerless Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15425.md) · Wrist Leather · req 50
+- [Peerless Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15427.md) · Back Cloth · req 49
+- [Peerless Eye](https://gblaku.github.io/wow-forever-kb/ai/item/279279.md) · Non-equippable Quest · req 1
+- [Peerless Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15429.md) · Hands Leather · req 53
+- [Peerless Headband](https://gblaku.github.io/wow-forever-kb/ai/item/15430.md) · Head Leather · req 55
+- [Peerless Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15431.md) · Legs Leather · req 54
+- [Peerless Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15432.md) · Shoulder Leather · req 53
+- [Pellet Gun](https://gblaku.github.io/wow-forever-kb/ai/item/238501.md) · Non-equippable Quest · req 1
+- [Pellet Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/8182.md) · Ranged Gun · req 2
+- [Pelt Collecting for Beginners](https://gblaku.github.io/wow-forever-kb/ai/item/247846.md) · Non-equippable Other · req -
+- [Pelt Pants](https://gblaku.github.io/wow-forever-kb/ai/item/281295.md) · Legs Leather · req -
+- [Penance Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/11963.md) · Shoulder Leather · req -
+- [Pendant of Celerity](https://gblaku.github.io/wow-forever-kb/ai/item/22340.md) · Neck Miscellaneous · req 58
+- [Pendant of Forgotten Names](https://gblaku.github.io/wow-forever-kb/ai/item/22947.md) · Neck Miscellaneous · req 60
+- [Pendant of Myzrael](https://gblaku.github.io/wow-forever-kb/ai/item/4614.md) · Neck Miscellaneous · req 30
+- [Pendant of Shadow](https://gblaku.github.io/wow-forever-kb/ai/item/3617.md) · Non-equippable Quest · req -
+- [Pendant of the Fallen Dragon](https://gblaku.github.io/wow-forever-kb/ai/item/19371.md) · Neck Miscellaneous · req 60
+- [Pendant of the Qiraji Guardian](https://gblaku.github.io/wow-forever-kb/ai/item/21700.md) · Neck Miscellaneous · req 60
+- [Pendant of the Sea Lion](https://gblaku.github.io/wow-forever-kb/ai/item/15885.md) · Non-equippable Quest · req -
+- [Pendant of the Shifting Sands](https://gblaku.github.io/wow-forever-kb/ai/item/21506.md) · Neck Miscellaneous · req 60
+- [Pendulum of Doom](https://gblaku.github.io/wow-forever-kb/ai/item/9425.md) · Two-Hand Two-Handed Axe · req 39
+- [Penelope's Rose](https://gblaku.github.io/wow-forever-kb/ai/item/15805.md) · Held In Off-hand Miscellaneous · req -
+- [Penitent's Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/272394.md) · Waist Cloth · req 60
+- [Peon Sword](https://gblaku.github.io/wow-forever-kb/ai/item/2481.md) · Main Hand One-Handed Sword · req 1
+- [Percussion Shotgun](https://gblaku.github.io/wow-forever-kb/ai/item/15323.md) · Ranged Gun · req 45
+- [Perdition's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/18816.md) · One-Hand Dagger · req 60
+- [Perenolde Tiara](https://gblaku.github.io/wow-forever-kb/ai/item/3684.md) · Non-equippable Quest · req -
+- [Perfect Courser Antler](https://gblaku.github.io/wow-forever-kb/ai/item/20017.md) · Non-equippable Junk · req -
+- [Perfect Deviate Scale](https://gblaku.github.io/wow-forever-kb/ai/item/6471.md) · Non-equippable Leather · req -
+- [Perfect Razormaw Egg](https://gblaku.github.io/wow-forever-kb/ai/item/280132.md) · Non-equippable Quest · req 1
+- [Perfect Yeti Hide](https://gblaku.github.io/wow-forever-kb/ai/item/18972.md) · Non-equippable Quest · req 40
+- [Performer's Wand](https://gblaku.github.io/wow-forever-kb/ai/item/23163.md) · Non-equippable Other · req -
+- [Perfume Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/21829.md) · Non-equippable Holiday · req -
+- [Peridot Circle](https://gblaku.github.io/wow-forever-kb/ai/item/11979.md) · Finger Miscellaneous · req 56
+- [Perishable Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/268883.md) · Non-equippable Potions · req 12
+- [Perishable Lesser Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/268882.md) · Non-equippable Potions · req 3
+- [Perishable Minor Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/268881.md) · Non-equippable Potions · req 1
+- [Permanent Cerebral Cortex Compound](https://gblaku.github.io/wow-forever-kb/ai/item/23719.md) · Non-equippable Other · req -
+- [Permanent Gizzard Gum](https://gblaku.github.io/wow-forever-kb/ai/item/23721.md) · Non-equippable Other · req -
+- [Permanent Ground Scorpok Assay](https://gblaku.github.io/wow-forever-kb/ai/item/23718.md) · Non-equippable Other · req -
+- [Permanent Lung Juice Cocktail](https://gblaku.github.io/wow-forever-kb/ai/item/23715.md) · Non-equippable Other · req -
+- [Permanent R.O.I.D.S.](https://gblaku.github.io/wow-forever-kb/ai/item/23722.md) · Non-equippable Other · req -
+- [Permanent Sheen of Zanza](https://gblaku.github.io/wow-forever-kb/ai/item/23794.md) · Non-equippable Other · req 55
+- [Permanent Spirit of Zanza](https://gblaku.github.io/wow-forever-kb/ai/item/23795.md) · Non-equippable Other · req 55
+- [Permanent Swiftness of Zanza](https://gblaku.github.io/wow-forever-kb/ai/item/23796.md) · Non-equippable Other · req 55
+- [Perpetual Purple Firework](https://gblaku.github.io/wow-forever-kb/ai/item/23714.md) · Trinket Miscellaneous · req -
+- [Perrine's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3332.md) · Feet Mail · req 4
+- [Personal Spellbook](https://gblaku.github.io/wow-forever-kb/ai/item/221344.md) · Held In Off-hand Miscellaneous · req -
+- [Persuader](https://gblaku.github.io/wow-forever-kb/ai/item/22384.md) · One-Hand One-Handed Mace · req 58
+- [Pestilent Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5347.md) · Ranged Wand · req 30
+- [Pestlezugg's Un'Goro Report](https://gblaku.github.io/wow-forever-kb/ai/item/11844.md) · Non-equippable Quest · req -
+- [Pet Bombling](https://gblaku.github.io/wow-forever-kb/ai/item/11825.md) · Non-equippable Device · req -
+- [Pet Fish](https://gblaku.github.io/wow-forever-kb/ai/item/13342.md) · Non-equippable Pet · req -
+- [Pet Rock](https://gblaku.github.io/wow-forever-kb/ai/item/20030.md) · Non-equippable Junk · req -
+- [Pet Stone](https://gblaku.github.io/wow-forever-kb/ai/item/13343.md) · Non-equippable Pet · req -
+- [Petrified Band](https://gblaku.github.io/wow-forever-kb/ai/item/18343.md) · Finger Miscellaneous · req 59
+- [Petrified Bark](https://gblaku.github.io/wow-forever-kb/ai/item/18708.md) · Non-equippable Quest · req 60
+- [Petrified Bark](https://gblaku.github.io/wow-forever-kb/ai/item/254841.md) · Non-equippable Quest · req 1
+- [Petrified Bark Shield](https://gblaku.github.io/wow-forever-kb/ai/item/18352.md) · Shield Shield · req 56
+- [Petrified Scarab](https://gblaku.github.io/wow-forever-kb/ai/item/21685.md) · Trinket Miscellaneous · req 60
+- [Petrified Shinbone](https://gblaku.github.io/wow-forever-kb/ai/item/1958.md) · Main Hand One-Handed Mace · req 12
+- [Petrolspill Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9509.md) · Legs Leather · req 25
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

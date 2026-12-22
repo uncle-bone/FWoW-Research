@@ -1,0 +1,102 @@
+# Item names starting with SEA
+
+Name · slot/type · required level
+
+- [Sea Creature Bones](https://gblaku.github.io/wow-forever-kb/ai/item/12242.md) · Non-equippable Quest · req -
+- [Sea Dog Britches](https://gblaku.github.io/wow-forever-kb/ai/item/5310.md) · Legs Cloth · req -
+- [Sea Giant's Toe Ring](https://gblaku.github.io/wow-forever-kb/ai/item/274746.md) · Finger Miscellaneous · req 30
+- [Sea Turtle Remains](https://gblaku.github.io/wow-forever-kb/ai/item/12289.md) · Non-equippable Quest · req -
+- [Seadog's Battered Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/270091.md) · Wrist Leather · req -
+- [Seafarer's Pantaloons](https://gblaku.github.io/wow-forever-kb/ai/item/3563.md) · Legs Cloth · req 15
+- [Seafire Band](https://gblaku.github.io/wow-forever-kb/ai/item/4549.md) · Finger Miscellaneous · req -
+- [Seaforium Booster](https://gblaku.github.io/wow-forever-kb/ai/item/5862.md) · Non-equippable Quest · req -
+- [Seaforium Mining Charge](https://gblaku.github.io/wow-forever-kb/ai/item/206157.md) · Non-equippable Quest · req -
+- [Seafury Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20262.md) · Feet Mail · req 60
+- [Seafury Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/20257.md) · Hands Mail · req 60
+- [Seafury Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/20260.md) · Legs Mail · req 60
+- [Seahorn's Sealed Letter](https://gblaku.github.io/wow-forever-kb/ai/item/4494.md) · Non-equippable Quest · req -
+- [Seal of Armorcrafting](https://gblaku.github.io/wow-forever-kb/ai/item/274020.md) · Non-equippable Other · req 1
+- [Seal of Ascension](https://gblaku.github.io/wow-forever-kb/ai/item/12344.md) · Finger Miscellaneous · req -
+- [Seal of Jin](https://gblaku.github.io/wow-forever-kb/ai/item/19898.md) · Finger Miscellaneous · req 60
+- [Seal of Ravenholdt](https://gblaku.github.io/wow-forever-kb/ai/item/17125.md) · Non-equippable Quest · req -
+- [Seal of Rivendare](https://gblaku.github.io/wow-forever-kb/ai/item/13345.md) · Finger Miscellaneous · req 58
+- [Seal of Sylvanas](https://gblaku.github.io/wow-forever-kb/ai/item/6414.md) · Finger Miscellaneous · req -
+- [Seal of the Archmagus](https://gblaku.github.io/wow-forever-kb/ai/item/17110.md) · Finger Miscellaneous · req 60
+- [Seal of the Damned](https://gblaku.github.io/wow-forever-kb/ai/item/23025.md) · Finger Miscellaneous · req 60
+- [Seal of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/13209.md) · Trinket Miscellaneous · req -
+- [Seal of the Expedition](https://gblaku.github.io/wow-forever-kb/ai/item/271917.md) · Neck Miscellaneous · req 58
+- [Seal of the Expedition](https://gblaku.github.io/wow-forever-kb/ai/item/271918.md) · Neck Miscellaneous · req 48
+- [Seal of the Expedition](https://gblaku.github.io/wow-forever-kb/ai/item/271919.md) · Neck Miscellaneous · req 38
+- [Seal of the Expedition](https://gblaku.github.io/wow-forever-kb/ai/item/271920.md) · Neck Miscellaneous · req 28
+- [Seal of the Gurubashi Berserker](https://gblaku.github.io/wow-forever-kb/ai/item/22722.md) · Finger Miscellaneous · req 60
+- [Seal of the Ranger](https://gblaku.github.io/wow-forever-kb/ai/item/246722.md) · Non-equippable Quest · req 1
+- [Seal of the Warden](https://gblaku.github.io/wow-forever-kb/ai/item/246725.md) · Non-equippable Quest · req 1
+- [Seal of the Warrior](https://gblaku.github.io/wow-forever-kb/ai/item/246721.md) · Non-equippable Quest · req 1
+- [Seal of Wrynn](https://gblaku.github.io/wow-forever-kb/ai/item/2933.md) · Finger Miscellaneous · req -
+- [Sealed Apprentice Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248765.md) · Non-equippable Junk · req 1
+- [Sealed Apprentice Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248770.md) · Non-equippable Junk · req 1
+- [Sealed Apprentice Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248775.md) · Non-equippable Junk · req 1
+- [Sealed Apprentice's Writ](https://gblaku.github.io/wow-forever-kb/ai/item/262887.md) · Non-equippable Other · req 10
+- [Sealed Artisan Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248768.md) · Non-equippable Junk · req 1
+- [Sealed Artisan Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248773.md) · Non-equippable Junk · req 1
+- [Sealed Artisan Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248778.md) · Non-equippable Junk · req 1
+- [Sealed Artisan's Writ](https://gblaku.github.io/wow-forever-kb/ai/item/262890.md) · Non-equippable Other · req 10
+- [Sealed Azure Bag](https://gblaku.github.io/wow-forever-kb/ai/item/19775.md) · Non-equippable Junk · req -
+- [Sealed Blood Container](https://gblaku.github.io/wow-forever-kb/ai/item/21985.md) · Non-equippable Quest · req -
+- [Sealed Company Request](https://gblaku.github.io/wow-forever-kb/ai/item/279386.md) · Non-equippable Quest · req -
+- [Sealed Craftsman's Writ](https://gblaku.github.io/wow-forever-kb/ai/item/22568.md) · Non-equippable Junk · req -
+- [Sealed Craftsman's Writ](https://gblaku.github.io/wow-forever-kb/ai/item/248206.md) · Non-equippable Other · req 10
+- [Sealed Crate](https://gblaku.github.io/wow-forever-kb/ai/item/6357.md) · Non-equippable Other · req -
+- [Sealed Description of Thredd's Visitor](https://gblaku.github.io/wow-forever-kb/ai/item/8687.md) · Non-equippable Quest · req -
+- [Sealed Elite Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248769.md) · Non-equippable Junk · req 1
+- [Sealed Elite Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248774.md) · Non-equippable Junk · req 1
+- [Sealed Elite Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248779.md) · Non-equippable Junk · req 1
+- [Sealed Envelope](https://gblaku.github.io/wow-forever-kb/ai/item/5735.md) · Non-equippable Quest · req -
+- [Sealed Expert Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248767.md) · Non-equippable Junk · req 1
+- [Sealed Expert Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248772.md) · Non-equippable Junk · req 1
+- [Sealed Expert Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248777.md) · Non-equippable Junk · req 1
+- [Sealed Expert's Writ](https://gblaku.github.io/wow-forever-kb/ai/item/262889.md) · Non-equippable Other · req 10
+- [Sealed Field Testing Kit](https://gblaku.github.io/wow-forever-kb/ai/item/8527.md) · Non-equippable Quest · req -
+- [Sealed Folder](https://gblaku.github.io/wow-forever-kb/ai/item/4482.md) · Non-equippable Quest · req -
+- [Sealed Journeyman Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248766.md) · Non-equippable Junk · req 1
+- [Sealed Journeyman Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248771.md) · Non-equippable Junk · req 1
+- [Sealed Journeyman Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248776.md) · Non-equippable Junk · req 1
+- [Sealed Journeyman's Writ](https://gblaku.github.io/wow-forever-kb/ai/item/262888.md) · Non-equippable Other · req 10
+- [Sealed Letter](https://gblaku.github.io/wow-forever-kb/ai/item/282065.md) · Non-equippable Quest · req -
+- [Sealed Letter to Ag'tor](https://gblaku.github.io/wow-forever-kb/ai/item/10643.md) · Non-equippable Quest · req -
+- [Sealed Letter to Archmage Malin](https://gblaku.github.io/wow-forever-kb/ai/item/4533.md) · Non-equippable Quest · req -
+- [Sealed Letter to Balthule](https://gblaku.github.io/wow-forever-kb/ai/item/5381.md) · Non-equippable Quest · req -
+- [Sealed Letter to Elissa](https://gblaku.github.io/wow-forever-kb/ai/item/5380.md) · Non-equippable Quest · req -
+- [Sealed Note to Advisor Belgrum](https://gblaku.github.io/wow-forever-kb/ai/item/4622.md) · Non-equippable Quest · req -
+- [Sealed Note to Elling](https://gblaku.github.io/wow-forever-kb/ai/item/5946.md) · Non-equippable Quest · req -
+- [Sealed Note to Watcher Backus](https://gblaku.github.io/wow-forever-kb/ai/item/5960.md) · Non-equippable Quest · req -
+- [Sealed Reliquary of Purity](https://gblaku.github.io/wow-forever-kb/ai/item/18540.md) · Non-equippable Quest · req -
+- [Sealed Research Report](https://gblaku.github.io/wow-forever-kb/ai/item/23008.md) · Non-equippable Quest · req -
+- [Sealed Research Report](https://gblaku.github.io/wow-forever-kb/ai/item/23010.md) · Non-equippable Quest · req -
+- [Sealed Research Report](https://gblaku.github.io/wow-forever-kb/ai/item/23011.md) · Non-equippable Quest · req -
+- [Sealed Research Report](https://gblaku.github.io/wow-forever-kb/ai/item/23012.md) · Non-equippable Quest · req -
+- [Sealed Research Report](https://gblaku.github.io/wow-forever-kb/ai/item/23013.md) · Non-equippable Quest · req -
+- [Sealed Research Report](https://gblaku.github.io/wow-forever-kb/ai/item/23016.md) · Non-equippable Quest · req -
+- [Sealed Venom Container](https://gblaku.github.io/wow-forever-kb/ai/item/22382.md) · Non-equippable Quest · req -
+- [Seals of the Sin'dorei](https://gblaku.github.io/wow-forever-kb/ai/item/249390.md) · Non-equippable Quest · req 1
+- [Seapost Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/15859.md) · Waist Mail · req -
+- [Seared Mail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/19125.md) · Waist Mail · req -
+- [Seared Mail Vest](https://gblaku.github.io/wow-forever-kb/ai/item/19128.md) · Chest Mail · req -
+- [Searing Blade](https://gblaku.github.io/wow-forever-kb/ai/item/12992.md) · Two-Hand Two-Handed Sword · req 18
+- [Searing Collar](https://gblaku.github.io/wow-forever-kb/ai/item/4871.md) · Non-equippable Quest · req -
+- [Searing Coral](https://gblaku.github.io/wow-forever-kb/ai/item/6848.md) · Non-equippable Quest · req -
+- [Searing Golden Blade](https://gblaku.github.io/wow-forever-kb/ai/item/12260.md) · One-Hand Dagger · req 34
+- [Searing Gourd](https://gblaku.github.io/wow-forever-kb/ai/item/275893.md) · Non-equippable Junk · req -
+- [Searing Heart](https://gblaku.github.io/wow-forever-kb/ai/item/5841.md) · Non-equippable Quest · req -
+- [Searing Needle](https://gblaku.github.io/wow-forever-kb/ai/item/12531.md) · One-Hand Dagger · req 46
+- [Searing Tongue](https://gblaku.github.io/wow-forever-kb/ai/item/5840.md) · Non-equippable Quest · req -
+- [Searing Totem Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/6649.md) · Non-equippable Quest · req -
+- [Searingscale Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/11749.md) · Legs Mail · req 48
+- [Seasonal Fish Steaks](https://gblaku.github.io/wow-forever-kb/ai/item/273295.md) · Non-equippable Cooking · req 35
+- [Seasoned Fighter's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4933.md) · Back Cloth · req -
+- [Seasoned Wolf Kabob](https://gblaku.github.io/wow-forever-kb/ai/item/1017.md) · Non-equippable Food & Drink · req 15
+- [Seaspray Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15796.md) · Wrist Mail · req -
+- [Seaweed](https://gblaku.github.io/wow-forever-kb/ai/item/5569.md) · Non-equippable Junk · req -
+- [Seawolf Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4509.md) · Hands Leather · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,200 @@
+# Item names starting with HA
+
+Name · slot/type · required level
+
+- [Hacking Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/15232.md) · One-Hand One-Handed Axe · req 28
+- [Haggard's Axe](https://gblaku.github.io/wow-forever-kb/ai/item/6979.md) · Main Hand One-Handed Axe · req -
+- [Haggard's Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/6980.md) · One-Hand Dagger · req -
+- [Haggard's Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/6983.md) · Main Hand One-Handed Mace · req -
+- [Haggard's Sword](https://gblaku.github.io/wow-forever-kb/ai/item/6985.md) · Main Hand One-Handed Sword · req -
+- [Hailgiant's Fists](https://gblaku.github.io/wow-forever-kb/ai/item/281279.md) · Hands Plate · req -
+- [Hailspite Frostmoss](https://gblaku.github.io/wow-forever-kb/ai/item/278091.md) · Non-equippable Quest · req -
+- [Hailstone Band](https://gblaku.github.io/wow-forever-kb/ai/item/23028.md) · Finger Miscellaneous · req 60
+- [Hakkari Blood](https://gblaku.github.io/wow-forever-kb/ai/item/10460.md) · Non-equippable Key · req -
+- [Hakkari Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/10781.md) · Chest Leather · req -
+- [Hakkari Coin](https://gblaku.github.io/wow-forever-kb/ai/item/19700.md) · Non-equippable Quest · req -
+- [Hakkari Loa Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/19870.md) · Back Cloth · req 60
+- [Hakkari Shroud](https://gblaku.github.io/wow-forever-kb/ai/item/10782.md) · Head Cloth · req -
+- [Hakkari Summoning Token](https://gblaku.github.io/wow-forever-kb/ai/item/234728.md) · Non-equippable Junk · req 58
+- [Hakkari Urn](https://gblaku.github.io/wow-forever-kb/ai/item/10773.md) · Non-equippable Junk · req -
+- [Halberd of Smiting](https://gblaku.github.io/wow-forever-kb/ai/item/19874.md) · Two-Hand Polearm · req 60
+- [Half Pendant of Aquatic Agility](https://gblaku.github.io/wow-forever-kb/ai/item/15883.md) · Non-equippable Quest · req -
+- [Half Pendant of Aquatic Endurance](https://gblaku.github.io/wow-forever-kb/ai/item/15882.md) · Non-equippable Quest · req -
+- [Half-Eaten Fish](https://gblaku.github.io/wow-forever-kb/ai/item/286205.md) · Non-equippable Quest · req 1
+- [Halikor's Hoof](https://gblaku.github.io/wow-forever-kb/ai/item/275723.md) · Non-equippable Quest · req 6
+- [Hallow's End Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/20462.md) · Non-equippable Quest · req -
+- [Hallow's End Pumpkin Treat](https://gblaku.github.io/wow-forever-kb/ai/item/20557.md) · Non-equippable Other · req -
+- [Hallowed Brazier](https://gblaku.github.io/wow-forever-kb/ai/item/22014.md) · Non-equippable Quest · req -
+- [Hallowed Letter](https://gblaku.github.io/wow-forever-kb/ai/item/9548.md) · Non-equippable Quest · req -
+- [Hallowed Memorandum](https://gblaku.github.io/wow-forever-kb/ai/item/282338.md) · Non-equippable Quest · req -
+- [Hallowed Relic Charm](https://gblaku.github.io/wow-forever-kb/ai/item/4031.md) · Trinket Miscellaneous · req 40
+- [Hallowed Rune](https://gblaku.github.io/wow-forever-kb/ai/item/9556.md) · Non-equippable Quest · req -
+- [Hallowed Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/9569.md) · Non-equippable Other · req -
+- [Hallowed Sigil](https://gblaku.github.io/wow-forever-kb/ai/item/9557.md) · Non-equippable Quest · req -
+- [Hallowed Tablet](https://gblaku.github.io/wow-forever-kb/ai/item/9561.md) · Non-equippable Quest · req -
+- [Hallowed Wand - Bat](https://gblaku.github.io/wow-forever-kb/ai/item/20410.md) · Non-equippable Other · req -
+- [Hallowed Wand - Ghost](https://gblaku.github.io/wow-forever-kb/ai/item/20409.md) · Non-equippable Other · req -
+- [Hallowed Wand - Leper Gnome](https://gblaku.github.io/wow-forever-kb/ai/item/20399.md) · Non-equippable Other · req -
+- [Hallowed Wand - Ninja](https://gblaku.github.io/wow-forever-kb/ai/item/20398.md) · Non-equippable Other · req -
+- [Hallowed Wand - Pirate](https://gblaku.github.io/wow-forever-kb/ai/item/20397.md) · Non-equippable Other · req -
+- [Hallowed Wand - Random](https://gblaku.github.io/wow-forever-kb/ai/item/20413.md) · Non-equippable Other · req -
+- [Hallowed Wand - Skeleton](https://gblaku.github.io/wow-forever-kb/ai/item/20411.md) · Non-equippable Other · req -
+- [Hallowed Wand - Wisp](https://gblaku.github.io/wow-forever-kb/ai/item/20414.md) · Non-equippable Other · req -
+- [Halo of Transcendence](https://gblaku.github.io/wow-forever-kb/ai/item/16921.md) · Head Cloth · req 60
+- [Halycon's Muzzle](https://gblaku.github.io/wow-forever-kb/ai/item/13961.md) · Shoulder Leather · req -
+- [Halycon's Spiked Collar](https://gblaku.github.io/wow-forever-kb/ai/item/13212.md) · Neck Miscellaneous · req 55
+- [Hameya's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15815.md) · Back Cloth · req -
+- [Hameya's Key](https://gblaku.github.io/wow-forever-kb/ai/item/15767.md) · Non-equippable Quest · req -
+- [Hameya's Slayer](https://gblaku.github.io/wow-forever-kb/ai/item/15814.md) · One-Hand One-Handed Sword · req -
+- [Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/2028.md) · One-Hand One-Handed Mace · req 16
+- [Hammer of Bestial Fury](https://gblaku.github.io/wow-forever-kb/ai/item/20580.md) · Main Hand One-Handed Mace · req 60
+- [Hammer of Bestial Fury](https://gblaku.github.io/wow-forever-kb/ai/item/289292.md) · Main Hand One-Handed Mace · req 1
+- [Hammer of Divine Might](https://gblaku.github.io/wow-forever-kb/ai/item/22333.md) · Two-Hand Two-Handed Mace · req 57
+- [Hammer of Expertise](https://gblaku.github.io/wow-forever-kb/ai/item/8708.md) · Main Hand One-Handed Mace · req 40
+- [Hammer of Ji'zhi](https://gblaku.github.io/wow-forever-kb/ai/item/21703.md) · Two-Hand Two-Handed Mace · req 60
+- [Hammer of Orgrimmar](https://gblaku.github.io/wow-forever-kb/ai/item/15445.md) · Main Hand One-Handed Mace · req -
+- [Hammer of Revitalization](https://gblaku.github.io/wow-forever-kb/ai/item/22315.md) · Main Hand One-Handed Mace · req 56
+- [Hammer of the Gathering Storm](https://gblaku.github.io/wow-forever-kb/ai/item/21398.md) · Main Hand One-Handed Mace · req 60
+- [Hammer of the Grand Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/18717.md) · Two-Hand Two-Handed Mace · req 58
+- [Hammer of the Northern Wind](https://gblaku.github.io/wow-forever-kb/ai/item/810.md) · Main Hand One-Handed Mace · req 49
+- [Hammer of the Titans](https://gblaku.github.io/wow-forever-kb/ai/item/12796.md) · Two-Hand Two-Handed Mace · req 58
+- [Hammer of the Twisting Nether](https://gblaku.github.io/wow-forever-kb/ai/item/23056.md) · Main Hand One-Handed Mace · req 60
+- [Hammer of the Vesper](https://gblaku.github.io/wow-forever-kb/ai/item/18683.md) · One-Hand One-Handed Mace · req 56
+- [Hammerfist Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/5629.md) · Hands Leather · req -
+- [Hammertoe's Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/4635.md) · Non-equippable Quest · req -
+- [Hand Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2134.md) · One-Hand One-Handed Axe · req 1
+- [Hand of Dagun](https://gblaku.github.io/wow-forever-kb/ai/item/4641.md) · Non-equippable Quest · req -
+- [Hand of Dextren Ward](https://gblaku.github.io/wow-forever-kb/ai/item/3628.md) · Non-equippable Quest · req -
+- [Hand of Edward the Odd](https://gblaku.github.io/wow-forever-kb/ai/item/2243.md) · One-Hand One-Handed Mace · req 57
+- [Hand of Gehennas](https://gblaku.github.io/wow-forever-kb/ai/item/17331.md) · Non-equippable Quest · req -
+- [Hand of Iruxos](https://gblaku.github.io/wow-forever-kb/ai/item/14547.md) · Non-equippable Quest · req -
+- [Hand of Justice](https://gblaku.github.io/wow-forever-kb/ai/item/11815.md) · Trinket Miscellaneous · req 53
+- [Hand of Lucifron](https://gblaku.github.io/wow-forever-kb/ai/item/17329.md) · Non-equippable Quest · req -
+- [Hand of Righteousness](https://gblaku.github.io/wow-forever-kb/ai/item/7721.md) · Main Hand One-Handed Mace · req 39
+- [Hand of Shazzrah](https://gblaku.github.io/wow-forever-kb/ai/item/17332.md) · Non-equippable Quest · req -
+- [Hand of Sulfuron](https://gblaku.github.io/wow-forever-kb/ai/item/17330.md) · Non-equippable Quest · req -
+- [Hand-Hewn Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/276334.md) · Shield Shield · req -
+- [Handbook of Backstab IX](https://gblaku.github.io/wow-forever-kb/ai/item/21300.md) · Non-equippable Book · req 60
+- [Handbook of Deadly Poison V](https://gblaku.github.io/wow-forever-kb/ai/item/21302.md) · Non-equippable Book · req 60
+- [Handbook of Feint V](https://gblaku.github.io/wow-forever-kb/ai/item/21303.md) · Non-equippable Book · req 60
+- [Handcrafted Mastersmith Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/13502.md) · Waist Plate · req 58
+- [Handcrafted Mastersmith Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/13498.md) · Legs Plate · req 55
+- [Handcrafted Staff](https://gblaku.github.io/wow-forever-kb/ai/item/3661.md) · Two-Hand Staff · req 1
+- [Handful of Cattails](https://gblaku.github.io/wow-forever-kb/ai/item/277278.md) · Non-equippable Quest · req -
+- [Handful of Coins](https://gblaku.github.io/wow-forever-kb/ai/item/276278.md) · Non-equippable Other · req 1
+- [Handful of Complicated Parts](https://gblaku.github.io/wow-forever-kb/ai/item/277331.md) · Non-equippable Quest · req -
+- [Handful of Copper Bolts](https://gblaku.github.io/wow-forever-kb/ai/item/4359.md) · Non-equippable Parts · req -
+- [Handful of Dirt](https://gblaku.github.io/wow-forever-kb/ai/item/256036.md) · Non-equippable Junk · req -
+- [Handful of Oats](https://gblaku.github.io/wow-forever-kb/ai/item/1528.md) · Non-equippable Quest · req -
+- [Handful of Rose Petals](https://gblaku.github.io/wow-forever-kb/ai/item/22218.md) · Non-equippable Holiday · req -
+- [Handful of Shifting Scales](https://gblaku.github.io/wow-forever-kb/ai/item/211419.md) · Non-equippable Junk · req -
+- [Handful of Stardust](https://gblaku.github.io/wow-forever-kb/ai/item/5494.md) · Non-equippable Quest · req -
+- [Handguards of Savagery](https://gblaku.github.io/wow-forever-kb/ai/item/22343.md) · Hands Mail · req 58
+- [Handguards of Transcendence](https://gblaku.github.io/wow-forever-kb/ai/item/16920.md) · Hands Cloth · req 60
+- [Handguards of Undead Slaying](https://gblaku.github.io/wow-forever-kb/ai/item/23082.md) · Hands Mail · req -
+- [Handmade Leather Bag](https://gblaku.github.io/wow-forever-kb/ai/item/4930.md) · Bag Bag · req -
+- [Handmade Leather Bag](https://gblaku.github.io/wow-forever-kb/ai/item/11845.md) · Bag Bag · req -
+- [Handmade Woodcraft](https://gblaku.github.io/wow-forever-kb/ai/item/21960.md) · Non-equippable Holiday · req -
+- [Hands of Darkness](https://gblaku.github.io/wow-forever-kb/ai/item/7047.md) · Hands Cloth · req 24
+- [Hands of Power](https://gblaku.github.io/wow-forever-kb/ai/item/13253.md) · Hands Cloth · req 55
+- [Hands of the Exalted Herald](https://gblaku.github.io/wow-forever-kb/ai/item/12554.md) · Hands Cloth · req 54
+- [Hands of Thero-shan](https://gblaku.github.io/wow-forever-kb/ai/item/7951.md) · Hands Leather · req -
+- [Handsewn Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4944.md) · Back Cloth · req -
+- [Handstitched Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4237.md) · Waist Leather · req 5
+- [Handstitched Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2302.md) · Feet Leather · req 3
+- [Handstitched Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7277.md) · Wrist Leather · req 4
+- [Handstitched Leather Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7276.md) · Back Cloth · req 4
+- [Handstitched Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2303.md) · Legs Leather · req 5
+- [Handstitched Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/5957.md) · Chest Leather · req 3
+- [Handstitched Linen Britches](https://gblaku.github.io/wow-forever-kb/ai/item/4309.md) · Legs Cloth · req 9
+- [Handwraps of Undead Slaying](https://gblaku.github.io/wow-forever-kb/ai/item/23081.md) · Hands Leather · req -
+- [Hanzo Sword](https://gblaku.github.io/wow-forever-kb/ai/item/8190.md) · One-Hand One-Handed Sword · req 50
+- [Happy Fun Rock](https://gblaku.github.io/wow-forever-kb/ai/item/18640.md) · Non-equippable Other · req 1
+- [Harbinger Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7754.md) · Feet Leather · req 25
+- [Harbinger of Doom](https://gblaku.github.io/wow-forever-kb/ai/item/23044.md) · One-Hand Dagger · req 60
+- [Hard Boiled Eggs](https://gblaku.github.io/wow-forever-kb/ai/item/278117.md) · Non-equippable Food & Drink · req 5
+- [Hard Crawler Carapace](https://gblaku.github.io/wow-forever-kb/ai/item/2087.md) · Chest Leather · req 8
+- [Hard Gold Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250534.md) · Feet Mail · req 30
+- [Hard Gold Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/250535.md) · Wrist Mail · req 32
+- [Hard Gold Coif](https://gblaku.github.io/wow-forever-kb/ai/item/250537.md) · Head Mail · req 35
+- [Hard Gold Cuirass](https://gblaku.github.io/wow-forever-kb/ai/item/250533.md) · Chest Mail · req 29
+- [Hard Gold Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/250538.md) · Hands Mail · req 35
+- [Hard Gold Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250536.md) · Legs Mail · req 33
+- [Hard Gold Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/250539.md) · Shoulder Mail · req 35
+- [Hard Spider Leg Tip](https://gblaku.github.io/wow-forever-kb/ai/item/1074.md) · Non-equippable Junk · req -
+- [Hardened Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3803.md) · Back Cloth · req 33
+- [Hardened Flasket](https://gblaku.github.io/wow-forever-kb/ai/item/12566.md) · Non-equippable Quest · req -
+- [Hardened Iron Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/3849.md) · One-Hand One-Handed Sword · req 27
+- [Hardened Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3800.md) · Waist Leather · req 34
+- [Hardened Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3801.md) · Feet Leather · req 30
+- [Hardened Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3802.md) · Wrist Leather · req 29
+- [Hardened Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3804.md) · Hands Leather · req 31
+- [Hardened Leather Helm](https://gblaku.github.io/wow-forever-kb/ai/item/8747.md) · Head Leather · req 30
+- [Hardened Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3805.md) · Legs Leather · req 27
+- [Hardened Leather Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/3806.md) · Shoulder Leather · req 32
+- [Hardened Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/3807.md) · Chest Leather · req 28
+- [Hardened Root Staff](https://gblaku.github.io/wow-forever-kb/ai/item/1317.md) · Two-Hand Staff · req -
+- [Hardened Steel Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/20666.md) · Main Hand One-Handed Mace · req 57
+- [Hardened Stone Band](https://gblaku.github.io/wow-forever-kb/ai/item/18674.md) · Finger Miscellaneous · req 54
+- [Hardened Tortoise Shell](https://gblaku.github.io/wow-forever-kb/ai/item/5795.md) · Non-equippable Quest · req -
+- [Hardened Tumor](https://gblaku.github.io/wow-forever-kb/ai/item/3258.md) · Non-equippable Quest · req -
+- [Hardpacked Snowball](https://gblaku.github.io/wow-forever-kb/ai/item/21038.md) · Non-equippable Other · req -
+- [Hardwood Cudgel](https://gblaku.github.io/wow-forever-kb/ai/item/5757.md) · Main Hand One-Handed Mace · req -
+- [Harlequin Robes](https://gblaku.github.io/wow-forever-kb/ai/item/6503.md) · Chest Cloth · req -
+- [Harmonious Epiphany](https://gblaku.github.io/wow-forever-kb/ai/item/210822.md) · Non-equippable Other · req 1
+- [Harmonious Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/18527.md) · Hands Mail · req 58
+- [Harness: Black Ram](https://gblaku.github.io/wow-forever-kb/ai/item/5874.md) · Non-equippable Junk · req 40
+- [Harness: Blue Ram](https://gblaku.github.io/wow-forever-kb/ai/item/5875.md) · Non-equippable Junk · req 40
+- [Harnessing Shadows](https://gblaku.github.io/wow-forever-kb/ai/item/18360.md) · Non-equippable Quest · req 54
+- [Harpy Bangles](https://gblaku.github.io/wow-forever-kb/ai/item/270028.md) · Wrist Cloth · req -
+- [Harpy Claw Ring](https://gblaku.github.io/wow-forever-kb/ai/item/281252.md) · Finger Miscellaneous · req -
+- [Harpy Hide Quiver](https://gblaku.github.io/wow-forever-kb/ai/item/19319.md) · Bag Quiver · req 55
+- [Harpy Lieutenant Ring](https://gblaku.github.io/wow-forever-kb/ai/item/5065.md) · Non-equippable Quest · req -
+- [Harpy Needler](https://gblaku.github.io/wow-forever-kb/ai/item/15291.md) · Ranged Bow · req 46
+- [Harpy Screed](https://gblaku.github.io/wow-forever-kb/ai/item/219518.md) · Non-equippable Quest · req -
+- [Harpy Skinner](https://gblaku.github.io/wow-forever-kb/ai/item/5279.md) · One-Hand Dagger · req -
+- [Harpy Wing Clipper](https://gblaku.github.io/wow-forever-kb/ai/item/4932.md) · Main Hand One-Handed Sword · req -
+- [Harpyclaw Short Bow](https://gblaku.github.io/wow-forever-kb/ai/item/13019.md) · Ranged Bow · req 27
+- [Harvest Boar](https://gblaku.github.io/wow-forever-kb/ai/item/19995.md) · Non-equippable Food & Drink · req -
+- [Harvest Bread](https://gblaku.github.io/wow-forever-kb/ai/item/19696.md) · Non-equippable Food & Drink · req -
+- [Harvest Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4771.md) · Back Cloth · req 10
+- [Harvest Fish](https://gblaku.github.io/wow-forever-kb/ai/item/19996.md) · Non-equippable Food & Drink · req -
+- [Harvest Fruit](https://gblaku.github.io/wow-forever-kb/ai/item/19994.md) · Non-equippable Food & Drink · req -
+- [Harvest Nectar](https://gblaku.github.io/wow-forever-kb/ai/item/19997.md) · Non-equippable Other · req -
+- [Harvester Gyrostabilizer](https://gblaku.github.io/wow-forever-kb/ai/item/255010.md) · Non-equippable Quest · req -
+- [Harvester Override Signalcaster](https://gblaku.github.io/wow-forever-kb/ai/item/277132.md) · Non-equippable Device · req -
+- [Harvester's Head](https://gblaku.github.io/wow-forever-kb/ai/item/5138.md) · Non-equippable Quest · req 10
+- [Harvester's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3578.md) · Legs Leather · req -
+- [Harvester's Pestslayer](https://gblaku.github.io/wow-forever-kb/ai/item/276695.md) · Ranged Bow · req -
+- [Harvester's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/1561.md) · Chest Cloth · req -
+- [Hatched Egg Sac](https://gblaku.github.io/wow-forever-kb/ai/item/5601.md) · Non-equippable Junk · req -
+- [Hatchet](https://gblaku.github.io/wow-forever-kb/ai/item/853.md) · One-Hand One-Handed Axe · req 11
+- [Hatchet of Sundered Bone](https://gblaku.github.io/wow-forever-kb/ai/item/22816.md) · One-Hand One-Handed Axe · req 60
+- [Hatecrest Naga Scale](https://gblaku.github.io/wow-forever-kb/ai/item/9247.md) · Non-equippable Quest · req -
+- [Hatefury Claw](https://gblaku.github.io/wow-forever-kb/ai/item/6246.md) · Non-equippable Quest · req -
+- [Hatefury Horn](https://gblaku.github.io/wow-forever-kb/ai/item/6247.md) · Non-equippable Quest · req -
+- [Hatescreech's Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/280831.md) · Non-equippable Quest · req 1
+- [Haughty Fellow's Monocle](https://gblaku.github.io/wow-forever-kb/ai/item/276199.md) · Head Cosmetic · req 1
+- [Haunch of Meat](https://gblaku.github.io/wow-forever-kb/ai/item/2287.md) · Non-equippable Food & Drink · req 5
+- [Haunting Blade](https://gblaku.github.io/wow-forever-kb/ai/item/6641.md) · Two-Hand Two-Handed Sword · req 21
+- [Haunting Specter Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/11929.md) · Legs Cloth · req 52
+- [Haute Club Membership Card](https://gblaku.github.io/wow-forever-kb/ai/item/237037.md) · Non-equippable Junk · req 1
+- [Hawk Owl](https://gblaku.github.io/wow-forever-kb/ai/item/8501.md) · Non-equippable Pet · req -
+- [Hawkeye Bow](https://gblaku.github.io/wow-forever-kb/ai/item/15296.md) · Ranged Bow · req 58
+- [Hawkeye's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/14590.md) · Wrist Leather · req 30
+- [Hawkeye's Breeches](https://gblaku.github.io/wow-forever-kb/ai/item/14595.md) · Legs Leather · req 33
+- [Hawkeye's Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/14607.md) · Shield Shield · req 32
+- [Hawkeye's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14593.md) · Back Cloth · req 30
+- [Hawkeye's Cord](https://gblaku.github.io/wow-forever-kb/ai/item/14588.md) · Waist Leather · req 31
+- [Hawkeye's Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/14596.md) · Shoulder Leather · req 33
+- [Hawkeye's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14594.md) · Hands Leather · req 32
+- [Hawkeye's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/14591.md) · Head Leather · req 35
+- [Hawkeye's Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/14589.md) · Feet Leather · req 32
+- [Hawkeye's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/14592.md) · Chest Leather · req 35
+- [Hazecover Boots](https://gblaku.github.io/wow-forever-kb/ai/item/12050.md) · Feet Cloth · req -
+- [Hazza'rah's Charm of Destruction](https://gblaku.github.io/wow-forever-kb/ai/item/19957.md) · Trinket Miscellaneous · req 60
+- [Hazza'rah's Charm of Healing](https://gblaku.github.io/wow-forever-kb/ai/item/19958.md) · Trinket Miscellaneous · req 60
+- [Hazza'rah's Charm of Magic](https://gblaku.github.io/wow-forever-kb/ai/item/19959.md) · Trinket Miscellaneous · req 60
+- [Hazza'rah's Dream Thread](https://gblaku.github.io/wow-forever-kb/ai/item/19942.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

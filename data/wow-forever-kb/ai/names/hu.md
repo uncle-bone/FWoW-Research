@@ -1,0 +1,79 @@
+# Item names starting with HU
+
+Name · slot/type · required level
+
+- [Huge Brown Sack](https://gblaku.github.io/wow-forever-kb/ai/item/4499.md) · Bag Bag · req -
+- [Huge Emerald](https://gblaku.github.io/wow-forever-kb/ai/item/12364.md) · Non-equippable Other · req -
+- [Huge Feather](https://gblaku.github.io/wow-forever-kb/ai/item/254780.md) · Non-equippable Quest · req -
+- [Huge Gnoll Claw](https://gblaku.github.io/wow-forever-kb/ai/item/1931.md) · Non-equippable Quest · req -
+- [Huge Ogre Sword](https://gblaku.github.io/wow-forever-kb/ai/item/913.md) · Two-Hand Two-Handed Sword · req 24
+- [Huge Quartz Gem](https://gblaku.github.io/wow-forever-kb/ai/item/272015.md) · Non-equippable Junk · req -
+- [Huge Stone Club](https://gblaku.github.io/wow-forever-kb/ai/item/1523.md) · Two-Hand Two-Handed Mace · req 31
+- [Huge Thorium Battleaxe](https://gblaku.github.io/wow-forever-kb/ai/item/12775.md) · Two-Hand Two-Handed Axe · req 51
+- [Huge Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/19441.md) · Non-equippable Other · req -
+- [Huhuran's Stinger](https://gblaku.github.io/wow-forever-kb/ai/item/21616.md) · Ranged Bow · req 60
+- [Hulking Bands](https://gblaku.github.io/wow-forever-kb/ai/item/14743.md) · Wrist Mail · req 17
+- [Hulking Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14746.md) · Waist Mail · req 17
+- [Hulking Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14742.md) · Feet Mail · req 19
+- [Hulking Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/14744.md) · Chest Mail · req 23
+- [Hulking Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14745.md) · Back Cloth · req 15
+- [Hulking Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14747.md) · Hands Mail · req 18
+- [Hulking Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14748.md) · Legs Mail · req 20
+- [Hulking Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15891.md) · Shield Shield · req 21
+- [Hulking Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/14749.md) · Shoulder Mail · req 21
+- [Hulkstone Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/17779.md) · Shoulder Plate · req -
+- [Human Bone Chip](https://gblaku.github.io/wow-forever-kb/ai/item/18144.md) · Non-equippable Quest · req 1
+- [Human Head of Ras Frostwhisper](https://gblaku.github.io/wow-forever-kb/ai/item/13626.md) · Non-equippable Quest · req -
+- [Human Orphan Whistle](https://gblaku.github.io/wow-forever-kb/ai/item/18598.md) · Non-equippable Junk · req -
+- [Humbert's Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/3053.md) · Chest Mail · req 23
+- [Humbert's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/4724.md) · Head Leather · req 25
+- [Humbert's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/4723.md) · Legs Cloth · req 24
+- [Humbert's Sword](https://gblaku.github.io/wow-forever-kb/ai/item/3693.md) · Non-equippable Quest · req -
+- [Humming Recall Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/282418.md) · Non-equippable Quest · req -
+- [Humongous Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/243203.md) · Non-equippable Junk · req 50
+- [Humongous Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/246888.md) · Non-equippable Junk · req 50
+- [Hunt Tracker Blade](https://gblaku.github.io/wow-forever-kb/ai/item/15706.md) · One-Hand Dagger · req -
+- [Hunter's Boomstick](https://gblaku.github.io/wow-forever-kb/ai/item/2511.md) · Ranged Gun · req 9
+- [Hunter's Cord](https://gblaku.github.io/wow-forever-kb/ai/item/263335.md) · Waist Leather · req -
+- [Hunter's Insignia Medal](https://gblaku.github.io/wow-forever-kb/ai/item/15704.md) · Neck Miscellaneous · req -
+- [Hunter's Muzzle Loader](https://gblaku.github.io/wow-forever-kb/ai/item/3040.md) · Ranged Gun · req 14
+- [Hunter's Simple Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/257943.md) · Back Cloth · req -
+- [Hunting Ammo Sack](https://gblaku.github.io/wow-forever-kb/ai/item/3574.md) · Bag Ammo Pouch · req -
+- [Hunting Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4690.md) · Waist Leather · req 8
+- [Hunting Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2975.md) · Feet Leather · req 9
+- [Hunting Bow](https://gblaku.github.io/wow-forever-kb/ai/item/8180.md) · Ranged Bow · req 6
+- [Hunting Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3207.md) · Wrist Leather · req 9
+- [Hunting Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/3652.md) · Shield Shield · req 9
+- [Hunting Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4689.md) · Back Cloth · req 8
+- [Hunting Gear](https://gblaku.github.io/wow-forever-kb/ai/item/20367.md) · Non-equippable Junk · req -
+- [Hunting Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2976.md) · Hands Leather · req 10
+- [Hunting Knife](https://gblaku.github.io/wow-forever-kb/ai/item/2765.md) · One-Hand Dagger · req 18
+- [Hunting Net](https://gblaku.github.io/wow-forever-kb/ai/item/20084.md) · Trinket Junk · req -
+- [Hunting Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2974.md) · Legs Leather · req 11
+- [Hunting Quiver](https://gblaku.github.io/wow-forever-kb/ai/item/3573.md) · Bag Quiver · req -
+- [Hunting Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/8181.md) · Ranged Gun · req 4
+- [Hunting Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/270017.md) · Bag Bag · req -
+- [Hunting Spear](https://gblaku.github.io/wow-forever-kb/ai/item/20083.md) · Two-Hand Polearm · req -
+- [Hunting Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/2973.md) · Chest Leather · req 12
+- [Huntress' Kite Shield](https://gblaku.github.io/wow-forever-kb/ai/item/257135.md) · Shield Shield · req 1
+- [Huntsman Malkhor's Bones](https://gblaku.github.io/wow-forever-kb/ai/item/19070.md) · Non-equippable Quest · req -
+- [Huntsman Malkhor's Skull](https://gblaku.github.io/wow-forever-kb/ai/item/19069.md) · Non-equippable Quest · req -
+- [Huntsman's Armor](https://gblaku.github.io/wow-forever-kb/ai/item/9887.md) · Chest Leather · req 38
+- [Huntsman's Bands](https://gblaku.github.io/wow-forever-kb/ai/item/9886.md) · Wrist Leather · req 34
+- [Huntsman's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/9891.md) · Waist Leather · req 34
+- [Huntsman's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9885.md) · Feet Leather · req 35
+- [Huntsman's Cap](https://gblaku.github.io/wow-forever-kb/ai/item/9889.md) · Head Leather · req 35
+- [Huntsman's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/9890.md) · Back Cloth · req 33
+- [Huntsman's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9892.md) · Hands Leather · req 35
+- [Huntsman's Harpoon](https://gblaku.github.io/wow-forever-kb/ai/item/22314.md) · Two-Hand Polearm · req 56
+- [Huntsman's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9893.md) · Legs Leather · req 37
+- [Huntsman's Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/9894.md) · Shoulder Leather · req 36
+- [Hurd Smasher](https://gblaku.github.io/wow-forever-kb/ai/item/13198.md) · One-Hand Fist Weapon · req 55
+- [Hurley's Felling Axe](https://gblaku.github.io/wow-forever-kb/ai/item/274929.md) · Two-Hand Two-Handed Axe · req -
+- [Hurley's Tankard](https://gblaku.github.io/wow-forever-kb/ai/item/18044.md) · Main Hand One-Handed Mace · req 52
+- [Hurricane](https://gblaku.github.io/wow-forever-kb/ai/item/2824.md) · Ranged Bow · req 48
+- [Husk Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/6300.md) · Non-equippable Junk · req -
+- [Husk of Naraxis](https://gblaku.github.io/wow-forever-kb/ai/item/4448.md) · Chest Mail · req 22
+- [Husk of Nerub'enkan](https://gblaku.github.io/wow-forever-kb/ai/item/13529.md) · Shield Shield · req 56
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

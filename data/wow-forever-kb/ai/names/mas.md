@@ -1,0 +1,65 @@
+# Item names starting with MAS
+
+Name · slot/type · required level
+
+- [Mask of Death](https://gblaku.github.io/wow-forever-kb/ai/item/191313.md) · Non-equippable Other · req 1
+- [Mask of the Unforgiven](https://gblaku.github.io/wow-forever-kb/ai/item/13404.md) · Head Leather · req 52
+- [Mask of Thero-shan](https://gblaku.github.io/wow-forever-kb/ai/item/7953.md) · Head Leather · req -
+- [Mason's Copper Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286316.md) · Non-equippable Junk · req -
+- [Mason's Note](https://gblaku.github.io/wow-forever-kb/ai/item/274077.md) · Non-equippable Quest · req -
+- [Masons Fraternity Ring](https://gblaku.github.io/wow-forever-kb/ai/item/9533.md) · Finger Miscellaneous · req -
+- [Mass of McGowan](https://gblaku.github.io/wow-forever-kb/ai/item/13006.md) · Main Hand One-Handed Mace · req 57
+- [Massacre Sword](https://gblaku.github.io/wow-forever-kb/ai/item/15256.md) · Two-Hand Two-Handed Sword · req 54
+- [Massive Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/15269.md) · Two-Hand Two-Handed Axe · req 19
+- [Massive Iron Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3855.md) · Two-Hand Two-Handed Axe · req 32
+- [Massive Longbow](https://gblaku.github.io/wow-forever-kb/ai/item/11307.md) · Ranged Bow · req 42
+- [Massive Mojo](https://gblaku.github.io/wow-forever-kb/ai/item/19943.md) · Non-equippable Other · req -
+- [Massive Pile of Completed Forms](https://gblaku.github.io/wow-forever-kb/ai/item/270897.md) · Non-equippable Quest · req 1
+- [Massive Pile of Forms](https://gblaku.github.io/wow-forever-kb/ai/item/270896.md) · Non-equippable Quest · req 1
+- [Master Angler's Fishing Hat](https://gblaku.github.io/wow-forever-kb/ai/item/276272.md) · Head Cosmetic · req 1
+- [Master Apothecary Cape](https://gblaku.github.io/wow-forever-kb/ai/item/9635.md) · Back Cloth · req -
+- [Master Builder's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/11840.md) · Shirt Miscellaneous · req -
+- [Master Cannoneer Boots](https://gblaku.github.io/wow-forever-kb/ai/item/13381.md) · Feet Plate · req 56
+- [Master Dragonslayer's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/19383.md) · Neck Miscellaneous · req 60
+- [Master Dragonslayer's Orb](https://gblaku.github.io/wow-forever-kb/ai/item/19366.md) · Held In Off-hand Miscellaneous · req 60
+- [Master Dragonslayer's Ring](https://gblaku.github.io/wow-forever-kb/ai/item/19384.md) · Finger Miscellaneous · req 60
+- [Master Engineer's Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/16008.md) · Head Cloth · req -
+- [Master Forge](https://gblaku.github.io/wow-forever-kb/ai/item/279955.md) · Non-equippable Other · req -
+- [Master Hunter's Bow](https://gblaku.github.io/wow-forever-kb/ai/item/4110.md) · Ranged Bow · req -
+- [Master Hunter's Bow](https://gblaku.github.io/wow-forever-kb/ai/item/17686.md) · Ranged Bow · req -
+- [Master Hunter's Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/4111.md) · Ranged Gun · req -
+- [Master Hunter's Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/17687.md) · Ranged Gun · req -
+- [Master Hunter's Spellsword](https://gblaku.github.io/wow-forever-kb/ai/item/270085.md) · Two-Hand Two-Handed Sword · req -
+- [Master Hunter's Wand](https://gblaku.github.io/wow-forever-kb/ai/item/270084.md) · Ranged Wand · req -
+- [Master Ryson's All Seeing Eye](https://gblaku.github.io/wow-forever-kb/ai/item/17354.md) · Non-equippable Quest · req -
+- [Master Sergeant's Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/18442.md) · Neck Miscellaneous · req 30
+- [Master Sergeant's Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/18443.md) · Neck Miscellaneous · req 58
+- [Master Sergeant's Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/18444.md) · Neck Miscellaneous · req 45
+- [Master's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/10255.md) · Waist Cloth · req 57
+- [Master's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10247.md) · Feet Cloth · req 58
+- [Master's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10248.md) · Wrist Cloth · req 57
+- [Master's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/10249.md) · Back Cloth · req 56
+- [Master's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10251.md) · Hands Cloth · req 58
+- [Master's Hat](https://gblaku.github.io/wow-forever-kb/ai/item/10250.md) · Head Cloth · req 58
+- [Master's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10252.md) · Legs Cloth · req 59
+- [Master's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/10253.md) · Shoulder Cloth · req 58
+- [Master's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/10254.md) · Chest Cloth · req 60
+- [Master's Rod](https://gblaku.github.io/wow-forever-kb/ai/item/15942.md) · Held In Off-hand Miscellaneous · req 60
+- [Master's Throwing Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/20814.md) · Thrown Thrown · req 60
+- [Master's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/10246.md) · Chest Cloth · req 60
+- [Mastersmith's Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/18048.md) · Main Hand One-Handed Mace · req 55
+- [Masterwork Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10270.md) · Feet Mail · req 58
+- [Masterwork Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10265.md) · Wrist Mail · req 57
+- [Masterwork Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/10266.md) · Chest Mail · req 60
+- [Masterwork Cape](https://gblaku.github.io/wow-forever-kb/ai/item/10267.md) · Back Cloth · req 56
+- [Masterwork Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/10272.md) · Head Mail · req 58
+- [Masterwork Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10268.md) · Hands Mail · req 58
+- [Masterwork Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10269.md) · Waist Mail · req 57
+- [Masterwork Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/10273.md) · Legs Mail · req 59
+- [Masterwork Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/10274.md) · Shoulder Mail · req 58
+- [Masterwork Shield](https://gblaku.github.io/wow-forever-kb/ai/item/10271.md) · Shield Shield · req 60
+- [Masterwork Stormhammer](https://gblaku.github.io/wow-forever-kb/ai/item/12794.md) · One-Hand One-Handed Mace · req 57
+- [Masterwork Target Dummy](https://gblaku.github.io/wow-forever-kb/ai/item/16023.md) · Non-equippable Device · req -
+- [Mastiff Jawbone](https://gblaku.github.io/wow-forever-kb/ai/item/18237.md) · Non-equippable Junk · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

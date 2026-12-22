@@ -1,0 +1,76 @@
+# Item names starting with BAT
+
+Name · slot/type · required level
+
+- [Bat Ear](https://gblaku.github.io/wow-forever-kb/ai/item/11395.md) · Non-equippable Junk · req -
+- [Bat Hachee](https://gblaku.github.io/wow-forever-kb/ai/item/250067.md) · Non-equippable Food & Drink · req 45
+- [Bat Heart](https://gblaku.github.io/wow-forever-kb/ai/item/11394.md) · Non-equippable Junk · req -
+- [Bath'rah's Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/6929.md) · Non-equippable Other · req -
+- [Bathran's Hair](https://gblaku.github.io/wow-forever-kb/ai/item/5437.md) · Non-equippable Quest · req -
+- [Battered Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/2210.md) · Shield Shield · req 1
+- [Battered Chest](https://gblaku.github.io/wow-forever-kb/ai/item/6356.md) · Non-equippable Junk · req -
+- [Battered Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/11847.md) · Back Cloth · req -
+- [Battered Junkbox](https://gblaku.github.io/wow-forever-kb/ai/item/16882.md) · Non-equippable Junk · req -
+- [Battered Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/2371.md) · Waist Leather · req 5
+- [Battered Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2373.md) · Feet Leather · req 5
+- [Battered Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/2374.md) · Wrist Leather · req 5
+- [Battered Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2375.md) · Hands Leather · req 5
+- [Battered Leather Harness](https://gblaku.github.io/wow-forever-kb/ai/item/2370.md) · Chest Leather · req 5
+- [Battered Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2372.md) · Legs Leather · req 5
+- [Battered Mallet](https://gblaku.github.io/wow-forever-kb/ai/item/1814.md) · Two-Hand Two-Handed Mace · req 14
+- [Battered Viking Shield](https://gblaku.github.io/wow-forever-kb/ai/item/9403.md) · Shield Shield · req 35
+- [Battered Zeppelin Parcel](https://gblaku.github.io/wow-forever-kb/ai/item/269757.md) · Non-equippable Quest · req -
+- [Battering Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/3198.md) · Two-Hand Two-Handed Mace · req 18
+- [Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/926.md) · Two-Hand Two-Handed Axe · req 20
+- [Battle Chain Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/14690.md) · Wrist Mail · req 4
+- [Battle Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14693.md) · Waist Mail · req 5
+- [Battle Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3279.md) · Feet Mail · req 7
+- [Battle Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14689.md) · Feet Mail · req 7
+- [Battle Chain Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3280.md) · Wrist Mail · req 4
+- [Battle Chain Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14692.md) · Back Cloth · req 4
+- [Battle Chain Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/14697.md) · Chest Mail · req 8
+- [Battle Chain Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4668.md) · Back Cloth · req 4
+- [Battle Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/4669.md) · Waist Mail · req 5
+- [Battle Chain Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3281.md) · Hands Mail · req 6
+- [Battle Chain Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14694.md) · Hands Mail · req 6
+- [Battle Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14695.md) · Legs Mail · req 7
+- [Battle Chain Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3282.md) · Legs Mail · req 7
+- [Battle Chain Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/3283.md) · Chest Mail · req 8
+- [Battle Harness](https://gblaku.github.io/wow-forever-kb/ai/item/6526.md) · Chest Leather · req 32
+- [Battle Healer's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/19526.md) · Back Cloth · req 58
+- [Battle Healer's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/19527.md) · Back Cloth · req 48
+- [Battle Healer's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/19528.md) · Back Cloth · req 38
+- [Battle Healer's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/19529.md) · Back Cloth · req 28
+- [Battle Healer's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/20427.md) · Back Cloth · req 18
+- [Battle Knife](https://gblaku.github.io/wow-forever-kb/ai/item/15241.md) · One-Hand Dagger · req 21
+- [Battle Shield](https://gblaku.github.io/wow-forever-kb/ai/item/3650.md) · Shield Shield · req 4
+- [Battle Slayer](https://gblaku.github.io/wow-forever-kb/ai/item/3199.md) · Two-Hand Two-Handed Axe · req 17
+- [Battle Staff](https://gblaku.github.io/wow-forever-kb/ai/item/2527.md) · Two-Hand Staff · req 31
+- [Battle Tabard of the Defilers](https://gblaku.github.io/wow-forever-kb/ai/item/20131.md) · Tabard Miscellaneous · req -
+- [Battle Totem](https://gblaku.github.io/wow-forever-kb/ai/item/208843.md) · Non-equippable Other · req 1
+- [Battleboar Flank](https://gblaku.github.io/wow-forever-kb/ai/item/4849.md) · Non-equippable Quest · req -
+- [Battleboar Snout](https://gblaku.github.io/wow-forever-kb/ai/item/4848.md) · Non-equippable Quest · req -
+- [Battleborn Armbraces](https://gblaku.github.io/wow-forever-kb/ai/item/12936.md) · Wrist Plate · req 58
+- [Battlecaller Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/13126.md) · Hands Mail · req 48
+- [Battlechaser's Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/12555.md) · Feet Plate · req 50
+- [Battlefell Sabre](https://gblaku.github.io/wow-forever-kb/ai/item/15220.md) · Main Hand One-Handed Sword · req 57
+- [Battlefield Destroyer](https://gblaku.github.io/wow-forever-kb/ai/item/8199.md) · Two-Hand Two-Handed Sword · req 42
+- [Battleforge Armor](https://gblaku.github.io/wow-forever-kb/ai/item/6592.md) · Chest Mail · req 24
+- [Battleforge Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6590.md) · Feet Mail · req 24
+- [Battleforge Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6593.md) · Back Cloth · req 21
+- [Battleforge Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/6595.md) · Hands Mail · req 23
+- [Battleforge Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/6594.md) · Waist Mail · req 23
+- [Battleforge Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/6596.md) · Legs Mail · req 23
+- [Battleforge Shield](https://gblaku.github.io/wow-forever-kb/ai/item/6599.md) · Shield Shield · req 24
+- [Battleforge Shoulderguards](https://gblaku.github.io/wow-forever-kb/ai/item/6597.md) · Shoulder Mail · req 23
+- [Battleforge Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/6591.md) · Wrist Mail · req 22
+- [Battlehard Cape](https://gblaku.github.io/wow-forever-kb/ai/item/11858.md) · Back Cloth · req -
+- [Battlesmasher](https://gblaku.github.io/wow-forever-kb/ai/item/15224.md) · One-Hand One-Handed Mace · req 20
+- [Battleworn Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3014.md) · Non-equippable Quest · req -
+- [Battleworn Cape](https://gblaku.github.io/wow-forever-kb/ai/item/4920.md) · Back Cloth · req -
+- [Battleworn Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4917.md) · Legs Mail · req -
+- [Battleworn Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/2361.md) · Two-Hand Two-Handed Mace · req 1
+- [Battleworn Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4914.md) · Hands Leather · req -
+- [Batwing Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/6697.md) · Shoulder Cloth · req 27
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

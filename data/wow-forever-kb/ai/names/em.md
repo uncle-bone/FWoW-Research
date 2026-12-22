@@ -1,0 +1,143 @@
+# Item names starting with EM
+
+Name · slot/type · required level
+
+- [Embalmed Shroud](https://gblaku.github.io/wow-forever-kb/ai/item/7691.md) · Head Cloth · req 30
+- [Embalming Ichor](https://gblaku.github.io/wow-forever-kb/ai/item/2834.md) · Non-equippable Quest · req -
+- [Ember of Emberseer](https://gblaku.github.io/wow-forever-kb/ai/item/21988.md) · Non-equippable Quest · req -
+- [Ember Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5215.md) · Ranged Wand · req 36
+- [Emberfury Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/12929.md) · Neck Miscellaneous · req 56
+- [Emberplate Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/11767.md) · Wrist Plate · req 52
+- [Emberscale Cape](https://gblaku.github.io/wow-forever-kb/ai/item/11311.md) · Back Cloth · req 41
+- [Embersilk Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14236.md) · Feet Cloth · req 33
+- [Embersilk Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/14226.md) · Wrist Cloth · req 32
+- [Embersilk Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14229.md) · Back Cloth · req 31
+- [Embersilk Cord](https://gblaku.github.io/wow-forever-kb/ai/item/14235.md) · Waist Cloth · req 32
+- [Embersilk Coronet](https://gblaku.github.io/wow-forever-kb/ai/item/14228.md) · Head Cloth · req 36
+- [Embersilk Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14233.md) · Legs Cloth · req 35
+- [Embersilk Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14232.md) · Shoulder Cloth · req 34
+- [Embersilk Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/14231.md) · Hands Cloth · req 33
+- [Embersilk Robes](https://gblaku.github.io/wow-forever-kb/ai/item/14234.md) · Chest Cloth · req 37
+- [Embersilk Stave](https://gblaku.github.io/wow-forever-kb/ai/item/15979.md) · Held In Off-hand Miscellaneous · req 37
+- [Embersilk Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/14230.md) · Chest Cloth · req 37
+- [Emberspark Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/5005.md) · Neck Miscellaneous · req 30
+- [Emberstone Staff](https://gblaku.github.io/wow-forever-kb/ai/item/5201.md) · Two-Hand Staff · req 18
+- [Emberweave Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/19433.md) · Legs Mail · req 60
+- [Emblazoned Belt](https://gblaku.github.io/wow-forever-kb/ai/item/6398.md) · Waist Leather · req 24
+- [Emblazoned Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4051.md) · Feet Leather · req 25
+- [Emblazoned Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4049.md) · Wrist Leather · req 23
+- [Emblazoned Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/4064.md) · Shield Shield · req 25
+- [Emblazoned Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/6396.md) · Chest Leather · req 27
+- [Emblazoned Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4715.md) · Back Cloth · req 22
+- [Emblazoned Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/6397.md) · Hands Leather · req 24
+- [Emblazoned Hat](https://gblaku.github.io/wow-forever-kb/ai/item/4048.md) · Head Leather · req 26
+- [Emblazoned Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4050.md) · Legs Leather · req 26
+- [Emblazoned Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/6399.md) · Shoulder Leather · req 25
+- [Emblem of Blood Magic](https://gblaku.github.io/wow-forever-kb/ai/item/217718.md) · Non-equippable Junk · req -
+- [Emblem of Dishonor](https://gblaku.github.io/wow-forever-kb/ai/item/232455.md) · Non-equippable Other · req -
+- [Emblem of the Violet Eye](https://gblaku.github.io/wow-forever-kb/ai/item/232456.md) · Non-equippable Other · req -
+- [Emblem of the Wild Gods](https://gblaku.github.io/wow-forever-kb/ai/item/232454.md) · Non-equippable Other · req -
+- [Emblem of the Worldcore](https://gblaku.github.io/wow-forever-kb/ai/item/232457.md) · Non-equippable Other · req -
+- [Embossed Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2309.md) · Feet Leather · req 10
+- [Embossed Leather Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/2310.md) · Back Cloth · req 8
+- [Embossed Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4239.md) · Hands Leather · req 8
+- [Embossed Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/4242.md) · Legs Leather · req 10
+- [Embossed Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2300.md) · Chest Leather · req 7
+- [Embossed Plate Armor](https://gblaku.github.io/wow-forever-kb/ai/item/9966.md) · Chest Plate · req 40
+- [Embossed Plate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9973.md) · Feet Plate · req 40
+- [Embossed Plate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9972.md) · Wrist Plate · req 40
+- [Embossed Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/9967.md) · Hands Plate · req 40
+- [Embossed Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/9968.md) · Waist Plate · req 40
+- [Embossed Plate Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/9969.md) · Head Plate · req 40
+- [Embossed Plate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9970.md) · Legs Plate · req 40
+- [Embossed Plate Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/9971.md) · Shoulder Plate · req 40
+- [Embossed Plate Shield](https://gblaku.github.io/wow-forever-kb/ai/item/9935.md) · Shield Shield · req 40
+- [Embrace of the Lycan](https://gblaku.github.io/wow-forever-kb/ai/item/9479.md) · Head Leather · req 45
+- [Embrace of the Wind Serpent](https://gblaku.github.io/wow-forever-kb/ai/item/12462.md) · Chest Cloth · req 50
+- [Embroidered Armor](https://gblaku.github.io/wow-forever-kb/ai/item/2435.md) · Chest Cloth · req 45
+- [Embroidered Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3587.md) · Waist Cloth · req 45
+- [Embroidered Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2438.md) · Feet Cloth · req 45
+- [Embroidered Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3588.md) · Wrist Cloth · req 45
+- [Embroidered Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2440.md) · Hands Cloth · req 45
+- [Embroidered Hat](https://gblaku.github.io/wow-forever-kb/ai/item/3892.md) · Head Cloth · req 45
+- [Embroidered Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/270011.md) · Legs Cloth · req -
+- [Embroidered Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2437.md) · Legs Cloth · req 45
+- [Embroidered Scabbard](https://gblaku.github.io/wow-forever-kb/ai/item/274795.md) · Non-equippable Quest · req -
+- [Emerald Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/10275.md) · Chest Plate · req 55
+- [Emerald Chip](https://gblaku.github.io/wow-forever-kb/ai/item/219927.md) · Non-equippable Quest · req 1
+- [Emerald Circle](https://gblaku.github.io/wow-forever-kb/ai/item/19065.md) · Finger Miscellaneous · req -
+- [Emerald Dragonfang](https://gblaku.github.io/wow-forever-kb/ai/item/20578.md) · One-Hand Dagger · req 60
+- [Emerald Dreamcatcher](https://gblaku.github.io/wow-forever-kb/ai/item/8048.md) · Non-equippable Other · req -
+- [Emerald Encrusted Chest](https://gblaku.github.io/wow-forever-kb/ai/item/10752.md) · Non-equippable Junk · req -
+- [Emerald Flame Ring](https://gblaku.github.io/wow-forever-kb/ai/item/18395.md) · Finger Miscellaneous · req 57
+- [Emerald Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10277.md) · Hands Plate · req 52
+- [Emerald Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10278.md) · Waist Plate · req 50
+- [Emerald Helm](https://gblaku.github.io/wow-forever-kb/ai/item/10279.md) · Head Plate · req 53
+- [Emerald Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/10280.md) · Legs Plate · req 54
+- [Emerald Mist Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15795.md) · Hands Plate · req -
+- [Emerald Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/10281.md) · Shoulder Plate · req 53
+- [Emerald Peak Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/19037.md) · Shoulder Plate · req -
+- [Emerald Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/10276.md) · Feet Plate · req 51
+- [Emerald Shield](https://gblaku.github.io/wow-forever-kb/ai/item/10365.md) · Shield Shield · req 54
+- [Emerald Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/10282.md) · Wrist Plate · req 51
+- [Emerald Wardens Chest](https://gblaku.github.io/wow-forever-kb/ai/item/221471.md) · Non-equippable Junk · req -
+- [Emergency Cache](https://gblaku.github.io/wow-forever-kb/ai/item/284271.md) · Non-equippable Junk · req -
+- [Emergency Field Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/260806.md) · Trinket Miscellaneous · req 1
+- [Emil's Brand](https://gblaku.github.io/wow-forever-kb/ai/item/5813.md) · Two-Hand Two-Handed Sword · req -
+- [Emissary Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/9455.md) · Wrist Leather · req 28
+- [Emperor's Seal](https://gblaku.github.io/wow-forever-kb/ai/item/11934.md) · Finger Miscellaneous · req 55
+- [Empowered Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/19385.md) · Legs Cloth · req 60
+- [Empty Barrel](https://gblaku.github.io/wow-forever-kb/ai/item/4558.md) · Non-equippable Junk · req -
+- [Empty Blue Waterskin](https://gblaku.github.io/wow-forever-kb/ai/item/7767.md) · Non-equippable Quest · req 1
+- [Empty Brown Waterskin](https://gblaku.github.io/wow-forever-kb/ai/item/7766.md) · Non-equippable Quest · req 1
+- [Empty Canteen](https://gblaku.github.io/wow-forever-kb/ai/item/12922.md) · Non-equippable Other · req -
+- [Empty Cleansing Bowl](https://gblaku.github.io/wow-forever-kb/ai/item/12346.md) · Non-equippable Quest · req -
+- [Empty Cliffspring Falls Sampler](https://gblaku.github.io/wow-forever-kb/ai/item/15844.md) · Non-equippable Quest · req -
+- [Empty Cursed Ooze Jar](https://gblaku.github.io/wow-forever-kb/ai/item/11914.md) · Non-equippable Other · req -
+- [Empty Dalson's Tears Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/13187.md) · Non-equippable Quest · req -
+- [Empty Dew Gland](https://gblaku.github.io/wow-forever-kb/ai/item/8430.md) · Non-equippable Junk · req -
+- [Empty Dreadmist Peak Sampler](https://gblaku.github.io/wow-forever-kb/ai/item/15842.md) · Non-equippable Quest · req -
+- [Empty Felstone Field Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/13186.md) · Non-equippable Quest · req -
+- [Empty Festive Mug](https://gblaku.github.io/wow-forever-kb/ai/item/21169.md) · Off Hand Junk · req -
+- [Empty Festive Mug](https://gblaku.github.io/wow-forever-kb/ai/item/21173.md) · Non-equippable Junk · req -
+- [Empty Festive Mug](https://gblaku.github.io/wow-forever-kb/ai/item/21174.md) · Non-equippable Junk · req -
+- [Empty Festive Mugg](https://gblaku.github.io/wow-forever-kb/ai/item/21172.md) · Held In Off-hand Junk · req -
+- [Empty Firewater Flask](https://gblaku.github.io/wow-forever-kb/ai/item/12771.md) · Non-equippable Quest · req 52
+- [Empty Fish Bucket](https://gblaku.github.io/wow-forever-kb/ai/item/276273.md) · Held In Off-hand Miscellaneous · req 1
+- [Empty Gahrron's Withering Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/13189.md) · Non-equippable Quest · req -
+- [Empty Greater Bloodstone](https://gblaku.github.io/wow-forever-kb/ai/item/5229.md) · Non-equippable Other · req -
+- [Empty Hip Flask](https://gblaku.github.io/wow-forever-kb/ai/item/5431.md) · Non-equippable Junk · req -
+- [Empty Leaden Collection Phial](https://gblaku.github.io/wow-forever-kb/ai/item/9283.md) · Non-equippable Quest · req -
+- [Empty Mana Gem](https://gblaku.github.io/wow-forever-kb/ai/item/5223.md) · Non-equippable Other · req -
+- [Empty Mana Jewel](https://gblaku.github.io/wow-forever-kb/ai/item/5227.md) · Non-equippable Other · req -
+- [Empty Minor Bloodstone](https://gblaku.github.io/wow-forever-kb/ai/item/5406.md) · Non-equippable Other · req -
+- [Empty Phial](https://gblaku.github.io/wow-forever-kb/ai/item/281229.md) · Non-equippable Quest · req -
+- [Empty Powder Keg](https://gblaku.github.io/wow-forever-kb/ai/item/268548.md) · Non-equippable Quest · req 7
+- [Empty Pure Sample Jar](https://gblaku.github.io/wow-forever-kb/ai/item/11953.md) · Non-equippable Other · req -
+- [Empty Red Waterskin](https://gblaku.github.io/wow-forever-kb/ai/item/7768.md) · Non-equippable Quest · req 1
+- [Empty Reliquary](https://gblaku.github.io/wow-forever-kb/ai/item/232358.md) · Non-equippable Quest · req 60
+- [Empty Sampling Tube](https://gblaku.github.io/wow-forever-kb/ai/item/12350.md) · Non-equippable Quest · req -
+- [Empty Sea Snail Shell](https://gblaku.github.io/wow-forever-kb/ai/item/10457.md) · Non-equippable Junk · req -
+- [Empty Tainted Ooze Jar](https://gblaku.github.io/wow-forever-kb/ai/item/11948.md) · Non-equippable Other · req -
+- [Empty Termite Jar](https://gblaku.github.io/wow-forever-kb/ai/item/15042.md) · Non-equippable Quest · req -
+- [Empty Thaumaturgy Vessel](https://gblaku.github.io/wow-forever-kb/ai/item/7866.md) · Non-equippable Quest · req -
+- [Empty Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/19935.md) · Non-equippable Junk · req -
+- [Empty Vial](https://gblaku.github.io/wow-forever-kb/ai/item/3371.md) · Non-equippable Other · req -
+- [Empty Vial Labeled #1](https://gblaku.github.io/wow-forever-kb/ai/item/10687.md) · Non-equippable Other · req -
+- [Empty Vial Labeled #2](https://gblaku.github.io/wow-forever-kb/ai/item/10688.md) · Non-equippable Other · req -
+- [Empty Vial Labeled #3](https://gblaku.github.io/wow-forever-kb/ai/item/10689.md) · Non-equippable Other · req -
+- [Empty Vial Labeled #4](https://gblaku.github.io/wow-forever-kb/ai/item/10690.md) · Non-equippable Other · req -
+- [Empty Wallet](https://gblaku.github.io/wow-forever-kb/ai/item/5368.md) · Non-equippable Junk · req -
+- [Empty Water Tube](https://gblaku.github.io/wow-forever-kb/ai/item/14338.md) · Non-equippable Quest · req -
+- [Empty Water Vial](https://gblaku.github.io/wow-forever-kb/ai/item/16974.md) · Non-equippable Quest · req -
+- [Empty Waterskin](https://gblaku.github.io/wow-forever-kb/ai/item/263029.md) · Non-equippable Quest · req 1
+- [Empty Worg Pup Cage](https://gblaku.github.io/wow-forever-kb/ai/item/12262.md) · Non-equippable Quest · req -
+- [Empty Wrapper](https://gblaku.github.io/wow-forever-kb/ai/item/21830.md) · Non-equippable Holiday · req -
+- [Empty Writhing Haunt Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/13188.md) · Non-equippable Quest · req -
+- [Empyrean Demolisher](https://gblaku.github.io/wow-forever-kb/ai/item/17112.md) · Main Hand One-Handed Mace · req 60
+- [Empyrean Galestrider](https://gblaku.github.io/wow-forever-kb/ai/item/269681.md) · Non-equippable Mount · req 40
+- [Empyrean Greatsword](https://gblaku.github.io/wow-forever-kb/ai/item/263407.md) · Two-Hand Two-Handed Sword · req -
+- [Empyrean Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/263406.md) · Feet Cloth · req -
+- [Empyrean Treads](https://gblaku.github.io/wow-forever-kb/ai/item/273875.md) · Feet Leather · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

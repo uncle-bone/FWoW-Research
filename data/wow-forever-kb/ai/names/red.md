@@ -1,0 +1,89 @@
+# Item names starting with RED
+
+Name · slot/type · required level
+
+- [Red & Blue Mechanostrider](https://gblaku.github.io/wow-forever-kb/ai/item/13324.md) · Non-equippable Mount · req 40
+- [Red Burlap Bandana](https://gblaku.github.io/wow-forever-kb/ai/item/752.md) · Non-equippable Quest · req -
+- [Red Defias Mask](https://gblaku.github.io/wow-forever-kb/ai/item/7997.md) · Head Leather · req -
+- [Red Delicious Stormapple](https://gblaku.github.io/wow-forever-kb/ai/item/252032.md) · Non-equippable Food & Drink · req 5
+- [Red Dinner Suit](https://gblaku.github.io/wow-forever-kb/ai/item/22277.md) · Chest Miscellaneous · req -
+- [Red Dragon Orb](https://gblaku.github.io/wow-forever-kb/ai/item/19054.md) · Non-equippable Junk · req -
+- [Red Dragonscale](https://gblaku.github.io/wow-forever-kb/ai/item/15414.md) · Non-equippable Leather · req -
+- [Red Dragonscale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15047.md) · Chest Mail · req 56
+- [Red Dragonscale Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/252603.md) · Legs Mail · req 56
+- [Red Dragonscale Protector](https://gblaku.github.io/wow-forever-kb/ai/item/19348.md) · Shield Shield · req 60
+- [Red Dye](https://gblaku.github.io/wow-forever-kb/ai/item/2604.md) · Non-equippable Other · req -
+- [Red Firework](https://gblaku.github.io/wow-forever-kb/ai/item/9318.md) · Non-equippable Other · req -
+- [Red Firework](https://gblaku.github.io/wow-forever-kb/ai/item/288338.md) · Non-equippable Other · req -
+- [Red Fireworks Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/5740.md) · Non-equippable Other · req -
+- [Red Ground Squirrel Whistle](https://gblaku.github.io/wow-forever-kb/ai/item/280795.md) · Non-equippable Pet · req -
+- [Red Hakkari Bijou](https://gblaku.github.io/wow-forever-kb/ai/item/19707.md) · Non-equippable Quest · req 58
+- [Red Helper Box](https://gblaku.github.io/wow-forever-kb/ai/item/21305.md) · Non-equippable Holiday · req -
+- [Red Hot Wings](https://gblaku.github.io/wow-forever-kb/ai/item/19224.md) · Non-equippable Food & Drink · req 25
+- [Red Leather Bag](https://gblaku.github.io/wow-forever-kb/ai/item/2657.md) · Bag Bag · req -
+- [Red Leather Bandana](https://gblaku.github.io/wow-forever-kb/ai/item/829.md) · Non-equippable Quest · req -
+- [Red Leather C03 Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3533.md) · Feet Leather · req 1
+- [Red Leather C03 Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3535.md) · Wrist Leather · req 1
+- [Red Leather C03 Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/3528.md) · Chest Leather · req 1
+- [Red Linen Bag](https://gblaku.github.io/wow-forever-kb/ai/item/5762.md) · Bag Bag · req -
+- [Red Linen Bandana](https://gblaku.github.io/wow-forever-kb/ai/item/1019.md) · Non-equippable Quest · req -
+- [Red Linen Robe](https://gblaku.github.io/wow-forever-kb/ai/item/2572.md) · Chest Cloth · req 5
+- [Red Linen Sash](https://gblaku.github.io/wow-forever-kb/ai/item/983.md) · Waist Cloth · req -
+- [Red Linen Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/2575.md) · Shirt Miscellaneous · req -
+- [Red Linen Vest](https://gblaku.github.io/wow-forever-kb/ai/item/6239.md) · Chest Cloth · req 7
+- [Red Mageweave Bag](https://gblaku.github.io/wow-forever-kb/ai/item/10051.md) · Bag Bag · req -
+- [Red Mageweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10018.md) · Hands Cloth · req 40
+- [Red Mageweave Headband](https://gblaku.github.io/wow-forever-kb/ai/item/10033.md) · Head Cloth · req 43
+- [Red Mageweave Pants](https://gblaku.github.io/wow-forever-kb/ai/item/10009.md) · Legs Cloth · req 38
+- [Red Mageweave Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/10029.md) · Shoulder Cloth · req 42
+- [Red Mageweave Vest](https://gblaku.github.io/wow-forever-kb/ai/item/10006.md) · Chest Cloth · req 38
+- [Red Mageweave Vest](https://gblaku.github.io/wow-forever-kb/ai/item/10007.md) · Chest Cloth · req 38
+- [Red Mechanostrider](https://gblaku.github.io/wow-forever-kb/ai/item/8563.md) · Non-equippable Mount · req 40
+- [Red Moro'gai Gem](https://gblaku.github.io/wow-forever-kb/ai/item/18153.md) · Non-equippable Quest · req -
+- [Red Power Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/11186.md) · Non-equippable Quest · req -
+- [Red Punch Card](https://gblaku.github.io/wow-forever-kb/ai/item/9281.md) · Non-equippable Quest · req -
+- [Red Qiraji Resonating Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/21321.md) · Non-equippable Mount · req 60
+- [Red Ribboned Gift](https://gblaku.github.io/wow-forever-kb/ai/item/5043.md) · Non-equippable Other · req -
+- [Red Ribboned Wrapping Paper](https://gblaku.github.io/wow-forever-kb/ai/item/5042.md) · Non-equippable Other · req -
+- [Red Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21576.md) · Non-equippable Holiday · req -
+- [Red Rose](https://gblaku.github.io/wow-forever-kb/ai/item/3419.md) · Held In Off-hand Miscellaneous · req -
+- [Red Sack of Gems](https://gblaku.github.io/wow-forever-kb/ai/item/17969.md) · Non-equippable Junk · req -
+- [Red Scepter Shard](https://gblaku.github.io/wow-forever-kb/ai/item/21138.md) · Non-equippable Quest · req -
+- [Red Silk Bandana](https://gblaku.github.io/wow-forever-kb/ai/item/915.md) · Non-equippable Quest · req -
+- [Red Skeletal Horse](https://gblaku.github.io/wow-forever-kb/ai/item/13331.md) · Non-equippable Mount · req 40
+- [Red Skeletal Warhorse](https://gblaku.github.io/wow-forever-kb/ai/item/18248.md) · Non-equippable Mount · req 40
+- [Red Sparkler](https://gblaku.github.io/wow-forever-kb/ai/item/8624.md) · Held In Off-hand Miscellaneous · req -
+- [Red Streaks Firework](https://gblaku.github.io/wow-forever-kb/ai/item/9314.md) · Non-equippable Other · req -
+- [Red Streaks Firework](https://gblaku.github.io/wow-forever-kb/ai/item/288339.md) · Non-equippable Other · req -
+- [Red Swashbuckler's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/6796.md) · Shirt Miscellaneous · req -
+- [Red Traditional Hanbok](https://gblaku.github.io/wow-forever-kb/ai/item/13899.md) · Chest Miscellaneous · req -
+- [Red Whelp Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7284.md) · Hands Leather · req 19
+- [Red Whelp Scale](https://gblaku.github.io/wow-forever-kb/ai/item/7287.md) · Non-equippable Leather · req -
+- [Red Winter Clothes](https://gblaku.github.io/wow-forever-kb/ai/item/34085.md) · Chest Cosmetic · req -
+- [Red Winter Hat](https://gblaku.github.io/wow-forever-kb/ai/item/21524.md) · Head Cosmetic · req -
+- [Red Wolf Meat](https://gblaku.github.io/wow-forever-kb/ai/item/12203.md) · Non-equippable Cooking · req -
+- [Red Wool Bandana](https://gblaku.github.io/wow-forever-kb/ai/item/2909.md) · Non-equippable Quest · req -
+- [Red Woolen Bag](https://gblaku.github.io/wow-forever-kb/ai/item/5763.md) · Bag Bag · req -
+- [Red Woolen Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4313.md) · Feet Cloth · req 15
+- [Red, White and Blue Firework](https://gblaku.github.io/wow-forever-kb/ai/item/9317.md) · Non-equippable Other · req -
+- [Red-speckled Mushroom](https://gblaku.github.io/wow-forever-kb/ai/item/4605.md) · Non-equippable Food & Drink · req 5
+- [Redbeard Crest](https://gblaku.github.io/wow-forever-kb/ai/item/12997.md) · Shield Shield · req 19
+- [Redeemer's Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/272405.md) · Waist Plate · req 60
+- [Redemption](https://gblaku.github.io/wow-forever-kb/ai/item/22406.md) · Two-Hand Staff · req 56
+- [Redemption Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22430.md) · Feet Plate · req 60
+- [Redemption Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/22431.md) · Waist Plate · req 60
+- [Redemption Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/22426.md) · Hands Plate · req 60
+- [Redemption Headpiece](https://gblaku.github.io/wow-forever-kb/ai/item/22428.md) · Head Plate · req 60
+- [Redemption Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/22427.md) · Legs Plate · req 60
+- [Redemption Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/22429.md) · Shoulder Plate · req 60
+- [Redemption Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/22425.md) · Chest Plate · req 60
+- [Redemption Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/22424.md) · Wrist Plate · req 60
+- [Redhorn Well Water](https://gblaku.github.io/wow-forever-kb/ai/item/4748.md) · Non-equippable Quest · req -
+- [Redoubt Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/18495.md) · Back Cloth · req 58
+- [Redpath's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/12955.md) · Non-equippable Quest · req -
+- [Redridge Goulash](https://gblaku.github.io/wow-forever-kb/ai/item/1082.md) · Non-equippable Food & Drink · req 5
+- [Redridge Machete](https://gblaku.github.io/wow-forever-kb/ai/item/1219.md) · Main Hand One-Handed Sword · req 11
+- [Redstone Basilisk Scale](https://gblaku.github.io/wow-forever-kb/ai/item/280181.md) · Non-equippable Quest · req -
+- [Redstone Boots](https://gblaku.github.io/wow-forever-kb/ai/item/281317.md) · Feet Plate · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

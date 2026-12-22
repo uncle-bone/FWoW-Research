@@ -1,0 +1,87 @@
+# Item names starting with DEA
+
+Name · slot/type · required level
+
+- [Dead-tooth's Key](https://gblaku.github.io/wow-forever-kb/ai/item/6783.md) · Non-equippable Quest · req -
+- [Deadly Blunderbuss](https://gblaku.github.io/wow-forever-kb/ai/item/4369.md) · Ranged Gun · req 16
+- [Deadly Bronze Poniard](https://gblaku.github.io/wow-forever-kb/ai/item/3490.md) · One-Hand Dagger · req 20
+- [Deadly Kris](https://gblaku.github.io/wow-forever-kb/ai/item/15243.md) · One-Hand Dagger · req 31
+- [Deadly Poison](https://gblaku.github.io/wow-forever-kb/ai/item/2892.md) · Non-equippable Other · req 30
+- [Deadly Poison II](https://gblaku.github.io/wow-forever-kb/ai/item/2893.md) · Non-equippable Other · req 38
+- [Deadly Poison III](https://gblaku.github.io/wow-forever-kb/ai/item/8984.md) · Non-equippable Other · req 46
+- [Deadly Poison IV](https://gblaku.github.io/wow-forever-kb/ai/item/8985.md) · Non-equippable Other · req 54
+- [Deadly Poison V](https://gblaku.github.io/wow-forever-kb/ai/item/20844.md) · Non-equippable Other · req 60
+- [Deadly Scope](https://gblaku.github.io/wow-forever-kb/ai/item/10546.md) · Non-equippable Device · req 30
+- [Deadly Throwing Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3137.md) · Thrown Thrown · req 22
+- [Deadman Blade](https://gblaku.github.io/wow-forever-kb/ai/item/3295.md) · Main Hand One-Handed Sword · req 1
+- [Deadman Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/3293.md) · Main Hand One-Handed Axe · req 1
+- [Deadman Club](https://gblaku.github.io/wow-forever-kb/ai/item/3294.md) · Main Hand One-Handed Mace · req 1
+- [Deadman Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/3296.md) · One-Hand Dagger · req 1
+- [Deadmines Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/1927.md) · Main Hand One-Handed Axe · req 10
+- [Deadmire's Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/5945.md) · Non-equippable Quest · req -
+- [Deadskull Shield](https://gblaku.github.io/wow-forever-kb/ai/item/3761.md) · Shield Shield · req -
+- [Deadwalker Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14538.md) · Shoulder Cloth · req 57
+- [Deadwind Cage "Key"](https://gblaku.github.io/wow-forever-kb/ai/item/235785.md) · Non-equippable Key · req -
+- [Deadwood Boomstick](https://gblaku.github.io/wow-forever-kb/ai/item/275296.md) · Ranged Gun · req -
+- [Deadwood Headdress Feather](https://gblaku.github.io/wow-forever-kb/ai/item/21377.md) · Non-equippable Quest · req -
+- [Deadwood Key](https://gblaku.github.io/wow-forever-kb/ai/item/272936.md) · Non-equippable Quest · req -
+- [Deadwood Ritual Totem](https://gblaku.github.io/wow-forever-kb/ai/item/20741.md) · Non-equippable Junk · req 45
+- [Deadwood Sledge](https://gblaku.github.io/wow-forever-kb/ai/item/13025.md) · Main Hand One-Handed Mace · req 32
+- [Deadwood Tribal Beads](https://gblaku.github.io/wow-forever-kb/ai/item/263439.md) · Non-equippable Quest · req -
+- [Deanship Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/13049.md) · Two-Hand Two-Handed Sword · req 26
+- [Death Cap](https://gblaku.github.io/wow-forever-kb/ai/item/5270.md) · Non-equippable Quest · req -
+- [Death Capsule](https://gblaku.github.io/wow-forever-kb/ai/item/5172.md) · Non-equippable Reagent · req -
+- [Death Grips](https://gblaku.github.io/wow-forever-kb/ai/item/18722.md) · Hands Plate · req 57
+- [Death Knight Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/18692.md) · Feet Plate · req 54
+- [Death Lotus](https://gblaku.github.io/wow-forever-kb/ai/item/248822.md) · Non-equippable Herb · req -
+- [Death Speaker Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/6685.md) · Shoulder Cloth · req 25
+- [Death Speaker Robes](https://gblaku.github.io/wow-forever-kb/ai/item/6682.md) · Chest Cloth · req 26
+- [Death Speaker Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/2816.md) · Main Hand One-Handed Mace · req 28
+- [Death Striker](https://gblaku.github.io/wow-forever-kb/ai/item/15273.md) · Two-Hand Two-Handed Axe · req 58
+- [Death's Bargain](https://gblaku.github.io/wow-forever-kb/ai/item/23075.md) · Shield Shield · req 60
+- [Death's Clutch](https://gblaku.github.io/wow-forever-kb/ai/item/14503.md) · Shoulder Leather · req 57
+- [Death's Embrace](https://gblaku.github.io/wow-forever-kb/ai/item/19784.md) · Non-equippable Junk · req 60
+- [Death's Essence](https://gblaku.github.io/wow-forever-kb/ai/item/191656.md) · Non-equippable Other · req 1
+- [Death's Head Vestment](https://gblaku.github.io/wow-forever-kb/ai/item/10581.md) · Chest Cloth · req 35
+- [Death's Sting](https://gblaku.github.io/wow-forever-kb/ai/item/21126.md) · One-Hand Dagger · req 60
+- [Deathblow](https://gblaku.github.io/wow-forever-kb/ai/item/10628.md) · Two-Hand Two-Handed Sword · req 43
+- [Deathbone Chestplate](https://gblaku.github.io/wow-forever-kb/ai/item/14624.md) · Chest Plate · req 56
+- [Deathbone Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14622.md) · Hands Plate · req 56
+- [Deathbone Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/14620.md) · Waist Plate · req 56
+- [Deathbone Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/14623.md) · Legs Plate · req 56
+- [Deathbone Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/14621.md) · Feet Plate · req 56
+- [Deathbringer](https://gblaku.github.io/wow-forever-kb/ai/item/17068.md) · One-Hand One-Handed Axe · req 60
+- [Deathcharger's Reins](https://gblaku.github.io/wow-forever-kb/ai/item/13335.md) · Non-equippable Mount · req 60
+- [Deathchill Armor](https://gblaku.github.io/wow-forever-kb/ai/item/10764.md) · Chest Mail · req 39
+- [Deathclasp's Pincer](https://gblaku.github.io/wow-forever-kb/ai/item/20385.md) · Non-equippable Quest · req -
+- [Deathdealer Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/11926.md) · Chest Mail · req 52
+- [Deathdealer's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/21359.md) · Feet Leather · req 60
+- [Deathdealer's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/21360.md) · Head Leather · req 60
+- [Deathdealer's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/21362.md) · Legs Leather · req 60
+- [Deathdealer's Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/21361.md) · Shoulder Leather · req 60
+- [Deathdealer's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/21364.md) · Chest Leather · req 60
+- [Deathguard Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/3276.md) · Shield Shield · req -
+- [Deathguard's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/20068.md) · Back Cloth · req 60
+- [Deathknell Gift Voucher](https://gblaku.github.io/wow-forever-kb/ai/item/14651.md) · Non-equippable Quest · req 1
+- [Deathmage Sash](https://gblaku.github.io/wow-forever-kb/ai/item/10771.md) · Waist Cloth · req 36
+- [Deathmist Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22070.md) · Waist Cloth · req -
+- [Deathmist Boots](https://gblaku.github.io/wow-forever-kb/ai/item/226927.md) · Feet Cloth · req -
+- [Deathmist Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/22071.md) · Wrist Cloth · req -
+- [Deathmist Chest](https://gblaku.github.io/wow-forever-kb/ai/item/226928.md) · Chest Cloth · req -
+- [Deathmist Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/226926.md) · Hands Cloth · req -
+- [Deathmist Helm](https://gblaku.github.io/wow-forever-kb/ai/item/226925.md) · Head Cloth · req -
+- [Deathmist Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/22072.md) · Legs Cloth · req -
+- [Deathmist Legs](https://gblaku.github.io/wow-forever-kb/ai/item/226924.md) · Legs Cloth · req -
+- [Deathmist Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/22073.md) · Shoulder Cloth · req -
+- [Deathmist Mask](https://gblaku.github.io/wow-forever-kb/ai/item/22074.md) · Head Cloth · req -
+- [Deathmist Robe](https://gblaku.github.io/wow-forever-kb/ai/item/22075.md) · Chest Cloth · req -
+- [Deathmist Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/22076.md) · Feet Cloth · req -
+- [Deathmist Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/226923.md) · Shoulder Cloth · req -
+- [Deathmist Waist](https://gblaku.github.io/wow-forever-kb/ai/item/226922.md) · Waist Cloth · req -
+- [Deathmist Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/22077.md) · Hands Cloth · req -
+- [Deathmist Wrists](https://gblaku.github.io/wow-forever-kb/ai/item/226921.md) · Wrist Cloth · req -
+- [Deathstalker Report](https://gblaku.github.io/wow-forever-kb/ai/item/3252.md) · Non-equippable Quest · req -
+- [Deathstalker Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/3455.md) · One-Hand One-Handed Sword · req -
+- [Deathweed](https://gblaku.github.io/wow-forever-kb/ai/item/5173.md) · Non-equippable Reagent · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

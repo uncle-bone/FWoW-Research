@@ -1,0 +1,98 @@
+# Item names starting with VI
+
+Name · slot/type · required level
+
+- [Viagra](https://gblaku.github.io/wow-forever-kb/ai/item/12729.md) · Non-equippable Other · req -
+- [Vial of Animal Blood](https://gblaku.github.io/wow-forever-kb/ai/item/286215.md) · Non-equippable Quest · req 1
+- [Vial of Blessed Water](https://gblaku.github.io/wow-forever-kb/ai/item/5646.md) · Non-equippable Quest · req -
+- [Vial of Crystal Water](https://gblaku.github.io/wow-forever-kb/ai/item/213554.md) · Non-equippable Quest · req 1
+- [Vial of Dire Water](https://gblaku.github.io/wow-forever-kb/ai/item/16973.md) · Non-equippable Quest · req -
+- [Vial of Earth Song Water](https://gblaku.github.io/wow-forever-kb/ai/item/258296.md) · Non-equippable Quest · req 1
+- [Vial of Hatefury Blood](https://gblaku.github.io/wow-forever-kb/ai/item/6989.md) · Non-equippable Quest · req -
+- [Vial of Innocent Blood](https://gblaku.github.io/wow-forever-kb/ai/item/5620.md) · Non-equippable Quest · req -
+- [Vial of Phlogiston](https://gblaku.github.io/wow-forever-kb/ai/item/6841.md) · Non-equippable Other · req -
+- [Vial of Purest Water](https://gblaku.github.io/wow-forever-kb/ai/item/7810.md) · Non-equippable Quest · req -
+- [Vial of Spider Venom](https://gblaku.github.io/wow-forever-kb/ai/item/1130.md) · Non-equippable Quest · req -
+- [Vibrant Flower](https://gblaku.github.io/wow-forever-kb/ai/item/260245.md) · Non-equippable Quest · req 1
+- [Vibrant Plume](https://gblaku.github.io/wow-forever-kb/ai/item/5117.md) · Non-equippable Quest · req -
+- [Vibrant Silk Cape](https://gblaku.github.io/wow-forever-kb/ai/item/5181.md) · Back Cloth · req 28
+- [Vibrating Eye](https://gblaku.github.io/wow-forever-kb/ai/item/223332.md) · Non-equippable Quest · req -
+- [Vibroblade](https://gblaku.github.io/wow-forever-kb/ai/item/9485.md) · One-Hand One-Handed Axe · req 25
+- [Vicar's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/3569.md) · Chest Cloth · req 21
+- [Vice Grips](https://gblaku.github.io/wow-forever-kb/ai/item/9640.md) · Hands Plate · req 43
+- [Vicious Hook Talon](https://gblaku.github.io/wow-forever-kb/ai/item/254859.md) · Non-equippable Quest · req -
+- [Vicious Night Web Spider Venom](https://gblaku.github.io/wow-forever-kb/ai/item/2872.md) · Non-equippable Quest · req -
+- [Vicious Throwing Stars](https://gblaku.github.io/wow-forever-kb/ai/item/270106.md) · Thrown Thrown · req -
+- [Vick's VIP Pass](https://gblaku.github.io/wow-forever-kb/ai/item/232344.md) · Non-equippable Other · req 1
+- [Videre Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/11243.md) · Non-equippable Quest · req -
+- [Viewing Room Key](https://gblaku.github.io/wow-forever-kb/ai/item/13873.md) · Non-equippable Key · req -
+- [Vigilance Charm](https://gblaku.github.io/wow-forever-kb/ai/item/18370.md) · Trinket Miscellaneous · req 57
+- [Vigilant Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/4975.md) · Shield Shield · req -
+- [Vigorsteel Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/13951.md) · Wrist Plate · req 57
+- [Viking Sword](https://gblaku.github.io/wow-forever-kb/ai/item/3186.md) · Main Hand One-Handed Sword · req 25
+- [Viking Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/1721.md) · Main Hand One-Handed Mace · req 49
+- [Vile Familiar Head](https://gblaku.github.io/wow-forever-kb/ai/item/6487.md) · Non-equippable Quest · req -
+- [Vile Fin Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3325.md) · Two-Hand Two-Handed Axe · req 4
+- [Vile Fin Murloc Skin](https://gblaku.github.io/wow-forever-kb/ai/item/278244.md) · Non-equippable Quest · req -
+- [Vile Fin Oracle Staff](https://gblaku.github.io/wow-forever-kb/ai/item/3327.md) · Two-Hand Staff · req 4
+- [Vile Fin Scale](https://gblaku.github.io/wow-forever-kb/ai/item/2859.md) · Non-equippable Quest · req -
+- [Vile Protector](https://gblaku.github.io/wow-forever-kb/ai/item/7747.md) · Shield Shield · req -
+- [Vilebranch Coin](https://gblaku.github.io/wow-forever-kb/ai/item/19702.md) · Non-equippable Quest · req -
+- [Vilebranch Totem](https://gblaku.github.io/wow-forever-kb/ai/item/279225.md) · Non-equippable Quest · req -
+- [Vilerend Slicer](https://gblaku.github.io/wow-forever-kb/ai/item/11603.md) · Main Hand Fist Weapon · req 46
+- [Vimes's Report](https://gblaku.github.io/wow-forever-kb/ai/item/6075.md) · Non-equippable Quest · req -
+- [Vindael's Spectral Pickaxe](https://gblaku.github.io/wow-forever-kb/ai/item/259229.md) · Non-equippable Quest · req 1
+- [Vindicator's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/272404.md) · Waist Plate · req 60
+- [Vinehedge Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/9657.md) · Waist Leather · req -
+- [Vinerot Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/17748.md) · Feet Cloth · req 46
+- [Viny Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/11190.md) · Hands Cloth · req -
+- [Viny Wrappings](https://gblaku.github.io/wow-forever-kb/ai/item/2571.md) · Feet Cloth · req -
+- [Violet Powder](https://gblaku.github.io/wow-forever-kb/ai/item/8528.md) · Non-equippable Quest · req -
+- [Violet Robes](https://gblaku.github.io/wow-forever-kb/ai/item/5767.md) · Chest Cloth · req 4
+- [Violet Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/235852.md) · Non-equippable Quest · req 60
+- [Violet Scale Armor](https://gblaku.github.io/wow-forever-kb/ai/item/6502.md) · Chest Mail · req -
+- [Violet Tragan](https://gblaku.github.io/wow-forever-kb/ai/item/8526.md) · Non-equippable Quest · req -
+- [Vipore's Beacon](https://gblaku.github.io/wow-forever-kb/ai/item/17506.md) · Non-equippable Quest · req -
+- [Viridian Band](https://gblaku.github.io/wow-forever-kb/ai/item/6589.md) · Finger Miscellaneous · req 21
+- [Viridian Band](https://gblaku.github.io/wow-forever-kb/ai/item/11982.md) · Finger Miscellaneous · req 18
+- [Viridian Dye](https://gblaku.github.io/wow-forever-kb/ai/item/249431.md) · Non-equippable Other · req -
+- [Viridian Lashling Bud](https://gblaku.github.io/wow-forever-kb/ai/item/249896.md) · Non-equippable Junk · req -
+- [Virtuous Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22078.md) · Waist Cloth · req -
+- [Virtuous Boots](https://gblaku.github.io/wow-forever-kb/ai/item/226967.md) · Feet Cloth · req -
+- [Virtuous Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/22079.md) · Wrist Cloth · req -
+- [Virtuous Chest](https://gblaku.github.io/wow-forever-kb/ai/item/226968.md) · Chest Cloth · req -
+- [Virtuous Crown](https://gblaku.github.io/wow-forever-kb/ai/item/22080.md) · Head Cloth · req -
+- [Virtuous Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/22081.md) · Hands Cloth · req -
+- [Virtuous Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/226966.md) · Hands Cloth · req -
+- [Virtuous Helm](https://gblaku.github.io/wow-forever-kb/ai/item/226965.md) · Head Cloth · req -
+- [Virtuous Legs](https://gblaku.github.io/wow-forever-kb/ai/item/226964.md) · Legs Cloth · req -
+- [Virtuous Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/22082.md) · Shoulder Cloth · req -
+- [Virtuous Robe](https://gblaku.github.io/wow-forever-kb/ai/item/22083.md) · Chest Cloth · req -
+- [Virtuous Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/22084.md) · Feet Cloth · req -
+- [Virtuous Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/226963.md) · Shoulder Cloth · req -
+- [Virtuous Skirt](https://gblaku.github.io/wow-forever-kb/ai/item/22085.md) · Legs Cloth · req -
+- [Virtuous Waist](https://gblaku.github.io/wow-forever-kb/ai/item/226962.md) · Waist Cloth · req -
+- [Virtuous Wrists](https://gblaku.github.io/wow-forever-kb/ai/item/226961.md) · Wrist Cloth · req -
+- [Virulent Blood of Agamaggan](https://gblaku.github.io/wow-forever-kb/ai/item/260237.md) · Non-equippable Quest · req 1
+- [Vis'kag the Bloodletter](https://gblaku.github.io/wow-forever-kb/ai/item/17075.md) · One-Hand One-Handed Sword · req 60
+- [Viscous Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/13045.md) · Two-Hand Two-Handed Mace · req 30
+- [Viscous Venom](https://gblaku.github.io/wow-forever-kb/ai/item/213529.md) · Non-equippable Junk · req 1
+- [Vision Dust](https://gblaku.github.io/wow-forever-kb/ai/item/11137.md) · Non-equippable Enchanting · req -
+- [Vision of Voodress](https://gblaku.github.io/wow-forever-kb/ai/item/19606.md) · Neck Miscellaneous · req -
+- [Vision of Voodress](https://gblaku.github.io/wow-forever-kb/ai/item/19607.md) · Neck Miscellaneous · req -
+- [Vision of Voodress](https://gblaku.github.io/wow-forever-kb/ai/item/19608.md) · Neck Miscellaneous · req -
+- [Visionary Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/6828.md) · Shield Shield · req -
+- [Vital Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14214.md) · Feet Cloth · req 29
+- [Vital Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/14206.md) · Wrist Cloth · req 27
+- [Vital Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14210.md) · Back Cloth · req 27
+- [Vital Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/14211.md) · Hands Cloth · req 29
+- [Vital Headband](https://gblaku.github.io/wow-forever-kb/ai/item/14208.md) · Head Cloth · req 31
+- [Vital Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14207.md) · Legs Cloth · req 31
+- [Vital Orb](https://gblaku.github.io/wow-forever-kb/ai/item/15977.md) · Held In Off-hand Miscellaneous · req 32
+- [Vital Raiment](https://gblaku.github.io/wow-forever-kb/ai/item/14213.md) · Chest Cloth · req 32
+- [Vital Sash](https://gblaku.github.io/wow-forever-kb/ai/item/14209.md) · Waist Cloth · req 28
+- [Vital Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/14212.md) · Shoulder Cloth · req 30
+- [Vital Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/14215.md) · Chest Cloth · req 32
+- [Vitreous Focuser](https://gblaku.github.io/wow-forever-kb/ai/item/13370.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,127 @@
+# Item names starting with SM
+
+Name · slot/type · required level
+
+- [Small Ammo Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/2102.md) · Bag Ammo Pouch · req 1
+- [Small Bag of Coins](https://gblaku.github.io/wow-forever-kb/ai/item/276279.md) · Non-equippable Other · req 1
+- [Small Barnacled Clam](https://gblaku.github.io/wow-forever-kb/ai/item/5523.md) · Non-equippable Other · req -
+- [Small Bat Skull](https://gblaku.github.io/wow-forever-kb/ai/item/11393.md) · Non-equippable Junk · req -
+- [Small Black Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/5571.md) · Bag Bag · req -
+- [Small Blue Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/828.md) · Bag Bag · req -
+- [Small Blue Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21558.md) · Non-equippable Holiday · req -
+- [Small Brass Key](https://gblaku.github.io/wow-forever-kb/ai/item/2719.md) · Non-equippable Key · req -
+- [Small Brilliant Shard](https://gblaku.github.io/wow-forever-kb/ai/item/14343.md) · Non-equippable Enchanting · req -
+- [Small Bronze Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/4374.md) · Non-equippable Explosives · req -
+- [Small Brown Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/4496.md) · Bag Bag · req -
+- [Small Brown-wrapped Package](https://gblaku.github.io/wow-forever-kb/ai/item/15699.md) · Non-equippable Junk · req -
+- [Small Chest](https://gblaku.github.io/wow-forever-kb/ai/item/6353.md) · Non-equippable Junk · req -
+- [Small Claw](https://gblaku.github.io/wow-forever-kb/ai/item/3176.md) · Non-equippable Junk · req -
+- [Small Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/2764.md) · One-Hand Dagger · req 13
+- [Small Egg](https://gblaku.github.io/wow-forever-kb/ai/item/6889.md) · Non-equippable Cooking · req -
+- [Small Flame Sac](https://gblaku.github.io/wow-forever-kb/ai/item/4402.md) · Non-equippable Other · req -
+- [Small Furry Paw](https://gblaku.github.io/wow-forever-kb/ai/item/5134.md) · Non-equippable Quest · req -
+- [Small Glimmering Shard](https://gblaku.github.io/wow-forever-kb/ai/item/10978.md) · Non-equippable Enchanting · req -
+- [Small Glowing Shard](https://gblaku.github.io/wow-forever-kb/ai/item/11138.md) · Non-equippable Enchanting · req -
+- [Small Green Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/4302.md) · One-Hand Dagger · req 7
+- [Small Green Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/5572.md) · Bag Bag · req -
+- [Small Green Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21559.md) · Non-equippable Holiday · req -
+- [Small Hand Blade](https://gblaku.github.io/wow-forever-kb/ai/item/816.md) · One-Hand Dagger · req 6
+- [Small Knife](https://gblaku.github.io/wow-forever-kb/ai/item/2484.md) · One-Hand Dagger · req 1
+- [Small Leather Ammo Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/7279.md) · Bag Ammo Pouch · req 1
+- [Small Leather Collar](https://gblaku.github.io/wow-forever-kb/ai/item/4813.md) · Non-equippable Junk · req -
+- [Small Locked Chest](https://gblaku.github.io/wow-forever-kb/ai/item/6354.md) · Non-equippable Junk · req -
+- [Small Lustrous Pearl](https://gblaku.github.io/wow-forever-kb/ai/item/5498.md) · Non-equippable Other · req -
+- [Small Obsidian Shard](https://gblaku.github.io/wow-forever-kb/ai/item/22202.md) · Non-equippable Metal & Stone · req -
+- [Small Pocket Watch](https://gblaku.github.io/wow-forever-kb/ai/item/5374.md) · Non-equippable Junk · req -
+- [Small Pumpkin](https://gblaku.github.io/wow-forever-kb/ai/item/4656.md) · Non-equippable Food & Drink · req 1
+- [Small Purple Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21560.md) · Non-equippable Holiday · req -
+- [Small Quiver](https://gblaku.github.io/wow-forever-kb/ai/item/5439.md) · Bag Quiver · req 1
+- [Small Radiant Shard](https://gblaku.github.io/wow-forever-kb/ai/item/11177.md) · Non-equippable Enchanting · req -
+- [Small Raptor Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/5124.md) · Non-equippable Junk · req -
+- [Small Red Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/805.md) · Bag Bag · req -
+- [Small Red Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21557.md) · Non-equippable Holiday · req -
+- [Small Rocket Recipes](https://gblaku.github.io/wow-forever-kb/ai/item/21740.md) · Non-equippable Other · req -
+- [Small Round Shield](https://gblaku.github.io/wow-forever-kb/ai/item/2219.md) · Shield Shield · req 17
+- [Small Sack of Coins](https://gblaku.github.io/wow-forever-kb/ai/item/11966.md) · Non-equippable Junk · req -
+- [Small Sack of Gems](https://gblaku.github.io/wow-forever-kb/ai/item/280567.md) · Non-equippable Other · req 1
+- [Small Scorpid Claw](https://gblaku.github.io/wow-forever-kb/ai/item/19937.md) · Non-equippable Junk · req -
+- [Small Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/17008.md) · Non-equippable Junk · req 28
+- [Small Seaforium Charge](https://gblaku.github.io/wow-forever-kb/ai/item/4367.md) · Non-equippable Explosives · req -
+- [Small Shield](https://gblaku.github.io/wow-forever-kb/ai/item/2133.md) · Shield Shield · req 1
+- [Small Shield](https://gblaku.github.io/wow-forever-kb/ai/item/17184.md) · Shield Shield · req 1
+- [Small Shot Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/5441.md) · Bag Ammo Pouch · req 1
+- [Small Silk Pack](https://gblaku.github.io/wow-forever-kb/ai/item/4245.md) · Bag Bag · req -
+- [Small Soul Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/22243.md) · Bag Soul Bag · req -
+- [Small Spider Leg](https://gblaku.github.io/wow-forever-kb/ai/item/5465.md) · Non-equippable Cooking · req -
+- [Small Stone Shard](https://gblaku.github.io/wow-forever-kb/ai/item/4626.md) · Non-equippable Quest · req -
+- [Small Targe](https://gblaku.github.io/wow-forever-kb/ai/item/1167.md) · Shield Shield · req 5
+- [Small Targe](https://gblaku.github.io/wow-forever-kb/ai/item/17186.md) · Shield Shield · req 3
+- [Small Throwing Knife](https://gblaku.github.io/wow-forever-kb/ai/item/2947.md) · Thrown Thrown · req 1
+- [Small Tomahawk](https://gblaku.github.io/wow-forever-kb/ai/item/2498.md) · One-Hand One-Handed Axe · req 3
+- [Small Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/1475.md) · Non-equippable Other · req -
+- [Small White Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21561.md) · Non-equippable Holiday · req -
+- [Small Wooden Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/2055.md) · Main Hand One-Handed Mace · req 1
+- [Small Yellow Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21562.md) · Non-equippable Holiday · req -
+- [Smashing Star](https://gblaku.github.io/wow-forever-kb/ai/item/15228.md) · One-Hand One-Handed Mace · req 48
+- [Smelling Salts](https://gblaku.github.io/wow-forever-kb/ai/item/1176.md) · Non-equippable Other · req -
+- [Smelting Pants](https://gblaku.github.io/wow-forever-kb/ai/item/5199.md) · Legs Leather · req 16
+- [Smite's Mighty Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/7230.md) · Two-Hand Two-Handed Mace · req 18
+- [Smite's Reaver](https://gblaku.github.io/wow-forever-kb/ai/item/5196.md) · One-Hand One-Handed Axe · req 17
+- [Smith's Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/1310.md) · Legs Leather · req -
+- [Smithing Tuyere](https://gblaku.github.io/wow-forever-kb/ai/item/18959.md) · Non-equippable Quest · req -
+- [Smoked Bear Meat](https://gblaku.github.io/wow-forever-kb/ai/item/6890.md) · Non-equippable Food & Drink · req 1
+- [Smoked Desert Dumplings](https://gblaku.github.io/wow-forever-kb/ai/item/20452.md) · Non-equippable Food & Drink · req 45
+- [Smoked Redgill](https://gblaku.github.io/wow-forever-kb/ai/item/232438.md) · Non-equippable Other · req 35
+- [Smoked Sagefish](https://gblaku.github.io/wow-forever-kb/ai/item/21072.md) · Non-equippable Food & Drink · req 10
+- [Smoked Sausage](https://gblaku.github.io/wow-forever-kb/ai/item/278121.md) · Non-equippable Food & Drink · req 15
+- [Smokey's Drape](https://gblaku.github.io/wow-forever-kb/ai/item/17523.md) · Back Cloth · req -
+- [Smokey's Explosive Launcher](https://gblaku.github.io/wow-forever-kb/ai/item/16992.md) · Ranged Gun · req -
+- [Smokey's Fireshooter](https://gblaku.github.io/wow-forever-kb/ai/item/16993.md) · Ranged Wand · req -
+- [Smokey's Lighter](https://gblaku.github.io/wow-forever-kb/ai/item/13171.md) · Trinket Miscellaneous · req -
+- [Smokey's Special Compound](https://gblaku.github.io/wow-forever-kb/ai/item/15736.md) · Non-equippable Quest · req -
+- [Smoking Heart of the Mountain](https://gblaku.github.io/wow-forever-kb/ai/item/11811.md) · Trinket Miscellaneous · req 50
+- [Smoking Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/269504.md) · Bag Bag · req -
+- [Smoky Iron Ingot](https://gblaku.github.io/wow-forever-kb/ai/item/7126.md) · Non-equippable Quest · req -
+- [Smoky Torch](https://gblaku.github.io/wow-forever-kb/ai/item/2410.md) · Held In Off-hand Miscellaneous · req -
+- [Smokywood Pastures Extra-Special Gift](https://gblaku.github.io/wow-forever-kb/ai/item/21216.md) · Non-equippable Junk · req -
+- [Smokywood Pastures Gift Pack](https://gblaku.github.io/wow-forever-kb/ai/item/17727.md) · Non-equippable Junk · req -
+- [Smokywood Pastures Sampler](https://gblaku.github.io/wow-forever-kb/ai/item/17685.md) · Non-equippable Junk · req -
+- [Smokywood Pastures Special Gift](https://gblaku.github.io/wow-forever-kb/ai/item/17726.md) · Non-equippable Junk · req -
+- [Smokywood Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/21315.md) · Non-equippable Junk · req -
+- [Smokywood Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/21545.md) · Non-equippable Quest · req -
+- [Smoldering Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3076.md) · Feet Cloth · req 18
+- [Smoldering Claw](https://gblaku.github.io/wow-forever-kb/ai/item/12243.md) · Two-Hand Polearm · req 49
+- [Smoldering Coal](https://gblaku.github.io/wow-forever-kb/ai/item/6991.md) · Non-equippable Quest · req -
+- [Smoldering Embers](https://gblaku.github.io/wow-forever-kb/ai/item/5659.md) · Non-equippable Quest · req -
+- [Smoldering Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3074.md) · Hands Cloth · req 19
+- [Smoldering Hide of the Beast](https://gblaku.github.io/wow-forever-kb/ai/item/266142.md) · Non-equippable Other · req 1
+- [Smoldering Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3073.md) · Legs Cloth · req 21
+- [Smoldering Robe](https://gblaku.github.io/wow-forever-kb/ai/item/3072.md) · Chest Cloth · req 21
+- [Smoldering Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5208.md) · Ranged Wand · req 15
+- [Smolderweb Carrier](https://gblaku.github.io/wow-forever-kb/ai/item/12529.md) · Non-equippable Junk · req -
+- [Smolderweb's Eye](https://gblaku.github.io/wow-forever-kb/ai/item/13213.md) · Trinket Miscellaneous · req 55
+- [Smooth Boulder](https://gblaku.github.io/wow-forever-kb/ai/item/277952.md) · Non-equippable Quest · req -
+- [Smooth Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3972.md) · Back Cloth · req 51
+- [Smooth Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/3976.md) · Chest Leather · req 52
+- [Smooth Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3969.md) · Waist Leather · req 50
+- [Smooth Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3970.md) · Feet Leather · req 49
+- [Smooth Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3971.md) · Wrist Leather · req 54
+- [Smooth Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3973.md) · Hands Leather · req 53
+- [Smooth Leather Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/8753.md) · Head Leather · req 52
+- [Smooth Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3974.md) · Legs Leather · req 48
+- [Smooth Leather Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/3975.md) · Shoulder Leather · req 47
+- [Smooth Pebble](https://gblaku.github.io/wow-forever-kb/ai/item/5568.md) · Ammo Bullet · req 13
+- [Smooth Raptor Skin](https://gblaku.github.io/wow-forever-kb/ai/item/4586.md) · Non-equippable Junk · req -
+- [Smooth Stone Chip](https://gblaku.github.io/wow-forever-kb/ai/item/4552.md) · Non-equippable Junk · req -
+- [Smooth Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/257329.md) · Waist Cloth · req -
+- [Smooth Walking Staff](https://gblaku.github.io/wow-forever-kb/ai/item/5581.md) · Two-Hand Staff · req -
+- [Smoothbore Gun](https://gblaku.github.io/wow-forever-kb/ai/item/15322.md) · Ranged Gun · req 34
+- [Smotts' Chest](https://gblaku.github.io/wow-forever-kb/ai/item/3932.md) · Non-equippable Quest · req -
+- [Smotts' Compass](https://gblaku.github.io/wow-forever-kb/ai/item/4130.md) · Trinket Miscellaneous · req -
+- [Smotts' Cutlass](https://gblaku.github.io/wow-forever-kb/ai/item/3935.md) · Main Hand One-Handed Sword · req 20
+- [Smotts' Pinky Ring](https://gblaku.github.io/wow-forever-kb/ai/item/270109.md) · Finger Miscellaneous · req -
+- [Smouldering Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/270037.md) · Legs Leather · req -
+- [Smuggled Goods](https://gblaku.github.io/wow-forever-kb/ai/item/268796.md) · Non-equippable Junk · req 1
+- [Smuggler's Spice Blend](https://gblaku.github.io/wow-forever-kb/ai/item/213527.md) · Non-equippable Quest · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

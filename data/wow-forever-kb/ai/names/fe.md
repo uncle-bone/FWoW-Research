@@ -1,0 +1,170 @@
+# Item names starting with FE
+
+Name · slot/type · required level
+
+- [Feardred's Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/235334.md) · Non-equippable Quest · req -
+- [Feardred's Cleansed Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/259892.md) · Neck Miscellaneous · req -
+- [Feather Charm](https://gblaku.github.io/wow-forever-kb/ai/item/6753.md) · Non-equippable Quest · req -
+- [Feather of Jai'vhanel](https://gblaku.github.io/wow-forever-kb/ai/item/281038.md) · Non-equippable Quest · req -
+- [Featherbead Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15452.md) · Wrist Cloth · req -
+- [Feathered Armor](https://gblaku.github.io/wow-forever-kb/ai/item/4190.md) · Chest Leather · req 22
+- [Feathered Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/3464.md) · Ammo Arrow · req -
+- [Feathered Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4195.md) · Feet Leather · req 22
+- [Feathered Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4194.md) · Wrist Leather · req 22
+- [Feathered Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/8349.md) · Chest Leather · req 45
+- [Feathered Cape](https://gblaku.github.io/wow-forever-kb/ai/item/5971.md) · Back Cloth · req 21
+- [Feathered Charm Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/249698.md) · Non-equippable Quest · req 47
+- [Feathered Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/3011.md) · Head Leather · req 31
+- [Feathered Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/277225.md) · Legs Leather · req 40
+- [Feathered Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/4196.md) · Shoulder Leather · req 25
+- [Feathermoon Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/13113.md) · Head Leather · req 58
+- [Featherskin Cape](https://gblaku.github.io/wow-forever-kb/ai/item/10843.md) · Back Cloth · req 49
+- [Feathery Wing](https://gblaku.github.io/wow-forever-kb/ai/item/11417.md) · Non-equippable Junk · req -
+- [Feeble Shortbow](https://gblaku.github.io/wow-forever-kb/ai/item/2777.md) · Ranged Bow · req 8
+- [Feeble Sword](https://gblaku.github.io/wow-forever-kb/ai/item/1413.md) · Main Hand One-Handed Sword · req 3
+- [Feed Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/262640.md) · Non-equippable Quest · req -
+- [Feet of the Lynx](https://gblaku.github.io/wow-forever-kb/ai/item/1121.md) · Feet Leather · req 19
+- [Fel Ash](https://gblaku.github.io/wow-forever-kb/ai/item/266997.md) · Non-equippable Quest · req -
+- [Fel Ash Experimentation Notes](https://gblaku.github.io/wow-forever-kb/ai/item/274396.md) · Non-equippable Quest · req -
+- [Fel Ash Sample](https://gblaku.github.io/wow-forever-kb/ai/item/268813.md) · Non-equippable Quest · req -
+- [Fel Cape](https://gblaku.github.io/wow-forever-kb/ai/item/279269.md) · Back Cloth · req 60
+- [Fel Cone](https://gblaku.github.io/wow-forever-kb/ai/item/3418.md) · Non-equippable Quest · req -
+- [Fel Creep](https://gblaku.github.io/wow-forever-kb/ai/item/11514.md) · Non-equippable Quest · req -
+- [Fel Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/248819.md) · Non-equippable Other · req -
+- [Fel Crystal Shard](https://gblaku.github.io/wow-forever-kb/ai/item/238797.md) · Non-equippable Quest · req -
+- [Fel Elemental Rod](https://gblaku.github.io/wow-forever-kb/ai/item/21939.md) · Non-equippable Quest · req -
+- [Fel Fire](https://gblaku.github.io/wow-forever-kb/ai/item/18626.md) · Non-equippable Quest · req -
+- [Fel Hardened Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/18754.md) · Wrist Plate · req 57
+- [Fel Hide](https://gblaku.github.io/wow-forever-kb/ai/item/248824.md) · Non-equippable Leather · req -
+- [Fel Infused Blossom](https://gblaku.github.io/wow-forever-kb/ai/item/251983.md) · Non-equippable Quest · req 1
+- [Fel Infused Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/19133.md) · Legs Cloth · req 60
+- [Fel Iron](https://gblaku.github.io/wow-forever-kb/ai/item/11171.md) · Non-equippable Quest · req -
+- [Fel Leather](https://gblaku.github.io/wow-forever-kb/ai/item/248825.md) · Non-equippable Leather · req -
+- [Fel Lifeblood](https://gblaku.github.io/wow-forever-kb/ai/item/220213.md) · Non-equippable Quest · req -
+- [Fel Moss](https://gblaku.github.io/wow-forever-kb/ai/item/3297.md) · Non-equippable Quest · req -
+- [Fel Mote](https://gblaku.github.io/wow-forever-kb/ai/item/235471.md) · Non-equippable Quest · req 1
+- [Fel Orb](https://gblaku.github.io/wow-forever-kb/ai/item/10831.md) · Non-equippable Quest · req -
+- [Fel Salve](https://gblaku.github.io/wow-forever-kb/ai/item/11582.md) · Non-equippable Junk · req -
+- [Fel Steed Saddlebags](https://gblaku.github.io/wow-forever-kb/ai/item/932.md) · Bag Bag · req -
+- [Fel Tainted Journal](https://gblaku.github.io/wow-forever-kb/ai/item/277533.md) · Non-equippable Junk · req 1
+- [Fel Tracker Owner's Manual](https://gblaku.github.io/wow-forever-kb/ai/item/10832.md) · Non-equippable Quest · req -
+- [Fel-Powered Artifact](https://gblaku.github.io/wow-forever-kb/ai/item/205183.md) · Non-equippable Junk · req -
+- [Fel-Slime Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/274412.md) · Non-equippable Quest · req -
+- [Fel-Slime Ooze](https://gblaku.github.io/wow-forever-kb/ai/item/273008.md) · Non-equippable Quest · req -
+- [Fel-Tainted Bear Heart](https://gblaku.github.io/wow-forever-kb/ai/item/262913.md) · Non-equippable Quest · req -
+- [Fel-Tainted Branch](https://gblaku.github.io/wow-forever-kb/ai/item/247001.md) · Non-equippable Quest · req -
+- [Fel-Tainted Flesh](https://gblaku.github.io/wow-forever-kb/ai/item/249695.md) · Non-equippable Quest · req -
+- [Fel-Tainted Giblets](https://gblaku.github.io/wow-forever-kb/ai/item/243266.md) · Non-equippable Quest · req -
+- [Fel-Tainted Remains](https://gblaku.github.io/wow-forever-kb/ai/item/254695.md) · Non-equippable Quest · req 55
+- [Fel-Tainted Rock](https://gblaku.github.io/wow-forever-kb/ai/item/247000.md) · Non-equippable Quest · req -
+- [Fel-Touched Flower](https://gblaku.github.io/wow-forever-kb/ai/item/239006.md) · Non-equippable Quest · req -
+- [Felblood Soul Bag](https://gblaku.github.io/wow-forever-kb/ai/item/279271.md) · Bag Soul Bag · req 60
+- [Felcloth](https://gblaku.github.io/wow-forever-kb/ai/item/14256.md) · Non-equippable Cloth · req -
+- [Felcloth Bag](https://gblaku.github.io/wow-forever-kb/ai/item/21341.md) · Bag Soul Bag · req -
+- [Felcloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14108.md) · Feet Cloth · req 52
+- [Felcloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/18407.md) · Hands Cloth · req 57
+- [Felcloth Hood](https://gblaku.github.io/wow-forever-kb/ai/item/14111.md) · Head Cloth · req 53
+- [Felcloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14107.md) · Legs Cloth · req 50
+- [Felcloth Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14106.md) · Chest Cloth · req 56
+- [Felcloth Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/14112.md) · Shoulder Cloth · req 57
+- [Felflick's Fire Flicker](https://gblaku.github.io/wow-forever-kb/ai/item/275837.md) · Ranged Wand · req -
+- [Felhas Ruby](https://gblaku.github.io/wow-forever-kb/ai/item/12647.md) · Non-equippable Quest · req -
+- [Felheart Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16806.md) · Waist Cloth · req 60
+- [Felheart Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16804.md) · Wrist Cloth · req 60
+- [Felheart Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16805.md) · Hands Cloth · req 60
+- [Felheart Horns](https://gblaku.github.io/wow-forever-kb/ai/item/16808.md) · Head Cloth · req 60
+- [Felheart Pants](https://gblaku.github.io/wow-forever-kb/ai/item/16810.md) · Legs Cloth · req 60
+- [Felheart Robes](https://gblaku.github.io/wow-forever-kb/ai/item/16809.md) · Chest Cloth · req 60
+- [Felheart Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/16807.md) · Shoulder Cloth · req 60
+- [Felheart Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/16803.md) · Feet Cloth · req 60
+- [Felhide Cap](https://gblaku.github.io/wow-forever-kb/ai/item/18325.md) · Head Leather · req 53
+- [Felhound Brain](https://gblaku.github.io/wow-forever-kb/ai/item/6250.md) · Non-equippable Quest · req -
+- [Felhound Spike](https://gblaku.github.io/wow-forever-kb/ai/item/276100.md) · Non-equippable Quest · req -
+- [Felhound Tracker Kit](https://gblaku.github.io/wow-forever-kb/ai/item/10834.md) · Non-equippable Junk · req -
+- [Felhunter Summoning Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/6988.md) · Non-equippable Quest · req -
+- [Feline Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227359.md) · Non-equippable Junk · req -
+- [Feline Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227337.md) · Non-equippable Junk · req -
+- [Feline Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227383.md) · Non-equippable Junk · req -
+- [Feline Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/3748.md) · Shoulder Cloth · req 23
+- [Felix's Box](https://gblaku.github.io/wow-forever-kb/ai/item/10438.md) · Non-equippable Quest · req -
+- [Felix's Bucket of Bolts](https://gblaku.github.io/wow-forever-kb/ai/item/16314.md) · Non-equippable Quest · req -
+- [Felix's Chest](https://gblaku.github.io/wow-forever-kb/ai/item/16313.md) · Non-equippable Quest · req -
+- [Felnok's Package](https://gblaku.github.io/wow-forever-kb/ai/item/12445.md) · Non-equippable Quest · req -
+- [Felstalker Hoof](https://gblaku.github.io/wow-forever-kb/ai/item/6640.md) · Non-equippable Quest · req -
+- [Felstone Field Cauldron Key](https://gblaku.github.io/wow-forever-kb/ai/item/13194.md) · Non-equippable Quest · req -
+- [Felstone Good Luck Charm](https://gblaku.github.io/wow-forever-kb/ai/item/13473.md) · Neck Miscellaneous · req -
+- [Felstone Reaver](https://gblaku.github.io/wow-forever-kb/ai/item/15239.md) · One-Hand One-Handed Axe · req 56
+- [Felstriker](https://gblaku.github.io/wow-forever-kb/ai/item/12590.md) · One-Hand Dagger · req 58
+- [Feltouched Moonwell Water](https://gblaku.github.io/wow-forever-kb/ai/item/267246.md) · Non-equippable Quest · req 1
+- [Felvine Seed](https://gblaku.github.io/wow-forever-kb/ai/item/272020.md) · Non-equippable Quest · req -
+- [Felvine Shard](https://gblaku.github.io/wow-forever-kb/ai/item/18501.md) · Non-equippable Quest · req -
+- [Felwood Slime Sample](https://gblaku.github.io/wow-forever-kb/ai/item/12230.md) · Non-equippable Quest · req -
+- [Fen Keeper Robe](https://gblaku.github.io/wow-forever-kb/ai/item/3558.md) · Chest Cloth · req -
+- [Fen Ring](https://gblaku.github.io/wow-forever-kb/ai/item/12010.md) · Finger Miscellaneous · req 32
+- [Fenris Isle Key](https://gblaku.github.io/wow-forever-kb/ai/item/267412.md) · Non-equippable Key · req -
+- [Fenrus' Hide](https://gblaku.github.io/wow-forever-kb/ai/item/6340.md) · Back Cloth · req 21
+- [Fenwick's Head](https://gblaku.github.io/wow-forever-kb/ai/item/7306.md) · Non-equippable Quest · req -
+- [Feral Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/15306.md) · Wrist Leather · req 11
+- [Feral Blade](https://gblaku.github.io/wow-forever-kb/ai/item/4766.md) · Main Hand One-Handed Sword · req 8
+- [Feral Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/5419.md) · Wrist Leather · req -
+- [Feral Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15307.md) · Shield Shield · req 14
+- [Feral Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15309.md) · Back Cloth · req 10
+- [Feral Cord](https://gblaku.github.io/wow-forever-kb/ai/item/15308.md) · Waist Leather · req 12
+- [Feral Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15310.md) · Hands Leather · req 13
+- [Feral Harness](https://gblaku.github.io/wow-forever-kb/ai/item/15311.md) · Chest Leather · req 17
+- [Feral Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15312.md) · Legs Leather · req 15
+- [Feral Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/15305.md) · Feet Leather · req 13
+- [Feral Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/15313.md) · Shoulder Leather · req 19
+- [Feral Staff](https://gblaku.github.io/wow-forever-kb/ai/item/20522.md) · Two-Hand Staff · req -
+- [Feralas Ahi](https://gblaku.github.io/wow-forever-kb/ai/item/16967.md) · Held In Off-hand Junk · req -
+- [Feralas Leycryst](https://gblaku.github.io/wow-forever-kb/ai/item/221317.md) · Non-equippable Other · req 1
+- [Feralas: A History](https://gblaku.github.io/wow-forever-kb/ai/item/9331.md) · Non-equippable Quest · req -
+- [Feralheart Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22106.md) · Waist Leather · req -
+- [Feralheart Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22107.md) · Feet Leather · req -
+- [Feralheart Boots](https://gblaku.github.io/wow-forever-kb/ai/item/226821.md) · Feet Leather · req -
+- [Feralheart Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/22108.md) · Wrist Leather · req -
+- [Feralheart Chest](https://gblaku.github.io/wow-forever-kb/ai/item/226822.md) · Chest Leather · req -
+- [Feralheart Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/22109.md) · Head Leather · req -
+- [Feralheart Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/22110.md) · Hands Leather · req -
+- [Feralheart Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/226820.md) · Hands Leather · req -
+- [Feralheart Helm](https://gblaku.github.io/wow-forever-kb/ai/item/226819.md) · Head Leather · req -
+- [Feralheart Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/22111.md) · Legs Leather · req -
+- [Feralheart Legs](https://gblaku.github.io/wow-forever-kb/ai/item/226818.md) · Legs Leather · req -
+- [Feralheart Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/226817.md) · Shoulder Leather · req -
+- [Feralheart Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/22112.md) · Shoulder Leather · req -
+- [Feralheart Vest](https://gblaku.github.io/wow-forever-kb/ai/item/22113.md) · Chest Leather · req -
+- [Feralheart Waist](https://gblaku.github.io/wow-forever-kb/ai/item/226816.md) · Waist Leather · req -
+- [Feralheart Wrists](https://gblaku.github.io/wow-forever-kb/ai/item/226815.md) · Wrist Leather · req -
+- [Feralsurge Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/18104.md) · Waist Mail · req 58
+- [Ferine Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/6690.md) · Legs Leather · req 29
+- [Fermented Restoration Potion](https://gblaku.github.io/wow-forever-kb/ai/item/277259.md) · Held In Off-hand Miscellaneous · req 40
+- [Fermenter](https://gblaku.github.io/wow-forever-kb/ai/item/279970.md) · Non-equippable Other · req -
+- [Fernpulse Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/15786.md) · Chest Leather · req -
+- [Ferocious Idol](https://gblaku.github.io/wow-forever-kb/ai/item/208689.md) · Relic Idol · req 1
+- [Ferra's Collar](https://gblaku.github.io/wow-forever-kb/ai/item/18355.md) · Trinket Miscellaneous · req 55
+- [Fertile Bulb](https://gblaku.github.io/wow-forever-kb/ai/item/5013.md) · Non-equippable Other · req 5
+- [Fertile Soil Sample](https://gblaku.github.io/wow-forever-kb/ai/item/209043.md) · Non-equippable Junk · req 1
+- [Fervent Helm](https://gblaku.github.io/wow-forever-kb/ai/item/18319.md) · Head Mail · req 53
+- [Festival Dress](https://gblaku.github.io/wow-forever-kb/ai/item/21154.md) · Chest Cosmetic · req -
+- [Festival Dumplings](https://gblaku.github.io/wow-forever-kb/ai/item/21537.md) · Non-equippable Other · req -
+- [Festival Firecracker](https://gblaku.github.io/wow-forever-kb/ai/item/21747.md) · Non-equippable Holiday · req -
+- [Festival Lane Postbox Key](https://gblaku.github.io/wow-forever-kb/ai/item/13304.md) · Non-equippable Key · req -
+- [Festival Lantern](https://gblaku.github.io/wow-forever-kb/ai/item/74611.md) · Non-equippable Pet · req -
+- [Festival of Nian Firework](https://gblaku.github.io/wow-forever-kb/ai/item/20905.md) · Ranged Other · req -
+- [Festival of Nian Firework](https://gblaku.github.io/wow-forever-kb/ai/item/20908.md) · Non-equippable Holiday · req -
+- [Festival Suit](https://gblaku.github.io/wow-forever-kb/ai/item/21542.md) · Chest Cosmetic · req -
+- [Festive Black Pant Suit](https://gblaku.github.io/wow-forever-kb/ai/item/21541.md) · Chest Cosmetic · req -
+- [Festive Blue Pant Suit](https://gblaku.github.io/wow-forever-kb/ai/item/21544.md) · Chest Cosmetic · req -
+- [Festive Gift](https://gblaku.github.io/wow-forever-kb/ai/item/21363.md) · Non-equippable Junk · req 1
+- [Festive Green Dress](https://gblaku.github.io/wow-forever-kb/ai/item/21157.md) · Chest Cosmetic · req -
+- [Festive Pink Dress](https://gblaku.github.io/wow-forever-kb/ai/item/21538.md) · Chest Cosmetic · req -
+- [Festive Purple Dress](https://gblaku.github.io/wow-forever-kb/ai/item/21539.md) · Chest Cosmetic · req -
+- [Festive Teal Pant Suit](https://gblaku.github.io/wow-forever-kb/ai/item/21543.md) · Chest Cosmetic · req -
+- [Fetid Skull](https://gblaku.github.io/wow-forever-kb/ai/item/13157.md) · Non-equippable Quest · req -
+- [Fetish of Chitinous Spikes](https://gblaku.github.io/wow-forever-kb/ai/item/21488.md) · Trinket Miscellaneous · req 60
+- [Fetish of Hakkar](https://gblaku.github.io/wow-forever-kb/ai/item/6181.md) · Non-equippable Quest · req -
+- [Fetish of the Sand Reaver](https://gblaku.github.io/wow-forever-kb/ai/item/21647.md) · Trinket Miscellaneous · req 60
+- [Fey Dragon Scale](https://gblaku.github.io/wow-forever-kb/ai/item/5583.md) · Non-equippable Quest · req -
+- [Feyscale Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6632.md) · Back Cloth · req 15
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

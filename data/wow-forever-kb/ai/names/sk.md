@@ -1,0 +1,106 @@
+# Item names starting with SK
+
+Name · slot/type · required level
+
+- [Skeletal Artifact](https://gblaku.github.io/wow-forever-kb/ai/item/191414.md) · Non-equippable Other · req 1
+- [Skeletal Club](https://gblaku.github.io/wow-forever-kb/ai/item/2256.md) · Main Hand One-Handed Mace · req 19
+- [Skeletal Fragments](https://gblaku.github.io/wow-forever-kb/ai/item/14619.md) · Non-equippable Quest · req -
+- [Skeletal Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/4676.md) · Hands Mail · req 12
+- [Skeletal Hitching Post](https://gblaku.github.io/wow-forever-kb/ai/item/191477.md) · Non-equippable Junk · req 60
+- [Skeletal Longsword](https://gblaku.github.io/wow-forever-kb/ai/item/2018.md) · Main Hand One-Handed Sword · req 22
+- [Skeletal Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/13132.md) · Shoulder Mail · req 38
+- [Skeletal Steed](https://gblaku.github.io/wow-forever-kb/ai/item/191480.md) · Non-equippable Junk · req 40
+- [Skeletal Steed Reins](https://gblaku.github.io/wow-forever-kb/ai/item/23193.md) · Non-equippable Junk · req 60
+- [Skeleton Finger](https://gblaku.github.io/wow-forever-kb/ai/item/2378.md) · Non-equippable Quest · req -
+- [Skeleton Key](https://gblaku.github.io/wow-forever-kb/ai/item/13704.md) · Non-equippable Key · req -
+- [Skeleton Key Mold](https://gblaku.github.io/wow-forever-kb/ai/item/14644.md) · Non-equippable Quest · req -
+- [Skibi's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/13089.md) · Neck Miscellaneous · req 44
+- [Skilled Fighting Blade](https://gblaku.github.io/wow-forever-kb/ai/item/12062.md) · One-Hand Dagger · req -
+- [Skilled Handling Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9634.md) · Hands Cloth · req -
+- [Skin of Dwarven Stout](https://gblaku.github.io/wow-forever-kb/ai/item/2596.md) · Non-equippable Food & Drink · req -
+- [Skin of Shadow](https://gblaku.github.io/wow-forever-kb/ai/item/12753.md) · Non-equippable Quest · req -
+- [Skin of Sweet Rum](https://gblaku.github.io/wow-forever-kb/ai/item/1939.md) · Non-equippable Quest · req -
+- [Skin of the Great Sandworm](https://gblaku.github.io/wow-forever-kb/ai/item/20931.md) · Non-equippable Quest · req -
+- [Skinning Knife](https://gblaku.github.io/wow-forever-kb/ai/item/7005.md) · One-Hand Miscellaneous · req 1
+- [Skirmisher's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252461.md) · Waist Leather · req 30
+- [Skirmisher's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252528.md) · Hands Leather · req 35
+- [Skirmisher's Mail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252590.md) · Waist Mail · req 50
+- [Skirmisher's Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252564.md) · Feet Mail · req 40
+- [Skirmisher's Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252572.md) · Wrist Mail · req 45
+- [Skirmisher's Mail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252586.md) · Hands Mail · req 50
+- [Skirmisher's Mail Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/252578.md) · Feet Mail · req 47
+- [Skirmisher's Mail Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252568.md) · Shoulder Mail · req 42
+- [Skittering Blood](https://gblaku.github.io/wow-forever-kb/ai/item/3254.md) · Non-equippable Quest · req -
+- [Skonk's List](https://gblaku.github.io/wow-forever-kb/ai/item/283389.md) · Non-equippable Quest · req -
+- [Skorn's Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/4971.md) · Main Hand One-Handed Mace · req -
+- [Skorn's Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/3079.md) · Ranged Gun · req -
+- [Skul's Cold Embrace](https://gblaku.github.io/wow-forever-kb/ai/item/13394.md) · Chest Plate · req 54
+- [Skul's Fingerbone Claws](https://gblaku.github.io/wow-forever-kb/ai/item/13395.md) · Hands Leather · req 54
+- [Skul's Ghastly Touch](https://gblaku.github.io/wow-forever-kb/ai/item/13396.md) · Ranged Wand · req 52
+- [Skulker's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252520.md) · Waist Leather · req 30
+- [Skulker's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252469.md) · Feet Leather · req 47
+- [Skulker's Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252540.md) · Wrist Leather · req 45
+- [Skulker's Leather Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252548.md) · Hands Leather · req 50
+- [Skulker's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252525.md) · Hands Leather · req 35
+- [Skulker's Leather Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/252531.md) · Feet Leather · req 40
+- [Skulker's Leather Shoulder](https://gblaku.github.io/wow-forever-kb/ai/item/252535.md) · Shoulder Leather · req 42
+- [Skulker's Leather Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/252474.md) · Waist Leather · req 50
+- [Skulker's Shiv](https://gblaku.github.io/wow-forever-kb/ai/item/263432.md) · One-Hand Dagger · req -
+- [Skull Gift](https://gblaku.github.io/wow-forever-kb/ai/item/5045.md) · Non-equippable Other · req 35
+- [Skull Hatchet](https://gblaku.github.io/wow-forever-kb/ai/item/2066.md) · Main Hand One-Handed Axe · req 3
+- [Skull Key](https://gblaku.github.io/wow-forever-kb/ai/item/7388.md) · Non-equippable Other · req -
+- [Skull of Burning Shadows](https://gblaku.github.io/wow-forever-kb/ai/item/13524.md) · Held In Off-hand Miscellaneous · req 57
+- [Skull of Horgus](https://gblaku.github.io/wow-forever-kb/ai/item/12956.md) · Non-equippable Quest · req -
+- [Skull of Impending Doom](https://gblaku.github.io/wow-forever-kb/ai/item/4984.md) · Held In Off-hand Miscellaneous · req -
+- [Skull of Korrak](https://gblaku.github.io/wow-forever-kb/ai/item/18148.md) · Non-equippable Quest · req 1
+- [Skull of the Coldbringer](https://gblaku.github.io/wow-forever-kb/ai/item/10420.md) · Non-equippable Quest · req -
+- [Skull Ring](https://gblaku.github.io/wow-forever-kb/ai/item/3739.md) · Finger Miscellaneous · req -
+- [Skull Splitting Crossbow](https://gblaku.github.io/wow-forever-kb/ai/item/13039.md) · Ranged Crossbow · req 43
+- [Skull Wrapping Paper](https://gblaku.github.io/wow-forever-kb/ai/item/5047.md) · Non-equippable Other · req 40
+- [Skull-Shaped Geode](https://gblaku.github.io/wow-forever-kb/ai/item/208847.md) · Non-equippable Junk · req 1
+- [Skullance Shield](https://gblaku.github.io/wow-forever-kb/ai/item/13081.md) · Shield Shield · req 33
+- [Skullbasher](https://gblaku.github.io/wow-forever-kb/ai/item/269257.md) · Non-equippable Quest · req -
+- [Skullbreaker](https://gblaku.github.io/wow-forever-kb/ai/item/17039.md) · Main Hand One-Handed Mace · req -
+- [Skullchipper](https://gblaku.github.io/wow-forever-kb/ai/item/5626.md) · Two-Hand Two-Handed Axe · req -
+- [Skullcracking Mace](https://gblaku.github.io/wow-forever-kb/ai/item/18481.md) · Two-Hand Two-Handed Mace · req 55
+- [Skullcrusher Mace](https://gblaku.github.io/wow-forever-kb/ai/item/1608.md) · One-Hand One-Handed Mace · req 42
+- [Skullflame Shield](https://gblaku.github.io/wow-forever-kb/ai/item/1168.md) · Shield Shield · req 54
+- [Skullforge Reaver](https://gblaku.github.io/wow-forever-kb/ai/item/13361.md) · One-Hand One-Handed Sword · req 58
+- [Skullplate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9432.md) · Wrist Plate · req 40
+- [Skullsmoke Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14577.md) · Legs Cloth · req 56
+- [Skullspell Orb](https://gblaku.github.io/wow-forever-kb/ai/item/10708.md) · Held In Off-hand Miscellaneous · req -
+- [Skullsplitter](https://gblaku.github.io/wow-forever-kb/ai/item/9521.md) · Two-Hand Two-Handed Axe · req -
+- [Skullsplitter Coin](https://gblaku.github.io/wow-forever-kb/ai/item/19705.md) · Non-equippable Quest · req -
+- [Skullsplitter Fetish](https://gblaku.github.io/wow-forever-kb/ai/item/2466.md) · Non-equippable Quest · req -
+- [Skullsplitter Helm](https://gblaku.github.io/wow-forever-kb/ai/item/1624.md) · Head Mail · req 38
+- [Skullsplitter Tusk](https://gblaku.github.io/wow-forever-kb/ai/item/1524.md) · Non-equippable Quest · req -
+- [Skullstone Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/17003.md) · Main Hand One-Handed Mace · req -
+- [Skullthumper](https://gblaku.github.io/wow-forever-kb/ai/item/246164.md) · Main Hand One-Handed Mace · req -
+- [Skyborne Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/280449.md) · Tabard Miscellaneous · req -
+- [Skybreaker Bulwark](https://gblaku.github.io/wow-forever-kb/ai/item/263993.md) · Non-equippable Quest · req -
+- [Skycaller](https://gblaku.github.io/wow-forever-kb/ai/item/12984.md) · Ranged Wand · req 16
+- [Skycaller's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252522.md) · Waist Leather · req 30
+- [Skycaller's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252471.md) · Feet Leather · req 47
+- [Skycaller's Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252542.md) · Wrist Leather · req 45
+- [Skycaller's Leather Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252550.md) · Hands Leather · req 50
+- [Skycaller's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252529.md) · Hands Leather · req 35
+- [Skycaller's Leather Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/252532.md) · Feet Leather · req 40
+- [Skycaller's Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252537.md) · Shoulder Leather · req 42
+- [Skycaller's Leather Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/252476.md) · Waist Leather · req 50
+- [Skycaller's Mail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252589.md) · Waist Mail · req 50
+- [Skycaller's Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252563.md) · Feet Mail · req 40
+- [Skycaller's Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252571.md) · Wrist Mail · req 45
+- [Skycaller's Mail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252585.md) · Hands Mail · req 50
+- [Skycaller's Mail Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/252577.md) · Feet Mail · req 47
+- [Skycaller's Mail Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252567.md) · Shoulder Mail · req 42
+- [Skychain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/257272.md) · Waist Mail · req -
+- [Skyfury Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/20133.md) · Hands Mail · req -
+- [Skyfury Helm](https://gblaku.github.io/wow-forever-kb/ai/item/20134.md) · Head Mail · req -
+- [Skylord Plume](https://gblaku.github.io/wow-forever-kb/ai/item/19025.md) · Non-equippable Quest · req -
+- [Skyshroud Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/13170.md) · Legs Cloth · req 55
+- [Skysilk Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/257339.md) · Wrist Cloth · req -
+- [Skystriker Bow](https://gblaku.github.io/wow-forever-kb/ai/item/13020.md) · Ranged Bow · req 34
+- [Skywall Souffle](https://gblaku.github.io/wow-forever-kb/ai/item/263509.md) · Non-equippable Food & Drink · req 5
+- [Skywatcher's Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/257344.md) · Chest Leather · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

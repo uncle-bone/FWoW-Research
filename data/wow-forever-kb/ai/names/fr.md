@@ -1,0 +1,164 @@
+# Item names starting with FR
+
+Name · slot/type · required level
+
+- [Fractured Canine](https://gblaku.github.io/wow-forever-kb/ai/item/3299.md) · Non-equippable Junk · req -
+- [Fractured Elemental Bracer](https://gblaku.github.io/wow-forever-kb/ai/item/5448.md) · Non-equippable Junk · req -
+- [Fractured Elemental Shard](https://gblaku.github.io/wow-forever-kb/ai/item/11266.md) · Non-equippable Quest · req -
+- [Fractured Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/279450.md) · Non-equippable Other · req 40
+- [Fragile Sprite Darter Egg](https://gblaku.github.io/wow-forever-kb/ai/item/11471.md) · Non-equippable Quest · req -
+- [Fragment of Air](https://gblaku.github.io/wow-forever-kb/ai/item/220375.md) · Non-equippable Quest · req -
+- [Fragment of Earth](https://gblaku.github.io/wow-forever-kb/ai/item/221355.md) · Non-equippable Quest · req -
+- [Fragment of Fire](https://gblaku.github.io/wow-forever-kb/ai/item/221353.md) · Non-equippable Quest · req -
+- [Fragment of the Dragon's Eye](https://gblaku.github.io/wow-forever-kb/ai/item/16662.md) · Non-equippable Quest · req -
+- [Fragment of the Firelands](https://gblaku.github.io/wow-forever-kb/ai/item/277129.md) · Non-equippable Quest · req -
+- [Fragment of the Nightmare's Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/21146.md) · Non-equippable Quest · req -
+- [Fragment of the Nightmare's Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/21147.md) · Non-equippable Quest · req -
+- [Fragment of the Nightmare's Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/21148.md) · Non-equippable Quest · req -
+- [Fragment of the Nightmare's Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/21149.md) · Non-equippable Quest · req -
+- [Fragment of Water](https://gblaku.github.io/wow-forever-kb/ai/item/221354.md) · Non-equippable Quest · req -
+- [Fragments of Rok'Alim](https://gblaku.github.io/wow-forever-kb/ai/item/5844.md) · Non-equippable Quest · req -
+- [Frame of Atiesh](https://gblaku.github.io/wow-forever-kb/ai/item/22727.md) · Non-equippable Junk · req 60
+- [Francisca](https://gblaku.github.io/wow-forever-kb/ai/item/2530.md) · Main Hand One-Handed Axe · req 41
+- [Frayed Abomination Stitching](https://gblaku.github.io/wow-forever-kb/ai/item/12735.md) · Non-equippable Quest · req -
+- [Frayed Aranasi Silk](https://gblaku.github.io/wow-forever-kb/ai/item/229055.md) · Non-equippable Junk · req -
+- [Frayed Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3363.md) · Waist Cloth · req 1
+- [Frayed Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3365.md) · Wrist Cloth · req 1
+- [Frayed Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1376.md) · Back Cloth · req 1
+- [Frayed Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1377.md) · Hands Cloth · req 1
+- [Frayed Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1378.md) · Legs Cloth · req 1
+- [Frayed Robe](https://gblaku.github.io/wow-forever-kb/ai/item/1380.md) · Chest Cloth · req 1
+- [Frayed Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/1374.md) · Feet Cloth · req 1
+- [Frayed Wire](https://gblaku.github.io/wow-forever-kb/ai/item/250775.md) · Non-equippable Quest · req -
+- [Frazzlespark's Crate](https://gblaku.github.io/wow-forever-kb/ai/item/276066.md) · Non-equippable Quest · req 1
+- [Fredd's Head](https://gblaku.github.io/wow-forever-kb/ai/item/270332.md) · Non-equippable Other · req -
+- [Free Action Potion](https://gblaku.github.io/wow-forever-kb/ai/item/5634.md) · Non-equippable Potions · req 20
+- [Free Action Potion](https://gblaku.github.io/wow-forever-kb/ai/item/287976.md) · Non-equippable Potions · req 1
+- [Free Ticket Voucher](https://gblaku.github.io/wow-forever-kb/ai/item/19338.md) · Non-equippable Quest · req -
+- [Freebooter's Armband](https://gblaku.github.io/wow-forever-kb/ai/item/270100.md) · Wrist Leather · req -
+- [Freedom Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/263309.md) · Feet Leather · req -
+- [Freewind Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15858.md) · Hands Cloth · req -
+- [Freezing Band](https://gblaku.github.io/wow-forever-kb/ai/item/942.md) · Finger Miscellaneous · req 47
+- [Freezing Lich Robes](https://gblaku.github.io/wow-forever-kb/ai/item/14340.md) · Chest Cloth · req 57
+- [Freezing Shard](https://gblaku.github.io/wow-forever-kb/ai/item/10572.md) · Ranged Wand · req 34
+- [Frenzied Dragonflight Molt](https://gblaku.github.io/wow-forever-kb/ai/item/11228.md) · Non-equippable Junk · req -
+- [Frenzied Striker](https://gblaku.github.io/wow-forever-kb/ai/item/13056.md) · Two-Hand Polearm · req 51
+- [Frenzy Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250940.md) · Non-equippable Potions · req 25
+- [Fresh Apple](https://gblaku.github.io/wow-forever-kb/ai/item/271431.md) · Non-equippable Quest · req -
+- [Fresh Carcass](https://gblaku.github.io/wow-forever-kb/ai/item/5810.md) · Non-equippable Quest · req -
+- [Fresh Chum](https://gblaku.github.io/wow-forever-kb/ai/item/271657.md) · Non-equippable Quest · req -
+- [Fresh Gustberry Bread](https://gblaku.github.io/wow-forever-kb/ai/item/252028.md) · Non-equippable Food & Drink · req 1
+- [Fresh Holly](https://gblaku.github.io/wow-forever-kb/ai/item/21212.md) · Non-equippable Other · req 40
+- [Fresh Manure](https://gblaku.github.io/wow-forever-kb/ai/item/266156.md) · Non-equippable Quest · req -
+- [Fresh Pine Needles](https://gblaku.github.io/wow-forever-kb/ai/item/267337.md) · Non-equippable Quest · req -
+- [Fresh Zhevra Carcass](https://gblaku.github.io/wow-forever-kb/ai/item/10338.md) · Non-equippable Quest · req -
+- [Freshly Baked Bread](https://gblaku.github.io/wow-forever-kb/ai/item/4541.md) · Non-equippable Food & Drink · req 5
+- [Freshly Baked Pie](https://gblaku.github.io/wow-forever-kb/ai/item/22175.md) · Non-equippable Holiday · req -
+- [Freshly Picked Flowers](https://gblaku.github.io/wow-forever-kb/ai/item/22177.md) · Non-equippable Holiday · req -
+- [Freshly-Squeezed Lemonade](https://gblaku.github.io/wow-forever-kb/ai/item/23161.md) · Non-equippable Other · req 45
+- [Freshwater Snapper Bait](https://gblaku.github.io/wow-forever-kb/ai/item/210410.md) · Non-equippable Junk · req 1
+- [Freya's Sigil](https://gblaku.github.io/wow-forever-kb/ai/item/272028.md) · Non-equippable Quest · req -
+- [Friar's Robes of the Light](https://gblaku.github.io/wow-forever-kb/ai/item/16605.md) · Chest Cloth · req -
+- [Friendship Bracelet](https://gblaku.github.io/wow-forever-kb/ai/item/22260.md) · Non-equippable Other · req -
+- [Friendship Bread](https://gblaku.github.io/wow-forever-kb/ai/item/23160.md) · Non-equippable Food & Drink · req 45
+- [Frightalon](https://gblaku.github.io/wow-forever-kb/ai/item/14024.md) · One-Hand Dagger · req 56
+- [Frightmaw Hide](https://gblaku.github.io/wow-forever-kb/ai/item/22230.md) · Back Cloth · req -
+- [Frightskull Shaft](https://gblaku.github.io/wow-forever-kb/ai/item/14531.md) · Two-Hand Two-Handed Mace · req 54
+- [Frigid Ring](https://gblaku.github.io/wow-forever-kb/ai/item/18679.md) · Finger Miscellaneous · req 56
+- [Frilled Lichen](https://gblaku.github.io/wow-forever-kb/ai/item/249399.md) · Non-equippable Herb · req -
+- [Friz's Secret Stash](https://gblaku.github.io/wow-forever-kb/ai/item/268811.md) · Non-equippable Quest · req -
+- [Frog Leg Stew](https://gblaku.github.io/wow-forever-kb/ai/item/6807.md) · Non-equippable Food & Drink · req -
+- [From Arcanist to Archmage](https://gblaku.github.io/wow-forever-kb/ai/item/242267.md) · Non-equippable Other · req 1
+- [From the Desk of Lord Victor Nefarius](https://gblaku.github.io/wow-forever-kb/ai/item/21142.md) · Non-equippable Junk · req -
+- [Frontier Britches](https://gblaku.github.io/wow-forever-kb/ai/item/1436.md) · Legs Leather · req -
+- [Frost Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1216.md) · Wrist Cloth · req 28
+- [Frost Leather Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7377.md) · Back Cloth · req 31
+- [Frost Mantle of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/18170.md) · Non-equippable Quest · req -
+- [Frost Metal Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/4123.md) · Shoulder Mail · req -
+- [Frost Oil](https://gblaku.github.io/wow-forever-kb/ai/item/3829.md) · Non-equippable Other · req 30
+- [Frost Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/6050.md) · Non-equippable Potions · req 28
+- [Frost Ram](https://gblaku.github.io/wow-forever-kb/ai/item/13329.md) · Non-equippable Mount · req 60
+- [Frost Runed Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/19105.md) · Head Cloth · req 58
+- [Frost Shock and You](https://gblaku.github.io/wow-forever-kb/ai/item/18363.md) · Non-equippable Quest · req 54
+- [Frost Tiger Blade](https://gblaku.github.io/wow-forever-kb/ai/item/3854.md) · Two-Hand Two-Handed Sword · req 35
+- [Frost Vial](https://gblaku.github.io/wow-forever-kb/ai/item/5024.md) · Non-equippable Reagent · req -
+- [Frost's Whisper Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/281281.md) · Neck Miscellaneous · req -
+- [Frostbit Staff](https://gblaku.github.io/wow-forever-kb/ai/item/2067.md) · Two-Hand Staff · req 5
+- [Frostbite](https://gblaku.github.io/wow-forever-kb/ai/item/19103.md) · One-Hand One-Handed Axe · req 60
+- [Frostbite Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/14502.md) · Waist Leather · req 57
+- [Frostfall](https://gblaku.github.io/wow-forever-kb/ai/item/279393.md) · One-Hand One-Handed Sword · req -
+- [Frostfire Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22502.md) · Waist Cloth · req 60
+- [Frostfire Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/22503.md) · Wrist Cloth · req 60
+- [Frostfire Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/22498.md) · Head Cloth · req 60
+- [Frostfire Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/22501.md) · Hands Cloth · req 60
+- [Frostfire Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/22497.md) · Legs Cloth · req 60
+- [Frostfire Ring](https://gblaku.github.io/wow-forever-kb/ai/item/23062.md) · Finger Miscellaneous · req 60
+- [Frostfire Robe](https://gblaku.github.io/wow-forever-kb/ai/item/22496.md) · Chest Cloth · req 60
+- [Frostfire Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/22500.md) · Feet Cloth · req 60
+- [Frostfire Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/22499.md) · Shoulder Cloth · req 60
+- [Frostguard](https://gblaku.github.io/wow-forever-kb/ai/item/12797.md) · One-Hand One-Handed Sword · req 58
+- [Frosthowl's Footwarmers](https://gblaku.github.io/wow-forever-kb/ai/item/281322.md) · Feet Leather · req -
+- [Frostmane Chain Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2109.md) · Chest Mail · req 1
+- [Frostmane Club](https://gblaku.github.io/wow-forever-kb/ai/item/2259.md) · Main Hand One-Handed Mace · req 3
+- [Frostmane Hand Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2260.md) · Main Hand One-Handed Axe · req 4
+- [Frostmane Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2108.md) · Chest Leather · req 1
+- [Frostmane Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/3223.md) · Main Hand One-Handed Mace · req 6
+- [Frostmane Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/2258.md) · Main Hand One-Handed Sword · req 3
+- [Frostmane Staff](https://gblaku.github.io/wow-forever-kb/ai/item/2257.md) · Two-Hand Staff · req 5
+- [Frostmaul E'ko](https://gblaku.github.io/wow-forever-kb/ai/item/12436.md) · Non-equippable Quest · req -
+- [Frostmaul Shards](https://gblaku.github.io/wow-forever-kb/ai/item/12334.md) · Non-equippable Quest · req -
+- [Frostmaw's Mane](https://gblaku.github.io/wow-forever-kb/ai/item/5811.md) · Non-equippable Quest · req -
+- [Frostreaver Crown](https://gblaku.github.io/wow-forever-kb/ai/item/13127.md) · Head Mail · req 27
+- [Frostsaber Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15071.md) · Feet Leather · req 50
+- [Frostsaber E'ko](https://gblaku.github.io/wow-forever-kb/ai/item/12430.md) · Non-equippable Quest · req -
+- [Frostsaber Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15070.md) · Hands Leather · req 54
+- [Frostsaber Leather](https://gblaku.github.io/wow-forever-kb/ai/item/15422.md) · Non-equippable Leather · req -
+- [Frostsaber Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15069.md) · Legs Leather · req 52
+- [Frostsaber Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/15068.md) · Chest Leather · req 57
+- [Frostweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/13870.md) · Hands Cloth · req 47
+- [Frostweave Pants](https://gblaku.github.io/wow-forever-kb/ai/item/13871.md) · Legs Cloth · req 51
+- [Frostweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/13868.md) · Chest Cloth · req 46
+- [Frostweave Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/13869.md) · Chest Cloth · req 46
+- [Frostweaver Cape](https://gblaku.github.io/wow-forever-kb/ai/item/12968.md) · Back Cloth · req 58
+- [Frostwhisper's Embalming Fluid](https://gblaku.github.io/wow-forever-kb/ai/item/12736.md) · Non-equippable Quest · req -
+- [Frostwolf Advisor's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/19085.md) · Back Cloth · req 55
+- [Frostwolf Advisor's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/19096.md) · Neck Miscellaneous · req 55
+- [Frostwolf Assault Orders](https://gblaku.github.io/wow-forever-kb/ai/item/17442.md) · Non-equippable Quest · req -
+- [Frostwolf Banner](https://gblaku.github.io/wow-forever-kb/ai/item/17850.md) · Non-equippable Quest · req -
+- [Frostwolf Battle Standard](https://gblaku.github.io/wow-forever-kb/ai/item/19046.md) · Non-equippable Other · req -
+- [Frostwolf Battle Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/19031.md) · Tabard Miscellaneous · req -
+- [Frostwolf Cloth Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19090.md) · Waist Cloth · req 55
+- [Frostwolf Commander's Medal](https://gblaku.github.io/wow-forever-kb/ai/item/17504.md) · Non-equippable Quest · req -
+- [Frostwolf Hide](https://gblaku.github.io/wow-forever-kb/ai/item/17643.md) · Non-equippable Quest · req -
+- [Frostwolf Insignia Rank 1](https://gblaku.github.io/wow-forever-kb/ai/item/17690.md) · Trinket Miscellaneous · req -
+- [Frostwolf Insignia Rank 2](https://gblaku.github.io/wow-forever-kb/ai/item/17905.md) · Trinket Miscellaneous · req -
+- [Frostwolf Insignia Rank 3](https://gblaku.github.io/wow-forever-kb/ai/item/17906.md) · Trinket Miscellaneous · req -
+- [Frostwolf Insignia Rank 4](https://gblaku.github.io/wow-forever-kb/ai/item/17907.md) · Trinket Miscellaneous · req -
+- [Frostwolf Insignia Rank 5](https://gblaku.github.io/wow-forever-kb/ai/item/17908.md) · Trinket Miscellaneous · req -
+- [Frostwolf Insignia Rank 6](https://gblaku.github.io/wow-forever-kb/ai/item/17909.md) · Trinket Miscellaneous · req -
+- [Frostwolf Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19089.md) · Waist Leather · req 55
+- [Frostwolf Legionnaire's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/19083.md) · Back Cloth · req 55
+- [Frostwolf Legionnaire's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/19095.md) · Neck Miscellaneous · req 55
+- [Frostwolf Lieutenant's Medal](https://gblaku.github.io/wow-forever-kb/ai/item/17503.md) · Non-equippable Quest · req -
+- [Frostwolf Mail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19088.md) · Waist Mail · req 55
+- [Frostwolf Maps](https://gblaku.github.io/wow-forever-kb/ai/item/17822.md) · Non-equippable Quest · req -
+- [Frostwolf Muzzle](https://gblaku.github.io/wow-forever-kb/ai/item/17626.md) · Non-equippable Quest · req -
+- [Frostwolf Plate Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19087.md) · Waist Plate · req 55
+- [Frostwolf Soldier's Medal](https://gblaku.github.io/wow-forever-kb/ai/item/17502.md) · Non-equippable Quest · req -
+- [Frosty Lashling Bud](https://gblaku.github.io/wow-forever-kb/ai/item/249895.md) · Non-equippable Junk · req -
+- [Frothing Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254039.md) · Waist Cloth · req 40
+- [Frothing Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254097.md) · Hands Cloth · req 50
+- [Frothing Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/254023.md) · Hands Cloth · req 35
+- [Frothing Mug](https://gblaku.github.io/wow-forever-kb/ai/item/271822.md) · Non-equippable Quest · req -
+- [Frothing Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/254109.md) · Feet Cloth · req 50
+- [Frothing Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254003.md) · Feet Cloth · req 30
+- [Frothing Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254083.md) · Waist Cloth · req 47
+- [Frozen Ectoplasm](https://gblaku.github.io/wow-forever-kb/ai/item/21936.md) · Non-equippable Quest · req -
+- [Frozen Eggs](https://gblaku.github.io/wow-forever-kb/ai/item/13761.md) · Non-equippable Other · req -
+- [Frozen Heart of the Mountain](https://gblaku.github.io/wow-forever-kb/ai/item/249469.md) · Trinket Miscellaneous · req 50
+- [Frozen Rune](https://gblaku.github.io/wow-forever-kb/ai/item/22682.md) · Non-equippable Other · req 60
+- [Frozen Steel Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/19112.md) · Wrist Plate · req 58
+- [Fruit Platter](https://gblaku.github.io/wow-forever-kb/ai/item/278120.md) · Non-equippable Food & Drink · req 25
+- [Frying Pan](https://gblaku.github.io/wow-forever-kb/ai/item/280317.md) · Held In Off-hand Miscellaneous · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

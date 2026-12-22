@@ -1,0 +1,131 @@
+# Item names starting with Z
+
+Name · slot/type · required level
+
+- [Zaalanarr Sharp](https://gblaku.github.io/wow-forever-kb/ai/item/252023.md) · Non-equippable Food & Drink · req 1
+- [Zac's Head](https://gblaku.github.io/wow-forever-kb/ai/item/265751.md) · Non-equippable Quest · req -
+- [Zaeldarr's Head](https://gblaku.github.io/wow-forever-kb/ai/item/15785.md) · Non-equippable Quest · req -
+- [Zalazane's Head](https://gblaku.github.io/wow-forever-kb/ai/item/4866.md) · Non-equippable Quest · req -
+- [Zamah's Note](https://gblaku.github.io/wow-forever-kb/ai/item/5628.md) · Non-equippable Quest · req -
+- [Zandalar Augur's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19829.md) · Waist Mail · req -
+- [Zandalar Augur's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/19830.md) · Wrist Mail · req -
+- [Zandalar Augur's Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/19828.md) · Chest Mail · req -
+- [Zandalar Confessor's Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/19842.md) · Waist Cloth · req -
+- [Zandalar Confessor's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/19841.md) · Shoulder Cloth · req -
+- [Zandalar Confessor's Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/19843.md) · Wrist Cloth · req -
+- [Zandalar Demoniac's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/19849.md) · Shoulder Cloth · req -
+- [Zandalar Demoniac's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/20033.md) · Chest Cloth · req -
+- [Zandalar Demoniac's Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/19848.md) · Wrist Cloth · req -
+- [Zandalar Freethinker's Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/19827.md) · Wrist Plate · req -
+- [Zandalar Freethinker's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19826.md) · Waist Plate · req -
+- [Zandalar Freethinker's Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/19825.md) · Chest Plate · req -
+- [Zandalar Haruspex's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19839.md) · Waist Leather · req -
+- [Zandalar Haruspex's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/19840.md) · Wrist Leather · req -
+- [Zandalar Haruspex's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/19838.md) · Chest Leather · req -
+- [Zandalar Honor Token](https://gblaku.github.io/wow-forever-kb/ai/item/19858.md) · Non-equippable Quest · req -
+- [Zandalar Illusionist's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/19845.md) · Shoulder Cloth · req -
+- [Zandalar Illusionist's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/20034.md) · Chest Cloth · req -
+- [Zandalar Illusionist's Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/19846.md) · Wrist Cloth · req -
+- [Zandalar Madcap's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/19836.md) · Wrist Leather · req -
+- [Zandalar Madcap's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/19835.md) · Shoulder Leather · req -
+- [Zandalar Madcap's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/19834.md) · Chest Leather · req -
+- [Zandalar Predator's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19832.md) · Waist Mail · req -
+- [Zandalar Predator's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/19833.md) · Wrist Mail · req -
+- [Zandalar Predator's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/19831.md) · Shoulder Mail · req -
+- [Zandalar Signet of Might](https://gblaku.github.io/wow-forever-kb/ai/item/20077.md) · Non-equippable Quest · req -
+- [Zandalar Signet of Mojo](https://gblaku.github.io/wow-forever-kb/ai/item/20076.md) · Non-equippable Quest · req -
+- [Zandalar Signet of Serenity](https://gblaku.github.io/wow-forever-kb/ai/item/20078.md) · Non-equippable Quest · req -
+- [Zandalar Vindicator's Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/19824.md) · Wrist Plate · req -
+- [Zandalar Vindicator's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19823.md) · Waist Plate · req -
+- [Zandalar Vindicator's Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/19822.md) · Chest Plate · req -
+- [Zandalarian Hero Badge](https://gblaku.github.io/wow-forever-kb/ai/item/19948.md) · Trinket Miscellaneous · req -
+- [Zandalarian Hero Charm](https://gblaku.github.io/wow-forever-kb/ai/item/19950.md) · Trinket Miscellaneous · req -
+- [Zandalarian Hero Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/19949.md) · Trinket Miscellaneous · req -
+- [Zandalarian Shadow Mastery Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/19617.md) · Neck Miscellaneous · req -
+- [Zandalarian Shadow Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/19614.md) · Neck Miscellaneous · req -
+- [Zandalarian Shadow Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/19615.md) · Neck Miscellaneous · req -
+- [Zandalarian Shadow Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/19616.md) · Neck Miscellaneous · req -
+- [Zanzil's Band](https://gblaku.github.io/wow-forever-kb/ai/item/19905.md) · Finger Miscellaneous · req 60
+- [Zanzil's Mixture](https://gblaku.github.io/wow-forever-kb/ai/item/4016.md) · Non-equippable Quest · req -
+- [Zanzil's Seal](https://gblaku.github.io/wow-forever-kb/ai/item/19893.md) · Finger Miscellaneous · req 60
+- [Zargh's Meats](https://gblaku.github.io/wow-forever-kb/ai/item/16306.md) · Non-equippable Quest · req -
+- [Zarla Ober's Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286302.md) · Non-equippable Junk · req -
+- [Zarla's Journal](https://gblaku.github.io/wow-forever-kb/ai/item/276890.md) · Non-equippable Quest · req 1
+- [Zayus's Exorcism Censer](https://gblaku.github.io/wow-forever-kb/ai/item/276614.md) · Non-equippable Quest · req -
+- [Zealot Blade](https://gblaku.github.io/wow-forever-kb/ai/item/13033.md) · One-Hand One-Handed Sword · req 29
+- [Zealot's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/17043.md) · Chest Cloth · req -
+- [Zealous Shadowshard Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/17772.md) · Neck Miscellaneous · req -
+- [Zephrali Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/277093.md) · Wrist Leather · req 9
+- [Zephrali Belt](https://gblaku.github.io/wow-forever-kb/ai/item/277089.md) · Waist Leather · req 9
+- [Zephrali Blade](https://gblaku.github.io/wow-forever-kb/ai/item/277105.md) · One-Hand One-Handed Sword · req 9
+- [Zephrali Bludgeon](https://gblaku.github.io/wow-forever-kb/ai/item/277107.md) · One-Hand One-Handed Mace · req 9
+- [Zephrali Boots](https://gblaku.github.io/wow-forever-kb/ai/item/277091.md) · Feet Leather · req 9
+- [Zephrali Bow](https://gblaku.github.io/wow-forever-kb/ai/item/277110.md) · Ranged Bow · req 9
+- [Zephrali Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/277087.md) · Wrist Leather · req 9
+- [Zephrali Chain](https://gblaku.github.io/wow-forever-kb/ai/item/277083.md) · Waist Mail · req 9
+- [Zephrali Chainmail](https://gblaku.github.io/wow-forever-kb/ai/item/277080.md) · Chest Mail · req 9
+- [Zephrali Cord](https://gblaku.github.io/wow-forever-kb/ai/item/277101.md) · Waist Cloth · req 9
+- [Zephrali Crossbow](https://gblaku.github.io/wow-forever-kb/ai/item/277111.md) · Ranged Crossbow · req 9
+- [Zephrali Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/277099.md) · Wrist Cloth · req 9
+- [Zephrali Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/277097.md) · Feet Leather · req 9
+- [Zephrali Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/277082.md) · Hands Mail · req 9
+- [Zephrali Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/277088.md) · Hands Leather · req 9
+- [Zephrali Greatstaff](https://gblaku.github.io/wow-forever-kb/ai/item/277109.md) · Two-Hand Staff · req 9
+- [Zephrali Greatsword](https://gblaku.github.io/wow-forever-kb/ai/item/277104.md) · Two-Hand Two-Handed Sword · req 9
+- [Zephrali Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/277085.md) · Feet Mail · req 9
+- [Zephrali Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/277100.md) · Hands Cloth · req 9
+- [Zephrali Harness](https://gblaku.github.io/wow-forever-kb/ai/item/277086.md) · Chest Leather · req 9
+- [Zephrali Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/277092.md) · Chest Leather · req 9
+- [Zephrali Knife](https://gblaku.github.io/wow-forever-kb/ai/item/277108.md) · One-Hand Dagger · req 9
+- [Zephrali Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/277102.md) · Legs Cloth · req 9
+- [Zephrali Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/277084.md) · Legs Mail · req 9
+- [Zephrali Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/277094.md) · Hands Leather · req 9
+- [Zephrali Pants](https://gblaku.github.io/wow-forever-kb/ai/item/277096.md) · Legs Leather · req 9
+- [Zephrali Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/277103.md) · Feet Cloth · req 9
+- [Zephrali Smasher](https://gblaku.github.io/wow-forever-kb/ai/item/277106.md) · Two-Hand Two-Handed Mace · req 9
+- [Zephrali Strap](https://gblaku.github.io/wow-forever-kb/ai/item/277095.md) · Waist Leather · req 9
+- [Zephrali Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/277090.md) · Legs Leather · req 9
+- [Zephrali Vest](https://gblaku.github.io/wow-forever-kb/ai/item/277098.md) · Chest Cloth · req 9
+- [Zephrali Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/277081.md) · Wrist Mail · req 9
+- [Zephyr Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/18677.md) · Back Cloth · req 56
+- [Zephyrseed](https://gblaku.github.io/wow-forever-kb/ai/item/257128.md) · Non-equippable Quest · req 5
+- [Zergling Leash](https://gblaku.github.io/wow-forever-kb/ai/item/13582.md) · Non-equippable Junk · req -
+- [Zergling Leash](https://gblaku.github.io/wow-forever-kb/ai/item/281167.md) · Non-equippable Junk · req -
+- [Zesty Clam Meat](https://gblaku.github.io/wow-forever-kb/ai/item/7974.md) · Non-equippable Cooking · req -
+- [Zhevra Hooves](https://gblaku.github.io/wow-forever-kb/ai/item/5086.md) · Non-equippable Quest · req -
+- [Zhovur Axe](https://gblaku.github.io/wow-forever-kb/ai/item/5318.md) · Two-Hand Two-Handed Axe · req -
+- [Ziata'jai Trophy](https://gblaku.github.io/wow-forever-kb/ai/item/3907.md) · Non-equippable Quest · req -
+- [Zigris' Footlocker](https://gblaku.github.io/wow-forever-kb/ai/item/22233.md) · Bag Bag · req -
+- [Zila Amanemodas](https://gblaku.github.io/wow-forever-kb/ai/item/232652.md) · Non-equippable Key · req -
+- [Zin'rokh, Destroyer of Worlds](https://gblaku.github.io/wow-forever-kb/ai/item/19854.md) · Two-Hand Two-Handed Sword · req 60
+- [Zinfizzlex's Portable Shredder Unit](https://gblaku.github.io/wow-forever-kb/ai/item/17384.md) · Non-equippable Quest · req -
+- [Zinfizzlex's Portable Shredder Unit](https://gblaku.github.io/wow-forever-kb/ai/item/17410.md) · Non-equippable Quest · req -
+- [Zinge's Purchase Order](https://gblaku.github.io/wow-forever-kb/ai/item/8525.md) · Non-equippable Quest · req -
+- [Zircon Band](https://gblaku.github.io/wow-forever-kb/ai/item/11967.md) · Finger Miscellaneous · req 18
+- [Zizplink's Grocery List](https://gblaku.github.io/wow-forever-kb/ai/item/276101.md) · Non-equippable Junk · req -
+- [Zodiac Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7106.md) · Hands Cloth · req -
+- [Zombie Skin Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3439.md) · Feet Leather · req -
+- [Zombie Skin Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3435.md) · Wrist Leather · req -
+- [Zombie Skin Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/3272.md) · Legs Leather · req -
+- [Zorbin's Mega-Slicer](https://gblaku.github.io/wow-forever-kb/ai/item/19040.md) · One-Hand One-Handed Sword · req -
+- [Zorbin's Ultra-Shrinker](https://gblaku.github.io/wow-forever-kb/ai/item/18904.md) · Non-equippable Quest · req -
+- [Zorbin's Water Resistant Hat](https://gblaku.github.io/wow-forever-kb/ai/item/19039.md) · Head Leather · req -
+- [Zraedus's Brew](https://gblaku.github.io/wow-forever-kb/ai/item/6089.md) · Non-equippable Quest · req -
+- [Zukk'ash Carapace](https://gblaku.github.io/wow-forever-kb/ai/item/18961.md) · Non-equippable Quest · req -
+- [Zukk'ash Resin](https://gblaku.github.io/wow-forever-kb/ai/item/221361.md) · Non-equippable Quest · req -
+- [Zul'Mamwe Trophy](https://gblaku.github.io/wow-forever-kb/ai/item/3908.md) · Non-equippable Quest · req -
+- [Zulian Ceremonial Staff](https://gblaku.github.io/wow-forever-kb/ai/item/20258.md) · Two-Hand Staff · req 60
+- [Zulian Coin](https://gblaku.github.io/wow-forever-kb/ai/item/19698.md) · Non-equippable Quest · req -
+- [Zulian Defender](https://gblaku.github.io/wow-forever-kb/ai/item/19915.md) · Shield Shield · req 60
+- [Zulian Hacker](https://gblaku.github.io/wow-forever-kb/ai/item/19921.md) · One-Hand One-Handed Axe · req 60
+- [Zulian Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/22720.md) · Head Cloth · req 60
+- [Zulian Mudskunk](https://gblaku.github.io/wow-forever-kb/ai/item/19975.md) · Non-equippable Quest · req -
+- [Zulian Scepter of Rites](https://gblaku.github.io/wow-forever-kb/ai/item/22713.md) · One-Hand One-Handed Mace · req 60
+- [Zulian Slicer](https://gblaku.github.io/wow-forever-kb/ai/item/19901.md) · One-Hand One-Handed Sword · req 60
+- [Zulian Stone Axe](https://gblaku.github.io/wow-forever-kb/ai/item/19900.md) · Two-Hand Two-Handed Axe · req 60
+- [Zulian Tigerhide Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/19907.md) · Back Cloth · req 60
+- [Zum'rah's Head](https://gblaku.github.io/wow-forever-kb/ai/item/277112.md) · Non-equippable Quest · req -
+- [Zum'rah's Vexing Cane](https://gblaku.github.io/wow-forever-kb/ai/item/18082.md) · Two-Hand Staff · req 42
+- [Zweihander](https://gblaku.github.io/wow-forever-kb/ai/item/2529.md) · Two-Hand Two-Handed Sword · req 41
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

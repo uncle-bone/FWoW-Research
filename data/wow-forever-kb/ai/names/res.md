@@ -1,0 +1,96 @@
+# Item names starting with RES
+
+Name · slot/type · required level
+
+- [Resaan's Heirloom](https://gblaku.github.io/wow-forever-kb/ai/item/266434.md) · Non-equippable Quest · req -
+- [Research Equipment](https://gblaku.github.io/wow-forever-kb/ai/item/11112.md) · Non-equippable Quest · req -
+- [Researcher's Night Light](https://gblaku.github.io/wow-forever-kb/ai/item/277260.md) · Held In Off-hand Miscellaneous · req 40
+- [Resilience of the Scourge](https://gblaku.github.io/wow-forever-kb/ai/item/23547.md) · Non-equippable Quest · req 60
+- [Resilient Bands](https://gblaku.github.io/wow-forever-kb/ai/item/14402.md) · Wrist Cloth · req 24
+- [Resilient Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14399.md) · Feet Cloth · req 26
+- [Resilient Cap](https://gblaku.github.io/wow-forever-kb/ai/item/14401.md) · Head Cloth · req 28
+- [Resilient Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14400.md) · Back Cloth · req 24
+- [Resilient Cord](https://gblaku.github.io/wow-forever-kb/ai/item/14406.md) · Waist Cloth · req 25
+- [Resilient Handgrips](https://gblaku.github.io/wow-forever-kb/ai/item/14403.md) · Hands Cloth · req 26
+- [Resilient Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14404.md) · Legs Cloth · req 28
+- [Resilient Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14397.md) · Shoulder Cloth · req 27
+- [Resilient Poncho](https://gblaku.github.io/wow-forever-kb/ai/item/3561.md) · Back Cloth · req -
+- [Resilient Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14405.md) · Chest Cloth · req 28
+- [Resilient Sinew](https://gblaku.github.io/wow-forever-kb/ai/item/9591.md) · Non-equippable Quest · req -
+- [Resilient Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/14398.md) · Chest Cloth · req 28
+- [Resolute Epiphany](https://gblaku.github.io/wow-forever-kb/ai/item/221488.md) · Non-equippable Other · req 1
+- [Resonating Skull](https://gblaku.github.io/wow-forever-kb/ai/item/13155.md) · Non-equippable Other · req -
+- [Resonite Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/16581.md) · Non-equippable Quest · req -
+- [Resplendent Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14327.md) · Waist Cloth · req 53
+- [Resplendent Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14319.md) · Feet Cloth · req 54
+- [Resplendent Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/14320.md) · Wrist Cloth · req 52
+- [Resplendent Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/14322.md) · Head Cloth · req 57
+- [Resplendent Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14321.md) · Back Cloth · req 50
+- [Resplendent Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/14325.md) · Shoulder Cloth · req 56
+- [Resplendent Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14323.md) · Hands Cloth · req 55
+- [Resplendent Guardian](https://gblaku.github.io/wow-forever-kb/ai/item/7787.md) · Shield Shield · req 26
+- [Resplendent Orb](https://gblaku.github.io/wow-forever-kb/ai/item/15988.md) · Held In Off-hand Miscellaneous · req 58
+- [Resplendent Robes](https://gblaku.github.io/wow-forever-kb/ai/item/14326.md) · Chest Cloth · req 58
+- [Resplendent Sarong](https://gblaku.github.io/wow-forever-kb/ai/item/14324.md) · Legs Cloth · req 55
+- [Resplendent Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/14318.md) · Chest Cloth · req 58
+- [Restabilization Cog](https://gblaku.github.io/wow-forever-kb/ai/item/3083.md) · Non-equippable Quest · req -
+- [Restorative Bread](https://gblaku.github.io/wow-forever-kb/ai/item/282018.md) · Non-equippable Food & Drink · req 1
+- [Restorative Potion](https://gblaku.github.io/wow-forever-kb/ai/item/9030.md) · Non-equippable Potions · req 32
+- [Restored Basher](https://gblaku.github.io/wow-forever-kb/ai/item/281723.md) · One-Hand One-Handed Mace · req 1
+- [Restored Bauble](https://gblaku.github.io/wow-forever-kb/ai/item/281730.md) · Held In Off-hand Miscellaneous · req 1
+- [Restored Bow](https://gblaku.github.io/wow-forever-kb/ai/item/281732.md) · Ranged Bow · req 1
+- [Restored Brown Leather Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/282016.md) · Bag Bag · req -
+- [Restored Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/281731.md) · Shield Shield · req 1
+- [Restored Chopper](https://gblaku.github.io/wow-forever-kb/ai/item/281720.md) · One-Hand One-Handed Axe · req 1
+- [Restored Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/281721.md) · Two-Hand Two-Handed Axe · req 1
+- [Restored Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/281717.md) · Back Cloth · req 1
+- [Restored Cloth Belt](https://gblaku.github.io/wow-forever-kb/ai/item/281690.md) · Waist Cloth · req 1
+- [Restored Cloth Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/281688.md) · Wrist Cloth · req 1
+- [Restored Cloth Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/281689.md) · Hands Cloth · req 1
+- [Restored Cloth Helm](https://gblaku.github.io/wow-forever-kb/ai/item/281685.md) · Head Cloth · req 1
+- [Restored Cloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/281691.md) · Legs Cloth · req 1
+- [Restored Cloth Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/281692.md) · Feet Cloth · req 1
+- [Restored Cloth Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/281686.md) · Shoulder Cloth · req 1
+- [Restored Cloth Vest](https://gblaku.github.io/wow-forever-kb/ai/item/281687.md) · Chest Cloth · req 1
+- [Restored Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/281722.md) · One-Hand Dagger · req 1
+- [Restored Greatstaff](https://gblaku.github.io/wow-forever-kb/ai/item/281727.md) · Two-Hand Staff · req 1
+- [Restored Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/282011.md) · Non-equippable Potions · req 1
+- [Restored Heavy Brown Bag](https://gblaku.github.io/wow-forever-kb/ai/item/282017.md) · Bag Bag · req -
+- [Restored Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/281700.md) · Feet Leather · req 1
+- [Restored Leather Chaps](https://gblaku.github.io/wow-forever-kb/ai/item/281699.md) · Legs Leather · req 1
+- [Restored Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/281697.md) · Hands Leather · req 1
+- [Restored Leather Hood](https://gblaku.github.io/wow-forever-kb/ai/item/281693.md) · Head Leather · req 1
+- [Restored Leather Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/281694.md) · Shoulder Leather · req 1
+- [Restored Leather Strap](https://gblaku.github.io/wow-forever-kb/ai/item/281698.md) · Waist Leather · req 1
+- [Restored Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/281695.md) · Chest Leather · req 1
+- [Restored Leather Wristcuffs](https://gblaku.github.io/wow-forever-kb/ai/item/281696.md) · Wrist Leather · req 1
+- [Restored Longsword](https://gblaku.github.io/wow-forever-kb/ai/item/281729.md) · Two-Hand Two-Handed Sword · req 1
+- [Restored Mail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/281706.md) · Waist Mail · req 1
+- [Restored Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/281708.md) · Feet Mail · req 1
+- [Restored Mail Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/281703.md) · Chest Mail · req 1
+- [Restored Mail Clasps](https://gblaku.github.io/wow-forever-kb/ai/item/281705.md) · Hands Mail · req 1
+- [Restored Mail Coif](https://gblaku.github.io/wow-forever-kb/ai/item/281701.md) · Head Mail · req 1
+- [Restored Mail Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/281707.md) · Legs Mail · req 1
+- [Restored Mail Shoulderguards](https://gblaku.github.io/wow-forever-kb/ai/item/281702.md) · Shoulder Mail · req 1
+- [Restored Mail Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/281704.md) · Wrist Mail · req 1
+- [Restored Mana Potion](https://gblaku.github.io/wow-forever-kb/ai/item/282013.md) · Non-equippable Potions · req 1
+- [Restored Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/281719.md) · Neck Miscellaneous · req 1
+- [Restored Plate Belt](https://gblaku.github.io/wow-forever-kb/ai/item/281714.md) · Waist Plate · req 1
+- [Restored Plate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/281716.md) · Feet Plate · req 1
+- [Restored Plate Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/281711.md) · Chest Plate · req 1
+- [Restored Plate Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/281713.md) · Hands Plate · req 1
+- [Restored Plate Helm](https://gblaku.github.io/wow-forever-kb/ai/item/281709.md) · Head Plate · req 1
+- [Restored Plate Legs](https://gblaku.github.io/wow-forever-kb/ai/item/281715.md) · Legs Plate · req 1
+- [Restored Plate Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/281710.md) · Shoulder Plate · req 1
+- [Restored Plate Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/281712.md) · Wrist Plate · req 1
+- [Restored Ring](https://gblaku.github.io/wow-forever-kb/ai/item/281718.md) · Finger Miscellaneous · req 1
+- [Restored Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/281728.md) · One-Hand One-Handed Sword · req 1
+- [Restored Small Brown Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/282015.md) · Bag Bag · req -
+- [Restored Smasher](https://gblaku.github.io/wow-forever-kb/ai/item/281724.md) · Two-Hand Two-Handed Mace · req 1
+- [Restored Spear](https://gblaku.github.io/wow-forever-kb/ai/item/281725.md) · Two-Hand Polearm · req 1
+- [Restored Twilight Tablet](https://gblaku.github.io/wow-forever-kb/ai/item/20401.md) · Non-equippable Quest · req -
+- [Restored Wand](https://gblaku.github.io/wow-forever-kb/ai/item/281733.md) · Ranged Wand · req 1
+- [Restoring Balm](https://gblaku.github.io/wow-forever-kb/ai/item/1970.md) · Non-equippable Other · req -
+- [Resurgence Rod](https://gblaku.github.io/wow-forever-kb/ai/item/17743.md) · Two-Hand Staff · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

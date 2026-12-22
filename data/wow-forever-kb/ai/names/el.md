@@ -1,0 +1,176 @@
+# Item names starting with EL
+
+Name · slot/type · required level
+
+- [Elaadrin Evengale's Silver Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286328.md) · Non-equippable Junk · req -
+- [Elaborate Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/6620.md) · Non-equippable Quest · req -
+- [Elaren's Ritual Notes](https://gblaku.github.io/wow-forever-kb/ai/item/267309.md) · Non-equippable Quest · req -
+- [Elastic Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/1183.md) · Wrist Cloth · req -
+- [Eldarath Relic](https://gblaku.github.io/wow-forever-kb/ai/item/280608.md) · Non-equippable Quest · req 1
+- [Eldarathian Tome of Summoning Vol. 1](https://gblaku.github.io/wow-forever-kb/ai/item/13149.md) · Non-equippable Other · req -
+- [Elder Crocolisk Skin](https://gblaku.github.io/wow-forever-kb/ai/item/4105.md) · Non-equippable Quest · req -
+- [Elder Magus Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/18397.md) · Neck Miscellaneous · req 56
+- [Elder Raptor Feathers](https://gblaku.github.io/wow-forever-kb/ai/item/20015.md) · Non-equippable Junk · req -
+- [Elder Wizard's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/13013.md) · Shoulder Cloth · req 51
+- [Elder's Amber Stave](https://gblaku.github.io/wow-forever-kb/ai/item/7609.md) · Held In Off-hand Miscellaneous · req 30
+- [Elder's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7354.md) · Feet Cloth · req 28
+- [Elder's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7355.md) · Wrist Cloth · req 26
+- [Elder's Cane](https://gblaku.github.io/wow-forever-kb/ai/item/5776.md) · Two-Hand Staff · req -
+- [Elder's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7356.md) · Back Cloth · req 25
+- [Elder's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7366.md) · Hands Cloth · req 27
+- [Elder's Hat](https://gblaku.github.io/wow-forever-kb/ai/item/7357.md) · Head Cloth · req 29
+- [Elder's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/7367.md) · Shoulder Cloth · req 28
+- [Elder's Moonstone](https://gblaku.github.io/wow-forever-kb/ai/item/21745.md) · Non-equippable Other · req -
+- [Elder's Padded Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7353.md) · Chest Cloth · req 30
+- [Elder's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/7368.md) · Legs Cloth · req 29
+- [Elder's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/7369.md) · Chest Cloth · req 30
+- [Elder's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/7370.md) · Waist Cloth · req 26
+- [Elder's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/263332.md) · Chest Cloth · req -
+- [Elderberry Pie](https://gblaku.github.io/wow-forever-kb/ai/item/23435.md) · Non-equippable Other · req 1
+- [Elders' Square Postbox Key](https://gblaku.github.io/wow-forever-kb/ai/item/13305.md) · Non-equippable Key · req -
+- [Elderwild Construction Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/281586.md) · Main Hand One-Handed Mace · req 1
+- [Elderwild Pants](https://gblaku.github.io/wow-forever-kb/ai/item/279254.md) · Legs Leather · req 60
+- [Elderwild Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/279252.md) · Waist Leather · req 60
+- [Eldritch Reinforced Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/18380.md) · Legs Plate · req 57
+- [Eldritch Shackles](https://gblaku.github.io/wow-forever-kb/ai/item/4473.md) · Non-equippable Quest · req -
+- [Electrified Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/19100.md) · One-Hand Dagger · req 60
+- [Electrocutioner Lagnut](https://gblaku.github.io/wow-forever-kb/ai/item/9447.md) · Finger Miscellaneous · req 29
+- [Electrocutioner Leg](https://gblaku.github.io/wow-forever-kb/ai/item/9446.md) · Main Hand One-Handed Sword · req 29
+- [Electromagnetic Gigaflux Reactivator](https://gblaku.github.io/wow-forever-kb/ai/item/9492.md) · Head Cloth · req 32
+- [Electropeller](https://gblaku.github.io/wow-forever-kb/ai/item/6718.md) · Non-equippable Quest · req -
+- [Elegant Belt](https://gblaku.github.io/wow-forever-kb/ai/item/10216.md) · Waist Cloth · req 53
+- [Elegant Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10211.md) · Feet Cloth · req 54
+- [Elegant Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10213.md) · Wrist Cloth · req 53
+- [Elegant Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/10219.md) · Head Cloth · req 55
+- [Elegant Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/10212.md) · Back Cloth · req 52
+- [Elegant Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/263425.md) · Wrist Cloth · req -
+- [Elegant Dress](https://gblaku.github.io/wow-forever-kb/ai/item/19028.md) · Chest Cosmetic · req -
+- [Elegant Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10214.md) · Hands Cloth · req 54
+- [Elegant Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10217.md) · Legs Cloth · req 56
+- [Elegant Letter](https://gblaku.github.io/wow-forever-kb/ai/item/17126.md) · Non-equippable Quest · req 24
+- [Elegant Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/10210.md) · Shoulder Cloth · req 55
+- [Elegant Robes](https://gblaku.github.io/wow-forever-kb/ai/item/10215.md) · Chest Cloth · req 57
+- [Elegant Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/15940.md) · Held In Off-hand Miscellaneous · req 57
+- [Elegant Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/5321.md) · One-Hand One-Handed Sword · req -
+- [Elegant Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/10218.md) · Chest Cloth · req 57
+- [Elegant Writing Tool](https://gblaku.github.io/wow-forever-kb/ai/item/11420.md) · Non-equippable Junk · req -
+- [Elemental Air](https://gblaku.github.io/wow-forever-kb/ai/item/7069.md) · Non-equippable Elemental · req -
+- [Elemental Attractor](https://gblaku.github.io/wow-forever-kb/ai/item/281371.md) · Non-equippable Other · req -
+- [Elemental Attuned Blade](https://gblaku.github.io/wow-forever-kb/ai/item/20698.md) · Main Hand One-Handed Sword · req 58
+- [Elemental Circle](https://gblaku.github.io/wow-forever-kb/ai/item/17001.md) · Finger Miscellaneous · req -
+- [Elemental Core](https://gblaku.github.io/wow-forever-kb/ai/item/209058.md) · Non-equippable Junk · req 1
+- [Elemental Earth](https://gblaku.github.io/wow-forever-kb/ai/item/7067.md) · Non-equippable Elemental · req -
+- [Elemental Ember](https://gblaku.github.io/wow-forever-kb/ai/item/18672.md) · Held In Off-hand Miscellaneous · req 54
+- [Elemental Essence](https://gblaku.github.io/wow-forever-kb/ai/item/220510.md) · Non-equippable Quest · req 1
+- [Elemental Fire](https://gblaku.github.io/wow-forever-kb/ai/item/7068.md) · Non-equippable Elemental · req -
+- [Elemental Flux](https://gblaku.github.io/wow-forever-kb/ai/item/18567.md) · Non-equippable Metal & Stone · req -
+- [Elemental Focus Band](https://gblaku.github.io/wow-forever-kb/ai/item/20682.md) · Finger Miscellaneous · req 60
+- [Elemental Mage Staff](https://gblaku.github.io/wow-forever-kb/ai/item/944.md) · Two-Hand Staff · req 56
+- [Elemental Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/18529.md) · Waist Plate · req 56
+- [Elemental Raiment](https://gblaku.github.io/wow-forever-kb/ai/item/9434.md) · Chest Cloth · req 36
+- [Elemental Rockridge Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/17711.md) · Legs Plate · req 49
+- [Elemental Salve](https://gblaku.github.io/wow-forever-kb/ai/item/213558.md) · Non-equippable Quest · req 1
+- [Elemental Shard Sample](https://gblaku.github.io/wow-forever-kb/ai/item/11267.md) · Non-equippable Quest · req -
+- [Elemental Sharpening Stone](https://gblaku.github.io/wow-forever-kb/ai/item/18262.md) · Non-equippable Other · req 50
+- [Elemental Sharpening Stone](https://gblaku.github.io/wow-forever-kb/ai/item/287980.md) · Non-equippable Other · req 1
+- [Elemental Water](https://gblaku.github.io/wow-forever-kb/ai/item/7070.md) · Non-equippable Elemental · req -
+- [Elementalist's Guard](https://gblaku.github.io/wow-forever-kb/ai/item/280696.md) · Shield Shield · req 1
+- [Elementals Deck](https://gblaku.github.io/wow-forever-kb/ai/item/19267.md) · Non-equippable Quest · req 1
+- [Elementals Deck](https://gblaku.github.io/wow-forever-kb/ai/item/235276.md) · Non-equippable Junk · req 1
+- [Elementium Bar](https://gblaku.github.io/wow-forever-kb/ai/item/17771.md) · Non-equippable Metal & Stone · req -
+- [Elementium Ore](https://gblaku.github.io/wow-forever-kb/ai/item/18562.md) · Non-equippable Metal & Stone · req -
+- [Elementium Reinforced Bulwark](https://gblaku.github.io/wow-forever-kb/ai/item/19349.md) · Shield Shield · req 60
+- [Elementium Threaded Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/19386.md) · Back Cloth · req 60
+- [Elite Peacekeeper's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/257342.md) · Legs Mail · req -
+- [Elite Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/4835.md) · Shoulder Mail · req 25
+- [Elixir of Agility](https://gblaku.github.io/wow-forever-kb/ai/item/8949.md) · Non-equippable Elixirs · req 27
+- [Elixir of Brute Force](https://gblaku.github.io/wow-forever-kb/ai/item/13453.md) · Non-equippable Elixirs · req 45
+- [Elixir of Coalesced Regret](https://gblaku.github.io/wow-forever-kb/ai/item/210708.md) · Non-equippable Other · req 20
+- [Elixir of Cunning](https://gblaku.github.io/wow-forever-kb/ai/item/250328.md) · Non-equippable Elixirs · req 55
+- [Elixir of Defense](https://gblaku.github.io/wow-forever-kb/ai/item/8951.md) · Non-equippable Elixirs · req 29
+- [Elixir of Endless Experience](https://gblaku.github.io/wow-forever-kb/ai/item/289334.md) · Non-equippable Elixirs · req 1
+- [Elixir of Endless Growth](https://gblaku.github.io/wow-forever-kb/ai/item/289329.md) · Non-equippable Elixirs · req 1
+- [Elixir of Endless Healing](https://gblaku.github.io/wow-forever-kb/ai/item/289084.md) · Non-equippable Elixirs · req 1
+- [Elixir of Endless Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/289082.md) · Non-equippable Elixirs · req 1
+- [Elixir of Endless Mana](https://gblaku.github.io/wow-forever-kb/ai/item/289321.md) · Non-equippable Elixirs · req 1
+- [Elixir of Endless Opportunity](https://gblaku.github.io/wow-forever-kb/ai/item/289087.md) · Non-equippable Elixirs · req 1
+- [Elixir of Endless Power](https://gblaku.github.io/wow-forever-kb/ai/item/289083.md) · Non-equippable Elixirs · req 1
+- [Elixir of Endless Rapidity](https://gblaku.github.io/wow-forever-kb/ai/item/289086.md) · Non-equippable Elixirs · req 1
+- [Elixir of Ferocity](https://gblaku.github.io/wow-forever-kb/ai/item/250350.md) · Non-equippable Elixirs · req 55
+- [Elixir of Fire Power](https://gblaku.github.io/wow-forever-kb/ai/item/6373.md) · Non-equippable Elixirs · req 18
+- [Elixir of Fortitude](https://gblaku.github.io/wow-forever-kb/ai/item/250334.md) · Non-equippable Elixirs · req 45
+- [Elixir of Frost Power](https://gblaku.github.io/wow-forever-kb/ai/item/17708.md) · Non-equippable Elixirs · req 28
+- [Elixir of Giant Growth](https://gblaku.github.io/wow-forever-kb/ai/item/6662.md) · Non-equippable Elixirs · req 8
+- [Elixir of Greater Agility](https://gblaku.github.io/wow-forever-kb/ai/item/9187.md) · Non-equippable Elixirs · req 38
+- [Elixir of Greater Defense](https://gblaku.github.io/wow-forever-kb/ai/item/13445.md) · Non-equippable Elixirs · req 43
+- [Elixir of Greater Fortitude](https://gblaku.github.io/wow-forever-kb/ai/item/250335.md) · Non-equippable Elixirs · req 55
+- [Elixir of Greater Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/9179.md) · Non-equippable Elixirs · req 37
+- [Elixir of Greater Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/250347.md) · Non-equippable Elixirs · req 55
+- [Elixir of Greater Strength](https://gblaku.github.io/wow-forever-kb/ai/item/9206.md) · Non-equippable Elixirs · req 48
+- [Elixir of Holy Power](https://gblaku.github.io/wow-forever-kb/ai/item/21546.md) · Non-equippable Elixirs · req 40
+- [Elixir of Insight](https://gblaku.github.io/wow-forever-kb/ai/item/210712.md) · Non-equippable Other · req 1
+- [Elixir of Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/250354.md) · Non-equippable Elixirs · req 45
+- [Elixir of Lesser Agility](https://gblaku.github.io/wow-forever-kb/ai/item/3390.md) · Non-equippable Elixirs · req 18
+- [Elixir of Lesser Defense](https://gblaku.github.io/wow-forever-kb/ai/item/3389.md) · Non-equippable Elixirs · req 16
+- [Elixir of Lesser Fortitude](https://gblaku.github.io/wow-forever-kb/ai/item/3825.md) · Non-equippable Elixirs · req 25
+- [Elixir of Lesser Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/250353.md) · Non-equippable Elixirs · req 25
+- [Elixir of Lesser Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/250345.md) · Non-equippable Elixirs · req 25
+- [Elixir of Minor Agility](https://gblaku.github.io/wow-forever-kb/ai/item/2457.md) · Non-equippable Elixirs · req 2
+- [Elixir of Minor Defense](https://gblaku.github.io/wow-forever-kb/ai/item/5997.md) · Non-equippable Elixirs · req 1
+- [Elixir of Minor Force](https://gblaku.github.io/wow-forever-kb/ai/item/247755.md) · Non-equippable Elixirs · req 1
+- [Elixir of Minor Fortitude](https://gblaku.github.io/wow-forever-kb/ai/item/2458.md) · Non-equippable Elixirs · req 2
+- [Elixir of Minor Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/250344.md) · Non-equippable Elixirs · req 5
+- [Elixir of Minor Strength](https://gblaku.github.io/wow-forever-kb/ai/item/2454.md) · Non-equippable Elixirs · req 1
+- [Elixir of Nature Power](https://gblaku.github.io/wow-forever-kb/ai/item/250343.md) · Non-equippable Elixirs · req 55
+- [Elixir of Ogre Strength](https://gblaku.github.io/wow-forever-kb/ai/item/3391.md) · Non-equippable Elixirs · req 20
+- [Elixir of Pain](https://gblaku.github.io/wow-forever-kb/ai/item/3497.md) · Non-equippable Quest · req -
+- [Elixir of Sages](https://gblaku.github.io/wow-forever-kb/ai/item/250338.md) · Non-equippable Elixirs · req 55
+- [Elixir of Shadow Power](https://gblaku.github.io/wow-forever-kb/ai/item/9264.md) · Non-equippable Elixirs · req 40
+- [Elixir of Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/250346.md) · Non-equippable Elixirs · req 45
+- [Elixir of Strength](https://gblaku.github.io/wow-forever-kb/ai/item/250349.md) · Non-equippable Elixirs · req 45
+- [Elixir of Suffering](https://gblaku.github.io/wow-forever-kb/ai/item/3495.md) · Non-equippable Quest · req -
+- [Elixir of the Grizzly](https://gblaku.github.io/wow-forever-kb/ai/item/250351.md) · Non-equippable Elixirs · req 55
+- [Elixir of the Mongoose](https://gblaku.github.io/wow-forever-kb/ai/item/13452.md) · Non-equippable Elixirs · req 46
+- [Elixir of the Owl](https://gblaku.github.io/wow-forever-kb/ai/item/250337.md) · Non-equippable Elixirs · req 55
+- [Elixir of the Phalanx](https://gblaku.github.io/wow-forever-kb/ai/item/250329.md) · Non-equippable Elixirs · req 55
+- [Elixir of the Sages](https://gblaku.github.io/wow-forever-kb/ai/item/13447.md) · Non-equippable Elixirs · req 38
+- [Elixir of the Whale](https://gblaku.github.io/wow-forever-kb/ai/item/250348.md) · Non-equippable Elixirs · req 55
+- [Elixir of Wicked Regeneration](https://gblaku.github.io/wow-forever-kb/ai/item/250336.md) · Non-equippable Elixirs · req 55
+- [Elixir of Wisdom](https://gblaku.github.io/wow-forever-kb/ai/item/3383.md) · Non-equippable Elixirs · req 10
+- [Elling Trias' Copper Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286310.md) · Non-equippable Junk · req -
+- [Elmpaw's Head](https://gblaku.github.io/wow-forever-kb/ai/item/247862.md) · Non-equippable Quest · req 7
+- [Elunar Belt](https://gblaku.github.io/wow-forever-kb/ai/item/260182.md) · Waist Leather · req -
+- [Elunar Relic](https://gblaku.github.io/wow-forever-kb/ai/item/219490.md) · Non-equippable Quest · req -
+- [Elunarian Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14465.md) · Waist Cloth · req 55
+- [Elunarian Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14458.md) · Feet Cloth · req 55
+- [Elunarian Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14459.md) · Back Cloth · req 52
+- [Elunarian Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/14457.md) · Wrist Cloth · req 53
+- [Elunarian Diadem](https://gblaku.github.io/wow-forever-kb/ai/item/14460.md) · Head Cloth · req 58
+- [Elunarian Handgrips](https://gblaku.github.io/wow-forever-kb/ai/item/14461.md) · Hands Cloth · req 57
+- [Elunarian Sarong](https://gblaku.github.io/wow-forever-kb/ai/item/14462.md) · Legs Cloth · req 57
+- [Elunarian Silk Robes](https://gblaku.github.io/wow-forever-kb/ai/item/14464.md) · Chest Cloth · req 59
+- [Elunarian Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/14463.md) · Shoulder Cloth · req 57
+- [Elunarian Sphere](https://gblaku.github.io/wow-forever-kb/ai/item/15968.md) · Held In Off-hand Miscellaneous · req 59
+- [Elunarian Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14456.md) · Chest Cloth · req 59
+- [Elune Stone](https://gblaku.github.io/wow-forever-kb/ai/item/21536.md) · Non-equippable Holiday · req -
+- [Elune's Candle](https://gblaku.github.io/wow-forever-kb/ai/item/21713.md) · Non-equippable Explosives · req -
+- [Elune's Lantern](https://gblaku.github.io/wow-forever-kb/ai/item/21540.md) · Non-equippable Junk · req 40
+- [Elune's Tear](https://gblaku.github.io/wow-forever-kb/ai/item/5493.md) · Non-equippable Quest · req -
+- [Elunite Axe](https://gblaku.github.io/wow-forever-kb/ai/item/6966.md) · Main Hand One-Handed Axe · req -
+- [Elunite Cord](https://gblaku.github.io/wow-forever-kb/ai/item/272401.md) · Waist Leather · req 60
+- [Elunite Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/6969.md) · One-Hand Dagger · req -
+- [Elunite Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/6968.md) · Main Hand One-Handed Mace · req -
+- [Elunite Ore](https://gblaku.github.io/wow-forever-kb/ai/item/6808.md) · Non-equippable Quest · req -
+- [Elunite Sword](https://gblaku.github.io/wow-forever-kb/ai/item/6967.md) · Main Hand One-Handed Sword · req -
+- [Elura's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/6809.md) · Non-equippable Quest · req -
+- [Elven Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/3043.md) · Ammo Arrow · req 5
+- [Elven Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/13125.md) · Feet Mail · req 45
+- [Elven Chain Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/269501.md) · Wrist Cloth · req 55
+- [Elven Cup Relic](https://gblaku.github.io/wow-forever-kb/ai/item/5330.md) · Non-equippable Quest · req -
+- [Elven Gem](https://gblaku.github.io/wow-forever-kb/ai/item/4492.md) · Non-equippable Quest · req -
+- [Elven Gems](https://gblaku.github.io/wow-forever-kb/ai/item/4493.md) · Non-equippable Quest · req -
+- [Elven Spirit Claws](https://gblaku.github.io/wow-forever-kb/ai/item/2564.md) · Hands Leather · req 45
+- [Elven Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5604.md) · Ranged Wand · req -
+- [Elwynn Treasure Map](https://gblaku.github.io/wow-forever-kb/ai/item/203750.md) · Non-equippable Other · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

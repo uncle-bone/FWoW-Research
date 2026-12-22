@@ -1,0 +1,69 @@
+# Item names starting with EX
+
+Name · slot/type · required level
+
+- [Ex-Commander's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/263426.md) · Hands Mail · req -
+- [Exalted Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/14983.md) · Wrist Plate · req 54
+- [Exalted Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/14981.md) · Shoulder Plate · req 57
+- [Exalted Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14976.md) · Hands Plate · req 56
+- [Exalted Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/14977.md) · Waist Plate · req 55
+- [Exalted Harness](https://gblaku.github.io/wow-forever-kb/ai/item/14975.md) · Chest Plate · req 60
+- [Exalted Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/14979.md) · Head Plate · req 59
+- [Exalted Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/14980.md) · Legs Plate · req 58
+- [Exalted Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/14978.md) · Feet Plate · req 58
+- [Exalted Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14982.md) · Shield Shield · req 60
+- [Example Collar](https://gblaku.github.io/wow-forever-kb/ai/item/6658.md) · Non-equippable Quest · req -
+- [Excavation Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/281305.md) · Back Cloth · req -
+- [Excavation Rod](https://gblaku.github.io/wow-forever-kb/ai/item/5246.md) · Ranged Wand · req -
+- [Excavation Tools](https://gblaku.github.io/wow-forever-kb/ai/item/278049.md) · Non-equippable Quest · req -
+- [Excavation Tools](https://gblaku.github.io/wow-forever-kb/ai/item/278398.md) · Non-equippable Quest · req -
+- [Excavator's Brand](https://gblaku.github.io/wow-forever-kb/ai/item/9386.md) · One-Hand One-Handed Mace · req 31
+- [Excavator's Utility Belt](https://gblaku.github.io/wow-forever-kb/ai/item/11909.md) · Waist Leather · req -
+- [Excelsior Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4109.md) · Feet Leather · req -
+- [Excitable Slime](https://gblaku.github.io/wow-forever-kb/ai/item/275682.md) · Non-equippable Pet · req -
+- [Executioner's Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/13018.md) · Two-Hand Two-Handed Axe · req 43
+- [Executioner's Key](https://gblaku.github.io/wow-forever-kb/ai/item/8444.md) · Non-equippable Other · req -
+- [Executioner's Mace](https://gblaku.github.io/wow-forever-kb/ai/item/269351.md) · Non-equippable Quest · req -
+- [Executioner's Sword](https://gblaku.github.io/wow-forever-kb/ai/item/4818.md) · Two-Hand Two-Handed Sword · req 19
+- [Executor Staff](https://gblaku.github.io/wow-forever-kb/ai/item/3277.md) · Two-Hand Staff · req -
+- [Executor's Motivator](https://gblaku.github.io/wow-forever-kb/ai/item/286176.md) · Non-equippable Quest · req -
+- [Exorcism Censer](https://gblaku.github.io/wow-forever-kb/ai/item/18752.md) · Non-equippable Quest · req -
+- [Exotic Silk Dress](https://gblaku.github.io/wow-forever-kb/ai/item/7066.md) · Chest Cloth · req 22
+- [Expended Apothecary Vial](https://gblaku.github.io/wow-forever-kb/ai/item/281294.md) · Held In Off-hand Miscellaneous · req -
+- [Expert Campfire Kit](https://gblaku.github.io/wow-forever-kb/ai/item/279974.md) · Non-equippable Other · req -
+- [Expert Cookbook](https://gblaku.github.io/wow-forever-kb/ai/item/16072.md) · Non-equippable Cooking · req -
+- [Expert First Aid - Under Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/16084.md) · Non-equippable First Aid · req -
+- [Expert Fishing - The Bass and You](https://gblaku.github.io/wow-forever-kb/ai/item/16083.md) · Non-equippable Fishing · req 20
+- [Expert Goldminer's Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/9375.md) · Head Leather · req 33
+- [Expired Poison](https://gblaku.github.io/wow-forever-kb/ai/item/271654.md) · Non-equippable Quest · req -
+- [Expiring Crab Cake](https://gblaku.github.io/wow-forever-kb/ai/item/268912.md) · Non-equippable Food & Drink · req 5
+- [Expiring Crocolisk Steak](https://gblaku.github.io/wow-forever-kb/ai/item/268913.md) · Non-equippable Food & Drink · req 5
+- [Exploding Shot](https://gblaku.github.io/wow-forever-kb/ai/item/3465.md) · Ammo Bullet · req -
+- [Explorer's Knapsack](https://gblaku.github.io/wow-forever-kb/ai/item/10683.md) · Bag Bag · req -
+- [Explorer's Knapsack](https://gblaku.github.io/wow-forever-kb/ai/item/11324.md) · Bag Bag · req -
+- [Explorer's Knapsack](https://gblaku.github.io/wow-forever-kb/ai/item/16057.md) · Bag Bag · req -
+- [Explorer's League Dustcover](https://gblaku.github.io/wow-forever-kb/ai/item/271716.md) · Back Cloth · req -
+- [Explorer's League Lodestar](https://gblaku.github.io/wow-forever-kb/ai/item/9627.md) · Held In Off-hand Miscellaneous · req -
+- [Explorer's Soul](https://gblaku.github.io/wow-forever-kb/ai/item/221978.md) · Non-equippable Junk · req -
+- [Explorer's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/7229.md) · Chest Mail · req -
+- [Explorers' League Cartographer's Kit](https://gblaku.github.io/wow-forever-kb/ai/item/271770.md) · Non-equippable Quest · req -
+- [Explorers' League Commendation](https://gblaku.github.io/wow-forever-kb/ai/item/7746.md) · Neck Miscellaneous · req -
+- [Explorers' League Mining Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/278403.md) · Non-equippable Quest · req -
+- [Explosive Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/10579.md) · Ammo Arrow · req 37
+- [Explosive Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/1178.md) · Non-equippable Other · req -
+- [Explosive Runeshard](https://gblaku.github.io/wow-forever-kb/ai/item/276145.md) · Non-equippable Explosives · req -
+- [Explosive Sheep](https://gblaku.github.io/wow-forever-kb/ai/item/4384.md) · Non-equippable Explosives · req -
+- [Explosive Shell](https://gblaku.github.io/wow-forever-kb/ai/item/5105.md) · Non-equippable Junk · req -
+- [Explosive Shotgun](https://gblaku.github.io/wow-forever-kb/ai/item/8188.md) · Ranged Gun · req 32
+- [Explosive Stick of Gann](https://gblaku.github.io/wow-forever-kb/ai/item/5021.md) · Non-equippable Quest · req -
+- [Exquisite Flamberge](https://gblaku.github.io/wow-forever-kb/ai/item/1625.md) · Two-Hand Two-Handed Sword · req 36
+- [Exquisite Spices](https://gblaku.github.io/wow-forever-kb/ai/item/239017.md) · Non-equippable Cooking · req 1
+- [Extended Annals of Darrowshire](https://gblaku.github.io/wow-forever-kb/ai/item/13202.md) · Non-equippable Quest · req -
+- [Exterminator's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/263408.md) · Chest Leather · req 2
+- [Extinguished Torch](https://gblaku.github.io/wow-forever-kb/ai/item/7296.md) · Non-equippable Junk · req -
+- [Extra-Destructive Explosives](https://gblaku.github.io/wow-forever-kb/ai/item/254553.md) · Non-equippable Quest · req -
+- [Extra-Dimensional Ghost Revealer](https://gblaku.github.io/wow-forever-kb/ai/item/22115.md) · Non-equippable Quest · req -
+- [Extraordinary Egg](https://gblaku.github.io/wow-forever-kb/ai/item/8643.md) · Non-equippable Quest · req -
+- [Extravagant Extravaganza Coin](https://gblaku.github.io/wow-forever-kb/ai/item/274026.md) · Non-equippable Other · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

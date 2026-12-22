@@ -1,0 +1,140 @@
+# Item names starting with FL
+
+Name · slot/type · required level
+
+- [Flagon of Dwarven Honeymead](https://gblaku.github.io/wow-forever-kb/ai/item/2594.md) · Non-equippable Food & Drink · req -
+- [Flagongut's Fossil](https://gblaku.github.io/wow-forever-kb/ai/item/5234.md) · Non-equippable Quest · req -
+- [Flail](https://gblaku.github.io/wow-forever-kb/ai/item/925.md) · Main Hand One-Handed Mace · req 20
+- [Flamberge](https://gblaku.github.io/wow-forever-kb/ai/item/2521.md) · Two-Hand Two-Handed Sword · req 31
+- [Flame Boots](https://gblaku.github.io/wow-forever-kb/ai/item/253893.md) · Feet Cloth · req 12
+- [Flame Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253953.md) · Head Cloth · req 20
+- [Flame Deflector](https://gblaku.github.io/wow-forever-kb/ai/item/4376.md) · Non-equippable Device · req 15
+- [Flame Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/253917.md) · Hands Cloth · req 15
+- [Flame Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253965.md) · Chest Cloth · req 22
+- [Flame in a Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/12814.md) · Non-equippable Quest · req -
+- [Flame Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253991.md) · Legs Cloth · req 25
+- [Flame Mantle of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/18169.md) · Non-equippable Quest · req -
+- [Flame of Darnassus](https://gblaku.github.io/wow-forever-kb/ai/item/23184.md) · Non-equippable Quest · req 50
+- [Flame of Ironforge](https://gblaku.github.io/wow-forever-kb/ai/item/23183.md) · Non-equippable Quest · req 50
+- [Flame of Life](https://gblaku.github.io/wow-forever-kb/ai/item/235789.md) · Non-equippable Quest · req -
+- [Flame of Orgrimmar](https://gblaku.github.io/wow-forever-kb/ai/item/23179.md) · Non-equippable Quest · req 50
+- [Flame of Stormwind](https://gblaku.github.io/wow-forever-kb/ai/item/23182.md) · Non-equippable Quest · req 50
+- [Flame of the Undercity](https://gblaku.github.io/wow-forever-kb/ai/item/23181.md) · Non-equippable Quest · req 50
+- [Flame of Thunder Bluff](https://gblaku.github.io/wow-forever-kb/ai/item/23180.md) · Non-equippable Quest · req 50
+- [Flame Sash](https://gblaku.github.io/wow-forever-kb/ai/item/253929.md) · Waist Cloth · req 17
+- [Flame Seared Signet](https://gblaku.github.io/wow-forever-kb/ai/item/282080.md) · Finger Miscellaneous · req 52
+- [Flame Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/18047.md) · Feet Mail · req 57
+- [Flame Wrath](https://gblaku.github.io/wow-forever-kb/ai/item/11809.md) · Two-Hand Polearm · req 51
+- [Flameguard Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/19143.md) · Hands Plate · req 60
+- [Flamescarred Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/13526.md) · Waist Leather · req 57
+- [Flamescarred Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/18374.md) · Shoulder Leather · req 57
+- [Flamescarred Spellbook](https://gblaku.github.io/wow-forever-kb/ai/item/281306.md) · Held In Off-hand Miscellaneous · req -
+- [Flameseer Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/11310.md) · Shoulder Cloth · req 42
+- [Flamestone Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/227767.md) · Non-equippable Quest · req -
+- [Flamestrider Robes](https://gblaku.github.io/wow-forever-kb/ai/item/11747.md) · Chest Leather · req 48
+- [Flamewaker Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/18861.md) · Legs Plate · req 56
+- [Flameweave Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/11766.md) · Wrist Cloth · req 52
+- [Flaming Band](https://gblaku.github.io/wow-forever-kb/ai/item/12926.md) · Finger Miscellaneous · req 56
+- [Flaming Incinerator](https://gblaku.github.io/wow-forever-kb/ai/item/9483.md) · Ranged Wand · req 44
+- [Flanged Mace](https://gblaku.github.io/wow-forever-kb/ai/item/766.md) · Main Hand One-Handed Mace · req 2
+- [Flank au Poivre](https://gblaku.github.io/wow-forever-kb/ai/item/250069.md) · Non-equippable Food & Drink · req 45
+- [Flank of Meat](https://gblaku.github.io/wow-forever-kb/ai/item/5845.md) · Non-equippable Other · req 15
+- [Flare Gun](https://gblaku.github.io/wow-forever-kb/ai/item/8051.md) · Non-equippable Quest · req -
+- [Flarecore Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16979.md) · Hands Cloth · req 57
+- [Flarecore Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/19165.md) · Legs Cloth · req 60
+- [Flarecore Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/16980.md) · Shoulder Cloth · req 56
+- [Flarecore Robe](https://gblaku.github.io/wow-forever-kb/ai/item/19156.md) · Chest Cloth · req 60
+- [Flarecore Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/18263.md) · Wrist Cloth · req 60
+- [Flarethorn](https://gblaku.github.io/wow-forever-kb/ai/item/22266.md) · Main Hand Dagger · req 52
+- [Flaring Baton](https://gblaku.github.io/wow-forever-kb/ai/item/5326.md) · Ranged Wand · req -
+- [Flash Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/4852.md) · Non-equippable Explosives · req 27
+- [Flash Bundle](https://gblaku.github.io/wow-forever-kb/ai/item/1127.md) · Non-equippable Other · req -
+- [Flash Pellet](https://gblaku.github.io/wow-forever-kb/ai/item/4960.md) · Ammo Bullet · req -
+- [Flash Powder](https://gblaku.github.io/wow-forever-kb/ai/item/5140.md) · Non-equippable Reagent · req -
+- [Flash Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/4086.md) · Ranged Gun · req -
+- [Flash Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5248.md) · Ranged Wand · req -
+- [Flask of Big Mojo](https://gblaku.github.io/wow-forever-kb/ai/item/8152.md) · Non-equippable Other · req -
+- [Flask of Chromatic Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/13513.md) · Non-equippable Flasks · req 50
+- [Flask of Distilled Wisdom](https://gblaku.github.io/wow-forever-kb/ai/item/13511.md) · Non-equippable Flasks · req 50
+- [Flask of Forest Mojo](https://gblaku.github.io/wow-forever-kb/ai/item/19115.md) · Held In Off-hand Miscellaneous · req -
+- [Flask of Mojo](https://gblaku.github.io/wow-forever-kb/ai/item/8151.md) · Non-equippable Other · req -
+- [Flask of Mystery Goo](https://gblaku.github.io/wow-forever-kb/ai/item/12813.md) · Non-equippable Quest · req -
+- [Flask of Natural Accuracy](https://gblaku.github.io/wow-forever-kb/ai/item/274273.md) · Non-equippable Flasks · req 55
+- [Flask of Natural Aggression](https://gblaku.github.io/wow-forever-kb/ai/item/274274.md) · Non-equippable Flasks · req 55
+- [Flask of Natural Precision](https://gblaku.github.io/wow-forever-kb/ai/item/274275.md) · Non-equippable Flasks · req 55
+- [Flask of Natural Swiftness](https://gblaku.github.io/wow-forever-kb/ai/item/274276.md) · Non-equippable Flasks · req 55
+- [Flask of Oil](https://gblaku.github.io/wow-forever-kb/ai/item/814.md) · Non-equippable Parts · req -
+- [Flask of Petrification](https://gblaku.github.io/wow-forever-kb/ai/item/13506.md) · Non-equippable Flasks · req 50
+- [Flask of Stormwind Tawny](https://gblaku.github.io/wow-forever-kb/ai/item/2593.md) · Non-equippable Food & Drink · req -
+- [Flask of Supreme Power](https://gblaku.github.io/wow-forever-kb/ai/item/13512.md) · Non-equippable Flasks · req 50
+- [Flask of the Titans](https://gblaku.github.io/wow-forever-kb/ai/item/13510.md) · Non-equippable Flasks · req 50
+- [Flatland Cougar Femur](https://gblaku.github.io/wow-forever-kb/ai/item/4805.md) · Non-equippable Quest · req -
+- [Flatland Prowler Claw](https://gblaku.github.io/wow-forever-kb/ai/item/5203.md) · Non-equippable Quest · req -
+- [Flawed Power Stone](https://gblaku.github.io/wow-forever-kb/ai/item/4986.md) · Non-equippable Quest · req -
+- [Flawless Arcanite Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/16007.md) · Ranged Gun · req 56
+- [Flawless Black Dragonscale](https://gblaku.github.io/wow-forever-kb/ai/item/231386.md) · Non-equippable Quest · req 60
+- [Flawless Diamond Solitaire](https://gblaku.github.io/wow-forever-kb/ai/item/7340.md) · Finger Miscellaneous · req -
+- [Flawless Draenethyst Sphere](https://gblaku.github.io/wow-forever-kb/ai/item/8244.md) · Non-equippable Quest · req 1
+- [Flawless Fel Essence (Azshara)](https://gblaku.github.io/wow-forever-kb/ai/item/18624.md) · Non-equippable Quest · req -
+- [Flawless Fel Essence (Dark Portal)](https://gblaku.github.io/wow-forever-kb/ai/item/18623.md) · Non-equippable Quest · req -
+- [Flawless Fel Essence (Jaedenar)](https://gblaku.github.io/wow-forever-kb/ai/item/18622.md) · Non-equippable Quest · req -
+- [Flawless Ivory Tusk](https://gblaku.github.io/wow-forever-kb/ai/item/7271.md) · Non-equippable Quest · req -
+- [Flax Belt](https://gblaku.github.io/wow-forever-kb/ai/item/11848.md) · Waist Cloth · req -
+- [Flax Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3274.md) · Feet Cloth · req -
+- [Flax Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6060.md) · Wrist Cloth · req -
+- [Flax Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3275.md) · Hands Cloth · req -
+- [Flax Vest](https://gblaku.github.io/wow-forever-kb/ai/item/3270.md) · Chest Cloth · req -
+- [Flayed Demon Skin](https://gblaku.github.io/wow-forever-kb/ai/item/20310.md) · Non-equippable Quest · req 25
+- [Flayed Demon Skin (old2)](https://gblaku.github.io/wow-forever-kb/ai/item/6766.md) · Non-equippable Quest · req 25
+- [Flayed Doomguard Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19134.md) · Waist Leather · req 60
+- [Flecked Raptor Scale](https://gblaku.github.io/wow-forever-kb/ai/item/3180.md) · Non-equippable Junk · req -
+- [Fleetfoot Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/11627.md) · Feet Mail · req 48
+- [Flesh Carver](https://gblaku.github.io/wow-forever-kb/ai/item/4445.md) · Main Hand One-Handed Axe · req 18
+- [Flesh Eating Worm](https://gblaku.github.io/wow-forever-kb/ai/item/7307.md) · Non-equippable Other · req -
+- [Flesh Piercer](https://gblaku.github.io/wow-forever-kb/ai/item/3336.md) · One-Hand Dagger · req 24
+- [Fleshhide Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/10774.md) · Shoulder Leather · req 37
+- [Fletcher's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7348.md) · Hands Leather · req 20
+- [Flight Log](https://gblaku.github.io/wow-forever-kb/ai/item/258526.md) · Non-equippable Parts · req -
+- [Flightblade Throwing Axe](https://gblaku.github.io/wow-forever-kb/ai/item/13173.md) · Thrown Thrown · req 55
+- [Flimsy Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/2649.md) · Waist Mail · req 1
+- [Flimsy Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2650.md) · Feet Mail · req 1
+- [Flimsy Chain Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/2651.md) · Wrist Mail · req 1
+- [Flimsy Chain Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/2652.md) · Back Cloth · req 1
+- [Flimsy Chain Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2653.md) · Hands Mail · req 1
+- [Flimsy Chain Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2654.md) · Legs Mail · req 1
+- [Flimsy Chain Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2656.md) · Chest Mail · req 1
+- [Flimsy Female Dwarf Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20562.md) · Head Miscellaneous · req -
+- [Flimsy Female Gnome Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20392.md) · Head Miscellaneous · req -
+- [Flimsy Female Human Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20565.md) · Head Miscellaneous · req -
+- [Flimsy Female Night Elf Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20563.md) · Head Miscellaneous · req -
+- [Flimsy Female Orc Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20569.md) · Head Miscellaneous · req -
+- [Flimsy Female Tauren Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20571.md) · Head Miscellaneous · req -
+- [Flimsy Female Troll Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20567.md) · Head Miscellaneous · req -
+- [Flimsy Female Undead Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20574.md) · Head Miscellaneous · req -
+- [Flimsy Male Dwarf Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20561.md) · Head Miscellaneous · req -
+- [Flimsy Male Gnome Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20391.md) · Head Miscellaneous · req -
+- [Flimsy Male Human Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20566.md) · Head Miscellaneous · req -
+- [Flimsy Male Night Elf Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20564.md) · Head Miscellaneous · req -
+- [Flimsy Male Orc Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20570.md) · Head Miscellaneous · req -
+- [Flimsy Male Tauren Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20572.md) · Head Miscellaneous · req -
+- [Flimsy Male Troll Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20568.md) · Head Miscellaneous · req -
+- [Flimsy Male Undead Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20573.md) · Head Miscellaneous · req -
+- [Flint and Tinder](https://gblaku.github.io/wow-forever-kb/ai/item/4471.md) · Non-equippable Other · req -
+- [Flintfire's Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/280413.md) · Non-equippable Quest · req -
+- [Flintrock Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7755.md) · Shoulder Leather · req 33
+- [Floppy Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/280310.md) · Head Cloth · req 40
+- [Flowery Lashling Bud](https://gblaku.github.io/wow-forever-kb/ai/item/249897.md) · Non-equippable Junk · req -
+- [Flowing Ritual Robes](https://gblaku.github.io/wow-forever-kb/ai/item/20032.md) · Chest Cloth · req 60
+- [Flowing Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/257274.md) · Chest Leather · req -
+- [Fluctuating Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/18382.md) · Back Cloth · req 57
+- [Fluffy Wolf Fur](https://gblaku.github.io/wow-forever-kb/ai/item/267336.md) · Non-equippable Quest · req -
+- [Fluorescent Green Mechanostrider](https://gblaku.github.io/wow-forever-kb/ai/item/13325.md) · Non-equippable Mount · req 40
+- [Flurry Axe](https://gblaku.github.io/wow-forever-kb/ai/item/871.md) · One-Hand One-Handed Axe · req 42
+- [Flute of the Ancients](https://gblaku.github.io/wow-forever-kb/ai/item/11445.md) · Non-equippable Quest · req -
+- [Flute of Xavaric](https://gblaku.github.io/wow-forever-kb/ai/item/11668.md) · Non-equippable Quest · req 49
+- [Flutterfly Dust](https://gblaku.github.io/wow-forever-kb/ai/item/253595.md) · Non-equippable Quest · req -
+- [Flutterfly Swatter](https://gblaku.github.io/wow-forever-kb/ai/item/253666.md) · Non-equippable Quest · req -
+- [Flutterfly Swatter](https://gblaku.github.io/wow-forever-kb/ai/item/263329.md) · One-Hand One-Handed Mace · req -
+- [Flying Tiger Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/4368.md) · Head Cloth · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

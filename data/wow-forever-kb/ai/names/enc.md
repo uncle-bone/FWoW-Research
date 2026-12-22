@@ -1,0 +1,247 @@
+# Item names starting with ENC
+
+Name · slot/type · required level
+
+- [Encarmine Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10700.md) · Feet Cloth · req -
+- [Encased Corrupt Ooze](https://gblaku.github.io/wow-forever-kb/ai/item/12288.md) · Non-equippable Quest · req -
+- [Encased Fiery Essence](https://gblaku.github.io/wow-forever-kb/ai/item/11230.md) · Non-equippable Quest · req -
+- [Enchant 2H Weapon - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273589.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Grand Arcanist](https://gblaku.github.io/wow-forever-kb/ai/item/273608.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Grand Inquisitor](https://gblaku.github.io/wow-forever-kb/ai/item/273610.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Greater Impact](https://gblaku.github.io/wow-forever-kb/ai/item/273538.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Impact](https://gblaku.github.io/wow-forever-kb/ai/item/273515.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Lesser Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273617.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Lesser Impact](https://gblaku.github.io/wow-forever-kb/ai/item/273489.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Lesser Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273474.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Lesser Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273481.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Lesser Strength](https://gblaku.github.io/wow-forever-kb/ai/item/273618.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Major Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273568.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Major Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273567.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Mighty Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/273622.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Mighty Spell Power](https://gblaku.github.io/wow-forever-kb/ai/item/273621.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Minor Impact](https://gblaku.github.io/wow-forever-kb/ai/item/273465.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Spellblasting](https://gblaku.github.io/wow-forever-kb/ai/item/273601.md) · Non-equippable Permanent · req 1
+- [Enchant 2H Weapon - Superior Impact](https://gblaku.github.io/wow-forever-kb/ai/item/273562.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273537.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Greater Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273556.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Greater Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273555.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Lesser Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273500.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Lesser Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273512.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Lesser Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273503.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Minor Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273479.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Minor Speed](https://gblaku.github.io/wow-forever-kb/ai/item/273530.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Minor Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273478.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Speed](https://gblaku.github.io/wow-forever-kb/ai/item/289559.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273557.md) · Non-equippable Permanent · req 1
+- [Enchant Boots - Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273523.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273597.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273614.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Deflection](https://gblaku.github.io/wow-forever-kb/ai/item/273535.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Greater Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273616.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Greater Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273545.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Greater Spellpower](https://gblaku.github.io/wow-forever-kb/ai/item/273606.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Greater Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273525.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Greater Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273542.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Greater Strength](https://gblaku.github.io/wow-forever-kb/ai/item/273539.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/273575.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Inferior Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273458.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273522.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Lesser Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273613.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Lesser Deflection](https://gblaku.github.io/wow-forever-kb/ai/item/273504.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Lesser Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/273615.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Lesser Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273496.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Lesser Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273476.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Lesser Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273486.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Lesser Strength](https://gblaku.github.io/wow-forever-kb/ai/item/273490.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Mana Regeneration](https://gblaku.github.io/wow-forever-kb/ai/item/273574.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Minor Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273470.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Minor Deflect](https://gblaku.github.io/wow-forever-kb/ai/item/273461.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Minor Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/273612.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Minor Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273611.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Minor Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273467.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Minor Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273464.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Minor Strength](https://gblaku.github.io/wow-forever-kb/ai/item/273471.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Spell Power](https://gblaku.github.io/wow-forever-kb/ai/item/273596.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273502.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273505.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Strength](https://gblaku.github.io/wow-forever-kb/ai/item/273510.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Superior Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273620.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Superior Deflection](https://gblaku.github.io/wow-forever-kb/ai/item/273626.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Superior Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273625.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Superior Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273546.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Superior Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273548.md) · Non-equippable Permanent · req 1
+- [Enchant Bracer - Superior Strength](https://gblaku.github.io/wow-forever-kb/ai/item/273547.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Absorption](https://gblaku.github.io/wow-forever-kb/ai/item/273635.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Greater Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273511.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Greater Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273501.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Greater Stats](https://gblaku.github.io/wow-forever-kb/ai/item/273558.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Inferior Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273459.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273492.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Lesser Absorption](https://gblaku.github.io/wow-forever-kb/ai/item/273491.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Lesser Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273469.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Lesser Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273466.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Lesser Stats](https://gblaku.github.io/wow-forever-kb/ai/item/273517.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Living Stats](https://gblaku.github.io/wow-forever-kb/ai/item/273593.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Major Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273560.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Major Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273559.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Minor Absorption](https://gblaku.github.io/wow-forever-kb/ai/item/273460.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Minor Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273462.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Minor Stats](https://gblaku.github.io/wow-forever-kb/ai/item/273497.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Retricutioner](https://gblaku.github.io/wow-forever-kb/ai/item/273591.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273475.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Stats](https://gblaku.github.io/wow-forever-kb/ai/item/273540.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Superior Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273534.md) · Non-equippable Permanent · req 1
+- [Enchant Chest - Superior Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273526.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273604.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Defense](https://gblaku.github.io/wow-forever-kb/ai/item/273499.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Dodge](https://gblaku.github.io/wow-forever-kb/ai/item/273588.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Fire Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/273508.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Greater Defense](https://gblaku.github.io/wow-forever-kb/ai/item/273518.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Greater Fire Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/273584.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Greater Nature Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/273585.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Greater Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/273551.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Lesser Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273528.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Lesser Fire Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/273477.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Lesser Protection](https://gblaku.github.io/wow-forever-kb/ai/item/273483.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Lesser Shadow Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/273488.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Minor Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273482.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Minor Protection](https://gblaku.github.io/wow-forever-kb/ai/item/273468.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Minor Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/273463.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/273519.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Stealth](https://gblaku.github.io/wow-forever-kb/ai/item/273586.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Subtlety](https://gblaku.github.io/wow-forever-kb/ai/item/273587.md) · Non-equippable Permanent · req 1
+- [Enchant Cloak - Superior Defense](https://gblaku.github.io/wow-forever-kb/ai/item/273552.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Advanced Herbalism](https://gblaku.github.io/wow-forever-kb/ai/item/273527.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Advanced Mining](https://gblaku.github.io/wow-forever-kb/ai/item/273524.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Advanced Skinning](https://gblaku.github.io/wow-forever-kb/ai/item/273619.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273520.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Arcane Power](https://gblaku.github.io/wow-forever-kb/ai/item/273595.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Fire Power](https://gblaku.github.io/wow-forever-kb/ai/item/273581.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Fishing](https://gblaku.github.io/wow-forever-kb/ai/item/273495.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Frost Power](https://gblaku.github.io/wow-forever-kb/ai/item/273580.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Greater Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273549.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Greater Strength](https://gblaku.github.io/wow-forever-kb/ai/item/273550.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/273582.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Herbalism](https://gblaku.github.io/wow-forever-kb/ai/item/273494.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Holy Power](https://gblaku.github.io/wow-forever-kb/ai/item/273594.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Lotus Claw](https://gblaku.github.io/wow-forever-kb/ai/item/274426.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Mining](https://gblaku.github.io/wow-forever-kb/ai/item/273493.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Minor Haste](https://gblaku.github.io/wow-forever-kb/ai/item/273544.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Natural Power](https://gblaku.github.io/wow-forever-kb/ai/item/273624.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Riding Skill](https://gblaku.github.io/wow-forever-kb/ai/item/273543.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Shadow Power](https://gblaku.github.io/wow-forever-kb/ai/item/273579.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Skinning](https://gblaku.github.io/wow-forever-kb/ai/item/273516.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Strength](https://gblaku.github.io/wow-forever-kb/ai/item/273529.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Superior Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273583.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Superior Strength](https://gblaku.github.io/wow-forever-kb/ai/item/273623.md) · Non-equippable Permanent · req 1
+- [Enchant Gloves - Threat](https://gblaku.github.io/wow-forever-kb/ai/item/273578.md) · Non-equippable Permanent · req 1
+- [Enchant Necklace - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273633.md) · Non-equippable Permanent · req 1
+- [Enchant Necklace - Deflection](https://gblaku.github.io/wow-forever-kb/ai/item/273634.md) · Non-equippable Permanent · req 1
+- [Enchant Necklace - Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/273632.md) · Non-equippable Permanent · req 1
+- [Enchant Necklace - Spell Power](https://gblaku.github.io/wow-forever-kb/ai/item/273631.md) · Non-equippable Permanent · req 1
+- [Enchant Necklace - Strength](https://gblaku.github.io/wow-forever-kb/ai/item/273630.md) · Non-equippable Permanent · req 1
+- [Enchant Off-Hand - Excellent Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273599.md) · Non-equippable Permanent · req 1
+- [Enchant Off-Hand - Superior Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273598.md) · Non-equippable Permanent · req 1
+- [Enchant Off-Hand - Wisdom](https://gblaku.github.io/wow-forever-kb/ai/item/273600.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Critical Strike](https://gblaku.github.io/wow-forever-kb/ai/item/273605.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Excellent Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273602.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Frost Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/273536.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Greater Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273532.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Greater Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273554.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Law of Nature](https://gblaku.github.io/wow-forever-kb/ai/item/273592.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Lesser Block](https://gblaku.github.io/wow-forever-kb/ai/item/273513.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Lesser Protection](https://gblaku.github.io/wow-forever-kb/ai/item/273484.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Lesser Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273485.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Lesser Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273498.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Minor Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273480.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273509.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/273521.md) · Non-equippable Permanent · req 1
+- [Enchant Shield - Superior Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273553.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/273573.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/273566.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Demonslaying](https://gblaku.github.io/wow-forever-kb/ai/item/273533.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Dismantle](https://gblaku.github.io/wow-forever-kb/ai/item/273590.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Fiery Weapon](https://gblaku.github.io/wow-forever-kb/ai/item/273531.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Grand Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/273607.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Grand Sorcerer](https://gblaku.github.io/wow-forever-kb/ai/item/273609.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Greater Striking](https://gblaku.github.io/wow-forever-kb/ai/item/273541.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/273571.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Icy Chill](https://gblaku.github.io/wow-forever-kb/ai/item/273561.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Insight](https://gblaku.github.io/wow-forever-kb/ai/item/273627.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Lesser Beastslayer](https://gblaku.github.io/wow-forever-kb/ai/item/273506.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Lesser Elemental Slayer](https://gblaku.github.io/wow-forever-kb/ai/item/273507.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Lesser Striking](https://gblaku.github.io/wow-forever-kb/ai/item/273487.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Lifestealing](https://gblaku.github.io/wow-forever-kb/ai/item/273564.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Mighty Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/273577.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Mighty Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/273576.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Minor Beastslayer](https://gblaku.github.io/wow-forever-kb/ai/item/273472.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Minor Striking](https://gblaku.github.io/wow-forever-kb/ai/item/273473.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Recovery](https://gblaku.github.io/wow-forever-kb/ai/item/273628.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Revelation](https://gblaku.github.io/wow-forever-kb/ai/item/273629.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Spell Power](https://gblaku.github.io/wow-forever-kb/ai/item/273570.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Strength](https://gblaku.github.io/wow-forever-kb/ai/item/273572.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Striking](https://gblaku.github.io/wow-forever-kb/ai/item/273514.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Superior Striking](https://gblaku.github.io/wow-forever-kb/ai/item/273563.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Unholy Weapon](https://gblaku.github.io/wow-forever-kb/ai/item/273565.md) · Non-equippable Permanent · req 1
+- [Enchant Weapon - Winter's Might](https://gblaku.github.io/wow-forever-kb/ai/item/273569.md) · Non-equippable Permanent · req 1
+- [Enchanted Agate](https://gblaku.github.io/wow-forever-kb/ai/item/4529.md) · Non-equippable Quest · req -
+- [Enchanted Azsharite Felbane Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/10697.md) · One-Hand Dagger · req -
+- [Enchanted Azsharite Felbane Staff](https://gblaku.github.io/wow-forever-kb/ai/item/10698.md) · Two-Hand Staff · req -
+- [Enchanted Azsharite Felbane Sword](https://gblaku.github.io/wow-forever-kb/ai/item/10696.md) · Main Hand One-Handed Sword · req -
+- [Enchanted Battlehammer](https://gblaku.github.io/wow-forever-kb/ai/item/12776.md) · Two-Hand Two-Handed Mace · req 51
+- [Enchanted Black Dragon Sinew](https://gblaku.github.io/wow-forever-kb/ai/item/18724.md) · Non-equippable Quest · req 60
+- [Enchanted Branch](https://gblaku.github.io/wow-forever-kb/ai/item/273857.md) · Non-equippable Quest · req -
+- [Enchanted Coral](https://gblaku.github.io/wow-forever-kb/ai/item/20029.md) · Non-equippable Quest · req -
+- [Enchanted Firebrand](https://gblaku.github.io/wow-forever-kb/ai/item/235790.md) · Non-equippable Quest · req -
+- [Enchanted Gaea Seeds](https://gblaku.github.io/wow-forever-kb/ai/item/16208.md) · Non-equippable Quest · req -
+- [Enchanted Gold Bloodrobe](https://gblaku.github.io/wow-forever-kb/ai/item/6900.md) · Chest Cloth · req -
+- [Enchanted Gyrozephyr](https://gblaku.github.io/wow-forever-kb/ai/item/260883.md) · Non-equippable Quest · req -
+- [Enchanted Harpy Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/263028.md) · Non-equippable Quest · req -
+- [Enchanted Kodo Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/13119.md) · Wrist Leather · req 34
+- [Enchanted Leather](https://gblaku.github.io/wow-forever-kb/ai/item/12810.md) · Non-equippable Leather · req -
+- [Enchanted Lute](https://gblaku.github.io/wow-forever-kb/ai/item/279976.md) · Non-equippable Other · req -
+- [Enchanted Mageweave Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/22246.md) · Bag Enchanting Bag · req -
+- [Enchanted Moonstalker Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/5387.md) · Back Cloth · req -
+- [Enchanted Resonite Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/16603.md) · Non-equippable Quest · req -
+- [Enchanted Runecloth Bag](https://gblaku.github.io/wow-forever-kb/ai/item/22248.md) · Bag Enchanting Bag · req -
+- [Enchanted Scarlet Thread](https://gblaku.github.io/wow-forever-kb/ai/item/12734.md) · Non-equippable Quest · req -
+- [Enchanted Sea Kelp](https://gblaku.github.io/wow-forever-kb/ai/item/4639.md) · Non-equippable Quest · req -
+- [Enchanted Sigil: Flowing Waters](https://gblaku.github.io/wow-forever-kb/ai/item/228978.md) · Non-equippable Other · req 60
+- [Enchanted Sigil: Flowing Waters](https://gblaku.github.io/wow-forever-kb/ai/item/228979.md) · Non-equippable Enchanting · req -
+- [Enchanted Sigil: Innovation](https://gblaku.github.io/wow-forever-kb/ai/item/215141.md) · Non-equippable Enchanting · req -
+- [Enchanted Sigil: Innovation](https://gblaku.github.io/wow-forever-kb/ai/item/217308.md) · Non-equippable Other · req 40
+- [Enchanted Silver Ingot](https://gblaku.github.io/wow-forever-kb/ai/item/267361.md) · Non-equippable Quest · req -
+- [Enchanted South Seas Kelp](https://gblaku.github.io/wow-forever-kb/ai/item/19610.md) · Neck Miscellaneous · req -
+- [Enchanted South Seas Kelp](https://gblaku.github.io/wow-forever-kb/ai/item/19611.md) · Neck Miscellaneous · req -
+- [Enchanted South Seas Kelp](https://gblaku.github.io/wow-forever-kb/ai/item/19612.md) · Neck Miscellaneous · req -
+- [Enchanted Stonecloth Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4979.md) · Wrist Cloth · req -
+- [Enchanted Thorium Bar](https://gblaku.github.io/wow-forever-kb/ai/item/12655.md) · Non-equippable Metal & Stone · req -
+- [Enchanted Thorium Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/12618.md) · Chest Plate · req 58
+- [Enchanted Thorium Helm](https://gblaku.github.io/wow-forever-kb/ai/item/12620.md) · Head Plate · req 57
+- [Enchanted Thorium Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/12619.md) · Legs Plate · req 58
+- [Enchanted Thorium Platemail](https://gblaku.github.io/wow-forever-kb/ai/item/18769.md) · Non-equippable Quest · req 50
+- [Enchanted Thorium Platemail](https://gblaku.github.io/wow-forever-kb/ai/item/18770.md) · Non-equippable Quest · req 50
+- [Enchanted Thorium Platemail](https://gblaku.github.io/wow-forever-kb/ai/item/18771.md) · Non-equippable Quest · req 50
+- [Enchanted Water](https://gblaku.github.io/wow-forever-kb/ai/item/4791.md) · Non-equippable Food & Drink · req 25
+- [Enchanter's Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/4322.md) · Head Cloth · req 28
+- [Enchanting Certification](https://gblaku.github.io/wow-forever-kb/ai/item/271624.md) · Non-equippable Other · req 1
+- [Enchanting Sign](https://gblaku.github.io/wow-forever-kb/ai/item/270880.md) · Non-equippable Other · req 1
+- [Enclosed Message](https://gblaku.github.io/wow-forever-kb/ai/item/215458.md) · Non-equippable Junk · req -
+- [Enclosed Message](https://gblaku.github.io/wow-forever-kb/ai/item/215459.md) · Non-equippable Junk · req -
+- [Enclosed Message](https://gblaku.github.io/wow-forever-kb/ai/item/215460.md) · Non-equippable Junk · req -
+- [Encoded Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/20023.md) · Non-equippable Quest · req -
+- [Encroacher's Claim](https://gblaku.github.io/wow-forever-kb/ai/item/277286.md) · Two-Hand Two-Handed Axe · req 1
+- [Encrusted Crystal Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/17409.md) · Non-equippable Quest · req 54
+- [Encrusted Minerals](https://gblaku.github.io/wow-forever-kb/ai/item/9589.md) · Non-equippable Quest · req -
+- [Encrusted Silithid Object](https://gblaku.github.io/wow-forever-kb/ai/item/17346.md) · Non-equippable Quest · req -
+- [Encrusted Tail Fin](https://gblaku.github.io/wow-forever-kb/ai/item/5796.md) · Non-equippable Quest · req -
+- [Encrypted Letter](https://gblaku.github.io/wow-forever-kb/ai/item/9555.md) · Non-equippable Quest · req -
+- [Encrypted Memorandum](https://gblaku.github.io/wow-forever-kb/ai/item/9558.md) · Non-equippable Quest · req -
+- [Encrypted Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/9560.md) · Non-equippable Quest · req -
+- [Encrypted Rune](https://gblaku.github.io/wow-forever-kb/ai/item/9550.md) · Non-equippable Quest · req -
+- [Encrypted Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/9559.md) · Non-equippable Quest · req -
+- [Encrypted Sigil](https://gblaku.github.io/wow-forever-kb/ai/item/9551.md) · Non-equippable Quest · req -
+- [Encrypted Tablet](https://gblaku.github.io/wow-forever-kb/ai/item/9554.md) · Non-equippable Quest · req -
+- [Encrypted Twilight Text](https://gblaku.github.io/wow-forever-kb/ai/item/20404.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

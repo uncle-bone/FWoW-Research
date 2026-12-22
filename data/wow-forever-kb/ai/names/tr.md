@@ -1,0 +1,186 @@
+# Item names starting with TR
+
+Name · slot/type · required level
+
+- [Tracker's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/9916.md) · Waist Leather · req 39
+- [Tracker's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9917.md) · Feet Leather · req 39
+- [Tracker's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9919.md) · Back Cloth · req 38
+- [Tracker's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9920.md) · Hands Leather · req 39
+- [Tracker's Headband](https://gblaku.github.io/wow-forever-kb/ai/item/9921.md) · Head Leather · req 40
+- [Tracker's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9922.md) · Legs Leather · req 41
+- [Tracker's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/263330.md) · Legs Leather · req -
+- [Tracker's Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/9923.md) · Shoulder Leather · req 40
+- [Tracker's Signet of Brilliance](https://gblaku.github.io/wow-forever-kb/ai/item/275973.md) · Finger Miscellaneous · req 60
+- [Tracker's Signet of Ferocity](https://gblaku.github.io/wow-forever-kb/ai/item/275972.md) · Finger Miscellaneous · req 60
+- [Tracker's Signet of Resolve](https://gblaku.github.io/wow-forever-kb/ai/item/275974.md) · Finger Miscellaneous · req 60
+- [Tracker's Signet of Vigilance](https://gblaku.github.io/wow-forever-kb/ai/item/275975.md) · Finger Miscellaneous · req 60
+- [Tracker's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/9924.md) · Chest Leather · req 43
+- [Tracker's Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/9925.md) · Wrist Leather · req 39
+- [Tracking Boots](https://gblaku.github.io/wow-forever-kb/ai/item/5399.md) · Feet Mail · req -
+- [Trader's Ring](https://gblaku.github.io/wow-forever-kb/ai/item/15689.md) · Finger Miscellaneous · req -
+- [Trader's Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/10467.md) · Non-equippable Junk · req -
+- [Trailblazer Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10653.md) · Feet Leather · req -
+- [Trainee's Outrider Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/211499.md) · Non-equippable Junk · req 25
+- [Trainee's Sentinel Nightsaber](https://gblaku.github.io/wow-forever-kb/ai/item/211498.md) · Non-equippable Junk · req 25
+- [Training Sword](https://gblaku.github.io/wow-forever-kb/ai/item/8178.md) · Two-Hand Two-Handed Sword · req 5
+- [Traitor's Finger](https://gblaku.github.io/wow-forever-kb/ai/item/6774.md) · Held In Off-hand Miscellaneous · req 35
+- [Trance Stone](https://gblaku.github.io/wow-forever-kb/ai/item/20582.md) · Held In Off-hand Miscellaneous · req 60
+- [Tranquil Mechanical Yeti](https://gblaku.github.io/wow-forever-kb/ai/item/21277.md) · Non-equippable Pet · req -
+- [Tranquil Orb](https://gblaku.github.io/wow-forever-kb/ai/item/4125.md) · Held In Off-hand Miscellaneous · req -
+- [Tranquil Ring](https://gblaku.github.io/wow-forever-kb/ai/item/2917.md) · Finger Miscellaneous · req -
+- [Tranquil Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/279256.md) · Wrist Mail · req 60
+- [Transformative Cocoon](https://gblaku.github.io/wow-forever-kb/ai/item/276895.md) · Trinket Miscellaneous · req 1
+- [Translated Letter](https://gblaku.github.io/wow-forever-kb/ai/item/1656.md) · Non-equippable Quest · req -
+- [Translated Letter from The Embalmer](https://gblaku.github.io/wow-forever-kb/ai/item/3248.md) · Non-equippable Quest · req -
+- [Translated Tale of I'lalai](https://gblaku.github.io/wow-forever-kb/ai/item/270312.md) · Non-equippable Junk · req -
+- [Translated Tale of I'lalai](https://gblaku.github.io/wow-forever-kb/ai/item/272124.md) · Non-equippable Junk · req -
+- [Transmog UI Chest Item](https://gblaku.github.io/wow-forever-kb/ai/item/135522.md) · Chest Cosmetic · req 1
+- [Transmog UI Feet Item](https://gblaku.github.io/wow-forever-kb/ai/item/135550.md) · Feet Cosmetic · req 1
+- [Transmog UI Hand Item](https://gblaku.github.io/wow-forever-kb/ai/item/135549.md) · Hands Cosmetic · req 1
+- [Transmog UI Legs Item](https://gblaku.github.io/wow-forever-kb/ai/item/135548.md) · Legs Cosmetic · req 1
+- [Transmog UI Trim Head Item](https://gblaku.github.io/wow-forever-kb/ai/item/135510.md) · Head Cosmetic · req 1
+- [Trapclaw's Pincer](https://gblaku.github.io/wow-forever-kb/ai/item/268586.md) · Non-equippable Quest · req -
+- [Traphook Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/15825.md) · Chest Leather · req -
+- [Trapped Game](https://gblaku.github.io/wow-forever-kb/ai/item/269719.md) · Non-equippable Quest · req -
+- [Trapper's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6127.md) · Feet Cloth · req -
+- [Trapper's Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/252491.md) · Chest Leather · req 15
+- [Trapper's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252429.md) · Waist Leather · req 12
+- [Trapper's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252440.md) · Feet Leather · req 17
+- [Trapper's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252495.md) · Hands Leather · req 15
+- [Trapper's Leather Helm](https://gblaku.github.io/wow-forever-kb/ai/item/252513.md) · Head Leather · req 25
+- [Trapper's Leather Hood](https://gblaku.github.io/wow-forever-kb/ai/item/252505.md) · Head Leather · req 20
+- [Trapper's Leather Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/252517.md) · Legs Leather · req 25
+- [Trapper's Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/252501.md) · Legs Leather · req 20
+- [Trapper's Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/252509.md) · Chest Leather · req 22
+- [Trapper's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/6126.md) · Legs Cloth · req 1
+- [Trapper's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/6131.md) · Legs Cloth · req 1
+- [Trapper's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/127.md) · Shirt Miscellaneous · req -
+- [Trapper's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/6130.md) · Shirt Miscellaneous · req -
+- [Trapper's Workbench](https://gblaku.github.io/wow-forever-kb/ai/item/279938.md) · Non-equippable Other · req -
+- [Traveled Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/277223.md) · Hands Leather · req -
+- [Traveler's Backpack](https://gblaku.github.io/wow-forever-kb/ai/item/4500.md) · Bag Bag · req -
+- [Traveler's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/8293.md) · Waist Leather · req 51
+- [Traveler's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/8294.md) · Feet Leather · req 52
+- [Traveler's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/8295.md) · Wrist Leather · req 51
+- [Traveler's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/8297.md) · Back Cloth · req 50
+- [Traveler's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/8298.md) · Hands Leather · req 52
+- [Traveler's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/8299.md) · Head Leather · req 54
+- [Traveler's Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/8296.md) · Chest Leather · req 56
+- [Traveler's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/8300.md) · Legs Leather · req 55
+- [Traveler's Shawl](https://gblaku.github.io/wow-forever-kb/ai/item/277289.md) · Back Cloth · req 1
+- [Traveler's Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/8301.md) · Shoulder Leather · req 54
+- [Traveler's Symbols](https://gblaku.github.io/wow-forever-kb/ai/item/221315.md) · Non-equippable Miscellaneous · req -
+- [Traveler's Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/263414.md) · Hands Leather · req -
+- [Treads of the Wandering Nomad](https://gblaku.github.io/wow-forever-kb/ai/item/21810.md) · Feet Cloth · req 60
+- [Treant Muisek](https://gblaku.github.io/wow-forever-kb/ai/item/9593.md) · Non-equippable Quest · req -
+- [Treant Muisek Vessel](https://gblaku.github.io/wow-forever-kb/ai/item/9606.md) · Non-equippable Quest · req -
+- [Treant's Bane](https://gblaku.github.io/wow-forever-kb/ai/item/18538.md) · Two-Hand Two-Handed Axe · req 58
+- [Treasure Trowel 3000](https://gblaku.github.io/wow-forever-kb/ai/item/246683.md) · Non-equippable Quest · req 1
+- [Treat Bag](https://gblaku.github.io/wow-forever-kb/ai/item/20393.md) · Non-equippable Junk · req -
+- [Treat for Snufflesnout](https://gblaku.github.io/wow-forever-kb/ai/item/265810.md) · Non-equippable Quest · req 1
+- [Treated Ancient Blade](https://gblaku.github.io/wow-forever-kb/ai/item/18492.md) · Non-equippable Quest · req -
+- [Treated Ancient Blade](https://gblaku.github.io/wow-forever-kb/ai/item/228697.md) · Non-equippable Quest · req -
+- [Treaty of Understanding](https://gblaku.github.io/wow-forever-kb/ai/item/281030.md) · Non-equippable Quest · req 1
+- [Tree Bark Jacket](https://gblaku.github.io/wow-forever-kb/ai/item/1486.md) · Chest Cloth · req 19
+- [Tree Frog Box](https://gblaku.github.io/wow-forever-kb/ai/item/11026.md) · Non-equippable Pet · req -
+- [Tree Sprouting Kit](https://gblaku.github.io/wow-forever-kb/ai/item/266161.md) · Non-equippable Quest · req -
+- [Treetop Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/11911.md) · Legs Cloth · req -
+- [Trelane's Ember Agate](https://gblaku.github.io/wow-forever-kb/ai/item/4532.md) · Non-equippable Quest · req -
+- [Trelane's Orb](https://gblaku.github.io/wow-forever-kb/ai/item/4531.md) · Non-equippable Quest · req -
+- [Trelane's Phylactery](https://gblaku.github.io/wow-forever-kb/ai/item/4530.md) · Non-equippable Quest · req -
+- [Trelane's Wand of Invocation](https://gblaku.github.io/wow-forever-kb/ai/item/4525.md) · Non-equippable Quest · req -
+- [Tremayne Family Blacksmithing Techniques](https://gblaku.github.io/wow-forever-kb/ai/item/278868.md) · Non-equippable Quest · req 36
+- [Treshala's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/5825.md) · Non-equippable Quest · req -
+- [Tressermane Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/13169.md) · Legs Leather · req 55
+- [Trevan's Weapon Notes](https://gblaku.github.io/wow-forever-kb/ai/item/267454.md) · Non-equippable Quest · req -
+- [Triad Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/21692.md) · Waist Plate · req 60
+- [Triage Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/16991.md) · Non-equippable Quest · req -
+- [Triage Tea](https://gblaku.github.io/wow-forever-kb/ai/item/249868.md) · Non-equippable Food & Drink · req 25
+- [Triangulation Samophlange](https://gblaku.github.io/wow-forever-kb/ai/item/239316.md) · Non-equippable Quest · req 1
+- [Tribal Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4675.md) · Waist Leather · req 5
+- [Tribal Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3284.md) · Feet Leather · req 7
+- [Tribal Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3285.md) · Wrist Leather · req 5
+- [Tribal Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/3649.md) · Shield Shield · req 6
+- [Tribal Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4674.md) · Back Cloth · req 4
+- [Tribal Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3286.md) · Hands Leather · req 7
+- [Tribal Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3287.md) · Legs Leather · req 7
+- [Tribal Raptor Feathers](https://gblaku.github.io/wow-forever-kb/ai/item/4587.md) · Non-equippable Junk · req -
+- [Tribal Vest](https://gblaku.github.io/wow-forever-kb/ai/item/3288.md) · Chest Leather · req 8
+- [Tribal War Feathers](https://gblaku.github.io/wow-forever-kb/ai/item/12960.md) · Head Leather · req 55
+- [Tribal Warrior's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/4967.md) · Shield Shield · req -
+- [Tribal Worg Helm](https://gblaku.github.io/wow-forever-kb/ai/item/6204.md) · Head Leather · req 27
+- [Trickster's Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/15360.md) · Wrist Leather · req 33
+- [Trickster's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15362.md) · Feet Leather · req 34
+- [Trickster's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15364.md) · Back Cloth · req 31
+- [Trickster's Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/15365.md) · Hands Leather · req 33
+- [Trickster's Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/15363.md) · Head Leather · req 37
+- [Trickster's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15366.md) · Legs Leather · req 35
+- [Trickster's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/15368.md) · Shoulder Leather · req 34
+- [Trickster's Protector](https://gblaku.github.io/wow-forever-kb/ai/item/15367.md) · Shield Shield · req 34
+- [Trickster's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/15361.md) · Waist Leather · req 32
+- [Trickster's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/15359.md) · Chest Leather · req 36
+- [Trindlehaven Staff](https://gblaku.github.io/wow-forever-kb/ai/item/13161.md) · Two-Hand Staff · req 56
+- [Triple-Brewed Molten Lager](https://gblaku.github.io/wow-forever-kb/ai/item/220168.md) · Non-equippable Quest · req -
+- [Triprunner Dungarees](https://gblaku.github.io/wow-forever-kb/ai/item/9624.md) · Legs Leather · req -
+- [Tristam Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/12964.md) · Legs Mail · req 58
+- [Triumphant Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15679.md) · Wrist Mail · req 56
+- [Triumphant Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/15680.md) · Chest Mail · req 60
+- [Triumphant Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15681.md) · Back Cloth · req 53
+- [Triumphant Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15682.md) · Hands Mail · req 58
+- [Triumphant Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/15683.md) · Waist Mail · req 55
+- [Triumphant Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/15685.md) · Legs Mail · req 58
+- [Triumphant Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/15678.md) · Feet Mail · req 58
+- [Triumphant Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15687.md) · Shield Shield · req 60
+- [Triumphant Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/15686.md) · Shoulder Mail · req 58
+- [Triumphant Skullcap](https://gblaku.github.io/wow-forever-kb/ai/item/15684.md) · Head Mail · req 59
+- [Triune Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/7722.md) · Neck Miscellaneous · req 39
+- [Trogg Beater](https://gblaku.github.io/wow-forever-kb/ai/item/3571.md) · Two-Hand Two-Handed Mace · req 16
+- [Trogg Brew](https://gblaku.github.io/wow-forever-kb/ai/item/4953.md) · Non-equippable Other · req -
+- [Trogg Club](https://gblaku.github.io/wow-forever-kb/ai/item/2064.md) · Main Hand One-Handed Mace · req 6
+- [Trogg Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/2787.md) · One-Hand Dagger · req 1
+- [Trogg Hand Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2054.md) · Main Hand One-Handed Axe · req 1
+- [Trogg Slicer](https://gblaku.github.io/wow-forever-kb/ai/item/6186.md) · Two-Hand Two-Handed Sword · req -
+- [Trogg Stone Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/2536.md) · Non-equippable Quest · req -
+- [Trogg's Lucky Rock](https://gblaku.github.io/wow-forever-kb/ai/item/268558.md) · Non-equippable Quest · req 7
+- [Troll Charm](https://gblaku.github.io/wow-forever-kb/ai/item/16602.md) · Non-equippable Quest · req -
+- [Troll Protector](https://gblaku.github.io/wow-forever-kb/ai/item/2040.md) · Shield Shield · req 43
+- [Troll Sweat](https://gblaku.github.io/wow-forever-kb/ai/item/1520.md) · Non-equippable Junk · req -
+- [Troll Temper](https://gblaku.github.io/wow-forever-kb/ai/item/9523.md) · Non-equippable Quest · req -
+- [Troll Tribal Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/9259.md) · Non-equippable Junk · req -
+- [Troll's Bane Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/13114.md) · Legs Leather · req 25
+- [Troll's Blood Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/3826.md) · Non-equippable Elixirs · req 26
+- [Troll's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/268560.md) · Non-equippable Quest · req 7
+- [Troll-hide Bag](https://gblaku.github.io/wow-forever-kb/ai/item/1685.md) · Bag Bag · req -
+- [Trollbane Conquests](https://gblaku.github.io/wow-forever-kb/ai/item/277194.md) · Non-equippable Quest · req -
+- [Tromping Miner's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9382.md) · Feet Leather · req 33
+- [Trophy Belt](https://gblaku.github.io/wow-forever-kb/ai/item/276724.md) · Waist Mail · req -
+- [Trophy Raptor Skull](https://gblaku.github.io/wow-forever-kb/ai/item/20016.md) · Non-equippable Junk · req -
+- [Trophy Swoop Quill](https://gblaku.github.io/wow-forever-kb/ai/item/4769.md) · Non-equippable Quest · req -
+- [Trouncing Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4464.md) · Feet Mail · req 27
+- [Trousers of the Oracle](https://gblaku.github.io/wow-forever-kb/ai/item/21352.md) · Legs Cloth · req 60
+- [Troyas' Stave](https://gblaku.github.io/wow-forever-kb/ai/item/9263.md) · Non-equippable Quest · req -
+- [Tru-Trigger Frag Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/260809.md) · Non-equippable Explosives · req 1
+- [Trueaim Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/13255.md) · Hands Mail · req 54
+- [Truefaith Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7049.md) · Hands Cloth · req 25
+- [Truefaith Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/14154.md) · Chest Cloth · req 57
+- [Trueshot Bow](https://gblaku.github.io/wow-forever-kb/ai/item/4087.md) · Ranged Bow · req 36
+- [Truesilver Bar](https://gblaku.github.io/wow-forever-kb/ai/item/6037.md) · Non-equippable Metal & Stone · req -
+- [Truesilver Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/7939.md) · Chest Plate · req 44
+- [Truesilver Champion](https://gblaku.github.io/wow-forever-kb/ai/item/7960.md) · Two-Hand Two-Handed Sword · req 47
+- [Truesilver Conduit](https://gblaku.github.io/wow-forever-kb/ai/item/249455.md) · Held In Off-hand Miscellaneous · req 45
+- [Truesilver Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/7938.md) · Hands Plate · req 40
+- [Truesilver Ore](https://gblaku.github.io/wow-forever-kb/ai/item/7911.md) · Non-equippable Metal & Stone · req -
+- [Truesilver Rod](https://gblaku.github.io/wow-forever-kb/ai/item/11144.md) · Non-equippable Enchanting · req -
+- [Truesilver Shafted Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/22235.md) · Non-equippable Holiday · req -
+- [Truesilver Skeleton Key](https://gblaku.github.io/wow-forever-kb/ai/item/15871.md) · Non-equippable Other · req -
+- [Truesilver Transformer](https://gblaku.github.io/wow-forever-kb/ai/item/18631.md) · Non-equippable Parts · req -
+- [Truesong's Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/260209.md) · Main Hand One-Handed Mace · req -
+- [Truestrike Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/12927.md) · Shoulder Leather · req 56
+- [Truncheon](https://gblaku.github.io/wow-forever-kb/ai/item/2524.md) · Main Hand One-Handed Mace · req 29
+- [Truskis' Cheesecake Slice](https://gblaku.github.io/wow-forever-kb/ai/item/287416.md) · Non-equippable Food & Drink · req 1
+- [Trusty Sword](https://gblaku.github.io/wow-forever-kb/ai/item/281313.md) · Two-Hand Two-Handed Sword · req -
+- [Trusty Wrench](https://gblaku.github.io/wow-forever-kb/ai/item/263313.md) · One-Hand One-Handed Mace · req -
+- [Truthbearer](https://gblaku.github.io/wow-forever-kb/ai/item/231901.md) · Non-equippable Quest · req 60
+- [Truthseeker's Bow](https://gblaku.github.io/wow-forever-kb/ai/item/277254.md) · Ranged Bow · req 40
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,228 @@
+# Item names starting with RUNE_
+
+Name · slot/type · required level
+
+- [Rune Band of Wizardry](https://gblaku.github.io/wow-forever-kb/ai/item/22339.md) · Finger Miscellaneous · req 58
+- [Rune Edge](https://gblaku.github.io/wow-forever-kb/ai/item/12779.md) · One-Hand One-Handed Axe · req 52
+- [Rune of Aegis](https://gblaku.github.io/wow-forever-kb/ai/item/205685.md) · Non-equippable Other · req 1
+- [Rune of Affliction](https://gblaku.github.io/wow-forever-kb/ai/item/221482.md) · Non-equippable Other · req 1
+- [Rune of Alacrity](https://gblaku.github.io/wow-forever-kb/ai/item/221512.md) · Non-equippable Other · req 1
+- [Rune of Ancestral Awakening](https://gblaku.github.io/wow-forever-kb/ai/item/212560.md) · Non-equippable Other · req 1
+- [Rune of Arcane Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226413.md) · Non-equippable Other · req -
+- [Rune of Axe Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226407.md) · Non-equippable Other · req -
+- [Rune of Backdraft](https://gblaku.github.io/wow-forever-kb/ai/item/232459.md) · Non-equippable Other · req 1
+- [Rune of Beast Mastery](https://gblaku.github.io/wow-forever-kb/ai/item/208701.md) · Non-equippable Other · req 1
+- [Rune of Beckoning Light](https://gblaku.github.io/wow-forever-kb/ai/item/211387.md) · Non-equippable Other · req 1
+- [Rune of Berserk](https://gblaku.github.io/wow-forever-kb/ai/item/213117.md) · Non-equippable Other · req 1
+- [Rune of Blade Dance](https://gblaku.github.io/wow-forever-kb/ai/item/208771.md) · Non-equippable Other · req 1
+- [Rune of Blood Frenzy](https://gblaku.github.io/wow-forever-kb/ai/item/204441.md) · Non-equippable Other · req 1
+- [Rune of Blood Surge](https://gblaku.github.io/wow-forever-kb/ai/item/213103.md) · Non-equippable Other · req 1
+- [Rune of Bloodshed](https://gblaku.github.io/wow-forever-kb/ai/item/221517.md) · Non-equippable Other · req 1
+- [Rune of Burn](https://gblaku.github.io/wow-forever-kb/ai/item/221483.md) · Non-equippable Other · req 1
+- [Rune of Burning Darkness](https://gblaku.github.io/wow-forever-kb/ai/item/212561.md) · Non-equippable Other · req 1
+- [Rune of Carnage](https://gblaku.github.io/wow-forever-kb/ai/item/221461.md) · Non-equippable Other · req 1
+- [Rune of Carve](https://gblaku.github.io/wow-forever-kb/ai/item/206032.md) · Non-equippable Other · req 1
+- [Rune of Channeling](https://gblaku.github.io/wow-forever-kb/ai/item/208750.md) · Non-equippable Other · req 1
+- [Rune of Chaos Bolt](https://gblaku.github.io/wow-forever-kb/ai/item/205228.md) · Non-equippable Other · req 1
+- [Rune of Close Combat](https://gblaku.github.io/wow-forever-kb/ai/item/213124.md) · Non-equippable Other · req 1
+- [Rune of Cobra Slayer](https://gblaku.github.io/wow-forever-kb/ai/item/211205.md) · Non-equippable Other · req 1
+- [Rune of Cobra Strikes](https://gblaku.github.io/wow-forever-kb/ai/item/210596.md) · Non-equippable Other · req 1
+- [Rune of Composure](https://gblaku.github.io/wow-forever-kb/ai/item/225740.md) · Non-equippable Other · req 1
+- [Rune of Consuming Rage](https://gblaku.github.io/wow-forever-kb/ai/item/210573.md) · Non-equippable Other · req 1
+- [Rune of Dagger Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226409.md) · Non-equippable Other · req -
+- [Rune of Deadly Brew](https://gblaku.github.io/wow-forever-kb/ai/item/203994.md) · Non-equippable Other · req 1
+- [Rune of Decimation](https://gblaku.github.io/wow-forever-kb/ai/item/225686.md) · Non-equippable Other · req 1
+- [Rune of Decoys](https://gblaku.github.io/wow-forever-kb/ai/item/213096.md) · Non-equippable Other · req 1
+- [Rune of Defense Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226694.md) · Non-equippable Other · req -
+- [Rune of Demolition](https://gblaku.github.io/wow-forever-kb/ai/item/220913.md) · Non-equippable Other · req 1
+- [Rune of Despair](https://gblaku.github.io/wow-forever-kb/ai/item/232461.md) · Non-equippable Other · req 1
+- [Rune of Detonation](https://gblaku.github.io/wow-forever-kb/ai/item/221515.md) · Non-equippable Other · req 1
+- [Rune of Devastate](https://gblaku.github.io/wow-forever-kb/ai/item/204703.md) · Non-equippable Other · req 1
+- [Rune of Displacement](https://gblaku.github.io/wow-forever-kb/ai/item/232460.md) · Non-equippable Other · req 1
+- [Rune of Divine Light](https://gblaku.github.io/wow-forever-kb/ai/item/205897.md) · Non-equippable Other · req 1
+- [Rune of Divine Storm](https://gblaku.github.io/wow-forever-kb/ai/item/235600.md) · Non-equippable Other · req 1
+- [Rune of Dual Wield Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/210823.md) · Non-equippable Other · req 1
+- [Rune of Duty](https://gblaku.github.io/wow-forever-kb/ai/item/21567.md) · Trinket Miscellaneous · req 40
+- [Rune of Duty](https://gblaku.github.io/wow-forever-kb/ai/item/21568.md) · Trinket Miscellaneous · req 20
+- [Rune of Earth Shield](https://gblaku.github.io/wow-forever-kb/ai/item/210746.md) · Non-equippable Other · req 1
+- [Rune of Eclipse](https://gblaku.github.io/wow-forever-kb/ai/item/212548.md) · Non-equippable Other · req 1
+- [Rune of Efflorescence](https://gblaku.github.io/wow-forever-kb/ai/item/220360.md) · Non-equippable Other · req 1
+- [Rune of Endless Rage](https://gblaku.github.io/wow-forever-kb/ai/item/208741.md) · Non-equippable Other · req 1
+- [Rune of Escape](https://gblaku.github.io/wow-forever-kb/ai/item/11198.md) · Non-equippable Quest · req -
+- [Rune of Everlasting Affliction](https://gblaku.github.io/wow-forever-kb/ai/item/211392.md) · Non-equippable Other · req 1
+- [Rune of Explosive Shot](https://gblaku.github.io/wow-forever-kb/ai/item/206169.md) · Non-equippable Other · req 1
+- [Rune of Expose Weakness](https://gblaku.github.io/wow-forever-kb/ai/item/211301.md) · Non-equippable Other · req -
+- [Rune of Exposure](https://gblaku.github.io/wow-forever-kb/ai/item/213123.md) · Non-equippable Other · req 1
+- [Rune of Fanaticism](https://gblaku.github.io/wow-forever-kb/ai/item/235601.md) · Non-equippable Other · req 1
+- [Rune of Feral Combat Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226419.md) · Non-equippable Other · req -
+- [Rune of Fire Nova](https://gblaku.github.io/wow-forever-kb/ai/item/213094.md) · Non-equippable Other · req 1
+- [Rune of Fire Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226414.md) · Non-equippable Other · req -
+- [Rune of Firepower](https://gblaku.github.io/wow-forever-kb/ai/item/221514.md) · Non-equippable Other · req 1
+- [Rune of Fires Wake](https://gblaku.github.io/wow-forever-kb/ai/item/211476.md) · Non-equippable Other · req 1
+- [Rune of Fist Weapon Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226411.md) · Non-equippable Other · req -
+- [Rune of Flagellation](https://gblaku.github.io/wow-forever-kb/ai/item/210569.md) · Non-equippable Other · req 1
+- [Rune of Flanking](https://gblaku.github.io/wow-forever-kb/ai/item/205979.md) · Non-equippable Other · req 1
+- [Rune of Focus](https://gblaku.github.io/wow-forever-kb/ai/item/221433.md) · Non-equippable Other · req 1
+- [Rune of Focused Fire](https://gblaku.github.io/wow-forever-kb/ai/item/221445.md) · Non-equippable Other · req 1
+- [Rune of Focused Rage](https://gblaku.github.io/wow-forever-kb/ai/item/213109.md) · Non-equippable Other · req 1
+- [Rune of Forbidden Knowledge](https://gblaku.github.io/wow-forever-kb/ai/item/213100.md) · Non-equippable Other · req 1
+- [Rune of Fortune](https://gblaku.github.io/wow-forever-kb/ai/item/191459.md) · Non-equippable Other · req 1
+- [Rune of Foul Play](https://gblaku.github.io/wow-forever-kb/ai/item/221428.md) · Non-equippable Other · req 1
+- [Rune of Frenzied Assault](https://gblaku.github.io/wow-forever-kb/ai/item/204716.md) · Non-equippable Other · req 1
+- [Rune of Frost Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226415.md) · Non-equippable Other · req -
+- [Rune of Furious Thunder](https://gblaku.github.io/wow-forever-kb/ai/item/204809.md) · Non-equippable Other · req 1
+- [Rune of Grace](https://gblaku.github.io/wow-forever-kb/ai/item/204912.md) · Non-equippable Other · req 1
+- [Rune of Grace](https://gblaku.github.io/wow-forever-kb/ai/item/219147.md) · Non-equippable Other · req 1
+- [Rune of Hammer of the Righteous](https://gblaku.github.io/wow-forever-kb/ai/item/235602.md) · Non-equippable Other · req 1
+- [Rune of Haunting](https://gblaku.github.io/wow-forever-kb/ai/item/205230.md) · Non-equippable Other · req 1
+- [Rune of Healing Rage](https://gblaku.github.io/wow-forever-kb/ai/item/212562.md) · Non-equippable Other · req 1
+- [Rune of Healing Rain](https://gblaku.github.io/wow-forever-kb/ai/item/211391.md) · Non-equippable Other · req 1
+- [Rune of Healing Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/231829.md) · Non-equippable Other · req -
+- [Rune of Holy Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226418.md) · Non-equippable Other · req -
+- [Rune of Hope](https://gblaku.github.io/wow-forever-kb/ai/item/213141.md) · Non-equippable Other · req 1
+- [Rune of Immolation Aura](https://gblaku.github.io/wow-forever-kb/ai/item/220618.md) · Non-equippable Other · req 1
+- [Rune of Improved Sanctuary](https://gblaku.github.io/wow-forever-kb/ai/item/232458.md) · Non-equippable Other · req 1
+- [Rune of Incinerate](https://gblaku.github.io/wow-forever-kb/ai/item/211477.md) · Non-equippable Other · req 1
+- [Rune of Infernal Armor](https://gblaku.github.io/wow-forever-kb/ai/item/225687.md) · Non-equippable Other · req 1
+- [Rune of Infusions](https://gblaku.github.io/wow-forever-kb/ai/item/213130.md) · Non-equippable Other · req 1
+- [Rune of Inspiration](https://gblaku.github.io/wow-forever-kb/ai/item/206264.md) · Non-equippable Other · req 1
+- [Rune of Instinct](https://gblaku.github.io/wow-forever-kb/ai/item/213119.md) · Non-equippable Other · req 1
+- [Rune of Intervention](https://gblaku.github.io/wow-forever-kb/ai/item/213111.md) · Non-equippable Other · req 1
+- [Rune of Invigoration](https://gblaku.github.io/wow-forever-kb/ai/item/213125.md) · Non-equippable Other · req 1
+- [Rune of Invocation](https://gblaku.github.io/wow-forever-kb/ai/item/213098.md) · Non-equippable Other · req 1
+- [Rune of Kill Command](https://gblaku.github.io/wow-forever-kb/ai/item/209852.md) · Non-equippable Other · req 1
+- [Rune of Knives](https://gblaku.github.io/wow-forever-kb/ai/item/227921.md) · Non-equippable Other · req 1
+- [Rune of Lacerate](https://gblaku.github.io/wow-forever-kb/ai/item/208687.md) · Non-equippable Other · req 1
+- [Rune of Life](https://gblaku.github.io/wow-forever-kb/ai/item/206970.md) · Non-equippable Other · req 1
+- [Rune of Light's Embrace](https://gblaku.github.io/wow-forever-kb/ai/item/213129.md) · Non-equippable Other · req 1
+- [Rune of Lone Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/210818.md) · Non-equippable Other · req 1
+- [Rune of Mace Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226408.md) · Non-equippable Other · req -
+- [Rune of Main Gauche](https://gblaku.github.io/wow-forever-kb/ai/item/210653.md) · Non-equippable Other · req 1
+- [Rune of Mark of Chaos](https://gblaku.github.io/wow-forever-kb/ai/item/225688.md) · Non-equippable Other · req 1
+- [Rune of Marksmanship](https://gblaku.github.io/wow-forever-kb/ai/item/206155.md) · Non-equippable Other · req 1
+- [Rune of Meditation Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/231828.md) · Non-equippable Other · req -
+- [Rune of Mending](https://gblaku.github.io/wow-forever-kb/ai/item/208767.md) · Non-equippable Other · req -
+- [Rune of Mental Dexterity](https://gblaku.github.io/wow-forever-kb/ai/item/220610.md) · Non-equippable Other · req 1
+- [Rune of Metamorphosis](https://gblaku.github.io/wow-forever-kb/ai/item/19340.md) · Trinket Miscellaneous · req 60
+- [Rune of Metamorphosis](https://gblaku.github.io/wow-forever-kb/ai/item/210980.md) · Non-equippable Other · req 1
+- [Rune of Mutilation](https://gblaku.github.io/wow-forever-kb/ai/item/203990.md) · Non-equippable Other · req 1
+- [Rune of Mutilation](https://gblaku.github.io/wow-forever-kb/ai/item/210229.md) · Non-equippable Other · req -
+- [Rune of Natural Potential](https://gblaku.github.io/wow-forever-kb/ai/item/206963.md) · Non-equippable Other · req 1
+- [Rune of Nature Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226416.md) · Non-equippable Other · req -
+- [Rune of Nesting](https://gblaku.github.io/wow-forever-kb/ai/item/3408.md) · Non-equippable Quest · req -
+- [Rune of Nourishing](https://gblaku.github.io/wow-forever-kb/ai/item/213074.md) · Non-equippable Other · req 1
+- [Rune of Opening](https://gblaku.github.io/wow-forever-kb/ai/item/3745.md) · Non-equippable Quest · req -
+- [Rune of Overcharged](https://gblaku.github.io/wow-forever-kb/ai/item/220616.md) · Non-equippable Other · req 1
+- [Rune of Pandemic](https://gblaku.github.io/wow-forever-kb/ai/item/220617.md) · Non-equippable Other · req 1
+- [Rune of Perfection](https://gblaku.github.io/wow-forever-kb/ai/item/21565.md) · Trinket Miscellaneous · req 40
+- [Rune of Perfection](https://gblaku.github.io/wow-forever-kb/ai/item/21566.md) · Trinket Miscellaneous · req 20
+- [Rune of Piety](https://gblaku.github.io/wow-forever-kb/ai/item/213128.md) · Non-equippable Other · req 1
+- [Rune of Pole Weapon Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226412.md) · Non-equippable Other · req -
+- [Rune of Portals](https://gblaku.github.io/wow-forever-kb/ai/item/17032.md) · Non-equippable Reagent · req -
+- [Rune of Potency](https://gblaku.github.io/wow-forever-kb/ai/item/221513.md) · Non-equippable Other · req 1
+- [Rune of Power](https://gblaku.github.io/wow-forever-kb/ai/item/213093.md) · Non-equippable Other · req 1
+- [Rune of Precision](https://gblaku.github.io/wow-forever-kb/ai/item/204174.md) · Non-equippable Other · req 1
+- [Rune of Primal Energy](https://gblaku.github.io/wow-forever-kb/ai/item/221516.md) · Non-equippable Other · req 1
+- [Rune of Primordial Fury](https://gblaku.github.io/wow-forever-kb/ai/item/210811.md) · Non-equippable Other · req 1
+- [Rune of Purifying Power](https://gblaku.github.io/wow-forever-kb/ai/item/232462.md) · Non-equippable Other · req 1
+- [Rune of Quick Draw](https://gblaku.github.io/wow-forever-kb/ai/item/203991.md) · Non-equippable Other · req 1
+- [Rune of Quick Strike](https://gblaku.github.io/wow-forever-kb/ai/item/208778.md) · Non-equippable Other · req 1
+- [Rune of Raging Blow](https://gblaku.github.io/wow-forever-kb/ai/item/210015.md) · Non-equippable Other · req 1
+- [Rune of Ranged Weapon Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226410.md) · Non-equippable Other · req -
+- [Rune of Rebuke](https://gblaku.github.io/wow-forever-kb/ai/item/205683.md) · Non-equippable Other · req 1
+- [Rune of Recall](https://gblaku.github.io/wow-forever-kb/ai/item/18149.md) · Non-equippable Quest · req -
+- [Rune of Recall](https://gblaku.github.io/wow-forever-kb/ai/item/18150.md) · Non-equippable Quest · req -
+- [Rune of Righteous Vengeance](https://gblaku.github.io/wow-forever-kb/ai/item/235603.md) · Non-equippable Other · req 1
+- [Rune of Riptide](https://gblaku.github.io/wow-forever-kb/ai/item/221490.md) · Non-equippable Other · req 1
+- [Rune of Rolling Thunder](https://gblaku.github.io/wow-forever-kb/ai/item/220613.md) · Non-equippable Other · req 1
+- [Rune of Ruthless Precision](https://gblaku.github.io/wow-forever-kb/ai/item/213104.md) · Non-equippable Other · req 1
+- [Rune of Saber Slash](https://gblaku.github.io/wow-forever-kb/ai/item/208772.md) · Non-equippable Other · req 1
+- [Rune of Sacred Shields](https://gblaku.github.io/wow-forever-kb/ai/item/213131.md) · Non-equippable Other · req 1
+- [Rune of Sacrifice](https://gblaku.github.io/wow-forever-kb/ai/item/210820.md) · Non-equippable Other · req 1
+- [Rune of Serpent Spread](https://gblaku.github.io/wow-forever-kb/ai/item/211385.md) · Non-equippable Other · req 1
+- [Rune of Shadow Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226417.md) · Non-equippable Other · req -
+- [Rune of Shadowbolts](https://gblaku.github.io/wow-forever-kb/ai/item/208744.md) · Non-equippable Other · req 1
+- [Rune of Shadowflames](https://gblaku.github.io/wow-forever-kb/ai/item/213101.md) · Non-equippable Other · req 1
+- [Rune of Shadowstep](https://gblaku.github.io/wow-forever-kb/ai/item/210979.md) · Non-equippable Other · req 1
+- [Rune of Shadowstrike](https://gblaku.github.io/wow-forever-kb/ai/item/204795.md) · Non-equippable Other · req 1
+- [Rune of Shelling](https://gblaku.github.io/wow-forever-kb/ai/item/226587.md) · Non-equippable Other · req 1
+- [Rune of Shield of Righteousness](https://gblaku.github.io/wow-forever-kb/ai/item/235604.md) · Non-equippable Other · req 1
+- [Rune of Shiving](https://gblaku.github.io/wow-forever-kb/ai/item/210252.md) · Non-equippable Other · req 1
+- [Rune of Shock and Awe](https://gblaku.github.io/wow-forever-kb/ai/item/235605.md) · Non-equippable Other · req 1
+- [Rune of Single-Minded Fury](https://gblaku.github.io/wow-forever-kb/ai/item/211393.md) · Non-equippable Other · req 1
+- [Rune of Skull Bash](https://gblaku.github.io/wow-forever-kb/ai/item/206992.md) · Non-equippable Other · req 1
+- [Rune of Slaughter](https://gblaku.github.io/wow-forever-kb/ai/item/203993.md) · Non-equippable Other · req 1
+- [Rune of Soul Siphon](https://gblaku.github.io/wow-forever-kb/ai/item/205022.md) · Non-equippable Other · req 1
+- [Rune of Static Shock](https://gblaku.github.io/wow-forever-kb/ai/item/220614.md) · Non-equippable Other · req 1
+- [Rune of Steady Shot](https://gblaku.github.io/wow-forever-kb/ai/item/213122.md) · Non-equippable Other · req 1
+- [Rune of Subtlety](https://gblaku.github.io/wow-forever-kb/ai/item/213136.md) · Non-equippable Other · req 1
+- [Rune of Survival](https://gblaku.github.io/wow-forever-kb/ai/item/210817.md) · Non-equippable Other · req 1
+- [Rune of Sword Specialization](https://gblaku.github.io/wow-forever-kb/ai/item/226406.md) · Non-equippable Other · req -
+- [Rune of Synergy](https://gblaku.github.io/wow-forever-kb/ai/item/213090.md) · Non-equippable Other · req 1
+- [Rune of Tactics](https://gblaku.github.io/wow-forever-kb/ai/item/205215.md) · Non-equippable Other · req 1
+- [Rune of Teasing](https://gblaku.github.io/wow-forever-kb/ai/item/211390.md) · Non-equippable Other · req 1
+- [Rune of Teleportation](https://gblaku.github.io/wow-forever-kb/ai/item/17031.md) · Non-equippable Reagent · req -
+- [Rune of Teleportation: Antechamber](https://gblaku.github.io/wow-forever-kb/ai/item/191267.md) · Non-equippable Other · req 1
+- [Rune of Teleportation: Frostwyrm's Lair](https://gblaku.github.io/wow-forever-kb/ai/item/191288.md) · Non-equippable Other · req 1
+- [Rune of the Assailant](https://gblaku.github.io/wow-forever-kb/ai/item/213137.md) · Non-equippable Other · req 1
+- [Rune of the Assassin](https://gblaku.github.io/wow-forever-kb/ai/item/213139.md) · Non-equippable Other · req 1
+- [Rune of the Avenger](https://gblaku.github.io/wow-forever-kb/ai/item/211488.md) · Non-equippable Other · req 1
+- [Rune of the Bloodthirsty](https://gblaku.github.io/wow-forever-kb/ai/item/221267.md) · Non-equippable Other · req 1
+- [Rune of the Bound Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/225914.md) · Non-equippable Other · req 1
+- [Rune of the Chimera](https://gblaku.github.io/wow-forever-kb/ai/item/206168.md) · Non-equippable Other · req 1
+- [Rune of the Commander](https://gblaku.github.io/wow-forever-kb/ai/item/213110.md) · Non-equippable Other · req 1
+- [Rune of the Coterie](https://gblaku.github.io/wow-forever-kb/ai/item/217736.md) · Non-equippable Other · req 1
+- [Rune of the Crimson Tempest](https://gblaku.github.io/wow-forever-kb/ai/item/227456.md) · Non-equippable Other · req 1
+- [Rune of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/19812.md) · Trinket Miscellaneous · req -
+- [Rune of the Dreamer](https://gblaku.github.io/wow-forever-kb/ai/item/213120.md) · Non-equippable Other · req 1
+- [Rune of the Falling Star](https://gblaku.github.io/wow-forever-kb/ai/item/227749.md) · Non-equippable Other · req 1
+- [Rune of the Felguard](https://gblaku.github.io/wow-forever-kb/ai/item/221499.md) · Non-equippable Other · req 1
+- [Rune of the First Warrior](https://gblaku.github.io/wow-forever-kb/ai/item/226680.md) · Non-equippable Other · req 1
+- [Rune of the Gladiator](https://gblaku.github.io/wow-forever-kb/ai/item/220164.md) · Non-equippable Other · req 1
+- [Rune of the Guard Captain](https://gblaku.github.io/wow-forever-kb/ai/item/19120.md) · Trinket Miscellaneous · req -
+- [Rune of the Guardian](https://gblaku.github.io/wow-forever-kb/ai/item/213132.md) · Non-equippable Other · req 1
+- [Rune of the Guerrilla](https://gblaku.github.io/wow-forever-kb/ai/item/226252.md) · Non-equippable Other · req 1
+- [Rune of the Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/223288.md) · Non-equippable Other · req 1
+- [Rune of the Jungle Cat](https://gblaku.github.io/wow-forever-kb/ai/item/220791.md) · Non-equippable Other · req 1
+- [Rune of the Jungle King](https://gblaku.github.io/wow-forever-kb/ai/item/213118.md) · Non-equippable Other · req 1
+- [Rune of the Knight](https://gblaku.github.io/wow-forever-kb/ai/item/221510.md) · Non-equippable Other · req 1
+- [Rune of the Mind](https://gblaku.github.io/wow-forever-kb/ai/item/208764.md) · Non-equippable Other · req -
+- [Rune of the Moon Goddess](https://gblaku.github.io/wow-forever-kb/ai/item/221020.md) · Non-equippable Other · req 1
+- [Rune of the Pact](https://gblaku.github.io/wow-forever-kb/ai/item/210824.md) · Non-equippable Other · req 1
+- [Rune of the Poisoned Blade](https://gblaku.github.io/wow-forever-kb/ai/item/212559.md) · Non-equippable Other · req 1
+- [Rune of the Protector](https://gblaku.github.io/wow-forever-kb/ai/item/221511.md) · Non-equippable Other · req 1
+- [Rune of the Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/220687.md) · Non-equippable Other · req 1
+- [Rune of the Ravenous](https://gblaku.github.io/wow-forever-kb/ai/item/220217.md) · Non-equippable Other · req 1
+- [Rune of the Resourceful](https://gblaku.github.io/wow-forever-kb/ai/item/225955.md) · Non-equippable Other · req 1
+- [Rune of the Scrapper](https://gblaku.github.io/wow-forever-kb/ai/item/213126.md) · Non-equippable Other · req 1
+- [Rune of the Sniper](https://gblaku.github.io/wow-forever-kb/ai/item/208777.md) · Non-equippable Other · req 1
+- [Rune of the Southpaw](https://gblaku.github.io/wow-forever-kb/ai/item/213138.md) · Non-equippable Other · req 1
+- [Rune of the Stars](https://gblaku.github.io/wow-forever-kb/ai/item/210500.md) · Non-equippable Other · req 1
+- [Rune of the Storm](https://gblaku.github.io/wow-forever-kb/ai/item/213086.md) · Non-equippable Other · req 1
+- [Rune of the Sun](https://gblaku.github.io/wow-forever-kb/ai/item/206989.md) · Non-equippable Other · req 1
+- [Rune of the Swashbuckler](https://gblaku.github.io/wow-forever-kb/ai/item/227922.md) · Non-equippable Other · req 1
+- [Rune of the Trapper](https://gblaku.github.io/wow-forever-kb/ai/item/212549.md) · Non-equippable Other · req 1
+- [Rune of the Unbridled](https://gblaku.github.io/wow-forever-kb/ai/item/220682.md) · Non-equippable Other · req 1
+- [Rune of the Warbringer](https://gblaku.github.io/wow-forever-kb/ai/item/210825.md) · Non-equippable Other · req 1
+- [Rune of the Watchman](https://gblaku.github.io/wow-forever-kb/ai/item/221473.md) · Non-equippable Other · req 1
+- [Rune of the Windstorm](https://gblaku.github.io/wow-forever-kb/ai/item/220754.md) · Non-equippable Other · req 1
+- [Rune of the World Tree](https://gblaku.github.io/wow-forever-kb/ai/item/227746.md) · Non-equippable Other · req 1
+- [Rune of Tidal Waves](https://gblaku.github.io/wow-forever-kb/ai/item/220612.md) · Non-equippable Other · req 1
+- [Rune of Trickery](https://gblaku.github.io/wow-forever-kb/ai/item/203992.md) · Non-equippable Other · req -
+- [Rune of Two-Handed Mastery](https://gblaku.github.io/wow-forever-kb/ai/item/216606.md) · Non-equippable Other · req 1
+- [Rune of Vengeance](https://gblaku.github.io/wow-forever-kb/ai/item/221489.md) · Non-equippable Other · req 1
+- [Rune of Venom](https://gblaku.github.io/wow-forever-kb/ai/item/210322.md) · Non-equippable Other · req 1
+- [Rune of Victory Rush](https://gblaku.github.io/wow-forever-kb/ai/item/204806.md) · Non-equippable Other · req 1
+- [Rune of Warfare](https://gblaku.github.io/wow-forever-kb/ai/item/212551.md) · Non-equippable Other · req 1
+- [Rune of Wickedness](https://gblaku.github.io/wow-forever-kb/ai/item/213102.md) · Non-equippable Other · req 1
+- [Rune of Wild Growth](https://gblaku.github.io/wow-forever-kb/ai/item/210137.md) · Non-equippable Other · req 1
+- [Rune of Wrath](https://gblaku.github.io/wow-forever-kb/ai/item/220165.md) · Non-equippable Other · req 1
+- [Rune Sword](https://gblaku.github.io/wow-forever-kb/ai/item/15216.md) · One-Hand One-Handed Sword · req 46
+- [Rune Thread](https://gblaku.github.io/wow-forever-kb/ai/item/14341.md) · Non-equippable Cloth · req -
+- [Rune-Etched Ring](https://gblaku.github.io/wow-forever-kb/ai/item/281320.md) · Finger Miscellaneous · req -
+- [Rune-Inscribed Note](https://gblaku.github.io/wow-forever-kb/ai/item/9552.md) · Non-equippable Quest · req -
+- [Rune-Inscribed Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/9568.md) · Non-equippable Quest · req -
+- [Rune-inscribed Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/3353.md) · Non-equippable Quest · req -
+- [Rune-Inscribed Tablet](https://gblaku.github.io/wow-forever-kb/ai/item/9562.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

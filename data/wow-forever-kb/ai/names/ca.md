@@ -1,0 +1,172 @@
+# Item names starting with CA
+
+Name · slot/type · required level
+
+- [Ca'zass's Head](https://gblaku.github.io/wow-forever-kb/ai/item/273883.md) · Non-equippable Quest · req -
+- [Cabalist Belt](https://gblaku.github.io/wow-forever-kb/ai/item/7535.md) · Waist Leather · req 41
+- [Cabalist Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7531.md) · Feet Leather · req 41
+- [Cabalist Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7534.md) · Wrist Leather · req 40
+- [Cabalist Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/7527.md) · Chest Leather · req 45
+- [Cabalist Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7533.md) · Back Cloth · req 39
+- [Cabalist Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7530.md) · Hands Leather · req 41
+- [Cabalist Helm](https://gblaku.github.io/wow-forever-kb/ai/item/7529.md) · Head Leather · req 42
+- [Cabalist Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/7528.md) · Legs Leather · req 43
+- [Cabalist Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/7532.md) · Shoulder Leather · req 42
+- [Cabbage Kimchi](https://gblaku.github.io/wow-forever-kb/ai/item/21031.md) · Non-equippable Food & Drink · req 45
+- [Cache of Mau'ari](https://gblaku.github.io/wow-forever-kb/ai/item/12384.md) · Non-equippable Quest · req -
+- [Cache of Zanzil's Altered Mixture](https://gblaku.github.io/wow-forever-kb/ai/item/8073.md) · Non-equippable Quest · req 1
+- [Cactus Apple](https://gblaku.github.io/wow-forever-kb/ai/item/11583.md) · Non-equippable Quest · req -
+- [Cactus Apple Surprise](https://gblaku.github.io/wow-forever-kb/ai/item/11584.md) · Non-equippable Food & Drink · req -
+- [Cadaverous Armor](https://gblaku.github.io/wow-forever-kb/ai/item/14637.md) · Chest Leather · req 56
+- [Cadaverous Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14636.md) · Waist Leather · req 56
+- [Cadaverous Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14640.md) · Hands Leather · req 56
+- [Cadaverous Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14638.md) · Legs Leather · req 56
+- [Cadaverous Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/14641.md) · Feet Leather · req 56
+- [Cadet Belt](https://gblaku.github.io/wow-forever-kb/ai/item/9758.md) · Waist Mail · req 7
+- [Cadet Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9759.md) · Feet Mail · req 8
+- [Cadet Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9760.md) · Wrist Mail · req 7
+- [Cadet Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9761.md) · Back Cloth · req 6
+- [Cadet Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/9762.md) · Hands Mail · req 8
+- [Cadet Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9763.md) · Legs Mail · req 9
+- [Cadet Shield](https://gblaku.github.io/wow-forever-kb/ai/item/9764.md) · Shield Shield · req 8
+- [Cadet Vest](https://gblaku.github.io/wow-forever-kb/ai/item/9765.md) · Chest Mail · req 10
+- [Cadet's Bow](https://gblaku.github.io/wow-forever-kb/ai/item/8179.md) · Ranged Bow · req 1
+- [Caged Worg Pup](https://gblaku.github.io/wow-forever-kb/ai/item/12263.md) · Non-equippable Quest · req -
+- [Cairne's Hoofprint](https://gblaku.github.io/wow-forever-kb/ai/item/18643.md) · Non-equippable Quest · req -
+- [Cairnstone Sliver](https://gblaku.github.io/wow-forever-kb/ai/item/9654.md) · Ranged Wand · req -
+- [Calcified Excrement](https://gblaku.github.io/wow-forever-kb/ai/item/269244.md) · Non-equippable Quest · req -
+- [Calcified Smoothie](https://gblaku.github.io/wow-forever-kb/ai/item/249874.md) · Non-equippable Food & Drink · req 25
+- [Calico Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3374.md) · Waist Cloth · req 9
+- [Calico Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3375.md) · Wrist Cloth · req 7
+- [Calico Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1497.md) · Back Cloth · req 9
+- [Calico Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1498.md) · Hands Cloth · req 10
+- [Calico Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1499.md) · Legs Cloth · req 6
+- [Calico Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/1495.md) · Feet Cloth · req 8
+- [Calico Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/1501.md) · Chest Cloth · req 8
+- [Caliph Scorpidsting's Head](https://gblaku.github.io/wow-forever-kb/ai/item/8723.md) · Non-equippable Quest · req -
+- [Call of the Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/4546.md) · Non-equippable Other · req -
+- [Call to Arms Announcement](https://gblaku.github.io/wow-forever-kb/ai/item/22595.md) · Non-equippable Junk · req 1
+- [Callous Axe](https://gblaku.github.io/wow-forever-kb/ai/item/4825.md) · One-Hand One-Handed Axe · req 24
+- [Calor's Note](https://gblaku.github.io/wow-forever-kb/ai/item/2113.md) · Non-equippable Quest · req -
+- [Camouflaged Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/3585.md) · Chest Leather · req -
+- [Camp Chair](https://gblaku.github.io/wow-forever-kb/ai/item/279979.md) · Non-equippable Other · req -
+- [Camp Mojache Zukk'ash Report](https://gblaku.github.io/wow-forever-kb/ai/item/19020.md) · Non-equippable Quest · req -
+- [Camp Narache Gift Voucher](https://gblaku.github.io/wow-forever-kb/ai/item/14650.md) · Non-equippable Quest · req 1
+- [Camp Tent](https://gblaku.github.io/wow-forever-kb/ai/item/279978.md) · Non-equippable Other · req -
+- [Camper's Lure](https://gblaku.github.io/wow-forever-kb/ai/item/291005.md) · Non-equippable Device · req -
+- [Camping Knife](https://gblaku.github.io/wow-forever-kb/ai/item/10547.md) · One-Hand Dagger · req -
+- [Candied Fruit Sampler](https://gblaku.github.io/wow-forever-kb/ai/item/260623.md) · Non-equippable Food & Drink · req 25
+- [Candle of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/3080.md) · Non-equippable Quest · req -
+- [Candy Bar](https://gblaku.github.io/wow-forever-kb/ai/item/7807.md) · Non-equippable Food & Drink · req 1
+- [Candy Bar](https://gblaku.github.io/wow-forever-kb/ai/item/20390.md) · Non-equippable Other · req -
+- [Candy Cane](https://gblaku.github.io/wow-forever-kb/ai/item/17344.md) · Non-equippable Food & Drink · req 1
+- [Candy Corn](https://gblaku.github.io/wow-forever-kb/ai/item/20389.md) · Non-equippable Other · req -
+- [Cannonball Runner](https://gblaku.github.io/wow-forever-kb/ai/item/13382.md) · Trinket Miscellaneous · req 56
+- [Canopy Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/5398.md) · Legs Leather · req -
+- [Cantation of Manifestation](https://gblaku.github.io/wow-forever-kb/ai/item/7308.md) · Non-equippable Quest · req -
+- [Canvas Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3376.md) · Waist Cloth · req 13
+- [Canvas Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3377.md) · Wrist Cloth · req 14
+- [Canvas Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1766.md) · Back Cloth · req 13
+- [Canvas Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1767.md) · Hands Cloth · req 14
+- [Canvas Latchbag](https://gblaku.github.io/wow-forever-kb/ai/item/277977.md) · Bag Bag · req -
+- [Canvas Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1768.md) · Legs Cloth · req 15
+- [Canvas Scraps](https://gblaku.github.io/wow-forever-kb/ai/item/4870.md) · Non-equippable Quest · req -
+- [Canvas Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/1764.md) · Feet Cloth · req 12
+- [Canvas Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/1769.md) · Shoulder Cloth · req 15
+- [Canvas Vest](https://gblaku.github.io/wow-forever-kb/ai/item/1770.md) · Chest Cloth · req 12
+- [Cap of Harmony](https://gblaku.github.io/wow-forever-kb/ai/item/4124.md) · Head Leather · req -
+- [Cap of the Scarlet Savant](https://gblaku.github.io/wow-forever-kb/ai/item/12752.md) · Head Cloth · req -
+- [Cape of Eternal Justice](https://gblaku.github.io/wow-forever-kb/ai/item/21397.md) · Back Cloth · req 60
+- [Cape of the Black Baron](https://gblaku.github.io/wow-forever-kb/ai/item/13340.md) · Back Cloth · req 58
+- [Cape of the Brotherhood](https://gblaku.github.io/wow-forever-kb/ai/item/5193.md) · Back Cloth · req 20
+- [Cape of the Fire Salamander](https://gblaku.github.io/wow-forever-kb/ai/item/11812.md) · Back Cloth · req 53
+- [Cape of the Trinity](https://gblaku.github.io/wow-forever-kb/ai/item/21697.md) · Back Cloth · req 60
+- [Captain Aransas' Reward](https://gblaku.github.io/wow-forever-kb/ai/item/216618.md) · Non-equippable Junk · req 1
+- [Captain Nials' Correspondence](https://gblaku.github.io/wow-forever-kb/ai/item/275994.md) · Non-equippable Quest · req 1
+- [Captain Rackmore's Tiller](https://gblaku.github.io/wow-forever-kb/ai/item/16789.md) · Ranged Wand · req -
+- [Captain Rackmore's Wheel](https://gblaku.github.io/wow-forever-kb/ai/item/16788.md) · Shield Shield · req -
+- [Captain Sander's Booty Bag](https://gblaku.github.io/wow-forever-kb/ai/item/3343.md) · Bag Bag · req -
+- [Captain Sander's Locker](https://gblaku.github.io/wow-forever-kb/ai/item/270257.md) · Non-equippable Junk · req -
+- [Captain Sander's Lucky Shooter](https://gblaku.github.io/wow-forever-kb/ai/item/276694.md) · Ranged Gun · req -
+- [Captain Sander's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/3344.md) · Waist Cloth · req -
+- [Captain Sander's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/3342.md) · Shirt Miscellaneous · req -
+- [Captain Sander's Treasure Map](https://gblaku.github.io/wow-forever-kb/ai/item/1357.md) · Non-equippable Quest · req 10
+- [Captain's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7490.md) · Feet Mail · req 37
+- [Captain's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7493.md) · Wrist Mail · req 35
+- [Captain's Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/7486.md) · Chest Mail · req 39
+- [Captain's Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/7495.md) · Shield Shield · req 39
+- [Captain's Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/7488.md) · Head Mail · req 37
+- [Captain's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7492.md) · Back Cloth · req 34
+- [Captain's Documents](https://gblaku.github.io/wow-forever-kb/ai/item/5882.md) · Non-equippable Quest · req -
+- [Captain's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/7489.md) · Hands Mail · req 36
+- [Captain's Key](https://gblaku.github.io/wow-forever-kb/ai/item/9249.md) · Non-equippable Key · req -
+- [Captain's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/7487.md) · Legs Mail · req 38
+- [Captain's Shoulderguards](https://gblaku.github.io/wow-forever-kb/ai/item/7491.md) · Shoulder Mail · req 38
+- [Captain's Skeleton Key](https://gblaku.github.io/wow-forever-kb/ai/item/209608.md) · Non-equippable Key · req -
+- [Captain's Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/7494.md) · Waist Mail · req 36
+- [Captured Flame](https://gblaku.github.io/wow-forever-kb/ai/item/23083.md) · Non-equippable Pet · req -
+- [Carapace of Anub'shiah](https://gblaku.github.io/wow-forever-kb/ai/item/11678.md) · Chest Plate · req 50
+- [Carapace of Tuten'kash](https://gblaku.github.io/wow-forever-kb/ai/item/10775.md) · Chest Plate · req 40
+- [Carapace Spine Crossbow](https://gblaku.github.io/wow-forever-kb/ai/item/18738.md) · Ranged Crossbow · req 56
+- [Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/267244.md) · Non-equippable Quest · req 1
+- [Carefully Folded Note](https://gblaku.github.io/wow-forever-kb/ai/item/4098.md) · Non-equippable Quest · req 45
+- [Carefully Penned Note](https://gblaku.github.io/wow-forever-kb/ai/item/21921.md) · Non-equippable Junk · req 1
+- [Carefully Wrapped Present](https://gblaku.github.io/wow-forever-kb/ai/item/21191.md) · Non-equippable Junk · req 1
+- [Carefully Written Letter](https://gblaku.github.io/wow-forever-kb/ai/item/22264.md) · Non-equippable Junk · req 1
+- [Caretaker's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/19530.md) · Back Cloth · req 58
+- [Caretaker's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/19531.md) · Back Cloth · req 48
+- [Caretaker's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/19532.md) · Back Cloth · req 38
+- [Caretaker's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/19533.md) · Back Cloth · req 28
+- [Caretaker's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/20428.md) · Back Cloth · req 18
+- [Caretaker's Cord](https://gblaku.github.io/wow-forever-kb/ai/item/272398.md) · Waist Leather · req 60
+- [Carnage Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/281310.md) · Legs Leather · req -
+- [Carnage's Head](https://gblaku.github.io/wow-forever-kb/ai/item/280330.md) · Non-equippable Quest · req 1
+- [Carnelian Loop](https://gblaku.github.io/wow-forever-kb/ai/item/11972.md) · Finger Miscellaneous · req 35
+- [Carpenter's Mallet](https://gblaku.github.io/wow-forever-kb/ai/item/1415.md) · Main Hand One-Handed Mace · req 4
+- [Carrie's Cookbook](https://gblaku.github.io/wow-forever-kb/ai/item/239021.md) · Non-equippable Cooking · req 1
+- [Carrion Scorpid Helm](https://gblaku.github.io/wow-forever-kb/ai/item/18479.md) · Head Mail · req 55
+- [Carrion Surprise](https://gblaku.github.io/wow-forever-kb/ai/item/12213.md) · Non-equippable Food & Drink · req 5
+- [Carrot on a Stick](https://gblaku.github.io/wow-forever-kb/ai/item/11122.md) · Trinket Miscellaneous · req -
+- [Carrot Salad](https://gblaku.github.io/wow-forever-kb/ai/item/278122.md) · Non-equippable Food & Drink · req 45
+- [Carton of Mystery Meat](https://gblaku.github.io/wow-forever-kb/ai/item/17118.md) · Non-equippable Quest · req -
+- [Carved Centaur Totem](https://gblaku.github.io/wow-forever-kb/ai/item/254432.md) · Non-equippable Junk · req 1
+- [Carved Ivory Bone](https://gblaku.github.io/wow-forever-kb/ai/item/24281.md) · Non-equippable Junk · req -
+- [Carved Ogre Idol](https://gblaku.github.io/wow-forever-kb/ai/item/23716.md) · Trinket Miscellaneous · req -
+- [Carved Stone Idol](https://gblaku.github.io/wow-forever-kb/ai/item/2636.md) · Non-equippable Quest · req -
+- [Carved Stone Trinket](https://gblaku.github.io/wow-forever-kb/ai/item/280390.md) · Non-equippable Quest · req -
+- [Carved Stone Trinket](https://gblaku.github.io/wow-forever-kb/ai/item/280391.md) · Non-equippable Quest · req -
+- [Carved Stone Urn](https://gblaku.github.io/wow-forever-kb/ai/item/4610.md) · Non-equippable Quest · req -
+- [Carving Knife](https://gblaku.github.io/wow-forever-kb/ai/item/2140.md) · One-Hand Dagger · req 6
+- [Case of Blood](https://gblaku.github.io/wow-forever-kb/ai/item/18591.md) · Non-equippable Quest · req -
+- [Case of Elunite](https://gblaku.github.io/wow-forever-kb/ai/item/6812.md) · Non-equippable Other · req -
+- [Case of Fallrook Varietal](https://gblaku.github.io/wow-forever-kb/ai/item/279390.md) · Non-equippable Quest · req -
+- [Case of Homebrew](https://gblaku.github.io/wow-forever-kb/ai/item/22288.md) · Non-equippable Holiday · req -
+- [Cask of Evershine](https://gblaku.github.io/wow-forever-kb/ai/item/2696.md) · Non-equippable Quest · req -
+- [Cask of Merlot](https://gblaku.github.io/wow-forever-kb/ai/item/1941.md) · Non-equippable Quest · req -
+- [Cask of Powderfuse Port](https://gblaku.github.io/wow-forever-kb/ai/item/276068.md) · Non-equippable Quest · req 1
+- [Cask of Scalder](https://gblaku.github.io/wow-forever-kb/ai/item/6843.md) · Non-equippable Quest · req -
+- [Cask of Shimmer Stout](https://gblaku.github.io/wow-forever-kb/ai/item/3086.md) · Non-equippable Quest · req -
+- [Cassandra's Grace](https://gblaku.github.io/wow-forever-kb/ai/item/13102.md) · Head Cloth · req 42
+- [Cat Carrier (Black Tabby)](https://gblaku.github.io/wow-forever-kb/ai/item/8491.md) · Non-equippable Pet · req -
+- [Cat Carrier (Bombay)](https://gblaku.github.io/wow-forever-kb/ai/item/8485.md) · Non-equippable Pet · req -
+- [Cat Carrier (Cornish Rex)](https://gblaku.github.io/wow-forever-kb/ai/item/8486.md) · Non-equippable Pet · req -
+- [Cat Carrier (Corrupted Kitten)](https://gblaku.github.io/wow-forever-kb/ai/item/11903.md) · Non-equippable Pet · req -
+- [Cat Carrier (Orange Tabby)](https://gblaku.github.io/wow-forever-kb/ai/item/8487.md) · Non-equippable Pet · req -
+- [Cat Carrier (Siamese)](https://gblaku.github.io/wow-forever-kb/ai/item/8490.md) · Non-equippable Pet · req -
+- [Cat Carrier (Silver Tabby)](https://gblaku.github.io/wow-forever-kb/ai/item/8488.md) · Non-equippable Pet · req -
+- [Cat Carrier (White Kitten)](https://gblaku.github.io/wow-forever-kb/ai/item/8489.md) · Non-equippable Pet · req -
+- [Cat Figurine](https://gblaku.github.io/wow-forever-kb/ai/item/5329.md) · Non-equippable Junk · req -
+- [Catelyn's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/4027.md) · Non-equippable Quest · req -
+- [Cats Eye Emerald](https://gblaku.github.io/wow-forever-kb/ai/item/5097.md) · Non-equippable Quest · req -
+- [Catseye Draught](https://gblaku.github.io/wow-forever-kb/ai/item/10592.md) · Non-equippable Elixirs · req 30
+- [Catseye Ultra Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/10501.md) · Head Cloth · req -
+- [Cauldron Stirrer](https://gblaku.github.io/wow-forever-kb/ai/item/5340.md) · Two-Hand Staff · req -
+- [Caustic Smog Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250951.md) · Non-equippable Potions · req 45
+- [Cauterizing Band](https://gblaku.github.io/wow-forever-kb/ai/item/19140.md) · Finger Miscellaneous · req 60
+- [Cauterizing Band](https://gblaku.github.io/wow-forever-kb/ai/item/288930.md) · Finger Miscellaneous · req 1
+- [Cavalier Two-hander](https://gblaku.github.io/wow-forever-kb/ai/item/3206.md) · Two-Hand Two-Handed Sword · req 23
+- [Cavalier's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/860.md) · Feet Cloth · req -
+- [Cavedweller Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/14147.md) · Wrist Mail · req 13
+- [Caverndeep Trudgers](https://gblaku.github.io/wow-forever-kb/ai/item/9510.md) · Feet Mail · req 27
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

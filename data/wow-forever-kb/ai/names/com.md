@@ -1,0 +1,56 @@
+# Item names starting with COM
+
+Name · slot/type · required level
+
+- [Combat Assignment](https://gblaku.github.io/wow-forever-kb/ai/item/20808.md) · Non-equippable Junk · req -
+- [Combat Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4716.md) · Back Cloth · req 27
+- [Combat Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/18839.md) · Non-equippable Other · req 35
+- [Combat Mana Potion](https://gblaku.github.io/wow-forever-kb/ai/item/18841.md) · Non-equippable Other · req 41
+- [Combat Shield](https://gblaku.github.io/wow-forever-kb/ai/item/4065.md) · Shield Shield · req 31
+- [Combat Task Briefing I](https://gblaku.github.io/wow-forever-kb/ai/item/21246.md) · Non-equippable Quest · req 58
+- [Combat Task Briefing I](https://gblaku.github.io/wow-forever-kb/ai/item/21749.md) · Non-equippable Quest · req 60
+- [Combat Task Briefing II](https://gblaku.github.io/wow-forever-kb/ai/item/21247.md) · Non-equippable Quest · req 58
+- [Combat Task Briefing II](https://gblaku.github.io/wow-forever-kb/ai/item/21750.md) · Non-equippable Quest · req 60
+- [Combat Task Briefing III](https://gblaku.github.io/wow-forever-kb/ai/item/20942.md) · Non-equippable Quest · req 60
+- [Combat Task Briefing IV](https://gblaku.github.io/wow-forever-kb/ai/item/21248.md) · Non-equippable Quest · req 60
+- [Combat Task Briefing IX](https://gblaku.github.io/wow-forever-kb/ai/item/21253.md) · Non-equippable Quest · req 60
+- [Combat Task Briefing V](https://gblaku.github.io/wow-forever-kb/ai/item/21249.md) · Non-equippable Quest · req 60
+- [Combat Task Briefing VI](https://gblaku.github.io/wow-forever-kb/ai/item/21250.md) · Non-equippable Quest · req 60
+- [Combat Task Briefing VII](https://gblaku.github.io/wow-forever-kb/ai/item/21251.md) · Non-equippable Quest · req 60
+- [Combat Task Briefing VIII](https://gblaku.github.io/wow-forever-kb/ai/item/21252.md) · Non-equippable Quest · req 60
+- [Combat Task Briefing X](https://gblaku.github.io/wow-forever-kb/ai/item/21255.md) · Non-equippable Quest · req 60
+- [Combat Task Briefing XI](https://gblaku.github.io/wow-forever-kb/ai/item/21256.md) · Non-equippable Quest · req 60
+- [Combat Task Briefing XII](https://gblaku.github.io/wow-forever-kb/ai/item/20941.md) · Non-equippable Quest · req 60
+- [Combatant Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/2877.md) · Two-Hand Two-Handed Sword · req 28
+- [Combustible Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5236.md) · Ranged Wand · req 29
+- [Comfortable Leather Hat](https://gblaku.github.io/wow-forever-kb/ai/item/8174.md) · Head Leather · req 35
+- [Commander Cyclas's Head](https://gblaku.github.io/wow-forever-kb/ai/item/252661.md) · Non-equippable Quest · req -
+- [Commander Haalien's Severed Head](https://gblaku.github.io/wow-forever-kb/ai/item/265475.md) · Non-equippable Quest · req -
+- [Commander's Armor](https://gblaku.github.io/wow-forever-kb/ai/item/10378.md) · Chest Plate · req 58
+- [Commander's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10376.md) · Feet Plate · req 55
+- [Commander's Crest](https://gblaku.github.io/wow-forever-kb/ai/item/6320.md) · Shield Shield · req 23
+- [Commander's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10380.md) · Hands Plate · req 55
+- [Commander's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10381.md) · Waist Plate · req 54
+- [Commander's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/10379.md) · Head Plate · req 56
+- [Commander's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10382.md) · Legs Plate · req 57
+- [Commander's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/10383.md) · Shoulder Plate · req 56
+- [Commander's Steed](https://gblaku.github.io/wow-forever-kb/ai/item/16339.md) · Non-equippable Junk · req 60
+- [Commander's Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/10377.md) · Wrist Plate · req 54
+- [Commendation - Elwynn Forest](https://gblaku.github.io/wow-forever-kb/ai/item/1356.md) · Non-equippable Quest · req -
+- [Common Brown Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/16059.md) · Shirt Miscellaneous · req -
+- [Common Gray Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/3428.md) · Shirt Miscellaneous · req -
+- [Common White Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/16060.md) · Shirt Miscellaneous · req -
+- [Commoner's Sword](https://gblaku.github.io/wow-forever-kb/ai/item/1511.md) · Main Hand One-Handed Sword · req 8
+- [Commonplace Herb Seeds](https://gblaku.github.io/wow-forever-kb/ai/item/268415.md) · Non-equippable Herb · req -
+- [Compact Critter Carrier](https://gblaku.github.io/wow-forever-kb/ai/item/260807.md) · Non-equippable Other · req 40
+- [Compact Fighting Knife](https://gblaku.github.io/wow-forever-kb/ai/item/4974.md) · One-Hand Dagger · req -
+- [Compact Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/1009.md) · Main Hand One-Handed Mace · req -
+- [Compact Harvest Reaper Kit](https://gblaku.github.io/wow-forever-kb/ai/item/4391.md) · Non-equippable Device · req 30
+- [Compact Shotgun](https://gblaku.github.io/wow-forever-kb/ai/item/4577.md) · Ranged Gun · req 8
+- [Compendium of the Fallen](https://gblaku.github.io/wow-forever-kb/ai/item/5535.md) · Non-equippable Quest · req -
+- [Complimentary Beer Token](https://gblaku.github.io/wow-forever-kb/ai/item/5264.md) · Non-equippable Quest · req -
+- [Compound Cage Key](https://gblaku.github.io/wow-forever-kb/ai/item/216616.md) · Non-equippable Quest · req -
+- [Comprehension Charm](https://gblaku.github.io/wow-forever-kb/ai/item/211779.md) · Non-equippable Reagent · req 1
+- [Comprehension Primer](https://gblaku.github.io/wow-forever-kb/ai/item/211809.md) · Non-equippable Quest · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

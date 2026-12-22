@@ -1,0 +1,152 @@
+# Item names starting with NI
+
+Name · slot/type · required level
+
+- [Nibbled-On Book](https://gblaku.github.io/wow-forever-kb/ai/item/247834.md) · Non-equippable Junk · req 1
+- [Nibbled-On Book](https://gblaku.github.io/wow-forever-kb/ai/item/247857.md) · Non-equippable Quest · req -
+- [Nifty Stopwatch](https://gblaku.github.io/wow-forever-kb/ai/item/2820.md) · Trinket Miscellaneous · req -
+- [Night Dragon's Breath](https://gblaku.github.io/wow-forever-kb/ai/item/11952.md) · Non-equippable Other · req 45
+- [Night Reaver](https://gblaku.github.io/wow-forever-kb/ai/item/1318.md) · Two-Hand Two-Handed Axe · req 18
+- [Night Watch Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/3559.md) · Hands Mail · req -
+- [Night Watch Pantaloons](https://gblaku.github.io/wow-forever-kb/ai/item/2954.md) · Legs Cloth · req -
+- [Night Watch Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/935.md) · One-Hand One-Handed Sword · req 15
+- [Nightbane Staff](https://gblaku.github.io/wow-forever-kb/ai/item/3227.md) · Two-Hand Staff · req 18
+- [Nightblade](https://gblaku.github.io/wow-forever-kb/ai/item/1982.md) · Two-Hand Two-Handed Sword · req 39
+- [Nightbrace Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/12603.md) · Chest Leather · req 56
+- [Nightclaw Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/263306.md) · Hands Leather · req -
+- [Nightcrawlers](https://gblaku.github.io/wow-forever-kb/ai/item/6530.md) · Non-equippable Other · req -
+- [Nightfall](https://gblaku.github.io/wow-forever-kb/ai/item/19169.md) · Two-Hand Two-Handed Axe · req 60
+- [Nightfall Drape](https://gblaku.github.io/wow-forever-kb/ai/item/12465.md) · Back Cloth · req 48
+- [Nightfall Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/12114.md) · Hands Leather · req -
+- [Nightfin Soup](https://gblaku.github.io/wow-forever-kb/ai/item/13931.md) · Non-equippable Food & Drink · req 35
+- [Nightglow Concoction](https://gblaku.github.io/wow-forever-kb/ai/item/3451.md) · Held In Off-hand Miscellaneous · req -
+- [Nightmare Blade](https://gblaku.github.io/wow-forever-kb/ai/item/20577.md) · One-Hand One-Handed Sword · req 60
+- [Nightmare Engulfed Object](https://gblaku.github.io/wow-forever-kb/ai/item/20644.md) · Non-equippable Quest · req 60
+- [Nightmare Incursions: Ashenvale Mission I](https://gblaku.github.io/wow-forever-kb/ai/item/219999.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission II](https://gblaku.github.io/wow-forever-kb/ai/item/220000.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission III](https://gblaku.github.io/wow-forever-kb/ai/item/220001.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission IV](https://gblaku.github.io/wow-forever-kb/ai/item/220002.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission IX](https://gblaku.github.io/wow-forever-kb/ai/item/220007.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission V](https://gblaku.github.io/wow-forever-kb/ai/item/220003.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission VI](https://gblaku.github.io/wow-forever-kb/ai/item/220004.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission VII](https://gblaku.github.io/wow-forever-kb/ai/item/220005.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission VIII](https://gblaku.github.io/wow-forever-kb/ai/item/220006.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission X](https://gblaku.github.io/wow-forever-kb/ai/item/220008.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission XI](https://gblaku.github.io/wow-forever-kb/ai/item/220009.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission XII](https://gblaku.github.io/wow-forever-kb/ai/item/220010.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission XIII](https://gblaku.github.io/wow-forever-kb/ai/item/220011.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission XIV](https://gblaku.github.io/wow-forever-kb/ai/item/220012.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission XV](https://gblaku.github.io/wow-forever-kb/ai/item/220013.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission XVI](https://gblaku.github.io/wow-forever-kb/ai/item/220014.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission XVII](https://gblaku.github.io/wow-forever-kb/ai/item/220015.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Ashenvale Mission XVIII](https://gblaku.github.io/wow-forever-kb/ai/item/220016.md) · Non-equippable Quest · req 37
+- [Nightmare Incursions: Duskwood Mission I](https://gblaku.github.io/wow-forever-kb/ai/item/219962.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission II](https://gblaku.github.io/wow-forever-kb/ai/item/219966.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission III](https://gblaku.github.io/wow-forever-kb/ai/item/219967.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission IV](https://gblaku.github.io/wow-forever-kb/ai/item/219968.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission IX](https://gblaku.github.io/wow-forever-kb/ai/item/219973.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission V](https://gblaku.github.io/wow-forever-kb/ai/item/219969.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission VI](https://gblaku.github.io/wow-forever-kb/ai/item/219970.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission VII](https://gblaku.github.io/wow-forever-kb/ai/item/219971.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission VIII](https://gblaku.github.io/wow-forever-kb/ai/item/219972.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission X](https://gblaku.github.io/wow-forever-kb/ai/item/219974.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission XI](https://gblaku.github.io/wow-forever-kb/ai/item/219975.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission XII](https://gblaku.github.io/wow-forever-kb/ai/item/219976.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission XIII](https://gblaku.github.io/wow-forever-kb/ai/item/219977.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission XIV](https://gblaku.github.io/wow-forever-kb/ai/item/219978.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission XV](https://gblaku.github.io/wow-forever-kb/ai/item/219979.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission XVI](https://gblaku.github.io/wow-forever-kb/ai/item/219980.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission XVII](https://gblaku.github.io/wow-forever-kb/ai/item/219981.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Duskwood Mission XVIII](https://gblaku.github.io/wow-forever-kb/ai/item/219982.md) · Non-equippable Quest · req 23
+- [Nightmare Incursions: Feralas Mission I](https://gblaku.github.io/wow-forever-kb/ai/item/220035.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission II](https://gblaku.github.io/wow-forever-kb/ai/item/220036.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission III](https://gblaku.github.io/wow-forever-kb/ai/item/220037.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission IV](https://gblaku.github.io/wow-forever-kb/ai/item/220038.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission IX](https://gblaku.github.io/wow-forever-kb/ai/item/220043.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission V](https://gblaku.github.io/wow-forever-kb/ai/item/220039.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission VI](https://gblaku.github.io/wow-forever-kb/ai/item/220040.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission VII](https://gblaku.github.io/wow-forever-kb/ai/item/220041.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission VIII](https://gblaku.github.io/wow-forever-kb/ai/item/220042.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission X](https://gblaku.github.io/wow-forever-kb/ai/item/220044.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission XI](https://gblaku.github.io/wow-forever-kb/ai/item/220045.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission XII](https://gblaku.github.io/wow-forever-kb/ai/item/220046.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission XIII](https://gblaku.github.io/wow-forever-kb/ai/item/220047.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission XIV](https://gblaku.github.io/wow-forever-kb/ai/item/220048.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission XV](https://gblaku.github.io/wow-forever-kb/ai/item/220049.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission XVI](https://gblaku.github.io/wow-forever-kb/ai/item/220050.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission XVII](https://gblaku.github.io/wow-forever-kb/ai/item/220051.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Feralas Mission XVIII](https://gblaku.github.io/wow-forever-kb/ai/item/220052.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission I](https://gblaku.github.io/wow-forever-kb/ai/item/220017.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission II](https://gblaku.github.io/wow-forever-kb/ai/item/220018.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission III](https://gblaku.github.io/wow-forever-kb/ai/item/220019.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission IV](https://gblaku.github.io/wow-forever-kb/ai/item/220020.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission IX](https://gblaku.github.io/wow-forever-kb/ai/item/220025.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission V](https://gblaku.github.io/wow-forever-kb/ai/item/220021.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission VI](https://gblaku.github.io/wow-forever-kb/ai/item/220022.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission VII](https://gblaku.github.io/wow-forever-kb/ai/item/220023.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission VIII](https://gblaku.github.io/wow-forever-kb/ai/item/220024.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission X](https://gblaku.github.io/wow-forever-kb/ai/item/220026.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission XI](https://gblaku.github.io/wow-forever-kb/ai/item/220027.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission XII](https://gblaku.github.io/wow-forever-kb/ai/item/220028.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission XIII](https://gblaku.github.io/wow-forever-kb/ai/item/220029.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission XIV](https://gblaku.github.io/wow-forever-kb/ai/item/220030.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission XV](https://gblaku.github.io/wow-forever-kb/ai/item/220031.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission XVI](https://gblaku.github.io/wow-forever-kb/ai/item/220032.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission XVII](https://gblaku.github.io/wow-forever-kb/ai/item/220033.md) · Non-equippable Quest · req 47
+- [Nightmare Incursions: Hinterlands Mission XVIII](https://gblaku.github.io/wow-forever-kb/ai/item/220034.md) · Non-equippable Quest · req 47
+- [Nightmare Moss](https://gblaku.github.io/wow-forever-kb/ai/item/219399.md) · Non-equippable Junk · req -
+- [Nightmare Shard](https://gblaku.github.io/wow-forever-kb/ai/item/10649.md) · Non-equippable Quest · req -
+- [Nightmares Deck](https://gblaku.github.io/wow-forever-kb/ai/item/221299.md) · Non-equippable Junk · req 1
+- [Nightsaber Fang](https://gblaku.github.io/wow-forever-kb/ai/item/3409.md) · Non-equippable Quest · req -
+- [Nightscale Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10706.md) · Waist Mail · req -
+- [Nightscape Boots](https://gblaku.github.io/wow-forever-kb/ai/item/8197.md) · Feet Leather · req 42
+- [Nightscape Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/8195.md) · Back Cloth · req 41
+- [Nightscape Headband](https://gblaku.github.io/wow-forever-kb/ai/item/8176.md) · Head Leather · req 36
+- [Nightscape Pants](https://gblaku.github.io/wow-forever-kb/ai/item/8193.md) · Legs Leather · req 41
+- [Nightscape Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/8192.md) · Shoulder Leather · req 37
+- [Nightscape Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/8175.md) · Chest Leather · req 36
+- [Nightshade Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/10223.md) · Wrist Leather · req 53
+- [Nightshade Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10222.md) · Feet Leather · req 54
+- [Nightshade Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/10224.md) · Back Cloth · req 52
+- [Nightshade Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10221.md) · Waist Leather · req 53
+- [Nightshade Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10225.md) · Hands Leather · req 54
+- [Nightshade Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/10226.md) · Head Leather · req 56
+- [Nightshade Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10227.md) · Legs Leather · req 57
+- [Nightshade Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/10228.md) · Shoulder Leather · req 55
+- [Nightshade Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/10220.md) · Chest Leather · req 58
+- [Nightsky Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7111.md) · Chest Cloth · req 32
+- [Nightsky Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6406.md) · Feet Cloth · req 29
+- [Nightsky Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4719.md) · Back Cloth · req 27
+- [Nightsky Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/4039.md) · Head Cloth · req 30
+- [Nightsky Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4040.md) · Hands Cloth · req 29
+- [Nightsky Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/4718.md) · Shoulder Cloth · req 30
+- [Nightsky Orb](https://gblaku.github.io/wow-forever-kb/ai/item/15929.md) · Held In Off-hand Miscellaneous · req 32
+- [Nightsky Robe](https://gblaku.github.io/wow-forever-kb/ai/item/4038.md) · Chest Cloth · req 32
+- [Nightsky Sash](https://gblaku.github.io/wow-forever-kb/ai/item/4720.md) · Waist Cloth · req 28
+- [Nightsky Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/6405.md) · Legs Cloth · req 31
+- [Nightsky Wristbands](https://gblaku.github.io/wow-forever-kb/ai/item/6407.md) · Wrist Cloth · req 28
+- [Nightslayer Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16827.md) · Waist Leather · req 60
+- [Nightslayer Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16824.md) · Feet Leather · req 60
+- [Nightslayer Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/16825.md) · Wrist Leather · req 60
+- [Nightslayer Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/16820.md) · Chest Leather · req 60
+- [Nightslayer Cover](https://gblaku.github.io/wow-forever-kb/ai/item/16821.md) · Head Leather · req 60
+- [Nightslayer Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16826.md) · Hands Leather · req 60
+- [Nightslayer Pants](https://gblaku.github.io/wow-forever-kb/ai/item/16822.md) · Legs Leather · req 60
+- [Nightslayer Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/16823.md) · Shoulder Leather · req 60
+- [Nightstalker Bow](https://gblaku.github.io/wow-forever-kb/ai/item/6696.md) · Ranged Bow · req 27
+- [Nightwalker Armor](https://gblaku.github.io/wow-forever-kb/ai/item/2234.md) · Chest Cloth · req 25
+- [Nightwind Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4828.md) · Waist Cloth · req 22
+- [Nihilist Epiphany](https://gblaku.github.io/wow-forever-kb/ai/item/221481.md) · Non-equippable Other · req 1
+- [Nimar's Tribal Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/2622.md) · Head Cloth · req 32
+- [Nimble Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/18303.md) · Shield Shield · req 53
+- [Nimble Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7285.md) · Hands Leather · req 19
+- [Nimboya's Laden Pike](https://gblaku.github.io/wow-forever-kb/ai/item/9319.md) · Non-equippable Other · req -
+- [Nimboya's Mystical Staff](https://gblaku.github.io/wow-forever-kb/ai/item/4134.md) · Two-Hand Staff · req -
+- [Nimboya's Pike](https://gblaku.github.io/wow-forever-kb/ai/item/15002.md) · Non-equippable Quest · req -
+- [Nimbus Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6998.md) · Feet Cloth · req -
+- [Nissa's Remains](https://gblaku.github.io/wow-forever-kb/ai/item/2828.md) · Non-equippable Quest · req -
+- [Nitroglycerin](https://gblaku.github.io/wow-forever-kb/ai/item/5017.md) · Non-equippable Quest · req -
+- [Nixx's Pledge of Secrecy](https://gblaku.github.io/wow-forever-kb/ai/item/10792.md) · Non-equippable Quest · req -
+- [Nixx's Signed Pledge](https://gblaku.github.io/wow-forever-kb/ai/item/11270.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

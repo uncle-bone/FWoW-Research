@@ -1,0 +1,97 @@
+# Item names starting with DI
+
+Name · slot/type · required level
+
+- [Diablo Stone](https://gblaku.github.io/wow-forever-kb/ai/item/13584.md) · Non-equippable Junk · req -
+- [Diablo Stone](https://gblaku.github.io/wow-forever-kb/ai/item/281168.md) · Non-equippable Junk · req -
+- [Diabolic Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/18757.md) · Shoulder Cloth · req 57
+- [Diabolic Skiver](https://gblaku.github.io/wow-forever-kb/ai/item/9475.md) · Two-Hand Polearm · req 44
+- [Diabolist's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/10049.md) · One-Hand Dagger · req -
+- [Diamond Flask](https://gblaku.github.io/wow-forever-kb/ai/item/20130.md) · Trinket Miscellaneous · req -
+- [Diamond Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/2194.md) · One-Hand One-Handed Mace · req 20
+- [Diamond Runestone](https://gblaku.github.io/wow-forever-kb/ai/item/4845.md) · Non-equippable Quest · req -
+- [Diamond-Tip Bludgeon](https://gblaku.github.io/wow-forever-kb/ai/item/15227.md) · One-Hand One-Handed Mace · req 44
+- [Diana's Pearl Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/22403.md) · Neck Miscellaneous · req 56
+- [Diary of Weavil](https://gblaku.github.io/wow-forever-kb/ai/item/21130.md) · Non-equippable Junk · req -
+- [Diemetradon Meat](https://gblaku.github.io/wow-forever-kb/ai/item/264360.md) · Non-equippable Quest · req -
+- [Diet McWeaksauce](https://gblaku.github.io/wow-forever-kb/ai/item/23578.md) · Non-equippable Potions · req 49
+- [Dig Rat](https://gblaku.github.io/wow-forever-kb/ai/item/5051.md) · Non-equippable Quest · req -
+- [Dig Rat Stew](https://gblaku.github.io/wow-forever-kb/ai/item/5478.md) · Non-equippable Food & Drink · req 15
+- [Digested Hand of Power](https://gblaku.github.io/wow-forever-kb/ai/item/22994.md) · Held In Off-hand Miscellaneous · req 60
+- [Digging Claw](https://gblaku.github.io/wow-forever-kb/ai/item/5059.md) · Non-equippable Quest · req -
+- [Digmaster 5000](https://gblaku.github.io/wow-forever-kb/ai/item/9465.md) · One-Hand One-Handed Axe · req 40
+- [Dillinger's Report](https://gblaku.github.io/wow-forever-kb/ai/item/286200.md) · Non-equippable Quest · req 1
+- [Dim Necrotic Stone](https://gblaku.github.io/wow-forever-kb/ai/item/22892.md) · Non-equippable Quest · req 1
+- [Dim Torch](https://gblaku.github.io/wow-forever-kb/ai/item/6182.md) · Held In Off-hand Miscellaneous · req 5
+- [Dimensional Blade](https://gblaku.github.io/wow-forever-kb/ai/item/15219.md) · One-Hand One-Handed Sword · req 54
+- [Dimensional Ripper - Everlook](https://gblaku.github.io/wow-forever-kb/ai/item/18984.md) · Non-equippable Other · req -
+- [Dimensional Transporter - Mt. Hyjal](https://gblaku.github.io/wow-forever-kb/ai/item/260823.md) · Non-equippable Other · req 60
+- [Dimly Opalescent Ring](https://gblaku.github.io/wow-forever-kb/ai/item/18684.md) · Finger Miscellaneous · req 56
+- [Dinosaur Bone](https://gblaku.github.io/wow-forever-kb/ai/item/11114.md) · Non-equippable Quest · req -
+- [Diplomatic Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/279171.md) · Non-equippable Quest · req -
+- [Dire Nail](https://gblaku.github.io/wow-forever-kb/ai/item/10828.md) · Main Hand Dagger · req 51
+- [Dire Wand](https://gblaku.github.io/wow-forever-kb/ai/item/8186.md) · Ranged Wand · req 21
+- [Dire Wolf Fang](https://gblaku.github.io/wow-forever-kb/ai/item/893.md) · Non-equippable Junk · req -
+- [Dire Wolf Paw](https://gblaku.github.io/wow-forever-kb/ai/item/210053.md) · Non-equippable Quest · req 1
+- [Direhorn Matriarch's Heart](https://gblaku.github.io/wow-forever-kb/ai/item/285951.md) · Non-equippable Quest · req -
+- [Direwing Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/13075.md) · Legs Plate · req 58
+- [Dirge's Kickin' Chimaerok Chops](https://gblaku.github.io/wow-forever-kb/ai/item/21023.md) · Non-equippable Food & Drink · req 45
+- [Dirk](https://gblaku.github.io/wow-forever-kb/ai/item/2139.md) · One-Hand Dagger · req 1
+- [Dirt-caked Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/6625.md) · Non-equippable Quest · req -
+- [Dirt-Heavy Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/271732.md) · Wrist Leather · req -
+- [Dirt-stained Map](https://gblaku.github.io/wow-forever-kb/ai/item/4851.md) · Non-equippable Quest · req 1
+- [Dirt-trodden Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4936.md) · Feet Cloth · req -
+- [Dirtwalker Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/275838.md) · Neck Miscellaneous · req -
+- [Dirtwood Belt](https://gblaku.github.io/wow-forever-kb/ai/item/5458.md) · Waist Cloth · req -
+- [Dirty Blunderbuss](https://gblaku.github.io/wow-forever-kb/ai/item/2781.md) · Ranged Gun · req 13
+- [Dirty Knucklebones](https://gblaku.github.io/wow-forever-kb/ai/item/2843.md) · Non-equippable Quest · req -
+- [Dirty Kodo Scale](https://gblaku.github.io/wow-forever-kb/ai/item/5121.md) · Non-equippable Junk · req -
+- [Dirty Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1835.md) · Waist Leather · req 1
+- [Dirty Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/210.md) · Feet Leather · req 1
+- [Dirty Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1836.md) · Wrist Leather · req 1
+- [Dirty Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/714.md) · Hands Leather · req 1
+- [Dirty Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/209.md) · Legs Leather · req 1
+- [Dirty Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/85.md) · Chest Leather · req 1
+- [Dirty Trogg Cloth](https://gblaku.github.io/wow-forever-kb/ai/item/2591.md) · Non-equippable Junk · req -
+- [Disarming Colloid](https://gblaku.github.io/wow-forever-kb/ai/item/2609.md) · Non-equippable Quest · req -
+- [Disarming Mixture](https://gblaku.github.io/wow-forever-kb/ai/item/2610.md) · Non-equippable Quest · req -
+- [Discarded Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/271812.md) · Head Cloth · req 1
+- [Discarded Doll](https://gblaku.github.io/wow-forever-kb/ai/item/266251.md) · Non-equippable Quest · req -
+- [Discarded Knife](https://gblaku.github.io/wow-forever-kb/ai/item/11462.md) · Non-equippable Quest · req -
+- [Disciple's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7351.md) · Feet Cloth · req 6
+- [Disciple's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7350.md) · Wrist Cloth · req 5
+- [Disciple's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6514.md) · Back Cloth · req 5
+- [Disciple's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/6515.md) · Hands Cloth · req 6
+- [Disciple's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/6267.md) · Legs Cloth · req 7
+- [Disciple's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6512.md) · Chest Cloth · req 8
+- [Disciple's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/6513.md) · Waist Cloth · req 5
+- [Disciple's Stein](https://gblaku.github.io/wow-forever-kb/ai/item/15932.md) · Held In Off-hand Miscellaneous · req 7
+- [Disciple's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/6266.md) · Chest Cloth · req 8
+- [Discolored Beast Heart](https://gblaku.github.io/wow-forever-kb/ai/item/241652.md) · Non-equippable Other · req -
+- [Discolored Fang](https://gblaku.github.io/wow-forever-kb/ai/item/4814.md) · Non-equippable Junk · req -
+- [Discolored Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/247240.md) · Non-equippable Potions · req 12
+- [Discolored Worg Heart](https://gblaku.github.io/wow-forever-kb/ai/item/3164.md) · Non-equippable Quest · req -
+- [Discombobulator Ray](https://gblaku.github.io/wow-forever-kb/ai/item/4388.md) · Non-equippable Device · req -
+- [Discordant Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/17309.md) · Non-equippable Quest · req -
+- [Discreet Envelope](https://gblaku.github.io/wow-forever-kb/ai/item/209031.md) · Non-equippable Junk · req 1
+- [Disease Ward - Fel Ash Experimentation Notes](https://gblaku.github.io/wow-forever-kb/ai/item/273308.md) · Non-equippable Quest · req -
+- [Diseased Nature Staff](https://gblaku.github.io/wow-forever-kb/ai/item/221976.md) · Non-equippable Junk · req 40
+- [Disengagement Ring](https://gblaku.github.io/wow-forever-kb/ai/item/276202.md) · Finger Miscellaneous · req 40
+- [Disgusting Oozeling](https://gblaku.github.io/wow-forever-kb/ai/item/20769.md) · Non-equippable Pet · req -
+- [Disjointed Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/277226.md) · Feet Leather · req -
+- [Distant Communication Device](https://gblaku.github.io/wow-forever-kb/ai/item/276782.md) · Main Hand Miscellaneous · req 1
+- [Distilled Demonic Essence](https://gblaku.github.io/wow-forever-kb/ai/item/239005.md) · Non-equippable Quest · req -
+- [Distilled Firewater](https://gblaku.github.io/wow-forever-kb/ai/item/246948.md) · Non-equippable Elixirs · req 45
+- [Distracting Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/18392.md) · Off Hand Dagger · req 57
+- [Divination Scryer](https://gblaku.github.io/wow-forever-kb/ai/item/18746.md) · Non-equippable Quest · req -
+- [Divine Warblade](https://gblaku.github.io/wow-forever-kb/ai/item/15258.md) · Two-Hand Two-Handed Sword · req 60
+- [Divine Will Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227370.md) · Non-equippable Junk · req -
+- [Divine Will Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227345.md) · Non-equippable Junk · req -
+- [Divine Will Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227392.md) · Non-equippable Junk · req -
+- [Divined Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/5455.md) · Non-equippable Quest · req -
+- [Diviner Long Staff](https://gblaku.github.io/wow-forever-kb/ai/item/15274.md) · Two-Hand Staff · req 47
+- [Divining Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/5456.md) · Non-equippable Quest · req -
+- [Divino-matic Rod](https://gblaku.github.io/wow-forever-kb/ai/item/8548.md) · Non-equippable Other · req -
+- [Dizzy's Eye](https://gblaku.github.io/wow-forever-kb/ai/item/3897.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

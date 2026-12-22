@@ -1,0 +1,66 @@
+# Item names starting with AB
+
+Name · slot/type · required level
+
+- [Abandoned Belongings](https://gblaku.github.io/wow-forever-kb/ai/item/266433.md) · Non-equippable Quest · req -
+- [Abandoned Boots](https://gblaku.github.io/wow-forever-kb/ai/item/274720.md) · Feet Mail · req -
+- [Abandoned Ferocity](https://gblaku.github.io/wow-forever-kb/ai/item/271801.md) · Two-Hand Two-Handed Axe · req 35
+- [Abandoned Snapjaw Egg](https://gblaku.github.io/wow-forever-kb/ai/item/208682.md) · Non-equippable Junk · req 1
+- [Abandoned Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/275958.md) · Non-equippable Quest · req -
+- [Abandoned Training Weapon](https://gblaku.github.io/wow-forever-kb/ai/item/277653.md) · Non-equippable Quest · req -
+- [Abercrombie's Crate](https://gblaku.github.io/wow-forever-kb/ai/item/1349.md) · Non-equippable Quest · req -
+- [Abigail's Hope](https://gblaku.github.io/wow-forever-kb/ai/item/276332.md) · Ranged Crossbow · req -
+- [Abjurer's Bands](https://gblaku.github.io/wow-forever-kb/ai/item/9937.md) · Wrist Cloth · req 43
+- [Abjurer's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9936.md) · Feet Cloth · req 44
+- [Abjurer's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9938.md) · Back Cloth · req 43
+- [Abjurer's Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/9944.md) · Held In Off-hand Miscellaneous · req 48
+- [Abjurer's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9939.md) · Hands Cloth · req 44
+- [Abjurer's Hood](https://gblaku.github.io/wow-forever-kb/ai/item/9940.md) · Head Cloth · req 45
+- [Abjurer's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/9941.md) · Shoulder Cloth · req 44
+- [Abjurer's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/9942.md) · Legs Cloth · req 45
+- [Abjurer's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/9943.md) · Chest Cloth · req 48
+- [Abjurer's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/9945.md) · Waist Cloth · req 43
+- [Abjurer's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/9946.md) · Chest Cloth · req 48
+- [Abominable Head](https://gblaku.github.io/wow-forever-kb/ai/item/280438.md) · Non-equippable Other · req 15
+- [Abomination Skin Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/23173.md) · Legs Cloth · req 20
+- [Aboriginal Bands](https://gblaku.github.io/wow-forever-kb/ai/item/14115.md) · Wrist Cloth · req 9
+- [Aboriginal Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14116.md) · Back Cloth · req 9
+- [Aboriginal Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/14114.md) · Feet Cloth · req 11
+- [Aboriginal Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14117.md) · Hands Cloth · req 11
+- [Aboriginal Loincloth](https://gblaku.github.io/wow-forever-kb/ai/item/14119.md) · Legs Cloth · req 12
+- [Aboriginal Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14120.md) · Chest Cloth · req 15
+- [Aboriginal Rod](https://gblaku.github.io/wow-forever-kb/ai/item/15971.md) · Held In Off-hand Miscellaneous · req 15
+- [Aboriginal Sash](https://gblaku.github.io/wow-forever-kb/ai/item/14113.md) · Waist Cloth · req 10
+- [Aboriginal Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14169.md) · Shoulder Cloth · req 16
+- [Aboriginal Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14121.md) · Chest Cloth · req 15
+- [Abyss Shard](https://gblaku.github.io/wow-forever-kb/ai/item/20534.md) · Trinket Miscellaneous · req -
+- [Abyssal Cloth Amice](https://gblaku.github.io/wow-forever-kb/ai/item/20686.md) · Shoulder Cloth · req 60
+- [Abyssal Cloth Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/20655.md) · Hands Cloth · req 55
+- [Abyssal Cloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/20674.md) · Legs Cloth · req 57
+- [Abyssal Cloth Sash](https://gblaku.github.io/wow-forever-kb/ai/item/20664.md) · Waist Cloth · req 60
+- [Abyssal Cloth Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/20652.md) · Feet Cloth · req 55
+- [Abyssal Cloth Wristbands](https://gblaku.github.io/wow-forever-kb/ai/item/20690.md) · Wrist Cloth · req 60
+- [Abyssal Crest](https://gblaku.github.io/wow-forever-kb/ai/item/20513.md) · Non-equippable Quest · req 1
+- [Abyssal Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/20667.md) · Waist Leather · req 60
+- [Abyssal Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20658.md) · Feet Leather · req 55
+- [Abyssal Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/20681.md) · Wrist Leather · req 60
+- [Abyssal Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/20661.md) · Hands Leather · req 55
+- [Abyssal Leather Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/20665.md) · Legs Leather · req 57
+- [Abyssal Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/20689.md) · Shoulder Leather · req 60
+- [Abyssal Mail Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/20684.md) · Wrist Mail · req 60
+- [Abyssal Mail Clutch](https://gblaku.github.io/wow-forever-kb/ai/item/20670.md) · Waist Mail · req 60
+- [Abyssal Mail Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/20659.md) · Hands Mail · req 55
+- [Abyssal Mail Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/20668.md) · Legs Mail · req 57
+- [Abyssal Mail Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/20680.md) · Shoulder Mail · req 60
+- [Abyssal Mail Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/20656.md) · Feet Mail · req 55
+- [Abyssal Plate Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/20683.md) · Shoulder Plate · req 60
+- [Abyssal Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/20653.md) · Hands Plate · req 55
+- [Abyssal Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20673.md) · Waist Plate · req 60
+- [Abyssal Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20662.md) · Feet Plate · req 55
+- [Abyssal Plate Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/20671.md) · Legs Plate · req 57
+- [Abyssal Plate Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/20687.md) · Wrist Plate · req 60
+- [Abyssal Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/20515.md) · Non-equippable Quest · req 1
+- [Abyssal Signet](https://gblaku.github.io/wow-forever-kb/ai/item/20514.md) · Non-equippable Quest · req 1
+- [Abyssal War Beads](https://gblaku.github.io/wow-forever-kb/ai/item/20695.md) · Neck Miscellaneous · req 58
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

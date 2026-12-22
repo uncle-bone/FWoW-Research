@@ -1,0 +1,145 @@
+# Item names starting with COD
+
+Name · slot/type · required level
+
+- [Coded Warlock Notes](https://gblaku.github.io/wow-forever-kb/ai/item/221547.md) · Non-equippable Quest · req 1
+- [Codex of Abolish Disease](https://gblaku.github.io/wow-forever-kb/ai/item/8976.md) · Non-equippable Book · req 32
+- [Codex of Cure Disease](https://gblaku.github.io/wow-forever-kb/ai/item/8960.md) · Non-equippable Book · req 14
+- [Codex of Defense](https://gblaku.github.io/wow-forever-kb/ai/item/18357.md) · Non-equippable Quest · req 54
+- [Codex of Dispel Magic](https://gblaku.github.io/wow-forever-kb/ai/item/1095.md) · Non-equippable Book · req 18
+- [Codex of Dispel Magic II](https://gblaku.github.io/wow-forever-kb/ai/item/4282.md) · Non-equippable Book · req 36
+- [Codex of Divine Escape](https://gblaku.github.io/wow-forever-kb/ai/item/4274.md) · Non-equippable Book · req 36
+- [Codex of Dominate](https://gblaku.github.io/wow-forever-kb/ai/item/1109.md) · Non-equippable Book · req 30
+- [Codex of Fade](https://gblaku.github.io/wow-forever-kb/ai/item/8955.md) · Non-equippable Book · req 8
+- [Codex of Fade II](https://gblaku.github.io/wow-forever-kb/ai/item/8965.md) · Non-equippable Book · req 20
+- [Codex of Fade III](https://gblaku.github.io/wow-forever-kb/ai/item/8975.md) · Non-equippable Book · req 30
+- [Codex of Fade IV](https://gblaku.github.io/wow-forever-kb/ai/item/8989.md) · Non-equippable Book · req 40
+- [Codex of Fade V](https://gblaku.github.io/wow-forever-kb/ai/item/9007.md) · Non-equippable Book · req 50
+- [Codex of Fade VI](https://gblaku.github.io/wow-forever-kb/ai/item/9029.md) · Non-equippable Book · req 60
+- [Codex of Flash Heal](https://gblaku.github.io/wow-forever-kb/ai/item/8964.md) · Non-equippable Book · req 20
+- [Codex of Flash Heal II](https://gblaku.github.io/wow-forever-kb/ai/item/8969.md) · Non-equippable Book · req 26
+- [Codex of Flash Heal III](https://gblaku.github.io/wow-forever-kb/ai/item/8978.md) · Non-equippable Book · req 32
+- [Codex of Flash Heal IV](https://gblaku.github.io/wow-forever-kb/ai/item/8983.md) · Non-equippable Book · req 38
+- [Codex of Flash Heal V](https://gblaku.github.io/wow-forever-kb/ai/item/8999.md) · Non-equippable Book · req 44
+- [Codex of Flash Heal VI](https://gblaku.github.io/wow-forever-kb/ai/item/9010.md) · Non-equippable Book · req 50
+- [Codex of Flash Heal VII](https://gblaku.github.io/wow-forever-kb/ai/item/9022.md) · Non-equippable Book · req 56
+- [Codex of Greater Heal](https://gblaku.github.io/wow-forever-kb/ai/item/3118.md) · Non-equippable Book · req 40
+- [Codex of Greater Heal II](https://gblaku.github.io/wow-forever-kb/ai/item/9001.md) · Non-equippable Book · req 46
+- [Codex of Greater Heal III](https://gblaku.github.io/wow-forever-kb/ai/item/9013.md) · Non-equippable Book · req 52
+- [Codex of Greater Heal IV](https://gblaku.github.io/wow-forever-kb/ai/item/9025.md) · Non-equippable Book · req 58
+- [Codex of Greater Heal V](https://gblaku.github.io/wow-forever-kb/ai/item/21284.md) · Non-equippable Book · req 60
+- [Codex of Heal](https://gblaku.github.io/wow-forever-kb/ai/item/4273.md) · Non-equippable Book · req 16
+- [Codex of Heal II](https://gblaku.github.io/wow-forever-kb/ai/item/4268.md) · Non-equippable Book · req 22
+- [Codex of Heal III](https://gblaku.github.io/wow-forever-kb/ai/item/4270.md) · Non-equippable Book · req 28
+- [Codex of Heal IV](https://gblaku.github.io/wow-forever-kb/ai/item/1648.md) · Non-equippable Book · req 34
+- [Codex of Holy Protection](https://gblaku.github.io/wow-forever-kb/ai/item/4272.md) · Non-equippable Book · req 30
+- [Codex of Holy Protection II](https://gblaku.github.io/wow-forever-kb/ai/item/8987.md) · Non-equippable Book · req 40
+- [Codex of Holy Protection III](https://gblaku.github.io/wow-forever-kb/ai/item/9017.md) · Non-equippable Book · req 54
+- [Codex of Holy Smite II](https://gblaku.github.io/wow-forever-kb/ai/item/1091.md) · Non-equippable Book · req 6
+- [Codex of Holy Smite III](https://gblaku.github.io/wow-forever-kb/ai/item/1100.md) · Non-equippable Book · req 14
+- [Codex of Holy Smite IV](https://gblaku.github.io/wow-forever-kb/ai/item/3120.md) · Non-equippable Book · req 22
+- [Codex of Holy Smite V](https://gblaku.github.io/wow-forever-kb/ai/item/4271.md) · Non-equippable Book · req 30
+- [Codex of Holy Smite VI](https://gblaku.github.io/wow-forever-kb/ai/item/4284.md) · Non-equippable Book · req 38
+- [Codex of Holy Smite VII](https://gblaku.github.io/wow-forever-kb/ai/item/9003.md) · Non-equippable Book · req 46
+- [Codex of Holy Smite VIII](https://gblaku.github.io/wow-forever-kb/ai/item/9016.md) · Non-equippable Book · req 54
+- [Codex of Holy Word: Fortitude](https://gblaku.github.io/wow-forever-kb/ai/item/8954.md) · Non-equippable Book · req 1
+- [Codex of Holy Word: Fortitude II](https://gblaku.github.io/wow-forever-kb/ai/item/1112.md) · Non-equippable Book · req 12
+- [Codex of Holy Word: Fortitude III](https://gblaku.github.io/wow-forever-kb/ai/item/3123.md) · Non-equippable Book · req 24
+- [Codex of Holy Word: Fortitude IV](https://gblaku.github.io/wow-forever-kb/ai/item/4285.md) · Non-equippable Book · req 36
+- [Codex of Holy Word: Fortitude V](https://gblaku.github.io/wow-forever-kb/ai/item/9004.md) · Non-equippable Book · req 48
+- [Codex of Holy Word: Fortitude VI](https://gblaku.github.io/wow-forever-kb/ai/item/9034.md) · Non-equippable Book · req 60
+- [Codex of Holy Word: Shield](https://gblaku.github.io/wow-forever-kb/ai/item/3113.md) · Non-equippable Book · req 6
+- [Codex of Holy Word: Shield II](https://gblaku.github.io/wow-forever-kb/ai/item/3116.md) · Non-equippable Book · req 12
+- [Codex of Holy Word: Shield III](https://gblaku.github.io/wow-forever-kb/ai/item/3122.md) · Non-equippable Book · req 18
+- [Codex of Holy Word: Shield IV](https://gblaku.github.io/wow-forever-kb/ai/item/4280.md) · Non-equippable Book · req 24
+- [Codex of Holy Word: Shield IX](https://gblaku.github.io/wow-forever-kb/ai/item/9018.md) · Non-equippable Book · req 54
+- [Codex of Holy Word: Shield V](https://gblaku.github.io/wow-forever-kb/ai/item/3119.md) · Non-equippable Book · req 30
+- [Codex of Holy Word: Shield VI](https://gblaku.github.io/wow-forever-kb/ai/item/1651.md) · Non-equippable Book · req 36
+- [Codex of Holy Word: Shield VII](https://gblaku.github.io/wow-forever-kb/ai/item/8995.md) · Non-equippable Book · req 42
+- [Codex of Holy Word: Shield VIII](https://gblaku.github.io/wow-forever-kb/ai/item/9006.md) · Non-equippable Book · req 48
+- [Codex of Holy Word: Shield X](https://gblaku.github.io/wow-forever-kb/ai/item/9035.md) · Non-equippable Book · req 60
+- [Codex of Inner Fire](https://gblaku.github.io/wow-forever-kb/ai/item/1086.md) · Non-equippable Book · req 12
+- [Codex of Inner Fire II](https://gblaku.github.io/wow-forever-kb/ai/item/4266.md) · Non-equippable Book · req 20
+- [Codex of Inner Fire III](https://gblaku.github.io/wow-forever-kb/ai/item/3124.md) · Non-equippable Book · req 30
+- [Codex of Inner Fire IV](https://gblaku.github.io/wow-forever-kb/ai/item/8991.md) · Non-equippable Book · req 40
+- [Codex of Inner Fire V](https://gblaku.github.io/wow-forever-kb/ai/item/9009.md) · Non-equippable Book · req 50
+- [Codex of Inner Fire VI](https://gblaku.github.io/wow-forever-kb/ai/item/9033.md) · Non-equippable Book · req 60
+- [Codex of Lesser Heal II](https://gblaku.github.io/wow-forever-kb/ai/item/1092.md) · Non-equippable Book · req 4
+- [Codex of Lesser Heal III](https://gblaku.github.io/wow-forever-kb/ai/item/1102.md) · Non-equippable Book · req 10
+- [Codex of Levitate](https://gblaku.github.io/wow-forever-kb/ai/item/3121.md) · Non-equippable Book · req 34
+- [Codex of Mana Burn](https://gblaku.github.io/wow-forever-kb/ai/item/8968.md) · Non-equippable Book · req 24
+- [Codex of Mana Burn II](https://gblaku.github.io/wow-forever-kb/ai/item/8977.md) · Non-equippable Book · req 32
+- [Codex of Mana Burn III](https://gblaku.github.io/wow-forever-kb/ai/item/8988.md) · Non-equippable Book · req 40
+- [Codex of Mana Burn IV](https://gblaku.github.io/wow-forever-kb/ai/item/9005.md) · Non-equippable Book · req 48
+- [Codex of Mana Burn V](https://gblaku.github.io/wow-forever-kb/ai/item/9021.md) · Non-equippable Book · req 56
+- [Codex of Mind Blast](https://gblaku.github.io/wow-forever-kb/ai/item/8958.md) · Non-equippable Book · req 10
+- [Codex of Mind Blast II](https://gblaku.github.io/wow-forever-kb/ai/item/8962.md) · Non-equippable Book · req 16
+- [Codex of Mind Blast III](https://gblaku.github.io/wow-forever-kb/ai/item/8967.md) · Non-equippable Book · req 22
+- [Codex of Mind Blast IV](https://gblaku.github.io/wow-forever-kb/ai/item/8972.md) · Non-equippable Book · req 28
+- [Codex of Mind Blast IX](https://gblaku.github.io/wow-forever-kb/ai/item/9027.md) · Non-equippable Book · req 58
+- [Codex of Mind Blast V](https://gblaku.github.io/wow-forever-kb/ai/item/8980.md) · Non-equippable Book · req 34
+- [Codex of Mind Blast VI](https://gblaku.github.io/wow-forever-kb/ai/item/8990.md) · Non-equippable Book · req 40
+- [Codex of Mind Blast VII](https://gblaku.github.io/wow-forever-kb/ai/item/9002.md) · Non-equippable Book · req 46
+- [Codex of Mind Blast VIII](https://gblaku.github.io/wow-forever-kb/ai/item/9015.md) · Non-equippable Book · req 52
+- [Codex of Mind Control](https://gblaku.github.io/wow-forever-kb/ai/item/8974.md) · Non-equippable Book · req 30
+- [Codex of Mind Control II](https://gblaku.github.io/wow-forever-kb/ai/item/8997.md) · Non-equippable Book · req 44
+- [Codex of Mind Control III](https://gblaku.github.io/wow-forever-kb/ai/item/9024.md) · Non-equippable Book · req 58
+- [Codex of Mind Rot](https://gblaku.github.io/wow-forever-kb/ai/item/4275.md) · Non-equippable Book · req 38
+- [Codex of Mind Soothe](https://gblaku.github.io/wow-forever-kb/ai/item/8963.md) · Non-equippable Book · req 20
+- [Codex of Mind Soothe II](https://gblaku.github.io/wow-forever-kb/ai/item/8981.md) · Non-equippable Book · req 36
+- [Codex of Mind Soothe III](https://gblaku.github.io/wow-forever-kb/ai/item/9014.md) · Non-equippable Book · req 52
+- [Codex of Mind Vision](https://gblaku.github.io/wow-forever-kb/ai/item/1085.md) · Non-equippable Book · req 22
+- [Codex of Mind Vision II](https://gblaku.github.io/wow-forever-kb/ai/item/8998.md) · Non-equippable Book · req 44
+- [Codex of Nullify Disease](https://gblaku.github.io/wow-forever-kb/ai/item/1089.md) · Non-equippable Book · req 14
+- [Codex of Nullify Disease II](https://gblaku.github.io/wow-forever-kb/ai/item/4287.md) · Non-equippable Book · req 32
+- [Codex of Prayer of Healing](https://gblaku.github.io/wow-forever-kb/ai/item/4269.md) · Non-equippable Book · req 30
+- [Codex of Prayer of Healing II](https://gblaku.github.io/wow-forever-kb/ai/item/4286.md) · Non-equippable Book · req 40
+- [Codex of Prayer of Healing III](https://gblaku.github.io/wow-forever-kb/ai/item/9008.md) · Non-equippable Book · req 50
+- [Codex of Prayer of Healing IV](https://gblaku.github.io/wow-forever-kb/ai/item/9032.md) · Non-equippable Book · req 60
+- [Codex of Prayer of Healing V](https://gblaku.github.io/wow-forever-kb/ai/item/21287.md) · Non-equippable Book · req 60
+- [Codex of Psychic Scream](https://gblaku.github.io/wow-forever-kb/ai/item/8961.md) · Non-equippable Book · req 14
+- [Codex of Psychic Scream II](https://gblaku.github.io/wow-forever-kb/ai/item/8971.md) · Non-equippable Book · req 28
+- [Codex of Psychic Scream III](https://gblaku.github.io/wow-forever-kb/ai/item/8992.md) · Non-equippable Book · req 42
+- [Codex of Psychic Scream IV](https://gblaku.github.io/wow-forever-kb/ai/item/9020.md) · Non-equippable Book · req 56
+- [Codex of Remove Curse](https://gblaku.github.io/wow-forever-kb/ai/item/1093.md) · Non-equippable Book · req 22
+- [Codex of Remove Curse II](https://gblaku.github.io/wow-forever-kb/ai/item/4288.md) · Non-equippable Book · req 38
+- [Codex of Renew](https://gblaku.github.io/wow-forever-kb/ai/item/1084.md) · Non-equippable Book · req 8
+- [Codex of Renew II](https://gblaku.github.io/wow-forever-kb/ai/item/1088.md) · Non-equippable Book · req 14
+- [Codex of Renew III](https://gblaku.github.io/wow-forever-kb/ai/item/1108.md) · Non-equippable Book · req 20
+- [Codex of Renew IV](https://gblaku.github.io/wow-forever-kb/ai/item/3115.md) · Non-equippable Book · req 26
+- [Codex of Renew IX](https://gblaku.github.io/wow-forever-kb/ai/item/9019.md) · Non-equippable Book · req 56
+- [Codex of Renew V](https://gblaku.github.io/wow-forever-kb/ai/item/1101.md) · Non-equippable Book · req 32
+- [Codex of Renew VI](https://gblaku.github.io/wow-forever-kb/ai/item/1105.md) · Non-equippable Book · req 38
+- [Codex of Renew VII](https://gblaku.github.io/wow-forever-kb/ai/item/9000.md) · Non-equippable Book · req 44
+- [Codex of Renew VIII](https://gblaku.github.io/wow-forever-kb/ai/item/9012.md) · Non-equippable Book · req 50
+- [Codex of Renew X](https://gblaku.github.io/wow-forever-kb/ai/item/21285.md) · Non-equippable Book · req 60
+- [Codex of Resurrection](https://gblaku.github.io/wow-forever-kb/ai/item/1090.md) · Non-equippable Book · req 10
+- [Codex of Resurrection II](https://gblaku.github.io/wow-forever-kb/ai/item/1657.md) · Non-equippable Book · req 26
+- [Codex of Resurrection III](https://gblaku.github.io/wow-forever-kb/ai/item/8996.md) · Non-equippable Book · req 42
+- [Codex of Resurrection IV](https://gblaku.github.io/wow-forever-kb/ai/item/9026.md) · Non-equippable Book · req 58
+- [Codex of Shackle Undead](https://gblaku.github.io/wow-forever-kb/ai/item/8966.md) · Non-equippable Book · req 20
+- [Codex of Shackle Undead II](https://gblaku.github.io/wow-forever-kb/ai/item/8986.md) · Non-equippable Book · req 40
+- [Codex of Shackle Undead III](https://gblaku.github.io/wow-forever-kb/ai/item/9031.md) · Non-equippable Book · req 60
+- [Codex of Shadow Protection](https://gblaku.github.io/wow-forever-kb/ai/item/4281.md) · Non-equippable Book · req 30
+- [Codex of Shadow Protection II](https://gblaku.github.io/wow-forever-kb/ai/item/8993.md) · Non-equippable Book · req 42
+- [Codex of Shadow Protection III](https://gblaku.github.io/wow-forever-kb/ai/item/9023.md) · Non-equippable Book · req 56
+- [Codex of Shadow Word: Befuddle](https://gblaku.github.io/wow-forever-kb/ai/item/3114.md) · Non-equippable Book · req 24
+- [Codex of Shadow Word: Befuddle II](https://gblaku.github.io/wow-forever-kb/ai/item/4277.md) · Non-equippable Book · req 36
+- [Codex of Shadow Word: Fumble](https://gblaku.github.io/wow-forever-kb/ai/item/4267.md) · Non-equippable Book · req 20
+- [Codex of Shadow Word: Fumble II](https://gblaku.github.io/wow-forever-kb/ai/item/4276.md) · Non-equippable Book · req 32
+- [Codex of Shadow Word: Pain](https://gblaku.github.io/wow-forever-kb/ai/item/1087.md) · Non-equippable Book · req 4
+- [Codex of Shadow Word: Pain II](https://gblaku.github.io/wow-forever-kb/ai/item/1096.md) · Non-equippable Book · req 10
+- [Codex of Shadow Word: Pain III](https://gblaku.github.io/wow-forever-kb/ai/item/1641.md) · Non-equippable Book · req 18
+- [Codex of Shadow Word: Pain IV](https://gblaku.github.io/wow-forever-kb/ai/item/1658.md) · Non-equippable Book · req 26
+- [Codex of Shadow Word: Pain V](https://gblaku.github.io/wow-forever-kb/ai/item/4279.md) · Non-equippable Book · req 34
+- [Codex of Shadow Word: Pain VI](https://gblaku.github.io/wow-forever-kb/ai/item/8994.md) · Non-equippable Book · req 42
+- [Codex of Shadow Word: Pain VII](https://gblaku.github.io/wow-forever-kb/ai/item/9011.md) · Non-equippable Book · req 50
+- [Codex of Shadow Word: Pain VIII](https://gblaku.github.io/wow-forever-kb/ai/item/9028.md) · Non-equippable Book · req 58
+- [Codex of Sleep](https://gblaku.github.io/wow-forever-kb/ai/item/1111.md) · Non-equippable Book · req 6
+- [Codex of Sleep II](https://gblaku.github.io/wow-forever-kb/ai/item/1676.md) · Non-equippable Book · req 20
+- [Codex of Sleep III](https://gblaku.github.io/wow-forever-kb/ai/item/4283.md) · Non-equippable Book · req 40
+- [Codex: Prayer of Fortitude](https://gblaku.github.io/wow-forever-kb/ai/item/17413.md) · Non-equippable Book · req 48
+- [Codex: Prayer of Fortitude II](https://gblaku.github.io/wow-forever-kb/ai/item/17414.md) · Non-equippable Book · req 60
+- [Codex: Prayer of Shadow Protection](https://gblaku.github.io/wow-forever-kb/ai/item/22393.md) · Non-equippable Book · req 60
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,241 @@
+# Item names starting with CRA
+
+Name · slot/type · required level
+
+- [Crab Cake](https://gblaku.github.io/wow-forever-kb/ai/item/2683.md) · Non-equippable Food & Drink · req 5
+- [Crab Treats](https://gblaku.github.io/wow-forever-kb/ai/item/209027.md) · Non-equippable Other · req 1
+- [Cracked Arcane Focusing Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/10651.md) · Non-equippable Quest · req -
+- [Cracked Bill](https://gblaku.github.io/wow-forever-kb/ai/item/4775.md) · Non-equippable Junk · req -
+- [Cracked Blacksmith Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/285279.md) · Thrown Thrown · req 17
+- [Cracked Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/2212.md) · Shield Shield · req 1
+- [Cracked Crab Pincer](https://gblaku.github.io/wow-forever-kb/ai/item/279046.md) · Non-equippable Junk · req -
+- [Cracked Dragon Molting](https://gblaku.github.io/wow-forever-kb/ai/item/3179.md) · Non-equippable Junk · req -
+- [Cracked Egg Shells](https://gblaku.github.io/wow-forever-kb/ai/item/4757.md) · Non-equippable Junk · req -
+- [Cracked Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/2122.md) · Waist Leather · req 1
+- [Cracked Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2123.md) · Feet Leather · req 1
+- [Cracked Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/2124.md) · Wrist Leather · req 1
+- [Cracked Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2125.md) · Hands Leather · req 1
+- [Cracked Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2126.md) · Legs Leather · req 1
+- [Cracked Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2127.md) · Chest Leather · req 1
+- [Cracked Necrotic Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/22949.md) · Non-equippable Quest · req 1
+- [Cracked Pottery](https://gblaku.github.io/wow-forever-kb/ai/item/9334.md) · Non-equippable Junk · req -
+- [Cracked Sentry Core](https://gblaku.github.io/wow-forever-kb/ai/item/275997.md) · Non-equippable Quest · req 1
+- [Cracked Shortbow](https://gblaku.github.io/wow-forever-kb/ai/item/2773.md) · Ranged Bow · req 3
+- [Cracked Silithid Carapace](https://gblaku.github.io/wow-forever-kb/ai/item/5877.md) · Non-equippable Quest · req 28
+- [Cracked Silithid Shell](https://gblaku.github.io/wow-forever-kb/ai/item/5268.md) · Non-equippable Junk · req -
+- [Cracked Skull Mortar](https://gblaku.github.io/wow-forever-kb/ai/item/1352.md) · Non-equippable Quest · req 12
+- [Cracked Skull-Shaped Geode](https://gblaku.github.io/wow-forever-kb/ai/item/208848.md) · Non-equippable Junk · req 1
+- [Cracked Sledge](https://gblaku.github.io/wow-forever-kb/ai/item/1414.md) · Two-Hand Two-Handed Mace · req 4
+- [Cracked Windstone](https://gblaku.github.io/wow-forever-kb/ai/item/257224.md) · Non-equippable Junk · req -
+- [Crackling Staff](https://gblaku.github.io/wow-forever-kb/ai/item/19102.md) · Two-Hand Staff · req 60
+- [Crafted Heavy Shot](https://gblaku.github.io/wow-forever-kb/ai/item/8068.md) · Ammo Bullet · req 15
+- [Crafted Light Shot](https://gblaku.github.io/wow-forever-kb/ai/item/8067.md) · Ammo Bullet · req 5
+- [Crafted Solid Shot](https://gblaku.github.io/wow-forever-kb/ai/item/8069.md) · Ammo Bullet · req 30
+- [Craftsman's Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/2218.md) · One-Hand Dagger · req -
+- [Craftsman's Monocle](https://gblaku.github.io/wow-forever-kb/ai/item/4393.md) · Head Cloth · req 32
+- [Craftsman's Writ - Baked Salmon](https://gblaku.github.io/wow-forever-kb/ai/item/22625.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Brightcloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/22609.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Dense Weightstone](https://gblaku.github.io/wow-forever-kb/ai/item/22600.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Flask of Petrification](https://gblaku.github.io/wow-forever-kb/ai/item/22621.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Gnomish Battle Chicken](https://gblaku.github.io/wow-forever-kb/ai/item/22615.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Goblin Sapper Charge](https://gblaku.github.io/wow-forever-kb/ai/item/22613.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Greater Arcane Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/22620.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Greater Frost Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/22619.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Huge Thorium Battleaxe](https://gblaku.github.io/wow-forever-kb/ai/item/22603.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Imperial Plate Chest](https://gblaku.github.io/wow-forever-kb/ai/item/22601.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Lightning Eel](https://gblaku.github.io/wow-forever-kb/ai/item/22624.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Major Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/22618.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Major Mana Potion](https://gblaku.github.io/wow-forever-kb/ai/item/22617.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Plated Armorfish](https://gblaku.github.io/wow-forever-kb/ai/item/22623.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Radiant Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/22604.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Rugged Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/22606.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Runecloth Bag](https://gblaku.github.io/wow-forever-kb/ai/item/22611.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Runecloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22610.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Runecloth Robe](https://gblaku.github.io/wow-forever-kb/ai/item/22612.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Runic Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/22608.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Runn Tum Tuber Surprise](https://gblaku.github.io/wow-forever-kb/ai/item/22626.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Stonescale Eel](https://gblaku.github.io/wow-forever-kb/ai/item/22622.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Thorium Grenade](https://gblaku.github.io/wow-forever-kb/ai/item/22614.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Thorium Tube](https://gblaku.github.io/wow-forever-kb/ai/item/22616.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Volcanic Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/22602.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Wicked Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22607.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ - Wicked Leather Headband](https://gblaku.github.io/wow-forever-kb/ai/item/22605.md) · Non-equippable Quest · req 55
+- [Craftsman's Writ: Advanced Target Dummy](https://gblaku.github.io/wow-forever-kb/ai/item/264081.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Arcanite Skeleton Key](https://gblaku.github.io/wow-forever-kb/ai/item/264132.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Azure Silk Hood](https://gblaku.github.io/wow-forever-kb/ai/item/264049.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Barbaric Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/264045.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Big Bronze Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/264036.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Big Bronze Knife](https://gblaku.github.io/wow-forever-kb/ai/item/264027.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Big Voodoo Mask](https://gblaku.github.io/wow-forever-kb/ai/item/264100.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Big Voodoo Robe](https://gblaku.github.io/wow-forever-kb/ai/item/264101.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Black Mageweave Vest](https://gblaku.github.io/wow-forever-kb/ai/item/264110.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Blue Glittering Axe](https://gblaku.github.io/wow-forever-kb/ai/item/264072.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Blue Overalls](https://gblaku.github.io/wow-forever-kb/ai/item/264048.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Catseye Draught](https://gblaku.github.io/wow-forever-kb/ai/item/264060.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Catseye Ultra Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/264084.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Cenarion Herb Bag](https://gblaku.github.io/wow-forever-kb/ai/item/264157.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Chimeric Vest](https://gblaku.github.io/wow-forever-kb/ai/item/264148.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Cindercloth Robe](https://gblaku.github.io/wow-forever-kb/ai/item/264114.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Colorful Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/264053.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Comfortable Leather Hat](https://gblaku.github.io/wow-forever-kb/ai/item/264092.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Crafted Solid Shot](https://gblaku.github.io/wow-forever-kb/ai/item/264037.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Craftsman's Monocle](https://gblaku.github.io/wow-forever-kb/ai/item/264082.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Crimson Silk Robe](https://gblaku.github.io/wow-forever-kb/ai/item/264106.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Dark Iron Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/264091.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Dark Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/264044.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Dark Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/264041.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Darkrune Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/264130.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Distilled Firewater](https://gblaku.github.io/wow-forever-kb/ai/item/264124.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Draught of Detect Demon](https://gblaku.github.io/wow-forever-kb/ai/item/264119.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Draught of Water Breathing](https://gblaku.github.io/wow-forever-kb/ai/item/264019.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Dreamless Sleep Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264117.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Dusky Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/264094.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Earthen Silk Belt](https://gblaku.github.io/wow-forever-kb/ai/item/264115.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Ebon Shiv](https://gblaku.github.io/wow-forever-kb/ai/item/264133.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Elixir of Agility](https://gblaku.github.io/wow-forever-kb/ai/item/264066.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Elixir of Defense](https://gblaku.github.io/wow-forever-kb/ai/item/264018.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Elixir of Lesser Agility](https://gblaku.github.io/wow-forever-kb/ai/item/264016.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Elixir of Ogre's Strength](https://gblaku.github.io/wow-forever-kb/ai/item/264011.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Elixir of Wisdom](https://gblaku.github.io/wow-forever-kb/ai/item/264012.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Enchanted Mageweave Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/264108.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Explosive Sheep](https://gblaku.github.io/wow-forever-kb/ai/item/264030.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Felcloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/264156.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Field Repair Bot 74A](https://gblaku.github.io/wow-forever-kb/ai/item/264139.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Fine Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/264039.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Fire Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/264087.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Fire Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264063.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Flash Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/264086.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Flask of Chromatic Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/264121.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Free Action Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264015.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Frost Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264056.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Frostsaber Boots](https://gblaku.github.io/wow-forever-kb/ai/item/264151.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Ghostweave Vest](https://gblaku.github.io/wow-forever-kb/ai/item/264159.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Gift of Arthas](https://gblaku.github.io/wow-forever-kb/ai/item/264120.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Gnomish Alarm-O-Bot](https://gblaku.github.io/wow-forever-kb/ai/item/264137.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Gnomish Universal Remote](https://gblaku.github.io/wow-forever-kb/ai/item/264035.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Goblin Jumper Cables XL](https://gblaku.github.io/wow-forever-kb/ai/item/264138.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Goblin Land Mine](https://gblaku.github.io/wow-forever-kb/ai/item/264083.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Goblin Rocket Fuel](https://gblaku.github.io/wow-forever-kb/ai/item/264065.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Golden Rod](https://gblaku.github.io/wow-forever-kb/ai/item/264021.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Golden Scale Coif](https://gblaku.github.io/wow-forever-kb/ai/item/264074.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Golden Scale Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/264078.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Gordok Ogre Suit](https://gblaku.github.io/wow-forever-kb/ai/item/264144.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Great Rage Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264061.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Greater Adept's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/264054.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Greater Fire Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264118.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Green Iron Boots](https://gblaku.github.io/wow-forever-kb/ai/item/264028.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Green Iron Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/264026.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Green Lens](https://gblaku.github.io/wow-forever-kb/ai/item/264135.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Guardian Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/264093.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Gyromatic Micro-Adjuster](https://gblaku.github.io/wow-forever-kb/ai/item/264089.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Heavy Bronze Mace](https://gblaku.github.io/wow-forever-kb/ai/item/264024.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Heavy Leather Ball](https://gblaku.github.io/wow-forever-kb/ai/item/264038.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Heavy Mithril Axe](https://gblaku.github.io/wow-forever-kb/ai/item/264079.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Heavy Quiver](https://gblaku.github.io/wow-forever-kb/ai/item/264043.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Heavy Scorpid Helm](https://gblaku.github.io/wow-forever-kb/ai/item/264149.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Herbalist's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/264040.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Huge Thorium Battleaxe](https://gblaku.github.io/wow-forever-kb/ai/item/264131.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Imperial Plate Chest](https://gblaku.github.io/wow-forever-kb/ai/item/264129.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Inlaid Mithril Cylinder](https://gblaku.github.io/wow-forever-kb/ai/item/264069.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Iridescent Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/264022.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Lesser Invisibility Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264057.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Lesser Mana Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264013.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Lesser Stoneshield Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264058.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Lesser Troll's Blood Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/264017.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Lesser Wizard's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/264047.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Lifelike Mechanical Toad](https://gblaku.github.io/wow-forever-kb/ai/item/264136.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Limited Invulnerability Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264122.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Mageweave Bag](https://gblaku.github.io/wow-forever-kb/ai/item/264104.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Major Rejuvenation Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264123.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Mana Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264062.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Masterwork Target Dummy](https://gblaku.github.io/wow-forever-kb/ai/item/264134.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Mechanical Dragonling](https://gblaku.github.io/wow-forever-kb/ai/item/264080.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Mechanical Repair Kit](https://gblaku.github.io/wow-forever-kb/ai/item/264090.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Minor Recombobulator](https://gblaku.github.io/wow-forever-kb/ai/item/264032.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Mithril Frag Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/264088.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Mithril Spurs](https://gblaku.github.io/wow-forever-kb/ai/item/264128.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Moonsight Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/264031.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Moonsteel Broadsword](https://gblaku.github.io/wow-forever-kb/ai/item/264073.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Nature Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264059.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Nightscape Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/264099.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Orange Martial Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/264112.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Orcish War Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/264127.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Ornate Mithril Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/264071.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Ornate Spyglass](https://gblaku.github.io/wow-forever-kb/ai/item/264029.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Pearl-Handled Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/264020.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Phoenix Pants](https://gblaku.github.io/wow-forever-kb/ai/item/264051.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Pilferer's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/264042.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Potion of Demonslaying](https://gblaku.github.io/wow-forever-kb/ai/item/264116.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Practice Lock](https://gblaku.github.io/wow-forever-kb/ai/item/264033.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Quickdraw Quiver](https://gblaku.github.io/wow-forever-kb/ai/item/264097.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Radiant Belt](https://gblaku.github.io/wow-forever-kb/ai/item/264126.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Radiant Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/264125.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Red Mageweave Pants](https://gblaku.github.io/wow-forever-kb/ai/item/264111.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Red Whelp Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/264046.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Red Woolen Boots](https://gblaku.github.io/wow-forever-kb/ai/item/264052.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Rough Bronze Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/264025.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Runecloth Bag](https://gblaku.github.io/wow-forever-kb/ai/item/264153.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Runecloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/264154.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Runic Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/264150.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Runic Leather Headband](https://gblaku.github.io/wow-forever-kb/ai/item/264146.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Shadow Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/264034.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Shadow Oil](https://gblaku.github.io/wow-forever-kb/ai/item/264064.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Shadow Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264014.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Shadoweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/264105.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Shadoweave Mask](https://gblaku.github.io/wow-forever-kb/ai/item/264158.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Shadoweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/264107.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Silver Skeleton Key](https://gblaku.github.io/wow-forever-kb/ai/item/264023.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Small Silk Pack](https://gblaku.github.io/wow-forever-kb/ai/item/264050.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Sniper Scope](https://gblaku.github.io/wow-forever-kb/ai/item/264141.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Solid Sharpening Stone](https://gblaku.github.io/wow-forever-kb/ai/item/264075.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Soul Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/264160.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Spider Silk Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/264055.md) · Non-equippable Other · req 10
+- [Craftsman's Writ: Star Belt](https://gblaku.github.io/wow-forever-kb/ai/item/264109.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Steel Plate Helm](https://gblaku.github.io/wow-forever-kb/ai/item/264068.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Steel Weapon Chain](https://gblaku.github.io/wow-forever-kb/ai/item/264070.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Swift Boots](https://gblaku.github.io/wow-forever-kb/ai/item/264098.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Thick Leather Ammo Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/264103.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Tranquil Mechanical Yeti](https://gblaku.github.io/wow-forever-kb/ai/item/264142.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Truesilver Rod](https://gblaku.github.io/wow-forever-kb/ai/item/264077.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Truesilver Transformer](https://gblaku.github.io/wow-forever-kb/ai/item/264140.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Turtle Scale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/264102.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Tuxedo Jacket](https://gblaku.github.io/wow-forever-kb/ai/item/264155.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Unstable Trigger](https://gblaku.github.io/wow-forever-kb/ai/item/264085.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Volcanic Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/264145.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: White Bandit Mask](https://gblaku.github.io/wow-forever-kb/ai/item/264113.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Wicked Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/264147.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Wicked Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/264143.md) · Non-equippable Other · req 35
+- [Craftsman's Writ: Wicked Mithril Blade](https://gblaku.github.io/wow-forever-kb/ai/item/264076.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Wild Leather Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/264095.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Wild Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/264096.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Wildvine Potion](https://gblaku.github.io/wow-forever-kb/ai/item/264067.md) · Non-equippable Other · req 20
+- [Craftsman's Writ: Wizardweave Turban](https://gblaku.github.io/wow-forever-kb/ai/item/264152.md) · Non-equippable Other · req 35
+- [Crag Boar Rib](https://gblaku.github.io/wow-forever-kb/ai/item/2886.md) · Non-equippable Cooking · req -
+- [Crag Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/5593.md) · Shield Shield · req -
+- [Crag Coyote Fang](https://gblaku.github.io/wow-forever-kb/ai/item/7846.md) · Non-equippable Quest · req -
+- [Cragfists](https://gblaku.github.io/wow-forever-kb/ai/item/9410.md) · Hands Plate · req 40
+- [Cragplate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/11919.md) · Feet Plate · req -
+- [Cragwood Maul](https://gblaku.github.io/wow-forever-kb/ai/item/11265.md) · Two-Hand Two-Handed Mace · req -
+- [Cranial Thumper](https://gblaku.github.io/wow-forever-kb/ai/item/4303.md) · Main Hand One-Handed Mace · req 7
+- [Crate of Candles](https://gblaku.github.io/wow-forever-kb/ai/item/286355.md) · Non-equippable Quest · req 1
+- [Crate of Crash Helmets](https://gblaku.github.io/wow-forever-kb/ai/item/5849.md) · Non-equippable Quest · req -
+- [Crate of Drums](https://gblaku.github.io/wow-forever-kb/ai/item/268874.md) · Non-equippable Quest · req -
+- [Crate of Exotic Parts](https://gblaku.github.io/wow-forever-kb/ai/item/250725.md) · Non-equippable Quest · req -
+- [Crate of Foodstuffs](https://gblaku.github.io/wow-forever-kb/ai/item/11113.md) · Non-equippable Quest · req -
+- [Crate of Ghost Magnets](https://gblaku.github.io/wow-forever-kb/ai/item/15848.md) · Non-equippable Quest · req -
+- [Crate of Grimtotem Horns](https://gblaku.github.io/wow-forever-kb/ai/item/9462.md) · Non-equippable Quest · req -
+- [Crate of Horseshoes](https://gblaku.github.io/wow-forever-kb/ai/item/1284.md) · Non-equippable Quest · req -
+- [Crate of Inn Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/7646.md) · Non-equippable Quest · req -
+- [Crate of Lightforge Ingots](https://gblaku.github.io/wow-forever-kb/ai/item/2712.md) · Non-equippable Quest · req -
+- [Crate of Power Stones](https://gblaku.github.io/wow-forever-kb/ai/item/6091.md) · Non-equippable Quest · req -
+- [Crate of Radioactive Refuse](https://gblaku.github.io/wow-forever-kb/ai/item/278194.md) · Non-equippable Quest · req -
+- [Crate of Tainted Gniodine Solution](https://gblaku.github.io/wow-forever-kb/ai/item/213371.md) · Non-equippable Other · req -
+- [Crate With Holes](https://gblaku.github.io/wow-forever-kb/ai/item/5880.md) · Non-equippable Other · req -
+- [Crawler Claw](https://gblaku.github.io/wow-forever-kb/ai/item/2675.md) · Non-equippable Cooking · req -
+- [Crawler Leg](https://gblaku.github.io/wow-forever-kb/ai/item/5385.md) · Non-equippable Quest · req -
+- [Crawler Meat](https://gblaku.github.io/wow-forever-kb/ai/item/2674.md) · Non-equippable Cooking · req -
+- [Crawler Mucus](https://gblaku.github.io/wow-forever-kb/ai/item/4888.md) · Non-equippable Quest · req -
+- [Crawler Spittle](https://gblaku.github.io/wow-forever-kb/ai/item/271650.md) · Non-equippable Quest · req -
+- [Crawler's Clackers](https://gblaku.github.io/wow-forever-kb/ai/item/276200.md) · Hands Plate · req 40
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

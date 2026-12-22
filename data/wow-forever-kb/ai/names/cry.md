@@ -1,0 +1,68 @@
+# Item names starting with CRY
+
+Name · slot/type · required level
+
+- [Crypt Demon Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/12112.md) · Wrist Mail · req -
+- [Crypt Fiend Parts](https://gblaku.github.io/wow-forever-kb/ai/item/22525.md) · Non-equippable Quest · req -
+- [Crypt Stalker Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/13531.md) · Legs Leather · req 56
+- [Cryptbone Staff](https://gblaku.github.io/wow-forever-kb/ai/item/2013.md) · Two-Hand Staff · req 21
+- [Cryptfiend Silk Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/22938.md) · Back Cloth · req 60
+- [Cryptstalker Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22440.md) · Feet Mail · req 60
+- [Cryptstalker Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/22442.md) · Waist Mail · req 60
+- [Cryptstalker Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/22441.md) · Hands Mail · req 60
+- [Cryptstalker Headpiece](https://gblaku.github.io/wow-forever-kb/ai/item/22438.md) · Head Mail · req 60
+- [Cryptstalker Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/22437.md) · Legs Mail · req 60
+- [Cryptstalker Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/22439.md) · Shoulder Mail · req 60
+- [Cryptstalker Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/22436.md) · Chest Mail · req 60
+- [Cryptstalker Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/22443.md) · Wrist Mail · req 60
+- [Cryptwalker Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3447.md) · Feet Mail · req -
+- [Crystal Adorned Crown](https://gblaku.github.io/wow-forever-kb/ai/item/19132.md) · Head Cloth · req 60
+- [Crystal Basilisk Spine](https://gblaku.github.io/wow-forever-kb/ai/item/1703.md) · Non-equippable Other · req 25
+- [Crystal Breeze Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/15784.md) · Shoulder Cloth · req -
+- [Crystal Catalyst](https://gblaku.github.io/wow-forever-kb/ai/item/269990.md) · Non-equippable Quest · req -
+- [Crystal Charge](https://gblaku.github.io/wow-forever-kb/ai/item/11566.md) · Non-equippable Quest · req -
+- [Crystal Detonation Device](https://gblaku.github.io/wow-forever-kb/ai/item/268928.md) · Non-equippable Quest · req 1
+- [Crystal Encrusted Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20710.md) · Feet Plate · req -
+- [Crystal Flake Throat Lozenge](https://gblaku.github.io/wow-forever-kb/ai/item/23683.md) · Non-equippable Food & Drink · req 45
+- [Crystal Force](https://gblaku.github.io/wow-forever-kb/ai/item/11563.md) · Non-equippable Quest · req -
+- [Crystal Infused Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/23684.md) · Non-equippable Bandages · req -
+- [Crystal Infused Scale](https://gblaku.github.io/wow-forever-kb/ai/item/280459.md) · Non-equippable Quest · req -
+- [Crystal Kelp Frond](https://gblaku.github.io/wow-forever-kb/ai/item/1256.md) · Non-equippable Quest · req -
+- [Crystal Lined Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20711.md) · Feet Plate · req -
+- [Crystal of Zin-Malor](https://gblaku.github.io/wow-forever-kb/ai/item/13347.md) · Trinket Quest · req -
+- [Crystal Phial](https://gblaku.github.io/wow-forever-kb/ai/item/5185.md) · Non-equippable Quest · req -
+- [Crystal Pylon User's Manual](https://gblaku.github.io/wow-forever-kb/ai/item/11482.md) · Non-equippable Quest · req -
+- [Crystal Restore](https://gblaku.github.io/wow-forever-kb/ai/item/11562.md) · Non-equippable Quest · req -
+- [Crystal Scarab](https://gblaku.github.io/wow-forever-kb/ai/item/20862.md) · Non-equippable Quest · req -
+- [Crystal Slugthrower](https://gblaku.github.io/wow-forever-kb/ai/item/20722.md) · Ranged Gun · req 60
+- [Crystal Spiked Maul](https://gblaku.github.io/wow-forever-kb/ai/item/20696.md) · Two-Hand Two-Handed Mace · req 58
+- [Crystal Spire](https://gblaku.github.io/wow-forever-kb/ai/item/11567.md) · Non-equippable Quest · req -
+- [Crystal Starfire Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/5003.md) · Neck Miscellaneous · req 26
+- [Crystal Sword](https://gblaku.github.io/wow-forever-kb/ai/item/15218.md) · One-Hand One-Handed Sword · req 52
+- [Crystal Thread Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/273654.md) · Back Cloth · req -
+- [Crystal Tipped Stiletto](https://gblaku.github.io/wow-forever-kb/ai/item/20657.md) · One-Hand Dagger · req 55
+- [Crystal Unlocking Mechanism](https://gblaku.github.io/wow-forever-kb/ai/item/20465.md) · Non-equippable Quest · req -
+- [Crystal Vial](https://gblaku.github.io/wow-forever-kb/ai/item/8925.md) · Non-equippable Other · req -
+- [Crystal Ward](https://gblaku.github.io/wow-forever-kb/ai/item/11564.md) · Non-equippable Quest · req -
+- [Crystal Webbed Robe](https://gblaku.github.io/wow-forever-kb/ai/item/23220.md) · Chest Cloth · req 60
+- [Crystal Yield](https://gblaku.github.io/wow-forever-kb/ai/item/11565.md) · Non-equippable Quest · req -
+- [Crystal-flecked Cord](https://gblaku.github.io/wow-forever-kb/ai/item/281261.md) · Waist Leather · req -
+- [Crystal-flecked Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/281262.md) · Waist Mail · req -
+- [Crystalized Honey](https://gblaku.github.io/wow-forever-kb/ai/item/19960.md) · Non-equippable Quest · req -
+- [Crystalized Scales](https://gblaku.github.io/wow-forever-kb/ai/item/5675.md) · Non-equippable Quest · req -
+- [Crystalline Axe](https://gblaku.github.io/wow-forever-kb/ai/item/239013.md) · Non-equippable Trade Goods (OBSOLETE) · req -
+- [Crystalline Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/14148.md) · Wrist Cloth · req 13
+- [Crystalline Silk](https://gblaku.github.io/wow-forever-kb/ai/item/273181.md) · Non-equippable Quest · req -
+- [Crystalline Threaded Cape](https://gblaku.github.io/wow-forever-kb/ai/item/20697.md) · Back Cloth · req 58
+- [Crystallized Azsharite](https://gblaku.github.io/wow-forever-kb/ai/item/10714.md) · Non-equippable Quest · req -
+- [Crystallized Elemental Shard](https://gblaku.github.io/wow-forever-kb/ai/item/278797.md) · Non-equippable Junk · req -
+- [Crystallized Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/12606.md) · Waist Leather · req 56
+- [Crystallized Lightning](https://gblaku.github.io/wow-forever-kb/ai/item/260881.md) · Non-equippable Quest · req -
+- [Crystallized Mana Shard](https://gblaku.github.io/wow-forever-kb/ai/item/18285.md) · Non-equippable Junk · req -
+- [Crystallized Note](https://gblaku.github.io/wow-forever-kb/ai/item/10839.md) · Non-equippable Junk · req -
+- [Crystallized Note](https://gblaku.github.io/wow-forever-kb/ai/item/10840.md) · Non-equippable Junk · req -
+- [Crystallized Shard](https://gblaku.github.io/wow-forever-kb/ai/item/276158.md) · Non-equippable Junk · req -
+- [Crystallized Starlight](https://gblaku.github.io/wow-forever-kb/ai/item/231909.md) · Non-equippable Key · req -
+- [Crystalpine Stinger](https://gblaku.github.io/wow-forever-kb/ai/item/13037.md) · Ranged Crossbow · req 27
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

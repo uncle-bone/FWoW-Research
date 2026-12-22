@@ -1,0 +1,74 @@
+# Item names starting with A_
+
+Name · slot/type · required level
+
+- [A Bigger Shield](https://gblaku.github.io/wow-forever-kb/ai/item/260210.md) · Shield Shield · req -
+- [A Blood Spattered Letter](https://gblaku.github.io/wow-forever-kb/ai/item/260466.md) · Non-equippable Quest · req 20
+- [A Bloodsoaked Note](https://gblaku.github.io/wow-forever-kb/ai/item/265932.md) · Non-equippable Quest · req 35
+- [A Bloodstained Envelope](https://gblaku.github.io/wow-forever-kb/ai/item/22930.md) · Non-equippable Quest · req -
+- [A Bloodstained Envelope](https://gblaku.github.io/wow-forever-kb/ai/item/22970.md) · Non-equippable Quest · req 45
+- [A Bloodstained Journal Page](https://gblaku.github.io/wow-forever-kb/ai/item/939.md) · Non-equippable Quest · req -
+- [A Bulging Coin Purse](https://gblaku.github.io/wow-forever-kb/ai/item/10456.md) · Non-equippable Junk · req -
+- [A Carefully-packed Crate](https://gblaku.github.io/wow-forever-kb/ai/item/9507.md) · Non-equippable Quest · req -
+- [A Careworn Note](https://gblaku.github.io/wow-forever-kb/ai/item/22945.md) · Non-equippable Quest · req -
+- [A Careworn Note](https://gblaku.github.io/wow-forever-kb/ai/item/22972.md) · Non-equippable Quest · req 45
+- [A Chewed Bone](https://gblaku.github.io/wow-forever-kb/ai/item/15793.md) · Non-equippable Junk · req -
+- [A Clue to Sander's Treasure](https://gblaku.github.io/wow-forever-kb/ai/item/1358.md) · Non-equippable Quest · req -
+- [A Crazy Grab Bag](https://gblaku.github.io/wow-forever-kb/ai/item/15902.md) · Non-equippable Junk · req -
+- [A Crumpled Missive](https://gblaku.github.io/wow-forever-kb/ai/item/22944.md) · Non-equippable Quest · req -
+- [A Crumpled Missive](https://gblaku.github.io/wow-forever-kb/ai/item/22973.md) · Non-equippable Quest · req 45
+- [A Crumpled Up Note](https://gblaku.github.io/wow-forever-kb/ai/item/11446.md) · Non-equippable Quest · req 50
+- [A Curious Blade](https://gblaku.github.io/wow-forever-kb/ai/item/268054.md) · Non-equippable Quest · req 1
+- [A Dingy Fanny Pack](https://gblaku.github.io/wow-forever-kb/ai/item/11883.md) · Non-equippable Junk · req -
+- [A Dull and Flat Elven Blade](https://gblaku.github.io/wow-forever-kb/ai/item/18513.md) · Non-equippable Quest · req 60
+- [A Dull and Flat Elven Blade](https://gblaku.github.io/wow-forever-kb/ai/item/228695.md) · Non-equippable Quest · req 60
+- [A Dusty Unsent Letter](https://gblaku.github.io/wow-forever-kb/ai/item/889.md) · Non-equippable Quest · req -
+- [A Faded Journal Page](https://gblaku.github.io/wow-forever-kb/ai/item/921.md) · Non-equippable Quest · req -
+- [A Footman's Copper Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286304.md) · Non-equippable Junk · req -
+- [A Frayed Knot](https://gblaku.github.io/wow-forever-kb/ai/item/6150.md) · Non-equippable Junk · req -
+- [A Gold Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/1175.md) · Non-equippable Junk · req -
+- [A Head Rag](https://gblaku.github.io/wow-forever-kb/ai/item/9358.md) · Non-equippable Junk · req -
+- [A Jubling's Tiny Home](https://gblaku.github.io/wow-forever-kb/ai/item/19450.md) · Non-equippable Pet · req -
+- [A Lesson in Destruction](https://gblaku.github.io/wow-forever-kb/ai/item/276897.md) · Held In Off-hand Miscellaneous · req 1
+- [A Letter from the Keeper of the Rolls](https://gblaku.github.io/wow-forever-kb/ai/item/22723.md) · Non-equippable Quest · req 1
+- [A Letter to Grelin Whitebeard](https://gblaku.github.io/wow-forever-kb/ai/item/2188.md) · Non-equippable Quest · req -
+- [A Letter to Yvette](https://gblaku.github.io/wow-forever-kb/ai/item/2839.md) · Non-equippable Quest · req 4
+- [A Little Somethin'](https://gblaku.github.io/wow-forever-kb/ai/item/281282.md) · Non-equippable Food & Drink · req -
+- [A Luddite's Guide to Caring for Your Demonic Pet](https://gblaku.github.io/wow-forever-kb/ai/item/215824.md) · Non-equippable Reagent · req -
+- [A Mangled Journal](https://gblaku.github.io/wow-forever-kb/ai/item/11116.md) · Non-equippable Junk · req 48
+- [A Mind of Metal](https://gblaku.github.io/wow-forever-kb/ai/item/220352.md) · Non-equippable Reagent · req -
+- [A Mysterious Message](https://gblaku.github.io/wow-forever-kb/ai/item/1381.md) · Non-equippable Quest · req -
+- [A Note to Magus Rimtori](https://gblaku.github.io/wow-forever-kb/ai/item/10664.md) · Non-equippable Quest · req 45
+- [A Parrot Skeleton](https://gblaku.github.io/wow-forever-kb/ai/item/9357.md) · Non-equippable Junk · req -
+- [A Pile of Random Parts](https://gblaku.github.io/wow-forever-kb/ai/item/216637.md) · Non-equippable Junk · req -
+- [A Pretty Rock](https://gblaku.github.io/wow-forever-kb/ai/item/5429.md) · Non-equippable Junk · req -
+- [A Ragged Page](https://gblaku.github.io/wow-forever-kb/ai/item/22946.md) · Non-equippable Quest · req -
+- [A Ragged Page](https://gblaku.github.io/wow-forever-kb/ai/item/22974.md) · Non-equippable Quest · req 45
+- [A Reasonably Large Bag](https://gblaku.github.io/wow-forever-kb/ai/item/277845.md) · Bag Bag · req 1
+- [A Sack of Coins](https://gblaku.github.io/wow-forever-kb/ai/item/5335.md) · Non-equippable Junk · req -
+- [A Sealed Pact](https://gblaku.github.io/wow-forever-kb/ai/item/18226.md) · Non-equippable Junk · req -
+- [A Short Note](https://gblaku.github.io/wow-forever-kb/ai/item/9329.md) · Non-equippable Quest · req -
+- [A Shrunken Head](https://gblaku.github.io/wow-forever-kb/ai/item/9629.md) · Non-equippable Quest · req -
+- [A Simple Compass](https://gblaku.github.io/wow-forever-kb/ai/item/2998.md) · Non-equippable Quest · req -
+- [A Small Container of Gems](https://gblaku.github.io/wow-forever-kb/ai/item/6755.md) · Non-equippable Junk · req -
+- [A Small Pack](https://gblaku.github.io/wow-forever-kb/ai/item/11107.md) · Non-equippable Quest · req -
+- [A Small Stave](https://gblaku.github.io/wow-forever-kb/ai/item/9325.md) · Non-equippable Quest · req -
+- [A Smudged Document](https://gblaku.github.io/wow-forever-kb/ai/item/22948.md) · Non-equippable Quest · req -
+- [A Smudged Document](https://gblaku.github.io/wow-forever-kb/ai/item/22975.md) · Non-equippable Quest · req 45
+- [A Sparkling Stone](https://gblaku.github.io/wow-forever-kb/ai/item/9307.md) · Non-equippable Quest · req -
+- [A Stack of Letters](https://gblaku.github.io/wow-forever-kb/ai/item/2187.md) · Non-equippable Quest · req -
+- [A Study of the Light](https://gblaku.github.io/wow-forever-kb/ai/item/228135.md) · Non-equippable Reagent · req -
+- [A Sycamore Branch](https://gblaku.github.io/wow-forever-kb/ai/item/742.md) · Non-equippable Quest · req -
+- [A Talking Head](https://gblaku.github.io/wow-forever-kb/ai/item/3317.md) · Non-equippable Quest · req 12
+- [A Thoroughly Read Copy of "Nat Pagle's Extreme' Anglin."](https://gblaku.github.io/wow-forever-kb/ai/item/18365.md) · Non-equippable Junk · req -
+- [A Torn Journal Page](https://gblaku.github.io/wow-forever-kb/ai/item/916.md) · Non-equippable Quest · req -
+- [A Torn Letter](https://gblaku.github.io/wow-forever-kb/ai/item/22932.md) · Non-equippable Quest · req -
+- [A Torn Letter](https://gblaku.github.io/wow-forever-kb/ai/item/22977.md) · Non-equippable Quest · req 45
+- [A Treatise on Military Ranks](https://gblaku.github.io/wow-forever-kb/ai/item/18664.md) · Non-equippable Junk · req -
+- [A Very Large Bag](https://gblaku.github.io/wow-forever-kb/ai/item/23162.md) · Bag Bag · req 1
+- [A Web of Lies: Debunking Myths and Legends](https://gblaku.github.io/wow-forever-kb/ai/item/215816.md) · Non-equippable Reagent · req -
+- [A Winter Veil Gift](https://gblaku.github.io/wow-forever-kb/ai/item/286210.md) · Non-equippable Junk · req 1
+- [A Wooden Leg](https://gblaku.github.io/wow-forever-kb/ai/item/9356.md) · Non-equippable Junk · req -
+- [A'sharahm, the Roiling Tempest](https://gblaku.github.io/wow-forever-kb/ai/item/254779.md) · One-Hand One-Handed Sword · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,83 @@
+# Item names starting with TW
+
+Name · slot/type · required level
+
+- [Twain Random Sword](https://gblaku.github.io/wow-forever-kb/ai/item/6174.md) · Two-Hand Miscellaneous · req 15
+- [Twain Random Sword FOO](https://gblaku.github.io/wow-forever-kb/ai/item/7170.md) · Two-Hand Miscellaneous · req 15
+- [Twain's Shoulder](https://gblaku.github.io/wow-forever-kb/ai/item/4728.md) · Shoulder Mail · req -
+- [Twice Reordered Package](https://gblaku.github.io/wow-forever-kb/ai/item/277974.md) · Non-equippable Quest · req -
+- [Twice-Spiced Raptor Slice](https://gblaku.github.io/wow-forever-kb/ai/item/250077.md) · Non-equippable Food & Drink · req 5
+- [Twig of the World Tree](https://gblaku.github.io/wow-forever-kb/ai/item/13047.md) · Two-Hand Two-Handed Mace · req 53
+- [Twilight Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7429.md) · Chest Cloth · req 35
+- [Twilight Bangle](https://gblaku.github.io/wow-forever-kb/ai/item/267234.md) · Non-equippable Quest · req -
+- [Twilight Barrier](https://gblaku.github.io/wow-forever-kb/ai/item/275051.md) · Shield Shield · req -
+- [Twilight Battle Orders](https://gblaku.github.io/wow-forever-kb/ai/item/20803.md) · Non-equippable Quest · req -
+- [Twilight Belt](https://gblaku.github.io/wow-forever-kb/ai/item/7438.md) · Waist Cloth · req 31
+- [Twilight Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7434.md) · Feet Cloth · req 32
+- [Twilight Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227372.md) · Non-equippable Junk · req -
+- [Twilight Cape](https://gblaku.github.io/wow-forever-kb/ai/item/7436.md) · Back Cloth · req 30
+- [Twilight Carver](https://gblaku.github.io/wow-forever-kb/ai/item/274920.md) · One-Hand One-Handed Sword · req -
+- [Twilight Charm](https://gblaku.github.io/wow-forever-kb/ai/item/266425.md) · Non-equippable Quest · req -
+- [Twilight Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/7432.md) · Head Cloth · req 33
+- [Twilight Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/7437.md) · Wrist Cloth · req 31
+- [Twilight Cultist Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/20408.md) · Head Cloth · req 60
+- [Twilight Cultist Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/20406.md) · Shoulder Cloth · req 60
+- [Twilight Cultist Medallion of Station](https://gblaku.github.io/wow-forever-kb/ai/item/20422.md) · Neck Quest · req -
+- [Twilight Cultist Ring of Lordship](https://gblaku.github.io/wow-forever-kb/ai/item/20451.md) · Finger Quest · req 60
+- [Twilight Cultist Robe](https://gblaku.github.io/wow-forever-kb/ai/item/20407.md) · Chest Cloth · req 60
+- [Twilight Finger Bone](https://gblaku.github.io/wow-forever-kb/ai/item/267073.md) · Non-equippable Quest · req 1
+- [Twilight Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7433.md) · Hands Cloth · req 32
+- [Twilight Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227347.md) · Non-equippable Junk · req -
+- [Twilight Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227394.md) · Non-equippable Junk · req -
+- [Twilight Key](https://gblaku.github.io/wow-forever-kb/ai/item/265821.md) · Non-equippable Quest · req -
+- [Twilight Lexicon - Chapter 1](https://gblaku.github.io/wow-forever-kb/ai/item/20394.md) · Non-equippable Quest · req -
+- [Twilight Lexicon - Chapter 2](https://gblaku.github.io/wow-forever-kb/ai/item/20395.md) · Non-equippable Quest · req -
+- [Twilight Lexicon - Chapter 3](https://gblaku.github.io/wow-forever-kb/ai/item/20396.md) · Non-equippable Quest · req -
+- [Twilight Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/7435.md) · Shoulder Cloth · req 33
+- [Twilight Mine Light](https://gblaku.github.io/wow-forever-kb/ai/item/275028.md) · Head Cloth · req -
+- [Twilight Missive](https://gblaku.github.io/wow-forever-kb/ai/item/265745.md) · Non-equippable Quest · req -
+- [Twilight Missive](https://gblaku.github.io/wow-forever-kb/ai/item/269773.md) · Non-equippable Quest · req 36
+- [Twilight Orb](https://gblaku.github.io/wow-forever-kb/ai/item/7556.md) · Held In Off-hand Miscellaneous · req 35
+- [Twilight Overlord Drape](https://gblaku.github.io/wow-forever-kb/ai/item/275046.md) · Back Cloth · req -
+- [Twilight Page](https://gblaku.github.io/wow-forever-kb/ai/item/266424.md) · Non-equippable Quest · req -
+- [Twilight Pants](https://gblaku.github.io/wow-forever-kb/ai/item/7431.md) · Legs Cloth · req 34
+- [Twilight Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/5879.md) · Non-equippable Quest · req -
+- [Twilight Robe](https://gblaku.github.io/wow-forever-kb/ai/item/7430.md) · Chest Cloth · req 35
+- [Twilight Scouting Report](https://gblaku.github.io/wow-forever-kb/ai/item/268516.md) · Non-equippable Quest · req 1
+- [Twilight Tablet Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/20378.md) · Non-equippable Quest · req 1
+- [Twilight Void Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/13528.md) · Wrist Mail · req 57
+- [Twilight Whisker](https://gblaku.github.io/wow-forever-kb/ai/item/5584.md) · Non-equippable Quest · req -
+- [Twill Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3944.md) · Waist Cloth · req 48
+- [Twill Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3945.md) · Feet Cloth · req 50
+- [Twill Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3946.md) · Wrist Cloth · req 49
+- [Twill Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3947.md) · Back Cloth · req 47
+- [Twill Cover](https://gblaku.github.io/wow-forever-kb/ai/item/8754.md) · Head Cloth · req 51
+- [Twill Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3948.md) · Hands Cloth · req 53
+- [Twill Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3949.md) · Legs Cloth · req 54
+- [Twill Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/3950.md) · Shoulder Cloth · req 51
+- [Twill Vest](https://gblaku.github.io/wow-forever-kb/ai/item/3951.md) · Chest Cloth · req 52
+- [Twin Key](https://gblaku.github.io/wow-forever-kb/ai/item/210209.md) · Non-equippable Key · req -
+- [Twin's Pact](https://gblaku.github.io/wow-forever-kb/ai/item/254680.md) · Two-Hand Staff · req 1
+- [Twin-bladed Axe](https://gblaku.github.io/wow-forever-kb/ai/item/15268.md) · Two-Hand Two-Handed Axe · req 11
+- [Twisted Air Totem](https://gblaku.github.io/wow-forever-kb/ai/item/274047.md) · Non-equippable Quest · req -
+- [Twisted Bough of the World Tree](https://gblaku.github.io/wow-forever-kb/ai/item/266151.md) · Two-Hand Staff · req 60
+- [Twisted Chanter's Staff](https://gblaku.github.io/wow-forever-kb/ai/item/890.md) · Two-Hand Staff · req 19
+- [Twisted Earth Totem](https://gblaku.github.io/wow-forever-kb/ai/item/274045.md) · Non-equippable Quest · req -
+- [Twisted Fire Totem](https://gblaku.github.io/wow-forever-kb/ai/item/274044.md) · Non-equippable Quest · req -
+- [Twisted Nether Wand](https://gblaku.github.io/wow-forever-kb/ai/item/249144.md) · Ranged Wand · req 37
+- [Twisted Sabre](https://gblaku.github.io/wow-forever-kb/ai/item/2011.md) · Main Hand One-Handed Sword · req 21
+- [Twisted Water Totem](https://gblaku.github.io/wow-forever-kb/ai/item/274046.md) · Non-equippable Quest · req -
+- [Twisting Essence Jar](https://gblaku.github.io/wow-forever-kb/ai/item/249456.md) · Held In Off-hand Miscellaneous · req 45
+- [Twitching Antenna](https://gblaku.github.io/wow-forever-kb/ai/item/7119.md) · Non-equippable Quest · req -
+- [Twitching Spider Carcass](https://gblaku.github.io/wow-forever-kb/ai/item/278160.md) · Non-equippable Quest · req -
+- [Two of Beasts](https://gblaku.github.io/wow-forever-kb/ai/item/19230.md) · Non-equippable Quest · req -
+- [Two of Dunes](https://gblaku.github.io/wow-forever-kb/ai/item/221291.md) · Non-equippable Junk · req -
+- [Two of Elementals](https://gblaku.github.io/wow-forever-kb/ai/item/19269.md) · Non-equippable Quest · req -
+- [Two of Nightmares](https://gblaku.github.io/wow-forever-kb/ai/item/221300.md) · Non-equippable Junk · req -
+- [Two of Plagues](https://gblaku.github.io/wow-forever-kb/ai/item/221282.md) · Non-equippable Junk · req -
+- [Two of Portals](https://gblaku.github.io/wow-forever-kb/ai/item/19278.md) · Non-equippable Quest · req -
+- [Two of Warlords](https://gblaku.github.io/wow-forever-kb/ai/item/19259.md) · Non-equippable Quest · req -
+- [Two of Wilds](https://gblaku.github.io/wow-forever-kb/ai/item/221273.md) · Non-equippable Junk · req -
+- [Two-handed Sword](https://gblaku.github.io/wow-forever-kb/ai/item/2489.md) · Two-Hand Two-Handed Sword · req 2
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

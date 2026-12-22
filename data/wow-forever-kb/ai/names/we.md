@@ -1,0 +1,51 @@
+# Item names starting with WE
+
+Name · slot/type · required level
+
+- [Weak Flux](https://gblaku.github.io/wow-forever-kb/ai/item/2880.md) · Non-equippable Other · req -
+- [Weakness Analyzer](https://gblaku.github.io/wow-forever-kb/ai/item/272438.md) · Trinket Miscellaneous · req 60
+- [Weather-worn Boots](https://gblaku.github.io/wow-forever-kb/ai/item/1173.md) · Feet Leather · req -
+- [Weatherbeaten Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/6495.md) · Non-equippable Quest · req -
+- [Weathered Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3583.md) · Waist Leather · req -
+- [Weathered Deathstalker's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/281293.md) · One-Hand One-Handed Sword · req -
+- [Weathered Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/271807.md) · Neck Miscellaneous · req 1
+- [Weathered Night Elf Artifact](https://gblaku.github.io/wow-forever-kb/ai/item/239545.md) · Non-equippable Quest · req -
+- [Weathered Spine](https://gblaku.github.io/wow-forever-kb/ai/item/275719.md) · Non-equippable Quest · req -
+- [Weatherworn Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/6489.md) · Non-equippable Quest · req -
+- [Web-covered Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6148.md) · Feet Cloth · req 5
+- [Webbed Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3261.md) · Back Cloth · req 1
+- [Webbed Diemetradon Scale](https://gblaku.github.io/wow-forever-kb/ai/item/11830.md) · Non-equippable Quest · req -
+- [Webbed Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3263.md) · Legs Cloth · req 1
+- [Webbed Pterrordax Scale](https://gblaku.github.io/wow-forever-kb/ai/item/11831.md) · Non-equippable Quest · req -
+- [Webwing Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/5751.md) · Back Cloth · req 20
+- [Webwood Egg](https://gblaku.github.io/wow-forever-kb/ai/item/5167.md) · Non-equippable Quest · req -
+- [Webwood Ichor](https://gblaku.github.io/wow-forever-kb/ai/item/10640.md) · Non-equippable Quest · req -
+- [Webwood Slicer](https://gblaku.github.io/wow-forever-kb/ai/item/282284.md) · One-Hand Dagger · req 1
+- [Webwood Spider Silk](https://gblaku.github.io/wow-forever-kb/ai/item/3412.md) · Non-equippable Quest · req -
+- [Webwood Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/5166.md) · Non-equippable Quest · req -
+- [Wedding Dress](https://gblaku.github.io/wow-forever-kb/ai/item/6837.md) · Chest Miscellaneous · req -
+- [Weegli's Barrel](https://gblaku.github.io/wow-forever-kb/ai/item/8493.md) · Non-equippable Other · req -
+- [Weevil K. Neevil](https://gblaku.github.io/wow-forever-kb/ai/item/280456.md) · Non-equippable Pet · req -
+- [Weighted Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/20693.md) · Back Cloth · req 55
+- [Weighted Sap](https://gblaku.github.io/wow-forever-kb/ai/item/1926.md) · Main Hand One-Handed Mace · req 10
+- [Weighted Throwing Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3131.md) · Thrown Thrown · req 3
+- [Welding Shield](https://gblaku.github.io/wow-forever-kb/ai/item/5325.md) · Shield Shield · req -
+- [Welken Ring](https://gblaku.github.io/wow-forever-kb/ai/item/5011.md) · Finger Miscellaneous · req 35
+- [Well Balanced Axe](https://gblaku.github.io/wow-forever-kb/ai/item/18347.md) · One-Hand One-Handed Axe · req 56
+- [Well Cursed Bone](https://gblaku.github.io/wow-forever-kb/ai/item/254842.md) · Non-equippable Quest · req 1
+- [Well Oiled Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/12254.md) · Back Cloth · req 39
+- [Well Stone](https://gblaku.github.io/wow-forever-kb/ai/item/4808.md) · Non-equippable Quest · req -
+- [Well Water Sample Kit](https://gblaku.github.io/wow-forever-kb/ai/item/254545.md) · Non-equippable Quest · req -
+- [Well-stitched Robe](https://gblaku.github.io/wow-forever-kb/ai/item/1171.md) · Chest Cloth · req -
+- [Well-used Sword](https://gblaku.github.io/wow-forever-kb/ai/item/1008.md) · Main Hand One-Handed Sword · req -
+- [Well-Weathered Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/277207.md) · Back Cloth · req -
+- [Well-Worn Pants](https://gblaku.github.io/wow-forever-kb/ai/item/257334.md) · Legs Leather · req -
+- [Welldrip Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15401.md) · Hands Cloth · req -
+- [Wendigo Blood](https://gblaku.github.io/wow-forever-kb/ai/item/208140.md) · Non-equippable Junk · req 1
+- [Wendigo Collar](https://gblaku.github.io/wow-forever-kb/ai/item/2899.md) · Waist Leather · req 10
+- [Wendigo Fur Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3008.md) · Back Cloth · req 6
+- [Wendigo Mane](https://gblaku.github.io/wow-forever-kb/ai/item/2671.md) · Non-equippable Quest · req -
+- [Westfall Deed](https://gblaku.github.io/wow-forever-kb/ai/item/1972.md) · Non-equippable Quest · req 8
+- [Westfall Stew](https://gblaku.github.io/wow-forever-kb/ai/item/733.md) · Non-equippable Food & Drink · req 5
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

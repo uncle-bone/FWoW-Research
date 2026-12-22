@@ -1,0 +1,69 @@
+# Item names starting with AZ
+
+Name · slot/type · required level
+
+- [Azeroth Commerce Authority Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/262765.md) · Tabard Miscellaneous · req -
+- [Azerothian Diamond](https://gblaku.github.io/wow-forever-kb/ai/item/12800.md) · Non-equippable Other · req -
+- [Azerothium Bar](https://gblaku.github.io/wow-forever-kb/ai/item/249726.md) · Non-equippable Metal & Stone · req -
+- [Azerothium Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/279265.md) · Legs Plate · req 60
+- [Azgalor's Ashes](https://gblaku.github.io/wow-forever-kb/ai/item/253239.md) · Non-equippable Quest · req -
+- [Azora Apprentice Notes](https://gblaku.github.io/wow-forever-kb/ai/item/204864.md) · Non-equippable Junk · req -
+- [Azora Apprentice Notes: Page 1](https://gblaku.github.io/wow-forever-kb/ai/item/203756.md) · Non-equippable Junk · req -
+- [Azora Apprentice Notes: Page 2](https://gblaku.github.io/wow-forever-kb/ai/item/203960.md) · Non-equippable Junk · req -
+- [Azora Apprentice Notes: Page 3](https://gblaku.github.io/wow-forever-kb/ai/item/203961.md) · Non-equippable Junk · req -
+- [Azora Apprentice Notes: Page 4](https://gblaku.github.io/wow-forever-kb/ai/item/203962.md) · Non-equippable Junk · req -
+- [Azora's Will](https://gblaku.github.io/wow-forever-kb/ai/item/4999.md) · Finger Miscellaneous · req 22
+- [Azore's Transcription](https://gblaku.github.io/wow-forever-kb/ai/item/260518.md) · Non-equippable Quest · req -
+- [Azshara Leycryst](https://gblaku.github.io/wow-forever-kb/ai/item/221318.md) · Non-equippable Other · req 1
+- [Azsharan Prophecy](https://gblaku.github.io/wow-forever-kb/ai/item/219449.md) · Non-equippable Quest · req -
+- [Azure Agate](https://gblaku.github.io/wow-forever-kb/ai/item/4527.md) · Non-equippable Quest · req -
+- [Azure Feather](https://gblaku.github.io/wow-forever-kb/ai/item/4752.md) · Non-equippable Quest · req -
+- [Azure Gustwoven Belt](https://gblaku.github.io/wow-forever-kb/ai/item/277025.md) · Waist Leather · req 5
+- [Azure Gustwoven Boots](https://gblaku.github.io/wow-forever-kb/ai/item/277027.md) · Feet Leather · req 6
+- [Azure Gustwoven Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/277023.md) · Wrist Leather · req 5
+- [Azure Gustwoven Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/277024.md) · Hands Leather · req 6
+- [Azure Gustwoven Harness](https://gblaku.github.io/wow-forever-kb/ai/item/277022.md) · Chest Leather · req 7
+- [Azure Gustwoven Hood](https://gblaku.github.io/wow-forever-kb/ai/item/277050.md) · Head Leather · req 30
+- [Azure Gustwoven Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/277051.md) · Shoulder Leather · req 30
+- [Azure Gustwoven Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/277026.md) · Legs Leather · req 7
+- [Azure Idol](https://gblaku.github.io/wow-forever-kb/ai/item/20866.md) · Non-equippable Quest · req -
+- [Azure Key](https://gblaku.github.io/wow-forever-kb/ai/item/20022.md) · Non-equippable Junk · req -
+- [Azure Moon Amice](https://gblaku.github.io/wow-forever-kb/ai/item/12109.md) · Shoulder Cloth · req -
+- [Azure Sash](https://gblaku.github.io/wow-forever-kb/ai/item/6740.md) · Waist Leather · req -
+- [Azure Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7060.md) · Shoulder Cloth · req 33
+- [Azure Silk Belt](https://gblaku.github.io/wow-forever-kb/ai/item/7052.md) · Waist Cloth · req 30
+- [Azure Silk Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7053.md) · Back Cloth · req 30
+- [Azure Silk Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4319.md) · Hands Cloth · req 24
+- [Azure Silk Hood](https://gblaku.github.io/wow-forever-kb/ai/item/7048.md) · Head Cloth · req 24
+- [Azure Silk Pants](https://gblaku.github.io/wow-forever-kb/ai/item/7046.md) · Legs Cloth · req 23
+- [Azure Silk Vest](https://gblaku.github.io/wow-forever-kb/ai/item/4324.md) · Chest Cloth · req 25
+- [Azure Skyforged Chain](https://gblaku.github.io/wow-forever-kb/ai/item/277019.md) · Waist Mail · req 5
+- [Azure Skyforged Chainmail](https://gblaku.github.io/wow-forever-kb/ai/item/277016.md) · Chest Mail · req 7
+- [Azure Skyforged Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/277018.md) · Hands Mail · req 6
+- [Azure Skyforged Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/277021.md) · Feet Mail · req 6
+- [Azure Skyforged Helm](https://gblaku.github.io/wow-forever-kb/ai/item/277048.md) · Head Mail · req 30
+- [Azure Skyforged Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/277020.md) · Legs Mail · req 7
+- [Azure Skyforged Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/277049.md) · Shoulder Mail · req 30
+- [Azure Skyforged Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/277017.md) · Wrist Mail · req 5
+- [Azure Stormsewn Cord](https://gblaku.github.io/wow-forever-kb/ai/item/277037.md) · Waist Cloth · req 5
+- [Azure Stormsewn Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/277054.md) · Head Cloth · req 30
+- [Azure Stormsewn Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/277035.md) · Wrist Cloth · req 5
+- [Azure Stormsewn Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/277055.md) · Shoulder Cloth · req 30
+- [Azure Stormsewn Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/277036.md) · Hands Cloth · req 6
+- [Azure Stormsewn Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/277038.md) · Legs Cloth · req 7
+- [Azure Stormsewn Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/277039.md) · Feet Cloth · req 6
+- [Azure Stormsewn Vest](https://gblaku.github.io/wow-forever-kb/ai/item/277034.md) · Chest Cloth · req 7
+- [Azure Windraveled Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/277029.md) · Wrist Leather · req 5
+- [Azure Windraveled Cover](https://gblaku.github.io/wow-forever-kb/ai/item/277052.md) · Head Leather · req 30
+- [Azure Windraveled Drapes](https://gblaku.github.io/wow-forever-kb/ai/item/277053.md) · Shoulder Leather · req 30
+- [Azure Windraveled Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/277033.md) · Feet Leather · req 6
+- [Azure Windraveled Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/277028.md) · Chest Leather · req 7
+- [Azure Windraveled Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/277030.md) · Hands Leather · req 6
+- [Azure Windraveled Pants](https://gblaku.github.io/wow-forever-kb/ai/item/277032.md) · Legs Leather · req 7
+- [Azure Windraveled Strap](https://gblaku.github.io/wow-forever-kb/ai/item/277031.md) · Waist Leather · req 5
+- [Azuredeep Shards](https://gblaku.github.io/wow-forever-kb/ai/item/1706.md) · Non-equippable Junk · req -
+- [Azuresong Mageblade](https://gblaku.github.io/wow-forever-kb/ai/item/17103.md) · Main Hand One-Handed Sword · req 60
+- [Azurite Fists](https://gblaku.github.io/wow-forever-kb/ai/item/20369.md) · Hands Mail · req -
+- [Azurky](https://gblaku.github.io/wow-forever-kb/ai/item/285354.md) · Non-equippable Pet · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

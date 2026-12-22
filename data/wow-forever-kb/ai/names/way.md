@@ -1,0 +1,144 @@
+# Item names starting with WAY
+
+Name · slot/type · required level
+
+- [Wayfarer's Knapsack](https://gblaku.github.io/wow-forever-kb/ai/item/11742.md) · Bag Bag · req -
+- [Wayfaring Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/5337.md) · Hands Cloth · req -
+- [Waylaid Crate](https://gblaku.github.io/wow-forever-kb/ai/item/248549.md) · Non-equippable Junk · req 10
+- [Waylaid Crate: Apprentice Curiosities](https://gblaku.github.io/wow-forever-kb/ai/item/248685.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Apprentice Fabrics](https://gblaku.github.io/wow-forever-kb/ai/item/248702.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Apprentice Herbs](https://gblaku.github.io/wow-forever-kb/ai/item/248682.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Apprentice Ingots](https://gblaku.github.io/wow-forever-kb/ai/item/248703.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Apprentice Ore](https://gblaku.github.io/wow-forever-kb/ai/item/248683.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Apprentice Parts](https://gblaku.github.io/wow-forever-kb/ai/item/248704.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Apprentice Textiles](https://gblaku.github.io/wow-forever-kb/ai/item/248684.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Artisan Curiosities](https://gblaku.github.io/wow-forever-kb/ai/item/248699.md) · Non-equippable Other · req 35
+- [Waylaid Crate: Artisan Fabrics](https://gblaku.github.io/wow-forever-kb/ai/item/248711.md) · Non-equippable Other · req 35
+- [Waylaid Crate: Artisan Ingots](https://gblaku.github.io/wow-forever-kb/ai/item/248712.md) · Non-equippable Other · req 35
+- [Waylaid Crate: Artisan Ore](https://gblaku.github.io/wow-forever-kb/ai/item/248697.md) · Non-equippable Other · req 35
+- [Waylaid Crate: Artisan Parts](https://gblaku.github.io/wow-forever-kb/ai/item/248713.md) · Non-equippable Other · req 35
+- [Waylaid Crate: Artisan Textiles](https://gblaku.github.io/wow-forever-kb/ai/item/248698.md) · Non-equippable Other · req 35
+- [Waylaid Crate: Earthly Artisan Herbs](https://gblaku.github.io/wow-forever-kb/ai/item/248695.md) · Non-equippable Other · req 35
+- [Waylaid Crate: Earthly Expert Herbs](https://gblaku.github.io/wow-forever-kb/ai/item/248690.md) · Non-equippable Other · req 20
+- [Waylaid Crate: Expert Curiosities](https://gblaku.github.io/wow-forever-kb/ai/item/248694.md) · Non-equippable Other · req 20
+- [Waylaid Crate: Expert Fabrics](https://gblaku.github.io/wow-forever-kb/ai/item/248708.md) · Non-equippable Other · req 20
+- [Waylaid Crate: Expert Ingots](https://gblaku.github.io/wow-forever-kb/ai/item/248709.md) · Non-equippable Other · req 20
+- [Waylaid Crate: Expert Ore](https://gblaku.github.io/wow-forever-kb/ai/item/248692.md) · Non-equippable Other · req 20
+- [Waylaid Crate: Expert Parts](https://gblaku.github.io/wow-forever-kb/ai/item/248710.md) · Non-equippable Other · req 20
+- [Waylaid Crate: Expert Textiles](https://gblaku.github.io/wow-forever-kb/ai/item/248693.md) · Non-equippable Other · req 20
+- [Waylaid Crate: Flowering Artisan Herbs](https://gblaku.github.io/wow-forever-kb/ai/item/248696.md) · Non-equippable Other · req 35
+- [Waylaid Crate: Flowering Expert Herbs](https://gblaku.github.io/wow-forever-kb/ai/item/248691.md) · Non-equippable Other · req 20
+- [Waylaid Crate: Journeyman Curiosities](https://gblaku.github.io/wow-forever-kb/ai/item/248689.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Journeyman Fabrics](https://gblaku.github.io/wow-forever-kb/ai/item/248705.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Journeyman Herbs](https://gblaku.github.io/wow-forever-kb/ai/item/248686.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Journeyman Ingots](https://gblaku.github.io/wow-forever-kb/ai/item/248706.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Journeyman Ore](https://gblaku.github.io/wow-forever-kb/ai/item/248687.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Journeyman Parts](https://gblaku.github.io/wow-forever-kb/ai/item/248707.md) · Non-equippable Other · req 10
+- [Waylaid Crate: Journeyman Textiles](https://gblaku.github.io/wow-forever-kb/ai/item/248688.md) · Non-equippable Other · req 10
+- [Waylaid Herbs](https://gblaku.github.io/wow-forever-kb/ai/item/275642.md) · Non-equippable Other · req -
+- [Waylaid Supplies: Barbaric Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/215407.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Big Iron Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/215402.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Black Mageweave Headbands](https://gblaku.github.io/wow-forever-kb/ai/item/220940.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Brilliant Smallfish](https://gblaku.github.io/wow-forever-kb/ai/item/211331.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Bronze Bars](https://gblaku.github.io/wow-forever-kb/ai/item/211819.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Brown Linen Pants](https://gblaku.github.io/wow-forever-kb/ai/item/211327.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Brown Linen Robes](https://gblaku.github.io/wow-forever-kb/ai/item/211328.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Bruiseweed](https://gblaku.github.io/wow-forever-kb/ai/item/211822.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Compact Harvest Reaper Kits](https://gblaku.github.io/wow-forever-kb/ai/item/215401.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Copper Bars](https://gblaku.github.io/wow-forever-kb/ai/item/210771.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Copper Shortswords](https://gblaku.github.io/wow-forever-kb/ai/item/211319.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Crimson Silk Pantaloons](https://gblaku.github.io/wow-forever-kb/ai/item/215414.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Dark Leather Cloaks](https://gblaku.github.io/wow-forever-kb/ai/item/211831.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Deadly Scopes](https://gblaku.github.io/wow-forever-kb/ai/item/215403.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Dreamfoil](https://gblaku.github.io/wow-forever-kb/ai/item/220923.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Dusky Belts](https://gblaku.github.io/wow-forever-kb/ai/item/215410.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Elixir of Firepower](https://gblaku.github.io/wow-forever-kb/ai/item/211935.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Elixirs of Agility](https://gblaku.github.io/wow-forever-kb/ai/item/215395.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Elixirs of Greater Defense](https://gblaku.github.io/wow-forever-kb/ai/item/215396.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Embossed Leather Vests](https://gblaku.github.io/wow-forever-kb/ai/item/211326.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Enchanted Thorium Bars](https://gblaku.github.io/wow-forever-kb/ai/item/220928.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Fadeleaf](https://gblaku.github.io/wow-forever-kb/ai/item/215389.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Fire Oil](https://gblaku.github.io/wow-forever-kb/ai/item/215421.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Formal White Shirts](https://gblaku.github.io/wow-forever-kb/ai/item/215413.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Frost Leather Cloaks](https://gblaku.github.io/wow-forever-kb/ai/item/215411.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Gnomish Rocket Boots](https://gblaku.github.io/wow-forever-kb/ai/item/215405.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Goblin Deviled Clams](https://gblaku.github.io/wow-forever-kb/ai/item/211837.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Goblin Mortars](https://gblaku.github.io/wow-forever-kb/ai/item/215406.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Gold Bars](https://gblaku.github.io/wow-forever-kb/ai/item/215385.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Gray Woolen Shirts](https://gblaku.github.io/wow-forever-kb/ai/item/211833.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Greater Healing Potions](https://gblaku.github.io/wow-forever-kb/ai/item/215393.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Green Iron Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/215398.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Guardian Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/215408.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Handstitched Leather Belts](https://gblaku.github.io/wow-forever-kb/ai/item/211325.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Healing Potions](https://gblaku.github.io/wow-forever-kb/ai/item/211934.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Heavy Hide](https://gblaku.github.io/wow-forever-kb/ai/item/215387.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Heavy Linen Bandages](https://gblaku.github.io/wow-forever-kb/ai/item/211332.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Heavy Mageweave Bandages](https://gblaku.github.io/wow-forever-kb/ai/item/220921.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Heavy Mithril Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/215399.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Heavy Silk Bandages](https://gblaku.github.io/wow-forever-kb/ai/item/215419.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Heavy Wool Bandages](https://gblaku.github.io/wow-forever-kb/ai/item/211838.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Herb Baked Eggs](https://gblaku.github.io/wow-forever-kb/ai/item/211329.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Hi-Explosive Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/220931.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Hillman's Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/211832.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Khadgar's Whisker](https://gblaku.github.io/wow-forever-kb/ai/item/215390.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Lesser Magic Wands](https://gblaku.github.io/wow-forever-kb/ai/item/211321.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Lesser Mana Potions](https://gblaku.github.io/wow-forever-kb/ai/item/211824.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Lesser Stoneshield Potions](https://gblaku.github.io/wow-forever-kb/ai/item/215394.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Light Leather](https://gblaku.github.io/wow-forever-kb/ai/item/211315.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Major Healing Potions](https://gblaku.github.io/wow-forever-kb/ai/item/220930.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Massive Iron Axes](https://gblaku.github.io/wow-forever-kb/ai/item/215397.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Medium Leather](https://gblaku.github.io/wow-forever-kb/ai/item/211821.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Minor Healing Potions](https://gblaku.github.io/wow-forever-kb/ai/item/211318.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Minor Mana Oil](https://gblaku.github.io/wow-forever-kb/ai/item/211828.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Minor Wizard Oil](https://gblaku.github.io/wow-forever-kb/ai/item/211322.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Mithril Bars](https://gblaku.github.io/wow-forever-kb/ai/item/215386.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Mithril Blunderbuss](https://gblaku.github.io/wow-forever-kb/ai/item/215404.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Mithril Coifs](https://gblaku.github.io/wow-forever-kb/ai/item/220934.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Nightfin Soup](https://gblaku.github.io/wow-forever-kb/ai/item/220919.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Ornate Spyglasses](https://gblaku.github.io/wow-forever-kb/ai/item/211830.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Peacebloom](https://gblaku.github.io/wow-forever-kb/ai/item/211316.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Pearl-clasped Cloaks](https://gblaku.github.io/wow-forever-kb/ai/item/211834.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Purple Lotus](https://gblaku.github.io/wow-forever-kb/ai/item/215392.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Rich Purple Silk Shirts](https://gblaku.github.io/wow-forever-kb/ai/item/215415.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Rockscale Cod](https://gblaku.github.io/wow-forever-kb/ai/item/215420.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Rough Boomsticks](https://gblaku.github.io/wow-forever-kb/ai/item/211324.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Rough Bronze Boots](https://gblaku.github.io/wow-forever-kb/ai/item/211825.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Rough Copper Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/211323.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Rough Stone](https://gblaku.github.io/wow-forever-kb/ai/item/211933.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Rugged Armor Kits](https://gblaku.github.io/wow-forever-kb/ai/item/220937.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Rugged Leather](https://gblaku.github.io/wow-forever-kb/ai/item/220926.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Runecloth Belts](https://gblaku.github.io/wow-forever-kb/ai/item/220941.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Runed Copper Pants](https://gblaku.github.io/wow-forever-kb/ai/item/211320.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Runed Silver Rods](https://gblaku.github.io/wow-forever-kb/ai/item/211827.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Runic Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/220939.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Shadowskin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/215412.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Silver Bars](https://gblaku.github.io/wow-forever-kb/ai/item/211820.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Silver Skeleton Keys](https://gblaku.github.io/wow-forever-kb/ai/item/211826.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Silverleaf](https://gblaku.github.io/wow-forever-kb/ai/item/211317.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Small Bronze Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/211829.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Smoked Bear Meat](https://gblaku.github.io/wow-forever-kb/ai/item/211836.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Smoked Sagefish](https://gblaku.github.io/wow-forever-kb/ai/item/211835.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Solid Grinding Stones](https://gblaku.github.io/wow-forever-kb/ai/item/215400.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Soothing Turtle Bisque](https://gblaku.github.io/wow-forever-kb/ai/item/215417.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Spiced Wolf Meat](https://gblaku.github.io/wow-forever-kb/ai/item/211330.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Spider Sausages](https://gblaku.github.io/wow-forever-kb/ai/item/215418.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Sungrass](https://gblaku.github.io/wow-forever-kb/ai/item/220922.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Superior Mana Potions](https://gblaku.github.io/wow-forever-kb/ai/item/220929.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Swiftthistle](https://gblaku.github.io/wow-forever-kb/ai/item/211823.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Tender Wolf Steaks](https://gblaku.github.io/wow-forever-kb/ai/item/220920.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Thick Hide](https://gblaku.github.io/wow-forever-kb/ai/item/220927.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Thick Leather](https://gblaku.github.io/wow-forever-kb/ai/item/215388.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Thorium Bars](https://gblaku.github.io/wow-forever-kb/ai/item/220925.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Thorium Belts](https://gblaku.github.io/wow-forever-kb/ai/item/220935.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Thorium Grenades](https://gblaku.github.io/wow-forever-kb/ai/item/220932.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Thorium Rifles](https://gblaku.github.io/wow-forever-kb/ai/item/220933.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Truesilver Bars](https://gblaku.github.io/wow-forever-kb/ai/item/220924.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Truesilver Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/220936.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Turtle Scale Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/215409.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Tuxedo Shirts](https://gblaku.github.io/wow-forever-kb/ai/item/220942.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Undermine Clam Chowder](https://gblaku.github.io/wow-forever-kb/ai/item/220918.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: White Bandit Masks](https://gblaku.github.io/wow-forever-kb/ai/item/215416.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Wicked Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/220938.md) · Non-equippable Other · req 1
+- [Waylaid Supplies: Wintersbite](https://gblaku.github.io/wow-forever-kb/ai/item/215391.md) · Non-equippable Other · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

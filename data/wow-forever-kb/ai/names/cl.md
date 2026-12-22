@@ -1,0 +1,143 @@
+# Item names starting with CL
+
+Name · slot/type · required level
+
+- [Clacking Carapace Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/271811.md) · Shoulder Mail · req 1
+- [Clam Chowder](https://gblaku.github.io/wow-forever-kb/ai/item/5526.md) · Non-equippable Food & Drink · req 5
+- [Clam Linguine](https://gblaku.github.io/wow-forever-kb/ai/item/250081.md) · Non-equippable Food & Drink · req 45
+- [Clam Meat](https://gblaku.github.io/wow-forever-kb/ai/item/5503.md) · Non-equippable Cooking · req -
+- [Clamlette Surprise](https://gblaku.github.io/wow-forever-kb/ai/item/16971.md) · Non-equippable Food & Drink · req 40
+- [Clamshell Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15400.md) · Wrist Mail · req -
+- [Clanking Cord](https://gblaku.github.io/wow-forever-kb/ai/item/280308.md) · Waist Mail · req 30
+- [Clara's Fresh Apple](https://gblaku.github.io/wow-forever-kb/ai/item/8683.md) · Non-equippable Quest · req 1
+- [Clarice's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/6145.md) · Non-equippable Quest · req -
+- [Clasped Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3437.md) · Waist Mail · req -
+- [Classy Quill](https://gblaku.github.io/wow-forever-kb/ai/item/239225.md) · Non-equippable Quest · req -
+- [Clastic Icon](https://gblaku.github.io/wow-forever-kb/ai/item/206385.md) · Relic Totem · req 3
+- [Claw Key](https://gblaku.github.io/wow-forever-kb/ai/item/5690.md) · Non-equippable Quest · req -
+- [Claw of Celebras](https://gblaku.github.io/wow-forever-kb/ai/item/17738.md) · Off Hand Fist Weapon · req 47
+- [Claw of Chromaggus](https://gblaku.github.io/wow-forever-kb/ai/item/19347.md) · One-Hand Dagger · req 60
+- [Claw of Shalla'kal](https://gblaku.github.io/wow-forever-kb/ai/item/276338.md) · One-Hand Fist Weapon · req -
+- [Claw of the Black Drake](https://gblaku.github.io/wow-forever-kb/ai/item/19365.md) · Main Hand Fist Weapon · req 60
+- [Claw of the Frost Wyrm](https://gblaku.github.io/wow-forever-kb/ai/item/23242.md) · Off Hand Fist Weapon · req 60
+- [Claw of the Shadowmancer](https://gblaku.github.io/wow-forever-kb/ai/item/2912.md) · One-Hand Dagger · req 27
+- [Claws of the Great Bear](https://gblaku.github.io/wow-forever-kb/ai/item/249697.md) · Non-equippable Quest · req -
+- [Clay Ring](https://gblaku.github.io/wow-forever-kb/ai/item/11993.md) · Finger Miscellaneous · req 17
+- [Clay Scarab](https://gblaku.github.io/wow-forever-kb/ai/item/20863.md) · Non-equippable Quest · req -
+- [Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/1198.md) · Two-Hand Two-Handed Sword · req 10
+- [Claymore of Unholy Might](https://gblaku.github.io/wow-forever-kb/ai/item/22813.md) · Two-Hand Two-Handed Sword · req 60
+- [Clayridge Helm](https://gblaku.github.io/wow-forever-kb/ai/item/11913.md) · Head Mail · req -
+- [Claystone Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/16891.md) · One-Hand One-Handed Sword · req -
+- [Clean Fishbones](https://gblaku.github.io/wow-forever-kb/ai/item/4874.md) · Non-equippable Junk · req -
+- [Cleansed Infernal Orb](https://gblaku.github.io/wow-forever-kb/ai/item/12642.md) · Non-equippable Quest · req -
+- [Cleansed Ritual Kris](https://gblaku.github.io/wow-forever-kb/ai/item/275647.md) · Main Hand Dagger · req -
+- [Cleansed Timberling Heart](https://gblaku.github.io/wow-forever-kb/ai/item/5218.md) · Non-equippable Quest · req -
+- [Cleansed Vilebranch Icon](https://gblaku.github.io/wow-forever-kb/ai/item/270276.md) · Trinket Miscellaneous · req -
+- [Cleansed Vilebranch Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/270275.md) · Trinket Miscellaneous · req -
+- [Cleansing Water](https://gblaku.github.io/wow-forever-kb/ai/item/1851.md) · Non-equippable Other · req -
+- [Clear Crystal Rod](https://gblaku.github.io/wow-forever-kb/ai/item/16894.md) · Two-Hand Staff · req -
+- [Clearcutter Key](https://gblaku.github.io/wow-forever-kb/ai/item/281048.md) · Non-equippable Quest · req 1
+- [Clearcutter Key](https://gblaku.github.io/wow-forever-kb/ai/item/282285.md) · Non-equippable Other · req 1
+- [Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/2029.md) · One-Hand One-Handed Axe · req 15
+- [Clergy Ring](https://gblaku.github.io/wow-forever-kb/ai/item/5622.md) · Finger Miscellaneous · req -
+- [Cleric's Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/250332.md) · Non-equippable Elixirs · req 45
+- [Clever Hat](https://gblaku.github.io/wow-forever-kb/ai/item/18308.md) · Head Leather · req 53
+- [Clever Poultice](https://gblaku.github.io/wow-forever-kb/ai/item/255717.md) · Non-equippable Other · req -
+- [Cleverly Encrypted Letter](https://gblaku.github.io/wow-forever-kb/ai/item/3521.md) · Non-equippable Quest · req -
+- [Cliff Runner Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4972.md) · Feet Mail · req -
+- [Cliff Walker's Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/260184.md) · Waist Plate · req -
+- [Cliffrunner's Aim](https://gblaku.github.io/wow-forever-kb/ai/item/6739.md) · Ranged Bow · req -
+- [Cliffspring Key](https://gblaku.github.io/wow-forever-kb/ai/item/211471.md) · Non-equippable Key · req -
+- [Cliffspring River Sample](https://gblaku.github.io/wow-forever-kb/ai/item/12349.md) · Non-equippable Quest · req -
+- [Cliffwatcher Longhorn Report](https://gblaku.github.io/wow-forever-kb/ai/item/13507.md) · Non-equippable Quest · req 1
+- [Clink Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15466.md) · Shield Shield · req -
+- [Clinking Mail Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/277233.md) · Legs Mail · req 40
+- [Cloak of Blight](https://gblaku.github.io/wow-forever-kb/ai/item/6832.md) · Back Cloth · req -
+- [Cloak of Clarity](https://gblaku.github.io/wow-forever-kb/ai/item/21583.md) · Back Cloth · req 60
+- [Cloak of Concentrated Hatred](https://gblaku.github.io/wow-forever-kb/ai/item/21701.md) · Back Cloth · req 60
+- [Cloak of Consumption](https://gblaku.github.io/wow-forever-kb/ai/item/19857.md) · Back Cloth · req 60
+- [Cloak of Draconic Might](https://gblaku.github.io/wow-forever-kb/ai/item/19436.md) · Back Cloth · req 60
+- [Cloak of Earth and Sky](https://gblaku.github.io/wow-forever-kb/ai/item/279270.md) · Back Cloth · req 60
+- [Cloak of Fire](https://gblaku.github.io/wow-forever-kb/ai/item/14134.md) · Back Cloth · req 50
+- [Cloak of Firemaw](https://gblaku.github.io/wow-forever-kb/ai/item/19398.md) · Back Cloth · req 60
+- [Cloak of Flames](https://gblaku.github.io/wow-forever-kb/ai/item/3475.md) · Back Cloth · req 60
+- [Cloak of Night](https://gblaku.github.io/wow-forever-kb/ai/item/4447.md) · Back Cloth · req 21
+- [Cloak of Revanchion](https://gblaku.github.io/wow-forever-kb/ai/item/23127.md) · Back Cloth · req 58
+- [Cloak of Rot](https://gblaku.github.io/wow-forever-kb/ai/item/4462.md) · Back Cloth · req 26
+- [Cloak of Suturing](https://gblaku.github.io/wow-forever-kb/ai/item/22960.md) · Back Cloth · req 60
+- [Cloak of the Brood Lord](https://gblaku.github.io/wow-forever-kb/ai/item/19378.md) · Back Cloth · req 60
+- [Cloak of the Cosmos](https://gblaku.github.io/wow-forever-kb/ai/item/18389.md) · Back Cloth · req 57
+- [Cloak of the Cult](https://gblaku.github.io/wow-forever-kb/ai/item/275050.md) · Back Cloth · req -
+- [Cloak of the Devoured](https://gblaku.github.io/wow-forever-kb/ai/item/22731.md) · Back Cloth · req 60
+- [Cloak of the Divine Storm](https://gblaku.github.io/wow-forever-kb/ai/item/277205.md) · Back Cloth · req -
+- [Cloak of the Faith](https://gblaku.github.io/wow-forever-kb/ai/item/2902.md) · Back Cloth · req -
+- [Cloak of the Fallen God](https://gblaku.github.io/wow-forever-kb/ai/item/21710.md) · Back Cloth · req 60
+- [Cloak of the Gathering Storm](https://gblaku.github.io/wow-forever-kb/ai/item/21400.md) · Back Cloth · req 60
+- [Cloak of the Golden Hive](https://gblaku.github.io/wow-forever-kb/ai/item/21621.md) · Back Cloth · req 60
+- [Cloak of the Hakkari Worshipers](https://gblaku.github.io/wow-forever-kb/ai/item/22711.md) · Back Cloth · req 60
+- [Cloak of the Honor Guard](https://gblaku.github.io/wow-forever-kb/ai/item/20073.md) · Back Cloth · req 60
+- [Cloak of the Honored Guest](https://gblaku.github.io/wow-forever-kb/ai/item/286427.md) · Back Cloth · req -
+- [Cloak of the Necropolis](https://gblaku.github.io/wow-forever-kb/ai/item/23050.md) · Back Cloth · req 60
+- [Cloak of the People's Militia](https://gblaku.github.io/wow-forever-kb/ai/item/3511.md) · Back Cloth · req -
+- [Cloak of the Savior](https://gblaku.github.io/wow-forever-kb/ai/item/21470.md) · Back Cloth · req 60
+- [Cloak of the Scourge](https://gblaku.github.io/wow-forever-kb/ai/item/23030.md) · Back Cloth · req 60
+- [Cloak of the Shrouded Mists](https://gblaku.github.io/wow-forever-kb/ai/item/17102.md) · Back Cloth · req 60
+- [Cloak of the Unseen Path](https://gblaku.github.io/wow-forever-kb/ai/item/21403.md) · Back Cloth · req 60
+- [Cloak of the Veiled Paws](https://gblaku.github.io/wow-forever-kb/ai/item/244352.md) · Back Cosmetic · req 1
+- [Cloak of Unending Life](https://gblaku.github.io/wow-forever-kb/ai/item/21409.md) · Back Cloth · req 60
+- [Cloak of Untold Secrets](https://gblaku.github.io/wow-forever-kb/ai/item/21627.md) · Back Cloth · req 60
+- [Cloak of Veiled Shadows](https://gblaku.github.io/wow-forever-kb/ai/item/21406.md) · Back Cloth · req 60
+- [Cloak of Warding](https://gblaku.github.io/wow-forever-kb/ai/item/18413.md) · Back Cloth · req 57
+- [Cloaked Hood](https://gblaku.github.io/wow-forever-kb/ai/item/1280.md) · Head Leather · req 33
+- [Clobrok's Block Rock](https://gblaku.github.io/wow-forever-kb/ai/item/274955.md) · Neck Miscellaneous · req -
+- [Cloth Request](https://gblaku.github.io/wow-forever-kb/ai/item/2724.md) · Non-equippable Quest · req -
+- [Cloud Serpent Fang](https://gblaku.github.io/wow-forever-kb/ai/item/213709.md) · Non-equippable Junk · req 1
+- [Cloud Stone](https://gblaku.github.io/wow-forever-kb/ai/item/17737.md) · Held In Off-hand Miscellaneous · req 48
+- [Clouddrift Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/11874.md) · Shoulder Leather · req -
+- [Clouded Water Globe](https://gblaku.github.io/wow-forever-kb/ai/item/279275.md) · Non-equippable Quest · req 17
+- [Cloudkeeper Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/14554.md) · Legs Plate · req 57
+- [Cloudrunner Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/13252.md) · Waist Leather · req 55
+- [Cloudy Gustwoven Belt](https://gblaku.github.io/wow-forever-kb/ai/item/277001.md) · Waist Leather · req 5
+- [Cloudy Gustwoven Boots](https://gblaku.github.io/wow-forever-kb/ai/item/277003.md) · Feet Leather · req 6
+- [Cloudy Gustwoven Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/276999.md) · Wrist Leather · req 5
+- [Cloudy Gustwoven Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/277000.md) · Hands Leather · req 6
+- [Cloudy Gustwoven Harness](https://gblaku.github.io/wow-forever-kb/ai/item/276998.md) · Chest Leather · req 7
+- [Cloudy Gustwoven Hood](https://gblaku.github.io/wow-forever-kb/ai/item/277042.md) · Head Leather · req 30
+- [Cloudy Gustwoven Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/277043.md) · Shoulder Leather · req 30
+- [Cloudy Gustwoven Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/277002.md) · Legs Leather · req 7
+- [Cloudy Skyforged Chain](https://gblaku.github.io/wow-forever-kb/ai/item/276995.md) · Waist Mail · req 5
+- [Cloudy Skyforged Chainmail](https://gblaku.github.io/wow-forever-kb/ai/item/276992.md) · Chest Mail · req 7
+- [Cloudy Skyforged Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/276994.md) · Hands Mail · req 6
+- [Cloudy Skyforged Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/276997.md) · Feet Mail · req 6
+- [Cloudy Skyforged Helm](https://gblaku.github.io/wow-forever-kb/ai/item/277040.md) · Head Mail · req 30
+- [Cloudy Skyforged Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/276996.md) · Legs Mail · req 7
+- [Cloudy Skyforged Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/277041.md) · Shoulder Mail · req 30
+- [Cloudy Skyforged Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/276993.md) · Wrist Mail · req 5
+- [Cloudy Stormsewn Cord](https://gblaku.github.io/wow-forever-kb/ai/item/277013.md) · Waist Cloth · req 5
+- [Cloudy Stormsewn Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/277046.md) · Head Cloth · req 30
+- [Cloudy Stormsewn Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/277011.md) · Wrist Cloth · req 5
+- [Cloudy Stormsewn Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/277047.md) · Shoulder Cloth · req 30
+- [Cloudy Stormsewn Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/277012.md) · Hands Cloth · req 6
+- [Cloudy Stormsewn Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/277014.md) · Legs Cloth · req 7
+- [Cloudy Stormsewn Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/277015.md) · Feet Cloth · req 6
+- [Cloudy Stormsewn Vest](https://gblaku.github.io/wow-forever-kb/ai/item/277010.md) · Chest Cloth · req 7
+- [Cloudy Windraveled Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/277005.md) · Wrist Leather · req 5
+- [Cloudy Windraveled Cover](https://gblaku.github.io/wow-forever-kb/ai/item/277044.md) · Head Leather · req 30
+- [Cloudy Windraveled Drapes](https://gblaku.github.io/wow-forever-kb/ai/item/277045.md) · Shoulder Leather · req 30
+- [Cloudy Windraveled Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/277009.md) · Feet Leather · req 6
+- [Cloudy Windraveled Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/277004.md) · Chest Leather · req 7
+- [Cloudy Windraveled Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/277006.md) · Hands Leather · req 6
+- [Cloudy Windraveled Pants](https://gblaku.github.io/wow-forever-kb/ai/item/277008.md) · Legs Leather · req 7
+- [Cloudy Windraveled Strap](https://gblaku.github.io/wow-forever-kb/ai/item/277007.md) · Waist Leather · req 5
+- [Clout Mace](https://gblaku.github.io/wow-forever-kb/ai/item/13820.md) · Main Hand One-Handed Mace · req 49
+- [Cloven Hoof](https://gblaku.github.io/wow-forever-kb/ai/item/5869.md) · Non-equippable Quest · req -
+- [Club](https://gblaku.github.io/wow-forever-kb/ai/item/2130.md) · One-Hand One-Handed Mace · req 1
+- [Cluster Launcher](https://gblaku.github.io/wow-forever-kb/ai/item/21570.md) · Non-equippable Holiday · req -
+- [Cluster Rocket Recipes](https://gblaku.github.io/wow-forever-kb/ai/item/21741.md) · Non-equippable Other · req -
+- [Clutch of Andros](https://gblaku.github.io/wow-forever-kb/ai/item/13956.md) · Waist Cloth · req 56
+- [Clutch of Foresight](https://gblaku.github.io/wow-forever-kb/ai/item/13509.md) · Non-equippable Other · req 55
+- [Clutchlord's Grips](https://gblaku.github.io/wow-forever-kb/ai/item/275625.md) · Hands Plate · req 53
+- [Clutchlord's Stompers](https://gblaku.github.io/wow-forever-kb/ai/item/275627.md) · Feet Plate · req 53
+- [Clutchlord's Support](https://gblaku.github.io/wow-forever-kb/ai/item/275626.md) · Waist Plate · req 53
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

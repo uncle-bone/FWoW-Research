@@ -1,0 +1,151 @@
+# Item names starting with RI
+
+Name · slot/type · required level
+
+- [Ribbed Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/3750.md) · Chest Leather · req -
+- [Ribbly's Bandolier](https://gblaku.github.io/wow-forever-kb/ai/item/2663.md) · Bag Ammo Pouch · req 50
+- [Ribbly's Head](https://gblaku.github.io/wow-forever-kb/ai/item/11313.md) · Non-equippable Quest · req -
+- [Ribbly's Quiver](https://gblaku.github.io/wow-forever-kb/ai/item/2662.md) · Bag Quiver · req 50
+- [Ribsplitter](https://gblaku.github.io/wow-forever-kb/ai/item/12527.md) · Main Hand One-Handed Axe · req 48
+- [Ribsteel Footguards](https://gblaku.github.io/wow-forever-kb/ai/item/13259.md) · Feet Plate · req 56
+- [Rich Broth](https://gblaku.github.io/wow-forever-kb/ai/item/278118.md) · Non-equippable Food & Drink · req 25
+- [Rich Purple Silk Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/4335.md) · Shirt Miscellaneous · req -
+- [Ricochet Blunderbuss](https://gblaku.github.io/wow-forever-kb/ai/item/4089.md) · Ranged Gun · req 43
+- [Ridge Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/15230.md) · Main Hand One-Handed Axe · req 20
+- [Ridgeback Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15403.md) · Wrist Leather · req -
+- [Ridgewell's Crate](https://gblaku.github.io/wow-forever-kb/ai/item/12437.md) · Non-equippable Quest · req -
+- [Riding Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1304.md) · Hands Cloth · req -
+- [Riding Gryphon Reins](https://gblaku.github.io/wow-forever-kb/ai/item/21736.md) · Non-equippable Junk · req 60
+- [Riding Turtle](https://gblaku.github.io/wow-forever-kb/ai/item/23720.md) · Non-equippable Junk · req 20
+- [Rift Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/5943.md) · Wrist Mail · req 20
+- [Rig Blueprints](https://gblaku.github.io/wow-forever-kb/ai/item/9153.md) · Non-equippable Quest · req 1
+- [Right Arm of the Obliterator](https://gblaku.github.io/wow-forever-kb/ai/item/221256.md) · Non-equippable Junk · req 1
+- [Right Foot of the Obliterator](https://gblaku.github.io/wow-forever-kb/ai/item/221258.md) · Non-equippable Junk · req 1
+- [Right Piece of Lord Valthalak's Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/22046.md) · Non-equippable Quest · req -
+- [Right-Handed Blades](https://gblaku.github.io/wow-forever-kb/ai/item/15904.md) · Main Hand Fist Weapon · req 30
+- [Right-Handed Brass Knuckles](https://gblaku.github.io/wow-forever-kb/ai/item/15905.md) · Main Hand Fist Weapon · req 10
+- [Right-Handed Claw](https://gblaku.github.io/wow-forever-kb/ai/item/15903.md) · Main Hand Fist Weapon · req 20
+- [Righteous Armor](https://gblaku.github.io/wow-forever-kb/ai/item/10070.md) · Chest Leather · req 50
+- [Righteous Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10068.md) · Feet Leather · req 46
+- [Righteous Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10069.md) · Wrist Leather · req 44
+- [Righteous Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/10071.md) · Back Cloth · req 44
+- [Righteous Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10072.md) · Hands Leather · req 46
+- [Righteous Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/10073.md) · Head Leather · req 47
+- [Righteous Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10074.md) · Legs Leather · req 48
+- [Righteous Orb](https://gblaku.github.io/wow-forever-kb/ai/item/12811.md) · Non-equippable Other · req -
+- [Righteous Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/10075.md) · Shoulder Leather · req 46
+- [Righteous Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/10067.md) · Waist Leather · req 44
+- [Rigid Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15110.md) · Waist Leather · req 15
+- [Rigid Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/15112.md) · Wrist Leather · req 15
+- [Rigid Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15113.md) · Shield Shield · req 18
+- [Rigid Cape](https://gblaku.github.io/wow-forever-kb/ai/item/15114.md) · Back Cloth · req 14
+- [Rigid Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15115.md) · Hands Leather · req 17
+- [Rigid Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15117.md) · Legs Leather · req 19
+- [Rigid Moccasins](https://gblaku.github.io/wow-forever-kb/ai/item/15111.md) · Feet Leather · req 16
+- [Rigid Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15116.md) · Shoulder Leather · req 21
+- [Rigid Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/15118.md) · Chest Leather · req 21
+- [Rime Covered Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/22983.md) · Shoulder Cloth · req 60
+- [Rime-encrusted Boots](https://gblaku.github.io/wow-forever-kb/ai/item/279268.md) · Feet Cloth · req 60
+- [Rin'ji's Secret](https://gblaku.github.io/wow-forever-kb/ai/item/8724.md) · Non-equippable Quest · req 1
+- [Ring of Awareness](https://gblaku.github.io/wow-forever-kb/ai/item/272409.md) · Finger Miscellaneous · req 60
+- [Ring of Binding](https://gblaku.github.io/wow-forever-kb/ai/item/18813.md) · Finger Miscellaneous · req 60
+- [Ring of Blackrock](https://gblaku.github.io/wow-forever-kb/ai/item/19397.md) · Finger Miscellaneous · req 60
+- [Ring of Calm](https://gblaku.github.io/wow-forever-kb/ai/item/6790.md) · Finger Miscellaneous · req -
+- [Ring of Critical Testing](https://gblaku.github.io/wow-forever-kb/ai/item/18968.md) · Finger Miscellaneous · req -
+- [Ring of Critical Testing 2](https://gblaku.github.io/wow-forever-kb/ai/item/18970.md) · Finger Miscellaneous · req -
+- [Ring of Critical Testing 3](https://gblaku.github.io/wow-forever-kb/ai/item/18971.md) · Finger Miscellaneous · req -
+- [Ring of Critical Testing 4](https://gblaku.github.io/wow-forever-kb/ai/item/18982.md) · Finger Miscellaneous · req -
+- [Ring of Defense](https://gblaku.github.io/wow-forever-kb/ai/item/12985.md) · Finger Miscellaneous · req 17
+- [Ring of Demonic Guile](https://gblaku.github.io/wow-forever-kb/ai/item/18314.md) · Finger Miscellaneous · req 54
+- [Ring of Demonic Potency](https://gblaku.github.io/wow-forever-kb/ai/item/18315.md) · Finger Miscellaneous · req 54
+- [Ring of Emperor Vek'lor](https://gblaku.github.io/wow-forever-kb/ai/item/21601.md) · Finger Miscellaneous · req 60
+- [Ring of Entropy](https://gblaku.github.io/wow-forever-kb/ai/item/18543.md) · Finger Miscellaneous · req 60
+- [Ring of Eternal Justice](https://gblaku.github.io/wow-forever-kb/ai/item/21396.md) · Finger Miscellaneous · req 60
+- [Ring of Faith](https://gblaku.github.io/wow-forever-kb/ai/item/23061.md) · Finger Miscellaneous · req 60
+- [Ring of Forlorn Spirits](https://gblaku.github.io/wow-forever-kb/ai/item/2043.md) · Finger Miscellaneous · req -
+- [Ring of Fortitude](https://gblaku.github.io/wow-forever-kb/ai/item/10739.md) · Finger Miscellaneous · req -
+- [Ring of Fury](https://gblaku.github.io/wow-forever-kb/ai/item/21477.md) · Finger Miscellaneous · req 60
+- [Ring of Infinite Wisdom](https://gblaku.github.io/wow-forever-kb/ai/item/21411.md) · Finger Miscellaneous · req 60
+- [Ring of Iron Will](https://gblaku.github.io/wow-forever-kb/ai/item/1319.md) · Finger Miscellaneous · req -
+- [Ring of Living Stone](https://gblaku.github.io/wow-forever-kb/ai/item/18400.md) · Finger Miscellaneous · req -
+- [Ring of Nature's Cycles](https://gblaku.github.io/wow-forever-kb/ai/item/275740.md) · Finger Miscellaneous · req -
+- [Ring of Precision](https://gblaku.github.io/wow-forever-kb/ai/item/1491.md) · Finger Miscellaneous · req 20
+- [Ring of Protection](https://gblaku.github.io/wow-forever-kb/ai/item/15855.md) · Finger Miscellaneous · req -
+- [Ring of Pure Silver](https://gblaku.github.io/wow-forever-kb/ai/item/1116.md) · Finger Miscellaneous · req -
+- [Ring of Redemption](https://gblaku.github.io/wow-forever-kb/ai/item/23066.md) · Finger Miscellaneous · req 60
+- [Ring of Ruin](https://gblaku.github.io/wow-forever-kb/ai/item/270053.md) · Finger Miscellaneous · req -
+- [Ring of Saviors](https://gblaku.github.io/wow-forever-kb/ai/item/1447.md) · Finger Miscellaneous · req 41
+- [Ring of Scorn](https://gblaku.github.io/wow-forever-kb/ai/item/3235.md) · Finger Miscellaneous · req -
+- [Ring of Spell Power](https://gblaku.github.io/wow-forever-kb/ai/item/19147.md) · Finger Miscellaneous · req 60
+- [Ring of Spell Power](https://gblaku.github.io/wow-forever-kb/ai/item/288931.md) · Finger Miscellaneous · req 1
+- [Ring of Spiritual Fervor](https://gblaku.github.io/wow-forever-kb/ai/item/23037.md) · Finger Miscellaneous · req 60
+- [Ring of Subtlety](https://gblaku.github.io/wow-forever-kb/ai/item/19038.md) · Finger Miscellaneous · req -
+- [Ring of Swarming Thought](https://gblaku.github.io/wow-forever-kb/ai/item/21707.md) · Finger Miscellaneous · req 60
+- [Ring of the Aristocrat](https://gblaku.github.io/wow-forever-kb/ai/item/12102.md) · Finger Miscellaneous · req -
+- [Ring of the Cryptstalker](https://gblaku.github.io/wow-forever-kb/ai/item/23067.md) · Finger Miscellaneous · req 60
+- [Ring of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/13812.md) · Finger Miscellaneous · req -
+- [Ring of the Desert Winds](https://gblaku.github.io/wow-forever-kb/ai/item/21483.md) · Finger Miscellaneous · req 60
+- [Ring of the Devoured](https://gblaku.github.io/wow-forever-kb/ai/item/21681.md) · Finger Miscellaneous · req 60
+- [Ring of the Dreadnaught](https://gblaku.github.io/wow-forever-kb/ai/item/23059.md) · Finger Miscellaneous · req 60
+- [Ring of the Dreamwalker](https://gblaku.github.io/wow-forever-kb/ai/item/23064.md) · Finger Miscellaneous · req 60
+- [Ring of the Earthshatterer](https://gblaku.github.io/wow-forever-kb/ai/item/23065.md) · Finger Miscellaneous · req 60
+- [Ring of the Eternal Flame](https://gblaku.github.io/wow-forever-kb/ai/item/23237.md) · Finger Miscellaneous · req 60
+- [Ring of the Fallen God](https://gblaku.github.io/wow-forever-kb/ai/item/21709.md) · Finger Miscellaneous · req 60
+- [Ring of the Fallen Soldier](https://gblaku.github.io/wow-forever-kb/ai/item/273642.md) · Non-equippable Quest · req -
+- [Ring of the Fallen Soldier](https://gblaku.github.io/wow-forever-kb/ai/item/273798.md) · Non-equippable Quest · req -
+- [Ring of the Gathering Storm](https://gblaku.github.io/wow-forever-kb/ai/item/21399.md) · Finger Miscellaneous · req 60
+- [Ring of the Godslayer](https://gblaku.github.io/wow-forever-kb/ai/item/21596.md) · Finger Miscellaneous · req 60
+- [Ring of the Heavens](https://gblaku.github.io/wow-forever-kb/ai/item/12056.md) · Finger Miscellaneous · req 51
+- [Ring of the Martyr](https://gblaku.github.io/wow-forever-kb/ai/item/21620.md) · Finger Miscellaneous · req 60
+- [Ring of the Moon](https://gblaku.github.io/wow-forever-kb/ai/item/12052.md) · Finger Miscellaneous · req 16
+- [Ring of the Qiraji Fury](https://gblaku.github.io/wow-forever-kb/ai/item/21677.md) · Finger Miscellaneous · req 60
+- [Ring of the Shadow](https://gblaku.github.io/wow-forever-kb/ai/item/1462.md) · Finger Miscellaneous · req 20
+- [Ring of the Underwood](https://gblaku.github.io/wow-forever-kb/ai/item/2951.md) · Finger Miscellaneous · req 31
+- [Ring of the Unliving](https://gblaku.github.io/wow-forever-kb/ai/item/20624.md) · Finger Miscellaneous · req 60
+- [Ring of Unspoken Names](https://gblaku.github.io/wow-forever-kb/ai/item/21417.md) · Finger Miscellaneous · req 60
+- [Ring of Zoram](https://gblaku.github.io/wow-forever-kb/ai/item/5445.md) · Non-equippable Quest · req -
+- [Ringed Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/2441.md) · Shield Shield · req 17
+- [Ringed Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/17188.md) · Shield Shield · req 14
+- [Ringed Helm](https://gblaku.github.io/wow-forever-kb/ai/item/3392.md) · Head Leather · req 25
+- [Ringo's Blizzard Boots](https://gblaku.github.io/wow-forever-kb/ai/item/19438.md) · Feet Cloth · req 60
+- [Ringtail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/15587.md) · Waist Leather · req -
+- [Ripe Stormapple](https://gblaku.github.io/wow-forever-kb/ai/item/253591.md) · Non-equippable Quest · req -
+- [Ripe Watermelon](https://gblaku.github.io/wow-forever-kb/ai/item/5057.md) · Non-equippable Food & Drink · req 1
+- [Riphook](https://gblaku.github.io/wow-forever-kb/ai/item/12653.md) · Ranged Bow · req 54
+- [Ripped Missive](https://gblaku.github.io/wow-forever-kb/ai/item/265476.md) · Non-equippable Quest · req 9
+- [Ripped Note](https://gblaku.github.io/wow-forever-kb/ai/item/4101.md) · Non-equippable Junk · req -
+- [Ripped Ogre Loincloth](https://gblaku.github.io/wow-forever-kb/ai/item/15794.md) · Legs Cloth · req -
+- [Ripped Pants](https://gblaku.github.io/wow-forever-kb/ai/item/6713.md) · Legs Cloth · req -
+- [Ripped Prospector Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4982.md) · Waist Leather · req -
+- [Ripped Wing Webbing](https://gblaku.github.io/wow-forever-kb/ai/item/4460.md) · Non-equippable Junk · req -
+- [Ripsaw](https://gblaku.github.io/wow-forever-kb/ai/item/9478.md) · Main Hand One-Handed Axe · req 45
+- [Riptear's Heart](https://gblaku.github.io/wow-forever-kb/ai/item/286326.md) · Non-equippable Quest · req 1
+- [Riptide Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/18307.md) · Feet Cloth · req 53
+- [Ritssyn's Ring of Chaos](https://gblaku.github.io/wow-forever-kb/ai/item/21836.md) · Finger Miscellaneous · req 60
+- [Ritssyn's Wand of Bad Mojo](https://gblaku.github.io/wow-forever-kb/ai/item/22408.md) · Ranged Wand · req 58
+- [Ritual Amice](https://gblaku.github.io/wow-forever-kb/ai/item/14126.md) · Shoulder Cloth · req 18
+- [Ritual Bands](https://gblaku.github.io/wow-forever-kb/ai/item/14122.md) · Wrist Cloth · req 13
+- [Ritual Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14131.md) · Waist Cloth · req 14
+- [Ritual Blade](https://gblaku.github.io/wow-forever-kb/ai/item/5112.md) · One-Hand Dagger · req 10
+- [Ritual Candle](https://gblaku.github.io/wow-forever-kb/ai/item/12924.md) · Non-equippable Other · req -
+- [Ritual Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14123.md) · Back Cloth · req 12
+- [Ritual Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/191292.md) · Non-equippable Other · req 1
+- [Ritual Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14124.md) · Hands Cloth · req 15
+- [Ritual Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14125.md) · Legs Cloth · req 16
+- [Ritual Salve](https://gblaku.github.io/wow-forever-kb/ai/item/6634.md) · Non-equippable Quest · req -
+- [Ritual Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/14129.md) · Feet Cloth · req 15
+- [Ritual Shroud](https://gblaku.github.io/wow-forever-kb/ai/item/14127.md) · Chest Cloth · req 19
+- [Ritual Stein](https://gblaku.github.io/wow-forever-kb/ai/item/15972.md) · Held In Off-hand Miscellaneous · req 19
+- [Ritual Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/14133.md) · Chest Cloth · req 19
+- [Ritualistic Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/19899.md) · Legs Cloth · req 60
+- [Rituals of Power](https://gblaku.github.io/wow-forever-kb/ai/item/7274.md) · Non-equippable Quest · req -
+- [Rivenspike](https://gblaku.github.io/wow-forever-kb/ai/item/13286.md) · One-Hand One-Handed Axe · req 53
+- [River Pride Choker](https://gblaku.github.io/wow-forever-kb/ai/item/13087.md) · Neck Miscellaneous · req 28
+- [Riverglades Marsh Gas](https://gblaku.github.io/wow-forever-kb/ai/item/274922.md) · Non-equippable Other · req -
+- [Riverpaw Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/821.md) · Chest Leather · req 8
+- [Riverpaw Mystic Staff](https://gblaku.github.io/wow-forever-kb/ai/item/1391.md) · Two-Hand Staff · req 13
+- [Riverside Staff](https://gblaku.github.io/wow-forever-kb/ai/item/1473.md) · Two-Hand Staff · req 14
+- [Riverweed](https://gblaku.github.io/wow-forever-kb/ai/item/265806.md) · Non-equippable Quest · req -
+- [Riveted Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/5312.md) · Hands Mail · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,224 @@
+# Item names starting with RA
+
+Name · slot/type · required level
+
+- [Raani's Lucky Feather](https://gblaku.github.io/wow-forever-kb/ai/item/263415.md) · Non-equippable Quest · req -
+- [Rabbit Carcass](https://gblaku.github.io/wow-forever-kb/ai/item/251780.md) · Non-equippable Quest · req -
+- [Rabbit Crate (Arctic)](https://gblaku.github.io/wow-forever-kb/ai/item/280797.md) · Non-equippable Pet · req -
+- [Rabbit Crate (Brown)](https://gblaku.github.io/wow-forever-kb/ai/item/280801.md) · Non-equippable Pet · req -
+- [Rabbit Crate (Snowshoe)](https://gblaku.github.io/wow-forever-kb/ai/item/8497.md) · Non-equippable Pet · req -
+- [Rabbit Handler Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/719.md) · Hands Cloth · req -
+- [Rabbit Musk](https://gblaku.github.io/wow-forever-kb/ai/item/208180.md) · Non-equippable Other · req 1
+- [Rabbit's Foot](https://gblaku.github.io/wow-forever-kb/ai/item/3300.md) · Non-equippable Junk · req -
+- [Rabine's Letter](https://gblaku.github.io/wow-forever-kb/ai/item/17355.md) · Non-equippable Quest · req -
+- [Rackmore's Golden Key](https://gblaku.github.io/wow-forever-kb/ai/item/15881.md) · Non-equippable Quest · req -
+- [Rackmore's Silver Key](https://gblaku.github.io/wow-forever-kb/ai/item/15878.md) · Non-equippable Quest · req -
+- [Radiant Belt](https://gblaku.github.io/wow-forever-kb/ai/item/12416.md) · Waist Mail · req 47
+- [Radiant Boots](https://gblaku.github.io/wow-forever-kb/ai/item/12419.md) · Feet Mail · req 53
+- [Radiant Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227369.md) · Non-equippable Junk · req -
+- [Radiant Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/12415.md) · Chest Mail · req 49
+- [Radiant Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/12417.md) · Head Mail · req 54
+- [Radiant Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254047.md) · Waist Cloth · req 40
+- [Radiant Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/12418.md) · Hands Mail · req 52
+- [Radiant Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254105.md) · Hands Cloth · req 50
+- [Radiant Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227344.md) · Non-equippable Junk · req -
+- [Radiant Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/254031.md) · Hands Cloth · req 35
+- [Radiant Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227391.md) · Non-equippable Junk · req -
+- [Radiant Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/12420.md) · Legs Mail · req 56
+- [Radiant Power Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/266141.md) · Non-equippable Other · req 1
+- [Radiant Power Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/268538.md) · Non-equippable Quest · req 1
+- [Radiant Relic Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/4032.md) · Trinket Miscellaneous · req 45
+- [Radiant Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/254117.md) · Feet Cloth · req 50
+- [Radiant Silver Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4545.md) · Wrist Cloth · req -
+- [Radiant Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254011.md) · Feet Cloth · req 30
+- [Radiant Staff](https://gblaku.github.io/wow-forever-kb/ai/item/249453.md) · Two-Hand Staff · req 45
+- [Radiant Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254091.md) · Waist Cloth · req 47
+- [Radish Kimchi](https://gblaku.github.io/wow-forever-kb/ai/item/21033.md) · Non-equippable Food & Drink · req 45
+- [Rag Doll](https://gblaku.github.io/wow-forever-kb/ai/item/5433.md) · Non-equippable Junk · req -
+- [Rage of Mugamba](https://gblaku.github.io/wow-forever-kb/ai/item/19577.md) · Neck Miscellaneous · req -
+- [Rage of the Sleeper](https://gblaku.github.io/wow-forever-kb/ai/item/256038.md) · Main Hand Fist Weapon · req 60
+- [Rage of the Storm](https://gblaku.github.io/wow-forever-kb/ai/item/280604.md) · Two-Hand Two-Handed Mace · req 1
+- [Rage Potion](https://gblaku.github.io/wow-forever-kb/ai/item/5631.md) · Non-equippable Potions · req 4
+- [Rage Scar Yeti Hide](https://gblaku.github.io/wow-forever-kb/ai/item/18947.md) · Non-equippable Quest · req -
+- [Rageclaw Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15378.md) · Waist Leather · req 41
+- [Rageclaw Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15379.md) · Feet Leather · req 43
+- [Rageclaw Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15380.md) · Wrist Leather · req 41
+- [Rageclaw Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/15381.md) · Chest Leather · req 46
+- [Rageclaw Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15382.md) · Back Cloth · req 40
+- [Rageclaw Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15383.md) · Hands Leather · req 43
+- [Rageclaw Helm](https://gblaku.github.io/wow-forever-kb/ai/item/15384.md) · Head Leather · req 45
+- [Rageclaw Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15385.md) · Legs Leather · req 44
+- [Rageclaw Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/15386.md) · Shoulder Leather · req 43
+- [Ragefire Wand](https://gblaku.github.io/wow-forever-kb/ai/item/7513.md) · Ranged Wand · req -
+- [Ragefury Eyepatch](https://gblaku.github.io/wow-forever-kb/ai/item/11735.md) · Head Leather · req 52
+- [Ragehammer](https://gblaku.github.io/wow-forever-kb/ai/item/10626.md) · Two-Hand Two-Handed Mace · req 45
+- [Rageroar's Best Club](https://gblaku.github.io/wow-forever-kb/ai/item/260166.md) · Two-Hand Two-Handed Mace · req -
+- [Ragged Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1372.md) · Back Cloth · req 1
+- [Ragged John's Neverending Cup](https://gblaku.github.io/wow-forever-kb/ai/item/15873.md) · Trinket Miscellaneous · req -
+- [Ragged Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1369.md) · Waist Leather · req 1
+- [Ragged Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/1367.md) · Feet Leather · req 1
+- [Ragged Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1370.md) · Wrist Leather · req 1
+- [Ragged Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1368.md) · Hands Leather · req 1
+- [Ragged Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1366.md) · Legs Leather · req 1
+- [Ragged Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/1364.md) · Chest Leather · req 1
+- [Raging Beast's Blood](https://gblaku.github.io/wow-forever-kb/ai/item/18590.md) · Non-equippable Quest · req -
+- [Raging Berserker's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/7719.md) · Head Mail · req 37
+- [Raging Raptor Ribs](https://gblaku.github.io/wow-forever-kb/ai/item/250073.md) · Non-equippable Food & Drink · req 25
+- [Ragnaros Core](https://gblaku.github.io/wow-forever-kb/ai/item/17982.md) · Finger Miscellaneous · req 60
+- [Raid Consumables](https://gblaku.github.io/wow-forever-kb/ai/item/189426.md) · Non-equippable Junk · req -
+- [Raider Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/272095.md) · Hands Plate · req 60
+- [Raider Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/272096.md) · Hands Plate · req 50
+- [Raider Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/272097.md) · Hands Cloth · req 60
+- [Raider Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/272098.md) · Hands Cloth · req 50
+- [Raider Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/2496.md) · Main Hand One-Handed Sword · req 3
+- [Raider Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/15210.md) · One-Hand One-Handed Sword · req 11
+- [Raider's Battleaxe](https://gblaku.github.io/wow-forever-kb/ai/item/275716.md) · Non-equippable Quest · req -
+- [Raider's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/9788.md) · Waist Mail · req 13
+- [Raider's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9784.md) · Feet Mail · req 14
+- [Raider's Bow](https://gblaku.github.io/wow-forever-kb/ai/item/275713.md) · Non-equippable Quest · req -
+- [Raider's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9785.md) · Wrist Mail · req 12
+- [Raider's Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/9783.md) · Chest Mail · req 15
+- [Raider's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9786.md) · Back Cloth · req 11
+- [Raider's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/9787.md) · Hands Mail · req 14
+- [Raider's Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/9789.md) · Legs Mail · req 14
+- [Raider's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/9790.md) · Shield Shield · req 14
+- [Raider's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/275717.md) · Non-equippable Quest · req -
+- [Raider's Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/10407.md) · Shoulder Mail · req 16
+- [Rain-spotted Cape](https://gblaku.github.io/wow-forever-kb/ai/item/5591.md) · Back Cloth · req -
+- [Rainbow Fin Albacore](https://gblaku.github.io/wow-forever-kb/ai/item/5095.md) · Non-equippable Food & Drink · req 5
+- [Rainbow Fin Albacore Chum](https://gblaku.github.io/wow-forever-kb/ai/item/208855.md) · Non-equippable Other · req 1
+- [Rainbow Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/13384.md) · Waist Plate · req 53
+- [Raincaller Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14195.md) · Feet Cloth · req 24
+- [Raincaller Cap](https://gblaku.github.io/wow-forever-kb/ai/item/14189.md) · Head Cloth · req 27
+- [Raincaller Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14188.md) · Back Cloth · req 22
+- [Raincaller Cord](https://gblaku.github.io/wow-forever-kb/ai/item/14194.md) · Waist Cloth · req 23
+- [Raincaller Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/14187.md) · Wrist Cloth · req 23
+- [Raincaller Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14186.md) · Shoulder Cloth · req 24
+- [Raincaller Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/14191.md) · Hands Cloth · req 25
+- [Raincaller Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14193.md) · Legs Cloth · req 26
+- [Raincaller Robes](https://gblaku.github.io/wow-forever-kb/ai/item/14192.md) · Chest Cloth · req 26
+- [Raincaller Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/15975.md) · Held In Off-hand Miscellaneous · req 26
+- [Raincaller Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14190.md) · Chest Cloth · req 26
+- [Raincaster Drape](https://gblaku.github.io/wow-forever-kb/ai/item/12110.md) · Back Cloth · req -
+- [Rainstrider Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/11123.md) · Legs Cloth · req -
+- [Rainwalker Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4906.md) · Feet Leather · req -
+- [Rake of the Sleeper](https://gblaku.github.io/wow-forever-kb/ai/item/256039.md) · Off Hand Fist Weapon · req 60
+- [Rakzur Club](https://gblaku.github.io/wow-forever-kb/ai/item/12983.md) · Two-Hand Two-Handed Mace · req 16
+- [Ramaladni's Icy Grasp](https://gblaku.github.io/wow-forever-kb/ai/item/22707.md) · Finger Miscellaneous · req -
+- [Rambling Boots](https://gblaku.github.io/wow-forever-kb/ai/item/11853.md) · Feet Leather · req -
+- [Ramstein's Lightning Bolts](https://gblaku.github.io/wow-forever-kb/ai/item/13515.md) · Trinket Miscellaneous · req 55
+- [Ran Bloodtooth's Skull](https://gblaku.github.io/wow-forever-kb/ai/item/5388.md) · Non-equippable Quest · req -
+- [Rancher's Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/10549.md) · Legs Cloth · req -
+- [Rancid Hunk of Flesh](https://gblaku.github.io/wow-forever-kb/ai/item/225943.md) · Non-equippable Junk · req -
+- [Rancor Boots](https://gblaku.github.io/wow-forever-kb/ai/item/11865.md) · Feet Cloth · req -
+- [Ranger Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7481.md) · Feet Leather · req 37
+- [Ranger Bow](https://gblaku.github.io/wow-forever-kb/ai/item/3021.md) · Ranged Bow · req 20
+- [Ranger Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7483.md) · Back Cloth · req 35
+- [Ranger Cord](https://gblaku.github.io/wow-forever-kb/ai/item/7485.md) · Waist Leather · req 36
+- [Ranger Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7480.md) · Hands Leather · req 36
+- [Ranger Helm](https://gblaku.github.io/wow-forever-kb/ai/item/7479.md) · Head Leather · req 37
+- [Ranger Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/7478.md) · Legs Leather · req 38
+- [Ranger Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7482.md) · Shoulder Leather · req 37
+- [Ranger Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/7477.md) · Chest Leather · req 40
+- [Ranger Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/7484.md) · Wrist Leather · req 36
+- [Ranger's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/272397.md) · Waist Mail · req 60
+- [Ranger-Apprentice Cape](https://gblaku.github.io/wow-forever-kb/ai/item/257275.md) · Back Cloth · req -
+- [Ransom Letter](https://gblaku.github.io/wow-forever-kb/ai/item/21029.md) · Non-equippable Quest · req -
+- [Raptor Egg](https://gblaku.github.io/wow-forever-kb/ai/item/3685.md) · Non-equippable Cooking · req -
+- [Raptor Flesh](https://gblaku.github.io/wow-forever-kb/ai/item/12184.md) · Non-equippable Cooking · req -
+- [Raptor Head](https://gblaku.github.io/wow-forever-kb/ai/item/5062.md) · Non-equippable Quest · req -
+- [Raptor Heart](https://gblaku.github.io/wow-forever-kb/ai/item/4513.md) · Non-equippable Quest · req -
+- [Raptor Hide](https://gblaku.github.io/wow-forever-kb/ai/item/4461.md) · Non-equippable Leather · req -
+- [Raptor Hide Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4456.md) · Waist Leather · req 28
+- [Raptor Hide Harness](https://gblaku.github.io/wow-forever-kb/ai/item/4455.md) · Chest Leather · req 28
+- [Raptor Hunter Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/4119.md) · Chest Leather · req -
+- [Raptor Punch](https://gblaku.github.io/wow-forever-kb/ai/item/5342.md) · Non-equippable Food & Drink · req -
+- [Raptor Rouladen](https://gblaku.github.io/wow-forever-kb/ai/item/250076.md) · Non-equippable Food & Drink · req 35
+- [Raptor Skin Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/1623.md) · Bag Bag · req -
+- [Raptor Talon Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/4526.md) · Non-equippable Quest · req -
+- [Raptor's End](https://gblaku.github.io/wow-forever-kb/ai/item/3493.md) · Ranged Bow · req -
+- [Raptorbane Armor](https://gblaku.github.io/wow-forever-kb/ai/item/3566.md) · Chest Leather · req -
+- [Raptorclaw Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/270039.md) · Shoulder Leather · req -
+- [Raptorcrest Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/270010.md) · Wrist Mail · req -
+- [Raptorscale Pants](https://gblaku.github.io/wow-forever-kb/ai/item/281267.md) · Legs Mail · req -
+- [Rare Earth](https://gblaku.github.io/wow-forever-kb/ai/item/5391.md) · Non-equippable Quest · req -
+- [Raschal's Report](https://gblaku.github.io/wow-forever-kb/ai/item/11466.md) · Non-equippable Quest · req -
+- [Rat Cage](https://gblaku.github.io/wow-forever-kb/ai/item/23015.md) · Non-equippable Holiday · req -
+- [Rat Catcher's Flute](https://gblaku.github.io/wow-forever-kb/ai/item/17117.md) · Non-equippable Quest · req -
+- [Rat Cloth Belt](https://gblaku.github.io/wow-forever-kb/ai/item/2283.md) · Waist Cloth · req 10
+- [Rat Cloth Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/2284.md) · Back Cloth · req 10
+- [Rat Stompers](https://gblaku.github.io/wow-forever-kb/ai/item/6478.md) · Feet Cloth · req -
+- [Ratchet Wristwraps](https://gblaku.github.io/wow-forever-kb/ai/item/274742.md) · Wrist Leather · req 20
+- [Rath'mael's Copper Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286315.md) · Non-equippable Junk · req -
+- [Rathorian's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/5111.md) · Back Cloth · req 10
+- [Rattlecage Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/14528.md) · Shield Shield · req 57
+- [Rattlecage Skull](https://gblaku.github.io/wow-forever-kb/ai/item/6281.md) · Non-equippable Quest · req -
+- [Ravager](https://gblaku.github.io/wow-forever-kb/ai/item/7717.md) · Two-Hand Two-Handed Axe · req 37
+- [Ravager's Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/14770.md) · Wrist Mail · req 35
+- [Ravager's Armor](https://gblaku.github.io/wow-forever-kb/ai/item/14768.md) · Chest Mail · req 39
+- [Ravager's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14771.md) · Back Cloth · req 34
+- [Ravager's Cord](https://gblaku.github.io/wow-forever-kb/ai/item/14773.md) · Waist Mail · req 34
+- [Ravager's Crown](https://gblaku.github.io/wow-forever-kb/ai/item/14774.md) · Head Mail · req 38
+- [Ravager's Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/14772.md) · Hands Mail · req 35
+- [Ravager's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14776.md) · Shoulder Mail · req 38
+- [Ravager's Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/14769.md) · Feet Mail · req 37
+- [Ravager's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14777.md) · Shield Shield · req 39
+- [Ravager's Skull](https://gblaku.github.io/wow-forever-kb/ai/item/2477.md) · Non-equippable Quest · req -
+- [Ravager's Woolies](https://gblaku.github.io/wow-forever-kb/ai/item/14775.md) · Legs Mail · req 38
+- [Ravasaur Pheromone Gland](https://gblaku.github.io/wow-forever-kb/ai/item/11509.md) · Non-equippable Quest · req -
+- [Ravasaur Scale Boots](https://gblaku.github.io/wow-forever-kb/ai/item/13124.md) · Feet Mail · req 30
+- [Raven Claw Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/3405.md) · Non-equippable Quest · req -
+- [Raven Hill Crest](https://gblaku.github.io/wow-forever-kb/ai/item/277257.md) · Shield Shield · req -
+- [Raven Hill Tome](https://gblaku.github.io/wow-forever-kb/ai/item/281046.md) · Non-equippable Quest · req -
+- [Raven's Claws](https://gblaku.github.io/wow-forever-kb/ai/item/6628.md) · Hands Cloth · req 17
+- [Ravencrest's Legacy](https://gblaku.github.io/wow-forever-kb/ai/item/21520.md) · One-Hand One-Handed Sword · req 60
+- [Ravenholdt Slicer](https://gblaku.github.io/wow-forever-kb/ai/item/22378.md) · One-Hand One-Handed Sword · req -
+- [Ravenwood Bow](https://gblaku.github.io/wow-forever-kb/ai/item/4474.md) · Ranged Bow · req 27
+- [Raw Black Truffle](https://gblaku.github.io/wow-forever-kb/ai/item/4608.md) · Non-equippable Food & Drink · req 35
+- [Raw Brilliant Smallfish](https://gblaku.github.io/wow-forever-kb/ai/item/6291.md) · Non-equippable Cooking · req 1
+- [Raw Bristle Whisker Catfish](https://gblaku.github.io/wow-forever-kb/ai/item/6308.md) · Non-equippable Cooking · req 15
+- [Raw Glossy Mightfish](https://gblaku.github.io/wow-forever-kb/ai/item/13754.md) · Non-equippable Cooking · req 35
+- [Raw Greater Sagefish](https://gblaku.github.io/wow-forever-kb/ai/item/21153.md) · Non-equippable Cooking · req 30
+- [Raw Loch Frenzy](https://gblaku.github.io/wow-forever-kb/ai/item/6317.md) · Non-equippable Cooking · req 5
+- [Raw Longjaw Mud Snapper](https://gblaku.github.io/wow-forever-kb/ai/item/6289.md) · Non-equippable Cooking · req 5
+- [Raw Mithril Head Trout](https://gblaku.github.io/wow-forever-kb/ai/item/8365.md) · Non-equippable Cooking · req 25
+- [Raw Nightfin Snapper](https://gblaku.github.io/wow-forever-kb/ai/item/13759.md) · Non-equippable Cooking · req 35
+- [Raw Plated Armorfish](https://gblaku.github.io/wow-forever-kb/ai/item/13890.md) · Non-equippable Quest · req -
+- [Raw Rainbow Fin Albacore](https://gblaku.github.io/wow-forever-kb/ai/item/6361.md) · Non-equippable Cooking · req 5
+- [Raw Redgill](https://gblaku.github.io/wow-forever-kb/ai/item/13758.md) · Non-equippable Cooking · req 35
+- [Raw Rockscale Cod](https://gblaku.github.io/wow-forever-kb/ai/item/6362.md) · Non-equippable Cooking · req 25
+- [Raw Sagefish](https://gblaku.github.io/wow-forever-kb/ai/item/21071.md) · Non-equippable Cooking · req 10
+- [Raw Slitherskin Mackerel](https://gblaku.github.io/wow-forever-kb/ai/item/6303.md) · Non-equippable Cooking · req 1
+- [Raw Spinefin Halibut](https://gblaku.github.io/wow-forever-kb/ai/item/8959.md) · Non-equippable Cooking · req 45
+- [Raw Spotted Yellowtail](https://gblaku.github.io/wow-forever-kb/ai/item/4603.md) · Non-equippable Cooking · req 35
+- [Raw Summer Bass](https://gblaku.github.io/wow-forever-kb/ai/item/13756.md) · Non-equippable Cooking · req 35
+- [Raw Sunscale Salmon](https://gblaku.github.io/wow-forever-kb/ai/item/13760.md) · Non-equippable Cooking · req 35
+- [Raw Whitescale Salmon](https://gblaku.github.io/wow-forever-kb/ai/item/13889.md) · Non-equippable Cooking · req 45
+- [Raw Winter Squid](https://gblaku.github.io/wow-forever-kb/ai/item/13755.md) · Non-equippable Food & Drink · req 35
+- [Rawhide Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1795.md) · Waist Leather · req 19
+- [Rawhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/1796.md) · Feet Leather · req 20
+- [Rawhide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1797.md) · Wrist Leather · req 16
+- [Rawhide Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1798.md) · Back Cloth · req 17
+- [Rawhide Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1799.md) · Hands Leather · req 18
+- [Rawhide Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1800.md) · Legs Leather · req 19
+- [Rawhide Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/1801.md) · Shoulder Leather · req 20
+- [Rawhide Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/1802.md) · Chest Leather · req 16
+- [Razor Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/3030.md) · Ammo Arrow · req 25
+- [Razor Axe](https://gblaku.github.io/wow-forever-kb/ai/item/15272.md) · Two-Hand Two-Handed Axe · req 54
+- [Razor Blade](https://gblaku.github.io/wow-forever-kb/ai/item/15244.md) · One-Hand Dagger · req 37
+- [Razor Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/18326.md) · Hands Plate · req 54
+- [Razor's Edge](https://gblaku.github.io/wow-forever-kb/ai/item/12990.md) · One-Hand One-Handed Axe · req 18
+- [Razor-sharp Beak](https://gblaku.github.io/wow-forever-kb/ai/item/5829.md) · Non-equippable Junk · req -
+- [Razorflank's Heart](https://gblaku.github.io/wow-forever-kb/ai/item/5793.md) · Non-equippable Quest · req -
+- [Razorflank's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/5792.md) · Non-equippable Quest · req -
+- [Razorlash Root](https://gblaku.github.io/wow-forever-kb/ai/item/17747.md) · Non-equippable Other · req 40
+- [Razormane Backstabber](https://gblaku.github.io/wow-forever-kb/ai/item/5093.md) · One-Hand Dagger · req 16
+- [Razormane War Shield](https://gblaku.github.io/wow-forever-kb/ai/item/5094.md) · Shield Shield · req 19
+- [Razormaw Incisor](https://gblaku.github.io/wow-forever-kb/ai/item/280103.md) · Non-equippable Quest · req 1
+- [Razormaw Shorts](https://gblaku.github.io/wow-forever-kb/ai/item/281309.md) · Legs Leather · req -
+- [Razorsteel Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/20517.md) · Shoulder Plate · req -
+- [Razzashi Coin](https://gblaku.github.io/wow-forever-kb/ai/item/19699.md) · Non-equippable Quest · req -
+- [Razzeric's Customized Seatbelt](https://gblaku.github.io/wow-forever-kb/ai/item/6726.md) · Waist Cloth · req -
+- [Razzeric's Racing Grips](https://gblaku.github.io/wow-forever-kb/ai/item/6727.md) · Hands Leather · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

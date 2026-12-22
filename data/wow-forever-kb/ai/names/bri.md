@@ -1,0 +1,96 @@
+# Item names starting with BRI
+
+Name · slot/type · required level
+
+- [Briar Tredders](https://gblaku.github.io/wow-forever-kb/ai/item/10582.md) · Feet Leather · req 31
+- [Briarsteel Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/15335.md) · One-Hand One-Handed Sword · req -
+- [Briarthorn](https://gblaku.github.io/wow-forever-kb/ai/item/2450.md) · Non-equippable Herb · req -
+- [Briarwood Reed](https://gblaku.github.io/wow-forever-kb/ai/item/12930.md) · Trinket Miscellaneous · req 55
+- [Bricksteel Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15823.md) · Hands Mail · req -
+- [Bridgeworker's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1303.md) · Hands Mail · req -
+- [Brigade Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9926.md) · Feet Mail · req 38
+- [Brigade Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9927.md) · Wrist Mail · req 37
+- [Brigade Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/9928.md) · Chest Mail · req 40
+- [Brigade Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/9932.md) · Head Mail · req 39
+- [Brigade Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9929.md) · Back Cloth · req 36
+- [Brigade Defender](https://gblaku.github.io/wow-forever-kb/ai/item/9918.md) · Shield Shield · req 40
+- [Brigade Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/9930.md) · Hands Mail · req 38
+- [Brigade Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/9931.md) · Waist Mail · req 38
+- [Brigade Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9933.md) · Legs Mail · req 40
+- [Brigade Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/9934.md) · Shoulder Mail · req 39
+- [Brigam Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/13142.md) · Waist Plate · req 58
+- [Brigand's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/3765.md) · Shoulder Mail · req -
+- [Brigandine Belt](https://gblaku.github.io/wow-forever-kb/ai/item/2424.md) · Waist Mail · req 45
+- [Brigandine Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2426.md) · Feet Mail · req 45
+- [Brigandine Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/2427.md) · Wrist Mail · req 45
+- [Brigandine Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2428.md) · Hands Mail · req 45
+- [Brigandine Helm](https://gblaku.github.io/wow-forever-kb/ai/item/3894.md) · Head Mail · req 45
+- [Brigandine Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/2425.md) · Legs Mail · req 45
+- [Brigandine Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2423.md) · Chest Mail · req 45
+- [Bright Armor](https://gblaku.github.io/wow-forever-kb/ai/item/6608.md) · Chest Cloth · req 22
+- [Bright Baubles](https://gblaku.github.io/wow-forever-kb/ai/item/6532.md) · Non-equippable Other · req -
+- [Bright Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4708.md) · Waist Cloth · req 19
+- [Bright Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3065.md) · Feet Cloth · req 18
+- [Bright Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3647.md) · Wrist Cloth · req 18
+- [Bright Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6381.md) · Back Cloth · req 18
+- [Bright Eyeball](https://gblaku.github.io/wow-forever-kb/ai/item/5137.md) · Non-equippable Junk · req -
+- [Bright Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3066.md) · Hands Cloth · req 19
+- [Bright Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/4661.md) · Shoulder Cloth · req 21
+- [Bright Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3067.md) · Legs Cloth · req 21
+- [Bright Robe](https://gblaku.github.io/wow-forever-kb/ai/item/3069.md) · Chest Cloth · req 22
+- [Bright Sphere](https://gblaku.github.io/wow-forever-kb/ai/item/15927.md) · Held In Off-hand Miscellaneous · req 22
+- [Bright Yellow Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/4332.md) · Shirt Miscellaneous · req -
+- [Bright-Eye Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/10499.md) · Head Cloth · req -
+- [Brightcloth Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14103.md) · Back Cloth · req 50
+- [Brightcloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14101.md) · Hands Cloth · req 49
+- [Brightcloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14104.md) · Legs Cloth · req 53
+- [Brightcloth Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14100.md) · Chest Cloth · req 49
+- [Brightly Glowing Stone](https://gblaku.github.io/wow-forever-kb/ai/item/18523.md) · Held In Off-hand Miscellaneous · req 58
+- [Brightscale Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/11229.md) · Waist Mail · req -
+- [Brightspark Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/18387.md) · Hands Cloth · req 55
+- [Brilliance of the Grand Arcanist](https://gblaku.github.io/wow-forever-kb/ai/item/242270.md) · Non-equippable Other · req 1
+- [Brilliance of the Grand Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/242271.md) · Non-equippable Other · req 1
+- [Brilliance of the Grand Inquisitor](https://gblaku.github.io/wow-forever-kb/ai/item/242362.md) · Non-equippable Other · req 1
+- [Brilliance of the Grand Sorcerer](https://gblaku.github.io/wow-forever-kb/ai/item/242269.md) · Non-equippable Other · req 1
+- [Brilliant Chromatic Scale](https://gblaku.github.io/wow-forever-kb/ai/item/12607.md) · Non-equippable Leather · req -
+- [Brilliant Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/277206.md) · Back Cloth · req -
+- [Brilliant Gold Ring](https://gblaku.github.io/wow-forever-kb/ai/item/9362.md) · Finger Miscellaneous · req -
+- [Brilliant Mana Oil](https://gblaku.github.io/wow-forever-kb/ai/item/20748.md) · Non-equippable Other · req 45
+- [Brilliant Red Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/12253.md) · Back Cloth · req 36
+- [Brilliant Scale](https://gblaku.github.io/wow-forever-kb/ai/item/6826.md) · Non-equippable Junk · req -
+- [Brilliant Smallfish](https://gblaku.github.io/wow-forever-kb/ai/item/6290.md) · Non-equippable Food & Drink · req 1
+- [Brilliant Sword of Zealotry](https://gblaku.github.io/wow-forever-kb/ai/item/22228.md) · Non-equippable Quest · req -
+- [Brilliant Wand](https://gblaku.github.io/wow-forever-kb/ai/item/249385.md) · Ranged Wand · req 55
+- [Brilliant Wizard Oil](https://gblaku.github.io/wow-forever-kb/ai/item/20749.md) · Non-equippable Other · req 45
+- [Brilliantly Polished Bangle](https://gblaku.github.io/wow-forever-kb/ai/item/278186.md) · Non-equippable Quest · req -
+- [Brimstone](https://gblaku.github.io/wow-forever-kb/ai/item/1402.md) · Non-equippable Other · req 2
+- [Brimstone Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4785.md) · Waist Cloth · req 19
+- [Brimstone Carving](https://gblaku.github.io/wow-forever-kb/ai/item/213583.md) · Non-equippable Quest · req 1
+- [Brimstone Icon](https://gblaku.github.io/wow-forever-kb/ai/item/206389.md) · Relic Totem · req 3
+- [Brimstone Staff](https://gblaku.github.io/wow-forever-kb/ai/item/22800.md) · Two-Hand Staff · req 60
+- [Brindlethorn Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/12104.md) · Chest Leather · req -
+- [Brinescale Trident](https://gblaku.github.io/wow-forever-kb/ai/item/270305.md) · Non-equippable Quest · req -
+- [Briny Seafood Stew](https://gblaku.github.io/wow-forever-kb/ai/item/274971.md) · Non-equippable Food & Drink · req 25
+- [Bristle Hills Mystic Robe](https://gblaku.github.io/wow-forever-kb/ai/item/274941.md) · Chest Cloth · req -
+- [Bristle Whisker Catfish](https://gblaku.github.io/wow-forever-kb/ai/item/4593.md) · Non-equippable Food & Drink · req 15
+- [Bristleback Attack Plans](https://gblaku.github.io/wow-forever-kb/ai/item/4850.md) · Non-equippable Quest · req -
+- [Bristleback Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4770.md) · Non-equippable Quest · req -
+- [Bristleback Quilboar Tusk](https://gblaku.github.io/wow-forever-kb/ai/item/5085.md) · Non-equippable Quest · req -
+- [Bristlebark Amice](https://gblaku.github.io/wow-forever-kb/ai/item/14573.md) · Shoulder Leather · req 22
+- [Bristlebark Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14567.md) · Waist Leather · req 18
+- [Bristlebark Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/14569.md) · Wrist Leather · req 17
+- [Bristlebark Blouse](https://gblaku.github.io/wow-forever-kb/ai/item/14570.md) · Chest Leather · req 23
+- [Bristlebark Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14568.md) · Feet Leather · req 18
+- [Bristlebark Britches](https://gblaku.github.io/wow-forever-kb/ai/item/14574.md) · Legs Leather · req 21
+- [Bristlebark Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15894.md) · Shield Shield · req 20
+- [Bristlebark Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14571.md) · Back Cloth · req 16
+- [Bristlebark Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14572.md) · Hands Leather · req 19
+- [Bristlecone Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/275833.md) · Back Cloth · req -
+- [Bristlepelt Vest](https://gblaku.github.io/wow-forever-kb/ai/item/274942.md) · Chest Leather · req -
+- [Bristly Whisker](https://gblaku.github.io/wow-forever-kb/ai/item/1686.md) · Non-equippable Junk · req -
+- [Brittle Dragon Bone](https://gblaku.github.io/wow-forever-kb/ai/item/4459.md) · Non-equippable Junk · req -
+- [Brittle Key](https://gblaku.github.io/wow-forever-kb/ai/item/221324.md) · Non-equippable Key · req -
+- [Brittle Molting](https://gblaku.github.io/wow-forever-kb/ai/item/6445.md) · Non-equippable Junk · req -
+- [Brittle Trap](https://gblaku.github.io/wow-forever-kb/ai/item/274917.md) · Non-equippable Device · req 2
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

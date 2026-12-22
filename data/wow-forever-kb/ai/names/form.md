@@ -1,0 +1,193 @@
+# Item names starting with FORM
+
+Name · slot/type · required level
+
+- [Formal Dangui](https://gblaku.github.io/wow-forever-kb/ai/item/13895.md) · Chest Miscellaneous · req -
+- [Formal White Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/4334.md) · Shirt Miscellaneous · req -
+- [Formidable Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15636.md) · Waist Mail · req 44
+- [Formidable Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15629.md) · Wrist Mail · req 43
+- [Formidable Cape](https://gblaku.github.io/wow-forever-kb/ai/item/15632.md) · Back Cloth · req 41
+- [Formidable Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/15631.md) · Chest Mail · req 47
+- [Formidable Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/15634.md) · Head Mail · req 47
+- [Formidable Crest](https://gblaku.github.io/wow-forever-kb/ai/item/15633.md) · Shield Shield · req 47
+- [Formidable Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15635.md) · Hands Mail · req 43
+- [Formidable Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/15637.md) · Legs Mail · req 46
+- [Formidable Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/15630.md) · Feet Mail · req 44
+- [Formidable Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/15638.md) · Shoulder Mail · req 44
+- [Formula: Brilliant Mana Oil](https://gblaku.github.io/wow-forever-kb/ai/item/20757.md) · Non-equippable Enchanting · req -
+- [Formula: Brilliant Wand](https://gblaku.github.io/wow-forever-kb/ai/item/249537.md) · Non-equippable Enchanting · req -
+- [Formula: Brilliant Wizard Oil](https://gblaku.github.io/wow-forever-kb/ai/item/20756.md) · Non-equippable Enchanting · req -
+- [Formula: Conductive Shield Coating](https://gblaku.github.io/wow-forever-kb/ai/item/228981.md) · Non-equippable Enchanting · req -
+- [Formula: Dormant Heart of the Mountain](https://gblaku.github.io/wow-forever-kb/ai/item/249521.md) · Non-equippable Enchanting · req -
+- [Formula: Dreambough Wand](https://gblaku.github.io/wow-forever-kb/ai/item/249512.md) · Non-equippable Enchanting · req -
+- [Formula: Dreamstaff](https://gblaku.github.io/wow-forever-kb/ai/item/249507.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/22392.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Grand Arcanist](https://gblaku.github.io/wow-forever-kb/ai/item/241195.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Grand Inquisitor](https://gblaku.github.io/wow-forever-kb/ai/item/242361.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Lesser Agility](https://gblaku.github.io/wow-forever-kb/ai/item/249511.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Lesser Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/6349.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Lesser Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/11038.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Lesser Strength](https://gblaku.github.io/wow-forever-kb/ai/item/249513.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Major Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/16249.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Major Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/16255.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Mighty Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/249526.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Mighty Spell Power](https://gblaku.github.io/wow-forever-kb/ai/item/249525.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Spellblasting](https://gblaku.github.io/wow-forever-kb/ai/item/274394.md) · Non-equippable Enchanting · req 1
+- [Formula: Enchant 2H Weapon - Strength](https://gblaku.github.io/wow-forever-kb/ai/item/249523.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant 2H Weapon - Superior Impact](https://gblaku.github.io/wow-forever-kb/ai/item/16247.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Boots - Greater Agility](https://gblaku.github.io/wow-forever-kb/ai/item/16245.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Boots - Greater Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/16215.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Boots - Lesser Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/11167.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Boots - Minor Agility](https://gblaku.github.io/wow-forever-kb/ai/item/6377.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Boots - Minor Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/6376.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Boots - Speed](https://gblaku.github.io/wow-forever-kb/ai/item/289560.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Boots - Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/16220.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/249488.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Deflection](https://gblaku.github.io/wow-forever-kb/ai/item/11223.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Greater Agility](https://gblaku.github.io/wow-forever-kb/ai/item/249514.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Greater Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/16214.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Greater Spellpower](https://gblaku.github.io/wow-forever-kb/ai/item/274401.md) · Non-equippable Enchanting · req 1
+- [Formula: Enchant Bracer - Greater Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/11204.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Greater Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/11225.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Healing](https://gblaku.github.io/wow-forever-kb/ai/item/19447.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Lesser Agility](https://gblaku.github.io/wow-forever-kb/ai/item/249486.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Lesser Deflection](https://gblaku.github.io/wow-forever-kb/ai/item/11163.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Lesser Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/249489.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Lesser Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/6375.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Lesser Strength](https://gblaku.github.io/wow-forever-kb/ai/item/11101.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Mana Regeneration](https://gblaku.github.io/wow-forever-kb/ai/item/19446.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Minor Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/249475.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Minor Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/249474.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Minor Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/6344.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Minor Strength](https://gblaku.github.io/wow-forever-kb/ai/item/6347.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Superior Agility](https://gblaku.github.io/wow-forever-kb/ai/item/249524.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Superior Deflection](https://gblaku.github.io/wow-forever-kb/ai/item/249539.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Superior Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/249538.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Superior Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/16218.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Superior Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/16251.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Bracer - Superior Strength](https://gblaku.github.io/wow-forever-kb/ai/item/16246.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Chest - Absorption](https://gblaku.github.io/wow-forever-kb/ai/item/249510.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Chest - Greater Stats](https://gblaku.github.io/wow-forever-kb/ai/item/16253.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Chest - Lesser Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/6346.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Chest - Major Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/16242.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Chest - Major Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/16221.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Chest - Minor Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/6342.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Chest - Retricutioner](https://gblaku.github.io/wow-forever-kb/ai/item/215138.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/274399.md) · Non-equippable Enchanting · req 1
+- [Formula: Enchant Cloak - Dodge](https://gblaku.github.io/wow-forever-kb/ai/item/20736.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Greater Fire Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/20732.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Greater Fire Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/229008.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Greater Nature Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/20733.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Greater Nature Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/229009.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Greater Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/16216.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Lesser Agility](https://gblaku.github.io/wow-forever-kb/ai/item/11206.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Lesser Shadow Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/11098.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Minor Agility](https://gblaku.github.io/wow-forever-kb/ai/item/11039.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Stealth](https://gblaku.github.io/wow-forever-kb/ai/item/20734.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Subtlety](https://gblaku.github.io/wow-forever-kb/ai/item/20735.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Cloak - Superior Defense](https://gblaku.github.io/wow-forever-kb/ai/item/16224.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Advanced Herbalism](https://gblaku.github.io/wow-forever-kb/ai/item/11205.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Advanced Mining](https://gblaku.github.io/wow-forever-kb/ai/item/11203.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Advanced Skinning](https://gblaku.github.io/wow-forever-kb/ai/item/249516.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Arcane Power](https://gblaku.github.io/wow-forever-kb/ai/item/249534.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Fire Power](https://gblaku.github.io/wow-forever-kb/ai/item/20729.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Fishing](https://gblaku.github.io/wow-forever-kb/ai/item/11152.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Frost Power](https://gblaku.github.io/wow-forever-kb/ai/item/20728.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Greater Agility](https://gblaku.github.io/wow-forever-kb/ai/item/16219.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Greater Strength](https://gblaku.github.io/wow-forever-kb/ai/item/16244.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/20730.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Herbalism](https://gblaku.github.io/wow-forever-kb/ai/item/11151.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Holy Power](https://gblaku.github.io/wow-forever-kb/ai/item/249536.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Lotus Claw](https://gblaku.github.io/wow-forever-kb/ai/item/274424.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Mining](https://gblaku.github.io/wow-forever-kb/ai/item/11150.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Natural Power](https://gblaku.github.io/wow-forever-kb/ai/item/249535.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Riding Skill](https://gblaku.github.io/wow-forever-kb/ai/item/11226.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Shadow Power](https://gblaku.github.io/wow-forever-kb/ai/item/20727.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Skinning](https://gblaku.github.io/wow-forever-kb/ai/item/11166.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Superior Agility](https://gblaku.github.io/wow-forever-kb/ai/item/20731.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Gloves - Superior Strength](https://gblaku.github.io/wow-forever-kb/ai/item/274398.md) · Non-equippable Enchanting · req 1
+- [Formula: Enchant Gloves - Threat](https://gblaku.github.io/wow-forever-kb/ai/item/20726.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Necklace - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/249504.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Necklace - Deflection](https://gblaku.github.io/wow-forever-kb/ai/item/249505.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Necklace - Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/249503.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Necklace - Spell Power](https://gblaku.github.io/wow-forever-kb/ai/item/249502.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Necklace - Strength](https://gblaku.github.io/wow-forever-kb/ai/item/249496.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Off Hand - Excellent Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/274392.md) · Non-equippable Enchanting · req 1
+- [Formula: Enchant Off Hand - Superior Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/274391.md) · Non-equippable Enchanting · req 1
+- [Formula: Enchant Off Hand - Wisdom](https://gblaku.github.io/wow-forever-kb/ai/item/274393.md) · Non-equippable Enchanting · req 1
+- [Formula: Enchant Shield - Critical Strike](https://gblaku.github.io/wow-forever-kb/ai/item/274400.md) · Non-equippable Enchanting · req 1
+- [Formula: Enchant Shield - Excellent Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/274395.md) · Non-equippable Enchanting · req 1
+- [Formula: Enchant Shield - Frost Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/11224.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Shield - Greater Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/16217.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Shield - Law of Nature](https://gblaku.github.io/wow-forever-kb/ai/item/228982.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Shield - Lesser Block](https://gblaku.github.io/wow-forever-kb/ai/item/11168.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Shield - Lesser Protection](https://gblaku.github.io/wow-forever-kb/ai/item/11081.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Shield - Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/11202.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Shield - Superior Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/16222.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Agility](https://gblaku.github.io/wow-forever-kb/ai/item/19445.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/16252.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Demonslaying](https://gblaku.github.io/wow-forever-kb/ai/item/11208.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Dismantle](https://gblaku.github.io/wow-forever-kb/ai/item/215129.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Fiery Weapon](https://gblaku.github.io/wow-forever-kb/ai/item/11207.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Grand Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/241191.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Grand Sorcerer](https://gblaku.github.io/wow-forever-kb/ai/item/241201.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Healing Power](https://gblaku.github.io/wow-forever-kb/ai/item/18260.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Icy Chill](https://gblaku.github.io/wow-forever-kb/ai/item/16223.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Insight](https://gblaku.github.io/wow-forever-kb/ai/item/249479.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Lesser Beastslayer](https://gblaku.github.io/wow-forever-kb/ai/item/11164.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Lesser Elemental Slayer](https://gblaku.github.io/wow-forever-kb/ai/item/11165.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Lifestealing](https://gblaku.github.io/wow-forever-kb/ai/item/16254.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Mighty Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/19449.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Mighty Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/19448.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Minor Beastslayer](https://gblaku.github.io/wow-forever-kb/ai/item/6348.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Recovery](https://gblaku.github.io/wow-forever-kb/ai/item/249480.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Revelation](https://gblaku.github.io/wow-forever-kb/ai/item/249481.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Spell Power](https://gblaku.github.io/wow-forever-kb/ai/item/18259.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Strength](https://gblaku.github.io/wow-forever-kb/ai/item/19444.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Superior Striking](https://gblaku.github.io/wow-forever-kb/ai/item/16250.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Unholy Weapon](https://gblaku.github.io/wow-forever-kb/ai/item/16248.md) · Non-equippable Enchanting · req -
+- [Formula: Enchant Weapon - Winter's Might](https://gblaku.github.io/wow-forever-kb/ai/item/17725.md) · Non-equippable Enchanting · req -
+- [Formula: Frozen Heart of the Mountain](https://gblaku.github.io/wow-forever-kb/ai/item/249519.md) · Non-equippable Enchanting · req -
+- [Formula: Glimmering Staff](https://gblaku.github.io/wow-forever-kb/ai/item/249482.md) · Non-equippable Enchanting · req -
+- [Formula: Greater Eternal Wand](https://gblaku.github.io/wow-forever-kb/ai/item/249522.md) · Non-equippable Enchanting · req -
+- [Formula: Idol of Swiftness](https://gblaku.github.io/wow-forever-kb/ai/item/279299.md) · Non-equippable Enchanting · req -
+- [Formula: Idol of the Dream](https://gblaku.github.io/wow-forever-kb/ai/item/249529.md) · Non-equippable Enchanting · req -
+- [Formula: Idol of the Ursine Twins](https://gblaku.github.io/wow-forever-kb/ai/item/279300.md) · Non-equippable Enchanting · req -
+- [Formula: Imbue Chest - Minor Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/6222.md) · Non-equippable Enchanting · req -
+- [Formula: Imbue Chest - Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/6343.md) · Non-equippable Enchanting · req -
+- [Formula: Imbue Cloak - Protection](https://gblaku.github.io/wow-forever-kb/ai/item/6345.md) · Non-equippable Enchanting · req -
+- [Formula: Lesser Eternal Wand](https://gblaku.github.io/wow-forever-kb/ai/item/249515.md) · Non-equippable Enchanting · req -
+- [Formula: Lesser Mana Oil](https://gblaku.github.io/wow-forever-kb/ai/item/20754.md) · Non-equippable Enchanting · req -
+- [Formula: Lesser Wizard Oil](https://gblaku.github.io/wow-forever-kb/ai/item/20753.md) · Non-equippable Enchanting · req -
+- [Formula: Libram of Holy Alacrity](https://gblaku.github.io/wow-forever-kb/ai/item/249530.md) · Non-equippable Enchanting · req -
+- [Formula: Libram of Infusion](https://gblaku.github.io/wow-forever-kb/ai/item/279297.md) · Non-equippable Enchanting · req -
+- [Formula: Libram of Invocation](https://gblaku.github.io/wow-forever-kb/ai/item/249494.md) · Non-equippable Enchanting · req -
+- [Formula: Magnificent Trollshine](https://gblaku.github.io/wow-forever-kb/ai/item/232610.md) · Non-equippable Enchanting · req -
+- [Formula: Minor Mana Oil](https://gblaku.github.io/wow-forever-kb/ai/item/20752.md) · Non-equippable Enchanting · req -
+- [Formula: Minor Wizard Oil](https://gblaku.github.io/wow-forever-kb/ai/item/20758.md) · Non-equippable Enchanting · req -
+- [Formula: Molten Heart of the Mountain](https://gblaku.github.io/wow-forever-kb/ai/item/249520.md) · Non-equippable Enchanting · req -
+- [Formula: Mystic Mushroom](https://gblaku.github.io/wow-forever-kb/ai/item/249476.md) · Non-equippable Enchanting · req -
+- [Formula: Orb of Mystic Insight](https://gblaku.github.io/wow-forever-kb/ai/item/249484.md) · Non-equippable Enchanting · req -
+- [Formula: Orb of Souls](https://gblaku.github.io/wow-forever-kb/ai/item/249485.md) · Non-equippable Enchanting · req -
+- [Formula: Polished Driftwood Icon](https://gblaku.github.io/wow-forever-kb/ai/item/249478.md) · Non-equippable Enchanting · req -
+- [Formula: Powerful Anti-Venom](https://gblaku.github.io/wow-forever-kb/ai/item/19442.md) · Non-equippable First Aid · req -
+- [Formula: Powerful Smelling Salts ](https://gblaku.github.io/wow-forever-kb/ai/item/8547.md) · Non-equippable First Aid · req -
+- [Formula: Radiant Staff](https://gblaku.github.io/wow-forever-kb/ai/item/249506.md) · Non-equippable Enchanting · req -
+- [Formula: Runed Arcanite Rod](https://gblaku.github.io/wow-forever-kb/ai/item/16243.md) · Non-equippable Enchanting · req -
+- [Formula: Scroll of Spatial Mending](https://gblaku.github.io/wow-forever-kb/ai/item/223163.md) · Non-equippable Enchanting · req -
+- [Formula: Smoking Heart of the Mountain](https://gblaku.github.io/wow-forever-kb/ai/item/11813.md) · Non-equippable Enchanting · req -
+- [Formula: Soulstaff](https://gblaku.github.io/wow-forever-kb/ai/item/249483.md) · Non-equippable Enchanting · req -
+- [Formula: Steadfast Libram](https://gblaku.github.io/wow-forever-kb/ai/item/279296.md) · Non-equippable Enchanting · req -
+- [Formula: Talons of Wrath](https://gblaku.github.io/wow-forever-kb/ai/item/249493.md) · Non-equippable Enchanting · req -
+- [Formula: Tenets of the Silver Hand](https://gblaku.github.io/wow-forever-kb/ai/item/249477.md) · Non-equippable Enchanting · req -
+- [Formula: Torch of Light](https://gblaku.github.io/wow-forever-kb/ai/item/279295.md) · Non-equippable Enchanting · req -
+- [Formula: Totem of Ancestral Protection](https://gblaku.github.io/wow-forever-kb/ai/item/249495.md) · Non-equippable Enchanting · req -
+- [Formula: Totem of Thunder](https://gblaku.github.io/wow-forever-kb/ai/item/249532.md) · Non-equippable Enchanting · req -
+- [Formula: Totem of Urgency](https://gblaku.github.io/wow-forever-kb/ai/item/279298.md) · Non-equippable Enchanting · req -
+- [Formula: Truesilver Conduit](https://gblaku.github.io/wow-forever-kb/ai/item/249508.md) · Non-equippable Enchanting · req -
+- [Formula: Twisted Nether Wand](https://gblaku.github.io/wow-forever-kb/ai/item/249487.md) · Non-equippable Enchanting · req -
+- [Formula: Twisting Essence Jar](https://gblaku.github.io/wow-forever-kb/ai/item/249509.md) · Non-equippable Enchanting · req -
+- [Formula: Wisplight Lantern](https://gblaku.github.io/wow-forever-kb/ai/item/266134.md) · Non-equippable Enchanting · req 1
+- [Formula: Wizard Oil](https://gblaku.github.io/wow-forever-kb/ai/item/20755.md) · Non-equippable Enchanting · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

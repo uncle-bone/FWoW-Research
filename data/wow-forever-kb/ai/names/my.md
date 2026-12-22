@@ -1,0 +1,63 @@
+# Item names starting with MY
+
+Name · slot/type · required level
+
+- [Myrmidon's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/8125.md) · Wrist Mail · req 43
+- [Myrmidon's Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/8126.md) · Chest Mail · req 46
+- [Myrmidon's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/8127.md) · Back Cloth · req 42
+- [Myrmidon's Defender](https://gblaku.github.io/wow-forever-kb/ai/item/8134.md) · Shield Shield · req 46
+- [Myrmidon's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/8128.md) · Hands Mail · req 44
+- [Myrmidon's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/8129.md) · Waist Mail · req 44
+- [Myrmidon's Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/8130.md) · Feet Mail · req 44
+- [Myrmidon's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/8131.md) · Head Mail · req 45
+- [Myrmidon's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/8132.md) · Legs Mail · req 46
+- [Myrmidon's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/8133.md) · Shoulder Mail · req 45
+- [Myrmidon's Signet](https://gblaku.github.io/wow-forever-kb/ai/item/2246.md) · Finger Miscellaneous · req 53
+- [Mysterious 'Darnassian' Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/227796.md) · Non-equippable Other · req 1
+- [Mysterious 'Darnassian' Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/227797.md) · Non-equippable Other · req 1
+- [Mysterious Artifact](https://gblaku.github.io/wow-forever-kb/ai/item/10442.md) · Non-equippable Quest · req -
+- [Mysterious Envelope](https://gblaku.github.io/wow-forever-kb/ai/item/21043.md) · Non-equippable Quest · req 16
+- [Mysterious Fossil](https://gblaku.github.io/wow-forever-kb/ai/item/4654.md) · Non-equippable Quest · req -
+- [Mysterious Lockbox](https://gblaku.github.io/wow-forever-kb/ai/item/19425.md) · Non-equippable Other · req -
+- [Mysterious Orders](https://gblaku.github.io/wow-forever-kb/ai/item/265782.md) · Non-equippable Quest · req -
+- [Mysterious Relic](https://gblaku.github.io/wow-forever-kb/ai/item/9248.md) · Non-equippable Quest · req -
+- [Mysterious Relic](https://gblaku.github.io/wow-forever-kb/ai/item/236878.md) · Non-equippable Junk · req 1
+- [Mysterious Relic](https://gblaku.github.io/wow-forever-kb/ai/item/236879.md) · Non-equippable Junk · req 1
+- [Mysterious Relic](https://gblaku.github.io/wow-forever-kb/ai/item/236880.md) · Non-equippable Junk · req 1
+- [Mysterious Troll Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/216879.md) · Non-equippable Other · req 1
+- [Mysterious Unhatched Egg](https://gblaku.github.io/wow-forever-kb/ai/item/11419.md) · Non-equippable Junk · req -
+- [Mystery Meat](https://gblaku.github.io/wow-forever-kb/ai/item/12037.md) · Non-equippable Cooking · req -
+- [Mystery Stew](https://gblaku.github.io/wow-forever-kb/ai/item/12214.md) · Non-equippable Food & Drink · req 15
+- [Mystic Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/13156.md) · Non-equippable Other · req -
+- [Mystic Heavy Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252452.md) · Non-equippable Permanent · req 30
+- [Mystic Medium Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252436.md) · Non-equippable Permanent · req 15
+- [Mystic Mushroom](https://gblaku.github.io/wow-forever-kb/ai/item/249396.md) · Relic Idol · req 20
+- [Mystic Rugged Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252487.md) · Non-equippable Permanent · req 50
+- [Mystic Sarong](https://gblaku.github.io/wow-forever-kb/ai/item/4832.md) · Legs Leather · req 24
+- [Mystic Shawl](https://gblaku.github.io/wow-forever-kb/ai/item/3449.md) · Back Cloth · req -
+- [Mystic Thick Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/252462.md) · Non-equippable Permanent · req 40
+- [Mystic's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14025.md) · Waist Cloth · req 12
+- [Mystic's Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/14366.md) · Wrist Cloth · req 12
+- [Mystic's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14365.md) · Back Cloth · req 10
+- [Mystic's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14367.md) · Hands Cloth · req 14
+- [Mystic's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14371.md) · Chest Cloth · req 18
+- [Mystic's Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14368.md) · Shoulder Cloth · req 17
+- [Mystic's Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/14364.md) · Feet Cloth · req 13
+- [Mystic's Sphere](https://gblaku.github.io/wow-forever-kb/ai/item/15946.md) · Held In Off-hand Miscellaneous · req 18
+- [Mystic's Woolies](https://gblaku.github.io/wow-forever-kb/ai/item/14370.md) · Legs Cloth · req 14
+- [Mystic's Wrap](https://gblaku.github.io/wow-forever-kb/ai/item/14369.md) · Chest Cloth · req 18
+- [Mystical Armor](https://gblaku.github.io/wow-forever-kb/ai/item/10181.md) · Chest Cloth · req 53
+- [Mystical Belt](https://gblaku.github.io/wow-forever-kb/ai/item/10180.md) · Waist Cloth · req 47
+- [Mystical Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10179.md) · Feet Cloth · req 49
+- [Mystical Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10173.md) · Wrist Cloth · req 48
+- [Mystical Cape](https://gblaku.github.io/wow-forever-kb/ai/item/10174.md) · Back Cloth · req 47
+- [Mystical Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10176.md) · Hands Cloth · req 49
+- [Mystical Headwrap](https://gblaku.github.io/wow-forever-kb/ai/item/10175.md) · Head Cloth · req 50
+- [Mystical Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10177.md) · Legs Cloth · req 51
+- [Mystical Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/10172.md) · Shoulder Cloth · req 50
+- [Mystical Orb](https://gblaku.github.io/wow-forever-kb/ai/item/15938.md) · Held In Off-hand Miscellaneous · req 53
+- [Mystical Robe](https://gblaku.github.io/wow-forever-kb/ai/item/10178.md) · Chest Cloth · req 53
+- [Mysticbloom Seed](https://gblaku.github.io/wow-forever-kb/ai/item/277910.md) · Trinket Miscellaneous · req 35
+- [Mythology of the Titans](https://gblaku.github.io/wow-forever-kb/ai/item/5536.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

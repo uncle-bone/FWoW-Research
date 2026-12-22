@@ -1,0 +1,150 @@
+# Item names starting with LA
+
+Name · slot/type · required level
+
+- [Lace Pants](https://gblaku.github.io/wow-forever-kb/ai/item/9600.md) · Legs Cloth · req -
+- [Laced Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1741.md) · Back Cloth · req 12
+- [Laced Mail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1738.md) · Waist Mail · req 14
+- [Laced Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/1739.md) · Feet Mail · req 15
+- [Laced Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1740.md) · Wrist Mail · req 11
+- [Laced Mail Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1742.md) · Hands Mail · req 13
+- [Laced Mail Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1743.md) · Legs Mail · req 14
+- [Laced Mail Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/1744.md) · Shoulder Mail · req 15
+- [Laced Mail Vest](https://gblaku.github.io/wow-forever-kb/ai/item/1745.md) · Chest Mail · req 11
+- [Laced Pumpkin](https://gblaku.github.io/wow-forever-kb/ai/item/3035.md) · Non-equippable Quest · req -
+- [Laden Dew Gland](https://gblaku.github.io/wow-forever-kb/ai/item/8428.md) · Non-equippable Quest · req -
+- [Ladimore Heirloom Ring](https://gblaku.github.io/wow-forever-kb/ai/item/270051.md) · Finger Miscellaneous · req -
+- [Lady Alizabeth's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/13002.md) · Neck Miscellaneous · req 54
+- [Lady Falther'ess' Finger](https://gblaku.github.io/wow-forever-kb/ai/item/23177.md) · Ranged Wand · req 36
+- [Lady Jaina Proudmoore's Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286288.md) · Non-equippable Junk · req -
+- [Lady Katrana Prestor's Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286290.md) · Non-equippable Junk · req -
+- [Lady Maye's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/14558.md) · Neck Miscellaneous · req 59
+- [Lady Sesspira's Key](https://gblaku.github.io/wow-forever-kb/ai/item/238345.md) · Non-equippable Quest · req 1
+- [Lady's Tear Moss](https://gblaku.github.io/wow-forever-kb/ai/item/265105.md) · Non-equippable Quest · req -
+- [Lagrave's Seal](https://gblaku.github.io/wow-forever-kb/ai/item/12038.md) · Finger Miscellaneous · req -
+- [Lahassa Essence](https://gblaku.github.io/wow-forever-kb/ai/item/9255.md) · Non-equippable Quest · req -
+- [Laird's Response](https://gblaku.github.io/wow-forever-kb/ai/item/16263.md) · Non-equippable Quest · req -
+- [Lake Creeper Moss](https://gblaku.github.io/wow-forever-kb/ai/item/3257.md) · Non-equippable Quest · req -
+- [Lake Skulker Moss](https://gblaku.github.io/wow-forever-kb/ai/item/3256.md) · Non-equippable Quest · req -
+- [Lakeshire Firefighter's Headband](https://gblaku.github.io/wow-forever-kb/ai/item/281675.md) · Head Cloth · req -
+- [Lakmaeran's Carcass](https://gblaku.github.io/wow-forever-kb/ai/item/21027.md) · Non-equippable Quest · req -
+- [Lambent Idol](https://gblaku.github.io/wow-forever-kb/ai/item/20868.md) · Non-equippable Quest · req -
+- [Lambent Scale Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3045.md) · Feet Mail · req 22
+- [Lambent Scale Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3212.md) · Wrist Mail · req 21
+- [Lambent Scale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/3049.md) · Chest Mail · req 22
+- [Lambent Scale Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4706.md) · Back Cloth · req 19
+- [Lambent Scale Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/4707.md) · Waist Mail · req 21
+- [Lambent Scale Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3047.md) · Hands Mail · req 22
+- [Lambent Scale Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/3048.md) · Legs Mail · req 21
+- [Lambent Scale Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/4705.md) · Shoulder Mail · req 22
+- [Lambent Scale Shield](https://gblaku.github.io/wow-forever-kb/ai/item/3656.md) · Shield Shield · req 22
+- [Laminated Recurve Bow](https://gblaku.github.io/wow-forever-kb/ai/item/2507.md) · Ranged Bow · req 11
+- [Laminated Scale Armor](https://gblaku.github.io/wow-forever-kb/ai/item/3999.md) · Chest Mail · req 49
+- [Laminated Scale Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3992.md) · Waist Mail · req 47
+- [Laminated Scale Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3993.md) · Feet Mail · req 48
+- [Laminated Scale Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3994.md) · Wrist Mail · req 53
+- [Laminated Scale Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/8752.md) · Head Mail · req 49
+- [Laminated Scale Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3995.md) · Back Cloth · req 52
+- [Laminated Scale Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3996.md) · Hands Mail · req 54
+- [Laminated Scale Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3997.md) · Legs Mail · req 51
+- [Laminated Scale Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/3998.md) · Shoulder Mail · req 50
+- [Lamora's Key](https://gblaku.github.io/wow-forever-kb/ai/item/268520.md) · Non-equippable Quest · req 1
+- [Lamora's Loot](https://gblaku.github.io/wow-forever-kb/ai/item/268506.md) · Non-equippable Quest · req 1
+- [Lancer Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6752.md) · Feet Leather · req -
+- [Landro Longshot's Copper Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286313.md) · Non-equippable Junk · req -
+- [Lapidis Tankard of Tidesippe](https://gblaku.github.io/wow-forever-kb/ai/item/4696.md) · Held In Off-hand Miscellaneous · req 54
+- [Laquered Wooden Plate Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/19117.md) · Legs Plate · req -
+- [Lar'korwi's Head](https://gblaku.github.io/wow-forever-kb/ai/item/11510.md) · Non-equippable Quest · req -
+- [Lard's Lunch](https://gblaku.github.io/wow-forever-kb/ai/item/19034.md) · Non-equippable Quest · req -
+- [Lard's Special Picnic Basket](https://gblaku.github.io/wow-forever-kb/ai/item/19035.md) · Non-equippable Junk · req -
+- [Large Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2491.md) · Two-Hand Two-Handed Axe · req 3
+- [Large Basilisk Tail](https://gblaku.github.io/wow-forever-kb/ai/item/4093.md) · Non-equippable Junk · req -
+- [Large Bat Fang](https://gblaku.github.io/wow-forever-kb/ai/item/11403.md) · Non-equippable Junk · req -
+- [Large Bear Bone](https://gblaku.github.io/wow-forever-kb/ai/item/11411.md) · Main Hand One-Handed Mace · req 23
+- [Large Bear Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/3170.md) · Non-equippable Junk · req -
+- [Large Blue Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21589.md) · Non-equippable Holiday · req -
+- [Large Blue Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21714.md) · Non-equippable Holiday · req -
+- [Large Blue Sack](https://gblaku.github.io/wow-forever-kb/ai/item/804.md) · Bag Bag · req -
+- [Large Boar Tusk](https://gblaku.github.io/wow-forever-kb/ai/item/2295.md) · Non-equippable Junk · req -
+- [Large Bore Blunderbuss](https://gblaku.github.io/wow-forever-kb/ai/item/3023.md) · Ranged Gun · req 16
+- [Large Brilliant Shard](https://gblaku.github.io/wow-forever-kb/ai/item/14344.md) · Non-equippable Enchanting · req -
+- [Large Brown Sack](https://gblaku.github.io/wow-forever-kb/ai/item/5576.md) · Bag Bag · req -
+- [Large Candle](https://gblaku.github.io/wow-forever-kb/ai/item/772.md) · Non-equippable Quest · req -
+- [Large Club](https://gblaku.github.io/wow-forever-kb/ai/item/2480.md) · Two-Hand Two-Handed Mace · req 1
+- [Large Cluster Rocket Recipes](https://gblaku.github.io/wow-forever-kb/ai/item/21743.md) · Non-equippable Other · req -
+- [Large Compass](https://gblaku.github.io/wow-forever-kb/ai/item/11104.md) · Non-equippable Quest · req -
+- [Large Copper Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/4370.md) · Non-equippable Explosives · req -
+- [Large Fang](https://gblaku.github.io/wow-forever-kb/ai/item/5637.md) · Non-equippable Other · req -
+- [Large Fin](https://gblaku.github.io/wow-forever-kb/ai/item/8508.md) · Non-equippable Junk · req -
+- [Large Flat Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/5118.md) · Non-equippable Junk · req -
+- [Large Glimmering Shard](https://gblaku.github.io/wow-forever-kb/ai/item/11084.md) · Non-equippable Enchanting · req -
+- [Large Glowing Shard](https://gblaku.github.io/wow-forever-kb/ai/item/11139.md) · Non-equippable Enchanting · req -
+- [Large Green Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21590.md) · Non-equippable Holiday · req -
+- [Large Green Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21716.md) · Non-equippable Holiday · req -
+- [Large Green Sack](https://gblaku.github.io/wow-forever-kb/ai/item/5575.md) · Bag Bag · req -
+- [Large Hoof](https://gblaku.github.io/wow-forever-kb/ai/item/5871.md) · Non-equippable Junk · req -
+- [Large Knapsack](https://gblaku.github.io/wow-forever-kb/ai/item/1725.md) · Bag Bag · req -
+- [Large Metal Shield](https://gblaku.github.io/wow-forever-kb/ai/item/2445.md) · Shield Shield · req 17
+- [Large Moneybag](https://gblaku.github.io/wow-forever-kb/ai/item/6754.md) · Bag Bag · req -
+- [Large Obsidian Shard](https://gblaku.github.io/wow-forever-kb/ai/item/22203.md) · Non-equippable Metal & Stone · req -
+- [Large Ogre Chain Armor](https://gblaku.github.io/wow-forever-kb/ai/item/914.md) · Chest Mail · req 25
+- [Large Opal](https://gblaku.github.io/wow-forever-kb/ai/item/12799.md) · Non-equippable Other · req -
+- [Large Purple Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21591.md) · Non-equippable Holiday · req -
+- [Large Purple Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21717.md) · Non-equippable Holiday · req -
+- [Large Radiant Shard](https://gblaku.github.io/wow-forever-kb/ai/item/11178.md) · Non-equippable Enchanting · req -
+- [Large Raw Mightfish](https://gblaku.github.io/wow-forever-kb/ai/item/13893.md) · Non-equippable Food & Drink · req 45
+- [Large Red Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21592.md) · Non-equippable Holiday · req -
+- [Large Red Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21718.md) · Non-equippable Holiday · req -
+- [Large Red Sack](https://gblaku.github.io/wow-forever-kb/ai/item/857.md) · Bag Bag · req -
+- [Large River Crocolisk Skin](https://gblaku.github.io/wow-forever-kb/ai/item/4053.md) · Non-equippable Quest · req -
+- [Large Rocket Recipes](https://gblaku.github.io/wow-forever-kb/ai/item/21742.md) · Non-equippable Other · req -
+- [Large Rope Net](https://gblaku.github.io/wow-forever-kb/ai/item/835.md) · Non-equippable Other · req 2
+- [Large Round Shield](https://gblaku.github.io/wow-forever-kb/ai/item/2129.md) · Shield Shield · req 1
+- [Large Rucksack](https://gblaku.github.io/wow-forever-kb/ai/item/933.md) · Bag Bag · req -
+- [Large Ruffled Feather](https://gblaku.github.io/wow-forever-kb/ai/item/8426.md) · Non-equippable Junk · req -
+- [Large Scorpid Claw](https://gblaku.github.io/wow-forever-kb/ai/item/19934.md) · Non-equippable Junk · req -
+- [Large Seaforium Charge](https://gblaku.github.io/wow-forever-kb/ai/item/4398.md) · Non-equippable Explosives · req -
+- [Large Slimy Bone](https://gblaku.github.io/wow-forever-kb/ai/item/3670.md) · Non-equippable Junk · req -
+- [Large Soran'ruk Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/6915.md) · Non-equippable Quest · req -
+- [Large Stone Mace](https://gblaku.github.io/wow-forever-kb/ai/item/2486.md) · Two-Hand Two-Handed Mace · req 1
+- [Large Stone Slab](https://gblaku.github.io/wow-forever-kb/ai/item/4627.md) · Non-equippable Quest · req -
+- [Large Throwing Knife](https://gblaku.github.io/wow-forever-kb/ai/item/3105.md) · Thrown Thrown · req 15
+- [Large Trophy Paw](https://gblaku.github.io/wow-forever-kb/ai/item/4584.md) · Non-equippable Junk · req -
+- [Large Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/1288.md) · Non-equippable Other · req -
+- [Large War Club](https://gblaku.github.io/wow-forever-kb/ai/item/3782.md) · Two-Hand Two-Handed Mace · req 30
+- [Large White Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21593.md) · Non-equippable Holiday · req -
+- [Large White Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21719.md) · Non-equippable Holiday · req -
+- [Large Wooden Shield](https://gblaku.github.io/wow-forever-kb/ai/item/1200.md) · Shield Shield · req 1
+- [Large Yellow Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21595.md) · Non-equippable Holiday · req -
+- [Large Yellow Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21720.md) · Non-equippable Holiday · req -
+- [Larvae of the Great Worm](https://gblaku.github.io/wow-forever-kb/ai/item/23557.md) · Ranged Gun · req 60
+- [Larval Acid](https://gblaku.github.io/wow-forever-kb/ai/item/18512.md) · Non-equippable Other · req -
+- [Lasher Root](https://gblaku.github.io/wow-forever-kb/ai/item/18224.md) · Non-equippable Junk · req -
+- [Lashwater Salve](https://gblaku.github.io/wow-forever-kb/ai/item/286069.md) · Non-equippable Quest · req 1
+- [Last Month's Mutton](https://gblaku.github.io/wow-forever-kb/ai/item/19292.md) · One-Hand One-Handed Mace · req 29
+- [Last Scrawlings of Edward Heartweaver](https://gblaku.github.io/wow-forever-kb/ai/item/251520.md) · Non-equippable Quest · req 15
+- [Last Week's Ration](https://gblaku.github.io/wow-forever-kb/ai/item/277518.md) · One-Hand One-Handed Mace · req 1
+- [Last Year's Mutton](https://gblaku.github.io/wow-forever-kb/ai/item/19293.md) · One-Hand One-Handed Mace · req 50
+- [Latched Belt](https://gblaku.github.io/wow-forever-kb/ai/item/2690.md) · Waist Mail · req -
+- [Laughing Sister's Hair](https://gblaku.github.io/wow-forever-kb/ai/item/7270.md) · Non-equippable Quest · req -
+- [Lava Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19149.md) · Waist Leather · req 60
+- [Lava Core](https://gblaku.github.io/wow-forever-kb/ai/item/17011.md) · Non-equippable Other · req -
+- [Lavacrest Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/11802.md) · Legs Plate · req 53
+- [Lavaforged Crucible](https://gblaku.github.io/wow-forever-kb/ai/item/267247.md) · Non-equippable Quest · req 1
+- [Lavaplate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/12111.md) · Hands Plate · req -
+- [Lavastone Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/22208.md) · Two-Hand Two-Handed Mace · req 53
+- [Lavawalker Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/13527.md) · Feet Plate · req 57
+- [Lavender Kodo](https://gblaku.github.io/wow-forever-kb/ai/item/277960.md) · Non-equippable Mount · req 40
+- [Lavender Mageweave Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/10054.md) · Shirt Miscellaneous · req -
+- [Lavishly Jeweled Ring](https://gblaku.github.io/wow-forever-kb/ai/item/1156.md) · Finger Miscellaneous · req 17
+- [Lawbringer Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16858.md) · Waist Plate · req 60
+- [Lawbringer Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16859.md) · Feet Plate · req 60
+- [Lawbringer Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16857.md) · Wrist Plate · req 60
+- [Lawbringer Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/16853.md) · Chest Plate · req 60
+- [Lawbringer Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16860.md) · Hands Plate · req 60
+- [Lawbringer Helm](https://gblaku.github.io/wow-forever-kb/ai/item/16854.md) · Head Plate · req 60
+- [Lawbringer Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/16855.md) · Legs Plate · req 60
+- [Lawbringer Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16856.md) · Shoulder Plate · req 60
+- [Layered Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/60.md) · Chest Leather · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

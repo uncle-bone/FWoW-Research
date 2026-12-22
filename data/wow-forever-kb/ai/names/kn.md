@@ -1,0 +1,119 @@
+# Item names starting with KN
+
+Name · slot/type · required level
+
+- [Knife Set](https://gblaku.github.io/wow-forever-kb/ai/item/206344.md) · Non-equippable Quest · req -
+- [Knife-Polishing Rag](https://gblaku.github.io/wow-forever-kb/ai/item/271740.md) · Wrist Cloth · req -
+- [Knight's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7458.md) · Feet Mail · req 32
+- [Knight's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7461.md) · Wrist Mail · req 31
+- [Knight's Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/7454.md) · Chest Mail · req 34
+- [Knight's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7460.md) · Back Cloth · req 29
+- [Knight's Colors](https://gblaku.github.io/wow-forever-kb/ai/item/15198.md) · Tabard Miscellaneous · req -
+- [Knight's Colors](https://gblaku.github.io/wow-forever-kb/ai/item/272695.md) · Tabard Miscellaneous · req -
+- [Knight's Crest](https://gblaku.github.io/wow-forever-kb/ai/item/7465.md) · Shield Shield · req 34
+- [Knight's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/7457.md) · Hands Mail · req 32
+- [Knight's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/7462.md) · Waist Mail · req 32
+- [Knight's Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/7456.md) · Head Mail · req 33
+- [Knight's Lance](https://gblaku.github.io/wow-forever-kb/ai/item/281296.md) · Two-Hand Polearm · req -
+- [Knight's Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/7455.md) · Legs Mail · req 34
+- [Knight's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/7459.md) · Shoulder Mail · req 33
+- [Knight's Seal of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/236357.md) · Non-equippable Junk · req -
+- [Knight's Seal of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/236382.md) · Non-equippable Junk · req -
+- [Knight's Seal of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/236393.md) · Non-equippable Junk · req -
+- [Knight-Captain's Chain Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/16402.md) · Wrist Mail · req 55
+- [Knight-Captain's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/16400.md) · Waist Mail · req 55
+- [Knight-Captain's Chain Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/16425.md) · Chest Mail · req 58
+- [Knight-Captain's Chain Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/23292.md) · Chest Mail · req 60
+- [Knight-Captain's Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16426.md) · Legs Mail · req 58
+- [Knight-Captain's Chain Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/23293.md) · Legs Mail · req 60
+- [Knight-Captain's Dragonhide Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/16395.md) · Wrist Leather · req 55
+- [Knight-Captain's Dragonhide Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/23294.md) · Chest Leather · req 60
+- [Knight-Captain's Dragonhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/16399.md) · Waist Leather · req 55
+- [Knight-Captain's Dragonhide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16422.md) · Legs Leather · req 58
+- [Knight-Captain's Dragonhide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/23295.md) · Legs Leather · req 60
+- [Knight-Captain's Dragonhide Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/16421.md) · Chest Leather · req 58
+- [Knight-Captain's Dreadweave Belt](https://gblaku.github.io/wow-forever-kb/ai/item/17565.md) · Waist Cloth · req 55
+- [Knight-Captain's Dreadweave Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/17563.md) · Wrist Cloth · req 55
+- [Knight-Captain's Dreadweave Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/17567.md) · Legs Cloth · req 58
+- [Knight-Captain's Dreadweave Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/23296.md) · Legs Cloth · req 60
+- [Knight-Captain's Dreadweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/17568.md) · Chest Cloth · req 58
+- [Knight-Captain's Dreadweave Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/23297.md) · Chest Cloth · req 60
+- [Knight-Captain's Lamellar Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/16412.md) · Wrist Plate · req 55
+- [Knight-Captain's Lamellar Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/16433.md) · Chest Plate · req 58
+- [Knight-Captain's Lamellar Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/23272.md) · Chest Plate · req 60
+- [Knight-Captain's Lamellar Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/16411.md) · Waist Plate · req 55
+- [Knight-Captain's Lamellar Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16435.md) · Legs Plate · req 58
+- [Knight-Captain's Lamellar Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/23273.md) · Legs Plate · req 60
+- [Knight-Captain's Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/16417.md) · Chest Leather · req 58
+- [Knight-Captain's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16398.md) · Waist Leather · req 55
+- [Knight-Captain's Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16394.md) · Wrist Leather · req 55
+- [Knight-Captain's Leather Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/23298.md) · Chest Leather · req 60
+- [Knight-Captain's Leather Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/16419.md) · Legs Leather · req 58
+- [Knight-Captain's Leather Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/23299.md) · Legs Leather · req 60
+- [Knight-Captain's Plate Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/16430.md) · Chest Plate · req 58
+- [Knight-Captain's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/16407.md) · Waist Plate · req 55
+- [Knight-Captain's Plate Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/23300.md) · Chest Plate · req 60
+- [Knight-Captain's Plate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16431.md) · Legs Plate · req 58
+- [Knight-Captain's Plate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/23301.md) · Legs Plate · req 60
+- [Knight-Captain's Plate Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/16404.md) · Wrist Plate · req 55
+- [Knight-Captain's Satin Cord](https://gblaku.github.io/wow-forever-kb/ai/item/17597.md) · Waist Cloth · req 55
+- [Knight-Captain's Satin Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/17595.md) · Wrist Cloth · req 55
+- [Knight-Captain's Satin Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/17599.md) · Legs Cloth · req 58
+- [Knight-Captain's Satin Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/23302.md) · Legs Cloth · req 60
+- [Knight-Captain's Satin Robes](https://gblaku.github.io/wow-forever-kb/ai/item/17600.md) · Chest Cloth · req 58
+- [Knight-Captain's Satin Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/23303.md) · Chest Cloth · req 60
+- [Knight-Captain's Silk Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/16370.md) · Wrist Cloth · req 55
+- [Knight-Captain's Silk Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16414.md) · Legs Cloth · req 58
+- [Knight-Captain's Silk Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/23304.md) · Legs Cloth · req 60
+- [Knight-Captain's Silk Raiment](https://gblaku.github.io/wow-forever-kb/ai/item/16413.md) · Chest Cloth · req 58
+- [Knight-Captain's Silk Sash](https://gblaku.github.io/wow-forever-kb/ai/item/16367.md) · Waist Cloth · req 55
+- [Knight-Captain's Silk Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/23305.md) · Chest Cloth · req 60
+- [Knight-Lieutenant's Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16401.md) · Feet Mail · req 58
+- [Knight-Lieutenant's Chain Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16403.md) · Hands Mail · req 58
+- [Knight-Lieutenant's Chain Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/23278.md) · Feet Mail · req 60
+- [Knight-Lieutenant's Chain Vices](https://gblaku.github.io/wow-forever-kb/ai/item/23279.md) · Hands Mail · req 60
+- [Knight-Lieutenant's Dragonhide Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/16393.md) · Feet Leather · req 58
+- [Knight-Lieutenant's Dragonhide Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16397.md) · Hands Leather · req 58
+- [Knight-Lieutenant's Dragonhide Grips](https://gblaku.github.io/wow-forever-kb/ai/item/23280.md) · Hands Leather · req 60
+- [Knight-Lieutenant's Dragonhide Treads](https://gblaku.github.io/wow-forever-kb/ai/item/23281.md) · Feet Leather · req 60
+- [Knight-Lieutenant's Dreadweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/17562.md) · Feet Cloth · req 58
+- [Knight-Lieutenant's Dreadweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/17564.md) · Hands Cloth · req 58
+- [Knight-Lieutenant's Dreadweave Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/23282.md) · Hands Cloth · req 60
+- [Knight-Lieutenant's Dreadweave Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/23283.md) · Feet Cloth · req 60
+- [Knight-Lieutenant's Lamellar Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16410.md) · Hands Plate · req 58
+- [Knight-Lieutenant's Lamellar Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/23274.md) · Hands Plate · req 60
+- [Knight-Lieutenant's Lamellar Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/16409.md) · Feet Plate · req 58
+- [Knight-Lieutenant's Lamellar Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/23275.md) · Feet Plate · req 60
+- [Knight-Lieutenant's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16392.md) · Feet Leather · req 58
+- [Knight-Lieutenant's Leather Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16396.md) · Hands Leather · req 58
+- [Knight-Lieutenant's Leather Grips](https://gblaku.github.io/wow-forever-kb/ai/item/23284.md) · Hands Leather · req 60
+- [Knight-Lieutenant's Leather Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/23285.md) · Feet Leather · req 60
+- [Knight-Lieutenant's Plate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16405.md) · Feet Plate · req 58
+- [Knight-Lieutenant's Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16406.md) · Hands Plate · req 58
+- [Knight-Lieutenant's Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/23286.md) · Hands Plate · req 60
+- [Knight-Lieutenant's Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/23287.md) · Feet Plate · req 60
+- [Knight-Lieutenant's Satin Boots](https://gblaku.github.io/wow-forever-kb/ai/item/17594.md) · Feet Cloth · req 58
+- [Knight-Lieutenant's Satin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/17596.md) · Hands Cloth · req 58
+- [Knight-Lieutenant's Satin Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/23288.md) · Hands Cloth · req 60
+- [Knight-Lieutenant's Satin Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/23289.md) · Feet Cloth · req 60
+- [Knight-Lieutenant's Silk Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16369.md) · Feet Cloth · req 58
+- [Knight-Lieutenant's Silk Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16391.md) · Hands Cloth · req 58
+- [Knight-Lieutenant's Silk Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/23290.md) · Hands Cloth · req 60
+- [Knight-Lieutenant's Silk Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/23291.md) · Feet Cloth · req 60
+- [Knight-Lieutenant's Steed](https://gblaku.github.io/wow-forever-kb/ai/item/16338.md) · Non-equippable Junk · req 40
+- [Knightly Longsword](https://gblaku.github.io/wow-forever-kb/ai/item/864.md) · One-Hand One-Handed Sword · req 33
+- [Knitted Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3602.md) · Waist Cloth · req 5
+- [Knitted Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3603.md) · Wrist Cloth · req 5
+- [Knitted Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/793.md) · Hands Cloth · req 5
+- [Knitted Pants](https://gblaku.github.io/wow-forever-kb/ai/item/794.md) · Legs Cloth · req 5
+- [Knitted Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/792.md) · Feet Cloth · req 5
+- [Knitted Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/795.md) · Chest Cloth · req 5
+- [Knowledge: Dalaran Wizard Disguise](https://gblaku.github.io/wow-forever-kb/ai/item/5130.md) · Non-equippable Book · req 13
+- [Knowledge: Dark Iron Dwarf Disguise](https://gblaku.github.io/wow-forever-kb/ai/item/5129.md) · Non-equippable Book · req 22
+- [Knowledge: Defias Disguise](https://gblaku.github.io/wow-forever-kb/ai/item/5126.md) · Non-equippable Book · req 13
+- [Knowledge: South Seas Pirate Disguise](https://gblaku.github.io/wow-forever-kb/ai/item/5127.md) · Non-equippable Book · req 13
+- [Knowledge: Stonesplinter Disguise](https://gblaku.github.io/wow-forever-kb/ai/item/5131.md) · Non-equippable Book · req 13
+- [Knowledge: Syndicate Disguise](https://gblaku.github.io/wow-forever-kb/ai/item/5132.md) · Non-equippable Book · req 22
+- [Knucklebound Thimble](https://gblaku.github.io/wow-forever-kb/ai/item/276899.md) · Finger Miscellaneous · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

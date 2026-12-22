@@ -1,0 +1,54 @@
+# Item names starting with BI
+
+Name · slot/type · required level
+
+- [Big Bad Basher](https://gblaku.github.io/wow-forever-kb/ai/item/276887.md) · Two-Hand Two-Handed Mace · req 1
+- [Big Bad Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/9476.md) · Shoulder Plate · req 45
+- [Big Bag o' Gold](https://gblaku.github.io/wow-forever-kb/ai/item/243299.md) · Non-equippable Junk · req -
+- [Big Bag of Enchantment](https://gblaku.github.io/wow-forever-kb/ai/item/22249.md) · Bag Enchanting Bag · req -
+- [Big Ball o' Bait](https://gblaku.github.io/wow-forever-kb/ai/item/268647.md) · Non-equippable Quest · req 1
+- [Big Bauble Bag](https://gblaku.github.io/wow-forever-kb/ai/item/294110.md) · Bag Bag · req -
+- [Big Bear Meat](https://gblaku.github.io/wow-forever-kb/ai/item/3730.md) · Non-equippable Cooking · req -
+- [Big Bear Steak](https://gblaku.github.io/wow-forever-kb/ai/item/3726.md) · Non-equippable Food & Drink · req 5
+- [Big Black Mace](https://gblaku.github.io/wow-forever-kb/ai/item/7945.md) · One-Hand One-Handed Mace · req 41
+- [Big Bronze Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/4380.md) · Non-equippable Explosives · req -
+- [Big Bronze Knife](https://gblaku.github.io/wow-forever-kb/ai/item/3848.md) · One-Hand Dagger · req 15
+- [Big Iron Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/4394.md) · Non-equippable Explosives · req -
+- [Big Iron Fishing Pole](https://gblaku.github.io/wow-forever-kb/ai/item/6367.md) · Two-Hand Fishing Pole · req 25
+- [Big Stick](https://gblaku.github.io/wow-forever-kb/ai/item/12251.md) · Two-Hand Staff · req 32
+- [Big Voodoo Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/8216.md) · Back Cloth · req 43
+- [Big Voodoo Mask](https://gblaku.github.io/wow-forever-kb/ai/item/8201.md) · Head Leather · req 39
+- [Big Voodoo Pants](https://gblaku.github.io/wow-forever-kb/ai/item/8202.md) · Legs Leather · req 42
+- [Big Voodoo Robe](https://gblaku.github.io/wow-forever-kb/ai/item/8200.md) · Chest Leather · req 38
+- [Big Will's Ear](https://gblaku.github.io/wow-forever-kb/ai/item/6927.md) · Non-equippable Other · req -
+- [Big-mouth Clam](https://gblaku.github.io/wow-forever-kb/ai/item/7973.md) · Non-equippable Other · req -
+- [Bijou's Belongings](https://gblaku.github.io/wow-forever-kb/ai/item/12345.md) · Non-equippable Quest · req -
+- [Bijou's Information](https://gblaku.github.io/wow-forever-kb/ai/item/12770.md) · Non-equippable Quest · req -
+- [Bijou's Reconnaissance Report](https://gblaku.github.io/wow-forever-kb/ai/item/12652.md) · Non-equippable Quest · req -
+- [Bile-Covered Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/21682.md) · Hands Leather · req 60
+- [Bile-etched Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/18384.md) · Shoulder Plate · req 57
+- [Bileblister Boots](https://gblaku.github.io/wow-forever-kb/ai/item/275612.md) · Feet Leather · req 53
+- [Bileblister Claws](https://gblaku.github.io/wow-forever-kb/ai/item/275610.md) · Hands Leather · req 53
+- [Bileblister Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/275611.md) · Waist Leather · req 53
+- [Billy Club](https://gblaku.github.io/wow-forever-kb/ai/item/4563.md) · Main Hand One-Handed Mace · req 4
+- [Binding Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/5275.md) · Waist Leather · req -
+- [Bindings of Elements](https://gblaku.github.io/wow-forever-kb/ai/item/16671.md) · Wrist Mail · req 52
+- [Bindings of Faith](https://gblaku.github.io/wow-forever-kb/ai/item/22519.md) · Wrist Cloth · req 60
+- [Bindings of The Five Thunders](https://gblaku.github.io/wow-forever-kb/ai/item/22095.md) · Wrist Mail · req -
+- [Bindings of the Windseeker](https://gblaku.github.io/wow-forever-kb/ai/item/18563.md) · Non-equippable Junk · req -
+- [Bindings of the Windseeker](https://gblaku.github.io/wow-forever-kb/ai/item/18564.md) · Non-equippable Junk · req -
+- [Bindings of Transcendence](https://gblaku.github.io/wow-forever-kb/ai/item/16926.md) · Wrist Cloth · req 60
+- [Bingles' Blastencapper](https://gblaku.github.io/wow-forever-kb/ai/item/7376.md) · Non-equippable Quest · req -
+- [Bingles' Cog Inverter](https://gblaku.github.io/wow-forever-kb/ai/item/7347.md) · Non-equippable Quest · req -
+- [Bingles' Flying Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/12522.md) · Hands Leather · req -
+- [Bingles' Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/7346.md) · Non-equippable Quest · req -
+- [Bingles' Screwdriver](https://gblaku.github.io/wow-forever-kb/ai/item/7345.md) · Non-equippable Quest · req -
+- [Bingles' Wrench](https://gblaku.github.io/wow-forever-kb/ai/item/7343.md) · Non-equippable Quest · req -
+- [Birchwood Maul](https://gblaku.github.io/wow-forever-kb/ai/item/4570.md) · Two-Hand Two-Handed Mace · req 10
+- [Bird Whistle](https://gblaku.github.io/wow-forever-kb/ai/item/232324.md) · Non-equippable Key · req -
+- [Bird Whistle](https://gblaku.github.io/wow-forever-kb/ai/item/241190.md) · Non-equippable Junk · req 1
+- [Bite of Serra'kis](https://gblaku.github.io/wow-forever-kb/ai/item/6904.md) · One-Hand Dagger · req 23
+- [Bitter Baitling](https://gblaku.github.io/wow-forever-kb/ai/item/276275.md) · Non-equippable Pet · req 1
+- [Biznicks 247x128 Accurascope](https://gblaku.github.io/wow-forever-kb/ai/item/18283.md) · Non-equippable Device · req 50
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,97 @@
+# Item names starting with BRO
+
+Name · slot/type · required level
+
+- [Broad Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2479.md) · Two-Hand Two-Handed Axe · req 1
+- [Broad Bladed Knife](https://gblaku.github.io/wow-forever-kb/ai/item/12247.md) · One-Hand Dagger · req 27
+- [Broad Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/3781.md) · Two-Hand Two-Handed Sword · req 29
+- [Broadsword](https://gblaku.github.io/wow-forever-kb/ai/item/2520.md) · Main Hand One-Handed Sword · req 31
+- [Brocade Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3378.md) · Waist Cloth · req 16
+- [Brocade Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3379.md) · Wrist Cloth · req 17
+- [Brocade Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1774.md) · Back Cloth · req 19
+- [Brocade Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1775.md) · Hands Cloth · req 20
+- [Brocade Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1776.md) · Legs Cloth · req 16
+- [Brocade Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/1772.md) · Feet Cloth · req 18
+- [Brocade Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/1777.md) · Shoulder Cloth · req 17
+- [Brocade Vest](https://gblaku.github.io/wow-forever-kb/ai/item/1778.md) · Chest Cloth · req 18
+- [Brock's List](https://gblaku.github.io/wow-forever-kb/ai/item/16310.md) · Non-equippable Quest · req -
+- [Brog's Friendship Bracelet](https://gblaku.github.io/wow-forever-kb/ai/item/281272.md) · Wrist Mail · req -
+- [Broken and Battered Samophlange](https://gblaku.github.io/wow-forever-kb/ai/item/11146.md) · Non-equippable Quest · req -
+- [Broken Antler](https://gblaku.github.io/wow-forever-kb/ai/item/5566.md) · Non-equippable Junk · req -
+- [Broken Armor of Ana'thek](https://gblaku.github.io/wow-forever-kb/ai/item/3909.md) · Non-equippable Quest · req -
+- [Broken Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/3673.md) · Non-equippable Junk · req -
+- [Broken Basilisk Teeth](https://gblaku.github.io/wow-forever-kb/ai/item/11384.md) · Non-equippable Junk · req -
+- [Broken Bat Fang](https://gblaku.github.io/wow-forever-kb/ai/item/11390.md) · Non-equippable Junk · req -
+- [Broken Binding Bracer](https://gblaku.github.io/wow-forever-kb/ai/item/6439.md) · Non-equippable Junk · req -
+- [Broken Blade of Heroes](https://gblaku.github.io/wow-forever-kb/ai/item/9719.md) · Non-equippable Other · req -
+- [Broken Bloodstained Bow](https://gblaku.github.io/wow-forever-kb/ai/item/4878.md) · Non-equippable Junk · req -
+- [Broken Boar Tusk](https://gblaku.github.io/wow-forever-kb/ai/item/3171.md) · Non-equippable Junk · req -
+- [Broken Bone Trident](https://gblaku.github.io/wow-forever-kb/ai/item/286010.md) · Non-equippable Quest · req 1
+- [Broken Cog](https://gblaku.github.io/wow-forever-kb/ai/item/813.md) · Non-equippable Junk · req -
+- [Broken Cultist Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/273876.md) · Hands Cloth · req -
+- [Broken Dart Trap](https://gblaku.github.io/wow-forever-kb/ai/item/258773.md) · Non-equippable Quest · req -
+- [Broken Dragonmaw Shinbone](https://gblaku.github.io/wow-forever-kb/ai/item/7135.md) · Non-equippable Quest · req -
+- [Broken Electro-lantern](https://gblaku.github.io/wow-forever-kb/ai/item/1630.md) · Non-equippable Junk · req -
+- [Broken Elemental Bracer](https://gblaku.github.io/wow-forever-kb/ai/item/5446.md) · Non-equippable Junk · req -
+- [Broken Fang](https://gblaku.github.io/wow-forever-kb/ai/item/7073.md) · Non-equippable Junk · req -
+- [Broken Frond of Celastrus](https://gblaku.github.io/wow-forever-kb/ai/item/282028.md) · Non-equippable Quest · req -
+- [Broken Geode Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/220914.md) · Non-equippable Junk · req 1
+- [Broken Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/215441.md) · Non-equippable Quest · req -
+- [Broken I.W.I.N. Button](https://gblaku.github.io/wow-forever-kb/ai/item/18230.md) · Non-equippable Junk · req -
+- [Broken Lock](https://gblaku.github.io/wow-forever-kb/ai/item/16747.md) · Non-equippable Junk · req -
+- [Broken Mirror](https://gblaku.github.io/wow-forever-kb/ai/item/5376.md) · Non-equippable Junk · req -
+- [Broken Obsidian Club](https://gblaku.github.io/wow-forever-kb/ai/item/9335.md) · Non-equippable Junk · req -
+- [Broken Samophlange](https://gblaku.github.io/wow-forever-kb/ai/item/11142.md) · Non-equippable Quest · req -
+- [Broken Scorpid Leg](https://gblaku.github.io/wow-forever-kb/ai/item/4867.md) · Non-equippable Junk · req -
+- [Broken Silithid Chitin](https://gblaku.github.io/wow-forever-kb/ai/item/20499.md) · Non-equippable Junk · req -
+- [Broken Spear](https://gblaku.github.io/wow-forever-kb/ai/item/4880.md) · Non-equippable Junk · req -
+- [Broken Sprite Darter Egg](https://gblaku.github.io/wow-forever-kb/ai/item/11111.md) · Non-equippable Quest · req -
+- [Broken Staff](https://gblaku.github.io/wow-forever-kb/ai/item/268507.md) · Non-equippable Quest · req -
+- [Broken Staff of Incinerator Gar'im](https://gblaku.github.io/wow-forever-kb/ai/item/271872.md) · Non-equippable Quest · req -
+- [Broken Tears](https://gblaku.github.io/wow-forever-kb/ai/item/6083.md) · Non-equippable Quest · req -
+- [Broken Tools](https://gblaku.github.io/wow-forever-kb/ai/item/4703.md) · Non-equippable Quest · req -
+- [Broken Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/1222.md) · Non-equippable Junk · req -
+- [Broken Wand](https://gblaku.github.io/wow-forever-kb/ai/item/3769.md) · Non-equippable Junk · req -
+- [Broken Wand](https://gblaku.github.io/wow-forever-kb/ai/item/243065.md) · Non-equippable Junk · req -
+- [Broken Weapon](https://gblaku.github.io/wow-forever-kb/ai/item/20763.md) · Non-equippable Junk · req -
+- [Broken Wine Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/6651.md) · One-Hand One-Handed Mace · req 7
+- [Broken Wishbone](https://gblaku.github.io/wow-forever-kb/ai/item/5115.md) · Non-equippable Junk · req -
+- [Broken Woodpaw Staff](https://gblaku.github.io/wow-forever-kb/ai/item/221975.md) · Non-equippable Junk · req -
+- [Bronze Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2849.md) · One-Hand One-Handed Axe · req 18
+- [Bronze Bar](https://gblaku.github.io/wow-forever-kb/ai/item/2841.md) · Non-equippable Metal & Stone · req -
+- [Bronze Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/7958.md) · Two-Hand Two-Handed Axe · req 22
+- [Bronze Dory](https://gblaku.github.io/wow-forever-kb/ai/item/250603.md) · Two-Hand Polearm · req 20
+- [Bronze Feather](https://gblaku.github.io/wow-forever-kb/ai/item/4753.md) · Non-equippable Quest · req -
+- [Bronze Framework](https://gblaku.github.io/wow-forever-kb/ai/item/4382.md) · Non-equippable Parts · req -
+- [Bronze Greatsword](https://gblaku.github.io/wow-forever-kb/ai/item/7957.md) · Two-Hand Two-Handed Sword · req 21
+- [Bronze Hakkari Bijou](https://gblaku.github.io/wow-forever-kb/ai/item/19713.md) · Non-equippable Quest · req 58
+- [Bronze Lotterybox](https://gblaku.github.io/wow-forever-kb/ai/item/8502.md) · Non-equippable Junk · req -
+- [Bronze Mace](https://gblaku.github.io/wow-forever-kb/ai/item/2848.md) · One-Hand One-Handed Mace · req 17
+- [Bronze Scale Curiass](https://gblaku.github.io/wow-forever-kb/ai/item/3479.md) · Chest Mail · req 18
+- [Bronze Scarab](https://gblaku.github.io/wow-forever-kb/ai/item/20861.md) · Non-equippable Quest · req -
+- [Bronze Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/2850.md) · One-Hand One-Handed Sword · req 19
+- [Bronze Tube](https://gblaku.github.io/wow-forever-kb/ai/item/4371.md) · Non-equippable Parts · req -
+- [Bronze Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/7956.md) · Two-Hand Two-Handed Mace · req 20
+- [Bronzebeard Wedding Contract](https://gblaku.github.io/wow-forever-kb/ai/item/272019.md) · Non-equippable Quest · req -
+- [Brooch of the Wardens](https://gblaku.github.io/wow-forever-kb/ai/item/277136.md) · Non-equippable Key · req -
+- [Brood Mother Carapace](https://gblaku.github.io/wow-forever-kb/ai/item/3000.md) · Chest Leather · req 5
+- [Broodling Essence](https://gblaku.github.io/wow-forever-kb/ai/item/12283.md) · Non-equippable Quest · req -
+- [Broodwatcher's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/275620.md) · Waist Mail · req 53
+- [Broodwatcher's Clenchers](https://gblaku.github.io/wow-forever-kb/ai/item/275619.md) · Hands Mail · req 53
+- [Broodwatcher's Treaders](https://gblaku.github.io/wow-forever-kb/ai/item/275621.md) · Feet Mail · req 53
+- [Brother's Half-Key](https://gblaku.github.io/wow-forever-kb/ai/item/210212.md) · Non-equippable Key · req -
+- [Brown Ground Squirrel Whistle](https://gblaku.github.io/wow-forever-kb/ai/item/280794.md) · Non-equippable Pet · req -
+- [Brown Horse Bridle](https://gblaku.github.io/wow-forever-kb/ai/item/5656.md) · Non-equippable Mount · req 40
+- [Brown Horse Summoning](https://gblaku.github.io/wow-forever-kb/ai/item/875.md) · Non-equippable Junk · req 1
+- [Brown Kodo](https://gblaku.github.io/wow-forever-kb/ai/item/15290.md) · Non-equippable Mount · req 40
+- [Brown Leather Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/4498.md) · Bag Bag · req -
+- [Brown Linen Pants](https://gblaku.github.io/wow-forever-kb/ai/item/4343.md) · Legs Cloth · req 5
+- [Brown Linen Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6238.md) · Chest Cloth · req 5
+- [Brown Linen Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/4344.md) · Shirt Miscellaneous · req -
+- [Brown Linen Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2568.md) · Chest Cloth · req 3
+- [Brown Ram](https://gblaku.github.io/wow-forever-kb/ai/item/5872.md) · Non-equippable Mount · req 40
+- [Brown Skeletal Horse](https://gblaku.github.io/wow-forever-kb/ai/item/13333.md) · Non-equippable Mount · req 40
+- [Brown Snake](https://gblaku.github.io/wow-forever-kb/ai/item/10361.md) · Non-equippable Pet · req -
+- [Brownell's Blue Striped Racer](https://gblaku.github.io/wow-forever-kb/ai/item/19803.md) · Non-equippable Junk · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

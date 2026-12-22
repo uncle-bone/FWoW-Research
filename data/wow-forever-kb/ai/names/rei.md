@@ -1,0 +1,52 @@
+# Item names starting with REI
+
+Name · slot/type · required level
+
+- [Reinforced Bow](https://gblaku.github.io/wow-forever-kb/ai/item/3026.md) · Ranged Bow · req 16
+- [Reinforced Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/3817.md) · Shield Shield · req 28
+- [Reinforced Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1754.md) · Waist Mail · req 21
+- [Reinforced Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/1755.md) · Feet Mail · req 22
+- [Reinforced Chain Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1756.md) · Wrist Mail · req 23
+- [Reinforced Chain Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1757.md) · Back Cloth · req 24
+- [Reinforced Chain Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1758.md) · Hands Mail · req 25
+- [Reinforced Chain Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1759.md) · Legs Mail · req 21
+- [Reinforced Chain Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/1760.md) · Shoulder Mail · req 22
+- [Reinforced Chain Vest](https://gblaku.github.io/wow-forever-kb/ai/item/1761.md) · Chest Mail · req 23
+- [Reinforced Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/2471.md) · Waist Leather · req 45
+- [Reinforced Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2473.md) · Feet Leather · req 45
+- [Reinforced Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/2474.md) · Wrist Leather · req 45
+- [Reinforced Leather Cap](https://gblaku.github.io/wow-forever-kb/ai/item/3893.md) · Head Leather · req 45
+- [Reinforced Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2475.md) · Hands Leather · req 45
+- [Reinforced Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2472.md) · Legs Leather · req 45
+- [Reinforced Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2470.md) · Chest Leather · req 45
+- [Reinforced Linen Cape](https://gblaku.github.io/wow-forever-kb/ai/item/2580.md) · Back Cloth · req 7
+- [Reinforced Locked Chest](https://gblaku.github.io/wow-forever-kb/ai/item/13918.md) · Non-equippable Junk · req -
+- [Reinforced Steel Lockbox](https://gblaku.github.io/wow-forever-kb/ai/item/4638.md) · Non-equippable Junk · req -
+- [Reinforced Targe](https://gblaku.github.io/wow-forever-kb/ai/item/2442.md) · Shield Shield · req 22
+- [Reinforced Targe](https://gblaku.github.io/wow-forever-kb/ai/item/17192.md) · Shield Shield · req 19
+- [Reinforced Woolen Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/4315.md) · Shoulder Cloth · req 19
+- [Reins of the Bengal Tiger](https://gblaku.github.io/wow-forever-kb/ai/item/8630.md) · Non-equippable Junk · req 40
+- [Reins of the Black War Tiger](https://gblaku.github.io/wow-forever-kb/ai/item/18242.md) · Non-equippable Mount · req 40
+- [Reins of the Frostsaber](https://gblaku.github.io/wow-forever-kb/ai/item/12302.md) · Non-equippable Mount · req 60
+- [Reins of the Golden Sabercat](https://gblaku.github.io/wow-forever-kb/ai/item/12327.md) · Non-equippable Mount · req 40
+- [Reins of the Leopard](https://gblaku.github.io/wow-forever-kb/ai/item/8633.md) · Non-equippable Junk · req 40
+- [Reins of the Night saber](https://gblaku.github.io/wow-forever-kb/ai/item/8627.md) · Non-equippable Junk · req 40
+- [Reins of the Nightsaber](https://gblaku.github.io/wow-forever-kb/ai/item/12303.md) · Non-equippable Mount · req 60
+- [Reins of the Pack Kodo](https://gblaku.github.io/wow-forever-kb/ai/item/262766.md) · Non-equippable Mount · req 60
+- [Reins of the Primal Leopard](https://gblaku.github.io/wow-forever-kb/ai/item/12325.md) · Non-equippable Mount · req 40
+- [Reins of the Spectral Bear](https://gblaku.github.io/wow-forever-kb/ai/item/277718.md) · Non-equippable Mount · req 60
+- [Reins of the Spotted Frostsaber](https://gblaku.github.io/wow-forever-kb/ai/item/8632.md) · Non-equippable Mount · req 40
+- [Reins of the Spotted Nightsaber](https://gblaku.github.io/wow-forever-kb/ai/item/8628.md) · Non-equippable Junk · req 40
+- [Reins of the Striped Dawnsaber](https://gblaku.github.io/wow-forever-kb/ai/item/274706.md) · Non-equippable Mount · req 40
+- [Reins of the Striped Frostsaber](https://gblaku.github.io/wow-forever-kb/ai/item/8631.md) · Non-equippable Mount · req 40
+- [Reins of the Striped Nightsaber](https://gblaku.github.io/wow-forever-kb/ai/item/8629.md) · Non-equippable Mount · req 40
+- [Reins of the Swift Dawnsaber](https://gblaku.github.io/wow-forever-kb/ai/item/18768.md) · Non-equippable Mount · req 60
+- [Reins of the Swift Frostsaber](https://gblaku.github.io/wow-forever-kb/ai/item/18766.md) · Non-equippable Mount · req 60
+- [Reins of the Swift Mistsaber](https://gblaku.github.io/wow-forever-kb/ai/item/18767.md) · Non-equippable Mount · req 60
+- [Reins of the Swift Spectral Tiger](https://gblaku.github.io/wow-forever-kb/ai/item/234465.md) · Non-equippable Junk · req 60
+- [Reins of the Swift Stormsaber](https://gblaku.github.io/wow-forever-kb/ai/item/18902.md) · Non-equippable Mount · req 60
+- [Reins of the Tawny Sabercat](https://gblaku.github.io/wow-forever-kb/ai/item/12326.md) · Non-equippable Mount · req 40
+- [Reins of the Winterspring Frostsaber](https://gblaku.github.io/wow-forever-kb/ai/item/13086.md) · Non-equippable Mount · req 60
+- [Reiver Claws](https://gblaku.github.io/wow-forever-kb/ai/item/13162.md) · Hands Plate · req 56
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

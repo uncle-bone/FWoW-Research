@@ -1,0 +1,131 @@
+# Item names starting with SU
+
+Name · slot/type · required level
+
+- [Subdued Dragon's Fang](https://gblaku.github.io/wow-forever-kb/ai/item/281314.md) · One-Hand Dagger · req -
+- [Sublime Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/18497.md) · Wrist Cloth · req 55
+- [Substandard Belt Chain](https://gblaku.github.io/wow-forever-kb/ai/item/274757.md) · Waist Mail · req 50
+- [Subterranean Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14149.md) · Back Cloth · req 13
+- [Succubus Summoning Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/6623.md) · Non-equippable Quest · req -
+- [Succulent Pork Ribs](https://gblaku.github.io/wow-forever-kb/ai/item/2685.md) · Non-equippable Food & Drink · req 15
+- [Sul'thraze the Lasher](https://gblaku.github.io/wow-forever-kb/ai/item/9372.md) · Two-Hand Two-Handed Sword · req 50
+- [Sulfuras, Hand of Ragnaros](https://gblaku.github.io/wow-forever-kb/ai/item/17182.md) · Two-Hand Two-Handed Mace · req 60
+- [Sulfuras, Hand of Ragnaros](https://gblaku.github.io/wow-forever-kb/ai/item/289295.md) · Two-Hand Two-Handed Mace · req 1
+- [Sulfuric Acid](https://gblaku.github.io/wow-forever-kb/ai/item/249410.md) · Non-equippable Other · req -
+- [Sulfuron Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/17193.md) · Two-Hand Two-Handed Mace · req 60
+- [Sulfuron Ingot](https://gblaku.github.io/wow-forever-kb/ai/item/17203.md) · Non-equippable Metal & Stone · req -
+- [Sulfurous Icon](https://gblaku.github.io/wow-forever-kb/ai/item/206388.md) · Relic Totem · req 1
+- [Sully Balloo's Letter](https://gblaku.github.io/wow-forever-kb/ai/item/4432.md) · Non-equippable Quest · req -
+- [Summer Gift Package](https://gblaku.github.io/wow-forever-kb/ai/item/23224.md) · Non-equippable Other · req -
+- [Summit Drape](https://gblaku.github.io/wow-forever-kb/ai/item/275668.md) · Back Cloth · req -
+- [Summit Guardian Polearm](https://gblaku.github.io/wow-forever-kb/ai/item/250101.md) · Two-Hand Polearm · req 1
+- [Summoner's Salt](https://gblaku.github.io/wow-forever-kb/ai/item/209778.md) · Non-equippable Quest · req 1
+- [Summoner's Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5245.md) · Ranged Wand · req 29
+- [Sun-beaten Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4958.md) · Back Cloth · req -
+- [Sun-Bleached Bone](https://gblaku.github.io/wow-forever-kb/ai/item/275927.md) · Non-equippable Quest · req -
+- [Sunblaze Coif](https://gblaku.github.io/wow-forever-kb/ai/item/5819.md) · Head Mail · req 28
+- [Sunborne Cape](https://gblaku.github.io/wow-forever-kb/ai/item/12113.md) · Back Cloth · req -
+- [Sunburn Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/274751.md) · Shoulder Leather · req 40
+- [Sunderbark Vigil](https://gblaku.github.io/wow-forever-kb/ai/item/276754.md) · Shield Shield · req -
+- [Sunderseer Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/13185.md) · Shoulder Cloth · req 56
+- [Sundried Driftwood](https://gblaku.github.io/wow-forever-kb/ai/item/6146.md) · Non-equippable Quest · req -
+- [Sungrass](https://gblaku.github.io/wow-forever-kb/ai/item/8838.md) · Non-equippable Herb · req -
+- [Sunhammer's Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/286359.md) · Non-equippable Quest · req 1
+- [Sunny Tea](https://gblaku.github.io/wow-forever-kb/ai/item/249869.md) · Non-equippable Food & Drink · req 35
+- [Sunprism Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/20649.md) · Neck Miscellaneous · req -
+- [Sunrise Omelette](https://gblaku.github.io/wow-forever-kb/ai/item/238639.md) · Non-equippable Other · req 55
+- [Sunscale Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14847.md) · Waist Plate · req 44
+- [Sunscale Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/14844.md) · Chest Plate · req 49
+- [Sunscale Feather](https://gblaku.github.io/wow-forever-kb/ai/item/5165.md) · Non-equippable Quest · req -
+- [Sunscale Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14846.md) · Hands Plate · req 45
+- [Sunscale Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/14849.md) · Head Plate · req 48
+- [Sunscale Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/14850.md) · Legs Plate · req 47
+- [Sunscale Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/14848.md) · Feet Plate · req 45
+- [Sunscale Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14852.md) · Shield Shield · req 49
+- [Sunscale Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/14851.md) · Shoulder Plate · req 46
+- [Sunscale Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/14853.md) · Wrist Plate · req 43
+- [Sunscorched Shell](https://gblaku.github.io/wow-forever-kb/ai/item/6849.md) · Non-equippable Quest · req -
+- [Super Reaper 6000 Blueprints](https://gblaku.github.io/wow-forever-kb/ai/item/5734.md) · Non-equippable Quest · req -
+- [Super Snapper FX](https://gblaku.github.io/wow-forever-kb/ai/item/9328.md) · Non-equippable Quest · req -
+- [Super Snuff](https://gblaku.github.io/wow-forever-kb/ai/item/5878.md) · Non-equippable Other · req -
+- [Super Sticky Tar](https://gblaku.github.io/wow-forever-kb/ai/item/11834.md) · Non-equippable Quest · req -
+- [Supercharged Chronoboon Displacer](https://gblaku.github.io/wow-forever-kb/ai/item/184938.md) · Non-equippable Other · req -
+- [Supercharger Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/9486.md) · Two-Hand Two-Handed Axe · req 23
+- [Superior Belt](https://gblaku.github.io/wow-forever-kb/ai/item/9801.md) · Waist Leather · req 20
+- [Superior Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9802.md) · Feet Leather · req 21
+- [Superior Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9803.md) · Wrist Leather · req 21
+- [Superior Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/9804.md) · Shield Shield · req 21
+- [Superior Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9805.md) · Back Cloth · req 19
+- [Superior Discolored Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/247242.md) · Non-equippable Potions · req 35
+- [Superior Frenzy Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250942.md) · Non-equippable Potions · req 45
+- [Superior Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9806.md) · Hands Leather · req 22
+- [Superior Healing Draught](https://gblaku.github.io/wow-forever-kb/ai/item/17349.md) · Non-equippable Potions · req 35
+- [Superior Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/3928.md) · Non-equippable Potions · req 35
+- [Superior Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/288896.md) · Non-equippable Potions · req 1
+- [Superior Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9808.md) · Legs Leather · req 23
+- [Superior Mana Draught](https://gblaku.github.io/wow-forever-kb/ai/item/17352.md) · Non-equippable Potions · req 35
+- [Superior Mana Potion](https://gblaku.github.io/wow-forever-kb/ai/item/13443.md) · Non-equippable Potions · req 41
+- [Superior Mana Potion](https://gblaku.github.io/wow-forever-kb/ai/item/288897.md) · Non-equippable Potions · req 1
+- [Superior Mender's Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250948.md) · Non-equippable Potions · req 45
+- [Superior Poultice](https://gblaku.github.io/wow-forever-kb/ai/item/255718.md) · Non-equippable Other · req -
+- [Superior Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/9807.md) · Shoulder Leather · req 22
+- [Superior Spellblasting Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250936.md) · Non-equippable Potions · req 45
+- [Superior Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/9809.md) · Chest Leather · req 23
+- [Supple Scorpid Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252595.md) · Waist Mail · req 51
+- [Supple Scorpid Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252574.md) · Feet Mail · req 46
+- [Supple Scorpid Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252582.md) · Wrist Mail · req 50
+- [Supple Scorpid Helm](https://gblaku.github.io/wow-forever-kb/ai/item/252597.md) · Head Mail · req 52
+- [Supple Scorpid Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/252580.md) · Legs Mail · req 48
+- [Supple Scorpid Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/252601.md) · Feet Mail · req 56
+- [Supple Scorpid Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252592.md) · Shoulder Mail · req 51
+- [Supple Scorpid Vest](https://gblaku.github.io/wow-forever-kb/ai/item/252599.md) · Chest Mail · req 54
+- [Supplies for Sven](https://gblaku.github.io/wow-forever-kb/ai/item/1922.md) · Non-equippable Quest · req -
+- [Supply Bag](https://gblaku.github.io/wow-forever-kb/ai/item/22679.md) · Bag Bag · req -
+- [Supply Bag](https://gblaku.github.io/wow-forever-kb/ai/item/217014.md) · Non-equippable Other · req -
+- [Supply Bag](https://gblaku.github.io/wow-forever-kb/ai/item/237263.md) · Non-equippable Other · req -
+- [Supply Bundle](https://gblaku.github.io/wow-forever-kb/ai/item/275019.md) · Non-equippable Quest · req -
+- [Supply Crate](https://gblaku.github.io/wow-forever-kb/ai/item/4629.md) · Non-equippable Quest · req -
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/211365.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/211367.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/211368.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/211839.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/211840.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/211841.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/217337.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/217338.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/217339.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/221008.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/221009.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/221010.md) · Non-equippable Other · req 1
+- [Supply Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/237504.md) · Non-equippable Other · req 1
+- [Supply Shipment: Copper Bars](https://gblaku.github.io/wow-forever-kb/ai/item/210772.md) · Non-equippable Other · req 1
+- [Support Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/1215.md) · Waist Leather · req 17
+- [Supreme Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15436.md) · Wrist Leather · req 55
+- [Supreme Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15442.md) · Chest Leather · req 60
+- [Supreme Cape](https://gblaku.github.io/wow-forever-kb/ai/item/15437.md) · Back Cloth · req 56
+- [Supreme Crown](https://gblaku.github.io/wow-forever-kb/ai/item/15439.md) · Head Leather · req 59
+- [Supreme Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15438.md) · Hands Leather · req 58
+- [Supreme Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15440.md) · Legs Leather · req 58
+- [Supreme Sash](https://gblaku.github.io/wow-forever-kb/ai/item/15434.md) · Waist Leather · req 56
+- [Supreme Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/15435.md) · Feet Leather · req 58
+- [Supreme Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15441.md) · Shoulder Leather · req 58
+- [Surena's Choker](https://gblaku.github.io/wow-forever-kb/ai/item/6810.md) · Non-equippable Quest · req -
+- [Surfer Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/276274.md) · Feet Cloth · req 1
+- [Surgical Spidersilk](https://gblaku.github.io/wow-forever-kb/ai/item/278225.md) · Non-equippable Quest · req -
+- [Surgical Tourniquet](https://gblaku.github.io/wow-forever-kb/ai/item/255722.md) · Non-equippable Other · req -
+- [Surplus Crops](https://gblaku.github.io/wow-forever-kb/ai/item/268816.md) · Non-equippable Quest · req 1
+- [Surveyor's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/10827.md) · Chest Leather · req -
+- [Survival Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/229415.md) · Non-equippable Quest · req -
+- [Survivor Journal](https://gblaku.github.io/wow-forever-kb/ai/item/227748.md) · Non-equippable Quest · req -
+- [Survivor's Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/271806.md) · Neck Miscellaneous · req 1
+- [Survivor's Torch](https://gblaku.github.io/wow-forever-kb/ai/item/274411.md) · Non-equippable Quest · req -
+- [Suspicious Collection Equipment](https://gblaku.github.io/wow-forever-kb/ai/item/237196.md) · Non-equippable Key · req -
+- [Suspicious Industrial Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/254676.md) · Non-equippable Quest · req -
+- [Suspicious Neutralizing Compound](https://gblaku.github.io/wow-forever-kb/ai/item/237230.md) · Non-equippable Key · req -
+- [Suspicious Spare Part](https://gblaku.github.io/wow-forever-kb/ai/item/274754.md) · Finger Miscellaneous · req 40
+- [Suspicious Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/231732.md) · Non-equippable Quest · req 1
+- [Sustaining Ring](https://gblaku.github.io/wow-forever-kb/ai/item/6743.md) · Finger Miscellaneous · req -
+- [Sutara's Lasso](https://gblaku.github.io/wow-forever-kb/ai/item/273294.md) · Non-equippable Quest · req 1
+- [Sutarn's Ring](https://gblaku.github.io/wow-forever-kb/ai/item/13105.md) · Waist Cloth · req 32
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

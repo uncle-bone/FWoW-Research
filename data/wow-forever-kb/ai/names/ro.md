@@ -1,0 +1,191 @@
+# Item names starting with RO
+
+Name · slot/type · required level
+
+- [Roadwatcher's Confidence](https://gblaku.github.io/wow-forever-kb/ai/item/281265.md) · Neck Miscellaneous · req -
+- [Roamer's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/11852.md) · Legs Mail · req -
+- [Roast Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/12210.md) · Non-equippable Food & Drink · req 15
+- [Roasted Boar Meat](https://gblaku.github.io/wow-forever-kb/ai/item/2681.md) · Non-equippable Food & Drink · req 1
+- [Roasted Kodo Meat](https://gblaku.github.io/wow-forever-kb/ai/item/5474.md) · Non-equippable Food & Drink · req 1
+- [Roasted Quail](https://gblaku.github.io/wow-forever-kb/ai/item/8952.md) · Non-equippable Food & Drink · req 45
+- [Roasted Quail](https://gblaku.github.io/wow-forever-kb/ai/item/287963.md) · Non-equippable Food & Drink · req 1
+- [Robbie's Hat](https://gblaku.github.io/wow-forever-kb/ai/item/266884.md) · Non-equippable Quest · req 1
+- [Robe of Apprenticeship](https://gblaku.github.io/wow-forever-kb/ai/item/2614.md) · Chest Cloth · req 12
+- [Robe of Combustion](https://gblaku.github.io/wow-forever-kb/ai/item/18450.md) · Chest Cloth · req 55
+- [Robe of Crystal Waters](https://gblaku.github.io/wow-forever-kb/ai/item/4120.md) · Chest Cloth · req -
+- [Robe of Doan](https://gblaku.github.io/wow-forever-kb/ai/item/7711.md) · Chest Cloth · req 33
+- [Robe of Everlasting Night](https://gblaku.github.io/wow-forever-kb/ai/item/18385.md) · Chest Cloth · req 57
+- [Robe of Evocation](https://gblaku.github.io/wow-forever-kb/ai/item/14150.md) · Chest Cloth · req 13
+- [Robe of Faith](https://gblaku.github.io/wow-forever-kb/ai/item/22512.md) · Chest Cloth · req 60
+- [Robe of Power](https://gblaku.github.io/wow-forever-kb/ai/item/7054.md) · Chest Cloth · req 33
+- [Robe of Solomon](https://gblaku.github.io/wow-forever-kb/ai/item/3555.md) · Chest Cloth · req -
+- [Robe of the Archmage](https://gblaku.github.io/wow-forever-kb/ai/item/14152.md) · Chest Cloth · req 57
+- [Robe of the Keeper](https://gblaku.github.io/wow-forever-kb/ai/item/3161.md) · Chest Cloth · req -
+- [Robe of the Magi](https://gblaku.github.io/wow-forever-kb/ai/item/1716.md) · Chest Cloth · req 35
+- [Robe of the Moccasin](https://gblaku.github.io/wow-forever-kb/ai/item/6465.md) · Chest Cloth · req 17
+- [Robe of the Void](https://gblaku.github.io/wow-forever-kb/ai/item/14153.md) · Chest Cloth · req 57
+- [Robe of Undead Cleansing](https://gblaku.github.io/wow-forever-kb/ai/item/23085.md) · Chest Cloth · req 58
+- [Robe of Volatile Power](https://gblaku.github.io/wow-forever-kb/ai/item/19145.md) · Chest Cloth · req 60
+- [Robe of Winter Night](https://gblaku.github.io/wow-forever-kb/ai/item/14136.md) · Chest Cloth · req 52
+- [Robes of Antiquity](https://gblaku.github.io/wow-forever-kb/ai/item/5812.md) · Chest Cloth · req -
+- [Robes of Arcana](https://gblaku.github.io/wow-forever-kb/ai/item/5770.md) · Chest Cloth · req 25
+- [Robes of Arugal](https://gblaku.github.io/wow-forever-kb/ai/item/6324.md) · Chest Cloth · req 24
+- [Robes of Fiery Devastation](https://gblaku.github.io/wow-forever-kb/ai/item/279266.md) · Chest Cloth · req 60
+- [Robes of Insight](https://gblaku.github.io/wow-forever-kb/ai/item/940.md) · Chest Cloth · req 42
+- [Robes of Prophecy](https://gblaku.github.io/wow-forever-kb/ai/item/16815.md) · Chest Cloth · req 60
+- [Robes of Servitude](https://gblaku.github.io/wow-forever-kb/ai/item/20529.md) · Chest Cloth · req -
+- [Robes of Servitude](https://gblaku.github.io/wow-forever-kb/ai/item/20530.md) · Chest Cloth · req -
+- [Robes of the Battleguard](https://gblaku.github.io/wow-forever-kb/ai/item/21671.md) · Chest Cloth · req 60
+- [Robes of the Exalted](https://gblaku.github.io/wow-forever-kb/ai/item/13346.md) · Chest Cloth · req 58
+- [Robes of the Guardian Saint](https://gblaku.github.io/wow-forever-kb/ai/item/21663.md) · Chest Cloth · req 60
+- [Robes of the Lich](https://gblaku.github.io/wow-forever-kb/ai/item/10762.md) · Chest Cloth · req 39
+- [Robes of the Royal Crown](https://gblaku.github.io/wow-forever-kb/ai/item/11924.md) · Chest Cloth · req 55
+- [Robes of the Shadowcaster](https://gblaku.github.io/wow-forever-kb/ai/item/1297.md) · Chest Cloth · req 26
+- [Robes of the Triumvirate](https://gblaku.github.io/wow-forever-kb/ai/item/21696.md) · Chest Cloth · req 60
+- [Robes of Transcendence](https://gblaku.github.io/wow-forever-kb/ai/item/16923.md) · Chest Cloth · req 60
+- [Robo-mechanical Guts](https://gblaku.github.io/wow-forever-kb/ai/item/9309.md) · Non-equippable Quest · req -
+- [Robust Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15121.md) · Feet Leather · req 23
+- [Robust Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15122.md) · Wrist Leather · req 20
+- [Robust Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15123.md) · Shield Shield · req 23
+- [Robust Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15124.md) · Back Cloth · req 20
+- [Robust Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/15120.md) · Waist Leather · req 21
+- [Robust Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15125.md) · Hands Leather · req 24
+- [Robust Helm](https://gblaku.github.io/wow-forever-kb/ai/item/15129.md) · Head Leather · req 26
+- [Robust Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15126.md) · Legs Leather · req 24
+- [Robust Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15127.md) · Shoulder Leather · req 25
+- [Robust Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/15128.md) · Chest Leather · req 26
+- [Roc Gizzard](https://gblaku.github.io/wow-forever-kb/ai/item/6257.md) · Non-equippable Quest · req -
+- [Rock Chip](https://gblaku.github.io/wow-forever-kb/ai/item/5741.md) · Non-equippable Junk · req -
+- [Rock Chipper](https://gblaku.github.io/wow-forever-kb/ai/item/6206.md) · Two-Hand Two-Handed Axe · req 12
+- [Rock Elemental Shard](https://gblaku.github.io/wow-forever-kb/ai/item/7848.md) · Non-equippable Quest · req -
+- [Rock Garden](https://gblaku.github.io/wow-forever-kb/ai/item/279948.md) · Non-equippable Other · req -
+- [Rock Golem Bulwark](https://gblaku.github.io/wow-forever-kb/ai/item/11785.md) · Shield Shield · req 53
+- [Rock Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/2026.md) · Two-Hand Two-Handed Mace · req 16
+- [Rock Mace](https://gblaku.github.io/wow-forever-kb/ai/item/1382.md) · Main Hand One-Handed Mace · req -
+- [Rock Maul](https://gblaku.github.io/wow-forever-kb/ai/item/1826.md) · Two-Hand Two-Handed Mace · req 22
+- [Rock Pulverizer](https://gblaku.github.io/wow-forever-kb/ai/item/4983.md) · Two-Hand Two-Handed Mace · req -
+- [Rock Stalker Fang](https://gblaku.github.io/wow-forever-kb/ai/item/20377.md) · Non-equippable Quest · req -
+- [Rocket Car Parts](https://gblaku.github.io/wow-forever-kb/ai/item/5798.md) · Non-equippable Quest · req -
+- [Rocket Pilot Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/275715.md) · Hands Cloth · req -
+- [Rockfist](https://gblaku.github.io/wow-forever-kb/ai/item/11743.md) · One-Hand Fist Weapon · req 50
+- [Rockfury Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/21186.md) · Wrist Cloth · req -
+- [Rockgrip Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/17736.md) · Hands Mail · req 48
+- [Rockhide Strongfish](https://gblaku.github.io/wow-forever-kb/ai/item/19808.md) · One-Hand One-Handed Mace · req 40
+- [Rockjaw Blade](https://gblaku.github.io/wow-forever-kb/ai/item/2065.md) · Main Hand One-Handed Sword · req 4
+- [Rockscale Cod](https://gblaku.github.io/wow-forever-kb/ai/item/4594.md) · Non-equippable Food & Drink · req 25
+- [Rockshard Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/9411.md) · Shoulder Mail · req 40
+- [Rockshard Pellets](https://gblaku.github.io/wow-forever-kb/ai/item/11630.md) · Ammo Bullet · req 47
+- [Rockslicer](https://gblaku.github.io/wow-forever-kb/ai/item/872.md) · Two-Hand Two-Handed Axe · req 16
+- [Rod of Channeling](https://gblaku.github.io/wow-forever-kb/ai/item/6930.md) · Non-equippable Quest · req -
+- [Rod of Corrosion](https://gblaku.github.io/wow-forever-kb/ai/item/10836.md) · Ranged Wand · req 51
+- [Rod of Deep Dominion](https://gblaku.github.io/wow-forever-kb/ai/item/280686.md) · Non-equippable Quest · req -
+- [Rod of Helcular](https://gblaku.github.io/wow-forever-kb/ai/item/3710.md) · Non-equippable Quest · req -
+- [Rod of Molten Fire](https://gblaku.github.io/wow-forever-kb/ai/item/2565.md) · Held In Off-hand Miscellaneous · req 30
+- [Rod of Necromancy](https://gblaku.github.io/wow-forever-kb/ai/item/191272.md) · Non-equippable Other · req 1
+- [Rod of Order](https://gblaku.github.io/wow-forever-kb/ai/item/4469.md) · Non-equippable Quest · req -
+- [Rod of Sorrow](https://gblaku.github.io/wow-forever-kb/ai/item/5247.md) · Ranged Wand · req -
+- [Rod of the Ogre Magi](https://gblaku.github.io/wow-forever-kb/ai/item/18534.md) · Two-Hand Staff · req 58
+- [Rod of the Sleepwalker](https://gblaku.github.io/wow-forever-kb/ai/item/1155.md) · Two-Hand Staff · req 24
+- [Rodentia Flint Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2281.md) · Main Hand One-Handed Axe · req 6
+- [Rodentia Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/2282.md) · Main Hand One-Handed Sword · req 5
+- [Rog'mar Report](https://gblaku.github.io/wow-forever-kb/ai/item/274981.md) · Non-equippable Quest · req 1
+- [Rog'mar Supply Crate](https://gblaku.github.io/wow-forever-kb/ai/item/274975.md) · Non-equippable Quest · req -
+- [Rogue's Diary](https://gblaku.github.io/wow-forever-kb/ai/item/24282.md) · Non-equippable Junk · req -
+- [Rohan's Exorcism Censer](https://gblaku.github.io/wow-forever-kb/ai/item/18819.md) · Non-equippable Quest · req -
+- [Roland's Mana Gem](https://gblaku.github.io/wow-forever-kb/ai/item/10478.md) · Non-equippable Quest · req 1
+- [Rolf and Malakai's Medallions](https://gblaku.github.io/wow-forever-kb/ai/item/735.md) · Non-equippable Quest · req -
+- [Romantic Poem](https://gblaku.github.io/wow-forever-kb/ai/item/22174.md) · Non-equippable Holiday · req -
+- [Rondel](https://gblaku.github.io/wow-forever-kb/ai/item/2534.md) · One-Hand Dagger · req 39
+- [Roofing Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/263314.md) · One-Hand One-Handed Mace · req -
+- [Roon's Kodo Horn](https://gblaku.github.io/wow-forever-kb/ai/item/14546.md) · Non-equippable Quest · req -
+- [Root Sample](https://gblaku.github.io/wow-forever-kb/ai/item/5056.md) · Non-equippable Quest · req -
+- [Root Tea](https://gblaku.github.io/wow-forever-kb/ai/item/249867.md) · Non-equippable Food & Drink · req 15
+- [Roots Within Stone](https://gblaku.github.io/wow-forever-kb/ai/item/234817.md) · Non-equippable Quest · req -
+- [Rose Colored Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/10503.md) · Head Cloth · req -
+- [Rose Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/5274.md) · Shoulder Cloth · req -
+- [Rosecap](https://gblaku.github.io/wow-forever-kb/ai/item/249424.md) · Non-equippable Herb · req -
+- [Rosewine Circle](https://gblaku.github.io/wow-forever-kb/ai/item/13178.md) · Finger Miscellaneous · req 55
+- [Rot Blossom](https://gblaku.github.io/wow-forever-kb/ai/item/1598.md) · Non-equippable Quest · req -
+- [Rot Hide Ichor](https://gblaku.github.io/wow-forever-kb/ai/item/3236.md) · Non-equippable Quest · req -
+- [Rot Totem](https://gblaku.github.io/wow-forever-kb/ai/item/210253.md) · Non-equippable Other · req 1
+- [Rot-Covered Harpoon](https://gblaku.github.io/wow-forever-kb/ai/item/268341.md) · Non-equippable Quest · req -
+- [Rot-Covered Harpoon](https://gblaku.github.io/wow-forever-kb/ai/item/274963.md) · Two-Hand Polearm · req -
+- [Rotflesh Mushroom](https://gblaku.github.io/wow-forever-kb/ai/item/268664.md) · Non-equippable Quest · req -
+- [Rotgrip Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/17732.md) · Shoulder Cloth · req 48
+- [Rotten Apple](https://gblaku.github.io/wow-forever-kb/ai/item/15875.md) · Non-equippable Quest · req -
+- [Rotten Eggs](https://gblaku.github.io/wow-forever-kb/ai/item/20605.md) · Non-equippable Quest · req -
+- [Rotting Bear Carcass](https://gblaku.github.io/wow-forever-kb/ai/item/11406.md) · Non-equippable Junk · req -
+- [Rotting Flesh](https://gblaku.github.io/wow-forever-kb/ai/item/20026.md) · Non-equippable Quest · req -
+- [Rotting Wood](https://gblaku.github.io/wow-forever-kb/ai/item/20613.md) · Non-equippable Junk · req -
+- [Rough Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/2512.md) · Ammo Arrow · req 1
+- [Rough Blasting Powder](https://gblaku.github.io/wow-forever-kb/ai/item/4357.md) · Non-equippable Parts · req -
+- [Rough Boomstick](https://gblaku.github.io/wow-forever-kb/ai/item/4362.md) · Ranged Gun · req 5
+- [Rough Broad Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2483.md) · Two-Hand Two-Handed Axe · req 1
+- [Rough Bronze Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6350.md) · Feet Mail · req 13
+- [Rough Bronze Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/2867.md) · Wrist Mail · req 18
+- [Rough Bronze Cuirass](https://gblaku.github.io/wow-forever-kb/ai/item/2866.md) · Chest Mail · req 18
+- [Rough Bronze Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/2865.md) · Legs Mail · req 16
+- [Rough Bronze Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/3480.md) · Shoulder Mail · req 17
+- [Rough Copper Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/4360.md) · Non-equippable Explosives · req -
+- [Rough Copper Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/277672.md) · Feet Mail · req 4
+- [Rough Copper Vest](https://gblaku.github.io/wow-forever-kb/ai/item/10421.md) · Chest Mail · req 2
+- [Rough Crocolisk Scale](https://gblaku.github.io/wow-forever-kb/ai/item/3401.md) · Non-equippable Junk · req -
+- [Rough Dynamite](https://gblaku.github.io/wow-forever-kb/ai/item/4358.md) · Non-equippable Explosives · req -
+- [Rough Grinding Stone](https://gblaku.github.io/wow-forever-kb/ai/item/3470.md) · Non-equippable Metal & Stone · req -
+- [Rough Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1839.md) · Waist Leather · req 5
+- [Rough Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/796.md) · Feet Leather · req 5
+- [Rough Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1840.md) · Wrist Leather · req 5
+- [Rough Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/797.md) · Hands Leather · req 5
+- [Rough Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/798.md) · Legs Leather · req 5
+- [Rough Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/799.md) · Chest Leather · req 5
+- [Rough Lizard Hide](https://gblaku.github.io/wow-forever-kb/ai/item/275720.md) · Non-equippable Quest · req -
+- [Rough Quartz](https://gblaku.github.io/wow-forever-kb/ai/item/6656.md) · Non-equippable Quest · req -
+- [Rough Sharpening Stone](https://gblaku.github.io/wow-forever-kb/ai/item/2862.md) · Non-equippable Other · req 1
+- [Rough Sharpening Stone](https://gblaku.github.io/wow-forever-kb/ai/item/287978.md) · Non-equippable Other · req 1
+- [Rough Stone](https://gblaku.github.io/wow-forever-kb/ai/item/2835.md) · Non-equippable Metal & Stone · req -
+- [Rough Vulture Feathers](https://gblaku.github.io/wow-forever-kb/ai/item/555.md) · Non-equippable Junk · req -
+- [Rough Weightstone](https://gblaku.github.io/wow-forever-kb/ai/item/3239.md) · Non-equippable Other · req 1
+- [Rough Wolf Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/247877.md) · Non-equippable Quest · req -
+- [Rough Wooden Staff](https://gblaku.github.io/wow-forever-kb/ai/item/1515.md) · Two-Hand Staff · req 7
+- [Rough-hewn Kodo Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4970.md) · Legs Leather · req -
+- [Roughshod Pike](https://gblaku.github.io/wow-forever-kb/ai/item/12533.md) · Non-equippable Other · req -
+- [Round Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/2377.md) · Shield Shield · req 5
+- [Round Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/17185.md) · Shield Shield · req 3
+- [Rousing Seed Pod](https://gblaku.github.io/wow-forever-kb/ai/item/274379.md) · Non-equippable Other · req 60
+- [Royal Aegis of Perenolde](https://gblaku.github.io/wow-forever-kb/ai/item/275636.md) · Non-equippable Quest · req -
+- [Royal Amice](https://gblaku.github.io/wow-forever-kb/ai/item/9912.md) · Shoulder Cloth · req 40
+- [Royal Bands](https://gblaku.github.io/wow-forever-kb/ai/item/9909.md) · Wrist Cloth · req 38
+- [Royal Blouse](https://gblaku.github.io/wow-forever-kb/ai/item/9905.md) · Chest Cloth · req 43
+- [Royal Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9907.md) · Feet Cloth · req 39
+- [Royal Cap Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/14548.md) · Shoulder Mail · req 57
+- [Royal Cape](https://gblaku.github.io/wow-forever-kb/ai/item/9908.md) · Back Cloth · req 38
+- [Royal Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/281297.md) · Main Hand Dagger · req -
+- [Royal Dangui](https://gblaku.github.io/wow-forever-kb/ai/item/13898.md) · Chest Miscellaneous · req -
+- [Royal Decorated Armor](https://gblaku.github.io/wow-forever-kb/ai/item/11820.md) · Chest Mail · req 53
+- [Royal Diplomatic Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/9457.md) · Main Hand One-Handed Mace · req 30
+- [Royal Frostmane Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/2546.md) · Waist Mail · req 8
+- [Royal Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9910.md) · Hands Cloth · req 39
+- [Royal Gown](https://gblaku.github.io/wow-forever-kb/ai/item/9913.md) · Chest Cloth · req 43
+- [Royal Headband](https://gblaku.github.io/wow-forever-kb/ai/item/9915.md) · Head Cloth · req 40
+- [Royal Highmark Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/9649.md) · Chest Cloth · req -
+- [Royal Mallet](https://gblaku.github.io/wow-forever-kb/ai/item/15263.md) · Two-Hand Two-Handed Mace · req 45
+- [Royal Qiraji Belt](https://gblaku.github.io/wow-forever-kb/ai/item/21598.md) · Waist Plate · req 60
+- [Royal Sash](https://gblaku.github.io/wow-forever-kb/ai/item/9906.md) · Waist Cloth · req 39
+- [Royal Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/9914.md) · Held In Off-hand Miscellaneous · req 43
+- [Royal Scepter of Vek'lor](https://gblaku.github.io/wow-forever-kb/ai/item/21597.md) · Held In Off-hand Miscellaneous · req 60
+- [Royal Seal of Alexis](https://gblaku.github.io/wow-forever-kb/ai/item/16999.md) · Finger Miscellaneous · req 54
+- [Royal Seal of Alexis](https://gblaku.github.io/wow-forever-kb/ai/item/18022.md) · Finger Miscellaneous · req -
+- [Royal Seal of Eldre'Thalas](https://gblaku.github.io/wow-forever-kb/ai/item/18465.md) · Trinket Miscellaneous · req -
+- [Royal Seal of Eldre'Thalas](https://gblaku.github.io/wow-forever-kb/ai/item/18466.md) · Trinket Miscellaneous · req -
+- [Royal Seal of Eldre'Thalas](https://gblaku.github.io/wow-forever-kb/ai/item/18467.md) · Trinket Miscellaneous · req -
+- [Royal Seal of Eldre'Thalas](https://gblaku.github.io/wow-forever-kb/ai/item/18468.md) · Trinket Miscellaneous · req -
+- [Royal Seal of Eldre'Thalas](https://gblaku.github.io/wow-forever-kb/ai/item/18469.md) · Trinket Miscellaneous · req -
+- [Royal Seal of Eldre'Thalas](https://gblaku.github.io/wow-forever-kb/ai/item/18470.md) · Trinket Miscellaneous · req -
+- [Royal Seal of Eldre'Thalas](https://gblaku.github.io/wow-forever-kb/ai/item/18471.md) · Trinket Miscellaneous · req -
+- [Royal Seal of Eldre'Thalas](https://gblaku.github.io/wow-forever-kb/ai/item/18472.md) · Trinket Miscellaneous · req -
+- [Royal Seal of Eldre'Thalas](https://gblaku.github.io/wow-forever-kb/ai/item/18473.md) · Trinket Miscellaneous · req -
+- [Royal Tea](https://gblaku.github.io/wow-forever-kb/ai/item/249866.md) · Non-equippable Food & Drink · req 5
+- [Royal Tribunal Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/13376.md) · Back Cloth · req 54
+- [Royal Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/9911.md) · Legs Cloth · req 41
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

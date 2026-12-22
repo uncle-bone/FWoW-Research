@@ -1,0 +1,63 @@
+# Item names starting with SCO
+
+Name · slot/type · required level
+
+- [Scooby Snack](https://gblaku.github.io/wow-forever-kb/ai/item/8243.md) · Non-equippable Food & Drink · req 1
+- [Scorched Bands](https://gblaku.github.io/wow-forever-kb/ai/item/4990.md) · Wrist Cloth · req -
+- [Scorched Cape](https://gblaku.github.io/wow-forever-kb/ai/item/9703.md) · Back Cloth · req -
+- [Scorched Ectoplasm](https://gblaku.github.io/wow-forever-kb/ai/item/21937.md) · Non-equippable Quest · req -
+- [Scorched Leather Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/277200.md) · Bag Bag · req -
+- [Scorched Rocket Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7190.md) · Non-equippable Junk · req -
+- [Scorched Spider Fang](https://gblaku.github.io/wow-forever-kb/ai/item/6838.md) · Non-equippable Quest · req -
+- [Scorching Sash](https://gblaku.github.io/wow-forever-kb/ai/item/4117.md) · Waist Cloth · req -
+- [Scorching Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5213.md) · Ranged Wand · req 30
+- [Scorn's Focal Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/23168.md) · Main Hand Dagger · req 30
+- [Scorn's Icy Choker](https://gblaku.github.io/wow-forever-kb/ai/item/23169.md) · Neck Miscellaneous · req 30
+- [Scorpashi Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/14655.md) · Chest Leather · req 44
+- [Scorpashi Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14656.md) · Back Cloth · req 39
+- [Scorpashi Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14657.md) · Hands Leather · req 41
+- [Scorpashi Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14659.md) · Legs Leather · req 42
+- [Scorpashi Sash](https://gblaku.github.io/wow-forever-kb/ai/item/14652.md) · Waist Leather · req 40
+- [Scorpashi Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14660.md) · Shoulder Leather · req 42
+- [Scorpashi Skullcap](https://gblaku.github.io/wow-forever-kb/ai/item/14658.md) · Head Leather · req 44
+- [Scorpashi Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/14653.md) · Feet Leather · req 41
+- [Scorpashi Venom](https://gblaku.github.io/wow-forever-kb/ai/item/6248.md) · Non-equippable Quest · req -
+- [Scorpashi Wristbands](https://gblaku.github.io/wow-forever-kb/ai/item/14654.md) · Wrist Leather · req 39
+- [Scorpid Scale](https://gblaku.github.io/wow-forever-kb/ai/item/8154.md) · Non-equippable Leather · req -
+- [Scorpid Stinger](https://gblaku.github.io/wow-forever-kb/ai/item/5466.md) · Non-equippable Cooking · req -
+- [Scorpid Surprise](https://gblaku.github.io/wow-forever-kb/ai/item/5473.md) · Non-equippable Food & Drink · req 1
+- [Scorpid Worker Tail](https://gblaku.github.io/wow-forever-kb/ai/item/4862.md) · Non-equippable Quest · req -
+- [Scorpion Sting](https://gblaku.github.io/wow-forever-kb/ai/item/1265.md) · One-Hand One-Handed Sword · req 34
+- [Scorpok Pincer](https://gblaku.github.io/wow-forever-kb/ai/item/8393.md) · Non-equippable Quest · req 1
+- [Scourge Banner](https://gblaku.github.io/wow-forever-kb/ai/item/12807.md) · Non-equippable Quest · req -
+- [Scourge Data](https://gblaku.github.io/wow-forever-kb/ai/item/13176.md) · Non-equippable Quest · req -
+- [Scourge Shadow Scalpel](https://gblaku.github.io/wow-forever-kb/ai/item/227041.md) · Non-equippable Quest · req -
+- [Scourge: Undead Menace or Misunderstood?](https://gblaku.github.io/wow-forever-kb/ai/item/228140.md) · Non-equippable Reagent · req -
+- [Scout Ranger's Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/257283.md) · One-Hand Dagger · req -
+- [Scout's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/19542.md) · One-Hand Dagger · req 58
+- [Scout's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/19543.md) · One-Hand Dagger · req 48
+- [Scout's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/19544.md) · One-Hand Dagger · req 38
+- [Scout's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/19545.md) · One-Hand Dagger · req 28
+- [Scout's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/20441.md) · One-Hand Dagger · req 18
+- [Scout's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/5618.md) · Back Cloth · req -
+- [Scout's Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/260180.md) · One-Hand Dagger · req -
+- [Scout's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/19534.md) · Neck Miscellaneous · req 58
+- [Scout's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/19535.md) · Neck Miscellaneous · req 48
+- [Scout's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/19536.md) · Neck Miscellaneous · req 38
+- [Scout's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/19537.md) · Neck Miscellaneous · req 28
+- [Scout's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/20442.md) · Neck Miscellaneous · req 18
+- [Scout's Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/15197.md) · Tabard Miscellaneous · req -
+- [Scout's Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/272449.md) · Tabard Miscellaneous · req -
+- [Scouting Belt](https://gblaku.github.io/wow-forever-kb/ai/item/6581.md) · Waist Leather · req 16
+- [Scouting Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6582.md) · Feet Leather · req 17
+- [Scouting Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6583.md) · Wrist Leather · req 16
+- [Scouting Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/6571.md) · Shield Shield · req 17
+- [Scouting Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6585.md) · Back Cloth · req 15
+- [Scouting Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/6586.md) · Hands Leather · req 18
+- [Scouting Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/6588.md) · Shoulder Leather · req 18
+- [Scouting Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/6587.md) · Legs Leather · req 19
+- [Scouting Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/6584.md) · Chest Leather · req 20
+- [Scoutmaster's Eye](https://gblaku.github.io/wow-forever-kb/ai/item/268581.md) · Non-equippable Quest · req -
+- [Scoutmaster's Eyepatch](https://gblaku.github.io/wow-forever-kb/ai/item/276105.md) · Head Leather · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

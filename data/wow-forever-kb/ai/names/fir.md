@@ -1,0 +1,67 @@
+# Item names starting with FIR
+
+Name · slot/type · required level
+
+- [Fire Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/10500.md) · Head Cloth · req -
+- [Fire Hardened Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/1276.md) · Shield Shield · req -
+- [Fire Hardened Coif](https://gblaku.github.io/wow-forever-kb/ai/item/6971.md) · Head Mail · req -
+- [Fire Hardened Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/6974.md) · Hands Mail · req -
+- [Fire Hardened Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/6972.md) · Chest Mail · req -
+- [Fire Hardened Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/6973.md) · Legs Mail · req -
+- [Fire Oil](https://gblaku.github.io/wow-forever-kb/ai/item/6371.md) · Non-equippable Other · req -
+- [Fire Opal Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/11946.md) · Neck Miscellaneous · req 47
+- [Fire Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/6049.md) · Non-equippable Potions · req 23
+- [Fire Resist Leather Gear](https://gblaku.github.io/wow-forever-kb/ai/item/189421.md) · Non-equippable Junk · req -
+- [Fire Resist Plate Gear](https://gblaku.github.io/wow-forever-kb/ai/item/189419.md) · Non-equippable Junk · req -
+- [Fire Resist Plate Gear](https://gblaku.github.io/wow-forever-kb/ai/item/189420.md) · Non-equippable Junk · req -
+- [Fire Ruby](https://gblaku.github.io/wow-forever-kb/ai/item/20036.md) · Trinket Miscellaneous · req -
+- [Fire Runed Grimoire](https://gblaku.github.io/wow-forever-kb/ai/item/19142.md) · Held In Off-hand Miscellaneous · req 60
+- [Fire Sapta](https://gblaku.github.io/wow-forever-kb/ai/item/6636.md) · Non-equippable Other · req -
+- [Fire Striders](https://gblaku.github.io/wow-forever-kb/ai/item/13369.md) · Feet Cloth · req 58
+- [Fire Sword of Crippling](https://gblaku.github.io/wow-forever-kb/ai/item/997.md) · Main Hand One-Handed Sword · req 1
+- [Fire Tar](https://gblaku.github.io/wow-forever-kb/ai/item/5026.md) · Non-equippable Quest · req -
+- [Fire Totem](https://gblaku.github.io/wow-forever-kb/ai/item/5176.md) · Non-equippable Reagent · req -
+- [Fire Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5069.md) · Ranged Wand · req 7
+- [Fire-toasted Bun](https://gblaku.github.io/wow-forever-kb/ai/item/23327.md) · Non-equippable Other · req 1
+- [Fire-welded Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9535.md) · Wrist Mail · req -
+- [Firebane Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/12979.md) · Back Cloth · req 16
+- [Firebeard's Head](https://gblaku.github.io/wow-forever-kb/ai/item/9246.md) · Non-equippable Quest · req -
+- [Firebelcher](https://gblaku.github.io/wow-forever-kb/ai/item/5243.md) · Ranged Wand · req 15
+- [Firebloom](https://gblaku.github.io/wow-forever-kb/ai/item/4625.md) · Non-equippable Herb · req -
+- [Firebreather](https://gblaku.github.io/wow-forever-kb/ai/item/10797.md) · One-Hand One-Handed Sword · req 48
+- [Firefin Snapper](https://gblaku.github.io/wow-forever-kb/ai/item/6359.md) · Non-equippable Other · req -
+- [Fireguard Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/19139.md) · Shoulder Leather · req 60
+- [Firelands Ember](https://gblaku.github.io/wow-forever-kb/ai/item/227801.md) · Non-equippable Other · req -
+- [Firemane Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/13129.md) · Legs Mail · req 34
+- [Firemaw's Clutch](https://gblaku.github.io/wow-forever-kb/ai/item/19400.md) · Waist Cloth · req 60
+- [Firemoss Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22275.md) · Feet Leather · req 52
+- [Fireproof Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/18811.md) · Back Cloth · req 60
+- [Fireproof Orb](https://gblaku.github.io/wow-forever-kb/ai/item/4836.md) · Held In Off-hand Miscellaneous · req 23
+- [Firestarter](https://gblaku.github.io/wow-forever-kb/ai/item/8184.md) · Ranged Wand · req 24
+- [Firestarter Fir](https://gblaku.github.io/wow-forever-kb/ai/item/250744.md) · Non-equippable Quest · req -
+- [Firestone](https://gblaku.github.io/wow-forever-kb/ai/item/13699.md) · Non-equippable Miscellaneous · req -
+- [Firestorm Totem](https://gblaku.github.io/wow-forever-kb/ai/item/263436.md) · Relic Totem · req -
+- [Firewalker Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6482.md) · Feet Cloth · req -
+- [Firework Launcher](https://gblaku.github.io/wow-forever-kb/ai/item/21569.md) · Non-equippable Holiday · req -
+- [First Aid Kit](https://gblaku.github.io/wow-forever-kb/ai/item/279968.md) · Non-equippable Other · req -
+- [First Mate Hat](https://gblaku.github.io/wow-forever-kb/ai/item/2955.md) · Head Cloth · req 35
+- [First Mate's Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/270110.md) · Wrist Mail · req -
+- [First Mosh'aru Tablet](https://gblaku.github.io/wow-forever-kb/ai/item/10660.md) · Non-equippable Quest · req -
+- [First Relic Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/12896.md) · Non-equippable Quest · req -
+- [First Sergeant's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/16340.md) · Back Cloth · req 40
+- [First Sergeant's Dragonhide Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/18434.md) · Wrist Leather · req 58
+- [First Sergeant's Dragonhide Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/18436.md) · Wrist Leather · req 45
+- [First Sergeant's Leather Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/16497.md) · Wrist Leather · req 58
+- [First Sergeant's Leather Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/18435.md) · Wrist Leather · req 45
+- [First Sergeant's Mail Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/16532.md) · Wrist Mail · req 58
+- [First Sergeant's Mail Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/18432.md) · Wrist Mail · req 45
+- [First Sergeant's Mail Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/272581.md) · Wrist Mail · req 45
+- [First Sergeant's Plate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/18429.md) · Wrist Plate · req 58
+- [First Sergeant's Plate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/18430.md) · Wrist Plate · req 45
+- [First Sergeant's Plate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/272580.md) · Wrist Plate · req 45
+- [First Sergeant's Silk Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/16486.md) · Wrist Cloth · req 58
+- [First Sergeant's Silk Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/18437.md) · Wrist Cloth · req 45
+- [First Sigil Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/231843.md) · Non-equippable Other · req 1
+- [Firwillow Wristbands](https://gblaku.github.io/wow-forever-kb/ai/item/10705.md) · Wrist Cloth · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

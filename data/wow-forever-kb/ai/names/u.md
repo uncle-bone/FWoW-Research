@@ -1,0 +1,136 @@
+# Item names starting with U
+
+Name · slot/type · required level
+
+- [U'cha's Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/11476.md) · Non-equippable Quest · req -
+- [Uber Diablo Stone](https://gblaku.github.io/wow-forever-kb/ai/item/268879.md) · Non-equippable Junk · req -
+- [Ukko's Ring of Darkness](https://gblaku.github.io/wow-forever-kb/ai/item/21687.md) · Finger Miscellaneous · req 60
+- [Ukor's Burden](https://gblaku.github.io/wow-forever-kb/ai/item/7629.md) · Non-equippable Other · req -
+- [Ukor's Lost Pack](https://gblaku.github.io/wow-forever-kb/ai/item/275722.md) · Non-equippable Quest · req 5
+- [Ultimate Necromancy Staff](https://gblaku.github.io/wow-forever-kb/ai/item/257517.md) · Non-equippable Quest · req 1
+- [Ultra-Flash Shadow Reflector](https://gblaku.github.io/wow-forever-kb/ai/item/18639.md) · Trinket Miscellaneous · req 55
+- [Ultralight Goblin Glider](https://gblaku.github.io/wow-forever-kb/ai/item/260825.md) · Non-equippable Other · req -
+- [Ultrasafe Rechargeable Battery](https://gblaku.github.io/wow-forever-kb/ai/item/260822.md) · Non-equippable Device · req 60
+- [Ultrasafe Transporter: Gadgetzan](https://gblaku.github.io/wow-forever-kb/ai/item/18986.md) · Non-equippable Other · req -
+- [Umber Galestrider](https://gblaku.github.io/wow-forever-kb/ai/item/274930.md) · Non-equippable Mount · req 40
+- [Umbral Axe](https://gblaku.github.io/wow-forever-kb/ai/item/6978.md) · Main Hand One-Handed Axe · req -
+- [Umbral Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/13029.md) · Held In Off-hand Miscellaneous · req 38
+- [Umbral Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/6981.md) · One-Hand Dagger · req -
+- [Umbral Mace](https://gblaku.github.io/wow-forever-kb/ai/item/6982.md) · Main Hand One-Handed Mace · req -
+- [Umbral Ore](https://gblaku.github.io/wow-forever-kb/ai/item/6800.md) · Non-equippable Quest · req -
+- [Umbral Sword](https://gblaku.github.io/wow-forever-kb/ai/item/6984.md) · Main Hand One-Handed Sword · req -
+- [Umbral Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5216.md) · Ranged Wand · req 40
+- [Umbrinoth's Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286298.md) · Non-equippable Junk · req -
+- [Umi's Mechanical Yeti](https://gblaku.github.io/wow-forever-kb/ai/item/12928.md) · Non-equippable Quest · req -
+- [Un'Goro Ash](https://gblaku.github.io/wow-forever-kb/ai/item/11829.md) · Non-equippable Quest · req -
+- [Un'Goro Etherfruit](https://gblaku.github.io/wow-forever-kb/ai/item/12763.md) · Non-equippable Food & Drink · req 45
+- [Un'Goro Gorilla Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/11478.md) · Non-equippable Quest · req -
+- [Un'Goro Slime Sample](https://gblaku.github.io/wow-forever-kb/ai/item/12235.md) · Non-equippable Quest · req -
+- [Un'Goro Soil](https://gblaku.github.io/wow-forever-kb/ai/item/11018.md) · Non-equippable Quest · req -
+- [Un'Goro Stomper Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/11479.md) · Non-equippable Quest · req -
+- [Un'Goro Tested Sample](https://gblaku.github.io/wow-forever-kb/ai/item/15102.md) · Non-equippable Junk · req -
+- [Un'Goro Thunderer Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/11480.md) · Non-equippable Quest · req -
+- [Unadorned Seal of Ascension](https://gblaku.github.io/wow-forever-kb/ai/item/12219.md) · Non-equippable Quest · req -
+- [Unappetizing Leftovers](https://gblaku.github.io/wow-forever-kb/ai/item/238794.md) · Non-equippable Quest · req -
+- [Unbalanced Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1816.md) · Main Hand One-Handed Axe · req 14
+- [Unbalanced Fighting Stick](https://gblaku.github.io/wow-forever-kb/ai/item/274940.md) · Two-Hand Polearm · req -
+- [Unbalanced Idol](https://gblaku.github.io/wow-forever-kb/ai/item/210195.md) · Relic Idol · req 10
+- [Unbestowed Friendship Bracelet](https://gblaku.github.io/wow-forever-kb/ai/item/22259.md) · Non-equippable Other · req -
+- [Unbridled Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/18298.md) · Legs Leather · req 51
+- [Uncle's Heroism](https://gblaku.github.io/wow-forever-kb/ai/item/276901.md) · Back Cloth · req 1
+- [Uncloven Satyr Hoof](https://gblaku.github.io/wow-forever-kb/ai/item/7128.md) · Non-equippable Quest · req -
+- [Uncommon Herb Seeds](https://gblaku.github.io/wow-forever-kb/ai/item/268416.md) · Non-equippable Herb · req -
+- [Unconscious Dig Rat](https://gblaku.github.io/wow-forever-kb/ai/item/5052.md) · Non-equippable Quest · req -
+- [Uncracked Chillwind Horn](https://gblaku.github.io/wow-forever-kb/ai/item/12444.md) · Non-equippable Quest · req -
+- [Uncracked Scarab Shell](https://gblaku.github.io/wow-forever-kb/ai/item/9238.md) · Non-equippable Quest · req -
+- [Undamaged Hippogryph Feather](https://gblaku.github.io/wow-forever-kb/ai/item/10450.md) · Non-equippable Quest · req 1
+- [Undamaged Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/9322.md) · Non-equippable Quest · req -
+- [Undead Potatoes](https://gblaku.github.io/wow-forever-kb/ai/item/228132.md) · Non-equippable Reagent · req -
+- [Undeath Engine](https://gblaku.github.io/wow-forever-kb/ai/item/273130.md) · Non-equippable Reagent · req -
+- [Undelivered Parcel](https://gblaku.github.io/wow-forever-kb/ai/item/11463.md) · Non-equippable Quest · req 40
+- [Underbelly Whelp Scale](https://gblaku.github.io/wow-forever-kb/ai/item/1221.md) · Non-equippable Quest · req -
+- [Undercity Cockroach](https://gblaku.github.io/wow-forever-kb/ai/item/280699.md) · Non-equippable Pet · req -
+- [Undercity Gift Collection](https://gblaku.github.io/wow-forever-kb/ai/item/22134.md) · Non-equippable Holiday · req 1
+- [Undercity Library Card](https://gblaku.github.io/wow-forever-kb/ai/item/277649.md) · Non-equippable Other · req -
+- [Undercity Mint](https://gblaku.github.io/wow-forever-kb/ai/item/20491.md) · Non-equippable Quest · req -
+- [Undercity Pledge Collection](https://gblaku.github.io/wow-forever-kb/ai/item/22300.md) · Non-equippable Holiday · req -
+- [Undercity Reservist's Cap](https://gblaku.github.io/wow-forever-kb/ai/item/20643.md) · Head Leather · req -
+- [Undermine Clam Chowder](https://gblaku.github.io/wow-forever-kb/ai/item/16766.md) · Non-equippable Food & Drink · req 35
+- [Undermine Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/271994.md) · Non-equippable Junk · req -
+- [Undertow Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/270077.md) · Legs Mail · req -
+- [Underwater Mushroom Cap](https://gblaku.github.io/wow-forever-kb/ai/item/8543.md) · Non-equippable Food & Drink · req 25
+- [Underworld Band](https://gblaku.github.io/wow-forever-kb/ai/item/1980.md) · Finger Miscellaneous · req 38
+- [Undying Leaf](https://gblaku.github.io/wow-forever-kb/ai/item/266436.md) · Non-equippable Other · req 60
+- [Unearthed Bands](https://gblaku.github.io/wow-forever-kb/ai/item/9428.md) · Wrist Leather · req 30
+- [Unfilled Blue Waterskin](https://gblaku.github.io/wow-forever-kb/ai/item/265772.md) · Non-equippable Quest · req 1
+- [Unfilled Brown Waterskin](https://gblaku.github.io/wow-forever-kb/ai/item/265732.md) · Non-equippable Quest · req 1
+- [Unfilled Red Waterskin](https://gblaku.github.io/wow-forever-kb/ai/item/265747.md) · Non-equippable Quest · req 1
+- [Unfinished Masterwork Sword](https://gblaku.github.io/wow-forever-kb/ai/item/258734.md) · Non-equippable Quest · req 1
+- [Unfinished Skeleton Key](https://gblaku.github.io/wow-forever-kb/ai/item/14645.md) · Non-equippable Quest · req -
+- [Unfired Ancient Blade](https://gblaku.github.io/wow-forever-kb/ai/item/18489.md) · Non-equippable Quest · req -
+- [Unfired Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/12812.md) · Non-equippable Quest · req -
+- [Unforged Rune Covered Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/12806.md) · Non-equippable Quest · req -
+- [Unforged Seal of Ascension](https://gblaku.github.io/wow-forever-kb/ai/item/12323.md) · Non-equippable Quest · req -
+- [Unhatched Green Dragon Egg](https://gblaku.github.io/wow-forever-kb/ai/item/219406.md) · Non-equippable Quest · req -
+- [Unhatched Jubling Egg](https://gblaku.github.io/wow-forever-kb/ai/item/19462.md) · Non-equippable Junk · req -
+- [Unhatched Sprite Darter Egg](https://gblaku.github.io/wow-forever-kb/ai/item/11102.md) · Non-equippable Quest · req -
+- [Unholy Icon](https://gblaku.github.io/wow-forever-kb/ai/item/270298.md) · Non-equippable Quest · req -
+- [Unidentified Artifact](https://gblaku.github.io/wow-forever-kb/ai/item/205181.md) · Non-equippable Junk · req -
+- [Unidentified Ore](https://gblaku.github.io/wow-forever-kb/ai/item/5733.md) · Non-equippable Quest · req -
+- [Uninfected Root Sample](https://gblaku.github.io/wow-forever-kb/ai/item/274776.md) · Non-equippable Quest · req 55
+- [Unknown Reward](https://gblaku.github.io/wow-forever-kb/ai/item/1217.md) · Non-equippable Quest · req -
+- [Unlit Poor Torch](https://gblaku.github.io/wow-forever-kb/ai/item/6183.md) · Non-equippable Other · req -
+- [Unlit Torch](https://gblaku.github.io/wow-forever-kb/ai/item/190307.md) · Non-equippable Quest · req -
+- [Unloaded Zapper](https://gblaku.github.io/wow-forever-kb/ai/item/11319.md) · Non-equippable Quest · req -
+- [Unmarred Vision of Voodress](https://gblaku.github.io/wow-forever-kb/ai/item/19609.md) · Neck Miscellaneous · req -
+- [Unmelting Ice Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/18547.md) · Waist Plate · req 60
+- [Unnatural Leather Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/20633.md) · Shoulder Leather · req 60
+- [Unpainted Mechanostrider](https://gblaku.github.io/wow-forever-kb/ai/item/13322.md) · Non-equippable Mount · req 40
+- [Unpopped Darkmist Eye](https://gblaku.github.io/wow-forever-kb/ai/item/5884.md) · Non-equippable Quest · req -
+- [Unprepared Sawtooth Flank](https://gblaku.github.io/wow-forever-kb/ai/item/6169.md) · Non-equippable Quest · req -
+- [Unrefined Ore Sample](https://gblaku.github.io/wow-forever-kb/ai/item/5842.md) · Non-equippable Quest · req -
+- [Unruptured Stalker Gland](https://gblaku.github.io/wow-forever-kb/ai/item/280319.md) · Non-equippable Quest · req 1
+- [Unsanctified Grenade](https://gblaku.github.io/wow-forever-kb/ai/item/284869.md) · Non-equippable Explosives · req -
+- [Unsettling Vision](https://gblaku.github.io/wow-forever-kb/ai/item/213599.md) · Non-equippable Other · req 1
+- [Unsigned Field Duty Papers](https://gblaku.github.io/wow-forever-kb/ai/item/21143.md) · Non-equippable Quest · req 58
+- [Unsophisticated Hand Cannon](https://gblaku.github.io/wow-forever-kb/ai/item/18460.md) · Ranged Gun · req 55
+- [Unstable Elemental Core](https://gblaku.github.io/wow-forever-kb/ai/item/276423.md) · Non-equippable Other · req -
+- [Unstable Microfilament](https://gblaku.github.io/wow-forever-kb/ai/item/213378.md) · Non-equippable Cloth · req -
+- [Unstable Potion](https://gblaku.github.io/wow-forever-kb/ai/item/279020.md) · Non-equippable Quest · req -
+- [Unstable Trigger](https://gblaku.github.io/wow-forever-kb/ai/item/10560.md) · Non-equippable Parts · req -
+- [Unstoppable Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227382.md) · Non-equippable Junk · req -
+- [Unstoppable Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227357.md) · Non-equippable Junk · req -
+- [Unstoppable Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227404.md) · Non-equippable Junk · req -
+- [Unstudied Artifact](https://gblaku.github.io/wow-forever-kb/ai/item/278402.md) · Non-equippable Quest · req -
+- [Unsullied Owl Statuette](https://gblaku.github.io/wow-forever-kb/ai/item/275985.md) · Non-equippable Other · req 60
+- [Untainted Giblets](https://gblaku.github.io/wow-forever-kb/ai/item/257228.md) · Non-equippable Quest · req -
+- [Untainted Seed](https://gblaku.github.io/wow-forever-kb/ai/item/260176.md) · Non-equippable Quest · req -
+- [Untainted Soil](https://gblaku.github.io/wow-forever-kb/ai/item/247889.md) · Non-equippable Quest · req -
+- [Untapped Dowsing Widget](https://gblaku.github.io/wow-forever-kb/ai/item/8584.md) · Non-equippable Quest · req -
+- [Untested Basilisk Sample](https://gblaku.github.io/wow-forever-kb/ai/item/9437.md) · Non-equippable Quest · req -
+- [Untested Hyena Sample](https://gblaku.github.io/wow-forever-kb/ai/item/9439.md) · Non-equippable Quest · req -
+- [Untested Scorpid Sample](https://gblaku.github.io/wow-forever-kb/ai/item/9442.md) · Non-equippable Quest · req -
+- [Untranslated Journal](https://gblaku.github.io/wow-forever-kb/ai/item/7886.md) · Non-equippable Quest · req -
+- [Unusual Flask](https://gblaku.github.io/wow-forever-kb/ai/item/227924.md) · Non-equippable Junk · req 1
+- [Unusual Herb Seeds](https://gblaku.github.io/wow-forever-kb/ai/item/268417.md) · Non-equippable Herb · req -
+- [Unusual Ooze Vial](https://gblaku.github.io/wow-forever-kb/ai/item/269774.md) · Non-equippable Quest · req -
+- [Unyielding Battle Signet](https://gblaku.github.io/wow-forever-kb/ai/item/282026.md) · Finger Miscellaneous · req 53
+- [Unyielding Maul](https://gblaku.github.io/wow-forever-kb/ai/item/18531.md) · Two-Hand Two-Handed Mace · req 57
+- [Upper Map Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/9251.md) · Non-equippable Quest · req -
+- [Upperdeck Tabard #3](https://gblaku.github.io/wow-forever-kb/ai/item/23710.md) · Tabard Miscellaneous · req -
+- [Ur's Treatise on Shadow Magic](https://gblaku.github.io/wow-forever-kb/ai/item/7266.md) · Non-equippable Other · req -
+- [Urchin's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2238.md) · Legs Cloth · req -
+- [Urgent Message](https://gblaku.github.io/wow-forever-kb/ai/item/11886.md) · Non-equippable Quest · req -
+- [Ursa's Embrace](https://gblaku.github.io/wow-forever-kb/ai/item/21322.md) · Chest Plate · req -
+- [Ursangous's Paw](https://gblaku.github.io/wow-forever-kb/ai/item/16303.md) · Non-equippable Quest · req 20
+- [Ursine Heirloom](https://gblaku.github.io/wow-forever-kb/ai/item/245983.md) · Non-equippable Quest · req -
+- [Useless Goop](https://gblaku.github.io/wow-forever-kb/ai/item/247885.md) · Non-equippable Junk · req -
+- [Uthek's Draenethyst Staff](https://gblaku.github.io/wow-forever-kb/ai/item/256061.md) · Non-equippable Quest · req -
+- [Uthek's Draenethyst Staff](https://gblaku.github.io/wow-forever-kb/ai/item/258661.md) · Non-equippable Quest · req -
+- [Uthek's Staff](https://gblaku.github.io/wow-forever-kb/ai/item/256058.md) · Non-equippable Quest · req -
+- [Uther Lightbringer's Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286280.md) · Non-equippable Junk · req -
+- [Uther's Strength](https://gblaku.github.io/wow-forever-kb/ai/item/11302.md) · Trinket Miscellaneous · req 47
+- [Uther's Tribute](https://gblaku.github.io/wow-forever-kb/ai/item/19850.md) · Non-equippable Quest · req -
+- [Uthil's Cudgel](https://gblaku.github.io/wow-forever-kb/ai/item/270048.md) · One-Hand One-Handed Mace · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,95 @@
+# Item names starting with IR
+
+Name · slot/type · required level
+
+- [Ira's Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/281143.md) · Non-equippable Other · req 18
+- [Iridescent Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/5541.md) · One-Hand One-Handed Mace · req 23
+- [Iridescent Insect Carapace](https://gblaku.github.io/wow-forever-kb/ai/item/256044.md) · Non-equippable Junk · req -
+- [Iridescent Pearl](https://gblaku.github.io/wow-forever-kb/ai/item/5500.md) · Non-equippable Other · req -
+- [Iridescent Scale Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4478.md) · Legs Mail · req 40
+- [Iridescent Sprite Darter Wing](https://gblaku.github.io/wow-forever-kb/ai/item/9369.md) · Non-equippable Quest · req -
+- [Iridium Chain](https://gblaku.github.io/wow-forever-kb/ai/item/12022.md) · Neck Miscellaneous · req 36
+- [Iridium Circle](https://gblaku.github.io/wow-forever-kb/ai/item/11987.md) · Finger Miscellaneous · req 38
+- [Iron Bar](https://gblaku.github.io/wow-forever-kb/ai/item/3575.md) · Non-equippable Metal & Stone · req -
+- [Iron Bound Trunk](https://gblaku.github.io/wow-forever-kb/ai/item/21150.md) · Non-equippable Junk · req -
+- [Iron Buckle](https://gblaku.github.io/wow-forever-kb/ai/item/7071.md) · Non-equippable Parts · req -
+- [Iron Counterweight](https://gblaku.github.io/wow-forever-kb/ai/item/6043.md) · Non-equippable Permanent · req -
+- [Iron Fists](https://gblaku.github.io/wow-forever-kb/ai/item/250604.md) · One-Hand Fist Weapon · req 26
+- [Iron Grenade](https://gblaku.github.io/wow-forever-kb/ai/item/4390.md) · Non-equippable Explosives · req -
+- [Iron Knuckles](https://gblaku.github.io/wow-forever-kb/ai/item/2942.md) · One-Hand Fist Weapon · req 21
+- [Iron Lockbox](https://gblaku.github.io/wow-forever-kb/ai/item/4634.md) · Non-equippable Junk · req -
+- [Iron Lotterybox](https://gblaku.github.io/wow-forever-kb/ai/item/8504.md) · Non-equippable Junk · req -
+- [Iron Morningstar](https://gblaku.github.io/wow-forever-kb/ai/item/250606.md) · Main Hand One-Handed Mace · req 33
+- [Iron Ore](https://gblaku.github.io/wow-forever-kb/ai/item/2772.md) · Non-equippable Metal & Stone · req -
+- [Iron Oven](https://gblaku.github.io/wow-forever-kb/ai/item/279982.md) · Non-equippable Other · req -
+- [Iron Pike](https://gblaku.github.io/wow-forever-kb/ai/item/2856.md) · Non-equippable Quest · req -
+- [Iron Pommel](https://gblaku.github.io/wow-forever-kb/ai/item/5519.md) · Non-equippable Quest · req -
+- [Iron Rivet](https://gblaku.github.io/wow-forever-kb/ai/item/1013.md) · Non-equippable Quest · req -
+- [Iron Shaft](https://gblaku.github.io/wow-forever-kb/ai/item/5464.md) · Non-equippable Quest · req -
+- [Iron Shield Spike](https://gblaku.github.io/wow-forever-kb/ai/item/6042.md) · Non-equippable Permanent · req -
+- [Iron Star](https://gblaku.github.io/wow-forever-kb/ai/item/281660.md) · Thrown Thrown · req -
+- [Iron Strut](https://gblaku.github.io/wow-forever-kb/ai/item/4387.md) · Non-equippable Parts · req -
+- [Ironaya's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9409.md) · Wrist Mail · req 37
+- [Ironband's Progress Report](https://gblaku.github.io/wow-forever-kb/ai/item/2637.md) · Non-equippable Quest · req -
+- [Ironbark Shield](https://gblaku.github.io/wow-forever-kb/ai/item/20502.md) · Shield Shield · req -
+- [Ironbark Staff](https://gblaku.github.io/wow-forever-kb/ai/item/20069.md) · Two-Hand Staff · req 55
+- [Ironbark Staff](https://gblaku.github.io/wow-forever-kb/ai/item/20220.md) · Two-Hand Staff · req 55
+- [Ironbound Locked Chest](https://gblaku.github.io/wow-forever-kb/ai/item/13875.md) · Non-equippable Junk · req -
+- [Irondeep Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/17522.md) · Non-equippable Quest · req -
+- [Ironfeather](https://gblaku.github.io/wow-forever-kb/ai/item/15420.md) · Non-equippable Leather · req -
+- [Ironfeather Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15066.md) · Chest Leather · req 53
+- [Ironfeather Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/252486.md) · Legs Leather · req 56
+- [Ironfeather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15067.md) · Shoulder Leather · req 49
+- [Ironfel](https://gblaku.github.io/wow-forever-kb/ai/item/10999.md) · Non-equippable Quest · req -
+- [Ironfoe](https://gblaku.github.io/wow-forever-kb/ai/item/11684.md) · Main Hand One-Handed Mace · req 55
+- [Ironforge Agent's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/270089.md) · Hands Leather · req -
+- [Ironforge Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/6731.md) · Chest Mail · req 15
+- [Ironforge Chain](https://gblaku.github.io/wow-forever-kb/ai/item/6730.md) · Chest Mail · req 11
+- [Ironforge Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/6733.md) · Hands Mail · req 23
+- [Ironforge Gift Collection](https://gblaku.github.io/wow-forever-kb/ai/item/22132.md) · Non-equippable Holiday · req 1
+- [Ironforge Guard's Card](https://gblaku.github.io/wow-forever-kb/ai/item/22141.md) · Non-equippable Holiday · req -
+- [Ironforge Memorial Ring](https://gblaku.github.io/wow-forever-kb/ai/item/4535.md) · Finger Miscellaneous · req -
+- [Ironforge Mint](https://gblaku.github.io/wow-forever-kb/ai/item/20490.md) · Non-equippable Quest · req -
+- [Ironforge Pledge Collection](https://gblaku.github.io/wow-forever-kb/ai/item/22286.md) · Non-equippable Holiday · req -
+- [Ironfur Liver](https://gblaku.github.io/wow-forever-kb/ai/item/6258.md) · Non-equippable Quest · req -
+- [Ironheart Chain](https://gblaku.github.io/wow-forever-kb/ai/item/3166.md) · Chest Mail · req -
+- [Ironheel Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4653.md) · Feet Mail · req -
+- [Ironhide Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15641.md) · Waist Mail · req 46
+- [Ironhide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15639.md) · Wrist Mail · req 45
+- [Ironhide Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15640.md) · Chest Mail · req 51
+- [Ironhide Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15643.md) · Back Cloth · req 44
+- [Ironhide Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15644.md) · Hands Mail · req 47
+- [Ironhide Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/15642.md) · Feet Mail · req 47
+- [Ironhide Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/15645.md) · Head Mail · req 50
+- [Ironhide Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/15646.md) · Legs Mail · req 50
+- [Ironhide Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/15647.md) · Shoulder Mail · req 48
+- [Ironhide Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15648.md) · Shield Shield · req 51
+- [Ironpatch Blade](https://gblaku.github.io/wow-forever-kb/ai/item/12976.md) · One-Hand One-Handed Sword · req 15
+- [Ironplate Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/3160.md) · Shield Shield · req -
+- [Ironshod Bludgeon](https://gblaku.github.io/wow-forever-kb/ai/item/9408.md) · Two-Hand Staff · req 37
+- [Ironspine's Eye](https://gblaku.github.io/wow-forever-kb/ai/item/7686.md) · Finger Miscellaneous · req 30
+- [Ironspine's Fist](https://gblaku.github.io/wow-forever-kb/ai/item/7687.md) · One-Hand One-Handed Mace · req 30
+- [Ironspine's Ribcage](https://gblaku.github.io/wow-forever-kb/ai/item/7688.md) · Chest Mail · req 30
+- [Irontree Heart](https://gblaku.github.io/wow-forever-kb/ai/item/11173.md) · Non-equippable Quest · req -
+- [Ironvine Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22764.md) · Waist Plate · req 60
+- [Ironvine Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/22762.md) · Chest Plate · req 60
+- [Ironvine Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/22763.md) · Hands Plate · req 60
+- [Ironweave Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22306.md) · Waist Cloth · req 56
+- [Ironweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22311.md) · Feet Cloth · req 56
+- [Ironweave Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/22313.md) · Wrist Cloth · req 56
+- [Ironweave Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/22302.md) · Head Cloth · req 58
+- [Ironweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/22304.md) · Hands Cloth · req 56
+- [Ironweave Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/22305.md) · Shoulder Cloth · req 56
+- [Ironweave Pants](https://gblaku.github.io/wow-forever-kb/ai/item/22303.md) · Legs Cloth · req 57
+- [Ironweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/22301.md) · Chest Cloth · req 58
+- [Ironweaver](https://gblaku.github.io/wow-forever-kb/ai/item/13137.md) · Ranged Gun · req 29
+- [Ironweb Spider Silk](https://gblaku.github.io/wow-forever-kb/ai/item/14227.md) · Non-equippable Cloth · req -
+- [Ironwood Blade](https://gblaku.github.io/wow-forever-kb/ai/item/279259.md) · One-Hand One-Handed Sword · req 60
+- [Ironwood Destroyer](https://gblaku.github.io/wow-forever-kb/ai/item/271667.md) · Two-Hand Two-Handed Mace · req -
+- [Ironwood Maul](https://gblaku.github.io/wow-forever-kb/ai/item/4777.md) · Two-Hand Two-Handed Mace · req 13
+- [Ironwood Seed](https://gblaku.github.io/wow-forever-kb/ai/item/17038.md) · Non-equippable Reagent · req -
+- [Ironwood Treebranch](https://gblaku.github.io/wow-forever-kb/ai/item/911.md) · Two-Hand Two-Handed Mace · req 20
+- [Ironwrought Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6177.md) · Wrist Mail · req -
+- [Irradiated Leather Scraps](https://gblaku.github.io/wow-forever-kb/ai/item/213370.md) · Non-equippable Leather · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

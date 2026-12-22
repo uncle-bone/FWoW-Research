@@ -1,0 +1,71 @@
+# Item names starting with GN
+
+Name · slot/type · required level
+
+- [Gnarled Ash Staff](https://gblaku.github.io/wow-forever-kb/ai/item/791.md) · Two-Hand Staff · req 26
+- [Gnarled Harpoon](https://gblaku.github.io/wow-forever-kb/ai/item/209047.md) · Non-equippable Other · req 1
+- [Gnarled Hermit's Staff](https://gblaku.github.io/wow-forever-kb/ai/item/1539.md) · Two-Hand Staff · req 14
+- [Gnarled Short Staff](https://gblaku.github.io/wow-forever-kb/ai/item/1010.md) · Two-Hand Staff · req -
+- [Gnarled Staff](https://gblaku.github.io/wow-forever-kb/ai/item/2030.md) · Two-Hand Staff · req 15
+- [Gnarled Wand of Wild Magic](https://gblaku.github.io/wow-forever-kb/ai/item/209840.md) · Non-equippable Junk · req 1
+- [Gnarlpine Fang](https://gblaku.github.io/wow-forever-kb/ai/item/5220.md) · Non-equippable Quest · req -
+- [Gnarlpine Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/18611.md) · Legs Leather · req 2
+- [Gnarlpine Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/8049.md) · Non-equippable Quest · req -
+- [Gnarlpine Stash Key](https://gblaku.github.io/wow-forever-kb/ai/item/208749.md) · Non-equippable Key · req -
+- [Gnarlpine Totem](https://gblaku.github.io/wow-forever-kb/ai/item/279082.md) · Non-equippable Quest · req 1
+- [Gnawed Bone](https://gblaku.github.io/wow-forever-kb/ai/item/5369.md) · Non-equippable Junk · req -
+- [Gnawed Horse Skull](https://gblaku.github.io/wow-forever-kb/ai/item/267225.md) · Non-equippable Quest · req 1
+- [Gnawed Skull](https://gblaku.github.io/wow-forever-kb/ai/item/271777.md) · Non-equippable Quest · req -
+- [Gni'kiv Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/7740.md) · Non-equippable Quest · req -
+- [Gnoam Sprecklesprocket](https://gblaku.github.io/wow-forever-kb/ai/item/7365.md) · Non-equippable Quest · req -
+- [Gnoll Blood](https://gblaku.github.io/wow-forever-kb/ai/item/204906.md) · Non-equippable Junk · req 1
+- [Gnoll Casting Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/892.md) · Hands Cloth · req 17
+- [Gnoll Crusher Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/274943.md) · Legs Mail · req -
+- [Gnoll Hide Sack](https://gblaku.github.io/wow-forever-kb/ai/item/3233.md) · Bag Bag · req -
+- [Gnoll Kindred Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1213.md) · Wrist Leather · req 9
+- [Gnoll Paw](https://gblaku.github.io/wow-forever-kb/ai/item/725.md) · Non-equippable Quest · req -
+- [Gnoll Punisher](https://gblaku.github.io/wow-forever-kb/ai/item/1214.md) · Main Hand One-Handed Mace · req 12
+- [Gnoll Shackles](https://gblaku.github.io/wow-forever-kb/ai/item/276722.md) · Wrist Mail · req -
+- [Gnoll Skin Bandolier](https://gblaku.github.io/wow-forever-kb/ai/item/19320.md) · Bag Ammo Pouch · req 55
+- [Gnoll Skull Basher](https://gblaku.github.io/wow-forever-kb/ai/item/1440.md) · Main Hand One-Handed Mace · req 14
+- [Gnoll Spittle](https://gblaku.github.io/wow-forever-kb/ai/item/1212.md) · Non-equippable Junk · req -
+- [Gnoll War Harness](https://gblaku.github.io/wow-forever-kb/ai/item/1211.md) · Chest Leather · req 10
+- [Gnollblood Robe](https://gblaku.github.io/wow-forever-kb/ai/item/274946.md) · Chest Cloth · req -
+- [Gnollhide Pants](https://gblaku.github.io/wow-forever-kb/ai/item/270020.md) · Legs Leather · req -
+- [Gnollhide Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/274938.md) · Chest Leather · req -
+- [Gnome Camera Key](https://gblaku.github.io/wow-forever-kb/ai/item/5916.md) · Non-equippable Key · req -
+- [Gnome Engineer Membership Card](https://gblaku.github.io/wow-forever-kb/ai/item/10790.md) · Non-equippable Quest · req -
+- [Gnome Engineer's Renewal Gift](https://gblaku.github.io/wow-forever-kb/ai/item/11423.md) · Non-equippable Junk · req -
+- [Gnome Head on a Stick](https://gblaku.github.io/wow-forever-kb/ai/item/20337.md) · Off Hand Other · req -
+- [Gnome Prize Box](https://gblaku.github.io/wow-forever-kb/ai/item/5857.md) · Non-equippable Quest · req -
+- [Gnome Race Ticket](https://gblaku.github.io/wow-forever-kb/ai/item/5768.md) · Non-equippable Quest · req -
+- [Gnome Skull](https://gblaku.github.io/wow-forever-kb/ai/item/282046.md) · Non-equippable Junk · req -
+- [Gnomebot Operating Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9450.md) · Feet Leather · req 28
+- [Gnomeregan Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/10299.md) · Neck Miscellaneous · req 26
+- [Gnomeregan Archival Data](https://gblaku.github.io/wow-forever-kb/ai/item/267413.md) · Non-equippable Quest · req -
+- [Gnomeregan Band](https://gblaku.github.io/wow-forever-kb/ai/item/10298.md) · Finger Miscellaneous · req 25
+- [Gnomeregan Fallout](https://gblaku.github.io/wow-forever-kb/ai/item/215430.md) · Non-equippable Parts · req -
+- [Gnomeregan Gumdrop](https://gblaku.github.io/wow-forever-kb/ai/item/20494.md) · Non-equippable Quest · req -
+- [Gnomish Alarm-O-Bot](https://gblaku.github.io/wow-forever-kb/ai/item/18645.md) · Non-equippable Device · req -
+- [Gnomish Army Knife](https://gblaku.github.io/wow-forever-kb/ai/item/260811.md) · Non-equippable Parts · req 45
+- [Gnomish Battle Chicken](https://gblaku.github.io/wow-forever-kb/ai/item/10725.md) · Trinket Miscellaneous · req -
+- [Gnomish Cloaking Device](https://gblaku.github.io/wow-forever-kb/ai/item/4397.md) · Trinket Miscellaneous · req -
+- [Gnomish Death Ray](https://gblaku.github.io/wow-forever-kb/ai/item/10645.md) · Trinket Miscellaneous · req -
+- [Gnomish Floatation Device](https://gblaku.github.io/wow-forever-kb/ai/item/270101.md) · Feet Leather · req -
+- [Gnomish Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/10545.md) · Head Cloth · req -
+- [Gnomish Ham Radio](https://gblaku.github.io/wow-forever-kb/ai/item/10723.md) · Trinket Miscellaneous · req -
+- [Gnomish Harm Prevention Belt](https://gblaku.github.io/wow-forever-kb/ai/item/10721.md) · Waist Leather · req -
+- [Gnomish Inventor Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9645.md) · Feet Cloth · req -
+- [Gnomish Mechanic's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/6732.md) · Hands Leather · req -
+- [Gnomish Mind Control Cap](https://gblaku.github.io/wow-forever-kb/ai/item/10726.md) · Head Cloth · req -
+- [Gnomish Net-o-Matic Projector](https://gblaku.github.io/wow-forever-kb/ai/item/10720.md) · Trinket Miscellaneous · req -
+- [Gnomish Poultryizer](https://gblaku.github.io/wow-forever-kb/ai/item/260824.md) · Trinket Miscellaneous · req 60
+- [Gnomish Rocket Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10724.md) · Feet Cloth · req -
+- [Gnomish Shrink Ray](https://gblaku.github.io/wow-forever-kb/ai/item/10716.md) · Trinket Miscellaneous · req -
+- [Gnomish Tools](https://gblaku.github.io/wow-forever-kb/ai/item/4863.md) · Non-equippable Quest · req -
+- [Gnomish Turban of Psychic Might](https://gblaku.github.io/wow-forever-kb/ai/item/21517.md) · Head Cloth · req 60
+- [Gnomish Universal Remote](https://gblaku.github.io/wow-forever-kb/ai/item/7506.md) · Trinket Miscellaneous · req -
+- [Gnomish Water Sinking Device](https://gblaku.github.io/wow-forever-kb/ai/item/9646.md) · Feet Plate · req -
+- [Gnomish Zapper](https://gblaku.github.io/wow-forever-kb/ai/item/4547.md) · Ranged Wand · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

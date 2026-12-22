@@ -1,0 +1,154 @@
+# Item names starting with GL
+
+Name · slot/type · required level
+
+- [Glacial Blade](https://gblaku.github.io/wow-forever-kb/ai/item/19099.md) · One-Hand Dagger · req 60
+- [Glacial Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/22658.md) · Back Cloth · req 60
+- [Glacial Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/22654.md) · Hands Cloth · req 60
+- [Glacial Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/23032.md) · Head Cloth · req 60
+- [Glacial Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/22700.md) · Legs Cloth · req -
+- [Glacial Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/22968.md) · Shoulder Cloth · req -
+- [Glacial Spike](https://gblaku.github.io/wow-forever-kb/ai/item/20035.md) · Main Hand Dagger · req -
+- [Glacial Stone](https://gblaku.github.io/wow-forever-kb/ai/item/5815.md) · Two-Hand Two-Handed Mace · req -
+- [Glacial Vest](https://gblaku.github.io/wow-forever-kb/ai/item/22652.md) · Chest Cloth · req 60
+- [Glacial Wrists](https://gblaku.github.io/wow-forever-kb/ai/item/22655.md) · Wrist Cloth · req 60
+- [Glade Crown](https://gblaku.github.io/wow-forever-kb/ai/item/208760.md) · Non-equippable Other · req 1
+- [Glade Flower](https://gblaku.github.io/wow-forever-kb/ai/item/208609.md) · Non-equippable Other · req 1
+- [Glade Viper Venom](https://gblaku.github.io/wow-forever-kb/ai/item/271776.md) · Non-equippable Quest · req -
+- [Gladius](https://gblaku.github.io/wow-forever-kb/ai/item/2488.md) · One-Hand One-Handed Sword · req 4
+- [Glaive](https://gblaku.github.io/wow-forever-kb/ai/item/275916.md) · Off Hand One-Handed Axe · req 1
+- [Glaive Thrower Muffler](https://gblaku.github.io/wow-forever-kb/ai/item/275700.md) · One-Hand One-Handed Mace · req -
+- [Glass Shooter](https://gblaku.github.io/wow-forever-kb/ai/item/9456.md) · Ranged Gun · req 30
+- [Gleaming Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/15248.md) · Two-Hand Two-Handed Sword · req 15
+- [Gleaming Crescent Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/279274.md) · Non-equippable Quest · req 1
+- [Gleaming Throwing Axe](https://gblaku.github.io/wow-forever-kb/ai/item/15326.md) · Thrown Thrown · req 35
+- [Glimmer](https://gblaku.github.io/wow-forever-kb/ai/item/279392.md) · One-Hand One-Handed Sword · req -
+- [Glimmerchain Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/281316.md) · Legs Mail · req -
+- [Glimmering Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4711.md) · Back Cloth · req 23
+- [Glimmering Flamberge](https://gblaku.github.io/wow-forever-kb/ai/item/15250.md) · Two-Hand Two-Handed Sword · req 27
+- [Glimmering Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6387.md) · Wrist Mail · req 24
+- [Glimmering Mail Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/4071.md) · Chest Mail · req 26
+- [Glimmering Mail Coif](https://gblaku.github.io/wow-forever-kb/ai/item/6389.md) · Head Mail · req 26
+- [Glimmering Mail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/4072.md) · Hands Mail · req 25
+- [Glimmering Mail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/4712.md) · Waist Mail · req 24
+- [Glimmering Mail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/4073.md) · Feet Mail · req 26
+- [Glimmering Mail Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/6386.md) · Legs Mail · req 25
+- [Glimmering Mail Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/6388.md) · Shoulder Mail · req 25
+- [Glimmering Mithril Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/10418.md) · Trinket Miscellaneous · req -
+- [Glimmering Shield](https://gblaku.github.io/wow-forever-kb/ai/item/6400.md) · Shield Shield · req 26
+- [Glimmering Staff](https://gblaku.github.io/wow-forever-kb/ai/item/249392.md) · Two-Hand Staff · req 25
+- [Glinting Steel Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/12259.md) · One-Hand Dagger · req 31
+- [Glistening Frenzy Scale](https://gblaku.github.io/wow-forever-kb/ai/item/4860.md) · Non-equippable Junk · req -
+- [Glistening Stompers](https://gblaku.github.io/wow-forever-kb/ai/item/276727.md) · Feet Mail · req -
+- [Glittering Dalaran Relic](https://gblaku.github.io/wow-forever-kb/ai/item/216946.md) · Non-equippable Quest · req -
+- [Glittering Dust](https://gblaku.github.io/wow-forever-kb/ai/item/20028.md) · Non-equippable Quest · req -
+- [Glittering Sunstone](https://gblaku.github.io/wow-forever-kb/ai/item/277936.md) · Non-equippable Quest · req -
+- [Globe of D'sak](https://gblaku.github.io/wow-forever-kb/ai/item/13261.md) · Held In Off-hand Miscellaneous · req 54
+- [Globe of Water](https://gblaku.github.io/wow-forever-kb/ai/item/7079.md) · Non-equippable Elemental · req -
+- [Glommus's Head](https://gblaku.github.io/wow-forever-kb/ai/item/3552.md) · Non-equippable Quest · req -
+- [Gloom Reaper](https://gblaku.github.io/wow-forever-kb/ai/item/863.md) · One-Hand One-Handed Axe · req 32
+- [Gloom Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5209.md) · Ranged Wand · req 16
+- [Gloom Weed](https://gblaku.github.io/wow-forever-kb/ai/item/12737.md) · Non-equippable Quest · req -
+- [Gloomrise Toxin Sample](https://gblaku.github.io/wow-forever-kb/ai/item/273001.md) · Non-equippable Quest · req -
+- [Gloomshroud Armor](https://gblaku.github.io/wow-forever-kb/ai/item/1489.md) · Chest Leather · req 20
+- [Glorious Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14968.md) · Waist Plate · req 50
+- [Glorious Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/14974.md) · Wrist Plate · req 50
+- [Glorious Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/14966.md) · Chest Plate · req 56
+- [Glorious Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14967.md) · Hands Plate · req 51
+- [Glorious Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/14969.md) · Head Plate · req 54
+- [Glorious Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/14970.md) · Legs Plate · req 53
+- [Glorious Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/14972.md) · Feet Plate · req 51
+- [Glorious Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14973.md) · Shield Shield · req 55
+- [Glorious Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14971.md) · Shoulder Plate · req 52
+- [Glorious Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/4833.md) · Shoulder Mail · req 23
+- [Gloves of Brawn](https://gblaku.github.io/wow-forever-kb/ai/item/2230.md) · Hands Mail · req -
+- [Gloves of Dark Wisdom](https://gblaku.github.io/wow-forever-kb/ai/item/21462.md) · Hands Cloth · req 60
+- [Gloves of Delusional Power](https://gblaku.github.io/wow-forever-kb/ai/item/20618.md) · Hands Cloth · req 60
+- [Gloves of Earthen Power](https://gblaku.github.io/wow-forever-kb/ai/item/21178.md) · Hands Leather · req -
+- [Gloves of Ebru](https://gblaku.github.io/wow-forever-kb/ai/item/21689.md) · Hands Leather · req 60
+- [Gloves of Enforcement](https://gblaku.github.io/wow-forever-kb/ai/item/21672.md) · Hands Leather · req 60
+- [Gloves of Faith](https://gblaku.github.io/wow-forever-kb/ai/item/22517.md) · Hands Cloth · req 60
+- [Gloves of Heroism](https://gblaku.github.io/wow-forever-kb/ai/item/226878.md) · Hands Plate · req -
+- [Gloves of Holy Might](https://gblaku.github.io/wow-forever-kb/ai/item/867.md) · Hands Leather · req 37
+- [Gloves of Insight](https://gblaku.github.io/wow-forever-kb/ai/item/9698.md) · Hands Leather · req -
+- [Gloves of Kapelan](https://gblaku.github.io/wow-forever-kb/ai/item/6744.md) · Hands Cloth · req -
+- [Gloves of Meditation](https://gblaku.github.io/wow-forever-kb/ai/item/4318.md) · Hands Cloth · req 21
+- [Gloves of Prophecy](https://gblaku.github.io/wow-forever-kb/ai/item/16812.md) · Hands Cloth · req 60
+- [Gloves of Rapid Evolution](https://gblaku.github.io/wow-forever-kb/ai/item/19369.md) · Hands Cloth · req 60
+- [Gloves of Restoration](https://gblaku.github.io/wow-forever-kb/ai/item/18309.md) · Hands Leather · req 54
+- [Gloves of Shadowy Mist](https://gblaku.github.io/wow-forever-kb/ai/item/18306.md) · Hands Cloth · req 53
+- [Gloves of Spell Mastery](https://gblaku.github.io/wow-forever-kb/ai/item/14146.md) · Hands Cloth · req 57
+- [Gloves of the Atal'ai Prophet](https://gblaku.github.io/wow-forever-kb/ai/item/10808.md) · Hands Cloth · req 50
+- [Gloves of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/19057.md) · Hands Plate · req 56
+- [Gloves of the Fallen Prophet](https://gblaku.github.io/wow-forever-kb/ai/item/21890.md) · Hands Mail · req 60
+- [Gloves of the Fang](https://gblaku.github.io/wow-forever-kb/ai/item/10413.md) · Hands Leather · req 14
+- [Gloves of The Five Thunders](https://gblaku.github.io/wow-forever-kb/ai/item/227038.md) · Hands Mail · req -
+- [Gloves of the Greatfather](https://gblaku.github.io/wow-forever-kb/ai/item/17721.md) · Hands Leather · req 33
+- [Gloves of the Hidden Temple](https://gblaku.github.io/wow-forever-kb/ai/item/21605.md) · Hands Leather · req 60
+- [Gloves of the Hypnotic Flame](https://gblaku.github.io/wow-forever-kb/ai/item/18808.md) · Hands Cloth · req 60
+- [Gloves of the Immortal](https://gblaku.github.io/wow-forever-kb/ai/item/21888.md) · Hands Cloth · req 60
+- [Gloves of the Messiah](https://gblaku.github.io/wow-forever-kb/ai/item/21619.md) · Hands Cloth · req 60
+- [Gloves of the Moon](https://gblaku.github.io/wow-forever-kb/ai/item/5299.md) · Hands Leather · req -
+- [Gloves of the Pathfinder](https://gblaku.github.io/wow-forever-kb/ai/item/21319.md) · Hands Leather · req -
+- [Gloves of the Redeemed Prophecy](https://gblaku.github.io/wow-forever-kb/ai/item/21889.md) · Hands Plate · req 60
+- [Gloves of the Swarm](https://gblaku.github.io/wow-forever-kb/ai/item/21486.md) · Hands Plate · req 60
+- [Gloves of the Tormented](https://gblaku.github.io/wow-forever-kb/ai/item/22715.md) · Hands Mail · req 60
+- [Gloves of Undead Cleansing](https://gblaku.github.io/wow-forever-kb/ai/item/23084.md) · Hands Cloth · req -
+- [Glowing Black Orb](https://gblaku.github.io/wow-forever-kb/ai/item/20694.md) · Held In Off-hand Miscellaneous · req 55
+- [Glowing Brightwood Staff](https://gblaku.github.io/wow-forever-kb/ai/item/812.md) · Two-Hand Staff · req 49
+- [Glowing Cat Figurine](https://gblaku.github.io/wow-forever-kb/ai/item/5332.md) · Non-equippable Junk · req -
+- [Glowing Copper Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250482.md) · Feet Mail · req 10
+- [Glowing Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/273852.md) · Non-equippable Quest · req -
+- [Glowing Crystal Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/286269.md) · Non-equippable Quest · req 1
+- [Glowing Crystal Prison](https://gblaku.github.io/wow-forever-kb/ai/item/18601.md) · Non-equippable Quest · req -
+- [Glowing Crystal Ring](https://gblaku.github.io/wow-forever-kb/ai/item/18402.md) · Finger Miscellaneous · req -
+- [Glowing Ember](https://gblaku.github.io/wow-forever-kb/ai/item/6655.md) · Non-equippable Quest · req -
+- [Glowing Eye](https://gblaku.github.io/wow-forever-kb/ai/item/223334.md) · Non-equippable Quest · req -
+- [Glowing Eye of Mordresh](https://gblaku.github.io/wow-forever-kb/ai/item/10769.md) · Neck Miscellaneous · req 36
+- [Glowing Fragment of Air](https://gblaku.github.io/wow-forever-kb/ai/item/220525.md) · Non-equippable Quest · req -
+- [Glowing Fragment of Earth](https://gblaku.github.io/wow-forever-kb/ai/item/221358.md) · Non-equippable Quest · req -
+- [Glowing Fragment of Fire](https://gblaku.github.io/wow-forever-kb/ai/item/221356.md) · Non-equippable Quest · req -
+- [Glowing Fragment of Water](https://gblaku.github.io/wow-forever-kb/ai/item/221357.md) · Non-equippable Quest · req -
+- [Glowing Fruit](https://gblaku.github.io/wow-forever-kb/ai/item/5189.md) · Non-equippable Quest · req -
+- [Glowing Gem](https://gblaku.github.io/wow-forever-kb/ai/item/5463.md) · Non-equippable Quest · req -
+- [Glowing Green Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/5002.md) · Neck Miscellaneous · req 25
+- [Glowing Hunk of the Beast's Flesh](https://gblaku.github.io/wow-forever-kb/ai/item/12710.md) · Non-equippable Quest · req -
+- [Glowing Kaleidoscope](https://gblaku.github.io/wow-forever-kb/ai/item/274093.md) · Non-equippable Key · req -
+- [Glowing Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/2017.md) · Wrist Leather · req 23
+- [Glowing Lizardscale Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6449.md) · Back Cloth · req 17
+- [Glowing Magical Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/13106.md) · Wrist Cloth · req 26
+- [Glowing Recall Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/282416.md) · Non-equippable Quest · req -
+- [Glowing Scorpid Blood](https://gblaku.github.io/wow-forever-kb/ai/item/19933.md) · Non-equippable Junk · req -
+- [Glowing Scroll of Spatial Mending](https://gblaku.github.io/wow-forever-kb/ai/item/231836.md) · Non-equippable Other · req 1
+- [Glowing Shadowhide Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/1962.md) · Non-equippable Quest · req 15
+- [Glowing Shard](https://gblaku.github.io/wow-forever-kb/ai/item/10441.md) · Non-equippable Quest · req 15
+- [Glowing Soul Gem](https://gblaku.github.io/wow-forever-kb/ai/item/5366.md) · Non-equippable Quest · req -
+- [Glowing Thresher Cape](https://gblaku.github.io/wow-forever-kb/ai/item/6901.md) · Back Cloth · req 24
+- [Glowing Wax Stick](https://gblaku.github.io/wow-forever-kb/ai/item/1434.md) · Non-equippable Other · req -
+- [Glowstar Rod](https://gblaku.github.io/wow-forever-kb/ai/item/15281.md) · Ranged Wand · req 52
+- [Gluth's Missing Collar](https://gblaku.github.io/wow-forever-kb/ai/item/22981.md) · Neck Miscellaneous · req 60
+- [Glutton Shackle](https://gblaku.github.io/wow-forever-kb/ai/item/3156.md) · Non-equippable Quest · req -
+- [Glutton's Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/10772.md) · One-Hand One-Handed Axe · req 36
+- [Glyph of Azora](https://gblaku.github.io/wow-forever-kb/ai/item/1083.md) · Non-equippable Quest · req -
+- [Glyph of Deflection](https://gblaku.github.io/wow-forever-kb/ai/item/23040.md) · Trinket Miscellaneous · req 60
+- [Glyphed Belt](https://gblaku.github.io/wow-forever-kb/ai/item/6421.md) · Waist Leather · req 33
+- [Glyphed Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6420.md) · Feet Leather · req 34
+- [Glyphed Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4059.md) · Wrist Leather · req 32
+- [Glyphed Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/4058.md) · Chest Leather · req 36
+- [Glyphed Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/4067.md) · Shield Shield · req 34
+- [Glyphed Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4732.md) · Back Cloth · req 32
+- [Glyphed Crystal Prism](https://gblaku.github.io/wow-forever-kb/ai/item/20463.md) · Non-equippable Quest · req -
+- [Glyphed Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/4731.md) · Shoulder Leather · req 34
+- [Glyphed Helm](https://gblaku.github.io/wow-forever-kb/ai/item/6422.md) · Head Leather · req 34
+- [Glyphed Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4060.md) · Legs Leather · req 35
+- [Glyphed Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/6419.md) · Hands Leather · req 33
+- [Glyphed Oaken Branch](https://gblaku.github.io/wow-forever-kb/ai/item/12663.md) · Non-equippable Quest · req -
+- [Glyphic Letter](https://gblaku.github.io/wow-forever-kb/ai/item/9571.md) · Non-equippable Quest · req -
+- [Glyphic Memorandum](https://gblaku.github.io/wow-forever-kb/ai/item/9573.md) · Non-equippable Quest · req -
+- [Glyphic Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/282380.md) · Non-equippable Quest · req -
+- [Glyphic Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/9574.md) · Non-equippable Quest · req -
+- [Glyphic Tablet](https://gblaku.github.io/wow-forever-kb/ai/item/9575.md) · Non-equippable Quest · req -
+- [Glyphs of Calling](https://gblaku.github.io/wow-forever-kb/ai/item/20464.md) · Non-equippable Junk · req -
+- [Glyphs of Summoning](https://gblaku.github.io/wow-forever-kb/ai/item/7464.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,103 @@
+# Item names starting with HO
+
+Name · slot/type · required level
+
+- [Hoard of the Black Dragonflight](https://gblaku.github.io/wow-forever-kb/ai/item/10569.md) · Non-equippable Junk · req -
+- [Hoarder's Foot](https://gblaku.github.io/wow-forever-kb/ai/item/252671.md) · Non-equippable Junk · req -
+- [Hol'anyee's Big Book of Big Lizards](https://gblaku.github.io/wow-forever-kb/ai/item/275903.md) · Non-equippable Quest · req -
+- [Holiday Cheesewheel](https://gblaku.github.io/wow-forever-kb/ai/item/17406.md) · Non-equippable Food & Drink · req 5
+- [Holiday Spices](https://gblaku.github.io/wow-forever-kb/ai/item/17194.md) · Non-equippable Holiday · req -
+- [Holiday Spirits](https://gblaku.github.io/wow-forever-kb/ai/item/17196.md) · Non-equippable Food & Drink · req 1
+- [Hollee's Note](https://gblaku.github.io/wow-forever-kb/ai/item/281243.md) · Non-equippable Quest · req 1
+- [Hollow Emblem](https://gblaku.github.io/wow-forever-kb/ai/item/217717.md) · Non-equippable Junk · req -
+- [Hollow Vulture Bone](https://gblaku.github.io/wow-forever-kb/ai/item/5848.md) · Non-equippable Quest · req -
+- [Hollow Wing Bone](https://gblaku.github.io/wow-forever-kb/ai/item/11418.md) · Non-equippable Junk · req -
+- [Hollowfang Blade](https://gblaku.github.io/wow-forever-kb/ai/item/2020.md) · One-Hand Dagger · req 13
+- [Holstered Replica Ironforge Air Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/276236.md) · Non-equippable Other · req -
+- [Holy Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/239119.md) · Non-equippable Quest · req 1
+- [Holy Bologna: What the Light Won't Tell You](https://gblaku.github.io/wow-forever-kb/ai/item/18362.md) · Non-equippable Quest · req 54
+- [Holy Candle](https://gblaku.github.io/wow-forever-kb/ai/item/17028.md) · Non-equippable Reagent · req -
+- [Holy Diadem](https://gblaku.github.io/wow-forever-kb/ai/item/2623.md) · Head Cloth · req 36
+- [Holy Hand Grenade of Alterac](https://gblaku.github.io/wow-forever-kb/ai/item/284868.md) · Non-equippable Explosives · req -
+- [Holy Mightstone](https://gblaku.github.io/wow-forever-kb/ai/item/20620.md) · Non-equippable Junk · req -
+- [Holy Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/6051.md) · Non-equippable Potions · req 10
+- [Holy Relic Shard](https://gblaku.github.io/wow-forever-kb/ai/item/3006.md) · Trinket Miscellaneous · req 20
+- [Holy Relic Water](https://gblaku.github.io/wow-forever-kb/ai/item/4030.md) · Trinket Miscellaneous · req 40
+- [Holy Salts](https://gblaku.github.io/wow-forever-kb/ai/item/239016.md) · Non-equippable Cooking · req 1
+- [Holy Shroud](https://gblaku.github.io/wow-forever-kb/ai/item/2721.md) · Head Cloth · req 27
+- [Holy Spring Water](https://gblaku.github.io/wow-forever-kb/ai/item/737.md) · Non-equippable Quest · req -
+- [Holy War Sword](https://gblaku.github.io/wow-forever-kb/ai/item/15221.md) · One-Hand One-Handed Sword · req 60
+- [Homemade Bread](https://gblaku.github.io/wow-forever-kb/ai/item/22176.md) · Non-equippable Holiday · req -
+- [Homemade Cherry Pie](https://gblaku.github.io/wow-forever-kb/ai/item/8950.md) · Non-equippable Food & Drink · req 45
+- [Homestitched Robe](https://gblaku.github.io/wow-forever-kb/ai/item/257330.md) · Chest Cloth · req -
+- [Honed Greathammer](https://gblaku.github.io/wow-forever-kb/ai/item/257345.md) · Two-Hand Two-Handed Mace · req -
+- [Honed Stiletto](https://gblaku.github.io/wow-forever-kb/ai/item/15242.md) · One-Hand Dagger · req 25
+- [Honor Guard's Plate](https://gblaku.github.io/wow-forever-kb/ai/item/260178.md) · Chest Plate · req -
+- [Honorary Picks](https://gblaku.github.io/wow-forever-kb/ai/item/16311.md) · Non-equippable Quest · req -
+- [Honorbound Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/286426.md) · Back Cloth · req -
+- [Honorguard Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/9650.md) · Chest Mail · req -
+- [Hooded Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/3732.md) · Head Cloth · req -
+- [Hoodoo Hex](https://gblaku.github.io/wow-forever-kb/ai/item/19788.md) · Non-equippable Junk · req 60
+- [Hoodoo Hunting Bow](https://gblaku.github.io/wow-forever-kb/ai/item/19993.md) · Ranged Bow · req 60
+- [Hoof of Lakota'mani](https://gblaku.github.io/wow-forever-kb/ai/item/5099.md) · Non-equippable Quest · req 10
+- [Hoof-Holstered Blade](https://gblaku.github.io/wow-forever-kb/ai/item/277988.md) · One-Hand Dagger · req -
+- [Hoof-Shaped Foot Pedal](https://gblaku.github.io/wow-forever-kb/ai/item/269902.md) · Non-equippable Device · req 1
+- [Hook Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/3184.md) · One-Hand Dagger · req 15
+- [Hook of the Master Angler](https://gblaku.github.io/wow-forever-kb/ai/item/19979.md) · Trinket Miscellaneous · req -
+- [Hookfang Shanker](https://gblaku.github.io/wow-forever-kb/ai/item/11635.md) · One-Hand Dagger · req 49
+- [Hoop Earring](https://gblaku.github.io/wow-forever-kb/ai/item/9355.md) · Non-equippable Junk · req -
+- [Hops](https://gblaku.github.io/wow-forever-kb/ai/item/1274.md) · Non-equippable Quest · req -
+- [Horde Battle Standard](https://gblaku.github.io/wow-forever-kb/ai/item/18607.md) · Non-equippable Other · req -
+- [Horde Commendation Signet](https://gblaku.github.io/wow-forever-kb/ai/item/21438.md) · Non-equippable Junk · req -
+- [Horde Flag](https://gblaku.github.io/wow-forever-kb/ai/item/253249.md) · Non-equippable Quest · req -
+- [Horde Gift Collection](https://gblaku.github.io/wow-forever-kb/ai/item/22263.md) · Non-equippable Holiday · req 1
+- [Horde Warbanner](https://gblaku.github.io/wow-forever-kb/ai/item/208739.md) · Non-equippable Junk · req 1
+- [Horizon Choker](https://gblaku.github.io/wow-forever-kb/ai/item/13085.md) · Neck Miscellaneous · req 46
+- [Horn of Arra'chea](https://gblaku.github.io/wow-forever-kb/ai/item/4841.md) · Non-equippable Quest · req -
+- [Horn of Awakening](https://gblaku.github.io/wow-forever-kb/ai/item/13536.md) · Non-equippable Quest · req -
+- [Horn of Echeyakee](https://gblaku.github.io/wow-forever-kb/ai/item/10327.md) · Non-equippable Quest · req -
+- [Horn of Hatetalon](https://gblaku.github.io/wow-forever-kb/ai/item/9530.md) · Non-equippable Quest · req -
+- [Horn of the Arctic Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/12351.md) · Non-equippable Mount · req 60
+- [Horn of the Black War Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/18245.md) · Non-equippable Mount · req 40
+- [Horn of the Black Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/1041.md) · Non-equippable Mount · req 40
+- [Horn of the Brown Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/5668.md) · Non-equippable Mount · req 40
+- [Horn of the Dire Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/5665.md) · Non-equippable Mount · req 40
+- [Horn of the Frostwolf Howler](https://gblaku.github.io/wow-forever-kb/ai/item/19029.md) · Non-equippable Mount · req 60
+- [Horn of the Gray Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/1134.md) · Non-equippable Junk · req 40
+- [Horn of the Red Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/5663.md) · Non-equippable Junk · req 40
+- [Horn of the Red Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/12330.md) · Non-equippable Mount · req 60
+- [Horn of the Skeletal Mount](https://gblaku.github.io/wow-forever-kb/ai/item/8583.md) · Non-equippable Junk · req 40
+- [Horn of the Swift Brown Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/18796.md) · Non-equippable Mount · req 60
+- [Horn of the Swift Gray Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/18798.md) · Non-equippable Mount · req 60
+- [Horn of the Swift Timber Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/18797.md) · Non-equippable Mount · req 60
+- [Horn of the Timber Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/1132.md) · Non-equippable Mount · req 40
+- [Horn of the Winter Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/1133.md) · Non-equippable Junk · req 40
+- [Horn of Ve'han](https://gblaku.github.io/wow-forever-kb/ai/item/275736.md) · Neck Miscellaneous · req -
+- [Horn of Vorlus](https://gblaku.github.io/wow-forever-kb/ai/item/6805.md) · Non-equippable Quest · req -
+- [Horn of Xelthos](https://gblaku.github.io/wow-forever-kb/ai/item/210183.md) · Non-equippable Quest · req 1
+- [Horn Ring](https://gblaku.github.io/wow-forever-kb/ai/item/17692.md) · Finger Miscellaneous · req -
+- [Hornbeam Heft](https://gblaku.github.io/wow-forever-kb/ai/item/271664.md) · One-Hand One-Handed Axe · req -
+- [Hornbeam Seed](https://gblaku.github.io/wow-forever-kb/ai/item/17037.md) · Non-equippable Reagent · req -
+- [Horned Viking Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/9394.md) · Head Plate · req 40
+- [Horns of Eranikus](https://gblaku.github.io/wow-forever-kb/ai/item/10833.md) · Head Mail · req 51
+- [Horns of Nez'ra](https://gblaku.github.io/wow-forever-kb/ai/item/7906.md) · Non-equippable Quest · req -
+- [Hornwood Recurve Bow](https://gblaku.github.io/wow-forever-kb/ai/item/2506.md) · Ranged Bow · req 3
+- [Horrible Rootcore](https://gblaku.github.io/wow-forever-kb/ai/item/270180.md) · Non-equippable Quest · req -
+- [Hot Lion Chops](https://gblaku.github.io/wow-forever-kb/ai/item/3727.md) · Non-equippable Food & Drink · req 15
+- [Hot Smoked Bass](https://gblaku.github.io/wow-forever-kb/ai/item/13929.md) · Non-equippable Food & Drink · req 35
+- [Hot Spices](https://gblaku.github.io/wow-forever-kb/ai/item/2692.md) · Non-equippable Other · req -
+- [Hot Tip](https://gblaku.github.io/wow-forever-kb/ai/item/210330.md) · Non-equippable Junk · req 1
+- [Hot Wolf Ribs](https://gblaku.github.io/wow-forever-kb/ai/item/13851.md) · Non-equippable Food & Drink · req 25
+- [Hotshot Pilot's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9491.md) · Hands Cloth · req 27
+- [Hound Jawbone](https://gblaku.github.io/wow-forever-kb/ai/item/207973.md) · Non-equippable Junk · req 1
+- [Houndmaster's Bow](https://gblaku.github.io/wow-forever-kb/ai/item/11628.md) · Ranged Bow · req 48
+- [Houndmaster's Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/11629.md) · Ranged Gun · req 48
+- [Hourglass Sand](https://gblaku.github.io/wow-forever-kb/ai/item/19183.md) · Non-equippable Other · req -
+- [House Prop](https://gblaku.github.io/wow-forever-kb/ai/item/239223.md) · Non-equippable Quest · req -
+- [How to Make Friend](https://gblaku.github.io/wow-forever-kb/ai/item/271646.md) · Non-equippable Junk · req -
+- [Howin's Missive](https://gblaku.github.io/wow-forever-kb/ai/item/280392.md) · Non-equippable Quest · req 1
+- [Howlhide Vest](https://gblaku.github.io/wow-forever-kb/ai/item/281284.md) · Chest Leather · req -
+- [Howling Blade](https://gblaku.github.io/wow-forever-kb/ai/item/6331.md) · One-Hand Dagger · req 31
+- [Howling Idol](https://gblaku.github.io/wow-forever-kb/ai/item/272427.md) · Relic Idol · req 60
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

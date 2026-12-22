@@ -1,0 +1,198 @@
+# Item names starting with SP
+
+Name · slot/type · required level
+
+- [Spare Part](https://gblaku.github.io/wow-forever-kb/ai/item/272977.md) · Non-equippable Quest · req 55
+- [Spare Reaper Parts](https://gblaku.github.io/wow-forever-kb/ai/item/209056.md) · Non-equippable Junk · req 1
+- [Spark of the People's Militia](https://gblaku.github.io/wow-forever-kb/ai/item/12296.md) · Ranged Wand · req -
+- [Sparklematic-Wrapped Box](https://gblaku.github.io/wow-forever-kb/ai/item/9363.md) · Non-equippable Junk · req -
+- [Sparkleshell Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15575.md) · Waist Mail · req 31
+- [Sparkleshell Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15577.md) · Wrist Mail · req 31
+- [Sparkleshell Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15578.md) · Chest Mail · req 36
+- [Sparkleshell Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15579.md) · Back Cloth · req 30
+- [Sparkleshell Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15581.md) · Hands Mail · req 33
+- [Sparkleshell Headwrap](https://gblaku.github.io/wow-forever-kb/ai/item/15580.md) · Head Mail · req 35
+- [Sparkleshell Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/15582.md) · Legs Mail · req 35
+- [Sparkleshell Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/13131.md) · Shoulder Mail · req 24
+- [Sparkleshell Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/15576.md) · Feet Mail · req 34
+- [Sparkleshell Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15584.md) · Shield Shield · req 36
+- [Sparkleshell Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/15583.md) · Shoulder Mail · req 36
+- [Sparkling Crystal Wand](https://gblaku.github.io/wow-forever-kb/ai/item/20672.md) · Ranged Wand · req 57
+- [Sparkly Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/11940.md) · Non-equippable Junk · req -
+- [Sparkmetal Coif](https://gblaku.github.io/wow-forever-kb/ai/item/1282.md) · Head Mail · req -
+- [Spaulders of a Lost Age](https://gblaku.github.io/wow-forever-kb/ai/item/9430.md) · Shoulder Mail · req 40
+- [Spaulders of Heroism](https://gblaku.github.io/wow-forever-kb/ai/item/22001.md) · Shoulder Plate · req -
+- [Spaulders of the Grand Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/23667.md) · Shoulder Plate · req 60
+- [Spaulders of the Unseen](https://gblaku.github.io/wow-forever-kb/ai/item/13116.md) · Shoulder Leather · req 56
+- [Spaulders of Valor](https://gblaku.github.io/wow-forever-kb/ai/item/16733.md) · Shoulder Plate · req 55
+- [Speargrass Cuttings](https://gblaku.github.io/wow-forever-kb/ai/item/277279.md) · Non-equippable Quest · req -
+- [Special Chicken Feed](https://gblaku.github.io/wow-forever-kb/ai/item/11109.md) · Non-equippable Food & Drink · req 1
+- [Speck of Dream Dust](https://gblaku.github.io/wow-forever-kb/ai/item/5803.md) · Non-equippable Quest · req -
+- [Speckled Shell Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/4556.md) · Non-equippable Junk · req -
+- [Speckled Tastyfish](https://gblaku.github.io/wow-forever-kb/ai/item/19807.md) · Non-equippable Other · req -
+- [Specklefin Feast](https://gblaku.github.io/wow-forever-kb/ai/item/238641.md) · Non-equippable Other · req 55
+- [Specter's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/18758.md) · One-Hand Dagger · req 57
+- [Spectral Bear Cub](https://gblaku.github.io/wow-forever-kb/ai/item/277714.md) · Non-equippable Pet · req -
+- [Spectral Bear Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/277717.md) · Tabard Miscellaneous · req -
+- [Spectral Comb](https://gblaku.github.io/wow-forever-kb/ai/item/1453.md) · Non-equippable Quest · req -
+- [Spectral Essence](https://gblaku.github.io/wow-forever-kb/ai/item/13544.md) · Trinket Miscellaneous · req -
+- [Spectral Iron Ore](https://gblaku.github.io/wow-forever-kb/ai/item/259226.md) · Non-equippable Quest · req 1
+- [Spectral Magister's Commission](https://gblaku.github.io/wow-forever-kb/ai/item/272180.md) · One-Hand One-Handed Sword · req 1
+- [Spectral Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/12047.md) · Neck Miscellaneous · req 25
+- [Spectral Spirits](https://gblaku.github.io/wow-forever-kb/ai/item/260629.md) · Non-equippable Food & Drink · req 1
+- [Spectral Wolf Pack](https://gblaku.github.io/wow-forever-kb/ai/item/286756.md) · Non-equippable Mount · req 60
+- [Speedsteel Rapier](https://gblaku.github.io/wow-forever-kb/ai/item/13034.md) · One-Hand One-Handed Sword · req 36
+- [Speedy Racer Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/9653.md) · Head Cloth · req -
+- [Spell Notes: Advanced Warding](https://gblaku.github.io/wow-forever-kb/ai/item/221487.md) · Non-equippable Other · req 1
+- [Spell Notes: Arcane Barrage](https://gblaku.github.io/wow-forever-kb/ai/item/225689.md) · Non-equippable Other · req 1
+- [Spell Notes: Arcane Blast](https://gblaku.github.io/wow-forever-kb/ai/item/211691.md) · Non-equippable Other · req 1
+- [Spell Notes: Arcane Surge](https://gblaku.github.io/wow-forever-kb/ai/item/211386.md) · Non-equippable Book · req 1
+- [Spell Notes: Balefire Bolt](https://gblaku.github.io/wow-forever-kb/ai/item/223147.md) · Non-equippable Other · req 1
+- [Spell Notes: BIVOLG NIMB](https://gblaku.github.io/wow-forever-kb/ai/item/209028.md) · Non-equippable Junk · req -
+- [Spell Notes: Brain Freeze](https://gblaku.github.io/wow-forever-kb/ai/item/208853.md) · Non-equippable Book · req 1
+- [Spell Notes: Burnout](https://gblaku.github.io/wow-forever-kb/ai/item/203748.md) · Non-equippable Book · req 1
+- [Spell Notes: CALE ENCI](https://gblaku.github.io/wow-forever-kb/ai/item/203751.md) · Non-equippable Junk · req -
+- [Spell Notes: Deep Freeze](https://gblaku.github.io/wow-forever-kb/ai/item/235597.md) · Non-equippable Other · req 1
+- [Spell Notes: Enlightenment](https://gblaku.github.io/wow-forever-kb/ai/item/203749.md) · Non-equippable Book · req 1
+- [Spell Notes: Fingers of Frost](https://gblaku.github.io/wow-forever-kb/ai/item/203747.md) · Non-equippable Book · req 1
+- [Spell Notes: Frozen Orb](https://gblaku.github.io/wow-forever-kb/ai/item/225690.md) · Non-equippable Other · req 1
+- [Spell Notes: Ice Lance](https://gblaku.github.io/wow-forever-kb/ai/item/203745.md) · Non-equippable Book · req 1
+- [Spell Notes: Icy Veins](https://gblaku.github.io/wow-forever-kb/ai/item/235598.md) · Non-equippable Other · req 1
+- [Spell Notes: ILMEGAI SARRBES](https://gblaku.github.io/wow-forever-kb/ai/item/210179.md) · Non-equippable Junk · req -
+- [Spell Notes: Living Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/208799.md) · Non-equippable Other · req 1
+- [Spell Notes: Living Flame](https://gblaku.github.io/wow-forever-kb/ai/item/203746.md) · Non-equippable Book · req 1
+- [Spell Notes: Mass Regeneration](https://gblaku.github.io/wow-forever-kb/ai/item/211514.md) · Non-equippable Other · req 1
+- [Spell Notes: MILEGIN VALF](https://gblaku.github.io/wow-forever-kb/ai/item/203752.md) · Non-equippable Junk · req -
+- [Spell Notes: Missile Barrage](https://gblaku.github.io/wow-forever-kb/ai/item/213112.md) · Non-equippable Other · req 1
+- [Spell Notes: Molten Armor](https://gblaku.github.io/wow-forever-kb/ai/item/221480.md) · Non-equippable Other · req 1
+- [Spell Notes: Overheat](https://gblaku.github.io/wow-forever-kb/ai/item/225691.md) · Non-equippable Other · req 1
+- [Spell Notes: Regeneration](https://gblaku.github.io/wow-forever-kb/ai/item/208753.md) · Non-equippable Book · req 1
+- [Spell Notes: Rewind Time](https://gblaku.github.io/wow-forever-kb/ai/item/210654.md) · Non-equippable Book · req 1
+- [Spell Notes: RING SEFF OSTROF](https://gblaku.github.io/wow-forever-kb/ai/item/203753.md) · Non-equippable Junk · req -
+- [Spell Notes: Temporal Anomaly](https://gblaku.github.io/wow-forever-kb/ai/item/235599.md) · Non-equippable Other · req 1
+- [Spell Notes: TENGI RONEERA](https://gblaku.github.io/wow-forever-kb/ai/item/208754.md) · Non-equippable Junk · req -
+- [Spell Notes: TERWEM DINI](https://gblaku.github.io/wow-forever-kb/ai/item/210655.md) · Non-equippable Junk · req -
+- [Spellbinder Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4684.md) · Waist Cloth · req 8
+- [Spellbinder Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2971.md) · Feet Cloth · req 9
+- [Spellbinder Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3643.md) · Wrist Cloth · req 9
+- [Spellbinder Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4683.md) · Back Cloth · req 8
+- [Spellbinder Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2972.md) · Hands Cloth · req 9
+- [Spellbinder Orb](https://gblaku.github.io/wow-forever-kb/ai/item/15926.md) · Held In Off-hand Miscellaneous · req 12
+- [Spellbinder Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2970.md) · Legs Cloth · req 11
+- [Spellbinder Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6528.md) · Chest Cloth · req 12
+- [Spellbinder Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2969.md) · Chest Cloth · req 12
+- [Spellblasting Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250934.md) · Non-equippable Potions · req 25
+- [Spellbound Tome](https://gblaku.github.io/wow-forever-kb/ai/item/18695.md) · Held In Off-hand Miscellaneous · req 57
+- [Spellcrafter Wand](https://gblaku.github.io/wow-forever-kb/ai/item/6677.md) · Ranged Wand · req -
+- [Spellforce Rod](https://gblaku.github.io/wow-forever-kb/ai/item/1664.md) · Two-Hand Staff · req 36
+- [Spellpower Goggles Xtreme](https://gblaku.github.io/wow-forever-kb/ai/item/10502.md) · Head Cloth · req -
+- [Spellpower Goggles Xtreme Plus](https://gblaku.github.io/wow-forever-kb/ai/item/15999.md) · Head Cloth · req -
+- [Spells of Shadow](https://gblaku.github.io/wow-forever-kb/ai/item/14395.md) · Non-equippable Quest · req -
+- [Spellshifter Rod](https://gblaku.github.io/wow-forever-kb/ai/item/9527.md) · Two-Hand Staff · req -
+- [Spellshock Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9484.md) · Legs Cloth · req 45
+- [Spellstone](https://gblaku.github.io/wow-forever-kb/ai/item/5522.md) · Non-equippable Miscellaneous · req -
+- [Spellweaver's Turban](https://gblaku.github.io/wow-forever-kb/ai/item/22267.md) · Head Cloth · req 60
+- [Spent Voidcore](https://gblaku.github.io/wow-forever-kb/ai/item/216635.md) · Non-equippable Quest · req -
+- [Spiced Beef Jerky](https://gblaku.github.io/wow-forever-kb/ai/item/19304.md) · Non-equippable Food & Drink · req 5
+- [Spiced Chili Crab](https://gblaku.github.io/wow-forever-kb/ai/item/12216.md) · Non-equippable Food & Drink · req 25
+- [Spiced Wolf Meat](https://gblaku.github.io/wow-forever-kb/ai/item/2680.md) · Non-equippable Food & Drink · req 1
+- [Spiced Wolf Ribs](https://gblaku.github.io/wow-forever-kb/ai/item/12211.md) · Non-equippable Food & Drink · req 25
+- [Spicy Beefstick](https://gblaku.github.io/wow-forever-kb/ai/item/17408.md) · Non-equippable Food & Drink · req 35
+- [Spicy Smoothie](https://gblaku.github.io/wow-forever-kb/ai/item/249875.md) · Non-equippable Food & Drink · req 35
+- [Spider Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4328.md) · Waist Cloth · req 31
+- [Spider Ichor](https://gblaku.github.io/wow-forever-kb/ai/item/3174.md) · Non-equippable Cooking · req -
+- [Spider Palp](https://gblaku.github.io/wow-forever-kb/ai/item/4428.md) · Non-equippable Junk · req -
+- [Spider Sausage](https://gblaku.github.io/wow-forever-kb/ai/item/17222.md) · Non-equippable Food & Drink · req 35
+- [Spider Silk Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/4321.md) · Feet Cloth · req 23
+- [Spider Web Robe](https://gblaku.github.io/wow-forever-kb/ai/item/3328.md) · Chest Cloth · req 4
+- [Spider's Silk](https://gblaku.github.io/wow-forever-kb/ai/item/3182.md) · Non-equippable Cloth · req -
+- [Spiderfang Carapace](https://gblaku.github.io/wow-forever-kb/ai/item/11633.md) · Chest Plate · req 49
+- [Spidersilk Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4320.md) · Feet Cloth · req 20
+- [Spidersilk Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/276891.md) · Bag Bag · req -
+- [Spidersilk Sack](https://gblaku.github.io/wow-forever-kb/ai/item/276892.md) · Bag Reagent Bag · req -
+- [Spidertank Oilrag](https://gblaku.github.io/wow-forever-kb/ai/item/9448.md) · Wrist Cloth · req 28
+- [Spiked Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15515.md) · Waist Mail · req 20
+- [Spiked Chain Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15518.md) · Chest Mail · req 25
+- [Spiked Chain Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15519.md) · Back Cloth · req 18
+- [Spiked Chain Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15520.md) · Hands Mail · req 21
+- [Spiked Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15521.md) · Legs Mail · req 22
+- [Spiked Chain Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15522.md) · Shield Shield · req 24
+- [Spiked Chain Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/15523.md) · Shoulder Mail · req 22
+- [Spiked Chain Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/15516.md) · Feet Mail · req 22
+- [Spiked Chain Wristbands](https://gblaku.github.io/wow-forever-kb/ai/item/15517.md) · Wrist Mail · req 20
+- [Spiked Club](https://gblaku.github.io/wow-forever-kb/ai/item/4564.md) · Two-Hand Two-Handed Mace · req 8
+- [Spiked Collar](https://gblaku.github.io/wow-forever-kb/ai/item/1187.md) · Non-equippable Other · req 27
+- [Spiked Collar](https://gblaku.github.io/wow-forever-kb/ai/item/280911.md) · Non-equippable Quest · req -
+- [Spiked Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/13822.md) · One-Hand Dagger · req 48
+- [Spiked Wooden Plank](https://gblaku.github.io/wow-forever-kb/ai/item/3329.md) · Main Hand One-Handed Mace · req 6
+- [Spikelash Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/6333.md) · One-Hand Dagger · req 17
+- [Spinal Reaper](https://gblaku.github.io/wow-forever-kb/ai/item/17104.md) · Two-Hand Two-Handed Axe · req 60
+- [Spined Bat Wing](https://gblaku.github.io/wow-forever-kb/ai/item/11391.md) · Non-equippable Junk · req -
+- [Spinefin Halibut](https://gblaku.github.io/wow-forever-kb/ai/item/8957.md) · Non-equippable Food & Drink · req 45
+- [Spinel Ring](https://gblaku.github.io/wow-forever-kb/ai/item/11970.md) · Finger Miscellaneous · req 29
+- [Spineshatter](https://gblaku.github.io/wow-forever-kb/ai/item/19335.md) · Main Hand One-Handed Mace · req 60
+- [Spinner Fang](https://gblaku.github.io/wow-forever-kb/ai/item/2664.md) · One-Hand Dagger · req 13
+- [Spinning Wheel](https://gblaku.github.io/wow-forever-kb/ai/item/279943.md) · Non-equippable Other · req -
+- [Spire of Astral Awakening](https://gblaku.github.io/wow-forever-kb/ai/item/254687.md) · Two-Hand Staff · req -
+- [Spire of Hakkar](https://gblaku.github.io/wow-forever-kb/ai/item/10844.md) · Two-Hand Staff · req 49
+- [Spire of the Stoneshaper](https://gblaku.github.io/wow-forever-kb/ai/item/12532.md) · Two-Hand Staff · req 51
+- [Spire of Twilight](https://gblaku.github.io/wow-forever-kb/ai/item/22801.md) · Two-Hand Staff · req 60
+- [Spire Spider Egg](https://gblaku.github.io/wow-forever-kb/ai/item/12530.md) · Non-equippable Quest · req -
+- [Spirewind Fetter](https://gblaku.github.io/wow-forever-kb/ai/item/9406.md) · Chest Leather · req 30
+- [Spirit Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4792.md) · Back Cloth · req 18
+- [Spirit Hunter Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/6720.md) · Head Leather · req -
+- [Spirit of Aquementas](https://gblaku.github.io/wow-forever-kb/ai/item/11904.md) · Held In Off-hand Miscellaneous · req -
+- [Spirit of Retribution](https://gblaku.github.io/wow-forever-kb/ai/item/276783.md) · Non-equippable Quest · req -
+- [Spirit of Silverpine Charts](https://gblaku.github.io/wow-forever-kb/ai/item/4488.md) · Non-equippable Quest · req -
+- [Spirit of Silverpine Log](https://gblaku.github.io/wow-forever-kb/ai/item/4490.md) · Non-equippable Quest · req -
+- [Spirit of the Faerie Dragon](https://gblaku.github.io/wow-forever-kb/ai/item/9686.md) · Main Hand One-Handed Mace · req -
+- [Spirit of Zanza](https://gblaku.github.io/wow-forever-kb/ai/item/20079.md) · Non-equippable Other · req 55
+- [Spirit Relic](https://gblaku.github.io/wow-forever-kb/ai/item/2922.md) · Trinket Miscellaneous · req 15
+- [Spirit-buckle Belt](https://gblaku.github.io/wow-forever-kb/ai/item/281323.md) · Waist Mail · req -
+- [Spiritcaller Boots](https://gblaku.github.io/wow-forever-kb/ai/item/276541.md) · Feet Mail · req 60
+- [Spiritcaller Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/276539.md) · Hands Mail · req 60
+- [Spiritcaller Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/276538.md) · Legs Mail · req 60
+- [Spiritcaller Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/276540.md) · Shoulder Mail · req 60
+- [Spiritchaser Staff](https://gblaku.github.io/wow-forever-kb/ai/item/1613.md) · Two-Hand Staff · req 39
+- [Spiritshroud Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/12965.md) · Legs Cloth · req 58
+- [Spitfire Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/20481.md) · Wrist Mail · req 57
+- [Spitfire Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/20479.md) · Chest Mail · req 57
+- [Spitfire Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/20480.md) · Hands Mail · req 57
+- [Spittle](https://gblaku.github.io/wow-forever-kb/ai/item/258051.md) · Non-equippable Junk · req -
+- [Splinter of Atiesh](https://gblaku.github.io/wow-forever-kb/ai/item/22726.md) · Non-equippable Junk · req 60
+- [Splinter of Crystallized Light](https://gblaku.github.io/wow-forever-kb/ai/item/239012.md) · Non-equippable Trade Goods (OBSOLETE) · req -
+- [Splinter of Nordrassil](https://gblaku.github.io/wow-forever-kb/ai/item/18659.md) · Non-equippable Quest · req 60
+- [Splinter of Nordrassil](https://gblaku.github.io/wow-forever-kb/ai/item/228749.md) · Non-equippable Quest · req 60
+- [Splintered Board](https://gblaku.github.io/wow-forever-kb/ai/item/2485.md) · Main Hand One-Handed Mace · req 1
+- [Splintered Log](https://gblaku.github.io/wow-forever-kb/ai/item/9590.md) · Non-equippable Quest · req -
+- [Splintered Tusk](https://gblaku.github.io/wow-forever-kb/ai/item/7098.md) · Non-equippable Junk · req -
+- [Splintering Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/4020.md) · Two-Hand Two-Handed Axe · req 44
+- [Splinthide Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/11685.md) · Shoulder Leather · req 50
+- [Splintsteel Armor](https://gblaku.github.io/wow-forever-kb/ai/item/12049.md) · Chest Mail · req -
+- [Split Bone Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/3916.md) · Non-equippable Quest · req -
+- [Splitting Hatchet](https://gblaku.github.io/wow-forever-kb/ai/item/15231.md) · One-Hand One-Handed Axe · req 26
+- [Spongy Morel](https://gblaku.github.io/wow-forever-kb/ai/item/4606.md) · Non-equippable Food & Drink · req 15
+- [Spool of Light Chartreuse Silk Thread](https://gblaku.github.io/wow-forever-kb/ai/item/8431.md) · Non-equippable Quest · req -
+- [Spool of Moonthread](https://gblaku.github.io/wow-forever-kb/ai/item/268984.md) · Non-equippable Quest · req 1
+- [Spore-covered Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/5341.md) · Chest Leather · req -
+- [Sporid Cape](https://gblaku.github.io/wow-forever-kb/ai/item/6629.md) · Back Cloth · req 18
+- [Spotted Hyena Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/11507.md) · Non-equippable Quest · req -
+- [Spotted Sunfish](https://gblaku.github.io/wow-forever-kb/ai/item/1467.md) · Non-equippable Quest · req -
+- [Spotted Yellowtail](https://gblaku.github.io/wow-forever-kb/ai/item/6887.md) · Non-equippable Food & Drink · req 35
+- [Spraggle's Canteen](https://gblaku.github.io/wow-forever-kb/ai/item/11804.md) · Non-equippable Quest · req -
+- [Spraggle's Canteen](https://gblaku.github.io/wow-forever-kb/ai/item/15722.md) · Non-equippable Quest · req -
+- [Sprightring Helm](https://gblaku.github.io/wow-forever-kb/ai/item/17776.md) · Head Leather · req -
+- [Spring Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/44803.md) · Head Cosmetic · req -
+- [Spring/Summer Afternoon](https://gblaku.github.io/wow-forever-kb/ai/item/13847.md) · Held In Off-hand Junk · req -
+- [Spring/Summer Evening](https://gblaku.github.io/wow-forever-kb/ai/item/13848.md) · Held In Off-hand Junk · req -
+- [Spring/Summer Morning](https://gblaku.github.io/wow-forever-kb/ai/item/13846.md) · Held In Off-hand Junk · req -
+- [Spring/Summer Night](https://gblaku.github.io/wow-forever-kb/ai/item/13849.md) · Held In Off-hand Junk · req -
+- [Sprinter's Sword](https://gblaku.github.io/wow-forever-kb/ai/item/18410.md) · Two-Hand Two-Handed Sword · req -
+- [Sprite Darter Egg](https://gblaku.github.io/wow-forever-kb/ai/item/11474.md) · Non-equippable Junk · req -
+- [Spritecaster Cape](https://gblaku.github.io/wow-forever-kb/ai/item/11623.md) · Back Cloth · req 47
+- [Spritekin Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/16990.md) · Back Cloth · req -
+- [Sprouted Frond](https://gblaku.github.io/wow-forever-kb/ai/item/5205.md) · Non-equippable Other · req 5
+- [Spry Boots](https://gblaku.github.io/wow-forever-kb/ai/item/18411.md) · Feet Leather · req -
+- [Spy's Report](https://gblaku.github.io/wow-forever-kb/ai/item/5917.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

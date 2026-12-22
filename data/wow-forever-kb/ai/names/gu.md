@@ -1,0 +1,63 @@
+# Item names starting with GU
+
+Name · slot/type · required level
+
+- [Guard's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250504.md) · Feet Mail · req 17
+- [Guard's Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/250514.md) · Waist Mail · req 12
+- [Guard's Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250499.md) · Head Mail · req 25
+- [Guard's Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250494.md) · Legs Mail · req 20
+- [Guard's Chain Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/250489.md) · Chest Mail · req 15
+- [Guard's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/250509.md) · Hands Mail · req 15
+- [Guard's Silvered Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250529.md) · Head Mail · req 20
+- [Guard's Silvered Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250524.md) · Legs Mail · req 25
+- [Guard's Silvered Chain Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/250519.md) · Chest Mail · req 22
+- [Guardian Armor](https://gblaku.github.io/wow-forever-kb/ai/item/4256.md) · Chest Leather · req 30
+- [Guardian Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4258.md) · Waist Leather · req 29
+- [Guardian Blade](https://gblaku.github.io/wow-forever-kb/ai/item/13041.md) · Two-Hand Two-Handed Sword · req 21
+- [Guardian Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/4820.md) · Shield Shield · req 20
+- [Guardian Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/5965.md) · Back Cloth · req 32
+- [Guardian Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/5966.md) · Hands Leather · req 33
+- [Guardian Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4260.md) · Wrist Leather · req 34
+- [Guardian Pants](https://gblaku.github.io/wow-forever-kb/ai/item/5962.md) · Legs Leather · req 27
+- [Guardian Stone](https://gblaku.github.io/wow-forever-kb/ai/item/12809.md) · Non-equippable Metal & Stone · req -
+- [Guardian Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/1490.md) · Trinket Miscellaneous · req -
+- [Guardian's Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227361.md) · Non-equippable Junk · req -
+- [Guardian's Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227339.md) · Non-equippable Junk · req -
+- [Guardian's Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227385.md) · Non-equippable Junk · req -
+- [Guardian's Maulers](https://gblaku.github.io/wow-forever-kb/ai/item/277244.md) · One-Hand Fist Weapon · req 40
+- [Guardian's Moldy Card](https://gblaku.github.io/wow-forever-kb/ai/item/22145.md) · Non-equippable Holiday · req -
+- [Guardians of Hyjal Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/274025.md) · Tabard Miscellaneous · req 1
+- [Guardsman Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3429.md) · Waist Leather · req 19
+- [Guerrilla Armor](https://gblaku.github.io/wow-forever-kb/ai/item/2273.md) · Chest Mail · req 10
+- [Guerrilla Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/4126.md) · Main Hand One-Handed Axe · req -
+- [Guide: Aspect of the Hawk VII](https://gblaku.github.io/wow-forever-kb/ai/item/21307.md) · Non-equippable Book · req 60
+- [Guide: Multi-Shot V](https://gblaku.github.io/wow-forever-kb/ai/item/21304.md) · Non-equippable Book · req 60
+- [Guide: Serpent Sting IX](https://gblaku.github.io/wow-forever-kb/ai/item/21306.md) · Non-equippable Book · req 60
+- [Guided Buoyancy Accelerant](https://gblaku.github.io/wow-forever-kb/ai/item/226856.md) · Non-equippable Quest · req 53
+- [Guiding Stave of Wisdom](https://gblaku.github.io/wow-forever-kb/ai/item/11932.md) · Two-Hand Staff · req 54
+- [Guild Charter](https://gblaku.github.io/wow-forever-kb/ai/item/5863.md) · Non-equippable Junk · req -
+- [Guild Charter](https://gblaku.github.io/wow-forever-kb/ai/item/281473.md) · Non-equippable Junk · req -
+- [Guild Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/5976.md) · Tabard Miscellaneous · req -
+- [Guild Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/282294.md) · Tabard Miscellaneous · req -
+- [Guillotine Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2807.md) · Main Hand One-Handed Axe · req 18
+- [Guise of the Devourer](https://gblaku.github.io/wow-forever-kb/ai/item/21693.md) · Head Leather · req 60
+- [Gunnysack of the Night Watch](https://gblaku.github.io/wow-forever-kb/ai/item/1729.md) · Bag Bag · req -
+- [Gunther's Spellbook](https://gblaku.github.io/wow-forever-kb/ai/item/3016.md) · Non-equippable Quest · req -
+- [Gurubashi Coin](https://gblaku.github.io/wow-forever-kb/ai/item/19701.md) · Non-equippable Quest · req -
+- [Gurubashi Dwarf Destroyer](https://gblaku.github.io/wow-forever-kb/ai/item/19853.md) · Ranged Gun · req 60
+- [Gurubashi Head Collection](https://gblaku.github.io/wow-forever-kb/ai/item/19880.md) · Non-equippable Quest · req -
+- [Gurubashi Helm](https://gblaku.github.io/wow-forever-kb/ai/item/20263.md) · Head Plate · req 60
+- [Gurubashi Mojo Madness](https://gblaku.github.io/wow-forever-kb/ai/item/19931.md) · Non-equippable Quest · req -
+- [Guse's Beacon](https://gblaku.github.io/wow-forever-kb/ai/item/17324.md) · Non-equippable Quest · req -
+- [Gustberry Juice](https://gblaku.github.io/wow-forever-kb/ai/item/252027.md) · Non-equippable Food & Drink · req 5
+- [Gustberry Pie](https://gblaku.github.io/wow-forever-kb/ai/item/252026.md) · Non-equippable Food & Drink · req 5
+- [Guststorm Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/15203.md) · Legs Mail · req -
+- [Gustweald Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/5610.md) · Back Cloth · req -
+- [Gut Ripper](https://gblaku.github.io/wow-forever-kb/ai/item/2164.md) · One-Hand Dagger · req 40
+- [Gutgore Ripper](https://gblaku.github.io/wow-forever-kb/ai/item/17071.md) · One-Hand Dagger · req 60
+- [Gutrender](https://gblaku.github.io/wow-forever-kb/ai/item/1986.md) · Two-Hand Two-Handed Sword · req 36
+- [Guttbuster](https://gblaku.github.io/wow-forever-kb/ai/item/13139.md) · Ranged Gun · req 45
+- [Gutterblade](https://gblaku.github.io/wow-forever-kb/ai/item/17046.md) · One-Hand One-Handed Axe · req -
+- [Gutwrencher](https://gblaku.github.io/wow-forever-kb/ai/item/5616.md) · One-Hand Dagger · req 42
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,58 @@
+# Item names starting with SL
+
+Name · slot/type · required level
+
+- [Slab of Carrion Worm Meat](https://gblaku.github.io/wow-forever-kb/ai/item/13853.md) · Non-equippable Quest · req -
+- [Slaghammer](https://gblaku.github.io/wow-forever-kb/ai/item/1976.md) · Two-Hand Two-Handed Mace · req 24
+- [Slaghide Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/13258.md) · Hands Leather · req 56
+- [Slagplate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/19126.md) · Hands Plate · req -
+- [Slagplate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/19124.md) · Legs Plate · req -
+- [Slagtree's Lost Tools](https://gblaku.github.io/wow-forever-kb/ai/item/19033.md) · Non-equippable Quest · req -
+- [Slamshot Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/13166.md) · Shoulder Plate · req 55
+- [Slarkskin](https://gblaku.github.io/wow-forever-kb/ai/item/6180.md) · Chest Mail · req 10
+- [Slashclaw Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/13211.md) · Wrist Mail · req 55
+- [Slatemetal Cutlass](https://gblaku.github.io/wow-forever-kb/ai/item/16890.md) · One-Hand One-Handed Sword · req -
+- [Slavedriver's Cane](https://gblaku.github.io/wow-forever-kb/ai/item/13372.md) · Two-Hand Staff · req 55
+- [Slayer's Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1461.md) · Two-Hand Two-Handed Axe · req 20
+- [Slayer's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14752.md) · Back Cloth · req 22
+- [Slayer's Crest](https://gblaku.github.io/wow-forever-kb/ai/item/23041.md) · Trinket Miscellaneous · req 60
+- [Slayer's Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/14750.md) · Wrist Mail · req 23
+- [Slayer's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14754.md) · Hands Mail · req 24
+- [Slayer's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14757.md) · Legs Mail · req 27
+- [Slayer's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/14755.md) · Waist Mail · req 23
+- [Slayer's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15892.md) · Shield Shield · req 27
+- [Slayer's Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14758.md) · Shoulder Mail · req 26
+- [Slayer's Skullcap](https://gblaku.github.io/wow-forever-kb/ai/item/14753.md) · Head Mail · req 28
+- [Slayer's Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/14756.md) · Feet Mail · req 24
+- [Slayer's Surcoat](https://gblaku.github.io/wow-forever-kb/ai/item/14751.md) · Chest Mail · req 28
+- [Sleek Bat Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/11402.md) · Non-equippable Junk · req -
+- [Sleek Feathered Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/4861.md) · Chest Leather · req 5
+- [Sleepers' Key](https://gblaku.github.io/wow-forever-kb/ai/item/5689.md) · Non-equippable Quest · req -
+- [Sleeping Robes](https://gblaku.github.io/wow-forever-kb/ai/item/9598.md) · Chest Cloth · req -
+- [Sleeveless T-Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/18231.md) · Shirt Junk · req -
+- [Slice of Carrie's Apple Pie](https://gblaku.github.io/wow-forever-kb/ai/item/240945.md) · Non-equippable Other · req 1
+- [Slicer Blade](https://gblaku.github.io/wow-forever-kb/ai/item/820.md) · One-Hand Dagger · req 12
+- [Slick Deviate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/6480.md) · Legs Leather · req -
+- [Slidore's Beacon](https://gblaku.github.io/wow-forever-kb/ai/item/17507.md) · Non-equippable Quest · req -
+- [Slightly Creased Note](https://gblaku.github.io/wow-forever-kb/ai/item/21926.md) · Non-equippable Junk · req 1
+- [Slime Kickers](https://gblaku.github.io/wow-forever-kb/ai/item/21490.md) · Feet Plate · req 60
+- [Slime Ward - Fel Ash Experimentation Notes](https://gblaku.github.io/wow-forever-kb/ai/item/273002.md) · Non-equippable Quest · req -
+- [Slime-coated Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/21626.md) · Legs Mail · req 60
+- [Slime-encrusted Pads](https://gblaku.github.io/wow-forever-kb/ai/item/6461.md) · Shoulder Cloth · req 22
+- [Slimescale Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10632.md) · Wrist Mail · req 44
+- [Slimy Bag](https://gblaku.github.io/wow-forever-kb/ai/item/20766.md) · Non-equippable Junk · req -
+- [Slimy Bone](https://gblaku.github.io/wow-forever-kb/ai/item/4875.md) · Non-equippable Junk · req -
+- [Slimy Ichor](https://gblaku.github.io/wow-forever-kb/ai/item/3676.md) · Non-equippable Junk · req -
+- [Slimy Murloc Scale](https://gblaku.github.io/wow-forever-kb/ai/item/5784.md) · Non-equippable Leather · req -
+- [Slimy Pinecone](https://gblaku.github.io/wow-forever-kb/ai/item/273323.md) · Non-equippable Quest · req -
+- [Slimy Scaled Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/21487.md) · Hands Mail · req 60
+- [Slimy Smoothie](https://gblaku.github.io/wow-forever-kb/ai/item/249872.md) · Non-equippable Food & Drink · req 5
+- [Slippery Dalaran Relic](https://gblaku.github.io/wow-forever-kb/ai/item/216951.md) · Non-equippable Quest · req -
+- [Slitherscale Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10801.md) · Feet Leather · req 47
+- [Slitherskin Mackerel](https://gblaku.github.io/wow-forever-kb/ai/item/787.md) · Non-equippable Food & Drink · req 1
+- [Sliverblade](https://gblaku.github.io/wow-forever-kb/ai/item/5756.md) · One-Hand Dagger · req 32
+- [Sludgy Bits](https://gblaku.github.io/wow-forever-kb/ai/item/268814.md) · Non-equippable Junk · req -
+- [Slumber Sand](https://gblaku.github.io/wow-forever-kb/ai/item/3434.md) · Non-equippable Other · req -
+- [Slushberry Brandy](https://gblaku.github.io/wow-forever-kb/ai/item/260632.md) · Non-equippable Food & Drink · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

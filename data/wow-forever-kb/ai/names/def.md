@@ -1,0 +1,122 @@
+# Item names starting with DEF
+
+Name · slot/type · required level
+
+- [Default Stationery](https://gblaku.github.io/wow-forever-kb/ai/item/9311.md) · Non-equippable Other · req -
+- [Defective Samophlange](https://gblaku.github.io/wow-forever-kb/ai/item/274743.md) · Held In Off-hand Miscellaneous · req 20
+- [Defender Axe](https://gblaku.github.io/wow-forever-kb/ai/item/5459.md) · Main Hand One-Handed Axe · req -
+- [Defender Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6573.md) · Feet Mail · req 18
+- [Defender Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6574.md) · Wrist Mail · req 17
+- [Defender Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6575.md) · Back Cloth · req 15
+- [Defender Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/6577.md) · Hands Mail · req 18
+- [Defender Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/6576.md) · Waist Mail · req 17
+- [Defender Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/6578.md) · Legs Mail · req 18
+- [Defender of the Barkskin](https://gblaku.github.io/wow-forever-kb/ai/item/268873.md) · Trinket Miscellaneous · req 55
+- [Defender of the Timbermaw](https://gblaku.github.io/wow-forever-kb/ai/item/21326.md) · Trinket Miscellaneous · req -
+- [Defender Shield](https://gblaku.github.io/wow-forever-kb/ai/item/6572.md) · Shield Shield · req 18
+- [Defender Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/6579.md) · Shoulder Mail · req 19
+- [Defender Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/6580.md) · Chest Mail · req 18
+- [Defender's Aegis](https://gblaku.github.io/wow-forever-kb/ai/item/263431.md) · Shield Shield · req -
+- [Defender's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/263338.md) · Wrist Leather · req -
+- [Defender's Grip Stabilizer](https://gblaku.github.io/wow-forever-kb/ai/item/272440.md) · Trinket Miscellaneous · req 60
+- [Defender's Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/252434.md) · Chest Leather · req 15
+- [Defender's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252430.md) · Waist Leather · req 12
+- [Defender's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252441.md) · Feet Leather · req 17
+- [Defender's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252496.md) · Hands Leather · req 15
+- [Defender's Leather Helm](https://gblaku.github.io/wow-forever-kb/ai/item/252455.md) · Head Leather · req 25
+- [Defender's Leather Hood](https://gblaku.github.io/wow-forever-kb/ai/item/252447.md) · Head Leather · req 20
+- [Defender's Leather Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/252457.md) · Legs Leather · req 25
+- [Defender's Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/252445.md) · Legs Leather · req 20
+- [Defender's Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/252450.md) · Chest Leather · req 22
+- [Defensive Magics 101](https://gblaku.github.io/wow-forever-kb/ai/item/215815.md) · Non-equippable Reagent · req -
+- [Defiant Orc Head](https://gblaku.github.io/wow-forever-kb/ai/item/5918.md) · Non-equippable Quest · req -
+- [Defias Docket](https://gblaku.github.io/wow-forever-kb/ai/item/5947.md) · Non-equippable Quest · req -
+- [Defias Gunpowder](https://gblaku.github.io/wow-forever-kb/ai/item/5397.md) · Non-equippable Key · req -
+- [Defias Mage Ring](https://gblaku.github.io/wow-forever-kb/ai/item/1077.md) · Finger Miscellaneous · req 21
+- [Defias Mage Staff](https://gblaku.github.io/wow-forever-kb/ai/item/1928.md) · Two-Hand Staff · req 11
+- [Defias Rapier](https://gblaku.github.io/wow-forever-kb/ai/item/1925.md) · Main Hand One-Handed Sword · req 11
+- [Defias Renegade Ring](https://gblaku.github.io/wow-forever-kb/ai/item/1076.md) · Finger Miscellaneous · req 20
+- [Defias Script](https://gblaku.github.io/wow-forever-kb/ai/item/6846.md) · Non-equippable Quest · req -
+- [Defias Shipping Schedule](https://gblaku.github.io/wow-forever-kb/ai/item/7675.md) · Non-equippable Quest · req 1
+- [Defias Tower Key](https://gblaku.github.io/wow-forever-kb/ai/item/7923.md) · Non-equippable Key · req -
+- [Defiler's Advanced Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/20228.md) · Non-equippable Other · req -
+- [Defiler's Basic Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/20229.md) · Non-equippable Other · req -
+- [Defiler's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20150.md) · Waist Mail · req 58
+- [Defiler's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20151.md) · Waist Mail · req 48
+- [Defiler's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20152.md) · Waist Leather · req 28
+- [Defiler's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20153.md) · Waist Mail · req 40
+- [Defiler's Chain Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20154.md) · Feet Mail · req 58
+- [Defiler's Chain Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20155.md) · Feet Mail · req 48
+- [Defiler's Chain Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20156.md) · Feet Mail · req 40
+- [Defiler's Chain Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20157.md) · Feet Leather · req 28
+- [Defiler's Chain Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/20158.md) · Shoulder Mail · req 60
+- [Defiler's Cloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20159.md) · Feet Cloth · req 58
+- [Defiler's Cloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20160.md) · Feet Cloth · req 48
+- [Defiler's Cloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20161.md) · Feet Cloth · req 38
+- [Defiler's Cloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20162.md) · Feet Cloth · req 28
+- [Defiler's Cloth Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20163.md) · Waist Cloth · req 58
+- [Defiler's Cloth Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20164.md) · Waist Cloth · req 28
+- [Defiler's Cloth Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20165.md) · Waist Cloth · req 48
+- [Defiler's Cloth Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20166.md) · Waist Cloth · req 38
+- [Defiler's Enriched Ration](https://gblaku.github.io/wow-forever-kb/ai/item/20222.md) · Non-equippable Other · req 45
+- [Defiler's Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/20176.md) · Shoulder Cloth · req 60
+- [Defiler's Field Ration](https://gblaku.github.io/wow-forever-kb/ai/item/20223.md) · Non-equippable Other · req 25
+- [Defiler's Iron Ration](https://gblaku.github.io/wow-forever-kb/ai/item/20224.md) · Non-equippable Other · req 35
+- [Defiler's Lamellar Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20177.md) · Waist Plate · req 58
+- [Defiler's Lamellar Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20178.md) · Waist Mail · req 28
+- [Defiler's Lamellar Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20179.md) · Waist Plate · req 48
+- [Defiler's Lamellar Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20180.md) · Waist Plate · req 40
+- [Defiler's Lamellar Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20181.md) · Feet Plate · req 58
+- [Defiler's Lamellar Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20182.md) · Feet Mail · req 28
+- [Defiler's Lamellar Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20183.md) · Feet Plate · req 40
+- [Defiler's Lamellar Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20185.md) · Feet Plate · req 48
+- [Defiler's Lamellar Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/20184.md) · Shoulder Plate · req 60
+- [Defiler's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20186.md) · Feet Leather · req 58
+- [Defiler's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20187.md) · Feet Leather · req 38
+- [Defiler's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20188.md) · Feet Leather · req 28
+- [Defiler's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20189.md) · Feet Leather · req 48
+- [Defiler's Leather Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20190.md) · Waist Leather · req 58
+- [Defiler's Leather Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20191.md) · Waist Leather · req 28
+- [Defiler's Leather Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20192.md) · Waist Leather · req 38
+- [Defiler's Leather Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20193.md) · Waist Leather · req 48
+- [Defiler's Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/20194.md) · Shoulder Leather · req 60
+- [Defiler's Lizardhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20167.md) · Feet Leather · req 58
+- [Defiler's Lizardhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20168.md) · Feet Leather · req 38
+- [Defiler's Lizardhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20169.md) · Feet Leather · req 28
+- [Defiler's Lizardhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20170.md) · Feet Leather · req 48
+- [Defiler's Lizardhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20171.md) · Waist Leather · req 58
+- [Defiler's Lizardhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20172.md) · Waist Leather · req 28
+- [Defiler's Lizardhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20173.md) · Waist Leather · req 38
+- [Defiler's Lizardhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20174.md) · Waist Leather · req 48
+- [Defiler's Lizardhide Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/20175.md) · Shoulder Leather · req 60
+- [Defiler's Mageweave Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/20232.md) · Non-equippable Bandages · req 35
+- [Defiler's Mail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20195.md) · Waist Mail · req 58
+- [Defiler's Mail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20196.md) · Waist Mail · req 48
+- [Defiler's Mail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20197.md) · Waist Leather · req 28
+- [Defiler's Mail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20198.md) · Waist Mail · req 40
+- [Defiler's Mail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20199.md) · Feet Mail · req 58
+- [Defiler's Mail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20200.md) · Feet Mail · req 40
+- [Defiler's Mail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20201.md) · Feet Leather · req 28
+- [Defiler's Mail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20202.md) · Feet Mail · req 48
+- [Defiler's Mail Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/20203.md) · Shoulder Mail · req 60
+- [Defiler's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20204.md) · Waist Plate · req 58
+- [Defiler's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20205.md) · Waist Plate · req 48
+- [Defiler's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20206.md) · Waist Plate · req 40
+- [Defiler's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20207.md) · Waist Mail · req 28
+- [Defiler's Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20208.md) · Feet Plate · req 58
+- [Defiler's Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20209.md) · Feet Plate · req 40
+- [Defiler's Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20210.md) · Feet Mail · req 28
+- [Defiler's Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20211.md) · Feet Plate · req 48
+- [Defiler's Plate Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/20212.md) · Shoulder Plate · req 60
+- [Defiler's Runecloth Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/20234.md) · Non-equippable Bandages · req 45
+- [Defiler's Silk Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/20235.md) · Non-equippable Bandages · req 25
+- [Defiler's Standard Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/20230.md) · Non-equippable Other · req -
+- [Defiler's Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/20072.md) · Trinket Miscellaneous · req 58
+- [Defiler's Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/21115.md) · Trinket Miscellaneous · req 48
+- [Defiler's Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/21116.md) · Trinket Miscellaneous · req 38
+- [Defiler's Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/21120.md) · Trinket Miscellaneous · req 28
+- [Deflecting Tower](https://gblaku.github.io/wow-forever-kb/ai/item/3987.md) · Shield Shield · req 48
+- [Deft Stiletto](https://gblaku.github.io/wow-forever-kb/ai/item/2766.md) · One-Hand Dagger · req 24
+- [Deftkin Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16659.md) · Waist Leather · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

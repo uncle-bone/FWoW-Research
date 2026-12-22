@@ -1,0 +1,75 @@
+# Item names starting with GRA
+
+Name · slot/type · required level
+
+- [Graccu's Homemade Meat Pie](https://gblaku.github.io/wow-forever-kb/ai/item/17407.md) · Non-equippable Food & Drink · req 25
+- [Graccu's Mince Meat Fruitcake](https://gblaku.github.io/wow-forever-kb/ai/item/21215.md) · Non-equippable Food & Drink · req 40
+- [Grace of Earth](https://gblaku.github.io/wow-forever-kb/ai/item/21181.md) · Trinket Miscellaneous · req -
+- [Gracious Cape](https://gblaku.github.io/wow-forever-kb/ai/item/18743.md) · Back Cloth · req 54
+- [Grain Shipment Records](https://gblaku.github.io/wow-forever-kb/ai/item/272024.md) · Non-equippable Quest · req -
+- [Gramma Stonefield's Note](https://gblaku.github.io/wow-forever-kb/ai/item/1252.md) · Non-equippable Quest · req -
+- [Grand Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/15188.md) · Wrist Leather · req 52
+- [Grand Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15191.md) · Waist Leather · req 52
+- [Grand Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15189.md) · Feet Leather · req 55
+- [Grand Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15195.md) · Chest Leather · req 57
+- [Grand Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15190.md) · Back Cloth · req 50
+- [Grand Crown](https://gblaku.github.io/wow-forever-kb/ai/item/15193.md) · Head Leather · req 57
+- [Grand Crusader's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/18718.md) · Head Plate · req 58
+- [Grand Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15192.md) · Hands Leather · req 55
+- [Grand Hippogryph Feather](https://gblaku.github.io/wow-forever-kb/ai/item/274287.md) · Non-equippable Quest · req -
+- [Grand Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/15194.md) · Legs Leather · req 56
+- [Grand Lobster Banquet](https://gblaku.github.io/wow-forever-kb/ai/item/238642.md) · Non-equippable Other · req 55
+- [Grand Marshal's Aegis](https://gblaku.github.io/wow-forever-kb/ai/item/18825.md) · Shield Shield · req 60
+- [Grand Marshal's Battle Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/18867.md) · Two-Hand Two-Handed Mace · req 60
+- [Grand Marshal's Bullseye](https://gblaku.github.io/wow-forever-kb/ai/item/18833.md) · Ranged Bow · req 60
+- [Grand Marshal's Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/18876.md) · Two-Hand Two-Handed Sword · req 60
+- [Grand Marshal's Demolisher](https://gblaku.github.io/wow-forever-kb/ai/item/23455.md) · Two-Hand Two-Handed Mace · req 60
+- [Grand Marshal's Dirk](https://gblaku.github.io/wow-forever-kb/ai/item/18838.md) · One-Hand Dagger · req 60
+- [Grand Marshal's Glaive](https://gblaku.github.io/wow-forever-kb/ai/item/18869.md) · Two-Hand Polearm · req 60
+- [Grand Marshal's Hand Cannon](https://gblaku.github.io/wow-forever-kb/ai/item/18855.md) · Ranged Gun · req 60
+- [Grand Marshal's Handaxe](https://gblaku.github.io/wow-forever-kb/ai/item/18827.md) · One-Hand One-Handed Axe · req 60
+- [Grand Marshal's Left Hand Blade](https://gblaku.github.io/wow-forever-kb/ai/item/18847.md) · Off Hand Fist Weapon · req 60
+- [Grand Marshal's Longsword](https://gblaku.github.io/wow-forever-kb/ai/item/12584.md) · One-Hand One-Handed Sword · req 60
+- [Grand Marshal's Mageblade](https://gblaku.github.io/wow-forever-kb/ai/item/23451.md) · Main Hand Dagger · req 60
+- [Grand Marshal's Punisher](https://gblaku.github.io/wow-forever-kb/ai/item/18865.md) · One-Hand One-Handed Mace · req 60
+- [Grand Marshal's Repeater](https://gblaku.github.io/wow-forever-kb/ai/item/18836.md) · Ranged Crossbow · req 60
+- [Grand Marshal's Right Hand Blade](https://gblaku.github.io/wow-forever-kb/ai/item/18843.md) · Main Hand Fist Weapon · req 60
+- [Grand Marshal's Stave](https://gblaku.github.io/wow-forever-kb/ai/item/18873.md) · Two-Hand Staff · req 60
+- [Grand Marshal's Sunderer](https://gblaku.github.io/wow-forever-kb/ai/item/18830.md) · Two-Hand Two-Handed Axe · req 60
+- [Grand Marshal's Swiftblade](https://gblaku.github.io/wow-forever-kb/ai/item/23456.md) · One-Hand One-Handed Sword · req 60
+- [Grand Marshal's Tome of Power](https://gblaku.github.io/wow-forever-kb/ai/item/23452.md) · Held In Off-hand Miscellaneous · req 60
+- [Grand Marshal's Tome of Restoration](https://gblaku.github.io/wow-forever-kb/ai/item/23453.md) · Held In Off-hand Miscellaneous · req 60
+- [Grand Marshal's Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/23454.md) · One-Hand One-Handed Mace · req 60
+- [Grand Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15693.md) · Shoulder Leather · req 54
+- [Granite Grips](https://gblaku.github.io/wow-forever-kb/ai/item/9656.md) · Hands Plate · req -
+- [Granite Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/12036.md) · Neck Miscellaneous · req 57
+- [Granite Ring](https://gblaku.github.io/wow-forever-kb/ai/item/12005.md) · Finger Miscellaneous · req 57
+- [Grant's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/281147.md) · Non-equippable Other · req 18
+- [Grape Manifest](https://gblaku.github.io/wow-forever-kb/ai/item/11125.md) · Non-equippable Quest · req -
+- [Grappler's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/9687.md) · Waist Leather · req -
+- [Grasp of the Fallen Emperor](https://gblaku.github.io/wow-forever-kb/ai/item/21607.md) · Waist Mail · req 60
+- [Grass Clippings](https://gblaku.github.io/wow-forever-kb/ai/item/256037.md) · Non-equippable Junk · req -
+- [Grassland Sash](https://gblaku.github.io/wow-forever-kb/ai/item/6477.md) · Waist Cloth · req -
+- [Grave Moss](https://gblaku.github.io/wow-forever-kb/ai/item/3369.md) · Non-equippable Herb · req -
+- [Grave Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/15863.md) · Main Hand One-Handed Mace · req -
+- [Graverot Cape](https://gblaku.github.io/wow-forever-kb/ai/item/11677.md) · Back Cloth · req 50
+- [Gravestone Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/7001.md) · Ranged Wand · req -
+- [Gravestone War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/13983.md) · Two-Hand Two-Handed Axe · req 57
+- [Graveyard Echo](https://gblaku.github.io/wow-forever-kb/ai/item/215426.md) · Non-equippable Junk · req 1
+- [Gray Bear Tongue](https://gblaku.github.io/wow-forever-kb/ai/item/3476.md) · Non-equippable Quest · req -
+- [Gray Dye](https://gblaku.github.io/wow-forever-kb/ai/item/4340.md) · Non-equippable Other · req -
+- [Gray Fur Booties](https://gblaku.github.io/wow-forever-kb/ai/item/3321.md) · Feet Leather · req 4
+- [Gray Kodo](https://gblaku.github.io/wow-forever-kb/ai/item/15277.md) · Non-equippable Mount · req 40
+- [Gray Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2315.md) · Feet Leather · req 15
+- [Gray Leather D02 Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3542.md) · Feet Leather · req 1
+- [Gray Leather D02 Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3546.md) · Wrist Leather · req 1
+- [Gray Leather D02 Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/3538.md) · Chest Leather · req 1
+- [Gray Ram](https://gblaku.github.io/wow-forever-kb/ai/item/5864.md) · Non-equippable Mount · req 40
+- [Gray Sack of Gems](https://gblaku.github.io/wow-forever-kb/ai/item/17964.md) · Non-equippable Junk · req -
+- [Gray Woolen Robe](https://gblaku.github.io/wow-forever-kb/ai/item/2585.md) · Chest Cloth · req 16
+- [Gray Woolen Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/2587.md) · Shirt Miscellaneous · req -
+- [Grayscale Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/277230.md) · Wrist Mail · req 40
+- [Grayson's Torch](https://gblaku.github.io/wow-forever-kb/ai/item/1172.md) · Held In Off-hand Miscellaneous · req -
+- [Graystone Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6061.md) · Wrist Mail · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

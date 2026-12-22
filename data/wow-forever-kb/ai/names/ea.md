@@ -1,0 +1,66 @@
+# Item names starting with EA
+
+Name · slot/type · required level
+
+- [Eagle Eye](https://gblaku.github.io/wow-forever-kb/ai/item/4591.md) · Non-equippable Junk · req -
+- [Eagle Owl](https://gblaku.github.io/wow-forever-kb/ai/item/280803.md) · Non-equippable Pet · req -
+- [Eaglehorn Long Bow](https://gblaku.github.io/wow-forever-kb/ai/item/13023.md) · Ranged Bow · req 58
+- [Ear of Balgaras](https://gblaku.github.io/wow-forever-kb/ai/item/3639.md) · Non-equippable Quest · req -
+- [Earth Sapta](https://gblaku.github.io/wow-forever-kb/ai/item/6635.md) · Non-equippable Other · req -
+- [Earth Totem](https://gblaku.github.io/wow-forever-kb/ai/item/5175.md) · Non-equippable Reagent · req -
+- [Earth Warder's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/21318.md) · Hands Cloth · req -
+- [Earth Warder's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/21311.md) · Chest Cloth · req -
+- [Earthborn Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/9402.md) · Legs Leather · req 55
+- [Earthcalm Orb](https://gblaku.github.io/wow-forever-kb/ai/item/21185.md) · Held In Off-hand Miscellaneous · req -
+- [Earthclasp Barrier](https://gblaku.github.io/wow-forever-kb/ai/item/9661.md) · Shield Shield · req -
+- [Earthen Guard](https://gblaku.github.io/wow-forever-kb/ai/item/20688.md) · Shield Shield · req 60
+- [Earthen Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7352.md) · Shoulder Leather · req 22
+- [Earthen Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253999.md) · Legs Cloth · req 30
+- [Earthen Rod](https://gblaku.github.io/wow-forever-kb/ai/item/9381.md) · Ranged Wand · req 33
+- [Earthen Rune](https://gblaku.github.io/wow-forever-kb/ai/item/208758.md) · Non-equippable Other · req 1
+- [Earthen Sigil](https://gblaku.github.io/wow-forever-kb/ai/item/20525.md) · Trinket Miscellaneous · req -
+- [Earthen Silk Belt](https://gblaku.github.io/wow-forever-kb/ai/item/7061.md) · Waist Cloth · req 34
+- [Earthen Silk Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/254019.md) · Wrist Cloth · req 35
+- [Earthen Silk Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254017.md) · Hands Cloth · req 34
+- [Earthen Silk Hood](https://gblaku.github.io/wow-forever-kb/ai/item/254015.md) · Head Cloth · req 32
+- [Earthen Silk Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/254033.md) · Shoulder Cloth · req 36
+- [Earthen Silk Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254013.md) · Feet Cloth · req 31
+- [Earthen Vest](https://gblaku.github.io/wow-forever-kb/ai/item/7051.md) · Chest Cloth · req 29
+- [Earthenweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/254093.md) · Feet Cloth · req 49
+- [Earthenweave Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254077.md) · Waist Cloth · req 47
+- [Earthenweave Crown](https://gblaku.github.io/wow-forever-kb/ai/item/254137.md) · Head Cloth · req 56
+- [Earthenweave Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/254131.md) · Wrist Cloth · req 55
+- [Earthenweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254075.md) · Hands Cloth · req 47
+- [Earthenweave Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/254125.md) · Legs Cloth · req 53
+- [Earthenweave Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/254119.md) · Shoulder Cloth · req 52
+- [Earthenweave Vest](https://gblaku.github.io/wow-forever-kb/ai/item/254121.md) · Chest Cloth · req 54
+- [Earthfury Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16838.md) · Waist Mail · req 60
+- [Earthfury Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16837.md) · Feet Mail · req 60
+- [Earthfury Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16840.md) · Wrist Mail · req 60
+- [Earthfury Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/16844.md) · Shoulder Mail · req 60
+- [Earthfury Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16839.md) · Hands Mail · req 60
+- [Earthfury Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/16842.md) · Head Mail · req 60
+- [Earthfury Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/16843.md) · Legs Mail · req 60
+- [Earthfury Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/16841.md) · Chest Mail · req 60
+- [Earthpower Vest](https://gblaku.github.io/wow-forever-kb/ai/item/21183.md) · Chest Cloth · req -
+- [Earthroot](https://gblaku.github.io/wow-forever-kb/ai/item/2449.md) · Non-equippable Herb · req -
+- [Earthshaker](https://gblaku.github.io/wow-forever-kb/ai/item/17073.md) · Two-Hand Two-Handed Mace · req 60
+- [Earthshaker](https://gblaku.github.io/wow-forever-kb/ai/item/288900.md) · Two-Hand Two-Handed Mace · req 1
+- [Earthshatter Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22468.md) · Feet Mail · req 60
+- [Earthshatter Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/22470.md) · Waist Mail · req 60
+- [Earthshatter Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/22469.md) · Hands Mail · req 60
+- [Earthshatter Headpiece](https://gblaku.github.io/wow-forever-kb/ai/item/22466.md) · Head Mail · req 60
+- [Earthshatter Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/22465.md) · Legs Mail · req 60
+- [Earthshatter Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/22467.md) · Shoulder Mail · req 60
+- [Earthshatter Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/22464.md) · Chest Mail · req 60
+- [Earthshatter Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/22471.md) · Wrist Mail · req 60
+- [Earthslag Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/11632.md) · Shoulder Plate · req 47
+- [Earthstone Diamond Pinky Ring](https://gblaku.github.io/wow-forever-kb/ai/item/272022.md) · Non-equippable Quest · req -
+- [Earthstrike](https://gblaku.github.io/wow-forever-kb/ai/item/21180.md) · Trinket Miscellaneous · req -
+- [Earthweave Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/21187.md) · Back Cloth · req -
+- [Easter Dress](https://gblaku.github.io/wow-forever-kb/ai/item/7809.md) · Chest Miscellaneous · req -
+- [Eastsea Powder Keg](https://gblaku.github.io/wow-forever-kb/ai/item/268346.md) · Non-equippable Quest · req -
+- [Eater of the Dead](https://gblaku.github.io/wow-forever-kb/ai/item/10805.md) · Main Hand One-Handed Axe · req 49
+- [Eau de Mixilpixil](https://gblaku.github.io/wow-forever-kb/ai/item/8432.md) · Non-equippable Other · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

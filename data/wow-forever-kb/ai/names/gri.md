@@ -1,0 +1,210 @@
+# Item names starting with GRI
+
+Name · slot/type · required level
+
+- [Gri'lek's Blood](https://gblaku.github.io/wow-forever-kb/ai/item/19939.md) · Non-equippable Quest · req -
+- [Gri'lek's Carver](https://gblaku.github.io/wow-forever-kb/ai/item/19962.md) · Two-Hand Two-Handed Axe · req 60
+- [Gri'lek's Charm of Might](https://gblaku.github.io/wow-forever-kb/ai/item/19951.md) · Trinket Miscellaneous · req 60
+- [Gri'lek's Charm of Valor](https://gblaku.github.io/wow-forever-kb/ai/item/19952.md) · Trinket Miscellaneous · req 60
+- [Gri'lek's Grinder](https://gblaku.github.io/wow-forever-kb/ai/item/19961.md) · One-Hand One-Handed Mace · req 60
+- [Grilled King Crawler Legs](https://gblaku.github.io/wow-forever-kb/ai/item/9681.md) · Non-equippable Food & Drink · req 35
+- [Grilled Squid](https://gblaku.github.io/wow-forever-kb/ai/item/13928.md) · Non-equippable Food & Drink · req 35
+- [Grilled Squid](https://gblaku.github.io/wow-forever-kb/ai/item/287974.md) · Non-equippable Food & Drink · req 1
+- [Grim Guzzler Boar](https://gblaku.github.io/wow-forever-kb/ai/item/11444.md) · Non-equippable Food & Drink · req 45
+- [Grim Guzzler Key](https://gblaku.github.io/wow-forever-kb/ai/item/11602.md) · Non-equippable Key · req -
+- [Grim Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/4443.md) · Shoulder Mail · req -
+- [Grim Reaper](https://gblaku.github.io/wow-forever-kb/ai/item/13054.md) · Two-Hand Polearm · req 35
+- [Grimclaw](https://gblaku.github.io/wow-forever-kb/ai/item/1481.md) · One-Hand One-Handed Axe · req 20
+- [Grime-Encrusted Object](https://gblaku.github.io/wow-forever-kb/ai/item/9308.md) · Non-equippable Quest · req -
+- [Grime-Encrusted Ring](https://gblaku.github.io/wow-forever-kb/ai/item/9326.md) · Non-equippable Quest · req 28
+- [Grime-Encrusted Salvage](https://gblaku.github.io/wow-forever-kb/ai/item/213427.md) · Non-equippable Junk · req -
+- [Grimesilt Outhouse Key](https://gblaku.github.io/wow-forever-kb/ai/item/11818.md) · Non-equippable Quest · req 43
+- [Grimgore Noose](https://gblaku.github.io/wow-forever-kb/ai/item/13403.md) · Waist Cloth · req 54
+- [Grimlok's Charge](https://gblaku.github.io/wow-forever-kb/ai/item/9416.md) · Two-Hand Polearm · req 42
+- [Grimlok's Tribal Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/9415.md) · Chest Cloth · req 42
+- [Grimm's Premium Tobacco](https://gblaku.github.io/wow-forever-kb/ai/item/13172.md) · Non-equippable Quest · req -
+- [Grimoire of Blood Boil](https://gblaku.github.io/wow-forever-kb/ai/item/1228.md) · Non-equippable Book · req 6
+- [Grimoire of Blood Boil II](https://gblaku.github.io/wow-forever-kb/ai/item/3140.md) · Non-equippable Book · req 18
+- [Grimoire of Blood Boil III](https://gblaku.github.io/wow-forever-kb/ai/item/4220.md) · Non-equippable Book · req 30
+- [Grimoire of Blood Pact (Rank 1)](https://gblaku.github.io/wow-forever-kb/ai/item/16321.md) · Non-equippable Book · req 4
+- [Grimoire of Blood Pact (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16322.md) · Non-equippable Book · req 14
+- [Grimoire of Blood Pact (Rank 3)](https://gblaku.github.io/wow-forever-kb/ai/item/16323.md) · Non-equippable Book · req 26
+- [Grimoire of Blood Pact (Rank 4)](https://gblaku.github.io/wow-forever-kb/ai/item/16324.md) · Non-equippable Book · req 38
+- [Grimoire of Blood Pact (Rank 5)](https://gblaku.github.io/wow-forever-kb/ai/item/16325.md) · Non-equippable Book · req 50
+- [Grimoire of Burning Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/3143.md) · Non-equippable Book · req 6
+- [Grimoire of Burning Spirit II](https://gblaku.github.io/wow-forever-kb/ai/item/3144.md) · Non-equippable Book · req 16
+- [Grimoire of Burning Spirit III](https://gblaku.github.io/wow-forever-kb/ai/item/3146.md) · Non-equippable Book · req 28
+- [Grimoire of Burning Spirit IV](https://gblaku.github.io/wow-forever-kb/ai/item/4219.md) · Non-equippable Book · req 40
+- [Grimoire of Consume Shadows (Rank 1)](https://gblaku.github.io/wow-forever-kb/ai/item/16357.md) · Non-equippable Book · req 18
+- [Grimoire of Consume Shadows (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16358.md) · Non-equippable Book · req 26
+- [Grimoire of Consume Shadows (Rank 3)](https://gblaku.github.io/wow-forever-kb/ai/item/16359.md) · Non-equippable Book · req 34
+- [Grimoire of Consume Shadows (Rank 4)](https://gblaku.github.io/wow-forever-kb/ai/item/16360.md) · Non-equippable Book · req 42
+- [Grimoire of Consume Shadows (Rank 5)](https://gblaku.github.io/wow-forever-kb/ai/item/16361.md) · Non-equippable Book · req 50
+- [Grimoire of Consume Shadows (Rank 6)](https://gblaku.github.io/wow-forever-kb/ai/item/16362.md) · Non-equippable Book · req 58
+- [Grimoire of Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/9192.md) · Non-equippable Book · req 4
+- [Grimoire of Corruption II](https://gblaku.github.io/wow-forever-kb/ai/item/9201.md) · Non-equippable Book · req 16
+- [Grimoire of Corruption III](https://gblaku.github.io/wow-forever-kb/ai/item/9216.md) · Non-equippable Book · req 28
+- [Grimoire of Corruption IV](https://gblaku.github.io/wow-forever-kb/ai/item/9231.md) · Non-equippable Book · req 40
+- [Grimoire of Corruption VII](https://gblaku.github.io/wow-forever-kb/ai/item/21283.md) · Non-equippable Book · req 60
+- [Grimoire of Create Bloodstone](https://gblaku.github.io/wow-forever-kb/ai/item/4218.md) · Non-equippable Book · req 26
+- [Grimoire of Create Bloodstone II](https://gblaku.github.io/wow-forever-kb/ai/item/9207.md) · Non-equippable Book · req 24
+- [Grimoire of Create Bloodstone III](https://gblaku.github.io/wow-forever-kb/ai/item/9228.md) · Non-equippable Book · req 36
+- [Grimoire of Create Greater Bloodstone](https://gblaku.github.io/wow-forever-kb/ai/item/5726.md) · Non-equippable Book · req 38
+- [Grimoire of Create Lesser Bloodstone](https://gblaku.github.io/wow-forever-kb/ai/item/4210.md) · Non-equippable Book · req 14
+- [Grimoire of Create Soulstone](https://gblaku.github.io/wow-forever-kb/ai/item/1229.md) · Non-equippable Book · req 18
+- [Grimoire of Create Spellstone](https://gblaku.github.io/wow-forever-kb/ai/item/5721.md) · Non-equippable Book · req 34
+- [Grimoire of Cripple](https://gblaku.github.io/wow-forever-kb/ai/item/1681.md) · Non-equippable Book · req 16
+- [Grimoire of Curse of Agony](https://gblaku.github.io/wow-forever-kb/ai/item/9194.md) · Non-equippable Book · req 8
+- [Grimoire of Curse of Agony II](https://gblaku.github.io/wow-forever-kb/ai/item/9205.md) · Non-equippable Book · req 20
+- [Grimoire of Curse of Agony III](https://gblaku.github.io/wow-forever-kb/ai/item/9221.md) · Non-equippable Book · req 32
+- [Grimoire of Curse of Archimonde](https://gblaku.github.io/wow-forever-kb/ai/item/4207.md) · Non-equippable Book · req 30
+- [Grimoire of Curse of Mannoroth](https://gblaku.github.io/wow-forever-kb/ai/item/3134.md) · Non-equippable Book · req 4
+- [Grimoire of Curse of Mannoroth II](https://gblaku.github.io/wow-forever-kb/ai/item/5720.md) · Non-equippable Book · req 20
+- [Grimoire of Curse of Mannoroth III](https://gblaku.github.io/wow-forever-kb/ai/item/4212.md) · Non-equippable Book · req 32
+- [Grimoire of Curse of Recklessness](https://gblaku.github.io/wow-forever-kb/ai/item/9199.md) · Non-equippable Book · req 12
+- [Grimoire of Curse of Recklessness II](https://gblaku.github.io/wow-forever-kb/ai/item/9211.md) · Non-equippable Book · req 26
+- [Grimoire of Curse of Recklessness III](https://gblaku.github.io/wow-forever-kb/ai/item/9230.md) · Non-equippable Book · req 40
+- [Grimoire of Curse of Sargeras](https://gblaku.github.io/wow-forever-kb/ai/item/3142.md) · Non-equippable Book · req 10
+- [Grimoire of Curse of Sargeras II](https://gblaku.github.io/wow-forever-kb/ai/item/4206.md) · Non-equippable Book · req 24
+- [Grimoire of Curse of Sargeras III](https://gblaku.github.io/wow-forever-kb/ai/item/5723.md) · Non-equippable Book · req 36
+- [Grimoire of Curse of the Elements](https://gblaku.github.io/wow-forever-kb/ai/item/9222.md) · Non-equippable Book · req 32
+- [Grimoire of Curse of Tongues](https://gblaku.github.io/wow-forever-kb/ai/item/5724.md) · Non-equippable Book · req 22
+- [Grimoire of Curse of Weakness](https://gblaku.github.io/wow-forever-kb/ai/item/9191.md) · Non-equippable Book · req 4
+- [Grimoire of Curse of Weakness II](https://gblaku.github.io/wow-forever-kb/ai/item/9200.md) · Non-equippable Book · req 14
+- [Grimoire of Curse of Weakness III](https://gblaku.github.io/wow-forever-kb/ai/item/9209.md) · Non-equippable Book · req 24
+- [Grimoire of Curse of Weakness IV](https://gblaku.github.io/wow-forever-kb/ai/item/9223.md) · Non-equippable Book · req 34
+- [Grimoire of Demon Armor](https://gblaku.github.io/wow-forever-kb/ai/item/1244.md) · Non-equippable Book · req 22
+- [Grimoire of Demon Armor II](https://gblaku.github.io/wow-forever-kb/ai/item/3139.md) · Non-equippable Book · req 34
+- [Grimoire of Demon Breath](https://gblaku.github.io/wow-forever-kb/ai/item/1246.md) · Non-equippable Book · req 16
+- [Grimoire of Demon Skin II](https://gblaku.github.io/wow-forever-kb/ai/item/1232.md) · Non-equippable Book · req 10
+- [Grimoire of Detect Invisibility](https://gblaku.github.io/wow-forever-kb/ai/item/4221.md) · Non-equippable Book · req 40
+- [Grimoire of Detect Lesser Invisibility](https://gblaku.github.io/wow-forever-kb/ai/item/1250.md) · Non-equippable Book · req 26
+- [Grimoire of Devour Magic (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16381.md) · Non-equippable Book · req 38
+- [Grimoire of Devour Magic (Rank 3)](https://gblaku.github.io/wow-forever-kb/ai/item/16382.md) · Non-equippable Book · req 46
+- [Grimoire of Devour Magic (Rank 4)](https://gblaku.github.io/wow-forever-kb/ai/item/16383.md) · Non-equippable Book · req 54
+- [Grimoire of Doom](https://gblaku.github.io/wow-forever-kb/ai/item/4213.md) · Non-equippable Book · req 60
+- [Grimoire of Drain Soul](https://gblaku.github.io/wow-forever-kb/ai/item/9195.md) · Non-equippable Book · req 10
+- [Grimoire of Drain Soul II](https://gblaku.github.io/wow-forever-kb/ai/item/9208.md) · Non-equippable Book · req 24
+- [Grimoire of Drain Soul III](https://gblaku.github.io/wow-forever-kb/ai/item/9227.md) · Non-equippable Book · req 36
+- [Grimoire of Enslave Demon](https://gblaku.github.io/wow-forever-kb/ai/item/9218.md) · Non-equippable Book · req 30
+- [Grimoire of Eye of Kilrogg](https://gblaku.github.io/wow-forever-kb/ai/item/4201.md) · Non-equippable Book · req 28
+- [Grimoire of Fear](https://gblaku.github.io/wow-forever-kb/ai/item/1238.md) · Non-equippable Book · req 8
+- [Grimoire of Fear II](https://gblaku.github.io/wow-forever-kb/ai/item/4202.md) · Non-equippable Book · req 24
+- [Grimoire of Fear III](https://gblaku.github.io/wow-forever-kb/ai/item/5729.md) · Non-equippable Book · req 40
+- [Grimoire of Fire Shield (Rank 1)](https://gblaku.github.io/wow-forever-kb/ai/item/16326.md) · Non-equippable Book · req 14
+- [Grimoire of Fire Shield (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16327.md) · Non-equippable Book · req 24
+- [Grimoire of Fire Shield (Rank 3)](https://gblaku.github.io/wow-forever-kb/ai/item/16328.md) · Non-equippable Book · req 34
+- [Grimoire of Fire Shield (Rank 4)](https://gblaku.github.io/wow-forever-kb/ai/item/16329.md) · Non-equippable Book · req 44
+- [Grimoire of Fire Shield (Rank 5)](https://gblaku.github.io/wow-forever-kb/ai/item/16330.md) · Non-equippable Book · req 54
+- [Grimoire of Firebolt (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16302.md) · Non-equippable Book · req 8
+- [Grimoire of Firebolt (Rank 3)](https://gblaku.github.io/wow-forever-kb/ai/item/16316.md) · Non-equippable Book · req 18
+- [Grimoire of Firebolt (Rank 4)](https://gblaku.github.io/wow-forever-kb/ai/item/16317.md) · Non-equippable Book · req 28
+- [Grimoire of Firebolt (Rank 5)](https://gblaku.github.io/wow-forever-kb/ai/item/16318.md) · Non-equippable Book · req 38
+- [Grimoire of Firebolt (Rank 6)](https://gblaku.github.io/wow-forever-kb/ai/item/16319.md) · Non-equippable Book · req 48
+- [Grimoire of Firebolt (Rank 7)](https://gblaku.github.io/wow-forever-kb/ai/item/16320.md) · Non-equippable Book · req 58
+- [Grimoire of Health Funnel](https://gblaku.github.io/wow-forever-kb/ai/item/9198.md) · Non-equippable Book · req 12
+- [Grimoire of Health Funnel II](https://gblaku.github.io/wow-forever-kb/ai/item/9204.md) · Non-equippable Book · req 20
+- [Grimoire of Health Funnel III](https://gblaku.github.io/wow-forever-kb/ai/item/9215.md) · Non-equippable Book · req 28
+- [Grimoire of Health Funnel IV](https://gblaku.github.io/wow-forever-kb/ai/item/9226.md) · Non-equippable Book · req 36
+- [Grimoire of Hellfire](https://gblaku.github.io/wow-forever-kb/ai/item/9219.md) · Non-equippable Book · req 30
+- [Grimoire of Holy Ward](https://gblaku.github.io/wow-forever-kb/ai/item/4216.md) · Non-equippable Book · req 40
+- [Grimoire of Immolate](https://gblaku.github.io/wow-forever-kb/ai/item/9190.md) · Non-equippable Book · req 1
+- [Grimoire of Immolate II](https://gblaku.github.io/wow-forever-kb/ai/item/1245.md) · Non-equippable Book · req 10
+- [Grimoire of Immolate III](https://gblaku.github.io/wow-forever-kb/ai/item/4200.md) · Non-equippable Book · req 22
+- [Grimoire of Immolate IV](https://gblaku.github.io/wow-forever-kb/ai/item/4205.md) · Non-equippable Book · req 34
+- [Grimoire of Immolate VIII](https://gblaku.github.io/wow-forever-kb/ai/item/21282.md) · Non-equippable Book · req 60
+- [Grimoire of Inferno](https://gblaku.github.io/wow-forever-kb/ai/item/9214.md) · Non-equippable Book · req 50
+- [Grimoire of Lash of Pain (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16368.md) · Non-equippable Book · req 28
+- [Grimoire of Lash of Pain (Rank 3)](https://gblaku.github.io/wow-forever-kb/ai/item/16371.md) · Non-equippable Book · req 36
+- [Grimoire of Lash of Pain (Rank 4)](https://gblaku.github.io/wow-forever-kb/ai/item/16372.md) · Non-equippable Book · req 44
+- [Grimoire of Lash of Pain (Rank 5)](https://gblaku.github.io/wow-forever-kb/ai/item/16373.md) · Non-equippable Book · req 52
+- [Grimoire of Lash of Pain (Rank 6)](https://gblaku.github.io/wow-forever-kb/ai/item/16374.md) · Non-equippable Book · req 60
+- [Grimoire of Lesser Invisibility](https://gblaku.github.io/wow-forever-kb/ai/item/16380.md) · Non-equippable Book · req 32
+- [Grimoire of Life Drain](https://gblaku.github.io/wow-forever-kb/ai/item/3141.md) · Non-equippable Book · req 14
+- [Grimoire of Life Drain II](https://gblaku.github.io/wow-forever-kb/ai/item/5719.md) · Non-equippable Book · req 22
+- [Grimoire of Life Drain III](https://gblaku.github.io/wow-forever-kb/ai/item/4214.md) · Non-equippable Book · req 30
+- [Grimoire of Life Drain IV](https://gblaku.github.io/wow-forever-kb/ai/item/9229.md) · Non-equippable Book · req 36
+- [Grimoire of Life Tap](https://gblaku.github.io/wow-forever-kb/ai/item/9193.md) · Non-equippable Book · req 6
+- [Grimoire of Life Tap II](https://gblaku.github.io/wow-forever-kb/ai/item/9202.md) · Non-equippable Book · req 18
+- [Grimoire of Life Tap III](https://gblaku.github.io/wow-forever-kb/ai/item/9217.md) · Non-equippable Book · req 30
+- [Grimoire of Mana Funnel](https://gblaku.github.io/wow-forever-kb/ai/item/5727.md) · Non-equippable Book · req 40
+- [Grimoire of Mind Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/4208.md) · Non-equippable Book · req 32
+- [Grimoire of Paranoia](https://gblaku.github.io/wow-forever-kb/ai/item/16390.md) · Non-equippable Book · req 42
+- [Grimoire of Pestilence](https://gblaku.github.io/wow-forever-kb/ai/item/4211.md) · Non-equippable Book · req 14
+- [Grimoire of Pestilence II](https://gblaku.github.io/wow-forever-kb/ai/item/4203.md) · Non-equippable Book · req 26
+- [Grimoire of Pestilence III](https://gblaku.github.io/wow-forever-kb/ai/item/5725.md) · Non-equippable Book · req 38
+- [Grimoire of Phase Shift](https://gblaku.github.io/wow-forever-kb/ai/item/16331.md) · Non-equippable Book · req 12
+- [Grimoire of Portal of Summoning](https://gblaku.github.io/wow-forever-kb/ai/item/216748.md) · Non-equippable Other · req 1
+- [Grimoire of Rain of Fire](https://gblaku.github.io/wow-forever-kb/ai/item/4215.md) · Non-equippable Book · req 20
+- [Grimoire of Rain of Fire II](https://gblaku.github.io/wow-forever-kb/ai/item/5728.md) · Non-equippable Book · req 40
+- [Grimoire of Ritual of Summoning](https://gblaku.github.io/wow-forever-kb/ai/item/9203.md) · Non-equippable Book · req 20
+- [Grimoire of Sacrifice (Rank 1)](https://gblaku.github.io/wow-forever-kb/ai/item/16351.md) · Non-equippable Book · req 16
+- [Grimoire of Sacrifice (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16352.md) · Non-equippable Book · req 24
+- [Grimoire of Sacrifice (Rank 3)](https://gblaku.github.io/wow-forever-kb/ai/item/16353.md) · Non-equippable Book · req 32
+- [Grimoire of Sacrifice (Rank 4)](https://gblaku.github.io/wow-forever-kb/ai/item/16354.md) · Non-equippable Book · req 40
+- [Grimoire of Sacrifice (Rank 5)](https://gblaku.github.io/wow-forever-kb/ai/item/16355.md) · Non-equippable Book · req 48
+- [Grimoire of Sacrifice (Rank 6)](https://gblaku.github.io/wow-forever-kb/ai/item/16356.md) · Non-equippable Book · req 56
+- [Grimoire of Seduction](https://gblaku.github.io/wow-forever-kb/ai/item/16379.md) · Non-equippable Book · req 26
+- [Grimoire of Sense Demons](https://gblaku.github.io/wow-forever-kb/ai/item/1224.md) · Non-equippable Book · req 24
+- [Grimoire of Shadow Bolt II](https://gblaku.github.io/wow-forever-kb/ai/item/1231.md) · Non-equippable Book · req 6
+- [Grimoire of Shadow Bolt III](https://gblaku.github.io/wow-forever-kb/ai/item/1243.md) · Non-equippable Book · req 12
+- [Grimoire of Shadow Bolt IV](https://gblaku.github.io/wow-forever-kb/ai/item/3138.md) · Non-equippable Book · req 20
+- [Grimoire of Shadow Bolt V](https://gblaku.github.io/wow-forever-kb/ai/item/9212.md) · Non-equippable Book · req 28
+- [Grimoire of Shadow Bolt VI](https://gblaku.github.io/wow-forever-kb/ai/item/9225.md) · Non-equippable Book · req 36
+- [Grimoire of Shadow Bolt X](https://gblaku.github.io/wow-forever-kb/ai/item/21281.md) · Non-equippable Book · req 60
+- [Grimoire of Shadow Ward](https://gblaku.github.io/wow-forever-kb/ai/item/4209.md) · Non-equippable Book · req 30
+- [Grimoire of Shadow Ward IV](https://gblaku.github.io/wow-forever-kb/ai/item/22891.md) · Non-equippable Book · req 60
+- [Grimoire of Siphon Mana](https://gblaku.github.io/wow-forever-kb/ai/item/1239.md) · Non-equippable Book · req 26
+- [Grimoire of Siphon Mana II](https://gblaku.github.io/wow-forever-kb/ai/item/5722.md) · Non-equippable Book · req 36
+- [Grimoire of Soothing Kiss (Rank 1)](https://gblaku.github.io/wow-forever-kb/ai/item/16375.md) · Non-equippable Book · req 22
+- [Grimoire of Soothing Kiss (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16376.md) · Non-equippable Book · req 34
+- [Grimoire of Soothing Kiss (Rank 3)](https://gblaku.github.io/wow-forever-kb/ai/item/16377.md) · Non-equippable Book · req 46
+- [Grimoire of Soothing Kiss (Rank 4)](https://gblaku.github.io/wow-forever-kb/ai/item/16378.md) · Non-equippable Book · req 58
+- [Grimoire of Soul Funnel](https://gblaku.github.io/wow-forever-kb/ai/item/4198.md) · Non-equippable Book · req 12
+- [Grimoire of Soul Funnel II](https://gblaku.github.io/wow-forever-kb/ai/item/4199.md) · Non-equippable Book · req 20
+- [Grimoire of Soul Funnel III](https://gblaku.github.io/wow-forever-kb/ai/item/4204.md) · Non-equippable Book · req 28
+- [Grimoire of Soul Funnel IV](https://gblaku.github.io/wow-forever-kb/ai/item/4217.md) · Non-equippable Book · req 36
+- [Grimoire of Spell Lock (Rank 1)](https://gblaku.github.io/wow-forever-kb/ai/item/16388.md) · Non-equippable Book · req 36
+- [Grimoire of Spell Lock (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16389.md) · Non-equippable Book · req 52
+- [Grimoire of Suffering (Rank 1)](https://gblaku.github.io/wow-forever-kb/ai/item/16363.md) · Non-equippable Book · req 24
+- [Grimoire of Suffering (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16364.md) · Non-equippable Book · req 36
+- [Grimoire of Suffering (Rank 3)](https://gblaku.github.io/wow-forever-kb/ai/item/16365.md) · Non-equippable Book · req 48
+- [Grimoire of Suffering (Rank 4)](https://gblaku.github.io/wow-forever-kb/ai/item/16366.md) · Non-equippable Book · req 60
+- [Grimoire of Tainted Blood (Rank 1)](https://gblaku.github.io/wow-forever-kb/ai/item/16384.md) · Non-equippable Book · req 32
+- [Grimoire of Tainted Blood (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16385.md) · Non-equippable Book · req 40
+- [Grimoire of Tainted Blood (Rank 3)](https://gblaku.github.io/wow-forever-kb/ai/item/16386.md) · Non-equippable Book · req 48
+- [Grimoire of Tainted Blood (Rank 4)](https://gblaku.github.io/wow-forever-kb/ai/item/16387.md) · Non-equippable Book · req 56
+- [Grimoire of Torment (Rank 2)](https://gblaku.github.io/wow-forever-kb/ai/item/16346.md) · Non-equippable Book · req 20
+- [Grimoire of Torment (Rank 3)](https://gblaku.github.io/wow-forever-kb/ai/item/16347.md) · Non-equippable Book · req 30
+- [Grimoire of Torment (Rank 4)](https://gblaku.github.io/wow-forever-kb/ai/item/16348.md) · Non-equippable Book · req 40
+- [Grimoire of Torment (Rank 5)](https://gblaku.github.io/wow-forever-kb/ai/item/16349.md) · Non-equippable Book · req 50
+- [Grimoire of Torment (Rank 6)](https://gblaku.github.io/wow-forever-kb/ai/item/16350.md) · Non-equippable Book · req 60
+- [Grimsteel Cape](https://gblaku.github.io/wow-forever-kb/ai/item/4643.md) · Back Cloth · req -
+- [Grimtoll Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/15459.md) · Wrist Mail · req -
+- [Grimtotem Horn](https://gblaku.github.io/wow-forever-kb/ai/item/9460.md) · Non-equippable Quest · req -
+- [Grimtotem Naturalist's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/277221.md) · Chest Leather · req -
+- [Grimtotem Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/221974.md) · Non-equippable Junk · req -
+- [Grimtotem Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/14381.md) · Non-equippable Quest · req -
+- [Grimy Key](https://gblaku.github.io/wow-forever-kb/ai/item/279469.md) · Non-equippable Quest · req -
+- [Grimy Metal Boots](https://gblaku.github.io/wow-forever-kb/ai/item/18521.md) · Feet Plate · req 58
+- [Grinning Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1639.md) · Two-Hand Two-Handed Axe · req 44
+- [Gripsteel Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/16794.md) · Wrist Mail · req -
+- [Gritroot Staff](https://gblaku.github.io/wow-forever-kb/ai/item/9603.md) · Two-Hand Staff · req -
+- [Grizzle's Skinner](https://gblaku.github.io/wow-forever-kb/ai/item/11702.md) · Main Hand One-Handed Axe · req 50
+- [Grizzled Bear Heart](https://gblaku.github.io/wow-forever-kb/ai/item/3253.md) · Non-equippable Quest · req -
+- [Grizzled Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6335.md) · Feet Leather · req -
+- [Grizzled Mane](https://gblaku.github.io/wow-forever-kb/ai/item/11414.md) · Non-equippable Junk · req -
+- [Grizzled Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/22274.md) · Chest Leather · req -
+- [Grizzled Scalp](https://gblaku.github.io/wow-forever-kb/ai/item/5414.md) · Non-equippable Quest · req -
+- [Grizzly Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15302.md) · Waist Leather · req 6
+- [Grizzly Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15297.md) · Wrist Leather · req 6
+- [Grizzly Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15298.md) · Shield Shield · req 8
+- [Grizzly Cape](https://gblaku.github.io/wow-forever-kb/ai/item/15299.md) · Back Cloth · req 5
+- [Grizzly Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15300.md) · Hands Leather · req 9
+- [Grizzly Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/15304.md) · Chest Leather · req 11
+- [Grizzly Pants](https://gblaku.github.io/wow-forever-kb/ai/item/15303.md) · Legs Leather · req 9
+- [Grizzly Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/15301.md) · Feet Leather · req 8
+- [Grizzly Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/7335.md) · Chest Leather · req -
+- [Grizzwerks Defense Industries Founder's Certificate](https://gblaku.github.io/wow-forever-kb/ai/item/210210.md) · Non-equippable Junk · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

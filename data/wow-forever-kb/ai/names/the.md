@@ -1,0 +1,173 @@
+# Item names starting with THE
+
+Name · slot/type · required level
+
+- [The 1 Ring](https://gblaku.github.io/wow-forever-kb/ai/item/8350.md) · Finger Miscellaneous · req 10
+- [The Agamaggan Scrolls](https://gblaku.github.io/wow-forever-kb/ai/item/7275.md) · Non-equippable Quest · req -
+- [The All-Seeing Eye of Zuldazar](https://gblaku.github.io/wow-forever-kb/ai/item/19594.md) · Neck Miscellaneous · req -
+- [The Apothecary's Metaphysical Primer](https://gblaku.github.io/wow-forever-kb/ai/item/208185.md) · Non-equippable Reagent · req -
+- [The Arcanist's Cookbook](https://gblaku.github.io/wow-forever-kb/ai/item/18358.md) · Non-equippable Quest · req 54
+- [The Axe of Severing](https://gblaku.github.io/wow-forever-kb/ai/item/23171.md) · Two-Hand Two-Handed Axe · req 20
+- [The Beast's Hide](https://gblaku.github.io/wow-forever-kb/ai/item/268870.md) · Non-equippable Quest · req -
+- [The Big One](https://gblaku.github.io/wow-forever-kb/ai/item/10586.md) · Non-equippable Explosives · req -
+- [The Black Book](https://gblaku.github.io/wow-forever-kb/ai/item/19337.md) · Trinket Miscellaneous · req 60
+- [The Black Knight](https://gblaku.github.io/wow-forever-kb/ai/item/12974.md) · Main Hand One-Handed Sword · req 26
+- [The Book of Ur](https://gblaku.github.io/wow-forever-kb/ai/item/6283.md) · Non-equippable Quest · req -
+- [The Burrower's Shell](https://gblaku.github.io/wow-forever-kb/ai/item/23558.md) · Trinket Miscellaneous · req 60
+- [The Butcher](https://gblaku.github.io/wow-forever-kb/ai/item/8226.md) · Main Hand One-Handed Sword · req 26
+- [The Castigator](https://gblaku.github.io/wow-forever-kb/ai/item/22808.md) · One-Hand One-Handed Mace · req 60
+- [The Chief's Enforcer](https://gblaku.github.io/wow-forever-kb/ai/item/9477.md) · Two-Hand Staff · req 45
+- [The Coldbringer's Eye](https://gblaku.github.io/wow-forever-kb/ai/item/276916.md) · Non-equippable Quest · req -
+- [The Collector's Ring](https://gblaku.github.io/wow-forever-kb/ai/item/2239.md) · Non-equippable Quest · req -
+- [The Collector's Schedule](https://gblaku.github.io/wow-forever-kb/ai/item/2223.md) · Non-equippable Quest · req -
+- [The Cruel Hand of Timmy](https://gblaku.github.io/wow-forever-kb/ai/item/13401.md) · One-Hand One-Handed Mace · req 56
+- [The Dalaran Digest, Vol. 23](https://gblaku.github.io/wow-forever-kb/ai/item/209844.md) · Non-equippable Reagent · req -
+- [The Deed to Brill](https://gblaku.github.io/wow-forever-kb/ai/item/13471.md) · Non-equippable Quest · req -
+- [The Deed to Caer Darrow](https://gblaku.github.io/wow-forever-kb/ai/item/13448.md) · Non-equippable Quest · req -
+- [The Deed to Southshore](https://gblaku.github.io/wow-forever-kb/ai/item/13450.md) · Non-equippable Quest · req -
+- [The Deed to Tarren Mill](https://gblaku.github.io/wow-forever-kb/ai/item/13451.md) · Non-equippable Quest · req -
+- [The Embalmer's Heart](https://gblaku.github.io/wow-forever-kb/ai/item/2382.md) · Non-equippable Quest · req -
+- [The Emerald Dream](https://gblaku.github.io/wow-forever-kb/ai/item/18364.md) · Non-equippable Quest · req 54
+- [The Emperor's New Cape](https://gblaku.github.io/wow-forever-kb/ai/item/11930.md) · Back Cloth · req 55
+- [The End of Dreams](https://gblaku.github.io/wow-forever-kb/ai/item/22988.md) · One-Hand One-Handed Mace · req 60
+- [The Eye of Az'olgothal](https://gblaku.github.io/wow-forever-kb/ai/item/229965.md) · Non-equippable Quest · req -
+- [The Eye of Divinity](https://gblaku.github.io/wow-forever-kb/ai/item/18646.md) · Trinket Miscellaneous · req 60
+- [The Eye of Hakkar](https://gblaku.github.io/wow-forever-kb/ai/item/19856.md) · Neck Miscellaneous · req 60
+- [The Eye of Nerub](https://gblaku.github.io/wow-forever-kb/ai/item/23039.md) · Two-Hand Polearm · req 60
+- [The Eye of Shadow](https://gblaku.github.io/wow-forever-kb/ai/item/18665.md) · Trinket Miscellaneous · req 60
+- [The Eye of Zuldazar](https://gblaku.github.io/wow-forever-kb/ai/item/19591.md) · Neck Miscellaneous · req -
+- [The Eye of Zuldazar](https://gblaku.github.io/wow-forever-kb/ai/item/19592.md) · Neck Miscellaneous · req -
+- [The Eye of Zuldazar](https://gblaku.github.io/wow-forever-kb/ai/item/19593.md) · Neck Miscellaneous · req -
+- [The Face of Death](https://gblaku.github.io/wow-forever-kb/ai/item/23043.md) · Shield Shield · req 60
+- [The Feast of Winter Veil](https://gblaku.github.io/wow-forever-kb/ai/item/17735.md) · Non-equippable Junk · req -
+- [The First Tablet of I'lalai](https://gblaku.github.io/wow-forever-kb/ai/item/270308.md) · Non-equippable Quest · req -
+- [The First Troll Legend](https://gblaku.github.io/wow-forever-kb/ai/item/2005.md) · Non-equippable Quest · req -
+- [The Forsaken Ally](https://gblaku.github.io/wow-forever-kb/ai/item/277195.md) · Non-equippable Quest · req -
+- [The Founding of Dalaran](https://gblaku.github.io/wow-forever-kb/ai/item/275996.md) · Non-equippable Quest · req 1
+- [The Fourth Tablet of I'lalai](https://gblaku.github.io/wow-forever-kb/ai/item/270311.md) · Non-equippable Quest · req -
+- [The Fourth Troll Legend](https://gblaku.github.io/wow-forever-kb/ai/item/2008.md) · Non-equippable Quest · req -
+- [The Friends We Made Along the Way](https://gblaku.github.io/wow-forever-kb/ai/item/251523.md) · Non-equippable Junk · req 1
+- [The Friz Special](https://gblaku.github.io/wow-forever-kb/ai/item/268824.md) · Non-equippable Quest · req -
+- [The Frostwolf Artichoke](https://gblaku.github.io/wow-forever-kb/ai/item/19484.md) · Non-equippable Junk · req -
+- [The Frozen Clutch](https://gblaku.github.io/wow-forever-kb/ai/item/23170.md) · Hands Mail · req 30
+- [The General's Response](https://gblaku.github.io/wow-forever-kb/ai/item/1294.md) · Non-equippable Quest · req -
+- [The Grand Crusader's Command](https://gblaku.github.io/wow-forever-kb/ai/item/13852.md) · Non-equippable Quest · req -
+- [The Grand Crusader's Command](https://gblaku.github.io/wow-forever-kb/ai/item/15868.md) · Non-equippable Quest · req -
+- [The Greatest Race of Hunters](https://gblaku.github.io/wow-forever-kb/ai/item/18361.md) · Non-equippable Quest · req 54
+- [The Green Tower](https://gblaku.github.io/wow-forever-kb/ai/item/1204.md) · Shield Shield · req 36
+- [The Hammer of Grace](https://gblaku.github.io/wow-forever-kb/ai/item/11923.md) · Main Hand One-Handed Mace · req 52
+- [The Hand of Antu'sul](https://gblaku.github.io/wow-forever-kb/ai/item/9639.md) · Main Hand One-Handed Mace · req 43
+- [The Heart of the Mountain](https://gblaku.github.io/wow-forever-kb/ai/item/11309.md) · Non-equippable Quest · req -
+- [The Hexxer's Cover](https://gblaku.github.io/wow-forever-kb/ai/item/19886.md) · Head Cloth · req 60
+- [The Hexxer's Head](https://gblaku.github.io/wow-forever-kb/ai/item/19882.md) · Non-equippable Quest · req -
+- [The Horde's Hellscream](https://gblaku.github.io/wow-forever-kb/ai/item/20010.md) · Non-equippable Quest · req -
+- [The Hum Gun](https://gblaku.github.io/wow-forever-kb/ai/item/253258.md) · Non-equippable Quest · req -
+- [The Hungering Cold](https://gblaku.github.io/wow-forever-kb/ai/item/23577.md) · One-Hand One-Handed Sword · req 60
+- [The Immovable Object](https://gblaku.github.io/wow-forever-kb/ai/item/19321.md) · Shield Shield · req 60
+- [The Jackhammer](https://gblaku.github.io/wow-forever-kb/ai/item/9423.md) · Two-Hand Two-Handed Mace · req 40
+- [The Jaw Breaker](https://gblaku.github.io/wow-forever-kb/ai/item/22322.md) · One-Hand One-Handed Mace · req 56
+- [The Jewel of the Horizon](https://gblaku.github.io/wow-forever-kb/ai/item/272974.md) · Non-equippable Quest · req -
+- [The Judge's Gavel](https://gblaku.github.io/wow-forever-kb/ai/item/12528.md) · Two-Hand Two-Handed Mace · req 47
+- [The Knight and the Lady](https://gblaku.github.io/wow-forever-kb/ai/item/228138.md) · Non-equippable Reagent · req -
+- [The Legacy Heart](https://gblaku.github.io/wow-forever-kb/ai/item/4644.md) · Non-equippable Quest · req -
+- [The Lessons of Ta'zo](https://gblaku.github.io/wow-forever-kb/ai/item/207972.md) · Non-equippable Reagent · req -
+- [The Lich's Spellbook](https://gblaku.github.io/wow-forever-kb/ai/item/2833.md) · Non-equippable Quest · req -
+- [The Light and How to Swing It](https://gblaku.github.io/wow-forever-kb/ai/item/18359.md) · Non-equippable Quest · req 54
+- [The Liminal and the Arcane](https://gblaku.github.io/wow-forever-kb/ai/item/220347.md) · Non-equippable Reagent · req -
+- [The Lion Horn of Stormwind](https://gblaku.github.io/wow-forever-kb/ai/item/14557.md) · Trinket Miscellaneous · req 58
+- [The Lobotomizer](https://gblaku.github.io/wow-forever-kb/ai/item/19324.md) · One-Hand Dagger · req 55
+- [The Lost Kris of Zedd](https://gblaku.github.io/wow-forever-kb/ai/item/21802.md) · Main Hand Dagger · req 60
+- [The Lost Magic of the Runemasters](https://gblaku.github.io/wow-forever-kb/ai/item/273169.md) · Non-equippable Quest · req -
+- [The McWeaksauce Classic](https://gblaku.github.io/wow-forever-kb/ai/item/23579.md) · Non-equippable Potions · req 45
+- [The Minotaur](https://gblaku.github.io/wow-forever-kb/ai/item/9481.md) · Two-Hand Two-Handed Axe · req 44
+- [The Mystic Studies of Hor'ank](https://gblaku.github.io/wow-forever-kb/ai/item/13151.md) · Non-equippable Other · req -
+- [The Needler](https://gblaku.github.io/wow-forever-kb/ai/item/13060.md) · Two-Hand Polearm · req 55
+- [The Nicker](https://gblaku.github.io/wow-forever-kb/ai/item/13285.md) · Two-Hand Two-Handed Axe · req 53
+- [The Nightmare's Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/21152.md) · Non-equippable Quest · req -
+- [The Pacifier](https://gblaku.github.io/wow-forever-kb/ai/item/6327.md) · Two-Hand Two-Handed Mace · req 32
+- [The Pariah's Instructions](https://gblaku.github.io/wow-forever-kb/ai/item/17781.md) · Non-equippable Quest · req -
+- [The Phylactery of Kel'Thuzad](https://gblaku.github.io/wow-forever-kb/ai/item/22520.md) · Non-equippable Junk · req 60
+- [The Plague Bearer](https://gblaku.github.io/wow-forever-kb/ai/item/22818.md) · Shield Shield · req 60
+- [The Postmaster's Band](https://gblaku.github.io/wow-forever-kb/ai/item/13390.md) · Head Cloth · req 56
+- [The Postmaster's Seal](https://gblaku.github.io/wow-forever-kb/ai/item/13392.md) · Finger Miscellaneous · req 56
+- [The Postmaster's Treads](https://gblaku.github.io/wow-forever-kb/ai/item/13391.md) · Feet Cloth · req 56
+- [The Postmaster's Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/13389.md) · Legs Cloth · req 56
+- [The Postmaster's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/13388.md) · Chest Cloth · req 56
+- [The Purifier](https://gblaku.github.io/wow-forever-kb/ai/item/22656.md) · Ranged Gun · req -
+- [The Queen's Jewel](https://gblaku.github.io/wow-forever-kb/ai/item/13094.md) · Finger Miscellaneous · req 25
+- [The Restrained Essence of Sapphiron](https://gblaku.github.io/wow-forever-kb/ai/item/23046.md) · Trinket Miscellaneous · req 60
+- [The Rock](https://gblaku.github.io/wow-forever-kb/ai/item/7337.md) · Finger Miscellaneous · req -
+- [The Rockpounder](https://gblaku.github.io/wow-forever-kb/ai/item/9413.md) · Two-Hand Two-Handed Mace · req 44
+- [The Scarlet Key](https://gblaku.github.io/wow-forever-kb/ai/item/7146.md) · Non-equippable Key · req -
+- [The Scepter of the Shifting Sands](https://gblaku.github.io/wow-forever-kb/ai/item/21175.md) · Non-equippable Junk · req -
+- [The Second Tablet of I'lalai](https://gblaku.github.io/wow-forever-kb/ai/item/270309.md) · Non-equippable Quest · req -
+- [The Second Troll Legend](https://gblaku.github.io/wow-forever-kb/ai/item/2006.md) · Non-equippable Quest · req -
+- [The Shadow's Grasp](https://gblaku.github.io/wow-forever-kb/ai/item/23128.md) · Hands Cloth · req 57
+- [The Shadowfoot Stabber](https://gblaku.github.io/wow-forever-kb/ai/item/24222.md) · One-Hand Dagger · req 52
+- [The Shaft of Tsol](https://gblaku.github.io/wow-forever-kb/ai/item/7741.md) · Non-equippable Quest · req -
+- [The Shatterer](https://gblaku.github.io/wow-forever-kb/ai/item/7954.md) · One-Hand One-Handed Mace · req 42
+- [The Shoveler](https://gblaku.github.io/wow-forever-kb/ai/item/9391.md) · Two-Hand Two-Handed Mace · req 32
+- [The Silencer](https://gblaku.github.io/wow-forever-kb/ai/item/13138.md) · Ranged Gun · req 37
+- [The Skull of Axtroz](https://gblaku.github.io/wow-forever-kb/ai/item/16872.md) · Non-equippable Quest · req -
+- [The Skull of Chronalis](https://gblaku.github.io/wow-forever-kb/ai/item/16871.md) · Non-equippable Quest · req -
+- [The Skull of Scryer](https://gblaku.github.io/wow-forever-kb/ai/item/16869.md) · Non-equippable Quest · req -
+- [The Skull of Somnus](https://gblaku.github.io/wow-forever-kb/ai/item/16870.md) · Non-equippable Quest · req -
+- [The Skullcracker](https://gblaku.github.io/wow-forever-kb/ai/item/277250.md) · Two-Hand Two-Handed Mace · req 40
+- [The Soul Harvester's Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/23021.md) · Wrist Cloth · req 60
+- [The State of Lakeshire](https://gblaku.github.io/wow-forever-kb/ai/item/1293.md) · Non-equippable Quest · req -
+- [The Story of Morgan Ladimore](https://gblaku.github.io/wow-forever-kb/ai/item/2154.md) · Non-equippable Junk · req -
+- [The Story With No Conclusion](https://gblaku.github.io/wow-forever-kb/ai/item/13152.md) · Non-equippable Other · req -
+- [The Third Tablet of I'lalai](https://gblaku.github.io/wow-forever-kb/ai/item/270310.md) · Non-equippable Quest · req -
+- [The Third Troll Legend](https://gblaku.github.io/wow-forever-kb/ai/item/2007.md) · Non-equippable Quest · req -
+- [The Thunderwood Poker](https://gblaku.github.io/wow-forever-kb/ai/item/22377.md) · One-Hand Dagger · req -
+- [The Traitor's Heart](https://gblaku.github.io/wow-forever-kb/ai/item/18719.md) · Non-equippable Quest · req -
+- [The Twin Blades of Azzinoth](https://gblaku.github.io/wow-forever-kb/ai/item/18582.md) · One-Hand One-Handed Sword · req 70
+- [The Unstoppable Force](https://gblaku.github.io/wow-forever-kb/ai/item/19323.md) · Two-Hand Two-Handed Mace · req 55
+- [The Untamed Blade](https://gblaku.github.io/wow-forever-kb/ai/item/19334.md) · Two-Hand Two-Handed Sword · req 60
+- [The Velvet Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/2056.md) · Main Hand One-Handed Mace · req 5
+- [The Walks of Shaman](https://gblaku.github.io/wow-forever-kb/ai/item/274483.md) · Non-equippable Other · req -
+- [The War of the Shifting Sands](https://gblaku.github.io/wow-forever-kb/ai/item/20415.md) · Non-equippable Junk · req -
+- [The Widow's Embrace](https://gblaku.github.io/wow-forever-kb/ai/item/22942.md) · Main Hand One-Handed Mace · req 60
+- [The Ziggler](https://gblaku.github.io/wow-forever-kb/ai/item/8006.md) · One-Hand Dagger · req 34
+- [Thekal's Grasp](https://gblaku.github.io/wow-forever-kb/ai/item/19896.md) · Main Hand Fist Weapon · req 60
+- [Thelsamar Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3154.md) · Main Hand One-Handed Axe · req -
+- [Thendal Apprentice's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/271659.md) · Feet Cloth · req -
+- [Thendal Apprentice's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/271658.md) · Legs Cloth · req 1
+- [Thendal Apprentice's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/271655.md) · Shirt Miscellaneous · req -
+- [Thendal Grove Gift Voucher](https://gblaku.github.io/wow-forever-kb/ai/item/251900.md) · Non-equippable Quest · req 1
+- [Thendal Novice's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/271661.md) · Feet Cloth · req -
+- [Thendal Novice's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/271662.md) · Legs Cloth · req 1
+- [Thendal Novice's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/271663.md) · Shirt Miscellaneous · req -
+- [Thendal Ranger's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/257263.md) · Waist Leather · req -
+- [Thendal Ranger's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/257264.md) · Hands Cloth · req -
+- [Thendal Ranger's Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/257257.md) · Feet Mail · req -
+- [Thendal Survivalist's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/271665.md) · Feet Cloth · req -
+- [Thendal Survivalist's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/271666.md) · Legs Cloth · req 1
+- [Thendal Survivalist's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/271668.md) · Shirt Miscellaneous · req -
+- [Thendal Warrior's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/271671.md) · Feet Cloth · req -
+- [Thendal Warrior's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/271672.md) · Legs Cloth · req 1
+- [Thendal Warrior's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/271669.md) · Shirt Miscellaneous · req -
+- [Theradric Crystal Carving](https://gblaku.github.io/wow-forever-kb/ai/item/17684.md) · Non-equippable Quest · req -
+- [Theramore Advanced Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/285170.md) · Non-equippable Other · req -
+- [Theramore Basic Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/285168.md) · Non-equippable Other · req -
+- [Theramore Battle Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/276504.md) · Tabard Miscellaneous · req -
+- [Theramore Echo](https://gblaku.github.io/wow-forever-kb/ai/item/215428.md) · Non-equippable Junk · req 1
+- [Theramore Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/271940.md) · Hands Plate · req 60
+- [Theramore Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/271941.md) · Hands Plate · req 50
+- [Theramore Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/271945.md) · Hands Cloth · req 60
+- [Theramore Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/271946.md) · Hands Cloth · req 50
+- [Theramore Medal](https://gblaku.github.io/wow-forever-kb/ai/item/5078.md) · Non-equippable Quest · req -
+- [Theramore Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/271955.md) · Shoulder Leather · req 60
+- [Theramore Signet](https://gblaku.github.io/wow-forever-kb/ai/item/271908.md) · Finger Miscellaneous · req 58
+- [Theramore Signet](https://gblaku.github.io/wow-forever-kb/ai/item/271909.md) · Finger Miscellaneous · req 48
+- [Theramore Signet](https://gblaku.github.io/wow-forever-kb/ai/item/271910.md) · Finger Miscellaneous · req 38
+- [Theramore Signet](https://gblaku.github.io/wow-forever-kb/ai/item/271911.md) · Finger Miscellaneous · req 28
+- [Theramore Standard Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/285169.md) · Non-equippable Other · req -
+- [Therazane's Link](https://gblaku.github.io/wow-forever-kb/ai/item/19380.md) · Waist Mail · req 60
+- [Therazane's Touch](https://gblaku.github.io/wow-forever-kb/ai/item/19315.md) · Held In Off-hand Miscellaneous · req 55
+- [Thermaplugg's Central Core](https://gblaku.github.io/wow-forever-kb/ai/item/9458.md) · Shield Shield · req 32
+- [Thermaplugg's Left Arm](https://gblaku.github.io/wow-forever-kb/ai/item/9459.md) · Two-Hand Two-Handed Axe · req 32
+- [Thermaplugg's Safe Combination](https://gblaku.github.io/wow-forever-kb/ai/item/9299.md) · Non-equippable Key · req -
+- [Thermotastic Egg Timer](https://gblaku.github.io/wow-forever-kb/ai/item/9644.md) · Held In Off-hand Miscellaneous · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

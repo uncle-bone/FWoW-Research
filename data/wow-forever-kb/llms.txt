@@ -1,0 +1,71 @@
+# WoW Forever Armory
+
+> Item, quest-reward and boss-loot data for World of Warcraft: Forever, built from the game client's data plus the Questie and vmangos databases and rebuilt daily. Use it to answer gear questions such as "best weapons for a level 40 hunter", "what drops in Uldaman" or "how do I get Ravager".
+
+## How to answer
+
+1. Gear for a class and level: open that class's page below, then the level page it links to (for example a level 40 hunter: https://gblaku.github.io/wow-forever-kb/ai/hunter/40.md). It lists the best items per slot with stats, Wowhead links and how to get each one. Quests with gear rewards for that level are on a linked page (for example https://gblaku.github.io/wow-forever-kb/ai/hunter/40-quests.md).
+2. One item: open its item page (linked from every list, or find it in the name index below) for full stats, every source and drop chances.
+3. A dungeon, raid or zone: open the zone list and then that zone's page for bosses and loot.
+3b. Hidden or item-started quests ("This Item Begins a Quest"): open https://gblaku.github.io/wow-forever-kb/ai/quest-starters.md and pick the level range. New WoW Forever ones don't have a zone in the data, so match by level and name and check the Wowhead quest link.
+3c. Expertise, weapon skill or "reduces chance to be Dodged or Parried": open https://gblaku.github.io/wow-forever-kb/ai/expertise.md.
+4. Rankings use rough stat values for a typical build. Adjust for the player's spec, faction (quest rewards show Alliance/Horde/Both) and what they can realistically get. Prefer items with a known source. Hunters care most about their ranged weapon; melee weapons are mainly stat sticks for them.
+5. For every item you recommend, include its Wowhead link (each item line has one, e.g. https://www.wowhead.com/forever/item=7717) so the player can check the latest info.
+6. Say which items are marked "Classic data": Blizzard hides those in WoW Forever so far, so their stats come from Classic and may change. Quests, drops and vendors are Classic data too, so content new in Forever is missing. Every item has a Wowhead link for the latest info.
+
+## Classes
+
+- [Warrior](https://gblaku.github.io/wow-forever-kb/ai/warrior.md): weapon/armor rules and links to levels 1-60
+- [Paladin](https://gblaku.github.io/wow-forever-kb/ai/paladin.md): weapon/armor rules and links to levels 1-60
+- [Hunter](https://gblaku.github.io/wow-forever-kb/ai/hunter.md): weapon/armor rules and links to levels 1-60
+- [Rogue](https://gblaku.github.io/wow-forever-kb/ai/rogue.md): weapon/armor rules and links to levels 1-60
+- [Priest](https://gblaku.github.io/wow-forever-kb/ai/priest.md): weapon/armor rules and links to levels 1-60
+- [Shaman](https://gblaku.github.io/wow-forever-kb/ai/shaman.md): weapon/armor rules and links to levels 1-60
+- [Mage](https://gblaku.github.io/wow-forever-kb/ai/mage.md): weapon/armor rules and links to levels 1-60
+- [Warlock](https://gblaku.github.io/wow-forever-kb/ai/warlock.md): weapon/armor rules and links to levels 1-60
+- [Druid](https://gblaku.github.io/wow-forever-kb/ai/druid.md): weapon/armor rules and links to levels 1-60
+
+## Zones and dungeons
+
+- [All zones, dungeons and raids with notable loot](https://gblaku.github.io/wow-forever-kb/ai/zones.md)
+- [Items that begin a quest (hidden quests), by level](https://gblaku.github.io/wow-forever-kb/ai/quest-starters.md)
+- [Expertise and weapon skill items ("reduces chance to be Dodged or Parried")](https://gblaku.github.io/wow-forever-kb/ai/expertise.md)
+
+## Find an item by name
+
+- [0-9 and symbols](https://gblaku.github.io/wow-forever-kb/ai/names/0.md)
+- [A](https://gblaku.github.io/wow-forever-kb/ai/names/a.md)
+- [B](https://gblaku.github.io/wow-forever-kb/ai/names/b.md)
+- [C](https://gblaku.github.io/wow-forever-kb/ai/names/c.md)
+- [D](https://gblaku.github.io/wow-forever-kb/ai/names/d.md)
+- [E](https://gblaku.github.io/wow-forever-kb/ai/names/e.md)
+- [F](https://gblaku.github.io/wow-forever-kb/ai/names/f.md)
+- [G](https://gblaku.github.io/wow-forever-kb/ai/names/g.md)
+- [H](https://gblaku.github.io/wow-forever-kb/ai/names/h.md)
+- [I](https://gblaku.github.io/wow-forever-kb/ai/names/i.md)
+- [J](https://gblaku.github.io/wow-forever-kb/ai/names/j.md)
+- [K](https://gblaku.github.io/wow-forever-kb/ai/names/k.md)
+- [L](https://gblaku.github.io/wow-forever-kb/ai/names/l.md)
+- [M](https://gblaku.github.io/wow-forever-kb/ai/names/m.md)
+- [N](https://gblaku.github.io/wow-forever-kb/ai/names/n.md)
+- [O](https://gblaku.github.io/wow-forever-kb/ai/names/o.md)
+- [P](https://gblaku.github.io/wow-forever-kb/ai/names/p.md)
+- [Q](https://gblaku.github.io/wow-forever-kb/ai/names/q.md)
+- [R](https://gblaku.github.io/wow-forever-kb/ai/names/r.md)
+- [S](https://gblaku.github.io/wow-forever-kb/ai/names/s.md)
+- [T](https://gblaku.github.io/wow-forever-kb/ai/names/t.md)
+- [U](https://gblaku.github.io/wow-forever-kb/ai/names/u.md)
+- [V](https://gblaku.github.io/wow-forever-kb/ai/names/v.md)
+- [W](https://gblaku.github.io/wow-forever-kb/ai/names/w.md)
+- [X](https://gblaku.github.io/wow-forever-kb/ai/names/x.md)
+- [Y](https://gblaku.github.io/wow-forever-kb/ai/names/y.md)
+- [Z](https://gblaku.github.io/wow-forever-kb/ai/names/z.md)
+
+## Raw data (for code, not for reading)
+
+- [meta.json](https://gblaku.github.io/wow-forever-kb/api/meta.json): build, counts, file list
+- [items.csv](https://gblaku.github.io/wow-forever-kb/api/items.csv), [item_sources.csv](https://gblaku.github.io/wow-forever-kb/api/item_sources.csv), [quests.csv](https://gblaku.github.io/wow-forever-kb/api/quests.csv): full tables (several MB)
+- [wow_forever.db](https://gblaku.github.io/wow-forever-kb/wow_forever.db): SQLite database
+- Docs and code: https://github.com/gBlaku/wow-forever-kb
+
+Data: WoW Forever client build 1.60.1.71542. Not affiliated with Blizzard Entertainment.

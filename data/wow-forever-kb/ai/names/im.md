@@ -1,0 +1,91 @@
+# Item names starting with IM
+
+Name · slot/type · required level
+
+- [Imbel Essence](https://gblaku.github.io/wow-forever-kb/ai/item/9256.md) · Non-equippable Quest · req -
+- [Imbued Essence of Fire](https://gblaku.github.io/wow-forever-kb/ai/item/230908.md) · Non-equippable Quest · req 1
+- [Imbued Essence of Frost](https://gblaku.github.io/wow-forever-kb/ai/item/230948.md) · Non-equippable Quest · req 1
+- [Imbued Plate Armor](https://gblaku.github.io/wow-forever-kb/ai/item/10368.md) · Chest Plate · req 57
+- [Imbued Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10369.md) · Hands Plate · req 53
+- [Imbued Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10370.md) · Waist Plate · req 52
+- [Imbued Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/10371.md) · Feet Plate · req 53
+- [Imbued Plate Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/10372.md) · Head Plate · req 54
+- [Imbued Plate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10373.md) · Legs Plate · req 56
+- [Imbued Plate Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/10374.md) · Shoulder Plate · req 54
+- [Imbued Plate Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/10375.md) · Wrist Plate · req 52
+- [Imbued Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15943.md) · Shield Shield · req 56
+- [Imbued Skeletal Fragments](https://gblaku.github.io/wow-forever-kb/ai/item/14628.md) · Non-equippable Quest · req -
+- [Imbued Tears](https://gblaku.github.io/wow-forever-kb/ai/item/254840.md) · Non-equippable Quest · req 1
+- [Imbued Vial](https://gblaku.github.io/wow-forever-kb/ai/item/18256.md) · Non-equippable Other · req -
+- [Immaculate Letter](https://gblaku.github.io/wow-forever-kb/ai/item/21925.md) · Non-equippable Junk · req 1
+- [Immature Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/12586.md) · Non-equippable Other · req -
+- [Immoveable Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227381.md) · Non-equippable Junk · req -
+- [Immoveable Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227356.md) · Non-equippable Junk · req -
+- [Immoveable Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227403.md) · Non-equippable Junk · req -
+- [Imp in a Jar](https://gblaku.github.io/wow-forever-kb/ai/item/18688.md) · Non-equippable Quest · req -
+- [Imp Summoning Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/6516.md) · Non-equippable Quest · req -
+- [Impact's Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227377.md) · Non-equippable Junk · req -
+- [Impact's Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227352.md) · Non-equippable Junk · req -
+- [Impact's Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227399.md) · Non-equippable Junk · req -
+- [Impaling Harpoon](https://gblaku.github.io/wow-forever-kb/ai/item/5200.md) · Two-Hand Polearm · req 20
+- [Impenetrable Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15663.md) · Waist Mail · req 51
+- [Impenetrable Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/15659.md) · Wrist Mail · req 50
+- [Impenetrable Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15660.md) · Chest Mail · req 56
+- [Impenetrable Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15661.md) · Back Cloth · req 49
+- [Impenetrable Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15662.md) · Hands Mail · req 52
+- [Impenetrable Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/15664.md) · Head Mail · req 55
+- [Impenetrable Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/15665.md) · Legs Mail · req 55
+- [Impenetrable Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/15666.md) · Shoulder Mail · req 54
+- [Impenetrable Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/15658.md) · Feet Mail · req 54
+- [Impenetrable Wall](https://gblaku.github.io/wow-forever-kb/ai/item/15667.md) · Shield Shield · req 56
+- [Imperfect Draenethyst Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/10593.md) · Non-equippable Quest · req -
+- [Imperial Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6432.md) · Back Cloth · req 36
+- [Imperial Jewel](https://gblaku.github.io/wow-forever-kb/ai/item/11933.md) · Neck Miscellaneous · req 55
+- [Imperial Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4738.md) · Waist Leather · req 37
+- [Imperial Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6431.md) · Feet Leather · req 38
+- [Imperial Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4061.md) · Wrist Leather · req 37
+- [Imperial Leather Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/6430.md) · Chest Leather · req 41
+- [Imperial Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4063.md) · Hands Leather · req 38
+- [Imperial Leather Helm](https://gblaku.github.io/wow-forever-kb/ai/item/6433.md) · Head Leather · req 38
+- [Imperial Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/4062.md) · Legs Leather · req 40
+- [Imperial Leather Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/4737.md) · Shoulder Leather · req 39
+- [Imperial Plate Belt](https://gblaku.github.io/wow-forever-kb/ai/item/12424.md) · Waist Plate · req 47
+- [Imperial Plate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/12426.md) · Feet Plate · req 54
+- [Imperial Plate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/12425.md) · Wrist Plate · req 49
+- [Imperial Plate Chest](https://gblaku.github.io/wow-forever-kb/ai/item/12422.md) · Chest Plate · req 55
+- [Imperial Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/250589.md) · Hands Plate · req 52
+- [Imperial Plate Helm](https://gblaku.github.io/wow-forever-kb/ai/item/12427.md) · Head Plate · req 54
+- [Imperial Plate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/12429.md) · Legs Plate · req 56
+- [Imperial Plate Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/12428.md) · Shoulder Plate · req 47
+- [Imperial Qiraji Armaments](https://gblaku.github.io/wow-forever-kb/ai/item/21232.md) · Non-equippable Junk · req 60
+- [Imperial Qiraji Regalia](https://gblaku.github.io/wow-forever-kb/ai/item/21237.md) · Non-equippable Junk · req 60
+- [Imperial Red Boots](https://gblaku.github.io/wow-forever-kb/ai/item/8246.md) · Feet Cloth · req 47
+- [Imperial Red Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/8247.md) · Wrist Cloth · req 46
+- [Imperial Red Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/8254.md) · Head Cloth · req 48
+- [Imperial Red Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/8248.md) · Back Cloth · req 45
+- [Imperial Red Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/8249.md) · Hands Cloth · req 47
+- [Imperial Red Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/8250.md) · Shoulder Cloth · req 47
+- [Imperial Red Pants](https://gblaku.github.io/wow-forever-kb/ai/item/8251.md) · Legs Cloth · req 49
+- [Imperial Red Robe](https://gblaku.github.io/wow-forever-kb/ai/item/8252.md) · Chest Cloth · req 51
+- [Imperial Red Sash](https://gblaku.github.io/wow-forever-kb/ai/item/8253.md) · Waist Cloth · req 46
+- [Imperial Red Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/15930.md) · Held In Off-hand Miscellaneous · req 51
+- [Imperial Red Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/8245.md) · Chest Cloth · req 51
+- [Impervious Giant](https://gblaku.github.io/wow-forever-kb/ai/item/11921.md) · Two-Hand Two-Handed Mace · req 52
+- [Important Blackrock Documents](https://gblaku.github.io/wow-forever-kb/ai/item/12562.md) · Non-equippable Quest · req -
+- [Imposing Bandana](https://gblaku.github.io/wow-forever-kb/ai/item/15167.md) · Head Leather · req 43
+- [Imposing Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15161.md) · Waist Leather · req 38
+- [Imposing Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15162.md) · Feet Leather · req 40
+- [Imposing Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15163.md) · Wrist Leather · req 38
+- [Imposing Cape](https://gblaku.github.io/wow-forever-kb/ai/item/15165.md) · Back Cloth · req 37
+- [Imposing Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15166.md) · Hands Leather · req 40
+- [Imposing Pants](https://gblaku.github.io/wow-forever-kb/ai/item/15168.md) · Legs Leather · req 40
+- [Imposing Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15169.md) · Shoulder Leather · req 39
+- [Imposing Vest](https://gblaku.github.io/wow-forever-kb/ai/item/15164.md) · Chest Leather · req 42
+- [Impounded Goods](https://gblaku.github.io/wow-forever-kb/ai/item/229057.md) · Non-equippable Junk · req -
+- [Impractical Headwarmer](https://gblaku.github.io/wow-forever-kb/ai/item/274756.md) · Head Leather · req 50
+- [Imprisoned Doomguard](https://gblaku.github.io/wow-forever-kb/ai/item/18605.md) · Non-equippable Quest · req -
+- [Imprisoned Felhound Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/12648.md) · Non-equippable Quest · req -
+- [Imprisoned Infernal Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/12649.md) · Non-equippable Quest · req -
+- [Improved Concoction of Cleansing](https://gblaku.github.io/wow-forever-kb/ai/item/268336.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

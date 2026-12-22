@@ -1,0 +1,148 @@
+# Item names starting with BE
+
+Name · slot/type · required level
+
+- [Beacon of Hope](https://gblaku.github.io/wow-forever-kb/ai/item/9393.md) · Held In Off-hand Miscellaneous · req 33
+- [Beacon of Moonlight](https://gblaku.github.io/wow-forever-kb/ai/item/270338.md) · Non-equippable Quest · req -
+- [Beacon Torch](https://gblaku.github.io/wow-forever-kb/ai/item/12815.md) · Non-equippable Quest · req -
+- [Beaded Britches](https://gblaku.github.io/wow-forever-kb/ai/item/14090.md) · Legs Cloth · req 6
+- [Beaded Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14088.md) · Back Cloth · req 3
+- [Beaded Cord](https://gblaku.github.io/wow-forever-kb/ai/item/14093.md) · Waist Cloth · req 4
+- [Beaded Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/14087.md) · Wrist Cloth · req 3
+- [Beaded Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14089.md) · Hands Cloth · req 5
+- [Beaded Orb](https://gblaku.github.io/wow-forever-kb/ai/item/15969.md) · Held In Off-hand Miscellaneous · req 5
+- [Beaded Raptor Collar](https://gblaku.github.io/wow-forever-kb/ai/item/4463.md) · Waist Cloth · req 26
+- [Beaded Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14091.md) · Chest Cloth · req 6
+- [Beaded Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/14086.md) · Feet Cloth · req 5
+- [Beaded Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/14094.md) · Chest Cloth · req 6
+- [Beads of Ogre Might](https://gblaku.github.io/wow-forever-kb/ai/item/22150.md) · Neck Miscellaneous · req -
+- [Beads of Ogre Mojo](https://gblaku.github.io/wow-forever-kb/ai/item/22149.md) · Neck Miscellaneous · req -
+- [Beady Eye Stalk](https://gblaku.github.io/wow-forever-kb/ai/item/5506.md) · Non-equippable Junk · req -
+- [Bean Soup](https://gblaku.github.io/wow-forever-kb/ai/item/16166.md) · Non-equippable Food & Drink · req 1
+- [Bear Berries](https://gblaku.github.io/wow-forever-kb/ai/item/262818.md) · Non-equippable Quest · req -
+- [Bear Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4795.md) · Wrist Leather · req 20
+- [Bear Brisket](https://gblaku.github.io/wow-forever-kb/ai/item/250074.md) · Non-equippable Food & Drink · req 25
+- [Bear Bruscitti](https://gblaku.github.io/wow-forever-kb/ai/item/250070.md) · Non-equippable Food & Drink · req 45
+- [Bear Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/4821.md) · Shield Shield · req 18
+- [Bear Flank](https://gblaku.github.io/wow-forever-kb/ai/item/11409.md) · Non-equippable Junk · req -
+- [Bear Fur Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/281539.md) · Head Cloth · req -
+- [Bear Gall Bladder](https://gblaku.github.io/wow-forever-kb/ai/item/3702.md) · Non-equippable Junk · req -
+- [Bear Jaw](https://gblaku.github.io/wow-forever-kb/ai/item/11408.md) · Non-equippable Junk · req -
+- [Bear Meat](https://gblaku.github.io/wow-forever-kb/ai/item/3173.md) · Non-equippable Cooking · req -
+- [Bear Poking Stick](https://gblaku.github.io/wow-forever-kb/ai/item/274419.md) · Two-Hand Polearm · req 53
+- [Bear Shawl](https://gblaku.github.io/wow-forever-kb/ai/item/6185.md) · Back Cloth · req -
+- [Bearded Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2025.md) · Two-Hand Two-Handed Axe · req 15
+- [Bearded Boneaxe](https://gblaku.github.io/wow-forever-kb/ai/item/2878.md) · Main Hand One-Handed Axe · req 25
+- [Beast Entrails](https://gblaku.github.io/wow-forever-kb/ai/item/268632.md) · Non-equippable Quest · req -
+- [Beasthunter Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/15783.md) · One-Hand Dagger · req -
+- [Beastial Manacles](https://gblaku.github.io/wow-forever-kb/ai/item/6722.md) · Wrist Mail · req -
+- [Beastmaster's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22010.md) · Waist Mail · req -
+- [Beastmaster's Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/22011.md) · Wrist Mail · req -
+- [Beastmaster's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22061.md) · Feet Mail · req -
+- [Beastmaster's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/226903.md) · Feet Mail · req -
+- [Beastmaster's Cap](https://gblaku.github.io/wow-forever-kb/ai/item/22013.md) · Head Mail · req -
+- [Beastmaster's Chest](https://gblaku.github.io/wow-forever-kb/ai/item/226904.md) · Chest Mail · req -
+- [Beastmaster's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/5355.md) · Waist Leather · req -
+- [Beastmaster's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/22015.md) · Hands Mail · req -
+- [Beastmaster's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/226902.md) · Hands Mail · req -
+- [Beastmaster's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/226901.md) · Head Mail · req -
+- [Beastmaster's Legs](https://gblaku.github.io/wow-forever-kb/ai/item/226900.md) · Legs Mail · req -
+- [Beastmaster's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/22016.md) · Shoulder Mail · req -
+- [Beastmaster's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/22017.md) · Legs Mail · req -
+- [Beastmaster's Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/226899.md) · Shoulder Mail · req -
+- [Beastmaster's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/22060.md) · Chest Mail · req -
+- [Beastmaster's Waist](https://gblaku.github.io/wow-forever-kb/ai/item/226898.md) · Waist Mail · req -
+- [Beastmaster's Wrists](https://gblaku.github.io/wow-forever-kb/ai/item/226897.md) · Wrist Mail · req -
+- [Beasts Deck](https://gblaku.github.io/wow-forever-kb/ai/item/19228.md) · Non-equippable Quest · req 1
+- [Beasts Deck](https://gblaku.github.io/wow-forever-kb/ai/item/235278.md) · Non-equippable Junk · req 1
+- [Beastslayer](https://gblaku.github.io/wow-forever-kb/ai/item/11907.md) · Two-Hand Two-Handed Axe · req -
+- [Beastsmasher](https://gblaku.github.io/wow-forever-kb/ai/item/11906.md) · Main Hand One-Handed Mace · req -
+- [Beaststalker Blade](https://gblaku.github.io/wow-forever-kb/ai/item/15782.md) · One-Hand One-Handed Sword · req -
+- [Beaststalker's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16680.md) · Waist Mail · req 53
+- [Beaststalker's Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/16681.md) · Wrist Mail · req 52
+- [Beaststalker's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16675.md) · Feet Mail · req 54
+- [Beaststalker's Cap](https://gblaku.github.io/wow-forever-kb/ai/item/16677.md) · Head Mail · req 57
+- [Beaststalker's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16676.md) · Hands Mail · req 54
+- [Beaststalker's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/16679.md) · Shoulder Mail · req 55
+- [Beaststalker's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/16678.md) · Legs Mail · req 56
+- [Beaststalker's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/16674.md) · Chest Mail · req 58
+- [Beastwalker Robe](https://gblaku.github.io/wow-forever-kb/ai/item/4476.md) · Chest Cloth · req 29
+- [Beaten Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1417.md) · Two-Hand Two-Handed Axe · req 3
+- [Beatstick](https://gblaku.github.io/wow-forever-kb/ai/item/3190.md) · Two-Hand Two-Handed Mace · req 3
+- [Beautiful Wildflowers](https://gblaku.github.io/wow-forever-kb/ai/item/3422.md) · Held In Off-hand Miscellaneous · req -
+- [Beazel's Basher](https://gblaku.github.io/wow-forever-kb/ai/item/13024.md) · Main Hand One-Handed Mace · req 24
+- [Beer Basted Boar Ribs](https://gblaku.github.io/wow-forever-kb/ai/item/2888.md) · Non-equippable Food & Drink · req 1
+- [Beerstained Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3565.md) · Hands Cloth · req -
+- [Beetle Clasps](https://gblaku.github.io/wow-forever-kb/ai/item/7003.md) · Wrist Mail · req -
+- [Beetle Scaled Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/21708.md) · Wrist Leather · req 60
+- [Befouled Bloodstone Orb](https://gblaku.github.io/wow-forever-kb/ai/item/4510.md) · Non-equippable Quest · req -
+- [Befouled Water Globe](https://gblaku.github.io/wow-forever-kb/ai/item/16408.md) · Non-equippable Quest · req 23
+- [Beggar's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/270090.md) · Legs Cloth · req -
+- [Beginnings of the Undead Threat](https://gblaku.github.io/wow-forever-kb/ai/item/5861.md) · Non-equippable Quest · req -
+- [Beguiler Robes](https://gblaku.github.io/wow-forever-kb/ai/item/7728.md) · Chest Cloth · req 29
+- [Beguiler's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/263973.md) · Non-equippable Quest · req 1
+- [Beheading Blade](https://gblaku.github.io/wow-forever-kb/ai/item/15253.md) · Two-Hand Two-Handed Sword · req 47
+- [Bejeweled Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/11910.md) · Legs Plate · req -
+- [Bejeweled Punchers](https://gblaku.github.io/wow-forever-kb/ai/item/277239.md) · Hands Plate · req 40
+- [Bel'dugur's Note](https://gblaku.github.io/wow-forever-kb/ai/item/4650.md) · Non-equippable Quest · req -
+- [Belamoore's Research Journal](https://gblaku.github.io/wow-forever-kb/ai/item/3711.md) · Non-equippable Quest · req -
+- [Belgrom's Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/11120.md) · Main Hand One-Handed Mace · req -
+- [Belgrom's Sealed Note](https://gblaku.github.io/wow-forever-kb/ai/item/5850.md) · Non-equippable Quest · req -
+- [Bellara's Nutterbar](https://gblaku.github.io/wow-forever-kb/ai/item/18635.md) · Non-equippable Food & Drink · req 35
+- [Bellygrub's Tusk](https://gblaku.github.io/wow-forever-kb/ai/item/3631.md) · Non-equippable Quest · req -
+- [Belnistrasz's Oathstone](https://gblaku.github.io/wow-forever-kb/ai/item/10682.md) · Non-equippable Quest · req -
+- [Belt of Arugal](https://gblaku.github.io/wow-forever-kb/ai/item/6392.md) · Waist Cloth · req 24
+- [Belt of Blades](https://gblaku.github.io/wow-forever-kb/ai/item/263405.md) · Waist Leather · req -
+- [Belt of Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/4131.md) · Waist Leather · req -
+- [Belt of Faith](https://gblaku.github.io/wow-forever-kb/ai/item/22518.md) · Waist Cloth · req 60
+- [Belt of Heroism](https://gblaku.github.io/wow-forever-kb/ai/item/21994.md) · Waist Plate · req -
+- [Belt of Might](https://gblaku.github.io/wow-forever-kb/ai/item/16864.md) · Waist Plate · req 60
+- [Belt of Never-ending Agony](https://gblaku.github.io/wow-forever-kb/ai/item/21586.md) · Waist Leather · req 60
+- [Belt of Preserved Heads](https://gblaku.github.io/wow-forever-kb/ai/item/20216.md) · Waist Leather · req -
+- [Belt of Shadows](https://gblaku.github.io/wow-forever-kb/ai/item/260196.md) · Waist Leather · req -
+- [Belt of Shriveled Heads](https://gblaku.github.io/wow-forever-kb/ai/item/20215.md) · Waist Mail · req -
+- [Belt of Shrunken Heads](https://gblaku.github.io/wow-forever-kb/ai/item/20213.md) · Waist Plate · req -
+- [Belt of Ten Storms](https://gblaku.github.io/wow-forever-kb/ai/item/16944.md) · Waist Mail · req 60
+- [Belt of the Archmage](https://gblaku.github.io/wow-forever-kb/ai/item/18405.md) · Waist Cloth · req 57
+- [Belt of the Dark Bog](https://gblaku.github.io/wow-forever-kb/ai/item/20625.md) · Waist Cloth · req 60
+- [Belt of the Den Watcher](https://gblaku.github.io/wow-forever-kb/ai/item/21312.md) · Waist Mail · req -
+- [Belt of the Fallen Emperor](https://gblaku.github.io/wow-forever-kb/ai/item/21606.md) · Waist Plate · req 60
+- [Belt of the Fang](https://gblaku.github.io/wow-forever-kb/ai/item/10412.md) · Waist Leather · req 16
+- [Belt of the Gladiator](https://gblaku.github.io/wow-forever-kb/ai/item/13134.md) · Waist Mail · req 44
+- [Belt of the Grand Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/23666.md) · Waist Plate · req 60
+- [Belt of the Inquisition](https://gblaku.github.io/wow-forever-kb/ai/item/21500.md) · Waist Cloth · req 60
+- [Belt of the Ordained](https://gblaku.github.io/wow-forever-kb/ai/item/18702.md) · Waist Plate · req 55
+- [Belt of the People's Militia](https://gblaku.github.io/wow-forever-kb/ai/item/1154.md) · Waist Mail · req -
+- [Belt of the Sand Reaver](https://gblaku.github.io/wow-forever-kb/ai/item/21503.md) · Waist Plate · req 60
+- [Belt of the Stars](https://gblaku.github.io/wow-forever-kb/ai/item/7107.md) · Waist Mail · req -
+- [Belt of the Trickster](https://gblaku.github.io/wow-forever-kb/ai/item/22325.md) · Waist Leather · req 56
+- [Belt of Tiny Heads](https://gblaku.github.io/wow-forever-kb/ai/item/20217.md) · Waist Cloth · req -
+- [Belt of Transcendence](https://gblaku.github.io/wow-forever-kb/ai/item/16925.md) · Waist Cloth · req 60
+- [Belt of Untapped Power](https://gblaku.github.io/wow-forever-kb/ai/item/22716.md) · Waist Cloth · req 60
+- [Belt of Valor](https://gblaku.github.io/wow-forever-kb/ai/item/16736.md) · Waist Plate · req 53
+- [Belt of Vindication](https://gblaku.github.io/wow-forever-kb/ai/item/3562.md) · Waist Leather · req -
+- [Benedict's Key](https://gblaku.github.io/wow-forever-kb/ai/item/4882.md) · Non-equippable Key · req -
+- [Benedict's Orders](https://gblaku.github.io/wow-forever-kb/ai/item/270151.md) · Non-equippable Quest · req -
+- [Benediction](https://gblaku.github.io/wow-forever-kb/ai/item/18608.md) · Two-Hand Staff · req 60
+- [Benediction](https://gblaku.github.io/wow-forever-kb/ai/item/289296.md) · Two-Hand Staff · req 1
+- [Benevolent Bouquet](https://gblaku.github.io/wow-forever-kb/ai/item/260244.md) · Non-equippable Quest · req 1
+- [Bent Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/280311.md) · Head Leather · req 40
+- [Bent Large Shield](https://gblaku.github.io/wow-forever-kb/ai/item/2211.md) · Shield Shield · req 1
+- [Bent Spoon](https://gblaku.github.io/wow-forever-kb/ai/item/5370.md) · Non-equippable Junk · req -
+- [Bent Staff](https://gblaku.github.io/wow-forever-kb/ai/item/35.md) · Two-Hand Staff · req 1
+- [Bent Wire](https://gblaku.github.io/wow-forever-kb/ai/item/272976.md) · Non-equippable Junk · req -
+- [Berard's Journal](https://gblaku.github.io/wow-forever-kb/ai/item/3255.md) · Non-equippable Quest · req -
+- [Berdun's Trusty Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/259891.md) · Ranged Gun · req 45
+- [Berdun's Trusty Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/290333.md) · Ranged Gun · req -
+- [Bernice's Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/981.md) · Non-equippable Quest · req -
+- [Berserker Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/19578.md) · Wrist Plate · req 60
+- [Berserker Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/19580.md) · Wrist Plate · req 50
+- [Berserker Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/19581.md) · Wrist Plate · req 40
+- [Berylline Pads](https://gblaku.github.io/wow-forever-kb/ai/item/4197.md) · Shoulder Cloth · req -
+- [Besseleth's Fang](https://gblaku.github.io/wow-forever-kb/ai/item/16192.md) · Non-equippable Quest · req -
+- [Bethor's Potion](https://gblaku.github.io/wow-forever-kb/ai/item/3251.md) · Non-equippable Quest · req -
+- [Bethor's Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/3250.md) · Non-equippable Quest · req -
+- [Betrayer's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/19897.md) · Feet Cloth · req 60
+- [Bewitchments and Glamours](https://gblaku.github.io/wow-forever-kb/ai/item/209845.md) · Non-equippable Reagent · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

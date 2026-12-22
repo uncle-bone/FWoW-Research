@@ -1,0 +1,58 @@
+# Item names starting with LU
+
+Name · slot/type · required level
+
+- [Lucine Longsword](https://gblaku.github.io/wow-forever-kb/ai/item/3400.md) · Main Hand One-Handed Sword · req -
+- [Lucius's Lockbox](https://gblaku.github.io/wow-forever-kb/ai/item/7869.md) · Non-equippable Junk · req -
+- [Lucky Charm](https://gblaku.github.io/wow-forever-kb/ai/item/5373.md) · Non-equippable Junk · req -
+- [Lucky Fishing Hat](https://gblaku.github.io/wow-forever-kb/ai/item/19972.md) · Head Cloth · req -
+- [Lucky Lure](https://gblaku.github.io/wow-forever-kb/ai/item/258530.md) · Non-equippable Quest · req -
+- [Lucky Red Envelope](https://gblaku.github.io/wow-forever-kb/ai/item/21746.md) · Non-equippable Other · req -
+- [Lucky Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21744.md) · Non-equippable Other · req -
+- [Lucky Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/1832.md) · Legs Cloth · req -
+- [Luffa](https://gblaku.github.io/wow-forever-kb/ai/item/19141.md) · Trinket Miscellaneous · req -
+- [Lumber Luggers](https://gblaku.github.io/wow-forever-kb/ai/item/274957.md) · Hands Leather · req -
+- [Lumber Tree Seed](https://gblaku.github.io/wow-forever-kb/ai/item/266154.md) · Non-equippable Quest · req -
+- [Lumbering Ogre Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1521.md) · Two-Hand Two-Handed Axe · req 39
+- [Lumberjack Axe](https://gblaku.github.io/wow-forever-kb/ai/item/768.md) · Main Hand One-Handed Axe · req 4
+- [Lumberjack Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/2112.md) · Chest Leather · req 4
+- [Luminary Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/11823.md) · Legs Leather · req 54
+- [Luminescent Amice](https://gblaku.github.io/wow-forever-kb/ai/item/17047.md) · Shoulder Cloth · req -
+- [Luminous Epiphany](https://gblaku.github.io/wow-forever-kb/ai/item/213144.md) · Non-equippable Other · req 1
+- [Luminous Residue](https://gblaku.github.io/wow-forever-kb/ai/item/247884.md) · Non-equippable Enchanting · req -
+- [Lump of Coal](https://gblaku.github.io/wow-forever-kb/ai/item/271870.md) · Non-equippable Junk · req 40
+- [Lunar Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14255.md) · Waist Cloth · req 36
+- [Lunar Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/14248.md) · Wrist Cloth · req 36
+- [Lunar Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/3763.md) · Shield Shield · req -
+- [Lunar Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14251.md) · Back Cloth · req 35
+- [Lunar Coronet](https://gblaku.github.io/wow-forever-kb/ai/item/14252.md) · Head Cloth · req 40
+- [Lunar Festival Fireworks Pack](https://gblaku.github.io/wow-forever-kb/ai/item/21640.md) · Non-equippable Junk · req -
+- [Lunar Festival Invitation](https://gblaku.github.io/wow-forever-kb/ai/item/21711.md) · Non-equippable Other · req 1
+- [Lunar Festival Invitation DEBUG](https://gblaku.github.io/wow-forever-kb/ai/item/21739.md) · Non-equippable Other · req 1
+- [Lunar Fungus](https://gblaku.github.io/wow-forever-kb/ai/item/15851.md) · Non-equippable Quest · req -
+- [Lunar Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/14253.md) · Hands Cloth · req 38
+- [Lunar Idol](https://gblaku.github.io/wow-forever-kb/ai/item/208414.md) · Relic Idol · req 1
+- [Lunar Lantern](https://gblaku.github.io/wow-forever-kb/ai/item/74610.md) · Non-equippable Pet · req -
+- [Lunar Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14257.md) · Legs Cloth · req 40
+- [Lunar Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14247.md) · Shoulder Cloth · req 39
+- [Lunar Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/279378.md) · Non-equippable Quest · req 1
+- [Lunar Raiment](https://gblaku.github.io/wow-forever-kb/ai/item/14254.md) · Chest Cloth · req 42
+- [Lunar Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/14250.md) · Feet Cloth · req 37
+- [Lunar Sphere](https://gblaku.github.io/wow-forever-kb/ai/item/15981.md) · Held In Off-hand Miscellaneous · req 42
+- [Lunar Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14249.md) · Chest Cloth · req 42
+- [Lunar Wand](https://gblaku.github.io/wow-forever-kb/ai/item/15283.md) · Ranged Wand · req 59
+- [Lunaris Bow](https://gblaku.github.io/wow-forever-kb/ai/item/5817.md) · Ranged Bow · req -
+- [Lung Juice Cocktail](https://gblaku.github.io/wow-forever-kb/ai/item/8411.md) · Non-equippable Other · req -
+- [Lupine Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1220.md) · Two-Hand Two-Handed Axe · req 15
+- [Lupine Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15014.md) · Shield Shield · req 12
+- [Lupine Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15015.md) · Back Cloth · req 8
+- [Lupine Cord](https://gblaku.github.io/wow-forever-kb/ai/item/15011.md) · Waist Leather · req 10
+- [Lupine Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/15013.md) · Wrist Leather · req 9
+- [Lupine Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/15016.md) · Hands Leather · req 11
+- [Lupine Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15017.md) · Legs Leather · req 14
+- [Lupine Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/15019.md) · Shoulder Leather · req 16
+- [Lupine Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/15012.md) · Feet Leather · req 11
+- [Lupine Vest](https://gblaku.github.io/wow-forever-kb/ai/item/15018.md) · Chest Leather · req 15
+- [Lurker Venom](https://gblaku.github.io/wow-forever-kb/ai/item/2606.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

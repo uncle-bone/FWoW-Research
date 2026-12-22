@@ -1,0 +1,111 @@
+# Item names starting with MAR
+
+Name · slot/type · required level
+
+- [Mar Alom's Grip](https://gblaku.github.io/wow-forever-kb/ai/item/12547.md) · Hands Leather · req 51
+- [Mar'li's Eye](https://gblaku.github.io/wow-forever-kb/ai/item/19930.md) · Trinket Miscellaneous · req 60
+- [Mar'li's Touch](https://gblaku.github.io/wow-forever-kb/ai/item/19927.md) · Ranged Wand · req 60
+- [Marauder Axe](https://gblaku.github.io/wow-forever-kb/ai/item/4826.md) · Main Hand One-Handed Axe · req 21
+- [Marauder's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15571.md) · Waist Mail · req 30
+- [Marauder's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15565.md) · Feet Mail · req 33
+- [Marauder's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15566.md) · Wrist Mail · req 30
+- [Marauder's Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/15572.md) · Head Mail · req 34
+- [Marauder's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15568.md) · Back Cloth · req 28
+- [Marauder's Crest](https://gblaku.github.io/wow-forever-kb/ai/item/15569.md) · Shield Shield · req 35
+- [Marauder's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15570.md) · Hands Mail · req 31
+- [Marauder's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15573.md) · Legs Mail · req 33
+- [Marauder's Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/15574.md) · Shoulder Mail · req 35
+- [Marauder's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/15567.md) · Chest Mail · req 35
+- [Maraudine Key Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/6077.md) · Non-equippable Quest · req -
+- [Marble Circle](https://gblaku.github.io/wow-forever-kb/ai/item/12002.md) · Finger Miscellaneous · req 49
+- [Marble Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/12034.md) · Neck Miscellaneous · req 48
+- [Marbled Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/6725.md) · Shield Shield · req -
+- [Marcel's Head](https://gblaku.github.io/wow-forever-kb/ai/item/5832.md) · Non-equippable Quest · req -
+- [Marefoil](https://gblaku.github.io/wow-forever-kb/ai/item/248823.md) · Non-equippable Herb · req -
+- [Marek's Croc-Hunting Knife](https://gblaku.github.io/wow-forever-kb/ai/item/279591.md) · Non-equippable Quest · req -
+- [Marez's Head](https://gblaku.github.io/wow-forever-kb/ai/item/4515.md) · Non-equippable Quest · req -
+- [Margol's Gigantic Horn](https://gblaku.github.io/wow-forever-kb/ai/item/10005.md) · Non-equippable Quest · req -
+- [Margol's Horn](https://gblaku.github.io/wow-forever-kb/ai/item/10000.md) · Non-equippable Quest · req 40
+- [Mariner Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2949.md) · Feet Leather · req -
+- [Mark of C'Thun](https://gblaku.github.io/wow-forever-kb/ai/item/22732.md) · Neck Miscellaneous · req 60
+- [Mark of Cenarius](https://gblaku.github.io/wow-forever-kb/ai/item/21508.md) · Non-equippable Quest · req -
+- [Mark of Deflection](https://gblaku.github.io/wow-forever-kb/ai/item/17108.md) · Finger Miscellaneous · req 60
+- [Mark of Fordring](https://gblaku.github.io/wow-forever-kb/ai/item/15411.md) · Neck Miscellaneous · req -
+- [Mark of Hakkar](https://gblaku.github.io/wow-forever-kb/ai/item/10780.md) · Finger Miscellaneous · req -
+- [Mark of Kern](https://gblaku.github.io/wow-forever-kb/ai/item/2262.md) · Finger Miscellaneous · req 31
+- [Mark of Remulos](https://gblaku.github.io/wow-forever-kb/ai/item/21515.md) · Non-equippable Quest · req -
+- [Mark of Resolution](https://gblaku.github.io/wow-forever-kb/ai/item/17759.md) · Trinket Miscellaneous · req -
+- [Mark of the Champion](https://gblaku.github.io/wow-forever-kb/ai/item/23206.md) · Trinket Miscellaneous · req -
+- [Mark of the Champion](https://gblaku.github.io/wow-forever-kb/ai/item/23207.md) · Trinket Miscellaneous · req -
+- [Mark of the Chosen](https://gblaku.github.io/wow-forever-kb/ai/item/17774.md) · Trinket Miscellaneous · req -
+- [Mark of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/23195.md) · Non-equippable Other · req 1
+- [Mark of the Dragon Lord](https://gblaku.github.io/wow-forever-kb/ai/item/13143.md) · Finger Miscellaneous · req 56
+- [Mark of the Kirin Tor](https://gblaku.github.io/wow-forever-kb/ai/item/5004.md) · Neck Miscellaneous · req 30
+- [Mark of the Queen](https://gblaku.github.io/wow-forever-kb/ai/item/238517.md) · Non-equippable Quest · req 1
+- [Mark of the Syndicate](https://gblaku.github.io/wow-forever-kb/ai/item/5113.md) · Non-equippable Junk · req -
+- [Mark of Tyranny](https://gblaku.github.io/wow-forever-kb/ai/item/13966.md) · Trinket Miscellaneous · req -
+- [Mark of Urs'endris](https://gblaku.github.io/wow-forever-kb/ai/item/263435.md) · Relic Idol · req -
+- [Mark of Xavius](https://gblaku.github.io/wow-forever-kb/ai/item/272027.md) · Non-equippable Quest · req -
+- [Market Row Postbox Key](https://gblaku.github.io/wow-forever-kb/ai/item/13302.md) · Non-equippable Key · req -
+- [Marksman Bands](https://gblaku.github.io/wow-forever-kb/ai/item/18296.md) · Wrist Mail · req 51
+- [Marksman's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/22232.md) · Waist Mail · req 56
+- [Marn's Warding Incense](https://gblaku.github.io/wow-forever-kb/ai/item/273801.md) · Non-equippable Quest · req -
+- [Marsh Chain](https://gblaku.github.io/wow-forever-kb/ai/item/12042.md) · Neck Miscellaneous · req 37
+- [Marsh Gas Vial](https://gblaku.github.io/wow-forever-kb/ai/item/272004.md) · Non-equippable Quest · req -
+- [Marsh Ring](https://gblaku.github.io/wow-forever-kb/ai/item/12012.md) · Finger Miscellaneous · req 40
+- [Marshal Haggard's Badge](https://gblaku.github.io/wow-forever-kb/ai/item/6782.md) · Non-equippable Other · req -
+- [Marshal McBride's Documents](https://gblaku.github.io/wow-forever-kb/ai/item/745.md) · Non-equippable Quest · req -
+- [Marshal Ryan's Crest](https://gblaku.github.io/wow-forever-kb/ai/item/266428.md) · Non-equippable Quest · req 35
+- [Marshal Windsor's Lost Information](https://gblaku.github.io/wow-forever-kb/ai/item/11464.md) · Non-equippable Quest · req -
+- [Marshal Windsor's Lost Information](https://gblaku.github.io/wow-forever-kb/ai/item/11465.md) · Non-equippable Quest · req -
+- [Marshal's Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16462.md) · Feet Mail · req 60
+- [Marshal's Chain Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16461.md) · Wrist Mail · req 60
+- [Marshal's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/16464.md) · Waist Mail · req 60
+- [Marshal's Chain Grips](https://gblaku.github.io/wow-forever-kb/ai/item/16463.md) · Hands Mail · req 60
+- [Marshal's Chain Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/16467.md) · Legs Mail · req 60
+- [Marshal's Dragonhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16459.md) · Feet Leather · req 60
+- [Marshal's Dragonhide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16445.md) · Wrist Leather · req 60
+- [Marshal's Dragonhide Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16448.md) · Hands Leather · req 60
+- [Marshal's Dragonhide Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/16450.md) · Legs Leather · req 60
+- [Marshal's Dragonhide Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/16447.md) · Waist Leather · req 60
+- [Marshal's Dreadweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/17583.md) · Feet Cloth · req 60
+- [Marshal's Dreadweave Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/17582.md) · Wrist Cloth · req 60
+- [Marshal's Dreadweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/17584.md) · Hands Cloth · req 60
+- [Marshal's Dreadweave Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/17579.md) · Legs Cloth · req 60
+- [Marshal's Dreadweave Sash](https://gblaku.github.io/wow-forever-kb/ai/item/17585.md) · Waist Cloth · req 60
+- [Marshal's Lamellar Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/16469.md) · Wrist Plate · req 60
+- [Marshal's Lamellar Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16470.md) · Waist Plate · req 60
+- [Marshal's Lamellar Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16472.md) · Feet Plate · req 60
+- [Marshal's Lamellar Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16471.md) · Hands Plate · req 60
+- [Marshal's Lamellar Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/16475.md) · Legs Plate · req 60
+- [Marshal's Leather Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/16460.md) · Wrist Leather · req 60
+- [Marshal's Leather Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/16458.md) · Waist Leather · req 60
+- [Marshal's Leather Footguards](https://gblaku.github.io/wow-forever-kb/ai/item/16446.md) · Feet Leather · req 60
+- [Marshal's Leather Handgrips](https://gblaku.github.io/wow-forever-kb/ai/item/16454.md) · Hands Leather · req 60
+- [Marshal's Leather Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16456.md) · Legs Leather · req 60
+- [Marshal's Plate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16483.md) · Feet Plate · req 60
+- [Marshal's Plate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16481.md) · Wrist Plate · req 60
+- [Marshal's Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16484.md) · Hands Plate · req 60
+- [Marshal's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/16482.md) · Waist Plate · req 60
+- [Marshal's Plate Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/16479.md) · Legs Plate · req 60
+- [Marshal's Satin Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/17606.md) · Wrist Cloth · req 60
+- [Marshal's Satin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/17608.md) · Hands Cloth · req 60
+- [Marshal's Satin Pants](https://gblaku.github.io/wow-forever-kb/ai/item/17603.md) · Legs Cloth · req 60
+- [Marshal's Satin Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/17607.md) · Feet Cloth · req 60
+- [Marshal's Satin Sash](https://gblaku.github.io/wow-forever-kb/ai/item/17609.md) · Waist Cloth · req 60
+- [Marshal's Silk Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16438.md) · Wrist Cloth · req 60
+- [Marshal's Silk Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/16437.md) · Feet Cloth · req 60
+- [Marshal's Silk Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16440.md) · Hands Cloth · req 60
+- [Marshal's Silk Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16442.md) · Legs Cloth · req 60
+- [Marshal's Silk Sash](https://gblaku.github.io/wow-forever-kb/ai/item/16439.md) · Waist Cloth · req 60
+- [Marshroom](https://gblaku.github.io/wow-forever-kb/ai/item/210499.md) · Non-equippable Other · req -
+- [Martin Fury](https://gblaku.github.io/wow-forever-kb/ai/item/17.md) · Shirt Plate · req -
+- [Martin Fury](https://gblaku.github.io/wow-forever-kb/ai/item/2248.md) · Shirt Plate · req 6
+- [Martin Thunder](https://gblaku.github.io/wow-forever-kb/ai/item/192.md) · Main Hand Miscellaneous · req -
+- [Martin Thunder3.1.2](https://gblaku.github.io/wow-forever-kb/ai/item/3359.md) · Main Hand One-Handed Sword · req 1
+- [Martyr's Armor](https://gblaku.github.io/wow-forever-kb/ai/item/263401.md) · Chest Leather · req -
+- [Martyr's Chain](https://gblaku.github.io/wow-forever-kb/ai/item/3416.md) · Chest Mail · req 21
+- [Martyr's Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/250600.md) · Legs Plate · req 56
+- [Mary's Looking Glass](https://gblaku.github.io/wow-forever-kb/ai/item/1946.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

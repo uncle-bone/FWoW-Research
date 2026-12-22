@@ -1,0 +1,70 @@
+# Item names starting with SCA
+
+Name · slot/type · required level
+
+- [Scaber Stalk](https://gblaku.github.io/wow-forever-kb/ai/item/5271.md) · Non-equippable Quest · req -
+- [Scale of Onyxia](https://gblaku.github.io/wow-forever-kb/ai/item/15410.md) · Non-equippable Leather · req -
+- [Scale of the Tidebender](https://gblaku.github.io/wow-forever-kb/ai/item/270270.md) · Shield Shield · req -
+- [Scaled Bracers of the Gorger](https://gblaku.github.io/wow-forever-kb/ai/item/21491.md) · Wrist Leather · req 60
+- [Scaled Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9831.md) · Back Cloth · req 24
+- [Scaled Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/9827.md) · Waist Leather · req 25
+- [Scaled Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9828.md) · Feet Leather · req 26
+- [Scaled Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9829.md) · Wrist Leather · req 24
+- [Scaled Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9832.md) · Hands Leather · req 26
+- [Scaled Leather Headband](https://gblaku.github.io/wow-forever-kb/ai/item/10406.md) · Head Leather · req 27
+- [Scaled Leather Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9833.md) · Legs Leather · req 28
+- [Scaled Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/9834.md) · Shoulder Leather · req 27
+- [Scaled Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/9835.md) · Chest Leather · req 28
+- [Scaled Leggings of Qiraji Fury](https://gblaku.github.io/wow-forever-kb/ai/item/21668.md) · Legs Mail · req 60
+- [Scaled Sand Reaver Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/21651.md) · Legs Mail · req 60
+- [Scaled Shield](https://gblaku.github.io/wow-forever-kb/ai/item/9830.md) · Shield Shield · req 27
+- [Scaled Silithid Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/21480.md) · Hands Mail · req 60
+- [Scalegut Belt](https://gblaku.github.io/wow-forever-kb/ai/item/275617.md) · Waist Mail · req 53
+- [Scalegut Clenchers](https://gblaku.github.io/wow-forever-kb/ai/item/275616.md) · Hands Mail · req 53
+- [Scalegut Treaders](https://gblaku.github.io/wow-forever-kb/ai/item/275618.md) · Feet Mail · req 53
+- [Scalemail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1853.md) · Waist Mail · req 17
+- [Scalemail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/287.md) · Feet Mail · req 17
+- [Scalemail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1852.md) · Wrist Mail · req 17
+- [Scalemail Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/718.md) · Hands Mail · req 17
+- [Scalemail Pants](https://gblaku.github.io/wow-forever-kb/ai/item/286.md) · Legs Mail · req 17
+- [Scalemail Vest](https://gblaku.github.io/wow-forever-kb/ai/item/285.md) · Chest Mail · req 17
+- [Scallop Shell](https://gblaku.github.io/wow-forever-kb/ai/item/5377.md) · Non-equippable Junk · req -
+- [Scalping Tomahawk](https://gblaku.github.io/wow-forever-kb/ai/item/4561.md) · Main Hand One-Handed Axe · req 6
+- [Scarab Bag](https://gblaku.github.io/wow-forever-kb/ai/item/21156.md) · Non-equippable Junk · req -
+- [Scarab Brooch](https://gblaku.github.io/wow-forever-kb/ai/item/21625.md) · Trinket Miscellaneous · req 60
+- [Scarab Coffer Key](https://gblaku.github.io/wow-forever-kb/ai/item/21761.md) · Non-equippable Key · req -
+- [Scarab Plate Helm](https://gblaku.github.io/wow-forever-kb/ai/item/18480.md) · Head Plate · req 55
+- [Scarab Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/6659.md) · Legs Cloth · req -
+- [Scarce Herb Seeds](https://gblaku.github.io/wow-forever-kb/ai/item/268418.md) · Non-equippable Herb · req -
+- [Scarecrow Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/4434.md) · Legs Cloth · req 15
+- [Scarlet Armband](https://gblaku.github.io/wow-forever-kb/ai/item/3266.md) · Non-equippable Quest · req -
+- [Scarlet Banner](https://gblaku.github.io/wow-forever-kb/ai/item/278030.md) · Non-equippable Other · req -
+- [Scarlet Belt](https://gblaku.github.io/wow-forever-kb/ai/item/10329.md) · Waist Mail · req 32
+- [Scarlet Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10332.md) · Feet Mail · req 30
+- [Scarlet Cannonball](https://gblaku.github.io/wow-forever-kb/ai/item/12973.md) · Non-equippable Key · req -
+- [Scarlet Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/10328.md) · Chest Mail · req 34
+- [Scarlet Crusade Attack Plans](https://gblaku.github.io/wow-forever-kb/ai/item/264693.md) · Non-equippable Quest · req -
+- [Scarlet Crusade Documents](https://gblaku.github.io/wow-forever-kb/ai/item/2885.md) · Non-equippable Quest · req -
+- [Scarlet Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/241089.md) · One-Hand Dagger · req 5
+- [Scarlet Dart Tuber](https://gblaku.github.io/wow-forever-kb/ai/item/267289.md) · Non-equippable Quest · req -
+- [Scarlet Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10331.md) · Hands Mail · req 33
+- [Scarlet Great Axe](https://gblaku.github.io/wow-forever-kb/ai/item/241090.md) · Two-Hand Two-Handed Axe · req 23
+- [Scarlet Initiate Robes](https://gblaku.github.io/wow-forever-kb/ai/item/3260.md) · Chest Cloth · req 1
+- [Scarlet Initiate's Uniform](https://gblaku.github.io/wow-forever-kb/ai/item/210955.md) · Non-equippable Junk · req -
+- [Scarlet Insignia Ring](https://gblaku.github.io/wow-forever-kb/ai/item/2875.md) · Non-equippable Quest · req -
+- [Scarlet Keyring](https://gblaku.github.io/wow-forever-kb/ai/item/281630.md) · Non-equippable Quest · req -
+- [Scarlet Kris](https://gblaku.github.io/wow-forever-kb/ai/item/5267.md) · One-Hand Dagger · req 58
+- [Scarlet Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10330.md) · Legs Mail · req 38
+- [Scarlet Lieutenant Signet Ring](https://gblaku.github.io/wow-forever-kb/ai/item/208085.md) · Non-equippable Junk · req 1
+- [Scarlet Staff](https://gblaku.github.io/wow-forever-kb/ai/item/241087.md) · Two-Hand Staff · req 1
+- [Scarlet Staff](https://gblaku.github.io/wow-forever-kb/ai/item/241088.md) · Two-Hand Staff · req 1
+- [Scarlet Tower Shield](https://gblaku.github.io/wow-forever-kb/ai/item/241086.md) · Shield Shield · req 1
+- [Scarlet Uniform Belt](https://gblaku.github.io/wow-forever-kb/ai/item/239302.md) · Non-equippable Quest · req 1
+- [Scarlet Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/10333.md) · Wrist Mail · req 31
+- [Scavenged Goods](https://gblaku.github.io/wow-forever-kb/ai/item/11127.md) · Non-equippable Quest · req -
+- [Scavenged Magram Armament](https://gblaku.github.io/wow-forever-kb/ai/item/271800.md) · Two-Hand Polearm · req 35
+- [Scavenger Paw](https://gblaku.github.io/wow-forever-kb/ai/item/3265.md) · Non-equippable Quest · req -
+- [Scavenger Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/11851.md) · Chest Leather · req -
+- [Scavenger's Ring](https://gblaku.github.io/wow-forever-kb/ai/item/271808.md) · Finger Miscellaneous · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

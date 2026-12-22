@@ -1,0 +1,56 @@
+# Item names starting with SER
+
+Name · slot/type · required level
+
+- [Seraph's Strike](https://gblaku.github.io/wow-forever-kb/ai/item/5614.md) · Two-Hand Two-Handed Sword · req -
+- [Serathil](https://gblaku.github.io/wow-forever-kb/ai/item/13015.md) · One-Hand One-Handed Axe · req 56
+- [Serena's Head](https://gblaku.github.io/wow-forever-kb/ai/item/5067.md) · Non-equippable Quest · req -
+- [Serenity](https://gblaku.github.io/wow-forever-kb/ai/item/12781.md) · One-Hand One-Handed Mace · req 52
+- [Serenity Belt](https://gblaku.github.io/wow-forever-kb/ai/item/13144.md) · Waist Cloth · req 48
+- [Serenity Field](https://gblaku.github.io/wow-forever-kb/ai/item/272439.md) · Trinket Miscellaneous · req 60
+- [Sergeant Major's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/16315.md) · Back Cloth · req 25
+- [Sergeant Major's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/16336.md) · Back Cloth · req 40
+- [Sergeant Major's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/16337.md) · Back Cloth · req 55
+- [Sergeant Major's Chain Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/18448.md) · Wrist Mail · req 58
+- [Sergeant Major's Chain Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/18449.md) · Wrist Mail · req 45
+- [Sergeant Major's Dragonhide Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/18454.md) · Wrist Leather · req 58
+- [Sergeant Major's Dragonhide Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/18455.md) · Wrist Leather · req 45
+- [Sergeant Major's Leather Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/18452.md) · Wrist Leather · req 58
+- [Sergeant Major's Leather Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/18453.md) · Wrist Leather · req 45
+- [Sergeant Major's Plate Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/18445.md) · Wrist Plate · req 58
+- [Sergeant Major's Plate Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/18447.md) · Wrist Plate · req 45
+- [Sergeant Major's Silk Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/18456.md) · Wrist Cloth · req 58
+- [Sergeant Major's Silk Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/18457.md) · Wrist Cloth · req 45
+- [Sergeant's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/16342.md) · Back Cloth · req 58
+- [Sergeant's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/18440.md) · Back Cloth · req 30
+- [Sergeant's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/18441.md) · Back Cloth · req 45
+- [Sergeant's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/16341.md) · Back Cloth · req 45
+- [Sergeant's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/18427.md) · Back Cloth · req 30
+- [Sergeant's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/18461.md) · Back Cloth · req 58
+- [Sergeant's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/272451.md) · Back Cloth · req 45
+- [Sergeant's Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/16334.md) · Neck Miscellaneous · req 40
+- [Sergeant's Mark](https://gblaku.github.io/wow-forever-kb/ai/item/18438.md) · Trinket Miscellaneous · req 35
+- [Sergeant's Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/2079.md) · One-Hand One-Handed Mace · req 12
+- [Serpent Clasp Belt](https://gblaku.github.io/wow-forever-kb/ai/item/12258.md) · Waist Mail · req 39
+- [Serpent Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/5970.md) · Hands Cloth · req 18
+- [Serpent Slicer](https://gblaku.github.io/wow-forever-kb/ai/item/13035.md) · One-Hand One-Handed Sword · req 44
+- [Serpent's Kiss](https://gblaku.github.io/wow-forever-kb/ai/item/5426.md) · One-Hand One-Handed Axe · req 15
+- [Serpent's Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/5404.md) · Shoulder Leather · req 18
+- [Serpentbloom](https://gblaku.github.io/wow-forever-kb/ai/item/5339.md) · Non-equippable Quest · req -
+- [Serpentine Loop](https://gblaku.github.io/wow-forever-kb/ai/item/11977.md) · Finger Miscellaneous · req 50
+- [Serpentine Sash](https://gblaku.github.io/wow-forever-kb/ai/item/13118.md) · Waist Leather · req 52
+- [Serpentine Skuller](https://gblaku.github.io/wow-forever-kb/ai/item/12605.md) · Ranged Wand · req 51
+- [Serpentskin Armor](https://gblaku.github.io/wow-forever-kb/ai/item/8258.md) · Chest Leather · req 51
+- [Serpentskin Boots](https://gblaku.github.io/wow-forever-kb/ai/item/8256.md) · Feet Leather · req 47
+- [Serpentskin Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/8257.md) · Wrist Leather · req 45
+- [Serpentskin Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/8259.md) · Back Cloth · req 45
+- [Serpentskin Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/8255.md) · Waist Leather · req 45
+- [Serpentskin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/8260.md) · Hands Leather · req 47
+- [Serpentskin Helm](https://gblaku.github.io/wow-forever-kb/ai/item/8261.md) · Head Leather · req 49
+- [Serpentskin Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/8262.md) · Legs Leather · req 49
+- [Serpentskin Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/8263.md) · Shoulder Leather · req 48
+- [Serrated Knife](https://gblaku.github.io/wow-forever-kb/ai/item/3581.md) · One-Hand Dagger · req -
+- [Serrated Petal](https://gblaku.github.io/wow-forever-kb/ai/item/18223.md) · Non-equippable Junk · req -
+- [Servomechanic Sledgehammer](https://gblaku.github.io/wow-forever-kb/ai/item/4548.md) · Two-Hand Two-Handed Mace · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

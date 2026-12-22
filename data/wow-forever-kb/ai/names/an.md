@@ -1,0 +1,104 @@
+# Item names starting with AN
+
+Name · slot/type · required level
+
+- [An Antique Gun](https://gblaku.github.io/wow-forever-kb/ai/item/24283.md) · Non-equippable Junk · req -
+- [An Exotic Cookbook](https://gblaku.github.io/wow-forever-kb/ai/item/5428.md) · Non-equippable Junk · req -
+- [An Undelivered Letter](https://gblaku.github.io/wow-forever-kb/ai/item/910.md) · Non-equippable Quest · req -
+- [An Unsent Letter](https://gblaku.github.io/wow-forever-kb/ai/item/2874.md) · Non-equippable Quest · req 16
+- [An'Alleum Power Stone](https://gblaku.github.io/wow-forever-kb/ai/item/8052.md) · Non-equippable Quest · req -
+- [An'she's Radiance](https://gblaku.github.io/wow-forever-kb/ai/item/277140.md) · Non-equippable Quest · req -
+- [Anarchist's Workbench](https://gblaku.github.io/wow-forever-kb/ai/item/279989.md) · Non-equippable Other · req -
+- [Anastari Heirloom](https://gblaku.github.io/wow-forever-kb/ai/item/18728.md) · Neck Miscellaneous · req 55
+- [Anathema](https://gblaku.github.io/wow-forever-kb/ai/item/18609.md) · Two-Hand Staff · req 60
+- [Anathema](https://gblaku.github.io/wow-forever-kb/ai/item/289297.md) · Two-Hand Staff · req 1
+- [Anaya's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/5382.md) · Non-equippable Quest · req -
+- [Ancestral Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4672.md) · Waist Cloth · req 5
+- [Ancestral Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3289.md) · Feet Cloth · req 6
+- [Ancestral Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3642.md) · Wrist Cloth · req 4
+- [Ancestral Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4671.md) · Back Cloth · req 4
+- [Ancestral Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3290.md) · Hands Cloth · req 7
+- [Ancestral Orb](https://gblaku.github.io/wow-forever-kb/ai/item/15944.md) · Held In Off-hand Miscellaneous · req 7
+- [Ancestral Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6527.md) · Chest Cloth · req 8
+- [Ancestral Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/3292.md) · Chest Cloth · req 8
+- [Ancestral Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/281260.md) · Waist Cloth · req -
+- [Ancestral Woollies](https://gblaku.github.io/wow-forever-kb/ai/item/3291.md) · Legs Cloth · req 8
+- [Anchorhold Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15865.md) · Shield Shield · req -
+- [Ancient Armor Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/21224.md) · Non-equippable Junk · req -
+- [Ancient Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15606.md) · Waist Mail · req 36
+- [Ancient Bone Bow](https://gblaku.github.io/wow-forever-kb/ai/item/18680.md) · Ranged Bow · req 56
+- [Ancient Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/15601.md) · Chest Mail · req 41
+- [Ancient Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15603.md) · Back Cloth · req 36
+- [Ancient Cornerstone Grimoire](https://gblaku.github.io/wow-forever-kb/ai/item/17067.md) · Held In Off-hand Miscellaneous · req 60
+- [Ancient Corroded Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/20617.md) · Legs Mail · req 60
+- [Ancient Crown](https://gblaku.github.io/wow-forever-kb/ai/item/15602.md) · Head Mail · req 40
+- [Ancient Defender](https://gblaku.github.io/wow-forever-kb/ai/item/15604.md) · Shield Shield · req 41
+- [Ancient Egg](https://gblaku.github.io/wow-forever-kb/ai/item/12402.md) · Non-equippable Quest · req -
+- [Ancient Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15605.md) · Hands Mail · req 37
+- [Ancient Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/15599.md) · Feet Mail · req 39
+- [Ancient Gurubashi Idol](https://gblaku.github.io/wow-forever-kb/ai/item/276894.md) · Non-equippable Quest · req 1
+- [Ancient Hakkari Manslayer](https://gblaku.github.io/wow-forever-kb/ai/item/19852.md) · One-Hand One-Handed Axe · req 60
+- [Ancient Heirloom](https://gblaku.github.io/wow-forever-kb/ai/item/264908.md) · Finger Miscellaneous · req -
+- [Ancient Hero's Skull](https://gblaku.github.io/wow-forever-kb/ai/item/21227.md) · Non-equippable Junk · req -
+- [Ancient Hilt](https://gblaku.github.io/wow-forever-kb/ai/item/272313.md) · Non-equippable Quest · req -
+- [Ancient Ironwood Branch](https://gblaku.github.io/wow-forever-kb/ai/item/235787.md) · Non-equippable Quest · req -
+- [Ancient Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/15607.md) · Legs Mail · req 39
+- [Ancient Memento](https://gblaku.github.io/wow-forever-kb/ai/item/272021.md) · Non-equippable Quest · req -
+- [Ancient Moonstone Seal](https://gblaku.github.io/wow-forever-kb/ai/item/5338.md) · Non-equippable Quest · req -
+- [Ancient Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/15608.md) · Shoulder Mail · req 39
+- [Ancient Petrified Leaf](https://gblaku.github.io/wow-forever-kb/ai/item/18703.md) · Non-equippable Quest · req 60
+- [Ancient Qiraji Artifact](https://gblaku.github.io/wow-forever-kb/ai/item/21230.md) · Non-equippable Junk · req 60
+- [Ancient Qiraji Ripper](https://gblaku.github.io/wow-forever-kb/ai/item/21650.md) · One-Hand One-Handed Sword · req 60
+- [Ancient Rune Etched Stave](https://gblaku.github.io/wow-forever-kb/ai/item/18707.md) · Non-equippable Quest · req 60
+- [Ancient Rune Etched Stave](https://gblaku.github.io/wow-forever-kb/ai/item/228659.md) · Non-equippable Quest · req 60
+- [Ancient Runestone](https://gblaku.github.io/wow-forever-kb/ai/item/281352.md) · Non-equippable Key · req -
+- [Ancient Sinew Wrapped Lamina](https://gblaku.github.io/wow-forever-kb/ai/item/18714.md) · Bag Quiver · req 60
+- [Ancient Statuette](https://gblaku.github.io/wow-forever-kb/ai/item/5424.md) · Non-equippable Quest · req -
+- [Ancient Tablet](https://gblaku.github.io/wow-forever-kb/ai/item/9242.md) · Non-equippable Junk · req -
+- [Ancient Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/15600.md) · Wrist Mail · req 37
+- [Ancient War Sword](https://gblaku.github.io/wow-forever-kb/ai/item/3209.md) · Two-Hand Two-Handed Sword · req -
+- [Ancona Chicken](https://gblaku.github.io/wow-forever-kb/ai/item/11023.md) · Non-equippable Pet · req -
+- [Andonisus, Reaper of Souls](https://gblaku.github.io/wow-forever-kb/ai/item/22736.md) · Main Hand One-Handed Sword · req 60
+- [Andorhal Watch](https://gblaku.github.io/wow-forever-kb/ai/item/12638.md) · Non-equippable Quest · req -
+- [Andron's Ledger](https://gblaku.github.io/wow-forever-kb/ai/item/7294.md) · Non-equippable Quest · req -
+- [Andron's Note](https://gblaku.github.io/wow-forever-kb/ai/item/10679.md) · Non-equippable Quest · req 1
+- [Anduin Wrynn's Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286279.md) · Non-equippable Junk · req -
+- [Angelista's Charm](https://gblaku.github.io/wow-forever-kb/ai/item/21690.md) · Neck Miscellaneous · req 60
+- [Angelista's Grasp](https://gblaku.github.io/wow-forever-kb/ai/item/19388.md) · Waist Cloth · req 60
+- [Angelista's Touch](https://gblaku.github.io/wow-forever-kb/ai/item/21695.md) · Finger Miscellaneous · req 60
+- [Angerclaw Grizzly Hide](https://gblaku.github.io/wow-forever-kb/ai/item/20018.md) · Non-equippable Quest · req -
+- [Angerforge's Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/11816.md) · Two-Hand Two-Handed Axe · req 51
+- [Angler's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/244229.md) · Shoulder Cosmetic · req 1
+- [Animal Skin Belt](https://gblaku.github.io/wow-forever-kb/ai/item/5936.md) · Waist Leather · req -
+- [Animated Chain Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/18723.md) · Neck Miscellaneous · req 57
+- [Animist's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/19892.md) · Feet Leather · req 60
+- [Animist's Caress](https://gblaku.github.io/wow-forever-kb/ai/item/19790.md) · Non-equippable Junk · req 60
+- [Animist's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/19877.md) · Legs Leather · req 60
+- [Animist's Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/19928.md) · Shoulder Leather · req 60
+- [Ankh](https://gblaku.github.io/wow-forever-kb/ai/item/17030.md) · Non-equippable Reagent · req -
+- [Ankh of Life](https://gblaku.github.io/wow-forever-kb/ai/item/1713.md) · Trinket Miscellaneous · req 40
+- [Ankh of Resurrection](https://gblaku.github.io/wow-forever-kb/ai/item/3438.md) · Non-equippable Other · req -
+- [Annals of Darrowshire](https://gblaku.github.io/wow-forever-kb/ai/item/12900.md) · Non-equippable Quest · req -
+- [Annealed Blade](https://gblaku.github.io/wow-forever-kb/ai/item/9392.md) · One-Hand One-Handed Sword · req 35
+- [Annihilator](https://gblaku.github.io/wow-forever-kb/ai/item/12798.md) · One-Hand One-Handed Axe · req 58
+- [Anodyne Epiphany](https://gblaku.github.io/wow-forever-kb/ai/item/205948.md) · Non-equippable Other · req 1
+- [Another Clue to Sander's Treasure](https://gblaku.github.io/wow-forever-kb/ai/item/1361.md) · Non-equippable Quest · req -
+- [Ansirem's Copper Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286307.md) · Non-equippable Junk · req -
+- [Antenna of Invigoration](https://gblaku.github.io/wow-forever-kb/ai/item/21801.md) · Ranged Wand · req 60
+- [Anthion's Holy Water](https://gblaku.github.io/wow-forever-kb/ai/item/22151.md) · Non-equippable Quest · req -
+- [Anthion's Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/22152.md) · Non-equippable Junk · req -
+- [Anti-Venom](https://gblaku.github.io/wow-forever-kb/ai/item/6452.md) · Non-equippable Other · req -
+- [Antipodean Rod](https://gblaku.github.io/wow-forever-kb/ai/item/2879.md) · Held In Off-hand Miscellaneous · req 17
+- [Antiquated Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4799.md) · Back Cloth · req 18
+- [Antiquated Nobleman's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/20642.md) · Chest Cloth · req -
+- [Antique Bulwark](https://gblaku.github.io/wow-forever-kb/ai/item/281637.md) · Shield Shield · req -
+- [Antonidas' Silver Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286266.md) · Non-equippable Junk · req -
+- [Anubisath Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/21837.md) · One-Hand One-Handed Mace · req 60
+- [Anvil](https://gblaku.github.io/wow-forever-kb/ai/item/279988.md) · Non-equippable Other · req -
+- [Anvilmar Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/2048.md) · Main Hand One-Handed Mace · req -
+- [Anvilmar Hand Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2047.md) · Main Hand One-Handed Axe · req -
+- [Anvilmar Knife](https://gblaku.github.io/wow-forever-kb/ai/item/2195.md) · One-Hand Dagger · req -
+- [Anvilmar Musket](https://gblaku.github.io/wow-forever-kb/ai/item/12446.md) · Ranged Gun · req -
+- [Anvilmar Sledge](https://gblaku.github.io/wow-forever-kb/ai/item/5761.md) · Two-Hand Two-Handed Mace · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

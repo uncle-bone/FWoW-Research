@@ -1,0 +1,59 @@
+# Item names starting with TE
+
+Name · slot/type · required level
+
+- [Tea with Sugar](https://gblaku.github.io/wow-forever-kb/ai/item/15723.md) · Non-equippable Other · req 50
+- [Teacher's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/10747.md) · Waist Cloth · req -
+- [Teal Kodo](https://gblaku.github.io/wow-forever-kb/ai/item/15293.md) · Non-equippable Mount · req 60
+- [Tear of Grief](https://gblaku.github.io/wow-forever-kb/ai/item/5611.md) · Held In Off-hand Miscellaneous · req -
+- [Tear of Mennar](https://gblaku.github.io/wow-forever-kb/ai/item/246938.md) · Non-equippable Quest · req 1
+- [Tear of the Moons](https://gblaku.github.io/wow-forever-kb/ai/item/5038.md) · Non-equippable Quest · req -
+- [Tear of Theradras](https://gblaku.github.io/wow-forever-kb/ai/item/213552.md) · Non-equippable Reagent · req 1
+- [Tear of Theradras](https://gblaku.github.io/wow-forever-kb/ai/item/213553.md) · Non-equippable Reagent · req 1
+- [Tear of Theradras](https://gblaku.github.io/wow-forever-kb/ai/item/255878.md) · Non-equippable Quest · req -
+- [Tear of Tilloa](https://gblaku.github.io/wow-forever-kb/ai/item/2779.md) · Non-equippable Quest · req -
+- [Tear Stained Handkerchief](https://gblaku.github.io/wow-forever-kb/ai/item/18233.md) · Non-equippable Junk · req -
+- [Tearfall Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/13409.md) · Wrist Cloth · req 52
+- [Tears of the Hederine](https://gblaku.github.io/wow-forever-kb/ai/item/18604.md) · Non-equippable Quest · req -
+- [Techbot CPU Shell](https://gblaku.github.io/wow-forever-kb/ai/item/9444.md) · Shield Shield · req 21
+- [Techbot's Memory Core](https://gblaku.github.io/wow-forever-kb/ai/item/9277.md) · Non-equippable Quest · req -
+- [Teebu's Blazing Longsword](https://gblaku.github.io/wow-forever-kb/ai/item/1728.md) · Main Hand One-Handed Sword · req 60
+- [Tel'Abim Banana](https://gblaku.github.io/wow-forever-kb/ai/item/4537.md) · Non-equippable Food & Drink · req 5
+- [Teldrassil Bird Meat](https://gblaku.github.io/wow-forever-kb/ai/item/208608.md) · Non-equippable Junk · req 1
+- [Teldrassil Treasure Map](https://gblaku.github.io/wow-forever-kb/ai/item/208605.md) · Non-equippable Other · req 1
+- [Telescopic Lens](https://gblaku.github.io/wow-forever-kb/ai/item/5077.md) · Non-equippable Quest · req -
+- [Tellurium Band](https://gblaku.github.io/wow-forever-kb/ai/item/11988.md) · Finger Miscellaneous · req 42
+- [Tellurium Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/12023.md) · Neck Miscellaneous · req 40
+- [Tempered Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6675.md) · Wrist Mail · req -
+- [Tempest Icon](https://gblaku.github.io/wow-forever-kb/ai/item/206382.md) · Relic Totem · req 1
+- [Tempest Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/18317.md) · Neck Miscellaneous · req 53
+- [Tempestria's Frozen Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/18678.md) · Neck Miscellaneous · req 56
+- [Templar Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10167.md) · Feet Plate · req 50
+- [Templar Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10171.md) · Wrist Plate · req 49
+- [Templar Chestplate](https://gblaku.github.io/wow-forever-kb/ai/item/10164.md) · Chest Plate · req 53
+- [Templar Crown](https://gblaku.github.io/wow-forever-kb/ai/item/10168.md) · Head Plate · req 51
+- [Templar Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10165.md) · Hands Plate · req 50
+- [Templar Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10166.md) · Waist Plate · req 49
+- [Templar Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/10169.md) · Legs Plate · req 52
+- [Templar Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/10170.md) · Shoulder Plate · req 51
+- [Templar Shield](https://gblaku.github.io/wow-forever-kb/ai/item/10364.md) · Shield Shield · req 53
+- [Template Item](https://gblaku.github.io/wow-forever-kb/ai/item/253884.md) · Chest Cloth · req 50
+- [Template Vellum [DNT]](https://gblaku.github.io/wow-forever-kb/ai/item/273455.md) · Non-equippable Permanent · req 1
+- [Temporal Displacer](https://gblaku.github.io/wow-forever-kb/ai/item/12627.md) · Non-equippable Quest · req -
+- [Tender Crab Meat](https://gblaku.github.io/wow-forever-kb/ai/item/12206.md) · Non-equippable Cooking · req -
+- [Tender Crocolisk Meat](https://gblaku.github.io/wow-forever-kb/ai/item/3667.md) · Non-equippable Cooking · req -
+- [Tender Nightsaber Haunch](https://gblaku.github.io/wow-forever-kb/ai/item/274151.md) · Non-equippable Quest · req -
+- [Tender Strider Meat](https://gblaku.github.io/wow-forever-kb/ai/item/287505.md) · Non-equippable Quest · req -
+- [Tender Wolf Meat](https://gblaku.github.io/wow-forever-kb/ai/item/12208.md) · Non-equippable Cooking · req -
+- [Tender Wolf Steak](https://gblaku.github.io/wow-forever-kb/ai/item/18045.md) · Non-equippable Food & Drink · req 35
+- [Tender Wolf Steak](https://gblaku.github.io/wow-forever-kb/ai/item/287973.md) · Non-equippable Food & Drink · req 1
+- [Tenebrous Epiphany](https://gblaku.github.io/wow-forever-kb/ai/item/205950.md) · Non-equippable Other · req 1
+- [Tenets of the Silver Hand](https://gblaku.github.io/wow-forever-kb/ai/item/249397.md) · Relic Libram · req 20
+- [Tenn's Road-Worn Flute](https://gblaku.github.io/wow-forever-kb/ai/item/253378.md) · Non-equippable Junk · req -
+- [Ternary Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/21694.md) · Shoulder Cloth · req 60
+- [Teronis' Journal](https://gblaku.github.io/wow-forever-kb/ai/item/5505.md) · Non-equippable Quest · req -
+- [Tessa's Tonic](https://gblaku.github.io/wow-forever-kb/ai/item/274935.md) · Non-equippable Potions · req 35
+- [Testament of Hope](https://gblaku.github.io/wow-forever-kb/ai/item/13315.md) · Held In Off-hand Miscellaneous · req -
+- [TestBoots - Puffed Mail Green](https://gblaku.github.io/wow-forever-kb/ai/item/13214.md) · Feet Plate · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

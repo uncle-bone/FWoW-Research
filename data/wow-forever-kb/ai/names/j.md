@@ -1,0 +1,187 @@
+# Item names starting with J
+
+Name · slot/type · required level
+
+- [J'eevee's Jar](https://gblaku.github.io/wow-forever-kb/ai/item/18663.md) · Non-equippable Quest · req -
+- [Jacinth Circle](https://gblaku.github.io/wow-forever-kb/ai/item/11969.md) · Finger Miscellaneous · req 24
+- [Jackseed Belt](https://gblaku.github.io/wow-forever-kb/ai/item/10820.md) · Waist Cloth · req -
+- [Jade](https://gblaku.github.io/wow-forever-kb/ai/item/1529.md) · Non-equippable Other · req -
+- [Jade Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14918.md) · Waist Plate · req 42
+- [Jade Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/14914.md) · Wrist Plate · req 41
+- [Jade Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/14915.md) · Chest Plate · req 48
+- [Jade Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/14919.md) · Head Plate · req 47
+- [Jade Deflector](https://gblaku.github.io/wow-forever-kb/ai/item/14916.md) · Shield Shield · req 48
+- [Jade Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/14921.md) · Shoulder Plate · req 44
+- [Jade Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14917.md) · Hands Plate · req 43
+- [Jade Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/14913.md) · Feet Plate · req 44
+- [Jade Inlaid Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/20635.md) · Chest Cloth · req 60
+- [Jade Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/14920.md) · Legs Plate · req 46
+- [Jade Phial](https://gblaku.github.io/wow-forever-kb/ai/item/5619.md) · Non-equippable Quest · req -
+- [Jade Serpentblade](https://gblaku.github.io/wow-forever-kb/ai/item/3850.md) · One-Hand One-Handed Sword · req 30
+- [Jadefinger Baton](https://gblaku.github.io/wow-forever-kb/ai/item/15206.md) · Held In Off-hand Miscellaneous · req -
+- [Jadefire Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15388.md) · Waist Leather · req 47
+- [Jadefire Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/15387.md) · Wrist Leather · req 45
+- [Jadefire Cap](https://gblaku.github.io/wow-forever-kb/ai/item/15391.md) · Head Leather · req 51
+- [Jadefire Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/15390.md) · Chest Leather · req 51
+- [Jadefire Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15392.md) · Back Cloth · req 44
+- [Jadefire Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/15395.md) · Shoulder Leather · req 48
+- [Jadefire Felbind](https://gblaku.github.io/wow-forever-kb/ai/item/11674.md) · Non-equippable Quest · req -
+- [Jadefire Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15393.md) · Hands Leather · req 47
+- [Jadefire Pants](https://gblaku.github.io/wow-forever-kb/ai/item/15394.md) · Legs Leather · req 49
+- [Jadefire Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/15389.md) · Feet Leather · req 48
+- [Jademoon Orb](https://gblaku.github.io/wow-forever-kb/ai/item/11859.md) · Held In Off-hand Miscellaneous · req -
+- [Jadescale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15827.md) · Chest Mail · req -
+- [Jadespine Basilisk Scale](https://gblaku.github.io/wow-forever-kb/ai/item/7680.md) · Non-equippable Quest · req -
+- [Jael'marin's Studies of the Arcane](https://gblaku.github.io/wow-forever-kb/ai/item/13154.md) · Non-equippable Other · req -
+- [Jagged Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/11285.md) · Ammo Arrow · req 40
+- [Jagged Axe](https://gblaku.github.io/wow-forever-kb/ai/item/13818.md) · Main Hand One-Handed Axe · req 51
+- [Jagged Bone Fist](https://gblaku.github.io/wow-forever-kb/ai/item/18462.md) · One-Hand Fist Weapon · req 55
+- [Jagged Chain Vest](https://gblaku.github.io/wow-forever-kb/ai/item/4922.md) · Chest Mail · req -
+- [Jagged Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/4947.md) · One-Hand Dagger · req -
+- [Jagged Obsidian Shield](https://gblaku.github.io/wow-forever-kb/ai/item/22198.md) · Shield Shield · req 60
+- [Jagged Orcish Sword](https://gblaku.github.io/wow-forever-kb/ai/item/279505.md) · Main Hand One-Handed Sword · req 22
+- [Jagged Piece of Stone](https://gblaku.github.io/wow-forever-kb/ai/item/4553.md) · Non-equippable Junk · req -
+- [Jagged Star](https://gblaku.github.io/wow-forever-kb/ai/item/15223.md) · Main Hand One-Handed Mace · req 19
+- [Jailer's Discarded Chain](https://gblaku.github.io/wow-forever-kb/ai/item/277232.md) · Waist Mail · req -
+- [Jaina's Autograph](https://gblaku.github.io/wow-forever-kb/ai/item/18642.md) · Non-equippable Quest · req -
+- [Jaina's Firestarter](https://gblaku.github.io/wow-forever-kb/ai/item/13064.md) · Ranged Wand · req 37
+- [Jaina's Signet Ring](https://gblaku.github.io/wow-forever-kb/ai/item/6757.md) · Finger Miscellaneous · req -
+- [Jambiya](https://gblaku.github.io/wow-forever-kb/ai/item/2207.md) · One-Hand Dagger · req 11
+- [James' Key](https://gblaku.github.io/wow-forever-kb/ai/item/17262.md) · Non-equippable Key · req -
+- [Jameson's Backup Sword](https://gblaku.github.io/wow-forever-kb/ai/item/281308.md) · Two-Hand Two-Handed Sword · req -
+- [Jameson's Training Sword](https://gblaku.github.io/wow-forever-kb/ai/item/280203.md) · Non-equippable Quest · req -
+- [Jang'thraze](https://gblaku.github.io/wow-forever-kb/ai/item/9376.md) · Two-Hand Exotic · req 50
+- [Jang'thraze the Protector](https://gblaku.github.io/wow-forever-kb/ai/item/9380.md) · One-Hand One-Handed Sword · req 45
+- [Jang'thraze the Protector](https://gblaku.github.io/wow-forever-kb/ai/item/11086.md) · Main Hand One-Handed Sword · req 45
+- [Jangdor's Handcrafted Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9633.md) · Feet Leather · req -
+- [Jangdor's Handcrafted Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9632.md) · Hands Leather · req -
+- [Jangdor's Handcrafted Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/19042.md) · Chest Leather · req -
+- [Jangdor's Letter](https://gblaku.github.io/wow-forever-kb/ai/item/9236.md) · Non-equippable Quest · req -
+- [Jangolode Water Sample](https://gblaku.github.io/wow-forever-kb/ai/item/254550.md) · Non-equippable Quest · req -
+- [Janice's Parcel](https://gblaku.github.io/wow-forever-kb/ai/item/12724.md) · Non-equippable Quest · req -
+- [Jannok's Rose](https://gblaku.github.io/wow-forever-kb/ai/item/7735.md) · Non-equippable Quest · req -
+- [Jansen Stead Water Sample](https://gblaku.github.io/wow-forever-kb/ai/item/254546.md) · Non-equippable Quest · req -
+- [Jar of Snow](https://gblaku.github.io/wow-forever-kb/ai/item/279379.md) · Non-equippable Quest · req -
+- [Jarkal's Enhancing Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/7888.md) · Neck Miscellaneous · req -
+- [Jaron's Pick](https://gblaku.github.io/wow-forever-kb/ai/item/12891.md) · Non-equippable Quest · req -
+- [Jaron's Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/12525.md) · Non-equippable Quest · req -
+- [Jasper Idol](https://gblaku.github.io/wow-forever-kb/ai/item/20870.md) · Non-equippable Quest · req -
+- [Jasper Link](https://gblaku.github.io/wow-forever-kb/ai/item/11978.md) · Finger Miscellaneous · req 53
+- [Jazeraint Belt](https://gblaku.github.io/wow-forever-kb/ai/item/9901.md) · Waist Mail · req 35
+- [Jazeraint Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9895.md) · Feet Mail · req 35
+- [Jazeraint Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9896.md) · Wrist Mail · req 34
+- [Jazeraint Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/9897.md) · Chest Mail · req 37
+- [Jazeraint Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9898.md) · Back Cloth · req 33
+- [Jazeraint Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/9900.md) · Hands Mail · req 35
+- [Jazeraint Helm](https://gblaku.github.io/wow-forever-kb/ai/item/9902.md) · Head Mail · req 36
+- [Jazeraint Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9903.md) · Legs Mail · req 37
+- [Jazeraint Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/9904.md) · Shoulder Mail · req 36
+- [Jazeraint Shield](https://gblaku.github.io/wow-forever-kb/ai/item/9899.md) · Shield Shield · req 37
+- [Jeering Spectre's Essence](https://gblaku.github.io/wow-forever-kb/ai/item/22224.md) · Non-equippable Quest · req 1
+- [Jeklik's Crusher](https://gblaku.github.io/wow-forever-kb/ai/item/19918.md) · Two-Hand Two-Handed Mace · req 60
+- [Jeklik's Opaline Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/19923.md) · Neck Miscellaneous · req 60
+- [Jennea's Flask](https://gblaku.github.io/wow-forever-kb/ai/item/7207.md) · Non-equippable Quest · req -
+- [Jer'kai's Signet Ring](https://gblaku.github.io/wow-forever-kb/ai/item/9368.md) · Non-equippable Quest · req -
+- [Jereman's Bauble](https://gblaku.github.io/wow-forever-kb/ai/item/275738.md) · Finger Miscellaneous · req -
+- [Jes'rimon's Note](https://gblaku.github.io/wow-forever-kb/ai/item/10680.md) · Non-equippable Quest · req 1
+- [Jet Black Feather](https://gblaku.github.io/wow-forever-kb/ai/item/8168.md) · Non-equippable Leather · req -
+- [Jet Chain](https://gblaku.github.io/wow-forever-kb/ai/item/12030.md) · Neck Miscellaneous · req 34
+- [Jet Loop](https://gblaku.github.io/wow-forever-kb/ai/item/11998.md) · Finger Miscellaneous · req 37
+- [Jewel of Kajaro](https://gblaku.github.io/wow-forever-kb/ai/item/19601.md) · Neck Miscellaneous · req -
+- [Jewel of the Guard Captain](https://gblaku.github.io/wow-forever-kb/ai/item/270225.md) · Trinket Miscellaneous · req -
+- [Jewel-encrusted Sash](https://gblaku.github.io/wow-forever-kb/ai/item/4436.md) · Waist Cloth · req 16
+- [Jewelcrafting Chisel](https://gblaku.github.io/wow-forever-kb/ai/item/271965.md) · Main Hand Miscellaneous · req 1
+- [Jeweled Amulet of Cainwyn](https://gblaku.github.io/wow-forever-kb/ai/item/1443.md) · Neck Miscellaneous · req 55
+- [Jeweled Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/1917.md) · One-Hand Dagger · req 5
+- [Jeweled Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/5942.md) · Non-equippable Quest · req -
+- [Jewelry Box](https://gblaku.github.io/wow-forever-kb/ai/item/6756.md) · Bag Bag · req -
+- [Jeztor's Beacon](https://gblaku.github.io/wow-forever-kb/ai/item/17325.md) · Non-equippable Quest · req -
+- [Jhordy's Misplaced Screwdriver](https://gblaku.github.io/wow-forever-kb/ai/item/274753.md) · One-Hand Dagger · req 40
+- [Jimmied Handcuffs](https://gblaku.github.io/wow-forever-kb/ai/item/3228.md) · Wrist Mail · req 21
+- [Jin'do's Bag of Whammies](https://gblaku.github.io/wow-forever-kb/ai/item/19891.md) · Held In Off-hand Miscellaneous · req 60
+- [Jin'do's Evil Eye](https://gblaku.github.io/wow-forever-kb/ai/item/19885.md) · Neck Miscellaneous · req 60
+- [Jin'do's Hexxer](https://gblaku.github.io/wow-forever-kb/ai/item/19890.md) · Main Hand One-Handed Mace · req 60
+- [Jin'do's Judgement](https://gblaku.github.io/wow-forever-kb/ai/item/19884.md) · Two-Hand Staff · req 60
+- [Jingling Bell](https://gblaku.github.io/wow-forever-kb/ai/item/21308.md) · Non-equippable Holiday · req -
+- [Jinxed Hoodoo Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/9474.md) · Legs Leather · req 44
+- [Jinxed Hoodoo Skin](https://gblaku.github.io/wow-forever-kb/ai/item/9473.md) · Chest Leather · req 44
+- [Jitters' Completed Journal](https://gblaku.github.io/wow-forever-kb/ai/item/2560.md) · Non-equippable Quest · req -
+- [Johaan's Findings](https://gblaku.github.io/wow-forever-kb/ai/item/3238.md) · Non-equippable Quest · req -
+- [Johaan's Special Drink](https://gblaku.github.io/wow-forever-kb/ai/item/3460.md) · Non-equippable Quest · req -
+- [Jom Gabbar](https://gblaku.github.io/wow-forever-kb/ai/item/23570.md) · Trinket Miscellaneous · req 60
+- [Jon-Jon's Golden Spyglass](https://gblaku.github.io/wow-forever-kb/ai/item/3925.md) · Non-equippable Quest · req -
+- [Joonho's Mercy](https://gblaku.github.io/wow-forever-kb/ai/item/17054.md) · One-Hand One-Handed Sword · req 45
+- [Jordan's Ore Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/6992.md) · Non-equippable Quest · req -
+- [Jordan's Refined Ore Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/6993.md) · Non-equippable Quest · req -
+- [Jordan's Smithing Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/6895.md) · Non-equippable Quest · req -
+- [Jordan's Weapon Notes](https://gblaku.github.io/wow-forever-kb/ai/item/6996.md) · Non-equippable Quest · req -
+- [Jorin's List](https://gblaku.github.io/wow-forever-kb/ai/item/276467.md) · Non-equippable Quest · req -
+- [Joseph's Key](https://gblaku.github.io/wow-forever-kb/ai/item/15328.md) · Non-equippable Quest · req -
+- [Joseph's Wedding Ring](https://gblaku.github.io/wow-forever-kb/ai/item/12894.md) · Non-equippable Other · req -
+- [Journal Page](https://gblaku.github.io/wow-forever-kb/ai/item/5839.md) · Non-equippable Junk · req -
+- [Journeyman Campfire Kit](https://gblaku.github.io/wow-forever-kb/ai/item/279961.md) · Non-equippable Other · req -
+- [Journeyman's Backpack](https://gblaku.github.io/wow-forever-kb/ai/item/3914.md) · Bag Bag · req -
+- [Journeyman's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4663.md) · Waist Cloth · req 4
+- [Journeyman's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2959.md) · Feet Cloth · req 4
+- [Journeyman's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3641.md) · Wrist Cloth · req 3
+- [Journeyman's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4662.md) · Back Cloth · req 3
+- [Journeyman's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2960.md) · Hands Cloth · req 4
+- [Journeyman's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2958.md) · Legs Cloth · req 5
+- [Journeyman's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6511.md) · Chest Cloth · req 6
+- [Journeyman's Stave](https://gblaku.github.io/wow-forever-kb/ai/item/15925.md) · Held In Off-hand Miscellaneous · req 5
+- [Journeyman's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2957.md) · Chest Cloth · req 6
+- [Jouster's Chestplate](https://gblaku.github.io/wow-forever-kb/ai/item/8157.md) · Chest Plate · req 40
+- [Jouster's Crest](https://gblaku.github.io/wow-forever-kb/ai/item/4070.md) · Shield Shield · req 36
+- [Jouster's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/8158.md) · Hands Plate · req 40
+- [Jouster's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/8159.md) · Waist Plate · req 40
+- [Jouster's Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/8160.md) · Feet Plate · req 40
+- [Jouster's Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/8162.md) · Legs Plate · req 40
+- [Jouster's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/8163.md) · Shoulder Plate · req 40
+- [Jouster's Visor](https://gblaku.github.io/wow-forever-kb/ai/item/8161.md) · Head Plate · req 40
+- [Jouster's Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/8156.md) · Wrist Plate · req 40
+- [Jubilant Epiphany](https://gblaku.github.io/wow-forever-kb/ai/item/228123.md) · Non-equippable Other · req 1
+- [Judgement Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16952.md) · Waist Plate · req 60
+- [Judgement Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/16951.md) · Wrist Plate · req 60
+- [Judgement Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/16958.md) · Chest Plate · req 60
+- [Judgement Crown](https://gblaku.github.io/wow-forever-kb/ai/item/16955.md) · Head Plate · req 60
+- [Judgement Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16956.md) · Hands Plate · req 60
+- [Judgement Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/16954.md) · Legs Plate · req 60
+- [Judgement Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/16957.md) · Feet Plate · req 60
+- [Judgement Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16953.md) · Shoulder Plate · req 60
+- [Jug of Badlands Bourbon](https://gblaku.github.io/wow-forever-kb/ai/item/2595.md) · Non-equippable Food & Drink · req -
+- [Juggernaut Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/6671.md) · Legs Mail · req -
+- [Juicy Apple](https://gblaku.github.io/wow-forever-kb/ai/item/238811.md) · Non-equippable Quest · req -
+- [Juju Chill](https://gblaku.github.io/wow-forever-kb/ai/item/12457.md) · Non-equippable Quest · req -
+- [Juju Ember](https://gblaku.github.io/wow-forever-kb/ai/item/12455.md) · Non-equippable Quest · req -
+- [Juju Escape](https://gblaku.github.io/wow-forever-kb/ai/item/12459.md) · Non-equippable Quest · req -
+- [Juju Flurry](https://gblaku.github.io/wow-forever-kb/ai/item/12450.md) · Non-equippable Quest · req -
+- [Juju Guile](https://gblaku.github.io/wow-forever-kb/ai/item/12458.md) · Non-equippable Quest · req -
+- [Juju Hex Robes](https://gblaku.github.io/wow-forever-kb/ai/item/16606.md) · Chest Cloth · req -
+- [Juju Might](https://gblaku.github.io/wow-forever-kb/ai/item/12460.md) · Non-equippable Quest · req -
+- [Juju Power](https://gblaku.github.io/wow-forever-kb/ai/item/12451.md) · Non-equippable Quest · req -
+- [Julie's Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/6660.md) · One-Hand Dagger · req 50
+- [Jumanza Grips](https://gblaku.github.io/wow-forever-kb/ai/item/18083.md) · Hands Cloth · req 42
+- [Jumbo Crawfish Shell](https://gblaku.github.io/wow-forever-kb/ai/item/266157.md) · Non-equippable Quest · req -
+- [Jungle Boa](https://gblaku.github.io/wow-forever-kb/ai/item/280703.md) · Non-equippable Pet · req -
+- [Jungle Boots](https://gblaku.github.io/wow-forever-kb/ai/item/17688.md) · Feet Plate · req -
+- [Jungle Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/12046.md) · Neck Miscellaneous · req 55
+- [Jungle Remedy](https://gblaku.github.io/wow-forever-kb/ai/item/2633.md) · Non-equippable Potions · req 22
+- [Jungle Ring](https://gblaku.github.io/wow-forever-kb/ai/item/12016.md) · Finger Miscellaneous · req 56
+- [Jungle Stalker Feather](https://gblaku.github.io/wow-forever-kb/ai/item/3863.md) · Non-equippable Quest · req -
+- [Jungle Stew](https://gblaku.github.io/wow-forever-kb/ai/item/12212.md) · Non-equippable Food & Drink · req 35
+- [Junglevine Wine](https://gblaku.github.io/wow-forever-kb/ai/item/4595.md) · Non-equippable Food & Drink · req -
+- [Junglewalker Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/4139.md) · Feet Cloth · req -
+- [Junior's Hunting Bow](https://gblaku.github.io/wow-forever-kb/ai/item/276686.md) · Ranged Bow · req -
+- [Juno's Shadow](https://gblaku.github.io/wow-forever-kb/ai/item/17061.md) · Back Cloth · req 53
+- [Jurassic Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/6198.md) · Wrist Leather · req 25
+- [Justicar's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/250560.md) · Waist Mail · req 30
+- [Justicar's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250550.md) · Feet Plate · req 40
+- [Justicar's Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/250570.md) · Hands Mail · req 35
+- [Justicar's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/250555.md) · Hands Plate · req 50
+- [Justicar's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/250580.md) · Shoulder Plate · req 42
+- [Justicar's Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/250565.md) · Feet Plate · req 47
+- [Justicar's Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/250575.md) · Waist Plate · req 50
+- [Justicar's Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/250585.md) · Wrist Plate · req 45
+- [Jutebraid Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10654.md) · Hands Cloth · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

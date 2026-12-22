@@ -1,0 +1,234 @@
+# Item names starting with HI
+
+Name · slot/type · required level
+
+- [Hi-Explosive Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/10562.md) · Non-equippable Explosives · req -
+- [Hi-Impact Mithril Slugs](https://gblaku.github.io/wow-forever-kb/ai/item/10512.md) · Ammo Bullet · req 37
+- [Hi-tech Supergun](https://gblaku.github.io/wow-forever-kb/ai/item/9487.md) · Ranged Gun · req 24
+- [Hibernal Armor](https://gblaku.github.io/wow-forever-kb/ai/item/8106.md) · Chest Cloth · req 45
+- [Hibernal Boots](https://gblaku.github.io/wow-forever-kb/ai/item/8107.md) · Feet Cloth · req 42
+- [Hibernal Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/8108.md) · Wrist Cloth · req 42
+- [Hibernal Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/8109.md) · Back Cloth · req 41
+- [Hibernal Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/8115.md) · Head Cloth · req 43
+- [Hibernal Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/8110.md) · Hands Cloth · req 42
+- [Hibernal Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/8111.md) · Shoulder Cloth · req 43
+- [Hibernal Pants](https://gblaku.github.io/wow-forever-kb/ai/item/8112.md) · Legs Cloth · req 44
+- [Hibernal Robe](https://gblaku.github.io/wow-forever-kb/ai/item/8113.md) · Chest Cloth · req 46
+- [Hibernal Sash](https://gblaku.github.io/wow-forever-kb/ai/item/8114.md) · Waist Cloth · req 42
+- [Hibernal Sphere](https://gblaku.github.io/wow-forever-kb/ai/item/15937.md) · Held In Off-hand Miscellaneous · req 46
+- [Hibernation Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/20636.md) · Trinket Miscellaneous · req 60
+- [Hickory Pipe](https://gblaku.github.io/wow-forever-kb/ai/item/5432.md) · Non-equippable Junk · req -
+- [Hickory Shortbow](https://gblaku.github.io/wow-forever-kb/ai/item/4931.md) · Ranged Bow · req -
+- [Hidden Belt](https://gblaku.github.io/wow-forever-kb/ai/item/143539.md) · Waist Cosmetic · req 1
+- [Hidden Belt (DNT)](https://gblaku.github.io/wow-forever-kb/ai/item/223173.md) · Waist Cloth · req 31
+- [Hidden Boots](https://gblaku.github.io/wow-forever-kb/ai/item/168664.md) · Feet Cosmetic · req 1
+- [Hidden Boots (DNT)](https://gblaku.github.io/wow-forever-kb/ai/item/223174.md) · Feet Cloth · req 1
+- [Hidden Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/168665.md) · Wrist Cosmetic · req -
+- [Hidden Bracers (DNT)](https://gblaku.github.io/wow-forever-kb/ai/item/223178.md) · Wrist Cloth · req 1
+- [Hidden Bundle](https://gblaku.github.io/wow-forever-kb/ai/item/227931.md) · Non-equippable Junk · req 1
+- [Hidden Chest (DNT)](https://gblaku.github.io/wow-forever-kb/ai/item/223183.md) · Chest Cloth · req 1
+- [Hidden Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/168659.md) · Chest Cosmetic · req 1
+- [Hidden Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/134111.md) · Back Cosmetic · req 1
+- [Hidden Cloak (DNT)](https://gblaku.github.io/wow-forever-kb/ai/item/223175.md) · Back Cloth · req 1
+- [Hidden Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/158329.md) · Hands Cosmetic · req 1
+- [Hidden Gloves (DNT)](https://gblaku.github.io/wow-forever-kb/ai/item/223180.md) · Hands Cloth · req 1
+- [Hidden Helm](https://gblaku.github.io/wow-forever-kb/ai/item/134110.md) · Head Cosmetic · req 1
+- [Hidden Helm (DNT)](https://gblaku.github.io/wow-forever-kb/ai/item/223177.md) · Head Cloth · req 1
+- [Hidden Pants](https://gblaku.github.io/wow-forever-kb/ai/item/216696.md) · Legs Cosmetic · req 1
+- [Hidden Pants (DNT)](https://gblaku.github.io/wow-forever-kb/ai/item/223182.md) · Legs Cloth · req 1
+- [Hidden Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/142503.md) · Shirt Cosmetic · req 1
+- [Hidden Shoulder](https://gblaku.github.io/wow-forever-kb/ai/item/134112.md) · Shoulder Cosmetic · req -
+- [Hidden Shoulders (DNT)](https://gblaku.github.io/wow-forever-kb/ai/item/223181.md) · Shoulder Cloth · req 1
+- [Hidden Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/142504.md) · Tabard Cosmetic · req 1
+- [Hide of Lupos](https://gblaku.github.io/wow-forever-kb/ai/item/3018.md) · Back Cloth · req 18
+- [Hide of the Wild](https://gblaku.github.io/wow-forever-kb/ai/item/18510.md) · Back Cloth · req 57
+- [High Apothecary Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3749.md) · Back Cloth · req -
+- [High Bergg Helm](https://gblaku.github.io/wow-forever-kb/ai/item/13128.md) · Head Mail · req 42
+- [High Chief's Armor](https://gblaku.github.io/wow-forever-kb/ai/item/14958.md) · Chest Plate · req 51
+- [High Chief's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14960.md) · Waist Plate · req 46
+- [High Chief's Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/14965.md) · Wrist Plate · req 44
+- [High Chief's Crown](https://gblaku.github.io/wow-forever-kb/ai/item/14961.md) · Head Plate · req 50
+- [High Chief's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14959.md) · Hands Plate · req 47
+- [High Chief's Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/14962.md) · Legs Plate · req 49
+- [High Chief's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/14963.md) · Shoulder Plate · req 48
+- [High Chief's Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/14957.md) · Feet Plate · req 46
+- [High Chief's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14964.md) · Shield Shield · req 51
+- [High Councillor's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10137.md) · Feet Cloth · req 56
+- [High Councillor's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10136.md) · Wrist Cloth · req 55
+- [High Councillor's Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/10139.md) · Head Cloth · req 57
+- [High Councillor's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/10138.md) · Back Cloth · req 54
+- [High Councillor's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10140.md) · Hands Cloth · req 56
+- [High Councillor's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/10142.md) · Shoulder Cloth · req 57
+- [High Councillor's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/10141.md) · Legs Cloth · req 58
+- [High Councillor's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/10143.md) · Chest Cloth · req 59
+- [High Councillor's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/10144.md) · Waist Cloth · req 55
+- [High Councillor's Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/15941.md) · Held In Off-hand Miscellaneous · req 59
+- [High Councillor's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/10135.md) · Chest Cloth · req 59
+- [High Order Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/281286.md) · Neck Miscellaneous · req -
+- [High Potency Radioactive Fallout](https://gblaku.github.io/wow-forever-kb/ai/item/9365.md) · Non-equippable Quest · req -
+- [High Priestess Boots](https://gblaku.github.io/wow-forever-kb/ai/item/12556.md) · Feet Cloth · req 54
+- [High Robe of the Adjudicator](https://gblaku.github.io/wow-forever-kb/ai/item/3461.md) · Chest Cloth · req -
+- [High Tinker Mekkatorque's Silver Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286270.md) · Non-equippable Junk · req -
+- [High Warlord's Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/18831.md) · Two-Hand Two-Handed Axe · req 60
+- [High Warlord's Battle Mace](https://gblaku.github.io/wow-forever-kb/ai/item/23464.md) · One-Hand One-Handed Mace · req 60
+- [High Warlord's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/16345.md) · One-Hand One-Handed Sword · req 60
+- [High Warlord's Bludgeon](https://gblaku.github.io/wow-forever-kb/ai/item/18866.md) · One-Hand One-Handed Mace · req 60
+- [High Warlord's Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/18828.md) · One-Hand One-Handed Axe · req 60
+- [High Warlord's Crossbow](https://gblaku.github.io/wow-forever-kb/ai/item/18837.md) · Ranged Crossbow · req 60
+- [High Warlord's Destroyer](https://gblaku.github.io/wow-forever-kb/ai/item/23465.md) · Two-Hand Two-Handed Mace · req 60
+- [High Warlord's Greatsword](https://gblaku.github.io/wow-forever-kb/ai/item/18877.md) · Two-Hand Two-Handed Sword · req 60
+- [High Warlord's Left Claw](https://gblaku.github.io/wow-forever-kb/ai/item/18848.md) · Off Hand Fist Weapon · req 60
+- [High Warlord's Pig Sticker](https://gblaku.github.io/wow-forever-kb/ai/item/18871.md) · Two-Hand Polearm · req 60
+- [High Warlord's Pulverizer](https://gblaku.github.io/wow-forever-kb/ai/item/18868.md) · Two-Hand Two-Handed Mace · req 60
+- [High Warlord's Quickblade](https://gblaku.github.io/wow-forever-kb/ai/item/23467.md) · One-Hand One-Handed Sword · req 60
+- [High Warlord's Razor](https://gblaku.github.io/wow-forever-kb/ai/item/18840.md) · One-Hand Dagger · req 60
+- [High Warlord's Recurve](https://gblaku.github.io/wow-forever-kb/ai/item/18835.md) · Ranged Bow · req 60
+- [High Warlord's Right Claw](https://gblaku.github.io/wow-forever-kb/ai/item/18844.md) · Main Hand Fist Weapon · req 60
+- [High Warlord's Shield Wall](https://gblaku.github.io/wow-forever-kb/ai/item/18826.md) · Shield Shield · req 60
+- [High Warlord's Spellblade](https://gblaku.github.io/wow-forever-kb/ai/item/23466.md) · Main Hand Dagger · req 60
+- [High Warlord's Street Sweeper](https://gblaku.github.io/wow-forever-kb/ai/item/18860.md) · Ranged Gun · req 60
+- [High Warlord's Tome of Destruction](https://gblaku.github.io/wow-forever-kb/ai/item/23468.md) · Held In Off-hand Miscellaneous · req 60
+- [High Warlord's Tome of Mending](https://gblaku.github.io/wow-forever-kb/ai/item/23469.md) · Held In Off-hand Miscellaneous · req 60
+- [High Warlord's War Staff](https://gblaku.github.io/wow-forever-kb/ai/item/18874.md) · Two-Hand Staff · req 60
+- [Highborne Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/14448.md) · Wrist Cloth · req 47
+- [Highborne Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14450.md) · Back Cloth · req 46
+- [Highborne Cord](https://gblaku.github.io/wow-forever-kb/ai/item/14454.md) · Waist Cloth · req 48
+- [Highborne Crown](https://gblaku.github.io/wow-forever-kb/ai/item/14449.md) · Head Cloth · req 52
+- [Highborne Footpads](https://gblaku.github.io/wow-forever-kb/ai/item/14447.md) · Feet Cloth · req 48
+- [Highborne Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14451.md) · Hands Cloth · req 48
+- [Highborne Memory Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/260201.md) · Held In Off-hand Miscellaneous · req -
+- [Highborne Padded Armor](https://gblaku.github.io/wow-forever-kb/ai/item/14455.md) · Chest Cloth · req 54
+- [Highborne Pants](https://gblaku.github.io/wow-forever-kb/ai/item/15119.md) · Legs Cloth · req 51
+- [Highborne Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/14452.md) · Shoulder Cloth · req 49
+- [Highborne Relic](https://gblaku.github.io/wow-forever-kb/ai/item/5360.md) · Non-equippable Quest · req -
+- [Highborne Research Tablet](https://gblaku.github.io/wow-forever-kb/ai/item/260205.md) · Trinket Miscellaneous · req -
+- [Highborne Robes](https://gblaku.github.io/wow-forever-kb/ai/item/14453.md) · Chest Cloth · req 54
+- [Highborne Star](https://gblaku.github.io/wow-forever-kb/ai/item/15967.md) · Held In Off-hand Miscellaneous · req 54
+- [Highborne Treasure Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/246684.md) · Non-equippable Quest · req 1
+- [Highfeather Bangle](https://gblaku.github.io/wow-forever-kb/ai/item/275831.md) · Finger Miscellaneous · req -
+- [Highland Bow](https://gblaku.github.io/wow-forever-kb/ai/item/19114.md) · Ranged Bow · req -
+- [Highland Raptor Eye](https://gblaku.github.io/wow-forever-kb/ai/item/4512.md) · Non-equippable Quest · req -
+- [Highlander Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/257328.md) · Hands Leather · req -
+- [Highlander's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20043.md) · Waist Mail · req 58
+- [Highlander's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20088.md) · Waist Mail · req 48
+- [Highlander's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20089.md) · Waist Mail · req 40
+- [Highlander's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20090.md) · Waist Leather · req 28
+- [Highlander's Chain Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20050.md) · Feet Mail · req 58
+- [Highlander's Chain Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20091.md) · Feet Mail · req 48
+- [Highlander's Chain Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20092.md) · Feet Mail · req 40
+- [Highlander's Chain Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20093.md) · Feet Leather · req 28
+- [Highlander's Chain Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/20055.md) · Shoulder Mail · req 60
+- [Highlander's Chain Vest](https://gblaku.github.io/wow-forever-kb/ai/item/257878.md) · Chest Mail · req -
+- [Highlander's Cloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20054.md) · Feet Cloth · req 58
+- [Highlander's Cloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20094.md) · Feet Cloth · req 48
+- [Highlander's Cloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20095.md) · Feet Cloth · req 38
+- [Highlander's Cloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20096.md) · Feet Cloth · req 28
+- [Highlander's Cloth Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20047.md) · Waist Cloth · req 58
+- [Highlander's Cloth Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20097.md) · Waist Cloth · req 48
+- [Highlander's Cloth Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20098.md) · Waist Cloth · req 38
+- [Highlander's Cloth Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20099.md) · Waist Cloth · req 28
+- [Highlander's Enriched Ration](https://gblaku.github.io/wow-forever-kb/ai/item/20225.md) · Non-equippable Other · req 45
+- [Highlander's Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/20061.md) · Shoulder Cloth · req 60
+- [Highlander's Field Ration](https://gblaku.github.io/wow-forever-kb/ai/item/20226.md) · Non-equippable Other · req 25
+- [Highlander's Iron Ration](https://gblaku.github.io/wow-forever-kb/ai/item/20227.md) · Non-equippable Other · req 35
+- [Highlander's Lamellar Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20042.md) · Waist Plate · req 58
+- [Highlander's Lamellar Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20106.md) · Waist Plate · req 48
+- [Highlander's Lamellar Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20107.md) · Waist Plate · req 40
+- [Highlander's Lamellar Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20108.md) · Waist Mail · req 28
+- [Highlander's Lamellar Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20049.md) · Feet Plate · req 58
+- [Highlander's Lamellar Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20109.md) · Feet Plate · req 48
+- [Highlander's Lamellar Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20110.md) · Feet Plate · req 40
+- [Highlander's Lamellar Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20111.md) · Feet Mail · req 28
+- [Highlander's Lamellar Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/20058.md) · Shoulder Plate · req 60
+- [Highlander's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20052.md) · Feet Leather · req 58
+- [Highlander's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20112.md) · Feet Leather · req 48
+- [Highlander's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20113.md) · Feet Leather · req 38
+- [Highlander's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20114.md) · Feet Leather · req 28
+- [Highlander's Leather Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20045.md) · Waist Leather · req 58
+- [Highlander's Leather Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20115.md) · Waist Leather · req 48
+- [Highlander's Leather Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20116.md) · Waist Leather · req 38
+- [Highlander's Leather Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20117.md) · Waist Leather · req 28
+- [Highlander's Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/20059.md) · Shoulder Leather · req 60
+- [Highlander's Lizardhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20053.md) · Feet Leather · req 58
+- [Highlander's Lizardhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20100.md) · Feet Leather · req 48
+- [Highlander's Lizardhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20101.md) · Feet Leather · req 38
+- [Highlander's Lizardhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20102.md) · Feet Leather · req 28
+- [Highlander's Lizardhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20046.md) · Waist Leather · req 58
+- [Highlander's Lizardhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20103.md) · Waist Leather · req 48
+- [Highlander's Lizardhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20104.md) · Waist Leather · req 38
+- [Highlander's Lizardhide Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20105.md) · Waist Leather · req 28
+- [Highlander's Lizardhide Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/20060.md) · Shoulder Leather · req 60
+- [Highlander's Mageweave Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/20237.md) · Non-equippable Bandages · req 35
+- [Highlander's Mail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20044.md) · Waist Mail · req 58
+- [Highlander's Mail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20118.md) · Waist Mail · req 48
+- [Highlander's Mail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20119.md) · Waist Mail · req 40
+- [Highlander's Mail Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20120.md) · Waist Leather · req 28
+- [Highlander's Mail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20051.md) · Feet Mail · req 58
+- [Highlander's Mail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20121.md) · Feet Mail · req 48
+- [Highlander's Mail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20122.md) · Feet Mail · req 40
+- [Highlander's Mail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20123.md) · Feet Leather · req 28
+- [Highlander's Mail Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/20056.md) · Shoulder Mail · req 60
+- [Highlander's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/19985.md) · Waist Plate · req 58
+- [Highlander's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20041.md) · Waist Plate · req 58
+- [Highlander's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20124.md) · Waist Plate · req 48
+- [Highlander's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20125.md) · Waist Plate · req 40
+- [Highlander's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/20126.md) · Waist Mail · req 28
+- [Highlander's Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20048.md) · Feet Plate · req 58
+- [Highlander's Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20127.md) · Feet Plate · req 48
+- [Highlander's Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20128.md) · Feet Plate · req 40
+- [Highlander's Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20129.md) · Feet Mail · req 28
+- [Highlander's Plate Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/20057.md) · Shoulder Plate · req 60
+- [Highlander's Runecloth Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/20243.md) · Non-equippable Bandages · req 45
+- [Highlander's Silk Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/20244.md) · Non-equippable Bandages · req 25
+- [Highlands Defender's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/257255.md) · Shield Shield · req -
+- [Highlands Mail Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/263423.md) · Legs Mail · req -
+- [Highly Toxic Strain](https://gblaku.github.io/wow-forever-kb/ai/item/275443.md) · Non-equippable Quest · req 1
+- [Highperch Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/5809.md) · Non-equippable Quest · req -
+- [Highperch Wyvern Egg](https://gblaku.github.io/wow-forever-kb/ai/item/12356.md) · Non-equippable Quest · req -
+- [Hiking Boots](https://gblaku.github.io/wow-forever-kb/ai/item/263420.md) · Feet Mail · req -
+- [Hilary's Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/10958.md) · Non-equippable Quest · req -
+- [Hildelve's Journal](https://gblaku.github.io/wow-forever-kb/ai/item/3117.md) · Non-equippable Quest · req -
+- [Hillborne Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2080.md) · One-Hand One-Handed Axe · req 29
+- [Hillman's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4250.md) · Waist Leather · req 20
+- [Hillman's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3719.md) · Back Cloth · req 25
+- [Hillman's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252449.md) · Feet Leather · req 22
+- [Hillman's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4247.md) · Hands Leather · req 24
+- [Hillman's Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/4244.md) · Chest Leather · req 15
+- [Hillman's Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/4251.md) · Shoulder Leather · req 21
+- [Hillsbrad Human Bones](https://gblaku.github.io/wow-forever-kb/ai/item/210055.md) · Non-equippable Quest · req -
+- [Hillsbrad Human Skull](https://gblaku.github.io/wow-forever-kb/ai/item/3692.md) · Non-equippable Quest · req -
+- [Hillsbrad Town Registry](https://gblaku.github.io/wow-forever-kb/ai/item/3657.md) · Non-equippable Quest · req -
+- [Hillsbrad Treasure Map](https://gblaku.github.io/wow-forever-kb/ai/item/210329.md) · Non-equippable Junk · req -
+- [Hinott's Oil](https://gblaku.github.io/wow-forever-kb/ai/item/8095.md) · Non-equippable Other · req 1
+- [Hinterlands Honey Ripple](https://gblaku.github.io/wow-forever-kb/ai/item/8684.md) · Non-equippable Quest · req -
+- [Hinterlands Leycryst](https://gblaku.github.io/wow-forever-kb/ai/item/221320.md) · Non-equippable Other · req 1
+- [Hippogryph Down](https://gblaku.github.io/wow-forever-kb/ai/item/263493.md) · Non-equippable Quest · req -
+- [Hippogryph Egg](https://gblaku.github.io/wow-forever-kb/ai/item/8564.md) · Non-equippable Quest · req -
+- [Hippogryph Flank](https://gblaku.github.io/wow-forever-kb/ai/item/252029.md) · Non-equippable Food & Drink · req 5
+- [Hippogryph Hatchling](https://gblaku.github.io/wow-forever-kb/ai/item/23713.md) · Non-equippable Junk · req -
+- [Hippogryph Hide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/260185.md) · Feet Mail · req -
+- [Hippogryph Muisek](https://gblaku.github.io/wow-forever-kb/ai/item/9595.md) · Non-equippable Quest · req -
+- [Hippogryph Muisek Vessel](https://gblaku.github.io/wow-forever-kb/ai/item/9619.md) · Non-equippable Quest · req -
+- [Hirzek's Staff](https://gblaku.github.io/wow-forever-kb/ai/item/210724.md) · Non-equippable Quest · req 1
+- [Hive Defiler Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/21618.md) · Wrist Plate · req 60
+- [Hive Thistle](https://gblaku.github.io/wow-forever-kb/ai/item/234012.md) · Non-equippable Herb · req -
+- [Hive Tunneler's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/21645.md) · Feet Leather · req 60
+- [Hive Wall Sample](https://gblaku.github.io/wow-forever-kb/ai/item/11131.md) · Non-equippable Quest · req -
+- [Hive'Ashi Dossier](https://gblaku.github.io/wow-forever-kb/ai/item/22648.md) · Non-equippable Junk · req -
+- [Hive'Ashi Rubbing](https://gblaku.github.io/wow-forever-kb/ai/item/20455.md) · Non-equippable Quest · req -
+- [Hive'Ashi Scout Report](https://gblaku.github.io/wow-forever-kb/ai/item/21161.md) · Non-equippable Quest · req 58
+- [Hive'Ashi Silithid Brain](https://gblaku.github.io/wow-forever-kb/ai/item/20457.md) · Non-equippable Quest · req -
+- [Hive'Regal Dossier](https://gblaku.github.io/wow-forever-kb/ai/item/22649.md) · Non-equippable Junk · req -
+- [Hive'Regal Rubbing](https://gblaku.github.io/wow-forever-kb/ai/item/20456.md) · Non-equippable Quest · req -
+- [Hive'Regal Scout Report](https://gblaku.github.io/wow-forever-kb/ai/item/21160.md) · Non-equippable Quest · req 58
+- [Hive'Regal Silithid Brain](https://gblaku.github.io/wow-forever-kb/ai/item/20459.md) · Non-equippable Quest · req -
+- [Hive'Zora Dossier](https://gblaku.github.io/wow-forever-kb/ai/item/22650.md) · Non-equippable Junk · req -
+- [Hive'Zora Rubbing](https://gblaku.github.io/wow-forever-kb/ai/item/20454.md) · Non-equippable Quest · req -
+- [Hive'Zora Scout Orders](https://gblaku.github.io/wow-forever-kb/ai/item/21159.md) · Non-equippable Quest · req 58
+- [Hive'Zora Scout Report](https://gblaku.github.io/wow-forever-kb/ai/item/21158.md) · Non-equippable Quest · req 58
+- [Hive'Zora Silithid Brain](https://gblaku.github.io/wow-forever-kb/ai/item/20458.md) · Non-equippable Quest · req -
+- [Hivethrasher's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/275615.md) · Feet Leather · req 53
+- [Hivethrasher's Claws](https://gblaku.github.io/wow-forever-kb/ai/item/275613.md) · Hands Leather · req 53
+- [Hivethrasher's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/275614.md) · Waist Leather · req 53
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

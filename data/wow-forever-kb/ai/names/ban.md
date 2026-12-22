@@ -1,0 +1,76 @@
+# Item names starting with BAN
+
+Name · slot/type · required level
+
+- [Ban'thok Sash](https://gblaku.github.io/wow-forever-kb/ai/item/11662.md) · Waist Cloth · req 49
+- [Band of Accuria](https://gblaku.github.io/wow-forever-kb/ai/item/17063.md) · Finger Miscellaneous · req 60
+- [Band of Allegiance](https://gblaku.github.io/wow-forever-kb/ai/item/18585.md) · Finger Miscellaneous · req -
+- [Band of Cenarius](https://gblaku.github.io/wow-forever-kb/ai/item/22725.md) · Finger Miscellaneous · req -
+- [Band of Dark Dominion](https://gblaku.github.io/wow-forever-kb/ai/item/19434.md) · Finger Miscellaneous · req 60
+- [Band of Earthen Might](https://gblaku.github.io/wow-forever-kb/ai/item/21182.md) · Finger Miscellaneous · req -
+- [Band of Earthen Wrath](https://gblaku.github.io/wow-forever-kb/ai/item/21179.md) · Finger Miscellaneous · req -
+- [Band of Elven Grace](https://gblaku.github.io/wow-forever-kb/ai/item/6678.md) · Finger Miscellaneous · req -
+- [Band of Flesh](https://gblaku.github.io/wow-forever-kb/ai/item/13373.md) · Finger Miscellaneous · req 55
+- [Band of Forced Concentration](https://gblaku.github.io/wow-forever-kb/ai/item/19403.md) · Finger Miscellaneous · req 60
+- [Band of Icy Depths](https://gblaku.github.io/wow-forever-kb/ai/item/21526.md) · Finger Miscellaneous · req 60
+- [Band of Jin](https://gblaku.github.io/wow-forever-kb/ai/item/19925.md) · Finger Miscellaneous · req 60
+- [Band of Mending](https://gblaku.github.io/wow-forever-kb/ai/item/22334.md) · Finger Miscellaneous · req 57
+- [Band of Piety](https://gblaku.github.io/wow-forever-kb/ai/item/22681.md) · Finger Miscellaneous · req -
+- [Band of Purification](https://gblaku.github.io/wow-forever-kb/ai/item/12996.md) · Finger Miscellaneous · req 18
+- [Band of Reanimation](https://gblaku.github.io/wow-forever-kb/ai/item/22961.md) · Finger Miscellaneous · req 60
+- [Band of Resolution](https://gblaku.github.io/wow-forever-kb/ai/item/22680.md) · Finger Miscellaneous · req -
+- [Band of Rumination](https://gblaku.github.io/wow-forever-kb/ai/item/18103.md) · Finger Miscellaneous · req 58
+- [Band of Servitude](https://gblaku.github.io/wow-forever-kb/ai/item/22721.md) · Finger Miscellaneous · req 60
+- [Band of Sulfuras](https://gblaku.github.io/wow-forever-kb/ai/item/19138.md) · Finger Miscellaneous · req 60
+- [Band of Sulfuras](https://gblaku.github.io/wow-forever-kb/ai/item/288929.md) · Finger Miscellaneous · req 1
+- [Band of the Cultist](https://gblaku.github.io/wow-forever-kb/ai/item/20721.md) · Finger Miscellaneous · req 60
+- [Band of the Fist](https://gblaku.github.io/wow-forever-kb/ai/item/17694.md) · Finger Miscellaneous · req -
+- [Band of the Great Tortoise](https://gblaku.github.io/wow-forever-kb/ai/item/9642.md) · Finger Miscellaneous · req -
+- [Band of the Hierophant](https://gblaku.github.io/wow-forever-kb/ai/item/13096.md) · Finger Miscellaneous · req 55
+- [Band of the Inevitable](https://gblaku.github.io/wow-forever-kb/ai/item/23031.md) · Finger Miscellaneous · req 60
+- [Band of the Ogre King](https://gblaku.github.io/wow-forever-kb/ai/item/18522.md) · Finger Miscellaneous · req 58
+- [Band of the Penitent](https://gblaku.github.io/wow-forever-kb/ai/item/13217.md) · Finger Miscellaneous · req -
+- [Band of the Steadfast Hero](https://gblaku.github.io/wow-forever-kb/ai/item/22331.md) · Finger Miscellaneous · req 57
+- [Band of the Undercity](https://gblaku.github.io/wow-forever-kb/ai/item/3760.md) · Finger Miscellaneous · req -
+- [Band of the Unicorn](https://gblaku.github.io/wow-forever-kb/ai/item/7553.md) · Finger Miscellaneous · req 43
+- [Band of the Wraith](https://gblaku.github.io/wow-forever-kb/ai/item/17000.md) · Finger Miscellaneous · req -
+- [Band of Thorns](https://gblaku.github.io/wow-forever-kb/ai/item/5007.md) · Finger Miscellaneous · req 26
+- [Band of Unanswered Prayers](https://gblaku.github.io/wow-forever-kb/ai/item/22939.md) · Finger Miscellaneous · req 60
+- [Band of Unending Life](https://gblaku.github.io/wow-forever-kb/ai/item/21408.md) · Finger Miscellaneous · req 60
+- [Band of Unnatural Forces](https://gblaku.github.io/wow-forever-kb/ai/item/23038.md) · Finger Miscellaneous · req 60
+- [Band of Vaulted Secrets](https://gblaku.github.io/wow-forever-kb/ai/item/21414.md) · Finger Miscellaneous · req 60
+- [Band of Veiled Shadows](https://gblaku.github.io/wow-forever-kb/ai/item/21405.md) · Finger Miscellaneous · req 60
+- [Band of Vigor](https://gblaku.github.io/wow-forever-kb/ai/item/18302.md) · Finger Miscellaneous · req 53
+- [Banded Armor](https://gblaku.github.io/wow-forever-kb/ai/item/9836.md) · Chest Mail · req 28
+- [Banded Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10409.md) · Feet Mail · req 27
+- [Banded Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9837.md) · Wrist Mail · req 25
+- [Banded Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/1193.md) · Shield Shield · req 12
+- [Banded Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/17187.md) · Shield Shield · req 9
+- [Banded Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9838.md) · Back Cloth · req 24
+- [Banded Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/9839.md) · Hands Mail · req 26
+- [Banded Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/9840.md) · Waist Mail · req 26
+- [Banded Helm](https://gblaku.github.io/wow-forever-kb/ai/item/10408.md) · Head Mail · req 27
+- [Banded Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9841.md) · Legs Mail · req 27
+- [Banded Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/9842.md) · Shoulder Mail · req 27
+- [Banded Shield](https://gblaku.github.io/wow-forever-kb/ai/item/9843.md) · Shield Shield · req 28
+- [Bandit Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9776.md) · Feet Leather · req 15
+- [Bandit Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9777.md) · Wrist Leather · req 14
+- [Bandit Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/9778.md) · Shield Shield · req 15
+- [Bandit Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/9775.md) · Waist Leather · req 14
+- [Bandit Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9779.md) · Back Cloth · req 13
+- [Bandit Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9780.md) · Hands Leather · req 15
+- [Bandit Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/9782.md) · Chest Leather · req 18
+- [Bandit Pants](https://gblaku.github.io/wow-forever-kb/ai/item/9781.md) · Legs Leather · req 17
+- [Bandit Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/10405.md) · Shoulder Leather · req 17
+- [Bandit's Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/263421.md) · Chest Leather · req -
+- [Bandolier of the Night Watch](https://gblaku.github.io/wow-forever-kb/ai/item/3604.md) · Bag Ammo Pouch · req -
+- [Bands of Serra'kis](https://gblaku.github.io/wow-forever-kb/ai/item/6902.md) · Wrist Leather · req 22
+- [Bank Voucher](https://gblaku.github.io/wow-forever-kb/ai/item/11843.md) · Non-equippable Quest · req -
+- [Banner of Ironforge](https://gblaku.github.io/wow-forever-kb/ai/item/253247.md) · Non-equippable Quest · req -
+- [Banner of Provocation](https://gblaku.github.io/wow-forever-kb/ai/item/21986.md) · Non-equippable Quest · req -
+- [Banner Scrap](https://gblaku.github.io/wow-forever-kb/ai/item/286011.md) · Non-equippable Quest · req 1
+- [Banshee Armor](https://gblaku.github.io/wow-forever-kb/ai/item/5420.md) · Chest Cloth · req -
+- [Banshee Finger](https://gblaku.github.io/wow-forever-kb/ai/item/13534.md) · Ranged Wand · req 55
+- [Banshee's Touch](https://gblaku.github.io/wow-forever-kb/ai/item/13539.md) · Hands Plate · req 55
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

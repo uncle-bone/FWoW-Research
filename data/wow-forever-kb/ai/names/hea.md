@@ -1,0 +1,222 @@
+# Item names starting with HEA
+
+Name · slot/type · required level
+
+- [Head of Alexi Barov](https://gblaku.github.io/wow-forever-kb/ai/item/13470.md) · Non-equippable Quest · req -
+- [Head of Argelmach](https://gblaku.github.io/wow-forever-kb/ai/item/11268.md) · Non-equippable Quest · req -
+- [Head of Arugal](https://gblaku.github.io/wow-forever-kb/ai/item/5442.md) · Non-equippable Quest · req -
+- [Head of Balnazzar](https://gblaku.github.io/wow-forever-kb/ai/item/13250.md) · Non-equippable Quest · req 55
+- [Head of Bangalash](https://gblaku.github.io/wow-forever-kb/ai/item/3880.md) · Non-equippable Quest · req -
+- [Head of Baron Rivendare](https://gblaku.github.io/wow-forever-kb/ai/item/13251.md) · Non-equippable Quest · req -
+- [Head of Baron Vardus](https://gblaku.github.io/wow-forever-kb/ai/item/3626.md) · Non-equippable Quest · req -
+- [Head of Bazil Thredd](https://gblaku.github.io/wow-forever-kb/ai/item/2926.md) · Non-equippable Quest · req -
+- [Head of Deepfury](https://gblaku.github.io/wow-forever-kb/ai/item/3640.md) · Non-equippable Quest · req -
+- [Head of Gath'Ilzogg](https://gblaku.github.io/wow-forever-kb/ai/item/3633.md) · Non-equippable Quest · req -
+- [Head of Grimson](https://gblaku.github.io/wow-forever-kb/ai/item/3634.md) · Non-equippable Quest · req -
+- [Head of Instructor Razuvious](https://gblaku.github.io/wow-forever-kb/ai/item/23360.md) · Non-equippable Quest · req -
+- [Head of Instructor Razuvious DEP](https://gblaku.github.io/wow-forever-kb/ai/item/22386.md) · Non-equippable Quest · req -
+- [Head of Jammal'an](https://gblaku.github.io/wow-forever-kb/ai/item/6212.md) · Non-equippable Quest · req -
+- [Head of Kelris](https://gblaku.github.io/wow-forever-kb/ai/item/5881.md) · Non-equippable Quest · req -
+- [Head of Krom'zar](https://gblaku.github.io/wow-forever-kb/ai/item/11222.md) · Non-equippable Quest · req -
+- [Head of Lathoric the Black](https://gblaku.github.io/wow-forever-kb/ai/item/10447.md) · Non-equippable Quest · req -
+- [Head of Magus Rimtori](https://gblaku.github.io/wow-forever-kb/ai/item/10597.md) · Non-equippable Quest · req 1
+- [Head of Nagaz](https://gblaku.github.io/wow-forever-kb/ai/item/3672.md) · Non-equippable Quest · req -
+- [Head of Nefarian](https://gblaku.github.io/wow-forever-kb/ai/item/19002.md) · Non-equippable Quest · req 60
+- [Head of Nefarian](https://gblaku.github.io/wow-forever-kb/ai/item/19003.md) · Non-equippable Quest · req 60
+- [Head of Onyxia](https://gblaku.github.io/wow-forever-kb/ai/item/18422.md) · Non-equippable Quest · req 60
+- [Head of Onyxia](https://gblaku.github.io/wow-forever-kb/ai/item/18423.md) · Non-equippable Quest · req 60
+- [Head of Ossirian the Unscarred](https://gblaku.github.io/wow-forever-kb/ai/item/21220.md) · Non-equippable Quest · req 60
+- [Head of Overseer Maltorius](https://gblaku.github.io/wow-forever-kb/ai/item/18946.md) · Non-equippable Quest · req -
+- [Head of Ramstein the Gorger](https://gblaku.github.io/wow-forever-kb/ai/item/15880.md) · Non-equippable Quest · req -
+- [Head of Rend Blackhand](https://gblaku.github.io/wow-forever-kb/ai/item/12630.md) · Non-equippable Quest · req -
+- [Head of Rend Blackhand](https://gblaku.github.io/wow-forever-kb/ai/item/227911.md) · Non-equippable Quest · req 60
+- [Head of Rend Blackhand](https://gblaku.github.io/wow-forever-kb/ai/item/278836.md) · Non-equippable Quest · req -
+- [Head of Scaldaron](https://gblaku.github.io/wow-forever-kb/ai/item/271612.md) · Non-equippable Quest · req 36
+- [Head of Scaldaron](https://gblaku.github.io/wow-forever-kb/ai/item/271613.md) · Non-equippable Quest · req 36
+- [Head of Targorr](https://gblaku.github.io/wow-forever-kb/ai/item/3630.md) · Non-equippable Quest · req -
+- [Head of the Baron](https://gblaku.github.io/wow-forever-kb/ai/item/268518.md) · Non-equippable Quest · req -
+- [Head of the Broodlord Lashlayer](https://gblaku.github.io/wow-forever-kb/ai/item/20383.md) · Non-equippable Quest · req -
+- [Head of the Obliterator](https://gblaku.github.io/wow-forever-kb/ai/item/221260.md) · Non-equippable Junk · req 1
+- [Head of Urs'anah](https://gblaku.github.io/wow-forever-kb/ai/item/252665.md) · Non-equippable Quest · req -
+- [Head of VanCleef](https://gblaku.github.io/wow-forever-kb/ai/item/3637.md) · Non-equippable Quest · req -
+- [Head of Varrox Bleakhoof](https://gblaku.github.io/wow-forever-kb/ai/item/249692.md) · Non-equippable Quest · req -
+- [Head of Weldon Barov](https://gblaku.github.io/wow-forever-kb/ai/item/13469.md) · Non-equippable Quest · req -
+- [Head of Zarmok](https://gblaku.github.io/wow-forever-kb/ai/item/267087.md) · Non-equippable Quest · req -
+- [Head Scratcher's Scratchers](https://gblaku.github.io/wow-forever-kb/ai/item/251781.md) · Non-equippable Quest · req -
+- [Headbasher](https://gblaku.github.io/wow-forever-kb/ai/item/1264.md) · Two-Hand Two-Handed Mace · req -
+- [Headchopper](https://gblaku.github.io/wow-forever-kb/ai/item/1680.md) · Two-Hand Two-Handed Axe · req 39
+- [Headdress of the Damned](https://gblaku.github.io/wow-forever-kb/ai/item/260195.md) · Head Cloth · req -
+- [Headhunter's Armor](https://gblaku.github.io/wow-forever-kb/ai/item/15356.md) · Chest Leather · req 31
+- [Headhunter's Bands](https://gblaku.github.io/wow-forever-kb/ai/item/15351.md) · Wrist Leather · req 25
+- [Headhunter's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15349.md) · Waist Leather · req 28
+- [Headhunter's Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15352.md) · Shield Shield · req 29
+- [Headhunter's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15354.md) · Back Cloth · req 27
+- [Headhunter's Head](https://gblaku.github.io/wow-forever-kb/ai/item/269749.md) · Non-equippable Quest · req -
+- [Headhunter's Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/15353.md) · Head Leather · req 33
+- [Headhunter's Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/15355.md) · Hands Leather · req 29
+- [Headhunter's Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/15350.md) · Feet Leather · req 29
+- [Headhunter's Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/15357.md) · Shoulder Leather · req 30
+- [Headhunter's Woolies](https://gblaku.github.io/wow-forever-kb/ai/item/15358.md) · Legs Leather · req 30
+- [Headhunting Spear](https://gblaku.github.io/wow-forever-kb/ai/item/1522.md) · Two-Hand Polearm · req 31
+- [Headmaster's Charge](https://gblaku.github.io/wow-forever-kb/ai/item/13937.md) · Two-Hand Staff · req 57
+- [Headmaster's Records](https://gblaku.github.io/wow-forever-kb/ai/item/272023.md) · Non-equippable Quest · req -
+- [Headspike](https://gblaku.github.io/wow-forever-kb/ai/item/10799.md) · Two-Hand Polearm · req 46
+- [Headsplitter](https://gblaku.github.io/wow-forever-kb/ai/item/7786.md) · One-Hand One-Handed Axe · req 25
+- [Headstriker Sword](https://gblaku.github.io/wow-forever-kb/ai/item/15251.md) · Two-Hand Two-Handed Sword · req 38
+- [Healer's Staff](https://gblaku.github.io/wow-forever-kb/ai/item/271767.md) · Two-Hand Staff · req -
+- [Healing Herb](https://gblaku.github.io/wow-forever-kb/ai/item/961.md) · Non-equippable Food & Drink · req -
+- [Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/929.md) · Non-equippable Potions · req 12
+- [Healing Stream Totem Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/6650.md) · Non-equippable Quest · req -
+- [Healthstone](https://gblaku.github.io/wow-forever-kb/ai/item/5509.md) · Non-equippable Other · req 24
+- [Healthstone](https://gblaku.github.io/wow-forever-kb/ai/item/19008.md) · Non-equippable Other · req 24
+- [Healthstone](https://gblaku.github.io/wow-forever-kb/ai/item/19009.md) · Non-equippable Other · req 24
+- [Healthy Courser Gland](https://gblaku.github.io/wow-forever-kb/ai/item/20027.md) · Non-equippable Quest · req -
+- [Healthy Dragon Scale](https://gblaku.github.io/wow-forever-kb/ai/item/13920.md) · Non-equippable Quest · req 55
+- [Heart Candy](https://gblaku.github.io/wow-forever-kb/ai/item/21816.md) · Non-equippable Holiday · req 1
+- [Heart Candy](https://gblaku.github.io/wow-forever-kb/ai/item/21817.md) · Non-equippable Holiday · req 1
+- [Heart Candy](https://gblaku.github.io/wow-forever-kb/ai/item/21818.md) · Non-equippable Holiday · req 1
+- [Heart Candy](https://gblaku.github.io/wow-forever-kb/ai/item/21819.md) · Non-equippable Holiday · req 1
+- [Heart Candy](https://gblaku.github.io/wow-forever-kb/ai/item/21820.md) · Non-equippable Holiday · req 1
+- [Heart Candy](https://gblaku.github.io/wow-forever-kb/ai/item/21821.md) · Non-equippable Holiday · req 1
+- [Heart Candy](https://gblaku.github.io/wow-forever-kb/ai/item/21822.md) · Non-equippable Holiday · req 1
+- [Heart Candy](https://gblaku.github.io/wow-forever-kb/ai/item/21823.md) · Non-equippable Holiday · req 1
+- [Heart of Ados](https://gblaku.github.io/wow-forever-kb/ai/item/280395.md) · Non-equippable Quest · req 1
+- [Heart of Agamaggan](https://gblaku.github.io/wow-forever-kb/ai/item/6694.md) · Shield Shield · req 31
+- [Heart of Anub'Rekhan](https://gblaku.github.io/wow-forever-kb/ai/item/22387.md) · Non-equippable Quest · req -
+- [Heart of Fire](https://gblaku.github.io/wow-forever-kb/ai/item/7077.md) · Non-equippable Elemental · req -
+- [Heart of Flame](https://gblaku.github.io/wow-forever-kb/ai/item/10509.md) · Non-equippable Quest · req -
+- [Heart of Golm](https://gblaku.github.io/wow-forever-kb/ai/item/280397.md) · Non-equippable Quest · req 1
+- [Heart of Hakkar](https://gblaku.github.io/wow-forever-kb/ai/item/19802.md) · Non-equippable Quest · req 58
+- [Heart of Isha Awak](https://gblaku.github.io/wow-forever-kb/ai/item/5104.md) · Non-equippable Quest · req -
+- [Heart of Modr](https://gblaku.github.io/wow-forever-kb/ai/item/280396.md) · Non-equippable Quest · req 1
+- [Heart of Mokk](https://gblaku.github.io/wow-forever-kb/ai/item/2797.md) · Non-equippable Quest · req -
+- [Heart of Neru](https://gblaku.github.io/wow-forever-kb/ai/item/280398.md) · Non-equippable Quest · req 1
+- [Heart of Noxxion](https://gblaku.github.io/wow-forever-kb/ai/item/17744.md) · Trinket Miscellaneous · req 46
+- [Heart of Obsidion](https://gblaku.github.io/wow-forever-kb/ai/item/10446.md) · Non-equippable Quest · req -
+- [Heart of the Fiend](https://gblaku.github.io/wow-forever-kb/ai/item/13960.md) · Neck Miscellaneous · req 56
+- [Heart of the Obliterator](https://gblaku.github.io/wow-forever-kb/ai/item/257126.md) · Non-equippable Quest · req 40
+- [Heart of the Scale](https://gblaku.github.io/wow-forever-kb/ai/item/13164.md) · Trinket Miscellaneous · req 56
+- [Heart of the Wild](https://gblaku.github.io/wow-forever-kb/ai/item/10286.md) · Non-equippable Elemental · req -
+- [Heart of Vek'zol](https://gblaku.github.io/wow-forever-kb/ai/item/246780.md) · Non-equippable Quest · req 1
+- [Heart of Wyrmthalak](https://gblaku.github.io/wow-forever-kb/ai/item/22321.md) · Trinket Miscellaneous · req 56
+- [Heart of Zeal](https://gblaku.github.io/wow-forever-kb/ai/item/5805.md) · Non-equippable Quest · req -
+- [Heart Ring](https://gblaku.github.io/wow-forever-kb/ai/item/5001.md) · Finger Miscellaneous · req 22
+- [Hearthstone](https://gblaku.github.io/wow-forever-kb/ai/item/6948.md) · Non-equippable Junk · req -
+- [Heartseeker](https://gblaku.github.io/wow-forever-kb/ai/item/12783.md) · One-Hand Dagger · req 58
+- [Heartseeking Crossbow](https://gblaku.github.io/wow-forever-kb/ai/item/13040.md) · Ranged Crossbow · req 51
+- [Heartstriker](https://gblaku.github.io/wow-forever-kb/ai/item/19350.md) · Ranged Bow · req 60
+- [Heartswood](https://gblaku.github.io/wow-forever-kb/ai/item/6912.md) · Non-equippable Quest · req -
+- [Heartswood Core](https://gblaku.github.io/wow-forever-kb/ai/item/6913.md) · Non-equippable Quest · req -
+- [Heartwood Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/7000.md) · Waist Leather · req -
+- [Hearty Stew](https://gblaku.github.io/wow-forever-kb/ai/item/265066.md) · Non-equippable Quest · req -
+- [Heated Ancient Blade](https://gblaku.github.io/wow-forever-kb/ai/item/18488.md) · Non-equippable Quest · req -
+- [Heated Ancient Blade](https://gblaku.github.io/wow-forever-kb/ai/item/228696.md) · Non-equippable Quest · req -
+- [Heathen's Brand](https://gblaku.github.io/wow-forever-kb/ai/item/19579.md) · Neck Miscellaneous · req -
+- [Heathen's Brand](https://gblaku.github.io/wow-forever-kb/ai/item/19585.md) · Neck Miscellaneous · req -
+- [Heathen's Brand](https://gblaku.github.io/wow-forever-kb/ai/item/19586.md) · Neck Miscellaneous · req -
+- [Heavehammer](https://gblaku.github.io/wow-forever-kb/ai/item/271766.md) · Two-Hand Two-Handed Mace · req -
+- [Heaven Peach](https://gblaku.github.io/wow-forever-kb/ai/item/16168.md) · Non-equippable Food & Drink · req 35
+- [Heaven's Light](https://gblaku.github.io/wow-forever-kb/ai/item/13026.md) · Main Hand One-Handed Mace · req 40
+- [Heavy Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/4265.md) · Non-equippable Permanent · req 20
+- [Heavy Blasting Powder](https://gblaku.github.io/wow-forever-kb/ai/item/4377.md) · Non-equippable Parts · req -
+- [Heavy Bronze Lockbox](https://gblaku.github.io/wow-forever-kb/ai/item/4633.md) · Non-equippable Junk · req -
+- [Heavy Bronze Lotterybox](https://gblaku.github.io/wow-forever-kb/ai/item/8503.md) · Non-equippable Junk · req -
+- [Heavy Bronze Mace](https://gblaku.github.io/wow-forever-kb/ai/item/3491.md) · One-Hand One-Handed Mace · req 20
+- [Heavy Brown Bag](https://gblaku.github.io/wow-forever-kb/ai/item/4497.md) · Bag Bag · req -
+- [Heavy Copper Broadsword](https://gblaku.github.io/wow-forever-kb/ai/item/3487.md) · Two-Hand Two-Handed Sword · req 14
+- [Heavy Copper Maul](https://gblaku.github.io/wow-forever-kb/ai/item/6214.md) · Two-Hand Two-Handed Mace · req 11
+- [Heavy Cord Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6062.md) · Wrist Cloth · req -
+- [Heavy Crate](https://gblaku.github.io/wow-forever-kb/ai/item/13874.md) · Non-equippable Other · req -
+- [Heavy Crate](https://gblaku.github.io/wow-forever-kb/ai/item/238985.md) · Non-equippable Quest · req -
+- [Heavy Crocolisk Stew](https://gblaku.github.io/wow-forever-kb/ai/item/20074.md) · Non-equippable Food & Drink · req 25
+- [Heavy Crossbow](https://gblaku.github.io/wow-forever-kb/ai/item/15809.md) · Ranged Crossbow · req 29
+- [Heavy Dalaran Relic](https://gblaku.github.io/wow-forever-kb/ai/item/216949.md) · Non-equippable Quest · req -
+- [Heavy Dark Iron Ring](https://gblaku.github.io/wow-forever-kb/ai/item/18879.md) · Finger Miscellaneous · req 60
+- [Heavy Dark Iron Ring](https://gblaku.github.io/wow-forever-kb/ai/item/288928.md) · Finger Miscellaneous · req 1
+- [Heavy Dynamite](https://gblaku.github.io/wow-forever-kb/ai/item/4378.md) · Non-equippable Explosives · req -
+- [Heavy Earthen Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7359.md) · Hands Leather · req 24
+- [Heavy Flint Axe](https://gblaku.github.io/wow-forever-kb/ai/item/4019.md) · Main Hand One-Handed Axe · req 43
+- [Heavy Gnoll War Club](https://gblaku.github.io/wow-forever-kb/ai/item/1218.md) · Two-Hand Two-Handed Mace · req 16
+- [Heavy Grinding Stone](https://gblaku.github.io/wow-forever-kb/ai/item/3486.md) · Non-equippable Metal & Stone · req -
+- [Heavy Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/1510.md) · Main Hand One-Handed Mace · req 7
+- [Heavy Hide](https://gblaku.github.io/wow-forever-kb/ai/item/4235.md) · Non-equippable Leather · req -
+- [Heavy Iron Lotterybox](https://gblaku.github.io/wow-forever-kb/ai/item/8505.md) · Non-equippable Junk · req -
+- [Heavy Junkbox](https://gblaku.github.io/wow-forever-kb/ai/item/16885.md) · Non-equippable Junk · req -
+- [Heavy Kodo Meat](https://gblaku.github.io/wow-forever-kb/ai/item/12204.md) · Non-equippable Cooking · req -
+- [Heavy Kodo Stew](https://gblaku.github.io/wow-forever-kb/ai/item/12215.md) · Non-equippable Food & Drink · req 25
+- [Heavy Lamellar Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10238.md) · Feet Plate · req 47
+- [Heavy Lamellar Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/10240.md) · Chest Plate · req 50
+- [Heavy Lamellar Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10242.md) · Hands Plate · req 47
+- [Heavy Lamellar Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10243.md) · Waist Plate · req 46
+- [Heavy Lamellar Helm](https://gblaku.github.io/wow-forever-kb/ai/item/10241.md) · Head Plate · req 48
+- [Heavy Lamellar Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10244.md) · Legs Plate · req 49
+- [Heavy Lamellar Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/10245.md) · Shoulder Plate · req 48
+- [Heavy Lamellar Shield](https://gblaku.github.io/wow-forever-kb/ai/item/10204.md) · Shield Shield · req 50
+- [Heavy Lamellar Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/10239.md) · Wrist Plate · req 46
+- [Heavy Leaden Collection Phial](https://gblaku.github.io/wow-forever-kb/ai/item/9364.md) · Non-equippable Quest · req -
+- [Heavy Leather](https://gblaku.github.io/wow-forever-kb/ai/item/4234.md) · Non-equippable Leather · req -
+- [Heavy Leather Ammo Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/7372.md) · Bag Ammo Pouch · req 30
+- [Heavy Leather Ball](https://gblaku.github.io/wow-forever-kb/ai/item/18662.md) · Non-equippable Other · req 1
+- [Heavy Linen Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/2581.md) · Non-equippable Bandages · req -
+- [Heavy Linen Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4307.md) · Hands Cloth · req 5
+- [Heavy Mageweave Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/8545.md) · Non-equippable Bandages · req -
+- [Heavy Marauder Scimitar](https://gblaku.github.io/wow-forever-kb/ai/item/1493.md) · Main Hand One-Handed Sword · req 22
+- [Heavy Mithril Axe](https://gblaku.github.io/wow-forever-kb/ai/item/7940.md) · Two-Hand Two-Handed Axe · req 35
+- [Heavy Mithril Axe](https://gblaku.github.io/wow-forever-kb/ai/item/7941.md) · One-Hand One-Handed Axe · req 37
+- [Heavy Mithril Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7933.md) · Feet Plate · req 42
+- [Heavy Mithril Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/7930.md) · Chest Plate · req 41
+- [Heavy Mithril Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/7919.md) · Hands Plate · req 40
+- [Heavy Mithril Helm](https://gblaku.github.io/wow-forever-kb/ai/item/7934.md) · Head Plate · req 42
+- [Heavy Mithril Lotterybox](https://gblaku.github.io/wow-forever-kb/ai/item/8507.md) · Non-equippable Junk · req -
+- [Heavy Mithril Pants](https://gblaku.github.io/wow-forever-kb/ai/item/7921.md) · Legs Plate · req 40
+- [Heavy Mithril Shoulder](https://gblaku.github.io/wow-forever-kb/ai/item/7918.md) · Shoulder Plate · req 40
+- [Heavy Notched Belt](https://gblaku.github.io/wow-forever-kb/ai/item/12257.md) · Waist Mail · req 37
+- [Heavy Obsidian Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22197.md) · Waist Plate · req 60
+- [Heavy Ogre War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2227.md) · Two-Hand Two-Handed Axe · req 22
+- [Heavy Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/6491.md) · Non-equippable Quest · req -
+- [Heavy Pavise](https://gblaku.github.io/wow-forever-kb/ai/item/2448.md) · Shield Shield · req 32
+- [Heavy Quiver](https://gblaku.github.io/wow-forever-kb/ai/item/7371.md) · Bag Quiver · req 30
+- [Heavy Recurve Bow](https://gblaku.github.io/wow-forever-kb/ai/item/3027.md) · Ranged Bow · req 20
+- [Heavy Runecloth Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/14530.md) · Non-equippable Bandages · req -
+- [Heavy Runed Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4798.md) · Back Cloth · req 20
+- [Heavy Scorpid Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15082.md) · Waist Mail · req 51
+- [Heavy Scorpid Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252594.md) · Feet Mail · req 51
+- [Heavy Scorpid Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15077.md) · Wrist Mail · req 46
+- [Heavy Scorpid Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/15078.md) · Hands Mail · req 50
+- [Heavy Scorpid Helm](https://gblaku.github.io/wow-forever-kb/ai/item/15080.md) · Head Mail · req 54
+- [Heavy Scorpid Leg](https://gblaku.github.io/wow-forever-kb/ai/item/19938.md) · Non-equippable Junk · req -
+- [Heavy Scorpid Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15079.md) · Legs Mail · req 52
+- [Heavy Scorpid Scale](https://gblaku.github.io/wow-forever-kb/ai/item/15408.md) · Non-equippable Leather · req -
+- [Heavy Scorpid Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15081.md) · Shoulder Mail · req 56
+- [Heavy Scorpid Vest](https://gblaku.github.io/wow-forever-kb/ai/item/15076.md) · Chest Mail · req 48
+- [Heavy Sharpening Stone](https://gblaku.github.io/wow-forever-kb/ai/item/2871.md) · Non-equippable Other · req 15
+- [Heavy Shortbow](https://gblaku.github.io/wow-forever-kb/ai/item/3036.md) · Ranged Bow · req 10
+- [Heavy Shot](https://gblaku.github.io/wow-forever-kb/ai/item/2519.md) · Ammo Bullet · req 10
+- [Heavy Silithid Carapace](https://gblaku.github.io/wow-forever-kb/ai/item/20501.md) · Non-equippable Leather · req -
+- [Heavy Silithid Husk](https://gblaku.github.io/wow-forever-kb/ai/item/21225.md) · Non-equippable Junk · req -
+- [Heavy Silk Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/6451.md) · Non-equippable Bandages · req -
+- [Heavy Silken Thread](https://gblaku.github.io/wow-forever-kb/ai/item/8343.md) · Non-equippable Cloth · req -
+- [Heavy Spear](https://gblaku.github.io/wow-forever-kb/ai/item/15811.md) · Two-Hand Polearm · req 30
+- [Heavy Spiked Mace](https://gblaku.github.io/wow-forever-kb/ai/item/4778.md) · Two-Hand Two-Handed Mace · req 14
+- [Heavy Stock](https://gblaku.github.io/wow-forever-kb/ai/item/4400.md) · Non-equippable Parts · req -
+- [Heavy Stone](https://gblaku.github.io/wow-forever-kb/ai/item/2838.md) · Non-equippable Metal & Stone · req -
+- [Heavy Thorium Bar](https://gblaku.github.io/wow-forever-kb/ai/item/251291.md) · Non-equippable Metal & Stone · req -
+- [Heavy Thorium Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/279264.md) · Hands Plate · req 60
+- [Heavy Thorium Ore](https://gblaku.github.io/wow-forever-kb/ai/item/248815.md) · Non-equippable Metal & Stone · req -
+- [Heavy Throwing Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/3108.md) · Thrown Thrown · req 22
+- [Heavy Timbermaw Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19043.md) · Waist Mail · req 53
+- [Heavy Timbermaw Boots](https://gblaku.github.io/wow-forever-kb/ai/item/19048.md) · Feet Mail · req 56
+- [Heavy War Staff](https://gblaku.github.io/wow-forever-kb/ai/item/4024.md) · Two-Hand Staff · req 42
+- [Heavy Weave Armor](https://gblaku.github.io/wow-forever-kb/ai/item/837.md) · Chest Cloth · req 12
+- [Heavy Weave Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3589.md) · Waist Cloth · req 12
+- [Heavy Weave Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3590.md) · Wrist Cloth · req 12
+- [Heavy Weave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/839.md) · Hands Cloth · req 12
+- [Heavy Weave Pants](https://gblaku.github.io/wow-forever-kb/ai/item/838.md) · Legs Cloth · req 12
+- [Heavy Weave Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/840.md) · Feet Cloth · req 12
+- [Heavy Weightstone](https://gblaku.github.io/wow-forever-kb/ai/item/3241.md) · Non-equippable Other · req 15
+- [Heavy Wool Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/3531.md) · Non-equippable Bandages · req -
+- [Heavy Woolen Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4311.md) · Back Cloth · req 16
+- [Heavy Woolen Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4310.md) · Hands Cloth · req 12
+- [Heavy Woolen Pants](https://gblaku.github.io/wow-forever-kb/ai/item/4316.md) · Legs Cloth · req 17
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

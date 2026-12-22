@@ -1,0 +1,85 @@
+# Item names starting with PRO
+
+Name · slot/type · required level
+
+- [Prodigious Shadowshard Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/17773.md) · Neck Miscellaneous · req -
+- [Profane Ritual Robes](https://gblaku.github.io/wow-forever-kb/ai/item/281299.md) · Chest Leather · req -
+- [Projectile Redirectors](https://gblaku.github.io/wow-forever-kb/ai/item/270102.md) · Wrist Leather · req -
+- [Pronged Reaver](https://gblaku.github.io/wow-forever-kb/ai/item/6692.md) · One-Hand One-Handed Axe · req 31
+- [Proof of Deed](https://gblaku.github.io/wow-forever-kb/ai/item/10022.md) · Non-equippable Quest · req -
+- [Prophecy of a Broken Vow](https://gblaku.github.io/wow-forever-kb/ai/item/205953.md) · Non-equippable Other · req 1
+- [Prophecy of a City Enthralled](https://gblaku.github.io/wow-forever-kb/ai/item/211530.md) · Non-equippable Other · req 1
+- [Prophecy of a Desecrated Citadel](https://gblaku.github.io/wow-forever-kb/ai/item/205943.md) · Non-equippable Other · req 1
+- [Prophecy of a Desecrated Citadel](https://gblaku.github.io/wow-forever-kb/ai/item/205947.md) · Non-equippable Other · req 1
+- [Prophecy of a King's Demise](https://gblaku.github.io/wow-forever-kb/ai/item/205932.md) · Non-equippable Other · req 1
+- [Prophecy of a Thousand Lights](https://gblaku.github.io/wow-forever-kb/ai/item/211490.md) · Non-equippable Other · req 1
+- [Prophecy of Awakened Chaos](https://gblaku.github.io/wow-forever-kb/ai/item/221980.md) · Non-equippable Other · req 1
+- [Prophecy of Imprisoned Malice](https://gblaku.github.io/wow-forever-kb/ai/item/213142.md) · Non-equippable Other · req 1
+- [Prophecy of Seven Visitors](https://gblaku.github.io/wow-forever-kb/ai/item/211531.md) · Non-equippable Other · req 1
+- [Prophecy of the Lost Tribe](https://gblaku.github.io/wow-forever-kb/ai/item/221981.md) · Non-equippable Other · req 1
+- [Prophecy of the Quickened Path](https://gblaku.github.io/wow-forever-kb/ai/item/213140.md) · Non-equippable Other · req 1
+- [Prophecy of Verdant Winter](https://gblaku.github.io/wow-forever-kb/ai/item/221979.md) · Non-equippable Other · req 1
+- [Prophet's Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/272402.md) · Waist Mail · req 60
+- [Prophetic Aura](https://gblaku.github.io/wow-forever-kb/ai/item/19789.md) · Non-equippable Junk · req 60
+- [Prophetic Cane](https://gblaku.github.io/wow-forever-kb/ai/item/6803.md) · Held In Off-hand Miscellaneous · req -
+- [Prospector Axe](https://gblaku.github.io/wow-forever-kb/ai/item/12975.md) · Two-Hand Two-Handed Axe · req 15
+- [Prospector Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4980.md) · Hands Leather · req -
+- [Prospector's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14560.md) · Feet Leather · req 14
+- [Prospector's Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15893.md) · Shield Shield · req 16
+- [Prospector's Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/14562.md) · Chest Leather · req 18
+- [Prospector's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14563.md) · Back Cloth · req 12
+- [Prospector's Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/14561.md) · Wrist Leather · req 12
+- [Prospector's Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/14564.md) · Hands Leather · req 14
+- [Prospector's Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14566.md) · Shoulder Leather · req 20
+- [Prospector's Pick](https://gblaku.github.io/wow-forever-kb/ai/item/4702.md) · Non-equippable Quest · req -
+- [Prospector's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/14559.md) · Waist Leather · req 13
+- [Prospector's Signet](https://gblaku.github.io/wow-forever-kb/ai/item/281304.md) · Finger Miscellaneous · req -
+- [Prospector's Woolies](https://gblaku.github.io/wow-forever-kb/ai/item/14565.md) · Legs Leather · req 16
+- [Protective Pavise](https://gblaku.github.io/wow-forever-kb/ai/item/3986.md) · Shield Shield · req 43
+- [Protector Ankleguards](https://gblaku.github.io/wow-forever-kb/ai/item/14794.md) · Feet Mail · req 45
+- [Protector Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/14788.md) · Wrist Mail · req 44
+- [Protector Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/14789.md) · Chest Mail · req 49
+- [Protector Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/14790.md) · Shield Shield · req 49
+- [Protector Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14791.md) · Back Cloth · req 43
+- [Protector Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14792.md) · Hands Mail · req 45
+- [Protector Helm](https://gblaku.github.io/wow-forever-kb/ai/item/14795.md) · Head Mail · req 48
+- [Protector Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/14796.md) · Legs Mail · req 48
+- [Protector Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14797.md) · Shoulder Mail · req 46
+- [Protector Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/14793.md) · Waist Mail · req 45
+- [Protector's Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/270105.md) · Wrist Plate · req -
+- [Protector's Band](https://gblaku.github.io/wow-forever-kb/ai/item/19514.md) · Finger Miscellaneous · req 58
+- [Protector's Band](https://gblaku.github.io/wow-forever-kb/ai/item/19515.md) · Finger Miscellaneous · req 38
+- [Protector's Band](https://gblaku.github.io/wow-forever-kb/ai/item/19516.md) · Finger Miscellaneous · req 48
+- [Protector's Band](https://gblaku.github.io/wow-forever-kb/ai/item/19517.md) · Finger Miscellaneous · req 28
+- [Protector's Band](https://gblaku.github.io/wow-forever-kb/ai/item/20439.md) · Finger Miscellaneous · req 18
+- [Protector's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250505.md) · Feet Mail · req 17
+- [Protector's Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/250515.md) · Waist Mail · req 12
+- [Protector's Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250500.md) · Head Mail · req 25
+- [Protector's Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250495.md) · Legs Mail · req 20
+- [Protector's Chain Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/250490.md) · Chest Mail · req 15
+- [Protector's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/250510.md) · Hands Mail · req 15
+- [Protector's Silvered Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250530.md) · Head Mail · req 20
+- [Protector's Silvered Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250525.md) · Legs Mail · req 25
+- [Protector's Silvered Chain Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/250520.md) · Chest Mail · req 22
+- [Protector's Sword](https://gblaku.github.io/wow-forever-kb/ai/item/19554.md) · One-Hand One-Handed Sword · req 58
+- [Protector's Sword](https://gblaku.github.io/wow-forever-kb/ai/item/19555.md) · One-Hand One-Handed Sword · req 48
+- [Protector's Sword](https://gblaku.github.io/wow-forever-kb/ai/item/19556.md) · One-Hand One-Handed Sword · req 38
+- [Protector's Sword](https://gblaku.github.io/wow-forever-kb/ai/item/19557.md) · One-Hand One-Handed Sword · req 28
+- [Protector's Sword](https://gblaku.github.io/wow-forever-kb/ai/item/20440.md) · One-Hand One-Handed Sword · req 18
+- [Prototype Engine](https://gblaku.github.io/wow-forever-kb/ai/item/209057.md) · Non-equippable Other · req 1
+- [Prototype Magnet](https://gblaku.github.io/wow-forever-kb/ai/item/240845.md) · Non-equippable Quest · req 1
+- [Prototype Nitro Boosts](https://gblaku.github.io/wow-forever-kb/ai/item/241169.md) · Non-equippable Quest · req 1
+- [Prowler Claws](https://gblaku.github.io/wow-forever-kb/ai/item/5096.md) · Non-equippable Quest · req -
+- [Prowler Steak](https://gblaku.github.io/wow-forever-kb/ai/item/238637.md) · Non-equippable Other · req 55
+- [Prowler Teeth](https://gblaku.github.io/wow-forever-kb/ai/item/777.md) · Non-equippable Junk · req -
+- [Prowler's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252459.md) · Waist Leather · req 30
+- [Prowler's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252468.md) · Feet Leather · req 47
+- [Prowler's Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252539.md) · Wrist Leather · req 45
+- [Prowler's Leather Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252547.md) · Hands Leather · req 50
+- [Prowler's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252524.md) · Hands Leather · req 35
+- [Prowler's Leather Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/252465.md) · Feet Leather · req 40
+- [Prowler's Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252534.md) · Shoulder Leather · req 42
+- [Prowler's Leather Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/252473.md) · Waist Leather · req 50
+- [Proxy of Nozdormu](https://gblaku.github.io/wow-forever-kb/ai/item/20403.md) · Non-equippable Junk · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

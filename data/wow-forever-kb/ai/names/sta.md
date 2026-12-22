@@ -1,0 +1,85 @@
+# Item names starting with STA
+
+Name · slot/type · required level
+
+- [Stable Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4789.md) · Feet Leather · req 13
+- [Stable Ectoplasm](https://gblaku.github.io/wow-forever-kb/ai/item/21935.md) · Non-equippable Quest · req -
+- [Stack of Cards](https://gblaku.github.io/wow-forever-kb/ai/item/22289.md) · Non-equippable Holiday · req -
+- [Staff Head of Atiesh](https://gblaku.github.io/wow-forever-kb/ai/item/22733.md) · Non-equippable Quest · req -
+- [Staff of Archmage Selwyn](https://gblaku.github.io/wow-forever-kb/ai/item/238347.md) · Non-equippable Quest · req 1
+- [Staff of Archmage Selwyn](https://gblaku.github.io/wow-forever-kb/ai/item/260207.md) · Two-Hand Staff · req -
+- [Staff of Balzaphon](https://gblaku.github.io/wow-forever-kb/ai/item/23124.md) · Two-Hand Staff · req 55
+- [Staff of Brutal Cunning](https://gblaku.github.io/wow-forever-kb/ai/item/277253.md) · Two-Hand Staff · req -
+- [Staff of Command](https://gblaku.github.io/wow-forever-kb/ai/item/10464.md) · Non-equippable Quest · req -
+- [Staff of Conjuring](https://gblaku.github.io/wow-forever-kb/ai/item/1933.md) · Two-Hand Staff · req 10
+- [Staff of Dar'Orahil](https://gblaku.github.io/wow-forever-kb/ai/item/15106.md) · Two-Hand Staff · req -
+- [Staff of Dominance](https://gblaku.github.io/wow-forever-kb/ai/item/18842.md) · Two-Hand Staff · req 60
+- [Staff of Hale Magefire](https://gblaku.github.io/wow-forever-kb/ai/item/13000.md) · Two-Hand Staff · req 57
+- [Staff of Horrors](https://gblaku.github.io/wow-forever-kb/ai/item/880.md) · Two-Hand Staff · req 18
+- [Staff of Jordan](https://gblaku.github.io/wow-forever-kb/ai/item/873.md) · Two-Hand Staff · req 35
+- [Staff of Lore](https://gblaku.github.io/wow-forever-kb/ai/item/10826.md) · Two-Hand Staff · req -
+- [Staff of Metanoia](https://gblaku.github.io/wow-forever-kb/ai/item/22394.md) · Two-Hand Staff · req 57
+- [Staff of Nobles](https://gblaku.github.io/wow-forever-kb/ai/item/3902.md) · Two-Hand Staff · req 13
+- [Staff of Noh'Orahil](https://gblaku.github.io/wow-forever-kb/ai/item/15105.md) · Two-Hand Staff · req -
+- [Staff of Ohk'zi](https://gblaku.github.io/wow-forever-kb/ai/item/254692.md) · Non-equippable Quest · req -
+- [Staff of Orgrimmar](https://gblaku.github.io/wow-forever-kb/ai/item/15444.md) · Two-Hand Staff · req -
+- [Staff of Prehistoria](https://gblaku.github.io/wow-forever-kb/ai/item/7733.md) · Non-equippable Quest · req -
+- [Staff of Protection](https://gblaku.github.io/wow-forever-kb/ai/item/12252.md) · Two-Hand Staff · req 34
+- [Staff of Rampant Growth](https://gblaku.github.io/wow-forever-kb/ai/item/20581.md) · Two-Hand Staff · req 60
+- [Staff of Revelations](https://gblaku.github.io/wow-forever-kb/ai/item/271797.md) · Two-Hand Staff · req 35
+- [Staff of Soran'ruk](https://gblaku.github.io/wow-forever-kb/ai/item/15109.md) · Two-Hand Staff · req -
+- [Staff of the Blessed Seer](https://gblaku.github.io/wow-forever-kb/ai/item/2271.md) · Two-Hand Staff · req 18
+- [Staff of the Deeproar](https://gblaku.github.io/wow-forever-kb/ai/item/275291.md) · Two-Hand Staff · req -
+- [Staff of the Friar](https://gblaku.github.io/wow-forever-kb/ai/item/3415.md) · Two-Hand Staff · req 19
+- [Staff of the Mountain](https://gblaku.github.io/wow-forever-kb/ai/item/267079.md) · Non-equippable Quest · req -
+- [Staff of the Purifier](https://gblaku.github.io/wow-forever-kb/ai/item/5613.md) · Two-Hand Staff · req -
+- [Staff of the Qiraji Prophets](https://gblaku.github.io/wow-forever-kb/ai/item/21128.md) · Two-Hand Staff · req 60
+- [Staff of the Ruins](https://gblaku.github.io/wow-forever-kb/ai/item/21452.md) · Two-Hand Staff · req 60
+- [Staff of the Shade](https://gblaku.github.io/wow-forever-kb/ai/item/2549.md) · Two-Hand Staff · req 22
+- [Staff of the Shadow Flame](https://gblaku.github.io/wow-forever-kb/ai/item/19356.md) · Two-Hand Staff · req 60
+- [Staff of Westfall](https://gblaku.github.io/wow-forever-kb/ai/item/2042.md) · Two-Hand Staff · req -
+- [Stag Lord's Bauble](https://gblaku.github.io/wow-forever-kb/ai/item/277973.md) · Non-equippable Quest · req -
+- [Stag Meat](https://gblaku.github.io/wow-forever-kb/ai/item/5471.md) · Non-equippable Cooking · req -
+- [Staghide Drape](https://gblaku.github.io/wow-forever-kb/ai/item/274035.md) · Back Cloth · req -
+- [Stained Ritual Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/257332.md) · One-Hand Dagger · req -
+- [Stalker Claws](https://gblaku.github.io/wow-forever-kb/ai/item/4801.md) · Non-equippable Quest · req -
+- [Stalker's Harness](https://gblaku.github.io/wow-forever-kb/ai/item/6142.md) · Shirt Miscellaneous · req -
+- [Stalker's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252521.md) · Waist Leather · req 30
+- [Stalker's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252526.md) · Hands Leather · req 35
+- [Stalker's Mail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252588.md) · Waist Mail · req 50
+- [Stalker's Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252562.md) · Feet Mail · req 40
+- [Stalker's Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252570.md) · Wrist Mail · req 45
+- [Stalker's Mail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252584.md) · Hands Mail · req 50
+- [Stalker's Mail Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/252576.md) · Feet Mail · req 47
+- [Stalker's Mail Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252566.md) · Shoulder Mail · req 42
+- [Stalker's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/6141.md) · Legs Cloth · req 1
+- [Stalker's Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/6143.md) · Feet Cloth · req 1
+- [Stalking Pants](https://gblaku.github.io/wow-forever-kb/ai/item/4831.md) · Legs Leather · req 21
+- [Stalvan's Reaper](https://gblaku.github.io/wow-forever-kb/ai/item/934.md) · One-Hand One-Handed Axe · req 32
+- [Stalwart Clutch](https://gblaku.github.io/wow-forever-kb/ai/item/12115.md) · Waist Plate · req -
+- [Stalwart Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250599.md) · Head Plate · req 56
+- [Stamped Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/3457.md) · Legs Cloth · req -
+- [Standard Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/1818.md) · Two-Hand Two-Handed Sword · req 19
+- [Standard Issue Flare Gun](https://gblaku.github.io/wow-forever-kb/ai/item/10444.md) · Non-equippable Quest · req 1
+- [Standard Issue Shield](https://gblaku.github.io/wow-forever-kb/ai/item/4263.md) · Shield Shield · req 5
+- [Standard Scope](https://gblaku.github.io/wow-forever-kb/ai/item/4406.md) · Non-equippable Device · req 10
+- [Star Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4329.md) · Waist Cloth · req 35
+- [Star Lotus](https://gblaku.github.io/wow-forever-kb/ai/item/219454.md) · Non-equippable Junk · req -
+- [Star of Mystaria](https://gblaku.github.io/wow-forever-kb/ai/item/12103.md) · Neck Miscellaneous · req 58
+- [Star of Xil'yeh](https://gblaku.github.io/wow-forever-kb/ai/item/4642.md) · Held In Off-hand Miscellaneous · req 1
+- [Star of Xil'yeh](https://gblaku.github.io/wow-forever-kb/ai/item/4646.md) · Non-equippable Quest · req -
+- [Star Ruby](https://gblaku.github.io/wow-forever-kb/ai/item/7910.md) · Non-equippable Other · req -
+- [Star Wood](https://gblaku.github.io/wow-forever-kb/ai/item/11291.md) · Non-equippable Other · req -
+- [Star-Touched Dragonegg](https://gblaku.github.io/wow-forever-kb/ai/item/219488.md) · Non-equippable Quest · req -
+- [Starbreeze Village Relic](https://gblaku.github.io/wow-forever-kb/ai/item/22227.md) · Non-equippable Quest · req -
+- [Stardust Band](https://gblaku.github.io/wow-forever-kb/ai/item/12055.md) · Finger Miscellaneous · req 47
+- [Starfaller](https://gblaku.github.io/wow-forever-kb/ai/item/13063.md) · Ranged Wand · req 29
+- [Starfire Tiara](https://gblaku.github.io/wow-forever-kb/ai/item/12604.md) · Head Cloth · req 55
+- [Stargazer Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9660.md) · Back Cloth · req -
+- [Starshell](https://gblaku.github.io/wow-forever-kb/ai/item/219487.md) · Non-equippable Junk · req -
+- [Starsight Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/12988.md) · Chest Leather · req 17
+- [Starsilver Ore](https://gblaku.github.io/wow-forever-kb/ai/item/219486.md) · Non-equippable Junk · req -
+- [Staunch Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/4569.md) · Main Hand One-Handed Mace · req 9
+- [Stave of Equinex](https://gblaku.github.io/wow-forever-kb/ai/item/9306.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,60 @@
+# Item names starting with PU
+
+Name · slot/type · required level
+
+- [Pugilist Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4438.md) · Wrist Mail · req 25
+- [Puissant Cape](https://gblaku.github.io/wow-forever-kb/ai/item/18541.md) · Back Cloth · req 60
+- [Puk's Friendship Bracelet](https://gblaku.github.io/wow-forever-kb/ai/item/281271.md) · Wrist Leather · req -
+- [Pulsating Crystalline Shard](https://gblaku.github.io/wow-forever-kb/ai/item/4743.md) · Neck Miscellaneous · req -
+- [Pulsating Eye](https://gblaku.github.io/wow-forever-kb/ai/item/223330.md) · Non-equippable Quest · req -
+- [Pulsating Eye](https://gblaku.github.io/wow-forever-kb/ai/item/223331.md) · Non-equippable Quest · req -
+- [Pulsating Hydra Heart](https://gblaku.github.io/wow-forever-kb/ai/item/5183.md) · Held In Off-hand Miscellaneous · req 15
+- [Pulsing Blue Shard](https://gblaku.github.io/wow-forever-kb/ai/item/3911.md) · Non-equippable Quest · req -
+- [Pumice Chunk](https://gblaku.github.io/wow-forever-kb/ai/item/229056.md) · Non-equippable Junk · req -
+- [Pumpkin Bag](https://gblaku.github.io/wow-forever-kb/ai/item/20400.md) · Bag Bag · req -
+- [Punchy's Punchers](https://gblaku.github.io/wow-forever-kb/ai/item/275669.md) · Hands Leather · req -
+- [Punctured Dew Gland](https://gblaku.github.io/wow-forever-kb/ai/item/8429.md) · Non-equippable Junk · req -
+- [Punctured Voodoo Doll](https://gblaku.github.io/wow-forever-kb/ai/item/19813.md) · Non-equippable Quest · req -
+- [Punctured Voodoo Doll](https://gblaku.github.io/wow-forever-kb/ai/item/19814.md) · Non-equippable Quest · req -
+- [Punctured Voodoo Doll](https://gblaku.github.io/wow-forever-kb/ai/item/19815.md) · Non-equippable Quest · req -
+- [Punctured Voodoo Doll](https://gblaku.github.io/wow-forever-kb/ai/item/19816.md) · Non-equippable Quest · req -
+- [Punctured Voodoo Doll](https://gblaku.github.io/wow-forever-kb/ai/item/19817.md) · Non-equippable Quest · req -
+- [Punctured Voodoo Doll](https://gblaku.github.io/wow-forever-kb/ai/item/19818.md) · Non-equippable Quest · req -
+- [Punctured Voodoo Doll](https://gblaku.github.io/wow-forever-kb/ai/item/19819.md) · Non-equippable Quest · req -
+- [Punctured Voodoo Doll](https://gblaku.github.io/wow-forever-kb/ai/item/19820.md) · Non-equippable Quest · req -
+- [Punctured Voodoo Doll](https://gblaku.github.io/wow-forever-kb/ai/item/19821.md) · Non-equippable Quest · req -
+- [Pungent Skycheddar](https://gblaku.github.io/wow-forever-kb/ai/item/252030.md) · Non-equippable Food & Drink · req 5
+- [Pupellyverbos Port](https://gblaku.github.io/wow-forever-kb/ai/item/3900.md) · Non-equippable Quest · req -
+- [Pure Elementium Band](https://gblaku.github.io/wow-forever-kb/ai/item/19382.md) · Finger Miscellaneous · req 60
+- [Pure Hearts](https://gblaku.github.io/wow-forever-kb/ai/item/6286.md) · Non-equippable Quest · req -
+- [Pure Soul Shard](https://gblaku.github.io/wow-forever-kb/ai/item/205020.md) · Non-equippable Junk · req -
+- [Pure Un'Goro Sample](https://gblaku.github.io/wow-forever-kb/ai/item/12236.md) · Non-equippable Quest · req -
+- [Purification Potion](https://gblaku.github.io/wow-forever-kb/ai/item/13462.md) · Non-equippable Potions · req 47
+- [Purification Potion](https://gblaku.github.io/wow-forever-kb/ai/item/223912.md) · Non-equippable Other · req 25
+- [Purified Gnarlybark Staff](https://gblaku.github.io/wow-forever-kb/ai/item/275648.md) · Two-Hand Staff · req -
+- [Purified Kor Gem](https://gblaku.github.io/wow-forever-kb/ai/item/7083.md) · Non-equippable Quest · req -
+- [Purified Kor Gem](https://gblaku.github.io/wow-forever-kb/ai/item/272448.md) · Non-equippable Quest · req -
+- [Purified Moonwell Water](https://gblaku.github.io/wow-forever-kb/ai/item/12906.md) · Non-equippable Quest · req -
+- [Purple Dinner Suit](https://gblaku.github.io/wow-forever-kb/ai/item/22282.md) · Chest Miscellaneous · req -
+- [Purple Dye](https://gblaku.github.io/wow-forever-kb/ai/item/4342.md) · Non-equippable Other · req -
+- [Purple Hakkari Bijou](https://gblaku.github.io/wow-forever-kb/ai/item/19712.md) · Non-equippable Quest · req 58
+- [Purple Lotus](https://gblaku.github.io/wow-forever-kb/ai/item/8831.md) · Non-equippable Herb · req -
+- [Purple Mechanostrider](https://gblaku.github.io/wow-forever-kb/ai/item/13323.md) · Non-equippable Mount · req 40
+- [Purple Ribboned Holiday Gift](https://gblaku.github.io/wow-forever-kb/ai/item/17308.md) · Non-equippable Other · req -
+- [Purple Ribboned Wrapping Paper](https://gblaku.github.io/wow-forever-kb/ai/item/17307.md) · Non-equippable Other · req -
+- [Purple Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21575.md) · Non-equippable Holiday · req -
+- [Purple Skeletal Horse](https://gblaku.github.io/wow-forever-kb/ai/item/265840.md) · Non-equippable Mount · req 60
+- [Purple Skeletal Warhorse](https://gblaku.github.io/wow-forever-kb/ai/item/18791.md) · Non-equippable Mount · req 60
+- [Pursuer's Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227366.md) · Non-equippable Junk · req -
+- [Pursuer's Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227341.md) · Non-equippable Junk · req -
+- [Pursuer's Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227388.md) · Non-equippable Junk · req -
+- [Purveyor of Light](https://gblaku.github.io/wow-forever-kb/ai/item/250217.md) · One-Hand One-Handed Axe · req 1
+- [Putrescent Bear Organs](https://gblaku.github.io/wow-forever-kb/ai/item/277958.md) · Non-equippable Quest · req -
+- [Putrescent Wolf Organs](https://gblaku.github.io/wow-forever-kb/ai/item/277959.md) · Non-equippable Quest · req -
+- [Putrid Bile Duct](https://gblaku.github.io/wow-forever-kb/ai/item/20024.md) · Non-equippable Quest · req -
+- [Putrid Claw](https://gblaku.github.io/wow-forever-kb/ai/item/2855.md) · Non-equippable Quest · req -
+- [Putrid Vine](https://gblaku.github.io/wow-forever-kb/ai/item/22444.md) · Non-equippable Junk · req -
+- [Putrid Wooden Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/3262.md) · Main Hand One-Handed Mace · req 1
+- [Puzzle Box](https://gblaku.github.io/wow-forever-kb/ai/item/227937.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

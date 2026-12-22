@@ -1,0 +1,87 @@
+# Item names starting with BAR
+
+Name · slot/type · required level
+
+- [Barb of the Sand Reaver](https://gblaku.github.io/wow-forever-kb/ai/item/21635.md) · Two-Hand Polearm · req 60
+- [Barbarian War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3201.md) · Two-Hand Two-Handed Axe · req 23
+- [Barbaric Battle Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3195.md) · Two-Hand Two-Handed Axe · req 13
+- [Barbaric Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4264.md) · Waist Leather · req 35
+- [Barbaric Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/18948.md) · Wrist Leather · req 27
+- [Barbaric Cloth Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4687.md) · Waist Cloth · req 9
+- [Barbaric Cloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3307.md) · Feet Cloth · req 10
+- [Barbaric Cloth Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3644.md) · Wrist Cloth · req 7
+- [Barbaric Cloth Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4686.md) · Back Cloth · req 7
+- [Barbaric Cloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3308.md) · Hands Cloth · req 10
+- [Barbaric Cloth Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6531.md) · Chest Cloth · req 13
+- [Barbaric Cloth Vest](https://gblaku.github.io/wow-forever-kb/ai/item/3310.md) · Chest Cloth · req 13
+- [Barbaric Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4254.md) · Hands Leather · req 25
+- [Barbaric Harness](https://gblaku.github.io/wow-forever-kb/ai/item/5739.md) · Chest Leather · req 33
+- [Barbaric Iron Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7916.md) · Feet Mail · req 31
+- [Barbaric Iron Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/7914.md) · Chest Mail · req 27
+- [Barbaric Iron Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7917.md) · Hands Mail · req 32
+- [Barbaric Iron Helm](https://gblaku.github.io/wow-forever-kb/ai/item/7915.md) · Head Mail · req 30
+- [Barbaric Iron Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7913.md) · Shoulder Mail · req 27
+- [Barbaric Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/11345.md) · Legs Leather · req 29
+- [Barbaric Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/5963.md) · Legs Leather · req 29
+- [Barbaric Linen Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2578.md) · Chest Cloth · req 9
+- [Barbaric Loincloth](https://gblaku.github.io/wow-forever-kb/ai/item/3309.md) · Legs Cloth · req 11
+- [Barbaric Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/5964.md) · Shoulder Leather · req 30
+- [Barbarous Blade](https://gblaku.github.io/wow-forever-kb/ai/item/18520.md) · Two-Hand Two-Handed Sword · req 58
+- [Barbecued Buzzard Wing](https://gblaku.github.io/wow-forever-kb/ai/item/4457.md) · Non-equippable Food & Drink · req 25
+- [Barbed Choker](https://gblaku.github.io/wow-forever-kb/ai/item/21664.md) · Neck Miscellaneous · req 60
+- [Barbed Club](https://gblaku.github.io/wow-forever-kb/ai/item/15222.md) · Main Hand One-Handed Mace · req 14
+- [Barbed Thorn Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/18289.md) · Neck Miscellaneous · req 51
+- [Bard's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/6558.md) · Waist Leather · req 10
+- [Bard's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6557.md) · Feet Leather · req 11
+- [Bard's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6556.md) · Wrist Leather · req 10
+- [Bard's Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/6559.md) · Shield Shield · req 11
+- [Bard's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6555.md) · Back Cloth · req 9
+- [Bard's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/6554.md) · Hands Leather · req 12
+- [Bard's Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/6553.md) · Legs Leather · req 13
+- [Bard's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/6552.md) · Chest Leather · req 14
+- [Barely Legible Journal Entry, Page I](https://gblaku.github.io/wow-forever-kb/ai/item/260348.md) · Non-equippable Junk · req 1
+- [Barely Legible Journal Entry, Page II](https://gblaku.github.io/wow-forever-kb/ai/item/260349.md) · Non-equippable Junk · req 1
+- [Barely Legible Journal Entry, Page III](https://gblaku.github.io/wow-forever-kb/ai/item/260350.md) · Non-equippable Junk · req 1
+- [Barely Legible Journal Entry, Page IV](https://gblaku.github.io/wow-forever-kb/ai/item/260351.md) · Non-equippable Junk · req 1
+- [Barely Legible Journal Entry, Page IX](https://gblaku.github.io/wow-forever-kb/ai/item/260357.md) · Non-equippable Junk · req 1
+- [Barely Legible Journal Entry, Page V](https://gblaku.github.io/wow-forever-kb/ai/item/260352.md) · Non-equippable Junk · req 1
+- [Barely Legible Journal Entry, Page VI](https://gblaku.github.io/wow-forever-kb/ai/item/260353.md) · Non-equippable Junk · req 1
+- [Barely Legible Journal Entry, Page VII](https://gblaku.github.io/wow-forever-kb/ai/item/260354.md) · Non-equippable Junk · req 1
+- [Barely Legible Journal Entry, Page VIII](https://gblaku.github.io/wow-forever-kb/ai/item/260356.md) · Non-equippable Junk · req 1
+- [Barely Legible Journal Entry, Page X](https://gblaku.github.io/wow-forever-kb/ai/item/260358.md) · Non-equippable Junk · req 1
+- [Bark Iron Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/11889.md) · Shoulder Plate · req -
+- [Barkeeper's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/5343.md) · Back Cloth · req -
+- [Barkmail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9599.md) · Legs Mail · req -
+- [Barkmail Vest](https://gblaku.github.io/wow-forever-kb/ai/item/10656.md) · Chest Mail · req -
+- [Barkshell Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/5316.md) · Chest Leather · req -
+- [Barkskin Baubles](https://gblaku.github.io/wow-forever-kb/ai/item/274417.md) · Held In Off-hand Miscellaneous · req 53
+- [Barkskin Purification Tonic](https://gblaku.github.io/wow-forever-kb/ai/item/268677.md) · Non-equippable Quest · req 1
+- [Barkskin Purification Tonic](https://gblaku.github.io/wow-forever-kb/ai/item/274373.md) · Non-equippable Quest · req -
+- [Barkskin Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/262801.md) · Bag Bag · req -
+- [Barkskin Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/275293.md) · Main Hand One-Handed Mace · req -
+- [Barkwoven Belt](https://gblaku.github.io/wow-forever-kb/ai/item/260179.md) · Waist Leather · req -
+- [Barman Shanker](https://gblaku.github.io/wow-forever-kb/ai/item/12791.md) · Main Hand Dagger · req 50
+- [Barnacle Encrusted Blade](https://gblaku.github.io/wow-forever-kb/ai/item/268052.md) · Non-equippable Quest · req 1
+- [Baron Charr's Sceptre](https://gblaku.github.io/wow-forever-kb/ai/item/18671.md) · Main Hand One-Handed Mace · req 54
+- [Baron Longshore's Head](https://gblaku.github.io/wow-forever-kb/ai/item/5084.md) · Non-equippable Quest · req -
+- [Baron's Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/6323.md) · Main Hand One-Handed Mace · req 20
+- [Baroque Apron](https://gblaku.github.io/wow-forever-kb/ai/item/6801.md) · Chest Cloth · req -
+- [Barov Peasant Caller](https://gblaku.github.io/wow-forever-kb/ai/item/14022.md) · Trinket Miscellaneous · req -
+- [Barov Peasant Caller](https://gblaku.github.io/wow-forever-kb/ai/item/14023.md) · Trinket Miscellaneous · req -
+- [Barovian Family Sword](https://gblaku.github.io/wow-forever-kb/ai/item/14541.md) · Two-Hand Two-Handed Sword · req 56
+- [Barrage Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/18721.md) · Waist Mail · req 56
+- [Barrage Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/21699.md) · Shoulder Mail · req 60
+- [Barrel of Barleybrew Scalder](https://gblaku.github.io/wow-forever-kb/ai/item/2548.md) · Non-equippable Quest · req -
+- [Barrel of Plagueland Termites](https://gblaku.github.io/wow-forever-kb/ai/item/15044.md) · Non-equippable Quest · req -
+- [Barrel of Shimmer Stout](https://gblaku.github.io/wow-forever-kb/ai/item/3085.md) · Non-equippable Quest · req -
+- [Barrel of Thunder Ale](https://gblaku.github.io/wow-forever-kb/ai/item/2666.md) · Non-equippable Quest · req -
+- [Barreling Reaper](https://gblaku.github.io/wow-forever-kb/ai/item/6194.md) · Main Hand One-Handed Axe · req -
+- [Barrens Basher](https://gblaku.github.io/wow-forever-kb/ai/item/274744.md) · Main Hand One-Handed Mace · req 20
+- [Barrens Headband](https://gblaku.github.io/wow-forever-kb/ai/item/274021.md) · Head Cosmetic · req 1
+- [Barrens Operations Best Practices](https://gblaku.github.io/wow-forever-kb/ai/item/281036.md) · Non-equippable Quest · req 1
+- [Barrier Shield](https://gblaku.github.io/wow-forever-kb/ai/item/18499.md) · Shield Shield · req 57
+- [Barrow Key](https://gblaku.github.io/wow-forever-kb/ai/item/5691.md) · Non-equippable Quest · req -
+- [Bartleby's Mug](https://gblaku.github.io/wow-forever-kb/ai/item/6781.md) · Non-equippable Other · req -
+- [Barton's Scouting Report](https://gblaku.github.io/wow-forever-kb/ai/item/275482.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

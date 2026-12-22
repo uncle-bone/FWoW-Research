@@ -1,0 +1,98 @@
+# Item names starting with BRA
+
+Name · slot/type · required level
+
+- [Braced Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/6784.md) · Hands Leather · req -
+- [Bracelets of Royal Redemption](https://gblaku.github.io/wow-forever-kb/ai/item/21604.md) · Wrist Cloth · req 60
+- [Bracelets of Wrath](https://gblaku.github.io/wow-forever-kb/ai/item/16959.md) · Wrist Plate · req 60
+- [Bracers of Arcane Accuracy](https://gblaku.github.io/wow-forever-kb/ai/item/19374.md) · Wrist Cloth · req 60
+- [Bracers of Brutality](https://gblaku.github.io/wow-forever-kb/ai/item/21457.md) · Wrist Plate · req 60
+- [Bracers of Earth Binding](https://gblaku.github.io/wow-forever-kb/ai/item/3715.md) · Non-equippable Quest · req -
+- [Bracers of Eternal Reckoning](https://gblaku.github.io/wow-forever-kb/ai/item/21584.md) · Wrist Mail · req 60
+- [Bracers of Heroism](https://gblaku.github.io/wow-forever-kb/ai/item/21996.md) · Wrist Plate · req -
+- [Bracers of Hope](https://gblaku.github.io/wow-forever-kb/ai/item/22667.md) · Wrist Cloth · req -
+- [Bracers of Mending](https://gblaku.github.io/wow-forever-kb/ai/item/23129.md) · Wrist Cloth · req 57
+- [Bracers of Might](https://gblaku.github.io/wow-forever-kb/ai/item/16861.md) · Wrist Plate · req 60
+- [Bracers of Prosperity](https://gblaku.github.io/wow-forever-kb/ai/item/18525.md) · Wrist Leather · req 58
+- [Bracers of Qiraji Command](https://gblaku.github.io/wow-forever-kb/ai/item/21496.md) · Wrist Cloth · req 60
+- [Bracers of Rock Binding](https://gblaku.github.io/wow-forever-kb/ai/item/4628.md) · Non-equippable Quest · req -
+- [Bracers of Subterfuge](https://gblaku.github.io/wow-forever-kb/ai/item/22668.md) · Wrist Leather · req -
+- [Bracers of Ten Storms](https://gblaku.github.io/wow-forever-kb/ai/item/16943.md) · Wrist Mail · req 60
+- [Bracers of the Eclipse](https://gblaku.github.io/wow-forever-kb/ai/item/18375.md) · Wrist Leather · req 57
+- [Bracers of the Fallen Son](https://gblaku.github.io/wow-forever-kb/ai/item/21594.md) · Wrist Leather · req 60
+- [Bracers of the People's Militia](https://gblaku.github.io/wow-forever-kb/ai/item/710.md) · Wrist Cloth · req -
+- [Bracers of the Stone Princess](https://gblaku.github.io/wow-forever-kb/ai/item/17714.md) · Wrist Mail · req 49
+- [Bracers of Undead Cleansing](https://gblaku.github.io/wow-forever-kb/ai/item/23091.md) · Wrist Cloth · req 58
+- [Bracers of Undead Slaying](https://gblaku.github.io/wow-forever-kb/ai/item/23090.md) · Wrist Plate · req 58
+- [Bracers of Valor](https://gblaku.github.io/wow-forever-kb/ai/item/16735.md) · Wrist Plate · req 52
+- [Bracesteel Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15588.md) · Waist Mail · req -
+- [Brackclaw](https://gblaku.github.io/wow-forever-kb/ai/item/2235.md) · One-Hand Dagger · req 14
+- [Brackwater Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3302.md) · Feet Mail · req 10
+- [Brackwater Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3303.md) · Wrist Mail · req 7
+- [Brackwater Chain Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/14700.md) · Wrist Mail · req 7
+- [Brackwater Chain Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14701.md) · Back Cloth · req 8
+- [Brackwater Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/14702.md) · Waist Mail · req 9
+- [Brackwater Chain Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/14699.md) · Feet Mail · req 10
+- [Brackwater Chain Handgrips](https://gblaku.github.io/wow-forever-kb/ai/item/14703.md) · Hands Mail · req 9
+- [Brackwater Chain Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/14704.md) · Legs Mail · req 11
+- [Brackwater Chain Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14705.md) · Shield Shield · req 11
+- [Brackwater Chain Surcoat](https://gblaku.github.io/wow-forever-kb/ai/item/14698.md) · Chest Mail · req 13
+- [Brackwater Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4680.md) · Back Cloth · req 8
+- [Brackwater Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/3304.md) · Hands Mail · req 9
+- [Brackwater Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/4681.md) · Waist Mail · req 9
+- [Brackwater Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/3305.md) · Legs Mail · req 11
+- [Brackwater Shield](https://gblaku.github.io/wow-forever-kb/ai/item/3654.md) · Shield Shield · req 9
+- [Brackwater Vest](https://gblaku.github.io/wow-forever-kb/ai/item/3306.md) · Chest Mail · req 13
+- [Braidfur Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16873.md) · Hands Leather · req -
+- [Brain Hacker](https://gblaku.github.io/wow-forever-kb/ai/item/1263.md) · Two-Hand Two-Handed Axe · req 55
+- [Braincage](https://gblaku.github.io/wow-forever-kb/ai/item/12549.md) · Head Mail · req 47
+- [Brainlash](https://gblaku.github.io/wow-forever-kb/ai/item/6440.md) · Finger Miscellaneous · req 43
+- [Bramblebark Barrier](https://gblaku.github.io/wow-forever-kb/ai/item/275649.md) · Shield Shield · req -
+- [Bramblesnap's Panacea](https://gblaku.github.io/wow-forever-kb/ai/item/235510.md) · Non-equippable Quest · req 1
+- [Brambleweed Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/5422.md) · Legs Leather · req 15
+- [Bramblewood Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22761.md) · Waist Leather · req 60
+- [Bramblewood Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22760.md) · Feet Leather · req 60
+- [Bramblewood Helm](https://gblaku.github.io/wow-forever-kb/ai/item/22759.md) · Head Leather · req 60
+- [Branch of Cenarius](https://gblaku.github.io/wow-forever-kb/ai/item/5461.md) · Non-equippable Quest · req -
+- [Branchclaw Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/17770.md) · Hands Plate · req -
+- [Branded Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/19508.md) · Wrist Leather · req 36
+- [Branding Rod](https://gblaku.github.io/wow-forever-kb/ai/item/5356.md) · Ranged Wand · req -
+- [Brann Bronzebeard's Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286284.md) · Non-equippable Junk · req -
+- [Brann Bronzebeard's Lost Letter](https://gblaku.github.io/wow-forever-kb/ai/item/20460.md) · Non-equippable Junk · req 58
+- [Brann Bronzebeard's Lost Letter](https://gblaku.github.io/wow-forever-kb/ai/item/20461.md) · Non-equippable Junk · req 58
+- [Brann's Trusty Pick](https://gblaku.github.io/wow-forever-kb/ai/item/20723.md) · Main Hand One-Handed Axe · req -
+- [Brantwood Sash](https://gblaku.github.io/wow-forever-kb/ai/item/15707.md) · Waist Cloth · req -
+- [Brashclaw's Chopper](https://gblaku.github.io/wow-forever-kb/ai/item/2203.md) · Two-Hand Two-Handed Axe · req 14
+- [Brashclaw's Skewer](https://gblaku.github.io/wow-forever-kb/ai/item/2204.md) · Two-Hand Two-Handed Sword · req 12
+- [Brass Collar](https://gblaku.github.io/wow-forever-kb/ai/item/1006.md) · Non-equippable Quest · req -
+- [Brass Knuckles](https://gblaku.github.io/wow-forever-kb/ai/item/250602.md) · One-Hand Fist Weapon · req 16
+- [Brass Scale Pants](https://gblaku.github.io/wow-forever-kb/ai/item/5941.md) · Legs Mail · req -
+- [Brass-Banded Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/257331.md) · Wrist Mail · req -
+- [Brass-fitted Flam-Tamp Flange](https://gblaku.github.io/wow-forever-kb/ai/item/226699.md) · Non-equippable Quest · req -
+- [Brass-studded Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1182.md) · Wrist Mail · req -
+- [Brave's Axe](https://gblaku.github.io/wow-forever-kb/ai/item/5777.md) · Two-Hand Two-Handed Axe · req -
+- [Brawler Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/720.md) · Hands Leather · req 23
+- [Brawler's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/140.md) · Feet Cloth · req -
+- [Brawler's Harness](https://gblaku.github.io/wow-forever-kb/ai/item/6125.md) · Shirt Miscellaneous · req -
+- [Brawler's Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/252490.md) · Chest Leather · req 15
+- [Brawler's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252428.md) · Waist Leather · req 12
+- [Brawler's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252439.md) · Feet Leather · req 17
+- [Brawler's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252494.md) · Hands Leather · req 15
+- [Brawler's Leather Helm](https://gblaku.github.io/wow-forever-kb/ai/item/252512.md) · Head Leather · req 25
+- [Brawler's Leather Hood](https://gblaku.github.io/wow-forever-kb/ai/item/252504.md) · Head Leather · req 20
+- [Brawler's Leather Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/252516.md) · Legs Leather · req 25
+- [Brawler's Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/252500.md) · Legs Leather · req 20
+- [Brawler's Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/252508.md) · Chest Leather · req 22
+- [Brawler's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/139.md) · Legs Cloth · req 1
+- [Brawnhide Armor](https://gblaku.github.io/wow-forever-kb/ai/item/15471.md) · Chest Leather · req -
+- [Brazecore Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/13179.md) · Wrist Mail · req 55
+- [Brazen Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/12051.md) · Hands Mail · req -
+- [Brazier of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/22049.md) · Non-equippable Quest · req -
+- [Brazier of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/22050.md) · Non-equippable Quest · req -
+- [Brazier of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/22051.md) · Non-equippable Quest · req -
+- [Brazier of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/22052.md) · Non-equippable Quest · req -
+- [Brazier of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/22056.md) · Non-equippable Quest · req -
+- [Brazier of Invocation](https://gblaku.github.io/wow-forever-kb/ai/item/22057.md) · Non-equippable Quest · req -
+- [Brazier of Invocation: User's Manual](https://gblaku.github.io/wow-forever-kb/ai/item/22344.md) · Non-equippable Junk · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

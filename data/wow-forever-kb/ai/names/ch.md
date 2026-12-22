@@ -1,0 +1,219 @@
+# Item names starting with CH
+
+Name · slot/type · required level
+
+- [Chained Essence of Eranikus](https://gblaku.github.io/wow-forever-kb/ai/item/10455.md) · Trinket Miscellaneous · req -
+- [Chainlink Towel](https://gblaku.github.io/wow-forever-kb/ai/item/9648.md) · Back Cloth · req -
+- [Chainmail Armor](https://gblaku.github.io/wow-forever-kb/ai/item/847.md) · Chest Mail · req 12
+- [Chainmail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1845.md) · Waist Mail · req 12
+- [Chainmail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/849.md) · Feet Mail · req 12
+- [Chainmail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1846.md) · Wrist Mail · req 12
+- [Chainmail Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/850.md) · Hands Mail · req 12
+- [Chainmail Pants](https://gblaku.github.io/wow-forever-kb/ai/item/848.md) · Legs Mail · req 12
+- [Chains of Hematus](https://gblaku.github.io/wow-forever-kb/ai/item/4645.md) · Non-equippable Quest · req -
+- [Chains of the Lich](https://gblaku.github.io/wow-forever-kb/ai/item/23125.md) · Neck Miscellaneous · req 55
+- [Chakuyak's Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/270302.md) · Non-equippable Quest · req 1
+- [Chambermaid Pillaclencher's Pillow](https://gblaku.github.io/wow-forever-kb/ai/item/18950.md) · Non-equippable Quest · req 45
+- [Champion's Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7538.md) · Chest Mail · req 43
+- [Champion's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7545.md) · Wrist Mail · req 40
+- [Champion's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/7544.md) · Back Cloth · req 39
+- [Champion's Chain Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/16526.md) · Head Mail · req 58
+- [Champion's Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/23251.md) · Head Mail · req 60
+- [Champion's Chain Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/16528.md) · Shoulder Mail · req 58
+- [Champion's Chain Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/23252.md) · Shoulder Mail · req 60
+- [Champion's Dragonhide Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/23253.md) · Head Leather · req 60
+- [Champion's Dragonhide Helm](https://gblaku.github.io/wow-forever-kb/ai/item/16503.md) · Head Leather · req 58
+- [Champion's Dragonhide Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/23254.md) · Shoulder Leather · req 60
+- [Champion's Dragonhide Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16501.md) · Shoulder Leather · req 58
+- [Champion's Dreadweave Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/23255.md) · Head Cloth · req 60
+- [Champion's Dreadweave Hood](https://gblaku.github.io/wow-forever-kb/ai/item/17570.md) · Head Cloth · req 58
+- [Champion's Dreadweave Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/17573.md) · Shoulder Cloth · req 58
+- [Champion's Dreadweave Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/23256.md) · Shoulder Cloth · req 60
+- [Champion's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/7541.md) · Hands Mail · req 41
+- [Champion's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/7546.md) · Waist Mail · req 41
+- [Champion's Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/7542.md) · Feet Mail · req 41
+- [Champion's Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/7540.md) · Head Mail · req 42
+- [Champion's Leather Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/16506.md) · Head Leather · req 58
+- [Champion's Leather Helm](https://gblaku.github.io/wow-forever-kb/ai/item/23257.md) · Head Leather · req 60
+- [Champion's Leather Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/16507.md) · Shoulder Leather · req 58
+- [Champion's Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/23258.md) · Shoulder Leather · req 60
+- [Champion's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/7539.md) · Legs Mail · req 43
+- [Champion's Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/250598.md) · Legs Plate · req 56
+- [Champion's Mail Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/23259.md) · Head Mail · req 60
+- [Champion's Mail Helm](https://gblaku.github.io/wow-forever-kb/ai/item/16521.md) · Head Mail · req 58
+- [Champion's Mail Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/23260.md) · Shoulder Mail · req 60
+- [Champion's Mail Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/16524.md) · Shoulder Mail · req 58
+- [Champion's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/7543.md) · Shoulder Mail · req 42
+- [Champion's Plate Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/16514.md) · Head Plate · req 58
+- [Champion's Plate Helm](https://gblaku.github.io/wow-forever-kb/ai/item/23244.md) · Head Plate · req 60
+- [Champion's Plate Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/16516.md) · Shoulder Plate · req 58
+- [Champion's Plate Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/23243.md) · Shoulder Plate · req 60
+- [Champion's Satin Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/17610.md) · Head Cloth · req 58
+- [Champion's Satin Hood](https://gblaku.github.io/wow-forever-kb/ai/item/23261.md) · Head Cloth · req 60
+- [Champion's Satin Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/23262.md) · Shoulder Cloth · req 60
+- [Champion's Satin Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/17613.md) · Shoulder Cloth · req 58
+- [Champion's Silk Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/23263.md) · Head Cloth · req 60
+- [Champion's Silk Hood](https://gblaku.github.io/wow-forever-kb/ai/item/16489.md) · Head Cloth · req 58
+- [Champion's Silk Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/23264.md) · Shoulder Cloth · req 60
+- [Champion's Silk Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/16492.md) · Shoulder Cloth · req 58
+- [Champion's Wall Shield](https://gblaku.github.io/wow-forever-kb/ai/item/7536.md) · Shield Shield · req 43
+- [Chan's Imperial Robes](https://gblaku.github.io/wow-forever-kb/ai/item/17050.md) · Chest Cloth · req 47
+- [Changuk Smasher](https://gblaku.github.io/wow-forever-kb/ai/item/17055.md) · One-Hand One-Handed Mace · req 45
+- [Channeler's Head](https://gblaku.github.io/wow-forever-kb/ai/item/19881.md) · Non-equippable Quest · req -
+- [Channeler's Ring](https://gblaku.github.io/wow-forever-kb/ai/item/272406.md) · Finger Miscellaneous · req 60
+- [Channeler's Staff](https://gblaku.github.io/wow-forever-kb/ai/item/4437.md) · Two-Hand Staff · req 15
+- [Chanting Blade](https://gblaku.github.io/wow-forever-kb/ai/item/14151.md) · One-Hand Dagger · req 13
+- [Charged Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/271898.md) · Non-equippable Quest · req -
+- [Charged Gear](https://gblaku.github.io/wow-forever-kb/ai/item/9461.md) · Finger Miscellaneous · req 32
+- [Charged Lightning Rod](https://gblaku.github.io/wow-forever-kb/ai/item/11860.md) · Ranged Wand · req -
+- [Charged Mithril Battleaxe](https://gblaku.github.io/wow-forever-kb/ai/item/250612.md) · Two-Hand Two-Handed Axe · req 43
+- [Charged Rift Gem](https://gblaku.github.io/wow-forever-kb/ai/item/7249.md) · Non-equippable Quest · req -
+- [Charged Scale](https://gblaku.github.io/wow-forever-kb/ai/item/5125.md) · Non-equippable Junk · req -
+- [Charged Scale of Onyxia](https://gblaku.github.io/wow-forever-kb/ai/item/17968.md) · Non-equippable Other · req -
+- [Charged Scorpid Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252575.md) · Waist Mail · req 46
+- [Charged Scorpid Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252602.md) · Feet Mail · req 56
+- [Charged Scorpid Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252593.md) · Wrist Mail · req 51
+- [Charged Scorpid Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252596.md) · Hands Mail · req 51
+- [Charged Scorpid Helm](https://gblaku.github.io/wow-forever-kb/ai/item/252581.md) · Head Mail · req 48
+- [Charged Scorpid Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/252600.md) · Legs Mail · req 54
+- [Charged Scorpid Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252583.md) · Shoulder Mail · req 50
+- [Charged Scorpid Vest](https://gblaku.github.io/wow-forever-kb/ai/item/252598.md) · Chest Mail · req 52
+- [Charged Soulstone](https://gblaku.github.io/wow-forever-kb/ai/item/1199.md) · Non-equippable Other · req -
+- [Charged Stone](https://gblaku.github.io/wow-forever-kb/ai/item/251723.md) · Non-equippable Junk · req 1
+- [Charged Thunder Lizard Organ](https://gblaku.github.io/wow-forever-kb/ai/item/277665.md) · Non-equippable Quest · req -
+- [Charged Voidcore](https://gblaku.github.io/wow-forever-kb/ai/item/216636.md) · Non-equippable Quest · req -
+- [Charger's Armor](https://gblaku.github.io/wow-forever-kb/ai/item/15479.md) · Chest Mail · req 6
+- [Charger's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15472.md) · Waist Mail · req 4
+- [Charger's Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/15474.md) · Wrist Mail · req 3
+- [Charger's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15473.md) · Feet Mail · req 5
+- [Charger's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15475.md) · Back Cloth · req 3
+- [Charger's Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/15476.md) · Hands Mail · req 5
+- [Charger's Lost Soul](https://gblaku.github.io/wow-forever-kb/ai/item/18749.md) · Non-equippable Quest · req -
+- [Charger's Lost Soul](https://gblaku.github.io/wow-forever-kb/ai/item/276784.md) · Non-equippable Quest · req -
+- [Charger's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/15477.md) · Legs Mail · req 6
+- [Charger's Redeemed Soul](https://gblaku.github.io/wow-forever-kb/ai/item/18799.md) · Non-equippable Quest · req -
+- [Charger's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15478.md) · Shield Shield · req 3
+- [Charging Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/4937.md) · Shield Shield · req -
+- [Charla's Field Report](https://gblaku.github.io/wow-forever-kb/ai/item/219759.md) · Non-equippable Quest · req -
+- [Charm of the Shifting Sands](https://gblaku.github.io/wow-forever-kb/ai/item/21504.md) · Neck Miscellaneous · req 60
+- [Charred Horn](https://gblaku.github.io/wow-forever-kb/ai/item/6839.md) · Non-equippable Quest · req -
+- [Charred Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/19127.md) · Chest Leather · req -
+- [Charred Note](https://gblaku.github.io/wow-forever-kb/ai/item/205864.md) · Non-equippable Junk · req 1
+- [Charred Razormane Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5092.md) · Ranged Wand · req 18
+- [Charred Spell Notes](https://gblaku.github.io/wow-forever-kb/ai/item/225954.md) · Non-equippable Junk · req 1
+- [Charred Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5250.md) · Ranged Wand · req -
+- [Charred Wolf Meat](https://gblaku.github.io/wow-forever-kb/ai/item/2679.md) · Non-equippable Food & Drink · req 1
+- [Charstone Dirk](https://gblaku.github.io/wow-forever-kb/ai/item/17710.md) · Main Hand Dagger · req 49
+- [Chausses of Westfall](https://gblaku.github.io/wow-forever-kb/ai/item/6087.md) · Legs Mail · req -
+- [Cheap Beer](https://gblaku.github.io/wow-forever-kb/ai/item/19222.md) · Non-equippable Food & Drink · req -
+- [Cheap Blunderbuss](https://gblaku.github.io/wow-forever-kb/ai/item/2778.md) · Ranged Gun · req 8
+- [Chef's Hat](https://gblaku.github.io/wow-forever-kb/ai/item/268829.md) · Head Cosmetic · req 1
+- [Chef's Knife](https://gblaku.github.io/wow-forever-kb/ai/item/273636.md) · Non-equippable Other · req 35
+- [Chelonian Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/9638.md) · Wrist Mail · req -
+- [Chemist's Ring](https://gblaku.github.io/wow-forever-kb/ai/item/15702.md) · Finger Miscellaneous · req -
+- [Chemist's Smock](https://gblaku.github.io/wow-forever-kb/ai/item/15703.md) · Back Cloth · req -
+- [Chen's Empty Keg](https://gblaku.github.io/wow-forever-kb/ai/item/4926.md) · Non-equippable Quest · req 11
+- [Cherry Grog](https://gblaku.github.io/wow-forever-kb/ai/item/4600.md) · Non-equippable Food & Drink · req 25
+- [Chest of Containment Coffers](https://gblaku.github.io/wow-forever-kb/ai/item/7247.md) · Non-equippable Junk · req -
+- [Chest of Heroism](https://gblaku.github.io/wow-forever-kb/ai/item/226880.md) · Chest Plate · req -
+- [Chest of Spoils](https://gblaku.github.io/wow-forever-kb/ai/item/20602.md) · Non-equippable Junk · req -
+- [Chest of The Five Thunders](https://gblaku.github.io/wow-forever-kb/ai/item/227040.md) · Chest Mail · req -
+- [Chesterfall Musket](https://gblaku.github.io/wow-forever-kb/ai/item/7729.md) · Ranged Gun · req 28
+- [Chestguard of Undead Slaying](https://gblaku.github.io/wow-forever-kb/ai/item/23088.md) · Chest Mail · req 58
+- [Chestnut Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/17695.md) · Shoulder Cloth · req -
+- [Chestnut Mare Bridle](https://gblaku.github.io/wow-forever-kb/ai/item/5655.md) · Non-equippable Mount · req 40
+- [Chestplate of Kor](https://gblaku.github.io/wow-forever-kb/ai/item/6721.md) · Chest Mail · req -
+- [Chestplate of Tranquility](https://gblaku.github.io/wow-forever-kb/ai/item/18373.md) · Chest Leather · req 57
+- [Chew Toy](https://gblaku.github.io/wow-forever-kb/ai/item/5362.md) · Non-equippable Junk · req -
+- [Chewed Spell Notes](https://gblaku.github.io/wow-forever-kb/ai/item/208854.md) · Non-equippable Junk · req -
+- [Chicken Egg](https://gblaku.github.io/wow-forever-kb/ai/item/11110.md) · Non-equippable Pet · req -
+- [Chief Architect's Monocle](https://gblaku.github.io/wow-forever-kb/ai/item/11839.md) · Head Cloth · req 50
+- [Chief Brigadier Armor](https://gblaku.github.io/wow-forever-kb/ai/item/6411.md) · Chest Mail · req 36
+- [Chief Brigadier Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6412.md) · Feet Mail · req 34
+- [Chief Brigadier Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6413.md) · Wrist Mail · req 32
+- [Chief Brigadier Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4726.md) · Back Cloth · req 31
+- [Chief Brigadier Coif](https://gblaku.github.io/wow-forever-kb/ai/item/4078.md) · Head Mail · req 34
+- [Chief Brigadier Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/1988.md) · Hands Mail · req 33
+- [Chief Brigadier Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/4727.md) · Waist Mail · req 33
+- [Chief Brigadier Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4079.md) · Legs Mail · req 35
+- [Chief Brigadier Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/4725.md) · Shoulder Mail · req 35
+- [Chief Brigadier Shield](https://gblaku.github.io/wow-forever-kb/ai/item/4068.md) · Shield Shield · req 35
+- [Chief Sharptusk Thornmantle's Head](https://gblaku.github.io/wow-forever-kb/ai/item/10459.md) · Non-equippable Quest · req -
+- [Chieftain's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/9947.md) · Waist Leather · req 43
+- [Chieftain's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9948.md) · Feet Leather · req 44
+- [Chieftain's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9949.md) · Wrist Leather · req 43
+- [Chieftain's Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/9950.md) · Chest Leather · req 48
+- [Chieftain's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9951.md) · Back Cloth · req 42
+- [Chieftain's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9952.md) · Hands Leather · req 44
+- [Chieftain's Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/9953.md) · Head Leather · req 45
+- [Chieftain's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9954.md) · Legs Leather · req 46
+- [Chieftain's Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/9955.md) · Shoulder Leather · req 45
+- [Chilled Basilisk Haunch](https://gblaku.github.io/wow-forever-kb/ai/item/2476.md) · Non-equippable Quest · req -
+- [Chillhide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/13537.md) · Wrist Leather · req 55
+- [Chillnail Splinter](https://gblaku.github.io/wow-forever-kb/ai/item/10704.md) · Ranged Wand · req -
+- [Chillpike](https://gblaku.github.io/wow-forever-kb/ai/item/13148.md) · Two-Hand Polearm · req 56
+- [Chillsteel Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/11783.md) · Waist Mail · req 52
+- [Chillwind Chimaera Fur](https://gblaku.github.io/wow-forever-kb/ai/item/281241.md) · Non-equippable Quest · req -
+- [Chillwind E'ko](https://gblaku.github.io/wow-forever-kb/ai/item/12434.md) · Non-equippable Quest · req -
+- [Chillwind Meat](https://gblaku.github.io/wow-forever-kb/ai/item/12623.md) · Non-equippable Quest · req -
+- [Chilton Wand](https://gblaku.github.io/wow-forever-kb/ai/item/12468.md) · Ranged Wand · req 1
+- [Chimaera Wing Cape](https://gblaku.github.io/wow-forever-kb/ai/item/275711.md) · Back Cloth · req -
+- [Chimaeric Epiphany](https://gblaku.github.io/wow-forever-kb/ai/item/205942.md) · Non-equippable Other · req 1
+- [Chimaerok Tenderloin](https://gblaku.github.io/wow-forever-kb/ai/item/21024.md) · Non-equippable Cooking · req -
+- [Chimera Leather](https://gblaku.github.io/wow-forever-kb/ai/item/15423.md) · Non-equippable Leather · req -
+- [Chimeric Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15073.md) · Feet Leather · req 50
+- [Chimeric Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15074.md) · Hands Leather · req 48
+- [Chimeric Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15072.md) · Legs Leather · req 51
+- [Chimeric Vest](https://gblaku.github.io/wow-forever-kb/ai/item/15075.md) · Chest Leather · req 53
+- [Chipped Bear Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/3169.md) · Non-equippable Junk · req -
+- [Chipped Boar Tusk](https://gblaku.github.io/wow-forever-kb/ai/item/771.md) · Non-equippable Junk · req -
+- [Chipped Cirrusfly Stinger](https://gblaku.github.io/wow-forever-kb/ai/item/251927.md) · Non-equippable Junk · req -
+- [Chipped Claw](https://gblaku.github.io/wow-forever-kb/ai/item/7074.md) · Non-equippable Junk · req -
+- [Chipped Gorilla Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/4097.md) · Non-equippable Junk · req -
+- [Chipped Ogre Teeth](https://gblaku.github.io/wow-forever-kb/ai/item/15798.md) · Non-equippable Junk · req -
+- [Chipped Quarterstaff](https://gblaku.github.io/wow-forever-kb/ai/item/1813.md) · Two-Hand Staff · req 13
+- [Chipped Scale](https://gblaku.github.io/wow-forever-kb/ai/item/3168.md) · Non-equippable Junk · req -
+- [Chipped Ursera Bone](https://gblaku.github.io/wow-forever-kb/ai/item/263184.md) · Non-equippable Junk · req -
+- [Chiselbrand Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/12634.md) · Waist Mail · req 55
+- [Chitinous Plate Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/18739.md) · Legs Plate · req 56
+- [Chitinous Shoulderguards](https://gblaku.github.io/wow-forever-kb/ai/item/21474.md) · Shoulder Leather · req 60
+- [Chivalrous Signet](https://gblaku.github.io/wow-forever-kb/ai/item/20505.md) · Finger Miscellaneous · req -
+- [Chloromesh Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/17750.md) · Waist Cloth · req 46
+- [Cho'Rush's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/18484.md) · One-Hand One-Handed Sword · req 56
+- [Chocolate Square](https://gblaku.github.io/wow-forever-kb/ai/item/7808.md) · Non-equippable Food & Drink · req 1
+- [Chogg's Head](https://gblaku.github.io/wow-forever-kb/ai/item/265750.md) · Non-equippable Quest · req -
+- [Chok'sul's Head](https://gblaku.github.io/wow-forever-kb/ai/item/2561.md) · Non-equippable Quest · req -
+- [Choker of Enlightenment](https://gblaku.github.io/wow-forever-kb/ai/item/17109.md) · Neck Miscellaneous · req 60
+- [Choker of the Fire Lord](https://gblaku.github.io/wow-forever-kb/ai/item/18814.md) · Neck Miscellaneous · req 60
+- [Choker of the Fire Lord](https://gblaku.github.io/wow-forever-kb/ai/item/288926.md) · Neck Miscellaneous · req 1
+- [Choker of the High Shaman](https://gblaku.github.io/wow-forever-kb/ai/item/4112.md) · Neck Miscellaneous · req -
+- [Choker of the Shifting Sands](https://gblaku.github.io/wow-forever-kb/ai/item/21505.md) · Neck Miscellaneous · req 60
+- [Choking Band](https://gblaku.github.io/wow-forever-kb/ai/item/11868.md) · Finger Miscellaneous · req -
+- [Chol'aruk's Head](https://gblaku.github.io/wow-forever-kb/ai/item/276070.md) · Non-equippable Quest · req -
+- [Chol'aruk's Trophy Sword](https://gblaku.github.io/wow-forever-kb/ai/item/276886.md) · Main Hand One-Handed Sword · req 1
+- [Chromatic Boots](https://gblaku.github.io/wow-forever-kb/ai/item/19387.md) · Feet Plate · req 60
+- [Chromatic Carapace](https://gblaku.github.io/wow-forever-kb/ai/item/12871.md) · Non-equippable Junk · req -
+- [Chromatic Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/18509.md) · Back Cloth · req 57
+- [Chromatic Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/19157.md) · Hands Mail · req 60
+- [Chromatic Mantle of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/18182.md) · Non-equippable Quest · req -
+- [Chromatic Robe](https://gblaku.github.io/wow-forever-kb/ai/item/2615.md) · Chest Cloth · req 24
+- [Chromatic Sword](https://gblaku.github.io/wow-forever-kb/ai/item/1604.md) · Two-Hand Two-Handed Sword · req 40
+- [Chromatically Tempered Sword](https://gblaku.github.io/wow-forever-kb/ai/item/19352.md) · One-Hand One-Handed Sword · req 60
+- [Chrome Ring](https://gblaku.github.io/wow-forever-kb/ai/item/11983.md) · Finger Miscellaneous · req 21
+- [Chromite Barbute](https://gblaku.github.io/wow-forever-kb/ai/item/8142.md) · Head Plate · req 40
+- [Chromite Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/8137.md) · Wrist Plate · req 40
+- [Chromite Chestplate](https://gblaku.github.io/wow-forever-kb/ai/item/8138.md) · Chest Plate · req 42
+- [Chromite Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/8139.md) · Hands Plate · req 40
+- [Chromite Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/8140.md) · Waist Plate · req 40
+- [Chromite Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/8141.md) · Feet Plate · req 40
+- [Chromite Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/8143.md) · Legs Plate · req 41
+- [Chromite Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/8144.md) · Shoulder Plate · req 40
+- [Chromite Shield](https://gblaku.github.io/wow-forever-kb/ai/item/8135.md) · Shield Shield · req 41
+- [Chronoboon Displacer](https://gblaku.github.io/wow-forever-kb/ai/item/184937.md) · Non-equippable Other · req -
+- [Chronoboon Displacer](https://gblaku.github.io/wow-forever-kb/ai/item/212160.md) · Non-equippable Other · req -
+- [CHU's QUEST ITEM](https://gblaku.github.io/wow-forever-kb/ai/item/4559.md) · Non-equippable Quest · req -
+- [Chucky's Huge Ring](https://gblaku.github.io/wow-forever-kb/ai/item/3926.md) · Non-equippable Quest · req -
+- [Chunk of Boar Meat](https://gblaku.github.io/wow-forever-kb/ai/item/769.md) · Non-equippable Cooking · req -
+- [Chunk of Flesh](https://gblaku.github.io/wow-forever-kb/ai/item/2085.md) · Non-equippable Junk · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

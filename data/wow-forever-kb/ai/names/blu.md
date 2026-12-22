@@ -1,0 +1,93 @@
+# Item names starting with BLU
+
+Name · slot/type · required level
+
+- [Bludgeon of Betrayed Virtues](https://gblaku.github.io/wow-forever-kb/ai/item/271802.md) · One-Hand One-Handed Mace · req 35
+- [Bludgeon of the Grinning Dog](https://gblaku.github.io/wow-forever-kb/ai/item/10627.md) · Two-Hand Staff · req 42
+- [Bludgeoning Cudgel](https://gblaku.github.io/wow-forever-kb/ai/item/1823.md) · Main Hand One-Handed Mace · req 17
+- [Bludstone Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/13028.md) · Main Hand One-Handed Mace · req 56
+- [Blue Dinner Suit](https://gblaku.github.io/wow-forever-kb/ai/item/22281.md) · Chest Miscellaneous · req -
+- [Blue Dragonscale](https://gblaku.github.io/wow-forever-kb/ai/item/15415.md) · Non-equippable Leather · req -
+- [Blue Dragonscale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15048.md) · Chest Mail · req 52
+- [Blue Dragonscale Helm](https://gblaku.github.io/wow-forever-kb/ai/item/252604.md) · Head Mail · req 56
+- [Blue Dragonscale Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/20295.md) · Legs Mail · req 55
+- [Blue Dragonscale Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15049.md) · Shoulder Mail · req 54
+- [Blue Dye](https://gblaku.github.io/wow-forever-kb/ai/item/6260.md) · Non-equippable Other · req -
+- [Blue Firework](https://gblaku.github.io/wow-forever-kb/ai/item/9312.md) · Non-equippable Other · req -
+- [Blue Firework](https://gblaku.github.io/wow-forever-kb/ai/item/288336.md) · Non-equippable Other · req -
+- [Blue Glittering Axe](https://gblaku.github.io/wow-forever-kb/ai/item/7942.md) · One-Hand One-Handed Axe · req 39
+- [Blue Hakkari Bijou](https://gblaku.github.io/wow-forever-kb/ai/item/19708.md) · Non-equippable Quest · req 58
+- [Blue Leather Bag](https://gblaku.github.io/wow-forever-kb/ai/item/856.md) · Bag Bag · req -
+- [Blue Linen Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6242.md) · Chest Cloth · req 9
+- [Blue Linen Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/2577.md) · Shirt Miscellaneous · req -
+- [Blue Linen Vest](https://gblaku.github.io/wow-forever-kb/ai/item/6240.md) · Chest Cloth · req 7
+- [Blue Mechanostrider](https://gblaku.github.io/wow-forever-kb/ai/item/8595.md) · Non-equippable Mount · req 40
+- [Blue Moro'gai Gem](https://gblaku.github.io/wow-forever-kb/ai/item/18155.md) · Non-equippable Quest · req -
+- [Blue Murloc Egg](https://gblaku.github.io/wow-forever-kb/ai/item/20371.md) · Non-equippable Junk · req -
+- [Blue Overalls](https://gblaku.github.io/wow-forever-kb/ai/item/6263.md) · Chest Cloth · req 15
+- [Blue Pearl](https://gblaku.github.io/wow-forever-kb/ai/item/4611.md) · Non-equippable Other · req -
+- [Blue Power Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/11184.md) · Non-equippable Quest · req -
+- [Blue Punch Card](https://gblaku.github.io/wow-forever-kb/ai/item/9282.md) · Non-equippable Quest · req -
+- [Blue Qiraji Resonating Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/21218.md) · Non-equippable Mount · req 60
+- [Blue Ribboned Gift](https://gblaku.github.io/wow-forever-kb/ai/item/5044.md) · Non-equippable Other · req -
+- [Blue Ribboned Holiday Gift](https://gblaku.github.io/wow-forever-kb/ai/item/17302.md) · Non-equippable Other · req -
+- [Blue Ribboned Wrapping Paper](https://gblaku.github.io/wow-forever-kb/ai/item/5048.md) · Non-equippable Other · req -
+- [Blue Ribboned Wrapping Paper](https://gblaku.github.io/wow-forever-kb/ai/item/17303.md) · Non-equippable Other · req -
+- [Blue Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21571.md) · Non-equippable Holiday · req -
+- [Blue Sack of Gems](https://gblaku.github.io/wow-forever-kb/ai/item/17962.md) · Non-equippable Junk · req -
+- [Blue Sapphire](https://gblaku.github.io/wow-forever-kb/ai/item/12361.md) · Non-equippable Other · req -
+- [Blue Scepter Shard](https://gblaku.github.io/wow-forever-kb/ai/item/21137.md) · Non-equippable Quest · req -
+- [Blue Skeletal Horse](https://gblaku.github.io/wow-forever-kb/ai/item/13332.md) · Non-equippable Mount · req 40
+- [Blue Sparkler](https://gblaku.github.io/wow-forever-kb/ai/item/8626.md) · Held In Off-hand Miscellaneous · req -
+- [Blue Suede Armor](https://gblaku.github.io/wow-forever-kb/ai/item/252480.md) · Chest Leather · req 53
+- [Blue Suede Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252481.md) · Waist Leather · req 54
+- [Blue Suede Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252559.md) · Wrist Leather · req 55
+- [Blue Suede Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252546.md) · Hands Leather · req 48
+- [Blue Suede Hat](https://gblaku.github.io/wow-forever-kb/ai/item/252482.md) · Head Leather · req 56
+- [Blue Suede Pants](https://gblaku.github.io/wow-forever-kb/ai/item/252478.md) · Legs Leather · req 51
+- [Blue Suede Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/252467.md) · Feet Leather · req 47
+- [Blue Suede Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252554.md) · Shoulder Leather · req 52
+- [Blue Voodoo Feather](https://gblaku.github.io/wow-forever-kb/ai/item/20607.md) · Non-equippable Junk · req -
+- [Blue-feathered Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/12524.md) · Non-equippable Quest · req -
+- [Blue-feathered Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/12558.md) · Non-equippable Quest · req 52
+- [Bluegill Breeches](https://gblaku.github.io/wow-forever-kb/ai/item/3022.md) · Legs Leather · req 18
+- [Bluegill Kukri](https://gblaku.github.io/wow-forever-kb/ai/item/2046.md) · Main Hand One-Handed Sword · req 19
+- [Bluegill Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/1560.md) · Feet Cloth · req 16
+- [Blueleaf Tuber](https://gblaku.github.io/wow-forever-kb/ai/item/5876.md) · Non-equippable Quest · req -
+- [Blueprint: Alchemy Laboratory](https://gblaku.github.io/wow-forever-kb/ai/item/273112.md) · Non-equippable Alchemy · req -
+- [Blueprint: Anarchist's Workbench](https://gblaku.github.io/wow-forever-kb/ai/item/273117.md) · Non-equippable Engineering · req -
+- [Blueprint: Anvil](https://gblaku.github.io/wow-forever-kb/ai/item/273086.md) · Non-equippable Blacksmithing · req -
+- [Blueprint: Arcane Forge](https://gblaku.github.io/wow-forever-kb/ai/item/273116.md) · Non-equippable Enchanting · req -
+- [Blueprint: Arcane Salvager](https://gblaku.github.io/wow-forever-kb/ai/item/273103.md) · Non-equippable Enchanting · req -
+- [Blueprint: Cookie's Feast](https://gblaku.github.io/wow-forever-kb/ai/item/273102.md) · Non-equippable Cooking · req -
+- [Blueprint: Expert Campfire](https://gblaku.github.io/wow-forever-kb/ai/item/273101.md) · Non-equippable Cooking · req -
+- [Blueprint: Fermenter](https://gblaku.github.io/wow-forever-kb/ai/item/273085.md) · Non-equippable Alchemy · req -
+- [Blueprint: Field Guide](https://gblaku.github.io/wow-forever-kb/ai/item/273098.md) · Non-equippable Book · req -
+- [Blueprint: Fishing Hut](https://gblaku.github.io/wow-forever-kb/ai/item/273119.md) · Non-equippable Fishing · req -
+- [Blueprint: Fishing Rack](https://gblaku.github.io/wow-forever-kb/ai/item/273141.md) · Non-equippable Fishing · req -
+- [Blueprint: Greenhouse](https://gblaku.github.io/wow-forever-kb/ai/item/273106.md) · Non-equippable Book · req -
+- [Blueprint: Iron Oven](https://gblaku.github.io/wow-forever-kb/ai/item/273115.md) · Non-equippable Cooking · req -
+- [Blueprint: Journeyman Campfire](https://gblaku.github.io/wow-forever-kb/ai/item/273087.md) · Non-equippable Cooking · req -
+- [Blueprint: Loom](https://gblaku.github.io/wow-forever-kb/ai/item/273124.md) · Non-equippable Tailoring · req -
+- [Blueprint: Master Forge](https://gblaku.github.io/wow-forever-kb/ai/item/273113.md) · Non-equippable Blacksmithing · req -
+- [Blueprint: Molten Foundry](https://gblaku.github.io/wow-forever-kb/ai/item/273122.md) · Non-equippable Book · req -
+- [Blueprint: Plague Doctor's Laboratory](https://gblaku.github.io/wow-forever-kb/ai/item/273118.md) · Non-equippable First Aid · req -
+- [Blueprint: Repair Bot](https://gblaku.github.io/wow-forever-kb/ai/item/273092.md) · Non-equippable Engineering · req -
+- [Blueprint: Rock Garden](https://gblaku.github.io/wow-forever-kb/ai/item/273097.md) · Non-equippable Book · req -
+- [Blueprint: Seed Hybridizer](https://gblaku.github.io/wow-forever-kb/ai/item/273120.md) · Non-equippable Book · req -
+- [Blueprint: Sewing Machine](https://gblaku.github.io/wow-forever-kb/ai/item/273121.md) · Non-equippable Leatherworking · req -
+- [Blueprint: Spinning Wheel](https://gblaku.github.io/wow-forever-kb/ai/item/273099.md) · Non-equippable Tailoring · req -
+- [Blueprint: Tanning Rack](https://gblaku.github.io/wow-forever-kb/ai/item/273096.md) · Non-equippable Leatherworking · req -
+- [Blueprint: Toxin Study](https://gblaku.github.io/wow-forever-kb/ai/item/273105.md) · Non-equippable First Aid · req -
+- [Blueprint: Trapper's Workbench](https://gblaku.github.io/wow-forever-kb/ai/item/273109.md) · Non-equippable Book · req -
+- [Bluffwatcher's Card](https://gblaku.github.io/wow-forever-kb/ai/item/22144.md) · Non-equippable Holiday · req -
+- [Blump Family Fishing Hat](https://gblaku.github.io/wow-forever-kb/ai/item/12222.md) · Head Cloth · req -
+- [Blump Family Fishing Pole](https://gblaku.github.io/wow-forever-kb/ai/item/12221.md) · Two-Hand Fishing Pole · req 5
+- [Blump Family Fishing Pole](https://gblaku.github.io/wow-forever-kb/ai/item/12225.md) · Two-Hand Fishing Pole · req -
+- [Blunderflame Bone Bow](https://gblaku.github.io/wow-forever-kb/ai/item/275439.md) · Ranged Bow · req -
+- [Blunt Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/1811.md) · Two-Hand Two-Handed Sword · req 12
+- [Blunting Mace](https://gblaku.github.io/wow-forever-kb/ai/item/4021.md) · Main Hand One-Handed Mace · req 41
+- [Blurred Axe](https://gblaku.github.io/wow-forever-kb/ai/item/4824.md) · Main Hand One-Handed Axe · req 22
+- [Blush Ember Ring](https://gblaku.github.io/wow-forever-kb/ai/item/13093.md) · Finger Miscellaneous · req 32
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

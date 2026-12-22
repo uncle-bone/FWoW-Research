@@ -1,0 +1,71 @@
+# Item names starting with FIE
+
+Name · slot/type · required level
+
+- [Field Accounts of Horde Razings](https://gblaku.github.io/wow-forever-kb/ai/item/277196.md) · Non-equippable Quest · req -
+- [Field Agent Beverage](https://gblaku.github.io/wow-forever-kb/ai/item/275671.md) · Held In Off-hand Miscellaneous · req -
+- [Field Guide](https://gblaku.github.io/wow-forever-kb/ai/item/213563.md) · Non-equippable Junk · req 1
+- [Field Guide](https://gblaku.github.io/wow-forever-kb/ai/item/279969.md) · Non-equippable Other · req -
+- [Field Marshal's Chain Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/16466.md) · Chest Mail · req 60
+- [Field Marshal's Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/16465.md) · Head Mail · req 60
+- [Field Marshal's Chain Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16468.md) · Shoulder Mail · req 60
+- [Field Marshal's Coronal](https://gblaku.github.io/wow-forever-kb/ai/item/17578.md) · Head Cloth · req 60
+- [Field Marshal's Coronet](https://gblaku.github.io/wow-forever-kb/ai/item/16441.md) · Head Cloth · req 60
+- [Field Marshal's Dragonhide Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/16452.md) · Chest Leather · req 60
+- [Field Marshal's Dragonhide Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/16451.md) · Head Leather · req 60
+- [Field Marshal's Dragonhide Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16449.md) · Shoulder Leather · req 60
+- [Field Marshal's Dreadweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/17581.md) · Chest Cloth · req 60
+- [Field Marshal's Dreadweave Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/17580.md) · Shoulder Cloth · req 60
+- [Field Marshal's Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/17602.md) · Head Cloth · req 60
+- [Field Marshal's Lamellar Chestplate](https://gblaku.github.io/wow-forever-kb/ai/item/16473.md) · Chest Plate · req 60
+- [Field Marshal's Lamellar Faceguard](https://gblaku.github.io/wow-forever-kb/ai/item/16474.md) · Head Plate · req 60
+- [Field Marshal's Lamellar Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/16476.md) · Shoulder Plate · req 60
+- [Field Marshal's Leather Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/16453.md) · Chest Leather · req 60
+- [Field Marshal's Leather Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/16457.md) · Shoulder Leather · req 60
+- [Field Marshal's Leather Mask](https://gblaku.github.io/wow-forever-kb/ai/item/16455.md) · Head Leather · req 60
+- [Field Marshal's Log](https://gblaku.github.io/wow-forever-kb/ai/item/266427.md) · Non-equippable Quest · req 36
+- [Field Marshal's Log](https://gblaku.github.io/wow-forever-kb/ai/item/267256.md) · Non-equippable Junk · req -
+- [Field Marshal's Plate Armor](https://gblaku.github.io/wow-forever-kb/ai/item/16477.md) · Chest Plate · req 60
+- [Field Marshal's Plate Helm](https://gblaku.github.io/wow-forever-kb/ai/item/16478.md) · Head Plate · req 60
+- [Field Marshal's Plate Shoulderguards](https://gblaku.github.io/wow-forever-kb/ai/item/16480.md) · Shoulder Plate · req 60
+- [Field Marshal's Satin Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/17604.md) · Shoulder Cloth · req 60
+- [Field Marshal's Satin Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/17605.md) · Chest Cloth · req 60
+- [Field Marshal's Silk Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16444.md) · Shoulder Cloth · req 60
+- [Field Marshal's Silk Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/16443.md) · Chest Cloth · req 60
+- [Field Medicine Kit](https://gblaku.github.io/wow-forever-kb/ai/item/221018.md) · Non-equippable Junk · req 1
+- [Field Plate Armor](https://gblaku.github.io/wow-forever-kb/ai/item/9286.md) · Chest Plate · req 40
+- [Field Plate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9289.md) · Feet Plate · req 40
+- [Field Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/9287.md) · Hands Plate · req 40
+- [Field Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/9288.md) · Waist Plate · req 40
+- [Field Plate Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/9290.md) · Head Plate · req 40
+- [Field Plate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9291.md) · Legs Plate · req 40
+- [Field Plate Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/9292.md) · Shoulder Plate · req 40
+- [Field Plate Shield](https://gblaku.github.io/wow-forever-kb/ai/item/7496.md) · Shield Shield · req 38
+- [Field Plate Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/9285.md) · Wrist Plate · req 40
+- [Field Repair Bot 74A](https://gblaku.github.io/wow-forever-kb/ai/item/18232.md) · Non-equippable Device · req -
+- [Field Researcher's Loop](https://gblaku.github.io/wow-forever-kb/ai/item/281634.md) · Finger Miscellaneous · req -
+- [Field Testing Kit](https://gblaku.github.io/wow-forever-kb/ai/item/8523.md) · Non-equippable Quest · req -
+- [Fiendish Machete](https://gblaku.github.io/wow-forever-kb/ai/item/18310.md) · One-Hand One-Handed Sword · req 54
+- [Fiendish Skiv](https://gblaku.github.io/wow-forever-kb/ai/item/10703.md) · One-Hand Dagger · req -
+- [Fierce Mauler](https://gblaku.github.io/wow-forever-kb/ai/item/15266.md) · Two-Hand Two-Handed Mace · req 56
+- [Fiery Blaze Enchantment](https://gblaku.github.io/wow-forever-kb/ai/item/5421.md) · Non-equippable Other · req -
+- [Fiery Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/16989.md) · Waist Mail · req 54
+- [Fiery Chain Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/16988.md) · Shoulder Mail · req 57
+- [Fiery Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4797.md) · Back Cloth · req 20
+- [Fiery Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254041.md) · Waist Cloth · req 40
+- [Fiery Core](https://gblaku.github.io/wow-forever-kb/ai/item/17010.md) · Non-equippable Other · req -
+- [Fiery Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/271894.md) · Non-equippable Quest · req -
+- [Fiery Festival Brew](https://gblaku.github.io/wow-forever-kb/ai/item/23246.md) · Non-equippable Other · req -
+- [Fiery Flux](https://gblaku.github.io/wow-forever-kb/ai/item/18942.md) · Non-equippable Quest · req -
+- [Fiery Gland](https://gblaku.github.io/wow-forever-kb/ai/item/4557.md) · Non-equippable Junk · req -
+- [Fiery Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254099.md) · Hands Cloth · req 50
+- [Fiery Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/254025.md) · Hands Cloth · req 35
+- [Fiery Infernal Core](https://gblaku.github.io/wow-forever-kb/ai/item/220166.md) · Non-equippable Quest · req -
+- [Fiery Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/12631.md) · Hands Plate · req 53
+- [Fiery Retributer](https://gblaku.github.io/wow-forever-kb/ai/item/19968.md) · Main Hand One-Handed Sword · req 60
+- [Fiery Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/254111.md) · Feet Cloth · req 50
+- [Fiery Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254005.md) · Feet Cloth · req 30
+- [Fiery Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254085.md) · Waist Cloth · req 47
+- [Fiery War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/870.md) · Two-Hand Two-Handed Axe · req 35
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

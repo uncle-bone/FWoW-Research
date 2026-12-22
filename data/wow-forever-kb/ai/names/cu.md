@@ -1,0 +1,73 @@
+# Item names starting with CU
+
+Name · slot/type · required level
+
+- [Cubic Draconia](https://gblaku.github.io/wow-forever-kb/ai/item/271611.md) · Non-equippable Quest · req -
+- [Cubic Zirconia Ring](https://gblaku.github.io/wow-forever-kb/ai/item/7341.md) · Finger Miscellaneous · req -
+- [Cudgel](https://gblaku.github.io/wow-forever-kb/ai/item/2492.md) · One-Hand One-Handed Mace · req 2
+- [Cuely's Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/10712.md) · Non-equippable Quest · req -
+- [Cuergo's Gold](https://gblaku.github.io/wow-forever-kb/ai/item/9360.md) · Non-equippable Food & Drink · req -
+- [Cuergo's Gold with Worm](https://gblaku.github.io/wow-forever-kb/ai/item/9361.md) · Non-equippable Food & Drink · req -
+- [Cuergo's Hidden Treasure](https://gblaku.github.io/wow-forever-kb/ai/item/9265.md) · Non-equippable Quest · req -
+- [Cuergo's Key](https://gblaku.github.io/wow-forever-kb/ai/item/9275.md) · Non-equippable Quest · req -
+- [Cuergo's Treasure Map](https://gblaku.github.io/wow-forever-kb/ai/item/9254.md) · Non-equippable Quest · req 40
+- [Cuirboulli Belt](https://gblaku.github.io/wow-forever-kb/ai/item/2142.md) · Waist Leather · req 22
+- [Cuirboulli Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2143.md) · Feet Leather · req 22
+- [Cuirboulli Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/2144.md) · Wrist Leather · req 22
+- [Cuirboulli Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2145.md) · Hands Leather · req 22
+- [Cuirboulli Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2146.md) · Legs Leather · req 22
+- [Cuirboulli Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2141.md) · Chest Leather · req 22
+- [Cult Hunter's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/263308.md) · Feet Mail · req -
+- [Cultist Ear](https://gblaku.github.io/wow-forever-kb/ai/item/267091.md) · Non-equippable Quest · req -
+- [Curative Animal Salve](https://gblaku.github.io/wow-forever-kb/ai/item/15826.md) · Non-equippable Quest · req -
+- [Cured Ham Steak](https://gblaku.github.io/wow-forever-kb/ai/item/4599.md) · Non-equippable Food & Drink · req 35
+- [Cured Heavy Hide](https://gblaku.github.io/wow-forever-kb/ai/item/4236.md) · Non-equippable Leather · req -
+- [Cured Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/236.md) · Chest Leather · req 17
+- [Cured Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1849.md) · Waist Leather · req 17
+- [Cured Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/238.md) · Feet Leather · req 17
+- [Cured Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1850.md) · Wrist Leather · req 17
+- [Cured Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/239.md) · Hands Leather · req 17
+- [Cured Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/237.md) · Legs Leather · req 17
+- [Cured Light Hide](https://gblaku.github.io/wow-forever-kb/ai/item/4231.md) · Non-equippable Leather · req -
+- [Cured Medium Hide](https://gblaku.github.io/wow-forever-kb/ai/item/4233.md) · Non-equippable Leather · req -
+- [Cured Rugged Hide](https://gblaku.github.io/wow-forever-kb/ai/item/15407.md) · Non-equippable Leather · req -
+- [Cured Staghide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/276339.md) · Legs Leather · req -
+- [Cured Thick Hide](https://gblaku.github.io/wow-forever-kb/ai/item/8172.md) · Non-equippable Leather · req -
+- [Curious Dalaran Relic](https://gblaku.github.io/wow-forever-kb/ai/item/216945.md) · Non-equippable Quest · req -
+- [Curiously Tasty Omelet](https://gblaku.github.io/wow-forever-kb/ai/item/3665.md) · Non-equippable Food & Drink · req 15
+- [Curl of Life](https://gblaku.github.io/wow-forever-kb/ai/item/271670.md) · Finger Miscellaneous · req -
+- [Curled Map Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/11105.md) · Non-equippable Quest · req -
+- [Curly's Chopper](https://gblaku.github.io/wow-forever-kb/ai/item/274928.md) · One-Hand One-Handed Axe · req -
+- [Curmudgeon's Payoff](https://gblaku.github.io/wow-forever-kb/ai/item/23022.md) · Non-equippable Junk · req -
+- [Currency Wallet](https://gblaku.github.io/wow-forever-kb/ai/item/276637.md) · Non-equippable Other · req 1
+- [Cursed Eye of Paleth](https://gblaku.github.io/wow-forever-kb/ai/item/2944.md) · Held In Off-hand Miscellaneous · req 26
+- [Cursed Felblade](https://gblaku.github.io/wow-forever-kb/ai/item/14145.md) · Main Hand One-Handed Sword · req 13
+- [Curve-bladed Ripper](https://gblaku.github.io/wow-forever-kb/ai/item/2815.md) · Main Hand One-Handed Axe · req 40
+- [Curved Basilisk Claw](https://gblaku.github.io/wow-forever-kb/ai/item/1701.md) · Non-equippable Junk · req -
+- [Curved Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/2632.md) · One-Hand Dagger · req 9
+- [Curved Orcish Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/279507.md) · Off Hand Dagger · req 22
+- [Curved Raptor Talon](https://gblaku.github.io/wow-forever-kb/ai/item/1696.md) · Non-equippable Junk · req -
+- [Curved Scimitar](https://gblaku.github.io/wow-forever-kb/ai/item/257333.md) · Main Hand One-Handed Sword · req -
+- [Curved Yellow Bill](https://gblaku.github.io/wow-forever-kb/ai/item/4590.md) · Non-equippable Junk · req -
+- [Curvewood Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/15396.md) · One-Hand Dagger · req -
+- [Cushioned Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9601.md) · Feet Leather · req -
+- [Customer of the Month Coffer Key](https://gblaku.github.io/wow-forever-kb/ai/item/11085.md) · Non-equippable Key · req -
+- [Customer Service Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/281680.md) · Non-equippable Other · req 1
+- [Customer Service Package](https://gblaku.github.io/wow-forever-kb/ai/item/172070.md) · Non-equippable Junk · req 1
+- [Cutlass](https://gblaku.github.io/wow-forever-kb/ai/item/851.md) · One-Hand One-Handed Sword · req 10
+- [Cutthroat Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/3231.md) · Shoulder Mail · req 20
+- [Cutthroat's Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/15132.md) · Wrist Leather · req 24
+- [Cutthroat's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15136.md) · Waist Leather · req 26
+- [Cutthroat's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15131.md) · Feet Leather · req 27
+- [Cutthroat's Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15133.md) · Shield Shield · req 28
+- [Cutthroat's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/15135.md) · Back Cloth · req 25
+- [Cutthroat's Hat](https://gblaku.github.io/wow-forever-kb/ai/item/15134.md) · Head Leather · req 32
+- [Cutthroat's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/15140.md) · Shoulder Leather · req 29
+- [Cutthroat's Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/15137.md) · Hands Leather · req 28
+- [Cutthroat's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/15139.md) · Legs Leather · req 28
+- [Cutthroat's Signet](https://gblaku.github.io/wow-forever-kb/ai/item/272408.md) · Finger Miscellaneous · req 60
+- [Cutthroat's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/15130.md) · Chest Leather · req 29
+- [Cutty's Note](https://gblaku.github.io/wow-forever-kb/ai/item/203723.md) · Non-equippable Junk · req 1
+- [Cutty's Rune](https://gblaku.github.io/wow-forever-kb/ai/item/203726.md) · Non-equippable Other · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,63 @@
+# Item names starting with STR
+
+Name · slot/type · required level
+
+- [Strange Copper Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250621.md) · Feet Mail · req 10
+- [Strange Dust](https://gblaku.github.io/wow-forever-kb/ai/item/10940.md) · Non-equippable Enchanting · req -
+- [Strange Note](https://gblaku.github.io/wow-forever-kb/ai/item/228144.md) · Non-equippable Quest · req -
+- [Strange Smelling Powder](https://gblaku.github.io/wow-forever-kb/ai/item/2563.md) · Non-equippable Quest · req -
+- [Strange Water Globe](https://gblaku.github.io/wow-forever-kb/ai/item/16782.md) · Non-equippable Quest · req 21
+- [Strangely Glyphed Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/20639.md) · Legs Plate · req 60
+- [Strangely Marked Box](https://gblaku.github.io/wow-forever-kb/ai/item/12292.md) · Non-equippable Quest · req -
+- [Stranglekelp](https://gblaku.github.io/wow-forever-kb/ai/item/3820.md) · Non-equippable Herb · req -
+- [Stranglethorn Seed](https://gblaku.github.io/wow-forever-kb/ai/item/17035.md) · Non-equippable Reagent · req -
+- [Stranglevine](https://gblaku.github.io/wow-forever-kb/ai/item/249274.md) · Non-equippable Herb · req -
+- [Strapped Armor](https://gblaku.github.io/wow-forever-kb/ai/item/3984.md) · Chest Leather · req 59
+- [Strapped Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3977.md) · Waist Leather · req 58
+- [Strapped Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3978.md) · Feet Leather · req 64
+- [Strapped Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3979.md) · Wrist Leather · req 62
+- [Strapped Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3980.md) · Back Cloth · req 57
+- [Strapped Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3981.md) · Hands Leather · req 63
+- [Strapped Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3982.md) · Legs Leather · req 61
+- [Strapped Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/3983.md) · Shoulder Leather · req 60
+- [Stratholme Courier's Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/13223.md) · Non-equippable Quest · req -
+- [Stratholme Holy Water](https://gblaku.github.io/wow-forever-kb/ai/item/13180.md) · Non-equippable Quest · req -
+- [Stratholme Militia Shoulderguard](https://gblaku.github.io/wow-forever-kb/ai/item/18742.md) · Shoulder Mail · req 55
+- [Stratholme Shadow Jar](https://gblaku.github.io/wow-forever-kb/ai/item/226472.md) · Non-equippable Junk · req 1
+- [Strawhat of Frosted Currents](https://gblaku.github.io/wow-forever-kb/ai/item/244230.md) · Head Cosmetic · req 1
+- [Stray Wisp Essence](https://gblaku.github.io/wow-forever-kb/ai/item/266437.md) · Non-equippable Other · req 60
+- [Strength of Mugamba](https://gblaku.github.io/wow-forever-kb/ai/item/19574.md) · Neck Miscellaneous · req -
+- [Strength of Mugamba](https://gblaku.github.io/wow-forever-kb/ai/item/19575.md) · Neck Miscellaneous · req -
+- [Strength of Mugamba](https://gblaku.github.io/wow-forever-kb/ai/item/19576.md) · Neck Miscellaneous · req -
+- [Strength of the Treant](https://gblaku.github.io/wow-forever-kb/ai/item/9683.md) · Two-Hand Staff · req -
+- [Strength of Will](https://gblaku.github.io/wow-forever-kb/ai/item/4837.md) · Held In Off-hand Miscellaneous · req 25
+- [Stretched Leather Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/2818.md) · Legs Leather · req -
+- [Strider Meat](https://gblaku.github.io/wow-forever-kb/ai/item/5469.md) · Non-equippable Cooking · req -
+- [Strider Stew](https://gblaku.github.io/wow-forever-kb/ai/item/5477.md) · Non-equippable Food & Drink · req 1
+- [Strigid Owl Feather](https://gblaku.github.io/wow-forever-kb/ai/item/3411.md) · Non-equippable Quest · req -
+- [Strike of the Hydra](https://gblaku.github.io/wow-forever-kb/ai/item/6909.md) · Two-Hand Two-Handed Sword · req 26
+- [Striker's Diadem](https://gblaku.github.io/wow-forever-kb/ai/item/21366.md) · Head Mail · req 60
+- [Striker's Footguards](https://gblaku.github.io/wow-forever-kb/ai/item/21365.md) · Feet Mail · req 60
+- [Striker's Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/21370.md) · Chest Mail · req 60
+- [Striker's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/21368.md) · Legs Mail · req 60
+- [Striker's Mark](https://gblaku.github.io/wow-forever-kb/ai/item/17069.md) · Ranged Bow · req 60
+- [Striker's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/21367.md) · Shoulder Mail · req 60
+- [Striking Hatchet](https://gblaku.github.io/wow-forever-kb/ai/item/3071.md) · Main Hand One-Handed Axe · req -
+- [Stringy Vulture Meat](https://gblaku.github.io/wow-forever-kb/ai/item/729.md) · Non-equippable Cooking · req -
+- [Stringy Wolf Meat](https://gblaku.github.io/wow-forever-kb/ai/item/2672.md) · Non-equippable Cooking · req -
+- [Striped Yellowtail](https://gblaku.github.io/wow-forever-kb/ai/item/21552.md) · Non-equippable Food & Drink · req 35
+- [Stromgarde Badge](https://gblaku.github.io/wow-forever-kb/ai/item/4506.md) · Non-equippable Quest · req -
+- [Stromgarde Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/270068.md) · Wrist Mail · req -
+- [Stromgarde Cavalry Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4741.md) · Legs Mail · req -
+- [Stromgarde Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/270073.md) · Wrist Mail · req -
+- [Stromgarde Librarian Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/270056.md) · Legs Cloth · req -
+- [Stromgarde Operative Pants](https://gblaku.github.io/wow-forever-kb/ai/item/270057.md) · Legs Leather · req -
+- [Strong Anti-Venom](https://gblaku.github.io/wow-forever-kb/ai/item/6453.md) · Non-equippable Other · req -
+- [Strong Fishing Pole](https://gblaku.github.io/wow-forever-kb/ai/item/6365.md) · Two-Hand Fishing Pole · req 5
+- [Strong Flux](https://gblaku.github.io/wow-forever-kb/ai/item/3466.md) · Non-equippable Other · req -
+- [Strong Harpy Feather](https://gblaku.github.io/wow-forever-kb/ai/item/213701.md) · Non-equippable Junk · req 1
+- [Strong Iron Lockbox](https://gblaku.github.io/wow-forever-kb/ai/item/4636.md) · Non-equippable Junk · req -
+- [Stronghold Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/12639.md) · Hands Plate · req 57
+- [Stronghorn Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/9666.md) · Waist Mail · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,236 @@
+# Item names starting with DA
+
+Name · slot/type · required level
+
+- [Dacian Falx](https://gblaku.github.io/wow-forever-kb/ai/item/922.md) · Two-Hand Two-Handed Sword · req 21
+- [Daewyn's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/271769.md) · Waist Cloth · req -
+- [Daffodil Bouquet](https://gblaku.github.io/wow-forever-kb/ai/item/1325.md) · Non-equippable Quest · req -
+- [Dagger of Deals](https://gblaku.github.io/wow-forever-kb/ai/item/277515.md) · One-Hand Dagger · req 1
+- [Dagger of Veiled Shadows](https://gblaku.github.io/wow-forever-kb/ai/item/21404.md) · One-Hand Dagger · req 60
+- [Daggerfang's Daggerfang](https://gblaku.github.io/wow-forever-kb/ai/item/281257.md) · One-Hand Dagger · req -
+- [Daggerspine Scale](https://gblaku.github.io/wow-forever-kb/ai/item/3509.md) · Non-equippable Quest · req -
+- [Dagmire Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/6481.md) · Hands Mail · req -
+- [Dal Bloodclaw's Skull](https://gblaku.github.io/wow-forever-kb/ai/item/5544.md) · Non-equippable Quest · req -
+- [Dal'Rend's Sacred Charge](https://gblaku.github.io/wow-forever-kb/ai/item/12940.md) · Main Hand One-Handed Sword · req 58
+- [Dal'Rend's Tribal Guardian](https://gblaku.github.io/wow-forever-kb/ai/item/12939.md) · Off Hand One-Handed Sword · req 58
+- [Dalaran Mana Gem](https://gblaku.github.io/wow-forever-kb/ai/item/7293.md) · Non-equippable Quest · req -
+- [Dalaran Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/3354.md) · Non-equippable Quest · req -
+- [Dalaran Sewer Key](https://gblaku.github.io/wow-forever-kb/ai/item/277507.md) · Non-equippable Key · req -
+- [Dalaran Sharp](https://gblaku.github.io/wow-forever-kb/ai/item/414.md) · Non-equippable Food & Drink · req 5
+- [Dalaran Status Report](https://gblaku.github.io/wow-forever-kb/ai/item/7309.md) · Non-equippable Quest · req -
+- [Dalaran Wizard's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/5110.md) · Chest Cloth · req 13
+- [Dalewind Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/13008.md) · Legs Cloth · req 47
+- [Dalin's Heart](https://gblaku.github.io/wow-forever-kb/ai/item/6312.md) · Non-equippable Quest · req -
+- [Dalson Cabinet Key](https://gblaku.github.io/wow-forever-kb/ai/item/12739.md) · Non-equippable Quest · req -
+- [Dalson Family Wedding Ring](https://gblaku.github.io/wow-forever-kb/ai/item/13475.md) · Finger Miscellaneous · req -
+- [Dalson Outhouse Key](https://gblaku.github.io/wow-forever-kb/ai/item/12738.md) · Non-equippable Quest · req -
+- [Dalson's Tears Cauldron Key](https://gblaku.github.io/wow-forever-kb/ai/item/13195.md) · Non-equippable Quest · req -
+- [Damaged Blue Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/280417.md) · Non-equippable Quest · req -
+- [Damaged Elemental Bracer](https://gblaku.github.io/wow-forever-kb/ai/item/5447.md) · Non-equippable Junk · req -
+- [Damaged Locket](https://gblaku.github.io/wow-forever-kb/ai/item/266252.md) · Non-equippable Quest · req -
+- [Damaged Scimitar](https://gblaku.github.io/wow-forever-kb/ai/item/280399.md) · Main Hand One-Handed Sword · req 1
+- [Damaged Undermine Supply Crate](https://gblaku.github.io/wow-forever-kb/ai/item/226405.md) · Non-equippable Junk · req -
+- [Damaged Undermine Supply Crate](https://gblaku.github.io/wow-forever-kb/ai/item/236414.md) · Non-equippable Junk · req -
+- [Damaged Undermine Supply Crate](https://gblaku.github.io/wow-forever-kb/ai/item/272151.md) · Non-equippable Junk · req -
+- [Damaged Undermine Supply Crate](https://gblaku.github.io/wow-forever-kb/ai/item/293714.md) · Non-equippable Junk · req -
+- [Damp Diary Page (Day 4)](https://gblaku.github.io/wow-forever-kb/ai/item/6304.md) · Non-equippable Junk · req -
+- [Damp Diary Page (Day 512)](https://gblaku.github.io/wow-forever-kb/ai/item/6306.md) · Non-equippable Junk · req -
+- [Damp Diary Page (Day 87)](https://gblaku.github.io/wow-forever-kb/ai/item/6305.md) · Non-equippable Junk · req -
+- [Damp Note](https://gblaku.github.io/wow-forever-kb/ai/item/16790.md) · Non-equippable Junk · req 17
+- [Danath's Copper Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286309.md) · Non-equippable Junk · req -
+- [Dancing Flame](https://gblaku.github.io/wow-forever-kb/ai/item/6806.md) · Ranged Wand · req -
+- [Dancing Sliver](https://gblaku.github.io/wow-forever-kb/ai/item/15854.md) · Two-Hand Staff · req -
+- [Danitha's Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/276785.md) · Non-equippable Quest · req -
+- [Dargol's Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/3330.md) · Chest Mail · req 8
+- [Dargol's Skull](https://gblaku.github.io/wow-forever-kb/ai/item/3082.md) · Non-equippable Quest · req -
+- [Daring Dirk](https://gblaku.github.io/wow-forever-kb/ai/item/12248.md) · One-Hand Dagger · req 29
+- [Dark Advisor's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/18691.md) · Neck Miscellaneous · req 56
+- [Dark Desire](https://gblaku.github.io/wow-forever-kb/ai/item/22237.md) · Non-equippable Other · req -
+- [Dark Dwarven Lager](https://gblaku.github.io/wow-forever-kb/ai/item/12003.md) · Non-equippable Food & Drink · req -
+- [Dark Edge of Insanity](https://gblaku.github.io/wow-forever-kb/ai/item/21134.md) · Two-Hand Two-Handed Axe · req 60
+- [Dark Espadon](https://gblaku.github.io/wow-forever-kb/ai/item/15254.md) · Two-Hand Two-Handed Sword · req 49
+- [Dark Green Wedding Hanbok](https://gblaku.github.io/wow-forever-kb/ai/item/13896.md) · Chest Miscellaneous · req -
+- [Dark Heart Pants](https://gblaku.github.io/wow-forever-kb/ai/item/20627.md) · Legs Leather · req 60
+- [Dark Hearted Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/270071.md) · Two-Hand Two-Handed Mace · req -
+- [Dark Hooded Cape](https://gblaku.github.io/wow-forever-kb/ai/item/5257.md) · Back Cloth · req 32
+- [Dark Insight](https://gblaku.github.io/wow-forever-kb/ai/item/211528.md) · Non-equippable Other · req 1
+- [Dark Iron Ale Mug](https://gblaku.github.io/wow-forever-kb/ai/item/11325.md) · Non-equippable Other · req -
+- [Dark Iron Baby Booties](https://gblaku.github.io/wow-forever-kb/ai/item/11944.md) · Non-equippable Junk · req -
+- [Dark Iron Bar](https://gblaku.github.io/wow-forever-kb/ai/item/11371.md) · Non-equippable Metal & Stone · req -
+- [Dark Iron Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/16005.md) · Non-equippable Explosives · req -
+- [Dark Iron Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20039.md) · Feet Plate · req 60
+- [Dark Iron Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/17014.md) · Wrist Plate · req 54
+- [Dark Iron Brazier](https://gblaku.github.io/wow-forever-kb/ai/item/266145.md) · Non-equippable Other · req 1
+- [Dark Iron Delight](https://gblaku.github.io/wow-forever-kb/ai/item/278161.md) · Non-equippable Quest · req -
+- [Dark Iron Destroyer](https://gblaku.github.io/wow-forever-kb/ai/item/17016.md) · One-Hand One-Handed Axe · req 60
+- [Dark Iron Fanny Pack](https://gblaku.github.io/wow-forever-kb/ai/item/11468.md) · Non-equippable Quest · req -
+- [Dark Iron Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/19164.md) · Hands Plate · req 60
+- [Dark Iron Helm](https://gblaku.github.io/wow-forever-kb/ai/item/19148.md) · Head Plate · req 60
+- [Dark Iron Leather](https://gblaku.github.io/wow-forever-kb/ai/item/5108.md) · Chest Leather · req 27
+- [Dark Iron Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/17013.md) · Legs Plate · req 55
+- [Dark Iron Lockbox](https://gblaku.github.io/wow-forever-kb/ai/item/208838.md) · Non-equippable Junk · req -
+- [Dark Iron Mail](https://gblaku.github.io/wow-forever-kb/ai/item/11606.md) · Chest Mail · req 51
+- [Dark Iron Map](https://gblaku.github.io/wow-forever-kb/ai/item/274268.md) · Non-equippable Quest · req 1
+- [Dark Iron Ordinance](https://gblaku.github.io/wow-forever-kb/ai/item/210138.md) · Non-equippable Other · req 1
+- [Dark Iron Ore](https://gblaku.github.io/wow-forever-kb/ai/item/11099.md) · Non-equippable Metal & Stone · req -
+- [Dark Iron Ore](https://gblaku.github.io/wow-forever-kb/ai/item/11370.md) · Non-equippable Metal & Stone · req -
+- [Dark Iron Pillow](https://gblaku.github.io/wow-forever-kb/ai/item/18943.md) · Non-equippable Quest · req -
+- [Dark Iron Plate](https://gblaku.github.io/wow-forever-kb/ai/item/11604.md) · Chest Plate · req 54
+- [Dark Iron Pulverizer](https://gblaku.github.io/wow-forever-kb/ai/item/11608.md) · Two-Hand Two-Handed Mace · req 50
+- [Dark Iron Reaver](https://gblaku.github.io/wow-forever-kb/ai/item/17015.md) · One-Hand One-Handed Sword · req 60
+- [Dark Iron Residue](https://gblaku.github.io/wow-forever-kb/ai/item/18945.md) · Non-equippable Quest · req -
+- [Dark Iron Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/16004.md) · Ranged Gun · req 50
+- [Dark Iron Ring](https://gblaku.github.io/wow-forever-kb/ai/item/11945.md) · Finger Miscellaneous · req 48
+- [Dark Iron Scraps](https://gblaku.github.io/wow-forever-kb/ai/item/22528.md) · Non-equippable Quest · req -
+- [Dark Iron Script](https://gblaku.github.io/wow-forever-kb/ai/item/6847.md) · Non-equippable Quest · req -
+- [Dark Iron Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/11605.md) · Shoulder Plate · req 53
+- [Dark Iron Sunderer](https://gblaku.github.io/wow-forever-kb/ai/item/11607.md) · Two-Hand Two-Handed Axe · req 52
+- [Dark Keeper Key](https://gblaku.github.io/wow-forever-kb/ai/item/11197.md) · Non-equippable Key · req -
+- [Dark Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4249.md) · Waist Leather · req 20
+- [Dark Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252425.md) · Feet Leather · req 10
+- [Dark Leather Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/2316.md) · Back Cloth · req 17
+- [Dark Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4248.md) · Hands Leather · req 21
+- [Dark Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/5961.md) · Legs Leather · req 18
+- [Dark Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/4252.md) · Shoulder Leather · req 23
+- [Dark Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/2317.md) · Chest Leather · req 15
+- [Dark Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/6490.md) · Non-equippable Quest · req -
+- [Dark Phantom Cape](https://gblaku.github.io/wow-forever-kb/ai/item/13122.md) · Back Cloth · req 50
+- [Dark Purple Berries](https://gblaku.github.io/wow-forever-kb/ai/item/278029.md) · Non-equippable Junk · req -
+- [Dark Rune](https://gblaku.github.io/wow-forever-kb/ai/item/20520.md) · Non-equippable Other · req -
+- [Dark Runner Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2232.md) · Feet Cloth · req 20
+- [Dark Silk Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/4333.md) · Shirt Miscellaneous · req -
+- [Dark Skeletal Horse](https://gblaku.github.io/wow-forever-kb/ai/item/265839.md) · Non-equippable Mount · req 60
+- [Dark Storm Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/21585.md) · Hands Cloth · req 60
+- [Dark Warder's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/22241.md) · Shoulder Leather · req 52
+- [Dark Whelpling](https://gblaku.github.io/wow-forever-kb/ai/item/10822.md) · Non-equippable Pet · req -
+- [Dark Whisper Blade](https://gblaku.github.io/wow-forever-kb/ai/item/20720.md) · Main Hand Dagger · req 60
+- [Darkbind Fingers](https://gblaku.github.io/wow-forever-kb/ai/item/13525.md) · Hands Cloth · req 57
+- [Darkblade](https://gblaku.github.io/wow-forever-kb/ai/item/260186.md) · Two-Hand Two-Handed Sword · req -
+- [Darkclaw Bisque](https://gblaku.github.io/wow-forever-kb/ai/item/232436.md) · Non-equippable Other · req 45
+- [Darkclaw Lobster](https://gblaku.github.io/wow-forever-kb/ai/item/13888.md) · Non-equippable Cooking · req 45
+- [Darkhound Blood](https://gblaku.github.io/wow-forever-kb/ai/item/2858.md) · Non-equippable Quest · req -
+- [Darkhound Hide](https://gblaku.github.io/wow-forever-kb/ai/item/278243.md) · Non-equippable Quest · req -
+- [Darkmantle Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22002.md) · Waist Leather · req -
+- [Darkmantle Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22003.md) · Feet Leather · req -
+- [Darkmantle Boots](https://gblaku.github.io/wow-forever-kb/ai/item/226851.md) · Feet Leather · req -
+- [Darkmantle Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/22004.md) · Wrist Leather · req -
+- [Darkmantle Cap](https://gblaku.github.io/wow-forever-kb/ai/item/22005.md) · Head Leather · req -
+- [Darkmantle Chest](https://gblaku.github.io/wow-forever-kb/ai/item/226852.md) · Chest Leather · req -
+- [Darkmantle Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/22006.md) · Hands Leather · req -
+- [Darkmantle Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/226850.md) · Hands Leather · req -
+- [Darkmantle Helm](https://gblaku.github.io/wow-forever-kb/ai/item/226849.md) · Head Leather · req -
+- [Darkmantle Legs](https://gblaku.github.io/wow-forever-kb/ai/item/226848.md) · Legs Leather · req -
+- [Darkmantle Pants](https://gblaku.github.io/wow-forever-kb/ai/item/22007.md) · Legs Leather · req -
+- [Darkmantle Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/226847.md) · Shoulder Leather · req -
+- [Darkmantle Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/22008.md) · Shoulder Leather · req -
+- [Darkmantle Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/22009.md) · Chest Leather · req -
+- [Darkmantle Waist](https://gblaku.github.io/wow-forever-kb/ai/item/226846.md) · Waist Leather · req -
+- [Darkmantle Wrists](https://gblaku.github.io/wow-forever-kb/ai/item/226845.md) · Wrist Leather · req -
+- [Darkmist Armor](https://gblaku.github.io/wow-forever-kb/ai/item/14237.md) · Chest Cloth · req 41
+- [Darkmist Bands](https://gblaku.github.io/wow-forever-kb/ai/item/14240.md) · Wrist Cloth · req 35
+- [Darkmist Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14238.md) · Feet Cloth · req 36
+- [Darkmist Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14239.md) · Back Cloth · req 34
+- [Darkmist Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/14245.md) · Waist Cloth · req 36
+- [Darkmist Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/14241.md) · Hands Cloth · req 36
+- [Darkmist Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14243.md) · Shoulder Cloth · req 38
+- [Darkmist Orb](https://gblaku.github.io/wow-forever-kb/ai/item/15980.md) · Held In Off-hand Miscellaneous · req 41
+- [Darkmist Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14242.md) · Legs Cloth · req 38
+- [Darkmist Wizard Hat](https://gblaku.github.io/wow-forever-kb/ai/item/14246.md) · Head Cloth · req 39
+- [Darkmist Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/14244.md) · Chest Cloth · req 41
+- [Darkmoon Boquet](https://gblaku.github.io/wow-forever-kb/ai/item/19294.md) · Held In Off-hand Miscellaneous · req -
+- [Darkmoon Card: Blue Dragon](https://gblaku.github.io/wow-forever-kb/ai/item/19288.md) · Trinket Miscellaneous · req 60
+- [Darkmoon Card: Heroism](https://gblaku.github.io/wow-forever-kb/ai/item/19287.md) · Trinket Miscellaneous · req 60
+- [Darkmoon Card: Maelstrom](https://gblaku.github.io/wow-forever-kb/ai/item/19289.md) · Trinket Miscellaneous · req 60
+- [Darkmoon Card: Twisting Nether](https://gblaku.github.io/wow-forever-kb/ai/item/19290.md) · Trinket Miscellaneous · req 60
+- [Darkmoon Dog](https://gblaku.github.io/wow-forever-kb/ai/item/19223.md) · Non-equippable Food & Drink · req 1
+- [Darkmoon Faire Fortune](https://gblaku.github.io/wow-forever-kb/ai/item/19422.md) · Non-equippable Quest · req -
+- [Darkmoon Faire Prize Ticket](https://gblaku.github.io/wow-forever-kb/ai/item/19182.md) · Non-equippable Other · req -
+- [Darkmoon Flower](https://gblaku.github.io/wow-forever-kb/ai/item/19295.md) · Held In Off-hand Miscellaneous · req -
+- [Darkmoon Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/19303.md) · Neck Miscellaneous · req 50
+- [Darkmoon Ring](https://gblaku.github.io/wow-forever-kb/ai/item/19302.md) · Finger Miscellaneous · req 50
+- [Darkmoon Special Reserve](https://gblaku.github.io/wow-forever-kb/ai/item/19221.md) · Non-equippable Food & Drink · req -
+- [Darkmoon Storage Box](https://gblaku.github.io/wow-forever-kb/ai/item/19291.md) · Bag Bag · req -
+- [Darkreaver's Head](https://gblaku.github.io/wow-forever-kb/ai/item/18880.md) · Non-equippable Quest · req -
+- [Darkrune Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/20550.md) · Chest Plate · req 58
+- [Darkrune Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/20549.md) · Hands Plate · req 58
+- [Darkrune Helm](https://gblaku.github.io/wow-forever-kb/ai/item/20551.md) · Head Plate · req 58
+- [Darkshade Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14543.md) · Hands Cloth · req 57
+- [Darkshire Mail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/2906.md) · Legs Mail · req -
+- [Darkshire Shoulderguards](https://gblaku.github.io/wow-forever-kb/ai/item/270044.md) · Shoulder Leather · req -
+- [Darkshore Grouper](https://gblaku.github.io/wow-forever-kb/ai/item/12238.md) · Non-equippable Food & Drink · req 5
+- [Darksoul Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/19693.md) · Chest Plate · req 60
+- [Darksoul Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/19694.md) · Legs Plate · req 60
+- [Darksoul Shackle](https://gblaku.github.io/wow-forever-kb/ai/item/3157.md) · Non-equippable Quest · req -
+- [Darksoul Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/19695.md) · Shoulder Plate · req 60
+- [Darkspear](https://gblaku.github.io/wow-forever-kb/ai/item/12802.md) · Two-Hand Polearm · req 55
+- [Darkspear Advanced Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/285173.md) · Non-equippable Other · req -
+- [Darkspear Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/4132.md) · Wrist Mail · req -
+- [Darkspear Basic Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/285171.md) · Non-equippable Other · req -
+- [Darkspear Battle Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/276502.md) · Tabard Miscellaneous · req -
+- [Darkspear Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4136.md) · Feet Mail · req -
+- [Darkspear Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/4133.md) · Wrist Cloth · req -
+- [Darkspear Gumdrop](https://gblaku.github.io/wow-forever-kb/ai/item/20495.md) · Non-equippable Quest · req -
+- [Darkspear Islands Enriched Ration](https://gblaku.github.io/wow-forever-kb/ai/item/272055.md) · Non-equippable Other · req 45
+- [Darkspear Islands Field Ration](https://gblaku.github.io/wow-forever-kb/ai/item/272053.md) · Non-equippable Other · req 25
+- [Darkspear Islands Iron Ration](https://gblaku.github.io/wow-forever-kb/ai/item/272054.md) · Non-equippable Other · req 35
+- [Darkspear Islands Mageweave Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/272057.md) · Non-equippable Bandages · req 35
+- [Darkspear Islands Mark of Honor](https://gblaku.github.io/wow-forever-kb/ai/item/274895.md) · Non-equippable Other · req -
+- [Darkspear Islands Runecloth Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/272058.md) · Non-equippable Bandages · req 45
+- [Darkspear Islands Silk Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/272056.md) · Non-equippable Bandages · req 25
+- [Darkspear Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/272105.md) · Shoulder Leather · req 60
+- [Darkspear Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/4137.md) · Feet Cloth · req -
+- [Darkspear Signet](https://gblaku.github.io/wow-forever-kb/ai/item/272068.md) · Finger Miscellaneous · req 58
+- [Darkspear Signet](https://gblaku.github.io/wow-forever-kb/ai/item/272069.md) · Finger Miscellaneous · req 48
+- [Darkspear Signet](https://gblaku.github.io/wow-forever-kb/ai/item/272070.md) · Finger Miscellaneous · req 38
+- [Darkspear Signet](https://gblaku.github.io/wow-forever-kb/ai/item/272071.md) · Finger Miscellaneous · req 28
+- [Darkspear Standard Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/285172.md) · Non-equippable Other · req -
+- [Darkspear Troll Mojo](https://gblaku.github.io/wow-forever-kb/ai/item/18146.md) · Non-equippable Quest · req 1
+- [Darkspear Voodoo Seal](https://gblaku.github.io/wow-forever-kb/ai/item/272059.md) · Trinket Miscellaneous · req 33
+- [Darkspear Voodoo Seal](https://gblaku.github.io/wow-forever-kb/ai/item/272061.md) · Trinket Miscellaneous · req 48
+- [Darkspear Warding Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/272072.md) · Neck Miscellaneous · req 58
+- [Darkspear Warding Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/272073.md) · Neck Miscellaneous · req 48
+- [Darkspear Warding Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/272074.md) · Neck Miscellaneous · req 38
+- [Darkspear Warding Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/272075.md) · Neck Miscellaneous · req 28
+- [Darkspinner Claws](https://gblaku.github.io/wow-forever-kb/ai/item/13532.md) · Hands Mail · req 56
+- [Darkstalker Boots](https://gblaku.github.io/wow-forever-kb/ai/item/5821.md) · Feet Leather · req -
+- [Darksteel Bastard Sword](https://gblaku.github.io/wow-forever-kb/ai/item/2084.md) · Two-Hand Two-Handed Sword · req 25
+- [Darkstone Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/20669.md) · Two-Hand Two-Handed Sword · req 57
+- [Darkstone Tablet](https://gblaku.github.io/wow-forever-kb/ai/item/12358.md) · Non-equippable Quest · req -
+- [Darktide Cape](https://gblaku.github.io/wow-forever-kb/ai/item/4114.md) · Back Cloth · req -
+- [Darkwater Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10800.md) · Wrist Leather · req 47
+- [Darkwater Robes](https://gblaku.github.io/wow-forever-kb/ai/item/21527.md) · Chest Cloth · req 60
+- [Darkwater Talwar](https://gblaku.github.io/wow-forever-kb/ai/item/11121.md) · Main Hand One-Handed Sword · req 21
+- [Darkweave Breeches](https://gblaku.github.io/wow-forever-kb/ai/item/12987.md) · Legs Cloth · req 17
+- [Darkwood Fishing Pole](https://gblaku.github.io/wow-forever-kb/ai/item/6366.md) · Two-Hand Fishing Pole · req 15
+- [Darkwood Staff](https://gblaku.github.io/wow-forever-kb/ai/item/3446.md) · Two-Hand Staff · req -
+- [Darnassian Bleu](https://gblaku.github.io/wow-forever-kb/ai/item/2070.md) · Non-equippable Food & Drink · req 1
+- [Darnassus Gift Collection](https://gblaku.github.io/wow-forever-kb/ai/item/22133.md) · Non-equippable Holiday · req 1
+- [Darnassus Kimchi Pie](https://gblaku.github.io/wow-forever-kb/ai/item/21030.md) · Non-equippable Food & Drink · req 35
+- [Darnassus Marzipan](https://gblaku.github.io/wow-forever-kb/ai/item/20496.md) · Non-equippable Quest · req -
+- [Darnassus Pledge Collection](https://gblaku.github.io/wow-forever-kb/ai/item/22290.md) · Non-equippable Holiday · req -
+- [Darrowshire Strongguard](https://gblaku.github.io/wow-forever-kb/ai/item/14002.md) · Shield Shield · req -
+- [Darrowspike](https://gblaku.github.io/wow-forever-kb/ai/item/13984.md) · One-Hand Dagger · req -
+- [Darthalia's Orders](https://gblaku.github.io/wow-forever-kb/ai/item/279394.md) · Non-equippable Quest · req -
+- [Darthalia's Sealed Commendation](https://gblaku.github.io/wow-forever-kb/ai/item/3701.md) · Non-equippable Quest · req -
+- [Dartol's Rod of Transformation](https://gblaku.github.io/wow-forever-kb/ai/item/5462.md) · Non-equippable Quest · req -
+- [Daryl's Hunting Bow](https://gblaku.github.io/wow-forever-kb/ai/item/2903.md) · Ranged Bow · req -
+- [Daryl's Hunting Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/2904.md) · Ranged Gun · req -
+- [Daryl's Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/3572.md) · One-Hand One-Handed Sword · req -
+- [Dathrohan's Correspondence](https://gblaku.github.io/wow-forever-kb/ai/item/272025.md) · Non-equippable Quest · req -
+- [Davil's Libram](https://gblaku.github.io/wow-forever-kb/ai/item/12954.md) · Non-equippable Quest · req -
+- [Dawn Armor](https://gblaku.github.io/wow-forever-kb/ai/item/252483.md) · Chest Leather · req 56
+- [Dawn Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227371.md) · Non-equippable Junk · req -
+- [Dawn Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227346.md) · Non-equippable Junk · req -
+- [Dawn Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227393.md) · Non-equippable Junk · req -
+- [Dawn Treaders](https://gblaku.github.io/wow-forever-kb/ai/item/19052.md) · Feet Leather · req 53
+- [Dawn's Edge](https://gblaku.github.io/wow-forever-kb/ai/item/12774.md) · One-Hand One-Handed Axe · req 50
+- [Dawn's Gambit](https://gblaku.github.io/wow-forever-kb/ai/item/12368.md) · Non-equippable Quest · req -
+- [Dawn's Glow](https://gblaku.github.io/wow-forever-kb/ai/item/4033.md) · Trinket Miscellaneous · req 45
+- [Dawnbringer Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/12625.md) · Shoulder Plate · req 53
+- [Dawnrider's Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/9663.md) · Chest Mail · req -
+- [Dawnspire Cord](https://gblaku.github.io/wow-forever-kb/ai/item/12466.md) · Waist Cloth · req 48
+- [Dawnwoven Fabric](https://gblaku.github.io/wow-forever-kb/ai/item/239698.md) · Non-equippable Quest · req 1
+- [Dazzling Longsword](https://gblaku.github.io/wow-forever-kb/ai/item/869.md) · Main Hand One-Handed Sword · req 36
+- [Dazzling Mithril Rapier](https://gblaku.github.io/wow-forever-kb/ai/item/7944.md) · One-Hand One-Handed Sword · req 43
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

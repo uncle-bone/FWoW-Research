@@ -1,0 +1,254 @@
+# Item names starting with LI
+
+Name · slot/type · required level
+
+- [Libram of Banishment](https://gblaku.github.io/wow-forever-kb/ai/item/211472.md) · Relic Libram · req 1
+- [Libram of Blessings](https://gblaku.github.io/wow-forever-kb/ai/item/208849.md) · Relic Libram · req 1
+- [Libram of Constitution](https://gblaku.github.io/wow-forever-kb/ai/item/11733.md) · Non-equippable Book · req 50
+- [Libram of Deliverance](https://gblaku.github.io/wow-forever-kb/ai/item/213513.md) · Relic Libram · req 18
+- [Libram of Discovery](https://gblaku.github.io/wow-forever-kb/ai/item/205218.md) · Relic Libram · req 5
+- [Libram of Divinity](https://gblaku.github.io/wow-forever-kb/ai/item/23201.md) · Relic Libram · req 60
+- [Libram of Economy](https://gblaku.github.io/wow-forever-kb/ai/item/272436.md) · Relic Libram · req 60
+- [Libram of Fervor](https://gblaku.github.io/wow-forever-kb/ai/item/23203.md) · Relic Libram · req 60
+- [Libram of Focus](https://gblaku.github.io/wow-forever-kb/ai/item/18333.md) · Non-equippable Book · req 50
+- [Libram of Grace](https://gblaku.github.io/wow-forever-kb/ai/item/22402.md) · Relic Libram · req 60
+- [Libram of Holy Alacrity](https://gblaku.github.io/wow-forever-kb/ai/item/228175.md) · Relic Libram · req 55
+- [Libram of Hope](https://gblaku.github.io/wow-forever-kb/ai/item/22401.md) · Relic Libram · req 57
+- [Libram of Infusion](https://gblaku.github.io/wow-forever-kb/ai/item/279248.md) · Relic Libram · req 60
+- [Libram of Invocation](https://gblaku.github.io/wow-forever-kb/ai/item/249442.md) · Relic Libram · req 40
+- [Libram of Judgement](https://gblaku.github.io/wow-forever-kb/ai/item/205420.md) · Relic Libram · req 1
+- [Libram of Justice](https://gblaku.github.io/wow-forever-kb/ai/item/208851.md) · Relic Libram · req 1
+- [Libram of Law](https://gblaku.github.io/wow-forever-kb/ai/item/272435.md) · Relic Libram · req 60
+- [Libram of Light](https://gblaku.github.io/wow-forever-kb/ai/item/23006.md) · Relic Libram · req 60
+- [Libram of Protection](https://gblaku.github.io/wow-forever-kb/ai/item/18334.md) · Non-equippable Book · req 50
+- [Libram of Rapidity](https://gblaku.github.io/wow-forever-kb/ai/item/18332.md) · Non-equippable Book · req 50
+- [Libram of Resilience](https://gblaku.github.io/wow-forever-kb/ai/item/11736.md) · Non-equippable Book · req 50
+- [Libram of Rumination](https://gblaku.github.io/wow-forever-kb/ai/item/11732.md) · Non-equippable Book · req 50
+- [Libram of Tenacity](https://gblaku.github.io/wow-forever-kb/ai/item/11734.md) · Non-equippable Book · req 50
+- [Libram of Truth](https://gblaku.github.io/wow-forever-kb/ai/item/22400.md) · Relic Libram · req 52
+- [Libram of Voracity](https://gblaku.github.io/wow-forever-kb/ai/item/11737.md) · Non-equippable Book · req 50
+- [Libram: Blessing of Might VII](https://gblaku.github.io/wow-forever-kb/ai/item/21289.md) · Non-equippable Book · req 60
+- [Libram: Blessing of Wisdom VI](https://gblaku.github.io/wow-forever-kb/ai/item/21288.md) · Non-equippable Book · req 60
+- [Libram: Cleanse](https://gblaku.github.io/wow-forever-kb/ai/item/1139.md) · Non-equippable Book · req 30
+- [Libram: Crusader Strike](https://gblaku.github.io/wow-forever-kb/ai/item/8912.md) · Non-equippable Book · req 10
+- [Libram: Crusader Strike II](https://gblaku.github.io/wow-forever-kb/ai/item/8914.md) · Non-equippable Book · req 22
+- [Libram: Crusader Strike III](https://gblaku.github.io/wow-forever-kb/ai/item/8920.md) · Non-equippable Book · req 34
+- [Libram: Crusader Strike IV](https://gblaku.github.io/wow-forever-kb/ai/item/8931.md) · Non-equippable Book · req 46
+- [Libram: Crusader Strike V](https://gblaku.github.io/wow-forever-kb/ai/item/8944.md) · Non-equippable Book · req 58
+- [Libram: Divine Favor](https://gblaku.github.io/wow-forever-kb/ai/item/1138.md) · Non-equippable Book · req 4
+- [Libram: Divine Favor II](https://gblaku.github.io/wow-forever-kb/ai/item/1136.md) · Non-equippable Book · req 18
+- [Libram: Divine Shield](https://gblaku.github.io/wow-forever-kb/ai/item/1144.md) · Non-equippable Book · req 34
+- [Libram: Divine Shield II](https://gblaku.github.io/wow-forever-kb/ai/item/5683.md) · Non-equippable Book · req 50
+- [Libram: Exorcism](https://gblaku.github.io/wow-forever-kb/ai/item/5672.md) · Non-equippable Book · req 20
+- [Libram: Exorcism II](https://gblaku.github.io/wow-forever-kb/ai/item/5673.md) · Non-equippable Book · req 28
+- [Libram: Exorcism III](https://gblaku.github.io/wow-forever-kb/ai/item/5674.md) · Non-equippable Book · req 36
+- [Libram: Exorcism IV](https://gblaku.github.io/wow-forever-kb/ai/item/8929.md) · Non-equippable Book · req 44
+- [Libram: Exorcism V](https://gblaku.github.io/wow-forever-kb/ai/item/8939.md) · Non-equippable Book · req 52
+- [Libram: Exorcism VI](https://gblaku.github.io/wow-forever-kb/ai/item/8947.md) · Non-equippable Book · req 60
+- [Libram: Fist of Justice](https://gblaku.github.io/wow-forever-kb/ai/item/8911.md) · Non-equippable Book · req 10
+- [Libram: Fist of Justice II](https://gblaku.github.io/wow-forever-kb/ai/item/8916.md) · Non-equippable Book · req 26
+- [Libram: Fist of Justice III](https://gblaku.github.io/wow-forever-kb/ai/item/8921.md) · Non-equippable Book · req 40
+- [Libram: Fist of Justice IV](https://gblaku.github.io/wow-forever-kb/ai/item/8940.md) · Non-equippable Book · req 54
+- [Libram: Holy Light II](https://gblaku.github.io/wow-forever-kb/ai/item/1141.md) · Non-equippable Book · req 6
+- [Libram: Holy Light III](https://gblaku.github.io/wow-forever-kb/ai/item/1151.md) · Non-equippable Book · req 14
+- [Libram: Holy Light IV](https://gblaku.github.io/wow-forever-kb/ai/item/1534.md) · Non-equippable Book · req 22
+- [Libram: Holy Light IX](https://gblaku.github.io/wow-forever-kb/ai/item/21290.md) · Non-equippable Book · req 60
+- [Libram: Holy Light V](https://gblaku.github.io/wow-forever-kb/ai/item/4164.md) · Non-equippable Book · req 30
+- [Libram: Holy Light VI](https://gblaku.github.io/wow-forever-kb/ai/item/4165.md) · Non-equippable Book · req 38
+- [Libram: Holy Light VII](https://gblaku.github.io/wow-forever-kb/ai/item/8933.md) · Non-equippable Book · req 46
+- [Libram: Holy Light VIII](https://gblaku.github.io/wow-forever-kb/ai/item/8941.md) · Non-equippable Book · req 54
+- [Libram: Holy Strike II](https://gblaku.github.io/wow-forever-kb/ai/item/8909.md) · Non-equippable Book · req 8
+- [Libram: Holy Strike III](https://gblaku.github.io/wow-forever-kb/ai/item/8913.md) · Non-equippable Book · req 16
+- [Libram: Holy Strike IV](https://gblaku.github.io/wow-forever-kb/ai/item/8915.md) · Non-equippable Book · req 24
+- [Libram: Holy Strike V](https://gblaku.github.io/wow-forever-kb/ai/item/8919.md) · Non-equippable Book · req 32
+- [Libram: Holy Strike VI](https://gblaku.github.io/wow-forever-kb/ai/item/8922.md) · Non-equippable Book · req 40
+- [Libram: Holy Strike VII](https://gblaku.github.io/wow-forever-kb/ai/item/8934.md) · Non-equippable Book · req 48
+- [Libram: Holy Strike VIII](https://gblaku.github.io/wow-forever-kb/ai/item/8943.md) · Non-equippable Book · req 56
+- [Libram: Judgement](https://gblaku.github.io/wow-forever-kb/ai/item/4167.md) · Non-equippable Book · req 40
+- [Libram: Judgement II](https://gblaku.github.io/wow-forever-kb/ai/item/8935.md) · Non-equippable Book · req 50
+- [Libram: Judgement III](https://gblaku.github.io/wow-forever-kb/ai/item/8945.md) · Non-equippable Book · req 60
+- [Libram: Lay on Hands](https://gblaku.github.io/wow-forever-kb/ai/item/8910.md) · Non-equippable Book · req 10
+- [Libram: Lay on Hands II](https://gblaku.github.io/wow-forever-kb/ai/item/8917.md) · Non-equippable Book · req 30
+- [Libram: Lay on Hands III](https://gblaku.github.io/wow-forever-kb/ai/item/8937.md) · Non-equippable Book · req 50
+- [Libram: Purify](https://gblaku.github.io/wow-forever-kb/ai/item/1150.md) · Non-equippable Book · req 6
+- [Libram: Redemption](https://gblaku.github.io/wow-forever-kb/ai/item/5685.md) · Non-equippable Book · req 40
+- [Libram: Resurrection](https://gblaku.github.io/wow-forever-kb/ai/item/1146.md) · Non-equippable Book · req 12
+- [Libram: Seal of Fury](https://gblaku.github.io/wow-forever-kb/ai/item/6133.md) · Non-equippable Book · req 14
+- [Libram: Seal of Might](https://gblaku.github.io/wow-forever-kb/ai/item/5658.md) · Non-equippable Book · req 8
+- [Libram: Seal of Might II](https://gblaku.github.io/wow-forever-kb/ai/item/1149.md) · Non-equippable Book · req 20
+- [Libram: Seal of Might III](https://gblaku.github.io/wow-forever-kb/ai/item/5671.md) · Non-equippable Book · req 32
+- [Libram: Seal of Protection](https://gblaku.github.io/wow-forever-kb/ai/item/4166.md) · Non-equippable Book · req 8
+- [Libram: Seal of Protection II](https://gblaku.github.io/wow-forever-kb/ai/item/5680.md) · Non-equippable Book · req 20
+- [Libram: Seal of Protection III](https://gblaku.github.io/wow-forever-kb/ai/item/8918.md) · Non-equippable Book · req 30
+- [Libram: Seal of Righteousness](https://gblaku.github.io/wow-forever-kb/ai/item/5660.md) · Non-equippable Book · req 16
+- [Libram: Seal of Righteousness II](https://gblaku.github.io/wow-forever-kb/ai/item/5661.md) · Non-equippable Book · req 26
+- [Libram: Seal of Righteousness III](https://gblaku.github.io/wow-forever-kb/ai/item/5662.md) · Non-equippable Book · req 36
+- [Libram: Seal of Righteousness IV](https://gblaku.github.io/wow-forever-kb/ai/item/8930.md) · Non-equippable Book · req 46
+- [Libram: Seal of Righteousness V](https://gblaku.github.io/wow-forever-kb/ai/item/8942.md) · Non-equippable Book · req 56
+- [Libram: Seal of Sacrifice](https://gblaku.github.io/wow-forever-kb/ai/item/5678.md) · Non-equippable Book · req 36
+- [Libram: Seal of Salvation](https://gblaku.github.io/wow-forever-kb/ai/item/5684.md) · Non-equippable Book · req 22
+- [Libram: Seal of Wisdom](https://gblaku.github.io/wow-forever-kb/ai/item/6132.md) · Non-equippable Book · req 12
+- [Libram: Seal of Wisdom II](https://gblaku.github.io/wow-forever-kb/ai/item/5667.md) · Non-equippable Book · req 24
+- [Libram: Seal of Wisdom III](https://gblaku.github.io/wow-forever-kb/ai/item/5679.md) · Non-equippable Book · req 36
+- [Libram: Seal of Wrath](https://gblaku.github.io/wow-forever-kb/ai/item/1536.md) · Non-equippable Book · req 30
+- [Libram: Seal of Wrath II](https://gblaku.github.io/wow-forever-kb/ai/item/5666.md) · Non-equippable Book · req 40
+- [Libram: Seal of Wrath III](https://gblaku.github.io/wow-forever-kb/ai/item/8936.md) · Non-equippable Book · req 50
+- [Libram: Seal of Wrath IV](https://gblaku.github.io/wow-forever-kb/ai/item/5670.md) · Non-equippable Book · req 60
+- [Libram: Sense Undead](https://gblaku.github.io/wow-forever-kb/ai/item/5676.md) · Non-equippable Book · req 20
+- [Libram: Turn Undead](https://gblaku.github.io/wow-forever-kb/ai/item/5677.md) · Non-equippable Book · req 24
+- [Libram: Turn Undead II](https://gblaku.github.io/wow-forever-kb/ai/item/5682.md) · Non-equippable Book · req 38
+- [Libram: Turn Undead III](https://gblaku.github.io/wow-forever-kb/ai/item/8938.md) · Non-equippable Book · req 52
+- [Librarian's Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/3762.md) · Bag Bag · req -
+- [Library Scrip](https://gblaku.github.io/wow-forever-kb/ai/item/3898.md) · Non-equippable Quest · req -
+- [Lich's Index Finger](https://gblaku.github.io/wow-forever-kb/ai/item/273125.md) · Non-equippable Reagent · req -
+- [Lichbane](https://gblaku.github.io/wow-forever-kb/ai/item/275347.md) · Trinket Miscellaneous · req -
+- [Lieutenant Commander's Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/23306.md) · Head Mail · req 60
+- [Lieutenant Commander's Chain Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/16428.md) · Head Mail · req 58
+- [Lieutenant Commander's Chain Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/16427.md) · Shoulder Mail · req 58
+- [Lieutenant Commander's Chain Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/23307.md) · Shoulder Mail · req 60
+- [Lieutenant Commander's Crown](https://gblaku.github.io/wow-forever-kb/ai/item/16416.md) · Head Cloth · req 58
+- [Lieutenant Commander's Diadem](https://gblaku.github.io/wow-forever-kb/ai/item/17598.md) · Head Cloth · req 58
+- [Lieutenant Commander's Dragonhide Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/16423.md) · Shoulder Leather · req 58
+- [Lieutenant Commander's Dragonhide Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/23308.md) · Head Leather · req 60
+- [Lieutenant Commander's Dragonhide Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/23309.md) · Shoulder Leather · req 60
+- [Lieutenant Commander's Dragonhide Shroud](https://gblaku.github.io/wow-forever-kb/ai/item/16424.md) · Head Leather · req 58
+- [Lieutenant Commander's Dreadweave Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/23310.md) · Head Cloth · req 60
+- [Lieutenant Commander's Dreadweave Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/17569.md) · Shoulder Cloth · req 58
+- [Lieutenant Commander's Dreadweave Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/23311.md) · Shoulder Cloth · req 60
+- [Lieutenant Commander's Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/17566.md) · Head Cloth · req 58
+- [Lieutenant Commander's Lamellar Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/16434.md) · Head Plate · req 58
+- [Lieutenant Commander's Lamellar Headguard](https://gblaku.github.io/wow-forever-kb/ai/item/23276.md) · Head Plate · req 60
+- [Lieutenant Commander's Lamellar Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/16436.md) · Shoulder Plate · req 58
+- [Lieutenant Commander's Lamellar Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/23277.md) · Shoulder Plate · req 60
+- [Lieutenant Commander's Leather Helm](https://gblaku.github.io/wow-forever-kb/ai/item/23312.md) · Head Leather · req 60
+- [Lieutenant Commander's Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/23313.md) · Shoulder Leather · req 60
+- [Lieutenant Commander's Leather Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16420.md) · Shoulder Leather · req 58
+- [Lieutenant Commander's Leather Veil](https://gblaku.github.io/wow-forever-kb/ai/item/16418.md) · Head Leather · req 58
+- [Lieutenant Commander's Plate Helm](https://gblaku.github.io/wow-forever-kb/ai/item/16429.md) · Head Plate · req 58
+- [Lieutenant Commander's Plate Helm](https://gblaku.github.io/wow-forever-kb/ai/item/23314.md) · Head Plate · req 60
+- [Lieutenant Commander's Plate Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/16432.md) · Shoulder Plate · req 58
+- [Lieutenant Commander's Plate Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/23315.md) · Shoulder Plate · req 60
+- [Lieutenant Commander's Satin Amice](https://gblaku.github.io/wow-forever-kb/ai/item/17601.md) · Shoulder Cloth · req 58
+- [Lieutenant Commander's Satin Hood](https://gblaku.github.io/wow-forever-kb/ai/item/23316.md) · Head Cloth · req 60
+- [Lieutenant Commander's Satin Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/23317.md) · Shoulder Cloth · req 60
+- [Lieutenant Commander's Silk Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/23318.md) · Head Cloth · req 60
+- [Lieutenant Commander's Silk Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/23319.md) · Shoulder Cloth · req 60
+- [Lieutenant Commander's Silk Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16415.md) · Shoulder Cloth · req 58
+- [Lieutenant General's Mount](https://gblaku.github.io/wow-forever-kb/ai/item/16344.md) · Non-equippable Junk · req 60
+- [Lieutenant's Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/14544.md) · Non-equippable Quest · req -
+- [Life Channeling Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/23058.md) · Neck Miscellaneous · req 60
+- [Lifeblood Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/9641.md) · Neck Miscellaneous · req 43
+- [Lifeforce Dirk](https://gblaku.github.io/wow-forever-kb/ai/item/10750.md) · One-Hand Dagger · req -
+- [Lifegiving Gem](https://gblaku.github.io/wow-forever-kb/ai/item/19341.md) · Trinket Miscellaneous · req 60
+- [Lifeless Skull](https://gblaku.github.io/wow-forever-kb/ai/item/3671.md) · Non-equippable Junk · req -
+- [Lifeless Stone](https://gblaku.github.io/wow-forever-kb/ai/item/4784.md) · Non-equippable Junk · req -
+- [Lifelike Mechanical Toad](https://gblaku.github.io/wow-forever-kb/ai/item/15996.md) · Non-equippable Pet · req -
+- [Liferoot](https://gblaku.github.io/wow-forever-kb/ai/item/3357.md) · Non-equippable Herb · req -
+- [Lifestone](https://gblaku.github.io/wow-forever-kb/ai/item/833.md) · Trinket Miscellaneous · req 51
+- [Light Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/2304.md) · Non-equippable Permanent · req 1
+- [Light Bow](https://gblaku.github.io/wow-forever-kb/ai/item/4576.md) · Ranged Bow · req 16
+- [Light Chain Armor](https://gblaku.github.io/wow-forever-kb/ai/item/2398.md) · Chest Mail · req 5
+- [Light Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/2399.md) · Waist Mail · req 5
+- [Light Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2401.md) · Feet Mail · req 5
+- [Light Chain Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/2402.md) · Wrist Mail · req 5
+- [Light Chain Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2403.md) · Hands Mail · req 5
+- [Light Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/2400.md) · Legs Mail · req 5
+- [Light Crossbow](https://gblaku.github.io/wow-forever-kb/ai/item/15807.md) · Ranged Crossbow · req 3
+- [Light Feather](https://gblaku.github.io/wow-forever-kb/ai/item/17056.md) · Non-equippable Reagent · req -
+- [Light Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/2500.md) · Main Hand One-Handed Mace · req 2
+- [Light Hide](https://gblaku.github.io/wow-forever-kb/ai/item/783.md) · Non-equippable Leather · req -
+- [Light Hide Soft Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2301.md) · Feet Leather · req 1
+- [Light Hunting Bow](https://gblaku.github.io/wow-forever-kb/ai/item/2780.md) · Ranged Bow · req 14
+- [Light Hunting Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/12448.md) · Ranged Gun · req -
+- [Light Leather](https://gblaku.github.io/wow-forever-kb/ai/item/2318.md) · Non-equippable Leather · req -
+- [Light Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7281.md) · Wrist Leather · req 9
+- [Light Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/7282.md) · Legs Leather · req 14
+- [Light Leather Quiver](https://gblaku.github.io/wow-forever-kb/ai/item/7278.md) · Bag Quiver · req 1
+- [Light Leather Reagent Bag](https://gblaku.github.io/wow-forever-kb/ai/item/277715.md) · Bag Reagent Bag · req -
+- [Light Magesmith Robe](https://gblaku.github.io/wow-forever-kb/ai/item/2110.md) · Chest Cloth · req 1
+- [Light Mail Armor](https://gblaku.github.io/wow-forever-kb/ai/item/2392.md) · Chest Mail · req 5
+- [Light Mail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/2393.md) · Waist Mail · req 5
+- [Light Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2395.md) · Feet Mail · req 5
+- [Light Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/2396.md) · Wrist Mail · req 5
+- [Light Mail Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2397.md) · Hands Mail · req 5
+- [Light Mail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/2394.md) · Legs Mail · req 5
+- [Light Obsidian Belt](https://gblaku.github.io/wow-forever-kb/ai/item/22195.md) · Waist Mail · req 60
+- [Light of Elune](https://gblaku.github.io/wow-forever-kb/ai/item/5816.md) · Non-equippable Other · req -
+- [Light Plate Belt](https://gblaku.github.io/wow-forever-kb/ai/item/8081.md) · Waist Plate · req 52
+- [Light Plate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/8082.md) · Feet Plate · req 47
+- [Light Plate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/8083.md) · Wrist Plate · req 48
+- [Light Plate Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/8080.md) · Chest Plate · req 53
+- [Light Plate Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/8084.md) · Hands Plate · req 51
+- [Light Plate Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/8755.md) · Head Plate · req 50
+- [Light Plate Pants](https://gblaku.github.io/wow-forever-kb/ai/item/8085.md) · Legs Plate · req 50
+- [Light Plate Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/8086.md) · Shoulder Plate · req 49
+- [Light Quiver](https://gblaku.github.io/wow-forever-kb/ai/item/2101.md) · Bag Quiver · req 1
+- [Light Scimitar](https://gblaku.github.io/wow-forever-kb/ai/item/3783.md) · Main Hand One-Handed Sword · req 31
+- [Light Scorpid Armor](https://gblaku.github.io/wow-forever-kb/ai/item/4929.md) · Chest Leather · req -
+- [Light Shot](https://gblaku.github.io/wow-forever-kb/ai/item/2516.md) · Ammo Bullet · req 1
+- [Light Silithid Carapace](https://gblaku.github.io/wow-forever-kb/ai/item/20500.md) · Non-equippable Leather · req -
+- [Lightforge Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16723.md) · Waist Plate · req 53
+- [Lightforge Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16725.md) · Feet Plate · req 54
+- [Lightforge Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16722.md) · Wrist Plate · req 52
+- [Lightforge Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/16726.md) · Chest Plate · req 58
+- [Lightforge Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16724.md) · Hands Plate · req 54
+- [Lightforge Helm](https://gblaku.github.io/wow-forever-kb/ai/item/16727.md) · Head Plate · req 57
+- [Lightforge Ingot](https://gblaku.github.io/wow-forever-kb/ai/item/2702.md) · Non-equippable Quest · req -
+- [Lightforge Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/16728.md) · Legs Plate · req 56
+- [Lightforge Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16729.md) · Shoulder Plate · req 55
+- [Lightforged Blade](https://gblaku.github.io/wow-forever-kb/ai/item/20504.md) · Two-Hand Two-Handed Sword · req 47
+- [Lightheel Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15461.md) · Feet Cloth · req -
+- [Lightning Eel](https://gblaku.github.io/wow-forever-kb/ai/item/13757.md) · Non-equippable Other · req -
+- [Lightning Gland](https://gblaku.github.io/wow-forever-kb/ai/item/4898.md) · Non-equippable Quest · req -
+- [Lightning in a Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/248613.md) · Non-equippable Food & Drink · req 15
+- [Lightning's Grasp](https://gblaku.github.io/wow-forever-kb/ai/item/280607.md) · Main Hand Fist Weapon · req 1
+- [Lightstep Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15456.md) · Legs Leather · req -
+- [Lightweight Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4946.md) · Feet Mail · req -
+- [Lil Timmy's Peashooter](https://gblaku.github.io/wow-forever-kb/ai/item/13136.md) · Ranged Gun · req 16
+- [Lil' Smoky](https://gblaku.github.io/wow-forever-kb/ai/item/11826.md) · Non-equippable Device · req -
+- [Lilac Sash](https://gblaku.github.io/wow-forever-kb/ai/item/6780.md) · Waist Cloth · req -
+- [Lillith's Remains](https://gblaku.github.io/wow-forever-kb/ai/item/3620.md) · Non-equippable Quest · req -
+- [Lily Root](https://gblaku.github.io/wow-forever-kb/ai/item/14894.md) · Non-equippable Other · req -
+- [Limb Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/12000.md) · Two-Hand Two-Handed Axe · req -
+- [Limited Invulnerability Potion](https://gblaku.github.io/wow-forever-kb/ai/item/3387.md) · Non-equippable Potions · req 45
+- [Linen Bag](https://gblaku.github.io/wow-forever-kb/ai/item/4238.md) · Bag Bag · req -
+- [Linen Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/1251.md) · Non-equippable Bandages · req -
+- [Linen Belt](https://gblaku.github.io/wow-forever-kb/ai/item/7026.md) · Waist Cloth · req 4
+- [Linen Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2569.md) · Feet Cloth · req 8
+- [Linen Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/2570.md) · Back Cloth · req 1
+- [Linen Cloth](https://gblaku.github.io/wow-forever-kb/ai/item/2589.md) · Non-equippable Cloth · req -
+- [Linen Moonthread](https://gblaku.github.io/wow-forever-kb/ai/item/268985.md) · Non-equippable Quest · req 1
+- [Linen Reagent Bag](https://gblaku.github.io/wow-forever-kb/ai/item/253664.md) · Bag Reagent Bag · req -
+- [Linked Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1746.md) · Waist Mail · req 20
+- [Linked Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/1747.md) · Feet Mail · req 16
+- [Linked Chain Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1748.md) · Wrist Mail · req 17
+- [Linked Chain Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1749.md) · Back Cloth · req 18
+- [Linked Chain Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1750.md) · Hands Mail · req 19
+- [Linked Chain Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1751.md) · Legs Mail · req 20
+- [Linked Chain Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/1752.md) · Shoulder Mail · req 16
+- [Linked Chain Vest](https://gblaku.github.io/wow-forever-kb/ai/item/1753.md) · Chest Mail · req 17
+- [Linken's Boomerang](https://gblaku.github.io/wow-forever-kb/ai/item/11905.md) · Trinket Miscellaneous · req -
+- [Linken's Superior Sword](https://gblaku.github.io/wow-forever-kb/ai/item/11162.md) · Non-equippable Quest · req -
+- [Linken's Sword of Mastery](https://gblaku.github.io/wow-forever-kb/ai/item/11902.md) · Main Hand One-Handed Sword · req -
+- [Linken's Tempered Sword](https://gblaku.github.io/wow-forever-kb/ai/item/11136.md) · Non-equippable Quest · req -
+- [Linken's Training Sword](https://gblaku.github.io/wow-forever-kb/ai/item/11133.md) · Non-equippable Quest · req -
+- [Linkue Combatant Icon](https://gblaku.github.io/wow-forever-kb/ai/item/230008.md) · Non-equippable Key · req 60
+- [Lion Meat](https://gblaku.github.io/wow-forever-kb/ai/item/3731.md) · Non-equippable Cooking · req -
+- [Lion-headed Key](https://gblaku.github.io/wow-forever-kb/ai/item/11106.md) · Non-equippable Quest · req -
+- [Lion-stamped Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1359.md) · Hands Leather · req -
+- [Lionfur Armor](https://gblaku.github.io/wow-forever-kb/ai/item/17922.md) · Chest Leather · req 5
+- [Lionheart Helm](https://gblaku.github.io/wow-forever-kb/ai/item/12640.md) · Head Plate · req 56
+- [List of Components](https://gblaku.github.io/wow-forever-kb/ai/item/236002.md) · Non-equippable Quest · req 1
+- [Lithe Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6201.md) · Feet Leather · req 7
+- [Lithic Icon](https://gblaku.github.io/wow-forever-kb/ai/item/206383.md) · Relic Totem · req 3
+- [Living Action Potion](https://gblaku.github.io/wow-forever-kb/ai/item/20008.md) · Non-equippable Potions · req 47
+- [Living Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15059.md) · Chest Leather · req 55
+- [Living Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/5608.md) · Head Cloth · req 35
+- [Living Crown](https://gblaku.github.io/wow-forever-kb/ai/item/252561.md) · Head Leather · req 56
+- [Living Essence](https://gblaku.github.io/wow-forever-kb/ai/item/12803.md) · Non-equippable Elemental · req -
+- [Living Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15060.md) · Legs Leather · req 52
+- [Living Root](https://gblaku.github.io/wow-forever-kb/ai/item/6631.md) · Two-Hand Staff · req 20
+- [Living Rot](https://gblaku.github.io/wow-forever-kb/ai/item/15447.md) · Non-equippable Quest · req -
+- [Living Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15061.md) · Shoulder Leather · req 49
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

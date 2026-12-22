@@ -1,0 +1,95 @@
+# Item names starting with DEP
+
+Name · slot/type · required level
+
+- [Depleted Crystal Heart](https://gblaku.github.io/wow-forever-kb/ai/item/286647.md) · Non-equippable Quest · req 1
+- [Depleted Crystal Heart](https://gblaku.github.io/wow-forever-kb/ai/item/286648.md) · Non-equippable Quest · req 1
+- [Depleted Essence of Fire](https://gblaku.github.io/wow-forever-kb/ai/item/230909.md) · Non-equippable Quest · req 1
+- [Depleted Essence of Frost](https://gblaku.github.io/wow-forever-kb/ai/item/230949.md) · Non-equippable Quest · req 1
+- [Depleted Eye of Influence](https://gblaku.github.io/wow-forever-kb/ai/item/275630.md) · Held In Off-hand Miscellaneous · req -
+- [Depleted Ritual Band](https://gblaku.github.io/wow-forever-kb/ai/item/281268.md) · Finger Miscellaneous · req -
+- [Depleted Scythe of Chaos (Devouring)](https://gblaku.github.io/wow-forever-kb/ai/item/231796.md) · Non-equippable Quest · req 1
+- [Depleted Scythe of Chaos (Enthralling)](https://gblaku.github.io/wow-forever-kb/ai/item/231795.md) · Non-equippable Quest · req 1
+- [Depleted Scythe of Chaos (Mischief)](https://gblaku.github.io/wow-forever-kb/ai/item/231793.md) · Non-equippable Quest · req 1
+- [Depleted Scythe of Chaos (Void)](https://gblaku.github.io/wow-forever-kb/ai/item/231794.md) · Non-equippable Quest · req 1
+- [Depleted Thorium Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/279263.md) · Feet Plate · req 60
+- [Depleted Windstone](https://gblaku.github.io/wow-forever-kb/ai/item/251931.md) · Non-equippable Junk · req -
+- [Depricated Razor Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/3031.md) · Ammo Arrow · req 30
+- [Depricated Sharp Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/2514.md) · Ammo Arrow · req 3
+- [Depricated Whipwood Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/3029.md) · Ammo Arrow · req 15
+- [Deptecated White Stallion Summoning (Mount)](https://gblaku.github.io/wow-forever-kb/ai/item/901.md) · Non-equippable Junk · req 1
+- [Deputization Authorization: Ashenvale Mission I](https://gblaku.github.io/wow-forever-kb/ai/item/220053.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission II](https://gblaku.github.io/wow-forever-kb/ai/item/220054.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission III](https://gblaku.github.io/wow-forever-kb/ai/item/220055.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission IV](https://gblaku.github.io/wow-forever-kb/ai/item/220056.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission IX](https://gblaku.github.io/wow-forever-kb/ai/item/220061.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission V](https://gblaku.github.io/wow-forever-kb/ai/item/220057.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission VI](https://gblaku.github.io/wow-forever-kb/ai/item/220058.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission VII](https://gblaku.github.io/wow-forever-kb/ai/item/220059.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission VIII](https://gblaku.github.io/wow-forever-kb/ai/item/220060.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission X](https://gblaku.github.io/wow-forever-kb/ai/item/220062.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission XI](https://gblaku.github.io/wow-forever-kb/ai/item/220063.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission XII](https://gblaku.github.io/wow-forever-kb/ai/item/220064.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission XIII](https://gblaku.github.io/wow-forever-kb/ai/item/220065.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission XIV](https://gblaku.github.io/wow-forever-kb/ai/item/220066.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission XV](https://gblaku.github.io/wow-forever-kb/ai/item/220067.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission XVI](https://gblaku.github.io/wow-forever-kb/ai/item/220068.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission XVII](https://gblaku.github.io/wow-forever-kb/ai/item/220069.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Ashenvale Mission XVIII](https://gblaku.github.io/wow-forever-kb/ai/item/220070.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission I](https://gblaku.github.io/wow-forever-kb/ai/item/219963.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission II](https://gblaku.github.io/wow-forever-kb/ai/item/219965.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission III](https://gblaku.github.io/wow-forever-kb/ai/item/219983.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission IV](https://gblaku.github.io/wow-forever-kb/ai/item/219984.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission IX](https://gblaku.github.io/wow-forever-kb/ai/item/219989.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission V](https://gblaku.github.io/wow-forever-kb/ai/item/219985.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission VI](https://gblaku.github.io/wow-forever-kb/ai/item/219986.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission VII](https://gblaku.github.io/wow-forever-kb/ai/item/219987.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission VIII](https://gblaku.github.io/wow-forever-kb/ai/item/219988.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission X](https://gblaku.github.io/wow-forever-kb/ai/item/219990.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission XI](https://gblaku.github.io/wow-forever-kb/ai/item/219991.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission XII](https://gblaku.github.io/wow-forever-kb/ai/item/219992.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission XIII](https://gblaku.github.io/wow-forever-kb/ai/item/219993.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission XIV](https://gblaku.github.io/wow-forever-kb/ai/item/219994.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission XV](https://gblaku.github.io/wow-forever-kb/ai/item/219995.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission XVI](https://gblaku.github.io/wow-forever-kb/ai/item/219996.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission XVII](https://gblaku.github.io/wow-forever-kb/ai/item/219997.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Duskwood Mission XVIII](https://gblaku.github.io/wow-forever-kb/ai/item/219998.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission I](https://gblaku.github.io/wow-forever-kb/ai/item/220089.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission II](https://gblaku.github.io/wow-forever-kb/ai/item/220090.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission III](https://gblaku.github.io/wow-forever-kb/ai/item/220091.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission IV](https://gblaku.github.io/wow-forever-kb/ai/item/220092.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission IX](https://gblaku.github.io/wow-forever-kb/ai/item/220097.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission V](https://gblaku.github.io/wow-forever-kb/ai/item/220093.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission VI](https://gblaku.github.io/wow-forever-kb/ai/item/220094.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission VII](https://gblaku.github.io/wow-forever-kb/ai/item/220095.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission VIII](https://gblaku.github.io/wow-forever-kb/ai/item/220096.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission X](https://gblaku.github.io/wow-forever-kb/ai/item/220098.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission XI](https://gblaku.github.io/wow-forever-kb/ai/item/220099.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission XII](https://gblaku.github.io/wow-forever-kb/ai/item/220100.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission XIII](https://gblaku.github.io/wow-forever-kb/ai/item/220101.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission XIV](https://gblaku.github.io/wow-forever-kb/ai/item/220102.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission XV](https://gblaku.github.io/wow-forever-kb/ai/item/220103.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission XVI](https://gblaku.github.io/wow-forever-kb/ai/item/220104.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission XVII](https://gblaku.github.io/wow-forever-kb/ai/item/220105.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Feralas Mission XVIII](https://gblaku.github.io/wow-forever-kb/ai/item/220106.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission I](https://gblaku.github.io/wow-forever-kb/ai/item/220071.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission II](https://gblaku.github.io/wow-forever-kb/ai/item/220072.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission III](https://gblaku.github.io/wow-forever-kb/ai/item/220073.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission IV](https://gblaku.github.io/wow-forever-kb/ai/item/220074.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission IX](https://gblaku.github.io/wow-forever-kb/ai/item/220079.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission V](https://gblaku.github.io/wow-forever-kb/ai/item/220075.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission VI](https://gblaku.github.io/wow-forever-kb/ai/item/220076.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission VII](https://gblaku.github.io/wow-forever-kb/ai/item/220077.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission VIII](https://gblaku.github.io/wow-forever-kb/ai/item/220078.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission X](https://gblaku.github.io/wow-forever-kb/ai/item/220080.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission XI](https://gblaku.github.io/wow-forever-kb/ai/item/220081.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission XII](https://gblaku.github.io/wow-forever-kb/ai/item/220082.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission XIII](https://gblaku.github.io/wow-forever-kb/ai/item/220083.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission XIV](https://gblaku.github.io/wow-forever-kb/ai/item/220084.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission XV](https://gblaku.github.io/wow-forever-kb/ai/item/220085.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission XVI](https://gblaku.github.io/wow-forever-kb/ai/item/220086.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission XVII](https://gblaku.github.io/wow-forever-kb/ai/item/220087.md) · Non-equippable Quest · req -
+- [Deputization Authorization: Hinterlands Mission XVIII](https://gblaku.github.io/wow-forever-kb/ai/item/220088.md) · Non-equippable Quest · req -
+- [Deputy Chain Coat](https://gblaku.github.io/wow-forever-kb/ai/item/1275.md) · Chest Mail · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

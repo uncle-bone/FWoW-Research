@@ -1,0 +1,206 @@
+# Item names starting with WAR
+
+Name · slot/type · required level
+
+- [War Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/2525.md) · Two-Hand Two-Handed Mace · req 30
+- [War Horn Mouthpiece](https://gblaku.github.io/wow-forever-kb/ai/item/6074.md) · Non-equippable Other · req -
+- [War Knife](https://gblaku.github.io/wow-forever-kb/ai/item/4571.md) · One-Hand Dagger · req 12
+- [War Maul](https://gblaku.github.io/wow-forever-kb/ai/item/2533.md) · Two-Hand Two-Handed Mace · req 40
+- [War Paint Anklewraps](https://gblaku.github.io/wow-forever-kb/ai/item/14722.md) · Feet Mail · req 12
+- [War Paint Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/14723.md) · Wrist Mail · req 12
+- [War Paint Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/14730.md) · Chest Mail · req 18
+- [War Paint Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14724.md) · Back Cloth · req 11
+- [War Paint Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14726.md) · Hands Mail · req 13
+- [War Paint Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/14727.md) · Legs Mail · req 14
+- [War Paint Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14729.md) · Shield Shield · req 15
+- [War Paint Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14728.md) · Shoulder Mail · req 17
+- [War Paint Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/14725.md) · Waist Mail · req 12
+- [War Paint Wrap](https://gblaku.github.io/wow-forever-kb/ai/item/276064.md) · Non-equippable Quest · req -
+- [War Painted Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/277222.md) · Wrist Leather · req -
+- [War Rider Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4745.md) · Wrist Mail · req -
+- [War Staff](https://gblaku.github.io/wow-forever-kb/ai/item/2535.md) · Two-Hand Staff · req 40
+- [War Torn Bands](https://gblaku.github.io/wow-forever-kb/ai/item/15482.md) · Wrist Mail · req 6
+- [War Torn Cape](https://gblaku.github.io/wow-forever-kb/ai/item/15483.md) · Back Cloth · req 5
+- [War Torn Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/15480.md) · Waist Mail · req 8
+- [War Torn Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/15481.md) · Feet Mail · req 8
+- [War Torn Handgrips](https://gblaku.github.io/wow-forever-kb/ai/item/15484.md) · Hands Mail · req 7
+- [War Torn Pants](https://gblaku.github.io/wow-forever-kb/ai/item/15485.md) · Legs Mail · req 9
+- [War Torn Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15486.md) · Shield Shield · req 7
+- [War Torn Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/15487.md) · Chest Mail · req 11
+- [Warbear Harness](https://gblaku.github.io/wow-forever-kb/ai/item/15064.md) · Chest Leather · req 50
+- [Warbear Helm](https://gblaku.github.io/wow-forever-kb/ai/item/252485.md) · Head Leather · req 56
+- [Warbear Leather](https://gblaku.github.io/wow-forever-kb/ai/item/15419.md) · Non-equippable Leather · req -
+- [Warbear Woolies](https://gblaku.github.io/wow-forever-kb/ai/item/15065.md) · Legs Leather · req 52
+- [Warblade of Caer Darrow](https://gblaku.github.io/wow-forever-kb/ai/item/13982.md) · Two-Hand Two-Handed Sword · req -
+- [Warblade of the Hakkari](https://gblaku.github.io/wow-forever-kb/ai/item/19865.md) · Main Hand One-Handed Sword · req 60
+- [Warblade of the Hakkari](https://gblaku.github.io/wow-forever-kb/ai/item/19866.md) · Off Hand One-Handed Sword · req 60
+- [Warbringer's Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/14941.md) · Wrist Plate · req 40
+- [Warbringer's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14943.md) · Waist Plate · req 40
+- [Warbringer's Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/14939.md) · Chest Plate · req 41
+- [Warbringer's Crown](https://gblaku.github.io/wow-forever-kb/ai/item/14944.md) · Head Plate · req 40
+- [Warbringer's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14942.md) · Hands Plate · req 40
+- [Warbringer's Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/14945.md) · Legs Plate · req 40
+- [Warbringer's Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/14940.md) · Feet Plate · req 40
+- [Warbringer's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14947.md) · Shield Shield · req 41
+- [Warbringer's Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/14946.md) · Shoulder Plate · req 40
+- [Warchief Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/7760.md) · Legs Leather · req 34
+- [Warchief's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/5750.md) · Waist Mail · req 18
+- [Warchief's Orders](https://gblaku.github.io/wow-forever-kb/ai/item/8463.md) · Non-equippable Quest · req -
+- [Ward of the Dead](https://gblaku.github.io/wow-forever-kb/ai/item/217727.md) · Trinket Miscellaneous · req -
+- [Ward of the Defiler](https://gblaku.github.io/wow-forever-kb/ai/item/10757.md) · Non-equippable Key · req -
+- [Ward of the Elements](https://gblaku.github.io/wow-forever-kb/ai/item/12065.md) · Trinket Miscellaneous · req -
+- [Ward of the Vale](https://gblaku.github.io/wow-forever-kb/ai/item/5357.md) · Shield Shield · req -
+- [Wardcleaver](https://gblaku.github.io/wow-forever-kb/ai/item/275824.md) · Two-Hand Two-Handed Axe · req 1
+- [Warden Staff](https://gblaku.github.io/wow-forever-kb/ai/item/943.md) · Two-Hand Staff · req 43
+- [Warden's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14602.md) · Back Cloth · req 34
+- [Warden's Enchanting Bag](https://gblaku.github.io/wow-forever-kb/ai/item/231644.md) · Non-equippable Junk · req -
+- [Warden's Footpads](https://gblaku.github.io/wow-forever-kb/ai/item/14599.md) · Feet Leather · req 37
+- [Warden's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14606.md) · Hands Leather · req 36
+- [Warden's Herb Bag](https://gblaku.github.io/wow-forever-kb/ai/item/231642.md) · Non-equippable Junk · req -
+- [Warden's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252460.md) · Waist Leather · req 30
+- [Warden's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252470.md) · Feet Leather · req 47
+- [Warden's Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252541.md) · Wrist Leather · req 45
+- [Warden's Leather Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252549.md) · Hands Leather · req 50
+- [Warden's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252527.md) · Hands Leather · req 35
+- [Warden's Leather Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/252466.md) · Feet Leather · req 40
+- [Warden's Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252536.md) · Shoulder Leather · req 42
+- [Warden's Leather Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/252475.md) · Waist Leather · req 50
+- [Warden's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14603.md) · Shoulder Leather · req 36
+- [Warden's Signet of Brilliance](https://gblaku.github.io/wow-forever-kb/ai/item/275982.md) · Finger Miscellaneous · req 60
+- [Warden's Signet of Ferocity](https://gblaku.github.io/wow-forever-kb/ai/item/275981.md) · Finger Miscellaneous · req 60
+- [Warden's Signet of Resolve](https://gblaku.github.io/wow-forever-kb/ai/item/275983.md) · Finger Miscellaneous · req 60
+- [Warden's Signet of Vigilance](https://gblaku.github.io/wow-forever-kb/ai/item/275984.md) · Finger Miscellaneous · req 60
+- [Warden's Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/14598.md) · Waist Leather · req 35
+- [Warden's Wizard Hat](https://gblaku.github.io/wow-forever-kb/ai/item/14604.md) · Head Leather · req 40
+- [Warden's Woolies](https://gblaku.github.io/wow-forever-kb/ai/item/14605.md) · Legs Leather · req 38
+- [Warden's Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/14601.md) · Chest Leather · req 39
+- [Warden's Wristbands](https://gblaku.github.io/wow-forever-kb/ai/item/14600.md) · Wrist Leather · req 35
+- [Warder's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/250558.md) · Waist Mail · req 30
+- [Warder's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250548.md) · Feet Plate · req 40
+- [Warder's Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/250568.md) · Hands Mail · req 35
+- [Warder's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/250553.md) · Hands Plate · req 50
+- [Warder's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/250578.md) · Shoulder Plate · req 42
+- [Warder's Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/250563.md) · Feet Plate · req 47
+- [Warder's Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/250573.md) · Waist Plate · req 50
+- [Warder's Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/250583.md) · Wrist Plate · req 45
+- [Warding Candle](https://gblaku.github.io/wow-forever-kb/ai/item/274918.md) · Non-equippable Other · req -
+- [Warforged Chestplate](https://gblaku.github.io/wow-forever-kb/ai/item/11195.md) · Chest Plate · req -
+- [Warglaive of Azzinoth (Left)](https://gblaku.github.io/wow-forever-kb/ai/item/18584.md) · One-Hand One-Handed Sword · req 70
+- [Warglaive of Azzinoth (Right)](https://gblaku.github.io/wow-forever-kb/ai/item/18583.md) · One-Hand One-Handed Sword · req 70
+- [Warleader's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14864.md) · Waist Plate · req 54
+- [Warleader's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/14869.md) · Wrist Plate · req 53
+- [Warleader's Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/14862.md) · Chest Plate · req 58
+- [Warleader's Crown](https://gblaku.github.io/wow-forever-kb/ai/item/14866.md) · Head Plate · req 57
+- [Warleader's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14863.md) · Hands Plate · req 55
+- [Warleader's Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/14865.md) · Feet Plate · req 55
+- [Warleader's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14867.md) · Legs Plate · req 57
+- [Warleader's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15991.md) · Shield Shield · req 58
+- [Warleader's Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/14868.md) · Shoulder Plate · req 56
+- [Warlock Orb 35](https://gblaku.github.io/wow-forever-kb/ai/item/6899.md) · Held In Off-hand Miscellaneous · req -
+- [Warlord Goretooth's Command](https://gblaku.github.io/wow-forever-kb/ai/item/12563.md) · Non-equippable Quest · req 55
+- [Warlord's Axe](https://gblaku.github.io/wow-forever-kb/ai/item/15238.md) · One-Hand One-Handed Axe · req 53
+- [Warlord's Chain Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/16565.md) · Chest Mail · req 60
+- [Warlord's Chain Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/16566.md) · Head Mail · req 60
+- [Warlord's Chain Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/16568.md) · Shoulder Mail · req 60
+- [Warlord's Dragonhide Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/16551.md) · Shoulder Leather · req 60
+- [Warlord's Dragonhide Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/16549.md) · Chest Leather · req 60
+- [Warlord's Dragonhide Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/16550.md) · Head Leather · req 60
+- [Warlord's Dreadweave Hood](https://gblaku.github.io/wow-forever-kb/ai/item/17591.md) · Head Cloth · req 60
+- [Warlord's Dreadweave Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/17590.md) · Shoulder Cloth · req 60
+- [Warlord's Dreadweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/17592.md) · Chest Cloth · req 60
+- [Warlord's Leather Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/16563.md) · Chest Leather · req 60
+- [Warlord's Leather Helm](https://gblaku.github.io/wow-forever-kb/ai/item/16561.md) · Head Leather · req 60
+- [Warlord's Leather Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16562.md) · Shoulder Leather · req 60
+- [Warlord's Mail Armor](https://gblaku.github.io/wow-forever-kb/ai/item/16577.md) · Chest Mail · req 60
+- [Warlord's Mail Helm](https://gblaku.github.io/wow-forever-kb/ai/item/16578.md) · Head Mail · req 60
+- [Warlord's Mail Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16580.md) · Shoulder Mail · req 60
+- [Warlord's Plate Armor](https://gblaku.github.io/wow-forever-kb/ai/item/16541.md) · Chest Plate · req 60
+- [Warlord's Plate Headpiece](https://gblaku.github.io/wow-forever-kb/ai/item/16542.md) · Head Plate · req 60
+- [Warlord's Plate Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/16544.md) · Shoulder Plate · req 60
+- [Warlord's Satin Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/17623.md) · Head Cloth · req 60
+- [Warlord's Satin Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/17622.md) · Shoulder Cloth · req 60
+- [Warlord's Satin Robes](https://gblaku.github.io/wow-forever-kb/ai/item/17624.md) · Chest Cloth · req 60
+- [Warlord's Silk Amice](https://gblaku.github.io/wow-forever-kb/ai/item/16536.md) · Shoulder Cloth · req 60
+- [Warlord's Silk Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/16533.md) · Head Cloth · req 60
+- [Warlord's Silk Raiment](https://gblaku.github.io/wow-forever-kb/ai/item/16535.md) · Chest Cloth · req 60
+- [Warlords Deck](https://gblaku.github.io/wow-forever-kb/ai/item/19257.md) · Non-equippable Quest · req 1
+- [Warlords Deck](https://gblaku.github.io/wow-forever-kb/ai/item/235277.md) · Non-equippable Junk · req 1
+- [Warm Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4772.md) · Back Cloth · req 6
+- [Warm Fur](https://gblaku.github.io/wow-forever-kb/ai/item/229416.md) · Non-equippable Quest · req -
+- [Warm Winter Robe](https://gblaku.github.io/wow-forever-kb/ai/item/3216.md) · Chest Cloth · req -
+- [Warmaster Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/12935.md) · Legs Plate · req 58
+- [Warmed Rumsey Rum with Cream](https://gblaku.github.io/wow-forever-kb/ai/item/227286.md) · Non-equippable Other · req -
+- [Warmonger](https://gblaku.github.io/wow-forever-kb/ai/item/13052.md) · Two-Hand Two-Handed Sword · req 47
+- [Warmonger's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/9961.md) · Waist Mail · req 42
+- [Warmonger's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9956.md) · Wrist Mail · req 41
+- [Warmonger's Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/9958.md) · Shield Shield · req 45
+- [Warmonger's Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/9957.md) · Chest Mail · req 45
+- [Warmonger's Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/9963.md) · Head Mail · req 43
+- [Warmonger's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9959.md) · Back Cloth · req 40
+- [Warmonger's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/9960.md) · Hands Mail · req 42
+- [Warmonger's Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/9962.md) · Feet Mail · req 43
+- [Warmonger's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9964.md) · Legs Mail · req 44
+- [Warmonger's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/9965.md) · Shoulder Mail · req 44
+- [Warmth of Forgiveness](https://gblaku.github.io/wow-forever-kb/ai/item/23027.md) · Trinket Miscellaneous · req 60
+- [Warosh's Mojo](https://gblaku.github.io/wow-forever-kb/ai/item/12712.md) · Non-equippable Other · req -
+- [Warosh's Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/12730.md) · Non-equippable Quest · req -
+- [Warped Blade](https://gblaku.github.io/wow-forever-kb/ai/item/1821.md) · Main Hand One-Handed Sword · req 19
+- [Warped Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1505.md) · Back Cloth · req 7
+- [Warped Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1502.md) · Waist Leather · req 9
+- [Warped Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/1503.md) · Feet Leather · req 10
+- [Warped Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1504.md) · Wrist Leather · req 6
+- [Warped Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1506.md) · Hands Leather · req 8
+- [Warped Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1507.md) · Legs Leather · req 9
+- [Warped Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/1509.md) · Chest Leather · req 6
+- [Warped Metal Scrap](https://gblaku.github.io/wow-forever-kb/ai/item/269246.md) · Non-equippable Quest · req -
+- [Warpwood Binding](https://gblaku.github.io/wow-forever-kb/ai/item/18393.md) · Waist Mail · req 56
+- [Warrior's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2967.md) · Feet Mail · req 5
+- [Warrior's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3214.md) · Wrist Mail · req 4
+- [Warrior's Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/3648.md) · Shield Shield · req 4
+- [Warrior's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4658.md) · Back Cloth · req 3
+- [Warrior's Embrace](https://gblaku.github.io/wow-forever-kb/ai/item/10845.md) · Chest Plate · req 49
+- [Warrior's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/4659.md) · Waist Mail · req 3
+- [Warrior's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2968.md) · Hands Mail · req 4
+- [Warrior's Honor](https://gblaku.github.io/wow-forever-kb/ai/item/7550.md) · Neck Miscellaneous · req 42
+- [Warrior's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2966.md) · Legs Mail · req 5
+- [Warrior's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/1438.md) · Shield Shield · req 4
+- [Warrior's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/2965.md) · Chest Mail · req 6
+- [Warsong Axe Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/16745.md) · Non-equippable Quest · req -
+- [Warsong Battle Drum](https://gblaku.github.io/wow-forever-kb/ai/item/211816.md) · Non-equippable Other · req 1
+- [Warsong Battle Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/19505.md) · Tabard Miscellaneous · req -
+- [Warsong Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16977.md) · Feet Leather · req -
+- [Warsong Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16978.md) · Hands Mail · req -
+- [Warsong Gulch Enriched Ration](https://gblaku.github.io/wow-forever-kb/ai/item/19060.md) · Non-equippable Other · req 45
+- [Warsong Gulch Field Ration](https://gblaku.github.io/wow-forever-kb/ai/item/19062.md) · Non-equippable Other · req 25
+- [Warsong Gulch Iron Ration](https://gblaku.github.io/wow-forever-kb/ai/item/19061.md) · Non-equippable Other · req 35
+- [Warsong Gulch Mageweave Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/19067.md) · Non-equippable Bandages · req 35
+- [Warsong Gulch Mark of Honor](https://gblaku.github.io/wow-forever-kb/ai/item/20558.md) · Non-equippable Other · req -
+- [Warsong Gulch Ribbon of Sacrifice](https://gblaku.github.io/wow-forever-kb/ai/item/20256.md) · Non-equippable Quest · req -
+- [Warsong Gulch Runecloth Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/19066.md) · Non-equippable Bandages · req 45
+- [Warsong Gulch Silk Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/19068.md) · Non-equippable Bandages · req 25
+- [Warsong Mark of Honor](https://gblaku.github.io/wow-forever-kb/ai/item/19322.md) · Non-equippable Quest · req -
+- [Warsong Oil](https://gblaku.github.io/wow-forever-kb/ai/item/16744.md) · Non-equippable Quest · req -
+- [Warsong Outrider Mark](https://gblaku.github.io/wow-forever-kb/ai/item/211814.md) · Non-equippable Quest · req 18
+- [Warsong Outrider Update](https://gblaku.github.io/wow-forever-kb/ai/item/16765.md) · Non-equippable Quest · req -
+- [Warsong Report](https://gblaku.github.io/wow-forever-kb/ai/item/16746.md) · Non-equippable Quest · req -
+- [Warsong Runner Update](https://gblaku.github.io/wow-forever-kb/ai/item/16763.md) · Non-equippable Quest · req -
+- [Warsong Sash](https://gblaku.github.io/wow-forever-kb/ai/item/16975.md) · Waist Cloth · req -
+- [Warsong Saw Blades](https://gblaku.github.io/wow-forever-kb/ai/item/16742.md) · Non-equippable Quest · req -
+- [Warsong Scout Update](https://gblaku.github.io/wow-forever-kb/ai/item/16764.md) · Non-equippable Quest · req -
+- [Warstrife Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/11821.md) · Legs Leather · req 53
+- [Warstrike Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/14810.md) · Wrist Mail · req 54
+- [Warstrike Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14808.md) · Waist Mail · req 54
+- [Warstrike Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/14812.md) · Shield Shield · req 59
+- [Warstrike Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14813.md) · Back Cloth · req 52
+- [Warstrike Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/14811.md) · Chest Mail · req 59
+- [Warstrike Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14815.md) · Hands Mail · req 57
+- [Warstrike Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/14814.md) · Head Mail · req 58
+- [Warstrike Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/14816.md) · Legs Mail · req 57
+- [Warstrike Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/14809.md) · Feet Mail · req 57
+- [Warstrike Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14817.md) · Shoulder Mail · req 57
+- [Wartorn Chain Scrap](https://gblaku.github.io/wow-forever-kb/ai/item/22374.md) · Non-equippable Quest · req -
+- [Wartorn Cloth Scrap](https://gblaku.github.io/wow-forever-kb/ai/item/22376.md) · Non-equippable Quest · req -
+- [Wartorn Leather Scrap](https://gblaku.github.io/wow-forever-kb/ai/item/22373.md) · Non-equippable Quest · req -
+- [Wartorn Plate Scrap](https://gblaku.github.io/wow-forever-kb/ai/item/22375.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

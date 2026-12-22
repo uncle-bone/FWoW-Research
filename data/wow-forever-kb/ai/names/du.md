@@ -1,0 +1,95 @@
+# Item names starting with DU
+
+Name · slot/type · required level
+
+- [Dual Reinforced Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9625.md) · Legs Mail · req -
+- [Dudd's Second-Favorite Wand](https://gblaku.github.io/wow-forever-kb/ai/item/277256.md) · Ranged Wand · req 40
+- [Dudd's Thinkin' Cap](https://gblaku.github.io/wow-forever-kb/ai/item/277211.md) · Head Cloth · req -
+- [Duke's Seal](https://gblaku.github.io/wow-forever-kb/ai/item/20485.md) · Non-equippable Quest · req -
+- [Dull Blade](https://gblaku.github.io/wow-forever-kb/ai/item/1384.md) · Main Hand One-Handed Sword · req 1
+- [Dull Drakefire Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/16888.md) · Non-equippable Quest · req -
+- [Dull Elemental Bracer](https://gblaku.github.io/wow-forever-kb/ai/item/6438.md) · Non-equippable Junk · req -
+- [Dull Frenzy Scale](https://gblaku.github.io/wow-forever-kb/ai/item/537.md) · Non-equippable Junk · req -
+- [Dull Heater Shield](https://gblaku.github.io/wow-forever-kb/ai/item/1201.md) · Shield Shield · req 5
+- [Dull Iron Key](https://gblaku.github.io/wow-forever-kb/ai/item/3467.md) · Non-equippable Key · req -
+- [Dull Kodo Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/4779.md) · Non-equippable Junk · req -
+- [Dull Storm Orb](https://gblaku.github.io/wow-forever-kb/ai/item/277661.md) · Non-equippable Quest · req 7
+- [Dummy Mask](https://gblaku.github.io/wow-forever-kb/ai/item/20386.md) · Head Other · req -
+- [Dun Morogh Pig Meat](https://gblaku.github.io/wow-forever-kb/ai/item/208192.md) · Non-equippable Junk · req 1
+- [Dun Morogh Treasure Map](https://gblaku.github.io/wow-forever-kb/ai/item/208220.md) · Non-equippable Other · req 1
+- [Dunes Deck](https://gblaku.github.io/wow-forever-kb/ai/item/221289.md) · Non-equippable Junk · req 1
+- [Dunestalker's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20715.md) · Feet Leather · req -
+- [Durability Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14390.md) · Waist Cloth · req -
+- [Durability Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14384.md) · Feet Cloth · req -
+- [Durability Bow](https://gblaku.github.io/wow-forever-kb/ai/item/14394.md) · Ranged Bow · req -
+- [Durability Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/14383.md) · Wrist Cloth · req -
+- [Durability Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/14382.md) · Chest Cloth · req -
+- [Durability Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14385.md) · Back Cloth · req -
+- [Durability Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14387.md) · Hands Cloth · req -
+- [Durability Hat](https://gblaku.github.io/wow-forever-kb/ai/item/14386.md) · Head Cloth · req -
+- [Durability Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14388.md) · Legs Cloth · req -
+- [Durability Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14393.md) · Shield Shield · req -
+- [Durability Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/14389.md) · Shoulder Cloth · req -
+- [Durability Staff](https://gblaku.github.io/wow-forever-kb/ai/item/14392.md) · Two-Hand Staff · req -
+- [Durability Sword](https://gblaku.github.io/wow-forever-kb/ai/item/14391.md) · One-Hand One-Handed Sword · req -
+- [Durable Belt](https://gblaku.github.io/wow-forever-kb/ai/item/10404.md) · Waist Cloth · req 25
+- [Durable Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9820.md) · Feet Cloth · req 26
+- [Durable Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9821.md) · Wrist Cloth · req 25
+- [Durable Cape](https://gblaku.github.io/wow-forever-kb/ai/item/9822.md) · Back Cloth · req 24
+- [Durable Chain Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/6189.md) · Shoulder Mail · req -
+- [Durable Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9823.md) · Hands Cloth · req 26
+- [Durable Hat](https://gblaku.github.io/wow-forever-kb/ai/item/10289.md) · Head Cloth · req 27
+- [Durable Pants](https://gblaku.github.io/wow-forever-kb/ai/item/9825.md) · Legs Cloth · req 28
+- [Durable Robe](https://gblaku.github.io/wow-forever-kb/ai/item/9826.md) · Chest Cloth · req 29
+- [Durable Rod](https://gblaku.github.io/wow-forever-kb/ai/item/15935.md) · Held In Off-hand Miscellaneous · req 29
+- [Durable Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/9824.md) · Shoulder Cloth · req 27
+- [Durable Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/9819.md) · Chest Cloth · req 29
+- [Duracin Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10358.md) · Wrist Mail · req -
+- [Durgen Dirgehammer's Head](https://gblaku.github.io/wow-forever-kb/ai/item/274286.md) · Non-equippable Quest · req -
+- [Durnan's Scalding Mornbrew](https://gblaku.github.io/wow-forever-kb/ai/item/10439.md) · Non-equippable Quest · req -
+- [Durotar Pig Meat](https://gblaku.github.io/wow-forever-kb/ai/item/207590.md) · Non-equippable Junk · req 1
+- [Durotar Supply and Logistics Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/262764.md) · Tabard Miscellaneous · req -
+- [Durotar Tiger Fur](https://gblaku.github.io/wow-forever-kb/ai/item/4892.md) · Non-equippable Quest · req -
+- [Durotar Treasure Map](https://gblaku.github.io/wow-forever-kb/ai/item/207110.md) · Non-equippable Other · req 1
+- [Durtfeet Stompers](https://gblaku.github.io/wow-forever-kb/ai/item/9519.md) · Feet Cloth · req -
+- [Dusk Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5211.md) · Ranged Wand · req 20
+- [Duskbat Drape](https://gblaku.github.io/wow-forever-kb/ai/item/19982.md) · Back Cloth · req -
+- [Duskbat Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/2876.md) · Non-equippable Quest · req -
+- [Duskbat Wing](https://gblaku.github.io/wow-forever-kb/ai/item/3264.md) · Non-equippable Quest · req -
+- [Duskbat Wing Membrane](https://gblaku.github.io/wow-forever-kb/ai/item/278242.md) · Non-equippable Quest · req -
+- [Duskbringer](https://gblaku.github.io/wow-forever-kb/ai/item/2205.md) · Two-Hand Two-Handed Sword · req 20
+- [Dusksteel Throwing Knife](https://gblaku.github.io/wow-forever-kb/ai/item/20086.md) · Thrown Thrown · req -
+- [Duskweed Petal](https://gblaku.github.io/wow-forever-kb/ai/item/286214.md) · Non-equippable Quest · req 1
+- [Duskwing Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16994.md) · Hands Leather · req -
+- [Duskwing Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/16995.md) · Shoulder Leather · req -
+- [Duskwoven Amice](https://gblaku.github.io/wow-forever-kb/ai/item/10063.md) · Shoulder Cloth · req 46
+- [Duskwoven Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10059.md) · Wrist Cloth · req 45
+- [Duskwoven Branch](https://gblaku.github.io/wow-forever-kb/ai/item/15936.md) · Held In Off-hand Miscellaneous · req 50
+- [Duskwoven Cape](https://gblaku.github.io/wow-forever-kb/ai/item/10060.md) · Back Cloth · req 44
+- [Duskwoven Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10062.md) · Hands Cloth · req 46
+- [Duskwoven Pants](https://gblaku.github.io/wow-forever-kb/ai/item/10064.md) · Legs Cloth · req 48
+- [Duskwoven Robe](https://gblaku.github.io/wow-forever-kb/ai/item/10065.md) · Chest Cloth · req 50
+- [Duskwoven Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/10058.md) · Feet Cloth · req 45
+- [Duskwoven Sash](https://gblaku.github.io/wow-forever-kb/ai/item/10066.md) · Waist Cloth · req 44
+- [Duskwoven Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/10057.md) · Chest Cloth · req 50
+- [Duskwoven Turban](https://gblaku.github.io/wow-forever-kb/ai/item/10061.md) · Head Cloth · req 46
+- [Dusky Belt](https://gblaku.github.io/wow-forever-kb/ai/item/7387.md) · Waist Leather · req 34
+- [Dusky Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7390.md) · Feet Leather · req 35
+- [Dusky Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7378.md) · Wrist Leather · req 32
+- [Dusky Crab Cakes](https://gblaku.github.io/wow-forever-kb/ai/item/2250.md) · Non-equippable Quest · req -
+- [Dusky Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7374.md) · Chest Leather · req 30
+- [Dusky Leather Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/7373.md) · Legs Leather · req 28
+- [Dust Bowl](https://gblaku.github.io/wow-forever-kb/ai/item/4290.md) · Shield Shield · req 13
+- [Dust Devil Debris](https://gblaku.github.io/wow-forever-kb/ai/item/5669.md) · Non-equippable Quest · req -
+- [Dust of Decay](https://gblaku.github.io/wow-forever-kb/ai/item/2928.md) · Non-equippable Reagent · req -
+- [Dust of Deterioration](https://gblaku.github.io/wow-forever-kb/ai/item/8924.md) · Non-equippable Reagent · req -
+- [Dust-covered Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4921.md) · Legs Leather · req -
+- [Dustfall Robes](https://gblaku.github.io/wow-forever-kb/ai/item/15455.md) · Chest Cloth · req -
+- [Dustfeather Sash](https://gblaku.github.io/wow-forever-kb/ai/item/12589.md) · Waist Cloth · req 56
+- [Dustwind Turban](https://gblaku.github.io/wow-forever-kb/ai/item/21472.md) · Head Cloth · req 60
+- [Dusty Bag](https://gblaku.github.io/wow-forever-kb/ai/item/238681.md) · Non-equippable Other · req 60
+- [Dusty Chain Armor](https://gblaku.github.io/wow-forever-kb/ai/item/2016.md) · Chest Mail · req 21
+- [Dusty Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/19509.md) · Feet Mail · req 36
+- [Dusty Mining Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2036.md) · Hands Leather · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

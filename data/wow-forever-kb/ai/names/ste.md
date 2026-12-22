@@ -1,0 +1,56 @@
+# Item names starting with STE
+
+Name · slot/type · required level
+
+- [Steadfast Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/15590.md) · Wrist Mail · req 32
+- [Steadfast Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15591.md) · Chest Mail · req 38
+- [Steadfast Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15592.md) · Shield Shield · req 38
+- [Steadfast Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/5609.md) · Waist Leather · req -
+- [Steadfast Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15594.md) · Back Cloth · req 32
+- [Steadfast Coronet](https://gblaku.github.io/wow-forever-kb/ai/item/15593.md) · Head Mail · req 37
+- [Steadfast Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/15598.md) · Waist Mail · req 33
+- [Steadfast Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15595.md) · Hands Mail · req 34
+- [Steadfast Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/15596.md) · Legs Mail · req 36
+- [Steadfast Libram](https://gblaku.github.io/wow-forever-kb/ai/item/279247.md) · Relic Libram · req 60
+- [Steadfast Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15597.md) · Shoulder Mail · req 37
+- [Steadfast Stompers](https://gblaku.github.io/wow-forever-kb/ai/item/15589.md) · Feet Mail · req 36
+- [Steady Bastard Sword](https://gblaku.github.io/wow-forever-kb/ai/item/4939.md) · Two-Hand Two-Handed Sword · req -
+- [Stealthblade](https://gblaku.github.io/wow-forever-kb/ai/item/10625.md) · Main Hand Dagger · req 44
+- [Stealthman 52](https://gblaku.github.io/wow-forever-kb/ai/item/260827.md) · Non-equippable Device · req 55
+- [Steam Tonk Controller](https://gblaku.github.io/wow-forever-kb/ai/item/22728.md) · Non-equippable Other · req -
+- [Steamed Mandu](https://gblaku.github.io/wow-forever-kb/ai/item/16170.md) · Non-equippable Food & Drink · req 15
+- [Steaming Stag Steak](https://gblaku.github.io/wow-forever-kb/ai/item/250071.md) · Non-equippable Food & Drink · req 45
+- [Steamsaw](https://gblaku.github.io/wow-forever-kb/ai/item/17411.md) · Non-equippable Quest · req -
+- [Steamwheedle Fizzy Spirits](https://gblaku.github.io/wow-forever-kb/ai/item/17403.md) · Non-equippable Food & Drink · req -
+- [Steamwheedle Grips](https://gblaku.github.io/wow-forever-kb/ai/item/274755.md) · Hands Cloth · req 50
+- [Steel Arrowhead](https://gblaku.github.io/wow-forever-kb/ai/item/5123.md) · Non-equippable Junk · req -
+- [Steel Bar](https://gblaku.github.io/wow-forever-kb/ai/item/3859.md) · Non-equippable Metal & Stone · req -
+- [Steel Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/7963.md) · Chest Mail · req 35
+- [Steel Lockbox](https://gblaku.github.io/wow-forever-kb/ai/item/4637.md) · Non-equippable Junk · req -
+- [Steel Plate Helm](https://gblaku.github.io/wow-forever-kb/ai/item/7922.md) · Head Plate · req 40
+- [Steel Spear](https://gblaku.github.io/wow-forever-kb/ai/item/250605.md) · Two-Hand Polearm · req 32
+- [Steel Weapon Chain](https://gblaku.github.io/wow-forever-kb/ai/item/6041.md) · Non-equippable Permanent · req -
+- [Steel-clasped Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4534.md) · Wrist Mail · req -
+- [Steelarrow Crossbow](https://gblaku.github.io/wow-forever-kb/ai/item/6315.md) · Ranged Crossbow · req 22
+- [Steelcap Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15207.md) · Shield Shield · req -
+- [Steelclaw Reaver](https://gblaku.github.io/wow-forever-kb/ai/item/7761.md) · Main Hand One-Handed Axe · req 33
+- [Steelgrill's Tools](https://gblaku.github.io/wow-forever-kb/ai/item/2999.md) · Non-equippable Quest · req -
+- [Steelscale Crushfish](https://gblaku.github.io/wow-forever-kb/ai/item/6360.md) · One-Hand One-Handed Mace · req 20
+- [Steelsmith Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/10707.md) · Feet Plate · req -
+- [Steelsnap's Rib](https://gblaku.github.io/wow-forever-kb/ai/item/5837.md) · Non-equippable Quest · req -
+- [Stemleaf Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/11187.md) · Wrist Cloth · req -
+- [Sterling Chain Armor](https://gblaku.github.io/wow-forever-kb/ai/item/4015.md) · Chest Mail · req 57
+- [Sterling Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4008.md) · Waist Mail · req 58
+- [Sterling Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4009.md) · Feet Mail · req 60
+- [Sterling Chain Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4010.md) · Wrist Mail · req 61
+- [Sterling Chain Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4011.md) · Back Cloth · req 63
+- [Sterling Chain Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4012.md) · Hands Mail · req 62
+- [Sterling Chain Pants](https://gblaku.github.io/wow-forever-kb/ai/item/4013.md) · Legs Mail · req 59
+- [Sterling Chain Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/4014.md) · Shoulder Mail · req 64
+- [Sterling Silver Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250483.md) · Feet Mail · req 20
+- [Sterling Silver Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/250487.md) · Chest Mail · req 25
+- [Sterling Silver Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/250485.md) · Hands Mail · req 21
+- [Sterling Silver Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250484.md) · Legs Mail · req 21
+- [Sterling Silver Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/250486.md) · Shoulder Mail · req 22
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

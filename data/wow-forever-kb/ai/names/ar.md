@@ -1,0 +1,162 @@
+# Item names starting with AR
+
+Name · slot/type · required level
+
+- [Arachnid Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10777.md) · Hands Leather · req 37
+- [Arachnidian Armor](https://gblaku.github.io/wow-forever-kb/ai/item/14288.md) · Chest Cloth · req 52
+- [Arachnidian Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/14291.md) · Wrist Cloth · req 45
+- [Arachnidian Branch](https://gblaku.github.io/wow-forever-kb/ai/item/15985.md) · Held In Off-hand Miscellaneous · req 52
+- [Arachnidian Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14292.md) · Back Cloth · req 44
+- [Arachnidian Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/14293.md) · Head Cloth · req 50
+- [Arachnidian Footpads](https://gblaku.github.io/wow-forever-kb/ai/item/14290.md) · Feet Cloth · req 46
+- [Arachnidian Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/14289.md) · Waist Cloth · req 46
+- [Arachnidian Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14294.md) · Hands Cloth · req 46
+- [Arachnidian Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/14295.md) · Legs Cloth · req 50
+- [Arachnidian Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/14296.md) · Shoulder Cloth · req 47
+- [Arachnidian Robes](https://gblaku.github.io/wow-forever-kb/ai/item/14297.md) · Chest Cloth · req 52
+- [Araj's Phylactery Shard](https://gblaku.github.io/wow-forever-kb/ai/item/17114.md) · Non-equippable Quest · req -
+- [Araj's Scarab](https://gblaku.github.io/wow-forever-kb/ai/item/14610.md) · Non-equippable Quest · req -
+- [Arathi Armbands](https://gblaku.github.io/wow-forever-kb/ai/item/270080.md) · Wrist Leather · req -
+- [Arathi Basin Enriched Ration](https://gblaku.github.io/wow-forever-kb/ai/item/20062.md) · Non-equippable Other · req 45
+- [Arathi Basin Field Ration](https://gblaku.github.io/wow-forever-kb/ai/item/20063.md) · Non-equippable Other · req 25
+- [Arathi Basin Iron Ration](https://gblaku.github.io/wow-forever-kb/ai/item/20064.md) · Non-equippable Other · req 35
+- [Arathi Basin Mageweave Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/20065.md) · Non-equippable Bandages · req 35
+- [Arathi Basin Mark of Honor](https://gblaku.github.io/wow-forever-kb/ai/item/20559.md) · Non-equippable Other · req -
+- [Arathi Basin Runecloth Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/20066.md) · Non-equippable Bandages · req 45
+- [Arathi Basin Silk Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/20067.md) · Non-equippable Bandages · req 25
+- [Arathi Echo](https://gblaku.github.io/wow-forever-kb/ai/item/215427.md) · Non-equippable Junk · req 1
+- [Arathi Resource Crate](https://gblaku.github.io/wow-forever-kb/ai/item/19725.md) · Non-equippable Quest · req -
+- [Arathor Advanced Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/20231.md) · Non-equippable Other · req -
+- [Arathor Basic Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/20233.md) · Non-equippable Other · req -
+- [Arathor Battle Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/20132.md) · Tabard Miscellaneous · req -
+- [Arathor Standard Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/20236.md) · Non-equippable Other · req -
+- [Arbiter's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/11784.md) · Main Hand One-Handed Sword · req 48
+- [Arcane Armor](https://gblaku.github.io/wow-forever-kb/ai/item/8283.md) · Chest Cloth · req 56
+- [Arcane Bands](https://gblaku.github.io/wow-forever-kb/ai/item/8285.md) · Wrist Cloth · req 51
+- [Arcane Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/16040.md) · Non-equippable Explosives · req -
+- [Arcane Boots](https://gblaku.github.io/wow-forever-kb/ai/item/8284.md) · Feet Cloth · req 52
+- [Arcane Censer](https://gblaku.github.io/wow-forever-kb/ai/item/275730.md) · Non-equippable Other · req -
+- [Arcane Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/8286.md) · Back Cloth · req 50
+- [Arcane Cover](https://gblaku.github.io/wow-forever-kb/ai/item/8292.md) · Head Cloth · req 53
+- [Arcane Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/12363.md) · Non-equippable Other · req -
+- [Arcane Crystal Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/20037.md) · Neck Miscellaneous · req -
+- [Arcane Dust](https://gblaku.github.io/wow-forever-kb/ai/item/17019.md) · Non-equippable Reagent · req -
+- [Arcane Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/9155.md) · Non-equippable Elixirs · req 37
+- [Arcane Explainer: Magical Stuff in Simple Words](https://gblaku.github.io/wow-forever-kb/ai/item/248004.md) · Non-equippable Quest · req -
+- [Arcane Forge](https://gblaku.github.io/wow-forever-kb/ai/item/279987.md) · Non-equippable Other · req -
+- [Arcane Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/275939.md) · Non-equippable Junk · req -
+- [Arcane Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/8287.md) · Hands Cloth · req 52
+- [Arcane Infused Gem](https://gblaku.github.io/wow-forever-kb/ai/item/19336.md) · Trinket Miscellaneous · req 60
+- [Arcane Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/8289.md) · Legs Cloth · req 55
+- [Arcane Mantle of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/18171.md) · Non-equippable Quest · req -
+- [Arcane Mote](https://gblaku.github.io/wow-forever-kb/ai/item/251961.md) · Non-equippable Quest · req -
+- [Arcane Orb](https://gblaku.github.io/wow-forever-kb/ai/item/7507.md) · Held In Off-hand Miscellaneous · req -
+- [Arcane Pads](https://gblaku.github.io/wow-forever-kb/ai/item/8288.md) · Shoulder Cloth · req 54
+- [Arcane Powder](https://gblaku.github.io/wow-forever-kb/ai/item/17020.md) · Non-equippable Reagent · req -
+- [Arcane Quickener](https://gblaku.github.io/wow-forever-kb/ai/item/13320.md) · Non-equippable Quest · req -
+- [Arcane Robe](https://gblaku.github.io/wow-forever-kb/ai/item/8290.md) · Chest Cloth · req 56
+- [Arcane Runed Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4744.md) · Wrist Cloth · req -
+- [Arcane Salvager](https://gblaku.github.io/wow-forever-kb/ai/item/279985.md) · Non-equippable Other · req -
+- [Arcane Sash](https://gblaku.github.io/wow-forever-kb/ai/item/8291.md) · Waist Cloth · req 51
+- [Arcane Shard](https://gblaku.github.io/wow-forever-kb/ai/item/20085.md) · Non-equippable Junk · req -
+- [Arcane Staff](https://gblaku.github.io/wow-forever-kb/ai/item/9514.md) · Two-Hand Staff · req -
+- [Arcane Star](https://gblaku.github.io/wow-forever-kb/ai/item/15931.md) · Held In Off-hand Miscellaneous · req 56
+- [Arcane Wine](https://gblaku.github.io/wow-forever-kb/ai/item/260631.md) · Non-equippable Food & Drink · req -
+- [Arcanic Systems Manual](https://gblaku.github.io/wow-forever-kb/ai/item/209847.md) · Non-equippable Reagent · req -
+- [Arcanist Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16802.md) · Waist Cloth · req 60
+- [Arcanist Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/16799.md) · Wrist Cloth · req 60
+- [Arcanist Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16800.md) · Feet Cloth · req 60
+- [Arcanist Crown](https://gblaku.github.io/wow-forever-kb/ai/item/16795.md) · Head Cloth · req 60
+- [Arcanist Doan's Silver Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286267.md) · Non-equippable Junk · req -
+- [Arcanist Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16801.md) · Hands Cloth · req 60
+- [Arcanist Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16796.md) · Legs Cloth · req 60
+- [Arcanist Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/16797.md) · Shoulder Cloth · req 60
+- [Arcanist Robes](https://gblaku.github.io/wow-forever-kb/ai/item/16798.md) · Chest Cloth · req 60
+- [Arcanite Bar](https://gblaku.github.io/wow-forever-kb/ai/item/12360.md) · Non-equippable Metal & Stone · req -
+- [Arcanite Barding](https://gblaku.github.io/wow-forever-kb/ai/item/18753.md) · Non-equippable Quest · req -
+- [Arcanite Blacksmith Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/285281.md) · Thrown Thrown · req 49
+- [Arcanite Buoy](https://gblaku.github.io/wow-forever-kb/ai/item/21136.md) · Non-equippable Quest · req -
+- [Arcanite Champion](https://gblaku.github.io/wow-forever-kb/ai/item/12790.md) · Two-Hand Two-Handed Sword · req 58
+- [Arcanite Dragonling](https://gblaku.github.io/wow-forever-kb/ai/item/16022.md) · Trinket Miscellaneous · req 50
+- [Arcanite Fishing Pole](https://gblaku.github.io/wow-forever-kb/ai/item/19970.md) · Two-Hand Fishing Pole · req -
+- [Arcanite Reaper](https://gblaku.github.io/wow-forever-kb/ai/item/12784.md) · Two-Hand Two-Handed Axe · req 58
+- [Arcanite Rod](https://gblaku.github.io/wow-forever-kb/ai/item/16206.md) · Non-equippable Enchanting · req -
+- [Arcanite Skeleton Key](https://gblaku.github.io/wow-forever-kb/ai/item/15872.md) · Non-equippable Other · req -
+- [Arcanum of Focus](https://gblaku.github.io/wow-forever-kb/ai/item/18330.md) · Non-equippable Quest · req -
+- [Arcanum of Protection](https://gblaku.github.io/wow-forever-kb/ai/item/18331.md) · Non-equippable Quest · req -
+- [Arcanum of Rapidity](https://gblaku.github.io/wow-forever-kb/ai/item/18329.md) · Non-equippable Quest · req -
+- [Arced War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3191.md) · Two-Hand Two-Handed Axe · req 21
+- [Archaedic Shard](https://gblaku.github.io/wow-forever-kb/ai/item/9417.md) · Neck Miscellaneous · req 42
+- [Archaedic Stone](https://gblaku.github.io/wow-forever-kb/ai/item/11118.md) · Finger Miscellaneous · req 42
+- [Archaeologist's Gown](https://gblaku.github.io/wow-forever-kb/ai/item/270022.md) · Chest Cloth · req -
+- [Archaeologist's Quarry Boots](https://gblaku.github.io/wow-forever-kb/ai/item/11908.md) · Feet Cloth · req -
+- [Archaic Defender](https://gblaku.github.io/wow-forever-kb/ai/item/9385.md) · Two-Hand Two-Handed Sword · req 31
+- [Archaic Rune](https://gblaku.github.io/wow-forever-kb/ai/item/282400.md) · Non-equippable Quest · req -
+- [Archer's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/9855.md) · Waist Leather · req 30
+- [Archer's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9856.md) · Feet Leather · req 31
+- [Archer's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9857.md) · Wrist Leather · req 29
+- [Archer's Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/9858.md) · Shield Shield · req 31
+- [Archer's Cap](https://gblaku.github.io/wow-forever-kb/ai/item/9859.md) · Head Leather · req 31
+- [Archer's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9860.md) · Back Cloth · req 29
+- [Archer's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9861.md) · Hands Leather · req 30
+- [Archer's Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/9854.md) · Chest Leather · req 33
+- [Archer's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/270097.md) · Legs Mail · req -
+- [Archer's Longbow](https://gblaku.github.io/wow-forever-kb/ai/item/3038.md) · Ranged Bow · req 20
+- [Archer's Longbow](https://gblaku.github.io/wow-forever-kb/ai/item/15285.md) · Ranged Bow · req 27
+- [Archer's Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/9863.md) · Shoulder Leather · req 32
+- [Archer's Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/9862.md) · Legs Leather · req 32
+- [Archery Training Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/5394.md) · Hands Leather · req -
+- [Archeus](https://gblaku.github.io/wow-forever-kb/ai/item/2000.md) · Two-Hand Two-Handed Sword · req -
+- [Archimonde's Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286293.md) · Non-equippable Junk · req -
+- [Archimtiros' Ring of Reckoning](https://gblaku.github.io/wow-forever-kb/ai/item/19376.md) · Finger Miscellaneous · req 60
+- [Archivist Cape](https://gblaku.github.io/wow-forever-kb/ai/item/13386.md) · Back Cloth · req 56
+- [Archlight Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/15856.md) · Neck Miscellaneous · req -
+- [Archmage Antonidas: The Unabridged Autobiography](https://gblaku.github.io/wow-forever-kb/ai/item/203754.md) · Non-equippable Reagent · req -
+- [Archmage Theocritus' Research Journal](https://gblaku.github.io/wow-forever-kb/ai/item/203755.md) · Non-equippable Reagent · req -
+- [Archon Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/7759.md) · Chest Mail · req 33
+- [Archstrike Bow](https://gblaku.github.io/wow-forever-kb/ai/item/15289.md) · Ranged Bow · req 60
+- [Arclight Spanner](https://gblaku.github.io/wow-forever-kb/ai/item/6219.md) · Main Hand Miscellaneous · req -
+- [Arcmetal Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/16793.md) · Shoulder Mail · req -
+- [Arctic Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/7002.md) · Shield Shield · req -
+- [Arctic Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/12044.md) · Neck Miscellaneous · req 46
+- [Arctic Ring](https://gblaku.github.io/wow-forever-kb/ai/item/12014.md) · Finger Miscellaneous · req 48
+- [Ardent Custodian](https://gblaku.github.io/wow-forever-kb/ai/item/868.md) · Main Hand One-Handed Mace · req 38
+- [Arena Bands](https://gblaku.github.io/wow-forever-kb/ai/item/18711.md) · Wrist Mail · req 45
+- [Arena Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/18710.md) · Wrist Leather · req 45
+- [Arena Grand Master](https://gblaku.github.io/wow-forever-kb/ai/item/19024.md) · Trinket Miscellaneous · req 50
+- [Arena Master](https://gblaku.github.io/wow-forever-kb/ai/item/18706.md) · Trinket Miscellaneous · req 35
+- [Arena Spoils](https://gblaku.github.io/wow-forever-kb/ai/item/277534.md) · Non-equippable Other · req -
+- [Arena Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/18712.md) · Wrist Plate · req 45
+- [Arena Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/18709.md) · Wrist Cloth · req 45
+- [Argent Avenger](https://gblaku.github.io/wow-forever-kb/ai/item/13246.md) · One-Hand One-Handed Sword · req -
+- [Argent Boots](https://gblaku.github.io/wow-forever-kb/ai/item/19056.md) · Feet Cloth · req 53
+- [Argent Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/13249.md) · Two-Hand Staff · req -
+- [Argent Dawn Commission](https://gblaku.github.io/wow-forever-kb/ai/item/12846.md) · Trinket Miscellaneous · req -
+- [Argent Dawn Valor Token](https://gblaku.github.io/wow-forever-kb/ai/item/12844.md) · Non-equippable Quest · req -
+- [Argent Defender](https://gblaku.github.io/wow-forever-kb/ai/item/13243.md) · Shield Shield · req -
+- [Argent Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/19059.md) · Shoulder Cloth · req 56
+- [Arikara Serpent Skin](https://gblaku.github.io/wow-forever-kb/ai/item/12925.md) · Non-equippable Quest · req -
+- [Aristocratic Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/12546.md) · Wrist Cloth · req 49
+- [Arlokk's Grasp](https://gblaku.github.io/wow-forever-kb/ai/item/19910.md) · Off Hand Fist Weapon · req 60
+- [Arlokk's Hoodoo Stick](https://gblaku.github.io/wow-forever-kb/ai/item/19922.md) · Held In Off-hand Miscellaneous · req 60
+- [Armor of the Fang](https://gblaku.github.io/wow-forever-kb/ai/item/6473.md) · Chest Leather · req 18
+- [Armor of Thero-shan](https://gblaku.github.io/wow-forever-kb/ai/item/7950.md) · Chest Leather · req -
+- [Armor Piercer](https://gblaku.github.io/wow-forever-kb/ai/item/6679.md) · Two-Hand Polearm · req 24
+- [Armor Scraps](https://gblaku.github.io/wow-forever-kb/ai/item/17422.md) · Non-equippable Quest · req -
+- [Armored Chitin](https://gblaku.github.io/wow-forever-kb/ai/item/21222.md) · Non-equippable Junk · req -
+- [Arms Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/211447.md) · Non-equippable Quest · req -
+- [Armswake Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/13203.md) · Back Cloth · req 55
+- [Arnak's Hoof](https://gblaku.github.io/wow-forever-kb/ai/item/12884.md) · Non-equippable Other · req -
+- [Arthas' Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286281.md) · Non-equippable Junk · req -
+- [Arthas' Tears](https://gblaku.github.io/wow-forever-kb/ai/item/8836.md) · Non-equippable Herb · req -
+- [Artifact Seeker's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/277202.md) · Neck Miscellaneous · req -
+- [Artifact Storage Key](https://gblaku.github.io/wow-forever-kb/ai/item/206975.md) · Non-equippable Key · req -
+- [Artifact Storage Key](https://gblaku.github.io/wow-forever-kb/ai/item/228912.md) · Non-equippable Key · req -
+- [Artisan Cookbook](https://gblaku.github.io/wow-forever-kb/ai/item/16073.md) · Non-equippable Cooking · req -
+- [Artisan First Aid - Heal Thyself](https://gblaku.github.io/wow-forever-kb/ai/item/16085.md) · Non-equippable First Aid · req -
+- [Artisan Fishing - The Way of the Lure](https://gblaku.github.io/wow-forever-kb/ai/item/16082.md) · Non-equippable Fishing · req 35
+- [Artisan's Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/5016.md) · Legs Cloth · req -
+- [Artorius's Head](https://gblaku.github.io/wow-forever-kb/ai/item/18955.md) · Non-equippable Quest · req -
+- [Arugal's Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286283.md) · Non-equippable Junk · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

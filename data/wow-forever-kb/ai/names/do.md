@@ -1,0 +1,67 @@
+# Item names starting with DO
+
+Name · slot/type · required level
+
+- [Document Box](https://gblaku.github.io/wow-forever-kb/ai/item/274041.md) · Non-equippable Junk · req -
+- [Document Chest](https://gblaku.github.io/wow-forever-kb/ai/item/12778.md) · Non-equippable Quest · req -
+- [Document from Boomstick Imports](https://gblaku.github.io/wow-forever-kb/ai/item/18234.md) · Non-equippable Junk · req -
+- [Dog Training Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7756.md) · Hands Leather · req 29
+- [Dog Whistle](https://gblaku.github.io/wow-forever-kb/ai/item/3456.md) · Trinket Miscellaneous · req 25
+- [Dogran's Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/6626.md) · Non-equippable Quest · req -
+- [Dokebi Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14579.md) · Feet Leather · req 26
+- [Dokebi Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/14580.md) · Wrist Leather · req 22
+- [Dokebi Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/14608.md) · Shield Shield · req 26
+- [Dokebi Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14582.md) · Back Cloth · req 23
+- [Dokebi Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/14581.md) · Chest Leather · req 28
+- [Dokebi Cord](https://gblaku.github.io/wow-forever-kb/ai/item/14578.md) · Waist Leather · req 24
+- [Dokebi Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14583.md) · Hands Leather · req 27
+- [Dokebi Hat](https://gblaku.github.io/wow-forever-kb/ai/item/14584.md) · Head Leather · req 30
+- [Dokebi Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14585.md) · Legs Leather · req 27
+- [Dokebi Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14587.md) · Shoulder Leather · req 27
+- [Dolanaar Delivery](https://gblaku.github.io/wow-forever-kb/ai/item/7627.md) · Non-equippable Other · req -
+- [Don Julio's Band](https://gblaku.github.io/wow-forever-kb/ai/item/19325.md) · Finger Miscellaneous · req 55
+- [Don Mauricio's Band of Domination](https://gblaku.github.io/wow-forever-kb/ai/item/22433.md) · Finger Miscellaneous · req 58
+- [Don Rigoberto's Lost Hat](https://gblaku.github.io/wow-forever-kb/ai/item/21615.md) · Head Cloth · req 60
+- [Don Rodrigo's Band](https://gblaku.github.io/wow-forever-kb/ai/item/21563.md) · Finger Miscellaneous · req 60
+- [Doom Weed](https://gblaku.github.io/wow-forever-kb/ai/item/13702.md) · Non-equippable Quest · req -
+- [Doom's Edge](https://gblaku.github.io/wow-forever-kb/ai/item/19362.md) · One-Hand One-Handed Axe · req 60
+- [Doombringer](https://gblaku.github.io/wow-forever-kb/ai/item/13053.md) · Two-Hand Two-Handed Sword · req 55
+- [Doomcaller's Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/21337.md) · Head Cloth · req 60
+- [Doomcaller's Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/21338.md) · Feet Cloth · req 60
+- [Doomcaller's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/21335.md) · Shoulder Cloth · req 60
+- [Doomcaller's Robes](https://gblaku.github.io/wow-forever-kb/ai/item/21334.md) · Chest Cloth · req 60
+- [Doomcaller's Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/21336.md) · Legs Cloth · req 60
+- [Doomfinger](https://gblaku.github.io/wow-forever-kb/ai/item/22821.md) · Ranged Wand · req 60
+- [Doomforged Straightedge](https://gblaku.github.io/wow-forever-kb/ai/item/12535.md) · One-Hand One-Handed Sword · req 49
+- [Doomhide Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/18544.md) · Hands Leather · req 60
+- [Doomrigger's Clasp](https://gblaku.github.io/wow-forever-kb/ai/item/12352.md) · Non-equippable Quest · req -
+- [Doomsayer's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/4746.md) · Chest Cloth · req -
+- [Doomsday Flare](https://gblaku.github.io/wow-forever-kb/ai/item/18630.md) · Non-equippable Quest · req -
+- [Doomshot](https://gblaku.github.io/wow-forever-kb/ai/item/12654.md) · Ammo Arrow · req 54
+- [Doomspike](https://gblaku.github.io/wow-forever-kb/ai/item/3413.md) · One-Hand Dagger · req 20
+- [Doomulus Prime](https://gblaku.github.io/wow-forever-kb/ai/item/22348.md) · Two-Hand Two-Handed Mace · req -
+- [Doomwarder Blood](https://gblaku.github.io/wow-forever-kb/ai/item/6252.md) · Non-equippable Quest · req -
+- [Dormant Heart of the Mountain](https://gblaku.github.io/wow-forever-kb/ai/item/249473.md) · Trinket Miscellaneous · req 50
+- [Dormant Holy Rune](https://gblaku.github.io/wow-forever-kb/ai/item/213452.md) · Non-equippable Junk · req 1
+- [Dormant Runestone](https://gblaku.github.io/wow-forever-kb/ai/item/281359.md) · Non-equippable Key · req -
+- [Dormant Wind Kissed Blade](https://gblaku.github.io/wow-forever-kb/ai/item/19018.md) · Non-equippable Quest · req 60
+- [Double Axe](https://gblaku.github.io/wow-forever-kb/ai/item/927.md) · One-Hand One-Handed Axe · req 19
+- [Double Link Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/1717.md) · Chest Mail · req 25
+- [Double Mail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3808.md) · Waist Mail · req 29
+- [Double Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3809.md) · Feet Mail · req 27
+- [Double Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3810.md) · Wrist Mail · req 33
+- [Double Mail Coif](https://gblaku.github.io/wow-forever-kb/ai/item/8748.md) · Head Mail · req 25
+- [Double Mail Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3812.md) · Hands Mail · req 31
+- [Double Mail Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3813.md) · Legs Mail · req 30
+- [Double Mail Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/3814.md) · Shoulder Mail · req 34
+- [Double Mail Vest](https://gblaku.github.io/wow-forever-kb/ai/item/3815.md) · Chest Mail · req 28
+- [Double-barreled Shotgun](https://gblaku.github.io/wow-forever-kb/ai/item/2098.md) · Ranged Gun · req 22
+- [Double-bladed Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2499.md) · Two-Hand Two-Handed Axe · req 4
+- [Double-layered Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4962.md) · Hands Leather · req -
+- [Double-Plated Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/277241.md) · Legs Plate · req 40
+- [Double-Stitched Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3811.md) · Back Cloth · req 32
+- [Double-Stitched Robes](https://gblaku.github.io/wow-forever-kb/ai/item/2613.md) · Chest Cloth · req 8
+- [Double-Stitched Woolen Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/4314.md) · Shoulder Cloth · req 17
+- [Dowsing Rod](https://gblaku.github.io/wow-forever-kb/ai/item/263428.md) · Ranged Wand · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

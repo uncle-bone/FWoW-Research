@@ -1,0 +1,64 @@
+# Item names starting with AL
+
+Name · slot/type · required level
+
+- [Al'Aketh Cultist's Ear](https://gblaku.github.io/wow-forever-kb/ai/item/258771.md) · Non-equippable Junk · req -
+- [Al'Aketh Windstone Charm](https://gblaku.github.io/wow-forever-kb/ai/item/255658.md) · Non-equippable Quest · req -
+- [Al'Aketh Zealot's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/271756.md) · Waist Cosmetic · req 1
+- [Al'Aketh Zealot's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/271757.md) · Feet Cosmetic · req 1
+- [Al'Aketh Zealot's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/271758.md) · Back Cosmetic · req 1
+- [Al'Aketh Zealot's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/271760.md) · Hands Cosmetic · req 1
+- [Al'Aketh Zealot's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/271761.md) · Head Cosmetic · req 1
+- [Al'Aketh Zealot's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/271762.md) · Legs Cosmetic · req 1
+- [Al'Aketh Zealot's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/271764.md) · Shoulder Cosmetic · req 1
+- [Al'Aketh Zealot's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/271759.md) · Chest Cosmetic · req 1
+- [Al'Aketh Zealot's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/271763.md) · Chest Cosmetic · req 1
+- [Alabaster Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/8312.md) · Chest Plate · req 52
+- [Alabaster Idol](https://gblaku.github.io/wow-forever-kb/ai/item/20873.md) · Non-equippable Quest · req -
+- [Alabaster Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/8314.md) · Hands Plate · req 48
+- [Alabaster Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/8315.md) · Waist Plate · req 47
+- [Alabaster Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/8316.md) · Feet Plate · req 48
+- [Alabaster Plate Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/8317.md) · Head Plate · req 49
+- [Alabaster Plate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/8318.md) · Legs Plate · req 51
+- [Alabaster Plate Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/8319.md) · Shoulder Plate · req 50
+- [Alabaster Plate Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/8311.md) · Wrist Plate · req 48
+- [Alabaster Shield](https://gblaku.github.io/wow-forever-kb/ai/item/8320.md) · Shield Shield · req 52
+- [Alacritous Treads](https://gblaku.github.io/wow-forever-kb/ai/item/277234.md) · Feet Mail · req -
+- [Alanna's Embrace](https://gblaku.github.io/wow-forever-kb/ai/item/13314.md) · Chest Cloth · req 57
+- [Alaric's Head](https://gblaku.github.io/wow-forever-kb/ai/item/3316.md) · Non-equippable Quest · req -
+- [Alaric's Remains](https://gblaku.github.io/wow-forever-kb/ai/item/3318.md) · Non-equippable Quest · req -
+- [Albino Crocscale Boots](https://gblaku.github.io/wow-forever-kb/ai/item/17728.md) · Feet Leather · req 48
+- [Alchemist's Stone](https://gblaku.github.io/wow-forever-kb/ai/item/13503.md) · Trinket Miscellaneous · req 45
+- [Alchemist's Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5235.md) · Ranged Wand · req -
+- [Alchemy Certification](https://gblaku.github.io/wow-forever-kb/ai/item/271621.md) · Non-equippable Other · req 1
+- [Alchemy Laboratory](https://gblaku.github.io/wow-forever-kb/ai/item/279990.md) · Non-equippable Other · req -
+- [Alchemy Sign](https://gblaku.github.io/wow-forever-kb/ai/item/270877.md) · Non-equippable Other · req 1
+- [Alchemy Ward - Fel Ash Experimentation Notes](https://gblaku.github.io/wow-forever-kb/ai/item/273310.md) · Non-equippable Quest · req -
+- [Alcor's Sunrazor](https://gblaku.github.io/wow-forever-kb/ai/item/14555.md) · One-Hand Dagger · req 58
+- [Alex's Ring of Audacity](https://gblaku.github.io/wow-forever-kb/ai/item/12947.md) · Finger Miscellaneous · req -
+- [Alexston's Reply](https://gblaku.github.io/wow-forever-kb/ai/item/279048.md) · Non-equippable Quest · req 1
+- [Algae Fists](https://gblaku.github.io/wow-forever-kb/ai/item/6906.md) · Hands Mail · req 23
+- [Alien Egg](https://gblaku.github.io/wow-forever-kb/ai/item/12467.md) · Non-equippable Quest · req 1
+- [Alleria's Silver Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286265.md) · Non-equippable Junk · req -
+- [Alliance Battle Standard](https://gblaku.github.io/wow-forever-kb/ai/item/18606.md) · Non-equippable Other · req -
+- [Alliance Commendation Signet](https://gblaku.github.io/wow-forever-kb/ai/item/21436.md) · Non-equippable Junk · req -
+- [Alliance Equipment](https://gblaku.github.io/wow-forever-kb/ai/item/275646.md) · Non-equippable Quest · req -
+- [Alliance Gift Collection](https://gblaku.github.io/wow-forever-kb/ai/item/22262.md) · Non-equippable Holiday · req 1
+- [Alterac Assassin's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/270072.md) · Hands Leather · req -
+- [Alterac Granite](https://gblaku.github.io/wow-forever-kb/ai/item/4521.md) · Non-equippable Quest · req -
+- [Alterac Heavy Runecloth Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/19307.md) · Non-equippable Bandages · req -
+- [Alterac Manna Biscuit](https://gblaku.github.io/wow-forever-kb/ai/item/19301.md) · Non-equippable Food & Drink · req 51
+- [Alterac Ram Hide](https://gblaku.github.io/wow-forever-kb/ai/item/17642.md) · Non-equippable Quest · req -
+- [Alterac Signet Ring](https://gblaku.github.io/wow-forever-kb/ai/item/3505.md) · Non-equippable Quest · req -
+- [Alterac Swiss](https://gblaku.github.io/wow-forever-kb/ai/item/8932.md) · Non-equippable Food & Drink · req 45
+- [Alterac Valley Mark of Honor](https://gblaku.github.io/wow-forever-kb/ai/item/20560.md) · Non-equippable Other · req -
+- [Altered Black Dragonflight Molt](https://gblaku.github.io/wow-forever-kb/ai/item/11231.md) · Non-equippable Quest · req -
+- [Altered Black Dragonflight Molt](https://gblaku.github.io/wow-forever-kb/ai/item/11609.md) · Non-equippable Quest · req -
+- [Altered Concoction of Cleansing](https://gblaku.github.io/wow-forever-kb/ai/item/269013.md) · Non-equippable Quest · req -
+- [Altered Snapjaw Shell](https://gblaku.github.io/wow-forever-kb/ai/item/5098.md) · Non-equippable Quest · req -
+- [Althalaxx Orb](https://gblaku.github.io/wow-forever-kb/ai/item/209748.md) · Non-equippable Quest · req 1
+- [Althalaxx Orb](https://gblaku.github.io/wow-forever-kb/ai/item/209836.md) · Non-equippable Quest · req 1
+- [Altruist Ward](https://gblaku.github.io/wow-forever-kb/ai/item/228130.md) · Non-equippable Junk · req -
+- [Altruist Ward](https://gblaku.github.io/wow-forever-kb/ai/item/228131.md) · Non-equippable Junk · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

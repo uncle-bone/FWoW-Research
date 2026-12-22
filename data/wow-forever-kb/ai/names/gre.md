@@ -1,0 +1,163 @@
+# Item names starting with GRE
+
+Name · slot/type · required level
+
+- [Greasy Tinker's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/5327.md) · Legs Leather · req -
+- [Great Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2531.md) · Two-Hand Two-Handed Axe · req 39
+- [Great Brown Kodo](https://gblaku.github.io/wow-forever-kb/ai/item/18794.md) · Non-equippable Mount · req 60
+- [Great Goretusk Snout](https://gblaku.github.io/wow-forever-kb/ai/item/2296.md) · Non-equippable Cooking · req -
+- [Great Gray Kodo](https://gblaku.github.io/wow-forever-kb/ai/item/18795.md) · Non-equippable Mount · req 60
+- [Great Horned Owl](https://gblaku.github.io/wow-forever-kb/ai/item/8500.md) · Non-equippable Pet · req -
+- [Great Rage Potion](https://gblaku.github.io/wow-forever-kb/ai/item/5633.md) · Non-equippable Potions · req 25
+- [Great White Kodo](https://gblaku.github.io/wow-forever-kb/ai/item/18793.md) · Non-equippable Mount · req 60
+- [Greater Adept's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6264.md) · Chest Cloth · req 18
+- [Greater Arcane Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/13454.md) · Non-equippable Elixirs · req 47
+- [Greater Arcane Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/13461.md) · Non-equippable Potions · req 48
+- [Greater Astral Essence](https://gblaku.github.io/wow-forever-kb/ai/item/11082.md) · Non-equippable Enchanting · req -
+- [Greater Cleric's Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/250333.md) · Non-equippable Elixirs · req 55
+- [Greater Darkmoon Prize](https://gblaku.github.io/wow-forever-kb/ai/item/19296.md) · Non-equippable Other · req 45
+- [Greater Deathstone](https://gblaku.github.io/wow-forever-kb/ai/item/191249.md) · Non-equippable Other · req 1
+- [Greater Discolored Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/247241.md) · Non-equippable Potions · req 21
+- [Greater Dreamless Sleep Potion](https://gblaku.github.io/wow-forever-kb/ai/item/20002.md) · Non-equippable Potions · req 55
+- [Greater Eternal Essence](https://gblaku.github.io/wow-forever-kb/ai/item/16203.md) · Non-equippable Enchanting · req -
+- [Greater Eternal Wand](https://gblaku.github.io/wow-forever-kb/ai/item/249237.md) · Ranged Wand · req 55
+- [Greater Fire Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/13457.md) · Non-equippable Potions · req 48
+- [Greater Firestone](https://gblaku.github.io/wow-forever-kb/ai/item/13700.md) · Non-equippable Miscellaneous · req -
+- [Greater Frenzy Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250941.md) · Non-equippable Potions · req 35
+- [Greater Frost Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/13456.md) · Non-equippable Potions · req 48
+- [Greater Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/1710.md) · Non-equippable Potions · req 21
+- [Greater Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/223914.md) · Non-equippable Other · req 20
+- [Greater Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/287977.md) · Non-equippable Potions · req 1
+- [Greater Healthstone](https://gblaku.github.io/wow-forever-kb/ai/item/5510.md) · Non-equippable Other · req 36
+- [Greater Healthstone](https://gblaku.github.io/wow-forever-kb/ai/item/19010.md) · Non-equippable Other · req 36
+- [Greater Healthstone](https://gblaku.github.io/wow-forever-kb/ai/item/19011.md) · Non-equippable Other · req 36
+- [Greater Holy Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/13460.md) · Non-equippable Potions · req 48
+- [Greater Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/274445.md) · Trinket Miscellaneous · req -
+- [Greater Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/274444.md) · Trinket Miscellaneous · req -
+- [Greater Mageblood Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/250341.md) · Non-equippable Elixirs · req 55
+- [Greater Magic Essence](https://gblaku.github.io/wow-forever-kb/ai/item/10939.md) · Non-equippable Enchanting · req -
+- [Greater Magic Wand](https://gblaku.github.io/wow-forever-kb/ai/item/11288.md) · Ranged Wand · req 13
+- [Greater Mana Potion](https://gblaku.github.io/wow-forever-kb/ai/item/6149.md) · Non-equippable Potions · req 31
+- [Greater Mark of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/23196.md) · Non-equippable Other · req 1
+- [Greater Maul](https://gblaku.github.io/wow-forever-kb/ai/item/15262.md) · Two-Hand Two-Handed Mace · req 41
+- [Greater Mender's Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250947.md) · Non-equippable Potions · req 35
+- [Greater Moonstone](https://gblaku.github.io/wow-forever-kb/ai/item/219515.md) · Non-equippable Junk · req -
+- [Greater Mystic Essence](https://gblaku.github.io/wow-forever-kb/ai/item/11135.md) · Non-equippable Enchanting · req -
+- [Greater Mystic Wand](https://gblaku.github.io/wow-forever-kb/ai/item/11290.md) · Ranged Wand · req 30
+- [Greater Mystic Wand](https://gblaku.github.io/wow-forever-kb/ai/item/217287.md) · Ranged Wand · req 30
+- [Greater Nature Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/13458.md) · Non-equippable Potions · req 48
+- [Greater Nether Essence](https://gblaku.github.io/wow-forever-kb/ai/item/11175.md) · Non-equippable Enchanting · req -
+- [Greater Scarab Coffer Key](https://gblaku.github.io/wow-forever-kb/ai/item/21762.md) · Non-equippable Key · req -
+- [Greater Scythe](https://gblaku.github.io/wow-forever-kb/ai/item/15234.md) · Main Hand One-Handed Axe · req 35
+- [Greater Shadow Protection Potion](https://gblaku.github.io/wow-forever-kb/ai/item/13459.md) · Non-equippable Potions · req 48
+- [Greater Soulstone](https://gblaku.github.io/wow-forever-kb/ai/item/16895.md) · Non-equippable Other · req -
+- [Greater Spellblasting Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250935.md) · Non-equippable Potions · req 35
+- [Greater Spellstone](https://gblaku.github.io/wow-forever-kb/ai/item/13602.md) · Non-equippable Miscellaneous · req -
+- [Greater Stoneshield Potion](https://gblaku.github.io/wow-forever-kb/ai/item/13455.md) · Non-equippable Potions · req 46
+- [Greatfather's Winter Ale](https://gblaku.github.io/wow-forever-kb/ai/item/17402.md) · Non-equippable Food & Drink · req -
+- [Greatflank Flayer](https://gblaku.github.io/wow-forever-kb/ai/item/281587.md) · One-Hand One-Handed Sword · req 1
+- [Greatstaff of the Necrokhans](https://gblaku.github.io/wow-forever-kb/ai/item/271803.md) · Two-Hand Staff · req 35
+- [Greatsword of Great Pasts](https://gblaku.github.io/wow-forever-kb/ai/item/272179.md) · Two-Hand Two-Handed Sword · req 1
+- [Greaves of Mourning](https://gblaku.github.io/wow-forever-kb/ai/item/275438.md) · Feet Plate · req -
+- [Greaves of Ten Storms](https://gblaku.github.io/wow-forever-kb/ai/item/16949.md) · Feet Mail · req 60
+- [Greaves of the People's Militia](https://gblaku.github.io/wow-forever-kb/ai/item/5944.md) · Feet Mail · req -
+- [Greaves of Withering Despair](https://gblaku.github.io/wow-forever-kb/ai/item/22240.md) · Feet Mail · req 48
+- [Green Carapace Shield](https://gblaku.github.io/wow-forever-kb/ai/item/2021.md) · Shield Shield · req 16
+- [Green Dragon Orb](https://gblaku.github.io/wow-forever-kb/ai/item/19055.md) · Non-equippable Junk · req -
+- [Green Dragonscale](https://gblaku.github.io/wow-forever-kb/ai/item/15412.md) · Non-equippable Leather · req -
+- [Green Dragonscale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15045.md) · Chest Mail · req 47
+- [Green Dragonscale Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/20296.md) · Hands Mail · req 51
+- [Green Dragonscale Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15046.md) · Legs Mail · req 49
+- [Green Dragonskin Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/20579.md) · Back Cloth · req 60
+- [Green Dye](https://gblaku.github.io/wow-forever-kb/ai/item/2605.md) · Non-equippable Other · req -
+- [Green Firework](https://gblaku.github.io/wow-forever-kb/ai/item/9313.md) · Non-equippable Other · req -
+- [Green Firework](https://gblaku.github.io/wow-forever-kb/ai/item/288337.md) · Non-equippable Other · req -
+- [Green Garden Tea](https://gblaku.github.io/wow-forever-kb/ai/item/17405.md) · Non-equippable Holiday · req 25
+- [Green Hakkari Bijou](https://gblaku.github.io/wow-forever-kb/ai/item/19711.md) · Non-equippable Quest · req 58
+- [Green Helper Box](https://gblaku.github.io/wow-forever-kb/ai/item/21301.md) · Non-equippable Holiday · req -
+- [Green Hills of Stranglethorn](https://gblaku.github.io/wow-forever-kb/ai/item/2755.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Chapter I](https://gblaku.github.io/wow-forever-kb/ai/item/2756.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Chapter II](https://gblaku.github.io/wow-forever-kb/ai/item/2757.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Chapter III](https://gblaku.github.io/wow-forever-kb/ai/item/2758.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Chapter IV](https://gblaku.github.io/wow-forever-kb/ai/item/2759.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 1](https://gblaku.github.io/wow-forever-kb/ai/item/2725.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 10](https://gblaku.github.io/wow-forever-kb/ai/item/2734.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 11](https://gblaku.github.io/wow-forever-kb/ai/item/2735.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 14](https://gblaku.github.io/wow-forever-kb/ai/item/2738.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 16](https://gblaku.github.io/wow-forever-kb/ai/item/2740.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 18](https://gblaku.github.io/wow-forever-kb/ai/item/2742.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 20](https://gblaku.github.io/wow-forever-kb/ai/item/2744.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 21](https://gblaku.github.io/wow-forever-kb/ai/item/2745.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 24](https://gblaku.github.io/wow-forever-kb/ai/item/2748.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 25](https://gblaku.github.io/wow-forever-kb/ai/item/2749.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 26](https://gblaku.github.io/wow-forever-kb/ai/item/2750.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 27](https://gblaku.github.io/wow-forever-kb/ai/item/2751.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 4](https://gblaku.github.io/wow-forever-kb/ai/item/2728.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 6](https://gblaku.github.io/wow-forever-kb/ai/item/2730.md) · Non-equippable Quest · req -
+- [Green Hills of Stranglethorn - Page 8](https://gblaku.github.io/wow-forever-kb/ai/item/2732.md) · Non-equippable Quest · req -
+- [Green Holiday Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/17723.md) · Shirt Miscellaneous · req -
+- [Green Iron Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3484.md) · Feet Mail · req 24
+- [Green Iron Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3835.md) · Wrist Mail · req 28
+- [Green Iron Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/3485.md) · Hands Mail · req 25
+- [Green Iron Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/3844.md) · Chest Mail · req 31
+- [Green Iron Helm](https://gblaku.github.io/wow-forever-kb/ai/item/3836.md) · Head Mail · req 29
+- [Green Iron Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/3842.md) · Legs Mail · req 26
+- [Green Iron Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/3840.md) · Shoulder Mail · req 27
+- [Green Kodo](https://gblaku.github.io/wow-forever-kb/ai/item/15292.md) · Non-equippable Mount · req 60
+- [Green Leather Armor](https://gblaku.github.io/wow-forever-kb/ai/item/4255.md) · Chest Leather · req 26
+- [Green Leather Bag](https://gblaku.github.io/wow-forever-kb/ai/item/5573.md) · Bag Bag · req -
+- [Green Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4257.md) · Waist Leather · req 27
+- [Green Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4259.md) · Wrist Leather · req 31
+- [Green Lens](https://gblaku.github.io/wow-forever-kb/ai/item/10504.md) · Head Cloth · req -
+- [Green Linen Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4308.md) · Wrist Cloth · req 7
+- [Green Linen Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/2579.md) · Shirt Miscellaneous · req -
+- [Green Mechanostrider](https://gblaku.github.io/wow-forever-kb/ai/item/13321.md) · Non-equippable Mount · req 40
+- [Green Moro'gai Gem](https://gblaku.github.io/wow-forever-kb/ai/item/18156.md) · Non-equippable Quest · req -
+- [Green Power Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/11185.md) · Non-equippable Quest · req -
+- [Green Qiraji Resonating Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/21323.md) · Non-equippable Mount · req 60
+- [Green Ribboned Holiday Gift](https://gblaku.github.io/wow-forever-kb/ai/item/17305.md) · Non-equippable Other · req -
+- [Green Ribboned Wrapping Paper](https://gblaku.github.io/wow-forever-kb/ai/item/17304.md) · Non-equippable Other · req -
+- [Green Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21574.md) · Non-equippable Holiday · req -
+- [Green Sack of Gems](https://gblaku.github.io/wow-forever-kb/ai/item/17963.md) · Non-equippable Junk · req -
+- [Green Scepter Shard](https://gblaku.github.io/wow-forever-kb/ai/item/21139.md) · Non-equippable Quest · req -
+- [Green Silk Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7065.md) · Chest Cloth · req 28
+- [Green Silk Pack](https://gblaku.github.io/wow-forever-kb/ai/item/5764.md) · Bag Bag · req -
+- [Green Silken Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7057.md) · Shoulder Cloth · req 31
+- [Green Skeletal Horse](https://gblaku.github.io/wow-forever-kb/ai/item/265838.md) · Non-equippable Mount · req 60
+- [Green Skeletal Warhorse](https://gblaku.github.io/wow-forever-kb/ai/item/13334.md) · Non-equippable Mount · req 60
+- [Green Tea Leaf](https://gblaku.github.io/wow-forever-kb/ai/item/1401.md) · Non-equippable Food & Drink · req 4
+- [Green Tinted Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/4385.md) · Head Cloth · req -
+- [Green Voodoo Feather](https://gblaku.github.io/wow-forever-kb/ai/item/20608.md) · Non-equippable Junk · req -
+- [Green Wedding Hanbok](https://gblaku.github.io/wow-forever-kb/ai/item/13900.md) · Chest Miscellaneous · req -
+- [Green Whelp Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7375.md) · Chest Leather · req 30
+- [Green Whelp Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7386.md) · Wrist Leather · req 33
+- [Green Whelp Scale](https://gblaku.github.io/wow-forever-kb/ai/item/7392.md) · Non-equippable Leather · req -
+- [Green Winter Clothes](https://gblaku.github.io/wow-forever-kb/ai/item/34087.md) · Chest Cosmetic · req -
+- [Green Winter Hat](https://gblaku.github.io/wow-forever-kb/ai/item/21525.md) · Head Cosmetic · req -
+- [Green Woolen Bag](https://gblaku.github.io/wow-forever-kb/ai/item/4241.md) · Bag Bag · req -
+- [Green Woolen Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6243.md) · Chest Cloth · req 13
+- [Green Woolen Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2582.md) · Chest Cloth · req 12
+- [Greenhammer](https://gblaku.github.io/wow-forever-kb/ai/item/279261.md) · One-Hand One-Handed Mace · req 60
+- [Greenhouse](https://gblaku.github.io/wow-forever-kb/ai/item/279964.md) · Non-equippable Other · req -
+- [Greenleaf Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/19116.md) · Hands Cloth · req -
+- [Greenroot Mail](https://gblaku.github.io/wow-forever-kb/ai/item/18304.md) · Chest Mail · req 53
+- [Greenstone Circle](https://gblaku.github.io/wow-forever-kb/ai/item/11997.md) · Finger Miscellaneous · req 33
+- [Greenstone Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/12029.md) · Neck Miscellaneous · req 30
+- [Greenweave Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9768.md) · Wrist Cloth · req 16
+- [Greenweave Branch](https://gblaku.github.io/wow-forever-kb/ai/item/9769.md) · Held In Off-hand Miscellaneous · req 22
+- [Greenweave Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9770.md) · Back Cloth · req 15
+- [Greenweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9771.md) · Hands Cloth · req 20
+- [Greenweave Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9772.md) · Legs Cloth · req 22
+- [Greenweave Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/10287.md) · Shoulder Cloth · req 21
+- [Greenweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/9773.md) · Chest Cloth · req 22
+- [Greenweave Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/9767.md) · Feet Cloth · req 18
+- [Greenweave Sash](https://gblaku.github.io/wow-forever-kb/ai/item/9766.md) · Waist Cloth · req 17
+- [Greenweave Vest](https://gblaku.github.io/wow-forever-kb/ai/item/9774.md) · Chest Cloth · req 22
+- [Gregor's Remains](https://gblaku.github.io/wow-forever-kb/ai/item/2829.md) · Non-equippable Quest · req -
+- [Grelin Whitebeard's Journal](https://gblaku.github.io/wow-forever-kb/ai/item/2004.md) · Non-equippable Quest · req -
+- [Grelin's Report](https://gblaku.github.io/wow-forever-kb/ai/item/2619.md) · Non-equippable Quest · req -
+- [Grell Earring](https://gblaku.github.io/wow-forever-kb/ai/item/5336.md) · Non-equippable Quest · req -
+- [Grenka's Claw](https://gblaku.github.io/wow-forever-kb/ai/item/5843.md) · Non-equippable Quest · req -
+- [Gressil, Dawn of Ruin](https://gblaku.github.io/wow-forever-kb/ai/item/23054.md) · One-Hand One-Handed Sword · req 60
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

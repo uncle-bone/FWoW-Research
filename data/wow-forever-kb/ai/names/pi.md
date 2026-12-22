@@ -1,0 +1,57 @@
+# Item names starting with PI
+
+Name · slot/type · required level
+
+- [Piccolo of the Flaming Fire](https://gblaku.github.io/wow-forever-kb/ai/item/13379.md) · Non-equippable Miscellaneous · req 53
+- [Pickled Kodo Foot](https://gblaku.github.io/wow-forever-kb/ai/item/19305.md) · Non-equippable Food & Drink · req 15
+- [Picture Book: Fun with Elementals](https://gblaku.github.io/wow-forever-kb/ai/item/248002.md) · Non-equippable Quest · req -
+- [Piece of Coral](https://gblaku.github.io/wow-forever-kb/ai/item/5371.md) · Non-equippable Junk · req -
+- [Piece of Krom'zar's Banner](https://gblaku.github.io/wow-forever-kb/ai/item/11227.md) · Non-equippable Quest · req -
+- [Piece of Threshadon Carcass](https://gblaku.github.io/wow-forever-kb/ai/item/11504.md) · Non-equippable Quest · req -
+- [Piercing Axe](https://gblaku.github.io/wow-forever-kb/ai/item/6094.md) · Two-Hand Two-Handed Axe · req -
+- [Piercing Eye](https://gblaku.github.io/wow-forever-kb/ai/item/223336.md) · Non-equippable Quest · req -
+- [Piglet's Collar](https://gblaku.github.io/wow-forever-kb/ai/item/23007.md) · Non-equippable Holiday · req -
+- [Pikeman Shield](https://gblaku.github.io/wow-forever-kb/ai/item/6078.md) · Shield Shield · req -
+- [Pile of Portiporters](https://gblaku.github.io/wow-forever-kb/ai/item/241128.md) · Non-equippable Quest · req 1
+- [Pile of Pylon Parts](https://gblaku.github.io/wow-forever-kb/ai/item/271882.md) · Non-equippable Quest · req 1
+- [Pile of Tarnished Gears](https://gblaku.github.io/wow-forever-kb/ai/item/213381.md) · Non-equippable Parts · req -
+- [Pilfered Windstone](https://gblaku.github.io/wow-forever-kb/ai/item/257945.md) · Non-equippable Quest · req -
+- [Pilferer's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7358.md) · Hands Leather · req 23
+- [Pillager's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15555.md) · Feet Mail · req 28
+- [Pillager's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15556.md) · Wrist Mail · req 27
+- [Pillager's Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/15557.md) · Chest Mail · req 32
+- [Pillager's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15559.md) · Back Cloth · req 26
+- [Pillager's Crown](https://gblaku.github.io/wow-forever-kb/ai/item/15558.md) · Head Mail · req 32
+- [Pillager's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/15554.md) · Waist Mail · req 28
+- [Pillager's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15560.md) · Hands Mail · req 29
+- [Pillager's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15561.md) · Legs Mail · req 31
+- [Pillager's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/15562.md) · Shoulder Mail · req 31
+- [Pillager's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15563.md) · Shield Shield · req 32
+- [Pimgib's Collar](https://gblaku.github.io/wow-forever-kb/ai/item/18354.md) · Trinket Miscellaneous · req 55
+- [Pincer Bites](https://gblaku.github.io/wow-forever-kb/ai/item/263512.md) · Non-equippable Food & Drink · req 5
+- [Pine Nut Butter](https://gblaku.github.io/wow-forever-kb/ai/item/206177.md) · Non-equippable Other · req 1
+- [Pine Salve](https://gblaku.github.io/wow-forever-kb/ai/item/206175.md) · Non-equippable Quest · req -
+- [Pink Dye](https://gblaku.github.io/wow-forever-kb/ai/item/10290.md) · Non-equippable Other · req -
+- [Pink Mageweave Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/10055.md) · Shirt Miscellaneous · req -
+- [Pink Murloc Egg](https://gblaku.github.io/wow-forever-kb/ai/item/22114.md) · Non-equippable Junk · req -
+- [Pinky](https://gblaku.github.io/wow-forever-kb/ai/item/275818.md) · Non-equippable Pet · req 1
+- [Pinto Bridle](https://gblaku.github.io/wow-forever-kb/ai/item/2414.md) · Non-equippable Mount · req 40
+- [Pioneer Belt](https://gblaku.github.io/wow-forever-kb/ai/item/6517.md) · Waist Leather · req 5
+- [Pioneer Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6518.md) · Feet Leather · req 6
+- [Pioneer Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6519.md) · Wrist Leather · req 5
+- [Pioneer Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/7109.md) · Shield Shield · req 4
+- [Pioneer Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6520.md) · Back Cloth · req 4
+- [Pioneer Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/6521.md) · Hands Leather · req 6
+- [Pioneer Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/6269.md) · Legs Leather · req 7
+- [Pioneer Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/6268.md) · Chest Leather · req 8
+- [Pious Legwraps](https://gblaku.github.io/wow-forever-kb/ai/item/10043.md) · Legs Cloth · req -
+- [Pirate's Eye Patch](https://gblaku.github.io/wow-forever-kb/ai/item/19986.md) · Head Leather · req -
+- [Pirate's Footlocker](https://gblaku.github.io/wow-forever-kb/ai/item/9276.md) · Non-equippable Junk · req -
+- [Pit Fighter's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/4507.md) · Shield Shield · req -
+- [Pitchblende](https://gblaku.github.io/wow-forever-kb/ai/item/249426.md) · Non-equippable Metal & Stone · req -
+- [Pitchfork](https://gblaku.github.io/wow-forever-kb/ai/item/1485.md) · Two-Hand Polearm · req 20
+- [Pitchfork of Madness](https://gblaku.github.io/wow-forever-kb/ai/item/19963.md) · Two-Hand Polearm · req 60
+- [Pitchwood Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5238.md) · Ranged Wand · req 40
+- [Pitted Defias Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/2057.md) · Main Hand One-Handed Sword · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

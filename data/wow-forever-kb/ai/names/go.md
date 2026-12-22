@@ -1,0 +1,163 @@
+# Item names starting with GO
+
+Name · slot/type · required level
+
+- [Goat Fur Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/2905.md) · Back Cloth · req -
+- [Goaz Scrolls](https://gblaku.github.io/wow-forever-kb/ai/item/209848.md) · Non-equippable Reagent · req -
+- [Goaz Stone](https://gblaku.github.io/wow-forever-kb/ai/item/279996.md) · Non-equippable Quest · req 1
+- [Goaz Stone](https://gblaku.github.io/wow-forever-kb/ai/item/280394.md) · Non-equippable Quest · req 1
+- [Gobbler's Head](https://gblaku.github.io/wow-forever-kb/ai/item/3618.md) · Non-equippable Quest · req -
+- [Goblin "Boom" Box](https://gblaku.github.io/wow-forever-kb/ai/item/10580.md) · Non-equippable Explosives · req -
+- [Goblin Bomb Dispenser](https://gblaku.github.io/wow-forever-kb/ai/item/10587.md) · Trinket Miscellaneous · req -
+- [Goblin Camera Key](https://gblaku.github.io/wow-forever-kb/ai/item/5937.md) · Non-equippable Key · req -
+- [Goblin Construction Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/10543.md) · Head Cloth · req -
+- [Goblin Degreaser](https://gblaku.github.io/wow-forever-kb/ai/item/271653.md) · Non-equippable Quest · req -
+- [Goblin Deviled Clams](https://gblaku.github.io/wow-forever-kb/ai/item/5527.md) · Non-equippable Food & Drink · req 15
+- [Goblin Dragon Gun](https://gblaku.github.io/wow-forever-kb/ai/item/10727.md) · Trinket Miscellaneous · req -
+- [Goblin Engineer Membership Card](https://gblaku.github.io/wow-forever-kb/ai/item/10791.md) · Non-equippable Quest · req -
+- [Goblin Engineer's Renewal Gift](https://gblaku.github.io/wow-forever-kb/ai/item/11422.md) · Non-equippable Junk · req -
+- [Goblin Fishing Pole](https://gblaku.github.io/wow-forever-kb/ai/item/4598.md) · Non-equippable Other · req -
+- [Goblin Igniter](https://gblaku.github.io/wow-forever-kb/ai/item/5253.md) · Ranged Wand · req -
+- [Goblin Jumper Cables](https://gblaku.github.io/wow-forever-kb/ai/item/7148.md) · Trinket Miscellaneous · req -
+- [Goblin Jumper Cables XL](https://gblaku.github.io/wow-forever-kb/ai/item/18587.md) · Trinket Miscellaneous · req -
+- [Goblin Land Mine](https://gblaku.github.io/wow-forever-kb/ai/item/4395.md) · Non-equippable Explosives · req -
+- [Goblin Mail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/1943.md) · Legs Mail · req 14
+- [Goblin Mining Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/10542.md) · Head Mail · req -
+- [Goblin Mortar](https://gblaku.github.io/wow-forever-kb/ai/item/10577.md) · Trinket Miscellaneous · req -
+- [Goblin Nutcracker](https://gblaku.github.io/wow-forever-kb/ai/item/8194.md) · One-Hand One-Handed Mace · req 38
+- [Goblin Power Shovel](https://gblaku.github.io/wow-forever-kb/ai/item/1991.md) · Two-Hand Two-Handed Mace · req 29
+- [Goblin Prize Box](https://gblaku.github.io/wow-forever-kb/ai/item/5858.md) · Non-equippable Quest · req -
+- [Goblin Race Ticket](https://gblaku.github.io/wow-forever-kb/ai/item/5769.md) · Non-equippable Quest · req -
+- [Goblin Radio](https://gblaku.github.io/wow-forever-kb/ai/item/10585.md) · Trinket Miscellaneous · req -
+- [Goblin Rocket Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7189.md) · Feet Cloth · req -
+- [Goblin Rocket Fuel](https://gblaku.github.io/wow-forever-kb/ai/item/9061.md) · Non-equippable Parts · req -
+- [Goblin Rocket Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/10588.md) · Head Cloth · req -
+- [Goblin Rumors](https://gblaku.github.io/wow-forever-kb/ai/item/5804.md) · Non-equippable Quest · req -
+- [Goblin Sapper Charge](https://gblaku.github.io/wow-forever-kb/ai/item/10646.md) · Non-equippable Explosives · req -
+- [Goblin Screwdriver](https://gblaku.github.io/wow-forever-kb/ai/item/1936.md) · One-Hand Dagger · req 13
+- [Goblin Smasher](https://gblaku.github.io/wow-forever-kb/ai/item/4964.md) · Two-Hand Two-Handed Mace · req -
+- [Goblin Transponder](https://gblaku.github.io/wow-forever-kb/ai/item/9173.md) · Non-equippable Quest · req 1
+- [Goggles of Gem Hunting](https://gblaku.github.io/wow-forever-kb/ai/item/4491.md) · Head Quest · req -
+- [Gold Bar](https://gblaku.github.io/wow-forever-kb/ai/item/3577.md) · Non-equippable Metal & Stone · req -
+- [Gold Coast Water Sample](https://gblaku.github.io/wow-forever-kb/ai/item/254551.md) · Non-equippable Quest · req -
+- [Gold Dust](https://gblaku.github.io/wow-forever-kb/ai/item/773.md) · Non-equippable Quest · req -
+- [Gold Hakkari Bijou](https://gblaku.github.io/wow-forever-kb/ai/item/19715.md) · Non-equippable Quest · req 58
+- [Gold Link Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15813.md) · Waist Mail · req -
+- [Gold Lion Shield](https://gblaku.github.io/wow-forever-kb/ai/item/2916.md) · Shield Shield · req -
+- [Gold Militia Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2910.md) · Feet Mail · req -
+- [Gold Moro'gai Gem](https://gblaku.github.io/wow-forever-kb/ai/item/18158.md) · Non-equippable Quest · req -
+- [Gold Nugget](https://gblaku.github.io/wow-forever-kb/ai/item/272016.md) · Non-equippable Junk · req -
+- [Gold Ore](https://gblaku.github.io/wow-forever-kb/ai/item/2776.md) · Non-equippable Metal & Stone · req -
+- [Gold Pickup Schedule](https://gblaku.github.io/wow-forever-kb/ai/item/1307.md) · Non-equippable Quest · req 7
+- [Gold Pirate Earring](https://gblaku.github.io/wow-forever-kb/ai/item/20021.md) · Non-equippable Quest · req -
+- [Gold Power Core](https://gblaku.github.io/wow-forever-kb/ai/item/10558.md) · Non-equippable Parts · req -
+- [Gold Ring](https://gblaku.github.io/wow-forever-kb/ai/item/272001.md) · Finger Junk · req -
+- [Gold Scarab](https://gblaku.github.io/wow-forever-kb/ai/item/20859.md) · Non-equippable Quest · req -
+- [Gold Slaughter Coin](https://gblaku.github.io/wow-forever-kb/ai/item/228324.md) · Non-equippable Quest · req 1
+- [Gold-capped Troll Tusk](https://gblaku.github.io/wow-forever-kb/ai/item/9336.md) · Non-equippable Junk · req -
+- [Gold-flecked Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/5195.md) · Hands Cloth · req 17
+- [Gold-plated Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/5443.md) · Shield Shield · req 15
+- [Golden Banana](https://gblaku.github.io/wow-forever-kb/ai/item/270226.md) · Trinket Miscellaneous · req -
+- [Golden Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254045.md) · Waist Cloth · req 40
+- [Golden Flame](https://gblaku.github.io/wow-forever-kb/ai/item/11179.md) · Non-equippable Quest · req -
+- [Golden Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254103.md) · Hands Cloth · req 50
+- [Golden Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/254029.md) · Hands Cloth · req 35
+- [Golden Iron Destroyer](https://gblaku.github.io/wow-forever-kb/ai/item/3852.md) · Two-Hand Two-Handed Mace · req 29
+- [Golden Mantle of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/19058.md) · Shoulder Leather · req 56
+- [Golden Pearl](https://gblaku.github.io/wow-forever-kb/ai/item/13926.md) · Non-equippable Other · req -
+- [Golden Rod](https://gblaku.github.io/wow-forever-kb/ai/item/11128.md) · Non-equippable Enchanting · req -
+- [Golden Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/254115.md) · Feet Cloth · req 50
+- [Golden Sansam](https://gblaku.github.io/wow-forever-kb/ai/item/13464.md) · Non-equippable Herb · req -
+- [Golden Scale Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3847.md) · Feet Mail · req 35
+- [Golden Scale Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6040.md) · Wrist Mail · req 32
+- [Golden Scale Coif](https://gblaku.github.io/wow-forever-kb/ai/item/3837.md) · Head Mail · req 33
+- [Golden Scale Cuirass](https://gblaku.github.io/wow-forever-kb/ai/item/3845.md) · Chest Mail · req 35
+- [Golden Scale Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/9366.md) · Hands Mail · req 36
+- [Golden Scale Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/217273.md) · Hands Mail · req 36
+- [Golden Scale Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/3843.md) · Legs Mail · req 29
+- [Golden Scale Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/3841.md) · Shoulder Mail · req 30
+- [Golden Skeleton Key](https://gblaku.github.io/wow-forever-kb/ai/item/15870.md) · Non-equippable Other · req -
+- [Golden Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254009.md) · Feet Cloth · req 30
+- [Golden Statue](https://gblaku.github.io/wow-forever-kb/ai/item/272000.md) · Non-equippable Junk · req -
+- [Golden Token](https://gblaku.github.io/wow-forever-kb/ai/item/20880.md) · Non-equippable Quest · req 58
+- [Golden Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254089.md) · Waist Cloth · req 47
+- [Goldenbark Apple](https://gblaku.github.io/wow-forever-kb/ai/item/4539.md) · Non-equippable Food & Drink · req 25
+- [Goldthorn](https://gblaku.github.io/wow-forever-kb/ai/item/3821.md) · Non-equippable Herb · req -
+- [Goldthorn Tea](https://gblaku.github.io/wow-forever-kb/ai/item/10841.md) · Non-equippable Food & Drink · req 25
+- [Golem Fitted Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/22212.md) · Shoulder Mail · req 51
+- [Golem Fitted Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/227947.md) · Shoulder Mail · req 51
+- [Golem Heart](https://gblaku.github.io/wow-forever-kb/ai/item/273127.md) · Non-equippable Reagent · req -
+- [Golem Isospring](https://gblaku.github.io/wow-forever-kb/ai/item/255007.md) · Non-equippable Parts · req -
+- [Golem Oil](https://gblaku.github.io/wow-forever-kb/ai/item/10511.md) · Non-equippable Quest · req -
+- [Golem Shard Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/13074.md) · Legs Plate · req 41
+- [Golem Skull Helm](https://gblaku.github.io/wow-forever-kb/ai/item/11746.md) · Head Plate · req 51
+- [Golem War Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/281319.md) · Back Cloth · req -
+- [Goliath's Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/253711.md) · Non-equippable Quest · req 30
+- [Golm Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/2660.md) · Non-equippable Quest · req -
+- [Gong of Dethmoora](https://gblaku.github.io/wow-forever-kb/ai/item/18627.md) · Non-equippable Quest · req -
+- [Goo-Covered Demonic Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/235044.md) · Hands Leather · req 60
+- [Good Luck Charm](https://gblaku.github.io/wow-forever-kb/ai/item/12723.md) · Non-equippable Quest · req -
+- [Good Luck Half-Charm](https://gblaku.github.io/wow-forever-kb/ai/item/12721.md) · Non-equippable Quest · req -
+- [Good Luck Other-Half-Charm](https://gblaku.github.io/wow-forever-kb/ai/item/12722.md) · Non-equippable Quest · req -
+- [Good Rock](https://gblaku.github.io/wow-forever-kb/ai/item/271892.md) · Non-equippable Quest · req -
+- [Goodsteel Ledger](https://gblaku.github.io/wow-forever-kb/ai/item/11727.md) · Non-equippable Quest · req -
+- [Goodsteel's Balanced Flameberge](https://gblaku.github.io/wow-forever-kb/ai/item/11723.md) · Non-equippable Quest · req -
+- [Gooey Spider Cake](https://gblaku.github.io/wow-forever-kb/ai/item/3666.md) · Non-equippable Food & Drink · req 15
+- [Gooey Spider Leg](https://gblaku.github.io/wow-forever-kb/ai/item/2251.md) · Non-equippable Cooking · req -
+- [Gor'tesh's Lopped Off Head](https://gblaku.github.io/wow-forever-kb/ai/item/11079.md) · Non-equippable Key · req -
+- [Gor'tesh's Lopped Off Head](https://gblaku.github.io/wow-forever-kb/ai/item/11080.md) · Non-equippable Quest · req -
+- [Gordo's Report](https://gblaku.github.io/wow-forever-kb/ai/item/286202.md) · Non-equippable Quest · req 1
+- [Gordok Bracers of Power](https://gblaku.github.io/wow-forever-kb/ai/item/18533.md) · Wrist Plate · req 58
+- [Gordok Chew Toy](https://gblaku.github.io/wow-forever-kb/ai/item/18236.md) · Non-equippable Junk · req -
+- [Gordok Courtyard Key](https://gblaku.github.io/wow-forever-kb/ai/item/18266.md) · Non-equippable Key · req -
+- [Gordok Green Grog](https://gblaku.github.io/wow-forever-kb/ai/item/18269.md) · Non-equippable Other · req -
+- [Gordok Inner Door Key](https://gblaku.github.io/wow-forever-kb/ai/item/18268.md) · Non-equippable Key · req -
+- [Gordok Inner Door Key](https://gblaku.github.io/wow-forever-kb/ai/item/245675.md) · Non-equippable Key · req -
+- [Gordok Nose Ring](https://gblaku.github.io/wow-forever-kb/ai/item/18464.md) · Finger Miscellaneous · req 55
+- [Gordok Ogre Suit](https://gblaku.github.io/wow-forever-kb/ai/item/18258.md) · Non-equippable Quest · req 55
+- [Gordok Shackle Key](https://gblaku.github.io/wow-forever-kb/ai/item/18250.md) · Non-equippable Junk · req -
+- [Gordok's Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/18367.md) · Hands Mail · req -
+- [Gordok's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/18368.md) · Hands Leather · req -
+- [Gordok's Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/18366.md) · Hands Plate · req -
+- [Gordok's Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/18369.md) · Hands Cloth · req -
+- [Gordon's Crate](https://gblaku.github.io/wow-forever-kb/ai/item/16210.md) · Non-equippable Quest · req -
+- [Gordunni Cobalt](https://gblaku.github.io/wow-forever-kb/ai/item/9463.md) · Non-equippable Quest · req -
+- [Gordunni Orb](https://gblaku.github.io/wow-forever-kb/ai/item/9371.md) · Non-equippable Quest · req -
+- [Gordunni Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/9370.md) · Non-equippable Quest · req 38
+- [Goregasher Grips](https://gblaku.github.io/wow-forever-kb/ai/item/275622.md) · Hands Plate · req 53
+- [Goregasher Stompers](https://gblaku.github.io/wow-forever-kb/ai/item/275624.md) · Feet Plate · req 53
+- [Goregasher Support](https://gblaku.github.io/wow-forever-kb/ai/item/275623.md) · Waist Plate · req 53
+- [Goretusk Haunch](https://gblaku.github.io/wow-forever-kb/ai/item/209059.md) · Non-equippable Junk · req 1
+- [Goretusk Liver](https://gblaku.github.io/wow-forever-kb/ai/item/723.md) · Non-equippable Cooking · req -
+- [Goretusk Liver Pie](https://gblaku.github.io/wow-forever-kb/ai/item/724.md) · Non-equippable Food & Drink · req 5
+- [Goretusk Snout](https://gblaku.github.io/wow-forever-kb/ai/item/731.md) · Non-equippable Cooking · req -
+- [Gorewood Bow](https://gblaku.github.io/wow-forever-kb/ai/item/16996.md) · Ranged Bow · req -
+- [Gorilla Fang](https://gblaku.github.io/wow-forever-kb/ai/item/2799.md) · Non-equippable Quest · req -
+- [Gorishi Queen Brain](https://gblaku.github.io/wow-forever-kb/ai/item/11835.md) · Non-equippable Quest · req -
+- [Gorishi Queen Lure](https://gblaku.github.io/wow-forever-kb/ai/item/11833.md) · Non-equippable Quest · req -
+- [Gorishi Scent Gland](https://gblaku.github.io/wow-forever-kb/ai/item/11837.md) · Non-equippable Quest · req -
+- [Gorishi Sting](https://gblaku.github.io/wow-forever-kb/ai/item/22435.md) · Non-equippable Junk · req -
+- [Gossamer Belt](https://gblaku.github.io/wow-forever-kb/ai/item/7526.md) · Waist Cloth · req 41
+- [Gossamer Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7522.md) · Feet Cloth · req 40
+- [Gossamer Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7525.md) · Wrist Cloth · req 40
+- [Gossamer Cape](https://gblaku.github.io/wow-forever-kb/ai/item/7524.md) · Back Cloth · req 39
+- [Gossamer Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7521.md) · Hands Cloth · req 41
+- [Gossamer Headpiece](https://gblaku.github.io/wow-forever-kb/ai/item/7520.md) · Head Cloth · req 42
+- [Gossamer Pants](https://gblaku.github.io/wow-forever-kb/ai/item/7519.md) · Legs Cloth · req 42
+- [Gossamer Robe](https://gblaku.github.io/wow-forever-kb/ai/item/7518.md) · Chest Cloth · req 45
+- [Gossamer Rod](https://gblaku.github.io/wow-forever-kb/ai/item/7557.md) · Held In Off-hand Miscellaneous · req 45
+- [Gossamer Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/7523.md) · Shoulder Cloth · req 41
+- [Gossamer Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/7517.md) · Chest Cloth · req 45
+- [Gothic Plate Armor](https://gblaku.github.io/wow-forever-kb/ai/item/10086.md) · Chest Plate · req 44
+- [Gothic Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10087.md) · Hands Plate · req 41
+- [Gothic Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10088.md) · Waist Plate · req 40
+- [Gothic Plate Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/10090.md) · Head Plate · req 41
+- [Gothic Plate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10091.md) · Legs Plate · req 42
+- [Gothic Plate Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/10092.md) · Shoulder Plate · req 42
+- [Gothic Plate Vambraces](https://gblaku.github.io/wow-forever-kb/ai/item/10094.md) · Wrist Plate · req 40
+- [Gothic Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/10089.md) · Feet Plate · req 40
+- [Gothic Shield](https://gblaku.github.io/wow-forever-kb/ai/item/7537.md) · Shield Shield · req 44
+- [Gouging Pick](https://gblaku.github.io/wow-forever-kb/ai/item/1819.md) · Main Hand One-Handed Axe · req 17
+- [Gozwin's Mechanic's Log](https://gblaku.github.io/wow-forever-kb/ai/item/277976.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

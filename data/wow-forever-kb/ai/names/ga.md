@@ -1,0 +1,94 @@
+# Item names starting with GA
+
+Name · slot/type · required level
+
+- [Gadgetzan Water Co. Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/8484.md) · Non-equippable Junk · req -
+- [Gadrin's Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/9323.md) · Non-equippable Quest · req -
+- [Gaea Seed](https://gblaku.github.io/wow-forever-kb/ai/item/16205.md) · Non-equippable Quest · req -
+- [Gaea's Amice](https://gblaku.github.io/wow-forever-kb/ai/item/14273.md) · Shoulder Cloth · req 43
+- [Gaea's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14276.md) · Waist Cloth · req 42
+- [Gaea's Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/14271.md) · Head Cloth · req 44
+- [Gaea's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14270.md) · Back Cloth · req 40
+- [Gaea's Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/14268.md) · Wrist Cloth · req 41
+- [Gaea's Embrace](https://gblaku.github.io/wow-forever-kb/ai/item/22660.md) · Back Cloth · req 60
+- [Gaea's Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/14272.md) · Hands Cloth · req 42
+- [Gaea's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14274.md) · Legs Cloth · req 46
+- [Gaea's Raiment](https://gblaku.github.io/wow-forever-kb/ai/item/14275.md) · Chest Cloth · req 47
+- [Gaea's Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/15983.md) · Held In Off-hand Miscellaneous · req 47
+- [Gaea's Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/14269.md) · Feet Cloth · req 42
+- [Gaea's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/14277.md) · Chest Cloth · req 47
+- [Gaffer Jack](https://gblaku.github.io/wow-forever-kb/ai/item/6717.md) · Non-equippable Quest · req -
+- [Gahrron's Withering Cauldron Key](https://gblaku.github.io/wow-forever-kb/ai/item/13196.md) · Non-equippable Quest · req -
+- [Gahz'ridian Detector](https://gblaku.github.io/wow-forever-kb/ai/item/9978.md) · Head Quest · req -
+- [Gahz'ridian Ornament](https://gblaku.github.io/wow-forever-kb/ai/item/8443.md) · Non-equippable Quest · req -
+- [Gahz'rilla Fang](https://gblaku.github.io/wow-forever-kb/ai/item/9467.md) · One-Hand Dagger · req 42
+- [Gahz'rilla Scale Armor](https://gblaku.github.io/wow-forever-kb/ai/item/9469.md) · Chest Mail · req 43
+- [Gahz'rilla's Electrified Scale](https://gblaku.github.io/wow-forever-kb/ai/item/8707.md) · Non-equippable Quest · req -
+- [Gaily Wrapped Present](https://gblaku.github.io/wow-forever-kb/ai/item/21310.md) · Non-equippable Junk · req 1
+- [Galen's Journal](https://gblaku.github.io/wow-forever-kb/ai/item/6262.md) · Non-equippable Quest · req -
+- [Galestrider Chick](https://gblaku.github.io/wow-forever-kb/ai/item/280615.md) · Non-equippable Pet · req -
+- [Galestrider Jerky](https://gblaku.github.io/wow-forever-kb/ai/item/252022.md) · Non-equippable Food & Drink · req 1
+- [Galeswept Forestshroom](https://gblaku.github.io/wow-forever-kb/ai/item/267474.md) · Non-equippable Food & Drink · req 1
+- [Galgann's Fireblaster](https://gblaku.github.io/wow-forever-kb/ai/item/9412.md) · Ranged Gun · req 42
+- [Galgann's Firehammer](https://gblaku.github.io/wow-forever-kb/ai/item/9419.md) · Main Hand One-Handed Mace · req 41
+- [Gallan Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/2032.md) · Wrist Cloth · req -
+- [Gallant Flamberge](https://gblaku.github.io/wow-forever-kb/ai/item/15255.md) · Two-Hand Two-Handed Sword · req 52
+- [Gallant's Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/18459.md) · Wrist Plate · req 55
+- [Gallywix's Head](https://gblaku.github.io/wow-forever-kb/ai/item/8074.md) · Non-equippable Quest · req 1
+- [Galvanic Icon](https://gblaku.github.io/wow-forever-kb/ai/item/206386.md) · Relic Totem · req 1
+- [Galvanized Horn](https://gblaku.github.io/wow-forever-kb/ai/item/6840.md) · Non-equippable Quest · req -
+- [Galvinquam's Belongings](https://gblaku.github.io/wow-forever-kb/ai/item/275998.md) · Non-equippable Quest · req -
+- [Galvinquam's Drinking Gourd](https://gblaku.github.io/wow-forever-kb/ai/item/275991.md) · Non-equippable Quest · req -
+- [Gamemaster Hood](https://gblaku.github.io/wow-forever-kb/ai/item/12064.md) · Head Cloth · req -
+- [Gamemaster's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/2586.md) · Chest Cloth · req -
+- [Gamemaster's Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/11508.md) · Feet Cloth · req -
+- [Gan'zulah's Head](https://gblaku.github.io/wow-forever-kb/ai/item/3904.md) · Non-equippable Quest · req -
+- [Gandling's Signet Ring](https://gblaku.github.io/wow-forever-kb/ai/item/285962.md) · Non-equippable Quest · req -
+- [Garb of Royal Ascension](https://gblaku.github.io/wow-forever-kb/ai/item/21838.md) · Chest Cloth · req 60
+- [Gardening Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/5606.md) · Hands Cloth · req -
+- [Gardening Pants](https://gblaku.github.io/wow-forever-kb/ai/item/263409.md) · Legs Cloth · req -
+- [Gargantuan Tumor](https://gblaku.github.io/wow-forever-kb/ai/item/8136.md) · Non-equippable Quest · req 1
+- [Gargoyle Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15451.md) · Legs Mail · req -
+- [Gargoyle Shredder Talons](https://gblaku.github.io/wow-forever-kb/ai/item/13399.md) · Off Hand Fist Weapon · req 54
+- [Gargoyle Slashers](https://gblaku.github.io/wow-forever-kb/ai/item/13957.md) · Hands Leather · req 56
+- [Gargoyle's Bite](https://gblaku.github.io/wow-forever-kb/ai/item/12989.md) · Two-Hand Polearm · req 20
+- [Garneg's War Belt](https://gblaku.github.io/wow-forever-kb/ai/item/6200.md) · Waist Mail · req 24
+- [Garnished Rice Cake](https://gblaku.github.io/wow-forever-kb/ai/item/260625.md) · Non-equippable Food & Drink · req 35
+- [Garona: A Study on Stealth and Treachery](https://gblaku.github.io/wow-forever-kb/ai/item/18356.md) · Non-equippable Quest · req 54
+- [Garrett Family Crest](https://gblaku.github.io/wow-forever-kb/ai/item/13083.md) · Shield Shield · req 57
+- [Garrett Family Treasure](https://gblaku.github.io/wow-forever-kb/ai/item/8026.md) · Non-equippable Quest · req -
+- [Garrick's Head](https://gblaku.github.io/wow-forever-kb/ai/item/182.md) · Non-equippable Quest · req -
+- [Garrison Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9699.md) · Back Cloth · req -
+- [Gatehouse Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/277119.md) · Non-equippable Quest · req -
+- [Gatehouse Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/277198.md) · Non-equippable Quest · req -
+- [Gatekeeper's Key](https://gblaku.github.io/wow-forever-kb/ai/item/5687.md) · Non-equippable Quest · req -
+- [Gatorbite Axe](https://gblaku.github.io/wow-forever-kb/ai/item/17730.md) · Two-Hand Two-Handed Axe · req 48
+- [Gauntlet of Gordok Might](https://gblaku.github.io/wow-forever-kb/ai/item/18336.md) · Non-equippable Quest · req -
+- [Gauntlets of Accuracy](https://gblaku.github.io/wow-forever-kb/ai/item/18349.md) · Hands Mail · req 56
+- [Gauntlets of Annihilation](https://gblaku.github.io/wow-forever-kb/ai/item/21581.md) · Hands Plate · req 60
+- [Gauntlets of Deftness](https://gblaku.github.io/wow-forever-kb/ai/item/22410.md) · Hands Mail · req 58
+- [Gauntlets of Divinity](https://gblaku.github.io/wow-forever-kb/ai/item/7724.md) · Hands Mail · req 39
+- [Gauntlets of Elements](https://gblaku.github.io/wow-forever-kb/ai/item/16672.md) · Hands Mail · req 54
+- [Gauntlets of Heroism](https://gblaku.github.io/wow-forever-kb/ai/item/21998.md) · Hands Plate · req -
+- [Gauntlets of Kalimdor](https://gblaku.github.io/wow-forever-kb/ai/item/21624.md) · Hands Mail · req 60
+- [Gauntlets of Might](https://gblaku.github.io/wow-forever-kb/ai/item/16863.md) · Hands Plate · req 60
+- [Gauntlets of New Life](https://gblaku.github.io/wow-forever-kb/ai/item/21458.md) · Hands Leather · req 60
+- [Gauntlets of Ogre Strength](https://gblaku.github.io/wow-forever-kb/ai/item/3341.md) · Hands Mail · req 27
+- [Gauntlets of Southwind](https://gblaku.github.io/wow-forever-kb/ai/item/21469.md) · Hands Leather · req 60
+- [Gauntlets of Steadfast Determination](https://gblaku.github.io/wow-forever-kb/ai/item/21674.md) · Hands Plate · req 60
+- [Gauntlets of Ten Storms](https://gblaku.github.io/wow-forever-kb/ai/item/16948.md) · Hands Mail · req 60
+- [Gauntlets of The Five Thunders](https://gblaku.github.io/wow-forever-kb/ai/item/22099.md) · Hands Mail · req -
+- [Gauntlets of the Immovable](https://gblaku.github.io/wow-forever-kb/ai/item/21479.md) · Hands Plate · req 60
+- [Gauntlets of the Righteous Champion](https://gblaku.github.io/wow-forever-kb/ai/item/21623.md) · Hands Plate · req 60
+- [Gauntlets of the Sea](https://gblaku.github.io/wow-forever-kb/ai/item/8346.md) · Hands Leather · req 41
+- [Gauntlets of the Shining Light](https://gblaku.github.io/wow-forever-kb/ai/item/20630.md) · Hands Plate · req 60
+- [Gauntlets of Undead Slaying](https://gblaku.github.io/wow-forever-kb/ai/item/23078.md) · Hands Plate · req -
+- [Gauntlets of Valor](https://gblaku.github.io/wow-forever-kb/ai/item/16737.md) · Hands Plate · req 54
+- [Gauntlets of Wrath](https://gblaku.github.io/wow-forever-kb/ai/item/16964.md) · Hands Plate · req 60
+- [Gavel of Infinite Wisdom](https://gblaku.github.io/wow-forever-kb/ai/item/21410.md) · Main Hand One-Handed Mace · req 60
+- [Gavel of Qiraji Authority](https://gblaku.github.io/wow-forever-kb/ai/item/21806.md) · Two-Hand Two-Handed Mace · req 60
+- [Gaze Dreamer Pants](https://gblaku.github.io/wow-forever-kb/ai/item/6903.md) · Legs Cloth · req 23
+- [Gazlowe's Charm](https://gblaku.github.io/wow-forever-kb/ai/item/13088.md) · Neck Miscellaneous · req 36
+- [Gazlowe's Ledger](https://gblaku.github.io/wow-forever-kb/ai/item/5080.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

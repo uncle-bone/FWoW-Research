@@ -1,0 +1,122 @@
+# Item names starting with ME
+
+Name · slot/type · required level
+
+- [Meadow Ring](https://gblaku.github.io/wow-forever-kb/ai/item/12006.md) · Finger Miscellaneous · req 17
+- [Meat Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/1827.md) · Main Hand One-Handed Axe · req 22
+- [Meaty Bat Wing](https://gblaku.github.io/wow-forever-kb/ai/item/12223.md) · Non-equippable Cooking · req -
+- [Mechanic's Pipehammer](https://gblaku.github.io/wow-forever-kb/ai/item/9604.md) · Two-Hand Two-Handed Mace · req -
+- [Mechanical Chicken](https://gblaku.github.io/wow-forever-kb/ai/item/10398.md) · Non-equippable Pet · req -
+- [Mechanical Dragonling](https://gblaku.github.io/wow-forever-kb/ai/item/4396.md) · Trinket Miscellaneous · req 30
+- [Mechanical Greench](https://gblaku.github.io/wow-forever-kb/ai/item/21325.md) · Non-equippable Other · req -
+- [Mechanical Repair Kit](https://gblaku.github.io/wow-forever-kb/ai/item/11590.md) · Non-equippable Device · req -
+- [Mechanical Squirrel Box](https://gblaku.github.io/wow-forever-kb/ai/item/4401.md) · Non-equippable Pet · req -
+- [Mechanical Yeti](https://gblaku.github.io/wow-forever-kb/ai/item/15778.md) · Non-equippable Other · req -
+- [Mechbuilder's Overalls](https://gblaku.github.io/wow-forever-kb/ai/item/9508.md) · Chest Cloth · req 26
+- [Medal of Courage](https://gblaku.github.io/wow-forever-kb/ai/item/6723.md) · Neck Miscellaneous · req -
+- [Medallion of Faith](https://gblaku.github.io/wow-forever-kb/ai/item/12845.md) · Non-equippable Quest · req -
+- [Medallion of Grand Marshal Morris](https://gblaku.github.io/wow-forever-kb/ai/item/13091.md) · Neck Miscellaneous · req 52
+- [Medallion of Steadfast Might](https://gblaku.github.io/wow-forever-kb/ai/item/17065.md) · Neck Miscellaneous · req 60
+- [Medallion of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/22659.md) · Neck Miscellaneous · req -
+- [Medicine Blanket](https://gblaku.github.io/wow-forever-kb/ai/item/4113.md) · Back Cloth · req -
+- [Medicine Staff](https://gblaku.github.io/wow-forever-kb/ai/item/4575.md) · Two-Hand Staff · req 14
+- [Meditative Sash](https://gblaku.github.io/wow-forever-kb/ai/item/3747.md) · Waist Leather · req -
+- [Medium Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/2313.md) · Non-equippable Permanent · req 5
+- [Medium Hide](https://gblaku.github.io/wow-forever-kb/ai/item/4232.md) · Non-equippable Leather · req -
+- [Medium Leather](https://gblaku.github.io/wow-forever-kb/ai/item/2319.md) · Non-equippable Leather · req -
+- [Medium Quiver](https://gblaku.github.io/wow-forever-kb/ai/item/11362.md) · Bag Quiver · req 10
+- [Medium Shot Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/11363.md) · Bag Ammo Pouch · req 10
+- [Medivh's Silver Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286274.md) · Non-equippable Junk · req -
+- [Megashot Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/17717.md) · Ranged Gun · req 48
+- [Melenas' Head](https://gblaku.github.io/wow-forever-kb/ai/item/5221.md) · Non-equippable Quest · req -
+- [Melon Juice](https://gblaku.github.io/wow-forever-kb/ai/item/1205.md) · Non-equippable Food & Drink · req 15
+- [Melrache's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/3331.md) · Back Cloth · req 7
+- [Melted Candle](https://gblaku.github.io/wow-forever-kb/ai/item/755.md) · Non-equippable Junk · req -
+- [Memories of Valor](https://gblaku.github.io/wow-forever-kb/ai/item/281149.md) · Non-equippable Junk · req -
+- [Memory Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/238385.md) · Non-equippable Quest · req 1
+- [Memory of a Broken Vow](https://gblaku.github.io/wow-forever-kb/ai/item/208828.md) · Non-equippable Other · req 1
+- [Memory of a Dark Purpose](https://gblaku.github.io/wow-forever-kb/ai/item/205940.md) · Non-equippable Other · req 1
+- [Memory of a Devout Champion](https://gblaku.github.io/wow-forever-kb/ai/item/205905.md) · Non-equippable Other · req 1
+- [Memory of a Leader's Betrayal](https://gblaku.github.io/wow-forever-kb/ai/item/205946.md) · Non-equippable Other · req 1
+- [Memory of a Shattered World](https://gblaku.github.io/wow-forever-kb/ai/item/205952.md) · Non-equippable Other · req 1
+- [Memory of a Troubled Acolyte](https://gblaku.github.io/wow-forever-kb/ai/item/205951.md) · Non-equippable Other · req 1
+- [Memory of an Imprisoned Savior](https://gblaku.github.io/wow-forever-kb/ai/item/205945.md) · Non-equippable Other · req 1
+- [Mender's Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227365.md) · Non-equippable Junk · req -
+- [Mender's Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227340.md) · Non-equippable Junk · req -
+- [Mender's Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227387.md) · Non-equippable Junk · req -
+- [Mender's Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252523.md) · Waist Leather · req 30
+- [Mender's Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252472.md) · Feet Leather · req 47
+- [Mender's Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252543.md) · Wrist Leather · req 45
+- [Mender's Leather Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252551.md) · Hands Leather · req 50
+- [Mender's Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/252530.md) · Hands Leather · req 35
+- [Mender's Leather Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/252533.md) · Feet Leather · req 40
+- [Mender's Leather Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252538.md) · Shoulder Leather · req 42
+- [Mender's Leather Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/252477.md) · Waist Leather · req 50
+- [Mender's Mail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/252591.md) · Waist Mail · req 50
+- [Mender's Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252565.md) · Feet Mail · req 40
+- [Mender's Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/252573.md) · Wrist Mail · req 45
+- [Mender's Mail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/252587.md) · Hands Mail · req 50
+- [Mender's Mail Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/252579.md) · Feet Mail · req 47
+- [Mender's Mail Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/252569.md) · Shoulder Mail · req 42
+- [Mender's Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250946.md) · Non-equippable Potions · req 25
+- [Mendicant's Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/20631.md) · Feet Cloth · req 60
+- [Menethil Statuette](https://gblaku.github.io/wow-forever-kb/ai/item/2625.md) · Non-equippable Quest · req -
+- [Menethil Statuette](https://gblaku.github.io/wow-forever-kb/ai/item/279589.md) · Non-equippable Quest · req -
+- [Menethil Statuette](https://gblaku.github.io/wow-forever-kb/ai/item/279595.md) · Non-equippable Quest · req -
+- [Menethil Statuette](https://gblaku.github.io/wow-forever-kb/ai/item/279598.md) · Non-equippable Quest · req -
+- [Merc Sword](https://gblaku.github.io/wow-forever-kb/ai/item/4567.md) · Two-Hand Two-Handed Sword · req 11
+- [Mercenary Blade](https://gblaku.github.io/wow-forever-kb/ai/item/15213.md) · One-Hand One-Handed Sword · req 31
+- [Mercenary Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/3751.md) · Legs Mail · req -
+- [Mercer's Hat](https://gblaku.github.io/wow-forever-kb/ai/item/21832.md) · Head Other · req -
+- [Merciful Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227368.md) · Non-equippable Junk · req -
+- [Merciful Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227343.md) · Non-equippable Junk · req -
+- [Merciful Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/18318.md) · Feet Mail · req 54
+- [Merciful Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227390.md) · Non-equippable Junk · req -
+- [Merciless Axe](https://gblaku.github.io/wow-forever-kb/ai/item/12249.md) · Two-Hand Two-Handed Axe · req 26
+- [Merciless Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15654.md) · Waist Mail · req 49
+- [Merciless Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15649.md) · Wrist Mail · req 46
+- [Merciless Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15652.md) · Back Cloth · req 46
+- [Merciless Crown](https://gblaku.github.io/wow-forever-kb/ai/item/15651.md) · Head Mail · req 51
+- [Merciless Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/15656.md) · Shoulder Mail · req 49
+- [Merciless Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15653.md) · Hands Mail · req 48
+- [Merciless Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/15694.md) · Feet Mail · req 49
+- [Merciless Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/15655.md) · Legs Mail · req 51
+- [Merciless Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15657.md) · Shield Shield · req 52
+- [Merciless Surcoat](https://gblaku.github.io/wow-forever-kb/ai/item/15650.md) · Chest Mail · req 52
+- [Mercurial Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10156.md) · Wrist Mail · req 55
+- [Mercurial Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/10157.md) · Chest Mail · req 59
+- [Mercurial Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/10160.md) · Head Mail · req 57
+- [Mercurial Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/10159.md) · Back Cloth · req 54
+- [Mercurial Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10161.md) · Hands Mail · req 56
+- [Mercurial Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10154.md) · Waist Mail · req 56
+- [Mercurial Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/10155.md) · Feet Mail · req 56
+- [Mercurial Guard](https://gblaku.github.io/wow-forever-kb/ai/item/10158.md) · Shield Shield · req 59
+- [Mercurial Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/10162.md) · Legs Mail · req 58
+- [Mercurial Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/10163.md) · Shoulder Mail · req 57
+- [Merged Ooze Sample](https://gblaku.github.io/wow-forever-kb/ai/item/12291.md) · Non-equippable Quest · req -
+- [Meridith's Love Letter](https://gblaku.github.io/wow-forever-kb/ai/item/21032.md) · Non-equippable Quest · req -
+- [Merrick's Bow](https://gblaku.github.io/wow-forever-kb/ai/item/281142.md) · Non-equippable Other · req 18
+- [Merrin's Letter](https://gblaku.github.io/wow-forever-kb/ai/item/2639.md) · Non-equippable Quest · req -
+- [Mesh Armor](https://gblaku.github.io/wow-forever-kb/ai/item/3959.md) · Chest Cloth · req 61
+- [Mesh Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3952.md) · Waist Cloth · req 63
+- [Mesh Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3953.md) · Feet Cloth · req 59
+- [Mesh Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3954.md) · Wrist Cloth · req 60
+- [Mesh Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3955.md) · Back Cloth · req 57
+- [Mesh Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3956.md) · Hands Cloth · req 58
+- [Mesh Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/3958.md) · Shoulder Cloth · req 64
+- [Mesh Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3957.md) · Legs Cloth · req 62
+- [Message for Elissa Starbreeze](https://gblaku.github.io/wow-forever-kb/ai/item/5353.md) · Non-equippable Quest · req -
+- [Message from Emily](https://gblaku.github.io/wow-forever-kb/ai/item/209029.md) · Non-equippable Junk · req 1
+- [Message from the Supreme Magister](https://gblaku.github.io/wow-forever-kb/ai/item/281330.md) · Non-equippable Quest · req 30
+- [Message in a Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/6307.md) · Non-equippable Junk · req -
+- [Message in a Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/274974.md) · Non-equippable Other · req 1
+- [Metal Bracket](https://gblaku.github.io/wow-forever-kb/ai/item/276088.md) · Non-equippable Quest · req -
+- [Metal Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/2443.md) · Shield Shield · req 32
+- [Metal Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/17189.md) · Shield Shield · req 29
+- [Metal Stave](https://gblaku.github.io/wow-forever-kb/ai/item/3784.md) · Two-Hand Staff · req 32
+- [Metallic Fragments](https://gblaku.github.io/wow-forever-kb/ai/item/9592.md) · Non-equippable Quest · req -
+- [Metalworking Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1944.md) · Hands Leather · req 13
+- [Meteor Shard](https://gblaku.github.io/wow-forever-kb/ai/item/6220.md) · One-Hand Dagger · req 24
+- [Metzen's Letters and Notes](https://gblaku.github.io/wow-forever-kb/ai/item/21314.md) · Non-equippable Junk · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

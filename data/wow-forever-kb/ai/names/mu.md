@@ -1,0 +1,67 @@
+# Item names starting with MU
+
+Name · slot/type · required level
+
+- [Muckrake's Head](https://gblaku.github.io/wow-forever-kb/ai/item/3551.md) · Non-equippable Quest · req -
+- [Mud Stained Boots](https://gblaku.github.io/wow-forever-kb/ai/item/18476.md) · Feet Leather · req 55
+- [Mud Stompers](https://gblaku.github.io/wow-forever-kb/ai/item/6188.md) · Feet Mail · req -
+- [Mud's Crushers](https://gblaku.github.io/wow-forever-kb/ai/item/9518.md) · Hands Leather · req -
+- [Mud-covered notebook](https://gblaku.github.io/wow-forever-kb/ai/item/202641.md) · Non-equippable Junk · req 1
+- [Muddy Journal Pages](https://gblaku.github.io/wow-forever-kb/ai/item/938.md) · Non-equippable Quest · req -
+- [Muddy Note](https://gblaku.github.io/wow-forever-kb/ai/item/2720.md) · Non-equippable Quest · req -
+- [Mudfin Murloc Head](https://gblaku.github.io/wow-forever-kb/ai/item/267266.md) · Non-equippable Quest · req -
+- [Mudskunk Lure](https://gblaku.github.io/wow-forever-kb/ai/item/19974.md) · Non-equippable Quest · req -
+- [Mudsnout Blossoms](https://gblaku.github.io/wow-forever-kb/ai/item/3502.md) · Non-equippable Quest · req -
+- [Mudsnout Composite](https://gblaku.github.io/wow-forever-kb/ai/item/3506.md) · Non-equippable Quest · req -
+- [Mudsnout Mixture](https://gblaku.github.io/wow-forever-kb/ai/item/3508.md) · Non-equippable Quest · req -
+- [Mudsoaked Scrap](https://gblaku.github.io/wow-forever-kb/ai/item/280504.md) · Non-equippable Quest · req -
+- [Mug O' Hurt](https://gblaku.github.io/wow-forever-kb/ai/item/4090.md) · One-Hand One-Handed Mace · req 41
+- [Mug of Muddled Memories](https://gblaku.github.io/wow-forever-kb/ai/item/277247.md) · Main Hand One-Handed Mace · req -
+- [Mug of Shimmer Stout](https://gblaku.github.io/wow-forever-kb/ai/item/3087.md) · Non-equippable Potions · req -
+- [Mug'thol's Head](https://gblaku.github.io/wow-forever-kb/ai/item/3553.md) · Non-equippable Quest · req -
+- [Mugger's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/18505.md) · Waist Leather · req 57
+- [Mugthol's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/13073.md) · Head Plate · req 47
+- [Mulgore Bird Meat](https://gblaku.github.io/wow-forever-kb/ai/item/205961.md) · Non-equippable Junk · req 1
+- [Mulgore Expansion Plans](https://gblaku.github.io/wow-forever-kb/ai/item/281031.md) · Non-equippable Quest · req 5
+- [Mulgore Expansion Plans](https://gblaku.github.io/wow-forever-kb/ai/item/281039.md) · Non-equippable Quest · req 1
+- [Mulgore Spice Bread](https://gblaku.github.io/wow-forever-kb/ai/item/4544.md) · Non-equippable Food & Drink · req 25
+- [Multicolored Band](https://gblaku.github.io/wow-forever-kb/ai/item/20692.md) · Finger Miscellaneous · req 55
+- [Mulverick's Beacon](https://gblaku.github.io/wow-forever-kb/ai/item/17323.md) · Non-equippable Quest · req -
+- [Mummies: A Guide to the Unsavory Undead](https://gblaku.github.io/wow-forever-kb/ai/item/215820.md) · Non-equippable Reagent · req -
+- [Municipal Proclamation](https://gblaku.github.io/wow-forever-kb/ai/item/13363.md) · Non-equippable Junk · req -
+- [Muradin Bronzebeard's Silver Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286263.md) · Non-equippable Junk · req -
+- [Murgut's Totem](https://gblaku.github.io/wow-forever-kb/ai/item/16976.md) · Non-equippable Quest · req -
+- [Murkborn Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/275434.md) · Waist Mail · req -
+- [Murkwater Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10631.md) · Hands Mail · req 41
+- [Murky Air Sapta](https://gblaku.github.io/wow-forever-kb/ai/item/220351.md) · Non-equippable Quest · req -
+- [Murky Earth Sapta](https://gblaku.github.io/wow-forever-kb/ai/item/221349.md) · Non-equippable Quest · req -
+- [Murky Fire Sapta](https://gblaku.github.io/wow-forever-kb/ai/item/221347.md) · Non-equippable Quest · req -
+- [Murky Water Sapta](https://gblaku.github.io/wow-forever-kb/ai/item/221348.md) · Non-equippable Quest · req -
+- [Murloc Eye](https://gblaku.github.io/wow-forever-kb/ai/item/730.md) · Non-equippable Cooking · req -
+- [Murloc Fin](https://gblaku.github.io/wow-forever-kb/ai/item/1468.md) · Non-equippable Cooking · req -
+- [Murloc Fin Soup](https://gblaku.github.io/wow-forever-kb/ai/item/3663.md) · Non-equippable Food & Drink · req 1
+- [Murloc Head](https://gblaku.github.io/wow-forever-kb/ai/item/3716.md) · Non-equippable Quest · req -
+- [Murloc Scale Belt](https://gblaku.github.io/wow-forever-kb/ai/item/5780.md) · Waist Leather · req 13
+- [Murloc Scale Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/5783.md) · Wrist Leather · req 33
+- [Murloc Scale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/5781.md) · Chest Leather · req 14
+- [Murloc Scale Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/252426.md) · Feet Leather · req 10
+- [Murloc Skin Bag](https://gblaku.github.io/wow-forever-kb/ai/item/1470.md) · Bag Bag · req -
+- [Murloc-hide Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/270004.md) · Hands Leather · req -
+- [Murmuring Ring](https://gblaku.github.io/wow-forever-kb/ai/item/18345.md) · Finger Miscellaneous · req 55
+- [Murphstar](https://gblaku.github.io/wow-forever-kb/ai/item/1207.md) · One-Hand One-Handed Mace · req 34
+- [Mus'hale's Stolen Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/278515.md) · Non-equippable Quest · req 1
+- [Museum Keeper's Chain](https://gblaku.github.io/wow-forever-kb/ai/item/281636.md) · Neck Miscellaneous · req -
+- [Musical Gustjumper](https://gblaku.github.io/wow-forever-kb/ai/item/268109.md) · Non-equippable Pet · req -
+- [Musquash Root](https://gblaku.github.io/wow-forever-kb/ai/item/2784.md) · Non-equippable Quest · req -
+- [Musty Letter](https://gblaku.github.io/wow-forever-kb/ai/item/6279.md) · Non-equippable Quest · req -
+- [Musty Missive](https://gblaku.github.io/wow-forever-kb/ai/item/6280.md) · Non-equippable Quest · req -
+- [Musty Note](https://gblaku.github.io/wow-forever-kb/ai/item/6276.md) · Non-equippable Quest · req -
+- [Musty Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/6277.md) · Non-equippable Quest · req -
+- [Musty Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/6278.md) · Non-equippable Quest · req -
+- [Mutant Scale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/6627.md) · Chest Mail · req 23
+- [Mutilated Rat Carcass](https://gblaku.github.io/wow-forever-kb/ai/item/8427.md) · Non-equippable Junk · req -
+- [Mutilator](https://gblaku.github.io/wow-forever-kb/ai/item/12469.md) · Two-Hand Two-Handed Sword · req 42
+- [Mutton Chop](https://gblaku.github.io/wow-forever-kb/ai/item/3770.md) · Non-equippable Food & Drink · req 15
+- [Mux's Quality Goods](https://gblaku.github.io/wow-forever-kb/ai/item/22320.md) · Non-equippable Junk · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

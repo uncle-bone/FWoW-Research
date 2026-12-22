@@ -1,0 +1,226 @@
+# Item names starting with TAB
+
+Name · slot/type · required level
+
+- [Tabar](https://gblaku.github.io/wow-forever-kb/ai/item/1196.md) · Two-Hand Two-Handed Axe · req 9
+- [Tabard of Eternal Exploration](https://gblaku.github.io/wow-forever-kb/ai/item/285352.md) · Tabard Cosmetic · req 1
+- [Tabard of Flame](https://gblaku.github.io/wow-forever-kb/ai/item/23705.md) · Tabard Miscellaneous · req -
+- [Tabard of Frost](https://gblaku.github.io/wow-forever-kb/ai/item/23709.md) · Tabard Miscellaneous · req -
+- [Tabard of Mastery](https://gblaku.github.io/wow-forever-kb/ai/item/191481.md) · Tabard Miscellaneous · req -
+- [Tabard of Stormwind](https://gblaku.github.io/wow-forever-kb/ai/item/11364.md) · Tabard Miscellaneous · req -
+- [Tabard of the Argent Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/22999.md) · Tabard Miscellaneous · req -
+- [Tabard of the Scarlet Crusade](https://gblaku.github.io/wow-forever-kb/ai/item/23192.md) · Tabard Miscellaneous · req -
+- [Tabard Project (Aidan)](https://gblaku.github.io/wow-forever-kb/ai/item/215450.md) · Tabard Miscellaneous · req -
+- [Tabetha's Instructions](https://gblaku.github.io/wow-forever-kb/ai/item/7516.md) · Non-equippable Other · req -
+- [Tabitha's Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/251486.md) · Wrist Cloth · req -
+- [Tablet of Agitating Totem](https://gblaku.github.io/wow-forever-kb/ai/item/1032.md) · Non-equippable Book · req 8
+- [Tablet of Agitating Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/5702.md) · Non-equippable Book · req 18
+- [Tablet of Agitating Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/4171.md) · Non-equippable Book · req 28
+- [Tablet of Agitating Totem IV](https://gblaku.github.io/wow-forever-kb/ai/item/4181.md) · Non-equippable Book · req 38
+- [Tablet of Astral Recall](https://gblaku.github.io/wow-forever-kb/ai/item/4170.md) · Non-equippable Book · req 30
+- [Tablet of Beth'Amara](https://gblaku.github.io/wow-forever-kb/ai/item/10538.md) · Non-equippable Quest · req -
+- [Tablet of Call Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/1035.md) · Non-equippable Book · req 10
+- [Tablet of Call Spirit II](https://gblaku.github.io/wow-forever-kb/ai/item/1603.md) · Non-equippable Book · req 40
+- [Tablet of Chain Heal](https://gblaku.github.io/wow-forever-kb/ai/item/9183.md) · Non-equippable Book · req 40
+- [Tablet of Chain Heal II](https://gblaku.github.io/wow-forever-kb/ai/item/9133.md) · Non-equippable Book · req 46
+- [Tablet of Chain Heal III](https://gblaku.github.io/wow-forever-kb/ai/item/9157.md) · Non-equippable Book · req 54
+- [Tablet of Chain Lightning](https://gblaku.github.io/wow-forever-kb/ai/item/4189.md) · Non-equippable Book · req 32
+- [Tablet of Chain Lightning II](https://gblaku.github.io/wow-forever-kb/ai/item/9102.md) · Non-equippable Book · req 40
+- [Tablet of Chain Lightning III](https://gblaku.github.io/wow-forever-kb/ai/item/9140.md) · Non-equippable Book · req 48
+- [Tablet of Chain Lightning IV](https://gblaku.github.io/wow-forever-kb/ai/item/9167.md) · Non-equippable Book · req 56
+- [Tablet of Creation](https://gblaku.github.io/wow-forever-kb/ai/item/238244.md) · Non-equippable Quest · req 1
+- [Tablet of Cure Disease](https://gblaku.github.io/wow-forever-kb/ai/item/9062.md) · Non-equippable Book · req 22
+- [Tablet of Disease Cleansing Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9096.md) · Non-equippable Book · req 38
+- [Tablet of Earth Shock](https://gblaku.github.io/wow-forever-kb/ai/item/9039.md) · Non-equippable Book · req 4
+- [Tablet of Earth Shock II](https://gblaku.github.io/wow-forever-kb/ai/item/9044.md) · Non-equippable Book · req 8
+- [Tablet of Earth Shock III](https://gblaku.github.io/wow-forever-kb/ai/item/9051.md) · Non-equippable Book · req 14
+- [Tablet of Earth Shock IV](https://gblaku.github.io/wow-forever-kb/ai/item/9069.md) · Non-equippable Book · req 24
+- [Tablet of Earth Shock V](https://gblaku.github.io/wow-forever-kb/ai/item/9095.md) · Non-equippable Book · req 36
+- [Tablet of Earth Shock VI](https://gblaku.github.io/wow-forever-kb/ai/item/9142.md) · Non-equippable Book · req 48
+- [Tablet of Earth Shock VII](https://gblaku.github.io/wow-forever-kb/ai/item/9177.md) · Non-equippable Book · req 60
+- [Tablet of Earthbind Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9041.md) · Non-equippable Book · req 6
+- [Tablet of Ensnaring Totem](https://gblaku.github.io/wow-forever-kb/ai/item/4168.md) · Non-equippable Book · req 16
+- [Tablet of Ensnaring Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/5714.md) · Non-equippable Book · req 34
+- [Tablet of Ethereal Form](https://gblaku.github.io/wow-forever-kb/ai/item/5708.md) · Non-equippable Book · req 24
+- [Tablet of Ethereal Form II](https://gblaku.github.io/wow-forever-kb/ai/item/4180.md) · Non-equippable Book · req 34
+- [Tablet of Far Sight](https://gblaku.github.io/wow-forever-kb/ai/item/5707.md) · Non-equippable Book · req 26
+- [Tablet of Fire Nova Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9049.md) · Non-equippable Book · req 12
+- [Tablet of Fire Nova Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9065.md) · Non-equippable Book · req 22
+- [Tablet of Fire Nova Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9085.md) · Non-equippable Book · req 32
+- [Tablet of Fire Nova Totem IV](https://gblaku.github.io/wow-forever-kb/ai/item/9128.md) · Non-equippable Book · req 42
+- [Tablet of Fire Nova Totem V](https://gblaku.github.io/wow-forever-kb/ai/item/9152.md) · Non-equippable Book · req 52
+- [Tablet of Fire Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/4186.md) · Non-equippable Book · req 32
+- [Tablet of Fire Resistance Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9075.md) · Non-equippable Book · req 18
+- [Tablet of Fire Resistance Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9127.md) · Non-equippable Book · req 42
+- [Tablet of Fire Resistance Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9170.md) · Non-equippable Book · req 58
+- [Tablet of Flame Shock](https://gblaku.github.io/wow-forever-kb/ai/item/9047.md) · Non-equippable Book · req 10
+- [Tablet of Flame Shock II](https://gblaku.github.io/wow-forever-kb/ai/item/9054.md) · Non-equippable Book · req 18
+- [Tablet of Flame Shock III](https://gblaku.github.io/wow-forever-kb/ai/item/9074.md) · Non-equippable Book · req 28
+- [Tablet of Flame Shock IV](https://gblaku.github.io/wow-forever-kb/ai/item/9184.md) · Non-equippable Book · req 40
+- [Tablet of Flame Shock V](https://gblaku.github.io/wow-forever-kb/ai/item/9151.md) · Non-equippable Book · req 52
+- [Tablet of Flame Shock VI](https://gblaku.github.io/wow-forever-kb/ai/item/23320.md) · Non-equippable Book · req 60
+- [Tablet of Flametongue Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9072.md) · Non-equippable Book · req 26
+- [Tablet of Flametongue Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9126.md) · Non-equippable Book · req 42
+- [Tablet of Flametongue Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9165.md) · Non-equippable Book · req 56
+- [Tablet of Flametongue Weapon](https://gblaku.github.io/wow-forever-kb/ai/item/9059.md) · Non-equippable Book · req 10
+- [Tablet of Flametongue Weapon II](https://gblaku.github.io/wow-forever-kb/ai/item/9064.md) · Non-equippable Book · req 22
+- [Tablet of Flametongue Weapon III](https://gblaku.github.io/wow-forever-kb/ai/item/9094.md) · Non-equippable Book · req 36
+- [Tablet of Flametongue Weapon IV](https://gblaku.github.io/wow-forever-kb/ai/item/9148.md) · Non-equippable Book · req 50
+- [Tablet of Frost Resistance Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9066.md) · Non-equippable Book · req 24
+- [Tablet of Frost Resistance Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9185.md) · Non-equippable Book · req 38
+- [Tablet of Frost Resistance Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9158.md) · Non-equippable Book · req 54
+- [Tablet of Frost Shock](https://gblaku.github.io/wow-forever-kb/ai/item/9058.md) · Non-equippable Book · req 20
+- [Tablet of Frost Shock II](https://gblaku.github.io/wow-forever-kb/ai/item/9089.md) · Non-equippable Book · req 34
+- [Tablet of Frost Shock III](https://gblaku.github.io/wow-forever-kb/ai/item/9135.md) · Non-equippable Book · req 46
+- [Tablet of Frost Shock IV](https://gblaku.github.io/wow-forever-kb/ai/item/9174.md) · Non-equippable Book · req 58
+- [Tablet of Frostbrand Weapon](https://gblaku.github.io/wow-forever-kb/ai/item/9057.md) · Non-equippable Book · req 20
+- [Tablet of Frostbrand Weapon II](https://gblaku.github.io/wow-forever-kb/ai/item/9090.md) · Non-equippable Book · req 34
+- [Tablet of Frostbrand Weapon III](https://gblaku.github.io/wow-forever-kb/ai/item/9139.md) · Non-equippable Book · req 48
+- [Tablet of Ghost Wolf](https://gblaku.github.io/wow-forever-kb/ai/item/5699.md) · Non-equippable Book · req 12
+- [Tablet of Ghost Wolf II](https://gblaku.github.io/wow-forever-kb/ai/item/5711.md) · Non-equippable Book · req 30
+- [Tablet of Grace of Air Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9125.md) · Non-equippable Book · req 42
+- [Tablet of Grace of Air Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9164.md) · Non-equippable Book · req 56
+- [Tablet of Grace of Air Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/21293.md) · Non-equippable Book · req 60
+- [Tablet of Grounding Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9078.md) · Non-equippable Book · req 30
+- [Tablet of Group Astral Recall](https://gblaku.github.io/wow-forever-kb/ai/item/4185.md) · Non-equippable Book · req 40
+- [Tablet of Healing Stream Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9081.md) · Non-equippable Book · req 30
+- [Tablet of Healing Stream Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9103.md) · Non-equippable Book · req 40
+- [Tablet of Healing Stream Totem IV](https://gblaku.github.io/wow-forever-kb/ai/item/9147.md) · Non-equippable Book · req 50
+- [Tablet of Healing Stream Totem V](https://gblaku.github.io/wow-forever-kb/ai/item/9181.md) · Non-equippable Book · req 60
+- [Tablet of Healing Totem](https://gblaku.github.io/wow-forever-kb/ai/item/5697.md) · Non-equippable Book · req 6
+- [Tablet of Healing Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/5700.md) · Non-equippable Book · req 12
+- [Tablet of Healing Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/5705.md) · Non-equippable Book · req 20
+- [Tablet of Healing Totem IV](https://gblaku.github.io/wow-forever-kb/ai/item/5710.md) · Non-equippable Book · req 28
+- [Tablet of Healing Totem V](https://gblaku.github.io/wow-forever-kb/ai/item/4183.md) · Non-equippable Book · req 36
+- [Tablet of Healing Wave II](https://gblaku.github.io/wow-forever-kb/ai/item/9040.md) · Non-equippable Book · req 6
+- [Tablet of Healing Wave III](https://gblaku.github.io/wow-forever-kb/ai/item/9050.md) · Non-equippable Book · req 12
+- [Tablet of Healing Wave IV](https://gblaku.github.io/wow-forever-kb/ai/item/9056.md) · Non-equippable Book · req 18
+- [Tablet of Healing Wave IX](https://gblaku.github.io/wow-forever-kb/ai/item/9168.md) · Non-equippable Book · req 56
+- [Tablet of Healing Wave V](https://gblaku.github.io/wow-forever-kb/ai/item/9070.md) · Non-equippable Book · req 24
+- [Tablet of Healing Wave VI](https://gblaku.github.io/wow-forever-kb/ai/item/9086.md) · Non-equippable Book · req 32
+- [Tablet of Healing Wave VII](https://gblaku.github.io/wow-forever-kb/ai/item/9105.md) · Non-equippable Book · req 40
+- [Tablet of Healing Wave VIII](https://gblaku.github.io/wow-forever-kb/ai/item/9143.md) · Non-equippable Book · req 48
+- [Tablet of Healing Wave X](https://gblaku.github.io/wow-forever-kb/ai/item/21291.md) · Non-equippable Book · req 60
+- [Tablet of Invisibility Totem](https://gblaku.github.io/wow-forever-kb/ai/item/4188.md) · Non-equippable Book · req 40
+- [Tablet of Jin'yael](https://gblaku.github.io/wow-forever-kb/ai/item/10539.md) · Non-equippable Quest · req -
+- [Tablet of Kurniya](https://gblaku.github.io/wow-forever-kb/ai/item/11126.md) · Non-equippable Quest · req -
+- [Tablet of Lightning Bolt II](https://gblaku.github.io/wow-forever-kb/ai/item/1037.md) · Non-equippable Book · req 10
+- [Tablet of Lightning Bolt III](https://gblaku.github.io/wow-forever-kb/ai/item/1058.md) · Non-equippable Book · req 18
+- [Tablet of Lightning Bolt IV](https://gblaku.github.io/wow-forever-kb/ai/item/3129.md) · Non-equippable Book · req 26
+- [Tablet of Lightning Bolt V](https://gblaku.github.io/wow-forever-kb/ai/item/4178.md) · Non-equippable Book · req 34
+- [Tablet of Lightning Bolt VI](https://gblaku.github.io/wow-forever-kb/ai/item/9123.md) · Non-equippable Book · req 42
+- [Tablet of Lightning Bolt VII](https://gblaku.github.io/wow-forever-kb/ai/item/9145.md) · Non-equippable Book · req 50
+- [Tablet of Lightning Bolt VIII](https://gblaku.github.io/wow-forever-kb/ai/item/9169.md) · Non-equippable Book · req 58
+- [Tablet of Lightning Shield](https://gblaku.github.io/wow-forever-kb/ai/item/5698.md) · Non-equippable Book · req 8
+- [Tablet of Lightning Shield II](https://gblaku.github.io/wow-forever-kb/ai/item/1048.md) · Non-equippable Book · req 16
+- [Tablet of Lightning Shield III](https://gblaku.github.io/wow-forever-kb/ai/item/1591.md) · Non-equippable Book · req 24
+- [Tablet of Lightning Shield IV](https://gblaku.github.io/wow-forever-kb/ai/item/4175.md) · Non-equippable Book · req 32
+- [Tablet of Lightning Shield V](https://gblaku.github.io/wow-forever-kb/ai/item/9100.md) · Non-equippable Book · req 40
+- [Tablet of Lightning Shield VI](https://gblaku.github.io/wow-forever-kb/ai/item/9137.md) · Non-equippable Book · req 48
+- [Tablet of Lightning Shield VII](https://gblaku.github.io/wow-forever-kb/ai/item/9162.md) · Non-equippable Book · req 56
+- [Tablet of Lightning Shock](https://gblaku.github.io/wow-forever-kb/ai/item/9079.md) · Non-equippable Book · req 30
+- [Tablet of Lightning Shock II](https://gblaku.github.io/wow-forever-kb/ai/item/9124.md) · Non-equippable Book · req 42
+- [Tablet of Lightning Shock III](https://gblaku.github.io/wow-forever-kb/ai/item/9159.md) · Non-equippable Book · req 54
+- [Tablet of Lightning Storm](https://gblaku.github.io/wow-forever-kb/ai/item/1597.md) · Non-equippable Book · req 20
+- [Tablet of Lightning Storm II](https://gblaku.github.io/wow-forever-kb/ai/item/1619.md) · Non-equippable Book · req 30
+- [Tablet of Lightning Storm III](https://gblaku.github.io/wow-forever-kb/ai/item/5715.md) · Non-equippable Book · req 40
+- [Tablet of Magma Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9076.md) · Non-equippable Book · req 18
+- [Tablet of Magma Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9097.md) · Non-equippable Book · req 38
+- [Tablet of Magma Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9138.md) · Non-equippable Book · req 48
+- [Tablet of Magma Totem IV](https://gblaku.github.io/wow-forever-kb/ai/item/9171.md) · Non-equippable Book · req 58
+- [Tablet of Mana Font Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9071.md) · Non-equippable Book · req 26
+- [Tablet of Mana Font Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9093.md) · Non-equippable Book · req 36
+- [Tablet of Mana Font Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9136.md) · Non-equippable Book · req 46
+- [Tablet of Mana Font Totem IV](https://gblaku.github.io/wow-forever-kb/ai/item/9166.md) · Non-equippable Book · req 56
+- [Tablet of Mana Totem](https://gblaku.github.io/wow-forever-kb/ai/item/3133.md) · Non-equippable Book · req 30
+- [Tablet of Manipulation](https://gblaku.github.io/wow-forever-kb/ai/item/238245.md) · Non-equippable Quest · req 1
+- [Tablet of Markri](https://gblaku.github.io/wow-forever-kb/ai/item/10540.md) · Non-equippable Quest · req -
+- [Tablet of Molten Blast](https://gblaku.github.io/wow-forever-kb/ai/item/1031.md) · Non-equippable Book · req 6
+- [Tablet of Molten Blast II](https://gblaku.github.io/wow-forever-kb/ai/item/1053.md) · Non-equippable Book · req 14
+- [Tablet of Molten Blast III](https://gblaku.github.io/wow-forever-kb/ai/item/1588.md) · Non-equippable Book · req 22
+- [Tablet of Molten Blast IV](https://gblaku.github.io/wow-forever-kb/ai/item/3132.md) · Non-equippable Book · req 30
+- [Tablet of Molten Blast V](https://gblaku.github.io/wow-forever-kb/ai/item/4184.md) · Non-equippable Book · req 38
+- [Tablet of Molten Blast VI](https://gblaku.github.io/wow-forever-kb/ai/item/9132.md) · Non-equippable Book · req 46
+- [Tablet of Molten Blast VII](https://gblaku.github.io/wow-forever-kb/ai/item/9156.md) · Non-equippable Book · req 54
+- [Tablet of Nature Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/4177.md) · Non-equippable Book · req 32
+- [Tablet of Nature Resistance Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9080.md) · Non-equippable Book · req 30
+- [Tablet of Nature Resistance Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9130.md) · Non-equippable Book · req 44
+- [Tablet of Nature Resistance Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9178.md) · Non-equippable Book · req 60
+- [Tablet of Nullify Disease](https://gblaku.github.io/wow-forever-kb/ai/item/1036.md) · Non-equippable Book · req 16
+- [Tablet of Nullify Disease II](https://gblaku.github.io/wow-forever-kb/ai/item/1063.md) · Non-equippable Book · req 26
+- [Tablet of Nullify Poison](https://gblaku.github.io/wow-forever-kb/ai/item/1033.md) · Non-equippable Book · req 18
+- [Tablet of Nullify Poison II](https://gblaku.github.io/wow-forever-kb/ai/item/1061.md) · Non-equippable Book · req 26
+- [Tablet of Poison Cleansing Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9063.md) · Non-equippable Book · req 22
+- [Tablet of Power](https://gblaku.github.io/wow-forever-kb/ai/item/238246.md) · Non-equippable Quest · req 1
+- [Tablet of Purge](https://gblaku.github.io/wow-forever-kb/ai/item/1049.md) · Non-equippable Book · req 12
+- [Tablet of Purge II](https://gblaku.github.io/wow-forever-kb/ai/item/9087.md) · Non-equippable Book · req 32
+- [Tablet of Rebirth](https://gblaku.github.io/wow-forever-kb/ai/item/9048.md) · Non-equippable Book · req 12
+- [Tablet of Restoration II](https://gblaku.github.io/wow-forever-kb/ai/item/1038.md) · Non-equippable Book · req 8
+- [Tablet of Restoration III](https://gblaku.github.io/wow-forever-kb/ai/item/1057.md) · Non-equippable Book · req 16
+- [Tablet of Restoration IV](https://gblaku.github.io/wow-forever-kb/ai/item/3130.md) · Non-equippable Book · req 24
+- [Tablet of Restoration V](https://gblaku.github.io/wow-forever-kb/ai/item/4179.md) · Non-equippable Book · req 32
+- [Tablet of Restoration VI](https://gblaku.github.io/wow-forever-kb/ai/item/5716.md) · Non-equippable Book · req 40
+- [Tablet of Rockbiter Weapon](https://gblaku.github.io/wow-forever-kb/ai/item/9037.md) · Non-equippable Book · req 1
+- [Tablet of Rockbiter Weapon II](https://gblaku.github.io/wow-forever-kb/ai/item/9053.md) · Non-equippable Book · req 16
+- [Tablet of Rockbiter Weapon III](https://gblaku.github.io/wow-forever-kb/ai/item/9082.md) · Non-equippable Book · req 30
+- [Tablet of Rockbiter Weapon IV](https://gblaku.github.io/wow-forever-kb/ai/item/9129.md) · Non-equippable Book · req 44
+- [Tablet of Rockbiter Weapon V](https://gblaku.github.io/wow-forever-kb/ai/item/9175.md) · Non-equippable Book · req 58
+- [Tablet of Ryun'eh](https://gblaku.github.io/wow-forever-kb/ai/item/4631.md) · Non-equippable Quest · req -
+- [Tablet of Sael'hai](https://gblaku.github.io/wow-forever-kb/ai/item/10541.md) · Non-equippable Quest · req -
+- [Tablet of Searing Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9188.md) · Non-equippable Book · req 20
+- [Tablet of Searing Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9083.md) · Non-equippable Book · req 30
+- [Tablet of Searing Totem IV](https://gblaku.github.io/wow-forever-kb/ai/item/9104.md) · Non-equippable Book · req 40
+- [Tablet of Searing Totem V](https://gblaku.github.io/wow-forever-kb/ai/item/9146.md) · Non-equippable Book · req 50
+- [Tablet of Searing Totem VI](https://gblaku.github.io/wow-forever-kb/ai/item/9182.md) · Non-equippable Book · req 60
+- [Tablet of Sentry Totem](https://gblaku.github.io/wow-forever-kb/ai/item/5701.md) · Non-equippable Book · req 14
+- [Tablet of Sentry Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9092.md) · Non-equippable Book · req 34
+- [Tablet of Serpent Totem](https://gblaku.github.io/wow-forever-kb/ai/item/1029.md) · Non-equippable Book · req 4
+- [Tablet of Serpent Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/3125.md) · Non-equippable Book · req 10
+- [Tablet of Serpent Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/5706.md) · Non-equippable Book · req 20
+- [Tablet of Serpent Totem IV](https://gblaku.github.io/wow-forever-kb/ai/item/5712.md) · Non-equippable Book · req 30
+- [Tablet of Serpent Totem V](https://gblaku.github.io/wow-forever-kb/ai/item/4187.md) · Non-equippable Book · req 40
+- [Tablet of Shock](https://gblaku.github.io/wow-forever-kb/ai/item/5696.md) · Non-equippable Book · req 4
+- [Tablet of Shock II](https://gblaku.github.io/wow-forever-kb/ai/item/3126.md) · Non-equippable Book · req 12
+- [Tablet of Shock III](https://gblaku.github.io/wow-forever-kb/ai/item/3127.md) · Non-equippable Book · req 20
+- [Tablet of Shock IV](https://gblaku.github.io/wow-forever-kb/ai/item/4173.md) · Non-equippable Book · req 28
+- [Tablet of Shock V](https://gblaku.github.io/wow-forever-kb/ai/item/4174.md) · Non-equippable Book · req 36
+- [Tablet of Spirit Armor II](https://gblaku.github.io/wow-forever-kb/ai/item/1052.md) · Non-equippable Book · req 14
+- [Tablet of Spirit Armor III](https://gblaku.github.io/wow-forever-kb/ai/item/1589.md) · Non-equippable Book · req 28
+- [Tablet of Stoneclaw Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9043.md) · Non-equippable Book · req 8
+- [Tablet of Stoneclaw Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9055.md) · Non-equippable Book · req 18
+- [Tablet of Stoneclaw Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9077.md) · Non-equippable Book · req 18
+- [Tablet of Stoneclaw Totem IV](https://gblaku.github.io/wow-forever-kb/ai/item/9099.md) · Non-equippable Book · req 38
+- [Tablet of Stoneclaw Totem V](https://gblaku.github.io/wow-forever-kb/ai/item/9141.md) · Non-equippable Book · req 48
+- [Tablet of Stoneclaw Totem VI](https://gblaku.github.io/wow-forever-kb/ai/item/9176.md) · Non-equippable Book · req 58
+- [Tablet of Stoneskin Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9052.md) · Non-equippable Book · req 14
+- [Tablet of Stoneskin Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9068.md) · Non-equippable Book · req 24
+- [Tablet of Stoneskin Totem IV](https://gblaku.github.io/wow-forever-kb/ai/item/9091.md) · Non-equippable Book · req 34
+- [Tablet of Stoneskin Totem V](https://gblaku.github.io/wow-forever-kb/ai/item/9131.md) · Non-equippable Book · req 44
+- [Tablet of Stoneskin Totem VI](https://gblaku.github.io/wow-forever-kb/ai/item/9161.md) · Non-equippable Book · req 54
+- [Tablet of Strength of Earth Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9046.md) · Non-equippable Book · req 10
+- [Tablet of Strength of Earth Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9067.md) · Non-equippable Book · req 24
+- [Tablet of Strength of Earth Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9098.md) · Non-equippable Book · req 38
+- [Tablet of Strength of Earth Totem IV](https://gblaku.github.io/wow-forever-kb/ai/item/9150.md) · Non-equippable Book · req 52
+- [Tablet of Strength of Earth Totem V](https://gblaku.github.io/wow-forever-kb/ai/item/21292.md) · Non-equippable Book · req 60
+- [Tablet of Thunderbolt](https://gblaku.github.io/wow-forever-kb/ai/item/5713.md) · Non-equippable Book · req 32
+- [Tablet of Thunderclap](https://gblaku.github.io/wow-forever-kb/ai/item/5703.md) · Non-equippable Book · req 20
+- [Tablet of Thunderclap II](https://gblaku.github.io/wow-forever-kb/ai/item/4172.md) · Non-equippable Book · req 36
+- [Tablet of Undying Strength](https://gblaku.github.io/wow-forever-kb/ai/item/1034.md) · Non-equippable Book · req 22
+- [Tablet of Undying Strength II](https://gblaku.github.io/wow-forever-kb/ai/item/4176.md) · Non-equippable Book · req 36
+- [Tablet of Unyielding Will](https://gblaku.github.io/wow-forever-kb/ai/item/1030.md) · Non-equippable Book · req 10
+- [Tablet of Unyielding Will II](https://gblaku.github.io/wow-forever-kb/ai/item/4169.md) · Non-equippable Book · req 24
+- [Tablet of Unyielding Will III](https://gblaku.github.io/wow-forever-kb/ai/item/4182.md) · Non-equippable Book · req 38
+- [Tablet of Verga](https://gblaku.github.io/wow-forever-kb/ai/item/6535.md) · Non-equippable Quest · req -
+- [Tablet of Water Breathing](https://gblaku.github.io/wow-forever-kb/ai/item/5704.md) · Non-equippable Book · req 20
+- [Tablet of Water Walking](https://gblaku.github.io/wow-forever-kb/ai/item/5709.md) · Non-equippable Book · req 28
+- [Tablet of Will](https://gblaku.github.io/wow-forever-kb/ai/item/5824.md) · Non-equippable Quest · req -
+- [Tablet of Windfury Totem](https://gblaku.github.io/wow-forever-kb/ai/item/9084.md) · Non-equippable Book · req 32
+- [Tablet of Windfury Totem II](https://gblaku.github.io/wow-forever-kb/ai/item/9134.md) · Non-equippable Book · req 46
+- [Tablet of Windfury Totem III](https://gblaku.github.io/wow-forever-kb/ai/item/9180.md) · Non-equippable Book · req 60
+- [Tablet of Windfury Weapon](https://gblaku.github.io/wow-forever-kb/ai/item/9073.md) · Non-equippable Book · req 26
+- [Tablet of Windfury Weapon II](https://gblaku.github.io/wow-forever-kb/ai/item/9101.md) · Non-equippable Book · req 40
+- [Tablet of Windfury Weapon III](https://gblaku.github.io/wow-forever-kb/ai/item/9160.md) · Non-equippable Book · req 54
+- [Tablet Shard](https://gblaku.github.io/wow-forever-kb/ai/item/4094.md) · Non-equippable Quest · req -
+- [Tablet Transcript](https://gblaku.github.io/wow-forever-kb/ai/item/11470.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

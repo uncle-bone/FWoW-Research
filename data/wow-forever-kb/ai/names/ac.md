@@ -1,0 +1,54 @@
+# Item names starting with AC
+
+Name · slot/type · required level
+
+- [Acceptable Basilisk Sample](https://gblaku.github.io/wow-forever-kb/ai/item/9440.md) · Non-equippable Quest · req -
+- [Acceptable Hyena Sample](https://gblaku.github.io/wow-forever-kb/ai/item/9441.md) · Non-equippable Quest · req -
+- [Acceptable Scorpid Sample](https://gblaku.github.io/wow-forever-kb/ai/item/9438.md) · Non-equippable Quest · req -
+- [Accurate Scope](https://gblaku.github.io/wow-forever-kb/ai/item/4407.md) · Non-equippable Device · req 20
+- [Accurate Slugs](https://gblaku.github.io/wow-forever-kb/ai/item/11284.md) · Ammo Bullet · req 40
+- [Accursed Skull](https://gblaku.github.io/wow-forever-kb/ai/item/255945.md) · Non-equippable Quest · req 1
+- [Ace of Beasts](https://gblaku.github.io/wow-forever-kb/ai/item/19227.md) · Non-equippable Quest · req -
+- [Ace of Dunes](https://gblaku.github.io/wow-forever-kb/ai/item/221290.md) · Non-equippable Junk · req -
+- [Ace of Elementals](https://gblaku.github.io/wow-forever-kb/ai/item/19268.md) · Non-equippable Quest · req -
+- [Ace of Nightmares](https://gblaku.github.io/wow-forever-kb/ai/item/221298.md) · Non-equippable Junk · req -
+- [Ace of Plagues](https://gblaku.github.io/wow-forever-kb/ai/item/221281.md) · Non-equippable Junk · req -
+- [Ace of Portals](https://gblaku.github.io/wow-forever-kb/ai/item/19276.md) · Non-equippable Quest · req -
+- [Ace of Warlords](https://gblaku.github.io/wow-forever-kb/ai/item/19258.md) · Non-equippable Quest · req -
+- [Ace of Wilds](https://gblaku.github.io/wow-forever-kb/ai/item/221271.md) · Non-equippable Junk · req -
+- [Acid Inscribed Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/20619.md) · Feet Plate · req 60
+- [Acid Inscribed Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/20637.md) · Shoulder Plate · req 60
+- [Acid-Etched Blade](https://gblaku.github.io/wow-forever-kb/ai/item/275929.md) · Non-equippable Quest · req -
+- [Acid-etched Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/13533.md) · Shoulder Plate · req 56
+- [Acidic Goo](https://gblaku.github.io/wow-forever-kb/ai/item/234820.md) · Non-equippable Quest · req 1
+- [Acidic Slime](https://gblaku.github.io/wow-forever-kb/ai/item/6456.md) · Non-equippable Junk · req -
+- [Acidic Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/5959.md) · Non-equippable Quest · req -
+- [Acidic Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/9454.md) · Feet Cloth · req 27
+- [Acidproof Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3582.md) · Back Cloth · req -
+- [Acolyte Blade](https://gblaku.github.io/wow-forever-kb/ai/item/275836.md) · Main Hand Dagger · req -
+- [Acolyte Staff](https://gblaku.github.io/wow-forever-kb/ai/item/2487.md) · Two-Hand Staff · req 1
+- [Acolyte's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250506.md) · Feet Mail · req 17
+- [Acolyte's Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/250516.md) · Waist Mail · req 12
+- [Acolyte's Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250501.md) · Head Mail · req 25
+- [Acolyte's Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250496.md) · Legs Mail · req 20
+- [Acolyte's Chain Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/250491.md) · Chest Mail · req 15
+- [Acolyte's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/250511.md) · Hands Mail · req 15
+- [Acolyte's Knapsack](https://gblaku.github.io/wow-forever-kb/ai/item/205364.md) · Non-equippable Junk · req -
+- [Acolyte's Knapsack](https://gblaku.github.io/wow-forever-kb/ai/item/208223.md) · Non-equippable Junk · req -
+- [Acolyte's Note](https://gblaku.github.io/wow-forever-kb/ai/item/205184.md) · Non-equippable Junk · req 1
+- [Acolyte's Note](https://gblaku.github.io/wow-forever-kb/ai/item/208224.md) · Non-equippable Junk · req 1
+- [Acolyte's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1396.md) · Legs Cloth · req 1
+- [Acolyte's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/57.md) · Chest Cloth · req 1
+- [Acolyte's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6129.md) · Chest Cloth · req 1
+- [Acolyte's Sacrificial Robes](https://gblaku.github.io/wow-forever-kb/ai/item/16607.md) · Chest Cloth · req -
+- [Acolyte's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/6097.md) · Shirt Miscellaneous · req -
+- [Acolyte's Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/59.md) · Feet Cloth · req -
+- [Acolyte's Silvered Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250531.md) · Head Mail · req 20
+- [Acolyte's Silvered Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250526.md) · Legs Mail · req 25
+- [Acolyte's Silvered Chain Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/250521.md) · Chest Mail · req 22
+- [Acrobatic Staff](https://gblaku.github.io/wow-forever-kb/ai/item/3185.md) · Two-Hand Staff · req 29
+- [Activated Brimstone Carving](https://gblaku.github.io/wow-forever-kb/ai/item/271880.md) · Non-equippable Quest · req 1
+- [Activated Ogre Lightning Rod](https://gblaku.github.io/wow-forever-kb/ai/item/272011.md) · Non-equippable Junk · req 1
+- [Acumen Robes](https://gblaku.github.io/wow-forever-kb/ai/item/17775.md) · Chest Cloth · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

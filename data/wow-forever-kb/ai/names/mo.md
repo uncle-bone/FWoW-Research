@@ -1,0 +1,130 @@
+# Item names starting with MO
+
+Name · slot/type · required level
+
+- [Mo'grosh Can Opener](https://gblaku.github.io/wow-forever-kb/ai/item/2823.md) · Two-Hand Two-Handed Axe · req 14
+- [Mo'grosh Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/2607.md) · Non-equippable Quest · req -
+- [Mo'grosh Masher](https://gblaku.github.io/wow-forever-kb/ai/item/2821.md) · Main Hand One-Handed Mace · req 13
+- [Mo'grosh Toothpick](https://gblaku.github.io/wow-forever-kb/ai/item/2822.md) · Two-Hand Two-Handed Sword · req 13
+- [Mobile Alarm](https://gblaku.github.io/wow-forever-kb/ai/item/10719.md) · Non-equippable Device · req -
+- [Moccasins of the White Hare](https://gblaku.github.io/wow-forever-kb/ai/item/13099.md) · Feet Cloth · req 24
+- [Model 4711-FTZ Power Source](https://gblaku.github.io/wow-forever-kb/ai/item/8524.md) · Non-equippable Quest · req 38
+- [Modest Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/18458.md) · Wrist Mail · req 55
+- [Modified Seaforium Booster](https://gblaku.github.io/wow-forever-kb/ai/item/5865.md) · Non-equippable Quest · req -
+- [Modified Shadow Scalpel](https://gblaku.github.io/wow-forever-kb/ai/item/227685.md) · Non-equippable Quest · req -
+- [Modified Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/217737.md) · Non-equippable Quest · req 1
+- [Modr Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/2659.md) · Non-equippable Quest · req -
+- [Mogra's Friendship Bracelet](https://gblaku.github.io/wow-forever-kb/ai/item/281269.md) · Wrist Cloth · req -
+- [Mograine's Might](https://gblaku.github.io/wow-forever-kb/ai/item/7723.md) · Two-Hand Two-Handed Mace · req 39
+- [Moist Cornbread](https://gblaku.github.io/wow-forever-kb/ai/item/4542.md) · Non-equippable Food & Drink · req 15
+- [Moist Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/271912.md) · Non-equippable Quest · req -
+- [Moist Towelette](https://gblaku.github.io/wow-forever-kb/ai/item/5951.md) · Non-equippable Other · req -
+- [Mok'Morokk's Grog](https://gblaku.github.io/wow-forever-kb/ai/item/5835.md) · Non-equippable Quest · req -
+- [Mok'Morokk's Snuff](https://gblaku.github.io/wow-forever-kb/ai/item/5834.md) · Non-equippable Quest · req -
+- [Mok'Morokk's Strongbox](https://gblaku.github.io/wow-forever-kb/ai/item/5836.md) · Non-equippable Quest · req -
+- [Molasses Firewater](https://gblaku.github.io/wow-forever-kb/ai/item/18288.md) · Non-equippable Food & Drink · req -
+- [Moldy Tome](https://gblaku.github.io/wow-forever-kb/ai/item/6931.md) · Non-equippable Quest · req -
+- [Molsen Farm Water Sample](https://gblaku.github.io/wow-forever-kb/ai/item/254547.md) · Non-equippable Quest · req -
+- [Molten Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19163.md) · Waist Leather · req 60
+- [Molten Fists](https://gblaku.github.io/wow-forever-kb/ai/item/11814.md) · Hands Mail · req 53
+- [Molten Foundry](https://gblaku.github.io/wow-forever-kb/ai/item/279952.md) · Non-equippable Other · req -
+- [Molten Heart of the Mountain](https://gblaku.github.io/wow-forever-kb/ai/item/249470.md) · Trinket Miscellaneous · req 50
+- [Molten Helm](https://gblaku.github.io/wow-forever-kb/ai/item/16983.md) · Head Leather · req 55
+- [Molten Obsidian Core](https://gblaku.github.io/wow-forever-kb/ai/item/225676.md) · Non-equippable Junk · req 1
+- [Mongoose Boots](https://gblaku.github.io/wow-forever-kb/ai/item/18506.md) · Feet Leather · req 57
+- [Monk's Staff](https://gblaku.github.io/wow-forever-kb/ai/item/866.md) · Two-Hand Staff · req 37
+- [Monkey Ring](https://gblaku.github.io/wow-forever-kb/ai/item/6748.md) · Finger Miscellaneous · req -
+- [Monogrammed Sash](https://gblaku.github.io/wow-forever-kb/ai/item/3985.md) · Waist Cloth · req 35
+- [Monogrammed Silver Hair Clip](https://gblaku.github.io/wow-forever-kb/ai/item/278051.md) · Non-equippable Quest · req -
+- [Monolithic Bow](https://gblaku.github.io/wow-forever-kb/ai/item/9426.md) · Ranged Bow · req 36
+- [Monstrous Crawler Leg](https://gblaku.github.io/wow-forever-kb/ai/item/6184.md) · Non-equippable Quest · req -
+- [Monstrous Glaive](https://gblaku.github.io/wow-forever-kb/ai/item/18502.md) · Two-Hand Polearm · req 57
+- [Monstrous Spider Fang](https://gblaku.github.io/wow-forever-kb/ai/item/191661.md) · Non-equippable Other · req 1
+- [Monstrous War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1640.md) · Two-Hand Two-Handed Axe · req 37
+- [Mood Ring](https://gblaku.github.io/wow-forever-kb/ai/item/7338.md) · Finger Miscellaneous · req -
+- [Moon Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/15236.md) · One-Hand One-Handed Axe · req 47
+- [Moon Harvest Pumpkin](https://gblaku.github.io/wow-forever-kb/ai/item/4602.md) · Non-equippable Food & Drink · req 35
+- [Moon Robes of Elune](https://gblaku.github.io/wow-forever-kb/ai/item/16604.md) · Chest Cloth · req -
+- [Moonbeam Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5818.md) · Ranged Wand · req -
+- [Moonberry Juice](https://gblaku.github.io/wow-forever-kb/ai/item/1645.md) · Non-equippable Food & Drink · req 35
+- [Moonbrook Riot Taffy](https://gblaku.github.io/wow-forever-kb/ai/item/18632.md) · Non-equippable Food & Drink · req 25
+- [Mooncandle Lantern](https://gblaku.github.io/wow-forever-kb/ai/item/268517.md) · Non-equippable Quest · req -
+- [Mooncandle Lantern](https://gblaku.github.io/wow-forever-kb/ai/item/269615.md) · Non-equippable Other · req -
+- [Mooncloth](https://gblaku.github.io/wow-forever-kb/ai/item/14342.md) · Non-equippable Cloth · req -
+- [Mooncloth Bag](https://gblaku.github.io/wow-forever-kb/ai/item/14155.md) · Bag Bag · req -
+- [Mooncloth Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15802.md) · Feet Cloth · req 51
+- [Mooncloth Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/14140.md) · Head Cloth · req 57
+- [Mooncloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/18409.md) · Hands Cloth · req 57
+- [Mooncloth Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14137.md) · Legs Cloth · req 53
+- [Mooncloth Reagent Bag](https://gblaku.github.io/wow-forever-kb/ai/item/254133.md) · Bag Reagent Bag · req -
+- [Mooncloth Robe](https://gblaku.github.io/wow-forever-kb/ai/item/18486.md) · Chest Cloth · req 56
+- [Mooncloth Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/14139.md) · Shoulder Cloth · req 56
+- [Mooncloth Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14138.md) · Chest Cloth · req 55
+- [Moondragon Scale](https://gblaku.github.io/wow-forever-kb/ai/item/219517.md) · Non-equippable Junk · req -
+- [Moongazer's Lens](https://gblaku.github.io/wow-forever-kb/ai/item/266147.md) · Non-equippable Other · req 1
+- [Moonglow](https://gblaku.github.io/wow-forever-kb/ai/item/21721.md) · Non-equippable Food & Drink · req -
+- [Moonglow Boots](https://gblaku.github.io/wow-forever-kb/ai/item/252427.md) · Feet Leather · req 10
+- [Moonglow Dragonegg](https://gblaku.github.io/wow-forever-kb/ai/item/219520.md) · Non-equippable Quest · req -
+- [Moonglow Vest](https://gblaku.github.io/wow-forever-kb/ai/item/6709.md) · Chest Leather · req 13
+- [Moonlit Amice](https://gblaku.github.io/wow-forever-kb/ai/item/11884.md) · Shoulder Cloth · req -
+- [Moonlit Lantern](https://gblaku.github.io/wow-forever-kb/ai/item/268501.md) · Non-equippable Quest · req -
+- [Moonlit Lantern](https://gblaku.github.io/wow-forever-kb/ai/item/268515.md) · Non-equippable Quest · req -
+- [Moonpetal Lily](https://gblaku.github.io/wow-forever-kb/ai/item/10641.md) · Non-equippable Quest · req -
+- [Moonroot](https://gblaku.github.io/wow-forever-kb/ai/item/219514.md) · Non-equippable Junk · req -
+- [Moonshadow Hood](https://gblaku.github.io/wow-forever-kb/ai/item/22273.md) · Head Leather · req -
+- [Moonshadow Stave](https://gblaku.github.io/wow-forever-kb/ai/item/22458.md) · Two-Hand Staff · req -
+- [Moonsight Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/4383.md) · Ranged Gun · req 24
+- [Moonsight Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/217314.md) · Ranged Gun · req 23
+- [Moonsilver Blade](https://gblaku.github.io/wow-forever-kb/ai/item/268484.md) · Two-Hand Two-Handed Sword · req -
+- [Moonstalker Fang](https://gblaku.github.io/wow-forever-kb/ai/item/5413.md) · Non-equippable Quest · req -
+- [Moonsteel Broadsword](https://gblaku.github.io/wow-forever-kb/ai/item/3853.md) · Two-Hand Two-Handed Sword · req 31
+- [Moonstone Wand](https://gblaku.github.io/wow-forever-kb/ai/item/15204.md) · Ranged Wand · req -
+- [Moontouched Feather](https://gblaku.github.io/wow-forever-kb/ai/item/12383.md) · Non-equippable Quest · req -
+- [Moonveil Moss](https://gblaku.github.io/wow-forever-kb/ai/item/262802.md) · Non-equippable Quest · req -
+- [Moonwell Remnants](https://gblaku.github.io/wow-forever-kb/ai/item/279331.md) · Non-equippable Quest · req -
+- [Moonwell Water Tube](https://gblaku.github.io/wow-forever-kb/ai/item/14339.md) · Non-equippable Quest · req -
+- [Mor'Ladim's Skull](https://gblaku.github.io/wow-forever-kb/ai/item/3514.md) · Non-equippable Quest · req -
+- [Mor'zul's Instructions](https://gblaku.github.io/wow-forever-kb/ai/item/18818.md) · Non-equippable Quest · req -
+- [Morbent's Bane](https://gblaku.github.io/wow-forever-kb/ai/item/7297.md) · Held In Off-hand Miscellaneous · req -
+- [Morbid Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/7689.md) · Two-Hand Two-Handed Sword · req 30
+- [Mordresh's Lifeless Skull](https://gblaku.github.io/wow-forever-kb/ai/item/10770.md) · Held In Off-hand Miscellaneous · req 36
+- [More Raid Consumables](https://gblaku.github.io/wow-forever-kb/ai/item/189427.md) · Non-equippable Junk · req -
+- [Morlune's Bracer](https://gblaku.github.io/wow-forever-kb/ai/item/18741.md) · Wrist Plate · req 56
+- [Morning Glory Dew](https://gblaku.github.io/wow-forever-kb/ai/item/8766.md) · Non-equippable Food & Drink · req 45
+- [Morning Glory Dew](https://gblaku.github.io/wow-forever-kb/ai/item/287964.md) · Non-equippable Food & Drink · req 1
+- [Morning Star](https://gblaku.github.io/wow-forever-kb/ai/item/2532.md) · Main Hand One-Handed Mace · req 41
+- [Morrowgrain](https://gblaku.github.io/wow-forever-kb/ai/item/11040.md) · Non-equippable Quest · req -
+- [Mortar and Pestle](https://gblaku.github.io/wow-forever-kb/ai/item/15454.md) · Non-equippable Quest · req -
+- [Mortar and Pestle](https://gblaku.github.io/wow-forever-kb/ai/item/206176.md) · Non-equippable Quest · req -
+- [Moss Agate](https://gblaku.github.io/wow-forever-kb/ai/item/1206.md) · Non-equippable Other · req -
+- [Moss Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/6911.md) · Waist Leather · req 26
+- [Moss-covered Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/5589.md) · Hands Mail · req -
+- [Moss-twined Heart](https://gblaku.github.io/wow-forever-kb/ai/item/5179.md) · Non-equippable Quest · req 5
+- [Mosshoof Hide](https://gblaku.github.io/wow-forever-kb/ai/item/238463.md) · Non-equippable Quest · req 1
+- [Mossy Tumor](https://gblaku.github.io/wow-forever-kb/ai/item/5170.md) · Non-equippable Quest · req -
+- [Mostly Dry Firewood](https://gblaku.github.io/wow-forever-kb/ai/item/286339.md) · Non-equippable Quest · req 1
+- [Mote of Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/285963.md) · Non-equippable Quest · req -
+- [Mote of Darkness](https://gblaku.github.io/wow-forever-kb/ai/item/216645.md) · Non-equippable Reagent · req -
+- [Mote of Infernal Rage](https://gblaku.github.io/wow-forever-kb/ai/item/210667.md) · Non-equippable Quest · req 1
+- [Mote of Magic](https://gblaku.github.io/wow-forever-kb/ai/item/247786.md) · Non-equippable Enchanting · req -
+- [Mote of Mannoroth](https://gblaku.github.io/wow-forever-kb/ai/item/209779.md) · Non-equippable Quest · req 1
+- [Mote of Myzrael](https://gblaku.github.io/wow-forever-kb/ai/item/4435.md) · Non-equippable Quest · req -
+- [Mote of Seismic Rage](https://gblaku.github.io/wow-forever-kb/ai/item/210668.md) · Non-equippable Quest · req 1
+- [Mote of Torrential Rage](https://gblaku.github.io/wow-forever-kb/ai/item/210665.md) · Non-equippable Quest · req 1
+- [Mote of Unstable Magic](https://gblaku.github.io/wow-forever-kb/ai/item/274964.md) · Non-equippable Other · req -
+- [Mountain Climbers](https://gblaku.github.io/wow-forever-kb/ai/item/281280.md) · Hands Mail · req -
+- [Mountain Cougar Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/4742.md) · Non-equippable Quest · req -
+- [Mountain Giant Muisek](https://gblaku.github.io/wow-forever-kb/ai/item/9597.md) · Non-equippable Quest · req -
+- [Mountain Giant Muisek Vessel](https://gblaku.github.io/wow-forever-kb/ai/item/9621.md) · Non-equippable Quest · req -
+- [Mountain Lion Blood](https://gblaku.github.io/wow-forever-kb/ai/item/3496.md) · Non-equippable Quest · req -
+- [Mountain Silversage](https://gblaku.github.io/wow-forever-kb/ai/item/13465.md) · Non-equippable Herb · req -
+- [Mountain Spring Water](https://gblaku.github.io/wow-forever-kb/ai/item/231778.md) · Non-equippable Food & Drink · req 55
+- [Mountaineer Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/2898.md) · Chest Mail · req 2
+- [Mountaineer Gretchen's Report](https://gblaku.github.io/wow-forever-kb/ai/item/280430.md) · Non-equippable Quest · req -
+- [Mountaineer's Greataxe](https://gblaku.github.io/wow-forever-kb/ai/item/281253.md) · Two-Hand Two-Handed Axe · req -
+- [Mountainside Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/13082.md) · Shield Shield · req 41
+- [Mourner's Shroud](https://gblaku.github.io/wow-forever-kb/ai/item/260168.md) · Back Cloth · req -
+- [Mourning Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/279257.md) · Hands Mail · req 60
+- [Mourning Shawl](https://gblaku.github.io/wow-forever-kb/ai/item/6751.md) · Back Cloth · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

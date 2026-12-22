@@ -1,0 +1,82 @@
+# Item names starting with CE
+
+Name · slot/type · required level
+
+- [Cedar Walking Stick](https://gblaku.github.io/wow-forever-kb/ai/item/1822.md) · Two-Hand Staff · req 18
+- [Celebrian Diamond](https://gblaku.github.io/wow-forever-kb/ai/item/17703.md) · Non-equippable Quest · req -
+- [Celebrian Rod](https://gblaku.github.io/wow-forever-kb/ai/item/17702.md) · Non-equippable Quest · req -
+- [Celestial Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14309.md) · Waist Cloth · req 51
+- [Celestial Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/14311.md) · Wrist Cloth · req 50
+- [Celestial Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14313.md) · Back Cloth · req 49
+- [Celestial Crown](https://gblaku.github.io/wow-forever-kb/ai/item/14312.md) · Head Cloth · req 56
+- [Celestial Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/14314.md) · Hands Cloth · req 53
+- [Celestial Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/14315.md) · Legs Cloth · req 54
+- [Celestial Orb](https://gblaku.github.io/wow-forever-kb/ai/item/7515.md) · Held In Off-hand Miscellaneous · req -
+- [Celestial Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/14316.md) · Shoulder Cloth · req 54
+- [Celestial Silk Robes](https://gblaku.github.io/wow-forever-kb/ai/item/14317.md) · Chest Cloth · req 56
+- [Celestial Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/14310.md) · Feet Cloth · req 53
+- [Celestial Stave](https://gblaku.github.io/wow-forever-kb/ai/item/9517.md) · Two-Hand Staff · req -
+- [Celestial Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/14308.md) · Chest Cloth · req 56
+- [Cenarion Beacon](https://gblaku.github.io/wow-forever-kb/ai/item/11511.md) · Non-equippable Quest · req -
+- [Cenarion Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16828.md) · Waist Leather · req 60
+- [Cenarion Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16829.md) · Feet Leather · req 60
+- [Cenarion Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16830.md) · Wrist Leather · req 60
+- [Cenarion Circle Cache](https://gblaku.github.io/wow-forever-kb/ai/item/11887.md) · Non-equippable Junk · req -
+- [Cenarion Combat Badge](https://gblaku.github.io/wow-forever-kb/ai/item/20802.md) · Non-equippable Quest · req -
+- [Cenarion Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16831.md) · Hands Leather · req 60
+- [Cenarion Helm](https://gblaku.github.io/wow-forever-kb/ai/item/16834.md) · Head Leather · req 60
+- [Cenarion Herb Bag](https://gblaku.github.io/wow-forever-kb/ai/item/22251.md) · Bag Herb Bag · req -
+- [Cenarion Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16835.md) · Legs Leather · req 60
+- [Cenarion Logistics Badge](https://gblaku.github.io/wow-forever-kb/ai/item/20800.md) · Non-equippable Quest · req -
+- [Cenarion Lunardust](https://gblaku.github.io/wow-forever-kb/ai/item/15710.md) · Non-equippable Quest · req -
+- [Cenarion Moondust](https://gblaku.github.io/wow-forever-kb/ai/item/15208.md) · Non-equippable Quest · req -
+- [Cenarion Plant Salve](https://gblaku.github.io/wow-forever-kb/ai/item/11516.md) · Non-equippable Quest · req -
+- [Cenarion Reservist's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/20703.md) · Legs Leather · req -
+- [Cenarion Reservist's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/20704.md) · Legs Leather · req -
+- [Cenarion Reservist's Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/20701.md) · Legs Mail · req -
+- [Cenarion Reservist's Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/20702.md) · Legs Mail · req -
+- [Cenarion Reservist's Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/20699.md) · Legs Plate · req -
+- [Cenarion Reservist's Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/20700.md) · Legs Plate · req -
+- [Cenarion Reservist's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/20705.md) · Legs Cloth · req -
+- [Cenarion Reservist's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/20706.md) · Legs Cloth · req -
+- [Cenarion Reservist's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/20707.md) · Legs Cloth · req -
+- [Cenarion Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16836.md) · Shoulder Leather · req 60
+- [Cenarion Tactical Badge](https://gblaku.github.io/wow-forever-kb/ai/item/20801.md) · Non-equippable Quest · req -
+- [Cenarion Vestments](https://gblaku.github.io/wow-forever-kb/ai/item/16833.md) · Chest Leather · req 60
+- [Centaur Banner Deployment Device](https://gblaku.github.io/wow-forever-kb/ai/item/269900.md) · Non-equippable Other · req 1
+- [Centaur Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/5030.md) · Non-equippable Quest · req -
+- [Centaur Ear](https://gblaku.github.io/wow-forever-kb/ai/item/6067.md) · Non-equippable Quest · req -
+- [Centaur Hoofwarmers](https://gblaku.github.io/wow-forever-kb/ai/item/274490.md) · Feet Leather · req 35
+- [Centaur Longbow](https://gblaku.github.io/wow-forever-kb/ai/item/5748.md) · Ranged Bow · req 11
+- [Centaur Spear](https://gblaku.github.io/wow-forever-kb/ai/item/271794.md) · Two-Hand Polearm · req 35
+- [Centipaar Insect Parts](https://gblaku.github.io/wow-forever-kb/ai/item/8587.md) · Non-equippable Quest · req -
+- [Centurion Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/10740.md) · Legs Plate · req -
+- [Ceramic Jar](https://gblaku.github.io/wow-forever-kb/ai/item/279380.md) · Non-equippable Quest · req -
+- [Ceranium Rod](https://gblaku.github.io/wow-forever-kb/ai/item/3452.md) · Two-Hand Staff · req -
+- [Cerebral Cortex Compound](https://gblaku.github.io/wow-forever-kb/ai/item/8423.md) · Non-equippable Other · req -
+- [Ceremonial Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/3653.md) · Shield Shield · req 10
+- [Ceremonial Centaur Blanket](https://gblaku.github.io/wow-forever-kb/ai/item/6789.md) · Back Cloth · req 35
+- [Ceremonial Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4692.md) · Back Cloth · req 7
+- [Ceremonial Elven Blade](https://gblaku.github.io/wow-forever-kb/ai/item/11856.md) · One-Hand Dagger · req -
+- [Ceremonial Flint and Tinder](https://gblaku.github.io/wow-forever-kb/ai/item/278083.md) · Non-equippable Quest · req -
+- [Ceremonial Flint and Tinder](https://gblaku.github.io/wow-forever-kb/ai/item/281044.md) · Non-equippable Other · req -
+- [Ceremonial Gown](https://gblaku.github.io/wow-forever-kb/ai/item/270082.md) · Chest Cloth · req -
+- [Ceremonial Knife](https://gblaku.github.io/wow-forever-kb/ai/item/3445.md) · One-Hand Dagger · req -
+- [Ceremonial Leather Ankleguards](https://gblaku.github.io/wow-forever-kb/ai/item/3311.md) · Feet Leather · req 10
+- [Ceremonial Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4693.md) · Waist Leather · req 9
+- [Ceremonial Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3312.md) · Wrist Leather · req 8
+- [Ceremonial Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3314.md) · Hands Leather · req 10
+- [Ceremonial Leather Harness](https://gblaku.github.io/wow-forever-kb/ai/item/3313.md) · Chest Leather · req 13
+- [Ceremonial Leather Loincloth](https://gblaku.github.io/wow-forever-kb/ai/item/3315.md) · Legs Leather · req 12
+- [Ceremonial Mastic](https://gblaku.github.io/wow-forever-kb/ai/item/269025.md) · Non-equippable Quest · req -
+- [Ceremonial Tomahawk](https://gblaku.github.io/wow-forever-kb/ai/item/3443.md) · Main Hand One-Handed Axe · req -
+- [Cerise Drape](https://gblaku.github.io/wow-forever-kb/ai/item/15804.md) · Back Cloth · req -
+- [Certificate of Thievery](https://gblaku.github.io/wow-forever-kb/ai/item/7907.md) · Non-equippable Junk · req -
+- [Cerulean Dye](https://gblaku.github.io/wow-forever-kb/ai/item/249409.md) · Non-equippable Other · req -
+- [Cerulean Prideclaw](https://gblaku.github.io/wow-forever-kb/ai/item/280544.md) · Non-equippable Mount · req 60
+- [Cerulean Ring](https://gblaku.github.io/wow-forever-kb/ai/item/7426.md) · Finger Miscellaneous · req 25
+- [Cerulean Ring](https://gblaku.github.io/wow-forever-kb/ai/item/11985.md) · Finger Miscellaneous · req 30
+- [Cerulean Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/7427.md) · Neck Miscellaneous · req 26
+- [Cerulean Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/12019.md) · Neck Miscellaneous · req 27
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,66 @@
+# Item names starting with COR
+
+Name · slot/type · required level
+
+- [Coral Band](https://gblaku.github.io/wow-forever-kb/ai/item/5000.md) · Finger Miscellaneous · req 21
+- [Coral Band](https://gblaku.github.io/wow-forever-kb/ai/item/11994.md) · Finger Miscellaneous · req 20
+- [Coral Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/3188.md) · Two-Hand Two-Handed Sword · req 10
+- [Cord Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/5590.md) · Wrist Cloth · req -
+- [Cord of Elements](https://gblaku.github.io/wow-forever-kb/ai/item/16673.md) · Waist Mail · req 53
+- [Cord of The Five Thunders](https://gblaku.github.io/wow-forever-kb/ai/item/22098.md) · Waist Mail · req -
+- [Core Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/18251.md) · Non-equippable Permanent · req 50
+- [Core Felcloth Bag](https://gblaku.github.io/wow-forever-kb/ai/item/21342.md) · Bag Soul Bag · req -
+- [Core Forged Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/18806.md) · Feet Plate · req 60
+- [Core Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/18412.md) · Non-equippable Quest · req -
+- [Core Hound Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/18805.md) · One-Hand Dagger · req 60
+- [Core Leather](https://gblaku.github.io/wow-forever-kb/ai/item/17012.md) · Non-equippable Leather · req -
+- [Core Marksman Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/18282.md) · Ranged Gun · req 60
+- [Core of Earth](https://gblaku.github.io/wow-forever-kb/ai/item/7075.md) · Non-equippable Elemental · req -
+- [Core of Elements](https://gblaku.github.io/wow-forever-kb/ai/item/22527.md) · Non-equippable Quest · req -
+- [Corehound Belt](https://gblaku.github.io/wow-forever-kb/ai/item/19162.md) · Waist Leather · req 60
+- [Corehound Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16982.md) · Feet Leather · req 54
+- [Corma's Heart](https://gblaku.github.io/wow-forever-kb/ai/item/6313.md) · Non-equippable Quest · req -
+- [Corporal's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/18439.md) · Back Cloth · req 60
+- [Corpse Harvester](https://gblaku.github.io/wow-forever-kb/ai/item/15237.md) · One-Hand One-Handed Axe · req 50
+- [Corpsefeeder's Carapace](https://gblaku.github.io/wow-forever-kb/ai/item/259893.md) · Non-equippable Junk · req 1
+- [Corpsefeeder's Shedding](https://gblaku.github.io/wow-forever-kb/ai/item/271810.md) · Back Cloth · req 1
+- [Corpselight Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/14537.md) · Feet Plate · req 57
+- [Corpsemaker](https://gblaku.github.io/wow-forever-kb/ai/item/6687.md) · Two-Hand Two-Handed Axe · req 29
+- [Corpseshroud](https://gblaku.github.io/wow-forever-kb/ai/item/10574.md) · Head Cloth · req 35
+- [Corroded Black Box](https://gblaku.github.io/wow-forever-kb/ai/item/4613.md) · Non-equippable Quest · req 30
+- [Corroded G-7 C.O.R.E. Processor](https://gblaku.github.io/wow-forever-kb/ai/item/213736.md) · Non-equippable Quest · req 40
+- [Corroded Shrapnel](https://gblaku.github.io/wow-forever-kb/ai/item/5664.md) · Non-equippable Quest · req -
+- [Corrosive Sap](https://gblaku.github.io/wow-forever-kb/ai/item/5681.md) · Non-equippable Quest · req -
+- [Corrupt Manifestation's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7812.md) · Non-equippable Quest · req -
+- [Corrupt Moonwell Water](https://gblaku.github.io/wow-forever-kb/ai/item/12907.md) · Non-equippable Quest · req -
+- [Corrupt Tested Sample](https://gblaku.github.io/wow-forever-kb/ai/item/15103.md) · Non-equippable Junk · req -
+- [Corrupted Amethrax Shard](https://gblaku.github.io/wow-forever-kb/ai/item/277179.md) · Non-equippable Other · req -
+- [Corrupted Ashbringer](https://gblaku.github.io/wow-forever-kb/ai/item/22691.md) · Two-Hand Two-Handed Sword · req 60
+- [Corrupted Blackwood Staff](https://gblaku.github.io/wow-forever-kb/ai/item/20724.md) · Two-Hand Staff · req -
+- [Corrupted Blood of Eranikus](https://gblaku.github.io/wow-forever-kb/ai/item/221345.md) · Non-equippable Quest · req 50
+- [Corrupted Boots, Legs, and Shoulders Set](https://gblaku.github.io/wow-forever-kb/ai/item/227379.md) · Non-equippable Junk · req -
+- [Corrupted Brain Stem](https://gblaku.github.io/wow-forever-kb/ai/item/5952.md) · Non-equippable Quest · req -
+- [Corrupted Cat Figurine](https://gblaku.github.io/wow-forever-kb/ai/item/276909.md) · Non-equippable Junk · req -
+- [Corrupted Chillhowl Shard](https://gblaku.github.io/wow-forever-kb/ai/item/277172.md) · Non-equippable Other · req -
+- [Corrupted Core](https://gblaku.github.io/wow-forever-kb/ai/item/235899.md) · Non-equippable Quest · req 1
+- [Corrupted Dreadspinner Shard](https://gblaku.github.io/wow-forever-kb/ai/item/277174.md) · Non-equippable Other · req -
+- [Corrupted Felbloom](https://gblaku.github.io/wow-forever-kb/ai/item/253017.md) · Non-equippable Quest · req 50
+- [Corrupted Felwood Sample](https://gblaku.github.io/wow-forever-kb/ai/item/12234.md) · Non-equippable Quest · req -
+- [Corrupted Furbolg Totem](https://gblaku.github.io/wow-forever-kb/ai/item/5389.md) · Non-equippable Quest · req -
+- [Corrupted Gemstone](https://gblaku.github.io/wow-forever-kb/ai/item/277154.md) · Non-equippable Other · req 60
+- [Corrupted Gloves and Belt Set](https://gblaku.github.io/wow-forever-kb/ai/item/227354.md) · Non-equippable Junk · req -
+- [Corrupted Grovewalker Sap](https://gblaku.github.io/wow-forever-kb/ai/item/269008.md) · Non-equippable Quest · req -
+- [Corrupted Helm and Chestpiece Set](https://gblaku.github.io/wow-forever-kb/ai/item/227401.md) · Non-equippable Junk · req -
+- [Corrupted Kor Gem](https://gblaku.github.io/wow-forever-kb/ai/item/6995.md) · Non-equippable Quest · req -
+- [Corrupted Libram](https://gblaku.github.io/wow-forever-kb/ai/item/205863.md) · Non-equippable Junk · req 1
+- [Corrupted Riverglades Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/281657.md) · Neck Miscellaneous · req 36
+- [Corrupted Sorrowful Shard](https://gblaku.github.io/wow-forever-kb/ai/item/277178.md) · Non-equippable Other · req -
+- [Corrupted Soul Shard](https://gblaku.github.io/wow-forever-kb/ai/item/11515.md) · Non-equippable Quest · req -
+- [Corrupted Tangleclaw Shard](https://gblaku.github.io/wow-forever-kb/ai/item/277175.md) · Non-equippable Other · req -
+- [Corrupted Totems](https://gblaku.github.io/wow-forever-kb/ai/item/268582.md) · Non-equippable Quest · req -
+- [Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/12782.md) · Two-Hand Two-Handed Sword · req 53
+- [Corruptor's Scourgestone](https://gblaku.github.io/wow-forever-kb/ai/item/12843.md) · Non-equippable Quest · req -
+- [Corsair's Overshirt](https://gblaku.github.io/wow-forever-kb/ai/item/5202.md) · Chest Cloth · req 19
+- [Cortello's Riddle](https://gblaku.github.io/wow-forever-kb/ai/item/4056.md) · Non-equippable Quest · req 35
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

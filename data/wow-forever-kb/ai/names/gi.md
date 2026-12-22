@@ -1,0 +1,81 @@
+# Item names starting with GI
+
+Name · slot/type · required level
+
+- [Giant Clam Meat](https://gblaku.github.io/wow-forever-kb/ai/item/4655.md) · Non-equippable Cooking · req -
+- [Giant Clam Scorcho](https://gblaku.github.io/wow-forever-kb/ai/item/6038.md) · Non-equippable Food & Drink · req 25
+- [Giant Club](https://gblaku.github.io/wow-forever-kb/ai/item/15226.md) · Main Hand One-Handed Mace · req 32
+- [Giant Club](https://gblaku.github.io/wow-forever-kb/ai/item/16792.md) · Main Hand One-Handed Mace · req 32
+- [Giant Crocolisk Skin](https://gblaku.github.io/wow-forever-kb/ai/item/3348.md) · Non-equippable Quest · req -
+- [Giant Egg](https://gblaku.github.io/wow-forever-kb/ai/item/12207.md) · Non-equippable Cooking · req -
+- [Giant Mace](https://gblaku.github.io/wow-forever-kb/ai/item/1197.md) · Two-Hand Two-Handed Mace · req 10
+- [Giant Scrambled Eggs](https://gblaku.github.io/wow-forever-kb/ai/item/250078.md) · Non-equippable Food & Drink · req 25
+- [Giant Silver Vein](https://gblaku.github.io/wow-forever-kb/ai/item/11405.md) · Non-equippable Other · req -
+- [Giant Tarantula Fang](https://gblaku.github.io/wow-forever-kb/ai/item/1287.md) · One-Hand Dagger · req 10
+- [Giantslayer Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/13076.md) · Wrist Plate · req 43
+- [Giantstalker's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16851.md) · Waist Mail · req 60
+- [Giantstalker's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16849.md) · Feet Mail · req 60
+- [Giantstalker's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16850.md) · Wrist Mail · req 60
+- [Giantstalker's Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/16845.md) · Chest Mail · req 60
+- [Giantstalker's Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/16848.md) · Shoulder Mail · req 60
+- [Giantstalker's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16852.md) · Hands Mail · req 60
+- [Giantstalker's Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/16846.md) · Head Mail · req 60
+- [Giantstalker's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16847.md) · Legs Mail · req 60
+- [Giantstone Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/281321.md) · Neck Miscellaneous · req -
+- [Gift of Adoration: Darnassus](https://gblaku.github.io/wow-forever-kb/ai/item/21979.md) · Non-equippable Holiday · req -
+- [Gift of Adoration: Ironforge](https://gblaku.github.io/wow-forever-kb/ai/item/21980.md) · Non-equippable Holiday · req -
+- [Gift of Adoration: Orgrimmar](https://gblaku.github.io/wow-forever-kb/ai/item/22164.md) · Non-equippable Holiday · req -
+- [Gift of Adoration: Stormwind](https://gblaku.github.io/wow-forever-kb/ai/item/21981.md) · Non-equippable Holiday · req -
+- [Gift of Adoration: Thunder Bluff](https://gblaku.github.io/wow-forever-kb/ai/item/22165.md) · Non-equippable Holiday · req -
+- [Gift of Adoration: Undercity](https://gblaku.github.io/wow-forever-kb/ai/item/22166.md) · Non-equippable Holiday · req -
+- [Gift of Arthas](https://gblaku.github.io/wow-forever-kb/ai/item/9088.md) · Non-equippable Elixirs · req 38
+- [Gift of Friendship: Darnassus](https://gblaku.github.io/wow-forever-kb/ai/item/22167.md) · Non-equippable Holiday · req -
+- [Gift of Friendship: Ironforge](https://gblaku.github.io/wow-forever-kb/ai/item/22168.md) · Non-equippable Holiday · req -
+- [Gift of Friendship: Orgrimmar](https://gblaku.github.io/wow-forever-kb/ai/item/22169.md) · Non-equippable Holiday · req -
+- [Gift of Friendship: Stormwind](https://gblaku.github.io/wow-forever-kb/ai/item/22170.md) · Non-equippable Holiday · req -
+- [Gift of Friendship: Thunder Bluff](https://gblaku.github.io/wow-forever-kb/ai/item/22171.md) · Non-equippable Holiday · req -
+- [Gift of Friendship: Undercity](https://gblaku.github.io/wow-forever-kb/ai/item/22172.md) · Non-equippable Holiday · req -
+- [Gift of Galloping](https://gblaku.github.io/wow-forever-kb/ai/item/271871.md) · Non-equippable Temporary · req 60
+- [Gift of Gob](https://gblaku.github.io/wow-forever-kb/ai/item/228189.md) · Non-equippable Key · req -
+- [Gift of the Elven Magi](https://gblaku.github.io/wow-forever-kb/ai/item/13360.md) · Main Hand Dagger · req 58
+- [Gigantic War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/15270.md) · Two-Hand Two-Handed Axe · req 41
+- [Gilded Blademaster's Banner](https://gblaku.github.io/wow-forever-kb/ai/item/287626.md) · Back Cosmetic · req 1
+- [Gilded Blademaster's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/287622.md) · Waist Cosmetic · req 1
+- [Gilded Blademaster's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/287624.md) · Feet Cosmetic · req 1
+- [Gilded Blademaster's Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/287621.md) · Chest Cosmetic · req 1
+- [Gilded Blademaster's Collar](https://gblaku.github.io/wow-forever-kb/ai/item/287627.md) · Head Cosmetic · req 1
+- [Gilded Blademaster's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/287625.md) · Hands Cosmetic · req 1
+- [Gilded Blademaster's Greatsword](https://gblaku.github.io/wow-forever-kb/ai/item/287648.md) · Two-Hand Two-Handed Sword · req 1
+- [Gilded Blademaster's Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/287623.md) · Legs Cosmetic · req 1
+- [Gilded Blademaster's Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/287628.md) · Shoulder Cosmetic · req 1
+- [Gilded Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254037.md) · Waist Cloth · req 40
+- [Gilded Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/13244.md) · Hands Mail · req 55
+- [Gilded Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254095.md) · Hands Cloth · req 50
+- [Gilded Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/254021.md) · Hands Cloth · req 35
+- [Gilded Plate Belt](https://gblaku.github.io/wow-forever-kb/ai/item/277240.md) · Waist Plate · req 40
+- [Gilded Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/254107.md) · Feet Cloth · req 50
+- [Gilded Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254001.md) · Feet Cloth · req 30
+- [Gilded Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254081.md) · Waist Cloth · req 47
+- [Gill'el](https://gblaku.github.io/wow-forever-kb/ai/item/229368.md) · Non-equippable Pet · req 1
+- [Gimashi's Findings](https://gblaku.github.io/wow-forever-kb/ai/item/258774.md) · Non-equippable Quest · req -
+- [Gingerbread Cookie](https://gblaku.github.io/wow-forever-kb/ai/item/17197.md) · Non-equippable Food & Drink · req 1
+- [Ginn-su Sword](https://gblaku.github.io/wow-forever-kb/ai/item/9424.md) · One-Hand One-Handed Sword · req 36
+- [Girdle of Beastial Fury](https://gblaku.github.io/wow-forever-kb/ai/item/11686.md) · Waist Leather · req 50
+- [Girdle of Elemental Fury](https://gblaku.github.io/wow-forever-kb/ai/item/23663.md) · Waist Mail · req 60
+- [Girdle of Golem Strength](https://gblaku.github.io/wow-forever-kb/ai/item/9405.md) · Waist Mail · req 28
+- [Girdle of Insight](https://gblaku.github.io/wow-forever-kb/ai/item/18504.md) · Waist Leather · req 57
+- [Girdle of Nobility](https://gblaku.github.io/wow-forever-kb/ai/item/5967.md) · Waist Cloth · req 13
+- [Girdle of Prophecy](https://gblaku.github.io/wow-forever-kb/ai/item/16817.md) · Waist Cloth · req 60
+- [Girdle of Reprisal](https://gblaku.github.io/wow-forever-kb/ai/item/11861.md) · Waist Mail · req -
+- [Girdle of the Blindwatcher](https://gblaku.github.io/wow-forever-kb/ai/item/6319.md) · Waist Leather · req 21
+- [Girdle of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/19051.md) · Waist Plate · req 53
+- [Girdle of the Fallen Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/19392.md) · Waist Plate · req 60
+- [Girdle of the Mentor](https://gblaku.github.io/wow-forever-kb/ai/item/23219.md) · Waist Plate · req 60
+- [Girdle of Thero-shan](https://gblaku.github.io/wow-forever-kb/ai/item/7948.md) · Waist Leather · req -
+- [Girdle of Uther](https://gblaku.github.io/wow-forever-kb/ai/item/13077.md) · Waist Plate · req 52
+- [Gizlock's Hypertech Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/17718.md) · Shield Shield · req 48
+- [Gizmo Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/280307.md) · Waist Leather · req 30
+- [Gizmotron Megachopper](https://gblaku.github.io/wow-forever-kb/ai/item/9490.md) · Two-Hand Two-Handed Sword · req 24
+- [Gizzard Gum](https://gblaku.github.io/wow-forever-kb/ai/item/8424.md) · Non-equippable Other · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,87 @@
+# Item names starting with NE
+
+Name · slot/type · required level
+
+- [Neatly Wrapped Box](https://gblaku.github.io/wow-forever-kb/ai/item/9537.md) · Non-equippable Junk · req -
+- [Necklace and Gem Salvage](https://gblaku.github.io/wow-forever-kb/ai/item/7887.md) · Non-equippable Quest · req -
+- [Necklace of Calisea](https://gblaku.github.io/wow-forever-kb/ai/item/1714.md) · Neck Miscellaneous · req 38
+- [Necklace of Harmony](https://gblaku.github.io/wow-forever-kb/ai/item/5180.md) · Neck Miscellaneous · req 29
+- [Necklace of Necropsy](https://gblaku.github.io/wow-forever-kb/ai/item/23036.md) · Neck Miscellaneous · req 60
+- [Necklace of Purity](https://gblaku.github.io/wow-forever-kb/ai/item/21678.md) · Neck Miscellaneous · req 60
+- [Necklace of Sanctuary](https://gblaku.github.io/wow-forever-kb/ai/item/10778.md) · Neck Miscellaneous · req -
+- [Necklace of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/13811.md) · Neck Miscellaneous · req -
+- [Necro-Knight's Garb](https://gblaku.github.io/wow-forever-kb/ai/item/23069.md) · Chest Cloth · req 60
+- [Necrology Robes](https://gblaku.github.io/wow-forever-kb/ai/item/2292.md) · Chest Cloth · req 20
+- [Necromancer Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/2277.md) · Legs Cloth · req 30
+- [Necromancy 101](https://gblaku.github.io/wow-forever-kb/ai/item/228141.md) · Non-equippable Reagent · req -
+- [Necromantic Band](https://gblaku.github.io/wow-forever-kb/ai/item/18760.md) · Finger Miscellaneous · req 57
+- [Necromantic Garb](https://gblaku.github.io/wow-forever-kb/ai/item/255875.md) · Non-equippable Quest · req 1
+- [Necropile Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14631.md) · Feet Cloth · req 56
+- [Necropile Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/14629.md) · Wrist Cloth · req 56
+- [Necropile Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14632.md) · Legs Cloth · req 56
+- [Necropile Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14633.md) · Shoulder Cloth · req 56
+- [Necropile Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14626.md) · Chest Cloth · req 56
+- [Necrotic Crystal Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/275851.md) · Non-equippable Quest · req 1
+- [Necrotic Rune](https://gblaku.github.io/wow-forever-kb/ai/item/22484.md) · Non-equippable Junk · req -
+- [Necrotic Runestone](https://gblaku.github.io/wow-forever-kb/ai/item/227690.md) · Non-equippable Quest · req 1
+- [Necrotic Wand](https://gblaku.github.io/wow-forever-kb/ai/item/7708.md) · Ranged Wand · req 30
+- [Needle Threader](https://gblaku.github.io/wow-forever-kb/ai/item/13021.md) · Ranged Bow · req 42
+- [Neeka's Report](https://gblaku.github.io/wow-forever-kb/ai/item/6167.md) · Non-equippable Quest · req -
+- [Neeru's Herb Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/9628.md) · Non-equippable Quest · req -
+- [Nefarion's Remit](https://gblaku.github.io/wow-forever-kb/ai/item/272017.md) · Non-equippable Quest · req -
+- [Nefarious Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/4477.md) · Shield Shield · req 29
+- [Nek'rosh's Head](https://gblaku.github.io/wow-forever-kb/ai/item/3625.md) · Non-equippable Quest · req -
+- [Nekrum's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/9471.md) · Non-equippable Quest · req -
+- [Nelanna's Enchanted Jewel](https://gblaku.github.io/wow-forever-kb/ai/item/277519.md) · Non-equippable Other · req 60
+- [Neltharion's Tear](https://gblaku.github.io/wow-forever-kb/ai/item/19379.md) · Trinket Miscellaneous · req 60
+- [Nemesis Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16933.md) · Waist Cloth · req 60
+- [Nemesis Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16927.md) · Feet Cloth · req 60
+- [Nemesis Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16934.md) · Wrist Cloth · req 60
+- [Nemesis Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16928.md) · Hands Cloth · req 60
+- [Nemesis Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16930.md) · Legs Cloth · req 60
+- [Nemesis Robes](https://gblaku.github.io/wow-forever-kb/ai/item/16931.md) · Chest Cloth · req 60
+- [Nemesis Skullcap](https://gblaku.github.io/wow-forever-kb/ai/item/16929.md) · Head Cloth · req 60
+- [Nemesis Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16932.md) · Shoulder Cloth · req 60
+- [Neophyte's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/51.md) · Feet Cloth · req -
+- [Neophyte's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/52.md) · Legs Cloth · req 1
+- [Neophyte's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6098.md) · Chest Cloth · req 1
+- [Neophyte's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6119.md) · Chest Cloth · req 1
+- [Neophyte's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6144.md) · Chest Cloth · req 1
+- [Neophyte's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/53.md) · Shirt Miscellaneous · req -
+- [Neophyte's Wand](https://gblaku.github.io/wow-forever-kb/ai/item/274919.md) · Ranged Wand · req -
+- [Neretzek, The Blood Drinker](https://gblaku.github.io/wow-forever-kb/ai/item/21856.md) · Two-Hand Two-Handed Axe · req 60
+- [Neru Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/2661.md) · Non-equippable Quest · req -
+- [Nerubian Slavemaker](https://gblaku.github.io/wow-forever-kb/ai/item/22812.md) · Ranged Crossbow · req 60
+- [Nessa's Collection](https://gblaku.github.io/wow-forever-kb/ai/item/16262.md) · Non-equippable Quest · req -
+- [Nether Force Wand](https://gblaku.github.io/wow-forever-kb/ai/item/11263.md) · Ranged Wand · req -
+- [Nether Gem](https://gblaku.github.io/wow-forever-kb/ai/item/3081.md) · Non-equippable Quest · req -
+- [Nether Wing](https://gblaku.github.io/wow-forever-kb/ai/item/6251.md) · Non-equippable Quest · req -
+- [Nether-lace Robe](https://gblaku.github.io/wow-forever-kb/ai/item/7512.md) · Chest Cloth · req -
+- [Nether-lace Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/9515.md) · Chest Cloth · req -
+- [Netherflame Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/254065.md) · Wrist Cloth · req 45
+- [Netherflame Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/254053.md) · Shoulder Cloth · req 42
+- [Netherfroth Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/254063.md) · Wrist Cloth · req 45
+- [Netherfroth Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/254051.md) · Shoulder Cloth · req 42
+- [Nethergeld Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/254061.md) · Wrist Cloth · req 45
+- [Nethergeld Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/254049.md) · Shoulder Cloth · req 42
+- [Netherlight Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/254071.md) · Wrist Cloth · req 45
+- [Netherlight Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/254059.md) · Shoulder Cloth · req 42
+- [Netherpearl Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/254067.md) · Wrist Cloth · req 45
+- [Netherpearl Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/254055.md) · Shoulder Cloth · req 42
+- [Nethershine Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/254069.md) · Wrist Cloth · req 45
+- [Nethershine Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/254057.md) · Shoulder Cloth · req 42
+- [Netherwind Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16818.md) · Waist Cloth · req 60
+- [Netherwind Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/16918.md) · Wrist Cloth · req 60
+- [Netherwind Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16912.md) · Feet Cloth · req 60
+- [Netherwind Crown](https://gblaku.github.io/wow-forever-kb/ai/item/16914.md) · Head Cloth · req 60
+- [Netherwind Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16913.md) · Hands Cloth · req 60
+- [Netherwind Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/16917.md) · Shoulder Cloth · req 60
+- [Netherwind Pants](https://gblaku.github.io/wow-forever-kb/ai/item/16915.md) · Legs Cloth · req 60
+- [Netherwind Robes](https://gblaku.github.io/wow-forever-kb/ai/item/16916.md) · Chest Cloth · req 60
+- [Netted Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/12299.md) · Hands Cloth · req -
+- [Neutralizing Concoction](https://gblaku.github.io/wow-forever-kb/ai/item/272314.md) · Non-equippable Quest · req 1
+- [Neverending Soul Vessel](https://gblaku.github.io/wow-forever-kb/ai/item/212225.md) · Non-equippable Quest · req -
+- [Nexus Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/20725.md) · Non-equippable Enchanting · req -
+- [Nezzliok's Head](https://gblaku.github.io/wow-forever-kb/ai/item/3905.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

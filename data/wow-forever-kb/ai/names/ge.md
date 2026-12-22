@@ -1,0 +1,99 @@
+# Item names starting with GE
+
+Name · slot/type · required level
+
+- [Gearforge Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/15709.md) · Waist Plate · req -
+- [Geenia's Enchanted Sewing Needle](https://gblaku.github.io/wow-forever-kb/ai/item/268980.md) · Non-equippable Quest · req 1
+- [Gelatinous Goo](https://gblaku.github.io/wow-forever-kb/ai/item/3669.md) · Non-equippable Junk · req -
+- [Gelkis Necromantic Garb](https://gblaku.github.io/wow-forever-kb/ai/item/255941.md) · Non-equippable Quest · req 1
+- [Gem of Anacondra](https://gblaku.github.io/wow-forever-kb/ai/item/9739.md) · Non-equippable Quest · req -
+- [Gem of Cobrahn](https://gblaku.github.io/wow-forever-kb/ai/item/9738.md) · Non-equippable Quest · req -
+- [Gem of Nerubis](https://gblaku.github.io/wow-forever-kb/ai/item/22937.md) · Held In Off-hand Miscellaneous · req 60
+- [Gem of Pythas](https://gblaku.github.io/wow-forever-kb/ai/item/9740.md) · Non-equippable Quest · req -
+- [Gem of Serpentis](https://gblaku.github.io/wow-forever-kb/ai/item/9741.md) · Non-equippable Quest · req -
+- [Gem of the Fifth Khan](https://gblaku.github.io/wow-forever-kb/ai/item/17765.md) · Non-equippable Quest · req -
+- [Gem of the First Khan](https://gblaku.github.io/wow-forever-kb/ai/item/17761.md) · Non-equippable Quest · req -
+- [Gem of the Fourth Khan](https://gblaku.github.io/wow-forever-kb/ai/item/17764.md) · Non-equippable Quest · req -
+- [Gem of the Second Khan](https://gblaku.github.io/wow-forever-kb/ai/item/17762.md) · Non-equippable Quest · req -
+- [Gem of the Serpent](https://gblaku.github.io/wow-forever-kb/ai/item/15766.md) · Non-equippable Quest · req -
+- [Gem of the Third Khan](https://gblaku.github.io/wow-forever-kb/ai/item/17763.md) · Non-equippable Quest · req -
+- [Gem of Trapped Innocents](https://gblaku.github.io/wow-forever-kb/ai/item/23057.md) · Neck Miscellaneous · req 60
+- [Gem-studded Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4262.md) · Waist Leather · req 32
+- [Gemburst Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/10751.md) · Head Cloth · req -
+- [Gemeron's Field Report](https://gblaku.github.io/wow-forever-kb/ai/item/219770.md) · Non-equippable Quest · req -
+- [Gemmed Copper Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250620.md) · Feet Mail · req 10
+- [Gemmed Copper Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/3474.md) · Hands Mail · req 10
+- [Gemmed Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4121.md) · Hands Cloth · req -
+- [Gemshale Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/9531.md) · Shoulder Plate · req -
+- [Gemshard Heart](https://gblaku.github.io/wow-forever-kb/ai/item/17707.md) · Neck Miscellaneous · req 49
+- [Gemstone Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/5742.md) · One-Hand Dagger · req 35
+- [Gemstone of Bloodaxe](https://gblaku.github.io/wow-forever-kb/ai/item/12337.md) · Non-equippable Quest · req -
+- [Gemstone of Smolderthorn](https://gblaku.github.io/wow-forever-kb/ai/item/12335.md) · Non-equippable Quest · req -
+- [Gemstone of Spirestone](https://gblaku.github.io/wow-forever-kb/ai/item/12336.md) · Non-equippable Quest · req -
+- [General Drakkisath's Command](https://gblaku.github.io/wow-forever-kb/ai/item/12780.md) · Non-equippable Quest · req 55
+- [General's Ceremonial Plate](https://gblaku.github.io/wow-forever-kb/ai/item/12970.md) · Chest Plate · req 58
+- [General's Chain Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/16572.md) · Waist Mail · req 60
+- [General's Chain Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16571.md) · Hands Mail · req 60
+- [General's Chain Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/16567.md) · Legs Mail · req 60
+- [General's Chain Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/16569.md) · Feet Mail · req 60
+- [General's Chain Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/16570.md) · Wrist Mail · req 60
+- [General's Dragonhide Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16556.md) · Waist Leather · req 60
+- [General's Dragonhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16554.md) · Feet Leather · req 60
+- [General's Dragonhide Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16553.md) · Wrist Leather · req 60
+- [General's Dragonhide Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16555.md) · Hands Leather · req 60
+- [General's Dragonhide Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16552.md) · Legs Leather · req 60
+- [General's Dreadweave Belt](https://gblaku.github.io/wow-forever-kb/ai/item/17589.md) · Waist Cloth · req 60
+- [General's Dreadweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/17586.md) · Feet Cloth · req 60
+- [General's Dreadweave Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/17587.md) · Wrist Cloth · req 60
+- [General's Dreadweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/17588.md) · Hands Cloth · req 60
+- [General's Dreadweave Pants](https://gblaku.github.io/wow-forever-kb/ai/item/17593.md) · Legs Cloth · req 60
+- [General's Leather Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/16559.md) · Wrist Leather · req 60
+- [General's Leather Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/16557.md) · Waist Leather · req 60
+- [General's Leather Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/16564.md) · Legs Leather · req 60
+- [General's Leather Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/16560.md) · Hands Leather · req 60
+- [General's Leather Treads](https://gblaku.github.io/wow-forever-kb/ai/item/16558.md) · Feet Leather · req 60
+- [General's Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16573.md) · Feet Mail · req 60
+- [General's Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16576.md) · Wrist Mail · req 60
+- [General's Mail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16574.md) · Hands Mail · req 60
+- [General's Mail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16579.md) · Legs Mail · req 60
+- [General's Mail Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/16575.md) · Waist Mail · req 60
+- [General's Plate Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/16546.md) · Wrist Plate · req 60
+- [General's Plate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16545.md) · Feet Plate · req 60
+- [General's Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16548.md) · Hands Plate · req 60
+- [General's Plate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/16547.md) · Waist Plate · req 60
+- [General's Plate Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16543.md) · Legs Plate · req 60
+- [General's Satin Boots](https://gblaku.github.io/wow-forever-kb/ai/item/17618.md) · Feet Cloth · req 60
+- [General's Satin Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/17619.md) · Wrist Cloth · req 60
+- [General's Satin Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/17621.md) · Waist Cloth · req 60
+- [General's Satin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/17620.md) · Hands Cloth · req 60
+- [General's Satin Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/17625.md) · Legs Cloth · req 60
+- [General's Silk Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16539.md) · Feet Cloth · req 60
+- [General's Silk Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/16538.md) · Wrist Cloth · req 60
+- [General's Silk Handguards](https://gblaku.github.io/wow-forever-kb/ai/item/16540.md) · Hands Cloth · req 60
+- [General's Silk Sash](https://gblaku.github.io/wow-forever-kb/ai/item/16537.md) · Waist Cloth · req 60
+- [General's Silk Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/16534.md) · Legs Cloth · req 60
+- [Genesis Boots](https://gblaku.github.io/wow-forever-kb/ai/item/21355.md) · Feet Leather · req 60
+- [Genesis Helm](https://gblaku.github.io/wow-forever-kb/ai/item/21353.md) · Head Leather · req 60
+- [Genesis Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/21354.md) · Shoulder Leather · req 60
+- [Genesis Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/21356.md) · Legs Leather · req 60
+- [Genesis Vest](https://gblaku.github.io/wow-forever-kb/ai/item/21357.md) · Chest Leather · req 60
+- [Gently Cursed Bone](https://gblaku.github.io/wow-forever-kb/ai/item/254663.md) · Non-equippable Quest · req 1
+- [Gently Plagued Meat](https://gblaku.github.io/wow-forever-kb/ai/item/238935.md) · Non-equippable Quest · req -
+- [Gently Shaken Gift](https://gblaku.github.io/wow-forever-kb/ai/item/21270.md) · Non-equippable Junk · req 1
+- [Geologist's Transcription Kit](https://gblaku.github.io/wow-forever-kb/ai/item/20453.md) · Non-equippable Quest · req -
+- [Geomancer's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14218.md) · Feet Cloth · req 32
+- [Geomancer's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/14221.md) · Wrist Cloth · req 30
+- [Geomancer's Cap](https://gblaku.github.io/wow-forever-kb/ai/item/14220.md) · Head Cloth · req 35
+- [Geomancer's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14219.md) · Back Cloth · req 29
+- [Geomancer's Cord](https://gblaku.github.io/wow-forever-kb/ai/item/14217.md) · Waist Cloth · req 31
+- [Geomancer's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14222.md) · Hands Cloth · req 32
+- [Geomancer's Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/14216.md) · Chest Cloth · req 36
+- [Geomancer's Rod](https://gblaku.github.io/wow-forever-kb/ai/item/15978.md) · Held In Off-hand Miscellaneous · req 36
+- [Geomancer's Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/14223.md) · Shoulder Cloth · req 33
+- [Geomancer's Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/14224.md) · Legs Cloth · req 34
+- [Geomancer's Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/14225.md) · Chest Cloth · req 36
+- [Geomancy for Curious Young Wizards](https://gblaku.github.io/wow-forever-kb/ai/item/248003.md) · Non-equippable Quest · req -
+- [Geomancy: The Stone-Cold Truth](https://gblaku.github.io/wow-forever-kb/ai/item/215683.md) · Non-equippable Reagent · req -
+- [Gerenzo's Mechanical Arm](https://gblaku.github.io/wow-forever-kb/ai/item/5736.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

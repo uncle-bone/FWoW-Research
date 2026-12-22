@@ -1,0 +1,241 @@
+# Item names starting with BLO
+
+Name · slot/type · required level
+
+- [Bloated Albacore](https://gblaku.github.io/wow-forever-kb/ai/item/6646.md) · Non-equippable Other · req 5
+- [Bloated Brilliant Smallfish](https://gblaku.github.io/wow-forever-kb/ai/item/6643.md) · Non-equippable Other · req -
+- [Bloated Bristle Whisker Catfish](https://gblaku.github.io/wow-forever-kb/ai/item/6647.md) · Non-equippable Other · req -
+- [Bloated Firefin Snapper](https://gblaku.github.io/wow-forever-kb/ai/item/21163.md) · Non-equippable Other · req -
+- [Bloated Glossy Mightfish](https://gblaku.github.io/wow-forever-kb/ai/item/21243.md) · Non-equippable Other · req -
+- [Bloated Mackerel](https://gblaku.github.io/wow-forever-kb/ai/item/6644.md) · Non-equippable Other · req 1
+- [Bloated Mithril Head Trout](https://gblaku.github.io/wow-forever-kb/ai/item/8366.md) · Non-equippable Other · req -
+- [Bloated Mud Snapper](https://gblaku.github.io/wow-forever-kb/ai/item/6645.md) · Non-equippable Other · req -
+- [Bloated Oily Blackmouth](https://gblaku.github.io/wow-forever-kb/ai/item/21162.md) · Non-equippable Other · req -
+- [Bloated Redgill](https://gblaku.github.io/wow-forever-kb/ai/item/13881.md) · Non-equippable Other · req -
+- [Bloated Rockscale Cod](https://gblaku.github.io/wow-forever-kb/ai/item/21164.md) · Non-equippable Other · req -
+- [Bloated Whitescale Salmon](https://gblaku.github.io/wow-forever-kb/ai/item/13891.md) · Non-equippable Other · req -
+- [Block Mallet](https://gblaku.github.io/wow-forever-kb/ai/item/1938.md) · Main Hand One-Handed Mace · req 17
+- [Blocking Targe](https://gblaku.github.io/wow-forever-kb/ai/item/3989.md) · Shield Shield · req 37
+- [Blood Amber](https://gblaku.github.io/wow-forever-kb/ai/item/11503.md) · Non-equippable Quest · req -
+- [Blood and Battle](https://gblaku.github.io/wow-forever-kb/ai/item/268705.md) · Non-equippable Quest · req 1
+- [Blood Guard's Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16531.md) · Feet Mail · req 58
+- [Blood Guard's Chain Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16530.md) · Hands Mail · req 58
+- [Blood Guard's Chain Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/22843.md) · Feet Mail · req 60
+- [Blood Guard's Chain Vices](https://gblaku.github.io/wow-forever-kb/ai/item/22862.md) · Hands Mail · req 60
+- [Blood Guard's Dragonhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16494.md) · Feet Leather · req 58
+- [Blood Guard's Dragonhide Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/16496.md) · Hands Leather · req 58
+- [Blood Guard's Dragonhide Grips](https://gblaku.github.io/wow-forever-kb/ai/item/22863.md) · Hands Leather · req 60
+- [Blood Guard's Dragonhide Treads](https://gblaku.github.io/wow-forever-kb/ai/item/22852.md) · Feet Leather · req 60
+- [Blood Guard's Dreadweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/17576.md) · Feet Cloth · req 58
+- [Blood Guard's Dreadweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/17577.md) · Hands Cloth · req 58
+- [Blood Guard's Dreadweave Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/22865.md) · Hands Cloth · req 60
+- [Blood Guard's Dreadweave Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/22855.md) · Feet Cloth · req 60
+- [Blood Guard's Leather Grips](https://gblaku.github.io/wow-forever-kb/ai/item/22864.md) · Hands Leather · req 60
+- [Blood Guard's Leather Treads](https://gblaku.github.io/wow-forever-kb/ai/item/16498.md) · Feet Leather · req 58
+- [Blood Guard's Leather Vices](https://gblaku.github.io/wow-forever-kb/ai/item/16499.md) · Hands Leather · req 58
+- [Blood Guard's Leather Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/22856.md) · Feet Leather · req 60
+- [Blood Guard's Mail Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/22857.md) · Feet Mail · req 60
+- [Blood Guard's Mail Grips](https://gblaku.github.io/wow-forever-kb/ai/item/16519.md) · Hands Mail · req 58
+- [Blood Guard's Mail Vices](https://gblaku.github.io/wow-forever-kb/ai/item/22867.md) · Hands Mail · req 60
+- [Blood Guard's Mail Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/16518.md) · Feet Mail · req 58
+- [Blood Guard's Mount](https://gblaku.github.io/wow-forever-kb/ai/item/16343.md) · Non-equippable Junk · req 40
+- [Blood Guard's Plate Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16509.md) · Feet Plate · req 58
+- [Blood Guard's Plate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/22868.md) · Hands Plate · req 60
+- [Blood Guard's Plate Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16510.md) · Hands Plate · req 58
+- [Blood Guard's Plate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/22858.md) · Feet Plate · req 60
+- [Blood Guard's Satin Boots](https://gblaku.github.io/wow-forever-kb/ai/item/17616.md) · Feet Cloth · req 58
+- [Blood Guard's Satin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/17617.md) · Hands Cloth · req 58
+- [Blood Guard's Satin Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/22869.md) · Hands Cloth · req 60
+- [Blood Guard's Satin Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/22859.md) · Feet Cloth · req 60
+- [Blood Guard's Silk Footwraps](https://gblaku.github.io/wow-forever-kb/ai/item/16485.md) · Feet Cloth · req 58
+- [Blood Guard's Silk Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16487.md) · Hands Cloth · req 58
+- [Blood Guard's Silk Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/22870.md) · Hands Cloth · req 60
+- [Blood Guard's Silk Walkers](https://gblaku.github.io/wow-forever-kb/ai/item/22860.md) · Feet Cloth · req 60
+- [Blood Magic Essence](https://gblaku.github.io/wow-forever-kb/ai/item/217719.md) · Non-equippable Junk · req -
+- [Blood of Anacondra](https://gblaku.github.io/wow-forever-kb/ai/item/5402.md) · Non-equippable Quest · req -
+- [Blood of Cobrahn](https://gblaku.github.io/wow-forever-kb/ai/item/5400.md) · Non-equippable Quest · req -
+- [Blood of Heroes](https://gblaku.github.io/wow-forever-kb/ai/item/12938.md) · Non-equippable Quest · req -
+- [Blood of Immol'thar](https://gblaku.github.io/wow-forever-kb/ai/item/285949.md) · Non-equippable Quest · req -
+- [Blood of Innocents](https://gblaku.github.io/wow-forever-kb/ai/item/13523.md) · Non-equippable Quest · req -
+- [Blood of Morphaz](https://gblaku.github.io/wow-forever-kb/ai/item/20025.md) · Non-equippable Quest · req -
+- [Blood of Pythas](https://gblaku.github.io/wow-forever-kb/ai/item/5401.md) · Non-equippable Quest · req -
+- [Blood of Serpentis](https://gblaku.github.io/wow-forever-kb/ai/item/5403.md) · Non-equippable Quest · req -
+- [Blood of the Black Dragon Champion](https://gblaku.github.io/wow-forever-kb/ai/item/16663.md) · Non-equippable Quest · req -
+- [Blood of the Legion](https://gblaku.github.io/wow-forever-kb/ai/item/210966.md) · Non-equippable Quest · req 1
+- [Blood of the Lightbringer](https://gblaku.github.io/wow-forever-kb/ai/item/231841.md) · Non-equippable Quest · req 60
+- [Blood of the Lightbringer](https://gblaku.github.io/wow-forever-kb/ai/item/232312.md) · Non-equippable Quest · req 60
+- [Blood of the Martyr](https://gblaku.github.io/wow-forever-kb/ai/item/17045.md) · Finger Miscellaneous · req -
+- [Blood of the Mountain](https://gblaku.github.io/wow-forever-kb/ai/item/11382.md) · Non-equippable Other · req -
+- [Blood Opal](https://gblaku.github.io/wow-forever-kb/ai/item/18595.md) · Non-equippable Other · req -
+- [Blood Red Bandana](https://gblaku.github.io/wow-forever-kb/ai/item/274028.md) · Non-equippable Quest · req -
+- [Blood Red Key](https://gblaku.github.io/wow-forever-kb/ai/item/13140.md) · Non-equippable Quest · req 49
+- [Blood Ring](https://gblaku.github.io/wow-forever-kb/ai/item/4998.md) · Finger Miscellaneous · req 19
+- [Blood Ruby Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/18023.md) · Neck Miscellaneous · req 54
+- [Blood Sausage](https://gblaku.github.io/wow-forever-kb/ai/item/3220.md) · Non-equippable Food & Drink · req 5
+- [Blood Scythe](https://gblaku.github.io/wow-forever-kb/ai/item/19727.md) · Non-equippable Herb · req -
+- [Blood Shard](https://gblaku.github.io/wow-forever-kb/ai/item/5075.md) · Non-equippable Quest · req -
+- [Blood Stained Pike](https://gblaku.github.io/wow-forever-kb/ai/item/12848.md) · Non-equippable Quest · req -
+- [Blood Talon](https://gblaku.github.io/wow-forever-kb/ai/item/12795.md) · Main Hand Fist Weapon · req 55
+- [Blood Tiger Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/19688.md) · Chest Leather · req 60
+- [Blood Tiger Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/19689.md) · Shoulder Leather · req 60
+- [Blood-etched Blade](https://gblaku.github.io/wow-forever-kb/ai/item/11922.md) · Main Hand Dagger · req 52
+- [Blood-Stained Bandit Mask](https://gblaku.github.io/wow-forever-kb/ai/item/253596.md) · Non-equippable Quest · req -
+- [Blood-Stained Letter](https://gblaku.github.io/wow-forever-kb/ai/item/251522.md) · Non-equippable Quest · req -
+- [Blood-Stained Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/251270.md) · Non-equippable Quest · req 15
+- [Blood-tinged Armor](https://gblaku.github.io/wow-forever-kb/ai/item/4508.md) · Chest Mail · req -
+- [Bloodband Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/11469.md) · Wrist Cloth · req -
+- [Bloodbelly Fish](https://gblaku.github.io/wow-forever-kb/ai/item/13546.md) · Non-equippable Food & Drink · req 25
+- [Bloodbone Band](https://gblaku.github.io/wow-forever-kb/ai/item/4135.md) · Finger Miscellaneous · req -
+- [Bloodcaller](https://gblaku.github.io/wow-forever-kb/ai/item/19864.md) · Main Hand One-Handed Sword · req 60
+- [Bloodcap](https://gblaku.github.io/wow-forever-kb/ai/item/22434.md) · Non-equippable Junk · req -
+- [Bloodclot Band](https://gblaku.github.io/wow-forever-kb/ai/item/22257.md) · Finger Miscellaneous · req 52
+- [Blooddrenched Footpads](https://gblaku.github.io/wow-forever-kb/ai/item/19906.md) · Feet Leather · req 60
+- [Blooddrenched Grips](https://gblaku.github.io/wow-forever-kb/ai/item/19869.md) · Hands Leather · req 60
+- [Blooddrenched Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/19889.md) · Legs Leather · req 60
+- [Blooddrenched Mask](https://gblaku.github.io/wow-forever-kb/ai/item/22718.md) · Head Leather · req 60
+- [Blooded Pants](https://gblaku.github.io/wow-forever-kb/ai/item/270083.md) · Legs Leather · req -
+- [Bloodfang Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16910.md) · Waist Leather · req 60
+- [Bloodfang Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16906.md) · Feet Leather · req 60
+- [Bloodfang Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16911.md) · Wrist Leather · req 60
+- [Bloodfang Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/16905.md) · Chest Leather · req 60
+- [Bloodfang Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16907.md) · Hands Leather · req 60
+- [Bloodfang Hood](https://gblaku.github.io/wow-forever-kb/ai/item/16908.md) · Head Leather · req 60
+- [Bloodfang Pants](https://gblaku.github.io/wow-forever-kb/ai/item/16909.md) · Legs Leather · req 60
+- [Bloodfang Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/16832.md) · Shoulder Leather · req 60
+- [Bloodfeather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/5204.md) · Non-equippable Quest · req -
+- [Bloodfire Talons](https://gblaku.github.io/wow-forever-kb/ai/item/12464.md) · Hands Leather · req 48
+- [Bloodfist](https://gblaku.github.io/wow-forever-kb/ai/item/11744.md) · One-Hand Fist Weapon · req 51
+- [Bloodfly Proboscis](https://gblaku.github.io/wow-forever-kb/ai/item/256045.md) · Non-equippable Junk · req -
+- [Bloodforged Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14950.md) · Waist Plate · req 41
+- [Bloodforged Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/14956.md) · Wrist Plate · req 40
+- [Bloodforged Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/14948.md) · Chest Plate · req 46
+- [Bloodforged Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14949.md) · Hands Plate · req 42
+- [Bloodforged Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/14952.md) · Head Plate · req 45
+- [Bloodforged Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/14953.md) · Legs Plate · req 44
+- [Bloodforged Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/14951.md) · Feet Plate · req 42
+- [Bloodforged Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14954.md) · Shield Shield · req 46
+- [Bloodforged Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14955.md) · Shoulder Plate · req 42
+- [Bloodfury Ripper's Remains](https://gblaku.github.io/wow-forever-kb/ai/item/16190.md) · Non-equippable Quest · req -
+- [Bloodhoof Hand Axe](https://gblaku.github.io/wow-forever-kb/ai/item/4965.md) · Main Hand One-Handed Axe · req -
+- [Bloodied Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/268535.md) · Non-equippable Quest · req 16
+- [Bloodied Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/268540.md) · Non-equippable Quest · req -
+- [Bloodied Longmace](https://gblaku.github.io/wow-forever-kb/ai/item/270108.md) · Two-Hand Two-Handed Mace · req -
+- [Bloodkelp](https://gblaku.github.io/wow-forever-kb/ai/item/22094.md) · Non-equippable Quest · req -
+- [Bloodkelp Elixir of Dodging](https://gblaku.github.io/wow-forever-kb/ai/item/22192.md) · Non-equippable Other · req -
+- [Bloodkelp Elixir of Resistance](https://gblaku.github.io/wow-forever-kb/ai/item/22193.md) · Non-equippable Other · req -
+- [Bloodletter Scalpel](https://gblaku.github.io/wow-forever-kb/ai/item/9511.md) · One-Hand One-Handed Sword · req 41
+- [Bloodlord's Defender](https://gblaku.github.io/wow-forever-kb/ai/item/19867.md) · Main Hand One-Handed Sword · req 60
+- [Bloodlust Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14803.md) · Waist Mail · req 50
+- [Bloodlust Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14799.md) · Feet Mail · req 53
+- [Bloodlust Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/14807.md) · Wrist Mail · req 48
+- [Bloodlust Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/14798.md) · Chest Mail · req 54
+- [Bloodlust Britches](https://gblaku.github.io/wow-forever-kb/ai/item/14805.md) · Legs Mail · req 52
+- [Bloodlust Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/14800.md) · Shield Shield · req 54
+- [Bloodlust Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14801.md) · Back Cloth · req 47
+- [Bloodlust Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/14806.md) · Shoulder Mail · req 52
+- [Bloodlust Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14802.md) · Hands Mail · req 50
+- [Bloodlust Helm](https://gblaku.github.io/wow-forever-kb/ai/item/14804.md) · Head Mail · req 53
+- [Bloodmage Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/7684.md) · Shoulder Cloth · req 30
+- [Bloodmail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14614.md) · Waist Mail · req 56
+- [Bloodmail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14616.md) · Feet Mail · req 56
+- [Bloodmail Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14615.md) · Hands Mail · req 56
+- [Bloodmail Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/14611.md) · Chest Mail · req 56
+- [Bloodmail Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/14612.md) · Legs Mail · req 56
+- [Bloodmaster's Ring](https://gblaku.github.io/wow-forever-kb/ai/item/275043.md) · Finger Miscellaneous · req -
+- [Bloodmaw's Basher](https://gblaku.github.io/wow-forever-kb/ai/item/236631.md) · Non-equippable Quest · req -
+- [Bloodmoon Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/12967.md) · Back Cloth · req 58
+- [Bloodpetal](https://gblaku.github.io/wow-forever-kb/ai/item/11316.md) · Non-equippable Quest · req -
+- [Bloodpetal Sprout](https://gblaku.github.io/wow-forever-kb/ai/item/11315.md) · Non-equippable Quest · req -
+- [Bloodpetal Zapper](https://gblaku.github.io/wow-forever-kb/ai/item/11320.md) · Non-equippable Quest · req -
+- [Bloodpike](https://gblaku.github.io/wow-forever-kb/ai/item/13057.md) · Two-Hand Polearm · req 23
+- [Bloodrazor](https://gblaku.github.io/wow-forever-kb/ai/item/809.md) · Main Hand One-Handed Sword · req 45
+- [Bloodsail Admiral's Hat](https://gblaku.github.io/wow-forever-kb/ai/item/12185.md) · Head Cosmetic · req -
+- [Bloodsail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22744.md) · Feet Cosmetic · req 1
+- [Bloodsail Charts](https://gblaku.github.io/wow-forever-kb/ai/item/3920.md) · Non-equippable Quest · req -
+- [Bloodsail Orders](https://gblaku.github.io/wow-forever-kb/ai/item/3921.md) · Non-equippable Quest · req -
+- [Bloodsail Pants](https://gblaku.github.io/wow-forever-kb/ai/item/22745.md) · Legs Cosmetic · req 1
+- [Bloodsail Sash](https://gblaku.github.io/wow-forever-kb/ai/item/22743.md) · Waist Cosmetic · req 1
+- [Bloodsail Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/22742.md) · Chest Cosmetic · req 1
+- [Bloodscalp Channeling Staff](https://gblaku.github.io/wow-forever-kb/ai/item/1998.md) · Two-Hand Staff · req 28
+- [Bloodscalp Coin](https://gblaku.github.io/wow-forever-kb/ai/item/19706.md) · Non-equippable Quest · req -
+- [Bloodscalp Ear](https://gblaku.github.io/wow-forever-kb/ai/item/1519.md) · Non-equippable Quest · req -
+- [Bloodscalp Scalp](https://gblaku.github.io/wow-forever-kb/ai/item/6850.md) · Non-equippable Quest · req -
+- [Bloodscalp Tusk](https://gblaku.github.io/wow-forever-kb/ai/item/3901.md) · Non-equippable Quest · req -
+- [Bloodseeker](https://gblaku.github.io/wow-forever-kb/ai/item/19107.md) · Ranged Crossbow · req -
+- [Bloodshot Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/10846.md) · Feet Mail · req 49
+- [Bloodshot Spider Eye](https://gblaku.github.io/wow-forever-kb/ai/item/20610.md) · Non-equippable Junk · req -
+- [Bloodsnout Striker](https://gblaku.github.io/wow-forever-kb/ai/item/274944.md) · Two-Hand Polearm · req -
+- [Bloodsoaked Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/19894.md) · Hands Plate · req 60
+- [Bloodsoaked Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/19913.md) · Feet Plate · req 60
+- [Bloodsoaked Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/19855.md) · Legs Plate · req 60
+- [Bloodsoaked Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/19878.md) · Shoulder Plate · req 60
+- [Bloodsoul Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/19690.md) · Chest Mail · req 60
+- [Bloodsoul Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/19692.md) · Hands Mail · req 60
+- [Bloodsoul Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/19691.md) · Shoulder Mail · req 60
+- [Bloodspattered Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15490.md) · Back Cloth · req 9
+- [Bloodspattered Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15491.md) · Hands Mail · req 10
+- [Bloodspattered Loincloth](https://gblaku.github.io/wow-forever-kb/ai/item/15493.md) · Legs Mail · req 13
+- [Bloodspattered Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/15489.md) · Feet Mail · req 11
+- [Bloodspattered Sash](https://gblaku.github.io/wow-forever-kb/ai/item/15492.md) · Waist Mail · req 10
+- [Bloodspattered Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15494.md) · Shield Shield · req 13
+- [Bloodspattered Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/15496.md) · Shoulder Mail · req 16
+- [Bloodspattered Surcoat](https://gblaku.github.io/wow-forever-kb/ai/item/15488.md) · Chest Mail · req 16
+- [Bloodspattered Wristbands](https://gblaku.github.io/wow-forever-kb/ai/item/15495.md) · Wrist Mail · req 10
+- [Bloodspiller](https://gblaku.github.io/wow-forever-kb/ai/item/7753.md) · Two-Hand Two-Handed Axe · req 27
+- [Bloodsport Band](https://gblaku.github.io/wow-forever-kb/ai/item/275044.md) · Finger Miscellaneous · req -
+- [Bloodstained Coif](https://gblaku.github.io/wow-forever-kb/ai/item/19875.md) · Head Mail · req 60
+- [Bloodstained Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/19919.md) · Feet Mail · req 60
+- [Bloodstained Journal](https://gblaku.github.io/wow-forever-kb/ai/item/7668.md) · Non-equippable Junk · req -
+- [Bloodstained Knife](https://gblaku.github.io/wow-forever-kb/ai/item/3225.md) · One-Hand Dagger · req 6
+- [Bloodstained Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/19887.md) · Legs Mail · req 60
+- [Bloodstained Longbow](https://gblaku.github.io/wow-forever-kb/ai/item/270107.md) · Ranged Bow · req -
+- [Bloodstone Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/4495.md) · Non-equippable Quest · req -
+- [Bloodstone Choker](https://gblaku.github.io/wow-forever-kb/ai/item/6928.md) · Non-equippable Quest · req -
+- [Bloodstone Marble](https://gblaku.github.io/wow-forever-kb/ai/item/3689.md) · Non-equippable Quest · req -
+- [Bloodstone Oval](https://gblaku.github.io/wow-forever-kb/ai/item/3688.md) · Non-equippable Quest · req -
+- [Bloodstone Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/3744.md) · Non-equippable Quest · req -
+- [Bloodstone Shard](https://gblaku.github.io/wow-forever-kb/ai/item/3690.md) · Non-equippable Quest · req -
+- [Bloodstone Wedge](https://gblaku.github.io/wow-forever-kb/ai/item/3691.md) · Non-equippable Quest · req -
+- [Bloodstrike Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/15247.md) · One-Hand Dagger · req 59
+- [Bloodtalon Matriarch Eggs](https://gblaku.github.io/wow-forever-kb/ai/item/277128.md) · Non-equippable Quest · req -
+- [Bloodtinged Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/19929.md) · Hands Cloth · req 60
+- [Bloodtinged Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/19895.md) · Legs Cloth · req 60
+- [Bloodvenom Essence](https://gblaku.github.io/wow-forever-kb/ai/item/20614.md) · Non-equippable Junk · req -
+- [Bloodvine](https://gblaku.github.io/wow-forever-kb/ai/item/19726.md) · Non-equippable Herb · req -
+- [Bloodvine Boots](https://gblaku.github.io/wow-forever-kb/ai/item/19684.md) · Feet Cloth · req 60
+- [Bloodvine Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/19999.md) · Head Cloth · req 60
+- [Bloodvine Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/19683.md) · Legs Cloth · req 60
+- [Bloodvine Lens](https://gblaku.github.io/wow-forever-kb/ai/item/19998.md) · Head Leather · req 60
+- [Bloodvine Vest](https://gblaku.github.io/wow-forever-kb/ai/item/19682.md) · Chest Cloth · req 60
+- [Bloodwoven Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14259.md) · Feet Cloth · req 41
+- [Bloodwoven Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/14260.md) · Wrist Cloth · req 39
+- [Bloodwoven Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14261.md) · Back Cloth · req 38
+- [Bloodwoven Cord](https://gblaku.github.io/wow-forever-kb/ai/item/14258.md) · Waist Cloth · req 40
+- [Bloodwoven Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/14267.md) · Chest Cloth · req 46
+- [Bloodwoven Mask](https://gblaku.github.io/wow-forever-kb/ai/item/14263.md) · Head Cloth · req 43
+- [Bloodwoven Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/14262.md) · Hands Cloth · req 40
+- [Bloodwoven Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14266.md) · Shoulder Cloth · req 42
+- [Bloodwoven Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14264.md) · Legs Cloth · req 43
+- [Bloodwoven Rod](https://gblaku.github.io/wow-forever-kb/ai/item/15982.md) · Held In Off-hand Miscellaneous · req 46
+- [Bloodwoven Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/14265.md) · Chest Cloth · req 46
+- [Bloody Apron](https://gblaku.github.io/wow-forever-kb/ai/item/6226.md) · Chest Cloth · req 18
+- [Bloody Bat Fang](https://gblaku.github.io/wow-forever-kb/ai/item/6298.md) · Non-equippable Junk · req -
+- [Bloody Bear Paw](https://gblaku.github.io/wow-forever-kb/ai/item/2940.md) · Non-equippable Junk · req -
+- [Bloody Bone Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/3915.md) · Non-equippable Quest · req -
+- [Bloody Brass Knuckles](https://gblaku.github.io/wow-forever-kb/ai/item/7683.md) · One-Hand Fist Weapon · req 29
+- [Bloody Chain Boots](https://gblaku.github.io/wow-forever-kb/ai/item/18612.md) · Feet Mail · req 3
+- [Bloody Heirloom](https://gblaku.github.io/wow-forever-kb/ai/item/265141.md) · Non-equippable Quest · req -
+- [Bloody Leather Boot](https://gblaku.github.io/wow-forever-kb/ai/item/4876.md) · Non-equippable Junk · req -
+- [Bloody Map](https://gblaku.github.io/wow-forever-kb/ai/item/271745.md) · Non-equippable Junk · req -
+- [Bloody Missive](https://gblaku.github.io/wow-forever-kb/ai/item/219918.md) · Non-equippable Quest · req -
+- [Bloody Missive](https://gblaku.github.io/wow-forever-kb/ai/item/219929.md) · Non-equippable Quest · req -
+- [Bloody Missive](https://gblaku.github.io/wow-forever-kb/ai/item/219930.md) · Non-equippable Quest · req 44
+- [Bloody Note](https://gblaku.github.io/wow-forever-kb/ai/item/254871.md) · Non-equippable Quest · req -
+- [Bloody Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/273658.md) · Non-equippable Other · req 23
+- [Bloody Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/273659.md) · Non-equippable Quest · req 1
+- [Bloody Tuft of Fur](https://gblaku.github.io/wow-forever-kb/ai/item/269739.md) · Non-equippable Junk · req -
+- [Blooming Heart](https://gblaku.github.io/wow-forever-kb/ai/item/286405.md) · Non-equippable Other · req 1
+- [Bloomsprout Headpiece](https://gblaku.github.io/wow-forever-kb/ai/item/17767.md) · Head Mail · req 46
+- [Blossoming Ancient](https://gblaku.github.io/wow-forever-kb/ai/item/98550.md) · Non-equippable Pet · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

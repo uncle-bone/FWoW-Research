@@ -1,0 +1,69 @@
+# Item names starting with NO
+
+Name · slot/type · required level
+
+- [No Longer Used](https://gblaku.github.io/wow-forever-kb/ai/item/241613.md) · Non-equippable Other · req 1
+- [No Slip SAF-T Padding](https://gblaku.github.io/wow-forever-kb/ai/item/260796.md) · Non-equippable Parts · req 1
+- [Noble's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/3019.md) · Chest Cloth · req 13
+- [Nobles Brand](https://gblaku.github.io/wow-forever-kb/ai/item/15214.md) · One-Hand One-Handed Sword · req 35
+- [Noboru's Cudgel](https://gblaku.github.io/wow-forever-kb/ai/item/6196.md) · Main Hand One-Handed Mace · req 29
+- [Nocturnal Cap](https://gblaku.github.io/wow-forever-kb/ai/item/15156.md) · Head Leather · req 38
+- [Nocturnal Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15153.md) · Back Cloth · req 32
+- [Nocturnal Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15155.md) · Hands Leather · req 34
+- [Nocturnal Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15157.md) · Legs Leather · req 36
+- [Nocturnal Sash](https://gblaku.github.io/wow-forever-kb/ai/item/15154.md) · Waist Leather · req 33
+- [Nocturnal Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/15152.md) · Feet Leather · req 36
+- [Nocturnal Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/15158.md) · Shoulder Leather · req 35
+- [Nocturnal Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/15159.md) · Chest Leather · req 37
+- [Nocturnal Wristbands](https://gblaku.github.io/wow-forever-kb/ai/item/15160.md) · Wrist Leather · req 34
+- [Nogg's Gold Ring](https://gblaku.github.io/wow-forever-kb/ai/item/9588.md) · Finger Miscellaneous · req -
+- [Noggenfogger Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/8529.md) · Non-equippable Elixirs · req 35
+- [Noggenfogger Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/289081.md) · Non-equippable Elixirs · req 1
+- [Noggle's Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/20379.md) · Non-equippable Quest · req -
+- [Nomad Bands](https://gblaku.github.io/wow-forever-kb/ai/item/9752.md) · Wrist Leather · req 7
+- [Nomad Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9754.md) · Back Cloth · req 6
+- [Nomad Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9755.md) · Hands Leather · req 8
+- [Nomad Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/9751.md) · Feet Leather · req 7
+- [Nomad Sash](https://gblaku.github.io/wow-forever-kb/ai/item/9750.md) · Waist Leather · req 7
+- [Nomadic Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4954.md) · Waist Leather · req -
+- [Nomadic Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4908.md) · Wrist Leather · req -
+- [Nomadic Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10636.md) · Hands Leather · req -
+- [Nomadic Vest](https://gblaku.github.io/wow-forever-kb/ai/item/6059.md) · Chest Leather · req -
+- [Nondescript Letter](https://gblaku.github.io/wow-forever-kb/ai/item/7628.md) · Non-equippable Quest · req 1
+- [Noosegrip Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15402.md) · Hands Mail · req -
+- [Nord'el](https://gblaku.github.io/wow-forever-kb/ai/item/279915.md) · Non-equippable Quest · req 1
+- [Nord'el](https://gblaku.github.io/wow-forever-kb/ai/item/279924.md) · Non-equippable Quest · req 1
+- [Nordic Longshank](https://gblaku.github.io/wow-forever-kb/ai/item/9401.md) · One-Hand One-Handed Sword · req 38
+- [Nordrassil Root Cap](https://gblaku.github.io/wow-forever-kb/ai/item/250773.md) · Non-equippable Quest · req -
+- [Nordrassil's Hope](https://gblaku.github.io/wow-forever-kb/ai/item/271789.md) · Non-equippable Quest · req 1
+- [Nordrassil's Hope](https://gblaku.github.io/wow-forever-kb/ai/item/271790.md) · Non-equippable Quest · req 1
+- [Nori's Mug](https://gblaku.github.io/wow-forever-kb/ai/item/10440.md) · Non-equippable Quest · req -
+- [Northern Kalimdor - A Comprehensive Guide](https://gblaku.github.io/wow-forever-kb/ai/item/228134.md) · Non-equippable Reagent · req -
+- [Northern Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/2078.md) · One-Hand One-Handed Sword · req 13
+- [Northridge Crowbar](https://gblaku.github.io/wow-forever-kb/ai/item/16308.md) · Non-equippable Key · req -
+- [Northshire Gift Voucher](https://gblaku.github.io/wow-forever-kb/ai/item/14646.md) · Non-equippable Quest · req 1
+- [Northshire Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/248005.md) · Two-Hand Two-Handed Mace · req -
+- [Nostro's Compendium of Dragon Slaying](https://gblaku.github.io/wow-forever-kb/ai/item/18401.md) · Non-equippable Quest · req 60
+- [NOT USED](https://gblaku.github.io/wow-forever-kb/ai/item/269326.md) · Non-equippable Quest · req 1
+- [Notarized Shipping Container](https://gblaku.github.io/wow-forever-kb/ai/item/262917.md) · Non-equippable Junk · req 1
+- [Notched Rib](https://gblaku.github.io/wow-forever-kb/ai/item/3162.md) · Non-equippable Quest · req -
+- [Notched Ritual Rib](https://gblaku.github.io/wow-forever-kb/ai/item/277248.md) · Main Hand Dagger · req 40
+- [Notched Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/727.md) · One-Hand One-Handed Sword · req 5
+- [Note from Ba'so](https://gblaku.github.io/wow-forever-kb/ai/item/207098.md) · Non-equippable Junk · req 1
+- [Note from Neeru](https://gblaku.github.io/wow-forever-kb/ai/item/5174.md) · Non-equippable Quest · req -
+- [Note Scrap](https://gblaku.github.io/wow-forever-kb/ai/item/271343.md) · Non-equippable Junk · req 20
+- [Noth's Frigid Heart](https://gblaku.github.io/wow-forever-kb/ai/item/23029.md) · Held In Off-hand Miscellaneous · req 60
+- [Novice Arcanist's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/253885.md) · Waist Cloth · req 10
+- [Novice Ardent's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/253887.md) · Waist Cloth · req 10
+- [Novice's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/6124.md) · Legs Cloth · req 1
+- [Novice's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/265360.md) · Legs Cloth · req 1
+- [Novice's Practice Wand](https://gblaku.github.io/wow-forever-kb/ai/item/247789.md) · Ranged Wand · req 1
+- [Novice's Quarterstaff](https://gblaku.github.io/wow-forever-kb/ai/item/257282.md) · Two-Hand Staff · req -
+- [Novice's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6123.md) · Chest Cloth · req 1
+- [Novice's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6139.md) · Chest Cloth · req 1
+- [Novice's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/265359.md) · Chest Cloth · req 1
+- [Noxious Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/271902.md) · Non-equippable Quest · req -
+- [Noxious Shooter](https://gblaku.github.io/wow-forever-kb/ai/item/17745.md) · Ranged Wand · req 46
+- [Noxxion's Shackles](https://gblaku.github.io/wow-forever-kb/ai/item/17746.md) · Wrist Plate · req 46
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

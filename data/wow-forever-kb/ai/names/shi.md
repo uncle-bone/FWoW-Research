@@ -1,0 +1,81 @@
+# Item names starting with SHI
+
+Name · slot/type · required level
+
+- [Shield of Condemnation](https://gblaku.github.io/wow-forever-kb/ai/item/22819.md) · Shield Shield · req 60
+- [Shield of the Faith](https://gblaku.github.io/wow-forever-kb/ai/item/1547.md) · Shield Shield · req -
+- [Shield of Thorsen](https://gblaku.github.io/wow-forever-kb/ai/item/13079.md) · Shield Shield · req 25
+- [Shield, Lordaeron Guard](https://gblaku.github.io/wow-forever-kb/ai/item/259460.md) · Shield Shield · req 1
+- [Shieldplate Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/12021.md) · Feet Plate · req -
+- [Shifter's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/272396.md) · Waist Leather · req 60
+- [Shifting Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/18511.md) · Back Cloth · req 57
+- [Shilly Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/9609.md) · Hands Cloth · req -
+- [Shimmering Amice](https://gblaku.github.io/wow-forever-kb/ai/item/6566.md) · Shoulder Cloth · req 19
+- [Shimmering Armor](https://gblaku.github.io/wow-forever-kb/ai/item/6567.md) · Chest Cloth · req 20
+- [Shimmering Basilisk Skin](https://gblaku.github.io/wow-forever-kb/ai/item/11389.md) · Non-equippable Junk · req -
+- [Shimmering Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6562.md) · Feet Cloth · req 16
+- [Shimmering Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6563.md) · Wrist Cloth · req 15
+- [Shimmering Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/277238.md) · Wrist Plate · req 40
+- [Shimmering Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6564.md) · Back Cloth · req 16
+- [Shimmering Frond](https://gblaku.github.io/wow-forever-kb/ai/item/5190.md) · Non-equippable Quest · req -
+- [Shimmering Geta](https://gblaku.github.io/wow-forever-kb/ai/item/19391.md) · Feet Cloth · req 60
+- [Shimmering Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/6565.md) · Hands Cloth · req 17
+- [Shimmering Grave Dust](https://gblaku.github.io/wow-forever-kb/ai/item/220167.md) · Non-equippable Quest · req -
+- [Shimmering Molten Mineral](https://gblaku.github.io/wow-forever-kb/ai/item/228191.md) · Non-equippable Quest · req -
+- [Shimmering Platinum Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/15418.md) · Two-Hand Two-Handed Mace · req -
+- [Shimmering Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6569.md) · Chest Cloth · req 20
+- [Shimmering Sash](https://gblaku.github.io/wow-forever-kb/ai/item/6570.md) · Waist Cloth · req 17
+- [Shimmering Silk Robes](https://gblaku.github.io/wow-forever-kb/ai/item/2616.md) · Chest Cloth · req 18
+- [Shimmering Stave](https://gblaku.github.io/wow-forever-kb/ai/item/7558.md) · Held In Off-hand Miscellaneous · req 20
+- [Shimmering Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/6568.md) · Legs Cloth · req 19
+- [Shimmerweed](https://gblaku.github.io/wow-forever-kb/ai/item/2676.md) · Non-equippable Quest · req -
+- [Shimmerwine Shanker](https://gblaku.github.io/wow-forever-kb/ai/item/276903.md) · Main Hand Dagger · req 1
+- [Shimmerwine Spirits](https://gblaku.github.io/wow-forever-kb/ai/item/276904.md) · Held In Off-hand Miscellaneous · req 1
+- [Shin Blade](https://gblaku.github.io/wow-forever-kb/ai/item/15257.md) · Two-Hand Two-Handed Sword · req 57
+- [Shindrell's Note](https://gblaku.github.io/wow-forever-kb/ai/item/12060.md) · Non-equippable Quest · req -
+- [Shining Armplates](https://gblaku.github.io/wow-forever-kb/ai/item/15797.md) · Wrist Plate · req -
+- [Shining Boots](https://gblaku.github.io/wow-forever-kb/ai/item/253899.md) · Feet Cloth · req 12
+- [Shining Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253959.md) · Head Cloth · req 20
+- [Shining Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/253923.md) · Hands Cloth · req 15
+- [Shining Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253971.md) · Chest Cloth · req 22
+- [Shining Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253997.md) · Legs Cloth · req 25
+- [Shining Mithril Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250542.md) · Feet Plate · req 40
+- [Shining Mithril Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/250540.md) · Chest Plate · req 40
+- [Shining Mithril Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/250545.md) · Hands Plate · req 44
+- [Shining Mithril Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250543.md) · Head Plate · req 43
+- [Shining Mithril Pants](https://gblaku.github.io/wow-forever-kb/ai/item/250544.md) · Legs Plate · req 44
+- [Shining Mithril Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/250541.md) · Shoulder Plate · req 40
+- [Shining Sash](https://gblaku.github.io/wow-forever-kb/ai/item/253935.md) · Waist Cloth · req 17
+- [Shining Silver Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/2870.md) · Chest Mail · req 24
+- [Shinkicker Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9637.md) · Feet Plate · req -
+- [Shinsollo](https://gblaku.github.io/wow-forever-kb/ai/item/16171.md) · Non-equippable Food & Drink · req 45
+- [Shiny Bauble](https://gblaku.github.io/wow-forever-kb/ai/item/6529.md) · Non-equippable Other · req -
+- [Shiny Bracelet](https://gblaku.github.io/wow-forever-kb/ai/item/11939.md) · Non-equippable Junk · req -
+- [Shiny Dinglehopper](https://gblaku.github.io/wow-forever-kb/ai/item/5435.md) · Non-equippable Junk · req -
+- [Shiny Dirk](https://gblaku.github.io/wow-forever-kb/ai/item/3786.md) · One-Hand Dagger · req 34
+- [Shiny Fish Scales](https://gblaku.github.io/wow-forever-kb/ai/item/17057.md) · Non-equippable Reagent · req -
+- [Shiny Junk](https://gblaku.github.io/wow-forever-kb/ai/item/286209.md) · Non-equippable Quest · req 1
+- [Shiny Polished Stone](https://gblaku.github.io/wow-forever-kb/ai/item/4554.md) · Non-equippable Junk · req -
+- [Shiny Red Apple](https://gblaku.github.io/wow-forever-kb/ai/item/4536.md) · Non-equippable Food & Drink · req 1
+- [Shiny Seashell](https://gblaku.github.io/wow-forever-kb/ai/item/779.md) · Non-equippable Junk · req -
+- [Shiny War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1824.md) · Two-Hand Two-Handed Axe · req 18
+- [Ship Schedule](https://gblaku.github.io/wow-forever-kb/ai/item/9250.md) · Non-equippable Quest · req 40
+- [Shipment of Boots](https://gblaku.github.io/wow-forever-kb/ai/item/5076.md) · Non-equippable Quest · req -
+- [Shipment of Iron](https://gblaku.github.io/wow-forever-kb/ai/item/3564.md) · Non-equippable Quest · req -
+- [Shipment of Stranglethorn Lumber](https://gblaku.github.io/wow-forever-kb/ai/item/216491.md) · Non-equippable Other · req -
+- [Shipment to Farholde Keep](https://gblaku.github.io/wow-forever-kb/ai/item/266891.md) · Non-equippable Quest · req -
+- [Shipment to Galvan](https://gblaku.github.io/wow-forever-kb/ai/item/10738.md) · Non-equippable Quest · req -
+- [Shipment to Nethergarde](https://gblaku.github.io/wow-forever-kb/ai/item/6178.md) · Non-equippable Quest · req -
+- [Shipping Label](https://gblaku.github.io/wow-forever-kb/ai/item/280179.md) · Non-equippable Quest · req 10
+- [Shipping Label](https://gblaku.github.io/wow-forever-kb/ai/item/280180.md) · Non-equippable Quest · req 10
+- [Shipwreck Cache Key](https://gblaku.github.io/wow-forever-kb/ai/item/208007.md) · Non-equippable Key · req -
+- [Shipwright's Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/282286.md) · Bag Reagent Bag · req -
+- [Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/223323.md) · Shirt Miscellaneous · req -
+- [Shiver Blade](https://gblaku.github.io/wow-forever-kb/ai/item/5182.md) · Two-Hand Two-Handed Sword · req 15
+- [Shivery Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/18693.md) · Hands Cloth · req 57
+- [Shivsprocket's Shiv](https://gblaku.github.io/wow-forever-kb/ai/item/22379.md) · Main Hand Dagger · req -
+- [Shizzle's Drizzle Blocker](https://gblaku.github.io/wow-forever-kb/ai/item/11915.md) · Shield Shield · req -
+- [Shizzle's Muzzle](https://gblaku.github.io/wow-forever-kb/ai/item/11916.md) · Shoulder Leather · req -
+- [Shizzle's Nozzle Wiper](https://gblaku.github.io/wow-forever-kb/ai/item/11917.md) · Wrist Cloth · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,180 @@
+# Item names starting with SCH
+
+Name · slot/type · required level
+
+- [Schematic: Accurate Scope](https://gblaku.github.io/wow-forever-kb/ai/item/13310.md) · Non-equippable Engineering · req -
+- [Schematic: Arcane Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/16055.md) · Non-equippable Engineering · req -
+- [Schematic: Arcanite Dragonling](https://gblaku.github.io/wow-forever-kb/ai/item/16054.md) · Non-equippable Engineering · req -
+- [Schematic: Bent Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/280326.md) · Non-equippable Engineering · req 1
+- [Schematic: Biznicks 247x128 Accurascope](https://gblaku.github.io/wow-forever-kb/ai/item/18290.md) · Non-equippable Engineering · req -
+- [Schematic: Bloodvine Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/20000.md) · Non-equippable Engineering · req -
+- [Schematic: Bloodvine Lens](https://gblaku.github.io/wow-forever-kb/ai/item/20001.md) · Non-equippable Engineering · req -
+- [Schematic: Blue Firework](https://gblaku.github.io/wow-forever-kb/ai/item/18649.md) · Non-equippable Engineering · req -
+- [Schematic: Blue Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21730.md) · Non-equippable Engineering · req -
+- [Schematic: Bright-Eye Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/10601.md) · Non-equippable Engineering · req -
+- [Schematic: Catseye Ultra Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/10603.md) · Non-equippable Engineering · req -
+- [Schematic: Centaur Banner Deployment Device](https://gblaku.github.io/wow-forever-kb/ai/item/269901.md) · Non-equippable Engineering · req -
+- [Schematic: Clanking Cord](https://gblaku.github.io/wow-forever-kb/ai/item/280323.md) · Non-equippable Engineering · req 1
+- [Schematic: Cluster Launcher](https://gblaku.github.io/wow-forever-kb/ai/item/21737.md) · Non-equippable Engineering · req -
+- [Schematic: Compact Critter Carrier](https://gblaku.github.io/wow-forever-kb/ai/item/264217.md) · Non-equippable Engineering · req -
+- [Schematic: Core Marksman Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/18292.md) · Non-equippable Engineering · req -
+- [Schematic: Craftsman's Monocle](https://gblaku.github.io/wow-forever-kb/ai/item/4415.md) · Non-equippable Engineering · req -
+- [Schematic: Creepy Censor Sensors](https://gblaku.github.io/wow-forever-kb/ai/item/236872.md) · Non-equippable Engineering · req -
+- [Schematic: Dark Iron Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/16049.md) · Non-equippable Engineering · req -
+- [Schematic: Dark Iron Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/16048.md) · Non-equippable Engineering · req -
+- [Schematic: Deadly Scope](https://gblaku.github.io/wow-forever-kb/ai/item/10602.md) · Non-equippable Engineering · req -
+- [Schematic: Deepdive Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/10607.md) · Non-equippable Engineering · req -
+- [Schematic: Delicate Arcanite Converter](https://gblaku.github.io/wow-forever-kb/ai/item/16050.md) · Non-equippable Engineering · req -
+- [Schematic: Dented Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/280328.md) · Non-equippable Engineering · req 1
+- [Schematic: Dimensional Transporter: Mt. Hyjal](https://gblaku.github.io/wow-forever-kb/ai/item/264233.md) · Non-equippable Engineering · req -
+- [Schematic: Discombobulator Ray](https://gblaku.github.io/wow-forever-kb/ai/item/4413.md) · Non-equippable Engineering · req -
+- [Schematic: Emergency Field Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/264216.md) · Non-equippable Engineering · req -
+- [Schematic: Enormous Tranquilizer Dart](https://gblaku.github.io/wow-forever-kb/ai/item/251748.md) · Non-equippable Engineering · req 1
+- [Schematic: EZ and SAF Field Transporter: Mt. Hyjal](https://gblaku.github.io/wow-forever-kb/ai/item/264231.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Bronze Mortar](https://gblaku.github.io/wow-forever-kb/ai/item/264212.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Copper Bomb XL](https://gblaku.github.io/wow-forever-kb/ai/item/264205.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Dark Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/264227.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Dynamite](https://gblaku.github.io/wow-forever-kb/ai/item/6716.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Dynamite II](https://gblaku.github.io/wow-forever-kb/ai/item/18650.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Field Transporter: Gadgetzan](https://gblaku.github.io/wow-forever-kb/ai/item/264229.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Fireproof Fuse](https://gblaku.github.io/wow-forever-kb/ai/item/264211.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Grenade](https://gblaku.github.io/wow-forever-kb/ai/item/264213.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Magnetic Displacer](https://gblaku.github.io/wow-forever-kb/ai/item/264239.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Mana Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/264228.md) · Non-equippable Engineering · req -
+- [Schematic: Ez-Thro Radiation Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/215432.md) · Non-equippable Blacksmithing · req -
+- [Schematic: EZ-Thro Shell](https://gblaku.github.io/wow-forever-kb/ai/item/264225.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Thorium Grenade](https://gblaku.github.io/wow-forever-kb/ai/item/264226.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Tru-Trigger](https://gblaku.github.io/wow-forever-kb/ai/item/264218.md) · Non-equippable Engineering · req -
+- [Schematic: EZ-Thro Wrap](https://gblaku.github.io/wow-forever-kb/ai/item/264204.md) · Non-equippable Engineering · req -
+- [Schematic: Field Repair Bot 74A](https://gblaku.github.io/wow-forever-kb/ai/item/18235.md) · Non-equippable Engineering · req -
+- [Schematic: Firework Launcher](https://gblaku.github.io/wow-forever-kb/ai/item/21738.md) · Non-equippable Engineering · req -
+- [Schematic: Flame Deflector](https://gblaku.github.io/wow-forever-kb/ai/item/4411.md) · Non-equippable Engineering · req -
+- [Schematic: Flash Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/6672.md) · Non-equippable Engineering · req -
+- [Schematic: Flawless Arcanite Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/16056.md) · Non-equippable Engineering · req -
+- [Schematic: Floppy Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/280325.md) · Non-equippable Engineering · req 1
+- [Schematic: Force Reactive Disk](https://gblaku.github.io/wow-forever-kb/ai/item/18291.md) · Non-equippable Engineering · req -
+- [Schematic: G.R.R.-Nade](https://gblaku.github.io/wow-forever-kb/ai/item/251749.md) · Non-equippable Engineering · req 1
+- [Schematic: Gizmo Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/280322.md) · Non-equippable Engineering · req 1
+- [Schematic: Gnomish Alarm-O-Bot](https://gblaku.github.io/wow-forever-kb/ai/item/18654.md) · Non-equippable Engineering · req -
+- [Schematic: Gnomish Army Knife](https://gblaku.github.io/wow-forever-kb/ai/item/264221.md) · Non-equippable Engineering · req -
+- [Schematic: Gnomish Cloaking Device](https://gblaku.github.io/wow-forever-kb/ai/item/7742.md) · Non-equippable Engineering · req -
+- [Schematic: Gnomish Poultryizer](https://gblaku.github.io/wow-forever-kb/ai/item/264234.md) · Non-equippable Engineering · req -
+- [Schematic: Gnomish Universal Remote](https://gblaku.github.io/wow-forever-kb/ai/item/7560.md) · Non-equippable Engineering · req -
+- [Schematic: Gnomish Weather Machine](https://gblaku.github.io/wow-forever-kb/ai/item/264236.md) · Non-equippable Engineering · req -
+- [Schematic: Goblin Jumper Cables](https://gblaku.github.io/wow-forever-kb/ai/item/7561.md) · Non-equippable Engineering · req -
+- [Schematic: Goblin Jumper Cables XL](https://gblaku.github.io/wow-forever-kb/ai/item/18653.md) · Non-equippable Engineering · req -
+- [Schematic: Goblin Land Mine](https://gblaku.github.io/wow-forever-kb/ai/item/4416.md) · Non-equippable Engineering · req -
+- [Schematic: Goblin Mining Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/221336.md) · Non-equippable Engineering · req -
+- [Schematic: Goblin Rocket Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7192.md) · Non-equippable Engineering · req -
+- [Schematic: Green Firework](https://gblaku.github.io/wow-forever-kb/ai/item/18648.md) · Non-equippable Engineering · req -
+- [Schematic: Green Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21731.md) · Non-equippable Engineering · req -
+- [Schematic: Gyrofreeze Ice Reflector](https://gblaku.github.io/wow-forever-kb/ai/item/18652.md) · Non-equippable Engineering · req -
+- [Schematic: Harvester Override Signalcaster](https://gblaku.github.io/wow-forever-kb/ai/item/277470.md) · Non-equippable Engineering · req -
+- [Schematic: High-Yield Radiation Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/215431.md) · Non-equippable Blacksmithing · req -
+- [Schematic: Hoof-Shaped Foot Pedal](https://gblaku.github.io/wow-forever-kb/ai/item/269903.md) · Non-equippable Engineering · req -
+- [Schematic: Hyper Deluxe Sniper Rifle Mk XVII](https://gblaku.github.io/wow-forever-kb/ai/item/279322.md) · Non-equippable Engineering · req -
+- [Schematic: Hyper-Radiant Flame Reflector](https://gblaku.github.io/wow-forever-kb/ai/item/18657.md) · Non-equippable Engineering · req -
+- [Schematic: Hyperconductive Goldwrap](https://gblaku.github.io/wow-forever-kb/ai/item/215156.md) · Non-equippable Engineering · req -
+- [Schematic: Ice Deflector](https://gblaku.github.io/wow-forever-kb/ai/item/13308.md) · Non-equippable Engineering · req -
+- [Schematic: Large Blue Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21727.md) · Non-equippable Engineering · req -
+- [Schematic: Large Blue Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21733.md) · Non-equippable Engineering · req -
+- [Schematic: Large Green Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21728.md) · Non-equippable Engineering · req -
+- [Schematic: Large Green Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21734.md) · Non-equippable Engineering · req -
+- [Schematic: Large Purple Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/286079.md) · Non-equippable Engineering · req -
+- [Schematic: Large Purple Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/286085.md) · Non-equippable Engineering · req -
+- [Schematic: Large Red Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21729.md) · Non-equippable Engineering · req -
+- [Schematic: Large Red Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21735.md) · Non-equippable Engineering · req -
+- [Schematic: Large Seaforium Charge](https://gblaku.github.io/wow-forever-kb/ai/item/4417.md) · Non-equippable Engineering · req -
+- [Schematic: Large White Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/286080.md) · Non-equippable Engineering · req -
+- [Schematic: Large White Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/286086.md) · Non-equippable Engineering · req -
+- [Schematic: Large Yellow Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/286081.md) · Non-equippable Engineering · req -
+- [Schematic: Large Yellow Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/286087.md) · Non-equippable Engineering · req -
+- [Schematic: Lifelike Mechanical Toad](https://gblaku.github.io/wow-forever-kb/ai/item/16044.md) · Non-equippable Engineering · req -
+- [Schematic: Lil' Smoky](https://gblaku.github.io/wow-forever-kb/ai/item/11827.md) · Non-equippable Engineering · req -
+- [Schematic: Loot-A-Rang](https://gblaku.github.io/wow-forever-kb/ai/item/264222.md) · Non-equippable Engineering · req -
+- [Schematic: Lovingly Crafted Boomstick](https://gblaku.github.io/wow-forever-kb/ai/item/13309.md) · Non-equippable Engineering · req -
+- [Schematic: Major Recombobulator](https://gblaku.github.io/wow-forever-kb/ai/item/18655.md) · Non-equippable Engineering · req -
+- [Schematic: Master Engineer's Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/16053.md) · Non-equippable Engineering · req -
+- [Schematic: Masterwork Target Dummy](https://gblaku.github.io/wow-forever-kb/ai/item/16046.md) · Non-equippable Engineering · req -
+- [Schematic: Mechanical Dragonling](https://gblaku.github.io/wow-forever-kb/ai/item/13311.md) · Non-equippable Engineering · req -
+- [Schematic: Mechanical Squirrel](https://gblaku.github.io/wow-forever-kb/ai/item/4408.md) · Non-equippable Engineering · req -
+- [Schematic: Minor Recombobulator](https://gblaku.github.io/wow-forever-kb/ai/item/14639.md) · Non-equippable Engineering · req -
+- [Schematic: Mithril Heavy-bore Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/10604.md) · Non-equippable Engineering · req -
+- [Schematic: Mithril Mechanical Dragonling](https://gblaku.github.io/wow-forever-kb/ai/item/10609.md) · Non-equippable Engineering · req -
+- [Schematic: Moongazer's Lens](https://gblaku.github.io/wow-forever-kb/ai/item/266135.md) · Non-equippable Engineering · req 1
+- [Schematic: Moonsight Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/4412.md) · Non-equippable Engineering · req -
+- [Schematic: No Slip SAF-T Padding](https://gblaku.github.io/wow-forever-kb/ai/item/264206.md) · Non-equippable Engineering · req -
+- [Schematic: Parachute Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/10606.md) · Non-equippable Engineering · req -
+- [Schematic: Pet Bombling](https://gblaku.github.io/wow-forever-kb/ai/item/11828.md) · Non-equippable Engineering · req -
+- [Schematic: Polished Truesilver Gears](https://gblaku.github.io/wow-forever-kb/ai/item/215429.md) · Non-equippable Blacksmithing · req -
+- [Schematic: Pop-Up Shrub](https://gblaku.github.io/wow-forever-kb/ai/item/239222.md) · Non-equippable Engineering · req 1
+- [Schematic: Portable Bronze Mortar](https://gblaku.github.io/wow-forever-kb/ai/item/4414.md) · Non-equippable Engineering · req -
+- [Schematic: Powerful Seaforium Charge](https://gblaku.github.io/wow-forever-kb/ai/item/18656.md) · Non-equippable Engineering · req -
+- [Schematic: Purple Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/286082.md) · Non-equippable Engineering · req -
+- [Schematic: Red Firework](https://gblaku.github.io/wow-forever-kb/ai/item/18647.md) · Non-equippable Engineering · req -
+- [Schematic: Red Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21732.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Bell](https://gblaku.github.io/wow-forever-kb/ai/item/264209.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/264215.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Bronze Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/264207.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Casing](https://gblaku.github.io/wow-forever-kb/ai/item/264214.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Clever Dynamite](https://gblaku.github.io/wow-forever-kb/ai/item/264224.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Copper Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/264203.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Disposable Parachute](https://gblaku.github.io/wow-forever-kb/ai/item/264220.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Dynamite](https://gblaku.github.io/wow-forever-kb/ai/item/264202.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Emergency Ripper: Everlook](https://gblaku.github.io/wow-forever-kb/ai/item/264230.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Jumbo Dynamite](https://gblaku.github.io/wow-forever-kb/ai/item/264208.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Nitro Boosts](https://gblaku.github.io/wow-forever-kb/ai/item/264238.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Tabs](https://gblaku.github.io/wow-forever-kb/ai/item/264201.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Teleport](https://gblaku.github.io/wow-forever-kb/ai/item/264240.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Tube](https://gblaku.github.io/wow-forever-kb/ai/item/264223.md) · Non-equippable Engineering · req -
+- [Schematic: SAF-T Ultra Precision Scope](https://gblaku.github.io/wow-forever-kb/ai/item/279321.md) · Non-equippable Engineering · req -
+- [Schematic: Satchel of Bronze Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/285286.md) · Non-equippable Engineering · req 1
+- [Schematic: Satchel of Copper Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/285285.md) · Non-equippable Engineering · req 1
+- [Schematic: Satchel of Dark Iron Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/285288.md) · Non-equippable Engineering · req 1
+- [Schematic: Satchel of Iron Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/285287.md) · Non-equippable Engineering · req 1
+- [Schematic: Semisafe Transporter: New Avalon](https://gblaku.github.io/wow-forever-kb/ai/item/238789.md) · Non-equippable Engineering · req 1
+- [Schematic: Serrated Strap](https://gblaku.github.io/wow-forever-kb/ai/item/280324.md) · Non-equippable Engineering · req 1
+- [Schematic: Shadow Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/4410.md) · Non-equippable Engineering · req -
+- [Schematic: Shafety Sheep](https://gblaku.github.io/wow-forever-kb/ai/item/264210.md) · Non-equippable Engineering · req -
+- [Schematic: Shredder Autosalvage Unit](https://gblaku.github.io/wow-forever-kb/ai/item/210178.md) · Non-equippable Engineering · req -
+- [Schematic: Sludge Suppressor](https://gblaku.github.io/wow-forever-kb/ai/item/251747.md) · Non-equippable Engineering · req 1
+- [Schematic: Small Blue Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21724.md) · Non-equippable Engineering · req -
+- [Schematic: Small Green Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21725.md) · Non-equippable Engineering · req -
+- [Schematic: Small Purple Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/286076.md) · Non-equippable Engineering · req -
+- [Schematic: Small Red Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/21726.md) · Non-equippable Engineering · req -
+- [Schematic: Small Seaforium Charge](https://gblaku.github.io/wow-forever-kb/ai/item/4409.md) · Non-equippable Engineering · req -
+- [Schematic: Small White Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/286077.md) · Non-equippable Engineering · req -
+- [Schematic: Small Yellow Rocket](https://gblaku.github.io/wow-forever-kb/ai/item/286078.md) · Non-equippable Engineering · req -
+- [Schematic: Snake Burst Firework](https://gblaku.github.io/wow-forever-kb/ai/item/19027.md) · Non-equippable Engineering · req -
+- [Schematic: Sniper Scope](https://gblaku.github.io/wow-forever-kb/ai/item/10608.md) · Non-equippable Engineering · req -
+- [Schematic: Snowmaster 9000](https://gblaku.github.io/wow-forever-kb/ai/item/17720.md) · Non-equippable Engineering · req -
+- [Schematic: Soul Vessel](https://gblaku.github.io/wow-forever-kb/ai/item/212230.md) · Non-equippable Engineering · req -
+- [Schematic: Spellpower Goggles Xtreme](https://gblaku.github.io/wow-forever-kb/ai/item/10605.md) · Non-equippable Engineering · req -
+- [Schematic: Spellpower Goggles Xtreme Plus](https://gblaku.github.io/wow-forever-kb/ai/item/16045.md) · Non-equippable Engineering · req -
+- [Schematic: Stealthman 52](https://gblaku.github.io/wow-forever-kb/ai/item/264237.md) · Non-equippable Engineering · req -
+- [Schematic: Steam Tonk Controller](https://gblaku.github.io/wow-forever-kb/ai/item/22729.md) · Non-equippable Engineering · req -
+- [Schematic: Stuckbutton Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/280327.md) · Non-equippable Engineering · req 1
+- [Schematic: Swiftfeather Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/274389.md) · Non-equippable Engineering · req 1
+- [Schematic: Swiftstrike Shot](https://gblaku.github.io/wow-forever-kb/ai/item/274390.md) · Non-equippable Engineering · req 1
+- [Schematic: Thorium Grenade](https://gblaku.github.io/wow-forever-kb/ai/item/16041.md) · Non-equippable Engineering · req -
+- [Schematic: Thorium Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/16043.md) · Non-equippable Engineering · req -
+- [Schematic: Thorium Shells](https://gblaku.github.io/wow-forever-kb/ai/item/16051.md) · Non-equippable Engineering · req -
+- [Schematic: Thorium Tube](https://gblaku.github.io/wow-forever-kb/ai/item/16047.md) · Non-equippable Engineering · req -
+- [Schematic: Thorium Widget](https://gblaku.github.io/wow-forever-kb/ai/item/16042.md) · Non-equippable Engineering · req -
+- [Schematic: Tru-Trigger Frag Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/264219.md) · Non-equippable Engineering · req -
+- [Schematic: Truesilver Transformer](https://gblaku.github.io/wow-forever-kb/ai/item/18651.md) · Non-equippable Engineering · req -
+- [Schematic: Ultra-Flash Shadow Reflector](https://gblaku.github.io/wow-forever-kb/ai/item/18658.md) · Non-equippable Engineering · req -
+- [Schematic: Ultralight Goblin Glider](https://gblaku.github.io/wow-forever-kb/ai/item/264235.md) · Non-equippable Engineering · req -
+- [Schematic: Ultrasafe Rechargeable Battery](https://gblaku.github.io/wow-forever-kb/ai/item/264232.md) · Non-equippable Engineering · req -
+- [Schematic: Unsanctified Grenade](https://gblaku.github.io/wow-forever-kb/ai/item/284870.md) · Non-equippable Engineering · req -
+- [Schematic: Voice Amplification Modulator](https://gblaku.github.io/wow-forever-kb/ai/item/16052.md) · Non-equippable Engineering · req -
+- [Schematic: Whimsical Waistwrap](https://gblaku.github.io/wow-forever-kb/ai/item/280321.md) · Non-equippable Engineering · req 1
+- [Schematic: Whirling Truesilver Gearwall](https://gblaku.github.io/wow-forever-kb/ai/item/215153.md) · Non-equippable Blacksmithing · req -
+- [Schematic: White Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/286083.md) · Non-equippable Engineering · req -
+- [Schematic: World Enlarger](https://gblaku.github.io/wow-forever-kb/ai/item/18661.md) · Non-equippable Engineering · req -
+- [Schematic: Yellow Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/286084.md) · Non-equippable Engineering · req -
+- [Scholarly Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/277203.md) · Neck Miscellaneous · req -
+- [Scholarly Robes](https://gblaku.github.io/wow-forever-kb/ai/item/2034.md) · Chest Cloth · req 20
+- [Scholomance Ritual Candle](https://gblaku.github.io/wow-forever-kb/ai/item/266140.md) · Non-equippable Other · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

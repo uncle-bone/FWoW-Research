@@ -1,0 +1,69 @@
+# Item names starting with SEN
+
+Name · slot/type · required level
+
+- [Sending Sigil](https://gblaku.github.io/wow-forever-kb/ai/item/227451.md) · Non-equippable Junk · req 1
+- [Senggin Root](https://gblaku.github.io/wow-forever-kb/ai/item/3448.md) · Non-equippable Food & Drink · req -
+- [Senior Designer's Pantaloons](https://gblaku.github.io/wow-forever-kb/ai/item/11841.md) · Legs Cloth · req 50
+- [Senior Sergeant's Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/15200.md) · Neck Miscellaneous · req 30
+- [Senior Sergeant's Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/16335.md) · Neck Miscellaneous · req 58
+- [Senior Sergeant's Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/18428.md) · Neck Miscellaneous · req 45
+- [Senir's Report](https://gblaku.github.io/wow-forever-kb/ai/item/2628.md) · Non-equippable Quest · req -
+- [Sentinel Advanced Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/19152.md) · Non-equippable Other · req -
+- [Sentinel Basic Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/19150.md) · Non-equippable Other · req -
+- [Sentinel Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7444.md) · Feet Leather · req 32
+- [Sentinel Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7447.md) · Wrist Leather · req 31
+- [Sentinel Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/7439.md) · Chest Leather · req 35
+- [Sentinel Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/7463.md) · Shield Shield · req 33
+- [Sentinel Cap](https://gblaku.github.io/wow-forever-kb/ai/item/7441.md) · Head Leather · req 33
+- [Sentinel Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7446.md) · Back Cloth · req 31
+- [Sentinel Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/7448.md) · Waist Leather · req 31
+- [Sentinel Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7443.md) · Hands Leather · req 32
+- [Sentinel Musket](https://gblaku.github.io/wow-forever-kb/ai/item/4026.md) · Ranged Gun · req 38
+- [Sentinel Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7445.md) · Shoulder Leather · req 33
+- [Sentinel Standard Care Package](https://gblaku.github.io/wow-forever-kb/ai/item/19151.md) · Non-equippable Other · req -
+- [Sentinel Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/7440.md) · Legs Leather · req 34
+- [Sentinel's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/250557.md) · Waist Mail · req 30
+- [Sentinel's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/19546.md) · One-Hand Dagger · req 58
+- [Sentinel's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/19547.md) · One-Hand Dagger · req 48
+- [Sentinel's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/19548.md) · One-Hand Dagger · req 38
+- [Sentinel's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/19549.md) · One-Hand Dagger · req 28
+- [Sentinel's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/20443.md) · One-Hand Dagger · req 18
+- [Sentinel's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250547.md) · Feet Plate · req 40
+- [Sentinel's Card](https://gblaku.github.io/wow-forever-kb/ai/item/22140.md) · Non-equippable Holiday · req -
+- [Sentinel's Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/22748.md) · Legs Mail · req 60
+- [Sentinel's Gauntlet](https://gblaku.github.io/wow-forever-kb/ai/item/250567.md) · Hands Mail · req 35
+- [Sentinel's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/250552.md) · Hands Plate · req 50
+- [Sentinel's Guard](https://gblaku.github.io/wow-forever-kb/ai/item/9664.md) · Head Plate · req -
+- [Sentinel's Lamellar Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/22753.md) · Legs Plate · req 60
+- [Sentinel's Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/22749.md) · Legs Leather · req 60
+- [Sentinel's Libram](https://gblaku.github.io/wow-forever-kb/ai/item/272434.md) · Relic Libram · req 60
+- [Sentinel's Lizardhide Pants](https://gblaku.github.io/wow-forever-kb/ai/item/22750.md) · Legs Leather · req 60
+- [Sentinel's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/19538.md) · Neck Miscellaneous · req 58
+- [Sentinel's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/19539.md) · Neck Miscellaneous · req 48
+- [Sentinel's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/19540.md) · Neck Miscellaneous · req 38
+- [Sentinel's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/19541.md) · Neck Miscellaneous · req 28
+- [Sentinel's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/20444.md) · Neck Miscellaneous · req 18
+- [Sentinel's Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/250577.md) · Shoulder Plate · req 42
+- [Sentinel's Plate](https://gblaku.github.io/wow-forever-kb/ai/item/260181.md) · Chest Plate · req -
+- [Sentinel's Plate Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/22672.md) · Legs Plate · req 60
+- [Sentinel's Plate Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/22751.md) · Legs Plate · req 60
+- [Sentinel's Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/250562.md) · Feet Plate · req 47
+- [Sentinel's Sight](https://gblaku.github.io/wow-forever-kb/ai/item/273771.md) · Non-equippable Quest · req -
+- [Sentinel's Silk Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/22752.md) · Legs Cloth · req 60
+- [Sentinel's Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/250572.md) · Waist Plate · req 50
+- [Sentinel's Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/250582.md) · Wrist Plate · req 45
+- [Sentry Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/3743.md) · Shield Shield · req -
+- [Sentry Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/2059.md) · Back Cloth · req 19
+- [Sentry's Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/15532.md) · Wrist Mail · req 21
+- [Sentry's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/15526.md) · Back Cloth · req 19
+- [Sentry's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15527.md) · Hands Mail · req 22
+- [Sentry's Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/15533.md) · Head Mail · req 26
+- [Sentry's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15529.md) · Legs Mail · req 24
+- [Sentry's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/15528.md) · Waist Mail · req 21
+- [Sentry's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15530.md) · Shield Shield · req 26
+- [Sentry's Shoulderguards](https://gblaku.github.io/wow-forever-kb/ai/item/15531.md) · Shoulder Mail · req 25
+- [Sentry's Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/15525.md) · Feet Mail · req 23
+- [Sentry's Surcoat](https://gblaku.github.io/wow-forever-kb/ai/item/15524.md) · Chest Mail · req 26
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

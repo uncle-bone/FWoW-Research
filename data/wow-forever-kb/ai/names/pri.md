@@ -1,0 +1,113 @@
+# Item names starting with PRI
+
+Name · slot/type · required level
+
+- [Prickly Pear Fruit](https://gblaku.github.io/wow-forever-kb/ai/item/275718.md) · Non-equippable Quest · req -
+- [Prickly Pinecone](https://gblaku.github.io/wow-forever-kb/ai/item/273304.md) · Non-equippable Quest · req -
+- [Prideclaw Hide Armor](https://gblaku.github.io/wow-forever-kb/ai/item/257879.md) · Chest Leather · req -
+- [Prideclaw Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/252670.md) · Non-equippable Quest · req -
+- [Pridelord Armor](https://gblaku.github.io/wow-forever-kb/ai/item/14670.md) · Chest Leather · req 54
+- [Pridelord Bands](https://gblaku.github.io/wow-forever-kb/ai/item/14672.md) · Wrist Leather · req 48
+- [Pridelord Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14671.md) · Feet Leather · req 51
+- [Pridelord Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14673.md) · Back Cloth · req 47
+- [Pridelord Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/14674.md) · Waist Leather · req 50
+- [Pridelord Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14675.md) · Hands Leather · req 51
+- [Pridelord Halo](https://gblaku.github.io/wow-forever-kb/ai/item/14676.md) · Head Leather · req 53
+- [Pridelord Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14677.md) · Legs Leather · req 53
+- [Pridelord Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/14678.md) · Shoulder Leather · req 52
+- [Pridemail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/12105.md) · Legs Mail · req -
+- [Pridewing Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/5808.md) · Non-equippable Quest · req -
+- [Priest's Mace](https://gblaku.github.io/wow-forever-kb/ai/item/2075.md) · Main Hand One-Handed Mace · req 7
+- [Primal Bands](https://gblaku.github.io/wow-forever-kb/ai/item/15005.md) · Wrist Leather · req 4
+- [Primal Bat Leather](https://gblaku.github.io/wow-forever-kb/ai/item/19767.md) · Non-equippable Leather · req -
+- [Primal Batskin Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/19687.md) · Wrist Leather · req 60
+- [Primal Batskin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/19686.md) · Hands Leather · req 60
+- [Primal Batskin Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/19685.md) · Chest Leather · req 60
+- [Primal Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15003.md) · Waist Leather · req 3
+- [Primal Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15004.md) · Feet Leather · req 4
+- [Primal Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/15006.md) · Shield Shield · req 4
+- [Primal Cape](https://gblaku.github.io/wow-forever-kb/ai/item/15007.md) · Back Cloth · req 3
+- [Primal Hakkari Aegis](https://gblaku.github.io/wow-forever-kb/ai/item/19724.md) · Non-equippable Quest · req -
+- [Primal Hakkari Armsplint](https://gblaku.github.io/wow-forever-kb/ai/item/19717.md) · Non-equippable Quest · req -
+- [Primal Hakkari Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/19716.md) · Non-equippable Quest · req -
+- [Primal Hakkari Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/19719.md) · Non-equippable Quest · req -
+- [Primal Hakkari Idol](https://gblaku.github.io/wow-forever-kb/ai/item/22637.md) · Non-equippable Junk · req 58
+- [Primal Hakkari Kossack](https://gblaku.github.io/wow-forever-kb/ai/item/19723.md) · Non-equippable Quest · req -
+- [Primal Hakkari Sash](https://gblaku.github.io/wow-forever-kb/ai/item/19720.md) · Non-equippable Quest · req -
+- [Primal Hakkari Shawl](https://gblaku.github.io/wow-forever-kb/ai/item/19721.md) · Non-equippable Quest · req -
+- [Primal Hakkari Stanchion](https://gblaku.github.io/wow-forever-kb/ai/item/19718.md) · Non-equippable Quest · req -
+- [Primal Hakkari Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/19722.md) · Non-equippable Quest · req -
+- [Primal Insight](https://gblaku.github.io/wow-forever-kb/ai/item/211534.md) · Non-equippable Other · req 1
+- [Primal Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15009.md) · Legs Leather · req 6
+- [Primal Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/15008.md) · Hands Leather · req 5
+- [Primal Tiger Leather](https://gblaku.github.io/wow-forever-kb/ai/item/19768.md) · Non-equippable Leather · req -
+- [Primal Wraps](https://gblaku.github.io/wow-forever-kb/ai/item/15010.md) · Chest Leather · req 6
+- [Primalist's Band](https://gblaku.github.io/wow-forever-kb/ai/item/19920.md) · Finger Miscellaneous · req 60
+- [Primalist's Linked Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/19401.md) · Legs Mail · req 60
+- [Primalist's Linked Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/19393.md) · Waist Mail · req 60
+- [Primalist's Seal](https://gblaku.github.io/wow-forever-kb/ai/item/19863.md) · Finger Miscellaneous · req 60
+- [Primed Musket](https://gblaku.github.io/wow-forever-kb/ai/item/13825.md) · Ranged Gun · req 52
+- [Primitive Bow](https://gblaku.github.io/wow-forever-kb/ai/item/12449.md) · Ranged Bow · req -
+- [Primitive Club](https://gblaku.github.io/wow-forever-kb/ai/item/4924.md) · Main Hand One-Handed Mace · req -
+- [Primitive Drawing](https://gblaku.github.io/wow-forever-kb/ai/item/211269.md) · Non-equippable Quest · req 26
+- [Primitive Fishing Pole](https://gblaku.github.io/wow-forever-kb/ai/item/276203.md) · Two-Hand Polearm · req 40
+- [Primitive Hand Blade](https://gblaku.github.io/wow-forever-kb/ai/item/4925.md) · One-Hand Dagger · req -
+- [Primitive Hatchet](https://gblaku.github.io/wow-forever-kb/ai/item/4923.md) · Main Hand One-Handed Axe · req -
+- [Primitive Key](https://gblaku.github.io/wow-forever-kb/ai/item/277957.md) · Non-equippable Quest · req -
+- [Primitive Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/153.md) · Legs Leather · req 1
+- [Primitive Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/6135.md) · Legs Leather · req 1
+- [Primitive Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/154.md) · Shirt Miscellaneous · req -
+- [Primitive Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/6134.md) · Shirt Miscellaneous · req -
+- [Primitive Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6128.md) · Chest Cloth · req 1
+- [Primitive Rock Tool](https://gblaku.github.io/wow-forever-kb/ai/item/5367.md) · Non-equippable Junk · req -
+- [Primitive Walking Stick](https://gblaku.github.io/wow-forever-kb/ai/item/5778.md) · Two-Hand Staff · req -
+- [Prince Magni Bronzebeard's Silver Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286275.md) · Non-equippable Junk · req -
+- [Princess Theradras' Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/17766.md) · Two-Hand Two-Handed Mace · req 49
+- [Prismatic Band](https://gblaku.github.io/wow-forever-kb/ai/item/12017.md) · Finger Miscellaneous · req 60
+- [Prismatic Basilisk Scale](https://gblaku.github.io/wow-forever-kb/ai/item/4092.md) · Non-equippable Junk · req -
+- [Prismatic Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/12048.md) · Neck Miscellaneous · req 60
+- [Prismatic Punch Card](https://gblaku.github.io/wow-forever-kb/ai/item/9316.md) · Non-equippable Quest · req -
+- [Prismatic Shell](https://gblaku.github.io/wow-forever-kb/ai/item/23250.md) · Non-equippable Junk · req -
+- [Prismcharm](https://gblaku.github.io/wow-forever-kb/ai/item/15867.md) · Trinket Miscellaneous · req -
+- [Prismscale Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/11194.md) · Chest Mail · req -
+- [Prismstone Ring](https://gblaku.github.io/wow-forever-kb/ai/item/5743.md) · Finger Miscellaneous · req 35
+- [Prison Cell Key](https://gblaku.github.io/wow-forever-kb/ai/item/11140.md) · Non-equippable Key · req -
+- [Prison Shank](https://gblaku.github.io/wow-forever-kb/ai/item/2941.md) · One-Hand Dagger · req 21
+- [Pristine Black Diamond](https://gblaku.github.io/wow-forever-kb/ai/item/18335.md) · Non-equippable Quest · req -
+- [Pristine Boots](https://gblaku.github.io/wow-forever-kb/ai/item/253889.md) · Feet Cloth · req 12
+- [Pristine Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253949.md) · Head Cloth · req 20
+- [Pristine Crawler Leg](https://gblaku.github.io/wow-forever-kb/ai/item/5938.md) · Non-equippable Quest · req -
+- [Pristine Crimson Scale](https://gblaku.github.io/wow-forever-kb/ai/item/279385.md) · Non-equippable Quest · req -
+- [Pristine Enchanted South Seas Kelp](https://gblaku.github.io/wow-forever-kb/ai/item/19613.md) · Neck Miscellaneous · req -
+- [Pristine Fel-Slime Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/268990.md) · Non-equippable Quest · req -
+- [Pristine Fel-Slime Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/274414.md) · Non-equippable Quest · req -
+- [Pristine G-7 C.O.R.E. Processor](https://gblaku.github.io/wow-forever-kb/ai/item/213735.md) · Non-equippable Quest · req -
+- [Pristine Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/253913.md) · Hands Cloth · req 15
+- [Pristine Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253961.md) · Chest Cloth · req 22
+- [Pristine Hide](https://gblaku.github.io/wow-forever-kb/ai/item/249428.md) · Non-equippable Leather · req -
+- [Pristine Hide of the Beast](https://gblaku.github.io/wow-forever-kb/ai/item/12731.md) · Non-equippable Quest · req -
+- [Pristine Leather](https://gblaku.github.io/wow-forever-kb/ai/item/249427.md) · Non-equippable Leather · req -
+- [Pristine Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253987.md) · Legs Cloth · req 25
+- [Pristine Leopard Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/267414.md) · Non-equippable Quest · req -
+- [Pristine Mattock](https://gblaku.github.io/wow-forever-kb/ai/item/278404.md) · Non-equippable Quest · req -
+- [Pristine Owlbeast Quill](https://gblaku.github.io/wow-forever-kb/ai/item/221359.md) · Non-equippable Quest · req -
+- [Pristine Peach](https://gblaku.github.io/wow-forever-kb/ai/item/260624.md) · Non-equippable Food & Drink · req 35
+- [Pristine Pesterhide Pelt](https://gblaku.github.io/wow-forever-kb/ai/item/279472.md) · Non-equippable Quest · req -
+- [Pristine Raptor Skull](https://gblaku.github.io/wow-forever-kb/ai/item/4588.md) · Non-equippable Junk · req -
+- [Pristine Sash](https://gblaku.github.io/wow-forever-kb/ai/item/253925.md) · Waist Cloth · req 17
+- [Pristine Scale](https://gblaku.github.io/wow-forever-kb/ai/item/249429.md) · Non-equippable Leather · req -
+- [Pristine Scorpid Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/252606.md) · Legs Mail · req 56
+- [Pristine Shriekling Feather](https://gblaku.github.io/wow-forever-kb/ai/item/265140.md) · Non-equippable Quest · req -
+- [Pristine Spider Silk](https://gblaku.github.io/wow-forever-kb/ai/item/7267.md) · Non-equippable Quest · req -
+- [Pristine Tigress Fang](https://gblaku.github.io/wow-forever-kb/ai/item/3839.md) · Non-equippable Quest · req -
+- [Pristine Trogg Heart](https://gblaku.github.io/wow-forever-kb/ai/item/208158.md) · Non-equippable Junk · req -
+- [Pristine Yeti Hide](https://gblaku.github.io/wow-forever-kb/ai/item/18969.md) · Non-equippable Quest · req 40
+- [Pristine Yeti Horn](https://gblaku.github.io/wow-forever-kb/ai/item/12367.md) · Non-equippable Quest · req -
+- [Private's Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/15196.md) · Tabard Miscellaneous · req -
+- [Private's Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/272694.md) · Tabard Miscellaneous · req -
+- [Privateer Musket](https://gblaku.github.io/wow-forever-kb/ai/item/5309.md) · Ranged Gun · req -
+- [Privateer's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/6179.md) · Back Cloth · req 14
+- [Privateer's Ornate Pistol](https://gblaku.github.io/wow-forever-kb/ai/item/202256.md) · Ranged Gun · req -
+- [Prized Lion Hide](https://gblaku.github.io/wow-forever-kb/ai/item/266888.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

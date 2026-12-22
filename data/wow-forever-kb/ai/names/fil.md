@@ -1,0 +1,60 @@
+# Item names starting with FIL
+
+Name · slot/type · required level
+
+- [Filet o' Flank](https://gblaku.github.io/wow-forever-kb/ai/item/238638.md) · Non-equippable Food & Drink · req 55
+- [Filet of Redgill](https://gblaku.github.io/wow-forever-kb/ai/item/13930.md) · Non-equippable Food & Drink · req 35
+- [Filigreed Flame Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253979.md) · Head Cloth · req 25
+- [Filigreed Flame Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253905.md) · Chest Cloth · req 15
+- [Filigreed Flame Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253941.md) · Legs Cloth · req 20
+- [Filigreed Pearly Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253983.md) · Head Cloth · req 25
+- [Filigreed Pearly Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253909.md) · Chest Cloth · req 15
+- [Filigreed Pearly Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253945.md) · Legs Cloth · req 20
+- [Filigreed Pristine Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253975.md) · Head Cloth · req 25
+- [Filigreed Pristine Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253901.md) · Chest Cloth · req 15
+- [Filigreed Pristine Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253937.md) · Legs Cloth · req 20
+- [Filigreed Shadow Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253981.md) · Head Cloth · req 25
+- [Filigreed Shadow Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253907.md) · Chest Cloth · req 15
+- [Filigreed Shadow Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253943.md) · Legs Cloth · req 20
+- [Filigreed Shining Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253985.md) · Head Cloth · req 25
+- [Filigreed Shining Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253911.md) · Chest Cloth · req 15
+- [Filigreed Shining Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253947.md) · Legs Cloth · req 20
+- [Filigreed Silky Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/253977.md) · Head Cloth · req 25
+- [Filigreed Silky Gown](https://gblaku.github.io/wow-forever-kb/ai/item/253903.md) · Chest Cloth · req 15
+- [Filigreed Silky Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/253939.md) · Legs Cloth · req 20
+- [Filled Amethyst Phial](https://gblaku.github.io/wow-forever-kb/ai/item/18151.md) · Non-equippable Quest · req -
+- [Filled Blue Waterskin](https://gblaku.github.io/wow-forever-kb/ai/item/7770.md) · Non-equippable Quest · req 1
+- [Filled Brown Waterskin](https://gblaku.github.io/wow-forever-kb/ai/item/7769.md) · Non-equippable Quest · req 1
+- [Filled Cerulean Vial](https://gblaku.github.io/wow-forever-kb/ai/item/17696.md) · Non-equippable Quest · req -
+- [Filled Cleansing Bowl](https://gblaku.github.io/wow-forever-kb/ai/item/12347.md) · Non-equippable Quest · req -
+- [Filled Cliffspring Falls Sampler](https://gblaku.github.io/wow-forever-kb/ai/item/15845.md) · Non-equippable Quest · req -
+- [Filled Containment Coffer](https://gblaku.github.io/wow-forever-kb/ai/item/7292.md) · Non-equippable Quest · req -
+- [Filled Crystal Catalyst](https://gblaku.github.io/wow-forever-kb/ai/item/266426.md) · Non-equippable Quest · req -
+- [Filled Crystal Phial](https://gblaku.github.io/wow-forever-kb/ai/item/5184.md) · Non-equippable Quest · req -
+- [Filled Cursed Ooze Jar](https://gblaku.github.io/wow-forever-kb/ai/item/11947.md) · Non-equippable Quest · req -
+- [Filled Dalson's Tears Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/13191.md) · Non-equippable Quest · req -
+- [Filled Dreadmist Peak Sampler](https://gblaku.github.io/wow-forever-kb/ai/item/15843.md) · Non-equippable Quest · req -
+- [Filled Egg of Hakkar](https://gblaku.github.io/wow-forever-kb/ai/item/10662.md) · Non-equippable Quest · req -
+- [Filled Etched Phial](https://gblaku.github.io/wow-forever-kb/ai/item/5868.md) · Non-equippable Quest · req -
+- [Filled Felstone Field Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/13190.md) · Non-equippable Quest · req -
+- [Filled Festive Mug](https://gblaku.github.io/wow-forever-kb/ai/item/21170.md) · Off Hand Junk · req -
+- [Filled Festive Mug](https://gblaku.github.io/wow-forever-kb/ai/item/21171.md) · Non-equippable Junk · req -
+- [Filled Flasket](https://gblaku.github.io/wow-forever-kb/ai/item/12567.md) · Non-equippable Quest · req -
+- [Filled Freshwater Phial](https://gblaku.github.io/wow-forever-kb/ai/item/281228.md) · Non-equippable Quest · req -
+- [Filled Gahrron's Withering Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/13193.md) · Non-equippable Quest · req -
+- [Filled Hyjal Waterskin](https://gblaku.github.io/wow-forever-kb/ai/item/263030.md) · Non-equippable Quest · req 1
+- [Filled Jade Phial](https://gblaku.github.io/wow-forever-kb/ai/item/5639.md) · Non-equippable Quest · req -
+- [Filled Pure Sample Jar](https://gblaku.github.io/wow-forever-kb/ai/item/11954.md) · Non-equippable Quest · req -
+- [Filled Red Waterskin](https://gblaku.github.io/wow-forever-kb/ai/item/7771.md) · Non-equippable Quest · req 1
+- [Filled Soul Gem](https://gblaku.github.io/wow-forever-kb/ai/item/3913.md) · Non-equippable Quest · req -
+- [Filled Tainted Ooze Jar](https://gblaku.github.io/wow-forever-kb/ai/item/11949.md) · Non-equippable Quest · req -
+- [Filled Tourmaline Phial](https://gblaku.github.io/wow-forever-kb/ai/item/5645.md) · Non-equippable Quest · req -
+- [Filled Vessel](https://gblaku.github.io/wow-forever-kb/ai/item/5188.md) · Non-equippable Quest · req -
+- [Filled Vial Labeled #1](https://gblaku.github.io/wow-forever-kb/ai/item/10691.md) · Non-equippable Quest · req -
+- [Filled Vial Labeled #2](https://gblaku.github.io/wow-forever-kb/ai/item/10692.md) · Non-equippable Quest · req -
+- [Filled Vial Labeled #3](https://gblaku.github.io/wow-forever-kb/ai/item/10693.md) · Non-equippable Quest · req -
+- [Filled Vial Labeled #4](https://gblaku.github.io/wow-forever-kb/ai/item/10694.md) · Non-equippable Quest · req -
+- [Filled Writhing Haunt Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/13192.md) · Non-equippable Quest · req -
+- [Fillet of Frenzy](https://gblaku.github.io/wow-forever-kb/ai/item/5476.md) · Non-equippable Food & Drink · req 5
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

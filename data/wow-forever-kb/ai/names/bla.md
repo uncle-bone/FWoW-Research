@@ -1,0 +1,188 @@
+# Item names starting with BLA
+
+Name · slot/type · required level
+
+- [Black Amnesty](https://gblaku.github.io/wow-forever-kb/ai/item/19166.md) · One-Hand Dagger · req 60
+- [Black Ash Robe](https://gblaku.github.io/wow-forever-kb/ai/item/19399.md) · Chest Cloth · req 60
+- [Black Bark Wristbands](https://gblaku.github.io/wow-forever-kb/ai/item/20626.md) · Wrist Cloth · req 60
+- [Black Battlestrider](https://gblaku.github.io/wow-forever-kb/ai/item/18243.md) · Non-equippable Mount · req 40
+- [Black Bear Hide Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2069.md) · Chest Leather · req 7
+- [Black Blood of the Tormented](https://gblaku.github.io/wow-forever-kb/ai/item/11752.md) · Non-equippable Quest · req -
+- [Black Brood Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/19373.md) · Shoulder Mail · req 60
+- [Black Claw Stout](https://gblaku.github.io/wow-forever-kb/ai/item/2788.md) · Non-equippable Quest · req -
+- [Black Cord](https://gblaku.github.io/wow-forever-kb/ai/item/254043.md) · Waist Cloth · req 40
+- [Black Crystal Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/20647.md) · Main Hand Dagger · req -
+- [Black Diamond](https://gblaku.github.io/wow-forever-kb/ai/item/11754.md) · Non-equippable Quest · req -
+- [Black Dragonflight Molt](https://gblaku.github.io/wow-forever-kb/ai/item/10575.md) · Non-equippable Junk · req -
+- [Black Dragonscale](https://gblaku.github.io/wow-forever-kb/ai/item/15416.md) · Non-equippable Leather · req -
+- [Black Dragonscale Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16984.md) · Feet Mail · req 56
+- [Black Dragonscale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15050.md) · Chest Mail · req 53
+- [Black Dragonscale Helm](https://gblaku.github.io/wow-forever-kb/ai/item/252605.md) · Head Mail · req 56
+- [Black Dragonscale Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15052.md) · Legs Mail · req 57
+- [Black Dragonscale Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15051.md) · Shoulder Mail · req 55
+- [Black Dragonspawn Eye](https://gblaku.github.io/wow-forever-kb/ai/item/16786.md) · Non-equippable Quest · req -
+- [Black Drake's Heart](https://gblaku.github.io/wow-forever-kb/ai/item/4612.md) · Non-equippable Quest · req -
+- [Black Duskwood Staff](https://gblaku.github.io/wow-forever-kb/ai/item/937.md) · Two-Hand Staff · req 33
+- [Black Dye](https://gblaku.github.io/wow-forever-kb/ai/item/2325.md) · Non-equippable Other · req -
+- [Black Feather Quill](https://gblaku.github.io/wow-forever-kb/ai/item/3406.md) · Non-equippable Quest · req -
+- [Black Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/254101.md) · Hands Cloth · req 50
+- [Black Grasp of the Destroyer](https://gblaku.github.io/wow-forever-kb/ai/item/22194.md) · Hands Mail · req 60
+- [Black Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/254027.md) · Hands Cloth · req 35
+- [Black Husk Shield](https://gblaku.github.io/wow-forever-kb/ai/item/4444.md) · Shield Shield · req 19
+- [Black Kingsnake](https://gblaku.github.io/wow-forever-kb/ai/item/10360.md) · Non-equippable Pet · req -
+- [Black Leather D02 Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3541.md) · Feet Leather · req 1
+- [Black Leather D02 Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3545.md) · Wrist Leather · req 1
+- [Black Leather D02 Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/3537.md) · Chest Leather · req 1
+- [Black Lodestone](https://gblaku.github.io/wow-forever-kb/ai/item/18629.md) · Non-equippable Quest · req -
+- [Black Lotus](https://gblaku.github.io/wow-forever-kb/ai/item/13468.md) · Non-equippable Herb · req -
+- [Black Mageweave Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10026.md) · Feet Cloth · req 41
+- [Black Mageweave Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10003.md) · Hands Cloth · req 38
+- [Black Mageweave Headband](https://gblaku.github.io/wow-forever-kb/ai/item/10024.md) · Head Cloth · req 41
+- [Black Mageweave Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/9999.md) · Legs Cloth · req 36
+- [Black Mageweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/10001.md) · Chest Cloth · req 37
+- [Black Mageweave Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/10027.md) · Shoulder Cloth · req 41
+- [Black Mageweave Vest](https://gblaku.github.io/wow-forever-kb/ai/item/9998.md) · Chest Cloth · req 36
+- [Black Malice](https://gblaku.github.io/wow-forever-kb/ai/item/3194.md) · Two-Hand Two-Handed Mace · req 16
+- [Black Menace](https://gblaku.github.io/wow-forever-kb/ai/item/6831.md) · One-Hand Dagger · req -
+- [Black Metal Axe](https://gblaku.github.io/wow-forever-kb/ai/item/885.md) · Main Hand One-Handed Axe · req 19
+- [Black Metal Greatsword](https://gblaku.github.io/wow-forever-kb/ai/item/2014.md) · Two-Hand Two-Handed Sword · req 24
+- [Black Metal Greatsword](https://gblaku.github.io/wow-forever-kb/ai/item/7677.md) · Two-Hand Two-Handed Sword · req 24
+- [Black Metal Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/886.md) · Main Hand One-Handed Sword · req 21
+- [Black Metal War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/2015.md) · Two-Hand Two-Handed Axe · req 23
+- [Black Moro'gai Gem](https://gblaku.github.io/wow-forever-kb/ai/item/18157.md) · Non-equippable Quest · req -
+- [Black Night Elf Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/3522.md) · Chest Mail · req 1
+- [Black Night Elf Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3526.md) · Hands Mail · req 1
+- [Black Night Elf Helm](https://gblaku.github.io/wow-forever-kb/ai/item/3529.md) · Head Mail · req 1
+- [Black Ogre Kickers](https://gblaku.github.io/wow-forever-kb/ai/item/1678.md) · Feet Mail · req 32
+- [Black Pearl](https://gblaku.github.io/wow-forever-kb/ai/item/7971.md) · Non-equippable Other · req -
+- [Black Pearl Ring](https://gblaku.github.io/wow-forever-kb/ai/item/6332.md) · Finger Miscellaneous · req 17
+- [Black Qiraji Resonating Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/21176.md) · Non-equippable Junk · req 60
+- [Black Ram](https://gblaku.github.io/wow-forever-kb/ai/item/13328.md) · Non-equippable Mount · req 60
+- [Black Rose](https://gblaku.github.io/wow-forever-kb/ai/item/3420.md) · Held In Off-hand Miscellaneous · req -
+- [Black Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/254113.md) · Feet Cloth · req 50
+- [Black Silk Pack](https://gblaku.github.io/wow-forever-kb/ai/item/5765.md) · Bag Bag · req -
+- [Black Skeletal Horse](https://gblaku.github.io/wow-forever-kb/ai/item/276063.md) · Non-equippable Mount · req 40
+- [Black Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254007.md) · Feet Cloth · req 30
+- [Black Stallion Bridle](https://gblaku.github.io/wow-forever-kb/ai/item/2411.md) · Non-equippable Mount · req 40
+- [Black Steel Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/22205.md) · Wrist Plate · req 52
+- [Black Stone](https://gblaku.github.io/wow-forever-kb/ai/item/21223.md) · Non-equippable Junk · req -
+- [Black Swashbuckler's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/4336.md) · Shirt Miscellaneous · req -
+- [Black Tome](https://gblaku.github.io/wow-forever-kb/ai/item/276561.md) · Non-equippable Quest · req -
+- [Black Tuxedo](https://gblaku.github.io/wow-forever-kb/ai/item/6834.md) · Chest Cloth · req -
+- [Black Tuxedo Pants](https://gblaku.github.io/wow-forever-kb/ai/item/6835.md) · Legs Cosmetic · req -
+- [Black Velvet Robes](https://gblaku.github.io/wow-forever-kb/ai/item/2800.md) · Chest Cloth · req 21
+- [Black Vitriol](https://gblaku.github.io/wow-forever-kb/ai/item/9262.md) · Non-equippable Other · req -
+- [Black Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254087.md) · Waist Cloth · req 47
+- [Black War Kodo](https://gblaku.github.io/wow-forever-kb/ai/item/18247.md) · Non-equippable Mount · req 40
+- [Black War Ram](https://gblaku.github.io/wow-forever-kb/ai/item/18244.md) · Non-equippable Mount · req 40
+- [Black War Steed Bridle](https://gblaku.github.io/wow-forever-kb/ai/item/18241.md) · Non-equippable Mount · req 40
+- [Black Water Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/4511.md) · Main Hand One-Handed Mace · req -
+- [Black Whelp Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6092.md) · Feet Leather · req -
+- [Black Whelp Boots](https://gblaku.github.io/wow-forever-kb/ai/item/270094.md) · Feet Leather · req -
+- [Black Whelp Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7283.md) · Back Cloth · req 15
+- [Black Whelp Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1302.md) · Hands Leather · req -
+- [Black Whelp Scale](https://gblaku.github.io/wow-forever-kb/ai/item/7286.md) · Non-equippable Leather · req -
+- [Black Whelp Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/252424.md) · Feet Leather · req 10
+- [Black Whelp Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/20575.md) · Chest Leather · req 15
+- [Black Widow Band](https://gblaku.github.io/wow-forever-kb/ai/item/6199.md) · Finger Miscellaneous · req 19
+- [Black Wolf Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3230.md) · Wrist Leather · req 21
+- [Blackblade of Shahram](https://gblaku.github.io/wow-forever-kb/ai/item/12592.md) · Two-Hand Two-Handed Sword · req 58
+- [Blackbone Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5239.md) · Ranged Wand · req 41
+- [Blackcrow](https://gblaku.github.io/wow-forever-kb/ai/item/12651.md) · Ranged Crossbow · req 54
+- [Blackened Defias Armor](https://gblaku.github.io/wow-forever-kb/ai/item/10399.md) · Chest Leather · req 19
+- [Blackened Defias Belt](https://gblaku.github.io/wow-forever-kb/ai/item/10403.md) · Waist Leather · req 17
+- [Blackened Defias Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10402.md) · Feet Leather · req 13
+- [Blackened Defias Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10401.md) · Hands Leather · req 13
+- [Blackened Defias Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10400.md) · Legs Leather · req 13
+- [Blackened Iron Shield](https://gblaku.github.io/wow-forever-kb/ai/item/5919.md) · Non-equippable Quest · req -
+- [Blackened Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/6058.md) · Waist Leather · req -
+- [Blackened Skull](https://gblaku.github.io/wow-forever-kb/ai/item/3163.md) · Non-equippable Quest · req -
+- [Blackfang](https://gblaku.github.io/wow-forever-kb/ai/item/2236.md) · One-Hand Dagger · req 20
+- [Blackfathom Sharpening Stone](https://gblaku.github.io/wow-forever-kb/ai/item/211845.md) · Non-equippable Other · req -
+- [Blackflame Cape](https://gblaku.github.io/wow-forever-kb/ai/item/13109.md) · Back Cloth · req 44
+- [Blackforge Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6426.md) · Wrist Mail · req 38
+- [Blackforge Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/4082.md) · Chest Mail · req 42
+- [Blackforge Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/4069.md) · Shield Shield · req 42
+- [Blackforge Cape](https://gblaku.github.io/wow-forever-kb/ai/item/6424.md) · Back Cloth · req 37
+- [Blackforge Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/4080.md) · Head Mail · req 40
+- [Blackforge Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/4083.md) · Hands Mail · req 39
+- [Blackforge Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/6425.md) · Waist Mail · req 39
+- [Blackforge Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/6423.md) · Feet Mail · req 40
+- [Blackforge Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4081.md) · Legs Mail · req 40
+- [Blackforge Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4084.md) · Legs Mail · req 41
+- [Blackforge Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/4733.md) · Shoulder Mail · req 41
+- [Blackfury](https://gblaku.github.io/wow-forever-kb/ai/item/19167.md) · Two-Hand Polearm · req 60
+- [Blackguard](https://gblaku.github.io/wow-forever-kb/ai/item/19168.md) · One-Hand One-Handed Sword · req 60
+- [Blackhand Doomsaw](https://gblaku.github.io/wow-forever-kb/ai/item/12583.md) · Two-Hand Polearm · req 58
+- [Blackhand's Breadth](https://gblaku.github.io/wow-forever-kb/ai/item/13965.md) · Trinket Miscellaneous · req -
+- [Blackhand's Command](https://gblaku.github.io/wow-forever-kb/ai/item/18987.md) · Non-equippable Quest · req 55
+- [Blacklash's Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/4615.md) · Non-equippable Quest · req -
+- [Blacklight Bracer](https://gblaku.github.io/wow-forever-kb/ai/item/19135.md) · Wrist Cloth · req 60
+- [Blackmaw Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/273050.md) · Non-equippable Junk · req -
+- [Blackmaw Ritual Totem](https://gblaku.github.io/wow-forever-kb/ai/item/276893.md) · Non-equippable Quest · req 1
+- [Blackmetal Cape](https://gblaku.github.io/wow-forever-kb/ai/item/9512.md) · Back Cloth · req 41
+- [Blackmist Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/12966.md) · Wrist Leather · req 58
+- [Blackmouth Oil](https://gblaku.github.io/wow-forever-kb/ai/item/6370.md) · Non-equippable Other · req -
+- [Blackrat's Note](https://gblaku.github.io/wow-forever-kb/ai/item/208205.md) · Non-equippable Junk · req 1
+- [Blackrock Boots](https://gblaku.github.io/wow-forever-kb/ai/item/1446.md) · Feet Mail · req 14
+- [Blackrock Bracer](https://gblaku.github.io/wow-forever-kb/ai/item/22138.md) · Non-equippable Quest · req -
+- [Blackrock Champion's Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1455.md) · Two-Hand Two-Handed Axe · req 19
+- [Blackrock Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/1448.md) · Hands Mail · req 15
+- [Blackrock Leycryst](https://gblaku.github.io/wow-forever-kb/ai/item/221319.md) · Non-equippable Other · req 1
+- [Blackrock Mace](https://gblaku.github.io/wow-forever-kb/ai/item/1296.md) · Main Hand One-Handed Mace · req 16
+- [Blackrock Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/11467.md) · Non-equippable Quest · req -
+- [Blackrock Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/1445.md) · Shoulder Mail · req 18
+- [Blackrock Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/280839.md) · Non-equippable Quest · req -
+- [Blackskull Shield](https://gblaku.github.io/wow-forever-kb/ai/item/1169.md) · Shield Shield · req 41
+- [Blacksmith Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/5956.md) · Main Hand Miscellaneous · req 1
+- [Blacksmithing Certification](https://gblaku.github.io/wow-forever-kb/ai/item/271622.md) · Non-equippable Other · req 1
+- [Blacksmithing Sign](https://gblaku.github.io/wow-forever-kb/ai/item/270878.md) · Non-equippable Other · req 1
+- [Blacksteel Bar](https://gblaku.github.io/wow-forever-kb/ai/item/3861.md) · Non-equippable Metal & Stone · req -
+- [Blackstone Ring](https://gblaku.github.io/wow-forever-kb/ai/item/17713.md) · Finger Miscellaneous · req 49
+- [Blackthorne Documents](https://gblaku.github.io/wow-forever-kb/ai/item/274725.md) · Non-equippable Quest · req -
+- [Blackthorne Intelligence](https://gblaku.github.io/wow-forever-kb/ai/item/273772.md) · Non-equippable Quest · req -
+- [Blackveil Cape](https://gblaku.github.io/wow-forever-kb/ai/item/11626.md) · Back Cloth · req 48
+- [Blackvenom Blade](https://gblaku.github.io/wow-forever-kb/ai/item/4446.md) · One-Hand Dagger · req 21
+- [Blackwater Cap](https://gblaku.github.io/wow-forever-kb/ai/item/270093.md) · Head Cloth · req -
+- [Blackwater Cutlass](https://gblaku.github.io/wow-forever-kb/ai/item/1951.md) · One-Hand One-Handed Sword · req 14
+- [Blackwater Scimitar](https://gblaku.github.io/wow-forever-kb/ai/item/270092.md) · One-Hand One-Handed Sword · req -
+- [Blackwater Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/4138.md) · Chest Mail · req -
+- [Blackwood Fruit Sample](https://gblaku.github.io/wow-forever-kb/ai/item/12341.md) · Non-equippable Quest · req -
+- [Blackwood Grain Sample](https://gblaku.github.io/wow-forever-kb/ai/item/12342.md) · Non-equippable Quest · req -
+- [Blackwood Nut Sample](https://gblaku.github.io/wow-forever-kb/ai/item/12343.md) · Non-equippable Quest · req -
+- [Blackwood Recurve Bow](https://gblaku.github.io/wow-forever-kb/ai/item/4763.md) · Ranged Bow · req 4
+- [Blackwood's Thigh](https://gblaku.github.io/wow-forever-kb/ai/item/23156.md) · Held In Off-hand Miscellaneous · req 57
+- [Blade of Bandarion](https://gblaku.github.io/wow-forever-kb/ai/item/281628.md) · One-Hand One-Handed Sword · req -
+- [Blade of Cunning](https://gblaku.github.io/wow-forever-kb/ai/item/7298.md) · One-Hand Dagger · req -
+- [Blade of Eternal Darkness](https://gblaku.github.io/wow-forever-kb/ai/item/17780.md) · Main Hand Dagger · req 49
+- [Blade of Eternal Justice](https://gblaku.github.io/wow-forever-kb/ai/item/21395.md) · Main Hand One-Handed Sword · req 60
+- [Blade of Hanna](https://gblaku.github.io/wow-forever-kb/ai/item/2801.md) · Two-Hand Two-Handed Sword · req 59
+- [Blade of House Perenolde](https://gblaku.github.io/wow-forever-kb/ai/item/275635.md) · Non-equippable Quest · req -
+- [Blade of Necromancy](https://gblaku.github.io/wow-forever-kb/ai/item/22332.md) · Main Hand One-Handed Sword · req 57
+- [Blade of Reckoning](https://gblaku.github.io/wow-forever-kb/ai/item/12061.md) · One-Hand One-Handed Sword · req -
+- [Blade of the Basilisk](https://gblaku.github.io/wow-forever-kb/ai/item/8223.md) · One-Hand One-Handed Sword · req 32
+- [Blade of the Magram Clan](https://gblaku.github.io/wow-forever-kb/ai/item/271796.md) · One-Hand One-Handed Sword · req 35
+- [Blade of the New Moon](https://gblaku.github.io/wow-forever-kb/ai/item/18372.md) · Main Hand Dagger · req 57
+- [Blade of the Titans](https://gblaku.github.io/wow-forever-kb/ai/item/13043.md) · Two-Hand Two-Handed Sword · req 44
+- [Blade of the Wretched](https://gblaku.github.io/wow-forever-kb/ai/item/10803.md) · Main Hand One-Handed Sword · req 49
+- [Blade of Vaulted Secrets](https://gblaku.github.io/wow-forever-kb/ai/item/21413.md) · Main Hand One-Handed Sword · req 60
+- [Bladebane Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/14550.md) · Wrist Leather · req 44
+- [Blademaster Hakama](https://gblaku.github.io/wow-forever-kb/ai/item/276340.md) · Legs Leather · req -
+- [Blademaster Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/12963.md) · Legs Leather · req 58
+- [Blademaster's Banner](https://gblaku.github.io/wow-forever-kb/ai/item/271425.md) · Non-equippable Quest · req -
+- [Bladewind](https://gblaku.github.io/wow-forever-kb/ai/item/276102.md) · Two-Hand Two-Handed Sword · req -
+- [Blanchard's Stout](https://gblaku.github.io/wow-forever-kb/ai/item/13046.md) · Two-Hand Two-Handed Mace · req 45
+- [Bland Bow of Steadiness](https://gblaku.github.io/wow-forever-kb/ai/item/20368.md) · Ranged Bow · req 60
+- [Bland Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/24071.md) · One-Hand Dagger · req -
+- [Blank Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/10648.md) · Non-equippable Other · req -
+- [Blasted Boar Lung](https://gblaku.github.io/wow-forever-kb/ai/item/8392.md) · Non-equippable Quest · req 1
+- [Blastershot Launcher](https://gblaku.github.io/wow-forever-kb/ai/item/17072.md) · Ranged Gun · req 60
+- [Blasthorn Bow](https://gblaku.github.io/wow-forever-kb/ai/item/15288.md) · Ranged Bow · req 56
+- [Blasting Hackbut](https://gblaku.github.io/wow-forever-kb/ai/item/6798.md) · Ranged Gun · req -
+- [Blazefury Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/17111.md) · Neck Miscellaneous · req 60
+- [Blazewind Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/11193.md) · Chest Leather · req -
+- [Blazing Emblem](https://gblaku.github.io/wow-forever-kb/ai/item/2802.md) · Trinket Miscellaneous · req 38
+- [Blazing Rapier](https://gblaku.github.io/wow-forever-kb/ai/item/12777.md) · One-Hand One-Handed Sword · req 51
+- [Blazing Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5212.md) · Ranged Wand · req 12
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

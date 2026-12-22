@@ -1,0 +1,64 @@
+# Item names starting with MAG
+
+Name · slot/type · required level
+
+- [Magatha's Note](https://gblaku.github.io/wow-forever-kb/ai/item/10678.md) · Non-equippable Quest · req 1
+- [Mage Dragon Robe](https://gblaku.github.io/wow-forever-kb/ai/item/4989.md) · Chest Cloth · req -
+- [Mage-tastic Gizmonitor](https://gblaku.github.io/wow-forever-kb/ai/item/7226.md) · Non-equippable Quest · req -
+- [Magebane Scion](https://gblaku.github.io/wow-forever-kb/ai/item/15857.md) · Held In Off-hand Miscellaneous · req -
+- [Mageblood Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/20007.md) · Non-equippable Elixirs · req 40
+- [Magefist Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/12977.md) · Hands Cloth · req 15
+- [Mageflame Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/13007.md) · Back Cloth · req 53
+- [Magenta Dye](https://gblaku.github.io/wow-forever-kb/ai/item/249430.md) · Non-equippable Other · req -
+- [Magenta Fungus Cap](https://gblaku.github.io/wow-forever-kb/ai/item/8047.md) · Non-equippable Quest · req -
+- [Mageroyal](https://gblaku.github.io/wow-forever-kb/ai/item/785.md) · Non-equippable Herb · req -
+- [Mageweave Bag](https://gblaku.github.io/wow-forever-kb/ai/item/10050.md) · Bag Bag · req -
+- [Mageweave Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/8544.md) · Non-equippable Bandages · req -
+- [Mageweave Cloth](https://gblaku.github.io/wow-forever-kb/ai/item/4338.md) · Non-equippable Cloth · req -
+- [Mageweave Moonthread](https://gblaku.github.io/wow-forever-kb/ai/item/268988.md) · Non-equippable Quest · req 1
+- [Mageweave Reagent Bag](https://gblaku.github.io/wow-forever-kb/ai/item/254035.md) · Bag Reagent Bag · req -
+- [Maggot Eye's Paw](https://gblaku.github.io/wow-forever-kb/ai/item/3635.md) · Non-equippable Quest · req -
+- [Maggran's Reserve Letter](https://gblaku.github.io/wow-forever-kb/ai/item/16189.md) · Non-equippable Quest · req -
+- [Magic Beans](https://gblaku.github.io/wow-forever-kb/ai/item/15688.md) · Non-equippable Quest · req -
+- [Magic Candle](https://gblaku.github.io/wow-forever-kb/ai/item/1399.md) · Non-equippable Other · req 1
+- [Magic Dust](https://gblaku.github.io/wow-forever-kb/ai/item/2091.md) · Non-equippable Other · req 10
+- [Magic Pumpkin Seeds](https://gblaku.github.io/wow-forever-kb/ai/item/209041.md) · Non-equippable Junk · req 1
+- [Magic Resistance Potion](https://gblaku.github.io/wow-forever-kb/ai/item/9036.md) · Non-equippable Potions · req 32
+- [Magical Book Binding](https://gblaku.github.io/wow-forever-kb/ai/item/21112.md) · Non-equippable Quest · req -
+- [Magical Ledger](https://gblaku.github.io/wow-forever-kb/ai/item/20949.md) · Non-equippable Quest · req 60
+- [Magically Sealed Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/18351.md) · Wrist Plate · req 56
+- [Magician Staff](https://gblaku.github.io/wow-forever-kb/ai/item/2077.md) · Two-Hand Staff · req 24
+- [Magician's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/12998.md) · Shoulder Cloth · req 20
+- [Magiskull Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/13107.md) · Wrist Cloth · req 57
+- [Magister's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16685.md) · Waist Cloth · req 53
+- [Magister's Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/16683.md) · Wrist Cloth · req 52
+- [Magister's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/16682.md) · Feet Cloth · req 54
+- [Magister's Crown](https://gblaku.github.io/wow-forever-kb/ai/item/16686.md) · Head Cloth · req 57
+- [Magister's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16684.md) · Hands Cloth · req 54
+- [Magister's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/16687.md) · Legs Cloth · req 56
+- [Magister's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/16689.md) · Shoulder Cloth · req 55
+- [Magister's Robes](https://gblaku.github.io/wow-forever-kb/ai/item/16688.md) · Chest Cloth · req 58
+- [Magistrate's Chain Hood](https://gblaku.github.io/wow-forever-kb/ai/item/277227.md) · Head Mail · req -
+- [Magistrate's Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/18726.md) · Wrist Leather · req 54
+- [Magma Core](https://gblaku.github.io/wow-forever-kb/ai/item/21938.md) · Non-equippable Quest · req -
+- [Magma Forged Band](https://gblaku.github.io/wow-forever-kb/ai/item/22255.md) · Finger Miscellaneous · req 52
+- [Magma or Lava?](https://gblaku.github.io/wow-forever-kb/ai/item/228133.md) · Non-equippable Reagent · req -
+- [Magma Tempered Boots](https://gblaku.github.io/wow-forever-kb/ai/item/18824.md) · Feet Plate · req 60
+- [Magmus Stone](https://gblaku.github.io/wow-forever-kb/ai/item/11935.md) · Held In Off-hand Miscellaneous · req 53
+- [Magnetic Scrap](https://gblaku.github.io/wow-forever-kb/ai/item/240846.md) · Non-equippable Quest · req 1
+- [Magni's Will](https://gblaku.github.io/wow-forever-kb/ai/item/12548.md) · Finger Miscellaneous · req -
+- [Magnificent Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15673.md) · Waist Mail · req 53
+- [Magnificent Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15668.md) · Wrist Mail · req 53
+- [Magnificent Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15669.md) · Chest Mail · req 57
+- [Magnificent Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15671.md) · Back Cloth · req 51
+- [Magnificent Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15672.md) · Hands Mail · req 55
+- [Magnificent Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/15674.md) · Feet Mail · req 55
+- [Magnificent Guard](https://gblaku.github.io/wow-forever-kb/ai/item/15675.md) · Shield Shield · req 57
+- [Magnificent Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/15670.md) · Head Mail · req 56
+- [Magnificent Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15676.md) · Legs Mail · req 56
+- [Magnificent Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15677.md) · Shoulder Mail · req 56
+- [Magnificent Trollshine](https://gblaku.github.io/wow-forever-kb/ai/item/232611.md) · Non-equippable Temporary · req 45
+- [Magus Long Staff](https://gblaku.github.io/wow-forever-kb/ai/item/15276.md) · Two-Hand Staff · req 53
+- [Magus Ring](https://gblaku.github.io/wow-forever-kb/ai/item/13283.md) · Finger Miscellaneous · req 54
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,66 @@
+# Item names starting with BON
+
+Name · slot/type · required level
+
+- [Bone Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/5940.md) · Shield Shield · req -
+- [Bone Dust](https://gblaku.github.io/wow-forever-kb/ai/item/13159.md) · Non-equippable Quest · req -
+- [Bone Fragments](https://gblaku.github.io/wow-forever-kb/ai/item/22526.md) · Non-equippable Quest · req -
+- [Bone Fragments](https://gblaku.github.io/wow-forever-kb/ai/item/268815.md) · Non-equippable Junk · req -
+- [Bone Golem Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/18686.md) · Shoulder Mail · req 57
+- [Bone Ring Helm](https://gblaku.github.io/wow-forever-kb/ai/item/14539.md) · Head Leather · req 57
+- [Bone Scarab](https://gblaku.github.io/wow-forever-kb/ai/item/20864.md) · Non-equippable Quest · req -
+- [Bone Slicing Hatchet](https://gblaku.github.io/wow-forever-kb/ai/item/18737.md) · One-Hand One-Handed Axe · req 57
+- [Bone-studded Leather](https://gblaku.github.io/wow-forever-kb/ai/item/3431.md) · Chest Leather · req -
+- [Bonebiter](https://gblaku.github.io/wow-forever-kb/ai/item/6830.md) · Two-Hand Two-Handed Axe · req -
+- [Bonebrace Hauberk](https://gblaku.github.io/wow-forever-kb/ai/item/14536.md) · Chest Mail · req 56
+- [Bonecaster Sash](https://gblaku.github.io/wow-forever-kb/ai/item/3320.md) · Waist Cloth · req 4
+- [Bonecaster's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14304.md) · Waist Cloth · req 50
+- [Bonecaster's Bindings](https://gblaku.github.io/wow-forever-kb/ai/item/14301.md) · Wrist Cloth · req 48
+- [Bonecaster's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14299.md) · Feet Cloth · req 49
+- [Bonecaster's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14300.md) · Back Cloth · req 47
+- [Bonecaster's Crown](https://gblaku.github.io/wow-forever-kb/ai/item/14307.md) · Head Cloth · req 54
+- [Bonecaster's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14302.md) · Hands Cloth · req 51
+- [Bonecaster's Sarong](https://gblaku.github.io/wow-forever-kb/ai/item/14305.md) · Legs Cloth · req 52
+- [Bonecaster's Shroud](https://gblaku.github.io/wow-forever-kb/ai/item/14303.md) · Chest Cloth · req 55
+- [Bonecaster's Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/14298.md) · Shoulder Cloth · req 51
+- [Bonecaster's Star](https://gblaku.github.io/wow-forever-kb/ai/item/15986.md) · Held In Off-hand Miscellaneous · req 55
+- [Bonecaster's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14306.md) · Chest Cloth · req 55
+- [Bonechewer](https://gblaku.github.io/wow-forever-kb/ai/item/13055.md) · Two-Hand Polearm · req 43
+- [Bonechill Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/14487.md) · One-Hand One-Handed Mace · req 57
+- [Boneclenched Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14525.md) · Hands Plate · req 57
+- [Bonecracker](https://gblaku.github.io/wow-forever-kb/ai/item/3440.md) · Two-Hand Two-Handed Mace · req -
+- [Bonecreeper Stylus](https://gblaku.github.io/wow-forever-kb/ai/item/13938.md) · Ranged Wand · req 57
+- [Bonecrusher](https://gblaku.github.io/wow-forever-kb/ai/item/18420.md) · Two-Hand Two-Handed Mace · req -
+- [Bonefingers](https://gblaku.github.io/wow-forever-kb/ai/item/10765.md) · Hands Leather · req 38
+- [Bonefist Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/4465.md) · Hands Mail · req 27
+- [Bonegrinding Pestle](https://gblaku.github.io/wow-forever-kb/ai/item/3570.md) · Main Hand One-Handed Mace · req -
+- [Bonegrip's Note](https://gblaku.github.io/wow-forever-kb/ai/item/4649.md) · Non-equippable Quest · req -
+- [Bonelink Armor](https://gblaku.github.io/wow-forever-kb/ai/item/15609.md) · Chest Mail · req 42
+- [Bonelink Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15613.md) · Waist Mail · req 37
+- [Bonelink Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15610.md) · Wrist Mail · req 38
+- [Bonelink Cape](https://gblaku.github.io/wow-forever-kb/ai/item/15611.md) · Back Cloth · req 38
+- [Bonelink Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/15617.md) · Shoulder Mail · req 40
+- [Bonelink Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15612.md) · Hands Mail · req 39
+- [Bonelink Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/15615.md) · Head Mail · req 41
+- [Bonelink Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/15616.md) · Legs Mail · req 41
+- [Bonelink Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/15614.md) · Feet Mail · req 40
+- [Bonelink Wall Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15618.md) · Shield Shield · req 42
+- [Bonereaver's Edge](https://gblaku.github.io/wow-forever-kb/ai/item/17076.md) · Two-Hand Two-Handed Sword · req 60
+- [Bones of Dazka Shadowsleep](https://gblaku.github.io/wow-forever-kb/ai/item/273292.md) · Non-equippable Quest · req -
+- [Bones of Frezzlie Popwhiz](https://gblaku.github.io/wow-forever-kb/ai/item/273290.md) · Non-equippable Quest · req -
+- [Bones of Tyaeha Darkoath](https://gblaku.github.io/wow-forever-kb/ai/item/273291.md) · Non-equippable Quest · req -
+- [Bonescraper](https://gblaku.github.io/wow-forever-kb/ai/item/13368.md) · One-Hand Dagger · req 57
+- [Bonescythe Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/22483.md) · Wrist Leather · req 60
+- [Bonescythe Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/22476.md) · Chest Leather · req 60
+- [Bonescythe Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/22481.md) · Hands Leather · req 60
+- [Bonescythe Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/22478.md) · Head Leather · req 60
+- [Bonescythe Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/22477.md) · Legs Leather · req 60
+- [Bonescythe Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/22479.md) · Shoulder Leather · req 60
+- [Bonescythe Ring](https://gblaku.github.io/wow-forever-kb/ai/item/23060.md) · Finger Miscellaneous · req 60
+- [Bonescythe Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/22480.md) · Feet Leather · req 60
+- [Bonescythe Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/22482.md) · Waist Leather · req 60
+- [Boneslasher](https://gblaku.github.io/wow-forever-kb/ai/item/10573.md) · Two-Hand Two-Handed Sword · req 32
+- [Bonesnapper](https://gblaku.github.io/wow-forever-kb/ai/item/13027.md) · Main Hand One-Handed Mace · req 48
+- [Bonespike Shoulder](https://gblaku.github.io/wow-forever-kb/ai/item/12588.md) · Shoulder Mail · req 58
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

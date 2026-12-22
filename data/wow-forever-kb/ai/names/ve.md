@@ -1,0 +1,112 @@
+# Item names starting with VE
+
+Name · slot/type · required level
+
+- [Veil of Eclipse](https://gblaku.github.io/wow-forever-kb/ai/item/23017.md) · Back Cloth · req 60
+- [Veildust Medicine Bag](https://gblaku.github.io/wow-forever-kb/ai/item/15866.md) · Held In Off-hand Miscellaneous · req -
+- [Veiled Grips](https://gblaku.github.io/wow-forever-kb/ai/item/4940.md) · Hands Leather · req -
+- [Vejrek's Head](https://gblaku.github.io/wow-forever-kb/ai/item/6799.md) · Non-equippable Quest · req -
+- [Vek'lor's Diadem](https://gblaku.github.io/wow-forever-kb/ai/item/20930.md) · Non-equippable Quest · req -
+- [Vek'lor's Gloves of Devastation](https://gblaku.github.io/wow-forever-kb/ai/item/21599.md) · Hands Mail · req 60
+- [Vek'nilash's Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/20926.md) · Non-equippable Quest · req -
+- [Velinde's Journal](https://gblaku.github.io/wow-forever-kb/ai/item/5520.md) · Non-equippable Quest · req -
+- [Velinde's Key](https://gblaku.github.io/wow-forever-kb/ai/item/5521.md) · Non-equippable Quest · req -
+- [Velvet of Kala'th's Horn](https://gblaku.github.io/wow-forever-kb/ai/item/268422.md) · Non-equippable Quest · req -
+- [Vendetta](https://gblaku.github.io/wow-forever-kb/ai/item/776.md) · One-Hand Dagger · req 26
+- [Vengeance](https://gblaku.github.io/wow-forever-kb/ai/item/273822.md) · One-Hand One-Handed Sword · req 1
+- [Venom Bottle](https://gblaku.github.io/wow-forever-kb/ai/item/9321.md) · Non-equippable Quest · req -
+- [Venom Fern Extract](https://gblaku.github.io/wow-forever-kb/ai/item/2634.md) · Non-equippable Quest · req -
+- [Venom Web Fang](https://gblaku.github.io/wow-forever-kb/ai/item/899.md) · One-Hand Dagger · req 14
+- [Venom-dripping Heart](https://gblaku.github.io/wow-forever-kb/ai/item/274162.md) · Non-equippable Quest · req -
+- [Venomhide Hatchling](https://gblaku.github.io/wow-forever-kb/ai/item/46362.md) · Non-equippable Quest · req -
+- [Venomous Journeys](https://gblaku.github.io/wow-forever-kb/ai/item/220350.md) · Non-equippable Reagent · req -
+- [Venomous Smoothie](https://gblaku.github.io/wow-forever-kb/ai/item/249871.md) · Non-equippable Food & Drink · req 1
+- [Venomous Totem](https://gblaku.github.io/wow-forever-kb/ai/item/19342.md) · Trinket Miscellaneous · req 60
+- [Venomshroud Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/14439.md) · Wrist Cloth · req 42
+- [Venomshroud Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14446.md) · Waist Cloth · req 43
+- [Venomshroud Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14438.md) · Feet Cloth · req 43
+- [Venomshroud Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14440.md) · Back Cloth · req 41
+- [Venomshroud Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14444.md) · Legs Cloth · req 47
+- [Venomshroud Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14443.md) · Shoulder Cloth · req 44
+- [Venomshroud Mask](https://gblaku.github.io/wow-forever-kb/ai/item/14441.md) · Head Cloth · req 45
+- [Venomshroud Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/14442.md) · Hands Cloth · req 44
+- [Venomshroud Orb](https://gblaku.github.io/wow-forever-kb/ai/item/15966.md) · Held In Off-hand Miscellaneous · req 49
+- [Venomshroud Silk Robes](https://gblaku.github.io/wow-forever-kb/ai/item/14445.md) · Chest Cloth · req 49
+- [Venomshroud Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14437.md) · Chest Cloth · req 49
+- [Venomspew Cord](https://gblaku.github.io/wow-forever-kb/ai/item/275605.md) · Waist Cloth · req 53
+- [Venomspew Footpads](https://gblaku.github.io/wow-forever-kb/ai/item/275606.md) · Feet Cloth · req 53
+- [Venomspew Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/275604.md) · Hands Cloth · req 53
+- [Venomspitter](https://gblaku.github.io/wow-forever-kb/ai/item/13183.md) · One-Hand One-Handed Mace · req 55
+- [Venomstrike](https://gblaku.github.io/wow-forever-kb/ai/item/6469.md) · Ranged Bow · req 19
+- [Venomtail Antidote](https://gblaku.github.io/wow-forever-kb/ai/item/4904.md) · Non-equippable Quest · req -
+- [Venomtail Poison Sac](https://gblaku.github.io/wow-forever-kb/ai/item/4886.md) · Non-equippable Quest · req -
+- [Venoxis's Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/22216.md) · Non-equippable Quest · req -
+- [Venture Co Disguise](https://gblaku.github.io/wow-forever-kb/ai/item/206159.md) · Non-equippable Quest · req 1
+- [Venture Co. Documents](https://gblaku.github.io/wow-forever-kb/ai/item/4834.md) · Non-equippable Quest · req -
+- [Venture Co. Engineering Plans](https://gblaku.github.io/wow-forever-kb/ai/item/5718.md) · Non-equippable Quest · req -
+- [Venture Co. Ledger](https://gblaku.github.io/wow-forever-kb/ai/item/7389.md) · Non-equippable Quest · req -
+- [Venture Co. Letters](https://gblaku.github.io/wow-forever-kb/ai/item/5717.md) · Non-equippable Quest · req -
+- [Venture Co. Work Order](https://gblaku.github.io/wow-forever-kb/ai/item/210187.md) · Non-equippable Junk · req 1
+- [Verdant Footpads](https://gblaku.github.io/wow-forever-kb/ai/item/13954.md) · Feet Leather · req 56
+- [Verdant Keeper's Aim](https://gblaku.github.io/wow-forever-kb/ai/item/17753.md) · Ranged Bow · req -
+- [Verdant Leaves](https://gblaku.github.io/wow-forever-kb/ai/item/247892.md) · Non-equippable Quest · req -
+- [Verdant Note](https://gblaku.github.io/wow-forever-kb/ai/item/9581.md) · Non-equippable Quest · req -
+- [Verdant Sea Turtle](https://gblaku.github.io/wow-forever-kb/ai/item/286724.md) · Non-equippable Mount · req 60
+- [Verdant Sigil](https://gblaku.github.io/wow-forever-kb/ai/item/9580.md) · Non-equippable Quest · req -
+- [Verek's Collar](https://gblaku.github.io/wow-forever-kb/ai/item/11755.md) · Neck Miscellaneous · req 51
+- [Verek's Leash](https://gblaku.github.io/wow-forever-kb/ai/item/22242.md) · Waist Mail · req 51
+- [Verger Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/274916.md) · Feet Mail · req -
+- [Verigan's Fist](https://gblaku.github.io/wow-forever-kb/ai/item/6953.md) · Two-Hand Two-Handed Mace · req -
+- [Verimonde's Last Resort](https://gblaku.github.io/wow-forever-kb/ai/item/22688.md) · Main Hand Dagger · req -
+- [Vermilion Band](https://gblaku.github.io/wow-forever-kb/ai/item/7466.md) · Finger Miscellaneous · req 32
+- [Vermilion Band](https://gblaku.github.io/wow-forever-kb/ai/item/11992.md) · Finger Miscellaneous · req 58
+- [Vermilion Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/7467.md) · Neck Miscellaneous · req 30
+- [Vermilion Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/12027.md) · Neck Miscellaneous · req 58
+- [Vermillion Idol](https://gblaku.github.io/wow-forever-kb/ai/item/20872.md) · Non-equippable Quest · req -
+- [Verna's Westfall Stew Recipe](https://gblaku.github.io/wow-forever-kb/ai/item/2832.md) · Non-equippable Quest · req -
+- [Verner's Note](https://gblaku.github.io/wow-forever-kb/ai/item/1283.md) · Non-equippable Quest · req -
+- [Verog's Head](https://gblaku.github.io/wow-forever-kb/ai/item/5023.md) · Non-equippable Quest · req -
+- [Versicolor Treat](https://gblaku.github.io/wow-forever-kb/ai/item/16167.md) · Non-equippable Food & Drink · req 5
+- [Vertically Composited Patch Hampler](https://gblaku.github.io/wow-forever-kb/ai/item/226698.md) · Non-equippable Quest · req -
+- [Very Berry Cream](https://gblaku.github.io/wow-forever-kb/ai/item/22238.md) · Non-equippable Other · req -
+- [Vessel of Dragon's Blood](https://gblaku.github.io/wow-forever-kb/ai/item/7867.md) · Non-equippable Quest · req -
+- [Vessel of Rebirth](https://gblaku.github.io/wow-forever-kb/ai/item/19016.md) · Non-equippable Quest · req 60
+- [Vessel of Tainted Blood](https://gblaku.github.io/wow-forever-kb/ai/item/19071.md) · Non-equippable Quest · req -
+- [Vessel Ward - Fel Ash Experimentation Notes](https://gblaku.github.io/wow-forever-kb/ai/item/273309.md) · Non-equippable Quest · req -
+- [Vest of Elements](https://gblaku.github.io/wow-forever-kb/ai/item/16666.md) · Chest Mail · req 58
+- [Vest of Swift Execution](https://gblaku.github.io/wow-forever-kb/ai/item/21680.md) · Chest Leather · req 60
+- [Vest of the Den Watcher](https://gblaku.github.io/wow-forever-kb/ai/item/21320.md) · Chest Mail · req -
+- [Vest of The Five Thunders](https://gblaku.github.io/wow-forever-kb/ai/item/22102.md) · Chest Mail · req -
+- [Vestments of the Atal'ai Prophet](https://gblaku.github.io/wow-forever-kb/ai/item/10806.md) · Chest Cloth · req 50
+- [Vestments of the Oracle](https://gblaku.github.io/wow-forever-kb/ai/item/21351.md) · Chest Cloth · req 60
+- [Vestments of the Shifting Sands](https://gblaku.github.io/wow-forever-kb/ai/item/21499.md) · Chest Cloth · req 60
+- [Veteran Adventurer's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/279174.md) · Waist Cosmetic · req 1
+- [Veteran Adventurer's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/279176.md) · Feet Cosmetic · req 1
+- [Veteran Adventurer's Bracer](https://gblaku.github.io/wow-forever-kb/ai/item/279177.md) · Wrist Cosmetic · req 1
+- [Veteran Adventurer's Chestpiece](https://gblaku.github.io/wow-forever-kb/ai/item/279173.md) · Chest Cosmetic · req 1
+- [Veteran Adventurer's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/279179.md) · Back Cosmetic · req 1
+- [Veteran Adventurer's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/279178.md) · Hands Cosmetic · req 1
+- [Veteran Adventurer's Hood](https://gblaku.github.io/wow-forever-kb/ai/item/279180.md) · Head Cosmetic · req 1
+- [Veteran Adventurer's Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/279175.md) · Legs Cosmetic · req 1
+- [Veteran Adventurer's Loyal Companion](https://gblaku.github.io/wow-forever-kb/ai/item/280611.md) · Non-equippable Mount · req 40
+- [Veteran Adventurer's Rucksack](https://gblaku.github.io/wow-forever-kb/ai/item/280623.md) · Back Cosmetic · req 1
+- [Veteran Adventurer's Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/279181.md) · Shoulder Cosmetic · req 1
+- [Veteran Armor](https://gblaku.github.io/wow-forever-kb/ai/item/2977.md) · Chest Mail · req 11
+- [Veteran Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2979.md) · Feet Mail · req 9
+- [Veteran Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3213.md) · Wrist Mail · req 8
+- [Veteran Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4677.md) · Back Cloth · req 7
+- [Veteran Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/4678.md) · Waist Mail · req 9
+- [Veteran Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2980.md) · Hands Mail · req 10
+- [Veteran Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/2978.md) · Legs Mail · req 10
+- [Veteran Shield](https://gblaku.github.io/wow-forever-kb/ai/item/3651.md) · Shield Shield · req 10
+- [Veteran's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/250503.md) · Feet Mail · req 17
+- [Veteran's Chain Belt](https://gblaku.github.io/wow-forever-kb/ai/item/250513.md) · Waist Mail · req 12
+- [Veteran's Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250498.md) · Head Mail · req 25
+- [Veteran's Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250493.md) · Legs Mail · req 20
+- [Veteran's Chain Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/250488.md) · Chest Mail · req 15
+- [Veteran's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/250508.md) · Hands Mail · req 15
+- [Veteran's Silvered Chain Helm](https://gblaku.github.io/wow-forever-kb/ai/item/250528.md) · Head Mail · req 20
+- [Veteran's Silvered Chain Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250523.md) · Legs Mail · req 25
+- [Veteran's Silvered Chain Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/250518.md) · Chest Mail · req 22
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -1,0 +1,65 @@
+# Item names starting with TI
+
+Name · slot/type · required level
+
+- [Ti'ik's Head](https://gblaku.github.io/wow-forever-kb/ai/item/279913.md) · Non-equippable Quest · req -
+- [Ti'ik's Tattered Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/281298.md) · Legs Cloth · req -
+- [Tiara of the Deep](https://gblaku.github.io/wow-forever-kb/ai/item/9234.md) · Non-equippable Quest · req -
+- [Tiara of the Oracle](https://gblaku.github.io/wow-forever-kb/ai/item/21348.md) · Head Cloth · req 60
+- [Ticking Present](https://gblaku.github.io/wow-forever-kb/ai/item/21327.md) · Non-equippable Junk · req 1
+- [Tidal Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/270076.md) · Wrist Leather · req -
+- [Tidal Charm](https://gblaku.github.io/wow-forever-kb/ai/item/1404.md) · Trinket Miscellaneous · req 36
+- [Tidal Loop](https://gblaku.github.io/wow-forever-kb/ai/item/18398.md) · Finger Miscellaneous · req -
+- [Tidal Totem](https://gblaku.github.io/wow-forever-kb/ai/item/272431.md) · Relic Totem · req 60
+- [Tidebringer's Claw](https://gblaku.github.io/wow-forever-kb/ai/item/280605.md) · Main Hand Fist Weapon · req 1
+- [Tidecrest Blade](https://gblaku.github.io/wow-forever-kb/ai/item/15705.md) · One-Hand One-Handed Sword · req -
+- [Tiger Band](https://gblaku.github.io/wow-forever-kb/ai/item/6749.md) · Finger Miscellaneous · req -
+- [Tiger Hide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4942.md) · Feet Leather · req -
+- [Tiger Hunter Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4107.md) · Hands Leather · req -
+- [Tiger Meat](https://gblaku.github.io/wow-forever-kb/ai/item/12202.md) · Non-equippable Cooking · req -
+- [Tigerbane](https://gblaku.github.io/wow-forever-kb/ai/item/1465.md) · One-Hand Dagger · req 33
+- [Tigerseye](https://gblaku.github.io/wow-forever-kb/ai/item/818.md) · Non-equippable Other · req -
+- [Tigerstrike Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/13108.md) · Back Cloth · req 29
+- [Tightly Sealed Trunk](https://gblaku.github.io/wow-forever-kb/ai/item/20708.md) · Non-equippable Junk · req -
+- [Tigule's Harpoon](https://gblaku.github.io/wow-forever-kb/ai/item/19946.md) · Two-Hand Polearm · req 60
+- [Tigule's Strawberry Ice Cream](https://gblaku.github.io/wow-forever-kb/ai/item/7228.md) · Non-equippable Food & Drink · req 15
+- [Tiller's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/3444.md) · Chest Leather · req -
+- [Tim's Lost Rib](https://gblaku.github.io/wow-forever-kb/ai/item/282064.md) · Main Hand Dagger · req -
+- [Timberland Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/5315.md) · Wrist Cloth · req -
+- [Timberland Cape](https://gblaku.github.io/wow-forever-kb/ai/item/7739.md) · Back Cloth · req -
+- [Timberling Seed](https://gblaku.github.io/wow-forever-kb/ai/item/5168.md) · Non-equippable Quest · req -
+- [Timberling Sprout](https://gblaku.github.io/wow-forever-kb/ai/item/5169.md) · Non-equippable Quest · req -
+- [Timbermaw Brawlers](https://gblaku.github.io/wow-forever-kb/ai/item/19049.md) · Hands Leather · req 56
+- [Timbermaw Offering of Peace](https://gblaku.github.io/wow-forever-kb/ai/item/21155.md) · Non-equippable Quest · req -
+- [Timbermaw Prayer Beads](https://gblaku.github.io/wow-forever-kb/ai/item/260171.md) · Neck Miscellaneous · req -
+- [Timbermaw Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/252484.md) · Chest Leather · req 56
+- [Timbermaw War Banner](https://gblaku.github.io/wow-forever-kb/ai/item/235518.md) · Non-equippable Quest · req 1
+- [Timeless Wanderer's Insights](https://gblaku.github.io/wow-forever-kb/ai/item/226679.md) · Non-equippable Other · req 1
+- [Timeworn Mace](https://gblaku.github.io/wow-forever-kb/ai/item/18376.md) · One-Hand One-Handed Mace · req 57
+- [Timmy's Galoshes](https://gblaku.github.io/wow-forever-kb/ai/item/13402.md) · Feet Mail · req 54
+- [Timolain's Phylactery](https://gblaku.github.io/wow-forever-kb/ai/item/15886.md) · Non-equippable Quest · req 50
+- [Tin Bar](https://gblaku.github.io/wow-forever-kb/ai/item/3576.md) · Non-equippable Metal & Stone · req -
+- [Tin Ore](https://gblaku.github.io/wow-forever-kb/ai/item/2771.md) · Non-equippable Metal & Stone · req -
+- [Tincture of Waking Death](https://gblaku.github.io/wow-forever-kb/ai/item/210056.md) · Non-equippable Quest · req 1
+- [Tinkee's Letter](https://gblaku.github.io/wow-forever-kb/ai/item/12438.md) · Non-equippable Quest · req -
+- [Tiny Azure Whelpling](https://gblaku.github.io/wow-forever-kb/ai/item/268503.md) · Non-equippable Pet · req -
+- [Tiny Bronze Key](https://gblaku.github.io/wow-forever-kb/ai/item/5517.md) · Non-equippable Reagent · req -
+- [Tiny Bronze Whelpling](https://gblaku.github.io/wow-forever-kb/ai/item/268502.md) · Non-equippable Pet · req -
+- [Tiny Copper Key](https://gblaku.github.io/wow-forever-kb/ai/item/8147.md) · Non-equippable Reagent · req -
+- [Tiny Crimson Whelpling](https://gblaku.github.io/wow-forever-kb/ai/item/8499.md) · Non-equippable Pet · req -
+- [Tiny Emerald Whelpling](https://gblaku.github.io/wow-forever-kb/ai/item/8498.md) · Non-equippable Pet · req -
+- [Tiny Fang](https://gblaku.github.io/wow-forever-kb/ai/item/3177.md) · Non-equippable Junk · req -
+- [Tiny Iron Key](https://gblaku.github.io/wow-forever-kb/ai/item/5518.md) · Non-equippable Reagent · req -
+- [Tiny Silver Key](https://gblaku.github.io/wow-forever-kb/ai/item/8148.md) · Non-equippable Reagent · req -
+- [Tirion Fordring's Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286292.md) · Non-equippable Junk · req -
+- [Tirion's Gift](https://gblaku.github.io/wow-forever-kb/ai/item/14872.md) · Non-equippable Quest · req -
+- [Tirisfal Pumpkin](https://gblaku.github.io/wow-forever-kb/ai/item/2846.md) · Non-equippable Quest · req -
+- [Tirisfal Treasure Map](https://gblaku.github.io/wow-forever-kb/ai/item/208034.md) · Non-equippable Other · req 1
+- [Titan Relic](https://gblaku.github.io/wow-forever-kb/ai/item/270865.md) · Non-equippable Quest · req 1
+- [Titan Relic](https://gblaku.github.io/wow-forever-kb/ai/item/270866.md) · Non-equippable Quest · req 1
+- [Titan Relic](https://gblaku.github.io/wow-forever-kb/ai/item/287958.md) · Non-equippable Quest · req 1
+- [Titan Relic](https://gblaku.github.io/wow-forever-kb/ai/item/287959.md) · Non-equippable Quest · req 1
+- [Titanic Keystone](https://gblaku.github.io/wow-forever-kb/ai/item/279993.md) · Non-equippable Quest · req 1
+- [Titanic Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/22385.md) · Legs Plate · req 55
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

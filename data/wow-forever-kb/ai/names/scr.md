@@ -1,0 +1,135 @@
+# Item names starting with SCR
+
+Name · slot/type · required level
+
+- [Scrap Metal](https://gblaku.github.io/wow-forever-kb/ai/item/4630.md) · Non-equippable Quest · req -
+- [Scrap of Horde Heraldry](https://gblaku.github.io/wow-forever-kb/ai/item/274949.md) · Non-equippable Quest · req -
+- [Scrap of Paper](https://gblaku.github.io/wow-forever-kb/ai/item/5949.md) · Non-equippable Quest · req -
+- [Scrap of Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/227549.md) · Non-equippable Junk · req 1
+- [Scrap of Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/235867.md) · Non-equippable Junk · req -
+- [Scrap of Torn Cloth](https://gblaku.github.io/wow-forever-kb/ai/item/231903.md) · Non-equippable Quest · req 60
+- [Scrapper's Salvage](https://gblaku.github.io/wow-forever-kb/ai/item/269810.md) · Non-equippable Quest · req -
+- [Scratched Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/2128.md) · Two-Hand Two-Handed Sword · req 1
+- [Scratching Stick](https://gblaku.github.io/wow-forever-kb/ai/item/5375.md) · Non-equippable Junk · req -
+- [Scrawled Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/6494.md) · Non-equippable Quest · req -
+- [Scrawny Ursera Claw](https://gblaku.github.io/wow-forever-kb/ai/item/251918.md) · Non-equippable Quest · req -
+- [Screecher Belt](https://gblaku.github.io/wow-forever-kb/ai/item/16987.md) · Waist Leather · req -
+- [Screeching Bow](https://gblaku.github.io/wow-forever-kb/ai/item/18729.md) · Ranged Bow · req 55
+- [Scribbled Directions to Sulfur Vents](https://gblaku.github.io/wow-forever-kb/ai/item/260236.md) · Non-equippable Other · req 1
+- [Scribbled I.O.U.](https://gblaku.github.io/wow-forever-kb/ai/item/249905.md) · Non-equippable Junk · req 1
+- [Scribbled Letter](https://gblaku.github.io/wow-forever-kb/ai/item/251941.md) · Non-equippable Quest · req -
+- [Scribbled Note](https://gblaku.github.io/wow-forever-kb/ai/item/282421.md) · Non-equippable Quest · req -
+- [Scrimshank's Surveying Gear](https://gblaku.github.io/wow-forever-kb/ai/item/8593.md) · Non-equippable Quest · req -
+- [Scrimshaw Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/2089.md) · One-Hand Dagger · req -
+- [Scroll of Agility](https://gblaku.github.io/wow-forever-kb/ai/item/3012.md) · Non-equippable Scrolls · req 10
+- [Scroll of Agility II](https://gblaku.github.io/wow-forever-kb/ai/item/1477.md) · Non-equippable Scrolls · req 25
+- [Scroll of Agility III](https://gblaku.github.io/wow-forever-kb/ai/item/4425.md) · Non-equippable Scrolls · req 40
+- [Scroll of Agility IV](https://gblaku.github.io/wow-forever-kb/ai/item/10309.md) · Non-equippable Scrolls · req 55
+- [Scroll of Arcane Accuracy I](https://gblaku.github.io/wow-forever-kb/ai/item/211954.md) · Non-equippable Other · req 20
+- [Scroll of Arcane Angling](https://gblaku.github.io/wow-forever-kb/ai/item/213549.md) · Non-equippable Other · req 12
+- [Scroll of Arcane Power I](https://gblaku.github.io/wow-forever-kb/ai/item/211957.md) · Non-equippable Other · req 20
+- [Scroll of Arcane Protection - Fire I](https://gblaku.github.io/wow-forever-kb/ai/item/211955.md) · Non-equippable Other · req 20
+- [Scroll of Arcane Protection - Frost I](https://gblaku.github.io/wow-forever-kb/ai/item/211956.md) · Non-equippable Other · req 20
+- [Scroll of Arcane Recovery I](https://gblaku.github.io/wow-forever-kb/ai/item/211953.md) · Non-equippable Other · req 20
+- [Scroll of Cat Familiar](https://gblaku.github.io/wow-forever-kb/ai/item/277493.md) · Non-equippable Scrolls · req 25
+- [Scroll of Celebras](https://gblaku.github.io/wow-forever-kb/ai/item/17731.md) · Non-equippable Quest · req -
+- [Scroll of Comprehension](https://gblaku.github.io/wow-forever-kb/ai/item/215257.md) · Non-equippable Scrolls · req -
+- [Scroll of Confuse Beast](https://gblaku.github.io/wow-forever-kb/ai/item/277484.md) · Non-equippable Other · req 16
+- [Scroll of Controlled Displacement](https://gblaku.github.io/wow-forever-kb/ai/item/213551.md) · Non-equippable Other · req 12
+- [Scroll of Cryoblast](https://gblaku.github.io/wow-forever-kb/ai/item/217495.md) · Non-equippable Scrolls · req 16
+- [Scroll of Endless Fortitude](https://gblaku.github.io/wow-forever-kb/ai/item/289088.md) · Non-equippable Scrolls · req 1
+- [Scroll of Endless Speed](https://gblaku.github.io/wow-forever-kb/ai/item/289330.md) · Non-equippable Scrolls · req 1
+- [Scroll of Frog Familiar](https://gblaku.github.io/wow-forever-kb/ai/item/277483.md) · Non-equippable Scrolls · req 16
+- [Scroll of Geomancy](https://gblaku.github.io/wow-forever-kb/ai/item/223171.md) · Non-equippable Other · req 1
+- [Scroll of Greater Cryoblast](https://gblaku.github.io/wow-forever-kb/ai/item/277499.md) · Non-equippable Scrolls · req 46
+- [Scroll of Imbue Accuracy](https://gblaku.github.io/wow-forever-kb/ai/item/277494.md) · Non-equippable Scrolls · req 25
+- [Scroll of Imbue Baleflame](https://gblaku.github.io/wow-forever-kb/ai/item/277487.md) · Non-equippable Scrolls · req 16
+- [Scroll of Imbue Balefrost](https://gblaku.github.io/wow-forever-kb/ai/item/277496.md) · Non-equippable Scrolls · req 25
+- [Scroll of Imbue Chillknife](https://gblaku.github.io/wow-forever-kb/ai/item/275067.md) · Non-equippable Scrolls · req 5
+- [Scroll of Imbue Flame](https://gblaku.github.io/wow-forever-kb/ai/item/277497.md) · Non-equippable Scrolls · req 25
+- [Scroll of Imbue Frost](https://gblaku.github.io/wow-forever-kb/ai/item/277485.md) · Non-equippable Scrolls · req 16
+- [Scroll of Imbue Greater Flame](https://gblaku.github.io/wow-forever-kb/ai/item/277500.md) · Non-equippable Scrolls · req 46
+- [Scroll of Imbue Greater Frost](https://gblaku.github.io/wow-forever-kb/ai/item/277501.md) · Non-equippable Scrolls · req 46
+- [Scroll of Imbue Iceknife](https://gblaku.github.io/wow-forever-kb/ai/item/277488.md) · Non-equippable Scrolls · req 16
+- [Scroll of Imbue Lesser Flame](https://gblaku.github.io/wow-forever-kb/ai/item/274947.md) · Non-equippable Scrolls · req 5
+- [Scroll of Imbue Manablade](https://gblaku.github.io/wow-forever-kb/ai/item/277498.md) · Non-equippable Scrolls · req 25
+- [Scroll of Imbue Precision](https://gblaku.github.io/wow-forever-kb/ai/item/277502.md) · Non-equippable Scrolls · req 46
+- [Scroll of Imbue Quickening](https://gblaku.github.io/wow-forever-kb/ai/item/277495.md) · Non-equippable Scrolls · req 25
+- [Scroll of Imbue Spark](https://gblaku.github.io/wow-forever-kb/ai/item/277489.md) · Non-equippable Scrolls · req 16
+- [Scroll of Imbue Spellbreak](https://gblaku.github.io/wow-forever-kb/ai/item/277503.md) · Non-equippable Scrolls · req 46
+- [Scroll of Imbue Striking](https://gblaku.github.io/wow-forever-kb/ai/item/277486.md) · Non-equippable Scrolls · req 16
+- [Scroll of Intellect](https://gblaku.github.io/wow-forever-kb/ai/item/955.md) · Non-equippable Scrolls · req 5
+- [Scroll of Intellect II](https://gblaku.github.io/wow-forever-kb/ai/item/2290.md) · Non-equippable Scrolls · req 20
+- [Scroll of Intellect III](https://gblaku.github.io/wow-forever-kb/ai/item/4419.md) · Non-equippable Scrolls · req 35
+- [Scroll of Intellect IV](https://gblaku.github.io/wow-forever-kb/ai/item/10308.md) · Non-equippable Scrolls · req 50
+- [Scroll of Khadgar's Unlocking](https://gblaku.github.io/wow-forever-kb/ai/item/277492.md) · Non-equippable Scrolls · req 25
+- [Scroll of Lesser Spatial Mending](https://gblaku.github.io/wow-forever-kb/ai/item/231298.md) · Non-equippable Other · req 1
+- [Scroll of Liminal Passage](https://gblaku.github.io/wow-forever-kb/ai/item/213548.md) · Non-equippable Scrolls · req -
+- [Scroll of Messaging](https://gblaku.github.io/wow-forever-kb/ai/item/5731.md) · Non-equippable Quest · req -
+- [Scroll of Minor Evocation](https://gblaku.github.io/wow-forever-kb/ai/item/213564.md) · Non-equippable Scrolls · req -
+- [Scroll of Myzrael](https://gblaku.github.io/wow-forever-kb/ai/item/4472.md) · Non-equippable Quest · req -
+- [Scroll of Overwhelming Power](https://gblaku.github.io/wow-forever-kb/ai/item/228227.md) · Non-equippable Other · req 1
+- [Scroll of Polymorph: Odd Melon](https://gblaku.github.io/wow-forever-kb/ai/item/213550.md) · Non-equippable Other · req 16
+- [Scroll of Protection](https://gblaku.github.io/wow-forever-kb/ai/item/3013.md) · Non-equippable Scrolls · req 1
+- [Scroll of Protection II](https://gblaku.github.io/wow-forever-kb/ai/item/1478.md) · Non-equippable Scrolls · req 15
+- [Scroll of Protection III](https://gblaku.github.io/wow-forever-kb/ai/item/4421.md) · Non-equippable Scrolls · req 30
+- [Scroll of Protection IV](https://gblaku.github.io/wow-forever-kb/ai/item/10305.md) · Non-equippable Scrolls · req 45
+- [Scroll of Rat Familiar](https://gblaku.github.io/wow-forever-kb/ai/item/275069.md) · Non-equippable Scrolls · req 5
+- [Scroll of Rebuke Elemental](https://gblaku.github.io/wow-forever-kb/ai/item/277491.md) · Non-equippable Other · req 25
+- [Scroll of Reintegration](https://gblaku.github.io/wow-forever-kb/ai/item/211800.md) · Non-equippable Other · req 12
+- [Scroll of Spatial Mending](https://gblaku.github.io/wow-forever-kb/ai/item/220792.md) · Non-equippable Other · req 1
+- [Scroll of Spirit](https://gblaku.github.io/wow-forever-kb/ai/item/1181.md) · Non-equippable Scrolls · req 1
+- [Scroll of Spirit II](https://gblaku.github.io/wow-forever-kb/ai/item/1712.md) · Non-equippable Scrolls · req 15
+- [Scroll of Spirit III](https://gblaku.github.io/wow-forever-kb/ai/item/4424.md) · Non-equippable Scrolls · req 30
+- [Scroll of Spirit IV](https://gblaku.github.io/wow-forever-kb/ai/item/10306.md) · Non-equippable Scrolls · req 45
+- [Scroll of Stamina](https://gblaku.github.io/wow-forever-kb/ai/item/1180.md) · Non-equippable Scrolls · req 5
+- [Scroll of Stamina II](https://gblaku.github.io/wow-forever-kb/ai/item/1711.md) · Non-equippable Scrolls · req 20
+- [Scroll of Stamina III](https://gblaku.github.io/wow-forever-kb/ai/item/4422.md) · Non-equippable Scrolls · req 35
+- [Scroll of Stamina IV](https://gblaku.github.io/wow-forever-kb/ai/item/10307.md) · Non-equippable Scrolls · req 50
+- [Scroll of Strength](https://gblaku.github.io/wow-forever-kb/ai/item/954.md) · Non-equippable Scrolls · req 10
+- [Scroll of Strength II](https://gblaku.github.io/wow-forever-kb/ai/item/2289.md) · Non-equippable Scrolls · req 25
+- [Scroll of Strength III](https://gblaku.github.io/wow-forever-kb/ai/item/4426.md) · Non-equippable Scrolls · req 40
+- [Scroll of Strength IV](https://gblaku.github.io/wow-forever-kb/ai/item/10310.md) · Non-equippable Scrolls · req 55
+- [Scroll of the Blade](https://gblaku.github.io/wow-forever-kb/ai/item/217496.md) · Non-equippable Other · req -
+- [Scroll of the Saber](https://gblaku.github.io/wow-forever-kb/ai/item/277490.md) · Non-equippable Other · req -
+- [Scroll of Wit](https://gblaku.github.io/wow-forever-kb/ai/item/277504.md) · Non-equippable Other · req -
+- [Scroll: CHAP BALK WELLES](https://gblaku.github.io/wow-forever-kb/ai/item/211786.md) · Non-equippable Scrolls · req 1
+- [Scroll: Create Crest of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20518.md) · Non-equippable Quest · req -
+- [Scroll: Create Crest of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20526.md) · Non-equippable Quest · req -
+- [Scroll: Create Crest of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20527.md) · Non-equippable Quest · req -
+- [Scroll: Create Crest of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20528.md) · Non-equippable Quest · req -
+- [Scroll: Create Scepter of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20540.md) · Non-equippable Quest · req -
+- [Scroll: Create Scepter of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20542.md) · Non-equippable Quest · req -
+- [Scroll: Create Scepter of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20543.md) · Non-equippable Quest · req -
+- [Scroll: Create Scepter of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20544.md) · Non-equippable Quest · req -
+- [Scroll: Create Signet of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20531.md) · Non-equippable Quest · req -
+- [Scroll: Create Signet of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20532.md) · Non-equippable Quest · req -
+- [Scroll: Create Signet of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20533.md) · Non-equippable Quest · req -
+- [Scroll: Create Signet of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/20535.md) · Non-equippable Quest · req -
+- [Scroll: Create Signet of Beckoning](https://gblaku.github.io/wow-forever-kb/ai/item/229897.md) · Non-equippable Junk · req -
+- [Scroll: CWAL](https://gblaku.github.io/wow-forever-kb/ai/item/211785.md) · Non-equippable Scrolls · req 1
+- [Scroll: DOST OREM](https://gblaku.github.io/wow-forever-kb/ai/item/281015.md) · Non-equippable Scrolls · req 1
+- [Scroll: Essence of Fire](https://gblaku.github.io/wow-forever-kb/ai/item/230903.md) · Non-equippable Quest · req 1
+- [Scroll: Essence of Frost](https://gblaku.github.io/wow-forever-kb/ai/item/230947.md) · Non-equippable Quest · req 1
+- [Scroll: FORGOT HOOF THUD](https://gblaku.github.io/wow-forever-kb/ai/item/281016.md) · Non-equippable Scrolls · req 1
+- [Scroll: KEEP CLEF FOCI](https://gblaku.github.io/wow-forever-kb/ai/item/281017.md) · Non-equippable Scrolls · req 1
+- [Scroll: KWYJIBO](https://gblaku.github.io/wow-forever-kb/ai/item/211780.md) · Non-equippable Scrolls · req 1
+- [Scroll: LOWER PING WHOMEVER](https://gblaku.github.io/wow-forever-kb/ai/item/211787.md) · Non-equippable Scrolls · req 1
+- [Scroll: OMIT KESA](https://gblaku.github.io/wow-forever-kb/ai/item/211854.md) · Non-equippable Scrolls · req 1
+- [Scroll: PEATCHY ATTAX](https://gblaku.github.io/wow-forever-kb/ai/item/213545.md) · Non-equippable Scrolls · req 1
+- [Scroll: RARE SERVICHI RADAR](https://gblaku.github.io/wow-forever-kb/ai/item/281018.md) · Non-equippable Scrolls · req 1
+- [Scroll: SEENECS FO ROFTS](https://gblaku.github.io/wow-forever-kb/ai/item/230946.md) · Non-equippable Quest · req 1
+- [Scroll: SERELS PATALIS GNEMIND](https://gblaku.github.io/wow-forever-kb/ai/item/231304.md) · Non-equippable Quest · req 1
+- [Scroll: SHOOBEEDOOP](https://gblaku.github.io/wow-forever-kb/ai/item/213546.md) · Non-equippable Scrolls · req 1
+- [Scroll: STHENIC LUNATE](https://gblaku.github.io/wow-forever-kb/ai/item/211855.md) · Non-equippable Scrolls · req 1
+- [Scroll: THAW WORDS](https://gblaku.github.io/wow-forever-kb/ai/item/213547.md) · Non-equippable Scrolls · req 1
+- [Scroll: TOPAZ YORAK](https://gblaku.github.io/wow-forever-kb/ai/item/213544.md) · Non-equippable Scrolls · req 1
+- [Scroll: UPDOG](https://gblaku.github.io/wow-forever-kb/ai/item/213543.md) · Non-equippable Scrolls · req 1
+- [Scroll: VOCE WELL](https://gblaku.github.io/wow-forever-kb/ai/item/211853.md) · Non-equippable Scrolls · req 1
+- [Scroll: WUBBA WUBBA](https://gblaku.github.io/wow-forever-kb/ai/item/211784.md) · Non-equippable Scrolls · req 1
+- [Scrolls of Blinding Light](https://gblaku.github.io/wow-forever-kb/ai/item/19343.md) · Trinket Miscellaneous · req 60
+- [Scryer's Key](https://gblaku.github.io/wow-forever-kb/ai/item/210963.md) · Non-equippable Key · req -
+- [Scrying Scope](https://gblaku.github.io/wow-forever-kb/ai/item/17224.md) · Non-equippable Quest · req -
+- [Scrying Scope](https://gblaku.github.io/wow-forever-kb/ai/item/17364.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

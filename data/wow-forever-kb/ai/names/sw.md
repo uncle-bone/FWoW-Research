@@ -1,0 +1,83 @@
+# Item names starting with SW
+
+Name · slot/type · required level
+
+- [Swamp Echo](https://gblaku.github.io/wow-forever-kb/ai/item/215425.md) · Non-equippable Junk · req 1
+- [Swamp Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/12045.md) · Neck Miscellaneous · req 51
+- [Swamp Ring](https://gblaku.github.io/wow-forever-kb/ai/item/12015.md) · Finger Miscellaneous · req 52
+- [Swamp Ring](https://gblaku.github.io/wow-forever-kb/ai/item/270052.md) · Finger Miscellaneous · req -
+- [Swampchill Fetish](https://gblaku.github.io/wow-forever-kb/ai/item/1992.md) · Held In Off-hand Miscellaneous · req 33
+- [Swampland Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/4505.md) · Legs Cloth · req -
+- [Swampspine Crusher](https://gblaku.github.io/wow-forever-kb/ai/item/277245.md) · One-Hand One-Handed Mace · req 40
+- [Swampwalker Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2276.md) · Feet Leather · req 32
+- [Swarming Idol](https://gblaku.github.io/wow-forever-kb/ai/item/272430.md) · Relic Idol · req 60
+- [Swarmtender's Cord](https://gblaku.github.io/wow-forever-kb/ai/item/275608.md) · Waist Cloth · req 53
+- [Swarmtender's Footpads](https://gblaku.github.io/wow-forever-kb/ai/item/275609.md) · Feet Cloth · req 53
+- [Swarmtender's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/275607.md) · Hands Cloth · req 53
+- [Swashbuckler Sash](https://gblaku.github.io/wow-forever-kb/ai/item/9636.md) · Waist Cloth · req -
+- [Swashbuckler's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/10190.md) · Waist Leather · req 47
+- [Swashbuckler's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10183.md) · Feet Leather · req 49
+- [Swashbuckler's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10184.md) · Wrist Leather · req 47
+- [Swashbuckler's Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/10182.md) · Chest Leather · req 53
+- [Swashbuckler's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/10185.md) · Back Cloth · req 46
+- [Swashbuckler's Eyepatch](https://gblaku.github.io/wow-forever-kb/ai/item/10187.md) · Head Leather · req 50
+- [Swashbuckler's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10186.md) · Hands Leather · req 48
+- [Swashbuckler's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10188.md) · Legs Leather · req 51
+- [Swashbuckler's Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/10189.md) · Shoulder Leather · req 50
+- [Sweat-Stained Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/270334.md) · Shirt Miscellaneous · req -
+- [Sweet Nectar](https://gblaku.github.io/wow-forever-kb/ai/item/1708.md) · Non-equippable Food & Drink · req 25
+- [Sweet Surprise](https://gblaku.github.io/wow-forever-kb/ai/item/22239.md) · Non-equippable Other · req -
+- [Sweetberry](https://gblaku.github.io/wow-forever-kb/ai/item/265808.md) · Non-equippable Quest · req -
+- [Sweetpaw Jam](https://gblaku.github.io/wow-forever-kb/ai/item/267341.md) · Non-equippable Food & Drink · req 55
+- [Swift Blue Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/18788.md) · Non-equippable Mount · req 60
+- [Swift Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7391.md) · Feet Leather · req 35
+- [Swift Brown Ram](https://gblaku.github.io/wow-forever-kb/ai/item/18786.md) · Non-equippable Mount · req 60
+- [Swift Brown Steed](https://gblaku.github.io/wow-forever-kb/ai/item/18777.md) · Non-equippable Mount · req 60
+- [Swift Empyrean Galestrider](https://gblaku.github.io/wow-forever-kb/ai/item/269671.md) · Non-equippable Mount · req 60
+- [Swift Flight Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/18508.md) · Wrist Mail · req 57
+- [Swift Gray Ram](https://gblaku.github.io/wow-forever-kb/ai/item/18787.md) · Non-equippable Mount · req 60
+- [Swift Green Mechanostrider](https://gblaku.github.io/wow-forever-kb/ai/item/18772.md) · Non-equippable Mount · req 60
+- [Swift Olive Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/18789.md) · Non-equippable Mount · req 60
+- [Swift Orange Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/18790.md) · Non-equippable Mount · req 60
+- [Swift Palomino](https://gblaku.github.io/wow-forever-kb/ai/item/18776.md) · Non-equippable Mount · req 60
+- [Swift Razzashi Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/19872.md) · Non-equippable Mount · req 60
+- [Swift Regal Galestrider](https://gblaku.github.io/wow-forever-kb/ai/item/269673.md) · Non-equippable Mount · req 60
+- [Swift Stormy Galestrider](https://gblaku.github.io/wow-forever-kb/ai/item/269678.md) · Non-equippable Mount · req 60
+- [Swift Umber Galestrider](https://gblaku.github.io/wow-forever-kb/ai/item/274933.md) · Non-equippable Mount · req 60
+- [Swift White Mechanostrider](https://gblaku.github.io/wow-forever-kb/ai/item/18773.md) · Non-equippable Mount · req 60
+- [Swift White Ram](https://gblaku.github.io/wow-forever-kb/ai/item/18785.md) · Non-equippable Mount · req 60
+- [Swift White Steed](https://gblaku.github.io/wow-forever-kb/ai/item/18778.md) · Non-equippable Mount · req 60
+- [Swift Yellow Mechanostrider](https://gblaku.github.io/wow-forever-kb/ai/item/18774.md) · Non-equippable Mount · req 60
+- [Swift Zulian Tiger](https://gblaku.github.io/wow-forever-kb/ai/item/19902.md) · Non-equippable Mount · req 60
+- [Swiftdart Battleboots](https://gblaku.github.io/wow-forever-kb/ai/item/13284.md) · Feet Mail · req 53
+- [Swiftfeather Arrow](https://gblaku.github.io/wow-forever-kb/ai/item/274387.md) · Ammo Arrow · req 60
+- [Swiftfeather Token](https://gblaku.github.io/wow-forever-kb/ai/item/1400.md) · Non-equippable Other · req 2
+- [Swiftfoot Treads](https://gblaku.github.io/wow-forever-kb/ai/item/15861.md) · Feet Leather · req -
+- [Swiftness of Zanza](https://gblaku.github.io/wow-forever-kb/ai/item/20081.md) · Non-equippable Other · req 55
+- [Swiftness Potion](https://gblaku.github.io/wow-forever-kb/ai/item/2459.md) · Non-equippable Potions · req 5
+- [Swiftness Potion](https://gblaku.github.io/wow-forever-kb/ai/item/287975.md) · Non-equippable Potions · req 1
+- [Swiftness Potion](https://gblaku.github.io/wow-forever-kb/ai/item/288898.md) · Non-equippable Potions · req 1
+- [Swiftrunner Cape](https://gblaku.github.io/wow-forever-kb/ai/item/6745.md) · Back Cloth · req -
+- [Swiftstrike Cudgel](https://gblaku.github.io/wow-forever-kb/ai/item/11964.md) · Main Hand One-Handed Mace · req -
+- [Swiftstrike Shot](https://gblaku.github.io/wow-forever-kb/ai/item/274388.md) · Ammo Bullet · req 60
+- [Swiftstrike Steak](https://gblaku.github.io/wow-forever-kb/ai/item/250072.md) · Non-equippable Food & Drink · req 45
+- [Swiftthistle](https://gblaku.github.io/wow-forever-kb/ai/item/2452.md) · Non-equippable Herb · req -
+- [Swiftwalker Boots](https://gblaku.github.io/wow-forever-kb/ai/item/12553.md) · Feet Leather · req 54
+- [Swiftwind](https://gblaku.github.io/wow-forever-kb/ai/item/13038.md) · Ranged Crossbow · req 35
+- [Swim Speed Potion](https://gblaku.github.io/wow-forever-kb/ai/item/6372.md) · Non-equippable Potions · req 10
+- [Swine Fists](https://gblaku.github.io/wow-forever-kb/ai/item/10760.md) · Hands Leather · req 34
+- [Swineherd's Staff](https://gblaku.github.io/wow-forever-kb/ai/item/268521.md) · Non-equippable Quest · req -
+- [Swinetusk Shank](https://gblaku.github.io/wow-forever-kb/ai/item/6691.md) · Main Hand Dagger · req 30
+- [Swollen Venom Sac](https://gblaku.github.io/wow-forever-kb/ai/item/255645.md) · Non-equippable Other · req -
+- [Swoop Gizzard](https://gblaku.github.io/wow-forever-kb/ai/item/4807.md) · Non-equippable Quest · req -
+- [Sword of Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/13032.md) · One-Hand One-Handed Sword · req 22
+- [Sword of Decay](https://gblaku.github.io/wow-forever-kb/ai/item/1727.md) · Main Hand One-Handed Sword · req 23
+- [Sword of Hammerfall](https://gblaku.github.io/wow-forever-kb/ai/item/4977.md) · Main Hand One-Handed Sword · req -
+- [Sword of Omen](https://gblaku.github.io/wow-forever-kb/ai/item/6802.md) · One-Hand One-Handed Sword · req -
+- [Sword of Serenity](https://gblaku.github.io/wow-forever-kb/ai/item/6829.md) · One-Hand One-Handed Sword · req -
+- [Sword of the Magistrate](https://gblaku.github.io/wow-forever-kb/ai/item/13042.md) · Two-Hand Two-Handed Sword · req 36
+- [Sword of the Night Sky](https://gblaku.github.io/wow-forever-kb/ai/item/2035.md) · Main Hand One-Handed Sword · req 19
+- [Sword of Zeal](https://gblaku.github.io/wow-forever-kb/ai/item/6622.md) · Main Hand One-Handed Sword · req 58
+- [Swordfeather Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/281289.md) · Back Cloth · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

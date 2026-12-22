@@ -1,0 +1,135 @@
+# Item names starting with WO
+
+Name · slot/type · required level
+
+- [Woestave](https://gblaku.github.io/wow-forever-kb/ai/item/20082.md) · Ranged Wand · req -
+- [Wolf Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4794.md) · Wrist Leather · req 20
+- [Wolf Handler Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/6171.md) · Hands Leather · req -
+- [Wolf Heart Sample](https://gblaku.github.io/wow-forever-kb/ai/item/6016.md) · Non-equippable Quest · req -
+- [Wolf Heart Samples](https://gblaku.github.io/wow-forever-kb/ai/item/10283.md) · Non-equippable Quest · req -
+- [Wolf Jawbone](https://gblaku.github.io/wow-forever-kb/ai/item/204907.md) · Non-equippable Junk · req 1
+- [Wolf Rider's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15369.md) · Waist Leather · req 37
+- [Wolf Rider's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15370.md) · Feet Leather · req 39
+- [Wolf Rider's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15371.md) · Back Cloth · req 36
+- [Wolf Rider's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/15372.md) · Hands Leather · req 38
+- [Wolf Rider's Headgear](https://gblaku.github.io/wow-forever-kb/ai/item/15373.md) · Head Leather · req 42
+- [Wolf Rider's Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15374.md) · Legs Leather · req 39
+- [Wolf Rider's Padded Armor](https://gblaku.github.io/wow-forever-kb/ai/item/15376.md) · Chest Leather · req 41
+- [Wolf Rider's Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/15375.md) · Shoulder Leather · req 38
+- [Wolf Rider's Wristbands](https://gblaku.github.io/wow-forever-kb/ai/item/15377.md) · Wrist Leather · req 37
+- [Wolfclaw Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1978.md) · Hands Leather · req 22
+- [Wolffear Harness](https://gblaku.github.io/wow-forever-kb/ai/item/13110.md) · Chest Leather · req 31
+- [Wolfhide Belt](https://gblaku.github.io/wow-forever-kb/ai/item/263424.md) · Waist Leather · req -
+- [Wolfmane Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/1306.md) · Wrist Leather · req -
+- [Wolfmaster Cape](https://gblaku.github.io/wow-forever-kb/ai/item/6314.md) · Back Cloth · req 22
+- [Wolfpack Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/5754.md) · Neck Miscellaneous · req 26
+- [Wolfrunner Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/13101.md) · Feet Cloth · req 54
+- [Wolfshead Helm](https://gblaku.github.io/wow-forever-kb/ai/item/8345.md) · Head Leather · req 40
+- [Wolfshead Trophy](https://gblaku.github.io/wow-forever-kb/ai/item/212568.md) · Non-equippable Other · req 40
+- [Wolfshear Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/13206.md) · Legs Cloth · req 56
+- [Wolfskin Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6070.md) · Wrist Leather · req -
+- [Wood Bundle](https://gblaku.github.io/wow-forever-kb/ai/item/271629.md) · Non-equippable Other · req -
+- [Wood Bundle](https://gblaku.github.io/wow-forever-kb/ai/item/271877.md) · Non-equippable Quest · req -
+- [Wood Chopper](https://gblaku.github.io/wow-forever-kb/ai/item/3189.md) · Two-Hand Two-Handed Axe · req 3
+- [Wood Frog Box](https://gblaku.github.io/wow-forever-kb/ai/item/11027.md) · Non-equippable Pet · req -
+- [Wood Pulp](https://gblaku.github.io/wow-forever-kb/ai/item/5018.md) · Non-equippable Quest · req -
+- [Wooden Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/2214.md) · Shield Shield · req 10
+- [Wooden Figurine](https://gblaku.github.io/wow-forever-kb/ai/item/190186.md) · Non-equippable Quest · req -
+- [Wooden Figurine](https://gblaku.github.io/wow-forever-kb/ai/item/190309.md) · Non-equippable Quest · req -
+- [Wooden Key](https://gblaku.github.io/wow-forever-kb/ai/item/5475.md) · Non-equippable Key · req -
+- [Wooden Mallet](https://gblaku.github.io/wow-forever-kb/ai/item/2493.md) · Two-Hand Two-Handed Mace · req 4
+- [Wooden Maul](https://gblaku.github.io/wow-forever-kb/ai/item/1820.md) · Two-Hand Two-Handed Mace · req 17
+- [Wooden Shield](https://gblaku.github.io/wow-forever-kb/ai/item/2215.md) · Shield Shield · req 6
+- [Wooden Stock](https://gblaku.github.io/wow-forever-kb/ai/item/4399.md) · Non-equippable Parts · req -
+- [Wooden Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/2501.md) · Two-Hand Two-Handed Mace · req 4
+- [Woodland Robes](https://gblaku.github.io/wow-forever-kb/ai/item/11189.md) · Chest Cloth · req -
+- [Woodland Shield](https://gblaku.github.io/wow-forever-kb/ai/item/5395.md) · Shield Shield · req -
+- [Woodland Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/4907.md) · Chest Leather · req -
+- [Woodpaw Battle Plans](https://gblaku.github.io/wow-forever-kb/ai/item/9266.md) · Non-equippable Quest · req -
+- [Woodpaw Gnoll Mane](https://gblaku.github.io/wow-forever-kb/ai/item/9237.md) · Non-equippable Quest · req -
+- [Woodseed Hoop](https://gblaku.github.io/wow-forever-kb/ai/item/17768.md) · Finger Miscellaneous · req -
+- [Woodsman Sword](https://gblaku.github.io/wow-forever-kb/ai/item/5615.md) · Two-Hand Two-Handed Sword · req -
+- [Woodworker's Axe](https://gblaku.github.io/wow-forever-kb/ai/item/263972.md) · Non-equippable Quest · req -
+- [Woodworking Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1945.md) · Hands Leather · req 13
+- [Wool Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/3530.md) · Non-equippable Bandages · req -
+- [Wool Cloth](https://gblaku.github.io/wow-forever-kb/ai/item/2592.md) · Non-equippable Cloth · req -
+- [Wool-Stitched Waistband](https://gblaku.github.io/wow-forever-kb/ai/item/275827.md) · Waist Cloth · req -
+- [Woolen Bag](https://gblaku.github.io/wow-forever-kb/ai/item/4240.md) · Bag Bag · req -
+- [Woolen Bag](https://gblaku.github.io/wow-forever-kb/ai/item/287971.md) · Bag Bag · req 1
+- [Woolen Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2583.md) · Feet Cloth · req 14
+- [Woolen Cape](https://gblaku.github.io/wow-forever-kb/ai/item/2584.md) · Back Cloth · req 11
+- [Woolen Moonthread](https://gblaku.github.io/wow-forever-kb/ai/item/268986.md) · Non-equippable Quest · req 1
+- [Woolen Reagent Bag](https://gblaku.github.io/wow-forever-kb/ai/item/253667.md) · Bag Reagent Bag · req -
+- [Woolen Tourniquet](https://gblaku.github.io/wow-forever-kb/ai/item/255720.md) · Non-equippable Other · req -
+- [Woollies of the Prancing Minstrel](https://gblaku.github.io/wow-forever-kb/ai/item/13383.md) · Legs Mail · req 53
+- [Wooly Mittens](https://gblaku.github.io/wow-forever-kb/ai/item/10550.md) · Hands Cloth · req -
+- [Word of Thawing](https://gblaku.github.io/wow-forever-kb/ai/item/23055.md) · Non-equippable Other · req -
+- [Words of the High Chief](https://gblaku.github.io/wow-forever-kb/ai/item/13158.md) · Non-equippable Quest · req -
+- [Worg Carrier](https://gblaku.github.io/wow-forever-kb/ai/item/12264.md) · Non-equippable Junk · req -
+- [Worgen Bits](https://gblaku.github.io/wow-forever-kb/ai/item/280375.md) · Non-equippable Quest · req -
+- [Worgen Fang](https://gblaku.github.io/wow-forever-kb/ai/item/896.md) · Non-equippable Quest · req -
+- [Worgen Skull](https://gblaku.github.io/wow-forever-kb/ai/item/895.md) · Non-equippable Quest · req -
+- [Workshop Key](https://gblaku.github.io/wow-forever-kb/ai/item/6893.md) · Non-equippable Key · req -
+- [World Enlarger](https://gblaku.github.io/wow-forever-kb/ai/item/18660.md) · Non-equippable Device · req -
+- [World of Wardcraft](https://gblaku.github.io/wow-forever-kb/ai/item/242266.md) · Non-equippable Other · req 1
+- [Worldcore Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/223168.md) · Non-equippable Other · req 1
+- [Wormhide Boots](https://gblaku.github.io/wow-forever-kb/ai/item/21613.md) · Feet Leather · req 60
+- [Wormhide Protector](https://gblaku.github.io/wow-forever-kb/ai/item/21614.md) · Head Leather · req 60
+- [Wormscale Blocker](https://gblaku.github.io/wow-forever-kb/ai/item/21610.md) · Shield Shield · req 60
+- [Wormscale Stompers](https://gblaku.github.io/wow-forever-kb/ai/item/21612.md) · Feet Mail · req 60
+- [Wormwing Pinfeather](https://gblaku.github.io/wow-forever-kb/ai/item/268997.md) · Non-equippable Quest · req -
+- [Worn Axe](https://gblaku.github.io/wow-forever-kb/ai/item/37.md) · Main Hand One-Handed Axe · req 1
+- [Worn Battleaxe](https://gblaku.github.io/wow-forever-kb/ai/item/12282.md) · Two-Hand Two-Handed Axe · req 1
+- [Worn Bludgeon](https://gblaku.github.io/wow-forever-kb/ai/item/280400.md) · Main Hand One-Handed Mace · req 1
+- [Worn Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1733.md) · Back Cloth · req 10
+- [Worn Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/2092.md) · One-Hand Dagger · req 1
+- [Worn Dragonscale](https://gblaku.github.io/wow-forever-kb/ai/item/8165.md) · Non-equippable Leather · req -
+- [Worn Fishing Hat](https://gblaku.github.io/wow-forever-kb/ai/item/7996.md) · Head Cloth · req 15
+- [Worn Greatblade](https://gblaku.github.io/wow-forever-kb/ai/item/257273.md) · Two-Hand Two-Handed Sword · req -
+- [Worn Greatsword](https://gblaku.github.io/wow-forever-kb/ai/item/258882.md) · Two-Hand Two-Handed Sword · req 1
+- [Worn Hatchet](https://gblaku.github.io/wow-forever-kb/ai/item/1516.md) · Main Hand One-Handed Axe · req 9
+- [Worn Heater Shield](https://gblaku.github.io/wow-forever-kb/ai/item/2376.md) · Shield Shield · req 5
+- [Worn Hide Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/1421.md) · Back Cloth · req 5
+- [Worn Junkbox](https://gblaku.github.io/wow-forever-kb/ai/item/16883.md) · Non-equippable Junk · req -
+- [Worn Large Shield](https://gblaku.github.io/wow-forever-kb/ai/item/2213.md) · Shield Shield · req 2
+- [Worn Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1418.md) · Waist Leather · req 2
+- [Worn Leather Book](https://gblaku.github.io/wow-forever-kb/ai/item/3659.md) · Non-equippable Quest · req -
+- [Worn Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/1419.md) · Feet Leather · req 3
+- [Worn Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1420.md) · Wrist Leather · req 4
+- [Worn Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1422.md) · Hands Leather · req 1
+- [Worn Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1423.md) · Legs Leather · req 2
+- [Worn Leather Vest](https://gblaku.github.io/wow-forever-kb/ai/item/1425.md) · Chest Leather · req 4
+- [Worn Mace](https://gblaku.github.io/wow-forever-kb/ai/item/36.md) · Main Hand One-Handed Mace · req 1
+- [Worn Mail Belt](https://gblaku.github.io/wow-forever-kb/ai/item/1730.md) · Waist Mail · req 7
+- [Worn Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/1731.md) · Feet Mail · req 8
+- [Worn Mail Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1732.md) · Wrist Mail · req 9
+- [Worn Mail Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1734.md) · Hands Mail · req 6
+- [Worn Mail Pants](https://gblaku.github.io/wow-forever-kb/ai/item/1735.md) · Legs Mail · req 7
+- [Worn Mail Vest](https://gblaku.github.io/wow-forever-kb/ai/item/1737.md) · Chest Mail · req 9
+- [Worn Miner's Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/270007.md) · Waist Cloth · req -
+- [Worn Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/5348.md) · Non-equippable Quest · req -
+- [Worn Running Boots](https://gblaku.github.io/wow-forever-kb/ai/item/9398.md) · Feet Leather · req 35
+- [Worn Running Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/18225.md) · Non-equippable Junk · req -
+- [Worn Shadow Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5070.md) · Ranged Wand · req 1
+- [Worn Shortbow](https://gblaku.github.io/wow-forever-kb/ai/item/2504.md) · Ranged Bow · req 1
+- [Worn Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/25.md) · Main Hand One-Handed Sword · req 1
+- [Worn Stone Token](https://gblaku.github.io/wow-forever-kb/ai/item/3714.md) · Non-equippable Quest · req -
+- [Worn Turtle Shell Shield](https://gblaku.github.io/wow-forever-kb/ai/item/6447.md) · Shield Shield · req 15
+- [Worn Wooden Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/876.md) · Shield Shield · req 1
+- [Worn Wooden Shield](https://gblaku.github.io/wow-forever-kb/ai/item/2362.md) · Shield Shield · req 1
+- [Wound Poison](https://gblaku.github.io/wow-forever-kb/ai/item/10918.md) · Non-equippable Other · req 32
+- [Wound Poison II](https://gblaku.github.io/wow-forever-kb/ai/item/10920.md) · Non-equippable Other · req 40
+- [Wound Poison III](https://gblaku.github.io/wow-forever-kb/ai/item/10921.md) · Non-equippable Other · req 48
+- [Wound Poison IV](https://gblaku.github.io/wow-forever-kb/ai/item/10922.md) · Non-equippable Other · req 56
+- [Woven Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3606.md) · Waist Cloth · req 5
+- [Woven Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2367.md) · Feet Cloth · req 5
+- [Woven Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3607.md) · Wrist Cloth · req 5
+- [Woven Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2369.md) · Hands Cloth · req 5
+- [Woven Ivy Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/19159.md) · Neck Miscellaneous · req -
+- [Woven Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2366.md) · Legs Cloth · req 5
+- [Woven Vest](https://gblaku.github.io/wow-forever-kb/ai/item/2364.md) · Chest Cloth · req 5
+- [Woven Wand](https://gblaku.github.io/wow-forever-kb/ai/item/3425.md) · Non-equippable Quest · req -
+- [WoW Token](https://gblaku.github.io/wow-forever-kb/ai/item/122270.md) · Non-equippable  · req 1
+- [WoW Token](https://gblaku.github.io/wow-forever-kb/ai/item/122284.md) · Non-equippable  · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

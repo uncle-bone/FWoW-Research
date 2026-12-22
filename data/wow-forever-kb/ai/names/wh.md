@@ -1,0 +1,74 @@
+# Item names starting with WH
+
+Name · slot/type · required level
+
+- [Wheeler's Steed Feed](https://gblaku.github.io/wow-forever-kb/ai/item/267178.md) · Non-equippable Quest · req 1
+- [Whelgar Relic Package](https://gblaku.github.io/wow-forever-kb/ai/item/280403.md) · Non-equippable Quest · req 1
+- [Whelpscale Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/281302.md) · Neck Miscellaneous · req -
+- [Whetted Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/4018.md) · Two-Hand Two-Handed Sword · req 37
+- [Whimsical Waistwrap](https://gblaku.github.io/wow-forever-kb/ai/item/280306.md) · Waist Cloth · req 30
+- [Whimsyfin](https://gblaku.github.io/wow-forever-kb/ai/item/251524.md) · Non-equippable Other · req -
+- [Whipper Root Tuber](https://gblaku.github.io/wow-forever-kb/ai/item/11951.md) · Non-equippable Food & Drink · req 45
+- [Whipvine Cord](https://gblaku.github.io/wow-forever-kb/ai/item/18327.md) · Waist Cloth · req 54
+- [Whipweed Heart](https://gblaku.github.io/wow-forever-kb/ai/item/19911.md) · Non-equippable Junk · req -
+- [Whipwood Recurve Bow](https://gblaku.github.io/wow-forever-kb/ai/item/3037.md) · Ranged Bow · req 29
+- [Whirlwind Axe](https://gblaku.github.io/wow-forever-kb/ai/item/6975.md) · Two-Hand Two-Handed Axe · req -
+- [Whirlwind Heart](https://gblaku.github.io/wow-forever-kb/ai/item/6894.md) · Non-equippable Quest · req -
+- [Whirlwind Sword](https://gblaku.github.io/wow-forever-kb/ai/item/6977.md) · Two-Hand Two-Handed Sword · req -
+- [Whirlwind Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/6976.md) · Two-Hand Two-Handed Mace · req -
+- [Whirring Bronze Gizmo](https://gblaku.github.io/wow-forever-kb/ai/item/4375.md) · Non-equippable Parts · req -
+- [Whirring Dalaran Relic](https://gblaku.github.io/wow-forever-kb/ai/item/216947.md) · Non-equippable Quest · req -
+- [Whisker of Shalla'kal](https://gblaku.github.io/wow-forever-kb/ai/item/268423.md) · Non-equippable Quest · req -
+- [Whisper](https://gblaku.github.io/wow-forever-kb/ai/item/221518.md) · Two-Hand Two-Handed Mace · req -
+- [Whispering Horror Residue](https://gblaku.github.io/wow-forever-kb/ai/item/268812.md) · Non-equippable Quest · req 7
+- [Whispering Vest](https://gblaku.github.io/wow-forever-kb/ai/item/4781.md) · Chest Cloth · req 15
+- [Whispersilk Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/12107.md) · Legs Cloth · req -
+- [Whisperwalk Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20255.md) · Feet Leather · req -
+- [Whisperwind Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/6688.md) · Head Leather · req 27
+- [Whistle of the Black War Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/18246.md) · Non-equippable Mount · req 40
+- [Whistle of the Emerald Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/8588.md) · Non-equippable Mount · req 40
+- [Whistle of the Ivory Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/13317.md) · Non-equippable Mount · req 60
+- [Whistle of the Mottled Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/216492.md) · Non-equippable Junk · req 40
+- [Whistle of the Mottled Red Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/8586.md) · Non-equippable Mount · req 60
+- [Whistle of the Turquoise Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/8591.md) · Non-equippable Mount · req 40
+- [Whistle of the Venomhide Ravasaur](https://gblaku.github.io/wow-forever-kb/ai/item/46102.md) · Non-equippable Mount · req 60
+- [Whistle of the Violet Raptor](https://gblaku.github.io/wow-forever-kb/ai/item/8592.md) · Non-equippable Mount · req 40
+- [White Bandit Mask](https://gblaku.github.io/wow-forever-kb/ai/item/10008.md) · Head Cloth · req 38
+- [White Bone Band](https://gblaku.github.io/wow-forever-kb/ai/item/11862.md) · Finger Miscellaneous · req -
+- [White Bone Shredder](https://gblaku.github.io/wow-forever-kb/ai/item/11863.md) · Off Hand Fist Weapon · req -
+- [White Bone Spear](https://gblaku.github.io/wow-forever-kb/ai/item/11864.md) · Two-Hand Polearm · req -
+- [White Drakeskin Cap](https://gblaku.github.io/wow-forever-kb/ai/item/4543.md) · Head Leather · req -
+- [White Kodo](https://gblaku.github.io/wow-forever-kb/ai/item/275993.md) · Non-equippable Mount · req 40
+- [White Leather Bag](https://gblaku.github.io/wow-forever-kb/ai/item/5574.md) · Bag Bag · req -
+- [White Leather D03 Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/3547.md) · Chest Leather · req 1
+- [White Leather Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/2311.md) · Chest Leather · req 8
+- [White Linen Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6241.md) · Chest Cloth · req 5
+- [White Linen Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/2576.md) · Shirt Miscellaneous · req -
+- [White Mechanostrider Mod A](https://gblaku.github.io/wow-forever-kb/ai/item/13326.md) · Non-equippable Mount · req 60
+- [White Moro'gai Gem](https://gblaku.github.io/wow-forever-kb/ai/item/18159.md) · Non-equippable Quest · req -
+- [White Murloc Egg](https://gblaku.github.io/wow-forever-kb/ai/item/22780.md) · Non-equippable Junk · req -
+- [White Night Elf Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/3527.md) · Chest Mail · req 1
+- [White Punch Card](https://gblaku.github.io/wow-forever-kb/ai/item/9279.md) · Non-equippable Quest · req -
+- [White Ram](https://gblaku.github.io/wow-forever-kb/ai/item/5873.md) · Non-equippable Mount · req 40
+- [White Ravasaur Claw](https://gblaku.github.io/wow-forever-kb/ai/item/11477.md) · Non-equippable Quest · req -
+- [White Rocket Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/21577.md) · Non-equippable Holiday · req -
+- [White Sparkler](https://gblaku.github.io/wow-forever-kb/ai/item/8625.md) · Held In Off-hand Miscellaneous · req -
+- [White Spider Meat](https://gblaku.github.io/wow-forever-kb/ai/item/12205.md) · Non-equippable Cooking · req -
+- [White Stallion](https://gblaku.github.io/wow-forever-kb/ai/item/2415.md) · Non-equippable Junk · req 40
+- [White Stallion Bridle](https://gblaku.github.io/wow-forever-kb/ai/item/12353.md) · Non-equippable Mount · req 60
+- [White Swashbuckler's Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/6795.md) · Shirt Miscellaneous · req -
+- [White Tiger Cub](https://gblaku.github.io/wow-forever-kb/ai/item/23712.md) · Non-equippable Junk · req -
+- [White Traditional Hanbok](https://gblaku.github.io/wow-forever-kb/ai/item/13897.md) · Chest Miscellaneous · req -
+- [White Tuxedo Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/6833.md) · Shirt Cosmetic · req -
+- [White Wedding Dress](https://gblaku.github.io/wow-forever-kb/ai/item/10040.md) · Chest Cloth · req 30
+- [White Wolf Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/1965.md) · Hands Leather · req 5
+- [White Woolen Dress](https://gblaku.github.io/wow-forever-kb/ai/item/6787.md) · Chest Cloth · req 17
+- [Whitemane's Chapeau](https://gblaku.github.io/wow-forever-kb/ai/item/7720.md) · Head Cloth · req 39
+- [Whitemane's Plateau](https://gblaku.github.io/wow-forever-kb/ai/item/275666.md) · Shoulder Leather · req -
+- [Whiteout Staff](https://gblaku.github.io/wow-forever-kb/ai/item/19101.md) · Two-Hand Staff · req 60
+- [Whitesoul Helm](https://gblaku.github.io/wow-forever-kb/ai/item/12633.md) · Head Plate · req 55
+- [Whitestone Oak Lumber](https://gblaku.github.io/wow-forever-kb/ai/item/6994.md) · Non-equippable Quest · req -
+- [Whittling Knife](https://gblaku.github.io/wow-forever-kb/ai/item/2137.md) · One-Hand Dagger · req -
+- [Who, What, Where, When, and Die! Five Keys to a Good Inquisition](https://gblaku.github.io/wow-forever-kb/ai/item/242363.md) · Non-equippable Other · req 1
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

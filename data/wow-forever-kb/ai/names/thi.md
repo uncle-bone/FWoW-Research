@@ -1,0 +1,94 @@
+# Item names starting with THI
+
+Name · slot/type · required level
+
+- [Thick Armor Kit](https://gblaku.github.io/wow-forever-kb/ai/item/8173.md) · Non-equippable Permanent · req 30
+- [Thick Bark Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/4911.md) · Shield Shield · req -
+- [Thick Bear Fur](https://gblaku.github.io/wow-forever-kb/ai/item/6952.md) · Non-equippable Quest · req -
+- [Thick Black Claw](https://gblaku.github.io/wow-forever-kb/ai/item/20611.md) · Non-equippable Junk · req -
+- [Thick Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3964.md) · Back Cloth · req 41
+- [Thick Cloth Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3597.md) · Waist Cloth · req 17
+- [Thick Cloth Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3598.md) · Wrist Cloth · req 17
+- [Thick Cloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/203.md) · Hands Cloth · req 17
+- [Thick Cloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/201.md) · Legs Cloth · req 17
+- [Thick Cloth Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/202.md) · Feet Cloth · req 17
+- [Thick Cloth Vest](https://gblaku.github.io/wow-forever-kb/ai/item/200.md) · Chest Cloth · req 17
+- [Thick Furry Mane](https://gblaku.github.io/wow-forever-kb/ai/item/4583.md) · Non-equippable Junk · req -
+- [Thick Hide](https://gblaku.github.io/wow-forever-kb/ai/item/8169.md) · Non-equippable Leather · req -
+- [Thick Kodo Hair](https://gblaku.github.io/wow-forever-kb/ai/item/5122.md) · Non-equippable Junk · req -
+- [Thick Leather](https://gblaku.github.io/wow-forever-kb/ai/item/4304.md) · Non-equippable Leather · req -
+- [Thick Leather Ammo Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/8218.md) · Bag Ammo Pouch · req 40
+- [Thick Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3961.md) · Waist Leather · req 39
+- [Thick Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3962.md) · Feet Leather · req 43
+- [Thick Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3963.md) · Wrist Leather · req 38
+- [Thick Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3965.md) · Hands Leather · req 44
+- [Thick Leather Hat](https://gblaku.github.io/wow-forever-kb/ai/item/8750.md) · Head Leather · req 37
+- [Thick Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3966.md) · Legs Leather · req 37
+- [Thick Leather Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/3967.md) · Shoulder Leather · req 42
+- [Thick Leather Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/3968.md) · Chest Leather · req 40
+- [Thick Logs](https://gblaku.github.io/wow-forever-kb/ai/item/272941.md) · Non-equippable Other · req -
+- [Thick Murloc Armor](https://gblaku.github.io/wow-forever-kb/ai/item/5782.md) · Chest Leather · req 29
+- [Thick Murloc Scale](https://gblaku.github.io/wow-forever-kb/ai/item/5785.md) · Non-equippable Leather · req -
+- [Thick Obsidian Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/22196.md) · Chest Plate · req 60
+- [Thick Ogre's Belt](https://gblaku.github.io/wow-forever-kb/ai/item/270087.md) · Waist Mail · req -
+- [Thick Qirajihide Belt](https://gblaku.github.io/wow-forever-kb/ai/item/21675.md) · Waist Leather · req 60
+- [Thick Scale Belt](https://gblaku.github.io/wow-forever-kb/ai/item/15549.md) · Waist Mail · req 26
+- [Thick Scale Bracelets](https://gblaku.github.io/wow-forever-kb/ai/item/15545.md) · Wrist Mail · req 25
+- [Thick Scale Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15546.md) · Chest Mail · req 31
+- [Thick Scale Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/15547.md) · Back Cloth · req 24
+- [Thick Scale Crown](https://gblaku.github.io/wow-forever-kb/ai/item/15550.md) · Head Mail · req 30
+- [Thick Scale Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/15548.md) · Hands Mail · req 27
+- [Thick Scale Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/15551.md) · Legs Mail · req 30
+- [Thick Scale Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/15544.md) · Feet Mail · req 27
+- [Thick Scale Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15552.md) · Shield Shield · req 31
+- [Thick Scale Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/15553.md) · Shoulder Mail · req 29
+- [Thick Scaly Tail](https://gblaku.github.io/wow-forever-kb/ai/item/4555.md) · Non-equippable Junk · req -
+- [Thick Silithid Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/21467.md) · Chest Leather · req 60
+- [Thick Spider Hair](https://gblaku.github.io/wow-forever-kb/ai/item/3167.md) · Non-equippable Junk · req -
+- [Thick Spider's Silk](https://gblaku.github.io/wow-forever-kb/ai/item/4337.md) · Non-equippable Cloth · req -
+- [Thick War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/3489.md) · One-Hand One-Handed Axe · req 12
+- [Thick Wolfhide](https://gblaku.github.io/wow-forever-kb/ai/item/8368.md) · Non-equippable Leather · req -
+- [Thick Yeti Fur](https://gblaku.github.io/wow-forever-kb/ai/item/12366.md) · Non-equippable Quest · req -
+- [Thick Yeti Hide](https://gblaku.github.io/wow-forever-kb/ai/item/8973.md) · Non-equippable Quest · req -
+- [Thick-shelled Clam](https://gblaku.github.io/wow-forever-kb/ai/item/5524.md) · Non-equippable Other · req -
+- [Thicket Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/5595.md) · Two-Hand Two-Handed Mace · req -
+- [Thicket Raptor Hide](https://gblaku.github.io/wow-forever-kb/ai/item/284845.md) · Non-equippable Quest · req -
+- [Thicket Raptor Meat](https://gblaku.github.io/wow-forever-kb/ai/item/271100.md) · Non-equippable Quest · req -
+- [Thief's Blade](https://gblaku.github.io/wow-forever-kb/ai/item/5192.md) · One-Hand One-Handed Sword · req 17
+- [Thieven' Kit](https://gblaku.github.io/wow-forever-kb/ai/item/7868.md) · Non-equippable Junk · req -
+- [Thieves' Tools](https://gblaku.github.io/wow-forever-kb/ai/item/5060.md) · Non-equippable Reagent · req 15
+- [Thin Black Claw](https://gblaku.github.io/wow-forever-kb/ai/item/5135.md) · Non-equippable Junk · req -
+- [Thin Cloth Armor](https://gblaku.github.io/wow-forever-kb/ai/item/2121.md) · Chest Cloth · req 1
+- [Thin Cloth Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3599.md) · Waist Cloth · req 1
+- [Thin Cloth Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3600.md) · Wrist Cloth · req 1
+- [Thin Cloth Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2119.md) · Hands Cloth · req 1
+- [Thin Cloth Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2120.md) · Legs Cloth · req 1
+- [Thin Cloth Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/2117.md) · Feet Cloth · req 1
+- [Thin Kodo Leather](https://gblaku.github.io/wow-forever-kb/ai/item/5082.md) · Non-equippable Leather · req -
+- [Thinking Cap](https://gblaku.github.io/wow-forever-kb/ai/item/2624.md) · Head Cloth · req 37
+- [Third Mosh'aru Tablet](https://gblaku.github.io/wow-forever-kb/ai/item/12411.md) · Non-equippable Quest · req -
+- [Third Relic Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/12898.md) · Non-equippable Quest · req -
+- [Third Sigil Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/231845.md) · Non-equippable Other · req 1
+- [Thisalee's Whistle](https://gblaku.github.io/wow-forever-kb/ai/item/240836.md) · Non-equippable Key · req -
+- [Thistle Tea](https://gblaku.github.io/wow-forever-kb/ai/item/7676.md) · Non-equippable Food & Drink · req 5
+- [Thistlefur Bands](https://gblaku.github.io/wow-forever-kb/ai/item/14197.md) · Wrist Cloth · req 25
+- [Thistlefur Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14205.md) · Waist Cloth · req 27
+- [Thistlefur Branch](https://gblaku.github.io/wow-forever-kb/ai/item/15976.md) · Held In Off-hand Miscellaneous · req 31
+- [Thistlefur Cap](https://gblaku.github.io/wow-forever-kb/ai/item/14200.md) · Head Cloth · req 30
+- [Thistlefur Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14198.md) · Back Cloth · req 26
+- [Thistlefur Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/14199.md) · Hands Cloth · req 28
+- [Thistlefur Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/14202.md) · Chest Cloth · req 31
+- [Thistlefur Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14201.md) · Shoulder Cloth · req 29
+- [Thistlefur Pants](https://gblaku.github.io/wow-forever-kb/ai/item/14203.md) · Legs Cloth · req 30
+- [Thistlefur Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14204.md) · Chest Cloth · req 31
+- [Thistlefur Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/14196.md) · Feet Cloth · req 27
+- [Thistlenettle's Badge](https://gblaku.github.io/wow-forever-kb/ai/item/1875.md) · Non-equippable Quest · req -
+- [Thistleshrub Dew](https://gblaku.github.io/wow-forever-kb/ai/item/8603.md) · Non-equippable Quest · req -
+- [Thistlewood Axe](https://gblaku.github.io/wow-forever-kb/ai/item/1386.md) · Two-Hand Two-Handed Axe · req -
+- [Thistlewood Blade](https://gblaku.github.io/wow-forever-kb/ai/item/5586.md) · Main Hand One-Handed Sword · req -
+- [Thistlewood Bow](https://gblaku.github.io/wow-forever-kb/ai/item/12447.md) · Ranged Bow · req -
+- [Thistlewood Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/5392.md) · One-Hand Dagger · req -
+- [Thistlewood Maul](https://gblaku.github.io/wow-forever-kb/ai/item/10544.md) · Main Hand One-Handed Mace · req -
+- [Thistlewood Staff](https://gblaku.github.io/wow-forever-kb/ai/item/5393.md) · Two-Hand Staff · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

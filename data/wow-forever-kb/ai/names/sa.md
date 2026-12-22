@@ -1,0 +1,256 @@
+# Item names starting with SA
+
+Name · slot/type · required level
+
+- [Sabatons of Might](https://gblaku.github.io/wow-forever-kb/ai/item/16862.md) · Feet Plate · req 60
+- [Sabatons of the Flamewalker](https://gblaku.github.io/wow-forever-kb/ai/item/19144.md) · Feet Mail · req 60
+- [Sabatons of Wrath](https://gblaku.github.io/wow-forever-kb/ai/item/16965.md) · Feet Plate · req 60
+- [Saber Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4830.md) · Legs Leather · req 23
+- [Sabertooth Fang](https://gblaku.github.io/wow-forever-kb/ai/item/4580.md) · Non-equippable Junk · req -
+- [Sable Wand](https://gblaku.github.io/wow-forever-kb/ai/item/7607.md) · Ranged Wand · req -
+- [Sachet of Spirit Powder](https://gblaku.github.io/wow-forever-kb/ai/item/251320.md) · Non-equippable Quest · req -
+- [Sack of "Picture" Books](https://gblaku.github.io/wow-forever-kb/ai/item/247886.md) · Non-equippable Quest · req -
+- [Sack of Barley](https://gblaku.github.io/wow-forever-kb/ai/item/738.md) · Non-equippable Quest · req -
+- [Sack of Corn](https://gblaku.github.io/wow-forever-kb/ai/item/739.md) · Non-equippable Quest · req -
+- [Sack of Fish](https://gblaku.github.io/wow-forever-kb/ai/item/280426.md) · Non-equippable Quest · req -
+- [Sack of Gems](https://gblaku.github.io/wow-forever-kb/ai/item/11938.md) · Non-equippable Junk · req -
+- [Sack of Homebrew Hops](https://gblaku.github.io/wow-forever-kb/ai/item/279389.md) · Non-equippable Quest · req -
+- [Sack of Homemade Bread](https://gblaku.github.io/wow-forever-kb/ai/item/22283.md) · Non-equippable Holiday · req -
+- [Sack of Murloc Heads](https://gblaku.github.io/wow-forever-kb/ai/item/3717.md) · Non-equippable Quest · req -
+- [Sack of Rye](https://gblaku.github.io/wow-forever-kb/ai/item/740.md) · Non-equippable Quest · req -
+- [Sack of Spoils](https://gblaku.github.io/wow-forever-kb/ai/item/20601.md) · Non-equippable Junk · req -
+- [Sack of Stolen Goods](https://gblaku.github.io/wow-forever-kb/ai/item/211799.md) · Non-equippable Junk · req -
+- [Sack of Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/4918.md) · Non-equippable Quest · req -
+- [Sacred Band](https://gblaku.github.io/wow-forever-kb/ai/item/6669.md) · Finger Miscellaneous · req -
+- [Sacred Bangle](https://gblaku.github.io/wow-forever-kb/ai/item/260183.md) · Wrist Leather · req -
+- [Sacred Burial Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/6282.md) · Legs Cloth · req -
+- [Sacred Candle](https://gblaku.github.io/wow-forever-kb/ai/item/17029.md) · Non-equippable Reagent · req -
+- [Sacred Cloth Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/18745.md) · Legs Cloth · req 52
+- [Sacred Cord](https://gblaku.github.io/wow-forever-kb/ai/item/19883.md) · Non-equippable Quest · req -
+- [Sacred Frostsaber Meat](https://gblaku.github.io/wow-forever-kb/ai/item/12733.md) · Non-equippable Quest · req -
+- [Sacred Highborne Writings](https://gblaku.github.io/wow-forever-kb/ai/item/13313.md) · Non-equippable Quest · req -
+- [Sacred Mallet](https://gblaku.github.io/wow-forever-kb/ai/item/9241.md) · Non-equippable Quest · req -
+- [Sacred Protector](https://gblaku.github.io/wow-forever-kb/ai/item/16998.md) · Shield Shield · req -
+- [Sacred Relic](https://gblaku.github.io/wow-forever-kb/ai/item/2920.md) · Trinket Miscellaneous · req 5
+- [Sacred Stag Bundle](https://gblaku.github.io/wow-forever-kb/ai/item/269998.md) · Non-equippable Quest · req -
+- [Sacred Stag Heart](https://gblaku.github.io/wow-forever-kb/ai/item/221326.md) · Non-equippable Junk · req 1
+- [Sacrificial Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/22714.md) · Hands Plate · req 60
+- [Sacrificial Kris](https://gblaku.github.io/wow-forever-kb/ai/item/3187.md) · One-Hand Dagger · req 39
+- [Sacrificial Robes](https://gblaku.github.io/wow-forever-kb/ai/item/2566.md) · Chest Cloth · req 22
+- [Sacrificial Shackles](https://gblaku.github.io/wow-forever-kb/ai/item/281301.md) · Wrist Plate · req -
+- [Sacristan Band](https://gblaku.github.io/wow-forever-kb/ai/item/274915.md) · Finger Miscellaneous · req -
+- [Sadist's Collar](https://gblaku.github.io/wow-forever-kb/ai/item/23023.md) · Neck Miscellaneous · req 60
+- [SAF-T Bell](https://gblaku.github.io/wow-forever-kb/ai/item/260799.md) · Non-equippable Parts · req 1
+- [SAF-T Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/260805.md) · Non-equippable Explosives · req 1
+- [SAF-T Bronze Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/260797.md) · Non-equippable Explosives · req 1
+- [SAF-T Casing](https://gblaku.github.io/wow-forever-kb/ai/item/260804.md) · Non-equippable Parts · req 1
+- [SAF-T Clever Dynamite](https://gblaku.github.io/wow-forever-kb/ai/item/260814.md) · Non-equippable Explosives · req 1
+- [SAF-T Copper Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/260793.md) · Non-equippable Explosives · req 1
+- [SAF-T Disposable Parachute](https://gblaku.github.io/wow-forever-kb/ai/item/260810.md) · Back Cloth · req 1
+- [SAF-T Dynamite](https://gblaku.github.io/wow-forever-kb/ai/item/260792.md) · Non-equippable Explosives · req 1
+- [SAF-T Emergency Ripper: Everlook](https://gblaku.github.io/wow-forever-kb/ai/item/260820.md) · Trinket Miscellaneous · req 55
+- [SAF-T Jumbo Dynamite](https://gblaku.github.io/wow-forever-kb/ai/item/260798.md) · Non-equippable Explosives · req 1
+- [SAF-T Nitro Boosts](https://gblaku.github.io/wow-forever-kb/ai/item/260828.md) · Waist Cloth · req 55
+- [SAF-T Tabs](https://gblaku.github.io/wow-forever-kb/ai/item/260784.md) · Non-equippable Parts · req 1
+- [SAF-T Teleport](https://gblaku.github.io/wow-forever-kb/ai/item/260830.md) · Non-equippable Explosives · req 55
+- [SAF-T Tube](https://gblaku.github.io/wow-forever-kb/ai/item/260813.md) · Non-equippable Parts · req 1
+- [SAF-T Ultra Precision Scope](https://gblaku.github.io/wow-forever-kb/ai/item/279272.md) · Non-equippable Device · req 60
+- [Safe Box Key](https://gblaku.github.io/wow-forever-kb/ai/item/227930.md) · Non-equippable Junk · req 1
+- [Safe Combination](https://gblaku.github.io/wow-forever-kb/ai/item/210323.md) · Non-equippable Junk · req -
+- [Sage's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6612.md) · Feet Cloth · req 23
+- [Sage's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6613.md) · Wrist Cloth · req 23
+- [Sage's Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/10288.md) · Head Cloth · req 26
+- [Sage's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6614.md) · Back Cloth · req 23
+- [Sage's Cloth](https://gblaku.github.io/wow-forever-kb/ai/item/6609.md) · Chest Cloth · req 27
+- [Sage's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/6615.md) · Hands Cloth · req 24
+- [Sage's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/6617.md) · Shoulder Cloth · req 25
+- [Sage's Pants](https://gblaku.github.io/wow-forever-kb/ai/item/6616.md) · Legs Cloth · req 27
+- [Sage's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6610.md) · Chest Cloth · req 27
+- [Sage's Sash](https://gblaku.github.io/wow-forever-kb/ai/item/6611.md) · Waist Cloth · req 24
+- [Sage's Stave](https://gblaku.github.io/wow-forever-kb/ai/item/15934.md) · Held In Off-hand Miscellaneous · req 27
+- [Sage's Tea](https://gblaku.github.io/wow-forever-kb/ai/item/249870.md) · Non-equippable Food & Drink · req 45
+- [Sageblade](https://gblaku.github.io/wow-forever-kb/ai/item/22383.md) · Main Hand One-Handed Sword · req 59
+- [Sagebrush Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/17778.md) · Waist Leather · req -
+- [Sagebrush Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/17769.md) · Shoulder Mail · req -
+- [Sageclaw](https://gblaku.github.io/wow-forever-kb/ai/item/20070.md) · Main Hand Dagger · req 55
+- [Sagefish Delight](https://gblaku.github.io/wow-forever-kb/ai/item/21217.md) · Non-equippable Food & Drink · req 30
+- [Sailing Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/281324.md) · Chest Cloth · req -
+- [Sair's Copper Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286318.md) · Non-equippable Junk · req -
+- [Salamander Scale Pants](https://gblaku.github.io/wow-forever-kb/ai/item/18875.md) · Legs Leather · req 59
+- [Salbac Shield](https://gblaku.github.io/wow-forever-kb/ai/item/4652.md) · Shield Shield · req -
+- [Salma's Oven Mitts](https://gblaku.github.io/wow-forever-kb/ai/item/1479.md) · Hands Cloth · req -
+- [Salt](https://gblaku.github.io/wow-forever-kb/ai/item/4289.md) · Non-equippable Leather · req -
+- [Salt Shaker](https://gblaku.github.io/wow-forever-kb/ai/item/15846.md) · Non-equippable Device · req -
+- [Saltstone Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/14903.md) · Wrist Plate · req 40
+- [Saltstone Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14897.md) · Hands Plate · req 40
+- [Saltstone Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/14898.md) · Waist Plate · req 40
+- [Saltstone Helm](https://gblaku.github.io/wow-forever-kb/ai/item/14899.md) · Head Plate · req 40
+- [Saltstone Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/14900.md) · Legs Plate · req 40
+- [Saltstone Sabatons](https://gblaku.github.io/wow-forever-kb/ai/item/14896.md) · Feet Plate · req 40
+- [Saltstone Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14902.md) · Shield Shield · req 36
+- [Saltstone Shoulder Pads](https://gblaku.github.io/wow-forever-kb/ai/item/14901.md) · Shoulder Plate · req 40
+- [Saltstone Surcoat](https://gblaku.github.io/wow-forever-kb/ai/item/14895.md) · Chest Plate · req 40
+- [Saltwater Murloc Eye](https://gblaku.github.io/wow-forever-kb/ai/item/268344.md) · Non-equippable Quest · req -
+- [Salty Scorpid Venom](https://gblaku.github.io/wow-forever-kb/ai/item/5794.md) · Non-equippable Quest · req -
+- [Salvaged Wooden Tower Shield](https://gblaku.github.io/wow-forever-kb/ai/item/246265.md) · Shield Shield · req -
+- [Salve and Salvation](https://gblaku.github.io/wow-forever-kb/ai/item/276898.md) · Held In Off-hand Miscellaneous · req 1
+- [Sam's Tome](https://gblaku.github.io/wow-forever-kb/ai/item/1164.md) · Non-equippable Book · req -
+- [Samha Essence](https://gblaku.github.io/wow-forever-kb/ai/item/9257.md) · Non-equippable Quest · req -
+- [Samophlange](https://gblaku.github.io/wow-forever-kb/ai/item/5054.md) · Non-equippable Quest · req -
+- [Samophlange Manual](https://gblaku.github.io/wow-forever-kb/ai/item/11149.md) · Non-equippable Quest · req -
+- [Samophlange Manual Cover](https://gblaku.github.io/wow-forever-kb/ai/item/11147.md) · Non-equippable Quest · req -
+- [Samophlange Manual Page](https://gblaku.github.io/wow-forever-kb/ai/item/11148.md) · Non-equippable Other · req -
+- [Samophlange Screwdriver](https://gblaku.github.io/wow-forever-kb/ai/item/11854.md) · Two-Hand Two-Handed Sword · req -
+- [Sample Elven Gem](https://gblaku.github.io/wow-forever-kb/ai/item/4502.md) · Non-equippable Quest · req -
+- [Sample Ichor](https://gblaku.github.io/wow-forever-kb/ai/item/3237.md) · Non-equippable Quest · req -
+- [Sample of Indurium Ore](https://gblaku.github.io/wow-forever-kb/ai/item/5866.md) · Non-equippable Quest · req -
+- [Sample of Zanzil's Altered Mixture](https://gblaku.github.io/wow-forever-kb/ai/item/8087.md) · Non-equippable Junk · req 1
+- [Sample Snapjaw Shell](https://gblaku.github.io/wow-forever-kb/ai/item/10414.md) · Non-equippable Quest · req -
+- [Samuel's Remains](https://gblaku.github.io/wow-forever-kb/ai/item/16333.md) · Non-equippable Quest · req -
+- [Sanctified Leather Helm](https://gblaku.github.io/wow-forever-kb/ai/item/22689.md) · Head Leather · req -
+- [Sanctified Orb](https://gblaku.github.io/wow-forever-kb/ai/item/20512.md) · Trinket Miscellaneous · req -
+- [Sanctimonial Rod](https://gblaku.github.io/wow-forever-kb/ai/item/11857.md) · Two-Hand Staff · req -
+- [Sand Crawler Meat](https://gblaku.github.io/wow-forever-kb/ai/item/268345.md) · Non-equippable Quest · req -
+- [Sand Polished Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/21715.md) · One-Hand One-Handed Mace · req 60
+- [Sand Reaver Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/21502.md) · Wrist Mail · req 60
+- [Sand Skitterer Fang](https://gblaku.github.io/wow-forever-kb/ai/item/20376.md) · Non-equippable Quest · req -
+- [Sandals of Faith](https://gblaku.github.io/wow-forever-kb/ai/item/22516.md) · Feet Cloth · req 60
+- [Sandals of the Insurgent](https://gblaku.github.io/wow-forever-kb/ai/item/13111.md) · Feet Leather · req 49
+- [Sandcomber Boots](https://gblaku.github.io/wow-forever-kb/ai/item/15398.md) · Feet Cloth · req -
+- [Sandfury Coin](https://gblaku.github.io/wow-forever-kb/ai/item/19704.md) · Non-equippable Quest · req -
+- [Sandpaper](https://gblaku.github.io/wow-forever-kb/ai/item/249432.md) · Non-equippable Parts · req -
+- [Sandrunner Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/4928.md) · Wrist Leather · req -
+- [Sandspire Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/16986.md) · Hands Mail · req -
+- [Sandstalker Ankleguards](https://gblaku.github.io/wow-forever-kb/ai/item/12470.md) · Feet Leather · req 42
+- [Sandstalker Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/20476.md) · Wrist Mail · req 57
+- [Sandstalker Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/20478.md) · Chest Mail · req 57
+- [Sandstalker Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/20477.md) · Hands Mail · req 57
+- [Sandstorm Boots](https://gblaku.github.io/wow-forever-kb/ai/item/20714.md) · Feet Leather · req -
+- [Sandstorm Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/21456.md) · Back Cloth · req 60
+- [Sandstorm Cover](https://gblaku.github.io/wow-forever-kb/ai/item/274752.md) · Back Cloth · req 40
+- [Sandstrider's Mark](https://gblaku.github.io/wow-forever-kb/ai/item/20646.md) · Ranged Bow · req -
+- [Sandworm Meat](https://gblaku.github.io/wow-forever-kb/ai/item/20424.md) · Non-equippable Cooking · req -
+- [Sandworm Skin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/20716.md) · Hands Cloth · req -
+- [Sandy Scorpid Claw](https://gblaku.github.io/wow-forever-kb/ai/item/20423.md) · Non-equippable Other · req 1
+- [Sang'thraze](https://gblaku.github.io/wow-forever-kb/ai/item/9377.md) · Two-Hand Exotic · req 50
+- [Sang'thraze the Deflector](https://gblaku.github.io/wow-forever-kb/ai/item/9379.md) · One-Hand One-Handed Sword · req 44
+- [Sanguine Armor](https://gblaku.github.io/wow-forever-kb/ai/item/14372.md) · Chest Cloth · req 23
+- [Sanguine Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14373.md) · Waist Cloth · req 20
+- [Sanguine Cape](https://gblaku.github.io/wow-forever-kb/ai/item/14376.md) · Back Cloth · req 17
+- [Sanguine Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/14375.md) · Wrist Cloth · req 20
+- [Sanguine Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/14377.md) · Hands Cloth · req 21
+- [Sanguine Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/14378.md) · Shoulder Cloth · req 22
+- [Sanguine Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/6792.md) · Shoulder Mail · req -
+- [Sanguine Robe](https://gblaku.github.io/wow-forever-kb/ai/item/14380.md) · Chest Cloth · req 23
+- [Sanguine Sandals](https://gblaku.github.io/wow-forever-kb/ai/item/14374.md) · Feet Cloth · req 19
+- [Sanguine Sorcery](https://gblaku.github.io/wow-forever-kb/ai/item/220345.md) · Non-equippable Reagent · req -
+- [Sanguine Star](https://gblaku.github.io/wow-forever-kb/ai/item/15947.md) · Held In Off-hand Miscellaneous · req 23
+- [Sanguine Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/14379.md) · Legs Cloth · req 24
+- [Sapper's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2274.md) · Hands Mail · req 12
+- [Sapphire of Aku'Mai](https://gblaku.github.io/wow-forever-kb/ai/item/16784.md) · Non-equippable Quest · req -
+- [Sapphire of Sky](https://gblaku.github.io/wow-forever-kb/ai/item/3407.md) · Non-equippable Quest · req -
+- [Sapphiron Drape](https://gblaku.github.io/wow-forever-kb/ai/item/17078.md) · Back Cloth · req 60
+- [Sapphiron's Left Eye](https://gblaku.github.io/wow-forever-kb/ai/item/23049.md) · Held In Off-hand Miscellaneous · req 60
+- [Sapphiron's Right Eye](https://gblaku.github.io/wow-forever-kb/ai/item/23048.md) · Held In Off-hand Miscellaneous · req 60
+- [Sapphiron's Scale Boots](https://gblaku.github.io/wow-forever-kb/ai/item/13070.md) · Feet Plate · req 53
+- [Sar'theris Striker](https://gblaku.github.io/wow-forever-kb/ai/item/16968.md) · Non-equippable Quest · req -
+- [Sara Balloo's Plea](https://gblaku.github.io/wow-forever-kb/ai/item/4514.md) · Non-equippable Quest · req -
+- [Sarah's Guide](https://gblaku.github.io/wow-forever-kb/ai/item/17004.md) · Two-Hand Staff · req -
+- [Sarah's Ring](https://gblaku.github.io/wow-forever-kb/ai/item/2162.md) · Non-equippable Quest · req -
+- [Sardonyx Knuckle](https://gblaku.github.io/wow-forever-kb/ai/item/11976.md) · Finger Miscellaneous · req 47
+- [Saria's Knapsack](https://gblaku.github.io/wow-forever-kb/ai/item/239609.md) · Non-equippable Quest · req 1
+- [Sarilus Foulborne's Head](https://gblaku.github.io/wow-forever-kb/ai/item/5537.md) · Non-equippable Quest · req -
+- [Sarkoth's Mangled Claw](https://gblaku.github.io/wow-forever-kb/ai/item/4905.md) · Non-equippable Quest · req -
+- [Sarltooth's Talon](https://gblaku.github.io/wow-forever-kb/ai/item/3638.md) · Non-equippable Quest · req -
+- [Sartura's Might](https://gblaku.github.io/wow-forever-kb/ai/item/21666.md) · Held In Off-hand Miscellaneous · req 60
+- [Sash of Mercy](https://gblaku.github.io/wow-forever-kb/ai/item/14553.md) · Waist Leather · req 56
+- [Sash of Sorrow](https://gblaku.github.io/wow-forever-kb/ai/item/263402.md) · Waist Cloth · req -
+- [Sash of the Burning Heart](https://gblaku.github.io/wow-forever-kb/ai/item/11807.md) · Waist Cloth · req 53
+- [Sash of the Grand Hunt](https://gblaku.github.io/wow-forever-kb/ai/item/22207.md) · Waist Mail · req 55
+- [Sash of the Tipsy Sage](https://gblaku.github.io/wow-forever-kb/ai/item/244228.md) · Waist Cosmetic · req 1
+- [Sash of the Windreaver](https://gblaku.github.io/wow-forever-kb/ai/item/18676.md) · Waist Mail · req 56
+- [Sash of Whispered Secrets](https://gblaku.github.io/wow-forever-kb/ai/item/18809.md) · Waist Cloth · req 60
+- [Satchel of Bronze Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/285276.md) · Thrown Thrown · req 28
+- [Satchel of Cards](https://gblaku.github.io/wow-forever-kb/ai/item/22295.md) · Non-equippable Holiday · req -
+- [Satchel of Cenarius](https://gblaku.github.io/wow-forever-kb/ai/item/22252.md) · Bag Herb Bag · req -
+- [Satchel of Copper Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/285275.md) · Thrown Thrown · req 13
+- [Satchel of Cursed Mementos](https://gblaku.github.io/wow-forever-kb/ai/item/268035.md) · Non-equippable Quest · req 1
+- [Satchel of Dark Iron Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/285278.md) · Thrown Thrown · req 52
+- [Satchel of Iron Bombs](https://gblaku.github.io/wow-forever-kb/ai/item/285277.md) · Thrown Thrown · req 41
+- [Satchel of Mementos](https://gblaku.github.io/wow-forever-kb/ai/item/268036.md) · Non-equippable Quest · req 1
+- [Satchel of Potions](https://gblaku.github.io/wow-forever-kb/ai/item/280766.md) · Trinket Miscellaneous · req 1
+- [Satchel of Silver Slaughter Coins](https://gblaku.github.io/wow-forever-kb/ai/item/228327.md) · Non-equippable Junk · req -
+- [Sathrah's Sacrifice](https://gblaku.github.io/wow-forever-kb/ai/item/8155.md) · Non-equippable Quest · req -
+- [Satyr Blood](https://gblaku.github.io/wow-forever-kb/ai/item/18603.md) · Non-equippable Quest · req -
+- [Satyr Horns](https://gblaku.github.io/wow-forever-kb/ai/item/5481.md) · Non-equippable Quest · req -
+- [Satyr's Bow](https://gblaku.github.io/wow-forever-kb/ai/item/18323.md) · Ranged Bow · req 53
+- [Satyr's Lash](https://gblaku.github.io/wow-forever-kb/ai/item/17752.md) · One-Hand Dagger · req 45
+- [Satyr's Rod](https://gblaku.github.io/wow-forever-kb/ai/item/15962.md) · Held In Off-hand Miscellaneous · req 28
+- [Satyrmane Sash](https://gblaku.github.io/wow-forever-kb/ai/item/17755.md) · Waist Cloth · req 45
+- [Satyrweed](https://gblaku.github.io/wow-forever-kb/ai/item/235470.md) · Non-equippable Quest · req 1
+- [Satyrweed Bulb](https://gblaku.github.io/wow-forever-kb/ai/item/206966.md) · Non-equippable Key · req 1
+- [Satyrweed Sample](https://gblaku.github.io/wow-forever-kb/ai/item/221019.md) · Non-equippable Junk · req 1
+- [Satyrweed Tincture](https://gblaku.github.io/wow-forever-kb/ai/item/221199.md) · Non-equippable Other · req 1
+- [Satyrweed Tincture](https://gblaku.github.io/wow-forever-kb/ai/item/235509.md) · Non-equippable Quest · req 1
+- [Sauteed Sunfish](https://gblaku.github.io/wow-forever-kb/ai/item/1326.md) · Non-equippable Food & Drink · req -
+- [Savage Axe](https://gblaku.github.io/wow-forever-kb/ai/item/15233.md) · Main Hand One-Handed Axe · req 34
+- [Savage Bear Claw](https://gblaku.github.io/wow-forever-kb/ai/item/11410.md) · Non-equippable Junk · req -
+- [Savage Boar's Guard](https://gblaku.github.io/wow-forever-kb/ai/item/10767.md) · Shield Shield · req 37
+- [Savage Coast Blue Sailfin](https://gblaku.github.io/wow-forever-kb/ai/item/16969.md) · Non-equippable Quest · req -
+- [Savage Coast Report Bundle](https://gblaku.github.io/wow-forever-kb/ai/item/270340.md) · Non-equippable Quest · req -
+- [Savage Frond](https://gblaku.github.io/wow-forever-kb/ai/item/22529.md) · Non-equippable Quest · req -
+- [Savage Gladiator Chain](https://gblaku.github.io/wow-forever-kb/ai/item/11726.md) · Chest Mail · req 52
+- [Savage Gladiator Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/11731.md) · Feet Mail · req 52
+- [Savage Gladiator Grips](https://gblaku.github.io/wow-forever-kb/ai/item/11730.md) · Hands Mail · req 52
+- [Savage Gladiator Helm](https://gblaku.github.io/wow-forever-kb/ai/item/11729.md) · Head Mail · req 52
+- [Savage Gladiator Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/11728.md) · Legs Mail · req 52
+- [Savage Guard](https://gblaku.github.io/wow-forever-kb/ai/item/22635.md) · Non-equippable Junk · req 55
+- [Savage Mail Boots](https://gblaku.github.io/wow-forever-kb/ai/item/12616.md) · Feet Mail · req 58
+- [Savage Mail Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/12617.md) · Shoulder Mail · req 58
+- [Savage Mail Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/12615.md) · Chest Mail · req 57
+- [Savage Trodders](https://gblaku.github.io/wow-forever-kb/ai/item/6459.md) · Feet Mail · req 18
+- [Savannah Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15453.md) · Wrist Leather · req -
+- [Savannah Lion Hide](https://gblaku.github.io/wow-forever-kb/ai/item/269715.md) · Non-equippable Quest · req -
+- [Savannah Lion Tusk](https://gblaku.github.io/wow-forever-kb/ai/item/4893.md) · Non-equippable Quest · req -
+- [Savannah Ring](https://gblaku.github.io/wow-forever-kb/ai/item/12008.md) · Finger Miscellaneous · req 23
+- [Savory Deviate Delight](https://gblaku.github.io/wow-forever-kb/ai/item/6657.md) · Non-equippable Food & Drink · req 1
+- [Savory Shen'dralar Steak](https://gblaku.github.io/wow-forever-kb/ai/item/260627.md) · Non-equippable Food & Drink · req 45
+- [Savory Stag Sliders](https://gblaku.github.io/wow-forever-kb/ai/item/250065.md) · Non-equippable Food & Drink · req 35
+- [Savory Turtle Stew](https://gblaku.github.io/wow-forever-kb/ai/item/250068.md) · Non-equippable Food & Drink · req 45
+- [Savory Whimsyfin Delight](https://gblaku.github.io/wow-forever-kb/ai/item/251525.md) · Non-equippable Other · req 1
+- [Saw Blade](https://gblaku.github.io/wow-forever-kb/ai/item/266897.md) · Non-equippable Quest · req -
+- [Sawbones Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/14617.md) · Shirt Miscellaneous · req -
+- [Sawtooth Snapper Claw](https://gblaku.github.io/wow-forever-kb/ai/item/6168.md) · Non-equippable Quest · req -
+- [Sawyer Family Ledger](https://gblaku.github.io/wow-forever-kb/ai/item/276099.md) · Non-equippable Quest · req -
+- [Sawyer Family Seal](https://gblaku.github.io/wow-forever-kb/ai/item/276333.md) · Finger Miscellaneous · req -
+- [Sayge's Fortune #1](https://gblaku.github.io/wow-forever-kb/ai/item/19229.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #10](https://gblaku.github.io/wow-forever-kb/ai/item/19245.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #11](https://gblaku.github.io/wow-forever-kb/ai/item/19246.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #12](https://gblaku.github.io/wow-forever-kb/ai/item/19247.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #13](https://gblaku.github.io/wow-forever-kb/ai/item/19248.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #14](https://gblaku.github.io/wow-forever-kb/ai/item/19249.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #15](https://gblaku.github.io/wow-forever-kb/ai/item/19250.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #16](https://gblaku.github.io/wow-forever-kb/ai/item/19251.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #17](https://gblaku.github.io/wow-forever-kb/ai/item/19253.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #18](https://gblaku.github.io/wow-forever-kb/ai/item/19252.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #19](https://gblaku.github.io/wow-forever-kb/ai/item/19237.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #2](https://gblaku.github.io/wow-forever-kb/ai/item/19256.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #20](https://gblaku.github.io/wow-forever-kb/ai/item/19266.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #21](https://gblaku.github.io/wow-forever-kb/ai/item/19254.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #22](https://gblaku.github.io/wow-forever-kb/ai/item/19255.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #23](https://gblaku.github.io/wow-forever-kb/ai/item/19423.md) · Non-equippable Junk · req 10
+- [Sayge's Fortune #24](https://gblaku.github.io/wow-forever-kb/ai/item/19424.md) · Non-equippable Junk · req 10
+- [Sayge's Fortune #25](https://gblaku.github.io/wow-forever-kb/ai/item/19443.md) · Non-equippable Junk · req 10
+- [Sayge's Fortune #26](https://gblaku.github.io/wow-forever-kb/ai/item/19451.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #27](https://gblaku.github.io/wow-forever-kb/ai/item/19452.md) · Non-equippable Junk · req 10
+- [Sayge's Fortune #28](https://gblaku.github.io/wow-forever-kb/ai/item/19453.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #29](https://gblaku.github.io/wow-forever-kb/ai/item/19454.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #3](https://gblaku.github.io/wow-forever-kb/ai/item/19238.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #4](https://gblaku.github.io/wow-forever-kb/ai/item/19239.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #5](https://gblaku.github.io/wow-forever-kb/ai/item/19240.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #6](https://gblaku.github.io/wow-forever-kb/ai/item/19241.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #7](https://gblaku.github.io/wow-forever-kb/ai/item/19242.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #8](https://gblaku.github.io/wow-forever-kb/ai/item/19243.md) · Non-equippable Junk · req -
+- [Sayge's Fortune #9](https://gblaku.github.io/wow-forever-kb/ai/item/19244.md) · Non-equippable Junk · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

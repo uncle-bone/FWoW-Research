@@ -1,0 +1,180 @@
+# Craftsman's Writs (crafting order quests)
+
+174 items. Each starts a crafting-order quest: make the requested item and deliver it for a reward. All need level 10.
+
+- Craftsman's Writ - Brightcloth Pants · item [Wowhead](https://www.wowhead.com/forever/item=22609) · starts quest "Craftsman's Writ - Brightcloth Pants" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9188
+- Craftsman's Writ - Dense Weightstone · item [Wowhead](https://www.wowhead.com/forever/item=22600) · starts quest "Craftsman's Writ - Dense Weightstone" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9178
+- Craftsman's Writ - Flask of Petrification · item [Wowhead](https://www.wowhead.com/forever/item=22621) · starts quest "Craftsman's Writ - Flask of Petrification" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9203
+- Craftsman's Writ - Gnomish Battle Chicken · item [Wowhead](https://www.wowhead.com/forever/item=22615) · starts quest "Craftsman's Writ - Gnomish Battle Chicken" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9197
+- Craftsman's Writ - Goblin Sapper Charge · item [Wowhead](https://www.wowhead.com/forever/item=22613) · starts quest "Craftsman's Writ - Goblin Sapper Charge" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9195
+- Craftsman's Writ - Greater Arcane Protection Potion · item [Wowhead](https://www.wowhead.com/forever/item=22620) · starts quest "Craftsman's Writ - Greater Arcane Protection Potion" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9201
+- Craftsman's Writ - Huge Thorium Battleaxe · item [Wowhead](https://www.wowhead.com/forever/item=22603) · starts quest "Craftsman's Writ - Huge Thorium Battleaxe" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9182
+- Craftsman's Writ - Imperial Plate Chest · item [Wowhead](https://www.wowhead.com/forever/item=22601) · starts quest "Craftsman's Writ - Imperial Plate Chest" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9179
+- Craftsman's Writ - Lightning Eel · item [Wowhead](https://www.wowhead.com/forever/item=22624) · starts quest "Craftsman's Writ - Lightning Eel" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9206
+- Craftsman's Writ - Major Healing Potion · item [Wowhead](https://www.wowhead.com/forever/item=22618) · starts quest "Craftsman's Writ - Major Healing Potion" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9202
+- Craftsman's Writ - Major Mana Potion · item [Wowhead](https://www.wowhead.com/forever/item=22617) · starts quest "Craftsman's Writ - Major Mana Potion" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9200
+- Craftsman's Writ - Plated Armorfish · item [Wowhead](https://www.wowhead.com/forever/item=22623) · starts quest "Craftsman's Writ - Plated Armorfish" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9205
+- Craftsman's Writ - Radiant Circlet · item [Wowhead](https://www.wowhead.com/forever/item=22604) · starts quest "Craftsman's Writ - Radiant Circlet" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9183
+- Craftsman's Writ - Rugged Armor Kit · item [Wowhead](https://www.wowhead.com/forever/item=22606) · starts quest "Craftsman's Writ - Rugged Armor Kit" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9185
+- Craftsman's Writ - Runecloth Bag · item [Wowhead](https://www.wowhead.com/forever/item=22611) · starts quest "Craftsman's Writ - Runecloth Bag" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9191
+- Craftsman's Writ - Runecloth Boots · item [Wowhead](https://www.wowhead.com/forever/item=22610) · starts quest "Craftsman's Writ - Runecloth Boots" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9190
+- Craftsman's Writ - Runecloth Robe · item [Wowhead](https://www.wowhead.com/forever/item=22612) · starts quest "Craftsman's Writ - Runecloth Robe" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9194
+- Craftsman's Writ - Runic Leather Pants · item [Wowhead](https://www.wowhead.com/forever/item=22608) · starts quest "Craftsman's Writ - Runic Leather Pants" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9187
+- Craftsman's Writ - Stonescale Eel · item [Wowhead](https://www.wowhead.com/forever/item=22622) · starts quest "Craftsman's Writ - Stonescale Eel" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9204
+- Craftsman's Writ - Thorium Grenade · item [Wowhead](https://www.wowhead.com/forever/item=22614) · starts quest "Craftsman's Writ - Thorium Grenade" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9196
+- Craftsman's Writ - Thorium Tube · item [Wowhead](https://www.wowhead.com/forever/item=22616) · starts quest "Craftsman's Writ - Thorium Tube" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9198
+- Craftsman's Writ - Volcanic Hammer · item [Wowhead](https://www.wowhead.com/forever/item=22602) · starts quest "Craftsman's Writ - Volcanic Hammer" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9181
+- Craftsman's Writ - Wicked Leather Belt · item [Wowhead](https://www.wowhead.com/forever/item=22607) · starts quest "Craftsman's Writ - Wicked Leather Belt" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9186
+- Craftsman's Writ - Wicked Leather Headband · item [Wowhead](https://www.wowhead.com/forever/item=22605) · starts quest "Craftsman's Writ - Wicked Leather Headband" (Eastern Plaguelands, level 60, Both) https://www.wowhead.com/forever/quest=9184
+- Craftsman's Writ: Advanced Target Dummy · item [Wowhead](https://www.wowhead.com/forever/item=264081) · starts quest 94281 https://www.wowhead.com/forever/quest=94281
+- Craftsman's Writ: Arcanite Skeleton Key · item [Wowhead](https://www.wowhead.com/forever/item=264132) · starts quest 94332 https://www.wowhead.com/forever/quest=94332
+- Craftsman's Writ: Azure Silk Hood · item [Wowhead](https://www.wowhead.com/forever/item=264049) · starts quest 94249 https://www.wowhead.com/forever/quest=94249
+- Craftsman's Writ: Barbaric Gloves · item [Wowhead](https://www.wowhead.com/forever/item=264045) · starts quest 94245 https://www.wowhead.com/forever/quest=94245
+- Craftsman's Writ: Big Bronze Bomb · item [Wowhead](https://www.wowhead.com/forever/item=264036) · starts quest 94236 https://www.wowhead.com/forever/quest=94236
+- Craftsman's Writ: Big Bronze Knife · item [Wowhead](https://www.wowhead.com/forever/item=264027) · starts quest 94227 https://www.wowhead.com/forever/quest=94227
+- Craftsman's Writ: Big Voodoo Mask · item [Wowhead](https://www.wowhead.com/forever/item=264100) · starts quest 94300 https://www.wowhead.com/forever/quest=94300
+- Craftsman's Writ: Big Voodoo Robe · item [Wowhead](https://www.wowhead.com/forever/item=264101) · starts quest 94301 https://www.wowhead.com/forever/quest=94301
+- Craftsman's Writ: Black Mageweave Vest · item [Wowhead](https://www.wowhead.com/forever/item=264110) · starts quest 94310 https://www.wowhead.com/forever/quest=94310
+- Craftsman's Writ: Blue Glittering Axe · item [Wowhead](https://www.wowhead.com/forever/item=264072) · starts quest 94272 https://www.wowhead.com/forever/quest=94272
+- Craftsman's Writ: Blue Overalls · item [Wowhead](https://www.wowhead.com/forever/item=264048) · starts quest 94248 https://www.wowhead.com/forever/quest=94248
+- Craftsman's Writ: Catseye Draught · item [Wowhead](https://www.wowhead.com/forever/item=264060) · starts quest 94260 https://www.wowhead.com/forever/quest=94260
+- Craftsman's Writ: Catseye Ultra Goggles · item [Wowhead](https://www.wowhead.com/forever/item=264084) · starts quest 94284 https://www.wowhead.com/forever/quest=94284
+- Craftsman's Writ: Cenarion Herb Bag · item [Wowhead](https://www.wowhead.com/forever/item=264157) · starts quest 94357 https://www.wowhead.com/forever/quest=94357
+- Craftsman's Writ: Chimeric Vest · item [Wowhead](https://www.wowhead.com/forever/item=264148) · starts quest 94348 https://www.wowhead.com/forever/quest=94348
+- Craftsman's Writ: Cindercloth Robe · item [Wowhead](https://www.wowhead.com/forever/item=264114) · starts quest 94314 https://www.wowhead.com/forever/quest=94314
+- Craftsman's Writ: Colorful Kilt · item [Wowhead](https://www.wowhead.com/forever/item=264053) · starts quest 94253 https://www.wowhead.com/forever/quest=94253
+- Craftsman's Writ: Comfortable Leather Hat · item [Wowhead](https://www.wowhead.com/forever/item=264092) · starts quest 94292 https://www.wowhead.com/forever/quest=94292
+- Craftsman's Writ: Crafted Solid Shot · item [Wowhead](https://www.wowhead.com/forever/item=264037) · starts quest 94237 https://www.wowhead.com/forever/quest=94237
+- Craftsman's Writ: Craftsman's Monocle · item [Wowhead](https://www.wowhead.com/forever/item=264082) · starts quest 94282 https://www.wowhead.com/forever/quest=94282
+- Craftsman's Writ: Crimson Silk Robe · item [Wowhead](https://www.wowhead.com/forever/item=264106) · starts quest 94306 https://www.wowhead.com/forever/quest=94306
+- Craftsman's Writ: Dark Iron Bomb · item [Wowhead](https://www.wowhead.com/forever/item=264091) · starts quest 94291 https://www.wowhead.com/forever/quest=94291
+- Craftsman's Writ: Dark Leather Shoulders · item [Wowhead](https://www.wowhead.com/forever/item=264044) · starts quest 94244 https://www.wowhead.com/forever/quest=94244
+- Craftsman's Writ: Dark Leather Tunic · item [Wowhead](https://www.wowhead.com/forever/item=264041) · starts quest 94241 https://www.wowhead.com/forever/quest=94241
+- Craftsman's Writ: Darkrune Gauntlets · item [Wowhead](https://www.wowhead.com/forever/item=264130) · starts quest 94330 https://www.wowhead.com/forever/quest=94330
+- Craftsman's Writ: Distilled Firewater · item [Wowhead](https://www.wowhead.com/forever/item=264124) · starts quest 94324 https://www.wowhead.com/forever/quest=94324
+- Craftsman's Writ: Draught of Detect Demon · item [Wowhead](https://www.wowhead.com/forever/item=264119) · starts quest 94319 https://www.wowhead.com/forever/quest=94319
+- Craftsman's Writ: Draught of Water Breathing · item [Wowhead](https://www.wowhead.com/forever/item=264019) · starts quest 94219 https://www.wowhead.com/forever/quest=94219
+- Craftsman's Writ: Dreamless Sleep Potion · item [Wowhead](https://www.wowhead.com/forever/item=264117) · starts quest 94317 https://www.wowhead.com/forever/quest=94317
+- Craftsman's Writ: Dusky Bracers · item [Wowhead](https://www.wowhead.com/forever/item=264094) · starts quest 94294 https://www.wowhead.com/forever/quest=94294
+- Craftsman's Writ: Earthen Silk Belt · item [Wowhead](https://www.wowhead.com/forever/item=264115) · starts quest 94315 https://www.wowhead.com/forever/quest=94315
+- Craftsman's Writ: Ebon Shiv · item [Wowhead](https://www.wowhead.com/forever/item=264133) · starts quest 94333 https://www.wowhead.com/forever/quest=94333
+- Craftsman's Writ: Elixir of Agility · item [Wowhead](https://www.wowhead.com/forever/item=264066) · starts quest 94266 https://www.wowhead.com/forever/quest=94266
+- Craftsman's Writ: Elixir of Defense · item [Wowhead](https://www.wowhead.com/forever/item=264018) · starts quest 94218 https://www.wowhead.com/forever/quest=94218
+- Craftsman's Writ: Elixir of Lesser Agility · item [Wowhead](https://www.wowhead.com/forever/item=264016) · starts quest 94216 https://www.wowhead.com/forever/quest=94216
+- Craftsman's Writ: Elixir of Ogre's Strength · item [Wowhead](https://www.wowhead.com/forever/item=264011) · starts quest 94004 https://www.wowhead.com/forever/quest=94004
+- Craftsman's Writ: Elixir of Wisdom · item [Wowhead](https://www.wowhead.com/forever/item=264012) · starts quest 94212 https://www.wowhead.com/forever/quest=94212
+- Craftsman's Writ: Enchanted Mageweave Pouch · item [Wowhead](https://www.wowhead.com/forever/item=264108) · starts quest 94308 https://www.wowhead.com/forever/quest=94308
+- Craftsman's Writ: Explosive Sheep · item [Wowhead](https://www.wowhead.com/forever/item=264030) · starts quest 94230 https://www.wowhead.com/forever/quest=94230
+- Craftsman's Writ: Felcloth Boots · item [Wowhead](https://www.wowhead.com/forever/item=264156) · starts quest 94356 https://www.wowhead.com/forever/quest=94356
+- Craftsman's Writ: Field Repair Bot 74A · item [Wowhead](https://www.wowhead.com/forever/item=264139) · starts quest 94339 https://www.wowhead.com/forever/quest=94339
+- Craftsman's Writ: Fine Leather Pants · item [Wowhead](https://www.wowhead.com/forever/item=264039) · starts quest 94239 https://www.wowhead.com/forever/quest=94239
+- Craftsman's Writ: Fire Goggles · item [Wowhead](https://www.wowhead.com/forever/item=264087) · starts quest 94287 https://www.wowhead.com/forever/quest=94287
+- Craftsman's Writ: Fire Protection Potion · item [Wowhead](https://www.wowhead.com/forever/item=264063) · starts quest 94263 https://www.wowhead.com/forever/quest=94263
+- Craftsman's Writ: Flash Bomb · item [Wowhead](https://www.wowhead.com/forever/item=264086) · starts quest 94286 https://www.wowhead.com/forever/quest=94286
+- Craftsman's Writ: Flask of Chromatic Resistance · item [Wowhead](https://www.wowhead.com/forever/item=264121) · starts quest 94321 https://www.wowhead.com/forever/quest=94321
+- Craftsman's Writ: Free Action Potion · item [Wowhead](https://www.wowhead.com/forever/item=264015) · starts quest 94215 https://www.wowhead.com/forever/quest=94215
+- Craftsman's Writ: Frost Protection Potion · item [Wowhead](https://www.wowhead.com/forever/item=264056) · starts quest 94256 https://www.wowhead.com/forever/quest=94256
+- Craftsman's Writ: Frostsaber Boots · item [Wowhead](https://www.wowhead.com/forever/item=264151) · starts quest 94351 https://www.wowhead.com/forever/quest=94351
+- Craftsman's Writ: Ghostweave Vest · item [Wowhead](https://www.wowhead.com/forever/item=264159) · starts quest 94359 https://www.wowhead.com/forever/quest=94359
+- Craftsman's Writ: Gift of Arthas · item [Wowhead](https://www.wowhead.com/forever/item=264120) · starts quest 94320 https://www.wowhead.com/forever/quest=94320
+- Craftsman's Writ: Gnomish Alarm-O-Bot · item [Wowhead](https://www.wowhead.com/forever/item=264137) · starts quest 94337 https://www.wowhead.com/forever/quest=94337
+- Craftsman's Writ: Gnomish Universal Remote · item [Wowhead](https://www.wowhead.com/forever/item=264035) · starts quest 94235 https://www.wowhead.com/forever/quest=94235
+- Craftsman's Writ: Goblin Jumper Cables XL · item [Wowhead](https://www.wowhead.com/forever/item=264138) · starts quest 94338 https://www.wowhead.com/forever/quest=94338
+- Craftsman's Writ: Goblin Land Mine · item [Wowhead](https://www.wowhead.com/forever/item=264083) · starts quest 94283 https://www.wowhead.com/forever/quest=94283
+- Craftsman's Writ: Goblin Rocket Fuel · item [Wowhead](https://www.wowhead.com/forever/item=264065) · starts quest 94265 https://www.wowhead.com/forever/quest=94265
+- Craftsman's Writ: Golden Rod · item [Wowhead](https://www.wowhead.com/forever/item=264021) · starts quest 94221 https://www.wowhead.com/forever/quest=94221
+- Craftsman's Writ: Golden Scale Coif · item [Wowhead](https://www.wowhead.com/forever/item=264074) · starts quest 94274 https://www.wowhead.com/forever/quest=94274
+- Craftsman's Writ: Golden Scale Gauntlets · item [Wowhead](https://www.wowhead.com/forever/item=264078) · starts quest 94278 https://www.wowhead.com/forever/quest=94278
+- Craftsman's Writ: Gordok Ogre Suit · item [Wowhead](https://www.wowhead.com/forever/item=264144) · starts quest 94344 https://www.wowhead.com/forever/quest=94344
+- Craftsman's Writ: Great Rage Potion · item [Wowhead](https://www.wowhead.com/forever/item=264061) · starts quest 94261 https://www.wowhead.com/forever/quest=94261
+- Craftsman's Writ: Greater Adept's Robe · item [Wowhead](https://www.wowhead.com/forever/item=264054) · starts quest 94254 https://www.wowhead.com/forever/quest=94254
+- Craftsman's Writ: Greater Fire Protection Potion · item [Wowhead](https://www.wowhead.com/forever/item=264118) · starts quest 94318 https://www.wowhead.com/forever/quest=94318
+- Craftsman's Writ: Green Iron Boots · item [Wowhead](https://www.wowhead.com/forever/item=264028) · starts quest 94228 https://www.wowhead.com/forever/quest=94228
+- Craftsman's Writ: Green Iron Gauntlets · item [Wowhead](https://www.wowhead.com/forever/item=264026) · starts quest 94226 https://www.wowhead.com/forever/quest=94226
+- Craftsman's Writ: Green Lens · item [Wowhead](https://www.wowhead.com/forever/item=264135) · starts quest 94335 https://www.wowhead.com/forever/quest=94335
+- Craftsman's Writ: Guardian Cloak · item [Wowhead](https://www.wowhead.com/forever/item=264093) · starts quest 94293 https://www.wowhead.com/forever/quest=94293
+- Craftsman's Writ: Gyromatic Micro-Adjuster · item [Wowhead](https://www.wowhead.com/forever/item=264089) · starts quest 94289 https://www.wowhead.com/forever/quest=94289
+- Craftsman's Writ: Heavy Bronze Mace · item [Wowhead](https://www.wowhead.com/forever/item=264024) · starts quest 94224 https://www.wowhead.com/forever/quest=94224
+- Craftsman's Writ: Heavy Leather Ball · item [Wowhead](https://www.wowhead.com/forever/item=264038) · starts quest 94238 https://www.wowhead.com/forever/quest=94238
+- Craftsman's Writ: Heavy Mithril Axe · item [Wowhead](https://www.wowhead.com/forever/item=264079) · starts quest 94279 https://www.wowhead.com/forever/quest=94279
+- Craftsman's Writ: Heavy Quiver · item [Wowhead](https://www.wowhead.com/forever/item=264043) · starts quest 94243 https://www.wowhead.com/forever/quest=94243
+- Craftsman's Writ: Heavy Scorpid Helm · item [Wowhead](https://www.wowhead.com/forever/item=264149) · starts quest 94349 https://www.wowhead.com/forever/quest=94349
+- Craftsman's Writ: Herbalist's Gloves · item [Wowhead](https://www.wowhead.com/forever/item=264040) · starts quest 94240 https://www.wowhead.com/forever/quest=94240
+- Craftsman's Writ: Huge Thorium Battleaxe · item [Wowhead](https://www.wowhead.com/forever/item=264131) · starts quest 94331 https://www.wowhead.com/forever/quest=94331
+- Craftsman's Writ: Imperial Plate Chest · item [Wowhead](https://www.wowhead.com/forever/item=264129) · starts quest 94329 https://www.wowhead.com/forever/quest=94329
+- Craftsman's Writ: Inlaid Mithril Cylinder · item [Wowhead](https://www.wowhead.com/forever/item=264069) · starts quest 94269 https://www.wowhead.com/forever/quest=94269
+- Craftsman's Writ: Iridescent Hammer · item [Wowhead](https://www.wowhead.com/forever/item=264022) · starts quest 94222 https://www.wowhead.com/forever/quest=94222
+- Craftsman's Writ: Lesser Invisibility Potion · item [Wowhead](https://www.wowhead.com/forever/item=264057) · starts quest 94257 https://www.wowhead.com/forever/quest=94257
+- Craftsman's Writ: Lesser Mana Potion · item [Wowhead](https://www.wowhead.com/forever/item=264013) · starts quest 94213 https://www.wowhead.com/forever/quest=94213
+- Craftsman's Writ: Lesser Stoneshield Potion · item [Wowhead](https://www.wowhead.com/forever/item=264058) · starts quest 94258 https://www.wowhead.com/forever/quest=94258
+- Craftsman's Writ: Lesser Troll's Blood Elixir · item [Wowhead](https://www.wowhead.com/forever/item=264017) · starts quest 94217 https://www.wowhead.com/forever/quest=94217
+- Craftsman's Writ: Lesser Wizard's Robe · item [Wowhead](https://www.wowhead.com/forever/item=264047) · starts quest 94247 https://www.wowhead.com/forever/quest=94247
+- Craftsman's Writ: Lifelike Mechanical Toad · item [Wowhead](https://www.wowhead.com/forever/item=264136) · starts quest 94336 https://www.wowhead.com/forever/quest=94336
+- Craftsman's Writ: Limited Invulnerability Potion · item [Wowhead](https://www.wowhead.com/forever/item=264122) · starts quest 94322 https://www.wowhead.com/forever/quest=94322
+- Craftsman's Writ: Mageweave Bag · item [Wowhead](https://www.wowhead.com/forever/item=264104) · starts quest 94304 https://www.wowhead.com/forever/quest=94304
+- Craftsman's Writ: Major Rejuvenation Potion · item [Wowhead](https://www.wowhead.com/forever/item=264123) · starts quest 94323 https://www.wowhead.com/forever/quest=94323
+- Craftsman's Writ: Mana Potion · item [Wowhead](https://www.wowhead.com/forever/item=264062) · starts quest 94262 https://www.wowhead.com/forever/quest=94262
+- Craftsman's Writ: Masterwork Target Dummy · item [Wowhead](https://www.wowhead.com/forever/item=264134) · starts quest 94334 https://www.wowhead.com/forever/quest=94334
+- Craftsman's Writ: Mechanical Dragonling · item [Wowhead](https://www.wowhead.com/forever/item=264080) · starts quest 94280 https://www.wowhead.com/forever/quest=94280
+- Craftsman's Writ: Mechanical Repair Kit · item [Wowhead](https://www.wowhead.com/forever/item=264090) · starts quest 94290 https://www.wowhead.com/forever/quest=94290
+- Craftsman's Writ: Minor Recombobulator · item [Wowhead](https://www.wowhead.com/forever/item=264032) · starts quest 94232 https://www.wowhead.com/forever/quest=94232
+- Craftsman's Writ: Mithril Frag Bomb · item [Wowhead](https://www.wowhead.com/forever/item=264088) · starts quest 94288 https://www.wowhead.com/forever/quest=94288
+- Craftsman's Writ: Mithril Spurs · item [Wowhead](https://www.wowhead.com/forever/item=264128) · starts quest 94328 https://www.wowhead.com/forever/quest=94328
+- Craftsman's Writ: Moonsight Rifle · item [Wowhead](https://www.wowhead.com/forever/item=264031) · starts quest 94231 https://www.wowhead.com/forever/quest=94231
+- Craftsman's Writ: Moonsteel Broadsword · item [Wowhead](https://www.wowhead.com/forever/item=264073) · starts quest 94273 https://www.wowhead.com/forever/quest=94273
+- Craftsman's Writ: Nature Protection Potion · item [Wowhead](https://www.wowhead.com/forever/item=264059) · starts quest 94259 https://www.wowhead.com/forever/quest=94259
+- Craftsman's Writ: Nightscape Shoulders · item [Wowhead](https://www.wowhead.com/forever/item=264099) · starts quest 94299 https://www.wowhead.com/forever/quest=94299
+- Craftsman's Writ: Orange Martial Shirt · item [Wowhead](https://www.wowhead.com/forever/item=264112) · starts quest 94312 https://www.wowhead.com/forever/quest=94312
+- Craftsman's Writ: Orcish War Leggings · item [Wowhead](https://www.wowhead.com/forever/item=264127) · starts quest 94327 https://www.wowhead.com/forever/quest=94327
+- Craftsman's Writ: Ornate Mithril Shoulders · item [Wowhead](https://www.wowhead.com/forever/item=264071) · starts quest 94271 https://www.wowhead.com/forever/quest=94271
+- Craftsman's Writ: Ornate Spyglass · item [Wowhead](https://www.wowhead.com/forever/item=264029) · starts quest 94229 https://www.wowhead.com/forever/quest=94229
+- Craftsman's Writ: Pearl-Handled Dagger · item [Wowhead](https://www.wowhead.com/forever/item=264020) · starts quest 94220 https://www.wowhead.com/forever/quest=94220
+- Craftsman's Writ: Phoenix Pants · item [Wowhead](https://www.wowhead.com/forever/item=264051) · starts quest 94251 https://www.wowhead.com/forever/quest=94251
+- Craftsman's Writ: Pilferer's Gloves · item [Wowhead](https://www.wowhead.com/forever/item=264042) · starts quest 94242 https://www.wowhead.com/forever/quest=94242
+- Craftsman's Writ: Potion of Demonslaying · item [Wowhead](https://www.wowhead.com/forever/item=264116) · starts quest 94316 https://www.wowhead.com/forever/quest=94316
+- Craftsman's Writ: Practice Lock · item [Wowhead](https://www.wowhead.com/forever/item=264033) · starts quest 94233 https://www.wowhead.com/forever/quest=94233
+- Craftsman's Writ: Quickdraw Quiver · item [Wowhead](https://www.wowhead.com/forever/item=264097) · starts quest 94297 https://www.wowhead.com/forever/quest=94297
+- Craftsman's Writ: Radiant Belt · item [Wowhead](https://www.wowhead.com/forever/item=264126) · starts quest 94326 https://www.wowhead.com/forever/quest=94326
+- Craftsman's Writ: Radiant Circlet · item [Wowhead](https://www.wowhead.com/forever/item=264125) · starts quest 94325 https://www.wowhead.com/forever/quest=94325
+- Craftsman's Writ: Red Mageweave Pants · item [Wowhead](https://www.wowhead.com/forever/item=264111) · starts quest 94311 https://www.wowhead.com/forever/quest=94311
+- Craftsman's Writ: Red Whelp Gloves · item [Wowhead](https://www.wowhead.com/forever/item=264046) · starts quest 94246 https://www.wowhead.com/forever/quest=94246
+- Craftsman's Writ: Red Woolen Boots · item [Wowhead](https://www.wowhead.com/forever/item=264052) · starts quest 94252 https://www.wowhead.com/forever/quest=94252
+- Craftsman's Writ: Rough Bronze Leggings · item [Wowhead](https://www.wowhead.com/forever/item=264025) · starts quest 94225 https://www.wowhead.com/forever/quest=94225
+- Craftsman's Writ: Runecloth Bag · item [Wowhead](https://www.wowhead.com/forever/item=264153) · starts quest 94353 https://www.wowhead.com/forever/quest=94353
+- Craftsman's Writ: Runecloth Boots · item [Wowhead](https://www.wowhead.com/forever/item=264154) · starts quest 94354 https://www.wowhead.com/forever/quest=94354
+- Craftsman's Writ: Runic Leather Bracers · item [Wowhead](https://www.wowhead.com/forever/item=264150) · starts quest 94350 https://www.wowhead.com/forever/quest=94350
+- Craftsman's Writ: Runic Leather Headband · item [Wowhead](https://www.wowhead.com/forever/item=264146) · starts quest 94346 https://www.wowhead.com/forever/quest=94346
+- Craftsman's Writ: Shadow Goggles · item [Wowhead](https://www.wowhead.com/forever/item=264034) · starts quest 94234 https://www.wowhead.com/forever/quest=94234
+- Craftsman's Writ: Shadow Oil · item [Wowhead](https://www.wowhead.com/forever/item=264064) · starts quest 94264 https://www.wowhead.com/forever/quest=94264
+- Craftsman's Writ: Shadow Protection Potion · item [Wowhead](https://www.wowhead.com/forever/item=264014) · starts quest 94214 https://www.wowhead.com/forever/quest=94214
+- Craftsman's Writ: Shadoweave Gloves · item [Wowhead](https://www.wowhead.com/forever/item=264105) · starts quest 94305 https://www.wowhead.com/forever/quest=94305
+- Craftsman's Writ: Shadoweave Mask · item [Wowhead](https://www.wowhead.com/forever/item=264158) · starts quest 94358 https://www.wowhead.com/forever/quest=94358
+- Craftsman's Writ: Shadoweave Robe · item [Wowhead](https://www.wowhead.com/forever/item=264107) · starts quest 94307 https://www.wowhead.com/forever/quest=94307
+- Craftsman's Writ: Silver Skeleton Key · item [Wowhead](https://www.wowhead.com/forever/item=264023) · starts quest 94223 https://www.wowhead.com/forever/quest=94223
+- Craftsman's Writ: Small Silk Pack · item [Wowhead](https://www.wowhead.com/forever/item=264050) · starts quest 94250 https://www.wowhead.com/forever/quest=94250
+- Craftsman's Writ: Sniper Scope · item [Wowhead](https://www.wowhead.com/forever/item=264141) · starts quest 94341 https://www.wowhead.com/forever/quest=94341
+- Craftsman's Writ: Solid Sharpening Stone · item [Wowhead](https://www.wowhead.com/forever/item=264075) · starts quest 94275 https://www.wowhead.com/forever/quest=94275
+- Craftsman's Writ: Soul Pouch · item [Wowhead](https://www.wowhead.com/forever/item=264160) · starts quest 94360 https://www.wowhead.com/forever/quest=94360
+- Craftsman's Writ: Spider Silk Slippers · item [Wowhead](https://www.wowhead.com/forever/item=264055) · starts quest 94255 https://www.wowhead.com/forever/quest=94255
+- Craftsman's Writ: Star Belt · item [Wowhead](https://www.wowhead.com/forever/item=264109) · starts quest 94309 https://www.wowhead.com/forever/quest=94309
+- Craftsman's Writ: Steel Plate Helm · item [Wowhead](https://www.wowhead.com/forever/item=264068) · starts quest 94268 https://www.wowhead.com/forever/quest=94268
+- Craftsman's Writ: Steel Weapon Chain · item [Wowhead](https://www.wowhead.com/forever/item=264070) · starts quest 94270 https://www.wowhead.com/forever/quest=94270
+- Craftsman's Writ: Swift Boots · item [Wowhead](https://www.wowhead.com/forever/item=264098) · starts quest 94298 https://www.wowhead.com/forever/quest=94298
+- Craftsman's Writ: Thick Leather Ammo Pouch · item [Wowhead](https://www.wowhead.com/forever/item=264103) · starts quest 94303 https://www.wowhead.com/forever/quest=94303
+- Craftsman's Writ: Tranquil Mechanical Yeti · item [Wowhead](https://www.wowhead.com/forever/item=264142) · starts quest 94342 https://www.wowhead.com/forever/quest=94342
+- Craftsman's Writ: Truesilver Rod · item [Wowhead](https://www.wowhead.com/forever/item=264077) · starts quest 94277 https://www.wowhead.com/forever/quest=94277
+- Craftsman's Writ: Truesilver Transformer · item [Wowhead](https://www.wowhead.com/forever/item=264140) · starts quest 94340 https://www.wowhead.com/forever/quest=94340
+- Craftsman's Writ: Turtle Scale Breastplate · item [Wowhead](https://www.wowhead.com/forever/item=264102) · starts quest 94302 https://www.wowhead.com/forever/quest=94302
+- Craftsman's Writ: Tuxedo Jacket · item [Wowhead](https://www.wowhead.com/forever/item=264155) · starts quest 94355 https://www.wowhead.com/forever/quest=94355
+- Craftsman's Writ: Unstable Trigger · item [Wowhead](https://www.wowhead.com/forever/item=264085) · starts quest 94285 https://www.wowhead.com/forever/quest=94285
+- Craftsman's Writ: Volcanic Breastplate · item [Wowhead](https://www.wowhead.com/forever/item=264145) · starts quest 94345 https://www.wowhead.com/forever/quest=94345
+- Craftsman's Writ: White Bandit Mask · item [Wowhead](https://www.wowhead.com/forever/item=264113) · starts quest 94313 https://www.wowhead.com/forever/quest=94313
+- Craftsman's Writ: Wicked Leather Bracers · item [Wowhead](https://www.wowhead.com/forever/item=264147) · starts quest 94347 https://www.wowhead.com/forever/quest=94347
+- Craftsman's Writ: Wicked Leather Pants · item [Wowhead](https://www.wowhead.com/forever/item=264143) · starts quest 94343 https://www.wowhead.com/forever/quest=94343
+- Craftsman's Writ: Wicked Mithril Blade · item [Wowhead](https://www.wowhead.com/forever/item=264076) · starts quest 94276 https://www.wowhead.com/forever/quest=94276
+- Craftsman's Writ: Wild Leather Helmet · item [Wowhead](https://www.wowhead.com/forever/item=264095) · starts quest 94295 https://www.wowhead.com/forever/quest=94295
+- Craftsman's Writ: Wild Leather Shoulders · item [Wowhead](https://www.wowhead.com/forever/item=264096) · starts quest 94296 https://www.wowhead.com/forever/quest=94296
+- Craftsman's Writ: Wildvine Potion · item [Wowhead](https://www.wowhead.com/forever/item=264067) · starts quest 94267 https://www.wowhead.com/forever/quest=94267
+- Craftsman's Writ: Wizardweave Turban · item [Wowhead](https://www.wowhead.com/forever/item=264152) · starts quest 94352 https://www.wowhead.com/forever/quest=94352
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

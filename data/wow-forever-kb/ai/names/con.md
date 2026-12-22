@@ -1,0 +1,59 @@
+# Item names starting with CON
+
+Name · slot/type · required level
+
+- [Concoction of Cleansing](https://gblaku.github.io/wow-forever-kb/ai/item/268298.md) · Non-equippable Quest · req -
+- [Condensed Elemental Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/278796.md) · Non-equippable Junk · req -
+- [Condensed Mana Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/18286.md) · Non-equippable Junk · req -
+- [Condor Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/15864.md) · Wrist Cloth · req -
+- [Conductive Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/277231.md) · Hands Mail · req 40
+- [Conductive Shield Coating](https://gblaku.github.io/wow-forever-kb/ai/item/228980.md) · Non-equippable Temporary · req 40
+- [Confidential Message](https://gblaku.github.io/wow-forever-kb/ai/item/210967.md) · Non-equippable Junk · req 1
+- [Conjured Bread](https://gblaku.github.io/wow-forever-kb/ai/item/1113.md) · Non-equippable Food & Drink · req 5
+- [Conjured Cinnamon Roll](https://gblaku.github.io/wow-forever-kb/ai/item/22895.md) · Non-equippable Food & Drink · req 55
+- [Conjured Crystal Water](https://gblaku.github.io/wow-forever-kb/ai/item/8079.md) · Non-equippable Food & Drink · req 55
+- [Conjured Fresh Water](https://gblaku.github.io/wow-forever-kb/ai/item/2288.md) · Non-equippable Food & Drink · req 5
+- [Conjured Mineral Water](https://gblaku.github.io/wow-forever-kb/ai/item/8077.md) · Non-equippable Food & Drink · req 35
+- [Conjured Muffin](https://gblaku.github.io/wow-forever-kb/ai/item/5349.md) · Non-equippable Food & Drink · req 1
+- [Conjured Pumpernickel](https://gblaku.github.io/wow-forever-kb/ai/item/1487.md) · Non-equippable Food & Drink · req 25
+- [Conjured Purified Water](https://gblaku.github.io/wow-forever-kb/ai/item/2136.md) · Non-equippable Food & Drink · req 15
+- [Conjured Rye](https://gblaku.github.io/wow-forever-kb/ai/item/1114.md) · Non-equippable Food & Drink · req 15
+- [Conjured Sourdough](https://gblaku.github.io/wow-forever-kb/ai/item/8075.md) · Non-equippable Food & Drink · req 35
+- [Conjured Sparkling Water](https://gblaku.github.io/wow-forever-kb/ai/item/8078.md) · Non-equippable Food & Drink · req 45
+- [Conjured Spring Water](https://gblaku.github.io/wow-forever-kb/ai/item/3772.md) · Non-equippable Food & Drink · req 25
+- [Conjured Sweet Roll](https://gblaku.github.io/wow-forever-kb/ai/item/8076.md) · Non-equippable Food & Drink · req 45
+- [Conjured Water](https://gblaku.github.io/wow-forever-kb/ai/item/5350.md) · Non-equippable Food & Drink · req 1
+- [Conjurer's Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/9846.md) · Wrist Cloth · req 30
+- [Conjurer's Breeches](https://gblaku.github.io/wow-forever-kb/ai/item/9851.md) · Legs Cloth · req 32
+- [Conjurer's Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/9853.md) · Waist Cloth · req 29
+- [Conjurer's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9847.md) · Back Cloth · req 28
+- [Conjurer's Codex](https://gblaku.github.io/wow-forever-kb/ai/item/220353.md) · Non-equippable Reagent · req -
+- [Conjurer's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/9848.md) · Hands Cloth · req 31
+- [Conjurer's Hood](https://gblaku.github.io/wow-forever-kb/ai/item/9849.md) · Head Cloth · req 31
+- [Conjurer's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/9850.md) · Shoulder Cloth · req 31
+- [Conjurer's Robe](https://gblaku.github.io/wow-forever-kb/ai/item/9852.md) · Chest Cloth · req 33
+- [Conjurer's Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/9845.md) · Feet Cloth · req 30
+- [Conjurer's Sphere](https://gblaku.github.io/wow-forever-kb/ai/item/15918.md) · Held In Off-hand Miscellaneous · req 33
+- [Conjurer's Vest](https://gblaku.github.io/wow-forever-kb/ai/item/9844.md) · Chest Cloth · req 33
+- [Conk Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/3208.md) · Two-Hand Two-Handed Mace · req 43
+- [Conqueror's Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/21331.md) · Chest Plate · req 60
+- [Conqueror's Crown](https://gblaku.github.io/wow-forever-kb/ai/item/21329.md) · Head Plate · req 60
+- [Conqueror's Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/21333.md) · Feet Plate · req 60
+- [Conqueror's Helm](https://gblaku.github.io/wow-forever-kb/ai/item/254392.md) · Non-equippable Quest · req -
+- [Conqueror's Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/21332.md) · Legs Plate · req 60
+- [Conqueror's Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/12059.md) · Neck Miscellaneous · req -
+- [Conqueror's Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/21330.md) · Shoulder Plate · req 60
+- [Consecrated Holy Salts](https://gblaku.github.io/wow-forever-kb/ai/item/276468.md) · Non-equippable Junk · req 1
+- [Consecrated Letter](https://gblaku.github.io/wow-forever-kb/ai/item/9570.md) · Non-equippable Quest · req -
+- [Consecrated Relic Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/3790.md) · Trinket Miscellaneous · req 30
+- [Consecrated Rune](https://gblaku.github.io/wow-forever-kb/ai/item/9563.md) · Non-equippable Quest · req -
+- [Consecrated Scroll](https://gblaku.github.io/wow-forever-kb/ai/item/282423.md) · Non-equippable Quest · req -
+- [Consecrated Sharpening Stone](https://gblaku.github.io/wow-forever-kb/ai/item/23122.md) · Non-equippable Other · req 50
+- [Consecrated Wand](https://gblaku.github.io/wow-forever-kb/ai/item/5244.md) · Ranged Wand · req -
+- [Conservator Helm](https://gblaku.github.io/wow-forever-kb/ai/item/12018.md) · Head Mail · req -
+- [Console Key](https://gblaku.github.io/wow-forever-kb/ai/item/5089.md) · Non-equippable Key · req -
+- [Constable Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/6676.md) · Shield Shield · req -
+- [Contest Winner's Tabard](https://gblaku.github.io/wow-forever-kb/ai/item/19160.md) · Tabard Miscellaneous · req -
+- [Control Console Operating Manual](https://gblaku.github.io/wow-forever-kb/ai/item/5088.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

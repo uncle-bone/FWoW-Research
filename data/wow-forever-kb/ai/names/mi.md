@@ -1,0 +1,182 @@
+# Item names starting with MI
+
+Name · slot/type · required level
+
+- [Middle Map Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/9253.md) · Non-equippable Quest · req -
+- [Middle of Gelkak's Key](https://gblaku.github.io/wow-forever-kb/ai/item/7499.md) · Non-equippable Quest · req -
+- [Midnight Axe](https://gblaku.github.io/wow-forever-kb/ai/item/12250.md) · Two-Hand Two-Handed Axe · req 29
+- [Midnight Haze](https://gblaku.github.io/wow-forever-kb/ai/item/22803.md) · One-Hand Dagger · req 60
+- [Midnight Mace](https://gblaku.github.io/wow-forever-kb/ai/item/936.md) · One-Hand One-Handed Mace · req 33
+- [Midnight Orb](https://gblaku.github.io/wow-forever-kb/ai/item/1261.md) · Non-equippable Quest · req -
+- [Midsummer Sausage](https://gblaku.github.io/wow-forever-kb/ai/item/23326.md) · Non-equippable Other · req 1
+- [Might of Cenarius](https://gblaku.github.io/wow-forever-kb/ai/item/21189.md) · Finger Miscellaneous · req -
+- [Might of Hakkar](https://gblaku.github.io/wow-forever-kb/ai/item/10838.md) · Main Hand One-Handed Mace · req 49
+- [Might of Menethil](https://gblaku.github.io/wow-forever-kb/ai/item/22798.md) · Two-Hand Two-Handed Mace · req 60
+- [Might of the Scourge](https://gblaku.github.io/wow-forever-kb/ai/item/23548.md) · Non-equippable Quest · req 60
+- [Might of the Timbermaw](https://gblaku.github.io/wow-forever-kb/ai/item/19044.md) · Waist Leather · req 53
+- [Might of the Tribe](https://gblaku.github.io/wow-forever-kb/ai/item/22712.md) · Back Cloth · req 60
+- [Mightfish Steak](https://gblaku.github.io/wow-forever-kb/ai/item/13934.md) · Non-equippable Food & Drink · req 45
+- [Mighty Armsplints](https://gblaku.github.io/wow-forever-kb/ai/item/10147.md) · Wrist Leather · req 55
+- [Mighty Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10146.md) · Feet Leather · req 56
+- [Mighty Chain Pants](https://gblaku.github.io/wow-forever-kb/ai/item/4800.md) · Legs Mail · req 18
+- [Mighty Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/10148.md) · Back Cloth · req 53
+- [Mighty Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10149.md) · Hands Leather · req 56
+- [Mighty Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10145.md) · Waist Leather · req 54
+- [Mighty Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/10150.md) · Head Leather · req 57
+- [Mighty Iron Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/3492.md) · One-Hand One-Handed Mace · req 25
+- [Mighty Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/10152.md) · Legs Leather · req 58
+- [Mighty Rage Potion](https://gblaku.github.io/wow-forever-kb/ai/item/13442.md) · Non-equippable Potions · req 46
+- [Mighty Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/10153.md) · Shoulder Leather · req 57
+- [Mighty Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/10151.md) · Chest Leather · req 59
+- [Migi's Friendship Bracelet](https://gblaku.github.io/wow-forever-kb/ai/item/281273.md) · Wrist Mail · req -
+- [Migi's Lunch](https://gblaku.github.io/wow-forever-kb/ai/item/277284.md) · Non-equippable Quest · req -
+- [Mild Spices](https://gblaku.github.io/wow-forever-kb/ai/item/2678.md) · Non-equippable Other · req -
+- [Mildewed Letter](https://gblaku.github.io/wow-forever-kb/ai/item/22765.md) · Non-equippable Junk · req -
+- [Militant Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/15211.md) · One-Hand One-Handed Sword · req 17
+- [Militant's Band](https://gblaku.github.io/wow-forever-kb/ai/item/271913.md) · Finger Miscellaneous · req 58
+- [Militant's Band](https://gblaku.github.io/wow-forever-kb/ai/item/271914.md) · Finger Miscellaneous · req 48
+- [Militant's Band](https://gblaku.github.io/wow-forever-kb/ai/item/271915.md) · Finger Miscellaneous · req 38
+- [Militant's Band](https://gblaku.github.io/wow-forever-kb/ai/item/271916.md) · Finger Miscellaneous · req 28
+- [Military Ranks of the Horde & Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/18675.md) · Non-equippable Junk · req -
+- [Militia Bow](https://gblaku.github.io/wow-forever-kb/ai/item/276685.md) · Ranged Bow · req -
+- [Militia Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/2249.md) · Shield Shield · req -
+- [Militia Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/2224.md) · One-Hand Dagger · req -
+- [Militia Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/5580.md) · Main Hand One-Handed Mace · req -
+- [Militia Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2543.md) · Legs Mail · req 1
+- [Militia Quarterstaff](https://gblaku.github.io/wow-forever-kb/ai/item/1159.md) · Two-Hand Staff · req -
+- [Militia Shortblade](https://gblaku.github.io/wow-forever-kb/ai/item/248007.md) · One-Hand Dagger · req -
+- [Militia Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/1161.md) · Main Hand One-Handed Sword · req -
+- [Militia Sword](https://gblaku.github.io/wow-forever-kb/ai/item/248006.md) · Main Hand One-Handed Sword · req -
+- [Militia Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/5579.md) · Two-Hand Two-Handed Mace · req -
+- [Milli's Lexicon](https://gblaku.github.io/wow-forever-kb/ai/item/18536.md) · Held In Off-hand Miscellaneous · req -
+- [Milli's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/18535.md) · Shield Shield · req -
+- [Milly's Harvest](https://gblaku.github.io/wow-forever-kb/ai/item/11119.md) · Non-equippable Quest · req -
+- [Mind Carver](https://gblaku.github.io/wow-forever-kb/ai/item/18396.md) · Main Hand One-Handed Sword · req 57
+- [Mind Quickening Gem](https://gblaku.github.io/wow-forever-kb/ai/item/19339.md) · Trinket Miscellaneous · req 60
+- [Mind's Eye](https://gblaku.github.io/wow-forever-kb/ai/item/3616.md) · Non-equippable Quest · req -
+- [Mind-numbing Poison](https://gblaku.github.io/wow-forever-kb/ai/item/5237.md) · Non-equippable Other · req 24
+- [Mind-numbing Poison II](https://gblaku.github.io/wow-forever-kb/ai/item/6951.md) · Non-equippable Other · req 38
+- [Mind-numbing Poison III](https://gblaku.github.io/wow-forever-kb/ai/item/9186.md) · Non-equippable Other · req 52
+- [Mindbender Loop](https://gblaku.github.io/wow-forever-kb/ai/item/5009.md) · Finger Miscellaneous · req 31
+- [Mindburst Medallion](https://gblaku.github.io/wow-forever-kb/ai/item/11196.md) · Neck Miscellaneous · req -
+- [Mindfang](https://gblaku.github.io/wow-forever-kb/ai/item/20214.md) · Main Hand Dagger · req 55
+- [Mindseye Circle](https://gblaku.github.io/wow-forever-kb/ai/item/10634.md) · Finger Miscellaneous · req 41
+- [Mindslicer](https://gblaku.github.io/wow-forever-kb/ai/item/270069.md) · Main Hand Dagger · req -
+- [Mindsurge Robe](https://gblaku.github.io/wow-forever-kb/ai/item/18532.md) · Chest Cloth · req 57
+- [Mindtap Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/18371.md) · Trinket Miscellaneous · req 56
+- [Mindtear Band](https://gblaku.github.io/wow-forever-kb/ai/item/20632.md) · Finger Miscellaneous · req 60
+- [Mindthrust Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/1974.md) · Wrist Cloth · req 17
+- [Miner's Cape](https://gblaku.github.io/wow-forever-kb/ai/item/5444.md) · Back Cloth · req 14
+- [Miner's Hat of the Deep](https://gblaku.github.io/wow-forever-kb/ai/item/9429.md) · Head Cloth · req 39
+- [Miner's Revenge](https://gblaku.github.io/wow-forever-kb/ai/item/1893.md) · Two-Hand Two-Handed Axe · req -
+- [Miner's Workboots](https://gblaku.github.io/wow-forever-kb/ai/item/270013.md) · Feet Leather · req -
+- [Miner's Workgloves](https://gblaku.github.io/wow-forever-kb/ai/item/270012.md) · Hands Cloth · req -
+- [Miners' Gear](https://gblaku.github.io/wow-forever-kb/ai/item/2640.md) · Non-equippable Quest · req -
+- [Miners' Union Card](https://gblaku.github.io/wow-forever-kb/ai/item/1894.md) · Non-equippable Quest · req -
+- [Miniature Cannon Balls](https://gblaku.github.io/wow-forever-kb/ai/item/13377.md) · Ammo Bullet · req 56
+- [Miniature Morphologic Mimic Encabulator](https://gblaku.github.io/wow-forever-kb/ai/item/253260.md) · Non-equippable Junk · req 61
+- [Miniature Platinum Discs](https://gblaku.github.io/wow-forever-kb/ai/item/6064.md) · Non-equippable Quest · req -
+- [Miniaturization Residue](https://gblaku.github.io/wow-forever-kb/ai/item/18956.md) · Non-equippable Quest · req -
+- [Mining for Dummies](https://gblaku.github.io/wow-forever-kb/ai/item/247840.md) · Non-equippable Other · req -
+- [Mining Pick](https://gblaku.github.io/wow-forever-kb/ai/item/2901.md) · Main Hand Miscellaneous · req 1
+- [Mining Tools](https://gblaku.github.io/wow-forever-kb/ai/item/247816.md) · Non-equippable Quest · req -
+- [Minion's Scourgestone](https://gblaku.github.io/wow-forever-kb/ai/item/12840.md) · Non-equippable Quest · req -
+- [Miniscule Diamond Ring](https://gblaku.github.io/wow-forever-kb/ai/item/7339.md) · Finger Miscellaneous · req -
+- [Minor Arcane Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/247754.md) · Non-equippable Elixirs · req 1
+- [Minor Channeling Ring](https://gblaku.github.io/wow-forever-kb/ai/item/1449.md) · Finger Miscellaneous · req -
+- [Minor Cleric's Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/250330.md) · Non-equippable Elixirs · req 5
+- [Minor Darkmoon Prize](https://gblaku.github.io/wow-forever-kb/ai/item/19298.md) · Non-equippable Other · req 15
+- [Minor Discolored Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/4596.md) · Non-equippable Potions · req 5
+- [Minor Essence of the Four Winds](https://gblaku.github.io/wow-forever-kb/ai/item/251930.md) · Non-equippable Junk · req -
+- [Minor Frenzy Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250938.md) · Non-equippable Potions · req 5
+- [Minor Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/118.md) · Non-equippable Potions · req 1
+- [Minor Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/287966.md) · Non-equippable Potions · req 1
+- [Minor Healthstone](https://gblaku.github.io/wow-forever-kb/ai/item/5512.md) · Non-equippable Other · req 1
+- [Minor Healthstone](https://gblaku.github.io/wow-forever-kb/ai/item/19004.md) · Non-equippable Other · req 1
+- [Minor Healthstone](https://gblaku.github.io/wow-forever-kb/ai/item/19005.md) · Non-equippable Other · req 1
+- [Minor Mageblood Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/250339.md) · Non-equippable Elixirs · req 5
+- [Minor Magic Resistance Potion](https://gblaku.github.io/wow-forever-kb/ai/item/3384.md) · Non-equippable Potions · req 12
+- [Minor Mana Oil](https://gblaku.github.io/wow-forever-kb/ai/item/20745.md) · Non-equippable Other · req 20
+- [Minor Mana Potion](https://gblaku.github.io/wow-forever-kb/ai/item/2455.md) · Non-equippable Potions · req 5
+- [Minor Mana Potion](https://gblaku.github.io/wow-forever-kb/ai/item/287968.md) · Non-equippable Potions · req 1
+- [Minor Mender's Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250944.md) · Non-equippable Potions · req 5
+- [Minor Quinn's Potion](https://gblaku.github.io/wow-forever-kb/ai/item/3165.md) · Non-equippable Quest · req -
+- [Minor Recombobulator](https://gblaku.github.io/wow-forever-kb/ai/item/4381.md) · Trinket Miscellaneous · req -
+- [Minor Rejuvenation Potion](https://gblaku.github.io/wow-forever-kb/ai/item/2456.md) · Non-equippable Potions · req 5
+- [Minor Soulstone](https://gblaku.github.io/wow-forever-kb/ai/item/5232.md) · Non-equippable Other · req -
+- [Minor Spellblasting Potion](https://gblaku.github.io/wow-forever-kb/ai/item/250932.md) · Non-equippable Potions · req 5
+- [Minor Troll's Blood Elixir](https://gblaku.github.io/wow-forever-kb/ai/item/3382.md) · Non-equippable Elixirs · req 1
+- [Minor Wizard Oil](https://gblaku.github.io/wow-forever-kb/ai/item/20744.md) · Non-equippable Other · req 5
+- [Minshina's Skull](https://gblaku.github.io/wow-forever-kb/ai/item/4864.md) · Non-equippable Quest · req -
+- [Mirage Mirror](https://gblaku.github.io/wow-forever-kb/ai/item/277844.md) · Trinket Miscellaneous · req 35
+- [Mirage Mirror](https://gblaku.github.io/wow-forever-kb/ai/item/278744.md) · Non-equippable Quest · req 35
+- [Mirah's Song](https://gblaku.github.io/wow-forever-kb/ai/item/15806.md) · One-Hand One-Handed Sword · req -
+- [Mire Lord Fungus](https://gblaku.github.io/wow-forever-kb/ai/item/6081.md) · Non-equippable Quest · req -
+- [Mirefin Head](https://gblaku.github.io/wow-forever-kb/ai/item/5847.md) · Non-equippable Quest · req -
+- [Mirkweed Pods](https://gblaku.github.io/wow-forever-kb/ai/item/278201.md) · Non-equippable Quest · req 20
+- [Mirror Lake Water Sample](https://gblaku.github.io/wow-forever-kb/ai/item/7206.md) · Non-equippable Quest · req -
+- [Mirrorscale's Wing](https://gblaku.github.io/wow-forever-kb/ai/item/277972.md) · Non-equippable Quest · req -
+- [Miscellaneous Goblin Supplies](https://gblaku.github.io/wow-forever-kb/ai/item/2252.md) · Non-equippable Quest · req -
+- [Mish'undare, Circlet of the Mind Flayer](https://gblaku.github.io/wow-forever-kb/ai/item/19375.md) · Head Cloth · req 60
+- [Mishandled Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/241655.md) · Non-equippable Other · req 60
+- [Mishandled Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/241656.md) · Non-equippable Other · req 60
+- [Mishandled Recurve Bow](https://gblaku.github.io/wow-forever-kb/ai/item/2782.md) · Ranged Bow · req 19
+- [Misplaced Package](https://gblaku.github.io/wow-forever-kb/ai/item/277505.md) · Non-equippable Quest · req -
+- [Misplaced Pantaloons](https://gblaku.github.io/wow-forever-kb/ai/item/276201.md) · Legs Mail · req 40
+- [Misplaced Servo Arm](https://gblaku.github.io/wow-forever-kb/ai/item/23221.md) · One-Hand One-Handed Mace · req 60
+- [Misplaced Shooter](https://gblaku.github.io/wow-forever-kb/ai/item/277255.md) · Ranged Gun · req -
+- [Missing Mail](https://gblaku.github.io/wow-forever-kb/ai/item/258323.md) · Non-equippable Quest · req -
+- [Mission Brief: Ashenvale](https://gblaku.github.io/wow-forever-kb/ai/item/219773.md) · Non-equippable Junk · req -
+- [Mission Brief: Duskwood](https://gblaku.github.io/wow-forever-kb/ai/item/219526.md) · Non-equippable Junk · req -
+- [Mission Brief: Feralas](https://gblaku.github.io/wow-forever-kb/ai/item/219775.md) · Non-equippable Junk · req -
+- [Mission Brief: Hinterlands](https://gblaku.github.io/wow-forever-kb/ai/item/219774.md) · Non-equippable Junk · req -
+- [Mist Veil's Lockbox](https://gblaku.github.io/wow-forever-kb/ai/item/12192.md) · Non-equippable Quest · req -
+- [Mistletoe](https://gblaku.github.io/wow-forever-kb/ai/item/21519.md) · Non-equippable Junk · req -
+- [Mistmantle Family Ring](https://gblaku.github.io/wow-forever-kb/ai/item/3629.md) · Non-equippable Quest · req -
+- [Mistscape Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7113.md) · Chest Cloth · req 41
+- [Mistscape Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4047.md) · Feet Cloth · req 38
+- [Mistscape Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/4045.md) · Wrist Cloth · req 37
+- [Mistscape Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4735.md) · Back Cloth · req 36
+- [Mistscape Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/6428.md) · Hands Cloth · req 38
+- [Mistscape Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/4734.md) · Shoulder Cloth · req 38
+- [Mistscape Pants](https://gblaku.github.io/wow-forever-kb/ai/item/4046.md) · Legs Cloth · req 40
+- [Mistscape Robe](https://gblaku.github.io/wow-forever-kb/ai/item/6427.md) · Chest Cloth · req 41
+- [Mistscape Sash](https://gblaku.github.io/wow-forever-kb/ai/item/4736.md) · Waist Cloth · req 37
+- [Mistscape Stave](https://gblaku.github.io/wow-forever-kb/ai/item/7611.md) · Held In Off-hand Miscellaneous · req 41
+- [Mistscape Wizard Hat](https://gblaku.github.io/wow-forever-kb/ai/item/6429.md) · Head Cloth · req 39
+- [Mistspray Kilt](https://gblaku.github.io/wow-forever-kb/ai/item/4976.md) · Legs Leather · req -
+- [Mistvale Giblets](https://gblaku.github.io/wow-forever-kb/ai/item/3919.md) · Non-equippable Quest · req -
+- [Mistwalker Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10629.md) · Feet Cloth · req 45
+- [Misty Reed Mahi Mahi](https://gblaku.github.io/wow-forever-kb/ai/item/16970.md) · Non-equippable Quest · req -
+- [Mithril Bar](https://gblaku.github.io/wow-forever-kb/ai/item/3860.md) · Non-equippable Metal & Stone · req -
+- [Mithril Blacksmith Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/285280.md) · Thrown Thrown · req 34
+- [Mithril Blunderbuss](https://gblaku.github.io/wow-forever-kb/ai/item/10508.md) · Ranged Gun · req 36
+- [Mithril Bound Trunk](https://gblaku.github.io/wow-forever-kb/ai/item/21228.md) · Non-equippable Junk · req -
+- [Mithril Casing](https://gblaku.github.io/wow-forever-kb/ai/item/10561.md) · Non-equippable Parts · req -
+- [Mithril Claws](https://gblaku.github.io/wow-forever-kb/ai/item/250609.md) · One-Hand Fist Weapon · req 40
+- [Mithril Claymore](https://gblaku.github.io/wow-forever-kb/ai/item/250610.md) · Two-Hand Two-Handed Sword · req 40
+- [Mithril Coif](https://gblaku.github.io/wow-forever-kb/ai/item/7931.md) · Head Mail · req 41
+- [Mithril Frag Bomb](https://gblaku.github.io/wow-forever-kb/ai/item/10514.md) · Non-equippable Explosives · req -
+- [Mithril Gyro-Shot](https://gblaku.github.io/wow-forever-kb/ai/item/10513.md) · Ammo Bullet · req 44
+- [Mithril Head Trout](https://gblaku.github.io/wow-forever-kb/ai/item/8364.md) · Non-equippable Food & Drink · req 25
+- [Mithril Heavy-bore Rifle](https://gblaku.github.io/wow-forever-kb/ai/item/10510.md) · Ranged Gun · req 39
+- [Mithril Insignia](https://gblaku.github.io/wow-forever-kb/ai/item/8663.md) · Trinket Miscellaneous · req -
+- [Mithril Lockbox](https://gblaku.github.io/wow-forever-kb/ai/item/5758.md) · Non-equippable Junk · req -
+- [Mithril Lotterybox](https://gblaku.github.io/wow-forever-kb/ai/item/8506.md) · Non-equippable Junk · req -
+- [Mithril Mechanical Dragonling](https://gblaku.github.io/wow-forever-kb/ai/item/10576.md) · Trinket Miscellaneous · req 40
+- [Mithril Ore](https://gblaku.github.io/wow-forever-kb/ai/item/3858.md) · Non-equippable Metal & Stone · req -
+- [Mithril Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/8686.md) · Non-equippable Quest · req 1
+- [Mithril Plate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7924.md) · Wrist Mail · req 40
+- [Mithril Plate Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7925.md) · Hands Mail · req 40
+- [Mithril Plate Pants](https://gblaku.github.io/wow-forever-kb/ai/item/7920.md) · Legs Mail · req 40
+- [Mithril Plate Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7932.md) · Shoulder Mail · req 42
+- [Mithril Shield Spike](https://gblaku.github.io/wow-forever-kb/ai/item/7967.md) · Non-equippable Permanent · req -
+- [Mithril Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/250607.md) · One-Hand Dagger · req 36
+- [Mithril Spurs](https://gblaku.github.io/wow-forever-kb/ai/item/7969.md) · Non-equippable Permanent · req -
+- [Mithril Stiletto](https://gblaku.github.io/wow-forever-kb/ai/item/250611.md) · One-Hand Dagger · req 42
+- [Mithril Tube](https://gblaku.github.io/wow-forever-kb/ai/item/10559.md) · Non-equippable Parts · req -
+- [Mithril Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/250608.md) · Two-Hand Two-Handed Mace · req 38
+- [Mixed Berries](https://gblaku.github.io/wow-forever-kb/ai/item/11415.md) · Non-equippable Food & Drink · req 45
+- [Mixologist's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/12793.md) · Chest Leather · req 50
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

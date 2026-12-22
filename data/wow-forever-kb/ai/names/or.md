@@ -1,0 +1,81 @@
+# Item names starting with OR
+
+Name · slot/type · required level
+
+- [Or'Kalar's Head](https://gblaku.github.io/wow-forever-kb/ai/item/4551.md) · Non-equippable Quest · req -
+- [Oracle Crystal](https://gblaku.github.io/wow-forever-kb/ai/item/6442.md) · Non-equippable Quest · req -
+- [Orange Dye](https://gblaku.github.io/wow-forever-kb/ai/item/6261.md) · Non-equippable Other · req -
+- [Orange Hakkari Bijou](https://gblaku.github.io/wow-forever-kb/ai/item/19710.md) · Non-equippable Quest · req 58
+- [Orange Mageweave Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/10056.md) · Shirt Miscellaneous · req -
+- [Orange Martial Shirt](https://gblaku.github.io/wow-forever-kb/ai/item/10052.md) · Shirt Miscellaneous · req -
+- [Orange Murloc Egg](https://gblaku.github.io/wow-forever-kb/ai/item/20651.md) · Non-equippable Junk · req -
+- [Orb Fragments](https://gblaku.github.io/wow-forever-kb/ai/item/209800.md) · Non-equippable Quest · req 1
+- [Orb of Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/191268.md) · Non-equippable Other · req 1
+- [Orb of Dar'Orahil](https://gblaku.github.io/wow-forever-kb/ai/item/15108.md) · Held In Off-hand Miscellaneous · req -
+- [Orb of Deception](https://gblaku.github.io/wow-forever-kb/ai/item/1973.md) · Non-equippable Miscellaneous · req 54
+- [Orb of Des](https://gblaku.github.io/wow-forever-kb/ai/item/210765.md) · Non-equippable Quest · req 1
+- [Orb of Draconic Energy](https://gblaku.github.io/wow-forever-kb/ai/item/12300.md) · Non-equippable Quest · req -
+- [Orb of Fire](https://gblaku.github.io/wow-forever-kb/ai/item/12805.md) · Trinket Miscellaneous · req -
+- [Orb of Lorica](https://gblaku.github.io/wow-forever-kb/ai/item/11262.md) · Held In Off-hand Miscellaneous · req -
+- [Orb of Mistmantle](https://gblaku.github.io/wow-forever-kb/ai/item/13031.md) · Held In Off-hand Miscellaneous · req 23
+- [Orb of Mystic Insight](https://gblaku.github.io/wow-forever-kb/ai/item/249394.md) · Held In Off-hand Miscellaneous · req 25
+- [Orb of Noh'Orahil](https://gblaku.github.io/wow-forever-kb/ai/item/15107.md) · Held In Off-hand Miscellaneous · req -
+- [Orb of Power](https://gblaku.github.io/wow-forever-kb/ai/item/4838.md) · Held In Off-hand Miscellaneous · req 21
+- [Orb of Soran'ruk](https://gblaku.github.io/wow-forever-kb/ai/item/6898.md) · Held In Off-hand Miscellaneous · req -
+- [Orb of Souls](https://gblaku.github.io/wow-forever-kb/ai/item/249395.md) · Held In Off-hand Miscellaneous · req 25
+- [Orb of the Darkmoon](https://gblaku.github.io/wow-forever-kb/ai/item/19426.md) · Neck Miscellaneous · req 60
+- [Orb of the Forgotten Seer](https://gblaku.github.io/wow-forever-kb/ai/item/7685.md) · Held In Off-hand Miscellaneous · req 33
+- [Orc Crusher](https://gblaku.github.io/wow-forever-kb/ai/item/6093.md) · Two-Hand Two-Handed Mace · req -
+- [Orc Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/18207.md) · Non-equippable Quest · req -
+- [Orchid Amice](https://gblaku.github.io/wow-forever-kb/ai/item/15812.md) · Shoulder Cloth · req -
+- [Orcish Battle Bow](https://gblaku.github.io/wow-forever-kb/ai/item/5346.md) · Ranged Bow · req -
+- [Orcish Cleaver](https://gblaku.github.io/wow-forever-kb/ai/item/4949.md) · Main Hand One-Handed Axe · req 16
+- [Orcish Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/286012.md) · Non-equippable Quest · req 1
+- [Orcish Orphan Whistle](https://gblaku.github.io/wow-forever-kb/ai/item/18597.md) · Non-equippable Junk · req -
+- [Orcish Tradeskill Signpost](https://gblaku.github.io/wow-forever-kb/ai/item/270870.md) · Non-equippable Other · req 1
+- [Orcish War Chain](https://gblaku.github.io/wow-forever-kb/ai/item/3733.md) · Chest Mail · req -
+- [Orcish War Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/7929.md) · Legs Mail · req 40
+- [Orcish War Sword](https://gblaku.github.io/wow-forever-kb/ai/item/6741.md) · Two-Hand Two-Handed Sword · req -
+- [Ordanus' Head](https://gblaku.github.io/wow-forever-kb/ai/item/5686.md) · Non-equippable Quest · req -
+- [Orders from the Grand Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/215468.md) · Non-equippable Quest · req 30
+- [Orders from the Grand Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/216610.md) · Non-equippable Quest · req -
+- [Ordinary Egg](https://gblaku.github.io/wow-forever-kb/ai/item/8645.md) · Non-equippable Quest · req -
+- [Orendil's Cure](https://gblaku.github.io/wow-forever-kb/ai/item/5460.md) · Non-equippable Quest · req -
+- [Orgrimmar Gift Collection](https://gblaku.github.io/wow-forever-kb/ai/item/22136.md) · Non-equippable Holiday · req 1
+- [Orgrimmar Nougat](https://gblaku.github.io/wow-forever-kb/ai/item/20493.md) · Non-equippable Quest · req -
+- [Orgrimmar Pledge Collection](https://gblaku.github.io/wow-forever-kb/ai/item/22294.md) · Non-equippable Holiday · req -
+- [Ornamental Mace](https://gblaku.github.io/wow-forever-kb/ai/item/1815.md) · Main Hand One-Handed Mace · req 12
+- [Ornate Adamantium Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/15413.md) · Chest Plate · req -
+- [Ornate Blunderbuss](https://gblaku.github.io/wow-forever-kb/ai/item/2509.md) · Ranged Gun · req 4
+- [Ornate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/10126.md) · Wrist Mail · req 49
+- [Ornate Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/16664.md) · Wrist Mail · req 49
+- [Ornate Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/10118.md) · Chest Mail · req 53
+- [Ornate Bronze Lockbox](https://gblaku.github.io/wow-forever-kb/ai/item/4632.md) · Non-equippable Junk · req -
+- [Ornate Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/2444.md) · Shield Shield · req 45
+- [Ornate Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/17190.md) · Shield Shield · req 42
+- [Ornate Circlet](https://gblaku.github.io/wow-forever-kb/ai/item/10123.md) · Head Mail · req 52
+- [Ornate Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/10120.md) · Back Cloth · req 48
+- [Ornate Copper Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/3579.md) · Shoulder Mail · req 2
+- [Ornate Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/10121.md) · Hands Mail · req 51
+- [Ornate Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/10122.md) · Waist Mail · req 50
+- [Ornate Greaves](https://gblaku.github.io/wow-forever-kb/ai/item/10119.md) · Feet Mail · req 52
+- [Ornate Legguards](https://gblaku.github.io/wow-forever-kb/ai/item/10124.md) · Legs Mail · req 52
+- [Ornate Mirror](https://gblaku.github.io/wow-forever-kb/ai/item/16191.md) · Non-equippable Quest · req -
+- [Ornate Mithril Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7936.md) · Feet Plate · req 44
+- [Ornate Mithril Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/7935.md) · Chest Plate · req 43
+- [Ornate Mithril Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7927.md) · Hands Plate · req 40
+- [Ornate Mithril Helm](https://gblaku.github.io/wow-forever-kb/ai/item/7937.md) · Head Plate · req 44
+- [Ornate Mithril Pants](https://gblaku.github.io/wow-forever-kb/ai/item/7926.md) · Legs Plate · req 40
+- [Ornate Mithril Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7928.md) · Shoulder Plate · req 40
+- [Ornate Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/10125.md) · Shoulder Mail · req 51
+- [Ornate Shackle Key](https://gblaku.github.io/wow-forever-kb/ai/item/274029.md) · Non-equippable Quest · req -
+- [Ornate Shield](https://gblaku.github.io/wow-forever-kb/ai/item/10362.md) · Shield Shield · req 53
+- [Ornate Spyglass](https://gblaku.github.io/wow-forever-kb/ai/item/5507.md) · Non-equippable Device · req -
+- [Ornate Spyglass XT](https://gblaku.github.io/wow-forever-kb/ai/item/20834.md) · Non-equippable Device · req -
+- [Ornate Thorium Handaxe](https://gblaku.github.io/wow-forever-kb/ai/item/12773.md) · One-Hand One-Handed Axe · req 50
+- [Ornate Warhammer](https://gblaku.github.io/wow-forever-kb/ai/item/227686.md) · Non-equippable Quest · req -
+- [Orphic Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/18337.md) · Wrist Cloth · req 54
+- [Orthas' Favorite Gold Tooth](https://gblaku.github.io/wow-forever-kb/ai/item/227687.md) · Non-equippable Quest · req -
+- [Orwin's Shovel](https://gblaku.github.io/wow-forever-kb/ai/item/9466.md) · Non-equippable Quest · req -
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

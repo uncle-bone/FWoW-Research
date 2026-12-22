@@ -1,0 +1,208 @@
+# Item names starting with IN
+
+Name · slot/type · required level
+
+- [Incantations from the Nether](https://gblaku.github.io/wow-forever-kb/ai/item/14396.md) · Non-equippable Quest · req -
+- [Incendia Agave](https://gblaku.github.io/wow-forever-kb/ai/item/12732.md) · Non-equippable Quest · req -
+- [Incendia Powder](https://gblaku.github.io/wow-forever-kb/ai/item/12785.md) · Non-equippable Quest · req -
+- [Incendic Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/11768.md) · Wrist Cloth · req 52
+- [Incendicite of Incendius](https://gblaku.github.io/wow-forever-kb/ai/item/21987.md) · Non-equippable Quest · req -
+- [Incendicite Ore](https://gblaku.github.io/wow-forever-kb/ai/item/3340.md) · Non-equippable Quest · req -
+- [Incendius' Fury](https://gblaku.github.io/wow-forever-kb/ai/item/266139.md) · Non-equippable Other · req 1
+- [Incendosaur Scale](https://gblaku.github.io/wow-forever-kb/ai/item/18944.md) · Non-equippable Quest · req -
+- [Incendrites](https://gblaku.github.io/wow-forever-kb/ai/item/16312.md) · Non-equippable Quest · req -
+- [Incense Candle](https://gblaku.github.io/wow-forever-kb/ai/item/279962.md) · Non-equippable Other · req -
+- [Incinerator's Boots](https://gblaku.github.io/wow-forever-kb/ai/item/277218.md) · Feet Cloth · req -
+- [Incomplete Banner of Provocation](https://gblaku.github.io/wow-forever-kb/ai/item/21983.md) · Non-equippable Quest · req -
+- [Indalamar's Sword of Perpetual Winter's Night](https://gblaku.github.io/wow-forever-kb/ai/item/21798.md) · Two-Hand Two-Handed Sword · req 60
+- [Indalamar's Sword of Pwnage](https://gblaku.github.io/wow-forever-kb/ai/item/21797.md) · Two-Hand Two-Handed Sword · req 60
+- [Indalamar's Sword of Pwnage](https://gblaku.github.io/wow-forever-kb/ai/item/21799.md) · Two-Hand Two-Handed Sword · req 60
+- [Indari's Offering](https://gblaku.github.io/wow-forever-kb/ai/item/252674.md) · Non-equippable Quest · req -
+- [Index Esoteria](https://gblaku.github.io/wow-forever-kb/ai/item/254584.md) · Non-equippable Quest · req 1
+- [Indomitable Armguards](https://gblaku.github.io/wow-forever-kb/ai/item/14682.md) · Wrist Leather · req 54
+- [Indomitable Belt](https://gblaku.github.io/wow-forever-kb/ai/item/14684.md) · Waist Leather · req 55
+- [Indomitable Boots](https://gblaku.github.io/wow-forever-kb/ai/item/14681.md) · Feet Leather · req 57
+- [Indomitable Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/14683.md) · Back Cloth · req 54
+- [Indomitable Epaulets](https://gblaku.github.io/wow-forever-kb/ai/item/14688.md) · Shoulder Leather · req 56
+- [Indomitable Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/14685.md) · Hands Leather · req 57
+- [Indomitable Headdress](https://gblaku.github.io/wow-forever-kb/ai/item/14686.md) · Head Leather · req 58
+- [Indomitable Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/14687.md) · Legs Leather · req 57
+- [Indomitable Vest](https://gblaku.github.io/wow-forever-kb/ai/item/14680.md) · Chest Leather · req 59
+- [Indurium Flake](https://gblaku.github.io/wow-forever-kb/ai/item/5797.md) · Non-equippable Quest · req -
+- [Indurium Ore](https://gblaku.github.io/wow-forever-kb/ai/item/5833.md) · Non-equippable Quest · req -
+- [Inert Phylactery](https://gblaku.github.io/wow-forever-kb/ai/item/269247.md) · Non-equippable Junk · req 1
+- [Inert Potion](https://gblaku.github.io/wow-forever-kb/ai/item/279023.md) · Non-equippable Junk · req -
+- [Inert Scourgestone](https://gblaku.github.io/wow-forever-kb/ai/item/20612.md) · Non-equippable Junk · req -
+- [Infantry Belt](https://gblaku.github.io/wow-forever-kb/ai/item/6509.md) · Waist Mail · req 5
+- [Infantry Boots](https://gblaku.github.io/wow-forever-kb/ai/item/6506.md) · Feet Mail · req 6
+- [Infantry Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6507.md) · Wrist Mail · req 5
+- [Infantry Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/6508.md) · Back Cloth · req 4
+- [Infantry Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/6510.md) · Hands Mail · req 6
+- [Infantry Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/6337.md) · Legs Mail · req 7
+- [Infantry Shield](https://gblaku.github.io/wow-forever-kb/ai/item/7108.md) · Shield Shield · req 6
+- [Infantry Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/6336.md) · Chest Mail · req 8
+- [Inferior Tomahawk](https://gblaku.github.io/wow-forever-kb/ai/item/2482.md) · One-Hand One-Handed Axe · req 1
+- [Infernal Chain Link](https://gblaku.github.io/wow-forever-kb/ai/item/220214.md) · Non-equippable Quest · req -
+- [Infernal Headcage](https://gblaku.github.io/wow-forever-kb/ai/item/18546.md) · Head Mail · req 60
+- [Infernal Lasso](https://gblaku.github.io/wow-forever-kb/ai/item/219345.md) · Trinket Miscellaneous · req 50
+- [Infernal Lasso](https://gblaku.github.io/wow-forever-kb/ai/item/220216.md) · Non-equippable Quest · req 1
+- [Infernal Orb](https://gblaku.github.io/wow-forever-kb/ai/item/7291.md) · Non-equippable Quest · req -
+- [Infernal Stone](https://gblaku.github.io/wow-forever-kb/ai/item/5565.md) · Non-equippable Reagent · req -
+- [Infernal Trickster Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/17754.md) · Legs Mail · req 45
+- [Inferno Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4790.md) · Back Cloth · req 20
+- [Inferno Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/18408.md) · Hands Cloth · req 57
+- [Inferno Robe](https://gblaku.github.io/wow-forever-kb/ai/item/2231.md) · Chest Cloth · req -
+- [Infiltrator Armor](https://gblaku.github.io/wow-forever-kb/ai/item/7407.md) · Chest Leather · req 30
+- [Infiltrator Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7409.md) · Feet Leather · req 28
+- [Infiltrator Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/7410.md) · Wrist Leather · req 26
+- [Infiltrator Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/7330.md) · Shield Shield · req 28
+- [Infiltrator Cap](https://gblaku.github.io/wow-forever-kb/ai/item/7413.md) · Head Leather · req 28
+- [Infiltrator Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/7411.md) · Back Cloth · req 26
+- [Infiltrator Cord](https://gblaku.github.io/wow-forever-kb/ai/item/7406.md) · Waist Leather · req 27
+- [Infiltrator Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/7412.md) · Hands Leather · req 27
+- [Infiltrator Pants](https://gblaku.github.io/wow-forever-kb/ai/item/7414.md) · Legs Leather · req 29
+- [Infiltrator Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7408.md) · Shoulder Leather · req 28
+- [Infus Emerald](https://gblaku.github.io/wow-forever-kb/ai/item/12646.md) · Non-equippable Quest · req -
+- [Infused Burning Gem](https://gblaku.github.io/wow-forever-kb/ai/item/6435.md) · Non-equippable Quest · req -
+- [Ingenious Toy](https://gblaku.github.io/wow-forever-kb/ai/item/13366.md) · Non-equippable Junk · req -
+- [Ingenious Toy](https://gblaku.github.io/wow-forever-kb/ai/item/243177.md) · Non-equippable Key · req -
+- [Inigo's Copper Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286312.md) · Non-equippable Junk · req -
+- [Initiate's Seal of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/236355.md) · Non-equippable Junk · req -
+- [Initiate's Seal of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/236384.md) · Non-equippable Junk · req -
+- [Initiate's Seal of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/236395.md) · Non-equippable Junk · req -
+- [Initiate's Signet of Brilliance](https://gblaku.github.io/wow-forever-kb/ai/item/275969.md) · Finger Miscellaneous · req 60
+- [Initiate's Signet of Ferocity](https://gblaku.github.io/wow-forever-kb/ai/item/275968.md) · Finger Miscellaneous · req 60
+- [Initiate's Signet of Resolve](https://gblaku.github.io/wow-forever-kb/ai/item/275970.md) · Finger Miscellaneous · req 60
+- [Initiate's Signet of Vigilance](https://gblaku.github.io/wow-forever-kb/ai/item/275971.md) · Finger Miscellaneous · req 60
+- [Inlaid Mithril Cylinder](https://gblaku.github.io/wow-forever-kb/ai/item/9060.md) · Non-equippable Parts · req -
+- [Inlaid Thorium Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/12772.md) · Two-Hand Two-Handed Mace · req 49
+- [Innervating Band](https://gblaku.github.io/wow-forever-kb/ai/item/18701.md) · Finger Miscellaneous · req 54
+- [Inquisitor's Shawl](https://gblaku.github.io/wow-forever-kb/ai/item/19507.md) · Shoulder Cloth · req 36
+- [Insane Scribbles](https://gblaku.github.io/wow-forever-kb/ai/item/5272.md) · Non-equippable Quest · req -
+- [Inscribed Bark](https://gblaku.github.io/wow-forever-kb/ai/item/5219.md) · Non-equippable Quest · req -
+- [Inscribed Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/6380.md) · Shield Shield · req 13
+- [Inscribed Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4701.md) · Back Cloth · req 11
+- [Inscribed Gold Ring](https://gblaku.github.io/wow-forever-kb/ai/item/5010.md) · Finger Miscellaneous · req 35
+- [Inscribed Kodo Leather](https://gblaku.github.io/wow-forever-kb/ai/item/6498.md) · Non-equippable Quest · req -
+- [Inscribed Kodo Leather](https://gblaku.github.io/wow-forever-kb/ai/item/6499.md) · Non-equippable Quest · req -
+- [Inscribed Kodo Leather](https://gblaku.github.io/wow-forever-kb/ai/item/6500.md) · Non-equippable Quest · req -
+- [Inscribed Kodo Leather](https://gblaku.github.io/wow-forever-kb/ai/item/6501.md) · Non-equippable Quest · req -
+- [Inscribed Leather Belt](https://gblaku.github.io/wow-forever-kb/ai/item/6379.md) · Waist Leather · req 12
+- [Inscribed Leather Boots](https://gblaku.github.io/wow-forever-kb/ai/item/2987.md) · Feet Leather · req 13
+- [Inscribed Leather Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3205.md) · Wrist Leather · req 12
+- [Inscribed Leather Breastplate](https://gblaku.github.io/wow-forever-kb/ai/item/2985.md) · Chest Leather · req 16
+- [Inscribed Leather Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/2988.md) · Hands Leather · req 14
+- [Inscribed Leather Pants](https://gblaku.github.io/wow-forever-kb/ai/item/2986.md) · Legs Leather · req 15
+- [Inscribed Leather Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/4700.md) · Shoulder Leather · req 16
+- [Insect Analysis Report](https://gblaku.github.io/wow-forever-kb/ai/item/8594.md) · Non-equippable Quest · req -
+- [Insightful Hood](https://gblaku.github.io/wow-forever-kb/ai/item/18490.md) · Head Leather · req 56
+- [Insignia Belt](https://gblaku.github.io/wow-forever-kb/ai/item/6409.md) · Waist Leather · req 29
+- [Insignia Boots](https://gblaku.github.io/wow-forever-kb/ai/item/4055.md) · Feet Leather · req 29
+- [Insignia Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6410.md) · Wrist Leather · req 28
+- [Insignia Buckler](https://gblaku.github.io/wow-forever-kb/ai/item/4066.md) · Shield Shield · req 30
+- [Insignia Cap](https://gblaku.github.io/wow-forever-kb/ai/item/4052.md) · Head Leather · req 30
+- [Insignia Chestguard](https://gblaku.github.io/wow-forever-kb/ai/item/4057.md) · Chest Leather · req 31
+- [Insignia Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/4722.md) · Back Cloth · req 27
+- [Insignia Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/6408.md) · Hands Leather · req 29
+- [Insignia Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4054.md) · Legs Leather · req 30
+- [Insignia Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/4721.md) · Shoulder Leather · req 30
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/18854.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/18856.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/18857.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/18858.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/18859.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/18862.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/18863.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/18864.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/209611.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/209612.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/209613.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/209614.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/209615.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/209616.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/209617.md) · Trinket Miscellaneous · req -
+- [Insignia of the Alliance](https://gblaku.github.io/wow-forever-kb/ai/item/209618.md) · Trinket Miscellaneous · req -
+- [Insignia of the Black Guard](https://gblaku.github.io/wow-forever-kb/ai/item/13350.md) · Non-equippable Quest · req -
+- [Insignia of the Crusade](https://gblaku.github.io/wow-forever-kb/ai/item/22524.md) · Non-equippable Junk · req -
+- [Insignia of the Dawn](https://gblaku.github.io/wow-forever-kb/ai/item/22523.md) · Non-equippable Junk · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/18834.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/18845.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/18846.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/18849.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/18850.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/18851.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/18852.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/18853.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/209619.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/209620.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/209621.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/209622.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/209623.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/209624.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/209625.md) · Trinket Miscellaneous · req -
+- [Insignia of the Horde](https://gblaku.github.io/wow-forever-kb/ai/item/209626.md) · Trinket Miscellaneous · req -
+- [Inspiring Chestplate](https://gblaku.github.io/wow-forever-kb/ai/item/277237.md) · Chest Plate · req 40
+- [Instant Poison](https://gblaku.github.io/wow-forever-kb/ai/item/6947.md) · Non-equippable Other · req 20
+- [Instant Poison II](https://gblaku.github.io/wow-forever-kb/ai/item/6949.md) · Non-equippable Other · req 28
+- [Instant Poison III](https://gblaku.github.io/wow-forever-kb/ai/item/6950.md) · Non-equippable Other · req 36
+- [Instant Poison IV](https://gblaku.github.io/wow-forever-kb/ai/item/8926.md) · Non-equippable Other · req 44
+- [Instant Poison V](https://gblaku.github.io/wow-forever-kb/ai/item/8927.md) · Non-equippable Other · req 52
+- [Instant Poison VI](https://gblaku.github.io/wow-forever-kb/ai/item/8928.md) · Non-equippable Other · req 60
+- [Instant Toxin](https://gblaku.github.io/wow-forever-kb/ai/item/5654.md) · Non-equippable Reagent · req 24
+- [Insulated Sage Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3759.md) · Hands Cloth · req -
+- [Insurgent's Band](https://gblaku.github.io/wow-forever-kb/ai/item/272064.md) · Finger Miscellaneous · req 58
+- [Insurgent's Band](https://gblaku.github.io/wow-forever-kb/ai/item/272065.md) · Finger Miscellaneous · req 48
+- [Insurgent's Band](https://gblaku.github.io/wow-forever-kb/ai/item/272066.md) · Finger Miscellaneous · req 38
+- [Insurgent's Band](https://gblaku.github.io/wow-forever-kb/ai/item/272067.md) · Finger Miscellaneous · req 28
+- [Intact Basilisk Spine](https://gblaku.github.io/wow-forever-kb/ai/item/1702.md) · Non-equippable Junk · req -
+- [Intact Elemental Bracer](https://gblaku.github.io/wow-forever-kb/ai/item/12220.md) · Non-equippable Quest · req -
+- [Intact Elemental Core](https://gblaku.github.io/wow-forever-kb/ai/item/11269.md) · Non-equippable Quest · req -
+- [Intact Limbs](https://gblaku.github.io/wow-forever-kb/ai/item/268580.md) · Non-equippable Quest · req -
+- [Intact Makrura Eye](https://gblaku.github.io/wow-forever-kb/ai/item/4887.md) · Non-equippable Quest · req -
+- [Intact Owl Body](https://gblaku.github.io/wow-forever-kb/ai/item/262816.md) · Non-equippable Quest · req -
+- [Intact Raptor Hide](https://gblaku.github.io/wow-forever-kb/ai/item/279601.md) · Non-equippable Quest · req -
+- [Intact Raptor Horn](https://gblaku.github.io/wow-forever-kb/ai/item/5055.md) · Non-equippable Quest · req -
+- [Intact Silithid Carapace](https://gblaku.github.io/wow-forever-kb/ai/item/5853.md) · Non-equippable Quest · req -
+- [Intact Tallstrider Beak](https://gblaku.github.io/wow-forever-kb/ai/item/271778.md) · Non-equippable Quest · req -
+- [Intelligence Report: Agol'watha](https://gblaku.github.io/wow-forever-kb/ai/item/219928.md) · Non-equippable Quest · req -
+- [Intelligence Report: Forest Song](https://gblaku.github.io/wow-forever-kb/ai/item/219924.md) · Non-equippable Quest · req -
+- [Intelligence Report: Oneiros](https://gblaku.github.io/wow-forever-kb/ai/item/219957.md) · Non-equippable Quest · req -
+- [Intelligence Report: Rotting Orchard](https://gblaku.github.io/wow-forever-kb/ai/item/219778.md) · Non-equippable Quest · req -
+- [Intelligence Report: Ruins of Ravenwind](https://gblaku.github.io/wow-forever-kb/ai/item/219959.md) · Non-equippable Quest · req -
+- [Intelligence Report: Satyrnaar](https://gblaku.github.io/wow-forever-kb/ai/item/219925.md) · Non-equippable Quest · req -
+- [Intelligence Report: Shaol'watha](https://gblaku.github.io/wow-forever-kb/ai/item/219937.md) · Non-equippable Quest · req -
+- [Intelligence Report: Skulk Rock](https://gblaku.github.io/wow-forever-kb/ai/item/219938.md) · Non-equippable Quest · req -
+- [Intelligence Report: Twin Colossals](https://gblaku.github.io/wow-forever-kb/ai/item/219958.md) · Non-equippable Quest · req -
+- [Intelligence Report: Vul'gol Ogre Mound](https://gblaku.github.io/wow-forever-kb/ai/item/219776.md) · Non-equippable Quest · req -
+- [Intelligence Report: Warsong Lumber Camp](https://gblaku.github.io/wow-forever-kb/ai/item/219926.md) · Non-equippable Quest · req -
+- [Intelligence Report: Yorgen Farmstead](https://gblaku.github.io/wow-forever-kb/ai/item/219803.md) · Non-equippable Quest · req -
+- [Intercepted Shipment](https://gblaku.github.io/wow-forever-kb/ai/item/275882.md) · Non-equippable Quest · req -
+- [Interlaced Belt](https://gblaku.github.io/wow-forever-kb/ai/item/3792.md) · Waist Cloth · req 29
+- [Interlaced Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3793.md) · Feet Cloth · req 27
+- [Interlaced Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/3794.md) · Wrist Cloth · req 33
+- [Interlaced Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3795.md) · Back Cloth · req 31
+- [Interlaced Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/8746.md) · Head Cloth · req 28
+- [Interlaced Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3796.md) · Hands Cloth · req 28
+- [Interlaced Pants](https://gblaku.github.io/wow-forever-kb/ai/item/3797.md) · Legs Cloth · req 34
+- [Interlaced Shadow Jerkin](https://gblaku.github.io/wow-forever-kb/ai/item/19439.md) · Chest Leather · req 60
+- [Interlaced Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/3798.md) · Shoulder Cloth · req 30
+- [Interlaced Vest](https://gblaku.github.io/wow-forever-kb/ai/item/3799.md) · Chest Cloth · req 32
+- [Internal Warrior Equipment Kit L25](https://gblaku.github.io/wow-forever-kb/ai/item/9529.md) · Non-equippable Junk · req -
+- [Internal Warrior Equipment Kit L30](https://gblaku.github.io/wow-forever-kb/ai/item/9532.md) · Non-equippable Junk · req -
+- [Intrepid Shortsword](https://gblaku.github.io/wow-forever-kb/ai/item/15800.md) · One-Hand One-Handed Sword · req -
+- [Intrepid Strongbox Key](https://gblaku.github.io/wow-forever-kb/ai/item/2629.md) · Non-equippable Key · req -
+- [Intricate Bauble](https://gblaku.github.io/wow-forever-kb/ai/item/5430.md) · Non-equippable Junk · req -
+- [Intricate Filigree](https://gblaku.github.io/wow-forever-kb/ai/item/277153.md) · Non-equippable Quest · req -
+- [Intricately Runed Shield](https://gblaku.github.io/wow-forever-kb/ai/item/18696.md) · Shield Shield · req 57
+- [Invader's Mace](https://gblaku.github.io/wow-forever-kb/ai/item/281254.md) · One-Hand One-Handed Mace · req -
+- [Invader's Scourgestone](https://gblaku.github.io/wow-forever-kb/ai/item/12841.md) · Non-equippable Quest · req -
+- [Inventor's Focal Sword](https://gblaku.github.io/wow-forever-kb/ai/item/17719.md) · Main Hand One-Handed Sword · req 48
+- [Inventor's League Ring](https://gblaku.github.io/wow-forever-kb/ai/item/15467.md) · Finger Miscellaneous · req -
+- [Invisibility Liquor](https://gblaku.github.io/wow-forever-kb/ai/item/1257.md) · Non-equippable Quest · req -
+- [Invisibility Potion](https://gblaku.github.io/wow-forever-kb/ai/item/9172.md) · Non-equippable Potions · req 37
+- [Invisibility Potion](https://gblaku.github.io/wow-forever-kb/ai/item/217693.md) · Non-equippable Other · req -
+- [Invoker's Cord](https://gblaku.github.io/wow-forever-kb/ai/item/215366.md) · Waist Cloth · req 25
+- [Invoker's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/215365.md) · Shoulder Cloth · req 25
+- [Invulnerable Mail](https://gblaku.github.io/wow-forever-kb/ai/item/12641.md) · Chest Mail · req 57
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

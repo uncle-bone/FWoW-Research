@@ -1,0 +1,158 @@
+# Item names starting with BOO
+
+Name · slot/type · required level
+
+- [Book Bag](https://gblaku.github.io/wow-forever-kb/ai/item/279935.md) · Non-equippable Quest · req -
+- [Book Bag](https://gblaku.github.io/wow-forever-kb/ai/item/279936.md) · Bag Bag · req -
+- [Book from Sven's Farm](https://gblaku.github.io/wow-forever-kb/ai/item/2161.md) · Non-equippable Quest · req -
+- [Book of Abolish Magic](https://gblaku.github.io/wow-forever-kb/ai/item/4223.md) · Non-equippable Book · req 36
+- [Book of Abolish Poison](https://gblaku.github.io/wow-forever-kb/ai/item/8760.md) · Non-equippable Book · req 26
+- [Book of Aquor](https://gblaku.github.io/wow-forever-kb/ai/item/11169.md) · Non-equippable Quest · req -
+- [Book of Cure Poison](https://gblaku.github.io/wow-forever-kb/ai/item/1332.md) · Non-equippable Book · req 14
+- [Book of Deathstones: Failsafe Phylactery](https://gblaku.github.io/wow-forever-kb/ai/item/191611.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Fungal Spore Cluster](https://gblaku.github.io/wow-forever-kb/ai/item/191609.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Mask of Death](https://gblaku.github.io/wow-forever-kb/ai/item/191550.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Monstrous Spider Fang](https://gblaku.github.io/wow-forever-kb/ai/item/191666.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Orb of Corruption](https://gblaku.github.io/wow-forever-kb/ai/item/191606.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Ritual Dagger](https://gblaku.github.io/wow-forever-kb/ai/item/191610.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Rod of Necromancy](https://gblaku.github.io/wow-forever-kb/ai/item/191608.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Rune of Fortune](https://gblaku.github.io/wow-forever-kb/ai/item/191613.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Rune of Teleportation I](https://gblaku.github.io/wow-forever-kb/ai/item/191605.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Rune of Teleportation II](https://gblaku.github.io/wow-forever-kb/ai/item/191612.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Skeletal Artifact](https://gblaku.github.io/wow-forever-kb/ai/item/191607.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Skeletal Hitching Post](https://gblaku.github.io/wow-forever-kb/ai/item/191614.md) · Non-equippable Quest · req 60
+- [Book of Deathstones: Thaddius' Lightning Bolts](https://gblaku.github.io/wow-forever-kb/ai/item/191664.md) · Non-equippable Quest · req 60
+- [Book of Entangling Roots](https://gblaku.github.io/wow-forever-kb/ai/item/1339.md) · Non-equippable Book · req 8
+- [Book of Entangling Roots II](https://gblaku.github.io/wow-forever-kb/ai/item/5147.md) · Non-equippable Book · req 18
+- [Book of Entangling Roots III](https://gblaku.github.io/wow-forever-kb/ai/item/4225.md) · Non-equippable Book · req 28
+- [Book of Entangling Roots IV](https://gblaku.github.io/wow-forever-kb/ai/item/8900.md) · Non-equippable Book · req 38
+- [Book of Entangling Roots V](https://gblaku.github.io/wow-forever-kb/ai/item/8773.md) · Non-equippable Book · req 48
+- [Book of Entangling Roots VI](https://gblaku.github.io/wow-forever-kb/ai/item/8795.md) · Non-equippable Book · req 58
+- [Book of Faerie Fire](https://gblaku.github.io/wow-forever-kb/ai/item/1328.md) · Non-equippable Book · req 18
+- [Book of Faerie Fire II](https://gblaku.github.io/wow-forever-kb/ai/item/8764.md) · Non-equippable Book · req 30
+- [Book of Faerie Fire III](https://gblaku.github.io/wow-forever-kb/ai/item/8779.md) · Non-equippable Book · req 42
+- [Book of Faerie Fire IV](https://gblaku.github.io/wow-forever-kb/ai/item/8790.md) · Non-equippable Book · req 54
+- [Book of Ferocious Bite V](https://gblaku.github.io/wow-forever-kb/ai/item/24101.md) · Non-equippable Book · req 60
+- [Book of Healing Touch](https://gblaku.github.io/wow-forever-kb/ai/item/8745.md) · Non-equippable Book · req 8
+- [Book of Healing Touch II](https://gblaku.github.io/wow-forever-kb/ai/item/5145.md) · Non-equippable Book · req 8
+- [Book of Healing Touch III](https://gblaku.github.io/wow-forever-kb/ai/item/5150.md) · Non-equippable Book · req 14
+- [Book of Healing Touch IV](https://gblaku.github.io/wow-forever-kb/ai/item/5152.md) · Non-equippable Book · req 20
+- [Book of Healing Touch IX](https://gblaku.github.io/wow-forever-kb/ai/item/8783.md) · Non-equippable Book · req 50
+- [Book of Healing Touch V](https://gblaku.github.io/wow-forever-kb/ai/item/5160.md) · Non-equippable Book · req 26
+- [Book of Healing Touch VI](https://gblaku.github.io/wow-forever-kb/ai/item/4230.md) · Non-equippable Book · req 32
+- [Book of Healing Touch VII](https://gblaku.github.io/wow-forever-kb/ai/item/8774.md) · Non-equippable Book · req 38
+- [Book of Healing Touch VIII](https://gblaku.github.io/wow-forever-kb/ai/item/8901.md) · Non-equippable Book · req 44
+- [Book of Healing Touch X](https://gblaku.github.io/wow-forever-kb/ai/item/8794.md) · Non-equippable Book · req 56
+- [Book of Healing Touch XI](https://gblaku.github.io/wow-forever-kb/ai/item/21294.md) · Non-equippable Book · req 60
+- [Book of Incantations](https://gblaku.github.io/wow-forever-kb/ai/item/18261.md) · Non-equippable Quest · req -
+- [Book of Mark of the Wild](https://gblaku.github.io/wow-forever-kb/ai/item/8743.md) · Non-equippable Book · req 1
+- [Book of Mark of the Wild II](https://gblaku.github.io/wow-forever-kb/ai/item/5155.md) · Non-equippable Book · req 10
+- [Book of Mark of the Wild III](https://gblaku.github.io/wow-forever-kb/ai/item/5163.md) · Non-equippable Book · req 20
+- [Book of Mark of the Wild IV](https://gblaku.github.io/wow-forever-kb/ai/item/5153.md) · Non-equippable Book · req 30
+- [Book of Mark of the Wild V](https://gblaku.github.io/wow-forever-kb/ai/item/8902.md) · Non-equippable Book · req 40
+- [Book of Mark of the Wild VI](https://gblaku.github.io/wow-forever-kb/ai/item/8776.md) · Non-equippable Book · req 50
+- [Book of Mark of the Wild VII](https://gblaku.github.io/wow-forever-kb/ai/item/8799.md) · Non-equippable Book · req 60
+- [Book of Moonfire](https://gblaku.github.io/wow-forever-kb/ai/item/1341.md) · Non-equippable Book · req 4
+- [Book of Moonfire II](https://gblaku.github.io/wow-forever-kb/ai/item/1886.md) · Non-equippable Book · req 10
+- [Book of Moonfire III](https://gblaku.github.io/wow-forever-kb/ai/item/1882.md) · Non-equippable Book · req 16
+- [Book of Moonfire IV](https://gblaku.github.io/wow-forever-kb/ai/item/4228.md) · Non-equippable Book · req 22
+- [Book of Moonfire IX](https://gblaku.github.io/wow-forever-kb/ai/item/8777.md) · Non-equippable Book · req 52
+- [Book of Moonfire V](https://gblaku.github.io/wow-forever-kb/ai/item/8763.md) · Non-equippable Book · req 28
+- [Book of Moonfire VI](https://gblaku.github.io/wow-forever-kb/ai/item/8770.md) · Non-equippable Book · req 34
+- [Book of Moonfire VII](https://gblaku.github.io/wow-forever-kb/ai/item/8903.md) · Non-equippable Book · req 40
+- [Book of Moonfire VIII](https://gblaku.github.io/wow-forever-kb/ai/item/8904.md) · Non-equippable Book · req 46
+- [Book of Moonfire X](https://gblaku.github.io/wow-forever-kb/ai/item/8796.md) · Non-equippable Book · req 58
+- [Book of Regrowth](https://gblaku.github.io/wow-forever-kb/ai/item/5141.md) · Non-equippable Book · req 12
+- [Book of Regrowth II](https://gblaku.github.io/wow-forever-kb/ai/item/8756.md) · Non-equippable Book · req 18
+- [Book of Regrowth III](https://gblaku.github.io/wow-forever-kb/ai/item/8759.md) · Non-equippable Book · req 24
+- [Book of Regrowth IV](https://gblaku.github.io/wow-forever-kb/ai/item/8765.md) · Non-equippable Book · req 30
+- [Book of Regrowth IX](https://gblaku.github.io/wow-forever-kb/ai/item/8800.md) · Non-equippable Book · req 60
+- [Book of Regrowth V](https://gblaku.github.io/wow-forever-kb/ai/item/8772.md) · Non-equippable Book · req 36
+- [Book of Regrowth VI](https://gblaku.github.io/wow-forever-kb/ai/item/8905.md) · Non-equippable Book · req 42
+- [Book of Regrowth VII](https://gblaku.github.io/wow-forever-kb/ai/item/8781.md) · Non-equippable Book · req 48
+- [Book of Regrowth VIII](https://gblaku.github.io/wow-forever-kb/ai/item/8791.md) · Non-equippable Book · req 54
+- [Book of Rejuvenation](https://gblaku.github.io/wow-forever-kb/ai/item/5730.md) · Non-equippable Book · req 4
+- [Book of Rejuvenation II](https://gblaku.github.io/wow-forever-kb/ai/item/1334.md) · Non-equippable Book · req 10
+- [Book of Rejuvenation III](https://gblaku.github.io/wow-forever-kb/ai/item/1877.md) · Non-equippable Book · req 16
+- [Book of Rejuvenation IV](https://gblaku.github.io/wow-forever-kb/ai/item/3088.md) · Non-equippable Book · req 22
+- [Book of Rejuvenation IX](https://gblaku.github.io/wow-forever-kb/ai/item/8785.md) · Non-equippable Book · req 52
+- [Book of Rejuvenation V](https://gblaku.github.io/wow-forever-kb/ai/item/8762.md) · Non-equippable Book · req 28
+- [Book of Rejuvenation VI](https://gblaku.github.io/wow-forever-kb/ai/item/8771.md) · Non-equippable Book · req 34
+- [Book of Rejuvenation VII](https://gblaku.github.io/wow-forever-kb/ai/item/8778.md) · Non-equippable Book · req 40
+- [Book of Rejuvenation VIII](https://gblaku.github.io/wow-forever-kb/ai/item/8906.md) · Non-equippable Book · req 46
+- [Book of Rejuvenation X](https://gblaku.github.io/wow-forever-kb/ai/item/8797.md) · Non-equippable Book · req 58
+- [Book of Rejuvenation XI](https://gblaku.github.io/wow-forever-kb/ai/item/21296.md) · Non-equippable Book · req 60
+- [Book of Remove Curse](https://gblaku.github.io/wow-forever-kb/ai/item/8758.md) · Non-equippable Book · req 22
+- [Book of Romantic Poems](https://gblaku.github.io/wow-forever-kb/ai/item/22298.md) · Non-equippable Holiday · req -
+- [Book of Soothe Animal](https://gblaku.github.io/wow-forever-kb/ai/item/8787.md) · Non-equippable Book · req 22
+- [Book of Soothe Animal II](https://gblaku.github.io/wow-forever-kb/ai/item/8788.md) · Non-equippable Book · req 38
+- [Book of Soothe Animal III](https://gblaku.github.io/wow-forever-kb/ai/item/8789.md) · Non-equippable Book · req 54
+- [Book of Starfire](https://gblaku.github.io/wow-forever-kb/ai/item/8757.md) · Non-equippable Book · req 20
+- [Book of Starfire II](https://gblaku.github.io/wow-forever-kb/ai/item/8761.md) · Non-equippable Book · req 26
+- [Book of Starfire III](https://gblaku.github.io/wow-forever-kb/ai/item/8768.md) · Non-equippable Book · req 34
+- [Book of Starfire IV](https://gblaku.github.io/wow-forever-kb/ai/item/8907.md) · Non-equippable Book · req 42
+- [Book of Starfire V](https://gblaku.github.io/wow-forever-kb/ai/item/8780.md) · Non-equippable Book · req 50
+- [Book of Starfire VI](https://gblaku.github.io/wow-forever-kb/ai/item/8798.md) · Non-equippable Book · req 58
+- [Book of Starfire VII](https://gblaku.github.io/wow-forever-kb/ai/item/21295.md) · Non-equippable Book · req 60
+- [Book of the Ancients](https://gblaku.github.io/wow-forever-kb/ai/item/15803.md) · Non-equippable Quest · req -
+- [Book of the Dead](https://gblaku.github.io/wow-forever-kb/ai/item/13353.md) · Held In Off-hand Miscellaneous · req 58
+- [Book of Thorns](https://gblaku.github.io/wow-forever-kb/ai/item/5139.md) · Non-equippable Book · req 6
+- [Book of Thorns II](https://gblaku.github.io/wow-forever-kb/ai/item/5148.md) · Non-equippable Book · req 14
+- [Book of Thorns III](https://gblaku.github.io/wow-forever-kb/ai/item/5154.md) · Non-equippable Book · req 24
+- [Book of Thorns IV](https://gblaku.github.io/wow-forever-kb/ai/item/8769.md) · Non-equippable Book · req 34
+- [Book of Thorns V](https://gblaku.github.io/wow-forever-kb/ai/item/8782.md) · Non-equippable Book · req 44
+- [Book of Thorns VI](https://gblaku.github.io/wow-forever-kb/ai/item/8792.md) · Non-equippable Book · req 54
+- [Book of Tranquility](https://gblaku.github.io/wow-forever-kb/ai/item/5158.md) · Non-equippable Book · req 30
+- [Book of Tranquility II](https://gblaku.github.io/wow-forever-kb/ai/item/8775.md) · Non-equippable Book · req 40
+- [Book of Tranquility III](https://gblaku.github.io/wow-forever-kb/ai/item/8786.md) · Non-equippable Book · req 50
+- [Book of Tranquility IV](https://gblaku.github.io/wow-forever-kb/ai/item/8801.md) · Non-equippable Book · req 60
+- [Book of Wrath](https://gblaku.github.io/wow-forever-kb/ai/item/8744.md) · Non-equippable Book · req 6
+- [Book of Wrath II](https://gblaku.github.io/wow-forever-kb/ai/item/5142.md) · Non-equippable Book · req 6
+- [Book of Wrath III](https://gblaku.github.io/wow-forever-kb/ai/item/5149.md) · Non-equippable Book · req 14
+- [Book of Wrath IV](https://gblaku.github.io/wow-forever-kb/ai/item/5151.md) · Non-equippable Book · req 22
+- [Book of Wrath V](https://gblaku.github.io/wow-forever-kb/ai/item/5156.md) · Non-equippable Book · req 30
+- [Book of Wrath VI](https://gblaku.github.io/wow-forever-kb/ai/item/4226.md) · Non-equippable Book · req 38
+- [Book of Wrath VII](https://gblaku.github.io/wow-forever-kb/ai/item/8784.md) · Non-equippable Book · req 46
+- [Book of Wrath VIII](https://gblaku.github.io/wow-forever-kb/ai/item/8793.md) · Non-equippable Book · req 54
+- [Book: Gift of the Wild](https://gblaku.github.io/wow-forever-kb/ai/item/17682.md) · Non-equippable Book · req 50
+- [Book: Gift of the Wild II](https://gblaku.github.io/wow-forever-kb/ai/item/17683.md) · Non-equippable Book · req 60
+- [Book: Stresses of Iron](https://gblaku.github.io/wow-forever-kb/ai/item/2795.md) · Non-equippable Quest · req -
+- [Book: The Powers Below](https://gblaku.github.io/wow-forever-kb/ai/item/5352.md) · Non-equippable Quest · req 10
+- [Bookmaker's Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/4122.md) · Main Hand One-Handed Mace · req -
+- [Boorguard Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/17005.md) · Chest Leather · req -
+- [Boot Knife](https://gblaku.github.io/wow-forever-kb/ai/item/5379.md) · Thrown Thrown · req 3
+- [Boots of Avoidance](https://gblaku.github.io/wow-forever-kb/ai/item/14549.md) · Feet Plate · req 40
+- [Boots of Darkness](https://gblaku.github.io/wow-forever-kb/ai/item/7027.md) · Feet Cloth · req 23
+- [Boots of Displacement](https://gblaku.github.io/wow-forever-kb/ai/item/23073.md) · Feet Leather · req 60
+- [Boots of Elements](https://gblaku.github.io/wow-forever-kb/ai/item/16670.md) · Feet Mail · req 54
+- [Boots of Epiphany](https://gblaku.github.io/wow-forever-kb/ai/item/21600.md) · Feet Cloth · req 60
+- [Boots of Ferocity](https://gblaku.github.io/wow-forever-kb/ai/item/22472.md) · Feet Leather · req 56
+- [Boots of Fright](https://gblaku.github.io/wow-forever-kb/ai/item/20634.md) · Feet Leather · req 60
+- [Boots of Heroism](https://gblaku.github.io/wow-forever-kb/ai/item/21995.md) · Feet Plate · req -
+- [Boots of Heroism](https://gblaku.github.io/wow-forever-kb/ai/item/226879.md) · Feet Plate · req -
+- [Boots of Prophecy](https://gblaku.github.io/wow-forever-kb/ai/item/16811.md) · Feet Cloth · req 60
+- [Boots of Pure Thought](https://gblaku.github.io/wow-forever-kb/ai/item/19437.md) · Feet Cloth · req 60
+- [Boots of the Desert Protector](https://gblaku.github.io/wow-forever-kb/ai/item/21481.md) · Feet Plate · req 60
+- [Boots of the Enchanter](https://gblaku.github.io/wow-forever-kb/ai/item/4325.md) · Feet Cloth · req 30
+- [Boots of the Endless Moor](https://gblaku.github.io/wow-forever-kb/ai/item/20621.md) · Feet Mail · req 60
+- [Boots of the Fallen Hero](https://gblaku.github.io/wow-forever-kb/ai/item/21688.md) · Feet Plate · req 60
+- [Boots of the Fallen Prophet](https://gblaku.github.io/wow-forever-kb/ai/item/21705.md) · Feet Mail · req 60
+- [Boots of the Fiery Sands](https://gblaku.github.io/wow-forever-kb/ai/item/21482.md) · Feet Mail · req 60
+- [Boots of The Five Thunders](https://gblaku.github.io/wow-forever-kb/ai/item/22096.md) · Feet Mail · req -
+- [Boots of The Five Thunders](https://gblaku.github.io/wow-forever-kb/ai/item/227039.md) · Feet Mail · req -
+- [Boots of the Full Moon](https://gblaku.github.io/wow-forever-kb/ai/item/18507.md) · Feet Cloth · req 57
+- [Boots of the Maharishi](https://gblaku.github.io/wow-forever-kb/ai/item/9658.md) · Feet Cloth · req -
+- [Boots of the People's Militia](https://gblaku.github.io/wow-forever-kb/ai/item/270006.md) · Feet Leather · req -
+- [Boots of the Qiraji General](https://gblaku.github.io/wow-forever-kb/ai/item/21497.md) · Feet Mail · req 60
+- [Boots of the Redeemed Prophecy](https://gblaku.github.io/wow-forever-kb/ai/item/21704.md) · Feet Plate · req 60
+- [Boots of the Shadow Flame](https://gblaku.github.io/wow-forever-kb/ai/item/19381.md) · Feet Leather · req 60
+- [Boots of the Shrieker](https://gblaku.github.io/wow-forever-kb/ai/item/13398.md) · Feet Leather · req 57
+- [Boots of the Unwavering Will](https://gblaku.github.io/wow-forever-kb/ai/item/21706.md) · Feet Plate · req 60
+- [Boots of the Vanguard](https://gblaku.github.io/wow-forever-kb/ai/item/21493.md) · Feet Leather · req 60
+- [Boots of Thero-shan](https://gblaku.github.io/wow-forever-kb/ai/item/7952.md) · Feet Leather · req -
+- [Boots of Transcendence](https://gblaku.github.io/wow-forever-kb/ai/item/16919.md) · Feet Cloth · req 60
+- [Boots of Valor](https://gblaku.github.io/wow-forever-kb/ai/item/16734.md) · Feet Plate · req 54
+- [Boots of Zua'tec](https://gblaku.github.io/wow-forever-kb/ai/item/10701.md) · Feet Mail · req -
+- [Booty Bay Bruiser's Buckshot](https://gblaku.github.io/wow-forever-kb/ai/item/274748.md) · Ranged Gun · req 30
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

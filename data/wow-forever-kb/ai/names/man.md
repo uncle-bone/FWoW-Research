@@ -1,0 +1,76 @@
+# Item names starting with MAN
+
+Name · slot/type · required level
+
+- [Mana Agate](https://gblaku.github.io/wow-forever-kb/ai/item/5514.md) · Non-equippable Miscellaneous · req 23
+- [Mana Channeling Wand](https://gblaku.github.io/wow-forever-kb/ai/item/18483.md) · Ranged Wand · req 56
+- [Mana Citrine](https://gblaku.github.io/wow-forever-kb/ai/item/8007.md) · Non-equippable Other · req 48
+- [Mana Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/276160.md) · Non-equippable Junk · req -
+- [Mana Igniting Cord](https://gblaku.github.io/wow-forever-kb/ai/item/19136.md) · Waist Cloth · req 60
+- [Mana Jade](https://gblaku.github.io/wow-forever-kb/ai/item/5513.md) · Non-equippable Other · req 38
+- [Mana Potion](https://gblaku.github.io/wow-forever-kb/ai/item/3827.md) · Non-equippable Potions · req 22
+- [Mana Ruby](https://gblaku.github.io/wow-forever-kb/ai/item/8008.md) · Non-equippable Other · req 58
+- [Mana Shaping Handwraps](https://gblaku.github.io/wow-forever-kb/ai/item/22256.md) · Hands Cloth · req 52
+- [Mana Sieve](https://gblaku.github.io/wow-forever-kb/ai/item/255662.md) · Non-equippable Quest · req 1
+- [Mana Well](https://gblaku.github.io/wow-forever-kb/ai/item/279956.md) · Non-equippable Other · req -
+- [Mana-infused Cord](https://gblaku.github.io/wow-forever-kb/ai/item/279267.md) · Waist Cloth · req 60
+- [Mana-Siphoning Wand](https://gblaku.github.io/wow-forever-kb/ai/item/246680.md) · Non-equippable Quest · req 1
+- [Mana-Siphoning Wand](https://gblaku.github.io/wow-forever-kb/ai/item/247238.md) · Non-equippable Quest · req 1
+- [Manacle Cuffs](https://gblaku.github.io/wow-forever-kb/ai/item/11962.md) · Wrist Cloth · req -
+- [Manastorm Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/18872.md) · Legs Cloth · req 58
+- [Manaweave Robe](https://gblaku.github.io/wow-forever-kb/ai/item/7509.md) · Chest Cloth · req -
+- [Mandokir's Sting](https://gblaku.github.io/wow-forever-kb/ai/item/20038.md) · Ranged Bow · req 60
+- [Mangled Coin Purse](https://gblaku.github.io/wow-forever-kb/ai/item/221372.md) · Non-equippable Junk · req 1
+- [Mangy Claw](https://gblaku.github.io/wow-forever-kb/ai/item/3183.md) · Non-equippable Quest · req -
+- [Manifold Epiphany](https://gblaku.github.io/wow-forever-kb/ai/item/205949.md) · Non-equippable Other · req 1
+- [Manna-Enriched Horse Feed](https://gblaku.github.io/wow-forever-kb/ai/item/18775.md) · Non-equippable Quest · req -
+- [Mannoroc Orb](https://gblaku.github.io/wow-forever-kb/ai/item/221519.md) · Non-equippable Quest · req -
+- [Mannoroc Orb Fragments](https://gblaku.github.io/wow-forever-kb/ai/item/230018.md) · Non-equippable Quest · req -
+- [Manslayer](https://gblaku.github.io/wow-forever-kb/ai/item/10570.md) · Two-Hand Two-Handed Axe · req 34
+- [Manslayer of the Qiraji](https://gblaku.github.io/wow-forever-kb/ai/item/21492.md) · Two-Hand Two-Handed Sword · req 60
+- [Mantis Boots](https://gblaku.github.io/wow-forever-kb/ai/item/3764.md) · Feet Cloth · req -
+- [Mantle of Doan](https://gblaku.github.io/wow-forever-kb/ai/item/7712.md) · Shoulder Cloth · req 33
+- [Mantle of Honor](https://gblaku.github.io/wow-forever-kb/ai/item/3560.md) · Shoulder Cloth · req -
+- [Mantle of Lady Falther'ess](https://gblaku.github.io/wow-forever-kb/ai/item/23178.md) · Back Cloth · req 36
+- [Mantle of Lost Hope](https://gblaku.github.io/wow-forever-kb/ai/item/22234.md) · Shoulder Cloth · req 48
+- [Mantle of Maz'Nadir](https://gblaku.github.io/wow-forever-kb/ai/item/21468.md) · Shoulder Cloth · req 60
+- [Mantle of Phrenic Power](https://gblaku.github.io/wow-forever-kb/ai/item/21686.md) · Shoulder Cloth · req 60
+- [Mantle of Prophecy](https://gblaku.github.io/wow-forever-kb/ai/item/16816.md) · Shoulder Cloth · req 60
+- [Mantle of Scaleslaying](https://gblaku.github.io/wow-forever-kb/ai/item/281275.md) · Shoulder Cloth · req -
+- [Mantle of the Blackwing Cabal](https://gblaku.github.io/wow-forever-kb/ai/item/19370.md) · Shoulder Cloth · req 60
+- [Mantle of the Desert Crusade](https://gblaku.github.io/wow-forever-kb/ai/item/21683.md) · Shoulder Plate · req 60
+- [Mantle of the Desert's Fury](https://gblaku.github.io/wow-forever-kb/ai/item/21684.md) · Shoulder Mail · req 60
+- [Mantle of the Fire Festival](https://gblaku.github.io/wow-forever-kb/ai/item/23324.md) · Shoulder Cloth · req -
+- [Mantle of the Grand Crusader](https://gblaku.github.io/wow-forever-kb/ai/item/285872.md) · Non-equippable Quest · req -
+- [Mantle of the Horusath](https://gblaku.github.io/wow-forever-kb/ai/item/21453.md) · Shoulder Plate · req 60
+- [Mantle of the Oracle](https://gblaku.github.io/wow-forever-kb/ai/item/21350.md) · Shoulder Cloth · req 60
+- [Mantle of the Scarlet Crusade](https://gblaku.github.io/wow-forever-kb/ai/item/22405.md) · Shoulder Cloth · req 56
+- [Mantle of the Timbermaw](https://gblaku.github.io/wow-forever-kb/ai/item/19050.md) · Shoulder Cloth · req 56
+- [Mantle of Thieves](https://gblaku.github.io/wow-forever-kb/ai/item/2264.md) · Shoulder Leather · req 25
+- [Mantle of Wicked Revenge](https://gblaku.github.io/wow-forever-kb/ai/item/21665.md) · Shoulder Leather · req 60
+- [Mantle of Woe](https://gblaku.github.io/wow-forever-kb/ai/item/7750.md) · Shoulder Cloth · req -
+- [Manual Crowd Pummeler](https://gblaku.github.io/wow-forever-kb/ai/item/9449.md) · Two-Hand Two-Handed Mace · req 29
+- [Manual of Battle Shout VII](https://gblaku.github.io/wow-forever-kb/ai/item/21298.md) · Non-equippable Book · req 60
+- [Manual of Engineering Disciplines](https://gblaku.github.io/wow-forever-kb/ai/item/10789.md) · Non-equippable Quest · req -
+- [Manual of Eviscerate IX](https://gblaku.github.io/wow-forever-kb/ai/item/24102.md) · Non-equippable Book · req 60
+- [Manual of Heroic Strike IX](https://gblaku.github.io/wow-forever-kb/ai/item/21297.md) · Non-equippable Book · req 60
+- [Manual of Revenge VI](https://gblaku.github.io/wow-forever-kb/ai/item/21299.md) · Non-equippable Book · req 60
+- [Manual of Taunt](https://gblaku.github.io/wow-forever-kb/ai/item/6621.md) · Non-equippable Book · req 10
+- [Manual: Clever Poultice](https://gblaku.github.io/wow-forever-kb/ai/item/255724.md) · Non-equippable First Aid · req -
+- [Manual: Crystal Infused Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/23689.md) · Non-equippable First Aid · req -
+- [Manual: Dense Runecloth Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/232434.md) · Non-equippable First Aid · req -
+- [Manual: Greater Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/255723.md) · Non-equippable First Aid · req -
+- [Manual: Heavy Silk Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/16112.md) · Non-equippable First Aid · req -
+- [Manual: Leather Tourniquet](https://gblaku.github.io/wow-forever-kb/ai/item/255726.md) · Non-equippable First Aid · req -
+- [Manual: Mageweave Bandage](https://gblaku.github.io/wow-forever-kb/ai/item/16113.md) · Non-equippable First Aid · req -
+- [Manual: Major Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/255729.md) · Non-equippable First Aid · req -
+- [Manual: Path of the Berserker](https://gblaku.github.io/wow-forever-kb/ai/item/6897.md) · Non-equippable Book · req 30
+- [Manual: Potent Anti-Venom](https://gblaku.github.io/wow-forever-kb/ai/item/255728.md) · Non-equippable First Aid · req -
+- [Manual: Powerful Poultice](https://gblaku.github.io/wow-forever-kb/ai/item/255731.md) · Non-equippable First Aid · req -
+- [Manual: Strong Anti-Venom](https://gblaku.github.io/wow-forever-kb/ai/item/6454.md) · Non-equippable First Aid · req -
+- [Manual: Superior Healing Potion](https://gblaku.github.io/wow-forever-kb/ai/item/255725.md) · Non-equippable First Aid · req -
+- [Manual: Superior Poultice](https://gblaku.github.io/wow-forever-kb/ai/item/255727.md) · Non-equippable First Aid · req -
+- [Manual: Surgical Tourniquet](https://gblaku.github.io/wow-forever-kb/ai/item/255730.md) · Non-equippable First Aid · req -
+- [Manual: The Path of Defense](https://gblaku.github.io/wow-forever-kb/ai/item/6619.md) · Non-equippable Book · req 10
+---
+Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
