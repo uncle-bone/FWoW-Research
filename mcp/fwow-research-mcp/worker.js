@@ -19,7 +19,7 @@ const MAX_OUT_CHARS = 48000;
 const BINARY_EXT = /\.(db|sqlite|sqlite3|png|jpe?g|gif|webp|zip|gz|7z|rar|pdf|exe|dll|bin|woff2?|ttf|ico)$/i;
 const CLASSES = ["warrior", "paladin", "hunter", "rogue", "priest", "shaman", "mage", "warlock", "druid"];
 const KB = "data/wow-forever-kb/";
-const SERVER_INFO = { name: "fwow-research", version: "1.2.0" };
+const SERVER_INFO = { name: "fwow-research", version: "1.2.1" };
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -418,11 +418,13 @@ async function toolSearchRepo(ctx, args) {
       `Try fewer words, or search one of the data files with query_jsonl or search_file.`;
   }
 
-  // Prefer documentation and small paths over big data files.
+  // Prefer notes, README and data markdown pages over tool code and big structured data files.
   const rank = (id) => {
     const p = files[id] || "";
-    const docish = /\.(md|txt|py|js|json|yml|yaml|lua|toc)$/i.test(p) || !p.startsWith("data/");
-    return (docish ? 0 : 1) * 1000000 + p.length;
+    const low = p.toLowerCase();
+    const side = /^(mcp|docs|tests|tools|\.github)\//.test(low) ? 1 : 0;
+    const structured = /\.(json|jsonl|csv)$/.test(low) ? 1 : 0;
+    return side * 2000000 + structured * 1000000 + p.length;
   };
   cand.sort((a, b) => rank(a) - rank(b) || a - b);
 
