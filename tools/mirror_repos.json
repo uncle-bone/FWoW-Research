@@ -25,6 +25,7 @@
     { "repo": "wowsims/gamedata", "branch": "main", "dest": "data/wowsims-gamedata", "note": "Forever client data tables (spells, items, other tables) with build and hotfix diffs, refreshed every 30 minutes" },
     { "repo": "reckhou/WoWBlzCode", "branch": "main", "dest": "data/wowblzcode", "note": "Dump of Blizzard UI code (FrameXML) for Forever 1.60.1 and Retail; archived" },
     { "repo": "wowsims/forever", "branch": "master", "dest": "data/wowsims-forever", "note": "WoW Forever simulator source: Go sim, web UI, DB2 extraction tools (MIT). Large repo" },
-    { "repo": "Emyrk/chronicle", "branch": "main", "dest": "data/chronicle", "note": "Chronicle combat log site and server source, used for Classic and WoW Forever logs. Large repo" }
+    { "repo": "Emyrk/chronicle", "branch": "main", "dest": "data/chronicle", "note": "Chronicle combat log site and server source, used for Classic and WoW Forever logs. Large repo" },
+    { "repo": "Polestar-Guides/polestar", "branch": "next", "dest": "data/polestar", "note": "Polestar leveling guide addon for WoW Forever: simulated 1-60 routes, waypoint arrow, travel planner, Forever DB and data pipeline. Large repo" }
   ]
 }
