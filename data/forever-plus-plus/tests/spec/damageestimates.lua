@@ -21,6 +21,7 @@ GetActionInfo = function(action)
 end
 function tip:GetOwner() return { action = slot } end
 BreakUpLargeNumbers = tostring
+INT_SPELL_DURATION_SEC = "%d sec"
 GetBuildInfo = function() return "1.60.1", build, "", 16001 end
 C_Spell = { GetSpellSubtext = function() return "Rank " .. rank end }
 C_SpellBook = { IsSpellKnown = function() return known end }
@@ -438,6 +439,199 @@ T.load("Lib/Colors", ns)
 ns.modules.DamageEstimates.db.schoolColors = true
 eq(macro(), "|cffffff0062 - 89|r", "damage: Physical in the combat log's yellow")
 ns.modules.DamageEstimates.db.schoolColors = nil
+
+-- Estimate Placement: after the numbers it comes from, or in their place, or its own line when unsure.
+local shownText
+local font = { GetText = function() return shownText end, SetText = function(_, text) shownText = text end }
+_G.TestTipTextLeft2 = font
+function tip:GetName() return "TestTip" end
+function tip:NumLines() return 2 end
+local function described(id, text, changed)
+    clear(tip)
+    lines, shownText = {}, changed or text
+    primary = { id = id, lines = { { leftText = "Ability", lineIndex = 1 }, { leftText = text, lineIndex = 2 } } }
+    post(tip, primary)
+    post(tip, primary)
+    return shownText, #lines
+end
+local db = ns.modules.DamageEstimates.db
+local function within(id, text, wanted, why)
+    local now, rows = described(id, text)
+    eq(now, wanted, "damage: in the description, " .. why)
+    eq(rows, 0, "damage: no line of its own, " .. why)
+end
+local function apart(id, text, why, changed)
+    local now, rows = described(id, text, changed)
+    eq(now, changed or text, "damage: description left alone, " .. why)
+    eq(rows, 1, "damage: its own line, " .. why)
+end
+rank = 1
+apart(14251, riposte, "the option off")
+db.place = "after"
+within(14251, riposte, "Deals 150% (|cffffffff62 - 89|r) weapon damage.", "a percentage alone")
+within(14251, "150\194\160% Waffenschaden", "150\194\160% (|cffffffff62 - 89|r) Waffenschaden", "a no-break space")
+apart(14251, "Deals 150% weapon damage, or 150% more.", "the percentage twice")
+within(14251, "Deals |cffffffff150%|r weapon damage.", "Deals |cffffffff150%|r (|cffffffff62 - 89|r) weapon damage.",
+    "colors in the text")
+apart(14251, "Deals 150% weapon damage. |Hspell:1|h[More]|h", "a link in the text")
+apart(14251, riposte, "another addon's text", "Deals lots.")
+known = false
+eq(select(2, described(14251, riposte)), 0, "damage: nothing for a spell not learned")
+known = true
+local base = ns.TableData.damageEstimates[53].parts[1].base
+local stab = "Causing 150%% weapon damage plus %s to the target. Awards 1 combo point."
+local function with(n) return stab:format(n) end
+eq(described(53, with(base)):match("plus " .. base .. " %(|cffffffff%d+ %- %d+|r%) to the") ~= nil, true,
+    "damage: after the flat damage")
+-- Combo point text has a plural escape, and talents or spell damage can change the flat number.
+local combo = "Causing 150% weapon damage plus 99 to the target.  Awards 1 combo |4point:points;."
+eq(described(53, combo):match("plus 99 %(|cffffffff%d+ %- %d+|r%) to the target%.  Awards 1 combo |4point:points;%.$")
+    ~= nil, true, "damage: a plural escape, and a flat damage of any size")
+eq(described(53, with("9 to 12")):match("plus 9 to 12 %(|c") ~= nil, true, "damage: a flat range")
+apart(53, "Verursacht 150% Schaden und nochmal " .. base + 3 .. ".", "unknown words and an unexpected flat damage")
+eq(described(53, "Inflige 150% des degats, plus " .. base .. "."):match("plus " .. base .. " %(|c") ~= nil, true,
+    "damage: unknown words with the flat damage we expect")
+apart(53, with(base .. "%"), "a percentage where the flat damage would be")
+db.schoolColors = true
+within(14251, riposte, "Deals 150% (|cffffff0062 - 89|r) weapon damage.", "in its damage type's color")
+db.schoolColors = nil
+db.place = "replace"
+within(14251, riposte, "Deals |cffffffff62 - 89|r damage.", "replacing a percentage alone")
+eq(described(53, with(base)):match("^Causing |cffffffff%d+ %- %d+|r damage to the target%.") ~= nil, true,
+    "damage: the flat damage goes too")
+within(14278, "Deals 125% (180% if a Dagger is equipped in your Main Hand) weapon damage, and more.",
+    "Deals |cffffffff68 - 100|r damage, and more.", "replacing both weapons' percentages")
+apart(14251, "Deals 150% of a weapon's damage.", "words we don't know")
+apart(53, "Causing 150% weapon damage, then " .. base .. " more.", "a flat damage apart from the percentage")
+within(14251, "Deals |cffffffff150%|r weapon damage.", "Deals |cffffffff62 - 89|r damage.", "a color around the number")
+within(14251, "|cffff0000Deals 150% weapon damage.|r", "|cffff0000Deals |cffffffff62 - 89|r damage.|r", "a color around it all")
+apart(14251, "|cffff0000Deals 150%|r weapon damage.", "a color that ends inside the phrase")
+eq(described(53, combo):match("^Causing |cffffffff%d+ %- %d+|r damage to the target%.  Awards 1 combo |4point:points;%.$")
+    ~= nil, true, "damage: replacing before a plural escape")
+eq(described(53, with("9 to 12")):match("^Causing |cffffffff%d+ %- %d+|r damage to the target") ~= nil, true,
+    "damage: replacing a flat range")
+db.place = nil
+
+-- Damage Type Colors on the game's own numbers in a spell's text.
+local fireball = "Hurls a fiery ball that causes 14 to 22 Fire damage and an additional 2 Fire damage over 4 sec."
+eq((described(133, fireball)), fireball, "damage: spell text left alone with the colors off")
+db.schoolColors = true
+eq((described(133, fireball)), "Hurls a fiery ball that causes |cffff800014 to 22 Fire damage|r and an additional "
+    .. "|cffff80002 Fire damage|r over 4 sec.", "damage: both of a spell's numbers colored, once")
+eq((described(133, "Deals 1,234 Fire damage, 5 additional damage, 3% more Fire damage, and 7 Frost damage. 9 yards.")),
+    "Deals |cffff80001,234 Fire damage|r, |cffff80005 additional damage|r, 3% more Fire damage, and "
+    .. "|cff80ffff7 Frost damage|r. 9 yards.", "damage: only damage numbers, each in its own type")
+eq((described(133, "Causes |cffffffff14|r Fire damage and |cffff000014 to|r 22 Fire damage.")),
+    "Causes |cffffffff14|r Fire damage and |cffff000014 to|r 22 Fire damage.", "damage: numbers with a color keep it")
+eq((described(401502, "Causes 20 Frostfire damage.")), "Causes 20 Frostfire damage.", "damage: two types stay as they are")
+eq((described(133, fireball, "Changed 14 Fire damage.")), "Changed 14 Fire damage.", "damage: another addon's words stay")
+eq((described(999999, fireball)), fireball, "damage: a spell we don't know stays")
+-- Healing, only in the spells that heal.
+eq((described(139, "Heals the target of 1,045 damage over 15 sec.")),
+    "Heals the target of |cff1aff1a1,045|r damage over 15 sec.", "damage: a heal's number")
+eq((described(8936, "Heals a friendly target for 100 to 120 and another 98 over 21 sec.")),
+    "Heals a friendly target for |cff1aff1a100 to 120|r and another |cff1aff1a98|r over 21 sec.", "damage: both of a heal's")
+eq((described(133, "Heals the target of 45 damage over 15 sec.")):find("|cff1aff1a", 1, true), nil,
+    "damage: a heal's words in a spell that isn't one")
+db.schoolColors = nil
+
+-- The estimate in a spell's own numbers. The game's already have spell damage in them, so ours takes
+-- their place and is never added to them.
+rank, sp, level, aura = 1, 0, 60, nil
+db.place = "replace"
+local function numbers(id, text)
+    local now, rows = described(id, text)
+    local found = {}
+    for shown in now:gmatch("|cffffffff(.-)|r") do
+        found[#found + 1] = shown
+    end
+    return table.concat(found, ";"), rows, now
+end
+db.place = "line"
+described(133, fireball)
+local alone = lines[1][2]
+db.place = "replace"
+local FIRE = "Causes %s Fire damage and an additional 2 Fire damage over 4 sec."
+local shown, rows, now = numbers(133, FIRE:format("19 to 27"))
+eq(rows, 1, "damage: numbers too far from ours keep the line")
+eq(shown, "", "damage: and stay as they are")
+do
+    -- What the estimate is, then a text that says the same.
+    local rule = ns.TableData.damageEstimates[133]
+    local direct = rule.parts[1]
+    local mean = direct.base + math.max(0, math.min(direct.cap, level) - direct.start) * direct.gain
+    local text = FIRE:format(math.floor(mean + 0.5))
+    shown, rows, now = numbers(133, text)
+    eq(rows, 0, "damage: both of Fireball's numbers in the text")
+    eq(now:match("^Causes |cffffffff%d+ %- %d+|r Fire damage and an additional |cffffffff2|r Fire damage over 4 sec%.$") ~= nil,
+        true, "damage: only the numbers change")
+    eq(alone:match("%(total%)") ~= nil, true, "damage: the line of its own is the total")
+    db.place = "after"
+    eq(described(133, text):match(" %(|cffffffff%d+ %- %d+|r%) Fire damage and an additional 2 %(|cffffffff2|r%) Fire damage") ~= nil,
+        true, "damage: after both numbers")
+    db.schoolColors = true
+    eq(described(133, text):match("^Causes |cffff8000%d+ %(%d+ %- %d+%) Fire damage|r") ~= nil, true,
+        "damage: one color for the number, the estimate, and the words")
+    db.schoolColors = nil
+    db.place = "replace"
+    eq(select(2, numbers(133, text .. " Then " .. math.floor(mean) .. " Fire damage.")), 1,
+        "damage: a number more than we have parts")
+end
+-- Damage per Tick: a total over time in the game's text written for each tick.
+do
+    local saved = points
+    points = {}
+    db.place, db.ticks = "line", true
+    local function ticks(id, text, want, message)
+        rank = ns.TableData.damageEstimates[id].rank
+        local now, rows = described(id, text)
+        eq(now, want, "damage per tick: " .. message)
+        eq(rows, 1, "damage per tick: " .. message .. ", the line keeps the total")
+    end
+    local PAIN = "causes %s Shadow damage over %s."
+    ticks(589, PAIN:format("30", "18 sec"), "causes 5 Shadow damage every 3 sec over 18 sec.", "each of the ticks")
+    ticks(589, PAIN:format("32", "18 sec"), "causes 5 Shadow damage every 3 sec over 18 sec.", "rounded")
+    ticks(589, PAIN:format("30", "24 sec"), PAIN:format("30", "24 sec"), "another duration leaves the total")
+    ticks(589, PAIN:format("300", "18 sec"), PAIN:format("300", "18 sec"), "a number that isn't ours stays")
+    ticks(589, "over 18 sec it takes 30 Shadow damage.", "over 18 sec it takes 30 Shadow damage.", "unknown words stay")
+    ticks(589, "causes 30 |cffff0000Shadow|r damage over 18 sec.", "causes 30 |cffff0000Shadow|r damage over 18 sec.",
+        "a color in the words leaves them")
+    ticks(980, "causing 84 Shadow damage over 24 sec.", "causing 84 Shadow damage over 24 sec.", "ticks that grow stay a total")
+    db.schoolColors = true
+    ticks(589, PAIN:format("30", "18 sec"), "causes " .. ns.Colors.Text(ns.Colors.SCHOOLS[6], "5 Shadow damage")
+        .. " every 3 sec over 18 sec.", "in its color")
+    db.schoolColors = nil
+    db.place, rank = "after", 1
+    eq((described(589, PAIN:format("30", "18 sec"))), "causes 5 (|cffffffff5|r) Shadow damage every 3 sec over 18 sec.",
+        "damage per tick: the estimate is for a tick too")
+    db.place = "replace"
+    eq((described(589, PAIN:format("30", "18 sec"))), "causes |cffffffff5|r Shadow damage every 3 sec over 18 sec.",
+        "damage per tick: and in its place")
+    db.ticks, points = nil, saved
+end
+-- Missiles say what each one does, ours is all of them.
+rank = ns.TableData.damageEstimates[5143].rank
+db.place = "line"
+described(5143, "Causing 1 Arcane damage each second for 3 sec.")
+local total = tonumber((lines[1][2]:match("^%d+")))
+db.place = "replace"
+local count = ns.TableData.damageEstimates[5143].parts[1].count
+eq((numbers(5143, ("Causing %d Arcane damage each second."):format(total / count))), tostring(math.floor(total / count + 0.5)),
+    "damage: one of the ticks where the text says one")
+eq((numbers(5143, ("Causing %d Arcane damage."):format(total))), tostring(total), "damage: all of them where it says all")
+-- A flat amount on top of a weapon's damage.
+rank, form = 1, 1
+eq(described(78, "A strong attack that increases melee damage by 11 and causes a high amount of threat.")
+    :match("^A strong attack that deals |cffffffff%d+ %- %d+|r damage and causes a high amount of threat%.$") ~= nil, true,
+    "damage: weapon damage and a flat amount")
+-- The row of a finisher the combo points are for.
+rank, cp = ns.TableData.damageEstimates[1079].rank, 2
+local rip = "Damage increases per combo point:\n 1 point: 57 damage over 12 sec.\n 2 points: 90 damage over 12 sec.\n"
+    .. " 3 points: 123 damage over 12 sec.\n 4 points: 156 damage over 12 sec.\n 5 points: 189 damage over 12 sec."
+eq(select(3, numbers(1079, rip)):match("1 point: 57 damage.-2 points: |cffffffff%d+|r damage.-3 points: 123 damage") ~= nil,
+    true, "damage: a finisher's row")
+cp, rank, sp = 5, 1, 100
+db.place = nil
 for id, rule in pairs(ns.TableData.damageEstimates) do
     for _, p in ipairs(rule.parts) do
         eq(p.school, rule.parts[1].school, "damage: one school, so one color, for " .. id)

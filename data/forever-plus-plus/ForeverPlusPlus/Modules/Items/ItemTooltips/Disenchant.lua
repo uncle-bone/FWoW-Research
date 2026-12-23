@@ -3,7 +3,7 @@
 -- material it most likely gives. Shift adds every outcome with its chance, in gray. An item the
 -- game disenchants into something not known yet says so, and the player's own disenchants teach
 -- it. The rules are in Lib/Disenchant.lua. Only With Enchanting leaves the line off a character
--- who doesn't know Disenchant.
+-- who doesn't know Disenchant, and Show While Holding shows it only while a key is held.
 local _, ns = ...
 
 local ipairs, format, floor, type = ipairs, string.format, math.floor, type
@@ -23,12 +23,17 @@ local module = ns.modules.ItemTooltips:NewPart({
 }, {
     disenchant = false,
     disenchantEnchanter = false, -- only on a character who knows Enchanting
+    disenchantKey = "none", -- the key held to show the line, "none" for always
 })
 
 module:AddOptions({
     {
         key = "disenchantEnchanter", name = L.DISENCHANT_ENCHANTER, description = L.DISENCHANT_ENCHANTER_DESC,
         added = "2.0.0",
+    },
+    {
+        key = "disenchantKey", name = L.DISENCHANT_KEY, description = L.DISENCHANT_KEY_DESC,
+        added = "2.0.0", choices = ns.Keys.CHOICES,
     },
 })
 
@@ -75,11 +80,24 @@ local function outcomesFor(itemID)
     if not quality then
         return nil
     end
-    return Disenchant.ForItem(classID, quality, equipLoc, itemLevel)
+    return Disenchant.ForItem(classID, quality, equipLoc, itemLevel, itemID)
+end
+
+-- The key that shows the line, or nil when it always shows: with None, and with the controller
+-- interface, where nothing can be held over a tooltip.
+local function lineKey()
+    local key = module.db.disenchantKey
+    if key ~= "none" and not ns.Gamepad.On() then
+        return key
+    end
 end
 
 local function addDisenchant(tooltip, data)
     if not module.enabled or (module.db.disenchantEnchanter and not knowsEnchanting) then
+        return
+    end
+    local key = lineKey()
+    if key and not ns.Keys.IsDown(key) then
         return
     end
     local itemID = ItemTooltip.ItemID(data)
@@ -236,6 +254,7 @@ function module:OnEnable()
     ItemTooltip.OnPrices(addDisenchant, module)
     -- Shift adds the outcomes.
     ItemTooltip.RedrawOnShift(self, true)
+    ItemTooltip.RedrawOnModifier(addDisenchant, lineKey())
     -- Only With Enchanting: learning, unlearning, and skill points.
     onSkillChanged()
     self:On("SKILL_LINES_CHANGED", onSkillChanged)
@@ -253,5 +272,12 @@ end
 
 function module:OnDisable()
     ItemTooltip.RedrawOnShift(self, false)
+    ItemTooltip.RedrawOnModifier(addDisenchant, nil)
     pending = nil
+end
+
+function module:OnOptionChanged(key)
+    if self.enabled and key == "disenchantKey" then
+        ItemTooltip.RedrawOnModifier(addDisenchant, lineKey())
+    end
 end

@@ -11,6 +11,7 @@ return {
     require("reference"),
     require("instancelevels"),
     require("disenchant"),
+    require("nodisenchant"),
     require("damage"),
     require("lockboxes"),
     require("scrolls"),

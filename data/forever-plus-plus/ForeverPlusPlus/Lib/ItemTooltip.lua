@@ -66,6 +66,7 @@ function ItemTooltip.Style()
 end
 
 local providers = {} -- fn(tooltip, data), in the order added
+local firstProvider -- the one of them that goes right under the sell price
 local noteProviders = {} -- fn(tooltip, data) for lines about the prices, after every price line
 local lineReplacers = {} -- fn(tooltip, data, lineData) -> true when it drew the line itself
 local displayOnly = {} -- stat formatting must leave private scanners' original lines intact
@@ -133,8 +134,13 @@ local function addPrices(tooltip, data)
     if replacer and not sellLine[tooltip] and not hasSellLine(data) then
         run(replacer, tooltip, data, NO_LINE)
     end
+    if firstProvider then
+        run(firstProvider, tooltip, data)
+    end
     for _, fn in ipairs(providers) do
-        run(fn, tooltip, data)
+        if fn ~= firstProvider then
+            run(fn, tooltip, data)
+        end
     end
     for _, fn in ipairs(noteProviders) do
         run(fn, tooltip, data)
@@ -319,12 +325,18 @@ end
 ---Calls `fn(tooltip, data)` on every item tooltip, where the price lines go. Hooks can't be
 ---removed, so `fn` checks whether its module is on. Asking again with the same `fn` changes
 ---nothing, so it can be called from `OnEnable`. `owner`, the module (or part), is who the
----Profiler page charges its time to.
+---Profiler page charges its time to. The lines go in the order they were asked for, which is the
+---order the modules turned on, but for the one asked for with `first`: right under the sell price
+---(Auction Prices, so what the item sells for is together, whatever else is on).
 ---@param fn fun(tooltip: table, data: table)
 ---@param owner? table
-function ItemTooltip.OnPrices(fn, owner)
+---@param first? boolean
+function ItemTooltip.OnPrices(fn, owner, first)
     hook()
     owners[fn] = owner
+    if first then
+        firstProvider = fn
+    end
     addProvider(providers, fn)
 end
 

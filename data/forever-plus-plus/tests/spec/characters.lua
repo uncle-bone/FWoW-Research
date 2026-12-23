@@ -141,6 +141,17 @@ fire("PLAYER_MONEY")
 eq(mine.money, 6500, "characters: gold kept as it changes")
 fire("PLAYER_LEVEL_UP", 25)
 eq(mine.level, 25, "characters: the new level from the event, before UnitLevel has it")
+-- At logout Forever answers 0 for the gold, and the level can be behind too.
+me.money, game.clock = 0, game.clock + 60
+fire("PLAYER_LOGOUT")
+eq(mine.money, 6500, "characters: the gold it left with is kept at logout, when the game says 0")
+eq(mine.level, 25, "characters: and its level")
+eq(mine.seen, game.clock, "characters: and when it left")
+me.money = 0
+fire("PLAYER_MONEY")
+eq(mine.money, 0, "characters: gold really spent to nothing is kept as 0")
+me.money = 6500
+fire("PLAYER_MONEY")
 bankShown = true
 fire("BANKFRAME_OPENED")
 same(mine.bank, { [2589] = 20, [4306] = 5 },

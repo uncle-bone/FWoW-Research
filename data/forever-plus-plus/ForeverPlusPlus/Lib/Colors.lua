@@ -210,6 +210,9 @@ Colors.SCHOOLS = {
     { r = 1, g = 0.5, b = 1 }, -- Arcane
 }
 
+-- Healing, as the game's floating combat text shows it (Blizzard_CombatText's CombatTextConstants.lua).
+Colors.HEALING = { r = 0.1, g = 1, b = 0.1 }
+
 -- A color channel as light, undoing sRGB's gamma, so luminance counts what the eye sees.
 local function linear(c)
     if c <= 0.04045 then

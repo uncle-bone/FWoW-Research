@@ -102,6 +102,23 @@ do
         "disenchant: class 2 counts as a weapon")
     eq(describe(Disenchant.ForItem(4, 2, "INVTYPE_CHEST", 28)), describe(Disenchant.Outcomes(2, 28, false)),
         "disenchant: class 4 counts as armor")
+    -- The items the game flags as not disenchantable, from ItemSparse, or Classic's where Forever's
+    -- table leaves the item out. A missing sell price doesn't decide it, either way.
+    local function can(id, class, quality, level)
+        local _, found = Disenchant.ForItem(class, quality, "INVTYPE_CLOAK", level, id)
+        return found ~= nil
+    end
+    eq(can(5387, 4, 2, 20), false, "flagged: Enchanted Moonstalker Cloak, which Forever's table lacks")
+    eq(can(4614, 4, 2, 35), false, "flagged: Pendant of Myzrael, with no sell price")
+    eq(can(11287, 2, 2, 15), false, "flagged: Lesser Magic Wand, though it sells")
+    eq(can(9362, 4, 2, 31), true, "flagged: not Brilliant Gold Ring, with no sell price")
+    eq(can(10545, 4, 2, 42), true, "flagged: not Gnomish Goggles")
+    local runs = ns.TableData.noDisenchant
+    local ordered = #runs > 0 and #runs % 2 == 0
+    for i = 2, #runs do
+        ordered = ordered and runs[i] >= runs[i - 1]
+    end
+    eq(ordered, true, "flagged: the runs are pairs in order")
     -- chance x average amount x price: 0.75 x 1.5 x 100 + 0.2 x 1.5 x 1000 + 0.05 x 1 x 2000
     local prices = { [11083] = 100, [11082] = 1000, [11084] = 2000 }
     local total, missing = Disenchant.Value(Disenchant.Outcomes(2, 28, false), function(id)

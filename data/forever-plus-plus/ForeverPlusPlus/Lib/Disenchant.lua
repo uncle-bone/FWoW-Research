@@ -8,8 +8,9 @@
 -- gives isn't in the client. The rows below are Classic Era 1.x's, written from general game
 -- knowledge, UNVERIFIED on Forever, and kept only for brackets whose edges the tables confirm.
 -- Every other bracket (and one whose row turns out wrong) gives what disenchanting showed in play,
--- learned for the account (Disenchant.Learn). A few items the game flags as not disenchantable
--- can't be told apart here (the flag isn't in item info).
+-- learned for the account (Disenchant.Learn). Item info doesn't have the flag that keeps an item in a
+-- bracket from being disenchanted, so those items are a generated list too
+-- (Lib/Generated/NoDisenchant.lua). Having no sell price says nothing of it.
 local _, ns = ...
 
 local ipairs, pairs, type, tonumber, _G = ipairs, pairs, type, tonumber, _G
@@ -242,20 +243,24 @@ function Disenchant.Outcomes(quality, itemLevel, isWeapon)
 end
 
 ---Whether an item can be disenchanted, from its item info: an Uncommon, Rare, or Epic weapon or
----armor piece, not a shirt or tabard, in one of the game's brackets. Can't see the flag a few
----items carry that stops it. Returns its outcomes (nil while they aren't known yet) and its
+---armor piece, not a shirt or tabard, in one of the game's brackets, and not one the game flags as
+---not disenchantable. Returns its outcomes (nil while they aren't known yet) and its
 ---bracket (nil when it can't be disenchanted).
 ---@param classID number
 ---@param quality number
 ---@param equipLoc string|nil such as "INVTYPE_BODY"
 ---@param itemLevel number
+---@param itemID number|nil what the flagged items are known by
 ---@return table|nil outcomes
 ---@return table|nil bracket
-function Disenchant.ForItem(classID, quality, equipLoc, itemLevel)
+function Disenchant.ForItem(classID, quality, equipLoc, itemLevel, itemID)
     if classID ~= WEAPON and classID ~= ARMOR then
         return nil
     end
     if equipLoc == "INVTYPE_BODY" or equipLoc == "INVTYPE_TABARD" then
+        return nil
+    end
+    if GameData.InRuns(ns.TableData and ns.TableData.noDisenchant, itemID) then
         return nil
     end
     local bracket = Disenchant.Bracket(quality, itemLevel, classID == WEAPON)
@@ -328,8 +333,8 @@ end
 -- string is the client's.
 local minSkill
 
----Whether an item's tooltip lets it be disenchanted, for the few items the rule in `ForItem` can't
----tell apart: false when it says "Cannot be disenchanted" (ITEM_DISENCHANT_NOT_DISENCHANTABLE),
+---Whether an item's tooltip lets it be disenchanted, for an item the rule in `ForItem` doesn't
+---know better: false when it says "Cannot be disenchanted" (ITEM_DISENCHANT_NOT_DISENCHANTABLE),
 ---or, with `enchanter`, when its "Disenchanting requires Enchanting (N)" line
 ---(ITEM_DISENCHANT_MIN_SKILL) is red because the skill is too low. True when it says neither, nil
 ---while the game has no tooltip for the item yet (not cached). Probe: those strings are

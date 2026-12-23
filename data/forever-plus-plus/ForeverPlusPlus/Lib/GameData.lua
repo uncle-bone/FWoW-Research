@@ -16,7 +16,7 @@ local _, ns = ...
 
 local pairs, ipairs, type, next, tonumber, tostring = pairs, ipairs, type, next, tonumber, tostring
 local pcall, assert, setmetatable = pcall, assert, setmetatable
-local match, sort = string.match, table.sort
+local match, sort, floor = string.match, table.sort, math.floor
 
 local GameData = {}
 ns.GameData = GameData
@@ -338,6 +338,28 @@ function GameData.Prune(db)
             db.gameData[name] = nil
         end
     end
+end
+
+---Whether an ID is in a generated list of runs: pairs of a first and a last ID, in order.
+---@param runs number[]? nil for a list that isn't there
+---@param id number?
+---@return boolean
+function GameData.InRuns(runs, id)
+    if type(id) ~= "number" or not runs then
+        return false
+    end
+    local low, high = 1, #runs / 2
+    while low <= high do
+        local middle = floor((low + high) / 2)
+        if id < runs[middle * 2 - 1] then
+            high = middle - 1
+        elseif id > runs[middle * 2] then
+            low = middle + 1
+        else
+            return true
+        end
+    end
+    return false
 end
 
 ---Forgets everything learned, in every set.

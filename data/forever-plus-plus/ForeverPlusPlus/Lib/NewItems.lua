@@ -3,7 +3,7 @@
 -- with the same ID isn't new here: only the ID is compared. Nothing here reads frames.
 local _, ns = ...
 
-local type, floor = type, math.floor
+local type = type
 
 local NewItems = {}
 ns.NewItems = NewItems
@@ -21,17 +21,5 @@ function NewItems.Has(itemID)
     if itemID > (data.newItemsHighest or itemID) then
         return true
     end
-    -- The runs are pairs, first then last, in order: find the last run that starts at or before it.
-    local low, high = 1, #runs / 2
-    while low <= high do
-        local middle = floor((low + high) / 2)
-        if itemID < runs[middle * 2 - 1] then
-            high = middle - 1
-        elseif itemID > runs[middle * 2] then
-            low = middle + 1
-        else
-            return true
-        end
-    end
-    return false
+    return ns.GameData.InRuns(runs, itemID)
 end

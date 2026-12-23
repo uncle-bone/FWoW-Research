@@ -5,8 +5,8 @@
 -- Enchanting.
 --
 -- "Can be disenchanted" is the game's own rule, from Lib/Disenchant.lua: a green, blue, or purple
--- weapon or armor piece in one of the client's brackets. The few items the game flags as not
--- disenchantable aren't told apart by item info, so the item's tooltip has the last word: its
+-- weapon or armor piece in one of the client's brackets. Items the game flags as not
+-- disenchantable are left out by a generated list, and the item's tooltip has the last word: its
 -- "Cannot be disenchanted" line (ITEM_DISENCHANT_NOT_DISENCHANTABLE), or a "Disenchanting requires
 -- Enchanting (225)" line (ITEM_DISENCHANT_MIN_SKILL) in red while the skill is too low. Probe:
 -- those strings are Mainline's; whether Forever's tooltips carry either line is unverified, and
@@ -199,7 +199,7 @@ local function lookup(link)
         waiting[itemID] = true
         return false
     end
-    local outcomes, bracket = Disenchant.ForItem(classID, quality, equipLoc, itemLevel)
+    local outcomes, bracket = Disenchant.ForItem(classID, quality, equipLoc, itemLevel, itemID)
     if not bracket then
         results[itemID] = false
         return false

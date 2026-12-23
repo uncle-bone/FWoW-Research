@@ -541,6 +541,12 @@ L.CURRENCYBAR_CURRENCIES = "Backpack Currencies"
 L.CURRENCYBAR_TOOLTIP = "Tooltip"
 L.CURRENCYBAR_SHOW_TOOLTIP = "Show Gold and Watched Currencies"
 L.CURRENCYBAR_TOOLTIP_DESC = "Show your gold and tracked currencies when you hover the box."
+L.CURRENCYBAR_TOOLTIP_ON = "Show On" -- where the tooltip shows: the three below
+L.CURRENCYBAR_TOOLTIP_ON_DESC = "Show the tooltip when you hover the bar, the money at the bottom of "
+    .. "Blizzard's bags, or both. Bag Money hides the bar."
+L.CURRENCYBAR_ON_BAR = "Bar"
+L.CURRENCYBAR_ON_BAGS = "Bag Money"
+L.CURRENCYBAR_ON_BOTH = "Bar and Bag Money"
 L.CURRENCYBAR_SESSION = "Session Change"
 L.CURRENCYBAR_SESSION_DESC = "Show what you gained or spent this session in the tooltip."
 -- [quotes: SHOW_ON_BACKPACK]

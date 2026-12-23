@@ -542,9 +542,79 @@ L.TARGETMARKERS_SHIFT_HINT = "Hold Shift to place a world marker" -- under the r
 L.DAMAGEESTIMATES_TITLE = "Damage Estimates"
 L.DAMAGEESTIMATES_DESC = "Shows estimated base damage before mitigation for one target. Assumes a full duration and no critical hits. Some bonuses depend on the target and are excluded."
 L.DAMAGEESTIMATES_BUILD = "Damage Estimates is inactive on this game version. Its spell data requires Forever build %s."
+L.DAMAGEESTIMATES_PLACE = "Estimate Placement"
+L.DAMAGEESTIMATES_PLACE_DESC = "Choose where the estimate goes. In the game's own text it only goes where its place is certain, "
+    .. "so some attacks keep it on its own line."
+L.DAMAGEESTIMATES_PLACE_LINE = "Its Own Line"
+L.DAMAGEESTIMATES_PLACE_AFTER = "After the Game's Numbers"
+L.DAMAGEESTIMATES_PLACE_REPLACE = "Replace the Game's Numbers"
+-- How the game words an attack's damage, and what it says once our estimate takes the numbers' place,
+-- a pair to a line, a longer phrase before a shorter one it starts with. The left side is the client's
+-- own words (Spell.db2, Description_lang) in each language, so the lines differ in number too.
+-- The ones without {p} are for attacks that only add to a weapon's damage.
+-- {p} is the percentage with its sign, {d} the one with a dagger, {f} the flat damage, {v} ours.
+L.DAMAGEESTIMATES_PHRASES = "Holy damage equal to {p} of normal weapon damage => {v} Holy damage\n"
+    .. "{p} weapon damage plus an additional {f} as Holy damage => {v} Holy damage\n"
+    .. "{p} weapon damage plus {f} => {v} damage\n"
+    .. "{p} normal damage plus {f} => {v} damage\n"
+    .. "{p} damage plus {f} => {v} damage\n"
+    .. "damage equal to {p} of your Attack Power plus {f} => {v} damage\n"
+    .. "{p} ({d} if a Dagger is equipped in your Main Hand) weapon damage => {v} damage\n"
+    .. "{p} weapon damage ({d} if a Dagger is equipped) => {v} damage\n"
+    .. "{p} melee weapon damage => {v} damage\n"
+    .. "{p} weapon damage => {v} damage\n"
+    .. "Increases the druid's next attack by {f} damage => The druid's next attack deals {v} damage\n"
+    .. "increases melee damage by {f} => deals {v} damage\n"
+    .. "increases ranged damage by {f} => deals {v} damage\n"
+    .. "{f} damage in addition to your normal weapon damage => {v} damage\n"
+    .. "your weapon damage plus {f} => {v} damage\n"
+    .. "melee weapon damage plus {f} => {v} damage\n"
+    .. "weapon damage plus {f} => {v} damage"
+-- How the game words a spell's own damage, for Damage Type Colors: a line for each, in the client's own
+-- words (Spell.db2, Description_lang) in each language, so the lines differ in number too. A digit is
+-- the damage type the words name (2 Holy, 3 Fire, 4 Nature, 5 Frost, 6 Shadow, 7 Arcane), 0 for words
+-- that name none and so mean the spell's own. "+" is what can stand between the number and those
+-- words, "~" what joins the two numbers of a range. Longer lines of a kind needn't come first.
+L.DAMAGEESTIMATES_SPELLS = "2 Holy damage\n3 Fire damage\n3 fire damage\n"
+    .. "4 Nature damage\n5 Frost damage\n6 Shadow damage\n"
+    .. "7 Arcane damage\n0 Frostfire damage\n0 damage\n+ additional\n"
+    .. "~ to\n~ -"
+-- How the game words what a spell heals for, for the same colors, {n} the number: a line for each, in
+-- the client's own words (Spell.db2, Description_lang) in each language, so the lines differ in number.
+L.DAMAGEESTIMATES_HEALS = "Heals a friendly target for {n}\n"
+    .. "Heals the friendly target for {n}\n"
+    .. "Heal your target for {n}\n"
+    .. "single target for {n}\n"
+    .. "Heals the target for {n}\n"
+    .. "and another {n} over\n"
+    .. "Heals the target of {n} damage\n"
+    .. "your pet {n} health\n"
+    .. "their party for {n}\n"
+    .. "yards for {n} every\n"
+    .. "yards for {n}. These effects\n"
+    .. "to restore {n} health\n"
+    .. "Gives {n} health\n"
+    .. "{n} healing to an ally\n"
+    .. "heals the caster for {n}\n"
+    .. "instantly restore {n} health\n"
+    .. "Health for {n}\n"
+    .. "heal the Paladin for {n}\n"
+    .. "healing the attacker for {n}"
+L.DAMAGEESTIMATES_TICK = "Damage per Tick"
+L.DAMAGEESTIMATES_TICK_DESC = "Write over-time damage in the game's own text for each tick, such as 3 every 2 sec over 8 sec "
+    .. "instead of 12 over 8 sec. The estimate's own line keeps the total."
+-- How often a tick comes, "3 Fire damage every 2 sec over 8 sec": %s is the seconds as the game writes
+-- them, "2 sec". The other one is for a tick each second.
+L.DAMAGEESTIMATES_EVERY = "every %s"
+L.DAMAGEESTIMATES_EACH = "every second"
+-- How the game words a total over time, then ours per tick, "what it says => what we say": a line for
+-- each, in the client's own words (Spell.db2, Description_lang) in each language, so the lines differ in
+-- number. {n} is the number with its damage type, {d} the duration, and {e} one of the two above. A word
+-- for "in total" goes. The first line that fits is used.
+L.DAMAGEESTIMATES_TICKS = "{n} over {d} => {n} {e} over {d}"
 L.DAMAGEESTIMATES_COLORS = "Damage Type Colors"
-L.DAMAGEESTIMATES_COLORS_DESC = "Color the numbers by damage type, such as orange for Fire or green for "
-    .. "Nature. Damage of two types stays white."
+L.DAMAGEESTIMATES_COLORS_DESC = "Color damage by its type, such as orange for Fire, and healing green, in the estimate and in the "
+    .. "game's own text for spells. Damage of two types stays as it is."
 L.DAMAGEESTIMATES_LEARN = "Learn observed damage"
 L.DAMAGEESTIMATES_LEARN_DESC = "Remember isolated single hits from the damage meter during solo outdoor fights. Shows the last hit, including critical hits and mitigation, and the sample count when no estimate applies. Cleared on disable or reload."
 L.DAMAGEESTIMATES_CLEAR = "Clear observed hits"

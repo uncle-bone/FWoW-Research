@@ -507,6 +507,8 @@ L.DISENCHANT_DESC = "On green, blue, and purple weapons and armor, show what dis
     .. "average. Hold Shift for every outcome and its chance."
 L.DISENCHANT_ENCHANTER = "Only with Enchanting"
 L.DISENCHANT_ENCHANTER_DESC = "Show the line only on a character who knows Enchanting."
+L.DISENCHANT_KEY = "Show While Holding"
+L.DISENCHANT_KEY_DESC = "Hold this key to show the Disenchant line. Choose None to always show it."
 L.DISENCHANT_LINE = "Disenchant"
 L.DISENCHANT_NOT_KNOWN = "Not known yet"
 L.DISENCHANT_SEEN = "Seen in %d of your disenchants" -- how many disenchants the chances come from

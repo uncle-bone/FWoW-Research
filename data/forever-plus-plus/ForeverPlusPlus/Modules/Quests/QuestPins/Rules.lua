@@ -318,8 +318,8 @@ function internal.UpcomingShown(player, required)
 end
 
 ---Whether a quest of level `level` (nil for one whose level isn't known) shows for a player of
----level `player`, by Low-Level Quests and Hide High-Level Quests: true, with "low" for one shown
----faded; or false with "low" or "high".
+---level `player`, by Low-Level Quests (with the game's own filter for them, if followed) and Hide
+---High-Level Quests: true, with "low" for one shown faded; or false with "low" or "high".
 ---@param player number
 ---@param level number?
 ---@return boolean
@@ -329,13 +329,13 @@ function internal.LevelShown(player, level)
         return true
     end
     local db = module.db
-    local low = db.low ~= "off" and player - level >= db.lowGap
-    if low and db.low == "hide" then
+    local low = player - level >= db.lowGap
+    if low and (db.low == "hide" or db.lowFollow and internal.GameHidesLow()) then
         return false, "low"
     elseif db.hideHigh and level - player >= db.highGap then
         return false, "high"
     end
-    return true, low and "low" or nil
+    return true, low and db.low == "fade" and "low" or nil
 end
 
 ---The level a quest needs, for an upcoming one's tooltip line.

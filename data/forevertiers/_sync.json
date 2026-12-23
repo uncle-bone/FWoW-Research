@@ -103,8 +103,8 @@
    "sha256": "51b1e749721dcace505d22f937e70f85bc8fdd754ce5149f2a103542db848978"
   },
   "data/bis.json": {
-   "bytes": 190604,
-   "sha256": "febfb81df99c98b788542e5703b49ad2e4d04c5796621e43fec090788ee8b518"
+   "bytes": 189384,
+   "sha256": "359a584eaf6b0b11873b53c00cc49ac50f987ea47f2f17c87a86d08fdb147f19"
   },
   "data/enchants.json": {
    "bytes": 77022,
@@ -115,8 +115,8 @@
    "sha256": "2d95f8df882f2f99b1ec9994be2b6d29c8b249a0f0310d93c78737f907f19452"
   },
   "data/items.json": {
-   "bytes": 144651,
-   "sha256": "c2a0ae0753a3dfe2ae9819c92bb7264c1b68fd30a1fff85b147b09c7ab5dc569"
+   "bytes": 145902,
+   "sha256": "a18c1530b41c3cec436d2fe5c88f27b9b1be0f7a37062e9fb0b55ed03e974e86"
   },
   "data/logs.json": {
    "bytes": 33082,
@@ -127,8 +127,8 @@
    "sha256": "5c81fd9c670fb3dadd99cbbe7a8810f92c5eceb8bfa5fcb05e4adf3a39b2f245"
   },
   "data/raids.json": {
-   "bytes": 26664,
-   "sha256": "aa70e29bb0a704ce632c0d7767f0631168f02b3bbd8b8fd337d111c58f4f2672"
+   "bytes": 26753,
+   "sha256": "18252ecc2641883ce900f9f1d4c8370e2159d00828a321f1368cd81b7c017d03"
   },
   "data/sims.json": {
    "bytes": 45807,
@@ -171,8 +171,8 @@
    "sha256": "febaaf9f196d8f5423d7b26b4f7cf843dc279435ee0f8ad841ba38253b96ca82"
   },
   "tools/bis/names.json": {
-   "bytes": 3006,
-   "sha256": "6d66490c77cbd4705782dc901cc854ec4af1108ddfc3215bd006c01ab6354d52"
+   "bytes": 3191,
+   "sha256": "6c8cee1ba2eb0b0f4279e6deeefa1a9781f9ae67376a5ff6ec5853cf74fd4c8a"
   },
   "tools/bis/parse.py": {
    "bytes": 4254,
@@ -200,7 +200,7 @@
   },
   "tools/guides/synced.json": {
    "bytes": 1279,
-   "sha256": "91550397c68fdfe1f559068eebf8538e3c36e068aaf8ceae8a5440045a970799"
+   "sha256": "6d34720cdc56a8e470f09344a87c902d70d33859ec537b235b1656bbe856d3e2"
   },
   "tools/guides/update.py": {
    "bytes": 6921,
@@ -263,12 +263,12 @@
    "sha256": "9b23664a218913e9ee4ca1bb5bcc190f2bf917a637a3bc5d40cdc7e53c0fff9f"
   }
  },
- "last_changed_utc": "2026-12-23T15:58:42Z",
+ "last_changed_utc": "2026-12-23T19:16:07Z",
  "source": "https://github.com/forevertiers/forevertiers.github.io",
- "total_bytes": 7527805,
+ "total_bytes": 7528110,
  "upstream_commit": {
-  "date": "2026-12-23T13:01:52Z",
-  "message": "Sim gear: WoWSims Forever v1.0.130",
-  "sha": "021f60c01be4e595ed0a29cbbcf4b3b52a580275"
+  "date": "2026-12-23T18:00:27Z",
+  "message": "Guides: re-read the Wowhead guides edited since the last sync",
+  "sha": "aee66c75d1af4ee48c14208182bb560892616faa"
  }
 }

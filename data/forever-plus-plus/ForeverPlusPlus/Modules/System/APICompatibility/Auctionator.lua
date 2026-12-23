@@ -119,7 +119,7 @@ local function disenchant(item)
     if type(quality) ~= "number" or type(itemLevel) ~= "number" then
         return nil
     end
-    local outcomes = ns.Disenchant.ForItem(classID, quality, equipLoc, itemLevel)
+    local outcomes = ns.Disenchant.ForItem(classID, quality, equipLoc, itemLevel, C_Item.GetItemInfoInstant(item))
     if not outcomes then
         return nil
     end

@@ -310,7 +310,7 @@ function module:OnEnable()
     ns.Prices.SetSource(priceSource)
     auction.EnableScan()
     -- The hooks can't be removed; addAuctionPrice and addScanAge check the part is on instead.
-    ItemTooltip.OnPrices(addAuctionPrice, module)
+    ItemTooltip.OnPrices(addAuctionPrice, module, true) -- right under the sell price
     ItemTooltip.OnPriceNotes(addScanAge, module)
     -- The price changes from the stack to one item with Shift.
     ItemTooltip.RedrawOnShift(self, true)

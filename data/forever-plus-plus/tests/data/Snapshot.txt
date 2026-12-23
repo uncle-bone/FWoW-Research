@@ -347,8 +347,11 @@ option CurrencyBar.scale | slider 120 in 50..200 step 10
 option CurrencyBar.session | checkbox true
 option CurrencyBar.smooth | dropdown "global" of global,on,off
 option CurrencyBar.tooltip | checkbox true
+option CurrencyBar.tooltipOn | dropdown "bar" of bar,bags,both
 option CurrencyBar.vertical | checkbox false
+option DamageEstimates.place | dropdown "line" of line,after,replace
 option DamageEstimates.schoolColors | checkbox false
+option DamageEstimates.ticks | checkbox false
 option EditMode.byProfile | checkbox false | part sharedLayout
 option EditMode.opacity | slider 40 in 0..100 step 5 | part dimBoxes
 option EditMode.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part framerate
@@ -616,6 +619,7 @@ option ItemTooltips.align | dropdown "right" of right,inline
 option ItemTooltips.bank | checkbox true | part itemCount
 option ItemTooltips.craftedCompareFor | dropdown "usable" of usable,professions | part craftedCompare
 option ItemTooltips.disenchantEnchanter | checkbox false | part disenchant
+option ItemTooltips.disenchantKey | dropdown "none" of shift,ctrl,alt,none | part disenchant
 option ItemTooltips.labels | dropdown "icons" of icons,words | part itemCount
 option ItemTooltips.mode | dropdown "stack" of stack,one
 option ItemTooltips.others | checkbox false | part itemCount
@@ -933,6 +937,7 @@ option QuestPins.hideHigh | checkbox true
 option QuestPins.highGap | slider 5 in 3..14 step 1
 option QuestPins.holiday | checkbox false
 option QuestPins.low | dropdown "hide" of hide,fade,off
+option QuestPins.lowFollow | checkbox false
 option QuestPins.lowGap | slider 6 in 3..15 step 1
 option QuestPins.minimap | checkbox false
 option QuestPins.normal | checkbox true

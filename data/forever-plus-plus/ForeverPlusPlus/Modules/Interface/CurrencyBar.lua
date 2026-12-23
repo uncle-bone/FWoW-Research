@@ -3,7 +3,8 @@
 -- currencies you have ticked "Show on Backpack" in the Currency tab, so they are in view without
 -- opening a window. Hovering it lists your gold and currencies with what this session gained or
 -- spent, and with All Characters each of your characters' gold and their total (Lib/Characters.lua,
--- used only while that's on). Which currencies show is Blizzard's own choice, not ours. Move it in
+-- used only while that's on). Show On puts that tooltip on the money in Blizzard's own bags too, or
+-- there alone with no box. Which currencies show is Blizzard's own choice, not ours. Move it in
 -- Edit Mode.
 local _, ns = ...
 
@@ -21,6 +22,7 @@ local module = ns.NewModule("CurrencyBar", L.CURRENCYBAR_DESC, {
     money = true,
     currencies = false,
     tooltip = true,
+    tooltipOn = "bar", -- or "bags", the money in Blizzard's bags with no bar, or "both"
     session = true,
     perHour = true, -- this session's gold per hour, in the tooltip
     characters = false, -- every character's gold and their total, in the tooltip
@@ -41,14 +43,28 @@ module.title = L.CURRENCYBAR_TITLE
 module.group = "interface"
 module.presets = { developer = { enabled = true } }
 
+-- Whether the box is on screen: not while its tooltip is on the bags' money alone.
+local function barShown(db)
+    return not (db.tooltip and db.tooltipOn == "bags")
+end
+
 -- What the box shows, then its tooltip, then the frame: its scale (Edit Mode's slider too), its
 -- text's look, how it's laid out, and the box's look.
 module.options = ns.Options({
-    { key = "money", section = L.CURRENCYBAR_BAR, name = L.CURRENCYBAR_MONEY, description = L.CURRENCYBAR_MONEY_DESC },
-    { key = "currencies", section = L.CURRENCYBAR_BAR, name = L.CURRENCYBAR_CURRENCIES, description = L.CURRENCYBAR_CURRENCIES_DESC },
-    { key = "mouseover", section = L.CURRENCYBAR_BAR, name = L.CURRENCYBAR_MOUSEOVER, description = L.CURRENCYBAR_MOUSEOVER_DESC,
+    { key = "money", section = L.CURRENCYBAR_BAR, shown = barShown, name = L.CURRENCYBAR_MONEY, description = L.CURRENCYBAR_MONEY_DESC },
+    { key = "currencies", section = L.CURRENCYBAR_BAR, shown = barShown, name = L.CURRENCYBAR_CURRENCIES, description = L.CURRENCYBAR_CURRENCIES_DESC },
+    { key = "mouseover", section = L.CURRENCYBAR_BAR, shown = barShown, name = L.CURRENCYBAR_MOUSEOVER, description = L.CURRENCYBAR_MOUSEOVER_DESC,
         added = "1.8.0" },
     { key = "tooltip", section = L.CURRENCYBAR_TOOLTIP, name = L.CURRENCYBAR_SHOW_TOOLTIP, description = L.CURRENCYBAR_TOOLTIP_DESC },
+    {
+        key = "tooltipOn", section = L.CURRENCYBAR_TOOLTIP, requires = "tooltip", added = "2.0.0",
+        name = L.CURRENCYBAR_TOOLTIP_ON, description = L.CURRENCYBAR_TOOLTIP_ON_DESC,
+        choices = {
+            { "bar", L.CURRENCYBAR_ON_BAR },
+            { "bags", L.CURRENCYBAR_ON_BAGS },
+            { "both", L.CURRENCYBAR_ON_BOTH },
+        },
+    },
     {
         key = "session", section = L.CURRENCYBAR_TOOLTIP, requires = "tooltip",
         name = L.CURRENCYBAR_SESSION, description = L.CURRENCYBAR_SESSION_DESC,
@@ -61,11 +77,11 @@ module.options = ns.Options({
         key = "characters", section = L.CURRENCYBAR_TOOLTIP, requires = "tooltip", added = "2.0.0",
         name = L.CURRENCYBAR_CHARACTERS, description = L.CURRENCYBAR_CHARACTERS_DESC,
     },
-    ns.EditMode.ScaleOption(nil, { section = L.EDITMODE_SECTION }),
-    ns.Fonts.TextOptions(nil, { section = L.EDITMODE_SECTION, added = "2.0.0" }),
+    ns.EditMode.ScaleOption(nil, { section = L.EDITMODE_SECTION, shown = barShown }),
+    ns.Fonts.TextOptions(nil, { section = L.EDITMODE_SECTION, shown = barShown, added = "2.0.0" }),
     { key = "vertical", name = L.CURRENCYBAR_VERTICAL, description = L.CURRENCYBAR_VERTICAL_DESC,
-        section = L.EDITMODE_SECTION },
-    ns.Frames.BoxOptions(nil, { section = L.EDITMODE_SECTION, added = "2.0.0" }),
+        section = L.EDITMODE_SECTION, shown = barShown },
+    ns.Frames.BoxOptions(nil, { section = L.EDITMODE_SECTION, shown = barShown, added = "2.0.0" }),
 })
 
 local PAD = 10 -- between the text and the box's edge
@@ -264,6 +280,36 @@ local function showTooltip(owner)
     GameTooltip:Show()
 end
 
+-- The money in Blizzard's bags: the backpack's, and the combined bag's. Its coins take the mouse
+-- already (MoneyFrame.lua's canPickup), to say the whole amount when it's cut short, which our
+-- tooltip's first line says too, and a click opens the Currency tab. Ours is added after theirs on
+-- hover alone, so the click stays Blizzard's.
+local function onCoinEnter(coin)
+    if module.db.tooltip and module.db.tooltipOn ~= "bar" then
+        showTooltip(coin)
+    end
+end
+
+local function onCoinLeave(coin)
+    if GameTooltip:IsOwned(coin) then
+        GameTooltip:Hide()
+    end
+end
+
+local function hookBags()
+    -- Probe: a later build may keep one money frame for both (Blizzard's own note there).
+    for _, name in ipairs({ "ContainerFrame1", "ContainerFrameCombinedBags" }) do
+        local bag = _G[name]
+        local money = bag and bag.MoneyFrame
+        if money then
+            for _, key in ipairs({ "GoldButton", "SilverButton", "CopperButton" }) do
+                module:HookScript(money[key], "OnEnter", onCoinEnter)
+                module:HookScript(money[key], "OnLeave", onCoinLeave)
+            end
+        end
+    end
+end
+
 -- The frame ---------------------------------------------------------------------------------------
 
 -- Show on Mouseover: the box is faded out, not hidden, so it still takes the mouse where it sits
@@ -323,6 +369,20 @@ local function layout()
     update()
 end
 
+-- The box on screen and in Edit Mode, or neither, and the bags' money, as Show On says.
+local function showWhere()
+    if module.db.tooltip and module.db.tooltipOn ~= "bar" then
+        hookBags()
+    end
+    if barShown(module.db) then
+        frame:Show()
+        ns.EditMode.RegisterModule(module, frame, L.CURRENCYBAR_TITLE, layout)
+    else
+        ns.EditMode.Unregister(frame)
+        frame:Hide()
+    end
+end
+
 local function onCurrencies()
     noteCurrencies()
     update()
@@ -370,11 +430,10 @@ function module:OnEnable()
     startTime = startTime or GetTime()
     noteCurrencies()
     layout()
-    frame:Show()
+    showWhere()
     self:On("PLAYER_MONEY", update)
     self:On("CURRENCY_DISPLAY_UPDATE", onCurrencies)
     self:On("PLAYER_ENTERING_WORLD", onCurrencies)
-    ns.EditMode.RegisterModule(self, frame, L.CURRENCYBAR_TITLE, layout)
     -- Probe: Edit Mode is Mainline's. The box shows while it's open.
     if EditModeManagerFrame then
         self:HookScript(EditModeManagerFrame, "OnShow", fade)
@@ -394,6 +453,9 @@ end
 function module:OnOptionChanged()
     useCharacters()
     update()
+    if self.enabled and frame then
+        showWhere()
+    end
     fade()
 end
 ns.Fonts.Follow(module, function()

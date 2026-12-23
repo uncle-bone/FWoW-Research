@@ -512,6 +512,8 @@ L.DISENCHANT_DESC = "Для зеленого, синего и фиолетово
     .. "результат распыления. Удерживайте Shift, чтобы увидеть все исходы и их вероятность."
 L.DISENCHANT_ENCHANTER = "Только с наложением чар"
 L.DISENCHANT_ENCHANTER_DESC = "Показывать строку только у персонажа, владеющего наложением чар."
+L.DISENCHANT_KEY = "Показывать при удержании"
+L.DISENCHANT_KEY_DESC = "Удерживайте эту клавишу, чтобы видеть строку «Распыление». Выберите «Нет», чтобы видеть её всегда."
 L.DISENCHANT_LINE = "Распыление"
 L.DISENCHANT_NOT_KNOWN = "Пока неизвестно"
 L.DISENCHANT_SEEN = "По вашим распылениям: %d" -- how many disenchants the chances come from

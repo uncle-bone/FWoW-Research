@@ -53,6 +53,7 @@ local module = ns.NewModule("QuestPins", L.QUESTPINS_DESC, {
     warEffort = false,
     warEffortAlways = false,
     low = "hide", -- quests lowGap or more levels below the player: "hide", "fade", or "off" (shown)
+    lowFollow = false, -- hide low-level quests while the game's own map filter for them is off
     lowGap = 6,
     xpOnly = false, -- only quest starts with a positive XP estimate at the player's level
     reputation = true, -- leave out quests that need a reputation the player lacks
@@ -85,6 +86,22 @@ questPOI.shown = function()
     return module.db.turnIns and questPOIShown()
 end
 module.notice[#module.notice + 1] = questPOI
+
+-- The game's own Low-Level Quests checkbox (the world map's filter menu and Blizzard's Settings) is
+-- no CVar but the minimap's tracking filter TrivialQuests. Only read here, never set.
+local LOW_FILTER = Enum and Enum.MinimapTrackingFilter and Enum.MinimapTrackingFilter.TrivialQuests
+
+---Whether this client has the game's Low-Level Quests filter to follow.
+---@return boolean
+function internal.HasGameLowFilter()
+    return LOW_FILTER ~= nil and C_Minimap ~= nil and C_Minimap.IsFilteredOut ~= nil
+end
+
+---Whether the game's Low-Level Quests filter is off, so it hides those quests.
+---@return boolean
+function internal.GameHidesLow()
+    return internal.HasGameLowFilter() and ns.IsTrue(C_Minimap.IsFilteredOut(LOW_FILTER))
+end
 
 local PINS, KINDS, LEVELS, TOOLTIPS = L.QUESTPINS_SECTION_PINS, L.QUESTPINS_SECTION_KINDS,
     L.QUESTPINS_SECTION_LEVELS, L.SECTION_TOOLTIPS
@@ -121,6 +138,9 @@ module.options = ns.Options({
     { key = "minimap", name = L.MAPPINS_MINIMAP, description = L.QUESTPINS_MINIMAP_DESC, section = PINS,
         added = "2.0.0" },
 
+    -- First, since it's under no checkbox: it goes for the quests in NPC tooltips with the pins off too.
+    { key = "reputation", name = L.QUESTPINS_REPUTATION, description = L.QUESTPINS_REPUTATION_DESC,
+        section = KINDS },
     { key = "normal", name = L.QUESTPINS_NORMAL, description = L.QUESTPINS_NORMAL_DESC, requires = "pins",
         section = KINDS },
     { key = "repeatable", name = L.QUESTPINS_REPEATABLE, description = L.QUESTPINS_REPEATABLE_DESC,
@@ -141,8 +161,6 @@ module.options = ns.Options({
         description = L.QUESTPINS_WAR_EFFORT_ALWAYS_DESC, requires = "warEffort", section = KINDS },
     { key = "xpOnly", name = L.QUESTPINS_XP_ONLY, description = L.QUESTPINS_XP_ONLY_DESC,
         requires = "pins", section = KINDS, added = "2.0.0" },
-    { key = "reputation", name = L.QUESTPINS_REPUTATION, description = L.QUESTPINS_REPUTATION_DESC,
-        section = KINDS },
 
     {
         key = "low", name = L.QUESTPINS_LOW, description = L.QUESTPINS_LOW_DESC,
@@ -153,8 +171,13 @@ module.options = ns.Options({
         },
         section = LEVELS,
     },
+    -- Not under Low-Level Quests with `requires`: Show is its "off", and both still count then.
+    { key = "lowFollow", name = L.QUESTPINS_LOW_FOLLOW, description = L.QUESTPINS_LOW_FOLLOW_DESC,
+        section = LEVELS, added = "2.0.0", shown = function(db) return db.low ~= "hide" end,
+        available = internal.HasGameLowFilter, needs = L.SETTINGS_NEEDS_CLIENT },
     { key = "lowGap", name = L.QUESTPINS_LOW_GAP, description = L.QUESTPINS_LOW_GAP_DESC,
-        requires = "low", section = LEVELS, min = 3, max = 15, step = 1, format = "%d" },
+        shown = function(db) return db.low ~= "off" or db.lowFollow end, section = LEVELS,
+        min = 3, max = 15, step = 1, format = "%d" },
     { key = "hideHigh", name = L.QUESTPINS_HIDE_HIGH, description = L.QUESTPINS_HIDE_HIGH_DESC,
         slider = "highGap", section = LEVELS },
     { key = "highGap", name = L.QUESTPINS_HIGH_GAP, description = L.QUESTPINS_HIGH_GAP_DESC,
@@ -376,6 +399,11 @@ end, {
 module:OnWhile(function(db)
     return db.pins and db.explored
 end, { MAP_EXPLORATION_UPDATED = changedSoon })
+
+-- The game's Low-Level Quests filter ticked or unticked.
+module:OnWhile(function(db)
+    return db.pins and db.lowFollow and db.low ~= "hide"
+end, { MINIMAP_UPDATE_TRACKING = changedSoon })
 
 -- Starting and stopping -----------------------------------------------------------------------------
 

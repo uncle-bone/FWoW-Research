@@ -522,6 +522,8 @@ L.DISENCHANT_DESC = "Zeigt bei grünen, blauen und violetten Waffen und Rüstung
     .. "Schnitt ergibt. Haltet Umschalt für jedes Ergebnis und seine Chance."
 L.DISENCHANT_ENCHANTER = "Nur mit Verzauberkunst"
 L.DISENCHANT_ENCHANTER_DESC = "Zeigt die Zeile nur bei einem Charakter, der Verzauberkunst beherrscht."
+L.DISENCHANT_KEY = "Beim Halten anzeigen"
+L.DISENCHANT_KEY_DESC = "Haltet diese Taste gedrückt, um die Zeile „Entzaubern“ zu sehen. Wählt Keine, um sie immer anzuzeigen."
 L.DISENCHANT_LINE = "Entzaubern"
 L.DISENCHANT_NOT_KNOWN = "Noch unbekannt"
 L.DISENCHANT_SEEN = "Gesehen in %d Eurer Entzauberungen" -- how many disenchants the chances come from

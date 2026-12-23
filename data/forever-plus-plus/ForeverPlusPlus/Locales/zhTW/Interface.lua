@@ -435,6 +435,11 @@ L.CURRENCYBAR_CURRENCIES = "背包貨幣"
 L.CURRENCYBAR_TOOLTIP = "提示資訊"
 L.CURRENCYBAR_SHOW_TOOLTIP = "顯示金幣和追蹤的貨幣"
 L.CURRENCYBAR_TOOLTIP_DESC = "滑鼠指向方框時，顯示你的金錢和追蹤的通貨。"
+L.CURRENCYBAR_TOOLTIP_ON = "顯示位置" -- where the tooltip shows: the three below
+L.CURRENCYBAR_TOOLTIP_ON_DESC = "滑鼠指向通貨列、暴雪背包底部的金錢或兩者時顯示提示資訊。選擇「背包金錢」會隱藏通貨列。"
+L.CURRENCYBAR_ON_BAR = "通貨列"
+L.CURRENCYBAR_ON_BAGS = "背包金錢"
+L.CURRENCYBAR_ON_BOTH = "通貨列和背包金錢"
 L.CURRENCYBAR_SESSION = "本次登入變化"
 L.CURRENCYBAR_SESSION_DESC = "在提示資訊中顯示這次登入期間獲得或花費的數量。"
 -- [quotes: SHOW_ON_BACKPACK]

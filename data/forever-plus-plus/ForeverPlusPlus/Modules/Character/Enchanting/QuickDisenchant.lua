@@ -91,7 +91,7 @@ local function disenchantable(itemID, link)
     if not quality then
         return false
     end
-    local _, bracket = Disenchant.ForItem(classID, quality, equipLoc, itemLevel)
+    local _, bracket = Disenchant.ForItem(classID, quality, equipLoc, itemLevel, itemID)
     if not bracket then
         results[itemID] = false
         return false

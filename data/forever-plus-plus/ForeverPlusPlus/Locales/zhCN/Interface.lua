@@ -429,6 +429,11 @@ L.CURRENCYBAR_CURRENCIES = "背包货币"
 L.CURRENCYBAR_TOOLTIP = "提示信息"
 L.CURRENCYBAR_SHOW_TOOLTIP = "显示金币和追踪的货币"
 L.CURRENCYBAR_TOOLTIP_DESC = "鼠标指向小框时显示你的金币和追踪的货币。"
+L.CURRENCYBAR_TOOLTIP_ON = "显示位置" -- where the tooltip shows: the three below
+L.CURRENCYBAR_TOOLTIP_ON_DESC = "鼠标指向货币栏、暴雪背包底部的金币或两者时显示提示信息。选择“背包金币”会隐藏货币栏。"
+L.CURRENCYBAR_ON_BAR = "货币栏"
+L.CURRENCYBAR_ON_BAGS = "背包金币"
+L.CURRENCYBAR_ON_BOTH = "货币栏和背包金币"
 L.CURRENCYBAR_SESSION = "本次登录变化"
 L.CURRENCYBAR_SESSION_DESC = "在提示信息中显示你本次登录获得或花费的数额。"
 -- [quotes: SHOW_ON_BACKPACK]

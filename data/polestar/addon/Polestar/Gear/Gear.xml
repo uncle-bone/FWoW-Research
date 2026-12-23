@@ -1,0 +1,10 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="ItemDB.lua"/>
+	<Script file="FLB.lua"/>
+	<Script file="Gear.lua"/>
+	<Script file="Tooltip.lua"/>
+	<Script file="Bags.lua"/>
+	<Script file="Rewards.lua"/>
+	<Script file="Picks.lua"/>
+	<Script file="Upgrades.lua"/>
+</Ui>

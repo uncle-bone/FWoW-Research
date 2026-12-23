@@ -13,6 +13,8 @@ ns.changelog = {
         version = L.CHANGELOG_UNRELEASED,
         sections = {
             { L.CHANGELOG_ADDED, {
+                { L.ITEMTOOLTIPS_TITLE, "Show While Holding, a new choice under Disenchant, shows the Disenchant "
+                    .. "line only while you hold Shift, Ctrl, or Alt. By default, no key is required." },
                 { L.UPGRADEARROWS_TITLE, "Create or duplicate named stat weight profiles in /fpp weights. "
                     .. "Compare several builds at once against equipped gear, the best gear worn for each "
                     .. "profile, or saved equipment sets. Thanks to sam-sly for the suggestion." },
@@ -21,6 +23,10 @@ ns.changelog = {
                 { L.QUESTPINS_TITLE, "Only Quests That Give XP, off by default, shows available quests with a "
                     .. "positive XP estimate at your level. Turn it on in Quest Pins or the world map "
                     .. "filter menu. Turn-ins and objective areas stay visible." },
+                { L.QUESTPINS_TITLE, "Follow the Game's Map Filter, off by default, hides low-level quests while "
+                    .. "Low-Level Quests is off in the world map's filter menu, and shows them faded or as "
+                    .. "usual while it's on. It's under Low-Level Quests when that is Show Faded or Show. "
+                    .. "Thanks to xh43k for the idea." },
                 { L.VENDORS_TITLE, "Dim Items at Vendors, off by default, darkens items you can't sell and items "
                     .. "needed for quests in the game's bags. Turn on Polestar under Use Installed Addons "
                     .. "to include items needed later in your guide. Thanks to xh43k for the suggestion." },
@@ -56,7 +62,14 @@ ns.changelog = {
                     .. "damage is a separate checkbox, also off by default. It remembers recent "
                     .. "single hits from solo fights for up to 30 minutes. A change of gear, "
                     .. "talents, level, group, or zone clears them. Damage Type Colors, off by "
-                    .. "default, colors the numbers by damage type." },
+                    .. "default, colors damage by its type and healing green, in the estimate "
+                    .. "and in the game's own text for spells. Estimate Placement can put the "
+                    .. "estimate in the game's own text, for spells and attacks of every class, "
+                    .. "after its numbers, as in 150% (62 - 89) weapon damage, or in place of "
+                    .. "them, as in 62 - 89 damage. Where its place isn't certain it keeps its "
+                    .. "own line. Damage per Tick, off by default, writes over-time damage in the "
+                    .. "game's own text for each tick, as in 3 Fire damage every 2 sec over 8 "
+                    .. "sec. Thanks to xh43k for the idea." },
                 { L.AUTOCOMPANION_TITLE, "A new part of Small Helpers, off by default, that brings out a "
                     .. "companion pet whenever you have none: after logging in, coming back to life, leaving "
                     .. "combat, dismounting, landing, or leaving stealth. Pick the last one you "
@@ -459,7 +472,9 @@ ns.changelog = {
                     .. "you deleted." },
                 { L.CURRENCYBAR_TITLE, "All Characters, off by default, lists each of your "
                     .. "characters' gold in the tooltip, with their total. A character shows once it "
-                    .. "has logged in with it on, and Forget Character drops one you deleted." },
+                    .. "has logged in with it on, and Forget Character drops one you deleted. Show "
+                    .. "On puts the tooltip on the money in Blizzard's bags, beside the bar or "
+                    .. "instead of it." },
                 { L.MAIL_TITLE, "A new module in Items, off by default with each of its four "
                     .. "parts. Express Clicks: Shift+click a mail to take everything in it, "
                     .. "Ctrl+click to send it back, and Alt+click an item in your bags to attach "
@@ -588,6 +603,8 @@ ns.changelog = {
                     .. "bank too. Each follows its Bank checkbox, Already Known its Bags." },
             } },
             { L.CHANGELOG_CHANGED, {
+                { L.ITEMTOOLTIPS_TITLE, "The auction price is always right under the sell price. Disenchant and "
+                    .. "Repair Cost come after both, not between them." },
                 { L.SMARTMACROS_TITLE, "Turning off a macro stops updates and leaves it on your bars. Macros "
                     .. "Forever++ made before this version go on updating. Pick Up asks before "
                     .. "replacing one you edited. Duplicate names must be resolved first." },
@@ -747,6 +764,8 @@ ns.changelog = {
                     .. "Your Pet, and Recast In Combat." },
             } },
             { L.CHANGELOG_FIXED, {
+                "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "
+                    .. "disenchant, such as the quest item Enchanted Moonstalker Cloak.",
                 { L.TRAINERS_TITLE, "Train All keeps going until it has learned everything you can afford. It could "
                     .. "stop after a few spells and need another click." },
                 { L.TOWNSFOLK_TITLE, "Quest marks are drawn over townsfolk icons on the map." },

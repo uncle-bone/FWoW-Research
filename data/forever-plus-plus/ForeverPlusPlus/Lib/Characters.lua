@@ -3,7 +3,8 @@
 -- while another character is logged in (Item Count's Other Characters, Currency Bar's All
 -- Characters, the Mail module's Recipients). It listens only while a module uses it
 -- (Characters.Use, from OnEnable, and Characters.Release, from OnDisable), and writes only then:
--- this character's record at login and logout, its gold as it changes (PLAYER_MONEY), its level
+-- this character's record at login, its gold as it changes (PLAYER_MONEY; never at logout, when the
+-- game says 0), its level
 -- (PLAYER_LEVEL_UP), its bags after they change (BAG_UPDATE_DELAYED, one count for a burst), and
 -- its bank while the bank is open (the bank's contents only change there). Anything the game
 -- makes secret is skipped, never kept.
@@ -402,9 +403,13 @@ local EVENTS = {
     PLAYER_LEVEL_UP = function(_, level)
         learnSelf(level)
     end,
-    -- The level and gold it leaves with, for the list.
+    -- Only when it left. By now Forever has let the character go and GetMoney says 0, so reading its
+    -- gold here lost it; the events above have kept its gold and level as they changed.
     PLAYER_LOGOUT = function()
-        learnSelf()
+        local entry = mine(false)
+        if entry then
+            entry.seen = time()
+        end
     end,
     BAG_UPDATE_DELAYED = onBags,
     BANKFRAME_OPENED = function()

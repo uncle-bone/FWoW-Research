@@ -1,0 +1,294 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "polestar-data-forever",
+  "title": "Polestar quest data for World of Warcraft: Forever",
+  "version": "2026.12.1",
+  "created": "2026-12-09",
+  "clientBuild": "1.60.1.71346",
+  "schemaVersion": 1,
+  "producerCommit": "5308aec7e79de87e0d6fcff13ac9e8c612c8cdbb",
+  "licenses": [
+    {
+      "name": "GPL-3.0-only",
+      "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "title": "GNU General Public License v3.0"
+    },
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "quest",
+      "description": "One row per quest id.",
+      "path": "data/quest.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 832177,
+      "hash": "sha256:a599272c0cde562a23c898ad95d6e61caa343cbaf61309e38de7b0aa319c0efd",
+      "schema": "schema/quest.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "quest_start",
+      "description": "What offers a quest.",
+      "path": "data/quest_start.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 236421,
+      "hash": "sha256:7c093b78978fcbfd4a418012cc8b01e7a84bf9823f70df2ed2aaa77ddc0dad9e",
+      "schema": "schema/quest_start.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "quest_end",
+      "description": "Where a quest is turned in.",
+      "path": "data/quest_end.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 233195,
+      "hash": "sha256:2d63d2a6f692c45121cd78f05e05834a45033fec5a22e5aaba9361a76de5777b",
+      "schema": "schema/quest_end.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "quest_objective",
+      "description": "A quest's objectives in order.",
+      "path": "data/quest_objective.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 360874,
+      "hash": "sha256:a91d4867fa667df750dffdeeb031d19d8c08cce2891a6efbd39632dcc79cb2c0",
+      "schema": "schema/quest_objective.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "quest_prereq",
+      "description": "Quests that open a quest.",
+      "path": "data/quest_prereq.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 188612,
+      "hash": "sha256:17988d2ef0406e0bbb36f4469e0e1d7bb4b69a8383c19e3fbbd617156162dba7",
+      "schema": "schema/quest_prereq.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "quest_reward",
+      "description": "Items, item choices and reputation a quest gives.",
+      "path": "data/quest_reward.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 294768,
+      "hash": "sha256:bc0ed34015648c27856eb7a5215e80df81e1a9e16a5fcdb25cc0cf688cf5553d",
+      "schema": "schema/quest_reward.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "npc",
+      "description": "One row per creature id.",
+      "path": "data/npc.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 1412511,
+      "hash": "sha256:6f43e73667284bfeaf0d944c1ece7d1930b0550dd08095f5529ed83406196fa5",
+      "schema": "schema/npc.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "object",
+      "description": "One row per game object id.",
+      "path": "data/object.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 493513,
+      "hash": "sha256:6d7adbd9b6a66edfc3788ba1d437a9fc692466cb1959fe9953c1a0760706e50c",
+      "schema": "schema/object.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "spawn",
+      "description": "Spawn points in world yards on the continent or instance map.",
+      "path": "data/spawn.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 6830321,
+      "hash": "sha256:09d45c51fd2314633643bd7cde7fb6ed61ace9903cbbcb89c5762690b6f2dc8b",
+      "schema": "schema/spawn.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "description": "One row per item id.",
+      "path": "data/item.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 1209826,
+      "hash": "sha256:e0117a5b638cc308665f636b05ce685603350a5c2b47311138601e7e8c0d423f",
+      "schema": "schema/item.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "item_source",
+      "description": "Where a quest-relevant item comes from.",
+      "path": "data/item_source.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 1777385,
+      "hash": "sha256:0ea1f056575da1f8e9f819a82e7f9b2adef627060cc0cbe6fd298b5dc14461a2",
+      "schema": "schema/item_source.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "ui_map",
+      "description": "The in-game map frames: where each client UiMap lies in world yards, for turning world yards into map percent.",
+      "path": "data/ui_map.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 5223,
+      "hash": "sha256:f821be399a88e49b6891a251c71578aabd894bb63283b07aa0aa2e8025f26bb7",
+      "schema": "schema/ui_map.schema.json",
+      "licenses": [
+        {
+          "name": "GPL-3.0-only",
+          "path": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "title": "GNU General Public License v3.0"
+        }
+      ]
+    },
+    {
+      "name": "mechanic",
+      "description": "How a quest plays out beyond its objectives, in our own words.",
+      "path": "data/mechanic.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 219038,
+      "hash": "sha256:d7e6e3522cc3b3a5fbbbe32cf71e7f022633fca18d51127bb1cc513a9a4c3841",
+      "schema": "schema/mechanic.schema.json",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0"
+        }
+      ]
+    },
+    {
+      "name": "step",
+      "description": "Ordered quest steps from structured data, in our own words.",
+      "path": "data/step.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 418512,
+      "hash": "sha256:8ef8a173022ae40ad13ff02cba4c5cac7940c66da96d0183450b6bb8b43b25af",
+      "schema": "schema/step.schema.json",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0"
+        }
+      ]
+    },
+    {
+      "name": "note",
+      "description": "Quest notes (timers, spawns, dangers, requirements, tips), in our own words.",
+      "path": "data/note.jsonl",
+      "format": "jsonl",
+      "mediatype": "application/x-ndjson",
+      "encoding": "utf-8",
+      "bytes": 0,
+      "hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "schema": "schema/note.schema.json",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "title": "Creative Commons Attribution 4.0"
+        }
+      ]
+    }
+  ]
+}

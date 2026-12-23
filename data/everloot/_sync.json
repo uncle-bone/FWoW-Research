@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 3926,
+ "file_count": 3928,
  "files": {
   ".dockerignore": {
    "bytes": 567,
@@ -159,8 +159,8 @@
    "sha256": "a7f10ae045f69d77766db4781a6c93a1f2a711f17fafa165cd80227743ce1d3d"
   },
   "CHANGELOG.md": {
-   "bytes": 306443,
-   "sha256": "9510853c8d4d5b22d502a8a4404433e68cfbe157b4d9a82c1e80f947d34dc3b0"
+   "bytes": 306602,
+   "sha256": "a7f88c2a89b0e34495844997f52ca843c5fed41b5aefb31de3ec842b302d4d59"
   },
   "CODE_OF_CONDUCT.md": {
    "bytes": 5473,
@@ -1927,8 +1927,8 @@
    "sha256": "cae4f443eada4a7211a232bece8a2f5bf277fceaa11559c5f2355a07fa45b3a3"
   },
   "docs/DATA_POLICY.md": {
-   "bytes": 137508,
-   "sha256": "086992a466eeec273687f465b824a249070dceaf634f0bc94a59a11e7ec84a01"
+   "bytes": 137846,
+   "sha256": "e9fea43d445390a8b7f8be96eb1d47960de6561aa5c78a3bf84f98b1048bece7"
   },
   "docs/ENVIRONMENT.md": {
    "bytes": 30048,
@@ -4199,8 +4199,8 @@
    "sha256": "5048f09579e756239d729703b10e91c7d8f93077d2f9ecd8786dcb5a495afafb"
   },
   "kb/test/blizzard-auction-browse-sql.test.ts": {
-   "bytes": 1865,
-   "sha256": "53bdf244915f53437790abe17f9e51dfdaaada45887f180913ec69375a02bb2c"
+   "bytes": 2428,
+   "sha256": "bdfb25849f2092476cb01d254753de702927d04b446849668456452f9e4250bb"
   },
   "kb/test/blizzard.test.ts": {
    "bytes": 6777,
@@ -6546,6 +6546,10 @@
    "bytes": 1433,
    "sha256": "4e22c3a40b0c4eb1ac6719d3c105aaf6be3520e5b0d12ff61e722f9485fb55e9"
   },
+  "supabase/migrations/20261223170000_blizzard_auction_house_json.sql": {
+   "bytes": 2484,
+   "sha256": "6e382a6b0e697a61ef1b65dffd3e71bc8c53d9ba6659212a3d99f725f7f2dea0"
+  },
   "supabase/tests/api_key_last_used.sql": {
    "bytes": 3883,
    "sha256": "d53b17d8c7b576f8da01404209f89fc6c351d1ff2040d892c072fe30ebed741c"
@@ -6635,8 +6639,12 @@
    "sha256": "69d265f6d5b2365c7f0dc3b528eacdf18958120cb321408027c96a6d7d426cc4"
   },
   "supabase/tests/blizzard_auction_browse.sql": {
-   "bytes": 6018,
-   "sha256": "6c216f39b1b9141dd0ade1ff83bc2024eb021e5b502c415af883d473d1d822e3"
+   "bytes": 7144,
+   "sha256": "fccb6b1b3d15095b5ba0d62599512e7490f8511c62dad44d891784c300acc026"
+  },
+  "supabase/tests/blizzard_auction_snapshot_index.sql": {
+   "bytes": 890,
+   "sha256": "707d87fe76e7ad50b9db55d0fb65d52cd3afeb8389f89b8aad42bbff0ea97e00"
   },
   "supabase/tests/blizzard_auction_stamps.sql": {
    "bytes": 1912,
@@ -8727,8 +8735,8 @@
    "sha256": "7e71f090d95c33c661b0525b8fb05a3cdabe9753242da07df3b84c154f5a50d9"
   },
   "web/src/app/blizzard-auctions/[id]/blizzard-auctions.tsx": {
-   "bytes": 4059,
-   "sha256": "fc0010936c5d50736e9752e67601e8aa7d2cb4cfccf5854f3598d4d717d33d68"
+   "bytes": 4659,
+   "sha256": "d720351b5a7d9de4b2b2c12f92df8f858ca1169b604dd5d11a072f0243ebc049"
   },
   "web/src/app/blizzard-auctions/[id]/history.tsx": {
    "bytes": 2667,
@@ -8739,8 +8747,8 @@
    "sha256": "5ab8bb3604df7f4bf218c7e3aaed97c11ae7cc6717c60bdb5c6cefe44dcc29a1"
   },
   "web/src/app/blizzard-auctions/browse.test.tsx": {
-   "bytes": 7344,
-   "sha256": "9049becc4e88b458f37d3464e9bbc202b8c002a82b9bf253fd5d66feffea78d3"
+   "bytes": 9826,
+   "sha256": "39065743978ae0aad903238d2a25f42a92ffcb3499ef513b29f41425fd051437"
   },
   "web/src/app/blizzard-auctions/cross-house/compare.test.ts": {
    "bytes": 1718,
@@ -8751,12 +8759,12 @@
    "sha256": "cbe90ea95ce64183727544b1108939d69318accdc07579ce0e19aba3213887b5"
   },
   "web/src/app/blizzard-auctions/cross-house/page.tsx": {
-   "bytes": 6293,
-   "sha256": "518cb02b6162285700ae62c5ca65ccad29ea4ce209b41dc44cf3dfb607643ebb"
+   "bytes": 6473,
+   "sha256": "e8479c10089179e8cfa29874d1c46603a853cd1214631925c2ca32c1ee555343"
   },
   "web/src/app/blizzard-auctions/page.tsx": {
-   "bytes": 7485,
-   "sha256": "d99f3f4f60ec95e52a850d0fc1f97c261bd37545eae980db36adf5b90af2667c"
+   "bytes": 7551,
+   "sha256": "fd47ba771b56c5f33ca951e07c2fd10d553aaa8afd606f6156c48ecaa6636e40"
   },
   "web/src/app/card/[type]/[id]/entries.test.ts": {
    "bytes": 10090,
@@ -13223,12 +13231,12 @@
    "sha256": "405d5f318d4ef856e8fdc8bcd66cf87c50aed666a9df19b5880a905535f79a05"
   },
   "web/src/lib/blizzard-auctions.test.ts": {
-   "bytes": 9073,
-   "sha256": "8ce26ea0567ed638f080ef09a37321db137032d9aa313539e70c55aaa113ad07"
+   "bytes": 18414,
+   "sha256": "f16204a7db3aeccb37ca671cef305bb735e7091715432c63117706d099854bff"
   },
   "web/src/lib/blizzard-auctions.ts": {
-   "bytes": 7086,
-   "sha256": "5901d9833ab31d29380ad1faa7d19335f81a96820067434119e64c7f071033c6"
+   "bytes": 13357,
+   "sha256": "225aedbc79b585b52f6d82e42fc13a44e86fbd57b303b40b9ff1011734f9581a"
   },
   "web/src/lib/blizzard-houses.ts": {
    "bytes": 3397,
@@ -15707,12 +15715,12 @@
    "sha256": "aaa4cf272b291c98f36cd04f0900e548c95d3e31de240c67acf912625af6c509"
   }
  },
- "last_changed_utc": "2026-12-23T15:57:55Z",
+ "last_changed_utc": "2026-12-23T19:15:27Z",
  "source": "https://github.com/Everloot/everloot",
- "total_bytes": 116794739,
+ "total_bytes": 116819239,
  "upstream_commit": {
-  "date": "2026-12-23T15:45:42Z",
-  "message": "data(game-data): build 1.60.1.71619 (#2165)",
-  "sha": "6ee34aa0733f7dbebeb594b07ddc94f2ee2ead80"
+  "date": "2026-12-23T19:00:39Z",
+  "message": "fix(web): read a Blizzard auction house in one call and keep the last good copy (#2188)",
+  "sha": "1b8bd113a88b84e9f347d600c291d0ceddd0b2e4"
  }
 }

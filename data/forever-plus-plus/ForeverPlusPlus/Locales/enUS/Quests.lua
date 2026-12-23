@@ -440,6 +440,11 @@ L.QUESTPINS_LOW_DESC = "What to do with quests far below your level: hide their 
 L.QUESTPINS_LOW_HIDE = "Hide"
 L.QUESTPINS_LOW_FADE = "Show Faded"
 L.QUESTPINS_LOW_SHOW = "Show"
+L.QUESTPINS_LOW_FOLLOW = "Follow the Game's Map Filter"
+-- [quotes: MINIMAP_TRACKING_TRIVIAL_QUESTS]
+L.QUESTPINS_LOW_FOLLOW_DESC = "Hide low-level quests while Low-Level Quests is off in the world map's filter "
+    .. "menu, and show them as picked above while it's on. Levels Below still sets "
+    .. "which quests count as low-level."
 L.QUESTPINS_LOW_GAP = "Levels Below"
 L.QUESTPINS_LOW_GAP_DESC = "How many levels below you a quest is before it counts as low-level."
 L.QUESTPINS_XP_ONLY = "Only Quests That Give XP"

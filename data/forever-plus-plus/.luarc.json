@@ -500,6 +500,7 @@
     "PETTAME_NOTDEAD",
     "PETTAME_NOPETAVAILABLE",
     "SPELL_FAILED_CUSTOM_ERROR_63",
+    "INT_SPELL_DURATION_SEC",
     "UnitInVehicle",
     "C_StableInfo",
     "ChatTypeInfo",

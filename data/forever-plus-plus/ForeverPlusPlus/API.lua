@@ -424,7 +424,7 @@ local function outcomes(item)
     if not quality then
         return nil
     end
-    return ns.Disenchant.ForItem(classID, quality, equipLoc, itemLevel)
+    return ns.Disenchant.ForItem(classID, quality, equipLoc, itemLevel, id)
 end
 
 ---Whether an item can be disenchanted, by the game's own brackets, even when what it gives isn't

@@ -19,10 +19,13 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { SLOT_INVENTORY_TYPES } from "./gearListModel";
+import { ItemFilterBar } from "./ItemFilterBar";
 import {
-  itemPickerLevelOptions,
-  parseItemPickerLevel,
-} from "./itemPickerLevel";
+  activeItemFilters,
+  itemFilterSearchParams,
+  type ItemFilterContext,
+  type ItemFilterOverrides,
+} from "./itemFilters";
 import type { GearTrendsSlot, ItemSearchResult } from "@/api/typesGenerated";
 import { formatEquipRate } from "../trends/trendsModel";
 import {
@@ -34,13 +37,6 @@ import {
   type StatWeights,
   type TargetEvaluation,
 } from "./gearScoring";
-
-const QUALITY_CHIPS = [
-  { value: "", label: "All" },
-  { value: "2", label: "Uncommon" },
-  { value: "3", label: "Rare" },
-  { value: "4", label: "Epic" },
-] as const;
 
 const SORTS = [
   { value: "item_level_desc", label: "Item level" },
@@ -70,17 +66,21 @@ interface ItemPickerPanelProps {
   stageStats?: StatWeights;
   targets?: readonly StatTarget[];
   /**
-   * Highest selectable character level for item-search filtering. The picker
-   * defaults to Any; selecting a level only returns items with an explicit
-   * required level at or below that value.
+   * Level cap for the required-level filter. The filter is off until added;
+   * a level only returns items with an explicit required level at or below it.
    */
   characterLevel?: number;
+  /**
+   * WoW numeric class ID of the list. Pre-selects the armor filter to the
+   * class's heaviest type.
+   */
+  classId?: number;
 }
 
 /**
  * Item search for one equipment slot: debounced name search pre-filtered
- * to the slot's inventory types, quality chips, and a sort select. The
- * backend caps results at 25.
+ * to the slot's inventory types, a filter builder (ItemFilterBar), and a
+ * sort select. The backend caps results at 25.
  */
 export function ItemPickerPanel({
   slotIndex,
@@ -96,11 +96,16 @@ export function ItemPickerPanel({
   stageStats,
   targets,
   characterLevel,
+  classId,
 }: ItemPickerPanelProps) {
   const [query, setQuery] = useState("");
-  const [quality, setQuality] = useState("");
   const [sort, setSort] = useState<string>("item_level_desc");
-  const [levelFilter, setLevelFilter] = useState("any");
+  // Edits on top of the class defaults; kept across slots so a filter set
+  // once (say, a level ceiling) applies to the whole editing session.
+  const [filterOverrides, setFilterOverrides] = useState<ItemFilterOverrides>(
+    {},
+  );
+  const filterCtx: ItemFilterContext = { slotIndex, classId, characterLevel };
   const rawQuery = query.trim();
   const debouncedQuery = useDebouncedValue(rawQuery, 175);
   // Clearing the input and the one-character guard react immediately. Only
@@ -110,7 +115,9 @@ export function ItemPickerPanel({
 
   // Filtering happens in SQL, before the result cap — a client-side pass
   // over an already-capped page would leave the list nearly empty.
-  const levelCeiling = parseItemPickerLevel(levelFilter, characterLevel);
+  const filterParams = itemFilterSearchParams(
+    activeItemFilters(filterCtx, filterOverrides),
+  );
 
   const slotFilter = useMemo(
     () => (SLOT_INVENTORY_TYPES[slotIndex] ?? []).join(","),
@@ -129,10 +136,9 @@ export function ItemPickerPanel({
     emptyBrowse || searchQuery.length >= 2
       ? {
           q: emptyBrowse ? "" : searchQuery,
-          quality: quality || undefined,
           slot: slotFilter,
           sort: serverSort,
-          maxRequiredLevel: levelCeiling,
+          ...filterParams,
           allowEmpty: true,
         }
       : null,
@@ -199,42 +205,11 @@ export function ItemPickerPanel({
         )}
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
-        {QUALITY_CHIPS.map((chip) => (
-          <button
-            key={chip.value}
-            type="button"
-            onClick={() => setQuality(chip.value)}
-            className={cn(
-              "px-2.5 py-0.5 rounded-full text-xs border transition-colors",
-              quality === chip.value
-                ? "border-blue-500 bg-blue-500/10 text-white"
-                : "border-zinc-700 text-zinc-400 hover:text-zinc-200",
-            )}
-          >
-            {chip.label}
-          </button>
-        ))}
-        {characterLevel != null && (
-          <label className="inline-flex h-7 items-center gap-1.5 rounded-full border border-blue-500 bg-blue-500/10 px-2.5 text-xs text-white">
-            <span>Level</span>
-            <select
-              aria-label="Maximum required item level"
-              title="Only show items usable at or below this character level"
-              value={levelFilter}
-              onChange={(event) => setLevelFilter(event.target.value)}
-              className="bg-transparent font-mono text-white outline-none"
-            >
-              <option value="any" className="bg-zinc-900">
-                Any
-              </option>
-              {itemPickerLevelOptions(characterLevel).map((level) => (
-                <option key={level} value={level} className="bg-zinc-900">
-                  {level}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
+        <ItemFilterBar
+          ctx={filterCtx}
+          overrides={filterOverrides}
+          onChange={setFilterOverrides}
+        />
         <div className="flex-1" />
         <select
           className="h-7 rounded border border-zinc-700 bg-zinc-900 px-1.5 text-xs text-zinc-300"

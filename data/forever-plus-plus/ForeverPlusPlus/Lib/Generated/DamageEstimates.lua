@@ -7,7 +7,7 @@ ns.TableData = ns.TableData or {}
 ns.TableData.damageBuild = "1.60.1.71619"
 ns.TableData.damageEstimates = {
     [10] = { rank = 1, tag = "total", parts = { -- Blizzard
-        { model = "spell", school = 5, base = 24, gain = 0.100000001, start = 20, cap = 25, sp = 0.0419999994, count = 8, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
+        { model = "spell", school = 5, base = 24, gain = 0.100000001, start = 20, cap = 25, sp = 0.0419999994, count = 8, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [53] = { rank = 1, check = 150, parts = { -- Backstab
         { model = "norm", school = 1, base = 10, percent = 150, weapons = 32768, mods = { { "t", 135290, 4, 8, 12, 16, 20 }, { "a", 1259812, 10 } } },
@@ -29,18 +29,18 @@ ns.TableData.damageEstimates = {
     } },
     [133] = { rank = 1, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 20, spread = 0.222222224, gain = 0.200000003, start = 1, cap = 5, sp = 0.42899999, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 1, count = 2, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 1, count = 2, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [143] = { rank = 2, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 36, spread = 0.184210524, gain = 0.300000012, start = 6, cap = 10, sp = 0.57099998, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 1, count = 3, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 1, count = 3, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [145] = { rank = 3, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 58, spread = 0.158730164, gain = 0.699999988, start = 12, cap = 16, sp = 0.713999987, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 2, count = 3, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 2, count = 3, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [172] = { rank = 1, tag = "total", parts = { -- Corruption
-        { model = "spell", school = 6, base = 10, sp = 0.200000003, count = 4, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 6, base = 10, sp = 0.200000003, count = 4, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [205] = { rank = 2, parts = { -- Frostbolt
         { model = "spell", school = 5, base = 29, spread = 0.0606060587, gain = 0.300000012, start = 8, cap = 12, sp = 0.488999993, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
@@ -58,11 +58,11 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 4, base = 24, sp = 0.26699999, mods = { { "t", 134212, 5, 10, 15 }, { "a", 10060, 20 } } },
     } },
     [339] = { rank = 1, tag = "total", parts = { -- Entangling Roots
-        { model = "spell", school = 4, base = 5, sp = 0.0599999987, count = 4, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 5, sp = 0.0599999987, count = 4, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
     } },
     [348] = { rank = 1, tag = "total", parts = { -- Immolate
         { model = "spell", school = 3, base = 8, gain = 0.699999988, start = 1, cap = 5, sp = 0.200000003, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135417, 10, 20, 30, 40, 50 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
-        { model = "spell", school = 3, base = 3, sp = 0.129999995, count = 5, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 3, sp = 0.129999995, count = 5, period = 3000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
     } },
     [403] = { rank = 1, parts = { -- Lightning Bolt
         { model = "spell", school = 4, base = 16, spread = 0.0714285746, gain = 0.100000001, start = 1, cap = 6, sp = 0.42899999, mods = { { "t", 134233, 1, 2, 3, 4, 5 }, { "a", 10060, 20 } } },
@@ -87,13 +87,13 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 2, base = 15, spread = 0.13333334, gain = 0.100000001, start = 1, cap = 6, sp = 0.42899999, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
     } },
     [589] = { rank = 1, tag = "total", parts = { -- Shadow Word: Pain
-        { model = "spell", school = 6, base = 5, sp = 0.200000003, count = 6, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 5, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [591] = { rank = 2, parts = { -- Smite
         { model = "spell", school = 2, base = 27, spread = 0.107142858, gain = 0.300000012, start = 6, cap = 11, sp = 0.57099998, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
     } },
     [594] = { rank = 2, tag = "total", parts = { -- Shadow Word: Pain
-        { model = "spell", school = 6, base = 10, sp = 0.200000003, count = 6, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 10, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [598] = { rank = 3, parts = { -- Smite
         { model = "spell", school = 2, base = 45, spread = 0.068965517, gain = 0.5, start = 14, cap = 19, sp = 0.713999987, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
@@ -114,29 +114,29 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 6, base = 13, spread = 0.142857149, gain = 0.200000003, start = 1, cap = 5, sp = 0.486000001, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [689] = { rank = 1, tag = "total", parts = { -- Drain Life
-        { model = "spell", school = 6, base = 12, sp = 0.100000001, count = 5, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 6, base = 12, sp = 0.100000001, count = 5, period = 1000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [695] = { rank = 2, parts = { -- Shadow Bolt
         { model = "spell", school = 6, base = 23, spread = 0.115384616, gain = 0.300000012, start = 6, cap = 11, sp = 0.629000008, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [699] = { rank = 2, tag = "total", parts = { -- Drain Life
-        { model = "spell", school = 6, base = 17, sp = 0.100000001, count = 5, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 6, base = 17, sp = 0.100000001, count = 5, period = 1000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [705] = { rank = 3, parts = { -- Shadow Bolt
         { model = "spell", school = 6, base = 40, spread = 0.0769230798, gain = 0.600000024, start = 12, cap = 17, sp = 0.800000012, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [707] = { rank = 2, tag = "total", parts = { -- Immolate
         { model = "spell", school = 3, base = 17, gain = 0.800000012, start = 10, cap = 15, sp = 0.200000003, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135417, 10, 20, 30, 40, 50 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
-        { model = "spell", school = 3, base = 6, sp = 0.129999995, count = 5, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 6, sp = 0.129999995, count = 5, period = 3000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
     } },
     [709] = { rank = 3, tag = "total", parts = { -- Drain Life
-        { model = "spell", school = 6, base = 26, sp = 0.100000001, count = 5, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 6, base = 26, sp = 0.100000001, count = 5, period = 1000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [769] = { rank = 3, parts = { -- Swipe
         { model = "spell", school = 1, base = 36, ap = 0.03, form = 144, mods = { { "t", 134401, 10, 20, 30 }, { "t", 134409, 5, 10 } } },
     } },
     [772] = { rank = 1, tag = "total", parts = { -- Rend
-        { model = "spell", school = 1, base = 5, ap = 0.02, count = 3, mods = { { "t", 135487, 12, 23, 35 } } },
+        { model = "spell", school = 1, base = 5, ap = 0.02, count = 3, period = 3000, mods = { { "t", 135487, 12, 23, 35 } } },
     } },
     [779] = { rank = 1, parts = { -- Swipe
         { model = "spell", school = 1, base = 18, ap = 0.03, form = 144, mods = { { "t", 134401, 10, 20, 30 }, { "t", 134409, 5, 10 } } },
@@ -178,7 +178,7 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 4, base = 64, sp = 0.26699999, mods = { { "t", 134212, 5, 10, 15 }, { "a", 10060, 20 } } },
     } },
     [970] = { rank = 3, tag = "total", parts = { -- Shadow Word: Pain
-        { model = "spell", school = 6, base = 18, sp = 0.200000003, count = 6, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 18, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [980] = { rank = 1, tag = "total", parts = { -- Bane of Agony
         { model = "spell", school = 6, base = 6, sp = 0.133000001, count = 12, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135450, 5, 10 }, { "a", 10060, 20 } } },
@@ -187,7 +187,7 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 2, base = 60, spread = 0.0714285746, gain = 0.699999988, start = 22, cap = 27, sp = 0.713999987, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
     } },
     [992] = { rank = 4, tag = "total", parts = { -- Shadow Word: Pain
-        { model = "spell", school = 6, base = 30, sp = 0.200000003, count = 6, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 30, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [1004] = { rank = 5, parts = { -- Smite
         { model = "spell", school = 2, base = 81, spread = 0.0625, gain = 1, start = 30, cap = 35, sp = 0.713999987, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
@@ -196,13 +196,13 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 6, base = 10, sp = 0.133000001, count = 12, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135450, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [1062] = { rank = 2, tag = "total", parts = { -- Entangling Roots
-        { model = "spell", school = 4, base = 9, sp = 0.0599999987, count = 5, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 9, sp = 0.0599999987, count = 5, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
     } },
     [1075] = { rank = 3, tag = "proc", parts = { -- Thorns
         { model = "floor", school = 4, base = 9, sp = 0.06, mods = { { "a", 10060, 20 } } },
     } },
     [1079] = { rank = 1, tag = "total", parts = { -- Rip
-        { model = "rip", school = 1, base = 4, ap = 0.0114, count = 6, form = 1, combo = 5.5, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "rip", school = 1, base = 4, ap = 0.0114, count = 6, form = 1, combo = 5.5, period = 2000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [1082] = { rank = 1, check = 140, parts = { -- Claw
         { model = "form", school = 1, base = 27, percent = 140, form = 1, mods = { { "t", 134409, 5, 10 } } },
@@ -212,13 +212,13 @@ ns.TableData.damageEstimates = {
     } },
     [1094] = { rank = 3, tag = "total", parts = { -- Immolate
         { model = "spell", school = 3, base = 32, gain = 1.20000005, start = 20, cap = 25, sp = 0.200000003, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135417, 10, 20, 30, 40, 50 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
-        { model = "spell", school = 3, base = 12, sp = 0.129999995, count = 5, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 12, sp = 0.129999995, count = 5, period = 3000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
     } },
     [1106] = { rank = 5, parts = { -- Shadow Bolt
         { model = "spell", school = 6, base = 78, spread = 0.065789476, gain = 1.20000005, start = 28, cap = 33, sp = 0.856999993, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [1120] = { rank = 1, tag = "total", parts = { -- Drain Soul
-        { model = "spell", school = 6, base = 17, sp = 0.100000001, count = 5, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 6, base = 17, sp = 0.100000001, count = 5, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [1122] = { rank = 0, parts = { -- Inferno
         { model = "spell", school = 3, base = 200, sp = 1, mods = { { "a", 10060, 20 } } },
@@ -234,7 +234,7 @@ ns.TableData.damageEstimates = {
         { model = "bleed", school = 1, base = 15, percent = 40, weapons = 173555, extra = 134449 },
     } },
     [1510] = { rank = 1, tag = "total", parts = { -- Volley
-        { model = "spell", school = 7, base = 70, rap = 0.0299999993, count = 6, mods = { { "t", 134466, 5, 10, 15 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 70, rap = 0.0299999993, count = 6, period = 1000, mods = { { "t", 134466, 5, 10, 15 }, { "a", 10060, 20 } } },
     } },
     [1608] = { rank = 4, parts = { -- Heroic Strike
         { model = "main", school = 1, base = 44, weapons = 173555, mods = { { "a", 1259813, 10 } } },
@@ -260,32 +260,32 @@ ns.TableData.damageEstimates = {
     } },
     [1822] = { rank = 1, tag = "total", parts = { -- Rake
         { model = "spell", school = 1, base = 27, ap = 0.065, form = 1, mods = { { "t", 134409, 5, 10 } } },
-        { model = "spell", school = 1, base = 20, ap = 0.065, count = 3, form = 1, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134409, 5, 10 } } },
+        { model = "spell", school = 1, base = 20, ap = 0.065, count = 3, form = 1, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134409, 5, 10 } } },
     } },
     [1823] = { rank = 2, tag = "total", parts = { -- Rake
         { model = "spell", school = 1, base = 39, ap = 0.065, form = 1, mods = { { "t", 134409, 5, 10 } } },
-        { model = "spell", school = 1, base = 26, ap = 0.065, count = 3, form = 1, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134409, 5, 10 } } },
+        { model = "spell", school = 1, base = 26, ap = 0.065, count = 3, form = 1, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134409, 5, 10 } } },
     } },
     [1824] = { rank = 3, tag = "total", parts = { -- Rake
         { model = "spell", school = 1, base = 56, ap = 0.065, form = 1, mods = { { "t", 134409, 5, 10 } } },
-        { model = "spell", school = 1, base = 32, ap = 0.065, count = 3, form = 1, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134409, 5, 10 } } },
+        { model = "spell", school = 1, base = 32, ap = 0.065, count = 3, form = 1, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134409, 5, 10 } } },
     } },
     [1866] = { rank = 3, check = 32, parts = { -- Holy Strike
         { model = "holynorm", school = 2, base = 19, spread = 0.125, gain = 0.200000003, start = 20, cap = 25, sp = 0.42899999, percent = 32, weapons = 173555, mods = { { "t", 135230, 20 }, { "a", 20162, 0 }, { "a", 20305, 0 }, { "a", 20306, 0 }, { "a", 20307, 0 }, { "a", 20308, 0 }, { "a", 21082, 0 }, { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
     } },
     [1949] = { rank = 1, tag = "total", parts = { -- Hellfire
-        { model = "spell", school = 3, base = 82, gain = 0.400000006, start = 30, cap = 40, sp = 0.0219999999, count = 15, mods = { { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 3, base = 82, gain = 0.400000006, start = 30, cap = 40, sp = 0.0219999999, count = 15, period = 1000, mods = { { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [1978] = { rank = 1, tag = "total", parts = { -- Serpent Sting
-        { model = "spell", school = 4, base = 3, rap = 0.05, count = 5, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 3, rap = 0.05, count = 5, period = 3000, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
     } },
     [2120] = { rank = 1, tag = "total", parts = { -- Flamestrike
         { model = "spell", school = 3, base = 60, spread = 0.13333334, gain = 0.600000024, start = 16, cap = 21, sp = 0.157000005, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 11, sp = 0.0320000015, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 11, sp = 0.0320000015, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [2121] = { rank = 2, tag = "total", parts = { -- Flamestrike
         { model = "spell", school = 3, base = 109, spread = 0.119266056, gain = 0.800000012, start = 24, cap = 29, sp = 0.157000005, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 21, sp = 0.0320000015, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 21, sp = 0.0320000015, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [2136] = { rank = 1, parts = { -- Fire Blast
         { model = "spell", school = 3, base = 31, spread = 0.142857149, gain = 0.699999988, start = 6, cap = 11, sp = 0.42899999, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
@@ -315,7 +315,7 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 6, base = 8, sp = 0.107000001, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [2767] = { rank = 5, tag = "total", parts = { -- Shadow Word: Pain
-        { model = "spell", school = 6, base = 48, sp = 0.200000003, count = 6, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 48, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [2812] = { rank = 1, parts = { -- Holy Wrath
         { model = "spell", school = 2, base = 395, spread = 0.0835443065, gain = 1.60000002, start = 50, cap = 54, sp = 0.189999998, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
@@ -329,10 +329,10 @@ ns.TableData.damageEstimates = {
     } },
     [2941] = { rank = 4, tag = "total", parts = { -- Immolate
         { model = "spell", school = 3, base = 56, gain = 1.5, start = 30, cap = 35, sp = 0.200000003, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135417, 10, 20, 30, 40, 50 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
-        { model = "spell", school = 3, base = 19, sp = 0.129999995, count = 5, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 19, sp = 0.129999995, count = 5, period = 3000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
     } },
     [2944] = { rank = 1, tag = "total", parts = { -- Devouring Plague
-        { model = "spell", school = 6, base = 16, sp = 0.100000001, count = 8, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 16, sp = 0.100000001, count = 8, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [2948] = { rank = 1, parts = { -- Scorch
         { model = "spell", school = 3, base = 44, spread = 0.101694912, gain = 0.899999976, start = 22, cap = 26, sp = 0.42899999, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
@@ -348,19 +348,19 @@ ns.TableData.damageEstimates = {
     } },
     [3140] = { rank = 4, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 87, spread = 0.159999996, gain = 1, start = 18, cap = 22, sp = 0.856999993, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 3, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 3, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [3599] = { rank = 1, tag = "proc", parts = { -- Searing Totem
         { model = "spell", school = 3, base = 10, spread = 0.100000001, sp = 0.0170000009, mods = { { "t", 134231, 5, 10, 15 }, { "a", 10060, 20 } } },
     } },
     [5143] = { rank = 1, tag = "total", parts = { -- Arcane Missiles
-        { model = "spell", school = 7, base = 27, gain = 0.200000003, start = 8, cap = 12, sp = 0.286000013, count = 3, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
+        { model = "spell", school = 7, base = 27, gain = 0.200000003, start = 8, cap = 12, sp = 0.286000013, count = 3, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
     } },
     [5144] = { rank = 2, tag = "total", parts = { -- Arcane Missiles
-        { model = "spell", school = 7, base = 38, gain = 0.300000012, start = 16, cap = 20, sp = 0.286000013, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
+        { model = "spell", school = 7, base = 38, gain = 0.300000012, start = 16, cap = 20, sp = 0.286000013, count = 4, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
     } },
     [5145] = { rank = 3, tag = "total", parts = { -- Arcane Missiles
-        { model = "spell", school = 7, base = 53, gain = 0.5, start = 24, cap = 28, sp = 0.286000013, count = 5, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
+        { model = "spell", school = 7, base = 53, gain = 0.5, start = 24, cap = 28, sp = 0.286000013, count = 5, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
     } },
     [5176] = { rank = 1, parts = { -- Wrath
         { model = "spell", school = 4, base = 15, spread = 0.0769230798, gain = 0.200000003, start = 1, cap = 5, sp = 0.42899999, mods = { { "a", 10060, 20 } } },
@@ -378,10 +378,10 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 4, base = 45, spread = 0.0648148134, gain = 0.699999988, start = 30, cap = 36, sp = 0.57099998, mods = { { "a", 10060, 20 } } },
     } },
     [5195] = { rank = 3, tag = "total", parts = { -- Entangling Roots
-        { model = "spell", school = 4, base = 12, sp = 0.0599999987, count = 6, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 12, sp = 0.0599999987, count = 6, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
     } },
     [5196] = { rank = 4, tag = "total", parts = { -- Entangling Roots
-        { model = "spell", school = 4, base = 16, sp = 0.0599999987, count = 7, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 16, sp = 0.0599999987, count = 7, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
     } },
     [5201] = { rank = 3, check = 140, parts = { -- Claw
         { model = "form", school = 1, base = 57, percent = 140, form = 1, mods = { { "t", 134409, 5, 10 } } },
@@ -396,7 +396,7 @@ ns.TableData.damageEstimates = {
         { model = "holynorm", school = 2, base = 53, spread = 0.125, gain = 1.5, start = 44, cap = 49, sp = 0.42899999, percent = 43, weapons = 173555, mods = { { "t", 135230, 20 }, { "a", 20162, 0 }, { "a", 20305, 0 }, { "a", 20306, 0 }, { "a", 20307, 0 }, { "a", 20308, 0 }, { "a", 21082, 0 }, { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
     } },
     [5570] = { rank = 1, tag = "total", parts = { -- Insect Swarm
-        { model = "spell", school = 4, base = 8, sp = 0.158000007, count = 6, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 8, sp = 0.158000007, count = 6, period = 2000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "a", 10060, 20 } } },
     } },
     [5614] = { rank = 2, parts = { -- Exorcism
         { model = "spell", school = 2, base = 141, spread = 0.0617283955, gain = 1.60000002, start = 28, cap = 33, sp = 0.42899999, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
@@ -408,7 +408,7 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 3, base = 23, spread = 0.105263159, gain = 0.600000024, start = 18, cap = 24, sp = 0.42899999, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [5740] = { rank = 1, tag = "total", parts = { -- Rain of Fire
-        { model = "spell", school = 3, base = 40, gain = 0.300000012, start = 20, cap = 25, sp = 0.0829999968, count = 4, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 3, base = 40, gain = 0.300000012, start = 20, cap = 25, sp = 0.0829999968, count = 4, period = 2000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [6041] = { rank = 6, parts = { -- Lightning Bolt
         { model = "spell", school = 4, base = 148, spread = 0.0601092912, gain = 1, start = 32, cap = 37, sp = 0.713999987, mods = { { "t", 134233, 1, 2, 3, 4, 5 }, { "a", 10060, 20 } } },
@@ -421,19 +421,19 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 5, base = 53, spread = 0.0545454547, gain = 0.5, start = 40, cap = 45, sp = 0.0289999992, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [6141] = { rank = 2, tag = "total", parts = { -- Blizzard
-        { model = "spell", school = 5, base = 42, gain = 0.200000003, start = 28, cap = 33, sp = 0.0419999994, count = 8, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
+        { model = "spell", school = 5, base = 42, gain = 0.200000003, start = 28, cap = 33, sp = 0.0419999994, count = 8, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [6217] = { rank = 3, tag = "total", parts = { -- Bane of Agony
         { model = "spell", school = 6, base = 14, sp = 0.133000001, count = 12, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135450, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [6219] = { rank = 2, tag = "total", parts = { -- Rain of Fire
-        { model = "spell", school = 3, base = 91, gain = 0.400000006, start = 34, cap = 39, sp = 0.0829999968, count = 4, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 3, base = 91, gain = 0.400000006, start = 34, cap = 39, sp = 0.0829999968, count = 4, period = 2000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [6222] = { rank = 2, tag = "total", parts = { -- Corruption
-        { model = "spell", school = 6, base = 13, sp = 0.200000003, count = 5, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 6, base = 13, sp = 0.200000003, count = 5, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [6223] = { rank = 3, tag = "total", parts = { -- Corruption
-        { model = "spell", school = 6, base = 22, sp = 0.200000003, count = 6, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 6, base = 22, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [6343] = { rank = 1, parts = { -- Thunder Clap
         { model = "floor", school = 1, base = 10, ap = 0.07, mods = { { "a", 1259813, 10 } } },
@@ -451,13 +451,13 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 3, base = 30, spread = 0.13333334, sp = 0.0170000009, mods = { { "t", 134231, 5, 10, 15 }, { "a", 10060, 20 } } },
     } },
     [6546] = { rank = 2, tag = "total", parts = { -- Rend
-        { model = "spell", school = 1, base = 7, ap = 0.02, count = 4, mods = { { "t", 135487, 12, 23, 35 } } },
+        { model = "spell", school = 1, base = 7, ap = 0.02, count = 4, period = 3000, mods = { { "t", 135487, 12, 23, 35 } } },
     } },
     [6547] = { rank = 3, tag = "total", parts = { -- Rend
-        { model = "spell", school = 1, base = 9, ap = 0.02, count = 5, mods = { { "t", 135487, 12, 23, 35 } } },
+        { model = "spell", school = 1, base = 9, ap = 0.02, count = 5, period = 3000, mods = { { "t", 135487, 12, 23, 35 } } },
     } },
     [6548] = { rank = 4, tag = "total", parts = { -- Rend
-        { model = "spell", school = 1, base = 11, ap = 0.02, count = 6, mods = { { "t", 135487, 12, 23, 35 } } },
+        { model = "spell", school = 1, base = 11, ap = 0.02, count = 6, period = 3000, mods = { { "t", 135487, 12, 23, 35 } } },
     } },
     [6572] = { rank = 1, parts = { -- Revenge
         { model = "floor", school = 1, base = 22, spread = 0.0769230798, ap = 0.25, mods = { { "t", 135500, 20, 40, 60 }, { "a", 1259813, 10 } } },
@@ -508,10 +508,10 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 6, base = 101, spread = 0.059907835, gain = 1.20000005, start = 36, cap = 41, sp = 0.856999993, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [7648] = { rank = 4, tag = "total", parts = { -- Corruption
-        { model = "spell", school = 6, base = 28, sp = 0.200000003, count = 6, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 6, base = 28, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [7651] = { rank = 4, tag = "total", parts = { -- Drain Life
-        { model = "spell", school = 6, base = 34, sp = 0.100000001, count = 5, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 6, base = 34, sp = 0.100000001, count = 5, period = 1000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [7887] = { rank = 2, parts = { -- Overpower
         { model = "norm", school = 1, base = 15, weapons = 173555, mods = { { "a", 1259813, 10 } } },
@@ -545,15 +545,15 @@ ns.TableData.damageEstimates = {
     } },
     [8050] = { rank = 1, tag = "total", parts = { -- Flame Shock
         { model = "spell", school = 3, base = 25, gain = 0.800000012, start = 10, cap = 15, sp = 0.214000002, mods = { { "t", 134231, 5, 10, 15 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 3, base = 7, sp = 0.100000001, count = 4, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 7, sp = 0.100000001, count = 4, period = 3000, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
     } },
     [8052] = { rank = 2, tag = "total", parts = { -- Flame Shock
         { model = "spell", school = 3, base = 51, gain = 1, start = 18, cap = 23, sp = 0.214000002, mods = { { "t", 134231, 5, 10, 15 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 3, base = 12, sp = 0.100000001, count = 4, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 12, sp = 0.100000001, count = 4, period = 3000, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
     } },
     [8053] = { rank = 3, tag = "total", parts = { -- Flame Shock
         { model = "spell", school = 3, base = 95, gain = 1.20000005, start = 28, cap = 33, sp = 0.214000002, mods = { { "t", 134231, 5, 10, 15 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 3, base = 24, sp = 0.100000001, count = 4, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 24, sp = 0.100000001, count = 4, period = 3000, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
     } },
     [8056] = { rank = 1, parts = { -- Frost Shock
         { model = "spell", school = 5, base = 98, spread = 0.0326086953, gain = 0.899999976, start = 20, cap = 25, sp = 0.386000007, mods = { { "a", 10060, 20 } } },
@@ -613,22 +613,22 @@ ns.TableData.damageEstimates = {
         { model = "fire", school = 3, extra = 7.81, mods = { { "a", 10060, 20 } } },
     } },
     [8288] = { rank = 2, tag = "total", parts = { -- Drain Soul
-        { model = "spell", school = 6, base = 34, sp = 0.100000001, count = 5, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 6, base = 34, sp = 0.100000001, count = 5, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [8289] = { rank = 3, tag = "total", parts = { -- Drain Soul
-        { model = "spell", school = 6, base = 54, sp = 0.100000001, count = 5, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 6, base = 54, sp = 0.100000001, count = 5, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [8400] = { rank = 5, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 136, spread = 0.147239268, gain = 1.60000002, start = 24, cap = 28, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 4, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 4, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [8401] = { rank = 6, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 173, spread = 0.142241374, gain = 2, start = 30, cap = 34, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 6, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 6, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [8402] = { rank = 7, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 211, spread = 0.135593221, gain = 2.5999999, start = 36, cap = 40, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 6, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 6, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [8406] = { rank = 5, parts = { -- Frostbolt
         { model = "spell", school = 5, base = 104, spread = 0.0454545468, gain = 1.29999995, start = 26, cap = 30, sp = 0.81400001, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
@@ -646,21 +646,21 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 3, base = 257, spread = 0.0902255625, gain = 2.4000001, start = 38, cap = 43, sp = 0.42899999, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
     } },
     [8416] = { rank = 4, tag = "total", parts = { -- Arcane Missiles
-        { model = "spell", school = 7, base = 75, gain = 0.699999988, start = 32, cap = 36, sp = 0.286000013, count = 5, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
+        { model = "spell", school = 7, base = 75, gain = 0.699999988, start = 32, cap = 36, sp = 0.286000013, count = 5, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
     } },
     [8417] = { rank = 5, tag = "total", parts = { -- Arcane Missiles
-        { model = "spell", school = 7, base = 107, gain = 0.800000012, start = 40, cap = 44, sp = 0.286000013, count = 5, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
+        { model = "spell", school = 7, base = 107, gain = 0.800000012, start = 40, cap = 44, sp = 0.286000013, count = 5, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
     } },
     [8422] = { rank = 3, tag = "total", parts = { -- Flamestrike
         { model = "spell", school = 3, base = 173, spread = 0.109826587, gain = 1, start = 32, cap = 37, sp = 0.157000005, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 33, sp = 0.0320000015, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 33, sp = 0.0320000015, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [8423] = { rank = 4, tag = "total", parts = { -- Flamestrike
         { model = "spell", school = 3, base = 246, spread = 0.10569106, gain = 1.29999995, start = 40, cap = 45, sp = 0.157000005, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 47, sp = 0.0320000015, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 47, sp = 0.0320000015, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [8427] = { rank = 3, tag = "total", parts = { -- Blizzard
-        { model = "spell", school = 5, base = 62, gain = 0.200000003, start = 36, cap = 41, sp = 0.0419999994, count = 8, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
+        { model = "spell", school = 5, base = 62, gain = 0.200000003, start = 36, cap = 41, sp = 0.0419999994, count = 8, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [8437] = { rank = 2, parts = { -- Arcane Explosion
         { model = "spell", school = 7, base = 55, spread = 0.0500000007, gain = 0.600000024, start = 22, cap = 27, sp = 0.143000007, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
@@ -712,31 +712,31 @@ ns.TableData.damageEstimates = {
     } },
     [8921] = { rank = 1, tag = "total", parts = { -- Moonfire
         { model = "spell", school = 7, base = 8, spread = 0.125, gain = 0.5, start = 4, cap = 9, sp = 0.150000006, mods = { { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 7, base = 4, sp = 0.129999995, count = 3, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 4, sp = 0.129999995, count = 3, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [8924] = { rank = 2, tag = "total", parts = { -- Moonfire
         { model = "spell", school = 7, base = 13, spread = 0.13333334, gain = 0.800000012, start = 10, cap = 15, sp = 0.150000006, mods = { { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 7, base = 6, sp = 0.129999995, count = 4, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 6, sp = 0.129999995, count = 4, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [8925] = { rank = 3, tag = "total", parts = { -- Moonfire
         { model = "spell", school = 7, base = 22, spread = 0.107142858, gain = 1, start = 16, cap = 21, sp = 0.150000006, mods = { { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 7, base = 9, sp = 0.129999995, count = 4, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 9, sp = 0.129999995, count = 4, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [8926] = { rank = 4, tag = "total", parts = { -- Moonfire
         { model = "spell", school = 7, base = 32, spread = 0.0909090936, gain = 1.5, start = 22, cap = 27, sp = 0.150000006, mods = { { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 7, base = 13, sp = 0.129999995, count = 4, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 13, sp = 0.129999995, count = 4, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [8927] = { rank = 5, tag = "total", parts = { -- Moonfire
         { model = "spell", school = 7, base = 47, spread = 0.0895522386, gain = 1.5, start = 28, cap = 33, sp = 0.150000006, mods = { { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 7, base = 19, sp = 0.129999995, count = 4, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 19, sp = 0.129999995, count = 4, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [8928] = { rank = 6, tag = "total", parts = { -- Moonfire
         { model = "spell", school = 7, base = 59, spread = 0.0898876414, gain = 1.60000002, start = 34, cap = 39, sp = 0.150000006, mods = { { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 7, base = 23, sp = 0.129999995, count = 4, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 23, sp = 0.129999995, count = 4, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [8929] = { rank = 7, tag = "total", parts = { -- Moonfire
         { model = "spell", school = 7, base = 73, spread = 0.0869565234, gain = 1.70000005, start = 40, cap = 45, sp = 0.150000006, mods = { { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 7, base = 31, sp = 0.129999995, count = 4, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 31, sp = 0.129999995, count = 4, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [8949] = { rank = 2, parts = { -- Starfire
         { model = "spell", school = 7, base = 154, spread = 0.0986842141, gain = 2.0999999, start = 26, cap = 32, sp = 1, mods = { { "a", 10060, 20 } } },
@@ -754,19 +754,19 @@ ns.TableData.damageEstimates = {
         { model = "form", school = 1, base = 44, percent = 200, form = 1, mods = { { "t", 134409, 5, 10 } } },
     } },
     [9005] = { rank = 1, tag = "total", parts = { -- Pounce
-        { model = "spell", school = 1, base = 19, ap = 0.025, count = 6, form = 1, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "spell", school = 1, base = 19, ap = 0.025, count = 6, form = 1, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [9492] = { rank = 2, tag = "total", parts = { -- Rip
-        { model = "rip", school = 1, base = 5, ap = 0.0114, count = 6, form = 1, combo = 9, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "rip", school = 1, base = 5, ap = 0.0114, count = 6, form = 1, combo = 9, period = 2000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [9493] = { rank = 3, tag = "total", parts = { -- Rip
-        { model = "rip", school = 1, base = 8, ap = 0.0114, count = 6, form = 1, combo = 10.5, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "rip", school = 1, base = 8, ap = 0.0114, count = 6, form = 1, combo = 10.5, period = 2000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [9745] = { rank = 5, parts = { -- Maul
         { model = "form", school = 1, base = 71, form = 144, mods = { { "t", 134409, 5, 10 } } },
     } },
     [9752] = { rank = 4, tag = "total", parts = { -- Rip
-        { model = "rip", school = 1, base = 10, ap = 0.0114, count = 6, form = 1, combo = 15.8000002, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "rip", school = 1, base = 10, ap = 0.0114, count = 6, form = 1, combo = 15.8000002, period = 2000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [9754] = { rank = 4, parts = { -- Swipe
         { model = "spell", school = 1, base = 60, ap = 0.03, form = 144, mods = { { "t", 134401, 10, 20, 30 }, { "t", 134409, 5, 10 } } },
@@ -778,10 +778,10 @@ ns.TableData.damageEstimates = {
         { model = "reflect", school = 1, extra = 0.5 },
     } },
     [9823] = { rank = 2, tag = "total", parts = { -- Pounce
-        { model = "spell", school = 1, base = 25, ap = 0.025, count = 6, form = 1, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "spell", school = 1, base = 25, ap = 0.025, count = 6, form = 1, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [9827] = { rank = 3, tag = "total", parts = { -- Pounce
-        { model = "spell", school = 1, base = 31, ap = 0.025, count = 6, form = 1, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "spell", school = 1, base = 31, ap = 0.025, count = 6, form = 1, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [9829] = { rank = 4, check = 200, parts = { -- Shred
         { model = "form", school = 1, base = 64, percent = 200, form = 1, mods = { { "t", 134409, 5, 10 } } },
@@ -791,15 +791,15 @@ ns.TableData.damageEstimates = {
     } },
     [9833] = { rank = 8, tag = "total", parts = { -- Moonfire
         { model = "spell", school = 7, base = 91, spread = 0.0845070407, gain = 2.70000005, start = 46, cap = 51, sp = 0.150000006, mods = { { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 7, base = 39, sp = 0.129999995, count = 4, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 39, sp = 0.129999995, count = 4, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [9834] = { rank = 9, tag = "total", parts = { -- Moonfire
         { model = "spell", school = 7, base = 111, spread = 0.0818713456, gain = 2.0999999, start = 52, cap = 57, sp = 0.150000006, mods = { { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 7, base = 49, sp = 0.129999995, count = 4, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 49, sp = 0.129999995, count = 4, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [9835] = { rank = 10, tag = "total", parts = { -- Moonfire
         { model = "spell", school = 7, base = 135, spread = 0.0780487806, gain = 2.29999995, start = 58, cap = 63, sp = 0.150000006, mods = { { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 7, base = 60, sp = 0.129999995, count = 4, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 60, sp = 0.129999995, count = 4, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "t", 134392, 5, 10 }, { "a", 10060, 20 } } },
     } },
     [9849] = { rank = 4, check = 140, parts = { -- Claw
         { model = "form", school = 1, base = 88, percent = 140, form = 1, mods = { { "t", 134409, 5, 10 } } },
@@ -808,10 +808,10 @@ ns.TableData.damageEstimates = {
         { model = "form", school = 1, base = 115, percent = 140, form = 1, mods = { { "t", 134409, 5, 10 } } },
     } },
     [9852] = { rank = 5, tag = "total", parts = { -- Entangling Roots
-        { model = "spell", school = 4, base = 21, sp = 0.0599999987, count = 8, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 21, sp = 0.0599999987, count = 8, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
     } },
     [9853] = { rank = 6, tag = "total", parts = { -- Entangling Roots
-        { model = "spell", school = 4, base = 26, sp = 0.0599999987, count = 9, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 26, sp = 0.0599999987, count = 9, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134387, 25, 50, 75 }, { "a", 10060, 20 } } },
     } },
     [9866] = { rank = 3, check = 435, parts = { -- Ravage
         { model = "form", school = 1, base = 78, percent = 435, form = 1 },
@@ -832,14 +832,14 @@ ns.TableData.damageEstimates = {
         { model = "form", school = 1, base = 128, form = 144, mods = { { "t", 134409, 5, 10 } } },
     } },
     [9894] = { rank = 5, tag = "total", parts = { -- Rip
-        { model = "rip", school = 1, base = 14, ap = 0.0114, count = 6, form = 1, combo = 22.5, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "rip", school = 1, base = 14, ap = 0.0114, count = 6, form = 1, combo = 22.5, period = 2000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [9896] = { rank = 6, tag = "total", parts = { -- Rip
-        { model = "rip", school = 1, base = 19, ap = 0.0114, count = 6, form = 1, combo = 31.8999996, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "rip", school = 1, base = 19, ap = 0.0114, count = 6, form = 1, combo = 31.8999996, period = 2000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [9904] = { rank = 4, tag = "total", parts = { -- Rake
         { model = "spell", school = 1, base = 76, ap = 0.065, form = 1, mods = { { "t", 134409, 5, 10 } } },
-        { model = "spell", school = 1, base = 42, ap = 0.065, count = 3, form = 1, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134409, 5, 10 } } },
+        { model = "spell", school = 1, base = 42, ap = 0.065, count = 3, form = 1, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "t", 134409, 5, 10 } } },
     } },
     [9908] = { rank = 5, parts = { -- Swipe
         { model = "spell", school = 1, base = 83, ap = 0.03, form = 144, mods = { { "t", 134401, 10, 20, 30 }, { "t", 134409, 5, 10 } } },
@@ -852,19 +852,19 @@ ns.TableData.damageEstimates = {
     } },
     [10148] = { rank = 8, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 266, spread = 0.131147534, gain = 2.5, start = 42, cap = 46, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 8, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 8, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [10149] = { rank = 9, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 339, spread = 0.126948774, gain = 2.70000005, start = 48, cap = 52, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 10, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 10, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [10150] = { rank = 10, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 423, spread = 0.123616233, gain = 3.0999999, start = 54, cap = 58, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 12, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 12, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [10151] = { rank = 11, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 510, spread = 0.120689653, gain = 3.4000001, start = 60, cap = 64, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 14, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 14, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [10159] = { rank = 3, parts = { -- Cone of Cold
         { model = "spell", school = 5, base = 204, spread = 0.0469483584, gain = 1.20000005, start = 42, cap = 47, sp = 0.128999993, mods = { { "t", 135295, 12, 23, 35 }, { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
@@ -885,13 +885,13 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 5, base = 386, spread = 0.0381165929, gain = 2.9000001, start = 56, cap = 60, sp = 0.81400001, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [10185] = { rank = 4, tag = "total", parts = { -- Blizzard
-        { model = "spell", school = 5, base = 87, gain = 0.300000012, start = 44, cap = 49, sp = 0.0419999994, count = 8, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
+        { model = "spell", school = 5, base = 87, gain = 0.300000012, start = 44, cap = 49, sp = 0.0419999994, count = 8, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [10186] = { rank = 5, tag = "total", parts = { -- Blizzard
-        { model = "spell", school = 5, base = 114, gain = 0.300000012, start = 52, cap = 57, sp = 0.0419999994, count = 8, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
+        { model = "spell", school = 5, base = 114, gain = 0.300000012, start = 52, cap = 57, sp = 0.0419999994, count = 8, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [10187] = { rank = 6, tag = "total", parts = { -- Blizzard
-        { model = "spell", school = 5, base = 146, gain = 0.400000006, start = 60, cap = 65, sp = 0.0419999994, count = 8, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
+        { model = "spell", school = 5, base = 146, gain = 0.400000006, start = 60, cap = 65, sp = 0.0419999994, count = 8, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [10197] = { rank = 6, parts = { -- Fire Blast
         { model = "spell", school = 3, base = 361, spread = 0.0853994489, gain = 2.79999995, start = 46, cap = 51, sp = 0.42899999, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
@@ -915,18 +915,18 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 3, base = 199, spread = 0.0826771632, gain = 1.89999998, start = 58, cap = 62, sp = 0.42899999, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
     } },
     [10211] = { rank = 6, tag = "total", parts = { -- Arcane Missiles
-        { model = "spell", school = 7, base = 147, gain = 0.899999976, start = 48, cap = 52, sp = 0.286000013, count = 5, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
+        { model = "spell", school = 7, base = 147, gain = 0.899999976, start = 48, cap = 52, sp = 0.286000013, count = 5, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
     } },
     [10212] = { rank = 7, tag = "total", parts = { -- Arcane Missiles
-        { model = "spell", school = 7, base = 193, gain = 1, start = 56, cap = 60, sp = 0.286000013, count = 5, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
+        { model = "spell", school = 7, base = 193, gain = 1, start = 56, cap = 60, sp = 0.286000013, count = 5, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
     } },
     [10215] = { rank = 5, tag = "total", parts = { -- Flamestrike
         { model = "spell", school = 3, base = 325, spread = 0.104615383, gain = 1.5, start = 48, cap = 53, sp = 0.157000005, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 64, sp = 0.0320000015, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 64, sp = 0.0320000015, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [10216] = { rank = 6, tag = "total", parts = { -- Flamestrike
         { model = "spell", school = 3, base = 417, spread = 0.100719422, gain = 1.70000005, start = 56, cap = 61, sp = 0.157000005, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 83, sp = 0.0320000015, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 83, sp = 0.0320000015, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [10230] = { rank = 4, parts = { -- Frost Nova
         { model = "spell", school = 5, base = 73, spread = 0.0533333346, gain = 0.5, start = 54, cap = 59, sp = 0.0289999992, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
@@ -992,11 +992,11 @@ ns.TableData.damageEstimates = {
     } },
     [10447] = { rank = 4, tag = "total", parts = { -- Flame Shock
         { model = "spell", school = 3, base = 164, gain = 1.39999998, start = 40, cap = 45, sp = 0.214000002, mods = { { "t", 134231, 5, 10, 15 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 3, base = 42, sp = 0.100000001, count = 4, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 42, sp = 0.100000001, count = 4, period = 3000, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
     } },
     [10448] = { rank = 5, tag = "total", parts = { -- Flame Shock
         { model = "spell", school = 3, base = 245, gain = 1.70000005, start = 52, cap = 57, sp = 0.214000002, mods = { { "t", 134231, 5, 10, 15 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 3, base = 64, sp = 0.100000001, count = 4, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 64, sp = 0.100000001, count = 4, period = 3000, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
     } },
     [10456] = { rank = 3, tag = "proc", parts = { -- Frostbrand Weapon
         { model = "spell", school = 5, base = 77, gain = 5, start = 38, cap = 46, sp = 0.100000001, mods = { { "t", 134211, 5, 10, 15 }, { "a", 10060, 20 } } },
@@ -1033,7 +1033,7 @@ ns.TableData.damageEstimates = {
         { model = "wind", school = 4, extra = 246 },
     } },
     [10797] = { rank = 1, tag = "total", parts = { -- Starshards
-        { model = "spell", school = 7, base = 27, sp = 0.166999996, count = 6, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 7, base = 27, sp = 0.166999996, count = 6, period = 1000, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
     } },
     [10874] = { rank = 3, tag = "limit", parts = { -- Mana Burn
         { model = "drain", school = 6, base = 455, spread = 0.0285714287, gain = 1.60000002, start = 40, cap = 45, extra = 0.5, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
@@ -1045,13 +1045,13 @@ ns.TableData.damageEstimates = {
         { model = "drain", school = 6, base = 759, spread = 0.0276679844, gain = 2.0999999, start = 56, cap = 61, extra = 0.5, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
     } },
     [10892] = { rank = 6, tag = "total", parts = { -- Shadow Word: Pain
-        { model = "spell", school = 6, base = 71, sp = 0.200000003, count = 6, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 71, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [10893] = { rank = 7, tag = "total", parts = { -- Shadow Word: Pain
-        { model = "spell", school = 6, base = 97, sp = 0.200000003, count = 6, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 97, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [10894] = { rank = 8, tag = "total", parts = { -- Shadow Word: Pain
-        { model = "spell", school = 6, base = 127, sp = 0.200000003, count = 6, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 127, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "d", 135360, 1, 2 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [10933] = { rank = 7, parts = { -- Smite
         { model = "spell", school = 2, base = 126, spread = 0.0590163916, gain = 1.10000002, start = 46, cap = 51, sp = 0.713999987, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
@@ -1081,7 +1081,7 @@ ns.TableData.damageEstimates = {
         { model = "norm", school = 1, base = 116, percent = 250, weapons = 32768, mods = { { "t", 135290, 4, 8, 12, 16, 20 }, { "a", 1259812, 10 } } },
     } },
     [11275] = { rank = 6, tag = "total", parts = { -- Rupture
-        { model = "rupture", school = 1, base = 41, ap = 0.01175, count = 3, combo = 5.57999992, mods = { { "d", 135248, 3 }, { "t", 135282, 10, 20, 30 } } },
+        { model = "rupture", school = 1, base = 41, ap = 0.01175, count = 3, combo = 5.57999992, period = 2000, mods = { { "d", 135248, 3 }, { "t", 135282, 10, 20, 30 } } },
     } },
     [11279] = { rank = 6, check = 150, parts = { -- Backstab
         { model = "norm", school = 1, base = 90, percent = 150, weapons = 32768, mods = { { "t", 135290, 4, 8, 12, 16, 20 }, { "a", 1259812, 10 } } },
@@ -1093,7 +1093,7 @@ ns.TableData.damageEstimates = {
         { model = "norm", school = 1, base = 140, percent = 150, weapons = 32768, mods = { { "t", 135290, 4, 8, 12, 16, 20 }, { "a", 1259812, 10 } } },
     } },
     [11290] = { rank = 6, tag = "total", parts = { -- Garrote
-        { model = "spell", school = 1, base = 109, ap = 0.0344835, count = 6, mods = { { "d", 135248, 3 }, { "t", 135290, 4, 8, 12, 16, 20 } } },
+        { model = "spell", school = 1, base = 109, ap = 0.0344835, count = 6, period = 3000, mods = { { "d", 135248, 3 }, { "t", 135290, 4, 8, 12, 16, 20 } } },
     } },
     [11293] = { rank = 7, parts = { -- Sinister Strike
         { model = "norm", school = 1, base = 52, weapons = 173555, mods = { { "t", 135260, 10, 20, 30 }, { "a", 1259812, 10 } } },
@@ -1106,7 +1106,7 @@ ns.TableData.damageEstimates = {
     } },
     [11366] = { rank = 1, tag = "total", parts = { -- Pyroblast
         { model = "spell", school = 3, base = 122, spread = 0.140243903, gain = 1.70000005, start = 20, cap = 24, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 11, sp = 0.150000006, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 11, sp = 0.150000006, count = 4, period = 3000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [11564] = { rank = 5, parts = { -- Heroic Strike
         { model = "main", school = 1, base = 58, weapons = 173555, mods = { { "a", 1259813, 10 } } },
@@ -1121,10 +1121,10 @@ ns.TableData.damageEstimates = {
         { model = "main", school = 1, base = 138, weapons = 173555, mods = { { "a", 1259813, 10 } } },
     } },
     [11572] = { rank = 5, tag = "total", parts = { -- Rend
-        { model = "spell", school = 1, base = 14, ap = 0.02, count = 7, mods = { { "t", 135487, 12, 23, 35 } } },
+        { model = "spell", school = 1, base = 14, ap = 0.02, count = 7, period = 3000, mods = { { "t", 135487, 12, 23, 35 } } },
     } },
     [11573] = { rank = 6, tag = "total", parts = { -- Rend
-        { model = "spell", school = 1, base = 18, ap = 0.02, count = 7, mods = { { "t", 135487, 12, 23, 35 } } },
+        { model = "spell", school = 1, base = 18, ap = 0.02, count = 7, period = 3000, mods = { { "t", 135487, 12, 23, 35 } } },
     } },
     [11580] = { rank = 5, parts = { -- Thunder Clap
         { model = "floor", school = 1, base = 82, ap = 0.07, mods = { { "a", 1259813, 10 } } },
@@ -1167,42 +1167,42 @@ ns.TableData.damageEstimates = {
     } },
     [11665] = { rank = 5, tag = "total", parts = { -- Immolate
         { model = "spell", school = 3, base = 72, gain = 1.60000002, start = 40, cap = 45, sp = 0.200000003, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135417, 10, 20, 30, 40, 50 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
-        { model = "spell", school = 3, base = 25, sp = 0.129999995, count = 5, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 25, sp = 0.129999995, count = 5, period = 3000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
     } },
     [11667] = { rank = 6, tag = "total", parts = { -- Immolate
         { model = "spell", school = 3, base = 106, gain = 1.89999998, start = 50, cap = 55, sp = 0.200000003, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135417, 10, 20, 30, 40, 50 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
-        { model = "spell", school = 3, base = 38, sp = 0.129999995, count = 5, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 38, sp = 0.129999995, count = 5, period = 3000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
     } },
     [11668] = { rank = 7, tag = "total", parts = { -- Immolate
         { model = "spell", school = 3, base = 146, gain = 2.29999995, start = 60, cap = 65, sp = 0.200000003, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135417, 10, 20, 30, 40, 50 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
-        { model = "spell", school = 3, base = 52, sp = 0.129999995, count = 5, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 52, sp = 0.129999995, count = 5, period = 3000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
     } },
     [11671] = { rank = 5, tag = "total", parts = { -- Corruption
-        { model = "spell", school = 6, base = 40, sp = 0.200000003, count = 6, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 6, base = 40, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [11672] = { rank = 6, tag = "total", parts = { -- Corruption
-        { model = "spell", school = 6, base = 57, sp = 0.200000003, count = 6, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 6, base = 57, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [11675] = { rank = 4, tag = "total", parts = { -- Drain Soul
-        { model = "spell", school = 6, base = 84, sp = 0.100000001, count = 5, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 6, base = 84, sp = 0.100000001, count = 5, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [11677] = { rank = 3, tag = "total", parts = { -- Rain of Fire
-        { model = "spell", school = 3, base = 149, gain = 0.5, start = 46, cap = 51, sp = 0.0829999968, count = 4, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 3, base = 149, gain = 0.5, start = 46, cap = 51, sp = 0.0829999968, count = 4, period = 2000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [11678] = { rank = 4, tag = "total", parts = { -- Rain of Fire
-        { model = "spell", school = 3, base = 220, gain = 0.600000024, start = 58, cap = 63, sp = 0.0829999968, count = 4, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 3, base = 220, gain = 0.600000024, start = 58, cap = 63, sp = 0.0829999968, count = 4, period = 2000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [11683] = { rank = 2, tag = "total", parts = { -- Hellfire
-        { model = "spell", school = 3, base = 137, gain = 0.5, start = 42, cap = 52, sp = 0.0219999999, count = 15, mods = { { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 3, base = 137, gain = 0.5, start = 42, cap = 52, sp = 0.0219999999, count = 15, period = 1000, mods = { { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [11684] = { rank = 3, tag = "total", parts = { -- Hellfire
-        { model = "spell", school = 3, base = 206, gain = 0.699999988, start = 54, cap = 64, sp = 0.0219999999, count = 15, mods = { { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 3, base = 206, gain = 0.699999988, start = 54, cap = 64, sp = 0.0219999999, count = 15, period = 1000, mods = { { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [11699] = { rank = 5, tag = "total", parts = { -- Drain Life
-        { model = "spell", school = 6, base = 43, sp = 0.100000001, count = 5, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 6, base = 43, sp = 0.100000001, count = 5, period = 1000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [11700] = { rank = 6, tag = "total", parts = { -- Drain Life
-        { model = "spell", school = 6, base = 51, sp = 0.100000001, count = 5, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 6, base = 51, sp = 0.100000001, count = 5, period = 1000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135451, 7, 13, 20 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [11711] = { rank = 4, tag = "total", parts = { -- Bane of Agony
         { model = "spell", school = 6, base = 21, sp = 0.133000001, count = 12, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135450, 5, 10 }, { "a", 10060, 20 } } },
@@ -1218,27 +1218,27 @@ ns.TableData.damageEstimates = {
     } },
     [12505] = { rank = 2, tag = "total", parts = { -- Pyroblast
         { model = "spell", school = 3, base = 149, spread = 0.134615391, gain = 1.89999998, start = 24, cap = 30, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 14, sp = 0.150000006, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 14, sp = 0.150000006, count = 4, period = 3000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [12522] = { rank = 3, tag = "total", parts = { -- Pyroblast
         { model = "spell", school = 3, base = 212, spread = 0.12371134, gain = 2.29999995, start = 30, cap = 36, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 19, sp = 0.150000006, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 19, sp = 0.150000006, count = 4, period = 3000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [12523] = { rank = 4, tag = "total", parts = { -- Pyroblast
         { model = "spell", school = 3, base = 272, spread = 0.120320857, gain = 2.70000005, start = 36, cap = 42, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 25, sp = 0.150000006, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 25, sp = 0.150000006, count = 4, period = 3000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [12524] = { rank = 5, tag = "total", parts = { -- Pyroblast
         { model = "spell", school = 3, base = 345, spread = 0.117136657, gain = 3, start = 42, cap = 48, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 31, sp = 0.150000006, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 31, sp = 0.150000006, count = 4, period = 3000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [12525] = { rank = 6, tag = "total", parts = { -- Pyroblast
         { model = "spell", school = 3, base = 437, spread = 0.112874776, gain = 3.29999995, start = 48, cap = 54, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 38, sp = 0.150000006, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 38, sp = 0.150000006, count = 4, period = 3000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [12526] = { rank = 7, tag = "total", parts = { -- Pyroblast
         { model = "spell", school = 3, base = 534, spread = 0.111111112, gain = 3.79999995, start = 54, cap = 60, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 46, sp = 0.150000006, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 46, sp = 0.150000006, count = 4, period = 3000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [12834] = { rank = 0, tag = "proc", parts = { -- Deep Wounds
         { model = "wound", school = 1, mods = { { "p", 135481, 20, 40, 60 } } },
@@ -1256,29 +1256,29 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 3, base = 493, spread = 0.0815109313, gain = 1.89999998, start = 60, cap = 66, sp = 0.128999993, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
     } },
     [13549] = { rank = 2, tag = "total", parts = { -- Serpent Sting
-        { model = "spell", school = 4, base = 7, rap = 0.05, count = 5, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 7, rap = 0.05, count = 5, period = 3000, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
     } },
     [13550] = { rank = 3, tag = "total", parts = { -- Serpent Sting
-        { model = "spell", school = 4, base = 14, rap = 0.05, count = 5, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 14, rap = 0.05, count = 5, period = 3000, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
     } },
     [13551] = { rank = 4, tag = "total", parts = { -- Serpent Sting
-        { model = "spell", school = 4, base = 26, rap = 0.05, count = 5, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 26, rap = 0.05, count = 5, period = 3000, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
     } },
     [13552] = { rank = 5, tag = "total", parts = { -- Serpent Sting
-        { model = "spell", school = 4, base = 40, rap = 0.05, count = 5, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 40, rap = 0.05, count = 5, period = 3000, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
     } },
     [13553] = { rank = 6, tag = "total", parts = { -- Serpent Sting
-        { model = "spell", school = 4, base = 58, rap = 0.05, count = 5, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 58, rap = 0.05, count = 5, period = 3000, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
     } },
     [13554] = { rank = 7, tag = "total", parts = { -- Serpent Sting
-        { model = "spell", school = 4, base = 75, rap = 0.05, count = 5, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 75, rap = 0.05, count = 5, period = 3000, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
     } },
     [13555] = { rank = 8, tag = "total", parts = { -- Serpent Sting
-        { model = "spell", school = 4, base = 100, rap = 0.05, count = 5, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 100, rap = 0.05, count = 5, period = 3000, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
     } },
     [13813] = { rank = 1, tag = "total", parts = { -- Explosive Trap
         { model = "trap", school = 3, base = 115, spread = 0.130434781, gain = 0.800000012, start = 34, cap = 40, rap = 0.1, mods = { { "a", 10060, 20 } } },
-        { model = "spell", school = 3, base = 15, count = 10, mods = { { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 15, count = 10, period = 2000, mods = { { "a", 10060, 20 } } },
     } },
     [13896] = { rank = 1, tag = "limit", parts = { -- Feedback
         { model = "drain", school = 6, base = 18, extra = 1, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
@@ -1347,22 +1347,22 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 7, base = 196, rap = 0.105, mods = { { "a", 10060, 20 }, { "b", 415407, 134470, 10, 20 } } },
     } },
     [14294] = { rank = 2, tag = "total", parts = { -- Volley
-        { model = "spell", school = 7, base = 91, rap = 0.0299999993, count = 6, mods = { { "t", 134466, 5, 10, 15 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 91, rap = 0.0299999993, count = 6, period = 1000, mods = { { "t", 134466, 5, 10, 15 }, { "a", 10060, 20 } } },
     } },
     [14295] = { rank = 3, tag = "total", parts = { -- Volley
-        { model = "spell", school = 7, base = 112, rap = 0.0299999993, count = 6, mods = { { "t", 134466, 5, 10, 15 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 7, base = 112, rap = 0.0299999993, count = 6, period = 1000, mods = { { "t", 134466, 5, 10, 15 }, { "a", 10060, 20 } } },
     } },
     [14316] = { rank = 2, tag = "total", parts = { -- Explosive Trap
         { model = "trap", school = 3, base = 163, spread = 0.147239268, gain = 1, start = 44, cap = 50, rap = 0.1, mods = { { "a", 10060, 20 } } },
-        { model = "spell", school = 3, base = 24, count = 10, mods = { { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 24, count = 10, period = 2000, mods = { { "a", 10060, 20 } } },
     } },
     [14317] = { rank = 3, tag = "total", parts = { -- Explosive Trap
         { model = "trap", school = 3, base = 229, spread = 0.122270741, gain = 1.20000005, start = 54, cap = 60, rap = 0.1, mods = { { "a", 10060, 20 } } },
-        { model = "spell", school = 3, base = 33, count = 10, mods = { { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 33, count = 10, period = 2000, mods = { { "a", 10060, 20 } } },
     } },
     [14914] = { rank = 1, tag = "total", parts = { -- Holy Fire
         { model = "spell", school = 2, base = 54, spread = 0.113636367, gain = 1.29999995, start = 20, cap = 24, sp = 0.75, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
-        { model = "spell", school = 2, base = 4, sp = 0.0500000007, count = 5, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 2, base = 4, sp = 0.0500000007, count = 5, period = 2000, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
     } },
     [15207] = { rank = 9, parts = { -- Lightning Bolt
         { model = "spell", school = 4, base = 295, spread = 0.0570652187, gain = 1.60000002, start = 50, cap = 55, sp = 0.713999987, mods = { { "t", 134233, 1, 2, 3, 4, 5 }, { "a", 10060, 20 } } },
@@ -1377,34 +1377,34 @@ ns.TableData.damageEstimates = {
     } },
     [15261] = { rank = 8, tag = "total", parts = { -- Holy Fire
         { model = "spell", school = 2, base = 208, spread = 0.11691542, gain = 2, start = 60, cap = 66, sp = 0.75, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
-        { model = "spell", school = 2, base = 15, sp = 0.0500000007, count = 5, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 2, base = 15, sp = 0.0500000007, count = 5, period = 2000, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
     } },
     [15262] = { rank = 2, tag = "total", parts = { -- Holy Fire
         { model = "spell", school = 2, base = 63, spread = 0.111111112, gain = 1.39999998, start = 24, cap = 30, sp = 0.75, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
-        { model = "spell", school = 2, base = 5, sp = 0.0500000007, count = 5, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 2, base = 5, sp = 0.0500000007, count = 5, period = 2000, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
     } },
     [15263] = { rank = 3, tag = "total", parts = { -- Holy Fire
         { model = "spell", school = 2, base = 80, spread = 0.114093959, gain = 1.5, start = 30, cap = 36, sp = 0.75, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
-        { model = "spell", school = 2, base = 6, sp = 0.0500000007, count = 5, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 2, base = 6, sp = 0.0500000007, count = 5, period = 2000, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
     } },
     [15264] = { rank = 4, tag = "total", parts = { -- Holy Fire
         { model = "spell", school = 2, base = 92, spread = 0.117647059, gain = 1.5, start = 36, cap = 42, sp = 0.75, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
-        { model = "spell", school = 2, base = 7, sp = 0.0500000007, count = 5, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 2, base = 7, sp = 0.0500000007, count = 5, period = 2000, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
     } },
     [15265] = { rank = 5, tag = "total", parts = { -- Holy Fire
         { model = "spell", school = 2, base = 106, spread = 0.116883114, gain = 1.5, start = 42, cap = 48, sp = 0.75, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
-        { model = "spell", school = 2, base = 9, sp = 0.0500000007, count = 5, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 2, base = 9, sp = 0.0500000007, count = 5, period = 2000, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
     } },
     [15266] = { rank = 6, tag = "total", parts = { -- Holy Fire
         { model = "spell", school = 2, base = 139, spread = 0.118055552, gain = 1.70000005, start = 48, cap = 54, sp = 0.75, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
-        { model = "spell", school = 2, base = 10, sp = 0.0500000007, count = 5, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 2, base = 10, sp = 0.0500000007, count = 5, period = 2000, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
     } },
     [15267] = { rank = 7, tag = "total", parts = { -- Holy Fire
         { model = "spell", school = 2, base = 173, spread = 0.118840583, gain = 1.89999998, start = 54, cap = 60, sp = 0.75, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
-        { model = "spell", school = 2, base = 13, sp = 0.0500000007, count = 5, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 2, base = 13, sp = 0.0500000007, count = 5, period = 2000, mods = { { "t", 135387, 2, 5 }, { "a", 10060, 20 } } },
     } },
     [15407] = { rank = 1, tag = "total", parts = { -- Mind Flay
-        { model = "spell", school = 6, base = 21, sp = 0.166999996, count = 3, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 6, base = 21, sp = 0.166999996, count = 3, period = 1000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
     } },
     [15430] = { rank = 2, parts = { -- Holy Nova
         { model = "spell", school = 2, base = 49, spread = 0.0740740746, gain = 0.400000006, start = 28, cap = 34, sp = 0.107000001, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
@@ -1437,28 +1437,28 @@ ns.TableData.damageEstimates = {
         { model = "norm", school = 1, percent = 145, dagger = 210, weapons = 173555, mods = { { "a", 1259812, 10 } } },
     } },
     [16914] = { rank = 1, tag = "total", parts = { -- Hurricane
-        { model = "spell", school = 4, base = 68, gain = 0.200000003, start = 40, cap = 46, sp = 0.0299999993, count = 10, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 68, gain = 0.200000003, start = 40, cap = 46, sp = 0.0299999993, count = 10, period = 1000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [17311] = { rank = 2, tag = "total", parts = { -- Mind Flay
-        { model = "spell", school = 6, base = 34, sp = 0.166999996, count = 3, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 6, base = 34, sp = 0.166999996, count = 3, period = 1000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
     } },
     [17312] = { rank = 3, tag = "total", parts = { -- Mind Flay
-        { model = "spell", school = 6, base = 51, sp = 0.166999996, count = 3, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 6, base = 51, sp = 0.166999996, count = 3, period = 1000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
     } },
     [17313] = { rank = 4, tag = "total", parts = { -- Mind Flay
-        { model = "spell", school = 6, base = 75, sp = 0.166999996, count = 3, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 6, base = 75, sp = 0.166999996, count = 3, period = 1000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
     } },
     [17314] = { rank = 5, tag = "total", parts = { -- Mind Flay
-        { model = "spell", school = 6, base = 98, sp = 0.166999996, count = 3, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 6, base = 98, sp = 0.166999996, count = 3, period = 1000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
     } },
     [17364] = { rank = 0, check = 100, parts = { -- Stormstrike
         { model = "norm", school = 1 },
     } },
     [17401] = { rank = 2, tag = "total", parts = { -- Hurricane
-        { model = "spell", school = 4, base = 98, gain = 0.200000003, start = 50, cap = 56, sp = 0.0299999993, count = 10, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 98, gain = 0.200000003, start = 50, cap = 56, sp = 0.0299999993, count = 10, period = 1000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [17402] = { rank = 3, tag = "total", parts = { -- Hurricane
-        { model = "spell", school = 4, base = 132, gain = 0.300000012, start = 60, cap = 66, sp = 0.0299999993, count = 10, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 132, gain = 0.300000012, start = 60, cap = 66, sp = 0.0299999993, count = 10, period = 1000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [17877] = { rank = 1, parts = { -- Shadowburn
         { model = "spell", school = 6, base = 66, spread = 0.0645161271, gain = 0.899999976, start = 20, cap = 24, sp = 0.42899999, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
@@ -1494,14 +1494,14 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 6, base = 13, sp = 0.26699999, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [18265] = { rank = 1, tag = "total", parts = { -- Siphon Life
-        { model = "spell", school = 6, base = 11, sp = 0.0500000007, count = 10, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 6, base = 11, sp = 0.0500000007, count = 10, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [18807] = { rank = 6, tag = "total", parts = { -- Mind Flay
-        { model = "spell", school = 6, base = 130, sp = 0.166999996, count = 3, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 6, base = 130, sp = 0.166999996, count = 3, period = 1000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "r", 135355, 18, 35 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 }, { "a", 1259823, 10 } } },
     } },
     [18809] = { rank = 8, tag = "total", parts = { -- Pyroblast
         { model = "spell", school = 3, base = 647, spread = 0.108343713, gain = 5.0999999, start = 60, cap = 66, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 53, sp = 0.150000006, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 53, sp = 0.150000006, count = 4, period = 3000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [18867] = { rank = 2, parts = { -- Shadowburn
         { model = "spell", school = 6, base = 80, spread = 0.065040648, gain = 1, start = 24, cap = 30, sp = 0.42899999, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
@@ -1519,13 +1519,13 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 6, base = 266, spread = 0.0546218492, gain = 1.79999995, start = 56, cap = 62, sp = 0.42899999, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [18879] = { rank = 2, tag = "total", parts = { -- Siphon Life
-        { model = "spell", school = 6, base = 19, sp = 0.0500000007, count = 10, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 6, base = 19, sp = 0.0500000007, count = 10, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [18880] = { rank = 3, tag = "total", parts = { -- Siphon Life
-        { model = "spell", school = 6, base = 29, sp = 0.0500000007, count = 10, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 6, base = 29, sp = 0.0500000007, count = 10, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [18881] = { rank = 4, tag = "total", parts = { -- Siphon Life
-        { model = "spell", school = 6, base = 41, sp = 0.0500000007, count = 10, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 6, base = 41, sp = 0.0500000007, count = 10, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [18930] = { rank = 4, parts = { -- Conflagrate
         { model = "spell", school = 3, base = 194, spread = 0.112359554, gain = 1.10000002, start = 48, cap = 54, sp = 0.42899999, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
@@ -1564,37 +1564,37 @@ ns.TableData.damageEstimates = {
         { model = "drain", school = 6, base = 105, extra = 1, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [19276] = { rank = 2, tag = "total", parts = { -- Devouring Plague
-        { model = "spell", school = 6, base = 29, sp = 0.100000001, count = 8, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 29, sp = 0.100000001, count = 8, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [19277] = { rank = 3, tag = "total", parts = { -- Devouring Plague
-        { model = "spell", school = 6, base = 43, sp = 0.100000001, count = 8, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 43, sp = 0.100000001, count = 8, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [19278] = { rank = 4, tag = "total", parts = { -- Devouring Plague
-        { model = "spell", school = 6, base = 61, sp = 0.100000001, count = 8, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 61, sp = 0.100000001, count = 8, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [19279] = { rank = 5, tag = "total", parts = { -- Devouring Plague
-        { model = "spell", school = 6, base = 82, sp = 0.100000001, count = 8, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 82, sp = 0.100000001, count = 8, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [19280] = { rank = 6, tag = "total", parts = { -- Devouring Plague
-        { model = "spell", school = 6, base = 106, sp = 0.100000001, count = 8, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
+        { model = "spell", school = 6, base = 106, sp = 0.100000001, count = 8, period = 3000, mods = { { "t", 135348, 2, 4, 6, 8, 10 }, { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 15473, 10 } } },
     } },
     [19296] = { rank = 2, tag = "total", parts = { -- Starshards
-        { model = "spell", school = 7, base = 50, sp = 0.166999996, count = 6, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 7, base = 50, sp = 0.166999996, count = 6, period = 1000, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
     } },
     [19299] = { rank = 3, tag = "total", parts = { -- Starshards
-        { model = "spell", school = 7, base = 88, sp = 0.166999996, count = 6, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 7, base = 88, sp = 0.166999996, count = 6, period = 1000, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
     } },
     [19302] = { rank = 4, tag = "total", parts = { -- Starshards
-        { model = "spell", school = 7, base = 127, sp = 0.166999996, count = 6, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 7, base = 127, sp = 0.166999996, count = 6, period = 1000, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
     } },
     [19303] = { rank = 5, tag = "total", parts = { -- Starshards
-        { model = "spell", school = 7, base = 178, sp = 0.166999996, count = 6, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 7, base = 178, sp = 0.166999996, count = 6, period = 1000, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
     } },
     [19304] = { rank = 6, tag = "total", parts = { -- Starshards
-        { model = "spell", school = 7, base = 240, sp = 0.166999996, count = 6, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 7, base = 240, sp = 0.166999996, count = 6, period = 1000, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
     } },
     [19305] = { rank = 7, tag = "total", parts = { -- Starshards
-        { model = "spell", school = 7, base = 300, sp = 0.166999996, count = 6, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
+        { model = "spell", school = 7, base = 300, sp = 0.166999996, count = 6, period = 1000, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
     } },
     [19306] = { rank = 1, check = 50, parts = { -- Counterattack
         { model = "norm", school = 1, base = 26, percent = 50, weapons = 173555 },
@@ -1621,8 +1621,8 @@ ns.TableData.damageEstimates = {
         { model = "ranged", school = 1, percent = 50, weapons = 262156, mods = { { "b", 415407, 134470, 10, 20 } } },
     } },
     [20116] = { rank = 2, tag = "first", parts = { -- Consecration
-        { model = "spell", school = 2, base = 3, count = 8, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
-        { model = "spell", school = 2, base = 7, sp = 0.0419999994, count = 8, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
+        { model = "spell", school = 2, base = 3, count = 8, period = 1000, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
+        { model = "spell", school = 2, base = 7, sp = 0.0419999994, count = 8, period = 1000, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
     } },
     [20163] = { rank = 3, tag = "proc", parts = { -- Seal of Fury
         { model = "spell", school = 2, base = 11, sp = 0.0820000023, mods = { { "t", 134829, 3, 6, 9, 12, 15 }, { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
@@ -1737,16 +1737,16 @@ ns.TableData.damageEstimates = {
         { model = "holy", school = 2, sp = 0.289999992, percent = 70, mods = { { "t", 134829, 3, 6, 9, 12, 15 }, { "a", 20162, 0 }, { "a", 20305, 0 }, { "a", 20306, 0 }, { "a", 20307, 0 }, { "a", 20308, 0 }, { "a", 21082, 0 }, { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
     } },
     [20922] = { rank = 3, tag = "first", parts = { -- Consecration
-        { model = "spell", school = 2, base = 6, count = 8, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
-        { model = "spell", school = 2, base = 11, sp = 0.0419999994, count = 8, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
+        { model = "spell", school = 2, base = 6, count = 8, period = 1000, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
+        { model = "spell", school = 2, base = 11, sp = 0.0419999994, count = 8, period = 1000, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
     } },
     [20923] = { rank = 4, tag = "first", parts = { -- Consecration
-        { model = "spell", school = 2, base = 8, count = 8, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
-        { model = "spell", school = 2, base = 20, sp = 0.0419999994, count = 8, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
+        { model = "spell", school = 2, base = 8, count = 8, period = 1000, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
+        { model = "spell", school = 2, base = 20, sp = 0.0419999994, count = 8, period = 1000, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
     } },
     [20924] = { rank = 5, tag = "first", parts = { -- Consecration
-        { model = "spell", school = 2, base = 12, count = 8, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
-        { model = "spell", school = 2, base = 27, sp = 0.0419999994, count = 8, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
+        { model = "spell", school = 2, base = 12, count = 8, period = 1000, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
+        { model = "spell", school = 2, base = 27, sp = 0.0419999994, count = 8, period = 1000, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
     } },
     [20925] = { rank = 1, tag = "proc", parts = { -- Holy Shield
         { model = "spell", school = 2, base = 62, sp = 0.0649999976, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
@@ -1812,22 +1812,22 @@ ns.TableData.damageEstimates = {
         { model = "spell", school = 2, base = 288, spread = 0.0500000007, gain = 2.4000001, start = 44, cap = 49, sp = 0.42899999, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
     } },
     [24974] = { rank = 2, tag = "total", parts = { -- Insect Swarm
-        { model = "spell", school = 4, base = 15, sp = 0.158000007, count = 6, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 15, sp = 0.158000007, count = 6, period = 2000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "a", 10060, 20 } } },
     } },
     [24975] = { rank = 3, tag = "total", parts = { -- Insect Swarm
-        { model = "spell", school = 4, base = 20, sp = 0.158000007, count = 6, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 20, sp = 0.158000007, count = 6, period = 2000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "a", 10060, 20 } } },
     } },
     [24976] = { rank = 4, tag = "total", parts = { -- Insect Swarm
-        { model = "spell", school = 4, base = 25, sp = 0.158000007, count = 6, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 25, sp = 0.158000007, count = 6, period = 2000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "a", 10060, 20 } } },
     } },
     [24977] = { rank = 5, tag = "total", parts = { -- Insect Swarm
-        { model = "spell", school = 4, base = 31, sp = 0.158000007, count = 6, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 31, sp = 0.158000007, count = 6, period = 2000, mods = { { "t", 134385, 2, 4, 6, 8, 10 }, { "d", 134389, 1 }, { "a", 10060, 20 } } },
     } },
     [25286] = { rank = 9, parts = { -- Heroic Strike
         { model = "main", school = 1, base = 157, weapons = 173555, mods = { { "a", 1259813, 10 } } },
     } },
     [25295] = { rank = 9, tag = "total", parts = { -- Serpent Sting
-        { model = "spell", school = 4, base = 135, rap = 0.05, count = 5, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 4, base = 135, rap = 0.05, count = 5, period = 3000, mods = { { "t", 142622, 6, 13, 20 }, { "a", 10060, 20 } } },
     } },
     [25298] = { rank = 7, parts = { -- Starfire
         { model = "spell", school = 7, base = 533, spread = 0.0814814791, gain = 3.4000001, start = 60, cap = 66, sp = 1, mods = { { "a", 10060, 20 } } },
@@ -1840,24 +1840,24 @@ ns.TableData.damageEstimates = {
     } },
     [25306] = { rank = 12, tag = "total", parts = { -- Fireball
         { model = "spell", school = 3, base = 546, spread = 0.120943956, gain = 3.4000001, start = 60, cap = 64, sp = 1, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
-        { model = "spell", school = 3, base = 15, count = 4, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
+        { model = "spell", school = 3, base = 15, count = 4, period = 2000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 } } },
     } },
     [25307] = { rank = 10, parts = { -- Shadow Bolt
         { model = "spell", school = 6, base = 268, spread = 0.0549019612, gain = 1.89999998, start = 60, cap = 65, sp = 0.856999993, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [25309] = { rank = 8, tag = "total", parts = { -- Immolate
         { model = "spell", school = 3, base = 158, gain = 2.29999995, start = 60, cap = 65, sp = 0.200000003, mods = { { "t", 135410, 3, 7, 10 }, { "t", 135417, 10, 20, 30, 40, 50 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
-        { model = "spell", school = 3, base = 55, sp = 0.129999995, count = 5, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 55, sp = 0.129999995, count = 5, period = 3000, mods = { { "t", 135410, 3, 7, 10 }, { "a", 10060, 20 } } },
     } },
     [25311] = { rank = 7, tag = "total", parts = { -- Corruption
-        { model = "spell", school = 6, base = 73, sp = 0.200000003, count = 6, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 6, base = 73, sp = 0.200000003, count = 6, period = 3000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "t", 135455, 2, 4, 6, 8, 10 }, { "a", 10060, 20 } } },
     } },
     [25345] = { rank = 8, tag = "total", parts = { -- Arcane Missiles
-        { model = "spell", school = 7, base = 236, gain = 1.10000002, start = 60, cap = 64, sp = 0.286000013, count = 5, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
+        { model = "spell", school = 7, base = 236, gain = 1.10000002, start = 60, cap = 64, sp = 0.286000013, count = 5, period = 1000, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 } } },
     } },
     [26573] = { rank = 1, tag = "first", parts = { -- Consecration
-        { model = "spell", school = 2, base = 2, count = 8, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
-        { model = "spell", school = 2, base = 4, sp = 0.0419999994, count = 8, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
+        { model = "spell", school = 2, base = 2, count = 8, period = 1000, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
+        { model = "spell", school = 2, base = 4, sp = 0.0419999994, count = 8, period = 1000, mods = { { "a", 10060, 20 }, { "a", 642, -50 }, { "a", 1020, -50 } } },
     } },
     [27799] = { rank = 4, parts = { -- Holy Nova
         { model = "spell", school = 2, base = 106, spread = 0.0701754391, gain = 0.800000012, start = 44, cap = 50, sp = 0.107000001, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
@@ -1870,7 +1870,7 @@ ns.TableData.damageEstimates = {
     } },
     [29228] = { rank = 6, tag = "total", parts = { -- Flame Shock
         { model = "spell", school = 3, base = 292, gain = 3.79999995, start = 60, cap = 67, sp = 0.214000002, mods = { { "t", 134231, 5, 10, 15 }, { "a", 10060, 20 } } },
-        { model = "spell", school = 3, base = 80, sp = 0.100000001, count = 4, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
+        { model = "spell", school = 3, base = 80, sp = 0.100000001, count = 4, period = 3000, mods = { { "t", 134231, 5, 10, 15 }, { "d", 134231, 1, 2, 3 }, { "a", 10060, 20 } } },
     } },
     [399956] = { rank = 1, check = 100, bonus = 50, tag = "poison", parts = { -- Mutilate
         { model = "norm", school = 1, base = 44, weapons = 32768, mods = { { "t", 135290, 4, 8, 12, 16, 20 } } },
@@ -1884,7 +1884,7 @@ ns.TableData.damageEstimates = {
     } },
     [401502] = { rank = 1, tag = "total", parts = { -- Frostfire Bolt
         { model = "spell", school = 35, base = 100, spread = 0.0767045468, gain = 1.29999995, start = 40, cap = 48, sp = 0.81400001, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
-        { model = "spell", school = 35, base = 9, count = 3, mods = { { "a", 10060, 20 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
+        { model = "spell", school = 35, base = 9, count = 3, period = 3000, mods = { { "a", 10060, 20 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [402174] = { rank = 1, tag = "total", parts = { -- Penance
         { model = "spell", school = 2, base = 42, gain = 0.289999992, start = 30, cap = 39, sp = 0.189999998, count = 3, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
@@ -1912,23 +1912,23 @@ ns.TableData.damageEstimates = {
     } },
     [414644] = { rank = 3, check = 20, tag = "first", parts = { -- Lacerate
         { model = "form", school = 1, percent = 20, form = 144 },
-        { model = "spell", school = 1, base = 10, count = 5, form = 144, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "spell", school = 1, base = 10, count = 5, form = 144, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [1235826] = { rank = 4, check = 20, tag = "first", parts = { -- Lacerate
         { model = "form", school = 1, percent = 20, form = 144 },
-        { model = "spell", school = 1, base = 12, count = 5, form = 144, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "spell", school = 1, base = 12, count = 5, form = 144, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [1235827] = { rank = 5, check = 20, tag = "first", parts = { -- Lacerate
         { model = "form", school = 1, percent = 20, form = 144 },
-        { model = "spell", school = 1, base = 15, count = 5, form = 144, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "spell", school = 1, base = 15, count = 5, form = 144, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [1237312] = { rank = 2, tag = "total", parts = { -- Frostfire Bolt
         { model = "spell", school = 35, base = 182, spread = 0.0767045468, gain = 1.70000005, start = 50, cap = 58, sp = 0.81400001, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
-        { model = "spell", school = 35, base = 13, count = 3, mods = { { "a", 10060, 20 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
+        { model = "spell", school = 35, base = 13, count = 3, period = 3000, mods = { { "a", 10060, 20 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [1237313] = { rank = 3, tag = "total", parts = { -- Frostfire Bolt
         { model = "spell", school = 35, base = 292, spread = 0.0767045468, gain = 2.0999999, start = 60, cap = 68, sp = 0.81400001, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
-        { model = "spell", school = 35, base = 19, count = 3, mods = { { "a", 10060, 20 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
+        { model = "spell", school = 35, base = 19, count = 3, period = 3000, mods = { { "a", 10060, 20 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [1238069] = { rank = 2, check = 100, parts = { -- Primal Bite
         { model = "form", school = 1, base = 62, form = 144 },
@@ -2047,7 +2047,7 @@ ns.TableData.damageEstimates = {
         { model = "ice", school = 5, base = 28, spread = 0.0833333358, gain = 0.349999994, start = 20, cap = 26, sp = 0.095, mods = { { "t", 135329, 1, 2, 3 }, { "a", 10060, 20 }, { "a", 12042, 30 }, { "a", 1259817, 10 }, { "a", 11426, 5 }, { "a", 13031, 5 }, { "a", 13032, 5 }, { "a", 13033, 5 } } },
     } },
     [1316697] = { rank = 1, tag = "total", parts = { -- Wrack
-        { model = "spell", school = 6, base = 25.2000008, gain = 1.75, start = 40, cap = 60, sp = 0.200200006, count = 6, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
+        { model = "spell", school = 6, base = 25.2000008, gain = 1.75, start = 40, cap = 60, sp = 0.200200006, count = 6, period = 1000, mods = { { "t", 135441, 2, 4, 6, 8, 10 }, { "a", 10060, 20 }, { "a", 1259821, 10 } } },
     } },
     [1316995] = { rank = 4, tag = "total", parts = { -- Penance
         { model = "spell", school = 2, base = 92, sp = 0.189999998, count = 3, mods = { { "t", 135379, 1, 2, 3, 4, 5 }, { "t", 135387, 2, 5 }, { "a", 10060, 20 }, { "a", 1259823, 10 } } },
@@ -2069,11 +2069,11 @@ ns.TableData.damageEstimates = {
     } },
     [1328616] = { rank = 2, check = 20, tag = "first", parts = { -- Lacerate
         { model = "form", school = 1, percent = 20, form = 144 },
-        { model = "spell", school = 1, base = 6, count = 5, form = 144, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "spell", school = 1, base = 6, count = 5, form = 144, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [1328617] = { rank = 1, check = 20, tag = "first", parts = { -- Lacerate
         { model = "form", school = 1, percent = 20, form = 144 },
-        { model = "spell", school = 1, base = 4, count = 5, form = 144, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
+        { model = "spell", school = 1, base = 4, count = 5, form = 144, period = 3000, mods = { { "t", 134385, 2, 4, 6, 8, 10 } } },
     } },
     [1328618] = { rank = 1, parts = { -- Ferocious Bite
         { model = "bite", school = 1, base = 17, spread = 0.357142866, ap = 0.037, form = 1, combo = 30, extra = 0.7 },
@@ -2110,4 +2110,173 @@ ns.TableData.damageSingles = {
     [1310785] = { rank = 2, kind = "ranged", eligible = true }, -- Sniper Shot
     [1310786] = { rank = 3, kind = "ranged", eligible = true }, -- Sniper Shot
     [1312002] = { rank = 1, kind = "frost", eligible = false }, -- Ice Lance
+}
+
+-- Class spells whose text says how much they heal, for coloring those numbers.
+ns.TableData.healSpells = {
+    [136] = true, -- Mend Pet
+    [139] = true, -- Renew
+    [332] = true, -- Healing Wave
+    [547] = true, -- Healing Wave
+    [596] = true, -- Prayer of Healing
+    [635] = true, -- Holy Light
+    [639] = true, -- Holy Light
+    [647] = true, -- Holy Light
+    [724] = true, -- Lightwell
+    [740] = true, -- Tranquility
+    [755] = true, -- Health Funnel
+    [774] = true, -- Rejuvenation
+    [913] = true, -- Healing Wave
+    [939] = true, -- Healing Wave
+    [959] = true, -- Healing Wave
+    [996] = true, -- Prayer of Healing
+    [1026] = true, -- Holy Light
+    [1042] = true, -- Holy Light
+    [1058] = true, -- Rejuvenation
+    [1064] = true, -- Chain Heal
+    [1430] = true, -- Rejuvenation
+    [2052] = true, -- Lesser Heal
+    [2053] = true, -- Lesser Heal
+    [2054] = true, -- Heal
+    [2055] = true, -- Heal
+    [2060] = true, -- Greater Heal
+    [2061] = true, -- Flash Heal
+    [2090] = true, -- Rejuvenation
+    [2091] = true, -- Rejuvenation
+    [3111] = true, -- Mend Pet
+    [3472] = true, -- Holy Light
+    [3627] = true, -- Rejuvenation
+    [3661] = true, -- Mend Pet
+    [3662] = true, -- Mend Pet
+    [3698] = true, -- Health Funnel
+    [3699] = true, -- Health Funnel
+    [3700] = true, -- Health Funnel
+    [5186] = true, -- Healing Touch
+    [5187] = true, -- Healing Touch
+    [5188] = true, -- Healing Touch
+    [5189] = true, -- Healing Touch
+    [5394] = true, -- Healing Stream Totem
+    [5699] = true, -- Create Healthstone
+    [6063] = true, -- Heal
+    [6064] = true, -- Heal
+    [6074] = true, -- Renew
+    [6075] = true, -- Renew
+    [6076] = true, -- Renew
+    [6077] = true, -- Renew
+    [6078] = true, -- Renew
+    [6201] = true, -- Create Healthstone
+    [6202] = true, -- Create Healthstone
+    [6375] = true, -- Healing Stream Totem
+    [6377] = true, -- Healing Stream Totem
+    [6778] = true, -- Healing Touch
+    [8004] = true, -- Lesser Healing Wave
+    [8005] = true, -- Healing Wave
+    [8008] = true, -- Lesser Healing Wave
+    [8010] = true, -- Lesser Healing Wave
+    [8903] = true, -- Healing Touch
+    [8910] = true, -- Rejuvenation
+    [8918] = true, -- Tranquility
+    [8936] = true, -- Regrowth
+    [8938] = true, -- Regrowth
+    [8939] = true, -- Regrowth
+    [8940] = true, -- Regrowth
+    [8941] = true, -- Regrowth
+    [9472] = true, -- Flash Heal
+    [9473] = true, -- Flash Heal
+    [9474] = true, -- Flash Heal
+    [9750] = true, -- Regrowth
+    [9758] = true, -- Healing Touch
+    [9839] = true, -- Rejuvenation
+    [9840] = true, -- Rejuvenation
+    [9841] = true, -- Rejuvenation
+    [9856] = true, -- Regrowth
+    [9857] = true, -- Regrowth
+    [9858] = true, -- Regrowth
+    [9862] = true, -- Tranquility
+    [9863] = true, -- Tranquility
+    [9888] = true, -- Healing Touch
+    [9889] = true, -- Healing Touch
+    [10328] = true, -- Holy Light
+    [10329] = true, -- Holy Light
+    [10395] = true, -- Healing Wave
+    [10396] = true, -- Healing Wave
+    [10462] = true, -- Healing Stream Totem
+    [10463] = true, -- Healing Stream Totem
+    [10466] = true, -- Lesser Healing Wave
+    [10467] = true, -- Lesser Healing Wave
+    [10468] = true, -- Lesser Healing Wave
+    [10622] = true, -- Chain Heal
+    [10623] = true, -- Chain Heal
+    [10915] = true, -- Flash Heal
+    [10916] = true, -- Flash Heal
+    [10917] = true, -- Flash Heal
+    [10927] = true, -- Renew
+    [10928] = true, -- Renew
+    [10929] = true, -- Renew
+    [10960] = true, -- Prayer of Healing
+    [10961] = true, -- Prayer of Healing
+    [10963] = true, -- Greater Heal
+    [10964] = true, -- Greater Heal
+    [10965] = true, -- Greater Heal
+    [11693] = true, -- Health Funnel
+    [11694] = true, -- Health Funnel
+    [11695] = true, -- Health Funnel
+    [11729] = true, -- Create Healthstone
+    [11730] = true, -- Create Healthstone
+    [13542] = true, -- Mend Pet
+    [13543] = true, -- Mend Pet
+    [13544] = true, -- Mend Pet
+    [13908] = true, -- Desperate Prayer
+    [15237] = true, -- Holy Nova
+    [15430] = true, -- Holy Nova
+    [15431] = true, -- Holy Nova
+    [19236] = true, -- Desperate Prayer
+    [19238] = true, -- Desperate Prayer
+    [19240] = true, -- Desperate Prayer
+    [19241] = true, -- Desperate Prayer
+    [19242] = true, -- Desperate Prayer
+    [19243] = true, -- Desperate Prayer
+    [19750] = true, -- Flash of Light
+    [19939] = true, -- Flash of Light
+    [19940] = true, -- Flash of Light
+    [19941] = true, -- Flash of Light
+    [19942] = true, -- Flash of Light
+    [19943] = true, -- Flash of Light
+    [20165] = true, -- Seal of Light
+    [20347] = true, -- Seal of Light
+    [20348] = true, -- Seal of Light
+    [20349] = true, -- Seal of Light
+    [20473] = true, -- Holy Shock
+    [20929] = true, -- Holy Shock
+    [20930] = true, -- Holy Shock
+    [25292] = true, -- Holy Light
+    [25297] = true, -- Healing Touch
+    [25299] = true, -- Rejuvenation
+    [25314] = true, -- Greater Heal
+    [25315] = true, -- Renew
+    [25316] = true, -- Prayer of Healing
+    [25357] = true, -- Healing Wave
+    [27799] = true, -- Holy Nova
+    [27800] = true, -- Holy Nova
+    [27801] = true, -- Holy Nova
+    [27870] = true, -- Lightwell
+    [27871] = true, -- Lightwell
+    [402174] = true, -- Penance
+    [1238214] = true, -- Wild Growth
+    [1238215] = true, -- Wild Growth
+    [1239242] = true, -- Riptide
+    [1239243] = true, -- Riptide
+    [1240720] = true, -- Penance
+    [1240721] = true, -- Penance
+    [1277370] = true, -- Divine Grace
+    [1277371] = true, -- Divine Grace
+    [1277372] = true, -- Divine Grace
+    [1277374] = true, -- Divine Grace
+    [1277376] = true, -- Divine Grace
+    [1277377] = true, -- Divine Grace
+    [1277378] = true, -- Divine Grace
+    [1311590] = true, -- Light's Vigil
+    [1311595] = true, -- Light's Vigil
+    [1311606] = true, -- Holy Shock
+    [1316995] = true, -- Penance
 }

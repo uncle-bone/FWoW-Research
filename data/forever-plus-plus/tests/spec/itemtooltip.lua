@@ -105,6 +105,35 @@ eq(count(tip, "Ours"), 0, "itemtooltip: no second sell price beside another addo
 tip = build(item(false))
 eq(count(tip, "Ours"), 1, "itemtooltip: ours still where the data has no sell price line")
 
+-- Price lines go in the order asked for, but the one asked for as first is right under the sell
+-- price, however late its module turned on.
+do
+    local on = true
+    local function line(text)
+        return function(tooltip)
+            if on then
+                tooltip:AddLine(text)
+            end
+        end
+    end
+    local function after(built)
+        for i, text in ipairs(built.lines) do
+            if text == "Ours" or text == "Theirs" then
+                return table.concat(built.lines, ",", i + 1)
+            end
+        end
+    end
+    local auction = line("Auction")
+    ns.ItemTooltip.OnPrices(line("Repair"))
+    ns.ItemTooltip.OnPrices(line("Disenchant"))
+    ns.ItemTooltip.OnPriceNotes(line("Scanned"))
+    ns.ItemTooltip.OnPrices(auction, nil, true)
+    ns.ItemTooltip.OnPrices(auction, nil, true) -- the module turned off and on again
+    eq(after(build(item(true))), "Auction,Repair,Disenchant,Scanned", "itemtooltip: the auction price under the sell price")
+    eq(after(build(item(false))), "Auction,Repair,Disenchant,Scanned", "itemtooltip: and where the data has no sell price")
+    on = false
+end
+
 -- A scanner like Pawn reads the rendered text of its own tooltip. The very same item's
 -- lines should still be rewritten on the player's tooltip and in the Settings preview.
 local stats = item(false)

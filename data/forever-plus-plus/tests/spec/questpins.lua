@@ -220,6 +220,23 @@ db.low = "fade"
 same(check(90), { true, "low" }, "rules: six levels under, faded")
 db.low = "off"
 same(check(90), { true }, "rules: low-level quests as usual")
+
+-- Following the game's own Low-Level Quests filter: off hides them, on leaves the look to ours.
+local gameHides = true
+internal.GameHidesLow = function() return gameHides end
+same(check(90), { true }, "rules: the game's filter ignored unless followed")
+db.lowFollow = true
+same(check(90), { false, "low" }, "rules: the game's filter off, hidden")
+same(check(91), { true }, "rules: the game's filter off, five levels under still shows")
+db.low = "fade"
+same(check(90), { false, "low" }, "rules: the game's filter off, hidden with Show Faded too")
+gameHides = false
+same(check(90), { true, "low" }, "rules: the game's filter on, faded")
+db.low = "off"
+same(check(90), { true }, "rules: the game's filter on, as usual")
+db.low = "hide"
+same(check(90), { false, "low" }, "rules: Hide hides them with the game's filter on")
+db.lowFollow = false
 db.low = "hide"
 
 -- Quests far over the player's level.
