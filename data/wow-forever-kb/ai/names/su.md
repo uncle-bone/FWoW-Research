@@ -128,4 +128,4 @@ Name · slot/type · required level
 - [Sutara's Lasso](https://gblaku.github.io/wow-forever-kb/ai/item/273294.md) · Non-equippable Quest · req 1
 - [Sutarn's Ring](https://gblaku.github.io/wow-forever-kb/ai/item/13105.md) · Waist Cloth · req 32
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

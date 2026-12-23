@@ -18,4 +18,4 @@ Name · slot/type · required level
 - [Recipe: Crystal Flake Throat Lozenge](https://gblaku.github.io/wow-forever-kb/ai/item/23690.md) · Non-equippable Cooking · req -
 - [Recipe: Curiously Tasty Omelet](https://gblaku.github.io/wow-forever-kb/ai/item/3682.md) · Non-equippable Cooking · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

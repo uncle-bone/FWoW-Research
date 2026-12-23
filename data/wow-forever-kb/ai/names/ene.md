@@ -8,4 +8,4 @@ Name · slot/type · required level
 - [Energized Stone Circle](https://gblaku.github.io/wow-forever-kb/ai/item/9522.md) · Shield Shield · req -
 - [Energy Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/9397.md) · Back Cloth · req 34
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

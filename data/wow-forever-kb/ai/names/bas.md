@@ -22,4 +22,4 @@ Name · slot/type · required level
 - [Bastard Sword](https://gblaku.github.io/wow-forever-kb/ai/item/1194.md) · Two-Hand Two-Handed Sword · req 1
 - [Bastion of Stormwind](https://gblaku.github.io/wow-forever-kb/ai/item/9607.md) · Shield Shield · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

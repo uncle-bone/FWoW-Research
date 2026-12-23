@@ -184,4 +184,4 @@ Name · slot/type · required level
 - [Justicar's Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/250585.md) · Wrist Plate · req 45
 - [Jutebraid Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10654.md) · Hands Cloth · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -80,4 +80,4 @@ Name · slot/type · required level
 - [Sword of Zeal](https://gblaku.github.io/wow-forever-kb/ai/item/6622.md) · Main Hand One-Handed Sword · req 58
 - [Swordfeather Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/281289.md) · Back Cloth · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

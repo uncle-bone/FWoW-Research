@@ -62,4 +62,4 @@ Name · slot/type · required level
 - [Masterwork Target Dummy](https://gblaku.github.io/wow-forever-kb/ai/item/16023.md) · Non-equippable Device · req -
 - [Mastiff Jawbone](https://gblaku.github.io/wow-forever-kb/ai/item/18237.md) · Non-equippable Junk · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

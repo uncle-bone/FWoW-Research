@@ -52,4 +52,4 @@ https://www.wowhead.com/forever/npc=4421
 - [Heart of Agamaggan](https://gblaku.github.io/wow-forever-kb/ai/item/6694.md) · [Wowhead](https://www.wowhead.com/forever/item=6694) (33.3%) Rare, req 31, Shield Shield. +7 Sta, +8 Spi (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

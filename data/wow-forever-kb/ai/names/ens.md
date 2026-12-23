@@ -12,4 +12,4 @@ Name · slot/type · required level
 - [Ensign Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/3070.md) · Back Cloth · req -
 - [Ensorcelled Parchment](https://gblaku.github.io/wow-forever-kb/ai/item/3706.md) · Non-equippable Quest · req 30
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

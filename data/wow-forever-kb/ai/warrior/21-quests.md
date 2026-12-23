@@ -70,4 +70,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Clouded Water Globe** (req 17, new in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=279275) · starts quest 98028 https://www.wowhead.com/forever/quest=98028
 - **Damp Note** (req 17) · [Wowhead](https://www.wowhead.com/forever/item=16790) · starts quest "Allegiance to the Old Gods" (Blackfathom Deeps, level 22, Horde) https://www.wowhead.com/forever/quest=6564
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

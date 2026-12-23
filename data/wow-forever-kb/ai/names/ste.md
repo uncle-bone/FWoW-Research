@@ -53,4 +53,4 @@ Name · slot/type · required level
 - [Sterling Silver Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/250484.md) · Legs Mail · req 21
 - [Sterling Silver Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/250486.md) · Shoulder Mail · req 22
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -35,4 +35,4 @@ Name · slot/type · required level
 - [Demonskin Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/13181.md) · Hands Cloth · req 52
 - [Demonslayer](https://gblaku.github.io/wow-forever-kb/ai/item/13044.md) · Two-Hand Two-Handed Sword · req 52
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

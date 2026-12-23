@@ -128,4 +128,4 @@ Name · slot/type · required level
 - [Zum'rah's Vexing Cane](https://gblaku.github.io/wow-forever-kb/ai/item/18082.md) · Two-Hand Staff · req 42
 - [Zweihander](https://gblaku.github.io/wow-forever-kb/ai/item/2529.md) · Two-Hand Two-Handed Sword · req 41
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

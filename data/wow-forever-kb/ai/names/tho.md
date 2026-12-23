@@ -44,4 +44,4 @@ Name · slot/type · required level
 - [Thoughtblighter](https://gblaku.github.io/wow-forever-kb/ai/item/19967.md) · Ranged Wand · req 60
 - [Thoughtcast Boots](https://gblaku.github.io/wow-forever-kb/ai/item/10578.md) · Feet Cloth · req 33
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

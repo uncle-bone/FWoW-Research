@@ -8,4 +8,4 @@ Name · slot/type · required level
 - [Cobalt Ring](https://gblaku.github.io/wow-forever-kb/ai/item/11984.md) · Finger Miscellaneous · req 24
 - [Cobrahn's Grasp](https://gblaku.github.io/wow-forever-kb/ai/item/6460.md) · Waist Mail · req 19
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

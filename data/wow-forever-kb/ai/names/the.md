@@ -170,4 +170,4 @@ Name · slot/type · required level
 - [Thermaplugg's Safe Combination](https://gblaku.github.io/wow-forever-kb/ai/item/9299.md) · Non-equippable Key · req -
 - [Thermotastic Egg Timer](https://gblaku.github.io/wow-forever-kb/ai/item/9644.md) · Held In Off-hand Miscellaneous · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

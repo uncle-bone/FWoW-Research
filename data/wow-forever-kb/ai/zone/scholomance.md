@@ -206,4 +206,4 @@ https://www.wowhead.com/forever/npc=10508
 - [Iceblade Hacker](https://gblaku.github.io/wow-forever-kb/ai/item/13952.md) · [Wowhead](https://www.wowhead.com/forever/item=13952) (16%) Rare, req 57, Main Hand One-Handed Axe, 40.75 dps (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

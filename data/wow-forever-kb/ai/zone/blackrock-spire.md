@@ -363,4 +363,4 @@ https://www.wowhead.com/forever/npc=16042
 - [Draconian Aegis of the Legion](https://gblaku.github.io/wow-forever-kb/ai/item/22336.md) · [Wowhead](https://www.wowhead.com/forever/item=22336) (25%) Rare, req 58, Shield Shield. +7 Sta (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

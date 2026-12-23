@@ -44,4 +44,4 @@ Blizzard still hides these in Forever, so the stats shown are Classic. Some of t
 - **[The Hungering Cold](https://gblaku.github.io/wow-forever-kb/ai/item/23577.md)** · [Wowhead](https://www.wowhead.com/forever/item=23577) (req 60, Epic, One-Hand One-Handed Sword). +14 Sta. Get: Drop: Kel'Thuzad (lvl 63 boss, Naxxramas (raid), 17.4%)
 - **[Zulian Hacker](https://gblaku.github.io/wow-forever-kb/ai/item/19921.md)** · [Wowhead](https://www.wowhead.com/forever/item=19921) (req 60, Rare, One-Hand One-Handed Axe). Get: Drop: Hakkari Shadow Hunter (lvl 61 elite, Zul'Gurub (raid), 0.08%); Gurubashi Blood Drinker (lvl 60 elite, Zul'Gurub (r
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

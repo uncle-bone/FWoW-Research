@@ -20,4 +20,4 @@ Name · slot/type · required level
 - [Plans: Ornate Mithril Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/7985.md) · Non-equippable Blacksmithing · req -
 - [Plans: Ornate Thorium Handaxe](https://gblaku.github.io/wow-forever-kb/ai/item/12819.md) · Non-equippable Blacksmithing · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

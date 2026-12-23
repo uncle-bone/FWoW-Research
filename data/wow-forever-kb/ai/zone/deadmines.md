@@ -125,4 +125,4 @@ https://www.wowhead.com/forever/npc=639
 - [Blackened Defias Armor](https://gblaku.github.io/wow-forever-kb/ai/item/10399.md) · [Wowhead](https://www.wowhead.com/forever/item=10399) (20%) Rare, req 19, Chest Leather. +3 Agi, +4 Str, +11 Sta (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

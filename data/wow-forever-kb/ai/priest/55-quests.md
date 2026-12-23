@@ -77,4 +77,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Empty Firewater Flask** (req 52) · [Wowhead](https://www.wowhead.com/forever/item=12771) · starts quest "Winterfall Firewater" (Winterspring, level 56, Both) https://www.wowhead.com/forever/quest=5083
 - **Blue-feathered Necklace** (req 52) · [Wowhead](https://www.wowhead.com/forever/item=12558) · starts quest "Guarding Secrets" (Winterspring, level 59, Horde) https://www.wowhead.com/forever/quest=4882
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

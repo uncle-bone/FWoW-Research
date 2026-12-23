@@ -45,4 +45,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Precessive Autocognition Assembly** (req 8, new in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=255155) · starts quest 92910 https://www.wowhead.com/forever/quest=92910
 - **Westfall Deed** (req 8) · [Wowhead](https://www.wowhead.com/forever/item=1972) · starts quest "Furlbrow's Deed" (Westfall, level 9, Alliance) https://www.wowhead.com/forever/quest=184
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

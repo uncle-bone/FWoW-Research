@@ -9,4 +9,4 @@ https://www.wowhead.com/forever/npc=7016
 - [Black Pearl Ring](https://gblaku.github.io/wow-forever-kb/ai/item/6332.md) · [Wowhead](https://www.wowhead.com/forever/item=6332) (35%) Rare, req 17, Finger Miscellaneous. +1 Sta, +1 Int, +6 Spi (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

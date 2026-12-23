@@ -64,4 +64,4 @@ Name · slot/type · required level
 - [First Sigil Fragment](https://gblaku.github.io/wow-forever-kb/ai/item/231843.md) · Non-equippable Other · req 1
 - [Firwillow Wristbands](https://gblaku.github.io/wow-forever-kb/ai/item/10705.md) · Wrist Cloth · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -8,4 +8,4 @@ Name · slot/type · required level
 - [Entrenching Boots](https://gblaku.github.io/wow-forever-kb/ai/item/22270.md) · Feet Plate · req 50
 - [Entwined Opaline Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/7551.md) · Neck Miscellaneous · req 42
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

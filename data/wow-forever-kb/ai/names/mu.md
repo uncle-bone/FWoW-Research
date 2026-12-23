@@ -64,4 +64,4 @@ Name · slot/type · required level
 - [Mutton Chop](https://gblaku.github.io/wow-forever-kb/ai/item/3770.md) · Non-equippable Food & Drink · req 15
 - [Mux's Quality Goods](https://gblaku.github.io/wow-forever-kb/ai/item/22320.md) · Non-equippable Junk · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

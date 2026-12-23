@@ -28,4 +28,4 @@ Picking up or looting one of these starts a quest ("This Item Begins a Quest"). 
 - **Ursangous's Paw** (req 20) · item [Wowhead](https://www.wowhead.com/forever/item=16303) · starts quest "Ursangous's Paw" (Ashenvale, level 24, Horde) https://www.wowhead.com/forever/quest=23. Get: Drop: Ursangous (lvl 25, Ashenvale, 100%)
 - **Tome of Valor** (req 20) · item [Wowhead](https://www.wowhead.com/forever/item=6776) · starts quest "The Tome of Valor" (Paladin, level 20, Alliance) https://www.wowhead.com/forever/quest=1649. Get: Quest: The Tome of Valor (lvl 20, Paladin, Alliance; Paladin only; from Duthorian Rall in Stormwind City); The Tome of Valor (lvl 20, Paladin, Alliance; Paladin
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

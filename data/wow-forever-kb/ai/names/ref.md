@@ -15,4 +15,4 @@ Name · slot/type · required level
 - [Refreshing Spring Water](https://gblaku.github.io/wow-forever-kb/ai/item/159.md) · Non-equippable Food & Drink · req 1
 - [Refunded Ring](https://gblaku.github.io/wow-forever-kb/ai/item/278017.md) · Finger Miscellaneous · req 1
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

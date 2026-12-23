@@ -128,4 +128,4 @@ https://www.wowhead.com/forever/npc=15954
 - [Band of the Inevitable](https://gblaku.github.io/wow-forever-kb/ai/item/23031.md) · [Wowhead](https://www.wowhead.com/forever/item=23031) (14.3%) Epic, req 60, Finger Miscellaneous. +10 Hit, +36 SP
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

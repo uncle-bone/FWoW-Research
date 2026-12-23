@@ -68,4 +68,4 @@
 - [wow_forever.db](https://gblaku.github.io/wow-forever-kb/wow_forever.db): SQLite database
 - Docs and code: https://github.com/gBlaku/wow-forever-kb
 
-Data: WoW Forever client build 1.60.1.71542. Not affiliated with Blizzard Entertainment.
+Data: WoW Forever client build 1.60.1.71619. Not affiliated with Blizzard Entertainment.

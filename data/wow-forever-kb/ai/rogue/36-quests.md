@@ -66,4 +66,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Cortello's Riddle** (req 35) · [Wowhead](https://www.wowhead.com/forever/item=4056) · starts quest "Cortello's Riddle" (Stranglethorn Vale, level 43, Both) https://www.wowhead.com/forever/quest=624
 - **Monogrammed Sash** (req 35) · [Wowhead](https://www.wowhead.com/forever/item=3985) · starts quest "The Monogrammed Sash" (Stranglethorn Vale, level 50, Both) https://www.wowhead.com/forever/quest=8552
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -159,4 +159,4 @@ Name · slot/type · required level
 - [Artorius's Head](https://gblaku.github.io/wow-forever-kb/ai/item/18955.md) · Non-equippable Quest · req -
 - [Arugal's Gold Coin](https://gblaku.github.io/wow-forever-kb/ai/item/286283.md) · Non-equippable Junk · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -78,4 +78,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Blood Red Key** (req 49) · [Wowhead](https://www.wowhead.com/forever/item=13140) · starts quest "A Strange Red Key" (Felwood, level 55, Both) https://www.wowhead.com/forever/quest=5202
 - **Flute of Xavaric** (req 49) · [Wowhead](https://www.wowhead.com/forever/item=11668) · starts quest "Flute of Xavaric" (Felwood, level 54, Alliance) https://www.wowhead.com/forever/quest=939
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

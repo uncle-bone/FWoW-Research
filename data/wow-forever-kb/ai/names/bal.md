@@ -14,4 +14,4 @@ Name · slot/type · required level
 - [Balmy Brew](https://gblaku.github.io/wow-forever-kb/ai/item/213528.md) · Non-equippable Junk · req 1
 - [Balnir Snapdragons](https://gblaku.github.io/wow-forever-kb/ai/item/7227.md) · Non-equippable Other · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

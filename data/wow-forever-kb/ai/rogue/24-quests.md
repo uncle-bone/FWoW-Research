@@ -76,4 +76,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Note Scrap** (req 20, new in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=271343) · starts quest 95884 https://www.wowhead.com/forever/quest=95884
 - **Sharptalon's Claw** (req 20) · [Wowhead](https://www.wowhead.com/forever/item=16305) · starts quest "Sharptalon's Claw" (Ashenvale, level 30, Horde) https://www.wowhead.com/forever/quest=2
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

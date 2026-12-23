@@ -75,4 +75,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Glowing Shard** (req 15) · [Wowhead](https://www.wowhead.com/forever/item=10441) · starts quest "The Glowing Shard" (Wailing Caverns, level 26, Both) https://www.wowhead.com/forever/quest=6981
 - **Glowing Shadowhide Pendant** (req 15) · [Wowhead](https://www.wowhead.com/forever/item=1962) · starts quest "Theocritus' Retrieval" (Redridge Mountains, level 23, Alliance) https://www.wowhead.com/forever/quest=178
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

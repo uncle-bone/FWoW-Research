@@ -51,4 +51,4 @@ Name · slot/type · required level
 - [Bitter Baitling](https://gblaku.github.io/wow-forever-kb/ai/item/276275.md) · Non-equippable Pet · req 1
 - [Biznicks 247x128 Accurascope](https://gblaku.github.io/wow-forever-kb/ai/item/18283.md) · Non-equippable Device · req 50
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

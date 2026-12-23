@@ -16,4 +16,4 @@ Name · slot/type · required level
 - [Tyrant's Legplates](https://gblaku.github.io/wow-forever-kb/ai/item/14840.md) · Legs Plate · req 42
 - [Tyrant's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/14842.md) · Shield Shield · req 43
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

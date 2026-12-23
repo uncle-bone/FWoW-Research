@@ -84,4 +84,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Partially Digested Collar** (req 35, new in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=259461) · starts quest 93568 https://www.wowhead.com/forever/quest=93568
 - **Torn Mystical Scroll** (req 35, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=217161) · starts quest 95385 https://www.wowhead.com/forever/quest=95385
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

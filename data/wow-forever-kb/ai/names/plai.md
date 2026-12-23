@@ -19,4 +19,4 @@ Name · slot/type · required level
 - [Plainstrider Scale](https://gblaku.github.io/wow-forever-kb/ai/item/4806.md) · Non-equippable Quest · req -
 - [Plainstrider Talon](https://gblaku.github.io/wow-forever-kb/ai/item/4759.md) · Non-equippable Quest · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

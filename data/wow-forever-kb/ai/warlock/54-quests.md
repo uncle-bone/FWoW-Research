@@ -79,4 +79,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Enchanted Thorium Platemail** (req 50) · [Wowhead](https://www.wowhead.com/forever/item=18771) · starts quest "Enchanted Thorium Platemail: Volume III" (Blacksmithing, level 60, Both) https://www.wowhead.com/forever/quest=7651
 - **Enchanted Thorium Platemail** (req 50) · [Wowhead](https://www.wowhead.com/forever/item=18770) · starts quest "Enchanted Thorium Platemail: Volume II" (Blacksmithing, level 60, Both) https://www.wowhead.com/forever/quest=7650
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

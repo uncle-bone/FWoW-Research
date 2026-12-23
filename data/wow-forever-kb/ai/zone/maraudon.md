@@ -73,4 +73,4 @@ https://www.wowhead.com/forever/npc=12201
 - [Blade of Eternal Darkness](https://gblaku.github.io/wow-forever-kb/ai/item/17780.md) · [Wowhead](https://www.wowhead.com/forever/item=17780) (1%) Epic, req 49, Main Hand Dagger, 39.33 dps (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -26,4 +26,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Ukor's Lost Pack** (req 5, new in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=275722) · starts quest 96876 https://www.wowhead.com/forever/quest=96876
 - **Moss-twined Heart** (req 5) · [Wowhead](https://www.wowhead.com/forever/item=5179) · starts quest "The Moss-twined Heart" (Teldrassil, level 12, Alliance) https://www.wowhead.com/forever/quest=927
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

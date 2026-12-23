@@ -84,4 +84,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Befouled Water Globe** (req 23) · [Wowhead](https://www.wowhead.com/forever/item=16408) · starts quest "The Befouled Element" (Ashenvale, level 27, Horde) https://www.wowhead.com/forever/quest=1918
 - **Assassination Note** (req 23) · [Wowhead](https://www.wowhead.com/forever/item=12564) · starts quest "Assassination Plot" (Thousand Needles, level 28, Horde) https://www.wowhead.com/forever/quest=4881
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

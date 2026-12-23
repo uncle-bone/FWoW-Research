@@ -148,4 +148,4 @@ https://www.wowhead.com/forever/npc=15311
 - [Gloves of the Redeemed Prophecy](https://gblaku.github.io/wow-forever-kb/ai/item/21889.md) · [Wowhead](https://www.wowhead.com/forever/item=21889) (1.76%) Epic, req 60, Hands Plate. +12 Str, +20 Sta, +20 Int (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

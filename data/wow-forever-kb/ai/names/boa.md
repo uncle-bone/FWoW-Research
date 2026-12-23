@@ -9,4 +9,4 @@ Name · slot/type · required level
 - [Boar Intestines](https://gblaku.github.io/wow-forever-kb/ai/item/3172.md) · Non-equippable Cooking · req -
 - [Boar Ribs](https://gblaku.github.io/wow-forever-kb/ai/item/2677.md) · Non-equippable Cooking · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

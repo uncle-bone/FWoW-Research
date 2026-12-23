@@ -9,4 +9,4 @@ Name · slot/type · required level
 - [Taut Dragonhide Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/19390.md) · Hands Leather · req 60
 - [Taut Dragonhide Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/19389.md) · Shoulder Leather · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

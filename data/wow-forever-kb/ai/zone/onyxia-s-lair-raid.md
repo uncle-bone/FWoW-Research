@@ -17,4 +17,4 @@ https://www.wowhead.com/forever/npc=10184
 - [Sapphiron Drape](https://gblaku.github.io/wow-forever-kb/ai/item/17078.md) · [Wowhead](https://www.wowhead.com/forever/item=17078) (25%) Epic, req 60, Back Cloth. +10 Sta, +17 Int, +6 Frost res, +6 Arcane res (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

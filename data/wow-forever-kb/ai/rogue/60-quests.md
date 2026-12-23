@@ -84,4 +84,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Book of Deathstones: Rod of Necromancy** (req 60) · [Wowhead](https://www.wowhead.com/forever/item=191608) · starts quest 66289 https://www.wowhead.com/forever/quest=66289
 - **Book of Deathstones: Orb of Corruption** (req 60) · [Wowhead](https://www.wowhead.com/forever/item=191606) · starts quest 66287 https://www.wowhead.com/forever/quest=66287
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

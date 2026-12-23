@@ -8,4 +8,4 @@ Name · slot/type · required level
 - [Axe of the Ebon Drake](https://gblaku.github.io/wow-forever-kb/ai/item/10744.md) · Main Hand One-Handed Axe · req -
 - [Axe of the Enforcer](https://gblaku.github.io/wow-forever-kb/ai/item/1454.md) · One-Hand One-Handed Axe · req 22
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

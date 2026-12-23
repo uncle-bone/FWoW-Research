@@ -14,4 +14,4 @@ Name · slot/type · required level
 - [Plans: Whitesoul Helm](https://gblaku.github.io/wow-forever-kb/ai/item/12711.md) · Non-equippable Blacksmithing · req -
 - [Plans: Wicked Mithril Blade](https://gblaku.github.io/wow-forever-kb/ai/item/8029.md) · Non-equippable Blacksmithing · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

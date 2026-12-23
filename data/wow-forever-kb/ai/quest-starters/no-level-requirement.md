@@ -57,4 +57,4 @@ Picking up or looting one of these starts a quest ("This Item Begins a Quest"). 
 - **Aged Envelope** (req 1) · item [Wowhead](https://www.wowhead.com/forever/item=4881) · starts quest "The Admiral's Orders" (Durotar, level 7, Horde) https://www.wowhead.com/forever/quest=830. Get: Chest/object: Benedict's Chest (100%)
 - **Dirt-stained Map** (req 1) · item [Wowhead](https://www.wowhead.com/forever/item=4851) · starts quest "Attack on Camp Narache" (Red Cloud Mesa, level 4, Horde) https://www.wowhead.com/forever/quest=781. Get: Chest/object: Dirt-stained Map (100%)
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

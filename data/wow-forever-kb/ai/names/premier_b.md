@@ -11,4 +11,4 @@ Name · slot/type · required level
 - [Premier Beasthide Shroud](https://gblaku.github.io/wow-forever-kb/ai/item/272733.md) · Head Leather · req 55
 - [Premier Beasthide Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/272730.md) · Chest Leather · req 55
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

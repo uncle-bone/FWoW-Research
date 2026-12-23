@@ -53,4 +53,4 @@ Name · slot/type · required level
 - [Serrated Petal](https://gblaku.github.io/wow-forever-kb/ai/item/18223.md) · Non-equippable Junk · req -
 - [Servomechanic Sledgehammer](https://gblaku.github.io/wow-forever-kb/ai/item/4548.md) · Two-Hand Two-Handed Mace · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

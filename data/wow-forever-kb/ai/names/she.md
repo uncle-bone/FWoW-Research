@@ -43,4 +43,4 @@ Name · slot/type · required level
 - [Shepherd's Girdle](https://gblaku.github.io/wow-forever-kb/ai/item/3753.md) · Waist Leather · req -
 - [Shepherd's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/3754.md) · Hands Leather · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

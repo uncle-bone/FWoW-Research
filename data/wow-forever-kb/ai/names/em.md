@@ -140,4 +140,4 @@ Name · slot/type · required level
 - [Empyrean Shoes](https://gblaku.github.io/wow-forever-kb/ai/item/263406.md) · Feet Cloth · req -
 - [Empyrean Treads](https://gblaku.github.io/wow-forever-kb/ai/item/273875.md) · Feet Leather · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

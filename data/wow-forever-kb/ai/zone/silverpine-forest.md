@@ -31,4 +31,4 @@ https://www.wowhead.com/forever/npc=1948
 - [Flesh Carver](https://gblaku.github.io/wow-forever-kb/ai/item/4445.md) · [Wowhead](https://www.wowhead.com/forever/item=4445) (25%) Uncommon, req 18, Main Hand One-Handed Axe, 11.52 dps. +2 Agi, +2 Sta (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

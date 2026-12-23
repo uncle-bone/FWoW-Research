@@ -14,4 +14,4 @@ Name · slot/type · required level
 - [Dervish Spaulders](https://gblaku.github.io/wow-forever-kb/ai/item/7415.md) · Shoulder Leather · req 24
 - [Dervish Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/6603.md) · Chest Leather · req 25
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

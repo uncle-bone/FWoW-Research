@@ -70,4 +70,4 @@ Name · slot/type · required level
 - [Cutty's Note](https://gblaku.github.io/wow-forever-kb/ai/item/203723.md) · Non-equippable Junk · req 1
 - [Cutty's Rune](https://gblaku.github.io/wow-forever-kb/ai/item/203726.md) · Non-equippable Other · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

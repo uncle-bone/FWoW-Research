@@ -137,4 +137,4 @@ Name · slot/type · required level
 - [Flutterfly Swatter](https://gblaku.github.io/wow-forever-kb/ai/item/263329.md) · One-Hand One-Handed Mace · req -
 - [Flying Tiger Goggles](https://gblaku.github.io/wow-forever-kb/ai/item/4368.md) · Head Cloth · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

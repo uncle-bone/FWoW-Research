@@ -51,4 +51,4 @@ https://www.wowhead.com/forever/npc=1493
 - [Monogrammed Sash](https://gblaku.github.io/wow-forever-kb/ai/item/3985.md) · [Wowhead](https://www.wowhead.com/forever/item=3985) (86.5%) Uncommon, req 35, Waist Cloth. +5 Sta, +10 Int (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

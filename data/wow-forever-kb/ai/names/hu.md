@@ -76,4 +76,4 @@ Name · slot/type · required level
 - [Husk of Naraxis](https://gblaku.github.io/wow-forever-kb/ai/item/4448.md) · Chest Mail · req 22
 - [Husk of Nerub'enkan](https://gblaku.github.io/wow-forever-kb/ai/item/13529.md) · Shield Shield · req 56
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -8,4 +8,4 @@ Name · slot/type · required level
 - [Osseous Agitator](https://gblaku.github.io/wow-forever-kb/ai/item/13357.md) · Non-equippable Quest · req -
 - [Ossirian's Binding](https://gblaku.github.io/wow-forever-kb/ai/item/21463.md) · Waist Mail · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

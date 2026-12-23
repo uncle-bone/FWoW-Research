@@ -84,4 +84,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Nightmare Incursions: Hinterlands Mission XVII** (req 47, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=220033) · starts quest 81851 https://www.wowhead.com/forever/quest=81851
 - **Nightmare Incursions: Hinterlands Mission XVI** (req 47, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=220032) · starts quest 81850 https://www.wowhead.com/forever/quest=81850
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

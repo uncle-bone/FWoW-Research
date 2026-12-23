@@ -63,4 +63,4 @@ Name · slot/type · required level
 - [Bonesnapper](https://gblaku.github.io/wow-forever-kb/ai/item/13027.md) · Main Hand One-Handed Mace · req 48
 - [Bonespike Shoulder](https://gblaku.github.io/wow-forever-kb/ai/item/12588.md) · Shoulder Mail · req 58
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

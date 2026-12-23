@@ -24,4 +24,4 @@ Name · slot/type · required level
 - [Brewer's Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/10637.md) · Hands Cloth · req -
 - [Brewing Rod](https://gblaku.github.io/wow-forever-kb/ai/item/3738.md) · Two-Hand Staff · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

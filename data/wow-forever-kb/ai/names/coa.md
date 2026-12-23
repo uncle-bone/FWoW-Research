@@ -18,4 +18,4 @@ Name · slot/type · required level
 - [Coarse Weightstone](https://gblaku.github.io/wow-forever-kb/ai/item/3240.md) · Non-equippable Other · req 5
 - [Coated Cerulean Vial](https://gblaku.github.io/wow-forever-kb/ai/item/17693.md) · Non-equippable Quest · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

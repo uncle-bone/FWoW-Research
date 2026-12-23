@@ -15,4 +15,4 @@ Name · slot/type · required level
 - [Tactical Task Briefing VIII](https://gblaku.github.io/wow-forever-kb/ai/item/21167.md) · Non-equippable Quest · req 60
 - [Tactical Task Briefing X](https://gblaku.github.io/wow-forever-kb/ai/item/20943.md) · Non-equippable Quest · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

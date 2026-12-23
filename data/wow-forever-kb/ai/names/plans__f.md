@@ -11,4 +11,4 @@ Name · slot/type · required level
 - [Plans: Frost Tiger Blade](https://gblaku.github.io/wow-forever-kb/ai/item/3868.md) · Non-equippable Blacksmithing · req -
 - [Plans: Frostguard](https://gblaku.github.io/wow-forever-kb/ai/item/12836.md) · Non-equippable Blacksmithing · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

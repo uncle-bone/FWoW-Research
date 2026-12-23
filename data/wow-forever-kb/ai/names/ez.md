@@ -21,4 +21,4 @@ Name · slot/type · required level
 - [Ezra Grimm's Advertisement](https://gblaku.github.io/wow-forever-kb/ai/item/13364.md) · Non-equippable Junk · req -
 - [Ezra Grimm's Postbox Key](https://gblaku.github.io/wow-forever-kb/ai/item/13307.md) · Non-equippable Key · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

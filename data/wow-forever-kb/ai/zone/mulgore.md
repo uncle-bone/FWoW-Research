@@ -13,4 +13,4 @@ https://www.wowhead.com/forever/npc=5807
 - [Lionfur Armor](https://gblaku.github.io/wow-forever-kb/ai/item/17922.md) · [Wowhead](https://www.wowhead.com/forever/item=17922) (100%) Uncommon, req 5, Chest Leather. +1 Int (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

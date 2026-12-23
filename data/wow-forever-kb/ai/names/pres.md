@@ -10,4 +10,4 @@ Name · slot/type · required level
 - [Pressed Felt Robe](https://gblaku.github.io/wow-forever-kb/ai/item/1997.md) · Chest Cloth · req 29
 - [Prestor's Talisman of Connivery](https://gblaku.github.io/wow-forever-kb/ai/item/19377.md) · Neck Miscellaneous · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

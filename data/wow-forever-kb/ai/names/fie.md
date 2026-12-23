@@ -68,4 +68,4 @@ Name · slot/type · required level
 - [Fiery Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254085.md) · Waist Cloth · req 47
 - [Fiery War Axe](https://gblaku.github.io/wow-forever-kb/ai/item/870.md) · Two-Hand Two-Handed Axe · req 35
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

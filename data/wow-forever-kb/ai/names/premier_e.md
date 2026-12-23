@@ -11,4 +11,4 @@ Name · slot/type · required level
 - [Premier Emboldened Shoulder Seal](https://gblaku.github.io/wow-forever-kb/ai/item/275229.md) · Non-equippable Miscellaneous · req 60
 - [Premier Emboldened Wrist Seal](https://gblaku.github.io/wow-forever-kb/ai/item/275240.md) · Non-equippable Miscellaneous · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -42,4 +42,4 @@ Name · slot/type · required level
 - [Crown of Tyranny](https://gblaku.github.io/wow-forever-kb/ai/item/13359.md) · Head Mail · req 58
 - [Crown of Will](https://gblaku.github.io/wow-forever-kb/ai/item/3554.md) · Non-equippable Quest · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

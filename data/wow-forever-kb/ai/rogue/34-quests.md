@@ -57,4 +57,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Ensorcelled Parchment** (req 30) · [Wowhead](https://www.wowhead.com/forever/item=3706) · starts quest "The Ensorcelled Parchment" (Alterac Mountains, level 40, Alliance) https://www.wowhead.com/forever/quest=551
 - **Assassin's Contract** (req 30) · [Wowhead](https://www.wowhead.com/forever/item=3668) · starts quest "Assassin's Contract" (Alterac Mountains, level 38, Alliance) https://www.wowhead.com/forever/quest=522
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

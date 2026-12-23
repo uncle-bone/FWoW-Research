@@ -9,4 +9,4 @@ https://www.wowhead.com/forever/npc=14461
 - [Baron Charr's Sceptre](https://gblaku.github.io/wow-forever-kb/ai/item/18671.md) · [Wowhead](https://www.wowhead.com/forever/item=18671) (21.5%) Rare, req 54, Main Hand One-Handed Mace, 38.85 dps. +5 Str (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

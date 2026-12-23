@@ -19,4 +19,4 @@ Name · slot/type · required level
 - [Dentrium Power Stone](https://gblaku.github.io/wow-forever-kb/ai/item/8009.md) · Non-equippable Quest · req -
 - [Denwatcher's Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/18494.md) · Shoulder Mail · req 55
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

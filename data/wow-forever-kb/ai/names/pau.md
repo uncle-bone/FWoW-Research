@@ -12,4 +12,4 @@ Name · slot/type · required level
 - [Pauldrons of Vindication](https://gblaku.github.io/wow-forever-kb/ai/item/277236.md) · Shoulder Plate · req -
 - [Pauldrons of Wrath](https://gblaku.github.io/wow-forever-kb/ai/item/16961.md) · Shoulder Plate · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

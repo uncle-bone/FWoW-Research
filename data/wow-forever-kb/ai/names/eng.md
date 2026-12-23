@@ -26,4 +26,4 @@ Name · slot/type · required level
 - [Engraved Silver Ring](https://gblaku.github.io/wow-forever-kb/ai/item/210251.md) · Finger Miscellaneous · req 1
 - [Engraved Wall](https://gblaku.github.io/wow-forever-kb/ai/item/10363.md) · Shield Shield · req 55
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

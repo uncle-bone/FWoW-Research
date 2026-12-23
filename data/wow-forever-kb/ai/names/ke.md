@@ -45,4 +45,4 @@ Name · slot/type · required level
 - [Kezan's Taint](https://gblaku.github.io/wow-forever-kb/ai/item/19604.md) · Neck Miscellaneous · req -
 - [Kezan's Unstoppable Taint](https://gblaku.github.io/wow-forever-kb/ai/item/19605.md) · Neck Miscellaneous · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

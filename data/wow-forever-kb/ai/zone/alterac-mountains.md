@@ -26,4 +26,4 @@ https://www.wowhead.com/forever/npc=2453
 - [Black Ogre Kickers](https://gblaku.github.io/wow-forever-kb/ai/item/1678.md) · [Wowhead](https://www.wowhead.com/forever/item=1678) (25%) Rare, req 32, Feet Mail. +6 Str, +13 Sta (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

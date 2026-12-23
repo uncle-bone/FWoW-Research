@@ -79,4 +79,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Nightmare Incursions: Ashenvale Mission XI** (req 37, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=220009) · starts quest 81778 https://www.wowhead.com/forever/quest=81778
 - **Nightmare Incursions: Ashenvale Mission X** (req 37, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=220008) · starts quest 81777 https://www.wowhead.com/forever/quest=81777
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

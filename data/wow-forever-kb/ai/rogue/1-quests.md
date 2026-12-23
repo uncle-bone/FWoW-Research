@@ -34,4 +34,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Mysterious 'Darnassian' Scroll** (req 1, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=227796) · starts quest 95560 https://www.wowhead.com/forever/quest=95560
 - **Busted Gizmo** (req 1, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=226526) · starts quest 96524 https://www.wowhead.com/forever/quest=96524
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

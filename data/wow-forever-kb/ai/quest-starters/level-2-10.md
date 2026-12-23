@@ -34,4 +34,4 @@ Picking up or looting one of these starts a quest ("This Item Begins a Quest"). 
 - **Hoof of Lakota'mani** (req 10) · item [Wowhead](https://www.wowhead.com/forever/item=5099) · starts quest "Lakota'mani" (The Barrens, level 22, Horde) https://www.wowhead.com/forever/quest=883. Get: Drop: Lakota'mani (lvl 22, The Barrens, 100%)
 - **Captain Sander's Treasure Map** (req 10) · item [Wowhead](https://www.wowhead.com/forever/item=1357) · starts quest "Captain Sander's Hidden Treasure" (Westfall, level 16, Both) https://www.wowhead.com/forever/quest=136. "The waterlogged parchment is about to disintegrate.". Get: Drop: Murloc Coastrunner (lvl 12-13, Westfall, 0.75%); Murloc Tidehunter (lvl 18-19, Westfall, 0.75%); Murloc Warrior (lvl 15-16, Westfall, 0.75%); Old Murk-Eye
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

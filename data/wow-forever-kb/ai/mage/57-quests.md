@@ -77,4 +77,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Garona: A Study on Stealth and Treachery** (req 54) · [Wowhead](https://www.wowhead.com/forever/item=18356) · starts quest "Garona: A Study on Stealth and Treachery" (Dire Maul, level 60, Both) https://www.wowhead.com/forever/quest=7498
 - **Encrusted Crystal Fragment** (req 54) · [Wowhead](https://www.wowhead.com/forever/item=17409) · starts quest 1155 https://www.wowhead.com/forever/quest=1155
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

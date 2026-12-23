@@ -13,4 +13,4 @@ https://www.wowhead.com/forever/npc=14448
 - [Living Cowl](https://gblaku.github.io/wow-forever-kb/ai/item/5608.md) · [Wowhead](https://www.wowhead.com/forever/item=5608) (1.5%) Uncommon, req 35, Head Cloth. +11 Sta, +10 Spi (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -67,4 +67,4 @@ https://www.wowhead.com/forever/npc=4275
 - [Belt of Arugal](https://gblaku.github.io/wow-forever-kb/ai/item/6392.md) · [Wowhead](https://www.wowhead.com/forever/item=6392) (33.3%) Rare, req 24, Waist Cloth. +2 Agi, +10 Int, +3 Spi (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

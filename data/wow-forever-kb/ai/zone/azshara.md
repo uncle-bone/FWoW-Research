@@ -28,4 +28,4 @@ https://www.wowhead.com/forever/npc=6109
 - [Puissant Cape](https://gblaku.github.io/wow-forever-kb/ai/item/18541.md) · [Wowhead](https://www.wowhead.com/forever/item=18541) (19%) Epic, req 60, Back Cloth. +12 Sta (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -73,4 +73,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Grime-Encrusted Ring** (req 28) · [Wowhead](https://www.wowhead.com/forever/item=9326) · starts quest "Grime-Encrusted Ring" (Gnomeregan, level 34, Both) https://www.wowhead.com/forever/quest=2945
 - **Cracked Silithid Carapace** (req 28) · [Wowhead](https://www.wowhead.com/forever/item=5877) · starts quest "Parts of the Swarm" (Thousand Needles, level 35, Horde) https://www.wowhead.com/forever/quest=1148
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

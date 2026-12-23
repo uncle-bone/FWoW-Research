@@ -73,4 +73,4 @@ Name · slot/type · required level
 - [Banshee Finger](https://gblaku.github.io/wow-forever-kb/ai/item/13534.md) · Ranged Wand · req 55
 - [Banshee's Touch](https://gblaku.github.io/wow-forever-kb/ai/item/13539.md) · Hands Plate · req 55
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

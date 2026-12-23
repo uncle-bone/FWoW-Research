@@ -233,4 +233,4 @@ Name · slot/type · required level
 - [Dazzling Longsword](https://gblaku.github.io/wow-forever-kb/ai/item/869.md) · Main Hand One-Handed Sword · req 36
 - [Dazzling Mithril Rapier](https://gblaku.github.io/wow-forever-kb/ai/item/7944.md) · One-Hand One-Handed Sword · req 43
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

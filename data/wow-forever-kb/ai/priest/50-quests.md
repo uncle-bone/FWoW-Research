@@ -81,4 +81,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Nightmare Incursions: Feralas Mission XV** (req 47, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=220049) · starts quest 81871 https://www.wowhead.com/forever/quest=81871
 - **Nightmare Incursions: Feralas Mission XIV** (req 47, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=220048) · starts quest 81870 https://www.wowhead.com/forever/quest=81870
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

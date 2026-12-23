@@ -20,4 +20,4 @@ Name · slot/type · required level
 - [Opulent Scepter](https://gblaku.github.io/wow-forever-kb/ai/item/15984.md) · Held In Off-hand Miscellaneous · req 51
 - [Opulent Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/14287.md) · Chest Cloth · req 51
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

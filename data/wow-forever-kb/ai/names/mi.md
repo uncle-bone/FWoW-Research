@@ -179,4 +179,4 @@ Name · slot/type · required level
 - [Mixed Berries](https://gblaku.github.io/wow-forever-kb/ai/item/11415.md) · Non-equippable Food & Drink · req 45
 - [Mixologist's Tunic](https://gblaku.github.io/wow-forever-kb/ai/item/12793.md) · Chest Leather · req 50
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

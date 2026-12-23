@@ -118,4 +118,4 @@ Picking up or looting one of these starts a quest ("This Item Begins a Quest"). 
 - **Head of Onyxia** (req 60) · item [Wowhead](https://www.wowhead.com/forever/item=18422) · starts quest "Victory for the Horde" (Orgrimmar, level 60, Horde) https://www.wowhead.com/forever/quest=7490. "The head of the Black Dragonflight's Brood Mother.". Get: Drop: Onyxia (lvl 63 boss, Onyxia's Lair (raid), 100%)
 - **Nostro's Compendium of Dragon Slaying** (req 60) · item [Wowhead](https://www.wowhead.com/forever/item=18401) · starts quest "Foror's Compendium" (Dire Maul, level 60, Both) https://www.wowhead.com/forever/quest=7507. "Several pages are blank.". Get: World drop: 15 creatures, lvl 56-62, up to 0.4% each | Chest/object: A Dusty Tome (Dire Maul, 0.2%)
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

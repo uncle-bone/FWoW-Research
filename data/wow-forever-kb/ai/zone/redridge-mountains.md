@@ -152,4 +152,4 @@ https://www.wowhead.com/forever/npc=584
 - [Kazon's Maul](https://gblaku.github.io/wow-forever-kb/ai/item/2058.md) · [Wowhead](https://www.wowhead.com/forever/item=2058) (25%) Uncommon, req 22, Two-Hand Two-Handed Mace, 18.24 dps. +8 Str, +4 Sta (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

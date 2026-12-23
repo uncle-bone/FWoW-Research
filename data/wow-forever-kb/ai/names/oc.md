@@ -7,4 +7,4 @@ Name · slot/type · required level
 - [Ocean's Breeze](https://gblaku.github.io/wow-forever-kb/ai/item/18399.md) · Finger Miscellaneous · req -
 - [Ochre Skeletal Warhorse](https://gblaku.github.io/wow-forever-kb/ai/item/274799.md) · Non-equippable Mount · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

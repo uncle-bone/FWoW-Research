@@ -15,4 +15,4 @@ Name · slot/type · required level
 - [Packet of Tharlendris Seeds](https://gblaku.github.io/wow-forever-kb/ai/item/11022.md) · Non-equippable Quest · req -
 - [Packmule Treat](https://gblaku.github.io/wow-forever-kb/ai/item/284664.md) · Non-equippable Pet · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

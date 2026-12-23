@@ -14,4 +14,4 @@ Pick the next letters:
 - [FORS (6 items)](https://gblaku.github.io/wow-forever-kb/ai/names/fors.md)
 - [FORT (11 items)](https://gblaku.github.io/wow-forever-kb/ai/names/fort.md)
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

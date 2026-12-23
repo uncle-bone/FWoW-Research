@@ -36,4 +36,4 @@ https://www.wowhead.com/forever/npc=14887
 - [Staff of Rampant Growth](https://gblaku.github.io/wow-forever-kb/ai/item/20581.md) · [Wowhead](https://www.wowhead.com/forever/item=20581) (11.1%) Epic, req 60, Two-Hand Staff, 68.27 dps. +12 Sta, +16 Int, +20 Nature res (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

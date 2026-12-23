@@ -16,4 +16,4 @@ Name · slot/type · required level
 - [Platemail Helm](https://gblaku.github.io/wow-forever-kb/ai/item/8092.md) · Head Plate · req 45
 - [Platemail Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/8093.md) · Legs Plate · req 45
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

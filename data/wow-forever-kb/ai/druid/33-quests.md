@@ -69,4 +69,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Noboru's Cudgel** (req 29) · [Wowhead](https://www.wowhead.com/forever/item=6196) · starts quest "Noboru the Cudgel" (Swamp of Sorrows, level 39, Both) https://www.wowhead.com/forever/quest=1392
 - **Henrig Lonebrow's Journal** (req 29) · [Wowhead](https://www.wowhead.com/forever/item=5791) · starts quest "Lonebrow's Journal" (Thousand Needles, level 34, Alliance) https://www.wowhead.com/forever/quest=1100
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

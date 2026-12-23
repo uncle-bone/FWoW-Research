@@ -31,4 +31,4 @@ Name · slot/type · required level
 - [Ysida's Locket](https://gblaku.github.io/wow-forever-kb/ai/item/22139.md) · Non-equippable Quest · req -
 - [Ysida's Satchel](https://gblaku.github.io/wow-forever-kb/ai/item/22137.md) · Non-equippable Junk · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -42,4 +42,4 @@ https://www.wowhead.com/forever/npc=4829
 - [Moss Cinch](https://gblaku.github.io/wow-forever-kb/ai/item/6911.md) · [Wowhead](https://www.wowhead.com/forever/item=6911) (33.3%) Rare, req 26, Waist Leather. +5 Sta, +11 Int (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

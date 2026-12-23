@@ -47,4 +47,4 @@ Picking up or looting one of these starts a quest ("This Item Begins a Quest"). 
 - **Ensorcelled Parchment** (req 30) · item [Wowhead](https://www.wowhead.com/forever/item=3706) · starts quest "The Ensorcelled Parchment" (Alterac Mountains, level 40, Alliance) https://www.wowhead.com/forever/quest=551. "Its letters are enshrouded in magic.". Get: Chest/object: Worn Wooden Chest (100%)
 - **Assassin's Contract** (req 30) · item [Wowhead](https://www.wowhead.com/forever/item=3668) · starts quest "Assassin's Contract" (Alterac Mountains, level 38, Alliance) https://www.wowhead.com/forever/quest=522. Get: Drop: Shadowy Assassin (lvl 37-38, 100%)
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

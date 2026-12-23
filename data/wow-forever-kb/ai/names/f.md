@@ -10,4 +10,4 @@ Pick the next letters:
 - [FR (158 items)](https://gblaku.github.io/wow-forever-kb/ai/names/fr.md)
 - [FU (28 items)](https://gblaku.github.io/wow-forever-kb/ai/names/fu.md)
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

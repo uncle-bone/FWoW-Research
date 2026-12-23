@@ -99,4 +99,4 @@ Name · slot/type · required level
 - [Seaweed](https://gblaku.github.io/wow-forever-kb/ai/item/5569.md) · Non-equippable Junk · req -
 - [Seawolf Gloves](https://gblaku.github.io/wow-forever-kb/ai/item/4509.md) · Hands Leather · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

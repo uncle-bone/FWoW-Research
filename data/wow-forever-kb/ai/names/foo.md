@@ -12,4 +12,4 @@ Name · slot/type · required level
 - [Footpads of the Fang](https://gblaku.github.io/wow-forever-kb/ai/item/10411.md) · Feet Leather · req 18
 - [Footwraps of the Oracle](https://gblaku.github.io/wow-forever-kb/ai/item/21349.md) · Feet Cloth · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -31,4 +31,4 @@ Name · slot/type · required level
 - [Cresting Charm](https://gblaku.github.io/wow-forever-kb/ai/item/4481.md) · Non-equippable Other · req 25
 - [Cresting Key](https://gblaku.github.io/wow-forever-kb/ai/item/4484.md) · Non-equippable Key · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

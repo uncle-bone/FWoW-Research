@@ -133,4 +133,4 @@ Name · slot/type · required level
 - [Uther's Tribute](https://gblaku.github.io/wow-forever-kb/ai/item/19850.md) · Non-equippable Quest · req -
 - [Uthil's Cudgel](https://gblaku.github.io/wow-forever-kb/ai/item/270048.md) · One-Hand One-Handed Mace · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

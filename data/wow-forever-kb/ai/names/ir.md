@@ -92,4 +92,4 @@ Name · slot/type · required level
 - [Ironwrought Bracers](https://gblaku.github.io/wow-forever-kb/ai/item/6177.md) · Wrist Mail · req -
 - [Irradiated Leather Scraps](https://gblaku.github.io/wow-forever-kb/ai/item/213370.md) · Non-equippable Leather · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

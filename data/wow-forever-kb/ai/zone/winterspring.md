@@ -19,4 +19,4 @@ https://www.wowhead.com/forever/npc=14457
 - [Tempestria's Frozen Necklace](https://gblaku.github.io/wow-forever-kb/ai/item/18678.md) · [Wowhead](https://www.wowhead.com/forever/item=18678) (30%) Rare, req 56, Neck Miscellaneous. +8 Sta, +5 Int, +15 Frost res (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

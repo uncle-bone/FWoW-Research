@@ -86,4 +86,4 @@ Name · slot/type · required level
 - [Redstone Basilisk Scale](https://gblaku.github.io/wow-forever-kb/ai/item/280181.md) · Non-equippable Quest · req -
 - [Redstone Boots](https://gblaku.github.io/wow-forever-kb/ai/item/281317.md) · Feet Plate · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -29,4 +29,4 @@ Name · slot/type · required level
 - [Ethereal Mist Cape](https://gblaku.github.io/wow-forever-kb/ai/item/11873.md) · Back Cloth · req -
 - [Ethereal Talisman](https://gblaku.github.io/wow-forever-kb/ai/item/4430.md) · Neck Miscellaneous · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

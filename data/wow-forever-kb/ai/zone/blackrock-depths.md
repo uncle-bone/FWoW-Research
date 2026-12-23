@@ -160,4 +160,4 @@ https://www.wowhead.com/forever/npc=9019
 - [Imperial Jewel](https://gblaku.github.io/wow-forever-kb/ai/item/11933.md) · [Wowhead](https://www.wowhead.com/forever/item=11933) (19.8%) Rare, req 55, Neck Miscellaneous. +7 Sta (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -10,4 +10,4 @@ Name · slot/type · required level
 - [Precision Bow](https://gblaku.github.io/wow-forever-kb/ai/item/8183.md) · Ranged Bow · req 22
 - [Precision Bow](https://gblaku.github.io/wow-forever-kb/ai/item/217315.md) · Ranged Bow · req 23
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

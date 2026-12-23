@@ -12,4 +12,4 @@ Pick the next letters:
 - [KR (27 items)](https://gblaku.github.io/wow-forever-kb/ai/names/kr.md)
 - [KU (10 items)](https://gblaku.github.io/wow-forever-kb/ai/names/ku.md)
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

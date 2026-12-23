@@ -21,4 +21,4 @@ Name · slot/type · required level
 - [Pledge of Loyalty: Thunder Bluff](https://gblaku.github.io/wow-forever-kb/ai/item/22122.md) · Non-equippable Holiday · req -
 - [Pledge of Loyalty: Undercity](https://gblaku.github.io/wow-forever-kb/ai/item/22121.md) · Non-equippable Holiday · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

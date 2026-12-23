@@ -58,4 +58,4 @@ https://www.wowhead.com/forever/npc=5849
 - [Brimstone Belt](https://gblaku.github.io/wow-forever-kb/ai/item/4785.md) · [Wowhead](https://www.wowhead.com/forever/item=4785) (20%) Uncommon, req 19, Waist Cloth. +3 Sta, +5 Int (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

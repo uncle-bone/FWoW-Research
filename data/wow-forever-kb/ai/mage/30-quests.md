@@ -70,4 +70,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Cracked Silithid Carapace** (req 28) · [Wowhead](https://www.wowhead.com/forever/item=5877) · starts quest "Parts of the Swarm" (Thousand Needles, level 35, Horde) https://www.wowhead.com/forever/quest=1148
 - **Primitive Drawing** (req 26, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=211269) · starts quest 78823 https://www.wowhead.com/forever/quest=78823
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

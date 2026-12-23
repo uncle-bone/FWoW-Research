@@ -188,4 +188,4 @@ Name · slot/type · required level
 - [Royal Tribunal Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/13376.md) · Back Cloth · req 54
 - [Royal Trousers](https://gblaku.github.io/wow-forever-kb/ai/item/9911.md) · Legs Cloth · req 41
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

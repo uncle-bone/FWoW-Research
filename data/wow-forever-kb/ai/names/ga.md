@@ -91,4 +91,4 @@ Name · slot/type · required level
 - [Gazlowe's Charm](https://gblaku.github.io/wow-forever-kb/ai/item/13088.md) · Neck Miscellaneous · req 36
 - [Gazlowe's Ledger](https://gblaku.github.io/wow-forever-kb/ai/item/5080.md) · Non-equippable Quest · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

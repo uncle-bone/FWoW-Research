@@ -59,4 +59,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **A Talking Head** (req 12) · [Wowhead](https://www.wowhead.com/forever/item=3317) · starts quest "Resting in Pieces" (Silverpine Forest, level 17, Horde) https://www.wowhead.com/forever/quest=460
 - **Chen's Empty Keg** (req 11) · [Wowhead](https://www.wowhead.com/forever/item=4926) · starts quest "Chen's Empty Keg" (The Barrens, level 15, Horde) https://www.wowhead.com/forever/quest=819
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

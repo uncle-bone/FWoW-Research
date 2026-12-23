@@ -156,4 +156,4 @@ Name · slot/type · required level
 - [Souvenir Sea Shell](https://gblaku.github.io/wow-forever-kb/ai/item/274749.md) · Neck Miscellaneous · req 30
 - [Sower's Cloak](https://gblaku.github.io/wow-forever-kb/ai/item/10821.md) · Back Cloth · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

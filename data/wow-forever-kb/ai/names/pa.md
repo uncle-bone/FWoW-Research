@@ -15,4 +15,4 @@ Pick the next letters:
 - [PAU (9 items)](https://gblaku.github.io/wow-forever-kb/ai/names/pau.md)
 - [PAW (2 items)](https://gblaku.github.io/wow-forever-kb/ai/names/paw.md)
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

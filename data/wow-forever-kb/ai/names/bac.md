@@ -7,4 +7,4 @@ Name · slot/type · required level
 - [Backusarian Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/12637.md) · Hands Plate · req 55
 - [Backwood Helm](https://gblaku.github.io/wow-forever-kb/ai/item/18421.md) · Head Mail · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

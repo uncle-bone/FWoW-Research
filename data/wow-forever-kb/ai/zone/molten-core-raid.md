@@ -115,4 +115,4 @@ https://www.wowhead.com/forever/npc=12057
 - [Earthfury Helmet](https://gblaku.github.io/wow-forever-kb/ai/item/16842.md) · [Wowhead](https://www.wowhead.com/forever/item=16842) (16.7%) Epic, req 60, Head Mail. +24 Sta, +23 Int, +13 Spi, +10 Fire res (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

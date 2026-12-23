@@ -8,4 +8,4 @@ https://www.wowhead.com/forever/npc=4684
 - [Augural Shroud](https://gblaku.github.io/wow-forever-kb/ai/item/2620.md) · [Wowhead](https://www.wowhead.com/forever/item=2620) (1%) Uncommon, req 34, Head Cloth. +5 Sta, +10 Int (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

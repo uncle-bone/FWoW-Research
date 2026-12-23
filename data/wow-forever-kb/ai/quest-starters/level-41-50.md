@@ -72,4 +72,4 @@ Picking up or looting one of these starts a quest ("This Item Begins a Quest"). 
 - **Enchanted Thorium Platemail** (req 50) · item [Wowhead](https://www.wowhead.com/forever/item=18769) · starts quest "Enchanted Thorium Platemail: Volume I" (Blacksmithing, level 60, Both) https://www.wowhead.com/forever/quest=7649. "Volume I"
 - **A Crumpled Up Note** (req 50) · item [Wowhead](https://www.wowhead.com/forever/item=11446) · starts quest "A Crumpled Up Note" (Blackrock Depths, level 58, Alliance) https://www.wowhead.com/forever/quest=4264. Get: Drop: Anvilrage Guardsman (lvl 50-51 elite, Blackrock Depths, 25%); Anvilrage Footman (lvl 51-52 elite, Blackrock Depths, 25%); Anvilrage Soldier (lvl 52-53 eli
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -43,4 +43,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Croaky's Head** (req 7, new in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=247826) · starts quest 91740 https://www.wowhead.com/forever/quest=91740
 - **Gold Pickup Schedule** (req 7) · [Wowhead](https://www.wowhead.com/forever/item=1307) · starts quest "The Collector" (Elwynn Forest, level 10, Alliance) https://www.wowhead.com/forever/quest=123
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

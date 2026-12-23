@@ -148,4 +148,4 @@ Name · slot/type · required level
 - [Riverweed](https://gblaku.github.io/wow-forever-kb/ai/item/265806.md) · Non-equippable Quest · req -
 - [Riveted Gauntlets](https://gblaku.github.io/wow-forever-kb/ai/item/5312.md) · Hands Mail · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

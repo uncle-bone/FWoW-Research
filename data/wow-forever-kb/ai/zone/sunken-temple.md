@@ -148,4 +148,4 @@ https://www.wowhead.com/forever/npc=5709
 - [Dire Nail](https://gblaku.github.io/wow-forever-kb/ai/item/10828.md) · [Wowhead](https://www.wowhead.com/forever/item=10828) (30.6%) Rare, req 51, Main Hand Dagger, 36.67 dps. +5 Shadow res (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

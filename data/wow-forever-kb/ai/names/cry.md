@@ -65,4 +65,4 @@ Name · slot/type · required level
 - [Crystallized Starlight](https://gblaku.github.io/wow-forever-kb/ai/item/231909.md) · Non-equippable Key · req -
 - [Crystalpine Stinger](https://gblaku.github.io/wow-forever-kb/ai/item/13037.md) · Ranged Crossbow · req 27
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

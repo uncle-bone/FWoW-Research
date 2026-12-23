@@ -79,4 +79,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Shattered Necklace** (req 37) · [Wowhead](https://www.wowhead.com/forever/item=7666) · starts quest "The Shattered Necklace" (Uldaman, level 41, Alliance) https://www.wowhead.com/forever/quest=2198
 - **Head of Scaldaron** (req 36, new in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=271613) · starts quest 95936 https://www.wowhead.com/forever/quest=95936
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

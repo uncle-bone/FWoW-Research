@@ -30,4 +30,4 @@ Name · slot/type · required level
 - [Kron's Amulet](https://gblaku.github.io/wow-forever-kb/ai/item/4891.md) · Non-equippable Quest · req -
 - [Kroshius' Infernal Core](https://gblaku.github.io/wow-forever-kb/ai/item/18625.md) · Non-equippable Quest · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

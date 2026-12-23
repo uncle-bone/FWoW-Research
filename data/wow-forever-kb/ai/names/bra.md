@@ -95,4 +95,4 @@ Name · slot/type · required level
 - [Brazier of Invocation](https://gblaku.github.io/wow-forever-kb/ai/item/22057.md) · Non-equippable Quest · req -
 - [Brazier of Invocation: User's Manual](https://gblaku.github.io/wow-forever-kb/ai/item/22344.md) · Non-equippable Junk · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

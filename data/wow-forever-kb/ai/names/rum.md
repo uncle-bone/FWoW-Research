@@ -11,4 +11,4 @@ Name · slot/type · required level
 - [Rumsey Rum Dark](https://gblaku.github.io/wow-forever-kb/ai/item/287972.md) · Non-equippable Food & Drink · req 1
 - [Rumsey Rum Light](https://gblaku.github.io/wow-forever-kb/ai/item/20709.md) · Non-equippable Food & Drink · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

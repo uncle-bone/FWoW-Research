@@ -177,4 +177,4 @@
 - Craftsman's Writ: Wildvine Potion · item [Wowhead](https://www.wowhead.com/forever/item=264067) · starts quest 94267 https://www.wowhead.com/forever/quest=94267
 - Craftsman's Writ: Wizardweave Turban · item [Wowhead](https://www.wowhead.com/forever/item=264152) · starts quest 94352 https://www.wowhead.com/forever/quest=94352
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

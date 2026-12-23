@@ -82,4 +82,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Nightmare Incursions: Duskwood Mission I** (req 23, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=219962) · starts quest 81730 https://www.wowhead.com/forever/quest=81730
 - **Befouled Water Globe** (req 23) · [Wowhead](https://www.wowhead.com/forever/item=16408) · starts quest "The Befouled Element" (Ashenvale, level 27, Horde) https://www.wowhead.com/forever/quest=1918
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

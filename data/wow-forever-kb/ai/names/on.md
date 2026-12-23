@@ -24,4 +24,4 @@ Name · slot/type · required level
 - [Onyxia Tooth Pendant](https://gblaku.github.io/wow-forever-kb/ai/item/18404.md) · Neck Miscellaneous · req -
 - [Onyxia's Cloak of C-Blockage](https://gblaku.github.io/wow-forever-kb/ai/item/13516.md) · Back Miscellaneous · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

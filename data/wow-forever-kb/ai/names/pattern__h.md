@@ -33,4 +33,4 @@ Name · slot/type · required level
 - [Pattern: Honed Blue Dragonscale Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/227899.md) · Non-equippable Leatherworking · req -
 - [Pattern: Hyperconductive Arcano-Filament](https://gblaku.github.io/wow-forever-kb/ai/item/215368.md) · Non-equippable Leatherworking · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

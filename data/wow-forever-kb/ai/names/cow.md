@@ -6,4 +6,4 @@ Name · slot/type · required level
 - [Cowardly Flight Potion](https://gblaku.github.io/wow-forever-kb/ai/item/5632.md) · Non-equippable Potions · req 15
 - [Cowl of Necromancy](https://gblaku.github.io/wow-forever-kb/ai/item/2621.md) · Head Cloth · req 31
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

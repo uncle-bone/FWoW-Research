@@ -24,4 +24,4 @@ Name · slot/type · required level
 - [Kayser's Boots of Precision](https://gblaku.github.io/wow-forever-kb/ai/item/22231.md) · Feet Cloth · req 56
 - [Kazon's Maul](https://gblaku.github.io/wow-forever-kb/ai/item/2058.md) · Two-Hand Two-Handed Mace · req 22
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

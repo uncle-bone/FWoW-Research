@@ -66,4 +66,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Bloodied Insignia** (req 16, new in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=268535) · starts quest 95195 https://www.wowhead.com/forever/quest=95195
 - **An Unsent Letter** (req 16) · [Wowhead](https://www.wowhead.com/forever/item=2874) · starts quest "The Unsent Letter" (Stormwind City, level 22, Alliance) https://www.wowhead.com/forever/quest=373
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

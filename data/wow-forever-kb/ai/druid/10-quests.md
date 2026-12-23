@@ -42,4 +42,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Halikor's Hoof** (req 6, new in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=275723) · starts quest 96877 https://www.wowhead.com/forever/quest=96877
 - **Rusty Gadget** (req 6, new in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=257215) · starts quest 93173 https://www.wowhead.com/forever/quest=93173
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

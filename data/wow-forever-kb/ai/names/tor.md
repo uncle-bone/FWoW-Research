@@ -37,4 +37,4 @@ Name · slot/type · required level
 - [Torturing Poker](https://gblaku.github.io/wow-forever-kb/ai/item/7682.md) · One-Hand Dagger · req 29
 - [Torwa's Pouch](https://gblaku.github.io/wow-forever-kb/ai/item/11568.md) · Non-equippable Junk · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

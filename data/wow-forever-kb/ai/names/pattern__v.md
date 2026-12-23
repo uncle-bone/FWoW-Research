@@ -9,4 +9,4 @@ Name · slot/type · required level
 - [Pattern: Volcanic Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/15732.md) · Non-equippable Leatherworking · req -
 - [Pattern: Volcanic Shoulders](https://gblaku.github.io/wow-forever-kb/ai/item/15775.md) · Non-equippable Leatherworking · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

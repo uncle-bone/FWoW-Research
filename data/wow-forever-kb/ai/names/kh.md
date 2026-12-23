@@ -24,4 +24,4 @@ Name · slot/type · required level
 - [Khazgorm's Journal](https://gblaku.github.io/wow-forever-kb/ai/item/5006.md) · Non-equippable Quest · req -
 - [Khoo's Point](https://gblaku.github.io/wow-forever-kb/ai/item/13058.md) · Two-Hand Polearm · req 39
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

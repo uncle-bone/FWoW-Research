@@ -68,4 +68,4 @@
 - [Druid level 59](https://gblaku.github.io/wow-forever-kb/ai/druid/59.md)
 - [Druid level 60](https://gblaku.github.io/wow-forever-kb/ai/druid/60.md)
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

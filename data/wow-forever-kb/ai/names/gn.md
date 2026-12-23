@@ -68,4 +68,4 @@ Name · slot/type · required level
 - [Gnomish Water Sinking Device](https://gblaku.github.io/wow-forever-kb/ai/item/9646.md) · Feet Plate · req -
 - [Gnomish Zapper](https://gblaku.github.io/wow-forever-kb/ai/item/4547.md) · Ranged Wand · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -35,4 +35,4 @@ Name · slot/type · required level
 - [Blessed Wizard Oil](https://gblaku.github.io/wow-forever-kb/ai/item/23123.md) · Non-equippable Other · req 50
 - [Blesswind Hammer](https://gblaku.github.io/wow-forever-kb/ai/item/15229.md) · One-Hand One-Handed Mace · req 50
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

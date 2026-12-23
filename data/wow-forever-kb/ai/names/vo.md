@@ -29,4 +29,4 @@ Name · slot/type · required level
 - [Vosh'gajin's Snakestone](https://gblaku.github.io/wow-forever-kb/ai/item/13352.md) · Non-equippable Quest · req -
 - [Vosh'gajin's Strand](https://gblaku.github.io/wow-forever-kb/ai/item/13962.md) · Waist Leather · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

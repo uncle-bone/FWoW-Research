@@ -53,4 +53,4 @@ https://www.wowhead.com/forever/npc=3673
 - [Footpads of the Fang](https://gblaku.github.io/wow-forever-kb/ai/item/10411.md) · [Wowhead](https://www.wowhead.com/forever/item=10411) (25%) Uncommon, req 18, Feet Leather. +4 Agi, +4 Sta (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -38,4 +38,4 @@ Name · slot/type · required level
 - [Outrunner's Shield](https://gblaku.github.io/wow-forever-kb/ai/item/15504.md) · Shield Shield · req 17
 - [Outrunner's Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/15498.md) · Feet Mail · req 15
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

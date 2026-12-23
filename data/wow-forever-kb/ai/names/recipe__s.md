@@ -38,4 +38,4 @@ Name · slot/type · required level
 - [Recipe: Swiftness Potion](https://gblaku.github.io/wow-forever-kb/ai/item/2555.md) · Non-equippable Alchemy · req -
 - [Recipe: Swiftstrike Steak](https://gblaku.github.io/wow-forever-kb/ai/item/250180.md) · Non-equippable Cooking · req 1
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

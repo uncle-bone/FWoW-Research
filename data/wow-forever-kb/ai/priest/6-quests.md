@@ -21,4 +21,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Eye of Burning Shadow** (req 4) · [Wowhead](https://www.wowhead.com/forever/item=4903) · starts quest "Burning Shadows" (Durotar, level 12, Horde) https://www.wowhead.com/forever/quest=832
 - **A Letter to Yvette** (req 4) · [Wowhead](https://www.wowhead.com/forever/item=2839) · starts quest "A Letter Undelivered" (Tirisfal Glades, level 7, Horde) https://www.wowhead.com/forever/quest=361
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

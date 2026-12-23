@@ -60,4 +60,4 @@ Name · slot/type · required level
 - [Mysticbloom Seed](https://gblaku.github.io/wow-forever-kb/ai/item/277910.md) · Trinket Miscellaneous · req 35
 - [Mythology of the Titans](https://gblaku.github.io/wow-forever-kb/ai/item/5536.md) · Non-equippable Quest · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

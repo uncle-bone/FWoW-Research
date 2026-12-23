@@ -11,4 +11,4 @@ Name · slot/type · required level
 - [Prefect's Waistguard](https://gblaku.github.io/wow-forever-kb/ai/item/250574.md) · Waist Plate · req 50
 - [Prefect's Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/250584.md) · Wrist Plate · req 45
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

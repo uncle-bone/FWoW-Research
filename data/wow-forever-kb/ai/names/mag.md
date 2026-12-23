@@ -61,4 +61,4 @@ Name · slot/type · required level
 - [Magus Long Staff](https://gblaku.github.io/wow-forever-kb/ai/item/15276.md) · Two-Hand Staff · req 53
 - [Magus Ring](https://gblaku.github.io/wow-forever-kb/ai/item/13283.md) · Finger Miscellaneous · req 54
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

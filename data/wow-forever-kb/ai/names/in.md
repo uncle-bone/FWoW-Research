@@ -205,4 +205,4 @@ Name · slot/type · required level
 - [Invoker's Mantle](https://gblaku.github.io/wow-forever-kb/ai/item/215365.md) · Shoulder Cloth · req 25
 - [Invulnerable Mail](https://gblaku.github.io/wow-forever-kb/ai/item/12641.md) · Chest Mail · req 57
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

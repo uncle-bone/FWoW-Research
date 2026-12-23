@@ -11,4 +11,4 @@ Name · slot/type · required level
 - [Premier Plate Pauldrons](https://gblaku.github.io/wow-forever-kb/ai/item/272741.md) · Shoulder Plate · req 55
 - [Premier Plate Wristguards](https://gblaku.github.io/wow-forever-kb/ai/item/272828.md) · Wrist Plate · req 55
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

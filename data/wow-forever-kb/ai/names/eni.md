@@ -8,4 +8,4 @@ Name · slot/type · required level
 - [Enigma Robes](https://gblaku.github.io/wow-forever-kb/ai/item/21343.md) · Chest Cloth · req 60
 - [Enigma Shoulderpads](https://gblaku.github.io/wow-forever-kb/ai/item/21345.md) · Shoulder Cloth · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

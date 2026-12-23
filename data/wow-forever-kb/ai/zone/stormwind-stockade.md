@@ -15,4 +15,4 @@ https://www.wowhead.com/forever/npc=1666
 - [Kam's Walking Stick](https://gblaku.github.io/wow-forever-kb/ai/item/2280.md) · [Wowhead](https://www.wowhead.com/forever/item=2280) (1%) Uncommon, req 22, Two-Hand Staff, 18.39 dps. +3 Agi, +8 Int (Classic data)
 
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

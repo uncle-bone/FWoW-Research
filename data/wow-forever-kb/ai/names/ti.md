@@ -62,4 +62,4 @@ Name · slot/type · required level
 - [Titanic Keystone](https://gblaku.github.io/wow-forever-kb/ai/item/279993.md) · Non-equippable Quest · req 1
 - [Titanic Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/22385.md) · Legs Plate · req 55
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

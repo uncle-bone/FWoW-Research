@@ -18,4 +18,4 @@ Pick the next letters:
 - [BAU (1 items)](https://gblaku.github.io/wow-forever-kb/ai/names/bau.md)
 - [BAX (1 items)](https://gblaku.github.io/wow-forever-kb/ai/names/bax.md)
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

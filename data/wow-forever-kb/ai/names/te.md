@@ -56,4 +56,4 @@ Name · slot/type · required level
 - [Testament of Hope](https://gblaku.github.io/wow-forever-kb/ai/item/13315.md) · Held In Off-hand Miscellaneous · req -
 - [TestBoots - Puffed Mail Green](https://gblaku.github.io/wow-forever-kb/ai/item/13214.md) · Feet Plate · req 1
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -2,14 +2,14 @@
  "core_sha256": {
   "api/item_sources.csv": "cf5d580bab8a48538875137c34eafca8d4efde9e0ae40a430bf2d0ffd2460437",
   "api/item_sources.json": "4f60fc032b230b22b3e1ba5056ceaf5633039d9e824036103fdeece502a16c61",
-  "api/items.csv": "b29ed4447a5880b6451202121b30ce4acf1ffe656547f2df4e3d8f77d858601d",
-  "api/items.json": "c601d6eaef366b1eaf01dac69aca3d13c3a17cc037556b8cdeba7d8f9d446437",
-  "api/meta.json": "9099fb9bc4edde452a71331483089582eadebad9f780090b4e8e80b1609f0fb2",
+  "api/items.csv": "24863105eb49161623e80ada3fb93ce14d0c704629d23d5777cac34073828086",
+  "api/items.json": "3e18bb206cdd77e800da02ba441c54b393e6faa4a7b585c716e2c1c112477145",
+  "api/meta.json": "0c0b66ac65d3087a7bdd08758157438d5cd4a5ffd5aa3ec7383ccdf938ea3349",
   "api/proficiency.json": "6f3fe6dd3efbdd3507419be6eaede1fa62b9bee0f97fc850388b4b96176a8562",
   "api/quests.csv": "ee1e63f66176bccb259809a4f842b330f5c8e5802074a27dfdb84e0f4aec9fb7",
   "api/quests.json": "c29988a03fa31e20e626a497a55ecc24e5a5f6475e86d7eaa66c1dc9a6554947",
-  "llms.txt": "c6fe6e74f917fa07bea7286bf71c701075d4826bef78cfc8bd9e9f155df54a9d",
-  "wow_forever.db": "41d7435bf474b639724c5cfd86d480e8719dbe1a1ece5ef151b70b08c0022b8b"
+  "llms.txt": "238b29915cf46419f1820c4a5cb449ee1c40ee777c322efc9a19bf5168a9ce40",
+  "wow_forever.db": "59fc436b4ee1b33cb151bf4008b553e551a3191a0cc6eb1b268be05014a0ead9"
  },
  "counts": {
   "api": 8,
@@ -19,11 +19,11 @@
  },
  "database_status": "written",
  "file_count": 24717,
- "last_changed_utc": "2026-12-22T18:03:32Z",
+ "last_changed_utc": "2026-12-23T15:14:54Z",
  "mode": "built from upstream repository + wow_forever.db",
  "site": "https://gblaku.github.io/wow-forever-kb/",
  "source": "https://github.com/gBlaku/wow-forever-kb",
- "total_bytes": 108447535,
- "upstream_client_build": "1.60.1.71542",
- "upstream_generated_utc": "2026-12-22T13:59:29Z"
+ "total_bytes": 108451634,
+ "upstream_client_build": "1.60.1.71619",
+ "upstream_generated_utc": "2026-12-23T13:48:46Z"
 }

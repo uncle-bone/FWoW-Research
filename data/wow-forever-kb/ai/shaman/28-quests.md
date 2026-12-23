@@ -67,4 +67,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Waterlogged Envelope** (req 25) · [Wowhead](https://www.wowhead.com/forever/item=4433) · starts quest "Sully Balloo's Letter" (Ironforge, level 30, Alliance) https://www.wowhead.com/forever/quest=637
 - **Elegant Letter** (req 24) · [Wowhead](https://www.wowhead.com/forever/item=17126) · starts quest "The Manor, Ravenholdt" (Rogue, level 24, Both) https://www.wowhead.com/forever/quest=6681
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

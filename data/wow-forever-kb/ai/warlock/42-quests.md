@@ -70,4 +70,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Gordunni Scroll** (req 38) · [Wowhead](https://www.wowhead.com/forever/item=9370) · starts quest "The Gordunni Scroll" (Feralas, level 43, Horde) https://www.wowhead.com/forever/quest=2978
 - **Model 4711-FTZ Power Source** (req 38) · [Wowhead](https://www.wowhead.com/forever/item=8524) · starts quest "Tanaris Field Sampling" (Tanaris, level 46, Horde) https://www.wowhead.com/forever/quest=654
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

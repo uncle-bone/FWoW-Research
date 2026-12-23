@@ -40,4 +40,4 @@ Name · slot/type · required level
 - [Pattern: Dusky Boots](https://gblaku.github.io/wow-forever-kb/ai/item/7452.md) · Non-equippable Leatherworking · req -
 - [Pattern: Dusky Leather Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/7449.md) · Non-equippable Leatherworking · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

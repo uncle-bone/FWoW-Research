@@ -34,4 +34,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Elementals Deck** (req 1, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=235276) · starts quest 86762 https://www.wowhead.com/forever/quest=86762
 - **Portals Deck** (req 1, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=235275) · starts quest 86763 https://www.wowhead.com/forever/quest=86763
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

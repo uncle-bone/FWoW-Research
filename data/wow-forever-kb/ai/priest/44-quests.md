@@ -63,4 +63,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Ship Schedule** (req 40) · [Wowhead](https://www.wowhead.com/forever/item=9250) · starts quest "Ship Schedules" (Tanaris, level 45, Both) https://www.wowhead.com/forever/quest=2876
 - **OOX-22/FE Distress Beacon** (req 40) · [Wowhead](https://www.wowhead.com/forever/item=8705) · starts quest "Find OOX-22/FE!" (Feralas, level 45, Both) https://www.wowhead.com/forever/quest=2766
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

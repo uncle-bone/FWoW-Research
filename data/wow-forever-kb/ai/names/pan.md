@@ -12,4 +12,4 @@ Name · slot/type · required level
 - [Panther Hunter Leggings](https://gblaku.github.io/wow-forever-kb/ai/item/4108.md) · Legs Leather · req -
 - [Pants of Prophecy](https://gblaku.github.io/wow-forever-kb/ai/item/16814.md) · Legs Cloth · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

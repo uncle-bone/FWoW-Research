@@ -73,4 +73,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **General Drakkisath's Command** (req 55) · [Wowhead](https://www.wowhead.com/forever/item=12780) · starts quest "General Drakkisath's Command" (Blackrock Spire, level 60, Alliance) https://www.wowhead.com/forever/quest=5089
 - **Warlord Goretooth's Command** (req 55) · [Wowhead](https://www.wowhead.com/forever/item=12563) · starts quest "Warlord's Command" (Blackrock Spire, level 60, Horde) https://www.wowhead.com/forever/quest=4903
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -66,4 +66,4 @@ Name · slot/type · required level
 - [Azurite Fists](https://gblaku.github.io/wow-forever-kb/ai/item/20369.md) · Hands Mail · req -
 - [Azurky](https://gblaku.github.io/wow-forever-kb/ai/item/285354.md) · Non-equippable Pet · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

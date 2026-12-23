@@ -8,4 +8,4 @@ Name · slot/type · required level
 - [Token of the Wild King](https://gblaku.github.io/wow-forever-kb/ai/item/268967.md) · Non-equippable Quest · req -
 - [Token of Thievery](https://gblaku.github.io/wow-forever-kb/ai/item/7871.md) · Non-equippable Quest · req 1
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

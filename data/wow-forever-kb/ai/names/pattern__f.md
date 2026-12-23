@@ -71,4 +71,4 @@ Name · slot/type · required level
 - [Pattern: Frothing Slippers](https://gblaku.github.io/wow-forever-kb/ai/item/254004.md) · Non-equippable Tailoring · req 1
 - [Pattern: Frothing Waistcord](https://gblaku.github.io/wow-forever-kb/ai/item/254084.md) · Non-equippable Tailoring · req 1
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

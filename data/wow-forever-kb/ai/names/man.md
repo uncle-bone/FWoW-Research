@@ -73,4 +73,4 @@ Name · slot/type · required level
 - [Manual: Surgical Tourniquet](https://gblaku.github.io/wow-forever-kb/ai/item/255730.md) · Non-equippable First Aid · req -
 - [Manual: The Path of Defense](https://gblaku.github.io/wow-forever-kb/ai/item/6619.md) · Non-equippable Book · req 10
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

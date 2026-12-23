@@ -40,4 +40,4 @@ Name · slot/type · required level
 - [Shroud of Unspoken Names](https://gblaku.github.io/wow-forever-kb/ai/item/21418.md) · Back Cloth · req 60
 - [Shrunken Head](https://gblaku.github.io/wow-forever-kb/ai/item/1532.md) · Non-equippable Quest · req -
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

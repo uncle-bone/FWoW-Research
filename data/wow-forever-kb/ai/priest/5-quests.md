@@ -38,4 +38,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **Preposterously Prosed Postage** (req 1, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=239092) · starts quest 89340 https://www.wowhead.com/forever/quest=89340
 - **Beasts Deck** (req 1, Season of Discovery era, may not be in WoW Forever) · [Wowhead](https://www.wowhead.com/forever/item=235278) · starts quest 86760 https://www.wowhead.com/forever/quest=86760
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

@@ -70,4 +70,4 @@ Hidden quests started by an item that drops or is found. New WoW Forever ones ha
 - **OOX-09/HL Distress Beacon** (req 43) · [Wowhead](https://www.wowhead.com/forever/item=8704) · starts quest "Find OOX-09/HL!" (The Hinterlands, level 48, Both) https://www.wowhead.com/forever/quest=485
 - **OOX-17/TN Distress Beacon** (req 43) · [Wowhead](https://www.wowhead.com/forever/item=8623) · starts quest "Find OOX-17/TN!" (Tanaris, level 48, Both) https://www.wowhead.com/forever/quest=351
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

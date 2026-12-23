@@ -160,4 +160,4 @@ Name · slot/type · required level
 - [Grenka's Claw](https://gblaku.github.io/wow-forever-kb/ai/item/5843.md) · Non-equippable Quest · req -
 - [Gressil, Dawn of Ruin](https://gblaku.github.io/wow-forever-kb/ai/item/23054.md) · One-Hand One-Handed Sword · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

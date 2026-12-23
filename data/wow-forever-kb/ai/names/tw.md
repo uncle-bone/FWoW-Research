@@ -80,4 +80,4 @@ Name · slot/type · required level
 - [Two of Wilds](https://gblaku.github.io/wow-forever-kb/ai/item/221273.md) · Non-equippable Junk · req -
 - [Two-handed Sword](https://gblaku.github.io/wow-forever-kb/ai/item/2489.md) · Two-Hand Two-Handed Sword · req 2
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/

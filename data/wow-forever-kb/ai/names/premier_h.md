@@ -25,4 +25,4 @@ Name · slot/type · required level
 - [Premier High Warlord's Tome of Mending](https://gblaku.github.io/wow-forever-kb/ai/item/272686.md) · Held In Off-hand Miscellaneous · req 60
 - [Premier High Warlord's War Staff](https://gblaku.github.io/wow-forever-kb/ai/item/272603.md) · Two-Hand Staff · req 60
 ---
-Data: WoW Forever client build 1.60.1.71542, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
+Data: WoW Forever client build 1.60.1.71619, rebuilt daily. Start page for assistants: https://gblaku.github.io/wow-forever-kb/llms.txt · Search site: https://gblaku.github.io/wow-forever-kb/
