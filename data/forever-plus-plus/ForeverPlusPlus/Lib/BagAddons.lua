@@ -296,13 +296,21 @@ ADAPTERS[#ADAPTERS + 1] = {
 }
 
 -- The walk -------------------------------------------------------------------------------------
+-- Everything here runs another addon's code or reads its tables, which its next version may change,
+-- so each adapter's functions go through ns.Call: an error is reported and that addon counts as not
+-- there, and neither the other adapters nor our caller stops for it.
+
+-- An adapter's handle while its addon is there, or nil.
+local function handleOf(adapter)
+    return ns.Call(adapter.get)
+end
 
 -- Calls fn(adapter, handle) for each adapter whose addon is there.
 local function eachAddon(fn)
     for _, adapter in ipairs(ADAPTERS) do
-        local h = adapter.get()
+        local h = handleOf(adapter)
         if h then
-            fn(adapter, h)
+            ns.Call(fn, adapter, h)
         end
     end
 end
@@ -324,7 +332,7 @@ end
 ---@return boolean
 function BagAddons.Loaded()
     for _, adapter in ipairs(ADAPTERS) do
-        if adapter.get() then
+        if handleOf(adapter) then
             return true
         end
     end
@@ -339,7 +347,7 @@ end
 ---@return boolean
 function BagAddons.ShowsItemLevels(name)
     for _, adapter in ipairs(ADAPTERS) do
-        if adapter.itemLevels and (name == nil or adapter.name == name) and adapter.get() then
+        if adapter.itemLevels and (name == nil or adapter.name == name) and handleOf(adapter) then
             return true
         end
     end
@@ -410,9 +418,9 @@ function BagAddons.MergedCount(button, bag, slot, itemID)
     end
     for _, adapter in ipairs(ADAPTERS) do
         if adapter.merged then
-            local h = adapter.get()
+            local h = handleOf(adapter)
             if h then
-                local id, count = adapter.merged(h, button)
+                local id, count = ns.Call(adapter.merged, h, button)
                 if id == itemID and type(count) == "number" and count > 1 then
                     return count
                 end
@@ -470,15 +478,16 @@ end
 -- its first visit) or again later (Baganator's, when its skin changes).
 function hookAll()
     eachAddon(function(adapter, h)
+        -- Each on its own, so one that fails leaves the others to tell us.
         if adapter.windows then
-            adapter.windows(h, hookShown, adapter)
+            ns.Call(adapter.windows, h, hookShown, adapter)
         end
         if adapter.hookButtons then
-            adapter.hookButtons(h, hookShown, adapter)
+            ns.Call(adapter.hookButtons, h, hookShown, adapter)
         end
         if adapter.listen and not listening[adapter] then
             listening[adapter] = true
-            adapter.listen(h, notify, adapter)
+            ns.Call(adapter.listen, h, notify, adapter)
         end
     end)
 end

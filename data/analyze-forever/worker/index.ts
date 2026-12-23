@@ -2,7 +2,8 @@
  * The site's only server code. /api/wcl reads public reports (wcl.ts); /api/report takes a problem
  * report, checks its CAPTCHA and posts it to Discord. The Discord bot (gateway.ts)
  * reads what arrives in the reports channel; /api/bot starts it and says whether it is connected, and
- * /api/answer takes what Claude found out (runs.ts).
+ * /api/answer takes what Claude found out (runs.ts). /api/ticket tells the sender of a report what became of it
+ * (tickets.ts).
  * Everything else is static files, served without running this Worker (see wrangler.jsonc).
  */
 import { type Env, record, reply } from './shared';
@@ -13,6 +14,7 @@ export { DiscordConnection } from './gateway';
 const MAX_BODY = 1_000_000;
 const MAX_ANSWER = 20_000;
 const ACTION = 'report';
+const UUID = /^[\da-f-]{36}$/;
 /** Cloudflare's public test key, for local runs. It accepts only a dummy answer and names no action or site. */
 const TEST_SECRET = '1x0000000000000000000000000000000AA';
 
@@ -36,6 +38,12 @@ export default {
       if (request.method !== 'POST') return reply(405, 'Use POST.');
       return handleAnswer(request, env);
     }
+    if (pathname === '/api/ticket') {
+      if (request.method !== 'GET') return reply(405, 'Use GET.');
+      const id = new URL(request.url).searchParams.get('id') ?? '';
+      if (!UUID.test(id)) return reply(400, '"id" is missing or incomplete.');
+      return botAt(env, 'ticket?id=' + id);
+    }
     if (pathname !== '/api/report') return reply(404, 'Not found.');
     if (request.method !== 'POST') return reply(405, 'Use POST.');
     try {
@@ -51,7 +59,9 @@ export default {
 };
 
 /** There is one bot, whoever asks. */
-const bot = (env: Env) => env.BOT.get(env.BOT.idFromName('bot')).fetch('https://bot/');
+const botAt = (env: Env, path: string, body?: string) =>
+  env.BOT.get(env.BOT.idFromName('bot')).fetch('https://bot/' + path, body === undefined ? undefined : { method: 'POST', body });
+const bot = (env: Env) => botAt(env, '');
 
 /** Only keys that look right reach the bot, which knows the ones it gave out. */
 async function handleAnswer(request: Request, env: Env) {
@@ -64,8 +74,8 @@ async function handleAnswer(request: Request, env: Env) {
   } catch {
     return reply(400, 'The answer is not valid JSON.');
   }
-  if (typeof key !== 'string' || !/^[\da-f-]{36}$/.test(key)) return reply(400, '"key" is missing or incomplete.');
-  return env.BOT.get(env.BOT.idFromName('bot')).fetch('https://bot/answer', { method: 'POST', body: text });
+  if (typeof key !== 'string' || !UUID.test(key)) return reply(400, '"key" is missing or incomplete.');
+  return botAt(env, 'answer', text);
 }
 
 async function handleReport(request: Request, env: Env) {
@@ -87,13 +97,28 @@ async function handleReport(request: Request, env: Env) {
   if (!/^AF-\d{8}-[A-Z0-9]{4}$/.test(id) || !description) return reply(400, 'The report is incomplete.');
   if (!(await isHuman(body.token, ip, env))) return reply(403, 'The CAPTCHA check failed. Try again.');
 
-  const sent = await fetch(env.DISCORD_WEBHOOK_URL, {
+  const webhook = new URL(env.DISCORD_WEBHOOK_URL);
+  // Discord then answers with the message, whose ID the ticket needs.
+  webhook.searchParams.set('wait', 'true');
+  const sent = await fetch(webhook, {
     method: 'POST',
     body: discordMessage(report, id, description, env.PUBLIC_ORIGIN),
     signal: AbortSignal.timeout(10_000),
   });
   if (!sent.ok) throw new Error('Discord answered ' + sent.status);
-  return reply(200);
+  return reply(200, undefined, { ticket: await ticketFor(sent, env) });
+}
+
+/** The report has arrived by now, so without a ticket the sender only learns less about it. */
+async function ticketFor(sent: Response, env: Env) {
+  try {
+    const message = record(await sent.json()).id;
+    if (typeof message !== 'string') return undefined;
+    return record(await (await botAt(env, 'ticket', JSON.stringify({ message }))).json()).ticket;
+  } catch (error) {
+    console.error('No ticket for a report', error instanceof Error ? error.message : 'unknown error');
+    return undefined;
+  }
 }
 
 async function isHuman(token: unknown, ip: string, env: Env) {

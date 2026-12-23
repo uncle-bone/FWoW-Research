@@ -1,18 +1,36 @@
 # Discord bot
 
 The same Worker is also a Discord bot. It stays connected to Discord (`worker/gateway.ts`), and a new message in the
-reports channel triggers it at once, whether it came from the button or was typed by a person. The bot then starts one
-Claude Code run in the cloud with that message (`worker/inbox.ts`). What follows is in `worker/runs.ts`:
+reports channel triggers it at once, whether it came from the button or was typed by a person. The bot then opens
+a thread on the message and starts one Claude Code run in the cloud with it (`worker/inbox.ts`). What follows is in `worker/runs.ts`:
 
 1. Claude investigates in a copy of this repository as it is on GitHub and sends its findings to `/api/answer`. The bot
-   posts them under the message. To a message that is no report, such as "thanks", it answers "Not a report".
-2. If it is a bug, the bot's owner can react to **that answer** with ✅. Anyone else's ✅ does nothing.
-3. That starts a second run, which fixes the bug and opens a pull request. The bot posts its address in the same place.
+   posts them in the thread. To a message that is no report, such as "thanks", it answers "Not a report" and closes the
+   thread.
+2. If it is a bug, the bot's owner can click the ✅ on **that answer**. Anyone else's ✅ does nothing.
+3. That starts a second run, which fixes the bug and opens a pull request. The bot posts its address in the same thread.
 4. The owner reviews, merges and deploys. Nothing goes live by itself.
 
 A run that has not answered after six hours, for example because the subscription ran out, is started again, up to three
 times in all. A fix is not repeated, as it may have opened its pull request already. In both cases the bot says so when it
 gives up. An answer nobody approves stops being watched after 30 days.
+
+## Tickets
+
+The open threads of the reports channel are the queue (`worker/tickets.ts`). A report's place is the number of open
+threads up to its own, oldest first. **Close a thread in Discord to finish its ticket.** Discord may also close a thread by
+itself after a week without a message, which takes it out of the queue; writing in it brings it back.
+
+The bot's reaction on the report shows how it stands, also when its thread is closed and Discord hides it: 👀 Claude is at
+work, 🎫 in the queue, 🚫 not a report, ⚠️ Claude did not finish.
+
+Whoever sends a report from the site sees that Claude is at work and then, in one line, the verdict, the place in the
+queue and a link to the thread. The findings stay in Discord, and the link opens only for members who can see the channel.
+The window asks `/api/ticket` with a random ID that only the sender got and that is good for a day.
+
+If the bot may not open a thread or write in it, it replies in the channel instead, so no answer is lost.
+
+## Outages and limits
 
 The bot remembers which messages it handled last and, until they are finished, its open runs. Every new connection starts
 with a look at what is new since then, so messages sent while it was down are not lost. Messages from bots and other
@@ -27,9 +45,9 @@ Objects of the account together. Above that limit Cloudflare stops Durable Objec
 
 1. At https://discord.com/developers/applications choose **New Application**. On its **Bot** page turn on **Message Content
    Intent**, then **Reset Token** and copy the token.
-2. Invite it: open `https://discord.com/oauth2/authorize?client_id=APPLICATION_ID&scope=bot&permissions=68608` with the
-   Application ID from the **General Information** page. The permissions are View Channel, Read Message History and
-   Send Messages. For a private channel, also add the bot under the channel's permissions.
+2. Invite it: open `https://discord.com/oauth2/authorize?client_id=APPLICATION_ID&scope=bot&permissions=309237713984` with the
+   Application ID from the **General Information** page. The permissions are View Channel, Read Message History,
+   Send Messages, Create Public Threads, Send Messages in Threads and Add Reactions. For a private channel, also add the bot under the channel's permissions.
 3. Use the channel the report webhook posts to. In Discord turn on Settings > Advanced > Developer Mode, then right-click
    the channel > **Copy Channel ID**.
 4. At https://claude.ai/code/routines create a new cloud task:

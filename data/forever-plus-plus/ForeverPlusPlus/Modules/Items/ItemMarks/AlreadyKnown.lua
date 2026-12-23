@@ -246,7 +246,7 @@ local walk = ItemButtons.Walk(module, function(icon, link, place, itemID)
         link = link and itemID and "item:" .. itemID
     end
     setMark(icon, link and itemKnown(link))
-end, { places = { "merchant", "auction", "bags", "loot", "journal", "polestar" }, prefix = PREFIX })
+end, { places = { "merchant", "auction", "bags", "guildbank", "loot", "journal", "polestar" }, prefix = PREFIX })
 module.preview = walk:Preview()
 
 -- Mail ------------------------------------------------------------------------------------------

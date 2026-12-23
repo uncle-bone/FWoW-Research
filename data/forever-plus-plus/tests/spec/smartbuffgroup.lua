@@ -152,3 +152,26 @@ local targets = {
 for _, case in ipairs(targets) do
     eq(buffsTarget(case[1], case[2]), case[3], "buffs target: " .. case[4])
 end
+
+-- Your own buffs Smart Buff never casts ----------------------------------------------------------
+
+do
+    ns.Data = { smartBuffGroupOnly = { MAGE = { armor = { 6117 } }, PALADIN = { blessing = { 1022, 1038 } } } }
+    local function nameOf(id) return ({ [6117] = "Mage Armor", [1022] = "Blessing of Protection" })[id] end
+    local function hold(class, auras)
+        local full = {}
+        local soonest = internal.HoldGroups(full, class, auras, nameOf)
+        return full.armor and full.armor.name or full.blessing and full.blessing.name, soonest, full
+    end
+    local held, soonest, full = hold("MAGE", { ["Mage Armor"] = { mine = true, left = 5, length = 1800 } })
+    eq(held, "Mage Armor", "hold: Mage Armor fills the armor group, however little is left")
+    eq(soonest, 5, "hold: and Smart Buff looks again when it ends")
+    eq(full.armor.suits, true, "hold: nothing goes over it")
+    eq(hold("MAGE", { ["Ice Armor"] = { mine = true, left = 5 } }), nil, "hold: the armors it casts are its own rules'")
+    eq(hold("PALADIN", { ["Blessing of Protection"] = { mine = true, left = 6 } }), "Blessing of Protection",
+        "hold: a blessing it never casts")
+    eq(hold("PALADIN", { ["Blessing of Protection"] = { mine = false, left = 6 } }), nil,
+        "hold: another Paladin's leaves room for yours")
+    eq(hold("WARRIOR", {}), nil, "hold: a class with none")
+    eq(hold("MAGE", nil), nil, "hold: buffs that can't be read")
+end

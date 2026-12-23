@@ -1534,14 +1534,18 @@ function QuestieDB.Notices()
             description = L.QUESTIEDB_PROBLEM_DESC,
             shown = QuestieDB.Problem,
         },
-        {
-            text = L.QUESTIEDB_UNUSED,
-            description = L.QUESTIEDB_UNUSED_DESC,
-            goTo = { module = "CompatibleAddons", key = "questieDB" },
-            shown = function()
-                return QuestieDB.Status() == "unused"
-            end,
-        },
+        QuestieDB.PermissionNotice(),
+    }
+end
+
+---For optional consumers. Point to the permission only when the addon is installed.
+---@param option? string
+---@return table
+function QuestieDB.PermissionNotice(option)
+    return {
+        option = option, text = L.QUESTIEDB_UNUSED, description = L.QUESTIEDB_UNUSED_DESC,
+        goTo = { module = "CompatibleAddons", key = "questieDB" },
+        shown = QuestieDB.Unused,
     }
 end
 

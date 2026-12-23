@@ -236,7 +236,7 @@ L.CHATTABRESIZE_PRESET_DESC = "你的編輯模式版面配置是遊戲內建的�
     .. "建立自己的版面配置，高度就會儲存在其中。"
 
 -- HideChatButtons
-L.HIDECHATBUTTONS_TITLE = "隱藏聊天按鈕"
+L.HIDECHATBUTTONS_TITLE = "淡出聊天按鈕"
 L.HIDECHATBUTTONS_DESC = "隱藏聊天視窗旁的按鈕，直到滑鼠指向聊天，並隨著分頁淡入淡出。"
 
 -- HideChatTabs

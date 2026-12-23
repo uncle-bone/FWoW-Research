@@ -353,6 +353,7 @@ function module:OnEnable()
 end
 
 function module:OnDisable()
+    ns.AddOns.Cancel("Blizzard_WorldMap", hookQuestMap)
     -- The hooks stay, but do nothing while the module is off.
     showButton()
     showQuestFeedback()

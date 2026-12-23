@@ -705,6 +705,8 @@ function S.NewPage(frame, formName)
         local module = selected and ns.modules[selected]
         if module and module.locked then
             Kit.ShowTooltip(self, module.title or selected, module.lockedText or L.SETTINGS_LOCKED)
+        elseif module and module.parts then
+            Kit.ShowTooltip(self, module.title or selected, ns.Switch(selected).Description())
         end
     end)
     headBox:HookScript("OnLeave", Kit.HideTooltip)
@@ -848,7 +850,7 @@ function S.NewPage(frame, formName)
         headInfo:ClearAllPoints()
         headInfo:SetPoint("LEFT", headTitle, "LEFT",
             min(ns.Text.Width(headTitle), headTitle:GetWidth()) + after + 4, 0)
-        headCount:SetText(total and format(L.SETTINGS_PARTS_ON, on, total) or "")
+        headCount:SetText(total and format(L.SETTINGS_PARTS_ON, module.db.enabled and on or 0, total) or "")
         defaults:SetEnabled(not locked)
         openPage:SetShown(own ~= nil)
         openPage:SetEnabled(Model.PageOpen(module))
@@ -1001,7 +1003,7 @@ function S.NewPage(frame, formName)
             arrange()
         end)
         local function on()
-            return ns.OptionOn(module, option)
+            return S.optionLive(module, option)
         end
         -- Gold on the bar, as Blizzard's; white over the plain line where the client hasn't it.
         local title = bar:CreateFontString(nil, "OVERLAY", bar.art and "GameFontNormal" or "GameFontHighlightLarge")
@@ -1040,7 +1042,7 @@ function S.NewPage(frame, formName)
         view.updates[#view.updates + 1] = function()
             local live = on()
             if box then
-                box:SetChecked(module.db[part.key] and true or false)
+                box:SetChecked(S.checked(module, part.option))
                 box:SetEnabled(live)
             end
             if dropdown then
@@ -1427,8 +1429,12 @@ function S.NewPage(frame, formName)
                 end)
             elseif kind == "action" then
                 local action = row.action
-                S.addButtonRow(view, action.name, live, nil, action.button, S.actionFn(module, action, row.index),
-                    action.description, nil, indent)
+                local function usable()
+                    return live() and (not action.available or action.available())
+                end
+                local shown = action.shown and function() return action.shown(module.db) end
+                S.addButtonRow(view, action.name, usable, shown, action.button, S.actionFn(module, action, row.index),
+                    S.optionDescription(action), nil, indent)
             elseif kind == "page" then
                 S.addButtonRow(view, row.page.title, live, nil, L.SETTINGS_OPEN, function()
                     page.OpenTool(name, row.partKey)
@@ -1555,7 +1561,7 @@ function S.NewPage(frame, formName)
         S.bind(name, function()
             text:SetTextColor(moduleColor(module, gold))
             local on, total = Model.PartCount(module)
-            count:SetText(total and format("%d/%d", on, total) or "")
+            count:SetText(total and format("%d/%d", module.db.enabled and on or 0, total) or "")
             mark()
         end)
         row:SetScript("OnClick", pick)
@@ -1588,8 +1594,8 @@ function S.NewPage(frame, formName)
         Kit.AddTooltip(row, part.name, S.optionDescription(part.option), box)
         S.bind(name, function()
             if box then
-                box:SetChecked(module.db[part.key] and true or false)
-                box:SetEnabled(ns.OptionOn(module, part.option))
+                box:SetChecked(S.checked(module, part.option))
+                box:SetEnabled(S.optionLive(module, part.option))
             end
             if module.db.enabled and not module.locked and ns.PartOn(module, part.key) then
                 text:SetTextColor(HIGHLIGHT_FONT_COLOR:GetRGB())

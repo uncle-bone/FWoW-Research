@@ -278,6 +278,32 @@ end
 
 -- Bank Alt ------------------------------------------------------------------------------------------
 
+---Whether the same rows can stay in the list. Attach needs every stack's current slot, even
+---when the total on the row didn't change.
+---@param before table[]
+---@param after table[]
+---@return boolean
+function internal.SameBankAltRows(before, after)
+    if #before ~= #after then
+        return false
+    end
+    for i, a in ipairs(before) do
+        local b = after[i]
+        if a.itemID ~= b.itemID or a.kept ~= b.kept or a.count ~= b.count or a.price ~= b.price
+            or a.name ~= b.name or a.icon ~= b.icon or a.quality ~= b.quality or a.link ~= b.link
+            or #a.stacks ~= #b.stacks then
+            return false
+        end
+        for j, stack in ipairs(a.stacks) do
+            local other = b.stacks[j]
+            if stack.bag ~= other.bag or stack.slot ~= other.slot or stack.count ~= other.count then
+                return false
+            end
+        end
+    end
+    return true
+end
+
 ---The stacks Bank Alt's Send Mail sends, in mails of `perMail` attachments, a stack each: every
 ---stack of `items` (Prices.BagItems' entries, most worth first) in that order, but the items kept
 ---out (`kept`). Each mail is a list of `{ bag, slot, itemID, count }`.

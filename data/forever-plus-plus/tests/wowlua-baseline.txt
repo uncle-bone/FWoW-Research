@@ -34,11 +34,6 @@
 2	ForeverPlusPlus/Modules/Tools/ConsoleVariables/ConsoleVariables.lua: warning[undefined-global] undefined global 'C_Console'
 1	ForeverPlusPlus/Modules/Tools/SelfTest.lua: warning[undefined-field] undefined field 'renownLevel' on type 'string'
 
-# The older call, used only where the newer one is missing: Crafting Costs tries
-# C_MerchantFrame.GetItemInfo first and checks GetMerchantItemInfo is there before calling it.
-1	ForeverPlusPlus/Modules/Character/Professions/CraftingCosts.lua: warning[deprecated] 'GetMerchantItemInfo' is deprecated
-1	ForeverPlusPlus/Modules/Character/Professions/CraftingCosts.lua: warning[wrong-flavor-api] API 'GetMerchantItemInfo' not available in flavor 'Forever' (available in: Classic, Classic Era)
-
 # Secret values we guard our own way: each is checked with ns.IsReadable or ns.IsNumber
 # (Lib/Secret.lua) before it's used, and the checker only knows canaccessvalue.
 1	ForeverPlusPlus/Lib/FriendlyPlates.lua: warning[secret-condition] boolean from `UnitIsUnit` may be secret; testing it errors in addon code; guard with `canaccessvalue` or use a `...FromBoolean` API

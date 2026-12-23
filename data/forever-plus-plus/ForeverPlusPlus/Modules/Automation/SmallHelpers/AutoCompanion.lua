@@ -18,7 +18,7 @@ local GetTime, IsMounted, IsStealthed = GetTime, IsMounted, IsStealthed
 local UnitInVehicle, UnitOnTaxi, UnitIsDeadOrGhost = UnitInVehicle, UnitOnTaxi, UnitIsDeadOrGhost
 local UnitExists, UnitCanAttack, UnitIsDead = UnitExists, UnitCanAttack, UnitIsDead
 local UnitIsFeignDeath = UnitIsFeignDeath
-local C_PetJournal, C_Spell, type, ipairs = C_PetJournal, C_Spell, type, ipairs
+local C_PetJournal, type, ipairs = C_PetJournal, type, ipairs
 
 local L = ns.L
 local maybe, isTrue = ns.IsTrueOrSecret, ns.IsTrue
@@ -72,12 +72,6 @@ module:AddOptions({
     { key = "instances", name = L.AUTOCOMPANION_INSTANCES, description = L.AUTOCOMPANION_INSTANCES_DESC },
 })
 
--- Food and Drink: every food's and drink's aura has one of these names (47 spells named Food and 18
--- named Drink in SpellName for 1.60.1.71139, wago.tools). Summoning while seated would stand the
--- player up and end the meal, so the names are read from the game and matched on the player.
-local FOOD = ns.GameData.Spell(433, "Food")
-local DRINK = ns.GameData.Spell(430, "Drink")
-
 local LOAD_DELAY = 4 -- seconds after a loading screen: the game may bring the pet back itself
 local DELAY = 2 -- seconds after anything else, so a summon never lands on the player's next press
 local RETRY = 3 -- seconds between looks while the player is briefly busy
@@ -97,29 +91,9 @@ local function summonedGUID()
     return ns.IsText(guid, true) and guid or nil
 end
 
-local foodNames
+-- Summoning while seated would stand the player up and end the meal.
 local function eating()
-    if not ns.AurasReadable() then
-        return true
-    end
-    if not foodNames then
-        local get = C_Spell and C_Spell.GetSpellName
-        foodNames = {}
-        for _, id in ipairs({ FOOD, DRINK }) do
-            local name = get and get(id)
-            if ns.IsText(name, true) then
-                foodNames[name] = true
-            end
-        end
-    end
-    local found = false
-    ns.EachAura("player", "HELPFUL", function(aura)
-        local name = aura.name
-        if ns.IsText(name, true) and foodNames[name] then
-            found = true
-        end
-    end)
-    return found
+    return ns.Consumables.Eating() ~= false -- unknown counts as eating
 end
 
 -- Whether the game took the pet away by itself just now: a loading screen, a mount, a flight, a

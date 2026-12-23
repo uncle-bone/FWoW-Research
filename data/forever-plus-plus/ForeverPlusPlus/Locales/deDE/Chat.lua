@@ -282,7 +282,7 @@ L.CHATTABRESIZE_PRESET_DESC = "Euer Layout des Bearbeitungsmodus gehört zum Spi
     .. "eigenes Layout an, dann wird die Höhe darin gespeichert."
 
 -- HideChatButtons
-L.HIDECHATBUTTONS_TITLE = "Chatknöpfe ausblenden"
+L.HIDECHATBUTTONS_TITLE = "Chatbuttons ausblenden"
 L.HIDECHATBUTTONS_DESC = "Blendet die Knöpfe neben dem Chatfenster aus, bis die Maus über dem Chat ist, "
     .. "und blendet sie mit seinen Reitern ein und aus."
 

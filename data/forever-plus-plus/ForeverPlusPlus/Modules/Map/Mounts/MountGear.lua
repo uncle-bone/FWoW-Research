@@ -20,7 +20,7 @@
 -- player is put on, since unbound gear would ask first.
 local _, ns = ...
 
-local pairs, select, type, tonumber, format = pairs, select, type, tonumber, string.format
+local pairs, next, select, type, tonumber, format = pairs, next, select, type, tonumber, string.format
 local IsMounted, CursorHasItem, GetCursorInfo = IsMounted, CursorHasItem, GetCursorInfo
 local PickupInventoryItem, IsInventoryItemLocked = PickupInventoryItem, IsInventoryItemLocked
 local C_Container, C_Item = C_Container, C_Item
@@ -46,6 +46,7 @@ local module = ns.modules.Mounts:NewPart({
     worn = {},
 })
 module.perCharacter = { worn = true }
+ns.Equipment.RegisterSwaps(function() return module.db and module.db.worn end)
 module.added = "1.10.0"
 -- The game's rules, not ours; a notice with no button.
 module.notice = { text = L.NOTICE_WAITS_COMBAT, description = L.MOUNTGEAR_NOTICE_DESC }
@@ -85,50 +86,75 @@ end
 
 -- Items ---------------------------------------------------------------------------------------
 
--- A link's fields after "item:", empty ones kept, or nil for something that isn't an item link.
-local function fields(link)
-    local body = ns.IsText(link, true) and link:match("item:([^|]+)")
-    if not body then
-        return nil
-    end
-    local out = {}
-    for value in (body .. ":"):gmatch("([^:]*):") do
-        out[#out + 1] = value
-    end
-    return out
-end
-
 local itemKey = ns.Equipment.ItemKey
 
--- Whether a link is mount speed gear for this inventory slot.
-local function isMountGear(link, slot)
-    local parts = fields(link)
-    if not parts then
-        return false
+-- Only the item ID and enchant matter here. Ask the client for the type only for an
+-- enchant that could be Riding Skill or Mithril Spurs.
+local function mountSlot(link, trinket)
+    local id, enchant = link:match("item:(%d+):?(%d*)")
+    if (trinket == TRINKET1 or trinket == TRINKET2) and id and TRINKETS:Get(tonumber(id)) == true then
+        return trinket
     end
-    if slot == TRINKET1 or slot == TRINKET2 then
-        return TRINKETS:Get(tonumber(parts[1])) == true
+    local number = tonumber(enchant)
+    local wanted = number and number ~= 0 and ENCHANTS:Get(number)
+    if wanted and wanted == select(4, C_Item.GetItemInfoInstant(link)) then
+        if wanted == "INVTYPE_HAND" then return HANDS end
+        if wanted == "INVTYPE_FEET" then return FEET end
     end
-    local enchant = tonumber(parts[2])
-    local equipLoc = enchant and select(4, C_Item.GetItemInfoInstant(link))
-    local wanted = enchant and ENCHANTS:Get(enchant)
-    return wanted ~= nil and wanted == equipLoc and (slot == HANDS and equipLoc == "INVTYPE_HAND"
-        or slot == FEET and equipLoc == "INVTYPE_FEET")
 end
 
--- The first bag slot whose item passes `test(link)`: bag, slot, link, and whether it's locked.
--- Unbound gear is left, since putting it on would ask first, unless `wasWorn`: an item we took
--- off was worn already, so one still unbound never binds (Goblin Jumper Cables) and nothing asks.
-local function findInBags(test, wasWorn)
-    return ns.Bags.Each(function(bag, slot, info)
+-- Look for all the requested slots together. On dismount, compare the full key (including
+-- suffix and gems) only for IDs we need. A previously worn item can be unbound if it never
+-- binds, as with Goblin Jumper Cables. Never put on new unbound gear.
+local function findInBags(needed, restoring)
+    local found, left, unbound = {}, 0, {}
+    local trinket, byKey, ids
+    if restoring then byKey, ids = {}, {} end
+    for slot, key in pairs(needed) do
+        left = left + 1
+        if restoring then
+            byKey[key] = slot
+            local id = key:match("^%d+")
+            if id then ids[id] = true end
+        elseif slot == TRINKET1 or slot == TRINKET2 then
+            trinket = slot
+        end
+    end
+    if left == 0 then return found end
+    ns.Bags.Each(function(bag, index, info)
         local link = info and info.hyperlink
-        if ns.IsText(link, true) and test(link) then
-            if info.isBound == false and not wasWorn then
-                return nil
+        if not ns.IsText(link, true) then return end
+        local slot
+        if restoring then
+            if ids[link:match("item:(%d+)")] then
+                slot = byKey[itemKey(link)]
             end
-            return bag, slot, link, ns.IsTrueOrSecret(info.isLocked)
+        elseif info.isBound ~= false then
+            slot = mountSlot(link, trinket)
+        end
+        if needed[slot] and not found[slot] then
+            local item = { bag = bag, index = index, link = link }
+            if restoring and info.isBound == false then
+                -- Only when no bound one turns up: a spare that binds when equipped would ask.
+                unbound[slot] = unbound[slot] or item
+                return
+            end
+            found[slot] = item
+            left = left - 1
+            if left == 0 then return true end
         end
     end)
+    for slot, item in pairs(unbound) do
+        found[slot] = found[slot] or item
+    end
+    return found
+end
+
+-- A previous swap can change the bags. Never pick up a stale match. Retry with a fresh scan.
+local function ready(item, restoring)
+    local info = C_Container.GetContainerItemInfo(item.bag, item.index)
+    return info and ns.IsText(info.hyperlink, true) and info.hyperlink == item.link
+        and (restoring or info.isBound ~= false) and not ns.IsTrueOrSecret(info.isLocked)
 end
 
 local swap = ns.Equipment.Swap
@@ -141,34 +167,19 @@ local tries = 0 -- retries after a lock since the last event
 local afterCombat = false -- a run is waiting for combat to end
 local update
 
--- Puts mount speed gear on in `slot`. True when something was locked, to try again.
-local function putOn(slot)
+-- Leave the player's own riding gear on, including a trinket in the other slot.
+local function alreadyOn(slot)
     local worn = ns.Equipment.Worn(slot)
-    if worn and isMountGear(worn, slot) then
-        return false -- already on, ours or the player's
+    if worn and mountSlot(worn, slot) == slot then
+        return true
     end
     local other = slot == TRINKET1 and TRINKET2 or slot == TRINKET2 and TRINKET1 or nil
     local otherWorn = other and ns.Equipment.Worn(other)
-    if otherWorn and isMountGear(otherWorn, other) then
-        return false -- the other trinket slot has it
-    end
-    local bag, bagSlot, link, locked = findInBags(function(candidate)
-        return isMountGear(candidate, slot)
-    end)
-    if not bag then
-        return false
-    elseif locked or ns.IsTrueOrSecret(IsInventoryItemLocked(slot)) then
-        return true
-    end
-    if not swap(bag, bagSlot, slot) then
-        return false -- the client won't put it there (a level or skill it needs): leave it
-    end
-    module.db.worn[slot] = { put = itemKey(link), back = worn and itemKey(worn) or false, link = worn }
-    return false
+    return otherWorn and mountSlot(otherWorn, other) == other
 end
 
--- Puts back what mount speed gear replaced in `slot`. True when something was locked.
-local function takeOff(slot)
+-- Resolve empty or changed slots first. Collect the items we still need from the bags.
+local function needBack(slot, needed)
     local record = module.db.worn[slot]
     if type(record) ~= "table" then
         module.db.worn[slot] = nil
@@ -191,27 +202,88 @@ local function takeOff(slot)
         if done == "full" then
             module.db.worn[slot] = nil
             module:Print(format(L.MOUNTGEAR_BAGS_FULL, worn))
-        elseif done then
-            module.db.worn[slot] = nil
+            return false
         end
-        return false
-    end
-    local bag, bagSlot, _, locked = findInBags(function(candidate)
-        return itemKey(candidate) == record.back
-    end, true)
-    if not bag then
-        module.db.worn[slot] = nil
-        module:Print(format(L.MOUNTGEAR_MISSING, ns.IsText(record.link, true) and record.link or record.back))
-        return false
-    elseif locked then
+        record.returning = done or nil
         return true
     end
-    -- Refused (often just after getting off), it stays remembered and is tried again shortly.
-    if swap(bag, bagSlot, slot) then
+    if ns.IsText(record.back, true) then
+        needed[slot] = record.back
+    else
         module.db.worn[slot] = nil
-        return false
     end
-    return true
+    return false
+end
+
+-- Restore before searching for riding gear: changing the trinket slot while mounted can
+-- move Carrot on a Stick back into the bags for the next search.
+local function takeOff(wanted)
+    if not next(module.db.worn) then return false end
+    local worn, needed, again = module.db.worn, {}, false
+    for slot in pairs(worn) do
+        local number = tonumber(slot)
+        if number and not wanted[number] then
+            again = needBack(number, needed) or again
+        elseif not number then
+            worn[slot] = nil
+        end
+    end
+    local found = findInBags(needed, true)
+    for slot, key in pairs(needed) do
+        local item = found[slot]
+        if ns.IsTrueOrSecret(IsInventoryItemLocked(slot)) then
+            again = true
+        elseif itemKey(ns.Equipment.Worn(slot)) ~= worn[slot].put then
+            worn[slot] = nil -- another swap changed this slot while the bags were being searched
+        elseif not item then
+            local link = worn[slot].link
+            worn[slot] = nil
+            module:Print(format(L.MOUNTGEAR_MISSING, ns.IsText(link, true) and link or key))
+        else
+            -- Remembered until the slot shows it landed (needBack), since the server can still
+            -- refuse what the client sent. Also looked at again when locked, moved or refused here.
+            if ready(item, true) and swap(item.bag, item.index, slot) then
+                worn[slot].returning = true
+            end
+            again = true
+        end
+    end
+    return again
+end
+
+local function putOn(wanted)
+    local again = false
+    for slot in pairs(wanted) do
+        local record = module.db.worn[slot]
+        if type(record) == "table" and record.returning then
+            -- Mounted again while the original was on its way back: wait for the slot, then see.
+            if ns.IsTrueOrSecret(IsInventoryItemLocked(slot)) then
+                again = true
+            else
+                local worn = ns.Equipment.Worn(slot)
+                if worn and itemKey(worn) == record.put then
+                    record.returning = nil -- refused, so ours is still on
+                else
+                    module.db.worn[slot] = nil
+                end
+            end
+        end
+        if module.db.worn[slot] or alreadyOn(slot) then
+            wanted[slot] = nil
+        end
+    end
+    if not next(wanted) then return again end
+    for slot, item in pairs(findInBags(wanted, false)) do
+        if not ready(item, false) or ns.IsTrueOrSecret(IsInventoryItemLocked(slot)) then
+            again = true
+        else
+            local worn = ns.Equipment.Worn(slot)
+            if swap(item.bag, item.index, slot) then
+                module.db.worn[slot] = { put = itemKey(item.link), back = worn and itemKey(worn) or false, link = worn }
+            end
+        end
+    end
+    return again
 end
 
 -- Whether mount speed gear should be on now.
@@ -297,21 +369,8 @@ update = function()
     end
     local db = module.db
     local wanted = mounted() and slots(db) or {}
-    local again = false
-    -- Put back first, so a trinket slot changed in the options is freed before the other is used.
-    for slot in pairs(db.worn) do
-        local number = tonumber(slot)
-        if number and not wanted[number] then
-            again = takeOff(number) or again
-        elseif not number then
-            db.worn[slot] = nil
-        end
-    end
-    for slot in pairs(wanted) do
-        if not db.worn[slot] then
-            again = putOn(slot) or again
-        end
-    end
+    local again = takeOff(wanted)
+    again = putOn(wanted) or again
     -- A lock is the client finishing a move; one that doesn't clear gives up until the next event.
     if again and tries < MAX_TRIES then
         tries = tries + 1
@@ -340,12 +399,7 @@ function module:OnDisable()
     if ns.Units.PlayerBusy() or CursorHasItem() then
         return
     end
-    for slot in pairs(self.db.worn) do
-        local number = tonumber(slot)
-        if number then
-            takeOff(number)
-        end
-    end
+    takeOff({})
 end
 
 function module:OnOptionChanged()

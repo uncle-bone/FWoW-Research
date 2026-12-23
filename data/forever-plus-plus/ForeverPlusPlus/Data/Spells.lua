@@ -22,6 +22,19 @@ ns.Data.spells = {
     FIND_TREASURE = { 2481, "Find Treasure" },
 }
 
+-- The auras on you while you eat or drink (Lib/Consumables.lua), by spell ID, a spell for each name:
+-- the many foods and drinks named Food, Drink, Nutritious Food, or Nutritious Drink have their own IDs.
+-- The rest have an aura named after the item. From the auras the client's items give that end when you
+-- stand up (ItemXItemEffect, ItemEffect, SpellEffect, SpellInterrupts, SpellName; wago.tools, build
+-- 1.60.1.71619, read 2026-12-23).
+ns.Data.eating = {
+    [433] = "Food", [430] = "Drink", [1248377] = "Nutritious Food", [1249906] = "Nutritious Drink",
+    [833] = "Green Tea", [18124] = "Blessed Sunfruit", [18140] = "Blessed Sunfruit Juice", [21149] = "Egg Nog",
+    [23698] = "Alterac Spring Water", [25990] = "Graccu's Mince Meat Fruitcake", [26030] = "Windblossom Berries",
+    [26263] = "Dim Sum", [29038] = "Fizzy Energy Drink", [29055] = "Refreshing Red Apple",
+    [1269354] = "Ketharas' Hyjal Stew", [1312719] = "Restorative Bread",
+}
+
 ---A shared spell's ID, registered for Self Test. Call it as a file loads, after Lib/GameData.lua.
 ---@param key string a key of `ns.Data.spells`
 ---@return number

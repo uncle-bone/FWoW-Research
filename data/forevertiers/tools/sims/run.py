@@ -17,6 +17,7 @@ OUT = os.path.join(ROOT, 'data', 'sims.json')
 SPELLS = os.path.join(ROOT, 'data', 'spells.json')
 GUIDES = os.path.join(ROOT, 'data', 'talent-builds.json')
 TRI = {'TristateEffectMissing': 0, 'TristateEffectRegular': 1, 'TristateEffectImproved': 2}
+MAX_RAID_PIECES = 2  # a pre-raid set may hold one or two items the raid loot guides also list (some Warrior sets do)
 TANK_BOSS_DAMAGE = 4000  # boss swing for tanks: hard enough to matter, low enough that no pre-raid tank dies (a dead tank takes no damage and would look better)
 HEALING_MODEL = {'hps': 985, 'cadenceSeconds': 0.3, 'cadenceVariation': 0.64, 'absorbFrac': 0.015,
                  'burstWindow': 6, 'inspirationUptime': 0.25}
@@ -92,8 +93,21 @@ def guide_talents(b):
     return g['t']
 
 
+def raid_pieces(items):
+    """How many of these equipped items drop in a raid (data/raids.json)."""
+    raid = json.load(open(os.path.join(ROOT, 'data', 'raids.json'), encoding='utf-8'))['items']
+    return sum(str(x.get('id')) in raid for x in items)
+
+
 def player_of(b):
     p, setup = preset_player(b)
+    if b.get('pre'):  # the preset now wears raid gear: use WoWSims' own pre-raid set of the spec
+        g = load(os.path.join(spec_dir(b), b['pre']))
+        p['equipment'] = g.get('equipment', g)
+    # Every build is compared in pre-raid gear. WoWSims sometimes swaps a preset to raid gear; that must not slip in.
+    n = raid_pieces(p.get('equipment', {}).get('items', []))
+    if n > MAX_RAID_PIECES:
+        raise RuntimeError('the preset wears %d raid items: point `pre` in builds.py at its pre-raid set' % n)
     t = guide_talents(b)
     if t:
         p['talentsString'] = t
@@ -256,7 +270,11 @@ def main():
     encounter = None
     for b in BUILDS:
         if b['src'] == 'siml' and not b.get('build') or b['src'] == 'buildjson':
-            _, s = player_of(b)
+            try:
+                _, s = player_of(b)
+            except Exception as e:  # noqa: BLE001  (run_one fails on it too and records the error)
+                print('%-20s preset not read: %s' % (b['id'], e), flush=True)
+                continue
             sources.append(s)
             if encounter is None and s.get('encounter') and b.get('role', 'dps') == 'dps':
                 encounter = s['encounter']

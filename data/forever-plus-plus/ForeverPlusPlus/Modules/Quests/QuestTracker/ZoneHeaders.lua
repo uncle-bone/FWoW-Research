@@ -58,10 +58,11 @@ end
 -- it a Settings preview shows (Lib/Previews.lua's questtracker stage), which is laid out by the
 -- same code. `holder` is our frame on the section's contents, for the headers; `texts` our
 -- headers (each its name's font string, with its other parts on it), reused in order; `shifted`
--- the blocks we anchored lower and `hidden` those of a collapsed zone we hid; `extended` whether
--- we gave the section a height other than Blizzard's. A sample's also has `headers` (each
--- quest's zone, in place of the quest log's), `collapsed` (its own collapsed zones, so a click
--- on it changes nothing of the character's), `off` (drawn without us), and `onChange`.
+-- the blocks we anchored lower and `hidden` those of a collapsed zone we hid, `regions` what went
+-- with them that isn't inside them, by `pass`; `extended` whether we gave the section a height
+-- other than Blizzard's. A sample's also has `headers` (each quest's zone, in place of the quest
+-- log's), `collapsed` (its own collapsed zones, so a click on it changes nothing of the
+-- character's), `off` (drawn without us), and `onChange`.
 local views = setmetatable({}, { __mode = "k" })
 local layout
 
@@ -72,6 +73,8 @@ local function viewOf(frame)
             texts = {},
             shifted = setmetatable({}, { __mode = "k" }),
             hidden = setmetatable({}, { __mode = "k" }),
+            regions = setmetatable({}, { __mode = "k" }),
+            pass = 0,
             extended = false,
         }
         views[frame] = view
@@ -106,6 +109,27 @@ local function anchor(frame, block, relative, point, base, extra)
     block:SetPoint("LEFT", block.offsetX or frame.blockOffsetX or 20, 0)
     if not block.fixedWidth then
         block:SetPoint("RIGHT")
+    end
+end
+
+-- Hides or shows what belongs to a block but isn't inside it: a quest's item button and its timer
+-- and progress bars hang from the block and sit on the section's contents, so hiding the block
+-- leaves them on screen. `addedRegions` is Blizzard's list of them for the block
+-- (ObjectiveTrackerBlockMixin:OnAddedRegion), made anew each layout. Blizzard shows one only as it
+-- takes it from its pool, so one it goes on using stays as we left it until it's shown here.
+-- `regions` remembers those we hid, by the pass that last saw them in a hidden block.
+local function showRegions(view, block, show)
+    local regions = view.regions
+    for region in pairs(type(block.addedRegions) == "table" and block.addedRegions or {}) do
+        if show then
+            if regions[region] then
+                regions[region] = nil
+                region:Show()
+            end
+        elseif region:GetParent() ~= block then
+            regions[region] = view.pass
+            region:Hide()
+        end
     end
 end
 
@@ -455,6 +479,7 @@ function layout(available, sample)
     -- which is where that zone's quests would have started. The blocks after `last` are hidden,
     -- and the section ends above them (`cut`).
     local n, saved, cut = 0, 0, 0
+    view.pass = view.pass + 1
     local relative, point, base
     local shut = false
     for i = 1, count do
@@ -465,6 +490,7 @@ function layout(available, sample)
             cut = cut + current:GetHeight() + between
             shifted[current] = nil
             current:Hide()
+            showRegions(view, current, false)
             hiddenBlocks[current] = true
         else
             if title then
@@ -485,8 +511,10 @@ function layout(available, sample)
             if shut then
                 saved = saved + current:GetHeight() + between
                 current:Hide()
+                showRegions(view, current, false)
                 hiddenBlocks[current] = true
             else
+                showRegions(view, current, true)
                 if hiddenBlocks[current] then
                     current:Show()
                     hiddenBlocks[current] = nil
@@ -510,6 +538,12 @@ function layout(available, sample)
     for old in pairs(hiddenBlocks) do
         if not seen[old] then
             hiddenBlocks[old] = nil
+        end
+    end
+    -- Nor what went with one: back in Blizzard's pool, which shows it when it's next taken.
+    for region, pass in pairs(view.regions) do
+        if pass ~= view.pass then
+            view.regions[region] = nil
         end
     end
     wipe(seen)

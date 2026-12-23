@@ -40,6 +40,7 @@ local module = ns.modules.Gathering:NewPart({
 }, {
     track = "both", -- a key of SPELLS
     treasure = false, -- Find Treasure too, after the Track choice's spells
+    pauseInBattlegrounds = false,
     reapply = true,
     swap = false,
     swapEvery = 10, -- seconds between swaps
@@ -91,6 +92,12 @@ module:AddOptions({
             local _, race = UnitRace("player")
             return race == "Dwarf"
         end,
+    },
+    {
+        key = "pauseInBattlegrounds",
+        name = L.GATHERINGTRACKING_PAUSE_BG,
+        description = L.GATHERINGTRACKING_PAUSE_BG_DESC,
+        added = "2.0.0",
     },
     {
         key = "reapply",
@@ -194,7 +201,7 @@ end
 
 -- Turning tracking back on --------------------------------------------------------------------
 
-local want = false -- turn tracking back on at the next chance
+local retry -- callback for the current watch, forgotten when it stops
 local timer = ns.Frames.Timer(module) -- the next check, stopped by Core when the module turns off
 local deadline = 0 -- GetTime() until which to keep checking
 
@@ -228,14 +235,39 @@ local function chosen(spells, spellID)
     return false
 end
 
+local ticker
+
+local function stopSwapping()
+    if ticker then
+        ticker:Cancel()
+        ticker = nil
+    end
+end
+
+-- `switch` stays: a Track choice made while paused in a battleground is applied on leaving it.
+local function stopTrackingTimers()
+    timer:Cancel()
+    stopSwapping()
+    retry, turnedOn = nil, nil
+end
+
+-- A timer can come due before PLAYER_ENTERING_WORLD. Check again at the time of each cast.
+local function paused()
+    return module.db.pauseInBattlegrounds and ns.Instances.Here() == "pvp"
+end
+
 local function reapply()
-    if not (want and (module.db.reapply or switch)) or blocked then
-        want, switch = false, false
+    if paused() then
+        stopTrackingTimers()
+        return
+    end
+    if not (module.db.reapply or switch) or blocked then
+        retry, switch = nil, false
         return
     end
     if busy() then
         deadline = GetTime() + WATCH -- the time to watch starts once the player can cast
-        timer:Start(RETRY, reapply)
+        timer:Start(RETRY, retry)
         return
     end
     local index, ours, any, active = scan()
@@ -262,24 +294,13 @@ local function reapply()
     switch = false
     -- Look again until the time is up, whether something was on or we just turned it on.
     if module.db.reapply and GetTime() < deadline then
-        timer:Start(RETRY, reapply)
+        timer:Start(RETRY, retry)
     else
-        want = false
-    end
-end
-
--- Login, /reload, zoning, and coming back to life. The tracking list can lag the event a little.
-local function request()
-    want = true
-    deadline = GetTime() + WATCH
-    if not timer:IsPending() then
-        timer:Start(1, reapply)
+        retry = nil
     end
 end
 
 -- Swapping ------------------------------------------------------------------------------------
-
-local ticker
 
 -- Mute Swap Sound: the tracking spell's cast sound isn't in the client's spell tables (no
 -- SpellXSpellVisual row for either spell, build 70938), so there's no one file to mute. The game's
@@ -290,6 +311,10 @@ local ticker
 local SFX = "Sound_EnableSFX"
 
 local function swap()
+    if paused() then
+        stopTrackingTimers()
+        return
+    end
     if blocked or busy() then
         return
     end
@@ -321,17 +346,39 @@ local function swap()
     end
 end
 
-local function stopSwapping()
-    if ticker then
-        ticker:Cancel()
-        ticker = nil
+local function startSwapping()
+    stopSwapping()
+    if module.db.swap and not blocked and not paused() then
+        local handle
+        handle = C_Timer.NewTicker(module.db.swapEvery, function()
+            if ticker == handle then
+                swap()
+            end
+        end)
+        ticker = handle
     end
 end
 
-local function startSwapping()
-    stopSwapping()
-    if module.db.swap and not blocked then
-        ticker = C_Timer.NewTicker(module.db.swapEvery, swap)
+-- Login, /reload, zoning, and coming back to life. The tracking list can lag the event a little.
+local function request()
+    if paused() then
+        stopTrackingTimers()
+        return
+    end
+    -- Resume on leaving a battleground without resetting a running swap interval on every event.
+    if not ticker and module.db.swap then
+        startSwapping()
+    end
+    deadline = GetTime() + WATCH
+    if not timer:IsPending() then
+        -- A callback already queued before a pause must not run against a new watch on exit.
+        local function check()
+            if retry == check then
+                reapply()
+            end
+        end
+        retry = check
+        timer:Start(1, check)
     end
 end
 
@@ -369,12 +416,12 @@ function module:OnEnable()
     self:On("ADDON_ACTION_FORBIDDEN", onBlocked)
     ns.CVars.RestoreAll(self.db.saved) -- left off by 1.6.0, after a /reload in the middle of a swap
     onTrackingChanged()
-    startSwapping()
     request()
 end
 
 function module:OnDisable()
-    stopSwapping()
+    stopTrackingTimers()
+    switch = false
     ns.CVars.RestoreAll(self.db.saved)
 end
 
@@ -383,6 +430,8 @@ ns.CVars.Track(module)
 function module:OnOptionChanged(key)
     if key == "swap" or key == "swapEvery" then
         startSwapping()
+    elseif key == "pauseInBattlegrounds" and ns.Instances.Here() == "pvp" then
+        request()
     elseif key == "reapply" and self.db.reapply then
         request()
     elseif key == "track" or key == "treasure" then

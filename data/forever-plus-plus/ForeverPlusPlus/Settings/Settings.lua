@@ -109,10 +109,7 @@ local function askDefaults()
     })
 end
 
----On a fresh install, once, which modules to start with, so a player with a UI replacement (ElvUI,
----a unit frame addon) can start with everything off in one click: All Modules Off | Recommended
----Defaults | Presets.... Recommended Defaults are on until they pick, so that button is the
----popup's Cancel, and Escape keeps them too.
+---The off base is already in effect. Escape or dismissing the welcome keeps it.
 ---Called at login (Init.lua), after ns.Start marks the install fresh (`ns.db.pickPreset`).
 function ns.OfferPresets()
     if not (ns.db and ns.db.pickPreset) then
@@ -121,9 +118,9 @@ function ns.OfferPresets()
     ns.db.pickPreset = nil -- asked once, whatever the answer
     ns.AfterCombat(function()
         ns.ConfirmButtons("PRESETS_WELCOME", L.PRESETS_WELCOME, {
-            { text = L.PRESETS_OFF, fn = function() ns.UsePreset("off") end },
+            { text = L.DEFAULTS_RECOMMENDED, fn = function() ns.ApplyPreset() end },
             ns.Presets.MenuButton(ns.UsePreset),
-        }, L.DEFAULTS_RECOMMENDED)
+        }, L.PRESETS_OFF)
     end)
 end
 
@@ -272,13 +269,46 @@ function S.refreshAll()
 end
 
 local function setEnabled(name, on)
-    ns.SetEnabled(name, on)
+    ns.Switch(name).Set(on)
     ns.RefreshSetting(name)
 end
 S.setEnabled = setEnabled
 
+-- Picking a marker or a sound starts just that part, like ticking a part checkbox.
+function S.optionSwitch(module, option)
+    if option.toggle then
+        return ns.PartControl(module, option.key)
+    end
+end
+
+function S.optionLive(module, option)
+    -- Choose the output before enabling a part that would create a general macro.
+    if option.prepare and option.part and not option.requires then
+        local control = ns.PartControl(module, option.part)
+        return control and control.Offered() and (not option.available or option.available())
+    end
+    local switch = S.optionSwitch(module, option)
+    if switch and not module.db.enabled then
+        return switch.Offered() and (not option.available or option.available())
+    end
+    return ns.OptionOn(module, option)
+end
+
+function S.checked(module, option)
+    local switch = S.optionSwitch(module, option)
+    if switch then
+        return switch.IsOn()
+    end
+    return module.db[option.key] and true or false
+end
+
 local function setOption(module, option, value)
-    ns.SetOption(module.name, option.key, value)
+    local switch = S.optionSwitch(module, option)
+    if switch then
+        switch.Set(value)
+    else
+        ns.SetOption(module.name, option.key, value)
+    end
     ns.RefreshSetting(module.name)
 end
 S.setOption = setOption
@@ -353,6 +383,12 @@ local function newModuleCheck(parent, name, size)
         box:HookScript("OnLeave", Kit.HideTooltip)
         return box
     end
+    if module.parts then
+        box:HookScript("OnEnter", function(self)
+            Kit.ShowTooltip(self, module.title or name, ns.Switch(name).Description())
+        end)
+        box:HookScript("OnLeave", Kit.HideTooltip)
+    end
     bind(name, function()
         box:SetChecked(module.db.enabled and true or false)
     end)
@@ -393,13 +429,17 @@ local function newDropdown(parent, module, option, width)
             end
         end)
     end
-    return Kit.NewDropdown(parent, width, function()
+    local dropdown = Kit.NewDropdown(parent, width, function()
         return option.choices
     end, function()
         return module.db[option.key]
     end, function(value)
         setOption(module, option, value)
     end)
+    if dropdown and option.mixedText and dropdown.SetDefaultText then
+        dropdown:SetDefaultText(option.mixedText)
+    end
+    return dropdown
 end
 S.newDropdown = newDropdown
 
@@ -549,7 +589,8 @@ local function addResetButton(view, row, module, option, pair, on)
         if pair then
             text = format(L.SETTINGS_RESET_PAIR, text, defaultText(module, pair))
         end
-        showTooltip(self, L.SETTINGS_RESET, format(L.SETTINGS_RESET_TO, text))
+        showTooltip(self, option.cvar and L.SETTINGS_RESET_GAME or L.SETTINGS_RESET,
+            format(L.SETTINGS_RESET_TO, text))
     end)
     button:SetScript("OnLeave", Kit.HideTooltip)
     view.updates[#view.updates + 1] = function()
@@ -566,14 +607,18 @@ S.addResetButton = addResetButton
 ---@param option table
 ---@return string|function|nil
 function S.optionDescription(option)
+    local description = option.description
+    if option.cvar then
+        description = format("%s\n\n%s", L.SETTINGS_GAME, description or "")
+    end
     if not (option.available and option.needs) then
-        return option.description
+        return description
     end
     return function()
         if option.available() then
-            return option.description
+            return description
         end
-        return format("%s\n\n%s", option.description or "", RED_FONT_COLOR:WrapTextInColorCode(option.needs))
+        return format("%s\n\n%s", description or "", RED_FONT_COLOR:WrapTextInColorCode(option.needs))
     end
 end
 
@@ -590,7 +635,7 @@ local function addOptionRow(view, module, option, byKey, done, gate, base, name)
         if gate and not gate() then
             return false
         end
-        return ns.OptionOn(module, option)
+        return S.optionLive(module, option)
     end
     local description = S.optionDescription(option)
     local depth, up = 0, parent
@@ -635,7 +680,7 @@ local function addOptionRow(view, module, option, byKey, done, gate, base, name)
     hover(box)
     if box then
         updates[#updates + 1] = function()
-            box:SetChecked(module.db[option.key] and true or false)
+            box:SetChecked(S.checked(module, option))
             box:SetEnabled(on())
         end
         addTooltip(row, option.name, description, box)
@@ -706,13 +751,14 @@ end
 -- `tooltip` goes under `text` in the row's tooltip; without it there's none.
 local function addGrayRow(view, text, shown, button, fn, tooltip)
     local gray = format("|cff999999%s|r", text)
+    local title = tooltip and { text = text, wrap = true } or text
     if button then
-        return addButtonRow(view, gray, nil, shown, button, fn, tooltip, text)
+        return addButtonRow(view, gray, nil, shown, button, fn, tooltip, title)
     end
     local row, label = addRow(view, gray, 0, nil, shown)
     label:SetWidth(view:GetWidth() - 8)
     row:SetHeight(max(ROW_HEIGHT, label:GetStringHeight() + 8))
-    addTooltip(row, text, tooltip)
+    addTooltip(row, title, tooltip)
     return row
 end
 

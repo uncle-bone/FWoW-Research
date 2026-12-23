@@ -113,14 +113,19 @@ jobs:
             echo "prerelease=$prerelease"
           } >> "$GITHUB_OUTPUT"
 
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+
+      # What ships is a copy without the code's comments, about a third of the download. The tool
+      # stops the build unless every file compiles to the same code, line numbers included.
       - name: Zip the addon folder
         env:
           NAME: ${{ steps.name.outputs.name }}
         run: |
-          mkdir -p dist
-          zip -rq "dist/$NAME.zip" ForeverPlusPlus
-          mkdir -p package
+          mkdir -p dist package
           cp -r ForeverPlusPlus package/
+          lua5.1 tools/strip.lua ForeverPlusPlus package/ForeverPlusPlus
+          (cd package && zip -rq "../dist/$NAME.zip" ForeverPlusPlus)
 
       - uses: actions/upload-artifact@v7
         with:

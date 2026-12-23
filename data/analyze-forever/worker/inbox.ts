@@ -1,12 +1,14 @@
 /**
  * What the Discord bot does when a message arrives (gateway.ts): it reads what is new in the reports
- * channel and starts one Claude Code run per message (runs.ts). Of the messages only the IDs of those
+ * channel, opens a thread on each message (tickets.ts) and starts one Claude Code run for it (runs.ts). Of the messages only the IDs of those
  * handled last are kept, which is enough to go on from after an outage or a new deploy.
  *
  * Message text is written by strangers. It is passed on as data; the task's own prompt says what to do.
  */
-import { describe, discord, startRun, type DiscordMessage } from './runs';
+import { discord, type DiscordMessage } from './discord';
+import { describe, startRun } from './runs';
 import type { Env, Storage } from './shared';
+import { MARK, openThread, react } from './tickets';
 
 const PAGE = 100;
 /** Each read also repeats the last five minutes, in case Discord showed two messages out of order. */
@@ -39,7 +41,11 @@ export async function handleMessages(env: Env, storage: Storage) {
     messages.sort((a, b) => BigInt(a.id) < BigInt(b.id) ? -1 : 1);
     for (const message of messages) {
       if (handled.includes(message.id)) continue;
-      if (isReport(message, env)) await startRun(env, storage, 'report', message.id, await describe(message));
+      if (isReport(message, env)) {
+        await openThread(env, message);
+        await startRun(env, storage, 'report', message.id, await describe(message));
+        await react(env, env.DISCORD_CHANNEL_ID!, message.id, MARK.working);
+      }
       handled = [...handled, message.id];
       newest = max(handled);
       handled = handled.filter(id => BigInt(id) >= newest - OVERLAP);

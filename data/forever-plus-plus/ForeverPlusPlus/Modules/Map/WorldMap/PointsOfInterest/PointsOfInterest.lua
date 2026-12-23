@@ -170,6 +170,13 @@ local function kind(key, sizeKey, name, description)
 end
 
 -- Each row's options go under its `section`, a smaller header in the part's section in Settings.
+-- Shared with the map filter so it offers exactly the same choices.
+ns.modules.WorldMap.internal.capitalChoices = {
+    { "ours", L.POI_CAPITALS_OURS },
+    { "blizzard", L.POI_CAPITALS_BLIZZARD },
+    { "off", L.POI_CAPITALS_OFF },
+}
+
 local options = {}
 local INSTANCES, CITIES, TRAVEL, OTHER = L.POI_SECTION_INSTANCES, L.POI_SECTION_CITIES,
     L.POI_SECTION_TRAVEL, L.POI_SECTION_OTHER
@@ -202,11 +209,7 @@ for _, rows in ipairs({
     -- Ours, Blizzard's, or none: ours hide Blizzard's city icons, so there's no checkbox.
     { section = CITIES, {
         key = "capitals", name = L.POI_CAPITALS, description = L.POI_CAPITALS_DESC,
-        choices = {
-            { "ours", L.POI_CAPITALS_OURS },
-            { "blizzard", L.POI_CAPITALS_BLIZZARD },
-            { "off", L.POI_CAPITALS_OFF },
-        },
+        choices = ns.modules.WorldMap.internal.capitalChoices,
     }, kind("capitals", "capitalSize") },
     { section = TRAVEL, kind("flightMasters", "flightSize", L.POI_FLIGHT, L.POI_FLIGHT_DESC) },
     { section = TRAVEL, {
@@ -330,18 +333,20 @@ KINDS.tram.world = "shipsWorld" -- it has none of its own
 KINDS.crossing.world = nil -- zone maps only
 internal.KINDS = KINDS
 
--- A flight master not learned yet (or not known to be): the flight point icon in its faction's
--- color, which on Forever is bronze.
+-- A flight master not learned yet (or not known to be): the flight point in its faction's color.
 local TAXI = { A = "TaxiNode_Alliance", H = "TaxiNode_Horde", N = "TaxiNode_Neutral" }
 
--- A learned one: the white flight master icon the minimap shows, or the faction's icon without
--- it. In Retail's atlas list; Unverified on Forever.
-local learnedIcon
-local function learnedAtlas(faction)
+-- FlightMaster has white pixels outside the boot, especially at the heel. Keep its silver art
+-- inside the outline of the gold boot (both 32x32 in ObjectIconsAtlas, Forever build 71346).
+local learnedIcon, learnedMask
+local function learnedArt(faction)
     if learnedIcon == nil then
-        learnedIcon = ns.Frames.HasAtlas("FlightMaster") and "FlightMaster" or false
+        learnedIcon = ns.Frames.FirstAtlas("FlightMaster") or false
+        if learnedIcon then
+            learnedMask = ns.Frames.FirstAtlas(TAXI.N)
+        end
     end
-    return learnedIcon or TAXI[faction]
+    return learnedIcon or TAXI[faction], learnedMask
 end
 
 local function atlasOf(kindInfo)
@@ -528,10 +533,9 @@ local function pinFor(point, mapID, world)
         info.title = place(point[5])
         info.lines = linesOf(L.POI_FLIGHT_MASTER, MapTooltip.Side(point[4]),
             MapTooltip.Detail(zoneName(mapID)))
-        -- Learned ones look like the minimap's; the rest keep the bronze flight point icon.
         local state = internal.learned(point)
         if state then
-            info.atlas = learnedAtlas(point[4])
+            info.atlas, info.maskAtlas = learnedArt(point[4])
         else
             info.atlas = TAXI[point[4]]
             if state == false then
@@ -575,6 +579,7 @@ local function pinFor(point, mapID, world)
     end
     return info
 end
+internal.pinFor = pinFor
 
 local function listedNear(listed, x, y)
     for _, point in ipairs(listed) do

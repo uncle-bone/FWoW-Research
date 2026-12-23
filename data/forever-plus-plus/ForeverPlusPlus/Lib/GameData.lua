@@ -322,15 +322,19 @@ function GameData.Audit()
     return report, ids
 end
 
----Drops what was learned for sets the addon no longer makes (a module or set that was removed).
+---Sets aside what was learned for sets the addon doesn't make now (Store.Hold): one that was
+---removed, or whose file failed to load.
 ---Every set is made as its file loads, so call it once the saved variables are loaded.
 ---@param db table ForeverPlusPlusDB
 function GameData.Prune(db)
     if type(db.gameData) ~= "table" then
         return
     end
-    for name in pairs(db.gameData) do
+    for name, saved in pairs(db.gameData) do
         if not sets[name] then
+            for key, value in pairs(type(saved) == "table" and saved or {}) do
+                ns.Store.Hold(db, "gameData", name, key, value)
+            end
             db.gameData[name] = nil
         end
     end

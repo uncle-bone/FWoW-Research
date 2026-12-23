@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-22 14:39 UTC against the published database (data b7621e3c1e3e65f1). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-23 14:56 UTC against the published database (data 7f332d1223deb567). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 48587 |
-| held (waiting for 2 players) | 9496 |
-| removed (junk / fake) | 247 |
-| recordings checked | 74 |
+| kept | 50840 |
+| held (waiting for 2 players) | 10124 |
+| removed (junk / fake) | 257 |
+| recordings checked | 75 |
 
 ## Senders
 
@@ -25,28 +25,29 @@ Checked 2026-12-22 14:39 UTC against the published database (data b7621e3c1e3e65
 | relay-vtim2y | 5 | 0 | 0 |  |
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 998 | 34 | 0 |  |
-| u3f88c0b30b7f | 1 | 0 | 0 |  |
-| u4d75d9779c1b | 3687 | 88 | 1 |  |
-| u4f815cc1a4b6 | 1934 | 64 | 2 |  |
-| u526e7d695fad | 3451 | 98 | 31 |  |
+| u3f88c0b30b7f | 262 | 4 | 0 |  |
+| u4d75d9779c1b | 4084 | 100 | 1 |  |
+| u4f815cc1a4b6 | 2022 | 67 | 2 |  |
+| u526e7d695fad | 3539 | 103 | 35 |  |
 | u61d6b1f8015a | 1125 | 28 | 0 |  |
-| u673856c8f840 | 2512 | 81 | 61 |  |
+| u673856c8f840 | 2652 | 89 | 65 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
-| u6f984c61879d | 1641 | 68 | 1 |  |
-| u84d7aaace3be | 4591 | 128 | 74 |  |
-| u8c967cb1ffe0 | 733 | 1385 | 0 |  |
-| u93a104862cce | 2378 | 0 | 74 |  |
-| u9d49447a6009 | 3208 | 2100 | 1 |  |
+| u6f984c61879d | 1643 | 66 | 1 |  |
+| u84d7aaace3be | 4908 | 135 | 76 |  |
+| u8c967cb1ffe0 | 838 | 1469 | 0 |  |
+| u93a104862cce | 2477 | 0 | 73 |  |
+| u9d49447a6009 | 3210 | 2098 | 1 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uae51eaa1f37e | 274 | 384 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ucf7276ec3c14 | 7241 | 150 | 1 |  |
-| ud6ffba990f0b | 1735 | 1330 | 0 |  |
+| ud6ffba990f0b | 1735 | 1332 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 2720 | 2514 | 0 |  |
+| uf32e8563464f | 3395 | 3019 | 1 |  |
+| ufd99585026ee | 79 | 2 | 0 |  |
 
-## Removed (247)
+## Removed (257)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176215 - bad or test name '|cFFfff468Soy|r |cFF1e66d3[58]|r'
@@ -61,7 +62,11 @@ Checked 2026-12-22 14:39 UTC against the published database (data b7621e3c1e3e65
 - `u526e7d695fad` resp c2554 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c2555 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c2556 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c255899 - impossible respawn {'lo': 55, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c256801 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c256807 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c257910 - impossible respawn {'lo': 33, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c263343 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c271988 - impossible respawn {'lo': 70, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c422 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c433 - impossible respawn {'lo': 54, 'n': 0, 's': 0}
@@ -102,11 +107,15 @@ Checked 2026-12-22 14:39 UTC against the published database (data b7621e3c1e3e65
 - `u673856c8f840` resp c251199 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u673856c8f840` resp c2556 - impossible respawn {'lo': 70, 'n': 0, 's': 0}
 - `u673856c8f840` resp c2559 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
+- `u673856c8f840` resp c256801 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u673856c8f840` resp c256807 - impossible respawn {'hi': 394, 'lo': 10, 'n': 0, 's': 0}
+- `u673856c8f840` resp c257901 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
+- `u673856c8f840` resp c257910 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
 - `u673856c8f840` resp c260422 - impossible respawn {'hi': 86, 'lo': 80, 'n': 0, 's': 0}
 - `u673856c8f840` resp c260444 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840` resp c260826 - impossible respawn {'lo': 86, 'n': 0, 's': 0}
 - `u673856c8f840` resp c262397 - impossible respawn {'lo': 23, 'n': 0, 's': 0}
+- `u673856c8f840` resp c263343 - impossible respawn {'lo': 58, 'n': 0, 's': 0}
 - `u673856c8f840` resp c269127 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840` resp c269275 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
 - `u673856c8f840` resp c270094 - impossible respawn {'lo': 46, 'n': 0, 's': 0}
@@ -170,6 +179,8 @@ Checked 2026-12-22 14:39 UTC against the published database (data b7621e3c1e3e65
 - `u84d7aaace3be` resp c2351 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c2354 - impossible respawn {'lo': 85, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c2360 - impossible respawn {'lo': 93, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c2371 - impossible respawn {'lo': 112, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c2374 - impossible respawn {'lo': 13, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c2384 - impossible respawn {'lo': 65, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c2403 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c2555 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
@@ -239,7 +250,6 @@ Checked 2026-12-22 14:39 UTC against the published database (data b7621e3c1e3e65
 - `u93a104862cce` resp c1530 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1532 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1536 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1538 - impossible respawn {'lo': 24, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1547 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1553 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1656 - impossible respawn {'lo': 31, 'n': 0, 's': 0}
@@ -264,8 +274,8 @@ Checked 2026-12-22 14:39 UTC against the published database (data b7621e3c1e3e65
 - `u93a104862cce` resp c2120 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862cce` resp c251169 - impossible respawn {'lo': 331, 'n': 0, 's': 0}
 - `u93a104862cce` resp c260428 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u93a104862cce` resp c267006 - impossible respawn {'lo': 197, 'n': 0, 's': 0}
 - `u93a104862cce` resp c271968 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
+- `u93a104862cce` resp c275437 - impossible respawn {'lo': 22, 'n': 0, 's': 0}
 - `u93a104862cce` resp c276020 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u93a104862cce` resp c2952 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u93a104862cce` resp c2954 - impossible respawn {'lo': 69, 'n': 0, 's': 0}
@@ -294,9 +304,10 @@ Checked 2026-12-22 14:39 UTC against the published database (data b7621e3c1e3e65
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 - `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
+- `uf32e8563464f` drun 1797963441-90 - impossible run: qc = -2700
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (9496)
+## Held (10124)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -598,4 +609,4 @@ Checked 2026-12-22 14:39 UTC against the published database (data b7621e3c1e3e65
 - `relay-fmh2tcimhii3` item 7002 - name 'Arktischer Rundschild', the database says 'Arctic Buckler'
 - `relay-fmh2tcimhii3` item 7073 - name 'Zerbrochener Fangzahn', the database says 'Broken Fang'
 - `relay-fmh2tcimhii3` item 7079 - name 'Kugel des Wassers', the database says 'Globe of Water'
-- ... and 9196 more (comb.json has them all)
+- ... and 9824 more (comb.json has them all)

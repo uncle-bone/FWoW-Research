@@ -5,18 +5,17 @@
 --     DungeonJournal (dungeon maps opened in it, and item marks on its loot lists), OpenMap (our
 --     map icons across its stitched map), Polestar (item marks on its item tiles);
 --   we read its data: Forever Leveling BiS (its stat weights, for Upgrade Arrows), QuestieDB,
---     Total RP 3.
+--     Polestar (quest items for Vendors), Total RP 3.
 -- Standing in for an addon that isn't installed is API Compatibility's (Modules/System/
 -- APICompatibility), a module of its own: off by default, and the opposite of this one's job.
 -- The parts here do nothing themselves. The code that works with each addon is in Lib/ and asks
 -- `ns.OtherAddons.On(key)` (Lib/OtherAddons.lua), which reads these checkboxes; this file tells
 -- it when one changed. Every part is always listed; one whose addon is missing says what it needs.
--- The parts are in the order of their names, which are the addons' own but for Bag Addons.
+-- The parts are in the order of their names, which are the addons' own but for Bag Addons. The one
+-- that acts by itself comes after them: Polestar Quest Names (PolestarQuestNames.lua), which works
+-- around a bug of Polestar's.
 --
--- On by default, and it stays on in All Modules Off: the bag addons, OpenMap, DungeonJournal's
--- maps, QuestieDB, and Total RP 3 were used whenever they were there before this module, and a
--- player who turns Item Marks on expects its marks in their bag addon. What's new is off: the
--- item marks in DungeonJournal, Polestar, and Forever Leveling BiS.
+-- Recommended Defaults allow integrations. All Modules Off requires a separate opt-in.
 local _, ns = ...
 
 local pairs, ipairs, format = pairs, ipairs, string.format
@@ -31,7 +30,6 @@ local module = ns.NewModule("CompatibleAddons", L.COMPATIBLEADDONS_DESC, {
 module.title = L.COMPATIBLEADDONS_TITLE
 module.group = "system"
 module.added = "2.0.0"
-module.presets = { off = { enabled = true } }
 
 -- The parts -------------------------------------------------------------------------------------
 
@@ -168,6 +166,29 @@ Store.Move(45, function(root)
     Store.MoveKeys(root, "WorldMap", "CompatibleAddons", { "openMap" })
 end)
 Store.OptionMoved("WorldMap", "openMap", "CompatibleAddons", "openMap")
+
+-- Before 51, "off" still allowed integrations. Keep that permission where a consumer
+-- was enabled. A saved decision on the master always wins. Old exports already contain
+-- their effective preset values, including this exception.
+Store.Move(51, function(root)
+    if root.preset ~= "off" then
+        return
+    end
+    local settings = root.settings
+    local own = settings.CompatibleAddons
+    if type(own) == "table" and own.enabled ~= nil then
+        return
+    end
+    for _, name in ipairs({ "ItemMarks", "Bags", "Enchanting", "Nameplates", "WorldMap",
+        "QuestPins", "Townsfolk", "GatheringMap", "ItemTooltips", "Professions", "ChatText",
+        "CompassBar", "QuestItemButton", "Tooltips", "AuctionHouse", "ActionBars", "Waypoints" }) do
+        local consumer = settings[name]
+        if type(consumer) == "table" and consumer.enabled == true then
+            Store.Put(root, "CompatibleAddons", "enabled", true)
+            return
+        end
+    end
+end)
 
 -- Following the checkboxes ------------------------------------------------------------------------
 

@@ -6,6 +6,8 @@ local ns, eq, same, player = T.ns, T.eq, T.same, T.player
 
 -- The player: a level 30 Horde orc (race 2) warrior (class 1), unless a case changes it.
 local me = { race = 2, class = 1 }
+local cap = 60
+GetMaxPlayerLevel = function() return cap end
 UnitRace = function() return "Orc", "Orc", me.race end
 UnitClass = function() return "Warrior", "WARRIOR", me.class end
 
@@ -230,6 +232,38 @@ db.hideHigh = true
 info[94] = { npcGiver = true }
 same(check(94), { true }, "rules: a quest with no level shows")
 
+-- The XP filter uses the reward for this quest at the player's level. A later quest
+-- in the chain cannot make this one worth XP. Tooltip details are a separate setting.
+local requests, rewards = 0, { [1] = 20, [82] = 100, [90] = 5, [95] = 0, [96] = 150 }
+local estimate = ns.QuestieDB.QuestXP
+ns.QuestieDB.QuestXP = function(id, level)
+    requests = requests + 1
+    eq(level, player.level, "XP uses the player's level")
+    return rewards[id]
+end
+quest(95, { next = 96 })
+quest(96)
+quest(97)
+same(check(95), { true }, "zero XP still shows by default")
+same(check(97), { true }, "unknown XP still shows by default")
+eq(requests, 0, "no XP calls with the filter off")
+db.xpOnly = true
+same(check(1), { true }, "positive XP with tooltip details off")
+same(check(95), { false, "no XP" }, "zero XP even though the next quest gives XP")
+same(check(97), { false, "no XP" }, "no known XP")
+same(check(82), { true, "upcoming" }, "upcoming quests keep their marker")
+same(check(90), { false, "low" }, "other filters still apply")
+db.low = "fade"
+same(check(90), { true, "low" }, "a reduced reward still counts")
+db.low = "hide"
+cap = player.level
+same(check(1), { false, "no XP" }, "no available XP at the level cap")
+cap = 60
+same(check(1), { true }, "recheck the reward when the cap changes")
+db.xpOnly = false
+same(check(95), { true }, "turning off the filter restores quests")
+ns.QuestieDB.QuestXP = estimate
+
 -- The level and title a pin writes.
 eq(internal.Level(1), 30, "level: QuestieDB's when the game has none")
 eq(internal.Level(999), nil, "level: an unknown quest")
@@ -272,7 +306,9 @@ logged[6] = { questID = 105 } -- objectives left
 logged[7] = { questID = 106 }
 complete[106] = true
 db.hidden[106] = true
+db.xpOnly = true
 same(internal.ReadyQuests(), { 101, 102, 104 }, "turn-ins: complete, asking nothing, or ready; not failed, unfinished, or hidden")
+db.xpOnly = false
 db.hidden[106] = nil
 for i = #logged, 1, -1 do
     logged[i] = nil
@@ -338,3 +374,69 @@ same({ internal.LevelShown(30, 24) }, { true, "low" }, "sample: low, faded")
 db.low = "hide"
 same({ internal.LevelShown(30, 35) }, { false, "high" }, "sample: high")
 same({ internal.LevelShown(30, nil) }, { true }, "sample: no level")
+
+-- A mixed giver keeps just the rewarding quest on both maps. Change the real map
+-- submenu and check that it uses the same option and invalidates the minimap's list.
+local buildMenu, worldFill, miniFind
+local addon = T.Whole(function(e)
+    e.GetMaxPlayerLevel = function() return 60 end
+    e.C_Map = { GetMapInfo = function() return { mapType = 3 } end }
+    e.C_QuestLog = {}
+end, function(path, a, loaded)
+    if loaded ~= nil then return end
+    if path == "Modules/Quests/QuestPins/Map.lua" then
+        a.WorldMap.AddFilter = function(_, _, build) buildMenu = buildMenu or build end
+        a.MapPins.New = function(fill)
+            worldFill = worldFill or fill
+            return { Enable = function() end, Disable = function() end, Refresh = function() end }
+        end
+    elseif path == "Modules/Quests/QuestPins/Minimap.lua" then
+        a.MinimapPins.NewLayer = function(_, options)
+            miniFind = miniFind or options.find
+            return { Set = function() end, Refresh = function() end }
+        end
+    end
+end)
+local pins = addon.modules.QuestPins
+pins.enabled, pins.db = true, pins.defaults
+pins.db.minimap = true
+local rules = pins.internal
+rules.ready = true
+rules.Done, rules.InLog = function() return false end, function() return false end
+rules.ReadyQuests = function() return {} end
+rules.Title = function(id) return "Quest " .. id end
+rules.info = { [1] = { level = 30 }, [2] = { level = 30 }, [3] = { level = 30 } }
+rules.byMap = { [1411] = {
+    { kind = "npc", id = 1, xs = { 0.5 }, ys = { 0.4 }, quests = { 1, 2 } },
+    { kind = "npc", id = 2, xs = { 0.7 }, ys = { 0.6 }, quests = { 3 } },
+} }
+addon.WorldMap.Get = function() return nil end
+addon.WorldMap.PlayerPosition = function() return nil end
+addon.QuestieDB.QuestXP = function(id) return id == 2 and 100 or nil end
+addon.SetOption = function(name, key, value)
+    eq(name, "QuestPins", "XP menu changes Quest Pins")
+    eq(key, "xpOnly", "XP menu uses the settings key")
+    pins.db[key] = value
+    pins:OnOptionChanged()
+end
+local menu, selected, toggle = {}
+function menu:CreateCheckbox(name, get, set)
+    if name == addon.L.QUESTPINS_XP_ONLY then selected, toggle = get, set end
+    return self
+end
+buildMenu(menu)
+local function checkMaps(expected)
+    local world, mini = {}, {}
+    worldFill(1411, function(_, _, pin) world[pin.quests[1]] = pin.quests end)
+    miniFind({ mapID = 1411 }, function(pin) mini[pin.quests[1]] = pin.quests end)
+    same(world, expected, "world map giver lists")
+    same(mini, expected, "minimap giver lists")
+end
+local all = { [1] = { 1, 2 }, [3] = { 3 } }
+eq(selected(), false, "XP filter defaults off")
+checkMaps(all)
+toggle()
+eq(selected(), true, "map menu reflects the enabled setting")
+checkMaps({ [2] = { 2 } })
+toggle()
+checkMaps(all)

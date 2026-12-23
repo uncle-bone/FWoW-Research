@@ -158,6 +158,19 @@ eq(WorldMap.FindMap("TheBar"), 1413, "FindMap: the start of a zone's name")
 eq(WorldMap.FindMap("#12"), 12, "FindMap: a map ID")
 eq(WorldMap.FindMap("#5"), nil, "FindMap: an unknown map ID")
 eq(WorldMap.FindMap("Nowhere"), nil, "FindMap: no such zone")
+-- Names in scripts Lua's %w doesn't know: Durotar in Russian, Elwynn Forest in Chinese.
+do
+    local durotar, elwynn = maps[1411].name, maps[1413].name
+    maps[1411].name = "\208\148\209\131\209\128\208\190\209\130\208\176\209\128"
+    maps[1413].name = "\232\137\190\229\176\148\230\150\135\230\163\174\230\158\151"
+    eq(WorldMap.FindMap("\208\180\209\131\209\128\208\190\209\130\208\176\209\128"), 1411,
+        "FindMap: a Russian name in lowercase")
+    eq(WorldMap.FindMap("\208\148\209\131\209\128"), 1411, "FindMap: the start of a Russian name")
+    eq(WorldMap.FindMap("\232\137\190\229\176\148\230\150\135\230\163\174\230\158\151"), 1413,
+        "FindMap: a Chinese name")
+    eq(WorldMap.FindMap("\208\157\208\181\209\130"), nil, "FindMap: no such Russian zone")
+    maps[1411].name, maps[1413].name = durotar, elwynn
+end
 eq(WorldMap.CanWaypoint(), true, "CanWaypoint")
 eq(WorldMap.SetWaypoint(1411, 0.5, 0.25), true, "SetWaypoint")
 eq(pin and pin.uiMapID == 1411 and pin.position.y == 0.25, true, "SetWaypoint sets the pin")

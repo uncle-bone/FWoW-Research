@@ -17,6 +17,7 @@ On Windows: `"C:\Program Files (x86)\Lua\5.1\lua.exe" tests/run.lua`. CI runs `l
 | `run.lua` | The runner. It finds every file in `spec/`, runs them in name order, and prints a line per spec and the totals. |
 | `lib/env.lua` | A fresh copy of the addon for each spec: stubbed WoW globals, an `ns`, the enUS Core and Map strings, the `Data/` files those need, and the pure-logic `Lib/` files. Also lists files: the TOC's (`T.LuaFiles`), the addon folder's (`T.DiskFiles`), and any repository folder's (`T.RepoFiles`). |
 | `lib/standin.lua` | The whole addon loaded offline, every file in the TOC, against a stand-in for each WoW global that isn't stubbed, for the `modules` and `migrations` specs (`T.Whole`). |
+| `lib/client.lua` | A client over that stand-in which modules can turn on in: nobody's around and every window is closed, its frames keep their events and scripts, and its timers run on a clock. For the `lifecycle` spec, which turns every module on and off. |
 | `lib/harness.lua` | The checks: `eq`, `same`, `near`, `ok`, `raises`. |
 | `lib/bytecode.lua` | The globals a file reads and writes, with their lines, and the strings in its code, from its Lua 5.1 bytecode (what `luac -l` lists as GETGLOBAL and SETGLOBAL), for the `globals` and `rules` specs. |
 | `lib/core.lua` | A fresh loaded Core for a spec, as `T.Core()`: the real `Core.lua` on stub frames and a stub clock (see The real Core). |
@@ -29,7 +30,7 @@ On Windows: `"C:\Program Files (x86)\Lua\5.1\lua.exe" tests/run.lua`. CI runs `l
 | `fixture.lua` | Makes a saved file as one release writes it, with every setting changed from its default, including those that are no option (frame places and scales), and a list of every module's data and where it was kept. Run in a checkout of that release; its header says how. |
 | `data/Saved-1.10.0.lua` | That file for 1.10.0, which the `fixture` spec brings up to date and reads back. Never edited by hand. |
 | `data/GameText.lua` | The client's own text in each language we ship, for the tags enUS names, and its names for our places. Written by `tools/datagen/generate.lua`; never edited by hand. |
-| `spec/*.lua` | One spec per area: a Lib file (`text`, `store`, `prices`, `cvars`, `units`, ...), Core by area (the `core_*` specs), the public API (`api`), what a plugin's module is handed (`plugins`), and checks across the addon (`docs`, `globals`, `locales`, `modules`, `release`, `rules`). |
+| `spec/*.lua` | One spec per area: a Lib file (`text`, `store`, `prices`, `cvars`, `units`, ...), Core by area (the `core_*` specs), the public API (`api`), what a plugin's module is handed (`plugins`), and checks across the addon (`docs`, `globals`, `lifecycle`, `locales`, `modules`, `release`, `rules`). |
 
 ## A spec
 

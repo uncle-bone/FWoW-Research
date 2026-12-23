@@ -1,9 +1,9 @@
 -- Macros' Smart Buff after the buffs: Elixirs and Stones' elixirs and weapon stones, Food Buff's
 -- food, and Sleeping Bag's bag, which the macro uses out of combat once nobody needs a buff from
--- you (SmartBuff.lua writes them as its `[nocombat] item:ID` clause). Elixirs and stones first, then
--- food, then the bag: an elixir is a moment's drink, a stone a few seconds' cast, food 10 seconds
--- sitting that a cast would cut short, and the bag a minute's rest that anything else ends, so
--- nothing undoes the one before.
+-- you (SmartBuff.lua writes them as its `[nocombat] item:ID` clause). The bag first, for its
+-- experience (a tester asked, 2026-12), then elixirs and stones, then food: an elixir is a moment's
+-- drink, a stone a few seconds' cast, and food 10 seconds sitting. While you rest in the bag for a
+-- bonus you still want, or eat or drink anything, nothing else is offered, as it would end that.
 --
 -- Elixirs and Stones: the best elixir in your bags (Lib/Consumables.lua: the highest item level
 -- your level can drink) that raises nothing an elixir on you raises now, since the game replaces an
@@ -83,12 +83,9 @@ local function aura(spellID)
     return found or false
 end
 
--- Whether you'd gain from unrolling the bag now: true, or false when you're rested enough or it
--- can't be told.
+-- Whether you'd gain from resting in the bag: true, or false when you're rested enough or it can't
+-- be told.
 local function wantsRest(db)
-    if aura(RESTING) ~= false then
-        return false -- resting in one now, or unknown
-    end
     local rested = aura(RESTED)
     if rested == false then
         return true
@@ -164,66 +161,78 @@ local function stoneChoice(level)
     return nil, wait
 end
 
-local restChoice -- below
+-- Sleeping Bag's bag, as ItemChoice gives it, or nil, the seconds to look again, and whether you're
+-- resting in one now for a bonus you still want, so nothing else may end it.
+local function bagChoice(db, skip)
+    if not db.smartBuffBag or (skip and skip.bag) or not leveling() or not wantsRest(db) then
+        return nil, huge, false
+    end
+    local resting = aura(RESTING)
+    local bag = resting == false and bagInBags()
+    if not bag then
+        return nil, huge, resting and true or false
+    end
+    local wait = cooldownLeft(bag)
+    if wait then
+        return nil, wait, false
+    end
+    return { item = bag, unit = "player", id = RESTED, buff = "bag" }, huge, false
+end
+
+-- Food Buff's food, as ItemChoice gives it, or nil.
+local function foodChoice(db, skip)
+    if db.smartBuffFood and not (skip and skip.food)
+        and not (db.smartBuffFoodLeveling and not leveling())
+        and Consumables.WellFed() == false then -- only when sure: unknown (secret) gives nothing
+        local best = Consumables.BestWellFed(Consumables.WellFedInBags(), playerLevel())
+        return best and { item = best.id, unit = "player", id = WELL_FED, buff = "food" } or nil
+    end
+    return nil
+end
 
 ---What you use once nobody needs a buff, as { item, unit, id, buff, slot }: `id` the aura it gives,
 ---for the button's line, `buff` "elixir", "stone", "food", or "bag", what a right click on the
----Reminder Button hides, and for a stone the weapon `slot` it goes on. Elixirs and stones first,
----then food, then the bag. The second result is when to look again, in seconds: a weapon's buff
+---Reminder Button hides, and for a stone the weapon `slot` it goes on. The bag first, then
+---elixirs and stones, then food, and nothing while you rest or eat. The second result is when to look again, in seconds: a weapon's buff
 ---running out, or the bag's cooldown ending. Out of combat only, where your auras can be read.
 ---@param db table Smart Buff's settings
 ---@param skip? table a set of "elixir", "stone", "food", and "bag", the Reminder Button's hidden ones
 ---@return table? choice
 ---@return number wait
 function internal.ItemChoice(db, skip)
-    local soonest = huge
+    if Consumables.Eating() then
+        return nil, huge -- the aura ending looks again
+    end
+    local bag, soonest, resting = bagChoice(db, skip)
+    if bag or resting then
+        return bag, soonest
+    end
     if db.smartBuffElixirs then
         local level = playerLevel()
         local elixir = not (skip and skip.elixir) and elixirChoice(level)
         if elixir then
-            return elixir, huge
+            return elixir, soonest
         end
         if not (skip and skip.stone) then
             local stone, wait = stoneChoice(level)
             if stone then
-                return stone, huge
+                return stone, soonest
             end
-            soonest = wait
+            soonest = min(soonest, wait)
         end
     end
-    local choice, wait = restChoice(db, skip)
-    return choice, min(soonest, wait)
+    return foodChoice(db, skip), soonest
 end
 
--- Food Buff's food, then Sleeping Bag's bag, as ItemChoice gives them.
-function restChoice(db, skip)
-    if db.smartBuffFood and not (skip and skip.food)
-        and not (db.smartBuffFoodLeveling and not leveling())
-        and Consumables.WellFed() == false then -- only when sure: unknown (secret) gives nothing
-        local best = Consumables.BestWellFed(Consumables.WellFedInBags(), playerLevel())
-        if best then
-            return { item = best.id, unit = "player", id = WELL_FED, buff = "food" }, huge
-        end
-    end
-    if db.smartBuffBag and not (skip and skip.bag) and leveling() and wantsRest(db) then
-        local bag = bagInBags()
-        local wait = bag and cooldownLeft(bag)
-        if wait then
-            return nil, wait
-        end
-        if bag then
-            return { item = bag, unit = "player", id = RESTED, buff = "bag" }, huge
-        end
-    end
-    return nil, huge
-end
-
----A sample for the Settings preview while there's nothing of yours to show: the elixir, food, or
----sleeping bag in your bags, else any that the game knows, as ItemChoice gives them. Nil with all
+---A sample for the Settings preview while there's nothing of yours to show: the sleeping bag,
+---elixir, or food in your bags, else any that the game knows, as ItemChoice gives them. Nil with all
 ---three off.
 ---@param db table Smart Buff's settings
 ---@return table? choice
 function internal.ItemSample(db)
+    if db.smartBuffBag then
+        return { item = bagInBags() or next(ns.Data.sleepingBags), unit = "player", id = RESTED, buff = "bag" }
+    end
     if db.smartBuffElixirs then
         local best = Consumables.BestElixir(Consumables.ElixirsInBags(), playerLevel(), {})
         local id = best and best.id or next(ns.TableData and ns.TableData.elixirs or {})
@@ -238,9 +247,6 @@ function internal.ItemSample(db)
         if id then
             return { item = id, unit = "player", id = WELL_FED, buff = "food" }
         end
-    end
-    if db.smartBuffBag then
-        return { item = bagInBags() or next(ns.Data.sleepingBags), unit = "player", id = RESTED, buff = "bag" }
     end
     return nil
 end

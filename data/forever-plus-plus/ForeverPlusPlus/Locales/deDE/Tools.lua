@@ -224,11 +224,7 @@ L.CONTROLLERMODE_COMMAND = "öffnet die Seite von Controller-Modus, um festzuleg
 L.CONTROLLERMODE_DESC = "Hält eine Einrichtung für die Controller-Oberfläche und eine für Tastatur und "
     .. "Maus: je ein Profil von Forever++, ein Layout des Bearbeitungsmodus und ein Addon-Set. Beim "
     .. "Einloggen mit der anderen Oberfläche wird zu deren Einrichtung gewechselt."
-L.CONTROLLERMODE_NOTE = "Wählt, was jede Oberfläche nutzt. Loggt sich dieser Charakter mit der anderen "
-    .. "ein, wechselt Forever++ zu deren Profil und Layout und fragt nur dann nach einem Neuladen, wenn "
-    .. "die geladenen Addons nicht ihr Set sind. Was Ihr von Hand ändert, bleibt bis zum nächsten "
-    .. "Wechsel der Oberfläche. Diese Auswahl gilt für alle Profile, und in einem hier gewählten Profil "
-    .. "ist der Controller-Modus eingeschaltet."
+L.CONTROLLERMODE_NOTE = "Setups gelten für alle Profile. Ein Wechsel der Eingabe beim Anmelden wechselt Profil und Layout und kann zum Neuladen für Addons auffordern. Für den automatischen Rückwechsel muss der Controllermodus in beiden Profilen aktiv sein."
 L.CONTROLLERMODE_NOW = "Das Spiel zeigt: %s" -- Controller, or Keyboard and Mouse
 L.CONTROLLERMODE_GAMEPAD = "Controller"
 L.CONTROLLERMODE_MKB = "Tastatur und Maus"

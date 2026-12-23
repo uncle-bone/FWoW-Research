@@ -219,7 +219,7 @@ local choices = {} -- key -> { onFirst, onSecond, onThird } of the latest ns.Con
 ---Defaults popup (`first` | Cancel | `second`, then `third` when given), then calls that choice's
 ---function. Like ns.Confirm, the popup for a `key` is made the first time it's used, so a key
 ---always has a third choice or never does. `cancel` names the Cancel button, for a question where
----changing nothing is itself a choice ("Recommended Defaults" when those are already in use); it
+---changing nothing is itself a choice ("All Modules Off" on first login); it
 ---and Escape still only close the popup.
 ---@param key string a name for this question
 ---@param text string the question

@@ -37,12 +37,14 @@ local C = ns.Consumables
 local function info(id)
     return { C.Info(id) }
 end
--- Build 1.60.1.71346 raised what potions heal and what food and drink restore by a quarter;
--- mana potions and stones stayed.
+-- Build 1.60.1.71346 raised potion healing and food and drink restores by a quarter.
 same(info(13446), { "potion", 1750, 0, 45 }, "restores: Major Healing Potion")
 same(info(13444), { "potion", 0, 1800, 49 }, "restores: Major Mana Potion")
 same(info(18253), { "potion", 2000, 1600, 50 }, "restores: Major Rejuvenation Potion gives both")
-same(info(19013), { "stone", 1440, 0, 48 }, "restores: a Major Healthstone is a stone")
+-- Healthstone healing changed in 1.60.1.71542. Check the two Major variants and the rank below.
+local major, greater = info(19013), info(19011)
+same(major, { "stone", info(9421)[2], 0, 48 }, "restores: both Major Healthstones heal equally")
+T.ok(major[2] > greater[2] and greater[2] > 0, "restores: Major heals more than Greater")
 same(info(8008), { "stone", 0, 1100, 58 }, "restores: Mana Ruby is a stone")
 same(info(268883), { "potion", 400, 0, 12 }, "restores: a conjured potion is still a potion")
 same(info(8076), { "conjured", 448, 0, 45 }, "restores: Conjured Sweet Roll")

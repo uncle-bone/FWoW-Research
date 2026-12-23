@@ -95,6 +95,8 @@ L.GATHERINGTRACKING_TRACK_DESC = "要保持開啟的追蹤。遊戲一次只能�
 L.GATHERINGTRACKING_TRACK_BOTH = "礦物和草藥"
 L.GATHERINGTRACKING_TRACK_MINERALS = "僅限礦物"
 L.GATHERINGTRACKING_TRACK_HERBS = "僅限草藥"
+L.GATHERINGTRACKING_PAUSE_BG = "在戰場中暫停"
+L.GATHERINGTRACKING_PAUSE_BG_DESC = "在戰場中不變更你的追蹤。離開戰場後恢復自動追蹤。"
 L.GATHERINGTRACKING_REAPPLY = "重新開啟"
 L.GATHERINGTRACKING_REAPPLY_DESC = "登入、切換區域或復活後，若沒有任何追蹤，就重新開啟追蹤："
     .. "上次開啟的追蹤，否則是你在這裡選擇的追蹤。"
@@ -118,7 +120,15 @@ L.GATHERINGTRACKING_BLOCKED = "遊戲阻止「保持追蹤開啟」變更追蹤�
 
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "小幫手"
-L.SMALLHELPERS_DESC = "收起武器，在戰場中釋放靈魂，跳過過場動畫，讓小寵物一直跟著你，隨天賦更換裝備，並跟隨你的音效裝置。"
+L.SMALLHELPERS_DESC = "收起武器，在戰場中釋放靈魂，跳過過場動畫，讓小寵物一直跟著你，隨天賦更換裝備，跟隨你的音效裝置，並關閉生物音效。"
+
+-- MuteCreatureSounds
+L.MUTECREATURES_TITLE = "關閉生物音效"
+L.MUTECREATURES_DESC = "關閉機械陸行鳥的引擎聲、魅魔的待機音效，或同時關閉兩者。"
+L.MUTECREATURES_MECHANOSTRIDER = "機械陸行鳥引擎聲"
+L.MUTECREATURES_SUCCUBUS = "魅魔待機音效"
+L.MUTECREATURES_BOTH = "兩者"
+L.MUTECREATURES_NOTICE = "其他生物使用的相同音效也會關閉。"
 
 -- AutoStow
 L.AUTOSTOW_TITLE = "自動收武器"
@@ -319,7 +329,7 @@ L.SKIPCINEMATICS_RESET_DONE = "已清除看過的動畫紀錄。"
 L.FISHING_TITLE = "釣魚"
 L.FISHING_DESC = "在世界中雙擊右鍵，或用一個開關釣魚模式的按鍵來釣魚，並在音樂中聽清浮標。"
 L.FISHING_DOUBLECLICK = "雙擊拋竿"
-L.FISHING_MODEKEY = "釣魚模式按鍵"
+L.FISHING_MODEKEY = "釣魚模式"
 
 -- FishingCast
 L.FISHINGCAST_TITLE = "雙擊右鍵拋竿"
@@ -339,9 +349,9 @@ L.FISHINGSOUND_MUSIC_DESC = "釣魚時音樂播放的音量。如果你的音量
 
 -- FishingKey
 L.FISHINGKEY_TITLE = "釣魚按鍵"
-L.FISHINGKEY_DESC = "用你在「按鍵設定」中Forever++底下設定的按鍵開啟和關閉釣魚模式。"
-    .. "它會裝備釣魚竿，「拋竿和拾取按鍵」負責拋竿和拾取。"
+L.FISHINGKEY_DESC = "在按鍵設定的 Forever++ 下設定模式切換鍵。拋竿鍵僅在釣魚模式開啟時暫時生效。"
 L.FISHINGKEY_BINDING = "釣魚模式" -- in Blizzard's Key Bindings, and the button's tooltip
+L.FISHINGKEY_TOGGLE = "切換模式（已儲存的按鍵）"
 L.FISHINGKEY_NO_KEY = "尚未設定按鍵。" -- a gray row atop the module, with a button
 -- [quotes: KEY_BINDINGS]
 L.FISHINGKEY_NO_KEY_DESC = "釣魚模式用你在「按鍵設定」中Forever++底下選擇的按鍵開啟和關閉，"
@@ -352,7 +362,7 @@ L.FISHINGKEY_SAME_KEY_DESC = "「按鍵設定」中釣魚模式的按鍵就是�
 L.FISHINGKEY_COMBAT = "只在非戰鬥中更換裝備和按鍵。"
 L.FISHINGKEY_COMBAT_DESC = "遊戲只允許在非戰鬥中更換裝備和變更按鍵。釣魚模式中進入戰鬥時，拋竿按鍵在戰鬥結束前"
     .. "恢復你設定的作用；在戰鬥中開啟或關閉模式，會在戰鬥結束後更換裝備。"
-L.FISHINGKEY_KEY = "拋竿和拾取按鍵"
+L.FISHINGKEY_KEY = "模式開啟時拋竿和拾取"
 L.FISHINGKEY_KEY_DESC = "釣魚模式開啟時，用來施放釣魚並拾取浮標的按鍵。只在這段時間借用它：模式結束後，"
     .. "該按鍵恢復你設定的作用。"
 L.FISHINGKEY_INTERACT = "開啟互動鍵"
@@ -400,7 +410,7 @@ L.AUTOSCREENSHOT_DESC = "在你升級、獲得成就、擊敗首領，以及其�
 L.AUTOSCREENSHOT_SECTION_EVENTS = "擷圖時機"
 L.AUTOSCREENSHOT_HIDE_UI = "隱藏介面"
 L.AUTOSCREENSHOT_HIDE_UI_DESC = "擷圖時隱藏介面，就像按Alt+Z一樣。戰鬥中不會隱藏，因為遊戲不允許。"
-L.AUTOSCREENSHOT_HIDE_OWN = "你自己的擷圖也一樣"
+L.AUTOSCREENSHOT_HIDE_OWN = "暫時覆寫截圖鍵"
 L.AUTOSCREENSHOT_HIDE_OWN_DESC = "以擷圖鍵（Print Screen）手動擷圖時也隱藏介面，"
     .. "即使下方的時機全部關閉也一樣。戰鬥中不會隱藏。"
 L.AUTOSCREENSHOT_NO_HDR = "擷圖時關閉HDR"

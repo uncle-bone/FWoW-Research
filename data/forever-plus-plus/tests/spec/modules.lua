@@ -88,8 +88,8 @@ end
 
 -- Every field an option may have (AGENTS.md's Options table, and what Core adds to a part's).
 local OPTION_FIELDS = {}
-for field in ([[key name description choices min max step format requires slider shown available
-    needs section subsection added changed cvar linked debug debugSection conflicts part toggle swatches]]):gmatch("%S+") do
+for field in ([[key name description choices min max step format requires slider shown available prepare
+    needs section subsection added changed cvar linked debug debugSection conflicts part toggle swatches mixedText]]):gmatch("%S+") do
     OPTION_FIELDS[field] = true
 end
 
@@ -157,6 +157,9 @@ for _, name in ipairs(ns.order or {}) do
         end
         if default == nil and not option.cvar and not (option.toggle and option.choices) then
             problem("%s has no default", key)
+        end
+        if option.mixedText and not (text(option.mixedText) and option.choices and option.linked) then
+            problem("%s needs a linked dropdown to show mixed values", key)
         end
         if option.choices and option.min then
             problem("%s has both choices and a slider range; it can only be one", key)
@@ -259,6 +262,9 @@ for _, name in ipairs(ns.order or {}) do
             if option[field] ~= nil and not version(option[field]) then
                 problem("%s's %s %s isn't a version", key, field, tostring(option[field]))
             end
+        end
+        if option.prepare ~= nil and (option.prepare ~= true or not option.part or option.requires or option.toggle) then
+            problem("%s must be a child option without prerequisites to use prepare", key)
         end
         if option.shown ~= nil and type(option.shown) ~= "function" then
             problem("%s's shown isn't a function", key)
@@ -415,7 +421,7 @@ eq(Kit.GroupOf({ category = "professions" }) .. Kit.GroupOf({ category = "action
 eq(Kit.GroupOf({ group = "nonsense" }) .. Kit.GroupOf({}), "systemsystem", "modules: no group is System")
 
 -- Each group's list (Settings/Model.lua): every module of ours has its place in its own group's
--- order, no list is longer than nine (so none needs a scroll bar), and there are 57.
+-- order, no list is longer than nine (so none needs a scroll bar), and the total matches the Settings map.
 do
     local Model = ns.SettingsModel
     local placed, total, longest = {}, 0, 0
@@ -436,9 +442,9 @@ do
         end
     end
     eq(table.concat(missing, " "), "", "modules: every module has a place in its group's order")
-    eq(total, 61, "modules: 61 modules on the Settings page")
+    eq(total, 62, "modules: 62 modules on the Settings page")
     eq(longest <= 9, true, "modules: no group has more than nine modules")
-    eq(#Model.All(), 61, "modules: all of them, group by group")
+    eq(#Model.All(), 62, "modules: all of them, group by group")
 end
 
 -- Zone Info lists a zone's dungeons from where Data/PointsOfInterest.lua places their entrances:
@@ -468,6 +474,24 @@ do
     eq(keys(1429), "", "zone dungeons: Elwynn Forest has none")
 end
 
+-- Townsfolk: an innkeeper can have a spawn but no friendly side in QuestieDB.
+do
+    local visible = ns.modules.Townsfolk.internal.visibleKind
+    local db = { innkeeper = true, food = true, mailbox = true }
+    local npc = { kinds = { innkeeper = true, food = true } }
+    eq(visible(npc, db, "A").key, "innkeeper", "townsfolk: innkeeper with no side")
+    db.innkeeper = false
+    eq(visible(npc, db, "A"), nil, "townsfolk: no other icon for an NPC with no side")
+    npc.friendly = "AH"
+    eq(visible(npc, db, "H").key, "food", "townsfolk: neutral vendor with innkeepers off")
+    db.innkeeper = true
+    npc.friendly = "H"
+    eq(visible(npc, db, "A"), nil, "townsfolk: other side's innkeeper hidden")
+    eq(visible(npc, db, "H").key, "innkeeper", "townsfolk: own side's innkeeper")
+    local box = { object = true, kinds = { mailbox = true } }
+    eq(visible(box, db, "A").key, "mailbox", "townsfolk: mailboxes need no side")
+end
+
 -- Gray Out Undiscovered: a flight master's nodes noted as learned or not, by state.
 do
     local note = ns.modules.WorldMap.internal.pointsOfInterest.noteNodes
@@ -481,6 +505,39 @@ do
     eq(unlearned[4] == true and learned[4] == nil, true, "flight nodes: unreachable is unlearned")
     eq(learned[5] == true and unlearned[5] == nil, true,
         "flight nodes: one seen learned stays learned when unreachable")
+end
+
+-- Flight pins: only the learned silver boot needs the gold boot's outline. Each client caches
+-- its atlas choices the first time it draws a learned flight point.
+do
+    local function flightPins(missing)
+        local client = T.Whole(function(env)
+            env.C_Texture = { GetAtlasInfo = function(name) return name ~= missing and {} or nil end }
+            env.UnitFactionGroup = function() return "Alliance" end
+        end)
+        local poi = client.modules.WorldMap.internal.pointsOfInterest
+        poi.module.db = { flightMasters = true, flightSize = 80, flightGray = true,
+            learnedNodes = { [1] = true }, unlearnedNodes = { [2] = true } }
+        return function(id)
+            return poi.pinFor({ "flight", 42, 64, "A", "Flight master", node = id }, 1429)
+        end
+    end
+    local pin = flightPins()
+    local learned, unlearned, unknown = pin(1), pin(2), pin(3)
+    eq(learned.atlas, "FlightMaster", "flight pins: silver when learned")
+    eq(learned.maskAtlas, "TaxiNode_Neutral", "flight pins: clean outline on silver")
+    eq(learned.size, 14.4, "flight pins: sized by the slider, not the mask")
+    eq(unlearned.atlas, "TaxiNode_Alliance", "flight pins: faction when undiscovered")
+    eq(unlearned.desaturated, true, "flight pins: gray when undiscovered")
+    eq(unlearned.maskAtlas, nil, "flight pins: no mask on gray")
+    eq(unknown.desaturated, nil, "flight pins: keep the faction color when unknown")
+    eq(unknown.maskAtlas, nil, "flight pins: no mask when unknown")
+    local plain = flightPins("TaxiNode_Neutral")(1)
+    eq(plain.atlas, "FlightMaster", "flight pins: keep silver without the mask atlas")
+    eq(plain.maskAtlas, nil, "flight pins: skip a missing mask")
+    local fallback = flightPins("FlightMaster")(1)
+    eq(fallback.atlas, "TaxiNode_Alliance", "flight pins: faction without silver")
+    eq(fallback.maskAtlas, nil, "flight pins: no mask on the fallback")
 end
 
 -- Zone Crossings: the hand-kept rows (Data/ZoneCrossings.lua) laid over the generated arrows.
@@ -557,4 +614,24 @@ do
     end
     eq(table.concat(styles, " "), "WARRIOR:1=nil WARRIOR:2=dual WARRIOR:3=shield PALADIN:1=nil PALADIN:2=shield "
         .. "PALADIN:3=nil ROGUE:2=dual SHAMAN:1=nil SHAMAN:3=nil", "upgrade arrows: each tree's hands")
+end
+
+-- A module that works with none of its parts on says so (hasBaseFeature), or its switch refuses to
+-- turn it on. One with an OnEnable of its own and no part on by default is one of those.
+do
+    local stuck = {}
+    for _, name in ipairs(ns.order) do
+        local module = ns.modules[name]
+        if module.parts and rawget(module, "OnEnable") and not module.hasBaseFeature then
+            local on = false
+            for _, part in ipairs(module.parts) do
+                local value = module.defaults[part.key]
+                on = on or value and value ~= "off"
+            end
+            if not on then
+                stuck[#stuck + 1] = name
+            end
+        end
+    end
+    eq(table.concat(stuck, ", "), "", "modules: each that works without its parts has hasBaseFeature")
 end

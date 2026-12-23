@@ -351,6 +351,7 @@ local function maskUnitBar(bar, owner, art, anchor, x, y, width, height)
     end
     mask:SetPoint("TOPLEFT", anchor, "TOPLEFT", x, y)
     bar:GetStatusBarTexture():AddMaskTexture(mask)
+    return mask
 end
 
 -- A bar's three texts, named on `holder` as Blizzard's are (a health bar's container, a mana bar
@@ -465,7 +466,7 @@ local function buildPlayerFrame(stage, parent, sample)
     health:SetPoint("TOPLEFT", 87, -46)
     local bar = newUnitBar(health, 124, 20, "Player-PortraitOn-Bar-Health", 0, 1, 0)
     bar:SetPoint("TOPLEFT", health, "TOPLEFT", 0, 3)
-    maskUnitBar(bar, health, "Player-PortraitOn-Bar-Health-Mask", bar, -2, 6, nil, 32)
+    health.HealthBarMask = maskUnitBar(bar, health, "Player-PortraitOn-Bar-Health-Mask", bar, -2, 6, nil, 32)
     health.HealthBar, main.HealthBarsContainer = bar, health
     frame.healthbar, bar.unitFrame, bar.unit = bar, frame, frame.unit
     unitTexts(frame, bar, health,{ "HealthBarText", "LeftText", "RightText" },

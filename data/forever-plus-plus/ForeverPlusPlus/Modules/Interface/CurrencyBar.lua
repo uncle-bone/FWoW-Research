@@ -44,21 +44,21 @@ module.presets = { developer = { enabled = true } }
 -- What the box shows, then its tooltip, then the frame: its scale (Edit Mode's slider too), its
 -- text's look, how it's laid out, and the box's look.
 module.options = ns.Options({
-    { key = "money", name = L.CURRENCYBAR_MONEY, description = L.CURRENCYBAR_MONEY_DESC },
-    { key = "currencies", name = L.CURRENCYBAR_CURRENCIES, description = L.CURRENCYBAR_CURRENCIES_DESC },
-    { key = "mouseover", name = L.CURRENCYBAR_MOUSEOVER, description = L.CURRENCYBAR_MOUSEOVER_DESC,
+    { key = "money", section = L.CURRENCYBAR_BAR, name = L.CURRENCYBAR_MONEY, description = L.CURRENCYBAR_MONEY_DESC },
+    { key = "currencies", section = L.CURRENCYBAR_BAR, name = L.CURRENCYBAR_CURRENCIES, description = L.CURRENCYBAR_CURRENCIES_DESC },
+    { key = "mouseover", section = L.CURRENCYBAR_BAR, name = L.CURRENCYBAR_MOUSEOVER, description = L.CURRENCYBAR_MOUSEOVER_DESC,
         added = "1.8.0" },
-    { key = "tooltip", name = L.CURRENCYBAR_TOOLTIP, description = L.CURRENCYBAR_TOOLTIP_DESC },
+    { key = "tooltip", section = L.CURRENCYBAR_TOOLTIP, name = L.CURRENCYBAR_SHOW_TOOLTIP, description = L.CURRENCYBAR_TOOLTIP_DESC },
     {
-        key = "session", requires = "tooltip",
+        key = "session", section = L.CURRENCYBAR_TOOLTIP, requires = "tooltip",
         name = L.CURRENCYBAR_SESSION, description = L.CURRENCYBAR_SESSION_DESC,
     },
     {
-        key = "perHour", requires = "tooltip", added = "1.1.0",
+        key = "perHour", section = L.CURRENCYBAR_TOOLTIP, requires = "tooltip", added = "1.1.0",
         name = L.CURRENCYBAR_PER_HOUR, description = L.CURRENCYBAR_PER_HOUR_DESC,
     },
     {
-        key = "characters", requires = "tooltip", added = "2.0.0",
+        key = "characters", section = L.CURRENCYBAR_TOOLTIP, requires = "tooltip", added = "2.0.0",
         name = L.CURRENCYBAR_CHARACTERS, description = L.CURRENCYBAR_CHARACTERS_DESC,
     },
     ns.EditMode.ScaleOption(nil, { section = L.EDITMODE_SECTION }),
@@ -338,7 +338,28 @@ local function useCharacters()
 end
 
 -- Forgets a deleted character's gold.
-module.actions = { ns.Characters.ForgetAction() }
+-- Forever's CharacterFrameMixin:ToggleTokenFrame checks the same currency list.
+-- The game owns Show on Backpack. Leave it alone, including an already open tab.
+local function canChoose()
+    local frame = _G.CharacterFrame
+    return frame and frame.ToggleTokenFrame and C_CurrencyInfo and C_CurrencyInfo.GetCurrencyListSize
+        and C_CurrencyInfo.GetCurrencyListSize() > 0 or false
+end
+
+module.actions = {
+    {
+        name = L.CURRENCYBAR_CURRENCIES, button = L.CURRENCYBAR_CHOOSE, section = L.CURRENCYBAR_BAR,
+        description = L.CURRENCYBAR_HINT, available = canChoose, needs = L.CURRENCYBAR_UNAVAILABLE,
+        fn = function()
+            ns.AfterCombat(function()
+                if canChoose() and not (_G.TokenFrame and _G.TokenFrame:IsVisible()) then
+                    _G.CharacterFrame:ToggleTokenFrame()
+                end
+            end)
+        end,
+    },
+    ns.Characters.ForgetAction(),
+}
 
 function module:OnEnable()
     useCharacters()

@@ -20,8 +20,14 @@
 --       inventory = { [guid] = { name, realm, class, level, money, seen, bags, bank } },
 --                                                     -- this account's characters' gold and items,
 --                                                     -- kept by Lib/Characters.lua while a module uses it
---       seenVersion, seenModules, seenUnreleased, hideExamples, foldedCategories, welcome, pickPreset, changelogByModule, selfTest, ...
+--       seenVersion, seenModules, seenUnreleased, hideExamples, foldedCategories, welcome, pickPreset, changelogByModule, selfTest,
+--       playersPruned, ...
 --                                                     -- the core's own
+--       held = { [kind] = { [module] = { [key] = { value, at } } } },
+--                                                     -- what no module has now, set aside a while (see
+--                                                     -- Held; each profile and character has its own)
+--       beforeUpgrade = { version, at, settings, ... },  -- a copy from before the last update's
+--                                                     -- steps, never read (see Before an upgrade)
 --   }
 --   ForeverPlusPlusCharDB = { version = 9, profile = id, data = { [module] = { [key] = table } } }
 --   ForeverPlusPlusPlayersDB: players seen, kept by Lib/Players.lua apart from all this
@@ -48,6 +54,7 @@
 local _, ns = ...
 
 local pairs, ipairs, type, next, setmetatable, sort = pairs, ipairs, type, next, setmetatable, table.sort
+local min = math.min
 
 local Store = {}
 ns.Store = Store
@@ -105,7 +112,9 @@ ns.Store = Store
 -- Colors, Nameplate Combo Points, and Dungeon Nameplates, every setting under its part's prefix.
 -- Version 46 moves Item Count's bank counts into the account's list of characters (Lib/Characters.lua).
 -- Version 47 turns every module's Chat Messages checkbox into its dropdown (the end of this file).
-Store.VERSION = 50
+-- Version 51 preserves active integrations on older All Modules Off profiles.
+-- Version 52 keeps Auto Screenshot on where 1.10.0's default had it on.
+Store.VERSION = 52
 
 ---The id of the profile every `module.db` reads, or nil for Default. Lib/Profiles.lua sets it.
 ---@type string?
@@ -147,6 +156,15 @@ end
 function Store.SavedOn(db, char, name, key)
     if type(db) ~= "table" or type(char) ~= "table" then
         return false
+    end
+    -- An alt may have assigned this character elsewhere since its last login.
+    -- In that case wait for Profiles.Login before publishing any stand-ins.
+    if type(db.characters) == "table" then
+        local guid = UnitGUID and UnitGUID("player")
+        local entry = guid and db.characters[guid]
+        if type(entry) ~= "table" or entry.moved or entry.profile ~= char.profile then
+            return false
+        end
     end
     local settings = Store.Root(db, char.profile).settings
     local saved = type(settings) == "table" and settings[name]
@@ -210,6 +228,91 @@ function Store.Roots(db)
     return roots
 end
 
+-- Held ------------------------------------------------------------------------------------------
+-- Settings and data nothing has a use for now: a module or key that's gone, but also one whose file
+-- failed to load this once. They're set aside in `held`, beside where they were (a profile's root,
+-- the account, the character), and put back at the next login, before any step: what still has no
+-- use is set aside again with the time it first was, and forgotten after HELD_FOR.
+
+local DAY = 24 * 60 * 60
+local HELD_FOR = 60 * DAY
+local HELD_KINDS = { "settings", "data", "unclaimed", "gameData" }
+
+-- container -> kind -> name -> key -> when it was first set aside, for what Store.Restore put back.
+local heldSince = setmetatable({}, { __mode = "k" })
+
+-- Whether a table holds nothing but empty tables, all the way down.
+local function hollow(t)
+    for _, value in pairs(t) do
+        if type(value) ~= "table" or not hollow(value) then
+            return false
+        end
+    end
+    return true
+end
+
+---Sets a saved value nothing has a use for aside, for Store.Restore to put back. The caller takes
+---it out of its place. An empty table is let go.
+---@param container table a profile's root, ForeverPlusPlusDB, or ForeverPlusPlusCharDB
+---@param kind string the table in it: "settings", "data", "unclaimed", or "gameData"
+---@param name string the module (or game data set)
+---@param key any
+---@param value any
+function Store.Hold(container, kind, name, key, value)
+    if value == nil or type(value) == "table" and hollow(value) then
+        return
+    end
+    local since = heldSince[container]
+    since = since and since[kind] and since[kind][name] and since[kind][name][key]
+    child(child(child(container, "held"), kind), name)[key] = { value = value, at = since or time() }
+end
+
+-- Sets aside everything `byName[name]` has.
+local function holdAll(container, kind, name)
+    local byKey = container[kind][name]
+    for key, value in pairs(type(byKey) == "table" and byKey or {}) do
+        Store.Hold(container, kind, name, key, value)
+    end
+end
+
+-- Puts back what one container holds, except what's too old and what has a newer value.
+local function restore(container)
+    local held = container.held
+    container.held = nil
+    if type(held) ~= "table" then
+        return
+    end
+    local now = time()
+    for _, kind in ipairs(HELD_KINDS) do
+        for name, byKey in pairs(type(held[kind]) == "table" and held[kind] or {}) do
+            for key, entry in pairs(type(byKey) == "table" and byKey or {}) do
+                local at = type(entry) == "table" and type(entry.at) == "number" and entry.at
+                if at and entry.value ~= nil and now - at < HELD_FOR then
+                    local place = child(child(container, kind), name)
+                    local current = place[key]
+                    if current == nil or type(current) == "table" and hollow(current) then
+                        place[key] = entry.value
+                        local since = heldSince[container] or {}
+                        heldSince[container] = since
+                        child(child(since, kind), name)[key] = min(at, now)
+                    end
+                end
+            end
+        end
+    end
+end
+
+---Puts back what earlier logins set aside (Store.Hold), in every profile, the account, and the
+---character. Call it at login before anything reads the saved variables or brings them up to date.
+---@param db table ForeverPlusPlusDB
+---@param char table ForeverPlusPlusCharDB
+function Store.Restore(db, char)
+    for _, root in ipairs(Store.Roots(db)) do
+        restore(root)
+    end
+    restore(char)
+end
+
 -- Steps -----------------------------------------------------------------------------------------
 -- A step brings the saved variables from the version before its own to its own. Each runs once:
 -- the version saved says which have run.
@@ -219,6 +322,33 @@ local loose = false -- the saved settings came from the 0.8 layout this login (S
 
 local function add(list, version, fn)
     list[#list + 1] = { version = version, fn = fn, order = #list }
+end
+
+local failed = false -- a step or move raised an error since Store.Upgrade began
+
+-- Calls a step or a move. Through ns.Call when the core is there, so one that's broken is reported
+-- and doesn't stop the others.
+local function guarded(fn, ...)
+    if not ns.Call then
+        fn(...)
+        return
+    end
+    local done = false
+    ns.Call(function(...)
+        fn(...)
+        done = true
+    end, ...)
+    failed = failed or not done
+end
+
+-- Whether a list has a step for saved variables of version `from`.
+local function anyDue(list, from)
+    for _, step in ipairs(list) do
+        if step.version > from then
+            return true
+        end
+    end
+    return false
 end
 
 local function run(list, from, ...)
@@ -235,12 +365,7 @@ local function run(list, from, ...)
         return a.order < b.order
     end)
     for _, step in ipairs(due) do
-        -- Through ns.Call when the core is there, so one broken step doesn't stop the others.
-        if ns.Call then
-            ns.Call(step.fn, ...)
-        else
-            step.fn(...)
-        end
+        guarded(step.fn, ...)
     end
 end
 
@@ -280,6 +405,154 @@ function Store.HighestStep()
     return highest, count
 end
 
+-- Before an upgrade -----------------------------------------------------------------------------
+-- A step runs once, whether it worked or not, and drops what it moved. So the first login with a
+-- release that has steps keeps one copy of what they start from, `beforeUpgrade`, in the account and
+-- in each character: every profile's settings, and of the data only what a step changed or let go,
+-- since the rest (auction prices, players' notes) can be big and is still there. The addon never
+-- reads it: it's there so a mistake can be put right. The next upgrade's copy takes its place, but
+-- not one a step failed in.
+
+local BACKUP_FOR = 90 * DAY
+
+local function copy(value)
+    if type(value) ~= "table" then
+        return value
+    end
+    local out = {}
+    for key, each in pairs(value) do
+        out[key] = copy(each)
+    end
+    return out
+end
+
+local function same(a, b)
+    if type(a) ~= "table" or type(b) ~= "table" then
+        return a == b
+    end
+    for key, value in pairs(a) do
+        if not same(value, b[key]) then
+            return false
+        end
+    end
+    for key in pairs(b) do
+        if a[key] == nil then
+            return false
+        end
+    end
+    return true
+end
+
+-- A copy of a table by module name. Each data table in it is noted in `tables`, to be let go again
+-- once the steps have run if they left it alone.
+local function copyByName(byName, tables)
+    if type(byName) ~= "table" then
+        return nil
+    end
+    local out = {}
+    for name, byKey in pairs(byName) do
+        if type(byKey) == "table" then
+            local own = {}
+            for key, value in pairs(byKey) do
+                own[key] = copy(value)
+                if type(value) == "table" then
+                    tables[#tables + 1] = { value = value, into = own, key = key }
+                end
+            end
+            out[name] = own
+        end
+    end
+    return out
+end
+
+-- Notes the data tables a table by module name has.
+local function reach(byName, found)
+    for _, byKey in pairs(type(byName) == "table" and byName or {}) do
+        for _, value in pairs(type(byKey) == "table" and byKey or {}) do
+            if type(value) == "table" then
+                found[value] = true
+            end
+        end
+    end
+end
+
+-- Lets go of modules with nothing left in the copy; nil when that's all of them.
+local function trim(byName)
+    for name, byKey in pairs(byName or {}) do
+        if next(byKey) == nil then
+            byName[name] = nil
+        end
+    end
+    return byName and next(byName) ~= nil and byName or nil
+end
+
+-- Copies what the steps are about to work on.
+local function backUp(db, char, account, character)
+    local tables = {}
+    local backup = { tables = tables }
+    if account then
+        backup.account = {
+            version = db.version, at = time(), preset = db.preset,
+            settings = copyByName(db.settings, tables), data = copyByName(db.data, tables),
+            modules = copyByName(db.modules, tables), unclaimed = copyByName(db.unclaimed, tables),
+        }
+        for id, profile in pairs(type(db.profiles) == "table" and db.profiles or {}) do
+            if type(profile) == "table" then
+                child(backup.account, "profiles")[id] = {
+                    name = profile.name, preset = profile.preset,
+                    settings = copyByName(profile.settings, tables), data = copyByName(profile.data, tables),
+                }
+            end
+        end
+    end
+    if character then
+        backup.character = {
+            version = char.version, at = time(), data = copyByName(char.data, tables),
+            unclaimed = not account and copyByName(db.unclaimed, tables) or nil,
+        }
+    end
+    return backup
+end
+
+-- Keeps the copy, without the data tables that are still somewhere in the saved variables just as
+-- they were.
+local function keepBackup(db, char, backup)
+    local found = {}
+    for _, root in ipairs(Store.Roots(db)) do
+        reach(root.data, found)
+    end
+    reach(db.unclaimed, found)
+    reach(char.data, found)
+    for _, each in ipairs(backup.tables) do
+        if found[each.value] and same(each.value, each.into[each.key]) then
+            each.into[each.key] = nil
+        end
+    end
+    for home, kept in pairs({ [db] = backup.account, [char] = backup.character }) do
+        for _, part in pairs(kept.profiles or {}) do
+            part.settings, part.data = trim(part.settings), trim(part.data)
+        end
+        for _, field in ipairs({ "settings", "data", "modules", "unclaimed" }) do
+            kept[field] = trim(kept[field])
+        end
+        kept.failed = failed or nil
+        local before = home.beforeUpgrade
+        local useful = kept.settings or kept.data or kept.modules or kept.unclaimed or kept.profiles
+        if useful and not (type(before) == "table" and before.failed) then
+            home.beforeUpgrade = kept
+        end
+    end
+end
+
+-- Drops a copy that's too old to be asked for any more.
+local function dropOldBackup(home)
+    local before = home.beforeUpgrade
+    if before ~= nil and not (type(before) == "table" and type(before.at) == "number"
+        and time() - before.at < BACKUP_FOR) then
+        home.beforeUpgrade = nil
+    end
+end
+
 ---Runs the steps the saved variables haven't had and marks them current. A fresh install (an empty
 ---table) has nothing to bring up to date. A version is only ever raised: saved variables a newer
 ---release wrote run no steps and keep their own version, so going back to this release doesn't
@@ -294,6 +567,12 @@ function Store.Upgrade(db, char)
     end
     -- The 0.8 layout saved every default as if the player chose it; Store.Load drops those.
     loose = loose or (db.version or 0) < 2
+    dropOldBackup(db)
+    dropOldBackup(char)
+    failed = false
+    local account = not fresh and anyDue(steps, db.version or 0)
+    local character = not fresh and anyDue(characterSteps, char.version or 0)
+    local backup = (account or character) and backUp(db, char, account, character)
     run(steps, db.version or 0, db)
     if (db.version or 0) < Store.VERSION then
         db.version = Store.VERSION
@@ -301,6 +580,9 @@ function Store.Upgrade(db, char)
     run(characterSteps, char.version or 0, char, db)
     if (char.version or 0) < Store.VERSION then
         char.version = Store.VERSION
+    end
+    if backup then
+        keepBackup(db, char, backup)
     end
     return fresh
 end
@@ -447,7 +729,7 @@ function Store.Move(version, fn)
         for _, root in ipairs(Store.Roots(db)) do
             child(root, "settings")
             child(root, "data")
-            fn(root, db)
+            guarded(fn, root, db) -- each on its own: an error in one profile leaves the others
         end
     end)
 end
@@ -861,9 +1143,9 @@ end
 ---default, and setting it to nil forgets the choice, so it reads the default again. A data key
 ---reads its table, in the account's, the character's, or (`perProfile`) the profile's saved
 ---variables. Settings read the profile in use (`Store.profile`) on every read and write, so a
----switch changes what the view reads. Settings and data the defaults no longer have are dropped,
----in every profile (and settings at their default when they came from the 0.8 layout, which saved
----them all). Data whose key moved in or out of `perCharacter` moves with it; a key moved into
+---switch changes what the view reads. Settings and data the defaults no longer have are set aside
+---(Store.Hold), in every profile (and settings at their default when they came from the 0.8 layout, which saved
+---them all are dropped). Data whose key moved in or out of `perCharacter` moves with it; a key moved into
 ---`perProfile` stays with Default, which keeps its data in the account's table.
 ---A `linked` setting is kept somewhere else (one of Blizzard's settings): it reads `get()` and
 ---setting it calls `set(value)`, nil for the default, and nothing of it is saved here.
@@ -906,13 +1188,19 @@ function Store.Load(db, char, name, defaults, perCharacter, linked, perProfile)
         for key, value in pairs(type(settings) == "table" and settings or {}) do
             if defaults[key] == nil or isData(defaults, key) or linked[key]
                 or (loose and root == db and value == defaults[key]) then
+                if defaults[key] == nil and not linked[key] then
+                    Store.Hold(root, "settings", name, key, value)
+                end
                 settings[key] = nil
             end
         end
         -- A profile other than Default keeps only its own data.
         local data = root ~= db and type(root.data) == "table" and root.data[name]
-        for key in pairs(type(data) == "table" and data or {}) do
+        for key, value in pairs(type(data) == "table" and data or {}) do
             if not (isData(defaults, key) and perProfile[key] and not perCharacter[key]) then
+                if defaults[key] == nil then
+                    Store.Hold(root, "data", name, key, value)
+                end
                 data[key] = nil
             end
         end
@@ -928,6 +1216,8 @@ function Store.Load(db, char, name, defaults, perCharacter, linked, perProfile)
             if not data or (perCharacter[key] and true or false) == belongsElsewhere then
                 if data and other[key] == nil then
                     other[key] = value
+                elseif defaults[key] == nil then
+                    Store.Hold(belongsElsewhere and db or char, "data", name, key, value)
                 end
                 store[key] = nil
             end
@@ -951,8 +1241,13 @@ function Store.Load(db, char, name, defaults, perCharacter, linked, perProfile)
             if value == nil then
                 -- Not set: the profile's preset, then the default. A profile on no preset has
                 -- no `preset`, so this costs it one field.
-                if root.preset ~= nil then
-                    return Store.Base(db, Store.profile, name, key, defaults)
+                -- Presets.Value remembers what it found, since this runs on every read; what's
+                -- data or kept elsewhere never gets here.
+                if root.preset ~= nil and ns.Presets then
+                    value = ns.Presets.Value(root.preset, name, key)
+                    if value ~= nil then
+                        return value
+                    end
                 end
                 return defaults[key]
             end
@@ -968,16 +1263,6 @@ function Store.Load(db, char, name, defaults, perCharacter, linked, perProfile)
             end
         end,
     })
-end
-
--- Whether a table holds nothing but empty tables, all the way down.
-local function hollow(t)
-    for _, value in pairs(t) do
-        if type(value) ~= "table" or not hollow(value) then
-            return false
-        end
-    end
-    return true
 end
 
 ---Drops what's left empty before the game writes the saved variables (at logout or /reload):
@@ -1003,21 +1288,26 @@ function Store.Tidy(db, char)
     end
 end
 
----Drops the settings and data of modules that no longer exist, in every profile, unclaimed data
----included. `known` is { [name] = true }.
+---Sets aside the settings and data of modules that aren't there (Store.Hold), in every profile,
+---unclaimed data included. `known` is { [name] = true }.
 ---@param db table
 ---@param char table
 ---@param known table<string, boolean>
 function Store.Prune(db, char, known)
-    local tables = byModule(db)
-    tables[#tables + 1] = char.data
-    for _, byName in ipairs(tables) do
-        for name in pairs(byName) do
+    local function prune(container, kind)
+        for name in pairs(type(container[kind]) == "table" and container[kind] or {}) do
             if not known[name] then
-                byName[name] = nil
+                holdAll(container, kind, name)
+                container[kind][name] = nil
             end
         end
     end
+    for _, root in ipairs(Store.Roots(db)) do
+        prune(root, "settings")
+        prune(root, "data")
+    end
+    prune(db, "unclaimed")
+    prune(char, "data")
 end
 
 -- Layout 47: every module's Chat Messages, a checkbox up to 1.10.0 and now a dropdown (ns.ChatOption),

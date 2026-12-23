@@ -50,17 +50,21 @@ do
     game.secret = "<secret>"
     local inside, kind
     eq(Instances.Here(), nil, "here: nil on a client without IsInInstance")
+    eq(Instances.InWorld(), false, "explicit world state, nil on a client without IsInInstance")
     IsInInstance = function() return inside, kind end
     inside, kind = false, "none"
     eq(Instances.Here(), nil, "here: nil out in the world")
+    eq(Instances.InWorld(), true, "explicit world state, nil out in the world")
     inside, kind = true, "party"
     eq(Instances.Here(), "party", "here: a dungeon")
+    eq(Instances.InWorld(), false, "explicit world state, a dungeon")
     inside, kind = true, "pvp"
     eq(Instances.Here(), "pvp", "here: a battleground")
     inside, kind = true, "none"
     eq(Instances.Here(), nil, "here: inside with no kind is the world")
     inside, kind = game.secret, "raid"
     eq(Instances.Here(), nil, "here: nil while the game hides whether you're inside")
+    eq(Instances.InWorld(), false, "explicit world state, nil while the game hides whether you're inside")
     inside, kind = true, game.secret
     eq(Instances.Here(), nil, "here: nil while it hides the kind")
     IsInInstance = nil

@@ -123,7 +123,7 @@ local function newProfile()
         end
         local buttons = {
             { text = format(L.PROFILES_COPY_OF, fromName), fn = function() made(Profiles.Create(clean, from)) end },
-            { text = L.PROFILES_FROM_DEFAULTS, fn = function() made(Profiles.Create(clean)) end },
+            { text = L.PROFILES_FROM_DEFAULTS, fn = function() made(Profiles.CreateFrom(clean, {}, {})) end },
         }
         for _, button in ipairs(ns.Presets.Buttons(1, function(preset)
             made(Profiles.CreateFromPreset(clean, preset))

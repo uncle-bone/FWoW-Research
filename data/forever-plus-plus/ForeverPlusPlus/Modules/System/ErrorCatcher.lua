@@ -5,11 +5,8 @@
 -- button that selects a bug report with the client, addon version, and modules on, ready to copy.
 -- An error that happens again is counted instead of kept twice.
 --
--- The error handler goes in when this file loads, not in OnEnable, so errors while the addons
--- after this one load are caught too. Whether the module is on is only known once saved
--- variables load, so until then errors wait in `pending`: OnEnable saves them, and OnLoad, when
--- the module is off, gives the handler back and passes them on to it. The TOC loads this file
--- first among the modules, so their load errors are caught too.
+-- Only intercept loading errors for a known, explicitly enabled profile. When the
+-- character's assignment is uncertain, leave the previous handler alone until OnEnable.
 local _, ns = ...
 
 local format, tostring, pcall, select, ipairs, type = string.format, tostring, pcall, select, ipairs, type
@@ -600,9 +597,18 @@ local function clearSession()
     changed()
 end
 
--- Caught from here on (see the top of the file).
-previous = geterrorhandler()
-seterrorhandler(onError)
+-- A pending reassignment takes precedence over the profile in the character file.
+local function catchLoading()
+    local db, char = ForeverPlusPlusDB, ForeverPlusPlusCharDB
+    if not ns.Store.SavedOn(db, char, module.name) then
+        return
+    end
+    if type(db.characters) == "table" and (not char.profile or ns.Store.Root(db, char.profile) ~= db) then
+        previous = geterrorhandler()
+        seterrorhandler(onError)
+    end
+end
+catchLoading()
 
 -- Whether another addon (BugGrabber) keeps the error handler to itself, so ours never goes in.
 local function otherHandler()
@@ -1297,8 +1303,6 @@ local function listen(event, fn)
 end
 
 function module:OnLoad()
-    local data = self.db.saved
-    data.session = data.session + 1
     if self.db.enabled then
         return -- OnEnable saves what's pending
     end
@@ -1329,7 +1333,13 @@ local function onErrorWindow(frame)
     end
 end
 
+local countedSession = false
 function module:OnEnable()
+    if not countedSession then
+        local data = self.db.saved
+        data.session = data.session + 1
+        countedSession = true
+    end
     local current = geterrorhandler()
     if current ~= onError then
         previous = current

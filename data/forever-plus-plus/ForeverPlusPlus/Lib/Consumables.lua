@@ -349,6 +349,40 @@ function Consumables.WellFed()
     return false
 end
 
+-- Forever's Well Fed foods and drinks give an aura of their own while you eat, named Nutritious Food
+-- or Nutritious Drink; nearly all the rest are named Food or Drink, whatever their spell ID, and a
+-- few after the item (Data/Spells.lua).
+local EATING = ns.GameData.New("eating", ns.Data.eating, { kind = "spell", label = "Eating and drinking" })
+local eatingNames
+
+---Whether the player is eating or drinking now: true, false, or nil while the player's auras can't
+---be read (secret, in combat mostly).
+---@return boolean?
+function Consumables.Eating()
+    if not ns.AurasReadable() then
+        return nil
+    end
+    if not eatingNames then
+        eatingNames = {}
+        for id in EATING:Pairs() do
+            local name = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)
+            if ns.IsText(name, true) then
+                eatingNames[name] = true
+            end
+        end
+    end
+    local found = false
+    local listed = ns.EachAura("player", "HELPFUL", function(aura)
+        if ns.IsText(aura.name, true) and eatingNames[aura.name] then
+            found = true
+        end
+    end)
+    if not listed then
+        return nil
+    end
+    return found
+end
+
 -- Elixirs and weapon stones ------------------------------------------------------------------------
 
 -- Item ID -> { level, itemLevel, spell, kinds }: the elixirs that raise a stat, armor, health, spell

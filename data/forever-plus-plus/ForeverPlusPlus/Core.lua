@@ -446,9 +446,12 @@ end
 -- settings back into their range.
 local function checkValues(module)
     for _, option in pairs(module.options or {}) do
-        local value = module.db[option.key]
-        -- A `linked` value isn't ours to mend: a reset would write wherever it's kept.
+        -- A `linked` value isn't ours to mend (a reset would write wherever it's kept), nor read.
         local kind = not option.linked and ns.OptionKind(option)
+        local value
+        if kind == "dropdown" or kind == "slider" then
+            value = module.db[option.key]
+        end
         if kind == "dropdown" then
             if not ns.IsChoice(option, value) then
                 module.db[option.key] = nil -- back to the default: the choice is gone
@@ -1112,6 +1115,7 @@ local function joinPart(module, part, withProblem)
             module[field][#module[field] + 1] = action
         end
     end
+    ns.Presets.Forget(module) -- what it says is about to grow
     for preset, says in pairs(type(part.presets) == "table" and part.presets or {}) do
         if type(says) == "table" then
             module.presets = module.presets or {}
@@ -1425,6 +1429,40 @@ local function cvarOptions(module)
     return linked
 end
 
+-- Reads a module's saved settings and gets it ready to turn on, at login.
+local function loadModule(module)
+    -- A module declares one notice or a list of them (`module.notice`); from here on it's
+    -- always a list, so nothing that reads it has to ask.
+    if type(module.notice) == "table" and module.notice[1] == nil then
+        module.notice = { module.notice }
+    end
+    module.db = ns.Store.Load(ns.db, ns.charDB, module.name, module.defaults, module.perCharacter,
+        cvarOptions(module), module.perProfile)
+    for _, part in ipairs(module.parts or {}) do
+        part.db = module.db
+    end
+    call(checkValues, module)
+    if module.OnLoad then
+        call(module.OnLoad, module)
+    end
+    for _, part in ipairs(module.parts or {}) do
+        if part.OnLoad then
+            call(part.OnLoad, part)
+        end
+        -- As a module's below: a part only for some clients stays off and out of sight.
+        part.unavailable = part.IsAvailable and not call(part.IsAvailable, part) or nil
+        if part.unavailable then
+            dropPart(module, part)
+        end
+    end
+    if module.alwaysOn then
+        module.db.enabled = not module.defaults.enabled or nil -- on, without saving the default
+    end
+    -- A module only for some clients (IsAvailable false) stays off and out of sight. Through
+    -- `call`: one that errors is reported and counts as not available.
+    module.unavailable = module.IsAvailable and not call(module.IsAvailable, module) or nil
+end
+
 ---Loads the saved settings and enables every module that is on (called once, at PLAYER_LOGIN).
 function ns.Start()
     local Store = ns.Store
@@ -1438,6 +1476,7 @@ function ns.Start()
     addCoreSteps()
     ns.JoinParts()
     local freshCharacter = next(ns.charDB) == nil
+    Store.Restore(ns.db, ns.charDB) -- first: a step may have a use for what was set aside
     local fresh = Store.Upgrade(ns.db, ns.charDB)
     -- The last version whose Modules page the player has seen all of, and the version each module
     -- clicked since was seen in; Settings/Settings.lua marks what's added or changed after them as
@@ -1453,6 +1492,7 @@ function ns.Start()
     -- A fresh install has the About page to see, which the Minimap Button offers once, and the
     -- choice of which modules to start with (Settings/Settings.lua's ns.OfferPresets).
     if fresh then
+        Store.SetPreset(ns.db, nil, "off")
         ns.db.welcome = true
         ns.db.pickPreset = true
     end
@@ -1468,7 +1508,7 @@ function ns.Start()
     -- The profile this character uses, before any module reads its settings.
     ns.Profiles.Login(freshCharacter)
     ns.GameData.Prune(ns.db)
-    ns.Players.Prune(ns.playersDB)
+    ns.Players.PruneDaily(ns.db, ns.playersDB)
     -- Before the game writes the saved variables, drop what's empty so the file holds only what
     -- was saved. module.db makes it again if a module saves at logout after this.
     ns.On("PLAYER_LOGOUT", function()
@@ -1479,37 +1519,17 @@ function ns.Start()
     end)
     for _, name in ipairs(ns.order) do
         local module = ns.modules[name]
-        -- A module declares one notice or a list of them (`module.notice`); from here on it's
-        -- always a list, so nothing that reads it has to ask.
-        if type(module.notice) == "table" and module.notice[1] == nil then
-            module.notice = { module.notice }
-        end
-        module.db = Store.Load(ns.db, ns.charDB, name, module.defaults, module.perCharacter,
-            cvarOptions(module), module.perProfile)
-        for _, part in ipairs(module.parts or {}) do
-            part.db = module.db
-        end
-        checkValues(module)
-        if module.OnLoad then
-            call(module.OnLoad, module)
-        end
-        for _, part in ipairs(module.parts or {}) do
-            if part.OnLoad then
-                call(part.OnLoad, part)
+        -- Through `call`: an error with one module's saved values leaves the others.
+        call(loadModule, module)
+        if not module.db then
+            -- Its settings can't be read: on its defaults, which aren't saved, and off, out of
+            -- sight. What was saved stays as it is.
+            module.db = setmetatable({}, { __index = module.defaults })
+            for _, part in ipairs(module.parts or {}) do
+                part.db = module.db
             end
-            -- As a module's below: a part only for some clients stays off and out of sight.
-            part.unavailable = part.IsAvailable and not call(part.IsAvailable, part) or nil
-            if part.unavailable then
-                dropPart(module, part)
-            end
+            module.unavailable = true
         end
-        if module.alwaysOn then
-            module.db.enabled = not module.defaults.enabled or nil -- on, without saving the default
-        end
-        -- A module only for some clients (IsAvailable false) stays off and out of sight.
-        -- Through `call`: one that errors is reported and counts as not available, and the
-        -- modules after it still start.
-        module.unavailable = module.IsAvailable and not call(module.IsAvailable, module) or nil
     end
     -- Every module has its settings before any turns on: a module's OnEnable may ask another for
     -- something that reads its settings (Quest Tracker's header asks Waypoints' quick toggle for
@@ -1556,7 +1576,7 @@ function ns.ChangeProfile(swap)
     call(swap)
     for _, name in ipairs(ns.order) do
         local module = ns.modules[name]
-        checkValues(module)
+        call(checkValues, module)
         if module.alwaysOn then
             module.db.enabled = not module.defaults.enabled or nil -- as at login
             for key, value in pairs(values[name]) do
@@ -1660,16 +1680,49 @@ end
 -- toggles) goes through these, and keeps what it saves about one by its `id`: the module's name,
 -- or "Module:part" for a part.
 
+-- A whole-module request resumes the configured parts. A direct part request
+-- can instead start that feature alone. Never clear a saved sibling silently.
+local function pending(module, except)
+    local names, explicit = {}, false
+    local root = ns.Store.Root(ns.db, ns.Store.profile)
+    local saved = root.settings[module.name] or {}
+    for _, part in ipairs(module.parts or {}) do
+        if part ~= except and ns.PartOn(module, part.key) then
+            names[#names + 1] = part.toggle.name or part.key
+            explicit = explicit or saved[part.key] ~= nil
+        end
+    end
+    return concat(names, ", "), explicit
+end
+
 local function moduleSwitch(module)
     local switch = { id = module.name, name = module.name, module = module }
     function switch.Title() return module.title or module.name end
-    function switch.Description() return module.description end
+    function switch.Description()
+        if module.parts and not module.db.enabled then
+            local names = pending(module)
+            if names == "" then
+                return module.hasBaseFeature and module.description or L.PART_CHOOSE
+            end
+            return format(L.PART_STARTS, names)
+        end
+        return module.description
+    end
     function switch.Group() return module.quickToggle end
     function switch.Offered()
         return not module.alwaysOn and not module.unavailable and not module.locked
     end
     function switch.IsOn() return module.db.enabled and true or false end
-    function switch.Set(on) ns.SetEnabled(module.name, on and true or false) end
+    function switch.Set(on)
+        if on and not module.db.enabled and module.parts and not module.hasBaseFeature and pending(module) == "" then
+            if ns.OpenSettings then
+                ns.OpenSettings(module.name)
+            end
+            ns.Print(L.PART_CHOOSE)
+            return
+        end
+        ns.SetEnabled(module.name, on and true or false)
+    end
     return switch
 end
 
@@ -1684,29 +1737,62 @@ local function partSwitch(module, part)
             and not part.unavailable and not part.locked
     end
     function switch.IsOn() return module.db.enabled and ns.PartOn(module, key) or false end
-    -- Turning a part on while its module is off turns the module on for this part alone: the
-    -- other checkbox parts go off first, so nothing the player didn't ask for starts with it.
-    function switch.Set(on)
-        on = on and true or false
-        if on and not module.db.enabled then
+    local function start(only, value)
+        if only then
             for _, other in ipairs(module.parts) do
-                if other ~= part and not other.dropdown and module.db[other.key] then
-                    module.db[other.key] = false
+                if other ~= part and ns.PartOn(module, other.key) then
+                    module.db[other.key] = other.dropdown and "off" or false
                 end
             end
-            module.db[key] = true
-            ns.SetEnabled(module.name, true)
-            if ns.RefreshSetting then
-                ns.RefreshSetting(module.name)
+        end
+        module.db[key] = value
+        ns.SetEnabled(module.name, true)
+    end
+    function switch.Set(on, noninteractive)
+        if not switch.Offered() then
+            return false
+        end
+        local value = on
+        if part.dropdown and not ns.IsChoice(part.toggle, value) then
+            return false
+        end
+        if value and value ~= "off" and not module.db.enabled then
+            local names, explicit = pending(module, part)
+            if explicit then
+                local title = module.title or module.name
+                if noninteractive or not ns.ConfirmChoice then
+                    ns.Print(format(L.PART_CONFLICT, title, names))
+                    return false
+                end
+                local profile = ns.Store.profile
+                local function choose(only)
+                    if profile == ns.Store.profile and not module.db.enabled and switch.Offered()
+                        and pending(module, part) == names then
+                        start(only, value)
+                    end
+                end
+                ns.ConfirmChoice("PART_START", format(L.PART_ASK, names),
+                    format(L.PART_ONLY, switch.Title()), function() choose(true) end,
+                    format(L.PART_RESUME, title), function() choose(false) end)
+                return false
             end
-            return
+            start(true, value)
+        else
+            ns.SetOption(module.name, key, value)
         end
-        ns.SetOption(module.name, key, on)
-        if ns.RefreshSetting then
-            ns.RefreshSetting(module.name)
-        end
+        return true
     end
     return switch
+end
+
+-- Settings also has part dropdowns. They need a specific choice, so they never
+-- appear among the binary shortcuts returned by Switches.
+function ns.PartControl(module, key)
+    local part = module.partsByKey and module.partsByKey[key]
+    if part then
+        part.switch = part.switch or partSwitch(module, part)
+        return part.switch
+    end
 end
 
 ---Every switch, in load order, each module before its parts (see above). A switch has `id`,
@@ -1751,6 +1837,5 @@ function ns.Switch(id)
     if not part or part.dropdown then
         return nil
     end
-    part.switch = part.switch or partSwitch(module, part)
-    return part.switch
+    return ns.PartControl(module, key)
 end

@@ -1,6 +1,6 @@
 -- Small Helpers' Talent Gear Sets: puts on one of the character's equipment sets (Blizzard's
 -- Equipment Manager) when they switch between their primary and secondary talents. A set is
--- picked for each of the two, by name, and kept per character, since sets are a character's own.
+-- picked for each by ID so a rename keeps working. Each character has its own sets.
 --
 -- Asked for by xh43k (2026-12-04). **Unverified** in game: which event tells of the switch on
 -- Forever, and that C_EquipmentSet.UseEquipmentSet works from an addon here. So it listens to
@@ -10,12 +10,11 @@
 -- fight to end.
 local _, ns = ...
 
-local ipairs, format = ipairs, string.format
+local ipairs, format, tonumber = ipairs, string.format, tonumber
 
 local L = ns.L
 local Equipment, Talents = ns.Equipment, ns.Talents
 
--- A dropdown's value for a set is its name behind this, so no set's name can be the None choice.
 local NONE = "none"
 local PREFIX = "set:"
 
@@ -27,7 +26,7 @@ local module = ns.modules.SmallHelpers:NewPart({
     talentGearPrimary = NONE, -- shown from talentGearSets[1]
     talentGearSecondary = NONE, -- shown from talentGearSets[2]
     talentGearChat = "global",
-    talentGearSets = {}, -- [1] and [2]: the set's name for the primary and the secondary talents
+    talentGearSets = {}, -- [1] and [2]: equipment set IDs for the primary and secondary talents
 })
 module.added = "2.0.0"
 module.perCharacter = { talentGearSets = true }
@@ -45,28 +44,18 @@ local function picks()
     return db and db.talentGearSets
 end
 
--- Both dropdowns' choices: None, the character's sets, and a picked set that's gone (or not read
--- yet at login), so a pick always shows. One table, filled again in place, since Settings keeps it.
+-- Settings keeps the choices table. Update it in place, showing None for a deleted set.
 local choices = { { NONE, L.TALENTGEAR_NONE } }
 local function fill()
     for i = #choices, 2, -1 do
         choices[i] = nil
     end
-    local seen = {}
+    local names = {}
     for _, set in ipairs(Equipment.Sets()) do
-        if not seen[set.name] then
-            seen[set.name] = true
-            choices[#choices + 1] = { PREFIX .. set.name, set.name }
-        end
+        names[set.id] = set.name
+        choices[#choices + 1] = { PREFIX .. set.id, set.name }
     end
-    local picked = picks()
-    for group = 1, 2 do
-        local name = picked and picked[group]
-        if name and not seen[name] then
-            seen[name] = true
-            choices[#choices + 1] = { PREFIX .. name, name }
-        end
-    end
+    return names
 end
 
 local function setOption(key, group, name)
@@ -77,15 +66,15 @@ local function setOption(key, group, name)
         choices = choices,
         linked = {
             get = function()
-                fill()
+                local names = fill()
                 local picked = picks()
                 local set = picked and picked[group]
-                return set and PREFIX .. set or NONE
+                return names[set] and PREFIX .. set or NONE
             end,
             set = function(value)
                 local picked = picks()
                 if picked then
-                    picked[group] = ns.IsText(value) and value ~= NONE and value:sub(#PREFIX + 1) or nil
+                    picked[group] = ns.IsText(value) and tonumber(value:match("^set:(%d+)$")) or nil
                 end
             end,
         },
@@ -101,26 +90,44 @@ module:AddOptions({
 -- The Settings page's example: the set picked for the talents in use, or for the others.
 function module:example()
     local picked = picks()
-    local name = picked and (picked[Talents.Group()] or picked[1] or picked[2])
+    local names = fill()
+    local name = picked and (names[picked[Talents.Group()]] or names[picked[1]] or names[picked[2]])
     return name and format(L.TALENTGEAR_EQUIPPED, name) or nil
 end
 
 local last -- the talent set in use as last seen
+local pending -- only the latest switch can still change gear after combat
 
 local function look()
-    local group = Talents.Group()
-    if group == last then
+    local group = Talents.Group(true)
+    if not group or group == last then
         return
     end
+    local previous = last
     last = group
+    if not previous then
+        return -- first readable answer after login
+    end
+    -- A later switch cancels the old request even if the new group has no set.
+    pending = nil
+    local picked = picks()
+    local id = picked and picked[group]
+    if not id then
+        return
+    end
+    local request = {}
+    pending = request
     ns.AfterCombat(function()
-        -- By the end of a fight the part may be off, or the talents switched back.
-        local picked = picks()
-        local name = picked and picked[group]
-        if not (module.enabled and name) or Talents.Group() ~= group then
+        if pending ~= request then
             return
         end
-        if Equipment.UseSet(name) then
+        pending = nil
+        local current = picks()
+        if not module.enabled or not current or current[group] ~= id or Talents.Group(true) ~= group then
+            return
+        end
+        local name = Equipment.UseSet(id)
+        if name then
             module:Print(format(L.TALENTGEAR_EQUIPPED, name))
         end
     end)
@@ -141,7 +148,7 @@ end
 -- Whatever is worn at login, after a loading screen, or when the part turns on stays: only a
 -- switch changes gear. The game may not say which talents are in use until the world is entered.
 local function remember()
-    last = Talents.Group()
+    last, pending = Talents.Group(true), nil
 end
 
 function module:OnEnable()

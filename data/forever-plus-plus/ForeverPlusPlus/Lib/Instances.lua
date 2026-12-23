@@ -161,6 +161,14 @@ function ns.Instances.Here()
     return nil
 end
 
+---True only when the client explicitly reports no instance. Here() alone
+---cannot distinguish a hidden answer from being outside.
+function ns.Instances.InWorld()
+    if not IsInInstance then return false end
+    local inside = IsInInstance()
+    return ns.IsReadable(inside) and inside == false
+end
+
 ---Blizzard's dungeon or raid entrance icon for an instance, as text to put before its name.
 ---@param instance table an entry of `byKey`, or one shaped like it
 ---@param size number pixels

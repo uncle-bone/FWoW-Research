@@ -24,6 +24,7 @@ local function run(tbl, kind, terminate, ...)
 end
 
 Enum = { TooltipDataType = { Item = ITEM }, TooltipDataLineType = { SellPrice = SELL } }
+GameTooltip = { ItemTooltip = { Tooltip = {} } }
 TooltipDataProcessor = {
     AllTypes = ALL,
     AddLinePreCall = add(pre), AddLinePostCall = add(post),
@@ -36,8 +37,9 @@ T.load("Lib/ItemTooltip")
 
 -- A tooltip that keeps the text of each line, and Blizzard's way of building it from data. Its
 -- sell price line is the money line TooltipDataRules.SellPrice adds after the line.
-local function build(data)
-    local tip = { lines = {} }
+local function build(data, tip)
+    tip = tip or {}
+    tip.lines = {}
     function tip:AddLine(text)
         self.lines[#self.lines + 1] = text
     end
@@ -102,6 +104,42 @@ eq(count(tip, "Ours"), 0, "itemtooltip: no second sell price beside another addo
 
 tip = build(item(false))
 eq(count(tip, "Ours"), 1, "itemtooltip: ours still where the data has no sell price line")
+
+-- A scanner like Pawn reads the rendered text of its own tooltip. The very same item's
+-- lines should still be rewritten on the player's tooltip and in the Settings preview.
+local stats = item(false)
+local effect = "Equip: Improves your chance to hit by 1%."
+stats.lines[2] = { type = TEXT, leftText = effect }
+ns.ItemTooltip.ReplaceLine(function(tooltip, _, line)
+    if line.leftText == effect then
+        tooltip:AddLine("+1% Hit")
+        return true
+    end
+end, nil, true)
+ItemRefTooltip, ShoppingTooltip1, ItemRefShoppingTooltip2 = {}, {}, {}
+local preview = {}
+ns.Previews = {
+    Bare = function() return false end,
+    IsSample = function(tooltip) return tooltip == preview end,
+}
+for _, display in ipairs({ GameTooltip, ItemRefTooltip, ShoppingTooltip1, ItemRefShoppingTooltip2,
+    GameTooltip.ItemTooltip.Tooltip, preview }) do
+    eq(build(stats, display).lines[2], "+1% Hit", "itemtooltip: stat text on a display tooltip")
+end
+eq(build(stats).lines[2], effect, "itemtooltip: a private scanner keeps Blizzard's stat text")
+-- Unrelated callbacks, such as bundle prices and gathering requirements, can still run
+-- on a tooltip owned by another addon, even after a display-only callback was skipped.
+ns.ItemTooltip.ReplaceLine(function(tooltip, _, line)
+    if line.leftText == "Bundle" then
+        tooltip:AddLine("Bundle + price")
+        return true
+    end
+end)
+stats.lines[3] = { type = TEXT, leftText = "Bundle" }
+local thirdParty = build(stats)
+eq(thirdParty.lines[2], effect, "itemtooltip: other callbacks don't opt the scanner into stat changes")
+eq(thirdParty.lines[3], "Bundle + price", "itemtooltip: other callbacks still see third-party tooltips")
+eq(count(thirdParty, "Ours"), 1, "itemtooltip: replacing the last line still draws the price once")
 
 -- The style every price line shares: Item Tooltips', read each time, and the defaults without it
 -- or for a value it doesn't have yet.

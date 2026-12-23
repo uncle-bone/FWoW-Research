@@ -267,6 +267,9 @@ input[type=checkbox] { accent-color: var(--gold); }
 .report-dialog .error { margin: 0; }
 .report-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 .report-done p { margin: 6px 0; }
+.ticket { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.ticket-busy { display: flex; align-items: center; gap: 10px; }
+.ticket-busy .spinner { width: 20px; height: 20px; }
 .report-number { font-family: ui-monospace, monospace; color: var(--gold); user-select: all; }
 .player-toggle { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .player-toggle:hover { text-decoration: underline; }

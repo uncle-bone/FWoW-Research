@@ -30,7 +30,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "在战场和竞技场中也简化它�
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "单位框体"
-L.UNITFRAMES_DESC = "为暴雪的单位框体添加内容：职业颜色、德鲁伊法力条、头像巨龙、小队框体文字大小，"
+L.UNITFRAMES_DESC = "为暴雪的单位框体添加内容：职业颜色、德鲁伊法力条、加高的生命条、头像巨龙、小队框体文字大小，"
     .. "以及不使用点击施法的框体。"
 
 -- ClickCastExceptions
@@ -67,6 +67,9 @@ L.DRUIDMANABAR_TEXT_DESC = "像游戏的“状态文字”设置在其他状态�
     .. "指向时也会显示。关闭后，法力条从不显示文字。"
 L.DRUIDMANABAR_FORM_COLOR = "浅蓝色"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "用较浅的蓝色填充法力条，使它不会被误认作上方玩家框体自己的法力条。"
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "加高生命条"
+L.TALLHEALTHBAR_DESC = "将你的生命条高度加倍，并将你的名字移到生命条上方。"
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "头像巨龙"
 L.PLAYERPORTRAIT_TITLE = "玩家头像"
@@ -355,6 +358,10 @@ L.NAMEPLATECOLORS_ELITE = "精英"
 L.NAMEPLATECOLORS_ELITE_DESC = "精英怪物的颜色。地下城首领在游戏中也属于精英。"
 L.NAMEPLATECOLORS_CASTER = "施法者"
 L.NAMEPLATECOLORS_CASTER_DESC = "不属于以上类型且有法力值的怪物的颜色。有些只进行近战的怪物也有法力值。"
+L.NAMEPLATECOLORS_NEUTRAL = "保留中立怪物的颜色"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "无论中立怪物属于哪种类型，都让其生命条保持游戏自身的颜色。"
+L.NAMEPLATECOLORS_NAMES = "名字按态度着色"
+L.NAMEPLATECOLORS_NAMES_DESC = "按敌对NPC对你的态度为其名字着色，与鼠标提示相同：敌对为红色，中立为黄色。"
 L.NAMEPLATECOLORS_OFF = "无" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "浅蓝色"
 -- A gray row atop the module
@@ -405,6 +412,23 @@ L.TARGETMARKERS_SCALE_DESC = "圆环相对于游戏自己大小的尺寸。"
 L.TARGETMARKERS_CLEAR_ALL = "清除所有世界标记"
 L.TARGETMARKERS_ON_GROUND = "地面上的%s" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "按住Shift放置世界标记" -- under the ring, in a group
+
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "伤害估算"
+L.DAMAGEESTIMATES_DESC = "显示对单个目标的减伤前基础伤害估算。按完整持续时间计算，不计暴击和部分取决于目标的加成。"
+L.DAMAGEESTIMATES_BUILD = "当前游戏版本不支持伤害估算。法术数据需要 Forever 版本 %s。"
+L.DAMAGEESTIMATES_COLORS = "伤害类型颜色"
+L.DAMAGEESTIMATES_COLORS_DESC = "按伤害类型为数字着色，例如火焰为橙色，自然为绿色。两种类型混合的伤害保持白色。"
+L.DAMAGEESTIMATES_LEARN = "记录实际伤害"
+L.DAMAGEESTIMATES_LEARN_DESC = "在野外单人战斗中，从伤害统计中记录可单独确认的命中。无法估算时，显示上次命中的实际伤害（计入暴击和减伤）及样本数。关闭功能或重载界面后清空。"
+L.DAMAGEESTIMATES_CLEAR = "清除命中记录"
+L.DAMAGEESTIMATES_OBSERVED = "上次实际命中（样本数 %d）"
+L.DAMAGEESTIMATES_LINE = "减伤前预计伤害："
+L.DAMAGEESTIMATES_PROC = "（每次触发）"
+L.DAMAGEESTIMATES_TOTAL = "（总计）"
+L.DAMAGEESTIMATES_FIRST = "（首个目标或首次施放）"
+L.DAMAGEESTIMATES_BASE = "（仅基础伤害）"
+L.DAMAGEESTIMATES_LIMIT = "（上限）"
 
 -- RareAlert
 L.RAREALERT_TITLE = "稀有提示"

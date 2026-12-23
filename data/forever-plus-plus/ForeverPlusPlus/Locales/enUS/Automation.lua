@@ -134,6 +134,8 @@ L.GATHERINGTRACKING_TRACK_DESC = "Which tracking to keep on. The game tracks one
 L.GATHERINGTRACKING_TRACK_BOTH = "Minerals and Herbs"
 L.GATHERINGTRACKING_TRACK_MINERALS = "Only Minerals"
 L.GATHERINGTRACKING_TRACK_HERBS = "Only Herbs"
+L.GATHERINGTRACKING_PAUSE_BG = "Pause in Battlegrounds"
+L.GATHERINGTRACKING_PAUSE_BG_DESC = "Leave your tracking alone in battlegrounds. Resume when you leave."
 L.GATHERINGTRACKING_REAPPLY = "Turn Back On"
 L.GATHERINGTRACKING_REAPPLY_DESC = "Turn tracking back on after logging in, zoning, or coming back "
     .. "to life, if nothing is tracked: what was on last, or else what you chose here."
@@ -160,7 +162,15 @@ L.GATHERINGTRACKING_BLOCKED = "The game blocked Keep Tracking On from changing t
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "Small Helpers"
 L.SMALLHELPERS_DESC = "Put your weapons away, release in battlegrounds, skip cinematics, keep a "
-    .. "companion pet out, change gear with your talents, and follow your sound device."
+    .. "companion pet out, change gear with your talents, follow your sound device, and mute creature sounds."
+
+-- MuteCreatureSounds
+L.MUTECREATURES_TITLE = "Mute Creature Sounds"
+L.MUTECREATURES_DESC = "Mute the Mechanostrider's engine loop, the Succubus's idle sound, or both."
+L.MUTECREATURES_MECHANOSTRIDER = "Mechanostrider Engine"
+L.MUTECREATURES_SUCCUBUS = "Succubus Idle"
+L.MUTECREATURES_BOTH = "Both"
+L.MUTECREATURES_NOTICE = "Other creatures lose the same sound wherever they use it."
 
 -- AutoStow
 L.AUTOSTOW_TITLE = "Auto Stow"
@@ -445,7 +455,7 @@ L.FISHING_TITLE = "Fishing"
 L.FISHING_DESC = "Cast Fishing with a double right-click in the world, or with a key that turns a "
     .. "fishing mode on and off, and hear the bobber over the music."
 L.FISHING_DOUBLECLICK = "Double-Click Cast"
-L.FISHING_MODEKEY = "Fishing Mode Key"
+L.FISHING_MODEKEY = "Fishing Mode"
 
 -- FishingCast
 L.FISHINGCAST_TITLE = "Fishing Cast"
@@ -467,9 +477,9 @@ L.FISHINGSOUND_MUSIC_DESC = "How loud the music plays while you fish. If yours i
 -- FishingKey
 L.FISHINGKEY_TITLE = "Fishing Key"
 -- [quotes: KEY_BINDINGS]
-L.FISHINGKEY_DESC = "Turn a fishing mode on and off with a key set in Key Bindings, under "
-    .. "Forever++. It puts your fishing pole on, and Cast and Loot Key casts and loots."
+L.FISHINGKEY_DESC = "Set the mode toggle in Key Bindings under Forever++. The cast key is temporary while fishing mode is active."
 L.FISHINGKEY_BINDING = "Fishing Mode" -- in Blizzard's Key Bindings, and the button's tooltip
+L.FISHINGKEY_TOGGLE = "Toggle Mode (Saved Binding)"
 L.FISHINGKEY_NO_KEY = "No key is bound yet." -- a gray row atop the module, with a button
 -- [quotes: KEY_BINDINGS]
 L.FISHINGKEY_NO_KEY_DESC = "Fishing mode turns on and off with a key you choose in Key Bindings, "
@@ -484,7 +494,7 @@ L.FISHINGKEY_COMBAT = "Changes gear and keys only out of combat."
 L.FISHINGKEY_COMBAT_DESC = "The game lets gear and keys change only out of combat. When a fight "
     .. "starts in fishing mode, the cast key does what you bound it to until the fight is over, and "
     .. "turning the mode on or off in a fight changes your gear once it's over."
-L.FISHINGKEY_KEY = "Cast and Loot Key"
+L.FISHINGKEY_KEY = "Cast and Loot While Active"
 L.FISHINGKEY_KEY_DESC = "The key that casts Fishing and loots your bobber while fishing mode is on. "
     .. "It's lent only then: when the mode ends, the key does what you bound it to again."
 L.FISHINGKEY_KEY_SPACE = "Spacebar" -- [game: KEY_SPACE]
@@ -551,7 +561,7 @@ L.AUTOSCREENSHOT_SECTION_EVENTS = "Take a Screenshot When"
 L.AUTOSCREENSHOT_HIDE_UI = "Hide Interface"
 L.AUTOSCREENSHOT_HIDE_UI_DESC = "Hide the interface for the screenshot, the way Alt+Z does. Not in "
     .. "combat, where the game doesn't allow it."
-L.AUTOSCREENSHOT_HIDE_OWN = "Your Own Screenshots Too"
+L.AUTOSCREENSHOT_HIDE_OWN = "Temporarily Override Screenshot Key"
 L.AUTOSCREENSHOT_HIDE_OWN_DESC = "Also hide the interface for the screenshots you take with the "
     .. "Screenshot key (Print Screen), even with every moment below off. Not in combat."
 L.AUTOSCREENSHOT_NO_HDR = "Turn Off HDR for the Shot"

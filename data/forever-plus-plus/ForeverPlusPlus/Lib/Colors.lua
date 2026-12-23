@@ -198,6 +198,18 @@ Colors.STATS = {
     RES_ARCANE = { 1, 0.66, 1 },
 }
 
+-- The game's combat log colors for a damage school (CombatLogColors.lua's schoolColoring, Mainline,
+-- loaded only with the combat log), by the school's number. It keeps damage of two schools white.
+Colors.SCHOOLS = {
+    { r = 1, g = 1, b = 0 }, -- Physical
+    { r = 1, g = 0.9, b = 0.5 }, -- Holy
+    { r = 1, g = 0.5, b = 0 }, -- Fire
+    { r = 0.3, g = 1, b = 0.3 }, -- Nature
+    { r = 0.5, g = 1, b = 1 }, -- Frost
+    { r = 0.5, g = 0.5, b = 1 }, -- Shadow
+    { r = 1, g = 0.5, b = 1 }, -- Arcane
+}
+
 -- A color channel as light, undoing sRGB's gamma, so luminance counts what the eye sees.
 local function linear(c)
     if c <= 0.04045 then

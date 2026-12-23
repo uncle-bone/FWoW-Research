@@ -101,6 +101,19 @@ local function borderColor()
     return r and { r, g, b } or nil
 end
 
+module.notice = {
+    {
+        option = "disenchantSkipSold", text = L.AUCTIONPRICES_NEEDED,
+        shown = function() return not Prices.Available() end,
+        goTo = { module = "AuctionHouse", key = "auctionPrices" },
+    },
+    {
+        option = "disenchantTooltip", text = L.DISENCHANTICONS_NEEDS_BORDER,
+        shown = function() return borderColor() ~= nil and not ns.ItemTooltip.BorderEnabled() end,
+        goTo = { module = "Tooltips", key = "itemBorder" },
+    },
+}
+
 module:AddOptions(ns.Options({
     {
         key = "disenchantEnchanter", name = L.DISENCHANTICONS_ENCHANTER,
@@ -136,6 +149,7 @@ module:AddOptions(ns.Options({
     {
         key = "disenchantTooltip", name = L.DISENCHANTICONS_TOOLTIP, description = L.DISENCHANTICONS_TOOLTIP_DESC,
         section = SECTION_ICON, requires = "disenchantBorder",
+        available = ns.ItemTooltip.BorderEnabled, needs = L.DISENCHANTICONS_NEEDS_BORDER,
     },
     -- Its own section, with the icon's look above. Gear only, so Already Known never shares it.
     ItemButtons.MarkOptions(module, {
@@ -290,7 +304,7 @@ local walk = ItemButtons.Walk(module, function(icon, link, place, a)
         placeBorder(border, icon, color)
     end
 end, {
-    places = { "bags", "bank", "snapshot", "auction", "loot" },
+    places = { "bags", "bank", "snapshot", "guildbank", "auction", "loot" },
     shows = function(place)
         local db = module.db
         return db[ItemButtons.Key(PREFIX, place)] and (knowsEnchanting or not db.disenchantEnchanter)

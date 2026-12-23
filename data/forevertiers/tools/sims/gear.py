@@ -313,7 +313,11 @@ def main():
     sources, enc = [], None
     for b in R.BUILDS:
         if b['src'] == 'siml' and not b.get('build') or b['src'] == 'buildjson':
-            _, s = R.player_of(b)
+            try:
+                _, s = R.player_of(b)
+            except Exception as e:  # noqa: BLE001  (that build fails on its own below; the others go on)
+                print('%-20s preset not read: %s' % (b['id'], e), flush=True)
+                continue
             sources.append(s)
             if enc is None and s.get('encounter') and b.get('role', 'dps') == 'dps':
                 enc = s['encounter']

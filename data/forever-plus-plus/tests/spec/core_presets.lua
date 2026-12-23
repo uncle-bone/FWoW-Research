@@ -54,8 +54,10 @@ core.SetEnabled("Plain", false)
 plain.db.enabled = nil
 eq(plain.db.enabled, false, "presets: forgotten, on/off reads the preset again")
 host.presets.spec.options.extra = false -- a later release adds to the preset
+core.Presets.Forget(host)
 eq(host.db.extra, false, "presets: what a release adds to the preset reaches the profile")
 host.presets.spec.options.extra = nil
+core.Presets.Forget(host)
 
 -- A preset this version doesn't have (saved by a newer version) reads as none.
 core.db.preset = "fromnewer"

@@ -13,16 +13,22 @@
 -- asks it (showsThreat), never told from the color: a mob fighting the player is plain red, which
 -- matched a threat color and left every mob in combat unpainted.
 --
+-- Keep Neutral Mobs' Color leaves a neutral mob's bar to Blizzard too, whatever kind it is, and
+-- Reaction Color on Names colors the same plates' names as the tooltip colors them, painted over
+-- Blizzard's (CompactUnitFrame_UpdateName, SetVertexColor) and put back in the same way. A dead
+-- mob's gray and the yellow of the name under the mouse (in the plate styles that have it) stay.
+--
 -- What a mob is comes from UnitClassification, UnitIsBossMob and UnitHasPowerType, none of which
 -- the client's API notes mark as secret; each is still read through ns.IsReadable, and a plate
 -- whose answer can't be read keeps Blizzard's color. Not yet checked in a dungeon, in combat.
 local _, ns = ...
 
-local type, tostring, setmetatable = type, tostring, setmetatable
+local ipairs, type, tostring, setmetatable = ipairs, type, tostring, setmetatable
 local UnitIsPlayer, UnitCanAttack, UnitIsTapDenied, UnitExists = UnitIsPlayer, UnitCanAttack, UnitIsTapDenied, UnitExists
 local UnitInParty, UnitThreatSituation, UnitThreatLeadSituation = UnitInParty, UnitThreatSituation, UnitThreatLeadSituation
 local C_NamePlate = C_NamePlate
 local UnitClassification, UnitIsBossMob, UnitHasPowerType = UnitClassification, UnitIsBossMob, UnitHasPowerType
+local UnitReaction, UnitIsDead, UnitIsUnit = UnitReaction, UnitIsDead, UnitIsUnit
 
 local L = ns.L
 local readable = ns.IsReadable
@@ -32,7 +38,10 @@ local readable = ns.IsReadable
 local PREFIX = "color"
 
 -- Each kind's color as it starts, and Debug's every enemy NPC's plate as one kind.
-local DEFAULTS = { boss = "purple", rare = "lightblue", elite = "orange", caster = "blue", preview = "off" }
+local DEFAULTS = { boss = "purple", rare = "lightblue", elite = "orange", caster = "blue", preview = "off",
+    neutral = false, -- leave a neutral mob's bar in the game's own color
+    names = false } -- the names in the color of the mob's reaction
+local NEUTRAL = 4 -- UnitReaction's, FACTION_BAR_COLORS' yellow
 
 local module = ns.modules.Nameplates:NewPart({
     key = "colors", name = L.NAMEPLATECOLORS_TITLE, description = L.NAMEPLATECOLORS_DESC,
@@ -68,6 +77,10 @@ module:AddOptions(ns.Prefixed.Options(PREFIX, {
     ns.Colors.Option("elite", CHOICES, { name = L.NAMEPLATECOLORS_ELITE, description = L.NAMEPLATECOLORS_ELITE_DESC }),
     ns.Colors.Option("caster", CHOICES, { name = L.NAMEPLATECOLORS_CASTER,
         description = L.NAMEPLATECOLORS_CASTER_DESC }),
+    { key = "neutral", name = L.NAMEPLATECOLORS_NEUTRAL, description = L.NAMEPLATECOLORS_NEUTRAL_DESC,
+        added = "2.0.0" },
+    { key = "names", name = L.NAMEPLATECOLORS_NAMES, description = L.NAMEPLATECOLORS_NAMES_DESC,
+        added = "2.0.0" },
     { key = "preview", name = L.NAMEPLATECOLORS_PREVIEW, description = L.NAMEPLATECOLORS_PREVIEW_DESC,
         choices = {
             { "off", L.NAMEPLATECOLORS_OFF },
@@ -121,7 +134,7 @@ local function kindFor(classification, isBoss, hasMana)
 end
 
 local function kindOf(unit)
-    if not isEnemyNpc(unit) then
+    if not isEnemyNpc(unit) or (settings.neutral and read(UnitReaction(unit, "player")) == NEUTRAL) then
         return nil
     end
     local classification = read(UnitClassification(unit))
@@ -148,6 +161,11 @@ module.preview = {
             local color = kind and colorOf(settings[kind])
             if color then
                 plate.healthBar:SetStatusBarColor(color[1], color[2], color[3])
+            end
+            local hostile = on and settings.names and not sample.friendly and FACTION_BAR_COLORS
+                and FACTION_BAR_COLORS[2]
+            if hostile then
+                plate.name:SetTextColor(hostile.r, hostile.g, hostile.b)
             end
         end
     end,
@@ -229,6 +247,69 @@ local function onColored(bar, r, g, b)
     paint(bar)
 end
 
+-- Reaction Color on Names. A mob that isn't one of ours, is tapped or dead, or whose reaction
+-- can't be read keeps Blizzard's color.
+local nameUnit = setmetatable({}, weak) -- name -> the unit its plate shows
+local nameFrame = setmetatable({}, weak) -- name -> its plate's UnitFrame
+local nameColor = setmetatable({}, weak) -- name -> { r, g, b } as Blizzard last set it
+local namePainted = setmetatable({}, weak) -- name -> true while it shows ours
+
+local function restoreName(name)
+    local old = nameColor[name]
+    namePainted[name] = nil
+    if old then
+        painting = true
+        name:SetVertexColor(old[1], old[2], old[3]) -- never an alpha: that would show a hidden name
+        painting = false
+    end
+end
+
+-- Whether Blizzard's color on a name says more than ours: tapped, dead, or under the mouse, asked in
+-- the order CompactUnitFrame_UpdateName asks. What can't be read counts as one, but the mouse.
+local function nameSaysMore(name, unit)
+    if read(UnitIsTapDenied(unit)) ~= false or read(UnitIsDead(unit)) ~= false then
+        return true
+    end
+    local options = nameFrame[name] and nameFrame[name].optionTable
+    return options and options.nameMouseoverColor and read(UnitIsUnit(unit, "mouseover")) == true
+end
+
+local function paintName(name)
+    local unit = nameUnit[name]
+    if not unit then
+        return
+    end
+    local color = settings.names and isEnemyNpc(unit) and not nameSaysMore(name, unit)
+        and ns.Colors.Reaction(unit)
+    if not color then
+        if namePainted[name] then
+            restoreName(name)
+        end
+        return
+    end
+    if not nameColor[name] then
+        local r, g, b = name:GetVertexColor()
+        nameColor[name] = { r, g, b }
+    end
+    painting = true
+    name:SetVertexColor(color.r, color.g, color.b)
+    painting = false
+    namePainted[name] = true
+end
+
+local function onNameColored(name, r, g, b)
+    if painting or not nameUnit[name] then
+        return
+    end
+    nameColor[name] = { r, g, b }
+    paintName(name)
+end
+
+local function nameOf(frame)
+    local name = ns.Nameplates.Parts(frame).name
+    return name and name.SetVertexColor and name.GetVertexColor and name or nil
+end
+
 -- Blizzard's health bar on a plate, or nil on a build without it.
 local function barOf(frame)
     local container = ns.Nameplates.Parts(frame).container
@@ -244,6 +325,12 @@ local handlers = {
             module:Hook(bar, "SetStatusBarColor", onColored)
             paint(bar)
         end
+        local name = nameOf(frame)
+        if name then
+            nameUnit[name], nameFrame[name] = unit, frame
+            module:Hook(name, "SetVertexColor", onNameColored)
+            paintName(name)
+        end
     end,
     -- Plates are pooled: the next unit's bar starts from Blizzard's color.
     OnRemoved = function(_, frame)
@@ -253,6 +340,13 @@ local handlers = {
                 restore(bar)
             end
             unitOf[bar], frameOf[bar], blizzardColor[bar] = nil, nil, nil
+        end
+        local name = nameOf(frame)
+        if name then
+            if namePainted[name] then
+                restoreName(name)
+            end
+            nameUnit[name], nameFrame[name], nameColor[name] = nil, nil, nil
         end
     end,
 }
@@ -300,6 +394,10 @@ local function repaint()
         if bar then
             paint(bar)
         end
+        local name = nameOf(frame)
+        if name then
+            paintName(name)
+        end
     end)
 end
 
@@ -309,6 +407,10 @@ local function onUnitChanged(_, unit)
     local bar = frame and barOf(frame)
     if bar then
         paint(bar)
+    end
+    local name = frame and nameOf(frame)
+    if name then
+        paintName(name)
     end
 end
 

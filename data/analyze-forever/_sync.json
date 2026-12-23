@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 748,
+ "file_count": 752,
  "files": {
   ".claude/launch.json": {
    "bytes": 147,
@@ -39,8 +39,8 @@
    "sha256": "e46532102b0497d4438d3520c1892baeb46a95d45031d34b027e1550c8659edc"
   },
   "docs/DECISIONS.md": {
-   "bytes": 5915,
-   "sha256": "a9cb1b8150f99993176cd0a1a48bffb466aecd513be0b5254c011b8cdf5f01d3"
+   "bytes": 7063,
+   "sha256": "97d5e7e671be3d913fe4bf180d50353af3b578bdeb7459ad04adf92596213d45"
   },
   "docs/NON_FUNCTIONAL_REQUIREMENTS.md": {
    "bytes": 21176,
@@ -55,8 +55,8 @@
    "sha256": "0699b45590f8463ea54e8d35bea292fd037313b0c3dd8c343386ddef4ec02682"
   },
   "docs/discord-bot.md": {
-   "bytes": 5559,
-   "sha256": "b71ab4d6f220c4b2b259362efcba4908e12d9176d0f8563fe62d9668949c6513"
+   "bytes": 6702,
+   "sha256": "45a330135844204ebef8458deb568a03d3dba07fad40cb03dfdaa18c3104a56b"
   },
   "docs/game-versions.md": {
    "bytes": 2163,
@@ -79,8 +79,8 @@
    "sha256": "1f5ea6d69780a069164223c7a5bf4a04d962129b797c72ea017a4879bb51d6de"
   },
   "package.json": {
-   "bytes": 1096,
-   "sha256": "d57987c5df3063771b914433c3dcc4f5b6c3787b516aedf83ea1b62e48a790af"
+   "bytes": 1119,
+   "sha256": "f688130d2b6bb8324b7dcd6b091885b4b548c0a445201559350c0c2d0ae45dc7"
   },
   "public/_headers": {
    "bytes": 138,
@@ -2647,8 +2647,8 @@
    "sha256": "a2b11bfc5f499a8520b7286b5f1775028a2e4775023503374e0adee868c152c2"
   },
   "scripts/check.mjs": {
-   "bytes": 1910,
-   "sha256": "cad1ca2b164506523c65c1b417e18d6a6f1abe0c752b516905b33b0e87bcf1eb"
+   "bytes": 1968,
+   "sha256": "847358ae1194dd8a8103d4aeb07dd5b2dad5b0d4f94b2b74fd86dad8ba838148"
   },
   "scripts/secret-scan-excludes.txt": {
    "bytes": 153,
@@ -2743,12 +2743,12 @@
    "sha256": "4d41a6441e71b0fa5d4a5067e834ad8f6ac78f1d5b2913dd3c70e89a967d2041"
   },
   "src/analysis/rotation.ts": {
-   "bytes": 4263,
-   "sha256": "310d69b13c80f781013c8a81a701bdb0cd332e68faeb631a08f2bdcc60dde4cd"
+   "bytes": 5840,
+   "sha256": "79907eb40678bebf681cbd4dbd9944f9cd6e14f37aafd77c2b77e4f24c9d84cf"
   },
   "src/analysis/rotationReference.ts": {
-   "bytes": 14782,
-   "sha256": "b066d72801a6bdd330b57460971f83a844c7ead9ef13b2f6f7639ea0b836adde"
+   "bytes": 39886,
+   "sha256": "68d3cc6c4bc832bf47200d90fe67433290638e23f994a469a4d5108395fb8fd2"
   },
   "src/analysis/statPriorities.ts": {
    "bytes": 8979,
@@ -2771,8 +2771,8 @@
    "sha256": "25e7fe451dce9876b45407846af6f8678a59fd5ed5fe9d0f7f945aec12bdf92c"
   },
   "src/components/Gameplay.tsx": {
-   "bytes": 8243,
-   "sha256": "6cfed52e2ea67cdf87e16a9a0f41a71cba038fddbdc5faba2aa588bb5b7858a8"
+   "bytes": 8319,
+   "sha256": "7883dbe2798f372978c09a06a4710fef723c5bc56480aef202230ed613a042eb"
   },
   "src/components/InfoCard.tsx": {
    "bytes": 5102,
@@ -2807,12 +2807,16 @@
    "sha256": "2f859b9f67a71a011f49510847fe5e5818643e05db6068619c304462645fca93"
   },
   "src/components/ReportProblem.tsx": {
-   "bytes": 8863,
-   "sha256": "96c75dbc211939f04647b6b7e1dfdfa599fcf7e52d46525f5e3ea2b558fff46d"
+   "bytes": 9152,
+   "sha256": "6f66b47d06b09a709b18a6ae92e00c9321d5be3f3d62702bfa03ad0a1d8f7b6a"
   },
   "src/components/RotationCompare.tsx": {
    "bytes": 4834,
    "sha256": "09d6b07994ce121bce38628d24d4e675c55e1b9aa74dcf5a869f0d541844eab2"
+  },
+  "src/components/TicketStatus.tsx": {
+   "bytes": 2861,
+   "sha256": "7e7f04fc61ed0c2f38957e2ed64cbce21914ef67d075a9a62407193e3804b85c"
   },
   "src/components/Turnstile.tsx": {
    "bytes": 2172,
@@ -2891,8 +2895,8 @@
    "sha256": "fcccd66e27130343277f5a879a7af8e5e6268186657ca794939a72c342081d1b"
   },
   "src/styles.css": {
-   "bytes": 22342,
-   "sha256": "3586efc9b2dd012304fb6eb3cc238dbffde08788d9ee969deead22a77969ff56"
+   "bytes": 22551,
+   "sha256": "8e75a154c472175781e01eefd77517fe47af3fa40b542ff02db06a7f0a2a0a51"
   },
   "src/types.ts": {
    "bytes": 2667,
@@ -2919,8 +2923,8 @@
    "sha256": "5abe08a4ae2e1ea41da16549d215252cabf85512db80603343780c6791162cb0"
   },
   "test/bot.test.mjs": {
-   "bytes": 16329,
-   "sha256": "7c9f4234589c0d4dfcb475183f3f3ed3952a14d8b5193b10af616c6ad04fc79e"
+   "bytes": 21977,
+   "sha256": "f956a40f7d5d6508625e2c296d6a4e62b6f72dac45f298ed08c5a1684d3ec05c"
   },
   "test/game-version.test.mjs": {
    "bytes": 2421,
@@ -2942,6 +2946,10 @@
    "bytes": 1573,
    "sha256": "0328b80e6cf0c8825348881410397b2dda88b0c95a4f67009a2322531522a515"
   },
+  "test/rotation.test.mjs": {
+   "bytes": 4073,
+   "sha256": "fe3f77689d831f3365e8ac7d6bd122427e9caf29b52fa349d11d7fa251ff0a2c"
+  },
   "test/worker.test.mjs": {
    "bytes": 8005,
    "sha256": "efd0e88595d5e26a72d0ba47114ff639b6d09a41c977ecadd5aa7f2bb415c21b"
@@ -2951,36 +2959,44 @@
    "sha256": "d484ce6df883d111f1739ef499039be8e6b49fb96e2c24784e8d6b1ac3a6eb63"
   },
   "vite.config.ts": {
-   "bytes": 510,
-   "sha256": "c9b817d5facb3013d9bb6c1c2d7c606e23816c967f080057a4eabd17e8577ddf"
+   "bytes": 550,
+   "sha256": "13c3579c4687593625258be24c879ccb39dbc980e3e02bd5e9e60092259c4f62"
   },
   "worker/claude-fix-task.md": {
    "bytes": 1873,
    "sha256": "fde88d028973548b3a3bb508e5a1c4b52cd30af05b6bee19deb55fc7e63755f0"
   },
   "worker/claude-task.md": {
-   "bytes": 1892,
-   "sha256": "137facb38f3c5e5eba4f280780872680f65bb35835d0080ac02ada5b6a04e47d"
+   "bytes": 2412,
+   "sha256": "8eb1c1886c56a586f11f3616c840a3e9a2354c02c3e595583ae131fc1fdbd605"
+  },
+  "worker/discord.ts": {
+   "bytes": 2373,
+   "sha256": "94611caa2f4a911b712064ece6d805f799c7cd5f03f61d44fae20e64bc5641bd"
   },
   "worker/gateway.ts": {
-   "bytes": 8183,
-   "sha256": "8f037aee3aecc0c58fa1f5789374843fcd58abe9ec4f452248a72c44a8047bb9"
+   "bytes": 8910,
+   "sha256": "2783358c31ce237facad9e4bf59bb1e44ec4c16ddfcc09552e08afa3d14abe25"
   },
   "worker/inbox.ts": {
-   "bytes": 3510,
-   "sha256": "ed921ad7c95b2eeb01e6dabb1dfb6d52a1ecca76bbc15f9fd8d18abf8ed55b6e"
+   "bytes": 3766,
+   "sha256": "f084c61b2ffd8aad396ae7bfa9e0871af1ce1fc2fa147e2bfbc6f972a1be276c"
   },
   "worker/index.ts": {
-   "bytes": 7065,
-   "sha256": "4e732f60ea06cd77c8726ce4280c13da25cb1f45975126f99eedfd51d3d14d1f"
+   "bytes": 8245,
+   "sha256": "2d00c034a5689ae9ab20259f72fc8912d95848ef3b0def867a6feebeb484d259"
   },
   "worker/runs.ts": {
-   "bytes": 11130,
-   "sha256": "c0dfd53078a488b2cd84600582dc8ecc4c9f3f1fc196dea4685d924eb5ac296d"
+   "bytes": 10992,
+   "sha256": "0a6aebff5f52054a1bd2c9d746895a486bdd5079e58a91007b236a66bdc0a078"
   },
   "worker/shared.ts": {
-   "bytes": 2056,
-   "sha256": "f4fddb6fb27dcb0069bbab088dac1f9656575c3d8064da3517fb48fb973af09f"
+   "bytes": 2066,
+   "sha256": "ca2f7b951e7ff565a3b546c334893b67fba5df0d7f95428f4d5d3e2ef1bd09c7"
+  },
+  "worker/tickets.ts": {
+   "bytes": 4830,
+   "sha256": "0f8c747025d63784e4bfe20d37019067b0b3e0b8884deba65a819d4fabbfc7f7"
   },
   "worker/tsconfig.json": {
    "bytes": 126,
@@ -2995,12 +3011,12 @@
    "sha256": "b25a24bfe88e4f4ef74747aa67c127a53398ee67f45e7c891a66956c62dbf42f"
   }
  },
- "last_changed_utc": "2026-12-22T19:57:00Z",
+ "last_changed_utc": "2026-12-23T15:58:37Z",
  "source": "https://github.com/aronbodogai/AnalyzeForever",
- "total_bytes": 24129767,
+ "total_bytes": 24181774,
  "upstream_commit": {
-  "date": "2026-12-22T18:46:36Z",
-  "message": "Merge pull request #12 from aronbodogai/replay-zone",
-  "sha": "91ce3a02bc27cfa7f1bc217a19ba9ddf874145e2"
+  "date": "2026-12-23T13:43:55Z",
+  "message": "Merge pull request #18 from aronbodogai/rotation-builds",
+  "sha": "4241491fdace8936499cdb89083512e2e3ec5388"
  }
 }

@@ -188,10 +188,17 @@ local function setMoved(module, to, value, flip, name)
         local values = type(to.value) == "table" and to.value or { to.value }
         new = on and values[1] or to.off or "off"
     end
-    if on and not module.enabled then
+    local switch = to.part and ns.Switch(module.name .. ":" .. key)
+    if switch then
+        if not switch.Set(on, true) and switch.Offered() then
+            return true -- the switch explained the conflict
+        end
+    elseif on and not module.enabled then
+        module.db[key] = new
         ns.SetEnabled(module.name, true)
+    else
+        ns.SetOption(module.name, key, new)
     end
-    ns.SetOption(module.name, key, new)
     ns.Print(format(L.MODULE_STATE, name, movedOn(module, to) and L.ON or L.OFF))
     return true
 end
@@ -275,7 +282,7 @@ local function set(rest, flip)
                 module.enabled and L.ON or L.OFF))
             return
         end
-        ns.SetEnabled(module.name, on)
+        ns.Switch(module.name).Set(on)
         -- What it is now, not what was asked: a locked module stays off.
         ns.Print(format(L.MODULE_STATE, module.name, module.enabled and L.ON or L.OFF))
         return

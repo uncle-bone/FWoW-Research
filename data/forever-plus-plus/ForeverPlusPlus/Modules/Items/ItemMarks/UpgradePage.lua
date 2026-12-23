@@ -4,10 +4,11 @@
 -- talent tab, and Feral Bear for Druids) is also the character's own Profile choice, what gear
 -- is judged by; another class's trees can be edited ahead of playing it. Only the stats the profile
 -- weighs are listed unless Show All is ticked. Drawn with ns.SettingsKit so it looks like the
--- Modules page, which uses the same slider and dropdown templates.
+-- Modules page, which uses the same slider and dropdown templates. The second row picks a
+-- character's named profile to edit, manages its inclusion and chooses comparison gear.
 local _, ns = ...
 
-local ipairs, pairs, format, tonumber, abs = ipairs, pairs, string.format, tonumber, math.abs
+local ipairs, pairs, format, tonumber, abs, floor, type = ipairs, pairs, string.format, tonumber, math.abs, math.floor, type
 local _G, CreateFrame = _G, CreateFrame
 
 local L = ns.L
@@ -48,6 +49,7 @@ local NAME_WIDTH, SLIDER_WIDTH, RESET_SIZE = 190, 250, 22
 local ui -- the page's frames, once built
 local editing -- the profile shown: from internal.Profile
 local editingClass -- the class shown; the character's own at first
+local selected -- character's named profile being edited, independent of the primary tree
 local treeChoice = {} -- class -> the tree picked for a class other than the character's
 local showAll = false
 
@@ -96,6 +98,9 @@ end
 -- guess (Auto with no talent points). For the character's own class it's the module's own.
 local function resolveProfile()
     local class = editingClass
+    if selected then
+        return internal.Profile(class, selected.index, selected.bear, selected)
+    end
     if class == playerClass() then
         local current = internal.CurrentProfile()
         if current then
@@ -107,6 +112,9 @@ end
 
 -- A profile's name for the player: "Arms (Warrior)".
 local function profileName(profile)
+    if profile.custom then
+        return profile.custom.name
+    end
     local tree = profile.bear and L.UPGRADEARROWS_PROFILE_BEAR or tabName(profile.class, profile.index)
     return format(L.UPGRADEARROWS_PAGE_PROFILE_NAME, tree, className(profile.class))
 end
@@ -121,6 +129,10 @@ local function usedText(guess)
         return format(L.UPGRADEARROWS_PAGE_OTHER_CLASS, className(editingClass))
     end
     local name = profileName(editing)
+    if selected then
+        local tree = editing.bear and L.UPGRADEARROWS_PROFILE_BEAR or tabName(editing.class, editing.index)
+        return format(selected.enabled and L.UPGRADEARROWS_NAMED_ON or L.UPGRADEARROWS_NAMED_OFF, name, tree)
+    end
     if internal.ProfileChoice() == "auto" then
         local best = Talents.Dominant()
         if guess or not best then
@@ -225,6 +237,63 @@ local function newRow(parent, stat)
     return row
 end
 
+-- Tank Damage, the module's own option, over a tank's weights: they show at once what it changes.
+local TANK = "upgradeTankDamage"
+
+local function tankShown()
+    return editing ~= nil and internal.TANK[editing.template] == true and not editing.levelingBiS
+end
+
+local function setTank(value)
+    value = value and floor(value + 0.5)
+    if ui.loading or value == module.db[TANK] then
+        return
+    end
+    if value then
+        ns.SetOption("ItemMarks", TANK, value)
+    else
+        ns.ResetOption("ItemMarks", TANK)
+    end
+    if not module.enabled then
+        ui.refresh() -- while it's on, the module does it
+    end
+end
+
+local function newTankRow(parent)
+    local row = CreateFrame("Frame", nil, parent)
+    row:SetSize(parent:GetWidth(), ROW_HEIGHT)
+    local name = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    name:SetPoint("LEFT", 8, 0)
+    name:SetWidth(NAME_WIDTH - 12)
+    name:SetJustifyH("LEFT")
+    name:SetText(L.UPGRADEARROWS_TANKDAMAGE)
+    Kit.AddTooltip(row, L.UPGRADEARROWS_TANKDAMAGE, L.UPGRADEARROWS_TANKDAMAGE_DESC)
+    local scale = ns.Frames.SCALE
+    row.slider = Kit.NewSlider(row, SLIDER_WIDTH, { min = scale.min, max = scale.max, step = scale.step,
+        format = scale.format }, function()
+        return module.db[TANK]
+    end, setTank)
+    if row.slider then
+        row.slider:SetPoint("LEFT", NAME_WIDTH, 0)
+    end
+    row.reset = Kit.NewResetButton(row, RESET_SIZE, function()
+        setTank(nil)
+    end)
+    return row
+end
+
+local function refreshTank()
+    local row = ui.tank
+    ui.loading = true
+    if row.slider then
+        row.slider:SetValue(module.db[TANK])
+    end
+    ui.loading = false
+    if row.reset then
+        row.reset:SetShown(module.db[TANK] ~= ns.BaseValue(ns.modules.ItemMarks, TANK))
+    end
+end
+
 local function newHeader(parent, text)
     local header = CreateFrame("Frame", nil, parent)
     header:SetSize(parent:GetWidth(), HEADER_HEIGHT)
@@ -287,7 +356,8 @@ local function refresh()
     local guess
     editing, guess = resolveProfile()
     ui.used:SetText(usedText(guess))
-    for _, dropdown in ipairs({ ui.classDropdown, ui.treeDropdown }) do
+    ui.profiles:SetShown(editingClass == playerClass())
+    for _, dropdown in ipairs({ ui.classDropdown, ui.treeDropdown, ui.profileDropdown, ui.gearDropdown }) do
         if dropdown.GenerateMenu then
             dropdown:GenerateMenu()
         end
@@ -298,25 +368,114 @@ local function refresh()
     if ui.treeText then
         ui.treeText:SetText(profileName(editing))
     end
+    if ui.profileText then
+        ui.profileText:SetText(selected and selected.name or L.UPGRADEARROWS_PRIMARY)
+    end
+    refreshTank()
     for stat in pairs(ui.rows) do
         refreshRow(stat)
     end
     Kit.Layout(ui.content)
 end
 
+local function createProfile(source, copy)
+    local initial = copy and format(L.PROFILES_COPY_OF, profileName(source)) or ""
+    ns.PromptName("UPGRADEARROWS_NEW", L.PROFILES_NEW_ASK, initial, function(name)
+        local record, err = internal.NewProfile(source, name, copy)
+        if not record then
+            ns.Print(err)
+            return
+        end
+        editingClass, selected = playerClass(), record
+        refresh()
+    end)
+end
+
+local function manage(_, root)
+    local source, record = editing, selected
+    if record then
+        root:CreateCheckbox(L.UPGRADEARROWS_COMPARE, function() return record.enabled end, function()
+            record.enabled = not record.enabled
+            internal.ComparisonsChanged()
+            refresh()
+        end)
+        root:CreateDivider()
+    end
+    root:CreateButton(L.PROFILES_NEW, function() createProfile(source, false) end)
+    root:CreateButton(L.UPGRADEARROWS_DUPLICATE, function() createProfile(source, true) end)
+    if record then
+        root:CreateButton(L.PROFILES_RENAME, function()
+            ns.PromptName("UPGRADEARROWS_RENAME", format(L.PROFILES_RENAME_ASK, record.name), record.name, function(name)
+                local err = internal.NameProfile(record, name)
+                if err then
+                    ns.Print(err)
+                end
+                refresh()
+            end)
+        end)
+        root:CreateButton(L.PROFILES_DELETE, function()
+            ns.Confirm("UPGRADEARROWS_DELETE", L.UPGRADEARROWS_DELETE, function()
+                internal.DeleteProfile(record)
+                if selected == record then
+                    selected = nil
+                end
+                refresh()
+            end, record.name)
+        end)
+    end
+    local comparison = internal.Comparison(source)
+    if comparison.compare == "best" then
+        root:CreateDivider()
+        root:CreateButton(L.UPGRADEARROWS_CLEAR, function()
+            ns.Confirm("UPGRADEARROWS_CLEAR", L.UPGRADEARROWS_CLEAR_ASK, function()
+                comparison.best = nil
+                internal.ComparisonsChanged()
+                refresh()
+            end, profileName(source))
+        end)
+    end
+end
+
+local function gearChoices(root)
+    local source = editing
+    if not source then
+        return
+    end
+    local value = internal.Comparison(source).compare
+    local function choice(id, text)
+        root:CreateRadio(text, function() return internal.Comparison(source).compare == id end, function()
+            internal.SetComparison(source, id)
+            refresh()
+        end)
+    end
+    choice(nil, L.UPGRADEARROWS_WORN)
+    choice("best", L.UPGRADEARROWS_BEST)
+    local found = false
+    for _, set in ipairs(ns.Equipment.Sets()) do
+        choice(set.id, set.name)
+        found = found or value == set.id
+    end
+    if type(value) == "number" and not found then
+        choice(value, L.UPGRADEARROWS_MISSING)
+    end
+end
+
 -- The page --------------------------------------------------------------------------------------
 
 -- Blizzard's menu dropdown, filled by `fill(root)` each time it opens (Kit.NewMenuDropdown).
--- Probe: Mainline's; without it, a text the caller sets through the second value.
-local function newDropdown(frame, width, fill)
-    local text
-    local dropdown = Kit.NewMenuDropdown(frame, width, function(_, root)
+-- Without the template, open the same choices from a panel button.
+local function newDropdown(frame, width, fill, label)
+    local fallback
+    local function menu(_, root)
         fill(root)
-    end, function()
-        text = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-        return text
+    end
+    local dropdown = Kit.NewMenuDropdown(frame, width, menu, function()
+        fallback = Kit.NewButton(frame, label, width, function()
+            ns.Menus.Open(fallback, menu)
+        end)
+        return fallback
     end)
-    return dropdown, text
+    return dropdown, fallback
 end
 
 -- The part's own tool page, Stat Weights: on the Settings page's Tools tab, and opened from the
@@ -338,8 +497,9 @@ function module:BuildPage(frame)
         if not editing then
             return
         end
+        local target = editing
         ns.Confirm("UPGRADEARROWS_RESET", L.UPGRADEARROWS_PAGE_RESET_CONFIRM, function()
-            internal.ResetWeights(editing)
+            internal.ResetWeights(target)
             refresh()
         end, profileName(editing))
     end)
@@ -370,9 +530,10 @@ function module:BuildPage(frame)
         if not editing then
             return
         end
+        local target = editing
         ns.Prompt("UPGRADEARROWS_IMPORT", L.UPGRADEARROWS_PAGE_IMPORT_TEXT, "", function(text)
             local weights, name, unknown = ItemStats.ParseWeightString(text)
-            if not weights then
+            if not weights or not next(weights) then
                 ns.Print(L.UPGRADEARROWS_PAGE_IMPORT_BAD)
                 return
             end
@@ -382,9 +543,10 @@ function module:BuildPage(frame)
                 if weights[stat] then
                     count = count + 1
                 end
-                internal.SetWeight(editing, stat, value)
+                internal.SetWeight(target, stat, value, true)
             end
-            ns.Print(format(L.UPGRADEARROWS_PAGE_IMPORTED, count, profileName(editing), name or ""))
+            internal.WeightsChanged(target)
+            ns.Print(format(L.UPGRADEARROWS_PAGE_IMPORTED, count, profileName(target), name or ""))
             if unknown and #unknown > 0 then
                 ns.Print(format(L.UPGRADEARROWS_PAGE_IMPORT_UNKNOWN, table.concat(unknown, ", ")))
             end
@@ -403,7 +565,7 @@ function module:BuildPage(frame)
             root:CreateRadio(className(class), function()
                 return editingClass == class
             end, function()
-                editingClass = class
+                editingClass, selected = class, nil
                 refresh()
             end)
         end
@@ -420,6 +582,7 @@ function module:BuildPage(frame)
                 return treeValue(editingClass) == choice.value
             end, function()
                 if editingClass == playerClass() then
+                    selected = nil
                     internal.SetProfile(choice.value)
                 else
                     treeChoice[editingClass] = choice.value
@@ -431,13 +594,41 @@ function module:BuildPage(frame)
     ui.treeDropdown:SetPoint("LEFT", treeLabel, "RIGHT", 8, 0)
     Kit.AddTooltip(ui.treeDropdown, L.UPGRADEARROWS_PROFILE, L.UPGRADEARROWS_PROFILE_DESC)
 
+    local bar = CreateFrame("Frame", nil, frame)
+    ui.profiles = bar
+    bar:SetPoint("TOPLEFT", 10, -85)
+    bar:SetPoint("RIGHT", -20, 0)
+    bar:SetHeight(28)
+    ui.profileDropdown, ui.profileText = newDropdown(bar, 180, function(root)
+        root:CreateRadio(L.UPGRADEARROWS_PRIMARY, function() return not selected end, function()
+            selected = nil
+            refresh()
+        end)
+        for _, record in ipairs(internal.NamedProfiles()) do
+            root:CreateRadio(record.name, function() return selected == record end, function()
+                selected = record
+                refresh()
+            end)
+        end
+    end)
+    ui.profileDropdown:SetPoint("LEFT")
+    local button
+    button = Kit.NewButton(bar, L.UPGRADEARROWS_MANAGE, 120, function()
+        ns.Menus.Open(button, manage)
+    end)
+    button:SetPoint("LEFT", ui.profileDropdown, "RIGHT", 8, 0)
+    Kit.AddTooltip(button, L.UPGRADEARROWS_MANAGE, L.UPGRADEARROWS_MANAGE_DESC)
+    ui.gearDropdown = newDropdown(bar, 180, gearChoices, L.UPGRADEARROWS_COMPARE)
+    ui.gearDropdown:SetPoint("LEFT", button, "RIGHT", 12, 0)
+    Kit.AddTooltip(ui.gearDropdown, L.UPGRADEARROWS_COMPARE, L.UPGRADEARROWS_GEAR_DESC)
+
     ui.used = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    ui.used:SetPoint("TOPLEFT", 10, -90)
+    ui.used:SetPoint("TOPLEFT", 10, -118)
     ui.used:SetPoint("RIGHT", -40, 0)
     ui.used:SetJustifyH("LEFT")
 
     local note = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    note:SetPoint("TOPLEFT", 10, -106)
+    note:SetPoint("TOPLEFT", ui.used, "BOTTOMLEFT", 0, -4)
     note:SetPoint("RIGHT", -40, 0)
     note:SetJustifyH("LEFT")
     note:SetText(L.UPGRADEARROWS_PAGE_NOTE)
@@ -460,6 +651,8 @@ function module:BuildPage(frame)
         ui.content:SetWidth(w)
     end)
 
+    ui.tank = newTankRow(ui.content)
+    Kit.AddEntry(ui.content, ui.tank, tankShown, 8)
     for _, group in ipairs(GROUPS) do
         local stats = group[2]
         local header = newHeader(ui.content, group[1])
@@ -487,7 +680,7 @@ function module:BuildPage(frame)
     end
 
     frame:HookScript("OnShow", function()
-        editingClass = playerClass() -- back to your own class each time the page opens
+        editingClass, selected = playerClass(), nil -- return to the primary tree
         refresh()
     end)
     -- Talents moved the character's profile while the page is open (a change of specialization).

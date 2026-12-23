@@ -41,7 +41,6 @@ L.GAMEICONS_PLAYER = "Player Arrow"
 L.GAMEICONS_GROUP = "Group Members"
 
 -- PointsOfInterest. Place names on the map come from the game, or from Data/PointsOfInterest.lua.
-L.WORLDMAP_FILTER_TRAVEL = "Boats and Zeppelins" -- one checkbox for both, in the world map's filter menu
 L.POI_TITLE = "Points of Interest"
 -- Debug's button that lists the dungeons the map doesn't place yet
 L.POI_FIND = "Find New Dungeons"
@@ -420,9 +419,9 @@ L.WAYPOINTS_WAY_HELP = "put the map pin on a spot, or clear or share it" -- a li
 L.WAYPOINTS_WAY = "/way"
 L.WAYPOINTS_WAY_DESC = "/way [zone] x y [note] puts the game's map pin on a spot, /way share links "
     .. "it in chat, and /way clear takes it away. Left to TomTom or another addon that has /way."
-L.WAYPOINTS_ARROW = "Waypoint Arrow"
-L.WAYPOINTS_ARROW_DESC = "An arrow on screen that points to your map pin, with how far it is, until "
-    .. "you get there."
+L.WAYPOINTS_ARROW = "Waypoint Display"
+L.WAYPOINTS_ARROW_DESC = "Show directions to your destination. On 1.60.2 Forever++ uses the screen arrow and "
+    .. "leaves the game's marker alone."
 L.WAYPOINTS_SECTION_MARKER = "Marker" -- header: the arrow, a marker in the world, or both, and the marker's size
 L.WAYPOINTS_SECTION_ARROW = "Arrow" -- header: what the arrow points to and shows
 L.WAYPOINTS_SECTION_HIDING = "Hiding" -- header: hiding the arrow and the marker for a while
@@ -447,8 +446,7 @@ L.WAYPOINTS_ETA_DESC = "Show how long until you get there after the distance, li
     .. "0:45\", from how fast you're closing in."
 L.WAYPOINTS_ETA_FORMAT = "%s, %s" -- the distance, the time left: "120 yds, 0:45"
 L.WAYPOINTS_DISMISS = "Right Click to Dismiss"
-L.WAYPOINTS_DISMISS_DESC = "Right-click the arrow to hide it and the marker for a while, as when "
-    .. "another addon leads the way. A new map pin shows them again."
+L.WAYPOINTS_DISMISS_DESC = "Right-click the arrow to hide directions for a while. A new map pin brings them back."
 L.WAYPOINTS_DISMISS_FOR = "Dismiss For"
 L.WAYPOINTS_DISMISS_FOR_DESC = "How long a right-click on the arrow hides it."
 L.WAYPOINTS_DISMISS_TOOLTIP = "Arrow Tooltip"
@@ -470,20 +468,20 @@ L.WAYPOINTS_STYLE_TO_BOTH = "<Right click for Arrow and Marker>"
 L.WAYPOINTS_STYLE_CLICK_ARROW = "<Click for Arrow on Screen>"
 L.WAYPOINTS_STYLE_CLICK_WORLD = "<Click for Marker in the World>"
 L.WAYPOINTS_STYLE_CLICK_BOTH = "<Click for Arrow and Marker>"
-L.WAYPOINTS_STYLE_UNUSABLE = "Turn on Waypoint Arrow in Waypoints to use this."
+L.WAYPOINTS_STYLE_UNUSABLE = "Turn on Waypoint Display in Waypoints first."
 L.WAYPOINTS_MARKER_SIZE = "Marker Size"
 L.WAYPOINTS_MARKER_SIZE_DESC = "How big the marker in the world is."
 L.WAYPOINTS_HIDE = "Hide Waypoints" -- what the Waypoint Style Button's click switches
 L.WAYPOINTS_HIDE_BINDING = "Hide or Show Waypoints" -- in Blizzard's Key Bindings
-L.WAYPOINTS_HIDDEN = "Arrow and marker hidden" -- on the Waypoint Style Button's tooltip
-L.WAYPOINTS_HINT_HIDE = "<Click to hide the arrow and marker>"
-L.WAYPOINTS_HINT_SHOW = "<Click to show the arrow and marker again>"
+L.WAYPOINTS_HIDDEN = "Waypoints hidden" -- on the Waypoint Style Button's tooltip
+L.WAYPOINTS_CHARACTER_HIDDEN = "Waypoints are hidden on this character. Use the tracker button or key binding to show them."
+L.WAYPOINTS_HINT_HIDE = "<Click to hide waypoints>"
+L.WAYPOINTS_HINT_SHOW = "<Click to show waypoints again>"
 -- The same, while Quest Tracker's Swap Click and Right Click is on.
-L.WAYPOINTS_HINT_HIDE_RIGHT = "<Right click to hide the arrow and marker>"
-L.WAYPOINTS_HINT_SHOW_RIGHT = "<Right click to show the arrow and marker again>"
+L.WAYPOINTS_HINT_HIDE_RIGHT = "<Right click to hide waypoints>"
+L.WAYPOINTS_HINT_SHOW_RIGHT = "<Right click to show waypoints again>"
 L.WAYPOINTS_HIDE_GAME = "Hide the Game's Marker Too"
-L.WAYPOINTS_HIDE_GAME_DESC = "While the arrow and marker are hidden, by Quest Tracker's Waypoint "
-    .. "Style Button, its key, or Right Click to Dismiss, hide the game's own waypoint marker too."
+L.WAYPOINTS_HIDE_GAME_DESC = "Also hide Blizzard's marker while the waypoint is hidden."
 L.WAYPOINTS_MARKER_MISSING = "No marker here, so the arrow shows."
 L.WAYPOINTS_MARKER_MISSING_DESC = "The game gives no spot for a quest it can't lead you to, a map "
     .. "pin it isn't tracking (click the pin to track it), or a place its navigation doesn't reach."
@@ -510,8 +508,8 @@ L.TOWNSFOLK_NOTICE_DESC = "Where they stand comes from QuestieDB's data, which m
 L.TOWNSFOLK_PINS = "Show on World Map"
 L.TOWNSFOLK_PINS_DESC = "Show the icons on zone and city maps. The world map's filter menu has the "
     .. "same switch."
-L.TOWNSFOLK_CONTINENTS_DESC = "Also show them on continent maps, which is a lot of icons at once. "
-    .. "With the OpenMap addon's map they always show there, since zoomed out it is a continent's map."
+L.TOWNSFOLK_CONTINENTS_DESC = "Also show them on continent maps, which is a lot of icons "
+    .. "at once. The OpenMap addon's map is a continent's map once it's zoomed out."
 -- Smaller headers over its options in Settings
 L.TOWNSFOLK_SECTION_SERVICES = "Services"
 L.TOWNSFOLK_SECTION_TRAINERS = "Trainers"

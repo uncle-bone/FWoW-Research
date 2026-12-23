@@ -14,6 +14,9 @@ so a Simple build sims no rotation at all (Retribution picks Default or Holy Sho
 `wh` = (spec id, index) points to a PvE build in data/talent-builds.json (the Wowhead Forever talent guides): the build
 is simmed with that guide build's talents instead of the preset's, so the numbers match the talents the site
 recommends. A build without `wh` (no matching guide build, e.g. ranged Survival) keeps its preset talents.
+`pre` = the WoWSims pre-raid gear set to wear instead of the preset gear, for the specs whose preset wears raid gear: every
+build is compared in pre-raid gear (run.py refuses a build with more than a couple of raid items).
+
 `talents` below is then only the preset, kept for reference and as the fallback when the guide file is missing.
 """
 
@@ -64,16 +67,15 @@ BUILDS = [
     dict(id='hunter-sv-melee', wh=('hunter-survival', 0), spec='hunter-survival', name='Survival Melee', exp=True, src='siml', sim='hunter', dir='hunter/dps', build='builds/sv_melee.siml'),
     dict(id='paladin-ret-uw', wh=('paladin-retribution', 0), spec='paladin-retribution', name='Retribution (Unsealed Wrath)', src='siml', sim='retribution_paladin', dir='paladin/retribution', build='builds/unsealed_wrath.siml', apl='apls/default.apl.siml'),
     dict(id='paladin-ret-hs', wh=('paladin-retribution', 1), spec='paladin-retribution', name='Retribution (Holy Shock)', exp=True, src='siml', sim='retribution_paladin', dir='paladin/retribution', build='builds/holy_shock.siml', apl='apls/holy_shock.apl.siml'),
-    dict(id='druid-balance', wh=('druid-balance', 1), spec='druid-balance', name='Balance', src='siml', sim='balance_druid', dir='druid/balance'),
-    dict(id='priest-shadow', wh=('priest-shadow', 0), spec='priest-shadow', name='Shadow', src='siml', sim='dps_priest', dir='priest/dps'),
-    dict(id='shaman-ele', wh=('shaman-elemental', 1), spec='shaman-elemental', name='Elemental', src='siml', sim='elemental_shaman', dir='shaman/elemental'),
-    dict(id='shaman-enh', wh=('shaman-enhancement', 0), spec='shaman-enhancement', name='Enhancement', src='siml', sim='enhancement_shaman', dir='shaman/enhancement'),
+    dict(id='druid-balance', wh=('druid-balance', 1), spec='druid-balance', name='Balance', src='siml', sim='balance_druid', dir='druid/balance', pre='gear_sets/pre_raid.gear.siml'),
+    dict(id='priest-shadow', wh=('priest-shadow', 0), spec='priest-shadow', name='Shadow', src='siml', sim='dps_priest', dir='priest/dps', pre='gear_sets/pre_raid.gear.siml'),
+    dict(id='shaman-ele', wh=('shaman-elemental', 1), spec='shaman-elemental', name='Elemental', src='siml', sim='elemental_shaman', dir='shaman/elemental', pre='gear_sets/pre_raid.gear.siml'),
+    dict(id='shaman-enh', wh=('shaman-enhancement', 0), spec='shaman-enhancement', name='Enhancement', src='siml', sim='enhancement_shaman', dir='shaman/enhancement', pre='gear_sets/pre_raid.gear.siml'),
     # ---------------- DPS: build JSON ----------------
-    dict(id='warlock-aff', wh=('warlock-affliction', 0), spec='warlock-affliction', name='Affliction (Wrack)', src='buildjson', sim='warlock', dir='warlock/dps', file='builds/aff_wrack.build.json'),
-    dict(id='warlock-smruin', wh=('warlock-affliction', 1), spec='warlock-affliction', name='SM/Ruin', exp=True, src='buildjson', sim='warlock', dir='warlock/dps', file='builds/sm_ruin.build.json'),
-    dict(id='warlock-demo-fire', wh=('warlock-demonology', 0), spec='warlock-demonology', name='Demonology (Fire Brand)', src='buildjson', sim='warlock', dir='warlock/dps', file='builds/demo_fire_brand.build.json'),
-    dict(id='warlock-demo-shadow', wh=('warlock-demonology', 1), spec='warlock-demonology', name='Demonology (Shadow Brand)', src='buildjson', sim='warlock', dir='warlock/dps', file='builds/demo_shadow_brand.build.json'),
-    dict(id='warlock-destro', wh=('warlock-destruction', 0), spec='warlock-destruction', name='Destruction', src='buildjson', sim='warlock', dir='warlock/dps', file='builds/destro.build.json'),
+    dict(id='warlock-aff', wh=('warlock-affliction', 0), spec='warlock-affliction', name='Affliction (Wrack)', src='buildjson', sim='warlock', dir='warlock/dps', file='builds/aff_wrack.build.json', pre='gear_sets/aff_wrack_preraid.gear.json'),
+    dict(id='warlock-demo-fire', wh=('warlock-demonology', 0), spec='warlock-demonology', name='Demonology (Fire Brand)', src='buildjson', sim='warlock', dir='warlock/dps', file='builds/demo_fire_brand.build.json', pre='gear_sets/demo_fire_brand_preraid.gear.json'),
+    dict(id='warlock-demo-shadow', wh=('warlock-demonology', 1), spec='warlock-demonology', name='Demonology (Shadow Brand)', src='buildjson', sim='warlock', dir='warlock/dps', file='builds/demo_shadow_brand.build.json', pre='gear_sets/demo_shadow_brand_preraid.gear.json'),
+    dict(id='warlock-destro', wh=('warlock-destruction', 0), spec='warlock-destruction', name='Destruction', src='buildjson', sim='warlock', dir='warlock/dps', file='builds/destro.build.json', pre='gear_sets/destro_preraid.gear.json'),
     # ---------------- DPS: presets.ts ----------------
     dict(id='rogue-sub', wh=('rogue-subtlety', 0), spec='rogue-subtlety', name='Subtlety (Death Mark)', src='ts', sim='rogue', dir='rogue/dps',
          talents='00530301-320003-025210231321101151', gear='gear_sets/hemo/hemo_preraid.gear.json',

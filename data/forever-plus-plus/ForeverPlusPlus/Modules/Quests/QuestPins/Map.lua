@@ -11,7 +11,7 @@ local type, pairs, ipairs, format, tostring = type, pairs, ipairs, string.format
 local sort = table.sort
 local C_Map = C_Map
 local GetQuestDifficultyColor, HIGHLIGHT_FONT_COLOR = GetQuestDifficultyColor, HIGHLIGHT_FONT_COLOR
-local UnitLevel, GetMaxPlayerLevel, max = UnitLevel, GetMaxPlayerLevel, math.max
+local UnitLevel, max = UnitLevel, math.max
 
 local L = ns.L
 local QuestieDB = ns.QuestieDB
@@ -219,17 +219,6 @@ local function finisherName(quest)
     return record and record.name
 end
 
--- The experience a quest gives the character at their level (Lib/QuestieDB.lua's estimate), or
--- nil: none known, or a character at the level cap, who gets none.
-local function questXP(id)
-    local level = UnitLevel("player")
-    local cap = GetMaxPlayerLevel and GetMaxPlayerLevel()
-    if not ns.IsNumber(level) or (ns.IsNumber(cap) and level >= cap) then
-        return nil
-    end
-    return QuestieDB.QuestXP(id, level)
-end
-
 -- The experience of a quest and those it leads to, one after the other: the rest of a chain.
 local CHAIN_MOST = 30 -- a chain that loops, or runs longer than any does, stops here
 local function chainXP(id)
@@ -239,7 +228,7 @@ local function chainXP(id)
             break
         end
         seen[id] = true
-        total = total + (questXP(id) or 0)
+        total = total + (internal.QuestXP(id) or 0)
         local quest = QuestieDB.Quest(id)
         id = quest and quest.next
     end
@@ -269,7 +258,7 @@ local function addDetails(lines, id, info)
     if finisher then
         lines[#lines + 1] = MapTooltip.Pair(L.QUESTPINS_DETAIL_TURN_IN, finisher)
     end
-    local xp = db.detailXP and questXP(id)
+    local xp = db.detailXP and internal.QuestXP(id)
     if xp then
         lines[#lines + 1] = MapTooltip.Pair(L.QUESTPINS_DETAIL_XP, tostring(ns.Text.Number(xp)))
     end
@@ -599,7 +588,7 @@ local turnInLayer = MapPins.New(fillTurnIns)
 -- turnInArt). Their levels are against a character of at least level 10.
 local SAMPLE_QUESTS = {
     { title = L.PREVIEW_QUEST_1, kind = "normal", level = 0, x = 0.476, y = 0.418 },
-    { title = L.PREVIEW_QUEST_2, kind = "class", level = 1, x = 0.52, y = 0.6 },
+    { title = L.PREVIEW_QUEST_2, kind = "class", level = 1, noXP = true, x = 0.52, y = 0.6 },
     { title = L.PREVIEW_QUEST_4, kind = "normal", level = 3, required = 2, x = 0.645, y = 0.7 },
     { title = L.PREVIEW_QUEST_5, kind = "repeatable", level = 0, x = 0.84, y = 0.66 },
     { title = L.PREVIEW_QUEST_6, kind = "profession", level = 0, x = 0.3, y = 0.66 },
@@ -610,9 +599,10 @@ local SAMPLE_TURN_IN = { title = L.PREVIEW_QUEST_3, level = -4, x = 0.49, y = 0.
 
 local function sampleFill(_, add)
     local player = max(UnitLevel("player") or 0, 10)
+    if module.db.xpOnly and not internal.BelowCap(player) then return end
     for _, quest in ipairs(SAMPLE_QUESTS) do
         local level, required = player + quest.level, quest.required and player + quest.required
-        local shown, low = internal.KindShown(quest.kind), nil
+        local shown, low = internal.KindShown(quest.kind) and not (module.db.xpOnly and quest.noXP), nil
         if shown and required then
             shown = internal.UpcomingShown(player, required)
         end
@@ -685,9 +675,10 @@ local MENU_KINDS = {
     { key = "pvp", name = L.QUESTPINS_PVP },
     { key = "holiday", name = L.QUESTPINS_HOLIDAY },
     { key = "warEffort", name = L.QUESTPINS_WAR_EFFORT },
+    { key = "xpOnly", name = L.QUESTPINS_XP_ONLY },
 }
 
--- Its submenu: a checkbox for each kind of quest, the same switches as in Settings.
+-- Its submenu shares the quest kinds and XP filter with Settings.
 for _, kind in ipairs(MENU_KINDS) do
     kind.get = function()
         return module.db[kind.key]

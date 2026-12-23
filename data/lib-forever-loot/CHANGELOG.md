@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026.12.23.2
+
+- New in Lower Blackrock Spire: Shared, 1 item.
+- New loot: 10 items.
+  - Lower Blackrock Spire, Overlord Wyrmthalak: Emerald Breastplate (10275)
+  - Lower Blackrock Spire, Quartermaster Zigris: Magister's Bindings (16683)
+  - Lower Blackrock Spire, Quartermaster Zigris: Blackrock Bracer (22138)
+  - Lower Blackrock Spire, Trash: Beaststalker's Belt (16680)
+  - Scholomance, Darkmaster Gandling: Headmaster's Records (272023)
+  - Stratholme (Service Gate), Baron Rivendare: Grain Shipment Records (272024)
+  - Upper Blackrock Spire, Mor Grayhoof: Right Piece of Lord Valthalak's Amulet (22046)
+  - Hyjal Summit, Trash: Formula: Libram of Infusion (279297)
+  - Onyxia's Lair, Onyxia: Master's Leggings (10252)
+  - Onyxia's Lair, Onyxia: Green Sack of Gems (17963)
+- Loot gone: 5 items.
+  - Dire Maul (East), Alzzin the Wildshaper: Demonic Rune (12662)
+  - Lower Blackrock Spire, Highlord Omokk: Unadorned Seal of Ascension (12219)
+  - Lower Blackrock Spire, Quartermaster Zigris: Beaststalker's Belt (16680)
+  - Lower Blackrock Spire, Trash: Magister's Bindings (16683)
+  - Upper Blackrock Spire, Trash: Magister's Bindings (16683)
+- Chances updated from players' drops: 358 loot rows.
+- Where else items drop: 2624 items, from 1751 creatures and 459 objects (29 new, 321 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 371 bosses, 38 instances, 6489 item references, 6155 items; everything matches.
+
+## 2026.12.23
+
+- Client build 1.60.1.71619 (was 1.60.1.71542).
+- Where else items drop: 2595 items, from 1739 creatures and 459 objects (12 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 370 bosses, 38 instances, 6454 item references, 6123 items; everything matches.
+
 ## 2026.12.22.3
 
 - New loot: 1 item.

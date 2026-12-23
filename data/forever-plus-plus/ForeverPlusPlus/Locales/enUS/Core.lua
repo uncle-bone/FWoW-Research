@@ -187,6 +187,12 @@ L.SOUND_READYCHECK = "Ready Check" -- [game: RADIAL_LABEL_READY_CHECK]
 L.ON = "on"
 L.OFF = "off"
 L.MODULE_STATE = "%s is %s." -- module name, on/off
+L.PART_CHOOSE = "Choose a feature to start in Settings."
+L.PART_STARTS = "Will start %s."
+L.PART_CONFLICT = "Open %s in Settings to decide whether to resume %s."
+L.PART_ASK = "Enabling only this feature will switch off %s. Resume the module to start them too."
+L.PART_ONLY = "Enable Only %s"
+L.PART_RESUME = "Resume %s"
 L.MODULE_ALWAYS_ON = "%s is a tool and is always on." -- module title, such as Self Test
 L.NO_MODULE = "no module called %s"
 L.COMMAND_NEEDS_MODULE = "/fpp %s needs %s, which is off in Settings." -- command, title
@@ -195,8 +201,8 @@ L.SLASH_OPEN = "open the settings"
 L.SLASH_LIST = "list the modules and whether each is on"
 L.SLASH_TOGGLE = "turn a module, or one of its checkboxes, on or off"
 L.SLASH_RESET = "all settings back to defaults (reloads)"
-L.RESET_CONFIRM = "Put every Forever++ setting back to its default and clear everything it saved, "
-    .. "such as auction prices and flight times? This reloads the UI."
+L.RESET_CONFIRM = "Clear every Forever++ setting and everything it saved, such as auction prices "
+    .. "and flight times, and start over as a new install, with all modules off? This reloads the UI."
 L.SLASH_OPTIONS = "list its options and their values"
 L.SLASH_SET = "change one (on/off, a choice, or a number)"
 L.SLASH_TAKEN = "%s already belongs to another addon, so Forever++ leaves it to that addon."
@@ -375,6 +381,8 @@ L.ICONMARK_PLACE_POLESTAR = "Polestar" -- the addon's name
 L.ICONMARK_PLACE_POLESTAR_DESC = "On the items in the Polestar addon's window: a guide's rewards, a dungeon's quest rewards and boss drops, and the item Lookup shows."
 L.SETTINGS_TURN_ON = "Turn On" -- the button on a "Blizzard's ... is off" row
 L.SETTINGS_RESET = "Reset to Default" -- the arrow at the end of an option's row while it's changed
+L.SETTINGS_GAME = "Blizzard setting. Changes apply outside this profile."
+L.SETTINGS_RESET_GAME = "Reset Game Setting"
 L.SETTINGS_RESET_TO = "Default: %s" -- what the option goes back to
 L.SETTINGS_RESET_PAIR = "%s, %s" -- a checkbox's default, then its slider's, in one row
 L.SETTINGS_CHECKED = "Checked" -- a checkbox's default
@@ -471,10 +479,9 @@ L.PRESETS_OFF = "All Modules Off" -- a preset: every module off, beside Recommen
 L.PRESETS_OFF_DESC = "Every module off. Forever++ changes nothing until you turn modules on."
 -- The one popup a fresh install shows, above its buttons All Modules Off, Recommended Defaults, and
 -- Presets...
-L.PRESETS_WELCOME = "Welcome to Forever++. Recommended Defaults change some of Blizzard's own chat, "
-    .. "tooltips, buffs, and unit frames, and may overlap a UI replacement such as ElvUI."
+L.PRESETS_WELCOME = "Welcome to Forever++. All modules are off. Recommended Defaults enable automatic actions and change Blizzard's UI. You can also choose individual modules in Settings with /fpp."
 L.PROFILES_COPY_OF = "Copy of %s" -- a profile
-L.PROFILES_FROM_DEFAULTS = "From Defaults"
+L.PROFILES_FROM_DEFAULTS = "Recommended Defaults"
 L.PROFILES_IN_USE = "In use by this character"
 L.PROFILES_SUMMARY = "%d modules on, %d settings changed from their defaults."
 L.PROFILES_USED_BY = "Used by %s." -- character names
@@ -529,7 +536,7 @@ L.CHARACTERS_FORGET = "Forget Character"
 L.CHARACTERS_FORGET_BUTTON = "Forget"
 L.CHARACTERS_FORGET_DESC = "Pick one of your other characters, such as one you deleted, to stop "
     .. "showing its gold and items. It comes back if it logs in again."
-L.CHARACTERS_FORGET_ASK = "Forget %s? Its gold and items stop showing until it logs in again." -- character
+L.CHARACTERS_FORGET_ASK = "Forget %s? This clears saved gold, bag and bank records across profiles. Log in and open the bank again to rebuild them." -- character
 L.CHARACTERS_NONE = "No other characters are remembered yet. Log in on each one to add it."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
 
@@ -629,6 +636,5 @@ L.QUESTIEDB_LOCKED = "Locked: this module needs the QuestieDB addon. Download it
 L.QUESTIEDB_PROBLEM = "This version of QuestieDB doesn't fit Forever++."
 L.QUESTIEDB_PROBLEM_DESC = "QuestieDB is on, but it doesn't answer the way Forever++ reads it. "
     .. "Update whichever of the two is older."
-L.QUESTIEDB_UNUSED = "QuestieDB is turned off in Compatible Addons."
-L.QUESTIEDB_UNUSED_DESC = "QuestieDB is installed, but Compatible Addons or its QuestieDB part is off, "
-    .. "so nothing is read from it."
+L.QUESTIEDB_UNUSED = "QuestieDB is off under Use Installed Addons."
+L.QUESTIEDB_UNUSED_DESC = "Enable the module and its QuestieDB option to read the installed data."

@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 1263,
+ "file_count": 1273,
  "files": {
   ".gitattributes": {
    "bytes": 478,
@@ -31,8 +31,8 @@
    "sha256": "e09326d9509ee819bb6e857d67098cd3217ee0f66902d76d451d2a004bc448b9"
   },
   "hotfix-pushes.txt": {
-   "bytes": 82254,
-   "sha256": "fd13887f566e3d0e02d3c611cb5572b8e676b8dcf32ba22e3886c0753fac4f9a"
+   "bytes": 82502,
+   "sha256": "91b82249ac6f2979e322f7956c9fcc8eca17a58d680a2832cd0013d8c4797758"
   },
   "items/items.txt": {
    "bytes": 5528411,
@@ -4682,6 +4682,10 @@
    "bytes": 439,
    "sha256": "4508796185365ad02c72c639a5770368f0b8cf152144a6ef5b791a1e7ede1f06"
   },
+  "patches/1.60.1.71542/hotfix-115234+3/CHANGES.md": {
+   "bytes": 515,
+   "sha256": "081a4b5bf96ab5b83478a6ee7cfa2979a8171a3ec64df002f936e8eb8decf8a5"
+  },
   "patches/1.60.1.71542/hotfix-17055901+3/CHANGES.md": {
    "bytes": 620,
    "sha256": "8c80e175af277c9267a83e8c995f7f6bb7c48c307956f6ef6ec894d9380bebc1"
@@ -4721,6 +4725,42 @@
   "patches/1.60.1.71542/patch/items-changed.diff": {
    "bytes": 1717,
    "sha256": "95d45f16dcf14f93dec6e281b0bcde5fc63d01beac2c554bffde6f0a3898a89d"
+  },
+  "patches/1.60.1.71619/hotfix-112414+7085/CHANGES.md": {
+   "bytes": 217754,
+   "sha256": "d069576af51e78081f6da521143ee72da8ef854ad9b6b8e6f1243971e85e7136"
+  },
+  "patches/1.60.1.71619/hotfix-112414+7085/items-removed.txt": {
+   "bytes": 230,
+   "sha256": "f80d2e1f1d13285dc0367da633ea7c27b5c5a07755f0e62bf3aa8a49e34eba3a"
+  },
+  "patches/1.60.1.71619/hotfix-112414+7096/CHANGES.md": {
+   "bytes": 217965,
+   "sha256": "388d73056425b493ba3b504f4c87faacf4b4feb4aaf20e30c7c4d8c99cb48ab4"
+  },
+  "patches/1.60.1.71619/hotfix-112414+7096/items.txt": {
+   "bytes": 230,
+   "sha256": "f80d2e1f1d13285dc0367da633ea7c27b5c5a07755f0e62bf3aa8a49e34eba3a"
+  },
+  "patches/1.60.1.71619/hotfix-113006+64/CHANGES.md": {
+   "bytes": 2244,
+   "sha256": "4d6c623bd7305b853149b95f01fd9f0f9132576c8389bd636406b489249b86fe"
+  },
+  "patches/1.60.1.71619/hotfix-113006+64/spells.diff": {
+   "bytes": 5161,
+   "sha256": "a885fe3a19c9f77362711cd752a653d9782026db5d8b15f198916c37c1577a54"
+  },
+  "patches/1.60.1.71619/hotfix-115237+1/CHANGES.md": {
+   "bytes": 440,
+   "sha256": "9c1bbdf5e23851e1429186250da0b5ba5dc7b84c7af0e56694bba08ab40ad3c4"
+  },
+  "patches/1.60.1.71619/hotfix-115244/CHANGES.md": {
+   "bytes": 401,
+   "sha256": "fc174238bb3ff70d2fec2f32782e642050089d4de13130a50be1988c98f62d90"
+  },
+  "patches/1.60.1.71619/patch/CHANGES.md": {
+   "bytes": 367,
+   "sha256": "8f62d4797a91196727125d5b4c3ae86fdce22f854e97aa1d4a1d489c78f62572"
   },
   "scripts/dbcache_info.py": {
    "bytes": 1804,
@@ -4779,8 +4819,8 @@
    "sha256": "5e614dfee31aba9ac9f54516abf15fff45063f259fb5158f10ace5ec70d5fdfb"
   },
   "spells/hunter/pets.txt": {
-   "bytes": 50304,
-   "sha256": "6b52c53436bcc2b940ef48fa225790a393646c6078c1ae0bbc0ff5dad3ed60c0"
+   "bytes": 53109,
+   "sha256": "2fc4f12381851a81f11bd1df85af95a5da736b56e8af467736805316b6345a65"
   },
   "spells/hunter/survival.txt": {
    "bytes": 54686,
@@ -4903,8 +4943,8 @@
    "sha256": "4a1c50eb82638d102086baeaba26ad92f146e894ed6f5c346d4ac09aba50b305"
   },
   "state.json": {
-   "bytes": 201,
-   "sha256": "99104200e921d21f178236a1026f080326f05fb4a0e7b9a1561b507a30aea3c4"
+   "bytes": 202,
+   "sha256": "fef8218626d9be025049811c3068e5c180e1ad5581a4616c273d164f79bbe85e"
   },
   "tables/AreaGroupMember.txt": {
    "bytes": 47708,
@@ -5055,12 +5095,12 @@
    "sha256": "79e01bb72f798237acbb3fd7896815eb8f7074ca622b19c93e8cbd9221e9a169"
   }
  },
- "last_changed_utc": "2026-12-22T19:57:04Z",
+ "last_changed_utc": "2026-12-23T15:58:44Z",
  "source": "https://github.com/wowsims/gamedata",
- "total_bytes": 34044849,
+ "total_bytes": 34493210,
  "upstream_commit": {
-  "date": "2026-12-22T18:42:59Z",
-  "message": "Hotfix: 1.60.1.71542 hotfix 112709, 113152, 113357, 115254, 115255 (2026-12-22) (#606)",
-  "sha": "9252e67e3ddca31969360b0c7ceec29156d3d819"
+  "date": "2026-12-23T02:32:05Z",
+  "message": "Hotfix: 1.60.1.71619 hotfix 113006, 113024, 113081, 113149, 113153 and 60 more (2026-12-23) (#613)",
+  "sha": "f88a7dd3d4ba76499be84172be27359454b1c7b7"
  }
 }

@@ -14,7 +14,7 @@
 local _, ns = ...
 
 local _G, ipairs, pairs, type, pcall, select, format = _G, ipairs, pairs, type, pcall, select, string.format
-local next, floor = next, math.floor
+local next = next
 local GetWeaponEnchantInfo = GetWeaponEnchantInfo
 local GetInventoryItemLink, UnitLevel = GetInventoryItemLink, UnitLevel
 local CanDualWield, GetInventoryItemID = CanDualWield, GetInventoryItemID
@@ -164,6 +164,50 @@ function Equipment.ItemKey(link)
     return concat(key, ":")
 end
 
+-- Modules that borrow slots keep { put, back, link } records through reloads. Register
+-- the reader once, so best-gear tracking can see them even before the module turns on.
+local swaps = {}
+
+---@param read fun(): table? current swap records keyed by inventory slot
+function Equipment.RegisterSwaps(read)
+    swaps[#swaps + 1] = read
+end
+
+---Gear before temporary swaps, for tracking only. A manual change or an equipment set
+---supersedes a record as soon as the slot holds something else. Never change live gear.
+---@return table<number, string>
+function Equipment.UsualGear()
+    local gear = {}
+    for slot = 1, 18 do
+        gear[slot] = Equipment.Worn(slot)
+    end
+    -- One temporary item can replace another. Follow each matching record at most once.
+    local records = {}
+    for _, read in ipairs(swaps) do
+        local worn = read()
+        if worn then
+            for slot, record in pairs(worn) do
+                if type(record) == "table" and record.put ~= nil then
+                    records[slot] = records[slot] or {}
+                    records[slot][record.put] = record
+                end
+            end
+        end
+    end
+    for slot, changes in pairs(records) do
+        local key = Equipment.ItemKey(gear[slot]) or false
+        while changes[key] do
+            local record = changes[key]
+            changes[key] = nil
+            if record.back ~= (Equipment.ItemKey(record.link) or false) then
+                break
+            end
+            gear[slot], key = record.link, record.back
+        end
+    end
+    return gear
+end
+
 ---Swaps the item in a bag slot with what's worn in an inventory slot (or puts it in an empty one),
 ---as Blizzard's equipment manager does: pick up the bag item, then the inventory slot, so the worn
 ---item lands where the other came from and full bags don't matter. False when the client
@@ -243,17 +287,20 @@ function Equipment.IsWornGUID(guid)
         and ns.IsTrue(location:IsEquipmentSlot()) or false
 end
 
----The item type (INVTYPE_*) of what's worn in a slot, or nil.
----@param slot number
----@return string?
-function Equipment.WornType(slot)
-    local link = Equipment.Worn(slot)
+local function linkType(link)
     local equipLoc
     if link then
         -- Not `link and f()`: that keeps only f's first value.
         equipLoc = select(4, C_Item.GetItemInfoInstant(link))
     end
     return ns.IsText(equipLoc, true) and equipLoc or nil
+end
+
+---The item type (INVTYPE_*) of what's worn in a slot, or nil.
+---@param slot number
+---@return string?
+function Equipment.WornType(slot)
+    return linkType(Equipment.Worn(slot))
 end
 
 ---The weapon subclass (Enum.ItemWeaponSubclass) of what's worn in a slot, or nil when it holds no
@@ -630,15 +677,13 @@ function Equipment.HandSlots(invType, style, mainType, offType, canDual)
 end
 
 -- Which slots an item type competes for, by the rules, each a list of slots.
-local function ruleSlots(invType, style)
+local function ruleSlots(invType, style, worn)
     local slots = SLOTS[invType]
     if not slots then
         return {}
     end
-    local hands = Equipment.HandSlots(invType, style, Equipment.WornType(16), Equipment.WornType(17),
-        Equipment.CanDualWield())
-    if hands then
-        return hands
+    if slots[1] == 16 or slots[1] == 17 then
+        return Equipment.HandSlots(invType, style, linkType(worn(16)), linkType(worn(17)), Equipment.CanDualWield())
     elseif #slots == 2 then
         return { { slots[1] }, { slots[2] } } -- rings and trinkets: either
     end
@@ -646,15 +691,15 @@ local function ruleSlots(invType, style)
 end
 
 ---The rules alone, for tests and for a client without the comparison API: the alternatives an
----item type competes with as worn links, read through `worn(slot)`. Hand items still ask the
----client what the hands hold and whether the character can dual wield.
+---item type competes with as links, read through `worn(slot)`. Hands follow that gear too,
+---even when it comes from an equipment set the character isn't wearing.
 ---@param invType string
 ---@param worn fun(slot: number): string?
 ---@param style? string how the character fights (HandStyle)
 ---@return table alternatives lists of links
 function Equipment.RuleRivals(invType, worn, style)
     local alternatives = {}
-    for _, slots in ipairs(ruleSlots(invType, style)) do
+    for _, slots in ipairs(ruleSlots(invType, style, worn)) do
         local links = {}
         for _, slot in ipairs(slots) do
             links[#links + 1] = worn(slot)
@@ -690,7 +735,7 @@ function Equipment.Rivals(link, invType, style)
     end
     -- An empty slot the item could take (the second ring or trinket) beats any rival; the client
     -- compares with what's worn, so offer it too.
-    for _, slots in ipairs(ruleSlots(invType)) do
+    for _, slots in ipairs(ruleSlots(invType, nil, Equipment.Worn)) do
         if #slots == 1 and not Equipment.Worn(slots[1]) then
             alternatives[#alternatives + 1] = {}
         end
@@ -715,130 +760,199 @@ end
 ---@return { id: number, name: string, icon: any, worn: boolean }[]
 function Equipment.Sets()
     local out = {}
-    if not Equipment.HasSets() then
+    local sets = _G.C_EquipmentSet
+    if not (sets and sets.GetEquipmentSetIDs and sets.GetEquipmentSetInfo) then
         return out
     end
-    local sets = _G.C_EquipmentSet
     for _, id in ipairs(sets.GetEquipmentSetIDs() or {}) do
         local name, icon, _, worn = sets.GetEquipmentSetInfo(id)
         if ns.IsText(name, true) then
-            out[#out + 1] = { id = id, name = name, icon = icon, worn = worn == true }
+            out[#out + 1] = { id = id, name = name, icon = icon, worn = ns.IsTrue(worn) }
         end
     end
     return out
 end
 
----Puts an equipment set on, by its name. The game changes no gear in combat (weapons aside), so
----call it out of combat.
----@param name string
----@return boolean? asked true when the game was asked, false when the set is worn already, nil when there's no such set
-function Equipment.UseSet(name)
-    for _, set in ipairs(Equipment.Sets()) do
-        if set.name == name then
-            if set.worn then
-                return false
-            end
-            _G.C_EquipmentSet.UseEquipmentSet(set.id)
-            return true
-        end
+---Put on a set by ID out of combat. Its name can change between picking it and using it.
+---@param id number
+---@return string? name only when the game accepted the switch
+function Equipment.UseSet(id)
+    if not (ns.IsNumber(id) and Equipment.HasSets()) then
+        return nil
+    end
+    local sets = _G.C_EquipmentSet
+    local name, _, _, worn = sets.GetEquipmentSetInfo(id)
+    if ns.IsText(name, true) and ns.IsReadable(worn) and not worn and ns.IsTrue(sets.UseEquipmentSet(id)) then
+        return name
     end
     return nil
 end
 
--- Items in equipment sets -------------------------------------------------------------------------
--- Which bag and bank slots hold an item one of the character's sets uses, for a mark on it
--- (Equipment Set Icons). By the item's place, so of two copies of an item only the set's is marked:
--- C_EquipmentSet.GetItemLocations gives each set's items as places packed into a number, as
--- Blizzard's EquipmentManager_GetLocationData reads them (Gethe `forever` branch,
--- Blizzard_FrameXML/Shared/EquipmentManager.lua and Blizzard_FrameXMLBase/Constants.lua, read
--- 2026-12-09). Read here rather than by calling Blizzard's function, so it's checked offline.
--- Without GetItemLocations, Mainline's per-slot C_Container.GetContainerItemEquipmentSetInfo; without
--- that too, any copy of an item a set lists (GetItemIDs). That GetItemLocations answers on Forever
--- and how it packs a bank tab's slot are **unverified** in game, so each step probes.
---
--- Worked out once and kept until the sets or the items in the bags change: the events below forget
--- it, listened to from the first question on.
-
--- ITEM_INVENTORY_LOCATION_PLAYER, _BAGS, _BANK, and 2 ^ ITEM_INVENTORY_BAG_BIT_OFFSET (8).
-local LOCATION_PLAYER, LOCATION_BAGS, LOCATION_BANK = 0x100000, 0x200000, 0x400000
-local BAG_SHIFT = 256
--- The bags before the first bank tab (ITEM_INVENTORY_BANK_BAG_OFFSET, the equipped bags and the
--- reagent bag), when the client doesn't say.
-local BANK_BAG_OFFSET = 5
-local SET_EVENTS = { "EQUIPMENT_SETS_CHANGED", "PLAYER_EQUIPMENT_CHANGED", "BAG_UPDATE_DELAYED",
-    "PLAYERBANKSLOTS_CHANGED", "BANKFRAME_OPENED" }
-
-local function hasFlag(location, flag)
-    return floor(location / flag) % 2 == 1
-end
-
----Where a set's item is, from a number C_EquipmentSet.GetItemLocations gives: worn (`slot` its
----inventory slot), or in a bag or bank tab (`bag` and `slot` for C_Container). Nil for a number
----that is no place: -1 (the item wasn't found), 0 (the set empties the slot), 1 (it ignores it).
----@param location any
----@param bankOffset number the bags before the first bank tab
----@return { worn: boolean, bank: boolean, bag: number?, slot: number }?
-function Equipment.UnpackLocation(location, bankOffset)
-    if not (ns.IsNumber(location) and location >= LOCATION_PLAYER) then
-        return nil
+-- C_EquipmentSet.GetItemLocations has reports of client crashes with bank and ignored slots
+-- (docs/forever-api.md). Use the game's per-slot membership for icons. For a comparison, match
+-- the saved IDs against actual item links. An ID alone loses the suffix and enchant.
+-- One pass over accessible containers per refresh. Index only when comparing several
+-- sets, and ask about membership only for items a set actually needs.
+local function eachSetItem(wanted, add, scan)
+    if not (C_Container and C_Container.GetContainerNumSlots and C_Container.GetContainerItemInfo) then
+        return
     end
-    local bags, bank = hasFlag(location, LOCATION_BAGS), hasFlag(location, LOCATION_BANK)
-    local slot = location % LOCATION_PLAYER -- every flag is above the place
-    if not bags then
-        return { worn = not bank and hasFlag(location, LOCATION_PLAYER), bank = bank, slot = slot }
+    local member = C_Container.GetContainerItemEquipmentSetInfo
+    local function consider(id, bag, slot, link)
+        if not member or ns.IsTrue(member(bag, slot)) then
+            add(id, link)
+        end
     end
-    local bag = floor(slot / BAG_SHIFT)
-    return { worn = false, bank = bank, bag = bank and bag + bankOffset or bag, slot = slot % BAG_SHIFT }
-end
-
----The bag and bank slots in sets, from each set's GetItemLocations table: bag -> slot -> true.
----Worn items and numbers that are no place are left out.
----@param lists table[] one GetItemLocations answer per set
----@param bankOffset number
----@return table<number, table<number, boolean>>
-function Equipment.SetSlots(lists, bankOffset)
-    local out = {}
-    for _, locations in ipairs(lists) do
-        for _, location in pairs(locations) do
-            local place = Equipment.UnpackLocation(location, bankOffset)
-            if place and place.bag then
-                local slots = out[place.bag] or {}
-                out[place.bag] = slots
-                slots[place.slot] = true
+    local function bagItem(bag, slot, info)
+        local id = info and info.itemID
+        if not ns.IsNumber(id) then
+            return
+        end
+        if scan then
+            scan[id] = { bag = bag, slot = slot, link = info.hyperlink, next = scan[id] }
+        elseif wanted[id] then
+            consider(id, bag, slot, info.hyperlink)
+        end
+    end
+    if not scan or not scan.ready then
+        ns.Bags.Each(bagItem, true)
+        for _, bag in ipairs(ns.Characters.BankBags()) do
+            local size = C_Container.GetContainerNumSlots(bag)
+            if ns.IsNumber(size) then
+                for slot = 1, size do
+                    bagItem(bag, slot, C_Container.GetContainerItemInfo(bag, slot))
+                end
             end
         end
     end
-    return out
+    if scan then
+        scan.ready = true
+        for id in pairs(wanted) do
+            local item = scan[id]
+            while item do
+                consider(id, item.bag, item.slot, item.link)
+                item = item.next
+            end
+        end
+    end
 end
 
-local inSets -- what's in a set, worked out on the first question: { slots, perSlot?, ids? }
+local function setCopies(wanted, ignored, scan)
+    local function add(id, link)
+        local copy = ns.IsNumber(id) and wanted[id]
+        if not copy then
+            return
+        end
+        local key = Equipment.ItemKey(link)
+        if not key or copy.key and copy.key ~= key then
+            copy.ambiguous = true
+        else
+            copy.key, copy.link = key, link
+            copy.count = copy.count + 1
+        end
+    end
+    for slot = 1, 19 do
+        local link = Equipment.Worn(slot)
+        local id = GetInventoryItemID and GetInventoryItemID("player", slot)
+        -- A ring kept in an ignored slot cannot also fill the other slot.
+        if not ns.IsTrueOrSecret(ignored[slot]) and ns.IsReadable(id) then
+            add(id or (link and C_Item.GetItemInfoInstant(link)), link)
+        end
+    end
+    eachSetItem(wanted, add, scan)
+end
+
+---A saved equipment set's links by inventory slot. Ignored slots keep what's worn. Missing
+---items, uncached links and indistinguishable copies with different stats aren't empty slots.
+---@param id number equipment set ID
+---@param scan? table empty table shared only for a single batch of set reads
+---@return table<number, string>? gear nil without a readable set
+---@return table? missing slot -> item ID, or true when unknown
+function Equipment.SetGear(id, scan)
+    local api = _G.C_EquipmentSet
+    if not (ns.IsNumber(id) and api and api.GetItemIDs and api.GetIgnoredSlots and api.GetEquipmentSetInfo) then
+        return nil
+    end
+    local name, _, _, equipped = api.GetEquipmentSetInfo(id)
+    if not ns.IsText(name, true) then
+        return nil
+    end
+    local ids, ignored = api.GetItemIDs(id), api.GetIgnoredSlots(id)
+    if type(ids) ~= "table" or type(ignored) ~= "table" then
+        return nil
+    end
+    local gear, missing, wanted = {}, {}, {}
+    for slot = 1, 19 do
+        local item = ids[slot]
+        if ns.IsTrue(equipped) or ns.IsTrue(ignored[slot]) then
+            gear[slot] = Equipment.Worn(slot)
+            local worn = GetInventoryItemID and GetInventoryItemID("player", slot)
+            if not gear[slot] and ns.IsNumber(item) and item > 0 and not ns.IsTrue(ignored[slot]) then
+                missing[slot] = item
+            elseif not gear[slot] and not ns.IsReadable(worn) then
+                missing[slot] = true
+            elseif not gear[slot] and ns.IsNumber(worn) and worn > 0 then
+                missing[slot] = worn
+            end
+        elseif not ns.IsReadable(item) or not ns.IsReadable(ignored[slot]) then
+            missing[slot] = true
+        elseif ns.IsNumber(item) and item > 0 then
+            wanted[item] = wanted[item] or { count = 0, slots = {} }
+            local slots = wanted[item].slots
+            slots[#slots + 1] = slot
+            missing[slot] = item
+        elseif item and item ~= 0 then
+            missing[slot] = true
+        end
+    end
+    if next(wanted) then
+        setCopies(wanted, ignored, scan)
+        for _, copy in pairs(wanted) do
+            if not copy.ambiguous and copy.count >= #copy.slots then
+                for _, slot in ipairs(copy.slots) do
+                    gear[slot], missing[slot] = copy.link, nil
+                end
+            end
+        end
+    end
+    return gear, next(missing) and missing or nil
+end
+
+---Whether the slots an item could replace are known. Both hands affect a hand comparison.
+---@param invType string
+---@param missing table? the second result of SetGear
+---@return boolean
+function Equipment.GearReady(invType, missing)
+    local slots = SLOTS[invType]
+    if not missing or not slots then
+        return true
+    end
+    if slots[1] == 16 or slots[1] == 17 then
+        return not (missing[16] or missing[17])
+    end
+    return not (missing[slots[1]] or missing[slots[2]])
+end
+
+-- Equipment Set Icons asks for every slot each redraw. Keep the answers until the sets or
+-- the items change, listening from the first question on.
+local SET_EVENTS = { "EQUIPMENT_SETS_CHANGED", "PLAYER_EQUIPMENT_CHANGED", "BAG_UPDATE_DELAYED",
+    "PLAYERBANKSLOTS_CHANGED", "BANKFRAME_OPENED", "BANKFRAME_CLOSED" }
+local inSets
 local setsListening = false
 
 local function forgetSets()
     inSets = nil
 end
 
-local function bankOffset()
-    local offset = _G.ITEM_INVENTORY_BANK_BAG_OFFSET or _G.NUM_TOTAL_EQUIPPED_BAG_SLOTS
-    return ns.IsNumber(offset) and offset or BANK_BAG_OFFSET
-end
-
 local function readSets()
-    local out = { slots = {} }
+    local out = {}
     local api = _G.C_EquipmentSet
     local ids = api and api.GetEquipmentSetIDs and api.GetEquipmentSetIDs()
     if type(ids) ~= "table" or not next(ids) then
         return out
     end
-    if api.GetItemLocations then
-        local lists = {}
-        for _, id in ipairs(ids) do
-            local locations = api.GetItemLocations(id)
-            lists[#lists + 1] = type(locations) == "table" and locations or {}
-        end
-        out.slots = Equipment.SetSlots(lists, bankOffset())
-    elseif _G.C_Container and _G.C_Container.GetContainerItemEquipmentSetInfo then
-        out.perSlot = {} -- "bag:slot" -> the game's answer, asked as each slot is
+    if _G.C_Container and _G.C_Container.GetContainerItemEquipmentSetInfo then
+        out.perSlot = {}
     elseif api.GetItemIDs then
         -- By item only: every copy of an item a set holds is marked.
         out.ids = {}
@@ -869,16 +983,12 @@ function Equipment.InSet(bag, slot, link)
         end
     end
     inSets = inSets or readSets()
-    local slots = inSets.slots[bag]
-    if slots and slots[slot] then
-        return true
-    end
     local perSlot = inSets.perSlot
     if perSlot then
         local key = bag .. ":" .. slot
         local answer = perSlot[key]
         if answer == nil then
-            answer = _G.C_Container.GetContainerItemEquipmentSetInfo(bag, slot) and true or false
+            answer = ns.IsTrue(_G.C_Container.GetContainerItemEquipmentSetInfo(bag, slot))
             perSlot[key] = answer
         end
         return answer

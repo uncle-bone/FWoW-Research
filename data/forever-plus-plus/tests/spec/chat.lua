@@ -57,6 +57,13 @@ do
     eq(Chat.Selected(), main, "selected: a closed whisper tab gives way to the dock's front window")
     GENERAL_CHAT_DOCK.selected = other
     eq(Chat.Selected(), other, "selected: the dock's front window when it isn't the main one")
+    -- FCF_Close marks the temporary window unused even if HideUIPanel was blocked in combat.
+    local temporary = window(true)
+    temporary.isTemporary, temporary.inUse = true, false
+    SELECTED_CHAT_FRAME = temporary
+    eq(Chat.Selected(), other, "selected: a closed whisper still shown after a blocked hide is skipped")
+    temporary.inUse = true
+    eq(Chat.Selected(), temporary, "selected: the same window in use again as a visible undocked whisper")
     SELECTED_CHAT_FRAME = other
     eq(Chat.Selected(), other, "selected: the tab last clicked while it's on screen")
     SELECTED_CHAT_FRAME, GENERAL_CHAT_DOCK = nil, nil

@@ -177,11 +177,12 @@ end
 ---@param settings table { [module] = { [key] = value } }
 ---@param data table { [module] = { [key] = table } }
 ---@param preset? string the preset it's based on; `settings` holds what it gives too
+---@param inherited? table preset values included only as a fallback for other versions
 ---@return string
-function Share.Encode(name, settings, data, preset)
+function Share.Encode(name, settings, data, preset, inherited)
     -- `l`, the saved layout (Store.VERSION), says which of the moves an import still needs.
     local body = Share.Serialize({ v = Share.VERSION, name = name, addon = ns.version,
-        l = ns.Store.VERSION, s = settings or {}, d = data or {}, p = preset })
+        l = ns.Store.VERSION, s = settings or {}, d = data or {}, p = preset, i = inherited })
     local util = codec()
     if util then
         local ok, packed = pcall(util.CompressString, body, deflate())
@@ -292,7 +293,7 @@ end
 ---release's moves (Store.Move), so it imports as the player had it: text that doesn't say its
 ---layout (exported by 1.10.0 or older) gets them all. An export holds the values its preset gave beside the link,
 ---so it looks the same here without that preset: when this version has it, the import stays based
----on it and drops the values the preset gives now (they go on following it); when not, it keeps the
+---on it and drops inherited values the preset still gives (they go on following it); when not, it keeps the
 ---values and is based on none.
 ---@param raw table from Share.Decode; its settings and data are moved in place
 ---@param modules? table name -> module, ns.modules by default
@@ -360,7 +361,12 @@ function Share.Validate(raw, modules)
     if preset then
         for moduleName, own in pairs(settings) do
             for key, value in pairs(own) do
-                if ns.Presets.Value(preset, moduleName, key) == value then
+                -- Old exports flattened both kinds together. Keep ambiguous off values
+                -- even when the current preset would give the same result.
+                local flags = type(raw.i) == "table" and raw.i[moduleName]
+                local fallback = type(flags) == "table" and flags[key] == true
+                    or raw.i == nil and value ~= false and value ~= "off"
+                if fallback and ns.Presets.Value(preset, moduleName, key) == value then
                     own[key] = nil
                 end
             end
@@ -382,18 +388,22 @@ end
 function Share.Export(id)
     local settings, data = ns.Profiles.Contents(id)
     local preset = ns.Profiles.Preset(id)
+    local inherited
     if preset then
+        inherited = {}
         for moduleName, values in pairs(ns.Presets.Resolve(preset)) do
             local own = settings[moduleName] or {}
             settings[moduleName] = own
             for key, value in pairs(values) do
                 if own[key] == nil then
                     own[key] = value
+                    inherited[moduleName] = inherited[moduleName] or {}
+                    inherited[moduleName][key] = true
                 end
             end
         end
     end
-    return Share.Encode(ns.Profiles.Name(id), settings, data, preset)
+    return Share.Encode(ns.Profiles.Name(id), settings, data, preset, inherited)
 end
 
 ---Pasted text as a profile ready to import (see Share.Validate), or nil and why not.

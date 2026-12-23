@@ -48,8 +48,11 @@ ns.Fonts.Follow(module, function(self)
 end)
 -- Quest creatures are enemies (or neutral, which Blizzard shows with them), so with Blizzard's
 -- enemy nameplates off there's no plate to put the icon on.
-module.notice = ns.CVars.OffNotice(module, "nameplateShowEnemies", L.QUESTNAMEPLATES_BLIZZARD_OFF,
-    L.QUESTNAMEPLATES_BLIZZARD_OFF_DESC)
+module.notice = {
+    ns.CVars.OffNotice(module, "nameplateShowEnemies", L.QUESTNAMEPLATES_BLIZZARD_OFF,
+        L.QUESTNAMEPLATES_BLIZZARD_OFF_DESC),
+    QuestieDB.PermissionNotice("questDrops"),
+}
 
 -- Blizzard's quest atlases, the first this client has (probed: names change between builds).
 -- `default` is the plain quest icon; the others are the cursor icons Blizzard shows over that

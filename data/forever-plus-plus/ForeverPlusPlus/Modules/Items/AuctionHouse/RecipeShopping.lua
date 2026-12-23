@@ -82,6 +82,7 @@ module:AddOptions({
 })
 
 module.notice = {
+    QuestieDB.PermissionNotice("shopVendor"),
     { text = L.RECIPESHOPPING_LIMITS, description = L.RECIPESHOPPING_LIMITS_DESC },
     ns.Gamepad.LimitedNotice(), -- hiding a material is a right click
 }

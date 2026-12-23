@@ -119,6 +119,8 @@ L.GATHERINGTRACKING_TRACK_DESC = "Welche Sucharten aktiv bleiben sollen. Im Spie
 L.GATHERINGTRACKING_TRACK_BOTH = "Mineralien und Kräuter"
 L.GATHERINGTRACKING_TRACK_MINERALS = "Nur Mineralien"
 L.GATHERINGTRACKING_TRACK_HERBS = "Nur Kräuter"
+L.GATHERINGTRACKING_PAUSE_BG = "Auf Schlachtfeldern pausieren"
+L.GATHERINGTRACKING_PAUSE_BG_DESC = "Lasst die Suche auf Schlachtfeldern unverändert. Nach dem Verlassen geht es weiter."
 L.GATHERINGTRACKING_REAPPLY = "Wieder einschalten"
 L.GATHERINGTRACKING_REAPPLY_DESC = "Schaltet das Aufspüren nach dem Einloggen, einem Zonenwechsel oder "
     .. "der Wiederbelebung wieder ein, wenn nichts aufgespürt wird: das zuletzt aktive, sonst das "
@@ -147,8 +149,16 @@ L.GATHERINGTRACKING_BLOCKED = "Das Spiel hat Aufspüren an lassen daran gehinder
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "Kleine Helfer"
 L.SMALLHELPERS_DESC = "Steckt Eure Waffen weg, lässt Euren Geist auf Schlachtfeldern frei, überspringt "
-    .. "Videosequenzen, hält ein Haustier draußen, wechselt die Ausrüstung mit Euren Talenten und "
-    .. "folgt Eurem Audiogerät."
+    .. "Videosequenzen, hält ein Haustier draußen, wechselt die Ausrüstung mit Euren Talenten, "
+    .. "folgt Eurem Audiogerät und schaltet Kreaturengeräusche stumm."
+
+-- MuteCreatureSounds
+L.MUTECREATURES_TITLE = "Kreaturengeräusche stummschalten"
+L.MUTECREATURES_DESC = "Schaltet das Motorgeräusch des Roboschreiters, das Geräusch des untätigen Sukkubus oder beides stumm."
+L.MUTECREATURES_MECHANOSTRIDER = "Roboschreitermotor"
+L.MUTECREATURES_SUCCUBUS = "Sukkubus in Ruhe"
+L.MUTECREATURES_BOTH = "Beides"
+L.MUTECREATURES_NOTICE = "Das Geräusch wird auch bei anderen Kreaturen stummgeschaltet, die es verwenden."
 
 -- AutoStow
 L.AUTOSTOW_TITLE = "Waffen automatisch wegstecken"
@@ -403,7 +413,7 @@ L.FISHING_TITLE = "Angeln"
 L.FISHING_DESC = "Wirft mit einem doppelten Rechtsklick in die Welt aus oder mit einer Taste, die "
     .. "einen Angelmodus ein- und ausschaltet, und lässt den Schwimmer über die Musik hören."
 L.FISHING_DOUBLECLICK = "Auswerfen per Doppelklick"
-L.FISHING_MODEKEY = "Taste für den Angelmodus"
+L.FISHING_MODEKEY = "Angelmodus"
 
 -- FishingCast
 L.FISHINGCAST_TITLE = "Angeln per Doppelklick"
@@ -425,10 +435,9 @@ L.FISHINGSOUND_MUSIC_DESC = "Wie laut die Musik spielt, während Ihr angelt. Ist
 
 -- FishingKey
 L.FISHINGKEY_TITLE = "Angeltaste"
-L.FISHINGKEY_DESC = "Schaltet einen Angelmodus mit einer Taste ein und aus, festgelegt in der "
-    .. "„Tastaturbelegung“ unter Forever++. Er legt Eure Angelrute an, und „Taste zum Auswerfen und "
-    .. "Plündern“ wirft aus und plündert."
+L.FISHINGKEY_DESC = "Legt die Modustaste in der Tastaturbelegung unter Forever++ fest. Die Auswurftaste gilt nur im Angelmodus."
 L.FISHINGKEY_BINDING = "Angelmodus" -- in Blizzard's Key Bindings, and the button's tooltip
+L.FISHINGKEY_TOGGLE = "Modus wechseln (gespeicherte Taste)"
 L.FISHINGKEY_NO_KEY = "Noch keine Taste belegt." -- a gray row atop the module, with a button
 L.FISHINGKEY_NO_KEY_DESC = "Der Angelmodus wird mit einer Taste ein- und ausgeschaltet, die Ihr in "
     .. "der „Tastaturbelegung“ unter Forever++ wählt, oder mit der Schaltfläche, die „Schaltfläche "
@@ -443,7 +452,7 @@ L.FISHINGKEY_COMBAT_DESC = "Das Spiel lässt Ausrüstung und Tasten nur außerha
     .. "Beginnt im Angelmodus ein Kampf, tut die Wurftaste bis zu seinem Ende, womit Ihr sie belegt "
     .. "habt, und schaltet Ihr den Modus im Kampf ein oder aus, wechselt Eure Ausrüstung, sobald er "
     .. "vorbei ist."
-L.FISHINGKEY_KEY = "Taste zum Auswerfen und Plündern"
+L.FISHINGKEY_KEY = "Auswerfen und Plündern im Modus"
 L.FISHINGKEY_KEY_DESC = "Die Taste, die „Angeln“ wirkt und Euren Schwimmer plündert, solange der "
     .. "Angelmodus an ist. Nur dann wird sie geliehen: Endet der Modus, tut die Taste wieder, womit "
     .. "Ihr sie belegt habt."
@@ -501,7 +510,7 @@ L.AUTOSCREENSHOT_SECTION_EVENTS = "Screenshot machen bei"
 L.AUTOSCREENSHOT_HIDE_UI = "Interface verbergen"
 L.AUTOSCREENSHOT_HIDE_UI_DESC = "Verbirgt das Interface für den Screenshot, wie Alt+Z. Nicht im Kampf, "
     .. "wo das Spiel es nicht erlaubt."
-L.AUTOSCREENSHOT_HIDE_OWN = "Auch eigene Screenshots"
+L.AUTOSCREENSHOT_HIDE_OWN = "Screenshot-Taste vorübergehend ersetzen"
 L.AUTOSCREENSHOT_HIDE_OWN_DESC = "Verbirgt das Interface auch bei Screenshots, die Ihr mit der "
     .. "Screenshot-Taste (Druck) macht, selbst wenn alle Momente unten aus sind. Nicht im Kampf."
 L.AUTOSCREENSHOT_NO_HDR = "HDR für die Aufnahme aus"

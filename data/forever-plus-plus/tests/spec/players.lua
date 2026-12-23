@@ -545,3 +545,87 @@ do
     eq(Players.Get("Player-1-0A02", "Lou").kind, "friend", "players: so they stay a friend past KIND_AGE")
     ns.playersDB = nil
 end
+
+-- The guild roster, sent again and again: a member it says nothing new of is passed over, and
+-- everything it used to keep is still kept.
+do
+    local roster, inGuild, guild = {}, true, "Red"
+    GetPlayerInfoByGUID = nil
+    IsInGuild = function() return inGuild end
+    IsInRaid = function() return false end
+    UnitIsPlayer = function() return false end
+    GetGuildInfo = function() return guild end
+    GetNumGuildMembers = function() return #roster end
+    local reads = 0
+    GetGuildRosterInfo = function(i)
+        reads = reads + 1
+        local m = roster[i]
+        return m.name, nil, nil, m.level, nil, nil, nil, nil, nil, nil, m.class, nil, nil, nil, nil, nil, m.guid
+    end
+    C_FriendList, BNGetNumFriends, C_BattleNet = nil, nil, nil
+    local handlers = {}
+    ns.On, ns.Off = function(event, fn) handlers[event] = fn end, function(event) handlers[event] = nil end
+    ns.HasEvent = function() return true end
+    ns.Frames = { Coalesce = function(fn) return fn end }
+    T.load("Lib/Players")
+    local Players = ns.Players
+    ns.playersDB = {}
+    game.clock = 1799999960
+    local learn, learned = Players.Learn, 0
+    Players.Learn = function(...)
+        learned = learned + 1
+        return learn(...)
+    end
+    local function update(after)
+        game.clock = game.clock + after
+        learned = 0
+        handlers.GUILD_ROSTER_UPDATE("GUILD_ROSTER_UPDATE")
+        return learned
+    end
+    roster = { { guid = "Player-1-0A", name = "Ann Oak", level = 10, class = "MAGE" },
+        { guid = "Player-1-0B", name = "Ben Elm", level = 20, class = "ROGUE" } }
+    learn("Player-1-0A", "Ann Oak", { race = "Gnome", class = "MAGE", level = 10, guild = "Red", kind = "guild" })
+    learn("Player-1-0B", "Ben Elm", { race = "Orc", class = "ROGUE", level = 20, guild = "Red", kind = "guild" })
+    Players.Use({})
+    eq(update(61), 0, "roster: nobody new: everyone passed over")
+    roster[1].level = 11
+    eq(update(61), 1, "roster: one who leveled is learned")
+    eq(Players.Get("Player-1-0A", "Ann Oak").level, 11, "roster: and kept")
+    eq(update(61), 0, "roster: then passed over again")
+    local seen = Players.Get("Player-1-0B", "Ben Elm").seen
+    eq(update(3600), 2, "roster: an hour on, each is written again")
+    eq(Players.Get("Player-1-0B", "Ben Elm").seen > seen, true, "roster: with when they were seen")
+    learn("Player-1-0B", "Ben Elm", { guild = "Blue" })
+    eq(Players.Get("Player-1-0B", "Ben Elm").kind, "other", "roster: seen in another guild")
+    eq(update(61), 1, "roster: one another source changed is learned again")
+    eq(Players.Get("Player-1-0B", "Ben Elm").kind, "guild", "roster: and is a guildmate again")
+    Players.Prune(ns.playersDB)
+    eq(update(61), 2, "roster: everyone again after a prune")
+    guild = "Green"
+    eq(update(61), 2, "roster: and in another guild")
+    ns.playersDB = {}
+    eq(update(61), 2, "roster: and with another table to keep them in")
+    eq(Players.Get("Player-1-0A", "Ann Oak").level, 11, "roster: which has them")
+    eq(update(61), 0, "roster: a member of no known race passed over")
+    eq(update(300), 2, "roster: but asked of again sooner")
+
+    -- Pruned at login once a day.
+    local db, all, prunes = {}, {}, 0
+    local prune = Players.Prune
+    Players.Prune = function(...)
+        prunes = prunes + 1
+        return prune(...)
+    end
+    Players.PruneDaily(db, all)
+    eq(prunes, 1, "daily: the first login")
+    game.clock = game.clock + 3600
+    Players.PruneDaily(db, all)
+    eq(prunes, 1, "daily: not again the same day")
+    game.clock = game.clock + 24 * 3600
+    Players.PruneDaily(db, all)
+    eq(prunes, 2, "daily: the next day")
+    game.clock = game.clock - 3 * 24 * 3600
+    Players.PruneDaily(db, all)
+    eq(prunes, 3, "daily: and when the clock was set back")
+    ns.playersDB = nil
+end

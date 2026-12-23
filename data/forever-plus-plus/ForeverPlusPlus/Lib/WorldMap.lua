@@ -13,6 +13,11 @@ local FACTION_ALLIANCE, FACTION_HORDE = FACTION_ALLIANCE, FACTION_HORDE
 local WorldMap = {}
 ns.WorldMap = WorldMap
 
+-- 1.60.2 reserves C_Navigation and Blizzard's marker for secure code and restricts quest
+-- distances in dungeons and raids. The functions may still exist. Fail closed on an unknown client.
+local interface = GetBuildInfo and select(4, GetBuildInfo())
+WorldMap.RESTRICTED_NAVIGATION = not ns.IsNumber(interface) or interface >= 16002
+
 local ADDON = "Blizzard_WorldMap"
 
 ---The world map, once its addon has loaded, or nil. Probe: it's loaded at login on Mainline, but
@@ -228,9 +233,10 @@ end
 local AZEROTH = ns.GameData.Map(947, "Azeroth")
 WorldMap.AZEROTH = AZEROTH
 
--- A name made easy to compare: lowercase letters and digits only.
+-- A name made easy to compare: lowercase, with no spaces or punctuation. Those are taken out, not
+-- letters kept: %w knows only A to Z, which left nothing of a Russian or Chinese name.
 local function plain(text)
-    return (text:lower():gsub("[^%w]", ""))
+    return (ns.Text.Lower(text):gsub("[%s%p]", ""))
 end
 
 ---The map called `name`: a zone before any other kind of map with that name, then the first
@@ -894,6 +900,7 @@ end
 ---@param get fun(): boolean
 ---@param set fun(on: boolean)
 ---@param kinds table[]
+---@return table layer the layer checkbox, for additional submenu entries
 function WorldMap.FilterLayer(root, name, get, set, kinds)
     local box = root:CreateCheckbox(name, function()
         return get() and true or false
@@ -917,6 +924,7 @@ function WorldMap.FilterLayer(root, name, get, set, kinds)
             end
         end
     end
+    return box
 end
 
 -- Blizzard's panels ---------------------------------------------------------------------------

@@ -182,6 +182,24 @@ batches = internal.Batches(many, nil, 12)
 same({ #batches, #batches[1], #batches[2], #batches[3] }, { 3, 12, 12, 1 }, "batches: 25 stacks are three mails")
 eq(#internal.Batches({}, nil, 12), 0, "batches: none for nothing")
 
+local function rows()
+    return { { itemID = 2589, count = 27, price = 40,
+        stacks = { { bag = 0, slot = 1, count = 20 }, { bag = 0, slot = 4, count = 7 } } } }
+end
+local before, after = rows(), rows()
+eq(internal.SameBankAltRows(before, after), true, "bank alt: a fresh scan of the same stacks keeps the list")
+eq(internal.SameBankAltRows(before, {}), false, "bank alt: the last item went")
+after[1].kept = true
+eq(internal.SameBankAltRows(before, after), false, "bank alt: keeping an item out redraws its row")
+after = rows()
+after[1].stacks[2].slot = 5
+eq(internal.SameBankAltRows(before, after), false, "bank alt: a moved second stack changes Attach")
+after = rows()
+after[1].price = 50
+eq(internal.SameBankAltRows(before, after), false, "bank alt: a new price changes the row")
+eq(internal.SameBankAltRows({ worthy[1], worthy[2] }, { worthy[2], worthy[1] }), false,
+    "bank alt: a change of order rebuilds the list")
+
 eq(internal.IsSelf("me", "Me"), true, "self: the first name, any case")
 eq(internal.IsSelf("Me-Stone", "Me", "Stone", "-"), true, "self: the full name")
 eq(internal.IsSelf("Mel", "Me", "Stone", "-"), false, "self: not another name")
@@ -196,6 +214,20 @@ local characters = {
     { key = "B", name = "Me", realm = "PvE", current = true },
     { key = "C", name = "Far", realm = "PvP" },
 }
+-- Forever's surname separator differs from the realm separator (issue #92).
+Constants = { CharacterNameSeparatorConsts = { CHARACTERNAME_REALMNAME_SEPARATOR = "-" } }
+eq(ns.Characters.Separator(), " ", "name: a space if the surname separator is missing")
+Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR = "/"
+eq(ns.Characters.Separator(), "/", "name: the game's surname separator takes precedence")
+Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR = " "
+local saved = { PvE = "A" }
+local recipient = internal.BankAlt(saved, characters, "PvE", ns.Characters.Separator())
+eq(recipient, "Bank Vault", "bank alt: space between first name and surname")
+eq(ns.Characters.Label(characters[1], "PvE"), recipient, "bank alt: the picker agrees with To")
+eq(internal.IsSelf(recipient, "Bank", "Vault", ns.Characters.Separator()), true, "bank alt: spaced self")
+eq(internal.IsSelf(recipient, "Bank", "Stone", ns.Characters.Separator()), false, "bank alt: namesake")
+eq(saved.PvE, "A", "bank alt: the pick stays keyed by character")
+
 local alt, character = internal.BankAlt({ PvE = "A" }, characters, "PvE", "-")
 same({ alt, character and character.key }, { "Bank-Vault", "A" }, "bank alt: the pick for this realm, by full name")
 same({ internal.BankAlt({ ["?"] = "A" }, characters, "PvE", "-") }, { "Bank-Vault", characters[1] },

@@ -580,25 +580,31 @@ function MapPins.SetArt(pin, info)
             highlight:SetTexCoord(trim, 1 - trim, trim, 1 - trim)
         end
     end
-    local round = info.round and true or false
-    if round ~= (pin.round or false) then
-        if not pin.mask then
-            pin.mask = pin:CreateMaskTexture()
-            pin.mask:SetTexture(ROUND, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
-            pin.mask:SetAllPoints(texture)
-        end
-        if round then
-            texture:AddMaskTexture(pin.mask)
-            if highlight then
-                highlight:AddMaskTexture(pin.mask)
-            end
-        else
+    -- A pooled pin can change shape. Clip the hover art to the same outline as the icon.
+    local mask = info.maskAtlas or (info.round and ROUND or nil)
+    if mask ~= pin.maskSource then
+        if pin.maskSource then
             texture:RemoveMaskTexture(pin.mask)
             if highlight then
                 highlight:RemoveMaskTexture(pin.mask)
             end
         end
-        pin.round = round
+        if mask then
+            if not pin.mask then
+                pin.mask = pin:CreateMaskTexture()
+                pin.mask:SetAllPoints(texture)
+            end
+            if info.maskAtlas then
+                pin.mask:SetAtlas(mask, false)
+            else
+                pin.mask:SetTexture(ROUND, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+            end
+            texture:AddMaskTexture(pin.mask)
+            if highlight then
+                highlight:AddMaskTexture(pin.mask)
+            end
+        end
+        pin.maskSource = mask
     end
     -- After the art. A pin is reused for any icon, so one that turned is set back upright, and
     -- one that never turned is left alone (an item icon's trimmed edges included).
@@ -880,7 +886,8 @@ end
 ---`fn(info, held)` giving them when the tooltip shows, `held` whether to show what Shift shows
 ---(Shift, the controller interface, or a sample map's Shift Held); desaturated to gray the icon). In place of
 ---`atlas`, `texture` (a file ID or path, such as an item icon) with `trim` to cut off an item
----icon's edge. Any pin can also have `round` (drawn round), `color` ({ r, g, b } it's tinted),
+---icon's edge. Any pin can also have `round` (drawn round) or `maskAtlas` (clipped to that
+---atlas's outline), `color` ({ r, g, b } it's tinted),
 ---`alpha`, `rotation` (radians counterclockwise, for art that points a way), `ring` (the
 ---minimap's gold ring around it), `hollow` (only the ring, its art hidden), `below` (drawn under
 ---our other pins, which take the mouse where they touch it), and what a click on

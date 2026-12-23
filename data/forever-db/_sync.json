@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 394,
+ "file_count": 396,
  "files": {
   ".github/workflows/build.yml": {
    "bytes": 26523,
@@ -35,40 +35,40 @@
    "sha256": "c333db7a4c79e4c0f8073d4803a8e4abb5968b7cfd43cdb784008aeef6188877"
   },
   "COMB.md": {
-   "bytes": 51948,
-   "sha256": "a2375b0d99483b99be49c6215dd76a401d501a709b27fc0a457b80df79ad3ed2"
+   "bytes": 52762,
+   "sha256": "55efaf2c8d306391f17a393f9cb2cd2b38e827a6fdaf8979af55ac59f8da1f90"
   },
   "COVERAGE.md": {
-   "bytes": 9542,
-   "sha256": "3732306a07bbe025ea4ba847296402ceeab366d33018497d91ab7f6012939931"
+   "bytes": 9650,
+   "sha256": "ca3b525e3f17ad9b14e7d64714dd42fd5246eedb696517ecac7d267555b133e9"
   },
   "ForeverDB/ForeverDB.lua": {
-   "bytes": 3443086,
-   "sha256": "135ea604841f423a6f6e5c053aa70ad9e221d94c6c01e55af89bda14403f44b0"
+   "bytes": 3443343,
+   "sha256": "5fdd126baccf3b3eb10087bb3141f30215c08b6f7bf3c38238ad0749631d8385"
   },
   "ForeverDB/ForeverDB.toc": {
    "bytes": 699,
-   "sha256": "185175ba043ce309b67096cb8b64a7f30e2bd33e3658ead92c4318949ed166cd"
+   "sha256": "d0367d25a4574dba71129e632d6f2b06af6e8a3cdfbae8f5de5ee0ffb6a2935c"
   },
   "ForeverDB/ForeverDB_2.lua": {
-   "bytes": 3203295,
-   "sha256": "4f42e3247fd59c81f0de4ace8f5f91c13feadbb42fcf91a829e8d984abdad8c0"
+   "bytes": 3207733,
+   "sha256": "72ba42d31299399d0e03929a3c8168de04a7bd319140c29637d01e61ab744f11"
   },
   "ForeverDB/ForeverDB_3.lua": {
-   "bytes": 3332810,
-   "sha256": "7ce976ec49d0452f14f4bda884cb10b4cb6070a9f430e660a004f9721e96a671"
+   "bytes": 3340901,
+   "sha256": "e7dae07ec10232b27869230220821941981b2cbb9ffd517ad27af7a4c59df534"
   },
   "ForeverDB/ForeverDB_4.lua": {
-   "bytes": 3277617,
-   "sha256": "c5566d400654ba3ed163403791cfff7983f5cc29bb0c71a602897cbbf27ed723"
+   "bytes": 3277897,
+   "sha256": "d6b25ef2ce5b84655f6c867357106249dced5ebf6e2ac42b269b36793d55716f"
   },
   "ForeverDB/ForeverDB_5.lua": {
-   "bytes": 3345134,
-   "sha256": "b29c0cc99a91d8cb2d110e3af589d0e350bdb124e8b51d83b6cc100125eb6c40"
+   "bytes": 3395763,
+   "sha256": "dec63ff14a239540de8a3bd165549931a6e85a984ffa9f722be5aea84a843959"
   },
   "ForeverDB/ForeverDB_6.lua": {
-   "bytes": 1475944,
-   "sha256": "77bf9f2bfd657f8cb43cbfd861260a042cc1aaae906e8508e79d97d4e93b844d"
+   "bytes": 1488047,
+   "sha256": "511292916564c2f941ac2184dd4d4d1d7eea5c63e8b369af91bf2921546bf731"
   },
   "ForeverDB/ForeverDB_API.lua": {
    "bytes": 9290,
@@ -104,7 +104,7 @@
   },
   "ForeverDB_BugButton/ForeverDB_BugButton.toc": {
    "bytes": 584,
-   "sha256": "fb73c0ea569ad7220b2c8110597219f8a253fa7185359731830d8e8836ab23dd"
+   "sha256": "6d4c3409ea5863427a038313ca91fa0885890bb6ae7e7abbec5f7bb9fff2d1b2"
   },
   "ForeverDB_BugButton/Media/bug.tga": {
    "bytes": 16428,
@@ -127,68 +127,68 @@
    "sha256": "a520a0a2f43398ff80c51fa1d95665154ef864fd826537f7c64d8fc6214db83b"
   },
   "ForeverDB_Collector/DBCollector.lua": {
-   "bytes": 98877,
-   "sha256": "8cd16598294106ffa7c14ae0599c75946751f762dad8263b99ad186f6ad729aa"
+   "bytes": 98936,
+   "sha256": "f13ca276845b9b15370e11a2e3d9d6f015907ef4464f7372d30b8f93a8135a7e"
   },
   "ForeverDB_Collector/ForeverDB_Collector.toc": {
    "bytes": 642,
-   "sha256": "0e07efc157522b9d9651137312942b45f60bfb15901b05ea0204b37f358f54b5"
+   "sha256": "c48f4c64f2551c9fcaadc3405320f9ca98157a22ce6649f879ff20386fca09d8"
   },
   "ForeverDB_Collector/Sent.lua": {
    "bytes": 419,
    "sha256": "b7b465210f0f93c1bc7aff1bb0456082f606618ee18601718b2f1d3bc9208ce2"
   },
   "ForeverDB_Full/ForeverDB_Full.lua": {
-   "bytes": 3190878,
-   "sha256": "f384997fe5399967a15ddf603fa7d84dfed0a2f0e423833467772667e4d25b3f"
+   "bytes": 3192006,
+   "sha256": "ab8d064a39c4040291b0684d0cd5cc680a23dd47195eba5c38ad6a99452ecc62"
   },
   "ForeverDB_Full/ForeverDB_Full.toc": {
    "bytes": 751,
-   "sha256": "97d38d960ec9f5e1722e43fef11f77ee2f8eacd4d80f92463af17816dccdbcfb"
+   "sha256": "94e76499e7d524ba55bc090421d1e018e5d8b299fb58ae3928f3ccb7ed6495e8"
   },
   "ForeverDB_Full/ForeverDB_Full_10.lua": {
-   "bytes": 3425021,
-   "sha256": "9bc45d38bed4bd3bab6d096133895256b6ad843538d06f0ac42710865938f7be"
+   "bytes": 3408828,
+   "sha256": "c2900311895e1c48f16b67ed40f0904754dd4315baca7faa4fac74f3b8e7e213"
   },
   "ForeverDB_Full/ForeverDB_Full_11.lua": {
-   "bytes": 3220573,
-   "sha256": "a984eb9d776f19e4a1aba6d5c7d021e25e657a90450464355e1158fb74148c24"
+   "bytes": 3461717,
+   "sha256": "3083b9f1754d9b3291dac08a64ff68038dbd0678e9d4ad12c095021bd0c21290"
   },
   "ForeverDB_Full/ForeverDB_Full_12.lua": {
-   "bytes": 2040368,
-   "sha256": "b3e0a246605509263815e6b5518f74d3f300f0498a74837731d59b56ec4f0629"
+   "bytes": 2409851,
+   "sha256": "6978bc0023c7f8c123a374be22afbc28c059fb4bb0eba7a00412173203427d76"
   },
   "ForeverDB_Full/ForeverDB_Full_2.lua": {
-   "bytes": 3186032,
-   "sha256": "2b69275f17b8de45e84c6b72e40f938328d260c6c0dc836ee806306266f27c67"
+   "bytes": 3190705,
+   "sha256": "6e6d1d65e972c435a0462f7fbf343631afd764b63faf9da60b901250581583fe"
   },
   "ForeverDB_Full/ForeverDB_Full_3.lua": {
-   "bytes": 3180105,
-   "sha256": "86fd7d03aa8f3c3b714adf55947766c3321823d10ab09a4d6b167700df793096"
+   "bytes": 3180493,
+   "sha256": "cafd9922d76a80339848a26f60e91d29e30e41ceb1527ad3de8debab4dcd7ba1"
   },
   "ForeverDB_Full/ForeverDB_Full_4.lua": {
-   "bytes": 3465797,
-   "sha256": "a3d1c4b3b7579adc8786e2dd0a1c0b40cd66b5e9461a3c701053109475f652c1"
+   "bytes": 3467923,
+   "sha256": "9df6009d71a3b7283b7882741cf5b4acb49142cfaffa4ffafbe2ab19237c55b1"
   },
   "ForeverDB_Full/ForeverDB_Full_5.lua": {
-   "bytes": 3488470,
-   "sha256": "c5ef38919eb393116736be19d85be7241b0b32f472f11d02a39815cd6abd69a4"
+   "bytes": 3488583,
+   "sha256": "97a1c9760c884ee9d7d880cabf54cf13035576ca18c64a44174e9ad0ff011eb3"
   },
   "ForeverDB_Full/ForeverDB_Full_6.lua": {
-   "bytes": 3281666,
-   "sha256": "c801ccf52755837de5f52f9968a727b72161703e188f2b3f2fea10f6d679e960"
+   "bytes": 3282990,
+   "sha256": "b0ff6b1bee47986423bcd87fbbde76f0622204ef239bf131d64b721465628adc"
   },
   "ForeverDB_Full/ForeverDB_Full_7.lua": {
-   "bytes": 3215234,
-   "sha256": "d90cf5d7d2291f3bf2876688ef2362be5fc963d56f5a5b6502bdafc571896eb6"
+   "bytes": 3215556,
+   "sha256": "e33c9ee2d925c5684fa679cf178d63efc8e54da79e18ff6872d12ace233e898f"
   },
   "ForeverDB_Full/ForeverDB_Full_8.lua": {
-   "bytes": 3153321,
-   "sha256": "8dcf94e9a540a450a252070389438246c5ba8124c21082fa8263363d29d3f262"
+   "bytes": 3153332,
+   "sha256": "40e72beae5caed96c4389aa1fa4314f73633f4994ef36e0ec278da234fe767b8"
   },
   "ForeverDB_Full/ForeverDB_Full_9.lua": {
-   "bytes": 3300468,
-   "sha256": "c7d5ef9df510add0da27d7c902c99b774aab9a6057e2469d87664a27d918a454"
+   "bytes": 3305193,
+   "sha256": "99f932a04e1f94c96e401e82957d4ad2a958e3fc26c2fdc5687d83d2dd78117b"
   },
   "ForeverDB_Full/LICENSE-AllTheThings.txt": {
    "bytes": 1079,
@@ -215,56 +215,56 @@
    "sha256": "7ee3c5402cd719de230f3bbc59a6506a3b2b65981d0d793f143fa5b08f926510"
   },
   "ForeverDB_Locales/ForeverDB_Locales.lua": {
-   "bytes": 3278976,
-   "sha256": "643e1abfdf2feab896d2f1b1a271f9b39b5c5b25dbcc08d0595b328deaba831b"
+   "bytes": 3278986,
+   "sha256": "7135fa8264840fc73f64c08c9fa375a4601ac57ec5da918f9f260d7a7e96e034"
   },
   "ForeverDB_Locales/ForeverDB_Locales.toc": {
    "bytes": 734,
-   "sha256": "0273db86aeb12ab5b86b182aa160c29e4dda72a727284216c764926fd099d8be"
+   "sha256": "b2e42017995ca80c218d6a3fdced40a6c6192bdb5de114d2c3f9d239125f4812"
   },
   "ForeverDB_Locales/ForeverDB_Locales_10.lua": {
    "bytes": 5534683,
    "sha256": "6a6f855ef9f62e4616b5d798426538b6ba488bc91f3031f33ede6a28b7dd94ec"
   },
   "ForeverDB_Locales/ForeverDB_Locales_11.lua": {
-   "bytes": 6408039,
-   "sha256": "b7d974f47b26e5d5d01e4052e5f4ea638ec9ab48c3867d74b4f081500e2b2f16"
+   "bytes": 6408125,
+   "sha256": "95ec5ef77a9e35c9aa21922ac85202d58a2a54b010dfc9252c9d147c6416465a"
   },
   "ForeverDB_Locales/ForeverDB_Locales_12.lua": {
-   "bytes": 4988746,
-   "sha256": "ac585ba3566e689e2992d11b2fa19c38d0689fc09307c79fcc2c15ccb1234cea"
+   "bytes": 4988774,
+   "sha256": "d48597f0e6618adecaaddce2a008eaee49b829e1ca88f88eca6ca852c61082fa"
   },
   "ForeverDB_Locales/ForeverDB_Locales_2.lua": {
-   "bytes": 3519948,
-   "sha256": "ec1e208225eb2a9baf4fa65eedabdd8453e7c69ea743b42ce781ad7f68099d6b"
+   "bytes": 3519992,
+   "sha256": "182843a73a5a7d96ef81d51a9a5962e8e6f3d7222f14c3ace65a0860a34b7b70"
   },
   "ForeverDB_Locales/ForeverDB_Locales_3.lua": {
    "bytes": 3228052,
    "sha256": "7959675dedec234788981f7ba805294cf7162318fa01610024c98086d65caf7c"
   },
   "ForeverDB_Locales/ForeverDB_Locales_4.lua": {
-   "bytes": 3387949,
-   "sha256": "db19aa3b12dd1ebdab45909198444495374e705261bf6c0b780b6a22dafdf55e"
+   "bytes": 3388010,
+   "sha256": "1cee538061a92a6cbb28767b0e5a89d799c10a3a019449d545d049e2d0774cb2"
   },
   "ForeverDB_Locales/ForeverDB_Locales_5.lua": {
-   "bytes": 3492155,
-   "sha256": "f74f288409860f0eb726d9f13745b38da9ec35bc11ed45ad45b4c3bb41054fa6"
+   "bytes": 3492193,
+   "sha256": "cafa87ab762d1f4ef42e3ba0812d9aa2dab31edc09b6c870edee2202653db35b"
   },
   "ForeverDB_Locales/ForeverDB_Locales_6.lua": {
    "bytes": 3375919,
    "sha256": "8844d4e68090a94ef58a1f48a836f61d2410cf61787fb36989f935d513bb1f5e"
   },
   "ForeverDB_Locales/ForeverDB_Locales_7.lua": {
-   "bytes": 5313336,
-   "sha256": "8ce967905124e0f45de8eb276c289c72f63327ce5c11b1ad942110ebb1446b52"
+   "bytes": 5313402,
+   "sha256": "42b85fba0f758e7815656473bd9f60f3a997e8daf36ec130fc508745ab43cb9b"
   },
   "ForeverDB_Locales/ForeverDB_Locales_8.lua": {
-   "bytes": 3987991,
-   "sha256": "7a91d8daefe017d330d073c955be047e7d70e65f3d5546f1feb2da972034f2e9"
+   "bytes": 3988016,
+   "sha256": "e5fa0126bb40a05f0b3948a4d90150ee3957cf45f9573bf4eefc4b7a244aeccf"
   },
   "ForeverDB_Locales/ForeverDB_Locales_9.lua": {
-   "bytes": 3946903,
-   "sha256": "379889537f46a28ca0064a5c152acc1c9d92932110347e6549d56ffeee0ea0ef"
+   "bytes": 3946923,
+   "sha256": "c53091f0c8c9d47aac67bfc56133ae75f518dbac915faf1ee679735264320f42"
   },
   "ForeverDB_Locales/LICENSE-AllTheThings.txt": {
    "bytes": 1079,
@@ -307,24 +307,24 @@
    "sha256": "586a9081a494deb4704af4505fba1adcb0222c9b89bd4246915919fcb719ee5b"
   },
   "README.md": {
-   "bytes": 55782,
-   "sha256": "dc97f052f53e1746c6199d8e2f0e89b6c0dc2f655e1581a3481691f41636a79b"
+   "bytes": 56417,
+   "sha256": "80eb8bf421106faf1ec6f72d9f8eb50eec777f2321441245966955f61721547b"
   },
   "REPORT.md": {
    "bytes": 18651,
-   "sha256": "4d37125336d32d819d6c6c779ec496f17b9441f7bbcc804bf4a83ec88b06cbd1"
+   "sha256": "2c5a0b3427ee14686aa56bd089d3c1b58da780443107e0a8ffdcfd409bd49c68"
   },
   "TRUST.md": {
    "bytes": 4960,
-   "sha256": "d6687d7b1ef608d151d64f46d9000d620aa9caffa94b15454e520dcfc37348c2"
+   "sha256": "6246e0753cd100b99d06072cd1b51a5d6b72460e33c6112cda7a2aeca6a5ae8f"
   },
   "collected/README.md": {
    "bytes": 177,
    "sha256": "ba59f53e20f6fd7709b83e32a65844d04cc32ab0cd070e88517de2cebedd2f4d"
   },
   "comb.json": {
-   "bytes": 1653195,
-   "sha256": "b50a59d820e8828c06a567cda03b1965e108dc6066dd7ae25dcfdacc9a49c0b0"
+   "bytes": 1790600,
+   "sha256": "766a91e2770d855cca0bab046f35d3061c8c4f845867b2e501215753c48ed443"
   },
   "combed/dbc-relay-5dmfb49rvidg.DBCollectorData.json": {
    "bytes": 568,
@@ -363,28 +363,28 @@
    "sha256": "bfa10118a91b19a7d139e93256f7804e7df62bee3c24ec9e196cd0119bad591c"
   },
   "combed/dbc-u3f88c0b30b7fxhojych-e1.DBCollectorData.json": {
-   "bytes": 282,
-   "sha256": "68fab73876a0cb156bddce0ff76d02dccabd525c8fa196a17f6802e7994c9e4f"
+   "bytes": 5648,
+   "sha256": "d5f8bb993814cee199c3804ca519d16c2b8b2dfbc632238a3fa5ee5c98eab845"
   },
   "combed/dbc-u4d75d9779c1bxh0otkm-e1.DBCollectorData.json": {
-   "bytes": 92392,
-   "sha256": "4fa8a7246c7d2f403b91af0551d910f3fa662731343441b78afc7a880b9fc612"
+   "bytes": 104003,
+   "sha256": "53e6408cc69140c853d48d7192cd9e70af3643c570634c5f2b1c6c28ba7c4029"
   },
   "combed/dbc-u4f815cc1a4b6xhjt8yf-e1.DBCollectorData.json": {
-   "bytes": 53978,
-   "sha256": "cb587ef405b83b70072ee92bbe47d0b887e9eea133107f5c071aa1bfb4da68dc"
+   "bytes": 57613,
+   "sha256": "f2d3515ced8e44a53f55354063ce6df366d0bc9feb01421e73ae4b01d600a855"
   },
   "combed/dbc-u526e7d695fadxkzlo9t-e1.DBCollectorData.json": {
-   "bytes": 126205,
-   "sha256": "aefd38abb877d1b50f28733f52bd91f620358b560fcfd154ea3c91adb18b5c99"
+   "bytes": 131979,
+   "sha256": "a2ad20909414b0968f600492a8b464c878bc5441b4e7935d7ad302963fb9ccb7"
   },
   "combed/dbc-u61d6b1f8015ax8aqh3k-e1.DBCollectorData.json": {
    "bytes": 30983,
    "sha256": "fdba6b7bb2cb414dbc33e6212e303a8141a50c875fdb311747e9872da5eaffa8"
   },
   "combed/dbc-u673856c8f840xup6euf-e1.DBCollectorData.json": {
-   "bytes": 98833,
-   "sha256": "31cb0f6bb87b8b73dd8ff180bc3633d674875bda4c5052f84eec1d469bfae993"
+   "bytes": 106650,
+   "sha256": "e83ed59ad0dcc4446a82d2a923de5c718acd4f22296ebf09f0cca28acb345985"
   },
   "combed/dbc-u6dc422ef42baxwfb8tw-e1.DBCollectorData.json": {
    "bytes": 6015,
@@ -483,28 +483,28 @@
    "sha256": "86796d2ead19f5458e8ffd1beae466fdc88471787b00687075bdadccf425f2c1"
   },
   "combed/dbc-u6f984c61879dx6f4kza-e1.DBCollectorData.json": {
-   "bytes": 45629,
-   "sha256": "1d1794d07f4625591e133d4e684011dbc381cea37eb6190dd47dc10b68854552"
+   "bytes": 45647,
+   "sha256": "f4d1793a456add785d786cd8f2eaf78b36fa36d91add4a213a938af62e364b57"
   },
   "combed/dbc-u84d7aaace3bexjsexlj-e1.DBCollectorData.json": {
-   "bytes": 177750,
-   "sha256": "66521b57fd58742c5a9a01cae024c87ca989942fc5c2c3857ab25fe7d103e24c"
+   "bytes": 188005,
+   "sha256": "d3dff10e5a47c2ca3c0ff07b348863dd9d073769126420a69187974a1fc43903"
   },
   "combed/dbc-u8c967cb1ffe0xttttg2-e1.DBCollectorData.json": {
-   "bytes": 19964,
-   "sha256": "b8a8ed8abb602a9ec7549a48c6064f54bde6646a3a41d657a24f7bdaca90d548"
+   "bytes": 22043,
+   "sha256": "21814d2921926d66671022d4afdc0b9c829f4bc25ad3fe392b461cc8f18b8d60"
   },
   "combed/dbc-u93a104862ccexlvurli-e1.DBCollectorData.json": {
-   "bytes": 135295,
-   "sha256": "9cd86fcc5db86a64b94814d3b9e0cb706f8ec64fc8bd31a3781ae7bddebdf62e"
+   "bytes": 143133,
+   "sha256": "11939ac095fa9b4c92942b3aad9b9d78eb9302df4a88027f30442af87fbb8895"
   },
   "combed/dbc-u93a104862ccexp1rn1v-e1.DBCollectorData.json": {
-   "bytes": 36027,
-   "sha256": "1d273abe3f64d448ac681b8bc65813270e29c55e457b17a7aa3eec56eaf61e99"
+   "bytes": 38169,
+   "sha256": "c7fd9c00c204ad29255c9b613f47d8f6efefc29cbc573d05a500fa9304a31a02"
   },
   "combed/dbc-u9d49447a6009x6dbsmk-e1.DBCollectorData.json": {
-   "bytes": 69590,
-   "sha256": "9a043cfcb437d6131e70e0e2b97220bcab0ac4f1d8502834c8ce2db7f49ba27f"
+   "bytes": 69608,
+   "sha256": "dfa123595cb0f29b59f9f2cd19953f61c5df74263c364397c5cc44750a1748c1"
   },
   "combed/dbc-ua33bbe570418xqmtcxw-e1.DBCollectorData.json": {
    "bytes": 55714,
@@ -524,7 +524,7 @@
   },
   "combed/dbc-ud6ffba990f0bxon8qyz-e1.DBCollectorData.json": {
    "bytes": 35574,
-   "sha256": "cc6722f2239107ac8f8f646b6295020760c55dd30b186fe17ab8ff064e0435a9"
+   "sha256": "f975696d6a7d7a95ea5987feb234d6d173d3ea37789c4b5b2d0c3d3e8e314066"
   },
   "combed/dbc-udee98454002dxa6ptna-e1.DBCollectorData.json": {
    "bytes": 30055,
@@ -571,8 +571,12 @@
    "sha256": "32b4c1c35af8e3118195dc66501fae4a4dd6f25e468fa9ac07d01c34080ec697"
   },
   "combed/dbc-uf32e8563464fxzjf7bq-e1.DBCollectorData.json": {
-   "bytes": 70667,
-   "sha256": "82a3f7095f69f7a005fa652842280fc530c43ca701ab60f338b15ea2cac17d20"
+   "bytes": 87121,
+   "sha256": "72b98a3f150745bd9edab192bf19aee83bc3097e7edbaa0f2d580add1f26e067"
+  },
+  "combed/dbc-ufd99585026eexpta4z5-e1.DBCollectorData.json": {
+   "bytes": 2504,
+   "sha256": "b2642716e8d026d6a397afdffff724aed9130459a3eea7a91ed88bfa92a8e1df"
   },
   "combed/qrec-16d32a1151c7-relay-gy0hud.QuesticusCollect.json": {
    "bytes": 865,
@@ -587,8 +591,8 @@
    "sha256": "bb0bf78f674b75089ba13ae0be21bd456c62f0b5115b60c0a0f2095e8f18881b"
   },
   "fixes.json": {
-   "bytes": 10389,
-   "sha256": "852944ae5ab54bdde1705028415dfaa6c995459e3282916df39242f62e3e647d"
+   "bytes": 11215,
+   "sha256": "305feadb42f0fde047c5dff017a4b47e7e431943b896c9cd9f712944525262ac"
   },
   "incoming/dbc-relay-5dmfb49rvidg.DBCollectorData.json": {
    "bytes": 2184,
@@ -631,28 +635,28 @@
    "sha256": "86782746865b911a6f2fdb901f1d53d5f42a01c47fc06bbcd3f3c870126c6251"
   },
   "incoming/dbc-u3f88c0b30b7fxhojych-e1.DBCollectorData.json": {
-   "bytes": 311,
-   "sha256": "fd68e7253f69389c9182fbeb47439be767e8161e961443a4f6831ec6dccdc047"
+   "bytes": 5839,
+   "sha256": "17204a1553fd633a53114442f98346fe70967f27e8e9b0e9ee73be6f6f895fa2"
   },
   "incoming/dbc-u4d75d9779c1bxh0otkm-e1.DBCollectorData.json": {
-   "bytes": 104153,
-   "sha256": "6eecf06dd6a8104e0e8dde89fd5bc987bd5f789b1d5c63b95f6b769fee5c49df"
+   "bytes": 110855,
+   "sha256": "d06c96f79104ff206c43c1f1fbf75a8532561bbec3cd6fa3824623d02ba21b9a"
   },
   "incoming/dbc-u4f815cc1a4b6xhjt8yf-e1.DBCollectorData.json": {
-   "bytes": 58113,
-   "sha256": "e09a47b51ea3fbb7354d65785ab2fb3c85903414a9e404a9958a1ef6195eaf00"
+   "bytes": 62058,
+   "sha256": "9b46d6a2f8cedd2c4c885a8ceeb254c5fbf8279573c87bcd1dd31931aee0e33e"
   },
   "incoming/dbc-u526e7d695fadxkzlo9t-e1.DBCollectorData.json": {
-   "bytes": 164954,
-   "sha256": "1838f2cfad3952ffb4c78684059dde08d792d7d19ba641e3a85a6ab3e55147e4"
+   "bytes": 171209,
+   "sha256": "c5ffeb48ee8d203813d670d210b0ef8ddc91d0119380199209b05e63290cd94a"
   },
   "incoming/dbc-u61d6b1f8015ax8aqh3k-e1.DBCollectorData.json": {
    "bytes": 31668,
    "sha256": "6275adcf7ecaf6c05d94e24039f662d1d1fc61e924b35a7af17662258b370747"
   },
   "incoming/dbc-u673856c8f840xup6euf-e1.DBCollectorData.json": {
-   "bytes": 138300,
-   "sha256": "d7e73b83138c36b0131c98eaf2684c0c6bd1e8437a2f661dc21ddeab8b0f28ce"
+   "bytes": 148745,
+   "sha256": "d9107b64e42d538378e50ca2e7e7e441040e6bfb15299ecbaf09ab75a21368b5"
   },
   "incoming/dbc-u6dc422ef42baxwfb8tw-e1.DBCollectorData.json": {
    "bytes": 6167,
@@ -767,20 +771,20 @@
    "sha256": "64033a39ed3f80beaeb060c7e7454e4fe192841040e087a524787583077c34ae"
   },
   "incoming/dbc-u84d7aaace3bexjsexlj-e1.DBCollectorData.json": {
-   "bytes": 221428,
-   "sha256": "e9191eb48980892fedb49a622137798e7bdd8e2cd89d28f7b489334cedf809ea"
+   "bytes": 230377,
+   "sha256": "054fe21a0348131b7d7f6d4d95aa4d6cfd11441516e83722afa6c8a80f957d4e"
   },
   "incoming/dbc-u8c967cb1ffe0xttttg2-e1.DBCollectorData.json": {
-   "bytes": 93274,
-   "sha256": "8e2e5c10ba1847eaf3dd86e93c20f092a0760545341b22535e1c4dcc594f9f2e"
+   "bytes": 99571,
+   "sha256": "990eca8085a6427dd19d93c09bfa1cff7f48df22d94e253f8a336e524fa8e68f"
   },
   "incoming/dbc-u93a104862ccexlvurli-e1.DBCollectorData.json": {
-   "bytes": 186751,
-   "sha256": "cbb27775714c7ef324f7e0a09776f755b2aaba5c7f61c9a1c91e36ef6d6e07e4"
+   "bytes": 193615,
+   "sha256": "5d830479a804538feb9447445f416c828371adedd56785b2ed8130176247a43e"
   },
   "incoming/dbc-u93a104862ccexp1rn1v-e1.DBCollectorData.json": {
-   "bytes": 36061,
-   "sha256": "ddd608b26c899f9a352a9ac34f3562bd058f4dab70e5d9162cd241de841e62d1"
+   "bytes": 38203,
+   "sha256": "1355bd0d7e43852dfb845c17e41b5cb5424590474fae9b4dbe6905a54a9283d4"
   },
   "incoming/dbc-u9d49447a6009x6dbsmk-e1.DBCollectorData.json": {
    "bytes": 152323,
@@ -803,8 +807,8 @@
    "sha256": "124b845b8e72ab9b75cc50afff1763c3163638467ff6fcec877e6669e4fcce79"
   },
   "incoming/dbc-ud6ffba990f0bxon8qyz-e1.DBCollectorData.json": {
-   "bytes": 87131,
-   "sha256": "a7e90511d40519ea5d4ba8d664c659503d476572dd7af3f82bf5071efe82c68e"
+   "bytes": 87219,
+   "sha256": "1c3984e3f75c584b646f459a40ae72791f616534acad3d379982e1837b31a44c"
   },
   "incoming/dbc-udee98454002dxa6ptna-e1.DBCollectorData.json": {
    "bytes": 31991,
@@ -871,8 +875,12 @@
    "sha256": "e99fa66519b33ffc1c0222a48e07f126cded3d41fb564d9b4920e866db3a35c7"
   },
   "incoming/dbc-uf32e8563464fxzjf7bq-e1.DBCollectorData.json": {
-   "bytes": 215038,
-   "sha256": "e09d5eca6f1dca0eb55fb93d5d74b83b2a26eabc7290646f394c5fcf917b16d2"
+   "bytes": 253608,
+   "sha256": "61c9768fcdce67cb41b18484ab1eb9ad1c956c2fe043fcb1021762215d62c210"
+  },
+  "incoming/dbc-ufd99585026eexpta4z5-e1.DBCollectorData.json": {
+   "bytes": 2586,
+   "sha256": "9d78a4948d6ba95c4dc5b49944396a27dcbd906431da637abf08ea84c9fc9f93"
   },
   "incoming/qrec-16d32a1151c7-relay-gy0hud.QuesticusCollect.json": {
    "bytes": 876,
@@ -891,8 +899,8 @@
    "sha256": "f59e987eb260fbcd96c1c18516b5273f50ea627c7165036d5f689a46c1a17d56"
   },
   "manifest.json": {
-   "bytes": 5636,
-   "sha256": "f710a56bc3d344a40f43f45c9c6543f660ff8648bbffc6e6442ebf59a5372f74"
+   "bytes": 5652,
+   "sha256": "52e04b1ba934386213ed37d191c26dbb35c6596c0e8ec3b022d5bfc6a0addc84"
   },
   "recorded/qrec-0de876f5e912.QuesticusCollect.json": {
    "bytes": 7120,
@@ -955,8 +963,8 @@
    "sha256": "3eaefa0e79b31b38db3e5e4baaf2c29f979a0756f8be35b5ed0d2a85365ce39c"
   },
   "slices/forever.json": {
-   "bytes": 1303,
-   "sha256": "e78bd32c678db116397b122e1e0e5913ef48fe640d19bf8740a30549cca6d119"
+   "bytes": 1312,
+   "sha256": "91f9c44262e107ba57cefee8de92154229a051a0f7cf3f57b7e389297b973692"
   },
   "slices/forever.toc": {
    "bytes": 588,
@@ -1095,8 +1103,8 @@
    "sha256": "671992ebcedf729ba5e69bbef96c6f6b49b99f2bee2c5d618abd1dbff44482a0"
   },
   "tests/collector_test.lua": {
-   "bytes": 37139,
-   "sha256": "83aaf8690ce4eb76b72418ba5613d52b31936ede31f1199e6e327e0961aadd4f"
+   "bytes": 37380,
+   "sha256": "a4e6638d8ee6ccac61a1c6f6345b0b175664ec9f927159cc72ea416c4d74cf58"
   },
   "tests/collector_two_test.lua": {
    "bytes": 7929,
@@ -1371,8 +1379,8 @@
    "sha256": "8948819e6cad4416e89d87221c5feb12dca73aa86e57e622bb6c5530a63f4f5d"
   },
   "tests/run_tests.py": {
-   "bytes": 103989,
-   "sha256": "5febb0a753b38535d15295b84c65d80018662e925c9407e34b4b574747a43ae9"
+   "bytes": 108270,
+   "sha256": "89fa12a81b22e7cfcc30596fbae7b861a87e21e253a23defa32d968141d7558a"
   },
   "tests/vm_mini.sql": {
    "bytes": 1156,
@@ -1391,20 +1399,20 @@
    "sha256": "152fd3ca487ba089bf9744b31b06ed529acf53714ad40f402d9608a9aec32149"
   },
   "tools/build.py": {
-   "bytes": 136086,
-   "sha256": "2f358a497123ba85a7f027c3820107875e104ba477ab1dc0a00c2113f8fda52a"
+   "bytes": 138720,
+   "sha256": "ea7b79068dc84d094d7ec4c1af7249ac01602171bfc1d30ba1731d5dd23114f6"
   },
   "tools/comb.py": {
-   "bytes": 45755,
-   "sha256": "7bf5adfa1b3416f70c418d879f4bad62e84fcbd9cd7f5b33eabf03ff78683bd1"
+   "bytes": 45999,
+   "sha256": "19f2a2ffe3560740f2ca757d1fc97f14af788075354b150c8c3bb46686e3afb1"
   },
   "tools/economy.py": {
    "bytes": 24936,
    "sha256": "b6a05baaa35f7862aaf1f6ba266ba5e11995cc2c2dc161fe951230d163012727"
   },
   "tools/features.py": {
-   "bytes": 30467,
-   "sha256": "7d674ad797ef4e254bc0532ec0b55ffb4ea68401eae1c4899b9fe062f12dd972"
+   "bytes": 33185,
+   "sha256": "6b7e8d9f2188a4cf29c9951fbc699ac2a95cc42a6ee1632843163f6480a8f7dd"
   },
   "tools/fetch_uploads.py": {
    "bytes": 4811,
@@ -1579,12 +1587,12 @@
    "sha256": "7ce3c4254cadc23c925c41be891901ef64514b06b14745adc8b4a54da4035f07"
   }
  },
- "last_changed_utc": "2026-12-22T19:56:44Z",
+ "last_changed_utc": "2026-12-23T15:58:20Z",
  "source": "https://github.com/foreverfraddons/forever-db",
- "total_bytes": 114997536,
+ "total_bytes": 116006828,
  "upstream_commit": {
-  "date": "2026-12-22T15:02:28Z",
-  "message": "ForeverDB 2026.12.22.302 (data 0c26da723291724e)",
-  "sha": "c739c0abd6a98f0e31c386e0c980b3390ca6abd8"
+  "date": "2026-12-23T15:03:32Z",
+  "message": "ForeverDB 2026.12.23.309 (data cecf32c6daa4d6fd)",
+  "sha": "e1cf13b2539c1a78395fc2296cdc209eaaac18bd"
  }
 }

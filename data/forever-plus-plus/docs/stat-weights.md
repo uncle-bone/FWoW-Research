@@ -4,6 +4,19 @@ The default weights Upgrade Arrows judges gear by, for all 27 talent trees and t
 
 These are Forever++'s own numbers, worked out from Classic 1.x mechanics and Forever's own conversions. No other addon's weight table was used. Only the defaults change: weights a player set or imported are saved apart and stay as they are.
 
+## Compare several builds
+
+Open `/fpp weights` and pick the tree you want to start from. Under **Manage**, choose **New Profile** for that tree's defaults or **Duplicate** to copy the displayed weights. Give the profile a name. You can edit the weights or import a Pawn string into the selected profile. Export shares its weights without your equipment or tracking history.
+
+Choose **Manage** and **Compare this profile** to add its results alongside the current tree. Named profiles belong to this character and start off. Choosing one to edit leaves the others active. The gear dropdown sets the comparison for the selected profile.
+
+- **Equipped gear** follows what you wear.
+- **Best gear worn** remembers the highest scoring pieces worn while tracking that profile, including both rings and trinkets. Weapons and off-hand items are kept as a pair. Temporary swaps by Mount Speed Gear and Fishing Mode leave the original pieces in the comparison. Use **Manage** and **Reset best gear** to start over, for example after changing your weights.
+- **A saved equipment set** follows its Equipment Manager ID through renames. Ignored slots use equipped gear. An unavailable item, including a bank item away from the bank or a copy with an uncertain suffix, pauses comparisons for the slots it affects. Selecting a set here never equips it.
+- Against a two-hander in a set or the best gear, a one-hander or off-hand is judged alone, not paired with another item. It's marked only when it wins by itself, and never as a downgrade.
+
+An icon shows the largest upgrade across the active profiles, including on Baganator buttons when Bag Addons is on. With multiple profiles, tooltip comparisons have a line per profile that crosses the upgrade threshold. Show Downgrades adds negative comparisons. The public API and Pawn stand-in still compare the current tree with equipped gear.
+
 ## What a weight means
 
 - A weight is what one point of a stat is worth, or 1% of a chance stat (hit, crit, haste, expertise, dodge, parry, block). An item's score is its stats times the weights, added up.

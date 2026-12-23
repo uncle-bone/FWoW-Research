@@ -33,6 +33,8 @@ local module = ns.modules.ItemTooltips:NewPart({
     questsDone = true, -- name the quests already done
 })
 
+module.notice = QuestieDB.PermissionNotice()
+
 module:AddOptions({
     {
         key = "questLines", name = L.ITEMQUESTS_LINES, description = L.ITEMQUESTS_LINES_DESC,

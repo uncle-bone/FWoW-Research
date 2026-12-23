@@ -27,9 +27,8 @@
 --
 -- Within a group, recipes go by form, then strongest first: the sum of their amounts, then their
 -- duration (SpellMisc DurationIndex -> SpellDuration), then the recipe spell. One recipe OUTCLASSES
--- another of its kind when each of its amounts and its duration is at least the other's and one is
--- more: a stronger rank. One that's stronger but shorter (Elixir of Fortitude's 200 health for 30
--- minutes, Lesser Fortitude's 120 for an hour) outclasses nothing.
+-- another of its kind when it lasts at least as long, gives at least as much of every effect,
+-- and gives more of at least one effect.
 local CSV = require("csv")
 local Lua = require("luaout")
 
@@ -333,7 +332,7 @@ end
 -- more of one amount. Lasting longer alone isn't enough: Living Action Potion's 5 seconds read the
 -- same as Free Action Potion's 30 but for the time, and it does what its effects don't say (its
 -- description in the Spell table: it also frees you of what already holds you).
-local function outclasses(a, b)
+function M.Outclasses(a, b)
     local more = false
     if a.duration < b.duration then
         return false
@@ -392,7 +391,7 @@ function M.Groups(t)
                 lowest = math.min(lowest, a.spell)
                 a.by = {}
                 for _, b in ipairs(recipes) do
-                    if b.form == a.form and b.key == a.key and outclasses(b, a) then
+                    if b.form == a.form and b.key == a.key and M.Outclasses(b, a) then
                         a.by[#a.by + 1] = b.spell
                     end
                 end

@@ -65,13 +65,11 @@ local layer = MinimapPins.NewLayer(module, {
         if not list then
             return
         end
-        local shown = internal.ShownOnMinimap
         for _, node in pairs(list) do
-            if shown(node) then
-                add(node, node.x, node.y)
-            end
+            add(node, node.x, node.y)
         end
     end,
+    shown = internal.ShownOnMinimap,
     prepare = function()
         local db = module.db
         nearby, nearYards, edge = db.nearby, db.nearYards, db.minimapEdge

@@ -82,6 +82,15 @@ ns.Data.smartBuffStronger = {
     [21849] = "Gift of the Wild",
 }
 
+-- Your other buffs of a group above, which Smart Buff never casts but which one it does cast would
+-- replace (Classic's IDs, first rank): Mage Armor, and a Paladin's Blessings of Protection,
+-- Freedom, and Sacrifice, then Salvation, Light, and Sanctuary with their Greater versions. Whether
+-- Forever has the last three isn't proven; a name the client doesn't know is passed over.
+ns.Data.smartBuffGroupOnly = {
+    MAGE = { armor = { 6117 } },
+    PALADIN = { blessing = { 1022, 1044, 6940, 1038, 25895, 19977, 25890, 20911, 25899 } },
+}
+
 -- The spells that bring back a class pet, for Smart Buff's Summon Your Pet (Classic's IDs, in the
 -- wowf client's SpellName table, build 1.60.1.71139; SpellReagents gives Summon Voidwalker,
 -- Succubus, and Felhunter one Soul Shard, item 6265, and the Imp none). Forever's Hunter has one

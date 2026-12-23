@@ -1,9 +1,8 @@
 -- Item Marks' Upgrade Arrows (a module of its own, UpgradeArrows, up to 1.10.0): Blizzard's green
--- arrow on gear that beats what you wear, judged by stat weights for your class and talent tree
--- (UpgradeWeights.lua), in your bags and bank, at merchants, on loot and loot rolls, on quest
--- reward choices, and in the auction house, each with its own checkbox, and the arrow with the
--- percentage to the right of the item's name in its tooltip. UpgradePage.lua is its stat weights
--- page.
+-- arrow on gear that beats what you wear or track, judged by stat weights for your talent tree
+-- and enabled profiles (UpgradeWeights.lua, UpgradeProfiles.lua). Marks in bags and bank, at
+-- merchants, on loot and loot rolls, quest rewards and auctions share the same comparisons.
+-- Tooltips show the percentages. UpgradePage.lua is the stat weights page.
 --
 -- An item's score is its stats (Lib/ItemStats.lua) times the profile's weights; what it would
 -- replace comes from the client's own item comparison (Lib/Equipment.lua), so a ring is judged
@@ -70,9 +69,10 @@ local module = ns.modules.ItemMarks:NewPart({
     -- made for. The second talent set's pick is under "CLASS:2" (treeKey), so each set keeps
     -- its own and switching talents switches the weights.
     trees = {},
+    gearProfiles = {}, -- per character: named scales and each tree's comparison gear
 })
 module.presets = { developer = { enabled = true } }
-module.perCharacter = { trees = true }
+module.perCharacter = { trees = true, gearProfiles = true }
 module.internal = {}
 local internal = module.internal
 
@@ -213,6 +213,33 @@ module:AddOptions(ns.Options({
 }))
 
 local profile -- from internal.Profile (Weights.lua), with `guess` added
+local active = {} -- primary first, then enabled named profiles
+local waiting = {} -- itemID -> true while the game has no data for it yet
+local gearWaiting = {} -- only these loads require rereading the comparison gear
+local gearPending, profilesPending
+
+local function readComparisons()
+    gearPending = nil
+    wipe(gearWaiting)
+    local sets = {}
+    local first
+    for _, scale in ipairs(active) do
+        local id = scale.compare
+        if type(id) == "number" then
+            if first and first ~= id then
+                sets.scan = {}
+                break
+            end
+            first = id
+        end
+    end
+    for _, scale in ipairs(active) do
+        if scale.compare then
+            internal.ReadGear(scale, gearWaiting, sets)
+            wipe(scale.results)
+        end
+    end
+end
 
 -- Gray rows in Settings: that the arrows are an estimate, and whose weights judge gear while
 -- Compatible Addons' Forever Leveling BiS is on. Another addon's arrows on the same items (the
@@ -334,6 +361,9 @@ local function updateProfile()
     if theirs then
         profile.weights, profile.levelingBiS = theirs, true
     end
+    active = internal.ActiveProfiles(profile)
+    profilesPending = nil
+    readComparisons()
     -- Tank Damage's row shows only with a tank's own weights.
     if internal.TankWeights() ~= wasTank and ns.RefreshSetting then
         ns.RefreshSetting(module.name)
@@ -364,8 +394,7 @@ end
 
 -- link -> compute's result ({ upgrade, downgrade, percent, score, rival, later, partner, hand }),
 -- or false for an item that's no upgrade candidate
-local results = {}
-local waiting = {} -- itemID -> true while the game has no data for it yet
+local liveResults = {} -- v1 always compares against worn gear
 
 -- The scoring's own row on the Profiler page.
 local Profiler = ns.Profiler
@@ -375,10 +404,6 @@ local PART_SCORE = Profiler.Part(module, L.UPGRADEARROWS_PART_SCORE)
 local HAND_SLOTS = { INVTYPE_WEAPON = true, INVTYPE_WEAPONMAINHAND = true, INVTYPE_WEAPONOFFHAND = true,
     INVTYPE_SHIELD = true, INVTYPE_HOLDABLE = true }
 
-local function scoreOf(info)
-    return ItemStats.Score(ItemStats.Slotted(info.stats, info.slot), profile.weights)
-end
-
 -- The heaviest armor type the character can wear (Equipment.HeaviestArmor), read at enable and
 -- again when their spells change, for Only My Armor Type.
 local heaviestArmor
@@ -387,7 +412,7 @@ local heaviestArmor
 -- option is off, the weights don't price that hit, or the hit has never been read. The hit is read
 -- each time scores are worked out, and the last one read stands in while it's secret (in combat).
 local lastHit = {} -- kind -> the hit last read
-local function hitContext()
+local function hitContext(scale, live)
     if not module.db.upgradeHitCap then
         return nil
     end
@@ -395,13 +420,18 @@ local function hitContext()
     -- How the profile fights, not the form a Druid is in now: Bear or Feral (tab 2) in melee.
     local style = ns.Units.WeaponStyle(class, nil)
     if class == "DRUID" then
-        style = (profile.bear or profile.index == 2) and "melee" or nil
+        style = (scale.bear or scale.index == 2) and "melee" or nil
     end
     local caps = ns.HitCap.Caps(class).boss
-    local kinds = ns.HitCap.Kinds(class, style, profile.index, ns.IsTrue(IsDualWielding()))
+    local dual = ns.IsTrue(IsDualWielding())
+    if not live and scale.gear then
+        local off = scale.gear[17] and ItemStats.Get(scale.gear[17])
+        dual = off and (off.slot == "INVTYPE_WEAPON" or off.slot == "INVTYPE_WEAPONOFFHAND") or false
+    end
+    local kinds = ns.HitCap.Kinds(class, style, scale.index, dual)
     local kind = ns.HitCap.ScoreKind(kinds, caps)
     local key = kind and ns.HitCap.STAT[kind]
-    local weight = key and profile.weights[key]
+    local weight = key and scale.weights[key]
     if not (weight and weight > 0) then
         return nil
     end
@@ -410,6 +440,10 @@ local function hitContext()
         lastHit[kind] = hit
     end
     hit = hit or lastHit[kind]
+    if hit and not live and scale.gear then
+        local delta = internal.GearHit(scale, key, gearWaiting)
+        hit = delta and hit + delta
+    end
     return hit and { key = key, cap = caps[kind], hit = hit, weight = weight } or nil
 end
 
@@ -417,7 +451,7 @@ end
 -- cached (noted in `waiting`). False for something that can't be an upgrade: not gear, can't be
 -- used, worn already, or (Only My Armor Type) armor lighter than the character's heaviest. Such
 -- armor is left out everywhere the arrows go, the tooltip and the quest rewards too.
-local function compute(link)
+local function compute(link, scale, live)
     local info, itemID = ItemStats.Get(link)
     if not info then
         if itemID then
@@ -430,13 +464,30 @@ local function compute(link)
         or module.db.upgradeTools and ns.Professions.IsTool(info.id, info.classID, info.subclassID)
         or module.db.upgradeArmorType
             and Equipment.IsLighterArmor(info.slot, info.classID, info.subclassID, heaviestArmor)
-        or Equipment.IsWorn(link) then
+        or (live or not scale.compare) and Equipment.IsWorn(link) then
         return false
     end
-    local score = scoreOf(info)
+    local score = internal.Score(scale, info)
     -- How the weights fight decides which hand a hand item may take: a Protection Warrior's
     -- one-hander is the main hand's, never the shield's.
-    local alternatives, partners = Equipment.Rivals(link, info.slot, Equipment.HandStyle(profile.weights))
+    local alternatives, partners
+    local style = Equipment.HandStyle(scale.weights)
+    if live or not scale.compare then
+        alternatives, partners = Equipment.Rivals(link, info.slot, style)
+    else
+        local gear = scale.gear
+        if not gear or not Equipment.GearReady(info.slot, scale.missing) then
+            return nil
+        end
+        -- A ring already in this set mustn't compete with the other, weaker ring.
+        local key = Equipment.ItemKey(link)
+        for _, slot in ipairs(Equipment.Slots(info.slot)) do
+            if key and key == Equipment.ItemKey(gear[slot]) then
+                return false
+            end
+        end
+        alternatives = Equipment.RuleRivals(info.slot, function(slot) return gear[slot] end, style)
+    end
     if #alternatives == 0 then
         return false -- nothing it may replace: a two-hander for weapon and shield
     end
@@ -451,7 +502,7 @@ local function compute(link)
             end
             return nil
         end
-        local value = scoreOf(partnerInfo)
+        local value = internal.Score(scale, partnerInfo)
         if not partnerScore or value > partnerScore then
             partner, partnerScore = partnerLink, value
         end
@@ -459,7 +510,7 @@ local function compute(link)
     score = score + (partnerScore or 0)
     -- Hit Cap: the hit the item brings, with its partner's, counts only as far as the cap leaves
     -- room above the hit worn without what it replaces; the same for what it replaces.
-    local hit = hitContext()
+    local hit = hitContext(scale, live)
     local itemHit = 0
     if hit then
         itemHit = info.stats[hit.key] or 0
@@ -483,7 +534,7 @@ local function compute(link)
                 end
                 return nil
             end
-            sum = sum + scoreOf(wornInfo)
+            sum = sum + internal.Score(scale, wornInfo)
             wornHit = wornHit + (hit and wornInfo.stats[hit.key] or 0)
         end
         local mine = full
@@ -502,6 +553,14 @@ local function compute(link)
     -- A downgrade is worse by more than the threshold too; nothing is a downgrade against an
     -- empty slot.
     local downgrade = not upgrade and percent ~= nil and percent < -threshold
+    -- A saved set or the best gear worn has no partner for the other hand, so one hand item that
+    -- loses to its two-hander alone may still win as a pair: that says nothing either way.
+    if not upgrade and not live and scale.compare and HAND_SLOTS[info.slot] then
+        local main = scale.gear[16] and ItemStats.Get(scale.gear[16])
+        if main and main.slot == "INVTYPE_2HWEAPON" then
+            return false
+        end
+    end
     -- The level it's usable at, for gear judged ahead (Higher Level Gear) that the character
     -- can't wear yet. Scores are forgotten at a level-up, so this never goes stale.
     local level = UnitLevel("player")
@@ -516,13 +575,14 @@ local function grayed(result)
 end
 
 -- An item's result, kept per link until something it depends on changes.
-local function evaluate(link)
-    if not (link and profile) then
+local function evaluate(link, scale, live)
+    if not (link and scale) then
         return nil
     end
+    local results = live and scale.compare and liveResults or scale.results
     local result = results[link]
     if result == nil then
-        result = Profiler.Call(PART_SCORE, compute, link)
+        result = Profiler.Call(PART_SCORE, compute, link, scale, live)
         if result ~= nil then
             results[link] = result
         end
@@ -530,18 +590,40 @@ local function evaluate(link)
     return result
 end
 
--- An item's result when it gets a mark: an upgrade, or a downgrade while Show Downgrades is on.
--- Else false.
-local function markOf(link)
-    local result = link and evaluate(link)
-    if result and (result.upgrade or (result.downgrade and module.db.upgradeDowngrades)) then
-        return result
+---The strongest upgrade across profiles. A red arrow requires agreement across profiles.
+---@param link string?
+---@param scales table[]
+---@return table|false|nil
+function internal.BestMark(link, scales)
+    local best, down, pending, neutral
+    for _, scale in ipairs(scales) do
+        local result = evaluate(link, scale)
+        if result == nil then
+            pending = true
+        elseif result and result.upgrade then
+            if not best or (result.percent or huge) > (best.percent or huge) then
+                best = result
+            end
+        elseif result and result.downgrade and module.db.upgradeDowngrades then
+            if not down or result.percent > down.percent then
+                down = result
+            end
+        else
+            neutral = true
+        end
     end
-    return false
+    if not best and pending then
+        return nil
+    end
+    -- Never mark a piece red if another profile uses it or considers it a sidegrade.
+    return best or not neutral and down or false
 end
 
 local function forgetScores()
-    wipe(results)
+    wipe(liveResults)
+    for _, scale in ipairs(active) do
+        wipe(scale.results)
+    end
     ns.Providers.Changed("upgrades") -- other addons' scores are out of date too
 end
 
@@ -550,7 +632,7 @@ local provider = {
     -- An item link's result: { upgrade, downgrade, percent, score, rival }, false for an item
     -- that can't be an upgrade, or nil while the game hasn't cached it.
     Evaluate = function(link)
-        local result = evaluate(link)
+        local result = evaluate(link, profile, true)
         if not result then
             return result
         end
@@ -560,7 +642,7 @@ local provider = {
     -- An item link's score by the weights in use, upgrade candidate or not.
     Score = function(link)
         local info = profile and ItemStats.Get(link)
-        return info and scoreOf(info) or nil
+        return info and internal.Score(profile, info) or nil
     end,
     -- The profile in use: its key ("MAGE:3"), class, talent tab, whether it's a guess, and weights.
     Profile = function()
@@ -691,7 +773,7 @@ local SAMPLE_DOWNGRADE = { downgrade = true, percent = -8 }
 local walk = ItemButtons.Walk(module, function(icon, link, place, bag)
     if place == "preview" then
         -- A sample item (Lib/Previews.lua) says whether it's an upgrade or a downgrade; nothing
-        -- is scored. A downgrade is marked only while Show Downgrades is, as markOf has it.
+        -- is scored. A downgrade is marked only while Show Downgrades is on.
         local result = false
         if link and bag.upgrade then
             result = SAMPLE_UPGRADE
@@ -704,7 +786,7 @@ local walk = ItemButtons.Walk(module, function(icon, link, place, bag)
     if place == "bags" and bag == REAGENT_BAG and module.db.upgradeReagentBag then
         link = false
     end
-    setArrow(arrows, icon, link and markOf(link))
+    setArrow(arrows, icon, link and internal.BestMark(link, active))
 end, { prefix = PREFIX })
 module.preview = walk:Preview()
 
@@ -721,7 +803,7 @@ local function updateRewards(rewardsFrame)
         if not on then
             return
         end
-        local result = ns.IsText(link, true) and evaluate(link)
+        local result = ns.IsText(link, true) and internal.BestMark(link, active)
         if result == nil and link then
             uncached = true
         elseif result and result.upgrade then
@@ -812,7 +894,7 @@ local function upgradeText(result)
     -- percentage in gray.
     local text = hasArt and format("|A:%s:%d:%d|a", ATLAS, TEXT_ARROW, TEXT_ARROW) or ""
     if result.percent then
-        text = text .. " " .. percentText(result.percent)
+        text = (text ~= "" and text .. " " or "") .. percentText(result.percent)
     elseif text == "" then
         text = L.UPGRADEARROWS_EMPTY_SLOT
     end
@@ -823,7 +905,7 @@ end
 -- (green, red for a downgrade, gray for later), and returns true so Blizzard's is skipped. The
 -- name keeps its quality color.
 local function onNameLine(tooltip, data, lineData)
-    if not (module.enabled and module.db.upgradeTooltip == "name" and profile) then
+    if not (module.enabled and module.db.upgradeTooltip == "name" and profile) or #active > 1 then
         return
     end
     local lines = ns.IsReadable(data.lines) and data.lines
@@ -834,7 +916,7 @@ local function onNameLine(tooltip, data, lineData)
     if not ns.IsText(name, true) then
         return
     end
-    local result = markOf(tooltipLink(data))
+    local result = internal.BestMark(tooltipLink(data), active)
     if not result then
         return
     end
@@ -855,13 +937,31 @@ local function onTooltip(tooltip, data)
     if not (module.enabled and profile and (shown or module.db.upgradeScores)) then
         return
     end
+    -- With several scales, name each result instead of putting an anonymous arrow by the item.
+    local link = tooltipLink(data)
+    local later
+    if shown and #active > 1 then
+        for _, scale in ipairs(active) do
+            local result = evaluate(link, scale)
+            if result and (result.upgrade or result.downgrade and module.db.upgradeDowngrades) then
+                local label = scale.custom and scale.custom.name or scale.bear and L.UPGRADEARROWS_PROFILE_BEAR
+                    or internal.TreeName(scale.class, scale.index)
+                local text, tint = upgradeText(result)
+                ItemTooltip.AddInfo(tooltip, label, text, "right", tint)
+                if result.upgrade then
+                    later = result.later
+                end
+            end
+        end
+        ownLine = false
+    end
     -- What you wear is no upgrade candidate, but its score is what others are measured by.
     local worn = module.db.upgradeScores and wornLink(data)
     if worn then
         local info = ItemStats.Get(worn)
         if info then
             -- With Hit Cap, its hit as the comparisons count it: on top of the rest of your hit.
-            local score, hit = scoreOf(info), hitContext()
+            local score, hit = internal.Score(profile, info), hitContext(profile, true)
             if hit then
                 local own = info.stats[hit.key] or 0
                 score = score - ns.HitCap.Excess(own, hit.hit - own, hit.cap, hit.weight)
@@ -871,7 +971,12 @@ local function onTooltip(tooltip, data)
         end
         return
     end
-    local result = evaluate(tooltipLink(data))
+    local result = evaluate(link, profile)
+    later = later or shown and result and result.upgrade and result.later
+    if later then
+        ItemTooltip.AddInfo(tooltip, L.UPGRADEARROWS_LATER_LINE, format(L.UPGRADEARROWS_LATER_LEVEL, later),
+            "right", "gray")
+    end
     if not result then
         return
     end
@@ -883,10 +988,6 @@ local function onTooltip(tooltip, data)
     local partnerName = result.partner and result.partner:match("%[(.-)%]")
     if partnerName and module.db.upgradeScores then
         ItemTooltip.AddInfo(tooltip, L.UPGRADEARROWS_PAIRED_LINE, partnerName, "right", "gray")
-    end
-    if shown and result.upgrade and result.later then
-        ItemTooltip.AddInfo(tooltip, L.UPGRADEARROWS_LATER_LINE, format(L.UPGRADEARROWS_LATER_LEVEL, result.later),
-            "right", "gray")
     end
     if not module.db.upgradeScores then
         return
@@ -903,6 +1004,13 @@ end
 -- Module ----------------------------------------------------------------------------------------
 
 local function refresh()
+    if profilesPending then
+        profilesPending, gearPending = nil, true
+        active = internal.ActiveProfiles(profile)
+    end
+    if gearPending then
+        readComparisons()
+    end
     walk:Refresh()
     local info = _G.QuestInfoFrame
     if info and info.rewardsFrame and info.rewardsFrame:IsVisible() then
@@ -916,7 +1024,10 @@ ns.Fonts.Follow(module, refreshSoon)
 -- Item data arrives a little after a window opens; look again once it has, for items we
 -- couldn't answer for yet. This fires for every item the game loads.
 local function onItemInfo(_, itemID)
-    if itemID and waiting[itemID] then
+    if itemID and (waiting[itemID] or gearWaiting[itemID]) then
+        if gearWaiting[itemID] then
+            gearPending = true
+        end
         waiting[itemID] = nil
         refreshSoon()
     elseif rewardsWaiting and rewardsWaiting:IsVisible() then
@@ -926,27 +1037,52 @@ end
 
 -- What you wear decides every rival, so every score is forgotten.
 local function onGearChanged()
+    gearPending = true
     forgetScores()
     refreshSoon()
 end
 
--- While a two-hander is worn, a hand item is judged with a partner from the bags, so the bags
--- changing can change its score: those are forgotten (only those).
-local function onBagsChanged()
-    if Equipment.WornType(16) ~= "INVTYPE_2HWEAPON" then
-        return
+local function onSetsChanged(event)
+    if event == "EQUIPMENT_SETS_CHANGED" and internal.ProfileChanged then
+        internal.ProfileChanged()
     end
-    local any = false
-    for link, result in pairs(results) do
-        if type(result) == "table" and result.hand then
-            results[link] = nil
-            any = true
+    for _, scale in ipairs(active) do
+        if type(scale.compare) == "number" then
+            gearPending = true
+            refreshSoon()
+            return
         end
+    end
+end
+
+local function discard(where)
+    local any = false
+    local function drop(results)
+        for link, result in pairs(results) do
+            if where(result) then
+                results[link] = nil
+                any = true
+            end
+        end
+    end
+    drop(liveResults)
+    for _, scale in ipairs(active) do
+        drop(scale.results)
     end
     if any then
         ns.Providers.Changed("upgrades")
         refreshSoon()
     end
+end
+
+-- While a two-hander is worn, a hand item is judged with a partner from the bags, so the bags
+-- changing can change its score: those are forgotten (only those).
+local function onBagsChanged()
+    onSetsChanged()
+    if Equipment.WornType(16) ~= "INVTYPE_2HWEAPON" then
+        return
+    end
+    discard(function(result) return result and result.hand end)
 end
 
 -- A level-up changes what a point of Strength, Agility, and Intellect gives (Weights.lua takes
@@ -960,13 +1096,7 @@ end, 1, module)
 -- Training only makes gear usable that wasn't: only the "can't be an upgrade" answers can
 -- change; a score against what you wear stays right.
 local function onPlayerChanged()
-    for link, result in pairs(results) do
-        if result == false then
-            results[link] = nil
-        end
-    end
-    ns.Providers.Changed("upgrades")
-    refreshSoon()
+    discard(function(result) return result == false end)
 end
 
 -- Learning an armor proficiency (Plate Mail or Mail at 40) changes which armor is too light, for
@@ -988,9 +1118,7 @@ end
 local function readTalents()
     local before = profile and profile.key
     updateProfile()
-    if profile.key ~= before or profile.guess then
-        forgetScores()
-    end
+    forgetScores()
     if profile.key ~= before and internal.ProfileChanged then
         internal.ProfileChanged()
     end
@@ -1024,6 +1152,12 @@ function module:OnEnable()
     self:On("GET_ITEM_INFO_RECEIVED", onItemInfo)
     self:On("PLAYER_EQUIPMENT_CHANGED", onGearChanged)
     self:On("BAG_UPDATE_DELAYED", onBagsChanged)
+    for _, event in ipairs({ "EQUIPMENT_SETS_CHANGED", "PLAYERBANKSLOTS_CHANGED", "BANKFRAME_OPENED",
+        "BANKFRAME_CLOSED" }) do
+        if ns.HasEvent(event) then
+            self:On(event, onSetsChanged)
+        end
+    end
     self:On("PLAYER_LEVEL_UP", onLevelUp)
     self:On("SKILL_LINES_CHANGED", onPlayerChanged)
     self:On("SPELLS_CHANGED", onSpellsChanged)
@@ -1041,8 +1175,10 @@ end
 function module:OnDisable()
     ns.Providers.Set("upgrades", nil)
     walk:Stop()
-    forgetScores()
+    profile, active, gearPending, profilesPending = nil, {}, nil, nil
+    wipe(liveResults) -- removing the provider already notified its listeners
     wipe(waiting)
+    wipe(gearWaiting)
     rewardsWaiting = nil
     clearArrows()
 end
@@ -1078,14 +1214,34 @@ ns.LevelingBiS.OnChanged(function()
     internal.WeightsChanged()
 end)
 
----Builds the profile again and forgets every score: after a weight, the tree choice, or the
----level changes.
-function internal.WeightsChanged()
+---Named profiles and comparison gear affect only our marks. Coalesce slider changes
+---without refreshing Pawn's scale or notifying readers of the worn-gear API.
+function internal.ComparisonsChanged()
     if module.enabled then
-        updateProfile()
-        forgetScores()
+        profilesPending = true
         refreshSoon()
     end
+end
+
+---Build the primary profile again when its weights, tree choice or level change.
+---@param edited? table the profile edited on the weights page
+function internal.WeightsChanged(edited)
+    if not module.enabled then
+        return
+    end
+    if edited then
+        if edited.custom then
+            if edited.custom.enabled then
+                internal.ComparisonsChanged()
+            end
+            return
+        elseif profile and (profile.key ~= edited.key or profile.levelingBiS) then
+            return -- the edited tree is not currently judging gear
+        end
+    end
+    updateProfile()
+    forgetScores()
+    refreshSoon()
 end
 
 ---Picks the character's profile ("auto", "1" to "3", or "bear") for the talent set in use, from

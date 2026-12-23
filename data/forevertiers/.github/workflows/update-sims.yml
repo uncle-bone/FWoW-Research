@@ -84,7 +84,7 @@ jobs:
           python3 tools/sims/talents.py --trees wowsims/ui/sim/talents/trees --version "$TAG" || echo "::warning::talent trees not updated"
 
       - name: Commit the new numbers
-        if: steps.rel.outputs.skip != 'true'
+        if: steps.rel.outputs.skip != 'true' && steps.sim.outputs.code == '0'
         env:
           TAG: ${{ steps.rel.outputs.tag }}
         run: |
@@ -99,6 +99,10 @@ jobs:
       - name: Fail when some builds did not sim
         if: steps.rel.outputs.skip != 'true'
         run: |
+          if [ "${{ steps.sim.outputs.code }}" != "0" ]; then
+            echo "::error::the sims did not run: data/sims.json still holds the numbers of the last good run"
+            exit 1
+          fi
           errs=$(jq '.errors | length' data/sims.json)
           if [ "$errs" != "0" ]; then
             echo "::warning::$errs build(s) failed and kept their previous numbers:"; jq -r '.errors | keys[]' data/sims.json

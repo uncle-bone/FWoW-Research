@@ -54,7 +54,9 @@ class mask (qx 3 / 1 / 2), `qgDrop` / `qeDrop` remove wrong givers / enders, `qg
 `nyi` / `dropnpc` mark items / quests never in the game and remove creatures that aren't real, `secret` adds a hidden
 object / secret chain (kept only with its own `_about_secret_<key>` source line), `spdel` drops spawn points checked as
 wrong (`{key: [{i, x, y} | {m, mx, my}]}`, 12 yd / 15 map units; kept only with its own `_about_spdel_<key>` source line,
-and a spawn point within 30 yd / 25 map units of a spot a player saw it at stays). Every entry has an
+and a spawn point within 30 yd / 25 map units of a spot a player saw it at stays), `spf` replaces a Shortest Path
+Forever row checked as wrong (`{table: {key: row}}`, only keys spf has, each with its own `_about_spf_<table>_<key>`;
+COVERAGE.md lists dungeon entrances 1000+ yd from QuestieDB's spot). Every entry has an
 `_about_*` line saying where it was checked. Add a line there whenever something is confirmed in game.
 Also at build time: a breadcrumb is never its target's prerequisite (QuestieDB lists some in the target's qx 3; the
 build drops qx 3 entries that are the quest's own breadcrumbs - qx 20 - or whose breadcrumbFor - qx 6 - is the quest).
@@ -362,6 +364,9 @@ Every auction house scan players' collectors make is kept, with its date and tim
 
 ### EverArrow floors, ways between floors and respawn times (2026-12-08, request 20)
 `DBCollector:Nav` keeps `floors`, `links` and `resp` too. The checkup takes floors / links (and walls) only from the user's own accounts; respawn timings from anyone (10-3600 s; a stranger's needs 3 timings, a value within 50% of the database's, or a second player). Shipped: `walls[cont][id].f` (`"*"` = a wall on every floor, `"<area>:<n>"` = that floor's; none = ground), `floors = {cont: {area: {name, f = {[n] = {name, o = outline}}}}}`, `links = {cont: {id: {a = area, lo, hi, n = {x1, y1, x2, y2}}}}` (stairs / ramp / ladder / lift between floor lo and hi); EverArrow's timings join `resp` like Questicus' (`{s = sum, n = count}` -> seconds).
+
+### Farming loops set by hand (2026-12-23, EyeKneed r70)
+`DBCollector:Nav` keeps `froute`; the checkup takes it only from the user's own accounts, like walls. Shipped: `froute["<item+item>:<area>:<part>"] = { i = continent, n = { x, y, kind, ... }, t = when }`, kind 0 = a stop, 1 = a bend on the way; `{ del = true, t }` = back to the loop EyeKneed works out itself. EyeKneed shows such a loop in place of its own.
 
 ### Dungeon runs and XP per kill (2026-12-10, collector v6)
 Asked for Crawler Compendium (and any addon): XP per mob, time to clear, gold per run. **ForeverDB_Collector v6 records, for everyone who has ForeverDB:**

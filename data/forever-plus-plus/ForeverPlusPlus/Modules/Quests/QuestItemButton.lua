@@ -53,7 +53,7 @@
 local _, ns = ...
 
 local format, ipairs, pairs, next, select, wipe = string.format, ipairs, pairs, next, select, wipe
-local sqrt, sort = math.sqrt, table.sort
+local sqrt, sort, pcall, type = math.sqrt, table.sort, pcall, type
 local CreateFrame, UIParent = CreateFrame, UIParent
 local GetBindingKey, GetBindingText = GetBindingKey, GetBindingText
 local InCombatLockdown, IsShiftKeyDown, GameTooltip = InCombatLockdown, IsShiftKeyDown, GameTooltip
@@ -320,17 +320,28 @@ end
 
 -- Distance ---------------------------------------------------------------------------------------
 
+-- Both the range limit and ranking several items use distance. Skip the restricted
+-- query in dungeons and raids, and when the game can't tell us where we are.
+local function questDistanceQuery(instance)
+    if WorldMap.RESTRICTED_NAVIGATION then
+        if instance == "party" or instance == "raid" or (not instance and not ns.Instances.InWorld()) then
+            return nil
+        end
+    end
+    return C_QuestLog.GetDistanceSqToQuest
+end
+
 -- How far the quest is in yards, or nil when nothing says, and then true when it's known to be
 -- far all the same: on another continent, or all of it on other maps than the player's zone.
 -- `here` is where the player stands on their zone's map: { mapID, x, y, width, height }, or nil
 -- where it can't be read. `around`, only where it can't be read outside an instance, is the map
 -- the player is on without a place on it (the Deeprun Tram), or the zone they were last placed on.
-local function distance(questID, here, around)
-    local get = C_QuestLog.GetDistanceSqToQuest
+local function distance(questID, here, around, get)
     local offContinent = false
     if get then
-        local squared, onContinent = get(questID)
-        if isNumber(squared) and squared > 0 then
+        -- A refusal during a zone change must not stop the button or its next recheck.
+        local ok, squared, onContinent = pcall(get, questID)
+        if ok and readable(squared) and type(squared) == "number" and squared > 0 then
             if ns.IsReadable(onContinent) and onContinent == false then
                 offContinent = true
             else
@@ -433,8 +444,10 @@ end
 local function choose()
     local selected = module.db.selected and ns.Quests.Selected()
     local limit = module.db.near and module.db.nearYards or nil
-    local outside = limit and not ns.Instances.Here()
     local several = #candidates > 1
+    local instance = (limit or several) and ns.Instances.Here()
+    local outside = limit and not instance
+    local getDistance = (limit or several) and questDistanceQuery(instance)
     local here = (several or limit) and whereAmI() or nil
     local placeless = outside and here ~= nil and not module.db.nowhere
     local around = outside and not here and aroundMap() or nil
@@ -447,7 +460,7 @@ local function choose()
                 far = true
             -- The selected quest's distance only matters to the limit, and a lone quest's too.
             elseif limit or (several and questID ~= selected) then
-                yards, far = distance(questID, here, around)
+                yards, far = distance(questID, here, around, getDistance)
             end
             rank = questID == selected and 1 or (yards and 2 or 3)
         end
@@ -647,7 +660,7 @@ local function dress(button)
     button.icon:SetAllPoints()
     -- Its numbers sized as Cooldown Numbers says while it's on.
     button.cooldown = ns.Cooldowns.New(button, ICON_SIZE)
-    button.cooldown:SetAllPoints()
+    button.cooldownEdge = button.cooldown:GetDrawEdge()
     -- The frame art, highlight, and glow; the count and key on its text frame, over the art, the
     -- glow, and the cooldown.
     button.style = ns.IconStyle.New(button, button.icon, ICON_SIZE)
@@ -726,6 +739,19 @@ local function apply()
         button:EnableMouse(shownAlpha() > 0)
         button:SetShown(on)
         draw()
+        -- The mask rounds only the icon. Match ActionButtonTemplate's 3-pixel inset on a
+        -- 45-pixel button and leave off its bright edge. Square styles use the whole icon.
+        local cooldown = button.cooldown
+        cooldown:ClearAllPoints()
+        if button.style.masked then
+            local inset = 3 * ICON_SIZE / ns.Cooldowns.ACTION_BUTTON
+            cooldown:SetPoint("TOPLEFT", button.icon, "TOPLEFT", inset, -inset)
+            cooldown:SetPoint("BOTTOMRIGHT", button.icon, "BOTTOMRIGHT", -inset, inset)
+            cooldown:SetDrawEdge(false)
+        else
+            cooldown:SetAllPoints(button.icon)
+            cooldown:SetDrawEdge(button.cooldownEdge)
+        end
     end)
 end
 

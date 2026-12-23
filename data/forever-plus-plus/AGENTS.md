@@ -19,7 +19,7 @@ A World of Warcraft addon for **WoW: Forever** that adds to and changes the defa
 - It enhances Blizzard's UI. It is **not** a UI replacement: no new unit frames, action bars, or skins of the whole interface.
 - Every change should look like Blizzard shipped it: Blizzard fonts, atlases, templates, colors, and spacing. A player should not be able to tell where Blizzard stops and Forever++ starts.
 - Every change should be seamless: no setup, no popups at login, sensible defaults, and nothing that breaks when a module is off.
-  - The one exception is a fresh install's first login, which asks once which preset to start from (`ns.OfferPresets`), so a player with a UI replacement can start with nothing on. Cancel keeps Recommended Defaults. Never add another.
+  - The one exception is a fresh install's first login, which asks once which preset to start from (`ns.OfferPresets`), so a player with a UI replacement can start with nothing on. Cancel keeps All Modules Off. Never add another.
 
 | What | Value |
 | --- | --- |
@@ -27,11 +27,11 @@ A World of Warcraft addon for **WoW: Forever** that adds to and changes the defa
 | Display name | `Forever++` |
 | Slash commands | `/fpp`, `/forever++` |
 | SavedVariables | `ForeverPlusPlusDB`, `ForeverPlusPlusPlayersDB` (players seen), and `ForeverPlusPlusCharDB` per character |
-| Interface | `16001` |
+| Interface | `16001, 16002` |
 
 ## Project map
 
-There is no build step or library folder. Plain Lua, loaded straight from the TOC; CI only zips the folder.
+There is no build step or library folder. Plain Lua, loaded straight from the TOC; CI only takes the comments out of a copy and zips it.
 
 ### Repository
 
@@ -55,6 +55,7 @@ There is no build step or library folder. Plain Lua, loaded straight from the TO
 | `tests/` | Offline tests (see Verification and `tests/README.md`). |
 | `tools/datagen/` | Generates data files from the client's database tables (see Generated data). Not shipped. |
 | `tools/board/` | The Forever++ Board, a private Claude artifact: `index.html` is its page, and `build.mjs` (Node) writes its data from git, the release notes and TOC, GitHub, CurseForge, and the inbox task's state into `out/`, which git ignores. Its header says how to run and publish it. Not shipped. |
+| `tools/strip.lua` | Takes the comments out of the copy of the addon that ships (`check.yml`'s package job), and stops unless every file is the same code without them, line numbers included. Not shipped. |
 | `tools/check.sh` | What CI checks, run locally: the offline tests (with CI's syntax, ASCII, and TOC steps in them), and wowlua-ls (the version `check.yml` pins, downloaded once into `tools/check-cache/`, which git ignores) against its baseline. Not shipped. |
 | `.githooks/pre-commit` | Runs `tools/check.sh` before every commit. Turned on once per clone, for all its worktrees: `git config core.hooksPath .githooks`. |
 | `.github/workflows/check.yml` | CI and releases (see Releases). |
@@ -71,7 +72,7 @@ Load order is the TOC's: `Core.lua`, `Commands.lua`, `Locales/`, `Data/`, `Lib/`
 | Path | What it is |
 | --- | --- |
 | `ForeverPlusPlus.toc` | Metadata and load order. |
-| `Bindings.xml` | Keys in Blizzard's Key Bindings, in a Forever++ section of their own (`category="BINDING_HEADER_FOREVERPLUSPLUS"`: Target Markers' ring, Quest Item Button, Fishing's Fishing Mode, Lib/GameToggles' switches, Chat Toggle, Quick Disenchant, Bank Snapshot). The game loads it by itself; it isn't in the TOC. |
+| `Bindings.xml` | Keys in Blizzard's Key Bindings, in a Forever++ section of their own (`category="BINDING_HEADER_FOREVERPLUSPLUS"`: Target Markers' ring, Quest Item Button, Focus and Mark, Fishing's Fishing Mode, Lib/GameToggles' switches, Chat Toggle, Quick Disenchant, Bank Snapshot). The game loads it by itself; it isn't in the TOC. |
 | `Core.lua` | The shared `ns`: events, modules and parts, saved settings, hooks, timers, migrations, printing, and the locale table `ns.L`. |
 | `Commands.lua` | `/fpp` and its subcommands, `/fpp set` and `toggle`, and the Defaults popup's resets (`ns.ApplyPreset`, `ns.UsePreset`). |
 | `Locales/<language>/*.lua` | Player-facing text, a file per category. `enUS/` has every key and is the fallback, and its comments say whose words each string is. Another language (`ruRU/`, `zhCN/`, `zhTW/`, `deDE/`, `koKR/`) has every key outside enUS's `[english]` blocks, and `Places.lua` for place names. |
@@ -126,8 +127,8 @@ Rules the Lib files carry, for code anywhere:
 | `Plugins.lua` | `Plugins` | Modules another addon adds through the public API. |
 | `StandIns.lua` | `StandIns` | Standing in for Auctionator, Pawn, and TomTom when they aren't installed. |
 | `Players.lua` | `Players` | Class, level, race, and guild of players seen, kept by kind. |
-| `Characters.lua` | `Characters` | This account's characters: gold, level, item counts in bags and bank, bank slots. |
-| `Prices.lua` | `Prices` | Auction and vendor prices, the price worth posting at, and the bag items worth posting. |
+| `Characters.lua` | `Characters` | This account's characters: gold, level, item counts in bags and bank, bank containers and slots. |
+| `Prices.lua` | `Prices` | Auction and vendor prices, the price worth posting at, the bag items worth posting, and the value of sellable stacks at recent buyouts. |
 
 **Values and text**
 
@@ -179,14 +180,14 @@ Rules the Lib files carry, for code anywhere:
 
 | File | `ns` | For |
 | --- | --- | --- |
-| `ItemTooltip.lua` | `ItemTooltip` | Our lines on item tooltips, kept together at the sell price, and the border color. |
-| `Bags.lua` | `Bags` | Walking the bags, free slots, room for an item, quest items, and junk. |
+| `ItemTooltip.lua` | `ItemTooltip` | Our lines on item tooltips, display-only stat formatting, modifier key redraws, a recipe's reagent count, and the border color. |
+| `Bags.lua` | `Bags` | Walking the bags, free slots, room for an item, quest items, items Polestar says a quest needs, and junk. |
 | `ItemButtons.lua` | `ItemButtons` | Every item button we mark (bags, bank, merchant, loot, Bank Snapshot, other addons' windows) and the mark options. |
 | `BagClicks.lua` | `BagClicks` | Secure overlays on bag items for a right click that uses or casts on one. |
 | `BagAddons.lua` | `BagAddons` | The item buttons of bag addons that replace Blizzard's bags. |
 | `ItemStats.lua` | `ItemStats` | An item's stats in short keys, and a stat weight score. |
 | `LevelingBiS.lua` | `LevelingBiS` | The Forever Leveling BiS addon's stat weights, through its public API. |
-| `Equipment.lua` | `Equipment` | Item level, slots, what's worn, swapping gear, armor types, and equipment sets. |
+| `Equipment.lua` | `Equipment` | Item level, slots, worn gear before and after temporary swaps, swapping gear, armor types, and equipment sets with their gear by slot. |
 | `Durability.lua` | `Durability` | How whole each equipped item is. |
 | `Ammo.lua` | `Ammo` | Ammo left for the ranged weapon. |
 | `Reagents.lua` | `Reagents` | The class reagents this character uses, how many are held, and how many to buy. |
@@ -203,7 +204,7 @@ Rules the Lib files carry, for code anywhere:
 | `Professions.lua` | `Professions` | Profession skills, recipes and their rows, and what tracked recipes still need. |
 | `Spellbook.lua` | `Spellbook` | The spells the player knows, with every rank. |
 | `TrainerSpells.lua` | `TrainerSpells` | The class spells a trainer teaches, and their costs. |
-| `Talents.lua` | `Talents` | Talent tabs and points, the player's or the last inspected. |
+| `Talents.lua` | `Talents` | Talent tabs and points, the player's or the last inspected, and the player's active talent group. |
 | `Inspect.lua` | `Inspect` | Another player's item level and talents, throttled and kept by GUID. |
 | `HitCap.lua` | `HitCap` | The hit caps from the game's tooltip, and how far a character is from one. |
 | `TalentPlan.lua` | `TalentPlan` | An ordered talent plan, share strings, and build links. |
@@ -221,9 +222,9 @@ Rules the Lib files carry, for code anywhere:
 
 | File | `ns` | For |
 | --- | --- | --- |
-| `WorldMap.lua` | `WorldMap` | The world map, map names, the map pin, where things are, and our filter menu group. |
+| `WorldMap.lua` | `WorldMap` | The world map, map names, the map pin, navigation restrictions, where things are, and our filter menu group. |
 | `MapTooltip.lua` | `MapTooltip` | How every tooltip over the world map looks. |
-| `MapPins.lua` | `MapPins` | Layers of our own icons on the world map, their clicks and options. |
+| `MapPins.lua` | `MapPins` | Layers of our own icons on the world map, their art and masks, clicks, and options. |
 | `MinimapPins.lua` | `MinimapPins` | Icons on the minimap, yards from the player, and the minimap's shape and tracking. |
 | `Instances.lua` | `Instances` | The dungeons and raids, and the kind of instance the player is in. |
 | `DungeonMaps.lua` | `DungeonMaps` | A dungeon's map over the world map. |
@@ -233,7 +234,7 @@ Rules the Lib files carry, for code anywhere:
 | `Quests.lua` | `Quests` | Quest windows, quest levels and tags, quest text, and quest log headers. |
 | `QuestieDB.lua` | `QuestieDB` | The QuestieDB addon: item sources, quest spots, and quest XP. |
 
-**Generated**, in `Lib/Generated/` (never edit by hand): `InstanceLevels.lua`, `DisenchantBrackets.lua`, `LockboxSkills.lua`, `ComprehendScrolls.lua`, `WeaponBuffs.lua`, `Restores.lua`, `WellFed.lua`, `BuffItems.lua`, `TaxiRoutes.lua`, `NewItems.lua`, `ExplorableMaps.lua`, `ZoneCrossings.lua`, `ClassSpells.lua`, `RecipeKinds.lua`.
+**Generated**, in `Lib/Generated/` (never edit by hand): `InstanceLevels.lua`, `DisenchantBrackets.lua`, `LockboxSkills.lua`, `ComprehendScrolls.lua`, `DamageEstimates.lua`, `WeaponBuffs.lua`, `Restores.lua`, `WellFed.lua`, `BuffItems.lua`, `TaxiRoutes.lua`, `NewItems.lua`, `ExplorableMaps.lua`, `ZoneCrossings.lua`, `ClassSpells.lua`, `RecipeKinds.lua`.
 
 ### Modules
 
@@ -254,7 +255,7 @@ Rules the Lib files carry, for code anywhere:
 
 ### Releases
 
-`check.yml` checks every push (Lua 5.1 syntax, `tests/run.lua`, ASCII, the TOC against the files, and wowlua-ls against `tests/wowlua-baseline.txt`) and uploads the addon folder as a zip artifact. Pushing a `v*` tag also makes a GitHub release and a CurseForge upload, and Wago imports the GitHub release by itself. [docs/architecture.md](docs/architecture.md#ci-and-releases-checkyml) has the jobs, their secrets, and pre-releases.
+`check.yml` checks every push (Lua 5.1 syntax, `tests/run.lua`, ASCII, the TOC against the files, and wowlua-ls against `tests/wowlua-baseline.txt`) and uploads the addon folder, without its comments (`tools/strip.lua`), as a zip artifact. Pushing a `v*` tag also makes a GitHub release and a CurseForge upload, and Wago imports the GitHub release by itself. [docs/architecture.md](docs/architecture.md#ci-and-releases-checkyml) has the jobs, their secrets, and pre-releases.
 
 - Before tagging, bump `## Version` in the TOC to match, and add the release's notes to `CHANGELOG.md` and `Changelog.lua`. The release stops if any of those is missing.
 - Re-running the release job replaces the zip and notes. Re-run the CurseForge job only when it failed, or CurseForge gets a second file.
@@ -264,7 +265,8 @@ Rules the Lib files carry, for code anywhere:
 `lua5.1 tools/datagen/generate.lua [build]` downloads the tables a `wowf` build needs from wago.tools and writes every generated file: Unexplored Areas' and Professions' `Data.lua`, the thirteen files in `Lib/Generated/` made from tables (with `--terrain`, also `ZoneCrossings.lua`, worked out from the continents' map files), `tests/data/GameText.lua` (the client's own text in each language we ship, for the locales spec), `Locales/Game.lua` (the keys read from the game at run time), and `Reference.txt` (what the tables say about data kept by hand, so a new build's diff shows what to check). [docs/architecture.md](docs/architecture.md#generated-data-toolsdatagen) has what each comes from, `summary.lua` and `survey.lua`, and the `table-data.yml` workflow that regenerates for a new build and opens a pull request.
 
 - **Never edit a generated file by hand.** Change the generator (one module per file, listed in `generators.lua`) and run it again.
-- `BUILD` is the build they came from. Output is sorted, so the same build gives the same bytes.
+- Damage Estimates has a separate reviewed build pin. Run `lua5.1 tools/datagen/generate.lua --damage` to regenerate it offline. See [docs/damage-estimates.md](docs/damage-estimates.md).
+- `BUILD` is the build the other tables came from. Output is sorted, so the same build gives the same bytes.
 
 ## The client
 
@@ -301,7 +303,7 @@ When unsure whether an API exists, check it in game (`/dump C_Foo`, `/api`) or f
 - One module per change the player can see. A module must work, and be removable, on its own.
 - Plumbing that a second module could want goes in `Lib/`, not inside a module. Modules never reach into each other; they share only `Lib/`, `Core.lua`, and `Commands.lua`.
 - Everything new is off by default: a new module, a new part, and a new option that changes what the player sees or what the addon does. The NEW mark tells players it's there. Players asked for this (CurseForge, 2026-12-04): features turning on by themselves after an update kept causing them problems. A fix to something that's already on isn't a new thing, and what a release shipped on stays on.
-- When replacing behavior, delete the old path: no shims or renamed-key fallbacks in module code. Rename or drop a setting freely; the core clears settings for modules and options that no longer exist, and a dropdown whose saved value isn't a choice any more goes back to its default.
+- When replacing behavior, delete the old path: no shims or renamed-key fallbacks in module code. Rename or drop a setting freely; the core sets aside settings for modules and options that no longer exist (put back if they return, forgotten after 60 days), and a dropdown whose saved value isn't a choice any more goes back to its default.
 - Add a new file to the TOC, after `Core.lua` and `Commands.lua` and before `Init.lua`: `Locales/` first (`enUS/` before other languages), then `Data/`, then `Lib/`, then `Modules/`.
 - Record things learned about the Forever client in `docs/forever-api.md`, tagged with how you know. Promote a fact to "How Forever differs from Classic" only when it changes how code must be written.
 
@@ -347,7 +349,7 @@ When unsure whether an API exists, check it in game (`/dump C_Foo`, `/api`) or f
 | `ForeverPlusPlusDB`, `ForeverPlusPlusPlayersDB`, `ForeverPlusPlusCharDB` | Saved variables. |
 | `ForeverPlusPlusAPI` | The public API, set only by `API.lua`. |
 | `SLASH_FOREVERPLUSPLUS*`, `SlashCmdList.FOREVERPLUSPLUS*` | `/fpp`, and commands a module adds only while its option is on (`/way`, `/rl`). |
-| `ForeverPlusPlusScreenshotButton`, `ForeverPlusPlusSmartBuffButton`, `ForeverPlusPlusMarkerButton`, `ForeverPlusPlusQuestItemButton`, `ForeverPlusPlusFishingButton`, `ForeverPlusPlusNPCNamesButton`, `ForeverPlusPlusInteractKeyButton`, `ForeverPlusPlusNPCPlatesButton`, `ForeverPlusPlusWaypointsButton`, `ForeverPlusPlusChatToggleButton`, `ForeverPlusPlusDisenchantButton`, `ForeverPlusPlusBankSnapshotButton` | Buttons a key binding or `/click` needs by name. |
+| `ForeverPlusPlusScreenshotButton`, `ForeverPlusPlusSmartBuffButton`, `ForeverPlusPlusSmartBuffKeyButton`, `ForeverPlusPlusFocusMarkButton`, `ForeverPlusPlusMarkerButton`, `ForeverPlusPlusQuestItemButton`, `ForeverPlusPlusFishingButton`, `ForeverPlusPlusNPCNamesButton`, `ForeverPlusPlusInteractKeyButton`, `ForeverPlusPlusNPCPlatesButton`, `ForeverPlusPlusWaypointsButton`, `ForeverPlusPlusChatToggleButton`, `ForeverPlusPlusDisenchantButton`, `ForeverPlusPlusBankSnapshotButton` | Buttons a key binding or `/click` needs by name. |
 | `BINDING_HEADER_FOREVERPLUSPLUS`, `BINDING_NAME_CLICK ...` | Blizzard's Key Bindings reads them. |
 | `ForeverPlusPlusErrorCatcher`, `ForeverPlusPlusChatCopy`, `ForeverPlusPlusWhisperWindow`, `ForeverPlusPlusSettings`, `ForeverPlusPlusBankSnapshot` | Windows Escape closes; `UISpecialFrames` holds names (`ns.Frames.CloseOnEscape`). |
 | `ForeverPlusPlusUnitPreview`, `ForeverPlusPlusItemPreview` | The preview tooltips (`Lib/Previews.lua`); a tooltip's lines are found by its name. |
@@ -445,6 +447,7 @@ The goal is to add to Blizzard frames without tainting or breaking them.
 | --- | --- |
 | `module.quickToggle = "loot"` | Puts it in that group of the Minimap Button's quick toggles by default (`loot`, `npcs`, `world`, `nameplates`, `gathering`, `other`). |
 | `module.presets = { developer = { enabled, options } }` | What each preset does to it. Nothing elsewhere lists modules by name. |
+| `module.hasBaseFeature = true` | The module has a function of its own even when every optional part is off. |
 | `module.alwaysOn = true` | A tool with nothing to turn off; no checkbox. |
 | `module:IsAvailable()` | False at login keeps it off and out of Settings and `/fpp`. |
 | `module.added = "x.y.z"` | The version it first ships in; marks it NEW. |
@@ -467,6 +470,7 @@ An option is `{ key, name, description }` in `module.options`, with its default 
 | `requires = key` | Nests it under a checkbox option (or a dropdown, on while it isn't `"off"`). |
 | `slider = key` | Puts a checkbox's slider in its row. |
 | `shown = fn(db)` | Shows its row only while true. |
+| `prepare = true` | Lets the player choose a part's output before activation. Changing it alone leaves the part off. |
 | `available = fn` | Greyed out while `fn()` is false (another addon, module, or client API it needs isn't there). Always give it `needs`. |
 | `needs = text` | What an `available` option needs, shown in red in its tooltip while it's greyed out (`L.SETTINGS_NEEDS_ADDON`, `L.SETTINGS_NEEDS_MODULE`, `L.SETTINGS_NEEDS_CLIENT`, `L.SETTINGS_NEEDS_LANGUAGE`, `L.SETTINGS_NEEDS_CLASS`). Greying out by class beats hiding: never `shown` for a class. |
 | `section` | The header it sits under (see Sections). |
@@ -546,6 +550,7 @@ lua5.1 tests/run.lua store    # the specs with that in their name
   - `locales`: every `L.KEY` the code uses is defined in `Locales/enUS/`, and every other language is whole, translated from the English as it is now, and uses the client's own text where enUS says `[game]` or `[quotes]` (`tests/data/GameText.lua`).
   - `docs`: every Lib file has a row in the Lib tables here and a place in `docs/architecture.md`, and every click hint is written as Blizzard's are.
   - `modules`: every file loads offline, makes no frame, hook, timer, or event listener as it loads, and every module's settings are well formed.
+  - `lifecycle`: every module, with every part on, turns on and off twice against a quiet stand-in client (`tests/lib/client.lua`), with no error, no event, `OnUpdate`, timer, or wait for an addon left once it's off, and no new hook or frame the second time. What a Lib file keeps on purpose is in its `STAYS`, with why. It doesn't replace checking in the live client.
   - `release`: the TOC's version, `Changelog.lua`, and `CHANGELOG.md` agree.
   - `snapshot`: every module, part, option, default, and kept data is what `tests/data/Snapshot.txt` records. Record a change that was meant with `lua tests/snapshot.lua --update`, in the same commit, and read that file's diff first.
   - `fixture`: a saved file as 1.10.0 wrote it, with every setting changed, still reads what the player chose after every step and move, at login, in a profile, and imported, and every 1.10.0 module name still leads somewhere. `fixture_kept` does the same for its settings that are no option (frame places and scales) and every module's data, the account's, a profile's, and each character's.

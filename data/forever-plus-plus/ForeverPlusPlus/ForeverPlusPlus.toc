@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: Forever++
 ## Notes: Small additions and changes to the default UI for WoW Forever.
 ## Author: xIGBClutchIx
@@ -94,6 +94,7 @@ Data\Townsfolk.lua
 Data\ZoneCrossings.lua
 Data\TrainerSpells.lua
 Data\HitCaps.lua
+Data\CreatureSounds.lua
 Data\Overlaps.lua
 Lib\Options.lua
 Lib\OtherAddons.lua
@@ -137,6 +138,7 @@ Lib\Generated\RecipeKinds.lua
 Lib\Professions.lua
 Lib\Generated\LockboxSkills.lua
 Lib\Generated\ComprehendScrolls.lua
+Lib\Generated\DamageEstimates.lua
 Lib\Generated\WeaponBuffs.lua
 Lib\Generated\Restores.lua
 Lib\Generated\WellFed.lua
@@ -202,6 +204,7 @@ Lib\RealmTime.lua
 Lib\Arrival.lua
 Modules\System\ErrorCatcher.lua
 Modules\System\CompatibleAddons\CompatibleAddons.lua
+Modules\System\CompatibleAddons\PolestarQuestNames.lua
 Modules\Tools\Debug.lua
 Modules\Tools\ConsoleVariables\ConsoleVariables.lua
 Modules\Tools\ConsoleVariables\Popular.lua
@@ -218,6 +221,7 @@ Modules\Items\Vendors\Vendors.lua
 Modules\Items\Vendors\Repair.lua
 Modules\Items\Vendors\SellJunk.lua
 Modules\Items\Vendors\Restock.lua
+Modules\Items\Vendors\VendorTint.lua
 Modules\Items\Vendors\BulkBuy.lua
 Modules\Items\Vendors\WideWindow.lua
 Modules\Items\ItemTooltips\ItemTooltips.lua
@@ -246,6 +250,7 @@ Modules\Items\Bags\JunkDelete.lua
 Modules\Items\Bags\AutoWeaponBuff.lua
 Modules\Items\Bags\EasyDelete.lua
 Modules\Items\Bags\ComprehendScrolls.lua
+Modules\Items\Bags\BagValue.lua
 Modules\Items\Bags\BankSnapshot.lua
 Modules\Items\ItemMarks\ItemMarks.lua
 Modules\Items\ItemMarks\AlreadyKnown.lua
@@ -253,6 +258,7 @@ Modules\Items\ItemMarks\UnusableItemsTint.lua
 Modules\Items\ItemMarks\AppearanceIcons.lua
 Modules\Items\ItemMarks\UpgradeArrows.lua
 Modules\Items\ItemMarks\UpgradeWeights.lua
+Modules\Items\ItemMarks\UpgradeProfiles.lua
 Modules\Items\ItemMarks\UpgradePage.lua
 Modules\Items\ItemMarks\DisenchantIcons.lua
 Modules\Items\ItemMarks\ItemLevels.lua
@@ -272,6 +278,8 @@ Modules\Items\Mail\BankAlt.lua
 Modules\Items\Loot\AutoRoll.lua
 Modules\Items\Loot\AutoRollRules.lua
 Modules\Interface\Tooltips.lua
+Modules\Units\DamageEstimates.lua
+Modules\Units\ObservedDamage.lua
 Modules\Character\Gathering\Gathering.lua
 Modules\Character\Gathering\KeepTracking.lua
 Modules\Character\Gathering\SkillTooltips.lua
@@ -282,6 +290,7 @@ Modules\Automation\SmallHelpers\SkipCinematics.lua
 Modules\Automation\SmallHelpers\AutoCompanion.lua
 Modules\Automation\SmallHelpers\TalentGear.lua
 Modules\Automation\SmallHelpers\FollowSoundDevice.lua
+Modules\Automation\SmallHelpers\MuteCreatureSounds.lua
 Modules\Quests\QuestGivers\QuestGivers.lua
 Modules\Quests\QuestGivers\AutoQuest.lua
 Modules\Quests\QuestGivers\AutoGossip.lua
@@ -307,8 +316,10 @@ Modules\Character\Macros\SmartBuffGroup.lua
 Modules\Character\Macros\SmartBuffPet.lua
 Modules\Character\Macros\SmartBuffCombat.lua
 Modules\Character\Macros\SmartBuffItems.lua
+Modules\Character\Macros\SmartBuffFace.lua
 Modules\Character\Macros\SmartBuff.lua
 Modules\Character\Macros\Restore.lua
+Modules\Character\Macros\Focus.lua
 Modules\Character\Professions\Professions.lua
 Modules\Character\Professions\Data.lua
 Modules\Character\Professions\RecipeList.lua
@@ -423,6 +434,7 @@ Modules\Chat\WhisperWindow\Window.lua
 Modules\Units\UnitFrames\UnitFrames.lua
 Modules\Units\UnitFrames\ClassColors.lua
 Modules\Units\UnitFrames\DruidManaBar.lua
+Modules\Units\UnitFrames\TallHealthBar.lua
 Modules\Units\UnitFrames\PortraitDragons.lua
 Modules\Units\UnitFrames\PartyFrameText.lua
 Modules\Units\UnitFrames\ClickCastExceptions.lua

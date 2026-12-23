@@ -17,6 +17,26 @@ export interface Rotation {
   auras: (ReferenceAura & { actual: number })[];
 }
 
+/** The build a player's casts give away when Warcraft Logs files it under an ordinary spec. */
+export function buildOf(report: Report, data: FightData, row: Pick<GameplayRow, 'id' | 'className' | 'spec' | 'group'>): string | undefined {
+  if (!['Mage', 'Paladin', 'Priest', 'Warlock'].includes(row.className)) return undefined;
+  const casts = new Map<string, number>();
+  for (const e of data.events) {
+    if (e.sourceID !== row.id || e.type !== 'cast') continue;
+    const name = baseName(report.abilities[e.abilityID]?.name ?? 'Unknown');
+    casts.set(name, (casts.get(name) ?? 0) + 1);
+  }
+  const count = (...names: string[]) => names.reduce((sum, n) => sum + (casts.get(n) ?? 0), 0);
+  const spec = row.spec ?? '';
+  switch (row.className) {
+    case 'Mage': return ['Fire', 'Frost'].includes(spec) && count('Frostfire Bolt') > count('Frostbolt', 'Fireball') ? 'Frostfire' : undefined;
+    case 'Paladin': return row.group !== 'healer' && row.group !== 'tank' && count('Holy Shock') > 1 ? 'Shockadin' : undefined;
+    case 'Priest': return spec !== 'Shadow' && count('Smite') > count('Greater Heal', 'Heal', 'Flash Heal', 'Renew', 'Penance') ? 'Smite' : undefined;
+    // Siphon Life and Conflagrate sit too deep in their trees for a 20/11/20 build.
+    default: return spec !== 'Demonology' && !count('Siphon Life', 'Conflagrate') && count('Shadow Bolt') > count('Wrack', 'Incinerate') ? 'DS/Ruin' : undefined;
+  }
+}
+
 /** One player's casts, cooldowns and buffs next to the simulated rotation for their spec. */
 export function buildRotation(report: Report, data: FightData, row: GameplayRow, end: number, reference: RotationReference): Rotation {
   const enemies = new Set(data.fight.enemyNPCs);
@@ -74,7 +94,11 @@ export function buildRotation(report: Report, data: FightData, row: GameplayRow,
       ...[...casts].filter(([name, c]) => !known.has(name) && c.times.length > 1 && (damage.get(name) || fillsTime(name)))
         .map(([name, c]) => use(name, c.spell)).sort((a, b) => b.casts - a.casts).slice(0, 8),
     ],
-    cooldowns: reference.cooldowns.map((c) => ({ ...c, used: (c.logged ?? [c.name]).flatMap((n) => casts.get(n)?.times ?? []).sort((a, b) => a - b) })),
+    cooldowns: reference.cooldowns.map((c) => {
+      const used = (c.logged ?? [c.name]).flatMap((n) => casts.get(n)?.times ?? []);
+      if (!used.length && c.buff) used.push(...(spans.get(`self ${c.buff}`) ?? []).map((s) => s.from));
+      return { ...c, used: used.sort((a, b) => a - b) };
+    }),
     auras: reference.auras.map((a) => ({
       ...a,
       actual: row.alive > 0 ? (100 * aliveTime(aura(a))) / row.alive : 0,

@@ -8,6 +8,7 @@ const checks = {
   'Worker tests': ['--test', '--disable-warning=ExperimentalWarning', 'test/worker.test.mjs'],
   'Raid buff tests': ['--test', '--disable-warning=ExperimentalWarning', 'test/raid-buffs.test.mjs'],
   'Pull list tests': ['--test', '--disable-warning=ExperimentalWarning', 'test/pull-list.test.mjs'],
+  'Rotation tests': ['--test', 'test/rotation.test.mjs'],
   'Raid marker tests': ['--test', '--disable-warning=ExperimentalWarning', 'test/raid-markers.test.mjs'],
   'Build and size': ['scripts/bundle-size.mjs'],
   'Licence list': ['scripts/third-party.mjs', '--check'],

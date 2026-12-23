@@ -255,7 +255,7 @@ L.CHATTABRESIZE_PRESET_DESC = "지금 쓰는 편집 모드 레이아웃은 게�
     .. "불러올 때까지만 유지됩니다. 편집 모드에서 레이아웃을 직접 만들면 높이가 거기에 저장됩니다."
 
 -- HideChatButtons
-L.HIDECHATBUTTONS_TITLE = "대화 버튼 숨기기"
+L.HIDECHATBUTTONS_TITLE = "대화 버튼 흐리게 표시"
 L.HIDECHATBUTTONS_DESC = "마우스가 대화창 위에 오기 전까지 대화창 옆의 버튼을 숨기고, 탭과 함께 나타나고 "
     .. "흐려지게 합니다."
 

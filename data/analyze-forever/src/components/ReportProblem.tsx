@@ -1,5 +1,6 @@
 import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { TicketStatus } from './TicketStatus';
 import { Turnstile } from './Turnstile';
 
 /** Where a problem report was raised, so the state can be rebuilt later. */
@@ -42,7 +43,7 @@ function newReportNumber(now: Date) {
 /**
  * Sends the report to the site's Worker (worker/index.ts), which checks the CAPTCHA and posts it
  * to Discord. Without a local Worker (npm run dev:worker), the dev server keeps reports in this browser's
- * localStorage. Returns whether the report was sent.
+ * localStorage. Returns whether the report was sent, and the ticket to follow it with if there is one.
  */
 async function submitReport(report: ProblemReport, token: string | null) {
   const failed = 'The report could not be sent. Check your connection and try again.';
@@ -51,7 +52,7 @@ async function submitReport(report: ProblemReport, token: string | null) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ report, token }),
   }).catch(() => { throw new Error(failed); });
-  if (answer.ok) return true;
+  if (answer.ok) return { delivered: true, ticket: (await answer.json().catch(() => null) as { ticket?: string } | null)?.ticket };
   const body = await answer.json().catch(() => null) as { error?: string } | null;
   // Vite's proxy answers without a message when no Worker is running.
   if (import.meta.env.DEV && !body) {
@@ -59,7 +60,7 @@ async function submitReport(report: ProblemReport, token: string | null) {
     saved.push(report);
     localStorage.setItem(STORE, JSON.stringify(saved.slice(-50)));
     console.info('[problem report]', report);
-    return false;
+    return { delivered: false };
   }
   throw new Error(body?.error ?? failed);
 }
@@ -85,7 +86,7 @@ function ReportDialog({ context: live, players, onClose }: { context: ReportCont
   const [kind, setKind] = useState(KINDS[0]!);
   const [player, setPlayer] = useState('');
   const [description, setDescription] = useState('');
-  const [sent, setSent] = useState<{ id: string; delivered: boolean } | null>(null);
+  const [sent, setSent] = useState<{ id: string; delivered: boolean; ticket?: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(import.meta.env.DEV ? DEV_TOKEN : null);
@@ -128,7 +129,7 @@ function ReportDialog({ context: live, players, onClose }: { context: ReportCont
       snapshot,
     };
     try {
-      setSent({ id: report.id, delivered: await submitReport(report, token) });
+      setSent({ id: report.id, ...await submitReport(report, token) });
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : String(problem));
       // A CAPTCHA token works once, so the next try needs a new one.
@@ -148,7 +149,8 @@ function ReportDialog({ context: live, players, onClose }: { context: ReportCont
         </div>
         {sent ? (
           <div className="report-done">
-            <p>{sent.delivered ? 'Thanks, the report was sent.' : 'Saved in this browser only: the local Worker is not running.'}</p>
+            {sent.ticket ? <TicketStatus id={sent.ticket} />
+              : <p>{sent.delivered ? 'Thanks, the report was sent.' : 'Saved in this browser only: the local Worker is not running.'}</p>}
             <p>Report number <b className="report-number">{sent.id}</b></p>
             <p className="muted small">Quote this number when you follow up. It points to the log, pull and table you were looking at.</p>
             <button type="button" className="primary" onClick={onClose}>Close</button>

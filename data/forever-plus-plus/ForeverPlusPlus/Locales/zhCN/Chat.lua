@@ -234,7 +234,7 @@ L.CHATTABRESIZE_PRESET_DESC = "你的编辑模式布局是游戏自带的，无�
     .. "创建自己的布局，高度就会保存在其中。"
 
 -- HideChatButtons
-L.HIDECHATBUTTONS_TITLE = "隐藏聊天按钮"
+L.HIDECHATBUTTONS_TITLE = "淡出聊天按钮"
 L.HIDECHATBUTTONS_DESC = "隐藏聊天窗口旁的按钮，直到鼠标指向聊天，并随其标签淡入淡出。"
 
 -- HideChatTabs

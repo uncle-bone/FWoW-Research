@@ -98,6 +98,9 @@ L.ADDONSLIST_UNGROUP_DESC = "Verschiebt deaktivierte Addons aus ihrer Gruppe in 
     .. "der Liste, sodass eine Gruppe nur die Addons zeigt, die an sind."
 L.ADDONSLIST_NOTES = "Notizen durchsuchen"
 L.ADDONSLIST_NOTES_DESC = "Lässt das Suchfeld auch Wörter in den Notizen eines Addons finden."
+L.ADDONSLIST_ALL = "Standardmäßig alle Charaktere"
+L.ADDONSLIST_ALL_DESC = "Wählt beim Öffnen der Addon-Liste alle Charaktere aus. Wählt im Dropdown-Menü Euren Charakter aus, um Addons nur für ihn zu ändern."
+L.ADDONSLIST_ALL_COMBAT = "Wenn Ihr die Liste im Kampf öffnet, bleibt die aktuelle Auswahl erhalten."
 L.ADDONSLIST_SETS = "Addon-Sets"
 L.ADDONSLIST_SETS_DESC = "Fügt neben „Alle deaktivieren“ ein Auswahlmenü „Sets“ hinzu, um unter einem "
     .. "Namen zu speichern, welche Addons an sind, und dieses Set später wieder einzuschalten."
@@ -166,6 +169,10 @@ L.MINIMAPBUTTON_WEIGHTS = "Wertegewichtung: %s" -- the tree Upgrade Arrows judge
 L.MINIMAPBUTTON_MENU_WEIGHTS = "Wertegewichtung im Menü"
 L.MINIMAPBUTTON_MENU_WEIGHTS_DESC = "Zeigt das Untermenü „Wertegewichtung“ in den Schnellschaltern zum Wechseln "
     .. "des Talentbaums, nach dem Verbesserungspfeile Ausrüstung bewertet."
+L.MINIMAPBUTTON_FOCUS = "Fokusmarkierung: %s"
+L.MINIMAPBUTTON_MENU_FOCUS = "Fokusmarkierung im Menü"
+L.MINIMAPBUTTON_MENU_FOCUS_DESC = "Zeigt das Untermenü „Fokusmarkierung“ in den Schnellschaltern zum Wählen des "
+    .. "Symbols von „Fokus und Markierung“ oder zum Ausschalten."
 -- The tooltip's hints: what a click does, then the click.
 L.MINIMAPBUTTON_HINT_SETTINGS = "Einstellungen öffnen"
 L.MINIMAPBUTTON_HINT_WELCOME = "Über Forever++"
@@ -211,7 +218,7 @@ L.MINIMAPBUTTON_CLEAR_ALL_KEY_DESC = "Die Taste, die Ihr beim Klick auf den Knop
     .. "vorher nach."
 
 -- Commands
-L.COMMANDS_TITLE = "Slash-Befehle"
+L.COMMANDS_TITLE = "Befehlskürzel"
 L.COMMANDS_DESC = "Fügt kurze Slash-Befehle hinzu: /rl zum Neuladen des Interface, /clear zum "
     .. "Leeren eines Chatfensters, /kb zum Belegen von Tasten und /pull für einen Pull-Timer. /way "
     .. "gehört zu Wegpunkte."
@@ -266,7 +273,7 @@ L.MOVABLEFRAMERATE_DESC = "Verschiebt den Bildratentext (Strg+R) im Bearbeitungs
     .. "hinsetzt."
 
 -- CompatibleAddons
-L.COMPATIBLEADDONS_TITLE = "Kompatible Addons"
+L.COMPATIBLEADDONS_TITLE = "Installierte Addons nutzen"
 L.COMPATIBLEADDONS_DESC = "Setzt die Gegenstandsmarkierungen und Kartensymbole von Forever++ in die "
     .. "Fenster Eurer Taschen-, Karten- und Beute-Addons und liest die Quest- und Rollenspieldaten von "
     .. "QuestieDB und Total RP 3."
@@ -283,7 +290,9 @@ L.COMPATIBLEADDONS_OPENMAP_DESC = "Zeigt alle Symbole von Forever++ auch aus den
     .. "und interessante Orte."
 L.COMPATIBLEADDONS_POLESTAR_DESC = "Zeigt die unten angehakten Gegenstandsmarkierungen auf den "
     .. "Gegenständen im Fenster des Addons Polestar: den Belohnungen eines Guides, den Questbelohnungen "
-    .. "und der Bossbeute eines Dungeons und dem Gegenstand, den die Suche zeigt."
+    .. "und der Bossbeute eines Dungeons und dem Gegenstand, den die Suche zeigt. "
+    .. "Beim Abdunkeln beim Händler auch Gegenstände berücksichtigen, die laut Polestar "
+    .. "noch für eine Quest benötigt werden."
 L.COMPATIBLEADDONS_QUESTIEDB_DESC = "Liest Daten zu Quests, Kreaturen, Gegenständen und Objekten aus dem "
     .. "Addon QuestieDB, für die Module und Optionen, die sie brauchen, etwa „Questnadeln“, "
     .. "„Quest-Namensplaketten“ und „Quests“ von „Gegenstands-Tooltips“."
@@ -291,6 +300,8 @@ L.COMPATIBLEADDONS_QUESTIEDB_WARNING = "Die Daten von QuestieDB stammen von dess
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING_DESC = "Wo eine Quest, eine Kreatur oder eine Beute fehlt oder am "
     .. "falschen Ort ist, steht es so in QuestieDB, und eine Aktualisierung von QuestieDB behebt es. "
     .. "Die Erfahrung einer Quest ist eine Schätzung."
+L.COMPATIBLEADDONS_QUESTNAMES = "Questnamen von Polestar"
+L.COMPATIBLEADDONS_QUESTNAMES_DESC = "Entfernt den Zusatz „kept“, den das Addon Polestar beim Ausblenden hinter einem Questnamen zurücklässt, damit er sich nicht wiederholt."
 L.COMPATIBLEADDONS_TRP3_DESC = "Liest die Rollenspielnamen, Namensfarben und Symbole, die Spieler im "
     .. "Addon Total RP 3 festlegen, für die Total-RP-3-Optionen von „Spieler-Namensplaketten“ unter "
     .. "„Namensplaketten“."
@@ -307,7 +318,7 @@ L.OVERLAP_NOTICE_DESC = "Beide erledigen dieselbe Aufgabe, also geschieht sie do
     .. "das andere rückgängig. Forever++ ändert an keinem der beiden Addons etwas."
 
 -- APICompatibility
-L.APICOMPAT_TITLE = "API-Kompatibilität"
+L.APICOMPAT_TITLE = "Addon-APIs bereitstellen"
 L.APICOMPAT_DESC = "Vertritt Auctionator, Pawn oder TomTom, solange es nicht installiert ist, damit "
     .. "Addons, die dafür gemacht sind, etwa Cheap Upgrades und Questie, stattdessen die Auktionspreise, "
     .. "die Wertegewichtung und die Kartenmarkierung von Forever++ nutzen."

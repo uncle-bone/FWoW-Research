@@ -209,3 +209,29 @@ eq(Bags.IsQuestItem(1, 1, 20), false, "quest item: not anything else")
 C_Container = nil
 T.load("Lib/Bags", ns)
 eq(ns.Bags.Each(function() return true end), nil, "bags: no walk on a client without C_Container")
+
+-- A quest later in the guide can need an ordinary sellable item. Never infer that it is safe
+-- to sell from an absent or outdated Polestar, or keep an old answer as the guide moves on.
+local needed, calls = 20, 0
+C_AddOns = { IsAddOnLoaded = function(name) return name == "Polestar" end }
+_G.Polestar = { API = { IsItemNeeded = function(id)
+    calls = calls + 1
+    return id == needed
+end } }
+eq(Bags.PolestarNeeds(20), false, "Polestar off by default")
+eq(calls, 0, "no query while integration is off")
+ns.OtherAddons.DEFAULTS.polestar = true
+eq(Bags.PolestarNeeds(20), true, "quest ahead needs the item")
+needed = 30
+eq(Bags.PolestarNeeds(20), false, "recheck as the guide advances")
+eq(Bags.PolestarNeeds(30), true, "new quest item")
+eq(Bags.PolestarNeeds(nil), false, "no item")
+eq(calls, 3, "only query item IDs")
+_G.Polestar.API.IsItemNeeded = function() error("unavailable") end
+eq(Bags.PolestarNeeds(30), false, "failed query leaves native rules alone")
+_G.Polestar.API.IsItemNeeded = function() return "false" end
+eq(Bags.PolestarNeeds(30), false, "require an explicit true")
+_G.Polestar = {}
+eq(Bags.PolestarNeeds(30), false, "older Polestar without the query")
+_G.Polestar = nil
+eq(Bags.PolestarNeeds(30), false, "no Polestar")

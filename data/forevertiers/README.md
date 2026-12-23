@@ -135,6 +135,10 @@ cenário de raide (buffs de raide completos, os mesmos para todas as specs; 1 al
 - Tanques: dano recebido por segundo (menos é melhor), mais ameaça, autocura e chance de morrer.
 - Builds experimentais (`exp`) aparecem na linha EXP da tier list.
 
+Todas as builds são comparadas com equipamento pré-raide. Quando o preset do WoWSims passa a usar equipamento de raide, o
+campo `pre` em `tools/sims/builds.py` aponta para o conjunto pré-raide da spec; `run.py` recusa uma build com mais de 2 itens
+de raide (ela mantém os últimos números e o robô avisa). Uma build que o WoWSims remove falha sozinha, sem derrubar as outras.
+
 ### PvP (consenso)
 
 Ninguém mede PvP com números no Forever: o simulador e o Warcraft Logs só cobrem PvE, e não há arena. O modo **PvP**

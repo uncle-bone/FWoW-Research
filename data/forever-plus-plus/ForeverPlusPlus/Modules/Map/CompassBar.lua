@@ -373,6 +373,21 @@ local function labelSize()
     return floor(labelBase * module.db.markerSize / 16 + 0.5)
 end
 
+-- The labels' size, outline, Smooth Text, and font as last looked up, and a number for that look: a
+-- marker whose labels have another number is styled again. Looked up once a redraw, not for each
+-- marker, and compared piece by piece, so a redraw makes no string.
+local labelStyle, styledSize, styledOutline, styledSmooth, styledFace = 0, nil, nil, nil, nil
+
+local function checkLabelStyle()
+    local db, Fonts = module.db, ns.Fonts
+    local size, outline, smooth = labelSize(), Fonts.Outline(db.outline), Fonts.Smooth(db.smooth)
+    local face = Fonts.Face(Fonts.GLOBAL)
+    if size ~= styledSize or outline ~= styledOutline or smooth ~= styledSmooth or face ~= styledFace then
+        styledSize, styledOutline, styledSmooth, styledFace = size, outline, smooth, face
+        labelStyle = labelStyle + 1
+    end
+end
+
 local function setLabelFont(text, template, size)
     local font = _G[template]
     local path, flags, _
@@ -755,13 +770,10 @@ local function placeMarker(target, delta, yards, edge, alpha)
         m.shownYards, m.shownName = nil, nil
     end
     m.yards = yards
-    local text = labelSize()
-    local style = text .. ":" .. ns.Fonts.Outline(db.outline) .. ":" .. tostring(ns.Fonts.Smooth(db.smooth))
-        .. ":" .. (ns.Fonts.Face(ns.Fonts.GLOBAL) or "")
-    if m.labelStyle ~= style then
-        m.labelStyle = style
-        setLabelFont(m.name, "GameFontNormalSmall", text)
-        setLabelFont(m.distance, "GameFontHighlightSmall", text)
+    if m.labelStyle ~= labelStyle then
+        m.labelStyle = labelStyle
+        setLabelFont(m.name, "GameFontNormalSmall", styledSize)
+        setLabelFont(m.distance, "GameFontHighlightSmall", styledSize)
     end
     local size = floor(db.markerSize * (target.important and 1.15 or 1))
     m:SetSize(size, size)
@@ -908,6 +920,7 @@ local function draw(heading, facing, sample)
     end
     -- The markers.
     used = 0
+    checkLabelStyle()
     wipe(shownList)
     local list = targets
     local _, px, py

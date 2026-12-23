@@ -268,7 +268,7 @@ L.CHATTABRESIZE_PRESET_DESC = "Your Edit Mode layout is one that comes with the 
     .. "and the height is saved in it."
 
 -- HideChatButtons
-L.HIDECHATBUTTONS_TITLE = "Hide Chat Buttons"
+L.HIDECHATBUTTONS_TITLE = "Fade Chat Buttons"
 L.HIDECHATBUTTONS_DESC = "Hide the buttons beside the chat window until the mouse is over the "
     .. "chat, fading in and out with its tabs."
 

@@ -78,3 +78,107 @@ draw(combined)
 core.SetEnabled("Marks", false)
 nextFrame()
 eq(#drawn, 1, "once a frame: a queued draw is dropped while the module is off")
+
+-- Multiple marks on the same bag addon share a single view of its pooled buttons per redraw.
+local watches, scans, reads = {}, 0, 0
+local slot = 1
+core.BagAddons = {
+    Watch = function(part, fn) watches[fn] = part end,
+    EachButton = function(visit)
+        scans = scans + 1
+        visit({ icon = "bag" }, 0, slot, false)
+        visit({ icon = "bank" }, 6, 1, true)
+    end,
+}
+C_Container = { GetContainerItemLink = function(bag, index)
+    reads = reads + 1
+    if bag == 0 then return "item:" .. index end
+end }
+local function makeMark()
+    local part = { enabled = true, db = { bags = true, bank = true }, Hook = function() end }
+    local walk = ItemButtons.Walk(part, function(icon, link)
+        part[icon] = tostring(link)
+    end, { places = { "bags", "bank" } })
+    walk:Hook()
+    return part, walk
+end
+local a, walk = makeMark()
+local b = makeMark()
+local function notify()
+    for fn, part in pairs(watches) do
+        if part.enabled then fn() end
+    end
+end
+notify()
+notify()
+nextFrame()
+eq(scans, 1, "bag addon: one enumeration for two marks and repeated view notifications")
+eq(reads, 2, "bag addon: one link lookup per visible button, including an empty slot")
+eq(a.bag, "item:1", "bag addon: first mark sees the item")
+eq(b.bag, "item:1", "bag addon: second mark sees the item")
+eq(b.bank, "nil", "bag addon: empty slot clears")
+slot = 2
+notify()
+b.enabled = false
+nextFrame()
+eq(a.bag, "item:2", "bag addon: read a pooled button again after relayout")
+eq(b.bag, "item:1", "bag addon: drop queued work on disable")
+a.db.bank = false
+walk:Refresh()
+eq(a.bank, "false", "bag addon: an unchecked bank clears independently of bags")
+slot = 3
+notify()
+nextFrame()
+eq(a.bag, "item:3", "bag addon: the only remaining mark still follows the next layout")
+b.enabled = true
+notify()
+nextFrame()
+eq(a.bank, "false", "bag addon: shared redraw still honors the disabled bank")
+eq(b.bank, "nil", "bag addon: another mark can still read that bank slot")
+local before = scans
+notify()
+a.enabled, b.enabled = false, false
+nextFrame()
+eq(scans, before, "bag addon: skip the whole view if all queued marks are disabled")
+
+-- The guild bank: marked by the Bank checkbox, or the Bags one for a mark without a bank.
+do
+    local loaded
+    core.AddOns = { WhenLoaded = function(_, fn) loaded = fn end, Cancel = function() loaded = nil end }
+    local function button(id)
+        return { icon = "slot" .. id, GetID = function() return id end }
+    end
+    local shown = true
+    GuildBankFrame = { mode = "bank", IsShown = function() return shown end,
+        Columns = { { Buttons = { button(1), button(2) } }, { Buttons = { button(15) } } } }
+    GetCurrentGuildBankTab = function() return 3 end
+    GetGuildBankItemLink = function(tab, id) return id ~= 2 and "item:" .. tab .. id or nil end
+    local function guildMark(places, db)
+        local part = { enabled = true, db = db, seen = {} }
+        function part:Hook(_, method, fn) self.hooked, self.draw = method, fn end
+        local guildWalk = ItemButtons.Walk(part, function(icon, link)
+            part.seen[icon] = tostring(link)
+        end, { places = places })
+        guildWalk:Hook()
+        return part, guildWalk
+    end
+    local part, guildWalk = guildMark({ "guildbank", "bank" }, { bank = true })
+    eq(next(part.seen), nil, "guild bank: nothing until its addon loads")
+    loaded()
+    eq(part.hooked, "Update", "guild bank: follows Blizzard's redraw")
+    eq(part.seen.slot1, "item:31", "guild bank: the shown tab's slot")
+    eq(part.seen.slot2, "nil", "guild bank: an empty slot clears")
+    eq(part.seen.slot15, "item:315", "guild bank: every column")
+    part.db.bank = false
+    part.draw()
+    eq(part.seen.slot1, "false", "guild bank: off with the Bank checkbox")
+    part.seen, GuildBankFrame.mode = {}, "log"
+    part.draw()
+    eq(next(part.seen), nil, "guild bank: a log marks nothing")
+    GuildBankFrame.mode = "bank"
+    guildWalk:Stop()
+    eq(loaded, nil, "guild bank: stops waiting")
+    local known = guildMark({ "guildbank", "bags" }, { bags = true })
+    loaded()
+    eq(known.seen.slot1, "item:31", "guild bank: by Bags for a mark without a bank")
+end

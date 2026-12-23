@@ -257,7 +257,7 @@ local function fill(id, settings, data, preset)
     end
 end
 
----Makes a profile, with nothing changed from the defaults or as a copy of `from` (based on the
+---Makes a profile on All Modules Off or as a copy of `from` (based on the
 ---same preset, if it is), and returns its id, or nil and why not (the name is empty or taken). This
 ---character stays on its profile.
 ---@param name string
@@ -277,7 +277,7 @@ function Profiles.Create(name, from)
     end
     saved.profileSerial = serial
     local id = "p" .. serial
-    profiles[id] = { name = clean }
+    profiles[id] = { name = clean, preset = "off" }
     if from and Profiles.Exists(from) then
         fill(id, contents(from))
     end

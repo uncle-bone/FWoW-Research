@@ -19,8 +19,8 @@
    "sha256": "3a654c1524c93f143a8d797b849a3b01d72846241cb54e30682deb86a19ed934"
   },
   ".github/workflows/update-sims.yml": {
-   "bytes": 4579,
-   "sha256": "28c644e474cc7301867de932acd7631965947904d3dac8f1c6fcb1b772cc0a8d"
+   "bytes": 4816,
+   "sha256": "f83b28399fdc11124ef25b316af4ebece051ee84223cbebeeb491fa58815b1e8"
   },
   ".gitignore": {
    "bytes": 61,
@@ -35,8 +35,8 @@
    "sha256": "4eda64b722dd0995c710aa1d8d521ca7e574f0447848653739bd98ded02258b4"
   },
   "README.md": {
-   "bytes": 16372,
-   "sha256": "2bc221300615aaad92f9262c97e7b592212c2be4e7b988baae23067b7365e047"
+   "bytes": 16755,
+   "sha256": "75b250d23e0e58319c0a00f215458eb64a493d6a02063b851d0ce168f11b1b6c"
   },
   "addon/ForeverTiers/Core.lua": {
    "bytes": 19367,
@@ -111,16 +111,16 @@
    "sha256": "e5a23bb8674a48e6cd5f16ee799ade7909bd9cfeef0ce87e3203f68731a96e48"
   },
   "data/gear.json": {
-   "bytes": 129987,
-   "sha256": "c3975778b0fe9cb6db30e4aabbae2dcf35646ddc5004bb21419bf297bbf6a4d8"
+   "bytes": 135495,
+   "sha256": "2d95f8df882f2f99b1ec9994be2b6d29c8b249a0f0310d93c78737f907f19452"
   },
   "data/items.json": {
-   "bytes": 144384,
-   "sha256": "63cec8701059aac70b0f526e50c5f099c5e9fcd243fbf6f0a4878e386fdbf797"
+   "bytes": 144651,
+   "sha256": "c2a0ae0753a3dfe2ae9819c92bb7264c1b68fd30a1fff85b147b09c7ab5dc569"
   },
   "data/logs.json": {
-   "bytes": 33075,
-   "sha256": "3bf6a704e4ec0ef5bcf9df007611c72dd47a80f536c20d8885e09d686015662c"
+   "bytes": 33082,
+   "sha256": "762f21591e7ca6aee1a83d31324ce3a6136d8fd4023e7dec5262b62e54dc58ef"
   },
   "data/pvp.json": {
    "bytes": 6225,
@@ -131,8 +131,8 @@
    "sha256": "aa70e29bb0a704ce632c0d7767f0631168f02b3bbd8b8fd337d111c58f4f2672"
   },
   "data/sims.json": {
-   "bytes": 47471,
-   "sha256": "3b40dae9f3471b1e7ebdb02c0d9f34576d803f09641c4acc6fa59699d28af5ba"
+   "bytes": 45807,
+   "sha256": "eff0a47d25904c24641749f77d1f8064b7581343bc557fff89e41509f82b012e"
   },
   "data/spells.json": {
    "bytes": 93187,
@@ -148,7 +148,7 @@
   },
   "data/talents.json": {
    "bytes": 56238,
-   "sha256": "2575efd2b11c864d2e5b12839c67b824c60dd048c181874bc3b10757ec3320f4"
+   "sha256": "623d03c5058bf57c724969b87e4c6855ba75eaef591abbc30c1dc028d7b9fb60"
   },
   "index.html": {
    "bytes": 6031,
@@ -219,16 +219,16 @@
    "sha256": "b7145811d6596426d35ecc53d5d87db95725fabc6c2360c7a16120cf78bae7e7"
   },
   "tools/sims/builds.py": {
-   "bytes": 17238,
-   "sha256": "c606047fbd7d04bc4ddeee81f706ebfe630cd4540bf0f0c559d45fc60142bc82"
+   "bytes": 17598,
+   "sha256": "51040503430e720877747bfa3f782d11a362b7d87ee9fc530a993d05c28f80a2"
   },
   "tools/sims/gear.py": {
-   "bytes": 18846,
-   "sha256": "9b31f08856da58894e2c3985efd3177c261b9c7f454b0aa8308c847aa8aa25a9"
+   "bytes": 19076,
+   "sha256": "20b673cf70da20b28f15c086a214f825d3154b85bc5e9b1c18ad24527d68bf3c"
   },
   "tools/sims/run.py": {
-   "bytes": 14605,
-   "sha256": "51fe5580e964a67ad8f883cb01042fa58d3dd43830f8093ef00f37192cc9622c"
+   "bytes": 15719,
+   "sha256": "cf96c62f4df648490209e1488b0d70b850e51a80f65beccf7b629901c54f78ab"
   },
   "tools/sims/talents.py": {
    "bytes": 4588,
@@ -263,12 +263,12 @@
    "sha256": "9b23664a218913e9ee4ca1bb5bcc190f2bf917a637a3bc5d40cdc7e53c0fff9f"
   }
  },
- "last_changed_utc": "2026-12-22T19:57:02Z",
+ "last_changed_utc": "2026-12-23T15:58:42Z",
  "source": "https://github.com/forevertiers/forevertiers.github.io",
- "total_bytes": 7521363,
+ "total_bytes": 7527805,
  "upstream_commit": {
-  "date": "2026-12-22T18:05:19Z",
-  "message": "Guides: re-read the Wowhead guides edited since the last sync",
-  "sha": "c99589ef419d69f1b72f64f96a24d6b1962de8c9"
+  "date": "2026-12-23T13:01:52Z",
+  "message": "Sim gear: WoWSims Forever v1.0.130",
+  "sha": "021f60c01be4e595ed0a29cbbcf4b3b52a580275"
  }
 }

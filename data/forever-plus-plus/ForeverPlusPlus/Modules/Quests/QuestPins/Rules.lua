@@ -4,7 +4,7 @@ local _, ns = ...
 
 local type, format = type, string.format
 local UnitLevel, UnitRace, UnitClass, UnitFactionGroup = UnitLevel, UnitRace, UnitClass, UnitFactionGroup
-local C_QuestLog = C_QuestLog
+local C_QuestLog, GetMaxPlayerLevel = C_QuestLog, GetMaxPlayerLevel
 
 local L = ns.L
 local QuestieDB = ns.QuestieDB
@@ -197,9 +197,29 @@ function internal.Level(id)
     return info and levelOf(id, info) or nil
 end
 
+-- The XP filter, tooltip and sample agree about characters at the level cap.
+function internal.BelowCap(level)
+    local cap = GetMaxPlayerLevel and GetMaxPlayerLevel()
+    return ns.IsNumber(level) and (not ns.IsNumber(cap) or level < cap)
+end
+
+---Positive XP for this quest alone at the player's level, or nil if none is known.
+---@param id number
+---@param level? number
+---@return number?
+function internal.QuestXP(id, level)
+    level = level or UnitLevel("player")
+    if internal.BelowCap(level) then
+        local xp = QuestieDB.QuestXP(id, level)
+        if ns.IsNumber(xp) and xp > 0 then
+            return xp
+        end
+    end
+end
+
 ---Whether the player can take a quest and has a reason to see its pin: true, or false with why
 ---("done", "log", "hidden", "kind", "war effort", "prerequisite", "taken", "race", "class",
----"skill", "level", "reputation", "low", "high"). True comes with "upcoming" for a quest the
+---"skill", "level", "reputation", "low", "high", "no XP"). True comes with "upcoming" for a quest the
 ---player is a few levels short of, shown ahead of time with Upcoming Quests on, or "low" for a
 ---low-level quest shown faded.
 ---@param id number
@@ -266,6 +286,8 @@ function internal.Check(id)
     local shown, low = internal.LevelShown(player, levelOf(id, info))
     if not shown then
         return false, low
+    elseif db.xpOnly and not internal.QuestXP(id, player) then
+        return false, "no XP"
     end
     return true, upcoming and "upcoming" or low
 end

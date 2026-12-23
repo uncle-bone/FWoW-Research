@@ -6,8 +6,8 @@
 -- layout picked by hand stays, and nothing asks to reload when the addons already match.
 --
 -- Its setups are kept for the account and not in a profile, since it changes the profile; only
--- whether it is on is a profile's, as for any module. So a profile it switches to has it turned
--- on, or it could never switch back. Which of the two it last set up for is kept for each
+-- whether it is on is a profile's. Switching back automatically needs it enabled in both.
+-- Which of the two it last set up for is kept for each
 -- character. A setup with nothing chosen changes nothing, so it costs one check at login until
 -- something is. Off by default: while it's off its page is gone and nothing is checked.
 --
@@ -93,13 +93,6 @@ local function apply(mode)
     local profile = setup.profile
     if profile and Profiles.Exists(profile) and Profiles.Current() ~= profile then
         Profiles.SwitchAndSay(profile)
-        -- After the switch, which waits for combat too: on in the profile it switched to, or
-        -- this character would stay on that profile whatever interface it logs in on next.
-        ns.AfterCombat(function()
-            if Profiles.Current() == profile and not module.enabled then
-                ns.SetEnabled(module.name, true)
-            end
-        end)
         changed = true
     end
     if setup.layout then

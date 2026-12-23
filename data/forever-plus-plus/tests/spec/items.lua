@@ -83,7 +83,7 @@ do
     for _, name in ipairs({ "EachBagButton", "EachOpenBag", "EachBankButton", "EachMerchantItem",
         "EachAuctionRow", "EachLootSlot", "EachRoll", "MerchantShown", "HookBags", "HookBank",
         "HookMerchant", "HookLoot", "HookRolls", "HookAuction", "CancelAuction", "EachAddonBagButton",
-        "HookAddonBags" }) do
+        "HookAddonBags", "HookGuildBank", "CancelGuildBank" }) do
         real[name] = IB[name]
     end
     local hooked, buyback = {}, nil
@@ -100,13 +100,15 @@ do
         fn(nil, "addonBagIcon", 1, 4, false)
         fn(nil, "addonBankIcon", 7, 5, true)
     end
-    for _, name in ipairs({ "HookBags", "HookBank", "HookLoot", "HookRolls", "HookAuction", "HookAddonBags" }) do
+    for _, name in ipairs({ "HookBags", "HookBank", "HookLoot", "HookRolls", "HookAuction", "HookAddonBags",
+        "HookGuildBank" }) do
         IB[name] = function() hooked[#hooked + 1] = name end
     end
     IB.HookMerchant = function(_, _, clear)
         hooked[#hooked + 1] = "HookMerchant"
         buyback = clear
     end
+    IB.CancelGuildBank = function() end
     IB.CancelAuction = function() hooked[#hooked + 1] = "CancelAuction" end
     T.env.C_Container = { GetContainerItemLink = function(bag, slot)
         return slot ~= 2 and "item:" .. bag .. slot or nil
@@ -120,7 +122,7 @@ do
     local module = { db = { bags = true, bank = true, merchant = true, auction = true, loot = false } }
     local walk = IB.Walk(module, note)
     walk:Hook()
-    eq(#hooked, 7, "walk: every place is hooked, and a bag addon's bags")
+    eq(#hooked, 8, "walk: every place is hooked, and a bag addon's bags")
     eq(next(seen), nil, "walk: hooking marks nothing by itself")
     walk:Refresh()
     eq(seen.bagIcon, "item:01@bags:0:1", "walk: a bag slot, with its bag and slot")

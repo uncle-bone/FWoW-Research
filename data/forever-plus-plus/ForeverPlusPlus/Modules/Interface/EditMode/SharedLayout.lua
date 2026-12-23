@@ -177,9 +177,10 @@ end
 
 -- Turned on while playing, not at login (this comes before the look above), by its own checkbox
 -- or with Edit Mode: the layout this character uses now is the one to share, rather than one
--- remembered from before.
+-- remembered from before. Not as a profile switch turns Edit Mode back on: the layout in use is
+-- still the last profile's then, and Profiles.OnChanged above follows with this one's.
 ns.OnModuleChanged(function(name, key)
-    if name == "EditMode" and (key == nil or key == "sharedLayout") and module.enabled then
+    if not ns.switching and name == "EditMode" and (key == nil or key == "sharedLayout") and module.enabled then
         rememberNow()
     end
 end)

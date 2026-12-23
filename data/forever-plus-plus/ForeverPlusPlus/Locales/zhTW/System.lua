@@ -89,6 +89,9 @@ L.ADDONSLIST_UNGROUP = "停用的不分組"
 L.ADDONSLIST_UNGROUP_DESC = "將已停用的插件從其分組移到列表的停用區，讓分組只顯示開啟的插件。"
 L.ADDONSLIST_NOTES = "搜尋說明"
 L.ADDONSLIST_NOTES_DESC = "讓搜尋框也能找到插件說明中的文字。"
+L.ADDONSLIST_ALL = "預設選取所有角色"
+L.ADDONSLIST_ALL_DESC = "開啟插件列表時選取所有角色。若只想變更目前角色的插件，請在下拉式選單中選取該角色。"
+L.ADDONSLIST_ALL_COMBAT = "戰鬥中開啟列表時會保留目前的選擇。"
 L.ADDONSLIST_SETS = "插件組合"
 L.ADDONSLIST_SETS_DESC = "在「全部停用」旁加入「組合」下拉選單，可將目前開啟的插件以一個名稱儲存，"
     .. "之後再重新開啟該組合。"
@@ -149,6 +152,9 @@ L.MINIMAPBUTTON_MENU_PROFILES_DESC = "當你有一個以上的設定檔時，在
 L.MINIMAPBUTTON_WEIGHTS = "屬性權重：%s" -- the tree Upgrade Arrows judges gear by, or Auto
 L.MINIMAPBUTTON_MENU_WEIGHTS = "選單中顯示屬性權重"
 L.MINIMAPBUTTON_MENU_WEIGHTS_DESC = "在快速切換中顯示「屬性權重」子選單，用來切換「升級箭頭」評估裝備所用的天賦樹。"
+L.MINIMAPBUTTON_FOCUS = "專注目標標記：%s"
+L.MINIMAPBUTTON_MENU_FOCUS = "選單中顯示專注目標標記"
+L.MINIMAPBUTTON_MENU_FOCUS_DESC = "在快速切換中顯示「專注目標標記」子選單，用來選擇「設為專注目標並標記」使用的標記或將其關閉。"
 -- The tooltip's hints: what a click does, then the click.
 L.MINIMAPBUTTON_HINT_SETTINGS = "開啟設定"
 L.MINIMAPBUTTON_HINT_WELCOME = "關於Forever++"
@@ -188,7 +194,7 @@ L.MINIMAPBUTTON_CLEAR_ALL_KEY_DESC = "錯誤捕捉器開啟時，點擊按鈕清
     .. "會先詢問。"
 
 -- Commands
-L.COMMANDS_TITLE = "斜線指令"
+L.COMMANDS_TITLE = "快捷指令"
 L.COMMANDS_DESC = "加入簡短的斜線指令：/rl重新載入介面，/clear清空聊天視窗，/kb設定按鍵，/pull開始"
     .. "開怪倒數。/way位於「導航點」。"
 L.COMMANDS_RELOAD = "/rl"
@@ -234,7 +240,7 @@ L.MOVABLEFRAMERATE_DESC = "像暴雪本身的框架一樣，在編輯模式中�
     .. "在你移動它之前，它會留在暴雪原本的位置。"
 
 -- CompatibleAddons
-L.COMPATIBLEADDONS_TITLE = "相容插件"
+L.COMPATIBLEADDONS_TITLE = "使用已安裝的插件"
 L.COMPATIBLEADDONS_DESC = "把Forever++的物品標示和地圖圖示放進你安裝的背包、地圖和掉落插件的視窗，"
     .. "並讀取QuestieDB和Total RP 3的任務與角色扮演資料。"
 L.COMPATIBLEADDONS_BAGS_TITLE = "背包插件"
@@ -248,11 +254,14 @@ L.COMPATIBLEADDONS_OPENMAP_DESC = "除了OpenMap插件地圖中央的區域，�
     .. "採集點、城鎮居民和地標。"
 L.COMPATIBLEADDONS_POLESTAR_DESC = "在Polestar插件視窗的物品上顯示下方勾選的物品標示：指南的獎勵、"
     .. "地城的任務獎勵和首領掉落，以及查詢顯示的物品。"
+    .. "啟用商人處的物品變暗功能時，也會將Polestar標示為任務仍需要的物品變暗。"
 L.COMPATIBLEADDONS_QUESTIEDB_DESC = "從QuestieDB插件讀取任務、生物、物品和物件資料，供需要它的模組和選項使用，"
     .. "例如「任務圖釘」、「任務名條」和「物品提示資訊」的「任務」。"
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING = "QuestieDB的資料出自它的作者，而不是遊戲本身。"
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING_DESC = "如果某個任務、生物或掉落缺少或位置不對，那是QuestieDB中就是如此，"
     .. "要靠QuestieDB更新來修正。任務經驗值是估算值。"
+L.COMPATIBLEADDONS_QUESTNAMES = "Polestar任務名稱"
+L.COMPATIBLEADDONS_QUESTNAMES_DESC = "隱藏Polestar插件時，移除它留在任務名稱後面的「kept」文字，避免重複出現。"
 L.COMPATIBLEADDONS_TRP3_DESC = "讀取玩家在Total RP 3插件中設定的角色扮演名字、名字顏色和圖示，"
     .. "供「名條」的「玩家名條」中的Total RP 3選項使用。"
 L.COMPATIBLEADDONS_LEVELINGBIS_DESC = "依Forever Leveling BiS插件為你的專精、等級和武器所用的屬性權重"
@@ -265,7 +274,7 @@ L.OVERLAP_NOTICE = "%s也在做同樣的事，請關閉其中一個。"
 L.OVERLAP_NOTICE_DESC = "兩者做的是同一件事，所以會做兩次，或者一個抵銷另一個。Forever++不會變更任何一個插件。"
 
 -- APICompatibility
-L.APICOMPAT_TITLE = "API 相容"
+L.APICOMPAT_TITLE = "提供插件 API"
 L.APICOMPAT_DESC = "在未安裝 Auctionator、Pawn 或 TomTom 時代替它們，讓為它們製作的插件（例如 Cheap "
     .. "Upgrades 和 Questie）改為使用 Forever++ 的拍賣價格、屬性權重和地圖標記。"
 L.AUCTIONATORCOMPAT_TITLE = "Auctionator"

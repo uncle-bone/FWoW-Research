@@ -34,7 +34,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "Упрощать их также на 
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "Рамки юнитов"
-L.UNITFRAMES_DESC = "Дополнения к рамкам юнитов Blizzard: цвета классов, полоса маны друида, драконы "
+L.UNITFRAMES_DESC = "Дополнения к рамкам юнитов Blizzard: цвета классов, полоса маны друида, высокая полоса здоровья, драконы "
     .. "на портрете, размер текста рамок группы и рамки, исключённые из применения заклинаний по кнопке мыши."
 
 -- ClickCastExceptions
@@ -73,6 +73,9 @@ L.DRUIDMANABAR_TEXT_DESC = "Показывать ману на полосе та
 L.DRUIDMANABAR_FORM_COLOR = "Голубой цвет"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "Заливать полосу маны более светлым синим, чтобы ее нельзя было "
     .. "спутать с полосой маны самой рамки игрока над ней."
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "Высокая полоса здоровья"
+L.TALLHEALTHBAR_DESC = "Удвоить высоту вашей полосы здоровья и перенести ваше имя над ней."
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "Драконы на портрете"
 L.PLAYERPORTRAIT_TITLE = "Портрет игрока"
@@ -421,6 +424,12 @@ L.NAMEPLATECOLORS_ELITE_DESC = "Цвет для элитных существ. �
 L.NAMEPLATECOLORS_CASTER = "Заклинатели"
 L.NAMEPLATECOLORS_CASTER_DESC = "Цвет для существ с маной, не попавших ни в одну из групп выше. Мана "
     .. "бывает и у тех, кто сражается только в ближнем бою."
+L.NAMEPLATECOLORS_NEUTRAL = "Не перекрашивать нейтральных существ"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "Оставлять полосу здоровья нейтрального существа в цвете "
+    .. "игры, к какому бы типу оно ни относилось."
+L.NAMEPLATECOLORS_NAMES = "Цвет имён по отношению"
+L.NAMEPLATECOLORS_NAMES_DESC = "Окрашивать имена враждебных NPC по их отношению к вам, "
+    .. "как в подсказках: красным – враждебные, жёлтым – нейтральные."
 L.NAMEPLATECOLORS_OFF = "Нет" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "Голубой"
 -- A gray row atop the module
@@ -476,6 +485,24 @@ L.TARGETMARKERS_SCALE_DESC = "Размер кольца по сравнению 
 L.TARGETMARKERS_CLEAR_ALL = "Убрать все метки на земле"
 L.TARGETMARKERS_ON_GROUND = "%s на земле" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Удерживайте Shift, чтобы поставить метку на земле" -- under the ring, in a group
+
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "Оценка урона"
+L.DAMAGEESTIMATES_DESC = "Оценивает базовый урон по одной цели до снижения за всё время действия без критических ударов. Некоторые бонусы, зависящие от цели, не учитываются."
+L.DAMAGEESTIMATES_BUILD = "В этой версии игры оценка урона неактивна. Для данных заклинаний нужна сборка Forever %s."
+L.DAMAGEESTIMATES_COLORS = "Цвета типов урона"
+L.DAMAGEESTIMATES_COLORS_DESC = "Окрашивать числа по типу урона: например, огонь оранжевым, а силы природы "
+    .. "зелёным. Урон двух типов остаётся белым."
+L.DAMAGEESTIMATES_LEARN = "Запоминать нанесённый урон"
+L.DAMAGEESTIMATES_LEARN_DESC = "Запоминает одиночные попадания из счётчика урона в боях в одиночку в открытом мире. Если оценки нет, показывает последнее попадание с учётом критического урона и снижения урона, а также число наблюдений. При отключении или перезагрузке данные удаляются."
+L.DAMAGEESTIMATES_CLEAR = "Удалить наблюдения"
+L.DAMAGEESTIMATES_OBSERVED = "Последнее попадание (n=%d)"
+L.DAMAGEESTIMATES_LINE = "Примерный урон до снижения:"
+L.DAMAGEESTIMATES_PROC = "(за срабатывание)"
+L.DAMAGEESTIMATES_TOTAL = "(всего)"
+L.DAMAGEESTIMATES_FIRST = "(первая цель или применение)"
+L.DAMAGEESTIMATES_BASE = "(только базовый)"
+L.DAMAGEESTIMATES_LIMIT = "(макс.)"
 
 -- RareAlert
 L.RAREALERT_TITLE = "Оповещение о редких"

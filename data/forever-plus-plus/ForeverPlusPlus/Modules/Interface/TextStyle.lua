@@ -77,10 +77,14 @@ module.preview = {
     end,
 }
 
+-- One table filled again each time: it's asked for on every redraw of text that follows it, and
+-- Lib/Fonts.lua reads it at once and never keeps it.
+local global = {}
 Fonts.SetGlobal(function()
     if module.enabled then
         local db = module.db
-        return { font = db.font, outline = db.outline, smooth = db.smooth }
+        global.font, global.outline, global.smooth = db.font, db.outline, db.smooth
+        return global
     end
 end)
 

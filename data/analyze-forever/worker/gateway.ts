@@ -9,9 +9,11 @@
  * An event is only the trigger: the text always comes from the channel's history. Every new connection
  * starts with a read as well, so whatever was sent in the meantime is picked up.
  */
+import { discord } from './discord';
 import { handleMessages } from './inbox';
-import { APPROVE, checkSilent, ClaudeBusy, discord, startApproved, takeAnswer } from './runs';
+import { APPROVE, awaitsApproval, checkSilent, ClaudeBusy, startApproved, takeAnswer } from './runs';
 import { type Env, record, reply, type Storage } from './shared';
+import { createTicket, readTicket } from './tickets';
 
 type Socket = WebSocket & { accept(): void };
 interface GatewayEvent { op: number; d: any; s: number | null; t: string | null }
@@ -41,9 +43,10 @@ export class DiscordConnection {
 
   constructor(private ctx: { storage: Storage }, private env: Env) {}
 
-  /** Takes an answer from Claude. Anything else connects if needed and says how it went. */
+  /** Takes an answer from Claude, and opens and reads the tickets of reports from the site. Anything else connects if needed and says how it went. */
   async fetch(request: Request): Promise<Response> {
-    if (new URL(request.url).pathname === '/answer') {
+    const { pathname, searchParams } = new URL(request.url);
+    if (pathname === '/answer') {
       try {
         return await takeAnswer(this.env, this.ctx.storage, record(await request.json()));
       } catch (error) {
@@ -52,6 +55,15 @@ export class DiscordConnection {
       }
     }
     const missing = this.missing();
+    if (pathname === '/ticket') {
+      if (request.method === 'GET') {
+        const ticket = await readTicket(this.ctx.storage, searchParams.get('id') ?? '');
+        return ticket ? reply(200, undefined, ticket) : reply(404, 'This report is unknown or older than a day.');
+      }
+      // Without the bot nobody would ever answer.
+      const ticket = missing.length ? undefined : await createTicket(this.ctx.storage, String(record(await request.json()).message));
+      return reply(200, undefined, { ticket });
+    }
     if (missing.length) return Response.json({ connected: false, problem: 'Not set: ' + missing.join(', ') });
     if (!this.socket) await this.connect();
     for (let i = 0; i < 50 && this.socket && !this.ready; i++) await new Promise(done => setTimeout(done, 100));
@@ -120,7 +132,7 @@ export class DiscordConnection {
       this.unread = true;
       this.approvals = true;
       await this.read();
-    } else if (t === 'MESSAGE_REACTION_ADD' && d.channel_id === this.env.DISCORD_CHANNEL_ID && d.emoji?.name === APPROVE) {
+    } else if (t === 'MESSAGE_REACTION_ADD' && d.emoji?.name === APPROVE && await awaitsApproval(this.ctx.storage, d.message_id)) {
       this.approvals = true;
       await this.read();
     } else if (t === 'MESSAGE_CREATE' && d.channel_id === this.env.DISCORD_CHANNEL_ID) {

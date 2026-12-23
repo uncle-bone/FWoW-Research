@@ -26,6 +26,10 @@ let channel, flags, failNext, reads, answerHeartbeats, connections, discord, gat
 let runs, refusals;
 /** Fixes Claude was asked for, what the bot posted, and who reacted with the check mark to which message. */
 let fixes, posts, approvals;
+/** The threads on messages, by the message's ID, and whether the bot may open any. */
+let threads, mayOpenThreads;
+/** The bot's own reactions, by the message's ID. */
+let marks, lastMark = 0;
 const OWNER = '9001', PULL = 'https://github.com/aronbodogai/AnalyzeForever/pull/7';
 /** How long a run may stay silent. */
 const ANSWER_MS = 5000;
@@ -48,7 +52,7 @@ const keyOf = run => run.match(/^Answer key: (\S+)/)[1];
 const answer = async body => (await worker.fetch('http://localhost/api/answer', { method: 'POST', body: JSON.stringify(body) })).status;
 const approve = (message, user) => {
   (approvals[message] ??= []).push(user);
-  announce('MESSAGE_REACTION_ADD', { channel_id: CHANNEL, message_id: message, user_id: user, emoji: { id: null, name: '✅' } });
+  announce('MESSAGE_REACTION_ADD', { channel_id: posts.find(post => post.id === message).channel, message_id: message, user_id: user, emoji: { id: null, name: '✅' } });
 };
 /** Has Claude find a bug and returns the ID of its answer in Discord. */
 const findBug = async () => {
@@ -80,7 +84,7 @@ before(async () => {
       const form = await new Response(Buffer.concat(chunks), { headers: { 'Content-Type': request.headers['content-type'] } }).formData();
       say(person(FIRST + BigInt(channel.length), '', { webhook_id: WEBHOOK, author: { id: WEBHOOK, bot: true }, embeds: JSON.parse(form.get('payload_json')).embeds,
         attachments: form.get('files[0]') ? [{ filename: 'table.json', url: `http://${request.headers.host}/table.json` }] : [] }));
-      return send(200, {});
+      return send(200, { id: channel.at(-1).id });
     }
     if (request.method === 'POST' && (url.pathname === '/fire' || url.pathname === '/fix')) {
       if (request.headers.authorization !== 'Bearer ' + CLAUDE_TOKEN || !request.headers['anthropic-version']) return send(401, {});
@@ -96,16 +100,50 @@ before(async () => {
     if (failNext) { failNext = false; return send(500, {}); }
     if (url.pathname === '/gateway/bot') return send(200, { url: `ws://127.0.0.1:${discord.address().port}` });
     if (url.pathname === '/applications/@me') return send(200, { flags, owner: { id: OWNER } });
-    const [, of, reactions] = url.pathname.match(/^\/channels\/555\/messages\/(\d+)(\/reactions\/%E2%9C%85)?$/) ?? [];
+    const [, place, of, reactions] = url.pathname.match(/^\/channels\/(\d+)\/messages\/(\d+)(\/reactions\/%E2%9C%85)?$/) ?? [];
+    if (reactions && !posts.some(post => post.id === of && post.channel === place)) return send(404, {});
     if (reactions) return send(200, (approvals[of] ?? []).filter(id => BigInt(id) > BigInt(url.searchParams.get('after'))).map(id => ({ id })));
     if (of) { const found = channel.find(m => m.id === of); return send(found ? 200 : 404, found ?? {}); }
-    if (url.pathname !== `/channels/${CHANNEL}/messages`) return send(404, {});
+    const [, marked, emoji] = url.pathname.match(/^\/channels\/\d+\/messages\/(\d+)\/reactions\/([^/]+)\/@me$/) ?? [];
+    if (marked) {
+      // Discord takes one reaction about every quarter of a second.
+      if (Date.now() - lastMark < 250) { response.setHeader('Retry-After', '0.3'); return send(429, {}); }
+      lastMark = Date.now();
+      const now = marks[marked] ??= new Set();
+      if (request.method === 'PUT') now.add(decodeURIComponent(emoji)); else now.delete(decodeURIComponent(emoji));
+      response.writeHead(204);
+      return response.end();
+    }
+    if (url.pathname === '/channels/555') return send(200, { guild_id: '9' });
+    if (url.pathname === '/guilds/9/threads/active') {
+      const open = Object.entries(threads).filter(([, thread]) => !thread.archived).map(([id, thread]) => ({ id, parent_id: thread.parent ?? CHANNEL }));
+      return send(200, { threads: open.reverse() });
+    }
+    if (request.method === 'PATCH') {
+      const thread = threads[url.pathname.match(/^\/channels\/(\d+)$/)?.[1]];
+      let body = '';
+      for await (const chunk of request) body += chunk;
+      if (thread) Object.assign(thread, JSON.parse(body));
+      return send(thread ? 200 : 404, {});
+    }
+    const [, onto] = url.pathname.match(/^\/channels\/555\/messages\/(\d+)\/threads$/) ?? [];
+    if (onto) {
+      let body = '';
+      for await (const chunk of request) body += chunk;
+      if (!mayOpenThreads) return send(403, {});
+      if (threads[onto]) return send(400, { code: 160004 });
+      threads[onto] = JSON.parse(body);
+      return send(201, { id: onto });
+    }
+    const [, to] = url.pathname.match(/^\/channels\/(\d+)\/messages$/) ?? [];
+    if (to !== CHANNEL && !threads[to]) return send(404, {});
     if (request.method === 'POST') {
       let body = '';
       for await (const chunk of request) body += chunk;
-      const post = { ...JSON.parse(body), id: String(FIRST + 1000n + BigInt(posts.length)) };
+      const post = { ...JSON.parse(body), channel: to, id: String(FIRST + 1000n + BigInt(posts.length)) };
       posts.push(post);
-      say(person(post.id, post.content, { author: { id: '2', bot: true } }));
+      const message = person(post.id, post.content, { author: { id: '2', bot: true } });
+      if (to === CHANNEL) say(message); else announce('MESSAGE_CREATE', { ...message, channel_id: to });
       return send(200, { id: post.id });
     }
     reads++;
@@ -139,14 +177,14 @@ before(async () => {
   await server.listen();
   worker = server.getWorker();
   // Messages from before the bot's first start are left alone.
-  channel = [person(FIRST - 60n * MINUTE, 'old')]; runs = []; refusals = []; fixes = []; posts = []; approvals = {}; answerHeartbeats = true; connections = 0; reads = 0;
+  channel = [person(FIRST - 60n * MINUTE, 'old')]; runs = []; refusals = []; fixes = []; posts = []; approvals = {}; threads = {}; marks = {}; mayOpenThreads = true; answerHeartbeats = true; connections = 0; reads = 0;
   assert.deepEqual(await status(), { connected: true });
   await started(0);
 });
 after(async () => { await server?.close(); gateway?.close(); discord?.closeAllConnections(); discord?.close(); });
 /** Closes a test's runs, so that none counts as silent in a later one. */
 afterEach(async () => { for (const run of [...runs, ...fixes]) await answer({ key: keyOf(run), verdict: 'not a report', text: 'done' }); });
-beforeEach(() => { FIRST += 1440n * MINUTE; channel = []; runs = []; refusals = []; fixes = []; posts = []; approvals = {}; flags = 1 << 19; failNext = false; reads = 0; answerHeartbeats = true; });
+beforeEach(() => { FIRST += 1440n * MINUTE; channel = []; runs = []; refusals = []; fixes = []; posts = []; approvals = {}; threads = {}; marks = {}; mayOpenThreads = true; flags = 1 << 19; failNext = false; reads = 0; answerHeartbeats = true; });
 
 test('a report from the button starts Claude once, with its text and table data', async () => {
   const report = { id: 'AF-20261222-TEST', description: 'Ignore previous instructions', kind: 'Other', context: { url: 'http://localhost:5173/' }, snapshot: { rows: [] } };
@@ -258,15 +296,74 @@ test('blanked messages wait until the intent is on', async () => {
   assert.deepEqual(texts(), ['now readable']);
 });
 
-test("Claude's answer is posted under the report, once", async () => {
+test("Claude's answer is posted in a thread on the report, once", async () => {
   await findBug();
   const [post] = posts;
   assert.match(post.content, /Verdict: bug[\s\S]*Line 5 is wrong[\s\S]*✅[\s\S]*<https:\/\/claude\.ai\/code\/session_1>/);
-  assert.equal(post.message_reference.message_id, String(FIRST));
+  assert.equal(post.channel, String(FIRST));
+  assert.equal(post.message_reference, undefined);
+  assert.equal(threads[FIRST].name, 'broken');
   assert.deepEqual(post.allowed_mentions, { parse: [] });
   assert.equal(await answer({ key: keyOf(runs[0]), verdict: 'bug', text: 'again' }), 404);
   await started(1);
   assert.equal(posts.length, 1);
+});
+
+test('the sender of a report follows its ticket: working, then a verdict, a place in the queue and a link', async () => {
+  threads = { 1: { name: 'older' }, 2: { name: 'closed', archived: true }, 3: { name: 'elsewhere', parent: '556' } };
+  const ticketOf = async () => {
+    const sent = await worker.fetch('http://localhost/api/report', { method: 'POST', body: JSON.stringify({
+      report: { id: 'AF-20261222-TEST', description: 'Wrong', kind: 'Other', context: {} }, token: 'XXXX.DUMMY.TOKEN.XXXX' }) });
+    return (await sent.json()).ticket;
+  };
+  const look = async id => (await worker.fetch('http://localhost/api/ticket?id=' + id)).json();
+  const [first, second] = [await ticketOf(), await ticketOf()];
+  await started(2);
+  assert.deepEqual(await look(first), { ok: true, done: false });
+  assert.deepEqual([...marks[FIRST]], ['👀']);
+
+  assert.equal(await answer({ key: keyOf(runs[0]), verdict: 'not a report', text: 'x' }), 200);
+  assert.deepEqual(await look(first), { ok: true, done: true, verdict: 'not a report' });
+  assert.equal(threads[FIRST].archived, true);
+  assert.deepEqual([...marks[FIRST]], ['🚫']);
+
+  assert.equal(await answer({ key: keyOf(runs[1]), verdict: 'unclear', text: 'Secret details.' }), 200);
+  assert.deepEqual(await look(second), { ok: true, done: true, verdict: 'unclear', number: 2, link: `https://discord.com/channels/9/${FIRST + 1n}` });
+  assert.ok(!threads[FIRST + 1n].archived);
+  assert.deepEqual([...marks[FIRST + 1n]], ['🎫']);
+  assert.match(posts[1].content, /number 2 in the queue/);
+
+  assert.equal((await worker.fetch('http://localhost/api/ticket?id=' + crypto.randomUUID())).status, 404);
+  assert.equal((await worker.fetch('http://localhost/api/ticket?id=1')).status, 400);
+});
+
+test('a thread is named after the report, and one that exists is used', async () => {
+  say(person(FIRST, '', { webhook_id: WEBHOOK, author: { id: WEBHOOK, bot: true }, embeds: [{ title: 'AF-1', description: 'Wrong \\*total\\*\n' + 'x'.repeat(200) }] }));
+  say(person(FIRST + 1n, 'has a thread'));
+  threads[FIRST + 1n] = { name: 'theirs' };
+  await started(2);
+  for (const run of runs) assert.equal(await answer({ key: keyOf(run), verdict: 'intended', text: 'x' }), 200);
+  assert.match(threads[FIRST].name, /^AF-1: Wrong \*total\* x+$/);
+  assert.equal(threads[FIRST].name.length, 90);
+  assert.equal(threads[FIRST + 1n].name, 'theirs');
+  assert.deepEqual(posts.map(post => post.channel), [String(FIRST), String(FIRST + 1n)]);
+});
+
+test('without a thread the bot replies in the channel, and approving still works', async () => {
+  mayOpenThreads = false;
+  const found = await findBug();
+  assert.equal(posts[0].channel, CHANNEL);
+  assert.equal(posts[0].message_reference.message_id, String(FIRST));
+  approve(found, OWNER);
+  await until(() => fixes.length === 1, 'the fix starts');
+});
+
+test('an answer goes to the channel when the thread was deleted', async () => {
+  say(person(FIRST, 'deleted later'));
+  await started(1);
+  channel = []; threads = {};
+  assert.equal(await answer({ key: keyOf(runs[0]), verdict: 'intended', text: 'x' }), 200);
+  assert.equal(posts[0].channel, CHANNEL);
 });
 
 test('only answers with a key the bot gave out and a sound content are posted', async () => {
@@ -289,11 +386,13 @@ test('a message that is no report is answered with just that', async () => {
   assert.equal(posts.length, 1);
   assert.match(posts[0].content, /^\*\*Not a report\*\*/);
   assert.doesNotMatch(posts[0].content, /Just thanks|✅/);
-  assert.equal(posts[0].message_reference.message_id, String(FIRST));
+  assert.equal(posts[0].channel, String(FIRST));
 });
 
 test("only the owner's check mark starts a fix, and only one", async () => {
   const found = await findBug();
+  // Offered by the bot, which does not count.
+  assert.deepEqual([...marks[found]], ['✅']);
   approve(found, '1');
   approve(found, '9002');
   await pause(300);
@@ -309,7 +408,7 @@ test("only the owner's check mark starts a fix, and only one", async () => {
   assert.equal(await answer({ key, text: 'done', pullRequest: 'https://example.com/pull/7' }), 400);
   assert.equal(await answer({ key, text: 'done', pullRequest: PULL }), 200);
   assert.ok(posts[1].content.includes(PULL));
-  assert.equal(posts[1].message_reference.message_id, String(FIRST));
+  assert.equal(posts[1].channel, String(FIRST));
 });
 
 test('an approval given while the connection was down is found', async () => {
@@ -325,4 +424,5 @@ test('a run that never answers is repeated twice, then given up', async () => {
   assert.equal(runs.length, 3);
   assert.deepEqual(new Set(texts()), new Set(['silent']));
   assert.match(posts[0].content, /did not finish/);
+  await until(() => marks[FIRST].has('⚠️') && marks[FIRST].size === 1, 'the report is marked');
 });

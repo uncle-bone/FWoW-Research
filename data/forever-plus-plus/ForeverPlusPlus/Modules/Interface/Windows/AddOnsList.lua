@@ -22,6 +22,7 @@ local module = ns.modules.Windows:NewPart({
     enabledFirst = true, -- enabled addons above the disabled ones
     ungroup = false, -- disabled addons leave their group and sit with the other disabled ones
     notes = true, -- the search box also looks in an addon's notes
+    allCharacters = false, -- open the list with changes applying to every character
     showSets = false, -- the Sets dropdown beside Disable All
     addonsListChat = "global", -- say so in chat when a set is saved, or has addons that aren't installed
     -- Saved sets, account-wide: { [set name] = { [addon name] = true } }. By addon name, since an
@@ -38,9 +39,11 @@ module:AddOptions({
     { key = "enabledFirst", name = L.ADDONSLIST_ENABLEDFIRST, description = L.ADDONSLIST_ENABLEDFIRST_DESC },
     { key = "ungroup", name = L.ADDONSLIST_UNGROUP, description = L.ADDONSLIST_UNGROUP_DESC },
     { key = "notes", name = L.ADDONSLIST_NOTES, description = L.ADDONSLIST_NOTES_DESC },
+    { key = "allCharacters", name = L.ADDONSLIST_ALL, description = L.ADDONSLIST_ALL_DESC, added = "2.0.0" },
     { key = "showSets", name = L.ADDONSLIST_SETS, description = L.ADDONSLIST_SETS_DESC, added = "0.9.0" },
     chat,
 })
+module.notice = { option = "allCharacters", text = L.NOTICE_OUT_OF_COMBAT, description = L.ADDONSLIST_ALL_COMBAT }
 
 -- Blizzard_AddOnList makes AddonList with a ScrollBox of tree rows (each row's data is
 -- `{ addonIndex = n }`) and a SearchBox, and runs AddonList_Update to fill it. Read from the
@@ -60,27 +63,59 @@ local function addList()
     end
 end
 
----The character the list asks about. On Forever the list passes a character's GUID to
----GetAddOnEnableState, not its name: a name gets "enabled" for every addon (probed 2026-09-30).
----It is the dropdown's pick: nil for All, a GUID for one character. When the pick can't be read,
----the player. The pick is the third value of CollectSelectionData, a list of menu descriptions
----(GetSelectionData's first is always nil there).
----@param list table|nil
----@return string|nil
-local function selectedCharacter(list)
+-- Forever's AddonListMixin creates two radios in game. Their data is the literal "All"
+-- (in every language) and the player's GUID. CollectSelectionData gives the previous and
+-- next radios, then a list of selections.
+local ALL = "All"
+local pickedAll = false
+
+local function selection(list)
     local dropdown = list and list.Dropdown
     if dropdown and dropdown.CollectSelectionData then
-        local ok, _, _, selections = pcall(dropdown.CollectSelectionData, dropdown)
+        local ok, previous, following, selections = pcall(dropdown.CollectSelectionData, dropdown)
         local selected = ok and type(selections) == "table" and selections[1]
         if selected and selected.GetData then
             local data = selected:GetData()
-            if type(data) == "string" and find(data, "^Player%-") then
-                return data
+            if ns.IsText(data) then
+                return data, previous, following
             end
-            return nil
         end
     end
-    return UnitGUID("player")
+end
+
+-- Only a confirmed All means nil for a set. A GUID, not a character name, is what
+-- GetAddOnEnableState needs on Forever (probed 2026-09-30).
+local function selectedCharacter(list)
+    local data = selection(list)
+    if data == ALL then
+        return nil, true
+    end
+    if data and find(data, "^Player%-") then
+        pickedAll = false -- the player made another choice
+        return data, true
+    end
+    return nil, false -- leave Blizzard in control until the scope is readable
+end
+
+-- Pick through Blizzard so its label, checkboxes, and Enable/Disable All buttons agree
+-- with our rows and saved sets. The radio's own callback calls AddonList_Update.
+local function pickScope(list, all)
+    local dropdown = list and list.Dropdown
+    if not (dropdown and dropdown.Pick and MenuInputContext and MenuInputContext.None) then
+        return
+    end
+    local current, previous, following = selection(list)
+    local player = UnitGUID("player")
+    if not ns.IsText(player, true) or current ~= (all and player or ALL) then
+        return
+    end
+    local radio = all and previous or following
+    if radio and radio.GetData then
+        local value = radio:GetData()
+        if ns.IsText(value) and value == (all and ALL or player) then
+            return dropdown:Pick(radio, MenuInputContext.None)
+        end
+    end
 end
 
 ---Everything the list needs to know about one addon, read once per rebuild.
@@ -126,7 +161,10 @@ end
 -- when asked, no category rows.
 local function build(list)
     local db = module.db
-    local character = selectedCharacter(list)
+    local character, known = selectedCharacter(list)
+    if not known then
+        return
+    end
     local filter = plain(list.SearchBox:GetText())
 
     local infos, byName = {}, {}
@@ -197,9 +235,9 @@ local function rebuild()
     end
     busy = true
     local ok, provider = pcall(build, list)
-    if ok then
+    if ok and provider then
         list.ScrollBox:SetDataProvider(provider, ScrollBoxConstants and ScrollBoxConstants.RetainScrollPosition)
-    else
+    elseif not ok then
         -- Leave Blizzard's list as it is rather than show half of ours, and report the error.
         geterrorhandler()(provider)
     end
@@ -224,8 +262,11 @@ end
 
 ---Saves the addons on for the character the list shows (all characters for All) as `name`,
 ---replacing a set of that name.
-local function saveSet(name)
-    local character = selectedCharacter(addList())
+local function saveSet(name, db, scope)
+    local character, known = selectedCharacter(addList())
+    if not module.enabled or db ~= module.db or not db.showSets or not known or character ~= scope then
+        return
+    end
     local set = {}
     for index = 1, C_AddOns.GetNumAddOns() do
         if isOn(index, character) then
@@ -240,11 +281,17 @@ end
 ---checking the boxes by hand: nothing changes until Okay, and Cancel undoes it. Forever++ stays on,
 ---so the sets are still there next time.
 local function applySet(name)
+    if not module.enabled or not module.db.showSets then
+        return
+    end
     local set = module.db.sets[name]
     if not set then
         return
     end
-    local character = selectedCharacter(addList())
+    local character, known = selectedCharacter(addList())
+    if not known then
+        return
+    end
     local installed = {}
     for index = 1, C_AddOns.GetNumAddOns() do
         local addon = C_AddOns.GetAddOnInfo(index)
@@ -268,20 +315,28 @@ local function applySet(name)
 end
 
 local function promptSave()
+    local db = module.db
+    local scope, known = selectedCharacter(addList())
+    if not known then
+        return
+    end
     ns.PromptName("ADDONSLIST_SETS_SAVE", L.ADDONSLIST_SETS_SAVE_PROMPT, "", function(name)
-        if module.db.sets[name] then
+        if db.sets[name] then
             ns.Confirm("ADDONSLIST_SETS_REPLACE", L.ADDONSLIST_SETS_REPLACE_CONFIRM, function()
-                saveSet(name)
+                saveSet(name, db, scope)
             end, name)
         else
-            saveSet(name)
+            saveSet(name, db, scope)
         end
     end)
 end
 
 local function deleteSet(name)
+    local db = module.db
     ns.Confirm("ADDONSLIST_SETS_DELETE", L.ADDONSLIST_SETS_DELETE_CONFIRM, function()
-        module.db.sets[name] = nil
+        if module.enabled and db == module.db and db.showSets then
+            db.sets[name] = nil
+        end
     end, name)
 end
 
@@ -334,6 +389,23 @@ local function updateSets()
     end
 end
 
+local function onShow(list)
+    -- Never change scope on a search, checkbox click, or manual character change.
+    if module.db.allCharacters and not InCombatLockdown() and pickScope(list, true) then
+        pickedAll = true
+    else
+        rebuild()
+    end
+end
+
+-- Blizzard keeps the last pick between openings. Undo only a pick we made.
+local function restoreScope()
+    if pickedAll and not (module.enabled and module.db.allCharacters) then
+        pickedAll = false
+        pickScope(addList(), false)
+    end
+end
+
 local function start()
     local list = addList()
     if not list then
@@ -341,7 +413,7 @@ local function start()
     end
     module:Hook("AddonList_Update", rebuild)
     module:HookScript(list.SearchBox, "OnTextChanged", rebuild)
-    module:HookScript(list, "OnShow", rebuild)
+    module:HookScript(list, "OnShow", onShow)
     updateSets()
     rebuild()
 end
@@ -352,6 +424,7 @@ end
 
 function module:OnDisable()
     ns.AddOns.Cancel(ADDON, start)
+    ns.AfterCombat(restoreScope)
     updateSets()
     -- Blizzard's own update puts its categories back.
     if addList() then
@@ -365,6 +438,8 @@ function module:OnOptionChanged(key)
     end
     if key == "showSets" then
         updateSets()
+    elseif key == "allCharacters" then
+        ns.AfterCombat(restoreScope)
     else
         rebuild()
     end

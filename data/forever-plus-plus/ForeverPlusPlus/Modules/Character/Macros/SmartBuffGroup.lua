@@ -6,9 +6,34 @@
 -- reads the group and hands them here.
 local _, ns = ...
 
-local ipairs = ipairs
+local ipairs, pairs = ipairs, pairs
 
 local internal = ns.modules.Macros.internal
+
+---Marks a group full where the unit has a buff of yours from it that Smart Buff never casts
+---(Data/Buffs.lua's smartBuffGroupOnly), so what it does cast doesn't replace it, however little
+---time that one has left: you chose it.
+---@param full table<string, table> the full groups so far, added to
+---@param class string|nil your class
+---@param auras table<string, table>|nil the unit's buffs by name: `{ mine, left }`
+---@param nameOf fun(id: number): string|nil
+---@return number|nil soonest seconds until the first of them ends
+function internal.HoldGroups(full, class, auras, nameOf)
+    local soonest
+    for group, ids in pairs(auras and class and ns.Data.smartBuffGroupOnly[class] or {}) do
+        for _, id in ipairs(ids) do
+            local name = nameOf(id)
+            local aura = name and auras[name]
+            if aura and aura.mine and aura.left > 0 then
+                full[group] = { name = name, suits = true }
+                if not soonest or aura.left < soonest then
+                    soonest = aura.left
+                end
+            end
+        end
+    end
+    return soonest
+end
 
 ---Whether a buff only worth casting on a tank (Data/Buffs.lua's `tanks`) goes on a unit, as Tank
 ---Buffs says: "tanksOrYou" the tanks, or you when nobody in the group is marked one (and when

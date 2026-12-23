@@ -303,4 +303,53 @@ list = Prices.BagItems({
 same({ #list, list[1].itemID, list[1].extra }, { 1, 100, "1:2" }, "bag items: a price of the caller's, and its keep")
 list = Prices.BagItems({ keep = function() return false end })
 eq(#list, 0, "bag items: keep passes a stack over")
+
+-- A valuation checks every stack, including the reagent bag, without Quick Post's profit test.
+eq(Prices.BagValue(), nil, "bag value: unavailable without a sellability check")
+ItemLocation = {
+    CreateFromBagAndSlot = function(_, bag, slot)
+        return { bag = bag, slot = slot, IsValid = function() return true end }
+    end,
+}
+C_AuctionHouse = {
+    IsSellItemValid = function(location, displayError)
+        assert(displayError == false)
+        return not (location.bag == 1 and location.slot == 5)
+    end,
+}
+bagSlots[ns.Bags.REAGENT] = { { itemID = 2589, stackCount = 2 }, { itemID = 999 } }
+same({ Prices.BagValue() }, { 29 * 120 + 3 * 10 + 4 * 500, 5, 7, NOW - 60 },
+    "bag value: gross buyouts, excluding bound, locked and rejected stacks, two without recent prices")
+bagSlots = { [0] = { { itemID = 2589 }, { itemID = 2589 }, { itemID = 2592 } } }
+local reads = 0
+Prices.SetSource({
+    price = function(id)
+        reads = reads + 1
+        return seen[id][1], seen[id][2]
+    end,
+})
+seen[2589][2] = NOW - Prices.POST_AGE
+same({ Prices.BagValue() }, { 740, 3, 3, NOW - Prices.POST_AGE }, "bag value: a day old still counts")
+eq(reads, 2, "bag value: one lookup per item")
+game.clock = NOW + 1
+same({ Prices.BagValue() }, { 500, 1, 3, NOW - 60 }, "bag value: expired stacks leave the subtotal")
+seen[2592][2] = nil
+local value, priced, eligible = Prices.BagValue()
+same({ value == nil, priced, eligible }, { true, 0, 3 }, "bag value: stale and undated prices give no value")
+seen[2592] = { 0, NOW }
+eq(Prices.BagValue(), nil, "bag value: a zero quote is unknown")
+seen[2592] = { 500, NOW + 60 }
+eq(Prices.BagValue(), nil, "bag value: a future timestamp does not count as fresh")
+
+-- A selected Auctionator supplies the same prices here as on tooltips, including unknown ages.
+Auctionator = { API = { v1 = {
+    GetAuctionPriceByItemID = function() return 250 end,
+    GetAuctionAgeByItemID = function(_, id) return id == 2589 and 0 or nil end,
+} } }
+Prices.SetSource({ auctionator = function() return true end })
+same({ Prices.BagValue() }, { 500, 2, 3, game.clock }, "bag value: only dated Auctionator prices count")
+bagSlots = {}
+value, priced, eligible = Prices.BagValue()
+same({ value == nil, priced, eligible }, { true, 0, 0 }, "bag value: no sellable stacks")
 Prices.SetSource(nil)
+eq(select(2, Prices.BagValue()), nil, "bag value: no coverage without a source")

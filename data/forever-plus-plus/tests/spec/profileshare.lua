@@ -164,3 +164,11 @@ do
         "share: a bad layout or shape moves nothing")
     Store.VERSION = saved
 end
+
+-- The preset happens to agree with an explicit off. Changing the base later must
+-- leave it off, without pinning other modules that were just following the preset.
+ns.db.profiles.p2 = { name = "Off", preset = "off", settings = { Win = { enabled = false } } }
+local imported = Share.Import(Share.Export("p2"))
+same(imported.settings, { Win = { enabled = false } }, "share: only the explicit off survives")
+local legacy = Share.Validate({ v = 1, p = "off", l = 50, s = { Win = { enabled = false } } })
+eq(legacy.settings.Win.enabled, false, "share: ambiguous older off stays off")

@@ -95,6 +95,8 @@ L.GATHERINGTRACKING_TRACK_DESC = "保持开启哪种追踪。游戏一次只能�
 L.GATHERINGTRACKING_TRACK_BOTH = "矿物和草药"
 L.GATHERINGTRACKING_TRACK_MINERALS = "仅矿物"
 L.GATHERINGTRACKING_TRACK_HERBS = "仅草药"
+L.GATHERINGTRACKING_PAUSE_BG = "在战场中暂停"
+L.GATHERINGTRACKING_PAUSE_BG_DESC = "在战场中不更改你的追踪。离开战场后恢复自动追踪。"
 L.GATHERINGTRACKING_REAPPLY = "重新开启"
 L.GATHERINGTRACKING_REAPPLY_DESC = "登录、切换区域或复活后，如果没有在追踪任何东西，就重新开启追踪："
     .. "上次开启的追踪，否则是你在这里的选择。"
@@ -118,7 +120,15 @@ L.GATHERINGTRACKING_BLOCKED = "游戏阻止了“保持追踪开启”更改追�
 
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "小帮手"
-L.SMALLHELPERS_DESC = "收起武器，在战场中释放灵魂，跳过过场动画，让小伙伴一直跟着你，随天赋更换装备，并跟随你的声音设备。"
+L.SMALLHELPERS_DESC = "收起武器，在战场中释放灵魂，跳过过场动画，让小伙伴一直跟着你，随天赋更换装备，跟随你的声音设备，并关闭生物音效。"
+
+-- MuteCreatureSounds
+L.MUTECREATURES_TITLE = "关闭生物音效"
+L.MUTECREATURES_DESC = "关闭机械陆行鸟的引擎声、魅魔的待机音效，或同时关闭两者。"
+L.MUTECREATURES_MECHANOSTRIDER = "机械陆行鸟引擎声"
+L.MUTECREATURES_SUCCUBUS = "魅魔待机音效"
+L.MUTECREATURES_BOTH = "两者"
+L.MUTECREATURES_NOTICE = "其他生物使用的相同音效也会关闭。"
 
 -- AutoStow
 L.AUTOSTOW_TITLE = "自动收起武器"
@@ -321,7 +331,7 @@ L.SKIPCINEMATICS_RESET_DONE = "已清除看过的过场动画。"
 L.FISHING_TITLE = "钓鱼"
 L.FISHING_DESC = "在世界中双击右键，或用一个开关钓鱼模式的按键来钓鱼，并在音乐中听清鱼漂。"
 L.FISHING_DOUBLECLICK = "双击抛竿"
-L.FISHING_MODEKEY = "钓鱼模式按键"
+L.FISHING_MODEKEY = "钓鱼模式"
 
 -- FishingCast
 L.FISHINGCAST_TITLE = "双击右键抛竿"
@@ -341,9 +351,9 @@ L.FISHINGSOUND_MUSIC_DESC = "钓鱼时音乐播放的音量。如果你的音量
 
 -- FishingKey
 L.FISHINGKEY_TITLE = "钓鱼按键"
-L.FISHINGKEY_DESC = "用你在“按键设置”中Forever++分类下设置的按键开启和关闭钓鱼模式。"
-    .. "它会装备鱼竿，“抛竿和拾取按键”负责抛竿和拾取。"
+L.FISHINGKEY_DESC = "在按键设置的 Forever++ 下设置模式切换键。抛竿键仅在钓鱼模式开启时临时生效。"
 L.FISHINGKEY_BINDING = "钓鱼模式" -- in Blizzard's Key Bindings, and the button's tooltip
+L.FISHINGKEY_TOGGLE = "切换模式（已保存的按键）"
 L.FISHINGKEY_NO_KEY = "尚未绑定按键。" -- a gray row atop the module, with a button
 -- [quotes: KEY_BINDINGS]
 L.FISHINGKEY_NO_KEY_DESC = "钓鱼模式用你在“按键设置”中Forever++分类下选择的按键开启和关闭，"
@@ -354,7 +364,7 @@ L.FISHINGKEY_SAME_KEY_DESC = "“按键设置”中钓鱼模式的按键就是�
 L.FISHINGKEY_COMBAT = "只在非战斗状态下更换装备和按键。"
 L.FISHINGKEY_COMBAT_DESC = "游戏只允许在非战斗状态下更换装备和更改按键。钓鱼模式中进入战斗时，抛竿按键在战斗结束前"
     .. "恢复你绑定的功能；在战斗中开启或关闭模式，会在战斗结束后更换装备。"
-L.FISHINGKEY_KEY = "抛竿和拾取按键"
+L.FISHINGKEY_KEY = "模式开启时抛竿和拾取"
 L.FISHINGKEY_KEY_DESC = "钓鱼模式开启时，用来施放钓鱼并拾取鱼漂的按键。只在这段时间借用它：模式结束后，"
     .. "该按键恢复你绑定的功能。"
 L.FISHINGKEY_INTERACT = "开启交互键"
@@ -401,7 +411,7 @@ L.AUTOSCREENSHOT_DESC = "在你升级、获得成就或击败首领时，以及�
 L.AUTOSCREENSHOT_SECTION_EVENTS = "截图时机"
 L.AUTOSCREENSHOT_HIDE_UI = "隐藏界面"
 L.AUTOSCREENSHOT_HIDE_UI_DESC = "截图时像Alt+Z那样隐藏界面。战斗中游戏不允许这样做，因此战斗中无效。"
-L.AUTOSCREENSHOT_HIDE_OWN = "你自己的截图也一样"
+L.AUTOSCREENSHOT_HIDE_OWN = "临时覆盖截图键"
 L.AUTOSCREENSHOT_HIDE_OWN_DESC = "用截图键（Print Screen）自己截图时也隐藏界面，即使下面的时机都已关闭。战斗中无效。"
 L.AUTOSCREENSHOT_NO_HDR = "截图时关闭HDR"
 L.AUTOSCREENSHOT_NO_HDR_DESC = "截图时关闭HDR，让截图不会发白。战斗中无效。"

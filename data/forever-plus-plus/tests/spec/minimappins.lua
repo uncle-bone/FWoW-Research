@@ -258,6 +258,19 @@ do
     -- Reach is 1.5 radii (150): far is 100 right, edge 75 up, beyond 200 up.
     eq(table.concat(order, ","), "near,edge,far", "layer: within reach, nearest first")
 
+    -- `shown` leaves one out, and is asked only of those within reach.
+    local asked = 0
+    def.shown = function(item)
+        asked = asked + 1
+        return item ~= edge
+    end
+    layer:Find(v)
+    eq(layer.count, 2, "layer: one it doesn't show is left out")
+    eq(layer.found[1].item == near and layer.found[2].item == far, true, "layer: the rest in the same order")
+    eq(asked, 3, "layer: and one out of reach isn't asked about")
+    def.shown = nil
+    layer:Find(v)
+
     local drawn = {}
     local function each(size)
         drawn = {}

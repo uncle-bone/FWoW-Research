@@ -14,7 +14,7 @@ core.Print = function() end
 local Profiles = core.Profiles
 eq(Profiles.Current(), "default", "profiles: the character starts on Default")
 core.SetOption("Plain", "loud", true)
-local two = Profiles.Create("Two")
+local two = Profiles.CreateFrom("Two", {}, {})
 core.db.profiles[two].settings = { Plain = { enabled = false, mode = "gone" }, Host = { extra = false },
     Tool = { mode = "b" } }
 local switchedTold = {}

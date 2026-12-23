@@ -40,7 +40,7 @@
 -- its buttons show a red X. The Mana macro uses nothing on a character without mana.
 local _, ns = ...
 
-local ipairs, format, concat = ipairs, string.format, table.concat
+local ipairs, pairs, format, concat = ipairs, pairs, string.format, table.concat
 local UnitLevel, UnitPowerMax, UnitClass, Enum, GetTime = UnitLevel, UnitPowerMax, UnitClass, Enum, GetTime
 local C_Container, C_Spell = C_Container, C_Spell
 
@@ -185,6 +185,42 @@ local function body(first, second, rest, sequence)
     return concat(lines, "\n")
 end
 
+-- What body() writes, and 1.10.0 wrote: #showtooltip, then its /use lines (or Potion After the
+-- Stone's sequence), each with items by ID and nothing else but Conjure When Out's own spell.
+local function shipped(text)
+    local lines = text:match("^#showtooltip(.*)$")
+    if not lines then
+        return false
+    end
+    for _, spell in pairs(CONJURE) do
+        local name = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(spell)
+        if ns.IsText(name, true) then
+            -- As if it were an item: "Conjure Water(Rank 7)" or the name alone, to the line's end.
+            local from, to = lines:find("] " .. name, 1, true)
+            if not from then
+                from, to = lines:find("; " .. name, 1, true)
+            end
+            local after = from and lines:sub(to + 1)
+            local rest = after and (after:match("^%([^%)\n]+%)(.*)$") or after)
+            if rest and (rest == "" or rest:sub(1, 1) == "\n") then
+                lines = lines:sub(1, from + 1) .. "item:0" .. rest
+            end
+        end
+    end
+    lines = lines:gsub("^\n/castsequence %[combat%] reset=combat item:%d+, item:%d+", "", 1)
+    lines = lines:gsub("^\n/use %[combat%] item:%d+; item:%d+", "", 1)
+    if lines:find("^\n/use %[nocombat%] item:%d+") then
+        lines = lines:gsub("^\n/use %[nocombat%] item:%d+", "", 1)
+    else
+        lines = lines:gsub("^\n/use %[combat%] item:%d+", "", 1)
+        lines = lines:gsub("^\n/use %[combat%] item:%d+", "", 1)
+    end
+    return lines == ""
+end
+for _, macro in ipairs(MACROS) do
+    internal.Shipped(macro.name, shipped, true)
+end
+
 local function refresh()
     if not module.enabled or not internal.Ready() then
         return
@@ -274,8 +310,6 @@ end
 
 function module:OnEnable()
     written, levelSeen = {}, 0
-    -- Now, not once written: turned off and on in combat, the delete waiting for combat to end
-    -- would otherwise empty the macros' action bar slots.
     for _, macro in ipairs(MACROS) do
         if self.db[macro.key] then
             internal.Want(macro.name)
@@ -291,7 +325,7 @@ end
 function module:OnDisable()
     written = {}
     for _, macro in ipairs(MACROS) do
-        internal.Delete(macro.name)
+        internal.Release(macro.name)
     end
 end
 
@@ -302,7 +336,7 @@ function module:OnOptionChanged(key)
                 internal.Want(macro.name)
             else
                 written[macro.name] = nil
-                internal.Delete(macro.name)
+                internal.Release(macro.name)
             end
         end
     end

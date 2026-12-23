@@ -113,7 +113,10 @@ module:AddOptions({
 })
 
 -- What the game's data can and can't say, under the part's band while it's on.
-module.notice = { text = L.PROFESSIONS_UNLEARNED_LIMITS, description = L.PROFESSIONS_UNLEARNED_LIMITS_DESC }
+module.notice = {
+    { text = L.PROFESSIONS_UNLEARNED_LIMITS, description = L.PROFESSIONS_UNLEARNED_LIMITS_DESC },
+    QuestieDB.PermissionNotice("unlearnedVendors"),
+}
 
 local craftingPage, ownList = List.Page, List.OwnList
 

@@ -150,6 +150,12 @@ L.SOUND_WHISPER = "Flüstern"
 L.ON = "an"
 L.OFF = "aus"
 L.MODULE_STATE = "%s ist %s." -- module name, on/off
+L.PART_CHOOSE = "Wählt in den Einstellungen eine Funktion zum Starten."
+L.PART_STARTS = "Startet %s."
+L.PART_CONFLICT = "Öffnet %s in den Einstellungen, um über die Aktivierung von %s zu entscheiden."
+L.PART_ASK = "Nur diese Funktion zu aktivieren schaltet %s aus. Aktiviert das ganze Modul, um sie ebenfalls zu starten."
+L.PART_ONLY = "Nur %s"
+L.PART_RESUME = "%s fortsetzen"
 L.MODULE_ALWAYS_ON = "%s ist ein Werkzeug und immer an." -- module title, such as Self Test
 L.NO_MODULE = "Kein Modul mit dem Namen %s"
 L.COMMAND_NEEDS_MODULE = "/fpp %s benötigt das Modul „%s“, das in den Einstellungen aus ist." -- command, title
@@ -158,8 +164,9 @@ L.SLASH_OPEN = "öffnet die Einstellungen"
 L.SLASH_LIST = "listet die Module auf und ob sie an sind"
 L.SLASH_TOGGLE = "schaltet ein Modul oder eines seiner Kontrollkästchen an oder aus"
 L.SLASH_RESET = "setzt alle Einstellungen zurück und lädt das Interface neu"
-L.RESET_CONFIRM = "Alle Einstellungen von Forever++ auf Standard zurücksetzen und alles Gespeicherte "
-    .. "löschen, etwa Auktionspreise und Flugzeiten? Das Interface wird dabei neu geladen."
+L.RESET_CONFIRM = "Alle Einstellungen von Forever++ und alles Gespeicherte löschen, etwa Auktionspreise "
+    .. "und Flugzeiten, und wie nach einer Neuinstallation beginnen, mit allen Modulen aus? Das "
+    .. "Interface wird dabei neu geladen."
 L.SLASH_OPTIONS = "listet seine Optionen und ihre Werte auf"
 L.SLASH_SET = "ändert eine davon (on/off, eine Auswahl oder eine Zahl)"
 L.SLASH_TAKEN = "%s gehört schon einem anderen Addon, deshalb überlässt Forever++ es diesem Addon."
@@ -323,6 +330,8 @@ L.ICONMARK_PLACE_POLESTAR = "Polestar" -- the addon's name
 L.ICONMARK_PLACE_POLESTAR_DESC = "Auf den Gegenständen im Fenster des Addons Polestar: den Belohnungen eines Guides, den Questbelohnungen und der Bossbeute eines Dungeons und dem Gegenstand, den die Suche zeigt."
 L.SETTINGS_TURN_ON = "Einschalten" -- the button on a "Blizzard's ... is off" row
 L.SETTINGS_RESET = "Auf Standard zurücksetzen" -- the arrow at the end of an option's row while it's changed
+L.SETTINGS_GAME = "Blizzard-Einstellung. Änderungen gelten auch außerhalb dieses Profils."
+L.SETTINGS_RESET_GAME = "Spieleinstellung zurücksetzen"
 L.SETTINGS_RESET_TO = "Standard: %s" -- what the option goes back to
 L.SETTINGS_RESET_PAIR = "%s, %s" -- a checkbox's default, then its slider's, in one row
 L.SETTINGS_CHECKED = "Angehakt" -- a checkbox's default
@@ -381,11 +390,9 @@ L.PRESETS_DEVELOPER_DESC = "Die Standardwerte, dazu die Module und Optionen, die
     .. "verwendet."
 L.PRESETS_OFF = "Alle Module aus" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "Jedes Modul aus. Forever++ ändert nichts, bis du Module einschaltest."
-L.PRESETS_WELCOME = "Willkommen bei Forever++. Der empfohlene Standard ändert einiges an Blizzards "
-    .. "eigenem Chat, an Tooltips, Stärkungszaubern und Einheitenfenstern und kann sich mit einem "
-    .. "UI-Ersatz wie ElvUI überschneiden."
+L.PRESETS_WELCOME = "Willkommen bei Forever++. Alle Module sind aus. Empfohlene Einstellungen aktivieren automatische Aktionen und ändern Blizzards UI. Mit /fpp könnt Ihr einzelne Module auswählen."
 L.PROFILES_COPY_OF = "Kopie von %s" -- a profile
-L.PROFILES_FROM_DEFAULTS = "Aus Standardwerten"
+L.PROFILES_FROM_DEFAULTS = "Empfohlene Einstellungen"
 L.PROFILES_IN_USE = "Von diesem Charakter verwendet"
 L.PROFILES_SUMMARY = "%d Module an, %d Einstellungen gegenüber Standard geändert."
 L.PROFILES_USED_BY = "Verwendet von: %s" -- character names
@@ -445,8 +452,7 @@ L.CHARACTERS_FORGET_BUTTON = "Vergessen"
 L.CHARACTERS_FORGET_DESC = "Wählt einen Eurer anderen Charaktere, etwa einen gelöschten, damit "
     .. "sein Gold und seine Gegenstände nicht mehr angezeigt werden. Er erscheint wieder, wenn er "
     .. "sich erneut anmeldet."
-L.CHARACTERS_FORGET_ASK = "%s vergessen? Sein Gold und seine Gegenstände werden nicht mehr "
-    .. "angezeigt, bis er sich wieder anmeldet." -- character
+L.CHARACTERS_FORGET_ASK = "%s vergessen? Gespeichertes Gold sowie Taschen- und Bankdaten werden für alle Profile gelöscht. Meldet Euch erneut an und öffnet die Bank, um sie wieder zu erfassen." -- character
 L.CHARACTERS_NONE = "Noch sind keine anderen Charaktere bekannt. Meldet Euch mit jedem einmal "
     .. "an, um ihn hinzuzufügen."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
@@ -544,6 +550,5 @@ L.QUESTIEDB_LOCKED = "Gesperrt: Dieses Modul benötigt das Addon QuestieDB. Lade
 L.QUESTIEDB_PROBLEM = "Diese Version von QuestieDB passt nicht zu Forever++."
 L.QUESTIEDB_PROBLEM_DESC = "QuestieDB ist an, antwortet aber nicht so, wie Forever++ es liest. "
     .. "Aktualisiert das ältere der beiden."
-L.QUESTIEDB_UNUSED = "QuestieDB ist unter Kompatible Addons ausgeschaltet."
-L.QUESTIEDB_UNUSED_DESC = "QuestieDB ist installiert, aber Kompatible Addons oder sein Teil QuestieDB "
-    .. "ist aus, also wird nichts daraus gelesen."
+L.QUESTIEDB_UNUSED = "QuestieDB ist unter „Installierte Addons nutzen“ aus."
+L.QUESTIEDB_UNUSED_DESC = "Aktiviert das Modul und die Option QuestieDB zum Lesen der installierten Daten."

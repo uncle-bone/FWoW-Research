@@ -122,5 +122,5 @@ end
 
 function module:OnEnable()
     -- The hook can't be removed; drawLine checks the part is on.
-    ItemTooltip.ReplaceLine(drawLine, module)
+    ItemTooltip.ReplaceLine(drawLine, module, true)
 end

@@ -44,8 +44,8 @@
 -- (as does one with the GUID and surname but no kind, from builds before 1.10.0 shipped).
 local _, ns = ...
 
-local pairs, ipairs, next, type, tonumber, time, floor = pairs, ipairs, next, type, tonumber, time, math.floor
-local select = select
+local pairs, ipairs, next, type, tonumber, time = pairs, ipairs, next, type, tonumber, time
+local floor, min, select = math.floor, math.min, select
 local format, lower, match, gsub, sort = string.format, string.lower, string.match, string.gsub, table.sort
 local sub, strfind, concat = string.sub, string.find, table.concat
 local UnitIsPlayer, UnitGUID, UnitName, UnitClass, UnitRace, UnitLevel = UnitIsPlayer, UnitGUID, UnitName,
@@ -80,6 +80,7 @@ local RANK = { other = 1, group = 2, guild = 3, friend = 4 }
 local LETTER = { friend = "f", guild = "g", group = "p" }
 local KIND_OF = { f = "friend", g = "guild", p = "group" }
 local BUCKETS = { "friend", "guild", "group", "other", "legacy" } -- pruned in this order
+local rosterSeen = {} -- GUID -> when a guild member's entry was last written (see learnGuild)
 local REFRESH = 60 * 60 -- seconds before an unchanged entry gets its seen time written again
 -- Seconds between guild roster requests a guild chat line makes. The server sends the roster
 -- only when asked (or someone logs on or off), so a level gained since login stays old otherwise.
@@ -220,6 +221,7 @@ end
 ---@param limits? table<string, number>
 function Players.Prune(all, limits)
     counts = nil
+    rosterSeen = {}
     if next(all) == nil then
         return
     end
@@ -277,6 +279,21 @@ function Players.Prune(all, limits)
             all[realmID] = nil
         end
     end
+end
+
+local PRUNE_EVERY = 24 * 60 * 60
+
+---Prunes at login, once a day: it reads every player kept, and a day more or less is nothing to
+---ages of a month. `db.playersPruned` keeps when it last did; a clock set back prunes again.
+---@param db table ForeverPlusPlusDB
+---@param all table ForeverPlusPlusPlayersDB
+function Players.PruneDaily(db, all)
+    local now, last = time(), db.playersPruned
+    if type(last) == "number" and last <= now and now - last < PRUNE_EVERY then
+        return
+    end
+    db.playersPruned = now
+    Players.Prune(all)
 end
 
 -- Names and realms ------------------------------------------------------------------------------
@@ -479,6 +496,9 @@ local function store(all, byName, key, entry)
         counts[bucket] = counts[bucket] + 1
     end
     byName[key] = Players.Pack(entry)
+    if entry.guid then
+        rosterSeen[entry.guid] = nil
+    end
     if counts[bucket] > (LIMITS[bucket] or counts[bucket]) + (SLACK[bucket] or 0) then
         Players.Prune(all)
     end
@@ -493,6 +513,8 @@ end
 ---@param guid string?
 ---@param name string? with the surname when the source gives one
 ---@param info { class: string?, level: number?, race: string?, guild: string|false|nil, kind: PlayerKind? }
+---@return number|nil seen when the entry kept says they were last seen, nil when none is kept
+---@return string|nil race the race kept
 function Players.Learn(guid, name, info)
     local realm, key, playerGUID, surname = where(guid, name)
     if not realm then
@@ -554,9 +576,10 @@ function Players.Learn(guid, name, info)
     if old and old.class == entry.class and old.level == entry.level and old.race == entry.race
         and old.guild == entry.guild and old.guid == entry.guid and old.surname == entry.surname
         and old.kind == entry.kind and now - old.seen < REFRESH then
-        return
+        return old.seen, old.race
     end
     store(all, byName, key, entry)
+    return now, entry.race
 end
 
 -- Vouches that a player kept is still of this kind, without saying they were seen: an offline
@@ -623,14 +646,38 @@ local function learnGroup()
     end
 end
 
+-- The game sends the whole guild roster again and again, and unpacking everyone's entry to find
+-- nothing new is most of the work. `rosterSeen` remembers, for this session, when each member's
+-- entry was last written, with the class and level it was told; until an hour after that the same
+-- member is passed over, as Learn would. store() forgets one whose entry any source writes, and
+-- Prune everyone. A member whose race isn't known yet is asked again sooner, since the game may
+-- know it by then.
+local RACE_EVERY = 5 * 60
+local rosterGuild, rosterDB
+
 local function learnGuild()
     if not (IsInGuild and IsInGuild() and GetNumGuildMembers and GetGuildRosterInfo) then
         return
     end
     local guild = readText(GetGuildInfo("player"))
+    if guild ~= rosterGuild or ns.playersDB ~= rosterDB then
+        rosterSeen = {}
+        rosterGuild, rosterDB = guild, ns.playersDB
+    end
+    local now = time()
     for i = 1, (GetNumGuildMembers()) do
         local name, _, _, level, _, _, _, _, _, _, token, _, _, _, _, _, guid = GetGuildRosterInfo(i)
-        Players.Learn(guid, name, { class = token, level = level, guild = guild, kind = "guild" })
+        token, level = readText(token), readLevel(level)
+        local known = isPlayerGUID(guid) and rosterSeen[guid]
+        if not (known and known.class == token and known.level == level and now >= known.from
+            and now < known.untilTime) then
+            local seen, race = Players.Learn(guid, name, { class = token, level = level, guild = guild,
+                kind = "guild" })
+            if seen and isPlayerGUID(guid) then
+                rosterSeen[guid] = { class = token, level = level, from = now,
+                    untilTime = race and seen + REFRESH or min(seen + REFRESH, now + RACE_EVERY) }
+            end
+        end
     end
 end
 

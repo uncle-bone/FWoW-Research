@@ -2,7 +2,8 @@
 -- Lib files: a stand-in for every WoW global the code reads that isn't stubbed, so each file's top
 -- level runs without the client, and every file in the TOC loaded against it into a new `ns`.
 -- Only loading is safe this way. Nothing here starts the addon or turns a module on: a spec calls
--- the functions it's testing itself, with the globals they use stubbed first.
+-- the functions it's testing itself, with the globals they use stubbed first, or puts
+-- tests/lib/client.lua over this, which modules can turn on in (the lifecycle spec).
 local Standin = {}
 
 -- The stand-in itself: calling it, indexing it, or calling a method on it gives it back.

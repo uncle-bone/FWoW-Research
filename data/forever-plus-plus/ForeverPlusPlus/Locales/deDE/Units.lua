@@ -37,7 +37,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "Vereinfacht sie auch auf Schlachtfelde
 -- UnitFrames
 L.UNITFRAMES_TITLE = "Einheitenfenster"
 L.UNITFRAMES_DESC = "Ergänzt Blizzards Einheitenfenster: Klassenfarben, die Manaleiste des Druiden, "
-    .. "Porträtdrachen, die Textgröße der Gruppenfenster und Fenster, die von der Klickbelegung "
+    .. "eine höhere Gesundheitsleiste, Porträtdrachen, die Textgröße der Gruppenfenster und Fenster, die von der Klickbelegung "
     .. "ausgenommen sind."
 
 -- ClickCastExceptions
@@ -84,6 +84,9 @@ L.DRUIDMANABAR_TEXT_DESC = "Zeigt Euer Mana auf der Leiste so an, wie es die Ein
 L.DRUIDMANABAR_FORM_COLOR = "Helleres Blau"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "Füllt die Manaleiste in einem helleren Blau, damit sie nie wie die "
     .. "Manaleiste des Spielerfensters darüber aussieht."
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "Höhere Gesundheitsleiste"
+L.TALLHEALTHBAR_DESC = "Verdoppelt die Höhe Eurer Gesundheitsleiste und verschiebt Euren Namen darüber."
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "Porträtdrachen"
 L.PLAYERPORTRAIT_TITLE = "Spielerporträt"
@@ -440,6 +443,12 @@ L.NAMEPLATECOLORS_ELITE_DESC = "Die Farbe für Elitegegner. Dungeonbosse sind f�
 L.NAMEPLATECOLORS_CASTER = "Zauberwirker"
 L.NAMEPLATECOLORS_CASTER_DESC = "Die Farbe für Gegner mit Mana, die zu keiner der Gruppen oben gehören. Auch "
     .. "manche reinen Nahkämpfer haben Mana."
+L.NAMEPLATECOLORS_NEUTRAL = "Farbe neutraler Gegner beibehalten"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "Lässt die Gesundheitsleiste eines neutralen Gegners in "
+    .. "der Farbe des Spiels, egal zu welcher Gruppe er gehört."
+L.NAMEPLATECOLORS_NAMES = "Namen nach Haltung färben"
+L.NAMEPLATECOLORS_NAMES_DESC = "Färbt die Namen feindlicher NSCs nach ihrer Haltung Euch "
+    .. "gegenüber, wie in ihren Tooltips: Rot für feindlich, Gelb für neutral."
 L.NAMEPLATECOLORS_OFF = "Keine" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "Hellblau"
 -- A gray row atop the module
@@ -497,6 +506,24 @@ L.TARGETMARKERS_SCALE_DESC = "Wie groß der Ring ist, verglichen mit der eigenen
 L.TARGETMARKERS_CLEAR_ALL = "Alle Weltmarkierungen entfernen"
 L.TARGETMARKERS_ON_GROUND = "%s (am Boden)" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Umschalt halten, um eine Weltmarkierung zu setzen" -- under the ring, in a group
+
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "Schadensschätzung"
+L.DAMAGEESTIMATES_DESC = "Zeigt den geschätzten Grundschaden vor Schadensminderung für ein Ziel bei voller Dauer und ohne kritische Treffer. Einige zielabhängige Boni sind ausgenommen."
+L.DAMAGEESTIMATES_BUILD = "Die Schadensschätzung ist in dieser Spielversion inaktiv. Die Zauberdaten erfordern Forever-Build %s."
+L.DAMAGEESTIMATES_COLORS = "Farben nach Schadensart"
+L.DAMAGEESTIMATES_COLORS_DESC = "Färbt die Zahlen nach Schadensart, etwa Orange für Feuer oder Grün für Natur. "
+    .. "Schaden aus zwei Arten bleibt weiß."
+L.DAMAGEESTIMATES_LEARN = "Beobachteten Schaden lernen"
+L.DAMAGEESTIMATES_LEARN_DESC = "Merkt sich einzelne Treffer aus der Schadensanzeige bei Solokämpfen im Freien. Ohne Schätzung erscheinen der letzte Treffer einschließlich kritischer Treffer und Schadensminderung sowie die Anzahl der Beobachtungen. Beim Deaktivieren oder Neuladen werden die Daten gelöscht."
+L.DAMAGEESTIMATES_CLEAR = "Beobachtete Treffer löschen"
+L.DAMAGEESTIMATES_OBSERVED = "Letzter beobachteter Treffer (n=%d)"
+L.DAMAGEESTIMATES_LINE = "Geschätzter Schaden vor Abzügen:"
+L.DAMAGEESTIMATES_PROC = "(je Auslösung)"
+L.DAMAGEESTIMATES_TOTAL = "(gesamt)"
+L.DAMAGEESTIMATES_FIRST = "(erstes Ziel oder erste Anwendung)"
+L.DAMAGEESTIMATES_BASE = "(nur Grundschaden)"
+L.DAMAGEESTIMATES_LIMIT = "(max.)"
 
 -- RareAlert
 L.RAREALERT_TITLE = "Rare-Alarm"

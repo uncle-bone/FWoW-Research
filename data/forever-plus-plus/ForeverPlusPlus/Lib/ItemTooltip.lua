@@ -8,7 +8,7 @@
 local _, ns = ...
 
 local ipairs, next, setmetatable, format, type = ipairs, next, setmetatable, string.format, type
-local pcall = pcall
+local pcall, pairs = pcall, pairs
 local floor, max, UIParent = math.floor, math.max, UIParent
 local TooltipDataProcessor, Enum, C_Item, GameTooltip = TooltipDataProcessor, Enum, C_Item, GameTooltip
 local IsShiftKeyDown = IsShiftKeyDown
@@ -68,6 +68,7 @@ end
 local providers = {} -- fn(tooltip, data), in the order added
 local noteProviders = {} -- fn(tooltip, data) for lines about the prices, after every price line
 local lineReplacers = {} -- fn(tooltip, data, lineData) -> true when it drew the line itself
+local displayOnly = {} -- stat formatting must leave private scanners' original lines intact
 local infoProviders = {} -- fn(tooltip, data) for lines above the prices, in the order added
 local replacer -- fn(tooltip, data, lineData) -> true when it drew the sell price line
 local done = setmetatable({}, { __mode = "k" }) -- tooltip -> price lines already added
@@ -179,14 +180,33 @@ local function onAnyLinePost(tooltip, lineData)
     end
 end
 
+-- An addon's private scanner gets the same pre calls as a tooltip on screen. Pawn, for
+-- example, parses the rendered Equip: lines. Only reformat stats on known display tooltips.
+-- Checking visibility here would miss even GameTooltip while Blizzard builds it.
+local function displayTooltip(tooltip)
+    if tooltip == GameTooltip or tooltip == _G.ItemRefTooltip
+        or tooltip == _G.ShoppingTooltip1 or tooltip == _G.ShoppingTooltip2
+        or tooltip == _G.ItemRefShoppingTooltip1 or tooltip == _G.ItemRefShoppingTooltip2 then
+        return true
+    end
+    local embedded = _G.EmbeddedItemTooltip
+    return (GameTooltip and GameTooltip.ItemTooltip and tooltip == GameTooltip.ItemTooltip.Tooltip)
+        or tooltip == embedded or (embedded and embedded.ItemTooltip and tooltip == embedded.ItemTooltip.Tooltip)
+        or (ns.Previews and ns.Previews.IsSample and ns.Previews.IsSample(tooltip))
+end
+
 -- Before each line of an item tooltip: a module may draw it instead of Blizzard.
 local function onAnyLinePre(tooltip, lineData)
     local data = lineReplacers[1] and current[tooltip]
     if not data then
         return
     end
+    local display
     for _, fn in ipairs(lineReplacers) do
-        if run(fn, tooltip, data, lineData) then
+        if displayOnly[fn] and display == nil then
+            display = displayTooltip(tooltip) or false
+        end
+        if (not displayOnly[fn] or display) and run(fn, tooltip, data, lineData) then
             -- Blizzard's line is skipped, and with it the line's post-calls, so place the price
             -- lines here if this was the last one.
             onAnyLinePost(tooltip, lineData)
@@ -219,13 +239,22 @@ local function onItem(tooltip, data)
     reset(tooltip)
 end
 
--- Redraws the item tooltip when Shift goes up or down, so lines that depend on it change. Other
--- tooltips (units, spells) are left alone.
+-- One redraw on press or release even when several price lines use the same key.
+local modifierUsers = {} -- owner -> key, as in Keys.CHOICES
+local MODIFIERS = {
+    LSHIFT = "shift", RSHIFT = "shift", LCTRL = "ctrl", RCTRL = "ctrl", LALT = "alt", RALT = "alt",
+}
+
 local function onModifier(_, key)
-    local shift = key == "LSHIFT" or key == "RSHIFT"
-    if shift and GameTooltip:IsShown() and GameTooltip.RefreshData
-        and (not GameTooltip.GetPrimaryTooltipData or itemData(GameTooltip)) then
-        GameTooltip:RefreshData()
+    local changed = MODIFIERS[key]
+    for _, wanted in pairs(modifierUsers) do
+        if wanted == changed then
+            if GameTooltip:IsShown() and GameTooltip.RefreshData
+                and (not GameTooltip.GetPrimaryTooltipData or itemData(GameTooltip)) then
+                GameTooltip:RefreshData()
+            end
+            return
+        end
     end
 end
 
@@ -257,19 +286,24 @@ local function hook()
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, onItem)
 end
 
-local shiftUsers = {} -- owner -> true while it has lines that change with Shift
-
----Redraws item tooltips when Shift goes up or down while any owner wants it. A module turns this
----on in OnEnable and off in OnDisable, so nothing listens while every price module is off.
----@param owner any usually the module
----@param on boolean
-function ItemTooltip.RedrawOnShift(owner, on)
-    shiftUsers[owner] = on or nil
-    if next(shiftUsers) then
+---Redraws the item tooltip when the chosen modifier goes up or down. Each owner can change
+---its key or stop listening without affecting the others.
+---@param owner any the module or a price provider
+---@param key? string "shift", "ctrl", "alt", or nil to stop
+function ItemTooltip.RedrawOnModifier(owner, key)
+    modifierUsers[owner] = key
+    if next(modifierUsers) then
         ns.On("MODIFIER_STATE_CHANGED", onModifier)
     else
         ns.Off("MODIFIER_STATE_CHANGED", onModifier)
     end
+end
+
+---For price lines that switch between one and the stack on Shift.
+---@param owner any usually the module
+---@param on boolean
+function ItemTooltip.RedrawOnShift(owner, on)
+    ItemTooltip.RedrawOnModifier(owner, on and "shift" or nil)
 end
 
 -- Adds `fn` to a provider list unless it's already there, so a module can ask on every enable.
@@ -323,9 +357,11 @@ end
 ---again with the same `fn` changes nothing. `owner` as in OnPrices.
 ---@param fn fun(tooltip: table, data: table, lineData: table): boolean?
 ---@param owner? table
-function ItemTooltip.ReplaceLine(fn, owner)
+---@param onlyDisplay? boolean limit stat rewrites to known display and preview tooltips
+function ItemTooltip.ReplaceLine(fn, owner, onlyDisplay)
     hook()
     owners[fn] = owner
+    displayOnly[fn] = onlyDisplay
     addProvider(lineReplacers, fn)
 end
 
@@ -353,9 +389,10 @@ local function inBagsOrWorn(location)
     return (bag or worn) and location:IsValid() or false
 end
 
--- A reagent in the professions window: how many the recipe takes, or nil. The tooltip's owner is
--- the slot's button, or the slot. Probe: Mainline's reagent slot has GetReagentSlotSchematic.
-local function reagentCount(tooltip)
+---How many the recipe takes, only for a reagent slot or its button in the professions window.
+---@param tooltip? table
+---@return number?
+function ItemTooltip.ReagentCount(tooltip)
     local owner = tooltip and tooltip.GetOwner and tooltip:GetOwner()
     for _ = 1, 2 do
         if type(owner) ~= "table" then
@@ -403,7 +440,7 @@ end
 ---@param tooltip? table the tooltip, to find a reagent slot, quest item, or bag button it belongs to
 ---@return number
 function ItemTooltip.StackCount(data, tooltip)
-    local reagent = reagentCount(tooltip) or questItemCount(tooltip)
+    local reagent = ItemTooltip.ReagentCount(tooltip) or questItemCount(tooltip)
     if reagent then
         return reagent
     end
@@ -486,7 +523,7 @@ end
 ---@param note? string text about the price to put before the coins ("2h ago"), with its own color
 function ItemTooltip.AddPrice(tooltip, data, name, unitPrice, mode, align, color, note)
     local count = priceCount(tooltip, data, mode)
-    local amount = unitPrice * count
+    local amount = floor(unitPrice * count + 0.5) -- a vendor pack can cost fractional copper per item
     local quantity = ItemTooltip.ColorText(format(L.PRICE_QUANTITY, count), color)
     -- The padding goes before the quantity, so the "x20"s line up.
     local label = format(L.PRICE_LINE, name .. padding(tooltip, name), quantity)
@@ -530,6 +567,13 @@ end
 -- A module that draws an item's border in a color of its own (Disenchant Icons) says so here, and
 -- the module that colors item tooltips' borders (Tooltips) asks, so the tooltip matches the icon
 -- without either knowing the other.
+
+---Whether an item border provider can currently show its color in tooltips.
+---@return boolean
+function ItemTooltip.BorderEnabled()
+    local owner = ns.modules.Tooltips
+    return owner and owner.enabled and owner.db.itemBorder or false
+end
 
 local borderColors = {} -- fn(item) -> r, g, b, in the order added
 

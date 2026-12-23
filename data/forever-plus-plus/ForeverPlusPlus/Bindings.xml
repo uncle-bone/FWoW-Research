@@ -11,6 +11,10 @@
     <!-- Quest Item Button's key (Modules/Quests/QuestItemButton.lua): it clicks a secure button
          that uses the closest quest's item. -->
     <Binding name="CLICK ForeverPlusPlusQuestItemButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+    <!-- Smart Buff's Key Only option uses the same commands as its saved macro. -->
+    <Binding name="CLICK ForeverPlusPlusSmartBuffKeyButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
+    <!-- Focus and Mark (Modules/Character/Macros/Focus.lua): the same commands as its macro. -->
+    <Binding name="CLICK ForeverPlusPlusFocusMarkButton:LeftButton" category="BINDING_HEADER_FOREVERPLUSPLUS"/>
     <!-- Fishing Key's Fishing Mode (Modules/Automation/FishingKey.lua): the right click of its
          secure button turns fishing mode on and off. The left click, the cast, is bound only
          while the mode is on, to the key chosen in the module's settings (an override binding). -->

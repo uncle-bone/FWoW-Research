@@ -1,7 +1,7 @@
 -- Small Helpers: small things the addon does by itself, each too small for a module of its own,
 -- in parts: Auto Stow (weapons put away), Auto Release (in battlegrounds), Skip Cinematics, Auto
--- Summon Companion, Talent Gear Sets, and Follow Sound Device. Each part is a file in this folder, written as the
--- module it was; they share nothing but this page.
+-- Summon Companion, Talent Gear Sets, Follow Sound Device, and Mute Creature Sounds. Each part has its
+-- own file and they share nothing but this page.
 --
 -- Up to 1.10.0 four of these were modules, AutoStow, AutoRelease, SkipCinematics, and
 -- KeepAudioSynced (Keep Audio Synced, titled Follow Sound Device in 2.0.0). The move below (layout

@@ -10,13 +10,15 @@ The groups, the merges, and the page's tabs and lists are built (`Lib/SettingsKi
 when a module should sit somewhere else. The merges are real: each new module below is one module in code and in
 saved settings, and today's modules are its parts.
 
+A new account and a blank profile use All Modules Off. The default columns below describe the Recommended preset and its prepared part settings. A part can be prepared while the module is off. See `tests/data/Snapshot.txt` for the current registered defaults.
+
 ## The four levels
 
 | Level | In the layout | Count |
 | --- | --- | --- |
 | Group | A tab across the top | 9 |
-| Module | A row in the left list, with a checkbox and "on / total" for its parts | 61 |
-| Part | A checkbox nested under its module in the list, and a band heading its options on the page | 131 of today's modules, plus the parts some already have |
+| Module | A row in the left list, with a checkbox and "on / total" for its parts | 62 |
+| Part | A checkbox under its module or a dropdown in the band heading | 131 of today's modules, plus the parts some already have |
 | Option | A row under its part, under the part's section headers | as today |
 
 - A module with one source below is today's module, unchanged.
@@ -51,7 +53,7 @@ Bars, windows, and what's on screen. 9 modules.
 | **XP and Reputation Bars** | XP Bar Text, Reputation Bar Text | 2 of 2 | 20 | statusbar |
 | **Hide and Fade** | Hide Bag and Menu Bars, Hide Stance Bar, Fade Action Bars, Hide Unit Frames, Hide Damage Meter, Hide Swing Timer, Hide Zone Text, Hide Error Messages, Hide Beta Feedback, Layout Visibility | 0 of 10 | 48 | none |
 | **Edit Mode** | Dim Edit Mode Boxes, Shared Edit Mode Layout, Movable Framerate | 0 of 3 | 7 | frame (Movable Framerate) |
-| **Windows** | Movable Windows, AddOns List, Local Time in Calendar, Macro Icon Search | 3 of 4 | 13 | none |
+| **Windows** | Movable Windows, AddOns List, Local Time in Calendar, Macro Icon Search | 3 of 4 | 14 | none |
 | Buff Timers | itself | on | 5 | buffs |
 | Combat Alert | itself | off | 9 | frame |
 | Currency Bar | itself | off | 15 | frame |
@@ -59,13 +61,14 @@ Bars, windows, and what's on screen. 9 modules.
 
 ## Units
 
-Unit frames, nameplates, unit tooltips, and rares. 5 modules.
+Unit frames, nameplates, tooltips, and rares. 6 modules.
 
 | Module | Parts (today's modules) | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| **Unit Frames** | Class Colors, Druid Mana Bar, Party Frame Text, Portrait Dragons, Click Cast Exceptions | 2 of 5 | 30 | unitframes |
+| **Unit Frames** | Class Colors, Druid Mana Bar, Party Frame Text, Portrait Dragons, Taller Health Bar, Click Cast Exceptions | 2 of 6 | 30 | unitframes |
 | **Nameplates** | Player Nameplates, NPC Nameplates, Quest Nameplates, Nameplate Colors, Nameplate Combo Points, Nameplate Highlight, Dungeon Nameplates | 4 of 7 | 69 | nameplate |
-| Tooltips | itself | on | 39 | unittooltip |
+| Tooltips | itself, including Targeted By | on | 47 | unittooltip |
+| Damage Estimates (new in 2.0.0) | itself, with its part Learn observed damage | off | 1 | |
 | Target Markers | itself | off | 4 | frame |
 | Rare Alert (new in 2.0.0) | itself | off | 9 | frame |
 
@@ -77,7 +80,7 @@ Bags, loot, vendors, the auction house, and the mailbox. 7 modules.
 | --- | --- | --- | --- | --- |
 | **Item Marks** | Already Known, Appearance Icons, Item Levels, Disenchant Icons, Upgrade Arrows (with its stat weights page), Unusable Items Tint | 3 of 6 | 74 | bag |
 | Item Tooltips | itself, with 10 of its parts: Sell Price, Repair Cost, Item Count, Disenchant, Pair Short Lines, Color Stats, Short Stat Text, New in Forever, Quests, Compare Crafted Gear. Auction Prices leaves for Auction House | on | fewer than today's 24 | itemtooltip |
-| **Bags** | Bag Slot Counter, Auto Open Containers, Easy Delete, Delete Junk for Loot, Auto Weapon Buff, Comprehend Scrolls | 2 of 6 | 21 | frame (Bag Slot Counter) |
+| **Bags** | Bag Slot Counter, Auto Open Containers, Easy Delete, Delete Junk for Loot, Auto Weapon Buff, Comprehend Scrolls, Bank Snapshot, Auction Value | 2 of 8 | 23 | frame (Bag Slot Counter) |
 | **Loot** | Loot Log, Loot Rolls, Fast Loot, Auto Roll (new in 2.0.0) | 1 of 4 | 44 | frame |
 | **Vendors** | Auto Repair, Auto Sell Junk, Auto Restock, Bulk Buy, Wide Vendor Window | 2 of 5 | 14 | none |
 | **Auction House** | Auction Prices (split out of Item Tooltips), Auction Totals, Quick Post, Recipe Shopping, Waylaid Crates (opens out: Bundle Costs, Auction House Category) | 3 of 5 | 7 and Auction Prices' | itemtooltip |
@@ -131,11 +134,11 @@ Your gear, spells, and professions. 9 modules.
 | --- | --- | --- | --- | --- |
 | Character Window | itself, with its part: Hit Cap | on | 11 | none |
 | **Gear Warnings** | Durability Warning, Low Ammo Warning, Low Reagents Warning | 1 of 3 | 19 | frame |
-| Smart Macros | itself, with its parts: Smart Buff, Health and Mana | off | 26 | frame |
+| Smart Macros | Smart Buff (including Key Only and Buff on Mouseover), Health and Mana, Focus and Mark | off | 35 | frame |
 | Talent Planner | itself | on | 3 | none |
 | **Trainers** | Trainer Spells, Train All | 0 of 2 | 4 | none |
 | Professions | itself, with its parts: Recipe Colors, Skill-Ups Left, Skill Bar, Crafting Costs, Unlearned Recipes | on | 25 | none |
-| **Gathering** | Keep Tracking On, Gathering Skill Tooltips | 2 of 2 | 15 | itemtooltip |
+| **Gathering** | Keep Tracking On (including Pause in Battlegrounds), Gathering Skill Tooltips | 2 of 2 | 16 | itemtooltip |
 | Fishing | itself, with its parts: Double-Click Cast, Fishing Mode Key | off | 12 | frame |
 | **Enchanting** | Quick Disenchant, Auto Confirm | 0 of 2 | 5 | none |
 
@@ -150,9 +153,9 @@ Forever++ itself, the game client, and the other addons beside it. 8 modules.
 | Error Catcher | itself | on | 2 | none |
 | Controller Mode | itself, with its page | off | 0 | none |
 | Auto Screenshot | itself | off | 15 | none |
-| **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Talent Gear Sets, Follow Sound Device | 2 of 6 | 14 | none |
-| **Compatible Addons** | Bag Addons, DungeonJournal, Forever Leveling BiS, OpenMap (World Map's Icons Across OpenMap's Map up to 1.10.0), Polestar, QuestieDB, Total RP 3 (all new in 2.0.0) | on, 5 of 7 | 12 | none |
-| **API Compatibility** | Auctionator, Pawn, TomTom (all new in 2.0.0) | off, 0 of 3 | 0 | none |
+| **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Talent Gear Sets, Follow Sound Device, Mute Creature Sounds | 2 of 7 | 17 | none |
+| **Use Installed Addons** | Bag Addons, DungeonJournal, Forever Leveling BiS, OpenMap (World Map's Icons Across OpenMap's Map up to 1.10.0), Polestar, QuestieDB, Total RP 3 (all new in 2.0.0) | on, 5 of 7 | 12 | none |
+| **Provide Addon APIs** | Auctionator, Pawn, TomTom (all new in 2.0.0) | off, 0 of 3 | 0 | none |
 
 ## Developer
 
@@ -180,7 +183,7 @@ Tools for finding what's wrong. 4 modules.
 | Group | Modules | Of them new names | Today's modules inside |
 | --- | --- | --- | --- |
 | Interface | 9 | 5 | 26 |
-| Units | 5 | 3 | 14 |
+| Units | 6 | 4 | 14 |
 | Items | 7 | 6 | 24 |
 | Map | 9 | 3 | 12 |
 | Quests | 4 | 2 | 8 |
@@ -188,7 +191,7 @@ Tools for finding what's wrong. 4 modules.
 | Character | 9 | 4 | 13 |
 | System | 8 | 1 | 10 |
 | Developer | 4 | 0 | 4 |
-| **All** | **61** | **28** | **131**, and the four Debug tools make 135 |
+| **All** | **62** | **29** | **131**, and the four Debug tools make 135 |
 
 ## What changed from the artifact's map
 

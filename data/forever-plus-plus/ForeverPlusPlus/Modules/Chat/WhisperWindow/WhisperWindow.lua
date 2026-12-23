@@ -12,7 +12,7 @@ local _, ns = ...
 
 local pairs, ipairs, type, time, format, tremove = pairs, ipairs, type, time, string.format, table.remove
 local sort, wipe, GetTime, C_CVar = table.sort, wipe, GetTime, C_CVar
-local lower, match, setmetatable = string.lower, string.match, setmetatable
+local lower, match, find, gsub, setmetatable = string.lower, string.match, string.find, string.gsub, setmetatable
 
 local L = ns.L
 
@@ -106,6 +106,11 @@ local function firstName(name)
     return lower(match(name, "^[^%-%s]+") or name)
 end
 
+-- A name to compare: lowercase, with "Bob Surname" as it's typed the same as "Bob-Surname".
+local function sameName(name)
+    return (gsub(lower(name), "[%-%s]+", "-"))
+end
+
 -- How a name shows: as Blizzard's chat shows it, where the game has Ambiguate.
 local function shownName(name)
     if Ambiguate then
@@ -148,7 +153,10 @@ local function playerConversation(sender, create)
         -- Typed as the game spells it but for case ("bob" for "Bob"): take the game's spelling.
         conversation.name, conversation.display, conversation.typed = sender, shownName(sender), nil
     elseif not conversation then
-        local typed = conversations[firstName(sender)]
+        local typed = conversations[sameName(sender)]
+        if not (typed and typed.typed) then
+            typed = conversations[firstName(sender)]
+        end
         if typed and typed.typed then
             conversations[typed.key] = nil
             typed.key, typed.name, typed.display, typed.typed = key, sender, shownName(sender), nil
@@ -239,21 +247,28 @@ local function add(conversation, kind, text)
     return message
 end
 
--- This session's incoming whispers by the chat's line ID, for a line the game held back: its
--- [Show Message] link names that ID. Not saved: a line ID means nothing after a reload.
-local byLine = setmetatable({}, { __mode = "v" })
+-- This session's incoming whispers' line IDs in the chat (message -> line ID), for a line the game
+-- held back: its [Show Message] link names that ID. Not saved: a line ID means nothing after a
+-- reload. By message, which its conversation holds on to, so one lasts as long as the message does.
+local lineOf = setmetatable({}, { __mode = "k" })
 
 ---Shows a whisper the game held back as potentially inappropriate, once its [Show Message] link
 ---has been clicked and Blizzard's handler has let it through (ItemRef's `censoredmessage`, which
 ---puts the text back in the chat windows but knows nothing of ours).
 ---@param lineID number
 function internal.Uncensor(lineID)
-    local entry = byLine[lineID]
     local read = C_ChatInfo and C_ChatInfo.GetChatLineText
-    local text = entry and read and read(lineID)
-    if ns.IsText(text, true) then
-        entry.message.text = text
-        internal.Changed(entry.conversation)
+    for _, conversation in pairs(internal.Conversations()) do
+        for _, message in ipairs(conversation.messages) do
+            if lineOf[message] == lineID then
+                local text = read and read(lineID)
+                if ns.IsText(text, true) then
+                    message.text = text
+                    internal.Changed(conversation)
+                end
+                return
+            end
+        end
     end
 end
 
@@ -283,20 +298,23 @@ end
 ---@param name string
 ---@return table
 function internal.Start(name)
-    local conversation = playerConversation(name, false)
-        or internal.Conversations()[firstName(name)]
+    -- Not through playerConversation, which takes the name it's given for the game's own spelling.
+    local conversation = internal.Conversations()[lower(name)]
     if not conversation then
-        -- "Bob" for a conversation saved as "Bob-Surname": the whisper's echo will land there.
-        local want = firstName(name)
-        for _, other in pairs(internal.Conversations()) do
-            if not (other.bnet or other.test) and firstName(other.name) == want then
+        -- "Bob" for a conversation saved as "Bob-Surname": the whisper's echo will land there. A
+        -- name typed with its surname is that player only, never another Bob.
+        local full = find(name, "[%-%s]") ~= nil
+        local want = full and sameName(name) or firstName(name)
+        for _, other in ipairs(internal.Sorted()) do
+            if not (other.bnet or other.test)
+                and (full and sameName(other.name) or firstName(other.name)) == want then
                 conversation = other
                 break
             end
         end
     end
     if not conversation then
-        conversation = newConversation(lower(name), name, name)
+        conversation = newConversation(sameName(name), name, name)
         conversation.typed = true
     end
     return conversation
@@ -494,7 +512,7 @@ local function onWhisper(event, text, sender, _, _, _, _, _, _, _, _, lineID, gu
     if incoming then
         local message = add(conversation, "in", text)
         if ns.IsNumber(lineID) then
-            byLine[lineID] = { conversation = conversation, message = message }
+            lineOf[message] = lineID
         end
     else
         addSent(conversation, text)

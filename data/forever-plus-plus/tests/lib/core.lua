@@ -84,7 +84,9 @@ function c.count(key)
     return function() c.heard[key] = (c.heard[key] or 0) + 1 end
 end
 
-securecallfunction = function(fn, ...) return fn(...) end -- errors fail the run
+-- What Core calls handlers through. An error fails the run, unless a spec sets another `c.call`.
+function c.call(fn, ...) return fn(...) end
+securecallfunction = function(fn, ...) return c.call(fn, ...) end
 hooksecurefunc = function() end
 InCombatLockdown = function() return c.inCombat end
 C_CVar = {
@@ -130,9 +132,9 @@ core.OpenSettings = function() return true end
 c.ns = core
 
 ---Logs in: Core reads the saved variables and turns on the modules made so far.
----@param db? table what ForeverPlusPlusDB holds from the last session (nothing by default)
+---@param db? table what ForeverPlusPlusDB holds from the last session (existing sparse profile by default, pass {} for first install)
 function c.Login(db)
-    ForeverPlusPlusDB = db
+    ForeverPlusPlusDB = db or { version = core.Store.VERSION }
     ForeverPlusPlusCharDB = nil
     core.Start()
 end

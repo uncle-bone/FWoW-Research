@@ -149,6 +149,12 @@ L.SOUND_WHISPER = "Шепот"
 L.ON = "вкл"
 L.OFF = "выкл"
 L.MODULE_STATE = "%s: %s." -- module name, on/off
+L.PART_CHOOSE = "Выберите функцию в настройках."
+L.PART_STARTS = "Будут включены %s."
+L.PART_CONFLICT = "Откройте %s в настройках и выберите, возобновлять ли %s."
+L.PART_ASK = "Если включить только эту функцию, отключатся %s. Возобновите модуль, чтобы включить и их."
+L.PART_ONLY = "Только %s"
+L.PART_RESUME = "Возобновить %s"
 L.MODULE_ALWAYS_ON = "%s – это инструмент, он всегда включен." -- module title, such as Self Test
 L.NO_MODULE = "Модуль не найден: %s"
 L.COMMAND_NEEDS_MODULE = "Команде /fpp %s нужен модуль «%s», а он выключен в настройках." -- command, title
@@ -157,8 +163,9 @@ L.SLASH_OPEN = "открыть настройки"
 L.SLASH_LIST = "вывести список модулей и их состояние"
 L.SLASH_TOGGLE = "включить или выключить модуль или один из его флажков"
 L.SLASH_RESET = "вернуть все настройки к значениям по умолчанию (с перезагрузкой)"
-L.RESET_CONFIRM = "Вернуть все настройки Forever++ к значениям по умолчанию и стереть все, что "
-    .. "сохранено, например цены аукциона и время полетов? Интерфейс будет перезагружен."
+L.RESET_CONFIRM = "Стереть все настройки Forever++ и все, что сохранено, например цены аукциона и "
+    .. "время полетов, и начать заново, как после установки, со всеми модулями выключенными? "
+    .. "Интерфейс будет перезагружен."
 L.SLASH_OPTIONS = "вывести параметры модуля и их значения"
 L.SLASH_SET = "изменить параметр (on/off, вариант или число)"
 L.SLASH_TAKEN = "Команда %s уже занята другой модификацией, поэтому Forever++ ее не трогает."
@@ -321,6 +328,8 @@ L.ICONMARK_PLACE_POLESTAR = "Polestar" -- the addon's name
 L.ICONMARK_PLACE_POLESTAR_DESC = "На предметах в окне модификации Polestar: наградах руководства, наградах за задания и добыче с боссов подземелья и предмете, который показывает поиск."
 L.SETTINGS_TURN_ON = "Включить" -- the button on a "Blizzard's ... is off" row
 L.SETTINGS_RESET = "Восстановить значение по умолчанию"
+L.SETTINGS_GAME = "Настройка Blizzard. Изменения действуют и вне этого профиля."
+L.SETTINGS_RESET_GAME = "Сбросить настройку игры"
 L.SETTINGS_RESET_TO = "По умолчанию: %s"
 L.SETTINGS_RESET_PAIR = "%s, %s" -- a checkbox's default, then its slider's, in one row
 L.SETTINGS_CHECKED = "Включено" -- a checkbox's default
@@ -374,11 +383,9 @@ L.PRESETS_DEVELOPER_DESC = "Настройки по умолчанию плюс 
     .. "разработчик."
 L.PRESETS_OFF = "Все модули выключены" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "Все модули выключены. Forever++ ничего не меняет, пока вы не включите модули."
-L.PRESETS_WELCOME = "Добро пожаловать в Forever++. Рекомендуемые настройки меняют часть чата, "
-    .. "подсказок, баффов и рамок юнитов Blizzard и могут пересекаться с заменой интерфейса, такой "
-    .. "как ElvUI."
+L.PRESETS_WELCOME = "Добро пожаловать в Forever++. Все модули выключены. Рекомендуемые настройки включают автоматические действия и меняют интерфейс Blizzard. Выбрать отдельные модули можно через /fpp."
 L.PROFILES_COPY_OF = "Копия: %s" -- a profile
-L.PROFILES_FROM_DEFAULTS = "Настройки по умолчанию"
+L.PROFILES_FROM_DEFAULTS = "Рекомендуемые настройки"
 L.PROFILES_IN_USE = "Используется этим персонажем"
 L.PROFILES_SUMMARY = "Включено модулей: %d, изменено настроек: %d."
 L.PROFILES_USED_BY = "Используют: %s." -- character names
@@ -434,8 +441,7 @@ L.CHARACTERS_FORGET = "Забыть персонажа"
 L.CHARACTERS_FORGET_BUTTON = "Забыть"
 L.CHARACTERS_FORGET_DESC = "Выберите другого своего персонажа, например удаленного, чтобы "
     .. "больше не показывать его золото и предметы. Он вернется, если снова зайдет в игру."
-L.CHARACTERS_FORGET_ASK = "Забыть персонажа %s? Его золото и предметы не будут показываться, "
-    .. "пока он снова не зайдет в игру." -- character
+L.CHARACTERS_FORGET_ASK = "Забыть %s? Записи о золоте, сумках и банке удалятся для всех профилей. Войдите в игру и откройте банк снова, чтобы собрать данные заново." -- character
 L.CHARACTERS_NONE = "Других персонажей пока нет. Зайдите в игру каждым из них, чтобы добавить "
     .. "его."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
@@ -531,6 +537,5 @@ L.QUESTIEDB_LOCKED = "Заблокирован: этому модулю нужн
 L.QUESTIEDB_PROBLEM = "Эта версия QuestieDB не подходит для Forever++."
 L.QUESTIEDB_PROBLEM_DESC = "QuestieDB включена, но отвечает не так, как ожидает Forever++. "
     .. "Обновите ту из двух, что старее."
-L.QUESTIEDB_UNUSED = "QuestieDB выключена в модуле «Совместимые модификации»."
-L.QUESTIEDB_UNUSED_DESC = "QuestieDB установлена, но модуль «Совместимые модификации» или его часть "
-    .. "QuestieDB выключены, поэтому из нее ничего не читается."
+L.QUESTIEDB_UNUSED = "QuestieDB отключена в разделе «Использовать установленные аддоны»."
+L.QUESTIEDB_UNUSED_DESC = "Чтобы читать установленные данные, включите модуль и его настройку QuestieDB."

@@ -503,6 +503,8 @@ end
 --- - `find(v, add)`: calls `add(item, x, y)` for each icon there could be on view `v`'s map
 ---   (`v.mapID`), `x` and `y` its spot there (0 to 1). `item` is the module's own (a table it keeps,
 ---   which the layer never writes to).
+--- - `shown(item)`, optional: whether one within reach is drawn. Asked only of those, so a `find`
+---   with many icons on the map needn't ask it of each.
 --- - `style(pin, item, state, size)`: sets a pin's look, its art in `pin.texture` (as
 ---   ns.MapPins.SetArt takes it) and its size.
 --- - `size()`: the icons' size in pixels, for how far inside the edge one must be and how close
@@ -526,7 +528,7 @@ function MinimapPins.NewLayer(module, def)
     layer.add = function(item, x, y)
         local right, up = MinimapPins.ToMinimap(layer.v, x, y)
         local far2 = right * right + up * up
-        if far2 <= layer.reach2 then
+        if far2 <= layer.reach2 and (not def.shown or def.shown(item)) then
             local count = layer.count + 1
             layer.count = count
             local entry = layer.found[count]

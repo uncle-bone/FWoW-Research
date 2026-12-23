@@ -142,6 +142,12 @@ L.SOUND_WHISPER = "귓속말"
 L.ON = "켜짐"
 L.OFF = "꺼짐"
 L.MODULE_STATE = "%s: %s." -- module name, on/off
+L.PART_CHOOSE = "설정에서 시작할 기능을 선택하세요."
+L.PART_STARTS = "시작할 기능은 %s입니다."
+L.PART_CONFLICT = "설정에서 %s 항목을 열어 %s 재개 여부를 선택하세요."
+L.PART_ASK = "이 기능만 켜면 %s 기능이 꺼집니다. 함께 켜려면 모듈을 재개하세요."
+L.PART_ONLY = "%s만 켜기"
+L.PART_RESUME = "%s 재개"
 L.MODULE_ALWAYS_ON = "%s: 도구이므로 항상 켜져 있습니다." -- module title, such as Self Test
 L.NO_MODULE = "%s 모듈이 없습니다"
 L.COMMAND_NEEDS_MODULE = "/fpp %s 명령어에는 '%s' 모듈이 필요하지만, 설정에서 꺼져 있습니다." -- command, title
@@ -150,8 +156,8 @@ L.SLASH_OPEN = "설정 열기"
 L.SLASH_LIST = "모듈 목록과 각 모듈이 켜져 있는지 표시"
 L.SLASH_TOGGLE = "모듈이나 모듈의 체크박스 하나를 켜거나 끄기"
 L.SLASH_RESET = "모든 설정을 기본값으로 (UI 재시작)"
-L.RESET_CONFIRM = "Forever++의 모든 설정을 기본값으로 되돌리고, 경매 가격과 비행 시간처럼 저장한 모든 "
-    .. "데이터를 지우시겠습니까? UI를 재시작합니다."
+L.RESET_CONFIRM = "Forever++의 모든 설정과 경매 가격, 비행 시간처럼 저장한 모든 데이터를 지우고, 모든 모듈이 "
+    .. "꺼진 새로 설치한 상태로 다시 시작하시겠습니까? UI를 재시작합니다."
 L.SLASH_OPTIONS = "옵션과 현재 값 목록 표시"
 L.SLASH_SET = "옵션 하나 변경 (on/off, 선택지, 또는 숫자)"
 L.SLASH_TAKEN = "%s 명령어는 이미 다른 애드온이 사용하고 있으므로, Forever++는 그 애드온에 맡깁니다."
@@ -313,6 +319,8 @@ L.ICONMARK_PLACE_POLESTAR = "Polestar" -- the addon's name
 L.ICONMARK_PLACE_POLESTAR_DESC = "Polestar 애드온 창의 아이템에 표시합니다: 가이드의 보상, 던전의 퀘스트 보상과 우두머리 전리품, 그리고 검색에서 선택한 아이템."
 L.SETTINGS_TURN_ON = "켜기" -- the button on a "Blizzard's ... is off" row
 L.SETTINGS_RESET = "기본값 복원" -- the arrow at the end of an option's row while it's changed
+L.SETTINGS_GAME = "블리자드 설정입니다. 이 프로필 밖에서도 변경 사항이 적용됩니다."
+L.SETTINGS_RESET_GAME = "게임 설정 초기화"
 L.SETTINGS_RESET_TO = "기본값: %s" -- what the option goes back to
 L.SETTINGS_RESET_PAIR = "%s, %s" -- a checkbox's default, then its slider's, in one row
 L.SETTINGS_CHECKED = "선택" -- a checkbox's default
@@ -365,10 +373,9 @@ L.PRESETS_NO_SUCH = "'%s' 프리셋이 없습니다." -- what was asked for
 L.PRESETS_DEVELOPER_DESC = "기본값에 개발자가 사용하는 모듈과 옵션을 더한 설정입니다."
 L.PRESETS_OFF = "모든 모듈 끄기" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "모든 모듈이 꺼집니다. 모듈을 켜기 전까지 Forever++는 아무것도 바꾸지 않습니다."
-L.PRESETS_WELCOME = "Forever++에 오신 것을 환영합니다. 권장 기본 설정은 블리자드 기본 대화창, 툴팁, "
-    .. "버프, 유닛 프레임의 일부를 바꾸므로 ElvUI 같은 UI 대체 애드온과 겹칠 수 있습니다."
+L.PRESETS_WELCOME = "Forever++에 오신 것을 환영합니다. 모든 모듈이 꺼져 있습니다. 권장 기본값은 자동 동작을 켜고 블리자드 UI를 변경합니다. /fpp 설정에서 모듈을 개별적으로 선택할 수도 있습니다."
 L.PROFILES_COPY_OF = "%s 복사본" -- a profile
-L.PROFILES_FROM_DEFAULTS = "기본값에서"
+L.PROFILES_FROM_DEFAULTS = "권장 기본값"
 L.PROFILES_IN_USE = "이 캐릭터가 사용 중"
 L.PROFILES_SUMMARY = "모듈 %d개 켜짐, 기본값에서 바뀐 설정 %d개."
 L.PROFILES_USED_BY = "사용 캐릭터: %s." -- character names
@@ -422,7 +429,7 @@ L.CHARACTERS_FORGET = "캐릭터 지우기"
 L.CHARACTERS_FORGET_BUTTON = "지우기"
 L.CHARACTERS_FORGET_DESC = "삭제한 캐릭터처럼 다른 캐릭터 하나를 골라 그 캐릭터의 골드와 아이템을 더 이상 표시하지 않습니다. 다시 접속하면 다시 "
     .. "나타납니다."
-L.CHARACTERS_FORGET_ASK = "%s 캐릭터를 지우시겠습니까? 다시 접속할 때까지 골드와 아이템이 표시되지 않습니다." -- character
+L.CHARACTERS_FORGET_ASK = "%s 캐릭터를 잊을까요? 모든 프로필에서 저장된 소지금, 가방, 은행 기록이 삭제됩니다. 다시 로그인하고 은행을 열면 기록이 갱신됩니다." -- character
 L.CHARACTERS_NONE = "아직 기억된 다른 캐릭터가 없습니다. 각 캐릭터로 접속하면 추가됩니다."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
 
@@ -516,6 +523,5 @@ L.QUESTIEDB_LOCKED = "잠김: 이 모듈에는 QuestieDB 애드온이 필요합�
 L.QUESTIEDB_PROBLEM = "이 버전의 QuestieDB는 Forever++와 맞지 않습니다."
 L.QUESTIEDB_PROBLEM_DESC = "QuestieDB가 켜져 있지만 Forever++가 읽는 방식대로 응답하지 않습니다. 둘 중 더 "
     .. "오래된 쪽을 업데이트하십시오."
-L.QUESTIEDB_UNUSED = "QuestieDB가 호환 애드온에서 꺼져 있습니다."
-L.QUESTIEDB_UNUSED_DESC = "QuestieDB가 설치되어 있지만 호환 애드온 모듈이나 그 QuestieDB 부분이 꺼져 있어, "
-    .. "아무것도 읽지 않습니다."
+L.QUESTIEDB_UNUSED = "설치된 애드온 사용에서 QuestieDB가 꺼져 있습니다."
+L.QUESTIEDB_UNUSED_DESC = "설치된 데이터를 읽으려면 모듈과 QuestieDB 옵션을 켜세요."

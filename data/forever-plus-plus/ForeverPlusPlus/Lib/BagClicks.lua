@@ -225,6 +225,9 @@ end
 ---module, so they stop by themselves when it turns off.
 function Set:Enable()
     local module, refresh = self.module, self.refresh
+    -- Fires just before combat lockdown starts, the last moment secure buttons can move. First, so
+    -- an error below can't leave overlays laid that nothing takes away for combat.
+    module:On("PLAYER_REGEN_DISABLED", self.clear)
     for _, frame in pairs(ns.ItemButtons.Frames()) do
         module:Hook(frame, "UpdateItems", refresh)
         module:HookScript(frame, "OnShow", refresh)
@@ -233,8 +236,6 @@ function Set:Enable()
     ns.BagAddons.Watch(module, refresh)
     module:On("BAG_UPDATE_DELAYED", refresh)
     module:On("PLAYER_REGEN_ENABLED", refresh)
-    -- Fires just before combat lockdown starts, the last moment secure buttons can move.
-    module:On("PLAYER_REGEN_DISABLED", self.clear)
     refresh()
 end
 

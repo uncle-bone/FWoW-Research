@@ -258,8 +258,9 @@ local NUDGES = {
 ---@param class string the class token, such as "MAGE"
 ---@param index number the talent tab, 1 to 3
 ---@param bear? boolean the Feral Bear profile (Druids)
+---@param custom? table a named profile with its own overrides
 ---@return table profile
-function internal.Profile(class, index, bear)
+function internal.Profile(class, index, bear, custom)
     class = class or "?"
     index = tonumber(index) or 1
     local template = bear and "bear" or (CLASS_TABS[class] and CLASS_TABS[class][index]) or "fallback"
@@ -281,14 +282,14 @@ function internal.Profile(class, index, bear)
     for stat, weight in pairs(defaults) do
         weights[stat] = weight
     end
-    local saved = module.db and module.db.weights and module.db.weights[key]
+    local saved = custom and custom.weights or module.db and module.db.weights and module.db.weights[key]
     for stat, weight in pairs(type(saved) == "table" and saved or {}) do
         if type(weight) == "number" then
             weights[stat] = weight
         end
     end
     return { key = key, template = template, defaults = defaults, weights = weights,
-        class = class, index = index, bear = bear or nil, rates = rates }
+        class = class, index = index, bear = bear or nil, rates = rates, custom = custom }
 end
 
 ---Saves the player's weight for a stat in a profile: nothing when it's the default again, so a
@@ -296,14 +297,15 @@ end
 ---@param profile table from internal.Profile
 ---@param stat string
 ---@param value number
-function internal.SetWeight(profile, stat, value)
+---@param batch? boolean the caller refreshes after importing all weights
+function internal.SetWeight(profile, stat, value, batch)
     local all = module.db.weights
-    local saved = all[profile.key]
+    local saved = profile.custom and profile.custom.weights or all[profile.key]
     local default = profile.defaults[stat] or 0
     if value == default then
         if saved then
             saved[stat] = nil
-            if next(saved) == nil then
+            if not profile.custom and next(saved) == nil then
                 all[profile.key] = nil
             end
         end
@@ -315,18 +317,24 @@ function internal.SetWeight(profile, stat, value)
         saved[stat] = value
     end
     profile.weights[stat] = value ~= 0 and value or nil
-    internal.WeightsChanged()
+    if not batch then
+        internal.WeightsChanged(profile)
+    end
 end
 
 ---Forgets every weight the player changed in a profile.
 ---@param profile table from internal.Profile
 function internal.ResetWeights(profile)
-    module.db.weights[profile.key] = nil
+    if profile.custom then
+        profile.custom.weights = {}
+    else
+        module.db.weights[profile.key] = nil
+    end
     for stat in pairs(profile.weights) do
         profile.weights[stat] = nil
     end
     for stat, weight in pairs(profile.defaults) do
         profile.weights[stat] = weight
     end
-    internal.WeightsChanged()
+    internal.WeightsChanged(profile)
 end

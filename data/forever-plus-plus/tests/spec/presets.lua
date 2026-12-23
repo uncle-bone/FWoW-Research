@@ -175,3 +175,26 @@ eq(StaticPopupDialogs.FOREVERPLUSPLUS_DEFAULTS_CHOICE.button2, "Cancel", "preset
 Presets.Register("bare", { title = "Bare", extends = "off" })
 eq(Presets.Enabled("bare", "Chat"), true, "presets: a module turns itself on under a child of off")
 eq(Presets.Enabled("bare", "Plain"), false, "presets: and the rest stay off")
+
+-- What Value found is remembered, and forgotten when what a module or the presets say changes.
+do
+    local bags = ns.modules.Bags
+    eq(Presets.Value("developer", "Bags", "size"), 4, "remembered: a value")
+    eq(Presets.Value("developer", "Bags", "nope"), nil, "remembered: nothing")
+    bags.unavailable = true
+    eq(Presets.Value("developer", "Bags", "size"), nil, "remembered: a module gone from this client says nothing at once")
+    bags.unavailable = nil
+    eq(Presets.Value("developer", "Bags", "size"), 4, "remembered: nor is its going remembered")
+    eq(Presets.Value("quiet", "Chat", "fade"), false, "remembered: false")
+    eq(Presets.Value("quiet", "Chat", "fade"), false, "remembered: false again, not nothing")
+    eq(Presets.Value("developer", "Bags", "sound"), nil, "remembered: never one of Blizzard's settings")
+    eq(Presets.Value("developer", "Bags", "sound"), nil, "remembered: asked twice")
+    eq(Presets.Value("developer", "Bags", "seen"), nil, "remembered: nor data")
+    eq(Presets.Value("later", "Bags", "size"), nil, "remembered: a preset not there yet")
+    bags.presets.later = { options = { size = 6 } }
+    Presets.Register("later", { title = "Later" })
+    eq(Presets.Value("later", "Bags", "size"), 6, "remembered: registering a preset forgets")
+    bags.presets.later.options.size = 7
+    Presets.Forget(bags)
+    eq(Presets.Value("later", "Bags", "size"), 7, "remembered: and so does Forget")
+end

@@ -15,6 +15,7 @@ local module = ns.NewModule("WorldMap", L.WORLDMAP_DESC, {
 })
 module.title = L.WORLDMAP_TITLE
 module.group = "map"
+module.hasBaseFeature = true -- Faded Opacity, with every part off
 
 -- Before the parts' own, so they sit under Options at the top. Fade Map When Moving is the game's
 -- own checkbox (its CVar `mapFade`); how faded is ours.

@@ -10,6 +10,6 @@ export default defineConfig({
   server: {
     port: 5173,
     // Problem reports go to the local Worker when it runs (npm run dev:worker).
-    proxy: { '/api/report': 'http://127.0.0.1:8787' },
+    proxy: { '/api/report': 'http://127.0.0.1:8787', '/api/ticket': 'http://127.0.0.1:8787' },
   },
 });

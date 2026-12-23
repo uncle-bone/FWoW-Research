@@ -466,6 +466,10 @@ end
 
 -- Rows -----------------------------------------------------------------------------------------
 
+local function addExplanation(text, color)
+    GameTooltip:AddLine(text, color[1], color[2], color[3], true)
+end
+
 -- `onLock`: over the padlock, which adds what a click does.
 local function showTooltip(row, onLock)
     local entry = row.entry
@@ -489,7 +493,7 @@ local function showTooltip(row, onLock)
     -- The client doesn't say which CVars are on/off (no type in the command list or
     -- GetCVarInfo), and any takes any value, so a box for all and this hint where it may help.
     if value == "0" or value == "1" or default == "0" or default == "1" then
-        GameTooltip:AddLine(L.CONSOLEVARIABLES_ON_OFF_HINT, unpack(ns.Colors.GRAY))
+        addExplanation(L.CONSOLEVARIABLES_ON_OFF_HINT, ns.Colors.GRAY)
     end
     if flags.account then
         GameTooltip:AddLine(L.CONSOLEVARIABLES_ACCOUNT, unpack(ns.Colors.GRAY))
@@ -503,9 +507,9 @@ local function showTooltip(row, onLock)
     end
     local locked = internal.LockedValue(entry.key)
     if locked then
-        GameTooltip:AddLine(format(L.CONSOLEVARIABLES_LOCKED_AT, locked), unpack(ns.Colors.GRAY))
+        addExplanation(format(L.CONSOLEVARIABLES_LOCKED_AT, locked), ns.Colors.GRAY)
         if internal.IsStuck(entry.key) then
-            GameTooltip:AddLine(L.CONSOLEVARIABLES_LOCK_STOPPED, unpack(ns.Colors.RED))
+            addExplanation(L.CONSOLEVARIABLES_LOCK_STOPPED, ns.Colors.RED)
         end
     end
     if onLock then

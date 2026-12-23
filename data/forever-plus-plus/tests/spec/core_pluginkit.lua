@@ -62,6 +62,7 @@ core.WorldMap = {
 local shown, placed = {}, {}
 local iconOne, iconTwo = {}, {}
 T.load("Lib/OtherAddons", core)
+core.AddOns = { WhenLoaded = function() end, Cancel = function() end } -- for the guild bank's window
 T.load("Lib/ItemButtons", core)
 for name, fn in pairs({
     Overlays = function()

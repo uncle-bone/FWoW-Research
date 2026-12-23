@@ -1,27 +1,14 @@
 -- Small Helpers' Follow Sound Device (a module of its own, KeepAudioSynced, up to 1.10.0): when the
--- computer's default sound device changes (headphones plugged in, a
--- headset turned on), restarts the game's sound so it plays on the new device. Without it the
--- game keeps playing on the device it started with.
+-- computer's default sound device changes, restart the game's sound so it plays on the new device.
 --
--- The game's own sound devices have no event Blizzard's UI uses, but voice chat's device list
--- (C_VoiceChat) is the system's, and VOICE_CHAT_OUTPUT_DEVICES_UPDATED fires when it changes:
--- Blizzard's Audio settings refresh their voice dropdown on it, and other addons with this
--- feature (EnhanceQoL's Forever port, TurboFace) listen to it too. That list marks which device is
--- the system's default, so a switch between two devices that both stay plugged in shows in it.
--- Sound_GameSystem_RestartSoundSystem is in Mainline's global API (Blizzard's old Audio options
--- called it after a device change) and isn't protected, so it works in combat.
+-- The game can keep the same list of drivers when Windows switches between two devices
+-- that stay plugged in. Listen for SOUND_DEVICE_UPDATE and both output events Blizzard's
+-- voice settings use. After startup, even an unchanged list can mean a new default.
+-- Some switches only change the device flagged isSystemDefault. Check that ID occasionally
+-- while following System Default, without restarting sound just because a timer ran.
 --
--- Voice chat's event is not enough by itself on Forever: switching Windows' default from
--- headphones to speakers didn't restart the sound (seen 2026-12-02). So SOUND_DEVICE_UPDATE, the
--- game's own "information about the sound devices changed", is heard too, and the game's own
--- device list (Sound_GameSystem_GetOutputDriverNameByIndex) is compared beside voice chat's.
--- Nothing of Blizzard's uses that event, so what fires it is only known from Log Device Events.
---
--- Restarts can't loop: a restart needs a list that differs from the last one, or
--- SOUND_DEVICE_UPDATE with no list to say what changed, and any event within COOLDOWN of our own
--- restart only takes the lists as they are now (the restart reporting back). A restart stops the
--- sound that's playing, so one that falls in a cinematic, a movie, or a loading screen waits for
--- it to end.
+-- Settle a burst once. Ignore notifications from our own restart, and wait out cinematics,
+-- movies and loading screens because a restart interrupts the sound that's playing.
 --
 -- Following the system's default only means something while the game's Output Device is System
 -- Default (Sound_OutputDriverIndex 0); set to a named device, the game stays on that one. That
@@ -31,7 +18,8 @@ local _, ns = ...
 local ipairs, type, tostring, sort, concat = ipairs, type, tostring, table.sort, table.concat
 local format = string.format
 local GetTime = GetTime
-local C_CVar, C_VoiceChat = C_CVar, C_VoiceChat
+local C_CVar = C_CVar
+local GetOutputs = C_VoiceChat and C_VoiceChat.GetAvailableOutputDevices
 local RestartSoundSystem = Sound_GameSystem_RestartSoundSystem
 local GetNumOutputDrivers = Sound_GameSystem_GetNumOutputDrivers
 local GetOutputDriverName = Sound_GameSystem_GetOutputDriverNameByIndex
@@ -41,12 +29,12 @@ local L = ns.L
 local CVAR = "Sound_OutputDriverIndex"
 local SYSTEM_DEFAULT = "0"
 local DEVICES_EVENT = "VOICE_CHAT_OUTPUT_DEVICES_UPDATED"
+local ACTIVE_EVENT = "VOICE_CHAT_ACTIVE_OUTPUT_DEVICE_UPDATED"
 local SOUND_EVENT = "SOUND_DEVICE_UPDATE"
--- How long to let a burst of device events settle (Windows reports a headset as several devices).
-local SETTLE = 1
--- How long after our own restart events are only taken as the lists it left, and how long after
--- the module turns on (at login, while sound and voice chat start) an event with no changed list
--- restarts nothing.
+-- Windows reports a headset as several devices. Settle these events together and check
+-- the default ID separately every few seconds in case the events never come.
+local SETTLE, POLL = 1, 3
+-- Ignore restart echoes for 5 seconds. During startup only act on a confirmed change.
 local COOLDOWN, WARMUP = 5, 15
 
 local module = ns.modules.SmallHelpers:NewPart({
@@ -72,31 +60,27 @@ function module:IsAvailable()
     if RestartSoundSystem == nil or C_CVar.GetCVar(CVAR) == nil then
         return false
     end
-    -- Either way of hearing about a device is enough.
-    return ns.HasEvent(SOUND_EVENT)
-        or (C_VoiceChat ~= nil and C_VoiceChat.GetAvailableOutputDevices ~= nil and ns.HasEvent(DEVICES_EVENT))
+    return GetOutputs ~= nil or ns.HasEvent(SOUND_EVENT) or ns.HasEvent(DEVICES_EVENT) or ns.HasEvent(ACTIVE_EVENT)
 end
 
 local function onSystemDefault()
     return C_CVar.GetCVar(CVAR) == SYSTEM_DEFAULT
 end
 
-module.notice = {
-    text = L.KEEPAUDIOSYNCED_NOT_DEFAULT,
-    description = L.KEEPAUDIOSYNCED_NOT_DEFAULT_DESC,
-    button = L.KEEPAUDIOSYNCED_USE_DEFAULT,
-    fn = function()
-        ns.CVars.Apply(CVAR, SYSTEM_DEFAULT)
-    end,
-    -- A part's notice shows only while the part is on.
-    shown = function()
-        return C_CVar.GetCVar(CVAR) ~= nil and not onSystemDefault()
-    end,
-}
+-- A missing list or a list without a default tells us nothing about a switch.
+local function defaultID(devices)
+    if type(devices) == "table" then
+        for _, device in ipairs(devices) do
+            if type(device) == "table" and device.isSystemDefault then
+                return device.deviceID
+            end
+        end
+    end
+end
 
--- Voice chat's output devices as one string, or nil while voice chat has no list.
+-- Only build and sort the full list on startup and when settling a change.
 local function deviceList()
-    local devices = C_VoiceChat and C_VoiceChat.GetAvailableOutputDevices and C_VoiceChat.GetAvailableOutputDevices()
+    local devices = GetOutputs and GetOutputs()
     if type(devices) ~= "table" then
         return nil
     end
@@ -107,7 +91,7 @@ local function deviceList()
         end
     end
     sort(parts)
-    return concat(parts, "\n")
+    return concat(parts, "\n"), defaultID(devices)
 end
 
 -- The game's own output devices as one string, in the game's order, or nil when it can't say.
@@ -127,10 +111,12 @@ local function driverList()
 end
 
 -- The lists the game's sound last followed.
-local lastDevices, lastDrivers
+local lastDevices, lastDrivers, lastDefault
+local poll = ns.Frames.Timer(module)
 local enabledAt, restartedAt = 0, nil
 local busy = { cinematic = false, movie = false, loading = false }
 local pending = false
+local following
 -- Which events the burst being settled held.
 local heard = {}
 
@@ -160,35 +146,99 @@ local function differs(before, now)
     return before ~= nil and now ~= nil and before ~= now
 end
 
-local settled = ns.Frames.Coalesce(function()
-    local sound, voice = heard[SOUND_EVENT], heard[DEVICES_EVENT]
-    heard[SOUND_EVENT], heard[DEVICES_EVENT] = nil, nil
-    local devices, drivers = deviceList(), driverList()
-    local changed = differs(lastDevices, devices) or differs(lastDrivers, drivers)
+local function coolingDown()
+    return restartedAt and GetTime() - restartedAt <= COOLDOWN
+end
+
+local function takeEvents()
+    local sound, voice, active = heard[SOUND_EVENT], heard[DEVICES_EVENT], heard[ACTIVE_EVENT]
+    heard[SOUND_EVENT], heard[DEVICES_EVENT], heard[ACTIVE_EVENT] = nil, nil, nil
+    return sound, voice, active
+end
+
+local settled, cancel = ns.Frames.Coalesce(function()
+    local sound, voice, active = takeEvents()
+    local devices, id = deviceList()
+    local drivers = driverList()
+    local moved = differs(lastDefault, id)
+    local changed = moved or differs(lastDevices, devices) or differs(lastDrivers, drivers)
     lastDevices, lastDrivers = devices or lastDevices, drivers or lastDrivers
-    local now = GetTime()
-    log(L.KEEPAUDIOSYNCED_LOG_EVENTS, tostring(sound or false), tostring(voice or false), tostring(changed),
-        tostring(devices ~= nil), tostring(drivers ~= nil))
-    if restartedAt and now - restartedAt <= COOLDOWN then
-        -- Our own restart reporting back.
+    log(L.KEEPAUDIOSYNCED_LOG_EVENTS, tostring(sound or false), tostring(voice or false),
+        tostring(active or false), tostring(changed), tostring(devices ~= nil), tostring(drivers ~= nil))
+    if coolingDown() then
+        -- Keep the previous default. The next check catches a real second switch if it lasts.
         log(L.KEEPAUDIOSYNCED_LOG_OWN)
-    elseif changed then
-        doRestart()
-    elseif now - enabledAt <= WARMUP then
-        log(L.KEEPAUDIOSYNCED_LOG_WARMUP)
-    elseif sound or devices == nil then
-        -- The game says its devices changed and no list shows how (the system's default moved
-        -- between two devices that are both still there), or there is no list to compare.
-        doRestart()
-    else
+        return
+    end
+    lastDefault = id or lastDefault
+    if not (sound or voice or active or moved) then
+        -- The default changed back while the timer's observation was settling.
         log(L.KEEPAUDIOSYNCED_LOG_SAME)
+    elseif not changed and GetTime() - enabledAt <= WARMUP then
+        log(L.KEEPAUDIOSYNCED_LOG_WARMUP)
+    else
+        doRestart()
     end
 end, SETTLE, module)
 
 local function onEvent(event)
+    -- A notification near the end of the cooldown could settle after it expires.
+    if coolingDown() then
+        log(L.KEEPAUDIOSYNCED_LOG_ECHO, event)
+        return
+    end
     heard[event] = true
     settled()
 end
+
+local function checkDefault()
+    if not onSystemDefault() then
+        following = false
+        return
+    end
+    if not coolingDown() then
+        local id = defaultID(GetOutputs())
+        if differs(lastDefault, id) then
+            log(L.KEEPAUDIOSYNCED_LOG_POLL)
+            settled()
+        elseif id then
+            lastDefault = id
+        end
+    end
+    poll:Start(POLL, checkDefault)
+end
+
+-- Refresh the baseline only when the player actually changes between a named driver
+-- and System Default. Repeated CVAR_UPDATE messages must not swallow a pending switch.
+local function syncOutput()
+    local follow = onSystemDefault()
+    if following == follow then return end
+    following = follow
+    cancel()
+    poll:Cancel()
+    pending = false
+    takeEvents()
+    if follow then
+        lastDevices, lastDefault = deviceList()
+        lastDrivers = driverList()
+        if GetOutputs then poll:Start(POLL, checkDefault) end
+    end
+end
+
+module.notice = {
+    text = L.KEEPAUDIOSYNCED_NOT_DEFAULT,
+    description = L.KEEPAUDIOSYNCED_NOT_DEFAULT_DESC,
+    button = L.KEEPAUDIOSYNCED_USE_DEFAULT,
+    fn = function()
+        ns.CVars.Apply(CVAR, SYSTEM_DEFAULT, function(ok)
+            if ok and module.enabled then syncOutput() end
+        end)
+    end,
+    -- A part's notice shows only while the part is on.
+    shown = function()
+        return C_CVar.GetCVar(CVAR) ~= nil and not onSystemDefault()
+    end,
+}
 
 local function setBusy(kind, on)
     busy[kind] = on
@@ -197,30 +247,41 @@ local function setBusy(kind, on)
     end
 end
 
+-- A movie, by Blizzard's window for one: STOP_MOVIE is the server asking for it to stop, and one
+-- that ends by itself, is skipped, or can't play only hides the window (MovieFrameMixin).
+local function movieShown() setBusy("movie", true) end
+local function movieHidden() setBusy("movie", false) end
+
 function module:OnEnable()
-    lastDevices, lastDrivers = deviceList(), driverList()
-    enabledAt, restartedAt, pending = GetTime(), nil, false
-    heard[SOUND_EVENT], heard[DEVICES_EVENT] = nil, nil
-    for _, event in ipairs({ DEVICES_EVENT, SOUND_EVENT }) do
+    enabledAt, restartedAt = GetTime(), nil
+    syncOutput()
+    for _, event in ipairs({ DEVICES_EVENT, ACTIVE_EVENT, SOUND_EVENT }) do
         if ns.HasEvent(event) then
             self:On(event, onEvent)
         end
     end
     self:On("CINEMATIC_START", function() setBusy("cinematic", true) end)
     self:On("CINEMATIC_STOP", function() setBusy("cinematic", false) end)
-    self:On("PLAY_MOVIE", function() setBusy("movie", true) end)
-    self:On("STOP_MOVIE", function() setBusy("movie", false) end)
+    if MovieFrame then
+        self:HookScript(MovieFrame, "OnShow", movieShown)
+        self:HookScript(MovieFrame, "OnHide", movieHidden)
+    else
+        self:On("PLAY_MOVIE", movieShown)
+        self:On("STOP_MOVIE", movieHidden)
+    end
     self:On("LOADING_SCREEN_ENABLED", function() setBusy("loading", true) end)
     self:On("LOADING_SCREEN_DISABLED", function() setBusy("loading", false) end)
     -- The notice follows the Output Device as the player changes it.
     self:On("CVAR_UPDATE", function(_, name)
-        if name == CVAR and ns.RefreshSetting then
-            ns.RefreshSetting(module.name)
+        if name == CVAR then
+            syncOutput()
+            if ns.RefreshSetting then ns.RefreshSetting(module.name) end
         end
     end)
 end
 
 function module:OnDisable()
-    lastDevices, lastDrivers, pending = nil, nil, false
+    following, pending = nil, false
+    lastDevices, lastDrivers, lastDefault = nil, nil, nil
     busy.cinematic, busy.movie, busy.loading = false, false, false
 end

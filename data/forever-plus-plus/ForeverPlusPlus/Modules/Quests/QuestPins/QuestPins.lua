@@ -54,6 +54,7 @@ local module = ns.NewModule("QuestPins", L.QUESTPINS_DESC, {
     warEffortAlways = false,
     low = "hide", -- quests lowGap or more levels below the player: "hide", "fade", or "off" (shown)
     lowGap = 6,
+    xpOnly = false, -- only quest starts with a positive XP estimate at the player's level
     reputation = true, -- leave out quests that need a reputation the player lacks
     hideHigh = true, -- quests highGap or more levels above the player
     highGap = 5,
@@ -66,6 +67,7 @@ local module = ns.NewModule("QuestPins", L.QUESTPINS_DESC, {
 module.perCharacter = { hidden = true }
 module.title = L.QUESTPINS_TITLE
 module.group = "map"
+module.hasBaseFeature = true -- the pins, with Objective Areas off
 module.presets = { developer = { enabled = true, options = { pvp = false, color = "difficulty" } } }
 module.added = "1.6.0"
 module.internal = {}
@@ -137,6 +139,8 @@ module.options = ns.Options({
         requires = "pins", section = KINDS },
     { key = "warEffortAlways", name = L.QUESTPINS_WAR_EFFORT_ALWAYS,
         description = L.QUESTPINS_WAR_EFFORT_ALWAYS_DESC, requires = "warEffort", section = KINDS },
+    { key = "xpOnly", name = L.QUESTPINS_XP_ONLY, description = L.QUESTPINS_XP_ONLY_DESC,
+        requires = "pins", section = KINDS, added = "2.0.0" },
     { key = "reputation", name = L.QUESTPINS_REPUTATION, description = L.QUESTPINS_REPUTATION_DESC,
         section = KINDS },
 

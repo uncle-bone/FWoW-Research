@@ -123,9 +123,9 @@ end
 -- The hook can't be removed; drawLine checks which parts are on and lets Blizzard's line show
 -- when neither is. Asked for by whichever part turns on first.
 function module:OnEnable()
-    ItemTooltip.ReplaceLine(drawLine, module)
+    ItemTooltip.ReplaceLine(drawLine, module, true)
 end
 
 function short:OnEnable()
-    ItemTooltip.ReplaceLine(drawLine, module)
+    ItemTooltip.ReplaceLine(drawLine, module, true)
 end

@@ -140,7 +140,7 @@ do
     eq(Model.PageOpen(bags, "counter"), true, "tools: Turn On turns the part on")
     core.ResetOption("Bags", "counter")
     core.SetEnabled("Bags", false)
-    eq((Model.ToolNeeds(tool)), "To open this page, turn on Bags.", "tools: a module that's off, by its name alone")
+    eq((Model.ToolNeeds(tool)), "To open this page, turn on Bags > Slot Counter.", "tools: the requested feature even when its module is off")
     core.SetOption("Bags", "counter", false)
     eq((Model.ToolNeeds(tool)), "To open this page, turn on Bags > Slot Counter.", "tools: both off, both named")
     Model.TurnOnTool(tool)

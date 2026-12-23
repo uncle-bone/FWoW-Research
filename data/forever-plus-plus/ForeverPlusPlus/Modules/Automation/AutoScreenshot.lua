@@ -41,6 +41,17 @@ module.title = L.AUTOSCREENSHOT_TITLE
 module.group = "system"
 module.quickToggle = "other"
 
+-- On by default in 1.10.0 (layout 9), the one release where it was: a player it was on for keeps
+-- it, whether or not they ever clicked it. Exported text doesn't say which default it had.
+ns.Store.Move(52, function(root, db)
+    if not db or db.version ~= 9 then
+        return
+    end
+    if ns.Store.Was(root, "AutoScreenshot", "enabled", true, { off = false }) then
+        ns.Store.Put(root, "AutoScreenshot", "enabled", true)
+    end
+end)
+
 local EVENTS = L.AUTOSCREENSHOT_SECTION_EVENTS
 
 module.options = {

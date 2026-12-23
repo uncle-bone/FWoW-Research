@@ -123,11 +123,15 @@ end
 
 ---A tooltip like Blizzard's settings tooltips: a white title, and gold text under it.
 ---@param owner table
----@param title string
+---@param title string|{ text: string, wrap: boolean } a notice can have a whole sentence for a title
 ---@param text? string
 function Kit.ShowTooltip(owner, title, text)
     GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
-    GameTooltip:SetText(title, 1, 1, 1)
+    if type(title) == "table" then
+        GameTooltip:SetText(title.text, 1, 1, 1, 1, title.wrap)
+    else
+        GameTooltip:SetText(title, 1, 1, 1)
+    end
     if text and text ~= "" then
         local gold = NORMAL_FONT_COLOR
         GameTooltip:AddLine(text, gold.r, gold.g, gold.b, true)
@@ -145,7 +149,7 @@ end
 
 ---The tooltip a row shows over itself and its controls (`...`), as Blizzard's settings rows do.
 ---@param row table
----@param title string
+---@param title string|{ text: string, wrap: boolean }
 ---@param text? string|fun(): string nothing shows without it; a function is asked each time it shows
 function Kit.AddTooltip(row, title, text, ...)
     if not text or text == "" then

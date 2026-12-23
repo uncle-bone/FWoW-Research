@@ -40,7 +40,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "Also simplify them in battlegrounds an
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "Unit Frames"
-L.UNITFRAMES_DESC = "Add to Blizzard's unit frames: class colors, a druid's mana bar, portrait dragons, "
+L.UNITFRAMES_DESC = "Add to Blizzard's unit frames: class colors, a druid's mana bar, a taller health bar, portrait dragons, "
     .. "the size of the party frames' text, and frames left out of click casting."
 
 -- ClickCastExceptions
@@ -86,6 +86,9 @@ L.DRUIDMANABAR_TEXT_DESC ="Show your mana on the bar as the game's Status Text s
 L.DRUIDMANABAR_FORM_COLOR = "Lighter Blue"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "Fill the mana bar a lighter blue, so it never looks like the "
     .. "player frame's own mana bar above it."
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "Taller Health Bar"
+L.TALLHEALTHBAR_DESC = "Double the height of your health bar and move your name above it."
 -- PlayerPortrait (Portrait Dragons)
 L.PORTRAITDRAGONS_TITLE = "Portrait Dragons"
 L.PLAYERPORTRAIT_TITLE = "Player Portrait" -- the module's title up to 1.10.0, for the changelog
@@ -447,6 +450,12 @@ L.NAMEPLATECOLORS_ELITE_DESC = "The color for elite mobs. A dungeon's bosses are
 L.NAMEPLATECOLORS_CASTER = "Casters"
 L.NAMEPLATECOLORS_CASTER_DESC = "The color for mobs with mana that are none of the above. Some that only "
     .. "fight in melee have mana too."
+L.NAMEPLATECOLORS_NEUTRAL = "Keep Neutral Mobs' Color"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "Leave a neutral mob's health bar in the game's own "
+    .. "color, whatever kind it is."
+L.NAMEPLATECOLORS_NAMES = "Reaction Color on Names"
+L.NAMEPLATECOLORS_NAMES_DESC = "Color enemy NPCs' names by their reaction to you, as "
+    .. "their tooltips do: red for hostile, yellow for neutral."
 L.NAMEPLATECOLORS_OFF = "None" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "Light Blue"
 -- A gray row atop the module
@@ -528,6 +537,24 @@ L.TARGETMARKERS_SCALE_DESC = "How big the ring is, compared with the game's own 
 L.TARGETMARKERS_CLEAR_ALL = "Clear All World Markers"
 L.TARGETMARKERS_ON_GROUND = "%s on the Ground" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Hold Shift to place a world marker" -- under the ring, in a group
+
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "Damage Estimates"
+L.DAMAGEESTIMATES_DESC = "Shows estimated base damage before mitigation for one target. Assumes a full duration and no critical hits. Some bonuses depend on the target and are excluded."
+L.DAMAGEESTIMATES_BUILD = "Damage Estimates is inactive on this game version. Its spell data requires Forever build %s."
+L.DAMAGEESTIMATES_COLORS = "Damage Type Colors"
+L.DAMAGEESTIMATES_COLORS_DESC = "Color the numbers by damage type, such as orange for Fire or green for "
+    .. "Nature. Damage of two types stays white."
+L.DAMAGEESTIMATES_LEARN = "Learn observed damage"
+L.DAMAGEESTIMATES_LEARN_DESC = "Remember isolated single hits from the damage meter during solo outdoor fights. Shows the last hit, including critical hits and mitigation, and the sample count when no estimate applies. Cleared on disable or reload."
+L.DAMAGEESTIMATES_CLEAR = "Clear observed hits"
+L.DAMAGEESTIMATES_OBSERVED = "Last observed hit (n=%d)"
+L.DAMAGEESTIMATES_LINE = "Est. damage before mitigation:"
+L.DAMAGEESTIMATES_PROC = "(per proc)"
+L.DAMAGEESTIMATES_TOTAL = "(total)"
+L.DAMAGEESTIMATES_FIRST = "(first)"
+L.DAMAGEESTIMATES_BASE = "(base only)"
+L.DAMAGEESTIMATES_LIMIT = "(max)"
 
 -- RareAlert
 L.RAREALERT_TITLE = "Rare Alert"

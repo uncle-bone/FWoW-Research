@@ -29,6 +29,7 @@ local module = ns.NewModule("CharacterWindow", L.CHARACTERWINDOW_DESC, {
 module.title = L.CHARACTERWINDOW_TITLE
 module.presets = { developer = { options = { enchants = true } } } -- Enchant Marks
 module.group = "character"
+module.hasBaseFeature = true -- everything but Hit Cap is its own
 module.internal = {}
 local internal = module.internal
 ns.Fonts.MigrateSmooth("CharacterWindow", "itemLevelSmooth")
@@ -111,11 +112,14 @@ module.options = ns.Options({
 
 local ADDON = "Blizzard_UIPanels_Game"
 local STATS = 1 -- Blizzard's PAPERDOLL_SIDEBARS index for the stats; every other one gets a side tab
+local NATIVE_TABS = 4 -- Stats, Equipment Manager, Titles and Pet (Camelot/PaperDollFrame.xml, 71346)
 local SPACING = 2 -- between side tabs, ours included, as Blizzard spaces its own
 local BOTTOM = 6 -- kept clear above the bottom of the window
 local MODEL_RAISE = 20 -- how far the character moves up while the level strip is gone
 
 local started
+local nativeTabs = {} -- the four buttons Blizzard puts in PaperDollSidebarTabs
+local usingSideTabs = false
 local tabs = {} -- sidebar index -> our side tab, from STATS + 1 to numSidebars
 local numSidebars = 0
 local panes -- pane -> true for the scrolling lists (stats, pet, titles), false for the others
@@ -194,19 +198,25 @@ end
 -- Blizzard_GamepadSharedUtility's TabIndicators.lua, build 70938), so hiding the row would leave
 -- Titles, the Equipment Manager, and the pet with no way in.
 local function sideTabsOn()
-    return module.db.sideTabs and not ns.Gamepad.On()
+    if not module.db.sideTabs or ns.Gamepad.On() then
+        return false
+    end
+    -- Hiding the row also hides buttons another addon has put in it. Leave the whole header
+    -- in place for those, including the room above the lists. IsVisible would miss a button
+    -- added while the row was hidden.
+    for _, child in ipairs({ _G.PaperDollSidebarTabs:GetChildren() }) do
+        if not ns.IsReadable(child) or child:IsForbidden() then
+            return false
+        end
+        if not nativeTabs[child] and child:IsMouseClickEnabled() and ns.IsTrueOrSecret(child:IsShown()) then
+            return false
+        end
+    end
+    return true
 end
 
 local function collapsed()
     return _G.CharacterFrame:IsRightPaneCollapsed()
-end
-
--- The tab row goes. The level lines stay where they are, on the strip over the model, and
--- Blizzard swaps the player's for the pet's itself.
-local function updateHeader()
-    if sideTabsOn() then
-        _G.PaperDollSidebarTabs:Hide()
-    end
 end
 
 -- The stats, pet stats, titles, and equipment sets panes hang from the bottom of the stone
@@ -231,18 +241,19 @@ local function anchorPanes(up)
     host.StoneBg:SetAlpha(up and 0 or 1)
 end
 
--- Blizzard's header back.
-local function showHeader()
-    anchorPanes(false)
-    _G.PaperDollSidebarTabs:SetShown(_G.PaperDollFrame:IsShown() and not collapsed())
-end
-
-local function applyHeader()
-    if sideTabsOn() then
-        anchorPanes(true)
-        updateHeader()
-    else
-        showHeader()
+-- An addon can add a button after we moved the panes. Undo our layout only on the switch
+-- back, then leave Blizzard in charge of the row and the Character tab.
+local function applyHeader(side)
+    if side ~= usingSideTabs then
+        usingSideTabs = side
+        anchorPanes(side)
+        if not side then
+            _G.CharacterFrame.ModeTabs.CharacterTab:SetChecked(_G.PaperDollFrame:IsShown())
+            _G.PaperDollSidebarTabs:SetShown(_G.PaperDollFrame:IsShown() and not collapsed())
+        end
+    end
+    if side then
+        _G.PaperDollSidebarTabs:Hide()
     end
 end
 
@@ -286,7 +297,8 @@ end
 
 local function refreshTabs()
     local frame = _G.CharacterFrame
-    local show = sideTabsOn() and frame:IsShown()
+    applyHeader(sideTabsOn())
+    local show = usingSideTabs and frame:IsShown()
     local onPaperDoll = _G.PaperDollFrame:IsShown() and not collapsed()
 
     local last
@@ -335,7 +347,6 @@ local function refreshTabs()
     if show then
         frame.ModeTabs.CharacterTab:SetChecked(_G.PaperDollFrame:IsShown() and not ownSelected)
     end
-    updateHeader()
 end
 
 -- A side tab opens the Character window's pane for it, and the Character tab goes back to stats.
@@ -396,6 +407,21 @@ end
 
 -- Start ----------------------------------------------------------------------------------------
 
+-- Let later OnShow and ADDON_LOADED handlers finish adding their buttons.
+local queueRefresh = ns.Frames.Coalesce(refreshTabs, 0, module)
+module:OnWhile("sideTabs", { ADDON_LOADED = function()
+    if started and _G.CharacterFrame:IsShown() then
+        queueRefresh()
+    end
+end })
+
+local function onShow()
+    refreshTabs()
+    if usingSideTabs then
+        queueRefresh()
+    end
+end
+
 local function start()
     if started or not (_G.CharacterFrame and _G.PaperDollSidebarTabs and _G.PaperDollFrame
         and _G.PAPERDOLL_SIDEBARS and _G.PaperDollFrame_SetSidebar) then
@@ -414,14 +440,20 @@ local function start()
     if _G.PaperDollFrame.TitleManagerPane then
         panes[_G.PaperDollFrame.TitleManagerPane] = true
     end
-    numSidebars = #_G.PAPERDOLL_SIDEBARS
+    numSidebars = math.min(NATIVE_TABS, #_G.PAPERDOLL_SIDEBARS)
+    for index = STATS, numSidebars do
+        local button = _G["PaperDollSidebarTab" .. index]
+        if button then
+            nativeTabs[button] = true
+        end
+    end
     for index = STATS + 1, numSidebars do
         tabs[index] = makeTab(index)
     end
 
     -- Blizzard shows the header again whenever the pane opens.
-    module:HookScript(_G.PaperDollSidebarTabs, "OnShow", updateHeader)
-    module:HookScript(_G.PaperDollFrame, "OnShow", refreshTabs)
+    module:HookScript(_G.PaperDollSidebarTabs, "OnShow", refreshTabs)
+    module:HookScript(_G.PaperDollFrame, "OnShow", onShow)
     module:HookScript(_G.PaperDollFrame, "OnHide", refreshTabs)
     module:Hook("PaperDollFrame_UpdateSidebarTabs", refreshTabs)
     module:Hook("PaperDollFrame_SetSidebar", refreshTabs)
@@ -429,11 +461,10 @@ local function start()
     module:Hook(_G.CharacterFrame, "UpdateTabLayout", refreshTabs)
     module:Hook(_G.CharacterFrame, "SetSelectedModeTabByFrame", refreshTabs)
     module:Hook(_G.CharacterFrame, "OnModeTabClicked", onModeTabClicked)
-    module:HookScript(_G.CharacterFrame, "OnShow", refreshTabs)
+    module:HookScript(_G.CharacterFrame, "OnShow", onShow)
     module:HookScript(_G.CharacterFrame, "OnHide", refreshTabs)
     module:Hook(_G.CharacterFrame, "UpdateTitle", updateTitle)
 
-    applyHeader()
     refreshTabs()
     updateTitle()
     updateLevelLine()
@@ -499,7 +530,6 @@ function module:OnEnable()
         start()
     end
     if started then
-        applyHeader()
         refreshTabs()
         updateTitle()
         updateLevelLine()
@@ -519,11 +549,10 @@ function module:OnDisable()
     if not started then
         return
     end
-    showHeader()
+    applyHeader(false)
     for _, tab in pairs(tabs) do
         tab:Hide()
     end
-    _G.CharacterFrame.ModeTabs.CharacterTab:SetChecked(_G.PaperDollFrame:IsShown())
     restoreTitle()
     updateLevelLine()
 end
@@ -544,7 +573,6 @@ function module:OnOptionChanged(key)
         return
     end
     if key == "sideTabs" then
-        applyHeader()
         refreshTabs()
     elseif key == "colorTitle" then
         if self.db.colorTitle then

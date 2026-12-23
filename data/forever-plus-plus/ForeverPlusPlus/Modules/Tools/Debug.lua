@@ -19,7 +19,7 @@ local function resetDebugOptions()
     for _, name in ipairs(ns.order) do
         local other = ns.modules[name]
         for _, option in ipairs(other.options or {}) do
-            if option.debug and other.db then
+            if option.debug and other.db and not (option.cvar or option.linked) then
                 -- Forgotten, so none stays saved at its default; Settings follows by itself.
                 ns.ResetOption(name, option.key)
             end

@@ -11,17 +11,15 @@ local L = ns.L
 
 local module = ns.modules.WorldMap
 
--- Points of Interest's kinds, by their option keys: a list of keys is one checkbox for all of
--- them, on while any is. A key that's a dropdown (Capital Cities: ours, Blizzard's, or off) is on
--- while it isn't "off", and turning it on gives `on`.
 local KINDS = {
-    { name = L.POI_DUNGEONS, keys = { "dungeons" } },
-    { name = L.POI_RAIDS, keys = { "raids" } },
-    { name = L.POI_CAPITALS, keys = { "capitals" }, on = "ours" },
-    { name = L.POI_FLIGHT, keys = { "flightMasters" } },
-    { name = L.WORLDMAP_FILTER_TRAVEL, keys = { "ships", "zeppelins", "trams" } },
-    { name = L.POI_CROSSINGS, keys = { "crossings" } },
-    { name = L.POI_SPIRIT, keys = { "spiritHealers" } },
+    { name = L.POI_DUNGEONS, key = "dungeons" },
+    { name = L.POI_RAIDS, key = "raids" },
+    { name = L.POI_FLIGHT, key = "flightMasters" },
+    { name = L.POI_SHIPS, key = "ships" },
+    { name = L.POI_ZEPPELINS, key = "zeppelins" },
+    { name = L.POI_TRAMS, key = "trams" },
+    { name = L.POI_CROSSINGS, key = "crossings" },
+    { name = L.POI_SPIRIT, key = "spiritHealers" },
 }
 
 -- The parts the menu turns on and off, by their checkbox keys.
@@ -30,38 +28,25 @@ local PARTS = {
     { name = L.ZONEINFO_TITLE, key = "zoneInfo" },
 }
 
-local function anyOn(keys)
-    for _, key in ipairs(keys) do
-        local value = module.db[key]
-        if value and value ~= "off" then
-            return true
-        end
-    end
-    return false
-end
-
--- Through Core, as the Modules page sets options, so parts turn on and off and Settings follows.
 for _, kind in ipairs(KINDS) do
-    kind.get = function()
-        return anyOn(kind.keys)
-    end
-    kind.set = function(on)
-        for _, key in ipairs(kind.keys) do
-            if kind.on then
-                ns.SetOption(module.name, key, on and kind.on or "off")
-            else
-                ns.SetOption(module.name, key, on)
-            end
-        end
-    end
+    kind.get = function() return module.db[kind.key] end
+    kind.set = function(on) ns.SetOption(module.name, kind.key, on) end
 end
 
 local function addEntries(root)
-    ns.WorldMap.FilterLayer(root, L.POI_TITLE, function()
+    local layer = ns.WorldMap.FilterLayer(root, L.POI_TITLE, function()
         return ns.PartOn(module, "pointsOfInterest")
     end, function(on)
         ns.SetOption(module.name, "pointsOfInterest", on)
     end, KINDS)
+    local cities = layer:CreateButton(L.POI_CAPITALS)
+    for _, choice in ipairs(module.internal.capitalChoices) do
+        cities:CreateRadio(choice[2], function()
+            return module.db.capitals == choice[1]
+        end, function()
+            ns.SetOption(module.name, "capitals", choice[1])
+        end)
+    end
     for _, part in ipairs(PARTS) do
         root:CreateCheckbox(part.name, function()
             return ns.PartOn(module, part.key)

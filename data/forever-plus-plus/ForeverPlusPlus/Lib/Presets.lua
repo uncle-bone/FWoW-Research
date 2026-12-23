@@ -30,6 +30,24 @@ ns.Presets = Presets
 local registry = {} -- name -> { name, title, description, extends, allOff }
 local order = {} -- names, in the order registered
 
+-- What presets were found to say, asked for on every read of a setting the player hasn't set
+-- (module.db): module -> preset name -> key -> the value, or NOTHING for none. Only what the
+-- modules declare, which stays as it is once they've loaded; whether a module is there at all is
+-- looked at on each read.
+local NOTHING = {}
+local answers = setmetatable({}, { __mode = "k" })
+
+---Forgets what was remembered of a module's presets, or of every module's, after `module.presets`
+---or the presets themselves changed.
+---@param module? table
+function Presets.Forget(module)
+    if module then
+        answers[module] = nil
+    else
+        answers = setmetatable({}, { __mode = "k" })
+    end
+end
+
 ---Adds a preset. `extends` names one registered before it, so a chain can't loop back on itself:
 ---naming a preset that isn't there (yet) is an error, at load.
 ---@param name string a lowercase key, the one modules use in `module.presets`
@@ -49,6 +67,7 @@ function Presets.Register(name, info)
     registry[name] = { name = name, title = info.title, description = info.description,
         extends = info.extends, allOff = info.allOff == true }
     order[#order + 1] = name
+    Presets.Forget()
     return name
 end
 
@@ -159,22 +178,9 @@ function Presets.Enabled(name, moduleName)
     return nil
 end
 
----What a preset says for one of a module's settings, or nil when it says nothing (nor does any
----preset it extends). `enabled` is the module's on and off, as Presets.Enabled. Nil for data and
----for an option that is one of Blizzard's settings.
----@param name string
----@param moduleName string
----@param key string
----@return any
-function Presets.Value(name, moduleName, key)
-    if key == "enabled" then
-        return Presets.Enabled(name, moduleName)
-    end
-    local module = presetModule(moduleName)
-    local own = module and module.presets
-    if type(own) ~= "table" then
-        return nil
-    end
+-- What a module declares for a setting along a preset's chain, or nil.
+local function declared(name, module, key)
+    local own = module.presets
     local preset, steps = Presets.Exists(name) and registry[name], #order
     while preset and steps > 0 do
         local part = own[preset.name]
@@ -192,6 +198,46 @@ function Presets.Value(name, moduleName, key)
         preset, steps = preset.extends and registry[preset.extends], steps - 1
     end
     return nil
+end
+
+---What a preset says for one of a module's settings, or nil when it says nothing (nor does any
+---preset it extends). `enabled` is the module's on and off, as Presets.Enabled. Nil for data and
+---for an option that is one of Blizzard's settings.
+---@param name string
+---@param moduleName string
+---@param key string
+---@return any
+function Presets.Value(name, moduleName, key)
+    if key == "enabled" then
+        return Presets.Enabled(name, moduleName)
+    end
+    local module = presetModule(moduleName)
+    if not module or type(module.presets) ~= "table" or name == nil then
+        return nil
+    end
+    local byName = answers[module]
+    if not byName then
+        byName = {}
+        answers[module] = byName
+    end
+    local known = byName[name]
+    if not known then
+        known = {}
+        byName[name] = known
+    end
+    local value = known[key]
+    if value == nil then
+        value = declared(name, module, key)
+        if value == nil then
+            known[key] = NOTHING
+        else
+            known[key] = value
+        end
+        return value
+    elseif value == NOTHING then
+        return nil
+    end
+    return value
 end
 
 ---Everything a preset says, along its chain and resolved as Presets.Value reads it:

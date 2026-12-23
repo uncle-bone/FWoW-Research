@@ -1,8 +1,8 @@
 -- Unit Frames: what's added to Blizzard's own unit frames, in parts: Class Colors (health bars and
 -- names in class and reaction colors), Druid Mana Bar, Portrait Dragons (a dragon around your
 -- portrait and a smaller level circle), Party Frame Text (the size of the text on the party
--- frames' bars), and Click Cast Exceptions (frames left out of Blizzard's click casting). Each part
--- is a file in this folder, written as the module it was; they share nothing but this page.
+-- frames' bars), Click Cast Exceptions (frames left out of Blizzard's click casting), and Taller
+-- Health Bar (your name above a taller bar). Each part is a file in this folder.
 --
 -- Up to 1.10.0 the first four were modules, ClassColors, DruidManaBar, PlayerPortrait, and
 -- PartyFrames. The move below (layout 39) gives each old module's on/off to its part and its

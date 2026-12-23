@@ -4,7 +4,7 @@
 -- Lib/ItemButtons.lua's.
 local _, ns = ...
 
-local type, bit, select = type, bit, select
+local type, bit, select, pcall, rawget = type, bit, select, pcall, rawget
 local C_Container, C_Item = C_Container, C_Item
 
 local Bags = {}
@@ -131,6 +131,24 @@ function Bags.IsQuestItem(bag, slot, itemID)
     end
     local classID = select(6, C_Item.GetItemInfoInstant(itemID))
     return classID == (Enum and Enum.ItemClass and Enum.ItemClass.Questitem or 12)
+end
+
+---Whether Polestar says a quest in the log or ahead in the current guide needs this item.
+---Ask again on each redraw. A missing API or an unloaded quest database gives no extra mark.
+---@param itemID number
+---@return boolean
+function Bags.PolestarNeeds(itemID)
+    if not ns.IsNumber(itemID) or not ns.ItemButtons.HasPolestar() then
+        return false
+    end
+    local addon = rawget(_G, "Polestar")
+    local api = type(addon) == "table" and addon.API
+    local needed = type(api) == "table" and api.IsItemNeeded
+    if type(needed) ~= "function" then
+        return false
+    end
+    local ok, answer = pcall(needed, itemID)
+    return ok and ns.IsReadable(answer) and answer == true
 end
 
 ---Whether a bag slot's item may go as junk: a gray item, or with `common` a white one the game

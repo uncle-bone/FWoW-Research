@@ -54,6 +54,7 @@ local module = ns.NewModule("Tooltips", L.TOOLTIPS_DESC, {
     friends = true,
     title = true,
     target = true,
+    targetedBy = false,
     itemLevel = false, -- a player's average item level; another player's needs an inspect
     itemLevelColor = true, -- that number in the color of the quality most of their gear is
     spec = true, -- a player's talent tree with the most points
@@ -83,6 +84,7 @@ local module = ns.NewModule("Tooltips", L.TOOLTIPS_DESC, {
     nameIcon = true, -- an item's or spell's icon before its name
     classSide = true, -- a player's class and side on one row
     levelLine = "game", -- a player's level line: "game", "race" (no "(Player)"), "class" (and the class)
+    away = false, -- the game's <Away> or <Busy> after a player's name
     sideIcon = false, -- a player's side as an emblem after the name, in place of its line
     hideClass = false, -- leave a player's class line out
     questCounts = false, -- a quest objective's count at the right edge
@@ -96,7 +98,10 @@ module.preview = { stage = "unittooltip" }
 -- The tidy options of a player's lines (Level Line, Side Icon by Name, Hide Class Line, Class and
 -- Side on One Row) can't read lines the game makes secret in combat: one notice says so, so none
 -- of their descriptions has to.
-module.notice = { text = L.TOOLTIPS_COMBAT_NOTICE, description = L.TOOLTIPS_COMBAT_NOTICE_DESC }
+module.notice = {
+    { text = L.TOOLTIPS_COMBAT_NOTICE, description = L.TOOLTIPS_COMBAT_NOTICE_DESC },
+    QuestieDB.PermissionNotice("dropChance"),
+}
 ns.Fonts.Follow(module, function(self)
     self:OnOptionChanged("healthOutline")
 end)
@@ -164,8 +169,12 @@ module.options = ns.Options({
         section = L.TOOLTIPS_SECTION_TEXT, added = "1.0.2" },
     { key = "title", name = L.TOOLTIPS_PLAYER_TITLE, description = L.TOOLTIPS_PLAYER_TITLE_DESC,
         section = L.TOOLTIPS_SECTION_LINES },
+    { key = "away", name = L.TOOLTIPS_AWAY, description = L.TOOLTIPS_AWAY_DESC,
+        section = L.TOOLTIPS_SECTION_LINES, added = "2.0.0" },
     { key = "target", name = L.TOOLTIPS_TARGET, description = L.TOOLTIPS_TARGET_DESC,
         section = L.TOOLTIPS_SECTION_LINES },
+    { key = "targetedBy", name = L.TOOLTIPS_TARGETED_BY, description = L.TOOLTIPS_TARGETED_BY_DESC,
+        section = L.TOOLTIPS_SECTION_LINES, added = "2.0.0" },
     { key = "itemLevel", name = L.TOOLTIPS_ITEM_LEVEL, description = L.TOOLTIPS_ITEM_LEVEL_DESC,
         section = L.TOOLTIPS_SECTION_LINES, added = "1.10.0" },
     { key = "itemLevelColor", name = L.TOOLTIPS_ITEM_LEVEL_COLOR, description = L.TOOLTIPS_ITEM_LEVEL_COLOR_DESC,
@@ -402,7 +411,7 @@ local function unitColor(unit, mode)
     end
 end
 
--- The color for a unit of `level` against the player's, as quest levels are colored.
+-- A friend's card has a level but no unit to ask the game about.
 local function levelColor(level)
     if level <= 0 then
         local own = UnitLevel("player")
@@ -413,6 +422,51 @@ local function levelColor(level)
     end
     local getColor = GetCreatureDifficultyColor or GetQuestDifficultyColor
     return getColor and getColor(level)
+end
+
+-- As Forever's TargetFrameMixin:CheckLevel (docs/forever-api.md). A skull has no number
+-- to color. Keep Blizzard's text and color when we can't tell which rule applies.
+local LEVEL_GOLD = { r = 1, g = 0.82, b = 0 }
+
+local function targetLevel(unit)
+    if not (UnitIsCorpse and UnitIsWildBattlePet and UnitIsBattlePetCompanion) then
+        return
+    end
+    local corpse = UnitIsCorpse(unit)
+    if not readable(corpse) or corpse ~= false then
+        return
+    end
+    local wild, companion = UnitIsWildBattlePet(unit), UnitIsBattlePetCompanion(unit)
+    if not (readable(wild) and readable(companion)) or wild == nil or companion == nil then
+        return
+    end
+    if wild or companion then
+        local pet = UnitBattlePetLevel and UnitBattlePetLevel(unit)
+        if ns.IsNumber(pet) and pet > 0 then
+            return pet, LEVEL_GOLD, true
+        end
+        return
+    end
+    local level = UnitEffectiveLevel and UnitEffectiveLevel(unit)
+    if not ns.IsNumber(level) or level <= 0 then
+        return
+    end
+    local attack = UnitCanAttack and UnitCanAttack("player", unit)
+    if not readable(attack) or attack == nil then
+        return
+    end
+    if not attack then
+        return level, LEVEL_GOLD
+    end
+    local get = C_PlayerInfo and C_PlayerInfo.GetContentDifficultyCreatureForPlayer
+    local difficulty = get and get(unit)
+    if ns.IsNumber(difficulty) and GetDifficultyColor then
+        local color = GetDifficultyColor(difficulty)
+        if readable(color) and type(color) == "table" and ns.IsNumber(color.r)
+            and ns.IsNumber(color.g) and ns.IsNumber(color.b) then
+            return level, color
+        end
+    end
 end
 
 -- Border -------------------------------------------------------------------------------------
@@ -474,6 +528,15 @@ local function addTitle(tooltip, data, unit)
         end
     end
     return shown
+end
+
+-- The game's own "<Away>" or "<Busy>" (what chat puts before the name) for a player who is, in
+-- gray, or nil. Nothing while the client won't say.
+local function awayText(unit)
+    local flag = ns.IsTrue(UnitIsAFK(unit)) and CHAT_FLAG_AFK or ns.IsTrue(UnitIsDND(unit)) and CHAT_FLAG_DND
+    if ns.IsText(flag, true) then
+        return ns.Colors.Code(GRAY[1], GRAY[2], GRAY[3]) .. flag .. "|r"
+    end
 end
 
 -- The <Guild> line's text with the rank on it, as Rank Style and Rank Color say. "same" has no
@@ -542,24 +605,43 @@ local function colorLevelLine(tooltip, data, unit, guildLine, rewrite)
         end
     end
     local db = module.db
-    local level = UnitLevel(unit)
-    if not (ns.IsNumber(level)) then
+    local level, color, battlePet
+    if db.levelColor then
+        level, color, battlePet = targetLevel(unit)
+    end
+    -- A scaled unit's tooltip can still show its original level. Match either number
+    -- without replacing it. Class Color also needs to find the line with Level Color off.
+    local effective = level and "%f[%d]" .. level .. "%f[%D]"
+    local original
+    if not battlePet then
+        local raw = UnitLevel(unit)
+        if ns.IsNumber(raw) and raw ~= level then
+            if raw > 0 then
+                original = "%f[%d]" .. raw .. "%f[%D]"
+            elseif not level then
+                original = "%?%?"
+            end
+        end
+    end
+    if not effective and not (db.classColor and original) then
         return
     end
-    local levelPattern = level > 0 and "%f[%d]" .. level .. "%f[%D]" or "%?%?"
     local className = db.classColor and UnitClass(unit)
     local class = classColor(unit)
     local classWord = readable(className) and className ~= "" and class and className
     for i = 2, #data.lines do
         local ours = rewrite and i == rewrite.index
         local text = i ~= guildLine and (ours and rewrite.text or lineText(data, i))
-        if text and find(text, levelPattern) then
+        local levelPattern
+        if text and effective and find(text, effective) then
+            levelPattern = effective
+        elseif text and original and find(text, original) then
+            levelPattern = original
+        end
+        if levelPattern then
             local changed, found = false, nil
-            if db.levelColor then
-                local color = levelColor(level)
-                if color then
-                    text, changed = colorMatch(text, levelPattern, color.r, color.g, color.b)
-                end
+            if color then
+                text, changed = colorMatch(text, levelPattern, color.r, color.g, color.b)
             end
             if classWord then
                 local r, g, b = class:GetRGB()
@@ -704,6 +786,46 @@ local function addLabeled(tooltip, label, value, lr, lg, lb, r, g, b)
             colorCode(r, g, b) .. value .. "|r"))
     else
         tooltip:AddDoubleLine(label, value, lr, lg, lb, r, g, b)
+    end
+end
+
+-- UnitFrame_UpdateTooltip rebuilds the tooltip while hovered. Read just that snapshot on
+-- our own tooltip, so a target change or an unreadable answer leaves no old names behind.
+local function addTargetedBy(tooltip, unit)
+    if not ns.IsTrue(UnitIsUnit(unit, "player")) then
+        return
+    end
+    local raid = IsInRaid()
+    if not readable(raid) or raid == nil then
+        return
+    end
+    local count = (raid and GetNumGroupMembers or GetNumSubgroupMembers)()
+    if not ns.IsNumber(count) or count < 1 then
+        return
+    end
+    local prefix, limit = raid and "raid" or "party", raid and 40 or 4
+    local names, total = {}, 0
+    for i = 1, math.min(count, limit) do
+        local member = prefix .. i
+        local self = raid and UnitIsUnit(member, "player")
+        if readable(self) and self == false and ns.IsTrue(UnitIsConnected(member))
+            and ns.IsTrue(UnitIsUnit(member .. "target", "player")) then
+            local name = UnitName(member)
+            if ns.IsText(name, true) then
+                total = total + 1
+                if total <= 3 then
+                    names[total] = name
+                end
+            end
+        end
+    end
+    if total > 0 then
+        local value = table.concat(names, ", ")
+        if total > #names then
+            value = format(L.TOOLTIPS_TARGETED_BY_MORE, value, total - #names)
+        end
+        local r, g, b = NORMAL_FONT_COLOR:GetRGB()
+        addLabeled(tooltip, L.TOOLTIPS_TARGETED_BY_LINE, value, r, g, b, 1, 1, 1)
     end
 end
 
@@ -1245,6 +1367,12 @@ local function onUnit(tooltip, data)
     if lines and db.title then
         nameText = addTitle(tooltip, data, unit)
     end
+    local away = db.away and nameText and awayText(unit)
+    local awayLine = away and leftLine(tooltip, 1)
+    if awayLine then
+        nameText = nameText .. " " .. away
+        awayLine:SetText(nameText)
+    end
     local layout = lines and playerLayout(data)
     -- Side Icon by Name: the side's emblem after the name, its line left out as it was added.
     local atlas = layout and sideIcon(layout)
@@ -1278,6 +1406,9 @@ local function onUnit(tooltip, data)
     end
     if db.target then
         addTarget(tooltip, unit)
+    end
+    if db.targetedBy then
+        addTargetedBy(tooltip, unit)
     end
     if tooltip == GameTooltip and (healthString or db.healthText ~= "off") then
         healthTextFor(unit)
@@ -2104,11 +2235,11 @@ local function questObjectiveLine(tooltip, line)
     color = readable(color) and type(color) == "table" and color.r and color or NORMAL_FONT_COLOR
     if words then
         -- Blizzard indents an objective by its offset; a line with two sides takes none, so the
-        -- same indent goes in as a gap in front of the words.
+        -- same indent goes in as a gap in front of the words. Let long objectives wrap.
         local offset = line.leftOffset
         local indent = ns.IsNumber(offset) and offset > 0 and format(INDENT, offset) or "  "
         tooltip:AddDoubleLine(indent .. words .. (chance and (" " .. chance) or ""), count,
-            color.r, color.g, color.b, color.r, color.g, color.b)
+            color.r, color.g, color.b, color.r, color.g, color.b, true)
         return true
     end
     -- As Blizzard adds the line (TooltipDataHandlerMixin:AddLineDataText), with the chance after it.

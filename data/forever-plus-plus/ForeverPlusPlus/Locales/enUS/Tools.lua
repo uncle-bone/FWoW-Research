@@ -275,10 +275,7 @@ L.CONTROLLERMODE_COMMAND = "open Controller Mode's page, to choose what each int
 L.CONTROLLERMODE_DESC = "Keep one setup for the controller interface and one for keyboard and mouse: a "
     .. "Forever++ profile, an Edit Mode layout, and a set of addons each. Logging in on the other "
     .. "interface switches to its setup."
-L.CONTROLLERMODE_NOTE = "Pick what each interface uses. When this character logs in on the other one, "
-    .. "Forever++ switches to its profile and Edit Mode layout, and asks to reload only when the addons "
-    .. "loaded aren't its set. What you change by hand stays until the interface changes again. These "
-    .. "choices are shared by every profile, and a profile picked here has Controller Mode turned on."
+L.CONTROLLERMODE_NOTE = "Setups are shared across profiles. Changing interface at login switches profile and layout and may prompt a reload for addons. For automatic return, enable Controller Mode in both profiles."
 L.CONTROLLERMODE_NOW = "The game is showing: %s" -- Controller, or Keyboard and Mouse
 L.CONTROLLERMODE_GAMEPAD = "Controller"
 L.CONTROLLERMODE_MKB = "Keyboard and Mouse"

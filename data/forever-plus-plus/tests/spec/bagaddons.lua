@@ -341,3 +341,42 @@ ArkInventory.API.ItemFrameLoadedIterate = function()
 end
 same(walk(), {}, "bagaddons: ArkInventory's walk failing walks nothing")
 loadedAddOns.ArkInventory = nil
+
+-- An addon that changed under us -------------------------------------------------------------------
+
+do
+    -- Reported and swallowed, as the client's securecallfunction does.
+    local reported = 0
+    local plain = ns.Call
+    ns.Call = function(fn, ...)
+        local results = { pcall(fn, ...) }
+        if results[1] then
+            return unpack(results, 2, 4)
+        end
+        reported = reported + 1
+    end
+    loadedAddOns.Baganator, loadedAddOns.GW2_UI = true, true
+    GW2_ADDON = {
+        ForEachOwnBagItemButton = function(fn)
+            for _, b in ipairs(gwButtons) do
+                fn(b)
+            end
+        end,
+    }
+    local getAll = Baganator.API.Skins.GetAllFrames
+    Baganator.API.Skins.GetAllFrames = function() error("changed") end
+    same(walk(), { "0:3" }, "bagaddons: one that fails leaves the next one's buttons")
+    ok(reported > 0, "bagaddons: and is reported")
+    eq(BagAddons.BankShown(), true, "bagaddons: its bank too")
+    local enabled = { enabled = true, events = {}, On = module.On }
+    BagAddons.Watch(enabled, refresh)
+    ok(enabled.events.BAG_UPDATE_DELAYED, "bagaddons: and the bags are still watched")
+    Baganator.API.Skins.GetAllFrames = getAll
+
+    -- One whose handle can't even be asked for counts as not there.
+    loadedAddOns.GW2_UI, loadedAddOns.Baganator, loadedAddOns.BetterBags = nil, nil, true
+    LibStub = function() error("changed") end
+    eq(BagAddons.Loaded(), false, "bagaddons: one that can't be reached isn't there")
+    eq(BagAddons.ShowsItemLevels("BetterBags"), false, "bagaddons: nor draws item levels")
+    ns.Call = plain
+end

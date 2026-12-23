@@ -106,6 +106,9 @@ L.ADDONSLIST_UNGROUP_DESC = "Move disabled addons out of their group to the disa
     .. "list, so a group only shows the addons that are on."
 L.ADDONSLIST_NOTES = "Search Notes"
 L.ADDONSLIST_NOTES_DESC = "Let the search box also find words in an addon's notes."
+L.ADDONSLIST_ALL = "All Characters by Default"
+L.ADDONSLIST_ALL_DESC = "Open the AddOns list with all characters selected. Choose your character in the dropdown to change addons for that character alone."
+L.ADDONSLIST_ALL_COMBAT = "Opening the list in combat leaves the current selection in place."
 L.ADDONSLIST_SETS = "AddOn Sets"
 L.ADDONSLIST_SETS_DESC = "Add a Sets dropdown beside Disable All, to save which addons are on "
     .. "under a name and turn that set back on later."
@@ -174,6 +177,10 @@ L.MINIMAPBUTTON_WEIGHTS = "Stat Weights: %s" -- the tree Upgrade Arrows judges g
 L.MINIMAPBUTTON_MENU_WEIGHTS = "Stat Weights in Menu"
 L.MINIMAPBUTTON_MENU_WEIGHTS_DESC = "Show the Stat Weights submenu in the quick toggles, for switching "
     .. "the talent tree Upgrade Arrows judges gear by."
+L.MINIMAPBUTTON_FOCUS = "Focus Marker: %s" -- the marker Focus and Mark uses, or Off
+L.MINIMAPBUTTON_MENU_FOCUS = "Focus Marker in Menu"
+L.MINIMAPBUTTON_MENU_FOCUS_DESC = "Show the Focus Marker submenu in the quick toggles, for picking the marker "
+    .. "Focus and Mark uses or turning it off."
 -- The tooltip's hints: what a click does, then the click.
 L.MINIMAPBUTTON_HINT_SETTINGS = "Open Settings"
 L.MINIMAPBUTTON_HINT_WELCOME = "About Forever++"
@@ -219,7 +226,7 @@ L.MINIMAPBUTTON_CLEAR_ALL_KEY_DESC = "The key to hold while clicking the button 
     .. "saved error, from every session, while Error Catcher is on. It asks first."
 
 -- Commands
-L.COMMANDS_TITLE = "Slash Commands"
+L.COMMANDS_TITLE = "Command Shortcuts"
 L.COMMANDS_DESC = "Add short slash commands: /rl to reload the UI, /clear to empty a chat "
     .. "window, /kb to bind keys, and /pull to start a pull timer. /way is in Waypoints."
 L.COMMANDS_RELOAD = "/rl"
@@ -273,10 +280,12 @@ L.KEEPAUDIOSYNCED_LOG_DESC = "Print in chat, with timestamps, each sound device 
 L.KEEPAUDIOSYNCED_LOG_LINE = "Follow Sound Device %.3f: %s" -- GetTime(), what happened
 -- Whether each event was in the burst, whether a list changed, and whether each list exists.
 L.KEEPAUDIOSYNCED_LOG_EVENTS = "SOUND_DEVICE_UPDATE %s, VOICE_CHAT_OUTPUT_DEVICES_UPDATED %s, "
-    .. "list changed %s (voice list %s, game list %s)"
+    .. "VOICE_CHAT_ACTIVE_OUTPUT_DEVICE_UPDATED %s, list changed %s (voice list %s, game list %s)"
+L.KEEPAUDIOSYNCED_LOG_ECHO = "%s ignored just after our own restart"
+L.KEEPAUDIOSYNCED_LOG_POLL = "system default changed between checks, confirming"
 L.KEEPAUDIOSYNCED_LOG_OWN = "ignored, just after our own restart"
 L.KEEPAUDIOSYNCED_LOG_WARMUP = "ignored, nothing changed and the module only just turned on"
-L.KEEPAUDIOSYNCED_LOG_SAME = "ignored, the lists are the same"
+L.KEEPAUDIOSYNCED_LOG_SAME = "ignored, the default change could not be confirmed"
 L.KEEPAUDIOSYNCED_LOG_WAITING = "restart waits for the cinematic, movie, or loading screen to end"
 L.KEEPAUDIOSYNCED_LOG_NOT_DEFAULT = "no restart, Sound_OutputDriverIndex is %s" -- the CVar's value
 L.KEEPAUDIOSYNCED_LOG_RESTART = "restarting the sound"
@@ -290,7 +299,7 @@ L.MOVABLEFRAMERATE_DESC = "Move and resize the framerate text (Ctrl+R) in Edit M
 -- CompatibleAddons. Baganator, GW2 UI, Bagnon, Bagnonium, BetterBags, ArkInventory,
 -- DungeonJournal, Forever Leveling BiS, OpenMap, Polestar, QuestieDB, and Total RP 3 are other
 -- addons' names, and most of its parts' names as they are. None is translated.
-L.COMPATIBLEADDONS_TITLE = "Compatible Addons"
+L.COMPATIBLEADDONS_TITLE = "Use Installed Addons"
 L.COMPATIBLEADDONS_DESC = "Put Forever++'s item marks and map icons in the windows of the bag, map, and "
     .. "loot addons you have, and read the quest and roleplay data of QuestieDB and Total RP 3."
 L.COMPATIBLEADDONS_BAGS_TITLE = "Bag Addons"
@@ -305,7 +314,8 @@ L.COMPATIBLEADDONS_OPENMAP_DESC = "Show every Forever++ icon from the zones besi
     .. "points of interest."
 L.COMPATIBLEADDONS_POLESTAR_DESC = "Show the item marks checked below on the items in the Polestar "
     .. "addon's window: a guide's rewards, a dungeon's quest rewards and boss drops, and the item Lookup "
-    .. "shows."
+    .. "shows. "
+    .. "When vendor dimming is on, also dim items Polestar says a quest still needs."
 L.COMPATIBLEADDONS_QUESTIEDB_DESC = "Read quest, creature, item, and object data from the QuestieDB addon "
     .. "for the modules and options that need it, such as Quest Pins, Quest Nameplates, and Item "
     .. "Tooltips' Quests."
@@ -313,6 +323,8 @@ L.COMPATIBLEADDONS_QUESTIEDB_WARNING = "QuestieDB's data is its authors' own, no
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING_DESC = "Where a quest, a creature, or a drop is missing or in the "
     .. "wrong place, it is that way in QuestieDB, and an update of QuestieDB is what mends it. Experience "
     .. "from a quest is an estimate."
+L.COMPATIBLEADDONS_QUESTNAMES = "Polestar Quest Names"
+L.COMPATIBLEADDONS_QUESTNAMES_DESC = "Remove the \"kept\" text the Polestar addon leaves after a quest's name when you hide it, so it doesn't repeat."
 L.COMPATIBLEADDONS_TRP3_DESC = "Read the roleplay names, name colors, and icons players set in the Total "
     .. "RP 3 addon, for the Total RP 3 options of Nameplates' Player Nameplates."
 L.COMPATIBLEADDONS_LEVELINGBIS_DESC = "Judge Item Marks' Upgrade Arrows by the stat weights the Forever "
@@ -329,7 +341,7 @@ L.OVERLAP_NOTICE_DESC = "Both do the same job, so it's done twice or one undoes 
 
 -- APICompatibility. Auctionator, Pawn, TomTom, Cheap Upgrades, and Questie are other addons' names,
 -- and its parts' names as they are; Forever++ is the name of the one Pawn scale. None is translated.
-L.APICOMPAT_TITLE = "API Compatibility"
+L.APICOMPAT_TITLE = "Provide Addon APIs"
 L.APICOMPAT_DESC = "Stand in for Auctionator, Pawn, or TomTom while it isn't installed, so addons made "
     .. "for them, such as Cheap Upgrades and Questie, use Forever++'s auction prices, stat weights, "
     .. "and map pin instead."

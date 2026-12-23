@@ -30,8 +30,11 @@ data GatheringMap.hiddenWorld | character
 data GatheringMap.nodes | account
 data GearProbe.log | account
 data HideAndFade.layouts | profile
+data ItemMarks.gearProfiles | character
 data ItemMarks.trees | character
 data ItemMarks.weights | account
+data Macros.left | account
+data Macros.managed | account
 data Macros.smartBuffPetState | character
 data Mail.bankAltKept | character
 data Mail.bankAltTo | account
@@ -70,7 +73,7 @@ data Windows.sets | account
 data WorldMap.learnedNodes | character
 data WorldMap.leyLineSpots | account
 data WorldMap.unlearnedNodes | character
-module APICompatibility | API Compatibility | system | off
+module APICompatibility | Provide Addon APIs | system | off
 module ActionBars | Action Bars | interface | on
 module AuctionHouse | Auction House | items | on
 module AutoScreenshot | Auto Screenshot | system | off
@@ -82,12 +85,13 @@ module ChatText | Chat Text | chat | on
 module ChatTools | Chat Tools | chat | on
 module ChatWindow | Chat Window | chat | on
 module CombatAlert | Combat Alert | interface | off
-module Commands | Slash Commands | system | on
+module Commands | Command Shortcuts | system | on
 module CompassBar | Compass Bar | map | off
-module CompatibleAddons | Compatible Addons | system | on
+module CompatibleAddons | Use Installed Addons | system | on
 module ConsoleVariables | Console Variables | developer | off
 module ControllerMode | Controller Mode | system | off
 module CurrencyBar | Currency Bar | interface | off
+module DamageEstimates | Damage Estimates | units | off
 module Debug | Debug | developer | off
 module EditMode | Edit Mode | interface | on
 module Enchanting | Enchanting | character | on
@@ -344,6 +348,7 @@ option CurrencyBar.session | checkbox true
 option CurrencyBar.smooth | dropdown "global" of global,on,off
 option CurrencyBar.tooltip | checkbox true
 option CurrencyBar.vertical | checkbox false
+option DamageEstimates.schoolColors | checkbox false
 option EditMode.byProfile | checkbox false | part sharedLayout
 option EditMode.opacity | slider 40 in 0..100 step 5 | part dimBoxes
 option EditMode.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part framerate
@@ -393,6 +398,7 @@ option Gathering.items | checkbox true | part skillTooltips
 option Gathering.lockpicking | checkbox true | part skillTooltips
 option Gathering.mining | checkbox true | part skillTooltips
 option Gathering.muteSwap | checkbox false | part keepTracking
+option Gathering.pauseInBattlegrounds | checkbox false | part keepTracking
 option Gathering.reapply | checkbox true | part keepTracking
 option Gathering.show | dropdown "known" of known,always | part skillTooltips
 option Gathering.skinning | checkbox true | part skillTooltips
@@ -668,6 +674,7 @@ option Loot.timer | checkbox true | part lootRolls
 option Loot.total | checkbox false | part lootLog
 option Loot.value | dropdown "off" of off,vendor,auction | part lootLog
 option Loot.width | slider 300 in 150..500 step 10 | part lootLog
+option Macros.focusMarkKeyOnly | checkbox false | part focusMark
 option Macros.restoreConjure | checkbox false | part restore
 option Macros.restoreConjured | checkbox true | part restore
 option Macros.restoreHealth | checkbox true | part restore
@@ -683,12 +690,18 @@ option Macros.smartBuffBorderStyle | dropdown "hud" of hud,tooltip | part smartB
 option Macros.smartBuffCombat | checkbox false | part smartBuff
 option Macros.smartBuffDismiss | slider 5 in 1..31 step 1 | part smartBuff
 option Macros.smartBuffElixirs | checkbox false | part smartBuff
+option Macros.smartBuffFeedback | checkbox false | part smartBuff
 option Macros.smartBuffFood | checkbox false | part smartBuff
 option Macros.smartBuffFoodLeveling | checkbox true | part smartBuff
 option Macros.smartBuffGlow | dropdown "none" of none,edge,alert | part smartBuff
 option Macros.smartBuffGroup | checkbox false | part smartBuff
+option Macros.smartBuffHideMounted | checkbox false | part smartBuff
+option Macros.smartBuffHideMoving | checkbox false | part smartBuff
+option Macros.smartBuffHideResting | checkbox false | part smartBuff
 option Macros.smartBuffIconStyle | dropdown "action" of action,cropped,plain | part smartBuff
 option Macros.smartBuffKey | checkbox true | part smartBuff
+option Macros.smartBuffKeyOnly | checkbox false | part smartBuff
+option Macros.smartBuffMouseover | checkbox false | part smartBuff
 option Macros.smartBuffNPCs | checkbox false | part smartBuff
 option Macros.smartBuffOpacity | slider 80 in 0..100 step 5 | part smartBuff
 option Macros.smartBuffOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part smartBuff
@@ -699,6 +712,7 @@ option Macros.smartBuffReminderWhen | dropdown "always" of always,group,solo | p
 option Macros.smartBuffScale | slider 100 in 50..200 step 10 | part smartBuff
 option Macros.smartBuffSmooth | dropdown "global" of global,on,off | part smartBuff
 option Macros.smartBuffTanks | dropdown "tanksOrYou" of tanksOrYou,tanksAndYou,you,everyone | part smartBuff
+option Macros.smartBuffTextWidth | slider 210 in 60..210 step 10 | part smartBuff
 option Macros.smartBuffWide | checkbox true | part smartBuff
 option Macros.smartBuffWideMin | slider 3 in 2..10 step 1 | part smartBuff
 option Mail.bankAltQuest | checkbox false | part bankAlt
@@ -718,6 +732,7 @@ option MinimapButton.clearModifier | dropdown "ctrl" of shift,ctrl,alt,none
 option MinimapButton.errorsKey | dropdown "shift" of shift,ctrl,alt,none
 option MinimapButton.keysLeftClick | checkbox true
 option MinimapButton.menuCustomize | checkbox true
+option MinimapButton.menuFocus | checkbox false
 option MinimapButton.menuOrder | dropdown "groups" of groups,category,title
 option MinimapButton.menuProfiles | checkbox true
 option MinimapButton.menuSide | dropdown "auto" of auto,left,right
@@ -738,6 +753,8 @@ option Mounts.unshift | checkbox false | part autoDismount
 option Nameplates.colorBoss | dropdown "purple" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
 option Nameplates.colorCaster | dropdown "blue" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
 option Nameplates.colorElite | dropdown "orange" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
+option Nameplates.colorNames | checkbox false | part colors
+option Nameplates.colorNeutral | checkbox false | part colors
 option Nameplates.colorPreview | dropdown "off" of off,boss,rare,elite,caster | part colors | debug
 option Nameplates.colorRare | dropdown "lightblue" of off,purple,lightblue,blue,orange,yellow,green,pink,white,#rrggbb | part colors
 option Nameplates.comboIcon | dropdown "classic" of classic,rogue,rogueBlue,red,yellow,green | part comboPoints
@@ -821,6 +838,8 @@ option Professions.craftingRows | checkbox true | part crafting
 option Professions.craftingSell | dropdown "auction" of auction,vendor,best | part crafting
 option Professions.craftingSort | dropdown "off" of off,profit,cost,kind | part crafting
 option Professions.craftingTooltip | checkbox true | part crafting
+option Professions.craftingTooltipKey | dropdown "none" of shift,ctrl,alt,none | part crafting
+option Professions.craftingVendorCost | checkbox false | part crafting
 option Professions.craftingWrits | checkbox true | part crafting
 option Professions.gray | checkbox true | part recipeColors
 option Professions.highlight | checkbox true | part recipeColors
@@ -934,6 +953,7 @@ option QuestPins.upcomingLevels | slider 3 in 1..10 step 1
 option QuestPins.warEffort | checkbox false
 option QuestPins.warEffortAlways | checkbox false
 option QuestPins.worldMap | checkbox true
+option QuestPins.xpOnly | checkbox false
 option QuestTracker.background | checkbox true
 option QuestTracker.border | checkbox false
 option QuestTracker.borderSize | slider 100 in 50..200 step 10
@@ -1015,6 +1035,7 @@ option TextStyle.font | dropdown "default" of default,Fonts\FRIZQT__.TTF,Fonts\A
 option TextStyle.outline | dropdown "default" of default,,OUTLINE,THICKOUTLINE
 option TextStyle.smooth | checkbox false
 option Tooltips.anchorCursor | checkbox false
+option Tooltips.away | checkbox false
 option Tooltips.border | dropdown "class" of class,reaction,off
 option Tooltips.classColor | checkbox true
 option Tooltips.classSide | checkbox true
@@ -1059,6 +1080,7 @@ option Tooltips.sideIcon | checkbox false
 option Tooltips.spec | checkbox true
 option Tooltips.specText | dropdown "both" of both,name,icon,points
 option Tooltips.target | checkbox true
+option Tooltips.targetedBy | checkbox false
 option Tooltips.title | checkbox true
 option Townsfolk.allProfessions | checkbox false
 option Townsfolk.alpha | slider 100 in 10..100 step 5
@@ -1150,6 +1172,7 @@ option WhisperWindow.hideInChat | checkbox false
 option WhisperWindow.movingAlpha | slider 60 in 10..100 step 5
 option WhisperWindow.openOnWhisper | checkbox true
 option Windows.addonsListChat | dropdown "global" of global,off,addon,game | part addonsList
+option Windows.allCharacters | checkbox false | part addonsList
 option Windows.area | dropdown "anywhere" of anywhere,title | part movableWindows
 option Windows.dragOpacity | slider 100 in 10..100 step 5 | part movableWindows
 option Windows.enabledFirst | checkbox true | part addonsList
@@ -1283,6 +1306,7 @@ part AuctionHouse.recipeShopping | checkbox false
 part Bags.autoOpen | checkbox false
 part Bags.autoWeaponBuff | checkbox false
 part Bags.bagSlotCounter | checkbox true
+part Bags.bagValue | checkbox false
 part Bags.bankSnapshot | checkbox false
 part Bags.comprehendScrolls | checkbox true
 part Bags.easyDelete | checkbox false
@@ -1315,8 +1339,10 @@ part CompatibleAddons.journal | checkbox true
 part CompatibleAddons.levelingBiS | checkbox false
 part CompatibleAddons.openMap | checkbox true
 part CompatibleAddons.polestar | checkbox false
+part CompatibleAddons.questNames | checkbox true
 part CompatibleAddons.questieDB | checkbox true
 part CompatibleAddons.totalRP3 | checkbox true
+part DamageEstimates.learn | checkbox false
 part EditMode.dimBoxes | checkbox false
 part EditMode.framerate | checkbox false
 part EditMode.sharedLayout | checkbox false
@@ -1364,6 +1390,7 @@ part Loot.autoRoll | checkbox false
 part Loot.fastLoot | checkbox true
 part Loot.lootLog | checkbox false
 part Loot.lootRolls | checkbox false
+part Macros.focusMark | dropdown "off" of off,1,2,3,4,5,6,7,8
 part Macros.restore | checkbox false
 part Macros.smartBuff | checkbox true
 part Mail.bankAlt | checkbox false
@@ -1400,6 +1427,7 @@ part SmallHelpers.autoCompanion | checkbox false
 part SmallHelpers.autoRelease | checkbox false
 part SmallHelpers.autoStow | checkbox true
 part SmallHelpers.followSoundDevice | checkbox true
+part SmallHelpers.muteCreatureSounds | dropdown "off" of off,mechanostrider,succubus,both
 part SmallHelpers.skipCinematics | checkbox false
 part SmallHelpers.talentGear | checkbox false
 part Trainers.trainAll | checkbox false
@@ -1409,10 +1437,12 @@ part UnitFrames.clickCastExceptions | checkbox false
 part UnitFrames.druidManaBar | checkbox true
 part UnitFrames.partyFrameText | checkbox false
 part UnitFrames.portraitDragons | checkbox false
+part UnitFrames.tallHealthBar | checkbox false
 part Vendors.bulkBuy | checkbox true
 part Vendors.repair | checkbox true
 part Vendors.restock | checkbox false
 part Vendors.sellJunk | checkbox false
+part Vendors.vendorTint | checkbox false
 part Vendors.wideWindow | checkbox false
 part Windows.addonsList | checkbox true
 part Windows.localCalendar | checkbox true

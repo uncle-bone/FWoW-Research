@@ -50,6 +50,7 @@ local ATLAS_PROC_START = "UI-HUD-ActionBar-Proc-Start-Flipbook"
 local ATLAS_PROC_LOOP = "UI-HUD-ActionBar-Proc-Loop-Flipbook"
 -- The square look's highlight and lit edge, as Classic's action buttons had them.
 local SQUARE_HOVER = "Interface\\Buttons\\ButtonHilight-Square"
+local SQUARE_DOWN = "Interface\\Buttons\\UI-Quickslot-Depress"
 local SQUARE_EDGE = "Interface\\Buttons\\CheckButtonHilight"
 -- How much of each side the icon art's own border takes, trimmed by "cropped".
 local CROP = 0.07
@@ -196,7 +197,7 @@ end
 ---@param host table
 ---@param icon table the icon texture
 ---@param size number the icon's width and height
----@return table style with `Set(style, glow)`, `Glow(on)`, `SetHover(on)`, and `text`
+---@return table style with `Set(style, glow)`, `Glow(on)`, `SetHover(on)`, `SetPressed(on)`, and `text`
 function IconStyle.New(host, icon, size)
     local style = setmetatable({ host = host, icon = icon, size = size }, Style)
     style.button = host.SetNormalAtlas ~= nil and host.SetHighlightAtlas ~= nil
@@ -387,4 +388,30 @@ function Style:SetHover(on)
     if self.hover then
         self.hover:SetShown(on and true or false)
     end
+end
+
+---Shows or hides the pressed look on a host that isn't a Button: the pressed frame over the
+---"action" look's own, else Blizzard's older pressed square. A Button's shows by itself.
+---@param on boolean
+function Style:SetPressed(on)
+    if self.button or not (on or self.press) then
+        return
+    end
+    if on then
+        local press = self.press
+        if not press then
+            press = self.host:CreateTexture(nil, "OVERLAY", nil, 3)
+            self.press = press
+        end
+        local down = self.plain and ATLAS_DOWN_PLAIN or ATLAS_DOWN
+        if self.look == "action" and has(down) then
+            press:SetAtlas(down)
+            self:PlaceArt(press, self.plain and ART_PLAIN or ART_X, self.plain and ART_PLAIN or ART_Y)
+        else
+            press:SetTexture(SQUARE_DOWN)
+            press:ClearAllPoints()
+            press:SetAllPoints(self.icon)
+        end
+    end
+    self.press:SetShown(on and true or false)
 end

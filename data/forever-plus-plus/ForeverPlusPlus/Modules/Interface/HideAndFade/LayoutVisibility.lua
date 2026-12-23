@@ -191,17 +191,19 @@ local function inLayout(row, layout)
     if not row.indices then
         return nil, EditMode.Setting(layout, kind.id, nil, kind.settingId)
     end
-    local found, first = {}, nil
+    local found, first, mixed = {}, nil, false
     for _, index in ipairs(row.indices) do
         local value = EditMode.Setting(layout, kind.id, index, kind.settingId)
         if value ~= nil then
             found[#found + 1] = index
             if first == nil then
                 first = value
+            elseif first ~= value then
+                mixed = true
             end
         end
     end
-    return found, first
+    return found, first, mixed
 end
 
 local refresh = ns.Frames.Coalesce(function()
@@ -219,9 +221,34 @@ local function choicesOf(kind)
     return choices
 end
 
+-- Layouts are copies. Compare their identity and every targeted value, including
+-- missing indices, so neither a new layout nor edits made in combat can be overwritten.
+local function unchanged(row, before, after)
+    if not after or not before.layoutName or before.layoutName ~= after.layoutName
+        or before.layoutType ~= after.layoutType or before.interfaceStyle ~= after.interfaceStyle then
+        return false
+    end
+    local kind = row.kind
+    local function same(index)
+        return EditMode.Setting(before, kind.id, index, kind.settingId)
+            == EditMode.Setting(after, kind.id, index, kind.settingId)
+    end
+    for _, index in ipairs(row.indices or {}) do
+        if not same(index) then
+            return false
+        end
+    end
+    return row.indices ~= nil or same(nil)
+end
+
+local generation = 0
 local function blizzardOption(row)
+    local group = row.indices and #row.indices > 1
+    local request = 0
     return {
-        key = optionKey(row), name = row.name, description = row.description, choices = choicesOf(row.kind),
+        key = optionKey(row), name = group and format(L.LAYOUTVIS_ALL, row.name) or row.name,
+        description = row.description, choices = choicesOf(row.kind),
+        mixedText = group and L.LAYOUTVIS_MIXED or nil,
         section = L.LAYOUTVIS_SECTION_EDITMODE,
         -- Only a layout of the player's own can be written, with Edit Mode closed.
         available = function()
@@ -233,20 +260,29 @@ local function blizzardOption(row)
         linked = {
             get = function()
                 local kind = resolve(row.kind)
-                local _, value = inLayout(row, current().layout)
+                local _, value, mixed = inLayout(row, current().layout)
+                if mixed then
+                    return "mixed" -- display only, never an allowed choice or saved value
+                end
                 return kind and value ~= nil and kind.choice[value] or "always"
             end,
             set = function(value)
                 local kind = resolve(row.kind)
                 local raw = kind and kind.raw[value == nil and "always" or value]
-                if raw == nil then
+                local before = current()
+                local indices, old = inLayout(row, before.layout)
+                if raw == nil or old == nil or not module.enabled or not before.own or EditMode.IsActive() then
                     return
                 end
+                request = request + 1
+                local token, owner, profile = request, generation, ns.Store.profile
                 local waited = InCombatLockdown()
                 ns.AfterCombat(function()
                     cache = nil
-                    local indices = inLayout(row, current().layout)
-                    if not row.indices or (indices and #indices > 0) then
+                    local now = current()
+                    if token == request and owner == generation and profile == ns.Store.profile
+                        and module.enabled and parent.enabled and now.own and not EditMode.IsActive()
+                        and unchanged(row, before.layout, now.layout) then
                         EditMode.SaveSettings(kind.id, { [kind.settingId] = raw }, indices)
                     end
                     cache = nil -- the layout as saved
@@ -468,6 +504,7 @@ function module:OnEnable()
 end
 
 function module:OnDisable()
+    generation = generation + 1
     seen = nil
     cache = nil
     main = nil

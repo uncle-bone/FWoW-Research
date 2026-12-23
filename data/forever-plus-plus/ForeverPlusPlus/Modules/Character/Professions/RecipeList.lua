@@ -74,6 +74,7 @@ end
 local theirs -- the provider Blizzard last gave the list, which stays as Blizzard built it
 local ours -- the provider we gave the list in its place, or nil while the list has Blizzard's
 local swapping -- true while we set ours, so our own hook leaves it alone
+local asked -- the recipe ID the player opened the window on (see noteAsked)
 local categories = {} -- category ID -> Blizzard's own info for it, from the tree it built
 
 -- A category's info for a tree of ours: Blizzard's own where its tree has the category, so its
@@ -262,7 +263,7 @@ local function hiddenOf(recipes, hide)
     end
     local hidden, count = {}, 0
     for _, info in ipairs(recipes) do
-        if hide(info) then
+        if info.recipeID ~= asked and hide(info) then
             hidden[info.recipeID] = true
             count = count + 1
         end
@@ -271,6 +272,66 @@ local function hiddenOf(recipes, hide)
         return nil
     end
     return hidden, count
+end
+
+-- The recipe the player asked the window to open (a click on one in the tracker, a link), kept in the
+-- list whatever is left out of it: Blizzard's page selects a recipe by finding it in the list, and
+-- one that isn't there leaves the page on the last recipe, or blank. Until another is picked.
+local function noteAsked()
+    local page, list = craftingPage(), recipeList()
+    local info = page and page.professionInfo
+    local open = info and info.openRecipeID
+    if open then
+        asked = open
+    elseif asked and list and list.GetPreviousRecipeID and list:GetPreviousRecipeID() ~= asked then
+        asked = nil
+    end
+end
+
+-- The info of the asked-for recipe in Blizzard's tree, the one its page would select, or nil.
+local function askedInfo(node)
+    local info = recipeOf(node)
+    if info and info.recipeID == asked then
+        return info
+    end
+    for _, child in ipairs(node:GetNodes()) do
+        info = askedInfo(child)
+        if info then
+            return info
+        end
+    end
+end
+
+-- The first recipe under `node`, as Blizzard's page picks one for a profession just opened.
+local function firstRecipe(node)
+    local info = recipeOf(node)
+    if info and not info.isRecraft then
+        return info
+    end
+    for _, child in ipairs(node:GetNodes()) do
+        info = firstRecipe(child)
+        if info then
+            return info
+        end
+    end
+end
+
+-- After Blizzard's page is set up. A profession just opened starts on its first recipe, which
+-- Blizzard takes from its own tree: where ours leaves that one out nothing was selected, and the
+-- page is blank or still on the last profession's recipe. Then ours picks its own first.
+local function onPageInit(page)
+    noResults()
+    local list = page.RecipeList
+    if not (ours and list and list.GetPreviousRecipeID and list.SelectRecipe)
+        or list:GetPreviousRecipeID() ~= nil then
+        return
+    end
+    local first = firstRecipe(ours:GetRootNode())
+    if first then
+        list:SelectRecipe(first, false)
+    elseif page.SchematicForm then
+        page.SchematicForm:Init(nil) -- as Blizzard's does for an empty list
+    end
 end
 
 -- The list as the parts ask for it: Blizzard's own while nothing of ours applies; a copy of
@@ -286,6 +347,10 @@ local function build(box, retain)
     if own and adder and adder.wants() then
         has = read(theirs)
         spec = has and adder.add(has)
+        local kept = spec and not spec.learned and asked and askedInfo(theirs:GetRootNode())
+        if kept then
+            spec.recipes[#spec.recipes + 1] = kept
+        end
     end
     if adder and not spec then
         adder.clear()
@@ -361,6 +426,7 @@ local function onSetDataProvider(box, provider, retain)
         return -- ours set again (ScrollBox:Rebuild)
     end
     theirs = provider
+    noteAsked()
     build(box, retain)
 end
 
@@ -396,6 +462,6 @@ function List.Hook()
     end
     professions:Hook(box, "SetDataProvider", onSetDataProvider)
     -- Blizzard sets its "no results" text after the provider, from its own tree.
-    professions:Hook(page, "Init", noResults)
+    professions:Hook(page, "Init", onPageInit)
     return true
 end

@@ -75,6 +75,7 @@ local module = parent:NewPart({
     worn = {},
 })
 parent.perCharacter = { worn = true }
+Equipment.RegisterSwaps(function() return module.db and module.db.worn end)
 
 -- The secure button: its left click is the cast (through the override binding), its right click
 -- the mode's key in Bindings.xml.
@@ -117,17 +118,19 @@ end
 local function keyOn()
     return parent.db.enabled and parent.db.modeKey
 end
+module.actions = {
+    { name = L.FISHINGKEY_TOGGLE, button = L.FISHINGKEY_BIND, description = L.FISHINGKEY_DESC,
+        fn = ns.Keys.OpenBindings },
+}
 local notices = parent.notice
 notices[#notices + 1] = {
     text = L.FISHINGKEY_NO_KEY, description = L.FISHINGKEY_NO_KEY_DESC,
-    button = L.FISHINGKEY_BIND, fn = ns.Keys.OpenBindings,
     shown = function()
         return keyOn() and not module.db.button and not GetBindingKey(BINDING)
     end,
 }
 notices[#notices + 1] = {
     text = L.FISHINGKEY_SAME_KEY, description = L.FISHINGKEY_SAME_KEY_DESC,
-    button = L.FISHINGKEY_BIND, fn = ns.Keys.OpenBindings,
     shown = function() return keyOn() and isModeKey(module.db.key) end,
 }
 notices[#notices + 1] = { text = L.FISHINGKEY_COMBAT, description = L.FISHINGKEY_COMBAT_DESC, shown = keyOn }

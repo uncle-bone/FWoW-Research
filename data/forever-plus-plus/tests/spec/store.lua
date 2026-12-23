@@ -289,10 +289,12 @@ do
     view.size = nil
     eq(view.size, 4, "store: and forgetting it reads the preset again")
     module.presets.spec.options.mode = "c" -- a later release adds to the preset
+    ns.Presets.Forget(module)
     eq(view.mode, "b", "store: the player's own choice stays theirs")
     view.mode = nil
     eq(view.mode, "c", "store: and once forgotten the preset's new value reaches them")
     module.presets.spec.options.mode = nil
+    ns.Presets.Forget(module)
 
     -- A name this version doesn't have reads as none, and stays saved.
     db.preset = "fromnewer"

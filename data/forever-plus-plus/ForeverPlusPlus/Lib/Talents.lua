@@ -95,11 +95,18 @@ end
 ---The talent set in use, as the talent window's Primary and Secondary tabs: 1, or 2 on the
 ---second (dual specialization). Probe: Mainline's names; 1 without them. That its numbers match
 ---the window's tab keys is Unverified (docs/forever-api.md, Talents).
----@return number
-function Talents.Group()
+---@param strict? boolean require a known group before changing equipment
+---@return number?
+function Talents.Group(strict)
     local get = C_SpecializationInfo and C_SpecializationInfo.GetActiveSpecGroup or GetActiveSpecGroup
     local group = get and get()
-    return ns.IsNumber(group) and group or 1
+    if ns.IsNumber(group) and (group == 1 or group == 2) then
+        return group
+    end
+    if not strict then
+        return 1
+    end
+    return nil
 end
 
 ---The points in each tab, in the tabs' order, joined with slashes: "17/26/8".

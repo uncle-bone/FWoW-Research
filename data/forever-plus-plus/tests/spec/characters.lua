@@ -260,3 +260,51 @@ do
     eq(db.inventory["Player-1-000000AA"].name, "Aleth", "characters: tidying and pruning leave the list")
     eq(ns.Store.Root(db, "raid").inventory, nil, "characters: a profile has none of its own")
 end
+
+-- The bank as it closes, with the counts on a clock: something put in just before is kept.
+do
+    local queued = {}
+    local into = setmetatable({}, { __index = ns })
+    into.Frames = { Coalesce = function(fn, delay)
+        return function() queued[#queued + 1] = { fn = fn, delay = delay } end
+    end }
+    local function run()
+        local due = queued
+        queued = {}
+        for _, each in ipairs(due) do
+            each.fn()
+        end
+    end
+    T.load("Lib/Characters", into)
+    into.Characters.Use({})
+    local own = ns.db.inventory[me.guid]
+    bankShown = true
+    fire("BANKFRAME_OPENED")
+    eq(queued[1].delay, 0.5, "closing: the count as the bank opens gives its items time to arrive")
+    run()
+    local before = own.bank[4306]
+    slots[6][1] = { 4306, 12 }
+    fire("BAG_UPDATE_DELAYED")
+    eq(queued[2].delay, 0, "closing: a change is counted on the next frame")
+    fire("BANKFRAME_CLOSED")
+    eq(own.bank[4306], before + 10, "closing: a change just before it closes is counted as it closes")
+    run()
+    eq(own.bank[4306], before + 10, "closing: nothing is counted once it's closed")
+
+    -- A client that answers with less once the bank is closing: the last count stays.
+    fire("BANKFRAME_OPENED")
+    run()
+    fire("BAG_UPDATE_DELAYED")
+    local bag = slots[6]
+    slots[6] = nil
+    fire("BANKFRAME_CLOSED")
+    eq(own.bank[4306], before + 10, "closing: fewer slots than the last count isn't an answer")
+    slots[6] = bag
+    -- Nor before anything was counted this visit.
+    queued = {}
+    fire("BANKFRAME_OPENED")
+    slots[6][1] = { 4306, 1 }
+    fire("BAG_UPDATE_DELAYED")
+    fire("BANKFRAME_CLOSED")
+    eq(own.bank[4306], before + 10, "closing: nor one before the bank was counted this visit")
+end

@@ -92,6 +92,9 @@ L.ADDONSLIST_UNGROUP_DESC = "사용하지 않는 애드온을 묶음에서 빼�
     .. "애드온만 보이게 합니다."
 L.ADDONSLIST_NOTES = "설명 검색"
 L.ADDONSLIST_NOTES_DESC = "검색창이 애드온 설명에 있는 낱말도 찾게 합니다."
+L.ADDONSLIST_ALL = "기본값으로 모든 캐릭터 선택"
+L.ADDONSLIST_ALL_DESC = "애드온 목록을 열 때 모든 캐릭터를 선택합니다. 현재 캐릭터의 애드온만 변경하려면 드롭다운 메뉴에서 해당 캐릭터를 선택하세요."
+L.ADDONSLIST_ALL_COMBAT = "전투 중에 목록을 열면 현재 선택이 유지됩니다."
 L.ADDONSLIST_SETS = "애드온 세트"
 L.ADDONSLIST_SETS_DESC = "'모두 사용 안 함' 옆에 세트 드롭다운을 더해, 켜 둔 애드온을 이름으로 저장하고 "
     .. "나중에 그 세트를 다시 켤 수 있게 합니다."
@@ -158,6 +161,9 @@ L.MINIMAPBUTTON_WEIGHTS = "능력치 가중치: %s" -- the tree Upgrade Arrows j
 L.MINIMAPBUTTON_MENU_WEIGHTS = "메뉴에 능력치 가중치"
 L.MINIMAPBUTTON_MENU_WEIGHTS_DESC = "빠른 전환에 '업그레이드 화살표'가 장비를 판단하는 특성 계열을 바꾸는 "
     .. "'능력치 가중치' 하위 메뉴를 표시합니다."
+L.MINIMAPBUTTON_FOCUS = "주시 대상 징표: %s"
+L.MINIMAPBUTTON_MENU_FOCUS = "메뉴에 주시 대상 징표"
+L.MINIMAPBUTTON_MENU_FOCUS_DESC = "빠른 전환에 '주시 대상과 징표'가 쓰는 징표를 고르거나 끄는 '주시 대상 징표' 하위 메뉴를 표시합니다."
 -- The tooltip's hints: what a click does, then the click.
 L.MINIMAPBUTTON_HINT_SETTINGS = "설정 열기"
 L.MINIMAPBUTTON_HINT_WELCOME = "Forever++ 정보"
@@ -201,7 +207,7 @@ L.MINIMAPBUTTON_CLEAR_ALL_KEY_DESC = "'오류 수집기'가 켜져 있을 때, �
     .. "저장된 오류를 모두 지우는 키입니다. 먼저 확인을 묻습니다."
 
 -- Commands
-L.COMMANDS_TITLE = "슬래시 명령어"
+L.COMMANDS_TITLE = "명령어 단축어"
 L.COMMANDS_DESC = "짧은 슬래시 명령어를 더합니다. /rl은 UI를 재시작하고, /clear는 대화창을 비우고, /kb는 "
     .. "단축키를 지정하고, /pull은 풀링 타이머를 시작합니다. /way는 '웨이포인트'에 있습니다."
 L.COMMANDS_RELOAD = "/rl"
@@ -251,7 +257,7 @@ L.MOVABLEFRAMERATE_DESC = "블리자드 기본 개체창처럼 편집 모드에�
     .. "옮기기 전까지는 블리자드가 놓는 자리에 그대로 있습니다."
 
 -- CompatibleAddons
-L.COMPATIBLEADDONS_TITLE = "호환 애드온"
+L.COMPATIBLEADDONS_TITLE = "설치된 애드온 사용"
 L.COMPATIBLEADDONS_DESC = "Forever++의 아이템 표시와 지도 아이콘을 사용 중인 가방, 지도, 전리품 애드온의 창에 "
     .. "넣고, QuestieDB와 Total RP 3의 퀘스트 및 역할 연기 데이터를 읽습니다."
 L.COMPATIBLEADDONS_BAGS_TITLE = "가방 애드온"
@@ -264,12 +270,15 @@ L.COMPATIBLEADDONS_JOURNAL_DESC = "'관심 지점'의 '던전 지도'가 던전�
 L.COMPATIBLEADDONS_OPENMAP_DESC = "OpenMap 애드온 지도의 가운데 지역뿐 아니라 그 옆 지역들의 Forever++ 아이콘도 "
     .. "모두 표시합니다: 퀘스트, 채집 지점, 마을 주민, 관심 지점."
 L.COMPATIBLEADDONS_POLESTAR_DESC = "아래에서 선택한 아이템 표시를 Polestar 애드온 창의 아이템에 표시합니다: 가이드의 "
-    .. "보상, 던전의 퀘스트 보상과 우두머리 전리품, 그리고 검색에서 선택한 아이템."
+    .. "보상, 던전의 퀘스트 보상과 우두머리 전리품, 그리고 검색에서 선택한 아이템. "
+    .. "상인에게서 아이템을 어둡게 표시할 때 Polestar가 퀘스트에 필요하다고 판단한 아이템도 포함합니다."
 L.COMPATIBLEADDONS_QUESTIEDB_DESC = "퀘스트, 생물, 아이템, 물체 데이터를 QuestieDB 애드온에서 읽어, '퀘스트 핀', "
     .. "'퀘스트 이름표', '아이템 툴팁'의 '퀘스트'처럼 그것이 필요한 모듈과 설정에 씁니다."
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING = "QuestieDB의 데이터는 게임이 아니라 그 제작자들이 만든 것입니다."
 L.COMPATIBLEADDONS_QUESTIEDB_WARNING_DESC = "퀘스트, 생물, 전리품이 없거나 엉뚱한 곳에 있다면 QuestieDB에 그렇게 "
     .. "되어 있는 것이며, QuestieDB를 업데이트해야 고쳐집니다. 퀘스트 경험치는 추정치입니다."
+L.COMPATIBLEADDONS_QUESTNAMES = "Polestar 퀘스트 이름"
+L.COMPATIBLEADDONS_QUESTNAMES_DESC = "Polestar 애드온을 숨길 때 퀘스트 이름 뒤에 남는 'kept' 문구를 지워 반복되지 않게 합니다."
 L.COMPATIBLEADDONS_TRP3_DESC = "플레이어가 Total RP 3 애드온에서 정한 역할 연기 이름, 이름 색상, 아이콘을 읽어 "
     .. "'이름표'의 '플레이어 이름표'에 있는 Total RP 3 설정에 씁니다."
 L.COMPATIBLEADDONS_LEVELINGBIS_DESC = "Forever Leveling BiS 애드온이 전문화, 레벨, 무기에 맞춰 쓰는 능력치 "
@@ -284,7 +293,7 @@ L.OVERLAP_NOTICE_DESC = "둘 다 같은 일을 하므로 두 번 하거나 하�
     .. "애드온도 바꾸지 않습니다."
 
 -- APICompatibility
-L.APICOMPAT_TITLE = "API 호환"
+L.APICOMPAT_TITLE = "애드온 API 제공"
 L.APICOMPAT_DESC = "Auctionator, Pawn, TomTom이 설치되어 있지 않을 때 그 자리를 대신하여, Cheap Upgrades나 "
     .. "Questie처럼 그 애드온용으로 만들어진 애드온이 Forever++의 경매 가격, 능력치 가중치, 지도 핀을 쓰게 합니다."
 L.AUCTIONATORCOMPAT_TITLE = "Auctionator"

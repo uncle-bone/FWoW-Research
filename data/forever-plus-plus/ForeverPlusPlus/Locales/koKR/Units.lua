@@ -31,7 +31,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "전장과 투기장에서도 간소화
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "개체창"
-L.UNITFRAMES_DESC = "블리자드의 개체창에 더합니다: 직업 색상, 드루이드 마나 막대, 초상화 용 장식, 파티 "
+L.UNITFRAMES_DESC = "블리자드의 개체창에 더합니다: 직업 색상, 드루이드 마나 막대, 더 높은 생명력 막대, 초상화 용 장식, 파티 "
     .. "개체창 텍스트 크기, 그리고 클릭 시전에서 뺀 개체창."
 
 -- ClickCastExceptions
@@ -71,6 +71,9 @@ L.DRUIDMANABAR_TEXT_DESC = "게임의 '상태 숫자' 설정이 다른 막대에
 L.DRUIDMANABAR_FORM_COLOR = "더 밝은 파란색"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "마나 막대를 더 밝은 파란색으로 채워, 위에 있는 플레이어 개체창 자체의 마나 "
     .. "막대와 헷갈리지 않게 합니다."
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "더 높은 생명력 막대"
+L.TALLHEALTHBAR_DESC = "내 생명력 막대의 높이를 두 배로 늘리고 그 위로 이름을 옮깁니다."
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "초상화 용 장식"
 L.PLAYERPORTRAIT_TITLE = "플레이어 초상화"
@@ -396,6 +399,10 @@ L.NAMEPLATECOLORS_ELITE_DESC = "정예 몬스터의 색상입니다. 던전 우�
 L.NAMEPLATECOLORS_CASTER = "주문 시전자"
 L.NAMEPLATECOLORS_CASTER_DESC = "위 유형에 속하지 않으면서 마나가 있는 몬스터의 색상입니다. 근접 공격만 하는 몬스터 중에도 "
     .. "마나가 있는 경우가 있습니다."
+L.NAMEPLATECOLORS_NEUTRAL = "중립 몬스터 색상 유지"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "중립 몬스터의 생명력 막대는 유형과 관계없이 게임의 색상으로 둡니다."
+L.NAMEPLATECOLORS_NAMES = "이름에 우호도 색상"
+L.NAMEPLATECOLORS_NAMES_DESC = "적대적인 NPC의 이름을 툴팁처럼 나에 대한 우호도에 따라 색칠합니다. 적대적이면 붉은색, 중립이면 노란색입니다."
 L.NAMEPLATECOLORS_OFF = "없음" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "하늘색"
 -- A gray row atop the module
@@ -448,6 +455,23 @@ L.TARGETMARKERS_SCALE_DESC = "게임 자체 크기와 비교한 고리의 크기
 L.TARGETMARKERS_CLEAR_ALL = "모든 위치 표시기 지우기"
 L.TARGETMARKERS_ON_GROUND = "%s 위치 표시기" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "Shift를 누르고 있으면 위치 표시기를 놓습니다" -- under the ring, in a group
+
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "예상 피해량"
+L.DAMAGEESTIMATES_DESC = "한 대상에게 전체 지속시간 동안 입히는 피해 감소 적용 전 기본 피해량을 추정합니다. 치명타와 대상에 따라 달라지는 일부 보너스는 제외합니다."
+L.DAMAGEESTIMATES_BUILD = "현재 게임 버전에서는 예상 피해량이 비활성화됩니다. 주문 데이터에는 Forever 빌드 %s 버전이 필요합니다."
+L.DAMAGEESTIMATES_COLORS = "피해 유형 색상"
+L.DAMAGEESTIMATES_COLORS_DESC = "피해 유형에 따라 숫자에 색을 입힙니다. 예를 들어 화염은 주황색, 자연은 초록색입니다. 두 유형이 섞인 피해는 흰색으로 남습니다."
+L.DAMAGEESTIMATES_LEARN = "실제 피해량 기록"
+L.DAMAGEESTIMATES_LEARN_DESC = "야외에서 혼자 전투할 때 피해량 측정기에서 단일 적중을 확인해 기록합니다. 예상치가 없으면 치명타와 피해 감소가 반영된 마지막 피해량과 표본 수를 표시합니다. 기능을 끄거나 UI를 다시 불러오면 기록이 삭제됩니다."
+L.DAMAGEESTIMATES_CLEAR = "적중 기록 지우기"
+L.DAMAGEESTIMATES_OBSERVED = "마지막 관측 피해량 (표본 %d개)"
+L.DAMAGEESTIMATES_LINE = "감소 효과 적용 전 예상 피해량:"
+L.DAMAGEESTIMATES_PROC = "(발동당)"
+L.DAMAGEESTIMATES_TOTAL = "(합계)"
+L.DAMAGEESTIMATES_FIRST = "(첫 대상 또는 첫 적용)"
+L.DAMAGEESTIMATES_BASE = "(기본 피해만)"
+L.DAMAGEESTIMATES_LIMIT = "(최대)"
 
 -- RareAlert
 L.RAREALERT_TITLE = "희귀 몬스터 알림"

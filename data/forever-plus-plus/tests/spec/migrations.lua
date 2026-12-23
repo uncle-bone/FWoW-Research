@@ -519,3 +519,22 @@ do
     same(db.inventory["Stormforge-Kor"], { name = "Kor", realm = "Stormforge", bank = { [118] = 5 } },
         "2.0.0: one the Profiles page doesn't know keeps its old key until it logs in")
 end
+
+-- 1.10.0 was the one release with Auto Screenshot on by default: it stays on for its players, off
+-- where they or All Modules Off had it off, and off for one who comes from an older release.
+do
+    local db = { version = 9,
+        settings = {},
+        profiles = {
+            chosen = { name = "Chosen", settings = { AutoScreenshot = { enabled = false } } },
+            off = { name = "Off", preset = "off", settings = {} },
+        },
+    }
+    login(db, { version = 9 })
+    eq(read(db, "AutoScreenshot").enabled, true, "2.0.0: Auto Screenshot stays on")
+    eq(db.profiles.chosen.settings.AutoScreenshot.enabled, false, "2.0.0: turned off stays off")
+    eq((db.profiles.off.settings.AutoScreenshot or {}).enabled, nil, "2.0.0: All Modules Off stays off")
+    db = { version = 7, settings = {} }
+    login(db, { version = 7 })
+    eq(read(db, "AutoScreenshot").enabled, false, "2.0.0: it doesn't come on for 1.9.1's players")
+end

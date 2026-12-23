@@ -384,6 +384,51 @@ function Prices.BagItems(options)
     return list, stale
 end
 
+---The bags' gross buyout value at recent prices. Unlike BagItems, this counts even a sale
+---that would pay less than a vendor. Check each stack separately, but look up each price once.
+---Nil without a price source or the game's way to tell which stacks the house takes.
+---@return number|nil copper nil when no stack has a recent price
+---@return number|nil priced stacks included
+---@return number|nil eligible sellable stacks, including those without a recent price
+---@return number|nil oldest time() of the oldest price included
+function Prices.BagValue()
+    local house, locations = _G.C_AuctionHouse, _G.ItemLocation
+    if not (source and house and house.IsSellItemValid and locations and locations.CreateFromBagAndSlot) then
+        return nil
+    end
+    local prices = {}
+    local total, priced, eligible, oldest = 0, 0, 0, nil
+    ns.Bags.Each(function(bag, slot, info)
+        local id = info and info.itemID
+        if not id or info.isBound or info.isLocked then
+            return
+        end
+        local location = locations:CreateFromBagAndSlot(bag, slot)
+        if not location:IsValid() or not house.IsSellItemValid(location, false) then
+            return
+        end
+        eligible = eligible + 1
+        if prices[id] == nil then
+            local price, seenAt = Prices.Auction(id)
+            local now = time()
+            if type(price) == "number" and price > 0 and price < huge and type(seenAt) == "number"
+                and seenAt <= now and now - seenAt <= Prices.POST_AGE then
+                prices[id] = price
+                if not oldest or seenAt < oldest then
+                    oldest = seenAt
+                end
+            else
+                prices[id] = false
+            end
+        end
+        if prices[id] then
+            total = total + prices[id] * (info.stackCount or 1)
+            priced = priced + 1
+        end
+    end, true)
+    return priced > 0 and total or nil, priced, eligible, oldest
+end
+
 ---An item's ID from its name: from the client's item cache, or else among the items with an
 ---auction price. Nil when neither knows it.
 ---@param name string

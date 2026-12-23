@@ -477,7 +477,7 @@ local function checkItems()
         .. text(get("SendMailNameEditBox") ~= nil) .. "; OpenAllMail " .. text(inbox and inbox.OpenAllMail ~= nil)
         .. "; MAILAUTOLOOTTOGGLE " .. join(call("GetModifiedClick", "MAILAUTOLOOTTOGGLE")))
     info("items.mail-names", "surname separator "
-        .. text(get("Constants.CharacterNameSeparatorConsts.CHARACTERNAME_REALMNAME_SEPARATOR"))
+        .. text(get("Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR"))
         .. "; UnitName(player) " .. join(UnitName("player")))
     local count = get("GetInboxNumItems") and GetInboxNumItems() or 0
     if count > 0 then

@@ -30,7 +30,7 @@ L.DUNGEONNAMEPLATES_BATTLEGROUNDS_DESC = "在戰場和競技場中也簡化名�
 
 -- UnitFrames
 L.UNITFRAMES_TITLE = "單位框架"
-L.UNITFRAMES_DESC = "為暴雪的單位框架加入內容：職業顏色、德魯伊法力條、頭像巨龍、隊伍框架文字大小，"
+L.UNITFRAMES_DESC = "為暴雪的單位框架加入內容：職業顏色、德魯伊法力條、加高的生命條、頭像巨龍、隊伍框架文字大小，"
     .. "以及不使用點擊施放的框架。"
 
 -- ClickCastExceptions
@@ -67,6 +67,9 @@ L.DRUIDMANABAR_TEXT_DESC = "像遊戲的「狀態數值」設定在其他條上�
     .. "滑鼠指向時也會顯示。關閉時，這條永遠不顯示文字。"
 L.DRUIDMANABAR_FORM_COLOR = "較淺的藍色"
 L.DRUIDMANABAR_FORM_COLOR_DESC = "以較淺的藍色填滿法力條，讓它不會和上方玩家框架本身的法力條混淆。"
+-- Taller Health Bar
+L.TALLHEALTHBAR_TITLE = "加高生命條"
+L.TALLHEALTHBAR_DESC = "將你的生命條高度加倍，並將你的名字移到生命條上方。"
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "頭像巨龍"
 L.PLAYERPORTRAIT_TITLE = "玩家頭像"
@@ -356,6 +359,10 @@ L.NAMEPLATECOLORS_ELITE = "精英"
 L.NAMEPLATECOLORS_ELITE_DESC = "精英怪物的顏色。地城首領在遊戲中也屬於精英。"
 L.NAMEPLATECOLORS_CASTER = "施法者"
 L.NAMEPLATECOLORS_CASTER_DESC = "不屬於以上類型且有法力的怪物的顏色。有些只進行近戰的怪物也有法力。"
+L.NAMEPLATECOLORS_NEUTRAL = "保留中立怪物的顏色"
+L.NAMEPLATECOLORS_NEUTRAL_DESC = "無論中立怪物屬於哪種類型，都讓其生命條保持遊戲本身的顏色。"
+L.NAMEPLATECOLORS_NAMES = "名字依態度上色"
+L.NAMEPLATECOLORS_NAMES_DESC = "依敵對NPC對你的態度為其名字上色，與滑鼠提示相同：敵對為紅色，中立為黃色。"
 L.NAMEPLATECOLORS_OFF = "無" -- a kind that isn't colored
 L.NAMEPLATECOLORS_LIGHT_BLUE = "淺藍色"
 -- A gray row atop the module
@@ -406,6 +413,23 @@ L.TARGETMARKERS_SCALE_DESC = "圓環相對於遊戲本身大小的比例。"
 L.TARGETMARKERS_CLEAR_ALL = "清除所有世界標記"
 L.TARGETMARKERS_ON_GROUND = "地面上的%s" -- a raid icon's name, with Shift held: a world marker
 L.TARGETMARKERS_SHIFT_HINT = "按住Shift以放置世界標記" -- under the ring, in a group
+
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "傷害估算"
+L.DAMAGEESTIMATES_DESC = "顯示對單一目標的減傷前基礎傷害估算。按完整持續時間計算，不計致命一擊和部分取決於目標的加成。"
+L.DAMAGEESTIMATES_BUILD = "目前遊戲版本不支援傷害估算。法術資料需要 Forever 版本 %s。"
+L.DAMAGEESTIMATES_COLORS = "傷害類型顏色"
+L.DAMAGEESTIMATES_COLORS_DESC = "依傷害類型為數字上色，例如火焰為橘色，自然為綠色。兩種類型混合的傷害保持白色。"
+L.DAMAGEESTIMATES_LEARN = "記錄實際傷害"
+L.DAMAGEESTIMATES_LEARN_DESC = "在野外單人戰鬥中，從傷害統計記錄可單獨確認的命中。無法估算時，顯示上次命中的實際傷害（計入致命一擊與減傷）及樣本數。關閉功能或重新載入介面後清空。"
+L.DAMAGEESTIMATES_CLEAR = "清除命中記錄"
+L.DAMAGEESTIMATES_OBSERVED = "上次實際命中（樣本數 %d）"
+L.DAMAGEESTIMATES_LINE = "減傷前預估傷害："
+L.DAMAGEESTIMATES_PROC = "（每次觸發）"
+L.DAMAGEESTIMATES_TOTAL = "（總計）"
+L.DAMAGEESTIMATES_FIRST = "（首個目標或首次施放）"
+L.DAMAGEESTIMATES_BASE = "（僅基礎傷害）"
+L.DAMAGEESTIMATES_LIMIT = "（上限）"
 
 -- RareAlert
 L.RAREALERT_TITLE = "稀有提示"

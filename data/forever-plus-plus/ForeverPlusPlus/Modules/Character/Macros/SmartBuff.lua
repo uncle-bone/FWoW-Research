@@ -14,6 +14,8 @@
 -- nobody is. A friendly target you chose gets it whatever that says. A friendly target that isn't
 -- a player (an NPC, or anyone's pet) counts as no target, unless Buff NPCs and Pets is on.
 --
+-- Buff on Mouseover adds a first clause for the unit under the mouse, out of combat only. The
+-- Reminder Button keeps the ordinary choice: moving the mouse onto it leaves the unit behind.
 -- The macro is rewritten out of combat whenever the target, an aura, a rank, or the talents
 -- change. In combat it can't be, and auras can't be read either: a new target there gets what the
 -- macro last held, and when that's the wrong buff for them, the buttons show a warning and the
@@ -29,8 +31,8 @@
 -- combat, so it never shows a stale buff there (but for a rage buff, below). With Background on, it sits in a box whose border
 -- is the player frame's thin bronze rim or a tooltip's, as Border, Border Style, and Border Size
 -- say, at Background Opacity (Frames.StyledBox). A right click on it hides the buff it shows, for everyone, for Dismiss For's
--- minutes: it shows the next buff the macro would cast that isn't hidden, while the macro itself
--- still casts what it always would. Only the left button casts (its `*type2` is the no-op "").
+-- minutes. The macro and key also skip hidden items, but keep casting hidden spells.
+-- Only the left button casts (its `*type2` is the no-op "").
 --
 -- With Summon Your Pet on, a Hunter or Warlock whose pet isn't out gets the spell that brings it
 -- back as the macro's fallback, before their own buffs and the group's (SmartBuffPet.lua's rules):
@@ -62,16 +64,14 @@
 -- clicked off, or runs out mid-fight, shows it again. No macro condition reads power or auras, so
 -- a press short of rage gets the game's own error, and a press while it's unseen casts it again.
 --
--- With Elixirs and Stones on, once nobody needs a buff from you, the macro drinks the best elixir
+-- With Sleeping Bag on, once nobody needs a buff from you, the macro unrolls your sleeping bag while
+-- you're leveling without its Well-Rested bonus. With Elixirs and Stones on, after that it drinks the best elixir
 -- in your bags that raises something none of yours does now, then puts the best sharpening stone
 -- or weightstone on a weapon without a temporary buff (a second line, `/use [nocombat] 16`, puts
 -- it on). With Food Buff on, after those it eats the best food in your bags that makes you Well
--- Fed while you aren't, and with Sleeping Bag on, after that it unrolls your sleeping bag while
--- you're leveling without its Well-Rested bonus (SmartBuffItems.lua says when). Each is one
--- `[nocombat] item:ID` clause after the buffs: a buff or elixir is a moment's cast, a stone a few
--- seconds, food 10 seconds sitting that a cast would cut short, and the bag a minute's rest
--- anything else ends, so the shortest goes first and nothing undoes the one before. The Reminder
--- Button shows it too, never in combat.
+-- Fed while you aren't (SmartBuffItems.lua says when). Each is one `[nocombat] item:ID` clause after
+-- the buffs, and none is offered while you eat or rest in the bag, which it would end. The Reminder
+-- Button shows it too, never in combat. SmartBuffFace.lua has what the button's own options add.
 local _, ns = ...
 
 local ipairs, pairs, format, huge = ipairs, pairs, string.format, math.huge
@@ -81,7 +81,7 @@ local UnitClass, UnitLevel, UnitExists, UnitCanAssist = UnitClass, UnitLevel, Un
 local UnitIsDeadOrGhost, UnitIsUnit, InCombatLockdown = UnitIsDeadOrGhost, UnitIsUnit, InCombatLockdown
 local UnitName, CreateFrame, UnitIsPlayer = UnitName, CreateFrame, UnitIsPlayer
 local GetTime, C_Spell = GetTime, C_Spell
-local GetBindingKey, GetBindingText = GetBindingKey, GetBindingText
+local GetBindingText = GetBindingText
 local UnitPowerType, Enum = UnitPowerType, Enum
 local IsInGroup, IsInRaid, GetNumGroupMembers = IsInGroup, IsInRaid, GetNumGroupMembers
 local UnitIsConnected, UnitIsVisible = UnitIsConnected, UnitIsVisible
@@ -103,7 +103,9 @@ local module = macros:NewPart({
     section = L.MACROS_SMARTBUFF,
 }, {
     smartBuff = true,
+    smartBuffKeyOnly = false,
     smartBuffRecast = 50, -- percent of a buff's full length left below which it counts as missing
+    smartBuffMouseover = false, -- follow the game's mouseover setting on a macro key press
     smartBuffNPCs = false, -- a targeted NPC or pet is buffed, not skipped
     smartBuffTanks = "tanksOrYou", -- who gets a buff only worth casting on a tank (Thorns)
     smartBuffPet = false, --a Hunter's or Warlock's missing pet is brought back first
@@ -121,6 +123,11 @@ local module = macros:NewPart({
     smartBuffWideMin = 3, -- how many
     smartBuffReminder = false, -- a button showing what the macro casts next
     smartBuffReminderWhen = "always", -- or "group" / "solo": when the button may show
+    smartBuffHideMoving = false, -- hidden while you move with an item on it
+    smartBuffHideResting = false, -- in cities and inns
+    smartBuffHideMounted = false, -- mounted, on a flight, or in a vehicle
+    smartBuffFeedback = false, -- its cooldown, and a pressed look
+    smartBuffTextWidth = 210, -- px its text is cut off at; 210 (Face.FULL) never
     smartBuffBackground = true, -- the button in a tooltip's box
     smartBuffBorder = true, -- that box's thin border
     smartBuffBorderStyle = "hud", -- the player frame's bronze rim, or "tooltip"
@@ -142,6 +149,8 @@ local DISMISS_RELOAD = 31 -- Dismiss For's last step: hidden until the reload, n
 local function playersText(value)
     return format(ns.Text.Plural(L.MACROS_SMARTBUFF_WIDE_MIN_FORMAT, value), value)
 end
+
+local givesOthers -- also used by the macro, below
 
 -- Whether your class has a buff only worth casting on a tank, so Tank Buffs means something.
 local function hasTankBuffs()
@@ -195,10 +204,19 @@ macros.perCharacter.smartBuffPetState = true
 
 module:AddOptions({
     {
+        key = "smartBuffKeyOnly", name = L.MACROS_SMARTBUFF_KEY_ONLY,
+        description = L.MACROS_SMARTBUFF_KEY_ONLY_DESC, prepare = true, added = "2.0.0",
+    },
+    {
         key = "smartBuffRecast", name = L.MACROS_SMARTBUFF_RECAST,
         description = L.MACROS_SMARTBUFF_RECAST_DESC,
         min = 0, max = 90, step = 5,
         format = function(value) return L.MACROS_SMARTBUFF_RECAST_FORMAT:format(value) end,
+    },
+    {
+        key = "smartBuffMouseover", name = L.MACROS_SMARTBUFF_MOUSEOVER,
+        description = L.MACROS_SMARTBUFF_MOUSEOVER_DESC, added = "2.0.0",
+        available = function() return givesOthers() end, needs = L.SETTINGS_NEEDS_CLASS,
     },
     {
         key = "smartBuffNPCs", name = L.MACROS_SMARTBUFF_NPCS,
@@ -225,7 +243,7 @@ module:AddOptions({
         description = L.MACROS_SMARTBUFF_COMBAT_DESC, available = hasCombatBuffs, needs = L.SETTINGS_NEEDS_CLASS,
         added = "2.0.0",
     },
-    -- After the buffs, in the order the macro uses them: elixirs and stones, food, the sleeping bag.
+    -- After the buffs: the macro uses the sleeping bag first, then elixirs and stones, then food.
     {
         key = "smartBuffElixirs", name = L.MACROS_SMARTBUFF_ELIXIRS,
         description = L.MACROS_SMARTBUFF_ELIXIRS_DESC, added = "2.0.0",
@@ -281,6 +299,26 @@ module:AddOptions({
         },
     },
     {
+        key = "smartBuffHideMoving", name = L.MACROS_SMARTBUFF_HIDE_MOVING,
+        description = L.MACROS_SMARTBUFF_HIDE_MOVING_DESC, requires = "smartBuffReminder",
+        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+    },
+    {
+        key = "smartBuffHideResting", name = L.MACROS_SMARTBUFF_HIDE_RESTING,
+        description = L.MACROS_SMARTBUFF_HIDE_RESTING_DESC, requires = "smartBuffReminder",
+        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+    },
+    {
+        key = "smartBuffHideMounted", name = L.MACROS_SMARTBUFF_HIDE_MOUNTED,
+        description = L.MACROS_SMARTBUFF_HIDE_MOUNTED_DESC, requires = "smartBuffReminder",
+        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+    },
+    {
+        key = "smartBuffFeedback", name = L.MACROS_SMARTBUFF_FEEDBACK,
+        description = L.MACROS_SMARTBUFF_FEEDBACK_DESC, requires = "smartBuffReminder",
+        section = L.MACROS_SMARTBUFF_REMINDER, added = "2.0.0",
+    },
+    {
         key = "smartBuffKey", name = L.MACROS_SMARTBUFF_KEY,
         description = L.MACROS_SMARTBUFF_KEY_DESC, requires = "smartBuffReminder",
         section = L.MACROS_SMARTBUFF_REMINDER, added = "1.10.0",
@@ -298,6 +336,15 @@ module:AddOptions({
     -- The Reminder Button's frame, last under its own Frame header: its scale (Edit Mode's
     -- slider too), its icon's look, and its box.
     ns.EditMode.ScaleOption("smartBuffScale", { requires = "smartBuffReminder", section = L.EDITMODE_SECTION }),
+    {
+        key = "smartBuffTextWidth", name = L.MACROS_SMARTBUFF_TEXT_WIDTH,
+        description = L.MACROS_SMARTBUFF_TEXT_WIDTH_DESC, requires = "smartBuffReminder",
+        min = 60, max = internal.Face.FULL, step = 10, section = L.EDITMODE_SECTION, added = "2.0.0",
+        format = function(width)
+            return width >= internal.Face.FULL and L.MACROS_SMARTBUFF_TEXT_WIDTH_FULL
+                or format(L.ICONMARK_PIXELS, width)
+        end,
+    },
     ns.Fonts.TextOptions("smartBuff", {
         requires = "smartBuffReminder", section = L.EDITMODE_SECTION, added = "2.0.0",
     }),
@@ -321,6 +368,27 @@ module:AddOptions({
 
 local NAME = L.MACROS_SMARTBUFF_MACRO -- the macro's name, at most 16 letters
 local BUTTON_NAME = "ForeverPlusPlusSmartBuffButton" -- a global name, since /click needs one
+
+-- What 1.0.0 to 1.10.0 wrote: a click on our button, then at most one /cast on the target, you, or
+-- a group member (their body function).
+do
+    local CLICK = "\n/click " .. BUTTON_NAME
+    local CAST = "[^%[%];\n]+"
+    internal.Shipped(NAME, function(text)
+        if text:match("^#showtooltip" .. CLICK .. "$") or text:match("^#showtooltip " .. CAST .. CLICK .. "$") then
+            return true
+        end
+        local cast = text:match("^#showtooltip" .. CLICK .. "\n/cast ([^\n]+)$")
+        if not cast then
+            return false
+        end
+        local rest = cast:match("^%[@target,help,nodead%] " .. CAST .. "$") and ""
+            or cast:match("^%[@target,help,nodead%] " .. CAST .. "; (.+)$") or cast
+        local unit = rest:match("^%[@(%a+%d*)%] " .. CAST .. "$")
+        return rest == "" or unit == "player" or unit ~= nil and unit:match("^party%d$") ~= nil
+            or unit ~= nil and unit:match("^raid%d%d?$") ~= nil
+    end)
+end
 local DELAY = 0.1 -- seconds to wait for a burst of changes to settle
 local GROUP_DELAY = 0.5 -- the same for the group's auras, which a raid changes often
 local RANGE_RECHECK = 2 -- seconds between looks at who in the group is in range, out of combat
@@ -370,6 +438,44 @@ local incomplete = false
 -- or false, selfUnit = whom the fallback buffs }.
 local written
 local lastBody -- the text refresh last wrote, so our own edit's UPDATE_MACROS is let pass
+
+do
+    local KEY_BUTTON = "ForeverPlusPlusSmartBuffKeyButton"
+    local BINDING = "CLICK " .. KEY_BUTTON .. ":LeftButton"
+    _G["BINDING_NAME_" .. BINDING] = L.MACROS_SMARTBUFF
+    internal.buffBinding = BINDING
+    local keyButton
+
+    -- Key Only keeps the same /click feedback, conditional /cast and weapon /use in memory.
+    -- Forever's SecureActionButton_OnClick picks one edge according to ActionButtonUseKeyDown.
+    -- Only refresh calls this, out of combat. Never touch a saved macro in this mode.
+    ---@param text string
+    ---@return boolean
+    function internal.WriteBuff(text)
+        if not module.db.smartBuffKeyOnly then
+            return internal.Write(NAME, text)
+        end
+        if not keyButton then
+            keyButton = CreateFrame("Button", KEY_BUTTON, UIParent, "SecureActionButtonTemplate")
+            keyButton:Hide() -- like Quick Disenchant, only the binding clicks it
+            keyButton:RegisterForClicks("AnyUp", "AnyDown")
+            keyButton:SetAttribute("type", "macro")
+        end
+        if lastBody ~= text then
+            keyButton:SetAttribute("macrotext", text)
+        end
+        return true
+    end
+
+    -- Run even when the part has stopped listening for events. A later profile may already
+    -- have armed the key again by the time combat ends.
+    function internal.ClearBuffKey()
+        if keyButton and not (module.enabled and module.db.smartBuffKeyOnly) then
+            keyButton:SetAttribute("macrotext", nil)
+        end
+    end
+end
+
 local checkTimer = Frames.Timer(module)
 local rangeTimer = Frames.Timer(module)
 local button -- ours, clicked by the macro (explain)
@@ -416,9 +522,10 @@ local function spellName(entry)
     return nameOf(entry.id)
 end
 
--- Whether the class has buffs for others, so the macro aims at a friendly target at all.
-local function givesOthers()
-    for _, entry in ipairs(BUFFS[playerClass] or {}) do
+-- Whether the class has buffs for others. Settings can ask before the module has been enabled.
+function givesOthers()
+    local class = playerClass or classOf("player")
+    for _, entry in ipairs(BUFFS[class] or {}) do
         if entry.who ~= "self" then
             return true
         end
@@ -522,7 +629,7 @@ end
 -- group the macro buffs by itself: a friendly target is the player's own choice, and gets it as it
 -- always has.
 local function forUnit(entry, unit, isSelf)
-    if not entry.tanks or unit == "target" then
+    if not entry.tanks or unit == "target" or unit == "mouseover" then
         return true
     end
     return internal.TankBuffFor(module.db.smartBuffTanks, isSelf, isTank(isSelf and "player" or unit),
@@ -661,6 +768,7 @@ local function pick(unit, isSelf, auras, trace, skip)
             end
         end
     end
+    soonest = min(soonest, internal.HoldGroups(full, playerClass, auras, nameOf) or huge)
     -- The buffs that suit them first. Nothing that suits them: a buff they may not use, but never
     -- one that would replace one of yours (a full group), and never a mana buff for someone
     -- without mana. A caster with Wisdom from another Paladin gets your Might; a Rogue never gets
@@ -814,11 +922,11 @@ end
 
 -- The target's buff as its group version, when the target is in the group and enough of those it
 -- would reach are missing it.
-local function wideForTarget(entry, members, wideFor)
+local function wideForTarget(unit, entry, members, wideFor)
     for index, member in ipairs(members) do
         if wideFor[index] and member.entry == entry and member.unit ~= "player"
-            and isTrue(UnitIsUnit("target", member.unit)) then
-            return wideCast(entry, "target")
+            and isTrue(UnitIsUnit(unit, member.unit)) then
+            return wideCast(entry, unit)
         end
     end
     return nil
@@ -979,8 +1087,8 @@ end
 -- the weapon, which a second line, `/use [nocombat] <slot>`, answers; with a target clause it
 -- waits, since that line would use the weapon itself after a buff on the target. Each press clicks
 -- our button first, which says on screen why it can't buff them.
-local function body(target, fallback, item, combat)
-    local clauses = {}
+local function body(target, fallback, item, combat, mouseover)
+    local clauses = { mouseover }
     if target then
         clauses[#clauses + 1] = format("[@target,help,nodead] %s", target)
     end
@@ -988,7 +1096,7 @@ local function body(target, fallback, item, combat)
     if fallback then
         clauses[#clauses + 1] = format("[@%s] %s", fallback.unit, fallback.cast)
     else
-        if item and not (item.slot and target) then
+        if item and not (item.slot and (target or mouseover)) then
             clauses[#clauses + 1] = format("[nocombat] item:%d", item.item)
             slot = item.slot
         end
@@ -1005,13 +1113,26 @@ local function body(target, fallback, item, combat)
     local tooltip = (#clauses == 1 and combat and not fallback and not item)
         and format("#showtooltip %s", combat.name) or "#showtooltip"
     local use = slot and format("\n/use [nocombat] %d", slot) or ""
-    return format("%s%s\n/cast %s%s", tooltip, click, concat(clauses, "; "), use)
+    local text = format("%s%s\n/cast %s%s", tooltip, click, concat(clauses, "; "), use)
+    -- MacroFrameText allows 255 letters. Keep the casts ahead of the optional error message.
+    if mouseover and strlenutf8(text) > 255 then
+        text = format("%s\n/cast %s%s", tooltip, concat(clauses, "; "), use)
+        if strlenutf8(text) > 255 then
+            return body(target, fallback, item, combat)
+        end
+    end
+    return text, mouseover
 end
 
 -- Says on screen why the macro can't buff your target (or you), when it's pressed.
 local function explain()
     if not module.enabled then
         return
+    end
+    internal.Face.Flash()
+    if written and written.mouseover and not inFight()
+        and ns.IsText(SecureCmdOptionParse(written.mouseover), true) then
+        return -- the first clause wins, whatever the selected target already has
     end
     local own = written and written.self
     -- The fallback buffs someone in your group, not you: the messages say so.
@@ -1104,14 +1225,17 @@ local function unitText(unit)
     return color and ns.Colors.Text(color, name) or name
 end
 
--- The key that casts it, for the icon's corner: that of the action button holding the Smart Buff
--- macro, else one bound to a click on the macro's own button. As on action buttons: the game's
--- abbreviated text, or in short while Short Keybinds is on. Empty with none, or Key Label off.
+-- Show only the key for the active mode. The macro's /click button only gives feedback.
 local function keyText()
     if not module.db.smartBuffKey then
         return ""
     end
-    local key = ns.ActionButtons.MacroKey(NAME) or GetBindingKey("CLICK " .. BUTTON_NAME .. ":LeftButton")
+    local key
+    if module.db.smartBuffKeyOnly then
+        key = GetBindingKey(internal.buffBinding)
+    else
+        key = internal.Managed(NAME) and ns.ActionButtons.MacroKey(NAME)
+    end
     if not key then
         return ""
     end
@@ -1143,7 +1267,6 @@ local function drawContent(frame, choice)
         icon = C_Spell.GetSpellTexture and C_Spell.GetSpellTexture(choice.id)
     end
     face.icon:SetTexture(readable(icon) and icon or SAMPLE_ICON)
-    face.who:SetText(choice and unitText(choice.unit) or L.MACROS_SMARTBUFF_YOU)
     local what
     if choice and choice.item then
         -- While the game hasn't loaded the item: the option that chose it.
@@ -1152,9 +1275,11 @@ local function drawContent(frame, choice)
     else
         what = choice and nameOf(choice.id) or L.MACROS_SMARTBUFF
     end
-    face.spell:SetText(what)
     face.key:SetText(keyText())
-    return max(face.who:GetStringWidth(), face.spell:GetStringWidth())
+    internal.Face.DrawCooldown(frame, module.db.smartBuffFeedback, choice)
+    local most = module.db.smartBuffTextWidth
+    return max(internal.Face.SetText(face.who, choice and unitText(choice.unit) or L.MACROS_SMARTBUFF_YOU, most),
+        internal.Face.SetText(face.spell, what, most))
 end
 
 -- The button's look, as its options say: the text's, the icon's, and with Background on, the
@@ -1255,6 +1380,7 @@ local function buildReminder()
     dressReminder(reminder)
     reminder:SetScript("OnEnter", onReminderEnter)
     reminder:SetScript("OnLeave", onReminderLeave)
+    internal.Face.Watch(reminder, module)
     reminder:Hide()
 end
 
@@ -1288,6 +1414,10 @@ function dressReminder(reminder)
     face.spell = face:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     face.spell:SetPoint("BOTTOMLEFT", face.icon, "BOTTOMRIGHT", GAP, 2)
     face.spell:SetTextColor(unpack(ns.Colors.GRAY))
+    for _, text in ipairs({ face.who, face.spell }) do -- cut off at Text Width
+        text:SetJustifyH("LEFT")
+        text:SetWordWrap(false)
+    end
 end
 
 -- Smart Buff's preview, in its band: its Reminder Button, with what it would cast or use now, or
@@ -1334,6 +1464,9 @@ local function syncReminder()
         end
         local on = reminderOn()
         local choice = on and shown or nil
+        if choice and not editing and internal.Face.Held(module.db, choice) then
+            choice = nil
+        end
         local fight = on and fightShown or nil
         local clauses = {}
         if fight then
@@ -1352,6 +1485,7 @@ local function syncReminder()
         reminder:SetAttribute("macrotext", text)
         drawLook(reminder)
         setFaceAlpha(reminder, 1)
+        internal.Face.DrawCooldown(reminder, module.db.smartBuffFeedback, nil, true) -- made here, out of combat
         local width = fight and drawContent(reminder, fight) or 0
         width = max(width, drawContent(reminder, choice))
         fitWidth(reminder, width)
@@ -1359,6 +1493,45 @@ local function syncReminder()
         drive(on and (editing or choice ~= nil and wanted), not editing and fight ~= nil and wanted)
         reminder:SetShown(on and (editing or wanted and (choice ~= nil or fight ~= nil)))
     end)
+end
+
+-- What the button's own options follow: moving, rest areas, mounts, and cooldowns. Out of combat only
+-- but the cooldown: once combat ends, onCombatEnd looks again.
+do
+    local settle = Frames.Timer(module)
+    local function look()
+        if reminder and not inFight() then
+            syncReminder()
+        end
+    end
+    module:OnWhile("smartBuffHideMoving", {
+        PLAYER_STARTED_MOVING = function()
+            settle:Cancel()
+            internal.Face.SeeMoving(true)
+            look()
+        end,
+        -- A moment later, so a short stop doesn't flash the button.
+        PLAYER_STOPPED_MOVING = function()
+            settle:Start(0.5, function()
+                internal.Face.SeeMoving(false)
+                look()
+            end)
+        end,
+    })
+    module:OnWhile("smartBuffHideResting", { PLAYER_UPDATE_RESTING = look })
+    module:OnWhile("smartBuffHideMounted", {
+        PLAYER_MOUNT_DISPLAY_CHANGED = look,
+        PLAYER_CONTROL_LOST = look, -- a flight takes off, and lands
+        PLAYER_CONTROL_GAINED = look,
+        UNIT_ENTERED_VEHICLE = look,
+        UNIT_EXITED_VEHICLE = look,
+    })
+    local function cooldown()
+        if reminder then
+            internal.Face.DrawCooldown(reminder, true, inFight() and fightShown or not inFight() and shown or nil)
+        end
+    end
+    module:OnWhile("smartBuffFeedback", { SPELL_UPDATE_COOLDOWN = cooldown, BAG_UPDATE_COOLDOWN = cooldown })
 end
 
 -- Text Style's change restyles the button's text, and its width follows (out of combat).
@@ -1442,7 +1615,9 @@ local function checkInCombat()
     if not state and not written.target and not written.self and not written.combat then
         state = "none"
     end
-    internal.Mark(NAME, state)
+    if not module.db.smartBuffKeyOnly then
+        internal.Mark(NAME, state)
+    end
 end
 
 -- In combat: the rage buff on the Reminder Button --------------------------------------------------
@@ -1570,8 +1745,9 @@ end
 -- out of combat (a buff for others, an elixir, food, the bag) never shows here.
 local function onCombatStart()
     fightState.on = true
-    if written and written.combat and not written.target and not written.self then
-        internal.Mark(NAME, nil)
+    if not module.db.smartBuffKeyOnly and written and not written.target and not written.self
+        and (written.combat or written.mouseover) then
+        internal.Mark(NAME, not written.combat and "none" or nil)
     end
     if fightShown then
         fightState.read(fightShown, GetTime())
@@ -1587,12 +1763,56 @@ local function onCombatStart()
     end
 end
 
+-- Forever 71346: SecureButton_GetModifiedUnit checks this CVar and modified click on an action
+-- button. Our /cast names units explicitly, so give the mouseover its own spell and rank. Leave
+-- the modifier test to the macro at the instant of the press, even on a quick key chord.
+local mouse = { leave = Frames.Timer(module) }
+
+function mouse.buff(members, wideFor)
+    local unit = "mouseover"
+    if not (module.db.smartBuffMouseover and givesOthers() and GetCVarBool("enableMouseoverCast")
+        and isTrue(UnitExists(unit)) and isTrue(UnitIsFriend("player", unit))
+        and isTrue(UnitCanAssist("player", unit)) and not ns.IsTrueOrSecret(UnitIsDeadOrGhost(unit))
+        and not ns.IsTrueOrSecret(UnitIsUnit(unit, "player"))
+        and internal.BuffsTarget(isPlayer(unit), module.db.smartBuffNPCs)) then
+        return
+    end
+    local key = GetModifiedClick("MOUSEOVERCAST")
+    if key ~= "NONE" and key ~= "ALT" and key ~= "CTRL" and key ~= "SHIFT" then
+        return
+    end
+    local auras = aurasOf(unit)
+    if not auras then
+        return
+    end
+    local cast, soon, _, entry = pick(unit, false, auras)
+    if not cast then
+        return nil, soon
+    end
+    local wide = members and wideForTarget(unit, entry, members, wideFor)
+    local mod = key == "NONE" and "" or ",mod:" .. key:lower()
+    return format("[nocombat,@mouseover,help,nodead%s] %s", mod, wide and wide.cast or cast), soon
+end
+
+-- Leaving a unit need not fire UPDATE_MOUSEOVER_UNIT. The condition stops matching at once.
+-- Check only while the clause is present, to clear it and restore a waiting weapon stone.
+function mouse.checkLeave()
+    if inFight() or not (written and written.mouseover) then
+        return
+    end
+    if isTrue(UnitExists("mouseover")) then
+        mouse.leave:Start(DELAY, mouse.checkLeave)
+    else
+        refresh()
+    end
+end
+
 -- What a press casts, as { cast, unit, id, buff }: the target's buff (or nil) and the fallback's
 -- (your missing pet, else yours, or with Buff Your Group the group's), the target's single cast,
--- when the soonest buff runs low, and with no fallback, food or the sleeping bag to use out of
--- combat ({ item, unit, id, buff }, itemChoice's). `skip` as pick's, for the Reminder Button's
--- hidden buffs.
-local function choose(skip)
+-- when the soonest buff runs low, and with no fallback, an item to use out of combat.
+-- Both actions skip dismissed items. Only the reminder skips dismissed spells.
+local function choose(hidden, forReminder)
+    local skip = forReminder and hidden or nil
     local target, soonTarget, targetEntry = nil, huge, nil
     if givesOthers() and friendlyTarget() then
         local _
@@ -1604,27 +1824,32 @@ local function choose(skip)
     local targetChoice = target
         and { cast = target, unit = "target", id = targetEntry.id, buff = targetEntry.id } or nil
     local soonGroup = huge
+    local members, wideFor
     if buffsGroup() then
-        local members, wideFor
         fallback, soonGroup, members, wideFor = planGroup(own, ownEntry, skip)
-        targetChoice = target and wideForTarget(targetEntry, members, wideFor) or targetChoice
+        targetChoice = target and wideForTarget("target", targetEntry, members, wideFor) or targetChoice
     end
     -- A missing pet comes before your buffs and the group's: a friendly target still goes first.
     fallback = petChoice(skip) or fallback
-    -- Food and the bag come after every buff: the macro reaches them only with no fallback.
+    -- Items come after every buff: the macro reaches them only with no fallback.
     local item, soonItem
     if not fallback then
-        item, soonItem = internal.ItemChoice(module.db, skip) -- SmartBuffItems.lua's
+        item, soonItem = internal.ItemChoice(module.db, hidden) -- SmartBuffItems.lua's
     end
-    return targetChoice, fallback, target, min(soonTarget or huge, soonOwn or huge, soonGroup, soonItem or huge),
-        item
+    local mouseover, soonMouse
+    if not forReminder then
+        mouseover, soonMouse = mouse.buff(members, wideFor)
+    end
+    return targetChoice, fallback, target,
+        min(soonTarget or huge, soonOwn or huge, soonGroup, soonItem or huge, soonMouse or huge),
+        item, mouseover
 end
 
 function refresh(targetChanged)
     if not module.enabled or not playerClass then
         return
     end
-    if InCombatLockdown() then
+    if inFight() then
         if targetChanged then
             checkInCombat()
         end
@@ -1638,27 +1863,31 @@ function refresh(targetChanged)
         ranks, complete = Spellbook.Ranks()
         incomplete = not complete
     end
-    local targetChoice, fallback, target, soonest, item = choose(nil)
+    local hidden = reminder and hiddenBuffs()
+    local targetChoice, fallback, target, soonest, item, mouseover = choose(hidden)
     if buffsGroup() then
         rangeTimer:Start(RANGE_RECHECK, function() refresh() end)
     else
         rangeTimer:Cancel()
     end
     local combat = not fallback and combatChoice() or nil
-    local text = body(targetChoice and targetChoice.cast, fallback, item, combat)
-    if internal.Write(NAME, text) then
+    local text, first = body(targetChoice and targetChoice.cast, fallback, item, combat, mouseover)
+    if internal.WriteBuff(text) then
         lastBody = text
         written = { target = target or false, self = fallback and fallback.cast or false,
             selfUnit = fallback and fallback.unit, combat = combat and combat.cast or false,
-            item = item and item.item or false }
-        internal.Mark(NAME, not (target or fallback or item) and "none" or nil)
+            item = item and item.item or false, mouseover = first }
+        if first then
+            mouse.leave:Start(DELAY, mouse.checkLeave)
+        end
+        if not module.db.smartBuffKeyOnly then
+            internal.Mark(NAME, not (target or fallback or item or first) and "none" or nil)
+        end
     end
-    -- The Reminder Button: the same, unless a right click hid that buff. Then the next one the
-    -- macro would cast with every hidden buff left out, which the button's own macro casts.
+    -- The Reminder Button ignores mouseover and can advance past a spell the macro still casts.
     shown = targetChoice or fallback or item
-    local hidden = reminder and shown and hiddenBuffs()
-    if hidden and hidden[shown.buff] then
-        local hiddenTarget, hiddenFallback, _, soonHidden, hiddenItem = choose(hidden)
+    if hidden and shown and hidden[shown.buff] then
+        local hiddenTarget, hiddenFallback, _, soonHidden, hiddenItem = choose(hidden, true)
         shown = hiddenTarget or hiddenFallback or hiddenItem
         soonest = min(soonest, soonHidden)
     end
@@ -1736,9 +1965,9 @@ local keyChanged = Frames.Coalesce(function()
     end
 end, 0.2, module)
 
--- Deleted or edited by hand: made again. Our own EditMacro fires this too, and needs nothing.
+-- Recheck ownership after external edits. Our own EditMacro needs no refresh.
 local function onMacros()
-    if not (lastBody and internal.Holds(NAME, lastBody)) then
+    if not module.db.smartBuffKeyOnly and not (lastBody and internal.Holds(NAME, lastBody)) then
         queue()
     end
 end
@@ -1751,7 +1980,35 @@ local function onTarget()
     end
 end
 
-local AURA_UNITS = { "player", "target" }
+-- A new unit needs its own rank before the next key press.
+do
+    local function changed()
+        if not inFight() and givesOthers() and (GetCVarBool("enableMouseoverCast")
+            or written and written.mouseover) then
+            refresh()
+        end
+    end
+    module:OnWhile("smartBuffMouseover", {
+        UPDATE_MOUSEOVER_UNIT = changed,
+        UPDATE_BINDINGS = changed,
+        CVAR_UPDATE = function(_, name)
+            if name == "enableMouseoverCast" then
+                changed()
+            end
+        end,
+        UNIT_AURA = function(_, unit)
+            if ns.IsText(unit) and unit == "mouseover" and not inFight()
+                and GetCVarBool("enableMouseoverCast") then
+                queue()
+            end
+        end,
+        UNIT_SPELLCAST_SUCCEEDED = function(_, unit)
+            if written and written.mouseover and ns.IsText(unit) and unit == "player" and not inFight() then
+                queue()
+            end
+        end,
+    })
+end
 
 -- In combat your own auras also tell whether the rage buff on the Reminder Button is still up.
 local function onAura(_, unit, info)
@@ -1940,9 +2197,9 @@ function module:OnEnable()
     if not (Spellbook.Available() and C_Spell.GetSpellName) then
         return
     end
-    -- Now, not once it's written: turned off and on in combat, the delete waiting for combat to end
-    -- would otherwise empty the macro's action bar slots.
-    internal.Want(NAME)
+    if not module.db.smartBuffKeyOnly then
+        internal.Want(NAME)
+    end
     playerClass = classOf("player")
     ranks, written, lastBody = nil, nil, nil
     internal.SeeLevel(nil)
@@ -1952,9 +2209,11 @@ function module:OnEnable()
         button = CreateFrame("Button", BUTTON_NAME)
         button:SetScript("OnClick", explain)
     end
+    internal.Face.SeeMoving()
     self:On("PLAYER_TARGET_CHANGED", onTarget)
-    self:OnUnit("UNIT_AURA", AURA_UNITS, onAura)
-    self:OnUnit("UNIT_LEVEL", AURA_UNITS, onAura)
+    local units = { "player", "target" }
+    self:OnUnit("UNIT_AURA", units, onAura)
+    self:OnUnit("UNIT_LEVEL", units, onAura)
     self:On("SPELLS_CHANGED", onSpells)
     self:On("LEARNED_SPELL_IN_SKILL_LINE", onSpells)
     self:On("PLAYER_LEVEL_UP", onLevel)
@@ -1988,20 +2247,36 @@ function module:OnDisable()
     written, ranks, lastBody, shown, fightShown = nil, nil, nil, nil, nil
     fightState.on = false
     forgetHidden()
-    internal.Delete(NAME)
+    internal.Release(NAME)
+    ns.AfterCombat(internal.ClearBuffKey)
     wantReminder()
 end
 
 function module:OnOptionChanged(key)
-    if key == "smartBuffReminder" then
+    if key == "smartBuffKeyOnly" then
+        lastBody, written = nil, nil
+        if module.db.smartBuffKeyOnly then
+            -- Cancel pending pickup and adoption as well as action bar feedback.
+            internal.Release(NAME)
+        else
+            internal.Want(NAME)
+        end
+        ns.AfterCombat(internal.ClearBuffKey)
+        queue()
+    elseif key == "smartBuffReminder" then
         forgetHidden()
         wantReminder()
         queue()
     elseif key == "smartBuffBackground" or key == "smartBuffBorder" or key == "smartBuffOpacity"
         or key == "smartBuffBorderStyle" or key == "smartBuffBorderSize"
         or key == "smartBuffKey" or key == "smartBuffReminderWhen"
+        or key == "smartBuffHideMoving" or key == "smartBuffHideResting" or key == "smartBuffHideMounted"
+        or key == "smartBuffFeedback" or key == "smartBuffTextWidth"
         or key == "smartBuffIconStyle" or key == "smartBuffGlow"
         or key == "smartBuffOutline" or key == "smartBuffSmooth" then
+        if key == "smartBuffHideMoving" then
+            internal.Face.SeeMoving() -- its events weren't heard while it was off
+        end
         if reminder then
             syncReminder()
         end
@@ -2010,7 +2285,8 @@ function module:OnOptionChanged(key)
         if reminder then
             placeReminder()
         end
-    elseif key == "smartBuffRecast" or key == "smartBuffGroup" or key == "smartBuffWide"
+    elseif key == "smartBuffMouseover" or key == "smartBuffRecast"
+        or key == "smartBuffGroup" or key == "smartBuffWide"
         or key == "smartBuffWideMin" or key == "smartBuffTanks" or key == "smartBuffNPCs"
         or key == "smartBuffPet" or key == "smartBuffCombat" or key == "smartBuffElixirs" or key == "smartBuffFood"
         or key == "smartBuffFoodLeveling" or key == "smartBuffBag" or key == "smartBuffBagStacks" then
@@ -2086,7 +2362,11 @@ end, "Macros")
 macros.actions[#macros.actions + 1] = {
     name = L.MACROS_SMARTBUFF_PICKUP, button = L.MACROS_PICKUP_BUTTON,
     description = L.MACROS_SMARTBUFF_PICKUP_DESC, section = module.section, -- atop the part's rows
+    shown = function(db) return not db.smartBuffKeyOnly end,
     fn = function()
+        if module.db.smartBuffKeyOnly then
+            return
+        end
         internal.Pickup(NAME, function()
             ranks = nil
             refresh()

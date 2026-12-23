@@ -9,7 +9,8 @@
 -- go too. Time to Arrive adds the time left after the distance,
 -- from how fast the distance is closing (Lib/Arrival). Text after /way's coordinates is the pin's
 -- note, shown under the arrow, and /way share puts the pin's link in the chat box.
--- Show As Marker in the World swaps the arrow for a marker over the spot itself, where the game
+-- On 1.60.2 only the screen arrow is available. Blizzard controls its own marker.
+-- On earlier clients Show As Marker in the World swaps the arrow for a marker over the spot itself, where the game
 -- puts its own navigation marker (C_Navigation), sized by Marker Size, with the same lines under
 -- it; it follows what the game tracks, and the game's own marker is made see-through meanwhile.
 -- Show As Arrow and Marker shows the two together: the arrow as it always shows, with the lines,
@@ -30,10 +31,11 @@ local sqrt, atan2, ipairs, type = math.sqrt, math.atan2, ipairs, type
 local tconcat = table.concat
 local CreateFrame, UIParent, WorldFrame, C_Map, C_QuestLog = CreateFrame, UIParent, WorldFrame, C_Map, C_QuestLog
 local GetPlayerFacing, GetTime, UnitIsGhost = GetPlayerFacing, GetTime, UnitIsGhost
-local C_Timer, C_Navigation, C_SuperTrack = C_Timer, C_Navigation, C_SuperTrack
+local C_Timer, C_SuperTrack = C_Timer, C_SuperTrack
 
 local L = ns.L
 local WorldMap = ns.WorldMap
+local C_Navigation = not WorldMap.RESTRICTED_NAVIGATION and C_Navigation
 
 local module = ns.NewModule("Waypoints", L.WAYPOINTS_DESC, {
     enabled = true,
@@ -81,14 +83,20 @@ local function canMarker()
         and C_Navigation.WasClampedToScreen and C_Navigation.HasValidScreenPosition and true or false
 end
 
+-- Keep the saved style for clients that support it. The tracker and preview use the same
+-- effective style as the live arrow.
+local function displayStyle(db)
+    return canMarker() and db and db.style or "arrow"
+end
+
 -- Whether the arrow is on and shown as the marker in the world, in the arrow's place.
 local function worldStyle()
-    return module.db.arrow and module.db.style == "world" and canMarker()
+    return module.db.arrow and displayStyle(module.db) == "world"
 end
 
 -- Whether the arrow is on and shown as the arrow and the marker together.
 local function bothStyle()
-    return module.db.arrow and module.db.style == "both" and canMarker()
+    return module.db.arrow and displayStyle(module.db) == "both"
 end
 
 -- Whether the marker in the world is in use, alone or with the arrow.
@@ -111,8 +119,7 @@ module.options = ns.Options({
     { key = "arrow", name = L.WAYPOINTS_ARROW, description = L.WAYPOINTS_ARROW_DESC },
     -- Whether the way is shown by the arrow, a marker in the world, or both, and the marker's size.
     { key = "style", name = L.WAYPOINTS_STYLE, description = L.WAYPOINTS_STYLE_DESC,
-        requires = "arrow", section = L.WAYPOINTS_SECTION_MARKER, added = "1.10.0", available = canMarker,
-        needs = L.SETTINGS_NEEDS_CLIENT,
+        requires = "arrow", section = L.WAYPOINTS_SECTION_MARKER, added = "1.10.0", shown = canMarker,
         choices = {
             { "arrow", L.WAYPOINTS_STYLE_ARROW },
             { "world", L.WAYPOINTS_STYLE_WORLD },
@@ -121,7 +128,7 @@ module.options = ns.Options({
     ns.Frames.ScaleOption("markerScale", {
         name = L.WAYPOINTS_MARKER_SIZE, description = L.WAYPOINTS_MARKER_SIZE_DESC, requires = "arrow",
         section = L.WAYPOINTS_SECTION_MARKER, added = "1.10.0",
-        shown = function(db) return db.style ~= "arrow" end }),
+        shown = function(db) return displayStyle(db) ~= "arrow" end }),
     -- These steer the arrow, which also shows in the marker's place where the game gives no spot.
     { key = "quest", name = L.WAYPOINTS_QUEST, description = L.WAYPOINTS_QUEST_DESC,
         requires = "arrow", section = L.WAYPOINTS_SECTION_ARROW, added = "0.9.0" },
@@ -155,7 +162,7 @@ module.options = ns.Options({
     { key = "dismissTooltip", name = L.WAYPOINTS_DISMISS_TOOLTIP,
         description = L.WAYPOINTS_DISMISS_TOOLTIP_DESC, requires = "dismiss",
         section = L.WAYPOINTS_SECTION_HIDING, added = "1.10.0" },
-    { key = "hideGame", name = L.WAYPOINTS_HIDE_GAME, description = L.WAYPOINTS_HIDE_GAME_DESC,
+    { key = "hideGame", name = L.WAYPOINTS_HIDE_GAME, description = L.WAYPOINTS_HIDE_GAME_DESC, shown = canMarker,
         requires = "arrow", section = L.WAYPOINTS_SECTION_HIDING, added = "1.10.0" },
     -- The arrow's frame: its scale (Edit Mode's slider too) and its text's look.
     ns.EditMode.ScaleOption(nil, { requires = "arrow", section = L.EDITMODE_SECTION }),
@@ -171,11 +178,14 @@ module.options = ns.Options({
 -- the marker shows.
 local markerMissing = false
 module.notice = {
-    text = L.WAYPOINTS_MARKER_MISSING,
-    description = L.WAYPOINTS_MARKER_MISSING_DESC,
-    shown = function()
-        return markerMissing and module.enabled and worldStyle()
-    end,
+    { text = L.WAYPOINTS_CHARACTER_HIDDEN, shown = isHidden },
+    {
+        text = L.WAYPOINTS_MARKER_MISSING,
+        description = L.WAYPOINTS_MARKER_MISSING_DESC,
+        shown = function()
+            return not isHidden() and markerMissing and module.enabled and worldStyle()
+        end,
+    },
 }
 
 -- /way ----------------------------------------------------------------------------------------
@@ -570,7 +580,7 @@ end
 ---Makes Blizzard's own marker see-through, or puts it back.
 ---@param hide boolean
 local function hideBlizzardMarker(hide)
-    if hide == blizzardHidden then
+    if hide == blizzardHidden or not canMarker() then
         return
     end
     local blizzard = _G.SuperTrackedFrame
@@ -1010,10 +1020,10 @@ module:OnWhile("arrow", {
 })
 -- The marker follows whatever the game tracks, so it hears every change of that.
 module:OnWhile(function(db)
-    return db.arrow and (db.quest or db.style ~= "arrow")
+    return db.arrow and (db.quest or displayStyle(db) ~= "arrow")
 end, { SUPER_TRACKING_CHANGED = refresh })
 module:OnWhile(function(db)
-    return db.arrow and (db.corpse or db.style ~= "arrow")
+    return db.arrow and (db.corpse or displayStyle(db) ~= "arrow")
 end, { PLAYER_ALIVE = refresh, PLAYER_UNGHOST = refresh })
 
 -- The arrow's and the marker's text, in Outline and Smooth Text (and Text Style's font).
@@ -1081,7 +1091,7 @@ module.preview = {
     paint = function(stage)
         local db, holder, f, m = module.db, stage.sample, sampleArrow, sampleMarker
         -- Without the game's marker on this client, only the arrow shows, whatever Show As says.
-        local style = canMarker() and db.style or "arrow"
+        local style = displayStyle(db)
         local showArrow, showMarker = style ~= "world", db.arrow and style ~= "arrow"
         local arrowScale, markerScale = db.scale / 100, db.markerScale / 100
         f:SetScale(arrowScale)
@@ -1175,7 +1185,7 @@ local STYLE_LOOK = {
 -- Show As now, read as one of STYLES, and the one a click takes. The arrow until the settings
 -- load at login, since another module's button may ask first.
 local function currentStyle()
-    local style = module.db and module.db.style
+    local style = displayStyle(module.db)
     return STYLE_LOOK[style] and style or "arrow"
 end
 local function nextStyle()
@@ -1243,6 +1253,7 @@ function setHidden(hidden)
         return
     end
     saved.on = hidden or nil
+    ns.RefreshSetting(module.name)
     if not hidden then
         forgetDismissed()
     end

@@ -3903,8 +3903,8 @@
    "sha256": "fa5998600f91b114eea48f48dd40c751fa7d2858e3f90a5a70584c83c44b7422"
   },
   "combatlog/parser/common/critters/critters.go": {
-   "bytes": 707,
-   "sha256": "8db4c5fd7a1002d6242d898046ac8a921edc6a659a1a9efb5581e59f57e2a8c7"
+   "bytes": 2275,
+   "sha256": "2faf373ae2fabef478d083719a1421520a4d536970513d2607758c7068e22850"
   },
   "combatlog/parser/common/critters/critters_test.go": {
    "bytes": 1132,
@@ -4043,12 +4043,12 @@
    "sha256": "46008ebab3f1236ec5315a92ea7aff6f3c56496de1a9e5a059b5b0d2034cb7ba"
   },
   "combatlog/parser/common/instances/finalize_test.go": {
-   "bytes": 52835,
-   "sha256": "6d980ce949277be961d18ba2d544ac87bdd4aca0b14c7d1e74acad1c8dce9336"
+   "bytes": 52978,
+   "sha256": "099d4777c529a9bb9d526cca4359c482d1f635da92531f8ea95b0e6c0e8adaac"
   },
   "combatlog/parser/common/instances/forever_barrow_log_test.go": {
-   "bytes": 6170,
-   "sha256": "ff393590a400f5740b1ee3b76daff4ffa9180029dd4f6a640a0ccc51b3ffad9e"
+   "bytes": 6385,
+   "sha256": "9a1d2cb7092f56291dffa09f8657b94ab43ab26bd21ce794fe331efe8c3fc2d1"
   },
   "combatlog/parser/common/instances/forever_hyjal_log_test.go": {
    "bytes": 6989,
@@ -4151,8 +4151,8 @@
    "sha256": "3965ecfbe56a9c2f5f11f411ce4b390642f63f125f4f3b984865098dc3d80674"
   },
   "combatlog/parser/common/instances/plaguelands_category_test.go": {
-   "bytes": 6215,
-   "sha256": "d0e5f89c31e8b3b04c92e949c4a524ac5341a97e4c2466e8da45a05bba3b9902"
+   "bytes": 6334,
+   "sha256": "a92440f90e29d2cf78ff742d7f6b7a9b8f5262693902e47decefa00d5ecb5ea0"
   },
   "combatlog/parser/common/instances/playercounters/tracker.go": {
    "bytes": 1663,
@@ -19851,12 +19851,12 @@
    "sha256": "bfd65539197c583f426db0107ce9167b6115ece7d3ec024db6e9df9ee52f7ca2"
   },
   "frontend/chronicle/src/pages/Leaderboards/Hub/LiveHubRatings.test.tsx": {
-   "bytes": 9416,
-   "sha256": "42368ed3c210e4fc57ebb1e5ad611e94d5a2a44166ee1c67c6bb893fc690c125"
+   "bytes": 9590,
+   "sha256": "ca60cf3839365a7c28b99d39ba8c24914ea965140c1c6709726cf73db8c40012"
   },
   "frontend/chronicle/src/pages/Leaderboards/Hub/LiveHubRatings.tsx": {
-   "bytes": 11471,
-   "sha256": "69b5b929dd9a76f1a6f49fbc3bac664e38c67670af308704527b22075214db49"
+   "bytes": 11737,
+   "sha256": "5c11dbac1cc703ec9cb22f17d332f56395ece30647a3c42a127573947de592e8"
   },
   "frontend/chronicle/src/pages/Leaderboards/Hub/LiveTabs.test.tsx": {
    "bytes": 9151,
@@ -29011,12 +29011,12 @@
    "sha256": "fc4a4202e7b3747de00692e33bbeef285429911bc210cef75c50be9c38c835b3"
   }
  },
- "last_changed_utc": "2026-12-22T20:13:04Z",
+ "last_changed_utc": "2026-12-23T15:59:11Z",
  "source": "https://github.com/Emyrk/chronicle",
- "total_bytes": 268087328,
+ "total_bytes": 268089813,
  "upstream_commit": {
-  "date": "2026-12-21T13:54:18Z",
-  "message": "Classify 36 unknown WoW Forever unit entries (#2271)",
-  "sha": "2435819cbf7deb7cd929e9871f79be168cd3f76b"
+  "date": "2026-12-23T02:37:15Z",
+  "message": "Expand the shared Vanilla critter registry (#2273)",
+  "sha": "be2800eaa13c688b48abd8aa96673758816e399c"
  }
 }

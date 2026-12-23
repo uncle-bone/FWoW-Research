@@ -134,6 +134,8 @@ module:AddOptions(ns.Options({
         choices = { { "off", L.LOOTLOG_CHAT_DOCK_OFF }, { "top", L.POSITION_TOP },
             { "right", L.POSITION_RIGHT } } },
     { key = "width", name = L.COMPASSBAR_WIDTH, description = L.LOOTLOG_WIDTH_DESC,
+        available = function() return module.db.chatDock ~= "top" or not _G.ChatFrame1 end,
+        needs = L.LOOTLOG_CHAT_WIDTH,
         min = 150, max = 500, step = 10, format = L.ICONMARK_PIXELS,
         section = L.EDITMODE_SECTION, added = "2.0.0" },
     { key = "logGrow", name = L.LOOTLOG_GROW, description = L.LOOTLOG_GROW_DESC,

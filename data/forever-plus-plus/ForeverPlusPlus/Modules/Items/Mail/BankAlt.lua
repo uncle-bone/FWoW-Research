@@ -244,7 +244,7 @@ end
 local panel -- the panel beside the mailbox, once it's built
 local parts = {} -- its summary, buttons, and list
 local closed = false -- the player closed it for this visit
-local items = {} -- what the list shows now
+local items -- what the list shows now, nil before the first refresh
 local mails = {} -- internal.Batches of it
 
 -- Why Send can't go now, or nil. `nothing` is true when there's simply nothing to send.
@@ -532,13 +532,16 @@ local function refresh()
         ours = 0
     end
     local name, why = bankAlt()
-    if why == "self" then
-        items, mails = {}, {}
-    else
-        items = listItems()
+    local list = why == "self" and {} or listItems()
+    if not items or not internal.SameBankAltRows(items, list) then
+        items = list
         mails = internal.Batches(items, module.db.bankAltKept, perMail())
+        -- RetainScrollPosition alone can still leave the list at the top after a refresh (#92).
+        local box = parts.scrollBox
+        local offset = box:GetDerivedScrollOffset()
+        box:SetDataProvider(_G.CreateDataProvider(items), _G.ScrollBoxConstants.RetainScrollPosition)
+        box:ScrollToOffset(offset, _G.ScrollBoxConstants.NoScrollInterpolation)
     end
-    parts.scrollBox:SetDataProvider(_G.CreateDataProvider(items), _G.ScrollBoxConstants.RetainScrollPosition)
     drawSummary(parts, items, name)
     if why == "self" then
         parts.empty:SetText(L.MAIL_BANKALT_IS_SELF)

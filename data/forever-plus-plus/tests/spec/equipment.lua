@@ -400,6 +400,9 @@ Equipment.RuleRivals("INVTYPE_FINGER", function(slot)
     return "ring" .. slot
 end)
 same(asked, { 11, 12 }, "rules: each ring slot is asked for once")
+game.worn = { [16] = "sword", [17] = "shield" }
+same(Equipment.RuleRivals("INVTYPE_HOLDABLE", function(slot) if slot == 16 then return "great" end end),
+    { { "great" } }, "rules: a set's two-hander occupies both hands even when wearing a shield")
 
 -- The client's own comparison ------------------------------------------------------------------------
 
@@ -622,89 +625,112 @@ eq(Equipment.IsLighterArmor("INVTYPE_CLOAK", ARMOR, CLOTH, PLATE), false, "light
 eq(Equipment.IsLighterArmor("INVTYPE_FINGER", ARMOR, 0, PLATE), false, "lighter: never a ring")
 eq(Equipment.IsLighterArmor("INVTYPE_LEGS", ARMOR, LEATHER, nil), false, "lighter: nothing when the heaviest is unknown")
 
--- Equipment sets: listed by name, and put on by name unless worn already.
+-- Match equipment sets by ID, even after a rename.
 C_EquipmentSet = nil
 eq(Equipment.HasSets(), false, "sets: none without the client's API")
 same(Equipment.Sets(), {}, "sets: an empty list then")
-eq(Equipment.UseSet("Tank"), nil, "sets: and nothing to put on")
+eq(Equipment.SetGear(0), nil, "sets: and no gear")
 local used = {}
+local slots = { [0] = {}, [6] = {} }
+C_Container.GetContainerNumSlots = function(bag) return slots[bag] and #slots[bag] or 0 end
+C_Container.GetContainerItemInfo = function(bag, slot) return slots[bag][slot] end
+T.load("Lib/Bags")
+ns.Characters = { BankBags = function() return { 6 } end }
+local ids = { [1] = 123, [3] = 0, [5] = 234, [11] = 345, [12] = 345, [16] = 456 }
+local ignored, equipped = { [2] = true }, true
 C_EquipmentSet = {
     GetEquipmentSetIDs = function() return { 0, 3 } end,
     GetEquipmentSetInfo = function(id)
         if id == 0 then
-            return "Tank", 132341, 0, true
+            return "Tank", 132341, 0, equipped
+        elseif id == 3 then
+            return "Cat", 132115, 3, false
         end
-        return "Cat", 132115, 3, false
     end,
-    UseEquipmentSet = function(id) used[#used + 1] = id end,
+    GetItemLocations = function() error("reported client crash") end,
+    GetItemIDs = function() return ids end,
+    GetIgnoredSlots = function() return ignored end,
+    UseEquipmentSet = function(id) used[#used + 1] = id return true end,
 }
 eq(Equipment.HasSets(), true, "sets: with the client's API")
 same(Equipment.Sets(), {
     { id = 0, name = "Tank", icon = 132341, worn = true },
     { id = 3, name = "Cat", icon = 132115, worn = false },
 }, "sets: each with its name and whether it's worn")
-eq(Equipment.UseSet("Cat"), true, "sets: a set is put on by name")
-same(used, { 3 }, "sets: by its ID")
-eq(Equipment.UseSet("Tank"), false, "sets: a worn set is left alone")
-eq(Equipment.UseSet("Heal"), nil, "sets: no set of that name")
+eq(Equipment.UseSet(3), "Cat", "sets: a set is put on by ID")
+same(used, { 3 }, "sets: only that set")
+eq(Equipment.UseSet(0), nil, "sets: a worn set is left alone")
+eq(Equipment.UseSet(6), nil, "sets: no set of that ID")
 eq(#used, 1, "sets: nothing else was put on")
-C_EquipmentSet = nil
+C_EquipmentSet.UseEquipmentSet = function() return false end
+eq(Equipment.UseSet(3), nil, "sets: a rejected request isn't a switch")
+eq(Equipment.SetGear(6), nil, "sets: no gear for a deleted set")
+game.worn = { [1] = "item:123:26", [2] = "item:999", [3] = "item:777", [11] = "item:345" }
+wornIDs = { [1] = 123, [2] = 999, [3] = 777, [11] = 345 }
+slots[0][1] = { itemID = 234, hyperlink = "item:234::::::-23" }
+slots[6][1] = { itemID = 456, hyperlink = "item:456:321" }
+local gear, missing = Equipment.SetGear(0)
+eq(gear[11], game.worn[11], "sets: when equipped use the actual worn copy")
+equipped = false
+ignored[11] = true
+gear, missing = Equipment.SetGear(0)
+eq(gear[11], game.worn[11], "sets: keep the ring in an ignored slot")
+eq(missing[12], 345, "sets: the same ring can't also fill the other slot")
+ignored[11] = nil
+gear, missing = Equipment.SetGear(0)
+same(gear, { [1] = "item:123:26", [2] = "item:999", [5] = "item:234::::::-23", [16] = "item:456:321" },
+    "sets: keep suffixes and enchants across worn, bags, and bank, ignored keeps worn, empty takes it off")
+same(missing, { [11] = 345, [12] = 345 }, "sets: one copy cannot fill two slots")
+eq(Equipment.GearReady("INVTYPE_FINGER", missing), false, "sets: wait for both rings")
+eq(Equipment.GearReady("INVTYPE_HEAD", missing), true, "sets: missing ring doesn't block helmets")
+slots[0][2] = { itemID = 345, hyperlink = "item:345" }
+slots[0][3] = { itemID = 234, hyperlink = "item:234::::::-24" }
+slots[6][1].hyperlink = nil
+gear, missing = Equipment.SetGear(0)
+eq(gear[12], "item:345", "sets: both rings present")
+same(missing, { [5] = 234, [16] = 456 }, "sets: don't guess suffixes or score unavailable links as zero")
+eq(Equipment.GearReady("INVTYPE_SHIELD", missing), false, "sets: an off hand needs both hands known")
+C_Container.GetContainerItemEquipmentSetInfo = function(_, slot) return slot ~= 3 end
+slots[6][1].hyperlink = "item:456:321"
+gear, missing = Equipment.SetGear(0)
+eq(gear[5], "item:234::::::-23", "sets: a spare with another suffix is not a set item")
+eq(missing, nil, "sets: no unresolved slots")
+local scan, reads = {}, 0
+local readSlot = C_Container.GetContainerItemInfo
+C_Container.GetContainerItemInfo = function(bag, slot)
+    reads = reads + 1
+    return readSlot(bag, slot)
+end
+local firstSet = Equipment.SetGear(0, scan)
+local secondSet = Equipment.SetGear(3, scan)
+same(firstSet, gear, "sets: batch keeps all copies and resolves suffixes as a single scan would")
+same(secondSet, gear, "sets: second set reads the same items")
+eq(reads, 4, "sets: two different sets share one pass over the bags and bank")
+slots[6][1].hyperlink = "item:456:789"
+eq(Equipment.SetGear(3, {})[16], "item:456:789", "sets: the next pass sees changed bank items")
+C_Container.GetContainerItemInfo = readSlot
+C_EquipmentSet.GetIgnoredSlots = nil
+eq(Equipment.SetGear(0), nil, "sets: need both IDs and ignored slots")
+C_EquipmentSet.GetItemIDs = function() return { [5] = 2589 } end
 
--- Items in equipment sets: GetItemLocations' numbers read as places, as Blizzard's
--- EquipmentManager_GetLocationData reads them (PLAYER 0x100000, BAGS 0x200000, BANK 0x400000, the
--- bag shifted 8 bits, a bank tab's bag after the character's own).
-local PLAYER, BAGS, BANK = 0x100000, 0x200000, 0x400000
-eq(Equipment.UnpackLocation(-1, 5), nil, "set places: an item not found is no place")
-eq(Equipment.UnpackLocation(0, 5), nil, "set places: nor an emptied slot")
-eq(Equipment.UnpackLocation(1, 5), nil, "set places: nor an ignored one")
-eq(Equipment.UnpackLocation("x", 5), nil, "set places: nor anything but a number")
-same(Equipment.UnpackLocation(PLAYER + 16, 5), { worn = true, bank = false, slot = 16 },
-    "set places: a worn item is its inventory slot")
-same(Equipment.UnpackLocation(PLAYER + BAGS + 2 * 256 + 7, 5), { worn = false, bank = false, bag = 2, slot = 7 },
-    "set places: a bag item is its bag and slot")
-same(Equipment.UnpackLocation(PLAYER + BAGS + 0 * 256 + 1, 5), { worn = false, bank = false, bag = 0, slot = 1 },
-    "set places: the backpack is bag 0")
-same(Equipment.UnpackLocation(BANK + BAGS + 1 * 256 + 12, 5), { worn = false, bank = true, bag = 6, slot = 12 },
-    "set places: a bank tab's bag comes after the character's bags")
-same(Equipment.UnpackLocation(BANK + 30, 5), { worn = false, bank = true, slot = 30 },
-    "set places: a bank slot with no bag has no bag either")
-same(Equipment.SetSlots({
-    { [1] = PLAYER + 1, [5] = PLAYER + BAGS + 3 * 256 + 4, [6] = -1, [7] = 0 },
-    { [16] = PLAYER + BAGS + 3 * 256 + 9, [17] = BANK + BAGS + 2 * 256 + 1 },
-    {},
-}, 5), { [3] = { [4] = true, [9] = true }, [7] = { [1] = true } },
-    "set slots: every set's bag and bank items, by bag and slot, worn ones and non-places left out")
-
--- Asked of the client: by place first, then the game's per-slot answer, then by item alone.
+-- Icons use the game's per-slot answer, then item IDs if the client has no such call.
 local forget = {}
 ns.HasEvent = function(event) return event ~= "PLAYERBANKSLOTS_CHANGED" end
 ns.On = function(event, fn) forget[event] = fn end
-local locations = { [0] = { [5] = PLAYER + BAGS + 1 * 256 + 2 } }
-C_EquipmentSet = {
-    GetEquipmentSetIDs = function() return { 0 } end,
-    GetItemLocations = function(id) return locations[id] end,
-    GetItemIDs = function() return { [5] = 2589 } end,
-}
-eq(Equipment.InSet(1, 2, "item:2589"), true, "in set: the set's own slot")
-eq(Equipment.InSet(1, 3, "item:2589"), false, "in set: another copy of the item isn't")
-T.ok(forget.EQUIPMENT_SETS_CHANGED and forget.BAG_UPDATE_DELAYED, "in set: it listens for changes once asked")
-eq(forget.PLAYERBANKSLOTS_CHANGED, nil, "in set: but not to an event the client lacks")
-locations[0] = { [5] = PLAYER + BAGS + 1 * 256 + 3 }
-eq(Equipment.InSet(1, 2, "item:2589"), true, "in set: the answer is kept")
-forget.BAG_UPDATE_DELAYED()
-eq(Equipment.InSet(1, 2, "item:2589"), false, "in set: until the bags change")
-eq(Equipment.InSet(1, 3, "item:2589"), true, "in set: then the item's new slot is")
-C_EquipmentSet.GetItemLocations = nil
 local asked = 0
 C_Container.GetContainerItemEquipmentSetInfo = function(bag, slot)
     asked = asked + 1
     return bag == 4 and slot == 1, "Tank"
 end
-forget.EQUIPMENT_SETS_CHANGED()
-eq(Equipment.InSet(4, 1, "item:1"), true, "in set: the game's per-slot answer without places")
+eq(Equipment.InSet(4, 1, "item:1"), true, "in set: the game's per-slot answer")
 eq(Equipment.InSet(4, 2, "item:1"), false, "in set: per slot")
 eq(Equipment.InSet(4, 1, "item:1"), true, "in set: kept too")
 eq(asked, 2, "in set: so each slot is asked once")
+T.ok(forget.EQUIPMENT_SETS_CHANGED and forget.BAG_UPDATE_DELAYED, "in set: listen on first request")
+eq(forget.PLAYERBANKSLOTS_CHANGED, nil, "in set: skip unavailable events")
+forget.BAG_UPDATE_DELAYED()
+eq(Equipment.InSet(4, 1, "item:1"), true, "in set: check again when contents change")
+eq(asked, 3, "in set: the slot was read again")
 C_Container.GetContainerItemEquipmentSetInfo = nil
 game.cachedItems["item:2589"] = 2589
 forget.EQUIPMENT_SETS_CHANGED()

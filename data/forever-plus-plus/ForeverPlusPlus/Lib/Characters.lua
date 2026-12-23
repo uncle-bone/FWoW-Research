@@ -276,7 +276,9 @@ local function bankOrder(a, b)
     return a < b
 end
 
-local function bankBagIDs()
+---The character bank's container IDs in bank order. Shared, read only.
+---@return number[]
+function Characters.BankBags()
     if not bankBags then
         bankBags = {}
         local index = Enum and Enum.BagIndex
@@ -317,9 +319,14 @@ local function slotItem(info)
     }
 end
 
+-- A count is waiting to run, and how many slots the last one this visit found.
+local bankWaits, bankSize = false, nil
+
 -- Counts everything in the bank and keeps it, while it's open, and slot by slot while a module
--- wants that.
-local function scanBank()
+-- wants that. `closing` for the last look as the bank closes: kept only while the client still
+-- answers for all of it, as it did at the last count, since an empty answer would lose the bank.
+local function scanBank(closing)
+    bankWaits = false
     if not (bankOpen and C_Container and C_Container.GetContainerNumSlots) then
         return
     end
@@ -327,11 +334,12 @@ local function scanBank()
     if not entry then
         return
     end
-    local counts = {}
+    local counts, total = {}, 0
     local bySlot = next(slotUsers) ~= nil and {} or nil
-    for _, bag in ipairs(bankBagIDs()) do
+    for _, bag in ipairs(Characters.BankBags()) do
         local size = C_Container.GetContainerNumSlots(bag)
         size = ns.IsNumber(size) and size or 0
+        total = total + size
         local items = bySlot and size > 0 and {} or nil
         for slot = 1, size do
             local info = C_Container.GetContainerItemInfo(bag, slot)
@@ -344,6 +352,10 @@ local function scanBank()
             bySlot[#bySlot + 1] = { bag = bag, size = size, items = items }
         end
     end
+    if closing and (total ~= bankSize or next(counts) == nil) then
+        return
+    end
+    bankSize = total
     entry.bank = counts
     entry.seen = time()
     if bySlot then
@@ -354,31 +366,35 @@ local function scanBank()
 end
 
 -- Many slots change at once when items move; one count a moment later covers them all, and none
--- once nobody listens. Made on first use.
-local queueBags, queueBank
+-- once nobody listens. The bank's is on the next frame: the player can put something in and walk
+-- off sooner than half a second. As it opens its items can still be on their way, so that count
+-- waits. Made on first use.
+local queueBags, queueBank, queueOpened
 
-local function soon(fn)
+local function soon(fn, delay)
     return ns.Frames.Coalesce(function()
         if listening then
             fn()
         end
-    end, 0.5)
+    end, delay)
 end
 
-local function onBags()
-    queueBags = queueBags or soon(scanBags)
-    queueBags()
-    if bankOpen then
-        queueBank = queueBank or soon(scanBank)
-        queueBank()
-    end
+local function countBank()
+    scanBank()
 end
 
 local function onBank()
     if bankOpen then
-        queueBank = queueBank or soon(scanBank)
+        queueBank = queueBank or soon(countBank, 0)
+        bankWaits = true
         queueBank()
     end
+end
+
+local function onBags()
+    queueBags = queueBags or soon(scanBags, 0.5)
+    queueBags()
+    onBank()
 end
 
 local EVENTS = {
@@ -392,11 +408,15 @@ local EVENTS = {
     end,
     BAG_UPDATE_DELAYED = onBags,
     BANKFRAME_OPENED = function()
-        bankOpen = true
-        onBank()
+        bankOpen, bankSize = true, nil
+        queueOpened = queueOpened or soon(countBank, 0.5)
+        queueOpened()
     end,
     BANKFRAME_CLOSED = function()
-        bankOpen = false
+        if bankWaits and bankSize then
+            scanBank(true)
+        end
+        bankOpen, bankWaits = false, false
     end,
     -- The bank's own slots (not its bags) say so with these, where the client still has them.
     PLAYERBANKSLOTS_CHANGED = onBank,
@@ -625,14 +645,14 @@ function Characters.Forget(key)
     return true
 end
 
----The separator the game writes between a first name and a surname (Constants'
----CharacterNameSeparatorConsts), "-" without one.
+---Camelot's NameUtil joins a first name and surname with the surname separator, not the
+---realm separator. Use a space when the client doesn't supply one.
 ---@return string
 function Characters.Separator()
     local constants = _G.Constants
     local consts = type(constants) == "table" and rawget(constants, "CharacterNameSeparatorConsts")
-    local sep = type(consts) == "table" and consts.CHARACTERNAME_REALMNAME_SEPARATOR
-    return type(sep) == "string" and sep or "-"
+    local sep = type(consts) == "table" and consts.CHARACTERNAME_SURNAME_SEPARATOR
+    return ns.IsText(sep, true) and sep or " "
 end
 
 ---A character's full name as the game writes one (NameUtil's FormatUnitNameForDisplay: first

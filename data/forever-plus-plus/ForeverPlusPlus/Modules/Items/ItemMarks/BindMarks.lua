@@ -113,7 +113,9 @@ local walk = ItemButtons.Walk(module, function(icon, link, place, a, b)
             if place == "snapshot" then
                 marked = not a.bound -- the Bank Snapshot window's slot, as it was when seen
             else
-                marked = place == "loot" or place == "journal" or place == "polestar" or not boundIn(a, b)
+                -- Nothing bound to you can be in the guild bank.
+                marked = place == "loot" or place == "journal" or place == "polestar" or place == "guildbank"
+                    or not boundIn(a, b)
             end
         end
     end
@@ -129,7 +131,7 @@ local walk = ItemButtons.Walk(module, function(icon, link, place, a, b)
         ItemButtons.PlaceMark(coin, icon, db, nil, PREFIX)
     end
 end, {
-    places = { "bags", "bank", "snapshot", "loot", "journal", "polestar" },
+    places = { "bags", "bank", "snapshot", "guildbank", "loot", "journal", "polestar" },
     prefix = PREFIX,
 })
 module.preview = walk:Preview()

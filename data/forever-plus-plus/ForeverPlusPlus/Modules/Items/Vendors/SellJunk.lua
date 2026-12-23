@@ -45,18 +45,20 @@ module:AddOptions({
     ns.ChatOption({ key = "sellJunkChat", description = L.AUTOSELLJUNK_CHAT_DESC }),
 })
 
--- How many gray items can be sold without pushing anything else off the buyback list: the room
--- left beside the items there that aren't gray, so one sold by mistake stays buyable.
+-- How many gray items can be sold without pushing anything else off the buyback list, so one sold
+-- by mistake stays buyable. Each sale past the empty slots takes the oldest off (the first; the
+-- newest is the last), so there's room for the empty slots and the gray ones older than the first
+-- that isn't gray.
 local function buybackRoom()
-    local kept = 0
-    for i = 1, (GetNumBuybackItems and GetNumBuybackItems() or 0) do
+    local count = GetNumBuybackItems and GetNumBuybackItems() or 0
+    for i = 1, count do
         local link = GetBuybackItemLink(i)
         local quality = link and C_Item.GetItemQualityByID(link)
         if quality ~= Enum.ItemQuality.Poor then
-            kept = kept + 1
+            return BUYBACK_SLOTS - count + i - 1
         end
     end
-    return BUYBACK_SLOTS - kept
+    return BUYBACK_SLOTS
 end
 
 -- The line a visit says in chat: how many were left for want of room on the buyback list. Nil

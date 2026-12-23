@@ -81,7 +81,20 @@ ok(not Professions.IsOutdatedRank(info(23, TRIVIAL), known, kinds), "outdated: o
 ok(not Professions.IsOutdatedRank(info(99, TRIVIAL), known, kinds), "outdated: a recipe of no group")
 ok(not Professions.IsOutdatedRank(nil, known, kinds), "outdated: nothing")
 
--- The generated kinds (build 1.60.1.71139), for the cases the request named.
+-- Fortitude lasted half as long as Lesser Fortitude until 1.60.1.71542. Exercise both
+-- durations through the generator even when the shipped tables contain only one of them.
+local path = package.path
+package.path = "tools/datagen/?.lua;" .. path
+local generator = dofile("tools/datagen/recipekinds.lua")
+package.path = path
+local lesser = { amounts = { 120 }, duration = 3600000 }
+local stronger = { amounts = { 200 }, duration = 1800000 }
+ok(not generator.Outclasses(stronger, lesser), "ranks: more health for less time is a tradeoff")
+ok(not generator.Outclasses(lesser, stronger), "ranks: more time for less health is a tradeoff")
+stronger.duration = lesser.duration
+ok(generator.Outclasses(stronger, lesser), "ranks: more health for the same time wins")
+
+-- The generated kinds, for the cases the request named.
 local function group(id)
     return (Professions.RecipeKind(id))
 end
@@ -98,4 +111,4 @@ ok(not outclassedBy(11450, 4942) and not outclassedBy(11450, 17570), "data: a po
 ok(group(7257) ~= group(7258), "data: Fire Protection isn't Frost Protection")
 ok(not outclassedBy(24367, 6624) and not outclassedBy(6624, 24367),
     "data: Free Action and Living Action Potion differ in more than time")
-ok(not outclassedBy(3450, 1250783), "data: a stronger but shorter elixir outclasses nothing")
+ok(outclassedBy(1250783, 1250784), "data: Greater Fortitude outclasses Fortitude")

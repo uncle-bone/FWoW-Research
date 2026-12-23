@@ -4,6 +4,7 @@
 --   lua5.1 tools/datagen/generate.lua [build]   every generated file, for build (default: latest)
 --   lua5.1 tools/datagen/generate.lua [build] --terrain   the same, and the files worked out from
 --                                               the continents' map files (Zone Crossings)
+--   lua5.1 tools/datagen/generate.lua --damage  only the reviewed spell snapshot (offline)
 --   lua5.1 tools/datagen/generate.lua --latest  print the latest wowf build
 --   lua5.1 tools/datagen/generate.lua --paths   print the files it writes
 --   lua5.1 tools/datagen/generate.lua --self-test  run the CSV reader's own checks
@@ -263,6 +264,11 @@ if command == "--latest" then
         fail("couldn't read the latest " .. PRODUCT .. " build from wago.tools")
     end
     print(build)
+    os.exit(0)
+elseif command == "--damage" then
+    local damage = require("damage")
+    writeFile(ROOT .. "/" .. damage.path, damage.Build({}, nil, SCRIPT, ROOT))
+    print("datagen: wrote " .. damage.path)
     os.exit(0)
 elseif command == "--paths" then
     for _, generator in ipairs(GENERATORS) do

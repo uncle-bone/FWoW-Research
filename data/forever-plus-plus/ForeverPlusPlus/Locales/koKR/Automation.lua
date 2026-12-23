@@ -104,6 +104,8 @@ L.GATHERINGTRACKING_TRACK_DESC = "켜 둘 추적입니다. 게임은 한 번에 
 L.GATHERINGTRACKING_TRACK_BOTH = "광물과 약초"
 L.GATHERINGTRACKING_TRACK_MINERALS = "광물만"
 L.GATHERINGTRACKING_TRACK_HERBS = "약초만"
+L.GATHERINGTRACKING_PAUSE_BG = "전장에서 일시 정지"
+L.GATHERINGTRACKING_PAUSE_BG_DESC = "전장에서는 추적을 변경하지 않습니다. 전장을 나가면 자동 추적을 다시 시작합니다."
 L.GATHERINGTRACKING_REAPPLY = "다시 켜기"
 L.GATHERINGTRACKING_REAPPLY_DESC = "접속하거나, 지역을 이동하거나, 되살아난 뒤 아무것도 추적하고 있지 않으면 "
     .. "추적을 다시 켭니다. 마지막에 켜져 있던 추적을, 아니면 여기서 고른 추적을 켭니다."
@@ -130,7 +132,15 @@ L.GATHERINGTRACKING_BLOCKED = "게임이 '추적 유지'의 추적 변경을 막
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "작은 도우미"
 L.SMALLHELPERS_DESC = "무기를 집어넣고, 전장에서 자동으로 이동하며, 동영상을 건너뛰고, 애완동물을 "
-    .. "꺼내 두고, 특성에 맞춰 장비를 바꾸고, 소리 장치를 따라갑니다."
+    .. "꺼내 두고, 특성에 맞춰 장비를 바꾸고, 소리 장치를 따라가며 생물 소리를 끕니다."
+
+-- MuteCreatureSounds
+L.MUTECREATURES_TITLE = "생물 소리 끄기"
+L.MUTECREATURES_DESC = "기계타조의 엔진 소리와 서큐버스의 대기 소리 중 하나 또는 둘 다 끕니다."
+L.MUTECREATURES_MECHANOSTRIDER = "기계타조 엔진"
+L.MUTECREATURES_SUCCUBUS = "서큐버스 대기"
+L.MUTECREATURES_BOTH = "둘 다"
+L.MUTECREATURES_NOTICE = "같은 소리를 내는 다른 생물의 해당 소리도 꺼집니다."
 
 -- AutoStow
 L.AUTOSTOW_TITLE = "무기 자동 집어넣기"
@@ -365,7 +375,7 @@ L.FISHING_TITLE = "낚시"
 L.FISHING_DESC = "세상을 오른쪽 버튼으로 두 번 누르거나, 낚시 모드를 켜고 끄는 키로 낚시를 하고, "
     .. "음악 너머로 찌 소리를 듣습니다."
 L.FISHING_DOUBLECLICK = "두 번 클릭으로 던지기"
-L.FISHING_MODEKEY = "낚시 모드 키"
+L.FISHING_MODEKEY = "낚시 모드"
 
 -- FishingCast
 L.FISHINGCAST_TITLE = "낚시 시전"
@@ -388,9 +398,9 @@ L.FISHINGSOUND_MUSIC_DESC = "낚시하는 동안 음악이 나오는 크기입�
 
 -- FishingKey
 L.FISHINGKEY_TITLE = "낚시 키"
-L.FISHINGKEY_DESC = "단축키 설정의 Forever++ 항목에서 정한 키로 낚시 모드를 켜고 끕니다. 낚싯대를 "
-    .. "장착하고, '던지기·줍기 키'로 던지고 줍습니다."
+L.FISHINGKEY_DESC = "단축키 설정의 Forever++에서 모드 전환 키를 설정하세요. 낚시 모드에서만 임시로 던지기 키를 사용합니다."
 L.FISHINGKEY_BINDING = "낚시 모드" -- in Blizzard's Key Bindings, and the button's tooltip
+L.FISHINGKEY_TOGGLE = "모드 전환 (저장된 단축키)"
 L.FISHINGKEY_NO_KEY = "아직 지정된 키가 없습니다." -- a gray row atop the module, with a button
 L.FISHINGKEY_NO_KEY_DESC = "낚시 모드는 단축키 설정의 Forever++ 항목에서 고른 키로 켜고 끄며, 화면 버튼이 "
     .. "화면에 띄우는 버튼으로도 켜고 끌 수 있습니다."
@@ -402,7 +412,7 @@ L.FISHINGKEY_COMBAT = "장비와 키는 전투 중이 아닐 때만 바꿉니다
 L.FISHINGKEY_COMBAT_DESC = "게임은 전투 중이 아닐 때만 장비와 키를 바꿀 수 있게 합니다. 낚시 모드 중에 전투가 "
     .. "시작되면 전투가 끝날 때까지 던지기 키는 원래 지정한 동작을 하며, 전투 중에 모드를 켜거나 끄면 전투가 "
     .. "끝난 뒤 장비를 바꿉니다."
-L.FISHINGKEY_KEY = "던지기·줍기 키"
+L.FISHINGKEY_KEY = "활성 중 던지기 및 획득"
 L.FISHINGKEY_KEY_DESC = "낚시 모드가 켜져 있는 동안 낚시를 시전하고 찌를 줍는 키입니다. 그동안만 빌려 쓰며, "
     .. "모드가 끝나면 키는 원래 지정한 동작으로 돌아갑니다."
 L.FISHINGKEY_INTERACT = "상호작용 키 켜기"
@@ -455,7 +465,7 @@ L.AUTOSCREENSHOT_SECTION_EVENTS = "스크린샷을 찍을 때"
 L.AUTOSCREENSHOT_HIDE_UI = "인터페이스 숨기기"
 L.AUTOSCREENSHOT_HIDE_UI_DESC = "Alt+Z처럼 스크린샷을 찍는 동안 인터페이스를 숨깁니다. 게임이 허용하지 않는 "
     .. "전투 중에는 숨기지 않습니다."
-L.AUTOSCREENSHOT_HIDE_OWN = "직접 찍는 스크린샷도"
+L.AUTOSCREENSHOT_HIDE_OWN = "스크린샷 키 임시 변경"
 L.AUTOSCREENSHOT_HIDE_OWN_DESC = "아래 순간을 모두 꺼 두었더라도, 스크린샷 키(Print Screen)로 직접 찍는 "
     .. "스크린샷에서도 인터페이스를 숨깁니다. 전투 중에는 숨기지 않습니다."
 L.AUTOSCREENSHOT_NO_HDR = "찍을 때 HDR 끄기"
