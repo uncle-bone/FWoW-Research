@@ -1,13 +1,14 @@
 {
   "_comment": "GitHub repos copied into this repository by the daily Sync mirrors workflow. Add one entry per repo: the whole repo goes into dest, files gone upstream are removed, and _sync.json records the upstream commit and SHA-256 of each file. Keep each repo modest in size: the whole repo is copied here.",
   "repos": [
-    { "repo": "Thunderz96/forever-addon-kit", "branch": "main", "dest": "data/forever-addon-kit", "note": "WoW Forever beta API baseline, findings and porting tools (MIT)" },
-    { "repo": "mparke/forever-addons", "branch": "main", "dest": "data/mparke-forever-addons", "note": "Small WoW Forever addons with an API lint and release pipeline (GPL-3.0)" },
+{ "repo": "Thunderz96/forever-addon-kit", "branch": "main", "dest": "data/forever-addon-kit", "note": "WoW Forever beta API baseline, findings and porting tools (MIT)" },
+    { "repo": "mparke/forever-addons", "branch": "main", "dest": "data/mparke-forever-addons", "note": "Small WoW Forever addons with an API lint and release pipeline
+(GPL-3.0)" },
     { "repo": "neroxrw/foreverauras", "branch": "main", "dest": "data/foreverauras", "note": "ForeverAuras addon source (GPL-2.0)" },
     { "repo": "xIGBClutchIx/ForeverPlusPlus", "branch": "main", "dest": "data/forever-plus-plus", "note": "ForeverPlusPlus UI modules addon source (MIT)" },
-    { "repo": "uncle-bone/Dreadwatch", "branch": "main", "dest": "data/dreadwatch", "note": "Dreadwatch addon source (uncle-bone)" },
+{ "repo": "uncle-bone/Dreadwatch", "branch": "main", "dest": "data/dreadwatch", "note": "Dreadwatch addon source (uncle-bone)" },
     { "repo": "Everloot/everloot", "branch": "main", "dest": "data/everloot", "note": "Everloot addon, site, desktop app and MCP server source (AGPL-3.0 code, CC BY-SA 4.0 data)" },
-    { "repo": "Checkov23/NaowhForever", "branch": "main", "dest": "data/naowh-forever", "note": "Naowh's all-in-one companion addon for WoW Forever (source; check the repo licence before reuse)" },
+{ "repo": "Checkov23/NaowhForever", "branch": "main", "dest": "data/naowh-forever", "note": "Naowh's all-in-one companion addon for WoW Forever (source; check the repo licence before reuse)" },
     { "repo": "Danpiel/LibForeverLoot", "branch": "main", "dest": "data/lib-forever-loot", "note": "Forever dungeons, raids, bosses and loot with drop chances; rebuilt 3x a day (MIT)" },
     { "repo": "Tylesser/TylesserData", "branch": "main", "dest": "data/tylesser-data", "note": "Player-shared Forever data: NPCs, quests, drops, herbs and ore, rares, vendors, trainers, travel; weekly rebuild (MIT)" },
     { "repo": "danielalanbates/wow-completionist-data", "branch": "main", "dest": "data/wow-completionist-data", "note": "Quest, NPC and achievement data incl. Forever 1.60 (Warcraft Wiki CC BY-SA 4.0 + client data)" },
@@ -24,8 +25,10 @@
     { "repo": "Emyrk/ChronicleCompanionForever", "branch": "main", "dest": "data/chronicle-companion-forever", "note": "Automatic combat logging addon for Chronicle Forever (MIT)" },
     { "repo": "wowsims/gamedata", "branch": "main", "dest": "data/wowsims-gamedata", "note": "Forever client data tables (spells, items, other tables) with build and hotfix diffs, refreshed every 30 minutes" },
     { "repo": "reckhou/WoWBlzCode", "branch": "main", "dest": "data/wowblzcode", "note": "Dump of Blizzard UI code (FrameXML) for Forever 1.60.1 and Retail; archived" },
-    { "repo": "wowsims/forever", "branch": "master", "dest": "data/wowsims-forever", "note": "WoW Forever simulator source: Go sim, web UI, DB2 extraction tools (MIT). Large repo" },
+    { "repo": "wowsims/forever", "branch": "master", "dest": "data/wowsims-forever", "note": "WoW Forever simulator source: Go sim, web UI, DB2 extraction tools (MIT).
+Large repo" },
     { "repo": "Emyrk/chronicle", "branch": "main", "dest": "data/chronicle", "note": "Chronicle combat log site and server source, used for Classic and WoW Forever logs. Large repo" },
-    { "repo": "Polestar-Guides/polestar", "branch": "next", "dest": "data/polestar", "note": "Polestar leveling guide addon for WoW Forever: simulated 1-60 routes, waypoint arrow, travel planner, Forever DB and data pipeline. Large repo" }
+{ "repo": "Polestar-Guides/polestar", "branch": "next", "dest": "data/polestar", "note": "Polestar leveling guide addon for WoW Forever: simulated 1-60 routes, waypoint arrow, travel planner, Forever DB and data pipeline. Large repo" },
+{ "repo": "EllesmereGaming/EllesmereUI", "branch": "main", "dest": "data/ellesmereui", "note": "EllesmereUI full UI suite for WoW Forever and Retail (source; custom licence, check before reuse)" }
   ]
 }
