@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 3949,
+ "file_count": 3954,
  "files": {
   ".dockerignore": {
    "bytes": 567,
@@ -163,8 +163,8 @@
    "sha256": "a7f10ae045f69d77766db4781a6c93a1f2a711f17fafa165cd80227743ce1d3d"
   },
   "CHANGELOG.md": {
-   "bytes": 311366,
-   "sha256": "533b6201dbbc30048d6b7868f04372cf86c6e828dbc4a2873571bf5b1777a51d"
+   "bytes": 311555,
+   "sha256": "caabb9d94edc3e924bd875c5c3502d68ca9e17c0ff5f64950c72bb8f2ab48d7f"
   },
   "CODE_OF_CONDUCT.md": {
    "bytes": 5473,
@@ -10798,21 +10798,25 @@
    "bytes": 10983,
    "sha256": "24e08ebd2f56f25f95bbe04a745f2ed81f5e2f8a3419622c3f260ce48fc7d39c"
   },
+  "web/src/app/tools/bags/value/AddItem.tsx": {
+   "bytes": 5824,
+   "sha256": "59e4495c32ee55c4cb698dae0d148136b436d419c1bd4b843fa284747c3171f0"
+  },
   "web/src/app/tools/bags/value/InventoryValue.test.tsx": {
-   "bytes": 4641,
-   "sha256": "32b50202aa17138516e8dc85a73daccdda609aed8e2bca8b471f9aa1b5713f77"
+   "bytes": 17613,
+   "sha256": "ec9fcfde8b5c50609a9dc454676762fab87c6241ad94ab264e57171bd5ef5fc3"
   },
   "web/src/app/tools/bags/value/InventoryValue.tsx": {
-   "bytes": 9781,
-   "sha256": "679358255a04c694902c984fcbe6f03bf5cd32d4f0ec66d87a998727fba69b99"
+   "bytes": 15367,
+   "sha256": "cfa0c7852936ec8a4a8dcbe21a5c531270a397cea0e60fd17a09ed043af7aabf"
   },
   "web/src/app/tools/bags/value/inventory.test.ts": {
    "bytes": 1292,
    "sha256": "ec6f49ecff6ef19fd64a601a9588c3641f69b7ca941550b53f130374d8d41ee4"
   },
   "web/src/app/tools/bags/value/inventory.ts": {
-   "bytes": 3774,
-   "sha256": "5add181d33d1cba4559e0d64b423499e504434b8a3536573b246844add5dd0ec"
+   "bytes": 3781,
+   "sha256": "3c8df6c7ab2120d61c7f1dee50908117330b910862b25143233fd1210a87feed"
   },
   "web/src/app/tools/bags/value/page.tsx": {
    "bytes": 966,
@@ -10938,13 +10942,17 @@
    "bytes": 3558,
    "sha256": "d6ae0d8baa4eec0823a75262d3a041baaddf68f10aea0bd57376091f25bedfde"
   },
+  "web/src/app/tools/guild-board/Picks.tsx": {
+   "bytes": 9873,
+   "sha256": "0da8d626e1713d5ca21dc9dbfc54be3f54c9a11bff8e985abf3433487ccc0dc7"
+  },
   "web/src/app/tools/guild-board/page.test.tsx": {
-   "bytes": 4486,
-   "sha256": "3a2527ba43b5ccb959e9ad3f5574d775f13245c4135d80e1b50a5f3154276ccc"
+   "bytes": 12366,
+   "sha256": "fe3e28d211f54dd50b68fb783aaad53b76c8249ca823dd37c2a13c78acf5dd9e"
   },
   "web/src/app/tools/guild-board/page.tsx": {
-   "bytes": 4186,
-   "sha256": "74665f4ae293306b640c6a93966c34fd0f7320c283f4e388bdf4346c5605bdaf"
+   "bytes": 5257,
+   "sha256": "1e90e88d74ac4b625b5f7e4758b5425772c797b0d805bfc2cdacfefd4f4b85e0"
   },
   "web/src/app/tools/guild-tracker/page.tsx": {
    "bytes": 142,
@@ -11179,8 +11187,8 @@
    "sha256": "4f541e819fe98f19cdfc4f3ba3a3ea8cbcc890bbdda2657c15525b8a28442b6f"
   },
   "web/src/app/tools/talents/[class]/compare/page.tsx": {
-   "bytes": 2940,
-   "sha256": "5d847a772842abce6f95250bf9a5a44b5e5bca565745085b22e58fb7334bd776"
+   "bytes": 3038,
+   "sha256": "e70db191221943e64b998a45ab25e4a03f5ff24bba0d2d86dccf7813aad1ddcb"
   },
   "web/src/app/tools/talents/[class]/opengraph-image.tsx": {
    "bytes": 755,
@@ -12094,6 +12102,10 @@
    "bytes": 24164,
    "sha256": "9ab687700e70cbeee97bd7e51356db7894cf21b954e946e50ad8d44d401dc326"
   },
+  "web/src/components/talents/SavedPlans.tsx": {
+   "bytes": 4441,
+   "sha256": "f49b01f129e33dd836acd3cb3347ffa99c5a9b7b52fffc9cc682417eea0a2ea5"
+  },
   "web/src/components/talents/TalentCalculator.tsx": {
    "bytes": 50037,
    "sha256": "92c1455ef41607c62cb65fc70a202b535e11cef9e106b4d2f50acc02e8c2b0f6"
@@ -12103,8 +12115,8 @@
    "sha256": "6d6c027de6f4e95edf15342a0a7b1ae66a8f321d0b73d09d56d8c66f0c74c223"
   },
   "web/src/components/talents/TalentCompare.tsx": {
-   "bytes": 12533,
-   "sha256": "557005a0b09885d2d26489bace16a8a3b54408791caf62ecca597f6c24492fe1"
+   "bytes": 15041,
+   "sha256": "0ff32b6d7df570844ba86e0fda251354e7d9da7e8481f2b878af15316228e677"
   },
   "web/src/components/talents/TalentPatchStatus.tsx": {
    "bytes": 1271,
@@ -12187,8 +12199,8 @@
    "sha256": "db27a73f2f54931f4ff5d01c5b994578282397745700a68d0d26e0599f87c301"
   },
   "web/src/components/talents/talent-compare.test.tsx": {
-   "bytes": 21575,
-   "sha256": "97c479fa4ace604ebae4822ed6359e0168f67e6b772edc07eb431d27ec3ec9ba"
+   "bytes": 26306,
+   "sha256": "d50e5711ec74cf0b7d229e491791f6c7cf9f0161923441e946f0af4ab794cd8d"
   },
   "web/src/components/talents/talent-order.test.tsx": {
    "bytes": 20940,
@@ -15402,6 +15414,14 @@
    "bytes": 1176,
    "sha256": "49d69eccede2bb02a5109fff81b9f56c20da15abb164ec50a14cc055809c4a18"
   },
+  "web/src/lib/talents/compare-example.test.ts": {
+   "bytes": 1594,
+   "sha256": "35edc6993429055a4e86b42c4a52ff7898857e99a0703f38479eac45ec413552"
+  },
+  "web/src/lib/talents/compare-example.ts": {
+   "bytes": 2428,
+   "sha256": "f393ae57c2476482b5963f57f4a8b00158af74bc8dfbdd24479609b025dfabb7"
+  },
   "web/src/lib/talents/compare.test.ts": {
    "bytes": 18202,
    "sha256": "07212812ee27d4511c2e68f501e97ca4b5a49b77ddc5ed30e56dfd88ac8afe00"
@@ -15799,12 +15819,12 @@
    "sha256": "aaa4cf272b291c98f36cd04f0900e548c95d3e31de240c67acf912625af6c509"
   }
  },
- "last_changed_utc": "2026-12-24T22:45:54Z",
+ "last_changed_utc": "2026-12-24T22:52:29Z",
  "source": "https://github.com/Everloot/everloot",
- "total_bytes": 117200672,
+ "total_bytes": 117259874,
  "upstream_commit": {
-  "date": "2026-12-24T22:15:00Z",
-  "message": "feat(web): say what is missing and leave out what is empty (#2212)",
-  "sha": "106ba1e7a961462052fb9bfa366b8132a55445c5"
+  "date": "2026-12-24T22:46:29Z",
+  "message": "feat(web): open three tools on a labelled example (#2218)",
+  "sha": "bf1762df7debdf91bc4c0609f3a0dd5fcb3dee64"
  }
 }

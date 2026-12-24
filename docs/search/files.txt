@@ -10867,6 +10867,7 @@ data/everloot/web/src/app/tools/auctions/report/view.tsx
 data/everloot/web/src/app/tools/auctions/rulesets.test.tsx
 data/everloot/web/src/app/tools/bags/page.test.tsx
 data/everloot/web/src/app/tools/bags/page.tsx
+data/everloot/web/src/app/tools/bags/value/AddItem.tsx
 data/everloot/web/src/app/tools/bags/value/InventoryValue.test.tsx
 data/everloot/web/src/app/tools/bags/value/InventoryValue.tsx
 data/everloot/web/src/app/tools/bags/value/inventory.test.ts
@@ -10902,6 +10903,7 @@ data/everloot/web/src/app/tools/gold-ledger/SyncedGold.tsx
 data/everloot/web/src/app/tools/gold-ledger/local-ledger.test.tsx
 data/everloot/web/src/app/tools/gold-ledger/page.test.tsx
 data/everloot/web/src/app/tools/gold-ledger/page.tsx
+data/everloot/web/src/app/tools/guild-board/Picks.tsx
 data/everloot/web/src/app/tools/guild-board/page.test.tsx
 data/everloot/web/src/app/tools/guild-board/page.tsx
 data/everloot/web/src/app/tools/guild-tracker/page.tsx
@@ -11191,6 +11193,7 @@ data/everloot/web/src/components/talents/FreshnessNote.tsx
 data/everloot/web/src/components/talents/GameTree.tsx
 data/everloot/web/src/components/talents/LevelingOrder.tsx
 data/everloot/web/src/components/talents/SaveBuild.tsx
+data/everloot/web/src/components/talents/SavedPlans.tsx
 data/everloot/web/src/components/talents/TalentCalculator.tsx
 data/everloot/web/src/components/talents/TalentClassView.tsx
 data/everloot/web/src/components/talents/TalentCompare.tsx
@@ -12018,6 +12021,8 @@ data/everloot/web/src/lib/talents/assets.test.ts
 data/everloot/web/src/lib/talents/assets.ts
 data/everloot/web/src/lib/talents/catalogs.test.ts
 data/everloot/web/src/lib/talents/catalogs.ts
+data/everloot/web/src/lib/talents/compare-example.test.ts
+data/everloot/web/src/lib/talents/compare-example.ts
 data/everloot/web/src/lib/talents/compare.test.ts
 data/everloot/web/src/lib/talents/compare.ts
 data/everloot/web/src/lib/talents/facts.test.ts
