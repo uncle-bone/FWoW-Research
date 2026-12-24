@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026.12.24.4
+
+- Where else items drop: 2644 items, from 1759 creatures and 463 objects (13 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 372 bosses, 38 instances, 6520 item references, 6180 items; everything matches.
+
+## 2026.12.24.3
+
+- New loot: 10 items.
+  - The Barrow Deeps, Sonya Darkhallow: Buriza-Do Kyanon (278957)
+  - The Barrow Deeps, Sonya Darkhallow: Footpads of Final Judgment (278976)
+  - The Barrow Deeps, Sonya Darkhallow: Warden's Resolve (278979)
+  - The Barrow Deeps, Sonya Darkhallow: Hunter's Trophy (278980)
+  - The Barrow Deeps, Del'lynar Songwood: Riftbite (278665)
+  - The Barrow Deeps, Del'lynar Songwood: Parallax (278671)
+  - The Barrow Deeps, Del'lynar Songwood: Bracers of Elsewhere (278943)
+  - The Barrow Deeps, Del'lynar Songwood: The Uncertain Circle (278945)
+  - The Barrow Deeps, Del'lynar Songwood: Gloves of Distant Self (278971)
+  - The Barrow Deeps, Del'lynar Songwood: Paradox Band (279499)
+- Loot gone: 1 item.
+  - The Barrow Deeps, Sonya Darkhallow: Bracers of Elsewhere (278943)
+- Chances updated from players' drops: 1 loot rows.
+- Where else items drop: 2644 items, from 1759 creatures and 463 objects (1 new, 1 gone, 39 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 372 bosses, 38 instances, 6520 item references, 6180 items; everything matches.
+
 ## 2026.12.24.2
 
 - New in Scarlet Monastery - Library: Shared, 1 item.

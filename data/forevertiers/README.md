@@ -218,6 +218,10 @@ equipamento da seção "Melhor equipamento e consumíveis":
 - O tooltip de qualquer item diz para que ele serve na build escolhida (pré-BiS, melhor em tal raide, +X DPS em tal raide,
   BiS, consumível).
 
+O botão **Status** abre ao lado da janela a ficha do personagem com o set da aba (pré-BiS, cada raide, BiS), sem buffs e em
+raide. Os números são os do próprio WoWSims (`tools/sims/stats.py` -> `data/gear-stats.json`, robô `update-stats.yml`, que
+roda depois do robô de equipamento). Um set que mudou e ainda não foi recalculado aparece sem status, nunca com os antigos.
+
 `tools/addon/build_addon.py` gera `Data.lua` a partir de `data/gear.json`, `data/raids.json` e `data/bis.json` e monta
 `ForeverTiers.zip`. O deploy do site roda o gerador e o teste `tools/addon/test_addon.py` (o addon roda em Lua 5.1 contra
 uma imitação da API do jogo, passando por todas as builds, abas, menus e tooltips) e publica o zip em

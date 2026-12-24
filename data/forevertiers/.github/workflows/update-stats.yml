@@ -1,0 +1,70 @@
+# Works out the character stats of every gear set (tools/sims/stats.py) for the in-game addon and commits
+# data/gear-stats.json. It runs after the gear robot, with the same WoWSims version the gear was picked with, and only
+# when the gear changed. It takes about a minute; the site's deploy then rebuilds the addon.
+name: Update gear stats
+
+on:
+  workflow_run:
+    workflows: ['Update sim gear']
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/sims/stats.py'
+      - '.github/workflows/update-stats.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - id: check
+        run: |
+          tag=$(jq -r .sim data/gear.json); gear=$(jq -r .generated data/gear.json)
+          have=$(jq -r .gear data/gear-stats.json 2>/dev/null || true)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ "$gear" = "$have" ] && [ "${{ github.event_name }}" = "workflow_run" ]; then
+            echo "::notice::Stats are up to date with the gear of $gear"; echo "run=false" >> "$GITHUB_OUTPUT"
+          else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Download the sim, its web app and its presets
+        if: steps.check.outputs.run == 'true'
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          for n in wowsimcli wowsimforever; do
+            curl -fsSL -o $n.zip "https://github.com/wowsims/forever/releases/download/$TAG/${n}_linux_amd64.zip"
+            unzip -o -q $n.zip -d bin-$n
+            f=$(find bin-$n -type f -name "$n*" | head -1); chmod +x "$f"; echo "$n=$PWD/$f" >> "$GITHUB_ENV"
+          done
+          git clone --quiet --depth 1 --branch "$TAG" --filter=blob:none --sparse https://github.com/wowsims/forever wowsims
+          git -C wowsims sparse-checkout set ui/specs ui/sim/constants proto assets/database
+          pip install --quiet grpcio-tools
+      - name: Work out the stats
+        if: steps.check.outputs.run == 'true'
+        run: |
+          python3 tools/sims/stats.py --web "$wowsimforever" --cli "$wowsimcli" --specs wowsims/ui/specs --protos wowsims/proto \
+            --database wowsims/assets/database --version "${{ steps.check.outputs.tag }}"
+      - name: Commit
+        if: steps.check.outputs.run == 'true'
+        run: |
+          git config user.name "forever-tiers-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # start from the newest main, so a push of another bot meanwhile never conflicts
+          cp data/gear-stats.json /tmp/gear-stats.json
+          git fetch --quiet origin main && git reset --quiet --hard origin/main
+          cp /tmp/gear-stats.json data/gear-stats.json
+          git add data/gear-stats.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "Gear stats: WoWSims Forever ${{ steps.check.outputs.tag }}"
+          git push

@@ -1,8 +1,8 @@
 {
  "source": "WoWSims Forever",
- "sim": "v1.0.137",
+ "sim": "v1.0.138",
  "repo": "https://github.com/wowsims/forever",
- "generated": "2026-12-24T14:12:55Z",
+ "generated": "2026-12-24T16:22:01Z",
  "iterations": 25000,
  "scenario": {
   "duration": 180,
@@ -60,14 +60,14 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 949.9,
-   "dpsSd": 28.1,
+   "dps": 949.8,
+   "dpsSd": 27.9,
    "tps": 647.8,
    "dtps": 8.4,
    "hps": 0,
    "tmi": 0,
    "death": 0,
-   "oom": 0,
+   "oom": 0.0,
    "talents": "5320001505101251-00530520014",
    "wh": [
     "hunter-beast-mastery",
@@ -137,7 +137,7 @@
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 20.7
+   "seconds": 15.2
   },
   {
    "id": "hunter-mm",
@@ -146,9 +146,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 935.8,
-   "dpsSd": 30.4,
-   "tps": 820.7,
+   "dps": 935.5,
+   "dpsSd": 30.5,
+   "tps": 820.3,
    "dtps": 8.4,
    "hps": 0,
    "tmi": 0,
@@ -223,7 +223,7 @@
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 18.4
+   "seconds": 12.5
   },
   {
    "id": "hunter-sv",
@@ -232,10 +232,10 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 779.3,
+   "dps": 779.1,
    "dpsSd": 27.6,
-   "tps": 802.3,
-   "dtps": 9.5,
+   "tps": 802.0,
+   "dtps": 9.4,
    "hps": 0,
    "tmi": 0,
    "death": 0,
@@ -266,7 +266,7 @@
     {
      "t": "other",
      "id": "OtherActionShoot",
-     "pct": 44.3
+     "pct": 44.2
     },
     {
      "t": "spell",
@@ -301,12 +301,12 @@
     {
      "t": "spell",
      "id": 19434,
-     "pct": 0.0
+     "pct": 0.1
     }
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 10.4
+   "seconds": 5.9
   },
   {
    "id": "hunter-sv-weave",
@@ -315,10 +315,10 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 1009.1,
-   "dpsSd": 40.3,
-   "tps": 1035.8,
-   "dtps": 11.5,
+   "dps": 1009.5,
+   "dpsSd": 40.5,
+   "tps": 1036.2,
+   "dtps": 11.6,
    "hps": 13.7,
    "tmi": 0,
    "death": 0,
@@ -377,7 +377,7 @@
     {
      "t": "other",
      "id": "OtherActionAttack",
-     "pct": 7.4
+     "pct": 7.3
     },
     {
      "t": "spell",
@@ -391,8 +391,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 61630801,
-   "seconds": 21.2
+   "hpsActions": 61574742,
+   "seconds": 14.8
   },
   {
    "id": "hunter-sv-melee",
@@ -401,11 +401,11 @@
    "role": "dps",
    "exp": true,
    "testing": false,
-   "dps": 961.0,
-   "dpsSd": 35.0,
+   "dps": 961.2,
+   "dpsSd": 34.5,
    "tps": 741.0,
    "dtps": 3.0,
-   "hps": 45.8,
+   "hps": 45.7,
    "tmi": 0,
    "death": 0,
    "oom": 0,
@@ -468,7 +468,7 @@
     {
      "t": "spell",
      "id": 1317257,
-     "pct": 5.3
+     "pct": 5.4
     },
     {
      "t": "spell",
@@ -477,8 +477,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 205956618,
-   "seconds": 28.5
+   "hpsActions": 205834923,
+   "seconds": 19.7
   },
   {
    "id": "paladin-ret-uw",
@@ -487,9 +487,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 939.6,
-   "dpsSd": 55.4,
-   "tps": 770.8,
+   "dps": 939.8,
+   "dpsSd": 55.3,
+   "tps": 771.0,
    "dtps": 6.9,
    "hps": 26.9,
    "tmi": 0,
@@ -554,7 +554,7 @@
     {
      "t": "spell",
      "id": 25713,
-     "pct": 5.3
+     "pct": 5.4
     },
     {
      "t": "spell",
@@ -563,8 +563,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 120982168.03000002,
-   "seconds": 16.9
+   "hpsActions": 120969324.47999994,
+   "seconds": 11.0
   },
   {
    "id": "paladin-ret-hs",
@@ -573,9 +573,9 @@
    "role": "dps",
    "exp": true,
    "testing": false,
-   "dps": 930.6,
-   "dpsSd": 48.7,
-   "tps": 765.0,
+   "dps": 930.0,
+   "dpsSd": 48.8,
+   "tps": 764.6,
    "dtps": 7.4,
    "hps": 24.7,
    "tmi": 0,
@@ -649,8 +649,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 111204182.17999989,
-   "seconds": 13.9
+   "hpsActions": 111143557.94000016,
+   "seconds": 9.5
   },
   {
    "id": "druid-balance",
@@ -659,9 +659,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 880.0,
-   "dpsSd": 39.6,
-   "tps": 898.9,
+   "dps": 879.8,
+   "dpsSd": 39.7,
+   "tps": 898.6,
    "dtps": 6.5,
    "hps": 0,
    "tmi": 0,
@@ -726,7 +726,7 @@
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 7.0
+   "seconds": 4.8
   },
   {
    "id": "priest-shadow",
@@ -735,13 +735,13 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 909.3,
+   "dps": 909.6,
    "dpsSd": 28.6,
-   "tps": 670.5,
+   "tps": 670.8,
    "dtps": 5.0,
-   "hps": 103.3,
+   "hps": 103.4,
    "tmi": 0,
-   "death": 0.0,
+   "death": 0.1,
    "oom": 0,
    "talents": "00530200103-3-50042201251312051",
    "wh": [
@@ -801,8 +801,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 464750625.36607563,
-   "seconds": 5.5
+   "hpsActions": 465269826.483533,
+   "seconds": 3.4
   },
   {
    "id": "shaman-ele",
@@ -811,9 +811,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 888.2,
-   "dpsSd": 36.4,
-   "tps": 819.9,
+   "dps": 888.4,
+   "dpsSd": 36.2,
+   "tps": 820.2,
    "dtps": 3.6,
    "hps": 0,
    "tmi": 0,
@@ -873,7 +873,7 @@
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 6.7
+   "seconds": 4.4
   },
   {
    "id": "shaman-enh",
@@ -882,14 +882,14 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 1011.7,
-   "dpsSd": 56.5,
-   "tps": 836.5,
+   "dps": 1012.0,
+   "dpsSd": 56.2,
+   "tps": 836.6,
    "dtps": 9.9,
    "hps": 22.6,
    "tmi": 0,
    "death": 0,
-   "oom": 0.4,
+   "oom": 0.5,
    "talents": "053303102-053030310051212151-01",
    "wh": [
     "shaman-enhancement",
@@ -958,8 +958,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 101771363,
-   "seconds": 14.3
+   "hpsActions": 101751904,
+   "seconds": 9.5
   },
   {
    "id": "warlock-aff",
@@ -968,9 +968,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 983.9,
+   "dps": 983.7,
    "dpsSd": 33.0,
-   "tps": 814.4,
+   "tps": 814.3,
    "dtps": 9.0,
    "hps": 78.1,
    "tmi": 0,
@@ -1039,8 +1039,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 351624124.66351837,
-   "seconds": 9.5
+   "hpsActions": 351456132.1673893,
+   "seconds": 7.2
   },
   {
    "id": "warlock-demo-fire",
@@ -1049,9 +1049,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 962.5,
+   "dps": 962.7,
    "dpsSd": 32.2,
-   "tps": 766.4,
+   "tps": 766.6,
    "dtps": 8.1,
    "hps": 0.6,
    "tmi": 0,
@@ -1125,8 +1125,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 2636790.1948725926,
-   "seconds": 38.4
+   "hpsActions": 2647920.0712937783,
+   "seconds": 26.7
   },
   {
    "id": "warlock-demo-shadow",
@@ -1135,14 +1135,14 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 966.8,
-   "dpsSd": 50.7,
-   "tps": 807.9,
-   "dtps": 10.3,
+   "dps": 966.2,
+   "dpsSd": 50.9,
+   "tps": 807.3,
+   "dtps": 10.2,
    "hps": 0,
    "tmi": 0,
-   "death": 100.0,
-   "oom": 5.7,
+   "death": 99.9,
+   "oom": 5.6,
    "talents": "011-0005003231220301351-0550005003",
    "wh": [
     "warlock-demonology",
@@ -1207,7 +1207,7 @@
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 46.5
+   "seconds": 32.2
   },
   {
    "id": "warlock-destro",
@@ -1216,8 +1216,8 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 909.3,
-   "dpsSd": 37.9,
+   "dps": 909.4,
+   "dpsSd": 38.0,
    "tps": 730.2,
    "dtps": 9.4,
    "hps": 0,
@@ -1293,7 +1293,7 @@
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 113.3
+   "seconds": 79.7
   },
   {
    "id": "rogue-sub",
@@ -1302,8 +1302,8 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 1141.5,
-   "dpsSd": 39.5,
+   "dps": 1141.6,
+   "dpsSd": 39.2,
    "tps": 810.5,
    "dtps": 0,
    "hps": 43.6,
@@ -1378,8 +1378,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 196193324,
-   "seconds": 22.1
+   "hpsActions": 196269696,
+   "seconds": 15.2
   },
   {
    "id": "rogue-hemo-sf",
@@ -1388,11 +1388,11 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 1050.4,
-   "dpsSd": 38.2,
-   "tps": 745.8,
+   "dps": 1050.6,
+   "dpsSd": 37.8,
+   "tps": 745.9,
    "dtps": 0,
-   "hps": 46.9,
+   "hps": 47.0,
    "tmi": 0,
    "death": 0,
    "oom": 0,
@@ -1460,12 +1460,12 @@
     {
      "t": "spell",
      "id": 11337,
-     "pct": 6.6
+     "pct": 6.5
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 211132285,
-   "seconds": 21.9
+   "hpsActions": 211279112,
+   "seconds": 14.7
   },
   {
    "id": "rogue-asn",
@@ -1475,10 +1475,10 @@
    "exp": false,
    "testing": false,
    "dps": 1030.2,
-   "dpsSd": 47.0,
+   "dpsSd": 46.8,
    "tps": 731.4,
    "dtps": 0,
-   "hps": 62.2,
+   "hps": 62.3,
    "tmi": 0,
    "death": 0,
    "oom": 0,
@@ -1550,8 +1550,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 279879041,
-   "seconds": 21.3
+   "hpsActions": 280313666,
+   "seconds": 14.8
   },
   {
    "id": "rogue-combat-ss",
@@ -1560,9 +1560,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 932.9,
-   "dpsSd": 38.1,
-   "tps": 662.4,
+   "dps": 933.1,
+   "dpsSd": 38.4,
+   "tps": 662.5,
    "dtps": 0,
    "hps": 50.6,
    "tmi": 0,
@@ -1636,8 +1636,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 227784492,
-   "seconds": 17.9
+   "hpsActions": 227667433,
+   "seconds": 12.0
   },
   {
    "id": "rogue-combat-bs",
@@ -1646,9 +1646,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 863.8,
-   "dpsSd": 31.7,
-   "tps": 613.3,
+   "dps": 864.2,
+   "dpsSd": 31.6,
+   "tps": 613.6,
    "dtps": 0,
    "hps": 54.3,
    "tmi": 0,
@@ -1722,8 +1722,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 244273219,
-   "seconds": 16.5
+   "hpsActions": 244409249,
+   "seconds": 12.6
   },
   {
    "id": "rogue-combat-venom",
@@ -1732,9 +1732,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 993.5,
-   "dpsSd": 38.1,
-   "tps": 705.4,
+   "dps": 993.9,
+   "dpsSd": 37.6,
+   "tps": 705.7,
    "dtps": 0,
    "hps": 49.8,
    "tmi": 0,
@@ -1774,7 +1774,7 @@
     {
      "t": "spell",
      "id": 11294,
-     "pct": 24.0
+     "pct": 24.1
     },
     {
      "t": "spell",
@@ -1808,8 +1808,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 223863290,
-   "seconds": 16.3
+   "hpsActions": 223903672,
+   "seconds": 10.3
   },
   {
    "id": "mage-arcane",
@@ -1818,9 +1818,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 866.4,
-   "dpsSd": 40.9,
-   "tps": 672.6,
+   "dps": 866.5,
+   "dpsSd": 41.4,
+   "tps": 672.7,
    "dtps": 0,
    "hps": 0,
    "tmi": 0,
@@ -1852,7 +1852,7 @@
     {
      "t": "spell",
      "id": 1326082,
-     "pct": 32.9
+     "pct": 33.0
     },
     {
      "t": "spell",
@@ -1872,7 +1872,7 @@
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 7.7
+   "seconds": 5.5
   },
   {
    "id": "mage-arcane-fire",
@@ -1881,9 +1881,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 955.9,
-   "dpsSd": 43.7,
-   "tps": 815.3,
+   "dps": 956.1,
+   "dpsSd": 43.6,
+   "tps": 815.7,
    "dtps": 0,
    "hps": 0,
    "tmi": 0,
@@ -1918,7 +1918,7 @@
     {
      "t": "spell",
      "id": 10274,
-     "pct": 24.6
+     "pct": 24.5
     },
     {
      "t": "spell",
@@ -1953,7 +1953,7 @@
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 7.8
+   "seconds": 5.4
   },
   {
    "id": "mage-fire",
@@ -1962,9 +1962,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 973.4,
+   "dps": 973.2,
    "dpsSd": 55.4,
-   "tps": 973.1,
+   "tps": 972.9,
    "dtps": 0,
    "hps": 0,
    "tmi": 0,
@@ -2034,7 +2034,7 @@
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 7.5
+   "seconds": 5.2
   },
   {
    "id": "mage-fire-scorch",
@@ -2043,9 +2043,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 952.1,
-   "dpsSd": 50.7,
-   "tps": 698.0,
+   "dps": 951.8,
+   "dpsSd": 51.0,
+   "tps": 697.9,
    "dtps": 0,
    "hps": 0,
    "tmi": 0,
@@ -2110,12 +2110,12 @@
     {
      "t": "spell",
      "id": 1239700,
-     "pct": 3.6
+     "pct": 3.7
     }
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 7.5
+   "seconds": 5.1
   },
   {
    "id": "mage-ffb",
@@ -2124,9 +2124,9 @@
    "role": "dps",
    "exp": true,
    "testing": false,
-   "dps": 916.5,
-   "dpsSd": 61.7,
-   "tps": 945.3,
+   "dps": 917.8,
+   "dpsSd": 61.8,
+   "tps": 946.6,
    "dtps": 0,
    "hps": 0,
    "tmi": 0,
@@ -2186,7 +2186,7 @@
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 5.7
+   "seconds": 4.0
   },
   {
    "id": "mage-frost",
@@ -2195,9 +2195,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 924.0,
-   "dpsSd": 48.3,
-   "tps": 758.9,
+   "dps": 923.0,
+   "dpsSd": 48.4,
+   "tps": 758.1,
    "dtps": 0,
    "hps": 0,
    "tmi": 0,
@@ -2247,7 +2247,7 @@
    ],
    "absorbPct": 0,
    "hpsActions": 0,
-   "seconds": 4.6
+   "seconds": 2.7
   },
   {
    "id": "warrior-fury",
@@ -2256,11 +2256,11 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 973.6,
-   "dpsSd": 52.1,
-   "tps": 829.0,
+   "dps": 974.2,
+   "dpsSd": 51.7,
+   "tps": 829.5,
    "dtps": 3.1,
-   "hps": 58.9,
+   "hps": 59.0,
    "tmi": 0,
    "death": 0,
    "oom": 0,
@@ -2332,8 +2332,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 265199635,
-   "seconds": 22.6
+   "hpsActions": 265303274,
+   "seconds": 15.0
   },
   {
    "id": "warrior-fury-2h",
@@ -2342,11 +2342,11 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 967.2,
-   "dpsSd": 64.1,
-   "tps": 801.6,
-   "dtps": 3.1,
-   "hps": 33.3,
+   "dps": 967.1,
+   "dpsSd": 63.8,
+   "tps": 801.5,
+   "dtps": 3.0,
+   "hps": 33.2,
    "tmi": 0,
    "death": 0,
    "oom": 0,
@@ -2379,7 +2379,7 @@
     {
      "t": "other",
      "id": "OtherActionAttack",
-     "pct": 24.6
+     "pct": 24.7
     },
     {
      "t": "spell",
@@ -2418,8 +2418,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 149813930.72,
-   "seconds": 16.5
+   "hpsActions": 149637546.72,
+   "seconds": 11.6
   },
   {
    "id": "warrior-arms",
@@ -2428,9 +2428,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 1036.1,
-   "dpsSd": 64.0,
-   "tps": 849.6,
+   "dps": 1035.5,
+   "dpsSd": 63.8,
+   "tps": 849.1,
    "dtps": 2.7,
    "hps": 33.4,
    "tmi": 0,
@@ -2475,7 +2475,7 @@
     {
      "t": "spell",
      "id": 10610,
-     "pct": 15.5
+     "pct": 15.4
     },
     {
      "t": "spell",
@@ -2504,8 +2504,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 150304732,
-   "seconds": 14.6
+   "hpsActions": 150115449,
+   "seconds": 10.8
   },
   {
    "id": "druid-cat",
@@ -2514,9 +2514,9 @@
    "role": "dps",
    "exp": false,
    "testing": false,
-   "dps": 995.8,
-   "dpsSd": 32.3,
-   "tps": 739.2,
+   "dps": 996.2,
+   "dpsSd": 32.6,
+   "tps": 739.5,
    "dtps": 7.0,
    "hps": 46.3,
    "tmi": 0,
@@ -2561,12 +2561,12 @@
     {
      "t": "spell",
      "id": 9896,
-     "pct": 22.5
+     "pct": 22.6
     },
     {
      "t": "spell",
      "id": 9904,
-     "pct": 14.2
+     "pct": 14.1
     },
     {
      "t": "spell",
@@ -2590,8 +2590,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 208454446,
-   "seconds": 23.8
+   "hpsActions": 208294443,
+   "seconds": 15.9
   },
   {
    "id": "warrior-prot-bal",
@@ -2600,10 +2600,10 @@
    "role": "tank",
    "exp": false,
    "testing": false,
-   "dps": 586.1,
+   "dps": 585.9,
    "dpsSd": 31.2,
-   "tps": 1934.9,
-   "dtps": 578.1,
+   "tps": 1934.5,
+   "dtps": 577.9,
    "hps": 26.8,
    "tmi": 7.9,
    "death": 0,
@@ -2676,8 +2676,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 120726862.5,
-   "seconds": 20.5
+   "hpsActions": 120664238.5,
+   "seconds": 14.8
   },
   {
    "id": "warrior-prot-off",
@@ -2686,12 +2686,12 @@
    "role": "tank",
    "exp": false,
    "testing": false,
-   "dps": 653.0,
-   "dpsSd": 32.5,
-   "tps": 2129.9,
-   "dtps": 663.3,
+   "dps": 653.5,
+   "dpsSd": 32.6,
+   "tps": 2131.5,
+   "dtps": 663.7,
    "hps": 26.9,
-   "tmi": 13.6,
+   "tmi": 13.7,
    "death": 0.1,
    "oom": 0,
    "talents": "04-05050005-050233120301021351",
@@ -2723,7 +2723,7 @@
     {
      "t": "spell",
      "id": 11567,
-     "pct": 31.9
+     "pct": 31.8
     },
     {
      "t": "spell",
@@ -2733,7 +2733,7 @@
     {
      "t": "spell",
      "id": 23925,
-     "pct": 20.6
+     "pct": 20.7
     },
     {
      "t": "spell",
@@ -2762,8 +2762,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 120924880,
-   "seconds": 21.1
+   "hpsActions": 121035746,
+   "seconds": 14.9
   },
   {
    "id": "paladin-prot",
@@ -2772,11 +2772,11 @@
    "role": "tank",
    "exp": false,
    "testing": false,
-   "dps": 533.9,
-   "dpsSd": 19.1,
+   "dps": 534.0,
+   "dpsSd": 19.2,
    "tps": 1778.4,
-   "dtps": 493.8,
-   "hps": 25.2,
+   "dtps": 494.4,
+   "hps": 25.3,
    "tmi": 8.0,
    "death": 0.0,
    "oom": 0,
@@ -2848,8 +2848,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 113596884,
-   "seconds": 17.6
+   "hpsActions": 113755911,
+   "seconds": 11.6
   },
   {
    "id": "druid-bear",
@@ -2858,10 +2858,10 @@
    "role": "tank",
    "exp": false,
    "testing": false,
-   "dps": 579.1,
-   "dpsSd": 28.7,
-   "tps": 1885.6,
-   "dtps": 606.1,
+   "dps": 578.7,
+   "dpsSd": 28.4,
+   "tps": 1884.5,
+   "dtps": 606.3,
    "hps": 86.8,
    "tmi": 2.5,
    "death": 0,
@@ -2934,8 +2934,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 390503264.89500594,
-   "seconds": 20.0
+   "hpsActions": 390803503.8900057,
+   "seconds": 13.8
   },
   {
    "id": "priest-disc",
@@ -2948,7 +2948,7 @@
    "dpsSd": 0,
    "tps": 227.2,
    "dtps": 0,
-   "hps": 303.6,
+   "hps": 303.7,
    "tmi": 0,
    "death": 0,
    "oom": 54.5,
@@ -2991,7 +2991,7 @@
     {
      "t": "spell",
      "id": 1316991,
-     "pct": 18.9
+     "pct": 19.0
     },
     {
      "t": "spell",
@@ -3005,8 +3005,8 @@
     }
    ],
    "absorbPct": 45.0,
-   "hpsActions": 1365933332.3678598,
-   "seconds": 5.8
+   "hpsActions": 1366814116.6386185,
+   "seconds": 4.2
   },
   {
    "id": "priest-holy",
@@ -3017,7 +3017,7 @@
    "testing": true,
    "dps": 0,
    "dpsSd": 0,
-   "tps": 380.8,
+   "tps": 380.7,
    "dtps": 8.0,
    "hps": 735.3,
    "tmi": 0,
@@ -3076,8 +3076,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 3308908261.888952,
-   "seconds": 6.5
+   "hpsActions": 3308080871.287509,
+   "seconds": 4.8
   },
   {
    "id": "paladin-holy",
@@ -3088,9 +3088,9 @@
    "testing": true,
    "dps": 0,
    "dpsSd": 0,
-   "tps": 167.5,
+   "tps": 167.6,
    "dtps": 8.0,
-   "hps": 505.0,
+   "hps": 505.3,
    "tmi": 0,
    "death": 0,
    "oom": 58.4,
@@ -3123,7 +3123,7 @@
     {
      "t": "spell",
      "id": 19943,
-     "pct": 53.2
+     "pct": 53.1
     },
     {
      "t": "spell",
@@ -3142,8 +3142,8 @@
     }
    ],
    "absorbPct": 0.0,
-   "hpsActions": 2272526662.0057745,
-   "seconds": 6.2
+   "hpsActions": 2273731155.992998,
+   "seconds": 2.4
   }
  ],
  "errors": {}

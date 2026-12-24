@@ -11,8 +11,8 @@
    "sha256": "f0088e0271c2d9f495ca6b9e77b8c64e076251d8d512f225f3d99d6d47ba248f"
   },
   ".github/workflows/release.yml": {
-   "bytes": 6165,
-   "sha256": "9c3a8ab2df1c0ba091fb257d2f16d17b4a2aafc07ad028498e64f9c9ea4d6b03"
+   "bytes": 7058,
+   "sha256": "8a2f44a73f14050715bd1c0e1058e163eb4e9657fd5387dd45892d6a302efda6"
   },
   ".github/workflows/test.yml": {
    "bytes": 1078,
@@ -35,16 +35,16 @@
    "sha256": "c7f9e22b6f10d45b08e0f4fcd5c88f0c0952d28ff7454663f7def6d75ef1243a"
   },
   "CHANGELOG.md": {
-   "bytes": 43083,
-   "sha256": "6b8a08381ff001a3973615cdbed90f521a64ae4274c255fe941af27732b475dd"
+   "bytes": 44540,
+   "sha256": "7f28392a251b8a92159d36b7203ac6b245463233a7f8973f541bbd9943b89d28"
   },
   "Data/Drops.lua": {
-   "bytes": 138969,
-   "sha256": "43745e95f9a26849eeb20ff8bbc2f0dfa019c6336ceb7479e07cd8f9c163db31"
+   "bytes": 138993,
+   "sha256": "3f25a3dbdccfdcd06d0d576dddc929f475cd8ced6ecb70a109860aaceb1b7ecf"
   },
   "Data/Instances.lua": {
-   "bytes": 76407,
-   "sha256": "175ace655a105f040dbb06b3cc343418223b637a4a563102ef1c75d802dfc9ce"
+   "bytes": 76562,
+   "sha256": "928942c4194c132b40e8c3e53dd3482256ef54046c079c348249624ea037f267"
   },
   "Data/Names.lua": {
    "bytes": 86218,
@@ -60,11 +60,11 @@
   },
   "LibForeverLoot.lua": {
    "bytes": 13712,
-   "sha256": "57512f4378f955723fbe25d87a8cec4caa8bfcfeeb5afef85c2b3ddb15627fdd"
+   "sha256": "476e64d1d48f9f19d2979e3d042cf37f8612169bd98f2db9dae4c6309025f0e1"
   },
   "LibForeverLoot.toc": {
    "bytes": 1394,
-   "sha256": "7c85fc2d032fe8997f8a47ee3d3c12d2c349bf3501faf23372618c54b0a74b6b"
+   "sha256": "727e24b81de2dd1284cc1777fd077889b9dfa57311cf9a77176a310678ae22cb"
   },
   "LibStub/LibStub.lua": {
    "bytes": 2196,
@@ -83,8 +83,8 @@
    "sha256": "9fe47433a889bb41b8860aa9a0c2f3e2d842f6c1807196e111d1427ff7d327fc"
   },
   "dataset/forever-loot.json": {
-   "bytes": 1186565,
-   "sha256": "35c9cf2f6361c1cbc1df3ea7cfd612d7c06b1b442f173ab5db5c15169ab293e8"
+   "bytes": 1187817,
+   "sha256": "e769e8228bcf083a0a0f6dfcb82b4c984abedd56835af0be0615596df152babc"
   },
   "lib.xml": {
    "bytes": 345,
@@ -107,12 +107,12 @@
    "sha256": "9785b190a77b9a12008afcfdcaa6ae688d9512cbf4fa6a3e6afdbabf640d13f5"
   }
  },
- "last_changed_utc": "2026-12-24T15:53:37Z",
+ "last_changed_utc": "2026-12-24T22:45:58Z",
  "source": "https://github.com/Danpiel/LibForeverLoot",
- "total_bytes": 1896292,
+ "total_bytes": 1900073,
  "upstream_commit": {
-  "date": "2026-12-24T11:59:19Z",
-  "message": "Data 2026.12.24.2",
-  "sha": "173e8414a1ac1f0bf0aef68688d4f64866d36b0e"
+  "date": "2026-12-24T19:17:40Z",
+  "message": "Data 2026.12.24.4",
+  "sha": "ecc4e8caf79967d8d44ba3e7a1b3486f247acc07"
  }
 }

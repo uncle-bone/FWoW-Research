@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 3944,
+ "file_count": 3949,
  "files": {
   ".dockerignore": {
    "bytes": 567,
@@ -58,6 +58,10 @@
    "bytes": 773,
    "sha256": "48e963166600e1617645c7977d53da6bade7d24fb13514f7cd9ffb0425eb9c2a"
   },
+  ".github/actions/install/action.yml": {
+   "bytes": 710,
+   "sha256": "cb0058e649b68550d031f2ec5bd3512d59bda0d88ab361a03a09ba16cee3b10f"
+  },
   ".github/dependabot.yml": {
    "bytes": 2658,
    "sha256": "f6b99993ad6376558f05036e2a0daaeb3dcc2b0333a548ad723e1e13827cbd26"
@@ -91,8 +95,8 @@
    "sha256": "f3c1227c40a9879f48d7ec65ae7bce62852cccec79808d45308d9afce6dc4c67"
   },
   ".github/workflows/checks.yml": {
-   "bytes": 8711,
-   "sha256": "c9350a25c51bcaed8a167feb1627b57f7ec38fef267c8037239020cc5e87e8e8"
+   "bytes": 9720,
+   "sha256": "f255a0a10d6bef78ef0f723bef42b81841f913c5947df9b5721a51118dc1025b"
   },
   ".github/workflows/deploy-worker.yml": {
    "bytes": 7058,
@@ -159,8 +163,8 @@
    "sha256": "a7f10ae045f69d77766db4781a6c93a1f2a711f17fafa165cd80227743ce1d3d"
   },
   "CHANGELOG.md": {
-   "bytes": 310209,
-   "sha256": "c13ec39f0f6981702ae30f6bca29df1553e4ebf6fc5f46f218771491e990a764"
+   "bytes": 311366,
+   "sha256": "533b6201dbbc30048d6b7868f04372cf86c6e828dbc4a2873571bf5b1777a51d"
   },
   "CODE_OF_CONDUCT.md": {
    "bytes": 5473,
@@ -1687,8 +1691,8 @@
    "sha256": "115500d4e069f35b722d29268f16eb2bce06cb633c576643ad53c9843146fe82"
   },
   "docs/2026-10-21-chat-connect-sign-in.md": {
-   "bytes": 4349,
-   "sha256": "1745ac6305b6b1d66fa51baf041aae212cf56ea5a8d5a1d430aa931e7d8ef3b8"
+   "bytes": 4983,
+   "sha256": "bb10571fe4ae5d64d5f4477f15d3c29fc75a8fa363c2bec56312d76bf32acda4"
   },
   "docs/2026-10-21-house-cleanup.md": {
    "bytes": 9205,
@@ -1915,8 +1919,8 @@
    "sha256": "3d887baa0575eeae541731e6a66b959e3d8b79f3a6c930c3ee51a03e813d29d7"
   },
   "docs/BUILD_REFRESH.md": {
-   "bytes": 13520,
-   "sha256": "c1ea79059cecb55dd061f46a3dc43b316e4a2b3b402b63d451a1fabf7e61963a"
+   "bytes": 13532,
+   "sha256": "c7039b50c09a9c6de76ffd821370d13e700390041729a02e82750421c5733600"
   },
   "docs/BUILD_WATCH.md": {
    "bytes": 10009,
@@ -1991,8 +1995,8 @@
    "sha256": "8720118018eaf930540400d0d4dc76446a37318a6b77c88e9317530628a7d116"
   },
   "docs/WORKFLOWS.md": {
-   "bytes": 17641,
-   "sha256": "9f408e00cf362e43296ce896acfd5d715b158c7ff94d118cbbb23cf389aabae8"
+   "bytes": 17887,
+   "sha256": "0fb213c2ea876f4d43467a834917878227be8ffbdfd0c2bab46c2648eb71b324"
   },
   "docs/architecture.md": {
    "bytes": 7740,
@@ -3687,8 +3691,8 @@
    "sha256": "d0f38dd1840512a4a6ed3e1748049a0cab54e0b8fb10fcffa907a0ebe54f17e2"
   },
   "kb/src/french.ts": {
-   "bytes": 2098,
-   "sha256": "5f7aecf46cf37bba9ea41d2106f8d97251b8e6a648b4419d0ed1cdf106072de5"
+   "bytes": 2118,
+   "sha256": "a6d4eed3e532fc47b726d0f78160d34281033e76ea000a8b18dacdd3d20faf0e"
   },
   "kb/src/game-name-rule.ts": {
    "bytes": 1459,
@@ -7819,8 +7823,8 @@
    "sha256": "578d449e5a54b0738f7e6cc7a2128465c56632691641cce2238d7c2c4ef8fb19"
   },
   "web/src/app/addons/addons.test.tsx": {
-   "bytes": 12688,
-   "sha256": "defd616d6461c9919bc0d2e1fe4fa54e9ebd3ee322f8ea206b03435bbbf673ae"
+   "bytes": 13030,
+   "sha256": "194f00ddc91dba7e882b0fa0346f46f5932eaf3528c7eef5699f5e179ac615ce"
   },
   "web/src/app/addons/ecosystem/ecosystem.test.tsx": {
    "bytes": 4943,
@@ -7831,8 +7835,8 @@
    "sha256": "d4c6f993bdb5d58561d44dd8a8ed328a0f30a7954577a6961f172ab6e9e9ad6e"
   },
   "web/src/app/addons/page.tsx": {
-   "bytes": 19265,
-   "sha256": "03d26c1f04815d3d1a07de3a727286c18f50ca21a2aed8e3d11c0311074750b2"
+   "bytes": 19416,
+   "sha256": "6c5ad702f69d9eeaefa0c9925348890db697ae84885755992ae9642c9bea6fff"
   },
   "web/src/app/addons/polestar/packs/page.tsx": {
    "bytes": 3904,
@@ -9215,8 +9219,8 @@
    "sha256": "f778e5321677e6e36410f108fe2bb922454ae3ac55de12cbcd660810dcb66b31"
   },
   "web/src/app/database/instances/[instance]/page.tsx": {
-   "bytes": 35807,
-   "sha256": "bb4e26abd3b6dbf1c365fe80f4bdcc946e82827840b2fefb41cd15b62dc29ebe"
+   "bytes": 35853,
+   "sha256": "681f4bc5fc8e4b60dcdb72fe3e270047baaf43e4ff1cd2cd2a83cc0813e9b42d"
   },
   "web/src/app/database/instances/[instance]/raid-entry.tsx": {
    "bytes": 1660,
@@ -9227,12 +9231,12 @@
    "sha256": "bf11f09be5bbaa02012af9d669feebe31d0c9540fed40cf3d2d26ea644498f7d"
   },
   "web/src/app/database/instances/instances.test.tsx": {
-   "bytes": 50939,
-   "sha256": "bb357ef37aebb91ecfa47e14b7fc70eaf7abcc2c9d8e93196ecb79d2b1f64023"
+   "bytes": 52085,
+   "sha256": "f353218a1ffabb5367a6d897a6b0a37bd06a17a93ba7756f5074f410e86e8fbb"
   },
   "web/src/app/database/instances/page.tsx": {
-   "bytes": 24043,
-   "sha256": "ac6d70ad0ac3b0938d36d650f24f0e47805bdc9f8d0915882b1d3c29c2216989"
+   "bytes": 24604,
+   "sha256": "1a78de0a133b263bff35ff6d5045ccac90d23bc08568d07d530bc8af08501329"
   },
   "web/src/app/database/item-sets/[id]/opengraph-image.tsx": {
    "bytes": 1195,
@@ -9343,8 +9347,8 @@
    "sha256": "709b1d125fdf2100bb04c22f128a78a9a90a9c623a91c4a47d3d2930ecfa605b"
   },
   "web/src/app/database/lists.test.tsx": {
-   "bytes": 30857,
-   "sha256": "59801692a77a3dcd5b240153e48f768617c7692b24f66315773bdfe6b2c23536"
+   "bytes": 30835,
+   "sha256": "ab2c954420b28194f19e908d27e1518dac21369036ed9c7382e191f0ab04b943"
   },
   "web/src/app/database/loot-tables.test.tsx": {
    "bytes": 12562,
@@ -9975,8 +9979,8 @@
    "sha256": "c1c6b5859b026b9d225aaebc8150d1c1295d5c064b72a93365ee3840c62b548d"
   },
   "web/src/app/home-live.test.tsx": {
-   "bytes": 14424,
-   "sha256": "45b0917aa09e9482a7094aa19c43972980a12a97281c8b2fd34390375dd7a6b3"
+   "bytes": 14116,
+   "sha256": "4099240dd4d22701308cd7f0e7f4d036d79808845699801e0ab4d5f4f004e6e3"
   },
   "web/src/app/home.test.tsx": {
    "bytes": 6465,
@@ -10507,12 +10511,12 @@
    "sha256": "a31b9397eb31fd816724471a6a0d32054522ae9a47702a7910bc35b8dd99bf48"
   },
   "web/src/app/settings/page.test.tsx": {
-   "bytes": 16777,
-   "sha256": "832bda62785fcc4aac5d237ab9d66ed96d8fa5856753b55a7cf22c963d8df216"
+   "bytes": 16771,
+   "sha256": "2ef790e370625ecf308020469eb68c24d4b1bb67f61274e8282e233974ad1efb"
   },
   "web/src/app/settings/page.tsx": {
-   "bytes": 17260,
-   "sha256": "99942357a11b837165779d6ac0d9e978553c1d300a14e9c68dd4e95e6c92c4c5"
+   "bytes": 17387,
+   "sha256": "86d97d3b08db0ff19f923266aaaa9114daac7ab3ee867b1726503a964b872a5c"
   },
   "web/src/app/settings/social.test.tsx": {
    "bytes": 1166,
@@ -11031,12 +11035,12 @@
    "sha256": "68eceb970730c3ba51a4d05ba9464b1955b27bae5c61032d90979aa0ef98998f"
   },
   "web/src/app/tools/professions/[profession]/page.test.tsx": {
-   "bytes": 52589,
-   "sha256": "63245fc5f98f06b85b8d559563ee12afbf5f7a0d1998e4d6e4794f24d1913544"
+   "bytes": 52518,
+   "sha256": "ea46118c94591e4d4d54143b750f9fa31e982e38a0cb3903a105913da9ab893b"
   },
   "web/src/app/tools/professions/[profession]/page.tsx": {
-   "bytes": 45227,
-   "sha256": "a02f863ee854e59c2b6ebee93c3328752dc1b74d9af78e511c60421bf3e6f5ac"
+   "bytes": 45071,
+   "sha256": "45b93701817ae6119a1dd7599d59589f850d7c72bf7cfc1ebd117d2db16dca34"
   },
   "web/src/app/tools/professions/controls.ts": {
    "bytes": 304,
@@ -11051,16 +11055,16 @@
    "sha256": "25043264355dc59b9f175c166ab5a7ebef89dc9d3f05a2a2c8262a9b218de405"
   },
   "web/src/app/tools/professions/delivery-cost/page.test.tsx": {
-   "bytes": 12226,
-   "sha256": "6802b53229064b0702052d65361cd1f741f42850b3777c0f821b48ed6405d94b"
+   "bytes": 13463,
+   "sha256": "07b5c5cb0f05fc5e93314fc5a5b36447789f87d19eeb660f96d0b0c95fcc18ce"
   },
   "web/src/app/tools/professions/delivery-cost/page.tsx": {
-   "bytes": 13808,
-   "sha256": "ad050d47e0afda41da78cbadd286c931eb7689cc9eac61e13cd389cb876e68ba"
+   "bytes": 14854,
+   "sha256": "8c2c04a9fd9a2ad9b1c9f4013759a5e419c7537095b375d72d2cb3ff845c8b4c"
   },
   "web/src/app/tools/professions/hub.test.tsx": {
-   "bytes": 3632,
-   "sha256": "f37a5816cf247888b508a1ce282c1d99b83ec83e7a20f28e3b60a8428da52657"
+   "bytes": 3746,
+   "sha256": "01b5b1062d682541c52cf2e4679b4557787a50cfd430a85552b28d5edbf86a56"
   },
   "web/src/app/tools/professions/item-link.tsx": {
    "bytes": 551,
@@ -11087,8 +11091,8 @@
    "sha256": "fbaf71765ba259765e8a5b96363c9fe168bf897d403919095448a6bb55e2e3d4"
   },
   "web/src/app/tools/professions/page.tsx": {
-   "bytes": 8790,
-   "sha256": "cf5a3ad50c1580997c670f9747f63594f5b9239cbae1820111c5aea1ffac61b9"
+   "bytes": 8634,
+   "sha256": "ab52bddea6697e2da84e1973a2bfd0ecb8b308ed6ab251515fe40beb12da5a49"
   },
   "web/src/app/tools/professions/picker.tsx": {
    "bytes": 1425,
@@ -11119,12 +11123,12 @@
    "sha256": "fcf5b8b2494dbddb699f987d6332a1b380a4f0671d1fc688a3d0678461d6ffae"
   },
   "web/src/app/tools/raid/RaidBuilder.tsx": {
-   "bytes": 38473,
-   "sha256": "45b464fef8655c498d3f83d8aca2c4c61ddda72a057c02571593f53b76cb154d"
+   "bytes": 40994,
+   "sha256": "dd28dc081c4ad5295fe818d591e90b612891a18049c766eeba41f22c2efad025"
   },
   "web/src/app/tools/raid/RaidView.tsx": {
-   "bytes": 6928,
-   "sha256": "ccb3029d6cc55ddf0088032a34d2389865f54231bae02f0def227668f8dc030f"
+   "bytes": 6935,
+   "sha256": "b14dd4b195215766def6f5ee22871e9384fb3ba09bbb42ff3b68252c0af4ab28"
   },
   "web/src/app/tools/raid/card/route.test.ts": {
    "bytes": 747,
@@ -11147,8 +11151,8 @@
    "sha256": "86a23683bed3e57cf829de3fac05a7e67c7ceba981264f126f2565ac4d691fe8"
   },
   "web/src/app/tools/raid/raid-builder.test.tsx": {
-   "bytes": 19706,
-   "sha256": "b8b9b1cc60689b57967525f9f02acaa8f3554c60d47757c5cf0825ca6081669a"
+   "bytes": 24708,
+   "sha256": "dab5c7021a58534ed1603c258c890b42761f64af97b5719e44d8de50a08687ed"
   },
   "web/src/app/tools/raid/raid-glide.test.tsx": {
    "bytes": 6390,
@@ -11391,8 +11395,8 @@
    "sha256": "58e0d198c16e07b3ced836eb21240445a38f620dc9a57aea095ce21543198fd6"
   },
   "web/src/components/LoreSection.tsx": {
-   "bytes": 1590,
-   "sha256": "7d95075b850e7f3874429df9e1e5414962af5baaea81c74cdd484ffc8ffc4b6a"
+   "bytes": 2659,
+   "sha256": "f334133b89b30471603b5fa007912d50b4c621ee1c13510484bd05fc21fe4a76"
   },
   "web/src/components/LoreSource.tsx": {
    "bytes": 1152,
@@ -11515,12 +11519,12 @@
    "sha256": "d8ebf9b256e9745a389c93670904840212dc01df30c08928fea783ca9897de11"
   },
   "web/src/components/chat/ChatClient.tsx": {
-   "bytes": 57262,
-   "sha256": "d4a745dddb44c7a470436e33c06eda316332ca913df854fd763cfb13330f7fd4"
+   "bytes": 62213,
+   "sha256": "4e8d8c4e8f992878ddbb68d7c24e69333e9e2414ff6c93f964291deb5c62da10"
   },
   "web/src/components/chat/ChatKeys.tsx": {
-   "bytes": 19267,
-   "sha256": "ac870d9e58cb105ff28c1b8e0d6b16ffebc13771a3cdb40a9c08c343aa753e6a"
+   "bytes": 24182,
+   "sha256": "2c9c70a1aa697eaf60fe05aee2f156f901726a3032b9693dce40cf23fe38407e"
   },
   "web/src/components/chat/ChatLibrary.test.tsx": {
    "bytes": 6373,
@@ -11535,8 +11539,8 @@
    "sha256": "24dea6dcdd2f7494eed1a1488af572f41340a03dbdbedcfc13eef191e70b9b00"
   },
   "web/src/components/chat/Composer.tsx": {
-   "bytes": 13067,
-   "sha256": "30364f58c822ada431f21c4f58aa34b88ea9bceb2b17d796525c3ed92c0ef100"
+   "bytes": 14017,
+   "sha256": "b7de3442d3d261bebcb7d6de6c4fcf5aba2247845f9e7dde01c547b058b8e526"
   },
   "web/src/components/chat/ConversationRail.test.tsx": {
    "bytes": 1098,
@@ -11553,6 +11557,10 @@
   "web/src/components/chat/Dictation.tsx": {
    "bytes": 8420,
    "sha256": "6acc8d7c0f427a862a74d913e7a98c0bff8d6eebf05c04bbce428cba720f9751"
+  },
+  "web/src/components/chat/FreeNotice.tsx": {
+   "bytes": 1247,
+   "sha256": "7185e2d537e12eb09fde8c12b30fe1f0c218e7921708d1f88e40a12e69e79e0a"
   },
   "web/src/components/chat/ItemResult.test.tsx": {
    "bytes": 8845,
@@ -11590,9 +11598,13 @@
    "bytes": 8744,
    "sha256": "05ac1003d82ea0bad543ef25d884dc922f887e49e86c12f86baf816ec1fa366f"
   },
+  "web/src/components/chat/ai-panel.test.tsx": {
+   "bytes": 17352,
+   "sha256": "4d0267cc446384179d7f03336e3b40982b5db562df9c15f9542984880ae01f99"
+  },
   "web/src/components/chat/chat-boundary.test.tsx": {
-   "bytes": 2272,
-   "sha256": "274c86e0a735e343f71ab1d8d13405038b47e24317ea8d4809af38e27632742c"
+   "bytes": 2294,
+   "sha256": "4f88755860f29263e3ea122f9d94c4ab04410f2efefe3abc4884e319ebbfbb4c"
   },
   "web/src/components/chat/chat-free.test.tsx": {
    "bytes": 15434,
@@ -11611,8 +11623,8 @@
    "sha256": "5ec31b6ee8dbc7487d3983e74edcc79557fb05f7d4bb8c30dc9876b46d3af316"
   },
   "web/src/components/chat/chat.test.tsx": {
-   "bytes": 42023,
-   "sha256": "502caae4c5922293c0bcc096711b01934205d4be82b0a3e968bb29e0e5c38169"
+   "bytes": 42120,
+   "sha256": "6af9121aed5db411a532e09471dfed5c2760185dafd9c8342f7c28f84330734b"
   },
   "web/src/components/chat/mixed-sources.test.tsx": {
    "bytes": 5519,
@@ -11623,8 +11635,8 @@
    "sha256": "41b4c0304ac339da45e541b69cdbd997107a2b87993c56b52c792e5f5b081de3"
   },
   "web/src/components/chat/workspace.test.tsx": {
-   "bytes": 42292,
-   "sha256": "1a698f29acbdb6677b89726027f98a84cd248f553337c1d499d43969666d0777"
+   "bytes": 43279,
+   "sha256": "90e954a1f5d74b0434645c9944e719e7ce5ef761cde328eee8b17642693acef5"
   },
   "web/src/components/classes/ClassContextChip.tsx": {
    "bytes": 6396,
@@ -11635,8 +11647,8 @@
    "sha256": "c02a2ec73fcc81d3767603eb63e44c6ae678c062dfc9fc6071638bf98167e838"
   },
   "web/src/components/classes/class-context.test.tsx": {
-   "bytes": 26100,
-   "sha256": "d6024e3f7ecb4a5d031c2e75d9391d51cce668033c1258b2b3045cfecae830a0"
+   "bytes": 26029,
+   "sha256": "9e3e3c9fe103f0e15a2bf4316b4a5f17ac6a09939ece391b6833e2b590f50f41"
   },
   "web/src/components/comments/CommentBody.tsx": {
    "bytes": 1891,
@@ -11871,8 +11883,8 @@
    "sha256": "5e8082414d59be544eca38007b94d15c0051d6855bcde671426e6f4a9d7fee4b"
   },
   "web/src/components/home/LivePanels.tsx": {
-   "bytes": 7947,
-   "sha256": "c2bb948981c2c5bf0e577ce343518b6f960bf8f65feb1f8e24702d8b819c70b7"
+   "bytes": 7993,
+   "sha256": "5b8a722b968d1018c653749e507a12540c3b651f4d33c9fbf0a1fad737cdf4bc"
   },
   "web/src/components/home/RaidBrief.tsx": {
    "bytes": 1601,
@@ -11895,8 +11907,8 @@
    "sha256": "958fee00425e6e2c789c55a45a89b98bcd8f88d5cb341bdc9f3b3f7644a386b4"
   },
   "web/src/components/lore-section.test.tsx": {
-   "bytes": 1002,
-   "sha256": "259fccc215a878698684bb16ae34c605109506601935453476e9f06c0a1d414b"
+   "bytes": 2688,
+   "sha256": "1658a114a65c48f1b2119f98f9979adcd3fabcbf15af1d056e1e66b6aa71799e"
   },
   "web/src/components/map/LeafletMap.tsx": {
    "bytes": 19167,
@@ -13223,8 +13235,8 @@
    "sha256": "9e4c89254fc4d5685d8ca6cf72c0ed45e1eed086d522db90903dd1cb025433dd"
   },
   "web/src/lib/auth/db.ts": {
-   "bytes": 6208,
-   "sha256": "1cda1f3cd659a7cb0c38803d7684147c71d860395ebcff65d37adf6edd77c62c"
+   "bytes": 6362,
+   "sha256": "b8eed6afaad72d1671559c90bc0f110b3fc835e2e9ae979b512f0c8ed9e52c9a"
   },
   "web/src/lib/auth/device-accounts.ts": {
    "bytes": 5732,
@@ -13515,12 +13527,20 @@
    "sha256": "59cec3daaaaa26c77c0562828e03f609bbcefccd6576bdc24d91523c209205ce"
   },
   "web/src/lib/chat/agent.test.ts": {
-   "bytes": 85456,
-   "sha256": "efb52d5da9fe66106c51ed4261586f5d442d9b7da79113aa3616795dc77e644e"
+   "bytes": 97713,
+   "sha256": "f46a01c06897be56a08454e527de368ae78132321cf3976be9e1f160e16895b7"
   },
   "web/src/lib/chat/agent.ts": {
-   "bytes": 56276,
-   "sha256": "f58b98a4ec8111c9f1c09b742e94536fbc5551882ca88a8c232a4ed74592fed0"
+   "bytes": 60136,
+   "sha256": "527d960b0d49352bd33c1b1892c192a6b995604785a4c5d0ba3589e8cbd1e8b2"
+  },
+  "web/src/lib/chat/ai-options.test.ts": {
+   "bytes": 7018,
+   "sha256": "67fc8871e054cde8dc39d9c3caea3c208b74ef514b684c659640a1fdfa467537"
+  },
+  "web/src/lib/chat/ai-options.ts": {
+   "bytes": 15795,
+   "sha256": "f2c41b1e11890a6d1449a34a0e9db8fd29ee32ac6cf75e1a61dfd995909e6e39"
   },
   "web/src/lib/chat/attunement.test.ts": {
    "bytes": 1763,
@@ -13599,12 +13619,12 @@
    "sha256": "be3b1693165300974b3a40f9d82ca9d92c74f3333002a89311bc42dd584590d4"
   },
   "web/src/lib/chat/free-chat.test.ts": {
-   "bytes": 47994,
-   "sha256": "1e3248ab50c797e0ad53e032e2276c80a6c6837b62927e6b940ee555920fc3ab"
+   "bytes": 55072,
+   "sha256": "41ff19b4d73c6ec8d92afccf1c6b0d5f331270878a36db047b37e77665ec0225"
   },
   "web/src/lib/chat/free-chat.ts": {
-   "bytes": 29926,
-   "sha256": "9e82c080ace8d2383d23f2528c277259a8990d9676d2839d8ab74ab71795e1e7"
+   "bytes": 32470,
+   "sha256": "b388048e0f2b7eec70c230efca09cd5f6451d5e61b4ef01d2c5e53cec06828ef"
   },
   "web/src/lib/chat/free-names.ts": {
    "bytes": 523,
@@ -13663,12 +13683,12 @@
    "sha256": "1f4e0947f1fc9f4085359c90cad8cd8bf56c417c81cc35396a3f5915ea9b0a59"
   },
   "web/src/lib/chat/store.test.ts": {
-   "bytes": 7997,
-   "sha256": "e3f11cfc7f9552c31e957d663c6e6a4cdde0f5c97ecb77889803dd60d1bca02d"
+   "bytes": 7838,
+   "sha256": "4d67ae3d6cdf584ec51bd51b2d4eb47f7f40bec4b82b006b4f0729589531344a"
   },
   "web/src/lib/chat/store.ts": {
-   "bytes": 10349,
-   "sha256": "6c5191b4b1a33fd36f0ea4648c13239bfe88b3acba0c98e1afcb20765025a8f6"
+   "bytes": 10166,
+   "sha256": "8a2485f5fb7740d77f2f2bf54ca3a2f04878b18fd51acfe74fbdb6d2154e737e"
   },
   "web/src/lib/chat/workspace-api.test.ts": {
    "bytes": 8158,
@@ -14227,8 +14247,8 @@
    "sha256": "ccfbb2925404f4fd76e65951f66bba0a4e681907f4f21cda785d78cb35d7370a"
   },
   "web/src/lib/guilds.ts": {
-   "bytes": 36964,
-   "sha256": "11e3bcf6c7546677ff3bc4aebb7855680ffbc8e80400f9b1cd39ac515005b6c5"
+   "bytes": 36785,
+   "sha256": "6b3b8598ba2d5111c20e72ada2693ea4f465f46c525e7c0bcd46f049dac4f058"
   },
   "web/src/lib/home-live.names.test.ts": {
    "bytes": 2060,
@@ -14995,8 +15015,8 @@
    "sha256": "418a337b90bd7d73d21c968238f5daf66f40bb97b519a0874b7c346c4b416353"
   },
   "web/src/lib/raid.ts": {
-   "bytes": 15549,
-   "sha256": "34c3a9304fad12d30abdd7826726b3beb10a690ecfc467abcf8b660138e25c18"
+   "bytes": 16343,
+   "sha256": "26be3533a606d392254987a9ad69b25328da6002ade5ba36b6aca48d688d7c15"
   },
   "web/src/lib/ranking-weeks-store.test.ts": {
    "bytes": 5423,
@@ -15059,12 +15079,12 @@
    "sha256": "720ab5cf0c0e53b0e280ce7d725d8153370582ff081a79584536e1465ad24b58"
   },
   "web/src/lib/release.test.ts": {
-   "bytes": 5721,
-   "sha256": "d4ae4793d8070ea7f69e7dc55d6d22f28d6686981bb93d1181bda4d5c9fddbf8"
+   "bytes": 9897,
+   "sha256": "2380b386dcb019b90464811daff867073ce8339de413fae27842c37a0293e883"
   },
   "web/src/lib/release.ts": {
-   "bytes": 2831,
-   "sha256": "850bba8c8a3fd3b054a1d4a6b1cd3e4f148bff0326d8f78c11414b8e1ca46313"
+   "bytes": 3389,
+   "sha256": "1da893c0870c69d34589e6cd081703cdaad9bc8ea448fd561a6322283babfb63"
   },
   "web/src/lib/replay-store.test.ts": {
    "bytes": 4760,
@@ -15779,12 +15799,12 @@
    "sha256": "aaa4cf272b291c98f36cd04f0900e548c95d3e31de240c67acf912625af6c509"
   }
  },
- "last_changed_utc": "2026-12-24T15:53:34Z",
+ "last_changed_utc": "2026-12-24T22:45:54Z",
  "source": "https://github.com/Everloot/everloot",
- "total_bytes": 117098339,
+ "total_bytes": 117200672,
  "upstream_commit": {
-  "date": "2026-12-24T15:36:40Z",
-  "message": "fix(web): price tables fit a phone without sliding sideways (#2224)",
-  "sha": "ae883e2a4dc8769068797412ed7ebab68e7bba73"
+  "date": "2026-12-24T22:15:00Z",
+  "message": "feat(web): say what is missing and leave out what is empty (#2212)",
+  "sha": "106ba1e7a961462052fb9bfa366b8132a55445c5"
  }
 }

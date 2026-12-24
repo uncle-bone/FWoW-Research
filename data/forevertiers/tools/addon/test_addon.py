@@ -40,6 +40,8 @@ local function widget(name)
 	function o:GetScript(k) return self._scripts[k] end
 	function o:RegisterEvent(e) self._events[e] = true end
 	function o:UnregisterEvent(e) self._events[e] = nil end
+	function o:SetEnabled(v) self._enabled = v end
+	function o:SetHeight(h) self._h = h end
 	function o:GetStringWidth() return #(self._text or "") * 6 end
 	function o:GetWidth() return rawget(self, "_w") or 100 end
 	function o:SetWidth(w) self._w = w end
@@ -87,6 +89,7 @@ end }
 C_Timer = { After = function(t, f) f() end }
 TOOLTIP_CALLS = {}
 ALTS = 0
+STATS, NO_STATS, TALLEST, STAT_SAMPLE = 0, 0, 0, false
 TooltipDataProcessor = { AddTooltipPostCall = function(kind, f) TOOLTIP_CALLS[#TOOLTIP_CALLS + 1] = f end }
 Enum = { TooltipDataType = { Item = 0 } }
 GameTooltip = widget("GameTooltip")
@@ -348,6 +351,57 @@ def run(addon, locale):
 					end
 				end
 			end
+			-- the stats button: on every tab with gear, the panel shows the sheet of that tab's set
+			local sb
+			for _, f in ipairs(FRAMES) do if f._name == "Button:nil" and rawget(f, "_text") == ns.L.stats_button then sb = f end end
+			assert(sb, "stats button not found")
+			sb._scripts.OnEnter(sb)
+			sb._scripts.OnClick(sb)
+			local sp
+			local function look() for _, f in ipairs(FRAMES) do if f._name == "Frame:ForeverTiersStats" then sp = f end end end
+			for _, f in ipairs(FRAMES) do
+				if f._name == "Button:nil" and rawget(f, "key") and f:IsShown() then
+					f._scripts.OnClick(f)
+					look()
+					local part = (f.key == "pre" and b.pre) or (f.key == "bis" and b.bis) or b.raids[f.key]
+					assert(sb._enabled == (part ~= nil), "stats button on " .. f.key)
+					if not part then
+						assert(not sp or not sp:IsShown(), "stats shown for the consumables")
+					else
+						assert(sp and sp:IsShown(), "no stats panel on " .. f.key)
+						if part.stats then
+							STATS = STATS + 1
+							local seen, n = {}, 0
+							for _, l in ipairs(sp.lines) do
+								if l.solo._text ~= "" and l.solo._text ~= nil then n = n + 1; seen[l.name._text] = l end
+							end
+							assert(n >= 12, id .. " " .. f.key .. ": only " .. n .. " stats")
+							for i, key in ipairs(D.statKeys) do
+								if key == "hp" or key == "sta" then
+									local l = seen[ns.L.stats[key]]
+									assert(l and l.solo._text == tostring(part.stats.solo[i]) and l.raid._text == tostring(part.stats.raid[i]), "wrong " .. key)
+								end
+								assert(ns.L.stats[key], "stat without a name: " .. key)
+							end
+							TALLEST = math.max(TALLEST, sp._h)
+							STAT_SAMPLE = sp
+						else
+							NO_STATS = NO_STATS + 1
+							assert(sp.note._text == ns.L.stats_none, "no word about the missing stats")
+						end
+					end
+				end
+			end
+			-- an item click takes the panel's place, and the button brings it back; a second press closes it
+			for _, f in ipairs(FRAMES) do if f._name == "Button:nil" and rawget(f, "key") == "pre" then f._scripts.OnClick(f) end end
+			assert(sp:IsShown(), "stats gone on the way back")
+			for _, r in ipairs(FRAMES) do
+				if r._name == "Button:nil" and rawget(r, "itemID") and rawget(r, "slotIndex") == nil and r:IsShown() then r._scripts.OnClick(r, "RightButton") break end
+			end
+			assert(not sp:IsShown(), "stats still shown beside the item panel")
+			sb._scripts.OnClick(sb); assert(sp:IsShown(), "stats not back")
+			for _, f in ipairs(FRAMES) do if f._name == "Frame:ForeverTiersPanel" then assert(not f:IsShown(), "both panels shown") end end
+			sb._scripts.OnClick(sb); assert(not sp:IsShown(), "stats not closed")
 			assert(tabsSeen >= 3, id .. ": only " .. tabsSeen .. " tabs")
 			-- item tooltip for the build's BiS chest
 			for _, f in ipairs(TOOLTIP_CALLS) do
@@ -392,6 +446,7 @@ def run(addon, locale):
     print(f'{locale}: {res[0]} builds, {res[1]} rows shown, {res[2]} tooltip lines, {res[3]} links, '
           f'{res[4]} item loads; saved chars: {len(list(db["chars"].keys()))}')
     print(f'  {lua.eval("ALTS")} alternatives shown; {routes} route checks')
+    print(f'  stats: {lua.eval("STATS")} sets shown, {lua.eval("NO_STATS")} without, tallest panel {lua.eval("TALLEST")}')
     sample = [x for x in lua.eval('TT_LINES').values() if 'Forever Tiers' in str(x)][:2]
     print('  tooltip sample:', sample)
 

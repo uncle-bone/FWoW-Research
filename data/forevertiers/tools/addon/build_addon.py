@@ -4,7 +4,8 @@
 
 The addon code lives in addon/ForeverTiers/ (Core.lua, Locale.lua, ForeverTiers.toc). This script copies it and writes
 Data.lua from data/gear.json (sim gear per build), data/raids.json (where raid items drop), data/bis.json (where the
-pre-BiS items come from) and data/item-info.json (where NPCs stand, quest levels), and stamps the version (the date of the gear data) in the .toc. The site's deploy runs it,
+pre-BiS items come from) and data/item-info.json (where NPCs stand, quest levels) and
+data/gear-stats.json (the character sheet of each gear set, tools/sims/stats.py), and stamps the version (the date of the gear data) in the .toc. The site's deploy runs it,
 so https://forevertiers.github.io/ForeverTiers.zip always holds the numbers the site shows.
 """
 import argparse
@@ -56,6 +57,8 @@ def lua(v, ind=''):
 def data():
     gear, raids, bis = load('data/gear.json'), load('data/raids.json'), load('data/bis.json')
     info = load('data/item-info.json')
+    sheets = load('data/gear-stats.json')['builds'] if os.path.exists(os.path.join(ROOT, 'data', 'gear-stats.json')) else {}
+    stat_keys = sorted({k for b in sheets.values() for s in b['sets'].values() for m in ('solo', 'raid') for k in s[m]})
     slots = gear['slots']
     raid_list = [{'id': r['id'], 'name': r['name'], 'bosses': r['bosses']} for r in raids['raids']]
     # raid items, with the boss drops only the pre-BiS lists name (same rule as the gear sim); Lua is 1-based
@@ -74,7 +77,17 @@ def data():
                 elif it.get('zone'):
                     src[it['id']] = ['zone', '', it['zone']]
 
-    def part(p):
+    def sheet(bid, name, p):
+        """The stats of a set, one number per stat_keys; None when they were worked out for other items."""
+        s = (sheets.get(bid) or {}).get('sets', {}).get(name)
+        if not s or s['gear'] != [g[0] for g in p['gear']]:
+            missing.append('%s/%s' % (bid, name))
+            return None
+        return {m: [s[m].get(k, 0) for k in stat_keys] for m in ('solo', 'raid')}
+
+    missing = []
+
+    def part(bid, set_name, p):
         out = {'value': p['value'], 'gear': [g[0] for g in p['gear']]}
         if 'base' in p:
             out['base'] = p['base']
@@ -86,6 +99,9 @@ def data():
         alts = {slots.index(name) + 1: [[c['id'], c['gain']] for c in lst] for name, lst in (p.get('alts') or {}).items()}
         if alts:
             out['alts'] = alts
+        stats = sheet(bid, set_name, p)
+        if stats:
+            out['stats'] = stats
         return out
 
     builds, order = {}, []
@@ -98,11 +114,17 @@ def data():
                 cons.append([k, v if isinstance(v, list) else [v]])
         builds[bid] = {
             'cls': b['spec'].split('-')[0].upper(), 'spec': b['spec'], 'name': b['name'], 'role': b['role'],
-            'lower': bool(b.get('lowerBetter')), 'pre': part(b['pre']),
-            'raids': {r: part(v) for r, v in b['raids'].items()}, 'bis': part(b['bis']), 'cons': cons,
+            'lower': bool(b.get('lowerBetter')), 'pre': part(bid, 'pre', b['pre']),
+            'raids': {r: part(bid, r, v) for r, v in b['raids'].items()}, 'bis': part(bid, 'bis', b['bis']), 'cons': cons,
         }
+        race = (sheets.get(bid) or {}).get('race')
+        if race:
+            builds[bid]['race'] = race.removeprefix('Race')
         order.append(bid)
+    if missing:
+        print('no stats for %d sets (tools/sims/stats.py has not run on this gear): %s' % (len(missing), ', '.join(missing[:6])))
     return {
+        'statKeys': stat_keys,
         'sim': gear['sim'], 'generated': gear['generated'], 'iterations': gear['iterations'],
         'raids': raid_list, 'doors': {r['id']: DOORS[r['id']] for r in raid_list if r['id'] in DOORS}, 'raidItem': raid_item, 'src': src, 'order': order, 'builds': builds,
         # where to walk without the Polestar addon: NPC id -> {area id, x, y}; quest id -> quest level

@@ -59,6 +59,26 @@ local L = {
 		"Ring", "Ring", "Trinket", "Trinket", "Main hand", "Off hand", "Ranged / relic",
 	},
 	metric = { dps = "DPS", healer = "HPS", tank = "DTPS" },
+	stats_button = "Stats",
+	stats_hint = "Every stat your character has with the gear set of this tab.",
+	stats_title = "Stats with: %s",
+	col_solo = "No buffs",
+	col_raid = "In raid",
+	stats_note = "No buffs: gear, enchants and talents of the simmed build. In raid: with raid buffs and consumables. Your race, talents and enchants change these numbers. Source: WoWSims.",
+	stats_none = "The stats of this set are not worked out yet. Update the addon later.",
+	stat_groups = { attributes = "Attributes", melee = "Melee", ranged = "Ranged", spell = "Spell", defense = "Defense", resist = "Resistances" },
+	stats = {
+		hp = "Health", mana = "Mana", hp5 = "Health per 5 s", str = "Strength", agi = "Agility", sta = "Stamina",
+		int = "Intellect", spi = "Spirit", ap = "Attack power", mHit = "Hit", mCrit = "Critical", mHaste = "Haste",
+		ohHit = "Off-hand hit", ohCrit = "Off-hand critical", exp = "Expertise", arp = "Armor penetration",
+		rap = "Ranged attack power", rHit = "Hit", rCrit = "Critical", rHaste = "Haste", sp = "Spell damage",
+		heal = "Healing", arcane = "Arcane damage", fire = "Fire damage", frost = "Frost damage", holy = "Holy damage",
+		nature = "Nature damage", shadow = "Shadow damage", sHit = "Spell hit", sCrit = "Spell critical",
+		sHaste = "Spell haste", pierce = "Spell piercing", mp5 = "Mana per 5 s", armor = "Armor", def = "Defense",
+		dodge = "Dodge", parry = "Parry", block = "Block", blockValue = "Block value", rArcane = "Arcane", rFire = "Fire",
+		rFrost = "Frost", rNature = "Nature", rShadow = "Shadow",
+	},
+	races = { WindshaperSkyborne = "Windshaper Skyborne", NightElf = "Night Elf" },
 }
 
 if GetLocale() == "ptBR" then
@@ -94,6 +114,29 @@ if GetLocale() == "ptBR" then
 	L.note_cons = "Os consumíveis que o simulador usa nesta build."
 	L.tank_note = "Tanques: escolhido pelo menor dano recebido (sem contar ameaça)."
 	L.have = "%d de %d equipados"
+	L.stats_button = "Status"
+	L.stats_hint = "Todos os status do seu personagem com o set desta aba."
+	L.stats_title = "Status com: %s"
+	L.col_solo = "Sem buffs"
+	L.col_raid = "Em raide"
+	L.stats_note = "Sem buffs: equipamento, encantamentos e talentos da build simulada. Em raide: com buffs de raide e consumíveis. Sua raça, talentos e encantamentos mudam estes números. Fonte: WoWSims."
+	L.stats_none = "Os status deste set ainda não foram calculados. Atualize o addon mais tarde."
+	L.stat_groups = { attributes = "Atributos", melee = "Corpo a corpo", ranged = "À distância", spell = "Magia", defense = "Defesa", resist = "Resistências" }
+	L.stats = {
+		hp = "Vida", mana = "Mana", hp5 = "Vida a cada 5 s", str = "Força", agi = "Agilidade", sta = "Vigor",
+		int = "Intelecto", spi = "Espírito", ap = "Poder de ataque", mHit = "Acerto", mCrit = "Crítico", mHaste = "Aceleração",
+		ohHit = "Acerto (mão sec.)", ohCrit = "Crítico (mão sec.)", exp = "Aptidão", arp = "Penetração de armadura",
+		rap = "Poder de ataque à dist.", rHit = "Acerto", rCrit = "Crítico", rHaste = "Aceleração", sp = "Dano mágico",
+		heal = "Cura", arcane = "Dano arcano", fire = "Dano de fogo", frost = "Dano de gelo", holy = "Dano sagrado",
+		nature = "Dano de natureza", shadow = "Dano de sombra", sHit = "Acerto mágico", sCrit = "Crítico mágico",
+		sHaste = "Aceleração mágica", pierce = "Penetração mágica", mp5 = "Mana a cada 5 s", armor = "Armadura", def = "Defesa",
+		dodge = "Esquiva", parry = "Aparo", block = "Bloqueio", blockValue = "Valor de bloqueio", rArcane = "Arcano",
+		rFire = "Fogo", rFrost = "Gelo", rNature = "Natureza", rShadow = "Sombra",
+	}
+	L.races = {
+		Human = "Humano", Dwarf = "Anão", Gnome = "Gnomo", NightElf = "Elfo Noturno", Orc = "Orc", Troll = "Troll",
+		Tauren = "Tauren", Undead = "Morto-vivo", WindshaperSkyborne = "Windshaper Skyborne",
+	}
 	L.trash = "Trash"
 	L.quest = "Missão"
 	L.craft = "Profissão"

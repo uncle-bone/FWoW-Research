@@ -23,6 +23,8 @@ end
 local db, char, playerClass
 local frame, rows, tabs, buildButton, valueText, noteText, footText
 local panel, selected -- the side panel, and the row data it shows
+local statsPanel, statsButton
+local statsOpen = false -- the stats panel stays open from tab to tab until it is closed or an item is clicked
 local tooltipIndex = {}
 local pending = {}
 
@@ -355,6 +357,11 @@ local function rowClick(row, button)
 		return
 	end
 	if row.slotIndex ~= false then -- a row of the window; an alternative in the panel keeps the panel as it is
+		statsOpen = false -- one side panel at a time
+		if statsPanel then
+			statsPanel:Hide()
+			statsButton:UnlockHighlight()
+		end
 		selected = { itemID = row.itemID, alts = row.alts, lower = row.lower, unit = row.unit, label = row.label }
 		ns.RefreshPanel()
 	end
@@ -375,10 +382,11 @@ local function fmtChange(gain, lower)
 	return "|cff" .. (better and "33ff33" or "ff6666") .. (plus and "+" or "-") .. fmtGain(math.abs(gain)) .. "|r"
 end
 
-local function createPanel()
-	local ok, p = pcall(CreateFrame, "Frame", "ForeverTiersPanel", frame, "BackdropTemplate")
+-- An empty panel to stand beside the window, with its close button in `close`.
+local function sidePanel(name)
+	local ok, p = pcall(CreateFrame, "Frame", name, frame, "BackdropTemplate")
 	if not ok then
-		p = CreateFrame("Frame", "ForeverTiersPanel", frame)
+		p = CreateFrame("Frame", name, frame)
 	end
 	if p.SetBackdrop then
 		p:SetBackdrop({
@@ -390,9 +398,14 @@ local function createPanel()
 	end
 	p:SetSize(330, 150 + ALT_ROWS * 34)
 	p:EnableMouse(true)
-	local close = CreateFrame("Button", nil, p, "UIPanelCloseButton")
-	close:SetPoint("TOPRIGHT", 0, 0)
-	close:SetScript("OnClick", function()
+	p.close = CreateFrame("Button", nil, p, "UIPanelCloseButton")
+	p.close:SetPoint("TOPRIGHT", 0, 0)
+	return p
+end
+
+local function createPanel()
+	local p = sidePanel("ForeverTiersPanel")
+	p.close:SetScript("OnClick", function()
 		selected = nil
 		p:Hide()
 	end)
@@ -455,13 +468,13 @@ local function createPanel()
 end
 
 -- Beside the window, on the side that has room.
-local function placePanel()
-	panel:ClearAllPoints()
+local function placePanel(p)
+	p:ClearAllPoints()
 	local right = frame:GetRight()
 	if right and right + 334 > UIParent:GetWidth() then
-		panel:SetPoint("TOPRIGHT", frame, "TOPLEFT", -2, 0)
+		p:SetPoint("TOPRIGHT", frame, "TOPLEFT", -2, 0)
 	else
-		panel:SetPoint("TOPLEFT", frame, "TOPRIGHT", 2, 0)
+		p:SetPoint("TOPLEFT", frame, "TOPRIGHT", 2, 0)
 	end
 end
 
@@ -504,8 +517,149 @@ function ns.RefreshPanel()
 			r:Hide()
 		end
 	end
-	placePanel()
+	placePanel(panel)
 	panel:Show()
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Stats panel: the character sheet WoWSims works out for the gear of the open tab (tools/sims/stats.py), alone and in
+-- the raid the build is simmed in. It takes the place of the item panel.
+
+-- key, "%" for a percentage; the groups and their order are the ones of WoWSims' own stats panel
+local STAT_GROUPS = {
+	{ "attributes", { "hp" }, { "mana" }, { "hp5" }, { "str" }, { "agi" }, { "sta" }, { "int" }, { "spi" } },
+	{ "melee", { "ap" }, { "mHit", "%" }, { "mCrit", "%" }, { "ohHit", "%" }, { "ohCrit", "%" }, { "mHaste", "%" }, { "exp", "%" }, { "arp" } },
+	{ "ranged", { "rap" }, { "rHit", "%" }, { "rCrit", "%" }, { "rHaste", "%" } },
+	{ "spell", { "sp" }, { "heal" }, { "arcane" }, { "fire" }, { "frost" }, { "holy" }, { "nature" }, { "shadow" },
+		{ "sHit", "%" }, { "sCrit", "%" }, { "sHaste", "%" }, { "pierce" }, { "mp5" } },
+	{ "defense", { "armor" }, { "def" }, { "dodge", "%" }, { "parry", "%" }, { "block", "%" }, { "blockValue" } },
+	{ "resist", { "rArcane" }, { "rFire" }, { "rFrost" }, { "rNature" }, { "rShadow" } },
+}
+-- groups that say nothing for a class are left out
+local GROUP_FOR = {
+	ranged = { HUNTER = true, WARRIOR = true, ROGUE = true },
+	melee = { HUNTER = true, WARRIOR = true, ROGUE = true, PALADIN = true, SHAMAN = true, DRUID = true },
+}
+local STAT_H = 14
+
+local function statText(v, percent)
+	if percent then
+		return string.format("%.2f%%", v or 0)
+	end
+	return fmt(v or 0)
+end
+
+-- The lines of the panel: { heading } or { name, solo, raid }. A stat that is zero in both columns has no line.
+local function statLines(b, stats)
+	local lines = {}
+	local at = {}
+	for i, key in ipairs(D.statKeys or {}) do
+		at[key] = i
+	end
+	for _, group in ipairs(STAT_GROUPS) do
+		local only = GROUP_FOR[group[1]]
+		if not only or only[b.cls] then
+			local head = false
+			for i = 2, #group do
+				local key, percent = group[i][1], group[i][2]
+				local solo, raid = stats.solo[at[key]] or 0, stats.raid[at[key]] or 0
+				if solo ~= 0 or raid ~= 0 then
+					if not head then
+						head = true
+						lines[#lines + 1] = { L.stat_groups[group[1]] }
+					end
+					lines[#lines + 1] = { L.stats[key], statText(solo, percent), statText(raid, percent) }
+				end
+			end
+		end
+	end
+	return lines
+end
+
+local function statLine(p, i)
+	local line = p.lines[i]
+	if line then
+		return line
+	end
+	line = {}
+	local y = -78 - (i - 1) * STAT_H
+	local function cell(x, width, justify)
+		local t = p:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		t:SetPoint("TOPLEFT", x, y)
+		t:SetWidth(width)
+		t:SetJustifyH(justify)
+		t:SetWordWrap(false)
+		return t
+	end
+	line.name, line.solo, line.raid = cell(14, 150, "LEFT"), cell(164, 72, "RIGHT"), cell(240, 72, "RIGHT")
+	p.lines[i] = line
+	return line
+end
+
+local function createStatsPanel()
+	local p = sidePanel("ForeverTiersStats")
+	p.close:SetScript("OnClick", function()
+		statsOpen = false
+		ns.Refresh()
+	end)
+	local function text(font, x, y, width, justify)
+		local t = p:CreateFontString(nil, "OVERLAY", font)
+		t:SetPoint("TOPLEFT", x, y)
+		t:SetWidth(width)
+		t:SetJustifyH(justify)
+		return t
+	end
+	p.title = text("GameFontNormal", 14, -12, 280, "LEFT")
+	p.title:SetWordWrap(false)
+	p.who = text("GameFontDisableSmall", 14, -30, 300, "LEFT")
+	p.who:SetWordWrap(false)
+	p.solo = text("GameFontNormalSmall", 164, -56, 72, "RIGHT")
+	p.solo:SetText(L.col_solo)
+	p.raid = text("GameFontNormalSmall", 240, -56, 72, "RIGHT")
+	p.raid:SetText(L.col_raid)
+	p.note = p:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+	p.note:SetPoint("BOTTOMLEFT", 14, 12)
+	p.note:SetWidth(302)
+	p.note:SetJustifyH("LEFT")
+	p.lines = {}
+	statsPanel = p
+end
+
+function ns.RefreshStats(b, part, tabLabel)
+	statsButton:SetEnabled(part ~= nil)
+	if statsOpen then
+		statsButton:LockHighlight()
+	else
+		statsButton:UnlockHighlight()
+	end
+	if not statsOpen or not part then
+		if statsPanel then
+			statsPanel:Hide()
+		end
+		return
+	end
+	if not statsPanel then
+		createStatsPanel()
+	end
+	local p = statsPanel
+	p.title:SetText(L.stats_title:format(tabLabel))
+	p.who:SetText(b.name .. (b.race and (" · " .. (L.races[b.race] or b.race)) or ""))
+	local lines = part.stats and statLines(b, part.stats) or {}
+	for i, l in ipairs(lines) do
+		local line = statLine(p, i)
+		line.name:SetText(l[2] and l[1] or ("|cffffd100" .. l[1] .. "|r"))
+		line.solo:SetText(l[2] or "")
+		line.raid:SetText(l[3] or "")
+	end
+	for i = #lines + 1, #p.lines do
+		p.lines[i].name:SetText("")
+		p.lines[i].solo:SetText("")
+		p.lines[i].raid:SetText("")
+	end
+	p.note:SetText(part.stats and L.stats_note or L.stats_none)
+	p:SetHeight(78 + #lines * STAT_H + 72)
+	placePanel(p)
+	p:Show()
 end
 
 local function createRow(parent, i)
@@ -588,13 +742,30 @@ local function createFrame()
 	title:SetText(L.title)
 
 	buildButton = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-	buildButton:SetSize(330, 24)
+	buildButton:SetSize(290, 24)
 	buildButton:SetPoint("TOPLEFT", 16, -30)
 	buildButton:SetScript("OnClick", openBuildMenu)
 
+	statsButton = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+	statsButton:SetSize(84, 24)
+	statsButton:SetPoint("LEFT", buildButton, "RIGHT", 6, 0)
+	statsButton:SetText(L.stats_button)
+	statsButton:SetScript("OnClick", function()
+		statsOpen = not statsOpen
+		selected = nil
+		ns.Refresh()
+	end)
+	statsButton:SetScript("OnEnter", function(self)
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip:AddLine(L.stats_button)
+		GameTooltip:AddLine(L.stats_hint, 0.7, 0.7, 0.7, true)
+		GameTooltip:Show()
+	end)
+	statsButton:SetScript("OnLeave", GameTooltip_Hide)
+
 	valueText = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-	valueText:SetPoint("LEFT", buildButton, "RIGHT", 14, 0)
-	valueText:SetWidth(170)
+	valueText:SetPoint("LEFT", statsButton, "RIGHT", 6, 0)
+	valueText:SetWidth(132)
 	valueText:SetJustifyH("RIGHT")
 
 	tabs = {}
@@ -695,6 +866,7 @@ function ns.Refresh()
 	for _, row in ipairs(rows) do
 		row:Hide()
 	end
+	local shownPart, shownLabel -- the gear set of the tab, for the stats panel
 	if tab == "cons" then
 		valueText:SetText("")
 		noteText:SetText(L.note_cons)
@@ -710,6 +882,8 @@ function ns.Refresh()
 		end
 	else
 		local part = (tab == "pre" and b.pre) or (tab == "bis" and b.bis) or b.raids[tab]
+		shownPart = part
+		shownLabel = (tab == "pre" and L.tab_pre) or (tab == "bis" and L.tab_bis) or raidName(tab)
 		valueText:SetText(fmt(part.value) .. " " .. unit)
 		local note
 		if tab == "pre" then
@@ -745,6 +919,7 @@ function ns.Refresh()
 	local date = (D.generated or ""):sub(1, 10)
 	footText:SetText(L.footer:format(D.sim or "?", date))
 	ns.RefreshPanel()
+	ns.RefreshStats(b, shownPart, shownLabel)
 end
 
 function ns.Toggle()

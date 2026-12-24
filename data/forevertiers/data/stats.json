@@ -1,6 +1,6 @@
 {
  "source": "Wowhead",
- "checked": "2026-12-22",
+ "checked": "2026-12-24",
  "specs": {
   "warrior-fury": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/stat-priority-pve-dps",
@@ -746,7 +746,7 @@
   },
   "warlock-demonology": {
    "url": "https://www.wowhead.com/forever/guide/classes/warlock/demonology/stat-priority-pve-dps",
-   "updated": "2026-12-22",
+   "updated": "2026-12-23",
    "speculative": false,
    "lists": [
     {
@@ -808,7 +808,7 @@
   },
   "warlock-affliction": {
    "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/stat-priority-pve-dps",
-   "updated": "2026-12-05",
+   "updated": "2026-12-23",
    "speculative": false,
    "lists": [
     {
@@ -1079,7 +1079,7 @@
   },
   "warlock-destruction": {
    "url": "https://www.wowhead.com/forever/guide/classes/warlock/destruction/stat-priority-pve-dps",
-   "updated": "2026-12-05",
+   "updated": "2026-12-23",
    "speculative": false,
    "lists": [
     {

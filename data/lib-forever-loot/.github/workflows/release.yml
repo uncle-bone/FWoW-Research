@@ -121,6 +121,23 @@ jobs:
           curl -fsS -m 20 -X POST https://foreverdata.danpiel.net/v1/refresh ||
             echo "::warning::foreverdata.danpiel.net did not answer; it takes the release at its next check"
 
+      - name: Tell dLootTable
+        # dLootTable releases each new version of this data (its raid-loot.yml). Started here it does so now; without
+        # the secret, or on a failure, its own schedule finds the release, every ten minutes. The secret: a
+        # fine-grained GitHub token with Actions: write on Danpiel/dLootTable alone
+        # (gh secret set DLOOTTABLE_TOKEN --repo Danpiel/LibForeverLoot).
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.DLOOTTABLE_TOKEN }}
+        run: |
+          if [[ -z $GH_TOKEN ]]; then
+            echo "No DLOOTTABLE_TOKEN: dLootTable finds the release by its schedule."
+            exit 0
+          fi
+          gh workflow run raid-loot.yml --repo Danpiel/dLootTable --ref main ||
+            echo "::warning::dLootTable's workflow did not start; its schedule finds the release"
+
       - name: Say CurseForge got nothing
         if: steps.cf.outputs.refused != ''
         env:
