@@ -150,7 +150,8 @@ def drop_relayed_uploaders(recs):
 # replaces it whole (audit 2026-12-13: the old rule mixed old and new rows into nonsense like [82, 1, 73, 1])
 SPOT_TABLES = ("sp", "qsp", "area", "zcross", "zcrossDel", "rare")
 # append-only logs the recorder rotates (Questicus' route[char], rotated at 4,000 steps): every step seen is kept
-LOG_TABLES = ("route",)
+# (ship: each player's last 20 timed rides, EverArrow r92)
+LOG_TABLES = ("route", "ship", "npcok")       # (npcok: a sighting counts for good, EverArrow r95)
 
 
 def high_water(old, new, path=()):
@@ -501,8 +502,8 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg")}
-    from comb import sender_of
+                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss")}
+    from comb import sender_of, ship_ride
     for path_, _, r in recs:
         # where players stood to interact (EverArrow r62 via DBCollectorData.nav.hz): every spot, with who saw it
         who_ = sender_of(path_)
@@ -522,6 +523,30 @@ def merge_extra(recs, agg):
                     elif isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 1:
                         c = x["dg"].setdefault(str(int(inst)), {}).setdefault(part, {}).setdefault(str(k), {})
                         c[who_] = max(c.get(who_, 0), int(v))
+        # who is really there (EverArrow r95, R-14; its new spots come in as nspawn below): npcok[key] = [(i, x, y, near,
+        # sender)], npcmiss[key][(i, x, y)][character code] = [newest time, senders]
+        for key, lst in as_dict(r.get("npcok")).items():
+            for e in (lst if isinstance(lst, list) else list(as_dict(lst).values())):
+                if isinstance(e, dict):
+                    e = [e.get(c, e.get(int(c))) for c in "1234"]
+                if isinstance(e, list) and len(e) >= 3 and all(is_num(v) for v in e[:3]):
+                    x["npcok"].setdefault(str(key), []).append((int(float(e[0])), float(e[1]), float(e[2]), bool(e[3:4] and e[3]), who_))
+        for key, spots in as_dict(r.get("npcmiss")).items():
+            for sp, marks in as_dict(spots).items():
+                m = re.fullmatch(r"(\d+):(-?\d+):(-?\d+)", str(sp))
+                for c, t in as_dict(marks).items() if m else ():
+                    if is_num(t):
+                        g = x["npcmiss"].setdefault(str(key), {}).setdefault(tuple(map(int, m.groups())), {}).setdefault(str(c), [0, set()])
+                        g[0] = max(g[0], int(float(t)))
+                        g[1].add(who_)
+        # boat / zeppelin rides timed by players (EverArrow r92, R-12): every one kept once, to work out from many whether
+        # ships keep the same time on every realm and through restarts
+        for k, lst in as_dict(r.get("ship")).items():
+            if str(k).isdigit():
+                for e in (lst if isinstance(lst, list) else list(as_dict(lst).values())):
+                    e = ship_ride(e)
+                    if e:
+                        x["ship"].setdefault(str(int(k)), {})[(e[3], e[0])] = e
         for key, lst in as_dict(r.get("hz")).items():
             if not re.fullmatch(r"[co]\d+", str(key)):
                 continue
@@ -589,6 +614,8 @@ def merge_extra(recs, agg):
                     a[k] = [int(float(i)) for i in v if is_num(i)]
             if e.get("xb"):
                 a["xb"] = int(e["xb"])
+            elif e.get("xb") == 0:
+                a["xb0"] = 1                        # (recorded: no XP at all; taken out again in apply_extra)
             # XP per player level: a list that starts at level 1 has holes (null) for levels not seen - skipped
             # (two of the user's recordings stopped every build from 2026-12-15 to 12-19; R-6/R-7 session)
             for lv, xp in as_dict(e.get("xl")).items():
@@ -764,6 +791,8 @@ def apply_extra(db, x, names=frozenset()):
         return {}
     import features
     db["ihz"] = features.heights(x.get("hz") or {})
+    # (master only, for working out timetables: {route: [[s, w, m, realm, at], ...]}, oldest first)
+    db["shipobs"] = {k: [v[q] for q in sorted(v, key=lambda q: (q[1], q[0]))] for k, v in sorted((x.get("ship") or {}).items())}
     db["idg"] = features.dungeon_learn(x.get("dg") or {}, names)
     gold, skin = db.setdefault("gold", {}), db.setdefault("skin", {})
     for npc, g in x["gold"].items():
@@ -822,16 +851,21 @@ def apply_extra(db, x, names=frozenset()):
         if not full:                                # work back from a level with a penalty (not grey)
             for lv, xp in sorted(list((e.get("xl") or {}).items()) + list((e.get("act") or {}).items())):
                 p = xp_penalty(ql, lv)
-                if p > 0.1:
+                if p > 0.1 and xp:
                     full = int(round(xp / p))
                     break
         if full:
             e["xb"] = full
+        # recorded as giving no XP: that wins over the sources and the hand rows too
+        lv0 = any(xp == 0 and xp_penalty(ql, p) == 1 for t in ("xl", "act") for p, xp in (e.get(t) or {}).items())
+        none = bool(e.pop("xb0", None) or lv0) and not full
+        if none:
+            db.setdefault("_xp0", set()).add(int(qid))
         money = e.get("m", e.get("mact"))
-        if full or money is not None or "ch" in e or "rw" in e:
+        if full or money is not None or "ch" in e or "rw" in e or (none and db["qrw"].get(qid)):
             b = list(db["qrw"].get(qid) or [0, 0, None, None])
             b += [None] * (4 - len(b))
-            new = [money if money is not None else b[0], full or b[1],
+            new = [money if money is not None else b[0], 0 if none else full or b[1],
                    (e["ch"] or None) if "ch" in e else b[2], (e["rw"] or None) if "rw" in e else b[3]]
             if new != b:
                 qfix += 1
@@ -1509,6 +1543,8 @@ def remove_spots(db, removed):
 
 
 def digest(db):
+    # (shipobs is in no addon folder: a new ride alone is no reason for a release - it goes out with the next change)
+    db = {k: v for k, v in db.items() if k != "shipobs"}
     return hashlib.sha256(json.dumps(db, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
@@ -2037,7 +2073,7 @@ def dungeon_tables(db, recs):
         e["boss"] = {b: [len(ts), round(_median(ts), 1)] for b, ts in bosses.items()}
         lasts = [str(r.get("last")) for r in cleared if r.get("last") is not None]
         if lasts:
-            e["last"] = max(set(lasts), key=lasts.count)
+            e["last"] = max(sorted(set(lasts)), key=lasts.count)
         bylv = {}
         for r in rs:
             if isinstance(r.get("lv0"), (int, float)):
@@ -2323,7 +2359,7 @@ def drop_test_npcs(db, recorded, force=()):
     for t in ("npc", "trainer", "vlim", "gold", "nfac", "vendx", "trn", "resp", "ctype", "rare", "fcost", "vp"):
         for k in gone:
             (db.get(t) or {}).pop(k, None)
-    for t in ("spw", "spm", "spz", "seen", "qgreet", "zbordEd"):
+    for t in ("spw", "spm", "spz", "spwz", "wpath", "ptl", "seen", "qgreet", "zbordEd"):
         for k in keys:
             (db.get(t) or {}).pop(k, None)
     for t in ("qg", "qe"):
@@ -2451,6 +2487,7 @@ def fix_spf(db, fx):
 def apply_fixes(db, path, recorded_sp=None, removed=None):
     """fixes.json: hand-checked corrections that win over the sources. Spots recorded in game stay (unless a player
     removed them in game)."""
+    xp0 = db.pop("_xp0", None) or ()               # quests players recorded as giving no XP
     if not path or not os.path.exists(path):
         return 0
     fx = json.load(open(path, encoding="utf-8"))
@@ -2512,9 +2549,29 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
     for key, text in (fx.get("note") or {}).items():
         note[key] = text
         n += 1
+    for k, side in (fx.get("nfacDrop") or {}).items():  # wild creatures a source calls one player side's (R-13): {npc: that side}
+        nf = db.get("nfac") or {}
+        k = int(k) if str(k).isdigit() else k
+        if fx.get("_about_nfacDrop") and nf.get(k) == side:
+            del nf[k]
+            n += 1
     # secrets (Ivy #12): hidden objects / chains, entered by hand only, each with its source in "_about_secret_<key>"
     # (single facts from public guides, never a website's data): {"o676838": "text"}
     sec = db.setdefault("secret", {})
+    # quest rewards nobody has recorded and no source has: [money in copper, XP, choices, fixed items]; a row that is there
+    # (a recording's above all) stays (R-11). Each needs "_about_qrw_<quest>" or the shared "_about_qrw"
+    for q, row in (fx.get("qrw") or {}).items():
+        if (str(q).isdigit() and isinstance(row, list) and len(row) == 4 and all(isinstance(v, int) and v >= 0 for v in row[:2])
+                and (fx.get("_about_qrw_" + str(q)) or fx.get("_about_qrw"))):
+            cur = db.setdefault("qrw", {}).get(int(q))
+            if int(q) in (db.get("quest") or {}) and not cur:
+                db["qrw"][int(q)] = [row[0], 0 if int(q) in xp0 else row[1]] + row[2:]
+                n += 1
+            elif cur and not cur[1] and row[1] and int(q) not in xp0 and not as_dict((db.get("qinfo") or {}).get(int(q))).get("xb"):
+                db["qrw"][int(q)] = [cur[0], row[1]] + list(cur[2:])    # recorded without its XP: only that is filled
+                n += 1
+        else:
+            print("::warning::fixes.json qrw %s left out: needs [money, XP, choices, items] and an _about_qrw line" % q)
     for key, text in (fx.get("secret") or {}).items():
         if re.match(r"^[coqi]\d+$", str(key)) and isinstance(text, str) and fx.get("_about_secret_" + str(key)):
             sec[key] = text
@@ -2537,6 +2594,7 @@ def main():
     ap.add_argument("--sources-json", help="JSON list of {name, repo, ref, licence} for meta.sourceList")
     ap.add_argument("--fixes", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fixes.json"),
                     help="hand-checked corrections (default: fixes.json in the repo)")
+    ap.add_argument("--feed", help="feed/feed.json: Questicus' Economy posts and Blue notes (tools/import_feed.py)")
     ap.add_argument("--economy", help="tools/economy.py's ingame.json.gz (auction house prices per rule set)")
     ap.add_argument("--kovarel", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kovarel", "kovarel.json"),
                     help="Kovarel's reputation reference (tools/import_kovarel.py, used with permission)")
@@ -2571,8 +2629,14 @@ def main():
     print("breadcrumbs taken out of their target's prerequisites:", drop_breadcrumb_prereqs(db))
     recorded_npcs = {int(k.split(":")[1]) for k in list(agg["loot"]) + list(agg["sp"]) if str(k).startswith("c:") and str(k).split(":")[1].isdigit()}
     recorded_npcs |= {k for k in agg.get("npc", {}) if isinstance(k, int)}
+    recorded_npcs |= {int(k[1:]) for k in agg.get("ptl") or {} if re.fullmatch(r"c\d+", str(k))}    # a patrol recorded in game
     recorded_npcs |= {k for t in ("trn", "vendx") for k in (db.get(t) or {}) if isinstance(k, int)}
     print("test creatures left out:", drop_test_npcs(db, recorded_npcs, [int(n) for n in fx.get("dropnpc") or []]))
+    if a.feed and os.path.exists(a.feed):
+        import import_feed
+        feed = import_feed.load(a.feed)
+        if feed:
+            db["feed"] = feed
     db["_fixes"] = fx
     db["_kovarel"] = json.load(open(a.kovarel, encoding="utf-8")) if a.kovarel and os.path.exists(a.kovarel) else None
     if a.economy and os.path.exists(a.economy):
@@ -2592,6 +2656,8 @@ def main():
     # tables for addons built from the finished data (tools/features.py): quest flags, what's still missing,
     # recipes, gathering nodes, rares, treasures; the missing-data report goes next to the master file
     import features
+    db["npcgone"], db["npcok"] = features.presence(db, agg.get("x") or {}, agg["sp"], met=agg.get("svc") or ())
+    print("NPCs: %d not at a spot of theirs, %d confirmed" % (len(db["npcgone"]), len(db["npcok"])))
     report = features.build_all(db, ui_place)
     out_dir = os.path.dirname(a.out) or "."
     os.makedirs(out_dir, exist_ok=True)

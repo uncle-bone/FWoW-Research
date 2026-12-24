@@ -1,4 +1,4 @@
--- Focus and Mark: the dropdown picks the marker and turns the macro on or off. With a living target
+-- Focus and Mark: a macro that marks with the marker its Marker dropdown picks. With a living target
 -- it focuses and marks it: both lines check the target, so a failed focus never puts a marker on an
 -- old focus. With no target it takes the focus's marker off and clears the focus, as the game's own
 -- Focus Target key clears it; a dead target changes nothing. Its key in Key Bindings does the same
@@ -8,7 +8,7 @@ local _, ns = ...
 local L = ns.L
 local internal = ns.modules.Macros.internal
 local name = L.MACROS_FOCUS_MACRO
-local choices = { { "off", L.SETTINGS_STATE_OFF } }
+local choices = {}
 local bodies = {}
 -- Hunter's Mark's icon. The markers' own art isn't in Interface\Icons, where a macro's icon has to
 -- be, and a macro given it has no icon at all (a player's report, 2026-12-23).
@@ -24,22 +24,34 @@ end
 
 local module = ns.modules.Macros:NewPart({
     key = "focusMark", name = L.MACROS_FOCUS, description = L.MACROS_FOCUS_DESC,
-    section = L.MACROS_FOCUS, choices = choices, added = "2.0.0",
+    section = L.MACROS_FOCUS, added = "2.0.0",
 }, {
-    focusMark = "off",
+    focusMark = false,
+    focusMarker = "8", -- the marker's number, "1" to "8"
     focusMarkKeyOnly = false, -- the key alone: no macro is made or changed
 })
 
 module:AddOptions({
+    {
+        key = "focusMarker", name = L.MACROS_FOCUS_MARKER, description = L.MACROS_FOCUS_MARKER_DESC,
+        choices = choices, prepare = true, added = "2.0.0",
+    },
     {
         key = "focusMarkKeyOnly", name = L.MACROS_FOCUS_KEY_ONLY,
         description = L.MACROS_FOCUS_KEY_ONLY_DESC, prepare = true, added = "2.0.0",
     },
 })
 
+-- Layout 53: the part was a dropdown with an Off in 2.0.0's test builds. Never in a release, but
+-- its testers keep the marker they picked.
+ns.Store.Move(53, function(root)
+    ns.Store.ChoiceToCheckbox(root, "Macros", "focusMark", "focusMarker")
+end)
+
 local KEY_BUTTON = "ForeverPlusPlusFocusMarkButton"
 local BINDING = "CLICK " .. KEY_BUTTON .. ":LeftButton"
 _G["BINDING_NAME_" .. BINDING] = L.MACROS_FOCUS
+module.keys = { { binding = BINDING, name = L.MACROS_FOCUS } }
 local keyButton
 
 -- Out of combat only: the button is secure. It acts on one edge of the key (ActionButtonUseKeyDown).
@@ -60,7 +72,7 @@ local function disarm()
 end
 
 local function refresh()
-    local body = bodies[module.db.focusMark]
+    local body = bodies[module.db.focusMarker]
     if not body then
         return
     end
@@ -109,12 +121,21 @@ function module:OnDisable()
     ns.AfterCombat(disarm)
 end
 
--- For the Minimap Button's Focus Marker submenu, while Smart Macros is on: each choice's value and
--- text, the picked one, and picking one as the dropdown in Settings does.
+-- For the Minimap Button's Focus Marker submenu, while Smart Macros is on: Off and each marker, as
+-- value and text, the picked one, and picking one. A marker turns the part on, Off turns it off.
+local menu = { { "off", L.SETTINGS_STATE_OFF } }
+for i, choice in ipairs(choices) do
+    menu[i + 1] = choice
+end
 internal.focusMarker = {
-    choices = choices,
-    Picked = function() return module.db.focusMark end,
-    Pick = function(value) ns.PartControl(ns.modules.Macros, "focusMark").Set(value) end,
+    choices = menu,
+    Picked = function() return module.db.focusMark and module.db.focusMarker or "off" end,
+    Pick = function(value)
+        if value ~= "off" then
+            ns.SetOption("Macros", "focusMarker", value)
+        end
+        ns.PartControl(ns.modules.Macros, "focusMark").Set(value ~= "off")
+    end,
 }
 
 module.actions = {

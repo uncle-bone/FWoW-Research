@@ -157,7 +157,7 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
                   return (
                     <td key={b.key} className="buff-col">
                       {a ? (
-                        <HoverInfo source={{ kind: 'spell', id: a.ability }} name={a.name} subtitle={src && `From ${src}`} icon={a.icon && <img src={iconUrl(a.icon)} alt="" />}
+                        <HoverInfo source={{ kind: 'spell', id: a.ability }} name={a.name} subtitle={src && `From ${src}`} icon={<img src={iconUrl(a.icon)} alt="" />}
                           card={<div className="muted small">{PROOF_LABEL[r.raidProof[b.key]!]}</div>}>
                           <img className="aura-icon" src={iconUrl(a.icon)} alt={a.name} />
                         </HoverInfo>
@@ -204,7 +204,7 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
                         source={{ kind: 'item', id: g.id, enchant: g.permanentEnchant }}
                         name={g.name ?? `Item ${g.id}`}
                         subtitle={`${s.label}, worn by ${r.name}`}
-                        icon={g.icon && <img src={iconUrl(g.icon)} alt="" />}
+                        icon={<img src={iconUrl(g.icon)} alt="" />}
                         card={(!g.permanentEnchant || g.temporaryEnchantName) && (
                           <>
                             {!g.permanentEnchant && <div className={s.core ? 'bad' : 'muted'}>No enchant</div>}
@@ -422,7 +422,7 @@ function OwnedChip({ o, row, nameOf }: { o: Owned; row: PrepRow; nameOf: (id: nu
     src && src !== row.name && `from ${src}`,
   ].filter(Boolean).join(', ');
   return (
-    <HoverInfo source={source} name={o.label} subtitle={subtitle} icon={o.icon && <img src={iconUrl(o.icon)} alt="" />} card={card}>
+    <HoverInfo source={source} name={o.label} subtitle={subtitle} icon={<img src={iconUrl(o.icon)} alt="" />} card={card}>
       <span className={cls}>
         <IconOrText icon={o.icon} label={o.label} />
         {o.uses && o.uses.length > 1 && <span className="cons-count">{o.uses.length}</span>}

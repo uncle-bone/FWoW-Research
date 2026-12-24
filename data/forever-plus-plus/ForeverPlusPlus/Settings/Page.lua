@@ -173,7 +173,8 @@ function S.NewPage(frame, formName)
     local selected -- the module on the right
     local lastIn = {} -- group -> the module last picked in it
     local viewing -- the module the player is looking at, to call seen once they move on
-    local searching -- the search text while there is one
+    local searching -- the search text while there is one, "" for the Key Bindings list with none
+    local state -- the state the search is narrowed to (one of STATES, or "keys"), nil for any
     local onTools = false -- the Tools tab is open
     local toolKey -- the tool page picked on it, for the session (Model.ToolKey)
     local tabs, lists, rows, views = {}, {}, {}, {}
@@ -184,6 +185,7 @@ function S.NewPage(frame, formName)
     -- button, and `at`, which of its previews shows. Kept here since the view is built again.
     local previewState = {}
     local choose, setGroup, arrange, drawHead, openTools
+    local keysButton -- lists every key binding (page.ToggleKeys)
 
     -- Places -----------------------------------------------------------------------------------
     -- A list of places on the page (Model.SearchLayout's items), laid out by where they are: a
@@ -305,6 +307,15 @@ function S.NewPage(frame, formName)
                 tag(key, from, function() return listed[key] == true and not resultsFolded[name] end)
                 return
             end
+            if result.kind == "key" then
+                local row = S.addKeyRow(view, module, result.entry, RESULT_INDENT, result.title)
+                row:HookScript("OnMouseUp", function()
+                    page.Open(name, result.partKey, result.key)
+                end)
+                follow(name)
+                tag(key, from, function() return listed[key] == true and not resultsFolded[name] end)
+                return
+            end
             local option = Model.Option(module, result.key or result.partKey)
             local part = result.kind == "option" and result.partKey and Model.Option(module, result.partKey)
             local label = part and part.name and format("%s  |cff808080%s|r", option.name, part.name) or nil
@@ -374,7 +385,7 @@ function S.NewPage(frame, formName)
                         makeModule(item, key)
                     end
                     local band = bands[item.name]
-                    band.count:SetText(item.count > 0
+                    band.count:SetText(item.count > 0 and searching ~= ""
                         and format(ns.Text.Plural(L.SETTINGS_MATCH_COUNT, item.count), item.count) or "")
                     band.bar.SetOpen(not resultsFolded[item.name])
                     if item.matched then
@@ -432,6 +443,17 @@ function S.NewPage(frame, formName)
     -- "tools" while a search was started on the Tools tab, so clearing it goes back there; nil
     -- once something else is opened.
     local searchedFrom
+    -- Out of a search or the Key Bindings list, for whatever opens instead.
+    local function leaveSearch()
+        searchedFrom = nil
+        if state == "keys" then
+            state = nil
+        end
+        if search and (searching or search:GetText() ~= "") then
+            search:SetText("")
+        end
+        searching = nil
+    end
     local gold = NORMAL_FONT_COLOR
     -- In our window, three more tabs at the row's right end: the pages that are Blizzard's
     -- sidebar entries in the panel, each shown in the page's place.
@@ -498,11 +520,8 @@ function S.NewPage(frame, formName)
             tab.SetOpen(open)
         end
         tab:SetScript("OnClick", function()
-            searchedFrom = nil
-            if search then
-                search:SetText("") -- a tab is a way out of a search
-            end
-            searching, onTools, extra = nil, false, nil
+            leaveSearch() -- a tab is a way out of a search
+            onTools, extra = false, nil
             setGroup(key)
         end)
         tab:SetScript("OnEnter", function(self)
@@ -592,7 +611,7 @@ function S.NewPage(frame, formName)
     -- The list ---------------------------------------------------------------------------------
     local listScroll = Kit.NewScroll(frame, true)
     listScroll:SetPoint("TOPLEFT", 7, -(BODY_TOP + 4 + pad))
-    listScroll:SetPoint("BOTTOMLEFT", 7, form.window and 8 or 26) -- the panel's has the profile under it
+    listScroll:SetPoint("BOTTOMLEFT", 7, form.window and 8 or 32) -- the panel's has Key Bindings under it (drawProfile)
     listScroll:SetWidth(form.list)
     local listContent = CreateFrame("Frame", nil, listScroll)
     listContent:SetSize(form.list, 1)
@@ -631,14 +650,18 @@ function S.NewPage(frame, formName)
     if form.window then
         profile:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 60, 10)
     else
-        profile:SetPoint("BOTTOMLEFT", 9, 9)
+        profile:SetPoint("BOTTOMLEFT", 9, 31) -- over Key Bindings
     end
     profile:SetWidth(form.window and 320 or form.list)
     profile:SetJustifyH("LEFT")
     profile:SetWordWrap(false)
     local function drawProfile()
         local Profiles = ns.Profiles
-        profile:SetShown(Profiles.Count() > 1)
+        local shown = Profiles.Count() > 1
+        profile:SetShown(shown)
+        if not form.window then
+            listScroll:SetPoint("BOTTOMLEFT", 7, shown and 48 or 32)
+        end
         profile:SetText(format(L.PROFILES_MODULES_NOTE, Profiles.Name(Profiles.Current())))
     end
     ns.Profiles.OnChanged(drawProfile)
@@ -981,10 +1004,10 @@ function S.NewPage(frame, formName)
         bandsFolded[name][partKey] = fold or nil
     end
 
-    -- A part's band: Blizzard's expand bar (Kit.NewExpandBar) with its checkbox and name in gold
-    -- (a dropdown part's name, and its dropdown in the control column), NEW, and how many options
-    -- are under it toward its right, the undo arrow after it. A click on the bar, not on its
-    -- controls, folds the part's rows away and opens them again, its arrow following.
+    -- A part's band: Blizzard's expand bar (Kit.NewExpandBar) with its checkbox and name in gold,
+    -- NEW, and how many options are under it toward its right, the undo arrow after it. Never a
+    -- dropdown: what a part lets the player pick is a row under the bar. A click on the bar, not on
+    -- its controls, folds the part's rows away and opens them again, its arrow following.
     local function addBand(view, module, row)
         local part, option = row.part, row.part.option
         local band = CreateFrame("Frame", nil, view)
@@ -1012,43 +1035,25 @@ function S.NewPage(frame, formName)
         title:SetText(part.name)
         local count = bar:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
         count:SetPoint("RIGHT", -(bar.capWidth + 4), 0)
-        local box, dropdown
-        local room = viewWidth - 34 - 110
-        if part.dropdown then
-            title:SetPoint("LEFT", 8, 0)
-            room = view.controlLeft - 12
-            dropdown = S.newDropdown(bar, module, option, min(180, form.control - 16))
-            if dropdown then
-                dropdown:SetPoint("LEFT", band, "LEFT", view.controlLeft + 6, -2)
+        -- Smaller than the bar, with room around it: the bar's own height pressed on it.
+        local box = newCheckbox(bar, 20, function(checked)
+            S.setOption(module, option, checked)
+            -- Turned on: the sample shows where the part changes something, as picking it does.
+            if checked and view.ShowPreview then
+                view.ShowPreview(part.key)
             end
-        else
-            -- Smaller than the bar, with room around it: the bar's own height pressed on it.
-            box = newCheckbox(bar, 20, function(checked)
-                S.setOption(module, option, checked)
-                -- Turned on: the sample shows where the part changes something, as picking it does.
-                if checked and view.ShowPreview then
-                    view.ShowPreview(part.key)
-                end
-            end)
-            box:SetPoint("LEFT", 7, 0)
-            title:SetPoint("LEFT", box, "RIGHT", 5, 0)
-            if row.count > 0 then
-                count:SetText(format(ns.Text.Plural(L.SETTINGS_OPTION_COUNT, row.count), row.count))
-            end
+        end)
+        box:SetPoint("LEFT", 7, 0)
+        title:SetPoint("LEFT", box, "RIGHT", 5, 0)
+        if row.count > 0 then
+            count:SetText(format(ns.Text.Plural(L.SETTINGS_OPTION_COUNT, row.count), row.count))
         end
-        local mark = S.newMark(bar, title, room, function() return Model.PartNew(module, part.key) end)
+        local mark = S.newMark(bar, title, viewWidth - 34 - 110, function() return Model.PartNew(module, part.key) end)
         S.addResetButton(view, band, module, option, nil, on)
-        Kit.AddTooltip(bar, part.name, S.optionDescription(option), box or dropdown)
+        Kit.AddTooltip(bar, part.name, S.optionDescription(option), box)
         view.updates[#view.updates + 1] = function()
-            local live = on()
-            if box then
-                box:SetChecked(S.checked(module, part.option))
-                box:SetEnabled(live)
-            end
-            if dropdown then
-                dropdown:GenerateMenu()
-                dropdown:SetEnabled(live)
-            end
+            box:SetChecked(S.checked(module, part.option))
+            box:SetEnabled(on())
             if module.db.enabled and not module.locked and ns.PartOn(module, part.key) then
                 title:SetTextColor((bar.art and gold or HIGHLIGHT_FONT_COLOR):GetRGB())
             else
@@ -1435,6 +1440,8 @@ function S.NewPage(frame, formName)
                 local shown = action.shown and function() return action.shown(module.db) end
                 S.addButtonRow(view, action.name, usable, shown, action.button, S.actionFn(module, action, row.index),
                     S.optionDescription(action), nil, indent)
+            elseif kind == "key" then
+                S.addKeyRow(view, module, row.entry, indent, row.entry.named and row.entry.name or L.SETTINGS_KEY)
             elseif kind == "page" then
                 S.addButtonRow(view, row.page.title, live, nil, L.SETTINGS_OPEN, function()
                     page.OpenTool(name, row.partKey)
@@ -1538,7 +1545,9 @@ function S.NewPage(frame, formName)
             if folded then
                 listFolded[name] = nil
             end
-            if selected ~= name then
+            if searching == "" then
+                page.Open(name) -- out of the Key Bindings list, which has no text to clear
+            elseif selected ~= name then
                 choose(name)
             elseif folded then
                 arrange()
@@ -1579,24 +1588,17 @@ function S.NewPage(frame, formName)
         text:SetJustifyH("LEFT")
         text:SetWordWrap(false)
         text:SetText(part.name)
-        local box
-        if part.dropdown then
-            text:SetPoint("LEFT", indent + form.part + 2, 0)
-        else
-            box = newCheckbox(row, form.part, function(checked) S.setOption(module, part.option, checked) end)
-            box:SetPoint("LEFT", indent, 0)
-            box:HookScript("OnEnter", function() Kit.Hover(row, true) end)
-            box:HookScript("OnLeave", function() Kit.Hover(row, false) end)
-            text:SetPoint("LEFT", box, "RIGHT", 2, 0)
-        end
+        local box = newCheckbox(row, form.part, function(checked) S.setOption(module, part.option, checked) end)
+        box:SetPoint("LEFT", indent, 0)
+        box:HookScript("OnEnter", function() Kit.Hover(row, true) end)
+        box:HookScript("OnLeave", function() Kit.Hover(row, false) end)
+        text:SetPoint("LEFT", box, "RIGHT", 2, 0)
         local mark = S.newMark(row, text, form.list - indent - form.part - 8,
             function() return Model.PartNew(module, part.key) end)
         Kit.AddTooltip(row, part.name, S.optionDescription(part.option), box)
         S.bind(name, function()
-            if box then
-                box:SetChecked(S.checked(module, part.option))
-                box:SetEnabled(S.optionLive(module, part.option))
-            end
+            box:SetChecked(S.checked(module, part.option))
+            box:SetEnabled(S.optionLive(module, part.option))
             if module.db.enabled and not module.locked and ns.PartOn(module, part.key) then
                 text:SetTextColor(HIGHLIGHT_FONT_COLOR:GetRGB())
             else
@@ -1605,7 +1607,7 @@ function S.NewPage(frame, formName)
             mark()
         end)
         row:SetScript("OnClick", function()
-            if selected == name then
+            if selected == name and searching ~= "" then
                 goTo(part.key, part.key)
             else
                 -- Listed under a module that isn't the one shown (its plus): shows it there.
@@ -1659,7 +1661,6 @@ function S.NewPage(frame, formName)
         found.view:Hide()
     end
     newFound()
-    local state -- the state the search is narrowed to (one of STATES), nil for any
     -- The results are ranked best first (Model.Search); past the first MAX_RESULTS, "and N more"
     -- lists the rest when clicked, until the text or the chip changes.
     local showAll = false
@@ -1678,6 +1679,11 @@ function S.NewPage(frame, formName)
             chip.SetOpen((state or "all") == key)
         end
         chip:SetScript("OnClick", function()
+            if key == "all" and searching == "" then
+                state = nil
+                page.ToggleKeys(true) -- all of no search: back to the page
+                return
+            end
             state = key ~= "all" and key or nil
             showAll = false
             pane:SetVerticalScroll(0)
@@ -1755,7 +1761,13 @@ function S.NewPage(frame, formName)
         end
         found.Set(items, showAll and math.huge or MAX_RESULTS, function(shown)
             if total == 0 then
-                return format(L.SETTINGS_NO_MATCH, searching or "")
+                local text = searching or ""
+                for _, entry in ipairs(STATES) do
+                    if text == "" and entry[1] == state then
+                        text = entry[2]
+                    end
+                end
+                return format(L.SETTINGS_NO_MATCH, text)
             elseif shown < total then
                 return format(L.SETTINGS_MORE_RESULTS, total - shown), function()
                     showAll = true
@@ -1763,7 +1775,7 @@ function S.NewPage(frame, formName)
                 end
             end
         end)
-        resultsTitle:SetText(format("%s (%d)", _G.SEARCH or "", total))
+        resultsTitle:SetText(format("%s (%d)", state == "keys" and L.SETTINGS_KEYS or _G.SEARCH or "", total))
         content:SetHeight(found.view:GetHeight())
         for _, chip in ipairs(chips) do
             chip.paint()
@@ -2068,7 +2080,7 @@ function S.NewPage(frame, formName)
         if not tool then
             return
         end
-        local needs, canTurnOn = Model.ToolNeeds(tool)
+        local needs = Model.ToolNeeds(tool)
         if not needs then
             takeTool(tool)
             return
@@ -2076,7 +2088,6 @@ function S.NewPage(frame, formName)
         local off = offFrame()
         off.title:SetText(tool.title)
         off.line:SetText(needs)
-        off.button:SetShown(canTurnOn)
         off:Show()
     end
 
@@ -2084,11 +2095,8 @@ function S.NewPage(frame, formName)
     ---else the first that can open (Model.ToolToOpen).
     ---@param key? string
     function openTools(key)
-        searchedFrom = nil
-        if search and searching then
-            search:SetText("")
-        end
-        searching, extra, onTools = nil, nil, true
+        leaveSearch()
+        extra, onTools = nil, true
         local tool = Model.Tool(key) or Model.ToolToOpen(toolKey)
         toolKey = tool and tool.key
         arrange()
@@ -2151,6 +2159,7 @@ function S.NewPage(frame, formName)
         local second = searching or not form.window
         placePane(second and 2 or 1)
         profile:SetAlpha((plain or form.window) and 1 or 0)
+        keysButton:SetShown(plain or form.window)
         listScroll:SetAlpha(searching and 0.4 or 1)
         resultsTitle:SetShown(plain and searching ~= nil)
         chipRow:SetShown(plain and searching ~= nil)
@@ -2240,7 +2249,8 @@ function S.NewPage(frame, formName)
     end
 
     local function searchFor(text)
-        searching = text ~= "" and text or nil
+        -- With no text the Key Bindings list stays, if that's what it was narrowed to.
+        searching = text ~= "" and text or (state == "keys" and "" or nil)
         showAll = false
         if searching then
             -- Its results show in the page's place from any tab, as from a group's.
@@ -2276,6 +2286,37 @@ function S.NewPage(frame, formName)
         search:SetWidth(searchWidth)
     end
 
+    ---Lists every key binding of the addon's in the page's place, by module, to set right there: the
+    ---search narrowed to them, with no text. While that shows, or with `close`, goes back to what
+    ---was open.
+    ---@param close? boolean
+    function page.ToggleKeys(close)
+        local from = (onTools or searchedFrom == "tools") and "tools" or nil
+        local open = close or (searching == "" and state == "keys")
+        leaveSearch()
+        extra = nil
+        if open then
+            onTools = from ~= nil
+        else
+            searchedFrom, state, groupKey, showAll, searching = from, "keys", nil, false, ""
+            onTools = false
+            pane:SetVerticalScroll(0)
+            drawResults()
+        end
+        arrange()
+    end
+    -- Its button: left of the search box in our window's strip, and under the list in the panel.
+    keysButton = newButton(frame, L.SETTINGS_KEYS, form.window and 130 or form.list, function()
+        page.ToggleKeys()
+    end)
+    if form.window and (search or allDefaults) then
+        keysButton:SetWidth(max(110, (keysButton:GetTextWidth() or 0) + 28))
+        keysButton:SetPoint("RIGHT", search or allDefaults, "LEFT", -14, 0)
+    else
+        keysButton:SetPoint("BOTTOMLEFT", 7, 4)
+    end
+    Kit.AddTooltip(keysButton, L.SETTINGS_KEYS, L.SETTINGS_KEYS_DESC)
+
     ---Shows a module, scrolled to one of its parts or options, which lights up for a moment.
     ---@param name string a module on the page
     ---@param partKey? string
@@ -2285,11 +2326,8 @@ function S.NewPage(frame, formName)
         if not (module and Model.Listed(module)) then
             return
         end
-        searchedFrom = nil
-        if search and searching then
-            search:SetText("")
-        end
-        searching, onTools, extra = nil, false, nil
+        leaveSearch()
+        onTools, extra = false, nil
         listFolded[name] = nil
         setGroup(Kit.GroupOf(module), name)
         goTo(key or partKey, partKey)
@@ -2303,11 +2341,8 @@ function S.NewPage(frame, formName)
         if not (form.window and tabs[key]) then
             return false
         end
-        searchedFrom = nil
-        if search and searching then
-            search:SetText("")
-        end
-        searching, onTools, extra = nil, false, key
+        leaveSearch()
+        onTools, extra = false, key
         arrange()
         return true
     end
@@ -2396,5 +2431,6 @@ function S.NewPage(frame, formName)
         look(nil)
     end)
     S.followCVars(frame)
+    S.followKeys(frame)
     return page
 end

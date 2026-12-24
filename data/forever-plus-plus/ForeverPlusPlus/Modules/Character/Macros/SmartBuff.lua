@@ -191,12 +191,27 @@ local function hasPowerBuffs()
     return false
 end
 
--- Such a buff waits for combat, and the button can only dim there: said where a Warrior sees it.
 module.notice = {
-    text = L.MACROS_SMARTBUFF_RAGE_NOTICE,
-    description = L.MACROS_SMARTBUFF_RAGE_NOTICE_DESC,
-    shown = hasPowerBuffs,
+    -- Such a buff waits for combat, and the button can only dim there: said where a Warrior sees it.
+    {
+        text = L.MACROS_SMARTBUFF_RAGE_NOTICE,
+        description = L.MACROS_SMARTBUFF_RAGE_NOTICE_DESC,
+        shown = hasPowerBuffs,
+    },
 }
+
+-- Buff on Mouseover follows the game's own Mouseover Cast: while that's off, a press goes on to
+-- you, or to the sleeping bag, whoever is under the mouse. Said under the option, with a button.
+do
+    local notice = ns.CVars.OffNotice(module, "enableMouseoverCast", L.MACROS_SMARTBUFF_MOUSEOVER_OFF,
+        L.MACROS_SMARTBUFF_MOUSEOVER_OFF_DESC)
+    local isOff = notice.shown
+    notice.option = "smartBuffMouseover"
+    notice.shown = function()
+        return module.db.smartBuffMouseover and givesOthers() and isOff()
+    end
+    module.notice[2] = notice
+end
 
 -- Kept for each character: another's pet isn't yours.
 macros.perCharacter = macros.perCharacter or {}
@@ -443,6 +458,11 @@ do
     local KEY_BUTTON = "ForeverPlusPlusSmartBuffKeyButton"
     local BINDING = "CLICK " .. KEY_BUTTON .. ":LeftButton"
     _G["BINDING_NAME_" .. BINDING] = L.MACROS_SMARTBUFF
+    module.keys = { {
+        binding = BINDING, name = L.MACROS_SMARTBUFF,
+        available = function() return module.db.smartBuffKeyOnly and true or false end, -- its button is made then
+        needs = format(L.SETTINGS_KEY_NEEDS, L.MACROS_SMARTBUFF_KEY_ONLY),
+    } }
     internal.buffBinding = BINDING
     local keyButton
 
@@ -1124,7 +1144,37 @@ local function body(target, fallback, item, combat, mouseover)
     return text, mouseover
 end
 
--- Says on screen why the macro can't buff your target (or you), when it's pressed.
+-- Forever 71346: SecureButton_GetModifiedUnit checks this CVar and modified click on an action
+-- button. Our /cast names units explicitly, so give the mouseover its own spell and rank. Leave
+-- the modifier test to the macro at the instant of the press, even on a quick key chord.
+local mouse = { leave = Frames.Timer(module) }
+
+-- The game's Mouseover Cast key ("NONE", "ALT", "CTRL", or "SHIFT") while the unit under the mouse
+-- is someone Buff on Mouseover buffs, else nil.
+function mouse.key()
+    local unit = "mouseover"
+    if not (module.db.smartBuffMouseover and givesOthers() and GetCVarBool("enableMouseoverCast")
+        and isTrue(UnitExists(unit)) and isTrue(UnitIsFriend("player", unit))
+        and isTrue(UnitCanAssist("player", unit)) and not ns.IsTrueOrSecret(UnitIsDeadOrGhost(unit))
+        -- Unread, it may be someone else: a buff on you by mistake beats none on them.
+        and not isTrue(UnitIsUnit(unit, "player"))
+        and internal.BuffsTarget(isPlayer(unit), module.db.smartBuffNPCs)) then
+        return nil
+    end
+    local key = GetModifiedClick("MOUSEOVERCAST")
+    return (key == "NONE" or key == "ALT" or key == "CTRL" or key == "SHIFT") and key or nil
+end
+
+-- Whether a press now is meant for the unit under the mouse: out of combat, its key held, and its
+-- name and auras there to say why it gets nothing.
+function mouse.meant()
+    local key = not inFight() and mouse.key()
+    return key and (key == "NONE" or isTrue(IsModifiedClick("MOUSEOVERCAST")))
+        and ns.AurasReadable() and ns.IsText(UnitName("mouseover"), true) or false
+end
+
+-- Says on screen why the macro can't buff the unit under the mouse, your target, or you, when it's
+-- pressed.
 local function explain()
     if not module.enabled then
         return
@@ -1139,13 +1189,16 @@ local function explain()
     local group = own and written.selfUnit ~= "player"
     -- Only a friendly, living target is someone to buff. An enemy, a dead one, or none: the macro
     -- buffs you, so it says something only when you have everything.
-    if givesOthers() and friendlyTarget() then
-        local auras = aurasOf("target") -- nil in combat: then only "can't use them" is known
-        local cast, _, blocked = pick("target", false, auras)
-        if cast then
-            return -- it buffs them
+    local targeted = givesOthers() and friendlyTarget()
+    -- Someone under the mouse with nothing left to get: the press goes on to your target, or to you.
+    local unit = mouse.meant() and "mouseover" or targeted and "target"
+    if unit then
+        local auras = aurasOf(unit) -- nil in combat: then only "can't use them" is known
+        local cast, _, blocked = pick(unit, false, auras)
+        if cast or unit == "mouseover" and targeted and written and written.target then
+            return -- it buffs them, or your target
         end
-        local name = UnitName("target")
+        local name = UnitName(unit)
         name = ns.IsText(name, true) and name or L.MACROS_SMARTBUFF_TARGET
         if blocked then -- the buff that suits them most, already on them
             local text = group and L.MACROS_SMARTBUFF_HAS_GROUP
@@ -1154,7 +1207,7 @@ local function explain()
             return
         end
         local text
-        if pick("target", false, nil) then -- what they'd get if they had none of your buffs
+        if pick(unit, false, nil) then -- what they'd get if they had none of your buffs
             text = group and L.MACROS_SMARTBUFF_HAS_ALL_GROUP
                 or own and L.MACROS_SMARTBUFF_HAS_ALL_SELF or L.MACROS_SMARTBUFF_HAS_ALL
         else
@@ -1763,22 +1816,9 @@ local function onCombatStart()
     end
 end
 
--- Forever 71346: SecureButton_GetModifiedUnit checks this CVar and modified click on an action
--- button. Our /cast names units explicitly, so give the mouseover its own spell and rank. Leave
--- the modifier test to the macro at the instant of the press, even on a quick key chord.
-local mouse = { leave = Frames.Timer(module) }
-
 function mouse.buff(members, wideFor)
-    local unit = "mouseover"
-    if not (module.db.smartBuffMouseover and givesOthers() and GetCVarBool("enableMouseoverCast")
-        and isTrue(UnitExists(unit)) and isTrue(UnitIsFriend("player", unit))
-        and isTrue(UnitCanAssist("player", unit)) and not ns.IsTrueOrSecret(UnitIsDeadOrGhost(unit))
-        and not ns.IsTrueOrSecret(UnitIsUnit(unit, "player"))
-        and internal.BuffsTarget(isPlayer(unit), module.db.smartBuffNPCs)) then
-        return
-    end
-    local key = GetModifiedClick("MOUSEOVERCAST")
-    if key ~= "NONE" and key ~= "ALT" and key ~= "CTRL" and key ~= "SHIFT" then
+    local unit, key = "mouseover", mouse.key()
+    if not key then
         return
     end
     local auras = aurasOf(unit)

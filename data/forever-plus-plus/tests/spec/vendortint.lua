@@ -12,6 +12,7 @@ local quests = {
     [5] = { questID = 22, isActive = true },
 }
 local events, hooks, marked = {}, {}, {}
+local alpha = {}
 local shown, needed, pending = false, 6, nil
 local ns = T.Whole(function(env)
     env.C_AddOns = { IsAddOnLoaded = function(name) return name == "Polestar" end }
@@ -28,7 +29,10 @@ end, function(file, addon, loaded)
     if not loaded and file:match("VendorTint.lua$") then
         addon.ItemButtons.Overlays = function()
             return {
-                Set = function(_, slot, on) marked[slot] = not not on end,
+                Set = function(_, slot, on)
+                    marked[slot] = not not on
+                    return on and { SetAlpha = function(_, value) alpha[slot] = value end } or nil
+                end,
                 HideAll = function() marked = {} end,
             }
         end
@@ -37,6 +41,7 @@ end)
 local buttons = ns.ItemButtons
 local part = ns.modules.Vendors.partsByKey.vendorTint
 eq(ns.modules.Vendors.defaults.vendorTint, false, "opt-in")
+part.db = setmetatable({}, { __index = ns.modules.Vendors.defaults })
 part.On = function(_, event, fn) events[event] = fn end
 part.Off = function(_, event) events[event] = nil end
 part.Hook = function(_, name, fn) hooks[name] = fn end
@@ -55,6 +60,11 @@ eq(next(marked), nil, "no bag scan away from a vendor")
 shown = true
 events.MERCHANT_SHOW()
 eq(marked[1], true, "no vendor value")
+eq(alpha[1], 0.8, "as dark as Blizzard's own shade")
+part.db.vendorTintStrength = 50
+part:OnOptionChanged("vendorTintStrength")
+eq(alpha[1], 0.5, "a new strength shows on open bags at once")
+part.db.vendorTintStrength = nil
 eq(marked[2], false, "temporary lock does not make a valuable item unsellable")
 eq(marked[3], true, "quest item")
 eq(marked[4], false, "quest starter")

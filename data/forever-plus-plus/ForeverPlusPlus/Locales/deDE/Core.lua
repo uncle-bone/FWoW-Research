@@ -360,6 +360,14 @@ L.SETTINGS_STATE_ON = "An"
 L.SETTINGS_STATE_OFF = "Aus"
 L.SETTINGS_STATE_CHANGED = "Geändert"
 L.SETTINGS_STATE_NEW = "Neu"
+-- The key bindings on the Settings page
+L.SETTINGS_KEY_DESC = "Klickt und drückt dann eine Taste oder Maustaste. Escape oder ein einfacher Klick bricht ab."
+L.SETTINGS_KEY_PRESS = "Taste drücken ..." -- on a key's button while it waits for one
+L.SETTINGS_KEY_ASK = "%s ist bereits mit „%s“ belegt.\n\nStattdessen für „%s“ verwenden?" -- the key, what it does now, what it would do
+L.SETTINGS_KEY_NEEDS = "%s muss eingeschaltet sein." -- an option's name
+-- [quotes: KEY_BINDINGS]
+L.SETTINGS_KEYS_DESC = "Zeigt alle Tasten von Forever++ nach Modul, um sie gleich hier festzulegen. "
+    .. "Die „Tastaturbelegung“ des Spiels hat dieselben Tasten unter Forever++."
 -- The section headers on the Debug module's page and the Debug module's own buttons stay English
 -- (an [english] block in enUS).
 

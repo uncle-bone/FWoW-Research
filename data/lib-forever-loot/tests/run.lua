@@ -297,12 +297,28 @@ Check(not LFL.pvp:find("\n1885 ", 1, true) or LFL:GetItemSide(1885) == nil or LF
 local hyjal = LFL:GetInstancesForMap(2981)
 hyjal = hyjal and hyjal[1]
 Check(hyjal and hyjal.kind == "raid" and #hyjal.lfg == 0, "Hyjal Summit: a raid the group finder doesn't list")
+-- (the raids' bosses in the order they're fought, not the game's: tools/make_data.py, RAID_ORDER)
+for map, order in pairs({
+	[2981] = { 3337, 3344, 3338, 3345, 3346, 3339, 3340, 3341, 3342, 3343, 3347, 3348, 3349 },
+	[3052] = { 3491, 3486, 3484, 3489, 3483, 3487, 3485, 3490, 3488 },
+}) do
+	local raid = LFL:GetInstancesForMap(map)[1]
+	for i, encounter in ipairs(order) do
+		Check(raid.bosses[i].encounter == encounter, ("%s: boss %d is encounter %d, not %s"):format(
+			raid.name, i, encounter, tostring(raid.bosses[i].encounter)))
+	end
+end
 local bandalar = LFL:GetBossByEncounter(3337)
-Check(bandalar and bandalar.name == "Bandalar, Summit Guardian" and not bandalar.lang, "a hotfixed boss's English name")
+Check(bandalar and bandalar.name == "Bandalar" and bandalar.gameName == "Bandalar, Summit Guardian" and not bandalar.lang,
+	"a raid boss by the name players call it, the game's beside it")
+local anara, council, dellynar = LFL:GetBossByEncounter(3341), LFL:GetBossByEncounter(3347), LFL:GetBossByEncounter(3487)
+Check(anara.name == "Anara Chillwind" and anara.gameName == "Priestess of the Eclipse", "Anara, the game's Priestess of the Eclipse")
+Check(council.gameName == nil and dellynar.gameName == nil, "no gameName where the English name is the game's")
 if locale == "ruRU" then
 	Check(LFL:GetInstanceName(rfc) == "Огненная Пропасть", "a dungeon's name in Russian: " .. LFL:GetInstanceName(rfc))
 	Check(LFL:GetInstanceName(hyjal) ~= hyjal.name, "a raid's name in Russian, by its map: " .. LFL:GetInstanceName(hyjal))
-	Check(LFL:GetBossName(bandalar) == "Бандалар Страж Пика", "a hotfixed boss's name in Russian: " .. LFL:GetBossName(bandalar))
+	Check(LFL:GetBossName(bandalar) == "Бандалар" and LFL:GetBossName(anara) == "Анара Холодный Ветер"
+		and LFL:GetBossName(dellynar) == "Дел'линар Поющее Древо", "a raid boss's name in Russian: " .. LFL:GetBossName(bandalar))
 	Check(LFL:GetBossName(ogg) ~= ogg.name, "a boss's name in Russian: " .. LFL:GetBossName(ogg))
 elseif locale == "enUS" then
 	Check(LFL:GetInstanceName(rfc) == "Ragefire Chasm" and LFL:GetInstanceName(hyjal) == hyjal.name, "English names")

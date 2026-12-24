@@ -2,7 +2,7 @@
  * Tier placements mirror Wowhead's WoW: Forever PvE tier lists (DPS list changelog: 2026-12-09; healer list: Resto Druid to S after the raid release).
  * Summaries are our own short write-ups of the reasoning, not copied text. */
 window.FT_META = {
-  updated: '2026-12-13',
+  updated: '2026-12-13', // only the fallback: the site shows the date of the newest data (siteUpdated in app.js)
   phase: 1,
   sources: {
     dps: 'https://www.wowhead.com/forever/guide/classes/tier-lists/dps-pve-rankings',

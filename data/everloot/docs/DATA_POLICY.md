@@ -334,7 +334,8 @@ The optional Auction House Activity tool lets a player open their SavedVariables
 document. It reads the sale and reset facts in browser memory, without sending the file, identifiers or sales to a
 server or storing them in browser storage. When the file contains the original sale notice timestamp and the
 client-reported weekly reset bounds, the report uses those for peak hours and the weekly cycle. The separate item
-timing panel reads public AH Ledger scan statistics using only the item ID and selected market.
+timing panel sends an item name the player types to the site's own item search to find its ID, then reads public AH
+Ledger scan statistics using only the item ID and selected market.
 
 Completion tracking (addon 0.3.3) is on in a new install as of the 2026-11-19 owner decision; an older install keeps its choice. `/everloot completion off` stops it and deletes its local rows. It follows the same split.
 Four catalog kinds (`achievement_catalog`, `reputation_catalog`, `title_catalog`,
@@ -490,7 +491,8 @@ interface files, is a different thing and is covered by the second extension. Th
   (`ChrClasses`, `ChrRaces`, announced races only), the skill, spell and reputation it requires
   (`SkillLine`, `SpellName`, `Faction`), and its Use, Equip and Chance on hit lines (`ItemEffect`, with the
   spell's description resolved like the talents'). Stat amounts, armour and weapon damage stay `[?]`, and
-  the tooltip says why in plain words.
+  the tooltip says why in plain words. On screen a weapon's unread damage reads "Damage not confirmed yet"
+  (`web/src/lib/tip-line.ts`); the card API and the exports keep `[?]`.
   *Added 2026-11-26, in the pull request that adds them (the maintainer review):* under the same rules, the
   "This Item Begins a Quest" line (`ItemSparse.StartQuestID`; the quest's id is recorded, its title is not
   shown in the tooltip), and the spell id behind each Use, Equip and Chance on hit line (`ItemEffect.SpellID`),
@@ -1498,10 +1500,11 @@ browser tab and the page talks to their provider directly.
   does not train models on what it is sent and keeps it at most 30 days, for reliability and abuse checks;
   Cloudflare's say it does not use Workers AI content to train models and does not keep it once the
   request is answered.
-- **Limits.** A visitor gets 6 model calls a minute and 45 a day, whichever provider answers; one answer
-  is usually 2 or 3 calls. The site makes at most 900 calls a day to Groq and 55 to Cloudflare, each under
-  its free tier. Past a limit, or when the free tiers are used up, the answer is Everloot search, with a
-  line saying so.
+- **Limits.** A visitor gets 6 model calls a minute and 18 a day, whichever model answers; one answer is
+  usually 2 or 3 calls. The site makes at most 90 calls and 180,000 tokens a day to each of Groq's two
+  models, and, where Cloudflare is on, uses at most 9,000 of its Neurons a day for all its models together,
+  counted by UTC date, each under its free tier. Past a limit, or when the free tiers are used up, the
+  answer is Everloot search, with a line saying so.
 - **Free means free.** The model runs on the provider's free tier only; Everloot pays for no model.
 
 ## The question ledger

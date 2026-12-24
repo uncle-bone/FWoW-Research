@@ -50,13 +50,19 @@ export function signedInHosts(): Host[] {
     .filter((h) => getToken(h));
 }
 
+/** Forgets a sign-in that Warcraft Logs no longer accepts. */
+export function forgetToken(host: Host) {
+  localStorage.removeItem(LS_TOKEN(host));
+}
+
 export function logout() {
   for (const k of Object.keys(localStorage)) if (k.startsWith('af.wcl.token.')) localStorage.removeItem(k);
 }
 
 function randomString(len = 64): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(len));
-  return Array.from(bytes, (b) => ('0' + (b & 0x3f).toString(16)).slice(-2)).join('').slice(0, len);
+  // Two characters per random byte, so 32 of them carry 128 random bits.
+  const bytes = crypto.getRandomValues(new Uint8Array(len / 2));
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 async function challengeFor(verifier: string): Promise<string> {

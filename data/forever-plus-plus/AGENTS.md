@@ -140,6 +140,7 @@ Rules the Lib files carry, for code anywhere:
 | `Money.lua` | `Money`, `MoneyShort` | Copper as coin text. |
 | `Fonts.lua` | `Fonts` | Font choices and the shared Outline and Smooth Text options, with Global read from Text Style. |
 | `Keys.lua` | `Keys` | The Skip Key dropdown, key names, and key labels on our buttons. |
+| `Bindings.lua` | `Bindings` | The addon's own key bindings, read and set from Settings: what else uses a key, waiting for the player's key, saving. |
 | `Gamepad.lua` | `Gamepad` | The controller interface: whether it's on, its buttons, and click hints for it. |
 | `Sounds.lua` | `Sounds` | The alert sounds and the Sound dropdown. |
 | `RealmTime.lua` | `RealmTime` | Realm time moved to the player's clock. |
@@ -174,7 +175,7 @@ Rules the Lib files carry, for code anywhere:
 | `PreviewWindow.lua` | | The `window` stage: a Blizzard list window with rows a module declares. |
 | `Cooldowns.lua` | `Cooldowns` | The game's own cooldown numbers: their size, and a module's own button's cooldown. |
 | `StatusBars.lua` | `StatusBars` | Blizzard's experience and reputation bars: Solid Bar and our bar text. |
-| `AuctionPanel.lua` | `AuctionPanel` | The one panel beside the auction house that modules share, also used by Mail's Bank Alt panel. |
+| `AuctionPanel.lua` | `AuctionPanel` | The one panel beside the auction house that modules share, also used by Mail's Bank Alt and Vendors' Quick Sell panels. |
 
 **Items**
 
@@ -454,6 +455,7 @@ The goal is to add to Blizzard frames without tainting or breaking them.
 | `module.notice` | A gray row above its options (see Notices). |
 | `module:Problem()` | True while it can't work: its name shows red. |
 | `module.locked = true` | The game broke it outright: kept off, a padlock for a checkbox. |
+| `module.keys` | Its keys in `Bindings.xml`, each a row to set it on its page and in the Key Bindings list: `{ binding, name }`. Every key there has one; a module never says "no key is bound" in a notice. |
 | `module.actions` | Buttons after the options. One with a `section` sits at the top of that section. |
 | `module.preview = { stage, paint }` | A sample of what it changes, over its options (`ns.Previews`): `paint(stage, on)` draws on the stage's samples with the code that draws on the real frames. An item mark's is `walk:Preview()`. `situations` lists the stage's situations its page shows (all without it, none with `{}`). `tab` names it on a page with more than one preview, for what the sample is (Quest Givers), where its stage has no name of its own (`def.tab`: Quest Tracker); without either it's named for its module or part. A live stage (`unittooltip`, `itemtooltip`) needs no `paint`; `start = { item = ns.Previews.ITEM.lockbox }` is the item its page starts on, and a part's the item the page's sample goes to when the player picks or turns on the part (New in Forever's). A frame of our own (Currency Bar's box) is `{ stage = "frame", build = fn(parent), paint = fn(stage) }`: `build` makes a second one with the function that makes the real one, and `paint` draws `stage.sample`. A tall one of those sets `side = true`, to go beside the options in the window as the tall stages do (a frame stage goes beside only with it), and `side = false` keeps any preview over them. Only a big preview goes beside: a tall stage, `side = true`, or a stage at least 150 high. A part's goes beside its own band. `show = { mouseover = false }` is what a part's listed `situations` are set to when the player picks the part or turns it on (each on without it). |
 | `module:example()` | What a module that acts by itself says in chat, for a row on its page (a part's under its band): the line or lines its own `module:Print` would, from the same function that builds them, with made-up values, or nil when it would say nothing as the options are now. The page shows it in the style Chat Messages picks (`ns.ChatText`) and hides it while that is Off. |
@@ -526,7 +528,7 @@ An icon button a module draws itself takes Icon Style and Glow from `ns.IconStyl
 
 For a module with more than about five options, give them a `section` (an `ns.L` string). A header more than one module uses is a shared string, never a copy of the module's own: `L.SECTION_TOOLTIPS`, `_TEXT`, `_ICONS`, `_MINIMAP`, `_WORLDMAP`, `_CHAT`, `_NAMECOLORS`, `_BAR_TOOLTIP`, `_MORE_LINES`, `L.EDITMODE_SECTION` (Frame), `L.ICONMARK_SECTION_MARK` and `_SHOW`. Each change of section starts a header, and options before the first section go under Options. List options in the order they should show: the general ones first with no section (never a General header), the options most players change before the rare ones, and Chat Messages last.
 
-A part is a band on its module's page, after the module's own options: Blizzard's expand bar with its checkbox (or dropdown) and its name, a click on the bar folding what's under it for the session, with its options, its Open row for a page of its own, and its buttons under it, all greyed out while it's off. Name a part for what it adds, never "Show X": the band and the list's row under the module both show that name. An option's own `section` inside a part is a smaller header in its band. A part with no options is its band and its description in gray under it. [docs/settings.md](docs/settings.md#parts) has the rest.
+A part is a band on its module's page, after the module's own options: Blizzard's expand bar with its checkbox and its name, never a dropdown (what the part lets the player pick is a row under it), a click on the bar folding what's under it for the session, with its options, its Open row for a page of its own, and its buttons under it, all greyed out while it's off. Name a part for what it adds, never "Show X": the band and the list's row under the module both show that name. An option's own `section` inside a part is a smaller header in its band. A part with no options is its band and its description in gray under it. [docs/settings.md](docs/settings.md#parts) has the rest.
 
 ## Git
 

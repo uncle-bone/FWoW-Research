@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 1759,
+ "file_count": 1760,
  "files": {
   ".github/ISSUE_TEMPLATE/bug_report.md": {
    "bytes": 630,
@@ -27,16 +27,16 @@
    "sha256": "f10428ce501eb6291200acba939f0e9435535fffd15eb6c352c96a456382e9d2"
   },
   "CHANGELOG.MD": {
-   "bytes": 92007,
-   "sha256": "bb5aaa94681d48cdf33530c866bec4993f103814df510b10d751ff0b77e6a82a"
+   "bytes": 93074,
+   "sha256": "9a435928f967f62619df7090a2b2d791bd1f6be97d5000aac801f0577ccbe71b"
   },
   "ForeverAuras/AGENTS.md": {
    "bytes": 409,
    "sha256": "af2743c9715e3cd0171b0d390d0044dc6e39e1304cbe165d476313eeb779df8d"
   },
   "ForeverAuras/API.lua": {
-   "bytes": 3668,
-   "sha256": "d8198af2abb8c0100ff9e2359345a1f04427793817b2a42cc787a5619eed20df"
+   "bytes": 3736,
+   "sha256": "7624bc33ee9da25e4473d829d96178900aeb53ebdcb0b48e01fa037c12463552"
   },
   "ForeverAuras/ActionRange.lua": {
    "bytes": 4940,
@@ -67,8 +67,8 @@
    "sha256": "b883e2b3c7cfb8426c91e4e053572587e3a37b8a8f78900057c6341f05777afb"
   },
   "ForeverAuras/AuraOverlay.lua": {
-   "bytes": 19850,
-   "sha256": "ba06b2d9a23671659a6f694d36045dde6de1747c2ea80e23c31ff2295915498a"
+   "bytes": 21855,
+   "sha256": "2014b9cf136bee4d7ae8a823f33c7a3985664ed6cda2941ec55118ccfaad7a7f"
   },
   "ForeverAuras/AuraWarnings.lua": {
    "bytes": 7735,
@@ -107,8 +107,8 @@
    "sha256": "680712eccc662115f2120124d10b25030d24d34c94dd63cc4cb9a047d92188c7"
   },
   "ForeverAuras/BlizzardAuraDisplay.lua": {
-   "bytes": 436486,
-   "sha256": "c904daca640fb42f99b4850d66d48f7fd3836e4bcc6ee2db88d56ce570ce9081"
+   "bytes": 465443,
+   "sha256": "9a73d448b8daad5eea916765a4ef50c9ba6e98f3e7ef8187a8ae8094f32cbfb6"
   },
   "ForeverAuras/BossMods.lua": {
    "bytes": 43422,
@@ -119,8 +119,8 @@
    "sha256": "b33f13ea81f0bcf1055b0a945488ba31da779dae373e7eb6b0671ffbb537ab40"
   },
   "ForeverAuras/CDMAuraProgress.lua": {
-   "bytes": 81525,
-   "sha256": "9c7216d37718a3f77438b7f11d418a617e51f56e6abe37213414cc6af78fc817"
+   "bytes": 81713,
+   "sha256": "638595aa56c4af85aab31e74d235f6a0e57bfd03612233d19d03e1f355a37a69"
   },
   "ForeverAuras/CDMBackground.lua": {
    "bytes": 4037,
@@ -147,16 +147,16 @@
    "sha256": "d49b75804c8c5c678a091c7109ff658a35945636e34d1048151936914fa01739"
   },
   "ForeverAuras/CombatExitTrace.lua": {
-   "bytes": 25720,
-   "sha256": "d02001d9ff767d223f753d85aac944e36333bf48b5c7901d5dc28d0a77a4a173"
+   "bytes": 58769,
+   "sha256": "972f0908892a8447c2d7dd33af6b0159289c70bcddfe9d6538900b17ce51184a"
   },
   "ForeverAuras/Compatibility.lua": {
    "bytes": 10035,
    "sha256": "34889aa798f630908d1c90546967f93501891308188dae0f62722a876e3c3a09"
   },
   "ForeverAuras/Conditions.lua": {
-   "bytes": 113650,
-   "sha256": "b03487070d3b3b21dfcf987d5f284961439bd9318ecc5cb02a81a04b5a04ecc2"
+   "bytes": 113964,
+   "sha256": "69d2ccc0482bad87b87c78777ce22496770886d83c33b8668dbc261768bf84b9"
   },
   "ForeverAuras/CooldownViewerCatalog.lua": {
    "bytes": 73698,
@@ -187,28 +187,28 @@
    "sha256": "70c6a8e00dda2becda45f29d4624cff258b484a1729312303e896601c61e071e"
   },
   "ForeverAuras/ExitTraceLists.lua": {
-   "bytes": 8761,
-   "sha256": "fae451a32ff7185a095a5e58ca585b0f4f226ba2787e8c29f1e5ff2a8a43e59d"
+   "bytes": 11557,
+   "sha256": "ba4e4f36a7fb8cda98d9e6127d35b032d53f215763ad6f745c80242cef6c5c3d"
   },
   "ForeverAuras/ExternalDisplay.lua": {
-   "bytes": 11463,
-   "sha256": "ebaf444b4530ba779e58208989ef270da872af1dfac4470f433738affc4b38f3"
+   "bytes": 11620,
+   "sha256": "d32b0c3b543f0cb5bf13998c8a6958430f5c104795a443e0869e1b275c15d568"
   },
   "ForeverAuras/Features.lua": {
    "bytes": 4330,
    "sha256": "75430604f1866c010c794ab84a3ef196be5c3f953ad55cfde7e5e19395a2fd20"
   },
   "ForeverAuras/ForeverAuras.lua": {
-   "bytes": 319845,
-   "sha256": "4e82f1e0287139be308a3ab4a05ca06094f532eb9128b5ec1a5701275ea4a6bf"
+   "bytes": 321795,
+   "sha256": "45c164c817e83373e3986c004ac85c1a5bf940babf1d51405284480482ae3582"
   },
   "ForeverAuras/ForeverAuras.toc": {
-   "bytes": 4557,
-   "sha256": "7bc5e0bacbfdac77f08a32be263e36837faec89211703dfa5efe8a729edb1b54"
+   "bytes": 4577,
+   "sha256": "ebf81192adc312cfba03d1e28105ec2e206463cade621bd493566bc668b51d27"
   },
   "ForeverAuras/GenericTrigger.lua": {
-   "bytes": 258207,
-   "sha256": "a663fa0e9af7f28f67e81a0081f1636fb71c05ab70d6732a8ba70c40eb9299ee"
+   "bytes": 258742,
+   "sha256": "848ae31a7e41a36a5852fcdca662a6c134124d67486625e7bd4faa300e45df19"
   },
   "ForeverAuras/History.lua": {
    "bytes": 2084,
@@ -216,7 +216,7 @@
   },
   "ForeverAuras/Init.lua": {
    "bytes": 25768,
-   "sha256": "11b0d12f0e9d90312002e66c17cdde5570e49c67801a29245e1daaeb42e484b1"
+   "sha256": "02be042050e4f14c09023c162894384ebb940c575c34b97cb75af9dacb7acaf6"
   },
   "ForeverAuras/ItemStatus.lua": {
    "bytes": 12583,
@@ -5991,8 +5991,8 @@
    "sha256": "4868923855958f9de2fa9d6e71980c6679ae32655c70553d683aa3203188c56d"
   },
   "ForeverAuras/Profiling.lua": {
-   "bytes": 96013,
-   "sha256": "d12c979950b7e36fbf305b9b0ef3ea75983c15e8ebf08ec243c792f9a0b67e76"
+   "bytes": 114693,
+   "sha256": "c623243ef1953615b1bea6316a934b57fad68875b2c39c831a7a2182b72faeda"
   },
   "ForeverAuras/Profiling.xml": {
    "bytes": 11031,
@@ -6055,32 +6055,32 @@
    "sha256": "9393ed14e37cbf68e02a0e0cea9a1fafad9b5fe4a8dfe800dcfd83b2094967bc"
   },
   "ForeverAuras/SecretAuraAppearance.lua": {
-   "bytes": 80662,
-   "sha256": "19792c60ffa4b87fd5f6f67d980cd84f3cfff2b5793b17e89790717d9a36b2aa"
+   "bytes": 81135,
+   "sha256": "c8c614b595e8ad5d5b289d70036908e5d8cd929ae402ff70c1ff13484c7fa156"
   },
   "ForeverAuras/SecretAuraChain.lua": {
-   "bytes": 111934,
-   "sha256": "e8cbd2d55f0dad668b6cef6099426ed59f7a3d4f2bd50fa4a5739c916213f70a"
+   "bytes": 112289,
+   "sha256": "4bdde2a99726f2fc6c9d006054025bebc8fa8fefd865fe1f53cba20a6cbac8bf"
   },
   "ForeverAuras/SecretAuraConditions.lua": {
    "bytes": 70126,
    "sha256": "3a88d868bb22a866268b4118b5d5afdbf0211114efd44636cbd3fdd5a4135ad1"
   },
   "ForeverAuras/SecretAuraFlow.lua": {
-   "bytes": 301269,
-   "sha256": "07ce7d840a32a06742b13bee6188cd497e69a82515c998f81b138b8449b0b71f"
+   "bytes": 375871,
+   "sha256": "abc40020046446cc690c237298c5bad1d515f8c9618ad840020161a245855e16"
   },
   "ForeverAuras/SecretAuraGlow.lua": {
    "bytes": 20317,
    "sha256": "c752edc83b702e7a68186f87637fcfa7ad8848757bc6602881104e2dd0c5aeae"
   },
   "ForeverAuras/SecretAuraGrid.lua": {
-   "bytes": 39331,
-   "sha256": "d0af1a66ab445797fddaf52704a6201e02b8cc8894986552a498f755ea709655"
+   "bytes": 39528,
+   "sha256": "4ebe2bce16162ba9b30b203172e7017c4749538d37a65b533597d98976218f47"
   },
   "ForeverAuras/SecretAuraGroupClones.lua": {
-   "bytes": 94488,
-   "sha256": "a06d2b5e91a9707213f8a62345506f5c3a5e307b9f521052b191cdaea8c1393f"
+   "bytes": 96975,
+   "sha256": "f1afb65bbc336acf5e9803a3aa9b6926539ec2840d17feeffd6f7be3a4c8716e"
   },
   "ForeverAuras/SecretAuraGroupDetails.lua": {
    "bytes": 18699,
@@ -6099,32 +6099,32 @@
    "sha256": "324866ef9fd27e22e7805914ce1e087ad06d8fe654b5ac2421f0f6fbcc600b95"
   },
   "ForeverAuras/SecretAuraGroupResultRoster.lua": {
-   "bytes": 47541,
-   "sha256": "5281b7ffe647e0facb004c1e150bc624b686ea736160c7ee28dc07b6ad18e316"
+   "bytes": 48019,
+   "sha256": "343876720826a804c6fd21717683903318d642eb7a43ae831771f131003d6293"
   },
   "ForeverAuras/SecretAuraLinkedText.lua": {
-   "bytes": 10237,
-   "sha256": "72fa9e9deb84d0050dedac8ce77d1358b7168dd1add85f60d751a9279078020f"
+   "bytes": 10425,
+   "sha256": "1ea5d8745e624a46596c50361446e494dd61f6d221f4e38124f6d388d11373cc"
   },
   "ForeverAuras/SecretAuraPreview.lua": {
-   "bytes": 21608,
-   "sha256": "6161ed8c18e99dbf825d4a1a1356820438f52de191ff7b531d0f7783d46d14ef"
+   "bytes": 23319,
+   "sha256": "a921289d1dfa25a3bd1c28b512271df974f9d039f15b60e64e5618c62de933e4"
   },
   "ForeverAuras/SecretAuraRanks.lua": {
    "bytes": 34635,
    "sha256": "60fa01d80668064fcb64784ef5e7d1e737bb2e938d187d1ae73e84db6f71cbec"
   },
   "ForeverAuras/SecretAuraSharedEligibility.lua": {
-   "bytes": 39985,
-   "sha256": "6ade11787d6d7adc14d137a9cc20a981fe04891e2cbeb16cbc46da95a79e4605"
+   "bytes": 41478,
+   "sha256": "b4f3fee6e36a6e3f9e18bed275e32a197b5b2b4ab0164c54b583747e264ef12e"
   },
   "ForeverAuras/SecretAuraSharedRow.lua": {
-   "bytes": 137501,
-   "sha256": "5adeeab4142f9941311cfae1f668c14ab406ecfd5ad8c548cc108eec551c63e8"
+   "bytes": 138833,
+   "sha256": "a88acec9897aaa81ca95390cacd1b59ea00c1eedad8029a1f948f511723486d7"
   },
   "ForeverAuras/SecretAuraSingle.lua": {
-   "bytes": 271768,
-   "sha256": "b6da7e986aaafca36778e512b804a0fd99ad44be1b604b64c445c99cb002752e"
+   "bytes": 277163,
+   "sha256": "643b9d1ccbf44cf791a2a150789eb716650b8af881048358775c2760969f7552"
   },
   "ForeverAuras/SecretAuraStand.lua": {
    "bytes": 68289,
@@ -6133,6 +6133,10 @@
   "ForeverAuras/SecretAuraTrigger.lua": {
    "bytes": 27462,
    "sha256": "82d29a53a09203191c8910fe590279e834d52550c47a3264f50ef028f4f8d6fc"
+  },
+  "ForeverAuras/SecretAuraTurns.lua": {
+   "bytes": 18120,
+   "sha256": "d631e9d69bcdaa45783795e0648b6b3749ba1519db265a1f807e6c62b82d9b00"
   },
   "ForeverAuras/Secrets.lua": {
    "bytes": 1632,
@@ -6235,8 +6239,8 @@
    "sha256": "f51bee549e2a085a578ba23ab1b7f2d3fde43c7435d14278d8915e12894de76a"
   },
   "ForeverAuras/Transmission.lua": {
-   "bytes": 41487,
-   "sha256": "622df815222193c22e844e50c85c575779a114415eb7b2c959d958c2e4ffdb84"
+   "bytes": 41733,
+   "sha256": "bdbf543cf7071be3d4a6f3130618c47f95e66c7c8bc5256653eacfd215d9cd2a"
   },
   "ForeverAuras/Types.lua": {
    "bytes": 158678,
@@ -6260,7 +6264,7 @@
   },
   "ForeverAurasArchive/ForeverAurasArchive.toc": {
    "bytes": 520,
-   "sha256": "8c4d8b3ade998a7308e42eefdf819a669b05cef8f75e7dca34be4df49366ad05"
+   "sha256": "53cbfa39bc77fda93241406a1185181b8e600bf9d66dce6292c87379df4b8140"
   },
   "ForeverAurasArchive/LICENSE": {
    "bytes": 18046,
@@ -6268,7 +6272,7 @@
   },
   "ForeverAurasModelPaths/ForeverAurasModelPaths.toc": {
    "bytes": 923,
-   "sha256": "c55edf5af58cc35b12741b4b8bdeb064fa6496e2d721adb6adc1198275133115"
+   "sha256": "138d1575a1ce18858e00d729a23f3c44aa92ebfe3405a3cd0317d1fc69ee603c"
   },
   "ForeverAurasModelPaths/LICENSE": {
    "bytes": 18046,
@@ -6479,12 +6483,12 @@
    "sha256": "72ddd92e1b6373a4b7975b73d9380eb4dfe19524942ccc8a6917ced494eb5eda"
   },
   "ForeverAurasOptions/ForeverAurasOptions.lua": {
-   "bytes": 84853,
-   "sha256": "ca5e42cd82c77a433119511cb9adf2693a235ccb7261c30d3fbf42d7e1d6483e"
+   "bytes": 86534,
+   "sha256": "86cc63299d8a5824048b86e0e1a926b1e4f441a853ff04689dec318b644362a6"
   },
   "ForeverAurasOptions/ForeverAurasOptions.toc": {
    "bytes": 4468,
-   "sha256": "f6a56b546e57df5daea316b5ba6c2c72ccf4d8e2c6c5f3ecba82c49dbbfc5780"
+   "sha256": "0da83cf72254c508e1ac226c016fb728d0adbd4eaeacac9647dd1f68f9a47184"
   },
   "ForeverAurasOptions/GameIconNames.lua": {
    "bytes": 1277116,
@@ -6920,7 +6924,7 @@
   },
   "ForeverAurasTemplates/ForeverAurasTemplates.toc": {
    "bytes": 842,
-   "sha256": "40225edaa4e6f63e198ea46f85bd66377c8fb203e8e342ddec5ef9e356b6b2e7"
+   "sha256": "3bf598602ef778fac9f607212c9f1ce03efc35197421043c56820449a0e47aa9"
   },
   "ForeverAurasTemplates/LICENSE": {
    "bytes": 18046,
@@ -7039,12 +7043,12 @@
    "sha256": "ba854e95d83b0599af85f7703c95417b2e99e7aa1968fd5996e5b117400d533d"
   }
  },
- "last_changed_utc": "2026-12-23T15:57:46Z",
+ "last_changed_utc": "2026-12-24T15:53:26Z",
  "source": "https://github.com/neroxrw/foreverauras",
- "total_bytes": 51950132,
+ "total_bytes": 52148676,
  "upstream_commit": {
-  "date": "2026-12-20T16:30:39Z",
-  "message": "Merge pull request #296 from neroxrw/v1.4.75",
-  "sha": "5a88a657c6b11e6612475d23b18fcf57f1b2d78a"
+  "date": "2026-12-24T02:15:00Z",
+  "message": "Merge pull request #302 from neroxrw/1.4.78",
+  "sha": "10ec48e04ff8c9658b3b55210703fe8935197052"
  }
 }

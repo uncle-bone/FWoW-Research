@@ -27,9 +27,18 @@ ns.changelog = {
                     .. "Low-Level Quests is off in the world map's filter menu, and shows them faded or as "
                     .. "usual while it's on. It's under Low-Level Quests when that is Show Faded or Show. "
                     .. "Thanks to xh43k for the idea." },
+                { L.VENDORS_TITLE, "Quick Sell, a new part, off by default, opens a panel beside a "
+                    .. "vendor's window with the items in your bags a vendor pays at least as much "
+                    .. "for as an auction would after its cut. Click one to sell a stack, or "
+                    .. "right-click it to keep it off the list. Sell All asks first, then sells up to "
+                    .. "12 stacks, as many as you can buy back. Quest items, items Polestar says you "
+                    .. "need, soulbound items, and gear in your equipment sets are never listed. It "
+                    .. "needs Auction Prices. Ignore Auction Gains Up To also lists items an auction "
+                    .. "pays a little more for." },
                 { L.VENDORS_TITLE, "Dim Items at Vendors, off by default, darkens items you can't sell and items "
-                    .. "needed for quests in the game's bags. Turn on Polestar under Use Installed Addons "
-                    .. "to include items needed later in your guide. Thanks to xh43k for the suggestion." },
+                    .. "needed for quests in the game's bags. Dimming Strength sets how dark they get. "
+                    .. "Turn on Polestar under Use Installed Addons to include items needed later in your "
+                    .. "guide. Thanks to xh43k for the suggestion." },
                 { L.PROFESSIONS_TITLE, "Vendor Cost on Reagents, off by default, shows what a vendor charges on reagent "
                     .. "tooltips in the professions window. Visit a vendor with Crafting Costs on to learn "
                     .. "prices. Total Cost and Estimated Profit always use the lower known price for each "
@@ -40,10 +49,13 @@ ns.changelog = {
                 { L.SMARTMACROS_TITLE, "Select Key Only before enabling Smart Buff to skip creating a macro. Bind "
                     .. "Smart Buff in Key Bindings under Forever++. Buff on Mouseover works with "
                     .. "either the macro or the key and follows your mouseover casting settings "
-                    .. "outside combat. Both options start off." },
+                    .. "outside combat. While the game's Mouseover Cast is off, a row under the option "
+                    .. "says so and turns it on. When the player under the mouse already has your "
+                    .. "buffs, the message names them. Both options start off." },
                 { L.BAGS_TITLE, "Auction Value, off by default, shows a recent auction estimate beside your "
-                    .. "money when space permits. A fraction or star marks a partial estimate. Your "
-                    .. "currency controls stay clickable." },
+                    .. "money in the combined bag, or in a tooltip on your money in separate bags. A "
+                    .. "fraction or star marks a partial estimate. Your currency controls stay "
+                    .. "clickable." },
                 { L.GATHERING_TITLE, "Keep Tracking On can pause in battlegrounds. It leaves your "
                     .. "tracking alone until you leave. Off by default." },
                 { L.SMALLHELPERS_TITLE, "Mute Creature Sounds, off by default, silences the "
@@ -422,7 +434,9 @@ ns.changelog = {
                 { L.COMPATIBLEADDONS_TITLE, "Forever Leveling BiS, a new part, off by default, has Upgrade Arrows judge gear "
                     .. "by that addon's stat weights for your spec, so both addons' arrows agree, and "
                     .. "the arrows change when its weights do. Your own weights stay as you set them for "
-                    .. "when it's off." },
+                    .. "when it's off. While you have that addon, the stat weights page says whose "
+                    .. "weights are in use, with a button to this setting, and greys out your own "
+                    .. "while they aren't used." },
                 { L.CHANGELOG_SETTINGS, "When another addon you have does the same job as a module or part, and both are "
                     .. "on, its page in Settings says so in a gray line, such as \"Leatrix Plus does this "
                     .. "too, so turn one of them off.\" Nothing is turned off for you. It knows Leatrix "
@@ -589,8 +603,9 @@ ns.changelog = {
                     .. "icon shows the cooldown, the global cooldown too, and presses in when you "
                     .. "click it or use the macro or key. Text Width cuts off long names, so the "
                     .. "button stays narrow." },
-                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button can hide in cities and inns, while you're "
-                    .. "mounted, and, for elixirs, stones, food, and the sleeping bag, while you move. "
+                { L.SMARTMACROS_TITLE, "Smart Buff's Reminder Button can hide, class buffs too, while you're "
+                    .. "resting in a city or an inn and while you're mounted, and, for elixirs, stones, "
+                    .. "food, and the sleeping bag, while you move. "
                     .. "All three are off by default." },
                 { L.NAMEPLATES_TITLE, "Nameplate Colors has two new options, both off by default. Keep Neutral Mobs' "
                     .. "Color leaves a neutral mob's health bar in the game's own color, and Reaction "
@@ -601,6 +616,11 @@ ns.changelog = {
                 { L.ITEMMARKS_TITLE, "Unusable Items Tint, Already Known, Appearance Icons, Item Levels, Disenchant "
                     .. "Icons, Bind on Equip Marks, and Upgrade Arrows mark the items in the guild "
                     .. "bank too. Each follows its Bank checkbox, Already Known its Bags." },
+                { L.CHANGELOG_SETTINGS, "Set Forever++'s keys right on its Settings page. A module with a key shows it "
+                    .. "on its page, and the new Key Bindings button lists them all in one place. "
+                    .. "Click a key and press a new one, or right-click to clear it. If something else "
+                    .. "uses that key, you're asked first. The keys are still in the game's Key "
+                    .. "Bindings too." },
             } },
             { L.CHANGELOG_CHANGED, {
                 { L.ITEMTOOLTIPS_TITLE, "The auction price is always right under the sell price. Disenchant and "
@@ -857,6 +877,10 @@ ns.changelog = {
                     .. "boktai1000.",
                 { L.XPBARTEXT_TITLE, "Solid Bar keeps the divider lines off after a first login, "
                     .. "when they could come back until a reload. The same for Reputation Bar Text." },
+                { L.QUESTTRACKER_TITLE, "At Login's Collapsed and As You Left It no longer make the "
+                    .. "tracker stop updating in combat with an \"Auras cannot be accessed\" error "
+                    .. "until you reload. They start it collapsed another way, one that leaves the "
+                    .. "game's own tracker code alone, and work through a reload in combat too." },
                 { L.QUESTTRACKER_TITLE, "Font, Outline, and Smooth Text hold at every Edit Mode Text "
                     .. "Size. An odd size, or 19 and 20 for the header, could leave the tracker in the "
                     .. "game's own font after a layout was applied." },

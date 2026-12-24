@@ -20,6 +20,35 @@ module.title = L.UNITFRAMES_TITLE
 module.group = "units"
 -- No `added`: its parts are older than it.
 
+-- Two parts draw their own art in place of Blizzard's on a player frame's container, Druid Mana Bar
+-- (art with a third bar) and Taller Health Bar (art without the divider), and both can be on. By
+-- container: which of them does, and Druid Mana Bar's art, which is hidden while Taller Health Bar draws.
+local internal = { art = setmetatable({}, { __mode = "k" }) }
+module.internal = internal
+
+-- Says whether `part` ("druid" or "tall") draws the art of `container` now, and hides what's under
+-- it by alpha, which Blizzard never sets on these. Safe in combat: textures aren't protected.
+-- `texture` is Druid Mana Bar's own art, for Taller Health Bar to hide.
+function internal.SetArt(container, part, drawn, texture)
+    local art = internal.art[container]
+    if not art then
+        art = {}
+        internal.art[container] = art
+    end
+    art[part] = drawn
+    art.druidTexture = texture or art.druidTexture
+    container.FrameTexture:SetAlpha((art.druid or art.tall) and 0 or 1)
+    if container.AlternatePowerFrameTexture then
+        container.AlternatePowerFrameTexture:SetAlpha(art.tall and 0 or 1)
+    end
+    if art.druidTexture then
+        art.druidTexture:SetAlpha(art.tall and 0 or 1)
+    end
+    if part == "druid" and art.tall then
+        internal.DrawTallArt(container) -- from the art with the third bar, or without
+    end
+end
+
 -- Layout 39: the four modules become this one's parts. Class Colors and Druid Mana Bar were on by
 -- default; Portrait Dragons and Party Frame Text off, as their parts are. Class Colors' five frame
 -- checkboxes take a `color` prefix, since Click Cast Exceptions names the same frames.

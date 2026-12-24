@@ -51,7 +51,7 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
 - The data without the game, as JSON:
   https://raw.githubusercontent.com/Danpiel/LibForeverLoot/main/dataset/forever-loot.json
   `{ build, instances: [ { map, name, names, lfg, kind, min, max, sizes, bosses: [ { kind, name,
-  names, lang, encounter, creatures, objects, portrait, icon, seen, in_shared, loot: [ [item, chance] ] } ]
+  names, game_name, game_names, lang, encounter, creatures, objects, portrait, icon, seen, in_shared, loot: [ [item, chance] ] } ]
   } ], drops: { item: [ ["d", creature, chance] | ["o", object, chance], ..., ["w", how many in all]
   ] }, creatures, objects: { id: { name, place: [uiMap, x, y], map, lfg } }, pvp: { item: { side,
   rank, honor, factions } }, items: { id: { name, quality } } }`. A PvP item's `side` is 1 the
@@ -91,6 +91,12 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
   Read the drops through the functions: `LFL.drops`, `LFL.creatures` and `LFL.objects` are text.
 - Boss kinds: `"boss"`, `"rare"`, `"chest"`, `"shared"` (loot two or more bosses drop), `"trash"`
   (what only the other creatures drop). The last two have no name of their own: name them yourself.
+- Six raid bosses carry the name players call them by, not the encounter's (`BOSS_NAMES` in
+  tools/make_data.py): Bandalar, Sylvestris Dusksong, Anara Chillwind, Elder Minderel, Ravus and Darlissa,
+  and Del'lynar in Russian. The game's name is in `gameName` (the dataset: `game_name`, `game_names` by
+  locale). Match a kill by its encounter ID, not by a name.
+- A raid's bosses are in the order they're fought, not by encounter ID or the game's own order
+  (`RAID_ORDER` in tools/make_data.py); a dungeon's are in the game's own order.
 - The raids WoW Forever hasn't opened (Molten Core, Blackwing Lair, Zul'Gurub, Ahn'Qiraj, Naxxramas)
   aren't listed. A new raid's bosses nobody has data on yet have an empty `loot`.
 - The records are the library's own tables: read them, don't change them. Fields with nothing to

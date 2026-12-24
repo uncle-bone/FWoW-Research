@@ -87,7 +87,7 @@ export async function handleWcl(request: Request, env: Env, ctx: { waitUntil(wor
   if (!(await env.WCL_LIMIT.limit({ key: ip })).success) return signIn(429, 'Too many requests. Wait a minute, or sign in with Warcraft Logs.');
 
   const answer = await ask(env, JSON.stringify({ query: QUERIES[question.name], variables: question.variables }));
-  if (answer.status === 429) return signIn(503, 'The site has used up its hourly Warcraft Logs allowance. Sign in to use your own.');
+  if (answer.status === 429) return signIn(503, 'The site has used up its hourly Warcraft Logs allowance. Try again within the hour, or sign in to use your own.');
   if (!answer.ok) throw new Error('Warcraft Logs answered ' + answer.status);
 
   // A pull is several MB: only its two ends are read here, where an error or an empty report shows.

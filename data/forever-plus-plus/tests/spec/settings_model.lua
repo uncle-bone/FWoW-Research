@@ -52,8 +52,7 @@ counter.pageTitle = "Counts"
 function counter:BuildPage() end
 bags:NewPart({ key = "junk", name = "Delete Junk", description = "Deletes junk.", section = "Delete Junk" },
     { junk = false })
-local openPart = bags:NewPart({ key = "open", name = "Open", choices = { { "off", "Off" }, { "all", "All" } } },
-    { open = "all" })
+bags:NewPart({ key = "open", name = "Open" })
 
 -- Two that no order names, a tool, one with a category from before 2.0.0, and one with nothing.
 local zed = core.NewModule("Zed", "Zed.", { enabled = false, loud = true })
@@ -97,10 +96,10 @@ eq(Kit.GROUPS[3][2] .. ": " .. Kit.GROUPS[3][3], "Items: Bags, loot, vendors, an
 -- Parts.
 local keys = {}
 for i, part in ipairs(Model.Parts(bags)) do
-    keys[i] = part.key .. (part.dropdown and "*" or "")
+    keys[i] = part.key
 end
-eq(table.concat(keys, " "), "counter junk open*", "parts: in the order they were made, a dropdown marked")
-same({ Model.PartCount(bags) }, { 2, 3 }, "parts: on, of parts, a dropdown on while it isn't Off")
+eq(table.concat(keys, " "), "counter junk open", "parts: in the order they were made")
+same({ Model.PartCount(bags) }, { 2, 3 }, "parts: on, of parts")
 eq(Model.PartCount(zed), nil, "parts: none for a module without parts")
 local pages = Model.Pages(bags)
 eq(#pages .. pages[1].title .. pages[1].part, "1Countscounter", "pages: a part's tool page, by its title")
@@ -133,9 +132,8 @@ do
     eq(#Model.Tools(), 2, "tools: a page whose part is off stays listed")
     eq(Model.ToolToOpen().key, "Old", "tools: the first page that can open, past one that can't")
     local tool = Model.Tool("Bags/counter")
-    local text, canTurnOn = Model.ToolNeeds(tool)
+    local text = Model.ToolNeeds(tool)
     eq(text, "To open this page, turn on Bags > Slot Counter.", "tools: a part that's off is named with its module")
-    eq(canTurnOn, true, "tools: a checkbox part can be turned on")
     Model.TurnOnTool(tool)
     eq(Model.PageOpen(bags, "counter"), true, "tools: Turn On turns the part on")
     core.ResetOption("Bags", "counter")
@@ -209,17 +207,8 @@ do
     eq(old.db.enabled, true, "tools: and ticking turns it on")
     core.ResetOption("Bags", "counter")
     core.SetEnabled("Bags", true)
-    bags.db.enabled, old.db.enabled = nil, nil
-
-    -- A dropdown part's page has no checkbox (it needs a choice); its module is still turned on.
-    function openPart:BuildPage() end
-    local openTool = Model.Tool("Bags/open")
-    eq(openTool.check, false, "tools: no checkbox for a dropdown part's page")
-    core.SetOption("Bags", "open", "off")
-    Model.SetToolOn(openTool, false)
-    eq(bags.db.enabled and bags.db.open, "off", "tools: unticking a dropdown part's page changes nothing")
     core.ResetOption("Bags", "open")
-    openPart.BuildPage = nil
+    bags.db.enabled, old.db.enabled = nil, nil
 end
 
 -- Rows.
@@ -545,3 +534,63 @@ same({ Model.Resolve("OldBags") }, { "Bags" }, "resolve: a module renamed")
 same({ Model.Resolve("Zed", "quiet") }, { "Bags", nil, "deep" }, "resolve: an option that moved out")
 same({ Model.Resolve("Tool") }, {}, "resolve: nowhere for a tool that isn't on the page")
 same({ Model.Resolve("Nope") }, {}, "resolve: nor for a name that never was")
+
+-- Key bindings: a row first in its section or band, the search, and the state that lists them all.
+do
+    local c3 = T.Core()
+    local ns3 = c3.ns
+    T.load("Lib/OtherAddons", ns3)
+    T.load("Lib/SettingsKit", ns3)
+    T.load("Settings/Model", ns3)
+    local Model3 = ns3.SettingsModel
+    local ready = false
+    local marks = ns3.NewModule("Marks", "Marks.", { enabled = false, big = false, late = false })
+    marks.title, marks.group = "Marks", "items"
+    marks.options = {
+        { key = "big", name = "Big" }, { key = "late", name = "Late", section = "Later" },
+    }
+    marks.keys = {
+        { binding = "RING", name = "Ring" },
+        { binding = "LATER", name = "Switch Late", section = "Later", always = true },
+    }
+    local pets = marks:NewPart({ key = "pets", name = "Pets", description = "Pets." }, { pets = true })
+    pets.keys = { { binding = "PET", name = "Call Pet", available = function() return ready end } }
+    local gone = marks:NewPart({ key = "gone", name = "Gone", description = "Gone." }, { gone = true })
+    gone.keys = { { binding = "GONE", name = "Gone Key" } }
+    function gone:IsAvailable() return false end
+    ns3.NewModule("Plain", "Plain.", { enabled = true }).group = "items"
+    c3.Login()
+
+    local shape = {}
+    for i, row in ipairs(Model3.Rows(marks)) do
+        shape[i] = row.kind .. ":" .. (row.entry and row.entry.binding or row.option and row.option.key
+            or row.part and row.part.key or row.text)
+    end
+    same(shape, { "header:" .. ns3.L.SETTINGS_OPTIONS, "key:RING", "option:big", "header:Later", "key:LATER",
+        "option:late", "band:pets", "text:Pets.", "key:PET" }, "keys: first under their header, and in their band")
+
+    local function names(results)
+        local out = {}
+        for i, result in ipairs(results) do
+            out[i] = result.kind .. ":" .. result.key
+        end
+        return out
+    end
+    same(names(Model3.Search("", "keys")), { "key:RING", "key:LATER", "key:PET" },
+        "keys: the state lists each, on or off, but an unavailable part's")
+    same(names(Model3.Search("call", "keys")), { "key:PET" }, "keys: narrowed by text")
+    eq(#Model3.Search("marks", "keys"), 3, "keys: or by the module's name")
+    same(names(Model3.Search("call pet")), { "key:PET" }, "keys: a plain search finds one by name")
+    eq(#Model3.Search("call pet", "new"), 0, "keys: never as new or changed")
+
+    local ring, later, pet = marks.keys[1], marks.keys[2], marks.keys[3]
+    eq(Model3.KeyOn(marks, ring), false, "keys: greyed with the module")
+    eq(Model3.KeyOn(marks, later), true, "keys: not one that works with it off")
+    ns3.SetEnabled("Marks", true)
+    eq(Model3.KeyOn(marks, ring), true, "keys: live with it on")
+    eq(Model3.KeyOn(marks, pet), false, "keys: greyed while what it needs isn't there")
+    ready = true
+    eq(Model3.KeyOn(marks, pet), true, "keys: live once it is")
+    ns3.SetOption("Marks", "pets", false)
+    eq(Model3.KeyOn(marks, pet), false, "keys: greyed with the part")
+end

@@ -11,11 +11,11 @@
 -- The layout every view shares is here too, so the views line up: a top row as tall as a list
 -- row with a two-line summary set in from the border and a button in the rows' button column, the
 -- list in Blizzard's sunken box with its scroll bar inside the border, and a bottom row clear of
--- the border.
+-- the border. Mail's Bank Alt and Vendors' Quick Sell lay their own panels out with it.
 local _, ns = ...
 
-local _G, ipairs, format, max, sort, tremove, pcall = _G, ipairs, string.format, math.max, table.sort,
-    table.remove, pcall
+local _G, ipairs, pairs, format, max, sort, tremove, pcall = _G, ipairs, pairs, string.format, math.max,
+    table.sort, table.remove, pcall
 local CreateFrame = CreateFrame
 
 local AuctionPanel = {}
@@ -345,7 +345,7 @@ end
 ---high, which put a total's coins above its digits.
 ---@param content table
 ---@param text string
----@param onClick function
+---@param onClick? function
 ---@return table button
 ---@return function setSummary
 function AuctionPanel.TopRow(content, text, onClick)
@@ -381,16 +381,18 @@ end
 
 ---The list under the top row: Blizzard's sunken box, a scroll box of rows `ROW_HEIGHT` high made
 ---by `initRow(row, entry)`, its scroll bar inside the box's border, and a gray line in the middle
----for when it's empty. The bottom row has the 34 px under it.
+---for when it's empty. The bottom row has the 34 px under it, or `bottom`.
 ---@param content table
 ---@param initRow function
+---@param rowHeight? number for rows taller than `ROW_HEIGHT` (Quick Sell's)
+---@param bottom? number
 ---@return table scrollBox
 ---@return table empty a font string
-function AuctionPanel.List(content, initRow)
+function AuctionPanel.List(content, initRow, rowHeight, bottom)
     local inset = ns.Frames.Inset(content)
     inset:ClearAllPoints()
     inset:SetPoint("TOPLEFT", 4, -AuctionPanel.TOP - AuctionPanel.ROW_HEIGHT - 2)
-    inset:SetPoint("BOTTOMRIGHT", -6, 34)
+    inset:SetPoint("BOTTOMRIGHT", -6, bottom or 34)
 
     local scrollBox = CreateFrame("Frame", nil, inset, "WowScrollBoxList")
     scrollBox:SetPoint("TOPLEFT", 3, -3)
@@ -399,7 +401,7 @@ function AuctionPanel.List(content, initRow)
     scrollBar:SetPoint("TOPLEFT", scrollBox, "TOPRIGHT", 5, -4)
     scrollBar:SetPoint("BOTTOMLEFT", scrollBox, "BOTTOMRIGHT", 5, 4)
     local view = _G.CreateScrollBoxListLinearView()
-    view:SetElementExtent(AuctionPanel.ROW_HEIGHT)
+    view:SetElementExtent(rowHeight or AuctionPanel.ROW_HEIGHT)
     view:SetElementInitializer("Button", initRow)
     _G.ScrollUtil.InitScrollBoxListWithScrollBar(scrollBox, scrollBar, view)
 
@@ -439,7 +441,7 @@ end
 -- The room a row's info line has: the list's width (the panel less the inset's 4 and 6 px, the
 -- scroll box's 3 and 22) less the icon's side and the button's. Worked out, not read from the
 -- row, which a scroll box may not have laid out yet when it draws one.
-local INFO_WIDTH = AuctionPanel.WIDTH - 35 - (7 + AuctionPanel.ROW_HEIGHT - 8 + 6)
+AuctionPanel.INFO_WIDTH = AuctionPanel.WIDTH - 35 - (7 + AuctionPanel.ROW_HEIGHT - 8 + 6)
     - (4 + AuctionPanel.BUTTON_WIDTH + 6)
 
 ---Sets a row's info line, or `short` in its place when the whole text wouldn't fit: a price in
@@ -451,7 +453,26 @@ local INFO_WIDTH = AuctionPanel.WIDTH - 35 - (7 + AuctionPanel.ROW_HEIGHT - 8 + 
 ---@param indent? number
 function AuctionPanel.SetInfo(row, text, short, indent)
     row.info:SetText(text)
-    if short and row.info:GetStringWidth() > INFO_WIDTH - (indent or 0) then
+    if short and row.info:GetStringWidth() > AuctionPanel.INFO_WIDTH - (indent or 0) then
         row.info:SetText(short)
     end
+end
+
+---The items a player hid from a panel's list, whether or not they're in the bags, by name: each a
+---row's entry with `hidden` true and `count` how many the player has.
+---@param hidden table [itemID] = true
+---@return table[]
+function AuctionPanel.HiddenItems(hidden)
+    local C_Item, list = _G.C_Item, {}
+    for itemID in pairs(hidden) do
+        list[#list + 1] = {
+            itemID = itemID, hidden = true, icon = C_Item.GetItemIconByID(itemID),
+            quality = C_Item.GetItemQualityByID(itemID), count = C_Item.GetItemCount(itemID),
+            name = C_Item.GetItemNameByID(itemID) or format(ns.L.QUICKPOST_ITEM, itemID),
+        }
+    end
+    sort(list, function(a, b)
+        return a.name < b.name
+    end)
+    return list
 end

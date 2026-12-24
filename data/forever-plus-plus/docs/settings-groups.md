@@ -18,7 +18,7 @@ A new account and a blank profile use All Modules Off. The default columns below
 | --- | --- | --- |
 | Group | A tab across the top | 9 |
 | Module | A row in the left list, with a checkbox and "on / total" for its parts | 62 |
-| Part | A checkbox under its module or a dropdown in the band heading | 131 of today's modules, plus the parts some already have |
+| Part | A checkbox under its module and in the band heading | 131 of today's modules, plus the parts some already have |
 | Option | A row under its part, under the part's section headers | as today |
 
 - A module with one source below is today's module, unchanged.
@@ -82,7 +82,7 @@ Bags, loot, vendors, the auction house, and the mailbox. 7 modules.
 | Item Tooltips | itself, with 10 of its parts: Sell Price, Repair Cost, Item Count, Disenchant, Pair Short Lines, Color Stats, Short Stat Text, New in Forever, Quests, Compare Crafted Gear. Auction Prices leaves for Auction House | on | fewer than today's 24 | itemtooltip |
 | **Bags** | Bag Slot Counter, Auto Open Containers, Easy Delete, Delete Junk for Loot, Auto Weapon Buff, Comprehend Scrolls, Bank Snapshot, Auction Value | 2 of 8 | 23 | frame (Bag Slot Counter) |
 | **Loot** | Loot Log, Loot Rolls, Fast Loot, Auto Roll (new in 2.0.0) | 1 of 4 | 44 | frame |
-| **Vendors** | Auto Repair, Auto Sell Junk, Auto Restock, Bulk Buy, Wide Vendor Window | 2 of 5 | 14 | none |
+| **Vendors** | Auto Repair, Auto Sell Junk, Auto Restock, Quick Sell, Bulk Buy, Wide Vendor Window | 2 of 5 | 14 | none |
 | **Auction House** | Auction Prices (split out of Item Tooltips), Auction Totals, Quick Post, Recipe Shopping, Waylaid Crates (opens out: Bundle Costs, Auction House Category) | 3 of 5 | 7 and Auction Prices' | itemtooltip |
 | **Mail** | new in 2.0.0: Express Clicks, Recipients, Select Mail, Mail Summary | off, 0 of 4 | 2 | window (Select Mail) |
 
@@ -153,7 +153,7 @@ Forever++ itself, the game client, and the other addons beside it. 8 modules.
 | Error Catcher | itself | on | 2 | none |
 | Controller Mode | itself, with its page | off | 0 | none |
 | Auto Screenshot | itself | off | 15 | none |
-| **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Talent Gear Sets, Follow Sound Device, Mute Creature Sounds | 2 of 7 | 17 | none |
+| **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Talent Gear Sets, Follow Sound Device, Mute Creature Sounds | 2 of 7 | 18 | none |
 | **Use Installed Addons** | Bag Addons, DungeonJournal, Forever Leveling BiS, OpenMap (World Map's Icons Across OpenMap's Map up to 1.10.0), Polestar, QuestieDB, Total RP 3 (all new in 2.0.0) | on, 5 of 7 | 12 | none |
 | **Provide Addon APIs** | Auctionator, Pawn, TomTom (all new in 2.0.0) | off, 0 of 3 | 0 | none |
 

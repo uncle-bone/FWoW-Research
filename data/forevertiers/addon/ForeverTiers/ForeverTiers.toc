@@ -6,10 +6,12 @@
 ## Version: @VERSION@
 ## Category: Inventory
 ## IconTexture: Interface\AddOns\ForeverTiers\icon
+## OptionalDeps: Polestar, TomTom
 ## SavedVariables: ForeverTiersDB
 ## AddonCompartmentFunc: ForeverTiers_OnCompartmentClick
 ## X-Website: https://forevertiers.github.io
 
 Locale.lua
 Data.lua
+Route.lua
 Core.lua

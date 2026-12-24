@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { navigate } from '../App';
 import { parseFightParam, parseReportCode, parseReportHost, setReportHost, SITE_READS_REPORTS } from '../wcl/api';
 import { getClientId, getToken, login, redirectUri, setClientId } from '../wcl/auth';
@@ -10,7 +10,7 @@ const EXAMPLES = [
   { code: 'WPFcAJyz1GRa24n6', fight: 27, boss: 'Sylvestris and Stormwraith', about: 'Hyjal Summit · 20 players' },
 ];
 
-export function Home({ signedIn }: { signedIn: boolean }) {
+export function Home({ signedIn, title }: { signedIn: boolean; /** Stands in for the name on special days. */ title?: ReactNode }) {
   const [input, setInput] = useState('');
   const [err, setErr] = useState<string | null>(null);
   const [clientId, setCid] = useState(getClientId());
@@ -42,7 +42,7 @@ export function Home({ signedIn }: { signedIn: boolean }) {
   return (
     <div className="home">
       <h1 className="hero">
-        <span className="logo big">◭</span> AnalyzeForever
+        {title ?? <><span className="logo big">◭</span> AnalyzeForever</>}
       </h1>
       <p className="lead">
         Paste a <b>Warcraft Logs</b> report link or just its ID. Everything is analyzed in your browser: who took damage and from what, who

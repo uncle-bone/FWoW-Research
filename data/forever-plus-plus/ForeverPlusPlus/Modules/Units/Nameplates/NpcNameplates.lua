@@ -207,6 +207,8 @@ local showNpcs = ns.GameToggles.New({
     button = "ForeverPlusPlusNPCPlatesButton", -- its key, in Bindings.xml
     binding = L.NPCNAMEPLATES_SHOW_BINDING,
 })
+-- Works with the part off (ns.GameToggles).
+module.keys = { { binding = showNpcs.action, name = showNpcs.binding, named = true, always = true } }
 function showNpcs.Tooltip(tooltip)
     local title, key = L.NPCNAMEPLATES_SHOW, showNpcs:Key()
     if key then

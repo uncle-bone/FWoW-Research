@@ -12,7 +12,7 @@ local GetNumBuybackItems, GetBuybackItemLink = GetNumBuybackItems, GetBuybackIte
 local L = ns.L
 local Plural = ns.Text.Plural
 
-local BUYBACK_SLOTS = 12 -- the merchant's buyback list holds this many; older sales fall off it
+local BUYBACK_SLOTS = ns.modules.Vendors.internal.BUYBACK_SLOTS
 
 local module = ns.modules.Vendors:NewPart({
     key = "sellJunk", name = L.AUTOSELLJUNK_TITLE, description = L.AUTOSELLJUNK_DESC,

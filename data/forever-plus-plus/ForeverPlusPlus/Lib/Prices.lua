@@ -316,6 +316,39 @@ function Prices.Worth(itemID, vendor, now, copperAllowed)
     return nil, seenAt, Prices.PostPrice(auction, seenAt, vendor, now, copperAllowed, huge)
 end
 
+---What an auction of one of an item would pay after the cut, when a vendor pays at least as much, or
+---nil when the item is better posted: PostPrice's rule the other way round, on the same price (in
+---whole silver where the house takes no copper) and the same age limit. With `margin`, an auction
+---may pay up to that many percent more than the vendor and the item still counts. Nil too without
+---a price, a vendor who buys it, or the item's data. A price too old to go by, but better sold to
+---a vendor as it was, is the second value instead.
+---@param auction number|nil copper, the lowest buyout seen for one
+---@param seenAt number|nil time() it was seen
+---@param vendor number|nil what a vendor pays for one
+---@param now number time()
+---@param copperAllowed boolean
+---@param margin? number percent
+---@return number|nil copper
+---@return number|nil stale
+function Prices.VendorBeats(auction, seenAt, vendor, now, copperAllowed, margin)
+    if not (type(auction) == "number" and auction > 0 and type(seenAt) == "number"
+        and type(vendor) == "number" and vendor > 0) then
+        return nil
+    end
+    local price = floor(auction + 0.5)
+    if not copperAllowed then
+        price = ceil(price / 100) * 100
+    end
+    local paid = Prices.AfterCut(price)
+    if paid > vendor * (1 + (margin or 0) / 100) then
+        return nil
+    end
+    if now - seenAt > Prices.POST_AGE then
+        return nil, paid
+    end
+    return paid
+end
+
 -- Most worth first (the price for one times how many), then by name.
 local function byWorth(a, b)
     local va, vb = a.price * a.count, b.price * b.count
@@ -333,14 +366,17 @@ end
 ---in `options.hidden`, and a quest item unless `options.quest`. `options.price(itemID, vendor, now,
 ---copperAllowed)` gives the price in Prices.Worth's place, and `options.keep(entry, bag, slot,
 ---info, now)` may add to a new entry or return false to pass over that stack (one the game hasn't
----loaded). Returns the items with a price to post at, then those whose price is too old.
----@param options? { hidden: table?, quest: boolean?, price: function?, keep: function? }
+---loaded). `options.skip(bag, slot, info)` is asked of every stack of an item that has a price, and
+---true leaves that stack out. Returns the items with a price to post at, then those whose price is
+---too old. Quick Sell's list is this too, with its own price and skip.
+---@param options? { hidden: table?, quest: boolean?, price: function?, keep: function?, skip: function? }
 ---@return table[] list
 ---@return table[] stale
 function Prices.BagItems(options)
     options = options or {}
     local byItem, list, stale = {}, {}, {}
     local hidden, worth, keep = options.hidden, options.price or Prices.Worth, options.keep
+    local skip = options.skip
     local now, copperAllowed = time(), Prices.CopperAllowed()
     ns.Bags.Each(function(bag, slot, info)
         local itemID = info and info.itemID
@@ -350,6 +386,9 @@ function Prices.BagItems(options)
         local count = info.stackCount or 1
         local entry = byItem[itemID]
         if entry then
+            if skip and skip(bag, slot, info) then
+                return
+            end
             entry.count = entry.count + count
             entry.stacks[#entry.stacks + 1] = { bag = bag, slot = slot, count = count }
             return
@@ -361,6 +400,9 @@ function Prices.BagItems(options)
         end
         if not (price or old) or (not options.quest and ns.Bags.IsQuestItem(bag, slot, itemID)) then
             byItem[itemID] = false
+            return
+        end
+        if skip and skip(bag, slot, info) then
             return
         end
         entry = {

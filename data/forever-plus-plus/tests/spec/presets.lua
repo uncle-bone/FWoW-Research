@@ -51,6 +51,9 @@ ns.modules = {
 }
 ns.order = { "Bags", "Chat", "Plain", "Broken", "Tool", "Gone" }
 
+-- No key: a mark that asks for a place it doesn't have (item marks with no bank).
+eq(Presets.Value("developer", "Bags", nil), nil, "presets: no setting, nothing to say")
+
 -- On and off, nearest first.
 eq(Presets.Enabled("developer", "Bags"), true, "presets: a module the preset turns on")
 eq(Presets.Enabled("quiet", "Bags"), false, "presets: one nearer turns it off")

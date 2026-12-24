@@ -281,7 +281,7 @@ export("GetModuleInfo", function(name)
                     key = part.key,
                     name = part.toggle.name,
                     description = part.toggle.description,
-                    kind = part.dropdown and "dropdown" or "checkbox",
+                    kind = "checkbox",
                     enabled = partEnabled(module, part),
                     locked = part.locked and true or false,
                 }

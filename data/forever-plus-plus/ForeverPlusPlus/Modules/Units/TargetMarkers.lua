@@ -15,7 +15,7 @@ local _, ns = ...
 
 local ipairs, format, floor = ipairs, string.format, math.floor
 local atan2, deg, rad, cos, sin = math.atan2, math.deg, math.rad, math.cos, math.sin
-local CreateFrame, GetCursorPosition, GetBindingKey = CreateFrame, GetCursorPosition, GetBindingKey
+local CreateFrame, GetCursorPosition = CreateFrame, GetCursorPosition
 local IsShiftKeyDown, IsInGroup = IsShiftKeyDown, IsInGroup
 
 local L = ns.L
@@ -40,14 +40,8 @@ local BINDING = "CLICK " .. BUTTON .. ":LeftButton"
 BINDING_HEADER_FOREVERPLUSPLUS = ns.title
 _G["BINDING_NAME_" .. BINDING] = L.TARGETMARKERS_BINDING
 
-module.notice = {
-    ns.Gamepad.LimitedNotice(), -- the ring opens at the mouse and reads which way it moves
-    {
-        text = L.TARGETMARKERS_NO_KEY, description = L.TARGETMARKERS_NO_KEY_DESC,
-        button = L.TARGETMARKERS_BIND, fn = ns.Keys.OpenBindings,
-        shown = function() return module.db.enabled and not GetBindingKey(BINDING) end,
-    },
-}
+module.notice = { ns.Gamepad.LimitedNotice() } -- the ring opens at the mouse and reads which way it moves
+module.keys = { { binding = BINDING, name = L.TARGETMARKERS_BINDING } }
 
 module.options = ns.Options({
     { key = "mouseover", name = L.TARGETMARKERS_MOUSEOVER, description = L.TARGETMARKERS_MOUSEOVER_DESC },

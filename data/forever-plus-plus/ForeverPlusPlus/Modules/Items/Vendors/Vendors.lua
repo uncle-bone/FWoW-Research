@@ -1,6 +1,8 @@
 -- Vendors: what the addon does at a vendor, in parts: Auto Repair, Auto Sell Junk, Auto Restock
--- (ammo and reagents, new in 2.0.0), Dim Items at Vendors, Bulk Buy (a bigger buying popup), and Wide
--- Vendor Window (20 items to a page). Each part is a file in this folder.
+-- (ammo and reagents, new in 2.0.0), Quick Sell (a list beside the window of what's better sold
+-- there, new in 2.0.0), Dim Items at Vendors, Bulk Buy (a bigger buying popup), and Wide Vendor
+-- Window (20 items to a page). Each part is a file in this folder; Quick Sell has its rules in one
+-- of their own.
 --
 -- Up to 1.10.0 these were four modules: AutoRepair, AutoSellJunk, BulkBuy, and WideVendor. The move
 -- below (layout 19) gives each old module's on/off to its part and its settings to this module.
@@ -16,6 +18,8 @@ local module = ns.NewModule("Vendors", L.VENDORS_DESC, {
 })
 module.title = L.VENDORS_TITLE
 module.group = "items"
+-- What its parts share. The merchant's buyback list holds this many; older sales fall off it.
+module.internal = { BUYBACK_SLOTS = 12 }
 -- No `added`: its parts are older than it, and the newest carry their own marks.
 
 -- Layout 19: the four modules become this one's parts. The module is on when any of them was, and

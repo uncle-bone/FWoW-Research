@@ -568,8 +568,10 @@ function MapPins.SetArt(pin, info)
     local texture, highlight = pin.texture, pin.highlight
     if info.atlas then
         texture:SetAtlas(info.atlas)
+        texture:SetTexCoord(0, 1, 0, 1) -- SetAtlas keeps the trim of the icon a pin showed before
         if highlight then
             highlight:SetAtlas(info.atlas)
+            highlight:SetTexCoord(0, 1, 0, 1)
         end
     else
         local trim = info.trim and TRIM or 0

@@ -2,7 +2,7 @@
 import { finishedPulls } from '../analysis/pullList';
 import type { EarlierBuff } from '../analysis/raidBuffs';
 import type { Ability, Actor, Fight, FightData, FightEvent, PositionSample, Report } from '../types';
-import { getToken, signedInHosts, type Host } from './auth';
+import { forgetToken, getToken, signedInHosts, type Host } from './auth';
 import { collectMarks } from './marks';
 import { QUERIES, type QueryName } from './queries';
 
@@ -55,33 +55,64 @@ function apiHost(host: Host): Host {
   return HOSTS_WITH_API.has(host) ? host : 'www';
 }
 
+/** How long to wait for the first byte of an answer, and for all of it: a long pull is several MB. */
+const ANSWER_MS = 30_000, DOWNLOAD_MS = 120_000;
+
+/** Fetches JSON, and gives up on a request that stalls instead of loading forever. */
+async function fetchJson(url: string, init: RequestInit = {}): Promise<{ res: Response; body: unknown }> {
+  const stop = new AbortController();
+  let timer = setTimeout(() => stop.abort(), ANSWER_MS);
+  try {
+    const res = await fetch(url, { ...init, signal: stop.signal });
+    clearTimeout(timer);
+    timer = setTimeout(() => stop.abort(), DOWNLOAD_MS);
+    const text = await res.text();
+    let body: unknown = null;
+    try { body = JSON.parse(text); } catch { /* an error page */ }
+    return { res, body };
+  } catch {
+    throw new Error(stop.signal.aborted ? 'Warcraft Logs is taking too long to answer.' : 'No connection. Check your internet and try again.');
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const UNREADABLE = 'Warcraft Logs sent an answer this site cannot read.';
+interface Answer { data?: unknown; errors?: { message: string }[] }
+
 /** Asks the site's own server, which reads public reports without a sign-in. */
 async function askSite(host: Host, name: QueryName, variables: Record<string, string | number>) {
   const params = new URLSearchParams({ q: name });
   for (const [key, value] of Object.entries(variables)) params.set(key, String(value));
-  const res = await fetch(`/api/wcl?${params}`);
-  if (res.ok) return res.json();
-  const body = await res.json().catch(() => null) as { error?: string; signIn?: boolean } | null;
-  if (body?.signIn) throw new NotSignedIn(host, body.error);
-  throw new Error(body?.error ?? `The site could not load this report (${res.status}).`);
+  const { res, body } = await fetchJson(`/api/wcl?${params}`);
+  if (res.ok) return body as Answer | null;
+  const problem = body as { error?: string; signIn?: boolean } | null;
+  if (problem?.signIn) throw new NotSignedIn(host, problem.error);
+  throw new Error(problem?.error ?? `The site could not load this report (${res.status}).`);
 }
 
 /** Signed-in visitors ask Warcraft Logs themselves: that opens their private reports and uses their own allowance. */
 async function askWarcraftLogs(host: Host, token: string, name: QueryName, variables: Record<string, string | number>) {
-  const res = await fetch(`https://${apiHost(host)}.warcraftlogs.com/api/v2/user`, {
+  const { res, body } = await fetchJson(`https://${apiHost(host)}.warcraftlogs.com/api/v2/user`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: JSON.stringify({ query: QUERIES[name], variables }),
   });
-  if (!res.ok) throw new Error(`Warcraft Logs API error ${res.status}`);
-  return res.json();
+  if (res.status === 401) {
+    forgetToken(host);
+    throw new NotSignedIn(host, 'Warcraft Logs no longer accepts your sign-in. Sign in again.');
+  }
+  if (res.status === 429) throw new Error('You have used up your hourly Warcraft Logs allowance. Try again within the hour.');
+  if (!res.ok) throw new Error(`Warcraft Logs has a problem (error ${res.status}). Try again in a minute.`);
+  return body as Answer | null;
 }
 
 async function gql<T>(host: Host, name: QueryName, variables: Record<string, string | number>): Promise<T> {
   const token = getToken(host);
   if (!token && !SITE_READS_REPORTS) throw new NotSignedIn(host);
   const json = token ? await askWarcraftLogs(host, token, name, variables) : await askSite(host, name, variables);
-  if (json.errors?.length) throw new Error(json.errors.map((e: { message: string }) => e.message).join('; '));
+  if (json?.errors?.length) throw new Error(json.errors.map((e) => e.message).join('; '));
+  if (!json?.data) throw new Error(UNREADABLE);
   return json.data as T;
 }
 
@@ -126,6 +157,7 @@ async function fetchReport(code: string): Promise<Report> {
   const { reportData } = await gql<{ reportData: { report: RawReport | null } }>(reportHost(code), 'report', { code });
   const r = reportData.report;
   if (!r) throw new Error('Report not found or private.');
+  if (!Array.isArray(r.fights) || !Array.isArray(r.masterData?.actors) || !Array.isArray(r.masterData.abilities)) throw new Error(UNREADABLE);
   const actors: Record<number, Actor> = {};
   for (const a of r.masterData.actors) actors[a.id] = a;
   const abilities: Record<number, Ability> = {};
@@ -189,27 +221,31 @@ export const baseActorID = (id: number) => id >= INSTANCE_BASE ? Math.floor((id 
 
 const KEEP = new Set(['damage', 'heal', 'cast', 'begincast', 'applybuff', 'removebuff', 'applydebuff', 'removedebuff', 'death', 'resurrect']);
 
+/** A pull stops loading after this many pages, so a broken answer cannot load forever. */
+const MAX_PAGES = 200;
+
 async function fetchAllEvents(
   code: string,
   fight: Pick<Fight, 'id' | 'startTime' | 'endTime'>,
   onProgress?: (pct: number) => void,
-): Promise<RawEvent[]> {
+): Promise<{ events: RawEvent[]; cutAt?: number }> {
   const out: RawEvent[] = [];
   let start = fight.startTime;
   const span = fight.endTime - fight.startTime || 1;
-  for (let page = 0; page < 200; page++) {
+  for (let page = 0; page < MAX_PAGES; page++) {
     const data = await gql<{ reportData: { report: { events: { data: RawEvent[]; nextPageTimestamp: number | null } } } }>(
       reportHost(code),
       'events',
       { code, fight: fight.id, start, end: fight.endTime },
     );
-    const ev = data.reportData.report.events;
+    const ev = data.reportData?.report?.events;
+    if (!Array.isArray(ev?.data)) throw new Error(UNREADABLE);
     out.push(...ev.data);
-    if (!ev.nextPageTimestamp) break;
+    if (!ev.nextPageTimestamp) return { events: out };
     start = ev.nextPageTimestamp;
     onProgress?.((start - fight.startTime) / span);
   }
-  return out;
+  return { events: out, cutAt: start - fight.startTime };
 }
 
 const fightCache = new Map<string, Promise<FightData>>();
@@ -222,7 +258,7 @@ export function loadFight(report: Report, fight: Fight, onProgress?: (msg: strin
       // With dataType All, WCL ignores hostilityType and returns every event
       // (friendly and enemy) in one stream, so one pass is enough.
       onProgress?.('Loading events…');
-      const all = await fetchAllEvents(report.code, fight, (x) =>
+      const { events: all, cutAt } = await fetchAllEvents(report.code, fight, (x) =>
         onProgress?.(`Loading events… ${Math.round(x * 100)}%`),
       );
       // Some reports list one NPC under two actor ids and name only one of them in the
@@ -232,6 +268,7 @@ export function loadFight(report: Report, fight: Fight, onProgress?: (msg: strin
       const seen = new Set(all.flatMap((e) => [e.sourceID ?? -1, e.targetID ?? -1]));
       const twins = [...seen].filter((id) => !listed.has(id) && report.actors[id]?.type === 'NPC' && kinds.has(report.actors[id].gameID));
       const data = normalize({ ...fight, enemyNPCs: [...fight.enemyNPCs, ...twins] }, all);
+      data.cutAt = cutAt;
       // Each extra add copy is listed as an actor of its own, named like the first.
       for (const id of data.fight.enemyNPCs) {
         const base = report.actors[baseActorID(id)];
@@ -315,7 +352,7 @@ export function loadEarlierBuffs(code: string, fight: Fight): Promise<EarlierBuf
     const ids = Array.from({ length: EARLIER_FIGHTS }, (_, i) => fight.id - 1 - i).filter((id) => id > 0);
     const p = Promise.all(ids.map((id) => fetchAllEvents(code, {
       id, startTime: Math.max(0, fight.startTime - EARLIER_SPAN), endTime: fight.startTime,
-    }))).then((lists) => lists.flat()
+    }))).then((lists) => lists.flatMap((list) => list.events)
       .filter((e) => (e.type === 'applybuff' || e.type === 'refreshbuff' || e.type === 'removebuff') && e.timestamp < fight.startTime)
       .map((e): EarlierBuff => ({
         t: e.timestamp - fight.startTime,
@@ -330,10 +367,9 @@ export function loadEarlierBuffs(code: string, fight: Fight): Promise<EarlierBuf
   return earlierCache.get(key)!;
 }
 
-/** Icon URL for an ability icon file name from masterData. */
-export function iconUrl(icon?: string): string | undefined {
-  if (!icon) return undefined;
-  const name = icon.replace(/\.(jpg|png)$/, '');
+/** Icon URL for an ability icon file name from masterData; the game's question mark when there is none. */
+export function iconUrl(icon?: string): string {
+  const name = (icon || 'inv_misc_questionmark').replace(/\.(jpg|png)$/, '');
   return `https://assets.rpglogs.com/img/warcraft/abilities/${name}.jpg`;
 }
 

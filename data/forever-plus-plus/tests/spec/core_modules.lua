@@ -5,12 +5,13 @@ local eq = T.eq
 local c = T.Core()
 local core, fire, registered, heard = c.ns, c.fire, c.registered, c.heard
 local m = c.Modules()
-local plain, host, check, drop, side, locked = m.plain, m.host, m.check, m.drop, m.side, m.locked
+local plain, host, check, drop, locked = m.plain, m.host, m.check, m.drop, m.locked
 local dropCalls = m.dropCalls
 
 eq(host.defaults.extra, true, "lifecycle: a checkbox part defaults to on")
-eq(host.defaults.where, "bottom", "lifecycle: a dropdown part keeps its default")
-eq(host.defaults.side, nil, "lifecycle: a dropdown part isn't defaulted to true")
+eq(pcall(host.NewPart, host, { key = "side", name = "Side", choices = { { "off" }, { "top" } } }), false,
+    "lifecycle: a part can't be a dropdown")
+eq(host.partsByKey.side, nil, "lifecycle: and nothing of it is left")
 
 -- A module's OnEnable at login can read the settings of one made after it, on or off (Quest
 -- Tracker's header asks Waypoints' quick toggle for its icon).
@@ -42,13 +43,12 @@ eq(locked.enabled and true or false, false, "lifecycle: a locked module stays of
 core.SetEnabled("Locked", true)
 eq(m.lockedEnables, 0, "lifecycle: a locked module can't be turned on")
 
--- PartOn: a dropdown's "off" is off, any other choice on.
-for value, want in pairs({ off = false, top = true, [true] = true, [false] = false }) do
-    host.db.side = value
-    eq(core.PartOn(host, "side"), want, "lifecycle: PartOn " .. tostring(value))
+-- PartOn follows the part's checkbox.
+for _, value in ipairs({ false, true }) do
+    host.db.drop = value
+    eq(core.PartOn(host, "drop"), value, "lifecycle: PartOn " .. tostring(value))
 end
-host.db.side = nil
-eq(core.PartOn(host, "side"), false, "lifecycle: PartOn nil")
+eq(core.PartOn(host, "side"), false, "lifecycle: PartOn of no part")
 
 -- OnWhile follows its option, and the module.
 eq(plain.enabled, true, "lifecycle: module on")
@@ -108,21 +108,20 @@ eq(registered("PLAYER_XP_UPDATE"), false, "lifecycle: part off: OnWhile stopped"
 core.SetOption("Host", "extra", true)
 eq(registered("PLAYER_XP_UPDATE"), true, "lifecycle: part back on: OnWhile listens")
 
--- A dropdown part: on for any choice but "off", told when it moves between them.
-eq(drop.enabled, true, "lifecycle: dropdown part on at its default")
-eq(side.enabled or false, false, "lifecycle: dropdown part without a value is off")
-eq(registered("MAIL_SHOW"), true, "lifecycle: dropdown part's OnWhile")
+-- A part with a dropdown under its checkbox: told when the choice changes, on or off by the checkbox.
+eq(drop.enabled, true, "lifecycle: part on at its default")
+eq(registered("MAIL_SHOW"), true, "lifecycle: part's OnWhile on with its dropdown")
 core.SetOption("Host", "where", "top")
-eq(drop.enabled, true, "lifecycle: dropdown part stays on between choices")
+eq(drop.enabled, true, "lifecycle: part stays on between choices")
 eq(dropCalls.enable, 1, "lifecycle: not enabled again between choices")
 eq(dropCalls.changed[#dropCalls.changed], "where", "lifecycle: told its choice changed")
-core.SetOption("Host", "where", "off")
-eq(drop.enabled, false, "lifecycle: dropdown part off at \"off\"")
-eq(dropCalls.disable, 1, "lifecycle: dropdown part disabled once")
-eq(registered("MAIL_SHOW"), false, "lifecycle: dropdown part off: OnWhile stopped")
-core.SetOption("Host", "where", "bottom")
-eq(drop.enabled, true, "lifecycle: dropdown part back on")
-eq(dropCalls.enable, 2, "lifecycle: dropdown part enabled again")
+core.SetOption("Host", "drop", false)
+eq(drop.enabled, false, "lifecycle: part off with its checkbox")
+eq(dropCalls.disable, 1, "lifecycle: part disabled once")
+eq(registered("MAIL_SHOW"), false, "lifecycle: part off: OnWhile stopped")
+core.SetOption("Host", "drop", true)
+eq(drop.enabled, true, "lifecycle: part back on")
+eq(dropCalls.enable, 2, "lifecycle: part enabled again")
 core.SetEnabled("Host", false)
 eq(drop.enabled, false, "lifecycle: module off: its parts off")
 eq(registered("MAIL_SHOW"), false, "lifecycle: module off: part's OnWhile stopped")

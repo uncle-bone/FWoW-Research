@@ -28,6 +28,11 @@
   const svg = (id, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const itemUrl = (id) => `https://www.wowhead.com/forever/${state.lang === 'pt' ? 'pt/' : ''}item=${id}`;
   const fmtDate = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(state.lang === 'pt' ? 'pt-BR' : 'en-US', { day: '2-digit', month: 'short' });
+  // The date the site shows as "updated": the newest of the numbers the bots publish (logs, sims, sim gear), in the visitor's time zone.
+  const siteUpdated = () => {
+    const at = [state.logs, state.sims, state.gear].map((d) => Date.parse(d?.generated)).filter(Boolean);
+    return at.length ? new Date(Math.max(...at)).toLocaleDateString(state.lang === 'pt' ? 'pt-BR' : 'en-US', { day: '2-digit', month: 'short' }) : fmtDate(META.updated);
+  };
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // role icon: generated 3D art, with an SVG fallback if the image is missing
@@ -196,7 +201,7 @@
     <div class="statbar"><div class="wrap">
       <div class="stat"><b>${SPECS.length}</b><span>${t('st_specs')}</span></div>
       <div class="stat"><b>${nItems}</b><span>${t('st_items')}</span></div>
-      <div class="stat"><b>${fmtDate(META.updated)}</b><span>${t('st_updated')}</span></div>
+      <div class="stat"><b>${siteUpdated()}</b><span>${t('st_updated')}</span></div>
       <div class="stat live"><b>3</b><span>${t('st_live')}</span></div>
     </div></div>
 
@@ -978,7 +983,7 @@
             <div class="pills">
               <span class="pill">${roleImg(s.role, 20)} ${t('role_' + s.role)}</span>
               <span class="pill">${t('tab_pre')}</span>
-              <span class="pill">${svg('clock')} ${fmtDate(META.updated)}</span>
+              <span class="pill">${svg('clock')} ${siteUpdated()}</span>
             </div>
           </div>
           <div class="tier-badge" style="--tc:var(--t-${s.tier})"><b>${s.tier}</b><small>${s.exp ? `${svg('flask')} ${t('exp_word')}` : 'Tier'}</small></div>

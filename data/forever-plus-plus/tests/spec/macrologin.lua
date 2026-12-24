@@ -39,7 +39,7 @@ T.load("Modules/Character/Macros/Focus", ns)
 c.Login()
 local macros = ns.modules.Macros
 SlashCmdList.FOREVERPLUSPLUS("set Macros enabled on")
-ns.PartControl(macros, "focusMark").Set("8")
+ns.PartControl(macros, "focusMark").Set(true)
 macros.db.managed[NAME] = "what we wrote last time"
 c.fire("PLAYER_ENTERING_WORLD")
 wait(1)

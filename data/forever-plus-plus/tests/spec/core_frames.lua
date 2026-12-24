@@ -87,6 +87,6 @@ eq(heard.coalesced, 1, "lifecycle: Coalesce runs once while on")
 
 -- A part's timer stops when its part turns off.
 dropTimer:Start(1, function() ran = ran + 10 end)
-core.SetOption("Host", "where", "off")
+core.SetOption("Host", "drop", false)
 wait(2)
 eq(ran, 1, "lifecycle: a part's timer stops with the part")

@@ -150,3 +150,14 @@ arrows:OnDisable()
 eq(api.HasUpgradeScores(), false, "provider removed on disable")
 eq(env.PawnShouldItemLinkHaveUpgradeArrow("item:3"), nil, "no stale Pawn score after disable")
 pawn:OnDisable()
+-- Tank Damage: a tank's own weights judge gear through a compared named profile too, whatever
+-- another addon's do for the tree.
+external = nil
+arrows.db.trees.DRUID = "bear"
+eq(weights.TankWeights(), true, "tank damage: the Bear tree's own weights")
+external = { HEAL = 1 }
+eq(weights.TankWeights(), false, "tank damage: not while another addon's stand in for them")
+local bear = weights.NewProfile(weights.Profile("DRUID", 1, true), "Bear", true)
+eq(weights.TankWeights(), false, "tank damage: nor for a named tank profile that isn't compared")
+bear.enabled = true
+eq(weights.TankWeights(), true, "tank damage: but for one that is")

@@ -230,6 +230,14 @@ Itens que as listas de pré-BiS do Wowhead dizem cair de um chefe de raide, mas 
 Na página de uma spec que o WoWSims não simula, o site mostra a lista de pré-BiS e loot de raide do Wowhead; nas outras,
 só o equipamento do simulador.
 
+Clicar num item aponta o caminho até ele e abre o painel lateral com as alternativas do slot (`alts` em `data/gear.json`:
+quanto se ganha ou perde trocando só aquele item). O caminho (`Route.lua`) usa o guia do addon Polestar quando ele está
+instalado; sem ele, ou se ele não conhece o item, marca o NPC ou a entrada da raide (seta do Polestar ou do TomTom, ou o
+marcador do mapa). Botão direito só abre os detalhes. O nível mostrado é o maior entre o de equipar e o que libera a missão;
+este último só o Polestar sabe, sem ele aparece o nível da própria missão. As posições dos NPCs e os níveis das missões vêm
+dos tooltips do Wowhead (`tools/addon/item_info.py` -> `data/item-info.json`); as entradas de raide estão em `DOORS`, em
+`build_addon.py`.
+
 ## Specs sem simulação
 
 Resto Druid, Resto Shaman e Holy Paladin aparecem como "sem sim", porque no WoWSims Forever elas são só planejador de

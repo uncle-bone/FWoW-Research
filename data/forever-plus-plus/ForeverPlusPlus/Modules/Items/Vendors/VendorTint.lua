@@ -8,9 +8,19 @@ local L, ItemButtons, Bags = ns.L, ns.ItemButtons, ns.Bags
 local module = ns.modules.Vendors:NewPart({
     key = "vendorTint", name = L.VENDORTINT_TITLE, description = L.VENDORTINT_DESC,
     section = L.VENDORTINT_TITLE, added = "2.0.0",
-}, { vendorTint = false })
+}, {
+    vendorTint = false,
+    vendorTintStrength = 80, -- Blizzard's own shade on a bag item its search or context leaves out
+})
 
-local SHADE = { 0, 0, 0, 0.65 }
+module:AddOptions({
+    -- Stops short of 100, where the icon would be a black square.
+    ns.Frames.OpacityOption("vendorTintStrength", { name = L.VENDORTINT_STRENGTH,
+        description = L.VENDORTINT_STRENGTH_DESC, max = 95 }),
+})
+
+-- Solid black: how much of it shows is its alpha, set from the option as each icon is marked.
+local SHADE = { 0, 0, 0, 1 }
 local tints = ItemButtons.Overlays(function(icon)
     return ItemButtons.Tint(icon, SHADE, "BLEND")
 end)
@@ -37,7 +47,10 @@ local function dim(bag, slot)
 end
 
 local function mark(_, icon, bag, slot)
-    tints:Set(icon, (bag >= 0 and bag <= Bags.LAST or bag == Bags.REAGENT) and dim(bag, slot))
+    local tint = tints:Set(icon, (bag >= 0 and bag <= Bags.LAST or bag == Bags.REAGENT) and dim(bag, slot))
+    if tint then
+        tint:SetAlpha(module.db.vendorTintStrength / 100)
+    end
 end
 
 local function draw(frame)
@@ -89,6 +102,12 @@ function module:OnEnable()
     self:Hook("MerchantFrame_UpdateBuybackInfo", stop)
     self:HookScript(_G.MerchantFrame, "OnHide", stop)
     start()
+end
+
+function module:OnOptionChanged()
+    if active then
+        ItemButtons.EachOpenBag(draw)
+    end
 end
 
 function module:OnDisable()

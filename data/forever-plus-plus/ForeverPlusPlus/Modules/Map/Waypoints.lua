@@ -1224,6 +1224,11 @@ local showToggle = ns.GameToggles.New({
     button = "ForeverPlusPlusWaypointsButton", -- its key, in Bindings.xml
     binding = L.WAYPOINTS_HIDE_BINDING,
 })
+module.keys = { {
+    binding = showToggle.action, name = showToggle.binding, named = true,
+    available = function() return module.db.arrow and true or false end,
+    needs = format(L.SETTINGS_KEY_NEEDS, L.WAYPOINTS_ARROW),
+} }
 
 -- Show As, the button's right click. It's "on" for either with the marker, though nothing reads
 -- that.

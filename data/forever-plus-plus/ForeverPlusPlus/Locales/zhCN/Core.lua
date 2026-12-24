@@ -342,6 +342,14 @@ L.SETTINGS_STATE_ON = "开启"
 L.SETTINGS_STATE_OFF = "关闭"
 L.SETTINGS_STATE_CHANGED = "已更改"
 L.SETTINGS_STATE_NEW = "新"
+-- The key bindings on the Settings page
+L.SETTINGS_KEY_DESC = "点击后按下一个键或鼠标按键。按Esc或再次点击可取消。"
+L.SETTINGS_KEY_PRESS = "请按键……" -- on a key's button while it waits for one
+L.SETTINGS_KEY_ASK = "%s已绑定到“%s”。\n\n要改为用于“%s”吗？" -- the key, what it does now, what it would do
+L.SETTINGS_KEY_NEEDS = "需要开启%s。" -- an option's name
+-- [quotes: KEY_BINDINGS]
+L.SETTINGS_KEYS_DESC = "按模块列出Forever++的所有按键，可直接在此设置。"
+    .. "游戏的“按键设置”中Forever++分类下也有这些按键。"
 
 -- Settings: the Profiles page
 L.PROFILES = "配置"

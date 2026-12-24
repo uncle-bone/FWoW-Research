@@ -9,15 +9,26 @@ local files = ns.GameData.New("creatureSounds", ns.Data.creatureSounds, { label 
 local part = ns.modules.SmallHelpers:NewPart({
     key = "muteCreatureSounds", name = L.MUTECREATURES_TITLE, description = L.MUTECREATURES_DESC,
     section = L.MUTECREATURES_TITLE,
-    choices = {
-        { "off", L.SOUND_OFF },
-        { "mechanostrider", L.MUTECREATURES_MECHANOSTRIDER },
-        { "succubus", L.MUTECREATURES_SUCCUBUS },
-        { "both", L.MUTECREATURES_BOTH },
-    },
-}, { muteCreatureSounds = "off" })
+}, {
+    muteCreatureSounds = false,
+    mutedCreatures = "both", -- "mechanostrider", "succubus", or "both"
+})
+part:AddOptions({
+    { key = "mutedCreatures", name = L.MUTECREATURES_WHICH, description = L.MUTECREATURES_WHICH_DESC,
+        choices = {
+            { "mechanostrider", L.MUTECREATURES_MECHANOSTRIDER },
+            { "succubus", L.MUTECREATURES_SUCCUBUS },
+            { "both", L.MUTECREATURES_BOTH },
+        }, prepare = true },
+})
 part.added = "2.0.0"
 part.notice = { text = L.MUTECREATURES_NOTICE }
+
+-- Layout 53: the part was a dropdown with an Off in 2.0.0's test builds. Never in a release, but
+-- its testers keep what they picked.
+ns.Store.Move(53, function(root)
+    ns.Store.ChoiceToCheckbox(root, "SmallHelpers", "muteCreatureSounds", "mutedCreatures")
+end)
 
 function part:IsAvailable()
     return type(MuteSoundFile) == "function" and type(UnmuteSoundFile) == "function"
@@ -45,11 +56,11 @@ end
 
 function part:OnEnable()
     self:On("PLAYER_LOGOUT", release)
-    apply(self.db.muteCreatureSounds)
+    apply(self.db.mutedCreatures)
 end
 
 function part:OnOptionChanged()
-    apply(self.db.muteCreatureSounds)
+    apply(self.db.mutedCreatures)
 end
 
 function part:OnDisable()

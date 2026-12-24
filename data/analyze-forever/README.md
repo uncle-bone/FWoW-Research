@@ -66,6 +66,8 @@ Use Node 24 (`.nvmrc`). `npm run check` runs every check, and CI runs the same c
   PATH, or named by `TRUFFLEHOG_PATH`. `.tools/` is ignored by Git.
 * After changing packages, run `node scripts/third-party.mjs` to update `docs/THIRD_PARTY.md`.
 * Worker tests run in Cloudflare's own runtime with Turnstile, Discord and Warcraft Logs replaced, so they never reach the real services.
+* `test/saved-logs.test.mjs` runs the analysis on real pulls in `test/logs/`, Chillhowl first. When a result changes on purpose, update
+  its expected values in the same commit. `scripts/save-test-log.mjs` saves another pull, without player names.
 * The Discord bot tests (`test/bot.test.mjs`) use a stand-in for Discord, but ask Cloudflare's real CAPTCHA service with its
   public test key, so they need the internet.
 * For the replay, open a real log and paste `test/ring-check.js` into the browser console.
@@ -74,7 +76,8 @@ Use Node 24 (`.nvmrc`). `npm run check` runs every check, and CI runs the same c
 
 `npm run deploy` builds the site and publishes it to Cloudflare (`wrangler.jsonc`). The build bakes in
 `VITE_WCL_CLIENT_ID` from `.env.production`, and that Warcraft Logs client must list the site's address, with the
-final slash, as a redirect URL. The dev server uses the client in `.env.local`. Class icons (`public/replay-assets/`) are not in Git, so deploy from a folder that has them.
+final slash, as a redirect URL. The dev server uses the client in `.env.local`. The command first checks that
+the Worker has its secrets (`npm run check:secrets`, names only) and stops when one is missing.
 
 "Report a problem" posts to `/api/report` (`worker/index.ts`), which checks the CAPTCHA (Cloudflare Turnstile),
 allows 5 reports a minute per address and posts to Discord. It needs two secrets, set with `npx wrangler secret put`:
@@ -85,7 +88,7 @@ Public reports open without a sign-in: `/api/wcl` (`worker/wcl.ts`) reads them w
 client. That client must have a secret ("Public Client" not ticked), set as `WCL_CLIENT_ID` and `WCL_CLIENT_SECRET`
 with `npx wrangler secret put`. The endpoint runs only the queries in `src/wcl/queries.ts`. All visitors share that
 client's hourly allowance, so answers are kept in Cloudflare's cache: a pull for a day, parses for an hour, the pull
-list for a minute. Each address may pass on 60 questions a minute. Private reports, and any report when the allowance
+list for 15 seconds. Each address may pass on 60 questions a minute. Private reports, and any report when the allowance
 runs out, need the visitor's own sign-in; signed-in visitors always use their own allowance. The dev server has no
 such endpoint and always needs a sign-in.
 

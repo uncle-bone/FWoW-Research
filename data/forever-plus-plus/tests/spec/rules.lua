@@ -93,6 +93,16 @@ for _, path in ipairs(paths) do
     -- It never fires for addons, and registering it only wastes a frame's time.
     eq(strings.COMBAT_LOG_EVENT_UNFILTERED, nil, "rules: " .. path .. " doesn't use COMBAT_LOG_EVENT_UNFILTERED")
 
+    -- Blizzard's tracker updates in our call then, which taints it until a reload, and its next
+    -- update in combat errors (docs/forever-api.md; At Login did this in 1.8.0 to 1.10.0). Hooking
+    -- one by name is fine.
+    if path:find("/QuestTracker/", 1, true) then
+        for _, method in ipairs({ "SetCollapsed", "ToggleCollapsed", "ForceExpand", "MarkDirty" }) do
+            eq(text:find("[%w_%)%]]:" .. method .. "%("), nil,
+                "rules: " .. path .. " never calls the tracker's " .. method)
+        end
+    end
+
     local tabs, trailing, number = {}, {}, 0
     for line in text:gmatch("([^\n]*)\n?") do
         number = number + 1

@@ -21,7 +21,7 @@ export function RotationCompare({ report, data, row, end, reference, version }: 
     const icon = id ? report.abilities[id]?.icon : undefined;
     return (
       <HoverInfo source={id ? { kind: 'spell', id } : undefined} name={name}>
-        <span className="rotation-spell">{icon && <img src={iconUrl(icon)} alt="" />}{name}</span>
+        <span className="rotation-spell"><img src={iconUrl(icon)} alt="" />{name}</span>
       </HoverInfo>
     );
   };

@@ -31,7 +31,7 @@ local _, ns = ...
 
 local L = ns.L
 
-local ipairs, pairs, sort, format, time, tonumber, unpack, min, max = ipairs, pairs, table.sort,
+local ipairs, pairs, format, time, tonumber, unpack, min, max = ipairs, pairs,
     string.format, time, tonumber, unpack, math.min, math.max
 local huge = math.huge
 local C_AuctionHouse, C_Container, C_Item, C_CVar = C_AuctionHouse, C_Container, C_Item, C_CVar
@@ -225,22 +225,6 @@ local function worthPosting()
     return Prices.BagItems({
         hidden = module.db.postHidden, quest = module.db.postQuest, price = itemPrice, keep = sellable,
     })
-end
-
--- The hidden items, whether or not they're in the bags, by name.
-local function hiddenItems()
-    local list = {}
-    for itemID in pairs(module.db.postHidden) do
-        list[#list + 1] = {
-            itemID = itemID, hidden = true, icon = C_Item.GetItemIconByID(itemID),
-            quality = C_Item.GetItemQualityByID(itemID), count = C_Item.GetItemCount(itemID),
-            name = C_Item.GetItemNameByID(itemID) or format(L.QUICKPOST_ITEM, itemID),
-        }
-    end
-    sort(list, function(a, b)
-        return a.name < b.name
-    end)
-    return list
 end
 
 -- Posting --------------------------------------------------------------------------------------
@@ -804,7 +788,7 @@ local function refresh()
     if not (panel and open and AuctionPanel.Shows(view)) then
         return
     end
-    local list = showingHidden and hiddenItems() or worthPosting()
+    local list = showingHidden and AuctionPanel.HiddenItems(module.db.postHidden) or worthPosting()
     parts.scrollBox:SetDataProvider(CreateDataProvider(list), ScrollBoxConstants.RetainScrollPosition)
     local count = 0
     for _ in pairs(module.db.postHidden) do

@@ -6,10 +6,15 @@ local spell = "Arcane Intellect"
 local hover, modifier, enabled, combat = true, "NONE", true, false
 local friendly, dead, npc, self, unreadable = true, false, false, false, false
 local buffs, events, timers = {}, {}, {}
+local SECRET = {} -- stands for a value the client keeps from addons
+local held, clicked = true, nil
 local secure
 local ns = T.Whole(function(env)
     local create = env.CreateFrame
     env.CreateFrame = function(kind, name, parent, template)
+        if name == "ForeverPlusPlusSmartBuffButton" then
+            return { SetScript = function(_, _, fn) clicked = fn end }
+        end
         if name ~= "ForeverPlusPlusSmartBuffKeyButton" then
             return create(kind, name, parent, template)
         end
@@ -25,7 +30,11 @@ local ns = T.Whole(function(env)
         return secure
     end
     env.GetCVarBool = function(name) return name == "enableMouseoverCast" and enabled end
+    env.C_CVar.GetCVar = function(name) return name == "enableMouseoverCast" and enabled and "1" or "0" end
     env.GetModifiedClick = function(name) return name == "MOUSEOVERCAST" and modifier end
+    env.IsModifiedClick = function(name) return name == "MOUSEOVERCAST" and held end
+    env.UnitName = function(unit) return unit == "mouseover" and "Bob" or "Ann" end
+    env.SecureCmdOptionParse = function(clause) return clause end
     env.InCombatLockdown = function() return combat end
     env.UnitClass = function() return "Mage", "MAGE" end
     env.UnitLevel = function(unit) return unit == "mouseover" and 5 or 60 end
@@ -36,6 +45,7 @@ local ns = T.Whole(function(env)
     env.UnitIsFriend = env.UnitCanAssist
     env.UnitIsDeadOrGhost = function(unit) return unit == "mouseover" and dead end
     env.GetTime = function() return 100 end
+    env.issecretvalue = function(value) return value == SECRET end
     env.strlenutf8 = string.len -- the spells here are ASCII
     env.C_Spell = { GetSpellName = function(id) return id == 1459 and spell or nil end }
     env.C_Timer = { NewTimer = function(_, run)
@@ -82,6 +92,12 @@ local function tick()
     for _, timer in ipairs(batch) do
         if timer.run then timer.run() end
     end
+end
+local function press()
+    local said
+    ns.Frames.ErrorMessage = function(message) said = message end
+    clicked()
+    return said
 end
 local prefix = "#showtooltip\n/click ForeverPlusPlusSmartBuffButton\n/cast "
 local normal = "[@target,help,nodead] Arcane Intellect(Rank 2); [@player] Arcane Intellect(Rank 2)"
@@ -153,6 +169,51 @@ spell = "Arcane Intellect"
 events.SPELLS_CHANGED()
 tick()
 buffs.target, buffs.player = true, true
+-- The sleeping bag (an item with no slot) never goes ahead of the player under the mouse.
+internal.ItemChoice = function() return { item = 41 }, math.huge end
+local bag = "[nocombat] item:41"
+eq(update(), prefix .. first .. low .. "; " .. bag, "hover comes before the sleeping bag")
+self = SECRET
+eq(update(), prefix .. first .. low .. "; " .. bag, "a hover that may be you is still buffed")
+self = false
+local function castOffNotice()
+    for _, notice in ipairs(macros.notice) do
+        if notice.option == "smartBuffMouseover" then
+            return notice.shown() and true or false
+        end
+    end
+end
+part.db.enabled, macros.db.enabled, macros.db.smartBuff = true, true, true
+eq(castOffNotice(), false, "no notice while the game's Mouseover Cast is on")
+enabled = false
+events.CVAR_UPDATE("CVAR_UPDATE", "enableMouseoverCast")
+eq(text, prefix .. bag, "game setting off: the press goes on to the bag")
+eq(castOffNotice(), true, "and Settings says so")
+part.db.smartBuffMouseover = false
+eq(castOffNotice(), false, "not while the option is off")
+part.db.smartBuffMouseover, enabled = true, true
+-- What a press says when the unit under the mouse has nothing left to get.
+internal.ItemChoice = function() return nil, math.huge end
+buffs.mouseover = true
+update()
+eq(press(), "Bob already has Arcane Intellect", "it's about them, not you")
+buffs.target = nil
+update()
+eq(press(), nil, "your target gets it instead")
+buffs.target, buffs.player = true, nil
+update()
+eq(press(), "Bob already has Arcane Intellect, buffing you instead", "then you")
+buffs.player, modifier, held = true, "SHIFT", false
+update()
+eq(press(), "Ann already has Arcane Intellect", "key not held: about your target")
+held = true
+eq(press(), "Bob already has Arcane Intellect", "key held")
+modifier, hover = "NONE", false
+update()
+eq(press(), "Ann already has Arcane Intellect", "nobody under the mouse: as before")
+hover, buffs.mouseover = true, nil
+update()
+eq(press(), nil, "it buffs them")
 internal.ItemChoice = function() return { item = 42, slot = 16 }, math.huge end
 eq(update(), prefix .. first .. low, "a mouseover cast cannot also use the weapon")
 combat = true

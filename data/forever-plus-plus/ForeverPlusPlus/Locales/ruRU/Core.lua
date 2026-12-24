@@ -358,6 +358,14 @@ L.SETTINGS_STATE_ON = "Вкл."
 L.SETTINGS_STATE_OFF = "Выкл."
 L.SETTINGS_STATE_CHANGED = "Изменено"
 L.SETTINGS_STATE_NEW = "Новое"
+-- The key bindings on the Settings page
+L.SETTINGS_KEY_DESC = "Щелкните, затем нажмите клавишу или кнопку мыши. Escape или обычный щелчок отменяет."
+L.SETTINGS_KEY_PRESS = "Нажмите клавишу..." -- on a key's button while it waits for one
+L.SETTINGS_KEY_ASK = "%s уже назначено: «%s».\n\nИспользовать для «%s»?" -- the key, what it does now, what it would do
+L.SETTINGS_KEY_NEEDS = "Нужно включить: %s." -- an option's name
+-- [quotes: KEY_BINDINGS]
+L.SETTINGS_KEYS_DESC = "Показать все клавиши Forever++ по модулям и назначить их прямо здесь. "
+    .. "В игре те же клавиши есть в меню «Назначение клавиш», в разделе Forever++."
 
 -- Settings: the Profiles page
 L.PROFILES = "Профили"

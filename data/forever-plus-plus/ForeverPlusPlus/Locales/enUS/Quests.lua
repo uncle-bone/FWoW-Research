@@ -345,10 +345,6 @@ L.QUESTITEMBUTTON_TITLE = "Quest Item Button"
 L.QUESTITEMBUTTON_DESC = "Use the item of the quest you're closest to with one key, and see which "
     .. "item that is on a button."
 L.QUESTITEMBUTTON_BINDING = "Use Closest Quest Item" -- in Blizzard's Key Bindings
-L.QUESTITEMBUTTON_NO_KEY = "No key is bound yet." -- a gray row atop the module, with a button
--- [quotes: KEY_BINDINGS]
-L.QUESTITEMBUTTON_NO_KEY_DESC = "The item is used with a key you choose in Key Bindings, under Forever++."
-L.QUESTITEMBUTTON_BIND = "Key Bindings" -- [game: KEY_BINDINGS]
 L.QUESTITEMBUTTON_COMBAT = "It picks another item only out of combat."
 L.QUESTITEMBUTTON_COMBAT_DESC = "The game lets a key change what it does only out of combat, so in "
     .. "combat the key and the button keep the item they had. They pick again when combat ends."

@@ -474,9 +474,6 @@ L.TARGETMARKERS_TITLE = "Метки целей"
 L.TARGETMARKERS_DESC = "Открывать клавишей кольцо рейдовых меток у курсора и помечать цель или "
     .. "землю, наводя на нужную. Работает в бою."
 L.TARGETMARKERS_BINDING = "Кольцо меток" -- in Blizzard's Key Bindings
-L.TARGETMARKERS_NO_KEY = "Клавиша еще не назначена." -- a gray row atop the module, with a button
-L.TARGETMARKERS_NO_KEY_DESC = "Кольцо открывается клавишей, которую вы выберете в меню «Назначение "
-    .. "клавиш», в разделе Forever++."
 L.TARGETMARKERS_MOUSEOVER = "Отмечать цель под курсором"
 L.TARGETMARKERS_MOUSEOVER_DESC = "Если при нажатии клавиши курсор наведен на юнит, выбрать его целью, "
     .. "чтобы пометить именно его. Если выключено, кольцо всегда метит текущую цель."

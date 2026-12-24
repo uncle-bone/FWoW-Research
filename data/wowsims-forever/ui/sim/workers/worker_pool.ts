@@ -40,6 +40,7 @@ import { SimlParseRequest, SimlParseResult, SimlPrintRequest, SimlPrintResult } 
 import i18n from '@i18n/config';
 import { AsyncSimRequest, SimRequest, WorkerReceiveMessage, WorkerSendMessage } from '@worker/types';
 
+import { countSimCrash, countSimRerun } from '../../tracking/metrics';
 import { REPO_NAME } from '../constants/other';
 import { isPrecisionRun, simMaxIterations } from '../settings/precision';
 import { SimSignals } from '../sim_signal_manager';
@@ -112,6 +113,7 @@ const retryAfterCrash = async <T>(name: SimRequest, run: () => Promise<T>, signa
 		if (!(error instanceof SimCrash) || signals?.abort.isTriggered()) throw error;
 		const result = await run();
 		console.warn(`${name} ran again after a sim crash.`);
+		countSimRerun(name);
 		return result;
 	}
 };
@@ -130,9 +132,9 @@ export class WorkerPool {
 	private readonly concurrencyPool: WorkerPoolManager<SimWorker>;
 	private readonly runningRequests = new Map<string, SimWorker>();
 
-	constructor(numWorkers: number) {
+	constructor(numWorkers: number, onWorkerCrash: () => void = noop) {
 		this.concurrencyPool = new WorkerPoolManager<SimWorker>({
-			create: i => new SimWorker(i),
+			create: i => new SimWorker(i, onWorkerCrash),
 			getWorkAmount: worker => worker.getSimTaskWorkAmount(),
 			enable: worker => worker.enable(),
 			disable: worker => worker.disable(),
@@ -446,6 +448,7 @@ export class WorkerPool {
 
 class SimWorker {
 	readonly workerId: number;
+	private readonly onCrash: () => void;
 	private readonly simTasksRunning: Record<string, { workLeft: number }>;
 	private taskIdsToPromiseFuncs: Record<string, [(result: any) => void, (error: any) => void]>;
 	private readonly ignoredResultIds: Set<string>;
@@ -456,8 +459,9 @@ class SimWorker {
 	private ready: boolean;
 	private shouldDestroy: boolean;
 
-	constructor(id: number) {
+	constructor(id: number, onCrash: () => void) {
 		this.workerId = id;
+		this.onCrash = onCrash;
 		this.simTasksRunning = {};
 		this.taskIdsToPromiseFuncs = {};
 		this.ignoredResultIds = new Set();
@@ -545,6 +549,8 @@ class SimWorker {
 		this.taskIdsToPromiseFuncs = {};
 		for (const id of Object.keys(this.simTasksRunning)) delete this.simTasksRunning[id];
 		this.terminateWorker();
+		countSimCrash();
+		this.onCrash();
 		this.log(`Restarted: ${reason}`);
 		if (!this.shouldDestroy) this.setupWorker();
 		for (const [id, [, reject]] of waiting) {

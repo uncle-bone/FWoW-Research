@@ -81,6 +81,9 @@ export function FightPage({ code, fightID, tab }: { code: string; fightID: numbe
         </div>
         <RefreshPulls report={latest ?? report} onReport={setLatest} />
       </div>
+      {data.cutAt !== undefined && (
+        <div className="error" role="alert">This pull is too long to load whole. Everything after {fmtTime(data.cutAt)} is missing, so totals are too low.</div>
+      )}
       <div className="tabs">
         <a className={tab === 'overview' ? 'active' : ''} aria-current={tab === 'overview' ? 'page' : undefined} href={`#/report/${code}/fight/${f.id}`}>
           Overview

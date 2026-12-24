@@ -4,10 +4,9 @@ import {
   buildOverview,
   CLASS_COLORS,
   damageSources,
+  defaultAvoidable,
   fmtNum,
   fmtTime,
-  getAvoidable,
-  setAvoidable,
   type ConsumableUse,
   type PlayerRow,
 } from '../analysis/overview';
@@ -18,6 +17,7 @@ import { ITEM_BY_SPELL } from '../analysis/itemIds';
 import { versionOf } from '../analysis/gameVersion';
 import { HoverInfo, InfoCard } from './InfoCard';
 import { ReportProblem, type ReportContext } from './ReportProblem';
+import { getTicked, sameAbilities, saveTicked } from './tickedAbilities';
 import { useHoverCard } from './useHoverCard';
 
 type SortKey = 'name' | 'combat' | 'healing' | 'avoidable' | 'hits' | 'taken' | 'death';
@@ -80,7 +80,8 @@ function DamageSummary({ report, players, death }: { report: Report; players: Re
 
 export function Overview({ report, data }: { report: Report; data: FightData }) {
   const enc = data.fight.encounterID;
-  const [avoidable, setAvoid] = useState(() => getAvoidable(enc, versionOf(report, data.fight)));
+  const version = versionOf(report, data.fight);
+  const [avoidable, setAvoid] = useState(() => getTicked(enc, version));
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: 'avoidable', desc: true });
 
   const rows = useMemo(() => buildOverview(report, data, avoidable), [report, data, avoidable]);
@@ -96,12 +97,16 @@ export function Overview({ report, data }: { report: Report; data: FightData }) 
   const maxAvoid = Math.max(1, ...rows.map((r) => r.avoidableDamage));
   const totalSrc = sources.reduce((a, s) => a + s.total, 0) || 1;
 
+  const defaults = defaultAvoidable(enc, version);
+  function tick(next: Set<number>) {
+    setAvoid(next);
+    saveTicked(enc, version, next);
+  }
   function toggle(id: number) {
     const next = new Set(avoidable);
     if (next.has(id)) next.delete(id);
     else next.add(id);
-    setAvoid(next);
-    setAvoidable(enc, next);
+    tick(next);
   }
 
   const names = rows.map((r) => r.name);
@@ -192,6 +197,12 @@ export function Overview({ report, data }: { report: Report; data: FightData }) 
       <aside className="card sources">
         <h3 className="prep-title">Damage taken by ability<ReportProblem context={where('Damage taken by ability', abilities)} players={names} /></h3>
         <p className="muted small">Tick the abilities to add up in the table. Saved for this boss in your browser.</p>
+        {!sameAbilities(avoidable, defaults) && (
+          <p className="ticks-changed small">
+            Changed from the default.
+            <button type="button" className="secondary" onClick={() => tick(defaults)}>Reset to default</button>
+          </p>
+        )}
         <ul>
           {sources.map((s) => {
             const icon = spellIcon(s.abilityID, s.name);
@@ -213,7 +224,7 @@ export function Overview({ report, data }: { report: Report; data: FightData }) 
         <InfoCard
           source={{ kind: 'spell', id: spell.abilityID }} name={spell.name} anchor={card.anchor} {...cardProps}
           subtitle={spellDamage.casters.slice(0, 2).join(', ') + (spellDamage.casters.length > 2 ? ` and ${spellDamage.casters.length - 2} more` : '')}
-          icon={spellIcon(spell.abilityID, spell.name) && <img className="mechanic-icon" src={spellIcon(spell.abilityID, spell.name)!} alt="" />}
+          icon={<img className="mechanic-icon" src={spellIcon(spell.abilityID, spell.name)} alt="" />}
         >
           <DamageSummary report={report} players={spellDamage.players} death={spell.death} />
         </InfoCard>

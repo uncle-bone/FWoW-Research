@@ -141,7 +141,8 @@ local function style(mark, icon)
     end
     styled[mark] = key
     if icon.atlas then
-        mark:SetAtlas(icon.atlas) -- sets its own part of the file
+        mark:SetAtlas(icon.atlas)
+        mark:SetTexCoord(0, 1, 0, 1) -- SetAtlas keeps the part of a file the mark showed before
     else
         mark:SetTexture(icon.file)
         mark:SetTexCoord(icon.coords[1], icon.coords[2], icon.coords[3], icon.coords[4])

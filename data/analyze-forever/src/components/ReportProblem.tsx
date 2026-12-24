@@ -184,7 +184,7 @@ function ReportDialog({ context: live, players, onClose }: { context: ReportCont
                 <dt>Pull</dt><dd>{where.fightName ? `${where.fightName} (#${where.fightID})` : `#${where.fightID}`}</dd>
                 <dt>Where</dt><dd>{where.tab} › {where.section}</dd>
                 <dt>App</dt><dd>v{attached.appVersion}</dd>
-                {snapshot !== undefined && <><dt>Table data</dt><dd>included</dd></>}
+                {snapshot !== undefined && <><dt>Table data</dt><dd>included, with the character names in it</dd></>}
               </dl>
             </details>
             {!import.meta.env.DEV && <Turnstile key={attempt} onToken={setToken}

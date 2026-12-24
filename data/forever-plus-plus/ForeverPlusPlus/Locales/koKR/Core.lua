@@ -349,6 +349,14 @@ L.SETTINGS_STATE_ON = "켜짐"
 L.SETTINGS_STATE_OFF = "꺼짐"
 L.SETTINGS_STATE_CHANGED = "변경됨"
 L.SETTINGS_STATE_NEW = "신규"
+-- The key bindings on the Settings page
+L.SETTINGS_KEY_DESC = "클릭한 다음 키나 마우스 버튼을 누르세요. Esc 키나 일반 클릭으로 취소합니다."
+L.SETTINGS_KEY_PRESS = "키를 누르세요..." -- on a key's button while it waits for one
+L.SETTINGS_KEY_ASK = "%s 키는 이미 \"%s\"에 지정되어 있습니다.\n\n대신 \"%s\"에 사용하시겠습니까?" -- the key, what it does now, what it would do
+L.SETTINGS_KEY_NEEDS = "%s 켜짐이 필요합니다." -- an option's name
+-- [quotes: KEY_BINDINGS]
+L.SETTINGS_KEYS_DESC = "Forever++의 모든 키를 모듈별로 보여 주며 여기서 바로 지정할 수 있습니다. "
+    .. "게임의 단축키 설정에서도 Forever++ 항목에 같은 키가 있습니다."
 
 -- Settings: the Profiles page
 L.PROFILES = "프로필"

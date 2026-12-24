@@ -3,30 +3,15 @@ import { guideFor, type Guides } from './gameVersion';
 import { itemName } from './itemIds';
 
 // ---------- Avoidable abilities ----------
-// Built-in defaults per encounter id. Anyone can tick/untick abilities in the UI;
-// those choices are stored per encounter in localStorage.
+// Built-in defaults per encounter id. Visitors can tick others (components/tickedAbilities.ts).
 const DEFAULT_AVOIDABLE: Guides<number[]> = {
   '1.60.1': {
     3491: [1302846, 1302989, 1305105, 1304936, 1305338],
   },
 };
 
-const LS_KEY = (encounterID: number) => `af.avoidable.${encounterID}`;
-
-export function getAvoidable(encounterID: number, version: string): Set<number> {
-  const raw = localStorage.getItem(LS_KEY(encounterID));
-  if (raw) {
-    try {
-      return new Set(JSON.parse(raw) as number[]);
-    } catch {
-      /* fall through */
-    }
-  }
+export function defaultAvoidable(encounterID: number, version: string): Set<number> {
   return new Set(guideFor(DEFAULT_AVOIDABLE, String(encounterID), version)?.guide ?? []);
-}
-
-export function setAvoidable(encounterID: number, ids: Set<number>) {
-  localStorage.setItem(LS_KEY(encounterID), JSON.stringify([...ids]));
 }
 
 // ---------- Consumables ----------

@@ -1,5 +1,5 @@
 """End-to-end check of the pipeline on the tiny sample dump + sample recording."""
-import datetime, json, os, shutil, subprocess, sys, tempfile
+import datetime, json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -220,6 +220,53 @@ def main():
     sys.path.insert(0, os.path.join(HERE, "..", "tools"))
     import import_base
     from sqldump import Table
+    # patrol routes (wpath): there and back folded to one way, a round kept as a round, short / instance / many-spawn ones left out
+    there = [(k * 20, 3 * (k % 2), 5) for k in range(11)]
+    ends = there + there[-2:0:-1]
+    lp, r = import_base.patrol_route(ends)
+    check("wpath: there and back -> one way, both ends kept", lp == 0 and {r[0][0], r[-1][0]} == {0, 200} and len(r) == 2)
+    lp, r = import_base.patrol_route(ends[7:] + ends[:7])
+    check("wpath: ... also when the list starts in the middle", lp == 0 and {r[0][0], r[-1][0]} == {0, 200})
+    lp, r = import_base.patrol_route([(0, 0, 0), (100, 0, 0), (100, 100, 0), (0, 100, 0)])
+    check("wpath: a round stays a round", lp == 1 and len(r) == 4)
+    line = [(k * 35, 0, 5) for k in range(12)]
+    ring = line + line[-2:0:-1]
+    got = [import_base.patrol_route(ring[k:] + ring[:k]) for k in range(len(ring))]
+    check("review: both ends of a there-and-back route are kept wherever the list starts (points 35 yd apart)",
+          all(lo == 0 and {q[0][0], q[-1][0]} == {0, 385} for lo, q in got))
+    check("wpath: too short to be a route", import_base.patrol_route([(0, 0, 0), (50, 0, 0)]) is None)
+    none = Table({"cols": [], "rows": []})
+    pt = {"dbscripts_on_creature_movement": none, "creature": Table({"cols": ["guid", "id", "map", "movementtype"], "rows": [(1, 7, 1, 2), (2, 8, 1, 2), (3, 9, 33, 2), (4, 7, 1, 0)]
+                             + [(10 + k, 6, 1, 2) for k in range(4)]}),
+          "creature_movement": Table({"cols": ["id", "point", "positionx", "positiony", "positionz"],
+                                      "rows": [(g, n, x, 0, 1) for g in (1, 3, 10, 11, 12, 13) for n, x in ((2, 200), (1, 0))]}),
+          "creature_movement_template": Table({"cols": ["entry", "pathid", "point", "positionx", "positiony", "positionz"],
+                                               "rows": [(8, 0, 1, 0, 0, 1), (8, 0, 2, 150.4, 0, 1), (8, 1, 1, 9, 9, 9)]})}
+    po = {"wpath": {}}
+    import_base.patrols(pt, po)
+    check("wpath: per spawn, else per creature; open world, few spawns only",
+          po["wpath"] == {"c7": [[1, 0, 0, 0, 1, 200, 0, 1]], "c8": [[1, 0, 0, 0, 1, 150, 0, 1]]})
+    def walk(script):
+        t = dict(pt, creature=Table({"cols": ["guid", "id", "map", "movementtype"], "rows": [(1, 7, 1, 2)]}),
+                 creature_movement=Table({"cols": ["id", "point", "positionx", "positiony", "positionz", "scriptid"],
+                                          "rows": [(1, 1, 0, 0, 1, 0), (1, 2, 200, 0, 1, 55)]}),
+                 dbscripts_on_creature_movement=Table({"cols": ["id", "delay", "command", "datalong", "datalong3"], "rows": script}))
+        o7 = {"wpath": {}}
+        import_base.patrols(t, o7)
+        return len(o7["wpath"])
+    check("review: a walk that ends in wandering for good isn't a patrol; a timed wander or one that walks on is",
+          [walk([(55, 0, 20, 1, 0)]), walk([(55, 0, 20, 1, 30)]), walk([(55, 0, 20, 1, 0), (55, 9, 20, 2, 0)]), walk([(55, 0, 1, 1, 0)])]
+          == [0, 1, 1, 1])
+    pt["creature_movement"] = Table({"cols": ["id", "point", "position_x", "position_y", "position_z"], "rows": []})
+    po = {"wpath": {}}
+    import_base.patrols(pt, po)
+    check("wpath: another database's layout isn't read", po["wpath"] == {})
+    import build as B0
+    gone = {"npc": {5: ["Dropped One"], 6: ["Kept One"]}, "wpath": {"c5": [[1, 0, 0, 0, 1, 200, 0, 1]], "c6": [[1, 0, 0, 0, 1, 200, 0, 1]]},
+            "spwz": {"c5": [[1, 0, 0, 1]], "c6": [[1, 0, 0, 1]]}}
+    B0.drop_test_npcs(gone, set(), {5})
+    check("wpath: a creature taken out of the database takes its route and spawn heights along",
+          list(gone["npc"]) == [6] and list(gone["wpath"]) == ["c6"] and list(gone["spwz"]) == ["c6"])
 
     def tbl(cols, rows):
         return Table({"cols": cols, "rows": rows})
@@ -1188,6 +1235,188 @@ def feature_checks(tmp, check):
                            "spf": {"Entrances": {"36": dict(d14["spf"]["Entrances"]["36"], x=-10000 - 0.717 * 2000 + 1.5)}}}, far=1)
     check("review: the inverse map conversion is exact (1.5 yd off reads 2 yd rounded)", dd == {"checked": 1, "far": [["36", "Deadmines", 2]]})
     check("R-8: the entrance check goes in COVERAGE.md", "Dungeon entrances far from QuestieDB" in F.coverage_md({"totals": {}, "zones": {}, "entrances": ec}, "t"))
+    import import_base
+    # R-11: XP from VMaNGOS' own column, the formula only without one; hand rewards fill holes only
+    qcols = ["entry", "title", "questlevel", "minlevel", "reworreqmoney", "rewmoneymaxlevel"]
+    vq = import_base.build({"quest_template": {"cols": qcols + ["rewxp"], "rows": [(8376, "Armaments of War", 60, 58, 0, 39600, 6600), (5, "No XP", 60, 58, 0, 39600, 0)]}})["qrw"]
+    cq = import_base.build({"quest_template": {"cols": qcols, "rows": [(8376, "Armaments of War", 60, 58, 0, 3960)]}})["qrw"]
+    check("R-11: VMaNGOS' RewXP is the XP, not its level-60 gold; cMaNGOS keeps the formula",
+          vq[8376][1] == 6600 and 5 not in vq and cq[8376][1] == 6600)
+    fxq = os.path.join(tmp, "fx-qrw.json")
+    json.dump({"qrw": {"1": [350, 440, None, None], "2": [1, 1, None, None], "3": [1, 1], "4": [9, 9, None, None]}, "_about_qrw": "x"}, open(fxq, "w"))
+    dq = {"quest": {1: ["a", 1, 1], 2: ["b", 1, 1], 3: ["c", 1, 1]}, "qrw": {2: [7, 70, None, None]}}
+    B.apply_fixes(dq, fxq, {}, {})
+    check("R-11: hand rewards fill a missing row, never replace one, bad rows and unknown quests are left out",
+          dq["qrw"] == {1: [350, 440, None, None], 2: [7, 70, None, None]})
+    dq = {"quest": {1: ["a", 1, 1], 2: ["b", 1, 1]}, "qinfo": {2: {"xb": 0}}, "qrw": {1: [77, 0, None, [5]], 2: [7, 70, None, None]}}
+    B.apply_fixes(dq, fxq, {}, {})
+    check("review: a quest recorded without its XP gets only the XP by hand", dq["qrw"] == {1: [77, 440, None, [5]], 2: [7, 70, None, None]})
+    for rec, want in (({"m": 1, "xb": 0}, 0), ({"m": 1, "lv": 25, "xl": {"25": 0}}, 0), ({"m": 1, "lv": 25, "xl": {"40": 0}}, 440), ({"m": 1}, 440), ({"m": 1, "xb": 900}, 900), ({"xb": 0}, 0),
+                      ({"m": 1, "lv": 25, "xl": {"24": 0, "25": 900}}, 900)):
+        ag, dq = {}, {"quest": {1: ["a", 25, 1]}, "spw": {}}
+        B.merge_extra([("collected/a.lua", "QuesticusCollect", {"qinfo": {"1": rec}})], ag)
+        B.apply_extra(dq, ag["x"])
+        B.apply_fixes(dq, fxq, {}, {})
+        ds = {"quest": {1: ["a", 25, 1]}, "spw": {}, "qrw": {1: [5, 540, None, None]}}
+        ag = {}
+        B.merge_extra([("collected/a.lua", "QuesticusCollect", {"qinfo": {"1": rec}})], ag)
+        B.apply_extra(ds, ag["x"])
+        B.apply_fixes(ds, os.path.join(tmp, "no-such-file"), {}, {})
+        check("review: ... over a source's 540 -> %d" % ({440: 540}.get(want, want)), ds["qrw"][1][1] == {440: 540}.get(want, want) and "_xp0" not in ds)
+        check("review: recorded %s -> %d XP" % (json.dumps(rec), want), dq["qrw"][1][1] == want and "_xp0" not in dq and "xb0" not in dq["qinfo"][1])
+    json.dump({"qrw": {"1": [350, 440, None, None]}}, open(fxq, "w"))
+    dq = {"quest": {1: ["a", 1, 1]}}
+    B.apply_fixes(dq, fxq, {}, {})
+    check("R-11: ... and need a source line", not dq.get("qrw"))
+    # R-12: timed boat rides: checked by the comb, every ride kept once over uploads and players
+    T0 = 1798000000
+    RC = CB.realm_code
+    check("review: a realm ships as a code, never as a player's text", re.fullmatch(r"#[0-9a-f]{8}", RC("www.gold.com")) is not None and RC(RC("x")) == RC("x") != RC("y"))
+    ride = lambda k, realm="Realm": {"s": (T0 + k * 1000) * 1000, "w": 1200, "m": 3, "realm": realm, "at": T0 + k * 1000 + 200}
+    shipup = {"id": "eeeeeeeeeeee", "nav": {"ship": {"302": [ride(1), ride(2), dict(ride(3), s=5), dict(ride(3), w=float("inf")), dict(ride(3), m=1),
+                                                         dict(ride(3), realm="a|cb"), dict(ride(3), at=T0 * 100), dict(ride(3), s=float("nan")), 7],
+                                                 "999": [ride(1)], "x": [ride(1)]}}}
+    real_time, CB.time.time = CB.time.time, lambda: T0 + 90000
+    try:
+        cmb7 = CB.Comb({"spf": {"Routes": {"302": {}}}}, {})
+        cmb7.files = []
+        out7, _, _ = cmb7.run([("dbc-u999999999999xjjjjjj-e1", "DBCollectorData", CB.lift_nav(shipup))])
+        got7 = (list(out7.values())[0] or {}).get("ship")
+        check("R-12: comb keeps real rides on known routes, drops impossible times / realms / routes", got7 == {"302": [dict(ride(1), realm=RC("Realm")), dict(ride(2), realm=RC("Realm"))]})
+        agg12 = {}
+        B.merge_extra([("combed/dbc-u555555555555xeeeeee-e1.DBCollectorData.json", "DBCollectorData", {"ship": {"302": [ride(2), ride(1)]}}),
+                       ("combed/dbc-u555555555555xffffff-e2.DBCollectorData.json", "DBCollectorData", {"ship": {"302": [ride(2), ride(5)]}}),
+                       ("combed/dbc-u666666666666xgggggg-e1.DBCollectorData.json", "DBCollectorData", {"ship": {"302": {"1": ride(2, "Other")}, "bad": 3}})], agg12)
+        d12s = {"spw": {}}
+        B.apply_extra(d12s, agg12["x"])
+        check("R-12: rides of every upload and player add up, each once, oldest first",
+              [(r[3], r[0] // 1000 - T0) for r in d12s["shipobs"]["302"]] == [(RC("Realm"), 1000)] + sorted([(RC("Other"), 2000), (RC("Realm"), 2000)], key=lambda v: v[0]) + [(RC("Realm"), 5000)]
+              or d12s["shipobs"]["302"][0][0] == ride(1)["s"] and len(d12s["shipobs"]["302"]) == 4)
+        many = {"ship": {"302": [dict(ride(1), s=(T0 + k) * 1000) for k in range(120)] * 2}}
+        cmb8 = CB.Comb({"spf": {"Routes": {"302": {}}}}, {})
+        cmb8.files = []
+        out8, _, _ = cmb8.run([("dbc-u999999999999xjjjjjj-e1", "DBCollectorData", many)])
+        check("review: every ride of a player's added-up uploads is kept, each once", len(list(out8.values())[0]["ship"]["302"]) == 120)
+    finally:
+        CB.time.time = real_time
+    check("R-12: a newer snapshot (the player's last 20) adds its rides to the older ones",
+          B.high_water({"ship": {"302": [ride(1), ride(2)]}}, {"ship": {"302": [ride(2), ride(3)]}}) == {"ship": {"302": [ride(1), ride(2), ride(3)]}})
+    check("R-12: COVERAGE.md counts the rides", "| 302 | 4 | 2 |" in F.coverage_md({"totals": {}, "zones": {}, "ships": {"302": [4, 2]}}, "t"))
+    check("review: a new ride alone isn't a new database", B.digest({"a": 1, "shipobs": {"302": [1]}}) == B.digest({"a": 1, "shipobs": {}}) != B.digest({"a": 2}))
+    # R-13: a wrong side off wild creatures, only while the source still says it
+    json.dump({"nfacDrop": {"5": "H", "6": "A", "7": "A"}, "_about_nfacDrop": "x"}, open(fxq, "w"))
+    dn = {"nfac": {5: "H", 6: "AH"}}
+    B.apply_fixes(dn, fxq, {}, {})
+    check("R-13: nfacDrop takes that side off, another value stays", dn["nfac"] == {6: "AH"})
+    # R-14: who is really there
+    ch = lambda n: "%010x" % n
+    navup = {"id": "abababababab", "nav": {
+        "npcok": {"c5": [[0, 100, 200, 1], [0, 1, 2], [0, float("inf"), 2], "x"], "c999": [[0, 1, 1]], "bad": [[0, 1, 1]]},
+        "npcmiss": {"c5": {"0:100:200": {ch(1): T0, "Bobthemage": T0, ch(2): 5, ch(3): float("nan")}, "junk": {ch(1): T0}}, "f7": {"0:5:5": {ch(1): T0}},
+                    "f8": {"0:5:5": {ch(1): T0}}, "c999": {"0:1:1": {ch(1): T0}}},
+        "nspawn": {"c5": [{"i": 0, "x": 140, "y": 200, "t": T0, "m": 1, "mx": 800, "my": 860}, {"i": 0, "x": 5000, "y": 5000, "m": 1, "mx": 13, "my": 13}, {"i": 0, "x": None, "y": 1}],
+                   "o5": [{"i": 0, "x": 1, "y": 1}]}}}
+    navup2 = {"id": "cdcdcdcdcdcd", "nav": {"nspawn": {"c5": [{"i": 0, "x": 5022, "y": 4985}]}}}
+    dbn = {"npc": {"5": ["A"]}, "taxi": {"7": ["F", 0, 5, 5]}, "spw": {"c5": [[0, 100, 200, 5000, 5000]]}, "spwz": {"c5": [[0, 100, 200, 9]]},
+           "umaa": {"1": [1, 0, 1, 0, 0, 1, 1, 0, 0, -9, 1000, 1000, 9]}}
+    real_time, CB.time.time = CB.time.time, lambda: T0 + 90000
+    try:
+        def combed(*ups):
+            c = CB.Comb(dbn, {})
+            c.files = []
+            return list(c.run([("dbc-u%012dxjjjjjj-e1" % n, "DBCollectorData", CB.lift_nav(json.loads(json.dumps(u)))) for n, u in enumerate(ups)])[0].values())
+        one = combed(navup)[0]
+        check("R-14: comb keeps known NPCs / flight points, real spots, character codes (no names) and possible times",
+              one["npcok"] == {"c5": [[0, 100, 200, 1], [0, 1, 2]]} and one["npcmiss"] == {"c5": {"0:100:200": {ch(1): T0}}, "f7": {"0:5:5": {ch(1): T0}}})
+        check("R-14: a new spot near a known one passes; a far one waits for a second player",
+              [p["x"] for p in one["nspawn"]["c5"]] == [140] and [p["x"] for p in combed(navup, navup2)[0]["nspawn"]["c5"]] == [140, 5000])
+        two = combed(navup, navup2)[0]["nspawn"]["c5"]
+        check("review: a map spot that isn't where x / y is, is left out", two[0]["mx"] == 800 and "mx" not in two[1])
+        far2 = lambda x, y: {"id": "e%011d" % x, "nav": {"nspawn": {"c5": [{"i": 0, "x": x, "y": y}]}}}
+        check("review: two finds count together only within 30 yd, across any grid line, negative too",
+              combed(far2(3001, 3001), far2(3059, 3059)) == [None, None] or not any((c or {}).get("nspawn") for c in combed(far2(3001, 3001), far2(3059, 3059)))
+              and all((c or {}).get("nspawn") for c in combed(far2(2999, -3010), far2(3015, -2990))))
+        newer = {"id": "f00000000000", "nav": {"npcok": dict({"c%d" % (900 + n): [[0, 1, 1]] for n in range(40)}, c5=[[0, 100, 200, 1]])}}
+        c14 = CB.Comb(dbn, {})
+        c14.files = []
+        o14, _, bl14 = c14.run([("dbc-u%012dxjjjjjj-e1" % 5, "DBCollectorData", CB.lift_nav(newer))])
+        check("review: NPCs newer than the database are no junk: the sender isn't blocked", not bl14 and list(o14.values())[0]["npcok"] == {"c5": [[0, 100, 200, 1]]})
+        # the whole way: three characters of two players found nobody, a third player saw him
+        ups = [{"id": "a%011d" % n, "nav": {"npcmiss": {"c5": {"0:100:200": {ch(n * 10 + k): T0 for k in range(2)}}}}} for n in (1, 2)]
+        saw = {"id": "a%011d" % 3, "nav": {"npcok": {"c5": [[0, 103, 201, 1]]}}}
+        def whole(*u):
+            a = {}
+            B.merge_extra([("combed/dbc-u%012dxjjjjjj-e1.DBCollectorData.json" % n, "DBCollectorData", d) for n, d in enumerate(combed(*u))], a)
+            return F.presence(json.loads(json.dumps(dbn)), a["x"], None, T0 + 86400)
+        check("review: from the upload to the table: marks alone take him out, one sighting keeps and confirms him",
+              whole(*ups) == ({"c5": [[0, 100, 200]]}, {}) and whole(*ups, saw) == ({}, {"c5": [[0, 100, 200]]}))
+    finally:
+        CB.time.time = real_time
+    um = {"1": [77, 0, 1, 0, 0, 1, 1, 0, 0, -9, 1000, 1000, 9]}
+    base14 = {"spw": {"c1": [[0, 100, 100, 900, 900]], "c4": [[0, 100, 100]], "c6": [[0, 100, 100]]}, "spm": {"c2": {"77": [500, 500]}}, "umaa": um,
+              "nevent": {4: [1]}, "taxi": {"7": ["F", 0, 300, 300]}, "nsvc": {9: "f"}, "ihz": {}}
+    marks = lambda spot, *who: {spot: {ch(c): [t, {s}] for c, t, s in who}}
+    full = ((1, T0, "a"), (2, T0, "a"), (3, T0, "b"))
+    def pres(miss, **kw):
+        return F.presence(base14, dict({"npcmiss": miss}, **{k: v for k, v in kw.items() if k != "sp"}), kw.get("sp"), T0 + 86400)
+    check("R-14: gone = 3 characters of 2 players at a spot of the database (world or map), only that spot",
+          pres({"c1": marks((0, 105, 95), *full), "c2": marks((0, 500, 500), *full)})[0] == {"c1": [[0, 100, 100]], "c2": [[0, 500, 500]]})
+    check("R-14: ... not with 2 characters, one player, marks over 60 days old, relayed copies only, an event NPC or an unknown spot",
+          pres({"c1": marks((0, 100, 100), *full[:2]), "c4": marks((0, 100, 100), *full), "c6": marks((0, 400, 100), *full)})[0] == {}
+          and pres({"c1": marks((0, 100, 100), *[(c, t, "a") for c, t, _ in full])})[0] == {}
+          and pres({"c1": marks((0, 100, 100), *full[:2], (3, T0 - 61 * 86400, "b"))})[0] == {}
+          and pres({"c1": marks((0, 100, 100), (1, T0, "relay-1"), (2, T0, "relay-2"), (3, T0, "relay"))})[0] == {})
+    m1 = {"c1": marks((0, 100, 100), *full)}
+    check("R-14: one sighting beats every mark: npcok near / far, where players stood, a new spawn, a map spot",
+          all(pres(m1, **k)[0] == {} for k in ({"npcok": {"c1": [(0, 130, 100, True, "z")]}}, {"npcok": {"c1": [(0, 170, 100, False, "z")]}},
+                                               {"hz": {"c1": [(0, 110, 100, 5, 1, "z")]}}, {"nspawn": {"c1": [{"i": 0, "x": 110, "y": 100}]}},
+                                               {"sp": {"c:1": {77: [900, 900]}}}))
+          and pres(m1, npcok={"c1": [(0, 170, 100, True, "z")]})[0] == {"c1": [[0, 100, 100]]} and pres(m1, npcok={"c1": [(1, 100, 100, True, "z")]})[0] != {})
+    check("R-14: a flight point goes the same way; any flight master seen there keeps it",
+          pres({"f7": marks((0, 300, 300), *full)})[0] == {"f7": [[0, 300, 300]]} and pres({"f7": marks((0, 300, 300), *full)}, npcok={"c9": [(0, 310, 300, True, "z")]})[0] == {})
+    base14["ihz"] = {"c6": [[0, 100, 100, 5, 1]]}
+    check("R-14: npcok ships the database's spots somebody saw him at, not those ihz has",
+          pres({}, npcok={"c1": [(0, 160, 100, False, "z")], "c6": [(0, 100, 100, True, "z")], "c2": [(0, 510, 500, True, "z")]})[1] == {"c1": [[0, 100, 100]], "c2": [[0, 500, 500]]})
+    ag = {}
+    B.merge_extra([("combed/dbc-u111111111111xaaaaaa-e%d.DBCollectorData.json" % n, "DBCollectorData",
+                    {"npcmiss": {"c1": {"0:100:100": {ch(1): T0 + n}}}, "npcok": {"c1": [[0, 1, 2], {"1": 0, "2": 3, "3": 4, "4": 1}]}}) for n in (1, 2)], ag)
+    check("R-14: build reads marks (newest time, one sender) and sightings, list or dict",
+          ag["x"]["npcmiss"] == {"c1": {(0, 100, 100): {ch(1): [T0 + 2, {"u111111111111"}]}}} and [e[:4] for e in ag["x"]["npcok"]["c1"]] == [(0, 1.0, 2.0, False), (0, 3.0, 4.0, True)] * 2)
+    base14["ihz"] = {}
+    check("review: what confirms a spot also ships as confirmed: where players stood, new spawns, map spots, a shop with one spot",
+          pres({}, hz={"c1": [(0, 110, 100, 5, 1, "z")]}, nspawn={"c1": [{"i": 0, "x": 890, "y": 900}]}, sp={"c:2": {77: [500, 500]}}, vendx={6: {}, 1: {}})[1]
+          == {"c1": [[0, 100, 100], [0, 900, 900]], "c2": [[0, 500, 500]], "c6": [[0, 100, 100]]}
+          and pres({"c6": marks((0, 100, 100), *full)}, vendx={6: {}})[0] == {})
+    check("review: somebody seen right on a flight point keeps it", pres({"f7": marks((0, 300, 300), *full)}, npcok={"c1": [(0, 305, 300, True, "z")]})[0] == {}
+          and pres({"f7": marks((0, 300, 300), *full)}, npcok={"c1": [(0, 302, 300, False, "z")]})[0] != {})
+    check("review: a shop recorded somewhere else doesn't vouch for the old spot",
+          pres({"c6": marks((0, 100, 100), *full)}, vendx={6: {}}, hz={"c6": [(0, 600, 100, 5, 1, "z")]}) == ({"c6": [[0, 100, 100]]}, {}))
+    check("R-14: a sighting stays when the player's list lets go of it", len(B.high_water({"npcok": {"c1": [[0, 1, 2]]}}, {"npcok": {"c1": [[0, 5, 5, 1]]}})["npcok"]["c1"]) == 2)
+    check("R-14: COVERAGE.md lists the NPCs nobody found", "| c1 | Bob | 0: 1, 2 |" in F.coverage_md({"totals": {}, "zones": {}, "npcgone": [["c1", "Bob", "0: 1, 2"]]}, "t"))
+    # R-10: Questicus' daily feed
+    import import_feed as IF
+    day = IF.datetime.date(2026, 12, 23)
+    ok_feed = {"date": "2026-12-23", "blue": [{"id": "b1", "date": "2026-12-22", "title": "T", "url": "https://a.b/c", "kind": "raid", "lines": [{"s": "World", "t": "x"}]}], "eco": []}
+    alter = lambda **kw: dict(ok_feed, blue=[dict(ok_feed["blue"][0], **kw)])
+    check("R-10: a sound feed passes", IF.problem(ok_feed, day) is None and IF.problem(dict(ok_feed, date="2026-12-25"), day) is None)
+    check("R-10: codes in a text, other links, odd fields, a date ahead, missing parts, too long texts don't",
+          all(IF.problem(f, day) for f in (alter(title="|cffff0000x"), alter(title="a\nb"), alter(url="http://a.b"), alter(url="https://a.b/\"x"), alter(x={"Bad-Key": 1}), alter(lines=[{"end": 1}]), alter(date="20261222"), dict(ok_feed, date="20261223"),
+                                           dict(ok_feed, date="2026-12-26"), dict(ok_feed, date=5), {"date": "2026-12-23", "blue": []}, dict(ok_feed, eco={}),
+                                           alter(title="x" * 500), alter(lines=[{"t": "x"}] * 100), dict(ok_feed, blue=[5]), [], None)))
+    fa, fb = os.path.join(tmp, "feed-a.json"), os.path.join(tmp, "feed-b.json")
+    def take(f, raw=None):
+        open(fa, "w").write(raw if raw is not None else json.dumps(f))
+        sys.argv, keep = ["x", fa, fb], sys.argv
+        try:
+            IF.main()
+        finally:
+            sys.argv = keep
+        return IF.load(fb)
+    old_feed = dict(ok_feed, date="2026-12-22")
+    check("R-10: a newer feed is taken over; an older, broken or unreadable one keeps the last good one",
+          take(old_feed)["date"] == "2026-12-22" and take(dict(ok_feed, date="2026-12-23"))["date"] == "2026-12-23" and take(old_feed)["date"] == "2026-12-23"
+          and take(alter(title="|x"))["date"] == "2026-12-23" and take(None, "{not json")["date"] == "2026-12-23")
+    check("R-10: the feed in the repository is sound", IF.load(os.path.join(HERE, "..", "feed", "feed.json")) is not None)
     # R-6 spawn points: hand drops (sourced; players' recordings stay), far points flagged
     fx6 = os.path.join(tmp, "fx-spdel.json")
     json.dump({"spdel": {"c436": [{"i": 0, "x": -8719, "y": -2342}, {"i": 0, "x": -8696, "y": -2349}],
@@ -1242,6 +1471,16 @@ def feature_checks(tmp, check):
     except Exception as e:      # (a build_all that can't run on a tiny db is a test problem, said so)
         ok10 = "build_all failed: %r" % e
     check("R-6: build_all ships spfar, reports it in COVERAGE.md and drops the build's own player-spawn list", ok10 is True)
+    # the walking map's links (N-4): whole points, on the map, and the ways that must never be lost again
+    lk = {}
+    for ln in open(os.path.join(ROOT, "ForeverDB_Nav", "ForeverDB_Nav_Links.lua"), encoding="utf-8"):
+        m = re.match(r"if ForeverDBNav\[(\d)\] then", ln)
+        if m: cur = lk.setdefault(int(m.group(1)), [])
+        elif ln.startswith("{"): cur.append([float(v) for v in ln.strip().strip("{},").split(",")])
+    check("walking map links: both continents, whole points on the map", set(lk) == {0, 1} and all(
+        len(v) >= 6 and len(v) % 3 == 0 and all(abs(c) < 17100 for c in v) for L in lk.values() for v in L))
+    near = lambda mp, x, y, r: any(abs(v[i] - x) < r and abs(v[i + 1] - y) < r for v in lk[mp] for i in range(0, len(v), 3))
+    check("walking map links: Theramore's tower, Nethergarde's tower", near(1, -3751, -4452, 5) and near(0, -10993, -3492, 5))
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))

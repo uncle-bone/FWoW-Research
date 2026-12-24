@@ -179,6 +179,23 @@ class Build:
                 g, v = start, base
         return g, v, {NAMES[i]: found[i][:5] for i in sorted(found)}
 
+    def alts(self, g, cands, pool, worn=(), n=4):
+        """The next best items of each slot when everything else stays: {slot: [{id, gain}]}, best first. A gain below
+        zero is what is lost by wearing it instead. `worn`: other gear sets, whose items are tried in the slot they are in."""
+        base = self.value(g)
+        tries = [(item, i, s) for item, slot in cands for i, s in self.swaps(g, item, slot)]
+        for w in worn:
+            for i in range(17):
+                item = w[i].get('id')
+                if i not in (14, 15) and item and all(x.get('id') != item for x in g):  # weapons clash (two-hand, off-hand)
+                    tries.append((item, i, [{'id': item, **({'enchant': g[i]['enchant']} if g[i].get('enchant') else {})}
+                                            if k == i else dict(x) for k, x in enumerate(g)]))
+        tries = list({(t[0], t[1]): t for t in tries}.values())
+        out = {}
+        for (item, i, _), v in zip(tries, pool.map(lambda t: self.value(t[2]), tries)):
+            if v is not None and g[i].get('id'):
+                out.setdefault(i, []).append({'id': item, 'gain': self.gain(v, base)})
+        return {NAMES[i]: sorted(out[i], key=lambda x: -x['gain'])[:n] for i in sorted(out)}
 
 
 def cands(lst):
@@ -253,6 +270,7 @@ def one(b, env, enc, A, raids, bis, pool):
     pre_c = cands([(x['id'], s['slot']) for s in (bis.get(spec) or {}).get('slots', []) for x in s['items']
                    if x['id'] not in raid_items])
     pre_g, pre_v, pre_up = B.improve(pre_set['gear'], pre_c, pool)
+    pre_alts = B.alts(pre_g, pre_c, pool, [s['gear'] for s in ok if not s['raid']])
 
     # the raid items this spec can use, plus the items its own Wowhead pre-BiS list says a raid boss drops
     mine = set(raids['specs'].get(spec, [])) | {x['id'] for sl in (bis.get(spec) or {}).get('slots', []) for x in sl['items']
@@ -265,7 +283,8 @@ def one(b, env, enc, A, raids, bis, pool):
         if not c:
             continue
         g, v, up = B.improve(pre_g, c, pool)
-        per[r['id']] = {'base': pre_v, 'value': v, 'upgrades': up, 'gear': packed(g)}
+        # besides the raid's own items: the pre-BiS piece, for as long as the drop does not come
+        per[r['id']] = {'base': pre_v, 'value': v, 'upgrades': up, 'alts': B.alts(g, c, pool, [pre_g]), 'gear': packed(g)}
     # BiS starts from the best gear found so far: the best WoWSims raid set, the pre-BiS or the gear of one raid
     starts = [('pre', pre_g, pre_v)] + [(k, unpack(v['gear']), v['value']) for k, v in per.items()]
     if raid_set:
@@ -275,14 +294,15 @@ def one(b, env, enc, A, raids, bis, pool):
         if B.better(v, B.value(start)):
             from_, start = n, g
     bis_g, bis_v, bis_up = B.improve(start, cands(all_c + pre_c), pool)
+    bis_alts = B.alts(bis_g, cands(all_c), pool, [pre_g] + [unpack(v['gear']) for v in per.values()])
     cons = p.get('consumables') or {}
     res = {
         'id': b['id'], 'spec': spec, 'name': b['name'], 'role': b.get('role', 'dps'), 'lowerBetter': B.tank,
         'sets': [{'name': s['name'], 'raid': s['raid'], 'value': s['value']} for s in sets],
-        'pre': {'from': pre_set['name'], 'base': pre_set['value'], 'value': pre_v, 'upgrades': pre_up, 'gear': packed(pre_g)},
+        'pre': {'from': pre_set['name'], 'base': pre_set['value'], 'value': pre_v, 'upgrades': pre_up, 'alts': pre_alts, 'gear': packed(pre_g)},
         'raids': per,
         'bis': {'from': from_, 'base': B.value(start),
-                'value': bis_v, 'upgrades': bis_up, 'gear': packed(bis_g)},
+                'value': bis_v, 'upgrades': bis_up, 'alts': bis_alts, 'gear': packed(bis_g)},
         'consumables': cons, 'sims': B.sims, 'seconds': round(time.time() - t0, 1),
     }
     return res
@@ -357,7 +377,7 @@ def item_ids(data):
     for b in data['builds'].values():
         for part in [b['pre'], b['bis']] + list(b['raids'].values()):
             ids.update(x[0] for x in part['gear'] if x[0])
-            ids.update(c['id'] for ups in part['upgrades'].values() for c in ups)
+            ids.update(c['id'] for k in ('upgrades', 'alts') for ups in (part.get(k) or {}).values() for c in ups)
         c = b.get('consumables') or {}
         for k, v in c.items():
             ids.update(v if isinstance(v, list) else [v] if isinstance(v, int) else [])

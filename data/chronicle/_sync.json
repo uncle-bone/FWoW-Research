@@ -1827,8 +1827,8 @@
    "sha256": "af3724850ef0a113d62e2fc65515776118a45d98785afc72f77c80fa01fef428"
   },
   "api/chroniclesdk/gamedata.go": {
-   "bytes": 4293,
-   "sha256": "381e849d0fa71df210646bacf9894a29280b324d891fffc948e22ca00cbebed1"
+   "bytes": 4361,
+   "sha256": "a82ad1838acc74ded98c6374528a3603a2cadb8dc6d87cf4b034548c0e858763"
   },
   "api/chroniclesdk/gear_builder.go": {
    "bytes": 4143,
@@ -3995,8 +3995,8 @@
    "sha256": "8b58482f7fe1630a1a7dccdb95b7f4ac3b38459456d96ec0aa5e70486c643608"
   },
   "combatlog/parser/common/instances/bwl_passive_test.go": {
-   "bytes": 2369,
-   "sha256": "b41d39fb5418739865f242db25782d3299e31bc11104d3c3fdaf44d172a77a76"
+   "bytes": 4975,
+   "sha256": "84a82c4480ea3b68bbf6c433efce2f3d36c1130736f1a1f43d6d552c6f3c891b"
   },
   "combatlog/parser/common/instances/category_test.go": {
    "bytes": 1326,
@@ -4075,8 +4075,8 @@
    "sha256": "446489716ec3ca30a1ae377d8e6cd0d2c994dcbfb87f63db76716a7a6fb8e82d"
   },
   "combatlog/parser/common/instances/hostiles.go": {
-   "bytes": 70588,
-   "sha256": "032f2e9b2cb7f7a64fd3b7680cdc5d875e5ae4bdcfc378657ab69dd9b1a23170"
+   "bytes": 70849,
+   "sha256": "4df824dbb0eada06eeee4345e461e23c3fe6af39452b9201620a9c5d9528e0d1"
   },
   "combatlog/parser/common/instances/ignored_sightings_test.go": {
    "bytes": 4458,
@@ -4767,8 +4767,8 @@
    "sha256": "786aa428eec5fc3b9349d0f545d3c725fe384acdb80c6d82c1cb8d81d048a602"
   },
   "combatlog/parser/vanilla/creatures/bwl.go": {
-   "bytes": 11313,
-   "sha256": "fb80645c8fe5c3965186ba28352577f75a45a2f4e6d69631c63f08b25239012b"
+   "bytes": 11640,
+   "sha256": "33b48a1d1aea1d3ae51f16ffab309af01cdcb2e63b01d31c1c1371054953024a"
   },
   "combatlog/parser/vanilla/creatures/bwl_passive_test.go": {
    "bytes": 2021,
@@ -4963,8 +4963,8 @@
    "sha256": "80daf0724d9294d9c9b80936ad08dfbf25b8215cedfb02a24c8468e65949ef76"
   },
   "combatlog/parser/vanilla/creatures/turtle_factories.go": {
-   "bytes": 5339,
-   "sha256": "7d05c292059c105ca34400fd09bdadd81685d8207d13489eb875e6927e120842"
+   "bytes": 5382,
+   "sha256": "36ba8fa14e460a18633749a62254b224526274f012c03e5511c8a9d2d5ee3e50"
   },
   "combatlog/parser/vanilla/creatures/wailingcaverns.go": {
    "bytes": 646,
@@ -9703,16 +9703,16 @@
    "sha256": "59ee588f86b4828feed0c2fbc656079fe314848ae163028efd9e77732e055bc3"
   },
   "database/querier.go": {
-   "bytes": 155160,
-   "sha256": "7a3848f444d88d206637cebc97109178c38870a9032caadabc92ab760e5b6ec2"
+   "bytes": 155270,
+   "sha256": "3665c75c463becf42361da872b503512a0bec581b876e9c19947ee09ea74b64c"
   },
   "database/querier_test.go": {
    "bytes": 8789,
    "sha256": "384ede0350667c9fd190563915be80e076b083df0335f124759473f68c5430a4"
   },
   "database/queries.sql.go": {
-   "bytes": 1595139,
-   "sha256": "298520927ca9f3ad799a1eb0be8f789cecffe64764e0b0e60a817b201b0a6413"
+   "bytes": 1596865,
+   "sha256": "8cd840cd532d626c1a783750b3f5931955d39c3feb2fd43bd690508b67caea1c"
   },
   "database/queries/accounts.sql": {
    "bytes": 6608,
@@ -10175,8 +10175,8 @@
    "sha256": "e42758df5c9222b5fa21e30cb6b63d18aa90f104dcf9113b1b772da701382f19"
   },
   "database/queries/world_data.sql": {
-   "bytes": 8967,
-   "sha256": "39d4b9ac7f59ee7ec4bd313fe5461ea5906fee58e4eb06d598d8e7f19357fb95"
+   "bytes": 9586,
+   "sha256": "888a1ac8d9fc0b6a9a785a1574f3d82c23a25331fbef5d121ee7090415075055"
   },
   "database/ranking_runs_test.go": {
    "bytes": 50725,
@@ -12811,8 +12811,8 @@
    "sha256": "a0a256181706e2235862871ca85b4bdc0879fb818334387c1be98d7239bcb1c6"
   },
   "frontend/chronicle/src/api/gamedata.ts": {
-   "bytes": 9052,
-   "sha256": "3d83e1f521ba3d33cf5db71fc3da3ad0d760221a4b5cfe0a92379fa3f9958c52"
+   "bytes": 9281,
+   "sha256": "c545eed6066e4b31f0f734d44fb31db828e07b14a5310bf624a9a458d8fa0b46"
   },
   "frontend/chronicle/src/api/gearBuilderQueries.ts": {
    "bytes": 7746,
@@ -12927,8 +12927,8 @@
    "sha256": "c7060c533745dfb5b31cb8b7f55595483099d5dce8bb259fd3a37e863d62d703"
   },
   "frontend/chronicle/src/api/typesGenerated.ts": {
-   "bytes": 257271,
-   "sha256": "101105763dd6b2b3c0e0d3fa4e57757e0a32081fdb020176c6038287983a5234"
+   "bytes": 257299,
+   "sha256": "7d10610b3f252e18705379b979f954e5fd7a45af38fe113c11d1e4be381b4086"
   },
   "frontend/chronicle/src/api/uiUsage.test.ts": {
    "bytes": 2197,
@@ -15195,12 +15195,12 @@
    "sha256": "b18e761d8fb221aafeded000d37972d3a7072fd23535182452cca581137c238e"
   },
   "frontend/chronicle/src/pages/Gear/builder/ItemFilterBar.tsx": {
-   "bytes": 8508,
-   "sha256": "9cc85f9869e34139d8f487a8bf31bf33f2be230586d598a49fd0c6cd804c1f48"
+   "bytes": 8550,
+   "sha256": "20fa8734dc6b25277cbf2b30a38e4b1a4c96c82617b083490271292c66e26251"
   },
   "frontend/chronicle/src/pages/Gear/builder/ItemPickerPanel.tsx": {
-   "bytes": 15246,
-   "sha256": "3762c6a37d3e3dc5a15531a2483f3407797f373662ad27474b7500963869fb47"
+   "bytes": 15190,
+   "sha256": "550848a12ffdc39762fdfc084142178e7b825815db540946c2f54e9bf46adc74"
   },
   "frontend/chronicle/src/pages/Gear/builder/ListActions.tsx": {
    "bytes": 1703,
@@ -15259,20 +15259,20 @@
    "sha256": "c36804994f1ecc5acfad6ce3a329335d62a08c42c32cff9fa4955b3d9791d7c4"
   },
   "frontend/chronicle/src/pages/Gear/builder/gearScoring.test.ts": {
-   "bytes": 7327,
-   "sha256": "ad4219d2da5903492253ca5884ed91d7230e508cbcb0074ce296482c5e9dd244"
+   "bytes": 7869,
+   "sha256": "3ec49b58299523b677e17655481ee415e4a5f2361507a384bd5cfa014ff9a982"
   },
   "frontend/chronicle/src/pages/Gear/builder/gearScoring.ts": {
-   "bytes": 10227,
-   "sha256": "090f791744b6fad7f262957a766f776111c18857cc987d5beaa6fa1598b5cc98"
+   "bytes": 10563,
+   "sha256": "e524eb717e89a023957f0a52f25e0288fc2e325fc10bbd42e55a12d980ca418a"
   },
   "frontend/chronicle/src/pages/Gear/builder/itemFilters.test.ts": {
-   "bytes": 2961,
-   "sha256": "d85efc5bbd48ac6801e2799e6b13266d414e16538a8f23a9be04f9d6bbc9cd66"
+   "bytes": 5506,
+   "sha256": "6740cbca1e7d25bebd2f9df8e8560cea55e4e46e646a878cf3f3bbf60b059c50"
   },
   "frontend/chronicle/src/pages/Gear/builder/itemFilters.ts": {
-   "bytes": 7348,
-   "sha256": "174989c933d4c0b9863ee6e5334ca2cd86771be73b085b82d42c16ea003ede37"
+   "bytes": 11764,
+   "sha256": "7df2733ece07e03cb37f41f29d3baa784df225bfa162a84968b1076eed315332"
   },
   "frontend/chronicle/src/pages/Gear/builder/useGearAnalysis.ts": {
    "bytes": 2702,
@@ -26203,8 +26203,8 @@
    "sha256": "4c5c82469dfdbe269a5bf2fbec7b43d14eb016d6ce7328f6b9b86d75c62fcf10"
   },
   "internal/services/servicegamedata/item_search.go": {
-   "bytes": 3774,
-   "sha256": "021769e6a241aaeddf7f2558e224b7551bbecafb5e9b0dc17f8269134d80be1c"
+   "bytes": 6122,
+   "sha256": "e98da54eb83c04fbe9be5132984980af6d1f5d59f75ec94c81acfac81e695e55"
   },
   "internal/services/servicegamedata/item_sim.go": {
    "bytes": 9910,
@@ -29019,12 +29019,12 @@
    "sha256": "fc4a4202e7b3747de00692e33bbeef285429911bc210cef75c50be9c38c835b3"
   }
  },
- "last_changed_utc": "2026-12-23T19:16:32Z",
+ "last_changed_utc": "2026-12-24T15:54:42Z",
  "source": "https://github.com/Emyrk/chronicle",
- "total_bytes": 268112676,
+ "total_bytes": 268128866,
  "upstream_commit": {
-  "date": "2026-12-23T18:33:39Z",
-  "message": "Replace Gear item picker options with a filter builder (#2278)",
-  "sha": "c30934632a4c4400fe20c3ef727843656b9390fc"
+  "date": "2026-12-24T09:20:44Z",
+  "message": "Fix Points sorting in the gear builder item picker (#2280)",
+  "sha": "a66ae7ff65085ad8f3541201c15e28686fe39759"
  }
 }

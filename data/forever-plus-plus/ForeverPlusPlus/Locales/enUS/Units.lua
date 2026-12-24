@@ -525,10 +525,6 @@ L.TARGETMARKERS_TITLE = "Target Markers"
 L.TARGETMARKERS_DESC = "Open a ring of the raid icons at your mouse with a key, and mark your target "
     .. "or the ground by pointing at one. Works in combat."
 L.TARGETMARKERS_BINDING = "Marker Ring" -- in Blizzard's Key Bindings
-L.TARGETMARKERS_NO_KEY = "No key is bound yet." -- a gray row atop the module, with a button
--- [quotes: KEY_BINDINGS]
-L.TARGETMARKERS_NO_KEY_DESC = "The ring opens with a key you choose in Key Bindings, under Forever++."
-L.TARGETMARKERS_BIND = "Key Bindings" -- [game: KEY_BINDINGS]
 L.TARGETMARKERS_MOUSEOVER = "Mark What's under the Mouse"
 L.TARGETMARKERS_MOUSEOVER_DESC = "When your mouse is over a unit as you press the key, target it, so "
     .. "it's the one marked. Off, the ring always marks your current target."

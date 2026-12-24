@@ -26,8 +26,8 @@ local function places(name, listed)
 end
 
 local page, bands = places("Vendors")
-eq(page, "", "previews: no page preview for Vendors, whose one sample is a part's")
-eq(bands, "bulkBuy", "previews: Bulk Buy's popup in Bulk Buy's band")
+eq(page, "", "previews: no page preview for Vendors, whose samples are its parts'")
+eq(bands, "bulkBuy quickSell", "previews: Bulk Buy's popup and Quick Sell's panel each in their own band")
 
 page, bands = places("HideAndFade")
 eq(page, "module", "previews: Hide and Fade's own sketch for the whole page")

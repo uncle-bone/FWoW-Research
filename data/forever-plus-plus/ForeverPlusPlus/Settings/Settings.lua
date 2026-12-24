@@ -274,7 +274,7 @@ local function setEnabled(name, on)
 end
 S.setEnabled = setEnabled
 
--- Picking a marker or a sound starts just that part, like ticking a part checkbox.
+-- Ticking a part's checkbox starts just that part (ns.PartControl).
 function S.optionSwitch(module, option)
     if option.toggle then
         return ns.PartControl(module, option.key)
@@ -441,7 +441,6 @@ local function newDropdown(parent, module, option, width)
     end
     return dropdown
 end
-S.newDropdown = newDropdown
 
 -- Moves `scroll` so `frame`, in its `content`, is at the top, or under `shelf`, a preview that
 -- stays at the top while the page scrolls past it. With `onlyIfHidden`, only when the frame is
@@ -746,6 +745,75 @@ local function addButtonRow(view, text, on, shown, button, fn, tooltip, title, i
     return row
 end
 
+-- Sets a key, and says why when the game won't take it.
+local function bindKey(entry, key)
+    if ns.Bindings.Set(entry.binding, key) then
+        return
+    end
+    ns.Frames.ErrorMessage(InCombatLockdown() and _G.ERR_NOT_IN_COMBAT or L.SETTINGS_KEY_WHEEL)
+end
+
+-- A row with a key binding of the module's (`entry`, one of `module.keys`), on a button like those
+-- of Blizzard's Key Bindings: a click waits for a key, a right click takes the key off. A key
+-- something else uses is asked about first. `name` is the row's label.
+local function addKeyRow(view, module, entry, indent, name)
+    local Bindings = ns.Bindings
+    local function on()
+        return Model.KeyOn(module, entry)
+    end
+    local row = addRow(view, name, indent or 0, on)
+    view.optionRows[entry.binding] = addFound(view, row)
+    local left = controlLeft(view)
+    local template = "KeyBindingFrameBindingButtonTemplate"
+    local native = ns.Frames.HasTemplate(template)
+    local button = CreateFrame("Button", nil, row, native and template or "UIPanelButtonTemplate")
+    button:SetSize(min(180, view:GetWidth() - left - 16), 22)
+    button:SetPoint("LEFT", left + 6, 0)
+    button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    local function paint()
+        local waiting = Bindings.Waiting() == entry.binding
+        if waiting then
+            button:SetText(L.SETTINGS_KEY_PRESS)
+        else
+            button:SetText(Bindings.Text(entry.binding) or format("|cff808080%s|r", L.SETTINGS_KEY_NONE))
+        end
+        if button.SelectedHighlight then
+            button.SelectedHighlight:SetShown(waiting)
+        end
+        button:SetEnabled(on())
+    end
+    button:SetScript("OnClick", function(_, mouseButton)
+        if InCombatLockdown() then
+            ns.Frames.ErrorMessage(_G.ERR_NOT_IN_COMBAT)
+            return
+        elseif mouseButton == "RightButton" then
+            Bindings.Clear(entry.binding)
+            paint()
+            return
+        end
+        if PlaySound and SOUNDKIT then
+            PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
+        end
+        Bindings.Wait(entry.binding, function(key)
+            local used = Bindings.UsedBy(key, entry.binding)
+            if used then
+                ns.Confirm("SETTINGS_KEY", "%s", function()
+                    bindKey(entry, key)
+                end, format(L.SETTINGS_KEY_ASK, GetBindingText(key) or key, used, entry.name))
+            else
+                bindKey(entry, key)
+            end
+        end, paint)
+        paint()
+    end)
+    view.updates[#view.updates + 1] = paint
+    local description = format("%s\n\n|cff20ff20%s|r", L.SETTINGS_KEY_DESC, L.SETTINGS_KEY_UNBIND)
+    addTooltip(row, entry.name, S.optionDescription({ description = description, available = entry.available,
+        needs = entry.needs }), button)
+    return row
+end
+S.addKeyRow = addKeyRow
+
 -- A gray row across the view while `shown()` is true (always without one): a module's notice, or
 -- a conflict between two options. With `button`, a button after the text that calls `fn`.
 -- `tooltip` goes under `text` in the row's tooltip; without it there's none.
@@ -853,6 +921,28 @@ function S.BuildDebugPage(frame)
     frame:HookScript("OnSizeChanged", refit)
     frame:HookScript("OnShow", function()
         update()
+    end)
+end
+
+---While `frame` is shown, the modules with a key binding follow the game's bindings, set there or in
+---Blizzard's Key Bindings, once however many change at a time. A wait for a key ends with it.
+---@param frame table a page that's showing
+function S.followKeys(frame)
+    local redraw = ns.Frames.Coalesce(function()
+        for _, name in ipairs(ns.order) do
+            if ns.modules[name].keys then
+                refreshModule(name)
+            end
+        end
+    end)
+    local function listen()
+        ns.On("UPDATE_BINDINGS", redraw)
+    end
+    listen() -- built from its first OnShow, so shown now
+    frame:HookScript("OnShow", listen)
+    frame:HookScript("OnHide", function()
+        ns.Off("UPDATE_BINDINGS", redraw)
+        ns.Bindings.Stop()
     end)
 end
 

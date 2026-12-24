@@ -272,9 +272,6 @@ L.QUESTITEMBUTTON_TITLE = "任務物品按鈕"
 -- [quotes: KEY_BINDINGS]
 L.QUESTITEMBUTTON_DESC = "用一個按鍵使用離你最近任務的物品，並在按鈕上看到是哪件物品。"
 L.QUESTITEMBUTTON_BINDING = "使用最近任務的物品" -- in Blizzard's Key Bindings
-L.QUESTITEMBUTTON_NO_KEY = "尚未設定按鍵。" -- a gray row atop the module, with a button
--- [quotes: KEY_BINDINGS]
-L.QUESTITEMBUTTON_NO_KEY_DESC = "物品會以你在「按鍵設定」中Forever++底下選擇的按鍵使用。"
 L.QUESTITEMBUTTON_COMBAT = "只在非戰鬥中更換物品。"
 L.QUESTITEMBUTTON_COMBAT_DESC = "遊戲只允許在非戰鬥中變更按鍵的作用，因此戰鬥中按鍵和按鈕會保留原本的物品。"
     .. "戰鬥結束後會重新選擇。"

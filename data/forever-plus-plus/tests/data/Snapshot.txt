@@ -63,6 +63,7 @@ data SmallHelpers.seen | account
 data SmallHelpers.talentGearSets | character
 data TalentPlanner.builds | character
 data Trainers.closed | character
+data Vendors.quickSellHidden | character
 data Vendors.restockLast | character
 data Waypoints.hidden | character
 data WhisperWindow.conversations | character
@@ -679,6 +680,7 @@ option Loot.total | checkbox false | part lootLog
 option Loot.value | dropdown "off" of off,vendor,auction | part lootLog
 option Loot.width | slider 300 in 150..500 step 10 | part lootLog
 option Macros.focusMarkKeyOnly | checkbox false | part focusMark
+option Macros.focusMarker | dropdown "8" of 1,2,3,4,5,6,7,8 | part focusMark
 option Macros.restoreConjure | checkbox false | part restore
 option Macros.restoreConjured | checkbox true | part restore
 option Macros.restoreHealth | checkbox true | part restore
@@ -1012,6 +1014,7 @@ option RareAlert.warning | checkbox true
 option SmallHelpers.autoReleaseChat | dropdown "global" of global,off,addon,game | part autoRelease
 option SmallHelpers.instances | checkbox true | part autoCompanion
 option SmallHelpers.logSheath | checkbox false | part autoStow | debug
+option SmallHelpers.mutedCreatures | dropdown "both" of mechanostrider,succubus,both | part muteCreatureSounds
 option SmallHelpers.noAsk | checkbox false | part skipCinematics
 option SmallHelpers.outsideOnly | checkbox false | part autoStow
 option SmallHelpers.pet | dropdown "last" of last,favorite,random | part autoCompanion
@@ -1142,6 +1145,7 @@ option UnitFrames.textSize | slider 100 in 50..200 step 10 | part partyFrameText
 option Vendors.buybackOnly | checkbox true | part sellJunk
 option Vendors.funds | dropdown "guildFirst" of guildFirst,guild,own | part repair
 option Vendors.minCost | dropdown "0" of 0,100,1000,10000 | part repair
+option Vendors.quickSellMargin | slider 0 in 0..50 step 5 | part quickSell
 option Vendors.repairChat | dropdown "global" of global,off,addon,game | part repair
 option Vendors.repairSkipKey | dropdown "shift" of shift,ctrl,alt,none | part repair
 option Vendors.restockAmmo | checkbox true | part restock
@@ -1153,6 +1157,7 @@ option Vendors.restockSkipKey | dropdown "shift" of shift,ctrl,alt,none | part r
 option Vendors.restockStacks | slider 1 in 1..5 step 1 | part restock
 option Vendors.sellJunkChat | dropdown "global" of global,off,addon,game | part sellJunk
 option Vendors.sellJunkSkipKey | dropdown "shift" of shift,ctrl,alt,none | part sellJunk
+option Vendors.vendorTintStrength | slider 80 in 10..95 step 5 | part vendorTint
 option Waypoints.arriveYards | slider 10 in 5..100 step 5
 option Waypoints.arrow | checkbox true
 option Waypoints.clearOnArrival | checkbox true
@@ -1395,7 +1400,7 @@ part Loot.autoRoll | checkbox false
 part Loot.fastLoot | checkbox true
 part Loot.lootLog | checkbox false
 part Loot.lootRolls | checkbox false
-part Macros.focusMark | dropdown "off" of off,1,2,3,4,5,6,7,8
+part Macros.focusMark | checkbox false
 part Macros.restore | checkbox false
 part Macros.smartBuff | checkbox true
 part Mail.bankAlt | checkbox false
@@ -1432,7 +1437,7 @@ part SmallHelpers.autoCompanion | checkbox false
 part SmallHelpers.autoRelease | checkbox false
 part SmallHelpers.autoStow | checkbox true
 part SmallHelpers.followSoundDevice | checkbox true
-part SmallHelpers.muteCreatureSounds | dropdown "off" of off,mechanostrider,succubus,both
+part SmallHelpers.muteCreatureSounds | checkbox false
 part SmallHelpers.skipCinematics | checkbox false
 part SmallHelpers.talentGear | checkbox false
 part Trainers.trainAll | checkbox false
@@ -1444,6 +1449,7 @@ part UnitFrames.partyFrameText | checkbox false
 part UnitFrames.portraitDragons | checkbox false
 part UnitFrames.tallHealthBar | checkbox false
 part Vendors.bulkBuy | checkbox true
+part Vendors.quickSell | checkbox false
 part Vendors.repair | checkbox true
 part Vendors.restock | checkbox false
 part Vendors.sellJunk | checkbox false

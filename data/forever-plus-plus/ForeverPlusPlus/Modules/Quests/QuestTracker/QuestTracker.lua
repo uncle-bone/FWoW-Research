@@ -8,10 +8,11 @@
 -- and Interact Key buttons to the Quests header, and declares those two game settings' toggles.
 -- ZoneHeaders.lua puts each zone's quests under the zone's name, by anchoring the first quest of
 -- each zone lower and the Quests section's frame taller (see it for why that's safe).
+-- AtLogin.lua starts the tracker collapsed, or as the player left it.
 -- It never calls the tracker's update or layout itself: that would run Blizzard's layout as
 -- addon code and could taint the quest item buttons. A font change the tracker has already laid
 -- out settles at its next update (any quest progress, or collapsing and expanding it).
--- The one exception is At Login's collapse, off by default, which has no other way (see it below).
+-- That goes for collapsing it too, so At Login only makes the tracker look collapsed (AtLogin.lua).
 -- It writes no field on Blizzard's frames either: what it changes there is a font string's or the
 -- header's alpha and color, through the widget's own setters, which quests are tracked, through
 -- C_QuestLog, and with Zone Headers a quest block's anchor and the Quests section's height.
@@ -66,7 +67,7 @@ local module = ns.NewModule("QuestTracker", L.QUESTTRACKER_DESC, {
     tooltip = false, -- the quest's tooltip while the mouse is on its title
     -- How the tracker starts at login and after a reload: "off" (open, as the game starts it),
     -- "collapse", or "remember" (as the player last left it on this character, in `state`).
-    login = "off",
+    login = "off", -- (AtLogin.lua)
     buttonOnly = false, -- a collapsed tracker shows only its expand button
     count = false, -- the quest log's count on the Quests header (Header.lua)
     zones = false, -- a click on the Quests header opens a menu of the quest log's zones (Header.lua)
@@ -1679,78 +1680,6 @@ local function setDoneFilter(on)
     end
 end
 
--- At login ----------------------------------------------------------------------------------------
--- The tracker starts every session expanded and keeps no setting for it (the container's
--- `isCollapsed` is a plain field, false as it loads, and no CVar or saved variable holds it), so
--- the only way to start collapsed is its own SetCollapsed, as its header button calls and as other
--- addons do (Quest Log Collapse, MinimizeAllObjectives). That runs one tracker update as addon
--- code, the thing the rest of this file avoids, so it's off by default, runs only at login and
--- after a reload (not on other loading screens), and waits out combat. Idea from afrayedknot1337
--- on CurseForge; As You Left It from a player on Discord, who collapses it while a leveling guide
--- addon shows the way.
--- As You Left It saves what the player's own clicks on the collapse button leave it at, heard on
--- the button's OnClick (which the controller's Minimize also clicks). Everything else that opens
--- or closes the tracker goes through SetCollapsed without a click (a scenario's ForceExpand, this
--- module at login, another addon), so none of it is saved.
-
----Whether the tracker should start collapsed, by At Login.
----@return boolean
-local function startCollapsed()
-    local db = module.db
-    if db.login == "collapse" then
-        return true
-    end
-    return db.login == "remember" and db.state.collapsed == true
-end
-
-local function collapseAtLogin(_, isLogin, isReload)
-    -- Not with the controller interface on: the tracker's update also steers the controller's
-    -- cursor then (Blizzard_ObjectiveTracker.lua), which refuses a call from addon code.
-    if not (isLogin or isReload) or ns.Gamepad.On() or not startCollapsed() then
-        return
-    end
-    ns.AfterCombat(function()
-        local frame = tracker()
-        if module.enabled and startCollapsed() and frame.SetCollapsed and frame.IsCollapsed
-            and not frame:IsCollapsed() then
-            frame:SetCollapsed(true)
-        end
-    end)
-end
-
-module:OnWhile(function(db) return db.login ~= "off" end, { PLAYER_ENTERING_WORLD = collapseAtLogin })
-
--- The container's collapse button, or nil on a client whose tracker isn't built this way.
-local function minimizeButton()
-    local header = tracker().Header
-    local button = type(header) == "table" and header.MinimizeButton
-    return type(button) == "table" and button.HookScript and button or nil
-end
-
--- Saves where the player's click left the tracker, on this character.
-local function onMinimizeClick()
-    local frame = tracker()
-    if module.db.login == "remember" and frame.IsCollapsed then
-        module.db.state.collapsed = frame:IsCollapsed() and true or nil
-    end
-end
-
--- Listens for the button's clicks once As You Left It is first chosen. With `chosen` (the player
--- just picked it) it also saves the state the tracker is in now, so choosing it keeps the tracker
--- as it is. Never as the module turns on at login: the tracker always starts the session expanded,
--- and saving that would forget the collapse At Login is about to put back.
----@param chosen boolean?
-local function setRemember(chosen)
-    local button = minimizeButton()
-    if module.db.login ~= "remember" or not button then
-        return
-    end
-    module:HookScript(button, "OnClick", onMinimizeClick)
-    if chosen then
-        onMinimizeClick()
-    end
-end
-
 -- Only the button when collapsed --------------------------------------------------------------------
 -- The collapsed container's header is the "All Objectives" title (Header.Text), the bar behind it
 -- (Header.Background, the atlas ui-questtracker-primary-objective-header), and the expand button
@@ -1760,7 +1689,8 @@ end
 -- Blizzard sets no alpha of its own on them. The button stays as it is. The sections, and with them
 -- the Quests header's buttons of Header.lua, are hidden by the tracker itself while it's collapsed
 -- (ObjectiveTrackerModuleMixin:EndLayout). Every collapse and expand, by a click or not, goes
--- through the container's SetCollapsed, hooked once the option is first on. Not with the controller
+-- through the container's SetCollapsed, hooked once the option is first on. At Login's look of a
+-- collapsed tracker counts as one, and calls this as it comes and goes. Not with the controller
 -- interface on, which hides that button (InitializeGamepad).
 
 local faint = setmetatable({}, { __mode = "k" }) -- header region -> true while we hold it at 0
@@ -1772,11 +1702,11 @@ function internal.buttonOnly()
     return buttonOnly
 end
 
-local function updateButtonOnly()
+function internal.updateButtonOnly()
     local frame = tracker()
     local header = frame.Header
     local on = module.enabled and module.db.buttonOnly and not ns.Gamepad.On() and frame.IsCollapsed
-        and frame:IsCollapsed() and type(header) == "table" or false
+        and (frame:IsCollapsed() or internal.tucked()) and type(header) == "table" or false
     buttonOnly = on and true or false
     if type(header) ~= "table" then
         return
@@ -1798,9 +1728,9 @@ end
 local function setButtonOnly()
     local frame = tracker()
     if module.enabled and module.db.buttonOnly and frame.SetCollapsed then
-        module:Hook(frame, "SetCollapsed", updateButtonOnly)
+        module:Hook(frame, "SetCollapsed", internal.updateButtonOnly)
     end
-    updateButtonOnly()
+    internal.updateButtonOnly()
 end
 
 -- Quest tooltip -----------------------------------------------------------------------------------
@@ -1956,7 +1886,7 @@ function module:OnEnable()
     internal.updateHeader()
     internal.updateZoneHeaders()
     setTooltip()
-    setRemember()
+    internal.rememberClicks()
     setButtonOnly()
     onUpdate()
 end
@@ -1964,7 +1894,8 @@ end
 function module:OnDisable()
     internal.updateHeader()
     internal.updateZoneHeaders()
-    updateButtonOnly()
+    internal.untuck(true)
+    internal.updateButtonOnly()
     wipe(turnedIn)
     restoreFonts()
     undim()
@@ -1991,7 +1922,7 @@ function module:OnOptionChanged(key)
     elseif key == "tooltip" then
         setTooltip()
     elseif key == "login" then
-        setRemember(true)
+        internal.rememberClicks(true)
     elseif key == "buttonOnly" then
         setButtonOnly()
     elseif key == "font" or key == "outline" or key == "smooth" then

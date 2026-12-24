@@ -413,6 +413,19 @@ L.SETTINGS_STATE_ON = "On"
 L.SETTINGS_STATE_OFF = "Off"
 L.SETTINGS_STATE_CHANGED = "Changed"
 L.SETTINGS_STATE_NEW = "New"
+-- The key bindings on the Settings page
+L.SETTINGS_KEY = "Key Binding" -- [game: KEY_BINDING]
+L.SETTINGS_KEYS = "Key Bindings" -- [game: KEY_BINDINGS]
+L.SETTINGS_KEY_NONE = "Not Bound" -- [game: NOT_BOUND]
+L.SETTINGS_KEY_UNBIND = "<Right click to unbind>" -- [game: KEY_BINDING_TOOLTIP]
+L.SETTINGS_KEY_WHEEL = "Can't bind mousewheel to actions with up and down states" -- [game: KEYBINDINGFRAME_MOUSEWHEEL_ERROR]
+L.SETTINGS_KEY_DESC = "Click, then press a key or mouse button. Escape or a plain click cancels."
+L.SETTINGS_KEY_PRESS = "Press a key..." -- on a key's button while it waits for one
+L.SETTINGS_KEY_ASK = "%s is already bound to \"%s\".\n\nUse it for \"%s\" instead?" -- the key, what it does now, what it would do
+L.SETTINGS_KEY_NEEDS = "Needs %s turned on." -- an option's name
+-- [quotes: KEY_BINDINGS]
+L.SETTINGS_KEYS_DESC = "List every key Forever++ has, by module, to set right here. "
+    .. "The game's Key Bindings has the same keys under Forever++."
 -- The section headers on the Debug module's page, in the order they show. Modules put
 -- their debug options and buttons in one with `section`.
 -- [english]

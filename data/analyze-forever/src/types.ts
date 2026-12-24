@@ -111,4 +111,6 @@ export interface FightData {
   marks?: Record<number, RaidMark[]>;
   /** Ground markers placed during the pull. */
   worldMarks?: WorldMark[];
+  /** Set when the pull was too long to load whole: the time its events stop. */
+  cutAt?: number;
 }

@@ -31,6 +31,7 @@ local module = ns.modules.UnitFrames:NewPart({
     smooth = "global", -- Slug text on top of the outline: ns.Fonts.GLOBAL, "on", or "off"
 })
 module.added = "1.0.2"
+local internal = ns.modules.UnitFrames.internal
 
 module:AddOptions(ns.Options({
     { key = "everyForm", name = L.DRUIDMANABAR_EVERY_FORM, description = L.DRUIDMANABAR_EVERY_FORM_DESC },
@@ -234,7 +235,7 @@ local function update()
     local show = wanted()
     bar:SetShown(show)
     art:SetShown(show)
-    container.FrameTexture:SetAlpha(show and 0 or 1)
+    internal.SetArt(container, "druid", show, art)
     if show then
         styleText()
         updateFill()
@@ -323,7 +324,7 @@ module.preview = {
         bar, art = pageBar, pageArt
         bar:SetShown(on)
         art:SetShown(on)
-        container.FrameTexture:SetAlpha(on and 0 or 1)
+        internal.SetArt(container, "druid", on, art)
         if on then
             local sample = frame.sample
             styleText()

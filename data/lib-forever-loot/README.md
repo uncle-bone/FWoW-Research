@@ -133,9 +133,13 @@ say are left out.
 `lfg` (its GroupFinderActivity IDs; none for the new raids the group finder doesn't list),
 `minLevel`, `maxLevel`, `sizes` (group sizes; empty for a new raid nobody has fought yet), `bosses`.
 
+A raid's `bosses` come in the order they're fought (Hyjal Summit's and the Barrow Deeps' as the raid guides walk
+through them: `RAID_ORDER` in `tools/make_data.py`), a dungeon's in the game's own (`DungeonEncounter`'s).
+
 **Boss:** `kind` (`"boss"`, `"rare"`, `"chest"`, `"shared"`: loot two or more of the instance's bosses
 drop, `"trash"`: what only its other creatures drop), `name` (English; `"Shared"` and `"Trash"` for
-those two: name them yourself), `lang` (the language of `name` where the game's English name isn't
+those two: name them yourself), `gameName` (the game's own name of the encounter, English, where players
+call the boss by another: Anara Chillwind is the game's Priestess of the Eclipse), `lang` (the language of `name` where the game's English name isn't
 known yet), `encounter` (DungeonEncounter ID), `creatures`, `objects` (a chest's game objects),
 `portrait` (a CreatureDisplayInfo ID, for `SetPortraitTextureFromCreatureDisplayID`), `seen` (loot
 windows looked at), `inShared` (all its loot is in the shared record), `loot` (`{ item, chance, item,
@@ -216,4 +220,5 @@ The library and its data: MIT ([LICENSE](LICENSE)). The data is built from EG Li
 CC BY 4.0: keep [NOTICE.md](NOTICE.md) (or its credit line) with it when you ship it. From
 AtlasLoot Forever (GPL-2.0), and for a few gaps from fan sites and Forever Drop Tables (CC BY-SA
 4.0), it takes only facts, which item a creature drops, credited in NOTICE.md; their licences don't
-come with them, so the data stays MIT. The names are the game's own.
+come with them, so the data stays MIT. The names are the game's own, but for a few raid
+bosses named as players call them (`BOSS_NAMES` in `tools/make_data.py`).

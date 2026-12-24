@@ -174,8 +174,6 @@ L.QUICKDISENCHANT_TITLE = "빠른 마력 추출"
 L.QUICKDISENCHANT_DESC = "단축키 설정의 Forever++ 항목에서 정한 키 하나로 가방에서 가리킨 아이템의 "
     .. "마력을 추출합니다."
 L.QUICKDISENCHANT_BINDING = "마우스 아래 아이템 마력 추출" -- in Blizzard's Key Bindings
-L.QUICKDISENCHANT_NO_KEY = "아직 지정된 키가 없습니다." -- a gray row atop the module, with a button
-L.QUICKDISENCHANT_NO_KEY_DESC = "아이템은 단축키 설정의 Forever++ 항목에서 고른 키로 마력을 추출합니다."
 L.QUICKDISENCHANT_COMBAT = "전투 중이 아닐 때, 가방 안에서만 됩니다."
 L.QUICKDISENCHANT_COMBAT_DESC = "게임은 전투 중이 아닐 때만 키가 가리킬 아이템을 바꿀 수 있게 하므로, "
     .. "전투 중에는 키가 아무것도 하지 않습니다. 은행에 있는 아이템과 착용한 장비는 추출하지 않습니다."
@@ -331,6 +329,44 @@ L.VENDORS_SECTION_WINDOW = "상인 창"
 L.VENDORTINT_TITLE = "상인 거래 시 아이템 어둡게 표시"
 L.VENDORTINT_DESC = "블리자드 가방에서 상인이 사지 않는 아이템과 퀘스트 표시가 있는 아이템을 어둡게 표시합니다. ‘설치된 애드온 사용’에서 Polestar를 켜면 "
     .. "Polestar가 필요하다고 표시한 아이템도 어둡게 표시합니다. 판매를 막지는 않습니다."
+L.VENDORTINT_STRENGTH = "어둡기 강도"
+L.VENDORTINT_STRENGTH_DESC = "어둡게 표시한 아이템이 얼마나 어두운지 정합니다. 80%는 가방 검색에 맞지 않는 아이템과 같은 어둡기입니다."
+-- QuickSell
+L.QUICKSELL_TITLE = "빠른 판매"
+L.QUICKSELL_DESC = "상인 창 옆에, 가방에 든 아이템 중 상인이 경매 수익 이상으로 쳐주는 것을 나열하고 각각 한 묶음을 파는 버튼을 붙입니다."
+L.QUICKSELL_MARGIN = "무시할 경매 이익 한도"
+L.QUICKSELL_MARGIN_DESC = "경매 수익이 조금 더 높은 아이템도 나열합니다. 상인 가격보다 이만큼까지 높아도 됩니다. 0%면 상인이 경매만큼 쳐주는 "
+    .. "아이템만 나열합니다."
+L.QUICKSELL_NO_PRICES_DESC = "경매 가격이 없으면 '빠른 판매'는 상인이 무엇을 더 비싸게 사는지 알 수 없으므로 목록이 비어 있습니다."
+L.QUICKSELL_LIMITS = "클릭할 때만 팝니다."
+L.QUICKSELL_LIMITS_DESC = "경매는 지난 24시간 동안 본 최저가에서 경매장 수수료를 뺀 값으로 칩니다. 다음은 절대 나열하지 않습니다: 퀘스트 "
+    .. "아이템, Polestar가 필요하다고 표시한 아이템(‘설치된 애드온 사용’에서 Polestar를 켠 경우), 귀속 아이템, 장비 구성에 든 장비나 착용한 "
+    .. "것보다 좋은 장비, 주문과 추적 중인 제조법에 쓰는 재료, 도구, 가방, 제조법, 그리고 게임의 잡동사니 버튼이 파는 회색 아이템. 상인은 마지막으로 판 "
+    .. "아이템 12개를 재매입용으로 보관합니다. 전투 중에는 팔지 않습니다."
+L.QUICKSELL_SELL = "판매"
+L.QUICKSELL_ROW_INFO = "x%d"
+L.QUICKSELL_SUMMARY = { -- count
+    "여기서 팔 만한 아이템: %d개",
+}
+L.QUICKSELL_TOTAL = "합계 %s"
+L.QUICKSELL_EMPTY = "지난 하루 동안 본 가격으로는, 가방에 든 것 중 여기서 경매만큼 받을 수 있는 것이 없습니다."
+L.QUICKSELL_EMPTY_STALE = "가진 아이템의 경매 가격이 하루가 넘었습니다. 경매장을 열어 다시 검색하십시오."
+L.QUICKSELL_BUYBACK = "재매입: %d/%d"
+L.QUICKSELL_STACK = "판매: %s x%d"
+L.QUICKSELL_AUCTION = "경매 수익(수수료 제외)"
+L.QUICKSELL_BUYBACK_FULL = "재매입 목록이 가득 찼습니다. 이번에 팔면 %s 항목이 목록에서 사라져 다시 살 수 없습니다."
+L.QUICKSELL_HINT_SELL = "<클릭하면 한 묶음을 판매>"
+L.QUICKSELL_ALL = "모두 판매"
+L.QUICKSELL_ALL_DESC = "먼저 확인한 뒤 목록에서 비싼 것부터 최대 %d묶음을 팝니다. 상인이 재매입용으로 보관하는 만큼입니다."
+L.QUICKSELL_ALL_CONFIRM = { -- count, money
+    "%d묶음을 %s에 팔겠습니까?",
+}
+L.QUICKSELL_ALL_LEFT = { -- count
+    "목록에 %d묶음이 더 남습니다.",
+}
+L.QUICKSELL_ALL_BUYBACK = "앞서 판 아이템은 재매입 목록에서 사라집니다."
+L.QUICKSELL_COMBAT = "'빠른 판매'는 전투 중에 팔지 않습니다."
+L.QUICKSELL_CURSOR = "먼저 커서에 든 것을 내려놓으십시오."
 
 -- Mail
 L.MAIL_TITLE = "우편"
@@ -707,7 +743,8 @@ L.BAGSLOTCOUNTER_HUD_FREE = "%d/%d칸 비어 있음"
 
 -- BagValue
 L.BAGVALUE_TITLE = "경매 가치"
-L.BAGVALUE_DESC = "가방 창의 소지금 옆에 경매에 부칠 수 있는 아이템의 가치를 표시합니다. 일부만 합산한 경우 분수나 *로 표시합니다."
+L.BAGVALUE_DESC = "경매에 부칠 수 있는 아이템의 가치를 통합 가방에서는 소지금 옆에, 분리된 가방에서는 소지금 툴팁에 표시합니다. "
+    .. "일부만 합산한 경우 분수나 *로 표시합니다."
 L.BAGVALUE_LIMIT = "하루 이내의 즉시 구입가로 수수료를 빼기 전의 가치를 추정하며 공간이 부족하면 골드 단위로 반올림합니다."
 L.BAGVALUE_TOTAL = "경매  %s"
 L.BAGVALUE_PARTIAL = "경매  %s  (%d/%d묶음)"
@@ -716,6 +753,8 @@ L.BAGVALUE_EMPTY = "경매에 부칠 아이템 없음"
 L.BAGVALUE_SHORT_PARTIAL = "경매 %s*"
 L.BAGVALUE_SHORT_UNKNOWN = "경매 ?"
 L.BAGVALUE_SHORT_EMPTY = "경매 -"
+L.BAGVALUE_TIP_STACKS = "(%d/%d묶음)"
+L.BAGVALUE_TIP_UNKNOWN = "최근 가격 없음"
 
 -- BankSnapshot
 L.BANKSNAPSHOT_TITLE = "은행 스냅샷"
@@ -894,6 +933,10 @@ L.UPGRADEARROWS_LEVELINGBIS = "전문화에 맞춘 Forever Leveling BiS의 능�
 L.UPGRADEARROWS_LEVELINGBIS_DESC = "이 부분의 페이지에서 정한 능력치 가중치는 남아 있지만 그동안 쓰이지 않습니다."
 L.UPGRADEARROWS_COMMAND = "모든 직업과 계열의 능력치별 가중치 슬라이더가 있는 '업그레이드 화살표' 페이지 열기"
 L.UPGRADEARROWS_PAGE_TITLE = "능력치 가중치" -- the part's own page, on the Settings page's Tools tab
+-- On that page, under the dropdowns, with a button to the addon's checkbox beside it.
+L.UPGRADEARROWS_PAGE_LEVELINGBIS = "전문화에 맞춘 Forever Leveling BiS의 능력치 가중치로 장비를 판단합니다. 아래 가중치는 남아 있지만 그동안 쓰이지 않습니다."
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING = "Forever Leveling BiS의 가중치가 켜져 있지만 아직 애드온에서 가중치를 받지 못했습니다."
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "%s에서 Forever Leveling BiS가 꺼져 있어 해당 가중치가 쓰이지 않습니다." -- the module, Use Installed Addons
 L.UPGRADEARROWS_PAGE_USED ="현재 판단 기준: %s." -- a profile's name
 L.UPGRADEARROWS_PAGE_USED_AUTO = "현재 판단 기준: %s. 포인트가 가장 많은 계열입니다 (%d)." -- name, points
 L.UPGRADEARROWS_PAGE_USED_GUESS = "현재 판단 기준: %s. 특성 포인트를 쓰기 전까지는 추측입니다."

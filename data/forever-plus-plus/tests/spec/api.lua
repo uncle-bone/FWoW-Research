@@ -44,25 +44,24 @@ do
             { key = "crafting", name = "Crafting Costs" },
         },
     }
-    -- A module of two parts, as Core's NewPart leaves them: a checkbox and a dropdown, with a
+    -- A module of two parts, as Core's NewPart leaves them, with a
     -- third this client doesn't get.
     local marksOptions = {
         { key = "arrows", name = "Upgrade Arrows", description = "Arrows.", toggle = true },
         { key = "arrowSize", name = "Size", min = 8, max = 32, part = "arrows" },
-        { key = "tint", name = "Tint", description = "A tint.", toggle = true,
-            choices = { { "off", "Off" }, { "red", "Red" }, { "gray", "Gray" } } },
+        { key = "tint", name = "Tint", description = "A tint.", toggle = true },
         { key = "padding", name = "Padding", min = 0, max = 10 },
         { key = "knownTint", name = "Tint Color", choices = { { "green", "Green", 0, 1, 0 } }, swatches = true },
     }
     local marksParts = {
         { key = "arrows", toggle = marksOptions[1] },
-        { key = "tint", toggle = marksOptions[3], dropdown = true },
+        { key = "tint", toggle = marksOptions[3] },
         { key = "retail", toggle = { key = "retail", name = "Retail Only" }, unavailable = true },
     }
     local marks = {
         title = "Item Marks", description = "Marks on items.", group = "items", enabled = true,
-        defaults = { enabled = true, arrows = true, arrowSize = 16, tint = "off", padding = 2 },
-        db = { enabled = true, arrows = true, arrowSize = 16, tint = "off", padding = 2, retail = true },
+        defaults = { enabled = true, arrows = true, arrowSize = 16, tint = false, padding = 2 },
+        db = { enabled = true, arrows = true, arrowSize = 16, tint = false, padding = 2, retail = true },
         options = marksOptions, parts = marksParts,
         partsByKey = { arrows = marksParts[1], tint = marksParts[2], retail = marksParts[3] },
     }
@@ -312,7 +311,7 @@ do
 
     -- Parts: whether one is working, a module's parts in full, and PART_TOGGLED only on a change.
     eq(v1.IsPartEnabled("ItemMarks", "arrows"), true, "api: a part that's on")
-    eq(v1.IsPartEnabled("ItemMarks", "tint"), false, "api: a dropdown part at off")
+    eq(v1.IsPartEnabled("ItemMarks", "tint"), false, "api: a part that's off")
     eq(v1.IsPartEnabled("ItemMarks", "retail"), nil, "api: a part this client doesn't get")
     eq(v1.IsPartEnabled("ItemMarks", "padding"), nil, "api: an option isn't a part")
     eq(v1.IsPartEnabled("ItemTooltips", "sell"), nil, "api: nor is one of a module without parts")
@@ -323,7 +322,7 @@ do
     eq(arrows.key .. "," .. arrows.name .. "," .. arrows.description .. "," .. arrows.kind
         .. "," .. tostring(arrows.enabled) .. "," .. tostring(arrows.locked),
         "arrows,Upgrade Arrows,Arrows.,checkbox,true,false", "api: a part in full")
-    eq(tint.kind .. "," .. tostring(tint.enabled), "dropdown,false", "api: a dropdown part")
+    eq(tint.kind .. "," .. tostring(tint.enabled), "checkbox,false", "api: every part is a checkbox")
     eq(withParts.options[1].part, "arrows", "api: a part's own checkbox names its part")
     eq(withParts.options[2].part, "arrows", "api: and so does an option under it")
     eq(withParts.options[4].part, nil, "api: the module's own option names none")

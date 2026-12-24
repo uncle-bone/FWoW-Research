@@ -113,6 +113,7 @@ Lib\Menus.lua
 Lib\Money.lua
 Lib\Fonts.lua
 Lib\Keys.lua
+Lib\Bindings.lua
 Lib\Sounds.lua
 Lib\Confirm.lua
 Lib\CVars.lua
@@ -222,6 +223,8 @@ Modules\Items\Vendors\Vendors.lua
 Modules\Items\Vendors\Repair.lua
 Modules\Items\Vendors\SellJunk.lua
 Modules\Items\Vendors\Restock.lua
+Modules\Items\Vendors\QuickSellRules.lua
+Modules\Items\Vendors\QuickSell.lua
 Modules\Items\Vendors\VendorTint.lua
 Modules\Items\Vendors\BulkBuy.lua
 Modules\Items\Vendors\WideWindow.lua
@@ -380,6 +383,7 @@ Modules\Quests\QuestDetails\QuestItemSparkles.lua
 Modules\Quests\QuestTracker\QuestTracker.lua
 Modules\Quests\QuestTracker\Header.lua
 Modules\Quests\QuestTracker\ZoneHeaders.lua
+Modules\Quests\QuestTracker\AtLogin.lua
 Modules\Quests\QuestItemButton.lua
 Modules\Quests\QuestPins\QuestPins.lua
 Modules\Quests\QuestPins\Index.lua

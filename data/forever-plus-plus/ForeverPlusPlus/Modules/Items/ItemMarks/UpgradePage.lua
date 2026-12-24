@@ -6,10 +6,13 @@
 -- weighs are listed unless Show All is ticked. Drawn with ns.SettingsKit so it looks like the
 -- Modules page, which uses the same slider and dropdown templates. The second row picks a
 -- character's named profile to edit, manages its inclusion and chooses comparison gear.
+-- With the Forever Leveling BiS addon there, the character's current tree says whether that
+-- addon's weights judge gear in place of it, with a button to the part that decides; while they
+-- do, what only changes the tree's own weights is greyed out. Named profiles keep their own.
 local _, ns = ...
 
 local ipairs, pairs, format, tonumber, abs, floor, type = ipairs, pairs, string.format, tonumber, math.abs, math.floor, type
-local _G, CreateFrame = _G, CreateFrame
+local _G, CreateFrame, GetTime, max = _G, CreateFrame, GetTime, math.max
 
 local L = ns.L
 local Kit = ns.SettingsKit
@@ -118,6 +121,28 @@ local function profileName(profile)
     local tree = profile.bear and L.UPGRADEARROWS_PROFILE_BEAR or tabName(profile.class, profile.index)
     return format(L.UPGRADEARROWS_PAGE_PROFILE_NAME, tree, className(profile.class))
 end
+
+-- Where Forever Leveling BiS's weights stand for the current tree shown: "used" in place of its
+-- own, "waiting" for that addon to answer, or "off" in Compatible Addons. Nil without the addon,
+-- and for a named profile or another class, which its weights never replace.
+local function theirState()
+    local current = internal.CurrentProfile()
+    if selected or not current or editingClass ~= playerClass() then
+        return nil
+    elseif current.levelingBiS then
+        return "used"
+    elseif not ns.LevelingBiS.Installed() then
+        return nil
+    end
+    return ns.OtherAddons.On("levelingBiS") and "waiting" or "off"
+end
+
+-- What the line under the dropdowns says for each, after what gear is judged by.
+local THEIR_TEXT = {
+    used = L.UPGRADEARROWS_PAGE_LEVELINGBIS,
+    waiting = L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING,
+    off = format(L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF, L.COMPATIBLEADDONS_TITLE),
+}
 
 -- The line under the dropdowns: what the module judges gear by now, or whom another class's
 -- weights are for.
@@ -233,7 +258,7 @@ local function newRow(parent, stat)
         row.value:SetPoint("LEFT", NAME_WIDTH, 0)
     end
     row.reset = addResetButton(row, stat)
-    row.stat = stat
+    row.name, row.stat = name, stat
     return row
 end
 
@@ -241,7 +266,7 @@ end
 local TANK = "upgradeTankDamage"
 
 local function tankShown()
-    return editing ~= nil and internal.TANK[editing.template] == true and not editing.levelingBiS
+    return editing ~= nil and internal.TANK[editing.template] == true
 end
 
 local function setTank(value)
@@ -279,18 +304,23 @@ local function newTankRow(parent)
     row.reset = Kit.NewResetButton(row, RESET_SIZE, function()
         setTank(nil)
     end)
+    row.name = name
     return row
 end
 
+-- Greyed out with the tree's weights, unless a named tank profile that's compared uses it too.
 local function refreshTank()
     local row = ui.tank
+    local unused = ui.unused and not internal.TankWeights()
     ui.loading = true
     if row.slider then
         row.slider:SetValue(module.db[TANK])
+        row.slider:SetEnabled(not unused)
     end
     ui.loading = false
+    row.name:SetFontObject(unused and "GameFontDisable" or "GameFontNormal")
     if row.reset then
-        row.reset:SetShown(module.db[TANK] ~= ns.BaseValue(ns.modules.ItemMarks, TANK))
+        row.reset:SetShown(not unused and module.db[TANK] ~= ns.BaseValue(ns.modules.ItemMarks, TANK))
     end
 end
 
@@ -339,13 +369,38 @@ local function refreshRow(stat)
     ui.loading = true
     if row.slider then
         row.slider:SetValue(value)
+        row.slider:SetEnabled(not ui.unused)
     elseif row.value then
         row.value:SetText(weightText(value))
+        row.value:SetFontObject(ui.unused and "GameFontDisable" or "GameFontHighlight")
     end
     ui.loading = false
+    row.name:SetFontObject(ui.unused and "GameFontDisable" or "GameFontHighlight")
     if row.reset then
-        row.reset:SetShown(not nearly(value, defaultWeight(stat)))
+        row.reset:SetShown(not ui.unused and not nearly(value, defaultWeight(stat)))
     end
+end
+
+-- Whose weights judge gear, over the page's notes, with the button to Compatible Addons' part at
+-- its right while the Forever Leveling BiS addon is there.
+local function refreshSource(guess)
+    local state = theirState()
+    ui.unused = state == "used" -- the weights shown judge nothing now
+    local text = usedText(guess)
+    if state == "used" then
+        text = THEIR_TEXT.used
+    elseif state then
+        text = text .. "\n" .. THEIR_TEXT[state]
+    end
+    ui.used:SetText(text)
+    -- White while it says why the sliders under it are grey, else as gray as the notes.
+    ui.used:SetFontObject(ui.unused and "GameFontHighlightSmall" or "GameFontDisableSmall")
+    ui.source:SetShown(state ~= nil)
+    local right = state and -(ui.source:GetWidth() + 24) or -40
+    ui.used:SetPoint("RIGHT", right, 0)
+    ui.note:SetPoint("RIGHT", right, 0)
+    ui.reset:SetEnabled(not ui.unused)
+    ui.import:SetEnabled(not ui.unused)
 end
 
 local function refresh()
@@ -355,7 +410,7 @@ local function refresh()
     editingClass = editingClass or playerClass()
     local guess
     editing, guess = resolveProfile()
-    ui.used:SetText(usedText(guess))
+    refreshSource(guess)
     ui.profiles:SetShown(editingClass == playerClass())
     for _, dropdown in ipairs({ ui.classDropdown, ui.treeDropdown, ui.profileDropdown, ui.gearDropdown }) do
         if dropdown.GenerateMenu then
@@ -504,6 +559,7 @@ function module:BuildPage(frame)
         end, profileName(editing))
     end)
     reset:SetPoint("TOPRIGHT", -12, -19)
+    ui.reset = reset
     Kit.AddTooltip(reset, L.UPGRADEARROWS_PAGE_RESET, L.UPGRADEARROWS_PAGE_RESET_DESC)
 
     local showAllBox = Kit.AddLabeledCheck(frame, reset, L.UPGRADEARROWS_PAGE_SHOW_ALL, function(checked)
@@ -554,6 +610,7 @@ function module:BuildPage(frame)
         end)
     end)
     import:SetPoint("RIGHT", export, "LEFT", -8, 0)
+    ui.import = import
     Kit.AddTooltip(import, L.UPGRADEARROWS_PAGE_IMPORT, L.UPGRADEARROWS_PAGE_IMPORT_DESC)
 
     -- Class, then Tree, on one row under the title.
@@ -632,6 +689,14 @@ function module:BuildPage(frame)
     note:SetPoint("RIGHT", -40, 0)
     note:SetJustifyH("LEFT")
     note:SetText(L.UPGRADEARROWS_PAGE_NOTE)
+    ui.note = note
+
+    ui.source = Kit.NewButton(frame, format(L.SETTINGS_CONFLICT_GO, "Forever Leveling BiS"), 210, function()
+        ns.OpenSettings("CompatibleAddons", "levelingBiS")
+    end)
+    ui.source:SetWidth(max(210, ui.source:GetTextWidth() + 40)) -- 40: Blizzard's own padding for it
+    ui.source:SetPoint("TOPRIGHT", -12, -116)
+    Kit.AddTooltip(ui.source, L.COMPATIBLEADDONS_TITLE, L.COMPATIBLEADDONS_LEVELINGBIS_DESC)
 
     -- That the arrows are an estimate, a paragraph of its own.
     local guide = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
@@ -679,8 +744,14 @@ function module:BuildPage(frame)
         end
     end
 
+    -- Settings hides the page and shows it again as it redraws, all in one frame (GetTime is the
+    -- frame's): only opening the page returns to the primary tree.
+    local hidden
+    frame:HookScript("OnHide", function() hidden = GetTime() end)
     frame:HookScript("OnShow", function()
-        editingClass, selected = playerClass(), nil -- return to the primary tree
+        if hidden ~= GetTime() then
+            editingClass, selected = playerClass(), nil
+        end
         refresh()
     end)
     -- Talents moved the character's profile while the page is open (a change of specialization).

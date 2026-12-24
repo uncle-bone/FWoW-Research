@@ -1,6 +1,6 @@
 {
  "branch": "next",
- "file_count": 8761,
+ "file_count": 8763,
  "files": {
   ".agents/plugins/marketplace.json": {
    "bytes": 310,
@@ -279,8 +279,8 @@
    "sha256": "8c720c92dc40209343c8609342c2c3940fa3cad730423e8718e4876b6887e9b7"
   },
   "addon/Polestar/Core/Engine.lua": {
-   "bytes": 1209009,
-   "sha256": "402b0121650d84a1ed0d94c1ecec6d307576455bcf8872b8c9d6fe9def7e6f0e"
+   "bytes": 1209569,
+   "sha256": "6373a25c51773d1ad9245acaafc8a96f96a6c57bf4017f99188d04c919cd3484"
   },
   "addon/Polestar/Core/EscortQuests.lua": {
    "bytes": 947,
@@ -6489,6 +6489,10 @@
   "changes/7124-where-fixes-go.md": {
    "bytes": 274,
    "sha256": "c45e8c18bf1c4e1de59c79259fea7627ca0b2fab4be2a55a46e0d9e8ac1a722e"
+  },
+  "changes/7161-guide-progress.md": {
+   "bytes": 225,
+   "sha256": "0c4b1cffd0b992ef5d1a0422cd4c98e6936ef240efd1ab9a5e8252498fc80377"
   },
   "changes/README.md": {
    "bytes": 1113,
@@ -21579,8 +21583,8 @@
    "sha256": "762470950b5f3f72d47bc3068981e8ec943940c16d575a848998ab75f37a4787"
   },
   "rust/crates/forge-addontest/tests/addontest/engine-guide-end.rs": {
-   "bytes": 53724,
-   "sha256": "60bc9be7e4f1573b33cc00819af1546414c7e7ef531dc7ff6be6442e9ee52246"
+   "bytes": 56329,
+   "sha256": "bb2e96c26660a78d31d1c1098fd36e7b74a7ec1c252767e8f98d3b88aeb4ba1a"
   },
   "rust/crates/forge-addontest/tests/addontest/engine-heights.rs": {
    "bytes": 3496,
@@ -21883,8 +21887,8 @@
    "sha256": "7412aaa7d1b04a7918d188de3d3343c20445dd256e8a990e1838ae8c2e1fecf6"
   },
   "rust/crates/forge-addontest/tests/addontest/guides-end.rs": {
-   "bytes": 16901,
-   "sha256": "64d7a2e8767fa052ea370b4b445817c0aa15c0c90a3caada826f91d5b1fc72a9"
+   "bytes": 16204,
+   "sha256": "fd005f965e400487fbb4278d7fda68eb19d87f630098ccb46f7f2a5709acfc9f"
   },
   "rust/crates/forge-addontest/tests/addontest/guides-memory.rs": {
    "bytes": 39655,
@@ -29126,6 +29130,10 @@
    "bytes": 9917,
    "sha256": "5be649f51d67e3f89e761561a71470d7d2dd4a75d6a034f38b5ae6fa56e933b1"
   },
+  "tests/engine-guide-end.test.js": {
+   "bytes": 5117,
+   "sha256": "c4b1bc55c6e09483912ec1253911eab9b57ea0f754d4e74ca995b0b7e242cd3a"
+  },
   "tests/engine-history.test.js": {
    "bytes": 7463,
    "sha256": "7cfd14c094eee76f8d031e172a48b2ffb80a59e2556b8a158483ef96f83f1c7f"
@@ -32335,8 +32343,8 @@
    "sha256": "3b84a7054f2b2df9229cbc0bb4ed0da476fa9747225d4ad5bc96b9b9b89d6d3a"
   },
   "tests/reported-gate.json": {
-   "bytes": 218083,
-   "sha256": "d3fb1218a4cedef489abff6d7ad911a47ef7d52921caa235c27666e3f78009f9"
+   "bytes": 218064,
+   "sha256": "5ac093c8b4ed4566df423a558c847eccc3066c5a15b93dd9d511d1aadace83d0"
   },
   "tests/reported-gate.test.js": {
    "bytes": 7244,
@@ -35047,12 +35055,12 @@
    "sha256": "ef6ad019c6ff056d38fe842571665aa31390706f852de05b2a2b966c34b9649c"
   }
  },
- "last_changed_utc": "2026-12-23T19:16:53Z",
+ "last_changed_utc": "2026-12-24T15:55:00Z",
  "source": "https://github.com/Polestar-Guides/polestar",
- "total_bytes": 361789815,
+ "total_bytes": 361797606,
  "upstream_commit": {
-  "date": "2026-12-23T10:16:59Z",
-  "message": "Merge pull request #4544 from AbaddonAbatu/feat/lookup-load-on-open",
-  "sha": "b9d372c86cb6269c6405864be357fd218705e72a"
+  "date": "2026-12-24T11:15:22Z",
+  "message": "Merge pull request #7309 from Polestar-Guides/fix/premature-guide-completion",
+  "sha": "9f56f01aac0498f838c356a80ffac883a151de69"
  }
 }

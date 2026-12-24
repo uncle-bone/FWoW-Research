@@ -323,9 +323,6 @@ L.QUESTITEMBUTTON_TITLE = "Кнопка предмета задания"
 L.QUESTITEMBUTTON_DESC = "Использовать предмет ближайшего к вам задания одной клавишей и видеть "
     .. "на кнопке, какой это предмет."
 L.QUESTITEMBUTTON_BINDING = "Использовать предмет ближайшего задания" -- in Blizzard's Key Bindings
-L.QUESTITEMBUTTON_NO_KEY = "Клавиша еще не назначена." -- a gray row atop the module, with a button
-L.QUESTITEMBUTTON_NO_KEY_DESC = "Предмет используется клавишей, которую вы выберете в меню "
-    .. "«Назначение клавиш», в разделе Forever++."
 L.QUESTITEMBUTTON_COMBAT = "Другой предмет выбирается только вне боя."
 L.QUESTITEMBUTTON_COMBAT_DESC = "Игра позволяет менять действие клавиши только вне боя, поэтому в бою "
     .. "клавиша и кнопка сохраняют свой предмет. Когда бой закончится, они выберут снова."

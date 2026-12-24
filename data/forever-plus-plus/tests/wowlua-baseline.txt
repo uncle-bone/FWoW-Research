@@ -5,6 +5,11 @@
 # Meant: the public API is the one global the addon sets on purpose.
 1	ForeverPlusPlus/API.lua: warning[create-global] implicit global creation 'ForeverPlusPlusAPI'
 
+# The checker's definitions have fewer arguments than the client: Blizzard's own Key Bindings
+# (Blizzard_Keybindings.lua, 1.60.1.71619) passes the same nil and binding context.
+2	ForeverPlusPlus/Lib/Bindings.lua: warning[redundant-parameter] expected at most 1 argument(s) but got 3
+1	ForeverPlusPlus/Lib/Bindings.lua: warning[redundant-parameter] expected at most 2 argument(s) but got 3
+
 # Forever has it and the checker's definitions don't: fields, globals, and methods that exist on
 # this client (or on another addon), each read behind a check that it's there.
 1	ForeverPlusPlus/Lib/Chat.lua: warning[undefined-field] undefined field 'CHAT_TIMESTAMP_FORMAT' on class '_G'

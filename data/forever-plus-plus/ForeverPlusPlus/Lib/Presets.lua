@@ -205,7 +205,7 @@ end
 ---for an option that is one of Blizzard's settings.
 ---@param name string
 ---@param moduleName string
----@param key string
+---@param key string?
 ---@return any
 function Presets.Value(name, moduleName, key)
     if key == "enabled" then
@@ -227,6 +227,9 @@ function Presets.Value(name, moduleName, key)
     end
     local value = known[key]
     if value == nil then
+        if key == nil then
+            return nil -- no setting at all: nothing to say, and no key to remember it under
+        end
         value = declared(name, module, key)
         if value == nil then
             known[key] = NOTHING

@@ -187,11 +187,6 @@ L.QUICKDISENCHANT_TITLE = "Quick Disenchant"
 L.QUICKDISENCHANT_DESC = "Disenchant the item in your bags under the mouse with one key, set in Key "
     .. "Bindings under Forever++."
 L.QUICKDISENCHANT_BINDING = "Disenchant Item Under Mouse" -- in Blizzard's Key Bindings
-L.QUICKDISENCHANT_NO_KEY = "No key is bound yet." -- a gray row atop the module, with a button
--- [quotes: KEY_BINDINGS]
-L.QUICKDISENCHANT_NO_KEY_DESC = "Items are disenchanted with a key you choose in Key Bindings, under "
-    .. "Forever++."
-L.QUICKDISENCHANT_BIND = "Key Bindings" -- [game: KEY_BINDINGS]
 L.QUICKDISENCHANT_COMBAT = "Only out of combat, and only in your bags."
 L.QUICKDISENCHANT_COMBAT_DESC = "The game lets the key change which item it's for only out of "
     .. "combat, so in combat it does nothing. Items in the bank aren't disenchanted, nor gear you "
@@ -359,6 +354,55 @@ L.VENDORTINT_TITLE = "Dim Items at Vendors"
 L.VENDORTINT_DESC = "In Blizzard's bags, dim items a vendor won't buy and items marked for "
     .. "quests. With Polestar enabled in Use Installed Addons, also dim items it says "
     .. "you need. This doesn't prevent sales."
+L.VENDORTINT_STRENGTH = "Dimming Strength"
+L.VENDORTINT_STRENGTH_DESC = "How dark dimmed items are. 80% is as dark as items your bag search leaves out."
+-- QuickSell (Vendors' part). Its Hidden button and hidden items use Quick Post's strings.
+L.QUICKSELL_TITLE = "Quick Sell"
+L.QUICKSELL_DESC = "Beside a vendor's window, list the items in your bags that a vendor pays at "
+    .. "least as much for as an auction would, each with a button that sells a stack."
+L.QUICKSELL_MARGIN = "Ignore Auction Gains Up To"
+L.QUICKSELL_MARGIN_DESC = "Also list an item an auction would pay a little more for: up to this "
+    .. "much over the vendor's price. At 0%, only items a vendor pays as much for."
+L.QUICKSELL_NO_PRICES_DESC = "Without auction prices, Quick Sell can't tell what a vendor pays "
+    .. "more for, so its list stays empty."
+L.QUICKSELL_LIMITS = "Sells only on your click."
+L.QUICKSELL_LIMITS_DESC = "An auction counts as its lowest price seen in the last 24 hours, "
+    .. "less the auction house's cut. Never listed: quest items, items Polestar says you need "
+    .. "(with Polestar on in Use Installed Addons), soulbound items, gear in your equipment "
+    .. "sets or better than what you wear, reagents your spells and tracked recipes use, tools, "
+    .. "bags, recipes, and gray items, which the game's own junk button sells. A vendor keeps "
+    .. "the last 12 items you sold to buy back. It doesn't sell in combat."
+L.QUICKSELL_SELL = "Sell"
+L.QUICKSELL_ROW_INFO = "x%d" -- how many in the bags
+L.QUICKSELL_SUMMARY = { -- count
+    "%d item sells as well here",
+    "%d items sell as well here",
+}
+L.QUICKSELL_TOTAL = "%s in all" -- money
+L.QUICKSELL_EMPTY = "Nothing in your bags sells here for as much as at auction, at the prices "
+    .. "seen in the last day."
+L.QUICKSELL_EMPTY_STALE = "The auction prices for your items are over a day old. Open the "
+    .. "auction house to scan again."
+L.QUICKSELL_BUYBACK = "Buyback: %d/%d" -- items on the buyback list, and how many it holds
+L.QUICKSELL_STACK = "Sells %s x%d." -- an item, then how many
+L.QUICKSELL_AUCTION = "Auction, After the Cut"
+-- %s is an item's link
+L.QUICKSELL_BUYBACK_FULL = "Buyback is full. This sale takes %s off it, and you can't buy that back."
+L.QUICKSELL_HINT_SELL = "<Click to sell a stack>"
+L.QUICKSELL_ALL = "Sell All"
+L.QUICKSELL_ALL_DESC = "Asks first, then sells up to %d stacks from the list, most "
+    .. "money first. That's as many as a vendor keeps for you to buy back."
+L.QUICKSELL_ALL_CONFIRM = { -- count, money
+    "Sell %d stack for %s?",
+    "Sell %d stacks for %s?",
+}
+L.QUICKSELL_ALL_LEFT = { -- count
+    "%d more stack stays on the list.",
+    "%d more stacks stay on the list.",
+}
+L.QUICKSELL_ALL_BUYBACK = "Items you sold earlier will drop off the buyback list."
+L.QUICKSELL_COMBAT = "Quick Sell doesn't sell in combat."
+L.QUICKSELL_CURSOR = "Put down what's on your cursor first."
 
 -- Mail (its parts: Express Clicks, Recipients, Select Mail, Mail Summary, Bank Alt)
 L.MAIL_TITLE = "Mail"
@@ -753,8 +797,8 @@ L.BAGSLOTCOUNTER_HUD_FREE = "%d of %d free"
 
 -- BagValue
 L.BAGVALUE_TITLE = "Auction Value"
-L.BAGVALUE_DESC = "Show the auction value of sellable items beside your money in the bag window. A "
-    .. "fraction or * marks a partial total."
+L.BAGVALUE_DESC = "Show the auction value of sellable items beside your money in the combined bag, or "
+    .. "in a tooltip on your money in separate bags. A fraction or * marks a partial total."
 L.BAGVALUE_LIMIT = "The estimate uses buyouts up to a day old before fees and rounds to whole gold "
     .. "when space is tight."
 L.BAGVALUE_TOTAL = "AH  %s"
@@ -764,6 +808,8 @@ L.BAGVALUE_EMPTY = "Nothing to auction"
 L.BAGVALUE_SHORT_PARTIAL = "AH %s*"
 L.BAGVALUE_SHORT_UNKNOWN = "AH ?"
 L.BAGVALUE_SHORT_EMPTY = "AH -"
+L.BAGVALUE_TIP_STACKS = "(%d/%d stacks)"
+L.BAGVALUE_TIP_UNKNOWN = "No recent prices"
 
 -- BankSnapshot
 L.BANKSNAPSHOT_TITLE = "Bank Snapshot"
@@ -957,6 +1003,10 @@ L.UPGRADEARROWS_LEVELINGBIS_DESC = "The stat weights you set on this part's page
     .. "meanwhile."
 L.UPGRADEARROWS_COMMAND = "open Upgrade Arrows' page, with a weight slider per stat for any class and tree"
 L.UPGRADEARROWS_PAGE_TITLE = "Stat Weights" -- the part's own page, on the Settings page's Tools tab
+-- On that page, under the dropdowns, with a button to the addon's checkbox beside it.
+L.UPGRADEARROWS_PAGE_LEVELINGBIS = "Gear is judged by Forever Leveling BiS's stat weights for your spec. The weights below are kept, but not used meanwhile."
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING = "Forever Leveling BiS's weights are turned on, but the addon gives none yet."
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "Forever Leveling BiS is off under %s, so its weights aren't used." -- the module, Use Installed Addons
 L.UPGRADEARROWS_PAGE_USED = "Judging gear by %s now." -- a profile's name
 L.UPGRADEARROWS_PAGE_USED_AUTO = "Judging gear by %s now, your tree with the most points (%d)." -- name, points
 L.UPGRADEARROWS_PAGE_USED_GUESS = "Judging gear by %s now, a guess until you spend talent points."

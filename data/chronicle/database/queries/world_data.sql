@@ -133,6 +133,9 @@ WHERE wit.dataset_id = @dataset_id
   AND (array_length(@inventory_types::int[], 1) IS NULL OR wit.inventory_type = ANY(@inventory_types))
   AND (array_length(@item_classes::int[], 1) IS NULL OR wit.class = ANY(@item_classes))
   AND (array_length(@item_subclasses::int[], 1) IS NULL OR wit.subclass = ANY(@item_subclasses))
+  AND (@equip_class_mask::int = 0 OR (wit.allowable_class & @equip_class_mask) <> 0)
+  -- Holdables and shields share slots with weapons, but not their subclass IDs.
+  AND (wit.class <> 2 OR array_length(@weapon_subclasses::int[], 1) IS NULL OR wit.subclass = ANY(@weapon_subclasses))
   AND (@max_item_level::int = 0 OR wit.item_level <= @max_item_level)
   -- 0 disables the filter. With a cap selected, exclude level-0 items:
   -- those render as having no level requirement ("-") rather than usable gear.
@@ -147,7 +150,14 @@ ORDER BY
   CASE WHEN @required_level_desc::bool THEN wit.required_level END DESC,
   CASE WHEN @required_level_asc::bool THEN wit.required_level END ASC,
   wit.name ASC
-LIMIT 25;
+LIMIT CASE WHEN @score_candidates::bool THEN NULL ELSE 25 END;
+
+-- name: ListItemEquipEffects :many
+SELECT se.spell_id, json_agg(se ORDER BY se.effect_index, se.source_id)::text AS effects_json
+FROM dbc_spell_effects se
+WHERE se.dataset_id = @dataset_id AND se.spell_id = ANY(@spell_ids::int[])
+  AND se.difficulty_id = 0
+GROUP BY se.spell_id;
 
 -- name: SearchCreatureTemplates :many
 SELECT entry, name, subname, level_min, level_max,

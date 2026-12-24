@@ -588,8 +588,7 @@ local function optionOn(module, key)
     return value ~= nil and value ~= false and value ~= "off"
 end
 
----Whether a part's toggle is on: a checkbox that is checked, or a dropdown (a toggle with
----`choices`) set to anything but "off".
+---Whether a part's checkbox is checked.
 ---A part this client doesn't get (`part:IsAvailable()` false) or that is locked (`part.locked`)
 ---is never on, whatever is saved for it.
 ---@param module table the module the part belongs to
@@ -608,7 +607,7 @@ end
 -- do a module that isn't available. What's saved for it stays.
 local function dropPart(module, part)
     local key = part.key
-    for _, field in ipairs({ "options", "notice", "actions", "debugActions" }) do
+    for _, field in ipairs({ "options", "notice", "actions", "debugActions", "keys" }) do
         local list = module[field]
         if type(list) == "table" then
             for i = #list, 1, -1 do
@@ -1009,11 +1008,10 @@ end
 -- World Map module's layers. Each part is written like a module of its own, in its own file.
 
 ---Adds a part to a module: a piece of it with its own checkbox, the option `toggle.key`, that heads
----its section in Settings. A toggle with `choices` is a dropdown instead: the part is on while it's
----set to anything but "off" (see ns.PartOn), and hears in its `OnOptionChanged` when it moves
----between the other choices. A part is written like a module: `OnEnable`, an `OnDisable` that
----undoes it, `OnOptionChanged`, `part:On`, `part:OnWhile`, `part:Hook`, `part:Print` and timers
----given the part all work the same, and it is on while both the module and its checkbox are. Its
+---its section in Settings. It is never a dropdown: a part with something to pick has a dropdown
+---among its options, under its checkbox. A part is written like a module: `OnEnable`, an
+---`OnDisable` that undoes it, `OnOptionChanged`, `part:On`, `part:OnWhile`, `part:Hook`,
+---`part:Print` and timers given the part all work the same, and it is on while both the module and its checkbox are. Its
 ---settings go in `defaults` and its options in `part:AddOptions`; both join the module's, so their
 ---keys must differ from the other parts'. Its `db` is the module's.
 ---
@@ -1022,24 +1020,29 @@ end
 ---`part.debugActions` (greyed out while it's off; an action goes under the part's section unless
 ---it names one), `part.presets` ({ preset = { enabled, options } }: `enabled` is the part's
 ---checkbox there, and true turns the module on in that preset too), `part.perCharacter` and
----`part.perProfile`, `part.added` (its checkbox's NEW mark), `part:IsAvailable()` (false at login
+---`part.perProfile`, `part.keys` (its key bindings, first in its band), `part.added` (its
+---checkbox's NEW mark), `part:IsAvailable()` (false at login
 ---keeps it off and takes its checkbox, options, notices, and buttons out of Settings and `/fpp`
 ---on this client), `part.locked` (kept off, its notices still shown),
 ---`part:Problem()` (the module's name shows red while the part is on and it's true),
 ---`part:OnLoad()`, `part.chatKey` (the key of its own Chat Messages checkbox, see
 ---ns.ChatOption), and `part:example()` (the line it says in chat, which the Settings page shows
 ---under its band; Model.Example reads it from the part).
----@param toggle table the checkbox option: `key`, `name`, `description`, and `section`, the header its options go under, and `choices` for a dropdown
----@param defaults? table its settings; a checkbox defaults to on, a dropdown's default goes here
+---@param toggle table the checkbox option: `key`, `name`, `description`, and `section`, the header its options go under
+---@param defaults? table its settings; the checkbox defaults to on
 ---@return table part
 function Module:NewPart(toggle, defaults)
+    if toggle.choices then
+        error("Forever++: " .. self.name .. "'s part " .. toggle.key
+            .. " can't be a dropdown: put its choices in an option under it", 2)
+    end
     local part = setmetatable({ name = self.name, module = self, key = toggle.key, toggle = toggle,
-        section = toggle.section, own = {}, dropdown = toggle.choices ~= nil }, Module)
+        section = toggle.section, own = {} }, Module)
     self.partsByKey = self.partsByKey or {}
     self.partsByKey[toggle.key] = part
     toggle.toggle = true
     defaults = defaults or {}
-    if defaults[toggle.key] == nil and not toggle.choices then
+    if defaults[toggle.key] == nil then
         defaults[toggle.key] = true
     end
     for key, value in pairs(defaults) do
@@ -1115,6 +1118,11 @@ local function joinPart(module, part, withProblem)
             module[field][#module[field] + 1] = action
         end
     end
+    for _, entry in ipairs(part.keys or {}) do
+        entry.part = key
+        module.keys = module.keys or {}
+        module.keys[#module.keys + 1] = entry
+    end
     ns.Presets.Forget(module) -- what it says is about to grow
     for preset, says in pairs(type(part.presets) == "table" and part.presets or {}) do
         if type(says) == "table" then
@@ -1122,7 +1130,7 @@ local function joinPart(module, part, withProblem)
             local own = module.presets[preset] or {}
             module.presets[preset] = own
             own.options = own.options or {}
-            if type(says.enabled) == "boolean" and not part.dropdown then
+            if type(says.enabled) == "boolean" then
                 own.options[key] = says.enabled
                 if says.enabled then
                     own.enabled = true -- a part a preset turns on needs its module on
@@ -1237,8 +1245,7 @@ local function moduleChanged(name, key)
 end
 
 -- Tells a module one of its options changed. A module and a part hear about their options only
--- while they're on (OnEnable reads them anyway), and a part's checkbox turns it on or off. A part
--- that stays on while its dropdown moves between choices hears about that too.
+-- while they're on (OnEnable reads them anyway), and a part's checkbox turns it on or off.
 local function optionChanged(module, key)
     local waiting = pendingCVars[module.name]
     if waiting and waiting[key] ~= nil then
@@ -1254,8 +1261,6 @@ local function optionChanged(module, key)
                 disable(part)
             elseif not part.enabled then
                 enable(part)
-            elseif part.dropdown and part.OnOptionChanged then
-                call(part.OnOptionChanged, part, key)
             end
         elseif part.own[key] and part.enabled and part.OnOptionChanged then
             call(part.OnOptionChanged, part, key)
@@ -1553,10 +1558,11 @@ end
 ---`ns.switching` is true meanwhile (and while a preset or Defaults resets the profile, in
 ---Commands.lua): a module's `OnDisable` reads it to tell being turned off by the player from being
 ---switched away from, and keeps what the player would miss if it came straight back (Macros'
----macros, and with them their action bar slots).
+---macros, and with them their action bar slots). `ns.restarting` is true only here, where every
+---module that stays on turns on again and reads everything fresh.
 ---@param swap fun()
 function ns.ChangeProfile(swap)
-    ns.switching = true
+    ns.switching, ns.restarting = true, true
     local was, values = {}, {}
     for i = #ns.order, 1, -1 do -- the last loaded first, as a module may build on one before it
         local module = ns.modules[ns.order[i]]
@@ -1591,7 +1597,7 @@ function ns.ChangeProfile(swap)
             moduleChanged(name, nil)
         end
     end
-    ns.switching = false
+    ns.switching, ns.restarting = false, false
     if ns.RefreshSetting then
         for _, name in ipairs(ns.order) do
             ns.RefreshSetting(name)
@@ -1737,26 +1743,22 @@ local function partSwitch(module, part)
             and not part.unavailable and not part.locked
     end
     function switch.IsOn() return module.db.enabled and ns.PartOn(module, key) or false end
-    local function start(only, value)
+    local function start(only)
         if only then
             for _, other in ipairs(module.parts) do
                 if other ~= part and ns.PartOn(module, other.key) then
-                    module.db[other.key] = other.dropdown and "off" or false
+                    module.db[other.key] = false
                 end
             end
         end
-        module.db[key] = value
+        module.db[key] = true
         ns.SetEnabled(module.name, true)
     end
     function switch.Set(on, noninteractive)
         if not switch.Offered() then
             return false
         end
-        local value = on
-        if part.dropdown and not ns.IsChoice(part.toggle, value) then
-            return false
-        end
-        if value and value ~= "off" and not module.db.enabled then
+        if on and not module.db.enabled then
             local names, explicit = pending(module, part)
             if explicit then
                 local title = module.title or module.name
@@ -1768,7 +1770,7 @@ local function partSwitch(module, part)
                 local function choose(only)
                     if profile == ns.Store.profile and not module.db.enabled and switch.Offered()
                         and pending(module, part) == names then
-                        start(only, value)
+                        start(only)
                     end
                 end
                 ns.ConfirmChoice("PART_START", format(L.PART_ASK, names),
@@ -1776,17 +1778,19 @@ local function partSwitch(module, part)
                     format(L.PART_RESUME, title), function() choose(false) end)
                 return false
             end
-            start(true, value)
+            start(true)
         else
-            ns.SetOption(module.name, key, value)
+            ns.SetOption(module.name, key, on and true or false)
         end
         return true
     end
     return switch
 end
 
--- Settings also has part dropdowns. They need a specific choice, so they never
--- appear among the binary shortcuts returned by Switches.
+---A part's switch (see above), or nil for a key that isn't a part's.
+---@param module table
+---@param key string
+---@return table? switch
 function ns.PartControl(module, key)
     local part = module.partsByKey and module.partsByKey[key]
     if part then
@@ -1798,8 +1802,7 @@ end
 ---Every switch, in load order, each module before its parts (see above). A switch has `id`,
 ---`name` (its module's), `part` (the part's key, or nil), `module`, and the functions `Title()`,
 ---`Description()`, `Group()` (the Minimap Button group it joined, `quickToggle`), `Offered()`
----(false for one always on, locked, or not on this client), `IsOn()`, and `Set(on)`. A part with
----a dropdown for a toggle isn't one.
+---(false for one always on, locked, or not on this client), `IsOn()`, and `Set(on)`.
 ---@return table[] switches
 function ns.Switches()
     local list = {}
@@ -1808,10 +1811,7 @@ function ns.Switches()
         module.switch = module.switch or moduleSwitch(module)
         list[#list + 1] = module.switch
         for _, part in ipairs(module.parts or {}) do
-            if not part.dropdown then
-                part.switch = part.switch or partSwitch(module, part)
-                list[#list + 1] = part.switch
-            end
+            list[#list + 1] = ns.PartControl(module, part.key)
         end
     end
     return list
@@ -1832,10 +1832,6 @@ function ns.Switch(id)
     if not key then
         module.switch = module.switch or moduleSwitch(module)
         return module.switch
-    end
-    local part = module.partsByKey and module.partsByKey[key]
-    if not part or part.dropdown then
-        return nil
     end
     return ns.PartControl(module, key)
 end

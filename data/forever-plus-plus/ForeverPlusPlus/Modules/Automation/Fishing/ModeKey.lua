@@ -118,17 +118,8 @@ end
 local function keyOn()
     return parent.db.enabled and parent.db.modeKey
 end
-module.actions = {
-    { name = L.FISHINGKEY_TOGGLE, button = L.FISHINGKEY_BIND, description = L.FISHINGKEY_DESC,
-        fn = ns.Keys.OpenBindings },
-}
+module.keys = { { binding = BINDING, name = L.FISHINGKEY_BINDING } }
 local notices = parent.notice
-notices[#notices + 1] = {
-    text = L.FISHINGKEY_NO_KEY, description = L.FISHINGKEY_NO_KEY_DESC,
-    shown = function()
-        return keyOn() and not module.db.button and not GetBindingKey(BINDING)
-    end,
-}
 notices[#notices + 1] = {
     text = L.FISHINGKEY_SAME_KEY, description = L.FISHINGKEY_SAME_KEY_DESC,
     shown = function() return keyOn() and isModeKey(module.db.key) end,

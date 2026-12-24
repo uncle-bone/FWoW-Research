@@ -20,7 +20,7 @@ local _, ns = ...
 local C_Container, C_EquipmentSet, C_Item = C_Container, C_EquipmentSet, C_Item
 local ipairs, pairs = ipairs, pairs
 local CreateFrame, InCombatLockdown, UIParent = CreateFrame, InCombatLockdown, UIParent
-local GetBindingKey, wipe = GetBindingKey, wipe
+local wipe = wipe
 local _G = _G
 
 local L = ns.L
@@ -49,12 +49,8 @@ local DISENCHANT = ns.Data.Spell("DISENCHANT")
 -- Enum.ItemQuality: 2 Uncommon, 3 Rare, 4 Epic, the qualities that disenchant.
 local QUALITY = { green = 2, blue = 3, purple = 4 }
 
+module.keys = { { binding = BINDING, name = L.QUICKDISENCHANT_BINDING } }
 module.notice = {
-    {
-        text = L.QUICKDISENCHANT_NO_KEY, description = L.QUICKDISENCHANT_NO_KEY_DESC,
-        button = L.QUICKDISENCHANT_BIND, fn = ns.Keys.OpenBindings,
-        shown = function() return not GetBindingKey(BINDING) end, -- while the part is on (ns.JoinParts)
-    },
     { text = L.QUICKDISENCHANT_COMBAT, description = L.QUICKDISENCHANT_COMBAT_DESC },
     ns.Gamepad.LimitedNotice(), -- the key acts on the item under the mouse
 }

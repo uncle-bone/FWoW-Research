@@ -190,6 +190,7 @@ toggle = ns.GameToggles.New({
     button = "ForeverPlusPlusChatToggleButton", -- its key, in Bindings.xml
     binding = L.CHATTOGGLE_BINDING,
 })
+module.keys = { { binding = toggle.action, name = toggle.binding } }
 
 -- Under Blizzard's chat menu button (the speech bubble, at the bottom of the column), following it
 -- to the right side of the window and wherever another addon moves it.

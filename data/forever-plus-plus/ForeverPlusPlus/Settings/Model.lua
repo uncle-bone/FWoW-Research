@@ -111,8 +111,8 @@ local function shownOptions(module)
     return options
 end
 
----A module's parts, in the order their bands show: each `{ key, name, option, part, dropdown }`,
----`option` its checkbox (or dropdown, with `dropdown` true) and `part` what `module:NewPart` made.
+---A module's parts, in the order their bands show: each `{ key, name, option, part }`,
+---`option` its checkbox and `part` what `module:NewPart` made.
 ---@param module table
 ---@return table[] parts
 function Model.Parts(module)
@@ -120,7 +120,7 @@ function Model.Parts(module)
     for _, option in ipairs(shownOptions(module)) do
         if option.toggle then
             parts[#parts + 1] = { key = option.key, name = option.name, option = option,
-                part = module.partsByKey and module.partsByKey[option.key], dropdown = option.choices ~= nil }
+                part = module.partsByKey and module.partsByKey[option.key] }
         end
     end
     return parts
@@ -197,8 +197,8 @@ end
 ---own), `owner` what draws it (Model.Pages), `ownerTitle` the module's or part's name where it
 ---isn't the page's title too (the weights' "Upgrade Arrows"), nil where it is, and `check` true
 ---where its row has a checkbox (Model.ToolOn, Model.SetToolOn): every page but a Developer
----group one, which is listed only while on, and a dropdown part's, which needs a choice. With
----`all`, those Developer group pages too while they're off: every page the tab can come to list.
+---group one, which is listed only while on. With `all`, those Developer group pages too while
+---they're off: every page the tab can come to list.
 ---@param all? boolean
 ---@return table[] tools
 function Model.Tools(all)
@@ -212,10 +212,9 @@ function Model.Tools(all)
                 local hidden = developer and not all and not Model.PageOpen(module, entry.part)
                 if not (part and part.locked) and not hidden then
                     local owner = part and (part.toggle.name or entry.part) or module.title or name
-                    local option = entry.part and Model.Option(module, entry.part)
                     tools[#tools + 1] = { key = Model.ToolKey(name, entry.part), name = name, part = entry.part,
                         owner = entry.owner, title = entry.title, ownerTitle = owner ~= entry.title and owner or nil,
-                        developer = developer, check = not developer and not (option and option.choices) }
+                        developer = developer, check = not developer }
                 end
             end
         end
@@ -254,14 +253,13 @@ function Model.ToolToOpen(last)
 end
 
 ---What a page that can't open needs turned on, as the gray line its place shows (nil while it can
----open), and whether its Turn On button can do it: not for a dropdown part, which needs a choice.
+---open).
 ---@param tool table one of Model.Tools
 ---@return string? text
----@return boolean canTurnOn
 function Model.ToolNeeds(tool)
     local module = ns.modules[tool.name]
     if Model.PageOpen(module, tool.part) then
-        return nil, false
+        return nil
     end
     -- Name the requested feature even if its dormant checkbox defaults to on.
     local part = tool.part and Model.Option(module, tool.part)
@@ -269,7 +267,7 @@ function Model.ToolNeeds(tool)
     if part and (not module.db.enabled or not ns.PartOn(module, tool.part)) then
         what = format("%s > %s", what, part.name)
     end
-    return format(L.SETTINGS_TOOL_NEEDS, what), not (part and part.choices)
+    return format(L.SETTINGS_TOOL_NEEDS, what)
 end
 
 ---Whether a tool page's row shows its checkbox ticked: the page can open, its module on and its
@@ -300,10 +298,7 @@ function Model.SetToolOn(tool, on)
     if on then
         Model.TurnOnTool(tool)
     elseif tool.part then
-        local part = Model.Option(ns.modules[tool.name], tool.part)
-        if part and not part.choices then
-            ns.SetOption(tool.name, tool.part, false)
-        end
+        ns.SetOption(tool.name, tool.part, false)
     else
         ns.SetEnabled(tool.name, false)
     end
@@ -483,6 +478,8 @@ Model.Option = optionOf
 --- - `notice`: under an option, after its conflicts, `notice` (one of the module's notices that
 ---   names it with `option`).
 --- - `action`: a button (`action`, and `index`, its place in `module.actions`).
+--- - `key`: a key binding (`entry`, one of `module.keys`): first under its section's header, or
+---   Options without one, and a part's first in its band.
 --- - `page`: a part's tool page (`page`, one of Model.Pages).
 --- - `text`: a line of gray text (`text`): a part with no options says what it does, a module with
 ---   none says so.
@@ -525,6 +522,16 @@ function Model.Rows(module)
         end
         list[#list + 1] = entry
     end
+    -- The key bindings, by the part or the section they go first in ("" for the module's own top).
+    local partKeys, sectionKeys = {}, {}
+    for _, entry in ipairs(module.keys or {}) do
+        local lists, at = sectionKeys, entry.section or ""
+        if entry.part then
+            lists, at = partKeys, entry.part
+        end
+        lists[at] = lists[at] or {}
+        lists[at][#lists[at] + 1] = { kind = "key", entry = entry, partKey = entry.part }
+    end
     -- The options in the order they're drawn, for a conflict's "within two rows".
     local drawn = {}
     local function addOption(option, partKey)
@@ -564,13 +571,16 @@ function Model.Rows(module)
         end
     end
     local section
-    if own[1] and not own[1].section then
+    if sectionKeys[""] or (own[1] and not own[1].section) then
         rows[#rows + 1] = { kind = "header", text = L.SETTINGS_OPTIONS }
+        addAll(sectionKeys[""])
     end
     for _, option in ipairs(own) do
         if option.section and option.section ~= section then
             section = option.section
             rows[#rows + 1] = { kind = "header", text = section }
+            addAll(sectionKeys[section])
+            sectionKeys[section] = nil
             addAll(sectionActions[section])
             sectionActions[section] = nil
         end
@@ -602,6 +612,7 @@ function Model.Rows(module)
         if pages[key] then
             rows[#rows + 1] = { kind = "page", page = pages[key], partKey = key }
         end
+        local keysAt = #rows + 1
         local subsection
         for _, option in ipairs(options) do
             if option.part == key then
@@ -615,8 +626,12 @@ function Model.Rows(module)
                 end
             end
         end
-        if band.count == 0 and part.option.description and not part.dropdown then
+        if band.count == 0 and part.option.description then
             rows[#rows + 1] = { kind = "text", text = part.option.description, partKey = key }
+            keysAt = #rows + 1 -- after the line that says what the part does
+        end
+        for i, row in ipairs(partKeys[key] or {}) do
+            table.insert(rows, keysAt + i - 1, row)
         end
         addAll(partActions[key])
     end
@@ -673,6 +688,20 @@ function Model.ConflictShown(module, row)
         return other.db.enabled and row.conflict.when(module.db, other.db) and true or false
     end
     return row.conflict.when(module.db) and true or false
+end
+
+---Whether a key binding does anything as things are set: its module and part on and what it needs
+---there (`available`), or always for one that works with the module off (`always`).
+---@param module table
+---@param entry table one of `module.keys`
+---@return boolean
+function Model.KeyOn(module, entry)
+    if module.locked or (entry.available and not entry.available()) then
+        return false
+    elseif entry.always then
+        return true
+    end
+    return module.db.enabled and (not entry.part or ns.PartOn(module, entry.part)) and true or false
 end
 
 -- Changed -------------------------------------------------------------------------------------------
@@ -1038,7 +1067,7 @@ function Model.NameRank(name, find)
     return 4
 end
 
-local KIND_ORDER = { module = 1, part = 2, page = 3, option = 4 }
+local KIND_ORDER = { module = 1, part = 2, page = 3, option = 4, key = 5 }
 
 ---Searches every module, part, and option by name and description (a module by its notices too),
 ---and every tool page by its title, in every group, whatever tab is open. Each result is `{ kind,
@@ -1051,7 +1080,9 @@ local KIND_ORDER = { module = 1, part = 2, page = 3, option = 4 }
 ---that is, in the page's order: modules and parts for on and off, options too for changed and new.
 ---A page is found only by text, and never as changed or new: it has no settings of its own. A
 ---page's result opens it on the Tools tab, as every way to a tool page does, so only a page the
----tab lists now is found (Model.Tools).
+---tab lists now is found (Model.Tools). A key binding (kind "key", `key` its binding and `entry`
+---its declaration) is found by its name and by the words Key Binding, and the state "keys" is every
+---one of them and nothing else, by its module's name too.
 ---@param text? string
 ---@param state? string
 ---@return table[] results
@@ -1061,6 +1092,7 @@ function Model.Search(text, state)
     if not find and (not state or state == "all") then
         return results
     end
+    local keysOnly = state == "keys"
     local withOptions = find or state == "changed" or state == "new"
     local function has(haystack)
         return not find or haystack:find(find, 1, true) ~= nil
@@ -1076,10 +1108,21 @@ function Model.Search(text, state)
         for _, notice in ipairs(Model.Notices(module)) do
             own[#own + 1] = Model.NoticeText(notice)
         end
-        if has(table.concat(own, "\n")) and inState(state, module) then
+        for _, entry in ipairs(not module.locked and state ~= "changed" and state ~= "new" and (find or keysOnly)
+            and module.keys or {}) do
+            if has(lower(entry.name, L.SETTINGS_KEY, keysOnly and (module.title or name) or nil))
+                and (keysOnly or inState(state, module, entry.part)) then
+                add({ kind = "key", name = name, partKey = entry.part, key = entry.binding, entry = entry,
+                    title = entry.name, path = Model.Path(module, entry.part) })
+            end
+        end
+        if keysOnly then
+            own = nil -- nothing else of the module
+        end
+        if own and has(table.concat(own, "\n")) and inState(state, module) then
             add({ kind = "module", name = name, title = module.title or name, path = Model.Path(module) })
         end
-        if find and not module.locked and state ~= "changed" and state ~= "new" then
+        if own and find and not module.locked and state ~= "changed" and state ~= "new" then
             for _, entry in ipairs(Model.Pages(module)) do
                 -- Only one the Tools tab lists now, where its result opens it: not a Developer
                 -- group page whose module is off, found as the module itself instead.
@@ -1090,7 +1133,7 @@ function Model.Search(text, state)
                 end
             end
         end
-        for _, option in ipairs(not module.locked and shownOptions(module) or {}) do
+        for _, option in ipairs(own and not module.locked and shownOptions(module) or {}) do
             if has(Model.OptionText(option)) then
                 if option.toggle then
                     if inState(state, module, option.key) then

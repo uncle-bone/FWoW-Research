@@ -252,6 +252,8 @@ test('when Claude is at its limit or fails, the message waits and none is repeat
   assert.match((await status()).problem, /hourly limit/);
   await started(2);
   assert.deepEqual(texts(), ['first', 'second']);
+  // The run starts a moment before the bot hears that it did.
+  for (let i = 0; i < 40 && (await status()).problem; i++) await new Promise((next) => setTimeout(next, 50));
   assert.deepEqual(await status(), { connected: true });
 });
 

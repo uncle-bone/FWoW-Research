@@ -3,8 +3,8 @@
     python tools/addon/build_addon.py [--out dist]
 
 The addon code lives in addon/ForeverTiers/ (Core.lua, Locale.lua, ForeverTiers.toc). This script copies it and writes
-Data.lua from data/gear.json (sim gear per build), data/raids.json (where raid items drop) and data/bis.json (where the
-pre-BiS items come from), and stamps the version (the date of the gear data) in the .toc. The site's deploy runs it,
+Data.lua from data/gear.json (sim gear per build), data/raids.json (where raid items drop), data/bis.json (where the
+pre-BiS items come from) and data/item-info.json (where NPCs stand, quest levels), and stamps the version (the date of the gear data) in the .toc. The site's deploy runs it,
 so https://forevertiers.github.io/ForeverTiers.zip always holds the numbers the site shows.
 """
 import argparse
@@ -17,9 +17,15 @@ import zipfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'sims'))
 from gear import boss_items  # noqa: E402
+from item_info import usable  # noqa: E402
 SRC = os.path.join(ROOT, 'addon', 'ForeverTiers')
 CONS = ['flaskId', 'elixirIds', 'foodId', 'resourcePotId', 'offensivePotId', 'defensivePotId', 'conjuredId',
         'mhImbueId', 'mhWeaponImbueId', 'ohImbueId', 'ohWeaponImbueId', 'swapMhImbueId', 'explosiveId', 'extraIds']
+
+
+# Raid doors: raid id -> game map id, x, y. The Barrow Deeps' is the one in Winterspring. Checked against the entrances
+# in two other addons (QuestieDB and Forever Dungeon Journal); a new raid without a line here only shows its name.
+DOORS = {'hyjal': [2482, 89.6, 32.7], 'barrow': [1452, 49.9, 47.3], 'onyxia': [1445, 52.6, 76.8]}
 
 
 def load(p):
@@ -49,6 +55,7 @@ def lua(v, ind=''):
 
 def data():
     gear, raids, bis = load('data/gear.json'), load('data/raids.json'), load('data/bis.json')
+    info = load('data/item-info.json')
     slots = gear['slots']
     raid_list = [{'id': r['id'], 'name': r['name'], 'bosses': r['bosses']} for r in raids['raids']]
     # raid items, with the boss drops only the pre-BiS lists name (same rule as the gear sim); Lua is 1-based
@@ -62,8 +69,8 @@ def data():
                 if it['id'] in src or it['id'] in raid_item:
                     continue
                 x = it.get('src')
-                if x:
-                    src[it['id']] = [x['t'], x.get('n', ''), it.get('zone', '')]
+                if usable(x):
+                    src[it['id']] = [x['t'], x.get('n', ''), it.get('zone', ''), x.get('id') or 0]
                 elif it.get('zone'):
                     src[it['id']] = ['zone', '', it['zone']]
 
@@ -76,6 +83,9 @@ def data():
             ups[slots.index(name) + 1] = [[c['id'], c['gain']] for c in lst]
         if ups:
             out['up'] = ups
+        alts = {slots.index(name) + 1: [[c['id'], c['gain']] for c in lst] for name, lst in (p.get('alts') or {}).items()}
+        if alts:
+            out['alts'] = alts
         return out
 
     builds, order = {}, []
@@ -94,7 +104,10 @@ def data():
         order.append(bid)
     return {
         'sim': gear['sim'], 'generated': gear['generated'], 'iterations': gear['iterations'],
-        'raids': raid_list, 'raidItem': raid_item, 'src': src, 'order': order, 'builds': builds,
+        'raids': raid_list, 'doors': {r['id']: DOORS[r['id']] for r in raid_list if r['id'] in DOORS}, 'raidItem': raid_item, 'src': src, 'order': order, 'builds': builds,
+        # where to walk without the Polestar addon: NPC id -> {area id, x, y}; quest id -> quest level
+        'npc': {int(k): v for k, v in info['npcs'].items() if v and (v[1] or v[2])},
+        'quest': {int(k): v for k, v in info['quests'].items() if v},
     }
 
 

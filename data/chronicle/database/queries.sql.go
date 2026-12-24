@@ -42420,6 +42420,44 @@ func (q *sqlQuerier) GetSpellItemEnchantmentByID(ctx context.Context, arg GetSpe
 	return i, err
 }
 
+const listItemEquipEffects = `-- name: ListItemEquipEffects :many
+SELECT se.spell_id, json_agg(se ORDER BY se.effect_index, se.source_id)::text AS effects_json
+FROM dbc_spell_effects se
+WHERE se.dataset_id = $1 AND se.spell_id = ANY($2::int[])
+  AND se.difficulty_id = 0
+GROUP BY se.spell_id
+`
+
+type ListItemEquipEffectsParams struct {
+	DatasetID uuid.UUID `db:"dataset_id" json:"dataset_id"`
+	SpellIds  []int32   `db:"spell_ids" json:"spell_ids"`
+}
+
+type ListItemEquipEffectsRow struct {
+	SpellID     int32  `db:"spell_id" json:"spell_id"`
+	EffectsJson string `db:"effects_json" json:"effects_json"`
+}
+
+func (q *sqlQuerier) ListItemEquipEffects(ctx context.Context, arg ListItemEquipEffectsParams) ([]ListItemEquipEffectsRow, error) {
+	rows, err := q.db.Query(ctx, listItemEquipEffects, arg.DatasetID, arg.SpellIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListItemEquipEffectsRow
+	for rows.Next() {
+		var i ListItemEquipEffectsRow
+		if err := rows.Scan(&i.SpellID, &i.EffectsJson); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const searchCreatureTemplates = `-- name: SearchCreatureTemplates :many
 SELECT entry, name, subname, level_min, level_max,
   health_min, health_max, mana_min, mana_max,
@@ -42594,21 +42632,24 @@ WHERE wit.dataset_id = $1
   AND (array_length($4::int[], 1) IS NULL OR wit.inventory_type = ANY($4))
   AND (array_length($5::int[], 1) IS NULL OR wit.class = ANY($5))
   AND (array_length($6::int[], 1) IS NULL OR wit.subclass = ANY($6))
-  AND ($7::int = 0 OR wit.item_level <= $7)
+  AND ($7::int = 0 OR (wit.allowable_class & $7) <> 0)
+  -- Holdables and shields share slots with weapons, but not their subclass IDs.
+  AND (wit.class <> 2 OR array_length($8::int[], 1) IS NULL OR wit.subclass = ANY($8))
+  AND ($9::int = 0 OR wit.item_level <= $9)
   -- 0 disables the filter. With a cap selected, exclude level-0 items:
   -- those render as having no level requirement ("-") rather than usable gear.
   AND (
-    $8::int = 0
-    OR (wit.required_level > 0 AND wit.required_level <= $8)
+    $10::int = 0
+    OR (wit.required_level > 0 AND wit.required_level <= $10)
   )
 ORDER BY
-  CASE WHEN $9::bool THEN wit.quality END DESC,
-  CASE WHEN $10::bool THEN wit.item_level END DESC,
-  CASE WHEN $11::bool THEN wit.item_level END ASC,
-  CASE WHEN $12::bool THEN wit.required_level END DESC,
-  CASE WHEN $13::bool THEN wit.required_level END ASC,
+  CASE WHEN $11::bool THEN wit.quality END DESC,
+  CASE WHEN $12::bool THEN wit.item_level END DESC,
+  CASE WHEN $13::bool THEN wit.item_level END ASC,
+  CASE WHEN $14::bool THEN wit.required_level END DESC,
+  CASE WHEN $15::bool THEN wit.required_level END ASC,
   wit.name ASC
-LIMIT 25
+LIMIT CASE WHEN $16::bool THEN NULL ELSE 25 END
 `
 
 type SearchItemTemplatesParams struct {
@@ -42618,6 +42659,8 @@ type SearchItemTemplatesParams struct {
 	InventoryTypes    []int32   `db:"inventory_types" json:"inventory_types"`
 	ItemClasses       []int32   `db:"item_classes" json:"item_classes"`
 	ItemSubclasses    []int32   `db:"item_subclasses" json:"item_subclasses"`
+	EquipClassMask    int32     `db:"equip_class_mask" json:"equip_class_mask"`
+	WeaponSubclasses  []int32   `db:"weapon_subclasses" json:"weapon_subclasses"`
 	MaxItemLevel      int32     `db:"max_item_level" json:"max_item_level"`
 	MaxRequiredLevel  int32     `db:"max_required_level" json:"max_required_level"`
 	QualityDesc       bool      `db:"quality_desc" json:"quality_desc"`
@@ -42625,6 +42668,7 @@ type SearchItemTemplatesParams struct {
 	ItemLevelAsc      bool      `db:"item_level_asc" json:"item_level_asc"`
 	RequiredLevelDesc bool      `db:"required_level_desc" json:"required_level_desc"`
 	RequiredLevelAsc  bool      `db:"required_level_asc" json:"required_level_asc"`
+	ScoreCandidates   bool      `db:"score_candidates" json:"score_candidates"`
 }
 
 type SearchItemTemplatesRow struct {
@@ -42655,6 +42699,8 @@ func (q *sqlQuerier) SearchItemTemplates(ctx context.Context, arg SearchItemTemp
 		arg.InventoryTypes,
 		arg.ItemClasses,
 		arg.ItemSubclasses,
+		arg.EquipClassMask,
+		arg.WeaponSubclasses,
 		arg.MaxItemLevel,
 		arg.MaxRequiredLevel,
 		arg.QualityDesc,
@@ -42662,6 +42708,7 @@ func (q *sqlQuerier) SearchItemTemplates(ctx context.Context, arg SearchItemTemp
 		arg.ItemLevelAsc,
 		arg.RequiredLevelDesc,
 		arg.RequiredLevelAsc,
+		arg.ScoreCandidates,
 	)
 	if err != nil {
 		return nil, err

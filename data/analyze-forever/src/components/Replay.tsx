@@ -29,10 +29,10 @@ const lastStep = (steps: Mechanic[], t: number) => {
   return index - 1;
 };
 
-/** The guide's ability art when it has one, else the Warcraft Logs icon, else a colour dot. */
+/** The guide's ability art when it has one, else the Warcraft Logs icon, else a question mark; a colour dot when no picture loads. */
 function MechanicIcon({ id, report, fight }: { id: number; report: Report; fight: Fight }) {
   const ability = report.abilities[id];
-  const sources = [abilityArt(fight, ability?.name ?? ''), iconUrl(ability?.icon)].filter((src): src is string => Boolean(src));
+  const sources = [abilityArt(fight, ability?.name ?? ''), iconUrl(ability?.icon), iconUrl()].filter((src): src is string => Boolean(src));
   const [failed, setFailed] = useState(0);
   const src = sources[failed];
   return src

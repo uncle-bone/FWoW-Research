@@ -1158,6 +1158,23 @@ do
     end
 end
 
+-- Layout 53: Focus and Mark and Mute Creature Sounds are checkbox parts with a dropdown under them --
+do
+    for _, case in ipairs({
+        { "Macros", "focusMark", "focusMarker", { ["8"] = { true, "8" }, ["3"] = { true, "3" }, off = { false, "8" } } },
+        { "SmallHelpers", "muteCreatureSounds", "mutedCreatures", { both = { true, "both" },
+            succubus = { true, "succubus" }, off = { false, "both" } } },
+    }) do
+        local name, key, choiceKey = case[1], case[2], case[3]
+        for choice, want in pairs(case[4]) do
+            local db = { version = 52, settings = { [name] = { [key] = choice } } }
+            Store.Upgrade(db, { version = 52 })
+            local r = read(db, name)
+            same({ r[key], r[choiceKey] }, want, "part dropdowns: " .. key .. " " .. choice)
+        end
+    end
+end
+
 -- Layout 42: Hide and Fade -------------------------------------------------------------------------
 -- Seven modules, each off by default, become parts of Hide and Fade beside Hide Swing Timer and
 -- Layout Visibility, which were never released. Each option takes its part's prefix. Developer's

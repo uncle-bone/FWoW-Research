@@ -157,8 +157,6 @@ L.ENCHANTING_DESC = "用一個按鍵分解滑鼠指向的物品，並替你回�
 L.QUICKDISENCHANT_TITLE = "快速分解"
 L.QUICKDISENCHANT_DESC = "用一個按鍵分解背包中滑鼠指向的物品，按鍵在「按鍵設定」中Forever++底下設定。"
 L.QUICKDISENCHANT_BINDING = "分解滑鼠指向的物品" -- in Blizzard's Key Bindings
-L.QUICKDISENCHANT_NO_KEY = "尚未設定按鍵。" -- a gray row atop the module, with a button
-L.QUICKDISENCHANT_NO_KEY_DESC = "物品會以你在「按鍵設定」中Forever++底下選擇的按鍵分解。"
 L.QUICKDISENCHANT_COMBAT = "只在非戰鬥中，且只限背包中的物品。"
 L.QUICKDISENCHANT_COMBAT_DESC = "遊戲只允許在非戰鬥中變更按鍵對應的物品，因此戰鬥中按鍵沒有作用。"
     .. "銀行中的物品和身上穿著的裝備不會被分解。"
@@ -298,6 +296,40 @@ L.VENDORS_DESC = "與商人交談時修理裝備、出售垃圾並補充彈藥�
 L.VENDORS_SECTION_WINDOW = "商人視窗"
 L.VENDORTINT_TITLE = "在商人處調暗物品"
 L.VENDORTINT_DESC = "在暴雪預設背包中調暗商人不收購的物品和帶有任務標記的物品。在「使用已安裝的插件」中啟用Polestar後，也會調暗它標記為需要的物品。調暗不會阻止販售。"
+L.VENDORTINT_STRENGTH = "調暗強度"
+L.VENDORTINT_STRENGTH_DESC = "調暗的物品有多暗。80%與不符合背包搜尋的物品一樣暗。"
+-- QuickSell
+L.QUICKSELL_TITLE = "快速販售"
+L.QUICKSELL_DESC = "在商人視窗旁列出你背包中商人出價不低於拍賣所得的物品，每件都有一個販售一疊的按鈕。"
+L.QUICKSELL_MARGIN = "忽略拍賣收益，最多"
+L.QUICKSELL_MARGIN_DESC = "也列出拍賣所得略高的物品：最多比商人價格高出這麼多。設為0%時，只列出商人出價不低於拍賣的物品。"
+L.QUICKSELL_NO_PRICES_DESC = "沒有拍賣價格時，「快速販售」無法判斷商人對哪些物品出價更高，因此清單是空的。"
+L.QUICKSELL_LIMITS = "只在你點擊時販售。"
+L.QUICKSELL_LIMITS_DESC = "拍賣按最近24小時內看到的最低價格減去拍賣場的抽成計算。從不列出：任務物品、Polestar標記為需要的物品（在「使用已安裝的插件」中啟用Polestar時）、靈魂綁定的物品、你的裝備設定中的裝備或比身上更好的裝備、你的法術和追蹤的配方所用的材料、工具、背包、配方，以及灰色物品（遊戲內建的垃圾按鈕會賣掉它們）。商人會保留你最後賣出的12件物品供買回。戰鬥中不會販售。"
+L.QUICKSELL_SELL = "賣出"
+L.QUICKSELL_ROW_INFO = "x%d"
+L.QUICKSELL_SUMMARY = { -- count
+    "%d件物品適合在這裡賣出",
+}
+L.QUICKSELL_TOTAL = "共%s"
+L.QUICKSELL_EMPTY = "依最近一天看到的價格，你背包中沒有在這裡賣得不低於拍賣的物品。"
+L.QUICKSELL_EMPTY_STALE = "你物品的拍賣價格已超過一天。開啟拍賣場即可重新掃描。"
+L.QUICKSELL_BUYBACK = "買回：%d/%d"
+L.QUICKSELL_STACK = "賣出%s x%d。"
+L.QUICKSELL_AUCTION = "拍賣所得（扣除抽成）"
+L.QUICKSELL_BUYBACK_FULL = "買回清單已滿。這次販售會擠掉%s，之後將無法買回它。"
+L.QUICKSELL_HINT_SELL = "<點擊以賣出一疊>"
+L.QUICKSELL_ALL = "全部賣出"
+L.QUICKSELL_ALL_DESC = "先詢問，然後從清單中賣出最多%d疊，價值高的優先。商人最多為你保留這麼多供買回。"
+L.QUICKSELL_ALL_CONFIRM = { -- count, money
+    "賣出%d疊，獲得%s？",
+}
+L.QUICKSELL_ALL_LEFT = { -- count
+    "還有%d疊留在清單中。",
+}
+L.QUICKSELL_ALL_BUYBACK = "你之前賣出的物品會從買回清單中消失。"
+L.QUICKSELL_COMBAT = "「快速販售」在戰鬥中不會販售。"
+L.QUICKSELL_CURSOR = "請先放下游標上的東西。"
 
 -- Mail
 L.MAIL_TITLE = "郵件"
@@ -631,7 +663,7 @@ L.BAGSLOTCOUNTER_HUD_FREE = "空格%d/%d"
 
 -- BagValue
 L.BAGVALUE_TITLE = "拍賣價值"
-L.BAGVALUE_DESC = "在背包視窗的金錢旁顯示可拍賣物品的價值。分數或 * 表示只計入部分物品。"
+L.BAGVALUE_DESC = "顯示可拍賣物品的價值：合併背包中顯示在金錢旁，背包分開時顯示在金錢的提示資訊中。分數或 * 表示只計入部分物品。"
 L.BAGVALUE_LIMIT = "估值採用最近一天內的直購價，未扣除手續費，空間不足時四捨五入至整金。"
 L.BAGVALUE_TOTAL = "拍賣  %s"
 L.BAGVALUE_PARTIAL = "拍賣  %s（%d/%d組）"
@@ -640,6 +672,8 @@ L.BAGVALUE_EMPTY = "沒有可拍賣的物品"
 L.BAGVALUE_SHORT_PARTIAL = "拍賣 %s*"
 L.BAGVALUE_SHORT_UNKNOWN = "拍賣 ?"
 L.BAGVALUE_SHORT_EMPTY = "拍賣 -"
+L.BAGVALUE_TIP_STACKS = "（%d/%d組）"
+L.BAGVALUE_TIP_UNKNOWN = "沒有近期價格"
 
 -- BankSnapshot
 L.BANKSNAPSHOT_TITLE = "銀行快照"
@@ -806,6 +840,10 @@ L.UPGRADEARROWS_LEVELINGBIS = "裝備依Forever Leveling BiS為你的專精設�
 L.UPGRADEARROWS_LEVELINGBIS_DESC = "你在這個部分的頁面上設定的屬性權重會保留，但暫時不使用。"
 L.UPGRADEARROWS_COMMAND = "開啟「升級箭頭」的頁面，可為任何職業和天賦樹的每項屬性調整權重"
 L.UPGRADEARROWS_PAGE_TITLE = "屬性權重" -- the part's own page, on the Settings page's Tools tab
+-- On that page, under the dropdowns, with a button to the addon's checkbox beside it.
+L.UPGRADEARROWS_PAGE_LEVELINGBIS = "裝備依Forever Leveling BiS為你的專精設定的屬性權重來判斷。下面的權重會保留，但暫時不使用。"
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING = "已啟用Forever Leveling BiS的權重，但該插件尚未提供權重。"
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "「%s」中的Forever Leveling BiS已關閉，因此不使用它的權重。" -- the module, Use Installed Addons
 L.UPGRADEARROWS_PAGE_USED ="目前以%s評估裝備。" -- a profile's name
 L.UPGRADEARROWS_PAGE_USED_AUTO = "目前以%s評估裝備，也就是你點數最多的天賦樹（%d點）。" -- name, points
 L.UPGRADEARROWS_PAGE_USED_GUESS = "目前以%s評估裝備，在你分配天賦點數之前只是推測。"

@@ -155,6 +155,12 @@ local interact = ns.GameToggles.New({
     button = "ForeverPlusPlusInteractKeyButton", -- its key, in Bindings.xml
     binding = L.QUESTTRACKER_INTERACT_BINDING,
 })
+-- Their rows on the module's page. Both work with it off (ns.GameToggles).
+module.keys = {
+    { binding = names.action, name = names.binding, named = true, always = true, section = L.QUESTTRACKER_SECTION_HEADER },
+    { binding = interact.action, name = interact.binding, named = true, always = true,
+        section = L.QUESTTRACKER_SECTION_HEADER },
+}
 function interact.Switch()
     CVars.Choose(INTERACT, interact.IsOn() and INTERACT_OFF or INTERACT_ON)
 end

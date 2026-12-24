@@ -6,7 +6,8 @@
 # export, which dLootTable's tools/fetch_sources.sh fetches), AllTheThings, OpenMap and AtlasLoot Forever's loot lists
 # (dLootTable's tools/atlasloot.json, the facts only, to fill the gaps the others leave: NOTICE.md),
 # without the private-server emulators' data (--no-emulators: no pfQuest, no forever-db), QuestieDB's
-# traces or NeedRoll's (no licence). When the data changed, it commits
+# traces or NeedRoll's (no licence). When the data changed since the last release (main may have
+# newer data of its own already, a change of tools/make_data.py's), it commits
 # it as the next version (tools/bump.sh: the date), tags it and starts the release on that tag
 # (release.yml).
 #
@@ -108,6 +109,10 @@ jobs:
         run: |
           python3 dlt/tools/build_data.py --cache dlt/cache --build "${{ steps.build.outputs.build }}" \
             --no-emulators --no-questie --no-needroll --atlasloot dlt/tools/atlasloot.json --export "$RUNNER_TEMP/loot.json"
+          # (what changed is told against the last release's data, not main's)
+          last=$(git describe --tags --abbrev=0 --match 'v*')
+          echo "LAST_RELEASE=$last" >> "$GITHUB_ENV"
+          git show "$last:dataset/forever-loot.json" > dataset/forever-loot.json
           python3 tools/make_data.py "$RUNNER_TEMP/loot.json" --notes "$RUNNER_TEMP/changes.md" \
             ${{ inputs.allow_loss && '--allow-loss' || '' }}
           # (the cache keeps only this build's tables of WoW Forever's client)
@@ -116,7 +121,7 @@ jobs:
 
       - name: Check the data against WoW Forever's own tables
         run: |
-          git show HEAD:dataset/forever-loot.json > "$RUNNER_TEMP/released.json" 2> /dev/null || : > "$RUNNER_TEMP/released.json"
+          git show "$LAST_RELEASE:dataset/forever-loot.json" > "$RUNNER_TEMP/released.json" 2> /dev/null || : > "$RUNNER_TEMP/released.json"
           status=0
           python3 dlt/tools/verify_export.py loot dataset/forever-loot.json --cache dlt/cache \
             --baseline "$RUNNER_TEMP/released.json" --report "$RUNNER_TEMP/verify.md" --notes "$RUNNER_TEMP/changes.md" \
@@ -129,7 +134,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- Data dataset; then
+          if git diff --quiet "$LAST_RELEASE" -- Data dataset; then
             echo "No change in the data today." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi

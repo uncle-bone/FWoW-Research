@@ -105,12 +105,8 @@ local USABLE = { 1, 1, 1 }
 local NO_MANA = { 0.5, 0.5, 1 }
 local UNUSABLE = { 0.4, 0.4, 0.4 }
 
+module.keys = { { binding = BINDING, name = L.QUESTITEMBUTTON_BINDING } }
 module.notice = {
-    {
-        text = L.QUESTITEMBUTTON_NO_KEY, description = L.QUESTITEMBUTTON_NO_KEY_DESC,
-        button = L.QUESTITEMBUTTON_BIND, fn = ns.Keys.OpenBindings,
-        shown = function() return module.db.enabled and not GetBindingKey(BINDING) end,
-    },
     { text = L.QUESTITEMBUTTON_COMBAT, description = L.QUESTITEMBUTTON_COMBAT_DESC },
 }
 

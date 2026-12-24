@@ -11,10 +11,7 @@ local module = ns.modules.UnitFrames:NewPart({
     section = L.TALLHEALTHBAR_TITLE,
 }, { tallHealthBar = false })
 module.added = "2.0.0"
-
--- Cover the divider in the frame art even where the bar is empty. Keep it below the fill
--- and animated loss, clipped by the same mask, without changing Blizzard's own Background.
-local backgrounds = setmetatable({}, { __mode = "k" })
+local internal = ns.modules.UnitFrames.internal
 
 -- Every number below is from build 1.60.1.71619: Camelot's PlayerFrame.lua and Mainline's
 -- PlayerFrame.xml (Gethe's `forever` branch), and the pixels of the client's own art, in the frame's
@@ -28,47 +25,132 @@ local OPEN_TOP, OPEN_BOTTOM, MASK_SHOWN = 28.5, 59.5, 13
 local TALL = (OPEN_BOTTOM - OPEN_TOP) / MASK_SHOWN
 local TOP = -28 -- the container's, half a unit over the opening as Blizzard's is
 
--- The old divider (41.5 to 47.5) joins the border past the bar's ends (88.5 and 208.5), where the
--- background can't reach. Each join is covered with the same strip of the art from 10 units lower,
--- where the border is plain. With a third power bar Blizzard shows other art, a little different
--- there but at the same corner (its 74 units centered 1.5 lower).
-local ART, ART_HEIGHT = "UI-HUD-UnitFrame-Player-PortraitOn", 71
-local POWER_ART, POWER_HEIGHT = "UI-HUD-UnitFrame-Player-PortraitOn-ClassResource", 74
-local ART_X, ART_Y, ART_WIDTH = 17, 14.5, 198
-local ENDS = { { 86.5, 89.5 }, { 208.5, 212 } } -- left and right of each strip
-local END_TOP, END_HEIGHT, LOWER = 40, 8, 10
+-- The divider over the health bar (41.5 to 47.5) is part of the frame art, opaque, over a
+-- background that's see-through, so nothing can cover it and still look like the mana bar's
+-- background. While the bar is tall, Blizzard's art is hidden and the same art is drawn in pieces
+-- without the divider: each is { left, top, right, bottom } on the frame, then the top and bottom it
+-- comes from in the art where that's somewhere else. The background is the short health bar's own,
+-- the same as the mana bar's: its shadow (46.5 to 48.5), then the rest stretched. The borders beside
+-- the divider come from lower down, where they're plain. With a third power bar Blizzard shows other
+-- art, from the same corner, whose pieces are in the same places.
+local ART, POWER_ART = "UI-HUD-UnitFrame-Player-PortraitOn", "UI-HUD-UnitFrame-Player-PortraitOn-ClassResource"
+local ART_X, ART_Y, END = 17, 14.5, 215 -- the art's left, top, and right
+local BORDER, INNER_LEFT, INNER_RIGHT = 86.5, 89.5, 209 -- the opening's borders and what's between
+local PIECES = {
+    { ART_X, ART_Y, BORDER }, -- no bottom: down to the art's own
+    { BORDER, ART_Y, END, OPEN_TOP },
+    { BORDER, OPEN_TOP, INNER_LEFT, 40 },
+    { INNER_RIGHT, OPEN_TOP, END, 40 },
+    { BORDER, 40, INNER_LEFT, 57.5, 49, 57.5 },
+    { INNER_RIGHT, 40, END, 57.5, 49, 57.5 },
+    { INNER_LEFT, OPEN_TOP, INNER_RIGHT, 30.5, 46.5, 48.5 },
+    { INNER_LEFT, 30.5, INNER_RIGHT, 57.5, 48.5, 57.5 },
+    { BORDER, 57.5, END },
+}
 
--- The strips over the divider's ends, on `health`, placed from the frame's corner.
-local function newEnds(frame, health)
-    local ends = {}
-    for i, x in ipairs(ENDS) do
-        local strip = health:CreateTexture(nil, "BACKGROUND", nil, -7)
-        strip:SetSnapToPixelGrid(false) -- as the art itself is drawn
-        strip:SetTexelSnappingBias(0)
-        strip:SetSize(x[2] - x[1], END_HEIGHT)
-        strip:SetPoint("TOPLEFT", frame, "TOPLEFT", x[1], -END_TOP)
-        ends[i] = strip
-    end
-    return ends
+-- The aggro glow (FrameFlash) and the rest and combat glow (StatusTexture) also light up the old
+-- name strip and divider, which would show through the background. Each is cut off at the opening:
+-- the first keeps the portrait and the left border, and a piece of ours adds its top border back,
+-- the second keeps the portrait, the rest of it being the divider's.
+local FLASH, POWER_FLASH = "UI-HUD-UnitFrame-Player-PortraitOn-InCombat",
+    "UI-HUD-UnitFrame-Player-PortraitOn-ClassResource-InCombat"
+local STATUS = "UI-HUD-UnitFrame-Player-PortraitOn-Status"
+local FLASH_CUT, FLASH_BOTTOM, STATUS_CUT = 88.5, 29.5, 89
+local CENTER_X, CENTER_Y = 116, 50 -- of the frame, where Camelot centers the aggro glow
+
+-- By container: our pieces of the art and of the aggro glow, and whether each shows.
+local drawn = setmetatable({}, { __mode = "k" })
+
+local function atlasInfo(name)
+    local info = C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(name)
+    return info and info.file and info.leftTexCoord and info.width and info.width > 0 and info.height > 0
+        and info or nil
 end
 
--- Draws the strips from the art the frame shows now, or hides them.
-local function drawEnds(ends, tall, power)
-    local info = tall and C_Texture and C_Texture.GetAtlasInfo
-        and C_Texture.GetAtlasInfo(power and POWER_ART or ART)
-    local shown = info and info.file and info.leftTexCoord and true or false
-    for i, strip in ipairs(ends) do
-        if shown then
-            local across, down = info.rightTexCoord - info.leftTexCoord, info.bottomTexCoord - info.topTexCoord
-            local x, height = ENDS[i], power and POWER_HEIGHT or ART_HEIGHT
-            local top = END_TOP + LOWER - ART_Y
-            strip:SetTexture(info.file)
-            strip:SetTexCoord(info.leftTexCoord + (x[1] - ART_X) / ART_WIDTH * across,
-                info.leftTexCoord + (x[2] - ART_X) / ART_WIDTH * across,
-                info.topTexCoord + top / height * down,
-                info.topTexCoord + (top + END_HEIGHT) / height * down)
+-- Shows on `texture`, which has the atlas's file (SetTexture), the part of the atlas between two
+-- points of it, in its own units.
+local function crop(texture, info, left, top, right, bottom)
+    local across = (info.rightTexCoord - info.leftTexCoord) / info.width
+    local down = (info.bottomTexCoord - info.topTexCoord) / info.height
+    texture:SetTexCoord(info.leftTexCoord + left * across, info.leftTexCoord + right * across,
+        info.topTexCoord + top * down, info.topTexCoord + bottom * down)
+end
+
+local function newPiece(container, layer, level)
+    local piece = container:CreateTexture(nil, layer, nil, level)
+    piece:SetSnapToPixelGrid(false) -- as the art itself is drawn
+    piece:SetTexelSnappingBias(0)
+    piece:Hide()
+    return piece
+end
+
+-- Whether the art with a third power bar is the one to draw: Blizzard's bar, or Druid Mana Bar's.
+local function hasPower(container)
+    local state = internal.art[container]
+    return drawn[container].power or (state and state.druid) or false
+end
+
+-- Draws the pieces from the art the frame shows now. False on a client without it.
+local function drawArt(container)
+    local info = atlasInfo(hasPower(container) and POWER_ART or ART)
+    if not info then
+        return false
+    end
+    for i, place in ipairs(PIECES) do
+        local piece = drawn[container].art[i]
+        local left, top, right, bottom = place[1], place[2], place[3], place[4] or ART_Y + info.height
+        piece:SetTexture(info.file)
+        piece:SetSize(right - left, bottom - top)
+        piece:SetPoint("TOPLEFT", container, "TOPLEFT", left, -top)
+        crop(piece, info, left - ART_X, (place[5] or top) - ART_Y, right - ART_X, (place[6] or bottom) - ART_Y)
+        piece:Show()
+    end
+    return true
+end
+internal.DrawTallArt = drawArt
+
+local function hideArt(container)
+    for _, piece in ipairs(drawn[container].art) do
+        piece:Hide()
+    end
+    drawn[container].glow:Hide()
+    drawn[container].tall = false
+    internal.SetArt(container, "tall", false)
+end
+
+-- Cuts Blizzard's glows, or puts them back as Camelot's PlayerFrame.lua sets them. Blizzard's own
+-- SetAtlas on every art swap undoes the cut too. These keep their atlas, so SetTexCoord counts from 0
+-- to 1 across the atlas, not the file, as Blizzard's BuilderSpenderFrame.lua uses it.
+local function cutGlows(container, main, tall)
+    local ours, flash, status = drawn[container], container.FrameFlash, main.StatusTexture
+    local name = ours.power and POWER_FLASH or FLASH
+    local info = flash and atlasInfo(name)
+    if info then
+        flash:SetAtlas(name, true)
+        flash:SetTexCoord(0, 1, 0, 1)
+        flash:SetPoint("CENTER", container, "CENTER", 0, 0)
+        if tall then
+            local left, top = CENTER_X - info.width / 2, CENTER_Y - info.height / 2
+            local right = left + info.width
+            flash:SetTexCoord(0, (FLASH_CUT - left) / info.width, 0, 1)
+            flash:SetWidth(FLASH_CUT - left)
+            flash:SetPoint("CENTER", container, "CENTER", (left + FLASH_CUT) / 2 - CENTER_X, 0)
+            local glow = ours.glow
+            glow:SetTexture(info.file)
+            glow:SetSize(right - FLASH_CUT, FLASH_BOTTOM - top)
+            glow:SetPoint("TOPLEFT", container, "TOPLEFT", FLASH_CUT, -top)
+            crop(glow, info, FLASH_CUT - left, 0, info.width, FLASH_BOTTOM - top)
+            glow:SetShown(ours.aggro)
         end
-        strip:SetShown(shown)
+    end
+    info = status and atlasInfo(STATUS)
+    if info then
+        status:SetAtlas(STATUS, true)
+        status:SetTexCoord(0, 1, 0, 1)
+        if tall then
+            status:SetTexCoord(0, (STATUS_CUT - ART_X) / info.width, 0, 1)
+            status:SetWidth(STATUS_CUT - ART_X)
+        end
     end
 end
 
@@ -79,29 +161,32 @@ local function layout(frame, tall)
     local bar = health and health.HealthBar
     local mask = health and health.HealthBarMask
     local name = frame and frame.name
-    if not (bar and mask and name) then
+    local container = frame and frame.PlayerFrameContainer
+    if not (bar and mask and name and container and container.FrameTexture) then
         return
     end
 
-    local background = backgrounds[health]
-    if not tall and not background then
+    local ours = drawn[container]
+    if not tall and not ours then
         return
     end
-    if not background then
-        background = health:CreateTexture(nil, "BACKGROUND", nil, -6)
-        background:SetColorTexture(0.08, 0.07, 0.06, 1)
-        background:SetAllPoints(health)
-        background:AddMaskTexture(mask)
-        backgrounds[health] = background
-        background.ends = newEnds(frame, health)
+    if not ours then
+        ours = { art = {}, tall = false, aggro = false }
+        drawn[container] = ours
+        for i in ipairs(PIECES) do
+            ours.art[i] = newPiece(container, "BACKGROUND", 2) -- Blizzard's frame art's layer
+        end
+        ours.glow = newPiece(container, "OVERLAY", 0) -- the aggro glow's
     end
-    background:SetShown(tall)
-    drawEnds(background.ends, tall, frame.activeAlternatePowerBar ~= nil)
-
-    -- The rest/combat flash spans the portrait and the old name strip. Keep the portrait
-    -- flashing, with the strip behind the new background and the health numbers.
-    if main.StatusTexture then
-        main.StatusTexture:SetDrawLayer(tall and "BACKGROUND" or "OVERLAY", tall and -8 or 2)
+    ours.power = frame.activeAlternatePowerBar ~= nil
+    if tall and drawArt(container) then
+        ours.tall = true
+        internal.SetArt(container, "tall", true)
+    else
+        hideArt(container)
+    end
+    if frame.state ~= "vehicle" then
+        cutGlows(container, main, ours.tall)
     end
 
     -- Vehicle art already reset the points, heights and mask, but not the name width.
@@ -142,14 +227,36 @@ module.preview = {
 }
 
 -- In combat the frames can't be moved, but Blizzard may redraw its art (a vehicle, a loading
--- screen) with the short bar and its divider. Our own cover goes at once, and is back after combat.
+-- screen) with the short bar. Its own art, divider and all, is back at once, and ours after combat.
 local function uncover()
-    local content = _G.PlayerFrame and _G.PlayerFrame.PlayerFrameContent
-    local main = content and content.PlayerFrameContentMain
-    local background = main and backgrounds[main.HealthBarsContainer]
-    if background then
-        background:Hide()
-        drawEnds(background.ends, false)
+    local container = _G.PlayerFrame and _G.PlayerFrame.PlayerFrameContainer
+    if container and drawn[container] then
+        hideArt(container)
+    end
+end
+
+-- Blizzard shows, hides, and colors its aggro glow; our piece of it does the same.
+local function followFlash(aggro)
+    local ours = drawn[_G.PlayerFrame.PlayerFrameContainer]
+    if ours then
+        ours.aggro = aggro
+        ours.glow:SetShown(aggro and ours.tall)
+    end
+end
+
+local function onFlashShow()
+    followFlash(true)
+end
+
+local function onFlashHide()
+    followFlash(false)
+end
+
+-- Straight on, in case the color is secret.
+local function onFlashColor(_, ...)
+    local ours = drawn[_G.PlayerFrame.PlayerFrameContainer]
+    if ours then
+        ours.glow:SetVertexColor(...)
     end
 end
 
@@ -170,11 +277,34 @@ local function queue()
     end
 end
 
+-- Blizzard has just set its glows' atlases and sizes, so each shows whole again until ours is laid
+-- out, which in combat isn't until it ends.
+local function onArt()
+    local frame = _G.PlayerFrame
+    local container = frame and frame.PlayerFrameContainer
+    if container and drawn[container] then
+        local status = frame.PlayerFrameContent.PlayerFrameContentMain.StatusTexture
+        for _, glow in ipairs({ container.FrameFlash, status }) do
+            glow:SetTexCoord(0, 1, 0, 1)
+        end
+    end
+    queue()
+end
+
 function module:OnEnable()
-    self:Hook("PlayerFrame_UpdateArt", queue)
+    self:Hook("PlayerFrame_UpdateArt", onArt)
+    local container = _G.PlayerFrame and _G.PlayerFrame.PlayerFrameContainer
+    local flash = container and container.FrameFlash
+    self:Hook(flash, "Show", onFlashShow)
+    self:Hook(flash, "Hide", onFlashHide)
+    self:Hook(flash, "SetVertexColor", onFlashColor)
     queue()
 end
 
 function module:OnDisable()
+    local ours = drawn[_G.PlayerFrame and _G.PlayerFrame.PlayerFrameContainer or module]
+    if ours then
+        ours.aggro = false -- not followed from here on
+    end
     queue()
 end

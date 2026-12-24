@@ -351,9 +351,9 @@ end
 -- there's no talent data or no points spent, so it's read again when talents change. While
 -- Compatible Addons' Forever Leveling BiS is on and that addon answers, its weights for the
 -- player's spec judge gear in place of the profile's own (`levelingBiS`), so both addons' arrows
--- agree; the weights page still shows and saves the player's own.
+-- agree; the weights page says so, and shows the player's own greyed out.
 local function updateProfile()
-    local wasTank = internal.TankWeights()
+    local wasTank, wasTheirs = internal.TankWeights(), profile ~= nil and profile.levelingBiS == true
     local guess
     profile, guess = internal.ResolveProfile(internal.PlayerClass(), internal.ProfileChoice())
     profile.guess = guess
@@ -364,9 +364,13 @@ local function updateProfile()
     active = internal.ActiveProfiles(profile)
     profilesPending = nil
     readComparisons()
-    -- Tank Damage's row shows only with a tank's own weights.
-    if internal.TankWeights() ~= wasTank and ns.RefreshSetting then
+    -- Tank Damage's row is greyed out but for a tank's own weights, and a notice says whose are used.
+    local isTheirs = profile.levelingBiS == true
+    if (internal.TankWeights() ~= wasTank or isTheirs ~= wasTheirs) and ns.RefreshSetting then
         ns.RefreshSetting(module.name)
+    end
+    if isTheirs ~= wasTheirs and internal.ProfileChanged then
+        internal.ProfileChanged() -- the weights page says it too, while it's open
     end
 end
 
@@ -376,18 +380,26 @@ function internal.CurrentProfile()
     return profile
 end
 
----Whether a tank's own weights judge gear (Protection, or a Druid's Bear profile), not Forever
----Leveling BiS's, for Tank Damage's row. Worked out from the tree choice while the part is off.
+---Whether a tank's own weights judge gear (Protection, or a Druid's Bear profile), for Tank
+---Damage's row: the tree's, unless Forever Leveling BiS's are used in their place, or those of a
+---named profile that's compared. Worked out from the tree choice while the part is off.
 ---@return boolean
 function internal.TankWeights()
-    local current = profile
+    local class, current = internal.PlayerClass(), profile
+    local theirs = current and current.levelingBiS
     if not current then
-        if ns.LevelingBiS.Weights() then
-            return false
-        end
-        current = internal.ResolveProfile(internal.PlayerClass(), internal.ProfileChoice())
+        theirs = ns.LevelingBiS.Weights() ~= nil
+        current = internal.ResolveProfile(class, internal.ProfileChoice())
     end
-    return internal.TANK[current.template] == true and not current.levelingBiS
+    if internal.TANK[current.template] and not theirs then
+        return true
+    end
+    for _, record in ipairs(internal.NamedProfiles()) do
+        if record.enabled and internal.TANK[internal.Profile(class, record.index, record.bear, record).template] then
+            return true
+        end
+    end
+    return false
 end
 
 -- Scores ----------------------------------------------------------------------------------------
@@ -430,7 +442,9 @@ local function hitContext(scale, live)
     end
     local kinds = ns.HitCap.Kinds(class, style, scale.index, dual)
     local kind = ns.HitCap.ScoreKind(kinds, caps)
-    local key = kind and ns.HitCap.STAT[kind]
+    -- Forever Leveling BiS prices gear's one hit once, as HIT: a caster's spell hit too, which our
+    -- own weights price as SPELLHIT (Lib/LevelingBiS.lua). The cap and the hit read stay the kind's.
+    local key = kind and (scale.levelingBiS and "HIT" or ns.HitCap.STAT[kind])
     local weight = key and scale.weights[key]
     if not (weight and weight > 0) then
         return nil
@@ -1208,6 +1222,9 @@ end
 ns.OtherAddons.OnChanged(function(key)
     if key == "levelingBiS" then
         internal.WeightsChanged()
+        if internal.ProfileChanged then
+            internal.ProfileChanged() -- the weights page names the part even before it answers
+        end
     end
 end)
 ns.LevelingBiS.OnChanged(function()

@@ -293,8 +293,6 @@ L.QUESTITEMBUTTON_TITLE = "퀘스트 아이템 버튼"
 L.QUESTITEMBUTTON_DESC = "가장 가까운 퀘스트의 아이템을 키 하나로 사용하고, 그 아이템이 무엇인지 "
     .. "버튼으로 보여 줍니다."
 L.QUESTITEMBUTTON_BINDING = "가장 가까운 퀘스트 아이템 사용" -- in Blizzard's Key Bindings
-L.QUESTITEMBUTTON_NO_KEY = "아직 지정된 키가 없습니다." -- a gray row atop the module, with a button
-L.QUESTITEMBUTTON_NO_KEY_DESC = "아이템은 단축키 설정의 Forever++ 항목에서 고른 키로 사용합니다."
 L.QUESTITEMBUTTON_COMBAT = "다른 아이템은 전투 중이 아닐 때만 고릅니다."
 L.QUESTITEMBUTTON_COMBAT_DESC = "게임은 전투 중이 아닐 때만 키의 동작을 바꿀 수 있게 하므로, 전투 중에는 "
     .. "키와 버튼이 원래 아이템을 유지합니다. 전투가 끝나면 다시 고릅니다."

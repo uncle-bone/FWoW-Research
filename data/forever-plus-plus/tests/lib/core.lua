@@ -161,14 +161,14 @@ function c.Modules()
     m.plainTimer = Frames.Timer(plain)
     m.plainQueue = Frames.Coalesce(count("coalesced"), 0.1, plain)
 
-    -- A module made of a checkbox part and a dropdown part.
+    -- A module made of two parts, the second with a dropdown under its checkbox.
     local host = core.NewModule("Host", "test", { enabled = true })
     local check = host:NewPart({ key = "extra", name = "Extra", section = "S1" }, { loud2 = false })
     check:AddOptions({ { key = "loud2", name = "Loud" } })
     check:OnWhile("loud2", { PLAYER_XP_UPDATE = count("xp") })
     local WHERE = { { "off" }, { "top" }, { "bottom" } }
-    local drop = host:NewPart({ key = "where", name = "Where", section = "S2", choices = WHERE },
-        { where = "bottom" })
+    local drop = host:NewPart({ key = "drop", name = "Drop", section = "S2" }, { where = "bottom" })
+    drop:AddOptions({ { key = "where", name = "Where", choices = WHERE } })
     local dropCalls = { enable = 0, disable = 0, changed = {} }
     function drop:OnEnable() dropCalls.enable = dropCalls.enable + 1 end
     function drop:OnDisable() dropCalls.disable = dropCalls.disable + 1 end
@@ -176,7 +176,6 @@ function c.Modules()
     drop:OnWhile("where", { MAIL_SHOW = count("mail") })
     m.host, m.check, m.drop, m.dropCalls = host, check, drop, dropCalls
     m.dropTimer = Frames.Timer(drop)
-    m.side = host:NewPart({ key = "side", name = "Side", section = "S3", choices = WHERE })
 
     -- A module with a checkbox that is one of Blizzard's settings. A spec may set a new
     -- `m.coordsHeard` table.

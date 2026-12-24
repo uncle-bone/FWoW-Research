@@ -413,7 +413,7 @@ local function addWeights(root, divided)
     return true
 end
 
--- A Focus Marker submenu to pick Focus and Mark's marker, or Off, as its dropdown in Settings does.
+-- A Focus Marker submenu to pick Focus and Mark's marker, or Off, which turns it off.
 -- `divided` as addWeights'.
 local function addFocus(root, divided)
     local focus = module.db.menuFocus and ns.Providers.Get("focusMarker")

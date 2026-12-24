@@ -445,8 +445,6 @@ L.TARGETMARKERS_TITLE = "대상 표시기"
 L.TARGETMARKERS_DESC = "키 하나로 마우스 위치에 공격대 아이콘 고리를 열고, 하나를 가리켜 대상이나 바닥에 "
     .. "표시합니다. 전투 중에도 작동합니다."
 L.TARGETMARKERS_BINDING = "표시기 고리" -- in Blizzard's Key Bindings
-L.TARGETMARKERS_NO_KEY = "아직 지정된 키가 없습니다." -- a gray row atop the module, with a button
-L.TARGETMARKERS_NO_KEY_DESC = "고리는 단축키 설정의 Forever++ 항목에서 고른 키로 열립니다."
 L.TARGETMARKERS_MOUSEOVER = "마우스 아래 대상 표시"
 L.TARGETMARKERS_MOUSEOVER_DESC = "키를 누를 때 마우스가 개체 위에 있으면 그 개체를 대상으로 잡아 표시합니다. "
     .. "끄면 고리는 항상 현재 대상에 표시합니다."

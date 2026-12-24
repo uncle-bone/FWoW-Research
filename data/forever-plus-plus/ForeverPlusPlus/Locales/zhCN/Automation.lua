@@ -125,6 +125,8 @@ L.SMALLHELPERS_DESC = "收起武器，在战场中释放灵魂，跳过过场动
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "关闭生物音效"
 L.MUTECREATURES_DESC = "关闭机械陆行鸟的引擎声、魅魔的待机音效，或同时关闭两者。"
+L.MUTECREATURES_WHICH = "要关闭的音效"
+L.MUTECREATURES_WHICH_DESC = "选择关闭哪种生物的音效，或两者都关闭。"
 L.MUTECREATURES_MECHANOSTRIDER = "机械陆行鸟引擎声"
 L.MUTECREATURES_SUCCUBUS = "魅魔待机音效"
 L.MUTECREATURES_BOTH = "两者"
@@ -353,11 +355,6 @@ L.FISHINGSOUND_MUSIC_DESC = "钓鱼时音乐播放的音量。如果你的音量
 L.FISHINGKEY_TITLE = "钓鱼按键"
 L.FISHINGKEY_DESC = "在按键设置的 Forever++ 下设置模式切换键。抛竿键仅在钓鱼模式开启时临时生效。"
 L.FISHINGKEY_BINDING = "钓鱼模式" -- in Blizzard's Key Bindings, and the button's tooltip
-L.FISHINGKEY_TOGGLE = "切换模式（已保存的按键）"
-L.FISHINGKEY_NO_KEY = "尚未绑定按键。" -- a gray row atop the module, with a button
--- [quotes: KEY_BINDINGS]
-L.FISHINGKEY_NO_KEY_DESC = "钓鱼模式用你在“按键设置”中Forever++分类下选择的按键开启和关闭，"
-    .. "也可以用“屏幕上的按钮”选项显示的按钮。"
 L.FISHINGKEY_SAME_KEY = "钓鱼模式绑定在抛竿按键上。" -- a gray row atop the module, with a button
 L.FISHINGKEY_SAME_KEY_DESC = "“按键设置”中钓鱼模式的按键就是这里选择的抛竿和拾取按键，所以钓鱼模式不会占用它："
     .. "否则它会占用关闭该模式的按键。请在这里选择其他按键，或为钓鱼模式绑定其他按键。"

@@ -1,7 +1,7 @@
 {
   "name": "analyze-forever",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.4.0",
   "type": "module",
   "engines": {
     "node": "24.x"
@@ -12,8 +12,9 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "check:worker": "tsc -p worker",
-    "test": "node --test --disable-warning=ExperimentalWarning test/game-version.test.mjs test/raid-buffs.test.mjs test/pull-list.test.mjs test/rotation.test.mjs test/raid-markers.test.mjs test/worker.test.mjs test/bot.test.mjs",
-    "deploy": "npm run build && npm run check:worker && wrangler deploy && curl -sS https://analyzeforever.aroncreates.com/api/bot",
+    "test": "node --test --disable-warning=ExperimentalWarning test/game-version.test.mjs test/raid-buffs.test.mjs test/pull-list.test.mjs test/rotation.test.mjs test/saved-logs.test.mjs test/seasonal.test.mjs test/raid-markers.test.mjs test/worker.test.mjs test/bot.test.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "deploy": "npm run check:secrets && npm run build && npm run check:worker && wrangler deploy && curl -sS https://analyzeforever.aroncreates.com/api/bot",
     "check": "node scripts/check.mjs"
   },
   "dependencies": {

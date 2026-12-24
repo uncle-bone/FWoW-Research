@@ -494,10 +494,6 @@ L.TARGETMARKERS_TITLE = "Zielmarkierungen"
 L.TARGETMARKERS_DESC = "Öffnet mit einer Taste einen Ring der Schlachtzugssymbole an Eurer Maus und "
     .. "markiert Euer Ziel oder den Boden, indem Ihr auf eines zeigt. Funktioniert im Kampf."
 L.TARGETMARKERS_BINDING = "Markierungsring" -- in Blizzard's Key Bindings
-L.TARGETMARKERS_NO_KEY = "Noch keine Taste belegt." -- a gray row atop the module, with a button
--- [quotes: KEY_BINDINGS]
-L.TARGETMARKERS_NO_KEY_DESC = "Der Ring öffnet sich mit einer Taste, die Ihr in der "
-    .. "„Tastaturbelegung“ unter Forever++ wählt."
 L.TARGETMARKERS_MOUSEOVER = "Markieren, was unter der Maus ist"
 L.TARGETMARKERS_MOUSEOVER_DESC = "Ist Eure Maus beim Drücken der Taste über einer Einheit, wird sie "
     .. "Euer Ziel und damit markiert. Aus markiert der Ring immer Euer aktuelles Ziel."

@@ -187,9 +187,6 @@ L.QUICKDISENCHANT_TITLE = "Schnelles Entzaubern"
 L.QUICKDISENCHANT_DESC = "Entzaubert den Gegenstand in Euren Taschen unter dem Mauszeiger mit einer "
     .. "Taste, festgelegt in der „Tastaturbelegung“ unter Forever++."
 L.QUICKDISENCHANT_BINDING = "Gegenstand unter der Maus entzaubern" -- in Blizzard's Key Bindings
-L.QUICKDISENCHANT_NO_KEY = "Noch keine Taste belegt." -- a gray row atop the module, with a button
-L.QUICKDISENCHANT_NO_KEY_DESC = "Gegenstände werden mit einer Taste entzaubert, die Ihr in der "
-    .. "„Tastaturbelegung“ unter Forever++ wählt."
 L.QUICKDISENCHANT_COMBAT = "Nur außerhalb des Kampfes und nur in Euren Taschen."
 L.QUICKDISENCHANT_COMBAT_DESC = "Das Spiel lässt nur außerhalb des Kampfes ändern, für welchen "
     .. "Gegenstand die Taste ist, also tut sie im Kampf nichts. Gegenstände in der Bank und getragene "
@@ -363,6 +360,60 @@ L.VENDORTINT_DESC = "Dunkelt in Blizzards Taschen Gegenstände ab, die ein Händ
     .. "oder die für Quests markiert sind. Ist Polestar unter „Installierte Addons nutzen“ "
     .. "aktiv, gilt das auch für Gegenstände, die Ihr laut Polestar braucht. Der "
     .. "Verkauf wird dadurch nicht verhindert."
+L.VENDORTINT_STRENGTH = "Stärke der Abdunklung"
+L.VENDORTINT_STRENGTH_DESC = "Wie dunkel abgedunkelte Gegenstände sind. 80 % ist so dunkel wie "
+    .. "Gegenstände, die nicht zur Taschensuche passen."
+-- QuickSell
+L.QUICKSELL_TITLE = "Schnellverkauf"
+L.QUICKSELL_DESC = "Listet neben dem Händlerfenster die Gegenstände in Euren Taschen, für die "
+    .. "ein Händler mindestens so viel zahlt, wie eine Auktion einbrächte, jeweils mit einem "
+    .. "Knopf, der einen Stapel verkauft."
+L.QUICKSELL_MARGIN = "Auktionsgewinn ignorieren bis"
+L.QUICKSELL_MARGIN_DESC = "Listet auch Gegenstände, die bei einer Auktion etwas mehr "
+    .. "einbrächten: bis zu so viel über dem Händlerpreis. Bei 0% nur Gegenstände, für die ein "
+    .. "Händler genauso viel zahlt."
+L.QUICKSELL_NO_PRICES_DESC = "Ohne Auktionspreise kann Schnellverkauf nicht erkennen, wofür ein "
+    .. "Händler mehr zahlt, daher bleibt seine Liste leer."
+L.QUICKSELL_LIMITS = "Verkauft nur auf Euren Klick."
+L.QUICKSELL_LIMITS_DESC = "Eine Auktion zählt mit dem niedrigsten Preis der letzten 24 Stunden, "
+    .. "abzüglich des Anteils des Auktionshauses. Nie gelistet werden: Questgegenstände, "
+    .. "Gegenstände, die Ihr laut Polestar braucht (wenn Polestar unter „Installierte Addons "
+    .. "nutzen“ aktiv ist), seelengebundene Gegenstände, Ausrüstung aus Euren Ausrüstungssets "
+    .. "oder bessere als Eure angelegte, Reagenzien Eurer Zauber und verfolgten Rezepte, "
+    .. "Werkzeuge, Taschen, Rezepte und graue Gegenstände, die der Plunderknopf des Spiels "
+    .. "verkauft. Ein Händler behält die letzten 12 verkauften Gegenstände zum Rückkauf. Im "
+    .. "Kampf wird nichts verkauft."
+L.QUICKSELL_SELL = "Verkaufen"
+L.QUICKSELL_ROW_INFO = "x%d"
+L.QUICKSELL_SUMMARY = { -- count
+    "%d Gegenstand bringt hier genauso viel",
+    "%d Gegenstände bringen hier genauso viel",
+}
+L.QUICKSELL_TOTAL = "insgesamt %s"
+L.QUICKSELL_EMPTY = "Nichts in Euren Taschen bringt hier so viel ein wie bei einer Auktion, zu "
+    .. "den Preisen des letzten Tages."
+L.QUICKSELL_EMPTY_STALE = "Die Auktionspreise Eurer Gegenstände sind über einen Tag alt. Öffnet "
+    .. "das Auktionshaus, um neu zu scannen."
+L.QUICKSELL_BUYBACK = "Rückkauf: %d/%d"
+L.QUICKSELL_STACK = "Verkauft %s x%d."
+L.QUICKSELL_AUCTION = "Auktion, nach Abzug"
+L.QUICKSELL_BUYBACK_FULL = "Rückkauf ist voll. Dieser Verkauf verdrängt %s, und das könnt Ihr "
+    .. "dann nicht mehr zurückkaufen."
+L.QUICKSELL_HINT_SELL = "<Klicken, um einen Stapel zu verkaufen>"
+L.QUICKSELL_ALL = "Alles verkaufen"
+L.QUICKSELL_ALL_DESC = "Fragt zuerst und verkauft dann bis zu %d Stapel aus der Liste, "
+    .. "die wertvollsten zuerst. So viele behält ein Händler zum Rückkauf."
+L.QUICKSELL_ALL_CONFIRM = { -- count, money
+    "%d Stapel für %s verkaufen?",
+    "%d Stapel für %s verkaufen?",
+}
+L.QUICKSELL_ALL_LEFT = { -- count
+    "%d weiterer Stapel bleibt in der Liste.",
+    "%d weitere Stapel bleiben in der Liste.",
+}
+L.QUICKSELL_ALL_BUYBACK = "Früher Verkauftes fällt aus der Rückkaufliste."
+L.QUICKSELL_COMBAT = "Schnellverkauf verkauft nicht im Kampf."
+L.QUICKSELL_CURSOR = "Legt zuerst ab, was Ihr am Mauszeiger habt."
 
 -- Mail
 L.MAIL_TITLE = "Post"
@@ -765,8 +816,9 @@ L.BAGSLOTCOUNTER_HUD_FREE = "%d von %d frei"
 
 -- BagValue
 L.BAGVALUE_TITLE = "Auktionswert"
-L.BAGVALUE_DESC = "Zeigt den Auktionswert verkäuflicher Gegenstände neben Eurem Geld im "
-    .. "Taschenfenster an. Ein Bruch oder * kennzeichnet eine Teilsumme."
+L.BAGVALUE_DESC = "Zeigt den Auktionswert verkäuflicher Gegenstände in der kombinierten Tasche neben "
+    .. "Eurem Geld an, bei getrennten Taschen in einem Tooltip an Eurem Geld. Ein Bruch oder * "
+    .. "kennzeichnet eine Teilsumme."
 L.BAGVALUE_LIMIT = "Die Schätzung nutzt bis zu einen Tag alte Sofortkaufpreise vor Abzug der Gebühren "
     .. "und rundet bei Platzmangel auf ganze Goldstücke."
 L.BAGVALUE_TOTAL = "AH  %s"
@@ -776,6 +828,8 @@ L.BAGVALUE_EMPTY = "Nichts zum Versteigern"
 L.BAGVALUE_SHORT_PARTIAL = "AH %s*"
 L.BAGVALUE_SHORT_UNKNOWN = "AH ?"
 L.BAGVALUE_SHORT_EMPTY = "AH -"
+L.BAGVALUE_TIP_STACKS = "(%d/%d Stapel)"
+L.BAGVALUE_TIP_UNKNOWN = "Keine aktuellen Preise"
 
 -- BankSnapshot
 L.BANKSNAPSHOT_TITLE = "Bank-Schnappschuss"
@@ -979,6 +1033,10 @@ L.UPGRADEARROWS_LEVELINGBIS_DESC = "Die Gewichte, die Ihr auf der Seite dieses T
 L.UPGRADEARROWS_COMMAND = "öffnet die Seite von Verbesserungspfeile mit einem Gewichtsregler pro Wert "
     .. "für jede Klasse und jeden Baum"
 L.UPGRADEARROWS_PAGE_TITLE = "Wertegewichtung" -- the part's own page, on the Settings page's Tools tab
+-- On that page, under the dropdowns, with a button to the addon's checkbox beside it.
+L.UPGRADEARROWS_PAGE_LEVELINGBIS = "Ausrüstung wird nach der Wertegewichtung von Forever Leveling BiS für Eure Spezialisierung beurteilt. Die Gewichte unten bleiben erhalten, werden aber so lange nicht genutzt."
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_WAITING = "Die Gewichte von Forever Leveling BiS sind aktiviert, aber das Addon liefert noch keine."
+L.UPGRADEARROWS_PAGE_LEVELINGBIS_OFF = "Forever Leveling BiS ist unter „%s“ aus, daher werden die zugehörigen Gewichte nicht genutzt." -- the module, Use Installed Addons
 L.UPGRADEARROWS_PAGE_USED ="Ausrüstung wird jetzt bewertet nach: %s" -- a profile's name
 L.UPGRADEARROWS_PAGE_USED_AUTO = "Ausrüstung wird jetzt bewertet nach: %s, Euer Baum mit den meisten "
     .. "Punkten (%d)." -- name, points

@@ -19,10 +19,13 @@ end
 local c = login(mute, unmute)
 local core = c.ns
 local function choose(value)
-    core.SetOption("SmallHelpers", "muteCreatureSounds", value)
+    if value ~= "off" then
+        core.SetOption("SmallHelpers", "mutedCreatures", value)
+    end
+    core.SetOption("SmallHelpers", "muteCreatureSounds", value ~= "off")
 end
 
-eq(core.modules.SmallHelpers.db.muteCreatureSounds, "off", "creatures: starts off")
+eq(core.modules.SmallHelpers.db.muteCreatureSounds, false, "creatures: starts off")
 eq(#calls, 0, "creatures: leave existing mutes alone at login")
 choose("mechanostrider")
 choose("mechanostrider")

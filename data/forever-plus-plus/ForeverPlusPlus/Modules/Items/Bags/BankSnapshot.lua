@@ -46,6 +46,7 @@ local module = ns.modules.Bags:NewPart({
     bankSnapshotLayout = {}, -- data: where the window was left
 })
 module.added = "2.0.0"
+module.keys = { { binding = BINDING, name = L.BANKSNAPSHOT_BINDING } }
 module.notice = {
     { text = L.BANKSNAPSHOT_NOTICE, description = L.BANKSNAPSHOT_NOTICE_DESC },
     ns.Gamepad.LimitedNotice(), -- a plain button and window the controller's cursor may not reach

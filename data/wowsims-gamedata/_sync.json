@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 1273,
+ "file_count": 1275,
  "files": {
   ".gitattributes": {
    "bytes": 478,
@@ -31,12 +31,12 @@
    "sha256": "e09326d9509ee819bb6e857d67098cd3217ee0f66902d76d451d2a004bc448b9"
   },
   "hotfix-pushes.txt": {
-   "bytes": 82502,
-   "sha256": "91b82249ac6f2979e322f7956c9fcc8eca17a58d680a2832cd0013d8c4797758"
+   "bytes": 82271,
+   "sha256": "3613ba2696d9c2f557fffa9973b9c94b0ed8d33dbb164904f5e153466608a08f"
   },
   "items/items.txt": {
-   "bytes": 5528411,
-   "sha256": "df77442ac5c447daddf356b591c741b1d45e64a7edd1461b43cec0e5d06d8f83"
+   "bytes": 5528392,
+   "sha256": "f01ba429c6cc2f8c20b7d5a0d26cb6aa2e0c329c14ddae446c4123c9643a3e89"
   },
   "patches/1.60.1.70009/hotfix-16781678/CHANGES.md": {
    "bytes": 459,
@@ -4750,6 +4750,14 @@
    "bytes": 5161,
    "sha256": "a885fe3a19c9f77362711cd752a653d9782026db5d8b15f198916c37c1577a54"
   },
+  "patches/1.60.1.71619/hotfix-113081+33/CHANGES.md": {
+   "bytes": 1493,
+   "sha256": "e383fbdc08e652e32eda1e0e69dbcead31177b74b819989430f8dc06a741ca9f"
+  },
+  "patches/1.60.1.71619/hotfix-113081+33/items-changed.diff": {
+   "bytes": 489,
+   "sha256": "d114c2937b58a15ec787c3ed062782e0a6011fd432bed35ee0c1e78e4a87e01d"
+  },
   "patches/1.60.1.71619/hotfix-115237+1/CHANGES.md": {
    "bytes": 440,
    "sha256": "9c1bbdf5e23851e1429186250da0b5ba5dc7b84c7af0e56694bba08ab40ad3c4"
@@ -4944,7 +4952,7 @@
   },
   "state.json": {
    "bytes": 202,
-   "sha256": "fef8218626d9be025049811c3068e5c180e1ad5581a4616c273d164f79bbe85e"
+   "sha256": "5bbaf3bf28a37a2d0e34d27b25f4a38dada82bc42863830a7f96ea9bb91dd93f"
   },
   "tables/AreaGroupMember.txt": {
    "bytes": 47708,
@@ -5095,12 +5103,12 @@
    "sha256": "79e01bb72f798237acbb3fd7896815eb8f7074ca622b19c93e8cbd9221e9a169"
   }
  },
- "last_changed_utc": "2026-12-23T15:58:44Z",
+ "last_changed_utc": "2026-12-24T15:54:17Z",
  "source": "https://github.com/wowsims/gamedata",
- "total_bytes": 34493210,
+ "total_bytes": 34494942,
  "upstream_commit": {
-  "date": "2026-12-23T02:32:05Z",
-  "message": "Hotfix: 1.60.1.71619 hotfix 113006, 113024, 113081, 113149, 113153 and 60 more (2026-12-23) (#613)",
-  "sha": "f88a7dd3d4ba76499be84172be27359454b1c7b7"
+  "date": "2026-12-24T00:42:59Z",
+  "message": "Hotfix: 1.60.1.71619 hotfix 113081, 113149, 113153, 113180, 113201 and 29 more (2026-12-24) (#614)",
+  "sha": "13a9fc1984d21827404cd1c3ed72beea23e9264d"
  }
 }

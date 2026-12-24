@@ -25,7 +25,9 @@ local function counted(what, result)
         return result
     end
 end
+local globals
 local ns, _, broken = T.Whole(function(env, stub)
+    globals = env
     env.CreateFrame = counted("CreateFrame", stub)
     env.hooksecurefunc = counted("hooksecurefunc", stub)
     env.C_Timer = { After = counted("C_Timer.After", stub), NewTimer = counted("C_Timer.NewTimer", stub),
@@ -130,9 +132,6 @@ for _, name in ipairs(ns.order or {}) do
         if group ~= nil and not QUICK[group] then
             problem("part %s's quickToggle %s isn't one of the Minimap Button's groups", tostring(part.key), tostring(group))
         end
-        if group ~= nil and part.dropdown then
-            problem("part %s has a quickToggle but a dropdown for a toggle: only a checkbox part is a switch", tostring(part.key))
-        end
     end
 
     local byKey = {}
@@ -155,7 +154,7 @@ for _, name in ipairs(ns.order or {}) do
         if not (text(option.description) or option.toggle) then
             problem("%s has no description", key)
         end
-        if default == nil and not option.cvar and not (option.toggle and option.choices) then
+        if default == nil and not option.cvar then
             problem("%s has no default", key)
         end
         if option.mixedText and not (text(option.mixedText) and option.choices and option.linked) then
@@ -634,4 +633,33 @@ do
         end
     end
     eq(table.concat(stuck, ", "), "", "modules: each that works without its parts has hasBaseFeature")
+end
+
+-- Every key in Bindings.xml has its row in Settings, once, under the name Key Bindings gives it.
+do
+    local declared = {}
+    for _, name in ipairs(ns.order) do
+        local module, own = ns.modules[name], {}
+        for _, owner in ipairs({ module, unpack(module.parts or {}) }) do
+            for _, entry in ipairs(rawget(owner, "keys") or {}) do
+                own[entry] = true -- once, joined to the module's or not
+            end
+        end
+        for entry in pairs(own) do
+            eq(declared[entry.binding], nil, "keys: " .. tostring(entry.binding) .. " has one row")
+            declared[entry.binding] = entry
+            eq(entry.name, rawget(globals, "BINDING_NAME_" .. entry.binding), "keys: " .. entry.binding .. "'s name")
+            eq(entry.available == nil or text(entry.needs), true, "keys: " .. entry.binding .. " says what it needs")
+        end
+    end
+    local file = assert(io.open("ForeverPlusPlus/Bindings.xml", "rb"))
+    local xml, count = file:read("*a"), 0
+    file:close()
+    for binding in xml:gmatch('<Binding%s[^>]-name="(CLICK [^"]+)"') do
+        count = count + 1
+        eq(declared[binding] ~= nil, true, "keys: Settings has a row for " .. binding)
+        declared[binding] = nil
+    end
+    eq(count >= 12, true, "keys: Bindings.xml's are found")
+    eq(next(declared), nil, "keys: none in Settings that Bindings.xml hasn't")
 end

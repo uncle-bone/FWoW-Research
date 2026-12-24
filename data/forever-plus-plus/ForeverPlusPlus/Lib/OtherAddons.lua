@@ -99,10 +99,11 @@ function OtherAddons.OnChanged(fn)
 end
 
 ---Tells the listeners that an addon's part or options changed. The Compatible Addons module's.
+---Through ns.Call: one listener's error mustn't keep the change from the rest.
 ---@param key string
 function OtherAddons.Changed(key)
     for _, fn in ipairs(listeners) do
-        fn(key)
+        ns.Call(fn, key)
     end
 end
 

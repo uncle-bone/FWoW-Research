@@ -19,8 +19,8 @@
    "sha256": "828360ff13db13a1e685353a1c9ee0ad12c483b1cd4c3bf828ef2ddd473f1a31"
   },
   ".github/workflows/update.yml": {
-   "bytes": 7055,
-   "sha256": "789d33276c78f2db0672f2eb30b52b40de0be64007f04bcc7a0879277ed39dda"
+   "bytes": 7462,
+   "sha256": "4760092fd59366a8a27f4674dcafddeea30b8bb8bcd8b13a896c1ba04d669e43"
   },
   ".gitignore": {
    "bytes": 207,
@@ -31,24 +31,24 @@
    "sha256": "fd90a2c1b896112fa6b9d7a6480a9f6b9630980485f6375a1fdd244c78003f8a"
   },
   "AGENTS.md": {
-   "bytes": 7536,
-   "sha256": "1e99cc587f229273ddf7c1690a733f3fd392e5b0dba406159480e45ed9aae175"
+   "bytes": 8098,
+   "sha256": "c7f9e22b6f10d45b08e0f4fcd5c88f0c0952d28ff7454663f7def6d75ef1243a"
   },
   "CHANGELOG.md": {
-   "bytes": 40242,
-   "sha256": "a25016d165ef6d86dd877f43fee6d8320ea6688b17b35f1ff6eea00155dd06ff"
+   "bytes": 43083,
+   "sha256": "6b8a08381ff001a3973615cdbed90f521a64ae4274c255fe941af27732b475dd"
   },
   "Data/Drops.lua": {
-   "bytes": 137958,
-   "sha256": "647a133f35ec04da4942eec2d1bf329e11276dd242c4d7e01e6638d60b7c5f33"
+   "bytes": 138969,
+   "sha256": "43745e95f9a26849eeb20ff8bbc2f0dfa019c6336ceb7479e07cd8f9c163db31"
   },
   "Data/Instances.lua": {
-   "bytes": 76082,
-   "sha256": "8990ad49fb9960ec870bb83f9ac47d5e33cfbf96cf340252d6dbc0f5f75e926e"
+   "bytes": 76407,
+   "sha256": "175ace655a105f040dbb06b3cc343418223b637a4a563102ef1c75d802dfc9ce"
   },
   "Data/Names.lua": {
-   "bytes": 86144,
-   "sha256": "52d17c22b8c47234305d82006dd0335dbdb45e319677e507ee648a53b5d4fee6"
+   "bytes": 86218,
+   "sha256": "17af83419d3a8c53ca5c9ccb1a37ab3b35ffeba9404ea456619947aaf10b0c71"
   },
   "Data/PvP.lua": {
    "bytes": 23356,
@@ -60,11 +60,11 @@
   },
   "LibForeverLoot.lua": {
    "bytes": 13712,
-   "sha256": "f90be5bc7aef1a9d351a22402e7271c1a502182f314138b618a45c456c80fb60"
+   "sha256": "57512f4378f955723fbe25d87a8cec4caa8bfcfeeb5afef85c2b3ddb15627fdd"
   },
   "LibForeverLoot.toc": {
    "bytes": 1394,
-   "sha256": "94ce80bd6a8c1a029ba6e7120b149d3888285cbf907cd36735e8c33219f0b013"
+   "sha256": "7c85fc2d032fe8997f8a47ee3d3c12d2c349bf3501faf23372618c54b0a74b6b"
   },
   "LibStub/LibStub.lua": {
    "bytes": 2196,
@@ -79,40 +79,40 @@
    "sha256": "2234ccaa03b968ed1a6f91b6c1963228adc578e0b9441239a19373e1e30bd8fb"
   },
   "README.md": {
-   "bytes": 13327,
-   "sha256": "00e38b539da92392413d43dcb6793d7180c1073a4c2cdde7ccb3c45f9acc8509"
+   "bytes": 13797,
+   "sha256": "9fe47433a889bb41b8860aa9a0c2f3e2d842f6c1807196e111d1427ff7d327fc"
   },
   "dataset/forever-loot.json": {
-   "bytes": 1181104,
-   "sha256": "f60218b13ad3128ae1ee5da57a38e80c34f775d157a7f2cd779908ca67e81167"
+   "bytes": 1186565,
+   "sha256": "35c9cf2f6361c1cbc1df3ea7cfd612d7c06b1b442f173ab5db5c15169ab293e8"
   },
   "lib.xml": {
    "bytes": 345,
    "sha256": "ea217a38984cb6429b9db2b563951f05ac44598792114c7380b6a32f280c660f"
   },
   "tests/run.lua": {
-   "bytes": 17084,
-   "sha256": "cb8bb95e8cfaae198a61243e377468f4c3d459d0de7a0b5cbc90442bf7d76832"
+   "bytes": 18189,
+   "sha256": "efc1a58125cfc6eaf8ed728c6b0788c714f93abed56f37e01bb8ff6145c4d11a"
   },
   "tools/bump.sh": {
    "bytes": 1771,
    "sha256": "37a818f33292919563d115ab72c922d96fc44059d7a1af674b0028319955d3da"
   },
   "tools/make_data.py": {
-   "bytes": 26499,
-   "sha256": "9d453bbb7f8785964881ee2f9ef3d50b4b0efff219946c43abf303b80e0249d3"
+   "bytes": 30386,
+   "sha256": "bbf9e12464555872efdcb604741e1cb5b18f7754e7eb3e173c7366933c7a166f"
   },
   "tools/make_logo.py": {
    "bytes": 20182,
    "sha256": "9785b190a77b9a12008afcfdcaa6ae688d9512cbf4fa6a3e6afdbabf640d13f5"
   }
  },
- "last_changed_utc": "2026-12-23T15:57:59Z",
+ "last_changed_utc": "2026-12-24T15:53:37Z",
  "source": "https://github.com/Danpiel/LibForeverLoot",
- "total_bytes": 1880149,
+ "total_bytes": 1896292,
  "upstream_commit": {
-  "date": "2026-12-23T11:53:01Z",
-  "message": "Data 2026.12.23.2",
-  "sha": "63ba2493e7ede2140051e8611732484ffb2a83e3"
+  "date": "2026-12-24T11:59:19Z",
+  "message": "Data 2026.12.24.2",
+  "sha": "173e8414a1ac1f0bf0aef68688d4f64866d36b0e"
  }
 }

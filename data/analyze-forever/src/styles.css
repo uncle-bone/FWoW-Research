@@ -50,6 +50,8 @@ code { background: #000; padding: 1px 5px; border-radius: 3px; }
 .spacer { flex: 1; }
 
 main { padding: 24px 32px; max-width: 1600px; margin: 0 auto; }
+.site-footer { padding: 8px 32px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+.ticks-changed { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 0; }
 
 button.primary { background: var(--gold); color: var(--on-gold); border: 0; padding: 10px 19px; font-weight: 600; }
 button.secondary { background: transparent; color: var(--text); border: 1px solid var(--control-line); padding: 9px 14px; }

@@ -60,8 +60,8 @@ pictures, from [WoWF Guides](https://wowfguides.com/), used with the author's pe
 ## Local replay art
 
 Class icons in `public/replay-assets/classes/` come from the installed WoW Forever 1.60.1.71542 client
-(file data IDs 625998–626008, 1260827, 4574311). The directory is ignored by Git; without it pucks keep
-their class colors and initials.
+(file data IDs 625998–626008, 1260827, 4574311). They belong to Blizzard
+Entertainment, Inc. When one is missing, its puck keeps its class color and initials.
 
 ## Hover cards
 

@@ -329,10 +329,6 @@ L.QUESTITEMBUTTON_TITLE = "Questgegenstand-Schaltfläche"
 L.QUESTITEMBUTTON_DESC = "Benutzt mit einer Taste den Gegenstand der Quest, der Ihr am nächsten seid, "
     .. "und zeigt auf einer Schaltfläche, welcher Gegenstand das ist."
 L.QUESTITEMBUTTON_BINDING = "Gegenstand der nächsten Quest benutzen" -- in Blizzard's Key Bindings
-L.QUESTITEMBUTTON_NO_KEY = "Noch keine Taste belegt." -- a gray row atop the module, with a button
--- [quotes: KEY_BINDINGS]
-L.QUESTITEMBUTTON_NO_KEY_DESC = "Der Gegenstand wird mit einer Taste benutzt, die Ihr in der "
-    .. "„Tastaturbelegung“ unter Forever++ wählt."
 L.QUESTITEMBUTTON_COMBAT = "Ein anderer Gegenstand wird nur außerhalb des Kampfes gewählt."
 L.QUESTITEMBUTTON_COMBAT_DESC = "Das Spiel lässt nur außerhalb des Kampfes ändern, was eine Taste tut. "
     .. "Im Kampf behalten Taste und Schaltfläche also ihren Gegenstand und wählen neu, sobald der "

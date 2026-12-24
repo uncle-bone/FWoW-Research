@@ -3001,6 +3001,7 @@ t[96082]={o="Bandage up 3 Wounded Soldiers for Brother Lowley."}
 t[96083]={o="Speak to Sister Rowland at the chapel in Farholde Keep."}
 t[96084]={o="Collect a sample of drinking water from the plains for Sister Rowland at the chapel in Farholde Keep."}
 t[96085]={o="Find whatever creature is causing the drinking water contamination and eliminate it. Then, return to Sister Rowland at the chapel in Farholde Keep."}
+t[96087]={o="Acquire Headmaster's Records from Darkmaster Gandling, Grain Shipment Orders from Baron Rivendare, and Dathrohan's Correspondence from Grand Crusader Saidan Dathrohan, and bring them to Pix Xizzix in Booty Bay."}
 t[96088]={o="Acquire Ysera's Tear from the Shade of Eranikus in the Sunken Temple, a Mark of Xavius from Varrox Bleakhoof in Blackmaw Hold, and Freya's Sigil from Nanaya in the Shaper's Terrace, and bring them to Pix Xizzix in Booty Bay."}
 t[96101]={o="Sit near Raan's Basic Campfire and wait until you receive the Boosted Rest buff."}
 t[96102]={o="Speak with Snang in Orgrimmar to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
@@ -8537,7 +8538,7 @@ t[6734]="viq"
 t[6735]="viq"
 t[6736]="viq"
 t[6737]="viq"
-t[6738]="iq"
+t[6738]="viq"
 t[6739]="viq"
 t[6740]="viq"
 t[6741]="viq"
@@ -9971,6 +9972,7 @@ t[257595]="vi"
 t[258415]="v"
 t[258463]="v"
 t[258466]="v"
+t[258572]="v"
 t[258878]="a"
 t[258880]="b"
 t[259585]="t"
@@ -11162,7 +11164,7 @@ t["10>70"]=556
 t["10>75"]=526
 t["10>76"]=289
 t["11>10"]=107
-t["11>13"]=142
+t["11>13"]=141
 t["11>17"]=301
 t["11>18"]=880
 t["11>20"]=800
@@ -11342,7 +11344,7 @@ t["25>72"]=382
 t["25>77"]=91
 t["25>79"]=384
 t["25>80"]=52
-t["26>27"]=84
+t["26>27"]=85
 t["26>28"]=176
 t["26>31"]=627
 t["26>32"]=675
@@ -11708,7 +11710,7 @@ t["559>53"]=117
 t["55>22"]=224
 t["55>23"]=217
 t["55>25"]=162
-t["55>29"]=311
+t["55>29"]=312
 t["55>30"]=309
 t["55>38"]=383
 t["55>40"]=222
@@ -12130,7 +12132,7 @@ t["3242>22"]=536
 t["3242>23"]=400
 t["3242>25"]=451
 t["3242>26"]=401
-t["3242>27"]=495
+t["3242>27"]=496
 t["3242>28"]=466
 t["3242>29"]=611
 t["3242>30"]=645
@@ -12214,7 +12216,7 @@ t["559>22"]=584
 t["559>23"]=448
 t["559>25"]=499
 t["559>26"]=449
-t["559>27"]=543
+t["559>27"]=544
 t["559>28"]=514
 t["559>29"]=659
 t["559>30"]=693

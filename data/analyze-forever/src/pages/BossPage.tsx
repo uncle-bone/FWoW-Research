@@ -16,6 +16,8 @@ export function BossPage({ code, encounterID }: { code: string; encounterID: num
   const [report, setReport] = useState<Report | null>(null);
   const [loaded, setLoaded] = useState<{ fight: Fight; data: FightData }[]>([]);
   const [progress, setProgress] = useState('Loading report…');
+  /** Why a pull could not be loaded, per fight id. The other pulls stay. */
+  const [failed, setFailed] = useState<Map<number, string>>(new Map());
   const [error, setError] = useState<string | null>(null);
   const [needLogin, setNeedLogin] = useState<string | null>(null);
   /** Counts refreshes: each one goes through the pulls again, and only new ones are downloaded. */
@@ -29,13 +31,25 @@ export function BossPage({ code, encounterID }: { code: string; encounterID: num
       setReport(r);
       const pulls = r.fights.filter((f) => f.encounterID === encounterID);
       const done: { fight: Fight; data: FightData }[] = [];
+      setFailed(new Map());
+      setNeedLogin(null);
       // One pull at a time: each is a full event download, and the table fills in as they land.
       for (const [i, fight] of pulls.entries()) {
         setProgress(`Loading pull ${i + 1} of ${pulls.length}…`);
-        const data = await getFight(r, fight);
-        if (!live) return;
-        done.push({ fight, data });
-        setLoaded([...done]);
+        try {
+          const data = await getFight(r, fight);
+          if (!live) return;
+          done.push({ fight, data });
+          setLoaded([...done]);
+        } catch (e) {
+          if (!live) return;
+          const reason = String((e as Error).message ?? e);
+          // Without a sign-in or allowance the remaining pulls would fail the same way.
+          const stop = e instanceof NotSignedIn;
+          if (stop) setNeedLogin(e.host);
+          setFailed((old) => new Map([...old, ...(stop ? pulls.slice(i) : [fight]).map((f) => [f.id, reason] as const)]));
+          if (stop) break;
+        }
       }
       setProgress('');
     })().catch((e) => {
@@ -54,6 +68,7 @@ export function BossPage({ code, encounterID }: { code: string; encounterID: num
   if (!report) return <><BackToFights code={code} /><Loading>{progress}</Loading></>;
   const pulls = report.fights.filter((f) => f.encounterID === encounterID);
   const bossName = pulls[0]?.name ?? 'Boss';
+  const reasons = [...new Set(failed.values())];
   const loadedIDs = new Set(loaded.map((p) => p.fight.id));
 
   return (
@@ -69,6 +84,12 @@ export function BossPage({ code, encounterID }: { code: string; encounterID: num
         </div>
         <RefreshPulls report={report} onReport={() => setRound((n) => n + 1)} />
       </div>
+      {failed.size > 0 && (
+        <div className="pulls-failed">
+          <LoadError message={`${failed.size} of ${pulls.length} pulls could not be loaded. ${reasons.join(' ')}`} signInTo={needLogin}
+            onRetry={() => { setNeedLogin(null); setRound((n) => n + 1); }} />
+        </div>
+      )}
       <section className="card table-card">
         <table className="players boss-mechanics">
           <thead>
@@ -92,7 +113,7 @@ export function BossPage({ code, encounterID }: { code: string; encounterID: num
                   <td className="mech-col">
                     <HoverInfo source={{ kind: 'spell', id: abilityID }} name={row.name}
                       subtitle={`${row.byPull.size} of ${pulls.length} pulls`}
-                      icon={icon && <img className="mechanic-icon" src={icon} alt="" />}
+                      icon={<img className="mechanic-icon" src={icon} alt="" />}
                       card={<MechanicCard row={row} report={report} pulls={pulls} />}>
                       <div className="mech-name">
                         {icon && <img className="mechanic-icon" src={icon} alt="" />}
@@ -105,7 +126,8 @@ export function BossPage({ code, encounterID }: { code: string; encounterID: num
                     const list = row.byPull.get(p.id);
                     return (
                       <td key={p.id} className={`pull-col ${p.kill ? 'kill' : ''}`}>
-                        {!loadedIDs.has(p.id) ? <span className="muted small">…</span>
+                        {failed.has(p.id) ? <span className="bad small" title={failed.get(p.id)}>Not loaded</span>
+                          : !loadedIDs.has(p.id) ? <span className="muted small">…</span>
                           : list?.map((h) => {
                             const actor = report.actors[h.playerID];
                             return (
@@ -121,7 +143,7 @@ export function BossPage({ code, encounterID }: { code: string; encounterID: num
                 </tr>
               );
             })}
-            {!rows.length && !progress && (
+            {!rows.length && !progress && !failed.size && (
               <tr><td colSpan={pulls.length + 1} className="muted">No enemy damage to players in these pulls.</td></tr>
             )}
           </tbody>

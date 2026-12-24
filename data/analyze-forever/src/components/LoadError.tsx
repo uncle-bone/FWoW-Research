@@ -2,8 +2,8 @@ import { useState } from 'react';
 import type { Host } from '../wcl/auth';
 import { getClientId, login } from '../wcl/auth';
 
-/** Why a page could not load, with a sign-in button when that is the reason. Sign-in returns to this page. */
-export function LoadError({ message, signInTo }: { message: string; signInTo?: Host | null }) {
+/** Why a page could not load, with a way on: sign-in when that is the reason (it returns to this page), or else another try. */
+export function LoadError({ message, signInTo, onRetry = () => location.reload() }: { message: string; signInTo?: Host | null; onRetry?: () => void }) {
   const [failed, setFailed] = useState<string | null>(null);
   return (
     <div className="error" role="alert">
@@ -13,6 +13,7 @@ export function LoadError({ message, signInTo }: { message: string; signInTo?: H
           Sign in with Warcraft Logs
         </button>
       )}
+      {!signInTo && <button className="secondary" onClick={onRetry}>Try again</button>}
     </div>
   );
 }

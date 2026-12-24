@@ -47,7 +47,10 @@ T.load("Modules/Character/Macros/Macros", ns)
 T.load("Modules/Character/Macros/Focus", ns)
 c.Login()
 local function selectMarker(value)
-    SlashCmdList.FOREVERPLUSPLUS("set Macros focusMark " .. value)
+    if value ~= "off" then
+        SlashCmdList.FOREVERPLUSPLUS("set Macros focusMarker " .. value)
+    end
+    SlashCmdList.FOREVERPLUSPLUS("set Macros focusMark " .. (value == "off" and "off" or "on"))
     c.wait(0)
 end
 
@@ -56,10 +59,10 @@ c.wait(0)
 T.eq(writes, 0, "enabling Smart Macros alone leaves Focus and Mark off")
 local macros = ns.modules.Macros
 local control = ns.PartControl(macros, "focusMark")
-T.eq(ns.Switch("Macros:focusMark"), nil, "no binary shortcut can guess a marker")
-control.Set("off")
+T.eq(ns.Switch("Macros:focusMark"), control, "a switch like any other part")
+control.Set(false)
 T.eq(macros.db.enabled, false, "Off cannot start a module")
-control.Set("8")
+control.Set(true)
 c.wait(0)
 T.eq(writes, 0, "wait for the player's macros")
 c.fire("PLAYER_ENTERING_WORLD")

@@ -2,8 +2,8 @@
 -- Auto Repair, Auto Sell Junk, Auto Release), to let something through (Skip Cinematics), to
 -- pick another action (Minimap Button, World Map's Zone Info), or to drag (Movable Windows), so
 -- each offers the same choices under the same names. And a key binding in short, for a label on a
--- small button (Short Keybinds), the key labels on Forever++'s own buttons styled as Keybind Text
--- and Text Style say (Label), and opening Key Bindings for a module's own key (OpenBindings).
+-- small button (Short Keybinds), and the key labels on Forever++'s own buttons styled as Keybind
+-- Text and Text Style say (Label). A module's own key in Key Bindings is Lib/Bindings.lua's.
 local _, ns = ...
 
 local type, concat, _G, ipairs, pairs, setmetatable = type, table.concat, _G, ipairs, pairs, setmetatable
@@ -215,16 +215,6 @@ function Keys.Label(label, height)
         ns.Fonts.OnGlobalChanged(styleLabels)
     end
     styleLabels()
-end
-
----Opens Blizzard's Key Bindings in Settings, for a notice's button on a module whose key is
----listed there (Bindings.xml, under Forever++). Does nothing on a client without it.
-function Keys.OpenBindings()
-    local settings = _G.Settings
-    if settings and settings.OpenToCategory and settings.KEYBINDINGS_CATEGORY_ID then
-        ns.Chat.QuietRefusals() -- opening Settings from an addon prints a harmless yellow line
-        settings.OpenToCategory(settings.KEYBINDINGS_CATEGORY_ID)
-    end
 end
 
 ---Moves an old "hold Shift" checkbox setting of `saved[module]` to a key setting: Shift while it

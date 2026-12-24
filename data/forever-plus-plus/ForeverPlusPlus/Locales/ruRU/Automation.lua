@@ -151,6 +151,8 @@ L.SMALLHELPERS_DESC = "Убирать оружие, покидать тело н
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "Отключение звуков существ"
 L.MUTECREATURES_DESC = "Отключить гул мотора механодолгонога, звук суккуба в покое или оба звука."
+L.MUTECREATURES_WHICH = "Отключаемые звуки"
+L.MUTECREATURES_WHICH_DESC = "Выберите, какой звук отключить, или оба."
 L.MUTECREATURES_MECHANOSTRIDER = "Мотор механодолгонога"
 L.MUTECREATURES_SUCCUBUS = "Суккуб в покое"
 L.MUTECREATURES_BOTH = "Оба звука"
@@ -427,11 +429,6 @@ L.FISHINGSOUND_MUSIC_DESC = "Насколько громко играет муз
 L.FISHINGKEY_TITLE = "Клавиша рыбалки"
 L.FISHINGKEY_DESC = "Назначьте переключатель режима в меню «Назначение клавиш» в разделе Forever++. Клавиша заброса действует только в режиме рыбалки."
 L.FISHINGKEY_BINDING = "Режим рыбалки" -- in Blizzard's Key Bindings, and the button's tooltip
-L.FISHINGKEY_TOGGLE = "Переключение режима (назначение)"
-L.FISHINGKEY_NO_KEY = "Клавиша еще не назначена." -- a gray row atop the module, with a button
-L.FISHINGKEY_NO_KEY_DESC = "Режим рыбалки включается и выключается клавишей, которую вы выберете в "
-    .. "меню «Назначение клавиш», в разделе Forever++, или кнопкой, которую выводит на экран "
-    .. "«Кнопка на экране»."
 L.FISHINGKEY_SAME_KEY = "Режиму рыбалки назначена клавиша заброса." -- a gray row atop the module, with a button
 L.FISHINGKEY_SAME_KEY_DESC = "Клавиша режима рыбалки в меню «Назначение клавиш» совпадает с "
     .. "выбранной здесь клавишей заброса и добычи, поэтому режим ее не трогает: иначе он занял бы "

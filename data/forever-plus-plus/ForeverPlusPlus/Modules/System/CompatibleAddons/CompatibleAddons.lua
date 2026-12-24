@@ -227,9 +227,10 @@ local function look()
 end
 
 -- On the next frame: a part hears it's turning off before the setting that says so is saved, and
--- a profile switch is over by then.
+-- a profile switch is over by then. A preset or Defaults is told: what stays on through one isn't
+-- turned on again, so it would keep what it read before.
 local function queue()
-    if ns.switching then
+    if ns.restarting then
         quiet = true
     end
     if queued then

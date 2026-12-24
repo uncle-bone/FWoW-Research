@@ -81,11 +81,22 @@ eq(#drawn, 1, "once a frame: a queued draw is dropped while the module is off")
 
 -- Multiple marks on the same bag addon share a single view of its pooled buttons per redraw.
 local watches, scans, reads = {}, 0, 0
+-- What the profiler is timing now, by the key it charges, and what it timed the last walk under.
+local timing, walkedUnder = nil, nil
+core.Profiler.SHARED = "shared"
+core.Profiler.Wrap = function(key, fn)
+    return function(...)
+        local outer = timing
+        timing = key
+        fn(...)
+        timing = outer
+    end
+end
 local slot = 1
 core.BagAddons = {
     Watch = function(part, fn) watches[fn] = part end,
     EachButton = function(visit)
-        scans = scans + 1
+        scans, walkedUnder = scans + 1, timing
         visit({ icon = "bag" }, 0, slot, false)
         visit({ icon = "bank" }, 6, 1, true)
     end,
@@ -113,6 +124,7 @@ notify()
 notify()
 nextFrame()
 eq(scans, 1, "bag addon: one enumeration for two marks and repeated view notifications")
+eq(walkedUnder, "shared", "bag addon: the profiler times the walk two marks share")
 eq(reads, 2, "bag addon: one link lookup per visible button, including an empty slot")
 eq(a.bag, "item:1", "bag addon: first mark sees the item")
 eq(b.bag, "item:1", "bag addon: second mark sees the item")

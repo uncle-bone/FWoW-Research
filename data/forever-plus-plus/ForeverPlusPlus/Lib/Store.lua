@@ -114,7 +114,9 @@ ns.Store = Store
 -- Version 47 turns every module's Chat Messages checkbox into its dropdown (the end of this file).
 -- Version 51 preserves active integrations on older All Modules Off profiles.
 -- Version 52 keeps Auto Screenshot on where 1.10.0's default had it on.
-Store.VERSION = 52
+-- Version 53 makes checkbox parts of Focus and Mark and Mute Creature Sounds, each with its dropdown
+-- under it.
+Store.VERSION = 53
 
 ---The id of the profile every `module.db` reads, or nil for Default. Lib/Profiles.lua sets it.
 ---@type string?

@@ -402,9 +402,6 @@ L.NAMEPLATEHIGHLIGHT_NOTICE_DESC = "遊戲在那裡不讓插件接觸它們，�
 L.TARGETMARKERS_TITLE = "目標標記"
 L.TARGETMARKERS_DESC = "用按鍵在滑鼠位置開啟一圈團隊圖示，指向其中一個即可標記你的目標或地面。戰鬥中也能使用。"
 L.TARGETMARKERS_BINDING = "標記圓環" -- in Blizzard's Key Bindings
-L.TARGETMARKERS_NO_KEY = "尚未設定按鍵。" -- a gray row atop the module, with a button
--- [quotes: KEY_BINDINGS]
-L.TARGETMARKERS_NO_KEY_DESC = "圓環會以你在「按鍵設定」中Forever++底下選擇的按鍵開啟。"
 L.TARGETMARKERS_MOUSEOVER = "標記滑鼠指向的目標"
 L.TARGETMARKERS_MOUSEOVER_DESC = "按下按鍵時若滑鼠指向某個單位，就選取它為目標，讓它成為被標記的對象。"
     .. "關閉時，圓環永遠標記你目前的目標。"

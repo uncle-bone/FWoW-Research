@@ -46,13 +46,16 @@ export default {
     }
     if (pathname !== '/api/report') return reply(404, 'Not found.');
     if (request.method !== 'POST') return reply(405, 'Use POST.');
+    const seen: { id?: string } = {};
     try {
-      const answer = await handleReport(request, env);
+      const answer = await handleReport(request, env, seen);
+      logReport(answer.status, seen.id);
       // In case the bot was never started. A report must not fail because of it.
       if (answer.ok) ctx.waitUntil(bot(env).catch(error => console.error('The Discord bot did not start', String(error))));
       return answer;
     } catch (error) {
       console.error('Report failed', error instanceof Error ? error.message : 'unknown error');
+      logReport(502, seen.id);
       return reply(502, 'The report could not be sent. Try again in a minute.');
     }
   },
@@ -78,7 +81,11 @@ async function handleAnswer(request: Request, env: Env) {
   return botAt(env, 'answer', text);
 }
 
-async function handleReport(request: Request, env: Env) {
+/** One line per report request. No text, names or addresses: only what became of it, and its number. */
+const logReport = (status: number, id?: string) =>
+  console.log(JSON.stringify({ event: 'report', outcome: status === 200 ? 'sent' : status === 502 ? 'failed' : 'refused', status, id }));
+
+async function handleReport(request: Request, env: Env, seen: { id?: string }) {
   if (!env.TURNSTILE_SECRET || !env.DISCORD_WEBHOOK_URL) return reply(503, 'Problem reports are not set up yet.');
   const ip = request.headers.get('CF-Connecting-IP') ?? '';
   if (!(await env.REPORT_LIMIT.limit({ key: ip })).success) return reply(429, 'Too many reports. Try again in a minute.');
@@ -95,6 +102,7 @@ async function handleReport(request: Request, env: Env) {
   const report = record(body.report);
   const id = field(report.id, 24), description = field(report.description, 3500);
   if (!/^AF-\d{8}-[A-Z0-9]{4}$/.test(id) || !description) return reply(400, 'The report is incomplete.');
+  seen.id = id;
   if (!(await isHuman(body.token, ip, env))) return reply(403, 'The CAPTCHA check failed. Try again.');
 
   const webhook = new URL(env.DISCORD_WEBHOOK_URL);

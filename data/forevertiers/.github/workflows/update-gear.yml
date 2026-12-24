@@ -94,17 +94,20 @@ jobs:
           python3 tools/sims/gear.py --merge gear-*.json
           n=$(jq '.errors | length' data/gear.json); b=$(jq '.builds | length' data/gear.json)
           echo "::notice::Sim gear: $b builds, $n errors (WoWSims ${{ needs.check.outputs.tag }})"
+      - name: Find where the new items' NPCs are (for the addon)
+        continue-on-error: true
+        run: python3 tools/addon/item_info.py
       - name: Commit
         run: |
           git config user.name "forever-tiers-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Another bot may have pushed meanwhile (even another gear run for the same sim version): start from the
           # newest main, put this run's gear.json on it and join the item names, so the push never conflicts.
-          cp data/gear.json /tmp/gear.json; cp data/items.json /tmp/items.json
+          cp data/gear.json /tmp/gear.json; cp data/items.json /tmp/items.json; cp data/item-info.json /tmp/item-info.json
           git fetch --quiet origin main && git reset --quiet --hard origin/main
-          cp /tmp/gear.json data/gear.json
+          cp /tmp/gear.json data/gear.json; cp /tmp/item-info.json data/item-info.json
           python3 -c "import json; a = json.load(open('/tmp/items.json')); b = json.load(open('data/items.json')); a.update(b); json.dump({k: a[k] for k in sorted(a, key=int)}, open('data/items.json', 'w'), ensure_ascii=False, separators=(',', ':'))"
-          git add data/gear.json data/items.json
+          git add data/gear.json data/items.json data/item-info.json
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -m "Sim gear: WoWSims Forever ${{ needs.check.outputs.tag }}"
           git push

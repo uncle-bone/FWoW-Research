@@ -86,6 +86,7 @@ Item = { CreateFromItemID = function(_, id)
 end }
 C_Timer = { After = function(t, f) f() end }
 TOOLTIP_CALLS = {}
+ALTS = 0
 TooltipDataProcessor = { AddTooltipPostCall = function(kind, f) TOOLTIP_CALLS[#TOOLTIP_CALLS + 1] = f end }
 Enum = { TooltipDataType = { Item = 0 } }
 GameTooltip = widget("GameTooltip")
@@ -122,7 +123,128 @@ LOCALIZED_CLASS_NAMES_MALE = { WARRIOR = "Warrior", PALADIN = "Paladin", HUNTER 
 function BreakUpLargeNumbers(n) return tostring(n) end
 SlashCmdList = {}
 function issecretvalue(v) return false end
+function InCombatLockdown() return false end
+function UIParent:GetWidth() return 1920 end
+Enum.UIMapType = { Zone = 3 }
+PINS = {}
+C_Map = {
+	GetAreaInfo = function(a) return "Area " .. a end,
+	GetMapChildrenInfo = function(root, kind, all)
+		local t = {}
+		for area in pairs(AREAS) do t[#t + 1] = { mapID = 1000 + area, name = "Area " .. area } end
+		return t
+	end,
+	CanSetUserWaypointOnMap = function() return true end,
+	SetUserWaypoint = function(p) PINS[#PINS + 1] = p end,
+}
+AREAS = {}
+UiMapPoint = { CreateFromCoordinates = function(m, x, y) return { m, x, y } end }
+C_SuperTrack = { SetSuperTrackedUserWaypoint = function() end }
+-- A fake of the parts of Polestar that Route.lua calls, with their real arguments and returns.
+function fakePolestar(o)
+	local P = { TABS = {}, CALLS = {}, NAV = {} }
+	local loaded = false
+	P.Codex = {
+		IsLoaded = function() return loaded end, Load = function() loaded = true; return true end,
+		Item = function(id) return o.items[id] end, Quest = function(id) return o.quests[id] end,
+		Each = function(kind, fn) for k, n in pairs(o.instances) do if fn(k, n) == false then return end end end,
+	}
+	P.Lookup = {
+		Guide = function(kind, id)
+			P.CALLS[#P.CALLS + 1] = kind .. ":" .. tostring(id)
+			if o.broken then error("changed") end
+			if kind == "item" and not (o.items[id] and o.items[id].sources[1]) then return nil, "nosource" end
+			if kind == "quest" and not o.quests[id] then return nil, "unknown" end
+			local gid = "lookup/" .. kind .. "/" .. tostring(id)
+			for _, t in ipairs(P.TABS) do if t.guideId == gid then return gid end end
+			if #P.TABS >= 6 then return nil, "tabs" end
+			P.TABS[#P.TABS + 1] = { guideId = gid }
+			return gid
+		end,
+		Subtitle = function(kind, id) return "Vendor · Darnassus" end,
+	}
+	P.Engine = { GetTabs = function() local t = {} for i, x in ipairs(P.TABS) do t[i] = x end return t, 1 end,
+		CloseTab = function(i, quiet) table.remove(P.TABS, i) end }
+	P.Nav = { API = { Navigate = function(owner, map, x, y, title) P.NAV[#P.NAV + 1] = { map, x, y, title }; return true end } }
+	return P
+end
 '''
+
+
+# Route.lua with and without Polestar and TomTom: where a click leads.
+ROUTES = r'''function(ns)
+	local D, R, n = ns.data, ns.Route, 0
+	local function eq(got, want, what)
+		n = n + 1
+		assert(got == want, what .. ": got " .. tostring(got) .. ", want " .. tostring(want))
+	end
+	local npc, quest, raid
+	for id, s in pairs(D.src) do
+		if s[1] == "npc" and D.npc[s[4]] and not npc then npc = id end
+		if s[1] == "quest" and D.quest[s[4]] and not quest then quest = id end
+	end
+	raid = next(D.raidItem)
+	assert(npc and quest and raid, "no sample items in the data")
+	local s = D.src[npc]
+	local at = D.npc[s[4]]
+	local qid = D.src[quest][4]
+	-- alone: the game's own map pin, or nothing
+	AREAS = { [at[1]] = true }
+	eq(R.Go(npc, "X"), "point", "npc alone")
+	eq(#PINS, 1, "pins"); eq(PINS[1][1], 1000 + at[1], "pin map"); eq(PINS[1][2], at[2] / 100, "pin x")
+	eq(R.Go(quest, "X"), nil, "quest alone"); eq(R.Go(raid, "X"), "point", "raid alone"); eq(#PINS, 2, "raid door pin")
+	LOADED[quest] = nil
+	local lv, ql = R.Level(quest)
+	eq(lv, nil, "quest level unknown"); eq(ql, D.quest[qid], "quest's own level")
+	LOADED[npc] = true
+	eq(R.Level(npc), 60, "level to wear it")
+	AREAS = {}
+	eq(R.Go(npc, "X"), nil, "npc on no zone map")
+	-- TomTom
+	AREAS = { [at[1]] = true }
+	local tom = 0
+	TomTom = { AddWaypoint = function(self, m, x, y, o) assert(self == TomTom and o.title); tom = tom + 1; return {} end }
+	eq(R.Go(npc, "X"), "point", "tomtom"); eq(tom, 1, "tomtom waypoints"); eq(#PINS, 2, "no pin with TomTom")
+	-- Polestar: a guide per item, one tab at a time, the player's own tabs left alone
+	local raidName
+	for _, r in ipairs(D.raids) do if r.id == D.raidItem[raid][1] then raidName = r.name end end
+	local P = fakePolestar({
+		items = { [quest] = { kind = "item", sources = { { type = "quest", quest = qid } } } },
+		quests = { [qid] = { minLevel = 41 } }, instances = { theraid = raidName, other = "Elsewhere" },
+	})
+	Polestar = P
+	P.TABS[1] = { guideId = "leveling" }
+	eq(R.Go(quest, "X"), "guide", "quest guide"); eq(P.TABS[2].guideId, "lookup/item/" .. quest, "tab")
+	eq(R.Level(quest), 41, "level that opens the quest")
+	eq(R.Go(raid, "X"), "raid", "raid door"); eq(#P.TABS, 2, "old tab replaced"); eq(P.TABS[2].guideId, "lookup/instance/theraid", "raid tab")
+	eq(R.Go(npc, "X"), "point", "npc through Polestar"); eq(#P.NAV, 1, "Polestar arrow"); eq(tom, 1, "TomTom not used")
+	for i = #P.TABS + 1, 6 do P.TABS[i] = { guideId = "g" .. i } end
+	eq(R.Go(quest, "X"), "guide", "full tabs: ours gives way"); eq(P.TABS[1].guideId, "leveling", "leveling tab kept"); eq(#P.TABS, 6, "tabs")
+	for i = 1, 6 do P.TABS[i] = { guideId = "g" .. i } end
+	eq(R.Go(quest, "X"), "tabs", "full tabs, none ours"); eq(#P.TABS, 6, "tabs untouched")
+	-- a guide the player already had open is never closed
+	P.TABS[1] = { guideId = "lookup/item/" .. quest }; P.TABS[6] = nil
+	eq(R.Go(quest, "X"), "guide", "already open"); eq(R.Go(raid, "X"), "raid", "then a raid"); eq(P.TABS[1].guideId, "lookup/item/" .. quest, "kept")
+	-- a Polestar that changed: no error, the waypoint still works
+	Polestar = fakePolestar({ items = {}, quests = {}, instances = {}, broken = true })
+	eq(R.Go(npc, "X"), "point", "broken Polestar"); eq(R.Go(quest, "X"), nil, "broken Polestar quest")
+	Polestar = {}
+	eq(R.Go(npc, "X"), "point", "empty Polestar"); eq(R.Subtitle(npc), nil, "no subtitle")
+	-- clicks in the window, through the addon's own handlers
+	Polestar = P
+	local row
+	for _, f in ipairs(FRAMES) do if rawget(f, "itemID") and rawget(f, "slotIndex") == nil and f:IsShown() then row = row or f end end
+	if not row then SlashCmdList.FOREVERTIERS(""); for _, f in ipairs(FRAMES) do if rawget(f, "itemID") and rawget(f, "slotIndex") == nil and f:IsShown() then row = row or f end end end
+	PRINTED = ""
+	EQUIPPED, BAGS = {}, {}
+	row._scripts.OnClick(row, "RightButton"); eq(PRINTED, "", "right click only shows")
+	row._scripts.OnClick(row, "LeftButton"); assert(PRINTED ~= "", "left click says nothing")
+	BAGS = { [row.itemID] = 1 }
+	local calls = #P.CALLS
+	row._scripts.OnClick(row, "LeftButton"); eq(#P.CALLS, calls, "an owned item is not guided")
+	Polestar, TomTom = nil, nil
+	return n
+end'''
 
 
 def run(addon, locale):
@@ -132,10 +254,10 @@ def run(addon, locale):
     before = set(lua.eval('(function() local t = {} for k in pairs(_G) do t[#t+1] = k end return t end)()').values())
     # reading an unknown global is an error from here on (catches typos and APIs the fake does not know)
     # (the SavedVariables table is nil on a first login, like in the game)
-    lua.execute('setmetatable(_G, { __index = function(_, k) if k == "ForeverTiersDB" then return nil end '
+    lua.execute('setmetatable(_G, { __index = function(_, k) if k == "ForeverTiersDB" or k == "Polestar" or k == "TomTom" then return nil end '
                 'error("unknown global: " .. tostring(k), 2) end })')
     ns = lua.eval('{}')
-    for f in ['Locale.lua', 'Data.lua', 'Core.lua']:
+    for f in ['Locale.lua', 'Data.lua', 'Route.lua', 'Core.lua']:
         chunk = lua.execute('return loadfile(...)', os.path.join(addon, f))
         if chunk is None:
             src = open(os.path.join(addon, f), encoding='utf-8').read()
@@ -207,8 +329,21 @@ def run(addon, locale):
 							rowsSeen = rowsSeen + 1
 							r._scripts.OnEnter(r)
 							SHIFT = true; LOADED[r.itemID] = true
-							r._scripts.OnClick(r)
+							r._scripts.OnClick(r, "LeftButton")
 							SHIFT = false
+							if rawget(r, "slotIndex") ~= false then -- open the side panel, look at its alternatives
+								r._scripts.OnClick(r, "RightButton")
+								local shown = 0
+								for _, a in ipairs(FRAMES) do
+									if rawget(a, "slotIndex") == false and a:IsShown() then
+										shown = shown + 1
+										a._scripts.OnEnter(a)
+										assert(a.itemID ~= r.itemID, "an item is its own alternative: " .. a.itemID)
+									end
+								end
+								assert(shown == math.min(#(r.alts or {}), 8), "alternatives shown " .. shown)
+								ALTS = ALTS + shown
+							end
 						end
 					end
 				end
@@ -247,14 +382,16 @@ def run(addon, locale):
 		ForeverTiers_OnCompartmentClick()
 		return n, rowsSeen, #TT_LINES, #LINKS, #PENDING
 	end''')(ns)
+    routes = lua.eval(ROUTES)(ns)
     after = set(lua.eval('(function() local t = {} for k in pairs(rawequal and _G or {}) do t[#t+1] = k end return t end)()').values())
-    extra = sorted(after - before - {'ForeverTiersDB', 'SLASH_FOREVERTIERS1', 'SLASH_FOREVERTIERS2',
+    extra = sorted(after - before - {'ForeverTiersDB', 'Polestar', 'TomTom', 'SLASH_FOREVERTIERS1', 'SLASH_FOREVERTIERS2',
                                      'ForeverTiers_OnCompartmentClick'})
     if extra:
         raise SystemExit(f'globals the addon should not create: {extra}')
     db = lua.eval('ForeverTiersDB')
     print(f'{locale}: {res[0]} builds, {res[1]} rows shown, {res[2]} tooltip lines, {res[3]} links, '
           f'{res[4]} item loads; saved chars: {len(list(db["chars"].keys()))}')
+    print(f'  {lua.eval("ALTS")} alternatives shown; {routes} route checks')
     sample = [x for x in lua.eval('TT_LINES').values() if 'Forever Tiers' in str(x)][:2]
     print('  tooltip sample:', sample)
 

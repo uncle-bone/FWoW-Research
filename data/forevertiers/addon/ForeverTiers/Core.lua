@@ -1,6 +1,7 @@
 -- Forever Tiers: shows, for the player's build, the gear and consumables the WoWSims sim picked (data in Data.lua,
 -- generated from the site's data/gear.json). A window (/ftiers) lists the pre-BiS, the best gear per raid, the BiS and the
--- consumables, slot by slot, with where each item drops and whether it is equipped; item tooltips say what it is for.
+-- consumables, slot by slot, with where each item drops, the level it takes and whether it is equipped. A click on an item
+-- points the way to it (Route.lua) and opens a side panel with its alternatives. Item tooltips say what an item is for.
 local ADDON, ns = ...
 local L, D = ns.L, ns.data
 
@@ -21,6 +22,7 @@ end
 
 local db, char, playerClass
 local frame, rows, tabs, buildButton, valueText, noteText, footText
+local panel, selected -- the side panel, and the row data it shows
 local tooltipIndex = {}
 local pending = {}
 
@@ -77,7 +79,7 @@ local function whereText(itemID)
 	end
 	local s = D.src[itemID]
 	if not s then
-		return ""
+		return ns.Route.Subtitle(itemID) or ""
 	end
 	local kind, name, zone = s[1], s[2], s[3]
 	if kind == "quest" then
@@ -93,6 +95,23 @@ local function whereText(itemID)
 		return name .. " · " .. zone
 	end
 	return name
+end
+
+-- "Lv 57 · Prince Tortheldrin · Dire Maul"
+local function levelText(itemID)
+	local level, questLevel = ns.Route.Level(itemID)
+	if questLevel then
+		return L.quest_level:format(questLevel)
+	end
+	return level and L.level:format(level) or nil
+end
+
+local function levelAndWhere(itemID)
+	local lv, where = levelText(itemID), whereText(itemID)
+	if lv and where ~= "" then
+		return lv .. " · " .. where
+	end
+	return lv or where
 end
 
 local function equippedIn(itemID)
@@ -234,11 +253,13 @@ end
 
 local function setTab(key)
 	char.tab = key
+	selected = nil
 	ns.Refresh()
 end
 
 local function setBuild(id)
 	char.build = id
+	selected = nil
 	indexBuild()
 	ns.Refresh()
 end
@@ -291,29 +312,200 @@ local function rowEnter(row)
 	end
 	GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
 	GameTooltip:SetItemByID(row.itemID)
-	if row.alts and #row.alts > 0 then
-		GameTooltip:AddLine(" ")
-		GameTooltip:AddLine(L.also, 1, 0.82, 0)
-		for _, c in ipairs(row.alts) do
-			local name, _, _, color = itemInfo(c[1])
-			GameTooltip:AddDoubleLine("|c" .. color .. name .. "|r", row.sign .. fmtGain(c[2]) .. " " .. row.unit, 1, 1, 1, 0.2, 1, 0.2)
-		end
-	end
+	GameTooltip:AddLine(" ")
+	GameTooltip:AddLine(L.go_hint, 0.7, 0.7, 0.7, true)
 	GameTooltip:Show()
 end
 
-local function rowClick(row)
-	if not row.itemID or not IsModifiedClick("CHATLINK") then
+-- Points the way to an item, unless the player already has it, and says in chat what happened.
+local function go(itemID)
+	local name = itemInfo(itemID)
+	if equippedIn(itemID) or owned(itemID) then
+		Print(L.went_owned:format(name))
 		return
 	end
-	local _, link = C_Item.GetItemInfo(row.itemID)
-	if link then
-		if ChatFrameUtil and ChatFrameUtil.InsertLink then
-			ChatFrameUtil.InsertLink(link)
-		elseif ChatEdit_InsertLink then
-			ChatEdit_InsertLink(link)
+	local how, what = ns.Route.Go(itemID, name)
+	if how == "guide" then
+		Print(L.went_guide:format(name))
+	elseif how == "raid" then
+		Print(L.went_raid:format(name, what))
+	elseif how == "point" then
+		Print(L.went_point:format(name, what))
+	elseif how == "tabs" then
+		Print(L.went_tabs)
+	else
+		local where = whereText(itemID)
+		Print(L.went_none:format(name, where ~= "" and where or L.unknown_src))
+	end
+end
+
+local function rowClick(row, button)
+	if not row.itemID then
+		return
+	end
+	if IsModifiedClick("CHATLINK") then
+		local _, link = C_Item.GetItemInfo(row.itemID)
+		if link then
+			if ChatFrameUtil and ChatFrameUtil.InsertLink then
+				ChatFrameUtil.InsertLink(link)
+			elseif ChatEdit_InsertLink then
+				ChatEdit_InsertLink(link)
+			end
+		end
+		return
+	end
+	if row.slotIndex ~= false then -- a row of the window; an alternative in the panel keeps the panel as it is
+		selected = { itemID = row.itemID, alts = row.alts, lower = row.lower, unit = row.unit, label = row.label }
+		ns.RefreshPanel()
+	end
+	if button ~= "RightButton" then
+		go(row.itemID)
+	end
+end
+
+local ALT_ROWS = 8
+
+-- A change against the item of the row: green when better, red when worse (tanks: less damage taken is better).
+local function fmtChange(gain, lower)
+	local better = gain >= 0
+	local plus = better
+	if lower then
+		plus = not better
+	end
+	return "|cff" .. (better and "33ff33" or "ff6666") .. (plus and "+" or "-") .. fmtGain(math.abs(gain)) .. "|r"
+end
+
+local function createPanel()
+	local ok, p = pcall(CreateFrame, "Frame", "ForeverTiersPanel", frame, "BackdropTemplate")
+	if not ok then
+		p = CreateFrame("Frame", "ForeverTiersPanel", frame)
+	end
+	if p.SetBackdrop then
+		p:SetBackdrop({
+			bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background-Dark",
+			edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+			tile = true, tileSize = 32, edgeSize = 16,
+			insets = { left = 4, right = 4, top = 4, bottom = 4 },
+		})
+	end
+	p:SetSize(330, 150 + ALT_ROWS * 34)
+	p:EnableMouse(true)
+	local close = CreateFrame("Button", nil, p, "UIPanelCloseButton")
+	close:SetPoint("TOPRIGHT", 0, 0)
+	close:SetScript("OnClick", function()
+		selected = nil
+		p:Hide()
+	end)
+	p.icon = p:CreateTexture(nil, "ARTWORK")
+	p.icon:SetSize(36, 36)
+	p.icon:SetPoint("TOPLEFT", 12, -12)
+	local function text(font, y, x)
+		local t = p:CreateFontString(nil, "OVERLAY", font)
+		t:SetPoint("TOPLEFT", x or 12, y)
+		t:SetWidth(x and 240 or 306)
+		t:SetJustifyH("LEFT")
+		return t
+	end
+	p.name = text("GameFontHighlight", -12, 56)
+	p.slot = text("GameFontDisableSmall", -34, 56)
+	p.level = text("GameFontNormalSmall", -56)
+	p.where = text("GameFontHighlightSmall", -72)
+	p.where:SetWordWrap(false)
+	p.go = CreateFrame("Button", nil, p, "UIPanelButtonTemplate")
+	p.go:SetSize(160, 22)
+	p.go:SetPoint("TOPLEFT", 10, -90)
+	p.go:SetText(L.go)
+	p.go:SetScript("OnClick", function()
+		if selected then
+			go(selected.itemID)
+		end
+	end)
+	p.title = text("GameFontNormalSmall", -122)
+	p.rows = {}
+	for i = 1, ALT_ROWS do
+		local r = CreateFrame("Button", nil, p)
+		r:SetSize(310, 32)
+		r:SetPoint("TOPLEFT", 10, -138 - (i - 1) * 34)
+		r:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+		r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+		r.slotIndex = false
+		r.icon = r:CreateTexture(nil, "ARTWORK")
+		r.icon:SetSize(24, 24)
+		r.icon:SetPoint("LEFT", 2, 0)
+		r.name = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		r.name:SetPoint("TOPLEFT", r.icon, "TOPRIGHT", 6, 0)
+		r.name:SetWidth(200)
+		r.name:SetJustifyH("LEFT")
+		r.name:SetWordWrap(false)
+		r.where = r:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+		r.where:SetPoint("TOPLEFT", r.name, "BOTTOMLEFT", 0, -1)
+		r.where:SetWidth(272)
+		r.where:SetJustifyH("LEFT")
+		r.where:SetWordWrap(false)
+		r.gain = r:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+		r.gain:SetPoint("TOPRIGHT", -4, -4)
+		r.gain:SetWidth(76)
+		r.gain:SetJustifyH("RIGHT")
+		r:SetScript("OnEnter", rowEnter)
+		r:SetScript("OnLeave", GameTooltip_Hide)
+		r:SetScript("OnClick", rowClick)
+		p.rows[i] = r
+	end
+	panel = p
+end
+
+-- Beside the window, on the side that has room.
+local function placePanel()
+	panel:ClearAllPoints()
+	local right = frame:GetRight()
+	if right and right + 334 > UIParent:GetWidth() then
+		panel:SetPoint("TOPRIGHT", frame, "TOPLEFT", -2, 0)
+	else
+		panel:SetPoint("TOPLEFT", frame, "TOPRIGHT", 2, 0)
+	end
+end
+
+function ns.RefreshPanel()
+	if not selected then
+		if panel then
+			panel:Hide()
+		end
+		return
+	end
+	if not panel then
+		createPanel()
+	end
+	local id = selected.itemID
+	local name, _, icon, color = itemInfo(id)
+	panel.icon:SetTexture(icon)
+	panel.name:SetText("|c" .. color .. name .. "|r")
+	panel.slot:SetText(selected.label or "")
+	local level, questLevel = ns.Route.Level(id)
+	if questLevel then
+		panel.level:SetText(L.from_level_q:format(questLevel))
+	else
+		panel.level:SetText(level and L.from_level:format(level) or L.no_level)
+	end
+	panel.where:SetText(whereText(id))
+	local alts = selected.alts or {}
+	panel.title:SetText(#alts > 0 and L.alts or L.no_alts)
+	for i, r in ipairs(panel.rows) do
+		local c = alts[i]
+		if c then
+			local n, _, ic, col = itemInfo(c[1])
+			r.itemID = c[1]
+			r.icon:SetTexture(ic)
+			r.name:SetText("|c" .. col .. n .. "|r")
+			r.where:SetText(levelAndWhere(c[1]))
+			r.gain:SetText(fmtChange(c[2], selected.lower) .. " " .. selected.unit)
+			r:Show()
+		else
+			r.itemID = nil
+			r:Hide()
 		end
 	end
+	placePanel()
+	panel:Show()
 end
 
 local function createRow(parent, i)
@@ -321,6 +513,7 @@ local function createRow(parent, i)
 	row:SetSize(520, ROW_H)
 	row:SetPoint("TOPLEFT", 16, -104 - (i - 1) * ROW_H)
 	row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	row.icon = row:CreateTexture(nil, "ARTWORK")
 	row.icon:SetSize(24, 24)
 	row.icon:SetPoint("LEFT", 2, 0)
@@ -328,6 +521,10 @@ local function createRow(parent, i)
 	row.slot:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 8, 1)
 	row.slot:SetWidth(110)
 	row.slot:SetJustifyH("LEFT")
+	row.more = row:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+	row.more:SetPoint("TOPLEFT", row.slot, "BOTTOMLEFT", 0, -1)
+	row.more:SetWidth(110)
+	row.more:SetJustifyH("LEFT")
 	row.name = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	row.name:SetPoint("TOPLEFT", row.icon, "TOPRIGHT", 120, 1)
 	row.name:SetWidth(270)
@@ -381,6 +578,7 @@ local function createFrame()
 	end
 	f:Hide()
 	f:SetScript("OnShow", function()
+		ns.Route.Load() -- Polestar's data, when it is there: quest levels and sources
 		ns.Refresh()
 	end)
 	tinsert(UISpecialFrames, "ForeverTiersFrame") -- Esc closes it
@@ -431,12 +629,15 @@ local function fillRow(row, slotIndex, itemID, label, status, alts, b)
 	row.itemID = itemID
 	row.alts = alts
 	row.unit = L.metric[b.role] or "DPS"
-	row.sign = b.lower and "-" or "+"
+	row.lower = b.lower
+	row.label = label or L.slots[slotIndex] or ""
 	local name, _, icon, color = itemInfo(itemID)
 	row.icon:SetTexture(icon)
-	row.slot:SetText(label or L.slots[slotIndex] or "")
+	row.slot:SetText(row.label)
+	local n = alts and #alts or 0
+	row.more:SetText(n == 0 and "" or n == 1 and L.n_alt1 or L.n_alts:format(n))
 	row.name:SetText("|c" .. color .. name .. "|r")
-	row.where:SetText(whereText(itemID))
+	row.where:SetText(levelAndWhere(itemID))
 	row.status:SetText(status or "")
 end
 
@@ -530,17 +731,12 @@ function ns.Refresh()
 				if isWorn then
 					worn = worn + 1
 				end
-				local alts
-				if part.up and part.up[i] then
-					alts = {}
-					for _, c in ipairs(part.up[i]) do
-						if c[1] ~= itemID then
-							alts[#alts + 1] = c
-						else
-							status = status .. "  |cff33ff33" .. (b.lower and "-" or "+") .. fmtGain(c[2]) .. "|r"
-						end
+				for _, c in ipairs(part.up and part.up[i] or {}) do
+					if c[1] == itemID then
+						status = status .. "  |cff33ff33" .. (b.lower and "-" or "+") .. fmtGain(c[2]) .. "|r"
 					end
 				end
+				local alts = part.alts and part.alts[i] -- against this item, the rest of the gear unchanged
 				fillRow(rows[i], i, itemID, nil, status, alts, b)
 			end
 		end
@@ -548,6 +744,7 @@ function ns.Refresh()
 	end
 	local date = (D.generated or ""):sub(1, 10)
 	footText:SetText(L.footer:format(D.sim or "?", date))
+	ns.RefreshPanel()
 end
 
 function ns.Toggle()

@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 752,
+ "file_count": 781,
  "files": {
   ".claude/launch.json": {
    "bytes": 147,
@@ -23,28 +23,28 @@
    "sha256": "26ba50a8d3ff5d8621e2b51f64fab29ef9b4f923740114be4493f15b39d090fa"
   },
   ".gitignore": {
-   "bytes": 93,
-   "sha256": "854ae2cf5d5cb208418a06da0ff635b39ee4d0c0c9907446044c9f1b1de82940"
+   "bytes": 71,
+   "sha256": "baeeaf7cec3362838629087a37d86a366f1b85fc46d30889241819d8c7e02963"
   },
   ".nvmrc": {
    "bytes": 8,
    "sha256": "2722b61f414f07f08be7f1f1316012813818f26f1c40d6a24a748686cec7d2ff"
   },
   "AGENTS.md": {
-   "bytes": 629,
-   "sha256": "53ba399d1bba26095f9054cb9c6941cf8440b38854f5531d9d7f24a53df6cd95"
+   "bytes": 681,
+   "sha256": "29ab7946f7ad17628e98147a91d5f809a80d98ef1be770cb2482f4909d5fa9c3"
   },
   "README.md": {
-   "bytes": 9391,
-   "sha256": "e46532102b0497d4438d3520c1892baeb46a95d45031d34b027e1550c8659edc"
+   "bytes": 9674,
+   "sha256": "1f3e3a8f4626c01695a132f41bf2877c943d6abf6333d8b1237ce3005552684a"
   },
   "docs/DECISIONS.md": {
-   "bytes": 7063,
-   "sha256": "97d5e7e671be3d913fe4bf180d50353af3b578bdeb7459ad04adf92596213d45"
+   "bytes": 8517,
+   "sha256": "8aa9cf58f3da5824588c02f563fba4e6d7a5ce50abdc19f3e7deed83ea4cad8e"
   },
   "docs/NON_FUNCTIONAL_REQUIREMENTS.md": {
-   "bytes": 21176,
-   "sha256": "6469bb90d86f4136fe4bd067f02e724c6d94e8095331ef89d10dab72de24f329"
+   "bytes": 22773,
+   "sha256": "9655fcff80ae2d6e0aa28e7ee1df2c08b9aebbca4c47a5de412561817c2106e2"
   },
   "docs/THIRD_PARTY.md": {
    "bytes": 9194,
@@ -67,8 +67,16 @@
    "sha256": "595edfc9b5aeb9fdc7199bdf77280ef9e5bd48033ec6546817a90bb4bff3466a"
   },
   "docs/replay.md": {
-   "bytes": 8551,
-   "sha256": "0d33e500d206b28e17a387b7936be686e6813bb709fcc54d8a9b24ee3d58349d"
+   "bytes": 8573,
+   "sha256": "2acea4c173d493486c5f52d4d8542dabf87d2033069a84e885a34e673f939ca9"
+  },
+  "docs/seasonal-looks.png": {
+   "bytes": 556069,
+   "sha256": "2b199e34bbdd00c9da7e1c3c5715de0c73408e43afc04c81352b839aca43f10a"
+  },
+  "docs/seasonal.md": {
+   "bytes": 3761,
+   "sha256": "be6bbd1d1d54cc775f7c68571fe8ba6422919f3a6b2b86ba6b56354dcf2bc81d"
   },
   "index.html": {
    "bytes": 604,
@@ -76,15 +84,15 @@
   },
   "package-lock.json": {
    "bytes": 119681,
-   "sha256": "1f5ea6d69780a069164223c7a5bf4a04d962129b797c72ea017a4879bb51d6de"
+   "sha256": "d9403280865a3e37cb32d244730048339c0911d64f378f3465dc53b467a6b456"
   },
   "package.json": {
-   "bytes": 1119,
-   "sha256": "f688130d2b6bb8324b7dcd6b091885b4b548c0a445201559350c0c2d0ae45dc7"
+   "bytes": 1247,
+   "sha256": "46eff2f6608eb191e79ef24160495c069542b30dd57988fe98e9b278fa14e97a"
   },
   "public/_headers": {
-   "bytes": 138,
-   "sha256": "15ef738bc2577528b8893cf75a3761f66525e786a28e13344de8dd14d14457bf"
+   "bytes": 523,
+   "sha256": "455032660a39c5522f0335f968cad882d9358aaa45ae197244ea7b464bb800a9"
   },
   "public/favicon-16.png": {
    "bytes": 394,
@@ -101,6 +109,42 @@
   "public/favicon.svg": {
    "bytes": 491,
    "sha256": "93dd1cdba886b295e4afc0f2b5d3c3484648a6d3660cdc96ae4f7cfd0ae2bc5e"
+  },
+  "public/replay-assets/classes/classicon_druid.png": {
+   "bytes": 5168,
+   "sha256": "df546eecca007eb3bcddc9b8080ad22ac98980fdd696ede5082c57899b6706a1"
+  },
+  "public/replay-assets/classes/classicon_hunter.png": {
+   "bytes": 3679,
+   "sha256": "88300dc7fd1855b521150dac4e11381c8f43df779c9053f68cebd93772438d81"
+  },
+  "public/replay-assets/classes/classicon_mage.png": {
+   "bytes": 4888,
+   "sha256": "6f06ca97c8f8f9442fd1e8ad9d3fe2bbdeb4fbb880d7af5ba07198689c60cd6c"
+  },
+  "public/replay-assets/classes/classicon_paladin.png": {
+   "bytes": 5290,
+   "sha256": "e9fd06d5304f0eee08f6fc6fbbe5c3ac04f0a14b55d7437ebf32fe4b40e8db88"
+  },
+  "public/replay-assets/classes/classicon_priest.png": {
+   "bytes": 4457,
+   "sha256": "6c423c61e0c30d734172dbb3678afde37040a6336fb33d8f5bc8116c4037ea5e"
+  },
+  "public/replay-assets/classes/classicon_rogue.png": {
+   "bytes": 4934,
+   "sha256": "d459904b7bec448bd307cd519c46ff26bf7b077e18a96063f26ac17592d8875b"
+  },
+  "public/replay-assets/classes/classicon_shaman.png": {
+   "bytes": 4897,
+   "sha256": "04b219b9b38126d749404d98634ebc6856bca6ee7511cd905632337d1e7995db"
+  },
+  "public/replay-assets/classes/classicon_warlock.png": {
+   "bytes": 6029,
+   "sha256": "3829f579efc3a64429d8a4aebf63674acf07a8e5bdfc4d08d65a3ea34be3ad6c"
+  },
+  "public/replay-assets/classes/classicon_warrior.png": {
+   "bytes": 4494,
+   "sha256": "f9a7e8add61c449f10040a00f3c85be471bf120ae4a37e6be9c8aca93c78ee8d"
   },
   "public/wowf/3d/amethrax/amethrax.json": {
    "bytes": 84824,
@@ -2646,9 +2690,17 @@
    "bytes": 743,
    "sha256": "a2b11bfc5f499a8520b7286b5f1775028a2e4775023503374e0adee868c152c2"
   },
+  "scripts/check-secrets.mjs": {
+   "bytes": 1392,
+   "sha256": "07788563dec0b3f6bfebe5a21c10c2770618a8f92f6ca11bb4ad367f2fd497e0"
+  },
   "scripts/check.mjs": {
-   "bytes": 1968,
-   "sha256": "847358ae1194dd8a8103d4aeb07dd5b2dad5b0d4f94b2b74fd86dad8ba838148"
+   "bytes": 2128,
+   "sha256": "3149fccf81548b05e2c9fb498dc5419ab4dd3465930ac02e27d8e6d75f5ec08e"
+  },
+  "scripts/save-test-log.mjs": {
+   "bytes": 3234,
+   "sha256": "d90d0a70207bb9e62ff90d59c9463f9c6aa2dc67253d2494a52ea6ee0601db02"
   },
   "scripts/secret-scan-excludes.txt": {
    "bytes": 153,
@@ -2687,8 +2739,8 @@
    "sha256": "64cf917cdfcdd9c5a6fb75e7c0ba6e6bf2dd95e3b86c87ed3dab539de4ce0456"
   },
   "src/App.tsx": {
-   "bytes": 3446,
-   "sha256": "726d0db898e77f18b2c077519579316b180682a5fe545229b5e617fb68ecd7e0"
+   "bytes": 4426,
+   "sha256": "863aa4ddddabda0530f5e6432f8c30e1109ad9bb07cfc036ac0baa7240f02ba3"
   },
   "src/analysis/adds.ts": {
    "bytes": 7556,
@@ -2723,8 +2775,8 @@
    "sha256": "52f68e73a178e384c74f857be22935e883a93728facbf2e25b7af73b008a5a1f"
   },
   "src/analysis/overview.ts": {
-   "bytes": 7232,
-   "sha256": "305e62cc9ee0dc4b3fee404aa4620d09f99e2f7fafa80fcf11c56136a4073b7d"
+   "bytes": 6795,
+   "sha256": "8972d1e79eb6255b85c79874be3122ebbeb7234ee0dedf1a5cf560db7e816c99"
   },
   "src/analysis/preparation.ts": {
    "bytes": 33490,
@@ -2779,40 +2831,40 @@
    "sha256": "bc65b80563a7ad0b2c1ebf1dd530f04687b04e97ed72c7603b5cb5099c2b23f9"
   },
   "src/components/LoadError.tsx": {
-   "bytes": 716,
-   "sha256": "bb3a986f85e78709a46e7f81935ecdd7ac6619615cce3e938bea0cf2ee6df155"
+   "bytes": 879,
+   "sha256": "0b58e4120fa4290ba56b2c60c737eb4d5191f19d8a14708c885274699f3821f5"
   },
   "src/components/Loading.tsx": {
    "bytes": 252,
    "sha256": "2b8c84b1369f9308fc3d81012a6832f516d45df2fbec6e21bb6a6c407d19aecb"
   },
   "src/components/Overview.tsx": {
-   "bytes": 10574,
-   "sha256": "eb6ba6dc0de543aabfebc0a469e697aaae5c2f8466509a4bd333b037455e737a"
+   "bytes": 11005,
+   "sha256": "80a174fcd34d2631dba640358486756fa0c75ed993bc53e15f72546dd50c185e"
   },
   "src/components/Preparation.tsx": {
-   "bytes": 25996,
-   "sha256": "2c4feff160e971653a7359c240ba6bc08553e93f1d7317a729077f2daa422e72"
+   "bytes": 25966,
+   "sha256": "f0d28b94aa08073ac48621cbb14451411edc3eb9330b1d27e509c02a6571089b"
   },
   "src/components/RefreshPulls.tsx": {
    "bytes": 1806,
    "sha256": "a6d7d7ecf4901e161a5b7483991a6aa9df6b583c8b97280482186b986b70c8e2"
   },
   "src/components/Replay.tsx": {
-   "bytes": 34314,
-   "sha256": "be1e382e8ce199e73b3439e2761466d5e7ba6819e2416fc4dbe56ab3c0996af5"
+   "bytes": 34364,
+   "sha256": "31d0bf3874294cc5fb0c99e39ea898c1164750da229401107e8818082cd196b7"
   },
   "src/components/ReplayStage.tsx": {
    "bytes": 12170,
    "sha256": "2f859b9f67a71a011f49510847fe5e5818643e05db6068619c304462645fca93"
   },
   "src/components/ReportProblem.tsx": {
-   "bytes": 9152,
-   "sha256": "6f66b47d06b09a709b18a6ae92e00c9321d5be3f3d62702bfa03ad0a1d8f7b6a"
+   "bytes": 9184,
+   "sha256": "f20c933b4e7f22ba1610ca0f4e4a00a2e2e3f9eefa6b23170186b8a46c70b8d2"
   },
   "src/components/RotationCompare.tsx": {
-   "bytes": 4834,
-   "sha256": "09d6b07994ce121bce38628d24d4e675c55e1b9aa74dcf5a869f0d541844eab2"
+   "bytes": 4824,
+   "sha256": "786ab7702b63dd9ee04b58a98031a8c024ec6ff27e586e5a16d68caf7c0d8ce4"
   },
   "src/components/TicketStatus.tsx": {
    "bytes": 2861,
@@ -2825,6 +2877,10 @@
   "src/components/info-card.css": {
    "bytes": 2031,
    "sha256": "288a7e0e1c98dbd840f2afd78b15cfa2842d88d5d4c0e8070a50932eb265c010"
+  },
+  "src/components/tickedAbilities.ts": {
+   "bytes": 1038,
+   "sha256": "f51a24e61ca559749af974f1aa0938e4f0bb77c41747675f4809bf46239133e0"
   },
   "src/components/useHoverCard.ts": {
    "bytes": 2171,
@@ -2843,16 +2899,16 @@
    "sha256": "46c317f5f7b064ca55f57571133010b81c70255d3fcedd05471535ca4af41924"
   },
   "src/pages/BossPage.tsx": {
-   "bytes": 7893,
-   "sha256": "25c2426168c8401ce16efbd93ea9eab3ecda3056ce87580691980b922f38d091"
+   "bytes": 9072,
+   "sha256": "1202134b5235ac92ab318ff36d516c3c50ac8b707a18afa5f72ade0cf4489f44"
   },
   "src/pages/FightPage.tsx": {
-   "bytes": 5381,
-   "sha256": "eb0c7d266c0dd2eb73b5e1950c23c03730036002690aefb424f02931afff1298"
+   "bytes": 5588,
+   "sha256": "43b128900c71ac5c0878cc6f22842a8d948f54ee33b2e62e3696a93081dd7e0a"
   },
   "src/pages/Home.tsx": {
-   "bytes": 4564,
-   "sha256": "14074867854238b883fcfa27dc989365356f13251dcc42b82f286e531dcc67a8"
+   "bytes": 4669,
+   "sha256": "bbb9a8e9e5e2f8915486c1eb8b171f5772db21c9bfc41db1e7714ae85c4a8fa6"
   },
   "src/pages/ReportPage.tsx": {
    "bytes": 5306,
@@ -2894,21 +2950,65 @@
    "bytes": 26968,
    "sha256": "fcccd66e27130343277f5a879a7af8e5e6268186657ca794939a72c342081d1b"
   },
+  "src/seasonal/Overlay.tsx": {
+   "bytes": 5882,
+   "sha256": "4286c71674831818d58f7b2a77f5a058982b35e93b34da518d52681dd191b7e4"
+  },
+  "src/seasonal/accents.css": {
+   "bytes": 3694,
+   "sha256": "6532611a58fcf9db57f9517f4da114e35cd0f9b3ac80946058ab866a61f36ca9"
+  },
+  "src/seasonal/autumn.tsx": {
+   "bytes": 8944,
+   "sha256": "325cf068c84de6fcf58f198b897fa451399fd95457d155beb0c93aa3518b4956"
+  },
+  "src/seasonal/calendar.ts": {
+   "bytes": 4856,
+   "sha256": "b9abb733800e02454bbfd6abfc3e1ced93a61a7dfdf5cd16d1799953aa5759da"
+  },
+  "src/seasonal/christmas.tsx": {
+   "bytes": 4298,
+   "sha256": "e884d69cc44bf28fb18b35395d38202ee4a4591e21ec8d17e122f54d5ac8ed99"
+  },
+  "src/seasonal/looks.ts": {
+   "bytes": 866,
+   "sha256": "0aec69482be38cbd031f23f59efc171f09c9fe12a080c26e4647d0a976360b57"
+  },
+  "src/seasonal/parts.tsx": {
+   "bytes": 7823,
+   "sha256": "09097295278271572c95959ddb736599125498d930e8d19181b73b6c8df7d4be"
+  },
+  "src/seasonal/spring.tsx": {
+   "bytes": 12150,
+   "sha256": "79b0acbf0610371d152ddbe205d5a29b14078b41c2b5a97db1d7a40be95ea24d"
+  },
+  "src/seasonal/summer.tsx": {
+   "bytes": 4744,
+   "sha256": "8818209254fa2cb039e3a11f85f85b29fa9f13d88b8282227fc54100318e7b4f"
+  },
+  "src/seasonal/useSeason.ts": {
+   "bytes": 1460,
+   "sha256": "bb1548a82816e925d6af6400090091a074726bf422c52aa9ee5a4e077f452452"
+  },
+  "src/seasonal/winter.tsx": {
+   "bytes": 6352,
+   "sha256": "a2bf72cc747e982c2304cdd51e963638946fa6709977fa3b701faeb7128b86ad"
+  },
   "src/styles.css": {
-   "bytes": 22551,
-   "sha256": "8e75a154c472175781e01eefd77517fe47af3fa40b542ff02db06a7f0a2a0a51"
+   "bytes": 22765,
+   "sha256": "ba12ae83ac1e6db6016b8138e191668c6d9fe3e2b276c391e82ff1c2c72429cb"
   },
   "src/types.ts": {
-   "bytes": 2667,
-   "sha256": "e1fb87136521dd77e1bc0a40d003073ace83b59503c31edbb792030dfbb9cc18"
+   "bytes": 2766,
+   "sha256": "356dd3dd867355b5042296ad653d8a21ccf23b9346e440f75bea22f0943874f2"
   },
   "src/wcl/api.ts": {
-   "bytes": 20798,
-   "sha256": "0e39392ee917c22f18d4ef5d3cc51d66d7b812f21416a11a089515a585fa3c52"
+   "bytes": 22807,
+   "sha256": "206ab2cd6e1e56b4729ab376d803a5a6455f64363c827c2e514666fce73e2994"
   },
   "src/wcl/auth.ts": {
-   "bytes": 4496,
-   "sha256": "9525a6121aeeebd061c2d9093dc245c46672a2e318764e1a6e33beea4d2b97ed"
+   "bytes": 4701,
+   "sha256": "8bf411519cbf99ddba9f656631411c458813fabd835c4730a7bdf72b0c2b1c9b"
   },
   "src/wcl/marks.ts": {
    "bytes": 2424,
@@ -2923,12 +3023,20 @@
    "sha256": "5abe08a4ae2e1ea41da16549d215252cabf85512db80603343780c6791162cb0"
   },
   "test/bot.test.mjs": {
-   "bytes": 21977,
-   "sha256": "f956a40f7d5d6508625e2c296d6a4e62b6f72dac45f298ed08c5a1684d3ec05c"
+   "bytes": 22150,
+   "sha256": "aedd225cd8b2a90c9ed9df55812b03106e3adb0de38f19c175a3be68c659427c"
   },
   "test/game-version.test.mjs": {
    "bytes": 2421,
    "sha256": "256528498501c0f2c7f68aed34fb8c9ecae47ed79a9c126b9f8facb70cd10721"
+  },
+  "test/logs/WPFcAJyz1GRa24n6-52.json.gz": {
+   "bytes": 207208,
+   "sha256": "0497ffda3809b801ef4d8be770ccffe20ccc58bdba0c7cdfb45720dd81f141d8"
+  },
+  "test/logs/mW4YDFdZvRC9jKhP-7.json.gz": {
+   "bytes": 76156,
+   "sha256": "88d2f99f2e01f5e16606780d3c7c16481bdaab3058c2ce2ef0cd6652428d876a"
   },
   "test/pull-list.test.mjs": {
    "bytes": 1150,
@@ -2949,6 +3057,14 @@
   "test/rotation.test.mjs": {
    "bytes": 4073,
    "sha256": "fe3f77689d831f3365e8ac7d6bd122427e9caf29b52fa349d11d7fa251ff0a2c"
+  },
+  "test/saved-logs.test.mjs": {
+   "bytes": 10059,
+   "sha256": "ed8e111f37efe661fe069b41579b7a898a66ff47d772f8f38a7d0a2576bd0915"
+  },
+  "test/seasonal.test.mjs": {
+   "bytes": 2827,
+   "sha256": "c996953923c52349cdeec20c1a51c6a2bc91b003ee7e55c3905fdf133037b0a5"
   },
   "test/worker.test.mjs": {
    "bytes": 8005,
@@ -2983,8 +3099,8 @@
    "sha256": "f084c61b2ffd8aad396ae7bfa9e0871af1ce1fc2fa147e2bfbc6f972a1be276c"
   },
   "worker/index.ts": {
-   "bytes": 8245,
-   "sha256": "2d00c034a5689ae9ab20259f72fc8912d95848ef3b0def867a6feebeb484d259"
+   "bytes": 8695,
+   "sha256": "bb3fe32ab39d56fb42f22f4363e5af0d076e841e9ab68ed3779a424dec6eab36"
   },
   "worker/runs.ts": {
    "bytes": 10992,
@@ -3003,20 +3119,20 @@
    "sha256": "9f49ee8adba4face818315ddc1a37c044aa150bdcea2bd05356c9a6ef1975456"
   },
   "worker/wcl.ts": {
-   "bytes": 5308,
-   "sha256": "edc46fcd2be5317da6459d5784fcc3263d2e7862382fe8cf2c80e126a69fbb40"
+   "bytes": 5338,
+   "sha256": "b80085355b9738214df97af66c2745bdd7b97efea7829c0b548af8c50819376f"
   },
   "wrangler.jsonc": {
    "bytes": 1413,
    "sha256": "b25a24bfe88e4f4ef74747aa67c127a53398ee67f45e7c891a66956c62dbf42f"
   }
  },
- "last_changed_utc": "2026-12-23T15:58:37Z",
+ "last_changed_utc": "2026-12-24T15:54:12Z",
  "source": "https://github.com/aronbodogai/AnalyzeForever",
- "total_bytes": 24181774,
+ "total_bytes": 25158332,
  "upstream_commit": {
-  "date": "2026-12-23T13:43:55Z",
-  "message": "Merge pull request #18 from aronbodogai/rotation-builds",
-  "sha": "4241491fdace8936499cdb89083512e2e3ec5388"
+  "date": "2026-12-24T07:06:45Z",
+  "message": "Merge pull request #21 from aronbodogai/seasonal-all",
+  "sha": "8b6e0e4ecb8f421eb45ccf04b3c534e7d2578c6f"
  }
 }

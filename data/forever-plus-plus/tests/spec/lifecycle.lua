@@ -92,13 +92,7 @@ for _, name in ipairs(ns.order) do
     if not (module.alwaysOn or module.unavailable or module.locked) then
         tried = tried + 1
         for _, part in ipairs(module.parts or {}) do
-            local value = true
-            for _, choice in ipairs(part.dropdown and part.choices or {}) do
-                if value == true and choice[1] ~= "off" then
-                    value = choice[1]
-                end
-            end
-            ns.SetOption(name, part.key, value)
+            ns.SetOption(name, part.key, true)
         end
         client.errors = {}
         local problems, before = {}, costs()
