@@ -84,6 +84,9 @@ local function entity(kind)
             end
             return out
         end,
+        Get = function(id, field)
+            return DATA[kind][id] and DATA[kind][id][field]
+        end,
         GetAllIds = function() return {} end,
     }, keys
 end
@@ -138,6 +141,8 @@ eq(spots == nil and elsewhere == false, true, "questspots: no place at all isn't
 spots, elsewhere = Q.QuestSpots(1, 1413)
 eq(spots == nil and elsewhere, true, "questspots: none on a map with others elsewhere")
 eq(Q.QuestSpots(99, 1411), nil, "questspots: an unknown quest")
+eq(Q.QuestName(1), "Boars and Bits", "questspots: a quest's name alone")
+eq(Q.QuestName(99), nil, "questspots: an unknown quest has none")
 eq(#Q.QuestSpots(5, 1411), 400, "questspots: at most 400 on a map")
 
 same(where(Q.TurnInSpots(1)), { "npc 109 0.40,0.40", "object 209 0.55,0.55" },
@@ -174,6 +179,8 @@ local matched = Q.LogObjectives(1)
 eq(matched[1], log[1][2], "questspots: a creature's log line, matched by name")
 eq(matched[3], log[1][4], "questspots: an item's log line")
 eq(matched[4], log[1][1], "questspots: a kill credit's log line, by its text")
+same(Q.FinishedObjectives(1, { [4] = { finished = true }, [5] = { finished = false } }), { [4] = true },
+    "questspots: finished, from lines the caller has")
 same(Q.LogObjectives(2), {}, "questspots: no log lines for a quest the log doesn't have")
 
 -- The nearest spot --------------------------------------------------------------------------------

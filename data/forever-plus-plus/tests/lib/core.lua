@@ -21,8 +21,10 @@ function Frame:RegisterEvent(event) self.events[event] = true end
 function Frame:UnregisterEvent(event) self.events[event] = nil end
 function Frame:RegisterUnitEvent(event, ...) self.events[event] = { ... } end
 function Frame:HookScript() end
+function Frame:Show() self.shown = true end
+function Frame:Hide() self.shown = false end
 CreateFrame = function()
-    local frame = setmetatable({ scripts = {}, events = {} }, Frame)
+    local frame = setmetatable({ scripts = {}, events = {}, shown = true }, Frame)
     frames[#frames + 1] = frame
     return frame
 end
@@ -42,6 +44,19 @@ function c.fire(event, ...)
             frame.scripts.OnEvent(frame, event, ...)
         end
     end
+end
+
+---Runs the OnUpdate of every shown frame once, as the client does at the end of each frame.
+---@return number ran how many ran
+function c.update()
+    local ran = 0
+    for _, frame in ipairs(frames) do
+        if frame.shown and frame.scripts.OnUpdate then
+            ran = ran + 1
+            frame.scripts.OnUpdate(frame, 0)
+        end
+    end
+    return ran
 end
 
 ---Whether any frame listens for `event`.

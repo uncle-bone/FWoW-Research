@@ -35,16 +35,16 @@
    "sha256": "c7f9e22b6f10d45b08e0f4fcd5c88f0c0952d28ff7454663f7def6d75ef1243a"
   },
   "CHANGELOG.md": {
-   "bytes": 44540,
-   "sha256": "7f28392a251b8a92159d36b7203ac6b245463233a7f8973f541bbd9943b89d28"
+   "bytes": 45207,
+   "sha256": "44904e606bc6fac029c78262203dd9de84864a42b2df5af965955272a096c9ee"
   },
   "Data/Drops.lua": {
-   "bytes": 138993,
-   "sha256": "3f25a3dbdccfdcd06d0d576dddc929f475cd8ced6ecb70a109860aaceb1b7ecf"
+   "bytes": 139423,
+   "sha256": "0df13c508517163538544a53f6b4a39c42cb978b265e1e98f73f9f1889b59ccb"
   },
   "Data/Instances.lua": {
    "bytes": 76562,
-   "sha256": "928942c4194c132b40e8c3e53dd3482256ef54046c079c348249624ea037f267"
+   "sha256": "8b7dfeeb2dbcf360b8ea0263e61a1511f4a3a8823ac1b9c697b8948558efb517"
   },
   "Data/Names.lua": {
    "bytes": 86218,
@@ -60,11 +60,11 @@
   },
   "LibForeverLoot.lua": {
    "bytes": 13712,
-   "sha256": "476e64d1d48f9f19d2979e3d042cf37f8612169bd98f2db9dae4c6309025f0e1"
+   "sha256": "1ae33c871bcf4dd0be67fd35d0a97475f33d9fe2726b8495decd97d831c65958"
   },
   "LibForeverLoot.toc": {
    "bytes": 1394,
-   "sha256": "727e24b81de2dd1284cc1777fd077889b9dfa57311cf9a77176a310678ae22cb"
+   "sha256": "5254909d5e980c1f25436c2be2cdcdf2baa44f6e4803e08609fde4f240cb6144"
   },
   "LibStub/LibStub.lua": {
    "bytes": 2196,
@@ -83,8 +83,8 @@
    "sha256": "9fe47433a889bb41b8860aa9a0c2f3e2d842f6c1807196e111d1427ff7d327fc"
   },
   "dataset/forever-loot.json": {
-   "bytes": 1187817,
-   "sha256": "e769e8228bcf083a0a0f6dfcb82b4c984abedd56835af0be0615596df152babc"
+   "bytes": 1189651,
+   "sha256": "a922f66d323d611d81096e0b323c59680fe071a80073a2d9938cca61f687dd08"
   },
   "lib.xml": {
    "bytes": 345,
@@ -107,12 +107,12 @@
    "sha256": "9785b190a77b9a12008afcfdcaa6ae688d9512cbf4fa6a3e6afdbabf640d13f5"
   }
  },
- "last_changed_utc": "2026-12-24T22:45:58Z",
+ "last_changed_utc": "2026-12-25T15:57:14Z",
  "source": "https://github.com/Danpiel/LibForeverLoot",
- "total_bytes": 1900073,
+ "total_bytes": 1903004,
  "upstream_commit": {
-  "date": "2026-12-24T19:17:40Z",
-  "message": "Data 2026.12.24.4",
-  "sha": "ecc4e8caf79967d8d44ba3e7a1b3486f247acc07"
+  "date": "2026-12-25T11:50:16Z",
+  "message": "Data 2026.12.25.2",
+  "sha": "117d3e5f72fa1157a40e43b2b5ef1177a68a6986"
  }
 }

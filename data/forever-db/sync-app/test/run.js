@@ -246,6 +246,7 @@ const devTests = (async () => {
   check("testing: answers read from every account (a broken file skipped)", mine.length === 2 && m1 && m1.r === "fail" && m1.u === -1 && m1.x === 'Broke "here"\nsecond line é' && m1.got === true && m1.lv === 60);
   const st = { got: { abcdefghijk1: 1766000000 }, failed: {} };
   check("testing: what the game saw read and cleaned", m1.ev && m1.ev.t === 61 && m1.ev.ok.join() === "fight:3" && m1.ev.n["fight:3"] === 3 && m1.ev.shots[0] === 1766000010 && Array.isArray(m1.ev.miss), m1.ev);
+  check("testing: a missing time needed stays apart from 0 (all steps done)", testing.cleanEv({ t: 5 }).need === null && testing.cleanEv({ t: 5, need: 0 }).need === 0 && testing.cleanEv({ need: 120 }).need === 120);
   check("testing: confirmed ones aren't sent again", testing.pending(mine, st, 1).map((m) => m.rid).join() === "abcdefghijk3");
   st.failed.abcdefghijk3 = { why: "no", at: 1766000500, v: 1 };
   check("testing: a refused one waits for a new list or a new answer", !testing.pending(mine, st, 1).length && testing.pending(mine, st, 2).length === 1);
@@ -294,6 +295,11 @@ const devTests = (async () => {
   const sent = fs.readFileSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8");
   check("bugs: receipt with the ticket number in Sent.lua (bad ones left out)", sent.includes('DBCollectorBugsSent = {\r\n  ["k3v9x0q2m7ab"] = 42,\r\n}') && !sent.includes("junk") && /DBCollectorSync = \d+/.test(sent));
   check("bugs: the receipt file is valid Lua for the reader", lua.parse(lua.block(sent, "DBCollectorBugsSent").slice(lua.block(sent, "DBCollectorBugsSent").indexOf("{"))).k3v9x0q2m7ab === 42);
+  // R-2 (2026-12-25): Crawler Compendium is retired; AltOrders and ItemRightClickMenu (the ItemMenu chat) are routed
+  check("R-2: AltOrders and ItemRightClickMenu go to their chats", bugs.chatOf("AltOrders") === "altorders" && bugs.chatOf("ItemRightClickMenu", "ItemMenu.lua") === "itemmenu"
+    && bugs.CHATS.altorders === "AltOrders" && bugs.SLUG_OK("altorders"));
+  check("R-2: Crawler Compendium has no chat any more (its errors aren't ours to send)", bugs.chatOf("CrawlerCompendium") === null && !bugs.SLUG_OK("crawlercompendium")
+    && bugs.chatsFor({ ctx: { errors: [{ m: "Interface/AddOns/CrawlerCompendium/Tome.lua:3: x", n: 1 }] } }).length === 0);
   // "Send now" (2026-12-13): Sent.lua also says how often the app syncs and which reports the server refused, and why
   col.writeSent(w, [], false, { k3v9x0q2m7ab: 42 }, { every: 45, failed: { aaaabbbbcccc: "Too many \"reports\" today\n]] -- x", "bad id": "y" } });
   const sent2 = fs.readFileSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8");

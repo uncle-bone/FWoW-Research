@@ -122,6 +122,20 @@ ruins, Theramore's keep, Nethergarde Keep, the inside of Atal'Hakkar ... Three c
 - **To check in game:** Ruins of Ahn'Qiraj, the hive walls across the way from Rajaxx to Buru at (-9327, 1390) and (-9359, 1390): solid by both
   rules tried (0x60 faces; PHYS), so routes go round by Ossirian (2,000 yd, was 647 through them). Razorfen Kraul (2114, 1607): thorns, 714 yd round.
 
+## v5c (2026-12-25, ForeverDB chat) - no ground under Orgrimmar and Stormwind (N-6)
+- The game's files have bare terrain under both cities, joined to the world at the gates. As far as the geometry and every known spawn show, nobody can stand on it, but the map had it as a floor: ways
+  went out of the gate and back in under the city, and EverArrow learned heights there. Taken out: Orgrimmar 1,131 polygons (320,000 yd2),
+  Stormwind 865 (478,000 yd2). Nothing else changed: every other polygon is there corner for corner, 14 tiles differ, the links are the same.
+- `undscan.py <wow> <ForeverDB_Nav> <map> <seconds>` (build VM, about 5 min a map): polygons on the terrain with another floor over them -> `und<map>/`.
+  `under.py <ForeverDB_Nav> <map> <und folder> <forever.json.gz> <out.lua>`: takes them out. **Run both after every rebuild**, then put the two
+  `under<map>.json` together as `under.json` ({"0": [...], "1": [...]}): the ForeverDB build leaves out heights learned there (features.heights).
+- Kept: Stormwind's moat and Orgrimmar's river bank (real ground), the towers by the road before Orgrimmar's gate. Everywhere else such ground is
+  mostly real (under docks, bridges, houses on stilts), so only the two cities are done.
+- The ground inside Stormwind's gatehouse walls is out on purpose. To check in game: a pocket beside the way in at Orgrimmar's gate, about
+  (1421, -4304), z 27, level with the walkway but with a gap between them (the old map reached it only from under the city).
+- Checked: 92,133 creature / object / patrol spots, none lost its floor. 2,440 routes with EverArrow r111 and with r107: with true heights none lost or
+  longer (but to an invisible event creature). 600 farm / mixed / walked ways the way EyeKneed and the arrow ask for them: 599 the same, one better.
+
 ## Hand-made links (2026-12-12)
 
 `ForeverDB_Nav/ForeverDB_Nav_Links.lua`: 325 ways (redone 2026-12-24) the geometry has but the map lost (tower / spiral stairs, bridge

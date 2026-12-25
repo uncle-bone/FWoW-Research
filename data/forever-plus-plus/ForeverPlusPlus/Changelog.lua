@@ -991,6 +991,16 @@ ns.changelog = {
                     .. "it, and it snaps when you let go, only while Edit Mode's Enable Snap is "
                     .. "checked. They snapped only to each other and to the screen before. The game's "
                     .. "frames still don't snap to ours.",
+                { L.ITEMMARKS_TITLE, "Reopening the bank takes less than half the work, so it opens more "
+                    .. "smoothly with several marks on." },
+                { L.SMARTMACROS_TITLE, "Smart Buff does far less work in a group or raid as you move the mouse "
+                    .. "over people or their buffs change." },
+                { L.NAMEPLATES_TITLE, "Friendly nameplates are no longer all redrawn each time your target or "
+                    .. "the unit under your mouse changes, so crowded places run smoother." },
+                "Forever++'s icons on the world map are no longer redrawn while the map "
+                    .. "is closed, a small hitch as you gathered or a quest updated.",
+                "A long list of players seen no longer causes short freezes in crowded "
+                    .. "places or after logging in.",
             } },
         },
     },

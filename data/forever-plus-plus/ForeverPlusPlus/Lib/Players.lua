@@ -72,9 +72,11 @@ local KIND_AGE = 30 * 24 * 60 * 60
 -- entry is about 70 bytes saved, so all of them full is about 1 MB, loaded at login. Entries from
 -- before the kinds ("legacy") have no limit: they only ever shrink, as they're seen or age out.
 local LIMITS = { friend = 1000, guild = 2000, group = 1000, other = 10000 }
--- How far past its limit a kind may grow before it's pruned in play: a prune reads every entry, so
--- it runs once per this many new ones, not on every new one past the limit.
+-- How far past its limit a kind may grow before the next login prunes, whatever the day: a prune
+-- reads every entry, a long frame in play and nothing behind a loading screen.
 local SLACK = { friend = 100, guild = 200, group = 100, other = 1000 }
+-- Times its limit a kind may reach before it's pruned in play after all: a session of days.
+local MOST = 2
 -- Kinds by how well we know someone: a sighting of a better one raises an entry's kind.
 local RANK = { other = 1, group = 2, guild = 3, friend = 4 }
 local LETTER = { friend = "f", guild = "g", group = "p" }
@@ -90,6 +92,7 @@ Players.MAX_AGE = MAX_AGE
 Players.KIND_AGE = KIND_AGE
 Players.LIMITS = LIMITS
 Players.SLACK = SLACK
+Players.MOST = MOST
 
 -- Class tokens and names ------------------------------------------------------------------------
 
@@ -191,20 +194,61 @@ local function bucketOf(entry)
     return entry.kind or "legacy"
 end
 
+-- A saved entry's bucket, or nil for one Unpack can't read. It reads the kind alone, since countAll
+-- asks for everyone kept; one from before the kinds is left to Unpack.
+local function bucketOfSaved(saved)
+    if type(saved) ~= "string" then
+        return nil
+    end
+    local vouched = match(saved, "^[^;,]*;[^;,]*;([^;,]*);[^,]*,%d*,%-?%d+,[^,]*,")
+    if vouched == "" then
+        return "other"
+    elseif vouched then
+        return KIND_OF[match(vouched, "^(%a)%-?%d+$") or ""] or "other"
+    end
+    local entry = Players.Unpack(saved)
+    return entry and bucketOf(entry)
+end
+
 local function countAll(all)
     local n = emptyCounts()
     for _, realm in pairs(all) do
         if type(realm) == "table" then
             for _, value in pairs(realm) do
-                local entry = Players.Unpack(value)
-                if entry then
-                    local bucket = bucketOf(entry)
+                local bucket = bucketOfSaved(value)
+                if bucket then
                     n[bucket] = n[bucket] + 1
                 end
             end
         end
     end
     return n
+end
+
+-- The keys of namesakes kept beside a first name ("first other", see otherKey), so find() looks
+-- through one name's, not everyone's, each time a new namesake is seen. For each realm's table,
+-- made on the first search of it: first name -> one key, that key -> the next, the last -> false. A
+-- key whose entry is gone stays until a prune; find() reads the entry itself.
+local namesakes = setmetatable({}, { __mode = "k" })
+
+local function addNamesake(chain, key)
+    local first = type(key) == "string" and match(key, "^(.-) ")
+    if first and chain[key] == nil then
+        chain[key] = chain[first] or false
+        chain[first] = key
+    end
+end
+
+local function namesakesIn(byName)
+    local chain = namesakes[byName]
+    if not chain then
+        chain = {}
+        for key in pairs(byName) do
+            addNamesake(chain, key)
+        end
+        namesakes[byName] = chain
+    end
+    return chain
 end
 
 local function newerFirst(a, b)
@@ -216,12 +260,13 @@ end
 ---(LIMITS, or `limits` for any kind it names), the oldest first: by when they were last vouched
 ---for, and a friend's, guildmate's, or group member's past it become anyone else, while anyone
 ---else's past it are dropped. Entries saved before the kinds are dropped by age alone, unless
----`limits.legacy` says. Called at login, and when a kind runs over its limit in play.
+---`limits.legacy` says. Called at login, and in play only when a kind is at MOST times its limit.
 ---@param all table ForeverPlusPlusPlayersDB
 ---@param limits? table<string, number>
 function Players.Prune(all, limits)
     counts = nil
     rosterSeen = {}
+    namesakes = setmetatable({}, { __mode = "k" })
     if next(all) == nil then
         return
     end
@@ -284,7 +329,8 @@ end
 local PRUNE_EVERY = 24 * 60 * 60
 
 ---Prunes at login, once a day: it reads every player kept, and a day more or less is nothing to
----ages of a month. `db.playersPruned` keeps when it last did; a clock set back prunes again.
+---ages of a month. `db.playersPruned` keeps when it last did; a clock set back prunes again, and
+---so does a kind that ran past its limit since (store forgets the time).
 ---@param db table ForeverPlusPlusDB
 ---@param all table ForeverPlusPlusPlayersDB
 function Players.PruneDaily(db, all)
@@ -364,15 +410,15 @@ local function find(byName, key, guid, surname)
     end
     -- Learned from a source that gave the other of the two: look through the namesakes. Only
     -- reached for a first name two characters share.
-    local prefix = key .. " "
-    for name, value in pairs(byName) do
-        if type(name) == "string" and sub(name, 1, #prefix) == prefix then
-            entry = Players.Unpack(value)
-            if entry and ((guid and entry.guid == guid) or (not (guid and entry.guid) and surname
-                and entry.surname == surname)) then
-                return name, entry
-            end
+    local chain = namesakesIn(byName)
+    local name = chain[key]
+    while name do
+        entry = Players.Unpack(byName[name])
+        if entry and ((guid and entry.guid == guid) or (not (guid and entry.guid) and surname
+            and entry.surname == surname)) then
+            return name, entry
         end
+        name = chain[name]
     end
     return nil
 end
@@ -483,8 +529,9 @@ local function kindNow(entry, now)
     return "other"
 end
 
--- Saves an entry under `key`, keeping each kind's count, and prunes once a kind runs past its
--- limit by its slack.
+-- Saves an entry under `key`, keeping each kind's count and the namesakes. Once a kind runs past its
+-- limit by its slack, the next login prunes; the time is saved in the same file as the list, so a
+-- crash loses both or neither. Only at MOST times its limit is it pruned here.
 local function store(all, byName, key, entry)
     counts = counts or countAll(all)
     local was = Players.Unpack(byName[key])
@@ -496,11 +543,18 @@ local function store(all, byName, key, entry)
         counts[bucket] = counts[bucket] + 1
     end
     byName[key] = Players.Pack(entry)
+    local chain = namesakes[byName]
+    if chain then
+        addNamesake(chain, key)
+    end
     if entry.guid then
         rosterSeen[entry.guid] = nil
     end
-    if counts[bucket] > (LIMITS[bucket] or counts[bucket]) + (SLACK[bucket] or 0) then
+    local limit = LIMITS[bucket]
+    if limit and counts[bucket] >= limit * MOST then
         Players.Prune(all)
+    elseif limit and counts[bucket] > limit + SLACK[bucket] and ns.db then
+        ns.db.playersPruned = nil
     end
 end
 

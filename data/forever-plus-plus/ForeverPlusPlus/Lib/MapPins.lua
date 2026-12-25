@@ -707,6 +707,18 @@ function Layer:Place()
     end
 end
 
+---Shows the tooltip of the pin the mouse (or the controller's cursor) is on again, after what its
+---`lines` or `title` say changed while the pins themselves stay as drawn.
+function Layer:RefreshTooltip()
+    for i = 1, self.count do
+        local pin = self.pins[i]
+        if GameTooltip:IsOwned(pin) then
+            showTooltip(pin)
+            return
+        end
+    end
+end
+
 -- The layer's data provider: what the map calls as it changes maps and zooms. Made once the map
 -- has loaded, since the mixin comes with it.
 local function newProvider(layer)
@@ -874,9 +886,12 @@ function Layer:Disable()
     self:Release()
 end
 
----Redraws the pins, after something that decides them changed (a setting).
+---Redraws the pins, after something that decides them changed (a setting), while the map is open.
+---A closed one asks every layer to draw as it opens (MapCanvasMixin:OnShow), so drawing it before
+---then is work nobody sees. IsShown, not IsVisible: with the whole interface hidden an open map
+---still counts as open, as Blizzard's own SetMapID has it, and it's drawn again when that comes back.
 function Layer:Refresh()
-    if self.attached then
+    if self.attached and worldMap():IsShown() then
         self:Draw()
     end
 end

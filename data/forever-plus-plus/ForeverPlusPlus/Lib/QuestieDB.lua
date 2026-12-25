@@ -720,6 +720,14 @@ local function readField(kind, entityID, name)
     return try(found[kind].Get, entityID, name)
 end
 
+---A quest's name alone, or nil when QuestieDB isn't ready or doesn't know it: far cheaper than the
+---whole of `QuestieDB.Quest`.
+---@param questID number
+---@return string?
+function QuestieDB.QuestName(questID)
+    return str(readField("Quest", questID, "name"))
+end
+
 -- The first NAMED of `list` as `{ id, name }`, in QuestieDB's order, those it has no name for left
 -- out.
 local function named(kind, list)
@@ -1041,7 +1049,7 @@ local MAX_SOURCES = 8 -- the most creatures or objects read for one item objecti
 local LOG_TYPES = { npc = "monster", killCredit = "monster", object = "object", item = "item",
     reputation = "reputation" }
 
-local questSpots = {} -- quest ID -> { byMap = { [mapID] = spots }, all, known, names }, or false
+local questSpots = {} -- quest ID -> { byMap = { [mapID] = spots }, all, known, names, objectives }, or false
 local turnInSpots = {} -- quest ID -> { byMap = { [mapID] = spots }, all }, or false
 
 -- Adds a record's spawns to `into` as spots, `fields` copied onto each, up to MAX_SPOTS a map.
@@ -1083,7 +1091,7 @@ local function readQuestSpots(questID)
     if not quest then
         return false
     end
-    local found = { byMap = {}, all = {}, known = false, names = {} }
+    local found = { byMap = {}, all = {}, known = false, names = {}, objectives = quest.objectives }
     for index, objective in ipairs(quest.objectives) do
         local kind = objective.kind
         if kind == "npc" then
@@ -1226,9 +1234,8 @@ function QuestieDB.LogObjectives(questID)
     if type(list) ~= "table" or #list == 0 then
         return matched
     end
-    local quest = QuestieDB.Quest(questID)
     local placed = {} -- log type -> how many of ours of that type so far
-    for index, objective in ipairs(quest and quest.objectives or {}) do
+    for index, objective in ipairs(found.objectives) do
         local logType = LOG_TYPES[objective.kind]
         if logType then
             placed[logType] = (placed[logType] or 0) + 1
@@ -1254,12 +1261,14 @@ end
 
 ---Which of a quest's objectives (by their place in `QuestieDB.Quest`'s `objectives`) the quest log
 ---says are finished, matched as LogObjectives matches them: `{ [index] = true }`, empty while the
----quest isn't in the log, nothing matches, or QuestieDB isn't ready.
+---quest isn't in the log, nothing matches, or QuestieDB isn't ready. `entries` is what LogObjectives
+---just gave for the quest, for a caller that has it.
 ---@param questID number
+---@param entries? table<number, table>
 ---@return table<number, boolean>
-function QuestieDB.FinishedObjectives(questID)
+function QuestieDB.FinishedObjectives(questID, entries)
     local done = {}
-    for index, entry in pairs(QuestieDB.LogObjectives(questID)) do
+    for index, entry in pairs(entries or QuestieDB.LogObjectives(questID)) do
         if ns.IsTrue(entry.finished) then
             done[index] = true
         end

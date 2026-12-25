@@ -40,10 +40,11 @@ local _, ns = ...
 
 local pairs, ipairs, setmetatable, hooksecurefunc, type = pairs, ipairs, setmetatable, hooksecurefunc, type
 local getmetatable, next, wipe = getmetatable, next, wipe
-local CreateFrame, C_Timer = CreateFrame, C_Timer
-local UnitIsPlayer, UnitIsFriend, UnitIsUnit = UnitIsPlayer, UnitIsFriend, UnitIsUnit
+local CreateFrame, C_Timer, GetTime = CreateFrame, C_Timer, GetTime
+local UnitIsPlayer, UnitIsFriend, UnitIsUnit, UnitIsDead = UnitIsPlayer, UnitIsFriend, UnitIsUnit, UnitIsDead
 local UnitAffectingCombat, UnitHealthPercent = UnitAffectingCombat, UnitHealthPercent
-local UnitHealth, UnitHealthMax, pcall, max, floor = UnitHealth, UnitHealthMax, pcall, math.max, math.floor
+local UnitHealth, UnitHealthMax, pcall = UnitHealth, UnitHealthMax, pcall
+local max, min, floor = math.max, math.min, math.floor
 
 local readable = ns.IsReadable
 local Nameplates, PlateLabel = ns.Nameplates, ns.PlateLabel
@@ -65,16 +66,17 @@ local inverse -- the opposite: 0 below full health, 1 at full
 local EVENTS = { "UNIT_HEALTH", "UNIT_MAXHEALTH", "UNIT_FLAGS", "UNIT_NAME_UPDATE", "UNIT_LEVEL" }
 -- When a group, friend (Battle.net ones too), or guild changes, so the icons and colors follow.
 local SOCIAL_EVENTS = { "GROUP_ROSTER_UPDATE", "FRIENDLIST_UPDATE", "BN_FRIEND_INFO_CHANGED",
-    "BN_FRIEND_LIST_SIZE_CHANGED", "PLAYER_GUILD_UPDATE" }
+    "BN_FRIEND_LIST_SIZE_CHANGED", "PLAYER_GUILD_UPDATE", "PLAYER_ROLES_ASSIGNED" }
 
 local hasEvent = ns.HasEvent
 
 -- Blizzard sets the name text (with surname) itself; our label copies it and lays itself out
 -- again as it changes.
-local function onNameSet(fontString)
+local function onNameSet(fontString, text)
     local entry = mirrored[fontString]
-    if entry then
-        entry[1]:Layout(entry[2])
+    local record = entry and entry[1].records[entry[2]]
+    if record then
+        entry[1]:NameSet(entry[2], record, text)
     end
 end
 
@@ -269,6 +271,8 @@ local function onAnchors(frame)
     if not record then
         return
     end
+    -- It sets the name's and level's fonts too, which our label's follow.
+    record.stale = true
     record.raidWhere, record.buffsWhere = nil, "stale"
     entry[1]:PlaceBuffs(entry[2], record.buffsInCombat)
 end
@@ -521,13 +525,33 @@ function FriendlyPlates.New(module, spec)
             self.onFaction(event, unit)
         end
         if self.records[unit] then
+            local record = self.records[unit]
             if event == "UNIT_NAME_UPDATE" or event == "UNIT_LEVEL" then
                 self:Layout(unit)
+            elseif event == "UNIT_FLAGS" then
+                record.stale = true -- its combat may hide or show who it is
+            elseif ns.IsTrue(UnitIsDead(unit)) ~= record.dead then
+                self:Layout(unit) -- a dead NPC's name is gray
             end
             self:Fade(unit)
         end
     end
+    -- What the game keeps secret changes: what a label couldn't read before it may now.
+    self.onSecrecy = function()
+        for _, record in pairs(self.records) do
+            record.stale = true
+        end
+    end
+    -- The game looked up something a tooltip lacked, maybe an NPC's title (Units.Title).
+    self.onTooltipData = function()
+        for _, record in pairs(self.records) do
+            if record.label and not record.label.subtitle:IsShown() then
+                record.stale = true
+            end
+        end
+    end
     self.onPlayerCombat = function()
+        self.onSecrecy()
         for unit in pairs(self.records) do
             self:Fade(unit)
         end
@@ -536,6 +560,13 @@ function FriendlyPlates.New(module, spec)
     -- give the plate back to Blizzard, or take it over. Unknown (secret) changes nothing. One
     -- that stays ours is laid out again, for a name colored by its reaction.
     self.onFaction = function(event, unit)
+        if event == "UNIT_FACTION" and unit == "player" then
+            -- Your own side changed, and with it how every NPC reacts to you.
+            for other in pairs(self.records) do
+                self:Layout(other)
+            end
+            return
+        end
         local frame = Nameplates.FrameFor(unit)
         local ours = frame and self:IsOurs(unit)
         if ours == nil then
@@ -549,12 +580,13 @@ function FriendlyPlates.New(module, spec)
             self:Layout(unit)
         end
     end
-    -- Group, friends, or guild changed: the icons and colors may need to change.
-    self.onSocialChange = function()
+    -- Group, friends, or guild changed: the icons and colors may need to change. Once for a burst
+    -- (each player who comes near sends their guild, each Battle.net friend their own update).
+    self.onSocialChange = ns.Frames.Coalesce(function()
         for unit in pairs(self.records) do
             self:Layout(unit)
         end
-    end
+    end, nil, module)
     -- Text Style's outline changing lays every label out again in it.
     ns.Fonts.Follow(module, function()
         self:Refresh()
@@ -688,12 +720,87 @@ function Plates:Recheck()
     end
 end
 
+-- Blizzard writes every plate's name again at each target, mouseover, and health change
+-- (CompactUnitFrame_UpdateName), nearly always the same one, so a plate is laid out again only for
+-- another name, or once something it draws from may have changed (`record.stale`, or a text size
+-- another plate measured). What arrives with no event of its own (a title that loads late) is
+-- caught by laying it out again anyway, a moment after the last time and then after twice as long
+-- each time, up to LOOK_MOST, a few plates a frame, so a crowd arriving together never adds up.
+local LOOK_FIRST, LOOK_MOST = 0.5, 8 -- seconds
+local LOOKS = 3 -- a frame
+local SECRET = {} -- record.shown for a name that can't be read
+local lookFrame, looks = 0, 0 -- the GetTime (the same all frame) of the last looks, and how many
+
+---Blizzard wrote its name on one of our plates. A secret name is never compared, only passed on.
+---@param unit string
+---@param record table
+---@param text any
+function Plates:NameSet(unit, record, text)
+    local secret = not readable(text)
+    local same
+    if secret then
+        same = record.shown == SECRET
+    else
+        same = record.shown == text
+    end
+    local wait
+    -- Blizzard may write a dead NPC's name a frame after the health event that came before it died.
+    if same and not record.stale and record.sizes == PlateLabel.Sizes()
+        and ns.IsTrue(UnitIsDead(unit)) == record.dead then
+        local now = GetTime()
+        if lookFrame ~= now then
+            lookFrame, looks = now, 0
+        end
+        if now < record.lookAt or looks >= LOOKS then
+            if secret and not (self.style.Name and self.style.Name(unit)) then
+                record.label.name:SetText(text)
+                record.label.barName:SetText(text)
+            end
+            return
+        end
+        looks, wait = looks + 1, min(record.wait * 2, LOOK_MOST)
+    end
+    self:Layout(unit)
+    if wait then
+        self:Fade(unit)
+        record.wait, record.lookAt = wait, GetTime() + wait
+    end
+    -- A font string that held a secret can read as secret from then on, whatever it holds.
+    if not secret then
+        record.shown = text
+    end
+end
+
+---Your target changed: only the plate that became it and the one that was it look different
+---(style.Alpha).
+function Plates:Retarget()
+    for unit, record in pairs(self.records) do
+        if record.label and ns.IsTrueOrSecret(UnitIsUnit(unit, "target")) ~= record.targeted then
+            self:Layout(unit)
+            self:Fade(unit)
+        end
+    end
+end
+
 function Plates:Layout(unit)
     local record = self.records[unit]
     if record and record.label then
         local style = self.style
+        local text = record.name:GetText()
+        if readable(text) then
+            record.shown = text
+        else
+            record.shown = SECRET
+        end
+        record.stale = nil
+        record.wait, record.lookAt = LOOK_FIRST, GetTime() + LOOK_FIRST
+        record.dead = ns.IsTrue(UnitIsDead(unit))
+        if style.Alpha then
+            record.targeted = ns.IsTrueOrSecret(UnitIsUnit(unit, "target"))
+        end
         fadeRoleplayIcon(record, style.OwnsRoleplayIcon and style.OwnsRoleplayIcon() and 0 or 1)
         PlateLabel.Layout(record.label, record, unit, style)
+        record.sizes = PlateLabel.Sizes()
         record.label.rise = nameRise(record.label)
         -- The row may be wider or narrower now; keep the raid icon just past it.
         if record.raidWhere == "name" or record.raidWhere == "unsure" then
@@ -932,6 +1039,12 @@ function Plates:Enable()
     -- UNIT_FLAGS covers other units' combat; these cover the fallback to our own.
     module:On("PLAYER_REGEN_DISABLED", self.onPlayerCombat)
     module:On("PLAYER_REGEN_ENABLED", self.onPlayerCombat)
+    if hasEvent("ADDON_RESTRICTION_STATE_CHANGED") then
+        module:On("ADDON_RESTRICTION_STATE_CHANGED", self.onSecrecy)
+    end
+    if not self.spec.players and hasEvent("TOOLTIP_DATA_UPDATE") then
+        module:On("TOOLTIP_DATA_UPDATE", self.onTooltipData)
+    end
     Nameplates.Register(self, {
         OnAdded = self.onAdded,
         OnRemoved = self.onRemoved,

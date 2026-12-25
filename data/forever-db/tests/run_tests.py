@@ -1491,6 +1491,96 @@ def feature_checks(tmp, check):
     gone = F.crafted_drops(dc)
     check("R-15: crafted gear with no chance anywhere leaves the drops, everything else stays",
           gone == [[1, "Made Helm", 2], [5, "Chest too", 2]] and set(dc["drop"]) == {2, 3, 4, 6, 7, 8} and set(dc["odrop"]) == {6})
+    # R-16: heights on the terrain under a city aren't given out; the recording and the sighting stay
+    left = []
+    zs = {"c1": [[1, 100, 100, 20.0, 500, 500, 90.0]], "c2": [[1, 100, 100, 20.0, 104, 100, 0.0]], "c3": [[0, 100, 100, 20.0]], "c5": [[1, 100, 100, 6.0]]}
+    row = lambda x, y, z, u="u1", n=1: (1, x, y, z, n, u)
+    hw = {"c1": [row(102, 100, -4), row(102, 100, -4, "u2"), row(101, 101, 19), row(300, 300, -4)], "c2": [row(102, 100, -4)],
+          "c3": [row(102, 100, -4)], "c4": [row(102, 100, -4)], "c5": [row(100, 100, 0.0), row(100, 100, 12.1)], "c6": [row(1, 1, 1)]}
+    iw = F.heights(hw, zs, left)
+    check("R-16: a height off every spawn within 10 yd goes, any other stays (another spawn's floor, another map, no spawn near, 6 yd)",
+          [p[1:4] for p in iw["c1"]] == [[101, 101, 19], [300, 300, -4]] and all(k in iw for k in ("c2", "c3", "c4", "c6"))
+          and [p[3] for p in iw["c5"]] == [0.0] and [p[0] for p in left] == ["c1", "c5"])
+    low = F.heights({"c1": [row(100 + 4 * i, 100, -4, "u%d" % j) for i in range(-2, 3) for j in range(3)] + [row(100, 100, 20)]}, zs)
+    check("R-16: wrong heights don't push the right one off the list", low == {"c1": [[1, 100, 100, 20, 1]]})
+    sp16 = {"spw": {"c1": [[1, 100, 100]]}, "spwz": {"c1": [[1, 100, 100, 20.0]]}}
+    x16 = {"hz": {"c1": [row(102, 100, -4)]}, "npcmiss": {"c1": {(1, 100, 100): {"a": (T0, {"s1"}), "b": (T0, {"s2"}), "c": (T0, {"s3"})}}}}
+    sp16["ihz"] = F.heights(x16["hz"], sp16["spwz"])
+    check("R-16: somebody who stood there still confirms the NPC (npcok), marks don't take him out",
+          sp16["ihz"] == {} and F.presence(sp16, x16, None, T0 + 60) == ({}, {"c1": [[1, 100, 100]]}))
+    # R-17: the addon has every seller, quest and chest of an item
+    import slice as SL
+    spec = json.load(open(os.path.join(ROOT, "slices", "forever.json"), encoding="utf-8"))
+    d17 = {"vend": {2320: list(range(1, 131))}, "rew": {5: list(range(1, 60))}, "odrop": {6: [[i, 100 - i] for i in range(60)]},
+           "drop": {7: [[i, 900 - i] for i in range(100)]}, "seen": {"c90": {"7": [1, 2]}}}
+    s17 = SL.make_slice(d17, spec)
+    check("R-17: no limit on vend, rew and odrop; drop keeps its best 40 and what was recorded",
+          len(s17["vend"][2320]) == 130 and len(s17["rew"][5]) == 59 and len(s17["odrop"][6]) == 120 and len(s17["drop"][7]) == 82)
+    # Questicus V2 2026-12-24: no character names in recorded/ (a public repo)
+    rd = os.path.join(tmp, "names"); os.makedirs(rd)
+    st = lambda *n: [["t", i] for i in n]
+    code = B.name_code("Testchar-Some Realm")
+    json.dump({"route": {"Testchar-Some Realm": st(1, 2), code: st(2, 3), "Other-": st(9)}, "gold": {"1": 2}}, open(os.path.join(rd, "qrec-a.QuesticusCollect.json"), "w"))
+    got = B.keep_recordings([("x/qrec-a.lua", "QuesticusCollect", {"route": {"Testchar-Some Realm": st(3, 4)}}),
+                             ("x/qrec-b.lua", "QuesticusCollect", {"route": {"New One-R": st(5)}})], rd)
+    text = "".join(open(os.path.join(rd, f)).read() for f in os.listdir(rd))
+    check("names: the route log goes under Questicus' number, in kept files and new ones, no step lost, the rest as it was",
+          got[0][2] == {"route": {code: st(1, 2, 3, 4), B.name_code("other-"): st(9)}, "gold": {"1": 2}}
+          and got[1][2] == {"route": {B.name_code("new one-r"): st(5)}} and not re.search("Testchar|Other|New One", text)
+          and B.name_code("ab") == "#%d" % ((5381 * 33 + 97) * 33 + 98))
+    hw_ = lambda o, n: B.high_water(json.loads(json.dumps(o)), n)
+    full = {"route": {"#1": [["t", 1]]}, "npc": {"6": ["Kobold"]}, "loot": {"c:6": {"n": 3, "i": {"2589": 1}}}, "runCur": {"m": 36}, "recent": ["a"]}
+    check("recordings: an empty table of a fresh recorder takes nothing out; a run that is over does go",
+          hw_(full, {"route": [], "npc": [], "loot": {"c:6": {"n": 4, "i": []}}, "runCur": [], "recent": []})
+          == {"route": {"#1": [["t", 1]]}, "npc": {"6": ["Kobold"]}, "loot": {"c:6": {"n": 4, "i": {"2589": 1}}}, "runCur": [], "recent": ["a"]})
+    check("recordings: a table with only the first entries (read as a list) adds to the kept one; a full row still replaces",
+          hw_({"npc": {"6": ["K", 1], "1": ["W", 1]}}, {"npc": [["Wolf", 5]]}) == {"npc": {"6": ["K", 1], "1": ["Wolf", 5]}}
+          and hw_({"npc": [["Wolf", 5]]}, {"npc": {"6": ["K", 1]}}) == {"npc": {"1": ["Wolf", 5], "6": ["K", 1]}}
+          and hw_({"npc": [["A", 1], ["B", 2]]}, {"npc": [["A", 3]]}) == {"npc": {"1": ["A", 3], "2": ["B", 2]}}
+          and hw_({"vend": {"9": {"5": {"1": 82, "3": 7}}}}, {"vend": {"9": {"5": [73, 1, 7]}}}) == {"vend": {"9": {"5": [73, 1, 7]}}})
+    lv = lambda *n: {str(i): [i, 10 * i] for i in n}
+    check("recordings: rewards and XP kept per level survive a fresh recorder that has only level 1",
+          hw_({"qrw": {"783": lv(1, 3, 5)}, "qinfo": {"7": {"xl": {"1": 80, "6": 60}}}}, {"qrw": {"783": [[1, 10]]}, "qinfo": {"7": {"xl": [80]}}})
+          == {"qrw": {"783": lv(1, 3, 5)}, "qinfo": {"7": {"xl": {"1": 80, "6": 60}}}}
+          and hw_({"qrw": {"783": [[1, 10], [2, 20]]}}, {"qrw": {"783": lv(5)}}) == {"qrw": {"783": lv(1, 2, 5)}})
+    # every folder has its picture for the game's AddOns list, and the sync app is told to fetch it
+    tocs = [("slices/%s.toc" % f, "slices/icon.tga", n) for f, n in (("forever", "ForeverDB"), ("forever_full", "ForeverDB_Full"), ("forever_locales", "ForeverDB_Locales"))]
+    tocs += [("%s/%s.toc" % (n, n), n + "/icon.tga", n) for n in sorted(os.listdir(ROOT)) if os.path.exists(os.path.join(ROOT, n, n + ".toc"))]
+    noicon = [t for t, pic, n in tocs if "## IconTexture: Interface\\AddOns\\%s\\icon\n" % n not in open(os.path.join(ROOT, t)).read().replace("\r", "")
+              or not re.search(r"(?m)^## X-Extra-Files:.*\bicon\.tga\b", open(os.path.join(ROOT, t)).read())
+              or open(os.path.join(ROOT, pic), "rb").read(18)[2:3] != b"\x02" or os.path.getsize(os.path.join(ROOT, pic)) < 18 + 64 * 64 * 4]
+    check("AddOns list: every folder has an icon (%d folders)" % len(tocs), len(tocs) == 10 and noicon == [])
+    # N-6: the terrain under Orgrimmar and Stormwind isn't in the walking map, and heights learned there aren't given out
+    sys.path.insert(0, os.path.join(ROOT, "tools", "navmesh"))
+    import under as UN
+    und = F.load_under()
+    check("N-6: a height on the terrain under a city goes, the city's own floor and the same height elsewhere stay",
+          F.heights({"c1": [(1, 1610.8, -4262.1, -1.3, 1, "u"), (1, 1610.8, -4262.1, 28.0, 1, "u"), (1, 900.0, -4262.1, -1.3, 1, "u")]}, {}, None, und)
+          == {"c1": [[1, 1610.8, -4262.1, 28.0, 1], [1, 900.0, -4262.1, -1.3, 1]]})
+    dig = {c: i for i, c in enumerate(UN.B64)}
+    def middles(t):
+        n = lambda q, k: sum(dig[t[q + j]] << (6 * j) for j in range(k))
+        nv, np_ = n(0, 3), n(3, 3); iw, q, out = 3 if nv > 4095 else 2, 9 + nv * 7, []
+        V = [(n(9 + 7 * k, 2), n(11 + 7 * k, 2), n(13 + 7 * k, 3) / 2 + n(6, 3) - 2048) for k in range(nv)]
+        for _ in range(np_):
+            c = (dig[t[q]] >> 2) + 3; vs = [V[n(q + 1 + j * iw, iw)] for j in range(c)]; q += 1 + c * iw
+            out.append(tuple(round(sum(v[a] for v in vs) / c, 1) for a in range(3)))
+        assert q == len(t)
+        return out
+    left6 = 0
+    for m, f, tl in (("1", "Kalimdor", "39_28 39_29 40_27 40_28 40_29 41_27 41_28"), ("0", "EasternKingdoms", "29_48 30_47 30_48 30_49 31_47 31_48 31_49")):
+        nav = open(os.path.join(ROOT, "ForeverDB_Nav", "ForeverDB_Nav_%s.lua" % f)).read(); have = set()
+        for k in tl.split():
+            tx, ty = map(int, k.split("_"))
+            for x, y, z in middles(re.search(r'\["%s"\]="([^"]+)"' % k, nav).group(1)):
+                have.add((round(17066.67 - ty * 533.333 - x / 2), round(17066.67 - tx * 533.333 - y / 2), round(z)))
+        for q in json.load(open(os.path.join(ROOT, "tools", "navmesh", "under.json")))[m]:
+            left6 += tuple(round(sum(v[a] for v in q) / len(q)) for a in range(3)) in have
+    check("N-6: what under.json lists is out of the walking map (a rebuilt map needs undscan.py + under.py again): %d" % left6, left6 < 20)
+    t3 = UN.B64[4] + "AA" + "BAA" + "AAA" + "A" * 28 + "BAABACA"
+    two = UN.B64[4] + "AA" + "CAA" + "AAA" + "A" * 28 + "BAABACA" + "BAACADA"
+    check("N-6: taking a polygon out of a tile leaves the others and the corners", UN.strip(two, {0})[9 + 28:] == "BAACADA" and UN.strip(two, {1}) == t3
+          and UN.strip(two, set()) == two and UN.strip(two, {0, 1}) is None)
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))

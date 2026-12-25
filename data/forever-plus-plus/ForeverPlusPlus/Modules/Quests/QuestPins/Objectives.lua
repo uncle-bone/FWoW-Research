@@ -12,9 +12,11 @@
 -- The dots of a map are made the first time it's drawn after anything that decides them changed
 -- (the log, the watch list, the selected quest, an option), and kept until the next change: a
 -- quest's spots are read once (Lib/QuestieDB.lua keeps them), and grouping them is the only work.
+-- The log changes with every kill and every item looted, mostly only a count: then the dots stay
+-- as they are, and only what their tooltips read is new (logChanged).
 local _, ns = ...
 
-local ipairs, format, concat, tostring = ipairs, string.format, table.concat, tostring
+local pairs, ipairs, format, concat, tostring = pairs, ipairs, string.format, table.concat, tostring
 local max, cos, sin = math.max, math.cos, math.sin
 local UnitLevel = UnitLevel
 
@@ -153,8 +155,9 @@ local function readQuests()
         if ns.IsNumber(id) and id > 0 then
             place = place + 1
             if (not only or id == only) and (not watched or watched[id]) and not ns.Quests.IsReady(id) then
+                local entries = QuestieDB.LogObjectives(id)
                 list[#list + 1] = { id = id, color = PALETTE[(place - 1) % #PALETTE + 1],
-                    done = QuestieDB.FinishedObjectives(id), log = QuestieDB.LogObjectives(id) }
+                    done = QuestieDB.FinishedObjectives(id, entries), log = entries }
             end
         end
     end
@@ -266,14 +269,22 @@ local function kindName(spot)
     return L.QUESTPINS_AREAS_OBJECTS
 end
 
+-- Writes a quest's title into the one table its dots share, so dots already drawn have it too: the
+-- game can learn a title late, and its color goes by the player's level.
+local function writeTitle(quest)
+    local title = quest.title
+    title[1], title[2] = internal.Titled(ns.Quests.Title(quest.id, quest.name),
+        ns.Quests.DifficultyLevel(quest.id, quest.level), quest.id)
+end
+
 -- A quest's title as Quest Pins writes one: its level, in the color of how hard it is. Kept with
 -- the quest until the next change.
 local function questTitle(quest)
     if not quest.title then
         local record = QuestieDB.Quest(quest.id)
-        local level = ns.Quests.DifficultyLevel(quest.id, record and record.level)
-        quest.title = { internal.Titled(ns.Quests.Title(quest.id, record and record.name or tostring(quest.id)),
-            level, quest.id) }
+        quest.name, quest.level = record and record.name or tostring(quest.id), record and record.level
+        quest.title = {}
+        writeTitle(quest)
     end
     return quest.title
 end
@@ -471,9 +482,11 @@ module.preview = {
 
 -- Starting and stopping ----------------------------------------------------------------------------
 
--- Anything that decides the dots: make them again where they're drawn.
-local function changed()
-    quests, dotsByMap = nil, {}
+-- Anything that decides the dots: make them again where they're drawn, from `read`, the log as
+-- readQuests has it now, or by reading it when they're drawn.
+---@param read? table
+local function changed(read)
+    quests, dotsByMap = read, {}
     if not module.enabled then
         return
     end
@@ -482,7 +495,60 @@ local function changed()
     minimap:Refresh()
 end
 
-local changedSoon = ns.Frames.Coalesce(changed, 0.2, module)
+-- Whether two sets have the same keys.
+local function sameKeys(a, b)
+    for key in pairs(a) do
+        if not b[key] then
+            return false
+        end
+    end
+    for key in pairs(b) do
+        if not a[key] then
+            return false
+        end
+    end
+    return true
+end
+
+-- Whether two readings of the log make the same dots: the same quests in the same order and colors,
+-- with the same objectives finished. Everything else a dot goes by is an option, or never changes.
+local function sameDots(old, new)
+    if #old ~= #new then
+        return false
+    end
+    for i, quest in ipairs(new) do
+        local was = old[i]
+        if was.id ~= quest.id or was.color ~= quest.color or not sameKeys(was.done, quest.done) then
+            return false
+        end
+    end
+    return true
+end
+
+-- The log, the watch list, or the selected quest changed. When that leaves the dots as they are,
+-- they keep their places and only their words are new. With no map showing them there is nothing
+-- to keep: the log is read when one next does.
+local function logChanged()
+    local map = WorldMap.Get()
+    if not (quests and QuestieDB.IsReady() and (module.db.areasMinimap or map and map:IsShown())) then
+        changed()
+        return
+    end
+    local read = readQuests()
+    if not sameDots(quests, read) then
+        changed(read)
+        return
+    end
+    for i, quest in ipairs(quests) do
+        quest.log = read[i].log
+        if quest.title then
+            writeTitle(quest)
+        end
+    end
+    layer:RefreshTooltip()
+end
+
+local changedSoon = ns.Frames.Coalesce(logChanged, 0.2, module)
 
 function module:OnEnable()
     for _, event in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_WATCH_LIST_CHANGED",

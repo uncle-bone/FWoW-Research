@@ -533,6 +533,9 @@ local function addResizeGrip(frame, opts)
     end
     grip:HookScript("OnMouseUp", function()
         saveWindow(frame, opts)
+        if opts.resized then
+            opts.resized()
+        end
     end)
 end
 
@@ -614,7 +617,7 @@ end
 ---switch. Give the table a default of `{}` in the module's defaults, which makes it data.
 ---@param name string the window's global name
 ---@param title string
----@param opts { width: number, height: number, strata: string?, layout: (fun(): table)?, resize: number[]? } `resize` is the least width and height, then the most, and adds Blizzard's grip
+---@param opts { width: number, height: number, strata: string?, layout: (fun(): table)?, resize: number[]?, resized: fun()? } `resize` is the least width and height, then the most, and adds Blizzard's grip; `resized` is called each time the player lets go of it
 ---@return table frame
 function Frames.PortraitWindow(name, title, opts)
     local f = Frames.PortraitFrame(UIParent, title, name)

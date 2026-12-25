@@ -1,56 +1,29 @@
-# What ForeverDB still lacks (ForeverDB 2026-12-24)
+# What ForeverDB still lacks (ForeverDB 2026-12-25)
 
 Quests, quest givers / enders, vendors and trainers the database has no giver, ender, spot, details or name for yet. ForeverDB_Collector fills these in as players meet them (the gaps are also in the database itself: `gaps`). Letters: g no giver, e no ender, s giver without a spot, t ender without a spot, x no quest details, n no title / name.
 
 | | count |
 | --- | --- |
-| quests with a gap | 96 |
+| quests with a gap | 97 |
 | npcs with a gap | 68 |
-| objects with a gap | 5 |
+| objects with a gap | 6 |
 
 ## Where players stood vs the database (ihz)
 
-1060 spots checked against the known spawns: 9 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 66 more than a floor (6 yd) off the known spawn height.
+1023 spots checked against the known spawns: 10 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
 | c10182 | Rexxar | 1 | -1095.3 | 2028.9 | 1357 | 1 |
 | c10182 | Rexxar | 1 | -2285.8 | 2391.5 | 942 | 1 |
 | c10182 | Rexxar | 1 | -2436.8 | 2338.4 | 785 | 1 |
+| c10666 | Gordo | 0 | 2093.5 | 800.8 | 302 | 1 |
 | c3222 | Brave Wildrunner | 1 | -2209.3 | -396.9 | 143 | 1 |
 | c1738 | Deathguard Terrence | 0 | 2228.6 | 255.0 | 131 | 1 |
 | c3367 | Felika | 1 | 1737.3 | -4447.9 | 114 | 1 |
 | c10881 | Bluff Runner Windstrider | 1 | -1289.8 | 101.9 | 57 | 1 |
 | o2043 | Khadgar's Whisker | 0 | -1850.0 | -3047.2 | 54 | 1 |
 | c10665 | Junior Apothecary Holland | 0 | 2397.8 | 397.1 | 52 | 1 |
-
-| Key | Name | Continent | x | y | height | known height | players |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| c11026 | Sprite Jumpsprocket | 0 | -8351.5 | 646.1 | 80.8 | 96 | 1 |
-| c11069 | Jenova Stoneshield | 0 | -8432.3 | 556.5 | 66.7 | 95 | 1 |
-| c1285 | Thurman Mullby | 0 | -8830.5 | 598.6 | 61.9 | 96 | 1 |
-| c1286 | Edna Mullby | 0 | -8823.5 | 599.6 | 61.8 | 96 | 1 |
-| c1287 | Marda Weller | 0 | -8790.4 | 612.5 | 61.4 | 97 | 1 |
-| c1289 | Gunther Weller | 0 | -8792.0 | 611.4 | 61.3 | 97 | 1 |
-| c1289 | Gunther Weller | 0 | -8789.0 | 608.2 | 61.4 | 97 | 1 |
-| c1295 | Lara Moore | 0 | -8777.5 | 642.3 | 61.0 | 97 | 1 |
-| c1313 | Maria Lumere | 0 | -8985.7 | 755.3 | 64.6 | 98 | 1 |
-| c13435 | Khole Jinglepocket | 0 | -8810.3 | 640.9 | 61.1 | 94 | 1 |
-| c13436 | Guchie Jinglepocket | 0 | -8808.9 | 639.4 | 60.9 | 94 | 1 |
-| c1351 | Brother Cassius | 0 | -8518.5 | 797.3 | 61.4 | 107 | 1 |
-| c15659 | Auctioneer Jaxon | 0 | -8813.3 | 661.9 | 61.2 | 97 | 1 |
-| c15659 | Auctioneer Jaxon | 0 | -8812.8 | 655.3 | 60.9 | 97 | 1 |
-| c1646 | Baros Alexston | 0 | -8549.5 | 721.0 | 58.9 | 102 | 1 |
-| c1719 | Warden Thelwater | 0 | -8801.0 | 827.4 | 59.1 | 98 | 1 |
-| c1749 | Lady Katrana Prestor | 0 | -8439.2 | 333.5 | 69.9 | 123 | 1 |
-| c2327 | Shaina Fuller | 0 | -8515.0 | 804.0 | 62.4 | 107 | 1 |
-| c2456 | Newton Burnside | 0 | -8931.7 | 615.3 | 78.2 | 100 | 1 |
-| c2457 | John Burnside | 0 | -8935.8 | 622.9 | 79.3 | 100 | 1 |
-| c2879 | Karrina Mekenda | 0 | -8422.8 | 551.0 | 66.9 | 96 | 1 |
-| c313 | Theocritus | 0 | -9555.1 | -728.0 | 63.0 | 99 | 1 |
-| c313 | Theocritus | 0 | -9551.4 | -724.9 | 91.4 | 99 | 1 |
-| c4551 | Michael Garrett | 0 | 1566.5 | 263.0 | -66.1 | -43 | 1 |
-| c482 | Elling Trias | 0 | -8854.8 | 575.7 | 74.9 | 101 | 1 |
 
 ## Spawn points far from the servers' spawns (spfar)
 
@@ -104,13 +77,13 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | Krol'dok Stronghold | 15 | 2 | 2 | 0 | 0 | 0 | 0 | 94969 Krol'dok No More! (ge), 95056 Krol'dok No More! (ge) |
 | Excavation Site: Wetlands | 14 | 0 | 0 | 2 | 2 | 0 | 0 | 95647 Lost in the Thicket Things (t), 95772 Songblade Search (t), 95795 Fallen in the Fen (s) |
 | Dire Maul | 39 | 2 | 1 | 0 | 0 | 0 | 0 | 1318 Unfinished Gordok Business (ge), 84555 Nostro's Compendium (g) |
+| (quest category 22: class / profession / event) | 75 | 1 | 1 | 0 | 1 | 0 | 0 | 79637 A Ticking Present (ge), 99145 A Winter Veil Gift (t) |
 | Eastern Plaguelands | 115 | 1 | 1 | 1 | 0 | 0 | 0 | 8946 Proof of Life (s), 9378 DND FLAG The Dread Citadel - Naxxramas (ge) |
 | (quest category 368: class / profession / event) | 31 | 0 | 1 | 2 | 0 | 0 | 0 | 9292 Cracked Necrotic Crystal (s), 9310 Faint Necrotic Crystal (s), 98471 Message from the Supreme Magister (e) |
 | Arathi Highlands | 58 | 1 | 1 | 0 | 0 | 0 | 0 | 636 Legends of the Earth (ge) |
 | Blackfathom Deeps | 14 | 2 | 0 | 0 | 0 | 0 | 0 | 78916 The Heart of the Void (g), 78917 The Heart of the Void (g) |
 | Silithus | 119 | 1 | 1 | 0 | 0 | 0 | 0 | 8856 Desert Survival Kits (ge) |
 | (quest category 121: class / profession / event) | 46 | 1 | 1 | 0 | 0 | 0 | 0 | 8869 Sweet Serenity (ge) |
-| (quest category 22: class / profession / event) | 74 | 1 | 1 | 0 | 0 | 0 | 0 | 79637 A Ticking Present (ge) |
 | Gnomeregan | 29 | 2 | 0 | 0 | 0 | 0 | 0 | 80324 The Mad King (g), 80325 The Mad King (g) |
 | Blackrock Depths | 43 | 0 | 0 | 1 | 1 | 0 | 0 | 82062 Ever After (st) |
 | Blackrock Spire | 38 | 0 | 0 | 1 | 1 | 0 | 0 | 5047 Pip Quickwit, At Your Service! (s), 8995 Mea Culpa, Lord Valthalak (t) |

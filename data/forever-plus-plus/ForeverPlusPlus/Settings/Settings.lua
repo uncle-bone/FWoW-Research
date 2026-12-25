@@ -194,17 +194,20 @@ S.newMark = newMark
 local bound = {} -- module name -> functions that put what shows of it back to what's saved
 local live = {} -- the Settings pages that are built, each with Relayout()
 
----Runs `fn` now and whenever the module changes.
+---Runs `fn` now and whenever the module changes; not now with `later`, for rows still being made.
 ---@param name string
 ---@param fn fun()
-function S.bind(name, fn)
+---@param later? boolean
+function S.bind(name, fn, later)
     local list = bound[name]
     if not list then
         list = {}
         bound[name] = list
     end
     list[#list + 1] = fn
-    fn()
+    if not later then
+        fn()
+    end
 end
 local bind = S.bind
 
@@ -258,11 +261,16 @@ local function refreshModule(name)
     relayout()
 end
 
----Puts everything that shows any module back to what's saved.
+---Puts everything that shows any module back to what's saved, each once: one function can follow
+---many modules (a search's results).
 function S.refreshAll()
+    local ran = {}
     for _, list in pairs(bound) do
         for _, fn in ipairs(list) do
-            fn()
+            if not ran[fn] then
+                ran[fn] = true
+                fn()
+            end
         end
     end
     relayout()
@@ -911,14 +919,13 @@ function S.BuildDebugPage(frame)
     end
     build(widthOf())
     -- Made again once a resize settles, at the new width.
-    local refit = ns.Frames.Coalesce(function()
+    S.whenSettled(frame, function()
         local width = widthOf()
         if width ~= built then
             build(width)
             scroll:SetVerticalScroll(0)
         end
-    end, 0.1)
-    frame:HookScript("OnSizeChanged", refit)
+    end)
     frame:HookScript("OnShow", function()
         update()
     end)

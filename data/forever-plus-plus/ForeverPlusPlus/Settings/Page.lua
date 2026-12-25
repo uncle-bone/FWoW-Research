@@ -205,10 +205,21 @@ function S.NewPage(frame, formName)
         local at, made, bound, listed, bands = {}, {}, {}, {}, {}
         local note, onNote = nil, nil
         local NONE = {}
+        -- One function for every module listed, so S.refreshAll runs it once. While the results
+        -- don't show they only go stale, and are refreshed as they show again (places.Freshen):
+        -- they'd otherwise be drawn again for each change made on any page after a search.
+        local stale = false
+        local function changed()
+            if searching and frame:IsVisible() then
+                view.Refresh()
+            else
+                stale = true
+            end
+        end
         local function follow(name)
             if not bound[name] then
                 bound[name] = true
-                S.bind(name, view.Refresh)
+                S.bind(name, changed, true) -- places.Set refreshes once every row is made
             end
         end
         local function tag(key, from, shown)
@@ -332,9 +343,16 @@ function S.NewPage(frame, formName)
         ---Stops following the modules it listed: for a list that's being thrown away.
         function places.Release()
             for name in pairs(bound) do
-                S.unbind(name, view.Refresh)
+                S.unbind(name, changed)
             end
             view:Hide()
+        end
+        ---Refreshes the rows if a module they show changed while they were hidden.
+        function places.Freshen()
+            if stale then
+                stale = false
+                view.Refresh()
+            end
         end
         -- A line under the rows: that there are none, or how many more there are.
         local last = CreateFrame("Button", nil, view)
@@ -422,6 +440,7 @@ function S.NewPage(frame, formName)
             end)
             lastText:SetText(text or "")
             lastText:SetTextColor(DISABLED_FONT_COLOR:GetRGB())
+            stale = false
             view.Refresh()
             layoutStack(view)
         end
@@ -488,6 +507,10 @@ function S.NewPage(frame, formName)
     local tabScroll = CreateFrame("ScrollFrame", nil, frame)
     tabScroll:SetPoint("TOPLEFT", 7, -TAB_TOP)
     tabScroll:SetSize(tabRoom, TAB_HEIGHT)
+    if form.window then
+        -- By its right edge too, so it's never over those tabs while the window is being resized.
+        tabScroll:SetPoint("TOPRIGHT", -(extrasWidth + 28 + 16), -TAB_TOP)
+    end
     local tabRow = CreateFrame("Frame", nil, tabScroll)
     tabRow:SetHeight(TAB_HEIGHT)
     tabScroll:SetScrollChild(tabRow)
@@ -670,6 +693,9 @@ function S.NewPage(frame, formName)
     local head = CreateFrame("Frame", nil, frame)
     head:SetPoint("TOPLEFT", paneLeft, -(BODY_TOP + 2 + pad))
     head:SetSize(paneWidth, HEAD)
+    if form.window then
+        head:SetPoint("TOPRIGHT", -paneRight, -(BODY_TOP + 2 + pad)) -- its buttons follow a resize as it goes
+    end
     local pane = Kit.NewScroll(frame)
     pane:SetPoint("BOTTOMRIGHT", -paneRight, 8)
     -- The page starts under the head: under its one line where the form has the room to put the
@@ -1221,7 +1247,7 @@ function S.NewPage(frame, formName)
                 end
                 function shelf.OnExpand(on)
                     state.big = on or nil
-                    S.unbind(name, view.Refresh)
+                    S.unbind(name, view.Changed)
                     view:Hide()
                     views[name] = nil
                     if selected == name then
@@ -1470,7 +1496,14 @@ function S.NewPage(frame, formName)
         endBand()
         -- The view is as wide as the pane's room again, so each band's column is at its right.
         narrow(fullWidth)
-        S.bind(name, view.Refresh)
+        -- Refreshed only while it's the module picked on a page that shows: choose() refreshes any
+        -- other as it's picked, and the page's OnShow this one.
+        function view.Changed()
+            if selected == name and frame:IsVisible() then
+                view.Refresh()
+            end
+        end
+        S.bind(name, view.Changed)
         viewWidth = paneWidth
         return view
     end
@@ -1667,6 +1700,11 @@ function S.NewPage(frame, formName)
     local chipRow = CreateFrame("Frame", nil, frame)
     chipRow:SetPoint("BOTTOMLEFT", head, "BOTTOMLEFT", 0, 2)
     chipRow:SetSize(paneWidth, 20)
+    if form.window then
+        -- By the head's right edge too, and cut there, so they stay in the window as it's dragged.
+        chipRow:SetPoint("BOTTOMRIGHT", head, "BOTTOMRIGHT", 0, 2)
+        chipRow:SetClipsChildren(true)
+    end
     chipRow:Hide()
     local chips, drawResults = {}, nil
     local chipLeft = 0
@@ -2196,6 +2234,7 @@ function S.NewPage(frame, formName)
         end
         found.view:SetShown(searching ~= nil)
         if searching then
+            found.Freshen()
             found.Layout()
             content:SetHeight(found.view:GetHeight())
             look(nil)
@@ -2222,7 +2261,7 @@ function S.NewPage(frame, formName)
             -- built again.
             local view = views[name]
             if view and view.examples ~= not ns.db.hideExamples then
-                S.unbind(name, view.Refresh)
+                S.unbind(name, view.Changed)
                 view:Hide()
                 views[name] = nil
             end
@@ -2361,8 +2400,12 @@ function S.NewPage(frame, formName)
         end
     end
 
-    ---Lays the page out again, after a module changed or something a row shows by did.
+    ---Lays the page out again, after a module changed or something a row shows by did. A hidden
+    ---page waits for its OnShow, which refreshes and lays out everything.
     function page.Relayout()
+        if not frame:IsVisible() then
+            return
+        end
         drawProfile()
         arrange()
     end
@@ -2392,7 +2435,7 @@ function S.NewPage(frame, formName)
         headNewWide(false)
         headNewWide = S.newLabel(head, headTitle, titleRoom(true))
         for name, view in pairs(views) do
-            S.unbind(name, view.Refresh)
+            S.unbind(name, view.Changed)
             view:Hide()
         end
         wipe(views)

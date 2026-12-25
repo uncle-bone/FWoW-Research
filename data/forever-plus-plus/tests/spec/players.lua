@@ -218,17 +218,28 @@ do
         local entry = Players.Get(guid, name)
         return entry and entry.level
     end
-    -- In play the strangers grow past their limit by the slack before a prune takes them back.
+    -- In play the strangers grow past their limit; past the slack too, the next login prunes them
+    -- back, the same day or not.
     local full = LIMITS.other + SLACK.other
+    local pruned = game.clock
+    ns.db = { playersPruned = pruned }
     crowd(1, full - 1)
-    eq(kept(), full + 3, "players: no prune within the slack")
+    eq(ns.db.playersPruned, pruned, "players: within the slack, the next login has no prune to do")
     crowd(full, full)
-    eq(kept(), LIMITS.other + 3, "players: past the slack, strangers back to their limit")
+    eq(kept(), full + 4, "players: past the slack, no prune in play")
+    eq(ns.db.playersPruned, nil, "players: but at the next login")
+    Players.PruneDaily(ns.db, all)
+    eq(kept(), LIMITS.other + 3, "players: which has strangers back to their limit")
     eq(Players.Get("Player-1-0001", "Early Bird"), nil, "players: the oldest stranger went first")
     eq(level("Player-1-0002", "Old Friend"), 44, "players: a flood of strangers leaves a friend")
     eq(level("Player-1-0003", "Guild Mate"), 55, "players: and a guildmate")
     eq(level("Player-1-0004", "Party Pal"), 22, "players: and someone grouped with")
-    crowd(full + 1, full + LIMITS.other)
+    -- A session of days: at MOST times the limit it's pruned in play after all.
+    crowd(full + 1, full + LIMITS.other * (Players.MOST - 1) - 1)
+    eq(kept(), LIMITS.other * Players.MOST + 2, "players: a list that never sees a login grows")
+    crowd(full + LIMITS.other * (Players.MOST - 1), full + LIMITS.other * (Players.MOST - 1))
+    eq(kept(), LIMITS.other + 3, "players: but no further than MOST times its limit")
+    ns.db = nil
     Players.Prune(all)
     eq(level("Player-1-0002", "Old Friend"), 44, "players: a friend stays through another day and the login prune")
     eq(level("Player-1-0003", "Guild Mate"), 55, "players: a guildmate too")
@@ -257,6 +268,110 @@ do
     eq(Players.Get("Player-1-F001", "Pal1 Friend"), nil, "players: oldest first")
     eq(level("Player-1-5555", "Some Stranger"), 9, "players: and the newest stranger stays")
     eq(level("Player-1-G003", "Mate3 Guild"), 3, "players: a guildmate within the limit is untouched")
+    ns.playersDB = nil
+end
+
+-- After a login that didn't prune, the first player written counts everyone kept by their kind alone:
+-- every saved format counted as Unpack reads it, junk left out.
+do
+    UnitIsPlayer = function() return false end
+    game.clock = 1800000000
+    local saved = {
+        a = "1-A;oak;f1666000;MAGE,50,1666666,Gnome,Red",
+        b = "1-B;;f-5;MAGE,,1666666,,A;B, C",
+        c = ";elm;g1666000;,50,1666666,Gnome,Red",
+        d = "1-D;ash;p1666000;MAGE,50,1666666,Gnome,",
+        e = "1-E;fir;;MAGE,50,1666666,Gnome,Red",
+        f = "1-F;fir;x12;MAGE,50,1666666,Gnome,Red", -- a letter that's no kind
+        g = "1-G;fir;f;MAGE,50,1666666,Gnome,Red", -- a kind with no time
+        h = "MAGE,50,1666666,Gnome,Red", -- 1.9.1
+        i = "1-I;yew;MAGE,50,1666666,Gnome,Red;f12;x", -- no kind, a ";" in the guild
+        j = "MAGE,50,1666666,Gnome,A;B;f12;MAGE,50,1666666,Gnome,Red",
+        k = "1-K;yew;f12;MAGE,fifty,1666666,Gnome,Red", -- junk from here
+        l = "nonsense", m = ";;;", n = 5, o = {},
+    }
+    for kind, expected in pairs({ friend = 2, guild = 1, group = 1, other = 3 }) do
+        T.load("Lib/Players")
+        local Players = ns.Players
+        local unpack, read = Players.Unpack, 0
+        local byUnpack = 0
+        ns.playersDB = { ClassicBetaPvE = {} }
+        for key, value in pairs(saved) do
+            local entry = unpack(value)
+            byUnpack = byUnpack + (entry and entry.kind == kind and 1 or 0)
+            ns.playersDB.ClassicBetaPvE[key] = value
+        end
+        eq(byUnpack, expected, "players: Unpack's own count of " .. kind)
+        -- Seen by when the login prune is asked for: once the count is past the limit.
+        Players.LIMITS[kind], Players.SLACK[kind] = expected + 1, 0
+        ns.db = { playersPruned = 1 }
+        Players.Unpack = function(...)
+            read = read + 1
+            return unpack(...)
+        end
+        Players.Learn("Player-1-N1", "New One", { level = 1, kind = kind })
+        eq(ns.db.playersPruned, 1, "players: counted no more than is kept: " .. kind)
+        eq(read < 14, true, "players: only the old formats and junk are unpacked to count")
+        Players.Learn("Player-1-N2", "Next One", { level = 1, kind = kind })
+        eq(ns.db.playersPruned, nil, "players: nor fewer: " .. kind)
+    end
+    ns.playersDB, ns.db = nil, nil
+end
+
+-- Looking for a namesake reads the entries under that first name, not the whole realm's, and finds
+-- everyone a walk over the realm would, whatever was written or pruned since the last search.
+do
+    UnitIsPlayer = function() return false end
+    T.load("Lib/Players")
+    local Players = ns.Players
+    game.clock = 1800000000
+    ns.playersDB = {}
+    local function level(guid, name)
+        local entry = Players.Get(guid, name)
+        return entry and entry.level
+    end
+    for i = 1, 2000 do
+        Players.Learn("Player-1-C" .. i, "P" .. i .. " Crowd", { level = 10 })
+    end
+    Players.Learn("Player-1-T1", "Thorin Oak", { level = 1 })
+    Players.Learn("Player-1-T2", "Thorin Elm", { level = 2 })
+    eq(level("Player-1-T2", "Thorin"), 2, "namesakes: kept by surname, found by GUID")
+    eq(level("Player-1-T9", "Thorin"), nil, "namesakes: one not kept isn't found")
+    local steps = 0
+    debug.sethook(function() steps = steps + 100 end, "", 100)
+    level("Player-1-T9", "Thorin")
+    debug.sethook()
+    eq(steps < 2000, true, "namesakes: without reading the whole realm (" .. steps .. " instructions)")
+
+    -- Learned after the first search, by GUID alone, then their surname too.
+    Players.Learn("Player-1-T3", "Thorin Ash", { level = 3 })
+    Players.Learn("Player-1-T4", "Thorin", { level = 4 })
+    Players.Learn("Player-1-T4", "Thorin Fir", { level = 5 })
+    eq(level("Player-1-T3", "Thorin"), 3, "namesakes: one learned since is found")
+    eq(level(nil, "Thorin Fir"), 5, "namesakes: kept by GUID, found by the surname learned since")
+    eq(level("Player-1-T2", "Thorin"), 2, "namesakes: with the earlier ones still found")
+
+    -- Pruned, and seen again.
+    game.clock = game.clock + Players.MAX_AGE - 60
+    Players.Learn("Player-1-T1", "Thorin Oak", { level = 1 })
+    Players.Learn("Player-1-T3", "Thorin Ash", { level = 3 })
+    game.clock = game.clock + 120
+    Players.Prune(ns.playersDB)
+    eq(level("Player-1-T2", "Thorin"), nil, "namesakes: one pruned is gone")
+    eq(level("Player-1-T3", "Thorin"), 3, "namesakes: one kept is still found")
+    Players.Learn("Player-1-T2", "Thorin Elm", { level = 22 })
+    eq(level("Player-1-T2", "Thorin"), 22, "namesakes: and the pruned one once seen again")
+    -- An entry gone by another hand, then learned again: no ring of keys to go round for ever.
+    ns.playersDB.ClassicBetaPvE["thorin elm"] = nil
+    eq(level("Player-1-T2", "Thorin"), nil, "namesakes: an entry gone isn't found")
+    Players.Learn("Player-1-T2", "Thorin Elm", { level = 23 })
+    eq(level("Player-1-T2", "Thorin"), 23, "namesakes: and is once learned again")
+    eq(level("Player-1-T9", "Thorin"), nil, "namesakes: and the search still ends")
+
+    -- Another saved table has namesakes of its own.
+    ns.playersDB = {}
+    Players.Learn("Player-1-T1", "Thorin Oak", { level = 1 })
+    eq(level("Player-1-T2", "Thorin"), nil, "namesakes: none from another list")
     ns.playersDB = nil
 end
 

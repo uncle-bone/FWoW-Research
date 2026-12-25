@@ -511,9 +511,9 @@ end
 
 local plates -- set below
 
--- The recent allies list may load after login, or change: recolor.
+-- The recent allies list may load after login, or change: recolor, and dim or not (isStranger).
 local function onRecentAllies()
-    if settings.recentAllies ~= "off" then
+    if settings.recentAllies ~= "off" or settings.dimOthers then
         plates:Refresh()
     end
 end
@@ -831,6 +831,6 @@ module:OnWhile("playerInstanceNames", whileInstanceNames)
 -- Dim Other Players leaves your target bright, so the plates follow the target.
 module:OnWhile("playerDimOthers", {
     PLAYER_TARGET_CHANGED = function()
-        plates:Refresh()
+        plates:Retarget()
     end,
 })

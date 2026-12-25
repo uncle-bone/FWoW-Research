@@ -457,3 +457,59 @@ eq(selected(), true, "map menu reflects the enabled setting")
 checkMaps({ [2] = { 2 } })
 toggle()
 checkMaps(all)
+
+-- A pin is of a kind only when every quest of it is, and a plain one otherwise.
+local function kindOf(...)
+    for i, fields in ipairs({ ... }) do
+        rules.info[i] = fields
+    end
+    rules.byMap = { [1411] = { { kind = "npc", id = 1, xs = { 0.5 }, ys = { 0.4 }, quests = { 1, 2 } } } }
+    local kind
+    worldFill(1411, function(_, _, pin) kind = pin.kind end)
+    return kind
+end
+pins.db.profession = true
+eq(kindOf({ level = 30, classes = 1 }, { level = 30, classes = 1 }), addon.L.QUESTPINS_KIND_CLASS, "pin kind: all of one")
+eq(kindOf({ level = 30, classes = 1 }, { level = 30 }), nil, "pin kind: mixed with a plain quest")
+eq(kindOf({ level = 30 }, { level = 30, classes = 1 }), nil, "pin kind: a plain quest first")
+eq(kindOf({ level = 30 }, { level = 30 }), nil, "pin kind: only plain quests")
+
+-- A giver's grouped spawns are kept from draw to draw, but only for the same map, size, limit, and
+-- giver, and never under Explored Areas Only.
+rules.info = { [1] = { level = 30 } }
+local giver = { kind = "npc", id = 1, xs = { 0.5, 0.53, 0.9 }, ys = { 0.4, 0.4, 0.4 }, quests = { 1 } }
+rules.byMap = { [1411] = { giver }, [1412] = { giver } }
+local width, height, explored = 1000, 667, true
+addon.WorldMap.Get = function()
+    return { GetCanvas = function()
+        return { GetWidth = function() return width end, GetHeight = function() return height end }
+    end }
+end
+addon.WorldMap.Explored = function(_, x) return explored or x > 0.6 end
+local here = 0.5
+addon.WorldMap.PlayerPosition = function(mapID) return mapID, here, 0.4 end
+local function spots(mapID)
+    local out = {}
+    worldFill(mapID or 1411, function(x, _, pin) out[#out + 1] = x .. "x" .. pin.count end)
+    return table.concat(out, " ")
+end
+eq(spots(), "0.5x2 0.9x1", "groups: spawns close together share a pin")
+eq(spots(), "0.5x2 0.9x1", "groups: and the next time")
+here = 0.6
+eq(spots(), "0.53x2 0.9x1", "groups: at the spawn nearest the player as they move")
+width = 3000
+eq(spots(), "0.5x1 0.53x1 0.9x1", "groups: a bigger map sets them apart")
+pins.db.clusterLimit = 1
+eq(spots(), "0.53x3", "groups: Max Pins changed")
+pins.db.clusters = false
+eq(spots(), "0.53x3", "groups: Group Nearby Spawns off is one pin")
+pins.db.clusters, pins.db.clusterLimit, width = true, 6, 1000
+eq(spots(1412), "0.53x2 0.9x1", "groups: another map")
+pins.db.explored, explored = true, false
+eq(spots(), "0.9x1", "groups: unexplored spawns are left out")
+explored = true
+eq(spots(), "0.53x2 0.9x1", "groups: and there once explored")
+pins.db.explored = false
+giver = { kind = "npc", id = 1, xs = { 0.2 }, ys = { 0.4 }, quests = { 1 } }
+rules.byMap = { [1411] = { giver } }
+eq(spots(), "0.2x1", "groups: an index read again has its own")

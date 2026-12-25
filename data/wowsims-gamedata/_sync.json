@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 1275,
+ "file_count": 1277,
  "files": {
   ".gitattributes": {
    "bytes": 478,
@@ -31,12 +31,12 @@
    "sha256": "e09326d9509ee819bb6e857d67098cd3217ee0f66902d76d451d2a004bc448b9"
   },
   "hotfix-pushes.txt": {
-   "bytes": 82271,
-   "sha256": "3613ba2696d9c2f557fffa9973b9c94b0ed8d33dbb164904f5e153466608a08f"
+   "bytes": 82283,
+   "sha256": "c50d2711fb46c06ee6bdb9fbcc832fe4a2e59eec96836d28190084c933720b3b"
   },
   "items/items.txt": {
-   "bytes": 5528392,
-   "sha256": "f01ba429c6cc2f8c20b7d5a0d26cb6aa2e0c329c14ddae446c4123c9643a3e89"
+   "bytes": 5528700,
+   "sha256": "b447f4d4a75881e42a8b70f592b052dc3fe1e310e19ebad829e490cf453715de"
   },
   "patches/1.60.1.70009/hotfix-16781678/CHANGES.md": {
    "bytes": 459,
@@ -4762,6 +4762,14 @@
    "bytes": 440,
    "sha256": "9c1bbdf5e23851e1429186250da0b5ba5dc7b84c7af0e56694bba08ab40ad3c4"
   },
+  "patches/1.60.1.71619/hotfix-115238+1/CHANGES.md": {
+   "bytes": 533,
+   "sha256": "06630e7fcd6f86ea46d1ae1562721e7266d3c80d16098d7613b138d0b2af09a1"
+  },
+  "patches/1.60.1.71619/hotfix-115238+1/items.txt": {
+   "bytes": 300,
+   "sha256": "1cd43c343eab1ba90705d6d04834ac49913f7a73108c3cec841ff3dd8ae76fcd"
+  },
   "patches/1.60.1.71619/hotfix-115244/CHANGES.md": {
    "bytes": 401,
    "sha256": "fc174238bb3ff70d2fec2f32782e642050089d4de13130a50be1988c98f62d90"
@@ -4951,8 +4959,8 @@
    "sha256": "4a1c50eb82638d102086baeaba26ad92f146e894ed6f5c346d4ac09aba50b305"
   },
   "state.json": {
-   "bytes": 202,
-   "sha256": "5bbaf3bf28a37a2d0e34d27b25f4a38dada82bc42863830a7f96ea9bb91dd93f"
+   "bytes": 201,
+   "sha256": "7aa9b477713f2dbd2c6b725b2a1ab0ac4d188bc1c97af1564f42f9c45f1fe379"
   },
   "tables/AreaGroupMember.txt": {
    "bytes": 47708,
@@ -5103,12 +5111,12 @@
    "sha256": "79e01bb72f798237acbb3fd7896815eb8f7074ca622b19c93e8cbd9221e9a169"
   }
  },
- "last_changed_utc": "2026-12-24T15:54:17Z",
+ "last_changed_utc": "2026-12-25T15:57:53Z",
  "source": "https://github.com/wowsims/gamedata",
- "total_bytes": 34494942,
+ "total_bytes": 34496094,
  "upstream_commit": {
-  "date": "2026-12-24T00:42:59Z",
-  "message": "Hotfix: 1.60.1.71619 hotfix 113081, 113149, 113153, 113180, 113201 and 29 more (2026-12-24) (#614)",
-  "sha": "13a9fc1984d21827404cd1c3ed72beea23e9264d"
+  "date": "2026-12-25T04:12:12Z",
+  "message": "Hotfix: 1.60.1.71619 hotfix 115238, 17063419 (2026-12-25) (#615)",
+  "sha": "4c6da28aee693b8c3eb1a6f3916eb44df4efc38d"
  }
 }

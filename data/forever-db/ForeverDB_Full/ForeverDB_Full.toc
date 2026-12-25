@@ -3,8 +3,10 @@
 ## Category: ForeverDB
 ## Group: ForeverDB
 ## Notes: The complete ForeverDB: every drop source of every item (uncapped), every map position and which source each entry came from. Loaded only when an addon asks for it (global ForeverDBFull).
+## IconTexture: Interface\AddOns\ForeverDB_Full\icon
+## X-Extra-Files: icon.tga
 ## Author: Fatedfr
-## Version: 2026.12.24.321
+## Version: 2026.12.25.328
 ## LoadOnDemand: 1
 ## X-License: GPL-3.0 - sources and their licences in LICENSE-DATA.txt
 ## X-Website: https://github.com/foreverfraddons/forever-db

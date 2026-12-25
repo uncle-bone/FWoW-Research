@@ -119,12 +119,12 @@
    "sha256": "e5a23bb8674a48e6cd5f16ee799ade7909bd9cfeef0ce87e3203f68731a96e48"
   },
   "data/gear-stats.json": {
-   "bytes": 147000,
-   "sha256": "17cd5fa97ddf0cc4d54ff346e96b7dcb551d9d6a884744c9824387bca1ff38ef"
+   "bytes": 147665,
+   "sha256": "f656efcd5b657d420fcd8f4f47da7a3ab75503ae28fb5eea78db1fd15cb116c2"
   },
   "data/gear.json": {
-   "bytes": 328827,
-   "sha256": "570eb4f058852361861b5ef9256a3bb2343116f808c868941b6dc2069779e86b"
+   "bytes": 328344,
+   "sha256": "39841396dd82fb44a37ab867fb0a7e879dfa578159a11ccd134f35a943b1d60f"
   },
   "data/item-info.json": {
    "bytes": 1533,
@@ -135,8 +135,8 @@
    "sha256": "3d57b44ba0b337a5dc62f0e1c2a05776be9a91dcd07949efc6fdfd71e5778fc5"
   },
   "data/logs.json": {
-   "bytes": 33106,
-   "sha256": "3b2c6f7e0e3f962395c29197948885b41739e5933afb0afd1610f2e02fd675af"
+   "bytes": 33111,
+   "sha256": "ce91db4e7229b19003f0d325967ba9b57582c4ee32ba0ff1df5e516b769d956e"
   },
   "data/pvp.json": {
    "bytes": 6225,
@@ -147,8 +147,8 @@
    "sha256": "18252ecc2641883ce900f9f1d4c8370e2159d00828a321f1368cd81b7c017d03"
   },
   "data/sims.json": {
-   "bytes": 45797,
-   "sha256": "21f70cd0092d7127dcf2ecea7b402e0c23a548576805d94c85b4cec5b31b7cfb"
+   "bytes": 45807,
+   "sha256": "e3b31d24068413a06c87b685b5878a7d04a3b58eacfa09eb69a4f3b9d4b74e8b"
   },
   "data/spells.json": {
    "bytes": 93187,
@@ -164,7 +164,7 @@
   },
   "data/talents.json": {
    "bytes": 56238,
-   "sha256": "84d322f88824f15550e4e493e40ffb14258658c011ed881a140e74f305fcfbec"
+   "sha256": "056e3c5e0a291e21ec1ebd9a6b9d621e4edafd6fb8959e66782064fc71a3982e"
   },
   "index.html": {
    "bytes": 6031,
@@ -287,12 +287,12 @@
    "sha256": "9b23664a218913e9ee4ca1bb5bcc190f2bf917a637a3bc5d40cdc7e53c0fff9f"
   }
  },
- "last_changed_utc": "2026-12-24T22:46:36Z",
+ "last_changed_utc": "2026-12-25T15:57:51Z",
  "source": "https://github.com/forevertiers/forevertiers.github.io",
- "total_bytes": 7931696,
+ "total_bytes": 7931893,
  "upstream_commit": {
-  "date": "2026-12-24T17:52:03Z",
-  "message": "Guides: re-read the Wowhead guides edited since the last sync",
-  "sha": "09559767da9ea4108f456a1943087d8ad992ee16"
+  "date": "2026-12-25T14:51:51Z",
+  "message": "Gear stats: WoWSims Forever v1.0.142",
+  "sha": "f72098868ee41c020382c24c956b8e40efb31763"
  }
 }

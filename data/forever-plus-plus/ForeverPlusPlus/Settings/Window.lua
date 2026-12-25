@@ -9,7 +9,7 @@
 -- tabs at the right end of its tab row (Page.lua's `window` form).
 local _, ns = ...
 
-local type, rawget = type, rawget
+local pairs, type, rawget = pairs, type, rawget
 local CreateFrame = CreateFrame
 local L = ns.L
 local S = ns.SettingsUI
@@ -20,7 +20,9 @@ local NAME = "ForeverPlusPlusSettings" -- a global name, so Escape closes it
 local WIDTH, HEIGHT = 1160, 700
 local MIN_WIDTH, MIN_HEIGHT, MAX_WIDTH, MAX_HEIGHT = 960, 460, 1800, 1300
 local TOP, BOTTOM, SIDE = 62, 10, 8 -- the window's art around the page: its title, portrait, and the strip under them
+local SETTLE = 0.2 -- seconds with no change of size before what's made at a width is made again
 local window, page
+local settling = {} -- what waits for a drag to settle: its timer -> what to run
 
 -- Where the window was left.
 local function saved()
@@ -36,6 +38,34 @@ function S.windowShown()
     return window ~= nil and window:IsShown() and true or false
 end
 
+---Runs `fn` once `frame` has kept one size for a moment, or as soon as the window's grip is let go.
+---For what is made again at each width: the game never frees a frame, so doing that all through a
+---drag would leave every one of them behind. Frames.Coalesce won't do, since it counts from the
+---first change and so runs over and over while the drag goes on.
+---@param frame table
+---@param fn fun()
+function S.whenSettled(frame, fn)
+    local timer = ns.Frames.Timer()
+    local function run()
+        settling[timer] = nil
+        fn()
+    end
+    frame:HookScript("OnSizeChanged", function()
+        settling[timer] = run
+        timer:Start(SETTLE, run)
+    end)
+end
+
+-- The grip was let go: what waits runs now.
+local function settle()
+    local waiting = settling
+    settling = {}
+    for timer, run in pairs(waiting) do
+        timer:Cancel()
+        run()
+    end
+end
+
 ---Shows the window, made the first time, and returns its page (S.NewPage's).
 ---@return table page
 function S.showWindow()
@@ -46,6 +76,7 @@ function S.showWindow()
             strata = "HIGH", -- as Blizzard's panel is: under the popups and menus the page opens
             layout = saved,
             resize = { MIN_WIDTH, MIN_HEIGHT, MAX_WIDTH, MAX_HEIGHT }, -- the grip in its bottom right corner
+            resized = settle,
         })
         -- Blizzard's Settings panel is a flat dark panel the game shows through a little
         -- (SettingsFrameTemplate's FlatPanelBackgroundTemplate, in PANEL_BACKGROUND_COLOR), not
@@ -79,10 +110,7 @@ function S.showWindow()
         S.addLive(page)
         -- The page's rows are made at its width: once a drag of the grip settles, it fits them to
         -- the new one. Its height follows by itself.
-        local fit = ns.Frames.Coalesce(function()
-            page.Resize()
-        end, 0.1)
-        content:SetScript("OnSizeChanged", fit)
+        S.whenSettled(content, page.Resize)
     end
     window:Show()
     return page

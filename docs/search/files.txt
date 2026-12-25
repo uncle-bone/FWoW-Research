@@ -10051,6 +10051,8 @@ data/everloot/web/scripts/account-profiles-legacy.integration.mjs
 data/everloot/web/scripts/account-profiles.integration.mjs
 data/everloot/web/scripts/accounts.integration.mjs
 data/everloot/web/scripts/api-key-expiry.integration.mjs
+data/everloot/web/scripts/armory-crawl.test.ts
+data/everloot/web/scripts/armory-crawl.ts
 data/everloot/web/scripts/assistant-oauth-fixture.sql
 data/everloot/web/scripts/backup-r2.mjs
 data/everloot/web/scripts/backup-r2.test.ts
@@ -10116,6 +10118,8 @@ data/everloot/web/src/app/HomeTrust.tsx
 data/everloot/web/src/app/about/about.test.tsx
 data/everloot/web/src/app/about/page.tsx
 data/everloot/web/src/app/accessibility/page.tsx
+data/everloot/web/src/app/account/assistant/authorize/NoLinkedCharacter.test.tsx
+data/everloot/web/src/app/account/assistant/authorize/NoLinkedCharacter.tsx
 data/everloot/web/src/app/account/assistant/authorize/page.tsx
 data/everloot/web/src/app/account/assistant/page.tsx
 data/everloot/web/src/app/account/page.test.tsx
@@ -10502,6 +10506,7 @@ data/everloot/web/src/app/database/items/category-page.test.tsx
 data/everloot/web/src/app/database/items/category-page.tsx
 data/everloot/web/src/app/database/items/icons.test.tsx
 data/everloot/web/src/app/database/items/page.tsx
+data/everloot/web/src/app/database/list-columns.test.tsx
 data/everloot/web/src/app/database/list-hrefs.ts
 data/everloot/web/src/app/database/list-parts.test.ts
 data/everloot/web/src/app/database/list-parts.tsx
@@ -11030,6 +11035,7 @@ data/everloot/web/src/components/SocialSignIn.test.tsx
 data/everloot/web/src/components/SocialSignIn.tsx
 data/everloot/web/src/components/TerrainGearTable.tsx
 data/everloot/web/src/components/TrackedDownload.tsx
+data/everloot/web/src/components/TrailNav.tsx
 data/everloot/web/src/components/YourEverloot.tsx
 data/everloot/web/src/components/account-controls.test.tsx
 data/everloot/web/src/components/account-menu.test.tsx
@@ -11244,6 +11250,7 @@ data/everloot/web/src/components/ui/FilterBar.tsx
 data/everloot/web/src/components/ui/FilterMenus.tsx
 data/everloot/web/src/components/ui/Icon.tsx
 data/everloot/web/src/components/ui/InShort.tsx
+data/everloot/web/src/components/ui/LinkMenu.tsx
 data/everloot/web/src/components/ui/LinkTabs.tsx
 data/everloot/web/src/components/ui/OpenData.tsx
 data/everloot/web/src/components/ui/PageHeader.tsx
@@ -12263,6 +12270,7 @@ data/forever-db/combed/dbc-relay-m8ua7qb3lt18.DBCollectorData.json
 data/forever-db/combed/dbc-relay-omfe48s82oc9.DBCollectorData.json
 data/forever-db/combed/dbc-relay-rx3arspcuu2o.DBCollectorData.json
 data/forever-db/combed/dbc-relay-ugbpy8wgzns6.DBCollectorData.json
+data/forever-db/combed/dbc-u13260d0f8fcaxwfb8tw-e29.DBCollectorData.json
 data/forever-db/combed/dbc-u291dfdc68f12x45yfhg-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u3f88c0b30b7fxhojych-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u4d75d9779c1bxh0otkm-e1.DBCollectorData.json
@@ -12301,6 +12309,7 @@ data/forever-db/combed/dbc-u93a104862ccexlvurli-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u93a104862ccexp1rn1v-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u9d49447a6009x6dbsmk-e1.DBCollectorData.json
 data/forever-db/combed/dbc-ua33bbe570418xqmtcxw-e1.DBCollectorData.json
+data/forever-db/combed/dbc-uaa16cc386245xe3frym-e1.DBCollectorData.json
 data/forever-db/combed/dbc-uae51eaa1f37ex5ptro4-e1.DBCollectorData.json
 data/forever-db/combed/dbc-ubd6262608c0cx5915gm-e1.DBCollectorData.json
 data/forever-db/combed/dbc-ucf7276ec3c14x6zcx2d-e1.DBCollectorData.json
@@ -12321,6 +12330,7 @@ data/forever-db/combed/dbc-ufd99585026eexpta4z5-e1.DBCollectorData.json
 data/forever-db/combed/qrec-16d32a1151c7-relay-gy0hud.QuesticusCollect.json
 data/forever-db/combed/qrec-16d32a1151c7-relay-vtim2y.QuesticusCollect.json
 data/forever-db/combed/qrec-16d32a1151c7-relay-z7lstn.QuesticusCollect.json
+data/forever-db/curseforge-art/README.md
 data/forever-db/feed/feed.json
 data/forever-db/fixes.json
 data/forever-db/incoming/dbc-relay-5dmfb49rvidg.DBCollectorData.json
@@ -12332,6 +12342,7 @@ data/forever-db/incoming/dbc-relay-m8ua7qb3lt18.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-omfe48s82oc9.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-rx3arspcuu2o.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-ugbpy8wgzns6.DBCollectorData.json
+data/forever-db/incoming/dbc-u13260d0f8fcaxwfb8tw-e29.DBCollectorData.json
 data/forever-db/incoming/dbc-u291dfdc68f12x45yfhg-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u3f88c0b30b7fxhojych-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u4d75d9779c1bxh0otkm-e1.DBCollectorData.json
@@ -12373,6 +12384,7 @@ data/forever-db/incoming/dbc-u93a104862ccexlvurli-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u93a104862ccexp1rn1v-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u9d49447a6009x6dbsmk-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-ua33bbe570418xqmtcxw-e1.DBCollectorData.json
+data/forever-db/incoming/dbc-uaa16cc386245xe3frym-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-uae51eaa1f37ex5ptro4-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-ubd6262608c0cx5915gm-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-ucf7276ec3c14x6zcx2d-e1.DBCollectorData.json
@@ -12593,6 +12605,9 @@ data/forever-db/tools/navmesh/section.py
 data/forever-db/tools/navmesh/spwz_all.py
 data/forever-db/tools/navmesh/spwz_dump.py
 data/forever-db/tools/navmesh/uc.py
+data/forever-db/tools/navmesh/under.json
+data/forever-db/tools/navmesh/under.py
+data/forever-db/tools/navmesh/undscan.py
 data/forever-db/tools/navmesh/wmoflags.py
 data/forever-db/tools/slice.py
 data/forever-db/tools/sqldump.py
@@ -13223,6 +13238,7 @@ data/forever-plus-plus/tests/spec/fixture.lua
 data/forever-plus-plus/tests/spec/fixture_kept.lua
 data/forever-plus-plus/tests/spec/focusmark.lua
 data/forever-plus-plus/tests/spec/fonts.lua
+data/forever-plus-plus/tests/spec/friendlyplates.lua
 data/forever-plus-plus/tests/spec/gamedata.lua
 data/forever-plus-plus/tests/spec/gamepad.lua
 data/forever-plus-plus/tests/spec/gametoggles.lua
@@ -13273,6 +13289,7 @@ data/forever-plus-plus/tests/spec/prices.lua
 data/forever-plus-plus/tests/spec/profiler.lua
 data/forever-plus-plus/tests/spec/profiles.lua
 data/forever-plus-plus/tests/spec/profileshare.lua
+data/forever-plus-plus/tests/spec/questareas.lua
 data/forever-plus-plus/tests/spec/questiedb.lua
 data/forever-plus-plus/tests/spec/questpins.lua
 data/forever-plus-plus/tests/spec/quests.lua
@@ -13291,6 +13308,8 @@ data/forever-plus-plus/tests/spec/rules.lua
 data/forever-plus-plus/tests/spec/secret.lua
 data/forever-plus-plus/tests/spec/settings_clarity.lua
 data/forever-plus-plus/tests/spec/settings_model.lua
+data/forever-plus-plus/tests/spec/settings_resize.lua
+data/forever-plus-plus/tests/spec/settingspage.lua
 data/forever-plus-plus/tests/spec/skillcolors.lua
 data/forever-plus-plus/tests/spec/slash.lua
 data/forever-plus-plus/tests/spec/smartbuffcombat.lua
@@ -13300,6 +13319,7 @@ data/forever-plus-plus/tests/spec/smartbuffitems.lua
 data/forever-plus-plus/tests/spec/smartbuffkey.lua
 data/forever-plus-plus/tests/spec/smartbuffmouseover.lua
 data/forever-plus-plus/tests/spec/smartbuffpet.lua
+data/forever-plus-plus/tests/spec/smartbuffreads.lua
 data/forever-plus-plus/tests/spec/snapshot.lua
 data/forever-plus-plus/tests/spec/sounddevice.lua
 data/forever-plus-plus/tests/spec/sounds.lua
@@ -58848,6 +58868,7 @@ data/wowsims-forever/docs/evidence/EV-0334-which-casts-restart-the-melee-swing-t
 data/wowsims-forever/docs/evidence/EV-0335-spearing-strike-on-mounted-enemies.md
 data/wowsims-forever/docs/evidence/EV-0336-pets-take-the-owners-power-against-a-creature-type.md
 data/wowsims-forever/docs/evidence/EV-0337-right-tusk-of-umbrinoth-proc-rate.md
+data/wowsims-forever/docs/evidence/EV-0338-quelshalla-proc-rate.md
 data/wowsims-forever/docs/evidence/README.md
 data/wowsims-forever/docs/i18n_guide.md
 data/wowsims-forever/docs/installation.md
@@ -60766,6 +60787,7 @@ data/wowsims-forever/tools/db2tool/wdc/hotfix.go
 data/wowsims-forever/tools/db2tool/wdc/hotfix_test.go
 data/wowsims-forever/tools/db2tool/wdc/row.go
 data/wowsims-forever/tools/db2tool/wdc/wdc5.go
+data/wowsims-forever/tools/gates.sh
 data/wowsims-forever/tools/gen_buffs_proto/main.go
 data/wowsims-forever/tools/gen_highs/main.go
 data/wowsims-forever/tools/icons/blp.go
@@ -64572,6 +64594,8 @@ data/wowsims-gamedata/patches/1.60.1.71619/hotfix-113006+64/spells.diff
 data/wowsims-gamedata/patches/1.60.1.71619/hotfix-113081+33/CHANGES.md
 data/wowsims-gamedata/patches/1.60.1.71619/hotfix-113081+33/items-changed.diff
 data/wowsims-gamedata/patches/1.60.1.71619/hotfix-115237+1/CHANGES.md
+data/wowsims-gamedata/patches/1.60.1.71619/hotfix-115238+1/CHANGES.md
+data/wowsims-gamedata/patches/1.60.1.71619/hotfix-115238+1/items.txt
 data/wowsims-gamedata/patches/1.60.1.71619/hotfix-115244/CHANGES.md
 data/wowsims-gamedata/patches/1.60.1.71619/patch/CHANGES.md
 data/wowsims-gamedata/scripts/dbcache_info.py

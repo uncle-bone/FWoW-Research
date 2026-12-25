@@ -468,10 +468,18 @@ local watchingSize = false
 -- The size Blizzard draws the level at (UnitFrame.LevelFrame.LevelText), which ours scales from
 -- like the name, so a bigger Name Size makes the level bigger too. Measured again with the name.
 local levelSize = 0
+local sizes = 0 -- goes up whenever either size does, or is measured again
+
+---A number that changes when the sizes labels are drawn from do (one plate's name measures larger):
+---a label laid out at another number is laid out again as its name is next set.
+---@return number
+function PlateLabel.Sizes()
+    return sizes
+end
 
 local function onCVarUpdate(_, name)
     if type(name) == "string" and lower(name):find("^nameplate") then
-        fullSize, levelSize = 0, 0
+        fullSize, levelSize, sizes = 0, 0, sizes + 1
     end
 end
 
@@ -507,7 +515,7 @@ local function matchFont(label, name, scale, outline, sample)
             ns.On("CVAR_UPDATE", onCVarUpdate)
         end
         if size > fullSize then
-            fullSize = size
+            fullSize, sizes = size, sizes + 1
         end
         size = floor(fullSize * scale * 10 + 0.5) / 10
     end
@@ -532,7 +540,7 @@ local function matchLevelFont(label, levelFrame, scale, outline, sample)
     if blizzard and not sample then
         local _, blizzardSize = blizzard:GetFont()
         if readable(blizzardSize) and blizzardSize and blizzardSize > levelSize then
-            levelSize = blizzardSize
+            levelSize, sizes = blizzardSize, sizes + 1
         end
     end
     local size = floor((levelSize > 0 and levelSize or 10) * scale * 10 + 0.5) / 10
@@ -612,7 +620,7 @@ function PlateLabel.ShowClassIcon(frame, name, unit, db)
     holder.unit, holder.atlas = unit, atlas
     local _, fontSize = name:GetFont()
     if readable(fontSize) and fontSize and fontSize > fullSize then
-        fullSize = fontSize
+        fullSize, sizes = fontSize, sizes + 1
     end
     local base = fullSize > 0 and fullSize or 12
     local gap = base * GAP_SCALE

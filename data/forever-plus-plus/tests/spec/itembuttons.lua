@@ -1,5 +1,6 @@
 -- Lib/ItemButtons.lua: a bag window drawn at most once a frame (OncePerFrame, what HookBags hooks
--- UpdateItems through), since Blizzard's bags call UpdateItems once per bag as they open.
+-- UpdateItems through), since Blizzard's bags call UpdateItems once per bag as they open, and the
+-- bank's buttons marked right by the end of the frame they're laid out in (HookBank).
 local T = ...
 local eq = T.eq
 
@@ -193,4 +194,79 @@ do
     local known = guildMark({ "guildbank", "bags" }, { bags = true })
     loaded()
     eq(known.seen.slot1, "item:31", "guild bank: by Bags for a mark without a bank")
+end
+
+-- The bank, opening: laid out five times in one frame. Its buttons come from a pool, so each layout
+-- hands them to other slots (Blizzard_SharedXMLBase/Pools.lua: a stack, the last in the first out).
+do
+    core.SetEnabled("Marks", true)
+    marks.db = { bank = true }
+    local hooks, shown, marked, buttons = {}, {}, 0, {}
+    function marks:Hook(_, _, fn) hooks[fn] = true end
+    for index = 1, 8 do
+        buttons[index] = { icon = {}, GetBankTabID = function() return 6 end,
+            GetContainerSlotID = function(self) return self.slot end }
+    end
+    BankPanel = { EnumerateValidItems = function()
+        local index = 0
+        return function()
+            index = index + 1
+            return buttons[index]
+        end
+    end }
+    C_Container = { GetContainerItemLink = function(_, index) return "item:" .. index end }
+    local function layOut()
+        table.insert(buttons, 1, table.remove(buttons))
+        for index, button in ipairs(buttons) do
+            button.slot = index
+        end
+        for draw in pairs(hooks) do
+            if marks.enabled then
+                draw(BankPanel)
+            end
+        end
+    end
+    local function wrong()
+        local count = 0
+        for _, button in ipairs(buttons) do
+            count = count + (shown[button.icon] == "item:" .. button.slot and 0 or 1)
+        end
+        return count
+    end
+    local bankWalk = ItemButtons.Walk(marks, function(icon, link)
+        marked, shown[icon] = marked + 1, link
+    end, { places = { "bank" } })
+    bankWalk:Hook()
+    bankWalk:Hook()
+    local count = 0
+    for _ in pairs(hooks) do
+        count = count + 1
+    end
+    eq(count, 1, "bank: turned on twice, still the one hook")
+
+    nextFrame()
+    layOut()
+    eq(marked, 8, "bank: one layout marks at once")
+    eq(c.update(), 0, "bank: and leaves nothing to run")
+    marked = 0
+    nextFrame()
+    for _ = 1, 5 do
+        layOut()
+    end
+    c.update()
+    eq(marked, 16, "bank: five layouts in a frame mark twice")
+    eq(wrong(), 0, "bank: with every mark on its item by the end of that frame")
+    nextFrame()
+    eq(c.update(), 0, "bank: and nothing left for the next")
+
+    layOut()
+    layOut()
+    core.SetEnabled("Marks", false)
+    marked = 0
+    c.update()
+    eq(marked, 0, "bank: off drops the queued run")
+    core.SetEnabled("Marks", true)
+    layOut()
+    c.update()
+    eq(wrong(), 0, "bank: on again in that frame, every mark is on its item")
 end

@@ -125,24 +125,22 @@ end
 
 -- Art ---------------------------------------------------------------------------------------------
 
--- The color and the kind of a pin from its quests: the first kind every quest is of, else a plain
--- pin. Pin Colors can color it by how hard its first quest is instead, or not at all.
-local ORDER = { "holiday", "pvp", "instance", "class", "profession", "repeatable" }
+-- The color and the kind of a pin from its quests: the kind every quest is of, else a plain pin,
+-- as one of only normal or war effort quests is. Pin Colors can color it by how hard its
+-- first quest is instead, or not at all.
+local PLAIN = { normal = true, war = true }
 
 local function kindOf(quests)
-    for _, kind in ipairs(ORDER) do
-        local all = true
-        for _, id in ipairs(quests) do
-            if internal.Category(id) ~= kind then
-                all = false
-                break
-            end
-        end
-        if all then
-            return kind
+    local kind = internal.Category(quests[1])
+    if PLAIN[kind] then
+        return nil
+    end
+    for i = 2, #quests do
+        if internal.Category(quests[i]) ~= kind then
+            return nil
         end
     end
-    return nil
+    return kind
 end
 
 -- The color of a pin of a kind (nil for a plain one) whose first quest is of level `level`.
@@ -365,12 +363,23 @@ end
 
 -- Drawing -----------------------------------------------------------------------------------------
 
+-- How the givers' spawns group on the zone map last drawn, source -> its groups: the map is drawn
+-- again with every quest log update, and a giver's spawns don't move. For one map at one size and
+-- limit (`groupsKey`), and never with Explored Areas Only, which goes by more than that.
+local groupsOf, groupsKey = {}, nil
+
+local function forgetGroups()
+    groupsOf, groupsKey = {}, nil
+end
+
 -- Adds to `pins` a source's pins on the shown map: its spawns there (on a zone below it, moved
 -- onto it), in groups of nearby ones up to `limit` (nil for one pin), each at the spawn of its
--- group nearest the player.
-local function addPins(pins, source, quests, zone, mapID, px, py, width, height, explored, limit)
+-- group nearest the player. `known`, optional, has the groups of sources already grouped so, and
+-- gets this one's.
+local function addPins(pins, source, quests, zone, mapID, px, py, width, height, explored, limit, known)
+    local groups = known and known[source]
     local points = {}
-    for i = 1, #source.xs do
+    for i = 1, groups and 0 or #source.xs do
         local x, y = source.xs[i], source.ys[i]
         -- Asked of the spawn's own zone map, so a continent map hides the same ones.
         if explored and not WorldMap.Explored(zone, x, y) then
@@ -382,10 +391,15 @@ local function addPins(pins, source, quests, zone, mapID, px, py, width, height,
             points[#points + 1] = { x = x, y = y, sx = source.xs[i], sy = source.ys[i] }
         end
     end
-    if #points == 0 then
-        return
+    if not groups then
+        if #points == 0 then
+            return
+        end
+        groups = limit and cluster(points, width, height, limit) or { points }
+        if known then
+            known[source] = groups
+        end
     end
-    local groups = limit and cluster(points, width, height, limit) or { points }
     for _, group in ipairs(groups) do
         local at = nearest(group, px, py)
         pins[#pins + 1] = { x = at.x, y = at.y, quests = quests, count = #group,
@@ -445,6 +459,11 @@ local function fill(mapID, add)
     local _, px, py = WorldMap.PlayerPosition(mapID)
     px, py = px or 0.5, py or 0.5
     local width, height = canvasSize()
+    local limit = db.clusters and db.clusterLimit or nil
+    local key = format("%d:%s:%s:%s", mapID, width, height, tostring(limit))
+    if key ~= groupsKey then
+        groupsOf, groupsKey = {}, key
+    end
     local checked = {}
     local upcoming = {} -- quest ID -> "upcoming" (shown ahead of its level) or "low" (far under the player's)
     local pins = {}
@@ -464,8 +483,8 @@ local function fill(mapID, add)
                 end
             end
             if #quests > 0 then
-                addPins(pins, source, quests, zone, mapID, px, py, width, height,
-                    db.explored, db.clusters and db.clusterLimit or nil)
+                addPins(pins, source, quests, zone, mapID, px, py, width, height, db.explored, limit,
+                    zone == mapID and not db.explored and groupsOf or nil)
             end
         end
     end
@@ -659,6 +678,7 @@ end
 function internal.MapOff()
     layer:Disable()
     turnInLayer:Disable()
+    forgetGroups()
 end
 
 internal.OnChanged(apply)

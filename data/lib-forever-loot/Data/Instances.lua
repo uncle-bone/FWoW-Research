@@ -279,7 +279,7 @@ lib.instances = {
 			{ kind = "boss", name = "Sergeant Bly", creatures = { 7604 }, portrait = 6433, seen = 4, loot = { 274646, 75, 274648, 25, 274647, 0 } },
 			{ kind = "rare", name = "Zerillis", creatures = { 10082 }, portrait = 9293, seen = 3, loot = { 12470, 100, 254038, 0, 274658, 0 } },
 			{ kind = "rare", name = "Dustwraith", creatures = { 10081 }, portrait = 9292, loot = { 12469, 0, 12471, 0 } },
-			{ kind = "trash", name = "Trash", loot = { 9243, 5.17, 862, 0, 2040, 0, 5616, 0, 6440, 0, 9480, 0, 9481, 0, 9482, 0, 9483, 0, 9484, 0, 9511, 0, 9512, 0 } },
+			{ kind = "trash", name = "Trash", loot = { 9243, 4.92, 862, 0, 2040, 0, 5616, 0, 6440, 0, 9480, 0, 9481, 0, 9482, 0, 9483, 0, 9484, 0, 9511, 0, 9512, 0 } },
 		},
 	},
 	{ -- Maraudon

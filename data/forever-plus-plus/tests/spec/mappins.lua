@@ -1,5 +1,5 @@
--- MapPins: the size, opacity, and continent options every module with map icons shares. The rest
--- of the file is frames.
+-- MapPins: the size, opacity, and continent options every module with map icons shares, spots grouped
+-- into icons, and a layer drawn only while the map is open. The rest of the file is frames.
 local T = ...
 local ns, eq, same = T.ns, T.eq, T.same
 local L = ns.L
@@ -70,3 +70,114 @@ groups = MapPins.Spread(spots, 1000, 500, 32, 2)
 eq(#groups, 2, "mappins: Spread with a limit makes the squares bigger until it fits")
 eq(#MapPins.Spread(spots, 1000, 500), 6, "mappins: Spread without spacing is a group for every spot")
 eq(#MapPins.Spread({}, 1000, 500, 32, 3), 0, "mappins: Spread of nothing")
+
+-- A layer on a world map that shows, hides, and changes map as Blizzard's does (MapCanvasMixin:OnShow
+-- and SetMapID). What was asked for while it was closed is there once it's open, and drawn only then.
+local QUIET = { __index = function(_, key) -- a method that does nothing; our own fields stay nil
+    return key:find("^%u") and function() end or nil
+end }
+CreateFrame = function()
+    local frame = setmetatable({ SetScript = function() end }, QUIET)
+    frame.CreateTexture = function() return setmetatable({}, QUIET) end
+    frame.Show = function(self) self.shown = true end
+    frame.Hide = function(self) self.shown = false end
+    frame.SetSize = function(self, width) self.size = width end
+    return frame
+end
+GameTooltip = { IsOwned = function() return false end }
+InCombatLockdown = function() return false end
+CreateFromMixins = function(mixin) return setmetatable({}, { __index = mixin }) end
+MapCanvasDataProviderMixin = {}
+
+local providers, shown, visible, mapID = {}, false, false, 1
+local canvas = { GetWidth = function() return 1000 end, GetHeight = function() return 500 end }
+WorldMapFrame = {
+    IsShown = function() return shown end,
+    IsVisible = function() return visible end,
+    GetMapID = function() return mapID end,
+    GetCanvas = function() return canvas end,
+    AddDataProvider = function(self, provider)
+        provider.GetMap = function() return self end
+        providers[provider] = true
+    end,
+    RemoveDataProvider = function(_, provider)
+        provider:RemoveAllData()
+        providers[provider] = nil
+    end,
+}
+local function refreshAll()
+    for provider in pairs(providers) do
+        provider:RefreshAllData()
+    end
+end
+local function open()
+    shown, visible = true, true
+    refreshAll()
+end
+local function close()
+    shown, visible = false, false
+end
+ns.AddOns = { IsLoaded = function() return true end }
+ns.Gamepad = { On = function() return false end }
+T.load("Lib/WorldMap", ns)
+T.load("Lib/MapPins", ns)
+
+local fills, iconSize = 0, 10
+local spotsOn = { [1] = { 0.1, 0.2 }, [2] = { 0.7 } }
+local icons = ns.MapPins.New(function(id, add)
+    fills = fills + 1
+    for _, x in ipairs(spotsOn[id]) do
+        add(x, 0.5, { atlas = "icon", size = iconSize })
+    end
+end)
+-- The icons that show: "x@size" for each.
+local function showing()
+    local out = {}
+    for _, pin in ipairs(icons.pins) do
+        if pin.shown then
+            out[#out + 1] = pin.x .. "@" .. pin.size
+        end
+    end
+    return table.concat(out, " ")
+end
+
+icons:Enable()
+icons:Refresh()
+eq(fills, 0, "refresh: a map never opened isn't drawn")
+open()
+eq(showing(), "0.1@10 0.2@10", "refresh: it's drawn as it opens")
+fills = 0
+spotsOn[1][3] = 0.3
+icons:Refresh()
+eq(fills .. ":" .. showing(), "1:0.1@10 0.2@10 0.3@10", "refresh: an open map is drawn at once")
+visible = false -- the whole interface hidden, the map still open
+icons:Refresh()
+eq(fills, 2, "refresh: an open map is drawn while the interface is hidden")
+
+close()
+fills = 0
+table.remove(spotsOn[1], 1)
+iconSize = 20
+icons:Refresh()
+icons:Refresh()
+eq(fills, 0, "refresh: a closed map isn't drawn")
+open()
+eq(fills .. ":" .. showing(), "1:0.2@20 0.3@20", "refresh: opened on the same map, it shows what changed while closed")
+
+close()
+mapID = 2
+icons:Refresh()
+open()
+eq(showing(), "0.7@20", "refresh: opened on another map, it shows that one's")
+close()
+icons:Disable()
+open()
+eq(showing(), "", "refresh: turned off while closed, nothing shows")
+close()
+icons:Enable()
+icons:Refresh()
+open()
+eq(showing(), "0.7@20", "refresh: turned on while closed, it shows")
+icons:Disable()
+icons:Refresh()
+eq(showing(), "", "refresh: a layer that's off isn't drawn, open map or not")

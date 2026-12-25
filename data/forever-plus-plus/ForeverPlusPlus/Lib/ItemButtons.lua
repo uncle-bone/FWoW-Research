@@ -311,14 +311,15 @@ end
 ---bags call UpdateItems once per bag, so the combined bags opening drew every slot five times
 ---over in one frame, for each module that marks them: the hitch a player saw opening the bags.
 ---The run on the next frame still sees what the later calls changed. Its runs are charged to
----`module` and dropped while it's off (`Frames.Coalesce`).
+---`module` and dropped while it's off (`Frames.Coalesce`, or `later`, which takes the same work and module).
 ---@param module table
 ---@param update fun(frame: table)
+---@param later? fun(fn: function, module: table): function
 ---@return fun(frame: table) draw
-function ItemButtons.OncePerFrame(module, update)
+function ItemButtons.OncePerFrame(module, update, later)
     local ranAt = weak() -- frame -> GetTime() of its last run, the same for the whole of a frame
     local again = weak() -- frame -> true while it waits for the next frame
-    local flush = ns.Frames.Coalesce(function()
+    local function runAgain()
         local frames = {}
         for frame in pairs(again) do
             frames[#frames + 1] = frame
@@ -330,7 +331,8 @@ function ItemButtons.OncePerFrame(module, update)
                 update(frame)
             end
         end
-    end, nil, module)
+    end
+    local flush = later and later(runAgain, module) or ns.Frames.Coalesce(runAgain, nil, module)
     return function(frame)
         local now = GetTime()
         if ranAt[frame] == now then
@@ -451,13 +453,41 @@ function ItemButtons.EachBankButton(fn)
     end
 end
 
+-- Like Frames.Coalesce, but `fn` runs at the end of the frame it's queued in, not in the next one:
+-- the OnUpdate of a frame shown only while a run waits.
+local function endOfFrame(fn, module)
+    fn = ns.Profiler.Wrap(module, fn, ns.Profiler.SOURCE_DELAYED)
+    local runner
+    return function()
+        if not runner then
+            runner = CreateFrame("Frame")
+            runner:SetScript("OnUpdate", function()
+                runner:Hide()
+                if module.enabled then
+                    fn()
+                end
+            end)
+        end
+        runner:Show()
+    end
+end
+
+local bankDraws = weak() -- update -> its OncePerFrame, as bagDraws
+
 ---Runs `update()` as the bank draws its shown tab's items, through `module` (so it stops when the
----module turns off).
+---module turns off). Opening the bank lays it out five times in one frame, so `update` runs for the
+---first and once more at the end of that frame. The bags' next frame is too late: each layout hands
+---the pooled buttons to other slots, so the marks would be on the wrong items until then.
 ---@param module table
 ---@param update fun()
 function ItemButtons.HookBank(module, update)
-    module:Hook(_G.BankPanel, "RefreshAllItemsForSelectedTab", update)
-    module:Hook(_G.BankPanel, "GenerateItemSlotsForSelectedTab", update)
+    local draw = bankDraws[update]
+    if not draw then
+        draw = ItemButtons.OncePerFrame(module, update, endOfFrame)
+        bankDraws[update] = draw
+    end
+    module:Hook(_G.BankPanel, "RefreshAllItemsForSelectedTab", draw)
+    module:Hook(_G.BankPanel, "GenerateItemSlotsForSelectedTab", draw)
 end
 
 -- Guild bank --------------------------------------------------------------------------------------

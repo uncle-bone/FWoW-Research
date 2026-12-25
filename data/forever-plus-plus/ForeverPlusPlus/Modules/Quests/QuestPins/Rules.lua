@@ -183,8 +183,7 @@ end
 function internal.Title(id)
     local title = ns.Quests.Title(id)
     if not title then
-        local quest = ns.QuestieDB.Quest(id)
-        title = quest and quest.name or format(L.QUESTPINS_QUEST, id)
+        title = QuestieDB.QuestName(id) or format(L.QUESTPINS_QUEST, id)
     end
     return title
 end

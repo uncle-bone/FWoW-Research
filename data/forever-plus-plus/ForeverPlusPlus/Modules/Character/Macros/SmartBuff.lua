@@ -497,7 +497,10 @@ do
 end
 
 local checkTimer = Frames.Timer(module)
-local rangeTimer = Frames.Timer(module)
+-- With Buff Your Group: `kept`, what each member should get as last worked out from their auras
+-- (groupReads.look), `readAt`, when that began (nil with nothing kept), and `timer`, the next full read.
+-- One table, as this file is at Lua's 200 locals.
+local groupReads = { kept = {}, timer = Frames.Timer(module) }
 local button -- ours, clicked by the macro (explain)
 -- What the Reminder Button shows and casts: what a press casts now, { cast, unit, id, buff }, or
 -- the next one that isn't hidden, or food or the sleeping bag, { item, unit, id, buff }; nil with
@@ -887,6 +890,43 @@ local function buffsGroup()
     return module.db.smartBuffGroup and IsInGroup() and givesOthers()
 end
 
+-- Everyone's auras are read again at the next look.
+function groupReads.forget()
+    groupReads.kept, groupReads.readAt = {}, nil
+end
+
+-- What a group member should get from you by their auras, as { cast, entry, ends }, `ends` the
+-- GetTime() the soonest of their buffs runs low; nil when their auras can't be read. A raid's auras
+-- are most of a refresh, so this is kept between looks, until something about them changes: an aura
+-- (UNIT_AURA drops it), who the unit is (the roster changes before its event), their class, their
+-- level, whether they're visible (auras of someone who isn't can't be trusted), or a buff running
+-- low. What has no part in it (alive, connected, in range, reagents) is read at every look, and
+-- refresh drops the lot after RANGE_RECHECK. `skip` as pick's: a look with one neither uses nor
+-- changes what's kept.
+function groupReads.look(unit, class, visible, skip)
+    local now, guid, level = GetTime(), UnitGUID(unit), UnitLevel(unit)
+    local known = not skip and class and readable(guid) and guid and readable(level) and ns.AurasReadable()
+    local look = known and groupReads.kept[unit]
+    if look and look.guid == guid and look.class == class and look.level == level
+        and look.visible == visible and now < look.ends then
+        return look
+    end
+    local auras = aurasOf(unit)
+    if not skip then
+        groupReads.kept[unit] = nil
+    end
+    if not auras then
+        return nil
+    end
+    local cast, soon, _, entry = pick(unit, false, auras, nil, skip)
+    look = { cast = cast, entry = entry, ends = now + (soon or huge),
+        guid = guid, class = class, level = level, visible = visible }
+    if known then
+        groupReads.kept[unit] = look
+    end
+    return look
+end
+
 -- With Buff Your Group: you and the group, each as SmartBuffGroup.lua wants them, with `cast` the
 -- single buff the macro would give them. A member whose auras can't be read gets nothing: better
 -- to skip them than to buff them again. Also when the soonest of their buffs runs low. `skip` as
@@ -895,18 +935,19 @@ local function readGroup(ownCast, ownEntry, skip)
     local members = {
         { unit = "player", cast = ownCast, entry = ownEntry, class = playerClass, ready = ownEntry ~= nil },
     }
-    local soonest = huge
+    local soonest, now = huge, GetTime()
     for _, unit in ipairs(groupUnits()) do
         local member = { unit = unit, class = classOf(unit), ready = false }
         if isTrue(UnitIsConnected(unit)) and not ns.IsTrueOrSecret(UnitIsDeadOrGhost(unit)) then
-            local auras = aurasOf(unit)
-            if auras then
-                local cast, soon, _, entry = pick(unit, false, auras, nil, skip)
-                soonest = min(soonest, soon or huge)
-                member.cast, member.entry = cast, entry
-                member.ready = entry ~= nil and isTrue(UnitIsVisible(unit))
-                    and inRange(spellName(entry), unit)
+            local visible = isTrue(UnitIsVisible(unit))
+            local look = groupReads.look(unit, member.class, visible, skip)
+            if look then
+                soonest = min(soonest, look.ends - now)
+                member.cast, member.entry = look.cast, look.entry
+                member.ready = look.entry ~= nil and visible and inRange(spellName(look.entry), unit)
             end
+        else
+            groupReads.kept[unit] = nil
         end
         members[#members + 1] = member
     end
@@ -1843,7 +1884,7 @@ function mouse.checkLeave()
     if isTrue(UnitExists("mouseover")) then
         mouse.leave:Start(DELAY, mouse.checkLeave)
     else
-        refresh()
+        refresh(nil, true)
     end
 end
 
@@ -1885,7 +1926,12 @@ local function choose(hidden, forReminder)
         item, mouseover
 end
 
-function refresh(targetChanged)
+-- `sameGroup`: what's kept of the group (groupReads.look) still holds, as only the unit under the mouse
+-- or one member changed. Never for longer than RANGE_RECHECK after it was read.
+function refresh(targetChanged, sameGroup)
+    if not (sameGroup and groupReads.readAt and GetTime() - groupReads.readAt < RANGE_RECHECK) then
+        groupReads.forget()
+    end
     if not module.enabled or not playerClass then
         return
     end
@@ -1904,11 +1950,14 @@ function refresh(targetChanged)
         incomplete = not complete
     end
     local hidden = reminder and hiddenBuffs()
+    local fullRead = not groupReads.readAt
+    groupReads.readAt = groupReads.readAt or GetTime()
     local targetChoice, fallback, target, soonest, item, mouseover = choose(hidden)
-    if buffsGroup() then
-        rangeTimer:Start(RANGE_RECHECK, function() refresh() end)
-    else
-        rangeTimer:Cancel()
+    if not buffsGroup() then
+        groupReads.timer:Cancel()
+        groupReads.forget()
+    elseif fullRead then
+        groupReads.timer:Start(RANGE_RECHECK, function() refresh() end)
     end
     local combat = not fallback and combatChoice() or nil
     local text, first = body(targetChoice and targetChoice.cast, fallback, item, combat, mouseover)
@@ -1985,7 +2034,15 @@ local function forgetHidden()
     dismissTimer:Cancel()
 end
 
-local queue = Frames.Coalesce(refresh, DELAY, module)
+-- Whatever changed may change what the group gets too, and the mouse may move before this settles.
+local queue
+do
+    local settle = Frames.Coalesce(refresh, DELAY, module)
+    function queue()
+        groupReads.forget()
+        settle()
+    end
+end
 
 -- As combat ends: the macro and the button are written again for out of combat, the button's face
 -- back at full alpha whatever the fight left it at.
@@ -2025,7 +2082,7 @@ do
     local function changed()
         if not inFight() and givesOthers() and (GetCVarBool("enableMouseoverCast")
             or written and written.mouseover) then
-            refresh()
+            refresh(nil, true)
         end
     end
     module:OnWhile("smartBuffMouseover", {
@@ -2211,22 +2268,28 @@ end
 -- With Buff Your Group: the group's auras and members coming back online. Slower to settle than
 -- your own, since a raid's auras change all the time. Members joining and leaving, and who is
 -- marked a tank, are heard either way: Tank Buffs' "you with no tank" hangs on them.
-local queueGroup = Frames.Coalesce(refresh, GROUP_DELAY, module)
+local queueGroup = Frames.Coalesce(function() refresh(nil, true) end, GROUP_DELAY, module)
 
 local function onRoster()
+    groupReads.forget()
     queueGroup()
 end
 
 local function onGroupAura(_, unit)
     -- Unfiltered, so the unit token itself is checked: a party or raid member's, not yours.
     if ns.IsText(unit, true) and (unit:sub(1, 5) == "party" or unit:sub(1, 4) == "raid") then
+        if IsInRaid() and unit:find("^party%d") then
+            groupReads.forget() -- kept by raid unit: which one this is isn't known
+        else
+            groupReads.kept[unit] = nil
+        end
         queueGroup()
     end
 end
 
 module:OnWhile("smartBuffGroup", {
     UNIT_AURA = onGroupAura,
-    UNIT_CONNECTION = queueGroup,
+    UNIT_CONNECTION = onRoster,
 })
 
 function module:OnReady()
@@ -2286,6 +2349,7 @@ end
 function module:OnDisable()
     written, ranks, lastBody, shown, fightShown = nil, nil, nil, nil, nil
     fightState.on = false
+    groupReads.forget()
     forgetHidden()
     internal.Release(NAME)
     ns.AfterCombat(internal.ClearBuffKey)
