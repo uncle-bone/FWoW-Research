@@ -35,12 +35,12 @@
    "sha256": "c7f9e22b6f10d45b08e0f4fcd5c88f0c0952d28ff7454663f7def6d75ef1243a"
   },
   "CHANGELOG.md": {
-   "bytes": 45207,
-   "sha256": "44904e606bc6fac029c78262203dd9de84864a42b2df5af965955272a096c9ee"
+   "bytes": 45805,
+   "sha256": "123edd6f16eb5c828477468bb2de70c437320f9cb993b26287dfbcc2e3e4ab00"
   },
   "Data/Drops.lua": {
-   "bytes": 139423,
-   "sha256": "0df13c508517163538544a53f6b4a39c42cb978b265e1e98f73f9f1889b59ccb"
+   "bytes": 139409,
+   "sha256": "bd684aa6dc56e6b3f88f6f25d49619c05a0542480d6558e7b4f6ecad6ef09a7d"
   },
   "Data/Instances.lua": {
    "bytes": 76562,
@@ -60,11 +60,11 @@
   },
   "LibForeverLoot.lua": {
    "bytes": 13712,
-   "sha256": "1ae33c871bcf4dd0be67fd35d0a97475f33d9fe2726b8495decd97d831c65958"
+   "sha256": "f18fe2c1decf616262ff98e58c66589f5ad86ecc2a89570f084e86f389a2ab56"
   },
   "LibForeverLoot.toc": {
    "bytes": 1394,
-   "sha256": "5254909d5e980c1f25436c2be2cdcdf2baa44f6e4803e08609fde4f240cb6144"
+   "sha256": "f6948c4c131bb34f004d2328b08c32051cce2498453ef76f9d5ac79e2136382f"
   },
   "LibStub/LibStub.lua": {
    "bytes": 2196,
@@ -83,8 +83,8 @@
    "sha256": "9fe47433a889bb41b8860aa9a0c2f3e2d842f6c1807196e111d1427ff7d327fc"
   },
   "dataset/forever-loot.json": {
-   "bytes": 1189651,
-   "sha256": "a922f66d323d611d81096e0b323c59680fe071a80073a2d9938cca61f687dd08"
+   "bytes": 1189621,
+   "sha256": "4aa5db3f35f461b788f5ae078557aa00670ae5c2cd30d5b98214de45e685ba01"
   },
   "lib.xml": {
    "bytes": 345,
@@ -107,12 +107,12 @@
    "sha256": "9785b190a77b9a12008afcfdcaa6ae688d9512cbf4fa6a3e6afdbabf640d13f5"
   }
  },
- "last_changed_utc": "2026-12-25T15:57:14Z",
+ "last_changed_utc": "2026-12-26T15:12:10Z",
  "source": "https://github.com/Danpiel/LibForeverLoot",
- "total_bytes": 1903004,
+ "total_bytes": 1903558,
  "upstream_commit": {
-  "date": "2026-12-25T11:50:16Z",
-  "message": "Data 2026.12.25.2",
-  "sha": "117d3e5f72fa1157a40e43b2b5ef1177a68a6986"
+  "date": "2026-12-26T11:19:44Z",
+  "message": "Data 2026.12.26.2",
+  "sha": "7c9130d0b6646c44abbd85148e0b6e20e0949833"
  }
 }

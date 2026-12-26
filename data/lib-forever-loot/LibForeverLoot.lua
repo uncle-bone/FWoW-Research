@@ -22,14 +22,14 @@ change. README.md documents every function and the records they return. The reco
 library's own tables: read them, don't change them.
 ]]
 
-local MAJOR, MINOR = "LibForeverLoot-1.0", 2026122502
+local MAJOR, MINOR = "LibForeverLoot-1.0", 2026122602
 assert(LibStub, MAJOR .. " needs LibStub")
 local lib = LibStub:NewLibrary(MAJOR, MINOR)
 if not lib then
 	return
 end
 
-lib.version = "2026.12.25.2"
+lib.version = "2026.12.26.2"
 
 -- The data files lib.xml loads after this one fill lib.instances, lib.names, lib.drops, lib.creatures,
 -- lib.objects and lib.pvp, but only while this copy is loading, which Loaded.lua ends: an older copy, or the

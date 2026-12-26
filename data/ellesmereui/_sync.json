@@ -311,12 +311,12 @@
    "sha256": "0e4dc938ce471099157317e4c9d67ac6be05f2860d727b4fca03cc6cb0fdf356"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Collect.lua": {
-   "bytes": 50812,
-   "sha256": "56143a9defe4fa0e1b893b8d5891603cfc04ed5dba3b1b3621ce050e5e8b866d"
+   "bytes": 50748,
+   "sha256": "36257e513c1f2c02f2c282f410130e1cee1e51049116bd43cfb8af1814f3fb98"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Data.lua": {
-   "bytes": 48171,
-   "sha256": "54e0ca739505fa4af80e19803146775ee3132509894e16510412206f1c0ed8ec"
+   "bytes": 48155,
+   "sha256": "be973db42171ff3d1d91bec19654e624c45c1b596121ba215720ef1d31cb4393"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Defaults.lua": {
    "bytes": 17673,
@@ -591,8 +591,8 @@
    "sha256": "95a50d5018d20de41a6be9ed2dcd46d0c6af135464fd8a734a0795a0b51f6592"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_CharacterSheet.lua": {
-   "bytes": 249511,
-   "sha256": "970f12474b5309da1b47e145d525a6821f26983d51108cf84b0ef06583c73d6c"
+   "bytes": 249513,
+   "sha256": "25eebacf1714daf93afdb1e971b9a45109b743e29a79d175ae27e76b7fe04a62"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_CharacterSheetForever.lua": {
    "bytes": 173478,
@@ -787,8 +787,8 @@
    "sha256": "207dc5a9d8203616e5814cd2c8c807103fb9116e3103a571be7f11594f0fcdac"
   },
   "EllesmereUICooldownManager/EUI_CDM_BuffBarCooldown.lua": {
-   "bytes": 39840,
-   "sha256": "b402bd35c1c85d764d3033535b90f38fef38bf619b881ccb0e589d4ff3e18f5c"
+   "bytes": 39305,
+   "sha256": "2737832de4adb8ce35958a8a429737d1f4503fa9ab6acbf5be909ff7317e1802"
   },
   "EllesmereUICooldownManager/EUI_CDM_BuffBarFrames.lua": {
    "bytes": 64317,
@@ -903,8 +903,8 @@
    "sha256": "861ce825bca9534c4bf459350872d4e10b34a22a6ec2564297abf3e2583731fa"
   },
   "EllesmereUICooldownManager/EUI_CDM_OwnDrawn.lua": {
-   "bytes": 85282,
-   "sha256": "d78ae0afcb0298f8637cd56b6a097f4066d4249d04c5a2782754b95a012d7b09"
+   "bytes": 85090,
+   "sha256": "b120a57db60c26b5132e1c2bfa5366ee598a906cadc1a77ded9430d8c0e5e8e9"
   },
   "EllesmereUICooldownManager/EUI_CDM_Rebuild.lua": {
    "bytes": 71059,
@@ -1595,8 +1595,8 @@
    "sha256": "3338a4e3daeb76146284c59a8f13f01d46756279ed852891f84885251288fd43"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_SimplifiedStats.lua": {
-   "bytes": 17350,
-   "sha256": "550c228074ed82e1f3749e450acdcb0109e0571ac915c59b54cabcf081779027"
+   "bytes": 17186,
+   "sha256": "dc0470916f65ddcaa9655f3418be93e096a08d32435257fdd790402d15343190"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_SyncActionBars.lua": {
    "bytes": 9899,
@@ -1827,8 +1827,8 @@
    "sha256": "1326d1885f3cfe8236aecc97db702f18b4127c2de318830e9f04f1c011ff59b3"
   },
   "EllesmereUILocales/frFR.lua": {
-   "bytes": 660816,
-   "sha256": "65133afe247c5bec81997efc99742eb8ac86587293daf74e87c94eb92ea7cf51"
+   "bytes": 660798,
+   "sha256": "0d6c7c9f2f9f0e312a98d3f1c559c8bb04c0634b325da95757cc483386335e26"
   },
   "EllesmereUILocales/frFR_GameNames.lua": {
    "bytes": 2090,
@@ -1847,8 +1847,8 @@
    "sha256": "1677cecae646b6c3b9dac641195a13699dc5c812254847f27a1885145b4e3fcc"
   },
   "EllesmereUILocales/koKR.lua": {
-   "bytes": 1209155,
-   "sha256": "2c49f8c87306eb37d78ea1e3481cf764955a5c24612244b874dff43448a6ecbe"
+   "bytes": 1212874,
+   "sha256": "7ee1dde5ec86f3eddb2749fa8b210b68942b1002c5b159a432de337957221008"
   },
   "EllesmereUILocales/koKR_GameNames.lua": {
    "bytes": 2062,
@@ -1859,8 +1859,8 @@
    "sha256": "cc812e1c5d8e698b4f82ed8387cc04a6eaf1baefc0173533fc1cccc5d54aae28"
   },
   "EllesmereUILocales/ptBR.lua": {
-   "bytes": 946756,
-   "sha256": "55fd8bf24d2a33f71b24157d2be14688139eedcb4bc6c12896c671fdac59cd09"
+   "bytes": 949646,
+   "sha256": "ad7bdafba269548dd7cd1feb585b11fb3b8824aba51fe56bb7c4f5f6f8ca121f"
   },
   "EllesmereUILocales/ptBR_GameNames.lua": {
    "bytes": 2187,
@@ -9219,12 +9219,12 @@
    "sha256": "f6c1604c9ba047bef8ed416b03c9d31f117ac3267124f1d0a963ba6e3aed6033"
   }
  },
- "last_changed_utc": "2026-12-25T15:58:43Z",
+ "last_changed_utc": "2026-12-26T15:13:44Z",
  "source": "https://github.com/EllesmereGaming/EllesmereUI",
- "total_bytes": 85095266,
+ "total_bytes": 85100888,
  "upstream_commit": {
-  "date": "2026-12-24T23:45:26Z",
-  "message": "Merge pull request #4079 from svart2521/bug#777",
-  "sha": "7a7176a27fc40174fad0cb664299d52f116fd873"
+  "date": "2026-12-26T08:38:39Z",
+  "message": "Merge pull request #4156 from scavienger/locales/koKR",
+  "sha": "4ef258b53d4cd2a316b7967a91b281146d1cab4a"
  }
 }

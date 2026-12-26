@@ -12,7 +12,7 @@
 ## Notes-zhCN: 为其他插件提供 WoW Forever 的地下城、团队副本、首领及其掉落
 ## Notes-zhTW: 為其他插件提供 WoW Forever 的地城、團隊副本、首領及其掉落
 ## Author: Danpiel
-## Version: 2026.12.25.2
+## Version: 2026.12.26.2
 ## X-License: MIT
 ## X-Category: Library
 ## X-Website: https://github.com/Danpiel/LibForeverLoot

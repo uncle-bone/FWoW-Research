@@ -18,6 +18,7 @@ data/analyze-forever/_sync.json
 data/analyze-forever/docs/DECISIONS.md
 data/analyze-forever/docs/NON_FUNCTIONAL_REQUIREMENTS.md
 data/analyze-forever/docs/THIRD_PARTY.md
+data/analyze-forever/docs/callouts.md
 data/analyze-forever/docs/design.md
 data/analyze-forever/docs/discord-bot.md
 data/analyze-forever/docs/game-versions.md
@@ -192,6 +193,7 @@ data/analyze-forever/scripts/wowf/game_terrain.py
 data/analyze-forever/src/App.tsx
 data/analyze-forever/src/analysis/adds.ts
 data/analyze-forever/src/analysis/bossSummary.ts
+data/analyze-forever/src/analysis/callouts.ts
 data/analyze-forever/src/analysis/gameVersion.ts
 data/analyze-forever/src/analysis/gameplay.ts
 data/analyze-forever/src/analysis/gearHit.ts
@@ -208,6 +210,7 @@ data/analyze-forever/src/analysis/rotationReference.ts
 data/analyze-forever/src/analysis/statPriorities.ts
 data/analyze-forever/src/components/AddPanel.tsx
 data/analyze-forever/src/components/BackToFights.tsx
+data/analyze-forever/src/components/Callouts.tsx
 data/analyze-forever/src/components/ErrorBoundary.tsx
 data/analyze-forever/src/components/GameVersion.tsx
 data/analyze-forever/src/components/Gameplay.tsx
@@ -6718,6 +6721,7 @@ data/comparity/server/specmap.js
 data/comparity/server/spelldata.js
 data/comparity/server/wcl.js
 data/comparity/test/analysis.test.js
+data/comparity/test/characters.test.js
 data/comparity/tools/fetch-github.js
 data/comparity/tools/launcher/Comparity.cs
 data/comparity/tools/launcher/build.ps1
@@ -9379,6 +9383,7 @@ data/everloot/kb/test/armory-isolation.test.ts
 data/everloot/kb/test/armory-lookup-sql.test.ts
 data/everloot/kb/test/armory-profile-sql.test.ts
 data/everloot/kb/test/armory-purge-sql.test.ts
+data/everloot/kb/test/armory-repeat-sql.test.ts
 data/everloot/kb/test/armory-search-sql.test.ts
 data/everloot/kb/test/asset-banners.test.ts
 data/everloot/kb/test/asset-items-maps.test.ts
@@ -11628,6 +11633,8 @@ data/everloot/web/src/lib/comments-shared.ts
 data/everloot/web/src/lib/comments.ts
 data/everloot/web/src/lib/completion-lists.ts
 data/everloot/web/src/lib/completion-store.ts
+data/everloot/web/src/lib/corpus-pages-store.test.ts
+data/everloot/web/src/lib/corpus-pages-store.ts
 data/everloot/web/src/lib/corpus-pages.test.ts
 data/everloot/web/src/lib/corpus-pages.ts
 data/everloot/web/src/lib/coverage-answer.test.ts
@@ -12219,6 +12226,7 @@ data/forever-db/ForeverDB_Full/ForeverDB_Full.toc
 data/forever-db/ForeverDB_Full/ForeverDB_Full_10.lua
 data/forever-db/ForeverDB_Full/ForeverDB_Full_11.lua
 data/forever-db/ForeverDB_Full/ForeverDB_Full_12.lua
+data/forever-db/ForeverDB_Full/ForeverDB_Full_13.lua
 data/forever-db/ForeverDB_Full/ForeverDB_Full_2.lua
 data/forever-db/ForeverDB_Full/ForeverDB_Full_3.lua
 data/forever-db/ForeverDB_Full/ForeverDB_Full_4.lua
@@ -12424,6 +12432,7 @@ data/forever-db/server/src/collectors.js
 data/forever-db/server/src/dev.js
 data/forever-db/server/src/guard.js
 data/forever-db/server/src/index.js
+data/forever-db/server/src/routes.js
 data/forever-db/server/src/talk.js
 data/forever-db/server/src/testing.js
 data/forever-db/server/wrangler.toml
@@ -12444,6 +12453,7 @@ data/forever-db/sync-app/lib/database.js
 data/forever-db/sync-app/lib/devrepos.js
 data/forever-db/sync-app/lib/lua.js
 data/forever-db/sync-app/lib/presence.js
+data/forever-db/sync-app/lib/routes.js
 data/forever-db/sync-app/lib/testing.js
 data/forever-db/sync-app/lib/updater.js
 data/forever-db/sync-app/main.js
@@ -12536,6 +12546,7 @@ data/forever-db/tests/rec1.lua
 data/forever-db/tests/rec2.lua
 data/forever-db/tests/run_tests.py
 data/forever-db/tests/vm_mini.sql
+data/forever-db/tools/approved_routes.py
 data/forever-db/tools/att/prepare.py
 data/forever-db/tools/att/preprocess.py
 data/forever-db/tools/att/run.lua
@@ -24026,6 +24037,13 @@ data/wow-completionist-data/archive/contribution-server/worker.js
 data/wow-completionist-data/archive/contribution-server/wrangler.toml
 data/wow-completionist-data/archive/github-actions/contributions.yml
 data/wow-completionist-data/contributions/README.md
+data/wow-completionist-data/contributions/adjustments/forever.json
+data/wow-completionist-data/contributions/areas/forever.json
+data/wow-completionist-data/contributions/conflicts/forever.csv
+data/wow-completionist-data/contributions/raw/1f9cac47bebf.txt
+data/wow-completionist-data/contributions/reports/forever.csv
+data/wow-completionist-data/contributions/spots/forever.csv
+data/wow-completionist-data/contributions/trusted.txt
 data/wow-completionist-data/corrections/_example.json
 data/wow-completionist-data/data/era/maps.json
 data/wow-completionist-data/data/era/npcs/0000000-0009999.json
@@ -58869,6 +58887,9 @@ data/wowsims-forever/docs/evidence/EV-0335-spearing-strike-on-mounted-enemies.md
 data/wowsims-forever/docs/evidence/EV-0336-pets-take-the-owners-power-against-a-creature-type.md
 data/wowsims-forever/docs/evidence/EV-0337-right-tusk-of-umbrinoth-proc-rate.md
 data/wowsims-forever/docs/evidence/EV-0338-quelshalla-proc-rate.md
+data/wowsims-forever/docs/evidence/EV-0339-curse-of-stalvan-against-class-attack-power-debuffs.md
+data/wowsims-forever/docs/evidence/EV-0340-embrace-of-the-viper-proc-rate.md
+data/wowsims-forever/docs/evidence/EV-0341-rotmenders-raiment-proc-rate.md
 data/wowsims-forever/docs/evidence/README.md
 data/wowsims-forever/docs/i18n_guide.md
 data/wowsims-forever/docs/installation.md
@@ -59634,6 +59655,7 @@ data/wowsims-forever/sim/paladin/holy/holy.go
 data/wowsims-forever/sim/paladin/holy/holy_power_test.go
 data/wowsims-forever/sim/paladin/holy/holy_test.go
 data/wowsims-forever/sim/paladin/holy/innervate_test.go
+data/wowsims-forever/sim/paladin/holy/matrons_call_test.go
 data/wowsims-forever/sim/paladin/holy/revelation_test.go
 data/wowsims-forever/sim/paladin/holy_light.go
 data/wowsims-forever/sim/paladin/holy_shield.go

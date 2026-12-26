@@ -58,6 +58,18 @@
 .stage-hits.pulse { background:#1e1a2cea; color:#c2adff; border-color:#3f3560; }
 .impact-jump { color:var(--gold); border:0; padding:0; background:none; font:inherit; font-variant-numeric:tabular-nums; }
 .impact-jump:hover { text-decoration:underline; }
+.stage-callouts { position:absolute; left:12px; top:150px; bottom:112px; width:min(330px,45%); margin:0; padding:0; list-style:none; overflow:hidden; pointer-events:none;
+  display:flex; flex-direction:column; justify-content:flex-end; font-size:12px;
+  mask-image:linear-gradient(transparent,#000 28px); }
+/* A new line grows from nothing, which rolls the older ones up. */
+.stage-callouts li { flex:none; display:grid; grid-template-rows:1fr; animation:callout-roll .35s ease-out; }
+.stage-callouts li > div { min-height:0; overflow:hidden; }
+.callout { display:grid; gap:1px; margin-top:6px; padding:6px 9px; color:var(--secondary); background:#25181bea; border:1px solid #543238; border-left:3px solid var(--wipe); border-radius:4px; }
+.callout strong { color:var(--text); font-size:14px; line-height:1.3; }
+.callout b { color:var(--wipe); font-variant-numeric:tabular-nums; }
+@keyframes callout-roll { from { grid-template-rows:0fr; } }
+@media (prefers-reduced-motion:reduce) { .stage-callouts li { animation:none; } }
+.replay-maps.comparing .stage-callouts { width:min(214px,60%); }
 .stage-inspect { position:absolute; bottom:10px; right:12px; padding:4px 7px; color:var(--text); background:#101013ea; border:1px solid var(--line); border-radius:4px; font-size:12px; pointer-events:none; }
 .replay-sidebar { grid-area:sidebar; display:flex; flex-direction:column; min-height:0; max-height:calc(clamp(355px,53vh,620px) + 56px); border-left:1px solid var(--line); }
 .mechanic-list-head { display:flex; justify-content:space-between; gap:7px; align-items:center; padding:10px 12px; border-bottom:1px solid var(--line); }

@@ -103,3 +103,7 @@ damage dealer's casts, then their damage, over the last 3 seconds.
   that joins the pull (Fungal Brutes and their Curative Spores) stays out.
 * Ticked abilities and potions: potions are matched by ability name; ticked abilities default to a
   per-boss list in `src/analysis/overview.ts` and can be ticked in the UI.
+
+## Mistake callouts
+
+**Call out mistakes** rolls major mistakes up the left side of the map, on bosses with conditions in `src/analysis/callouts.ts`. The list per boss, and how to add to it, is in [callouts.md](callouts.md).

@@ -43,7 +43,7 @@ document.addEventListener("keydown", (e) => {
     if (onDev) go(lastPage); else { lastPage = ($$(".page").find((p) => !p.hidden) || { id: "page-dashboard" }).id.slice(5); go("dev"); }
   }
 });
-let devRepos = [], devInfo = null, devLoading = false;
+let devRepos = [], devReposLoaded = false, devInfo = null, devLoading = false;
 const devCommits = {};            // repo -> { branch, list, error }
 const devOpenLists = new Set();   // repos whose "choose a specific update" list is open
 const devNotes = {};              // repo -> { text, kind } shown on the card after an action
@@ -81,7 +81,7 @@ async function loadDevRepos(quiet) {
     devInfo = r;
     if (!r.dev) { devTab(false); showDev(); return; }
     if (!r.ok) { $("#devStatus").textContent = "Couldn't reach the server - trying again shortly."; return; }
-    devRepos = r.repos;
+    devRepos = r.repos; devReposLoaded = true;
     for (const repo of devRepos) {
       const inst = r.installed[repo.repo];
       const branch = (devCommits[repo.repo] && devCommits[repo.repo].branch) || r.follow[repo.repo] || (inst && inst.branch) || repo.branch;
@@ -117,9 +117,13 @@ function renderDev() {
     const card = el("div", "card repo");
     const head = el("div", "repo-head");
     head.append(el("h2", "", repo.name));
+    // what the addon is (from the server; plain text)
+    const aboutLine = repo.about ? el("p", "repo-about", String(repo.about)) : null;
     if (repo.error) {
       head.append(el("span", "chip bad", "Can't reach it right now"));
-      card.append(head, el("p", "muted", "GitHub didn't answer for " + repo.repo + ". The page tries again by itself."));
+      card.append(head);
+      if (aboutLine) card.append(aboutLine);
+      card.append(el("p", "muted", "GitHub didn't answer for " + repo.repo + ". The page tries again by itself."));
       box.append(card); continue;
     }
     const c = devCommits[repo.repo] || { branch: repo.branch };
@@ -139,6 +143,7 @@ function renderDev() {
     else chip = el("span", "chip warn", newer ? newer + " new update" + (newer === 1 ? "" : "s") : "New update ready");
     head.append(chip);
     card.append(head);
+    if (aboutLine) card.append(aboutLine);
 
     // what you have, in plain words
     const now = el("div", "now-on");
@@ -221,6 +226,25 @@ function renderDev() {
     }
     det.append(list);
     card.append(det);
+    box.append(card);
+  }
+  // a test build of a repository that is no longer in the portal (Command Center, 2026-12-25): only the way back
+  for (const [repo, inst] of Object.entries(devReposLoaded ? installed : {})) {
+    if (devRepos.some((r) => r.repo.toLowerCase() === repo.toLowerCase())) continue;
+    const card = el("div", "card repo");
+    const head = el("div", "repo-head"); head.append(el("h2", "", (inst.folders || [repo.split("/")[1]]).join(", ")));
+    card.append(head, el("p", "muted", "This test build's repository (" + repo + ") is no longer in the dev portal. Go back to the release version, or keep it as it is."));
+    const opts = el("div", "opts");
+    const armed = devConfirm[repo] && Date.now() - devConfirm[repo] < 6000;
+    const back = el("button", "btn" + (armed ? " danger" : " ghost"), armed ? "Click again to go back to the release" : "Back to the release version");
+    back.disabled = !!busy;
+    back.addEventListener("click", () => {
+      if (!armed) { devConfirm[repo] = Date.now(); renderDev(); setTimeout(renderDev, 6100); return; }
+      delete devConfirm[repo]; devRestore(repo);
+    });
+    opts.append(back); card.append(opts);
+    const note = devNotes[repo];
+    if (note) card.append(el("div", "note " + (note.kind || ""), note.text));
     box.append(card);
   }
   $("#page-dev").scrollTop = scroll;
@@ -1081,7 +1105,7 @@ document.addEventListener("DOMContentLoaded", async function start() {
     if (devPageOpen() && was && !(s.dev && s.dev.busy)) loadDevRepos(true);
     else if (devPageOpen() && before !== JSON.stringify(s.dev)) renderDev();
   });
-  if (window.api.onGo) window.api.onGo((page, id) => { if (TITLES[page]) { go(page); if (page === "tickets" && id) openTicket(id); if (page === "reports" && id) openReport(id); if (page === "messages" && id) loadMessages(id); if (page === "testing" && id) setTimeout(() => { tstView = "fails"; loadTesting(false).then(() => openTest(id)); }, 50); } });
+  if (window.api.onGo) window.api.onGo((page, id) => { if (TITLES[page]) { go(page); if (page === "tickets" && id) openTicket(id); if (page === "reports" && id) openReport(id); if (page === "messages" && id) loadMessages(id); if (page === "testing" && id) setTimeout(() => { tstView = id === "routes" ? "routes" : "fails"; loadTesting(false).then(() => { if (id === "routes") { tstRouteOpen = ""; const f = ((tst && tst.routes) || {}).list; if (f && f[0]) openRoute(f[0].id); renderTestingList(); } else openTest(id); }); }, 50); } });
   refreshOnline(); setInterval(refreshOnline, 5 * 60000);
   setInterval(render, 60000);
   connectChat();

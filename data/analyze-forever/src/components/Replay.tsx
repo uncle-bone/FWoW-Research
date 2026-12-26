@@ -1,3 +1,4 @@
+import { findCallouts } from '../analysis/callouts';
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CLASS_COLORS, damageSources, fmtNum, fmtTime } from '../analysis/overview';
 import {
@@ -241,6 +242,9 @@ function useAddFocus(report: Report, data: FightData | null): AddFocus | undefin
   }, [report, data, loaded]);
 }
 
+/** Off until someone turns it on, because it names players. */
+const CALLOUTS_KEY = 'af.callouts';
+
 export function Replay({ report, data }: { report: Report; data: FightData }) {
   const primary = useMemo(() => prepareReplay(report,data),[report,data]);
   const casters = useMemo(() => new Set(primary.casts.map(step => step.sourceID)).size,[primary]);
@@ -259,6 +263,7 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
   const [names,setNames] = useState(false);
   const [trails,setTrails] = useState(true);
   const [showAdds,setShowAdds] = useState(true);
+  const [showCallouts,setShowCallouts] = useState(() => localStorage.getItem(CALLOUTS_KEY) === 'on');
   // The camera glides after the raid and its mechanics until the user moves it.
   const [follow,setFollow] = useState(true);
   const [command,setCommand] = useState<{id:number;action:CameraCommand;focus:Bounds}>();
@@ -271,7 +276,10 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
   const secondary = useMemo(() => secondaryData && canReplay(secondaryData) ? prepareReplay(report,secondaryData) : null,[secondaryData,report]);
   const roles = useRoles(report,data);
   const adds = useAddFocus(report,data);
+  const version = useContext(GameVersionContext);
+  const callouts = useMemo(() => findCallouts(report,data,version),[report,data,version]);
   const addsB = useAddFocus(report,secondary ? secondaryData : null);
+  const calloutsB = useMemo(() => secondaryData ? findCallouts(report,secondaryData,version) : undefined,[report,secondaryData,version]);
   const bounds = useMemo(() => mapBounds(secondary ? [primary,secondary] : [primary]),[primary,secondary]);
   const openingBounds = useMemo(() => raidBounds(secondary ? [{replay:primary,time:0},{replay:secondary,time:0}] : [{replay:primary,time:0}]),[primary,secondary]);
   const selected = anchorIndex == null ? undefined : primary.casts[anchorIndex];
@@ -449,6 +457,7 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
           <label><input type="checkbox" checked={names} onChange={event=>setNames(event.target.checked)} /> Names</label>
           <label><input type="checkbox" checked={trails} onChange={event=>setTrails(event.target.checked)} /> Trails</label>
           {adds && <label title="Lines from damage dealers to the add they are on, and damage per player when it dies"><input type="checkbox" checked={showAdds} onChange={event=>setShowAdds(event.target.checked)} /> Add focus</label>}
+          {callouts && <label title="Calls out failed mechanics as the replay plays, from this boss's own list of major mistakes"><input type="checkbox" checked={showCallouts} onChange={event=>{ setShowCallouts(event.target.checked); localStorage.setItem(CALLOUTS_KEY,event.target.checked ? 'on' : 'off'); }} /> Call out mistakes</label>}
           <button type="button" className="ghost" onClick={()=>moveCamera("raid")}>Fit raid</button>
           <button type="button" className="ghost" onClick={()=>moveCamera("top")}>Top down</button>
           <button type="button" className="ghost" onClick={()=>moveCamera("full")}>{room ? "Whole room" : "Full pull"}</button>
@@ -467,10 +476,10 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
         <div className={'replay-maps' + (showB ? ' comparing' : '')}>
           <ReplayStage replay={primary} report={report} chillhowl={chillhowl} sync={camera} pull={primaryPull}
             frame={{time:t,bounds,focus,follow,mechanic:active,names,trails,links}} step={active} command={command}
-            adds={showAdds ? adds : undefined} linger={linger} onFollow={setFollow} />
+            adds={showAdds ? adds : undefined} callouts={showCallouts ? callouts : undefined} linger={linger} onFollow={setFollow} />
           {secondary && <ReplayStage replay={secondary} report={report} chillhowl={chillhowl} sync={camera} pull={pullNumberB}
             frame={{time:timeB,bounds,focus,mechanic:activeB,names,trails,links:linksB}} step={activeB}
-            adds={showAdds ? addsB : undefined} linger={linger} />}
+            adds={showAdds ? addsB : undefined} callouts={showCallouts ? calloutsB : undefined} linger={linger} />}
         </div>
         <div className="replay-transport" aria-label="Playback controls">
           <button type="button" className="ghost transport-icon" aria-label="Previous mechanic" disabled={previous<0} onClick={()=>jump(previous)}>‹</button>

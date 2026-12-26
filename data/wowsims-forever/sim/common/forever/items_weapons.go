@@ -2,6 +2,7 @@ package forever
 
 import (
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/wowsims/forever/sim/common/shared"
@@ -1000,7 +1001,9 @@ func init() {
 	// Equip: Healing spells have a chance to call forth an Onyxia Whelpling to protect you in battle for
 	// 15 sec.
 	//
-	// Observed PPM in EV-0307.
+	// A helpful spell that heals nothing rolls too, whatever the tooltip says.
+	//
+	// PPM measurement and what rolls in EV-0307.
 	matronsCallSummon := spelldata.MustFind(1305718)
 	shared.RegisterItemGuardian(278551, matronsCallSummon, onyxiaWhelpling)
 	core.NewItemEffect(278551, func(agent core.Agent) {
@@ -1013,39 +1016,35 @@ func init() {
 		}
 		matronsCall := character.RegisterSpell(config)
 
-		// When each spell last took effect. A heal that lands later, as a Prayer of Mending bounce does, rolls nothing.
-		tookEffect := map[*core.Spell]time.Duration{}
-		core.MakePermanent(character.RegisterAura(core.Aura{
-			Label: "Matron's Call Casts",
-			OnReset: func(_ *core.Aura, _ *core.Simulation) {
-				clear(tookEffect)
-			},
-			OnApplyEffects: func(_ *core.Aura, sim *core.Simulation, _ *core.Unit, spell *core.Spell) {
-				tookEffect[spell] = sim.CurrentTime
-			},
-		}))
+		landsWithItsCast := healsLandingWithTheirCast(character, "Matron's Call Casts")
+		holyShock := spelldata.MustFind(20930).ClassFlags
 		// castTimePPM listens to spell hits, and the tooltip yields no heal hint, so the mask decodes to no heal listener.
-		ownHeals := func(_ *core.Character, trigger *core.ProcTrigger) {
+		helpfulSpells := func(_ *core.Character, trigger *core.ProcTrigger) {
 			trigger.Callback = core.CallbackOnHealDealt | core.CallbackOnCastComplete
-			trigger.ProcMask = core.ProcMaskSpellHealing
+			trigger.ProcMask = core.ProcMaskUnknown
 			roll := trigger.ExtraCondition
 			trigger.ExtraCondition = func(sim *core.Simulation, spell *core.Spell, result *core.SpellResult) bool {
-				// A heal before the pull rolls nothing: the summon's description limits it to combat.
+				// A cast before the pull rolls nothing: the summon's description limits it to combat.
 				if sim.CurrentTime < 0 {
 					return false
 				}
-				// A HoT's application reaches only the cast listener, which carries no result.
-				if result == nil {
-					return (spell.Hot(&character.Unit) != nil || spell.SelfHot() != nil) && roll(sim, spell, result)
+				heals := spell.ProcMask.Matches(core.ProcMaskSpellHealing)
+				hasHot := spell.Hot(&character.Unit) != nil || spell.SelfHot() != nil
+				var rolls bool
+				if result != nil {
+					// Each heal a cast lands, Penance's bolts among them.
+					rolls = heals && !hasHot && landsWithItsCast(sim, spell, result)
+				} else if !spelldata.Find(spell.SpellID).HasAttr(dbcenums.ATTR_INDEX_BASE, dbcenums.ATTR_ABILITY) {
+					// Holy Shock's cast is a spell of its own in the game files and rolls beside its heal.
+					rolls = heals && (hasHot || spell.MatchesFlags(holyShock)) || isHelpfulCast(spell)
 				}
-				at, applied := tookEffect[spell]
-				return applied && at == sim.CurrentTime && roll(sim, spell, result)
+				return rolls && roll(sim, spell, result)
 			}
 		}
 		row := spelldata.MustFind(1305732)
 		trigger := spelldata.ProcTrigger(character, row, func(sim *core.Simulation, _ *core.Spell, _ *core.SpellResult) {
 			matronsCall.Cast(sim, character.CurrentTarget)
-		}, castTimePPM(row), ownHeals)
+		}, castTimePPM(row), helpfulSpells)
 		trigger.Name = "Matron's Call"
 		trigger.ActionID = core.ActionID{ItemID: 278551}
 		trigger.TriggerImmediately = true
@@ -1387,6 +1386,44 @@ func castTimePPM(row *spelldata.Spell) spelldata.ProcOpt {
 			return shared.RollCastTimePPM(sim, character, row, flags, castTime)
 		}
 		spelldata.Chance(1)(character, trigger)
+	}
+}
+
+// Whether the wearer casts a helpful spell that heals nothing: one that names no enemy and summons nothing. A damage
+// shield's strike is no cast of the wearer's (EV-0307).
+func isHelpfulCast(spell *core.Spell) bool {
+	row := spelldata.Find(spell.SpellID)
+	// Power Word: Shield carries the healing mask and only absorbs.
+	heals := spell.ProcMask.Matches(core.ProcMaskSpellHealing) && row.AbsorbEffect() == spelldata.NilEffect
+	return len(row.Effects) > 0 && !heals && !spell.Flags.Matches(core.SpellFlagPassiveSpell) &&
+		!spell.ProcMask.Matches(core.ProcMaskMeleeOrRanged|core.ProcMaskSpellDamage) &&
+		row.SummonEffect() == spelldata.NilEffect &&
+		!slices.ContainsFunc(row.Effects, func(e spelldata.Effect) bool { return e.HitsAnEnemy() })
+}
+
+// Whether a heal lands as its spell takes effect, or was launched with a cast result, as a Penance bolt is. One that
+// lands later, as a Prayer of Mending bounce does, rolls no heal proc (EV-0307, EV-0341).
+func healsLandingWithTheirCast(character *core.Character, label string) func(sim *core.Simulation, spell *core.Spell, result *core.SpellResult) bool {
+	tookEffect := map[*core.Spell]time.Duration{}
+	launched := map[*core.SpellResult]bool{}
+	core.MakePermanent(character.RegisterAura(core.Aura{
+		Label: label,
+		OnReset: func(_ *core.Aura, _ *core.Simulation) {
+			clear(tookEffect)
+			clear(launched)
+		},
+		OnApplyEffects: func(_ *core.Aura, sim *core.Simulation, _ *core.Unit, spell *core.Spell) {
+			tookEffect[spell] = sim.CurrentTime
+		},
+		OnCastResult: func(_ *core.Aura, _ *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+			if spell.ProcMask.Matches(core.ProcMaskSpellHealing) {
+				launched[result] = true
+			}
+		},
+	}))
+	return func(sim *core.Simulation, spell *core.Spell, result *core.SpellResult) bool {
+		at, applied := tookEffect[spell]
+		return launched[result] || applied && at == sim.CurrentTime
 	}
 }
 

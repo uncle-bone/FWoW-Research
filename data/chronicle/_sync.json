@@ -16247,8 +16247,8 @@
    "sha256": "341081122bd2336774da8cd8ba4a6be30c50989016fc3164dec2aa24f387d48e"
   },
   "frontend/chronicle/src/pages/Instance/EventsPanels/DamageDone/DamageDoneContent.tsx": {
-   "bytes": 19995,
-   "sha256": "7530320a76e571eb183ab81b74788fb7f3eea2cefd40e501883f4fb1ab53c5ae"
+   "bytes": 20218,
+   "sha256": "fe1b0078321aad53e616feebc8bfcfb93aa83137633a36cdfc5e9fdd4c9a62f0"
   },
   "frontend/chronicle/src/pages/Instance/EventsPanels/DamageDone/aggregateDamageDone.ts": {
    "bytes": 2587,
@@ -16263,8 +16263,8 @@
    "sha256": "5a0672dfa53f1dfd5d1dad0d5f339dfa3f523fb6358589a50706d44c752786b8"
   },
   "frontend/chronicle/src/pages/Instance/EventsPanels/DamageDone/damageDone.processor.ts": {
-   "bytes": 20695,
-   "sha256": "8d890a08cb4239b1b7f6f9719f3b59f2920e22f2e019c9bba5fbce6b82c36e6f"
+   "bytes": 21038,
+   "sha256": "5e55108afda89a1ac16d541066973dacf73ff92abdb0ff52ab6cd72450874510"
   },
   "frontend/chronicle/src/pages/Instance/EventsPanels/DamageDone/damageDoneFilters.ts": {
    "bytes": 1825,
@@ -16615,8 +16615,8 @@
    "sha256": "82aeb6b3a49f3a9c5e907f240e02a77f54f01f7a29a7bc6fa87cb3cb336930df"
   },
   "frontend/chronicle/src/pages/Instance/EventsPanels/EventsPanel.tsx": {
-   "bytes": 55019,
-   "sha256": "f3180f97f4107b13ad4f6e3c0231cec84a8e8215107c02962f3018a92ac4dad5"
+   "bytes": 55377,
+   "sha256": "285dc69de9d705c7a9b2030be6870d0f8d9b49921723f25a7dee61ce4b6c4ce2"
   },
   "frontend/chronicle/src/pages/Instance/EventsPanels/ExtraAttacks/ExtraAttacks.tsx": {
    "bytes": 1283,
@@ -18631,12 +18631,12 @@
    "sha256": "6979db862d5c0ae0f03328d6e65ba73c100f326b26c740dfc936c705987cd0c6"
   },
   "frontend/chronicle/src/pages/Instance/EventsPanels/panelDuration.test.ts": {
-   "bytes": 2814,
-   "sha256": "d3ff51abc897827dc386deb45c2a60f33eb377a0bff5db7ed131d6766831e9d1"
+   "bytes": 3790,
+   "sha256": "c1248a0d7c81b0f47155412930515c7169323beee0f0697a55b5bf80111c829d"
   },
   "frontend/chronicle/src/pages/Instance/EventsPanels/panelDuration.ts": {
-   "bytes": 2291,
-   "sha256": "1a9110fb3f15ecdb01959e3d942a40f2e41389eea412453e162c5151b1cd370f"
+   "bytes": 4225,
+   "sha256": "a270ef48b8b7db36c45ebfd9656bbc28cda74a78c82167391465b2d9dca94e09"
   },
   "frontend/chronicle/src/pages/Instance/EventsPanels/panelPopup.test.ts": {
    "bytes": 1209,
@@ -18699,8 +18699,8 @@
    "sha256": "82044459893a1ca7c11449e9f3b70ebdba0488b2f796c7de2e72320922d4488b"
   },
   "frontend/chronicle/src/pages/Instance/EventsPanels/processors/damageDone.processor.test.ts": {
-   "bytes": 44818,
-   "sha256": "7d6e5fb3862f8f7ff2b67e03d16c70e444f59c1dc92a5049156f79a9420c8bfd"
+   "bytes": 45523,
+   "sha256": "5f58518c03c424559cc4bc90498c995041d1c3b4ea7b5286b435028b2531bbc5"
   },
   "frontend/chronicle/src/pages/Instance/EventsPanels/processors/damageTailers.ts": {
    "bytes": 590,
@@ -18823,8 +18823,8 @@
    "sha256": "eeab940484c253003508f4e99ca47e17da444659bdadda4197e69c2a93be7027"
   },
   "frontend/chronicle/src/pages/Instance/InstancePageView.tsx": {
-   "bytes": 216613,
-   "sha256": "f5a5c05feca7c797fab36ed5a1875d578b8ecac652bb2263922dec83f2a6c930"
+   "bytes": 217752,
+   "sha256": "9cbbee2b0e1590d4af1c599ccdfaca24d29d5237f9dfce7e9988a8e21076fc5c"
   },
   "frontend/chronicle/src/pages/Instance/InstanceTimingTooltip.test.tsx": {
    "bytes": 1274,
@@ -29019,12 +29019,12 @@
    "sha256": "fc4a4202e7b3747de00692e33bbeef285429911bc210cef75c50be9c38c835b3"
   }
  },
- "last_changed_utc": "2026-12-25T15:58:19Z",
+ "last_changed_utc": "2026-12-26T15:13:17Z",
  "source": "https://github.com/Emyrk/chronicle",
- "total_bytes": 268128866,
+ "total_bytes": 268134544,
  "upstream_commit": {
-  "date": "2026-12-24T09:20:44Z",
-  "message": "Fix Points sorting in the gear builder item picker (#2280)",
-  "sha": "a66ae7ff65085ad8f3541201c15e28686fe39759"
+  "date": "2026-12-26T03:29:11Z",
+  "message": "Use ranked fight time for DPS and mark partial encounters (#2281)",
+  "sha": "a1850b3bd2012ebb9e7850f40adeabfede4ee9ac"
  }
 }

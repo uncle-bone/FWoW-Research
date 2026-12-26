@@ -1,9 +1,9 @@
 // Saves one pull of a public report for the tests (test/saved-logs.test.mjs), without the players' names.
-//   node scripts/save-test-log.mjs <report code> <fight id>
+//   node scripts/save-test-log.mjs <report code> <fight id> [only the first seconds]
 import { writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
-const [code, id] = process.argv.slice(2);
+const [code, id, seconds] = process.argv.slice(2);
 const fightID = Number(id);
 const ask = async (q, more = {}) => {
   const answer = await fetch('https://analyzeforever.aroncreates.com/api/wcl?' + new URLSearchParams({ q, code, ...more }));
@@ -12,6 +12,7 @@ const ask = async (q, more = {}) => {
 };
 const report = await ask('report');
 const fight = report.fights.find((f) => f.id === fightID);
+if (seconds) fight.endTime = Math.min(fight.endTime, fight.startTime + Number(seconds) * 1000);
 const prep = await ask('prep', { fight: id });
 const events = [];
 for (let start = fight.startTime; start;) {
@@ -39,7 +40,7 @@ const saved = {
     events: { data: prep.events.data.map((e) => pick(e, ['sourceID', 'auras', 'strength', 'agility', 'stamina', 'intellect', 'spirit', 'armor',
       'critMelee', 'critRanged', 'critSpell', 'hasteMelee', 'hasteSpell', 'dodge', 'parry', 'block'])) },
   },
-  events: events.map((e) => pick(e, ['timestamp', 'type', 'sourceID', 'targetID', 'abilityGameID', 'amount', 'absorbed', 'hitPoints', 'maxHitPoints',
+  events: events.map((e) => pick(e, ['timestamp', 'type', 'sourceID', 'targetID', 'abilityGameID', 'amount', 'absorbed', 'stack', 'hitPoints', 'maxHitPoints',
     'x', 'y', 'facing', 'resourceActor', 'sourceInstance', 'targetInstance', 'feign', 'sourceMarker', 'targetMarker', 'icon'])),
 };
 const text = JSON.stringify(saved);

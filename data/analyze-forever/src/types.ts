@@ -105,6 +105,8 @@ export interface WorldMark {
 export interface FightData {
   fight: Fight;
   events: FightEvent[];
+  /** Buffs and debuffs reaching a second stack or more, sorted by time. */
+  stacks?: { t: number; targetID: number; abilityID: number; stack: number }[];
   /** Position samples per actor id, sorted by time. */
   tracks: Record<number, PositionSample[]>;
   /** Raid target icon changes per actor id, sorted by time. */

@@ -832,7 +832,7 @@ var WeaponProcs = []WeaponProc{
 	{
 		ItemID:  934,
 		SpellID: 13524,
-		PPM:     1.25,
+		PPM:     1.95,
 		Reason:  "Stalvan's Reaper: no proc row",
 		Source:  "EV-0136",
 	},
@@ -1572,7 +1572,7 @@ var WeaponProcs = []WeaponProc{
 	{
 		ItemID:  1728,
 		SpellID: 1300753,
-		PPM:     1.9,
+		PPM:     1.95,
 		Reason:  "Teebu's Blazing Longsword: no proc row; a log fit not yet validated (EV-0320)",
 		Source:  "observed",
 	},

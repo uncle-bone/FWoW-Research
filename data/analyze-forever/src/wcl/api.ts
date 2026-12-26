@@ -190,6 +190,8 @@ interface RawEvent {
   abilityGameID?: number;
   amount?: number;
   absorbed?: number;
+  /** How many stacks a buff or debuff reached. */
+  stack?: number;
   hitPoints?: number;
   maxHitPoints?: number;
   x?: number;
@@ -286,6 +288,7 @@ export function loadFight(report: Report, fight: Fight, onProgress?: (msg: strin
 export function normalize(fight: Fight, raw: RawEvent[]): FightData {
   raw.sort((a, b) => a.timestamp - b.timestamp);
   const events: FightEvent[] = [];
+  const stacks: NonNullable<FightData['stacks']> = [];
   const tracks: Record<number, PositionSample[]> = {};
   for (const r of raw) {
     const t = r.timestamp - fight.startTime;
@@ -307,6 +310,9 @@ export function normalize(fight: Fight, raw: RawEvent[]): FightData {
           });
         }
       }
+    }
+    if ((r.type === 'applydebuffstack' || r.type === 'applybuffstack') && r.stack) {
+      stacks.push({ t, targetID: instanceID(r.targetID ?? -1, r.targetInstance), abilityID: r.abilityGameID ?? 0, stack: r.stack });
     }
     if (!KEEP.has(r.type)) continue;
     events.push({
@@ -334,7 +340,7 @@ export function normalize(fight: Fight, raw: RawEvent[]): FightData {
   }
   const enemyNPCs = [...fight.enemyNPCs, ...[...copies].sort((a, b) => a - b)];
   const { marks, worldMarks } = collectMarks(raw, fight.startTime, instanceID);
-  return { fight: { ...fight, enemyNPCs }, events, tracks, marks, worldMarks };
+  return { fight: { ...fight, enemyNPCs }, events, stacks, tracks, marks, worldMarks };
 }
 
 /** How many fights before a pull are searched for raid buffs, and how far back; the longest buff lasts an hour. */

@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 781,
+ "file_count": 787,
  "files": {
   ".claude/launch.json": {
    "bytes": 147,
@@ -35,12 +35,12 @@
    "sha256": "29ab7946f7ad17628e98147a91d5f809a80d98ef1be770cb2482f4909d5fa9c3"
   },
   "README.md": {
-   "bytes": 9674,
-   "sha256": "1f3e3a8f4626c01695a132f41bf2877c943d6abf6333d8b1237ce3005552684a"
+   "bytes": 9775,
+   "sha256": "afc4ec68dd7b1e9dfe8f1712a36598cf2792dc22eb298f39fa75656b9a940526"
   },
   "docs/DECISIONS.md": {
-   "bytes": 8517,
-   "sha256": "8aa9cf58f3da5824588c02f563fba4e6d7a5ce50abdc19f3e7deed83ea4cad8e"
+   "bytes": 9024,
+   "sha256": "30256e9f1bac44832c3174b871d29e76e58cf9d22b86cab375a00721d33b2a54"
   },
   "docs/NON_FUNCTIONAL_REQUIREMENTS.md": {
    "bytes": 22773,
@@ -49,6 +49,10 @@
   "docs/THIRD_PARTY.md": {
    "bytes": 9194,
    "sha256": "4e4729272ab4098cd5f1e9b06799e4c287e34fa6d1a292acffc7e80b482773d8"
+  },
+  "docs/callouts.md": {
+   "bytes": 4043,
+   "sha256": "54eccfd3a54d615c7cad955193e9c4194f41840ba92c2969de330bb724d92bbc"
   },
   "docs/design.md": {
    "bytes": 8588,
@@ -67,8 +71,8 @@
    "sha256": "595edfc9b5aeb9fdc7199bdf77280ef9e5bd48033ec6546817a90bb4bff3466a"
   },
   "docs/replay.md": {
-   "bytes": 8573,
-   "sha256": "2acea4c173d493486c5f52d4d8542dabf87d2033069a84e885a34e673f939ca9"
+   "bytes": 8799,
+   "sha256": "8d46b5d2e1952a920fd2d798f019abeca32833fbf9440fbab7b2edff1b737617"
   },
   "docs/seasonal-looks.png": {
    "bytes": 556069,
@@ -84,11 +88,11 @@
   },
   "package-lock.json": {
    "bytes": 119681,
-   "sha256": "d9403280865a3e37cb32d244730048339c0911d64f378f3465dc53b467a6b456"
+   "sha256": "34dc20b286c7b877a43036ea80ab0fad3d1295febd615af89db5a1cc19653ada"
   },
   "package.json": {
    "bytes": 1247,
-   "sha256": "46eff2f6608eb191e79ef24160495c069542b30dd57988fe98e9b278fa14e97a"
+   "sha256": "ba65cfb6e4c75ef80b6466ff025ab0f3d9b0b9a21dbd98444c34ae51d59c544e"
   },
   "public/_headers": {
    "bytes": 523,
@@ -2699,8 +2703,8 @@
    "sha256": "3149fccf81548b05e2c9fb498dc5419ab4dd3465930ac02e27d8e6d75f5ec08e"
   },
   "scripts/save-test-log.mjs": {
-   "bytes": 3234,
-   "sha256": "d90d0a70207bb9e62ff90d59c9463f9c6aa2dc67253d2494a52ea6ee0601db02"
+   "bytes": 3373,
+   "sha256": "91fb12602e619479fe8ca834669c06703e7345ea3a7705450698d4b69c9edf18"
   },
   "scripts/secret-scan-excludes.txt": {
    "bytes": 153,
@@ -2749,6 +2753,10 @@
   "src/analysis/bossSummary.ts": {
    "bytes": 3102,
    "sha256": "ebab8e59ad720d773d377b10079f488a99f259510a14eb340442db7629e0a0ba"
+  },
+  "src/analysis/callouts.ts": {
+   "bytes": 20863,
+   "sha256": "ee606175260ac32fe1418af1b025aa13048cf651905cbeeec85cb7c84404d04d"
   },
   "src/analysis/gameVersion.ts": {
    "bytes": 2214,
@@ -2814,6 +2822,10 @@
    "bytes": 420,
    "sha256": "ba6bcaa80611f22b2a492ee9c48a0422d0be6ddf30fdc25d1951f2cf12468c02"
   },
+  "src/components/Callouts.tsx": {
+   "bytes": 1594,
+   "sha256": "d5da23da0bd79d9d79ed33676b1c98eac1ba025dc0fe0d0b31dad3579a474e62"
+  },
   "src/components/ErrorBoundary.tsx": {
    "bytes": 3038,
    "sha256": "2e0ef3a760daca0aa04be42efab60e99609c1c79329864c197acce3f010ee65a"
@@ -2851,12 +2863,12 @@
    "sha256": "a6d7d7ecf4901e161a5b7483991a6aa9df6b583c8b97280482186b986b70c8e2"
   },
   "src/components/Replay.tsx": {
-   "bytes": 34364,
-   "sha256": "31d0bf3874294cc5fb0c99e39ea898c1164750da229401107e8818082cd196b7"
+   "bytes": 35333,
+   "sha256": "2ae255e8bacbf9e0d2cad01479c45f7643b2cfd3d1451977901631c7577bda3f"
   },
   "src/components/ReplayStage.tsx": {
-   "bytes": 12170,
-   "sha256": "2f859b9f67a71a011f49510847fe5e5818643e05db6068619c304462645fca93"
+   "bytes": 12409,
+   "sha256": "5f556b24e07456bd86b83139744ba0e52808d32cb64ea9694bb8e9f228fc8c99"
   },
   "src/components/ReportProblem.tsx": {
    "bytes": 9184,
@@ -2943,8 +2955,8 @@
    "sha256": "2a1014793069608daaa92bdc8fb0a87c3f18e921e5f536670ca83beb0049a232"
   },
   "src/replay/theme.css": {
-   "bytes": 13465,
-   "sha256": "77944a61706fb485a3ce1c2c511879d33b07765ac1ed9d51007e887ce1121e9d"
+   "bytes": 14554,
+   "sha256": "5f43931123be29ca32cade8e8183a11807e2e495a64baf788ff6b02e45320e1f"
   },
   "src/replay/wowf.ts": {
    "bytes": 26968,
@@ -2999,12 +3011,12 @@
    "sha256": "ba12ae83ac1e6db6016b8138e191668c6d9fe3e2b276c391e82ff1c2c72429cb"
   },
   "src/types.ts": {
-   "bytes": 2766,
-   "sha256": "356dd3dd867355b5042296ad653d8a21ccf23b9346e440f75bea22f0943874f2"
+   "bytes": 2922,
+   "sha256": "078156c9f7d9676a1c78c9cddc2fcadda3360f1c8af2cb49047aae501f7e90da"
   },
   "src/wcl/api.ts": {
-   "bytes": 22807,
-   "sha256": "206ab2cd6e1e56b4729ab376d803a5a6455f64363c827c2e514666fce73e2994"
+   "bytes": 23163,
+   "sha256": "eb7c86afe478b4ce549431a39d5b3975ae68d52d3c1a8dee0e769e7a4d42ea0b"
   },
   "src/wcl/auth.ts": {
    "bytes": 4701,
@@ -3030,9 +3042,21 @@
    "bytes": 2421,
    "sha256": "256528498501c0f2c7f68aed34fb8c9ecae47ed79a9c126b9f8facb70cd10721"
   },
+  "test/logs/QzjFtckKv2x3nCPf-4.json.gz": {
+   "bytes": 118333,
+   "sha256": "ad49d5bcc01e56fc18f575feec1800e8c0f5198cad3c0034e99035f3e19b02a3"
+  },
   "test/logs/WPFcAJyz1GRa24n6-52.json.gz": {
    "bytes": 207208,
    "sha256": "0497ffda3809b801ef4d8be770ccffe20ccc58bdba0c7cdfb45720dd81f141d8"
+  },
+  "test/logs/mW4YDFdZvRC9jKhP-34.json.gz": {
+   "bytes": 118715,
+   "sha256": "3f26155eae52f6e575357d857846a6f3fcca5a98fd3f9777b210b48595b71504"
+  },
+  "test/logs/mW4YDFdZvRC9jKhP-63.json.gz": {
+   "bytes": 167960,
+   "sha256": "39a8b1e245a8d4974179c654427d184b34726d5054d9db458806653aceb44650"
   },
   "test/logs/mW4YDFdZvRC9jKhP-7.json.gz": {
    "bytes": 76156,
@@ -3059,8 +3083,8 @@
    "sha256": "fe3f77689d831f3365e8ac7d6bd122427e9caf29b52fa349d11d7fa251ff0a2c"
   },
   "test/saved-logs.test.mjs": {
-   "bytes": 10059,
-   "sha256": "ed8e111f37efe661fe069b41579b7a898a66ff47d772f8f38a7d0a2576bd0915"
+   "bytes": 12222,
+   "sha256": "47ac2c5d27ae0861233f7319ec4b56699c0c1d22a28254216619d345fdb1ac50"
   },
   "test/seasonal.test.mjs": {
    "bytes": 2827,
@@ -3127,12 +3151,12 @@
    "sha256": "b25a24bfe88e4f4ef74747aa67c127a53398ee67f45e7c891a66956c62dbf42f"
   }
  },
- "last_changed_utc": "2026-12-24T15:54:12Z",
+ "last_changed_utc": "2026-12-26T15:12:46Z",
  "source": "https://github.com/aronbodogai/AnalyzeForever",
- "total_bytes": 25158332,
+ "total_bytes": 25595785,
  "upstream_commit": {
-  "date": "2026-12-24T07:06:45Z",
-  "message": "Merge pull request #21 from aronbodogai/seasonal-all",
-  "sha": "8b6e0e4ecb8f421eb45ccf04b3c534e7d2578c6f"
+  "date": "2026-12-25T21:07:15Z",
+  "message": "Merge pull request #22 from aronbodogai/fail-callouts",
+  "sha": "e91e9e0eacb9185000a4dff31d46e152d90bb76f"
  }
 }

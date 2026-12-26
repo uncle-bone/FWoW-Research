@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 546,
+ "file_count": 554,
  "files": {
   ".github/ISSUE_TEMPLATE/contribution.yml": {
    "bytes": 1015,
@@ -65,6 +65,38 @@
   "contributions/README.md": {
    "bytes": 2466,
    "sha256": "62af6d612a19b4b7376718062d8784d4bc34e874cba31c4e8f4d3fd7a6e00f3c"
+  },
+  "contributions/adjustments/forever.json": {
+   "bytes": 359,
+   "sha256": "79da36f9f4a48289569954ea5ed6e1d39fed9e9ee6a06dd6ea50a6975f0c74d6"
+  },
+  "contributions/areas/forever.json": {
+   "bytes": 1522,
+   "sha256": "5b17f21546b7f1471626d831d6b0c0c342fac61a8ba2c8ff0ae1b7308062f259"
+  },
+  "contributions/conflicts/forever.csv": {
+   "bytes": 128,
+   "sha256": "52de3fe84efec56ccc4c0c1cc736f2d1fe3c2c80d018424400e4278c1af9b222"
+  },
+  "contributions/contributions.sqlite": {
+   "bytes": 49152,
+   "sha256": "e9cb5484380ae816cd27845c32f87b937789097b468cc27b04a65c8549c6f4a7"
+  },
+  "contributions/raw/1f9cac47bebf.txt": {
+   "bytes": 479,
+   "sha256": "91c982df5023be0c7ee9d5dc0afa994d2bbc4eec931e35542ee8fb3ba9a78f5c"
+  },
+  "contributions/reports/forever.csv": {
+   "bytes": 154,
+   "sha256": "e1338453494783daee531de0b570bb618c9cd62940e488f589d2a04a163bb42b"
+  },
+  "contributions/spots/forever.csv": {
+   "bytes": 426,
+   "sha256": "f2d033ec45b4989d8fee4c7281a64b586d33c2ca026bb9619e05173a94048f16"
+  },
+  "contributions/trusted.txt": {
+   "bytes": 13,
+   "sha256": "6385a893f585c419cdd962eeb7febc567dc97aca3e1ff0f4c9e4688f97351052"
   },
   "corrections/_example.json": {
    "bytes": 1482,
@@ -2103,8 +2135,8 @@
    "sha256": "467b4b3b8d5fe38553ddf9c3a635936643d2481f77c8fa42e8d92b34c2414276"
   },
   "tests/test_contrib.py": {
-   "bytes": 4274,
-   "sha256": "250967fd7e8ddc7f741b8d9441e39e7846d7cde7b054d9d76df4bbe72220db33"
+   "bytes": 6301,
+   "sha256": "c19b5ef60b609900e0810c9e1316cbca623ba7cf9e3f1245bb64da20212902e0"
   },
   "tests/test_fixes.py": {
    "bytes": 12095,
@@ -2163,8 +2195,8 @@
    "sha256": "c7317c48002051a61216d089d7e23df3794fb0e62d591f313a46198966e80421"
   },
   "tools/contrib.py": {
-   "bytes": 14407,
-   "sha256": "9d1dba54719c3af328ef9fe3d4652aa21f46270a0b61011c5355436c1680d4f6"
+   "bytes": 24761,
+   "sha256": "46b277b24404ec43e3c10f26a0ed3b7b71507783bea76bf0cad9e6548f363dea"
   },
   "tools/contrib_issue.py": {
    "bytes": 2316,
@@ -2187,12 +2219,12 @@
    "sha256": "59247a311405346d83ceb0c9392f871d9e100aaae86f955795df0fd3a5913ac9"
   }
  },
- "last_changed_utc": "2026-12-22T19:56:29Z",
+ "last_changed_utc": "2026-12-26T15:12:14Z",
  "source": "https://github.com/danielalanbates/wow-completionist-data",
- "total_bytes": 121034909,
+ "total_bytes": 121099523,
  "upstream_commit": {
-  "date": "2026-12-03T20:43:43Z",
-  "message": "Contribution server shut down and archived",
-  "sha": "81d79dbbf6c2e3e3b0ea7a713696099b20258f07"
+  "date": "2026-12-26T04:17:25Z",
+  "message": "Contributions: issue #5",
+  "sha": "4cfc47b33e72770c6888ed4f9ac15a97e8e0b695"
  }
 }

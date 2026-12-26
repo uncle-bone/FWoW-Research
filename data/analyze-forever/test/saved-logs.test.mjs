@@ -10,7 +10,7 @@ const bundle = await build({
   stdin: {
     contents: `export * from './src/wcl/api'; export { buildGameplay } from './src/analysis/gameplay';
       export { buildPreparation } from './src/analysis/preparation'; export { buildOverview, defaultAvoidable } from './src/analysis/overview';
-      export { positionAt, prepareReplay } from './src/analysis/replay';`,
+      export { positionAt, prepareReplay } from './src/analysis/replay'; export { findCallouts, noteAt } from './src/analysis/callouts';`,
     resolveDir: process.cwd(), loader: 'ts',
   },
   bundle: true, write: false, format: 'esm', define: { 'import.meta.env.DEV': 'false' },
@@ -69,6 +69,50 @@ test('Chillhowl: cast times and who was hit match the log', async () => {
   const hits = replay.casts.flatMap((c) => c.impacts);
   assert.ok(hits.length > 20);
   for (const hit of hits) assert.ok(logged.has(`${hit.t} ${hit.targetID} ${hit.abilityID}`));
+});
+
+/** What is called out in a saved pull: when, what, who, and the last note. */
+const called = async (name) => {
+  const { m, report, data } = await open(name);
+  return m.findCallouts(report, data, '1.60.1').map((c) => [c.t, c.did, c.players, m.noteAt(c, Infinity)]);
+};
+
+test('Chillhowl: failed mechanics are called out', async () => {
+  assert.deepEqual(await called('mW4YDFdZvRC9jKhP-7'), [
+    [12736, 'clumped up for Stalagmite Upheaval', [9, 5], undefined],
+    [18580, 'ate the snowball', [12], undefined],
+    [22672, 'clumped up for Stalagmite Upheaval', [4, 9], undefined],
+    [55679, 'got caught in Furious Smash', [6], undefined],
+    [63681, 'camped in the ice patch', [5], 'Hit 3 times'],
+    [66879, 'ate the snowball', [7], undefined],
+    [79100, 'clumped up for Stalagmite Upheaval', [5, 9], undefined],
+    [116153, 'ate the snowball', [1, 6], undefined],
+  ]);
+  const { m, report, data } = await open('mW4YDFdZvRC9jKhP-7');
+  assert.equal(m.findCallouts(report, { ...data, fight: { ...data.fight, name: 'Unknown boss' } }, '1.60.1'), undefined);
+});
+
+test('Well of Sorrow: who stacks past 40 instead of cleansing', async () => {
+  assert.deepEqual(await called('mW4YDFdZvRC9jKhP-34'), [
+    [133642, 'kept parsing instead of cleansing', [3, 12, 9], '47 stacks'],
+  ]);
+  const { m, report, data } = await open('mW4YDFdZvRC9jKhP-34');
+  const [line] = m.findCallouts(report, data, '1.60.1');
+  assert.equal(m.noteAt(line, line.t), '41 stacks', 'the count grows with the replay');
+});
+
+test('Onyxia: a tail sweep into the whelp eggs', async () => {
+  assert.deepEqual(await called('QzjFtckKv2x3nCPf-4'), [
+    [21139, 'got tail-swept into the whelp eggs', [14, 39, 27, 20, 40, 61, 31, 19, 29], '21 whelps awake'],
+  ]);
+});
+
+test('Sonya Darkhallow: only traps that root others, and who stepped in them', async () => {
+  assert.deepEqual(await called('mW4YDFdZvRC9jKhP-63'), [
+    [59814, 'got caught in Shadow Barrage', [9, 1], '1 died'],
+    [161568, 'stayed in the Raven beam', [1, 9], undefined],
+    [185102, 'stepped in a Trap of Night', [5], 'Rooted 7 others'],
+  ]);
 });
 
 test('Chillhowl: players stand where the log puts them', async () => {

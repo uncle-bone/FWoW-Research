@@ -3,7 +3,9 @@ import { fmtTime } from '../analysis/overview';
 import { YARDS, activeChannel, fightDuration, impactPosition, positionAt, recentMechanicHits, type Mechanic, type ReplayData } from '../analysis/replay';
 import type { AddFocus } from '../analysis/adds';
 import type { Report } from '../types';
+import type { Callout } from '../analysis/callouts';
 import { AddPanel } from './AddPanel';
+import { Callouts } from './Callouts';
 import { createReplayScene, type Bounds, type CameraCommand, type CameraSync, type StageFrame } from '../replay/scene';
 import { bossActorID, createPuckFace, markerStyle } from '../replay/markers';
 import { loadFloor, roomFor, stageFiles, type Floor } from '../replay/wowf';
@@ -97,7 +99,7 @@ function CameraHint({ icon, children }: { icon: keyof typeof CAMERA_ICONS; child
   return <span><svg viewBox="0 0 16 16" aria-hidden="true">{CAMERA_ICONS[icon]}</svg>{children}</span>;
 }
 
-export function ReplayStage({ replay, report, chillhowl, sync, frame, step, pull, command, adds, linger, onFollow }: {
+export function ReplayStage({ replay, report, chillhowl, sync, frame, step, pull, command, adds, callouts, linger, onFollow }: {
   replay: ReplayData;
   report: Report;
   chillhowl: boolean;
@@ -107,7 +109,8 @@ export function ReplayStage({ replay, report, chillhowl, sync, frame, step, pull
   pull: number;
   command?: { id: number; action: CameraCommand; focus: Bounds };
   adds?: AddFocus;
-  /** How long the breakdown stays after an add dies, in fight time. */
+  callouts?: Callout[];
+  /** How long an add's breakdown and a callout stay, in fight time. */
   linger: number;
   /** Turns camera following on or off. Only the first stage shows the controls. */
   onFollow?: (on: boolean) => void;
@@ -219,6 +222,7 @@ export function ReplayStage({ replay, report, chillhowl, sync, frame, step, pull
         {hoverSample.quality === 'last seen' && ' · last seen '+fmtTime(hoverSample.t)}
       </div>}
       {adds && time != null && <AddPanel focus={adds} data={replay.data} report={report} time={time} linger={linger} hovered={hovered} />}
+      {callouts && time != null && <Callouts callouts={callouts} report={report} time={time} linger={linger} />}
       {onFollow && <div className="stage-footer">
         <label title="Locks the camera on the raid and its mechanics: it pans and zooms with them. Turns off when you move the camera yourself.">
           <input type="checkbox" checked={Boolean(frame.follow)} onChange={event=>onFollow(event.target.checked)} /> Lock camera

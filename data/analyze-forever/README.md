@@ -51,6 +51,7 @@ npm run check      # types, tests, build, licence list, secret scan
 ## Documentation
 
 * `docs/replay.md` - how the positioning replay, hover cards and add focus work, and what the logs cannot tell.
+* `docs/callouts.md` - what the replay calls out as a major mistake, per boss, and how to add to it.
 * `docs/game-versions.md` - how a pull is matched to the guides of its patch, and what to do when a patch comes out.
 * `docs/discord-bot.md` - the Discord bot that starts Claude on reports: how it works, setup and local runs.
 * `docs/live-logging.md` - following a log while it is uploaded: the refresh button, Warcraft Logs' limits, and what is not built.

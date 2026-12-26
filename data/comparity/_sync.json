@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 46,
+ "file_count": 47,
  "files": {
   ".env.example": {
    "bytes": 547,
@@ -15,8 +15,8 @@
    "sha256": "651925ec3484ba6a0a165ddf6c2d83c4f82530f8f8fb914e63a85358eedd0ff1"
   },
   "README.md": {
-   "bytes": 7832,
-   "sha256": "32e6b57f735051f69253fa46d037c611c652faef8729f8f1b3561c3733704057"
+   "bytes": 8128,
+   "sha256": "322b157ea4764b2b99c8fc981907073b3b46cf2e5e57aea902da79aa0e186b9a"
   },
   "THIRD_PARTY_LICENSES.md": {
    "bytes": 1362,
@@ -44,7 +44,7 @@
   },
   "package.json": {
    "bytes": 510,
-   "sha256": "9e06d7e899c623543ef739da6f0eb940588edf60ed0a1f75938c48745309988d"
+   "sha256": "5f96417bcd31d8fa169c77d723101bc131992dc562ef233d5fd174ee80585972"
   },
   "public/app.js": {
    "bytes": 4236,
@@ -83,8 +83,8 @@
    "sha256": "1df3b031c0eab2fba59e09f2351a9b9a7ad65ae60a1c2ec62c491f193d51aea4"
   },
   "public/views/players.js": {
-   "bytes": 14525,
-   "sha256": "148299908fb23339053d97ad239eb0ce93e9e3aff726c3b4265d5b0e9a83fe45"
+   "bytes": 17201,
+   "sha256": "873734dce07ee6a7fd488d471fa456ca5c55a3c5ad3a8b4017dc7de2f51e8f03"
   },
   "public/views/rankings.js": {
    "bytes": 5630,
@@ -119,8 +119,8 @@
    "sha256": "1bdd0691279a0bb2a38f28707d1b3e63f60ce080c42578866dee1988b5b40e73"
   },
   "server/characters.js": {
-   "bytes": 13149,
-   "sha256": "176b31ec26a950e679abda8f44699651e2566016c7e22048a09b7e7d0a689571"
+   "bytes": 18932,
+   "sha256": "d3e205d27c9e709eee222063d43890d4f31a3388a05329d1add62d83f621b636"
   },
   "server/config.js": {
    "bytes": 1065,
@@ -131,8 +131,8 @@
    "sha256": "a5a450be93abc058b9ed2b9caa2af84c19932151711ec5d3ca01824cbf2a7a62"
   },
   "server/index.js": {
-   "bytes": 8582,
-   "sha256": "d1092528fca5a3d9ae805e311bcfd14f604ba88fd8fb88885a9b36ba126e3760"
+   "bytes": 8717,
+   "sha256": "2d382d0540214d1e77976e8258b9708202c613886d74b954e22b286b2748090e"
   },
   "server/library.js": {
    "bytes": 4058,
@@ -143,8 +143,8 @@
    "sha256": "ff2029ba6ed6dd2d5e0bf25dabbc1d63bfbe10fc4fbcab8839d33c28d0aa727e"
   },
   "server/reports.js": {
-   "bytes": 16625,
-   "sha256": "d4a0f7376cc33e138021497f93a679e964c9b1ed99818a7522d67c5a18416eef"
+   "bytes": 16744,
+   "sha256": "a8f9095658a7d8b80483844d1615fafe465bdd4eec8b01b1953598a27880d15a"
   },
   "server/rotations.js": {
    "bytes": 9636,
@@ -170,6 +170,10 @@
    "bytes": 9595,
    "sha256": "8bc3d7db82681a1102c0eceeaa501a1b7ab69f8f76ceb69c9e7746490a177a34"
   },
+  "test/characters.test.js": {
+   "bytes": 1700,
+   "sha256": "6427c25801ad2598ab57cc4db70ceba238885d39cc57a006eaa70cd1a3b01fe2"
+  },
   "tools/fetch-github.js": {
    "bytes": 571,
    "sha256": "95fbc1b59d4823c3725e12c625cc7938e4e28467555afee63f4df57a83909d47"
@@ -187,12 +191,12 @@
    "sha256": "0ef738075223ea18b5081162c5a694fa50f032246a843db0816ce587e3826d97"
   }
  },
- "last_changed_utc": "2026-12-22T19:57:01Z",
+ "last_changed_utc": "2026-12-26T15:12:48Z",
  "source": "https://github.com/Nibbelz/Comparity",
- "total_bytes": 3835907,
+ "total_bytes": 3846616,
  "upstream_commit": {
-  "date": "2026-12-22T18:24:16Z",
-  "message": "Comparity 1.1.0: genauere Rotationspr\u00fcfung",
-  "sha": "7c2610db69a26910ab877d8c93941e4d5220f6f2"
+  "date": "2026-12-26T10:19:16Z",
+  "message": "Comparity 1.2.0: bessere Spielersuche",
+  "sha": "9f96f47137aca8b5cc58b3aa4fda18331a2708d0"
  }
 }

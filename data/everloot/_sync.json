@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 3961,
+ "file_count": 3964,
  "files": {
   ".dockerignore": {
    "bytes": 567,
@@ -71,8 +71,8 @@
    "sha256": "bdd933ade61e9c931e2378e484ede3bc6ae130e0542cd4fa58d478e51cc45d20"
   },
   ".github/workflows/armory.yml": {
-   "bytes": 2996,
-   "sha256": "5002f9db693e2a05bc91fd14d77e7b52d9e2011d40f2ae04ce4530a5c23867d2"
+   "bytes": 3232,
+   "sha256": "611dd3e845040b13709dcd63ae643c5d4360ac503215d44ddcaad30c32a6b013"
   },
   ".github/workflows/auto-merge.yml": {
    "bytes": 10907,
@@ -163,8 +163,8 @@
    "sha256": "a7f10ae045f69d77766db4781a6c93a1f2a711f17fafa165cd80227743ce1d3d"
   },
   "CHANGELOG.md": {
-   "bytes": 312775,
-   "sha256": "7eca9f7011be145a6bdacdb6cae8dfdbc48bb2fbe6ad84e4d01383242edfdc45"
+   "bytes": 312912,
+   "sha256": "de9f5d0ae4f9e48096f46f7255a5243c9ea504c98adf4180933495dc90ee04a6"
   },
   "CODE_OF_CONDUCT.md": {
    "bytes": 5473,
@@ -1927,8 +1927,8 @@
    "sha256": "21cdea1a736e924133b946dcf43c77463c17749492508a360570211214d598ed"
   },
   "docs/DATA_PLACEMENT.md": {
-   "bytes": 14605,
-   "sha256": "cae4f443eada4a7211a232bece8a2f5bf277fceaa11559c5f2355a07fa45b3a3"
+   "bytes": 14891,
+   "sha256": "f4c3866cfd522079a9f764ff36230d4927fc0dea6e34badf34a9474dd6bb6c93"
   },
   "docs/DATA_POLICY.md": {
    "bytes": 138777,
@@ -1959,8 +1959,8 @@
    "sha256": "de03bec31f55a518e4e7d947beee49412279ebca8a6454770483f902ba754c76"
   },
   "docs/OPERATIONS.md": {
-   "bytes": 33620,
-   "sha256": "dcc3686b314df9da5e9cf396edc98ac946dcbcaf22c390496be04a6043170fa2"
+   "bytes": 36089,
+   "sha256": "b95948c803820ce7507118a0cb5eb32877bb3473c6c3ae76cd2916ba13a62574"
   },
   "docs/PRIVATE_OPERATIONS.md": {
    "bytes": 6220,
@@ -2807,8 +2807,8 @@
    "sha256": "3c7e4dd833e9a8bc3d6d36e7f2d8489bc9205dce0c39e1a0bde3a5096aadfe3e"
   },
   "kb/README.md": {
-   "bytes": 9570,
-   "sha256": "b5d2fdb862a7dfbf42f7e6dafd20869101dc90048ca5a1ccff796ae010c00754"
+   "bytes": 9659,
+   "sha256": "3f3ebbc4ecf7945302121b14e7596dcbaa332271ec2dab4eedb191141f2f02ee"
   },
   "kb/changes/blue-posts.json": {
    "bytes": 1180181,
@@ -2820,7 +2820,7 @@
   },
   "kb/changes/ecosystem.json": {
    "bytes": 13898,
-   "sha256": "2832b7720dbea8b86ac375143a97f3eeb7d39901c0e4eb08ca76d8efb5d2ff39"
+   "sha256": "08c1090f7c9948e665b8a07c08a2d92840b514f271c06e05a34fe4614b7521ce"
   },
   "kb/curated/blue-accounts.json": {
    "bytes": 699,
@@ -3147,12 +3147,12 @@
    "sha256": "493409082d7b82239a00f1b58f8afd907e733a583e082d4ec449549afe4009cb"
   },
   "kb/src/armory/crawl.test.ts": {
-   "bytes": 49436,
-   "sha256": "1f27cb2cdbb3c6f74b39c680d755d4164a33c79a381d101a909bec722c70b29e"
+   "bytes": 50685,
+   "sha256": "20048b2018a5ecb16c3471ef2ec44e7966188d74c8bce587d7c946b71d54bb0e"
   },
   "kb/src/armory/crawl.ts": {
-   "bytes": 22222,
-   "sha256": "81d80e3c067159a36fafa6b7be520ff0a25b958652bdc45cd49d4bed09d10149"
+   "bytes": 22925,
+   "sha256": "2efac9799a60bd8ac2a173d6a52cc5c657044eb1ba0209451b2d584b0ace9700"
   },
   "kb/src/armory/crest.ts": {
    "bytes": 1059,
@@ -3215,12 +3215,12 @@
    "sha256": "f89f0485c824a876f326c6dd507134d50025c4e4dd63188fdeef0e0db1d088a9"
   },
   "kb/src/armory/index.test.ts": {
-   "bytes": 329,
-   "sha256": "c5ff47b8e5b8a5f9728631a8ebb7f04e8d40420f468ec55d7f555d39355b7ff1"
+   "bytes": 3407,
+   "sha256": "f6fb29d5ca87e57205a881374012588af309e46e24f260a6eda153ac6b0cc97d"
   },
   "kb/src/armory/index.ts": {
-   "bytes": 2907,
-   "sha256": "59cad731aced8cc7793edecfe70837ba909864875a061eda8fd96bc35ee8363c"
+   "bytes": 3479,
+   "sha256": "cfd8b9b7fd19f276d2ab94c61fbfeae3c128656f165cb6c53721a9769c8b7633"
   },
   "kb/src/armory/parse.test.ts": {
    "bytes": 32701,
@@ -3231,12 +3231,12 @@
    "sha256": "c230d66c0dd6415c22c5c6c316ba4369ed3385750b88e96fa5e42f48729db55e"
   },
   "kb/src/armory/store.test.ts": {
-   "bytes": 2982,
-   "sha256": "f090c49b6e80fd8692f4b33345f3a78fc58bb9e656369ac5c3662fef4cd3b466"
+   "bytes": 12208,
+   "sha256": "e4d693295131353dd31481f92613062110d7f8f079db8eaa44e1235945fc03cf"
   },
   "kb/src/armory/store.ts": {
-   "bytes": 4350,
-   "sha256": "c96dbf12071b13d7e9b0fdd0244c1c5f1372eba88ccee13912ab6b411d008b09"
+   "bytes": 9115,
+   "sha256": "0c095f57dd50e6f38d408aef7592a654ded11dbe3f64368c3f301a20a05e1f4d"
   },
   "kb/src/assets/banners.ts": {
    "bytes": 9986,
@@ -4173,6 +4173,10 @@
   "kb/test/armory-purge-sql.test.ts": {
    "bytes": 44048,
    "sha256": "faae950cc5e45a6f6c1afa22270c08f9551f82c578aca7d8d0c5188b53057187"
+  },
+  "kb/test/armory-repeat-sql.test.ts": {
+   "bytes": 6784,
+   "sha256": "2bfc624f9de889b97d34abd46a627fbddbd6fcf0cd57aa0a282cef1d04802ac7"
   },
   "kb/test/armory-search-sql.test.ts": {
    "bytes": 2653,
@@ -7675,12 +7679,12 @@
    "sha256": "8f0fbe4fbd44f6955bd0ebf18111006124ad357f885eba0a49549b54111a69af"
   },
   "web/scripts/repair-armory-item-levels.test.ts": {
-   "bytes": 21240,
-   "sha256": "3dfa3a94bca9dc0499a3778b136bc4212f7ffa55544875a961da4cf8dd34385a"
+   "bytes": 32241,
+   "sha256": "efc4486a38f935074cfc8be3cee487affc32e5e9678600ee355ee39497be5f97"
   },
   "web/scripts/repair-armory-item-levels.ts": {
-   "bytes": 16824,
-   "sha256": "beaf30da45b9bebc29ea6a5f53f636e6bc91cac3e3c5f6a56fcf69a1db190da5"
+   "bytes": 21641,
+   "sha256": "f20ee51d0f33874a9777f3b705743d2b24b50863ebdf84dba0beb84968694cf0"
   },
   "web/scripts/restore-rehearsal.test.ts": {
    "bytes": 9650,
@@ -13567,12 +13571,12 @@
    "sha256": "59cec3daaaaa26c77c0562828e03f609bbcefccd6576bdc24d91523c209205ce"
   },
   "web/src/lib/chat/agent.test.ts": {
-   "bytes": 97713,
-   "sha256": "f46a01c06897be56a08454e527de368ae78132321cf3976be9e1f160e16895b7"
+   "bytes": 103298,
+   "sha256": "b8923b84870251b182b7f844ff6d073a94edf9ba15a328540a1dd885c583022c"
   },
   "web/src/lib/chat/agent.ts": {
-   "bytes": 60136,
-   "sha256": "527d960b0d49352bd33c1b1892c192a6b995604785a4c5d0ba3589e8cbd1e8b2"
+   "bytes": 60552,
+   "sha256": "9a5aff05aacfa7c112aea74a4600584f261c9bc698a4d8276e50fd381f07bc65"
   },
   "web/src/lib/chat/ai-options.test.ts": {
    "bytes": 7018,
@@ -13841,6 +13845,14 @@
   "web/src/lib/completion-store.ts": {
    "bytes": 1102,
    "sha256": "23f8e52393d3b3925e360bb23776de1bf4594a8313049655116105b7ec72cb11"
+  },
+  "web/src/lib/corpus-pages-store.test.ts": {
+   "bytes": 42906,
+   "sha256": "f1acdbd3a8d8012228056655080dfe41023c899319c9caf3463fcf54659e8244"
+  },
+  "web/src/lib/corpus-pages-store.ts": {
+   "bytes": 19977,
+   "sha256": "9f69c2d5724d87e8014f76e75ea088c2fd0a8c8fe461a15e09a2cd7c2e1e8081"
   },
   "web/src/lib/corpus-pages.test.ts": {
    "bytes": 7039,
@@ -15331,8 +15343,8 @@
    "sha256": "f8503b088b7fb16c465cf7d7087572dcce292738aa547b0e9f4600e0e69e311e"
   },
   "web/src/lib/snapshot-write.test.ts": {
-   "bytes": 13677,
-   "sha256": "a8f8bc137853e5914ea73e9c71f23e269a63679cb2ab37a32696c6fa57d3b2c2"
+   "bytes": 15781,
+   "sha256": "b5fb7d4fed0f7c1e1399cc322f355cf2cb4731b1acd4e6833ea239d2202c7fbb"
   },
   "web/src/lib/social.ts": {
    "bytes": 408,
@@ -15395,12 +15407,12 @@
    "sha256": "db00aa981cfd6dfc6f6098ddb9a3a365b14404ef47f915fe63d9cfccc47c6b34"
   },
   "web/src/lib/stored-views-run.test.ts": {
-   "bytes": 10707,
-   "sha256": "204684ab83ebf90a6d110ba02d157c6b50adce7a911a5ec1b41fd499d91e5ded"
+   "bytes": 12659,
+   "sha256": "7434a3eb9b8770d58cb48ee8671ab98f05d66a8b97153da3adc5a7b27b653a3e"
   },
   "web/src/lib/stored-views-run.ts": {
-   "bytes": 21106,
-   "sha256": "ece05858cfc2301ce5e61f5378a42ce080e2735ea58411a75bea7c681faa3d9b"
+   "bytes": 22240,
+   "sha256": "e6628a9980e7f06851ef47f069b4b51cddce4e49ba290f258d01df656652f419"
   },
   "web/src/lib/stored-views-status.test.ts": {
    "bytes": 3501,
@@ -15591,8 +15603,8 @@
    "sha256": "25decd2ecc559968700d0610b34ae89013e45fc52f1e5f5815ab56e62196c5df"
   },
   "web/src/lib/upload-store.ts": {
-   "bytes": 86983,
-   "sha256": "5f21b1bb5889ab28866de2c942a0c52875be9d02993636699d5c8573117dc318"
+   "bytes": 88873,
+   "sha256": "752cc7e6147ba61d6033d037230e8216fe0e71abdf8ce4a9221d98db9f89f49d"
   },
   "web/src/lib/usage-metrics.test.ts": {
    "bytes": 2333,
@@ -15847,12 +15859,12 @@
    "sha256": "aaa4cf272b291c98f36cd04f0900e548c95d3e31de240c67acf912625af6c509"
   }
  },
- "last_changed_utc": "2026-12-25T15:57:11Z",
+ "last_changed_utc": "2026-12-26T15:12:07Z",
  "source": "https://github.com/Everloot/everloot",
- "total_bytes": 117356464,
+ "total_bytes": 117477840,
  "upstream_commit": {
-  "date": "2026-12-25T11:09:06Z",
-  "message": "fix(kb): fill missing armory item levels from the game files on every refresh (#2209)",
-  "sha": "5fbb0dd5b68dfe9076e5a971115bf316fb7c89e6"
+  "date": "2026-12-26T14:56:28Z",
+  "message": "feat(web): the stored-views job writes the corpus feed's records to files (#2241)",
+  "sha": "bf487f2c0ed232019d534ce085320c57f561fcdb"
  }
 }
