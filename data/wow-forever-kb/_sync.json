@@ -4,7 +4,7 @@
   "api/item_sources.json": "4f60fc032b230b22b3e1ba5056ceaf5633039d9e824036103fdeece502a16c61",
   "api/items.csv": "24863105eb49161623e80ada3fb93ce14d0c704629d23d5777cac34073828086",
   "api/items.json": "3e18bb206cdd77e800da02ba441c54b393e6faa4a7b585c716e2c1c112477145",
-  "api/meta.json": "e30d64ee8f3f19e28d56620f8812d4a46a4a1a71564496e1bfef7f961b04bd97",
+  "api/meta.json": "f8f513a37eacb9b30d9e81874ad31c03b7b1044e4f26b8d241105bb24615d17e",
   "api/proficiency.json": "6f3fe6dd3efbdd3507419be6eaede1fa62b9bee0f97fc850388b4b96176a8562",
   "api/quests.csv": "ee1e63f66176bccb259809a4f842b330f5c8e5802074a27dfdb84e0f4aec9fb7",
   "api/quests.json": "c29988a03fa31e20e626a497a55ecc24e5a5f6475e86d7eaa66c1dc9a6554947",
@@ -19,11 +19,11 @@
  },
  "database_status": "unchanged",
  "file_count": 24717,
- "last_changed_utc": "2026-12-25T15:14:05Z",
+ "last_changed_utc": "2026-12-26T14:29:09Z",
  "mode": "built from upstream repository + wow_forever.db",
  "site": "https://gblaku.github.io/wow-forever-kb/",
  "source": "https://github.com/gBlaku/wow-forever-kb",
  "total_bytes": 108451634,
  "upstream_client_build": "1.60.1.71619",
- "upstream_generated_utc": "2026-12-25T13:44:53Z"
+ "upstream_generated_utc": "2026-12-26T13:00:48Z"
 }
