@@ -1,5 +1,28 @@
 [
   {
+    "version": "1.0.42",
+    "date": "2026-12-27",
+    "lines": [
+      "The combat log no longer piles up: once everything in it was sent, the app deletes it at the first sync after you close the game. Only logs from now on: older ones stay, unless you switch \"Clear the log after each sync\" off and on again and choose to delete them too.",
+      "Do you upload to Warcraft Logs? Then this starts switched off, so your raid logs stay. You can switch it on in Settings."
+    ]
+  },
+  {
+    "version": "1.0.41",
+    "date": "2026-12-27",
+    "lines": [
+      "New: the app reads the game's combat log and adds what it says about creatures to the database: where they stand (dungeons too), their level, health, spells, immunities, interrupts and summons. No names, nothing about players, and the log itself never leaves your PC.",
+      "For this the collector switches the combat log on while you play. Its files stay in the game's Logs folder and take disk space; Settings shows how much, and has a switch to turn all of this off (in game: /dbc log off)."
+    ]
+  },
+  {
+    "version": "1.0.40",
+    "date": "2026-12-27",
+    "lines": [
+      "Dev portal: the release version now shows for The Collective and its seventeen addons."
+    ]
+  },
+  {
     "version": "1.0.39",
     "date": "2026-12-26",
     "lines": [

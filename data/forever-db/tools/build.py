@@ -40,7 +40,7 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact")   # DBCollectorData
 SCHEMA = 1              # meta.schema: tables addons read only gain fields within one schema (API.md)
 QUEST_LOOT_MIN = 20     # corpses looted while a quest item was needed before its rate is published (seenq, drop)
 RECENT_WEEKS = 4        # seenr: loot from the current week and the 3 before it (about the last 30 days)
@@ -427,6 +427,15 @@ def from_others(path, var):
     return var == "DBCollectorData" or "-relay-" in os.path.basename(str(path))
 
 
+OWNER_LOGS = "dbc-ownerlogs-clog.DBCollectorData"
+
+
+def ours(recs):
+    """the kept recordings (recorded/) the build uses: our own accounts' and the owner's combat logs, put there by hand with
+    tools/import_clog.py. By its exact name: a player's upload never gets into that folder (from_others, before it is kept)."""
+    return [r for r in recs if not from_others(r[0], r[1]) or os.path.basename(str(r[0])) in (OWNER_LOGS, OWNER_LOGS + ".json")]
+
+
 def load_combed(folder):
     recs = []
     if not folder or not os.path.isdir(folder):
@@ -730,8 +739,9 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss")}
+                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact")}
     from comb import sender_of, ship_ride
+    hand = {"clog": {}, "cfact": {}}         # the owner's logs read by hand: his app reads the same files, so never added up with it
     nocoin = coinless(recs)
     if nocoin and len(recs) > 1:
         print("money: %d recordings without readable coin left out" % len(nocoin))
@@ -779,6 +789,19 @@ def merge_extra(recs, agg):
                     e = ship_ride(e)
                     if e:
                         x["ship"].setdefault(str(int(k)), {})[(e[3], e[0])] = e
+        by_hand = os.path.basename(str(path_)).startswith(OWNER_LOGS)
+        for npc, maps in as_dict(r.get("clog")).items():      # the combat log's places (tools/import_clog.py): {npc: {map: {"x,y": n}}}
+            for m, spots in as_dict(maps).items():
+                for xy, n in as_dict(spots).items():
+                    a = (hand if by_hand else x)["clog"].setdefault((int(npc), int(m)), {})
+                    p = tuple(float(v) for v in str(xy).split(","))
+                    if len(p) == 2:
+                        a[p] = a.get(p, 0) + int(n)
+        for npc, kinds in as_dict(r.get("cfact")).items():   # ... and what else it says: {npc: {h / c / i / l / k / s: {what: n}}}
+            for kind, rows in as_dict(kinds).items():
+                a = (hand if by_hand else x)["cfact"].setdefault((int(npc), str(kind)), {})
+                for k, n in as_dict(rows).items():
+                    a[str(k)] = a.get(str(k), 0) + int(n)
         for key, lst in as_dict(r.get("hz")).items():
             if not re.fullmatch(r"[co]\d+", str(key)):
                 continue
@@ -1017,6 +1040,11 @@ def merge_extra(recs, agg):
             a.setdefault("g", [])
             if "c:%d" % npc not in a["g"]:
                 a["g"].append("c:%d" % npc)
+    for t in hand:                                # a log read twice counts once: the higher number, never both
+        for k, rows in hand[t].items():
+            a = x[t].setdefault(k, {})
+            for p, n in rows.items():
+                a[p] = max(a.get(p, 0), n)
     agg["x"] = x
     return x
 
@@ -1931,6 +1959,8 @@ def profession_spells(db):
       trainer's / recipe's requirement, TrivialSkillLineRankLow, (low + high) / 2, TrivialSkillLineRankHigh)
     - "learnable at": what a trainer's own list showed in game (trn) wins, then fixes.json "skill"; the server databases'
       trainers have Classic's numbers, so theirs never go above where the client turns the recipe yellow (R-19).
+      Between the two: fixes.json "skillwiki", numbers Warcraft Wiki lists for WoW Forever (R-24) - never above yellow.
+    - _lsrc[spell] = 1 / 2: the number is WoW Forever's own (a trainer's list / the wiki's), for recipe[spell].k
       A recorded list also joins trainer[npc].s and so recipe[spell].t"""
     fx = db.get("_fixes") or {}
     for npc in (fx.get("notrainer") or []) if fx.get("_about_notrainer") else ():   # wild creatures with a trainer's list
@@ -1959,6 +1989,10 @@ def profession_spells(db):
         filled += changed
         if (sp_[7] or sp_[8]) and key not in iprice and str(key) not in iprice:
             iprice[key] = [sp_[7] or 0, sp_[8] or 0]
+    for i, pic in (db.pop("ipic", None) or {}).items():      # R-26: an item whose own picture is 0 shows its appearance's
+        row = items.get(i) if i in items else items.get(int(i))
+        if isinstance(row, list) and len(row) > 7 and row[7] == 0:
+            row[7] = pic
     gone = {str(k) for k in (db.get("slagone") or {})}
     sla, smake = db.get("sla") or {}, db.get("smake") or {}
     # an old recipe Forever replaced with its own (same name, same profession; the old one can't be learned any more,
@@ -1991,30 +2025,40 @@ def profession_spells(db):
     spells = db.get("spell") or {}
     seen = trainer_lists(db, sla, sname)
     fixed = {str(k): v for k, v in (fx.get("skill") or {}).items() if isinstance(v, int) and v > 0} if fx.get("_about_skill") else {}
+    wiki = {str(k): v for k, v in (fx.get("skillwiki") or {}).items() if isinstance(v, int) and v > 0} if fx.get("_about_skillwiki") else {}
     # "a player with that skill knows it already": never learnable later than that (a recorded list or a hand-set skill wins)
     top = {str(k): v for k, v in (fx.get("skillmax") or {}).items() if isinstance(v, int) and v > 0} if fx.get("_about_skillmax") else {}
     lows = {str(k): r[2] for k, rows in sla.items() for r in (rows or [])[:1] if isinstance(r, list) and len(r) > 2 and r[2]}
+    odd = sorted((k for k, v in wiki.items() if v > lows.get(k, v)), key=int)
+    if odd:                                        # the client says otherwise: its number stays
+        print("fixes.json skillwiki above the client's yellow, left out: %s" % ", ".join(odd))
     lows = {k: min(v, top.get(k, v)) for k, v in lows.items()}
+    listed = {k: v for k, v in wiki.items() if k not in odd}
+    wiki = {k: min(v, top.get(k, v)) for k, v in listed.items()}
     teaches = {str(k): str(v["learn"]) for k, v in (db.get("tspell") or {}).items() if isinstance(v, dict) and v.get("learn")}
     learn = {}
     for tr in (db.get("trainer") or {}).values():
         for sp, row in ((tr.get("s") or {}).items() if isinstance(tr, dict) else ()):
             if isinstance(row, list) and len(row) > 2 and row[2]:
                 made = teaches.get(str(sp), str(sp))
-                row[2] = seen.get(made) or fixed.get(made) or (min(row[2], lows[made]) if made in lows else row[2])
+                row[2] = seen.get(made) or fixed.get(made) or wiki.get(made) or (min(row[2], lows[made]) if made in lows else row[2])
                 learn[str(sp)] = max(learn.get(str(sp), 0), row[2])
+    rank_of = {}
     for i, effs in (db.get("ieff") or {}).items():  # a recipe / blueprint teaches its spell (trigger 6): its skill rank
         row = items.get(i) if i in items else items.get(int(i)) if str(i).isdigit() else None
         rank = row[10] if isinstance(row, list) and len(row) > 10 else None
         for e in effs or []:
             if isinstance(e, list) and len(e) > 1 and e[1] == 6 and e[0] and rank:
                 learn[str(e[0])] = max(learn.get(str(e[0]), 0), rank)
+                rank_of[str(e[0])] = max(rank_of.get(str(e[0]), 0), rank)
     ts = db.get("tspell") or {}
     for sp, v in ts.items():                       # a trainer spell teaches another: the learned one needs the rank too
         if isinstance(v, dict) and v.get("learn") and str(sp) in learn:
             learn.setdefault(str(v["learn"]), learn[str(sp)])
+    learn.update({k: v for k, v in wiki.items() if v >= rank_of.get(k, 0)})      # (the client's recipe item asks for more: that stays)
     learn.update(fixed)
     learn.update(seen)
+    said = {k: (n, v) for n, t in ((2, {k: v for k, v in listed.items() if v <= top.get(k, v)}), (1, fixed), (1, seen)) for k, v in t.items()}
     skt, named = {}, 0
     for sp, rows in sla.items():
         for row in rows or []:
@@ -2030,6 +2074,8 @@ def profession_spells(db):
                     named += 1
             break
     db["skt"] = skt
+    # (only when the number used is the one the source says)
+    db["_lsrc"] = {k: said[k][0] for k, r in skt.items() if k in said and said[k][1] == r[1]}
     db["smake"] = smake
     # sfitem[focus] = items that put one down: an item whose use spell places objects (sobj) and is named like the
     # focus ("Iron Oven"), or a campfire kit (the spell "allows cooking") for the Cooking Fire focus (4)
@@ -3057,7 +3103,7 @@ def main():
     # checkup (tools/comb.py, comb.yml) writes what passed to combed/, which is what the build uses
     raw = drop_relayed_uploaders(load_recordings(a.collected))
     waiting = keep_recordings([r for r in raw if from_others(r[0], r[1])], a.incoming) if a.incoming else []
-    recs = [r for r in keep_recordings([r for r in raw if not from_others(r[0], r[1])], a.keep) if not from_others(r[0], r[1])]
+    recs = ours(keep_recordings([r for r in raw if not from_others(r[0], r[1])], a.keep))
     quiet = own_quiet(recs, datetime.datetime.now(datetime.timezone.utc).timestamp())
     if quiet:
         print("::warning::our own recordings stopped: the newest entry is from %s, %d days ago - run CommandCenter-repo\\sync\\sync-recordings.ps1 on the PC" % quiet)
@@ -3111,6 +3157,9 @@ def main():
     import features
     db["npcgone"], db["npcok"] = features.presence(db, agg.get("x") or {}, agg["sp"], met=agg.get("svc") or ())
     print("NPCs: %d not at a spot of theirs, %d confirmed" % (len(db["npcgone"]), len(db["npcok"])))
+    print("combat log: %d creatures with places, %d spots; %d creatures got their first spots on a map" % features.log_spots(db, (agg.get("x") or {}).get("clog")))
+    print("combat log: health of %d creatures, spells of %d, immunities of %d, interrupts of %d, summons of %d; %d level ranges" % features.log_facts(
+        db, (agg.get("x") or {}).get("cfact"), {n for n, e in agg["npc"].items() if isinstance(e[1], int) and e[1] > 0}))
     report = features.build_all(db, ui_place)
     out_dir = os.path.dirname(a.out) or "."
     os.makedirs(out_dir, exist_ok=True)

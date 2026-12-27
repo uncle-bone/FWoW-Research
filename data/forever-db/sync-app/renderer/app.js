@@ -817,6 +817,12 @@ function render() {
   $("#sPath").textContent = s.wowOk ? s.settings.wowPath : "Not found - choose it";
   $("#sCollector").textContent = s.collectorInstalled ? "Installed (ForeverDB_Collector)" : "Not found - it comes with the ForeverDB addon";
   $("#sEvery").value = String(s.settings.everyMinutes); $("#sClear").checked = !!s.settings.clearAfterSend;
+  $("#sLogs").checked = s.settings.readLogs !== false;
+  $("#sLogSize").textContent = (s.logs && s.logs.bytes ? "They take " + kb(s.logs.bytes) + " now." : s.logs && s.logs.bytes === 0 ? "None right now." : "")
+    + (s.logs && s.logs.archive ? " Warcraft Logs' own archive takes " + kb(s.logs.archive) + " more; this app never touches that." : "");
+  $("#sLogsClear").checked = !!(s.logs && s.logs.clear); $("#sLogsClear").disabled = s.settings.readLogs === false;
+  $("#sLogClear").textContent = "Deletes a log once everything in it was sent (older logs only if you say so when you switch this on). The game keeps its log open, so the one you are playing with goes at the first sync after you close the game."
+    + (s.logs && s.logs.wcl ? " You use Warcraft Logs, which needs the same files: upload your raids before you close the game, or leave this off." : "");
   if (s.platform === "linux") $("#sStartName").textContent = "Start with the computer";
   $("#sStart").checked = !!s.settings.startWithWindows; $("#sTray").checked = !!s.settings.closeToTray;
   const a = s.addon || { installed: {} };
@@ -1053,6 +1059,9 @@ $("#pickBtn").addEventListener("click", async () => { const r = await window.api
 const save = async (patch) => { state = await window.api.setSettings(patch); render(); };
 $("#sEvery").addEventListener("change", (e) => save({ everyMinutes: Number(e.target.value) }));
 $("#sClear").addEventListener("change", (e) => save({ clearAfterSend: e.target.checked }));
+$("#sLogs").addEventListener("change", (e) => save({ readLogs: e.target.checked }));
+$("#sLogsClear").addEventListener("change", async (e) => { state = await window.api.clearLogs(e.target.checked); render(); });
+$("#logsBtn").addEventListener("click", () => window.api.openLogs());
 $("#sStart").addEventListener("change", (e) => save({ startWithWindows: e.target.checked }));
 $("#sTray").addEventListener("change", (e) => save({ closeToTray: e.target.checked }));
 $("#sFx").addEventListener("change", (e) => save({ fx: e.target.value }));

@@ -3443,6 +3443,7 @@ t[96914]={o="Tötet 25 Spielercharaktere der gegnerischen Fraktion in der Warson
 t[96915]={o="Schließt 3 Schlachten im Arathibecken ab."}
 t[96916]={o="Tötet 25 Spielercharaktere der gegnerischen Fraktion im Arathibecken."}
 t[96917]={o="Schließt 3 Schlachten auf den Darkspear-Inseln ab."}
+t[96918]={o="Tötet 25 Spielercharaktere der gegnerischen Fraktion auf den Darkspear-Inseln."}
 t[96930]={o="Kehrt zur seltsamen Krähe zurück."}
 t[96931]={o="Berührt das Krähenbildnis auf der Brücke über der Wiege der Ruhe, um die Wilde Göttin Jereman zu rufen."}
 t[96939]={o="Sprecht mit dem wilden Gott, Marrosis."}
@@ -9516,6 +9517,7 @@ t[96914]="Feld der Ehre: Woche 3"
 t[96915]="Feld der Ehre: Woche 4"
 t[96916]="Feld der Ehre: Woche 5"
 t[96917]="Feld der Ehre: Woche 6"
+t[96918]="Feld der Ehre: Woche 7"
 t[96930]="Ein verschmitzter Vogel"
 t[96931]="Hoch oben auf dem Berg"
 t[96939]="Der Grat zwischen Leben und Tod"
@@ -9878,9 +9880,9 @@ t[98892]="Konflikt auf den Darkspear-Inseln"
 t[98893]="Konflikt auf den Darkspear-Inseln"
 t[98894]="Konflikt auf den Darkspear-Inseln"
 t[98895]="Kampf um die Darkspear-Inseln"
-t[98896]="Kampf um die Darkspear-Inseln"
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
+t[98896]="Kampf um die Darkspear-Inseln"
 t[98897]="Kampf um die Darkspear-Inseln"
 t[98898]="Kampf um die Darkspear-Inseln"
 t[98899]="Kampf um die Darkspear-Inseln"

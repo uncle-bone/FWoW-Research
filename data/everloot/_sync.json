@@ -163,8 +163,8 @@
    "sha256": "a7f10ae045f69d77766db4781a6c93a1f2a711f17fafa165cd80227743ce1d3d"
   },
   "CHANGELOG.md": {
-   "bytes": 312912,
-   "sha256": "de9f5d0ae4f9e48096f46f7255a5243c9ea504c98adf4180933495dc90ee04a6"
+   "bytes": 313057,
+   "sha256": "e7188327e6597045e7ad19e4219164c442ecea1f7b10599cb09d15b581a66a02"
   },
   "CODE_OF_CONDUCT.md": {
    "bytes": 5473,
@@ -912,7 +912,7 @@
   },
   "companion/package-lock.json": {
    "bytes": 114247,
-   "sha256": "b04730b0343a2f39c821302c090b35876e32a1633ba21d8e26c5c302ebb07949"
+   "sha256": "17da8e1f3cb5abbd4a4004088ede1d46cf8edc53a4507dc9ff5ac8dbadae5ef6"
   },
   "companion/package.json": {
    "bytes": 830,
@@ -2819,12 +2819,12 @@
    "sha256": "2f4003bf8f580498ea8a99ed99b081c337a4cc34c6fcfa415a025dcec559affc"
   },
   "kb/changes/builds.json": {
-   "bytes": 11396,
-   "sha256": "c0a7c378cd1d25345b680612bdf095fb42f046b5f44d27ce47bb65d3a739a917"
+   "bytes": 12248,
+   "sha256": "ca1544804988be8fdd321535aa47eb6c5781e4fb0444b6e7cca1ed5c8de1a4e5"
   },
   "kb/changes/ecosystem.json": {
-   "bytes": 13583,
-   "sha256": "c80459b2568d8b53febc51e5e9e20d3536006cd4bd454c766fbc213726b82be6"
+   "bytes": 13898,
+   "sha256": "36b9dfdb0bb6f6d37aa67222e9a90bd4e7109cf0584cb1f8df18f7c618694b4a"
   },
   "kb/curated/blue-accounts.json": {
    "bytes": 699,
@@ -3084,7 +3084,7 @@
   },
   "kb/package-lock.json": {
    "bytes": 135211,
-   "sha256": "b02189785b246aae03511a936aaa4046d29bca3cd7f67ab791463af45ebf1827"
+   "sha256": "8f6d8524e0407040b0d69e0681c67e7459e657c443dfadcf92a0e84765ca1d49"
   },
   "kb/package.json": {
    "bytes": 1068,
@@ -6823,8 +6823,8 @@
    "sha256": "0faf57eaaa9fee64ad425f9eac2ddab652b63cb310778b892d5ca025369ce76c"
   },
   "web/package-lock.json": {
-   "bytes": 349578,
-   "sha256": "0ff2909911978725f37b67a68f199bba034479a96279159a1aa1da7b78d80725"
+   "bytes": 349580,
+   "sha256": "7b54bbae5cfa3eb89039a7b915511594d99052c46a907078b1072c14da98f34d"
   },
   "web/package.json": {
    "bytes": 2407,
@@ -13583,12 +13583,12 @@
    "sha256": "59cec3daaaaa26c77c0562828e03f609bbcefccd6576bdc24d91523c209205ce"
   },
   "web/src/lib/chat/agent.test.ts": {
-   "bytes": 103298,
-   "sha256": "b8923b84870251b182b7f844ff6d073a94edf9ba15a328540a1dd885c583022c"
+   "bytes": 107416,
+   "sha256": "8468d2b5621b747c33a19bc9652b6e74d36817c68856012245fbf92aac823701"
   },
   "web/src/lib/chat/agent.ts": {
-   "bytes": 60552,
-   "sha256": "9a5aff05aacfa7c112aea74a4600584f261c9bc698a4d8276e50fd381f07bc65"
+   "bytes": 61820,
+   "sha256": "fc5954c5fa09066cc9fe425edc0fd0b47da41426ff34c6a28954478e9a91ae53"
   },
   "web/src/lib/chat/ai-options.test.ts": {
    "bytes": 7474,
@@ -15871,12 +15871,12 @@
    "sha256": "aaa4cf272b291c98f36cd04f0900e548c95d3e31de240c67acf912625af6c509"
   }
  },
- "last_changed_utc": "2026-12-27T03:43:02Z",
+ "last_changed_utc": "2026-12-27T15:36:55Z",
  "source": "https://github.com/Everloot/everloot",
- "total_bytes": 117534226,
+ "total_bytes": 117540926,
  "upstream_commit": {
-  "date": "2026-12-26T22:11:50Z",
-  "message": "Ecosystem: refresh GitHub facts (#2292)",
-  "sha": "fc8151e71df12c1e91fdd4607fc4b3f474f5d0f6"
+  "date": "2026-12-27T13:44:21Z",
+  "message": "Ecosystem: refresh GitHub facts (#2296)",
+  "sha": "9edc589a3e7b3f301760b8a83f8007f9f0405246"
  }
 }

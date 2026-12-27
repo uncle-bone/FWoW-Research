@@ -17,7 +17,7 @@ contextBridge.exposeInMainWorld("api", {
   ownerDms: call("owner-dms"), ownerDm: call("owner-dm"), ownerDmSend: call("owner-dm-send"), ownerMsg: call("owner-msg"), ownerBugSeen: call("owner-bug-seen"), ownerFilesDelete: call("owner-files-delete"),
   testing: call("testing"), testingAnswer: call("testing-answer"), testingClose: call("testing-close"), testingSend: call("testing-send"), testingVoid: call("testing-void"), testingApprove: call("testing-approve"), testingShot: call("testing-shot"), routesDecide: call("routes-decide"), routesShot: call("routes-shot"), testingOpenDir: call("testing-open-dir"),
   whatsNew: call("whatsnew"), whatsNewSeen: call("whatsnew-seen"),
-  dbOverview: call("db-overview"), dbRows: call("db-rows"), openLink: call("open-link"),
+  dbOverview: call("db-overview"), dbRows: call("db-rows"), openLink: call("open-link"), openLogs: call("open-logs"), clearLogs: call("clear-logs"),
   window: (what) => ipcRenderer.send("window", what),
   onState: (fn) => ipcRenderer.on("state", (_, s) => fn(s)),
   onGo: (fn) => ipcRenderer.on("go", (_, page, id) => fn(page, id)),

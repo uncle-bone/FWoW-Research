@@ -580,6 +580,13 @@ def main():
     check("campfire: description filled in ($s1, $d), objects the spell places, newest client's items",
           sp["spell"]["1307227"]["d"] == "Builds a basic campfire that allows cooking and the placement of up to 3 additional camp features for 15 min."
           and sp["sobj"] == {"1307227": [529161, 573022]} and sp["isparse"]["279981"][1] == 1)
+    check("R-26: an item with no picture of its own gets its appearance's, only when there is just one; its own wins",
+          sp["ipic"] == {"271207": 134599, "271209": 777})
+    d26 = {"item": {"271207": ["a"] + [None] * 6 + [0], 271209: ["b"] + [None] * 6 + [0], "5": ["c"] + [None] * 6 + [55]}, "ipic": {"271207": 1, "271209": 2, "5": 3, "9": 4}}
+    import merge as MG26
+    check("R-26: the merge hands the pictures on", MG26.merge([("spells", {"ipic": {"271207": 5}, "item": {}}), ("client", {"item": {}})])[0].get("ipic") == {"271207": 5})
+    B.profession_spells(d26)
+    check("R-26: filled only where the picture is 0 and the item is known", [d26["item"][k][7] for k in ("271207", 271209, "5")] == [1, 2, 55] and len(d26["item"]) == 3 and "ipic" not in d26)
     fb["isparse"], fb["sobj"] = sp["isparse"], sp["sobj"]
     fb["spell"] = dict(fb.get("spell") or {}, **{k: sp["spell"][k] for k in ("1307227",)},
                        **{"818": {"n": "Basic Campfire"}, "1229737": {"n": "Basic Campfire"}, "1283400": {"n": "Journeyman Campfire"}})
@@ -2035,6 +2042,119 @@ def feature_checks(tmp, check):
           and d2["trainer"][5]["s"] == {11: [500, 165, 125, 0], 14: [100, 165, 70, 0], 118: [10, 165, 80, 0]})
     check("R-19: a trainer only seen in game is one (only recipes with one meaning); a creature that isn't one goes",
           d2["trainer"][9]["s"] == {"13": [50, 202, 15, 5]} and 6 not in d2["trainer"] and d2["nsvc"] == {5: "tr"})
+    # the game's combat log: where creatures were (2026-12-27)
+    import import_clog as CL
+    head = '12/27/2026 07:17:13.984-5  COMBAT_LOG_VERSION,22,ADVANCED_LOG_ENABLED,%d,BUILD_VERSION,%s,PROJECT_ID,18'
+    def ev(kind, src, dst, info, x, y, owner="0000000000000000", spell=True, sf="0xa48", df="0xa48"):
+        who = lambda g, n, fl: '%s,"%s",%s,0x80000000' % (g, n, fl)
+        return "12/27/2026 07:18:20.861-5  %s,%s,%s,%s%s,%s,814,921,53,0,615,0,0,0,1,0,0,0,%s,%s,0,3.42,13,107,118,-1,1,0,0,0,nil,nil,nil" % (
+            kind, who(src, "Bob, the Mage-Realm", sf), who(dst, "A, B", df), '10447,"Flame, Shock",0x4,' if spell else "", info, owner, x, y)
+    C1, C2, C3, C4, PL = ("Creature-0-7051-389-1-11320-00013101C8", "Creature-0-7051-389-1-11320-00023101C8", "Creature-0-7051-389-1-3902-00033101C8",
+                          "Creature-0-7051-0-1-416-00043101C8", "Player-1-00000001")
+    log = [head % (1, "1.60.1"), ev("SPELL_DAMAGE", PL, C1, C1, "-18.86", "-50.11", sf="0x511"), ev("SWING_DAMAGE", C1, PL, C1, "-1.0", "-2.0", spell=False, df="0x511"),
+           ev("SWING_DAMAGE_LANDED", PL, C2, C2, "-18.86", "-50.14", spell=False, sf="0x511"), ev("SPELL_DAMAGE", C3, C1, C3, "5", "6", owner=PL, sf="0x2111"),
+           ev("SPELL_DAMAGE", C4, C1, C4, "7", "8", sf="0x1148"), ev("SPELL_CAST_SUCCESS", PL, C1, PL, "1", "2", sf="0x511"), "12/27/2026 07:18:29.006-5  UNIT_DIED,cut"]
+    got = CL.tables(CL.read(log))["clog"]
+    check("combat log: the first place of each creature, no pets, totems or players, commas in names, nothing about anybody",
+          got == {"11320": {"389": {"-18.9,-50.1": 2}}})
+    check("combat log: only WoW Forever's, only with advanced logging", not CL.read([head % (0, "1.60.1")] + log[1:]) and not CL.read([head % (1, "1.15.7")] + log[1:]) and not CL.read(log[1:]))
+    with tempfile.TemporaryDirectory() as dl:
+        lp, op = os.path.join(dl, "WoWCombatLog-1.txt"), os.path.join(dl, "o.json")
+        open(lp, "w", encoding="utf-8").write("\n".join(log)); open(os.path.join(dl, "Archive-WoWCombatLog-1.txt"), "w", encoding="utf-8").write("\n".join(log))
+        json.dump({"clog": {"5": {"0": {"1,2": 4}}}}, open(op, "w"))
+        for _ in range(2):
+            subprocess.run([sys.executable, os.path.join(ROOT, "tools", "import_clog.py"), dl, "--out", op], check=True, capture_output=True)
+        kept_l = json.load(open(op))
+        check("combat log: a copy or a second read adds nothing, what was there stays", {"clog": kept_l["clog"]} == {"clog": {"5": {"0": {"1,2": 4}}, "11320": {"389": {"-18.9,-50.1": 2}}}})
+    npc_l = {"11320": ["Earthborer"], "7": ["No spots"], "8": ["Map spots"], "9": ["Other map"]}
+    cl = CB.Comb({"npc": npc_l, "inst": {"2999": {}}, "spw": {"c11320": [[389, 0, 0, 500, 500]]}, "spwz": {"c11320": [[389, 0, 0, 5]]}}, {}); cl.files = []
+    up = lambda u, t: ("dbc-u%s-e1" % (u * 12 + "xdddddd"), "DBCollectorData", {"clog": t})
+    o1 = cl.run([up("1", {"11320": {"389": {"10,10": 99, "500,500": 1, "0,0": 1, "nan,3": 1, "99999,1": 1, "5,5": 0.5}, "x": {"1,1": 1}}, "7": {"2999": {"1504.06,388.26": 1}, "4242": {"3,3": 1}}, "555": {"1": {"1,1": 1}}, "8": [1], "z": 3})])[0]
+    check("combat log, checkup: impossible places out, an unknown creature left out, a place far from the known ones waits, one player counts 20 at most",
+          list(o1.values())[0]["clog"] == {"11320": {"389": {"10,10": 20}}})
+    cl = CB.Comb({"npc": npc_l, "inst": {"2999": {}}, "spw": {"c11320": [[389, 0, 0, 500, 500]]}, "spwz": {"c11320": [[389, 0, 0, 5]]}}, {}); cl.files = []
+    o3 = cl.run([up("3", {"7": {"2999": {"1504.06,388.26": 1, "-0.01,0.01": 1}}}), up("4", {"7": {"2999": {"1510,390": 2}, "4242": {"3,3": 1}}})])[0]
+    check("combat log, checkup: a creature's first spot on a map needs two players, and the map has to be real",
+          sorted(json.dumps(v["clog"]) for v in o3.values()) == ['{"7": {"2999": {"1504.1,388.3": 1}}}', '{"7": {"2999": {"1510,390": 2}}}'])
+    cl = CB.Comb({"npc": npc_l, "spw": {"c11320": [[389, 0, 0, 500, 500]]}, "spwz": {"c11320": [[389, 0, 0, 5]]}}, {}); cl.files = []
+    o2 = cl.run([up("1", {"11320": {"389": {"500,500": 1}}}), up("2", {"11320": {"389": {"501,501": 1}}})])[0]
+    check("combat log, checkup: ... until a second player saw it there", all(v["clog"]["11320"]["389"] for v in o2.values()) and len(o2) == 2)
+    agl = {}
+    B.merge_extra([("recorded/dbc-ownerlogs-clog.DBCollectorData.json", "DBCollectorData", {"clog": {"7": {"229": {"10,10": 1, "12,10": 3, "100,0": 1}}, "8": {"229": {"1,1": 1}}, "9": {"229": {"5,5": 1}, "2999": {"7,7": 1}}, "11320": {"389": {"40,0": 2}}, "6": {"1": {"1,1": 1}}}}),
+                   ("combed/dbc-u111111111111xdddddd-e1.DBCollectorData.json", "DBCollectorData", {"clog": {"7": {"229": {"12,10": 1}}}})], agl)
+    dl_ = {"npc": npc_l, "spw": {"c11320": [[389, 0, 0]], "c9": [[1, 3, 4]]}, "spm": {"c8": {"1411": [1, 1]}}}
+    n_l = F.log_spots(dl_, agl["x"]["clog"])
+    check("combat log: sightings within 5 yd are one spot, a logged one; spw gets them only where the creature had none and no map spots",
+          dl_["cseen"] == {"c7": [[229, 12.0, 10.0, 4], [229, 100.0, 0.0, 1]], "c8": [[229, 1.0, 1.0, 1]], "c9": [[229, 5.0, 5.0, 1], [2999, 7.0, 7.0, 1]], "c11320": [[389, 40.0, 0.0, 2]]}
+          and dl_["spw"] == {"c11320": [[389, 0, 0]], "c9": [[1, 3, 4], [229, 5.0, 5.0]], "c7": [[229, 12.0, 10.0, 100.0, 0.0]]} and n_l == (4, 6, 2))
+    with tempfile.TemporaryDirectory() as dk:
+        for nm_ in ("dbc-ownerlogs-clog.DBCollectorData", "dbc-u111111111111xdddddd-e1.DBCollectorData", "xdbc-ownerlogs-clog.DBCollectorData", "rec-1.CommandCenterCollect"):
+            json.dump({"clog": {"7": {"229": {"1,1": 1}}}}, open(os.path.join(dk, nm_ + ".json"), "w"))
+        got_o = [os.path.basename(r[0]) for r in B.ours(B.keep_recordings([], dk))]
+    check("combat log: the build uses the owner's file in recorded/ (exact name), nobody else's there",
+          sorted(got_o) == sorted(x for x in got_o if x.startswith(("dbc-ownerlogs", "rec-1"))) and len(got_o) == 2)
+    src_b = open(os.path.join(ROOT, "tools", "build.py"), encoding="utf-8").read()
+    check("combat log: ... and main() goes that way", "recs = ours(keep_recordings(" in src_b)
+    rec_l = json.load(open(os.path.join(ROOT, "recorded", "dbc-ownerlogs-clog.DBCollectorData.json"), encoding="utf-8"))
+    check("combat log: the kept file holds numbers only", sorted(rec_l) == ["cfact", "clog"] and not re.search(r"[A-Za-z]", json.dumps(rec_l["clog"]))
+          and not re.search(r"[A-Za-z]{2}", json.dumps(rec_l["cfact"])) and set("".join(k for e in rec_l["cfact"].values() for k in e)) <= set(CL.KINDS))
+    # one log, one answer: the app's reader (sync-app/lib/combatlog.js) is tested with the same file
+    d_c = os.path.join(ROOT, "tests", "clog")
+    want_c = json.load(open(os.path.join(d_c, "expected.json"), encoding="utf-8"))
+    got_c = CL.tables(CL.read(open(os.path.join(d_c, "WoWCombatLog-sample.txt"), encoding="utf-8")))
+    check("combat log facts: level and health, casts, immunities, interrupts and summons, by the game's own lines only", got_c == want_c)
+    # the checkup: every fact of another player waits for a second one; only the game's own spells, creatures and maps
+    db_f = {"npc": {"7": ["Seven", None, 10, 12, 0], "8": ["Eight", None, None, None, 0]}, "spell": {"100": {}, "200": {}, "300": {}}, "inst": {"389": {}}, "nspell": {"7": {"300": ["c", 1, 2]}}}
+    F1 = {"7": {"h": {"389:11:500": 99, "4242:11:500": 1, "389:0:5": 1, "389:11:x": 1}, "c": {"100": 2, "300": 1, "999": 1, "Bob": 1}, "i": {"200": 3, "0": 1}, "l": {"200": 1, "100": 4}, "k": {"100": 1}, "s": {"100:8": 1, "100:55": 1}, "z": {"1": 1}}, "555": {"c": {"100": 1}}, "8": 5}
+    upf = lambda u, t: ("dbc-u%s-e1" % (u * 12 + "xdddddd"), "DBCollectorData", {"cfact": t})
+    cf = CB.Comb(db_f, {}); cf.files = []
+    of = cf.run([upf("1", F1)])[0]
+    check("combat log facts, checkup: one player's word only counts for a spell the creature is known to cast", list(of.values())[0].get("cfact") == {"7": {"c": {"300": 1}}})
+    cf = CB.Comb(db_f, {}); cf.files = []
+    of = cf.run([upf("1", F1), upf("2", F1)])[0]
+    check("combat log facts, checkup: two players who saw the same are enough, 20 at most from one; nothing that isn't the game's",
+          len(of) == 2 and all(v["cfact"] == {"7": {"h": {"389:11:500": 20}, "c": {"100": 2, "300": 1}, "i": {"200": 3, "0": 1}, "l": {"200": 1}, "k": {"100": 1}, "s": {"100:8": 1}}} for v in of.values()))
+    cf = CB.Comb(db_f, {}); cf.files = []
+    of = cf.run([upf("1", F1), ("dbc-relay-abcdef-e1", "DBCollectorData", {"cfact": F1}), ("dbc-u111111111111xeeeeee-e1", "DBCollectorData", {"cfact": F1})])[0]
+    check("combat log facts, checkup: a relayed copy or a second PC of the same player confirms nothing", all((v or {}).get("cfact") in (None, {"7": {"c": {"300": 1}}}) for v in of.values()))
+    cf = CB.Comb(db_f, {"combtrust": ["u111111111111"]}); cf.files = []
+    check("combat log facts, checkup: the owner's count as they are", list(cf.run([upf("1", F1)])[0].values())[0]["cfact"]["7"]["h"] == {"389:11:500": 99})
+    cf = CB.Comb(db_f, {}); cf.files = []
+    own_st = {"v": 8, "build": "1.60.1", "clogOn": True, "clogSaid": True, "clog": False, "npc": {"8": ["Eight", 5, 5]}}
+    of, st_f, bl_f = cf.run([("dbc-u111111111111xdddddd-e%d" % i, "DBCollectorData", dict(own_st)) for i in range(1, 12)])
+    check("combat log, checkup: the collector's own switches are no junk of the sender's", not bl_f and st_f["u111111111111"]["removed"] == 0 and all(v is not None and "clogOn" not in v and "clog" not in v for v in of.values()))
+    cf = CB.Comb(dict(db_f, nimm={"7": {"200": [1, 0]}}), {}); cf.files = []
+    check("combat log facts, checkup: hits with a spell somebody else saw it immune to count", list(cf.run([upf("1", {"7": {"l": {"200": 5, "100": 1}}})])[0].values())[0].get("cfact") == {"7": {"l": {"200": 5}}})
+    # into the tables
+    agf = {}
+    B.merge_extra([("recorded/dbc-ownerlogs-clog.DBCollectorData.json", "DBCollectorData", {"cfact": {"7": {"h": {"389:11:500": 5, "389:13:600": 1}, "c": {"100": 9}, "i": {"200": 3}, "l": {"200": 1}}}}),
+                   ("combed/dbc-u111111111111xdddddd-e1.DBCollectorData.json", "DBCollectorData", {"cfact": {"7": {"h": {"389:11:500": 4}, "c": {"100": 4}, "k": {"300": 2}}, "8": {"h": {"389:5:50": 1}, "s": {"100:7": 2}}}}),
+                   ("combed/dbc-u222222222222xdddddd-e1.DBCollectorData.json", "DBCollectorData", {"cfact": {"7": {"h": {"389:11:500": 3}, "c": {"100": 4}}, "9": {"h": {"1:58:900": 1}}, "10": {"h": {"1:58:900": 1}}, "11": {"h": {"1:55:900": 1}}, "77": {"c": {"100": 1}}}})], agf)
+    df = {"npc": {7: ["Seven", None, 10, 12, 0], 8: ["Eight", None, None, None, 0], "9": ["Nine", None, 1, 1, 0], "10": ["Ten", None, 1, 1, 0], "11": ["Eleven", None, 56, 57, 0]}}
+    n_f = F.log_facts(df, agf["x"]["cfact"], {10})
+    check("combat log facts: health per level, spells, immunities with hits, interrupts, summons; the owner's log read twice counts once",
+          df["nhp"][7] == [[11, 500, 7, 389], [13, 600, 1, 389]] and df["ncast"] == {7: {100: 9}} and df["nimm"] == {7: {200: [3, 1]}} and df["nkick"] == {7: {300: 2}} and df["nsumm"] == {8: [[100, 7, 2]]} and n_f == (5, 1, 1, 1, 1, 5))
+    check("combat log facts: a level range is filled or widened; one single level nobody met in the game gives way",
+          df["npc"][7][2:4] == [10, 13] and df["npc"][8][2:4] == [5, 5] and df["npc"]["9"][2:4] == [58, 58] and df["npc"]["10"][2:4] == [1, 58] and df["npc"]["11"][2:4] == [55, 57])
+    # R-24: Warcraft Wiki's numbers for WoW Forever come after the trainers' own, never above the client's yellow, and are marked
+    d2 = {"spell": {str(k): {"n": n} for k, n in ((21, "Gloves"), (22, "Gauntlets"), (23, "Seen"), (24, "Classic"), (25, "Read off"))},
+          "sla": {str(k): [[165, 1, y, y + 20, 0]] for k, y in ((21, 185), (22, 220), (23, 100), (24, 90), (25, 60))},
+          "smake": {str(k): 100 + k for k in range(21, 26)}, "item": {str(100 + k): ["Item %d" % k, 1] for k in range(21, 26)},
+          "trainer": {5: {"s": {k: [1, 165, 185, 0] for k in (21, 22, 23, 24, 25)}, "t": 2}}, "trn": {9: {"Seen": [1, 1, "Leatherworking", 80]}},
+          "_fixes": {"_about_skillwiki": "x", "skillwiki": {"21": 165, "22": 225, "23": 85, "25": 40}, "_about_skill": "x", "skill": {"25": 45}}}
+    B.profession_spells(d2)
+    r2 = F.recipes(d2)[0]
+    check("R-24: a wiki number counts below a trainer's own and never above yellow; recipe k says which numbers are WoW Forever's",
+          {k: (r2[k]["l"], r2[k].get("k")) for k in range(21, 26)} == {21: (165, 2), 22: (185, None), 23: (80, 1), 24: (90, None), 25: (45, 1)}
+          and "_lsrc" not in d2 and d2["trainer"][5]["s"][21][2] == 165)
+    d3 = {"spell": {str(k): {"n": n} for k, n in ((31, "Min"), (32, "Capped"), (33, "Pattern"))}, "sla": {"31": [[165, 175, 190, 200, 0]], "32": [[165, 1, 190, 200, 0]], "33": [[165, 1, 190, 200, 0]]},
+          "item": {"9": ["Pattern: P"] + [None] * 9 + [175, None, None, None]}, "ieff": {"9": [[33, 6]]},
+          "_fixes": {"_about_skillwiki": "x", "skillwiki": {"31": 165, "32": 165, "33": 165}, "_about_skillmax": "x", "skillmax": {"32": 150}}}
+    B.profession_spells(d3)
+    check("R-24 review: the client's minimum, its recipe item and a player's own skill go before the wiki, and then it isn't marked as the wiki's",
+          [d3["skt"][k][1] for k in ("31", "32", "33")] == [175, 150, 175] and d3["_lsrc"] == {})
+    fxw = json.load(open(os.path.join(ROOT, "fixes.json"), encoding="utf-8"))
+    check("R-24: the wiki list has its source line and no recipe twice", "warcraft.wiki.gg" in fxw["_about_skillwiki"] and not set(fxw["skillwiki"]) & set(fxw["skill"]))
     now_ = 1798300000
     old_ = [("a.json", "QuesticusCollect", {"trn": {"1": {"t": now_ - 11 * 86400, "s": [1]}}, "x": [now_ + 9 * 86400, True, 3]})]
     check("own recordings that stopped coming in are reported, new ones aren't, nor a wrong clock's",

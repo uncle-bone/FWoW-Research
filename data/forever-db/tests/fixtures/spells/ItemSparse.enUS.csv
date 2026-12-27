@@ -1,3 +1,5 @@
 ID,Display_lang,OverallQualityID,RequiredLevel,ItemLevel,AllowableClass,RequiredSkill,RequiredSkillRank,BuyPrice,SellPrice
 279981,Basic Campfire Kit,1,0,4,-1,185,1,5000,0
 273087,Blueprint: Journeyman Campfire,2,0,25,-1,185,90,1500,375
+271207,Rotmender's Leggings,3,17,22,-1,0,0,0,0
+271208,Two Looks,3,17,22,-1,0,0,0,0

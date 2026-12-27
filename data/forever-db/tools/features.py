@@ -355,6 +355,7 @@ def coverage_md(report, build):
 def recipes(db):
     sla, skt, smake = db.get("sla") or {}, db.get("skt") or {}, db.get("smake") or {}
     spell, tspell = db.get("spell") or {}, db.get("tspell") or {}
+    lsrc = db.pop("_lsrc", None) or {}
     rec = {}
     for sp, rows in sla.items():
         rows = rows if isinstance(rows, list) else []
@@ -368,6 +369,8 @@ def recipes(db):
                      ("g", th[3] if len(th) > 3 else None), ("r", th[4] if len(th) > 4 else None)):
             if v is not None:
                 e[k] = v
+        if _get(lsrc, si):
+            e["k"] = _get(lsrc, si)            # the number is known to be WoW Forever's (R-24)
         made = _get(smake, si)
         if made:
             e["m"] = made
@@ -402,6 +405,82 @@ def recipes(db):
         if e.get("m"):
             made.setdefault(e["m"], []).append(sp)
     return rec, {k: sorted(v) for k, v in made.items()}
+
+
+# ------------------------------------------------------------------ where creatures were, from the game's combat log
+CLOG_NEAR = 5        # yd: sightings this close are one spot
+# Questicus knows these dungeons' maps only after its start (INSTANCE_AREA, DG.Extras) and drops their `ind` lists once a creature
+# has a spot: until it's fixed there (requests-questicus R-16) their places are in cseen only
+CLOG_LATER = {2974, 2999, 3001}
+CLOG_FILL = 60       # spots a creature with none on that map gets in spw
+
+
+def log_spots(db, clog):
+    """cseen["c<npc>"] = [[map, x, y, times], ...]: places the game's own combat log had the creature at, most seen first; each
+    is a place that was logged, never an average. A creature with no spot anywhere on that map gets them in spw too - not one
+    that has map spots (spm): addons take spw before those. -> (creatures, spots, filled)"""
+    out, filled = {}, 0
+    npcs, spw, spm = db.get("npc") or {}, db.setdefault("spw", {}), db.get("spm") or {}
+    for (npc, m), spots in sorted((clog or {}).items()):
+        if not _name(_get(npcs, npc)):
+            continue
+        rows = []
+        # the place with the most sightings round it stands for them
+        near = {p: sum(n for q, n in spots.items() if (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 <= CLOG_NEAR ** 2) for p in spots}
+        for p in sorted(spots, key=lambda q: (-near[q], -spots[q], q)):
+            hit = next((r for r in rows if (p[0] - r[1]) ** 2 + (p[1] - r[2]) ** 2 <= CLOG_NEAR ** 2), None)
+            if hit:
+                hit[3] += spots[p]
+            else:
+                rows.append([m, round(p[0], 1), round(p[1], 1), spots[p]])
+        rows.sort(key=lambda r: (-r[3], r[1], r[2]))
+        key = "c%d" % npc
+        out.setdefault(key, []).extend(rows)
+        have = _get(spw, key)
+        if m in CLOG_LATER or _get(spm, key) or any(isinstance(g, list) and g and g[0] == m for g in have or ()):
+            continue
+        group = [m]
+        for r in rows[:CLOG_FILL]:
+            group += r[1:3]
+        spw[key] = list(have or ()) + [group]
+        filled += 1
+    db["cseen"] = out
+    return len(out), sum(len(v) for v in out.values()), filled
+
+
+def log_facts(db, cfact, met=()):
+    """What the combat log says outright about creatures, each counted once per creature (so "at least that many"):
+    nhp[npc] = [[level, full health, times, map], ...]; ncast[npc] = {spell: times}; nimm[npc] = {spell: [immune, hit]} (0 = melee);
+    nkick[npc] = {spell of its that was interrupted: times}; nsumm[npc] = [[spell, creature summoned, times], ...].
+    Levels: a creature without any gets the logged ones; else the range is widened to them, nothing is taken out. Only one single
+    level nobody met in the game (met: the creatures somebody did) gives way when every logged one is another: that it always has
+    that level isn't so in WoW Forever (as with a recorded level)."""
+    T = {k: {} for k in ("nhp", "ncast", "nimm", "nkick", "nsumm")}
+    npcs, ranges = db.get("npc") or {}, 0
+    for (npc, kind), rows in sorted((cfact or {}).items()):
+        b = _get(npcs, npc)
+        if not _name(b):
+            continue
+        if kind == "h":
+            hp = sorted(((*map(int, k.split(":")), n) for k, n in rows.items()), key=lambda r: (r[1], -r[3], r[0], r[2]))
+            T["nhp"][npc] = [[lv, h, n, m] for m, lv, h, n in hp]
+            lo, hi = hp[0][1], hp[-1][1]
+            if isinstance(b, list) and len(b) > 3:
+                a, z = b[2], b[3] if b[3] else b[2]
+                if a and not (a == z and npc not in met and not lo <= a <= hi):
+                    lo, hi = min(lo, a), max(hi, z)
+                if [lo, hi] != [b[2], b[3]]:
+                    b[2], b[3] = lo, hi
+                    ranges += 1
+        elif kind in ("c", "k"):
+            T["ncast" if kind == "c" else "nkick"][npc] = {int(k): n for k, n in sorted(rows.items(), key=lambda e: int(e[0]))}
+        elif kind == "i":
+            hit = cfact.get((npc, "l")) or {}
+            T["nimm"][npc] = {int(k): [n, hit.get(k, 0)] for k, n in sorted(rows.items(), key=lambda e: int(e[0]))}
+        elif kind == "s":
+            T["nsumm"][npc] = [[int(v) for v in k.split(":")] + [n] for k, n in sorted(rows.items(), key=lambda e: (-e[1], e[0]))]
+    db.update(T)
+    return tuple(len(T[k]) for k in ("nhp", "ncast", "nimm", "nkick", "nsumm")) + (ranges,)
 
 
 # ------------------------------------------------------------------ zones of a key

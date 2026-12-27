@@ -667,6 +667,8 @@ const auditTests = (async () => {
   await addonTests;
   await devTests;
   await auditTests;
+  await new Promise((ok) => setImmediate(ok));          // (clogTests is defined below)
+  await clogTests;
   const db = new Database();
   const t0 = Date.now();
   const ov = await db.load(fake, path.join(tmp, "cache"), async () => { throw new Error("no network in tests"); });
@@ -694,3 +696,132 @@ const auditTests = (async () => {
   check("qrec: one block per account, the PC script's account hash, no settings, no recent list", got.length === 1 && got[0].acct === want
     && got[0].text.startsWith("QuesticusCollect = {") && !got[0].text.includes("secret") && !got[0].text.includes("recent") && got[0].text.includes("walls"), got);
 }
+
+// the game's combat log (1.0.41): the same log and the same answer as tools/import_clog.py (tests/clog)
+const clogTests = (async () => {
+  const cl = require("../lib/combatlog");
+  const dir = path.join(__dirname, "..", "..", "tests", "clog"), want = JSON.parse(fs.readFileSync(path.join(dir, "expected.json"), "utf8"));
+  const text = fs.readFileSync(path.join(dir, "WoWCombatLog-sample.txt"), "latin1");
+  const sorted = (o) => (o && typeof o === "object" ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sorted(o[k])])) : o);
+  const same = (b, w) => JSON.stringify(sorted({ clog: b.clog, cfact: b.cfact })) === JSON.stringify(sorted(w));
+  const w = path.join(tmp, "wowlog"), logs = path.join(w, "Logs"), arch = path.join(logs, "warcraftlogsarchive");
+  fs.mkdirSync(arch, { recursive: true });
+  const T0 = 1798400000000, file = path.join(logs, "WoWCombatLog-122726_071713.txt");
+  const again = (s) => cl.loadState(JSON.parse(JSON.stringify(cl.saveState(s))), T0);          // (the app was closed in between)
+  let s = cl.loadState(null, T0);
+  // written bit by bit, cut in the middle of lines, the app closed in between
+  for (let at = 2500; ; at += 1700) {
+    fs.writeFileSync(file, text.slice(0, at), "latin1");
+    await cl.readNew(s, w, { now: T0 }); s = again(s);
+    if (at >= text.length) break;
+  }
+  let b = cl.block(s.batch, "x".repeat(48));
+  check("combat log: read while it is written, the same answer as the database's own reader", same(b, want), JSON.stringify([b.clog, b.cfact]));
+  check("combat log: the block parses, is one block, has the build and its own id, and names nobody", (() => {
+    const lua = require("../lib/lua"), d = lua.parse(b.block.slice(b.block.indexOf("{")));
+    return d.id === cl.batchId("x".repeat(48)) && /^[0-9a-f]{12}$/.test(d.id) && d.build === "1.60.1" && d.epoch === 20814 && d.saved === b.saved && same(d, want)
+      && !/Bob|Rex|Player|Creature|Realm/.test(b.block) && b.counts.clog === 4 && b.entries === b.counts.clog + b.counts.cfact && !/^(?!DBCollectorData\b)[A-Za-z_][A-Za-z0-9_]*\s*=/m.test(b.block);
+  })(), b.block.slice(0, 200));
+  check("combat log: nothing readable about players or creatures' ids stays in the app's own file", !/Bob|Rex|Player-|Creature-|Realm/.test(JSON.stringify(cl.saveState(s))));
+  const saved = s.batch.saved;
+  let r = await cl.readNew(s, w, { now: T0 + 60000 });
+  check("combat log: nothing new, nothing to send", r.read === 0 && r.news === 0 && s.batch.saved === saved);
+  fs.renameSync(file, path.join(arch, "Archive-WoWCombatLog-122726_071713.txt"));
+  r = await cl.readNew(s, w, { now: T0 + 60000 });
+  check("combat log: the archived copy is the same log", r.read === 0);
+  fs.writeFileSync(path.join(logs, "WoWCombatLog-122726_080000.txt"), text.replace("07:17:13.984", "08:00:00.000"), "latin1");
+  r = await cl.readNew(s, w, { now: T0 + 60000 });
+  check("combat log: the same creatures in another log count once", r.read > 0 && r.news === 0 && same(cl.block(s.batch, "x"), want));
+  // a full or old batch is closed, the next one has a number of its own
+  await cl.readNew(s, w, { now: T0 + 8 * 86400000 });
+  check("combat log: a new batch after a week, the old one kept until it is sent", s.done.length === 1 && s.done[0].epoch === 20814 && s.batch.epoch === 20822 && s.batch.n === 0 && same(cl.block(s.done[0], "x"), want));
+  // the app's memory is lost: what was there counts as read, and the batch number is a new one
+  let l = cl.loadState({ broken: 1 }, Date.now() + 60000, 20814);
+  await cl.readNew(l, w, { now: Date.now() + 60000 });
+  check("combat log: a lost memory reads no log twice and uses no batch number again", l.batch.n === 0 && l.batch.epoch >= 20815);
+  fs.appendFileSync(path.join(logs, "WoWCombatLog-122726_080000.txt"), text.replace(/-(000000000[1-7]),/g, "-11$1,"), "latin1");
+  await cl.readNew(l, w, { now: Date.now() + 120000 });
+  check("combat log: ... and goes on with what is new", l.batch.n > 0);
+  for (const bad of [{ batch: {} }, { files: { a: null } }, { done: [1] }, { units: 5 }, { batch: Object.assign({}, s.batch, { cfact: { 1: 5 } }) }]) {
+    const good = JSON.parse(JSON.stringify(cl.saveState(s)));
+    const m = cl.loadState(Object.assign(good, bad), T0, 20814);
+    check("combat log: a damaged memory (" + Object.keys(bad)[0] + ") starts afresh", m.batch.n === 0 && m.skip === T0 && m.batch.epoch === 20815);
+  }
+  // more creatures than are remembered: the ones seen last stay, so nothing counts twice; more logs than 400: all stay
+  {
+    const big = path.join(tmp, "wowbig"), bl = path.join(big, "Logs"); fs.mkdirSync(bl, { recursive: true });
+    const g = (n) => "Creature-0-1-389-1-11320-" + n.toString(16).toUpperCase().padStart(10, "0");
+    const cast = (n) => `12/27/2026 07:18:20.861-5  SPELL_CAST_SUCCESS,${g(n)},"A",0xa48,0x80000000,0000000000000000,nil,0x80000000,0x80000000,9532,"B",0x8\r\n`;
+    const bf = path.join(bl, "WoWCombatLog-122726_071713.txt"), head = text.split("\r\n")[0] + "\r\n";
+    fs.writeFileSync(bf, head + Array.from({ length: 20050 }, (_, i) => cast(i + 1)).join(""));
+    let m = cl.loadState(null, T0); await cl.readNew(m, big, { now: T0 });
+    for (let i = 0; i < 4; i++) { m = again(m); fs.appendFileSync(bf, cast(20050)); await cl.readNew(m, big, { now: T0 + i }); }
+    check("combat log: a creature that is still fought isn't forgotten when there are more than 20,000", m.batch.cfact[11320].c[9532] === 20050 && m.units.size <= 20001);
+    for (let i = 0; i < 410; i++) fs.writeFileSync(path.join(bl, "WoWCombatLog-1226" + String(10 + (i % 80)) + "_" + String(100000 + i) + ".txt"), head + i + "x".repeat(2100 + i) + "\r\n");
+    await cl.readNew(m, big, { now: T0 + 9 }); m = again(m);
+    check("combat log: every log on the disk is remembered, however many", (await cl.readNew(m, big, { now: T0 + 10 })).read === 0 && Object.keys(m.files).length === 411);
+  }
+  // hits that come after the immunity are news, also in a later batch
+  {
+    const hw = path.join(tmp, "wowhit"), hf = path.join(hw, "Logs", "WoWCombatLog-122726_071713.txt"); fs.mkdirSync(path.dirname(hf), { recursive: true });
+    fs.writeFileSync(hf, text, "latin1");
+    let m = cl.loadState(null, T0); await cl.readNew(m, hw, { now: T0 }); m = again(m);
+    const hit = text.split("\r\n")[1].replace(/0000000001/g, "00000000A1").replace(",10447,", ",10413,"), before = m.batch.saved;
+    fs.appendFileSync(hf, hit + "\r\n", "latin1");
+    const h1 = await cl.readNew(m, hw, { now: T0 + 8 * 86400000 });
+    const hb = cl.block(m.batch, "x", m.imm);
+    check("combat log: a hit with a spell it was immune to is sent, in a later batch too", m.done.length === 1 && h1.news > 0 && hb.cfact[11320].l[10413] === 1 && !hb.cfact[11320].i);
+  }
+  {
+    const lw = path.join(tmp, "wowlogoff"), sv = path.join(lw, "WTF", "Account", "A", "SavedVariables"); fs.mkdirSync(sv, { recursive: true });
+    fs.writeFileSync(path.join(sv, "ForeverDB_Collector.lua"), 'DBCollectorData = {\r\n\t["id"] = "abcdefabcdef",\r\n\t["epoch"] = 1,\r\n\t["saved"] = 5,\r\n\t["clog"] = false,\r\n\t["clogOn"] = true,\r\n\t["clogSaid"] = true,\r\n}\r\n');
+    const x = col.readBatches(lw)[0];
+    check("combat log: /dbc log off reaches the app; the collector's own switches aren't sent", x.logs === false && x.recording === true && !/clogOn|clogSaid/.test(x.block), x);
+  }
+  // clearing: only what was read to the end and received, never while the game runs, never the archive or anybody's own copies
+  {
+    const cw = path.join(tmp, "wowclear"), L = path.join(cw, "Logs"); fs.mkdirSync(path.join(L, "warcraftlogsarchive"), { recursive: true });
+    const p2 = (n) => String(n).padStart(2, "0"), nameAt = (ms) => { const d = new Date(ms); return `WoWCombatLog-${p2(d.getMonth() + 1)}${p2(d.getDate())}${p2(d.getFullYear() % 100)}_${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}.txt`; };
+    let n = 0;
+    const log = (name, dir = L, body = text) => { const f = path.join(dir, name); fs.writeFileSync(f, body.replace("07:17:13.984", "01:00:" + p2(++n) + ".000"), "latin1"); return f; };
+    const NOW = Date.now(), H = 3600000;
+    const old = log(nameAt(NOW - 30 * H)), cur = log(nameAt(NOW + H)), ar = log("Archive-" + nameAt(NOW + H), path.join(L, "warcraftlogsarchive")), ar2 = log(nameAt(NOW + H), path.join(L, "warcraftlogsarchive"));
+    const plain = log(nameAt(NOW + 2 * H), L, text.replace(/ENABLED,1/g, "ENABLED,0")), own = log("first kill - " + nameAt(NOW + H));
+    const all = [old, cur, ar, ar2, plain, own], have = () => all.map((f) => (fs.existsSync(f) ? 1 : 0)).join("");
+    let m = cl.loadState(null, NOW - H);
+    await cl.readNew(m, cw, {});
+    const go = (o) => cl.clearSent(m, cw, Object.assign({ running: false, from: 0 }, o)).files;
+    check("clear: nothing goes before it was sent", go() === 0 && have() === "111111");
+    m.batch.sent = m.batch.saved; m.done = [{}];
+    check("clear: ... nor while an older batch waits", go() === 0); m.done = [];
+    check("clear: nothing goes while the game runs or nobody knows, or without a time", go({ running: true }) === 0 && go({ running: undefined }) === 0 && go({ from: undefined }) === 0 && have() === "111111");
+    const refused = cl.loadState(JSON.parse(JSON.stringify(cl.saveState(m))), NOW); cl.keepAll(refused);
+    check("clear: what the server refused is never cleared, also after a restart and in a later batch", (() => { const r = cl.loadState(JSON.parse(JSON.stringify(cl.saveState(refused))), NOW); cl.nextBatch(r, NOW); r.done = []; return cl.clearSent(r, cw, { running: false, from: 0 }).files === 0; })());
+    check("clear: older logs are counted for the question", cl.logsBefore(cw, NOW - H).files === 1 && cl.logsBefore(cw, NOW + 9 * H).files === 3);
+    check("clear: only logs since then; not older ones though copied just now, nor logs we take nothing from, own copies, the archive", go({ from: NOW - H }) === 1 && have() === "101111");
+    fs.appendFileSync(old, "12/27/2026 more");
+    check("clear: a log with unread lines stays", go() === 0 && have() === "101111");
+    fs.appendFileSync(old, "\r\n"); await cl.readNew(m, cw, {}); m.batch.sent = m.batch.saved; m = again(m);
+    fs.copyFileSync(old, path.join(L, nameAt(NOW - 31 * H)));
+    check("clear: a second file with the same beginning isn't taken for the one that was read", go() === 1 && fs.existsSync(path.join(L, nameAt(NOW - 31 * H))) && have() === "001111");
+    check("clear: a copy of a log that was cleared brings nothing new", (await cl.readNew(m, cw, {})).news === 0);
+    const lost = cl.loadState({ broken: 1 }, Date.now() + 5000, 5), l1 = log(nameAt(NOW)); await cl.readNew(lost, cw, {});
+    fs.appendFileSync(l1, text, "latin1"); await cl.readNew(lost, cw, {}); lost.batch.sent = lost.batch.saved;
+    check("clear: a log whose beginning wasn't read (lost memory) stays", cl.clearSent(lost, cw, { running: false, from: 0 }).files === 0 && fs.existsSync(l1));
+    check("clear: Warcraft Logs is noticed by its archive or its app", cl.usesWarcraftLogs(cw, []) && !cl.usesWarcraftLogs(w + "x", [tmp, undefined]) && (fs.mkdirSync(path.join(tmp, "apps", "Warcraft Logs Uploader"), { recursive: true }), cl.usesWarcraftLogs(w + "x", [path.join(tmp, "apps")])));
+    const o41 = JSON.parse(JSON.stringify(cl.saveState(s))); o41.batch = JSON.parse(JSON.stringify(s.done[0])); o41.done = []; delete o41.since; for (const f of Object.values(o41.files)) { delete f.took; delete f.name; }
+    o41.batch.sent = o41.batch.saved; o41.batch.sentEntries = cl.block(o41.batch, "x", o41.imm).entries;
+    const u = cl.loadState(JSON.parse(JSON.stringify(o41)), 12345); o41.batch.sentEntries = undefined; const v = cl.loadState(o41, 12345);
+    check("clear: a memory of 1.0.41 is taken over; what it had refused stays", u.since === 12345 && Object.values(u.files).some((f) => f.took && !f.keep) && Object.values(v.files).every((f) => f.keep));
+  }
+  check("clear: \"delete the old ones too\" only counts for the folder it was said for", (() => {
+    const src = fs.readFileSync(path.join(__dirname, "..", "main.js"), "utf8");
+    return /settings\.clearOld === true && settings\.clearOldIn === settings\.wowPath \? 0 :/.test(src) && /clearOldIn = all \? settings\.wowPath : ""/.test(src);
+  })());
+  check("combat log: no Logs folder is fine", (await cl.readNew(cl.loadState(null, T0), path.join(tmp, "nowhere"), {})).read === 0);
+  // Sent.lua: the collector may switch the log on only when the app reads it
+  const ws = path.join(tmp, "wowsent"), cd = path.join(ws, "Interface", "AddOns", "ForeverDB_Collector");
+  fs.mkdirSync(cd, { recursive: true });
+  const sentLua = (x) => { col.writeSent(ws, [], false, {}, x); return fs.readFileSync(path.join(cd, "Sent.lua"), "utf8"); };
+  check("combat log: Sent.lua says the logs are read, only when they are", /^DBCollectorSyncLogs = 1\r?$/m.test(sentLua({ logs: true })) && !/SyncLogs/.test(sentLua({ logs: false })) && !/SyncLogs/.test(sentLua({})));
+})();

@@ -33,6 +33,7 @@ COLUMNS = {
                      "description", "material", "time limit"]),
     "gold": (NPC, ["average copper per looted corpse", "smallest", "largest", "corpses"]),
     "seen": ("c<npc> / o<object> / i<item>", None), "seenr": ("c<npc> / o<object> / i<item>", None), "seenq": (WHO, None),
+    "cseen": (WHO, ["* [map, x, y, times seen]"]), "nhp": (NPC, ["* [level, full health, times seen, map]"]), "nsumm": (NPC, ["* [spell, creature summoned, times seen]"]), "ncast": (NPC, None), "nimm": (NPC, None), "nkick": (NPC, None),
     "empty": (NPC, ["empty corpses", "kills looked at"]), "qclass": (QUEST, None), "inst": ("instance map id", None),
     "hotfix": ("1, 2, 3 ... by date", ["date", "what changed", "what it is about [c<npc> / i<item> / q<quest>, ...]"]),
     "spw": (WHO, ["* [continent / instance map, world x, world y, world x, world y, ...]"]),

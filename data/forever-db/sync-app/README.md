@@ -11,7 +11,7 @@ A small app (Windows, and Linux as an AppImage) for players of WoW: Forever who 
 - **Chat** - one chatroom for everyone who has the app.
 - **Settings** - game folder, how often to send, *clear recorded data after sending*, start with Windows, your name.
 
-Only game data leaves the PC (loot, vendors, quests, NPCs, items, map spots). No account: the app makes a random key
+Only game data leaves the PC (loot, vendors, quests, NPCs, items, map spots, and creatures out of the game's combat log: places, levels, health, spells, immunities, interrupts, summons - `lib/combatlog.js`, never the log itself; a switch in Settings turns it off; once sent, the log is deleted after the game is closed, unless Warcraft Logs is on the PC or that switch is off). No account: the app makes a random key
 on first start; the server only ever sees a hash of it and the name you choose.
 
 ## Pieces

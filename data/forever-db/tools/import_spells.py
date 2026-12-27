@@ -333,6 +333,14 @@ def main():
     #                starts quest, bag family, PvP rank, description, material, inventory time limit]
     #   qclient[quest] = 1 for every quest the client knows (QuestV2); creature rows for the few it has (Creature)
     icls = {num(r.get("ID")): r for r in T("Item") if num(r.get("ID"))}
+    # an item without a picture of its own (IconFileDataID 0) shows its appearance's (R-26); more than one: not settled, stays 0
+    looks = {num(r.get("ID")): num(r.get("DefaultIconFileDataID")) for r in T("ItemAppearance")}
+    pics = {}
+    for r in T("ItemModifiedAppearance"):
+        if looks.get(num(r.get("ItemAppearanceID"))):
+            pics.setdefault(num(r.get("ItemID")), set()).add(looks[num(r["ItemAppearanceID"])])
+    # (its own table: some of these items have no ItemSparse row; build.profession_spells fills only items the database has)
+    ipic = {i: next(iter(p)) for i, p in pics.items() if len(p) == 1 and num((icls.get(i) or {}).get("IconFileDataID")) == 0}
     item_rows, iprice_c, iinfo = {}, {}, {}
     for r in T("ItemSparse"):
         i = num(r.get("ID"))
@@ -386,7 +394,7 @@ def main():
                    "smake": smake, "lockpick": lockpick, "glock": glock, "tcost": tcost, "sla": sla_out,
                    "slagone": {str(x): 1 for x in sla_gone}, "sbuild": {"build": a.build},
                    "sobj": sobj, "isparse": isparse, "rfac": rfac, "ftrep": ftrep, "rfaci": rfaci,
-                   "drule": {"rules": drule}, "item": item_rows, "iprice": iprice_c, "iinfo": iinfo, "qclient": qclient,
+                   "drule": {"rules": drule}, "ipic": ipic, "item": item_rows, "iprice": iprice_c, "iinfo": iinfo, "qclient": qclient,
                    "npc": npc_rows}, f,
                   separators=(",", ":"), ensure_ascii=False)
 

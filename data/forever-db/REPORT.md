@@ -9,8 +9,8 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | clientloc | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | spells | 190 (4 only here) | 0 (0 only here) | 19470 (0 only here) | 0 (0 only here) |
 | client | 0 (0 only here) | 0 (0 only here) | 32080 (4938 only here) | 0 (0 only here) |
-| questie | 15670 (5133 only here) | 7574 (723 only here) | 24456 (246 only here) | 6152 (167 only here) |
-| att | 1855 (4 only here) | 305 (4 only here) | 15238 (3 only here) | 5234 (100 only here) |
+| questie | 15674 (5136 only here) | 7575 (723 only here) | 24465 (246 only here) | 6152 (167 only here) |
+| att | 1855 (3 only here) | 305 (3 only here) | 15238 (3 only here) | 5234 (100 only here) |
 | vmangos | 10381 (0 only here) | 9368 (503 only here) | 17707 (0 only here) | 4433 (0 only here) |
 | cmangos | 10384 (0 only here) | 10743 (650 only here) | 17718 (0 only here) | 4245 (0 only here) |
 | pfquest | 10385 (4 only here) | 8985 (19 only here) | 17712 (0 only here) | 4433 (0 only here) |
@@ -19,9 +19,9 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | terrain | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | inflight | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 
-Merged: npc 15938, obj 12143, item 32349, quest 6433, qg 5759, qe 6132, vend 3944, rew 3313, drop 11432, odrop 3787, idrop 2750, qx 6152, nfac 7683, dng 239, ind 497, spwz 15112, wpath 318, taxi 101, umap 60, umaa 61, area 1421, ach 493, ctree 6799, crit 3413, mtree 2900, hol 23, sla 7391, ieff 9049, seff 4008, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 44, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4139, ptl 0, qwk 0, qgreet 200, nyi 490, inst 32, indx 675, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3861, toy 22, spell 33186, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17618, golock 830, gofish 33, smake 3384, lockpick 49, glock 53, tcost 313, iflight 2, slagone 1121, sbuild 1, sobj 436, isparse 19470, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19470, qclient 6715, start 719, world 3136, spw 15879, spz 16557, qtext 6116
+Merged: npc 15941, obj 12143, item 32349, quest 6433, qg 5759, qe 6132, vend 3944, rew 3313, drop 11432, odrop 3787, idrop 2750, qx 6152, nfac 7683, dng 239, ind 502, spwz 15112, wpath 318, taxi 101, umap 60, umaa 61, area 1421, ach 493, ctree 6799, crit 3413, mtree 2900, hol 23, sla 7391, ieff 9049, seff 4008, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 44, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4139, ptl 0, qwk 0, qgreet 200, nyi 490, inst 32, indx 675, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3861, toy 22, spell 33186, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17618, golock 830, gofish 33, smake 3384, lockpick 49, glock 53, tcost 313, iflight 2, slagone 1121, sbuild 1, sobj 436, isparse 19470, ipic 1585, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19470, qclient 6715, start 719, world 3136, spw 15879, spz 16557, qtext 6116
 
-Forever-only entries (only the Forever source has them): npc 5141, obj 727, item 5187, quest 267
+Forever-only entries (only the Forever source has them): npc 5143, obj 726, item 5187, quest 267
 
 ## Disagreements
 
@@ -42,7 +42,7 @@ Forever-only entries (only the Forever source has them): npc 5141, obj 727, item
 | quest.level | 125 |
 | item.slot | 64 |
 | item.skill | 44 |
-| obj.name | 43 |
+| obj.name | 41 |
 | quest.title | 41 |
 | npc.name | 33 |
 | npc.rank | 18 |
@@ -53,14 +53,14 @@ Drop rates compared across 2+ sources: 231978, differing more than 3x: 6776
 ## Examples
 
 **item.name**
-- 727: {"client": "Notched Shortsword", "questie": "Notched Shortsword of Nature Protection", "vmangos": "Notched Shortsword", "cmangos": "Notched Shortsword", "pfquest": "Notched Shortsword"} -> chose 'Notched Shortsword'
-- 789: {"client": "Stout Battlehammer", "questie": "Stout Battlehammer of the Whale", "vmangos": "Stout Battlehammer", "cmangos": "Stout Battlehammer", "pfquest": "Stout Battlehammer"} -> chose 'Stout Battlehammer'
-- 790: {"client": "Forester's Axe", "questie": "Forester's Axe of Intellect", "vmangos": "Forester's Axe", "cmangos": "Forester's Axe", "pfquest": "Forester's Axe"} -> chose "Forester's Axe"
+- 727: {"client": "Notched Shortsword", "questie": "Notched Shortsword of Frost Protection", "vmangos": "Notched Shortsword", "cmangos": "Notched Shortsword", "pfquest": "Notched Shortsword"} -> chose 'Notched Shortsword'
+- 789: {"client": "Stout Battlehammer", "questie": "Stout Battlehammer of Fire Protection", "vmangos": "Stout Battlehammer", "cmangos": "Stout Battlehammer", "pfquest": "Stout Battlehammer"} -> chose 'Stout Battlehammer'
+- 790: {"client": "Forester's Axe", "questie": "Forester's Axe of the Gorilla", "vmangos": "Forester's Axe", "cmangos": "Forester's Axe", "pfquest": "Forester's Axe"} -> chose "Forester's Axe"
 - 862: {"questie": "Runed Ring of the Eagle", "vmangos": "Runed Ring", "cmangos": "Runed Ring", "pfquest": "Runed Ring"} -> chose 'Runed Ring of the Eagle'
-- 863: {"client": "Gloom Reaper", "questie": "Gloom Reaper of the Bandit", "vmangos": "Gloom Reaper", "cmangos": "Gloom Reaper", "pfquest": "Gloom Reaper"} -> chose 'Gloom Reaper'
-- 865: {"client": "Leaden Mace", "questie": "Leaden Mace of the Wolf", "vmangos": "Leaden Mace", "cmangos": "Leaden Mace", "pfquest": "Leaden Mace"} -> chose 'Leaden Mace'
-- 866: {"client": "Monk's Staff", "questie": "Monk's Staff of Shadow Protection", "vmangos": "Monk's Staff", "cmangos": "Monk's Staff", "pfquest": "Monk's Staff"} -> chose "Monk's Staff"
-- 1207: {"client": "Murphstar", "questie": "Murphstar of the Tiger", "vmangos": "Murphstar", "cmangos": "Murphstar", "pfquest": "Murphstar"} -> chose 'Murphstar'
+- 863: {"client": "Gloom Reaper", "questie": "Gloom Reaper of the Gorilla", "vmangos": "Gloom Reaper", "cmangos": "Gloom Reaper", "pfquest": "Gloom Reaper"} -> chose 'Gloom Reaper'
+- 865: {"client": "Leaden Mace", "questie": "Leaden Mace of the Falcon", "vmangos": "Leaden Mace", "cmangos": "Leaden Mace", "pfquest": "Leaden Mace"} -> chose 'Leaden Mace'
+- 866: {"client": "Monk's Staff", "questie": "Monk's Staff of Power", "vmangos": "Monk's Staff", "cmangos": "Monk's Staff", "pfquest": "Monk's Staff"} -> chose "Monk's Staff"
+- 1207: {"client": "Murphstar", "questie": "Murphstar of the Champion", "vmangos": "Murphstar", "cmangos": "Murphstar", "pfquest": "Murphstar"} -> chose 'Murphstar'
 
 **item.subclass**
 - 40: {"spells": 1, "client": 1, "vmangos": 0, "cmangos": 0} -> chose 1

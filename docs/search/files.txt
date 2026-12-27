@@ -7499,6 +7499,7 @@ data/eg-link-output-wowf/data/wowf/1.60.1.71542/tooltip_scan.enUS.json
 data/eg-link-output-wowf/data/wowf/1.60.1.71542/trainers.json
 data/eg-link-output-wowf/data/wowf/1.60.1.71542/turn_ins.json
 data/eg-link-output-wowf/data/wowf/1.60.1.71542/vendors.json
+data/eg-link-output-wowf/data/wowf/1.60.1.71619/barber.json
 data/eg-link-output-wowf/data/wowf/1.60.1.71619/broadcast_text.enUS.json
 data/eg-link-output-wowf/data/wowf/1.60.1.71619/character_stats.json
 data/eg-link-output-wowf/data/wowf/1.60.1.71619/creature_details.enUS.json
@@ -12270,6 +12271,7 @@ data/forever-db/ForeverDB_Nav_Instances/ForeverDB_Nav_Instances.toc
 data/forever-db/LICENSE-DATA.txt
 data/forever-db/README.md
 data/forever-db/REPORT.md
+data/forever-db/RULES.md
 data/forever-db/TRUST.md
 data/forever-db/_sync.json
 data/forever-db/collected/README.md
@@ -12425,6 +12427,7 @@ data/forever-db/incoming/qrec-16d32a1151c7-relay-vtim2y.QuesticusCollect.json
 data/forever-db/incoming/qrec-16d32a1151c7-relay-z7lstn.QuesticusCollect.json
 data/forever-db/kovarel/kovarel.json
 data/forever-db/manifest.json
+data/forever-db/recorded/dbc-ownerlogs-clog.DBCollectorData.json
 data/forever-db/recorded/qrec-0de876f5e912.QuesticusCollect.json
 data/forever-db/recorded/qrec-16d32a1151c7.QuesticusCollect.json
 data/forever-db/recorded/rec-0de876f5e912.CommandCenterCollect.json
@@ -12455,6 +12458,7 @@ data/forever-db/sync-app/README.md
 data/forever-db/sync-app/lib/addon.js
 data/forever-db/sync-app/lib/bugs.js
 data/forever-db/sync-app/lib/collector.js
+data/forever-db/sync-app/lib/combatlog.js
 data/forever-db/sync-app/lib/database.js
 data/forever-db/sync-app/lib/devrepos.js
 data/forever-db/sync-app/lib/linux.js
@@ -12484,6 +12488,9 @@ data/forever-db/tests/all.sh
 data/forever-db/tests/api_test.lua
 data/forever-db/tests/bugbutton_test.lua
 data/forever-db/tests/bugreport_test.lua
+data/forever-db/tests/clog/WoWCombatLog-sample.txt
+data/forever-db/tests/clog/expected.json
+data/forever-db/tests/clog/make.py
 data/forever-db/tests/collector_test.lua
 data/forever-db/tests/collector_two_test.lua
 data/forever-db/tests/dbc1.lua
@@ -12527,7 +12534,9 @@ data/forever-db/tests/fixtures/spells/Creature.enUS.csv
 data/forever-db/tests/fixtures/spells/Faction.enUS.csv
 data/forever-db/tests/fixtures/spells/FactionTemplate.enUS.csv
 data/forever-db/tests/fixtures/spells/Item.enUS.csv
+data/forever-db/tests/fixtures/spells/ItemAppearance.enUS.csv
 data/forever-db/tests/fixtures/spells/ItemDisenchantLoot.enUS.csv
+data/forever-db/tests/fixtures/spells/ItemModifiedAppearance.enUS.csv
 data/forever-db/tests/fixtures/spells/ItemSet.enUS.csv
 data/forever-db/tests/fixtures/spells/ItemSparse.enUS.csv
 data/forever-db/tests/fixtures/spells/Lock.enUS.csv
@@ -12571,6 +12580,7 @@ data/forever-db/tools/import_addons.py
 data/forever-db/tools/import_att.py
 data/forever-db/tools/import_base.py
 data/forever-db/tools/import_client.py
+data/forever-db/tools/import_clog.py
 data/forever-db/tools/import_extra.py
 data/forever-db/tools/import_feed.py
 data/forever-db/tools/import_kovarel.py
@@ -59280,6 +59290,7 @@ data/wowsims-forever/docs/evidence/EV-0338-quelshalla-proc-rate.md
 data/wowsims-forever/docs/evidence/EV-0339-curse-of-stalvan-against-class-attack-power-debuffs.md
 data/wowsims-forever/docs/evidence/EV-0340-embrace-of-the-viper-proc-rate.md
 data/wowsims-forever/docs/evidence/EV-0341-rotmenders-raiment-proc-rate.md
+data/wowsims-forever/docs/evidence/EV-0344-totem-of-the-maelstrom-priced-on-lightning-bolts-cast-time.md
 data/wowsims-forever/docs/evidence/README.md
 data/wowsims-forever/docs/i18n_guide.md
 data/wowsims-forever/docs/installation.md

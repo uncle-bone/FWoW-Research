@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.27.2
+
+- Chances updated from players' drops: 103 loot rows.
+- Where else items drop: 2668 items, from 1768 creatures and 470 objects (8 new, 183 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 372 bosses, 38 instances, 6546 item references, 6205 items; everything matches.
+
 ## 2026.12.27
 
 - Where else items drop: 2660 items, from 1763 creatures and 468 objects (9 updated from players' drops).

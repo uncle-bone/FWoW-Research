@@ -49,7 +49,7 @@ PASS = ["qx", "nfac", "dng", "ind", "spwz", "wpath",   # single-source detail ta
         "gofocus", "petstats", "iprice", "golock", "gofish",        # ... chest locks, fishing pools (MaNGOS)
         "smake", "lockpick", "glock", "tcost",
         "iflight",
-        "slagone", "sbuild", "sobj", "isparse",
+        "slagone", "sbuild", "sobj", "isparse", "ipic",
         "nftmpl", "rfac", "ftrep", "rfaci", "qrepb", "krep",
         "idis", "dloot", "drule",   # disenchanting (server loot, client rules)
         "iinfo", "qclient"]         # newest client: item details, quests it knows

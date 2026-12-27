@@ -1,6 +1,6 @@
 {
  "branch": "master",
- "file_count": 5096,
+ "file_count": 5097,
  "files": {
   ".deployedprotoversion": {
    "bytes": 24,
@@ -2151,8 +2151,8 @@
    "sha256": "336991d987094b16bbd028a719773b86ef6c998e47b6130d92372a08e7841911"
   },
   "docs/evidence/EV-0322-always-firing-equip-procs-checked-against-the-logs.md": {
-   "bytes": 16171,
-   "sha256": "2193cf49136740bf355376706778fc9a1bcb456d40232b4ae9692dd3181e3579"
+   "bytes": 18214,
+   "sha256": "3ddec66b25fec69b661d62f59042457592716d45f1fafdbee07d727155a4b492"
   },
   "docs/evidence/EV-0323-skyshatter-winged-enemies.md": {
    "bytes": 6719,
@@ -2225,6 +2225,10 @@
   "docs/evidence/EV-0341-rotmenders-raiment-proc-rate.md": {
    "bytes": 11925,
    "sha256": "017f0a49f1189d1c3cfa73389d7d1536844f6dd1091c8319318935d30fb43bb2"
+  },
+  "docs/evidence/EV-0344-totem-of-the-maelstrom-priced-on-lightning-bolts-cast-time.md": {
+   "bytes": 17135,
+   "sha256": "fe4db08985eed8aea04ee7b601eb028327ea4cf739c7df33e8ce08b4dee3b2f8"
   },
   "docs/evidence/README.md": {
    "bytes": 5930,
@@ -2691,8 +2695,8 @@
    "sha256": "9e8b0cfb8aa721cfab231c5c32ba3cba6c3c4a39eaa50ee06b7a3e88f1775832"
   },
   "sim/common/forever/class_items_test.go": {
-   "bytes": 49441,
-   "sha256": "c5653c0b7ba3efebf3873dd182ab6920e9baa6b6adffe8c056c7be2644d693d0"
+   "bytes": 49944,
+   "sha256": "51061c04f42b22130695893a64850b92e60b6745eca10f63ec54c58c78e12338"
   },
   "sim/common/forever/consumable_stats_auto_gen.go": {
    "bytes": 7821,
@@ -2779,8 +2783,8 @@
    "sha256": "ca07949e760f22c515102118c833e117526048967d0a266f222bdcf1c7e85da5"
   },
   "sim/common/forever/items_armor.go": {
-   "bytes": 20983,
-   "sha256": "d44e77b39503a862baf83989410d9d80b5b5bb709b04dbd55e005b323c0a2361"
+   "bytes": 20923,
+   "sha256": "15d14a2f6d3098ff662f23138bb4544fc4fca52189412e6ab9d00d913b89a3dc"
   },
   "sim/common/forever/items_armor_test.go": {
    "bytes": 45432,
@@ -5851,8 +5855,8 @@
    "sha256": "7c7fdcabe2aa9be76c31f9f248dbd2d6e8617f0de3364fb9a1957d4c4a09ebf0"
   },
   "sim/shaman/enhancement/TestEnhancement.results": {
-   "bytes": 57488,
-   "sha256": "3c4f50bc26eef6ec89accef38eedf6c2cb9acda3a60d49c4f58fb13c4fcb7b3b"
+   "bytes": 57506,
+   "sha256": "61da7313cc9bd6f29600a904051f40baded0f19b36e412a9a81d4fd43ea84d18"
   },
   "sim/shaman/enhancement/enhancement.go": {
    "bytes": 2167,
@@ -5887,8 +5891,8 @@
    "sha256": "8b66a129faba02a17fa992adb7233409aa0b11a918642088cbed4ad363a6a495"
   },
   "sim/shaman/item_totems.go": {
-   "bytes": 6883,
-   "sha256": "e6b85cfc1ce49756f146ca59ab86f872dc5deb7b3b7f65e0aadce23a07a2ee62"
+   "bytes": 7418,
+   "sha256": "311d68b1729b9aa7257b24ad04f62304409bccf77958d703f8f03699ec8c888e"
   },
   "sim/shaman/item_weapons.go": {
    "bytes": 1091,
@@ -20387,12 +20391,12 @@
    "sha256": "20f5c54ffba69d33b9ad73e9d48f8bd7af0faf9d39b9dc533a28864f1a04e008"
   }
  },
- "last_changed_utc": "2026-12-27T03:43:48Z",
+ "last_changed_utc": "2026-12-27T15:37:46Z",
  "source": "https://github.com/wowsims/forever",
- "total_bytes": 68038341,
+ "total_bytes": 68058515,
  "upstream_commit": {
-  "date": "2026-12-26T21:35:07Z",
-  "message": "Merge pull request #1836 from wowsims/ui/buff-row-gap",
-  "sha": "0f941a8969037dde3c94f05cefc078c1a060e510"
+  "date": "2026-12-27T09:41:17Z",
+  "message": "Merge pull request #1837 from wowsims/items/totem-storm-cast-time",
+  "sha": "98b4a38efcd3cfe77dc5c8004c21ad26121eb413"
  }
 }

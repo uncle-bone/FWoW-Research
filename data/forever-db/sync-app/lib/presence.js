@@ -8,12 +8,14 @@ const { execFile } = require("child_process");
 const linux = require("./linux");
 
 // is WoW running? (Windows: tasklist, Linux: /proc; any Wow*.exe counts, WowUp - an addon manager - doesn't)
-function gameRunning() {
+// failed = the answer when Windows can't tell
+function gameRunning(failed = false) {
   return new Promise((resolve) => {
-    if (process.platform === "linux") return resolve(linux.gameRunning());
+    if (process.platform === "linux") return resolve(linux.gameRunning("/proc", failed));
     if (process.platform !== "win32") return resolve(false);
     execFile("tasklist", ["/fo", "csv", "/nh"], { windowsHide: true, timeout: 15000, maxBuffer: 8 * 1024 * 1024 }, (err, out) => {
-      if (err) return resolve(false);
+      if (err) return resolve(failed);
+      if (!/\.exe"/i.test(String(out))) return resolve(failed);          // (an empty list tells nothing)
       resolve(String(out).split(/\r?\n/).some((l) => linux.isGame((/^"([^"]*)"/.exec(l) || [])[1])));
     });
   });

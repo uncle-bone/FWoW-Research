@@ -26,9 +26,9 @@ function guessWowPaths(home = os.homedir()) {
 // is a process with this name / command line the game? (WowUp is an addon manager, not the game)
 const isGame = (name) => /(^|[\\/])wow(?!up)[\w\- ]*\.exe$/i.test(String(name || "").trim());
 // (Wine shows the .exe it runs as the first word of the command line)
-function gameRunning(proc = "/proc") {
+function gameRunning(proc = "/proc", failed = false) {
   let ids = [];
-  try { ids = fs.readdirSync(proc).filter((d) => /^\d+$/.test(d)); } catch (e) { return false; }
+  try { ids = fs.readdirSync(proc).filter((d) => /^\d+$/.test(d)); } catch (e) { return failed; }
   for (const id of ids) {
     try { if (fs.readFileSync(path.join(proc, id, "cmdline"), "utf8").split("\0").slice(0, 3).some(isGame)) return true; } catch (e) { /* gone, or not ours */ }
   }

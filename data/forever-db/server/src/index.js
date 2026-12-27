@@ -38,7 +38,7 @@ const MAX_QREC = 24 * 1024 * 1024;         // the owner's Questicus recording of
 const RESEND_MS = 5 * 60000;            // a fresh copy of the same batch at most every 5 minutes (each /reload saves one)
 const CHAT_KEEP = 500;
 const CHAT_GAP_MS = 1500;
-const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "gift", "relay", "lootq", "corpse"];
+const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "gift", "relay", "lootq", "corpse", "clog", "cfact"];
 
 // the sender's network address, as a short hash (never stored as it is): one address's daily upload space
 async function ipKey(request) {

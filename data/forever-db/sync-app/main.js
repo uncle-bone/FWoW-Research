@@ -16,6 +16,7 @@ const linux = require("./lib/linux");
 const testing = require("./lib/testing");
 const routes = require("./lib/routes");
 const qrec = require("./lib/qrec");
+const clog = require("./lib/combatlog");
 const { spawn } = require("child_process");
 
 const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/sync-app/server.json";
@@ -29,10 +30,10 @@ const file = (name) => path.join(dataDir(), name);
 const readJson = (name, fallback) => { try { return JSON.parse(fs.readFileSync(file(name), "utf8")); } catch (e) { return fallback; } };
 // written to a temporary file first, then renamed (audit 2026-12-13: a crash mid-write left broken JSON, and a broken
 // settings.json meant a new install id - the owner's and testers' unlocks gone)
-const writeJson = (name, value) => {
+const writeJson = (name, value, small) => {
   fs.mkdirSync(dataDir(), { recursive: true });
   const tmp = file(name) + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(value, null, 1));
+  fs.writeFileSync(tmp, JSON.stringify(value, null, small ? 0 : 1));
   require("./lib/collector").replaceFile(tmp, file(name));
 };
 
@@ -42,7 +43,7 @@ let update = { state: "idle" };          // idle | checking | none | downloading
 
 function loadSettings() {
   settings = Object.assign({
-    wowPath: "", everyMinutes: 30, clearAfterSend: false, startWithWindows: true, closeToTray: true, watchGame: true, autoUpdate: true, autoAddon: true, theme: "riverglades", fx: "fireflies", bgImage: "", bgDim: 70, devFollow: {}, install: "",
+    wowPath: "", everyMinutes: 30, clearAfterSend: false, startWithWindows: true, closeToTray: true, watchGame: true, readLogs: true, autoUpdate: true, autoAddon: true, theme: "riverglades", fx: "fireflies", bgImage: "", bgDim: 70, devFollow: {}, install: "",
   }, readJson("settings.json", {}));
   if (!/^[0-9a-f]{48}$/.test(settings.install)) settings.install = crypto.randomBytes(24).toString("hex");
   if (!col.isWowPath(settings.wowPath)) settings.wowPath = col.findWow();
@@ -96,7 +97,7 @@ function publicState() {
     version: app.getVersion(), platform: process.platform, settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
     wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
     batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
-    history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), testing: testingSummary(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
+    logs: { on: settings.readLogs !== false, bytes: logBytes, clear: clearsLogs(), wcl: usesWcl(), archive: logArchive }, history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), testing: testingSummary(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
   };
 }
 const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state", publicState()); };
@@ -152,7 +153,7 @@ async function syncNow(reason) {
     }
     // the collector learns that this PC uploads, and (if chosen) which batches it may clear
     col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts(), sentExtra());
-    keepSentDone(done); sentRoleSaid = routeRole(); sentRoutesSaid = JSON.stringify(routeAnswers());
+    keepSentDone(done); sentRoleSaid = routeRole(); sentRoutesSaid = JSON.stringify(routeAnswers()); sentLogsSaid = logsOffered();
     status.last = { at: Date.now(), ok: true, sent, entries };
     status.message = (sent ? `Sent ${entries.toLocaleString()} new entr${entries === 1 ? "y" : "ies"}.` : waiting || capped ? "" : olderKept ? `An older copy of ${olderKept === 1 ? "a batch" : olderKept + " batches"} stays in the game (the server has a newer one).` : "Everything is already sent.")
       + (waiting ? `${sent ? " " : ""}Your newest data goes out in ${Math.max(1, Math.round(retryIn / 60))} min (the server takes one copy every 5 minutes).` : "")
@@ -167,13 +168,19 @@ async function syncNow(reason) {
     status.message = String(e.message || e) + bugNote;
     if (reason === "manual") history.push({ at: Date.now(), ok: false, error: status.message });
     // bug reports that went out still need their receipt in game
-    if ((bugsSent || Object.keys(sentExtra().failed).length || Object.keys(sentExtra().retry).length) && col.isWowPath(settings.wowPath)) { try { col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts(), sentExtra()); keepSentDone(done); sentRoleSaid = routeRole(); sentRoutesSaid = JSON.stringify(routeAnswers()); } catch (err) { /* next sync */ } }
+    if ((bugsSent || Object.keys(sentExtra().failed).length || Object.keys(sentExtra().retry).length) && col.isWowPath(settings.wowPath)) { try { col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts(), sentExtra()); keepSentDone(done); sentRoleSaid = routeRole(); sentRoutesSaid = JSON.stringify(routeAnswers()); sentLogsSaid = logsOffered(); } catch (err) { /* next sync */ } }
   }
   // the owner's own Questicus recordings (his app only; requests-sync-app R-11)
   try {
     const q = await sendQrec();
     if (q) status.message = (status.message ? status.message + " " : "") + `Sent your Questicus recording${q === 1 ? "" : "s"}.`;
   } catch (e) { status.message = (status.message ? status.message + " " : "") + "Your Questicus recording wasn't sent: " + String(e.message || e); }
+  // what the game's combat log says about creatures
+  try {
+    const { news: n, gone } = await sendLogs();
+    if (n) { entries += n; status.message = (status.message ? status.message + " " : "") + `Sent ${n.toLocaleString()} creature entr${n === 1 ? "y" : "ies"} from the combat log.`; if (status.last && status.last.ok) { status.last.sent++; status.last.entries = entries; } }
+    if (gone && gone.files) status.message = (status.message ? status.message + " " : "") + `Cleared ${gone.files} combat log${gone.files === 1 ? "" : "s"} (${gone.bytes < 1048576 ? "under 1" : Math.round(gone.bytes / 1048576)} MB).`;
+  } catch (e) { status.message = (status.message ? status.message + " " : "") + "The combat log's data wasn't sent: " + String(e.message || e); }
   // what the game queued (answers, thanks, read) after the data: a slow file never holds the sync up (review-4)
   try {
     const o = await sendOut();
@@ -184,6 +191,92 @@ async function syncNow(reason) {
   status.syncing = false; push();
   return publicState();
 }
+
+// ------------------------------------------------------------------ the game's combat log (lib/combatlog.js): creatures only
+let logState = null, logRead = null, logBytes = null, logArchive = 0, wclAt = 0, wclHere = false;
+// Warcraft Logs needs the same files: on a PC that uses it nothing is cleared until the player switches it on himself
+function usesWcl() {
+  if (Date.now() - wclAt > 600000) { wclAt = Date.now(); wclHere = col.isWowPath(settings.wowPath) && clog.usesWarcraftLogs(settings.wowPath); }
+  return wclHere;
+}
+function measureLogs() {
+  const ok = col.isWowPath(settings.wowPath);
+  logBytes = ok ? clog.logBytes(settings.wowPath) : null; logArchive = ok ? clog.archiveBytes(settings.wowPath) : 0;
+}
+const clearsLogs = () => (typeof settings.clearLogs === "boolean" ? settings.clearLogs : !usesWcl());
+// Sent.lua offers it to the game: the switch in Settings is on, and somebody records (not /dbc off)
+function logsOffered() {
+  if (settings.readLogs === false || !col.isWowPath(settings.wowPath) || !col.collectorInstalled(settings.wowPath)) return false;
+  const all = col.readBatches(settings.wowPath).filter((b) => !b.error);
+  return !all.length || all.some((b) => b.recording);
+}
+// ... and it is read: /dbc log off on any account of this PC stops that (the logs don't say whose they are)
+const logsOn = () => logsOffered() && !col.readBatches(settings.wowPath).some((b) => !b.error && b.logs === false);
+async function sendLogs() {
+  measureLogs();
+  if (!logsOn()) return { news: 0, gone: null };
+  if (!logState) logState = clog.loadState(readJson("clog.json", null), Date.now(), settings.logsBatch);
+  const size = logBytes;
+  const said = status.message;
+  if (size !== logRead) { logRead = size; status.message = "Reading the combat log ..."; push(); }
+  try { await clog.readNew(logState, settings.wowPath); } finally { status.message = said; }
+  writeJson("clog.json", clog.saveState(logState), true);          // (before the batch's number: that one says there is a memory)
+  if (settings.logsBatch !== logState.batch.epoch) { settings.logsBatch = logState.batch.epoch; writeJson("settings.json", settings); }
+  let news = 0, refused = "";
+  for (const b of [...logState.done, logState.batch]) {
+    const full = b !== logState.batch;
+    if (b.saved && b.saved !== b.sent) {
+      const x = clog.block(b, settings.install, logState.imm);
+      if (x.entries) {
+        let r;
+        try {
+          r = await api(`upload?id=${x.id}&epoch=${x.epoch}&saved=${x.saved}`, { method: "POST", headers: { "content-type": "text/plain; charset=utf-8", "x-counts": JSON.stringify(x.counts) }, body: x.block });
+        } catch (e) {
+          // refused for good (an older copy, too large): this copy isn't sent again; anything else is tried at the next sync
+          if (e.answered && (e.status === 400 || e.status === 413)) { b.sent = b.saved; if (full) logState.done = logState.done.filter((d) => d !== b); clog.keepAll(logState); refused = String(e.message); continue; }
+          writeJson("clog.json", clog.saveState(logState), true); throw e;
+        }
+        if (!r || r.ok !== true || !(r.same || r.later || Number.isFinite(Number(r.entries)))) throw new Error("the server's answer wasn't a receipt - tried again at the next sync.");
+        if (r.later) continue;                                  // (one copy every few minutes: the next sync has it)
+        const fresh = Math.max(0, x.entries - (b.sentEntries || 0));
+        history.push({ at: Date.now(), ok: true, id: x.id, epoch: x.epoch, saved: x.saved, total: x.entries, entries: fresh, counts: x.counts, bytes: x.bytes, same: !!r.same });
+        b.sentEntries = x.entries; news += fresh;
+      }
+      b.sent = b.saved;
+    }
+    if (full) logState.done = logState.done.filter((d) => d !== b);
+  }
+  writeJson("clog.json", clog.saveState(logState), true);
+  if (refused) throw new Error(refused);
+  // everything in them has arrived: the logs can go ("Clear the log after each sync"), once the game is closed
+  let gone = null;
+  wclAt = 0;                                                       // (looked up again right before anything is deleted)
+  if (clearsLogs()) {
+    const running = await presence.gameRunning(true);
+    if (clearsLogs()) gone = clog.clearSent(logState, settings.wowPath, { from: settings.clearOld === true && settings.clearOldIn === settings.wowPath ? 0 : Math.max(Number(settings.clearFrom) || 0, logState.since), running });
+  }
+  measureLogs();
+  return { news, gone };
+}
+// "Clear the log after each sync": switched on by hand, it asks what to do with the logs that are there already
+ipcMain.handle("clear-logs", async (_, on) => {
+  if (on) {
+    const old = col.isWowPath(settings.wowPath) ? clog.logsBefore(settings.wowPath, Date.now()) : { files: 0, bytes: 0 };
+    let all = false;
+    if (old.files) {
+      const r = await dialog.showMessageBox(win, { type: "question", title: "Clear the log after each sync", noLink: true, defaultId: 0, cancelId: 2,
+        message: `There ${old.files === 1 ? "is 1 combat log" : `are ${old.files} combat logs`} in your Logs folder already (${Math.max(1, Math.round(old.bytes / 1048576))} MB). What about ${old.files === 1 ? "that one" : "those"}?`,
+        detail: "Deleted logs can't be brought back." + (usesWcl() ? " You use Warcraft Logs: upload what you still want there first. Its own archive folder is never touched." : ""),
+        buttons: ["Keep the old ones", "Delete them too, once sent", "Cancel"] });
+      if (r.response === 2) return publicState();
+      all = r.response === 1;
+    }
+    settings.clearLogs = true; settings.clearOld = all; settings.clearOldIn = all ? settings.wowPath : ""; settings.clearFrom = Date.now();
+  } else { settings.clearLogs = false; settings.clearOld = false; }
+  writeJson("settings.json", settings);
+  return publicState();
+});
+ipcMain.handle("open-logs", () => { const d = path.join(settings.wowPath || "", "Logs"); if (col.isWowPath(settings.wowPath) && fs.existsSync(d)) shell.openPath(d); });
 
 // ------------------------------------------------------------------ the ForeverDB addon itself, kept up to date
 let addonState = { state: "idle", installed: {}, published: "" };
@@ -389,11 +482,12 @@ else {
 ipcMain.handle("state", async () => { await serverUrl(); return publicState(); });
 ipcMain.handle("sync-now", () => syncNow("manual"));
 ipcMain.handle("set-settings", (_, patch) => {
-  const allowed = ["wowPath", "everyMinutes", "clearAfterSend", "startWithWindows", "closeToTray", "watchGame", "autoUpdate", "autoAddon", "theme", "fx", "bgDim"];
+  const allowed = ["wowPath", "everyMinutes", "clearAfterSend", "startWithWindows", "closeToTray", "watchGame", "readLogs", "autoUpdate", "autoAddon", "theme", "fx", "bgDim"];
   for (const k of allowed) if (patch && k in patch) settings[k] = patch[k];
   settings.everyMinutes = Math.max(5, Math.min(1440, Math.round(Number(settings.everyMinutes) || 30)));
   writeJson("settings.json", settings);
   schedule();
+  if (patch && "readLogs" in patch) rewriteSent();             // the collector switches the game's log on or leaves it alone
   return publicState();
 });
 ipcMain.handle("pick-folder", async () => {
@@ -478,7 +572,7 @@ function sentExtra() {
   for (const [rid, f] of Object.entries(d.failed)) if (here.has(rid) && f && f.why) (f.soft ? retry : failed)[rid] = f.why;
   // (R-8) the server's role for this PC (null until known: the global is left out, EyeKneed then goes by Guinea Pig's file) and
   // the answers on this PC's changed farming routes
-  return { every: Math.max(5, Number(settings.everyMinutes) || 30), failed, retry, role: routeRole(), routes: routeAnswers() };
+  return { every: Math.max(5, Number(settings.everyMinutes) || 30), failed, retry, role: routeRole(), routes: routeAnswers(), logs: logsOffered() };
 }
 function bugReceipts() {
   const out = {}, old = Date.now() - 90 * 86400000;
@@ -1132,7 +1226,7 @@ function sentHasReceipts() {
   try { return col.sentHasReceipts(fs.readFileSync(path.join(settings.wowPath, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8")); }
   catch (e) { return false; }
 }
-let sentRoleSaid = null, sentRoutesSaid = "";
+let sentRoleSaid = null, sentRoutesSaid = "", sentLogsSaid = null;
 function routeRole() { const r = tS().role; return r === "tester" || r === "owner" ? r : r === "none" ? "none" : null; }
 // answers for this PC's own route ids (kept 60 days)
 function routeAnswers() {
@@ -1145,9 +1239,9 @@ function rewriteSent() {
   if (!col.isWowPath(settings.wowPath)) return;
   if (lastSentDone === undefined) { const d = readJson("sent-done.json", null); lastSentDone = Array.isArray(d) ? d : null; }
   if (!lastSentDone) { if (sentHasReceipts()) return; lastSentDone = []; }
-  const role = routeRole(), ans = JSON.stringify(routeAnswers());
-  if (role === sentRoleSaid && ans === sentRoutesSaid) return;
-  try { if (col.writeSent(settings.wowPath, lastSentDone, settings.clearAfterSend, bugReceipts(), sentExtra())) { sentRoleSaid = role; sentRoutesSaid = ans; } } catch (e) { /* next time */ }
+  const role = routeRole(), ans = JSON.stringify(routeAnswers()), logs = logsOffered();
+  if (role === sentRoleSaid && ans === sentRoutesSaid && logs === sentLogsSaid) return;
+  try { if (col.writeSent(settings.wowPath, lastSentDone, settings.clearAfterSend, bugReceipts(), sentExtra())) { sentRoleSaid = role; sentRoutesSaid = ans; sentLogsSaid = logs; } } catch (e) { /* next time */ }
 }
 async function routesRun() {
   const wow = col.isWowPath(settings.wowPath) ? settings.wowPath : "";
@@ -1442,7 +1536,10 @@ async function devFollowTick() {
 const REPO_FOLDER = { BOAB: ["CCBOAB"], Testerfr: ["GuineaPig", "CCTester"], "Psst-": ["PsstMessenger", "CCMessenger"] };
 function releaseVersions(wow) {
   const out = devrepos.versions(wow, ["Questicus", "EyeKneed", "iNeed", "HealAssist", "GuildRaffle", "EverArrow", "AltOrders", "WelcomeMat", "ItemRightClickMenu",
-    "CCBOAB", "GuineaPig", "CCTester", "PsstMessenger", "CCMessenger"]);
+    "CCBOAB", "GuineaPig", "CCTester", "PsstMessenger", "CCMessenger",
+    // The Collective's addons (requests-sync-app R-13; each folder is named as its repository)
+    "AnySecond", "BadIdea", "Baseline", "BlahBlah", "BuddySystem", "CatToy", "Convene", "EverybodyIn", "FreshPaint", "GoodHabits",
+    "EyeContact", "HappyDance", "Keyline", "RunningOnEmpty", "ShelfLife", "StageName", "TheCollective", "Tidbits"]);
   for (const [repo, folders] of Object.entries(REPO_FOLDER)) { const f = folders.find((x) => out[x]); if (f) out[repo] = out[f]; }
   return out;
 }

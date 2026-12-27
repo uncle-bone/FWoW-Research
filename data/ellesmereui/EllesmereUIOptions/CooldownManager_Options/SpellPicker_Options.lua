@@ -5255,8 +5255,7 @@ local function ShowSpellPicker(anchorFrame, barKey, slotIndex, excludeSet, onSel
                 -- is active; the cooldown returns when it ends. Closes the menu (popup flow).
                 if not isBuffBar and not isHostedBuff and not (bd and bd.isGhostBar)
                    and type(spellID) == "number" and spellID > 0
-                   and not ((ns._myRacialsSet and ns._myRacialsSet[spellID])
-                            or (sd.customSpellIDs and sd.customSpellIDs[spellID])) then
+                   and not (ns._myRacialsSet and ns._myRacialsSet[spellID]) then
                     local repSID = rawget(ss, "replaceBuffID")
                     local repName = repSID and C_Spell.GetSpellName(repSID)
                     local rbRow = CreateFrame("Button", nil, inner)
@@ -6267,6 +6266,7 @@ local function ShowSpellPicker(anchorFrame, barKey, slotIndex, excludeSet, onSel
 
                 local subW = 220
                 local SUB_ITEM_H = 26
+                local SUB_MAX_H = 400
                 -- Captions collected as the rows are built so the frame can be
                 -- widened to the longest preset name instead of ellipsising it.
                 local subLabels = {}
@@ -6384,9 +6384,19 @@ local function ShowSpellPicker(anchorFrame, barKey, slotIndex, excludeSet, onSel
                 subInner:SetWidth(subW)
                 local totalSubH = subH + 4
                 subInner:SetHeight(totalSubH)
-                _potionsSub:SetHeight(totalSubH)
-                subInner:SetParent(_potionsSub)
-                subInner:SetPoint("TOPLEFT")
+                if totalSubH > SUB_MAX_H then
+                    _potionsSub:SetHeight(SUB_MAX_H)
+                    local sf = CreateFrame("ScrollFrame", nil, _potionsSub)
+                    sf:SetPoint("TOPLEFT", 0, -1); sf:SetPoint("BOTTOMRIGHT", 0, 1)
+                    sf:SetFrameLevel(_potionsSub:GetFrameLevel() + 1)
+                    sf:EnableMouseWheel(true)
+                    sf:SetScrollChild(subInner)
+                    EllesmereUI.AttachSmoothScrollbar(sf, { step = 40, thumb = false })
+                else
+                    _potionsSub:SetHeight(totalSubH)
+                    subInner:SetParent(_potionsSub)
+                    subInner:SetPoint("TOPLEFT")
+                end
                 _potionsSub:Show()
             end
 

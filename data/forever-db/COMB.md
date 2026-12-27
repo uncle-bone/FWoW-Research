@@ -1,12 +1,12 @@
 # Checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-27 02:32 UTC against the published database (data cf249f80b41129e9). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
+Checked 2026-12-27 09:28 UTC against the published database (data c431326c6f5a9b7f). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 58804 |
-| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13371 |
-| removed (junk / fake) | 8 |
+| kept | 59561 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13526 |
+| removed (junk / fake) | 9 |
 | recordings checked | 78 |
 
 ## Senders
@@ -14,7 +14,7 @@ Checked 2026-12-27 02:32 UTC against the published database (data cf249f80b41129
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-5dmfb49rvidg | 19 | 47 | 0 |  |
-| relay-7diiwlb7g17l | 1156 | 40 | 0 |  |
+| relay-7diiwlb7g17l | 1191 | 42 | 0 |  |
 | relay-e99rmfaltjmr | 1027 | 43 | 0 |  |
 | relay-fmh2tcimhii3 | 450 | 429 | 0 |  |
 | relay-gy0hud | 13 | 14 | 0 |  |
@@ -28,29 +28,29 @@ Checked 2026-12-27 02:32 UTC against the published database (data cf249f80b41129
 | u291dfdc68f12 | 998 | 34 | 0 |  |
 | u3f88c0b30b7f | 262 | 4 | 0 |  |
 | u4d75d9779c1b | 4378 | 108 | 0 |  |
-| u4f815cc1a4b6 | 2235 | 75 | 0 |  |
-| u526e7d695fad | 4539 | 156 | 2 |  |
+| u4f815cc1a4b6 | 2351 | 79 | 0 |  |
+| u526e7d695fad | 4651 | 164 | 2 |  |
 | u61d6b1f8015a | 1133 | 24 | 0 |  |
-| u673856c8f840 | 3002 | 152 | 1 |  |
+| u673856c8f840 | 3080 | 155 | 1 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
 | u84d7aaace3be | 5448 | 214 | 1 |  |
 | u8c967cb1ffe0 | 999 | 1768 | 0 |  |
-| u93a104862cce | 3106 | 2 | 2 |  |
+| u93a104862cce | 3185 | 3 | 3 |  |
 | u9d49447a6009 | 4750 | 2898 | 0 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uaa16cc386245 | 190 | 14 | 0 |  |
 | uae51eaa1f37e | 582 | 841 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ucf7276ec3c14 | 7367 | 151 | 0 |  |
-| ud6ffba990f0b | 2621 | 1751 | 0 |  |
+| ucf7276ec3c14 | 7466 | 154 | 0 |  |
+| ud6ffba990f0b | 2846 | 1856 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 4408 | 4020 | 1 |  |
+| uf32e8563464f | 4421 | 4049 | 1 |  |
 | uf501b02fd5d1 | 0 | 4 | 0 |  |
 | ufd99585026ee | 176 | 2 | 0 |  |
 
-## Removed (8)
+## Removed (9)
 
 - `u526e7d695fad` dg 90 - 4 entries that aren't room names / landmarks / counts
 - `u526e7d695fad` drun 1798312699-90 - impossible run: qc
@@ -58,10 +58,11 @@ Checked 2026-12-27 02:32 UTC against the published database (data cf249f80b41129
 - `u6f984c61879d` qst 7741 - bad or never-in-game quest
 - `u84d7aaace3be` drun 1798220300-189 - impossible run: level went down
 - `u93a104862cce` dg 289 - 3 entries that aren't room names / landmarks / counts
+- `u93a104862cce` dg 2999 - 1 entries that aren't room names / landmarks / counts
 - `u93a104862cce` drun 1798091225-389 - impossible run: time inside
 - `uf32e8563464f` drun 1797963441-90 - impossible run: qc
 
-## Held (13371)
+## Held (13526)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -114,6 +115,7 @@ Checked 2026-12-27 02:32 UTC against the published database (data cf249f80b41129
 - `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of Intellect'
 - `relay-7diiwlb7g17l` item 14179 - name "Watcher's Cape of the Bear", the database says "Watcher's Cape"
 - `relay-7diiwlb7g17l` item 14185 - name "Watcher's Cinch of Spirit", the database says "Watcher's Cinch"
+- `relay-7diiwlb7g17l` item 14195 - name 'Raincaller Boots of Stamina', the database says 'Raincaller Boots'
 - `relay-7diiwlb7g17l` item 15231 - name 'Splitting Hatchet of the Bandit', the database says 'Splitting Hatchet'
 - `relay-7diiwlb7g17l` item 15250 - name 'Glimmering Flamberge of Arcane Protection', the database says 'Glimmering Flamberge'
 - `relay-7diiwlb7g17l` item 15311 - name 'Feral Harness of the Eagle', the database says 'Feral Harness'
@@ -123,6 +125,7 @@ Checked 2026-12-27 02:32 UTC against the published database (data cf249f80b41129
 - `relay-7diiwlb7g17l` item 15517 - name 'Spiked Chain Wristbands of Magic', the database says 'Spiked Chain Wristbands'
 - `relay-7diiwlb7g17l` item 15519 - name 'Spiked Chain Cloak of the Wolf', the database says 'Spiked Chain Cloak'
 - `relay-7diiwlb7g17l` item 15526 - name "Sentry's Cape of Spirit", the database says "Sentry's Cape"
+- `relay-7diiwlb7g17l` item 15566 - name "Marauder's Bracers of Magic", the database says "Marauder's Bracers"
 - `relay-7diiwlb7g17l` item 15912 - name "Buccaneer's Orb of Strength", the database says "Buccaneer's Orb"
 - `relay-7diiwlb7g17l` item 2072 - name 'Dwarven Magestaff of the Sorcerer', the database says 'Dwarven Magestaff'
 - `relay-7diiwlb7g17l` item 3740 - name 'Decapitating Sword of Stamina', the database says 'Decapitating Sword'
@@ -361,6 +364,4 @@ Checked 2026-12-27 02:32 UTC against the published database (data cf249f80b41129
 - `relay-fmh2tcimhii3` item 5137 - name 'Heller Augapfel', the database says 'Bright Eyeball'
 - `relay-fmh2tcimhii3` item 5206 - name 'Boglingwurzel', the database says 'Bogling Root'
 - `relay-fmh2tcimhii3` item 5220 - name 'Knarzklauenfangzahn', the database says 'Gnarlpine Fang'
-- `relay-fmh2tcimhii3` item 5239 - name 'Schwarzknochenzauberstab', the database says 'Blackbone Wand'
-- `relay-fmh2tcimhii3` item 5242 - name 'Glutstecken', the database says 'Cinder Wand'
-- ... and 13071 more (comb.json has them all)
+- ... and 13226 more (comb.json has them all)

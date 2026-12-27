@@ -40,6 +40,8 @@ ILVL_GAP = 15          # item level this far above the creature's level is unusu
 SPOT_MAX = 400
 HZ_N = 20              # one player's word for a standing spot counts at most this many times
 LEVEL_GAP = 3          # a level this far outside what the database has for a creature is unusual
+CFACT_KEYS, CFACT_ALL = 400, 30000   # combat log facts: of one kind about one creature, and of all, from one recording
+CLOG_SPOTS, CLOG_ALL = 400, 20000    # combat log: places of one creature on one map, and of all of them, from one recording
 HZ_FAR = 60            # yd: a player standing this far from every known spawn of what they talked to is unusual
 DG_INST, DG_ROOMS, DG_KEYS, DG_GO = 200, 120, 200, 400   # dungeon rooms (nav.dg): instances, rooms, landmarks a room, joins
 TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de",
@@ -49,6 +51,8 @@ TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "
           "lootw",                                                                                # weekly loot tallies (v8)
           "lootq",                                                                                # quest items: only corpses looted while needed
           "corpse",                                                                               # own kills, how many corpses were empty
+          "clog",                                                                                 # where creatures were, from the game's combat log
+          "cfact",                                                                                # their level, health, spells, immunities ... from there
           "hz",                                                                                   # where players stood to interact (EverArrow r62)
           "dg",                                                                                   # dungeon rooms: landmarks, doors, joins (EverArrow r83)
           "froute",                                                                               # farming loops set by hand (EyeKneed r70)
@@ -207,6 +211,7 @@ class Comb:
         self.umap = set((db.get("umap") or {}).keys())
         self.npc_names = {(r[0] or "").lower() for r in (db.get("npc") or {}).values() if isinstance(r, list) and r}
         self.votes = defaultdict(set)     # what each unusual entry is: senders that reported it
+        self._real = None
         self.maps, self.found = None, defaultdict(set)      # nspawn: map rows; (npc, continent) -> {(x, y, sender)}
         self.inc_items, self.inc_npcs = set(), set()
         self.log = []                     # (outcome, sender, table, key, reason)
@@ -333,7 +338,7 @@ class Comb:
         relay_q = var == "QuesticusCollect"
         for t, v in data.items():
             if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink", "ahseen", "runCur", "cleared", "peers",
-                     "installSaid", "installAt"):   # the collector's own state
+                     "installSaid", "installAt", "clogOn", "clogSaid") or t == "clog" and v is False:   # the collector's own state
                 continue
             if t in ("ah", "ahsold", "ahscan"):         # auction house: checked and archived by tools/economy.py
                 continue
@@ -437,6 +442,113 @@ class Comb:
             if keep:
                 out[k] = keep
                 self.note("ok", s, "hz", k, "", st)
+        return out or None
+
+    def real_maps(self):
+        """continents and instance maps the database knows"""
+        if self._real is None:
+            self._real = {0, 1} | {int(m) for t in ("inst", "dstat") for m in self.db.get(t) or {} if str(m).isdigit()}
+            self._real |= {r[0] for v in (self.db.get("spw") or {}).values() for r in as_list(v) if isinstance(r, list) and r and num(r[0])}
+        return self._real
+
+    # ---- what the combat log says about creatures (tools/import_clog.py)
+    def t_cfact(self, tbl, s, st):
+        """{npc: {h: {"map:level:health": n}, c / i / l / k: {"spell": n}, s: {"spell:npc": n}}} - every single fact waits for a
+        second player who saw the same (a spell the server databases list for that creature doesn't). Spells and creatures have to
+        be the game's. l (it was hit by the spell too) only goes with an i, its own or a published one."""
+        out, total = {}, 0
+        spells, npcs, nspell = self.db.get("spell") or {}, self.db.get("npc") or {}, self.db.get("nspell") or {}
+        spell = lambda v: re.fullmatch(r"[1-9]\d{0,7}", v) is not None and (not spells or v in spells)
+        def good(kind, k):
+            if kind == "h":
+                p = re.fullmatch(r"(\d{1,5}):([1-9]\d?):([1-9]\d{0,7})", k)
+                return p is not None and int(p[1]) in self.real_maps()
+            if kind == "s":
+                p = re.fullmatch(r"(\d+):([1-9]\d{0,6})", k)
+                return p is not None and spell(p[1]) and (not npcs or p[2] in npcs)
+            return spell(k) or (kind in "il" and k == "0")
+        for npc, kinds in tbl.items():
+            if not self.npc_known("c%s" % npc, "cfact", s, st):
+                continue
+            npc, kinds = str(int(npc)), as_dict(kinds)
+            row, bad, wait = {}, 0, 0
+            for kind in "hcikls":                      # (i before l)
+                keep = {}
+                for k, n in list(as_dict(kinds.get(kind)).items())[:CFACT_KEYS]:
+                    k = str(k)
+                    if not good(kind, k) or not num(n) or not 1 <= n <= 1000000 or n != int(n):
+                        bad += 1
+                        continue
+                    if total >= CFACT_ALL:
+                        break
+                    total += 1
+                    if kind == "l":
+                        if k not in row.get("i", {}) and k not in as_dict(as_dict(self.db.get("nimm")).get(npc)):
+                            continue
+                    elif not (kind == "c" and k in as_dict(nspell.get(npc))) and not self.ok_vote(self.unusual("cfact", npc, [kind, k], s), s):
+                        wait += 1
+                        continue
+                    keep[k] = int(n) if self.trusted(s) else min(int(n), HZ_N)
+                if keep:
+                    row[kind] = keep
+            if bad:
+                self.note("removed", s, "cfact", npc, "%d impossible facts" % bad, st)
+            if wait:
+                self.note("held", s, "cfact", npc, "%d facts nobody else saw yet (needs %d players)" % (wait, CONFIRM), st)
+            if row:
+                out[npc] = row
+                self.note("ok", s, "cfact", npc, "", st)
+        return out or None
+
+    # ---- where creatures were, out of the game's own combat log (tools/import_clog.py, 2026-12-27)
+    def t_clog(self, tbl, s, st):
+        """{npc: {map: {"x,y": times}}} - from anyone, checked: an NPC of the database, a real map and place. A place far from
+        every spot of the server databases (spwz: spw has players' earlier ones in it, so a creature could be walked anywhere),
+        or on a map they have none for it, waits for a second player who saw it within 30 yd."""
+        out, total = {}, 0
+        spwz, real = self.db.get("spwz") or {}, self.real_maps() if tbl else set()
+        for k, maps in tbl.items():
+            if not self.npc_known("c%s" % k, "clog", s, st):
+                continue
+            row, bad = {}, 0
+            for m, spots in as_dict(maps).items():
+                wait = 0
+                if not re.fullmatch(r"[0-9]{1,5}", str(m)) or int(m) not in real:
+                    bad += 1
+                    continue
+                known = [r for r in as_list(spwz.get("c%s" % k)) if isinstance(r, list) and len(r) >= 4 and r[0] == int(m)]
+                keep = {}
+                for xy, n in list(as_dict(spots).items())[:CLOG_SPOTS]:
+                    p = re.fullmatch(r"(-?\d{1,5}(?:\.\d{1,2})?),(-?\d{1,5}(?:\.\d{1,2})?)", str(xy))
+                    if not p or not num(n) or not 1 <= n <= 100000 or n != int(n):
+                        bad += 1
+                        continue
+                    x, y = round(float(p[1]), 1) + 0.0, round(float(p[2]), 1) + 0.0
+                    if abs(x) > 17100 or abs(y) > 17100 or not (x or y):
+                        bad += 1
+                        continue
+                    if total >= CLOG_ALL:
+                        break
+                    if not self.trusted(s) and not any((x - r[j]) ** 2 + (y - r[j + 1]) ** 2 <= HZ_FAR ** 2
+                                                       for r in known for j in range(1, len(r) - 2, 3)):
+                        found = self.found[("clog%s" % k, int(m))]
+                        if s not in self.blocked:
+                            found.add((x, y, s))
+                        if len({q[2] for q in found if not q[2].startswith("relay-") and (q[0] - x) ** 2 + (q[1] - y) ** 2 <= 900}) < CONFIRM:
+                            wait += 1
+                            total += 1
+                            continue
+                    keep["%g,%g" % (x, y)] = int(n) if self.trusted(s) else min(int(n), HZ_N)
+                    total += 1
+                if wait:
+                    self.note("held", s, "clog", k, "%d places on map %d over %d yd from every known spawn (needs %d players)" % (wait, int(m), HZ_FAR, CONFIRM), st)
+                if keep:
+                    row[str(int(m))] = keep
+            if bad:
+                self.note("removed", s, "clog", k, "%d impossible places" % bad, st)
+            if row:
+                out[str(int(k))] = row
+                self.note("ok", s, "clog", k, "", st)
         return out or None
 
     # ---- who is really there (EverArrow r95, R-14)
