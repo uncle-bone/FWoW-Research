@@ -1,0 +1,126 @@
+{
+ "branch": "master",
+ "file_count": 28,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 1135,
+   "sha256": "9f9299cdb5325fe7431effe81031571f3d87b8d3868da1a2fe04dda539b6e592"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 95,
+   "sha256": "8b380f9e52e76866043a4335f799dacfc5bcb026cbe81a6bc44a15b60e38ae84"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 739,
+   "sha256": "4dc59e46a1add73e711b565ae1aa2a276ceb1ef840590a2c280cff8678a6d8c7"
+  },
+  "MaxDps_Priest.toc": {
+   "bytes": 1458,
+   "sha256": "c44c2c68ff90d33b5d6c7b721d375726f683f322d031242f512487b5e16747c9"
+  },
+  "README.md": {
+   "bytes": 415,
+   "sha256": "70717b412f23d2b54859726dddaea057eafe5930faa64feea1a23295da177503"
+  },
+  "Specialization/Cata/Shadow.lua": {
+   "bytes": 12638,
+   "sha256": "8512d6191ab369fcf1e11e4f0cfb9ac7b7a50411003dd57557ed92e666c74fbf"
+  },
+  "Specialization/Classic/Discipline.lua": {
+   "bytes": 4048,
+   "sha256": "2aa969096177b2977dfa52753ed1d6d2dfc324bb9d7f7c0591ff84ac2861a0f9"
+  },
+  "Specialization/Classic/Holy.lua": {
+   "bytes": 4012,
+   "sha256": "1114e2de60a6605963d6195fa03503be06d7dcdb4974bb76bdc3bae42f3924be"
+  },
+  "Specialization/Classic/Shadow.lua": {
+   "bytes": 4493,
+   "sha256": "8649fa2b7f7ebb9f345d52f23efd82775102a75413859efbf489dca334bacaff"
+  },
+  "Specialization/Discipline.lua": {
+   "bytes": 3327,
+   "sha256": "8ba0a55bc802a8c6a61be1d7d7aaf7af6f4afc94de6fa7dfbb6d1ad8492cc1e4"
+  },
+  "Specialization/Forever/Discipline.lua": {
+   "bytes": 1702,
+   "sha256": "065f63f60d9661b110b1fceb2d0de686798682919ac8840089d5e23c3f339dd6"
+  },
+  "Specialization/Forever/Holy.lua": {
+   "bytes": 1691,
+   "sha256": "8bf7fe47e50ec6f50b77699fdd3d323c6905bc33590a9a81f315d83b1322d1fa"
+  },
+  "Specialization/Forever/Shadow.lua": {
+   "bytes": 1537,
+   "sha256": "249a89d9468abc0dcebe37870c5e50001714b76be858371cd63b3ded8032c384"
+  },
+  "Specialization/Holy.lua": {
+   "bytes": 3316,
+   "sha256": "b1f60150f8390198b1080c57f2db5d9611b1b2f4f70967705d2a01003936536c"
+  },
+  "Specialization/Mop/Discipline.lua": {
+   "bytes": 5369,
+   "sha256": "f1cb480fdf7cf37cfc58f453c6258debcd473c1422fd70da764654048fbc6de8"
+  },
+  "Specialization/Mop/Holy.lua": {
+   "bytes": 3316,
+   "sha256": "601f732c1d707bf6d2b42b178d22b80d1a32a6e2dbc1314bd5b866a0216e91f9"
+  },
+  "Specialization/Mop/Shadow.lua": {
+   "bytes": 9262,
+   "sha256": "60e3ac9ccb650701724d7e9002b38c96b9880b2d6854da11a84c2bd6dafca25c"
+  },
+  "Specialization/Shadow.lua": {
+   "bytes": 3320,
+   "sha256": "cdc2c8efe9125e55ba605a23e3b10746430244e0a7262273d72baad133cd532a"
+  },
+  "Specialization/TBC/Discipline.lua": {
+   "bytes": 4172,
+   "sha256": "d06fe4e544ef2b743b098d06ac483e4d7c8b645049239c378e24a503d6b902ec"
+  },
+  "Specialization/TBC/Holy.lua": {
+   "bytes": 4122,
+   "sha256": "54e1ca35373dffbbfee1f99bb33ce9e7d54a5523cf9adc557f15445ee6c3b161"
+  },
+  "Specialization/TBC/Shadow.lua": {
+   "bytes": 4906,
+   "sha256": "27901a96afc7f590e6072aae20ca1b9c59981702f34572bd8baf041f84222bbb"
+  },
+  "Specialization/TWW/Discipline.lua": {
+   "bytes": 5890,
+   "sha256": "a5391f7c3107a1af784646a9b99127a78d18c0d78b83b16ce1548355efce18be"
+  },
+  "Specialization/TWW/Holy.lua": {
+   "bytes": 3816,
+   "sha256": "f95e15c4478f89961ceb14432267cb979f6733a31fbc57176ab9638c60fc8e6a"
+  },
+  "Specialization/TWW/Shadow.lua": {
+   "bytes": 26669,
+   "sha256": "2781e9b368789e15fcee17dfb4d5f92ebdc48545ffcaf30be93f0e4eea73f7ac"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:28Z",
+ "source": "https://github.com/kaminaris/MaxDps-Priest",
+ "total_bytes": 151738,
+ "upstream_commit": {
+  "date": "2026-11-05T20:14:57Z",
+  "message": "Update All Forever",
+  "sha": "f2b5d40414407c8e98564c9c83662a329e4cbfe6"
+ }
+}

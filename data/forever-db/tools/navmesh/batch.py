@@ -16,9 +16,25 @@ mid, budget = int(sys.argv[2]), float(sys.argv[3])
 s = casc.Storage(sys.argv[1], "wowf")
 w = geom.World(s, MAPS[mid])
 outdir = os.path.expanduser(os.environ.get("OUT", "~/work/nav/out%d" % mid)); os.makedirs(outdir, exist_ok=True)
+def failed(p):
+    return os.path.exists(p) and open(p).read(1) == "E"
+# tiles of another client build in this folder would count as done, and the old map would go out under the new number
+def client_build(wow):
+    """the installed WoW Forever client, from the game's .build.info (one line a product, "wowf" is Forever)"""
+    p = os.path.join(wow, ".build.info")
+    for l in open(p, errors="replace") if os.path.exists(p) else ():
+        m = re.search(r"\|(\d+\.\d+\.\d+\.\d+)\|", l)
+        if m and l.rstrip().endswith("|wowf"): return m[1]
+    return ""
+build = client_build(sys.argv[1])
+bf = "%s/client-build" % outdir
+if os.path.exists(bf) and build and open(bf).read().strip() != build:
+    sys.exit("%s was built from client %s, the game is %s now: use a new OUT folder" % (outdir, open(bf).read().strip(), build))
+if build: open(bf, "w").write(build)
 only = os.environ.get("TILES")
 keys = [tuple(map(int, t.split("_"))) for t in only.split(",")] if only else list(w.maid)
-todo = [k for k in sorted(keys, key=lambda k: (k[1], k[0])) if k in w.maid and not os.path.exists("%s/%d_%d.txt" % (outdir, k[0], k[1]))]
+todo = [k for k in sorted(keys, key=lambda k: (k[1], k[0])) if k in w.maid and (failed("%s/%d_%d.txt" % (outdir, k[0], k[1]))
+        or not os.path.exists("%s/%d_%d.txt" % (outdir, k[0], k[1])))]
 n = 0
 for tx, ty in todo:
     if time.time() - t0 > budget: break
@@ -43,8 +59,8 @@ if left == 0 and os.path.exists("%s/floors.log" % outdir):
     # (each tile's last line counts: a tile built again writes a new one)
     last = {l.split()[0]: l.split() for l in open("%s/floors.log" % outdir)}
     bad = sorted(k for k, q in last.items() if q[4] != "0" or q[5] != "0")
-    failed = sorted(k[:-4] for k in os.listdir(outdir) if re.fullmatch(r"\d+_\d+\.txt", k) and open("%s/%s" % (outdir, k)).read(1) == "E")
+    broken = sorted(k[:-4] for k in os.listdir(outdir) if re.fullmatch(r"\d+_\d+\.txt", k) and failed("%s/%s" % (outdir, k)))
     if bad: print("FLOORS LEFT OUT in", bad, "- see floors.log")
-    if failed: print("TILES THAT FAILED:", failed)
-    if not bad and not failed: print("no floor left out (%d tiles had one cut again)" % sum(q[2] != "0" for q in last.values()))
+    if broken: print("TILES THAT FAILED:", broken)
+    if not bad and not broken: print("no floor left out (%d tiles had one cut again)" % sum(q[2] != "0" for q in last.values()))
 print("map", mid, "built", n, "left", left, "of", len(w.maid), "%.0fs" % (time.time() - t0), flush=True)

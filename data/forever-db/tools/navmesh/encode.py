@@ -18,6 +18,8 @@ def enc(v, n):
         s += B64[v & 63]; v >>= 6
     return s
 def tile_string(path, tx, ty):
+    if open(path).read(1) == "E":       # (a hole of 533 yards no path crosses: never without a word)
+        sys.exit("%s: this tile failed to build - run batch.py again (it tries failed tiles once more)" % path)
     V, P = [], []
     for l in open(path):
         s = l.split()

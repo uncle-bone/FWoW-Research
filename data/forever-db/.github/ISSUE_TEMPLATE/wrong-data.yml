@@ -1,0 +1,45 @@
+name: Wrong data
+description: A drop, spawn, price, quest or name in ForeverDB doesn't match the game
+title: "Wrong data: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In game, `/bug` (ForeverDB_Collector) > **Wrong data** fills most of this in for you.
+        A report is a lead: we check it in game or with a second player's recordings before anything changes.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options: [NPC or creature, Item, Quest, "Object (chest, herb, ore ...)", Vendor or price, Trainer or recipe, Drop chance, Place on the map, Dungeon, Something else]
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: Name and id
+      description: The number is in the Wowhead link (npc=5288), or in the addon that showed it.
+      placeholder: Rabid Longtooth, npc 5288
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What ForeverDB (or the addon) shows
+      placeholder: Level 8-48
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What the game shows
+      description: How do you know? A screenshot helps most.
+      placeholder: Level 47-48, seen in Feralas today
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ForeverDB version
+      description: "In the AddOns list, for example 2026.12.26.335"

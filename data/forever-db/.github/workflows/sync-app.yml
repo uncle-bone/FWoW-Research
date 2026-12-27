@@ -1,4 +1,4 @@
-# Builds the ForeverDB Sync installer for Windows when the app changes and attaches it to a release
+# Builds ForeverDB Sync for Windows (installer) and Linux (AppImage) when the app changes and attaches both to a release
 # "sync-app-v<version>" (never marked as the repository's latest release - that is the database).
 name: Sync app
 
@@ -50,4 +50,48 @@ jobs:
           VERSION=$(node -p "require('./package.json').version")
           TAG="sync-app-v$VERSION"
           gh release create "$TAG" dist/*.exe --latest=false --title "ForeverDB Sync $VERSION" \
-            --notes "ForeverDB Sync for Windows: sends what the ForeverDB collector found in WoW: Forever to the database, shows your uploads and the whole database, and has a chatroom. Windows may warn that the publisher is unknown (the installer isn't code-signed): More info > Run anyway."
+            --notes "ForeverDB Sync for Windows (Setup .exe) and Linux (AppImage, a few minutes later): sends what the ForeverDB collector found in WoW: Forever to the database, shows your uploads and the whole database, and has a chatroom. Windows may warn that the publisher is unknown (the installer isn't code-signed): More info > Run anyway."
+
+  # after the Windows job: it makes the release, this one adds the AppImage to it (once - a published file never changes)
+  linux:
+    needs: build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sync-app
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Already there?
+        id: have
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          NAMES=$(gh release view "sync-app-v$VERSION" --json assets --jq '.assets[].name')
+          if echo "$NAMES" | grep -q '\.AppImage$'; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+      - run: npm install --no-audit --no-fund
+        if: steps.have.outputs.skip != 'true'
+      - run: npm test
+        if: steps.have.outputs.skip != 'true'
+      - run: npm run dist:linux
+        if: steps.have.outputs.skip != 'true'
+      - name: Does it start?
+        if: steps.have.outputs.skip != 'true'
+        run: |
+          chmod +x dist/*.AppImage
+          # it runs until it is stopped: "stopped by the time limit" (124) is what a working one gives
+          set +e
+          timeout 40 xvfb-run -a dist/*.AppImage --appimage-extract-and-run --no-sandbox --hidden > /tmp/run.log 2>&1
+          CODE=$?
+          tail -20 /tmp/run.log
+          [ $CODE = 124 ] || { echo "::error::the AppImage stopped by itself (code $CODE)"; exit 1; }
+          ls "$HOME/.config/ForeverDB Sync/settings.json" || ls "$HOME/.config/forever-db-sync/settings.json"
+      - name: Add it to the release
+        if: steps.have.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "sync-app-v$(node -p "require('./package.json').version")" dist/*.AppImage

@@ -33,7 +33,7 @@ def table(folder, name):
     files = [f for f in glob.glob(os.path.join(folder, name + ".*.csv")) if re.match(r".*/" + re.escape(name) + r"\.\d", f)]
     if not files:
         return [], None
-    path = sorted(files)[-1]
+    path = max(files, key=lambda f: [int(x) for x in re.findall(r"\d+", os.path.basename(f)[len(name):])])   # (.10 is after .9)
     build = re.search(r"\.(\d+\.\d+\.\d+\.\d+)\.csv$", path)
     with open(path, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f)), build.group(1) if build else None

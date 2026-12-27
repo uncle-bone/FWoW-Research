@@ -324,5 +324,120 @@
   "275703": "A",
   "275708": "A"
  },
- "_about_nfacDrop": "Wild creatures QuestieDB (the only source) calls friendly to one player side - it looks like the side of their quest: {npc: the wrong side}. Dreamwater Vicejaw (turtle, 'Hinterlands Mission II: Defeat Giant Turtles'), Head Scratcher (the bear of quest 92446), Jumbo Crawfish and Roving Tallstrider (Riverglades, ordinary beast loot), Lasher Sproutling and Blooming Lasher (Teldrassil; warcraft.wiki.gg: killable lashers). EverArrow request R-13, 2026-12-23; all 797 one-sided NPCs only QuestieDB has were looked through, the others are guards, soldiers and townsfolk. Goes by itself when the source changes its mind."
+ "_about_nfacDrop": "Wild creatures QuestieDB (the only source) calls friendly to one player side - it looks like the side of their quest: {npc: the wrong side}. Dreamwater Vicejaw (turtle, 'Hinterlands Mission II: Defeat Giant Turtles'), Head Scratcher (the bear of quest 92446), Jumbo Crawfish and Roving Tallstrider (Riverglades, ordinary beast loot), Lasher Sproutling and Blooming Lasher (Teldrassil; warcraft.wiki.gg: killable lashers). EverArrow request R-13, 2026-12-23; all 797 one-sided NPCs only QuestieDB has were looked through, the others are guards, soldiers and townsfolk. Goes by itself when the source changes its mind.",
+ "_about_qmin_99156": "Rear Guard Patrol, second part (Riptear's Heart): every source has 6 (the beta's). The game refused it at level 9 (Jeffrey, 2026-12-25), Wowhead's live page says \"Requires level 10\", our recordings first saw it offered at 12. Questicus request R-18.",
+ "qmin": {"99156": 10},
+ "_about_skill": "Skill a trainer asks for a recipe, read off trainers' own lists in WoW Forever (Questicus request R-19 and ticket T-0042: Simon Tanner in Stormwind; First Aid, Alchemy and Engineering trainers): {recipe spell: skill}. Heavy Leather, Cured Heavy Hide, Heavy Armor Kit, Hillman's Cloak, Heavy Quiver, Heavy Leather Ammo Pouch; Cerulean Dye, Sulfuric Acid, Sandpaper; Lesser Healing Potion, Healing Potion, Simple Poultice, Woolen Tourniquet. A recorded list (trn) wins over it.",
+ "skill": {"20649": 125, "3818": 125, "3780": 125, "3760": 125, "9193": 125, "9194": 125, "1249630": 40, "1249633": 40, "1249634": 120, "1244432": 55, "1244433": 110, "1259342": 90, "1259347": 120},
+ "_about_notrainer": "Creatures the server databases give a trainer's list but who teach no player: [npc]. 3531 Moonrage Tailor, a hostile worgen in Silverpine Forest (Questicus request R-19).",
+ "notrainer": [3531],
+ "_about_skillmax": "Recipes a player with that much skill had already learned (Questicus request R-19: a warlock with Tailoring 51): learnable no later than that. Woolen Bag, Simple Kilt, Green Linen Shirt, Handstitched Linen Britches, Barbaric Linen Vest. A trainer's recorded list wins and says the exact number.",
+ "skillmax": {"3757": 51, "12046": 51, "2396": 51, "3842": 51, "2395": 51},
+ "_about_nfac": "EyeKneed request R-22, 2026-12-26. The people in the streets of Dalaran (Alterac): the city is the Alliance's, the Horde is attacked on sight (overgear.com/guides/how-to-get/wow-forever/how-to-get-to-dalaran/, gamertagmythras.com/blog/world-of-warcraft/wow-forever-dalaran-guide citing Blizzard's notes of October 15). 12777, 12781, 12782, 12783: officers inside Champions' Hall, Stormwind's own (ind 2918), like 12784 and 12785 beside them.",
+ "nfac": {
+  "275214": "A",
+  "275240": "A",
+  "275251": "A",
+  "275252": "A",
+  "275253": "A",
+  "275596": "A",
+  "275603": "A",
+  "275622": "A",
+  "275623": "A",
+  "275625": "A",
+  "275626": "A",
+  "251997": "A",
+  "252000": "A",
+  "32337": "A",
+  "28686": "A",
+  "30726": "A",
+  "12777": "A",
+  "12781": "A",
+  "12782": "A",
+  "12783": "A"
+ },
+ "_about_mside": "Ratchet is a neutral goblin town inside the Barrens, a Horde zone (R-22, 2026-12-26): its two mailboxes.",
+ "mside": {
+  "21841": "",
+  "15760": ""
+ },
+ "_about_npclvl": "5288 Rabid Longtooth (Feralas): 47-48 (wowclassicdb.com/tbc/npc/5288; two players' recordings say 47-48 and 48); one source starts it at 8 (R-22, 2026-12-26).",
+ "npclvl": {
+  "5288": [
+   8,
+   48,
+   47,
+   48
+  ]
+ },
+ "_about_trainercap": "Forever's new starting-area class trainers teach up to level 6: warcrafttavern.com/forever/guides/class-trainers/ (Thendal Village: Xyton Silverwind, Windshaper Boro, Tai'ree Farsight, Dorii Brightwhisper, Akeri Duskblade, Blademaster Ren; Aramis Hammerhand, Tordrin Sternblade, Teo Hammerstorm). R-22, 2026-12-26.",
+ "trainercap": {
+  "251373": 6,
+  "251374": 6,
+  "251376": 6,
+  "251379": 6,
+  "251389": 6,
+  "251964": 6,
+  "244808": 6,
+  "248415": 6,
+  "257446": 6
+ },
+ "_about_hotfix": "Blizzard's hotfixes that change what recordings show, by hand: https://worldofwarcraft.blizzard.com/en-us/news/24315281/ (dates = its headings)",
+ "hotfix": [
+  {
+   "date": "2026-12-14",
+   "text": "Gear from the bosses of the Barrow Deeps, Hyjal Summit and Onyxia's Lair raids was improved a little",
+   "keys": [],
+   "source": "worldofwarcraft.blizzard.com/en-us/news/24315281/"
+  },
+  {
+   "date": "2026-12-15",
+   "text": "Snowtalon, Cinder, Bolt and Vitrix (The Shaper's Terrace) also drop Tarnished Undermine Reals",
+   "keys": [
+    "c262297",
+    "c261974",
+    "c262081",
+    "c272561",
+    "i226404"
+   ],
+   "source": "worldofwarcraft.blizzard.com/en-us/news/24315281/"
+  },
+  {
+   "date": "2026-12-15",
+   "text": "Enemies in Beren's Peril (Silverpine Forest) respawn more slowly",
+   "keys": [],
+   "source": "worldofwarcraft.blizzard.com/en-us/news/24315281/"
+  },
+  {
+   "date": "2026-12-16",
+   "text": "Hyjal Berries also drop from Hyjal Bears and the Deadwood furbolgs there",
+   "keys": [
+    "i249796",
+    "c244525"
+   ],
+   "source": "worldofwarcraft.blizzard.com/en-us/news/24315281/"
+  },
+  {
+   "date": "2026-12-17",
+   "text": "Herb nodes give twice as many herbs on average; high-level herbs hold a bonus Black Lotus 1-3% of the time",
+   "keys": [
+    "i13468"
+   ],
+   "source": "worldofwarcraft.blizzard.com/en-us/news/24315281/"
+  },
+  {
+   "date": "2026-12-17",
+   "text": "Enemies that drop food and potions drop mana potions twice as often and food a little less often",
+   "keys": [],
+   "source": "worldofwarcraft.blizzard.com/en-us/news/24315281/"
+  },
+  {
+   "date": "2026-12-18",
+   "text": "Shadowshard Fragments (Maraudon) drop for everyone in the group",
+   "keys": [
+    "i17756"
+   ],
+   "source": "worldofwarcraft.blizzard.com/en-us/news/24315281/"
+  }
+ ]
 }

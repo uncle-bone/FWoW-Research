@@ -93,18 +93,22 @@ def main():
     if not listing:
         sys.exit("kovarel: the faction list could not be read")
     links = faction_links(listing)
-    out = {"fetched": int(time.time()), "source": LIST, "factions": {}}
+    out, bad = {"fetched": int(time.time()), "source": LIST, "factions": {}}, []
     for i, (fid, slug) in enumerate(sorted(links.items())):
         if not a.files and i:
             time.sleep(DELAY)
         page = get("f%d.html" % fid, "%s/%d-%s" % (LIST, fid, slug))
         if not page:
+            bad.append(fid)
             continue
         f = parse_faction(fid, page)
         if f["rewards"] or f["quests"] or f["qm"]:
             out["factions"][str(fid)] = f
     if not out["factions"]:
         sys.exit("kovarel: no factions read - page layout changed?")
+    if bad:                                     # (a page that can't be read must not take its faction out of the reference)
+        sys.exit("kovarel: %d of %d faction pages could not be read (%s) - the last good file stays" % (
+            len(bad), len(links), ", ".join(map(str, bad[:10]))))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=0, sort_keys=True)

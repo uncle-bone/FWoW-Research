@@ -1,0 +1,39 @@
+﻿## Title: MaxDps_Priest
+## Version: @project-version@
+## Author: Kaminaris
+## Interface: 120105
+## Interface-Retail: 120105
+## Interface-Classic: 11509
+## Interface-BCC: 20506
+## Interface-Wrath: 30403
+## Interface-Cata: 40402
+## Interface-Mists: 50504
+## Interface-Forever: 16001
+## Dependencies: MaxDps
+## LoadOnDemand: 1
+## X-Curse-Project-ID: 98744
+## X-WoWI-ID: 24648
+## X-Wago-ID: qGZRbvGd
+
+Main.lua
+Specialization/Discipline.lua [AllowLoadGameType standard]
+Specialization/Holy.lua [AllowLoadGameType standard]
+Specialization/Shadow.lua [AllowLoadGameType standard]
+
+Specialization/Cata/Shadow.lua [AllowLoadGameType cata]
+
+Specialization/TBC/Discipline.lua [AllowLoadGameType tbc]
+Specialization/TBC/Holy.lua [AllowLoadGameType tbc]
+Specialization/TBC/Shadow.lua [AllowLoadGameType tbc]
+
+Specialization/Classic/Discipline.lua [AllowLoadGameType vanilla]
+Specialization/Classic/Holy.lua [AllowLoadGameType vanilla]
+Specialization/Classic/Shadow.lua [AllowLoadGameType vanilla]
+
+Specialization/Mop/Discipline.lua [AllowLoadGameType mists]
+Specialization/Mop/Holy.lua [AllowLoadGameType mists]
+Specialization/Mop/Shadow.lua [AllowLoadGameType mists]
+
+Specialization/Forever/Discipline.lua [ExcludeLoadGameType standard, mists, cata, wrath, tbc, vanilla]
+Specialization/Forever/Holy.lua [ExcludeLoadGameType standard, mists, cata, wrath, tbc, vanilla]
+Specialization/Forever/Shadow.lua [ExcludeLoadGameType standard, mists, cata, wrath, tbc, vanilla]

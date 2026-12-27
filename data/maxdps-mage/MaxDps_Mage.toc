@@ -1,0 +1,41 @@
+﻿## Title: MaxDps_Mage
+## Version: @project-version@
+## Author: Kaminaris
+## Interface: 120105
+## Interface-Retail: 120105
+## Interface-Classic: 11509
+## Interface-BCC: 20506
+## Interface-Wrath: 30403
+## Interface-Cata: 40402
+## Interface-Mists: 50504
+## Interface-Forever: 16001
+## Dependencies: MaxDps
+## LoadOnDemand: 1
+## X-Curse-Project-ID: 99327
+## X-WoWI-ID: 24643
+## X-Wago-ID: nKW1bLNE
+
+Main.lua
+Specialization/Arcane.lua [AllowLoadGameType standard]
+Specialization/Frost.lua [AllowLoadGameType standard]
+Specialization/Fire.lua [AllowLoadGameType standard]
+
+Specialization/Cata/Arcane.lua [AllowLoadGameType cata]
+Specialization/Cata/Frost.lua [AllowLoadGameType cata]
+Specialization/Cata/Fire.lua [AllowLoadGameType cata]
+
+Specialization/TBC/Arcane.lua [AllowLoadGameType tbc]
+Specialization/TBC/Frost.lua [AllowLoadGameType tbc]
+Specialization/TBC/Fire.lua [AllowLoadGameType tbc]
+
+Specialization/Classic/Arcane.lua [AllowLoadGameType vanilla]
+Specialization/Classic/Frost.lua [AllowLoadGameType vanilla]
+Specialization/Classic/Fire.lua [AllowLoadGameType vanilla]
+
+Specialization/Mop/Arcane.lua [AllowLoadGameType mists]
+Specialization/Mop/Frost.lua [AllowLoadGameType mists]
+Specialization/Mop/Fire.lua [AllowLoadGameType mists]
+
+Specialization/Forever/Arcane.lua [ExcludeLoadGameType standard, mists, cata, wrath, tbc, vanilla]
+Specialization/Forever/Frost.lua [ExcludeLoadGameType standard, mists, cata, wrath, tbc, vanilla]
+Specialization/Forever/Fire.lua [ExcludeLoadGameType standard, mists, cata, wrath, tbc, vanilla]

@@ -125,13 +125,20 @@ jobs:
           git add COMB.md comb.json
           git commit -q -m "Data checkup: combed other players' data"
           # two checkups close together (schedule + by hand): our fresh COMB.md / comb.json win the rebase
-          git pull -q --rebase -X theirs origin main
-          git push origin HEAD:main
+          for try in 1 2 3; do
+            git pull -q --rebase -X theirs origin main
+            git push origin HEAD:main && break
+            [ $try = 3 ] && exit 1
+            sleep 5
+          done
 
       - name: Build with the combed data
         if: steps.commit.outputs.changed == 'true' || env.ECONOMY_CHANGED == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # (a build that waits its turn takes this along: asking for another would cancel it, also one asked for by hand)
+          waiting=$(gh api "repos/${{ github.repository }}/actions/workflows/build.yml/runs?per_page=10" --jq '[.workflow_runs[] | select(.status=="pending" or .status=="queued" or .status=="waiting")] | length' || echo 0)
+          if [ "$waiting" != "0" ]; then echo "a build is waiting already"; exit 0; fi
           # an ordinary build: it only publishes to CurseForge when the database really changed
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/build.yml/dispatches" -f ref=main

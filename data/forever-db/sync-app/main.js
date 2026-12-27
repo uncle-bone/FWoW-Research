@@ -12,8 +12,10 @@ const addon = require("./lib/addon");
 const devrepos = require("./lib/devrepos");
 const bugs = require("./lib/bugs");
 const presence = require("./lib/presence");
+const linux = require("./lib/linux");
 const testing = require("./lib/testing");
 const routes = require("./lib/routes");
+const qrec = require("./lib/qrec");
 const { spawn } = require("child_process");
 
 const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/sync-app/server.json";
@@ -91,7 +93,7 @@ function publicState() {
   if (wowOk) batches = col.readBatches(settings.wowPath).filter((b) => !b.error).map(({ block, ...rest }) => rest);
   const sentKey = new Set(history.filter((h) => h.ok).map((h) => h.id + "/" + h.epoch + "/" + h.saved));
   return {
-    version: app.getVersion(), settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
+    version: app.getVersion(), platform: process.platform, settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
     wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
     batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
     history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), testing: testingSummary(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
@@ -99,10 +101,11 @@ function publicState() {
 }
 const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state", publicState()); };
 
+const olderTold = new Set();
 async function syncNow(reason) {
   if (status.syncing) return publicState();
   status.syncing = true; status.message = "Looking for new data ..."; push();
-  let sent = 0, entries = 0, bugNote = "", waiting = 0, capped = 0, retryIn = 0;
+  let sent = 0, entries = 0, bugNote = "", waiting = 0, capped = 0, retryIn = 0, olderKept = 0;
   const done = [], failedBatches = [];
   let bugsSent = 0;
   try { bugsSent = await sendBugs(); } catch (e) { bugNote = " Bug reports: " + String(e.message || e); }
@@ -121,6 +124,7 @@ async function syncNow(reason) {
       const already = history.some((h) => h.ok && h.id + "/" + h.epoch + "/" + h.saved === key);
       if (already) { done.push(b); continue; }
       if (!b.entries) { done.push(b); continue; }
+      if (olderTold.has(key)) { olderKept++; continue; }          // the server said it has a newer copy: not sent again until this one changes
       status.message = "Sending batch " + b.epoch + " ..."; push();
       const before = history.filter((h) => h.ok && h.id === b.id && h.epoch === b.epoch).reduce((m, h) => Math.max(m, h.total || 0), 0);
       let r;
@@ -132,6 +136,8 @@ async function syncNow(reason) {
         // an older server still had a daily cap: the data stays in the game's file and goes out later - not a failure
         if (/too many (uploads|new batches)/i.test(String(e.message))) { capped++; continue; }
         // (audit 2026-12-13) one batch that fails (too large, a bad copy) doesn't stop the other accounts' batches
+        // (an older copy of a batch the server has newer: kept in the game, told once per copy, not at every sync - audit #7)
+        if (e.answered && e.status === 400 && /older copy/i.test(String(e.message))) { olderTold.add(key); failedBatches.push(b.epoch + ": " + e.message); continue; }
         if (e.answered && (e.status === 413 || e.status === 400)) { failedBatches.push(b.epoch + ": " + e.message); continue; }
         throw e;
       }
@@ -148,9 +154,9 @@ async function syncNow(reason) {
     col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts(), sentExtra());
     keepSentDone(done); sentRoleSaid = routeRole(); sentRoutesSaid = JSON.stringify(routeAnswers());
     status.last = { at: Date.now(), ok: true, sent, entries };
-    status.message = (sent ? `Sent ${entries.toLocaleString()} new entr${entries === 1 ? "y" : "ies"}.` : waiting || capped ? "" : "Everything is already sent.")
+    status.message = (sent ? `Sent ${entries.toLocaleString()} new entr${entries === 1 ? "y" : "ies"}.` : waiting || capped ? "" : olderKept ? `An older copy of ${olderKept === 1 ? "a batch" : olderKept + " batches"} stays in the game (the server has a newer one).` : "Everything is already sent.")
       + (waiting ? `${sent ? " " : ""}Your newest data goes out in ${Math.max(1, Math.round(retryIn / 60))} min (the server takes one copy every 5 minutes).` : "")
-      + (capped ? `${sent || waiting ? " " : ""}The server's daily limit for new batches is reached - your data waits on this PC and goes out later. Nothing is lost.` : "")
+      + (capped ? `${sent || waiting ? " " : ""}The server can't take more from this PC right now (a daily limit) - your data waits on this PC and goes out later. Nothing is lost.` : "")
       + (failedBatches.length ? ` ${failedBatches.length} batch${failedBatches.length === 1 ? "" : "es"} couldn't be sent (${failedBatches.join("; ")}) - kept in the game.` : "")
       + bugNote;
     // send the newest copy by itself once the server takes it again
@@ -163,6 +169,11 @@ async function syncNow(reason) {
     // bug reports that went out still need their receipt in game
     if ((bugsSent || Object.keys(sentExtra().failed).length || Object.keys(sentExtra().retry).length) && col.isWowPath(settings.wowPath)) { try { col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts(), sentExtra()); keepSentDone(done); sentRoleSaid = routeRole(); sentRoutesSaid = JSON.stringify(routeAnswers()); } catch (err) { /* next sync */ } }
   }
+  // the owner's own Questicus recordings (his app only; requests-sync-app R-11)
+  try {
+    const q = await sendQrec();
+    if (q) status.message = (status.message ? status.message + " " : "") + `Sent your Questicus recording${q === 1 ? "" : "s"}.`;
+  } catch (e) { status.message = (status.message ? status.message + " " : "") + "Your Questicus recording wasn't sent: " + String(e.message || e); }
   // what the game queued (answers, thanks, read) after the data: a slow file never holds the sync up (review-4)
   try {
     const o = await sendOut();
@@ -225,7 +236,7 @@ async function checkUpdate(manual) {
     if (!manual && !settings.autoUpdate) { update = { state: "available", version: found.version }; push(); return; }
     update = { state: "downloading", version: found.version, progress: 0 }; push();
     let last = 0;
-    const file = await updater.download(found, path.join(app.getPath("temp"), "ForeverDB-Sync-update"), (p) => {
+    const file = await updater.download(found, process.platform === "linux" ? path.join(dataDir(), "update") : path.join(app.getPath("temp"), "ForeverDB-Sync-update"), (p) => {
       if (p - last >= 0.05) { last = p; update.progress = p; push(); }
     });
     update = { state: "ready", version: found.version, file, checked: !!found.sha256 }; push();
@@ -273,8 +284,21 @@ async function watchVersion() {
   await checkUpdate(false);
   if (update.state === "none" || update.state === "error") { update = { state: "idle" }; push(); }   // not built yet: keep looking quietly
 }
+// (what the running AppImage put in its own environment must not reach the new one)
+const cleanEnv = () => { const e = Object.assign({}, process.env); for (const k of ["APPIMAGE", "APPDIR", "ARGV0", "OWD"]) delete e[k]; return e; };
 function installUpdate() {
   if (update.state !== "ready" || !update.file || !fs.existsSync(update.file)) return false;
+  if (process.platform === "linux") {
+    // the new AppImage takes this one's place and is started
+    try {
+      const exe = linux.replaceAppImage(process.env.APPIMAGE, update.file);
+      spawn(exe, linux.startFlags(), { detached: true, stdio: "ignore", env: cleanEnv() }).unref();
+    } catch (e) { update = { state: "error", error: String(e.message || e) }; push(); return false; }
+    quitting = true;
+    app.releaseSingleInstanceLock();
+    app.quit();
+    return true;
+  }
   // the installer replaces the app and starts it again
   spawn(update.file, ["/S", "--force-run"], { detached: true, stdio: "ignore" }).unref();
   quitting = true;
@@ -297,7 +321,8 @@ function schedule() {
       });
     } catch (e) { watcher = null; }
   }
-  if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: !!settings.startWithWindows, args: ["--hidden"] });
+  if (app.isPackaged && process.platform === "linux") linux.autostart(!!settings.startWithWindows, process.env.APPIMAGE || process.execPath, undefined, undefined, linux.startFlags());
+  else if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: !!settings.startWithWindows, args: ["--hidden"] });
 }
 
 function createWindow(hidden) {
@@ -376,7 +401,7 @@ ipcMain.handle("pick-folder", async () => {
   if (r.canceled || !r.filePaths[0]) return { ok: false };
   let p = r.filePaths[0];
   if (!col.isWowPath(p) && col.isWowPath(path.join(p, "_forever_"))) p = path.join(p, "_forever_");
-  if (!col.isWowPath(p)) return { ok: false, error: "That folder has no WTF and Interface folders - pick the _forever_ folder inside World of Warcraft." };
+  if (!col.isWowPath(p)) return { ok: false, error: "That folder has no WTF and Interface folders - pick the _forever_ folder inside World of Warcraft." + (process.platform === "linux" ? " With Wine, Lutris or Bottles it is inside the prefix, under drive_c." : "") };
   settings.wowPath = p; writeJson("settings.json", settings); schedule();
   return { ok: true, state: publicState() };
 });
@@ -961,12 +986,27 @@ function testingTick(force) {
   tRun.busy = testingRun(force).catch((e) => { tRun.error = String(e.message || e); }).finally(() => { tRun.busy = null; push(); });
   return tRun.busy;
 }
+// the owner's Questicus recordings, one per account, when changed since the last one the server took. Only on the owner's
+// unlocked app: the server refuses anybody else's (requests-sync-app R-11)
+async function sendQrec() {
+  if (!owner.on || !col.isWowPath(settings.wowPath)) return 0;
+  const sent = readJson("qrec-sent.json", {});          // account -> the SHA-256 of the copy the server took
+  let n = 0;
+  for (const r of qrec.read(settings.wowPath)) {
+    if (sent[r.acct] === r.sum) continue;
+    const a = await api("owner/qrec?acct=" + r.acct, { method: "POST", headers: { "content-type": "text/plain; charset=utf-8" }, body: r.text });
+    if (!a || a.ok !== true) throw new Error("The server didn't take the Questicus recording.");
+    sent[r.acct] = r.sum; n++;
+    writeJson("qrec-sent.json", sent);
+  }
+  return n;
+}
 function writeGameFiles() {
   const wow = col.isWowPath(settings.wowPath) ? settings.wowPath : "";
   if (!wow || !testing.installed(wow)) return;
   const s = tS().server;
   if (!s || tS().role === "none") { testing.resultsLua(wow, { at: tS().resAt, me: { ok: false } }); return; }
-  testing.testsLua(wow, s.list, tS().listAt);
+  testing.testsLua(wow, (s.list || []).filter((t) => !t.closed), tS().listAt);      // (R-12: closed tests leave the game's list; the owner's server list keeps them)
   const mine = testing.readMine(wow);
   const got = {}, failed = {};
   const voided = s.voided || {};
@@ -1317,14 +1357,19 @@ ipcMain.handle("testing-send", async (_, id) => ownerCall(async () => {
   writeAtomic(file, next);
   return { sent: true, file: bugs.jobsFile(t.a) };
 }));
-ipcMain.handle("testing-void", async (_, w, id, rev, why) => ownerCall(async () => {
-  const body = why === null ? { w: String(w || ""), id: String(id || ""), rev: Number(rev), lift: true } : { w: String(w || ""), id: String(id || ""), rev: Number(rev), why: String(why || "").slice(0, 120) };
+// (audit 2026-12-26 #5) approve / void name the answer as it was on screen (rid and time): the server refuses one replaced since
+const seenAs = (x) => ({ id: String((x && x.id) || ""), rev: Number(x && x.rev), rid: String((x && x.rid) || ""), at: Math.floor(Number(x && x.at)) });
+ipcMain.handle("testing-void", async (_, w, id, rev, why, rid, at) => ownerCall(async () => {
+  const body = why === null ? { w: String(w || ""), id: String(id || ""), rev: Number(rev), lift: true }
+    : Object.assign({ w: String(w || ""), why: String(why || "").slice(0, 120) }, seenAs({ id, rev, rid, at }));
   await api("owner/void", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   await testingTick(true);
   return testingPublic();
 }));
-ipcMain.handle("testing-approve", async (_, w, id, rev) => ownerCall(async () => {
-  const body = id === null ? { w: String(w || ""), all: true } : { w: String(w || ""), id: String(id || ""), rev: Number(rev) };
+// items: the answers on screen; single: Approve (one), else Approve all of that tester
+ipcMain.handle("testing-approve", async (_, w, items, single) => ownerCall(async () => {
+  const list = (Array.isArray(items) ? items : []).slice(0, 500).map(seenAs);
+  const body = single === true ? Object.assign({ w: String(w || "") }, list[0] || {}) : { w: String(w || ""), all: true, items: list };
   await api("owner/approve", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   await testingTick(true);
   return testingPublic();

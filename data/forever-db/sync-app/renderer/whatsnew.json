@@ -1,5 +1,24 @@
 [
   {
+    "version": "1.0.39",
+    "date": "2026-12-26",
+    "lines": [
+      "Testers: closed tests leave your list, in the app and in Guinea Pig; answers you gave before stay, with their points.",
+      "Developer: Approve and Void act on the answer as you saw it - one changed since isn't approved without you looking again.",
+      "Test updates from the dev portal: a swap that fails halfway puts your addon back as it was, and \"Back to the release version\" keeps the newest CurseForge version.",
+      "Updates are only installed when their checksum is published.",
+      "Developer: your Questicus recordings are sent with your sync again."
+    ]
+  },
+  {
+    "version": "1.0.38",
+    "date": "2026-12-26",
+    "lines": [
+      "ForeverDB Sync now also runs on Linux: an AppImage beside the Windows installer. It finds the game in Wine, Lutris, Bottles and Steam prefixes and updates itself.",
+      "\"Game running\" no longer mistakes WowUp for the game."
+    ]
+  },
+  {
     "version": "1.0.37",
     "date": "2026-12-26",
     "lines": [

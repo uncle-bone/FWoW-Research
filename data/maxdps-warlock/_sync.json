@@ -1,0 +1,126 @@
+{
+ "branch": "master",
+ "file_count": 28,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 1135,
+   "sha256": "9f9299cdb5325fe7431effe81031571f3d87b8d3868da1a2fe04dda539b6e592"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 96,
+   "sha256": "d07e2a1184655e7f1816a18eb2412d003da81ae3bf1f43caebfffe8ebeef7722"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 1133,
+   "sha256": "1488eb6431015cdd4f121bf308a32675bc8b4493a967e278aefafdd0463ecec3"
+  },
+  "MaxDps_Warlock.toc": {
+   "bytes": 1499,
+   "sha256": "a2a1dc8512ed965e69e87aae7aa262c4d3a8984ceb5fbbbf1cae7e0f55ceb533"
+  },
+  "README.md": {
+   "bytes": 416,
+   "sha256": "b2f4841679d2f367e9e00e309d65fe8b18cf8a9f9ece826b671c5904dca7eee1"
+  },
+  "Specialization/Affliction.lua": {
+   "bytes": 3331,
+   "sha256": "4b87d2dd9c7f05a35948009b732415d207211e8f7aa87b798baf02ddbece1cb3"
+  },
+  "Specialization/Cata/Affliction.lua": {
+   "bytes": 15139,
+   "sha256": "50e125a7a8a114f4affc0f698b6aefaff61382667ab66fd19ea463962957c936"
+  },
+  "Specialization/Cata/Demonology.lua": {
+   "bytes": 19435,
+   "sha256": "fff08691926ab77a2c3ced2bce4673ac21db07457f8b2450e4bd8d3827db67d0"
+  },
+  "Specialization/Cata/Destruction.lua": {
+   "bytes": 11662,
+   "sha256": "77422fb5d6c2fefb4fd026e05377548f6203ea0fb01e9a3b833a0666cc8b69ad"
+  },
+  "Specialization/Classic/DPS.lua": {
+   "bytes": 6723,
+   "sha256": "8b5618fb74b944aa6623fb3cb4c3e1d59c5e4d65dcb86cee1fa83367ffb0cbc1"
+  },
+  "Specialization/Demonology.lua": {
+   "bytes": 2091,
+   "sha256": "e49ba80125669c0c71dd94c736306746f6bb7c3d18f17272d3072299a7538622"
+  },
+  "Specialization/Destruction.lua": {
+   "bytes": 3333,
+   "sha256": "6a6eb9e77a315b55691b4b0eeb1a0d2875658ce2d5872a80947a441328da1053"
+  },
+  "Specialization/Forever/Affliction.lua": {
+   "bytes": 6441,
+   "sha256": "c3581aca4306ef934ee8e395da5f326d9dd1a1737343f7519f661b8042d2cd94"
+  },
+  "Specialization/Forever/Demonology.lua": {
+   "bytes": 4461,
+   "sha256": "4493d99ae54282622e8d0732c6e053f2db48b23816cf1bc4476a1f32d6f85f6e"
+  },
+  "Specialization/Forever/Destruction.lua": {
+   "bytes": 4949,
+   "sha256": "250d86dc602f51f4c5d4fbf8c24f3e6b6814bc91d8c3d4d42a82af663611e52f"
+  },
+  "Specialization/Mop/Affliction.lua": {
+   "bytes": 13086,
+   "sha256": "daec226c5428b503c9eff7d86a26f9cc8264fdb2e083a3147971b710ed20a397"
+  },
+  "Specialization/Mop/Demonology.lua": {
+   "bytes": 14367,
+   "sha256": "9ac33c9ee73a9e91799d8a8d003be4a6d60e99f967a18df0d034e86d49691652"
+  },
+  "Specialization/Mop/Destruction.lua": {
+   "bytes": 10702,
+   "sha256": "4be07f45d7f814be176d97c7400faf058ced9ac1b7d3be45c92f9e43a23a3625"
+  },
+  "Specialization/TBC/Affliction.lua": {
+   "bytes": 6584,
+   "sha256": "0ef97b5d37027a3ecc86a663b05efd24e181e0ca8959ebc1c10c974dcccfc31c"
+  },
+  "Specialization/TBC/Demonology.lua": {
+   "bytes": 5436,
+   "sha256": "ddebbfe3bf88ab937e7f7195d901a9f8a8c2856f8bc45b610d3e8e4f7a73a719"
+  },
+  "Specialization/TBC/Destruction.lua": {
+   "bytes": 8143,
+   "sha256": "ae2e5d961acb5676b7a751a2e2c105a7b0d5ff0e1a6997208ccdf6771412d7ba"
+  },
+  "Specialization/TWW/Affliction.lua": {
+   "bytes": 53897,
+   "sha256": "2daaf4f1bd4f3bfc5d08e9a5704a3c370ee4aea1986c6e80ce72a34ec01c9a43"
+  },
+  "Specialization/TWW/Demonology.lua": {
+   "bytes": 46239,
+   "sha256": "8f2855cbfe13b6c328e114c57770fb4edbdcb0ce7eaf1df3f64ee7b47649071a"
+  },
+  "Specialization/TWW/Destruction.lua": {
+   "bytes": 59234,
+   "sha256": "62d3c2ad25c37b2d189e49f646d876f9bb07facdf331fbae08cb72c9ce9f0a90"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:27Z",
+ "source": "https://github.com/kaminaris/MaxDps-Warlock",
+ "total_bytes": 339822,
+ "upstream_commit": {
+  "date": "2026-12-16T19:05:23Z",
+  "message": "Update Forever Affliction",
+  "sha": "90b232a4a8121e0360afa9205e1f8c2a70952a3f"
+ }
+}

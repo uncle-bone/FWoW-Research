@@ -20,18 +20,20 @@ function newer(a, b) {            // is a newer than b
   for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
   return false;
 }
-// the newest installer in a releases list that is newer than `current`
-function pick(releases, current) {
+// the newest installer (Windows) / AppImage (Linux) in a releases list that is newer than `current`
+const ASSET = { win32: /^ForeverDB-Sync-Setup-[\d.]+\.exe$/, linux: /^ForeverDB-Sync-[\d.]+\.AppImage$/ };
+function pick(releases, current, platform = process.platform) {
+  const wanted = ASSET[platform] || ASSET.win32;
   let best = null;
   for (const r of Array.isArray(releases) ? releases : []) {
     const m = /^sync-app-v(\d+\.\d+\.\d+)$/.exec(r && r.tag_name);
     if (!m || r.draft || r.prerelease || !newer(m[1], current)) continue;
-    const asset = (r.assets || []).find((a) => /^ForeverDB-Sync-Setup-[\d.]+\.exe$/.test(a.name)
+    const asset = (r.assets || []).find((a) => wanted.test(a.name)
       && String(a.browser_download_url).startsWith(ASSET_PREFIX + m[1] + "/"));
-    if (!asset) continue;
+    // (audit 2026-12-26 #19) a file GitHub lists no SHA-256 for isn't ready yet: looked at again next time, never run unchecked
+    if (!asset || !/^sha256:[0-9a-f]{64}$/.test(asset.digest || "")) continue;
     if (!best || newer(m[1], best.version)) {
-      best = { version: m[1], url: asset.browser_download_url, name: asset.name, size: asset.size,
-        sha256: /^sha256:[0-9a-f]{64}$/.test(asset.digest || "") ? asset.digest.slice(7) : "" };
+      best = { version: m[1], url: asset.browser_download_url, name: asset.name, size: asset.size, sha256: asset.digest.slice(7) };
     }
   }
   return best;
@@ -80,7 +82,7 @@ async function download(update, dir, onProgress) {
   }
   const sum = hash.digest("hex");
   if (update.size && got !== update.size) { fs.rmSync(dest, { force: true }); throw new Error("The download was cut short."); }
-  if (update.sha256 && sum !== update.sha256) { fs.rmSync(dest, { force: true }); throw new Error("The download didn't match the published file - not installing it."); }
+  if (!update.sha256 || sum !== update.sha256) { fs.rmSync(dest, { force: true }); throw new Error("The download didn't match the published file - not installing it."); }
   return dest;
 }
 

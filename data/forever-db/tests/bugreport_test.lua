@@ -82,7 +82,7 @@ function ReloadUI() reloaded = true end
 -- load as the game does
 assert(loadfile(path))("ForeverDB_Collector", {})
 local B = ForeverDBBugReport
-check("global API", type(B) == "table" and type(B.Open) == "function" and B.version == 2)
+check("global API", type(B) == "table" and type(B.Open) == "function" and B.version == 3)
 check("slash commands /fdbbug and /bugreport", SLASH_FDBBUG1 == "/fdbbug" and SLASH_FDBBUG2 == "/bugreport" and type(SlashCmdList.FDBBUG) == "function")
 fire("ADDON_LOADED", "ForeverDB_Collector")
 check("saved variable made", type(ForeverDBBugs) == "table" and type(ForeverDBBugs.reports) == "table")
@@ -116,6 +116,43 @@ check("window sits on the top layer, above other addons' windows, and comes to t
 win.addonBtn.scripts.OnClick()
 check("addon picker list on the top layer too, above the window", ForeverDBBugReport.picker.strata == "TOOLTIP" and ForeverDBBugReport.picker.level > win.level and ForeverDBBugReport.picker.shown)
 ForeverDBBugReport.picker:Hide()
+-- "wrong data" (2026-12-26)
+check("data keys: links, words, short keys; nothing else", B.DataKey("c5288") == "c5288" and B.DataKey(" npc 5288 ") == "c5288" and B.DataKey("Item:159") == "i159"
+  and B.DataKey("|cffffffff|Hitem:159::::|h[Water]|h|r") == "i159" and B.DataKey("|Hquest:7:2|h[x]|h") == "q7" and B.DataKey("object 1731") == "o1731"
+  and B.DataKey("5288") == nil and B.DataKey("player 5") == nil and B.DataKey("npc 0") == nil and B.DataKey(nil) == nil)
+ForeverDB = { meta = { build = "2026-12-26" }, npc = { [5288] = { "Rabid Longtooth", nil, 8, 48, 0 } }, nfac = { [5288] = "AH" }, spw = { c5288 = { { 1, 10, 20, 30, 40 } } },
+  spm = {}, item = { [159] = { "Refreshing Spring Water", 1, 0, 5 } }, iprice = { [159] = { 25, 1, 5 } }, quest = { [7] = { "Kobold Camp Cleanup", 2, 1 } }, qg = { [7] = { "c197" } } }
+ForeverDBFull = { src = { _names = { [3] = "questie", [5] = "vmangos" }, npc = { [5288] = 40 } } }
+SlashCmdList.FDBBUG("data npc 5288")
+check("/bug data: the form with the entry, what ForeverDB says and where from", win.addonBtn.text == "ForeverDB" and win.titleBox.text == "Wrong data: Rabid Longtooth (NPC 5288)"
+  and win.textBox.text:find("ForeverDB says: level 8-48, both sides, 2 places", 1, true) and win.textBox.text:find("[c5288, data of 2026-12-26, from questie, vmangos]", 1, true))
+local form0 = win.textBox.text
+B:Submit()
+check("it isn't sent without what the game says", #ForeverDBBugs.reports == 0 and win.status.text:find("game shows"))
+win.textBox:SetText(win.textBox.text .. "\nplease fix")
+B:Submit()
+check("... also when only something else was added", #ForeverDBBugs.reports == 0)
+win.textBox:SetText((form0:gsub("The game says: ", "The game says:\nlevel 47-48, seen today")))
+B:Submit()
+check("filled in it is saved, with the entry in it", #ForeverDBBugs.reports == 1 and ForeverDBBugs.reports[1].addon == "ForeverDB" and ForeverDBBugs.reports[1].text:find("[c5288,", 1, true))
+ForeverDBBugs.reports = {}
+B:Data("i159", "|cffff000030 copper|r")
+check("an addon can say what it showed", win.textBox.text:find("ForeverDB says: 30 copper\n", 1, true))
+B:Data("i159")
+check("an item's price with its stack", win.textBox.text:find("costs 25 copper for 5", 1, true))
+B:Data("q99")
+check("an entry ForeverDB doesn't have", win.titleBox.text == "Wrong data: ? (Quest 99)" and win.textBox.text:find("ForeverDB says: nothing (not in the database)", 1, true))
+UnitGUID = function() return "Creature-0-1-2-3-5288-00AB" end
+win.dataBtn.scripts.OnClick()
+check("the button takes your target", win.titleBox.text == "Wrong data: Rabid Longtooth (NPC 5288)")
+UnitGUID, ForeverDBFull = nil, nil
+B:Data()
+check("no target: an empty form that says what to do", win.textBox.text:find("press Wrong data again", 1, true) and win.titleBox.text == "Wrong data:")
+SlashCmdList.FDBBUG("data the wolves in Feralas")
+check("free words are kept", win.titleBox.text == "Wrong data: the wolves in Feralas")
+ForeverDB = nil
+B:Open("questicus")
+check("a normal report has no template to fill in", not win.textBox.text:find("The game says", 1, true))
 win.titleBox:SetText("Arr")
 B:Submit()
 check("too short a title is refused", #ForeverDBBugs.reports == 0 and win.status.text:find("title"))

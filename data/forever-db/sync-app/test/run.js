@@ -68,9 +68,59 @@ const rel = (v, extra) => Object.assign({ tag_name: "sync-app-v" + v, assets: [{
   browser_download_url: up.ASSET_PREFIX + v + `/ForeverDB-Sync-Setup-${v}.exe`, digest: "sha256:" + "a".repeat(64) }] }, extra);
 const list = [{ tag_name: "latest", assets: [{ name: "forever.json.gz" }] }, rel("1.0.0"), rel("1.2.0"), rel("1.10.0"), rel("2.0.0", { prerelease: true }),
   { tag_name: "sync-app-v9.9.9", assets: [{ name: "ForeverDB-Sync-Setup-9.9.9.exe", browser_download_url: "https://example.com/evil.exe" }] }];
-check("updater: newest real release wins (1.10.0 over 1.2.0), others ignored", up.pick(list, "1.0.1").version === "1.10.0" && up.pick(list, "1.0.1").sha256.length === 64);
+check("updater: newest real release wins (1.10.0 over 1.2.0), others ignored", up.pick(list, "1.0.1", "win32").version === "1.10.0" && up.pick(list, "1.0.1", "win32").sha256.length === 64);
+{
+  const nod = [rel("1.4.0")]; delete nod[0].assets[0].digest;
+  check("updater: a file without a published SHA-256 isn't picked (not ready yet)", up.pick(nod, "1.0.0", "win32") === null);
+}
 check("updater: has the 30-second version check", typeof up.latestVersion === "function");
-check("updater: nothing when already newest", up.pick(list, "1.10.0") === null && up.newer("1.0.1", "1.0.0") && !up.newer("1.0.0", "1.0.0"));
+check("updater: nothing when already newest", up.pick(list, "1.10.0", "win32") === null && up.newer("1.0.1", "1.0.0") && !up.newer("1.0.0", "1.0.0"));
+
+// Linux (1.0.38)
+{
+  const lx = require("../lib/linux");
+  const both = [Object.assign(rel("1.2.0"), {}), rel("1.3.0")];
+  both[0].assets.push({ name: "ForeverDB-Sync-1.2.0.AppImage", browser_download_url: up.ASSET_PREFIX + "1.2.0/ForeverDB-Sync-1.2.0.AppImage", digest: "sha256:" + "b".repeat(64) });
+  check("updater: Linux takes the newest release that has an AppImage, Windows the installer", up.pick(both, "1.0.0", "linux").name === "ForeverDB-Sync-1.2.0.AppImage"
+    && up.pick(both, "1.0.0", "win32").name === "ForeverDB-Sync-Setup-1.3.0.exe" && up.pick(both, "1.2.0", "linux") === null);
+  check("the game's own .exe counts, WowUp and others don't", ["Wow.exe", "WowForever.exe", "C:\\x\\Wow-64.exe", "/home/a/World of Warcraft/_forever_/WowClassic.exe"].every(lx.isGame)
+    && !["WowUp.exe", "wowup-cf.exe", "notwow.exe", "wow.txt", "", undefined, "World of Warcraft Launcher.exe"].some(lx.isGame));
+}
+if (process.platform !== "win32") {
+  const lx = require("../lib/linux"), pr = require("../lib/presence");
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "fdb-lx-"));
+  const game = path.join(home, "Games/battlenet/drive_c/Program Files (x86)/World of Warcraft/_forever_");
+  for (const d of ["WTF", "Interface"]) fs.mkdirSync(path.join(game, d), { recursive: true });
+  fs.mkdirSync(path.join(home, ".steam/steam/steamapps/compatdata/123/pfx"), { recursive: true });
+  fs.mkdirSync(path.join(home, ".local/share/bottles/bottles/WoW"), { recursive: true });
+  const paths = lx.guessWowPaths(home);
+  check("Linux: the game is found in a Lutris prefix; Wine, Bottles and Steam prefixes are looked in", paths.find(col.isWowPath) === game
+    && paths.some((p) => p.includes(".wine/drive_c")) && paths.some((p) => p.includes("compatdata/123/pfx/drive_c")) && paths.some((p) => p.includes("bottles/WoW/drive_c")));
+  const proc = path.join(home, "proc");
+  const p = (id, cmd) => { fs.mkdirSync(path.join(proc, id), { recursive: true }); fs.writeFileSync(path.join(proc, id, "cmdline"), cmd); };
+  p("1", "/sbin/init\0"); p("20", "C:\\Games\\WowUp.exe\0");
+  const before = lx.gameRunning(proc);
+  p("30", "Z:\\Games\\_forever_\\WowForever.exe\0-launch\0"); fs.mkdirSync(path.join(proc, "31"));
+  check("Linux: the running game is seen by its command line", before === false && lx.gameRunning(proc) === true && lx.gameRunning(path.join(home, "none")) === false);
+  const env = {}, exe = path.join(home, 'My "apps"/100%/Sync.AppImage');
+  lx.autostart(true, exe, home, env);
+  const entry = fs.readFileSync(lx.autostartFile(home, env), "utf8");
+  check("Linux: start with the computer writes an autostart entry (hidden, quoted), off takes it away", entry.includes('Exec="' + home + '/My \\\\"apps\\\\"/100%%/Sync.AppImage" --hidden')
+    && lx.autostart(false, exe, home, env) === false && !fs.existsSync(lx.autostartFile(home, env)));
+  const fl = (argv, env) => lx.startFlags(argv, env).join(" ");
+  check("Linux: how this copy had to be started is kept for the next start", fl(["x", "--no-sandbox", "--hidden"], { APPIMAGE: "a", APPDIR: "/tmp/.mount_abc" }) === "--no-sandbox"
+    && fl(["x"], { APPIMAGE: "a", APPDIR: "/tmp/appimage_extracted_1" }) === "--appimage-extract-and-run" && fl(["x"], {}) === ""
+    && (lx.autostart(true, exe, home, env, ["--no-sandbox"]), /AppImage" --no-sandbox --hidden\n/.test(fs.readFileSync(lx.autostartFile(home, env), "utf8"))));
+  const cur = path.join(home, "Sync.AppImage"), dl = path.join(home, "new.bin");
+  fs.writeFileSync(cur, "old"); fs.writeFileSync(dl, "new");
+  lx.replaceAppImage(cur, dl);
+  let refused = "";
+  try { lx.replaceAppImage("", dl); } catch (e) { refused = e.message; }
+  check("Linux: the update takes the old AppImage's place, can be run, nothing left behind", fs.readFileSync(cur, "utf8") === "new" && (process.platform === "win32" || (fs.statSync(cur).mode & 0o111))
+    && !fs.existsSync(cur + ".new") && !fs.existsSync(dl) && /download the new AppImage/.test(refused));
+  check("presence still answers", typeof pr.gameRunning().then === "function");
+  fs.rmSync(home, { recursive: true, force: true });
+}
 
 // addon updater: installs a published version's folders from the repo (here: served from this checkout)
 const addon = require("../lib/addon");
@@ -169,6 +219,28 @@ const devTests = (async () => {
     && !devrepos.status(w)["foreverfraddons/Questicus"]);
   let bad = false; try { devrepos.install(w, "x/y", info, Buffer.from("not a zip at all, sorry")); } catch (e) { bad = true; }
   check("dev: a broken download changes nothing", bad && fs.readFileSync(path.join(ao, "Questicus", "Core.lua"), "utf8") === "-- release core");
+  // (audit 2026-12-26 #10) CurseForge updates the addon between two test builds: the newer release is the one kept
+  devrepos.install(w, "foreverfraddons/Questicus", info, zipBuf);                      // backup = release core
+  fs.rmSync(path.join(ao, "Questicus"), { recursive: true, force: true });             // CurseForge puts 2.0 in place (no marker)
+  fs.mkdirSync(path.join(ao, "Questicus"), { recursive: true });
+  fs.writeFileSync(path.join(ao, "Questicus", "Questicus.toc"), "## Version: 2.0\n");
+  fs.writeFileSync(path.join(ao, "Questicus", "Core.lua"), "-- release 2.0");
+  devrepos.install(w, "foreverfraddons/Questicus", Object.assign({}, info, { sha: "c".repeat(40) }), zipBuf);
+  devrepos.restore(w, "foreverfraddons/Questicus");
+  check("dev: back to release gives the newer release CurseForge put in (#10)", fs.readFileSync(path.join(ao, "Questicus", "Core.lua"), "utf8") === "-- release 2.0"
+    && !fs.readdirSync(path.join(w, "_ForeverDB-Sync-backups")).some((n) => /fdbsync/.test(n)));
+  // (#9) the last rename fails (Windows holds a file): everything back as it was, nothing missing
+  const rn = fs.renameSync;
+  fs.renameSync = (a2, b2) => { if (String(a2).endsWith(".fdbsync-new") && path.basename(b2) === "Questicus") { const e = new Error("busy"); e.code = "EPERM"; throw e; } return rn(a2, b2); };
+  let failed9 = false;
+  try { devrepos.install(w, "foreverfraddons/Questicus", info, zipBuf); } catch (e) { failed9 = true; } finally { fs.renameSync = rn; }
+  check("dev: a swap that fails puts the release back in AddOns (#9)", failed9 && fs.readFileSync(path.join(ao, "Questicus", "Core.lua"), "utf8") === "-- release 2.0"
+    && !fs.existsSync(path.join(w, "_ForeverDB-Sync-backups", "Questicus")) && !fs.existsSync(path.join(ao, "Questicus_deDE")) && fs.readdirSync(ao).sort().join() === "Questicus", fs.readdirSync(ao));
+  fs.renameSync = (a2, b2) => { if (String(a2).endsWith(".fdbsync-new") && path.basename(b2) === "Questicus_deDE") { const e = new Error("busy"); e.code = "EBUSY"; throw e; } return rn(a2, b2); };
+  failed9 = false;
+  try { devrepos.install(w, "foreverfraddons/Questicus", info, zipBuf); } catch (e) { failed9 = true; } finally { fs.renameSync = rn; }
+  check("dev: the second folder fails: the first one swapped is undone too (#9)", failed9 && fs.readFileSync(path.join(ao, "Questicus", "Core.lua"), "utf8") === "-- release 2.0"
+    && fs.readdirSync(ao).sort().join() === "Questicus" && !fs.existsSync(path.join(w, "_ForeverDB-Sync-backups", "Questicus")), fs.readdirSync(ao));
 })();
 
 
@@ -610,3 +682,15 @@ const auditTests = (async () => {
   check("sort", z.rows.length === 3 && z.rows[0].name.localeCompare(z.rows[2].name) >= 0);
   console.log(fails ? fails + " FAILED" : "ALL OK"); process.exit(fails ? 1 : 0);
 })();
+
+// the owner's Questicus recordings (R-11): one block per account, named as sync-recordings.ps1 named it, without "recent"
+{
+  const qr = require("../lib/qrec");
+  const w = path.join(tmp, "wowq"), sv = path.join(w, "WTF", "Account", "MYACCOUNT", "SavedVariables");
+  fs.mkdirSync(sv, { recursive: true });
+  fs.writeFileSync(path.join(sv, "Questicus.lua"), "QuesticusDB = {\r\n\t[\"secret\"] = 1,\r\n}\r\nQuesticusCollect = {\r\n\t[\"recent\"] = {\r\n\t\t[\"a\"] = 1,\r\n\t},\r\n\t[\"walls\"] = {\r\n\t},\r\n}\r\n");
+  const got = qr.read(w);
+  const want = require("crypto").createHash("sha256").update("MYACCOUNT", "utf8").digest("hex").slice(0, 12);
+  check("qrec: one block per account, the PC script's account hash, no settings, no recent list", got.length === 1 && got[0].acct === want
+    && got[0].text.startsWith("QuesticusCollect = {") && !got[0].text.includes("secret") && !got[0].text.includes("recent") && got[0].text.includes("walls"), got);
+}

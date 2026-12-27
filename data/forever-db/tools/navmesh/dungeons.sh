@@ -6,6 +6,7 @@ while read id fid name; do
   [ -f dg/C$id/done ] && continue
   left=$(( $1 - (SECONDS - T0) )); [ $left -lt 8 ] && break
   r=$(MAPF=$fid OUT=$PWD/dg/C$id python3 batch.py "$W" $id $left 2>&1 | tail -4)      # W = the game's folder
-  if echo "$r" | grep -q "left 0 of"; then touch dg/C$id/done; else echo "$id: $(echo "$r" | tail -1 | cut -c1-120)"; fi
+  echo "$r" | grep -E "FLOORS LEFT OUT|TILES THAT FAILED" | sed "s/^/$id: /"
+  if echo "$r" | grep -q "left 0 of" && ! echo "$r" | grep -q "TILES THAT FAILED"; then touch dg/C$id/done; else echo "$id: $(echo "$r" | tail -1 | cut -c1-120)"; fi
 done < dungeons.txt
 echo "$(ls dg/C*/done | wc -l) done"

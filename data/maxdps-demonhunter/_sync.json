@@ -1,0 +1,70 @@
+{
+ "branch": "master",
+ "file_count": 14,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 554,
+   "sha256": "2b56082826b7cf58f8dfeb56c4e875425feef2d58c62263028c4cef4f2bada1e"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 100,
+   "sha256": "a9a07402373e3290269bac23c00955cb209287d1193aebe9762a0caff17ae2ca"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 800,
+   "sha256": "7e76733e7cb9acfa190bc3dfdc5bf443b287d0e9ad684adaab06794f8189fc8b"
+  },
+  "MaxDps_DemonHunter.toc": {
+   "bytes": 580,
+   "sha256": "4a8c4b9d2114bc947e340c3a7fbb95dfe0dcf39fe3640b545fc13a535201d175"
+  },
+  "README.md": {
+   "bytes": 421,
+   "sha256": "2bcfca8a24102410e61d745a07a2eeb79d6ce13867954083b86a71354842b64a"
+  },
+  "Specialization/Devourer.lua": {
+   "bytes": 2820,
+   "sha256": "8dbe5d1202c2530e875849b5390ad5cc990bd899788a8fb6e4b70001cc8ea5f5"
+  },
+  "Specialization/Havoc.lua": {
+   "bytes": 3333,
+   "sha256": "36dadb2bb438ea8a94adb69a5bb80624f8a599b58c0780ba43754179a101a9e2"
+  },
+  "Specialization/TWW/Havoc.lua": {
+   "bytes": 131829,
+   "sha256": "994edfdab4cfa455476042609c5c29a5a4677da9f9f0bb1c49d92e4c228c6323"
+  },
+  "Specialization/TWW/Vengeance.lua": {
+   "bytes": 53163,
+   "sha256": "00a12c99a3ea332b70cf70e81d90bac821a53e425b8e96837b6e8de3ae363d46"
+  },
+  "Specialization/Vengeance.lua": {
+   "bytes": 3341,
+   "sha256": "eee1e3fd290bad5f760bd2c291134e7b52f51f716501a7d709783fb8899a1363"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:31Z",
+ "source": "https://github.com/kaminaris/MaxDps-DemonHunter",
+ "total_bytes": 237231,
+ "upstream_commit": {
+  "date": "2026-11-04T06:10:59Z",
+  "message": "Update TOC",
+  "sha": "f518b68ead055f977d210fafee9ee5b1554559d4"
+ }
+}

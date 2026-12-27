@@ -34,37 +34,3 @@ def chunks(data):
         i += 8 + n
 TILE = 1600.0 / 3.0          # yards per ADT tile
 CHUNK = TILE / 16.0          # yards per MCNK chunk
-def maid(wdt):
-    for tag, body in chunks(wdt):
-        if tag == "MAID":
-            out = {}
-            for i in range(4096):
-                root = struct.unpack_from("<I", body, i * 32)[0]
-                if root: out[(i % 64, i // 64)] = root     # (x, y) of map_x_y
-            return out
-    return {}
-def adt(data):
-    """-> list of chunks: { 'x': north world X, 'y': world Y, 'z': base, 'h': 145 heights, 'holes': int, 'water': (min,max) or None }"""
-    out, mh2o = [], None
-    for tag, body in chunks(data):
-        if tag == "MCNK":
-            ix, iy = struct.unpack_from("<II", body, 4)
-            holes = struct.unpack_from("<I", body, 0x3C)[0]
-            px, py, pz = struct.unpack_from("<fff", body, 0x68)
-            h = None
-            for t2, b2 in chunks(body[128:]):
-                if t2 == "MCVT": h = struct.unpack_from("<145f", b2, 0)
-            out.append({ "ix": ix, "iy": iy, "x": px, "y": py, "z": pz, "h": h, "holes": holes, "water": None })
-        elif tag == "MH2O":
-            mh2o = body
-    if mh2o and len(out) == 256:
-        for c in range(256):
-            off_inst, layers, off_attr = struct.unpack_from("<III", mh2o, c * 12)
-            if layers and off_inst:
-                lo, hi = 1e9, -1e9
-                for l in range(layers):
-                    o = off_inst + l * 24
-                    ltype, lvlformat, minh, maxh = struct.unpack_from("<HHff", mh2o, o)
-                    lo, hi = min(lo, minh), max(hi, maxh)
-                out[c]["water"] = (lo, hi)
-    return out

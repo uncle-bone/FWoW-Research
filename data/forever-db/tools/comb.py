@@ -1,20 +1,22 @@
-"""Weekly checkup / cleanup of the data that comes in from other players (DBCollector and in-game relays).
+"""Checkup / cleanup of the data that comes in from other players (DBCollector and in-game relays).
 
   python tools/comb.py --incoming incoming --db forever.json.gz --fixes fixes.json --out combed --report COMB.md
 
 How it fits in (user, 2026-12-06): nothing DBCollector sends goes into a release before it has been combed.
   - build.py keeps every DBCollectorData recording and every relayed sender in incoming/ (never in recorded/)
     and leaves them out of the database.
-  - Once a week this tool checks everything in incoming/ against the published database and writes what
+  - Every 30 minutes (comb.yml) this tool checks everything in incoming/ against the published database and writes what
     survived to combed/. Only combed/ goes into the build.
-  - incoming/ is never edited, so nothing is lost: an entry that's held this week is checked again next week
+  - incoming/ is never edited, so nothing is lost: an entry that's held is checked again every time
     (with everything that came in since), and a wrongly removed entry comes back once fixes.json says so.
 
 Three outcomes per entry:
   ok       goes to combed/ (and from there into the next release)
-  held     looks unusual - waits until CONFIRM different senders report the same thing (or a trusted sender)
+  held     looks unusual - waits until CONFIRM different senders report the same thing (or a trusted sender). A copy
+           another player carried (relay) never confirms anything: whoever carries it could have written it. Another
+           name for something the database knows is only taken from a trusted sender, whoever confirms it
   removed  impossible / fake (bad numbers, links or spam in names, never-in-game items, out-of-map spots ...)
-A sender with JUNK_MIN or more removed entries making up JUNK_SHARE of everything it sent is blocked whole.
+A sender with JUNK_MIN or more removed entries making up JUNK_SHARE of everything it sent is blocked whole (never a trusted one), and it confirms nothing.
 fixes.json: "combtrust" = senders whose held entries pass (the user's own accounts), "combblock" = senders
 always blocked. A sender is the account hash of a dbc-<hash>-e<n> file, or the relay hash of a relayed player.
 """
@@ -25,6 +27,7 @@ CONFIRM = 2            # different senders that must report an unusual entry bef
 JUNK_MIN = 10          # removed entries before a sender can be blocked whole ...
 JUNK_SHARE = 0.3       # ... when they're at least this share of what it sent
 MAX_ID = 9999999
+FOREIGN = re.compile(r"[\u0370-\u1fff\u2e80-\ud7ff\uf900-\uffef]")
 MAX_LEVEL = 63
 MAX_KILLS = 50000      # corpses in one recording
 LOOTW_WEEKS = 5        # (v8) weekly loot tallies kept (the collector keeps 5)
@@ -35,6 +38,8 @@ MAX_GOLD_AVG = 500000  # 50 gold per kill
 PRICE_GAP = 100       # vendor price this many times above / below the item's own price is unusual
 ILVL_GAP = 15          # item level this far above the creature's level is unusual for a drop
 SPOT_MAX = 400
+HZ_N = 20              # one player's word for a standing spot counts at most this many times
+LEVEL_GAP = 3          # a level this far outside what the database has for a creature is unusual
 HZ_FAR = 60            # yd: a player standing this far from every known spawn of what they talked to is unusual
 DG_INST, DG_ROOMS, DG_KEYS, DG_GO = 200, 120, 200, 400   # dungeon rooms (nav.dg): instances, rooms, landmarks a room, joins
 TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de",
@@ -42,6 +47,8 @@ TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "
           "drun", "kxp",                                                                          # dungeon runs, XP per kill
           "gift",                                                                                 # gossip hand-overs (v7)
           "lootw",                                                                                # weekly loot tallies (v8)
+          "lootq",                                                                                # quest items: only corpses looted while needed
+          "corpse",                                                                               # own kills, how many corpses were empty
           "hz",                                                                                   # where players stood to interact (EverArrow r62)
           "dg",                                                                                   # dungeon rooms: landmarks, doors, joins (EverArrow r83)
           "froute",                                                                               # farming loops set by hand (EyeKneed r70)
@@ -55,7 +62,7 @@ RELAY_Q = ("resp", "nspawn", "zcross", "osummon")       # Questicus relays
 
 TEST_NPC = re.compile(r"(^World .*Trainer$)|\[(UNUSED|PH)\]|\bUNUSED\b|Placeholder|\btest\b|\bDEBUG\b|\bDebug\b"
                       r"|Only GM can see it|\bDNT\b", re.I)
-SPAM = re.compile(r"https?:|www\.|\.(com|net|org|gg|io|ru|cn|xyz)\b|discord|twitch\.tv|\|[cHTKrA]|[<>{}\\]|"
+SPAM = re.compile(r"https?:|www\.|\.(com|net|org|gg|io|ru|cn|xyz)\b|\bdiscord\b|twitch\.tv|\|[cHTKrA]|[<>{}\\]|"
                   r"\b(gold|wts|wtb|buy|sell|cheap|boost)\b.*\b(gold|www|com|site|cheap|fast)\b", re.I)
 
 
@@ -63,6 +70,13 @@ def load_db(path):
     op = gzip.open if path.endswith(".gz") else open
     with op(path, "rt", encoding="utf-8") as f:
         return json.load(f)
+
+
+def forever_client(data):
+    """was it recorded on a WoW Forever client (1.60 and up)? The collector writes the game's version with every upload; one
+    player's word is enough for a new drop, vendor or name - but only from the right game (Jeffrey, 2026-12-26)"""
+    b = data.get("build") if isinstance(data, dict) else None
+    return isinstance(b, str) and re.match(r"1\.[6-9]\d(\.|-|$)", b) is not None
 
 
 def as_dict(v):
@@ -150,6 +164,23 @@ def good_text(s, n=80):
     return isinstance(s, str) and 0 < len(s.strip()) <= n and not any(ord(c) < 32 for c in s) and not SPAM.search(s)
 
 
+def shown(v):
+    """a text a player sent, for the public report: only the plain ones. Colour codes, links and control characters
+    are left out - a tooltip addon's coloured line has a character's name in it (audit 2026-12-26)"""
+    return repr(v) if v is None or num(v) or good_text(v, 120) else "(not shown)"
+
+
+def upload_ids(files):
+    """collectors that upload themselves: the id in the file, when it is the one the file was sent under"""
+    out = set()
+    for name, var, d in files:
+        i = str(d.get("id") or "") if var == "DBCollectorData" and isinstance(d, dict) else ""
+        m = re.match(r"dbc-[uv][0-9a-f]{12,20}x([0-9a-z]+)-e\d+", os.path.basename(str(name)))
+        if i and (not m or i.startswith(m.group(1))):
+            out.add(i)
+    return out
+
+
 def sender_of(name):
     """file stem -> sender: relay hash, else the account hash of dbc-<hash>-e<n> / rec-<hash> / qrec-<hash>.
     A sync-app upload dbc-u<user>x<collector>-e<n> is its user: one person is one sender, however many
@@ -165,6 +196,9 @@ def sender_of(name):
 
 
 class Comb:
+    foreign = False
+    db, _names, _codes, _qitems, blocked, vote_pass, trust = {}, None, None, None, frozenset(), True, frozenset()
+
     def __init__(self, db, fixes):
         self.db = db
         self.trust = set(map(str, fixes.get("combtrust") or []))
@@ -176,6 +210,7 @@ class Comb:
         self.maps, self.found = None, defaultdict(set)      # nspawn: map rows; (npc, continent) -> {(x, y, sender)}
         self.inc_items, self.inc_npcs = set(), set()
         self.log = []                     # (outcome, sender, table, key, reason)
+        self.blocked, self.vote_pass, self._names, self._codes, self._qitems = set(), True, None, None, None
 
     def trusted(self, s):
         """a combtrust entry is a sender id or the start of one (a sync-app user "u<user hash>" covers every
@@ -204,17 +239,37 @@ class Comb:
     def unusual(self, t, k, sig, sender):
         """an entry that needs CONFIRM senders; returns True while it's still waiting"""
         key = (t, str(k), json.dumps(sig, sort_keys=True))
-        self.votes[key].add(sender)
+        if sender not in self.blocked:
+            self.votes[key].add(sender)
         return key
 
     def ok_vote(self, key, sender):
-        """trusted, or CONFIRM different senders. Relayed copies count as one sender between them: one upload can
-        carry any number of made-up relay ids (audit 2026-12-13)."""
-        if self.trusted(sender):
-            return True
-        v = self.votes[key]
-        direct = {x for x in v if not x.startswith("relay-")}
-        return len(direct) + (1 if len(v) > len(direct) else 0) >= CONFIRM
+        """trusted, or CONFIRM different senders that uploaded it themselves. A relayed copy confirms nothing: an upload
+        can carry any made-up relay, so one player could agree with himself (audit 2026-12-26)."""
+        return self.trusted(sender) or sum(1 for x in self.votes[key] if not x.startswith("relay-")) >= CONFIRM
+
+    def known_text(self, s):
+        """a name the game itself has, in any language (NPCs, objects, areas, dungeon maps)"""
+        if self._names is None:
+            from features import known_names
+            self._names = set(known_names(self.db))
+            for lc in [self.db] + list((self.db.get("loc") or {}).values()):
+                for t in ("map", "uimap", "umap"):
+                    for n in as_dict((lc or {}).get(t)).values():
+                        n = n[0] if isinstance(n, list) and n else n
+                        if isinstance(n, str):
+                            self._names.add(n)
+            self._names |= {e.get("n") for e in as_dict(self.db.get("dstat")).values() if isinstance(e, dict)}
+        return isinstance(s, str) and s in self._names
+
+    def dg_known(self, k):
+        """an "n:<name>" / "n:#<number>" dungeon landmark -> with the name the game has, None when it has none (R-23)"""
+        from features import dg_name, name_codes
+        self.known_text("")
+        if self._codes is None:
+            self._codes = name_codes({n for n in self._names if isinstance(n, str)}) if k[2:3] == "#" else None
+        k = dg_name(k, self._codes or {})
+        return k if k and self.known_text(k[2:]) else None
 
     def ok_rename(self, key, sender):
         """a name / title that differs from the database's: only the owner's own recordings change it. Others'
@@ -223,18 +278,23 @@ class Comb:
 
     def run(self, files):
         """files: [(name, var, data)] -> {name: combed data}, per-sender stats"""
+        # (a relayed copy has no version of its own: guild chat only reaches players in the same game)
+        other_game = {n for n, v, d in files if v == "DBCollectorData" and not sender_of(n).startswith("relay-") and not forever_client(d)}
+        wrong = [f for f in files if f[0] in other_game]
+        files = [f for f in files if f[0] not in other_game]
         for _, _, data in files:
             self.inc_items |= {str(k) for k in as_dict(data.get("item"))}
             self.inc_npcs |= {str(k) for k in as_dict(data.get("npc"))}
         # a collector's relayed copy (dbc-relay-<id>) is left out when that collector's own upload is here: the
         # same findings would count twice (audit 2026-12-13)
-        own = {str(d.get("id")) for n, v, d in files if v == "DBCollectorData" and isinstance(d, dict) and d.get("id")}
+        own = upload_ids(files)
         dup = {n for n, v, d in files if re.match(r"dbc-relay-(\w+)", os.path.basename(n))
                and re.match(r"dbc-relay-(\w+)", os.path.basename(n)).group(1) in own}
         files = [f for f in files if f[0] not in dup]
         out, stats = {}, defaultdict(lambda: {"ok": 0, "held": 0, "removed": 0})
         for n in dup:
             out[n] = None
+        self.blocked = set(self.block)
         for vote_pass in (True, False):
             self.log = []
             stats.clear()
@@ -242,12 +302,21 @@ class Comb:
                 s = sender_of(name)
                 self.vote_pass = vote_pass
                 out[name] = self.file(name, var, data, s, stats[s])
-        # blocked senders: everything they sent goes, and their held / removed lines say why
-        blocked = set()
-        for s, st in stats.items():
-            total = st["ok"] + st["held"] + st["removed"]
-            if s in self.block or (st["removed"] >= JUNK_MIN and st["removed"] >= JUNK_SHARE * total):
-                blocked.add(s)
+            # blocked senders: everything they sent goes, and their held / removed lines say why. Known before the second
+            # pass decides, so nothing passes on their word
+            for s, st in stats.items():
+                if not self.trusted(s) and st["removed"] >= JUNK_MIN and st["removed"] >= JUNK_SHARE * sum(st.values()):
+                    self.blocked.add(s)
+            for v in self.votes.values():
+                v -= self.blocked
+            for f in self.found.values():
+                f -= {p for p in f if p[2] in self.blocked}
+        for name, _, data in wrong:
+            s = sender_of(name)
+            b = data.get("build") if isinstance(data, dict) else None
+            self.note("held", s, "build", b[:20] if isinstance(b, str) else "?", "not recorded on a WoW Forever client (1.60 and up)", stats[s])
+            out[name] = None
+        blocked = {s for s in stats if s in self.blocked}
         for name in list(out):
             if sender_of(name) in blocked:
                 out[name] = None
@@ -260,6 +329,7 @@ class Comb:
 
     def file(self, name, var, data, s, st):
         keep = {}
+        self.foreign = isinstance(data.get("loc"), str) and not data["loc"].startswith("en")
         relay_q = var == "QuesticusCollect"
         for t, v in data.items():
             if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink", "ahseen", "runCur", "cleared", "peers",
@@ -267,12 +337,19 @@ class Comb:
                 continue
             if t in ("ah", "ahsold", "ahscan"):         # auction house: checked and archived by tools/economy.py
                 continue
+            if t == "loc":
+                if isinstance(v, str) and re.fullmatch(r"[a-z]{2}[A-Z]{2}", v):
+                    keep[t] = v
+                continue
             if t in ("v", "id", "epoch", "saved", "build", "t", "on", "asked", "hub"):
                 keep[t] = v
                 continue
             if relay_q:
                 if t in RELAY_Q:
-                    keep[t] = self.relay_table(t, v, s, st)
+                    try:
+                        keep[t] = self.relay_table(t, v, s, st)
+                    except Exception as e:
+                        self.note("removed", s, t, "*", "couldn't be checked (%s)" % type(e).__name__, st)
                 continue
             fn = getattr(self, "t_" + t, None)
             if t not in TABLES or fn is None:
@@ -337,7 +414,7 @@ class Comb:
                 n = e.get("n") if num(e.get("n")) else 1
                 if not (num(i) and 0 <= i < 100000 and num(x) and num(y) and num(z) and abs(x) < 40000 and abs(y) < 40000
                         and -3000 < z < 3000 and 1 <= n <= 100000):
-                    self.note("removed", s, "hz", k, "impossible spot %r" % ({a: e.get(a) for a in "ixyz"},), st)
+                    self.note("removed", s, "hz", k, "impossible spot", st)
                     continue
                 spots = [r for r in as_list(spw.get(k)) if isinstance(r, list) and len(r) >= 3 and r[0] == int(i)]
                 if spots:
@@ -348,6 +425,7 @@ class Comb:
                         if not self.ok_vote(vk, s):
                             self.note("held", s, "hz", k, "stood %d yd from every known spawn (needs %d players)" % (HZ_FAR, CONFIRM), st)
                             continue
+                n = n if self.trusted(s) else min(n, HZ_N)
                 row = {"i": int(i), "x": round(float(x), 1), "y": round(float(y), 1), "z": round(float(z), 1), "n": int(n)}
                 for a, ok in (("s", lambda v: v in ("floor", "lift")), ("m", lambda v: num(v) and 0 < v < 100000),
                               ("ind", lambda v: v is True), ("t", num)):
@@ -447,8 +525,9 @@ class Comb:
                             if isinstance(r, list) and r and r[0] == int(i) for j in range(1, len(r) - 2, 3))
                 if not known and not self.trusted(s):
                     found = self.found[(str(k), int(i))]
-                    found.add((x, y, s))
-                    if len({p[2] for p in found if (p[0] - x) ** 2 + (p[1] - y) ** 2 <= 900}) < CONFIRM:
+                    if s not in self.blocked:
+                        found.add((x, y, s))
+                    if len({p[2] for p in found if not p[2].startswith("relay-") and (p[0] - x) ** 2 + (p[1] - y) ** 2 <= 900}) < CONFIRM:
                         self.note("held", s, "nspawn", k, "stood %d yd from every known spawn (needs %d players)" % (HZ_FAR, CONFIRM), st)
                         continue
                 row = {"i": int(i), "x": int(round(x)), "y": int(round(y))}
@@ -486,7 +565,8 @@ class Comb:
     def t_dg(self, tbl, s, st):
         """dungeon rooms (EverArrow r83, R-7): {"<instance map id>": {at = {[room] = {[landmark] = n}}, go = {["A>B"] = n},
         door = {[room] = n}}} - from anyone, checked: a real map id, room names the game could show (1-64 characters,
-        no control characters or "|" escapes), landmark keys c<npc> / o<object> / n:<name> / q:<objective>, counts
+        no control characters or "|" escapes), landmark keys c<npc> / o<object> / n:<name> (only a name the game
+        has: a quest shared inside brought players' names, R-23) / q:<objective>, counts
         1-100000, at most DG_INST instances, DG_ROOMS rooms, DG_KEYS landmarks a room, DG_GO joins. What ships is
         decided by the build (2+ players, or 3+ times when every text in it is a name the game has)."""
         out = {}
@@ -495,7 +575,7 @@ class Comb:
                 self.note("removed", s, "dg", inst, "not a map id", st)
                 continue
             e = as_dict(e)
-            row, bad = {}, 0
+            row, bad, others = {}, 0, 0
             at = {}
             for room, keys in list(as_dict(e.get("at")).items())[:DG_ROOMS]:
                 if not dg_text(room):
@@ -503,7 +583,13 @@ class Comb:
                     continue
                 ks = {}
                 for k, n in list(as_dict(keys).items())[:DG_KEYS]:
-                    if dg_key(k) and dg_n(n):
+                    if str(k)[:2] == "n:" and dg_n(n) and (str(k)[2:3] == "#" or dg_key(k)):
+                        k = self.dg_known(str(k))
+                        if not k:
+                            others += 1
+                            continue
+                        ks[k] = max(ks.get(k, 0), int(n))
+                    elif dg_key(k) and dg_n(n):
                         ks[str(k)] = int(n)
                     else:
                         bad += 1
@@ -527,6 +613,8 @@ class Comb:
                     row[t] = v
             if bad:
                 self.note("removed", s, "dg", inst, "%d entries that aren't room names / landmarks / counts" % bad, st)
+            if others:                 # (no junk of the sender's; the names themselves are never written down)
+                self.note("held", s, "dg", inst, "%d names the game doesn't have (may be players)" % others, st)
             if row:
                 out[str(int(inst))] = row
                 self.note("ok", s, "dg", inst, "", st)
@@ -534,15 +622,30 @@ class Comb:
 
     def t_resp(self, tbl, s, st):
         """respawn times {"c123" / "o456": {s = sum of seconds, n = measurements, t}} - from anyone: 10-3600 s on
-        average; a stranger's needs 3+ measurements, or to be within 50% of the database's, or a second player"""
+        average; a stranger's needs 3+ measurements, or to be within 50% of the database's, or a second player.
+        lo = still gone after, hi = back by then (both 0-3600 s): kept beside a timing that fits them; on their own
+        (n = 0) they're no junk, but wait for a second player who has them for the same creature"""
         out = {}
         known = self.db.get("resp") or {}
         for k, e in tbl.items():
             e = as_dict(e)
             n, tot = e.get("n"), e.get("s")
+            lo, hi = (int(v) if num(v) and 0 < v <= 3600 else None for v in (e.get("lo"), e.get("hi")))
+            k = str(k).replace(":", "")
+            if re.fullmatch(r"[co]\d+", k) and n == 0 and not isinstance(n, bool):
+                if lo and hi and lo >= hi:
+                    lo = hi = None                        # (back before it was still gone: two different ones)
+                if lo or hi:
+                    vk = self.unusual("resp", k, "seen", s)
+                    if not self.ok_vote(vk, s):
+                        self.note("held", s, "resp", k, "only seen gone / back, not timed (needs %d players)" % CONFIRM, st)
+                        continue
+                    out[k] = dict({"s": 0.0, "n": 0}, **{a: v for a, v in (("lo", lo), ("hi", hi)) if v})
+                    self.note("ok", s, "resp", k, "", st)
+                continue
             if not re.fullmatch(r"[co]\d+", str(k)) or not num(n) or not num(tot) or not 1 <= n <= 1000 \
                     or not 10 <= tot / n <= 3600:
-                self.note("removed", s, "resp", k, "impossible respawn %r" % (e,), st)
+                self.note("removed", s, "resp", k, "impossible respawn", st)
                 continue
             avg = tot / n
             ref = known.get(str(k))
@@ -552,6 +655,10 @@ class Comb:
                     self.note("held", s, "resp", k, "%d s from %d timing(s) (needs 3, or %d players)" % (avg, n, CONFIRM), st)
                     continue
             out[str(k)] = {"s": float(tot), "n": int(n)}
+            if lo and lo <= avg * 2.5:
+                out[str(k)]["lo"] = lo
+            if hi and hi >= avg:
+                out[str(k)]["hi"] = hi
             self.note("ok", s, "resp", k, "", st)
         return out
 
@@ -576,20 +683,23 @@ class Comb:
 
     def t_ftime(self, tbl, s, st):
         """flight times {"from>to": {s, at}} - from anyone: 5-1800 s; a stranger's time must be within 25% of what
-        the database has for the trip (ftime / ftimeEst) or be confirmed by a second player within 10%"""
+        the database has for the trip (ftime / ftimeEst) or be confirmed by a second player within 10% (unless the
+        database's is a timed one)"""
         out = {}
+        sure = self.db.get("ftime") or {}
         known = dict(self.db.get("ftimeEst") or {})
-        known.update(self.db.get("ftime") or {})
+        known.update(sure)
         for k, e in tbl.items():
             e = as_dict(e)
             sec = e.get("s")
             if not re.fullmatch(r"\d+>\d+", str(k)) or not num(sec) or not 5 <= sec <= 1800:
-                self.note("removed", s, "ftime", k, "impossible flight time %r" % (sec,), st)
+                self.note("removed", s, "ftime", k, "impossible flight time", st)
                 continue
             ref = known.get(str(k))
             if not self.trusted(s):
                 if ref:
-                    if abs(sec - ref) > 0.25 * ref:
+                    vk = self.unusual("ftime", k, int(round(sec / 10.0)), s)
+                    if abs(sec - ref) > 0.25 * ref and (str(k) in sure or not self.ok_vote(vk, s)):    # (an estimate gives way)
                         self.note("held", s, "ftime", k, "%d s, the database says %d s" % (sec, ref), st)
                         continue
                 else:
@@ -627,7 +737,7 @@ class Comb:
             src = good_key(k) if not skin else (("c", good_id(k)) if good_id(k) else None)
             n = e.get("n")
             if not src or not num(n) or not 0 < n <= MAX_KILLS:
-                self.note("removed", s, what, k, "bad creature/object or corpse count %r" % (n,), st)
+                self.note("removed", s, what, k, "bad creature/object or corpse count", st)
                 continue
             lvl = self.npc_level(src[1], self.files) if src[0] == "c" and not skin else None
             have = {str(p[0]) for p in (self.dbrow("drop", src[1]) or []) if isinstance(p, list)} if src[0] == "c" else set()
@@ -635,7 +745,7 @@ class Comb:
             for it, c in as_dict(e.get("i")).items():
                 iid = good_id(it)
                 if not iid or not num(c) or not 0 < c <= n * MAX_PER_CORPSE:
-                    self.note("removed", s, what, "%s/%s" % (k, it), "bad item or count %r of %r corpses" % (c, n), st)
+                    self.note("removed", s, what, "%s/%s" % (k, it), "bad item or count", st)
                     continue
                 if "i%d" % iid in self.nyi:
                     self.note("removed", s, what, "%s/%s" % (k, it), "item was never in the game", st)
@@ -655,8 +765,50 @@ class Comb:
                         continue
                 items[str(iid)] = int(c)
                 self.note("ok", s, what, k, "", st)
-            out[str(k)] = {"n": int(n), "i": items}
+            out["%s:%d" % src if not skin else str(src[1])] = {"n": int(n), "i": items}
         return out
+
+    def t_lootq(self, tbl, s, st):
+        """{key: {item: {n, c}}}: corpses / objects looted while the quest item was needed, and how many had it. Only items a
+        quest asks for; one the database's quests don't list is left out quietly"""
+        if self._qitems is None:
+            self._qitems = {str(i) for x in as_dict(self.db.get("qx")).values() if isinstance(x, list) and len(x) > 9
+                            for i in as_list(x[9])}
+        out = {}
+        for k, items in tbl.items():
+            src = good_key(k)
+            if not src or src[0] not in "co":
+                self.note("removed", s, "lootq", k, "bad creature / object", st)
+                continue
+            keep = {}
+            for it, e in as_dict(items).items():
+                e = as_dict(e)
+                n, c = e.get("n"), e.get("c")
+                if n == 0 and c == 0:
+                    continue                    # (a source just found: its count starts with the next corpse)
+                if not good_id(it) or not num(n) or not num(c) or not 0 < n <= MAX_KILLS or not 0 <= c <= n:
+                    self.note("removed", s, "lootq", "%s/%s" % (k, it), "impossible count", st)
+                    continue
+                if str(good_id(it)) not in self._qitems or "i%d" % good_id(it) in self.nyi:
+                    continue
+                keep[str(good_id(it))] = {"n": int(n), "c": int(c)}
+                self.note("ok", s, "lootq", k, "", st)
+            if keep:
+                out["%s:%d" % src] = keep
+        return out or None
+
+    def t_corpse(self, tbl, s, st):
+        """{npc: {n, e}}: the player's own kills while alone, and how many corpses were empty"""
+        out = {}
+        for k, e in tbl.items():
+            e = as_dict(e)
+            n, c = e.get("n"), e.get("e")
+            if not good_id(k) or not num(n) or not num(c) or not 0 < n <= MAX_KILLS or not 0 <= c <= n:
+                self.note("removed", s, "corpse", k, "impossible count", st)
+                continue
+            out[str(good_id(k))] = {"n": int(n), "e": int(c)}
+            self.note("ok", s, "corpse", k, "", st)
+        return out or None
 
     def t_skinl(self, tbl, s, st):
         return self.t_loot(tbl, s, st, skin=True)
@@ -666,7 +818,7 @@ class Comb:
         like skinning loot; the amounts (q) stay with the results that passed, at most 10 per disenchant"""
         out = self.t_loot({k: {"n": as_dict(v).get("n"), "i": as_dict(v).get("i")} for k, v in tbl.items()}, s, st, skin=True, what="de")
         for k, e in out.items():
-            q = as_dict(as_dict(tbl.get(k, tbl.get(str(k)))).get("q"))
+            q = as_dict(as_dict(tbl.get(k, tbl.get(int(k)))).get("q"))
             e["q"] = {i: int(c) for i, c in q.items() if str(i) in e["i"] and num(c) and 0 < c <= e["n"] * 10}
         return out
 
@@ -682,13 +834,13 @@ class Comb:
             if not (num(m) and 0 <= m < 100000) or not num(t0):
                 bad = "no instance / start"
             elif not num(act) or not 60 <= act <= 12 * 3600:
-                bad = "time inside %r" % (act,)
+                bad = "time inside"
             else:
                 for f, hi in (("k", 5000), ("xp", 5000000), ("rb", 5000000), ("qxp", 1000000), ("qc", 10000000),
                               ("cp", 20000000), ("dd", 500), ("g", 40), ("lv0", 100), ("lv1", 100), ("d", 1000)):
                     v = r.get(f)
                     if v is not None and not (num(v) and 0 <= v <= hi):
-                        bad = "%s = %r" % (f, v)
+                        bad = f
                         break
             if not bad and num(r.get("lv0")) and num(r.get("lv1")) and r["lv1"] < r["lv0"]:
                 bad = "level went down"
@@ -697,8 +849,10 @@ class Comb:
                 continue
             keep = {f: r[f] for f in ("m", "n", "d", "t0", "t1", "act", "lv0", "lv1", "g", "rk", "k", "xp", "rb",
                                       "qxp", "qc", "cp", "dd", "last") if r.get(f) is not None}
-            if isinstance(keep.get("n"), str) and (len(keep["n"]) > 80 or SPAM.search(keep["n"])):
-                keep.pop("n")
+            if not self.known_text(keep.get("n")):          # (texts that ship: only names the game has)
+                keep.pop("n", None)
+            if not self.boss(keep.get("last")):
+                keep.pop("last", None)
             items = {}
             for it, c in as_dict(r.get("it")).items():
                 if good_id(it) and num(c) and 0 < c <= 1000:
@@ -707,7 +861,7 @@ class Comb:
                 keep["it"] = items
             bosses = {}
             for b, t in as_dict(r.get("b")).items():
-                if num(t) and 0 <= t <= 12 * 3600 and (good_id(b) or (isinstance(b, str) and b.startswith("n:") and len(b) < 80)):
+                if num(t) and 0 <= t <= 12 * 3600 and self.boss(b):
                     bosses[str(b)] = t
             if bosses:
                 keep["b"] = bosses
@@ -717,6 +871,10 @@ class Comb:
             out[str(k)] = keep
             self.note("ok", s, "drun", k, "", st)
         return out
+
+    def boss(self, b):
+        """a boss in a run: an encounter / creature id, or n:<a name the game has>"""
+        return bool(good_id(b)) or (isinstance(b, str) and b.startswith("n:") and self.known_text(b[2:]))
 
     def t_gift(self, tbl, s, st):
         # gift["c123" / "o456"] = {item: times}: an item handed over right after a gossip pick
@@ -731,7 +889,7 @@ class Comb:
                 if good_id(it) and num(n) and 0 < n <= 1000:
                     keep[str(good_id(it))] = int(n)
                 else:
-                    self.note("removed", s, "gift", k, "bad item %r = %r" % (it, n), st)
+                    self.note("removed", s, "gift", k, "bad item", st)
             if keep and len(keep) <= 20:
                 out[m.group(1) + str(good_id(m.group(2)))] = keep
                 self.note("ok", s, "gift", k, "", st)
@@ -756,7 +914,7 @@ class Comb:
                 n, xp, r = o.get("n"), o.get("s"), o.get("r", 0)
                 if not (1 <= lvl <= 100 and 1 <= g <= 40 and num(n) and 0 < n <= MAX_KILLS and num(xp) and 0 < xp
                         and xp / n <= 20000 and num(r) and 0 <= r <= xp):
-                    self.note("removed", s, "kxp", k, "impossible XP %r = %r" % (lg, o), st)
+                    self.note("removed", s, "kxp", k, "impossible XP", st)
                     continue
                 keep[str(lg)] = {"n": n, "s": xp, **({"r": r} if r else {})}
             if keep:
@@ -771,8 +929,8 @@ class Comb:
             nid, n, c = good_id(k), e.get("n"), e.get("c")
             lo, hi = e.get("lo"), e.get("hi")
             if not nid or not num(n) or not 0 < n <= MAX_KILLS or not num(c) or c < 0 or c / n > MAX_GOLD_AVG \
-                    or (num(lo) and num(hi) and lo > hi) or any(num(x) and not 0 <= x <= MAX_GOLD_AVG for x in (lo, hi)):
-                self.note("removed", s, "gold", k, "impossible money %r" % (e,), st)
+                    or (num(lo) and num(hi) and lo > hi) or any(x is not None and not (num(x) and 0 <= x <= MAX_GOLD_AVG) for x in (lo, hi)):
+                self.note("removed", s, "gold", k, "impossible money", st)
                 continue
             lvl = self.npc_level(nid, self.files)
             if lvl and c / n > 200 * lvl * lvl + 5000:
@@ -780,7 +938,7 @@ class Comb:
                 if not self.ok_vote(vk, s):
                     self.note("held", s, "gold", k, "%d copper a kill from a level %d creature" % (c / n, lvl), st)
                     continue
-            out[str(nid)] = e
+            out[str(nid)] = {a: v for a, v in (("n", n), ("c", c), ("lo", lo), ("hi", hi)) if v is not None}
             self.note("ok", s, "gold", k, "", st)
         return out
 
@@ -797,7 +955,8 @@ class Comb:
                 if not self.ok_vote(vk, s):
                     self.note("held", s, "vend", k, "vendor unknown to the database", st)
                     continue
-            rows = {"t": lst.get("t")} if num(lst.get("t")) else {}
+            # (a visit from the future would win over every later one for good)
+            rows = {"t": lst["t"]} if num(lst.get("t")) and 0 < lst["t"] <= time.time() + 2 * 86400 else {}
             for it, row in lst.items():
                 if it == "t":
                     continue
@@ -805,7 +964,7 @@ class Comb:
                 price = row[0] if row else None
                 stack = row[1] if len(row) > 1 else 1
                 if not iid or not num(price) or not 0 <= price <= MAX_PRICE or not num(stack) or not 1 <= stack <= MAX_STACK:
-                    self.note("removed", s, "vend", "%s/%s" % (k, it), "bad item, price or stack %r" % (row,), st)
+                    self.note("removed", s, "vend", "%s/%s" % (k, it), "bad item, price or stack", st)
                     continue
                 if "i%d" % iid in self.nyi:
                     self.note("removed", s, "vend", "%s/%s" % (k, it), "item was never in the game", st)
@@ -816,7 +975,8 @@ class Comb:
                     if not self.ok_vote(vk, s):
                         self.note("held", s, "vend", "%s/%s" % (k, it), "price %d, the item's own price is %d" % (price, buy), st)
                         continue
-                rows[str(iid)] = row
+                lim = row[2] if len(row) > 2 and num(row[2]) and 0 <= row[2] <= 100000 else None
+                rows[str(iid)] = [price, stack] + ([lim] if lim is not None else [])
                 self.note("ok", s, "vend", k, "", st)
             if len(rows) > ("t" in rows):
                 out[str(nid)] = rows
@@ -828,7 +988,7 @@ class Comb:
             nid = good_id(k)
             letters = "".join(c for c in v if c in "vritbasf") if isinstance(v, str) else ""
             if not nid or not letters or len(v) > 8:
-                self.note("removed", s, "svc", k, "bad services %r" % (v,), st)
+                self.note("removed", s, "svc", k, "bad services", st)
                 continue
             out[str(nid)] = letters
             self.note("ok", s, "svc", k, "", st)
@@ -844,13 +1004,16 @@ class Comb:
             q = {}
             if "n" in e:
                 if not good_text(e["n"], 120):
-                    self.note("removed", s, "qst", k, "bad quest title %r" % (e["n"],), st)
+                    self.note("removed", s, "qst", k, "bad quest title %s" % shown(e["n"]), st)
                     continue
                 row = self.dbrow("quest", qid)
-                if isinstance(row, list) and row and row[0] and row[0] != e["n"]:
+                # (Cyrillic, Korean, Chinese ...: also when the published title is that very one - it came in this way)
+                if (FOREIGN.search(e["n"]) and not self.trusted(s)) or (self.foreign and not (isinstance(row, list) and row and row[0] == e["n"])):
+                    self.note("held", s, "qst", k, "a title from a client in another language", st)
+                elif isinstance(row, list) and row and row[0] and row[0] != e["n"]:
                     vk = self.unusual("qst", qid, e["n"], s)
                     if not self.ok_rename(vk, s):
-                        self.note("held", s, "qst", k, "title %r, the database says %r" % (e["n"], row[0]), st)
+                        self.note("held", s, "qst", k, "title %s, the database says %r" % (shown(e["n"]), row[0]), st)
                     else:
                         q["n"] = e["n"]
                 else:
@@ -859,7 +1022,7 @@ class Comb:
                 if num(e["lv"]) and -1 <= e["lv"] <= MAX_LEVEL:
                     q["lv"] = e["lv"]
                 else:
-                    self.note("removed", s, "qst", k, "bad quest level %r" % (e["lv"],), st)
+                    self.note("removed", s, "qst", k, "bad quest level", st)
             for f in ("g", "e"):
                 good = [x for x in as_list(e.get(f)) if good_key(x) and good_key(x)[0] in "co"]
                 if len(good) < len(as_list(e.get(f))):
@@ -881,13 +1044,17 @@ class Comb:
         """a name for an npc / object / item: removed when it's spam or a test name, held when the
         database has another name for the same id"""
         if not good_text(name, n) or TEST_NPC.search(name):
-            self.note("removed", s, t, k, "bad or test name %r" % (name,), st)
+            self.note("removed", s, t, k, "bad or test name %s" % shown(name), st)
             return False
         row = self.dbrow(t, k)
+        # (letters no English name has - Cyrillic, Korean, Chinese - say the same as the client's language, sent since 2026-12-26)
+        if (self.foreign and not (isinstance(row, list) and row and row[0] == name)) or (FOREIGN.search(name) and not self.trusted(s)):
+            self.note("held", s, t, k, "a name from a client in another language", st)
+            return False
         if isinstance(row, list) and row and row[0] and row[0] not in ("Unknown", "UNKNOWN") and row[0] != name:
             vk = self.unusual(t, k, name, s)
             if not self.ok_rename(vk, s):
-                self.note("held", s, t, k, "name %r, the database says %r" % (name, row[0]), st)
+                self.note("held", s, t, k, "%s, the database says %r" % ("another name" if t == "obj" else "name " + shown(name), row[0]), st)
                 return False
         return True
 
@@ -902,12 +1069,28 @@ class Comb:
             rank = (r + [None] * 5)[3]
             if not all(x is None or (num(x) and -1 <= x <= MAX_LEVEL) for x in (lo, hi)) \
                     or (num(lo) and num(hi) and lo > 0 and hi > 0 and lo > hi) or not (rank is None or (num(rank) and 0 <= rank <= 6)):
-                self.note("removed", s, "npc", k, "impossible level / rank %r" % (r,), st)
+                self.note("removed", s, "npc", k, "impossible level / rank", st)
                 continue
             if self.named("npc", nid, r[0], s, st):
-                out[str(nid)] = r
+                out[str(nid)] = self.levels(nid, (r + [None] * 5)[:5], s, st)
                 self.note("ok", s, "npc", k, "", st)
         return out
+
+    def levels(self, nid, r, s, st):
+        """a creature the database knows: one player can't move its level by more than LEVEL_GAP or change its rank"""
+        row = self.dbrow("npc", nid)
+        if not isinstance(row, list) or len(row) < 5 or self.trusted(s):
+            return r
+        lo, hi, rank = r[1:4]
+        if num(row[2]) and num(row[3]) and row[2] > 0 and ((num(lo) and 0 < lo < row[2] - LEVEL_GAP) or (num(hi) and hi > row[3] + LEVEL_GAP)):
+            if not self.ok_vote(self.unusual("npc", nid, ["level", round((hi if num(hi) else 0) / LEVEL_GAP)], s), s):
+                self.note("held", s, "npc", nid, "level far from the database's (needs %d players)" % CONFIRM, st)
+                r[1] = r[2] = None
+        if num(rank) and num(row[4]) and rank != row[4]:
+            if not self.ok_vote(self.unusual("npc", nid, ["rank", rank], s), s):
+                self.note("held", s, "npc", nid, "another rank than the database's (needs %d players)" % CONFIRM, st)
+                r[3] = None
+        return r
 
     def t_obj(self, tbl, s, st):
         out = {}
@@ -921,7 +1104,7 @@ class Comb:
             if self.dbrow("obj", oid) is None and str(r[0]).lower() in self.npc_names:
                 vk = self.unusual("obj", oid, r[0], s)
                 if not self.ok_vote(vk, s):
-                    self.note("held", s, "obj", k, "object named like a creature (%r)" % (r[0],), st)
+                    self.note("held", s, "obj", k, "object named like a creature", st)
                     continue
             out[str(oid)] = r
             self.note("ok", s, "obj", k, "", st)
@@ -936,7 +1119,7 @@ class Comb:
                 continue
             q = r[1] if len(r) > 1 else None
             if not (q is None or (num(q) and 0 <= q <= 7)):
-                self.note("removed", s, "item", k, "bad quality %r" % (q,), st)
+                self.note("removed", s, "item", k, "bad quality", st)
                 continue
             if self.named("item", iid, r[0], s, st, 120):
                 out[str(iid)] = r
@@ -966,30 +1149,24 @@ class Comb:
                     keep[str(m)] = good[:SPOT_MAX * 2]
                     self.note("ok", s, "sp", k, "", st)
             if keep:
-                out[str(k)] = keep
+                out["%s:%d" % good_key(k)] = keep
         return out
 
     def relay_table(self, t, v, s, st):
-        """Questicus relays: respawn times, new spawns, zone crossings, summoned objects - plain sanity checks"""
+        """Questicus relays: respawn times, new spawns, zone crossings are checked like anybody's; summoned objects here"""
+        v = as_dict(v)
+        if t == "resp":
+            return self.t_resp(v, s, st)
+        if t == "nspawn":
+            return self.t_nspawn({str(k).replace(":", ""): e for k, e in v.items()}, s, st)
+        if t == "zcross":
+            return self.t_zcross(v, s, st)
         out = {}
         for k, e in as_dict(v).items():
-            bad = False
-            if t == "resp":
-                bad = not good_key(k) or not all(num(x) and 0 <= x <= 604800 for x in as_dict(e).values())
-            elif t == "osummon":
-                bad = not good_key(k) or e not in (0, 1, True, False)
-            elif t == "nspawn":
-                bad = not good_key(k) or not all(
-                    (not self.umap or str(as_dict(p).get("m")) in self.umap)
-                    and all(num(as_dict(p).get(c)) and 0 <= as_dict(p).get(c) <= 1000 for c in ("mx", "my"))
-                    for p in as_list(e))
-            elif t == "zcross":
-                bad = not isinstance(e, dict) or not all(
-                    all(num(x) and abs(x) <= 20000 for x in as_list(p)) for p in e.values())
-            if bad:
+            if not good_key(k) or not (num(e) and 0 <= e <= 1000 or isinstance(e, bool)):
                 self.note("removed", s, t, k, "impossible value", st)
             else:
-                out[str(k)] = e
+                out[str(k)] = min(1, int(e))                  # (one player counts once; the build wants two)
                 self.note("ok", s, t, k, "", st)
         return out
 
@@ -1024,11 +1201,11 @@ def load_incoming(folder):
 def report(path, files, stats, blocked, log, db_meta):
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     tot = {o: sum(st[o] for st in stats.values()) for o in ("ok", "held", "removed")}
-    L = ["# Weekly checkup of other players' data (DBCollector + relays)", "",
+    L = ["# Checkup of other players' data (DBCollector + relays)", "",
          "Checked %s against the published database (%s). Only what passed goes into the next release; "
-         "held entries are checked again next week, nothing in incoming/ is ever deleted." % (now, db_meta), "",
+         "held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted." % (now, db_meta), "",
          "| | entries |", "|---|---|",
-         "| kept | %d |" % tot["ok"], "| held (waiting for %d players) | %d |" % (CONFIRM, tot["held"]),
+         "| kept | %d |" % tot["ok"], "| held (unusual ones wait for %d players; other names and hand-drawn things are only taken from the maintainer) | %d |" % (CONFIRM, tot["held"]),
          "| removed (junk / fake) | %d |" % tot["removed"], "| recordings checked | %d |" % len(files), "",
          "## Senders", "", "| sender | kept | held | removed | |", "|---|---|---|---|---|"]
     for s, st in sorted(stats.items()):
@@ -1063,7 +1240,7 @@ def main():
         os.remove(old)
     kept = 0
     for name, data in sorted(out.items()):
-        if data and any(k not in ("v", "id", "epoch", "saved", "build", "t", "on", "asked", "hub") and v for k, v in data.items()):
+        if data and any(k not in ("v", "id", "epoch", "saved", "build", "t", "on", "asked", "hub", "loc") and v for k, v in data.items()):
             with open(os.path.join(a.out, name + ".json"), "w", encoding="utf-8") as f:
                 json.dump(data, f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)
             kept += 1

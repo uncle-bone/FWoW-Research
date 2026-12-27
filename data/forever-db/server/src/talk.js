@@ -1,3 +1,4 @@
+import { readJson, SMALL } from "./body.js";
 // Talking about tickets, direct messages and the notification bell (user, 2026-12-12):
 // - a ticket has a conversation: the developer's replies and status changes, the player's answers (text + pictures /
 //   video from the app, text + screenshots from the game) and a Thanks on fixed tickets;
@@ -110,7 +111,7 @@ export class Talk {
     return json({ v, notes, unread, dm, dmOwner, tickets: this.unreadTickets(u.id) });
   }
   async readNotes(request, u) {
-    const b = await request.json().catch(() => ({}));
+    const b = await readJson(request, SMALL).catch(() => ({}));
     const who = u.owner ? [u.id, OWNER] : [u.id];
     const q = who.map(() => "?").join(", ");
     if (b.all) this.hub.sql.exec(`UPDATE notes SET read = 1 WHERE user IN (${q}) AND read = 0`, ...who);
@@ -167,7 +168,7 @@ export class Talk {
     return id;
   }
   async playerReply(request, u) {
-    const b = await request.json().catch(() => ({}));
+    const b = await readJson(request, SMALL).catch(() => ({}));
     const bug = this.hub.one("SELECT id, user, title, status FROM bugs WHERE id = ? AND user = ?", Number(b.ticket) || 0, u.id);
     if (!bug) return json({ error: "no such report" }, 404);
     const text = block(b.text, 3000), files = Math.max(0, Math.min(MAX_FILES, Math.floor(Number(b.files) || 0)));
@@ -266,7 +267,7 @@ export class Talk {
   // the server wouldn't take an answer's files (space / daily caps): the text counts as sent, the files are given up and
   // the answer says so (user, 2026-12-12) - nothing is retried
   async filesRefused(request, u) {
-    const b = await request.json().catch(() => ({}));
+    const b = await readJson(request, SMALL).catch(() => ({}));
     const m = this.hub.one("SELECT m.id, m.files, m.text, b.user FROM bugmsgs m JOIN bugs b ON b.id = m.bug WHERE m.id = ? AND m.who = 'player'", Number(b.msg) || 0);
     if (!m || m.user !== u.id) return json({ error: "no such message" }, 404);
     const kept = this.hub.one("SELECT COUNT(*) AS n FROM bugfiles WHERE msg = ?", m.id).n;
@@ -407,7 +408,7 @@ export class Talk {
     return new Response(body, { headers: { "content-type": f.type, "content-length": String(f.size), "cache-control": "private, max-age=86400" } });
   }
   async thanks(request, u) {
-    const b = await request.json().catch(() => ({}));
+    const b = await readJson(request, SMALL).catch(() => ({}));
     const bug = this.hub.one("SELECT id, title, status, thanked FROM bugs WHERE id = ? AND user = ?", Number(b.ticket) || 0, u.id);
     if (!bug) return json({ error: "no such report" }, 404);
     if (bug.status !== "fixed") return json({ error: "thanks are for fixed reports" }, 400);
@@ -419,7 +420,7 @@ export class Talk {
     return json({ ok: true });
   }
   async seen(request, u) {
-    const b = await request.json().catch(() => ({}));
+    const b = await readJson(request, SMALL).catch(() => ({}));
     const t = Number(b.ticket) || 0;
     // the game knows times to the second: the whole second counts as read (review-2 #2)
     const at = Math.min(Date.now(), Math.floor((Number(b.at) || Date.now()) / 1000) * 1000 + 999);
@@ -448,7 +449,7 @@ export class Talk {
       this.touch(u.id);
       return json({ messages: this.dmThread(u.id) });
     }
-    const b = await request.json().catch(() => ({}));
+    const b = await readJson(request, SMALL).catch(() => ({}));
     const text = block(b.text, 1500);
     if (!text) return json({ error: "empty message" }, 400);
     // anyone can message the developer (user, 2026-12-12); a spam guard: 6 a minute, 40 a day
@@ -479,7 +480,7 @@ export class Talk {
     return json({ user: who.id, nick: who.nick, messages: this.dmThread(user) });
   }
   async ownerSendDm(request) {
-    const b = await request.json().catch(() => ({}));
+    const b = await readJson(request, SMALL).catch(() => ({}));
     const who = this.hub.one("SELECT id, nick FROM users WHERE id = ?", String(b.to || ""));
     if (!who) return json({ error: "no such collector" }, 404);
     const text = block(b.text, 1500);
@@ -508,7 +509,7 @@ export class Talk {
     if (path === "owner/dm" && m === "GET") return this.ownerDm(url);
     if (path === "owner/dm" && m === "POST") return this.ownerSendDm(request);
     if (path === "owner/bug/msg" && m === "POST") {
-      const b = await request.json().catch(() => ({}));
+      const b = await readJson(request, SMALL).catch(() => ({}));
       const bug = this.hub.one("SELECT id, user, title FROM bugs WHERE id = ?", Number(b.id) || 0);
       if (!bug) return json({ error: "no such ticket" }, 404);
       const id = this.devMsg(bug, b.text);
@@ -516,11 +517,11 @@ export class Talk {
       return json({ ok: true, msg: id, messages: this.thread(bug.id) });
     }
     if (path === "owner/bug/files" && m === "DELETE") {
-      const b = await request.json().catch(() => ({}));
+      const b = await readJson(request, SMALL).catch(() => ({}));
       return json({ ok: true, deleted: this.dropFiles(Number(b.id) || 0), messages: this.thread(Number(b.id) || 0) });
     }
     if (path === "owner/bug/seen" && m === "POST") {
-      const b = await request.json().catch(() => ({}));
+      const b = await readJson(request, SMALL).catch(() => ({}));
       this.hub.sql.exec("UPDATE bugs SET owner_seen = ? WHERE id = ?", Date.now(), Number(b.id) || 0);
       this.hub.sql.exec("UPDATE notes SET read = 1 WHERE user = ? AND ticket = ?", OWNER, Number(b.id) || 0);
       this.touch(OWNER);

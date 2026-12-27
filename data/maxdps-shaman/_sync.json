@@ -1,0 +1,126 @@
+{
+ "branch": "master",
+ "file_count": 28,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 1135,
+   "sha256": "9f9299cdb5325fe7431effe81031571f3d87b8d3868da1a2fe04dda539b6e592"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 95,
+   "sha256": "54fa58c403f5828c311fddd0ae3827c30a87c35b60fae2ebb18d8e5f2059abf0"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 2992,
+   "sha256": "54c2aff232ed5c90b6e76ddf60f587b339b6ccb702de40a675af8015ea3fed59"
+  },
+  "MaxDps_Shaman.toc": {
+   "bytes": 1510,
+   "sha256": "6bc8102ad675a39d62185e7fd96bc6275976f6dfe4e350bd3a6a2252dfdf648d"
+  },
+  "README.md": {
+   "bytes": 415,
+   "sha256": "7eebad956f3f0a86dccee616979be9d8a7278bf200e33f250e613eebee8e8c76"
+  },
+  "Specialization/Cata/Elemental.lua": {
+   "bytes": 10768,
+   "sha256": "6fd439bec66b225377a7aed0bae3cf29653ceabcb1e393cf3895bab30279c030"
+  },
+  "Specialization/Cata/Enhancement.lua": {
+   "bytes": 8761,
+   "sha256": "48bbea435fb94da7912424825268036605e730ad4f7336700011782a0538a212"
+  },
+  "Specialization/Classic/Elemental.lua": {
+   "bytes": 5334,
+   "sha256": "eff8e7fdb2c4684f72eae879e9003e39ede6e0604dae2a61fc1f090f6675d431"
+  },
+  "Specialization/Classic/Enhancement.lua": {
+   "bytes": 6555,
+   "sha256": "5187122670df115421e5fdae60f1845c410145da3538ff872be86aa303dc9c7f"
+  },
+  "Specialization/Elemental.lua": {
+   "bytes": 3326,
+   "sha256": "505cd6aa17508d999b45283c882d470b56b74d415934f5268bc4ad6df8af24f9"
+  },
+  "Specialization/Enhancement.lua": {
+   "bytes": 2090,
+   "sha256": "ee008e36e1f11d1aa794ca037c5af6c3296f67b0bf3384c9fb831bdcaf867ba2"
+  },
+  "Specialization/Forever/Elemental.lua": {
+   "bytes": 1380,
+   "sha256": "bc4e235b90468448a1c79f23872b0b8aa76d36cbc2da64d6d8f3e0d4b8b5bf3a"
+  },
+  "Specialization/Forever/Enhancement.lua": {
+   "bytes": 1224,
+   "sha256": "fdff4e623377a3e0d03f25ccf2fb4ade19009693f38303a286a418edf2a0c05d"
+  },
+  "Specialization/Forever/Restoration.lua": {
+   "bytes": 531,
+   "sha256": "8321ab7937b380703e1caece5328baacd345d65a13326918ce1626f4ced4ada3"
+  },
+  "Specialization/Mop/Elemental.lua": {
+   "bytes": 15796,
+   "sha256": "95ff3123bdce25b03fbbc225c74b82ee01995a032a2594f355835c787b65c11c"
+  },
+  "Specialization/Mop/Enhancement.lua": {
+   "bytes": 17840,
+   "sha256": "caa541a3d3cc18f339a4c88cd997d0af79806df9998a54c1d900d2350a6db1ac"
+  },
+  "Specialization/Mop/Restoration.lua": {
+   "bytes": 3006,
+   "sha256": "9edd8abaff101fa8bdd048ebdd117c1cb39ef2297e0987474d81236f12952fdb"
+  },
+  "Specialization/Restoration.lua": {
+   "bytes": 3330,
+   "sha256": "950b91deb6b7575130fdb207c082568fe1e5fc9ea030629607f2eb632968efbd"
+  },
+  "Specialization/TBC/Elemental.lua": {
+   "bytes": 6163,
+   "sha256": "fd9caa5890c0b59f9e78370132ebd66381abcdad69b7a3a9077796cbb7ad9f1e"
+  },
+  "Specialization/TBC/Enhancement.lua": {
+   "bytes": 6427,
+   "sha256": "a9b3e15920031c61334980d3bddd6863a599cda087d2fd809f5c7cf5ca308bf6"
+  },
+  "Specialization/TBC/Restoration.lua": {
+   "bytes": 6179,
+   "sha256": "561bb5150cea47886d4411b558fcacc4c03c1582dc89df75a67c08d246480b46"
+  },
+  "Specialization/TWW/Elemental.lua": {
+   "bytes": 40863,
+   "sha256": "69a324eaf16c9c8e303ea6a091b05f943f34b7e12e5ca03f0fa13400f1b557b2"
+  },
+  "Specialization/TWW/Enhancement.lua": {
+   "bytes": 108851,
+   "sha256": "ec9eab113a36522221d5b5878e6b363d7d927b175a1718b5d7a3ada3ed30ddd8"
+  },
+  "Specialization/TWW/Restoration.lua": {
+   "bytes": 8166,
+   "sha256": "2aa30c4e2179794194cb7c18a05b9280891713204aa3363bfe3ac70b56ab3ed6"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:29Z",
+ "source": "https://github.com/kaminaris/MaxDps-Shaman",
+ "total_bytes": 303027,
+ "upstream_commit": {
+  "date": "2026-12-15T01:26:40Z",
+  "message": "Update Forever Enhancement",
+  "sha": "41c1114aa5f300cd8579dd56f8c91f6fd4540cc4"
+ }
+}

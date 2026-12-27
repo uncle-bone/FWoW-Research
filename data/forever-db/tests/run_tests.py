@@ -1,8 +1,22 @@
 """End-to-end check of the pipeline on the tiny sample dump + sample recording."""
-import datetime, json, os, re, shutil, subprocess, sys, tempfile
+import datetime, glob, json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+
+
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import comb as _comb
+_comb_run = _comb.Comb.run
+
+
+def _run_forever(self, files):
+    """the made-up uploads of these tests come from a Forever client unless they say otherwise ("build")"""
+    return _comb_run(self, [(n, v, dict(d, build=d.get("build", "1.60.1-71619")) if v == "DBCollectorData" and isinstance(d, dict) else d)
+                            for n, v, d in files])
+
+
+_comb.Comb.run = _run_forever
 
 
 def run(*a):
@@ -21,7 +35,7 @@ def comb_checks(tmp, check):
           "item": {"5523": ["Clam", 1, 0, 10], "8000": ["Doomblade", 4, 60, 70], "10940": ["Strange Dust", 1, 0, 10]},
           "obj": {"300": ["Chest"]}, "quest": {"50": ["Real Title", 5, 1]}, "iprice": {"5523": [100, 25]}, "drop": {}}
     json.dump(db, open(os.path.join(d, "db.json"), "w"))
-    a = {"v": 1, "id": "aaaa", "epoch": 1,
+    a = {"v": 1, "build": "1.60.1-71619", "id": "aaaa", "epoch": 1,
          "npc": {"100": ["Bristleback", 9, 10, 0, 7], "101": ["WTS gold cheap www.gold4u.com", 5, 5, 0, 7],
                  "102": ["Odd Crab", 5, 99, 0, 7], "200": ["Fake Vendor Name", 20, 20, 0, 7], "103": ["Test Dummy", 1, 1, 0, 7]},
          "loot": {"c:100": {"n": 4, "i": {"5523": 2, "9999": 1, "8000": 1}}, "c:101": {"n": 2, "i": {"5523": 900}}},
@@ -42,7 +56,7 @@ def comb_checks(tmp, check):
                           "765+2770:85:1": {"del": True, "t": 8}, "x": {"i": 0, "n": [1, 2, 0, 3, 4, 0], "t": 9},
                           "1:2:3": {"i": 0, "n": [1, 2, 0, 3, 4, 1], "t": 9}, "1:2:4": {"i": 0, "n": [1, 2, 0, 3, 4], "t": 9},
                           "1:2:5": {"i": 0, "n": [1, 99999, 0, 3, 4, 0], "t": 9}}
-    b = {"v": 1, "id": "bbbb", "npc": {"200": ["Fake Vendor Name", 20, 20, 0, 7]}}
+    b = {"v": 1, "build": "1.60.1-", "id": "bbbb", "npc": {"200": ["Fake Vendor Name", 20, 20, 0, 7]}}
     bad = {"npc": {str(1000 + i): ["http://spam%d.com" % i, 1, 1, 0, 0] for i in range(12)}}
     for n, v in (("dbc-aaaa-e1", a), ("dbc-bbbb-e1", b), ("dbc-aaaa-e1-relay-evil", bad)):
         json.dump(v, open(os.path.join(inc, n + ".DBCollectorData.json"), "w"))
@@ -106,7 +120,7 @@ def comb_checks(tmp, check):
     check("build: the newest hand-set loop wins, whatever order the recordings come in", x2["froute"]["2770:85:1"]["t"] == 9)
     check("comb: trusted sender's held entries pass, junk still removed", c["npc"].get("200") and "8000" in c["loot"]["c:100"]["i"]
           and "101" not in c["npc"])
-    check("comb: report written", "Weekly checkup" in open(os.path.join(d, "COMB.md")).read())
+    check("comb: report written", "Checkup of other players" in open(os.path.join(d, "COMB.md")).read())
 
 
 def main():
@@ -160,7 +174,7 @@ def main():
     t0 = int(_time.time()) // 86400 * 86400 - 86400 + 43200      # yesterday noon UTC
     row = lambda i, lo, med: "%s:%d:%d:20:4:%d:%d:%d:%d:%d:0:1:3:0.1.1.2" % (i, lo, med, med, med * 2, lo, med, lo // 2)
     with open(os.path.join(eco, "rec", "dbc-abc123def456-e3.lua"), "w") as f:
-        f.write('DBCollectorData = { ["id"] = "abc123def456", ["epoch"] = 3, ["ah"] = {'
+        f.write('DBCollectorData = { ["build"] = "1.60.1-71619", ["id"] = "abc123def456", ["epoch"] = 3, ["ah"] = {'
                 ' ["RP-PvP|Forever|6936|Neutral"] = { ["rules"] = { ["ruleset"] = "RP-PvP", ["realmId"] = 6936 }, ["scans"] = {'
                 ' [%d] = { ["by"] = "DBCollector", ["v"] = 2, ["rows"] = "%s,%s" },'
                 ' [%d] = { ["v"] = 2, ["rows"] = "%s" } } },'
@@ -187,7 +201,7 @@ def main():
     check("economy: a second run adds nothing twice", raw2.count('"type":"scan"') == 4)
     ing = json.loads(_gz.decompress(open(os.path.join(eco, "store", "economy", "ingame.json.gz"), "rb").read()))
     check("economy: ingame ahprice / ahhouse / ahsales", ing["ahprice"]["RP-PvP|Forever|6936|Neutral"]["2589"][2] == 90
-          and ing["ahhouse"]["RP-PvP|Forever|6936|Neutral"]["ruleset"] == "RP-PvP" and "RP-PvP|Forever|6936" in ing["ahsales"])
+          and ing["ahhouse"]["RP-PvP|Forever|6936|Neutral"]["ruleset"] == "RP-PvP" and ing["ahsales"] == {})          # ("x" is no item in any language: archived, not shipped)
     # auction house tables never go into incoming/ (git)
     kept_dir = os.path.join(tmp, "eco-incoming")
     sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -584,7 +598,7 @@ def main():
     fb["vend"] = dict(fb.get("vend") or {}, **{"2512": [1000, 1001], "2516": [1000]})
     fb["iprice"] = {"2512": [10, 0], "2516": [10, 0], "99999": [5, 1]}
     check("newest client: item rows (ItemSparse + Item), prices, details, quests it knows, its creatures",
-          sp["item"]["279981"][:8] == ["Basic Campfire Kit", 1, 0, 4, 0, 8, None, 7808148] and sp["iprice"]["279981"] == [5000, 0]
+          sp["item"]["279981"][:8] == ["Basic Campfire Kit", 1, 0, 4, 0, 8, None, 7808148] and sp["iprice"]["279981"] == [5000, 0, 1]
           and sp["qclient"] == {"1": 1, "50": 1} and sp["npc"]["7380"] == ["Siamese", None, None, None, 0] and "279981" in sp["iinfo"])
     fb["qclient"] = sp["qclient"]
     fb["quest"] = dict(fb.get("quest") or {}, **{"60": ["Old Classic Quest", 10, 5], "61": ["Forever Repeatable", 10, 5],
@@ -839,7 +853,7 @@ def audit_checks(tmp, check):
           FU.other_blocks('DBCollectorData = {\n}\nQuesticusCollect = {}\n') and not FU.other_blocks('DBCollectorData = {\n\t["a"] = 1,\n}\n'))
     # 2. relay keys must be a collector id; a broken relay or a broken file doesn't stop anything
     open(os.path.join(up, "dbc-uaaaaaaaaaaaaxcccccc-e1.lua"), "w").write(
-        'DBCollectorData = {\n\t["id"] = "cccccccccccc",\n\t["relay"] = {\n\t\t["x/dbc-16d32a1151c7-e9"] = { ["npc"] = { [7] = {"T", 1, 1, 0, 0} } },'
+        'DBCollectorData = {\n\t["build"] = "1.60.1-71619",\n\t["id"] = "cccccccccccc",\n\t["relay"] = {\n\t\t["x/dbc-16d32a1151c7-e9"] = { ["npc"] = { [7] = {"T", 1, 1, 0, 0} } },'
         '\n\t\t["dddddddddddd"] = { ["npc"] = { [8] = {"R", 1, 1, 0, 0} } },\n\t},\n}\n')
     open(os.path.join(up, "dbc-uaaaaaaaaaaaaxeeeeee-e1.lua"), "w").write('DBCollectorData = {\n\t["relay"] = "oops",\n\t["id"] = "eeeeeeeeeeee",\n}\n')
     open(os.path.join(up, "dbc-uaaaaaaaaaaaaxffffff-e1.lua"), "w").write('DBCollectorData = {\n\t["a"] = ,\n}\n')
@@ -867,8 +881,9 @@ def audit_checks(tmp, check):
           and CB.sender_of("dbc-relay-kzlo9t3xyoef.DBCollectorData") == "relay-kzlo9t3xyoef")
     c = CB.Comb({"npc": {}}, {"combtrust": ["relay-kzlo9t3xyoef", "u93a104862cce"]})
     k = c.unusual("ftime", "1>2", 60, "relay-aaaaaaaaaaaa"); c.unusual("ftime", "1>2", 60, "relay-bbbbbbbbbbbb")
-    check("audit: two relay ids from one upload don't confirm an entry; a direct sender + a relay do",
-          not c.ok_vote(k, "relay-aaaaaaaaaaaa") and (c.unusual("ftime", "1>2", 60, "u111111111111") and c.ok_vote(k, "u111111111111")))
+    check("audit: two relay ids from one upload don't confirm an entry; nor do a direct sender + a relay (it may be his own); two direct senders do",
+          not c.ok_vote(k, "relay-aaaaaaaaaaaa") and (c.unusual("ftime", "1>2", 60, "u111111111111") and not c.ok_vote(k, "u111111111111"))
+          and (c.unusual("ftime", "1>2", 60, "u222222222222") and c.ok_vote(k, "u111111111111")))
     check("audit: a relayed copy is never trusted, even with a trusted id", not c.trusted("relay-kzlo9t3xyoef") and c.trusted("u93a104862cce"))
     # 5. a collector's relayed copy is left out when its own upload is there (comb and build)
     combed = [("x/dbc-relay-kzlo9t3xyoef.DBCollectorData.json", "DBCollectorData", {"loot": {}}),
@@ -969,9 +984,9 @@ def audit_checks(tmp, check):
     # R1-5: two players carry the same collector: the newer carrier's copy wins, whatever the file names
     rd = os.path.join(d, "relay2"); os.makedirs(rd)
     open(os.path.join(rd, "dbc-uzzzzzzzzzzzzxaaaaaa-e1.lua"), "w").write(
-        'DBCollectorData = {\n\t["id"] = "aaaaaaaaaaaa",\n\t["saved"] = 100,\n\t["relay"] = { ["kzlo9t3xyoef"] = { ["vend"] = { [54] = { [7] = {82, 1}, ["t"] = 100 } } } },\n}\n')
+        'DBCollectorData = {\n\t["build"] = "1.60.1-71619",\n\t["id"] = "aaaaaaaaaaaa",\n\t["saved"] = 100,\n\t["relay"] = { ["kzlo9t3xyoef"] = { ["vend"] = { [54] = { [7] = {82, 1}, ["t"] = 100 } } } },\n}\n')
     open(os.path.join(rd, "dbc-uaaaaaaaaaaaaxbbbbbb-e1.lua"), "w").write(
-        'DBCollectorData = {\n\t["id"] = "bbbbbbbbbbbb",\n\t["saved"] = 900,\n\t["relay"] = { ["kzlo9t3xyoef"] = { ["vend"] = { [54] = { [7] = {73, 1}, ["t"] = 900 } } } },\n}\n')
+        'DBCollectorData = {\n\t["build"] = "1.60.1-71619",\n\t["id"] = "bbbbbbbbbbbb",\n\t["saved"] = 900,\n\t["relay"] = { ["kzlo9t3xyoef"] = { ["vend"] = { [54] = { [7] = {73, 1}, ["t"] = 900 } } } },\n}\n')
     rel = [v for p, var, v in B.load_recordings([rd]) if "relay-kzlo9t3xyoef" in p]
     check("audit R1: a relayed collector's newest carrier wins rows", len(rel) == 1 and rel[0]["vend"]["54"]["7"] == [73, 1])
     # R1-6: an append-only log (Questicus' route, rotated at 4,000) keeps every step
@@ -989,8 +1004,356 @@ def audit_checks(tmp, check):
             'const mk = (c) => new Request("http://x", { method: "POST", duplex: "half", body: new ReadableStream({ start(k) { for (const x of c) k.enqueue(new TextEncoder().encode(x)); k.close(); } }) });\n'
             'const a = await readCapped(mk(["DBCollectorData = {", "}"]), 100), b = await readCapped(mk(["a".repeat(60), "b".repeat(60)]), 100);\n'
             'console.log(a === "DBCollectorData = {}" && b === null ? "OK" : "BAD");\n')
-        out = subprocess.run(["node", js, os.path.join(ROOT, "server", "src", "index.js")], capture_output=True, text=True).stdout.strip()
+        out = subprocess.run(["node", js, os.path.join(ROOT, "server", "src", "body.js")], capture_output=True, text=True).stdout.strip()
         check("audit R1: the server stops reading an upload past its limit (chunked too)", out == "OK")
+
+
+def audit_2612(tmp, check):
+    """the audit of 2026-12-26: one fix, one check"""
+    import build as B, comb as CB, economy as EC, fetch_uploads as FU, guard as G, handover as HO, import_client as IC, luatable as LT, slice as SL
+    lua = lambda name, text: open(os.path.join(tmp, "a2612", name), "w", encoding="utf-8").write(text)
+    os.makedirs(os.path.join(tmp, "a2612"), exist_ok=True)
+    U1, U2, U3 = "dbc-u111111111111xaaaaaa-e1", "dbc-u222222222222xbbbbbb-e1", "dbc-u333333333333xcccccc-e1"
+
+    def comb(db, files, fixes=None):
+        c = CB.Comb(db, fixes or {})
+        c.files = [(n + ".DBCollectorData", "DBCollectorData", d) for n, d in files]
+        out, st, bl = c.run(c.files)
+        return {n.split(".")[0]: v for n, v in out.items()}, c.log, bl
+    # --- odd uploads never stop anything
+    lua(U1 + ".lua", 'DBCollectorData = { ["a"] = {[1 2]=3} }')
+    lua(U2 + ".lua", 'DBCollectorData = { ["id"] = "bbbbbbzzzzzz", ["gold"] = { [5] = { ["n"] = inf, ["c"] = -nan(ind), ["lo"] = 1.#INF, ["hi"] = 7 } } }')
+    recs = B.load_recordings([os.path.join(tmp, "a2612")])
+    check("audit A1/A9: a broken table is skipped, inf / nan are no value and the rest is read",
+          [r[2].get("gold") for r in recs] == [{5: {"n": None, "c": None, "lo": None, "hi": 7}}])
+    npc = {"npc": {"100": ["Boar", None, 5, 6, 0]}, "item": {"11": ["Meat", 1, 0, 5]}}
+    out, _, _ = comb(npc, [(U1, {"loot": {"c100": {"n": 10, "i": {"11": 5}}}, "sp": {"c100": {"1": [5, 5]}}, "gold": {"100": {"n": 1, "c": 5, "lo": "x", "hi": 6}}}),
+                           (U2, {"gold": {"100": {"n": 1, "c": 5, "lo": 5, "hi": 5}}})])
+    check("audit B1: keys go on in one form, money with a text in it doesn't",
+          list(out[U1]["loot"]) == ["c:100"] and list(out[U1]["sp"]) == ["c:100"] and not out[U1]["gold"] and out[U2]["gold"]["100"]["lo"] == 5)
+    bad = [("x/a.json", "DBCollectorData", {"loot": {"zz": {"n": 1, "i": {}}}}), ("x/b.json", "DBCollectorData", {"resp": {"c1": {"n": "q"}}}), ("x/c.json", "DBCollectorData", {"npc": {"6": ["K", 1, 2, 0, 7]}})]
+    check("audit B1: a combed file the build can't read is left out alone", [r[0] for r in B.usable(bad)] == ["x/c.json"])
+    keep = os.path.join(tmp, "a2612-keep")
+    B.keep_recordings([(U1, "DBCollectorData", {"froute": {"1:2:3": {"t": "a", "i": 0}}, "npc": {"6": ["K"]}})], keep)
+    k = B.keep_recordings([(U1, "DBCollectorData", {"froute": {"1:2:3": {"t": 5, "i": 1}}, "npc": {"7": ["L"]}})], keep)
+    check("audit B6: a time that was a text once doesn't stop the next upload", k[0][2]["froute"]["1:2:3"]["i"] == 1 and set(k[0][2]["npc"]) == {"6", "7"})
+    fresh = B.keep_recordings([(U2, "DBCollectorData", {"loot": {"c:9": {"n": 2, "i": {130: 1, 105: 1}}}})], os.path.join(tmp, "a2612-k2"))
+    check("audit A8: a recording just kept has the order a reload gives", list(fresh[0][2]["loot"]["c:9"]["i"]) == ["105", "130"])
+    # --- what the kept copy keeps
+    hw = B.high_water
+    check("audit A3: lowest money, lowest offered level and 'back by' go down, a flight time follows its date, an average its runs",
+          hw({"gold": {"5": {"n": 2, "c": 50, "lo": 20, "hi": 30}}}, {"gold": {"5": {"n": 3, "c": 55, "lo": 5, "hi": 30}}}) == {"gold": {"5": {"n": 3, "c": 55, "lo": 5, "hi": 30}}}
+          and hw({"qinfo": {"7": {"minlv": 12}}}, {"qinfo": {"7": {"minlv": 8}}}) == {"qinfo": {"7": {"minlv": 8}}}
+          and hw({"resp": {"c5": {"hi": 600, "lo": 5}}}, {"resp": {"c5": {"hi": 300, "lo": 9}}}) == {"resp": {"c5": {"hi": 300, "lo": 9}}}
+          and hw({"ftime": {"1>2": {"s": 200, "at": 1}}}, {"ftime": {"1>2": {"s": 100, "at": 2}}}) == {"ftime": {"1>2": {"s": 100, "at": 2}}}
+          and hw({"qwork": {"5": {"s": 600, "n": 1}}}, {"qwork": {"5": {"s": 200, "n": 5}}}) == {"qwork": {"5": {"s": 200, "n": 5}}})
+    wall = lambda **k: {"walls": {"0": {"w1": k}}, "floors": {"0": {"1519": k}}, "links": {"0": {"l": k}}, "zbord": {"9": k}, "fpath": {"p": k}}
+    check("audit A6: a wall, floor, link, border or path drawn again after it was removed is there, and the other way round",
+          hw(wall(**{"del": True, "t": 5}), wall(n=[1, 2, 3, 4], t=9)) == wall(n=[1, 2, 3, 4], t=9) == hw(wall(n=[1, 2, 3, 4], t=9), wall(**{"del": True, "t": 5})))
+    # --- the build
+    ag = B.merge_recordings([("rec-a", "CommandCenterCollect", {"npc": {"1": ["Boss", -1, -1, 3, 7], "2": {"1": "Wolf", "3": 9}, "3": ["New", -1, -1]}, "loot": {}})])
+    base = {"npc": {1: ["Boss", None, 60, 60, 3]}, "obj": {}, "item": {}, "quest": {}, "drop": {}}
+    check("audit A7/A11: a '??' level is no level; a row with a hole in it keeps its values",
+          ag["npc"][1][1:3] == [None, None] and ag["npc"][2][:3] == ["Wolf", None, 9] and ag["npc"][3][:3] == ["New", None, None])
+    d = {"spw": {"o5": [[0, -100, -200, 900, 900], [1, -100, -200]]}, "spm": {}}
+    B.remove_spots(d, {"o5": [{"i": 0, "x": -100, "y": -200}]})
+    check("audit A4: a spot removed in the Eastern Kingdoms (continent 0) goes, Kalimdor's stays",
+          d["spw"]["o5"] == [[0, 900, 900], [1, -100, -200]] and d["meta"]["removedSpots"] == 1)
+    check("audit A5: a key Lua can't write bare is quoted",
+          SL.lua({"H\u00f6hle": 1, "end": 2, "ok_1": 3, "7": 4}) == '{[7]=4,["H\u00f6hle"]=1,["end"]=2,ok_1=3}')
+    x = {"zcross": {}}
+    zr = [("rec-0de876f5e912", "QuesticusCollect", {"zcross": {"0": {"1-2": [5000, 5000]}}})]
+    zr += [("dbc-u111111111111xaaaaaa-e1", "DBCollectorData", {"zcross": {"0": {"1-2": [v for i in range(12) for v in [i * 100, 0] * 9]}}})]
+    zx = B.merge_extra(zr, {"qst": {}})["zcross"][(0, "1-2")]
+    check("audit B17: crossings carry who walked them (own first, one player's repeats are one voice)",
+          len(zx) == 109 and {p[2:] for p in zx} == {("0de876f5e912", True), ("u111111111111", False)})
+    # --- the checkup
+    epic = {"npc": {"100": ["Boar", None, 5, 5, 0]}, "item": {"10": ["Epic", 4, 60, 70]}}
+    two = {"loot": {"c:100": {"n": 1, "i": {"10": 1}}}}
+    held = lambda files: "10" not in (comb(epic, files)[0][U1]["loot"]["c:100"]["i"])
+    check("audit B2: nobody confirms himself with a relay copy he carries; a second uploader does",
+          held([(U1, two), ("dbc-relay-zzzzzzzz", two)]) and not held([(U1, two), (U2, two)]))
+    junk = {"npc": {str(1000 + i): ["http://spam%d.com" % i, 1, 1] for i in range(12)}}
+    check("audit B19: a blocked sender confirms nothing", held([(U1, two), (U2, dict(two, **junk))]))
+    _, _, bl = comb(epic, [(U1, dict(junk)), (U2, dict(junk))], {"combtrust": ["u111111111111"]})
+    check("audit B18: a trusted account is never blocked as junk", bl == {"u222222222222"})
+    out, log, bl = comb({"npc": {"100": ["Boar", None, 5, 6, 0]}, "resp": {}}, [
+        (U1, {"loot": {"c:100": {"n": 1, "i": {}}}, "resp": dict({"c%d" % i: {"lo": 100, "hi": 200, "n": 0, "s": 0} for i in range(1, 13)}, c50={"lo": 190, "n": 3, "s": 300})}),
+        (U2, {"resp": {"c1": {"lo": 60, "n": 0, "s": 0}}}), (U3, {"resp": {"c9": {"lo": 200, "hi": 100, "n": 0, "s": 0}}})])
+    check("audit B7: 'still gone' / 'back by' rows are no junk, count when two players have them, and stay beside a timing",
+          not bl and not [r for r in log if r[0] == "removed"] and out[U1]["resp"] == {"c1": {"s": 0.0, "n": 0, "lo": 100, "hi": 200}, "c50": {"s": 300.0, "n": 3, "lo": 190}})
+    name = "|cFFfff468Someone|r |cFF1e66d3[58]|r"
+    out, log, _ = comb({"obj": {"5": ["Chest"]}}, [(U1, {"obj": {"5": [name], "6": ["Someone"], "7": ["|Hx|h"]}, "npc": {"5": ["visit www.x.com"]}})])
+    check("audit B8: the public report never repeats a name with colour codes or a link", "Someone" not in json.dumps(log) and "www" not in json.dumps(log) and len(log) == 3)
+    B.keep_recordings([(U3, "DBCollectorData", {"obj": {"5": [name], "6": ["Chest"]}})], keep)
+    check("audit B8: nor does incoming/ keep it", json.load(open(os.path.join(keep, U3 + ".DBCollectorData.json")))["obj"] == {"6": ["Chest"]})
+    out, _, _ = comb(npc, [(U1, {"vend": {"100": {"t": 1e18, "11": [10, 1, "visit my-site.example", {"a": 1}], "12": [5, 1, 3]}},
+                                 "drun": {"1-33": {"m": 33, "t0": 1, "act": 900, "n": "gold here", "last": "n:gold here", "b": {"n:gold here": 5, "n:Boar": 6, "585": 7}}}})])
+    run_ = out[U1]["drun"]["1-33"]
+    check("audit B11/B12: no visit from the future, no text of a player's own in a vendor row or a dungeon run",
+          "t" not in out[U1]["vend"]["100"] and out[U1]["vend"]["100"]["11"] == [10, 1] and "n" not in run_ and "last" not in run_ and run_["b"] == {"n:Boar": 6, "585": 7})
+    lv = lambda *r: comb({"npc": {"100": ["Boar", None, 5, 6, 0]}}, [(U1, {"npc": {"100": ["Boar"] + list(r)}})])[0][U1]["npc"]["100"]
+    check("audit B3: one player can't make a boar a level 63 boss; a level or two more is fine",
+          lv(63, 63, 4, 7) == ["Boar", None, None, None, 7] and lv(5, 8, 0, 7) == ["Boar", 5, 8, 0, 7])
+    ft = lambda s: {"ftime": {"1>2": {"s": s, "at": 1}}}
+    est = lambda db: [bool(v["ftime"]) for v in comb(db, [(U1, ft(140)), (U2, ft(141))])[0].values()]
+    check("audit B20: an estimated flight time gives way to two players, a timed one doesn't",
+          est({"ftimeEst": {"1>2": 100}}) == [True, True] and est({"ftime": {"1>2": 100}}) == [False, False])
+    rel = [("qrec-16d32a1151c7-relay-abcdef.QuesticusCollect", "QuesticusCollect", {"nspawn": {"c100": [{"i": 0, "x": -9000, "y": 9000}]}, "zcross": {"x": {"1-2": [1, 2]}}, "resp": {"c101": "x"}, "osummon": {"o5": 9}})]
+    c = CB.Comb({"npc": {"100": ["Boar"], "101": ["B"]}, "spwz": {"c100": [[0, 1, 1, 1]]}}, {}); c.files = rel
+    ro = c.run(rel)[0][rel[0][0]]
+    check("audit B16: what Questicus relays is checked like anybody's", not ro["nspawn"] and not ro["zcross"] and not ro["resp"] and ro["osummon"] == {"o5": 1})
+    check("audit B23: only an id that fits its file name counts as an uploader's own", CB.upload_ids([(U1 + ".x", "DBCollectorData", {"id": "victim000001"}), (U2, "DBCollectorData", {"id": "bbbbbb111111"})]) == {"bbbbbb111111"})
+    check("audit B26/B27: Discordant is a word; a second block behind a space is one", CB.good_text("Discordant Surge") and not CB.good_text("discord.gg/x")
+          and FU.other_blocks("DBCollectorData = {}\n CommandCenterCollect = {}") and not FU.other_blocks('DBCollectorData = {\n\t["a"] = 1,\n}\n'))
+    # --- what the collector got wrong before, taken out of what is kept
+    many = lambda c: {"gold": {str(i): {"n": 2, "c": c, "lo": c or None} for i in range(1, 8)}}
+    three = [("dbc-a", "DBCollectorData", many(40)), ("dbc-b", "DBCollectorData", many(0)), ("dbc-c", "DBCollectorData", {"gold": {"1": {"n": 1, "c": 0}, "2": {"n": 1, "c": 30}}})]
+    gx = B.merge_extra(three, {"qst": {}})["gold"]
+    check("audit D2: a recording whose coin was never readable doesn't pull the averages down; a few empty purses do count",
+          B.coinless(three) == {1} and gx[3]["n"] == 2 and gx[3]["c"] == 40 and gx[1]["n"] == 3)
+    qs = lambda *q: {"qst": {str(i): {"n": "Q"} for i in q}}
+    check("review: a quest the client doesn't know needs our own recording, a trusted one or two players - never one stranger, nor his relay",
+          B.met_quests([("rec-0de876f5e912", "CommandCenterCollect", qs(1)), (U1, "DBCollectorData", qs(2, 3)), (U2, "DBCollectorData", qs(3)), ("dbc-relay-zzzzzzzz", "DBCollectorData", qs(2)),
+                        ("dbc-u999999999999xaaaaaa-e1", "DBCollectorData", qs(4))], ["u999999999999"]) == {1, 3, 4})
+    pick = B.merge_recordings([("rec-a", "CommandCenterCollect", {"loot": {"c:5": {"n": 2, "i": {"16884": 1, "7": 1}}, "o:5": {"n": 1, "i": {"16884": 1}}}})])["loot"]
+    check("audit D3: junkboxes are no kill loot (a chest may have one)", pick["c:5"]["i"] == {7: 1} and pick["o:5"]["i"] == {16884: 1})
+    qi = [("rec-a", "CommandCenterCollect", {"loot": {"c:5": {"n": 20, "i": {"7": 20}}}}), ("dbc-u111111111111xaaaaaa-e1", "DBCollectorData", {"loot": {"c:5": {"n": 4, "i": {"7": 1, "8": 2}}}})]
+    agg = B.merge_recordings(qi)
+    dbq = {"npc": {5: ["Boar", None, 5, 6, 0]}, "obj": {}, "quest": {}, "item": {7: ["Meat", 1, 0, 5, 7], 8: ["Boar Heart", 1, 0, 1, 12]}, "drop": {8: [[5, 3500]]}}
+    dbq = B.build(dict({t: {} for t in ("odrop", "idrop", "qg", "qe", "vend", "rew", "spw", "spm", "start", "world", "loc", "src", "qtext")}, **dbq), agg)
+    check("audit Ivy 1: a quest item's rate counts only the corpses of players who ever got one", dbq["drop"][8] == [[5, 5000]] and dbq["drop"][7] == [[5, 8750]] and dbq["seen"]["c5"][8] == [2, 24])
+    dk = {}
+    B.dungeon_tables(dk, [("a", "DBCollectorData", {"id": "a", "kxp": {"9": {"20:1": {"n": 2, "s": 200}}}}), ("b", "DBCollectorData", {"id": "b", "kxp": {"9": {"20:1": {"n": 2, "s": 400}}}})])
+    check("audit D4: a kill worth twice the same creature's at the same level was a rested one", dk["kxp"] == {9: {20: 100}})
+    ru = comb({"obj": {"5": ["Chest"]}, "npc": {}, "quest": {}}, [(U1, {"loc": "ruRU", "obj": {"5": ["Chest"], "6": ["\u0421\u0443\u043d\u0434\u0443\u043a"]}, "qst": {"9": {"n": "\u0414\u0430", "g": ["c:7"]}}})])[0][U1]
+    check("audit D6: names from a client in another language don't become the English ones", ru["obj"] == {"5": ["Chest"]} and ru["qst"] == {"9": {"g": ["c:7"]}})
+    # --- the auction archive
+    ck = EC.Checker({"item": {"5": ["Linen", 1]}, "loc": {"ruRU": {"item": {"5": "\u041b\u0451\u043d"}}}}, {}, [])
+    now = int(__import__("time").time()) - 100
+    sc = lambda key, t=now, rows="5:120:120:1:1": {"ah": {key: {"scans": {str(t): {"rows": rows}}}}}
+    good = lambda d_: len(ck.scans("u1", d_))
+    check("audit B4/B13: a scan time of inf, a list, made-up houses are left out; real realms in any letters stay",
+          [good(sc("Normal||6841|Horde")), good(sc("RP-PvP+SF|\u0413\u043e\u0440\u0434\u0443\u043d\u043d\u0438|77|Neutral")), good(sc("Normal|VISIT my-site.example|1|Horde")),
+           good(sc("Normal||\u00b2|Horde")), good(sc("Normal|%s|1|Horde" % ("a" * 300))), good(sc("Normal||1|Horde", "inf")), good({"ah": [{"scans": {}}]})] == [1, 1, 0, 0, 0, 0, 0])
+    check("audit B13: an item named in another language is that item", ck.names["\u043b\u0451\u043d"] == "5"
+          and EC.named_sales({"r": {"n:\u041b\u0451\u043d": {"d": [2, 1, 50, 25, 25, 0, 0]}, "5": {"d": [1, 1, 10, 10, 10, 1, 5]}, "n:zz": {}}}, ck.names)
+          == {"r": {"5": {"d": [3, 2, 60, 10, 25, 1, 5]}, "n:zz": {}}})
+    day = lambda *s: EC.day_rows([(i, who, [["5", p, p, 1, 1]]) for i, (who, p) in enumerate(s)])["5"][1]
+    check("audit B14: three scans of one player don't set the price against two others", day(("a", 120), ("b", 120), ("x", 900000), ("x", 900000), ("x", 900000)) == 120 and day(("a", 120), ("b", 130), ("x", 1), ("x", 1), ("x", 1)) == 125)
+    check("review: one stranger's scan at 1 copper isn't the day's price: the trusted one, else the usual price, else no price that day",
+          EC.day_rows([(1, "a", [["5", 1000, 1000, 1, 1]]), (2, "x", [["5", 1, 1, 1, 1]])]) == {} and EC.day_price({"a": 1000, "x": 1}, 900) == 1000
+          and EC.day_price({"a": 1000, "x": 1}, None, {"a"}) == 1000 and EC.day_price({"a": 100, "x": 120}) == 110)
+    check("audit B15: realms in other letters have their own file; the old names stay",
+          EC.slug("Normal|\u0410|1|Horde") != EC.slug("Normal|\u0411|1|Horde") and EC.slug("Normal||6841|Horde") == "Normal_6841_Horde" and EC.slug("?|Forever|?|Horde") == "Forever_Horde")
+    old = EC.ingame({"houses": {}}, {}, {"r": {"5": {"2026-01-05": [3, 1, 30, 10, 10, 0, 0]}, "6": {"2026-12-20": [1, 1, 5, 5, 5, 0, 0]}, "n:hi": {"2026-12-20": [1, 1, 5, 5, 5, 0, 0]}}})["ahsales"]
+    check("audit B24: sales of January aren't 'the last 30 days'; no free text ships", list(old["r"]) == ["6"])
+    ix = {"houses": {"Normal||1|Horde": {"lastDay": "2026-12-26"}, "Normal||1|Neutral": {"lastDay": "2026-12-26"}, "PvP||2|Alliance": {"lastDay": "2026-12-20"}}}
+    dayv = lambda med, p25, qty: [1, med, med, med, p25, med, qty, 1, 0, 0, 0, 1, 1, 0, 0]
+    hs = {"Normal||1|Horde": {"5": {"2026-12-24": dayv(5000, 4000, 80), "2026-12-26": dayv(6000, 5000, 100), "2026-10-01": dayv(9, 9, 9)}, "6": {"2026-12-26": dayv(10, 10, 5)}, "7": {"2026-12-26": dayv(9e6, 9e6, 5)}},
+          "Normal||1|Neutral": {"5": {"2026-12-26": dayv(1, 1, 1)}}, "PvP||2|Alliance": {"5": {"2026-12-20": dayv(1, 1, 1)}}}
+    dy = EC.daily(ix, hs, {"5": ["Linen", 1, 0, 5, 7], "6": ["Meat", 1, 0, 5, 7], "7": ["Sword", 1, 0, 5, 2]})
+    s_ = dy["ahday"]["h"].get("Normal||1|Horde", {}).get("5", "")
+    v_ = [EC.B64.index(c_) for c_ in s_[-3:]] if s_ else [0, 0, 0]
+    import math as _m
+    check("R-20: a month of prices in 3 signs a day (goods worth 20 gold on sale, no neutral house) and the middle price of the fresh houses",
+          dy["ahday"]["last"] == 20813 and list(dy["ahday"]["h"]) == ["Normal||1|Horde"] and list(dy["ahday"]["h"]["Normal||1|Horde"]) == ["5"]
+          and len(s_) == 9 and s_[3:6] == "AAA" and abs(_m.exp((v_[0] + 64 * v_[1] - 1) / 200) - 5000) < 20 and abs(_m.exp(v_[2] / 5) - 100) < 11
+          and dy["ahmid"] == {"5": 6000, "6": 10})
+    st = os.path.join(tmp, "a2612-eco"); rd = os.path.join(st, "rec"); os.makedirs(rd)
+    open(os.path.join(rd, U1 + ".lua"), "w").write('DBCollectorData = { ["build"] = "1.60.1-71619", ["ah"] = { ["Normal||1|Horde"] = { ["scans"] = { ["%d"] = { ["rows"] = "5:9:9:1:1" } } } }, ["ahsold"] = { ["Normal||1"] = { ["s"] = { ["t"] = %d, ["k"] = "seller", ["name"] = "Linen", ["c"] = 2, ["p"] = 50 } } } }' % (now, now))
+    eco = lambda: run("tools/economy.py", "--recordings", rd, "--store", os.path.join(st, "s"))
+    eco(); os.remove(os.path.join(st, "s", "economy", "seen.json.gz")); eco()
+    import gzip as gz
+    lines = gz.open(glob.glob(os.path.join(st, "s", "economy-*", "*.gz"))[0], "rt").read().splitlines()
+    check("audit B5: a run that stopped before 'seen' was written doesn't count anything twice", len(lines) == 2)
+    od = os.path.join(st, "odd"); os.makedirs(od)
+    scan = lambda who, p, t: open(os.path.join(od, who + ".lua"), "w").write('DBCollectorData = { ["build"] = "1.60.1-71619", ["ah"] = { ["Normal||1|Horde"] = { ["scans"] = { ["%d"] = { ["rows"] = "5:%d:%d:1:1" } } } } }' % (t, p, p))
+    noon = now // 86400 * 86400 - 43200
+    odd = lambda: (run("tools/economy.py", "--recordings", od, "--store", os.path.join(st, "o")), json.load(gz.open(os.path.join(st, "o", "economy", "history-Normal_1_Horde.json.gz"))))[1]
+    scan(U1, 1, noon); h1 = odd(); scan(U2, 1000, noon + 60); h2 = odd()
+    check("review: a price that turns out to be one nobody can say is taken back", len(h1.get("5", {})) == 1 and h2 == {})
+    # --- importers and the workflow's helpers
+    for b in ("9", "10"):
+        open(os.path.join(tmp, "a2612", "Item.1.60.1.%s.csv" % b), "w").write("ID\n%s\n" % b)
+    check("audit B25: client build .10 is newer than .9", IC.table(os.path.join(tmp, "a2612"), "Item") == ([{"ID": "10"}], "1.60.1.10"))
+    kv = os.path.join(tmp, "a2612-kov"); os.makedirs(kv)
+    p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "import_kovarel.py"), os.path.join(kv, "o.json"), "--files", kv], capture_output=True, text=True)
+    check("audit B21: Kovarel pages that can't be read write nothing", p.returncode != 0 and not os.path.exists(os.path.join(kv, "o.json")))
+    import import_terrain as IT
+    import io
+    fs, was = IT.Files(os.path.join(tmp, "a2612-ter"), "1.60.1.1", None), IT.urllib.request.urlopen
+    try:
+        IT.urllib.request.urlopen = lambda *a, **k: io.BytesIO(b"busy")
+        tiny = fs.get(5)
+        IT.urllib.request.urlopen = lambda *a, **k: io.BytesIO(b"x" * 500)
+        later = fs.get(5)
+    finally:
+        IT.urllib.request.urlopen = was
+    check("audit B9: a tiny terrain answer isn't kept and counts as failed", tiny is None and fs.failed == 1 and later == b"x" * 500)
+    js = lambda n, v: (json.dump(v, open(os.path.join(tmp, "a2612", n), "w")), os.path.join(tmp, "a2612", n))[1]
+    big = {"npc": {str(i): 1 for i in range(100)}, "spf": {"Routes": {str(i): 1 for i in range(100)}}}
+    g = lambda what, new, old_, **env: subprocess.run([sys.executable, os.path.join(ROOT, "tools", "guard.py"), what, new, old_], capture_output=True, env=dict(os.environ, **env)).returncode
+    o_, e_ = js("old.json", big), js("empty.json", {"npc": {}, "spf": {"Routes": {}}})
+    m = lambda n, **c: js(n, {"meta": {"counts": c}, "counts": c})
+    check("audit E3/E5: an empty import or a table that vanished stops, one level down too; 'force' lets it through",
+          [g("import", o_, o_), g("import", e_, o_), g("import", js("half.json", {"npc": big["npc"], "spf": {}}), o_), g("import", e_, "none"), g("import", e_, o_, ALLOW_SHRINK="1"),
+           g("build", m("n1", npc=95, taxi=90, gaps=1), m("n0", npc=100, taxi=100, gaps=900)), g("build", m("n2", npc=100, taxi=0), m("n0", npc=100, taxi=100)),
+           g("build", m("n3", npc=100), m("n4", npc=100, ahprice=32)), g("build", m("n5", npc=100, ahmid=300), m("n6", npc=100, ahmid=2000))] == [0, 1, 1, 1, 0, 0, 1, 1, 0])
+    wd = os.path.join(tmp, "a2612-job"); os.makedirs(os.path.join(wd, "work", "cache")); os.makedirs(os.path.join(wd, "h"))
+    for n, t in (("src-att.json", '{"a":1}'), ("evil.py", "x"), ("refs.json", json.dumps({"REF_ATT": "abc123", "REF_SPF": "x\nPATH=/tmp", "PATH": "/tmp"}))):
+        open(os.path.join(wd, "h", n), "w").write(t)
+    p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "handover.py"), "take", "h"], cwd=wd, env=dict(os.environ, GITHUB_ENV=os.path.join(wd, "env")), capture_output=True)
+    check("audit E1: only known data files and clean versions reach the job that publishes",
+          p.returncode == 0 and open(os.path.join(wd, "env")).read() == "REF_ATT=abc123\n" and os.listdir(os.path.join(wd, "work", "cache")) == ["src-att.json"])
+    wf = open(os.path.join(ROOT, ".github", "workflows", "build.yml")).read()
+    first, second = wf[wf.index("  sources:"):wf.index("\n  build:")], wf[wf.index("\n  build:"):]
+    check("audit E1: the job that runs other projects' Lua has no key and may not write",
+          "secrets." not in first and "contents: write" not in first and "persist-credentials: false" in first and "tools/lua/" not in second and "tools/att/" not in second)
+    pk = open(os.path.join(ROOT, ".pkgmeta")).read()
+    check("audit E9: fixes.json and the feed aren't in the players' package", "  - fixes.json\n" in pk and "  - feed\n" in pk)
+
+
+def suggestion_checks(tmp, check):
+    """2026-12-26: only Forever clients count; quest items counted over the corpses of players who needed them"""
+    import build as B
+    F = _comb.forever_client
+    check("Forever client: 1.60 and up is, other games and no version aren't",
+          all(F({"build": b}) for b in ("1.60.1-71619", "1.60.1-", "1.61.0-80000", "1.60")) and
+          not any(F(d) for d in ({"build": "1.15.8-60000"}, {"build": "2.5.5-1"}, {"build": "11.60.0-1"}, {"build": "1.6.0-1"}, {"build": 160}, {}, None, {"build": "1.605-1"})))
+    db = {"npc": {"6": ["Kobold Vermin", None, 1, 2, 0]}, "obj": {"9": ["Crate"]}, "nyi": {"i903": 1},
+          "item": {str(i): [n, 1, 0, 1, 12, 0] for i, n in ((900, "Candle"), (901, "Dust"), (902, "Rock"), (903, "Never"))},
+          "qx": {"60": [None] * 9 + [[900, 903]], "61": [None] * 9 + [[901]]}}
+    up = {"npc": {"7": ["Kobold Miner", 6, 7, 0, 2]}, "lootq": {
+        "c:6": {"900": {"n": 30, "c": 12}, "901": {"n": 0, "c": 0}, "902": {"n": 5, "c": 5}, "903": {"n": 5, "c": 5}},
+        "o:9": {"901": {"n": 4, "c": 4}}, "c:7": {"900": {"n": 3, "c": 4}}, "i:9": {"900": {"n": 3, "c": 3}}}, "corpse": {"6": {"n": 50, "e": 10}, "7": {"n": 3, "e": 4}, "x": {"n": 1, "e": 0}}}
+    files = [("dbc-u111111111111xaaaaaa-e1", "DBCollectorData", dict(up, build="1.60.1-71619")),
+             ("dbc-u222222222222xbbbbbb-e1", "DBCollectorData", dict(up, build="1.15.8-60000")),
+             ("dbc-u333333333333xcccccc-e1", "DBCollectorData", dict(up, build=None)),
+             ("dbc-relay-dddddddddddd", "DBCollectorData", {"npc": {"8": ["Kobold Worker", 6, 7, 0, 2]}, "build": None})]
+    c = _comb.Comb(db, {})
+    c.files = files
+    ru = _comb.Comb({"quest": {"97235": ["Песнь", 5, 1], "7": ["Kobolds", 5, 1]}, "qx": {}}, {})
+    ru.files = []
+    o3, _, _ = _comb_run(ru, [("dbc-u555555555555xeeeeee-e1", "DBCollectorData", {"build": "1.60.1-1", "qst": {"97235": {"n": "Песнь", "lv": 5}, "7": {"n": "Kobolds", "lv": 5}}})])
+    check("a quest title in another alphabet doesn't keep itself in the database", o3["dbc-u555555555555xeeeeee-e1"]["qst"] == {"97235": {"lv": 5}, "7": {"n": "Kobolds", "lv": 5}})
+    dup = _comb.Comb(db, {})
+    own, rel = {"id": "eeeeeeeeeeee", "npc": {"8": ["Kobold Worker", 6, 7, 0, 2]}}, {"npc": {"8": ["Kobold Worker", 6, 7, 0, 2]}}
+    dup.files = []
+    o2, _, _ = _comb_run(dup, [("dbc-u444444444444xeeeeee-e1", "DBCollectorData", dict(own, build="1.15.7-1")), ("dbc-relay-eeeeeeeeeeee", "DBCollectorData", rel)])
+    check("an upload from another game doesn't push out the collector's relayed copy", o2["dbc-relay-eeeeeeeeeeee"] is not None and o2["dbc-u444444444444xeeeeee-e1"] is None)
+    out, stats, blocked = _comb_run(c, files)
+    one = out["dbc-u111111111111xaaaaaa-e1"]
+    check("one player on a Forever client is enough; the same upload from another game, or without a version, is left out",
+          one["npc"] == {"7": ["Kobold Miner", 6, 7, 0, 2]} and out["dbc-u222222222222xbbbbbb-e1"] is None and out["dbc-u333333333333xcccccc-e1"] is None
+          and out["dbc-relay-dddddddddddd"]["npc"] and not blocked
+          and [r[:3] for r in c.log if r[2] == "build"] == [("held", "u222222222222", "build"), ("held", "u333333333333", "build")])
+    check("the checkup keeps quest items a quest asks for, no others, no impossible counts",
+          one["lootq"] == {"c:6": {"900": {"n": 30, "c": 12}}, "o:9": {"901": {"n": 4, "c": 4}}} and one["corpse"] == {"6": {"n": 50, "e": 10}})
+    rec = [("combed/dbc-u111111111111xaaaaaa-e1.json", "DBCollectorData",
+            {"loot": {"c:6": {"n": 300, "i": {"900": 12}}}, "lootq": {"c:6": {"900": {"n": 30, "c": 12}, "901": {"n": 10, "c": 9}}, "c:7": {"901": {"n": 25, "c": 0}}, "c:8": {"902": {"n": 20, "c": 1}}}, "corpse": {"6": {"n": 50, "e": 10}, "7": {"n": 5, "e": 5}}})]
+    o = B.build({"npc": {6: ["Kobold Vermin", None, 1, 2, 0], 7: ["Kobold Miner"]}, "item": {900: ["Candle", 1, 0, 1, 12, 0], 901: ["Dust", 1, 0, 1, 12, 0], 902: ["Boar Meat", 1, 0, 1, 7, 8]},
+                 "drop": {900: [[6, 100], [8, 3000]], 901: [[7, 500]], 902: [[8, 4000]]}}, B.merge_recordings(rec))
+    check("what drops for everybody keeps its own rate", o["drop"][902] == [[8, 4000]])
+    check("a quest item's rate comes from the corpses of players who needed it, once there are enough",
+          o["drop"][900] == [[6, 4000], [8, 3000]] and o["seenq"] == {"c6": {900: [12, 30]}, "c7": {901: [0, 25]}} and o["seen"]["c6"][900] == [12, 300])
+    check("empty corpses are published beside the rates, not mixed into them", o["empty"] == {6: [10, 50]})
+    check("... too few say nothing yet, and none in a few corpses doesn't take a known drop away", o["drop"][901] == [[7, 500]])
+    check("one odd quest-item table doesn't stop the build", len(B.usable([("x/dbc-a-e1", "DBCollectorData", {"lootq": {"?": {"5": {"n": 3, "c": 1}}}})])) == 0
+          and len(B.usable(rec)) == 1)
+
+
+def suggestion_checks_2(tmp, check):
+    """2026-12-26: likely class, dungeons, wanted items, what changed, one file per table, R-21 / R-22"""
+    import build as B, features as F, changes as C, tables as T
+    qx = lambda cls, sort: [None, cls] + [None] * 8 + [sort]
+    db = {"quest": {1: ["A"], 2: ["B"], 3: ["C"], 4: ["D"], 166: ["VanCleef", 20], 167: ["<UNUSED> X"], 168: ["Inside", 20]},
+          "qx": {1: qx(None, -82), 2: qx(64, -82), 3: qx(0, -161), 4: qx(None, 15), 168: qx(None, 1581)}, "qflag": {167: "u"},
+          "area": {1581: ["The Deadmines", 36, 0], 1583: ["Blackrock Spire", 0, 0], 17732: ["Excavation Site", 0, 11], 7: ["Elsewhere", 1, 0]},
+          "dng": {1581: ["The Deadmines", 40, [1436, 425, 717]]}, "npc": {n: ["N%d" % n] for n in (644, 642, 643, 9196, 700, 599)},
+          "spw": {"c9196": [[229, 1, 1], [0, 5, 5]], "c644": [[36, 1, 1]]}, "nyi": {"i50": 1},
+          "item": {5: ["Hammer"], 6: ["Ring"], 7: ["World Drop"], 8: ["Rare"], 50: ["Never"], 260000: [None], 260001: [None], 260002: [None], 900: [None], 901: [None]},
+          "drop": {6: [[644, 1500]], 7: [[n, 10] for n in range(30)] + [[644, 5000]], 8: [[644, 50]], 260000: [[644, 0]], 901: [[12345, 0]]},
+          "rew": {900: [166]}, "loc": {"deDE": {"item": {"900": "Hut"}}},
+          "inst": {63: {"a": [1581], "lv": 10, "raid": None, "b": [{"n": [644], "e": 2741, "i": [5, 50, 260000]}, {"n": [99999], "e": None, "i": [5]}, {"n": [642, 643], "e": None, "i": []}],
+                        "r": [599, 88888], "q": [166, 167, 4242]},
+                   229: {"a": [1583], "lv": 50, "raid": None, "b": [{"n": [9196], "e": 1, "i": []}], "r": [], "q": []},
+                   2998: {"a": [17732], "lv": 23, "raid": None, "b": [{"n": [700], "e": 2, "i": []}], "r": [], "q": []},
+                   12: {"a": [7], "lv": 1, "raid": None, "b": [{"n": [700], "e": 2, "i": []}], "r": [], "q": []}}}
+    check("likely class: only from a class heading, only without a class of its own", F.likely_class(db) == {1: 64, 3: 128})
+    found, ids = F.wanted_items(db)
+    check("wanted items: those that turn up with where, Forever's own others as ids, older versions' left out",
+          found == [[900, "reward of VanCleef (166)", "Hut"], [260000, "drops from N644 (644)", None]] and ids == [260001, 260002] and F.spans([1, 2, 3, 7, 9, 10]) == "1-3, 7, 9-10")
+    inst = F.instances(db)
+    check("dungeons: map from where the bosses stand, the area table or Forever's own id; none without a map", sorted(inst) == [36, 229, 2998])
+    d = inst[36]
+    check("dungeons: bosses in order with their own loot (no world drops, nothing unnamed or never in game), quests, entrance",
+          d["n"] == "The Deadmines" and [b["n"] for b in d["b"]] == [[644], [642, 643]] and d["b"][0]["i"] == [5, 6] and d["q"] == [166, 168] and d["r"] == [599]
+          and d["x"] == [1436, 425, 717] and d["lv"] == 10 and "raid" not in d)
+    # R-21 / R-22
+    idb = {"ind": {"c1": [5]}, "indx": {"c1": [9], "c2": [9], "c3": [9], "c4": [9], "c5": [9], "c6": [9]}, "spm": {"c5": {"1422": [1, 1]}, "c6": {"300": [1, 1]}, "c4": {}}, "umap": {"1422": ["Z", 1, 3], 300: ["D", 1, 4]}, "spw": {"c2": [[0, 1, 1]], "c3": [[0, 1, 1], [36, 1, 1]]}}
+    B.inside(idb)
+    check("who is inside a dungeon: QuestieDB first, not who only stands in the open", idb["ind"] == {"c1": [5], "c3": [9], "c4": [9], "c6": [9]} and "indx" not in idb)
+    ld = {"npc": {1: ["A"]}, "seen": {"c3": {}}, "item": {10: ["Cloth", 1, 0, 1, 7, 5], 11: ["Hide", 1, 0, 1, 7, 6]},
+          "drop": {5: [[1, 0], [2, 0], [2, 100], [3, 0]], 6: [[2, 0]]}, "skin": {10: [[1, 5000]], 11: [[1, 5000]]}}
+    n = B.loose_drops(ld)
+    check("drops of creatures nobody knows go (recorded ones and ones with a chance stay), cloth isn't skinned", n == 3
+          and ld["drop"] == {5: [[1, 0], [2, 100], [3, 0]]} and list(ld["skin"]) == [11])
+    fx = os.path.join(tmp, "fx-r22.json")
+    src = {"_about_nfac": "x", "nfac": {"100": "A", "101": "Z"}, "_about_npclvl": "x", "npclvl": {"100": [8, 48, 47, 48], "102": [1, 2, 3, 4]}, "_about_trainercap": "x",
+           "trainercap": {"100": 6, "198": 9}, "hotfix": [{"date": "2026-12-17", "text": "Herbs", "keys": ["i1"], "source": "u"}, {"date": "2026-12-14", "text": "Gear", "source": "u"},
+                                                          {"date": "2026-12-15", "text": "no source"}, {"date": "soon", "text": "x", "source": "u"}]}
+    json.dump(src, open(fx, "w"))
+    fd = {"npc": {100: ["W", None, 8, 48], 102: ["X", None, 5, 6]}, "nfac": {"100": "AH"}, "spf": {"ClassTrainerCaps": {"198": 6}}}
+    B.apply_fixes(fd, fx, {}, {})
+    check("R-22: sides, level ranges (only while the source is still wrong), trainer caps (never over spf's), hotfixes with a source in order",
+          fd["nfac"] == {100: "A"} and fd["npc"][100][2:] == [47, 48] and fd["npc"][102][2:] == [5, 6] and fd["spf"]["ClassTrainerCaps"] == {"198": 6, "100": 6}
+          and fd["hotfix"] == {1: ["2026-12-14", "Gear", []], 2: ["2026-12-17", "Herbs", ["i1"]]})
+    md = {"npc": {267327: ["Kagil", "Junior Skinning Trainer"], 5: ["Pro", "Skinning Trainer"], 6: ["Alf", "Junior Alchemy Trainer"], 7: ["Seen", "Junior Mining Trainer"]}, "nsvc": {"267327": "v"},
+          "trainer": {7: {"s": {"118": [50, 0, 5, 1]}}}, "tspell": {118: {"n": "Apprentice", "skill": 186, "step": 1}},
+          "spf": {"Mailboxes": {"1": {"id": 21841, "map": 1, "x": 1, "y": 1}, "2": {"id": 5, "map": 1, "x": 1, "y": 1}}}, "_fixes": {"_about_mside": "x", "mside": {"21841": "a", "77": "h"}}}
+    B.more_tables(md, {})
+    check("R-22: the starting areas' junior gathering trainers teach the first rank; a list that is known wins", md["ptrn"].get(267327) == {1: [10, 0, 0]}
+          and md["nsvc"]["267327"] == "vt" and 6 not in md["ptrn"] and md["ptrn"][7] == {1: [50, 5, 1]})
+    check("R-22: a mailbox's side by hand, only for mailboxes there are", md["mside"] == {21841: "a", 5: ""})
+    # what changed
+    old = {"meta": {"build": "2026-12-25", "hash": "h"}, "npc": {"1": ["A"], "2": ["B|x"]}, "item": {"5": ["X"]}, "ahprice": {"a": 1}}
+    new = {"meta": {"build": "2026-12-26"}, "npc": {"1": ["A2"], "3": ["C"]}, "item": {"5": ["X"]}, "ahprice": {"b": 1}, "seenq": {"c1": {}}, "hotfix": {"10": ["d10", "Ten"], "2": ["d2", "Two"]}}
+    check("what changed: added, removed, changed; prices and equal tables left out", C.compare(old, new) == [("hotfix", 0, 2, ["10", "2"], [], []), ("npc", 2, 2, ["3"], ["2"], ["1"]), ("seenq", 0, 1, ["c1"], [], [])])
+    po, pn, md_, sh = (os.path.join(tmp, "chg-" + x) for x in ("old.json", "new.json", "C.md", "s.md"))
+    json.dump(old, open(po, "w")); json.dump(new, open(pn, "w"))
+    run("tools/changes.py", po, pn, md_, sh)
+    c1, s1 = open(md_).read(), open(sh).read()
+    check("what changed: names, no table broken by a name, hotfixes in order, short notes", "- Added 1: C (3)" in c1 and "- Removed 1: B/x (2)" in c1 and "- Changed 1: A2 (1)" in c1
+          and c1.index("d2: Two") < c1.index("d10: Ten") and "- NPCs: 1 new, 1 removed, 1 changed" in s1 and "Hash" not in s1)
+    run("tools/changes.py", po + ".none", pn, md_, sh)
+    check("what changed: no last release to read stops nothing", "nothing to compare with" in open(md_).read() and open(sh).read() == "\n")
+    # one file per table
+    import zipfile
+    tz = os.path.join(tmp, "tables.zip")
+    json.dump(dict(new, loc={"deDE": {"npc": {"1": "Ä"}}}, zzz={"1": 2}), open(pn, "w"))
+    run("tools/tables.py", pn, tz)
+    with zipfile.ZipFile(tz) as z:
+        cols = json.loads(z.read("columns.json"))["tables"]
+        check("one file per table, and what every column is", json.loads(z.read("tables/npc.json")) == new["npc"] and json.loads(z.read("tables/loc/deDE.json"))["npc"]["1"] == "Ä"
+              and "tables/meta.json" not in z.namelist() and cols["npc"]["columns"][2] == "lowest level" and cols["npc"]["about"] and cols["npc"]["key"] == "npc id" and cols["zzz"] == {"rows": 1, "row": "number"})
+    check("one file per table: positions without a name are noticed", T.wrong({"npc": {"1": [1] * 6}, "qg": {"1": [1] * 9}, "gold": {"1": [1] * 4}}) == ["npc: 6 positions, 5 named"])
+    # what players recorded, for QuestieDB's maintainers
+    import questiedb_export as Q
+    qdb = {"npc": {"6": ["Kobold Vermin"], "7": ["Miner"]}, "obj": {"9": ["Crate"]}, "quest": {"60": ["Candles", 5]}, "item": {"900": ["Candle"]}}
+    r1 = {"npc": {"6": ["Kobold Vermin", 1, 2, 0], "7": ["Bergmann", 5, 5, 0]}, "sp": {"c:6": {"1429": [500, 251]}, "x": {}}, "qst": {"60": {"n": "Kerzen", "lv": 5, "g": ["c:6"]}},
+          "loot": {"c:6": {"n": 10, "i": {"900": 3, "16882": 1}}}, "lootq": {"c:6": {"900": {"n": 8, "c": 3}}}, "vend": {"7": {"900": [25, 5], "t": 9}}}
+    r2 = {"npc": {"6": ["Kobold Vermin", 2, 3, 0]}, "loot": {"c:6": {"n": 10, "i": {"900": 1}}}, "sp": {"c:6": {"1429": [500, 251, 10, 10]}}, "qst": {"60": {"g": ["c6"]}}}
+    ex = Q.export([("combed/dbc-u111111111111xaaaaaa-e1.json", "DBCollectorData", r1), ("combed/dbc-u222222222222xaaaaaa-e1.json", "DBCollectorData", r2),
+                   ("combed/dbc-u222222222222xaaaaaa-e2.json", "DBCollectorData", {"npc": {"6": ["Kobold Vermin", 2, 2, 0]}})], qdb)
+    check("export for QuestieDB: only what players met, how many players say so, no names in another language",
+          ex["npc"] == {"6": {"name": "Kobold Vermin", "level": [1, 3], "rank": 0, "players": 2, "spots": {"1429": [[50.0, 25.1], [1.0, 1.0]]}}, "7": {"level": [5, 5], "rank": 0, "players": 1}}
+          and ex["quest"] == {"60": {"level": 5, "startedBy": [["c6", 2]]}} and ex["object"] == {}
+          and ex["item"] == {"900": {"drops": [["c6", 4, 20, 2]], "questDrops": [["c6", 3, 8, 1]], "soldBy": [[7, 25, 5, 1]]}})
+    spec = json.load(open(os.path.join(ROOT, "slices", "forever.json")))["tables"]
+    texts = T.about(open(os.path.join(ROOT, "README.md"), encoding="utf-8").read())
+    none = [t for t in spec if t not in texts and t not in T.ABOUT]
+    check("every table addons get is described (%s)" % ", ".join(none), not none)
 
 
 def feature_checks(tmp, check):
@@ -1139,12 +1502,12 @@ def feature_checks(tmp, check):
                "go": {"Mast Room>Goblin Foundry": 2, "Mast Room": 1, "A>A": 1, "A>B>C": 1},
                "door": {"Mast Room": 1, "Mast Room\n": 1}},
         "0x": {"at": {}}, "-5": {}}}}
-    cmb4 = CB.Comb({}, {})
+    cmb4 = CB.Comb({"npc": {"644": ["Rhahk'Zor"]}}, {})
     cmb4.files = []
     out4, _, _ = cmb4.run([("dbc-u444444444444xdddddd-e1", "DBCollectorData", CB.lift_nav(json.loads(json.dumps(dgup))))])
     dg4 = (list(out4.values())[0] or {}).get("dg") or {}
     check("R-7: comb keeps real rooms / landmarks / joins, drops escapes, empty names, bad keys, zero counts and bad map ids",
-          list(dg4) == ["36"] and dg4["36"]["at"] == {"Mast Room": {"c657": 2, "n:Rhahk'Zor": 1, "n:Bob": 4, "q:Defias Pirate slain": 3}}
+          list(dg4) == ["36"] and dg4["36"]["at"] == {"Mast Room": {"c657": 2, "n:Rhahk'Zor": 1, "q:Defias Pirate slain": 3}}
           and dg4["36"]["go"] == {"Mast Room>Goblin Foundry": 2} and dg4["36"]["door"] == {"Mast Room": 1})
     recs7 = [("combed/dbc-u555555555555xeeeeee-e1.DBCollectorData.json", "DBCollectorData",
               {"dg": {"36": {"at": {"Mast Room": {"c657": 2, "n:Bob": 4, "n:Rhahk'Zor": 1}}, "go": {"A>B": 1}, "door": {"Mast Room": 1}}}}),
@@ -1170,9 +1533,70 @@ def feature_checks(tmp, check):
     two = {"36": {"at": {"Lost Room": {"q:Some objective": {"u1": 1, "u2": 1}}}, "go": {"Lost Room>Mast Room": {"u1": 1, "u2": 1}}}}
     check("review: what 2 players sent ships whatever the text",
           F.dungeon_learn(two, set()) == {"36": {"at": {"Lost Room": {"q:Some objective": 2}}, "go": {"Lost Room>Mast Room": 2}}})
+    # R-23: "n:" landmarks can be a player who shared a quest inside
+    C = B.name_code
+    check("R-23: the number of a name is the same in build and features", F.name_codes({"Hogger", "Маршал", "Rhahk'Zor"}) == {C(n): n for n in ("Hogger", "Маршал", "Rhahk'Zor")})
+    three = {"36": {"at": {"Mast Room": {"n:Bobthemage": {"u1": 5, "u2": 5, "u3": 1}, "n:" + C("Bobthemage"): {"u1": 5, "u2": 5},
+                                         "n:" + C("Rhahk'Zor"): {"u1": 2}, "n:Rhahk'Zor": {"u1": 3}}}}}
+    check("R-23: a name the game doesn't have never ships, however many sent it; a kept number turns back, one player's copies aren't added up",
+          F.dungeon_learn(three, {"Rhahk'Zor", "Mast Room"}) == {"36": {"at": {"Mast Room": {"n:Rhahk'Zor": 3}}}})
+    raw23 = {"nav": {"dg": {"36": {"at": {"Mast Room": {"n:Bobthemage": 2, "n:Rhahk'Zor": 1, "c657": 4, "q:Text": 1}}, "go": {"A>B": 1}}}, "resp": {"c1": {"n": 1, "s": 60}}}, "npc": {"6": ["K"]}}
+    want23 = {"36": {"at": {"Mast Room": {"n:" + C("Bobthemage"): 2, "n:" + C("Rhahk'Zor"): 1, "c657": 4, "q:Text": 1}}, "go": {"A>B": 1}}}
+    n23 = B.no_names(raw23)
+    check("R-23: kept files hold the names' numbers, nothing else changes, a clean one isn't rewritten",
+          n23["nav"]["dg"] == want23 and n23["nav"]["resp"] == raw23["nav"]["resp"] and n23["npc"] == raw23["npc"] and "Bobthemage" in str(raw23)
+          and B.no_names(n23) is n23 and B.no_names({"dg": raw23["nav"]["dg"]})["dg"] == want23)
+    with tempfile.TemporaryDirectory() as d23:
+        with open(os.path.join(d23, "dbc-u1-e1.DBCollectorData.json"), "w") as f23:
+            json.dump(raw23, f23)
+        fresh23 = {"nav": {"dg": {"36": {"at": {"Mast Room": {"n:Bobthemage": 3}}}}}}
+        B.keep_recordings([("x/dbc-u1-e1.lua", "DBCollectorData", fresh23)], d23)
+        txt23 = open(os.path.join(d23, "dbc-u1-e1.DBCollectorData.json")).read()
+        check("R-23: a kept file is cleaned and a new upload meets it under the number",
+              "Bobthemage" not in txt23 and json.loads(txt23)["nav"]["dg"]["36"]["at"]["Mast Room"] == {"n:" + C("Bobthemage"): 3, "n:" + C("Rhahk'Zor"): 1, "c657": 4, "q:Text": 1})
+    cm23 = CB.Comb({"npc": {"644": ["Rhahk'Zor"]}}, {})
+    cm23.files = []
+    o23, _, _ = cm23.run([("dbc-u444444444444xdddddd-e1", "DBCollectorData", CB.lift_nav(json.loads(json.dumps(n23))))])
+    check("R-23: the checkup turns known numbers back and leaves the others out, without calling the sender's data junk or naming anybody",
+          list(o23.values())[0]["dg"]["36"]["at"] == {"Mast Room": {"n:Rhahk'Zor": 1, "c657": 4, "q:Text": 1}}
+          and not [r for r in cm23.log if r[0] == "removed"] and [r for r in cm23.log if r[0] == "held" and "1 names" in str(r)] and "Bobthemage" not in str(cm23.log))
+    odd23 = [{"dg": [{"at": {"R": {"n:Zed": 1}}}]}, {"nav": {"dg": [{"at": {"R": {"n:Zed": 1}}}]}}, {"dg": {"36": [{"R": {"n:Zed": 1}}]}},
+             {"dg": {"36": {"at": [{"n:Zed": 1}], "go": {"A>B": 1}}}}, {"dg": {"36": {"at": {"R": ["n:Zed"], "S": {"c1": 1}}}}}, {"dg": {"36": {"at": {"R": {"n:#Zed": 1}}}}}]
+    got23 = [B.no_names(o) for o in odd23]
+    check("R-23 review: no shape of an upload keeps a name as text; joins and good rooms stay, a second pass changes nothing",
+          "Zed" not in str(got23) and got23[3]["dg"]["36"]["go"] == {"A>B": 1} and got23[4]["dg"]["36"]["at"]["S"] == {"c1": 1}
+          and all(B.no_names(g) is g for g in got23))
+    mix23 = B.no_names({"dg": {"36": {"at": {"R": {"n:Zed": "3", "n:" + C("Zed"): 2, "c1": 1}}, "doors": {"X": {"n": 1}}}}})["dg"]["36"]
+    check("R-23 review: a number sent as text can't stop a build, other parts of a dungeon's row stay",
+          mix23 == {"at": {"R": {"n:" + C("Zed"): "3", "c1": 1}}, "doors": {"X": {"n": 1}}})
+    bad23 = [{"36": {"at": "x"}}, {"36": {"at": 3}}, {"36": {"at": {"R": "x"}}}, {"36": {"at": {"R": 3}}}, "x", 7, True, {"36": True}, {"36": {"at": [{"n:Zed": 1}]}},
+             {"36": {"at": {"R": [4, 5]}}}, [{"at": {"R": {"n:Zed": 1}}}]]
+    with tempfile.TemporaryDirectory() as d23:
+        ups = [("x/dbc-ubad%02d-e1.lua" % q, "DBCollectorData", {t: g, "npc": {"6": ["K"]}}) for q, b in enumerate(bad23) for t, g in (("dg", b),)]
+        ups += [("x/dbc-unav%02d-e1.lua" % q, "DBCollectorData", {"nav": {"dg": b}, "npc": {"6": ["K"]}}) for q, b in enumerate(bad23)]
+        for _ in range(3):
+            kept23 = B.keep_recordings(ups + [("x/dbc-ugood-e1.lua", "DBCollectorData", {"npc": {"7": ["L"]}})], d23)
+        check("R-23 review 2: an upload of any shape never stops the others, also the second time it comes",
+              len(kept23) == 2 * len(bad23) + 1 and all(v["npc"] for _, _, v in kept23) and "Zed" not in str(kept23))
+    k23 = F.known_names({"npc": {1: ["Hogger"]}, "ctree": {"9": ["Amethrax", 1]}})
+    check("R-23 review: bosses only the client's achievements name are known, short encounter names too; two names on one number: neither",
+          {"Hogger", "Amethrax", "Kirtonos"} == k23 and F.name_codes({"血帆袭击者", "血斧袭击者", "Hogger", "HOGGER"}) in ({C("Hogger"): "HOGGER", C("血帆袭击者"): None}, {C("Hogger"): "HOGGER"}))
+    def resp23(*rows):
+        recs = [("combed/dbc-u%012dxaaaaaa-e1.DBCollectorData.json" % i, "DBCollectorData", {"resp": {"c5": r}}) for i, r in enumerate(rows)]
+        ag = {}
+        B.merge_extra(recs, ag)
+        db23 = {"zbord": {}, "npc": {}, "spw": {}, "spm": {}}
+        try:
+            B.apply_extra(db23, ag["x"])
+        except Exception:
+            pass
+        return db23.get("resp", {}).get("c5")
+    check("R-23: respawns: 3+ timings before a single short one, of single ones the longest, more 3+ ones averaged, under 20 s none",
+          resp23({"n": 4, "s": 1200}, {"n": 1, "s": 60}) == 300 and resp23({"n": 1, "s": 60}, {"n": 2, "s": 600}) == 300
+          and resp23({"n": 3, "s": 900}, {"n": 3, "s": 1200}) == 350 and resp23({"n": 1, "s": 12}) is None and resp23({"n": 1, "s": 12}, {"n": 1, "s": 90}) == 90)
     kn = F.known_names({"npc": {1: ["Hogger"]}, "obj": {2: ["Mailbox"]}, "area": {3: ["The Deadmines", 0]},
                         "loc": {"deDE": {"area": {"3": "Die Todesminen"}, "obj": {"2": "Briefkasten"}}}})
-    check("review: known names: NPCs, objects, areas in every locale", kn == {"Hogger", "Mailbox", "The Deadmines", "Die Todesminen", "Briefkasten"})
+    check("review: known names: NPCs, objects, areas in every locale", kn == {"Hogger", "Mailbox", "The Deadmines", "Die Todesminen", "Briefkasten", "Kirtonos"})
     cmb5 = CB.Comb({}, {})
     cmb5.files = []
     bad5 = {"id": "cccccccccccc", "nav": {"dg": {"36": {"at": {"Mast Room": {"c657": float("inf"), "c1": float("nan"), "c2": 1}},
@@ -1581,6 +2005,43 @@ def feature_checks(tmp, check):
     two = UN.B64[4] + "AA" + "CAA" + "AAA" + "A" * 28 + "BAABACA" + "BAACADA"
     check("N-6: taking a polygon out of a tile leaves the others and the corners", UN.strip(two, {0})[9 + 28:] == "BAACADA" and UN.strip(two, {1}) == t3
           and UN.strip(two, set()) == two and UN.strip(two, {0, 1}) is None)
+    # R-18: AllTheThings follows the live game: a quest that needs more there needs that much, but never more than its own level
+    q_ = lambda *r: {"quest": {i: [n, l, m] for i, n, l, m in r}}
+    import merge as MG
+    mq, mr = MG.merge([("questie", q_((1, "A", 22, 15), (2, "B", 1, 1), (3, "C", 60, 55), (4, "D", 9, None))),
+                      ("att", q_((1, "A", None, 16), (2, "B", None, 7), (3, "C", None, 50), (4, "D", None, 6)))])
+    check("R-18: a quest's minimum level takes AllTheThings' when that is higher, not above the quest's own level",
+          [mq["quest"][i][2] for i in (1, 2, 3, 4)] == [16, 1, 55, 6] and mr["questMinRaised"] == 1)
+    fx = os.path.join(tmp, "fx-qmin.json")
+    json.dump({"qmin": {"1": 10, "2": 10, "3": 10, "4": 10, "5": 10}, "_about_qmin_1": "x", "_about_qmin_2": "x", "_about_qmin_3": "x", "_about_qmin_4": "x"}, open(fx, "w"))
+    d2 = {"quest": {1: ["A", 13, 6], 2: ["B", 13, 12], 3: ["C", 13, 6], 5: ["E", 13, 6]}, "qinfo": {3: {"minlv": 8}}}
+    B.apply_fixes(d2, fx, {}, {})
+    check("R-18: a hand-set minimum level only raises, not past a level it was offered at, and needs its source line",
+          [d2["quest"][i][2] for i in (1, 2, 3, 5)] == [10, 12, 6, 6] and 4 not in d2["quest"])
+    # R-19: what a trainer asks: his own list in game, then fixes.json, then the server databases up to the yellow level
+    def prof():
+        d = {"spell": {str(k): {"n": n} for k, n in ((11, "Heavy Leather"), (12, "Sandpaper"), (13, "Camp Chair"), (14, "Vest"), (15, "Fireball"), (16, "Twin"), (17, "Twin"), (18, "Taught"))},
+             "sla": {"11": [[165, 1, 125, 135, 0]], "12": [[202, 1, 130, 155, 0]], "13": [[202, 1, 20, 20, 0]], "14": [[165, 1, 90, 110, 0]],
+                     "16": [[202, 1, 50, 70, 0]], "17": [[202, 1, 60, 70, 0]], "18": [[165, 1, 80, 90, 0]]},
+             "trainer": {5: {"s": {11: [500, 165, 150, 0], 14: [100, 165, 70, 0], 118: [10, 165, 100, 0]}, "t": 2}, 6: {"s": {11: [500, 165, 150, 0]}, "t": 2}},
+             "tspell": {"118": {"learn": 18}}, "nsvc": {5: "tr", 6: "t"},
+             "trn": {9: {"Camp Chair (available)": [50, 5, "Engineering", 15], "Fireball": [10, 5, None, 0], "Twin": [10, 1, "Engineering", 30], "Expert Engineer": [10, 1, "Engineering", 125]}},
+             "_fixes": {"_about_skill": "x", "skill": {"12": 120, "13": 18}, "_about_notrainer": "x", "notrainer": [6]}}
+        B.profession_spells(d)
+        return d
+    d2 = prof()
+    check("R-19: recipes are learnable at the trainer's recorded skill, then the hand-set one, else no later than yellow",
+          {k: v[1] for k, v in d2["skt"].items()} == {"11": 125, "12": 120, "13": 15, "14": 70, "16": 1, "17": 1, "18": 80}
+          and d2["trainer"][5]["s"] == {11: [500, 165, 125, 0], 14: [100, 165, 70, 0], 118: [10, 165, 80, 0]})
+    check("R-19: a trainer only seen in game is one (only recipes with one meaning); a creature that isn't one goes",
+          d2["trainer"][9]["s"] == {"13": [50, 202, 15, 5]} and 6 not in d2["trainer"] and d2["nsvc"] == {5: "tr"})
+    now_ = 1798300000
+    old_ = [("a.json", "QuesticusCollect", {"trn": {"1": {"t": now_ - 11 * 86400, "s": [1]}}, "x": [now_ + 9 * 86400, True, 3]})]
+    check("own recordings that stopped coming in are reported, new ones aren't, nor a wrong clock's",
+          (B.own_quiet(old_, now_) or (0, 0))[1] == 11 and B.own_quiet(old_ + [("b", "c", {"t": now_ - 3600})], now_) is None and B.own_quiet([], now_) is None)
+    audit_2612(tmp, check)
+    suggestion_checks(tmp, check)
+    suggestion_checks_2(tmp, check)
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))

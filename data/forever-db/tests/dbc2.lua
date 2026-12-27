@@ -1,6 +1,6 @@
 
 DBCollectorData = {
-	["v"] = 1, ["id"] = "abc123abc123", ["epoch"] = 2, ["saved"] = 1800009100,
+	["v"] = 1, ["build"] = "1.60.1-71619", ["id"] = "abc123abc123", ["epoch"] = 2, ["saved"] = 1800009100,
 	["loot"] = { ["c:4242"] = { ["n"] = 10, ["i"] = { [5523] = 5 } } },
 	["rpend"] = { ["zzzzzzzzzzz1|l|c:4242"] = 3 },
 	["relay"] = {

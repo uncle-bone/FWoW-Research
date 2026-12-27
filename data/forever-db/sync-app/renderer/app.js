@@ -817,6 +817,7 @@ function render() {
   $("#sPath").textContent = s.wowOk ? s.settings.wowPath : "Not found - choose it";
   $("#sCollector").textContent = s.collectorInstalled ? "Installed (ForeverDB_Collector)" : "Not found - it comes with the ForeverDB addon";
   $("#sEvery").value = String(s.settings.everyMinutes); $("#sClear").checked = !!s.settings.clearAfterSend;
+  if (s.platform === "linux") $("#sStartName").textContent = "Start with the computer";
   $("#sStart").checked = !!s.settings.startWithWindows; $("#sTray").checked = !!s.settings.closeToTray;
   const a = s.addon || { installed: {} };
   const av = a.installed && a.installed.ForeverDB;
@@ -919,13 +920,16 @@ function drawChart(allDays, myDays) {
   if (!A.some(Boolean) && !Y.some(Boolean)) { box.replaceChildren(el("div", "empty", "Uploads will show here, day by day.")); return; }
   const W = 640, H = 216, L = 44, R = 14, T = 12, B = 26;
   const rawMax = Math.max(...A, ...Y, 1);
-  const step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000].find((v) => rawMax / v <= 4) || 100000;
+  // a "nice" step (1, 2 or 5 times a power of ten) giving at most 4 lines over the largest value, however big it is (audit
+  // 2026-12-26 #8: a false count of billions drew 36,000 grid lines)
+  let step = 1;
+  for (let p = 1; ; p *= 10) { const f = [1, 2, 5].find((m) => rawMax / (m * p) <= 4); if (f) { step = f * p; break; } if (p > 1e15) { step = rawMax / 4; break; } }
   const max = Math.ceil(rawMax / step) * step;
   const x = (i) => L + (i / 29) * (W - L - R), y = (v) => T + (1 - v / max) * (H - T - B);
   const line = (S) => S.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join(" ");
   const label = (d) => new Date(d * 86400000).toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
   let g = "";
-  for (let v = 0; v <= max; v += step) g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v >= 1000 ? v / 1000 + "k" : v}</text>`;
+  for (let v = 0; v <= max; v += step) g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v >= 1e9 ? v / 1e9 + "B" : v >= 1e6 ? v / 1e6 + "M" : v >= 1000 ? v / 1000 + "k" : v}</text>`;
   for (const i of [0, 7, 14, 21, 29]) g += `<text class="axis" x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 29 ? "end" : "middle"}">${label(days[i])}</text>`;
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Entries sent per day over the last 30 days, all collectors and you">
     ${g}<path class="a-all" d="${line(A)} L${x(29)} ${y(0)} L${x(0)} ${y(0)} Z"/><path class="l-all" d="${line(A)}"/><path class="l-you" d="${line(Y)}"/>

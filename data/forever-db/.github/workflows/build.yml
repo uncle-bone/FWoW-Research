@@ -20,7 +20,7 @@ on:
     types: [new-recordings]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: build-db
@@ -33,26 +33,24 @@ env:
   QUESTIE_GENERATED: ${{ vars.QUESTIE_GENERATED || 'on' }}
 
 jobs:
-  build:
+  # other projects' files are fetched and read here, some of them Lua that is run (tools/lua, tools/att): this job has no
+  # secret and may not write anything; only data goes on to the next one (tools/handover.py, audit 2026-12-26)
+  sources:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: main                      # the newest, also when this run was asked for before a checkup's commit
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Tests
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1 >/dev/null
-          python tests/run_tests.py
-          lua5.1 tests/collector_test.lua ForeverDB_Collector/DBCollector.lua
-          lua5.1 tests/collector_two_test.lua ForeverDB_Collector/DBCollector.lua
-          lua5.1 tests/api_test.lua slices/ForeverDB_API.lua
-          lua5.1 tests/bugreport_test.lua ForeverDB_Collector/BugReport.lua
-          lua5.1 tests/bugbutton_test.lua ForeverDB_BugButton/BugButton.lua
+      - name: Lua
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1 >/dev/null
 
       - name: Get the source databases
         env:
@@ -115,30 +113,46 @@ jobs:
       - name: Import every source
         run: |
           mkdir -p work/cache
+          # Drop Tables not reachable just now: the last copy
+          if [ -f work/src/droptables/data/shared.json ]; then mkdir -p work/cache/droptables && cp work/src/droptables/data/shared.json work/src/droptables/LICENSE-DATA work/cache/droptables/
+          elif [ -f work/cache/droptables/shared.json ]; then
+            mkdir -p work/src/droptables/data && cp work/cache/droptables/shared.json work/src/droptables/data/ && cp work/cache/droptables/LICENSE-DATA work/src/droptables/
+            echo "::warning::Drop Tables: the last good copy is used"
+          fi
           # re-import a source when its version OR the import tools changed
           TOOLS=$(cat tools/*.py tools/lua/*.lua tools/att/*.py tools/att/*.lua | sha256sum | cut -c1-12)
+          export ALLOW_SHRINK=${{ inputs.force && '1' || '' }}
           imp() {  # name ref command...
             local name=$1 ref=$2; shift 2
             [ -n "$ref" ] && ref="$ref-$TOOLS"
             [ -n "$ref" ] || { echo "skip $name (not fetched)"; return 0; }
             if [ -f "work/cache/$name.ref" ] && [ "$(cat work/cache/$name.ref)" = "$ref" ] && [ -f "work/cache/src-$name.json" ]; then
               echo "$name $ref: cached"; return 0; fi
-            "$@" && echo "$ref" > "work/cache/$name.ref" || echo "::warning::import of $name failed"
+            local f="work/cache/src-$name.json"
+            rm -f "$f.good"; [ -f "$f" ] && cp "$f" "$f.good"
+            # (a source that came back empty or much smaller doesn't replace the last good copy: a folder renamed
+            # upstream, a table that can't be read)
+            if "$@" && python tools/guard.py import "$f" "$f.good"; then echo "$ref" > "work/cache/$name.ref"
+            else
+              echo "::warning::import of $name failed - the last good copy stays"
+              if [ -f "$f.good" ]; then mv "$f.good" "$f"; else rm -f "$f"; fi
+            fi
+            rm -f "$f.good"
           }
           imp cmangos "$REF_CMANGOS" python tools/import_base.py work/src/cmangos/Full_DB work/cache/src-cmangos.json
           imp vmangos "$REF_VMANGOS" python tools/import_base.py work/src/vmangos work/cache/src-vmangos.json
           GEN=""; [ "$QUESTIE_GENERATED" = "off" ] && GEN="no-generated"
           CONV=work/src/questie/data/Forever/conversion.json
           # (+ its Forever translations in 9 languages, l10n/Forever with the trace-made ones on top)
-          imp questie "$REF_QUESTIE-$QUESTIE_GENERATED" sh -c "lua5.1 tools/lua/export.lua questie work/src/questie Forever work/cache/questie.json $GEN && lua5.1 tools/lua/export.lua l10n work/src/questie Forever work/cache/questie-l10n.json && python tools/import_addons.py questie work/cache/questie.json work/cache/src-questie.json --conversion $CONV --dungeons work/src/questie/support/Forever/Zones/dungeons.lua --l10n work/cache/questie-l10n.json"
+          imp questie "${REF_QUESTIE:+$REF_QUESTIE-$QUESTIE_GENERATED}" sh -c "lua5.1 tools/lua/export.lua questie work/src/questie Forever work/cache/questie.json $GEN && lua5.1 tools/lua/export.lua l10n work/src/questie Forever work/cache/questie-l10n.json && python tools/import_addons.py questie work/cache/questie.json work/cache/src-questie.json --conversion $CONV --dungeons work/src/questie/support/Forever/Zones/dungeons.lua --l10n work/cache/questie-l10n.json"
           # pfQuest positions are moved onto Forever's maps with QuestieDB's zone tables
-          imp pfquest "$REF_PFQUEST-$REF_QUESTIE" sh -c "lua5.1 tools/lua/export.lua pfquest work/src/pfquest work/cache/pfquest.json && python tools/import_addons.py pfquest work/cache/pfquest.json work/cache/src-pfquest.json --zones work/cache/questie.json --conversion $CONV"
+          imp pfquest "${REF_PFQUEST:+${REF_QUESTIE:+$REF_PFQUEST-$REF_QUESTIE}}" sh -c "lua5.1 tools/lua/export.lua pfquest work/src/pfquest work/cache/pfquest.json && python tools/import_addons.py pfquest work/cache/pfquest.json work/cache/src-pfquest.json --zones work/cache/questie.json --conversion $CONV"
           # AllTheThings: its own Lua runs (tools/att), then the Forever client tables it ships
           imp att "$REF_ATT" sh -c "python tools/att/prepare.py work/src/att/.contrib/.db work/att && lua5.1 tools/att/run.lua work/att/order.txt work/cache/att.json && python tools/import_att.py work/cache/att.json work/cache/src-att.json"
           imp client "$REF_ATT" python tools/import_client.py work/src/att/.contrib/.db/forever/.config/.wago work/cache/src-client.json
           # zone borders from the Forever client's own terrain (every outdoor continent's ADT map chunks, from
           # wago.tools for the client build ATT ships; only a small grid per continent is kept in the cache)
-          CB=$(ls work/src/att/.contrib/.db/forever/.config/.wago/AreaTable.*.csv 2>/dev/null | sed -E 's/.*AreaTable\.([0-9.]+)\.csv/\1/' | head -1)
+          CB=$(ls work/src/att/.contrib/.db/forever/.config/.wago/AreaTable.*.csv 2>/dev/null | sed -E 's/.*AreaTable\.([0-9.]+)\.csv/\1/' | sort -V | tail -1)
           if [ -n "$CB" ]; then
             echo "NEED_CLIENT_TABLES=1" >> "$GITHUB_ENV"   # the merge then requires terrain / clientloc / spells
             mkdir -p work/terrain-csv
@@ -153,12 +167,52 @@ jobs:
             # spells, recipes and skill lines from the NEWEST Forever client wago.tools has (ATT may ship an older build)
             LB=$(curl -sSf -A "forever-db/1" https://wago.tools/api/builds | python -c "import json,sys; print(json.load(sys.stdin)['wowf'][0]['version'])" 2>/dev/null || echo "$CB")
             echo "client build: ATT $CB, newest on wago.tools $LB"
-            imp spells "$LB-$REF_VMANGOS-$REF_CMANGOS" sh -c "python tools/import_spells.py '$LB' work/locales work/cache/src-spells.json \
+            imp spells "${REF_VMANGOS:+${REF_CMANGOS:+$LB-$REF_VMANGOS-$REF_CMANGOS}}" sh -c "python tools/import_spells.py '$LB' work/locales work/cache/src-spells.json \
               --spells work/cache/src-client.json,work/cache/src-vmangos.json,work/cache/src-cmangos.json"
           fi
           imp legacy "$REF_LEGACY" sh -c "lua5.1 tools/lua/export.lua ns work/cache/legacy.json work/src/legacy/Data/Legacy.lua work/src/legacy/Data/Explore.lua && python tools/import_extra.py legacy work/cache/legacy.json work/cache/src-legacy.json --locations work/src/legacy/tools/locations.json"
           [ -d work/src/inflight ] && imp inflight "$REF_INFLIGHT" sh -c "lua5.1 tools/lua/inflight.lua work/src/inflight work/cache/inflight.json && python -c \"import json; json.dump({'iflight': json.load(open('work/cache/inflight.json'))}, open('work/cache/src-inflight.json', 'w'))\""
           imp spf "$REF_SPF" sh -c "lua5.1 tools/lua/export.lua ns work/cache/spf.json \$(ls work/src/spf/Data/*.lua | grep -vE 'Credits|Heights|RoadCells|RoadEdges') && python tools/import_extra.py spf work/cache/spf.json work/cache/src-spf.json"
+
+      - name: Hand over (data and licence texts only)
+        run: python tools/handover.py pack handover
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sources
+          path: handover
+          retention-days: 1
+
+  build:
+    needs: sources
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1 >/dev/null
+          bash tests/all.sh
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: sources
+          path: handover
+
+      - name: Take over the sources
+        run: |
+          python tools/handover.py take handover
+          rm -rf handover
 
       - name: Merge and cross-check the sources
         run: |
@@ -238,15 +292,22 @@ jobs:
           mkdir -p dist
           mkdir -p addon-src/collected app-uploads
           # auction house prices per rule set (tools/economy.py's archive, release "economy", made by the checkup)
-          gh release download economy -R "${{ github.repository }}" -p ingame.json.gz -D work --clobber 2>/dev/null \
-            || echo "no auction house history yet"
+          for try in 1 2 3; do
+            gh release download economy -R "${{ github.repository }}" -p ingame.json.gz -D work --clobber && break
+            sleep $((try * 10))      # (still not there: the check below stops a release without the prices it had)
+          done
           # recorded/ keeps every recording for good (counts never go down, nothing recorded is ever dropped)
-          # other players' data (DBCollector, relays) waits in incoming/ - only what the weekly checkup
+          # other players' data (DBCollector, relays) waits in incoming/ - only what the checkup
           # (comb.yml) passed into combed/ goes into the database
           python tools/build.py --base work/base.json --collected collected addon-src/collected app-uploads --keep recorded --incoming incoming --combed combed --feed feed/feed.json --out dist/forever.json \
             $( [ -f work/ingame.json.gz ] && echo --economy work/ingame.json.gz ) \
             --sources-json work/sources.json --droptables work/src/droptables/data/shared.json \
             --source-note "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings"
+
+      - name: Nothing got lost?
+        run: |
+          [ -f manifest.json ] || exit 0
+          ALLOW_SHRINK=${{ inputs.force && '1' || '' }} python tools/guard.py build dist/forever.json manifest.json
 
       - name: Changed?
         id: diff
@@ -256,22 +317,32 @@ jobs:
           NEW=$(python -c "import json;print(json.load(open('dist/forever.json'))['meta']['hash'])")
           # compared with what is really published (the "latest" release's notes say "Hash <hash>"), not manifest.json:
           # if a release or CurseForge upload failed after the commit, the next run publishes again (audit 2026-12-13)
-          OLD=$(gh release view latest -R "${{ github.repository }}" --json body --jq .body 2>/dev/null | grep -o 'Hash [0-9a-f]*' | head -1 | cut -d' ' -f2 || true)
+          for try in 1 2 3; do
+            BODY=$(gh release view latest -R "${{ github.repository }}" --json body --jq .body 2>/tmp/err.txt) && break
+            grep -qi "not found" /tmp/err.txt && break            # (the very first release)
+            [ $try = 3 ] && { cat /tmp/err.txt; echo "::error::the published release can't be read - try again later"; exit 1; }
+            sleep $((try * 10))
+          done
+          OLD=$(echo "$BODY" | grep -o 'Hash [0-9a-f]*' | head -1 | cut -d' ' -f2 || true)
           echo "new=$NEW" >> "$GITHUB_OUTPUT"
           if [ "$NEW" = "$OLD" ] && [ "${{ inputs.force }}" != "true" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Keep recordings (also when the data didn't change)
         if: steps.diff.outputs.changed != 'true'
         run: |
-          if [ -n "$(git status --porcelain recorded incoming feed)" ]; then
+          # (incoming/ is the checkup's: it keeps the same uploads itself. Two runs writing it lost entries, audit 2026-12-26)
+          git checkout -q -- incoming; git clean -fdq incoming
+          if [ -n "$(git status --porcelain recorded feed)" ]; then
             git config user.name "forever-db bot"
             git config user.email "actions@users.noreply.github.com"
-            git add recorded incoming feed
+            git add recorded feed
             git commit -m "Keep recordings" && git pull -q --rebase -X theirs origin main && git push origin HEAD:main
           fi
 
       - name: Slices
         if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           for spec in slices/*.json; do
             name=$(basename "$spec" .json)
@@ -290,6 +361,19 @@ jobs:
             (cd "out/$name" && zip -qr "../../dist/$name.zip" "$target")
           done
           gzip -kf dist/forever.json
+          # one file per table with a description of every column, and what changed since the last release (2026-12-26);
+          # neither may stop a release
+          python tools/tables.py dist/forever.json dist/tables.zip || { rm -f dist/tables.zip; echo "::warning::tables.zip not made"; }
+          # what players recorded, on its own, for QuestieDB's maintainers
+          python tools/questiedb_export.py dist/questiedb-recordings.json.gz dist/forever.json recorded combed \
+            || { rm -f dist/questiedb-recordings.json.gz; echo "::warning::no recordings export"; }
+          mkdir -p work/last
+          for try in 1 2 3; do
+            gh release download latest -R "${{ github.repository }}" -p forever.json.gz -D work/last --clobber && break
+            sleep $((try * 10))
+          done
+          python tools/changes.py work/last/forever.json.gz dist/forever.json dist/CHANGES.md dist/changes-short.md \
+            || { rm -f dist/CHANGES.md dist/changes-short.md; echo "::warning::no list of changes"; }
           # the API on the real folder before anything is published
           lua5.1 tests/api_test.lua slices/ForeverDB_API.lua out/forever/ForeverDB
 
@@ -342,13 +426,19 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           cp dist/report.md REPORT.md
           cp dist/COVERAGE.md COVERAGE.md     # what the database still lacks, per zone (Ivy #5)
-          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector ForeverDB_BugButton ForeverDB_Nav ForeverDB_Nav_Instances REPORT.md COVERAGE.md recorded incoming feed
+          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector ForeverDB_BugButton ForeverDB_Nav ForeverDB_Nav_Instances REPORT.md COVERAGE.md recorded feed
           git commit -m "ForeverDB $VERSION (data ${{ steps.diff.outputs.new }})" || true
+          git checkout -q -- incoming; git clean -fdq incoming       # (the checkup keeps these itself)
           # main may have moved while this built (the 30-minute data checkup, a push): put this commit on top
-          git pull -q --rebase -X theirs origin main
-          git tag "v$VERSION"
-          # main and the tag together or neither (audit 2026-12-13)
-          git push --atomic origin HEAD:main "v$VERSION"
+          # - and test what that makes: it goes to every player (audit 2026-12-26)
+          for try in 1 2 3; do
+            git pull -q --rebase -X theirs origin main
+            bash tests/all.sh > /tmp/tests.log 2>&1 || { tail -40 /tmp/tests.log; echo "::error::main moved while this built and its tests fail - nothing published"; exit 1; }
+            git tag -f "v$VERSION"
+            # main and the tag together or neither (audit 2026-12-13)
+            git push --atomic origin HEAD:main "v$VERSION" && break
+            [ $try = 3 ] && exit 1
+          done
           echo "NOTES=ForeverDB $VERSION, built $(date -u +%F) from the Forever client tables + AllTheThings ${REF_ATT}, QuestieDB ${REF_QUESTIE}, VMaNGOS ${REF_VMANGOS}, cMaNGOS ${REF_CMANGOS}, pfQuest ${REF_PFQUEST}, LegacyForever ${REF_LEGACY}, Shortest Path Forever ${REF_SPF}, Drop Tables ${REF_DROPTABLES}, Kovarel's reputation reference (kovarel.com, with permission) + recordings. Hash ${{ steps.diff.outputs.new }}. See report.md for the cross-check." >> "$GITHUB_ENV"
 
       - name: Upload ForeverDB to CurseForge
@@ -367,11 +457,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # (the notes start with $NOTES: its "Hash" is what the next run compares with)
+          { echo "$NOTES"; echo; cat dist/changes-short.md 2>/dev/null || true; } > dist/notes.md
+          FILES="dist/forever.json.gz $(ls dist/*.zip) dist/report.md dist/report.json dist/coverage.json dist/COVERAGE.md $(ls dist/CHANGES.md dist/questiedb-recordings.json.gz 2>/dev/null || true)"
           if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest dist/forever.json.gz dist/*.zip dist/report.md dist/report.json dist/coverage.json dist/COVERAGE.md --clobber
-            gh release edit latest --title "Forever database (latest)" --notes "$NOTES"
+            gh release upload latest $FILES --clobber
+            # an extra file that couldn't be made this time: the old one would sit beside newer data
+            for f in tables.zip CHANGES.md questiedb-recordings.json.gz; do
+              [ -f "dist/$f" ] || gh release delete-asset latest "$f" --yes 2>/dev/null || true
+            done
+            gh release edit latest --title "Forever database (latest)" --notes-file dist/notes.md
           else
-            gh release create latest dist/forever.json.gz dist/*.zip dist/report.md dist/report.json dist/coverage.json dist/COVERAGE.md --title "Forever database (latest)" --notes "$NOTES"
+            gh release create latest $FILES --title "Forever database (latest)" --notes-file dist/notes.md
           fi
 
       - name: Tell other repos

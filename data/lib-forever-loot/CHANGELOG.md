@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.12.27
+
+- Where else items drop: 2660 items, from 1763 creatures and 468 objects (9 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 372 bosses, 38 instances, 6538 item references, 6197 items; everything matches.
+
+## 2026.12.26.3
+
+- New loot: 3 items.
+  - Uldaman, Obsidian Sentinel: Plans: Officer's Boots (251398)
+  - Uldaman, Shared: Pattern: Stalker's Mail Gauntlets (252918)
+  - Blackrock Depths, Shared: Pattern: Stalker's Mail Gauntlets (252918)
+- Loot gone: 1 item.
+  - Blackrock Depths, Ribbly Screwspigot: Pattern: Stalker's Mail Gauntlets (252918)
+- Chances updated from players' drops: 19 loot rows.
+- Where else items drop: 2660 items, from 1763 creatures and 468 objects (9 new, 88 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 372 bosses, 38 instances, 6538 item references, 6197 items; everything matches.
+
 ## 2026.12.26.2
 
 - Where else items drop: 2651 items, from 1760 creatures and 467 objects (5 updated from players' drops).

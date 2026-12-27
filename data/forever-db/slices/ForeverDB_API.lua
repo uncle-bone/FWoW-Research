@@ -79,7 +79,7 @@ function API.GetQuest(id)
   local x = row("qx", id) or {}
   return { id = id, title = r[1], level = r[2], minLevel = r[3], givers = list(row("qg", id)), enders = list(row("qe", id)),
     preQuestSingle = copy(x[3]), preQuestGroup = copy(x[4]), exclusiveTo = copy(x[5]), breadcrumbFor = x[6], nextInChain = x[7],
-    flags = API.QuestFlags(id), gaps = API.Gaps("q" .. id), secret = API.Secret("q" .. id) }
+    likelyClass = not x[2] and row("qclass", id) or nil, flags = API.QuestFlags(id), gaps = API.Gaps("q" .. id), secret = API.Secret("q" .. id) }
 end
 
 -- every known source of an item dropping it: { { source = "c123" / "o45" / "i67", chance = 0-1 or nil (unknown),
@@ -98,8 +98,13 @@ function API.GetDrops(item)
         local e = { source = key, chance = (r[i + 1] or 0) > 0 and r[i + 1] / 10000 or nil }
         local s = row("seen", key)
         if s and s[item] then e.looted = s[item][2] end
+        -- a quest item counted by players who needed it: that is the chance itself, over their own kills
+        local sq = row("seenq", key)
+        if sq and sq[item] then e.looted, e.whileNeeded = sq[item][2], true end
+        local em = kind == "c" and row("empty", r[i])
+        if em and em[2] > 0 then e.emptyCorpses = em[1] / em[2] end
         local sr = row("seenr", key)
-        if sr and sr[item] and sr[item][2] > 0 then
+        if sr and sr[item] and sr[item][2] > 0 and not e.whileNeeded then
           e.recent = { chance = math.min(1, sr[item][1] / sr[item][2]), looted = sr[item][2] }
         end
         out[#out + 1] = e
@@ -212,3 +217,99 @@ end
 
 -- what the database still lacks for "q<quest>" / "c<npc>" / "o<object>" (letters, see API.md), or nil
 function API.Gaps(key) return row("gaps", key) end
+
+---------------------------------------------------------------------------
+-- Dungeons and raids (inst + dng, dstat, enc, idg)
+---------------------------------------------------------------------------
+-- id = the instance map id (GetInstanceInfo's 8th value) -> { id, name, level (lowest), raid, areas = { area id, ... },
+-- entrances = { { map = uiMap, x, y (0-1000) }, ... }, bosses = { { npcs = { id, ... }, name, encounter, items = { item, ... },
+-- minute (into the run, players' median) }, ... } in order, rares, quests, runs = { runs, cleared, minutes, xp, level, groupSize },
+-- rooms = API.Dungeon(id) }, or nil
+function API.GetInstance(id)
+  id = num(id)
+  local r = id and row("inst", id)
+  if not r then return nil end
+  local o = { id = id, name = r.n, level = r.lv, raid = r.raid == 1, areas = list(r.a), entrances = {}, bosses = {}, rares = list(r.r), quests = list(r.q),
+    rooms = API.Dungeon(id) }
+  for i = 1, #(r.x or {}) - 2, 3 do o.entrances[#o.entrances + 1] = { map = r.x[i], x = r.x[i + 1], y = r.x[i + 2] } end
+  local st = (t("dstat") or {})[tostring(id)] or (t("dstat") or {})[id]
+  for _, b in ipairs(r.b or {}) do
+    local npcs = list(b.n)
+    local n = npcs[1] and row("npc", npcs[1])
+    local e = b.e and row("enc", b.e)
+    local k = st and st.boss and b.e and (st.boss[tostring(b.e)] or st.boss[b.e])
+    o.bosses[#o.bosses + 1] = { npcs = npcs, name = n and n[1] or e and e[1] or nil, encounter = b.e, items = list(b.i), minute = k and k[2] or nil }
+  end
+  if st then o.runs = { runs = st.runs, cleared = st.clr, minutes = st.t, xp = st.xp, level = st.lv, groupSize = st.g } end
+  return o
+end
+-- every dungeon and raid there is: { instance map id, ... } sorted
+function API.Instances()
+  local o = {}
+  for id in pairs(t("inst") or {}) do if num(id) then o[#o + 1] = num(id) end end
+  table.sort(o)
+  return o
+end
+
+---------------------------------------------------------------------------
+-- Search by name
+---------------------------------------------------------------------------
+-- small letters for the alphabets the game has (string.lower only knows A-Z)
+local LOW = {}
+do
+  local function span(b, from, to, b2, shift) for c = from, to do LOW[string.char(b, c)] = string.char(b2, c + shift) end end
+  span(195, 128, 150, 195, 32); span(195, 152, 158, 195, 32)                -- A-grave .. Thorn
+  span(208, 144, 159, 208, 32); span(208, 160, 175, 209, -32)               -- Cyrillic A .. Ya
+  LOW["\208\129"] = "\209\145"; LOW["\197\146"] = "\197\147"
+end
+local function lower(s) return (s:lower():gsub("[\195\197\208][\128-\191]", LOW)) end
+
+local function find(tname, text, limit)
+  if type(text) ~= "string" then return nil end
+  text = lower(text:gsub("^%s+", ""):gsub("%s+$", ""))
+  limit = math.max(1, num(limit) or 20)
+  if #text < 2 then return {} end
+  local locale = GetLocale and GetLocale()
+  local L = rawget(_G, "ForeverDBLocale")
+  local names, other = L and L.loc or {}, L and L.meta and L.meta.locFallback or {}
+  local own = (names[locale or ""] or {})[tname] or {}
+  local back = (names[other[locale or ""] or ""] or {})[tname] or {}       -- (esMX: what esES has)
+  local hits = {}
+  for id, r in pairs(t(tname) or {}) do
+    local best, shown
+    for i = 1, 3 do
+      local n
+      if i == 1 then n = own[id] elseif i == 2 then n = back[id] else n = r[1] end
+      if type(n) == "table" then n = n[1] end
+      if type(n) == "string" then
+        shown = shown or n
+        local l = lower(n)
+        local at = l:find(text, 1, true)
+        local rank = at and (l == text and 1 or at == 1 and 2 or l:sub(at - 1, at - 1):find("[%s%p]") and 3 or 4)
+        if rank and (not best or rank < best) then best = rank end
+      end
+    end
+    if best then hits[#hits + 1] = { id = id, name = shown, rank = best } end
+  end
+  table.sort(hits, function(a, b)
+    if a.rank ~= b.rank then return a.rank < b.rank end
+    if #a.name ~= #b.name then return #a.name < #b.name end
+    return a.id < b.id
+  end)
+  local o = {}
+  for i = 1, math.min(limit, #hits) do o[i] = { id = hits[i].id, name = hits[i].name } end
+  return o
+end
+-- { { id, name }, ... }: the whole name first, then names that start with the text, then a word that does, then the rest. In the
+-- player's language when ForeverDB_Locales is loaded (English always works too). It goes through every name: call it when the
+-- player has typed, not every frame.
+function API.FindItem(text, limit) return find("item", text, limit) end
+function API.FindNPC(text, limit) return find("npc", text, limit) end
+function API.FindQuest(text, limit) return find("quest", text, limit) end
+
+-- Blizzard's hotfixes that changed drops, spawns or herbs: { { date = "2026-12-17", text, keys = { "i13468", ... } }, ... }
+function API.Hotfixes()
+  local o = {}
+  for _, h in ipairs(t("hotfix") or {}) do o[#o + 1] = { date = h[1], text = h[2], keys = list(h[3]) } end
+  return o
+end

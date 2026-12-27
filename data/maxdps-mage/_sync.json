@@ -1,0 +1,134 @@
+{
+ "branch": "master",
+ "file_count": 30,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 1135,
+   "sha256": "9f9299cdb5325fe7431effe81031571f3d87b8d3868da1a2fe04dda539b6e592"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 93,
+   "sha256": "2e906f1c8207e58ed27ba9ce8b0df060274bc454b8773020b11560723fdb9a31"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 696,
+   "sha256": "2a42be36a9958c0fb100ae55aac302573f1d1c9197e4dd51e9567a2632f957a5"
+  },
+  "MaxDps_Mage.toc": {
+   "bytes": 1540,
+   "sha256": "8ecce47faf0436c5cfb615c68fd14a6d8884ef6215f4a576df49dbfa24153f74"
+  },
+  "README.md": {
+   "bytes": 413,
+   "sha256": "1f26b5757fb79c09049c5e1573a1635f27e14b942a38591ad8e5200de7cd4e9f"
+  },
+  "Specialization/Arcane.lua": {
+   "bytes": 3397,
+   "sha256": "148a737afdb91b834a233703c84b09d213199db2951af3f35ec4ae6298f82f89"
+  },
+  "Specialization/Cata/Arcane.lua": {
+   "bytes": 12103,
+   "sha256": "44333f543fe8e66a891233c60d336432c78563200154ef78ae07c30ca0b2dd14"
+  },
+  "Specialization/Cata/Fire.lua": {
+   "bytes": 9119,
+   "sha256": "3a207b2934d1fcb6bc839fd20ed49fb0a732665bcc8eff845acaebab6426d77b"
+  },
+  "Specialization/Cata/Frost.lua": {
+   "bytes": 10431,
+   "sha256": "3a54183884796782791ddb97a9d9dd21844221e968d0a045fda2483b4105fa32"
+  },
+  "Specialization/Classic/Arcane.lua": {
+   "bytes": 6446,
+   "sha256": "8326cd763045a0d86682d8816b7f55f9b890f4595cca6724d0c093226b2f2f18"
+  },
+  "Specialization/Classic/Fire.lua": {
+   "bytes": 5424,
+   "sha256": "df103405a9773e6bddaaeae4e83a16c95c7b8a45fe93f596839935681e0b3c13"
+  },
+  "Specialization/Classic/Frost.lua": {
+   "bytes": 4360,
+   "sha256": "3d966888ef2044126d662e860cb7b8b1a6bea0b83eebd4c7ee307d84d398f609"
+  },
+  "Specialization/Fire.lua": {
+   "bytes": 3414,
+   "sha256": "a6ad1cc44e13fda178afacf4adedcc1dbb6e21337436c8a6d4740ebd136cce06"
+  },
+  "Specialization/Forever/Arcane.lua": {
+   "bytes": 2884,
+   "sha256": "3b3f10d5f5db36aa91d16d63433343358d1c0cbfe6c3cf59cc2a3a513d691e1f"
+  },
+  "Specialization/Forever/Fire.lua": {
+   "bytes": 4044,
+   "sha256": "8c972bf8016fa61ea06385fa7de561588be2db504896658634c73eb55578ed1f"
+  },
+  "Specialization/Forever/Frost.lua": {
+   "bytes": 1814,
+   "sha256": "5a35d65fca9bc40fdf31b6fe99d26e54498dd8a6d79cab837aaf3f28906f89be"
+  },
+  "Specialization/Frost.lua": {
+   "bytes": 3385,
+   "sha256": "157a57a15602c095685738cbec728983ff8a541bd707b6fd9a78a95e3f7b5b1d"
+  },
+  "Specialization/Mop/Arcane.lua": {
+   "bytes": 12858,
+   "sha256": "a63c9838d81b005e1da20b19feb987d8d84584c480202cccf8543ea7b0c209cc"
+  },
+  "Specialization/Mop/Fire.lua": {
+   "bytes": 10288,
+   "sha256": "a5a4d14cd2229ad79552b56719f44c1ff024bfe59e13a17976d3a8674a0e3328"
+  },
+  "Specialization/Mop/Frost.lua": {
+   "bytes": 13433,
+   "sha256": "190a4f8ff17c097e4284312ce8e66516f593d98ebe5a68afcce38aa18102d016"
+  },
+  "Specialization/TBC/Arcane.lua": {
+   "bytes": 6126,
+   "sha256": "705f9ba13d9f60675cc25f6db01daea3614d1c98a72ba4f7cd905955070316d1"
+  },
+  "Specialization/TBC/Fire.lua": {
+   "bytes": 6127,
+   "sha256": "d9c1d9e54ba452cbac21cd6d9d8e57eebcf0fff725cef2038ab13ba2fb7aa484"
+  },
+  "Specialization/TBC/Frost.lua": {
+   "bytes": 6705,
+   "sha256": "3a22a5ca5dd75a9654c852e3a4417009c53baaff9e6a61d08d7d4f0d2f6b4bc3"
+  },
+  "Specialization/TWW/Arcane.lua": {
+   "bytes": 41024,
+   "sha256": "adb9d16ad09967d8dc4dc5f639f02a47b568b95bed87a03f91eaf9ba7b62445a"
+  },
+  "Specialization/TWW/Fire.lua": {
+   "bytes": 40904,
+   "sha256": "d8d371874a6126b2e3df15b5b9c57d993d90a303c1e08f25ee57c5860921c345"
+  },
+  "Specialization/TWW/Frost.lua": {
+   "bytes": 46306,
+   "sha256": "826fb01909d1fae99f8c8796f3416a07ed82ffe6ee5065608e592e8097ad1730"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:30Z",
+ "source": "https://github.com/kaminaris/MaxDps-Mage",
+ "total_bytes": 294759,
+ "upstream_commit": {
+  "date": "2026-12-04T07:21:05Z",
+  "message": "Update All Forever",
+  "sha": "85a98bd29bb79729674a952c87f422d823eaca40"
+ }
+}

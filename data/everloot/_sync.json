@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 3964,
+ "file_count": 3967,
  "files": {
   ".dockerignore": {
    "bytes": 567,
@@ -2382,6 +2382,10 @@
    "bytes": 1877,
    "sha256": "677c463c23bb9c1ebb9955ff6d571473ff8614dfd7cfb9b5d4709c6e830d5354"
   },
+  "docs/evals/boss-name-ids-2026-12-17.md": {
+   "bytes": 17209,
+   "sha256": "d10975d5edc35f0e29a22ff947f9daaecedc1e895c656e75b5e9980c77c5f3f7"
+  },
   "docs/evals/mcp-descriptions-2026-11-10.md": {
    "bytes": 2564,
    "sha256": "4ceebaea81621e57622ed4e47dec743bbc9f20a5d71042e71716933519e4a5d7"
@@ -2819,8 +2823,8 @@
    "sha256": "c0a7c378cd1d25345b680612bdf095fb42f046b5f44d27ce47bb65d3a739a917"
   },
   "kb/changes/ecosystem.json": {
-   "bytes": 13898,
-   "sha256": "08c1090f7c9948e665b8a07c08a2d92840b514f271c06e05a34fe4614b7521ce"
+   "bytes": 13583,
+   "sha256": "c80459b2568d8b53febc51e5e9e20d3536006cd4bd454c766fbc213726b82be6"
   },
   "kb/curated/blue-accounts.json": {
    "bytes": 699,
@@ -3094,6 +3098,10 @@
    "bytes": 5753,
    "sha256": "7d5969ba77a73e6a9515de5d6e3651674af192332e95d081525a43fbef6aaff8"
   },
+  "kb/scripts/boss-name-ids.ts": {
+   "bytes": 5236,
+   "sha256": "5d8f1910123c602a495db974f4354ce966b4f578187d7d689471c3338dbb801a"
+  },
   "kb/scripts/export-recipe-items.mts": {
    "bytes": 1625,
    "sha256": "cf804275f2b2ebfc732ba235447673102292740d67fd2f6fbb97982bf63db633"
@@ -3279,16 +3287,16 @@
    "sha256": "6291dbe754d3feef448322109c370bf24595ead499433f0f4494367528d0a10c"
   },
   "kb/src/blizzard-auctions/blizzard-auctions.test.ts": {
-   "bytes": 17232,
-   "sha256": "0cb8922fbbbe35452f09b1cb7f8d4a0ad891d36e7d96cc7274cce828b9042c21"
+   "bytes": 22604,
+   "sha256": "d26a098ff8a0536bc6e45986cf0fb23510f60aaed9c820232e9b92f5be73c60a"
   },
   "kb/src/blizzard-auctions/index.ts": {
    "bytes": 1359,
    "sha256": "fa01ab7e9ffb6dcb09a641c31f07a97a7f0863e39c57f2e5c82f5155ffc61226"
   },
   "kb/src/blizzard-auctions/job.ts": {
-   "bytes": 7433,
-   "sha256": "2677204da5cf383948076db61acca849ce33744ea71ad9ca805621b955e2099e"
+   "bytes": 10023,
+   "sha256": "85a5ce296368cbf74480e5a4d38b82e9f92256121604b4a23c2cf865ff372243"
   },
   "kb/src/blizzard-auctions/store.ts": {
    "bytes": 3462,
@@ -3671,8 +3679,8 @@
    "sha256": "4afee15335ec520dd0fe22fbabe4c0eb8776edb15b6b19af534eb726dd42fb86"
   },
   "kb/src/files-evidence.ts": {
-   "bytes": 25261,
-   "sha256": "9c3dd4d6a6f6b6a3e106a983980c7a3890cb4e9e2f8f62ea0730b4ddabb23f41"
+   "bytes": 25830,
+   "sha256": "e94ba52d95a814837746f8914cf9bf174fc750850a74c6bf2b590b28489a2a53"
   },
   "kb/src/flight-evidence.ts": {
    "bytes": 6499,
@@ -3975,8 +3983,8 @@
    "sha256": "7fb1cadc5c7c91b9802cce4727b1506981197be84d0f863525c38f529f7d35d3"
   },
   "kb/src/question-eval.ts": {
-   "bytes": 12577,
-   "sha256": "9c13c8d35b61a04d27613821b9007e8e3cce8c2183fbe30232d9504033e7e604"
+   "bytes": 12976,
+   "sha256": "668c2694336593a018b29217415092ff63fde23731c40e2b45f29747afe7450c"
   },
   "kb/src/racial-notes.ts": {
    "bytes": 3129,
@@ -4575,8 +4583,8 @@
    "sha256": "0be3b416764685b19efdbe562a6036d402c999a90e1a5cc4355d981579fe934d"
   },
   "kb/test/files-evidence.test.ts": {
-   "bytes": 13794,
-   "sha256": "85994e226daaa6159487275f1f36576c63bf6e9c0e41667d868cad20380e60f7"
+   "bytes": 13981,
+   "sha256": "13eae51d98514164dceb87935b719d5d87b09e92a301f5ef8916d642aec76aca"
   },
   "kb/test/fixtures/blue/README.md": {
    "bytes": 568,
@@ -4979,8 +4987,8 @@
    "sha256": "8f44bd625e68ab8480e602f4fb4d864db4769e2ce13e8eed2f5e32e5c4731131"
   },
   "kb/test/question-bank.test.ts": {
-   "bytes": 21488,
-   "sha256": "6ca1b90dea323c3a2ad1b91d797cd48f28bd7323af33d59304469b0bd0f7d455"
+   "bytes": 23371,
+   "sha256": "c2dab02a2bf0aed09ea37378f60fdb7429040ed3e0177fafb1c44c6101eaed07"
   },
   "kb/test/raid-buffs.test.ts": {
    "bytes": 9922,
@@ -9231,16 +9239,16 @@
    "sha256": "da5bb398bf91e96a8c8a5ff01f9e2dc192f3e9a1b4f5ddb1677663ccb126bfc9"
   },
   "web/src/app/database/instances/[instance]/onyxia-attunement.tsx": {
-   "bytes": 3687,
-   "sha256": "1662ccc04bf81526750a0635d08d71456c2bf100f5d3ea7801339e58a6603450"
+   "bytes": 3523,
+   "sha256": "c7e07c78b17be222d710d89c925aa686a1c2b319751cfb250d47b6d6c95e8ebe"
   },
   "web/src/app/database/instances/[instance]/opengraph-image.tsx": {
    "bytes": 1311,
    "sha256": "f778e5321677e6e36410f108fe2bb922454ae3ac55de12cbcd660810dcb66b31"
   },
   "web/src/app/database/instances/[instance]/page.tsx": {
-   "bytes": 35853,
-   "sha256": "681f4bc5fc8e4b60dcdb72fe3e270047baaf43e4ff1cd2cd2a83cc0813e9b42d"
+   "bytes": 37455,
+   "sha256": "bdfb8b9a22b950765acb74183117b126318d833408976b9754769ae95937546a"
   },
   "web/src/app/database/instances/[instance]/raid-entry.tsx": {
    "bytes": 1660,
@@ -9251,8 +9259,8 @@
    "sha256": "bf11f09be5bbaa02012af9d669feebe31d0c9540fed40cf3d2d26ea644498f7d"
   },
   "web/src/app/database/instances/instances.test.tsx": {
-   "bytes": 52086,
-   "sha256": "475980ddee4610c33becee9bc3cc4f6297c59d32c48a7c221c2bcfe54df5c7a8"
+   "bytes": 56088,
+   "sha256": "5499bc495fec77d5b6ee3f25ae19df8d6af4871a64322ad8b63feac5bce17090"
   },
   "web/src/app/database/instances/page.tsx": {
    "bytes": 24604,
@@ -9339,12 +9347,16 @@
    "sha256": "2d82d9bdb8a0fa736efcdb7ddbea2f281a22aa299dc1bc4af5c5f33aea432a8e"
   },
   "web/src/app/database/items/category-page.tsx": {
-   "bytes": 36015,
-   "sha256": "92901435e5f47e5ad2f6a86f0be73dbf78579c2e06ba43c29fb9999e5cc99278"
+   "bytes": 36491,
+   "sha256": "14b48d5185e9c4ca6e8b8069689a4dc2a937259c0e2de6d3dc3d60005fdea1b8"
   },
   "web/src/app/database/items/icons.test.tsx": {
    "bytes": 25557,
    "sha256": "6eb269ea249dca0d4eae155074c111787b19d5c1a13096d89238cc14fc76f0bd"
+  },
+  "web/src/app/database/items/item-groups.test.tsx": {
+   "bytes": 4780,
+   "sha256": "3d4874f5491202efeb1094293d3fc1997d9c6335dd715390d92211276b21bd55"
   },
   "web/src/app/database/items/page.tsx": {
    "bytes": 617,
@@ -9911,8 +9923,8 @@
    "sha256": "86ae4dfff9d5ff8bafe4b042321c7474c5dd30bd275ebf26a0055a76f1d5e598"
   },
   "web/src/app/guides/darkmoon-faire/page.tsx": {
-   "bytes": 5001,
-   "sha256": "cdcd4f1b3eb3faf39f26232d5e4f23e09e075bbf551900fb39c788de44df8345"
+   "bytes": 5845,
+   "sha256": "8f8ae431e6bdecf1ab3e9db63eb648cfa7bd128dd33416a4e9cacd149c41ac6a"
   },
   "web/src/app/guides/disenchant-or-sell/BandPrices.tsx": {
    "bytes": 1716,
@@ -10503,8 +10515,8 @@
    "sha256": "35516d531ede70ace23eb3c68e8ed7236963bc61f83dce37e6ec822bd955053a"
   },
   "web/src/app/seo-pages.test.tsx": {
-   "bytes": 16986,
-   "sha256": "a89d101e871ebe707695d5c20eff70a10dbccc8e1430463cbcacd951fb9cfd31"
+   "bytes": 17203,
+   "sha256": "670a63027ec5cb66720c4ad23e7d056b787844cc4af0adf021a0473332c39dab"
   },
   "web/src/app/settings/ArmoryConnection.tsx": {
    "bytes": 4293,
@@ -10815,12 +10827,12 @@
    "sha256": "76df8292348a4b33d1b825e3839ea8f945761f7c24af0ebf06350fbaadd4986e"
   },
   "web/src/app/tools/bags/page.test.tsx": {
-   "bytes": 9173,
-   "sha256": "fb1167a8a064a3949fe04283ffe781018fb39059ed56e71a81c6f8fcd836207e"
+   "bytes": 10425,
+   "sha256": "818b0a911dde90fef4afacddf3a4ae7cf759a62e78a4666923473cade31e7826"
   },
   "web/src/app/tools/bags/page.tsx": {
-   "bytes": 10983,
-   "sha256": "24e08ebd2f56f25f95bbe04a745f2ed81f5e2f8a3419622c3f260ce48fc7d39c"
+   "bytes": 10883,
+   "sha256": "821818962ed5cc91e33819592383279e7e61796a7bf6014fafcec3b600275394"
   },
   "web/src/app/tools/bags/value/AddItem.tsx": {
    "bytes": 5824,
@@ -11055,12 +11067,12 @@
    "sha256": "8c3a09b5ccd4faaaf963c642904ada8fbef894894bf5e9635bd06f3f3e2eed28"
   },
   "web/src/app/tools/professions/[profession]/gathering/guide.tsx": {
-   "bytes": 23751,
-   "sha256": "6ddcb12bb052ec5dd6efade7e4fc19b7bd9893eb4309ce98c05c65f4427682ba"
+   "bytes": 24324,
+   "sha256": "ad5a6e0420a04c26bb40ba11f0a102dc6d96331cd1ae7d435336a3ed9f4fa485"
   },
   "web/src/app/tools/professions/[profession]/gathering/page.test.tsx": {
-   "bytes": 11971,
-   "sha256": "52ae43e7f65face2dc84a6cefdc7dedb9c23745f951f751f6ee244ead4d8ac4c"
+   "bytes": 13631,
+   "sha256": "cf8eacfff391a617ef7353fcf7af5f0793dd1b93b3b1dcea6f5432c85a9d67ed"
   },
   "web/src/app/tools/professions/[profession]/gathering/page.tsx": {
    "bytes": 1246,
@@ -11311,12 +11323,12 @@
    "sha256": "65f7477805479502d771780970e62c3778d0249420f2b4d8eeacf27902428644"
   },
   "web/src/app/wow-forever/page.test.tsx": {
-   "bytes": 6670,
-   "sha256": "074879f508a704ed319bb37ca7d80652c163998dab01c73c2a95db4b62735ff0"
+   "bytes": 8459,
+   "sha256": "bf2923f9a6f4e6c1ccf35f977aa03f126ded007e59371c74009a994c5d014340"
   },
   "web/src/app/wow-forever/page.tsx": {
-   "bytes": 14778,
-   "sha256": "a5e7b2eb0558ec8d4dad369e6d546807f18f8f9d2c555d203be0445e3a32cb39"
+   "bytes": 15379,
+   "sha256": "b25738e465323bcc0f86e7e4c9939263eb680ff42274de088c27e5afcb14824a"
   },
   "web/src/components/AccountControls.tsx": {
    "bytes": 5132,
@@ -11359,8 +11371,8 @@
    "sha256": "51773ddce2161d950257e8ef7c6a0749635d9b05ee1d098ba1857d17f7e34c98"
   },
   "web/src/components/DarkmoonReference.test.tsx": {
-   "bytes": 1648,
-   "sha256": "726d9d71394830c8ea7f91786361e4f1a72e3fb0190af5c28f6be1230296c896"
+   "bytes": 2833,
+   "sha256": "8bbb72187b1fc414b88337bab653470121d8e14cfad8555e24b5a9bc697dfbc8"
   },
   "web/src/components/DocumentBoundary.tsx": {
    "bytes": 1041,
@@ -11559,8 +11571,8 @@
    "sha256": "4e8d8c4e8f992878ddbb68d7c24e69333e9e2414ff6c93f964291deb5c62da10"
   },
   "web/src/components/chat/ChatKeys.tsx": {
-   "bytes": 24182,
-   "sha256": "2c9c70a1aa697eaf60fe05aee2f156f901726a3032b9693dce40cf23fe38407e"
+   "bytes": 24307,
+   "sha256": "a63c81ba2e031d35e3fa40f1a71f025c67e7407dc37d3560b03ab8dff62cc555"
   },
   "web/src/components/chat/ChatLibrary.test.tsx": {
    "bytes": 6373,
@@ -11575,8 +11587,8 @@
    "sha256": "24dea6dcdd2f7494eed1a1488af572f41340a03dbdbedcfc13eef191e70b9b00"
   },
   "web/src/components/chat/Composer.tsx": {
-   "bytes": 14017,
-   "sha256": "b7de3442d3d261bebcb7d6de6c4fcf5aba2247845f9e7dde01c547b058b8e526"
+   "bytes": 14015,
+   "sha256": "f993d1c7c5278cdcc5bee714d88d11032bc22341c8c97ced591576e0ced827a1"
   },
   "web/src/components/chat/ConversationRail.test.tsx": {
    "bytes": 1098,
@@ -11635,8 +11647,8 @@
    "sha256": "05ac1003d82ea0bad543ef25d884dc922f887e49e86c12f86baf816ec1fa366f"
   },
   "web/src/components/chat/ai-panel.test.tsx": {
-   "bytes": 17352,
-   "sha256": "4d0267cc446384179d7f03336e3b40982b5db562df9c15f9542984880ae01f99"
+   "bytes": 18985,
+   "sha256": "9b14fa0840998422540ac861e83991316412539eceb3f157dc761d37400ffb5c"
   },
   "web/src/components/chat/chat-boundary.test.tsx": {
    "bytes": 2294,
@@ -11819,8 +11831,8 @@
    "sha256": "7c3018f89c92381e58240a3acff6353aea37cfdf4211630915cfa6c916bcd0cc"
   },
   "web/src/components/game/game-visuals.test.tsx": {
-   "bytes": 20770,
-   "sha256": "26f4dcb3bc6b9d2d421150233d59143c52fd1111889ef4a29b6c72dc31bea246"
+   "bytes": 20809,
+   "sha256": "3b81b48e659a72d22343e54661a300558183c54977065487cd1ce83c6a904b08"
   },
   "web/src/components/game/hover-cards.test.tsx": {
    "bytes": 19306,
@@ -12283,8 +12295,8 @@
    "sha256": "374442659a0be5537bc9f499253e1dc9f939300bb4d89bf91851e5383686d92a"
   },
   "web/src/components/ui/DataTable.tsx": {
-   "bytes": 11767,
-   "sha256": "a657d53033268575642e5e149c5b16d4e915dcd32c671083639c840616b04b67"
+   "bytes": 12813,
+   "sha256": "ef16ee13f8e13a187b0bbad96d270d9071101bb35728180fa643985e56030848"
   },
   "web/src/components/ui/DataTitle.tsx": {
    "bytes": 1757,
@@ -13579,12 +13591,12 @@
    "sha256": "9a5aff05aacfa7c112aea74a4600584f261c9bc698a4d8276e50fd381f07bc65"
   },
   "web/src/lib/chat/ai-options.test.ts": {
-   "bytes": 7018,
-   "sha256": "67fc8871e054cde8dc39d9c3caea3c208b74ef514b684c659640a1fdfa467537"
+   "bytes": 7474,
+   "sha256": "70d0f5d59bee4b8fb206ef0ebcd2907a62a61f48a6e884205db0dba08d20accf"
   },
   "web/src/lib/chat/ai-options.ts": {
-   "bytes": 15795,
-   "sha256": "f2c41b1e11890a6d1449a34a0e9db8fd29ee32ac6cf75e1a61dfd995909e6e39"
+   "bytes": 15782,
+   "sha256": "f20f6c30934176afc0aaecd446c230f47a04b7f9a8699c41d268f0f034223eeb"
   },
   "web/src/lib/chat/attunement.test.ts": {
    "bytes": 1763,
@@ -14451,8 +14463,8 @@
    "sha256": "85b0f9c68bc9dc7dce63a95c1c79765c1f78fc3f4af38c41574e8cb47a4d43d1"
   },
   "web/src/lib/items.ts": {
-   "bytes": 27428,
-   "sha256": "9f2d923a48de6f19a1e7b176f0a4702e5f3aeeeb237fb5265f502da3e1e70750"
+   "bytes": 27980,
+   "sha256": "d1cf7251f17c50a3e49c008ad51ca4d51bf27efa752349153b6072dd57fa6c64"
   },
   "web/src/lib/jsonld.test.tsx": {
    "bytes": 9360,
@@ -15003,12 +15015,12 @@
    "sha256": "66c65ec54d3ca5c56300359077ef3c52164328793f8df9ab778a19d59c9a8442"
   },
   "web/src/lib/progression.test.ts": {
-   "bytes": 10612,
-   "sha256": "fd46d2609e2b231d116d616519bb3a302212f5ff1cc0a49f2385b28b636e0256"
+   "bytes": 10991,
+   "sha256": "d0e8e68cf683e34f18c27635c3df206c22363f4f516e06a863380e6b376277ff"
   },
   "web/src/lib/progression.ts": {
-   "bytes": 7020,
-   "sha256": "f8d9a9a61693a408f4797fd7d1b54b737fada30ddd579d95949cb4bc137fade8"
+   "bytes": 7344,
+   "sha256": "f91b983524f5efc8279f32ed8fd74f34a7da143fd998ce7de884cebfadc1c84b"
   },
   "web/src/lib/protocol-docs.test.ts": {
    "bytes": 3074,
@@ -15859,12 +15871,12 @@
    "sha256": "aaa4cf272b291c98f36cd04f0900e548c95d3e31de240c67acf912625af6c509"
   }
  },
- "last_changed_utc": "2026-12-26T15:12:07Z",
+ "last_changed_utc": "2026-12-27T03:43:02Z",
  "source": "https://github.com/Everloot/everloot",
- "total_bytes": 117477840,
+ "total_bytes": 117534226,
  "upstream_commit": {
-  "date": "2026-12-26T14:56:28Z",
-  "message": "feat(web): the stored-views job writes the corpus feed's records to files (#2241)",
-  "sha": "bf487f2c0ed232019d534ce085320c57f561fcdb"
+  "date": "2026-12-26T22:11:50Z",
+  "message": "Ecosystem: refresh GitHub facts (#2292)",
+  "sha": "fc8151e71df12c1e91fdd4607fc4b3f474f5d0f6"
  }
 }

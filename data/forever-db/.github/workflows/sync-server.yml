@@ -29,6 +29,7 @@ jobs:
       - name: Deploy
         if: env.CLOUDFLARE_API_TOKEN != ''
         working-directory: server
+        shell: bash          # (pipefail: a failed deploy fails the run instead of hiding behind tee; audit 2026-12-26)
         env:
           EXPORT_KEY: ${{ secrets.SYNC_EXPORT_KEY }}
           MOD_KEY: ${{ secrets.SYNC_MOD_KEY }}

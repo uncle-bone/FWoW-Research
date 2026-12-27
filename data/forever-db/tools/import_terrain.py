@@ -128,7 +128,14 @@ class Files:
             time.sleep(0.05)
         data = open(p, "rb").read()
         self.last = p
-        return data if len(data) > 100 else None            # (a missing file answers with an empty or tiny body)
+        if len(data) > 100:
+            return data
+        # a tiny answer ("busy", an error page) is no file: not kept, and this build's terrain isn't written (audit 2026-12-26)
+        if not self.local:
+            os.remove(p)
+            self.failed += 1
+            print("terrain: file %d is only %d bytes" % (fid, len(data)), file=sys.stderr)
+        return None
 
     def forget(self):
         """drop the file just read (only the per-continent grids are kept)"""
@@ -409,6 +416,8 @@ def main():
         got = grid(files, int(mrow.get("WdtFileDataID") or 0),
                    None if a.files else os.path.join(a.cache, "grid-%d-%s.json" % (mid, build)))
         if not got:
+            if not a.files:
+                print("terrain: map %d has no readable map file" % mid, file=sys.stderr)
             continue
         g, tiles, tline = got
         by_area, by_zone = {}, {}

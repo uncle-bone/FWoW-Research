@@ -1,4 +1,5 @@
 import { Tries, checkAdminKey } from "./guard.js";
+import { readJson, SMALL } from "./body.js";
 // Dev portal: tester accounts and direct access to the addons' GitHub repositories.
 //
 // Accounts are made only by the owner, with his admin tool (Bearer ADMIN_KEY, or MOD_KEY when no ADMIN_KEY is set).
@@ -127,7 +128,7 @@ export class Dev {
   }
   limited(key, max, windowMs) { return this.tries.hit(key, max, windowMs); }
   async login(request, u) {
-    const b = await request.json().catch(() => ({}));
+    const b = await readJson(request, SMALL).catch(() => ({}));
     const name = cleanName(b.name);
     const password = String(b.password || "");
     if (this.limited("u:" + u.id, 8, 15 * 60000)) return json({ error: "Too many tries - wait a few minutes." }, 429);
@@ -248,7 +249,7 @@ export class Dev {
       await new Promise((r) => setTimeout(r, 400));
       return json({ error: "wrong admin key" }, 403, CORS);
     }
-    const b = request.method === "POST" ? await request.json().catch(() => ({})) : {};
+    const b = request.method === "POST" ? await readJson(request, SMALL).catch(() => ({})) : {};
     const sql = this.hub.sql;
     const devs = () => this.hub.rows(`SELECT d.name AS name, d.created AS created, d.last AS last,
       (SELECT COUNT(*) FROM users u WHERE u.dev = d.name) AS devices FROM devs d ORDER BY d.created`);
@@ -258,6 +259,8 @@ export class Dev {
       const name = cleanName(b.name);
       if (name.length < 2) return out({ error: "A name needs 2 to 24 letters or numbers." }, 400);
       if (this.hub.one("SELECT 1 AS x FROM devs WHERE lower(name) = lower(?)", name)) return out({ error: "That name is taken." }, 409);
+      // (audit 2026-12-26 #17) not the owner's testing name: the two would share one row per test and their points
+      if (this.hub.one("SELECT 1 AS x FROM meta WHERE k = 'testing_owner' AND lower(v) = lower(?)", name)) return out({ error: "That's your own testing name - pick another." }, 409);
       const password = newPassword(), salt = hex(crypto.getRandomValues(new Uint8Array(16)));
       sql.exec("INSERT INTO devs (name, salt, hash, created) VALUES (?, ?, ?, ?)", name, salt, await hashPassword(password, salt), Date.now());
       return out({ ok: true, name, password, devs: devs() });

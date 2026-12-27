@@ -1,7 +1,7 @@
 {
   "name": "forever-db-sync",
   "productName": "ForeverDB Sync",
-  "version": "1.0.37",
+  "version": "1.0.39",
   "description": "Sends what the ForeverDB collector found in WoW: Forever to the database, and shows the database.",
   "author": "Fatedfr",
   "license": "GPL-3.0",
@@ -9,7 +9,8 @@
   "scripts": {
     "start": "electron .",
     "test": "node test/run.js",
-    "dist": "electron-builder --win nsis --publish never"
+    "dist": "electron-builder --win nsis --publish never",
+    "dist:linux": "electron-builder --linux AppImage --publish never"
   },
   "devDependencies": {
     "electron": "^39.0.0",
@@ -21,6 +22,7 @@
     "files": ["main.js", "preload.js", "lib/**", "renderer/**", "server.json", "build/icon.png"],
     "directories": { "output": "dist" },
     "win": { "target": "nsis", "icon": "build/icon.png" },
+    "linux": { "target": "AppImage", "publish": null, "icon": "build/icon.png", "category": "Game", "artifactName": "ForeverDB-Sync-${version}.AppImage", "executableName": "foreverdb-sync" },
     "nsis": { "oneClick": true, "perMachine": false, "artifactName": "ForeverDB-Sync-Setup-${version}.exe", "shortcutName": "ForeverDB Sync" }
   }
 }

@@ -1,0 +1,146 @@
+{
+ "branch": "master",
+ "file_count": 33,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 1135,
+   "sha256": "9f9299cdb5325fe7431effe81031571f3d87b8d3868da1a2fe04dda539b6e592"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 94,
+   "sha256": "bd4016a23ab9e680fa0154e43ae2d1085723c3c75816e37cc12756ba9e50bb25"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 1430,
+   "sha256": "c78c4141bf4b92ae2436a5177f7434b6a30762fb95086540427bd9c031f1b2d7"
+  },
+  "MaxDps_Druid.toc": {
+   "bytes": 1699,
+   "sha256": "d3884861b14a42c35e5df2fa402f2b1ac44ae6c6261e9ad028ec99ed891138e1"
+  },
+  "README.md": {
+   "bytes": 414,
+   "sha256": "4aa156a9a2e52ffb6cfdc5fa0b6059dafd3af06c51d2d62381b78d821d2aee28"
+  },
+  "Specialization/Balance.lua": {
+   "bytes": 3319,
+   "sha256": "08750156fdddd44b795ad4b4876ecafcfe59c3b5f650175225b65a45e6f70eee"
+  },
+  "Specialization/Cata/Balance.lua": {
+   "bytes": 10909,
+   "sha256": "645df9c41de38e9a6a286f086dc96556dfc50d36098e76b6f8ebe0fb308e8502"
+  },
+  "Specialization/Cata/Feral.lua": {
+   "bytes": 20858,
+   "sha256": "91b30e7b3c15dc9dcca894454a3e914042ccf6c779017175226b82217c6aa9b1"
+  },
+  "Specialization/Cata/Guardian.lua": {
+   "bytes": 15150,
+   "sha256": "9f540b0d40b344798aa057cb7f250adb4a3eaec5685deead4f663ae7270a64ee"
+  },
+  "Specialization/Classic/Balance.lua": {
+   "bytes": 8097,
+   "sha256": "f986291d7e12c7d31867d2adaf556f17e22ef3ffdc4e06683f82f540a007cacf"
+  },
+  "Specialization/Classic/Feral.lua": {
+   "bytes": 12220,
+   "sha256": "19785e70457b2a9de3f5ecbf1b8f655fcb0df7a768fa71a90fd038267743941b"
+  },
+  "Specialization/Classic/Guardian.lua": {
+   "bytes": 5568,
+   "sha256": "2cbb491d550068014ae54c2809791084417a2e737ed315fdeebfccf2a159f247"
+  },
+  "Specialization/Feral.lua": {
+   "bytes": 3315,
+   "sha256": "3ea747abcd5d9bae2243c34755dcfa4c08fae88fa5e1a7cb884cf53853d0ffcd"
+  },
+  "Specialization/Forever/Balance.lua": {
+   "bytes": 3760,
+   "sha256": "8f9b865b5b55d2e6aef536933cd67bb6065e033c54b889fb89b04154bcf6a37f"
+  },
+  "Specialization/Forever/Feral.lua": {
+   "bytes": 3852,
+   "sha256": "478c6a4dc9a4c2f0cb20d7ff805e075fb99e5b7c7a8bef7e106568c63e019da2"
+  },
+  "Specialization/Forever/Restoration.lua": {
+   "bytes": 3768,
+   "sha256": "79cc8810d8880a5f7b23a385558544ee6b07a05cc3c154898f37244a45acfa8b"
+  },
+  "Specialization/Guardian.lua": {
+   "bytes": 3321,
+   "sha256": "df4eedd0954fe40d4a5bb6045ec381c88eaa916124a0f7213947b5aee600cb1a"
+  },
+  "Specialization/Mop/Balance.lua": {
+   "bytes": 22641,
+   "sha256": "803b728a3c68cded758435bebca17ff988d6547b32c8009f0f54f2c0106f2ccf"
+  },
+  "Specialization/Mop/Feral.lua": {
+   "bytes": 14291,
+   "sha256": "524c7e7d14e5cf00c2ae2118bde310f75211658621a0f475ef7c349f753fb94c"
+  },
+  "Specialization/Mop/Guardian.lua": {
+   "bytes": 6594,
+   "sha256": "02174212fbcc9aa70e8c01025e3c92f5589e4d420ce4c1ce16169eea84769a60"
+  },
+  "Specialization/Mop/Restoration.lua": {
+   "bytes": 3208,
+   "sha256": "6100a1e9e287de8d5e3760014b61545886ca949e5764435e9ab0c436b99fd137"
+  },
+  "Specialization/Restoration.lua": {
+   "bytes": 3327,
+   "sha256": "e3764ff8583a19a5a2e0d98ee28fd48b75bb7cc435ee4eb63d02ceeeb871b270"
+  },
+  "Specialization/TBC/Balance.lua": {
+   "bytes": 5391,
+   "sha256": "3d48a7ed04df010d930948fc93d03afb9fb7115e1eda1d933f026e4ca7a04ecf"
+  },
+  "Specialization/TBC/Feral.lua": {
+   "bytes": 13035,
+   "sha256": "056a8982116886f0ef0cf86aa08553213c6fedc56ade9a62d1eae8da7fdbdea4"
+  },
+  "Specialization/TBC/Restoration.lua": {
+   "bytes": 7819,
+   "sha256": "f69a4ca30c17aebe59135a192d4755bcfacf0c51250fdd5e5bd39e18d14ba99a"
+  },
+  "Specialization/TWW/Balance.lua": {
+   "bytes": 56224,
+   "sha256": "4c6a50f88ed1ffa7d660ed1af008c60b7273e71bd68b29a70b91910f34f95967"
+  },
+  "Specialization/TWW/Feral.lua": {
+   "bytes": 39765,
+   "sha256": "0012c5062b81017d8897bc7fd63582b9f3454924630f56416f8bf2e19b2548b9"
+  },
+  "Specialization/TWW/Guardian.lua": {
+   "bytes": 24994,
+   "sha256": "0a43ccf0aa3b3af0be20336897291039f358a624474d9217a9e03e37ea20c337"
+  },
+  "Specialization/TWW/Restoration.lua": {
+   "bytes": 13063,
+   "sha256": "6a2319865c8ee9cc2800dc7c22d91a36f0477a8485493a7d09145b14f566a294"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:26Z",
+ "source": "https://github.com/kaminaris/MaxDps-Druid",
+ "total_bytes": 349551,
+ "upstream_commit": {
+  "date": "2026-11-11T06:40:21Z",
+  "message": "[Forever] Update All",
+  "sha": "b99e753902a4f73d1055196931d5d61db4564fea"
+ }
+}

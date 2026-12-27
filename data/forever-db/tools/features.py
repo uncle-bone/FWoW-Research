@@ -4,7 +4,9 @@ client's tables, the server databases and players' recordings (never a website):
   qflag[quest]      letters: b breadcrumb, x part of an exclusive group, u unobtainable (marked never implemented,
                     a <UNUSED> / <NYI> / <TEST> / <TXT> title, or no title and no giver), n no known way to start yet (no giver, no item - a data gap), e only
                     during a game event, c class-only, A / H one faction's races only, p repeatable
-  gaps[key]         what the database still lacks: "q<id>" g giver, e ender, s giver spot, t ender spot, x details,
+  qclass[quest]     class mask a quest without a class of its own probably has (its heading in the quest log)
+  inst[map]         a dungeon / raid: bosses in order with their loot, rares, quests, entrance (see instances)
+  gaps[key]         "i<item>" n: an item that turns up somewhere and has no name; else what the database still lacks: "q<id>" g giver, e ender, s giver spot, t ender spot, x details,
                     n title; "c<id>" / "o<id>" (quest givers / enders, vendors, trainers) n name, s spot
   recipe[spell]     {s skill line, l learnable at, y / g / r yellow / green / grey, m item made, re {reagent: count},
                     t [trainer npcs], i [recipe items that teach it]}  (profession spells that make an item or use
@@ -110,6 +112,118 @@ def quest_flags(db):
     return out
 
 
+# ------------------------------------------------------------------ likely class, dungeons, wanted (2026-12-26)
+# the quest log's class headings (QuestSort, stored negative) -> class mask
+CLASS_SORT = {-61: 256, -81: 1, -82: 64, -141: 2, -161: 128, -162: 8, -261: 4, -262: 16, -263: 1024}
+
+
+def likely_class(db):
+    """qclass[quest] = class mask, for quests with no class of their own that stand under a class heading of the quest log.
+    A hint only: qx[2] (certain) stays empty, and a quest that has a class there isn't listed"""
+    out = {}
+    for q in db.get("quest") or {}:
+        sort, own = _qx(db, _k(q), 11), _qx(db, _k(q), 2)
+        if sort in CLASS_SORT and not own:
+            out[_k(q)] = CLASS_SORT[sort]
+    return out
+
+
+INST_SOURCES = 25       # an item more creatures than this drop is no boss's own
+
+
+def instances(db):
+    """inst[instance map id] = {n name, a [area ids], lv lowest level, raid 1, x entrance [uiMap, x, y, ...],
+    b [{n [npc ids], e encounter id, i [items]}, ...] the bosses in order, r [rares], q [quests]}: AllTheThings' dungeon lists
+    (order, loot) with the database's own names, drops and quests. ATT's id for an old dungeon is the journal's, so the map
+    comes from where the bosses stand, else from the client's area table"""
+    area, dng, spw = db.get("area") or {}, db.get("dng") or {}, db.get("spw") or {}
+    drop, item, quest = db.get("drop") or {}, db.get("item") or {}, db.get("quest") or {}
+    nyi, flags = db.get("nyi") or {}, db.get("qflag") or {}
+    byboss = {}
+    rows = db.pop("inst", None) or {}
+    wanted = {n for r in rows.values() for b in r.get("b") or () for n in b.get("n") or ()}
+    for it, lst in drop.items():
+        if not isinstance(lst, list) or len(lst) > INST_SOURCES:
+            continue
+        for p in lst:
+            if isinstance(p, list) and p[0] in wanted and (not p[1] or p[1] >= 100):
+                byboss.setdefault(p[0], set()).add(_k(it))
+    bysort = {}
+    for q in quest:
+        z = _qx(db, _k(q), 11)
+        if isinstance(z, int) and z > 0:
+            bysort.setdefault(z, set()).add(_k(q))
+    out = {}
+    for att, r in sorted(rows.items(), key=lambda kv: int(kv[0])):
+        votes = {}
+        for b in r.get("b") or ():
+            for n in b.get("n") or ():
+                for g in _get(spw, "c%d" % n) or ():
+                    if g and g[0] not in (0, 1) and g[0] < 10000:
+                        votes[g[0]] = votes.get(g[0], 0) + 1
+        maps = [a[1] for a in (_get(area, x) for x in r.get("a") or ()) if isinstance(a, list) and len(a) > 1 and a[1] not in (0, 1)]
+        inst = max(votes, key=lambda m: (votes[m], -m)) if votes else maps[0] if maps else int(att) if 2900 <= int(att) < 10000 else None
+        if not inst or inst in out:
+            continue
+        areas = [a for a in r.get("a") or () if _get(area, a) or _get(dng, a)]
+        name = next((n for n in (_name(_get(dng, a)) or _name(_get(area, a)) for a in areas) if n), None)
+        bosses = []
+        for b in r.get("b") or ():
+            ids = [n for n in b.get("n") or () if _get(db.get("npc") or {}, n) is not None]
+            if not ids:
+                continue
+            items = {i for i in b.get("i") or () if _name(_get(item, i)) and "i%d" % i not in nyi}
+            for n in ids:
+                items |= {i for i in byboss.get(n, ()) if _name(_get(item, i))}
+            bosses.append({"n": ids, "e": b.get("e"), "i": sorted(items)})
+        if not bosses:
+            continue
+        qs = set(r.get("q") or ())
+        for a in areas:
+            qs |= bysort.get(a, set())
+        qs = sorted(q for q in qs if _get(quest, q) and "u" not in str(_get(flags, q) or ""))
+        place = next((d[2] for d in (_get(dng, a) for a in areas) if isinstance(d, list) and len(d) > 2 and d[2]), None)
+        out[inst] = {k: v for k, v in (("n", name), ("a", areas), ("lv", r.get("lv")), ("raid", r.get("raid")), ("x", place), ("b", bosses),
+                                       ("r", [x for x in r.get("r") or () if _get(db.get("npc") or {}, x) is not None]), ("q", qs)) if v}
+    return out
+
+
+FOREVER_ITEMS = 250000          # WoW Forever's own item ids start about here; older ids are other versions' leftovers
+
+
+def wanted_items(db):
+    """items without a name: the client doesn't know them until somebody meets one. -> [[id, where it turns up, name in
+    another language], ...] for those that turn up somewhere, and [ids] of Forever's own that turn up nowhere yet"""
+    where = {}
+    for t, word in (("drop", "drops from"), ("odrop", "in"), ("idrop", "inside"), ("rew", "reward of"), ("vend", "sold by"), ("start", "starts")):
+        kind = {"drop": "npc", "odrop": "obj", "idrop": "item", "rew": "quest", "vend": "npc", "start": "quest"}[t]
+        for i, v in (db.get(t) or {}).items():
+            if _name(_get(db.get("item") or {}, i)):
+                continue
+            ids = [p[0] if isinstance(p, list) else p for p in (v if isinstance(v, list) else [v])]
+            known = [(x, _name(_get(db.get(kind) or {}, x))) for x in ids]
+            known = [(x, n) for x, n in known if n]
+            if known:
+                where.setdefault(_k(i), []).append("%s %s%s" % (word, ", ".join("%s (%s)" % (n, x) for x, n in known[:3]),
+                                                                " and %d more" % (len(known) - 3) if len(known) > 3 else ""))
+    loc = db.get("loc") or {}
+    def other(i):
+        return next((n for n in (_get((loc.get(l) or {}).get("item") or {}, i) for l in ("deDE", "frFR", "esES", "ruRU")) if n), None)
+    rest = sorted(_k(i) for i, r in (db.get("item") or {}).items()
+                  if not _name(r) and _k(i) not in where and isinstance(_k(i), int) and _k(i) >= FOREVER_ITEMS)
+    return [[i, "; ".join(w), other(i)] for i, w in sorted(where.items())], rest
+
+
+def spans(ids):
+    out = []
+    for i in ids:
+        if out and i - out[-1][1] == 1:
+            out[-1][1] = i
+        else:
+            out.append([i, i])
+    return ", ".join("%d" % a if a == b else "%d-%d" % (a, b) for a, b in out)
+
+
 # ------------------------------------------------------------------ #5 coverage
 def coverage(db):
     """-> (gaps table, report). The report counts the gaps per zone (QuestieDB's zoneOrSort, area names)."""
@@ -202,6 +316,16 @@ def coverage_md(report, build):
                   "several realms and weeks show whether timetables can ship (R-12).", "",
                   "| Route | Rides | Realms |", "| --- | --- | --- |"]
         lines += ["| %s | %d | %d |" % (k, n, r) for k, (n, r) in report["ships"].items()]
+    w = report.get("wantedItems")
+    if w and (w["found"] or w["ids"]):
+        lines += ["", "## Wanted: items nobody has shown us yet", "",
+                  "WoW Forever doesn't tell the client about an item until you meet it, so these have no name here. Seeing one with "
+                  "ForeverDB_Collector on (in a bag, a loot window, a vendor, a chat link) is enough: its name is recorded by itself.", ""]
+        if w["found"]:
+            lines += ["%d that turn up somewhere:" % len(w["found"]), "", "| Item | Where | Name in another language |", "| --- | --- | --- |"]
+            lines += ["| %s | %s | %s |" % tuple(str(v or "").replace("|", "/") for v in r) for r in w["found"]]
+        if w["ids"]:
+            lines += ["", "%d of Forever's own item ids that turn up nowhere yet: %s" % (len(w["ids"]), spans(w["ids"]))]
     en = report.get("entrances")
     if en and en.get("far"):
         lines += ["", "## Dungeon entrances far from QuestieDB's spot", "",
@@ -778,6 +902,9 @@ def npc_names(db):
     return names
 
 
+ENCOUNTERS = {"Kirtonos"}         # DungeonEncounter names that aren't the creature's (Kirtonos the Herald)
+
+
 def known_names(db):
     """names the game itself has, in every locale: NPCs, objects and areas - the texts a single player may add to idg"""
     names = npc_names(db)
@@ -792,7 +919,33 @@ def known_names(db):
                 n = n[0] if isinstance(n, list) and n else n
                 if isinstance(n, str):
                     names.add(n)
-    return names
+    # bosses the client only names in its achievements (Forever's new dungeons), and encounters under a short name (R-23)
+    for row in (db.get("ctree") or {}).values():
+        n = _name(row)
+        if isinstance(n, str) and n:
+            names.add(n)
+    return names | ENCOUNTERS if names else names
+
+
+def name_codes(names):
+    """{number of a name (build.name_code): the name}: turns the "n:#<number>" landmarks of the kept recordings back"""
+    out = {}
+    for n in sorted(names):
+        h = 5381
+        for b in n.encode("utf-8", "replace").lower():
+            h = (h * 33 + b) % 4294967296
+        k = "#%d" % h
+        if k in out and (out[k] or "").lower() != n.lower():
+            out[k] = None                        # (two different names on one number: neither)
+        else:
+            out.setdefault(k, n)
+    return out
+
+
+def dg_name(k, codes):
+    """an "n:" landmark with the name the game has for it, None when it has none (then it may be a player's)"""
+    n = codes.get(k[2:]) if k[2:3] == "#" else k[2:]
+    return "n:" + n if n else None
 
 
 def dungeon_learn(dg, names=frozenset()):
@@ -801,7 +954,24 @@ def dungeon_learn(dg, names=frozenset()):
     senders' counts added up. An entry ships when DG_PLAYERS+ players saw it or n >= DG_TIMES - but every text in it
     (the room names, a "n:<name>" / "q:<objective>" landmark) must be a name the game has (names: NPCs, objects, areas
     in any locale) or DG_PLAYERS+ players must have sent it, so one player can't put a name or a message in the
-    release (review, R-7)."""
+    release (review, R-7). A "n:<name>" the game doesn't have never ships, however many sent it: it can be a player who
+    shared a quest inside (R-23)."""
+    names = frozenset(names)
+    codes = name_codes(names) if any(str(k)[:3] == "n:#" for e in dg.values() for ks in (e.get("at") or {}).values() for k in ks) else {}
+
+    def real(keys):
+        out = {}
+        for k, c in keys.items():
+            k = str(k)
+            if k[:2] == "n:":
+                k = dg_name(k, codes)
+                if not k or k[2:] not in names:
+                    continue
+            g = out.setdefault(k, {})
+            for w, n in c.items():
+                g[w] = max(g.get(w, 0), n)
+        return out
+
     def ok(c, *texts):
         players, n = len(c), sum(c.values())
         if players >= DG_PLAYERS:
@@ -817,7 +987,7 @@ def dungeon_learn(dg, names=frozenset()):
         row = {}
         at = {}
         for room, keys in (e.get("at") or {}).items():
-            ks = {k: sum(c.values()) for k, c in keys.items() if ok(c, room, *lm_text(k))}
+            ks = {k: sum(c.values()) for k, c in real(keys).items() if ok(c, room, *lm_text(k))}
             if ks:
                 at[room] = ks
         if at:
@@ -857,6 +1027,13 @@ def build_all(db, place):
     db["seen"] = {k: v for k, v in (db.get("seen") or {}).items() if v}       # (a corpse with nothing in it: no rows)
     db["qflag"] = quest_flags(db)
     db["gaps"], report = coverage(db)
+    db["qclass"] = likely_class(db)
+    found, ids = wanted_items(db)
+    report["wantedItems"] = {"found": found, "ids": ids}
+    for r in found:
+        db["gaps"]["i%d" % r[0]] = "n"
+    report["totals"]["items without a name that turn up"] = len(found)
+    db["inst"] = instances(db)
     db["recipe"], db["rmade"] = recipes(db)
     report["craftedDrops"] = crafted_drops(db)
     loot = _loot_index(db)

@@ -16,6 +16,7 @@
 //   POST /v1/owner/seen           { upTo }   tickets up to this number have been seen (for the badge)        (X-Install, owner)
 //   GET  /v1/admin/owners, POST /v1/admin/owners/clear                                                       (Bearer ADMIN_KEY / MOD_KEY)
 import { checkAdminKey } from "./guard.js";
+import { readJson, LARGE, SMALL } from "./body.js";
 
 const STATUSES = ["new", "looking", "fixing", "fixed", "wontfix", "duplicate", "need-info"];
 const REPORTS_PER_DAY = 10;
@@ -44,6 +45,7 @@ export class Bugs {
       CREATE TABLE IF NOT EXISTS bugshots (bug INTEGER, n INTEGER, data TEXT, PRIMARY KEY (bug, n));
       CREATE INDEX IF NOT EXISTS bugs_user ON bugs (user, created);
       CREATE INDEX IF NOT EXISTS bugs_created ON bugs (created);
+      CREATE INDEX IF NOT EXISTS bugs_status ON bugs (status);
     `);
     // report screenshots count toward the attachment caps and go 30 days after the ticket closes (audit 2026-12-13 #1)
     try { hub.sql.exec("ALTER TABLE bugshots ADD COLUMN size INTEGER"); } catch (e) { /* already there */ }
@@ -105,7 +107,7 @@ export class Bugs {
     const sql = this.hub.sql;
     const day = Date.now() - 86400000;
     let b;
-    try { b = await request.json(); } catch (e) { return json({ error: "not a bug report" }, 400); }
+    try { b = await readJson(request, LARGE); } catch (e) { return json({ error: "not a bug report" }, 400); }
     const rid = String(b.rid || "");
     if (!/^[0-9a-z]{12}$/.test(rid)) return json({ error: "bad report id" }, 400);
     const have = this.hub.one("SELECT id FROM bugs WHERE user = ? AND rid = ?", u.id, rid);
@@ -168,7 +170,7 @@ export class Bugs {
 
   // ------------------------------------------------------------------ the owner
   async login(request, u) {
-    const b = await request.json().catch(() => ({}));
+    const b = await readJson(request, SMALL).catch(() => ({}));
     // the right key always gets in (nobody can lock the owner out); wrong ones are limited (audit #10, #11)
     const k = checkAdminKey(this.hub, String(b.key || "").trim(), u.id);
     if (!k.ok) {
@@ -223,7 +225,7 @@ export class Bugs {
     return new Response(bytes, { headers: { "content-type": "image/jpeg", "cache-control": "private, max-age=86400" } });
   }
   async change(request) {
-    const b = await request.json().catch(() => ({}));
+    const b = await readJson(request, SMALL).catch(() => ({}));
     const r = this.hub.one("SELECT id, user, title, status, reply FROM bugs WHERE id = ?", Number(b.id) || 0);
     if (!r) return json({ error: "no such ticket" }, 404);
     const sets = [], args = [];
@@ -259,7 +261,7 @@ export class Bugs {
     if (path === "owner/bug" && method === "POST") return this.change(request);
     if (path === "owner/shot" && method === "GET") return this.shot(url);
     if (path === "owner/seen" && method === "POST") {
-      const b = await request.json().catch(() => ({}));
+      const b = await readJson(request, SMALL).catch(() => ({}));
       this.hub.sql.exec("UPDATE users SET bugseen = MAX(COALESCE(bugseen, 0), ?) WHERE id = ?", Math.floor(Number(b.upTo) || 0), u.id);
       return json({ ok: true });
     }

@@ -1,0 +1,25 @@
+﻿## Title: MaxDps_Monk
+## Version: @project-version@
+## Author: Kaminaris
+## Interface: 120105
+## Interface-Retail: 120105
+## Interface-Classic: 11509
+## Interface-BCC: 20506
+## Interface-Wrath: 30403
+## Interface-Cata: 40402
+## Interface-Mists: 50504
+## Interface-Forever: 16001
+## Dependencies: MaxDps
+## LoadOnDemand: 1
+## X-Curse-Project-ID: 255355
+## X-WoWI-ID: 24647
+## X-Wago-ID: vNAe5ONo
+
+Main.lua
+Specialization\Brewmaster.lua [AllowLoadGameType standard]
+Specialization\Mistweaver.lua [AllowLoadGameType standard]
+Specialization\Windwalker.lua [AllowLoadGameType standard]
+
+Specialization\MoP\Brewmaster.lua [AllowLoadGameType mists]
+Specialization\MoP\Mistweaver.lua [AllowLoadGameType mists]
+Specialization\Mop\Windwalker.lua [AllowLoadGameType mists]

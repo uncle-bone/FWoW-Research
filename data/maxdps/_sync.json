@@ -1,0 +1,134 @@
+{
+ "branch": "master",
+ "file_count": 30,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 1358,
+   "sha256": "0e53b25b9097fa6bd8318fd201cf6d9fe2f86c249409b5bf2906f84b40088c64"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".gitmodules": {
+   "bytes": 90,
+   "sha256": "f80039be16dfddb02964f2469b40e5d2968766b2d22a2e0c16c05e5b88c76961"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 1347,
+   "sha256": "9ec75b6f9541bdc8fec509c6c91ca2fac0b1c25c69fe8ea7c83a4a1e4dbe1d53"
+  },
+  ".pkgmeta-classic": {
+   "bytes": 1432,
+   "sha256": "963a475f02e542e15be0bdcc4f4c1a742565267718a66c4fc3e4244220c8cee5"
+  },
+  ".pkgmeta-forever": {
+   "bytes": 1441,
+   "sha256": "b1b62ae87a4c415260d94e85183f06ac580054a801ea0e44fa0de6f9bc22352a"
+  },
+  "Buttons.lua": {
+   "bytes": 46883,
+   "sha256": "f5c65330c48a93240e84a26ed40b1a344ef76a6e06265904e3b868fdf6515c07"
+  },
+  "Cooldowns.lua": {
+   "bytes": 29697,
+   "sha256": "22c6b93df9518ce2d1867a488d590fd67299480423a286bb59eead06757c11bb"
+  },
+  "Core.lua": {
+   "bytes": 45000,
+   "sha256": "e474ab76f0c7451e04f9183a465b449a5ed8d2ff7aa56e9d56d46aea285ce288"
+  },
+  "Helper.lua": {
+   "bytes": 141589,
+   "sha256": "c1c4070d99a07972b57ac264de237f7b49bf1c3d8c770cb2945eb3ae30900f69"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Libs/ForAllIndentsAndPurposes.lua": {
+   "bytes": 42871,
+   "sha256": "00f8e191f31907ae7e4118fb152422c81d95bfa3091252ad58d09a369e172d71"
+  },
+  "MaxDps.toc": {
+   "bytes": 1671,
+   "sha256": "f3ab5f70fc482a85e72cfd7728f2d94347bfc711bc1325cac042167c4e08e0ef"
+  },
+  "Modules/Custom.lua": {
+   "bytes": 7366,
+   "sha256": "91d02e3df5ca4a2ac4c8dc8e00d419cd0ff2d4e4ff38221521345dd2bccc055e"
+  },
+  "Modules/Profiler.lua": {
+   "bytes": 3034,
+   "sha256": "ce7ac04b592186a2426b162c7b97633b80095bf943533712f42faf1b551f9d7e"
+  },
+  "Modules/SpellIDToolTip.lua": {
+   "bytes": 6796,
+   "sha256": "19ed511ab86aa9e1a53cba20ae250eac3639721dab68e5c8d5f40195802e1271"
+  },
+  "Modules/Window.lua": {
+   "bytes": 27871,
+   "sha256": "18580fd10a968001e30b42fce3e61e8765285307c083f3c915137ec219a1f4e1"
+  },
+  "Options.lua": {
+   "bytes": 26389,
+   "sha256": "1350c171d9c3ff0d05454683f9bbfde2895219e9fe833a0b6d0c1ba56e330574"
+  },
+  "README.md": {
+   "bytes": 2181,
+   "sha256": "6d2d984df5911281a3b7fc827a13d81832237a158b18b64ee3ecd90a02387e3f"
+  },
+  "SecretHelper.lua": {
+   "bytes": 26162,
+   "sha256": "63f06f21ef6bd823f541c451bf6822c02ef2f003f13dae57136afc54ec6b683f"
+  },
+  "SpellData.lua": {
+   "bytes": 336812,
+   "sha256": "74c1d64d8d7605006d7ec205a240b46ba761ed8b1aac8cbf418b339edf980ddd"
+  },
+  "SpellFrame.lua": {
+   "bytes": 23119,
+   "sha256": "b3a2af60c4cd51a9a5b21108bf9dac48f5ec5ef61b21195807611ad30ff62285"
+  },
+  "SwingTimer.lua": {
+   "bytes": 3342,
+   "sha256": "f08a47e22cef87495d9be57ea746692f6a8059b770acb25b79e7be1203133d42"
+  },
+  "Tier.lua": {
+   "bytes": 11699,
+   "sha256": "67b41fedcd170800e86a66cd179ac2c33062ab7d61daf6127f4166c298eabc1f"
+  },
+  "TimeToDie.lua": {
+   "bytes": 6871,
+   "sha256": "dabebc5e4a1ab69701e8b7d9746a470084bf4c46ba73c47c69fd625120b66262"
+  },
+  "media/Inconsolata.otf": {
+   "bytes": 58464,
+   "sha256": "1561e616c414a1b82d6e6dfbd18e5726fd65028913ade191e5fa38b6ec375a1a"
+  },
+  "spell_durations.lua": {
+   "bytes": 1527718,
+   "sha256": "0b64bca63b199d221906b211e9b5532a5de9cd0a34a53e6f21df7f19185c1b6c"
+  },
+  "supported_specs.md": {
+   "bytes": 4707,
+   "sha256": "9104824200dae20770e21dc28ebd1b21f3b811a3441607804394aed11d61c6ff"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:26Z",
+ "source": "https://github.com/kaminaris/MaxDps",
+ "total_bytes": 2426200,
+ "upstream_commit": {
+  "date": "2026-12-21T20:58:36Z",
+  "message": "Add Buffs and Buff Names to Forever Helper",
+  "sha": "54251af1ddbeb5f37002d45f713ace2b27321af4"
+ }
+}

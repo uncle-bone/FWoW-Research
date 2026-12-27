@@ -395,9 +395,10 @@ def build(tables):
     def iv(r, c):
         return r[c] if c is not None else None
     i_buy, i_sell = it.col("buyprice", "buy_price"), it.col("sellprice", "sell_price")
+    i_cnt = it.col("buycount", "buy_count")
     for r in it:
         if i_buy is not None and (r[i_buy] or (i_sell is not None and r[i_sell])):
-            out["iprice"][r[i_entry]] = [r[i_buy], iv(r, i_sell)]          # copper: buy from a vendor, sell to one
+            out["iprice"][r[i_entry]] = [r[i_buy], iv(r, i_sell)] + ([r[i_cnt]] if i_cnt is not None and r[i_cnt] else [])   # copper: buy (for how many), sell
     for r in it:
         out["item"][r[i_entry]] = [r[i_name], iv(r, i_q), iv(r, i_req)] + [iv(r, c) for c in i_cols] + \
             [None, iv(r, i_cls), iv(r, i_sk), iv(r, i_skr), iv(r, i_race), None, None]

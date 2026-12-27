@@ -1,6 +1,6 @@
 # ForeverDB Sync
 
-A small Windows app for players of WoW: Forever who have the ForeverDB addon. It sends what the in-game collector
+A small app (Windows, and Linux as an AppImage) for players of WoW: Forever who have the ForeverDB addon. It sends what the in-game collector
 (`ForeverDB_Collector`, `/dbc`) found to the database, and shows:
 
 - **Dashboard** - entries you sent, how many syncs, your share of all player data, what is waiting, uploads per
@@ -17,6 +17,10 @@ on first start; the server only ever sees a hash of it and the name you choose.
 ## Pieces
 - `sync-app/` - the app (Electron). `npm install`, `npm start`, `npm test`. The installer is built by
   `.github/workflows/sync-app.yml` and attached to the release `sync-app-v<version>`.
+- **Linux** (1.0.38): the same release has `ForeverDB-Sync-<version>.AppImage`: `chmod +x` it and run it. It looks for the
+  game in Wine, Lutris, Bottles, Faugus and Steam prefixes; anywhere else, pick the `_forever_` folder in Settings. It
+  updates itself like the Windows app. AppImages need FUSE (`libfuse2`), or start it with `--appimage-extract-and-run`; where
+  the system forbids Electron's sandbox (Ubuntu 24.04 and later), start it with `--no-sandbox`. What differs is in `lib/linux.js`.
 - `server/` - the sync server (a Cloudflare Worker with one SQLite Durable Object): uploads, totals, chatroom.
   Deployed by `.github/workflows/sync-server.yml`.
 - `sync-app/server.json` - the server's address. The app reads this file from GitHub, so the address can be set or

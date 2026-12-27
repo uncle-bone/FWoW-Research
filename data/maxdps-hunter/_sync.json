@@ -1,0 +1,138 @@
+{
+ "branch": "master",
+ "file_count": 31,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 1135,
+   "sha256": "9f9299cdb5325fe7431effe81031571f3d87b8d3868da1a2fe04dda539b6e592"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 95,
+   "sha256": "75b85b1a4c3a7dd37f83905ff697e8077a7ebe0fcc13507dc8551da3e32f07ed"
+  },
+  "Config.lua": {
+   "bytes": 1874,
+   "sha256": "b432948809e32ff975830e39bd057068c101786a2057e2e2d879cd53ae1b5d24"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 3213,
+   "sha256": "52de853b0cef1f958d3049c3d0cb710003e3f57d83ef466fc965c9270010cf73"
+  },
+  "MaxDps_Hunter.toc": {
+   "bytes": 1723,
+   "sha256": "7e0dad676c0465e30e06f33b4dc02e204e09bd89c5e580a43bd3817675a2767a"
+  },
+  "README.md": {
+   "bytes": 415,
+   "sha256": "a292959b733af315577aa1927982d89138b180db44960b99c4ce35fa5f2687d6"
+  },
+  "Specialization/Beastmastery.lua": {
+   "bytes": 3332,
+   "sha256": "6eccf380c60f4f435be279c747257a606e79923692113394e39a86ece7eeaa73"
+  },
+  "Specialization/Cata/BeastMastery.lua": {
+   "bytes": 19150,
+   "sha256": "9edc72f64e0c1fc575c51925a799ccf0cf51c89581330c38d184c20a9f7a8704"
+  },
+  "Specialization/Cata/Marksmanship.lua": {
+   "bytes": 19114,
+   "sha256": "a1c338a147d16ec036ca16ca3d6ee316d44143eb27be7760056a4113566a3e6f"
+  },
+  "Specialization/Cata/Survival.lua": {
+   "bytes": 16908,
+   "sha256": "d78d14e7e6a0a6f30510e5b1b060e3fc6ff0976ac2d90b3e9c433a5f78dff52d"
+  },
+  "Specialization/Classic/BeastMastery.lua": {
+   "bytes": 6233,
+   "sha256": "3d529f484e588d00dde5f851263b3d92b0c5f7280d2947756db3d49c72d02fb0"
+  },
+  "Specialization/Classic/Marksmanship.lua": {
+   "bytes": 5724,
+   "sha256": "5a33310e2df29a8d23c02c04ecdf186edc35c64d071ef7bcf39df9d5c50c7acf"
+  },
+  "Specialization/Classic/Survival.lua": {
+   "bytes": 5684,
+   "sha256": "fbedaf6b4ae7f4489b41e4631a03915cac2345ac106a3757864e1cfcfbe71e35"
+  },
+  "Specialization/Forever/Beastmastery.lua": {
+   "bytes": 1317,
+   "sha256": "7256426454effde0efbbf5eb5b9debe0fa10e85f1b6357d1c6c428b99a9adb14"
+  },
+  "Specialization/Forever/Marksmanship.lua": {
+   "bytes": 1437,
+   "sha256": "6361756bd2e761145d1c8a16b19a882f005e69c840cb97c9070b96c2bbb05e83"
+  },
+  "Specialization/Forever/Survival.lua": {
+   "bytes": 1336,
+   "sha256": "b55997dd64fbb1b9c4665f835daf2fc8ba89afc0468453e69d7264cfd239d318"
+  },
+  "Specialization/Marksmanship.lua": {
+   "bytes": 3332,
+   "sha256": "faa0bfb6f1e57703f63f66f8f39cfe00313e47afacaf18152f56c0e01b91dd71"
+  },
+  "Specialization/Mop/BeastMastery.lua": {
+   "bytes": 13113,
+   "sha256": "99c218b9ef7762fe454136d71b3c61bcc2f9496bfe2a2e96a9268d0fc622ab7f"
+  },
+  "Specialization/Mop/Marksmanship.lua": {
+   "bytes": 12820,
+   "sha256": "cf5daa8abd4877a51d0ff15b0566e66f5851b1d46dc7b45bfaa68ab3762781f3"
+  },
+  "Specialization/Mop/Survival.lua": {
+   "bytes": 12630,
+   "sha256": "87a4463c59255da697b98367a57c7924516114db7294049cdf2a24d5c677ec9d"
+  },
+  "Specialization/Survival.lua": {
+   "bytes": 3324,
+   "sha256": "6e67cbe4a3b6eb79ee30825533eda21d8cad23e409a3677833d725756ab56536"
+  },
+  "Specialization/TBC/BeastMastery.lua": {
+   "bytes": 7773,
+   "sha256": "cbaffdceb7cb562761bbbb082129342113ef2949dd71b20b949ae0860e1fa459"
+  },
+  "Specialization/TBC/Marksmanship.lua": {
+   "bytes": 7046,
+   "sha256": "21d839fcbc0ef0603df8739feb025326ceab6076cbc239e71f7c9f3154349e70"
+  },
+  "Specialization/TBC/Survival.lua": {
+   "bytes": 7006,
+   "sha256": "baa6555e8922345f9abef532d0d0da73943f8a35146427ba9604ead10db7e8dc"
+  },
+  "Specialization/TWW/Beastmastery.lua": {
+   "bytes": 20358,
+   "sha256": "d7beb18fb6854a89896f1ff8ce465072d65d8a6d11902cc24ea05bdc332fc8dd"
+  },
+  "Specialization/TWW/Marksmanship.lua": {
+   "bytes": 32612,
+   "sha256": "027866bbcf278b1319048096830ec6bd72e7e22bb50081dde4c7f3d6d7c1ad5d"
+  },
+  "Specialization/TWW/Survival.lua": {
+   "bytes": 37184,
+   "sha256": "186436161ab8f623cff3b8d1ed8e11c6b4d325856f51d4f83aa2e16fdf112343"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:27Z",
+ "source": "https://github.com/kaminaris/MaxDps-Hunter",
+ "total_bytes": 286178,
+ "upstream_commit": {
+  "date": "2026-12-21T06:49:12Z",
+  "message": "Update Forever MM and Surv",
+  "sha": "ec0d548231812cbe088fbbbf5569a57f52e78019"
+ }
+}

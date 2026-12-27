@@ -1,0 +1,29 @@
+name: My addon uses ForeverDB
+description: Get your addon or site listed in the README
+title: "Used by: "
+labels: ["used by"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link (CurseForge, GitHub, website)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it uses from ForeverDB
+      description: So we don't change something under you.
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Listing
+      options:
+        - label: I made it (or speak for whoever did), and you may list it with this name and link.
+          required: true

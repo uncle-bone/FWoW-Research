@@ -216,7 +216,7 @@ function voidControls(r) {
     go2.addEventListener("click", async () => {
       if (!why.value.trim()) { why.focus(); say.textContent = "Write a reason first."; return; }
       go2.disabled = true;
-      const x = await window.api.testingVoid(r.w, t.id, r.rev, why.value.trim());
+      const x = await window.api.testingVoid(r.w, t.id, r.rev, why.value.trim(), r.rid, r.at);
       if (!x.ok) { go2.disabled = false; say.textContent = "Didn't work: " + x.error; return; }
       tst = x; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting, tst.routes]); renderTestingList(); openTest(t.id);
     });
@@ -227,6 +227,8 @@ function voidControls(r) {
 }
 function answerBox(t) {
   const mine = mineOf(t);
+  // (R-12) a closed test takes no new answers (the server refuses them)
+  if (t.closed) { const shut = el("div", "answerbox"); shut.append(el("p", "muted", "This test is closed - it takes no new answers." + (mine ? " Your answer and its points stay." : ""))); return shut; }
   if (!tstDraft) tstDraft = { r: mine ? mine.r : "", u: mine ? mine.u || 0 : 0, x: mine ? mine.x || "" : "", dirty: false };
   const d = tstDraft;
   const box = el("div", "answerbox");
@@ -260,7 +262,6 @@ function answerBox(t) {
     const m2 = $("#tstView .answerbox .note"); if (m2) { m2.hidden = false; m2.className = "note"; m2.textContent = waiting ? "Saved here - it goes out when the server can be reached." : "Sent. It shows in the game after a /reload."; }
   });
   row.append(save, msg);
-  if (t.closed) box.append(el("p", "muted", "This test is closed, but your answer still counts."));
   box.append(el("p", "muted", "Answering in Guinea Pig with the test running counts best: while a test runs it watches the time played, the place, fights, bosses, casts, open windows and proof pictures. No names, chat or list of your addons are sent. An answer from here, or one missing something, waits for the developer's OK."));
   box.append(pick, ta, row);
   return box;
@@ -462,11 +463,13 @@ function openWaiting(key) {
   const say = (text, bad) => { msg.hidden = false; msg.className = "note" + (bad ? " bad" : ""); msg.textContent = text; };
   const after = (r) => { if (!r.ok) return say("Didn't work: " + r.error, true); tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting, tst.routes]); const next = (tst.waiting || [])[0]; renderTestingList(); if (next) openWaiting(waitKey(next)); else { tstWaitOpen = ""; v.replaceChildren(el("div", "empty", "Nothing is waiting for your OK.")); } };
   const ok = el("button", "btn primary", "Approve"), all = el("button", "btn", "Approve all of " + x.w);
-  ok.addEventListener("click", async () => { ok.disabled = true; after(await window.api.testingApprove(x.w, x.id, x.rev)); });
-  all.addEventListener("click", async () => { all.disabled = true; after(await window.api.testingApprove(x.w, null, null)); });
+  // (the answers as shown here: one replaced or added since isn't approved - the server says so)
+  const shown = (tst.waiting || []).filter((y) => y.w === x.w).map((y) => ({ id: y.id, rev: y.rev, rid: y.rid, at: y.at }));
+  ok.addEventListener("click", async () => { ok.disabled = true; after(await window.api.testingApprove(x.w, [{ id: x.id, rev: x.rev, rid: x.rid, at: x.at }], true)); });
+  all.addEventListener("click", async () => { all.disabled = true; after(await window.api.testingApprove(x.w, shown, false)); });
   const why = el("input", "in grow"); why.placeholder = "Why void it (the tester sees this)"; why.maxLength = 120; why.setAttribute("aria-label", "Why this answer is voided");
   const vd = el("button", "btn", "Void");
-  vd.addEventListener("click", async () => { if (!why.value.trim()) { why.focus(); return say("Write a reason first.", true); } vd.disabled = true; after(await window.api.testingVoid(x.w, x.id, x.rev, why.value.trim())); });
+  vd.addEventListener("click", async () => { if (!why.value.trim()) { why.focus(); return say("Write a reason first.", true); } vd.disabled = true; after(await window.api.testingVoid(x.w, x.id, x.rev, why.value.trim(), x.rid, x.at)); });
   row.append(ok, all);
   const row2 = el("div", "tkactions"); row2.append(why, vd);
   v.append(row, row2, msg);

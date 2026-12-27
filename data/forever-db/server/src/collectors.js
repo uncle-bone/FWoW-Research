@@ -1,3 +1,4 @@
+import { readJson, SMALL } from "./body.js";
 // The owner's view of the collectors (user, 2026-12-12): who has ForeverDB Sync open, who is playing, when they last
 // played, game / app versions, which addons they run, and all their stats. Players don't see any of it (the public
 // stats have no online count either).
@@ -118,7 +119,7 @@ export class Collectors {
 
   async handle(path, request, url, u) {
     if (path === "presence" && request.method === "POST") {
-      const b = await request.json().catch(() => ({}));
+      const b = await readJson(request, SMALL).catch(() => ({}));
       return this.checkIn(b && typeof b === "object" ? b : {}, u);
     }
     if (!(u && u.owner)) return json({ error: "locked" }, 403);

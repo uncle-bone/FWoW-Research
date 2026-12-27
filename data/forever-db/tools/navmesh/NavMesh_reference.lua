@@ -2,7 +2,7 @@
 -- bridges, rocks and trees, every floor) with Recast. Also the reference reader for EverArrow / Questicus:
 -- copy it freely.
 --
--- ForeverDBNav[mapID] = { v = 1, o = 17066.67, tile = 533.333, tiles = { ["tx_ty"] = "<string>" } }
+-- ForeverDBNav[mapID] = { v = 2, o = 17066.67, tile = 533.333, tiles = { ["tx_ty"] = "<string>" } }
 -- A tile string (base 64, 6 bits a char, low first):
 --   nv (3) np (3) zbase + 2048 (3)
 --   nv x [ x (2) y (2): half yards from the tile's north / east edge; z (3): half yards above zbase ]

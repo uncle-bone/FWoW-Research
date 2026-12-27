@@ -1,3 +1,4 @@
+import { readJson, LARGE, MEDIUM } from "./body.js";
 // Testing (CC Tester, requests-sync-app.md R-1, 2026-12-24): the owner's app uploads the chats' test lists, testers'
 // apps fetch them (Tests.lua for the CC Tester addon) and send what testers answered; points = how many different
 // tests (test id + rev) a tester answered. Only testers (signed in through the dev portal) and the owner may read or answer.
@@ -88,6 +89,9 @@ export class Testing {
       try { hub.sql.exec("ALTER TABLE tresults ADD COLUMN " + c); } catch (e) { /* already there */ }
     }
     try { hub.sql.exec("ALTER TABLE testrevs ADD COLUMN data TEXT"); } catch (e) { /* already there */ }
+    // when each rev was published and when a newer one replaced it (audit 2026-12-26 #2, #3: answers dated before a rev
+    // existed, or to an older rev long after, wait for Jeffrey). Revs from before this have none: no date check for them.
+    for (const c of ["at INTEGER", "until INTEGER"]) { try { hub.sql.exec("ALTER TABLE testrevs ADD COLUMN " + c); } catch (e) { /* already there */ } }
     hub.sql.exec("CREATE INDEX IF NOT EXISTS tresults_xn ON tresults (xn)");
     hub.sql.exec("CREATE INDEX IF NOT EXISTS tresults_w ON tresults (w)");
     // the tester addon's repository in the dev portal list (requests-sync-app.md R-1 #6), once
@@ -95,7 +99,8 @@ export class Testing {
       hub.sql.exec("INSERT OR IGNORE INTO devrepos (repo, name, added) VALUES ('foreverfraddons/Testerfr', 'Guinea Pig', ?)", Date.now());
       hub.sql.exec("INSERT INTO meta (k, v) VALUES ('testerfr_repo', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
     }
-    this.cache = null;            // { v, value } - the shared part of testing/state, worked out once per change
+    this.cache = new Map();       // v -> the shared part of testing/state, worked out once per change (the newest two kept)
+    this.pub = null;              // { v, at }: the version testers are given (moves on at most every 30 s; audit #16)
   }
 
   // who may test: a tester (dev portal name) or the owner's install
@@ -119,7 +124,27 @@ export class Testing {
   ver() { const r = this.hub.one("SELECT v FROM meta WHERE k = 'testing_v'"); return r ? Number(r.v) || 0 : 0; }
   bump() {
     this.hub.sql.exec("INSERT INTO meta (k, v) VALUES ('testing_v', '1') ON CONFLICT(k) DO UPDATE SET v = CAST(CAST(v AS INTEGER) + 1 AS TEXT)");
-    this.cache = null;
+  }
+  // the version a tester is given: every answer raised it, and each raise made every tester's app fetch (and the server work
+  // out) the whole state again. Testers follow at most every 30 s; the owner always sees the newest. (audit #16)
+  // A tester who just sent answers gets the newest version himself (he sees his own answers at once).
+  testerVer(w) {
+    const v = this.ver(), now = Date.now();
+    const given = (this.given || (this.given = new Map())).get(w.name) || 0;
+    const out = this.pickVer(w, v, now);
+    // never an older one than he had (his own answers would vanish for a while): then the newest - so only two versions are
+    // ever given out, the testers' one and the newest, and the state is worked out once for each (review)
+    const res = given > out ? v : out;
+    this.given.set(w.name, res);
+    if (this.given.size > 500) this.given.delete(this.given.keys().next().value);
+    return res;
+  }
+  pickVer(w, v, now) {
+    if (this.fresh && this.fresh.get(w.name) === v) return v;
+    const env = Number(this.hub.env && this.hub.env.TESTING_PUB_MS);          // (the local test server only)
+    const every = Number.isFinite(env) && env >= 0 ? env : 30000;
+    if (!this.pub || (this.pub.v !== v && now - this.pub.at >= every)) this.pub = { v, at: now };
+    return this.pub.v;
   }
 
   async handle(path, request, url, u) {
@@ -127,8 +152,9 @@ export class Testing {
     if (path === "owner/tshot" && method === "GET") return u.owner ? this.shot(url) : json({ error: "locked" }, 403);
     if (path === "owner/tests" || path === "owner/test" || path === "owner/void" || path === "owner/approve") {
       if (!u.owner) return json({ error: "locked" }, 403);
-      const b = await request.json().catch(() => null);
-      if (!b || typeof b !== "object") return json({ error: "bad body" }, 400);
+      let tooBig = false;
+      const b = await readJson(request, 16 * 1024 * 1024).catch((e) => { tooBig = /too large/.test(String(e && e.message)); return null; });
+      if (!b || typeof b !== "object") return json({ error: tooBig ? "The test lists are too large (16 MB at most)." : "bad body" }, tooBig ? 413 : 400);
       if (method !== "POST") return json({ error: "not found" }, 404);
       return path === "owner/tests" ? this.upload(b) : path === "owner/test" ? this.close(b) : path === "owner/void" ? this.voidIt(b) : this.approve(b);
     }
@@ -136,13 +162,13 @@ export class Testing {
     if (!w) return json({ error: "Only testers can see the tests - sign in to the dev portal first.", tester: false }, 403);
     if (path === "testing/state" && method === "GET") return this.state(url, w);
     if (path === "testing/results" && method === "POST") {
-      const b = await request.json().catch(() => null);
+      const b = await readJson(request, LARGE).catch(() => null);
       if (!b || !Array.isArray(b.results)) return json({ error: "bad body" }, 400);
       return this.results(b.results, w);
     }
     if (path === "testing/shot" && method === "POST") {
       if (Number(request.headers.get("content-length") || 0) > MAX_SHOT + 4096) return json({ error: "too large" }, 413);
-      const b = await request.json().catch(() => null);
+      const b = await readJson(request, MEDIUM).catch(() => null);
       if (!b) return json({ error: "bad body" }, 400);
       return this.addShot(b, w);
     }
@@ -192,7 +218,12 @@ export class Testing {
           ON CONFLICT(id) DO UPDATE SET slug = excluded.slug, rev = excluded.rev, data = excluded.data, fclosed = excluded.fclosed, gone = 0,
           closed_at = excluded.closed_at, at = excluded.at`, t.id, slug, t.rev, data, t.closed ? 1 : 0, oclosed === undefined ? null : oclosed, closedAt, now);
         // only revs that were really published count (review R-1 #1: filling the gaps let testers earn for revs nobody saw)
-        this.hub.sql.exec("INSERT OR IGNORE INTO testrevs (id, rev) VALUES (?, ?)", t.id, t.rev);
+        if (!this.hub.one("SELECT 1 AS x FROM testrevs WHERE id = ? AND rev = ?", t.id, t.rev)) {
+          // (TESTING_PUB_BACK: the local test server only - its answers are dated hours back)
+          const back = Math.max(0, Number(this.hub.env && this.hub.env.TESTING_PUB_BACK) || 0) * 1000;
+          this.hub.sql.exec("INSERT INTO testrevs (id, rev, at) VALUES (?, ?, ?)", t.id, t.rev, now - back);
+          this.hub.sql.exec("UPDATE testrevs SET until = ? WHERE id = ? AND rev < ? AND until IS NULL", now, t.id, t.rev);
+        }
         // what this rev asked for (proof, time, version, question): a late answer to an older rev is checked against its own rev
         this.hub.sql.exec("UPDATE testrevs SET data = ? WHERE id = ? AND rev = ?", data, t.id, t.rev);
         changed++;
@@ -219,8 +250,10 @@ export class Testing {
 
   voidIt(b) {
     const w = line(b.w, 40), id = String(b.id || ""), rev = Number(b.rev);
-    const row = w && ID.test(id) && Number.isInteger(rev) && this.hub.one("SELECT void FROM tresults WHERE w = ? AND id = ? AND rev = ?", w, id, rev);
+    const row = w && ID.test(id) && Number.isInteger(rev) && this.hub.one("SELECT void, rid, at FROM tresults WHERE w = ? AND id = ? AND rev = ?", w, id, rev);
     if (!row) return json({ error: "no such result" }, 404);
+    // (audit #5) a void is for the answer he saw: refused when it was replaced since (the app sends its rid and time)
+    if (b.lift !== true && (String(b.rid || "") !== row.rid || Math.floor(Number(b.at)) !== row.at)) return json({ error: "The answer changed since you looked at it - look again." }, 409);
     const now = Date.now();
     if (b.lift === true) this.hub.sql.exec("UPDATE tresults SET void = NULL, void_at = NULL, vwhy = NULL WHERE w = ? AND id = ? AND rev = ?", w, id, rev);
     else {
@@ -231,20 +264,27 @@ export class Testing {
     this.bump();
     return json({ ok: true, v: this.ver() });
   }
-  // Jeffrey's OK: one result, or every waiting one of a tester
+  // Jeffrey's OK: one result, or every waiting one of a tester - only the answers as he saw them (audit #5: an answer
+  // replaced or added after he opened the page was approved too). The app sends each answer's rid and time.
   approve(b) {
     const w = line(b.w, 40), now = Date.now();
     if (!w) return json({ error: "no tester" }, 400);
-    const rows = b.all === true
-      ? this.hub.rows("SELECT id, rev FROM tresults WHERE w = ? AND c = 'wait' AND void IS NULL", w)
-      : this.hub.rows("SELECT id, rev FROM tresults WHERE w = ? AND id = ? AND rev = ? AND void IS NULL", w, String(b.id || ""), Number(b.rev));
-    if (!rows.length) return json({ error: "nothing waiting" }, 404);
+    const items = (b.all === true ? (Array.isArray(b.items) ? b.items : []) : [b]).slice(0, 500)
+      .filter((x) => x && ID.test(String(x.id || "")) && Number.isInteger(Number(x.rev)) && RID.test(String(x.rid || "")) && Number.isFinite(Number(x.at)));
+    if (!items.length) return json({ error: "This list changed since you opened it - look again (update ForeverDB Sync if this stays)." }, 409);
+    const rows = [];
+    for (const x of items) {
+      const r = this.hub.one("SELECT id, rev FROM tresults WHERE w = ? AND id = ? AND rev = ? AND rid = ? AND at = ? AND void IS NULL" + (b.all === true ? " AND c = 'wait'" : ""),
+        w, String(x.id), Number(x.rev), String(x.rid), Math.floor(Number(x.at)));
+      if (r) rows.push(r);
+    }
+    if (!rows.length) return json({ error: "The answer changed since you looked at it - look again." }, 409);
     for (const r of rows) {
       this.hub.sql.exec("UPDATE tresults SET c = 'ok', decided = ?, sample = NULL WHERE w = ? AND id = ? AND rev = ?", now, w, r.id, r.rev);
       this.hub.sql.exec("UPDATE tshots SET del_after = ? WHERE w = ? AND id = ? AND rev = ?", now + 30 * DAY * 1000, w, r.id, r.rev);
     }
     this.bump();
-    return json({ ok: true, approved: rows.length, v: this.ver() });
+    return json({ ok: true, approved: rows.length, changed: items.length - rows.length, v: this.ver() });
   }
   shot(url) {
     const r = this.hub.one("SELECT data FROM tshots WHERE w = ? AND id = ? AND rev = ? AND n = ?", line(url.searchParams.get("w"), 40),
@@ -259,10 +299,12 @@ export class Testing {
     if (data.length > MAX_SHOT || !/^\/9j\/[A-Za-z0-9+/=]+$/.test(data)) return json({ error: "not a JPEG, or too large" }, 400);
     const row = this.hub.one("SELECT id, rev, c, decided, void FROM tresults WHERE w = ? AND rid = ?", w.name, rid);
     if (!row) return json({ error: "no such result" }, 404);
+    // once Jeffrey decided, the pictures he saw stay as they were (audit #13)
+    if (row.decided) return json({ error: "already decided" }, 409);
     // only where a picture can matter: the test asks for one, or the result waits for Jeffrey
     const t = this.hub.one("SELECT data FROM tests WHERE id = ?", row.id);
     let pr = []; try { pr = JSON.parse(t.data).pr || []; } catch (e) { pr = []; }
-    if (row.c !== "wait" && !pr.some((x) => /^(picture|screenshot)/.test(x))) return json({ error: "no picture needed" }, 409);
+    if (row.c !== "wait" && !pr.some((x) => /^(picture|screenshot)\b/.test(x))) return json({ error: "no picture needed" }, 409);
     // at most 40 MB of pictures per tester at a time (they go 30 days after the decision, 60 days at the latest)
     const size = Math.floor(data.length * 3 / 4);
     const used = this.hub.one("SELECT COALESCE(SUM(size), 0) AS s FROM tshots WHERE w = ? AND NOT (id = ? AND rev = ? AND n = ?)", w.name, row.id, row.rev, n).s;
@@ -313,6 +355,11 @@ export class Testing {
       if (!ev.st) why.push("Start time not seen");
       else if (ev.t > at - ev.st + 60) why.push("More time played than since the test was started");
     }
+    // (audit #2) an answer or a run from before this version of the test was published (test.pub: seconds, when known)
+    // (15 minutes' room for a PC clock that's a little behind)
+    // (by the server's clock where it has one: an answer's time can't be later than when it arrived)
+    const atEff = Math.min(row.at || 0, Math.floor((row.recv || Date.now()) / 1000));
+    if (test.pub && (atEff < test.pub - 900 || (ev && ev.st && ev.st < test.pub - 900))) why.push("Answered before this version of the test was published");
     if (test.q && letters(row.x) < 3) why.push("No answer to the question");
     if (test.v && (!row.av || newer(test.v, row.av))) why.push(row.av ? `Addon ${row.av} is older than the test (${test.v})` : "The addon's version wasn't sent");
     if (row.xn && row.xn.length > 15) {
@@ -332,7 +379,10 @@ export class Testing {
       let ev; try { ev = JSON.parse(r.ev); } catch (e) { continue; }
       if (!ev.st) continue;
       const end = Math.min(r.at || 0, Math.floor((r.recv || 0) / 1000) || r.at || 0);
-      if (end > ev.st) runs.push({ k: r.id + "@" + r.rev, s: ev.st, e: end, t: ev.t || 0 });
+      // (audit #4) a run spans its active time plus some room, not back to a start days ago: one long run made every run
+      // inside it fit
+      const t = ev.t || 0, s0 = Math.max(ev.st, end - Math.max(2 * t, t + 1800));
+      if (end > s0) runs.push({ k: r.id + "@" + r.rev, s: s0, e: end, t });
     }
     runs.sort((x, y) => x.s - y.s);
     const bad = new Set();
@@ -345,18 +395,21 @@ export class Testing {
     return bad;
   }
   // work c out again (a waiting one can get its proof later); Jeffrey's decision and a picked sample stay
-  recheck(w, id, rev, noOverlap) {
+  // strict: the run itself changed (another result or what was seen) - worked out from scratch, an earlier ok doesn't carry over
+  recheck(w, id, rev, noOverlap, strict) {
     const row = this.hub.one("SELECT * FROM tresults WHERE w = ? AND id = ? AND rev = ?", w, id, rev);
     const t = this.hub.one("SELECT data FROM testrevs WHERE id = ? AND rev = ? AND data IS NOT NULL", id, rev) || this.hub.one("SELECT data FROM tests WHERE id = ?", id);
     if (!row || !t) return;
     let test; try { test = JSON.parse(t.data); } catch (e) { return; }
+    const pub = this.hub.one("SELECT at FROM testrevs WHERE id = ? AND rev = ?", id, rev);
+    if (pub && pub.at) test.pub = Math.floor(pub.at / 1000);
     const why = this.reasons(test, row, w);
     const proofok = why.length ? 0 : 1;
     if (!why.length && !noOverlap && this.overlap(w).has(id + "@" + rev)) why.push(OVERLAP);
     if (row.sample) why.push(row.sample);
     let c = row.c;
     if (row.decided) c = "ok";
-    else if (row.c !== "ok" || row.sample) c = why.length ? "wait" : "ok";          // an ok stays ok; a waiting one can become ok
+    else if (strict || row.c !== "ok" || row.sample) c = why.length ? "wait" : "ok";          // an ok stays ok; a waiting one can become ok
     this.hub.sql.exec("UPDATE tresults SET c = ?, why = ?, proofok = ? WHERE w = ? AND id = ? AND rev = ?", c, why.join("; ").slice(0, 600), proofok, w, id, rev);
   }
 
@@ -371,11 +424,11 @@ export class Testing {
     return rows.length > 0;
   }
   shared(v) {
-    if (this.cache && this.cache.v === v) return this.cache.value;
+    if (this.cache.has(v)) return this.cache.get(v);
     this.sweep();
     const now = Date.now();
     const tests = this.hub.rows("SELECT * FROM tests");
-    const list = [], info = new Map();
+    const list = [], open = [], info = new Map();
     for (const t of tests) {
       let d;
       try { d = JSON.parse(t.data); } catch (e) { continue; }
@@ -385,6 +438,7 @@ export class Testing {
       if (t.closed_at) d.closedAt = Math.floor(t.closed_at / 1000);
       info.set(t.id, { rev: t.rev, closed, gone: !!t.gone, recent: !closed || (t.closed_at && now - t.closed_at < 30 * DAY * 1000), n: d.n, t: d.t });
       if (!t.gone) list.push(d);
+      if (!t.gone && !closed) open.push(d);
     }
     const all = this.hub.rows("SELECT w, id, rev, rid, r, u, x, at, av, gv, cl, lv, src, p, void, void_at, c, why, ev, pics, proofok FROM tresults");
     // voided rids per tester (received before the void): refused, never in got / by / points
@@ -397,7 +451,7 @@ export class Testing {
       const hidden = r.void !== null;
       const c = r.c === "wait" ? "wait" : "ok";
       const e = { w: r.w, rev: r.rev, r: r.r, u: r.u, x: r.x, at: r.at, av: r.av, gv: r.gv, cl: r.cl, lv: r.lv, src: r.src, p: r.p || 0, c };
-      (owner[r.id] || (owner[r.id] = [])).push(Object.assign({}, e, hidden ? { void: r.void, pts: r.p || 0, hidden } : {}));
+      (owner[r.id] || (owner[r.id] = [])).push(Object.assign({ rid: r.rid }, e, hidden ? { void: r.void, pts: r.p || 0, hidden } : {}));      // (rid: the owner's app says which answer it approves / voids)
       if (hidden) continue;
       const b = board.get(r.w) || { w: r.w, p: 0, wait: 0, ok: 0, fail: 0, at: 0 };
       if (c === "ok") b.p += r.p || 0; else b.wait += r.p || 0;
@@ -409,7 +463,7 @@ export class Testing {
       if (t && !t.gone && t.rev === r.rev && t.recent) (by[r.id] || (by[r.id] = [])).push(e);
       if (c === "wait") {
         let ev = null; try { ev = r.ev ? JSON.parse(r.ev) : null; } catch (err) { ev = null; }
-        waiting.push({ w: r.w, id: r.id, rev: r.rev, r: r.r, u: r.u, x: r.x, at: r.at, av: r.av, p: r.p || 0, why: r.why || "", pics: r.pics || 0, ev, t: t ? t.t : r.id, n: t ? t.n : "" });
+        waiting.push({ w: r.w, id: r.id, rev: r.rev, rid: r.rid, r: r.r, u: r.u, x: r.x, at: r.at, av: r.av, p: r.p || 0, why: r.why || "", pics: r.pics || 0, ev, t: t ? t.t : r.id, n: t ? t.n : "" });
       }
     }
     // a second tester with the same answer and full proof: a hint next to a waiting one
@@ -418,14 +472,15 @@ export class Testing {
     for (const k of Object.keys(owner)) owner[k].sort((a, b) => b.at - a.at);
     for (const k of Object.keys(earned)) earned[k].sort((a, b) => b.at - a.at);
     waiting.sort((a, b) => a.at - b.at);
-    const value = { list, by, owner, voided, earned, mineAll, waiting, board: [...board.values()].sort((a, b) => b.p - a.p || b.at - a.at) };
-    this.cache = { v, value };
+    const value = { list, open, by, owner, voided, earned, mineAll, waiting, board: [...board.values()].sort((a, b) => b.p - a.p || b.at - a.at) };
+    this.cache.set(v, value);
+    for (const k of [...this.cache.keys()].sort((a, b) => a - b).slice(0, -2)) this.cache.delete(k);
     return value;
   }
   state(url, w) {
     // (the one-off R-3 recheck: one meta row per server start, then nothing; it bumps the version so every app fetches again)
     if (!this.r3done) { this.r3done = true; if (this.stepsDoneOnce()) this.bump(); }
-    const v = this.ver();
+    const v = w.role === "owner" ? this.ver() : this.testerVer(w);
     const asked = url.searchParams.get("v");
     // the app's own check: the version and who it is (a tester removed or added changes the answer)
     const sig = v + ":" + w.role + ":" + w.name;
@@ -439,7 +494,8 @@ export class Testing {
     const board = s.board.map((b) => { const o = { w: b.w, p: b.p, ok: b.ok, fail: b.fail, at: b.at }; if (b.w === w.name) o.me = true; if (w.role === "owner") o.wait = b.wait; return o; });
     const out = {
       v: sig, role: w.role, cents: CENTS, me: { name: w.name, points: mine ? mine.p : 0, wait: mine ? mine.wait : 0, ok: true },
-      list: s.list, by, board, voided: s.voided[w.name] || {},
+      // (R-12, Jeffrey 2026-12-26: "closed test should be removed") testers see only open tests; the owner all, to reopen one
+      list: w.role === "owner" ? s.list : s.open, by, board, voided: s.voided[w.name] || {},
       mine: s.mineAll[w.name] || [],                              // all my results the server has (older revs too), for the game's Earnings
       // Earnings: a tester sees his own list, the owner everybody's
       earned: w.role === "owner" ? s.earned : { [w.name]: s.earned[w.name] || [] },
@@ -454,20 +510,30 @@ export class Testing {
     for (const x of list.slice(0, MAX_RESULTS)) {
       if (!x || typeof x !== "object" || !RID.test(String(x.rid || ""))) continue;
       const rid = String(x.rid), id = String(x.id || ""), rev = Number(x.rev), at = Math.floor(Number(x.at));
-      const t = ID.test(id) && this.hub.one("SELECT rev, data FROM tests WHERE id = ?", id);
+      const t = ID.test(id) && this.hub.one("SELECT rev, data, gone, fclosed, oclosed FROM tests WHERE id = ?", id);
       if (!t) { failed[rid] = "There's no such test (any more)."; continue; }
-      if (!Number.isInteger(rev) || !this.hub.one("SELECT 1 AS x FROM testrevs WHERE id = ? AND rev = ?", id, rev)) { failed[rid] = "That version of the test never existed."; continue; }
+      const rv = Number.isInteger(rev) && this.hub.one("SELECT data, at, until FROM testrevs WHERE id = ? AND rev = ?", id, rev);
+      if (!rv) { failed[rid] = "That version of the test never existed."; continue; }
+      // (R-12) a closed or removed test takes no new answers; one already here is confirmed as it is
+      const shut = !!t.gone || (t.oclosed === null || t.oclosed === undefined ? !!t.fclosed : !!t.oclosed);
       if (x.r !== "ok" && x.r !== "fail") { failed[rid] = "The answer has to be working or not working."; continue; }
       if (!Number.isFinite(at) || at < 1600000000 || at > nowS + DAY) { failed[rid] = "The time on the answer is wrong."; continue; }
       const u = [1, -1, 0].includes(Number(x.u)) ? Number(x.u) : 0;
       const lv = Math.max(0, Math.min(100, Math.floor(Number(x.lv) || 0)));
-      const row = this.hub.one("SELECT at, rid, void, void_at, vwhy, c, ev FROM tresults WHERE w = ? AND id = ? AND rev = ?", w.name, id, rev);
+      const row = this.hub.one("SELECT at, rid, r, void, void_at, vwhy, c, ev, decided FROM tresults WHERE w = ? AND id = ? AND rev = ?", w.name, id, rev);
       const seen = this.hub.one("SELECT first FROM trids WHERE w = ? AND id = ? AND rev = ? AND rid = ?", w.name, id, rev, rid);
       // a voided result: every rid received before the void stays refused, however often it comes
       if (row && row.void_at && seen && seen.first <= row.void_at) { failed[rid] = row.vwhy || "Voided by the developer."; continue; }
       // while it is voided, nothing no newer than the voided answer is taken, a new rid or not (review r3 L3)
       if (row && row.void !== null && row.at >= at) { failed[rid] = row.vwhy || "Voided by the developer."; continue; }
-      if (!seen) this.hub.sql.exec("INSERT OR IGNORE INTO trids (rid, w, id, rev, first) VALUES (?, ?, ?, ?, ?)", rid, w.name, id, rev, now);
+      if (shut && !(row && row.at >= at)) { failed[rid] = "This test is closed - it takes no new answers."; continue; }
+      if (!seen) {
+        this.hub.sql.exec("INSERT OR IGNORE INTO trids (rid, w, id, rev, first) VALUES (?, ?, ?, ?, ?)", rid, w.name, id, rev, now);
+        // (audit #15) about 20 rids per answer; those from before a void are kept (they stay refused)
+        const extra = this.hub.rows("SELECT rid FROM trids WHERE w = ? AND id = ? AND rev = ? AND first > ? ORDER BY first DESC LIMIT -1 OFFSET 20",
+          w.name, id, rev, (row && row.void_at) || 0);
+        for (const e of extra) this.hub.sql.exec("DELETE FROM trids WHERE w = ? AND id = ? AND rev = ? AND rid = ?", w.name, id, rev, e.rid);
+      }
       const ev = cleanEv(x.ev);
       if (row && row.at >= at) {
         // older or the same answer: confirmed as it is. Proof that came later for the same answer still counts (4a #7).
@@ -479,12 +545,15 @@ export class Testing {
       }
       let p = 1, sample = null;
       if (!row) {
-        // the points: what the test is worth now, fixed when the result first arrives (a changed answer keeps them)
-        try { p = Math.max(1, Math.floor(Number(JSON.parse(t.data).w) || 1)); } catch (e) { p = 1; }
-        // a new tester's first 10 always wait; after that about 1 in 10, picked here, waits too (the tester isn't told why)
-        const n = this.hub.one("SELECT COUNT(*) AS n FROM tresults WHERE w = ?", w.name).n;
+        // the points: what the answered version was worth, fixed when the result first arrives (a changed answer keeps
+        // them; audit #3: they came from the newest version)
+        try { p = Math.max(1, Math.floor(Number(JSON.parse(rv.data || t.data).w) || 1)); } catch (e) { p = 1; }
+        // a new tester's answers wait until 10 of his were approved (audit #2: it counted answers sent, so the 11th
+        // counted by itself); after that about 1 in 10, picked here, waits too (the tester isn't told why)
+        const n = this.hub.one("SELECT COUNT(*) AS n FROM tresults WHERE w = ? AND decided IS NOT NULL AND void IS NULL", w.name).n;
         if (w.role === "owner") sample = null;                      // (Jeffrey doesn't approve his own answers; the proof checks still apply)
         else if (n < 10) sample = "One of his first 10 answers";
+        else if (rev !== t.rev && !(rv.at && (!rv.until || nowS <= Math.floor(rv.until / 1000) + DAY))) sample = "An answer to an older version of the test, given after it was replaced";
         else if (crypto.getRandomValues(new Uint8Array(1))[0] < this.sampleRate()) sample = "Picked at random for a look";
       } else if (row.void !== null) sample = "Changed after it was voided";
       const xx = block(x.x, 1000);
@@ -494,7 +563,12 @@ export class Testing {
       w.name, id, rev, rid, x.r, u, xx, at, line(x.av, 30), line(x.gv, 30), line(x.cl, 20).toUpperCase().replace(/[^A-Z]/g, ""), lv,
       ["Horde", "Alliance"].includes(x.fa) ? x.fa : "", x.src === "app" ? "app" : "game", now, p, ev ? JSON.stringify(ev) : null, normText(xx).slice(0, 200), sample);
       if (row && row.void !== null) this.hub.sql.exec("UPDATE tresults SET void = NULL, sample = ?, c = 'wait', decided = NULL WHERE w = ? AND id = ? AND rev = ?", sample, w.name, id, rev);
-      this.recheck(w.name, id, rev, true); touched.push([id, rev, !row || row.c !== "ok"]);
+      // (audit #14) another result, or another run, replacing one that counted: checked again from scratch, and an earlier
+      // OK of Jeffrey's no longer covers it. Changed words or thumb alone keep it as it was.
+      const strict = !!row && row.void === null && (row.r !== x.r || (ev ? JSON.stringify(ev) : null) !== row.ev);
+      // (a tester's own answers never wait for Jeffrey: the owner's don't either)
+      if (strict && row.decided) this.hub.sql.exec("UPDATE tresults SET decided = NULL, sample = ? WHERE w = ? AND id = ? AND rev = ?", w.role === "owner" ? null : "Changed after it was approved", w.name, id, rev);
+      this.recheck(w.name, id, rev, true, strict); touched.push([id, rev, !row || row.c !== "ok" || strict]);
       got[rid] = at;
       changed++;
     }
@@ -508,7 +582,11 @@ export class Testing {
         if (r && !r.decided && fresh && !String(r.why || "").includes(OVERLAP)) this.hub.sql.exec("UPDATE tresults SET c = 'wait', why = ? WHERE w = ? AND id = ? AND rev = ?", (r.why ? r.why + "; " : "") + OVERLAP, w.name, id, rev);
       }
     }
-    if (changed) this.bump();
+    if (changed) {
+      this.bump();
+      (this.fresh || (this.fresh = new Map())).set(w.name, this.ver());
+      if (this.fresh.size > 200) this.fresh.delete(this.fresh.keys().next().value);
+    }
     return json({ ok: true, got, failed, v: this.ver() });
   }
 }

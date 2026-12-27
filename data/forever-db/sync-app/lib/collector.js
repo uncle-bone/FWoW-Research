@@ -5,11 +5,12 @@ const path = require("path");
 const crypto = require("crypto");
 const lua = require("./lua");
 
-const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "gift"];
+const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "gift", "lootq", "corpse"];          // (lootq / corpse: collector 2026-12-26, requests-sync-app R-12)
 const LABELS = {
   loot: "Loot sources", skinl: "Skinning", gold: "Money per kill", vend: "Vendors", svc: "NPC services", qst: "Quests",
   npc: "NPCs", obj: "Objects", item: "Items", sp: "Map spots", de: "Disenchanting", ftime: "Flight times", ah: "Auction house scans",
   ahsold: "Finished auctions", drun: "Dungeon runs", kxp: "XP per kill", gift: "Gossip hand-overs", relay: "Carried for others",
+  lootq: "Quest item drops", corpse: "Empty corpses",
 };
 const size = (t) => (t && typeof t === "object" ? Object.keys(t).length : 0);
 // auction house tables count what's inside each house / rule set (scans, finished auctions), not the houses
@@ -17,6 +18,7 @@ const deep = (t, k) => Object.values(t && typeof t === "object" ? t : {}).reduce
 const count = (t, v) => (t === "ah" ? deep(v, "scans") + deep(v, "days") : t === "ahsold" ? deep(v) : size(v));
 
 function guessWowPaths() {
+  if (process.platform === "linux") return require("./linux").guessWowPaths();
   const out = [];
   for (const d of ["C", "D", "E", "F", "G"]) {
     for (const p of ["Program Files (x86)\\World of Warcraft", "Program Files\\World of Warcraft", "World of Warcraft", "Blizzard\\World of Warcraft", "Games\\World of Warcraft"]) {

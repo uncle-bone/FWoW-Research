@@ -1,0 +1,102 @@
+{
+ "branch": "master",
+ "file_count": 22,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 786,
+   "sha256": "41f5f8cbbc4311283e17e0a7468c1031c9f39f44d498bacce93e16f6139c60dd"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 100,
+   "sha256": "76e0cbe56c6a1b0686eab0da7ca6734fe0afe34daf6b1a07981b805cbaccda80"
+  },
+  "Config.lua": {
+   "bytes": 4175,
+   "sha256": "e97a8d120968c0f2484a6eb72378e4525350b6ee0b5c8d7962361d6337df7de7"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 7267,
+   "sha256": "fc74fcc6a0308c10968fbc7ebd99beda68c315a4d2a039b9d874ef53fe3649e8"
+  },
+  "MaxDps_DeathKnight.toc": {
+   "bytes": 996,
+   "sha256": "210544260a450478910faafc3904ee2a46b83dd1bc1f88918403f59147ccf1f6"
+  },
+  "README.md": {
+   "bytes": 421,
+   "sha256": "e9e2805c4b2f2e2f32e9f89713d068eb8525b31d20561cb901a0f3781765bc22"
+  },
+  "Specialization/Blood.lua": {
+   "bytes": 3333,
+   "sha256": "b1c5a84eefe76b8d9e0cc287576c2b1b940c6f3cc7b66a51ce0965373877eeec"
+  },
+  "Specialization/Cata/Blood.lua": {
+   "bytes": 17549,
+   "sha256": "fdc3733dc688fa147a30db9b42b602438ba695e0741e654a41e513c5f7bb86ae"
+  },
+  "Specialization/Cata/Frost.lua": {
+   "bytes": 13960,
+   "sha256": "712af31149f496a0780f2322606ed9da828e31f0b68c1d9e5d8be3350efadcca"
+  },
+  "Specialization/Cata/Unholy.lua": {
+   "bytes": 16861,
+   "sha256": "2de5fbda263b574614a3e5fb93e99f5ae58154135ff33d37e8f94735979156a9"
+  },
+  "Specialization/Frost.lua": {
+   "bytes": 3547,
+   "sha256": "aed34faa742a85afc9034f1e15a1653362bb3b70a5d45299383fde99bc7f98d0"
+  },
+  "Specialization/Mop/Blood.lua": {
+   "bytes": 8774,
+   "sha256": "9a0895428426f89fe83f09be23927038040057a74d1cbb86dcba8f5f454a0591"
+  },
+  "Specialization/Mop/Frost.lua": {
+   "bytes": 13886,
+   "sha256": "387450bd77e280b989d95a555a0794203180f36ae89533e302a4a0a39bfc40c6"
+  },
+  "Specialization/Mop/Unholy.lua": {
+   "bytes": 17011,
+   "sha256": "06d19bacf45c61d6ed0dc0c3ce4f2958bff7255057c0e4e36104159cfee96085"
+  },
+  "Specialization/TWW/Blood.lua": {
+   "bytes": 27164,
+   "sha256": "c03f8dbb597637b115c43b0f90c9c9b39785e962da90d9ea7ea01c7b39e073cc"
+  },
+  "Specialization/TWW/Frost.lua": {
+   "bytes": 32095,
+   "sha256": "2232618941ab7e4455564eb0b85026fb33944f4a3bfc3991d71645c25149241e"
+  },
+  "Specialization/TWW/Unholy.lua": {
+   "bytes": 59929,
+   "sha256": "35da64367949f1899839dc8a462e904b42f1c215178644553e247afa5651220a"
+  },
+  "Specialization/Unholy.lua": {
+   "bytes": 3443,
+   "sha256": "cfe3c66e18109211e8cb59250cf60c65de29c2201509bb676e643f4a0d61db41"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:31Z",
+ "source": "https://github.com/kaminaris/MaxDps-DeathKnight",
+ "total_bytes": 271587,
+ "upstream_commit": {
+  "date": "2026-11-04T06:10:20Z",
+  "message": "Update TOC",
+  "sha": "a7f81bfb03d94d3239a1c2bc1b6a29396a7d7e12"
+ }
+}

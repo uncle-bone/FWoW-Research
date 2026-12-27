@@ -1,0 +1,86 @@
+{
+ "branch": "master",
+ "file_count": 18,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 672,
+   "sha256": "255d6632d8a16a6c6346c07d1930cda5f4605b34fd7312a459457e5fd2399222"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 93,
+   "sha256": "8665d14866a7365cf1f945859958889b39805749bd6dc5553c49c58f1ee7e294"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 844,
+   "sha256": "a6565a6d9741cfcb0c057e35546bc347c06da679adb6c3f25cd8510a09b37ba0"
+  },
+  "MaxDps_Monk.toc": {
+   "bytes": 765,
+   "sha256": "d95e2f6d9a0aae7ce501d3c7d8380208f6aa1da9e3f7a5d2b2296de8ae69d685"
+  },
+  "README.md": {
+   "bytes": 413,
+   "sha256": "ce0dfcb2c2a3466aec3a7250afd145f20d5465cfb4ecdf2fd69ffe52141b7f83"
+  },
+  "Specialization/Brewmaster.lua": {
+   "bytes": 3322,
+   "sha256": "2130f8f6ed32abd6616a70843aeaed3c653f87c71696ac8d2e797c3b1cceb40d"
+  },
+  "Specialization/Mistweaver.lua": {
+   "bytes": 3322,
+   "sha256": "61b76bf6322bc4fd3392d6607f54a304c046a328b9288ff6e9014d0721cd64f1"
+  },
+  "Specialization/Mop/Brewmaster.lua": {
+   "bytes": 7940,
+   "sha256": "66315425a93376259e41a3cf04e39f9f2916d1af777b11676899d49529dae19d"
+  },
+  "Specialization/Mop/Mistweaver.lua": {
+   "bytes": 3406,
+   "sha256": "ac2a34b449cb22349caf770c929c62912181fc0ac0891bdb8090e2be75845a69"
+  },
+  "Specialization/Mop/Windwalker.lua": {
+   "bytes": 14021,
+   "sha256": "b2b5b4036bd2e61ee037605991dbb3d58999f34e6b0bb784b5528afae18fc0a8"
+  },
+  "Specialization/TWW/Brewmaster.lua": {
+   "bytes": 22041,
+   "sha256": "55ea5d452a894a8cc6f0284099b70f93cd62aae735c05c4dcb06fced52b94caf"
+  },
+  "Specialization/TWW/Mistweaver.lua": {
+   "bytes": 20252,
+   "sha256": "c1cc42dbbed2e28790417741696090836583a9384e8a49ec8ad2993f30f49b14"
+  },
+  "Specialization/TWW/Windwalker.lua": {
+   "bytes": 67368,
+   "sha256": "8eed579566985bdf421d2354313123e1fa60511a5768a98ec57f105082260382"
+  },
+  "Specialization/Windwalker.lua": {
+   "bytes": 3322,
+   "sha256": "bf3dbf28f3b033e584aa5b88693062388205bb6e070c3b7fce727f5523d19bbe"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:30Z",
+ "source": "https://github.com/kaminaris/MaxDps-Monk",
+ "total_bytes": 188071,
+ "upstream_commit": {
+  "date": "2026-11-04T06:14:45Z",
+  "message": "Update TOC",
+  "sha": "639dc36014cd491c5330ff387394b3632d04d962"
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "branch": "master",
+ "file_count": 31,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 1135,
+   "sha256": "9f9299cdb5325fe7431effe81031571f3d87b8d3868da1a2fe04dda539b6e592"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 94,
+   "sha256": "e8ba41dfc1100f9ed3082050bd85906bbd55dec2ea5fc1fc1229fd02a01c4b2f"
+  },
+  "Config.lua": {
+   "bytes": 1414,
+   "sha256": "6d8656a095898ccbe19ff2ff2d3f88fbbd82ae042af2cfd73814fb57dfc04606"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 1369,
+   "sha256": "8a0326b519fdd4a33ed588daeccd0fbaf716d81fa6c47d6c19ccd1817ba9f8a3"
+  },
+  "MaxDps_Rogue.toc": {
+   "bytes": 1692,
+   "sha256": "a17799f4605df800f999e0d0ba7d4b27bcd7ab398eb17971fba890d73f742492"
+  },
+  "README.md": {
+   "bytes": 414,
+   "sha256": "de8b53906856cffb550fc2bb3cd5cf1fa6f5cf1f0626475cba12ae5f5d0200d4"
+  },
+  "Specialization/Assassination.lua": {
+   "bytes": 3331,
+   "sha256": "f9f7c4ac63f573885924e271fd0ceca0eacbb5044531d8072892fee869c00def"
+  },
+  "Specialization/Cata/Assassination.lua": {
+   "bytes": 14439,
+   "sha256": "7e0a23307a70d5e472e1a5778eca408d467a2f5f3e5da2e43641d74db043d1fa"
+  },
+  "Specialization/Cata/Combat.lua": {
+   "bytes": 11226,
+   "sha256": "ff5497d42fcad8fec4b5f0781f8c44503cfd5b256223132fd21dcfd58e95be80"
+  },
+  "Specialization/Cata/Subtlety.lua": {
+   "bytes": 11897,
+   "sha256": "219d1759c6735feecc58a979942aad80709d63159077409f602a84a2f7629d50"
+  },
+  "Specialization/Classic/Assassination.lua": {
+   "bytes": 4937,
+   "sha256": "271e8f98eb75bd04ae06da47931f7c197c87f87c6cbefee6470978a6f75bef25"
+  },
+  "Specialization/Classic/Combat.lua": {
+   "bytes": 4911,
+   "sha256": "7233f40548451bda304c5b87b9ec7db6da67a36f17c83fb3f17a8f485839e0ad"
+  },
+  "Specialization/Classic/Subtlety.lua": {
+   "bytes": 5051,
+   "sha256": "7eaca9fd683f0ee46c73e47c73c10868f51964425b043b1d4fc2ce9a453cc503"
+  },
+  "Specialization/Forever/Assassination.lua": {
+   "bytes": 1243,
+   "sha256": "66fcdf3533368a1a3258dafadac50e93782734757391158172efc19131cad534"
+  },
+  "Specialization/Forever/Outlaw.lua": {
+   "bytes": 1241,
+   "sha256": "550425faf5685eae8666dbf63b776aad9cac87dc502a4062a390d6f5f98d9641"
+  },
+  "Specialization/Forever/Subtlety.lua": {
+   "bytes": 1701,
+   "sha256": "23250a5a2ac6d17ef8d5155e49e86f1d57e6f387df29540604b372a1a0391fdd"
+  },
+  "Specialization/Mop/Assassination.lua": {
+   "bytes": 13360,
+   "sha256": "b3eb8223987fd717d005ad1682ae0218cf4444f795bee1cb134f59db5a3749fa"
+  },
+  "Specialization/Mop/Combat.lua": {
+   "bytes": 11560,
+   "sha256": "c99215cd650d2842f065c0afdce02c87398bf1a10eac0bfc0680feed690346ac"
+  },
+  "Specialization/Mop/Subtlety.lua": {
+   "bytes": 12940,
+   "sha256": "1377c0da34115ddf6a9b2eae4eb5e6915a80246f12f474516610483c82758400"
+  },
+  "Specialization/Outlaw.lua": {
+   "bytes": 3404,
+   "sha256": "5567572795b032b34c6fb7ce69ae61e835ccd8ca66f52a998835f3ad444563e8"
+  },
+  "Specialization/Subtlety.lua": {
+   "bytes": 3321,
+   "sha256": "1a3c31ba5305fed75eeb45927303f85a9b5dd46d36b21c776bd5578f3c592ea1"
+  },
+  "Specialization/TBC/Assassination.lua": {
+   "bytes": 7290,
+   "sha256": "755e8e1f8ff0ec850c6cbbf4d4e769331a5d02b637619fe071035b501ae884fd"
+  },
+  "Specialization/TBC/Combat.lua": {
+   "bytes": 7255,
+   "sha256": "982e04a27f858662fb9517b8670fcbc90b83d2a9f8caaa3771bcadc9bda2f060"
+  },
+  "Specialization/TBC/Subtlety.lua": {
+   "bytes": 7265,
+   "sha256": "5f7bcce3d45040da32cc18a7ab700a306c3d57bad69b763a09de0be657edbd12"
+  },
+  "Specialization/TWW/Assassination.lua": {
+   "bytes": 31078,
+   "sha256": "32a9e19aa04d7a1a96aa3473c4f56f6c4e9ab57a306788055c23f843ec04aff4"
+  },
+  "Specialization/TWW/Outlaw.lua": {
+   "bytes": 26695,
+   "sha256": "6058a997b5099bcd2081ee6e5e777b0e2ed9ea267c3a8030071e0a92fdcca8d5"
+  },
+  "Specialization/TWW/Subtlety.lua": {
+   "bytes": 21904,
+   "sha256": "3a1be0df8ccd1b8d40f8d67635a9452a253e6f6ffd6615e478859856e9992392"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:30Z",
+ "source": "https://github.com/kaminaris/MaxDps-Rogue",
+ "total_bytes": 252457,
+ "upstream_commit": {
+  "date": "2026-12-04T07:22:01Z",
+  "message": "Update All Forever",
+  "sha": "c6e0d33be78caa300beceb34d62a85960bd0b057"
+ }
+}

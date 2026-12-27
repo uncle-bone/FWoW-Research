@@ -22,8 +22,8 @@ The reader also takes the target's floor from ForeverDB `spwz` (spawn heights) w
   radius then took a whole yard off each side, and narrow stairs - Andorhal - vanished.)
 - Checked (v2): paths between vendors connect in Stormwind 19/20 (the Mage Tower's spiral is too narrow), Ironforge
   20/20, Undercity 20/20, Orgrimmar 20/20, Thunder Bluff 18/18, Darnassus 20/20 (v1: Ironforge 7/20).
-- **Floor check (`reach.py`, report in `ISLANDS.md`):** spawns with a height (`spwz`) whose floor no path reaches -
-  Eastern Kingdoms 231 (v1: 2,296), Kalimdor 254 (v1: 1,546); the places left are listed there, worst first.
+- **Floor check (`reach.py`):** spawns with a height (`spwz`) whose floor no path reaches -
+  Eastern Kingdoms 231 (v1: 2,296), Kalimdor 254 (v1: 1,546); it lists the places left, worst first.
 - Not in it: lifts / boats / zeppelins / portals (the path planners' own links), doodads inside buildings
   (furniture), buildings' own water, other maps (dungeons, Zephras Isle ...).
 
@@ -33,10 +33,11 @@ The reader also takes the target's floor from ForeverDB `spwz` (spawn heights) w
 3. `python3 batch.py "<WoW folder>" 1 160` (and `0`) - repeat until nothing is left (it builds what isn't done yet;
    about 10 minutes a continent; two continents can run side by side). Output: `out<map>/<tx>_<ty>.txt` (vertices +
    polygons). Settings: env `SET` = cell, height, outline error (cells), island, edge, head room, step, radius, slope.
-4. Check: `python3 reach.py out0 0` / `out1 1` (needs `spwz<map>.txt` = `key x y z` lines: `python3 spwz_dump.py <ForeverDB folder>`;
+4. Check: `python3 reach.py out0 0` / `out1 1` (needs `spwz<map>.txt` = `key x y z` lines: `python3 spwz_all.py <ForeverDB folder>`;
    `TOP=n` lists the island spawns), `python3 islands.py out0` (upper-floor islands per tile, no spawns needed).
    A single place: `python3 probe.py "<WoW folder>" <tx> <ty> <x> <y> <setting> ...` rebuilds one tile with each
    setting and says which floors under the spot join the big area; `draw2.py` draws it from above.
+   A new client build: give `OUT=` a new folder (batch.py writes the client's build into it and refuses to mix two).
 5. `python3 encode.py out1 1 ForeverDB_Nav_Kalimdor.lua`, `... out0 0 ForeverDB_Nav_EasternKingdoms.lua`.
 Sizes (v2): Kalimdor 13.2 MB, Eastern Kingdoms 11.0 MB of Lua (strings); about 0.42 MB of memory a tile once read
 (the readers keep 40).
@@ -44,7 +45,7 @@ Sizes (v2): Kalimdor 13.2 MB, Eastern Kingdoms 11.0 MB of Lua (strings); about 0
 ## Shared toolkit for every chat (2026-12-11)
 The same tools, ready to run, plus prebuilt CascLib / navtile, the raw tiles of the shipped build, spawn heights,
 Lua path tests and a request list are in the shared PC folder
-`C:\Users\dalej\Documents\ForeverDB Bug Tickets\_Navmesh\` (README.md there: set up with `setup.sh`, look at a place
+`_Navmesh` (README.md there: set up with `setup.sh`, look at a place
 with probe.py / draw2.py / drawc.py / section.py, check with reach.py / islands.py / lua/citytest.lua, rebuild and ship).
 Any chat (EverArrow, Questicus, EyeKneed, ForeverDB ...) can work on the navmesh from there; keep `tools/` here and there
 the same. geom.py switches added 2026-12-11 (off by default = v2): `DOODADS=1` (a WMO's own doodads), `COL40=1` (keep

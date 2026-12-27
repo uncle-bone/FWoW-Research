@@ -1,0 +1,134 @@
+{
+ "branch": "master",
+ "file_count": 30,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 1135,
+   "sha256": "9f9299cdb5325fe7431effe81031571f3d87b8d3868da1a2fe04dda539b6e592"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".pkgmeta": {
+   "bytes": 96,
+   "sha256": "d1237131d06e68f069813089e211649cecf0c175714c291aff86db420d8b3e39"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 1565,
+   "sha256": "fc07258f9a659d87dc26486d0e99f9ace50961ab05eb3bb7e5fa6e71deb26b05"
+  },
+  "MaxDps_Warrior.toc": {
+   "bytes": 1500,
+   "sha256": "81bbd3457859c94385706e20809a75e077b0fed00058cb5a84c24ed5967d9a0c"
+  },
+  "README.md": {
+   "bytes": 416,
+   "sha256": "e24eb1228bc4c1cffe7523874379a6d289c890ae687e64ff08a1563a5e990198"
+  },
+  "Specialization/Arms.lua": {
+   "bytes": 3319,
+   "sha256": "e21ec9980dff9c1c9d8c3c7c64075f40d706bf890ffa5f2b5f905ad62139a561"
+  },
+  "Specialization/Cata/Arms.lua": {
+   "bytes": 15452,
+   "sha256": "67e0f679b05b80c5b6b8cf6dfe336722cbbeab9b1db821cf29244de0b354ffde"
+  },
+  "Specialization/Cata/Fury.lua": {
+   "bytes": 8268,
+   "sha256": "d2e8c7ce0bbe41bc9bb8c5c779d882c9262505255067010380b66cb426babe62"
+  },
+  "Specialization/Cata/Protection.lua": {
+   "bytes": 7740,
+   "sha256": "e1cea550c3d7fbc343f290927919b7f4418cbf5ebfaf7639e99f4e84eabc3707"
+  },
+  "Specialization/Classic/Arms.lua": {
+   "bytes": 4382,
+   "sha256": "24061c8b11bf33404f088940454a3d4ec4361b6893b4b3534e2e163979cce3e4"
+  },
+  "Specialization/Classic/DPS.lua": {
+   "bytes": 7092,
+   "sha256": "48a1ddad9041083ccc27f35d964aa54d541ebbf6b34fe6851eab17391acc0af4"
+  },
+  "Specialization/Classic/Fury.lua": {
+   "bytes": 7092,
+   "sha256": "48a1ddad9041083ccc27f35d964aa54d541ebbf6b34fe6851eab17391acc0af4"
+  },
+  "Specialization/Classic/Protection.lua": {
+   "bytes": 6390,
+   "sha256": "11727c4aba6df5dfc4d0fafa075c4674b50ec102b5c8564fba6bb1630fbd1fc6"
+  },
+  "Specialization/Forever/Arms.lua": {
+   "bytes": 3898,
+   "sha256": "f30a741990a5f021d42b8ed0c7dbedad77eab72c88cbe80bde375880424257c2"
+  },
+  "Specialization/Forever/Fury.lua": {
+   "bytes": 3486,
+   "sha256": "b792fa1213b4c6ed38fddf40ddd185309e1d3f94d99f3da6002b4ac846e5465f"
+  },
+  "Specialization/Forever/Protection.lua": {
+   "bytes": 2270,
+   "sha256": "44eab8550f7dc2c4937a40bb70556707c7ab38009a56a00af01c4ba138246c40"
+  },
+  "Specialization/Fury.lua": {
+   "bytes": 3319,
+   "sha256": "0cb07af481825178fa09acd17d446664f705826fbf2bbbd8c7ac86a7ce9c6e22"
+  },
+  "Specialization/Mop/Arms.lua": {
+   "bytes": 13975,
+   "sha256": "b9513d4315d747815bd941d3c09efac399364b94f16e80c7af7700c3d11eb8d7"
+  },
+  "Specialization/Mop/Fury.lua": {
+   "bytes": 11921,
+   "sha256": "5d0e873de94303df82441722d55b59f4f430fa59ed148f85696b49545e13996b"
+  },
+  "Specialization/Mop/Protection.lua": {
+   "bytes": 7499,
+   "sha256": "25f35038a93b39d626c40224d017bca4e96080966e092bb4cbe3dc6541bd8ae3"
+  },
+  "Specialization/Protection.lua": {
+   "bytes": 3331,
+   "sha256": "a12b5f3dacb501557ded175be185ba91be19a2be171b203ea4ce120b055c2970"
+  },
+  "Specialization/TBC/Arms.lua": {
+   "bytes": 7498,
+   "sha256": "942938fb2318832b59b54e1e533af0bd73bf688185414cb8272ddd4019a9ae80"
+  },
+  "Specialization/TBC/Fury.lua": {
+   "bytes": 9098,
+   "sha256": "84306b0faf736dcae4305dc61e7d54cf83dd476ffef417be24318d86bf4c14a0"
+  },
+  "Specialization/TBC/Protection.lua": {
+   "bytes": 5510,
+   "sha256": "1c40646cdc9a25f74f22871239ca4311624e140bd7051ce2b5fa9e64ffabc3bf"
+  },
+  "Specialization/TWW/Arms.lua": {
+   "bytes": 50650,
+   "sha256": "05f68524e8848714d19d869fa773b6a852b87207cf27b4602a3f5b0932d3ba6e"
+  },
+  "Specialization/TWW/Fury.lua": {
+   "bytes": 32611,
+   "sha256": "6cd1da6846b8c30f065acc1f5d47c120a533648fb3036babc7e5ffc6d6342e4c"
+  },
+  "Specialization/TWW/Protection.lua": {
+   "bytes": 23757,
+   "sha256": "0e4f2328b2ac6c135739b51279cac096003dda3c7515408ff0d2f7576dd696f1"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:29Z",
+ "source": "https://github.com/kaminaris/MaxDps-Warrior",
+ "total_bytes": 244146,
+ "upstream_commit": {
+  "date": "2026-12-04T07:22:52Z",
+  "message": "Update All Forever",
+  "sha": "457259de7471dc89861647b8ffe1ae235f44197c"
+ }
+}

@@ -230,17 +230,31 @@ The branches were for another race's racial or an untaken talent.
     - Swapping at the GCD drops the rage gained since a mid-GCD swap would have fired, about half a percent of DPS.
     - Checking the spenders above Rend costs more DPS than the swaps it saves, and Fury keeps Overpower Weaving above
       Execute, Bloodthirst and Whirlwind (PR #732).
-    - Fury's swaps for Overpower and Rend stop at 40 rage. Tactical Mastery keeps 25 through the swap, and rage above 40
-      does more in Berserker Stance.
-    - The cap sits on the two swap lines only, since in Battle Stance the casts lose nothing. Rend needs some loss
-      allowed, because a cap of 25 leaves it off the target for part of the fight.
+    - On one target in the execute phase, Fury casts Overpower and Spearing Strike only while rage is below Execute's
+      cost (`Execute: Goes First`). `Overpower: Can Cast` reads the check, so `Battle Stance: Wanted` turns false too
+      and the warrior swaps back. It casts no Reckless Swings there, which would take a GCD from Execute.
+    - Fury's swaps for Overpower, Rend and Spearing Strike stop at 35 rage, the rage Heroic Strike starts at. Tactical
+      Mastery keeps 25 through the swap, and rage above 35 does more in Berserker Stance.
+    - Fury never swaps to refresh a running Rend. Outside the execute phase it casts Rend again in Battle Stance at
+      5 ticks or less (`Rend: Can Cast`). `Battle Stance: Wanted` holds the stance for that cast while rage is 10 or
+      more.
+    - The cap sits on the swap only (`Battle Stance: Swap Ready`), since in Battle Stance the casts lose nothing.
     - Arms' Stance Dance stays in Battle Stance like the plain Arms rotation. It swaps to Berserker Stance only for
-      Whirlwind on two or more targets at 25 to 40 rage and for Recklessness, then back. On one target any Whirlwind
-      dance loses DPS, so it plays the plain rotation there.
+      Recklessness and, on two or more targets, for Whirlwind. On two or three targets the Whirlwind swap goes ahead
+      of Slam and Mortal Strike at 15 to 40 rage. At any other rage it waits until no line above it is ready. On four
+      or more targets it goes at any rage.
+    - Arms swaps back for Rend, and for Overpower at 30 rage or less. Once Whirlwind is on cooldown and no line above
+      the swap is ready, it swaps back at any rage. On one target any Whirlwind dance loses DPS, so it plays the plain
+      rotation there.
     - A dance based in Berserker Stance loses Overpower and Mortal Strike to the rage every swap drops. Spearing
       Strike costs no rage and gives 15.
     - `Delay Check` reads Whirlwind's cooldown only on two or more targets. On one, Whirlwind never goes, its cooldown
-      never runs, and a check that waits on it never lets Battle Shout refresh.
+      never runs, and a check that waits on it never lets Hamstring go or Battle Shout refresh.
+    - Fury and Arms have Battle Shout directly above Execute, with `Delay Check`. Below Hamstring it comes late or not
+      at all on one target, since Hamstring takes nearly every free GCD. Below Execute it never goes in the execute
+      phase. In Fury's execute phase `Delay Check` still holds it back in most fights.
+    - The sim recasts a warrior's own running shout only in its last 3 s (`ShoutExpirationThreshold`). In the last 30 s
+      of an Arms fight on one target the recast costs more than it gives, and Fury keeps the same rule.
 - **`Selected Potion` reads every potion slot unless its Slot is set** (`sim/core/apl_values_consumables.go`). If a
   line treats one slot's potion differently, it reads that slot. The Fury and Arms presets read each placeholder's own
   slot (`Resource Potion: Rage`, `Offensive Potion: Rage`). So a rage potion picked as the offensive potion follows the

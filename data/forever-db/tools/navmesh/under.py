@@ -82,6 +82,7 @@ def strip(s,dead):
     return s[:3]+"".join(B64[(n>>(6*k))&63] for k in range(3))+s[6:9+nv*7]+"".join(out) if n else None
 if __name__=="__main__":
     folder,mp,scan,fdb,dst=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4],sys.argv[5]
+    if os.path.realpath(dst)==os.path.realpath("%s/ForeverDB_Nav_%s.lua"%(folder,{0:"EasternKingdoms",1:"Kalimdor"}[mp])):sys.exit("give another output file: it is written while the map is read")
     m=load(folder,mp);core,gone,kept,on,over=find(m,mp,scan,json.load(gzip.open(fdb)))
     ar=lambda ids:round(sum(navcmp.area(m.p[i][3]) for i in ids))
     dead=collections.defaultdict(set);back={i:k for k,i in m.key.items()}

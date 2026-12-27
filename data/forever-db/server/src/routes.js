@@ -1,3 +1,4 @@
+import { readJson, MEDIUM, SMALL } from "./body.js";
 // Farming routes changed by testers (requests-sync-app.md R-8, EyeKneed r89, 2026-12-26). A tester's app sends the routes
 // the tester "locked in" in EyeKneed's editor (EyeKneedCollect.redits) with a picture; Jeffrey approves or refuses each in his
 // app; approved ones go to forever-db's checkup as a source of their own (GET /v1/export/routes) and from there into
@@ -20,7 +21,7 @@ const RID = /^[0-9A-Za-z]{12}$/;
 const KEY = /^\d{1,7}(\+\d{1,7}){0,15}:\d{1,7}:\d{1,4}$/;      // "<item+item>:<area>:<part>", exactly froute's key
 const MAX_SHOT = 1600 * 1024;
 const DAY = 86400000;
-const MAX_PER_CALL = 50, MAX_WAITING = 200;                     // per tester
+const MAX_PER_CALL = 50, MAX_WAITING = 200, MAX_DAY = 100, MAX_PICS = 40 * 1024 * 1024;                     // per tester
 
 const num = (v, lo, hi) => { const x = Number(v); return Number.isFinite(x) && x >= lo && x <= hi ? x : null; };
 const ints = (v, max) => (Array.isArray(v) ? v : v && typeof v === "object" ? Object.values(v) : []).map((x) => num(x, 1, 1e7)).filter((x) => x !== null).map(Math.floor).slice(0, max);
@@ -51,6 +52,7 @@ export class Routes {
       CREATE TABLE IF NOT EXISTS rshots (id TEXT PRIMARY KEY, data TEXT, at INTEGER, del_after INTEGER);
       CREATE INDEX IF NOT EXISTS rshots_del ON rshots (del_after);
     `);
+    try { hub.sql.exec("ALTER TABLE rshots ADD COLUMN size INTEGER"); } catch (e) { /* already there */ }
     this.cache = null;
   }
   ver() { const r = this.hub.one("SELECT v FROM meta WHERE k = 'routes_v'"); return r ? Number(r.v) || 0 : 0; }
@@ -63,20 +65,20 @@ export class Routes {
       if (!u.owner) return json({ error: "locked" }, 403);
       if (path === "owner/routes" && m === "GET") return this.ownerList(url);
       if (path === "owner/rshot" && m === "GET") { const r = this.hub.one("SELECT data FROM rshots WHERE id = ?", String(url.searchParams.get("id") || "")); return r ? json({ data: r.data }) : json({ error: "no picture" }, 404); }
-      if (path === "owner/route" && m === "POST") { const b = await request.json().catch(() => null); return b ? this.decide(b) : json({ error: "bad body" }, 400); }
+      if (path === "owner/route" && m === "POST") { const b = await readJson(request, SMALL).catch(() => null); return b ? this.decide(b) : json({ error: "bad body" }, 400); }
       return json({ error: "not found" }, 404);
     }
     // the role is the server's: checked when anything arrives, never taken from the game's file
     const w = this.hub.testing && this.hub.testing.who(u);
     if (!w) return json({ error: "Only testers can change farming routes - sign in to the dev portal first.", tester: false }, 403);
     if (path === "routes/edits" && m === "POST") {
-      const b = await request.json().catch(() => null);
+      const b = await readJson(request, MEDIUM).catch(() => null);
       if (!b || !Array.isArray(b.edits)) return json({ error: "bad body" }, 400);
       return this.edits(b.edits, w, u);
     }
     if (path === "routes/shot" && m === "POST") {
       if (Number(request.headers.get("content-length") || 0) > MAX_SHOT + 4096) return json({ error: "too large" }, 413);
-      const b = await request.json().catch(() => null);
+      const b = await readJson(request, MEDIUM).catch(() => null);
       return b ? this.shot(b, w) : json({ error: "bad body" }, 400);
     }
     if (path === "routes/answers" && m === "GET") {
@@ -90,7 +92,10 @@ export class Routes {
 
   // ------------------------------------------------------------------ from testers
   edits(list, w, u) {
+    this.sweep();
     const got = {}, failed = {}, retry = {};
+    // (audit #15) at most MAX_DAY new route changes per tester a day; more is a "not yet" (the app sends them later)
+    let today = this.hub.one("SELECT COUNT(*) AS n FROM redits WHERE w = ? AND recv > ?", w.name, Date.now() - DAY).n;
     const now = Date.now();
     let changed = 0;
     for (const e of list.slice(0, MAX_PER_CALL)) {
@@ -124,7 +129,10 @@ export class Routes {
       const newer = same.some((r) => r.t > t) || !!this.hub.one("SELECT id FROM redits WHERE w = ? AND key = ? AND status = 'ok' AND t > ? LIMIT 1", w.name, key, t);
       // too many waiting is a "not yet": the app sends it again later, and the game isn't told it was refused
       if (!newer && this.hub.one("SELECT COUNT(*) AS c FROM redits WHERE w = ? AND status = 'wait'", w.name).c - same.length >= MAX_WAITING) { retry[id] = "Too many routes waiting."; continue; }
+      if (!newer && today >= MAX_DAY) { retry[id] = "Too many route changes today."; continue; }
       if (!newer) { for (const r of same) { this.hub.sql.exec("UPDATE redits SET status = 'replaced', decided = ? WHERE id = ?", now, r.id); this.dropShot(r.id); } dropOlds(); }
+      if (today >= MAX_DAY) { retry[id] = "Too many route changes today."; continue; }       // (an older one arriving late)
+      today++;
       const items = ints(e.items, 16), item = num(e.item, 1, 1e7);
       this.hub.sql.exec(`INSERT INTO redits (id, w, user, key, i, n, was, item, items, name, zone, area, ui, len, waslen, t, v, status, recv)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'wait', ?)`,
@@ -145,8 +153,12 @@ export class Routes {
     const r = this.hub.one("SELECT status FROM redits WHERE id = ? AND w = ?", id, w.name);
     if (!r) return json({ error: "no such route" }, 404);
     if (r.status !== "wait") return json({ error: "already decided" }, 409);
-    this.hub.sql.exec("INSERT INTO rshots (id, data, at, del_after) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data, at = excluded.at, del_after = excluded.del_after",
-      id, data, Date.now(), Date.now() + 60 * DAY);        // gone 30 days after the decision, 60 at most
+    // (audit #15) at most 40 MB of route pictures per tester at a time, like proof pictures
+    const used = this.hub.one("SELECT COALESCE(SUM(COALESCE(s.size, length(s.data))), 0) AS b FROM rshots s JOIN redits r ON r.id = s.id WHERE r.w = ? AND s.id <> ?", w.name, id).b;
+    if (used + data.length > MAX_PICS) return json({ error: "too many pictures waiting" }, 507);
+    this.sweep();
+    this.hub.sql.exec("INSERT INTO rshots (id, data, at, del_after, size) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data, at = excluded.at, del_after = excluded.del_after, size = excluded.size",
+      id, data, Date.now(), Date.now() + 60 * DAY, data.length);        // gone 30 days after the decision, 60 at most
     this.hub.sql.exec("UPDATE redits SET pic = 1 WHERE id = ?", id);
     this.bump();
     return json({ ok: true });
@@ -161,7 +173,8 @@ export class Routes {
     return { id: r.id, w: r.w, key: r.key, i: r.i, n, was, item: r.item, items, name: r.name, zone: r.zone, area: r.area, ui: r.ui,
       len: r.len, waslen: r.waslen, stops: stops(n), wasstops: stops(was), t: r.t, v: r.v, status: r.status, x: r.x || "", recv: r.recv, decided: r.decided, pic: !!r.pic };
   }
-  ownerList(url) {
+  // the hourly clean-up (also when testers send, not only when the owner's app asks; audit 2026-12-26 #15)
+  sweep() {
     if (Date.now() - (this.swept || 0) > 3600000) {
       this.swept = Date.now();
       this.hub.sql.exec("DELETE FROM rshots WHERE del_after < ?", Date.now());
@@ -169,6 +182,9 @@ export class Routes {
       const old = this.hub.rows("SELECT id FROM redits WHERE status IN ('replaced', 'gone', 'refused') AND decided < ? LIMIT 500", Date.now() - 60 * DAY);
       for (const r of old) { this.hub.sql.exec("DELETE FROM redits WHERE id = ?", r.id); this.hub.sql.exec("DELETE FROM rshots WHERE id = ?", r.id); }
     }
+  }
+  ownerList(url) {
+    this.sweep();
     const v = String(this.ver());
     if (url.searchParams.get("v") === v) return json({ same: true, v });
     if (!this.cache || this.cache.v !== v) {

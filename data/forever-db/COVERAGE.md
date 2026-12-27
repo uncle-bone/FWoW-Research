@@ -1,24 +1,24 @@
-# What ForeverDB still lacks (ForeverDB 2026-12-26)
+# What ForeverDB still lacks (ForeverDB 2026-12-27)
 
 Quests, quest givers / enders, vendors and trainers the database has no giver, ender, spot, details or name for yet. ForeverDB_Collector fills these in as players meet them (the gaps are also in the database itself: `gaps`). Letters: g no giver, e no ender, s giver without a spot, t ender without a spot, x no quest details, n no title / name.
 
 | | count |
 | --- | --- |
-| quests with a gap | 97 |
+| quests with a gap | 96 |
 | npcs with a gap | 68 |
 | objects with a gap | 6 |
+| items without a name that turn up | 21 |
 
 ## Where players stood vs the database (ihz)
 
-1084 spots checked against the known spawns: 12 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
+1143 spots checked against the known spawns: 11 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
 | c10182 | Rexxar | 1 | -1095.3 | 2028.9 | 1357 | 1 |
 | c10182 | Rexxar | 1 | -2285.8 | 2391.5 | 942 | 1 |
 | c10182 | Rexxar | 1 | -2436.8 | 2338.4 | 785 | 1 |
-| c10666 | Gordo | 0 | 2199.1 | 654.2 | 433 | 1 |
-| c10666 | Gordo | 0 | 2093.5 | 800.8 | 302 | 1 |
+| c10666 | Gordo | 0 | 2093.5 | 800.8 | 181 | 1 |
 | c3222 | Brave Wildrunner | 1 | -2209.3 | -396.9 | 143 | 1 |
 | c1738 | Deathguard Terrence | 0 | 2228.6 | 255.0 | 131 | 1 |
 | c3367 | Felika | 1 | 1737.3 | -4447.9 | 114 | 1 |
@@ -26,6 +26,38 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | c10881 | Bluff Runner Windstrider | 1 | -1289.8 | 101.9 | 57 | 1 |
 | o2043 | Khadgar's Whisker | 0 | -1850.0 | -3047.2 | 54 | 1 |
 | c10665 | Junior Apothecary Holland | 0 | 2397.8 | 397.1 | 52 | 1 |
+
+## Wanted: items nobody has shown us yet
+
+WoW Forever doesn't tell the client about an item until you meet it, so these have no name here. Seeing one with ForeverDB_Collector on (in a bag, a loot window, a vendor, a chat link) is enough: its name is recorded by itself.
+
+21 that turn up somewhere:
+
+| Item | Where | Name in another language |
+| --- | --- | --- |
+| 30497 | drops from Illiyana Moonblaze (14753) |  |
+| 30498 | drops from Kelm Hargunth (14754) |  |
+| 140781 | drops from Crowd Pummeler 9-60 (6229), Electrocutioner 6000 (6235), Mekgineer Thermaplugg (7800) and 7 more |  |
+| 219326 | reward of Wisdom of the Guardians (81924) | Saat der Erneuerung |
+| 278304 | drops from Anara Chillwind (249787) |  |
+| 278395 | drops from Nythus the Dreambound (250078) |  |
+| 278460 | drops from Basaltus (250080) |  |
+| 278475 | drops from Nythus the Dreambound (250078) |  |
+| 278476 | drops from Nythus the Dreambound (250078) |  |
+| 278495 | drops from Valdrus Blackthorne (250079) |  |
+| 278506 | drops from Mave Whisperwind (250085), Basaltus (250080) |  |
+| 279499 | in Del'lynar's Effects (665113) |  |
+| 279851 | reward of Krol'dok No More! (94969) |  |
+| 279861 | reward of Krol'dok No More! (95056) |  |
+| 279862 | reward of Krol'dok No More! (95056) |  |
+| 279929 | reward of Krol'dok No More! (94969) |  |
+| 280212 | drops from Valdrus Blackthorne (250079) |  |
+| 280213 | drops from Valdrus Blackthorne (250079) |  |
+| 280603 | drops from Valdrus Blackthorne (250079) |  |
+| 282291 | drops from Altairus (251461) |  |
+| 291869 | drops from Valdrus Blackthorne (250079) |  |
+
+306 of Forever's own item ids that turn up nowhere yet: 250089, 250098, 250326, 250362, 250390-250401, 251647-251652, 251692-251718, 251769-251771, 252438, 252454, 252464, 252489, 252683, 252785, 252813, 252835, 252943-252946, 252949, 253232, 253248, 254982, 255661, 256363, 256528, 257279, 260912, 262345, 262767, 263187, 263189-263190, 263505, 263507, 267248-267251, 269760, 269833, 270179, 270299-270300, 270341, 270344, 271090, 271813, 271824-271825, 272044, 272123, 272583-272588, 272590, 272687, 272696-272697, 272826-272827, 272829, 272831, 272833, 272837, 272860, 272939-272940, 272942, 273090-273091, 273093-273095, 273100, 273104, 273107-273108, 273110-273111, 273114, 273123, 273376, 273660, 273662, 273764-273765, 273770, 274040, 274173-274175, 274191, 274243, 274375-274378, 274382, 274409, 274448, 274477, 274762, 274960, 275896, 275987, 275990, 276209-276215, 276217-276228, 276277, 276454, 276466, 277249, 277251-277252, 277313, 277563-277565, 277797, 277846, 277984, 278498, 278672, 278913, 278969, 278980-278981, 278990, 279498, 279827, 279830, 279832, 279834, 279856, 279858, 279871-279873, 279890, 279907, 279909, 279911, 279942, 279946, 279953-279954, 279958, 279963, 279971, 279975, 279977, 279980, 279983-279984, 279986, 280030, 280046, 280094, 280280, 280309, 280470, 280573, 280577-280578, 280580, 280583-280587, 280600-280602, 280618-280622, 280671-280676, 281237, 281255, 281332, 281472, 281589, 281601, 281603, 281616, 281623, 281625, 281642, 281679, 282546, 282701, 283257, 283364, 284035, 284198, 284200, 284269, 284281, 284284, 284336, 284609-284612, 284660, 284662-284663, 284703, 284865, 285874, 286014, 286413, 286542-286546, 286559, 286599, 286669, 286736, 286738-286739, 286747, 287027, 287065, 287423, 288506, 288619, 288998, 289291, 289293, 289555
 
 ## Spawn points far from the servers' spawns (spfar)
 
@@ -79,13 +111,13 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | Krol'dok Stronghold | 15 | 2 | 2 | 0 | 0 | 0 | 0 | 94969 Krol'dok No More! (ge), 95056 Krol'dok No More! (ge) |
 | Excavation Site: Wetlands | 14 | 0 | 0 | 2 | 2 | 0 | 0 | 95647 Lost in the Thicket Things (t), 95772 Songblade Search (t), 95795 Fallen in the Fen (s) |
 | Dire Maul | 39 | 2 | 1 | 0 | 0 | 0 | 0 | 1318 Unfinished Gordok Business (ge), 84555 Nostro's Compendium (g) |
-| (quest category 22: class / profession / event) | 75 | 1 | 1 | 0 | 1 | 0 | 0 | 79637 A Ticking Present (ge), 99145 A Winter Veil Gift (t) |
 | Eastern Plaguelands | 115 | 1 | 1 | 1 | 0 | 0 | 0 | 8946 Proof of Life (s), 9378 DND FLAG The Dread Citadel - Naxxramas (ge) |
 | (quest category 368: class / profession / event) | 31 | 0 | 1 | 2 | 0 | 0 | 0 | 9292 Cracked Necrotic Crystal (s), 9310 Faint Necrotic Crystal (s), 98471 Message from the Supreme Magister (e) |
 | Arathi Highlands | 58 | 1 | 1 | 0 | 0 | 0 | 0 | 636 Legends of the Earth (ge) |
 | Blackfathom Deeps | 14 | 2 | 0 | 0 | 0 | 0 | 0 | 78916 The Heart of the Void (g), 78917 The Heart of the Void (g) |
 | Silithus | 119 | 1 | 1 | 0 | 0 | 0 | 0 | 8856 Desert Survival Kits (ge) |
 | (quest category 121: class / profession / event) | 46 | 1 | 1 | 0 | 0 | 0 | 0 | 8869 Sweet Serenity (ge) |
+| (quest category 22: class / profession / event) | 75 | 1 | 1 | 0 | 0 | 0 | 0 | 79637 A Ticking Present (ge) |
 | Gnomeregan | 29 | 2 | 0 | 0 | 0 | 0 | 0 | 80324 The Mad King (g), 80325 The Mad King (g) |
 | Blackrock Depths | 43 | 0 | 0 | 1 | 1 | 0 | 0 | 82062 Ever After (st) |
 | Blackrock Spire | 38 | 0 | 0 | 1 | 1 | 0 | 0 | 5047 Pip Quickwit, At Your Service! (s), 8995 Mea Culpa, Lord Valthalak (t) |

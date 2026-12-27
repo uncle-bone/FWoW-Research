@@ -361,16 +361,6 @@ def place(V, T, pos, rot, sc, box, Vout, Tout, Aout):
         n += 1
     return n
 
-def place_local(V, T, box, Vout, Tout, Aout):
-    """a map's own WMO (a dungeon): its coordinates are the world's"""
-    x0, x1, y0, y1 = box
-    for a, b, c in T:
-        if a >= len(V) or b >= len(V) or c >= len(V): continue
-        pa, pb, pc = V[a], V[b], V[c]
-        if max(pa[0], pb[0], pc[0]) < x0 or min(pa[0], pb[0], pc[0]) > x1: continue
-        if max(pa[1], pb[1], pc[1]) < y0 or min(pa[1], pb[1], pc[1]) > y1: continue
-        add_tri(Vout, Tout, Aout, pa, pb, pc, 1)
-
 def add_tri(V, T, A, a, b, c, area):
     n = len(V)
     V.extend((a, b, c))

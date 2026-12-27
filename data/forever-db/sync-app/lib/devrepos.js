@@ -19,7 +19,16 @@ const RENAMED = { "foreverfraddons/ccmessenger": "foreverfraddons/Psst-" };
 // repositories taken out of the portal: no longer followed (their test builds can still go back to the release)
 const REMOVED = ["foreverfraddons/commandcenter"];
 const repoName = (r) => RENAMED[String(r || "").toLowerCase()] || r;
-const TMP = ".fdbsync-new", OLD = ".fdbsync-old";
+const TMP = ".fdbsync-new", OLD = ".fdbsync-old", OLDBAK = ".fdbsync-oldbak";
+// a folder rename, tried again a few times when Windows holds a file for a moment (antivirus, the game; audit 2026-12-26 #9)
+function mv(from, to) {
+  for (let i = 0; ; i++) {
+    try { fs.renameSync(from, to); return; } catch (e) {
+      if (i >= 5 || !["EPERM", "EBUSY", "EACCES"].includes(e.code)) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100 * (i + 1));
+    }
+  }
+}
 const NAME_OK = /^[A-Za-z0-9_\-.]+$/;
 
 // ---------------------------------------------------------------- a small zip reader (GitHub's zipballs)
@@ -173,16 +182,41 @@ function install(wow, repo, info, zipBuf) {
       }
       fs.writeFileSync(path.join(tmp, MARK), JSON.stringify(Object.assign({}, mark, { media: mark.media[n] }), null, 1));
     }
-    for (const n of names) {
-      const tmp = path.join(root, n + TMP), live = path.join(root, n), old = path.join(root, n + OLD), bak = path.join(backupDir(wow), n);
-      fs.rmSync(old, { recursive: true, force: true });
-      if (fs.existsSync(live)) {
-        // the first test build keeps the release copy; later ones replace the previous test build
-        if (!markerOf(live) && !fs.existsSync(bak)) fs.renameSync(live, bak); else fs.renameSync(live, old);
+    // every folder swapped, or none: what each swap moved is noted, so a failure puts everything back as it was
+    // (audit 2026-12-26 #9: a failed second rename left the addon missing, its release copy in the backups)
+    const done = [];
+    try {
+      for (const n of names) {
+        const tmp = path.join(root, n + TMP), live = path.join(root, n), old = path.join(root, n + OLD), bak = path.join(backupDir(wow), n), oldbak = bak + OLDBAK;
+        const step = { n, live, old, bak, oldbak, to: "" };
+        fs.rmSync(old, { recursive: true, force: true });
+        // a release copy left aside by an install that stopped halfway (the app closed): it goes back first, never deleted
+        if (fs.existsSync(oldbak) && !fs.existsSync(bak)) mv(oldbak, bak);
+        fs.rmSync(oldbak, { recursive: true, force: true });
+        if (fs.existsSync(live)) {
+          if (!markerOf(live)) {
+            // a release copy (no marker): it is the one "Back to release" gives back - also when an older one was kept
+            // before (audit #10: CurseForge updated the addon between two test builds, and the newer release was deleted)
+            if (fs.existsSync(bak)) { mv(bak, oldbak); step.oldbakMoved = true; }
+            try { mv(live, bak); } catch (e) { if (step.oldbakMoved) mv(oldbak, bak); throw e; }
+            step.to = "bak";
+          } else { mv(live, old); step.to = "old"; }          // a previous test build: replaced
+        }
+        done.push(step);
+        mv(tmp, live);
+        step.swapped = true;
       }
-      try { fs.renameSync(tmp, live); } catch (e) { if (fs.existsSync(old)) fs.renameSync(old, live); throw e; }
-      fs.rmSync(old, { recursive: true, force: true });
+    } catch (e) {
+      for (const st of done.reverse()) {
+        try {
+          if (st.swapped) fs.rmSync(st.live, { recursive: true, force: true });
+          if (st.to === "bak") { mv(st.bak, st.live); if (st.oldbakMoved) mv(st.oldbak, st.bak); }
+          else if (st.to === "old") mv(st.old, st.live);
+        } catch (err) { /* left as it is: the backups folder still holds it */ }
+      }
+      throw e;
     }
+    for (const st of done) { fs.rmSync(st.old, { recursive: true, force: true }); fs.rmSync(st.oldbak, { recursive: true, force: true }); }
   } finally {
     for (const n of names) fs.rmSync(path.join(root, n + TMP), { recursive: true, force: true });
   }
@@ -209,8 +243,11 @@ function restore(wow, repo) {
       }
     }
     fs.rmSync(old, { recursive: true, force: true });
-    fs.renameSync(live, old);
-    if (fs.existsSync(bak)) { fs.renameSync(bak, live); restored.push(n); } else removed.push(n);
+    mv(live, old);
+    if (fs.existsSync(bak)) {
+      try { mv(bak, live); } catch (e) { mv(old, live); throw e; }      // (the test build goes back rather than nothing - audit #9)
+      restored.push(n);
+    } else removed.push(n);
     fs.rmSync(old, { recursive: true, force: true });
   }
   return { restored, removed };

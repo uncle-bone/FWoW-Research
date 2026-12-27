@@ -1,0 +1,74 @@
+{
+ "branch": "master",
+ "file_count": 15,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 554,
+   "sha256": "2b56082826b7cf58f8dfeb56c4e875425feef2d58c62263028c4cef4f2bada1e"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 95,
+   "sha256": "5c8f66da2e7ccd0718fbed1b2d2ef6e3db4665828af470f33f87e7feb5808bd6"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 775,
+   "sha256": "33976888ad350b042ca3674c26cf57286563fbdbf11440d0af6f837ed55dff79"
+  },
+  "MaxDps_Evoker.toc": {
+   "bytes": 596,
+   "sha256": "db019ce457575ce7839eae7b069b6a5484dc1d8b1b18d990d1d1bad1f21c56f3"
+  },
+  "README.md": {
+   "bytes": 415,
+   "sha256": "2ae25e78d48a49d0306739f3714e57757e4e99b70f40d554a75c106727747f39"
+  },
+  "Specialization/Augmentation.lua": {
+   "bytes": 3332,
+   "sha256": "509a9ffe0deedaed9e4167c1ede1cf09aebd262ef28c4c5f31413955b068743c"
+  },
+  "Specialization/Devastation.lua": {
+   "bytes": 3330,
+   "sha256": "2d0fa05ae09410bff786c3155c0844647c803354d69e9e9d4461833dd3d7123f"
+  },
+  "Specialization/Preservation.lua": {
+   "bytes": 3332,
+   "sha256": "4c371b916fe4cf04fedb63678c803c6821106f33f2fe95946de1d980f67a88e6"
+  },
+  "Specialization/TWW/Augmentation.lua": {
+   "bytes": 7819,
+   "sha256": "a3dedfae9e4686b155c9fdd7168ac1ddce1f6e2bd3e9dedccdfd1f98d70aa45e"
+  },
+  "Specialization/TWW/Devastation.lua": {
+   "bytes": 35214,
+   "sha256": "0de70a0fdfcbf0eb097fa9e87151c00b96628cebf230e89a27ad100891fe4636"
+  },
+  "Specialization/TWW/Preservation.lua": {
+   "bytes": 7971,
+   "sha256": "82a38594642750f74f0d30fab16f195cec9ebad9b24f50dfa055bc62e2390f9a"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:32Z",
+ "source": "https://github.com/kaminaris/MaxDps-Evoker",
+ "total_bytes": 103723,
+ "upstream_commit": {
+  "date": "2026-11-04T06:12:20Z",
+  "message": "Update TOC",
+  "sha": "134eb19122e18c4a3bc1d91433924766b99870b7"
+ }
+}

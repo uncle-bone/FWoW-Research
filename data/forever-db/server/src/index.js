@@ -21,33 +21,41 @@ import { Collectors } from "./collectors.js";
 import { Talk } from "./talk.js";
 import { Testing } from "./testing.js";
 import { Routes } from "./routes.js";
+import { readJson, readCapped, SMALL } from "./body.js";
 
-// the body as text, or null once it passes max bytes (read piece by piece, so a body sent without a
-// content-length can't be bigger than max in memory either; audit 2026-12-13)
-async function readCapped(request, max) {
-  if (!request.body) return "";
-  const reader = request.body.getReader();
-  const dec = new TextDecoder();
-  const parts = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > max) { try { await reader.cancel(); } catch (e) { /* closed */ } return null; }
-    parts.push(dec.decode(value, { stream: true }));     // text as it comes: the bytes aren't kept (memory)
-  }
-  parts.push(dec.decode());
-  return parts.join("");
-}
 const MAX_UPLOAD = 32 * 1024 * 1024;      // bytes per upload (auction house scans make batches big)
 const NEW_BATCHES_PER_DAY = 200;     // new (collector id, batch) pairs one user may start in 24 h
 const CHUNK = 900 * 1024;                  // a SQLite row may hold 2 MB
+// storage (audit 2026-12-26 #1: one free install could store 200 x 32 MB a day, and uploads are kept for good; the server
+// holds 10 GB for everything). Bytes counted are the stored copies (a newer copy of a batch replaces the older one).
+// The refusals say "too many uploads": apps since 1.0.12 keep the data in the game then and try again in an hour.
+const DAY_BYTES = 512 * 1024 * 1024;       // per install, per 24 h
+const NEW_DAY_BYTES = 128 * 1024 * 1024;   // ... in an install's first week
+const NEW_INSTALL_MS = 7 * 86400000;
+const ALL_UPLOAD_BYTES = 8 * 1024 * 1024 * 1024;   // every upload together (chat files have their own 2 GB; the rest needs room)
+const IP_DAY_BYTES = 1024 * 1024 * 1024;          // per network address, per 24 h, all its installs together
+const MAX_QREC = 24 * 1024 * 1024;         // the owner's Questicus recording of one account
 const RESEND_MS = 5 * 60000;            // a fresh copy of the same batch at most every 5 minutes (each /reload saves one)
 const CHAT_KEEP = 500;
 const CHAT_GAP_MS = 1500;
-const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "gift", "relay"];
+const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "gift", "relay", "lootq", "corpse"];
 
+// the sender's network address, as a short hash (never stored as it is): one address's daily upload space
+async function ipKey(request) {
+  let a = request.headers.get("cf-connecting-ip") || "";
+  if (!a) return null;
+  // IPv6: one home gets a whole /64, so the first four groups are the address (review)
+  const v4 = /(\d+\.\d+\.\d+\.\d+)$/.exec(a);                  // (an IPv4 address written the IPv6 way: ::ffff:1.2.3.4)
+  if (v4) a = v4[1];
+  else if (a.includes(":")) {
+    const [head, tail = ""] = a.toLowerCase().split("::");
+    const h = head ? head.split(":") : [], t = tail ? tail.split(":") : [];
+    const full = a.includes("::") ? h.concat(Array(Math.max(0, 8 - h.length - t.length)).fill("0"), t) : h;
+    a = full.slice(0, 4).map((g) => String(parseInt(g || "0", 16))).join(":") + "::/64";
+  }
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("fdb-ip:" + a));
+  return [...new Uint8Array(d)].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 const fail = (status, error) => json({ error }, status);
 
@@ -79,12 +87,18 @@ export class Hub extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.lastChat = new Map();
+    this.uploadingNow = new Set();      // installs with an upload being read (one at a time each)
+    this.allBytes = null; this.allBytesAt = 0;   // every stored upload's bytes (refreshed every 10 min)
     this.sql.exec(`
       CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, nick TEXT, created INTEGER, muted INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS uploads (
         user TEXT, cid TEXT, epoch INTEGER, saved INTEGER, entries INTEGER, counts TEXT, bytes INTEGER, at INTEGER,
         PRIMARY KEY (user, cid, epoch));
       CREATE TABLE IF NOT EXISTS blobs (user TEXT, cid TEXT, epoch INTEGER, seq INTEGER, chunk TEXT, PRIMARY KEY (user, cid, epoch, seq));
+      -- the owner's own Questicus recordings (QuesticusCollect), one per WoW account (acct = the PC script's account hash),
+      -- the newest copy only; sent by his app, never by a tester's or player's (requests-sync-app R-11)
+      CREATE TABLE IF NOT EXISTS qrecs (acct TEXT PRIMARY KEY, bytes INTEGER, at INTEGER);
+      CREATE TABLE IF NOT EXISTS qrecblobs (acct TEXT, seq INTEGER, chunk TEXT, PRIMARY KEY (acct, seq));
       CREATE TABLE IF NOT EXISTS syncs (user TEXT, at INTEGER, entries INTEGER);
       CREATE INDEX IF NOT EXISTS syncs_at ON syncs (at);
       CREATE TABLE IF NOT EXISTS chat (id INTEGER PRIMARY KEY AUTOINCREMENT, user TEXT, nick TEXT, text TEXT, at INTEGER);
@@ -105,6 +119,8 @@ export class Hub extends DurableObject {
     if (!m || m.v !== "1") this.rebuildSums();
     // syncs.fresh = 1 for a new batch, 0 for a fresh copy of one already sent - only new batches count toward the daily cap
     try { this.sql.exec("ALTER TABLE syncs ADD COLUMN fresh INTEGER DEFAULT 0"); } catch (e) { /* already there */ }
+    try { this.sql.exec("ALTER TABLE uploads ADD COLUMN ip TEXT"); } catch (e) { /* already there */ }
+    this.sql.exec("CREATE INDEX IF NOT EXISTS uploads_ip ON uploads (ip, at)");
     this.env = env;
     this.dev = new Dev(this);
     this.bugs = new Bugs(this);
@@ -144,13 +160,23 @@ export class Hub extends DurableObject {
     try { res.headers.set("x-rows-read", String(this.reads)); } catch (e) { /* websocket / immutable */ }
     return res;
   }
+  // every handler's error ends here as a JSON answer (audit 2026-12-26 #11: `return this.x()` inside the try returned a
+  // promise that rejected past the catch, so the app got Cloudflare's error page instead of a reason)
   async route(request) {
+    try {
+      return await this.routeTo(request);
+    } catch (e) {
+      return fail(500, String((e && e.message) || e));
+    }
+  }
+  async routeTo(request) {
     const url = new URL(request.url);
     const path = url.pathname.slice(4);
-    try {
+    {
       if (path === "stats" && request.method === "GET") return json(this.cached("stats", 60000, () => this.stats()));
       if (path === "export" && request.method === "GET") return this.exportData(request, url);
       if (path === "export/routes" && request.method === "GET") return this.routes.exportRoutes(request);
+      if (path === "export/qrec" && request.method === "GET") return this.exportQrec(request, url);
       if (path === "mod" && request.method === "POST") return this.mod(request);
       if (path.startsWith("admin/owners")) return this.bugs.admin(path, request, CORS);
       if (path.startsWith("admin/")) return this.dev.admin(path, request);
@@ -160,6 +186,7 @@ export class Hub extends DurableObject {
       if (path === "me" && request.method === "GET") return json(this.me(u));
       if (path === "nick" && request.method === "POST") return this.nick(request, u);
       if (path === "upload" && request.method === "POST") return this.upload(request, url, u);
+      if (path === "owner/qrec" && request.method === "POST") return this.qrec(request, url, u);
       if (path.startsWith("dev/")) return this.dev.handle(path, request, url, u);
       if (path === "presence" || path === "owner/collectors" || path === "owner/collector") return this.collectors.handle(path, request, url, u);
       if (path.startsWith("routes/") || path === "owner/routes" || path === "owner/route" || path === "owner/rshot") return this.routes.handle(path, request, url, u);
@@ -167,8 +194,6 @@ export class Hub extends DurableObject {
       if (Talk.ROUTES.has(path)) return this.talk.handle(path, request, url, u);
       if (path === "bugs" || path.startsWith("bugs/") || path.startsWith("owner/")) return this.bugs.handle(path, request, url, u);
       return fail(404, "not found");
-    } catch (e) {
-      return fail(500, String((e && e.message) || e));
     }
   }
 
@@ -178,8 +203,11 @@ export class Hub extends DurableObject {
     const epoch = Number(url.searchParams.get("epoch"));
     const saved = Number(url.searchParams.get("saved")) || 0;
     if (!/^[0-9a-z]{12}$/.test(cid) || !Number.isInteger(epoch) || epoch < 1 || epoch > 100000) return fail(400, "bad id or batch number");
-    const before = this.one("SELECT entries, saved, at, counts FROM uploads WHERE user = ? AND cid = ? AND epoch = ?", u.id, cid, epoch);
+    const before = this.one("SELECT entries, saved, at, counts, bytes, ip FROM uploads WHERE user = ? AND cid = ? AND epoch = ?", u.id, cid, epoch);
     if (before && before.saved === saved) return json({ ok: true, same: true, entries: before.entries });
+    // (audit #7) a copy older than the one the server has (two game folders with the same collector, a restored backup)
+    // never replaces it: refused, so the game keeps it (400: apps skip it and send the other batches)
+    if (before && saved < (before.saved || 0)) return fail(400, "an older copy of a batch the server already has a newer copy of - kept in the game");
     if (before) {
       // every /reload or logout saves a new copy of the same batch: take one every few minutes, not every one
       const wait = RESEND_MS - (Date.now() - (before.at || 0));
@@ -190,11 +218,15 @@ export class Hub extends DurableObject {
     // a huge body ran the server out of memory; endless new batches would fill its storage)
     const declared = Number(request.headers.get("content-length") || 0);
     if (declared > MAX_UPLOAD) return fail(413, "too large");
-    if (!before) {
-      const fresh = this.one("SELECT COUNT(*) AS n FROM uploads WHERE user = ? AND at > ?", u.id, Date.now() - 86400000);
-      if (fresh && fresh.n >= NEW_BATCHES_PER_DAY) return fail(429, "too many new batches today");
-    }
-    const body = await readCapped(request, MAX_UPLOAD);     // also a chunked body (no content-length)
+    const ip = await ipKey(request);
+    const cap = this.uploadCap(u, before, declared, ip);
+    if (cap) return fail(429, cap);
+    // (audit #6) one upload at a time per install: copies sent at the same moment counted several times and passed the caps
+    if (this.uploadingNow.has(u.id)) return fail(429, "too many uploads at once - the next sync sends it");
+    this.uploadingNow.add(u.id);
+    let body;
+    try { body = await readCapped(request, MAX_UPLOAD); }     // also a chunked body (no content-length)
+    finally { this.uploadingNow.delete(u.id); }
     if (body === null || body.length > MAX_UPLOAD) return fail(413, "too large");
     if (!/^DBCollectorData\s*=\s*\{/.test(body) || !/\}\s*$/.test(body)) return fail(400, "not a DBCollectorData block");
     // one block only: anything else at the top level (CommandCenterCollect = {...}) is refused
@@ -207,14 +239,29 @@ export class Hub extends DurableObject {
       const n = Math.max(0, Math.min(1000000, Math.floor(Number(counts[t]) || 0)));
       if (n) { kept[t] = n; entries += n; }
     }
+    // (audit #8) the counts come from a header: no more entries than the block can hold (an entry takes 8 bytes at least)
+    const most = Math.floor(body.length / 8);
+    if (entries > most) {
+      const f = most / entries;
+      entries = 0;
+      for (const t of Object.keys(kept)) { kept[t] = Math.floor(kept[t] * f); if (kept[t]) entries += kept[t]; else delete kept[t]; }
+    }
+    // the checks again, now that the body is here (another copy may have arrived meanwhile; audit #6)
+    const now0 = this.one("SELECT entries, saved, at, counts, bytes, ip FROM uploads WHERE user = ? AND cid = ? AND epoch = ?", u.id, cid, epoch);
+    if (now0 && now0.saved === saved) return json({ ok: true, same: true, entries: now0.entries });
+    if (now0 && saved < (now0.saved || 0)) return fail(400, "an older copy of a batch the server already has a newer copy of - kept in the game");
+    if (!before && now0) return json({ ok: true, later: true, retryIn: Math.ceil(RESEND_MS / 1000) });
+    if (before && (!now0 || now0.at !== before.at)) return json({ ok: true, later: true, retryIn: Math.ceil(RESEND_MS / 1000) });
+    const cap2 = this.uploadCap(u, now0, body.length, ip);
+    if (cap2) return fail(429, cap2);
     this.ctx.storage.transactionSync(() => {
       this.sql.exec("DELETE FROM blobs WHERE user = ? AND cid = ? AND epoch = ?", u.id, cid, epoch);
       for (let i = 0, seq = 0; i < body.length; i += CHUNK, seq++) {
         this.sql.exec("INSERT INTO blobs (user, cid, epoch, seq, chunk) VALUES (?, ?, ?, ?, ?)", u.id, cid, epoch, seq, body.slice(i, i + CHUNK));
       }
-      this.sql.exec(`INSERT INTO uploads (user, cid, epoch, saved, entries, counts, bytes, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      this.sql.exec(`INSERT INTO uploads (user, cid, epoch, saved, entries, counts, bytes, at, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT (user, cid, epoch) DO UPDATE SET saved = excluded.saved, entries = excluded.entries, counts = excluded.counts,
-        bytes = excluded.bytes, at = excluded.at`, u.id, cid, epoch, saved, entries, JSON.stringify(kept), body.length, Date.now());
+        bytes = excluded.bytes, at = excluded.at, ip = excluded.ip`, u.id, cid, epoch, saved, entries, JSON.stringify(kept), body.length, Date.now(), ip);
       // a sync counts what is new since the last copy of the same batch
       const now = Date.now(), added = Math.max(0, entries - (before ? before.entries : 0));
       this.sql.exec("INSERT INTO syncs (user, at, entries, fresh) VALUES (?, ?, ?, ?)", u.id, now, added, before ? 0 : 1);
@@ -231,8 +278,34 @@ export class Hub extends DurableObject {
         ON CONFLICT (user) DO UPDATE SET entries = entries + excluded.entries, batches = batches + excluded.batches, syncs = syncs + 1, last_sync = excluded.last_sync`,
         u.id, entries - (before ? before.entries : 0), before ? 0 : 1, now);
     });
+    if (this.allBytes !== null) this.allBytes += body.length - ((now0 && now0.bytes) || 0);
     this.broadcast({ type: "upload", nick: u.nick, entries: Math.max(0, entries - (before ? before.entries : 0)), at: Date.now() });
     return json({ ok: true, entries });
+  }
+  // why an upload of `bytes` (replacing `before`, if any) must wait, or "" (audit #1)
+  uploadCap(u, before, bytes, ip) {
+    const old = (before && before.bytes) || 0;
+    const replacing = before && before.at > Date.now() - 86400000 ? old : 0;
+    if (!before) {
+      const fresh = this.one("SELECT COUNT(*) AS n FROM uploads WHERE user = ? AND at > ?", u.id, Date.now() - 86400000);
+      if (fresh && fresh.n >= NEW_BATCHES_PER_DAY) return "too many new batches today";
+    }
+    const day = this.one("SELECT COALESCE(SUM(bytes), 0) AS b FROM uploads WHERE user = ? AND at > ?", u.id, Date.now() - 86400000).b;
+    const testDay = Number(this.env && this.env.TESTING_UPLOAD_DAY);          // (the local test server only)
+    const allow = testDay > 0 ? testDay : Date.now() - (Number(u.created) || 0) < NEW_INSTALL_MS ? NEW_DAY_BYTES : DAY_BYTES;
+    if (day - replacing + bytes > allow) return "too many uploads today (space for one install) - your data waits on this PC";
+    // (review) one address can't fill the space with many free installs either
+    if (ip) {
+      const fromIp = this.one("SELECT COALESCE(SUM(bytes), 0) AS b FROM uploads WHERE ip = ? AND at > ?", ip, Date.now() - 86400000).b;
+      if (fromIp - (before && before.ip === ip ? replacing : 0) + bytes > IP_DAY_BYTES) return "too many uploads today from this address - your data waits on this PC";
+    }
+    if (this.allBytes === null || Date.now() - this.allBytesAt > 600000) {
+      this.allBytes = this.one("SELECT COALESCE(SUM(bytes), 0) AS b FROM uploads").b; this.allBytesAt = Date.now();
+    }
+    // the last 1.5 GB are kept for installs older than a week, so a flood of new ones can't stop everybody
+    const room = Date.now() - (Number(u.created) || 0) < NEW_INSTALL_MS ? ALL_UPLOAD_BYTES - 1536 * 1024 * 1024 : ALL_UPLOAD_BYTES;
+    if (this.allBytes - old + bytes > room) return "too many uploads - the server's space for recordings is full, tell the developer; your data waits on this PC";
+    return "";
   }
 
   // the running totals from scratch (once, and after uploads are deleted)
@@ -306,7 +379,7 @@ export class Hub extends DurableObject {
     };
   }
   async nick(request, u) {
-    const nick = cleanNick((await request.json().catch(() => ({}))).nick);
+    const nick = cleanNick((await readJson(request, SMALL).catch(() => ({}))).nick);
     if (nick.length < 3) return fail(400, "a name needs 3 to 16 letters or numbers");
     if (this.one("SELECT id FROM users WHERE lower(nick) = lower(?) AND id <> ?", nick, u.id)) return fail(409, "that name is taken");
     this.sql.exec("UPDATE users SET nick = ? WHERE id = ?", nick, u.id);
@@ -324,6 +397,34 @@ export class Hub extends DurableObject {
     }
     const chunks = this.rows("SELECT chunk FROM blobs WHERE user = ? AND cid = ? AND epoch = ? ORDER BY seq", user,
       url.searchParams.get("id") || "", Number(url.searchParams.get("epoch")) || 0);
+    if (!chunks.length) return fail(404, "not found");
+    return new Response(chunks.map((c) => c.chunk).join(""), { headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
+
+  // ------------------------------------------------------------------ the owner's Questicus recordings
+  // (the PC script that sent them stopped on 2026-12-15; his app sends them now - requests-sync-app R-11)
+  async qrec(request, url, u) {
+    if (!u.owner) return fail(403, "locked");
+    const acct = String(url.searchParams.get("acct") || "");
+    if (!/^[0-9a-f]{12}$/.test(acct)) return fail(400, "bad account");
+    if (Number(request.headers.get("content-length") || 0) > MAX_QREC) return fail(413, "too large");
+    const body = await readCapped(request, MAX_QREC);
+    if (body === null) return fail(413, "too large");
+    if (!/^QuesticusCollect\s*=\s*\{/.test(body) || !/\}\s*$/.test(body)) return fail(400, "not a QuesticusCollect block");
+    if (/^(?!QuesticusCollect\b)[A-Za-z_][A-Za-z0-9_]*\s*=/m.test(body)) return fail(400, "only a QuesticusCollect block");
+    this.ctx.storage.transactionSync(() => {
+      this.sql.exec("DELETE FROM qrecblobs WHERE acct = ?", acct);
+      for (let i = 0, seq = 0; i < body.length; i += CHUNK, seq++) this.sql.exec("INSERT INTO qrecblobs (acct, seq, chunk) VALUES (?, ?, ?)", acct, seq, body.slice(i, i + CHUNK));
+      this.sql.exec("INSERT INTO qrecs (acct, bytes, at) VALUES (?, ?, ?) ON CONFLICT (acct) DO UPDATE SET bytes = excluded.bytes, at = excluded.at", acct, body.length, Date.now());
+    });
+    return json({ ok: true, bytes: body.length });
+  }
+  exportQrec(request, url) {
+    const auth = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+    if (!this.env.EXPORT_KEY || !safeEqual(auth, this.env.EXPORT_KEY)) return fail(403, "forbidden");
+    const acct = url.searchParams.get("acct");
+    if (!acct) return json({ qrecs: this.rows("SELECT acct, bytes, at FROM qrecs ORDER BY acct") });
+    const chunks = this.rows("SELECT chunk FROM qrecblobs WHERE acct = ? ORDER BY seq", acct);
     if (!chunks.length) return fail(404, "not found");
     return new Response(chunks.map((c) => c.chunk).join(""), { headers: { "content-type": "text/plain; charset=utf-8" } });
   }
@@ -368,7 +469,7 @@ export class Hub extends DurableObject {
   async mod(request) {
     const auth = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
     if (!this.env.MOD_KEY || !safeEqual(auth, this.env.MOD_KEY)) return fail(403, "forbidden");
-    const b = await request.json().catch(() => ({}));
+    const b = await readJson(request, SMALL).catch(() => ({}));
     if (b.remove) {
       const m = this.one("SELECT user FROM chat WHERE id = ?", Number(b.remove));
       this.sql.exec("DELETE FROM chat WHERE id = ?", Number(b.remove));

@@ -1,3 +1,4 @@
+# (the Eastern Kingdoms, unless MAPF=782779 says Kalimdor)
 # probe.py <wow> <tx> <ty> <x> <y> <spec...>: rebuild a tile with each setting (env M2X) and report the floors under (x, y) and whether they join the biggest area
 import sys, os, subprocess
 sys.path.insert(0, os.path.expanduser("~/work")); sys.path.insert(0, os.path.expanduser("~/work/nav"))
@@ -34,7 +35,7 @@ def inside(pts, x, y):
         if (y1 > y) != (y2 > y) and x < (x2-x1)*(y-y1)/(y2-y1)+x1: c = not c
     return c
 for spec in sys.argv[6:]:
-    subprocess.run(["./navtile", "p.bin", "p.txt"] + spec.split(","), stdout=subprocess.DEVNULL)
+    subprocess.run(["./navtile", "p.bin", "p.txt"] + spec.split(","), stdout=subprocess.DEVNULL, check=True)
     Vt, P = load("p.txt")
     par = list(range(len(P)))
     def f(i):

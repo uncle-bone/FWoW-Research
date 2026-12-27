@@ -28,6 +28,11 @@ ForeverDB = {
   secret = { o2846 = "Behind the waterfall" },
   ihz = { c61 = { { 0, -9460.2, 62.8, 56.1, 3 } } },
   idg = { [36] = { at = { ["Mast Room"] = { c657 = 3 } }, go = { ["A>B"] = 2 } } },
+  seenq = { c6 = { [772] = { 12, 30 } } }, empty = { [6] = { 10, 50 } }, qclass = { [7] = 64 },
+  inst = { [36] = { n = "The Deadmines", a = { 1581 }, lv = 10, x = { 1436, 425, 717 }, r = { 599 }, q = { 166 },
+    b = { { n = { 61, 62 }, e = 2741, i = { 872, 5187 } }, { n = { 999 }, i = {} } } } },
+  dstat = { [36] = { n = "Deadmines", runs = 4, clr = 3, t = 38.5, boss = { ["2741"] = { 4, 7.5 } } } }, enc = { [2741] = { "Rhahk'Zor", 36 } },
+  hotfix = { { "2026-12-17", "Twice the herbs", { "i13468" } } },
   spfar = { c436 = { { 0, -8719, -2342, -8696, -2349 } } },
 }
 assert(loadfile(path))()
@@ -65,6 +70,33 @@ check("FarSpawns / IsFarSpawn", #A.FarSpawns("c436") == 2 and A.FarSpawns("c436"
   and A.IsFarSpawn("c436", 0, -8716, -2340) and not A.IsFarSpawn("c436", 1, -8719, -2342) and not A.IsFarSpawn("c436", 0, -9000, -2342)
   and not A.IsFarSpawn("c1", 0, 1, 1))
 check("Spots", A.Spots("c61").map[1429][1] == 450 and A.Spots("c999") == nil)
+-- (2026-12-26) dungeons, search, quest item rates
+local inst = A.GetInstance(36)
+check("GetInstance: bosses in order with loot and minute, entrance, quests, rares, runs, rooms", inst.name == "The Deadmines" and inst.level == 10
+  and inst.raid == false and inst.entrances[1].map == 1436 and inst.entrances[1].y == 717 and #inst.bosses == 2 and inst.bosses[1].name == "Thuros Lightfingers"
+  and inst.bosses[1].npcs[2] == 62 and inst.bosses[1].items[2] == 5187 and inst.bosses[1].minute == 7.5 and inst.bosses[2].name == nil and inst.quests[1] == 166
+  and inst.rares[1] == 599 and inst.runs.cleared == 3 and inst.rooms.go["A>B"] == 2)
+check("GetInstance: text ids, unknown ids; Instances", A.GetInstance("36").id == 36 and A.GetInstance(1) == nil and A.GetInstance() == nil and A.Instances()[1] == 36)
+inst.bosses[1].items[1] = 0
+check("GetInstance: a copy", ForeverDB.inst[36].b[1].i[1] == 872)
+ForeverDB.drop[772] = { 6, 4000 }
+local qi = A.GetDrops(772)[1]
+check("GetDrops: a quest item counted while it was needed says so; empty corpses", qi.chance == 0.4 and qi.looted == 30 and qi.whileNeeded and qi.recent == nil
+  and qi.emptyCorpses == 0.2 and A.GetDrops(2770)[2].whileNeeded == nil)
+check("GetQuest: the likely class, only a hint", A.GetQuest(7).likelyClass == 64 and not A.GetQuest(7).flags.classOnly)
+check("Hotfixes", A.Hotfixes()[1].date == "2026-12-17" and A.Hotfixes()[1].keys[1] == "i13468")
+local f = A.FindItem("ore")
+check("FindItem: English, any case", #f == 1 and f[1].id == 2770 and #A.FindItem("BOOTS") == 1 and #A.FindItem("x") == 0 and A.FindItem(nil) == nil and #A.FindItem("%d") == 0)
+ForeverDB.npc[70], ForeverDB.npc[71], ForeverDB.npc[72] = { "Kobold" }, { "Big Kobold Worker" }, { "Skobold" }
+f = A.FindNPC(" kobold ", 3)
+check("FindNPC: the whole name, then the start, then a word, then the rest; a limit", #f == 3 and f[1].id == 70 and f[2].id == 6 and f[3].id == 71 and A.FindNPC("kobold")[4].id == 72)
+GetLocale = function() return "esMX" end
+ForeverDBLocale = { meta = { locFallback = { esMX = "esES" } }, loc = { esMX = { npc = { [70] = "Kóbold Único" } }, esES = { quest = { [7] = "LIMPIEZA DEL ÁREA" } } } }
+check("search in the player's language, with its fallback, big letters with accents too", A.FindNPC("ÚNICO")[1].name == "Kóbold Único" and A.FindQuest("área")[1].name == "LIMPIEZA DEL ÁREA"
+  and A.FindQuest("cleanup")[1].id == 7)
+ForeverDBLocale.loc.esMX.npc[71] = "Кобольд ЁЖ"
+check("Cyrillic too", A.FindNPC("кОБОЛЬД ёж")[1].id == 71)
+GetLocale, ForeverDBLocale = nil, nil
 check("string ids work too", A.GetNPC("61").id == 61)
 
 if built then
@@ -77,6 +109,9 @@ if built then
   local B = ForeverDBAPI
   check("real build: the API loads after the data", B and B.GetItem(2589) and B.GetItem(2589).name == "Linen Cloth")
   check("real build: Linen Cloth drops", #B.GetDrops(2589) > 10)
+  local dm = B.GetInstance(36)
+  check("real build: the Deadmines have bosses, loot and quests", dm and #dm.bosses >= 5 and #dm.quests >= 3 and #dm.bosses[1].items > 0 and #B.Instances() >= 25)
+  check("real build: search finds Linen Cloth first", B.FindItem("linen cloth")[1].id == 2589)
 end
 if fails > 0 then print(fails .. " FAILED"); os.exit(1) end
 print("ALL OK")

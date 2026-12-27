@@ -1,0 +1,126 @@
+{
+ "branch": "master",
+ "file_count": 28,
+ "files": {
+  ".github/workflows/build.yml": {
+   "bytes": 1135,
+   "sha256": "9f9299cdb5325fe7431effe81031571f3d87b8d3868da1a2fe04dda539b6e592"
+  },
+  ".github/workflows/check.yml": {
+   "bytes": 328,
+   "sha256": "fecc908779621a99aaca5f082cd17559080f3688e926b507468cd258de2a215d"
+  },
+  ".gitignore": {
+   "bytes": 10,
+   "sha256": "3e1b2765d658976b3f6fd20c026092ca920401cbadcaaaa6e499d1a72bda3848"
+  },
+  ".luacheckrc": {
+   "bytes": 39414,
+   "sha256": "aee8ab75468deb8b0d14643ddb68cc4445cb83c9bcfad177d6a0be9d56b8435c"
+  },
+  ".pkgmeta": {
+   "bytes": 96,
+   "sha256": "05e100a1ac1f4fb946627495bad9cd362913357e8b55d4d916b5ceb078488e9d"
+  },
+  "LICENSE": {
+   "bytes": 538,
+   "sha256": "a6b0d956367a832eb5084034536a2059b1aaecea86e55365fc017ee0bc9c709f"
+  },
+  "Main.lua": {
+   "bytes": 841,
+   "sha256": "8664a1ea9b58db094704aa28afad7f79ad876a7520a6bb65db767caf7f1b9a4e"
+  },
+  "MaxDps_Paladin.toc": {
+   "bytes": 1483,
+   "sha256": "c8fc2d9c0532364f0553b64515949dd6e9e35a02dd6f388b23af99598ebae74f"
+  },
+  "README.md": {
+   "bytes": 416,
+   "sha256": "b9aad1c1055ee78391f110bc4e514dc1ce43e4b305df6bd3c3ca57d41086d438"
+  },
+  "Specialization/Cata/Protection.lua": {
+   "bytes": 19255,
+   "sha256": "298f4ea810c27e4afca601f4c448fe4c4eb4e8287aedd5370b916845f7b22140"
+  },
+  "Specialization/Cata/Retribution.lua": {
+   "bytes": 20636,
+   "sha256": "916a89acf79d7328c8cec3f2dab01a62f1e7b032df3725f227a4f6521a4f8734"
+  },
+  "Specialization/Classic/Holy.lua": {
+   "bytes": 6082,
+   "sha256": "02f7fd3d958aafec71a8b545790e411106835951f73df2e7ab1bcf4e6985a9c6"
+  },
+  "Specialization/Classic/Retribution.lua": {
+   "bytes": 7719,
+   "sha256": "b8ba3b2a1477d12d5fca2c8d16449031108fc2d087cf5e57034bb20aa9b4d1ea"
+  },
+  "Specialization/Forever/Holy.lua": {
+   "bytes": 1174,
+   "sha256": "7295dc6db2d7777d88809c2fc302c8b1e395f5f607172b078818f9d4e8629944"
+  },
+  "Specialization/Forever/Protection.lua": {
+   "bytes": 698,
+   "sha256": "c1dbdc0104a75d7dae7b79a8c10641775512cb967540c223a66f9170380c96aa"
+  },
+  "Specialization/Forever/Retribution.lua": {
+   "bytes": 3066,
+   "sha256": "f8433c8ae5d0b3905c760bbd66debb10224a3eb40bdec69a0ccea0c4585a8d44"
+  },
+  "Specialization/Holy.lua": {
+   "bytes": 3319,
+   "sha256": "540d8f404fb0d9167c8738c51d5e1a4c0a0fc834255cb3eb74a334897d1ace0f"
+  },
+  "Specialization/Mop/Holy.lua": {
+   "bytes": 3399,
+   "sha256": "fbf9eb0cc3cf8811858ce7006ec0628225901ebd25c372bb05c00be564222f89"
+  },
+  "Specialization/Mop/Protection.lua": {
+   "bytes": 6507,
+   "sha256": "97ef86c32d14fa145683d44120a36f49bd4f756bb9e7d5028a2a135de6cbeac6"
+  },
+  "Specialization/Mop/Retribution.lua": {
+   "bytes": 10507,
+   "sha256": "679a2dbb66d712080094647e60929851d4d69bbddbaa05b0412767a88c34d1de"
+  },
+  "Specialization/Protection.lua": {
+   "bytes": 3331,
+   "sha256": "4527cb93afe6a921b9c8923de9d3579bcb8ad7993f4b1078eb27b88f9b909b03"
+  },
+  "Specialization/Retribution.lua": {
+   "bytes": 3725,
+   "sha256": "19fe1ced3e41582b97ea2deb0e981d1bf44f3453137877a2edb4fc1ead318ef3"
+  },
+  "Specialization/TBC/Holy.lua": {
+   "bytes": 5164,
+   "sha256": "8608795f84502d1003d77346e25ad47e288c49a9feb0c4432f7acce0641bd07b"
+  },
+  "Specialization/TBC/Protection.lua": {
+   "bytes": 7576,
+   "sha256": "ffbf1c10411f9921021bfad4eb1a8109d391720b2ca4178808d719323cd601a7"
+  },
+  "Specialization/TBC/Retribution.lua": {
+   "bytes": 6009,
+   "sha256": "b110d25ccc012775bfaaac90242974a1c9d97469e9cf4d9d6ccefee5cec5ace8"
+  },
+  "Specialization/TWW/Holy.lua": {
+   "bytes": 12903,
+   "sha256": "798f17d4c9f31ffa18d1b8eaea9774e7cb7e79d71d9ab3e7ed42629eb4d3a1d9"
+  },
+  "Specialization/TWW/Protection.lua": {
+   "bytes": 28072,
+   "sha256": "bbf2601a116675f2f7add551231c40a901a960017c789263b5b008e12d773b8e"
+  },
+  "Specialization/TWW/Retribution.lua": {
+   "bytes": 25136,
+   "sha256": "f0808bf6d3e556422ed180aa06d629600705e4a20feaeb128e6fe588506c973d"
+  }
+ },
+ "last_changed_utc": "2026-12-27T03:44:28Z",
+ "source": "https://github.com/kaminaris/MaxDps-Paladin",
+ "total_bytes": 218539,
+ "upstream_commit": {
+  "date": "2026-12-10T18:06:31Z",
+  "message": "[Forever] Update Ret",
+  "sha": "62575ca3221f934930ca27e37145f173ad40eb40"
+ }
+}

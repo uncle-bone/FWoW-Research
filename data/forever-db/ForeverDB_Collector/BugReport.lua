@@ -12,14 +12,15 @@
 -- found - the game version, zone / map position, class / race / level, your addon list with versions, and Lua
 -- errors caught this session (and the last one). Your character name only when you tick the box.
 --
--- Other addons can open it pre-filled: ForeverDBBugReport:Open("Questicus").
+-- Other addons can open it pre-filled: ForeverDBBugReport:Open("Questicus"), or for a wrong fact of the database
+-- (2026-12-26): ForeverDBBugReport:Data("c5288" / "i159" / "q7" / "o1731" [, "what your addon showed"]) - also /bug data.
 --
 -- My reports (2026-12-12): /bug opens on "My reports" / "Report a bug". ForeverDB Sync writes BugNews.lua
 -- (DBCollectorBugNews = { [ticket] = { s = status, u = unread answers, t = title, th = thanked, m = last messages } });
 -- answering the developer (text + screenshots), Thanks on a fixed report and "read it" wait in ForeverDBBugs.out until
 -- the app sends them (it lists what it sent in DBCollectorBugsOutDone). The blue bug shows the number of new answers.
 local ADDON = ...
-local VERSION = 2
+local VERSION = 3
 
 local old = rawget(_G, "ForeverDBBugReport")
 if type(old) == "table" and (old.version or 0) >= VERSION then return end
@@ -580,7 +581,7 @@ local function finishMessage(r)
   if isSink() then
     text = text .. "ForeverDB Sync sends it after the game saves - type |cffffffff/reload|r (or log out) and it goes out in a few seconds."
   else
-    text = text .. "It goes out with |cffffffffForeverDB Sync|r (the free Windows app). It isn't running on this PC yet, so the report "
+    text = text .. "It goes out with |cffffffffForeverDB Sync|r (the free app for Windows and Linux). It isn't running on this PC yet, so the report "
       .. "waits here until it is. Get it from GitHub (link below, Ctrl+C to copy), then /reload once."
   end
   return text
@@ -872,8 +873,12 @@ local function build()
   f.newBtn:SetHeight(48)
   f.newBtn:SetPoint("TOPLEFT", home, "TOP", 8, -120)
   f.newBtn:SetScript("OnClick", function() B:Report() end)
+  f.dataBtn = button(home, "Wrong data (a drop, spawn, price, quest ...)", 476)
+  f.dataBtn:SetHeight(28)
+  f.dataBtn:SetPoint("TOP", 0, -176)
+  f.dataBtn:SetScript("OnClick", function() B:Data() end)
   f.homeNote = label(home, "", "GameFontHighlightSmall")
-  f.homeNote:SetPoint("TOP", 0, -190)
+  f.homeNote:SetPoint("TOP", 0, -218)
   f.homeNote:SetWidth(480)
   f.homeNote:SetJustifyH("CENTER")
   -- "Send now" while something made this session waits (user 2026-12-13): a reload is how the game hands it over
@@ -893,7 +898,7 @@ local function build()
   end
   f.homeSend = sendBtn(home)
   f.homeSend:SetPoint("TOP", f.homeNote, "BOTTOM", 0, -12)
-  local hint2 = label(home, "Your reports, their status and the developer's answers come through ForeverDB Sync (the free Windows app) after a /reload. "
+  local hint2 = label(home, "Your reports, their status and the developer's answers come through ForeverDB Sync (the free app for Windows and Linux) after a /reload. "
     .. "You can answer the developer and say thanks here or in the app.", "GameFontDisableSmall")
   hint2:SetPoint("BOTTOM", 0, 60)
   hint2:SetWidth(480)
@@ -1128,7 +1133,7 @@ function B:Answer()
   if not o then win.vMsg:SetText("|cffff6060" .. err .. "|r") return end
   win.answerBox:SetText(""); view.shots = {}
   win.vMsg:SetText(oldApp() and ("Saved. " .. OLD_APP) or isSink() and "Saved - it goes to the developer after |cffffffff/reload|r (or logout)."
-    or "Saved - it goes to the developer with ForeverDB Sync (the free Windows app) once it runs on this PC.")
+    or "Saved - it goes to the developer with ForeverDB Sync (the free app for Windows and Linux) once it runs on this PC.")
   win.vReload:Show()
   drawView()
 end
@@ -1162,6 +1167,92 @@ function B:Report(folder, title)
   f:Show()
   toFront(f)
   f.titleBox:SetFocus()
+end
+
+-- "this data is wrong": the same form with the entry, what ForeverDB says about it and where that comes from filled in
+local KIND = { c = { "npc", "NPC" }, i = { "item", "Item" }, q = { "quest", "Quest" }, o = { "obj", "Object" } }
+local WORD = { npc = "c", creature = "c", item = "i", quest = "q", object = "o", obj = "o", unit = "c" }
+local function dataKey(s)
+  s = tostring(s or "")
+  local w, id = s:match("|H(%a+):(%d+)")
+  if not w then w, id = s:lower():match("^%s*(%a+)[%s:=#]*(%d+)%s*$") end
+  local k = w and (KIND[w:lower()] and w:lower() or WORD[w:lower()])
+  id = tonumber(id)
+  return k and id and id > 0 and id < 1e7 and (k .. id) or nil
+end
+B.DataKey = dataKey
+local function targetKey()
+  local ok, key, name = pcall(function()
+    local g = UnitGUID and UnitGUID("target")
+    if type(g) ~= "string" or (issecretvalue and issecretvalue(g)) then return nil end
+    local kind, id = g:match("^(%a+)%-%d+%-%d+%-%d+%-%d+%-(%d+)")
+    if kind == "Creature" or kind == "Vehicle" then return "c" .. id, UnitName("target") end
+  end)
+  if ok then return key, name end
+end
+local function describe(key)
+  if not rawget(_G, "ForeverDB") then
+    local load = api("C_AddOns", "LoadAddOn")
+    if load then pcall(load, "ForeverDB") end
+  end
+  local D, k, id = rawget(_G, "ForeverDB"), key:sub(1, 1), tonumber(key:sub(2))
+  if type(D) ~= "table" then return nil end
+  local function row(t, i) return type(D[t]) == "table" and D[t][i] or nil end
+  local r = row(KIND[k][1], id)
+  local says = {}
+  local function add(x) if x and x ~= "" then says[#says + 1] = x end end
+  if type(r) ~= "table" then return nil, "nothing (not in the database)" end
+  if k == "c" then
+    if r[3] then add("level " .. r[3] .. (r[4] and r[4] ~= r[3] and ("-" .. r[4]) or "")) end
+    local side = row("nfac", id)
+    if side then add(({ A = "Alliance", H = "Horde", AH = "both sides" })[side]) end
+    if row("nsvc", id) then add("services " .. row("nsvc", id)) end
+  elseif k == "i" then
+    if (r[3] or 0) > 0 then add("needs level " .. r[3]) end
+    if r[4] then add("item level " .. r[4]) end
+    local p = row("iprice", id)
+    if type(p) == "table" and (p[1] or 0) > 0 then add("costs " .. p[1] .. " copper" .. ((p[3] or 1) > 1 and (" for " .. p[3]) or "")) end
+  elseif k == "q" then
+    if r[2] then add("level " .. r[2]) end
+    if r[3] then add("from level " .. r[3]) end
+    local g = row("qg", id)
+    if type(g) == "table" and g[1] then add("giver " .. table.concat(g, ", ")) end
+  end
+  if k == "c" or k == "o" then
+    local n = 0
+    for _, s in ipairs(row("spw", key) or {}) do n = n + (#s - 1) / 2 end
+    for _, s in pairs(row("spm", key) or {}) do n = n + #s / 2 end
+    add(n > 0 and (floor(n) .. " places") or "no place")
+  end
+  -- which sources have it (ForeverDB_Full, only when something loaded it already)
+  local src, from = (rawget(_G, "ForeverDBFull") or {}).src, {}
+  local bits = type(src) == "table" and type(src[KIND[k][1]]) == "table" and tonumber(src[KIND[k][1]][id])
+  if bits and type(src._names) == "table" then
+    for b = 0, 30 do
+      if floor(bits / 2 ^ b) % 2 == 1 then from[#from + 1] = src._names[b] or src._names[tostring(b)] end
+    end
+  end
+  return r[1], table.concat(says, ", "), #from > 0 and table.concat(from, ", ") or nil, type(D.meta) == "table" and D.meta.build or nil
+end
+B.Describe = describe
+function B:Data(what, shown)
+  if later(B.Data, B, what, shown) then return end
+  local key, unit = dataKey(what)
+  if not key and trim(what) == "" then key, unit = targetKey() end
+  local name, says, from, day
+  if key then name, says, from, day = describe(key) end
+  local thing = key and ("%s (%s %s)"):format(name or unit or "?", KIND[key:sub(1, 1)][2], key:sub(2)) or trim(what)
+  B:Report("ForeverDB", trim("Wrong data: " .. thing):sub(1, MAX_TITLE))
+  if not win then return end
+  local lines = { "What it is about: " .. thing }
+  if not key then lines[1] = lines[1] .. (thing == "" and "(name and number, or target it and press Wrong data again)" or "") end
+  lines[#lines + 1] = "ForeverDB says: " .. trim(plain(shown or says or ""))
+  lines[#lines + 1] = "The game says: "
+  lines[#lines + 1] = "How do you know: "
+  if key then lines[#lines + 1] = "[" .. key .. (day and (", data of " .. day) or "") .. (from and (", from " .. from) or "") .. "]" end
+  form.template = table.concat(lines, "\n")
+  win.textBox:SetText(form.template)
+  if thing ~= "" then win.textBox:SetFocus() end
 end
 
 function B:Snap()
@@ -1208,6 +1299,10 @@ function B:Submit()
   local title = trim(win.titleBox:GetText())
   local text = trim(win.textBox:GetText())
   if #title < 4 then win.status:SetText("Give it a short title first (a few words)."); win.titleBox:SetFocus() return end
+  local says = form.template and (text:match("The game says:(.-)How do you know:") or text:match("The game says:(.*)$"))
+  if form.template and (text == trim(form.template) or says and trim(says) == "") then
+    win.status:SetText("Write what the game shows after \"The game says:\" - that's the part we need."); win.textBox:SetFocus() return
+  end
   if #text < 10 then win.status:SetText("Tell a little about what happened (a sentence or two is fine)."); win.textBox:SetFocus() return end
   local ok, ctx = pcall(context, win.nameCheck:GetChecked() and true or false)
   if not ok then ctx = { failed = tostring(ctx) } end
@@ -1237,7 +1332,7 @@ local function status()
       or w == "retry" and ("not sent yet (" .. safe(retryWhy(r)) .. ") - tried again at every sync") or SAY[w], safe(r.title or "?"), r.id))
   end
   for i = 1, min(5, #d.done) do local r = d.done[i]; say(("arrived: \"%s\" - ticket #%s"):format(safe(r.title or "?"), tostring(r.ticket))) end
-  if #d.reports > 0 and not isSink() then say("ForeverDB Sync (Windows app) sends waiting reports: https://github.com/foreverfraddons/forever-db/releases?q=sync-app") end
+  if #d.reports > 0 and not isSink() then say("ForeverDB Sync (app for Windows and Linux) sends waiting reports: https://github.com/foreverfraddons/forever-db/releases?q=sync-app") end
 end
 local function command(msg)
   msg = trim(msg)
@@ -1249,7 +1344,8 @@ local function command(msg)
     else say("the bug button is its own addon: tick \"ForeverDB - Bug Button\" in the AddOns list (character select screen), then /reload.") end
   elseif low == "mine" or low == "reports" then B:Mine()
   elseif low == "new" or low == "report" then B:Report()
-  elseif low == "help" then say("/bug - your reports or a new one | /bug new - report a bug | /bug mine - your reports | /bug <addon folder> - report, addon picked (e.g. /bug Questicus) | /bug status - in chat | /bug button - show / hide the blue bug button")
+  elseif low == "data" or low:match("^data%s") or low == "wrong" then B:Data(low ~= "wrong" and msg:sub(6) or nil)
+  elseif low == "help" then say("/bug - your reports or a new one | /bug new - report a bug | /bug mine - your reports | /bug <addon folder> - report, addon picked (e.g. /bug Questicus) | /bug data [link or npc 123] - wrong data in ForeverDB (or your target) | /bug status - in chat | /bug button - show / hide the blue bug button")
   elseif msg ~= "" then B:Open(msg) else B:Open() end
 end
 B.Command = command

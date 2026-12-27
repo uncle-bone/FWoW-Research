@@ -5,6 +5,9 @@ load_var(text, "CommandCenterCollect") -> value of that top-level variable, or N
 import re
 
 
+_NOT_A_NUMBER = re.compile(r"-?(1\.#[A-Z]+|inf\b|nan(\(\w+\))?)", re.I)
+
+
 class _P:
     def __init__(self, s):
         self.s, self.i, self.n = s, 0, len(s)
@@ -38,6 +41,10 @@ class _P:
             self.i += 5; return False
         if s.startswith("nil", self.i):
             self.i += 3; return None
+        m = _NOT_A_NUMBER.match(s, self.i)          # what Lua writes for 1/0 and 0/0: no value (never the whole file)
+        if m:
+            self.i = m.end()
+            return None
         m = re.compile(r"-?(0x[0-9a-fA-F]+|\d+\.?\d*(e[-+]?\d+)?|\.\d+)").match(s, self.i)
         if not m:
             raise ValueError("bad value at %d: %r" % (self.i, s[self.i:self.i + 30]))
@@ -79,10 +86,12 @@ class _P:
                 self.i += 1
                 k = self.value()
                 self.ws()
-                assert self.s[self.i] == "]", self.i
+                if self.s[self.i] != "]":
+                    raise ValueError("] expected at %d" % self.i)
                 self.i += 1
                 self.ws()
-                assert self.s[self.i] == "=", self.i
+                if self.s[self.i] != "=":
+                    raise ValueError("= expected at %d" % self.i)
                 self.i += 1
                 d[k] = self.value()
             else:
@@ -106,14 +115,3 @@ def load_var(text, name):
     p = _P(text)
     p.i = m.end()
     return p.value()
-
-
-def extract_block(text, name):
-    """The raw 'Name = {...}' block of a SavedVariables file (WoW closes top-level tables at column 0)."""
-    m = re.search(r"(?m)^" + re.escape(name) + r"\s*=\s*", text)
-    if not m:
-        return None
-    end = re.compile(r"(?m)^\}\s*$").search(text, m.end())
-    if not end:
-        return None
-    return text[m.start():end.end()] + "\n"

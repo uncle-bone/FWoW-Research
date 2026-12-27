@@ -346,7 +346,7 @@ def main():
                         num(r.get("RequiredSkillRank")) or None, race if race not in (None, -1, 0) else None,
                         num(r.get("MinFactionID")) or None, num(r.get("MinReputation")) if num(r.get("MinFactionID")) else None]
         if num(r.get("BuyPrice")) or num(r.get("SellPrice")):
-            iprice_c[i] = [num(r.get("BuyPrice")) or 0, num(r.get("SellPrice")) or 0]
+            iprice_c[i] = [num(r.get("BuyPrice")) or 0, num(r.get("SellPrice")) or 0, num(r.get("VendorStackCount")) or 1]
         iinfo[i] = [num(r.get("Bonding")), num(r.get("Stackable")), num(r.get("MaxCount")), num(r.get("ContainerSlots")),
                     num(r.get("ItemDelay")), num(r.get("ItemSet")) or None, num(r.get("LockID")) or None,
                     num(r.get("StartQuestID")) or None, num(r.get("BagFamily")) or None, num(r.get("RequiredPVPRank")) or None,

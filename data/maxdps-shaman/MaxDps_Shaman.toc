@@ -1,0 +1,39 @@
+﻿## Title: MaxDps_Shaman
+## Version: @project-version@
+## Author: Kaminaris
+## Interface: 120105
+## Interface-Retail: 120105
+## Interface-Classic: 11509
+## Interface-BCC: 20506
+## Interface-Wrath: 30403
+## Interface-Cata: 40402
+## Interface-Mists: 50504
+## Interface-Forever: 16001
+## Dependencies: MaxDps
+## LoadOnDemand: 1
+## X-Curse-Project-ID: 92010
+## X-WoWI-ID: 24640
+## X-Wago-ID: aNevwk62
+
+Main.lua
+Specialization\Elemental.lua [AllowLoadGameType standard]
+Specialization\Enhancement.lua [AllowLoadGameType standard]
+Specialization\Restoration.lua [AllowLoadGameType standard]
+
+Specialization\Cata\Elemental.lua [AllowLoadGameType cata]
+Specialization\Cata\Enhancement.lua [AllowLoadGameType cata]
+
+Specialization\TBC\Elemental.lua [AllowLoadGameType tbc]
+Specialization\TBC\Enhancement.lua [AllowLoadGameType tbc]
+Specialization\TBC\Restoration.lua [AllowLoadGameType tbc]
+
+Specialization\Classic\Elemental.lua [AllowLoadGameType vanilla]
+Specialization\Classic\Enhancement.lua [AllowLoadGameType vanilla]
+
+Specialization\Mop\Elemental.lua [AllowLoadGameType mists]
+Specialization\Mop\Enhancement.lua [AllowLoadGameType mists]
+Specialization\Mop\Restoration.lua [AllowLoadGameType mists]
+
+Specialization\Forever\Elemental.lua [ExcludeLoadGameType standard, mists, cata, wrath, tbc, vanilla]
+Specialization\Forever\Enhancement.lua [ExcludeLoadGameType standard, mists, cata, wrath, tbc, vanilla]
+Specialization\Forever\Restoration.lua [ExcludeLoadGameType standard, mists, cata, wrath, tbc, vanilla]

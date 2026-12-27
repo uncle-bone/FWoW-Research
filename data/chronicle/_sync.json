@@ -19631,20 +19631,20 @@
    "sha256": "f21613e5c9e7e0fdf8cd9fce4f58887ad229c221c6228bb03230cf4aa9a909e4"
   },
   "frontend/chronicle/src/pages/Landing/KingOfTheHill.tsx": {
-   "bytes": 19310,
-   "sha256": "f7da4c5c50a83684c957f1b9de435bdadcd3666af247b81897f360d5c0d8d47c"
+   "bytes": 19309,
+   "sha256": "51210dd8ba2fa985f7bdd8784f9674f3e55e5eba6e51499270c1be8bb177da7c"
   },
   "frontend/chronicle/src/pages/Landing/LandingHero.tsx": {
-   "bytes": 27679,
-   "sha256": "08ae40419d39cfc6a986957544c92a5860356890f5644327477c6fc99eb99f3b"
+   "bytes": 27634,
+   "sha256": "91af7d4d56928b42b47bf63f744911b99f70caf42b98da0cf890dd9e6566147f"
   },
   "frontend/chronicle/src/pages/Landing/LandingHero3D.tsx": {
    "bytes": 27629,
    "sha256": "703b9a4c8854747f10a411487f7c3a38accd5239fc310f56195529d38aedb158"
   },
   "frontend/chronicle/src/pages/Landing/Start2Page.tsx": {
-   "bytes": 17551,
-   "sha256": "a52e577002faf17c2616a3c7359ba0cab982c1c87a524c43dec19ce7228f768a"
+   "bytes": 15771,
+   "sha256": "787abcf9de3783311cb8a4c7727a12bcb6ba2256a9a3c20b169df6bce33e763c"
   },
   "frontend/chronicle/src/pages/Landing/StartBelowFold.tsx": {
    "bytes": 5175,
@@ -29019,12 +29019,12 @@
    "sha256": "fc4a4202e7b3747de00692e33bbeef285429911bc210cef75c50be9c38c835b3"
   }
  },
- "last_changed_utc": "2026-12-26T15:13:17Z",
+ "last_changed_utc": "2026-12-27T03:44:04Z",
  "source": "https://github.com/Emyrk/chronicle",
- "total_bytes": 268134544,
+ "total_bytes": 268132718,
  "upstream_commit": {
-  "date": "2026-12-26T03:29:11Z",
-  "message": "Use ranked fight time for DPS and mark partial encounters (#2281)",
-  "sha": "a1850b3bd2012ebb9e7850f40adeabfede4ee9ac"
+  "date": "2026-12-26T19:28:42Z",
+  "message": "Link directly to Sidekick downloads on the WoW Forever mobile homepage (#2282)",
+  "sha": "4a4d5c52727107ad86e97b32700fcef3a77260d0"
  }
 }

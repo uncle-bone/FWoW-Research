@@ -1,6 +1,6 @@
 """Cut a slice of the master database for one addon and write it as Lua.
 
-  python tools/slice.py slices/commandcenter.json dist/forever.json <addon folder>
+  python tools/slice.py slices/forever.json dist/forever.json <addon folder>
 
 Spec (slices/<name>.json):
   {
@@ -29,6 +29,9 @@ def lua_str(s):
     return '"' + s + '"'
 
 
+LUA_WORDS = frozenset("and break do else elseif end false for function goto if in local nil not or repeat return then true until while".split())
+
+
 def lua(v):
     if v is None:
         return "nil"
@@ -53,7 +56,7 @@ def lua(v):
             ks = str(k)
             if ks.lstrip("-").isdigit():
                 parts.append("[%s]=%s" % (ks, lua(v[k])))
-            elif re.match(r"^[A-Za-z_]\w*$", ks):
+            elif re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", ks) and ks not in LUA_WORDS:
                 parts.append("%s=%s" % (ks, lua(v[k])))
             else:
                 parts.append("[%s]=%s" % (lua_str(ks), lua(v[k])))

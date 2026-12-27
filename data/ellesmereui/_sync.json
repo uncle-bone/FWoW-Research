@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 2304,
+ "file_count": 2311,
  "files": {
   ".gitattributes": {
    "bytes": 800,
@@ -67,60 +67,60 @@
    "sha256": "921b0c7a175cf51ee3bf820d785341a165a8b290d5abc082b37a37ff7eefba84"
   },
   "EUI_MacroFactory.lua": {
-   "bytes": 107623,
-   "sha256": "a05327cdad78e567f4c5ad0d6dea35fe961c6fd0dfd99055a16d1352bf7be852"
+   "bytes": 109024,
+   "sha256": "de3c9fea589d549cc209b14b9939b40d268274a691cc386f57351f917f91e527"
   },
   "EUI_SpecOverrides_Borders.lua": {
-   "bytes": 32798,
-   "sha256": "039024371513389eb1a16126b7410fe2ea85aaed8faf4a4899d09048f26bfb6f"
+   "bytes": 39288,
+   "sha256": "0e961dbabb21cebfe999c76e269bec50d1aedff3f340578e348604c917968056"
   },
   "EUI_SpecOverrides_Conditional.lua": {
-   "bytes": 66204,
-   "sha256": "4ab25a89b9158eec756641db7b0e6b9ce139763368276255a5d0c9e8446a57cc"
+   "bytes": 88634,
+   "sha256": "996f61c7bd2e7071fc97c9632b4ee4964c8001958fcf5ade82dc750c4466d3e7"
   },
   "EUI_SpecOverrides_Harvest.lua": {
-   "bytes": 52258,
-   "sha256": "7782d0021a5caec3c8e8ad72e2247bd6d3c305910ea7fca363e39965480b1ee6"
+   "bytes": 56609,
+   "sha256": "97dd128d13c0db4d46e4744b455b7be1cdac0568864671cc14a4bd08e80cfa8e"
   },
   "EUI_SpecOverrides_Hooks.lua": {
-   "bytes": 4192,
-   "sha256": "3db7f47663d4d802998c3007557fdba2b465f1a1f94141e1e18688b2fd80f2cf"
+   "bytes": 4766,
+   "sha256": "7cbb4bec7085787353b2032224d7bd122b0d7783f3f48546b0d69fb4e08f5eba"
   },
   "EUI_SpecOverrides_Layers.lua": {
-   "bytes": 87149,
-   "sha256": "e38f9c03394692ccd29d0ed2638cd90495f68f2e59dda9c2f6d27ed257929d71"
+   "bytes": 96147,
+   "sha256": "a5e18fd1c12279e756f0bca0643afd71ddab8ed1c69d7e69f22348ea4769cc15"
   },
   "EUI_SpecOverrides_ListPage.lua": {
-   "bytes": 49898,
-   "sha256": "65e7cff4c4a074a589bcadd383c0a894ee4e4fd21d4ea3d16c4d80cbf41fbecb"
+   "bytes": 50402,
+   "sha256": "0599723fa2f2f965d114f5b557a65b0c22fd3c967a059852938b8b73412f12d9"
   },
   "EUI_SpecOverrides_Popups.lua": {
-   "bytes": 83613,
-   "sha256": "92594d85b371a7e9e31bf16d4a624991eb4490511267c8ebd2afef31971da688"
+   "bytes": 89655,
+   "sha256": "3655c3d5b7cee35be97718983405c9fef47a3628f47f0a3503f1179b9cb84ac0"
   },
   "EUI_SpecOverrides_Session.lua": {
-   "bytes": 74973,
-   "sha256": "e961925ba1fee553e5b4f607251f7d1e723514224485d3176945e12a1d31ee35"
+   "bytes": 80253,
+   "sha256": "a68f437107180b132776e74801b6916fc3e28001e5720853126365dc130ebe12"
   },
   "EUI_UnlockMode.lua": {
-   "bytes": 54897,
-   "sha256": "b8f7e110eae48225b57957ecc23395a854dbc69f3ea8ae35f2ff6d0ab4db2d60"
+   "bytes": 62355,
+   "sha256": "794422c768c710f57e18b5dfa92a1bc7c89d4594bb27eafd506b306a78e35074"
   },
   "EUI_UnlockMode_Anchors.lua": {
-   "bytes": 95578,
-   "sha256": "c3c8722c27338d6e4bb788adbafe49e859ade507f1c8055431e9852108014d45"
+   "bytes": 106916,
+   "sha256": "4bf3d68a3f2ea878147c83f69f9e8e221f8bb2f936285e9c9dd4ff050cb0579a"
   },
   "EUI_UnlockMode_Filter.lua": {
    "bytes": 16569,
    "sha256": "79075f8944865c217c547eaba434e2a408eea82618d52041d2ad38785aca27c0"
   },
   "EUI_UnlockMode_Movers.lua": {
-   "bytes": 232030,
-   "sha256": "aaf8553756c980ac1b1ba7e4d0765b45142b56bdde52ed1019e4a8ed547e58b1"
+   "bytes": 232956,
+   "sha256": "68d7ccf6392f9f910c6ff557510bc452175371474d8c636b1573237c9562964f"
   },
   "EUI_UnlockMode_PointAnchors.lua": {
-   "bytes": 10630,
-   "sha256": "4202f29efba0b1fff5b429c42eba7cc1c95e045f304d9d5b1a10232737f29b44"
+   "bytes": 12136,
+   "sha256": "a89f11858ae47b641b51828f532e76893ae49eaf009d66888f819db9bea1a13b"
   },
   "EUI_UnlockMode_PointPicker.lua": {
    "bytes": 12837,
@@ -131,44 +131,44 @@
    "sha256": "4a92667254649fb5072fbd57c685aa2ad4b41e7c655d5b97148d870b05e91694"
   },
   "EUI_UnlockMode_Positions.lua": {
-   "bytes": 141475,
-   "sha256": "2d7a0b3174e2f72a49a60d1aef08f4815de3a774c4c2ef476b372f27dcfd570b"
+   "bytes": 143574,
+   "sha256": "2333adf057cf4b37aa44bfa79a13dbea9371310cecba576377dc01fc6a51cfa9"
   },
   "EUI_UnlockMode_Session.lua": {
-   "bytes": 135692,
-   "sha256": "6f8a89e28c6273f7e3c6808e32b4abb629901c717bf4ea67e5a569ede9ea29ed"
+   "bytes": 146447,
+   "sha256": "e2fcb72303600d560bc63d8b78493333a8803f40d3a26223370f34b2ac18c665"
   },
   "EUI_UnlockMode_Tools.lua": {
-   "bytes": 63682,
-   "sha256": "849060c3a09c2e7e506cca80d4e9f183a09a24235094f0190027d5f7d0ca5454"
+   "bytes": 63221,
+   "sha256": "02b1ff1dc915f88585b792153ab38c76ef7ff162eb554e2f05bcbc4f58993fe4"
   },
   "EllesmereUI.lua": {
-   "bytes": 267823,
-   "sha256": "5c24950a5ba883f131ae784f8258f2d3b8241d35328c168178d920276737ff7d"
+   "bytes": 267742,
+   "sha256": "9e5164c252b3e5cdc45d8ce1dff9d97f35b2987977ab1893e554cc98dc0f0276"
   },
   "EllesmereUI.toc": {
    "bytes": 5059,
-   "sha256": "db21d758c182c98df435bf6b06e664566ad453b0da73ac4bfc9bf716971b2754"
+   "sha256": "bb5e07476b56f1d6b59af46a9f3ca335b11d316b72448f4c7e88e76dcbf00930"
   },
   "EllesmereUIActionBars/Bindings.xml": {
    "bytes": 1518,
    "sha256": "fbb26a01480c7ad80bbd2d6a344c851644fa04257e8ad421ac1d191b019f2bc1"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Apply.lua": {
-   "bytes": 54387,
-   "sha256": "23d159482a6c3a64c6c05f3e13a4aa0c8096d7c3114bf39c93a02156c78da49f"
+   "bytes": 54715,
+   "sha256": "592f92beed741913ea869000d7a9f9bf482a65bd2a062d3e993db64177cf5e82"
   },
   "EllesmereUIActionBars/EUI_ActionBars_ApplyAll.lua": {
-   "bytes": 6136,
-   "sha256": "a6cf0fbdeeedf1569c73c8db562eba188f4aadf3d60954295fda11997494566c"
+   "bytes": 6554,
+   "sha256": "0c3565286dea4f49cc3ad44a66ae92e70769feee37a3054ce26d71ac4e7dfbc6"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Bars.lua": {
    "bytes": 37952,
    "sha256": "e07646cc9eb720cfa204fce6252869103b0a08b283d82b0610a4717e0ffe3eda"
   },
   "EllesmereUIActionBars/EUI_ActionBars_ButtonArt.lua": {
-   "bytes": 55888,
-   "sha256": "f37ef4b742e21b96102dc85af524eb79bc5e45ce2cbc5e749d5541813498b3ec"
+   "bytes": 55582,
+   "sha256": "4b9487ce7d07fec83f5fa4c4431dfbc7f9f5a3e5ed868c16d1dc39fb3dd0aaae"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Chrome.lua": {
    "bytes": 31363,
@@ -179,24 +179,24 @@
    "sha256": "46ca2f10c5d4388a34d015112de68ae7f54382b4b5854c7eb02ab5e5a88fe5c0"
   },
   "EllesmereUIActionBars/EUI_ActionBars_DataBars.lua": {
-   "bytes": 59979,
-   "sha256": "cdc411af8e2fc2778631b4b7633ee6e4d242ca9d983a9922132d95bb62e8448c"
+   "bytes": 61854,
+   "sha256": "84bc5d17fa0d49337d1e19355673b02f46e29ce1e742693438646b7d53e25a08"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Disposal.lua": {
    "bytes": 22506,
    "sha256": "78678352d5b6d419a044290d1c0d3be284078e50031a85aeff9f2497093a85dc"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Events.lua": {
-   "bytes": 161600,
-   "sha256": "ba3c89f2a6898903bc555be19a13588e7cafe0199800ce36a4e7ee12b0c23269"
+   "bytes": 163665,
+   "sha256": "b996433331446cd474b22547cd0e64f376f2a08649146854cfbdb7cd16332178"
   },
   "EllesmereUIActionBars/EUI_ActionBars_ExtraBars.lua": {
    "bytes": 36654,
    "sha256": "4af03aed429150d706950479ba555c86bffeee5053911803907631674f30af04"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Fade.lua": {
-   "bytes": 27484,
-   "sha256": "475346ceb22d72fb5da72ca74ed27cf15b626eccd16a9a6530b7095d180f6c4d"
+   "bytes": 27986,
+   "sha256": "0714d5295f976b081ea68d85d176cbaa250aec0db303a092a9bb2f08b9855790"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Flyout.lua": {
    "bytes": 14016,
@@ -207,40 +207,40 @@
    "sha256": "7b5dc7df5c3cc2732cadb7ebe35a147a0cc7d8ee5c9c10200576d8707c326fe0"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Glows.lua": {
-   "bytes": 60737,
-   "sha256": "27f38f7c02bc332537df85675cbdc02c13086e056efc8ffed90343e61f7b998a"
+   "bytes": 59351,
+   "sha256": "ed8f82dcbf3e9f8a9953eba878313619d4a86ac850f06990d294ab95743a0d31"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Init.lua": {
-   "bytes": 22862,
-   "sha256": "e95a3478c0b69b58e558fc71bdfcbdae6b23e49290e1a8b96343859a949a15ba"
+   "bytes": 23080,
+   "sha256": "785253258f82c044d6191df46f77dc8f1b0eb91bec0497fb60b6c305c0f26687"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Keybinds.lua": {
    "bytes": 22685,
    "sha256": "6a321eb26b12552c7b88179e1812f1500d38410206b3532a40964c1a1c1fa959"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Layout.lua": {
-   "bytes": 42864,
-   "sha256": "fb33f2796afdafc999aa86850ba9ec808e6b9fdc7e397ea49f143fbde79cb1eb"
+   "bytes": 41444,
+   "sha256": "d71c9417014c93ca2e8af0f1b9572302529af7449f353a8ee895557fe9af1340"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Paging.lua": {
-   "bytes": 37452,
-   "sha256": "59862aa7d57b31e42374a55e179087539a173849d0f6a3d1212309e8cd9c82c1"
+   "bytes": 37637,
+   "sha256": "12ce2550baff49760840ece1ca28e6b3f2bc0fd7fb4e7005439d82e0f2eb1b73"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Populate.lua": {
-   "bytes": 42564,
-   "sha256": "389a0a157fb97d5d06948e285abe64ca33a34f873e9b7a2abe063686e221ef98"
+   "bytes": 42891,
+   "sha256": "e5d00c17b499c2a4d0c67e663d7bf39f3bd5ce6f87c279941b5ab41e9e637a25"
   },
   "EllesmereUIActionBars/EUI_ActionBars_PopulatePicker.lua": {
-   "bytes": 26691,
-   "sha256": "76d82f06e7848948bae3badd91a4a81dfc67aa5e071bd65c07a8ec2951dc441a"
+   "bytes": 26811,
+   "sha256": "1401809439889b1b9dc8e2a63f78bc771482ecd6d3c150177f2bcfdd13510629"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Pushed.lua": {
-   "bytes": 27630,
-   "sha256": "b29bac7601b15f94a5212cfa1438b74cd0477c5a9c8925ee8214ee042ac90e82"
+   "bytes": 28722,
+   "sha256": "a7f22270f51c26d93526c00fcfbbb5e59288a8c57d2e1f18bb4fe33919eba74b"
   },
   "EllesmereUIActionBars/EUI_ActionBars_QuickKeybind.lua": {
-   "bytes": 34242,
-   "sha256": "58b13f4ba02fc7c85ae654acc0e878eb1344a122abd7cf69ba4a872e383c2f6e"
+   "bytes": 35074,
+   "sha256": "ae376cd4f44aa0a967c3cd9d95ee1009fe25447f6a5703cd02c654180c3aa416"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Range.lua": {
    "bytes": 22807,
@@ -251,40 +251,40 @@
    "sha256": "93b3f7510969a23bc7ea4aff55f155f4bc64df553d59a06d597dee3e4a0f5b96"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Secure.lua": {
-   "bytes": 40618,
-   "sha256": "1d6ac475483adbc1cc8c97e5851018f135df3b4bd5dd3e7c74069e6aeab81649"
+   "bytes": 40646,
+   "sha256": "ad1538c0723b21fac8317e665c3a18853a147e09945628f473fece0cb3ff8591"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Setup.lua": {
-   "bytes": 90698,
-   "sha256": "9f905a7ca9415a7e14db9acf7ae6b3b66c4581061b92d23cb194a6379d36a7bd"
+   "bytes": 89279,
+   "sha256": "561fa67b4695aa711f8dbe3c5f8c495a05f80d8ca237a501983c01172d43ca7b"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Unlock.lua": {
-   "bytes": 24823,
-   "sha256": "cfb4a7453ea41707add1bfa38ee7eb5cb37490901d4d5682d43df3ae94fc68ba"
+   "bytes": 31831,
+   "sha256": "2c62a883aff29fe69e4e58cfcdddaa1c9e9a7a4d22c6c5e13b95b8894dcdb3a1"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Vehicle.lua": {
-   "bytes": 26712,
-   "sha256": "2e634f5269568b25c28c27d106fd902b053b9b090d5149ba242773561df06b6c"
+   "bytes": 28791,
+   "sha256": "587be24ab28c550c4e55e00679ee2343b414538db29b29158fb90853421baeec"
   },
   "EllesmereUIActionBars/EUI_ActionBars_Visibility.lua": {
-   "bytes": 48042,
-   "sha256": "b3e54fd4ef962f8aa8f90676196a73d6fdf35b14395452eb39f187ab3b78e939"
+   "bytes": 42976,
+   "sha256": "d29f3238a0694e4c999c25c2e81bcfc5e482114afaf7ce3ac4280e9e7b19c8c6"
   },
   "EllesmereUIActionBars/EUI_ActionBars_VisibilityDrivers.lua": {
-   "bytes": 23298,
-   "sha256": "14eb55c64a4825cf3c67aa9997fe5cf67a8f124e3b01c979bf57a34f69b3f62c"
+   "bytes": 25456,
+   "sha256": "789f554e6152c414e26d7eec926aea6cd747a614c837307e60ca9e07d2f1cad3"
   },
   "EllesmereUIActionBars/EUI_ActionBars_XPBar.lua": {
    "bytes": 89739,
    "sha256": "df40ef0a5e04e4b3c168554a2ba22aaafabbe786e3f456db843d2c0392329c7d"
   },
   "EllesmereUIActionBars/EllesmereUIActionBars.lua": {
-   "bytes": 57534,
-   "sha256": "377a5f1b9ea61c6dd0b69eb0f00fc988189ee68f0615a45bef779f01e3e2018a"
+   "bytes": 58380,
+   "sha256": "738718873638425dd794643068a66d6c87e1be6a6c7592fb6a69a46c54a4da14"
   },
   "EllesmereUIActionBars/EllesmereUIActionBars.toc": {
    "bytes": 1598,
-   "sha256": "fd57ced7a11bbdeb064eb17a8ea81ddaae217bbb6ffd7d76d397281f42a1621f"
+   "sha256": "69f1381ac910e114e9db060965472b3893584ad523219473bda5ac0fdcd733c4"
   },
   "EllesmereUIActionBars/Media/edge.png": {
    "bytes": 1886,
@@ -303,20 +303,20 @@
    "sha256": "29705b7fe68318480091716abb3be81783021d61f32228cd969a6df0f5de63bb"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Auras.lua": {
-   "bytes": 45296,
-   "sha256": "0b766c6b33f1f47f3f89734bddcb4611c277e3961243c34e0df22eb6c0254023"
+   "bytes": 45468,
+   "sha256": "8849b1f417596a8cfc07514dfa37a07ec291598415a273448df907d9f98f13d1"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Beacon.lua": {
-   "bytes": 13991,
-   "sha256": "0e4dc938ce471099157317e4c9d67ac6be05f2860d727b4fca03cc6cb0fdf356"
+   "bytes": 15518,
+   "sha256": "795732768d45f7d28f26c9c4ee39f0b8e63e0634742f4beaa11a9c4cae9e5b10"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Collect.lua": {
-   "bytes": 50748,
-   "sha256": "36257e513c1f2c02f2c282f410130e1cee1e51049116bd43cfb8af1814f3fb98"
+   "bytes": 52037,
+   "sha256": "8038f7c0fb2c031d00ce7cfa29f10d406495e4d84cbd63ddc1aaac9c35208642"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Data.lua": {
-   "bytes": 48155,
-   "sha256": "be973db42171ff3d1d91bec19654e624c45c1b596121ba215720ef1d31cb4393"
+   "bytes": 48336,
+   "sha256": "e6b291d70ef9e9ae1471b4a3f49941b5270df9262af857de7cc03abb237aadc0"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Defaults.lua": {
    "bytes": 17673,
@@ -327,36 +327,36 @@
    "sha256": "06d597bafee764afbe0936cfa76a4cd47dba5d95a884a9344a8111085a7e2fa3"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Icons.lua": {
-   "bytes": 82887,
-   "sha256": "136f7e56b45f0344176b757e6f7b33436fede3c6213aa6c657756a0ed6d5dc0d"
+   "bytes": 83730,
+   "sha256": "a3cba061bec10ca1b69dd6caedb6167e46ab1d4f23b7a89c3ad930ac53e42153"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Lifecycle.lua": {
-   "bytes": 57919,
-   "sha256": "4eb7d361aa7baf2029dd0a094975c1d23b9af8d4e14c887e3ace665446340003"
+   "bytes": 59318,
+   "sha256": "ef82729a5247922905aa1db3ecab64f908dd91be6077450517fab2c61a80212f"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Loadouts.lua": {
-   "bytes": 93699,
-   "sha256": "e2f1e9808b01c148ae190c5497c04f9728885583f97488353c95ef006aee737d"
+   "bytes": 102241,
+   "sha256": "8ca0d746f1dee3be6395745d1eed8727a0933efc5404bc0e80f623429455e634"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_ReadyCheck.lua": {
-   "bytes": 8428,
-   "sha256": "c37b59a2efec6ab3bd47998d4e1590c17d9f93cfb05a9309f7c903640163689d"
+   "bytes": 9036,
+   "sha256": "f033609d484057c268bd470a9cd419056db57513446f536122caf68ae552ea18"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Refresh.lua": {
-   "bytes": 144640,
-   "sha256": "60099d2b749caea77e1e9d80f33be9441fba3692ca5dc97f02834a93c0a44ad7"
+   "bytes": 145095,
+   "sha256": "4a41e73177db8f4da29ff705964f2cd4e643ccc549fd0e154a8c08d4e14659c7"
   },
   "EllesmereUIAuraBuffReminders/EUI_AuraBuffReminders_Unlock.lua": {
-   "bytes": 10386,
-   "sha256": "eec99c49da8e09f073958effc071441e0beca14297ec19f16d65101eaaa32449"
+   "bytes": 10741,
+   "sha256": "be10f48f2d0245ecc3504fe4ea4877e36a4cd6256e95aefd0df8925197ff5eb9"
   },
   "EllesmereUIAuraBuffReminders/EllesmereUIABR_BeaconMPlus.lua": {
    "bytes": 9639,
    "sha256": "70f3c22d7df71ab8d07a2c503bda6bb69e17695b97c755b11a0d46a130d1b530"
   },
   "EllesmereUIAuraBuffReminders/EllesmereUIABR_RaidBuffOverview.lua": {
-   "bytes": 24898,
-   "sha256": "3cf8451446a6132cd4724b88f3dcc7fc1d730e3a6d03f79b1825215edb5612de"
+   "bytes": 25072,
+   "sha256": "9616488c104e6feeadd6d51766d446f55538b893f9a76c94954c1fb28d248db8"
   },
   "EllesmereUIAuraBuffReminders/EllesmereUIABR_TalentReminders.lua": {
    "bytes": 23949,
@@ -368,7 +368,7 @@
   },
   "EllesmereUIAuraBuffReminders/EllesmereUIAuraBuffReminders.toc": {
    "bytes": 1253,
-   "sha256": "8d9377026cbea09f77017df2d84df82a5c3ec4cea59b5341bababd790800e348"
+   "sha256": "9f3f300bbde3aedb354d0028787262fdfd67219189ed505d343da13e2380fb02"
   },
   "EllesmereUIAuraBuffReminders/Sounds/AirHorn.ogg": {
    "bytes": 15159,
@@ -391,8 +391,8 @@
    "sha256": "fb9422e9c5835078a229aa9410e0d497151f00aaaeedbb6cab9a21d295787f95"
   },
   "EllesmereUIBags/EUI_Bags_ClassTools.lua": {
-   "bytes": 14029,
-   "sha256": "85fe8e86593121d64fa49650d530319cd8e8c1675c6ce6dcb40776d34655f08f"
+   "bytes": 14658,
+   "sha256": "1f6f5d3f86a71a52f2c241443a1c328b57781e39e9887385200d4d0706467b0b"
   },
   "EllesmereUIBags/EUI_Bags_Data.lua": {
    "bytes": 37342,
@@ -403,8 +403,8 @@
    "sha256": "b4486ec971fde408338a14e56a3b36d4ba9718724deec18e1aa8e5158a047495"
   },
   "EllesmereUIBags/EUI_Bags_Header.lua": {
-   "bytes": 64891,
-   "sha256": "d47f842525878b6126b213bad8cd797b253c1124fef60731d19f590850be26da"
+   "bytes": 64973,
+   "sha256": "27313740a778660d15357576b21b3d6af874c61c00270a47bbf34497bb1b26d8"
   },
   "EllesmereUIBags/EUI_Bags_Hold.lua": {
    "bytes": 9051,
@@ -419,64 +419,64 @@
    "sha256": "c91ac0cb22cc9cf1a4f099fa082042d89ceae4a9800628c2c269017c2dad15e4"
   },
   "EllesmereUIBags/EUI_Bags_Refresh.lua": {
-   "bytes": 71871,
-   "sha256": "b493640baab99061f0f5a099075ed1052cee5abce0d8bb561b64baf92381423f"
+   "bytes": 72168,
+   "sha256": "d4c5382bcf45575c5cd5b256c5c36d046891ee5065f48adfc233803655b71fc3"
   },
   "EllesmereUIBags/EUI_Bags_Select.lua": {
-   "bytes": 43878,
-   "sha256": "47bef09ebb651400832b5e22b391e58ad567217eea99f76a6eddff2365986445"
+   "bytes": 44820,
+   "sha256": "9f935c99b7c7b9e47e161ed93767d137347b9e2cb7fc02743e3a288e0d4fe771"
   },
   "EllesmereUIBags/EUI_Bags_Shards.lua": {
    "bytes": 8125,
    "sha256": "72192b937499d94dc5392a8fa35ce81ae3989a7910a356d04864f06e7c332062"
   },
   "EllesmereUIBags/EUI_Bags_Shared.lua": {
-   "bytes": 48389,
-   "sha256": "2543f950ed356ccd123ffe361ebd2ecd570e1167543e3f45d66469fe6b1c390b"
+   "bytes": 49150,
+   "sha256": "d8e5d8ff674bb99678d9c3064df70f207770026d463fd3d2853aa4d024414796"
   },
   "EllesmereUIBags/EUI_Bags_Sidebar.lua": {
-   "bytes": 113951,
-   "sha256": "5edb2b26d8cca00df1342db5de2969aec57f5a353f7f9455c6941bf09c7fad93"
+   "bytes": 116713,
+   "sha256": "cb9b9ce2a1e0e3a5c94fb19bac67914b0829a770d87260a932089f681bbfd646"
   },
   "EllesmereUIBags/EUI_Bags_Slots.lua": {
-   "bytes": 33648,
-   "sha256": "1719f394d184761864aad37330991a28806576e8f31ea29678ee626ed79e6bed"
+   "bytes": 39719,
+   "sha256": "3f9eabc2e127ec50212251e3e6a23a888df4613d79058d3d74dc20b14a2c5c93"
   },
   "EllesmereUIBags/EUI_Bags_Start.lua": {
-   "bytes": 76260,
-   "sha256": "04e23b2380e207ce471f3578fb366a1911d206dbfd2579e1a16d59774eb23f0d"
+   "bytes": 79340,
+   "sha256": "459877eda7b57ba59999c7b41649b3bf5c369733a6e2bee2a0f06e1f0f08aff6"
   },
   "EllesmereUIBags/EUI_Bags_Style.lua": {
    "bytes": 10657,
    "sha256": "64c0603dd1ff82f327a8bc7f735fdf8bd66a150644932db5a3cdc3cb8370e03f"
   },
   "EllesmereUIBags/EllesmereUIBags.lua": {
-   "bytes": 37456,
-   "sha256": "8afe9f5ebb74e71c04e02338a4104b60d33856a0c5751e19a6375aa7e1c406b7"
+   "bytes": 37626,
+   "sha256": "efc620a0b43463fc0c2d6b218f4e9cf9e2522140ed02a4e9d2ea1eca572f9246"
   },
   "EllesmereUIBags/EllesmereUIBags.toc": {
    "bytes": 1164,
-   "sha256": "02228207c821a675e95f42b89ad5a85fed4923f04232d6174d307c941f18513a"
+   "sha256": "a6f17d49365090b77ade73cec6ca6e0cbd1ef33ac5c3a9391c02e7f4fddc8037"
   },
   "EllesmereUIBags/EllesmereUIBags_AutoGold.lua": {
    "bytes": 2996,
    "sha256": "1ca73a5f7c411450c083ca19500feda94ad5c02e3e13e4537e0893825f20397e"
   },
   "EllesmereUIBags/EllesmereUIBags_Bank.lua": {
-   "bytes": 178152,
-   "sha256": "3b9c22b414e92c4f94ba400bdc8c7281a95346089c75da49dd6a8991b8db384f"
+   "bytes": 185450,
+   "sha256": "e0cb3b81bd399200c5b0b8f02d270eae6b9c659cee1a3f5e5b03cf04c8d52fe3"
   },
   "EllesmereUIBags/EllesmereUIBags_Categories.lua": {
-   "bytes": 89256,
-   "sha256": "47b32e50531dd0b3dd44cc4518973846a6c8c4cbe1de152a2f99f1a312b996df"
+   "bytes": 91761,
+   "sha256": "e733d5cf3185f96272f96d95eb15888b245490924eee0e012a23d8232b6b531f"
   },
   "EllesmereUIBags/EllesmereUIBags_Compact.lua": {
    "bytes": 43007,
    "sha256": "a6c6c3d3d47012871fdb957515fbf8432f895f540a3aebc04b5b5013a5c3de4d"
   },
   "EllesmereUIBags/EllesmereUIBags_DB.lua": {
-   "bytes": 10760,
-   "sha256": "33cf792b0fd88ee35bfde6938aec7f2191c35210060e064c2109b3579f7b85c0"
+   "bytes": 10777,
+   "sha256": "d54d4f78470d1f8b97a48674c99ef885c1ca56cbfb6b7fc104bb2acc24a721de"
   },
   "EllesmereUIBags/EllesmereUIBags_Grid.lua": {
    "bytes": 99769,
@@ -491,20 +491,20 @@
    "sha256": "057be7392f1fdb54c7cc0a84599132dd6c02f040dacaa14f590f77a7699f5d3f"
   },
   "EllesmereUIBags/EllesmereUIBags_OfflineView.lua": {
-   "bytes": 59345,
-   "sha256": "2bd6d8505d066b44de4f605a95c2318c339d0fccecd038761f758bb87f706316"
+   "bytes": 59374,
+   "sha256": "be469c5d96964d22ddfe4943169bb055d917f4fb0baa4c4cbb77a78d9abe1fad"
   },
   "EllesmereUIBags/EllesmereUIBags_Protect.lua": {
-   "bytes": 23707,
-   "sha256": "8cc8ca35b39b6408372ab38c247455e150a8cb303ebf9262328d0b948059115d"
+   "bytes": 23996,
+   "sha256": "d69dc9cf11bae5671d3ea2d2357f46dc6c76020c7e2f7d1d3985f4fadc7a8c47"
   },
   "EllesmereUIBags/EllesmereUIBags_QuickActions.lua": {
    "bytes": 13929,
    "sha256": "267bb3bc9f45d745eb2b990f328ad3a1620535dd2df36e5c454a23ae3b36c730"
   },
   "EllesmereUIBags/EllesmereUIBags_Visibility.lua": {
-   "bytes": 119815,
-   "sha256": "22c4bf2f731086d75d058f99368ceab77cc1ab88f2258378a50f322ce2c4191d"
+   "bytes": 120533,
+   "sha256": "4ea8d1cf5b94bd78d32526ea65ca87d17830013b98d962f6b16ccf5e097790c0"
   },
   "EllesmereUIBags/Media/clean-up.png": {
    "bytes": 6216,
@@ -539,20 +539,20 @@
    "sha256": "39d195c4672d722abc00f8f59154bd2cd6af6c38152df4fd1951490847f90a03"
   },
   "EllesmereUIBlizzardSkin/Core/EUI_BlizzardSkin_WindowEngine.lua": {
-   "bytes": 137454,
-   "sha256": "d47b78212e97383ce8be04c3a304f8bcb630cfc49c257ae8d806f395b5ce1562"
+   "bytes": 137926,
+   "sha256": "902849330994f96ae6b068d1ed3bfa27fb5eb0aacb4a07feccf8fb4e67e13668"
   },
   "EllesmereUIBlizzardSkin/EllesmereUIBlizzardSkin.toc": {
    "bytes": 3339,
-   "sha256": "54004440949247056afa23f00a3d1d3ff4204986fa89f3f179860d6d645d498a"
+   "sha256": "88645f909ad327bcbc5ed012e3a0b32b9537399481ee8be5dbc6942ac6cff60e"
   },
   "EllesmereUIBlizzardSkin/Frames/EUI_BlizzardSkin_FlightMap.lua": {
    "bytes": 3293,
    "sha256": "4aef58615f2798c683dc11827913cc2e74edddee5854c444ce68ae64c5515a61"
   },
   "EllesmereUIBlizzardSkin/Frames/EUI_BlizzardSkin_ProfessionTabs.lua": {
-   "bytes": 85990,
-   "sha256": "afaa3e60d9d0468550a5da5e4f06d90be8bfbba85c1782e9ba51b177562793b7"
+   "bytes": 86348,
+   "sha256": "133bc73bf6e549ea6a8bbe6ba8d06843aa545bb5813240096c26eeba44a9e8e3"
   },
   "EllesmereUIBlizzardSkin/Frames/EUI_BlizzardSkin_ProfessionTabsDataForever.lua": {
    "bytes": 20012,
@@ -571,16 +571,16 @@
    "sha256": "130d542744b0ce86623b109ea4934f3327f3446015e6532a2423a9b0d53e96aa"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EUI_BlizzardSkin_HUD.lua": {
-   "bytes": 80326,
-   "sha256": "31cae4e0bd1f20a0fcb9410e1e39217fc84c7f9b18f1227be97edea4284dc113"
+   "bytes": 84227,
+   "sha256": "05ee4f868bcb7ca0cecee9e0d8c7fed1044894563d52a414f369acac03b94a4e"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EUI_BlizzardSkin_TooltipAnchor.lua": {
-   "bytes": 28296,
-   "sha256": "d2527f4692daa31c828185420d4664722378acdaae0609e120f82f5d270fb172"
+   "bytes": 27860,
+   "sha256": "43545b79fa4c3083fb4b806295cbeead674a09d99bb5ee6cf85021ee10b807e4"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EUI_BlizzardSkin_TooltipSkin.lua": {
-   "bytes": 138415,
-   "sha256": "2e748c3f79d92451b59269fae0383709afa4633435b951916741d9d508a43490"
+   "bytes": 138641,
+   "sha256": "611992ac5609c980ae59ad83e02d7f9149250a81750728e8271d40cc8deddb98"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EUI_BlizzardSkin_TooltipVisibility.lua": {
    "bytes": 27389,
@@ -591,12 +591,12 @@
    "sha256": "95a50d5018d20de41a6be9ed2dcd46d0c6af135464fd8a734a0795a0b51f6592"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_CharacterSheet.lua": {
-   "bytes": 249513,
-   "sha256": "25eebacf1714daf93afdb1e971b9a45109b743e29a79d175ae27e76b7fe04a62"
+   "bytes": 249904,
+   "sha256": "aa5a942f722faa21ea01135f1a8b6f3a8fc16d3156e4b7cc7a966e83aba22602"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_CharacterSheetForever.lua": {
-   "bytes": 173478,
-   "sha256": "c69655c46b279350d59f0ba95e52179578d741c831e0d469570994f31abc6d8c"
+   "bytes": 173668,
+   "sha256": "ce9b4d183bde4846e7ad97aec4986f208a933c54c5da3ff7353363471029e150"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_ChatBubbles.lua": {
    "bytes": 49363,
@@ -607,8 +607,8 @@
    "sha256": "57c03655017e29fefa4e916393ae965f398ec7f4757d8dc7202bb9a5f76adeff"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_DragonRiding.lua": {
-   "bytes": 82378,
-   "sha256": "22f1316e5909f82387bc9420aadf6141126b0c611b0d03485aef6acd269cf7e2"
+   "bytes": 83061,
+   "sha256": "a8322a64e84ec91fdb4912b72fba54d0c58b053a18ea051dcc7453df7466d404"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_FriendsForever.lua": {
    "bytes": 12010,
@@ -619,16 +619,16 @@
    "sha256": "d2a7bac686a29a9ea58d2369f60f4df8dbe9a413f81f9c6c3b63097e3d79b4c1"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_GroupFinder.lua": {
-   "bytes": 73825,
-   "sha256": "0f913e591cbc13a3ff5190ce1c84573d9b62cb0c3c55b22226d380cbdaf2e8a2"
+   "bytes": 74091,
+   "sha256": "9d78a124378990a5af881ea9dec9b1a709dfd04c4c60d710597657154db49469"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_GroupFinderForever.lua": {
-   "bytes": 24210,
-   "sha256": "2f0868b98389779787f834660ee77cdcba91224dbd68a0811f379577db7405bd"
+   "bytes": 24550,
+   "sha256": "19efe793592094c45188565c269b365f4c600c73bfffa3cf7e97b9822f830cf2"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_InspectSheet.lua": {
-   "bytes": 84479,
-   "sha256": "323e077662fe945be4d4171bc4ad70a23df3ba9e738ff8f13881d50db60e1264"
+   "bytes": 85639,
+   "sha256": "3709eb7acbc0a132319fa08aefd92117565ccec467cb84572b8c2321d1569980"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_KeyringForever.lua": {
    "bytes": 3875,
@@ -639,24 +639,24 @@
    "sha256": "d5f64799531b1fa8ed63a18e06b96fbfb2a33a3dc03faf3b71634f840fe0a6c7"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_MailAlts.lua": {
-   "bytes": 37724,
-   "sha256": "35ef564470d5822722f8bf01db465d5558f4e6cff8e16220cd29c514270c17d7"
+   "bytes": 37759,
+   "sha256": "3ace82f5f7807ca48eb304f9b7b9c15903eda3c8ffc5152f88c58531c121ae33"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_MerchantBulkBuy.lua": {
-   "bytes": 20065,
-   "sha256": "c051d37ddbeeeaccd2716dec043cb076115b1ad7c4c9bfa47cd7377c19a68c0d"
+   "bytes": 20098,
+   "sha256": "bff7d593158a220b41da2d0d8e1471d56701836c87058970542747f537ec1217"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_SocketPanel.lua": {
-   "bytes": 61299,
-   "sha256": "a4f54f4b9c567ee7ed24cf2aed47c6e5c1303be4855b4b625101a8ab3a07a62b"
+   "bytes": 62364,
+   "sha256": "c3f1f703f02b2b25a96592dda5cb7f50e0670cbe827c580af0d2baaf575b3ea7"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_StableForever.lua": {
    "bytes": 5759,
    "sha256": "e055695c20042be2f2784d964148fe9804ae2af729b3aabd8ef9248d59815323"
   },
   "EllesmereUIBlizzardSkin/Frames/Unmigrated/EllesmereUIBlizzardSkin_WindowPacks.lua": {
-   "bytes": 882414,
-   "sha256": "9981758fb144cae8b8ff7a2ce37c6db599692821415adb9a395dbf896aeb728b"
+   "bytes": 887441,
+   "sha256": "e67906872abdf544dd1cafbbbbf719d4c905ff8610279f9e24fe80a7f29076cb"
   },
   "EllesmereUIBlizzardSkin/Media/character-bg.png": {
    "bytes": 288967,
@@ -667,20 +667,20 @@
    "sha256": "921c98d9d1caa72fb26c710ae373220f150f18817f4ca22b47f44166a572436c"
   },
   "EllesmereUIChat/EUI_Chat_Init.lua": {
-   "bytes": 68768,
-   "sha256": "20c2b196b7cb8fadc964509225ead28f64aef8724943393a84865c7a586094d2"
+   "bytes": 69889,
+   "sha256": "df71f2c67a64675f800683dc2896d1d35c945d2dde47899e94520cacddd85376"
   },
   "EllesmereUIChat/EUI_Chat_Links.lua": {
-   "bytes": 17735,
-   "sha256": "b73a66094aee860bf449030fe1778ab53446b2cbc76bc2d10b09999071a6cc59"
+   "bytes": 17736,
+   "sha256": "a6f491cdb4d6cbbb7c8e78d4acf4b149e0185ba3f4499762093e59a0827992e5"
   },
   "EllesmereUIChat/EUI_Chat_LootFilter.lua": {
    "bytes": 4192,
    "sha256": "b8e4fd558778660595d5dc1b1078e9518c05c165250e6136f742de7ac6054bb4"
   },
   "EllesmereUIChat/EUI_Chat_Position.lua": {
-   "bytes": 46936,
-   "sha256": "50466c9657863928004c9737c35019471c957e69e3518f29bdedc77b2f99616a"
+   "bytes": 47073,
+   "sha256": "539d032cad77b1a15989bdc9a28337f21ccaa51446adb9057e08eed07f28517b"
   },
   "EllesmereUIChat/EUI_Chat_Sidebar.lua": {
    "bytes": 33246,
@@ -699,32 +699,32 @@
    "sha256": "c08f19a719eef53157ce037aa6b6e8c4cda02d50fa029fc4c2a6a73f03afea6a"
   },
   "EllesmereUIChat/EllesmereUIChat.lua": {
-   "bytes": 93862,
-   "sha256": "e654401792823b585e684b41a7820383b77b9a22597ad90cb0c3497174eed53b"
+   "bytes": 94916,
+   "sha256": "680b06553fcbf02591d67fb7f04e8de1530c8ed5ae5515dd1e2f9163b7b3b599"
   },
   "EllesmereUIChat/EllesmereUIChat.toc": {
    "bytes": 1470,
-   "sha256": "9bf656169878a43561027b930980dfee1d15d66f9825d5db1662086516884d2f"
+   "sha256": "0d478648c616559b4c765a3344257622507e0461643953b56ac5c46f29bdf9a2"
   },
   "EllesmereUIChat/EllesmereUIChat_Engine.lua": {
-   "bytes": 62279,
-   "sha256": "aefd87fc97dd3d4bd603cbe8bed9a4a545adaafb9aa7ad64a7eb2d3749d5a468"
+   "bytes": 67036,
+   "sha256": "650cdf347549e2e6de0f6a5dedbbe97b9936db89e434535c8c082709af5284a1"
   },
   "EllesmereUIChat/EllesmereUIChat_Forever.lua": {
    "bytes": 18329,
    "sha256": "7778066693046707e8ba08e7e6f73be605819504476059ddb805268ab2807d33"
   },
   "EllesmereUIChat/EllesmereUIChat_SessionHistory.lua": {
-   "bytes": 21074,
-   "sha256": "b745c5a9eee99d7f62ca8953ea9dde2953317de387536c863d1429667dbd16e6"
+   "bytes": 27139,
+   "sha256": "c0776405ab1738f06c76f3c7712f0f2770728d049c79ebdbf4fad9e0108a181b"
   },
   "EllesmereUIChat/EllesmereUIChat_SidebarStock.lua": {
    "bytes": 29351,
    "sha256": "b07d278655f6104f15049f05a091fa384bc6dbb67cde23570baac967b1346cea"
   },
   "EllesmereUIChat/EllesmereUIChat_Tabs.lua": {
-   "bytes": 52092,
-   "sha256": "82c17f23f6d7de1027c2dcdbae3e6d7a177cad3283e3660ec97f534a79566171"
+   "bytes": 52182,
+   "sha256": "d93e6dbbb2ed0e9c58682a9dea0a2c2a31a8199e863aa49ba557b98cb40ec987"
   },
   "EllesmereUIChat/Media/chat_communities.png": {
    "bytes": 1076,
@@ -763,176 +763,172 @@
    "sha256": "eeca6c667946b0ac19e50228cb617131182d9e5185a512933b757e7c23fa2ed5"
   },
   "EllesmereUICooldownManager/EUI_CDM_AuraIcons.lua": {
-   "bytes": 23054,
-   "sha256": "ed8b8b452b128846f4819da58d6309172f4690eaffdd5183aa89fc3af2ecc3d5"
+   "bytes": 23334,
+   "sha256": "6f3d4ba35f2126a93acb846cf86683e7c9ec716ebb3d043e0847381a6227b0a4"
   },
   "EllesmereUICooldownManager/EUI_CDM_BarGlowStackGate.lua": {
-   "bytes": 14872,
-   "sha256": "ddcad56130bc9f63ad8405eb03e30966ee496a0a13f6b12f4777eb91e1ae37be"
+   "bytes": 16712,
+   "sha256": "001a34f1fa285745dc9d5d51be0415c288e9fc8e552797da88b7f9039880faa1"
   },
   "EllesmereUICooldownManager/EUI_CDM_Bars.lua": {
-   "bytes": 91237,
-   "sha256": "7830ede76a32fcb22fb0382b73cec888a093931dd3d3fc2fd24bebb68b2d9366"
+   "bytes": 92443,
+   "sha256": "8c9bc22cb4760d2cd0451f569f2e5ffc183b1a465e0b09cf91006a9990d5147c"
   },
   "EllesmereUICooldownManager/EUI_CDM_Blizzard.lua": {
-   "bytes": 38486,
-   "sha256": "903e63311a343463af5f4c02cb8f1c69a9e5002422487398529639dbff0407bf"
+   "bytes": 38373,
+   "sha256": "639e7ccc69bf7a8bd5ce6ab94e772cb7decc3e20c488f7404f493ad490786f66"
   },
   "EllesmereUICooldownManager/EUI_CDM_BuffBarAssign.lua": {
-   "bytes": 45973,
-   "sha256": "9f3fdf2c9699af2f0269938d6ca02f28d9c1640d44fb515bc3f7c4abc890eb11"
+   "bytes": 45604,
+   "sha256": "99949df2804075d36b29e8ede82eaa6637c52dcb970a196bb9b03a493b518c6e"
   },
   "EllesmereUICooldownManager/EUI_CDM_BuffBarBuild.lua": {
-   "bytes": 16334,
-   "sha256": "207dc5a9d8203616e5814cd2c8c807103fb9116e3103a571be7f11594f0fcdac"
+   "bytes": 16628,
+   "sha256": "00a0e9ac4acb4e18f7d9840bcf85ae1efe9e2f035442a212e7a87b37fe555e90"
   },
   "EllesmereUICooldownManager/EUI_CDM_BuffBarCooldown.lua": {
-   "bytes": 39305,
-   "sha256": "2737832de4adb8ce35958a8a429737d1f4503fa9ab6acbf5be909ff7317e1802"
+   "bytes": 40570,
+   "sha256": "5ed1348d86b1c4bf3321282d138a5695f29c94accf033f67a05d52e2a9a27364"
   },
   "EllesmereUICooldownManager/EUI_CDM_BuffBarFrames.lua": {
-   "bytes": 64317,
-   "sha256": "625c774ca2de22149f5203a855ed8f76482eca4f08e4e7e4eda38a3aa1873943"
+   "bytes": 66141,
+   "sha256": "f053dffd3dd3fb2c0a536c98ee65b940752a3c56d4fa2a13320dfd12bb85c122"
   },
   "EllesmereUICooldownManager/EUI_CDM_BuffBarGroups.lua": {
-   "bytes": 54503,
-   "sha256": "189b34a8d6fde5d24f974b12d4bb97b5d15c0b28ecc00753d67f212cbc504fd1"
+   "bytes": 63462,
+   "sha256": "08da548444c76b68cf494c7adc753685990eafcc4c49d9c81d675a503dad7f58"
   },
   "EllesmereUICooldownManager/EUI_CDM_BuffBarPresets.lua": {
-   "bytes": 35899,
-   "sha256": "615f7c813c817dd5d873a079dcd90384840c56315eb5cdad769981092036afd0"
+   "bytes": 35557,
+   "sha256": "e5628f1e826f31185bba8518f7a6598bfb25c32f314a4e7acae03faed743b9c1"
   },
   "EllesmereUICooldownManager/EUI_CDM_BuffBarStore.lua": {
-   "bytes": 25936,
-   "sha256": "ff71dd5201e0683dea85d68d446918a7252c19c9a4ca49a90de2d97fea615568"
+   "bytes": 36264,
+   "sha256": "9b81fe63f9cdd9afb1b8bd157e33de25685f60b17cf8fae1c23ec4fc58d5b86d"
   },
   "EllesmereUICooldownManager/EUI_CDM_BuffBarTick.lua": {
-   "bytes": 66693,
-   "sha256": "2ea2052796e2098abd723cef90aa59552f42c795576c63b5b96dfdbc2cfe3e8c"
+   "bytes": 64501,
+   "sha256": "2241be6198d681b663eabe527b90437a1874cb6a414479e7b8333154c0ecd3d2"
   },
   "EllesmereUICooldownManager/EUI_CDM_BuffBarUnlock.lua": {
-   "bytes": 20309,
-   "sha256": "0d614b05e0f0364712b75da0a490970a3f3e515ba39cdf3b109381d7ec0baff7"
+   "bytes": 21678,
+   "sha256": "c5bb2a69e25078f230f7eca9b03bcfbfc204e3883a1abd4b0d99e08024b68515"
   },
   "EllesmereUICooldownManager/EUI_CDM_CdBuffStacks.lua": {
-   "bytes": 15151,
-   "sha256": "5f10dc08354e16cbf2147f29d7d85f45da43b625280ef69ecf62d9cb28d9d433"
+   "bytes": 14084,
+   "sha256": "51a8075faae14cc4495ee380c14e483131f00b98a6494a0b9dfb8eafb7e81c90"
   },
   "EllesmereUICooldownManager/EUI_CDM_Events.lua": {
-   "bytes": 26661,
-   "sha256": "5c8ba4c89ffe49df326ce190eec77d1704ce37fd8d17bf08be521086daa58a5a"
+   "bytes": 27293,
+   "sha256": "a173baff6327ed92cada2238e5f5eb0b4706bea17b3c1a3b9aa402db48b1dbd7"
   },
   "EllesmereUICooldownManager/EUI_CDM_FocusKick.lua": {
-   "bytes": 50936,
-   "sha256": "1e9b943ea071d3c8e58ae1b179e080bfb5a8f3cf7faa483d303ceeda8656b045"
+   "bytes": 50593,
+   "sha256": "2bb57157f2e3f4a8e4aa062fe0d50ec76a3002651713f3d8ed1687182e606ea9"
   },
   "EllesmereUICooldownManager/EUI_CDM_ForeverFireNova.lua": {
    "bytes": 5586,
    "sha256": "7497fbdc3711edf7b2b0fbdd5d3832c8bb7e2ed740bac0b6a57885ccd72c0611"
   },
   "EllesmereUICooldownManager/EUI_CDM_ForeverFrigidPower.lua": {
-   "bytes": 8588,
-   "sha256": "ba67f642f1172df7fefe3dfcedd56eb1f90f8ebfb30aba954ee6706fad0ce33e"
+   "bytes": 8629,
+   "sha256": "b525989ea9e94a3bd7095e009c670db6228120c079860996e7e82e78562afebd"
   },
   "EllesmereUICooldownManager/EUI_CDM_ForeverLinkedAura.lua": {
-   "bytes": 11793,
-   "sha256": "b9be1aed91520c88c9991abd97e8a77deb93ede87e457ec7cfd077dfcff16b6c"
+   "bytes": 12080,
+   "sha256": "5a7404b038bd201401f803a4b5a90e1e6e290dffb6965bebffcdfd7482083628"
   },
   "EllesmereUICooldownManager/EUI_CDM_ForeverSwing.lua": {
    "bytes": 2143,
    "sha256": "73be111cd9a346ba024659449e76872b2c5115fbd0607fa393fb89de2eec7057"
   },
   "EllesmereUICooldownManager/EUI_CDM_ForeverSwingSweep.lua": {
-   "bytes": 9003,
-   "sha256": "ab745e9eab996e5bf7b6f9112a44f9119e80239ba4708ffc4d10cce492e1c10e"
+   "bytes": 9017,
+   "sha256": "5ed302bc9bc38aed32c7d57d31d027bed004f4bd5596baf2e58d529d97b0e1da"
   },
   "EllesmereUICooldownManager/EUI_CDM_Glows.lua": {
-   "bytes": 51846,
-   "sha256": "0d9b05a5d7f05156346dd952b7ce7c441ab1b545daf0785a212ef8f427a15b81"
+   "bytes": 48930,
+   "sha256": "b9a59b72b920d4232b516c2dfb7e62ef7dcd2b3397217ed91b66b97e179bd398"
   },
   "EllesmereUICooldownManager/EUI_CDM_HookCustomBuffs.lua": {
-   "bytes": 57415,
-   "sha256": "20972671c52c7742dd6166058542b2bcfd465dae5e2f3fa2eadf373610dd0dab"
+   "bytes": 58613,
+   "sha256": "ed7a2c2cb17664b63e5a2bf733c142cf78b4ee0f8a4fc52cded7beb8703e3fbc"
   },
   "EllesmereUICooldownManager/EUI_CDM_HookDecorate.lua": {
-   "bytes": 102609,
-   "sha256": "84a575d49567bb1f0f63acc1ccb4a95cd4486edada7f6deab2e0e4ba05a3a551"
+   "bytes": 100721,
+   "sha256": "a5bb566d23b29566da5c573c2d697bf0a50ae2d5ccdff75917d7dac5f7e36f68"
   },
   "EllesmereUICooldownManager/EUI_CDM_HookIconStyle.lua": {
-   "bytes": 29850,
-   "sha256": "0677b91307db744f3b3998814227dfd492110d3b30b94a7e29333473255fe4e2"
+   "bytes": 29623,
+   "sha256": "ac7349b1b140522e770961a745b92ebc434d2a59c8a9150495149ba22776b95c"
   },
   "EllesmereUICooldownManager/EUI_CDM_HookIconWatch.lua": {
-   "bytes": 101971,
-   "sha256": "834d806b4ffcbb46e1b34ce52a322e0c22b2016de6c036aa1f196868c3edff8a"
+   "bytes": 101725,
+   "sha256": "c20ffd8a0335d30a940e0731a97bd42ea9d3088c0f38286a883ebe77982a8a47"
   },
   "EllesmereUICooldownManager/EUI_CDM_HookPresetCooldowns.lua": {
-   "bytes": 62676,
-   "sha256": "c4e527782c061e49280f8fbe0fa89b2274b25abc64f6a7122dd1e912174d512a"
+   "bytes": 63477,
+   "sha256": "a20237cf55523d29869740e8b158205fde057fd6a0d720bf09006af2ef659e88"
   },
   "EllesmereUICooldownManager/EUI_CDM_HookPresetFrames.lua": {
-   "bytes": 46956,
-   "sha256": "6d878a8e18720e28ac4939b76a612674d9d2728eed73d44485f3c1e4f4b4819a"
+   "bytes": 46757,
+   "sha256": "e679884c95b50270c1490e7b93dfaa5ef3905b87622bcae92d7676f685f5c0fd"
   },
   "EllesmereUICooldownManager/EUI_CDM_HookPressMirror.lua": {
-   "bytes": 30417,
-   "sha256": "906f980c2408b9e6e97f0292354a7c9c4e8690e4b87c6ed8c998cbb33c05fe62"
+   "bytes": 29128,
+   "sha256": "546bd21d5619b956ed73ebcfe8ee46041e0402f56ee5d6d2145a1299be0a53e6"
   },
   "EllesmereUICooldownManager/EUI_CDM_HookReanchor.lua": {
-   "bytes": 175017,
-   "sha256": "3ba2f338205fe705c09391b746aeca87888f1e024af451c3026870b55b66faac"
+   "bytes": 170663,
+   "sha256": "197bc2da92b381c06f706d3cec1d9a302adb3f32074329b4385d156a08cab389"
   },
   "EllesmereUICooldownManager/EUI_CDM_HookResolve.lua": {
-   "bytes": 60164,
-   "sha256": "465d0ab96195e2bce38f4edd92fb2439ea9f10c77e74e1f12de0a0a9d5a03192"
+   "bytes": 59851,
+   "sha256": "79d8b74aabf75c075f7f026eefdd4f9d97c6d3616a31d91a0f0231be8ef32319"
   },
   "EllesmereUICooldownManager/EUI_CDM_HookTrinkets.lua": {
-   "bytes": 33303,
-   "sha256": "69a510ab0c3df3fe32583bff9ffbb0a751a4c03bdca55599b8ebe1953a308949"
+   "bytes": 33461,
+   "sha256": "ad8342d585a5b653913d80fd1c9e55954fe8eccc3a32a4cc85ff8639cbc912cb"
   },
   "EllesmereUICooldownManager/EUI_CDM_HookViewers.lua": {
-   "bytes": 71697,
-   "sha256": "051bfb054ea33e9d7f21eb9de88b34df408b5cdd47865c6f0c81501d1f24d6b8"
+   "bytes": 70582,
+   "sha256": "91661dd3e2791ed17c0377599c9d0ffc47f3308cc89ea7962ac5f58498d38b46"
   },
   "EllesmereUICooldownManager/EUI_CDM_Icons.lua": {
-   "bytes": 82552,
-   "sha256": "49ff11521132693c233e9b03a6c0f3a9ae518d2bdd548b0d8542c846b4d7e083"
+   "bytes": 83229,
+   "sha256": "4d94ef83e870345fa41f316cffc94faf2607731963de82bf97efa91ccd0c7bac"
   },
   "EllesmereUICooldownManager/EUI_CDM_Lifecycle.lua": {
-   "bytes": 45352,
-   "sha256": "861ce825bca9534c4bf459350872d4e10b34a22a6ec2564297abf3e2583731fa"
-  },
-  "EllesmereUICooldownManager/EUI_CDM_OwnDrawn.lua": {
-   "bytes": 85090,
-   "sha256": "b120a57db60c26b5132e1c2bfa5366ee598a906cadc1a77ded9430d8c0e5e8e9"
+   "bytes": 45897,
+   "sha256": "cabaa2b70c8f3e6686f4f42405ea184f05fef00d97f26596a05b15ca57a80026"
   },
   "EllesmereUICooldownManager/EUI_CDM_Rebuild.lua": {
-   "bytes": 71059,
-   "sha256": "45e480c6def03a35421f64a56962c83c249f5fc89c92f846b5cbb61e57e8fc44"
+   "bytes": 71473,
+   "sha256": "30c3dbd99f2514425f69cdbf73af6ac360845e658808c663f9f0c16f25f0b59e"
   },
   "EllesmereUICooldownManager/EUI_CDM_Reconcile.lua": {
-   "bytes": 86875,
-   "sha256": "3d1ee8903ebfa8a4ba157326cb13942733ff16ed623d2668a01b51da5925ce16"
+   "bytes": 88392,
+   "sha256": "31165c8d2221d75f92e3419bce174def5b6b1443a06579fba331d31a79306ba5"
   },
   "EllesmereUICooldownManager/EUI_CDM_Rotation.lua": {
-   "bytes": 27899,
-   "sha256": "4c59c5b48194d001fd85f25e0744afc89caf88f2afdb1acca3b07d98af0c7cc7"
+   "bytes": 25628,
+   "sha256": "182d2459655fa8bb1d759d8531ae4b1088165cb12ca56ff6ac54806e2ad66e72"
   },
   "EllesmereUICooldownManager/EUI_CDM_Spec.lua": {
-   "bytes": 15562,
-   "sha256": "062cda433914592f4027f14c9a1db5da030e77e990ce4708fe9de9047e18a549"
+   "bytes": 15303,
+   "sha256": "1d80b0432fc5f52c66c9c53f940399df2a908754c93322b68d8ff671de3abbc9"
   },
   "EllesmereUICooldownManager/EUI_CDM_StackGlowTwin.lua": {
-   "bytes": 24968,
-   "sha256": "a07f1d737c8fe67c1437bdbbb0230bd30970c9d73ef965defca1d6b75efb9eda"
+   "bytes": 24613,
+   "sha256": "47cfc581e77d74fcf91c250671121de279059731949c9ed3bd6fd990ee162755"
   },
   "EllesmereUICooldownManager/EUI_CDM_Store.lua": {
-   "bytes": 61877,
-   "sha256": "13823b1fc0c445636a8cc1f015778e2fca58a0a2cbc37ae22fee2519d2617794"
+   "bytes": 64793,
+   "sha256": "d9a0d7c11642f7c250a9129669576d11114cf6162d9d58a4f14eff2cf240efdd"
   },
   "EllesmereUICooldownManager/EUI_CDM_TotemSlots.lua": {
-   "bytes": 13990,
-   "sha256": "e0c4d884ccab0023b769e0912c3a3bef5469a7d7c88a41dff96a430002e72d75"
+   "bytes": 12572,
+   "sha256": "3bb3b44f257556680e1450920fdd900ad11babb8b13ef02f87aa7e37faa81488"
   },
   "EllesmereUICooldownManager/EllesmereUICdmBarGlowConditions.lua": {
    "bytes": 6520,
@@ -943,20 +939,20 @@
    "sha256": "dc4aa29713679119e85a9f2d041f4f9d0d6266b0f6a047354ebb04ef264feba2"
   },
   "EllesmereUICooldownManager/EllesmereUICdmBarGlows.lua": {
-   "bytes": 59438,
-   "sha256": "f914fbd34b6f9eb7bbe40da47ffcbb649b9e0234ce43f510add45bd80a61a5f0"
+   "bytes": 62508,
+   "sha256": "197f9f23f6e45fbc641e80d2e2e750c54a6a4ddc031b06bdabad6d61a5262c2b"
   },
   "EllesmereUICooldownManager/EllesmereUICdmBuffBars.lua": {
-   "bytes": 18561,
-   "sha256": "d38aa6b8d22588f9871806785a25aea4adfe3dfcfae7fe7bc75268697dda688a"
+   "bytes": 18621,
+   "sha256": "43bc2f82ebd9838c4fb9f725eaa2ff15dd9d72f91ff0984a11872c47c8c2d273"
   },
   "EllesmereUICooldownManager/EllesmereUICdmFakeActive.lua": {
-   "bytes": 102056,
-   "sha256": "1fe85f477465d932375971ae3a2e405e5e46b78bbb11d16526b4a7111936b1ae"
+   "bytes": 101286,
+   "sha256": "f08963165f0f18914473d11aacd85f9c7f208fa4cd9a98ec76f28e7be7989a6d"
   },
   "EllesmereUICooldownManager/EllesmereUICdmHooks.lua": {
-   "bytes": 32967,
-   "sha256": "4682977e5f5721a4cccb804cfef45936cd2276857ef4b202809edd51226ce3ca"
+   "bytes": 33897,
+   "sha256": "54f583aaec1156bbb937520aea7c111b10b159dda478872dbd4f828c84354f52"
   },
   "EllesmereUICooldownManager/EllesmereUICdmKeybindStyle.lua": {
    "bytes": 5883,
@@ -971,44 +967,44 @@
    "sha256": "c5c305232a1f2ea0c9d2feeefbe5687f43d9cf2c9bc6be2261ee815cc453fb9f"
   },
   "EllesmereUICooldownManager/EllesmereUICdmSpellPicker.lua": {
-   "bytes": 129396,
-   "sha256": "7aa1f433032ba34835ee5146b72f9a2fb2b09749b16fd4d9882a39df38571c0c"
+   "bytes": 132751,
+   "sha256": "1dcd70465b5e301769da1749d2a3ddcdbbb2abe8649b4be864219fbecc32c17a"
   },
   "EllesmereUICooldownManager/EllesmereUICdmStanceBar.lua": {
    "bytes": 6155,
    "sha256": "3deeb2fbbfdda5e78c993b6784a49f1c185242372b024b17149b6698e315886c"
   },
   "EllesmereUICooldownManager/EllesmereUICdmTalentConditions.lua": {
-   "bytes": 11475,
-   "sha256": "04cc20bba6807551da70445d34f743fdf847fbab006fcb2753353bb796fb5f6f"
+   "bytes": 11745,
+   "sha256": "e97a9af064c57acae945ce6879c2c059fcff5edcc0e190f43777dc03ea23e92f"
   },
   "EllesmereUICooldownManager/EllesmereUICdmTbbDecimals.lua": {
-   "bytes": 87911,
-   "sha256": "c9462145fd7ff3d18171ee20a2889724b3639e45b4973f54ddd077c23512e9db"
+   "bytes": 91037,
+   "sha256": "ae2ec3787cdee66f438a11af6c4a01cacaa58d090517c6aa40d46f55b9ade075"
   },
   "EllesmereUICooldownManager/EllesmereUICooldownManager.lua": {
-   "bytes": 46803,
-   "sha256": "fa6a1cf173fc9a6cd64f58716ae3103d82900b7076221ba5e3087d2f9773cc89"
+   "bytes": 42542,
+   "sha256": "b3f707aec63c4bb4024b4f6d27e436e1f13aee807fdc45b3f743b6f752c65e01"
   },
   "EllesmereUICooldownManager/EllesmereUICooldownManager.toc": {
-   "bytes": 1942,
-   "sha256": "5db6e96093c17aad7f56feb31f11c6b4de4015ff4ffd3efee6c51c4ea203d7e1"
+   "bytes": 1921,
+   "sha256": "ae90a3610909b85a60e80e3134257ecf8a92d7e741e137cce40432fb8862bd1d"
   },
   "EllesmereUIDamageMeters/EUI_DamageMeters_Appearance.lua": {
-   "bytes": 21501,
-   "sha256": "00caf5a0fe8da411093adf0899aa66ab67f080f3c125164949ecb1b8c6e45d72"
+   "bytes": 23384,
+   "sha256": "2195130efdc6f9a636eabb45bdd338f5ebc427f882e5e6f9271fa5df7cb23d62"
   },
   "EllesmereUIDamageMeters/EUI_DamageMeters_Apply.lua": {
-   "bytes": 15769,
-   "sha256": "94db8317974cf42d2cb872096d121413860eb71c7b45309342009dc111c0c87c"
+   "bytes": 15837,
+   "sha256": "fb64332de6ad75f85aab6f7029b684e3daf73c8ab8ab20224fa263c162d6d182"
   },
   "EllesmereUIDamageMeters/EUI_DamageMeters_Format.lua": {
-   "bytes": 34287,
-   "sha256": "6fb9a8e1df5bafcd46d13c23e2482b34a8f5ed818d9b872a5176a42b34a963b5"
+   "bytes": 34613,
+   "sha256": "a1a3c6f3f00da1df954c48fb6ba39bbd5a45ff9cf5f6b0a0c6195b2bbcedd320"
   },
   "EllesmereUIDamageMeters/EUI_DamageMeters_Lifecycle.lua": {
-   "bytes": 27459,
-   "sha256": "8ca52c2e6426149931c60a4c477b54b2f8011ccd80a82a281d9bf9ac5128c33c"
+   "bytes": 27728,
+   "sha256": "8725450fa5041e8a73ab720bb217ae645d651a6e572e0611e9b3a1e369d36528"
   },
   "EllesmereUIDamageMeters/EUI_DamageMeters_Preview.lua": {
    "bytes": 6213,
@@ -1023,40 +1019,40 @@
    "sha256": "85c6c6c6ad4af240850b93151389b25db568e9a5b9a3f1fefcfc0777072983be"
   },
   "EllesmereUIDamageMeters/EUI_DamageMeters_State.lua": {
-   "bytes": 34149,
-   "sha256": "a10bbdc2bc67dfbc209d394f4091106f8daeeb15e51c67abb1998a5187a4cc9d"
+   "bytes": 35199,
+   "sha256": "f068f59a80cc157218fb4100f2fa689520bad23b44aa829f24ea4de2e1a7f2f5"
   },
   "EllesmereUIDamageMeters/EUI_DamageMeters_Style.lua": {
    "bytes": 39713,
    "sha256": "be6b2ddee4a045158ba3ad43bef38c946e6072b8d86ca8979bd6a595c4a99209"
   },
   "EllesmereUIDamageMeters/EUI_DamageMeters_Timer.lua": {
-   "bytes": 21180,
-   "sha256": "e84bd15fadaccde44b710aa894be9447684781a388596416d622c7e65551a6ba"
+   "bytes": 23097,
+   "sha256": "00f229fb5d8140d76b665f3fb2aa31ebcc5958a76da64dc28414f66ef19a5f8f"
   },
   "EllesmereUIDamageMeters/EUI_DamageMeters_Tooltip.lua": {
-   "bytes": 44827,
-   "sha256": "f45d61d0a14c08903aa6907f0f29bcfa3befcfc2bc9958a47e2079c6820f04b8"
+   "bytes": 44178,
+   "sha256": "cb4832dfd21d4538216cf2ef59ae3433bfb9b474bbd5bf5d4e740993b840d5e1"
   },
   "EllesmereUIDamageMeters/EUI_DamageMeters_Window.lua": {
-   "bytes": 178096,
-   "sha256": "7dd9ff39be33171df22cb0108a0bfcef6eecbfa762f567956c1d6dac7af49ff2"
+   "bytes": 178203,
+   "sha256": "7bcc1be377fc794d553cc9dee61aafdc5924242f989efa6d905f85cc91f2e212"
   },
   "EllesmereUIDamageMeters/EllesmereUIDamageMeters.lua": {
-   "bytes": 14457,
-   "sha256": "3b7f2ec6ae7f242863fc1d12fde99a2f1f8186872ed9496a9201593363024de0"
+   "bytes": 14632,
+   "sha256": "4ed8053450bb70f0ab0cbc2f5d4f0d4c618dece5527038433cf85f0580883b1b"
   },
   "EllesmereUIDamageMeters/EllesmereUIDamageMeters.toc": {
    "bytes": 929,
-   "sha256": "c79a03d4cec1f6c1c899b76d5e3cffab2a2b2adf02769283e6264d743338e726"
+   "sha256": "8f22f5ed2804a72ba86513434901578431749bcdb87de2b415764e944e3fdd90"
   },
   "EllesmereUIDamageMeters/EllesmereUIDamageMeters_ForeverThreat.lua": {
    "bytes": 3409,
    "sha256": "2ceb03cb58e85027bb69d43cdd79aee6bd73b505fcb48f6623b995bf5897d83e"
   },
   "EllesmereUIDamageMeters/EllesmereUIDamageMeters_SpellHistory.lua": {
-   "bytes": 67866,
-   "sha256": "8be5dba96e11ca8eab2b7a91620a465ebf8fb50c2bb33f19a4329484caab997d"
+   "bytes": 69636,
+   "sha256": "03b1e66c822b24cb14db4a8f661c8f17bc3092bf676bd7f2e13def2fa1910bfb"
   },
   "EllesmereUIDamageMeters/Media/dm_close.png": {
    "bytes": 1825,
@@ -1139,108 +1135,108 @@
    "sha256": "4246fbfed374a9688c702153d7f4a841a0578b38d588a64a8762cea79c62514d"
   },
   "EllesmereUIDataBars/Blocks/Audio.lua": {
-   "bytes": 12028,
-   "sha256": "9d4bdd273e5ac897f0678eaea1c79cd380ce57bebd737130e298da6182864d02"
+   "bytes": 12628,
+   "sha256": "725199453635ed071317b679b0f26540f9bd4dd7bd8bb968aed54c1df3101204"
   },
   "EllesmereUIDataBars/Blocks/Bags.lua": {
-   "bytes": 8703,
-   "sha256": "a4bf2aec33bad00f89a8d268482c51936a1de8dadb104048e4ac89c3ea26f37b"
+   "bytes": 8761,
+   "sha256": "6a167b64ae11f3f572c65b28af50256eb0e09949520c312379d62a25ea2deda8"
   },
   "EllesmereUIDataBars/Blocks/Clock.lua": {
-   "bytes": 16472,
-   "sha256": "586e1952816f7bd2e7520de3b3c74ee0a8bfa53adb7ef6b19471c73ec801a8e8"
+   "bytes": 16612,
+   "sha256": "df3c3cdcb9466584adf55214e5d19177ed97ade168a19e99b4f122cca5813ec4"
   },
   "EllesmereUIDataBars/Blocks/Crests.lua": {
-   "bytes": 14106,
-   "sha256": "b4eb97a1f4578b74df5dc3b88a9553366f65f843855d13fce343b29e5d8ec2ec"
+   "bytes": 14164,
+   "sha256": "fcd5678d14967032386ab0e259d1b4793a4e3c612c98bc5f1d1cd1701a3b9cd3"
   },
   "EllesmereUIDataBars/Blocks/Currency.lua": {
-   "bytes": 10991,
-   "sha256": "525e60155d79a57d94e43b71b9e50196978dbeab67ebe27582414187c781c666"
+   "bytes": 11260,
+   "sha256": "032e544b1916ed9ee26985c94e81e3ed066dfb444ef217ea8ebd3f1ecfba812a"
   },
   "EllesmereUIDataBars/Blocks/DualSpec.lua": {
-   "bytes": 15495,
-   "sha256": "b20cfde75060974f82cdbed969cbab0bb33f76fc7bf9bbdb2f7df625459c2d56"
+   "bytes": 15553,
+   "sha256": "6844135a26e98985595a5f0d97f85bff2d9e387edd6944e7018f2f5c69a10c58"
   },
   "EllesmereUIDataBars/Blocks/Gold.lua": {
-   "bytes": 25566,
-   "sha256": "b4387ac859bf7128f13e598c35dfb74a85112378b94fc474bbae8fe1ce164d09"
+   "bytes": 26195,
+   "sha256": "269f64f8e30f0add6744c7bd741622cf8f20b4fc9698bb805ecb751d18c3d957"
   },
   "EllesmereUIDataBars/Blocks/GreatVault.lua": {
-   "bytes": 18933,
-   "sha256": "751644b358e979e5102a72bf5ee5d5da93593f30901f193ab3424243a9c7abf2"
+   "bytes": 18991,
+   "sha256": "4cbb4fe8e6433e843ed7388e976341052f282ceadeb66550b0f9d12e15dee54b"
   },
   "EllesmereUIDataBars/Blocks/ItemLevel.lua": {
-   "bytes": 12462,
-   "sha256": "0c973773af8f67d2b0f13037d4a77bbbccd34e974c246f7b03522f65f42f29b7"
+   "bytes": 12520,
+   "sha256": "1026895c8e94b8793f85ac94485ef0f5cf2e20d22cea3feceb9427d1e2445a60"
   },
   "EllesmereUIDataBars/Blocks/LDB.lua": {
-   "bytes": 17246,
-   "sha256": "38544ac994b24f8cfddfb9a97ae0338985eba2bb2fdfd3b8a86ed4e0fb2f0c6a"
+   "bytes": 17540,
+   "sha256": "915813f728c52d79a1acb951588c7aee68d126932b2bac367e5f60a6f037f7d6"
   },
   "EllesmereUIDataBars/Blocks/Location.lua": {
-   "bytes": 19451,
-   "sha256": "c70dc7a2da4ba6f1f3775bd1e586d23a99d793ce708684a66bd7abc7d690d17c"
+   "bytes": 19571,
+   "sha256": "b69e9ba514fbbec1bc58b05ca32c11ea771587cb003103b7cf5dfdf4bff1c42c"
   },
   "EllesmereUIDataBars/Blocks/LootMethod.lua": {
-   "bytes": 12392,
-   "sha256": "d16b6070fa7f29d45a7c7afe8a276d73cc9a3efb993f12b0d6bd19cba4e30a76"
+   "bytes": 12450,
+   "sha256": "8604cc7a4fdf809fd7638ae5fe2e8a17479dc6c2f8332114b491f2ab75683d07"
   },
   "EllesmereUIDataBars/Blocks/MicroMenu.lua": {
-   "bytes": 65070,
-   "sha256": "3daaa4f342b2819cc9546cf41fb316f6b74508acbb428651125b8cd917dd7e51"
+   "bytes": 67041,
+   "sha256": "8e079122470edb7760a07bf15856d93bdccca5962aebbfd768ea7a93abf819a8"
   },
   "EllesmereUIDataBars/Blocks/MythicSummary.lua": {
-   "bytes": 8443,
-   "sha256": "44e41d4d9cfb3735f34ff2a037d8713a677bf17044fb3816712b36579463e9fd"
+   "bytes": 8530,
+   "sha256": "c9e706b305734156c041f76ce0dc9294233b579de56117ef891e802a9e44fb77"
   },
   "EllesmereUIDataBars/Blocks/Profession.lua": {
-   "bytes": 17396,
-   "sha256": "4089eba073285b5490ddec5b05324c7ad798b13ba2fb5db88a2f72f57121b8a3"
+   "bytes": 17454,
+   "sha256": "745ead725f1d8c6f4d960e8a23d0b5e73b527df1ad4ee1ccb9ac0496ad1ce447"
   },
   "EllesmereUIDataBars/Blocks/Role.lua": {
-   "bytes": 10220,
-   "sha256": "f5a4ac20a5b1a3a22bd8c1af38e811e35b5fbeda0fb16077f4a034754bee33f0"
+   "bytes": 10278,
+   "sha256": "e0e69ae8099879961ff3cd8d75d51984ae875b511ee8c28cb04d024ce9097844"
   },
   "EllesmereUIDataBars/Blocks/Shared.lua": {
-   "bytes": 26084,
-   "sha256": "4384102170cb25d2000ffc224b4d916a2ba24a520a232f9864fbb235c9b7d957"
+   "bytes": 27186,
+   "sha256": "5cbbe0fa1beb1bcb6f39fb3bdcbfda03e74bd7e0d6c2cb3f138c17d6eb043613"
   },
   "EllesmereUIDataBars/Blocks/Spacer.lua": {
-   "bytes": 857,
-   "sha256": "2fa4a34399a499c332969512ebc25922d4d8997036101ac51927060e737b3f38"
+   "bytes": 915,
+   "sha256": "ff3891cf8216f283e17b047d08c0bbee8bfc50d71aaca3a666a1351a211fb5aa"
   },
   "EllesmereUIDataBars/Blocks/Spec.lua": {
-   "bytes": 36878,
-   "sha256": "9f2b1d606c483f2d2fea6abc6f82e206ea4838d762148bc2fe62aab34360db35"
+   "bytes": 36920,
+   "sha256": "ff4f1e6328a3d50f3eda16ded680f572a74295c498171a659bb4b476f894e23d"
   },
   "EllesmereUIDataBars/Blocks/Stats.lua": {
-   "bytes": 29348,
-   "sha256": "877720eb6b9594d83b47597940a062767816dec2b50f51efedd6f7cae1329caa"
+   "bytes": 29758,
+   "sha256": "851f5ac2c14dcad364a12a70b4f8c617baa8ea5f2c1cf496944033ee357d6805"
   },
   "EllesmereUIDataBars/Blocks/Supplies.lua": {
-   "bytes": 18968,
-   "sha256": "ec411687541656dc8d1725d0f506943ad5950b738f2e24c2cc9dd19397f8f405"
+   "bytes": 19058,
+   "sha256": "55473f4833fe92c427d0c0b198a606c00db4b02161369dbbcff0a7d8ff2cf3cc"
   },
   "EllesmereUIDataBars/Blocks/TimePlayed.lua": {
-   "bytes": 14171,
-   "sha256": "724ead650771553f1e28dc14bc1f70c60b4b2cf3fa9fc57628904006b16b95d0"
+   "bytes": 14266,
+   "sha256": "c7ebac2d9daec8c9e5f23f22481f6b428045fc49ee76679d60e12c12d891af72"
   },
   "EllesmereUIDataBars/Blocks/Travel.lua": {
-   "bytes": 48473,
-   "sha256": "6c0d41016d573d015814d806e4b5e2a8fcac997d2d8b471e2734af9eac8474a1"
+   "bytes": 48736,
+   "sha256": "be0141674afa00513633ac1dee348548df94d87208d403d0ea4de5d3932f454d"
   },
   "EllesmereUIDataBars/Blocks/XPRep.lua": {
-   "bytes": 21135,
-   "sha256": "4c6fb76d4708bc0c154e0938dab7475276327143f4510077528df48631e55a8a"
+   "bytes": 22163,
+   "sha256": "d270df655764c8cc16151b09d8a91996dd63c3e718242158f895b164f1e8cf80"
   },
   "EllesmereUIDataBars/EllesmereUIDataBars.lua": {
-   "bytes": 153594,
-   "sha256": "1661f0075f1a4975befc778d5912a11e1bae06cf737934b3cc29117c59cd3dca"
+   "bytes": 166693,
+   "sha256": "6a8910b1e789408db718b9f0dcf5ed13a44a9e250dbb3debf20e929658c41dbb"
   },
   "EllesmereUIDataBars/EllesmereUIDataBars.toc": {
    "bytes": 936,
-   "sha256": "393d93b7a5c8ee5f5a0bca26e7c3490f54224d2fb46552a962c0fd1cf27e954a"
+   "sha256": "d0a27c549b3464d54f6374de78552f12abdd67186286e4cc207ce77788547c99"
   },
   "EllesmereUIDataBars/media/audio.png": {
    "bytes": 4378,
@@ -1479,8 +1475,8 @@
    "sha256": "3508c5b084dbecdbd171aead12f43eec699dc7216e4b27f29d0cf95c92c45c14"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials.lua": {
-   "bytes": 11285,
-   "sha256": "0e0e3d2321637558c99b19ec2ca754eeaacc5b0e78b87e1e979563317f7844a4"
+   "bytes": 11370,
+   "sha256": "e0e023490b7c1612ed6e6652acb826c749d574968532ae217556dfadc8f903e7"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_ActiveForm.lua": {
    "bytes": 11139,
@@ -1495,36 +1491,36 @@
    "sha256": "9bcf6e69588804189d89e674c77ac97e2c27393cd3db4bbdca5c054cb9bfffd5"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_BiomeGear.lua": {
-   "bytes": 13953,
-   "sha256": "9fc535b25fb3b6f88ed86189ab2548c7220a492b257d49ec40b7136c51d425c9"
+   "bytes": 14073,
+   "sha256": "a187091576833d7487afd8157a76d548912d2185bd9a53b6b7e0b5a0edc54d87"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_Camelot.toc": {
    "bytes": 3333,
-   "sha256": "99552e9974329fdf3639cbb4ae050a0bc173539906deb9a2cdf82b6a06b85009"
+   "sha256": "0d1d4c16ca669d361242009df389871c393f8a534bce62c61d4dbe7e99575649"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_ClassicSpellbook.lua": {
-   "bytes": 25064,
-   "sha256": "3ddf7f521b93e6c66a643765b467dc69f8cf1b246b35ae286519d4be4c984142"
+   "bytes": 25112,
+   "sha256": "d5716b3ed9d8a03de9abe5f98ed2173ddcfc2001eec3e4d4db09b658aa38150d"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_ClassicTalents.lua": {
    "bytes": 22851,
    "sha256": "cfa8b929e6e53ba3529decb2e0c791b0ee43b62965a4c1605f3c6c73942aa629"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_Fishing.lua": {
-   "bytes": 32160,
-   "sha256": "e25f05fb93c466396f5f296e9ba68d51782caf313c746f5df47a28713b06ab1d"
+   "bytes": 33047,
+   "sha256": "74be96beacaf638b6adb22240e534654b8c02bd610201c5d7cce0c8259f26186"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_FishingGear.lua": {
-   "bytes": 9465,
-   "sha256": "00949feffed45430d353c375d54bf05d6c2b4dbe75e77ab816d9511ff0561207"
+   "bytes": 12651,
+   "sha256": "f67404734e164b93f74f82659c67c7314686d87c74f5d55499c05b68a1bedf43"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_FishingSupplies.lua": {
    "bytes": 769,
    "sha256": "372bb08b428170ab626beb18268eb8e38539e8373f939e64d7d368b1fdf6c956"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_FlightTimer.lua": {
-   "bytes": 38908,
-   "sha256": "d3b26ecead72798acc4a2ace63878c2c6e5a4ca5fae15a6213df33922a1bbf37"
+   "bytes": 39228,
+   "sha256": "5ca195b9754fe6778a2ec4398a4c869a8ee9819b5e839a23c9d1b4bcbd2988ab"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_FlightTimerData.lua": {
    "bytes": 6558,
@@ -1535,20 +1531,20 @@
    "sha256": "6f7f0b0c8bd569d516f27a26f35bfa90aab453bc8aa1c5715ba5662963c38f12"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_InGameNavigation.lua": {
-   "bytes": 15626,
-   "sha256": "27647b7e17631c59b80d445e41f8e6fa7d9482ce0f113168a4169fa584afbc39"
+   "bytes": 16047,
+   "sha256": "d0256a83adc231f81376c3469f51b27530f3d2d4612a92dbe6befbcba7122e2d"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_JunkItems.lua": {
-   "bytes": 35524,
-   "sha256": "32a4dcf65277f7aecabc5db882df9a2dba6da4307ae469cde258584e51cb718d"
+   "bytes": 35843,
+   "sha256": "7728d3a9e38524c9eaa742c85a4347be91db14d078f13574c1cb0e669818ce6d"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_LFGLanguages.lua": {
    "bytes": 3695,
    "sha256": "886770857aee4522212d03e7d0da3bae9417831f019778f96db8359a4396d1aa"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_LFGZones.lua": {
-   "bytes": 5108,
-   "sha256": "01df98e416902edb1db4576b92a424eabd42f6fe49a424ef7c1ff3654b6d9b59"
+   "bytes": 5575,
+   "sha256": "46a13108fac61c342271d0f5c66e111095a671f3541a5159e6d80792d2640a6d"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_LootFeed.lua": {
    "bytes": 61655,
@@ -1591,16 +1587,16 @@
    "sha256": "6265cd3b227fb6f2047e6cc0783d0f05eb104b84eebc8d889da5d67010f0bdc3"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_Restock.lua": {
-   "bytes": 13775,
-   "sha256": "3338a4e3daeb76146284c59a8f13f01d46756279ed852891f84885251288fd43"
+   "bytes": 13924,
+   "sha256": "b596f48592e4735637f45b4728e5e770a6ecf2dd6b55477a5e1ee2358144bedd"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_SimplifiedStats.lua": {
    "bytes": 17186,
    "sha256": "dc0470916f65ddcaa9655f3418be93e096a08d32435257fdd790402d15343190"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_SyncActionBars.lua": {
-   "bytes": 9899,
-   "sha256": "c6dc03c9b2248267a9647df7dc87bf2d907603a59248578845597e37004ca4d8"
+   "bytes": 10036,
+   "sha256": "08c09f7420074d846408a4bca9c9bf1a34e854997ffe7b6c80df4b2b04c0595a"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_ThreatData.lua": {
    "bytes": 7799,
@@ -1611,8 +1607,8 @@
    "sha256": "f9f3eb9f2c7c80a0727133041be288820a54388b81cc1c5907038c66e23fb24f"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_ThreatMeter.lua": {
-   "bytes": 71085,
-   "sha256": "a545bd90cf14f293b8c7bc684c5174805730ddcde80fb805101382d20fcc9947"
+   "bytes": 71242,
+   "sha256": "cb7d3efb3f5df61928f9056b65a48bbb4866d3e7811b961ff1c49b2f9aef68e4"
   },
   "EllesmereUIForeverEssentials/EllesmereUIForeverEssentials_Uprank.lua": {
    "bytes": 11583,
@@ -1647,20 +1643,20 @@
    "sha256": "d5a4bd1e6d58ffadeb527aa614186b367fe745c652f4ae7e0c3c105903095dcd"
   },
   "EllesmereUIFriends/EllesmereUIFriends.lua": {
-   "bytes": 134171,
-   "sha256": "8f8ebe8bb1df50041240dce2aa4c12552cb847508f46a603cfb9ae12419643c8"
+   "bytes": 134924,
+   "sha256": "486e31cb4662798eab344c1518ff7215fdbf30f8f64ee01c59ccba3e8f57a826"
   },
   "EllesmereUIFriends/EllesmereUIFriends.toc": {
    "bytes": 1011,
-   "sha256": "3c812f1e15ddfe5ebffd9bc74665b8c9dc33991f803e2474e3d97f72cefce729"
+   "sha256": "d35b2f1ac6ff49ebc5af2a41ca6d76cff3e37fb5cf75b30196b601a015e49eb5"
   },
   "EllesmereUIGroupFinder/EUI_GroupFinder_ApplicantList.lua": {
-   "bytes": 67841,
-   "sha256": "ebe404bcb93089b663c3dd324a7a8ea8cf9fc8f69de5d6ed87770ebb57d756ee"
+   "bytes": 68005,
+   "sha256": "8df640b80eb66258327a4750362449999f679a395196850000899fb3d8d0609a"
   },
   "EllesmereUIGroupFinder/EUI_GroupFinder_Applications.lua": {
-   "bytes": 16421,
-   "sha256": "c9bd0f77b1c20d713722bb7674dcf72cf4ad1cbe4fec6e424091d9c587221290"
+   "bytes": 16504,
+   "sha256": "46aea80ee6e5c1789840262daf746a2e653e2e4706f6ee1f204f4cbe67d02003"
   },
   "EllesmereUIGroupFinder/EUI_GroupFinder_Expressions.lua": {
    "bytes": 35580,
@@ -1671,28 +1667,28 @@
    "sha256": "48efce492197df56595818244bb8d1c3e73bd694888ba0566d050cfabbb78d8d"
   },
   "EllesmereUIGroupFinder/EUI_GroupFinder_Forever.lua": {
-   "bytes": 148145,
-   "sha256": "f3ae48e54e2f1caa9562f6b15ac513e8ba6bafffb775acb6efbe21402f591c76"
+   "bytes": 148593,
+   "sha256": "e2067f4b4cbb5209859184632d62c942278f105e73f23731f44a19cb092f428d"
   },
   "EllesmereUIGroupFinder/EUI_GroupFinder_Regions.lua": {
    "bytes": 8615,
    "sha256": "f11c7820a789f1275a430185b1f34552c13791aaf50ef5f1b8cbc317ed6c469f"
   },
   "EllesmereUIGroupFinder/EUI_GroupFinder_ResultsList.lua": {
-   "bytes": 95394,
-   "sha256": "9aedcb99b11bee809a64ffa35ba2f7a7517cae868f961463b4857f56b3a4fc45"
+   "bytes": 96303,
+   "sha256": "ab909e741199b6b6f7754dcc487c417a8b4c761c484a12d3d7cff8c5c92069fd"
   },
   "EllesmereUIGroupFinder/EUI_GroupFinder_Search.lua": {
-   "bytes": 170039,
-   "sha256": "4d8f60772e1069bc11336f8687b96e2bd5713c440d68c79ea868779e0942df07"
+   "bytes": 174454,
+   "sha256": "e407ae684c7dba9e6e3dca26fb2da93dcba142a622f2487fbfb39547e4986b56"
   },
   "EllesmereUIGroupFinder/EllesmereUIGroupFinder.lua": {
-   "bytes": 9229,
-   "sha256": "5ffdd7ee55681d50eda3b741f41a0f438743697c428a9ede1f37effb892459b5"
+   "bytes": 9343,
+   "sha256": "06e3d2b9dac0fd562e970c0c16aab86dc966565c0b2cee290ac871455a80b551"
   },
   "EllesmereUIGroupFinder/EllesmereUIGroupFinder.toc": {
    "bytes": 964,
-   "sha256": "65889b2a4347cb9f37cb06cc3b8a5dd05416788377cbf8341c8b275f2a69b388"
+   "sha256": "af97fd1c66e0c93a348d273cd1a7585e01ca16b72c36701094ba334d00a7a817"
   },
   "EllesmereUIGroupFinder/media/flags/br.png": {
    "bytes": 4251,
@@ -1784,27 +1780,27 @@
   },
   "EllesmereUILocales/EllesmereUILocales.toc": {
    "bytes": 3197,
-   "sha256": "7a207410136dce5d3e40033217c2adcc00984f23c4febda26a2b1715282d49fc"
+   "sha256": "3ef2ed31274e6273df05857f69f20c61ec60984323627d72009511735375091c"
   },
   "EllesmereUILocales/_keys.txt": {
-   "bytes": 88029,
-   "sha256": "7c246d5bd0c68e5165f6a210ddc35c2094f3a5195a4cea36b1c58a4bf55719c7"
+   "bytes": 88909,
+   "sha256": "27178bca9cc3cc64c9bb125cf37573c899abee692f6585cf9061aa92d71cfbe8"
   },
   "EllesmereUILocales/deDE.lua": {
-   "bytes": 1016154,
-   "sha256": "0ae8a7540c9a23d7b095f525833a361b38321c0b3e60f0a2862dc54350c01bf7"
+   "bytes": 1017931,
+   "sha256": "9677fde4b3c869996f52abf8ea1b607566882ab227daf0de10841cf60a6c220f"
   },
   "EllesmereUILocales/deDE_GameNames.lua": {
    "bytes": 2197,
    "sha256": "02d5dde076fdcf608e411b3f477ee21a1a24fcc0bf34587c653a8034bec3cd8e"
   },
   "EllesmereUILocales/deDE_SLC.lua": {
-   "bytes": 136209,
-   "sha256": "521250d3fa43b27866ff711cf46cd647692541a5e8bfdea1d41a6e4affbaa7f3"
+   "bytes": 136168,
+   "sha256": "2ad84d45e8d70f38e8ae9010be033946c1b86a97d3ed21c27136b56543994334"
   },
   "EllesmereUILocales/esES.lua": {
-   "bytes": 1552072,
-   "sha256": "9d7b24577f2364cc50d3b0f5390cdca444e601fabe6c37f666812902159570d5"
+   "bytes": 1613582,
+   "sha256": "c6f6e0e8d3908857e350f12720de82a70e55f94635953da929da68d9e2a43a2c"
   },
   "EllesmereUILocales/esES_GameNames.lua": {
    "bytes": 2264,
@@ -1827,8 +1823,8 @@
    "sha256": "1326d1885f3cfe8236aecc97db702f18b4127c2de318830e9f04f1c011ff59b3"
   },
   "EllesmereUILocales/frFR.lua": {
-   "bytes": 660798,
-   "sha256": "0d6c7c9f2f9f0e312a98d3f1c559c8bb04c0634b325da95757cc483386335e26"
+   "bytes": 664503,
+   "sha256": "a6a2f25d7d5a0be444e55aae815a9bd1be953ad556db3f6ee877ad8d2b86738c"
   },
   "EllesmereUILocales/frFR_GameNames.lua": {
    "bytes": 2090,
@@ -1839,16 +1835,16 @@
    "sha256": "dd08d8122a32a3cbbc0573b68dab54fb37c6984b0ea6b6f6a97400c14d273500"
   },
   "EllesmereUILocales/itIT.lua": {
-   "bytes": 1398354,
-   "sha256": "7347c7e9b0156abb72074f024ae86be0e49a561657ebd871c66d1e6ea2927661"
+   "bytes": 1401618,
+   "sha256": "384880b121f2f85ae011446bac653eaa54b0a69bc9dcd12bf714e19afb5c84d5"
   },
   "EllesmereUILocales/itIT_SLC.lua": {
    "bytes": 132548,
    "sha256": "1677cecae646b6c3b9dac641195a13699dc5c812254847f27a1885145b4e3fcc"
   },
   "EllesmereUILocales/koKR.lua": {
-   "bytes": 1212874,
-   "sha256": "7ee1dde5ec86f3eddb2749fa8b210b68942b1002c5b159a432de337957221008"
+   "bytes": 1213083,
+   "sha256": "b95a79d6d35fc0ac15a313654895ec032e6a444524eca584582a56247e76cc3e"
   },
   "EllesmereUILocales/koKR_GameNames.lua": {
    "bytes": 2062,
@@ -1859,8 +1855,8 @@
    "sha256": "cc812e1c5d8e698b4f82ed8387cc04a6eaf1baefc0173533fc1cccc5d54aae28"
   },
   "EllesmereUILocales/ptBR.lua": {
-   "bytes": 949646,
-   "sha256": "ad7bdafba269548dd7cd1feb585b11fb3b8824aba51fe56bb7c4f5f6f8ca121f"
+   "bytes": 957228,
+   "sha256": "1190f7e1950419664a2239206068cabc05c2e4bc42a0d721b41208040493eeea"
   },
   "EllesmereUILocales/ptBR_GameNames.lua": {
    "bytes": 2187,
@@ -1871,8 +1867,8 @@
    "sha256": "0d48a25cb64e19931c47e8621d50447fa64bc8b70ab4cde2411e4cb8a05164ce"
   },
   "EllesmereUILocales/ruRU.lua": {
-   "bytes": 1418940,
-   "sha256": "fd09345017be81410217d9c3faee38f9d3a21f6781330b39fb9865fa4ade0ba1"
+   "bytes": 1423583,
+   "sha256": "90a3dad18e0f9d138bc39388e91d4b5e78dc9457b4aaac946590714eefd98a40"
   },
   "EllesmereUILocales/ruRU_GameNames.lua": {
    "bytes": 2512,
@@ -1883,8 +1879,8 @@
    "sha256": "61613650849d28f29da8203afb0a2d4074bc6b0aaac8427fb0dadb65a7883c4e"
   },
   "EllesmereUILocales/zhCN.lua": {
-   "bytes": 1098588,
-   "sha256": "1f378722ecd6fbd097b60ca9d9b0b7775e140c07ef8a67327b503a5e81ab1c9f"
+   "bytes": 1101395,
+   "sha256": "833754bfad59377b1fd3382f97ba1d2b228b1f53906614885c9881607876600f"
   },
   "EllesmereUILocales/zhCN_GameNames.lua": {
    "bytes": 1841,
@@ -1895,8 +1891,8 @@
    "sha256": "97da2522106b68170ad4e1e64f519a2e5c38d037684d3b2f401fc3c16ad3699f"
   },
   "EllesmereUILocales/zhTW.lua": {
-   "bytes": 893338,
-   "sha256": "5db3a5330d61921c4fb8293c20ccef338e50bbee0bfc37879388d7592e7d108d"
+   "bytes": 902112,
+   "sha256": "e71e307038b3be427e1be45d92f4f6e56496ac4152e4829a6cb781e0d5d9573d"
   },
   "EllesmereUILocales/zhTW_GameNames.lua": {
    "bytes": 1796,
@@ -1907,16 +1903,16 @@
    "sha256": "3960b45ac98816c1cbbdac8c7e4cd9e231078c0534dcc4aaadeb01333be2359a"
   },
   "EllesmereUIMinimap/EUI_Minimap_Apply.lua": {
-   "bytes": 76809,
-   "sha256": "27a15025a7531ed9208f7309f1c8e5094b305f43955f4da037b7eee61385fd15"
+   "bytes": 71825,
+   "sha256": "25043ac7585857d385d1ba7b6f9326723be4082f3027baf93e96c95a79464d9a"
   },
   "EllesmereUIMinimap/EUI_Minimap_Buttons.lua": {
-   "bytes": 19200,
-   "sha256": "92731006b521c1d58d5d79e75bed8efbe1e20b22d69bc514846a21b4270ffca6"
+   "bytes": 20729,
+   "sha256": "7d9fba93399ae60f4cfa1e987e0fcff5732858736d1ce77734b72e294127e001"
   },
   "EllesmereUIMinimap/EUI_Minimap_Flyout.lua": {
-   "bytes": 31378,
-   "sha256": "1dbaa1925803424c400ffcb9378f75a6fbb0d3223fd1a21a97f0680f516ab8c1"
+   "bytes": 32383,
+   "sha256": "18cda5c56660c7099219ddba43d5c316a6a64eef92b63f482fda8a13fe4e3818"
   },
   "EllesmereUIMinimap/EUI_Minimap_Indicators.lua": {
    "bytes": 19326,
@@ -1927,28 +1923,28 @@
    "sha256": "abb145e8ce18eeb053691b8d94a2069d308e52c6185930743f699e445432db6f"
   },
   "EllesmereUIMinimap/EUI_Minimap_Layout.lua": {
-   "bytes": 80274,
-   "sha256": "ba7842a5bf6f2426fe465b61881254278527a4694e0996de4de7bc3c95856b75"
+   "bytes": 81041,
+   "sha256": "1e9b3e685c309db1ccc1f1f49f48900f132022158b844009c62eb77392c6d23e"
   },
   "EllesmereUIMinimap/EUI_Minimap_Lifecycle.lua": {
-   "bytes": 31255,
-   "sha256": "4db7c865ffef9607286090266d56770141a0df259e538ee1d87ba6b6e2e63dff"
+   "bytes": 31802,
+   "sha256": "0a2baff335a27c02df297a54f350dd56d984d752faeff1395bf0a12fdb9a15d6"
   },
   "EllesmereUIMinimap/EUI_Minimap_Styles.lua": {
-   "bytes": 42011,
-   "sha256": "ae59032d48b181a5e0f056dc3c082e90ac931aabe133e33cc751aa6fb39eea0a"
+   "bytes": 43694,
+   "sha256": "08cb4a74c27562655b49b488bc0b9b7472e801b45089e3dd124e4dc7d0eff876"
   },
   "EllesmereUIMinimap/EUI_Minimap_Tooltips.lua": {
-   "bytes": 38248,
-   "sha256": "2de1525e2b0439444d9c834e5b0419d636994790c7503fae0139fcc427dbeeb2"
+   "bytes": 39857,
+   "sha256": "95b045a5a19324c761e55bd2e35859175cd6b0c17e891d7d457aa9b284e1e888"
   },
   "EllesmereUIMinimap/EllesmereUIMinimap.lua": {
-   "bytes": 15753,
-   "sha256": "e10bdd5a9f780a3f3510444162092257a417589f3d2169f0e7111c2e2b5e7504"
+   "bytes": 15860,
+   "sha256": "ca166dba6d8a693af04e24e7e07b451f9ce3a326bb37da47cef2e30f282277c3"
   },
   "EllesmereUIMinimap/EllesmereUIMinimap.toc": {
    "bytes": 692,
-   "sha256": "194fc9b72667b5cf517ce336bf4f2ce1c3000fa27d8560daca47f20338d64447"
+   "sha256": "9abf2d5c7c391caafa7b7639a975184b43bb6f1434a15793ae000b85d215b318"
   },
   "EllesmereUIMinimap/Media/crop/minimap-crop-10.tga": {
    "bytes": 8236,
@@ -3031,132 +3027,132 @@
    "sha256": "3e72f4fcdb055873cf91f6c29b7484b6efdc9dc744b178791a322e002a15af85"
   },
   "EllesmereUIMythicTimer/EUI_MythicTimer_KickBars.lua": {
-   "bytes": 41449,
-   "sha256": "a6a8cf7c122ce819842caa40700f6698016dd2292a40a005f1ca1a70c7cf208f"
+   "bytes": 41262,
+   "sha256": "7c4ca6c6997704c60266e9ecc34b6552ca2308963bb7bcec41b73c5dac224390"
   },
   "EllesmereUIMythicTimer/EUI_MythicTimer_KickEngine.lua": {
-   "bytes": 70566,
-   "sha256": "377bb514ad86730060ce99f484e80fb971e6585ded42162b8c76be89599c37ca"
+   "bytes": 72563,
+   "sha256": "1bd623e761401303b87726122e9757aad7f56a3f31243b85604bd263dd8348c8"
   },
   "EllesmereUIMythicTimer/EUI_MythicTimer_KickPlates.lua": {
-   "bytes": 155725,
-   "sha256": "08415c99e5ba700f3d2ab34c10b1562e06ef0a9dcb0e2a5a0c56283babc1dfbd"
+   "bytes": 157455,
+   "sha256": "11c174715d6abe3408cbea0b730c6f2373ba18c6e90454c82278798b803b4f5e"
   },
   "EllesmereUIMythicTimer/EUI_MythicTimer_RunSummary.lua": {
    "bytes": 89671,
    "sha256": "29b8b6533bb79cb67313e7811e8e1941be0697e7a15f290b34595f7a3864bb2d"
   },
   "EllesmereUIMythicTimer/EUI_MythicTimer_TargetFocusBars.lua": {
-   "bytes": 49687,
-   "sha256": "7ab685855c62e200576cbdd35c50b33e2c075cdb0d9559830520cd1af5db65d3"
+   "bytes": 49302,
+   "sha256": "761b9aa9a394b561a80d71680e67d3c296cad0fa65d18fa8ab37297948033a18"
   },
   "EllesmereUIMythicTimer/EUI_MythicTimer_TargetedSpellBars.lua": {
-   "bytes": 57317,
-   "sha256": "bbdfb2cd21782b2b4759992902dec419e2d7e510cfc58ddb56d297174aa44202"
+   "bytes": 58178,
+   "sha256": "9b4e8804b12fcb5027cc2309b18a31614bb9386d595e77490943b2d01dbd7383"
   },
   "EllesmereUIMythicTimer/EUI_MythicTimer_Where.lua": {
-   "bytes": 9290,
-   "sha256": "ba00fa5d1a6f9f5f563ebbc0e403b0ef78c27213fac238e6dda3d5da46e124c3"
+   "bytes": 9606,
+   "sha256": "0304dc981a561701975bb4633c92200e6f281337267837fba1c110b1a579bb83"
   },
   "EllesmereUIMythicTimer/EllesmereUIMythicTimer.lua": {
-   "bytes": 164203,
-   "sha256": "9558d790486d4dacaed4baba80750a07e3d949cfcdad392e164a40e12e3ae9eb"
+   "bytes": 167341,
+   "sha256": "ba30fa8c9752cb34672f39c6b4fa007b11333e46c7e3e071d6d20af1c7428135"
   },
   "EllesmereUIMythicTimer/EllesmereUIMythicTimer.toc": {
    "bytes": 819,
-   "sha256": "ed8fd946bce99b6108ff70a3bcca3a7d9028f732d0d0acd3953d06427b66b565"
+   "sha256": "1dcb8c01ddd31bfe7c154bbfaf3e0ed7f180c58b373e6439ecd951cdd5cdc6c9"
   },
   "EllesmereUINameplates/EUI_Nameplates_AlliedColors.lua": {
    "bytes": 24134,
    "sha256": "f084f71eab1b04e9d6f10ea5aed8d3c37d4f58b9f1913503efbdba4e0fda7785"
   },
   "EllesmereUINameplates/EUI_Nameplates_AuraContainers.lua": {
-   "bytes": 140242,
-   "sha256": "01f1c8ea740a69adb05fc0c476c7e3f2d7299274a9bda28b2e5ded589cca6973"
+   "bytes": 140584,
+   "sha256": "f6e3ecca00d41f335d5dd7c7c00934993d212d0320d66c33b331320f46fbba94"
   },
   "EllesmereUINameplates/EUI_Nameplates_Cast.lua": {
-   "bytes": 67255,
-   "sha256": "1ad756e6d07f01ded93835cca127ea3aa47b0db7d1bc786c9731d1953d75e2b6"
+   "bytes": 66498,
+   "sha256": "e7b0199e780e8e720f1ef42663ee08de606505aafa1de96857c638a07b84b36b"
   },
   "EllesmereUINameplates/EUI_Nameplates_CastState.lua": {
-   "bytes": 28096,
-   "sha256": "8d5456d4e46f7ff1070b97bd4251c212962b15dfc781b4a87dd539ea0b554113"
+   "bytes": 28105,
+   "sha256": "26f96bd506a7af965ab299cc4a0bb49d8d88a85b266055ed6e77fb26d81f390d"
   },
   "EllesmereUINameplates/EUI_Nameplates_ClassPower.lua": {
-   "bytes": 53819,
-   "sha256": "523ce948c26831cb90809d238ee822f26a294e5ad5210170e18b50245dc6b669"
+   "bytes": 57045,
+   "sha256": "be0fb84a5571cb11664d672b7ba74907520702399f59d939363557e3b9024e82"
   },
   "EllesmereUINameplates/EUI_Nameplates_Colors.lua": {
-   "bytes": 72669,
-   "sha256": "72ad2f782abeae73bf36b4223f4f4a019c56a04be9d63f153305bef8fd44687c"
+   "bytes": 74253,
+   "sha256": "f0bce307e36aae7e68dafebfa0ac1153429ef9acbc2c432f2c54e2ebbb1a6005"
   },
   "EllesmereUINameplates/EUI_Nameplates_ElementPositions.lua": {
    "bytes": 68805,
    "sha256": "9abecf0a75dfc3a0755525264bd93a7b04da8b7e76ba959b2298326c91517e1b"
   },
   "EllesmereUINameplates/EUI_Nameplates_Events.lua": {
-   "bytes": 29042,
-   "sha256": "9dd7e933f65bdfd75e5140e80f5a223904e95eb1eb823378512e46b64e9e5e6b"
+   "bytes": 30362,
+   "sha256": "1b91cc67249202160a55bc464f2b52cb03a8107a4423ae7016a911b312ac9bbc"
   },
   "EllesmereUINameplates/EUI_Nameplates_Health.lua": {
-   "bytes": 33836,
-   "sha256": "f506c1e812fdbac04ac6fa0ba4435515923eb1fd2547499e1283259892aebfda"
+   "bytes": 34535,
+   "sha256": "076fbf48a76f6dcef6d423630cec3c2e9c7b822f6a9c71db1fc8d0f83e33a4e5"
   },
   "EllesmereUINameplates/EUI_Nameplates_Init.lua": {
-   "bytes": 20352,
-   "sha256": "a301a3c66a75e6dc58a1291420dadee04b16213e333bc2bb111cb24acb7a5657"
+   "bytes": 21156,
+   "sha256": "b2ab39ca601e0448de188e596691c93e3d531e771f199e2fa6015e610eaf224b"
   },
   "EllesmereUINameplates/EUI_Nameplates_Layout.lua": {
-   "bytes": 108366,
-   "sha256": "875bbcdd2ac55185abf710709b042216dcda8c4268fbebd211a38d259c6280b9"
+   "bytes": 109554,
+   "sha256": "7d6e44da9d657f36cf221eb5c940da63474dd7d5d3a64a9f5918c525158393a9"
   },
   "EllesmereUINameplates/EUI_Nameplates_Name.lua": {
-   "bytes": 53494,
-   "sha256": "2297ad613f579bab4f094db5f64ebcc2a5c5b521002a2988cd2a2b1943506740"
+   "bytes": 53753,
+   "sha256": "61806aa3474a0aec443319db9da6d77dd2e8cb650adf7a079d3c8e61fc801f28"
   },
   "EllesmereUINameplates/EUI_Nameplates_Overlays.lua": {
    "bytes": 55115,
    "sha256": "67c923a3a5a990a1bcbf3ab8714aa9eb79aac098a496009fb72fd08218ee23ea"
   },
   "EllesmereUINameplates/EUI_Nameplates_Plate.lua": {
-   "bytes": 62521,
-   "sha256": "c44f1de4b82b0f8bc446926c0640d9f911e16c60ae2e98f02acc394ae314b3f0"
+   "bytes": 63370,
+   "sha256": "df1dcb3f1b501b214f0956a90c10dc25a062908d82891d5cae7716786f1f0f51"
   },
   "EllesmereUINameplates/EUI_Nameplates_PlatePool.lua": {
-   "bytes": 58146,
-   "sha256": "79ec5a84f106d33d8b9ac3416c1d100dc59f26e6d941e4e7e3185d71a569105d"
+   "bytes": 58571,
+   "sha256": "5713cbd66c77cf518f233c25792092de9d954ba498cf546256114bd7a486b77e"
   },
   "EllesmereUINameplates/EUI_Nameplates_Styles.lua": {
    "bytes": 65966,
    "sha256": "97c4c263ed995233ae38f6d536a032c10e7d117045a56174a861d28af34d8f48"
   },
   "EllesmereUINameplates/EllesmereUINameplates.lua": {
-   "bytes": 57953,
-   "sha256": "a2cc29581ce0d417ce43154d0991e6d5f1921a7e039384a5299b06826ece0b77"
+   "bytes": 58393,
+   "sha256": "73784595e4518595671835a4dc4037a982ec4c93dbcb65094e2faa957fffa701"
   },
   "EllesmereUINameplates/EllesmereUINameplates.toc": {
    "bytes": 1111,
-   "sha256": "bd5a77e04ea2a0c431f1d0f431f2893dac6f4cbf082507ebd576ffebe21c1179"
+   "sha256": "da94eeb9873277d56b0662a64e2507d199bcb16bfa73e38908b5efe64523fa99"
   },
   "EllesmereUINameplates/EllesmereUINameplatesFriendly.lua": {
-   "bytes": 172566,
-   "sha256": "ad493b05b0181b68312adb3ffeb22da0cf52f8103634301fb6c236cc9559507f"
+   "bytes": 176470,
+   "sha256": "2825fd588e60544da627f102c6ee0336d3c3f172f00e495bbb22b39f67bd67d0"
   },
   "EllesmereUINameplates/EllesmereUINameplates_CastOverlay.lua": {
    "bytes": 4575,
    "sha256": "8c4e170dee382a9c41a77d58b0ad7af55b33aa59b9ca14e75dd63ce9f0ad7019"
   },
   "EllesmereUINameplates/EllesmereUINameplates_DebuffColors.lua": {
-   "bytes": 50319,
-   "sha256": "15d96d6179bbf36291840d143ecf8682cd8c6bfe1c89b73d35e0a59e4fa6337a"
+   "bytes": 50682,
+   "sha256": "0387f0563f5b8b7819610ac80a6af1459ad92d31ef3adce8357c3849e50b063e"
   },
   "EllesmereUINameplates/EllesmereUINameplates_Faction.lua": {
    "bytes": 4401,
    "sha256": "8eaf954cdcfeb87175369bda6e93af66c19feee792a1652f69e7180978b39d89"
   },
   "EllesmereUINameplates/EllesmereUINameplates_MarkerOverlay.lua": {
-   "bytes": 5128,
-   "sha256": "32998013f803dda68782a7b6ab49636ac2ee7857e2b1c100856aa28250d9cdcf"
+   "bytes": 4772,
+   "sha256": "aba0b4338923acd273b7a76d3d8d0b04839325b0e54848f2436516abc24a1f8e"
   },
   "EllesmereUINameplates/Media/Arrows/arrow_left.png": {
    "bytes": 1765,
@@ -3347,40 +3343,40 @@
    "sha256": "732aab769b097d50d0bb0268dd60e72823ea052ceddc1ceef79492f2fdf3c326"
   },
   "EllesmereUIOptions/ActionBars_Options/AnimationsPage_Options.lua": {
-   "bytes": 39489,
-   "sha256": "e9d2259f870f6160f1d0762b16871ab13d28cd04b2e14b8acd92ae455ee60605"
+   "bytes": 39942,
+   "sha256": "b495ed4d6e6a6af282d79d07091d9709ac7e3a53ec2e02099b0fa5826b8fa6d6"
   },
   "EllesmereUIOptions/ActionBars_Options/BarAppearance_Options.lua": {
-   "bytes": 149330,
-   "sha256": "27d75c0c4384334751f760c2da791c1f1997333cea546e1875bff42cd911a714"
+   "bytes": 150454,
+   "sha256": "dd230778550f103799d96daac736d19f063632cd75653fc552c777925b5c37dc"
   },
   "EllesmereUIOptions/ActionBars_Options/BarSpells_Options.lua": {
    "bytes": 4489,
    "sha256": "f440ecd2973d0fb9b61b3f7ae28b111fdf7d7a522e5772eb3259eddc673867f0"
   },
   "EllesmereUIOptions/ActionBars_Options/BarVisibilityLayout_Options.lua": {
-   "bytes": 44490,
-   "sha256": "8fab03f08ba5a567f95b9a284f81db036fe3ff00df812ba35129feb575e896b7"
+   "bytes": 46365,
+   "sha256": "e3870babb5b0e4adb57c68515cd479179f835a0d4117321d5eb040be2bd7fea8"
   },
   "EllesmereUIOptions/ActionBars_Options/LivePreview_Options.lua": {
-   "bytes": 55858,
-   "sha256": "0a9da71416f6cb989f9077ca1d0d10ee267af3391a74c6e6dfd491a7419902fd"
+   "bytes": 56242,
+   "sha256": "e6beeaa5ae5ce79cbb47a8db63dfc42d83e65c09815cd8ff091bffb8af6beb9c"
   },
   "EllesmereUIOptions/ActionBars_Options/MenuBagsRepPage_Options.lua": {
-   "bytes": 70726,
-   "sha256": "066fdfb41395a4768f40ec42aae6ffb6982709462b58db0a06b303fc1aedfca4"
+   "bytes": 71027,
+   "sha256": "16a0b39016794b71ec6e5543696e18bef28e92b4013426132908a2f61a3280f9"
   },
   "EllesmereUIOptions/ActionBars_Options/XPBarPage_Options.lua": {
-   "bytes": 66356,
-   "sha256": "77dfc0988c341d1b2f5b4b07b343ecb865e7139351cc2512298e11b128e7f3b8"
+   "bytes": 66915,
+   "sha256": "d74885b4e3f1d2369e770b0f2b5cbbe6406fea94ebc26ba42e278d38bec59505"
   },
   "EllesmereUIOptions/ClickToEdit_Parts/ActionBars_Parts.lua": {
    "bytes": 22096,
    "sha256": "9044ee015b6a03bd1ca2615c5ca768a8b088ffb58e9ad406db0b32ae98a23249"
   },
   "EllesmereUIOptions/ClickToEdit_Parts/AuraBuffReminders_Parts.lua": {
-   "bytes": 9948,
-   "sha256": "10a05815252bb90575711c39503ab75869d801e4fde9464b9b807c6bbf26b191"
+   "bytes": 12301,
+   "sha256": "600f3995302235e0146f5f46891fbc25b11a605257fd514da181691120a91d0e"
   },
   "EllesmereUIOptions/ClickToEdit_Parts/Bags_Parts.lua": {
    "bytes": 23638,
@@ -3427,8 +3423,8 @@
    "sha256": "5b114e73e4b043dbdd1fe8f6c828e634fa6184aafc15894d2ec19fba5df6707a"
   },
   "EllesmereUIOptions/ClickToEdit_Parts/RaidFrames_Parts.lua": {
-   "bytes": 21742,
-   "sha256": "05255b224d48590b58eac2da70c4c59a69a2afeb1732484d4458c32dbd14a41a"
+   "bytes": 21989,
+   "sha256": "7911d30d130c61f44e43a5d4003c60746ca160fd72e1cb7aa976f7e026c20380"
   },
   "EllesmereUIOptions/ClickToEdit_Parts/ResourceBars_Parts.lua": {
    "bytes": 14671,
@@ -3439,128 +3435,128 @@
    "sha256": "339657e2aae09ec75538399b95c06fb76fa8f5d943ff2c8082663243a494737d"
   },
   "EllesmereUIOptions/CooldownManager_Options/BarsPage_Options.lua": {
-   "bytes": 199155,
-   "sha256": "c6d71097bcb6bce258649b08de28bf288a1000f43ce85d84e8b51ea6ea3a1cb2"
+   "bytes": 200822,
+   "sha256": "4b338a162626a02077a3bf5a957faad68949b5268a65295fd2d68651b245bc8f"
   },
   "EllesmereUIOptions/CooldownManager_Options/BuffBarsPage_Options.lua": {
-   "bytes": 267291,
-   "sha256": "2f2331602e3a543f99fcf4faaa50defb0f66673ffa2504e4fce820f6dc5ea0a1"
+   "bytes": 275438,
+   "sha256": "b53d8611b8a0dd089b9dda51ac66d40aa7eedc0a51bbfb70db70dad5741c352b"
   },
   "EllesmereUIOptions/CooldownManager_Options/LivePreview_Options.lua": {
-   "bytes": 116949,
-   "sha256": "1a033041e277105f4e2444b59749d6a56ee73b2a142bcc3d5f938e6fb24b4acd"
+   "bytes": 118192,
+   "sha256": "a0f9a64455cda3e74f81279656713ed61dda1b7742bcabecc3b744329d7d9abe"
   },
   "EllesmereUIOptions/CooldownManager_Options/Pickers_Options.lua": {
-   "bytes": 95988,
-   "sha256": "02e1a0180806cf795403a62ecda047f4a8b1827cbf0148ef64dc33eb02dcbec5"
+   "bytes": 96494,
+   "sha256": "8e49b6ad05e8750ff0f8df55d71e58bed89b10c92548166880e8bbc430415f36"
   },
   "EllesmereUIOptions/CooldownManager_Options/SpellPicker_Options.lua": {
-   "bytes": 410763,
-   "sha256": "c40f824bdae1d56e68c98f669a045d580603a2ac4c284e0a2802d81be8a516fe"
+   "bytes": 417595,
+   "sha256": "4e2c16716a9d2f51c8792877d774cffca50b51cc8b481f52358dc69b31e36f3b"
   },
   "EllesmereUIOptions/EUI_ActionBars_Options.lua": {
-   "bytes": 48440,
-   "sha256": "99eda0895e6b4d656c89b2262277ec3d90466ec5d1c46c3f1236134951b45624"
+   "bytes": 49243,
+   "sha256": "ba0fa0cbe0c4b6206eb8811d0d5e4844ad0737029b10b3df9671d682d2778dde"
   },
   "EllesmereUIOptions/EUI_Appearance_Adapters_ActionCDM.lua": {
    "bytes": 32648,
    "sha256": "d3092969c15f7a560c6eb6abbd037e5268a24cef66a70a80469c5e6c0115be4f"
   },
   "EllesmereUIOptions/EUI_Appearance_Adapters_Frames.lua": {
-   "bytes": 65396,
-   "sha256": "c53b7d8798ba4826d363551c6b6d81dcb41c49393e02497118e0f78a155e3ad6"
+   "bytes": 65634,
+   "sha256": "036e2ca9bb89e0f4dac16dada38d5225cafb8bad90ffe8a7176cdb5b453fc3cf"
   },
   "EllesmereUIOptions/EUI_Appearance_Adapters_Plates.lua": {
    "bytes": 48404,
    "sha256": "75d15c7b027429302440e83dc31e2e836db9908fa42c0a176a0f246f89ae8d96"
   },
   "EllesmereUIOptions/EUI_Appearance_Adapters_Skins.lua": {
-   "bytes": 66515,
-   "sha256": "112973ebe6e727030d8956270aa6513b29da98805b3a3548548f5f96325054d5"
+   "bytes": 67108,
+   "sha256": "22bcad21d40d9c78d43bdee5e797c5ccff1f52afccddbfc095ef3281050d90b4"
   },
   "EllesmereUIOptions/EUI_Appearance_Bars.lua": {
-   "bytes": 18373,
-   "sha256": "74f9b684e4e46cb22785e0d0f569315848f53a0c49a82d288fb8dbcb96e24966"
+   "bytes": 18608,
+   "sha256": "c6a94012fc7ac32143b7a9ae6a63081712e3fb97d6ee8a4cc08d44f4ac13f5e1"
   },
   "EllesmereUIOptions/EUI_Appearance_Icons.lua": {
    "bytes": 25585,
    "sha256": "4e474c8d6e4f7872becdacde69e41b4a8bb0ad4d633f6f3bd71a069d8f8b13c8"
   },
   "EllesmereUIOptions/EUI_Appearance_Looks.lua": {
-   "bytes": 68570,
-   "sha256": "78e90c1cffcb84af2577156e4e1fefb9cd6ec9798cfaf78ab7c088f5dea6eddb"
+   "bytes": 68924,
+   "sha256": "476ce35b553b44123b0a3f15762e1716212c335dbfd838fe7cf216deafdd6dea"
   },
   "EllesmereUIOptions/EUI_Appearance_Options.lua": {
-   "bytes": 34365,
-   "sha256": "f3b0ac01a22fd392ff991db9c0bd926084dcb2a17bef4974e3dd1396fb1c7188"
+   "bytes": 34860,
+   "sha256": "c9cc86a1f74a62afdfe6cd404e9b8a6707070edd14c7dc423cc88381936a2ec4"
   },
   "EllesmereUIOptions/EUI_Appearance_Theme.lua": {
-   "bytes": 44199,
-   "sha256": "8c3b1712c99ad9ae6056e2b217f9a9b03871f71aa5045996c3e3ffd86655da2e"
+   "bytes": 44648,
+   "sha256": "cd63a24a46be83ed77b22309faa48816a3f642b88d049099c8e27752ae47b124"
   },
   "EllesmereUIOptions/EUI_Appearance_Themes.lua": {
-   "bytes": 62028,
-   "sha256": "c6609af642211b9f18a925ef4250a1056cd053ced99259d200720bffe74246f8"
+   "bytes": 72665,
+   "sha256": "c63ce543f3f05e338d02d88b926cf588c4aa4178208267f09cdb16abfa1cca98"
   },
   "EllesmereUIOptions/EUI_Appearance_Windows.lua": {
    "bytes": 9837,
    "sha256": "1d9c42cc8e003d4d901599c9e8005bada79f9b77387dbd5fb1e86cf6fb2cd347"
   },
   "EllesmereUIOptions/EUI_AuraBuffReminders_Loadouts_Options.lua": {
-   "bytes": 35569,
-   "sha256": "3104f9e2af2e2cdfef9b5bc765ba201038fdbcaafcac06a3b0f48ee359b2be4d"
+   "bytes": 36346,
+   "sha256": "06486734da60dcb818f9d8a22f7eda933bdc597b726a0585fdbc8299060f431c"
   },
   "EllesmereUIOptions/EUI_AuraBuffReminders_Options.lua": {
-   "bytes": 227570,
-   "sha256": "9d5d63e9271bcf3fc81a38de01da02b1d02970008ba016aae084f687adcb9baa"
+   "bytes": 231555,
+   "sha256": "087c5f768ca19325c64bd68eb095d94c9f4621cbe58dad58995df2f5ac30fd4a"
   },
   "EllesmereUIOptions/EUI_Bags_Options.lua": {
-   "bytes": 74796,
-   "sha256": "2ee3dbebaea2e71bb943edb78d91acb2c1ca5c095227c259ad506fdd4f6a99a9"
+   "bytes": 75638,
+   "sha256": "19eb14f1bddc0ebb3687119d33f072afde8a78c14dfed757e76190ad0dff4bc5"
   },
   "EllesmereUIOptions/EUI_BlizzardSkin_Options.lua": {
-   "bytes": 329373,
-   "sha256": "cb0769d84edf37701164affbee5162990f664de45323600821a0bfbd33591741"
+   "bytes": 340464,
+   "sha256": "445f79f0fe056e59e66e3c91058cce04b0737aa7bd02c3d9d10f35cf318c211c"
   },
   "EllesmereUIOptions/EUI_Chat_Options.lua": {
-   "bytes": 108013,
-   "sha256": "250915abf162728b4c0f019ed9eedd3340288433d0fe979c32cdf1b90e02c85f"
+   "bytes": 108699,
+   "sha256": "270bfeb197e35974275a421acfc6440171ee6619cafdcaaf7c05fcad4ddcb5ae"
   },
   "EllesmereUIOptions/EUI_ClickToEdit.lua": {
-   "bytes": 76650,
-   "sha256": "1bd05bacf7d9a060ca01485c501d9d7b4231a718a91d64b45ded7feb68bc5e0d"
+   "bytes": 77007,
+   "sha256": "ae4b90ef180d6563c6730d0d8614c35f0300fa747eab7787c33353a762aa2b60"
   },
   "EllesmereUIOptions/EUI_Colors_Options.lua": {
-   "bytes": 33672,
-   "sha256": "d08f63dd1a4311df7ad28f2ee7c43f129efa8c6afc042f2cfb5a9380996d3c11"
+   "bytes": 34297,
+   "sha256": "e39fc02ebb308645841d63f06dc6f0f164744f1ce27dcfbbf04bb51231beb130"
   },
   "EllesmereUIOptions/EUI_CooldownManager_BarGlowConditions.lua": {
-   "bytes": 27904,
-   "sha256": "cb1394bf523532353cc91507e36c6a792cd1864e4b15c75a472b6b7d594c85e2"
+   "bytes": 28193,
+   "sha256": "a4f00a39597067e05565dd366309e8577c77d828fda0d64b96c8aa44f42f6652"
   },
   "EllesmereUIOptions/EUI_CooldownManager_Options.lua": {
-   "bytes": 136315,
-   "sha256": "b76309f0299fdf05a7d0bd7d632ff39103025d41675aaf863097773233c14b90"
+   "bytes": 139325,
+   "sha256": "d263208787f8729ca83a035612a761de1e8065f45066252a44f774c760e817d6"
   },
   "EllesmereUIOptions/EUI_CooldownManager_TalentConditions.lua": {
-   "bytes": 5099,
-   "sha256": "8deb19feb12d68692cf11c27559dcc37eb222a8dbead82c7caf76a401bb6187b"
+   "bytes": 5878,
+   "sha256": "453e821a59e4f527286fe1b44b4156aa39aa138d868e5fc01cf0ecb20819f2d0"
   },
   "EllesmereUIOptions/EUI_DamageMeters_Options.lua": {
-   "bytes": 120825,
-   "sha256": "55e5b98147829ddb7d5a103100eac831740b70ff7e6333babe9c5dccb85ecd93"
+   "bytes": 121177,
+   "sha256": "d31e45367621a91f9ad2ba63ba9975d35c81debd3c91e9e324338b8897e2aefc"
   },
   "EllesmereUIOptions/EUI_Fonts_Options.lua": {
-   "bytes": 91203,
-   "sha256": "9eddee5f712cd81489f00f832e7d9abbc62b7ae101e823c456e4a8e66d8aee4e"
+   "bytes": 91529,
+   "sha256": "72748982d59de9bae82f4c266d4c3dc066bd64951326e9aa7299054f5ff9a0ec"
   },
   "EllesmereUIOptions/EUI_ForeverEssentials_General_Options.lua": {
-   "bytes": 65093,
-   "sha256": "b20035168f675e77160fc76f2462efaa2b33119f1edfdf57cd954afc2f55ef07"
+   "bytes": 65428,
+   "sha256": "6467a0cbc6e1a71a421353c8f4faf4aa4e2ec4c6dcb4808a952ba70ee0b4a56b"
   },
   "EllesmereUIOptions/EUI_ForeverEssentials_Loot_Options.lua": {
-   "bytes": 17739,
-   "sha256": "4c1038bbaa4e2f34218723d0e99be1e484d0fa830d068bfa75c39cf282ca4a40"
+   "bytes": 18015,
+   "sha256": "ba1b2ac7b6f84551c43271ad69c80095843ceb45461d196c45051f20d529a2a0"
   },
   "EllesmereUIOptions/EUI_ForeverEssentials_MacroModel_Options.lua": {
    "bytes": 33800,
@@ -3571,76 +3567,76 @@
    "sha256": "e83517f6880f06f41d74199b1b1db0c2d4788641a9d7278a5505e876c93e80bb"
   },
   "EllesmereUIOptions/EUI_ForeverEssentials_Options.lua": {
-   "bytes": 9769,
-   "sha256": "2e6810fe81b51f7ae588b778ba5c8a84d79d6f8cf41c521a25c7b71800b86fc5"
+   "bytes": 9898,
+   "sha256": "1e23c91c8b74096e4dcdbf1a5e0fdfbe44d9df8c3cf3c06d37bcdeaeb4a030cd"
   },
   "EllesmereUIOptions/EUI_ForeverEssentials_Threat_Options.lua": {
-   "bytes": 44221,
-   "sha256": "4b9c0efbc8d2dd706dedb7ae86c85013fa0af23c065db9dc8a36b9a8e4ca73ed"
+   "bytes": 44591,
+   "sha256": "7b35aa810dd3d8b7ac556326c74effbf7b0b66162b49d073a1eba56f03c7ba02"
   },
   "EllesmereUIOptions/EUI_ForeverEssentials_Travel_Options.lua": {
-   "bytes": 18740,
-   "sha256": "95ba97f69cba4aa294f829d4045cf540aa30a333ed781899b3f7487adff781b2"
+   "bytes": 18873,
+   "sha256": "ae64133922932ac73e0dcb20cd8f535f4f3ab9f0fc138bafce7d37e35575ea2d"
   },
   "EllesmereUIOptions/EUI_Friends_Options.lua": {
    "bytes": 13439,
    "sha256": "b9d7b8ccdd822880c49cc2909f23a4868905e144610dd46466f4602f48bdc149"
   },
   "EllesmereUIOptions/EUI_Gamepad_Options.lua": {
-   "bytes": 9774,
-   "sha256": "35608783a55a74b08dc9ed6d056ac13d5e72e0dd24af78a6a6c53780df87cd08"
+   "bytes": 9855,
+   "sha256": "b046e86ba121312b95e3a28569ff43836eebf90938c5a67346199f747a240859"
   },
   "EllesmereUIOptions/EUI_Glows_Options.lua": {
-   "bytes": 34610,
-   "sha256": "75ef9ab19d1a252b876088ebd0d0d5272ff5624ebbdf17627a5f7917972b848e"
+   "bytes": 35068,
+   "sha256": "eaa2133fc48906cd8f79b39ffc62d3f6ba32a6cdbd4e7d7aac1e5099bf0571a0"
   },
   "EllesmereUIOptions/EUI_GroupFinder_Options.lua": {
    "bytes": 42947,
    "sha256": "9cfe6bc13bf210489e84a49bebee70c3d45861b114b5a92f186d0a612ca6f333"
   },
   "EllesmereUIOptions/EUI_Minimap_Options.lua": {
-   "bytes": 112083,
-   "sha256": "8856bf8941fc672f8078cc6c90528ff09498a7c02421917134aa4cd78e47f2d7"
+   "bytes": 107888,
+   "sha256": "84b436393d72f7b07de9da1f87c6bc8b619de716dc60b48e6dad92947038cf07"
   },
   "EllesmereUIOptions/EUI_MythicTimer_KickTracker_Options.lua": {
    "bytes": 26637,
    "sha256": "d427eef0c3f6ab85f27df074e520ba0606cca45eb20d3cadf229ddd092b5636d"
   },
   "EllesmereUIOptions/EUI_MythicTimer_Options.lua": {
-   "bytes": 125494,
-   "sha256": "f5638ee67ae1201f79225cc40fc51f1e8eb92a1252273adc1f7665c8a1b1f95d"
+   "bytes": 126028,
+   "sha256": "6c753d7e1d68661dbc669d188583ce56e54c2657508ecc8f35cd476c11a624d9"
   },
   "EllesmereUIOptions/EUI_Nameplates_Options.lua": {
-   "bytes": 68844,
-   "sha256": "26b6e92367a93ab8cea5d103c6fd56629c000a183254a6082a52cfa312fa74f4"
+   "bytes": 69699,
+   "sha256": "4ebb881d8acc65ecf7cb2ff5ef7aec1e74c58c0712239b64bd3942f8645155dc"
   },
   "EllesmereUIOptions/EUI_NumberFormat_Options.lua": {
    "bytes": 25009,
    "sha256": "a2f820a111e9ae21529a2b6bf9ac33f3ce2ecd34f5c1be9d883081900e437081"
   },
   "EllesmereUIOptions/EUI_Options_Shortcuts.lua": {
-   "bytes": 6809,
-   "sha256": "7fc333936491f6f32c45265d4a60b8bbdedfa66045525d3ce2e9cca8e0225ac5"
+   "bytes": 6945,
+   "sha256": "1b20720656b6aa63bea736d2f842e759d4ed3e6418aaaaadfa7ccfa7da1e3e42"
   },
   "EllesmereUIOptions/EUI_Options_Undo.lua": {
-   "bytes": 89702,
-   "sha256": "cce1ba517a445715e1d382f2e93f20cf49febb25455c561dd9d2d0e21c29f2ca"
+   "bytes": 96674,
+   "sha256": "b295de00ec4101ccba445608809e8b719476b8ba5fa0556d59fbcb66a2286d1b"
   },
   "EllesmereUIOptions/EUI_PartyMode_Horoscope_Options.lua": {
    "bytes": 37006,
    "sha256": "e2e8bf4bbed2ed044b46a16cdcce3718d7a4c89070659af9be0551fd44056e59"
   },
   "EllesmereUIOptions/EUI_PartyMode_Options.lua": {
-   "bytes": 40991,
-   "sha256": "4cad15ef7394ba008f0a71a42c2e8d3fcc015f03b1dd203d67301cbabbd4340a"
+   "bytes": 41100,
+   "sha256": "b433565ec9f0e785f3cb39ff1363a3465507d9c2540fb0820755c6522cdcd88d"
   },
   "EllesmereUIOptions/EUI_PlayerAuraBars_ManagerPages.lua": {
-   "bytes": 189146,
-   "sha256": "0a93c925d1fe9bfb0b9df61d16bcedc2b90d68148a5d8365910cc24f0d94da39"
+   "bytes": 191204,
+   "sha256": "3931348369bfc2069843797043c066c066d25d738394a5db1a9bf38814f9dde7"
   },
   "EllesmereUIOptions/EUI_Profiles_Options.lua": {
-   "bytes": 192806,
-   "sha256": "2d6842715bedd2312a7ad4ba0f22f8f7299416e79ba17d860318e0847e1a0fb1"
+   "bytes": 198020,
+   "sha256": "fe3072950d31ede6e7592278be224987fd144433061fc476589c9562eaf2b140"
   },
   "EllesmereUIOptions/EUI_QoL_Alerts_Options.lua": {
    "bytes": 14061,
@@ -3651,24 +3647,24 @@
    "sha256": "107bd0ddfe85c4e17b61bfc3642b5a0d86495f177a478dbc7ef694f0204889f2"
   },
   "EllesmereUIOptions/EUI_QoL_BattleRes_Options.lua": {
-   "bytes": 48872,
-   "sha256": "cc989e623ef1b128cc8051ea45f120a07f272c95e2a55361d14c6ff8b54ed589"
+   "bytes": 49888,
+   "sha256": "ce8098a889ecb02247368889b355678e418e066e82303784107128c114bd1a43"
   },
   "EllesmereUIOptions/EUI_QoL_Cursor_Options.lua": {
    "bytes": 32117,
    "sha256": "ec0c4aba4bc491f42e443dfe18e7664b10d2e229f650e82c769b19d3c165ca9b"
   },
   "EllesmereUIOptions/EUI_QoL_LootRolls_Options.lua": {
-   "bytes": 27126,
-   "sha256": "d2a40408c0668c15b676fe8ec76d43ceeb8340c0aa94dd844f862a37c27bc70b"
+   "bytes": 27223,
+   "sha256": "1e5eb9f167858c04fbc2ce0ce3ff75d94e0beea998d886c3c2f45fbe9f4925f2"
   },
   "EllesmereUIOptions/EUI_QoL_MovementAlert_Options.lua": {
-   "bytes": 55919,
-   "sha256": "8223faeebcb849c4673c1993eade24c4f5a780e64456e3789e2a4d59c3d83cd9"
+   "bytes": 56925,
+   "sha256": "66f371912042cc11d009df6ee5e926a6732fbe786ac7362f4b856031ae1fecc4"
   },
   "EllesmereUIOptions/EUI_QoL_Options.lua": {
-   "bytes": 158308,
-   "sha256": "c9551c915f406f18cf945ba9c19ee9d137ebda15ccae23547a6e6b1e6e092782"
+   "bytes": 164228,
+   "sha256": "e04233e8092a7aa3f9c60c90e29cbc87dfe5abab37b991b2c3659b11bbeb0465"
   },
   "EllesmereUIOptions/EUI_QoL_RaidTools_Options.lua": {
    "bytes": 18259,
@@ -3683,44 +3679,44 @@
    "sha256": "1d7071173e133bda96e69c5aa08547f366cc6964f70e466180a1be24be1f1600"
   },
   "EllesmereUIOptions/EUI_QuestTracker_Options.lua": {
-   "bytes": 75021,
-   "sha256": "872c45be27a2ff266a77f9819509617e1c102bd01cc22236f722b08dd3549b28"
+   "bytes": 75612,
+   "sha256": "c5ab2c3b33484a115902ed9d339bbbd46c45f727f8cab176b71380e9f00b802c"
   },
   "EllesmereUIOptions/EUI_Quickdraw_Options.lua": {
-   "bytes": 205697,
-   "sha256": "479f5833eb5aa2410063c0f831c85f56980e56039be38fb9e2cd3dfce600709a"
+   "bytes": 210544,
+   "sha256": "eac3b041be6fdd4201937c118a5bb86c5ee1739b53e83d5eb1f148f7af41e1f3"
   },
   "EllesmereUIOptions/EUI_RaidFrames_ManagerPages.lua": {
-   "bytes": 202726,
-   "sha256": "4a38621009281dae4091477bb8579165c1708b02202ded25d8b79c817e5af3a8"
+   "bytes": 204490,
+   "sha256": "4305ddcb27b4cec0592e68369b367985d95dc6629db608d8f500c7848598963e"
   },
   "EllesmereUIOptions/EUI_RaidFrames_Options.lua": {
-   "bytes": 106577,
-   "sha256": "c129b164fa8f1969a2fec79fad2846cd7aacf17799cfb7990174ea65e87c7701"
+   "bytes": 109350,
+   "sha256": "23c4cc693d854d0299853c5b9483c8e971b41f671f5af73482326889c588dee2"
   },
   "EllesmereUIOptions/EUI_ResetUninstall_Options.lua": {
-   "bytes": 19265,
-   "sha256": "eb90ec1603316a05cbe517a5d3624fbf7c0e7f2a832fdbc19efc8747fed6fc4c"
+   "bytes": 20031,
+   "sha256": "0546a7a1dd6905440da2bd12bc9f4be595cae815c07d4c3a3cfb9b9943950e8d"
   },
   "EllesmereUIOptions/EUI_ResourceBars_Options.lua": {
-   "bytes": 301518,
-   "sha256": "163f180368fb76350cb0cb3f7f8b74941845b8729ac9416e34889269cf569f00"
+   "bytes": 307052,
+   "sha256": "6c198f5d312ab416e803f8c83f28126b049289591fabe756e4f1c63786ec470d"
   },
   "EllesmereUIOptions/EUI_SimpleLootCouncil_Options.lua": {
    "bytes": 79614,
    "sha256": "e0bb49a60cb3c808fc7440a5621872730d2ee4e7e65b56110ecdb96a6bf08af8"
   },
   "EllesmereUIOptions/EUI_Style_Options.lua": {
-   "bytes": 62032,
-   "sha256": "4b0104fc671caf7038d59d6ef1bd77de806d1bdb96577e1d746b0e4655a60aeb"
+   "bytes": 62088,
+   "sha256": "5863b55c30c9eec27529400a601df8274bee1764862eda3d7a8855f6c446e291"
   },
   "EllesmereUIOptions/EUI_Textures_Options.lua": {
-   "bytes": 53962,
-   "sha256": "2f7b82858c5e76e07e5dcac95d39096bc9cf92c139d46c8ca4ffee64e00d0e38"
+   "bytes": 55380,
+   "sha256": "2eb63d3781f697e83bb8b453fbf96ac6d37e9fec6d98475c2d303f2cd128d35a"
   },
   "EllesmereUIOptions/EUI_UnitFrames_Options.lua": {
-   "bytes": 189196,
-   "sha256": "8b3b252144d11ca98f9981272c89ddb2816ec9a86863965659eaf7eccdc6b310"
+   "bytes": 194266,
+   "sha256": "e61fac7aaf35fcfd90590ce81b8c2c52ae70e3232cd39008d21f5ce54cb86ea0"
   },
   "EllesmereUIOptions/EUI_UpgradeCalc_Options.lua": {
    "bytes": 12473,
@@ -3735,160 +3731,160 @@
    "sha256": "8a341ffb8c6d0500649bc221aa0d0dcc54b7274ea5829f3c92f823d56fd12eea"
   },
   "EllesmereUIOptions/EUI__General_Options.lua": {
-   "bytes": 158860,
-   "sha256": "4cc7cc2255f2dfaadc8152e6674f215486edd60bbb1b4b96db2a6d3001200f89"
+   "bytes": 198425,
+   "sha256": "765099e832f91b3200ad3dad620815f34bdc101461e90d4bfc0c989cd16f1253"
   },
   "EllesmereUIOptions/EllesmereUIDataBars_Options.lua": {
-   "bytes": 212430,
-   "sha256": "d5b2c881ee3c20605bfc4b2100e3006578efdb20da432b424abb68489f45d2f3"
+   "bytes": 215443,
+   "sha256": "82c9c8af293a8eb3a1aa0b2a8630f2b34b67a9c3620d231265320cb6e51d070a"
   },
   "EllesmereUIOptions/EllesmereUIOptions.toc": {
    "bytes": 6138,
-   "sha256": "fbac61e29dd2bc85b073020317cd7e0d54a0b713898d2a94522d2184e790b142"
+   "sha256": "6167f15d70f8a5b3c88c51001c3e72c38f2ca7864c6ee2d714df5a5c2e2402d8"
   },
   "EllesmereUIOptions/EllesmereUI_FramePool.lua": {
    "bytes": 98517,
    "sha256": "c3a7c56a1a17e26bdbbec3bd9e9dd096ee3599d6eff2ed67981f3bbd2851c5ea"
   },
   "EllesmereUIOptions/EllesmereUI_GlowOptions.lua": {
-   "bytes": 34178,
-   "sha256": "63577a1cf7421fc522ac5a148d653f209a608fe618181163ebf024c3645ea93b"
+   "bytes": 34245,
+   "sha256": "f1c3dd282b3dc905430948150fa8f81c56b79a3f3af9966fba65746a152a241b"
   },
   "EllesmereUIOptions/EllesmereUI_TalentConditionsPopup.lua": {
    "bytes": 32808,
    "sha256": "5f54e2bcc9ba014eb3a073d023082545f3985e599ba41ba58e93dbbf852f6a9c"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets.lua": {
-   "bytes": 163020,
-   "sha256": "7c556fa8fbf399833213a2d311cdef580df3e0a3d6d34fc6219d9bb7cac8255e"
+   "bytes": 164383,
+   "sha256": "3d2edbddff6d93e8cfab0502a29e61a85304e851ffc02d7fd2e86ef81b16dea1"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets_ApplyToAll.lua": {
-   "bytes": 40852,
-   "sha256": "5211c8c5d1243eefe2a883d95ede605202e56841dafca40bd8145ca72e63ead3"
+   "bytes": 40985,
+   "sha256": "c09327d6d5a41e68e38443adabe8811dcffd4f5ac5b47a9bb03210c61556309e"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets_AuraPopups.lua": {
-   "bytes": 42775,
-   "sha256": "1dee041cbde1cd64cba65963b81d39c69c1874579181af29289b068eff3bfd00"
+   "bytes": 44780,
+   "sha256": "e4ff33cb88d095997cd1a5a4ea7f3d912a614bb93df18ea944195eeae8d81b56"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets_CheckboxDropdowns.lua": {
-   "bytes": 123030,
-   "sha256": "f8bb687fc54aa69de13c0c6bb1f687ca441f35c33afda894acce1bb4e8a5d8ab"
+   "bytes": 123602,
+   "sha256": "c4c7cc01c4210c5e02f6d9deb87dbab5c9c4b4d4b67947589598dce82b91b191"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets_CogPopup.lua": {
    "bytes": 98106,
    "sha256": "ead364eb4b223bc24195b2b92a3f904b50e06d56609344bb39319892bc144da6"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets_Color.lua": {
-   "bytes": 60999,
-   "sha256": "e96c64e2d0a1d4ebc5cdd2643efbc34cd9a88dfdb70748d935ec2683efb1b90a"
+   "bytes": 63951,
+   "sha256": "ae405266b4ef1995f301fb0574387365f5de518f88bd197d7312571cac9d38d4"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets_Gradient.lua": {
    "bytes": 45408,
    "sha256": "294d921fc6eb270f629c973229d90ced09dc50c8d1ad39f275269ff83c4e9c63"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets_PageParts.lua": {
-   "bytes": 62267,
-   "sha256": "3c3a3ce47d80ddc4b8774b2bb7705b46eb27b4b71d4cbd36e782327ba4e71e37"
+   "bytes": 63491,
+   "sha256": "2c90793e13e3b3e4fb38659064954aaf1aadd17aa7bed8e8ad46d0d96a3e3431"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets_RowAddons.lua": {
-   "bytes": 72202,
-   "sha256": "279519b45ea600d2adcf2e6100f0bb10aa468a7963eb82c493deab62ef68bd33"
+   "bytes": 73468,
+   "sha256": "96f030ed46ee2be3a8755fb901cef824e7376e53e21e44396f2d58224c509cfa"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets_Rows.lua": {
-   "bytes": 81385,
-   "sha256": "e23a920bacc795443b28f01a884459588f8a8b89e5e48b519b5c1c5ad85c6013"
+   "bytes": 81455,
+   "sha256": "d292745c367c4d4c08383e655e2b0524e17aff71c646c4e66da3d47175d85c77"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets_SegmentedControl.lua": {
    "bytes": 24350,
    "sha256": "5a42a8528ba85ed7f74f17d9aee0392854ad896da6e3f8a2fd5494a5382cc907"
   },
   "EllesmereUIOptions/EllesmereUI_Widgets_Visibility.lua": {
-   "bytes": 42517,
-   "sha256": "6893416fc37d62038917122415d44ebe77912a4fd803595546c7d4a28954566c"
+   "bytes": 42751,
+   "sha256": "ce2093c52e9b4a6e9f15e1b92fcb2ccd0c2e35a9f2ada4997c1aa97473757799"
   },
   "EllesmereUIOptions/Nameplates_Options/AuraPositionEditor_Options.lua": {
-   "bytes": 231817,
-   "sha256": "0ed9e411a806deefd857483048eaf1fbe2b1fe652b19c784513c4fd152d60185"
+   "bytes": 233458,
+   "sha256": "2f3ec597645fd755deb5e6c1b949e9c1ba250dc59449dd398cfd436eb5dbc87c"
   },
   "EllesmereUIOptions/Nameplates_Options/ColorsPage_Options.lua": {
-   "bytes": 76342,
-   "sha256": "d6dba170bb05dd631648b8d0b684a27aa52d974779e77e202df7ad0615deb11e"
+   "bytes": 76406,
+   "sha256": "9e4427a100ac8a35fedf2d1858273f7237fcfc6fbdc489fa32e4f12f42dd69fc"
   },
   "EllesmereUIOptions/Nameplates_Options/CoreTextColoring_Options.lua": {
-   "bytes": 11996,
-   "sha256": "346a2874f02253b12abd95c6a398844eac76b42c152ffd42f4d5ca789cd46419"
+   "bytes": 12358,
+   "sha256": "232f27d72ade489c2a3d8bac165ae411e824f61026bbc118843991b82495b2b0"
   },
   "EllesmereUIOptions/Nameplates_Options/DisplayBars_Options.lua": {
-   "bytes": 66575,
-   "sha256": "fab1fd7128a66ca1be4d8941cac208151fa45f2872bd365139be37c5d0a4d6ee"
+   "bytes": 67816,
+   "sha256": "851ba789cf982538316f0e9800e76341260c4087238111b4145e0fcaa20aa19d"
   },
   "EllesmereUIOptions/Nameplates_Options/DisplayLayout_Options.lua": {
-   "bytes": 149430,
-   "sha256": "69a6c0cfa8183995495d6a7e590f4091096e3407d51fca636222e7c49b9590a0"
+   "bytes": 150116,
+   "sha256": "cb6314fe7cf1f1f162fd4febaf0aa045c724a1cc0bed0f687933f1f60257dab2"
   },
   "EllesmereUIOptions/Nameplates_Options/ElementPositions_Options.lua": {
-   "bytes": 50612,
-   "sha256": "951cfeb887e038c9dcdcb88d15224f74d9b937dd9f92ffaeb0ed22d388ced1dd"
+   "bytes": 51445,
+   "sha256": "bde783083f48068b005de317f9049ae53122f84e88ff95c71dfc8c939dc66206"
   },
   "EllesmereUIOptions/Nameplates_Options/FriendlyPage_Options.lua": {
-   "bytes": 76265,
-   "sha256": "f1ede596c981390a7f0000b7c861d4e5102b4bb28356000201e00d21c2c4115f"
+   "bytes": 76430,
+   "sha256": "13bdfc15740eac01f6fa82a81089eb698cdbcf738cbb704817e698753cbfeb71"
   },
   "EllesmereUIOptions/Nameplates_Options/FriendlyPreview_Options.lua": {
    "bytes": 24877,
    "sha256": "850a6273f610bec06f40f097e7dafee7e65c591a44e43c7ee6bf657e8af4e620"
   },
   "EllesmereUIOptions/Nameplates_Options/GeneralPage_Options.lua": {
-   "bytes": 30443,
-   "sha256": "d8f862d3d3e32dc67cfbc6b5fad6b7412fee07d03b9e74e359af5860522ea91f"
+   "bytes": 31061,
+   "sha256": "cc42f44f7bf6d70f625f6552577b337c7bdd3937a8a24a48a367eab836fef4b9"
   },
   "EllesmereUIOptions/Nameplates_Options/IndependentMigration_Options.lua": {
    "bytes": 19052,
    "sha256": "54dda25c9cd72388d3cd8ea08407b03388e2d5dc12c232808f38e3c7d4160d1a"
   },
   "EllesmereUIOptions/Nameplates_Options/NameplatePreview_Options.lua": {
-   "bytes": 204390,
-   "sha256": "8db7434b89e71d99915e2dd22c71cb542f8d5c6eb937ff01c70387ac8e52f497"
+   "bytes": 204464,
+   "sha256": "93eb923bd711c0211272360aadee8622ea5737f5ccb96832451cebd8d78a6c44"
   },
   "EllesmereUIOptions/Nameplates_Options/TargetFocusHoverPage_Options.lua": {
-   "bytes": 69676,
-   "sha256": "908a8576a90897a57a8852aa8ef738167ef2c24ca638399703d1fa16a35f664b"
+   "bytes": 69852,
+   "sha256": "31f630b6e87083d11a7f001f9a8ec66475ab1e046dcad19ee15e272c127c408f"
   },
   "EllesmereUIOptions/RaidFrames_Options/EUI_RaidFrames_TextDisplay_Options.lua": {
    "bytes": 22013,
    "sha256": "50409f6400f43dbd6d058f8dfd12e656383b19c2c2f7749e1bfc4b9cc4966a4d"
   },
   "EllesmereUIOptions/RaidFrames_Options/FramesPages_Options.lua": {
-   "bytes": 119383,
-   "sha256": "486dd5047fe095c5bc7c26726678cce9f13acf05890597b1b8c870e51d8b6d22"
+   "bytes": 121558,
+   "sha256": "d60cead74febffd2b0b2dc1d99c7ff32c368370a191f79bd1799cd4f6fa206d3"
   },
   "EllesmereUIOptions/RaidFrames_Options/VisualBars_Options.lua": {
-   "bytes": 89006,
-   "sha256": "2dab2570d3b2ea0624db3aba6b9122939e6cd88eea2b584137657b768a66eb79"
+   "bytes": 89685,
+   "sha256": "4d52ef0a9cc97b477bd23587ce97df18a0c1fee59810c901a7b783f3b628842c"
   },
   "EllesmereUIOptions/RaidFrames_Options/VisualIndicators_Options.lua": {
-   "bytes": 124326,
-   "sha256": "96bf9d999a97801862575a64d91c7cb99d89bcf030fc2b3683d0a80f79195fa5"
+   "bytes": 126024,
+   "sha256": "25e71aeb7889b2efe2375359d87f3fb24f6ca913c5fe5eeb84b127325efd453c"
   },
   "EllesmereUIOptions/ResourceBars_Options/BarDisplayPage_Options.lua": {
-   "bytes": 85179,
-   "sha256": "dbe4a29c9f8a1257fec605328afa6035999225abdaca835410371616817b4e99"
+   "bytes": 85615,
+   "sha256": "e771f1d5e0ea0f507a5f796f5508a55a21ca6ad6f2be0df0558f1bedd3ea2dbe"
   },
   "EllesmereUIOptions/ResourceBars_Options/CastBarPage_Options.lua": {
-   "bytes": 59411,
-   "sha256": "7da75c231e597cc0aac73d3a4b9ce7b16021157a1b2a747e4b3ea2ff12da05be"
+   "bytes": 58931,
+   "sha256": "8b5af2660dcb858e3a96e758d1d7aadc06562d8f5cdfdcb3d10b430e89f67b0f"
   },
   "EllesmereUIOptions/ResourceBars_Options/ClassResourceSection_Options.lua": {
-   "bytes": 108097,
-   "sha256": "b130d6be4d25d3ce999337835025663ead54cf215d5296a10b31a1e2dc9c279b"
+   "bytes": 108240,
+   "sha256": "6a5afa29150ba4e3e692b91a4577bc065bc67c4d4aecbc57c3b3939f2f668077"
   },
   "EllesmereUIOptions/ResourceBars_Options/GCDBarPage_Options.lua": {
-   "bytes": 28619,
-   "sha256": "a9dce5f63907ef972aae6727142f5ed219227dffc79bc2b83ecd99427eee25fc"
+   "bytes": 28369,
+   "sha256": "aa6dabe7c01fe923a4baab865f8c21ae2364527e05ea2694d5985e6e3b8b352a"
   },
   "EllesmereUIOptions/ResourceBars_Options/HealthSection_Options.lua": {
-   "bytes": 52143,
-   "sha256": "dddb35726a23c617e8f0923bcd8513d9c8dd34878202830c34b603023a515051"
+   "bytes": 54015,
+   "sha256": "b06150cd17baef26b83ea82c6a629d62ef5d481b6f7d0693773586df0dad2f55"
   },
   "EllesmereUIOptions/ResourceBars_Options/MirrorTimerPage_Options.lua": {
    "bytes": 6058,
@@ -3896,71 +3892,71 @@
   },
   "EllesmereUIOptions/ResourceBars_Options/PowerSection_Options.lua": {
    "bytes": 49798,
-   "sha256": "359b578a2c534843b7810cf7788b2712410af91f0deb96a38d4ba196a8aecf51"
+   "sha256": "7e65b61812a53da06f9a65ae2a632a3dfc12cb0e0f592ac120bf462f94f7efc0"
   },
   "EllesmereUIOptions/ResourceBars_Options/SwingTimerPage_Options.lua": {
-   "bytes": 45405,
-   "sha256": "41b9e95d46b439f4e6f6c0a8c7a0f50627957b24c787961a9491080058cc7829"
+   "bytes": 45255,
+   "sha256": "6c096bc844fed63347fa4b6549ecb283defadb3c7e253bcd0f2d2beb164be75a"
   },
   "EllesmereUIOptions/ResourceBars_Options/TotemBarPage_Options.lua": {
-   "bytes": 26091,
-   "sha256": "7d66fbeac43f2df9eaa7fdc5f5b45626641bef9dc14cd8aeaf6418e6b888a166"
+   "bytes": 25870,
+   "sha256": "c056c050f9b13060ba67ac2a13fe0bc87a1b8f38f2e47e6296fa3bbd5d3a61b7"
   },
   "EllesmereUIOptions/UnitFrames_Options/MiniFrames_Options.lua": {
-   "bytes": 213598,
-   "sha256": "b63d4ef99451b7c81a183a20b93d5d6682f66e54d36cdf4f736fa8c1fcc6b8cb"
+   "bytes": 215665,
+   "sha256": "b51aba035c70337ad86a74fb9210b27687384eee0d1b8e4c79ee0ebe3e11743c"
   },
   "EllesmereUIOptions/UnitFrames_Options/SharedAppearance_Options.lua": {
-   "bytes": 208433,
-   "sha256": "7754b902b94745a6120c0cb0a2c2f4303404fa0bd8e3d2f9868d01b77ca9fc44"
+   "bytes": 211642,
+   "sha256": "6fcfb74e6744645d60004618a5ff400c5e823816842da0de35df15d3f3839446"
   },
   "EllesmereUIOptions/UnitFrames_Options/SharedBars_Options.lua": {
-   "bytes": 230688,
-   "sha256": "1495e1c2366687a875b4fa568a1aa13cad8196222976a11314d25f06f7eab8b2"
+   "bytes": 231405,
+   "sha256": "f19acd0b36122634bf6ce332b732bd6d7035cab24e5214cd307b088cac5a4755"
   },
   "EllesmereUIOptions/UnitFrames_Options/SharedCastAuras_Options.lua": {
-   "bytes": 152621,
-   "sha256": "8368246a0d6b28cb77f5ddee529944c0813bed2d3eb87f44e475e7cf98f93be5"
+   "bytes": 152498,
+   "sha256": "547f7fb49695b097adccae11fa726cbd3477d9e75b56b01dc2d775af2f5ff273"
   },
   "EllesmereUIOptions/UnitFrames_Options/TextSlots_Options.lua": {
    "bytes": 16499,
    "sha256": "9b61f85c0100534ac8117083f4c9f9f4b4546bdf55bba53d9cd0b6a22addf7b4"
   },
   "EllesmereUIOptions/UnitFrames_Options/UnitPreview_Options.lua": {
-   "bytes": 256976,
-   "sha256": "d81292f4126eb2a3b269526c53720f212b3e1c19c934480005c8ae2b894da725"
+   "bytes": 257696,
+   "sha256": "6ceca22d91170a96377a11be8cee4c3f92a3b9f82be95d83fa9b1e05a231eb2c"
   },
   "EllesmereUIQoL/EUI_UpgradeCalc.lua": {
-   "bytes": 82695,
-   "sha256": "fa2722598a017f86f6405f3813ba3c4d44657effc89ca200816b2765e4a9b4bb"
+   "bytes": 83421,
+   "sha256": "695314188c52f7a32ea010d9198b5a3a81aad98f72d1774b9b7d44a25f29ee7c"
   },
   "EllesmereUIQoL/EllesmereUIQoL.lua": {
-   "bytes": 268216,
-   "sha256": "154427410742998e177301a88d9ad0e112e7472574b2c43f24951daafeafa5d9"
+   "bytes": 272140,
+   "sha256": "93d323f38f1402a253904048c3592ffbb81e90952004da2cb56153e02ace699f"
   },
   "EllesmereUIQoL/EllesmereUIQoL.toc": {
    "bytes": 1148,
-   "sha256": "3b28281a849d82f289f71dd24953727e1139bd84037837f7f254136a82f73316"
+   "sha256": "850a18b56464cd433b03e4dcbb7f4610c8353791b25ff0ac88487ba9ab63dd82"
   },
   "EllesmereUIQoL/EllesmereUIQoL_Alerts.lua": {
-   "bytes": 26013,
-   "sha256": "9d661c9feb868e70fbccdd508c63e84fcd875aa3ad86f0baea8f050959939be0"
+   "bytes": 26840,
+   "sha256": "4e60f87f5f42f10d3fc4e9fd20cdef66fc002a3f5988dec73610cf70ccb3f6c7"
   },
   "EllesmereUIQoL/EllesmereUIQoL_AutoLogging.lua": {
    "bytes": 7819,
    "sha256": "bcf826faf7f550be31b51bf315fa706889895481349faf9a5a0372b5ee87bc42"
   },
   "EllesmereUIQoL/EllesmereUIQoL_BattleRes.lua": {
-   "bytes": 42275,
-   "sha256": "787f87395468a73c878f63b35b37922d047612e561492e02ed4f45f77dbf774c"
+   "bytes": 42537,
+   "sha256": "bb09b8b22d446c191c2f47041794ea52e106eafc3d4b216a96781d123ea82a6b"
   },
   "EllesmereUIQoL/EllesmereUIQoL_Bloodlust.lua": {
-   "bytes": 48168,
-   "sha256": "31038b987f3fbaed01b7bf288c2a2d2af368dd885a07bf6d9d53a7ab7e0babd9"
+   "bytes": 49698,
+   "sha256": "a934cf79b13dcbc12dd2e92c0f6037bc56a765f1c3949071b52722ad619dbd66"
   },
   "EllesmereUIQoL/EllesmereUIQoL_Cursor.lua": {
-   "bytes": 61449,
-   "sha256": "1d36a3fdc068f4102845a8baea8841c075b0622da1077e0c3706a2f7d18957c2"
+   "bytes": 60873,
+   "sha256": "b3a0c2b6aad5db3de6527a1705d5cd3a486f621de1d59faf32a8616310befcee"
   },
   "EllesmereUIQoL/EllesmereUIQoL_DialogKeys.lua": {
    "bytes": 29526,
@@ -3971,8 +3967,8 @@
    "sha256": "04a73d0a8ac9b7ee5c5b6fe27ee04b8bddec99403f245f3f9e69cb0bce93d388"
   },
   "EllesmereUIQoL/EllesmereUIQoL_Keys.lua": {
-   "bytes": 26468,
-   "sha256": "cc810ef4aceebf9c2394e885336b8d9fd87983cfc5665a6e127823993bf48ebc"
+   "bytes": 26537,
+   "sha256": "28ac5324938d3a9c6cfed8d592e6073bb0d8c86e382ad7c488e90f91151a13e7"
   },
   "EllesmereUIQoL/EllesmereUIQoL_KnownItems.lua": {
    "bytes": 18535,
@@ -3983,40 +3979,40 @@
    "sha256": "f6c51c7cc75ba72beb8dfd1606f5b1185dca53fd50952ffb27c0576e8e1aaacd"
   },
   "EllesmereUIQoL/EllesmereUIQoL_LootConfirm.lua": {
-   "bytes": 2068,
-   "sha256": "e584e88053547bb7cbd988d128be5e378d508fc57a327906e60fa6e3be689101"
+   "bytes": 2097,
+   "sha256": "f15b29f9b0ac6804bbd141050b2654a9e5cc91d549e0052f2e76c4ae48720b62"
   },
   "EllesmereUIQoL/EllesmereUIQoL_LootRolls.lua": {
-   "bytes": 71374,
-   "sha256": "60ff9d5baacf856786cbd5ed326cf955d1506793ed523a3882e471d7963fa861"
+   "bytes": 72107,
+   "sha256": "f1bfd1c0ba56c91655bfbbb7bb7651517d55b56aa607eef3c3a2bf39a0e375da"
   },
   "EllesmereUIQoL/EllesmereUIQoL_MovementAlert.lua": {
-   "bytes": 127115,
-   "sha256": "d3098a19fd8ba99100d11b555d58b631d207841b9dc969f37409c8d008a74242"
+   "bytes": 129535,
+   "sha256": "e2f6322fb748d263ce3ff7d3f1205dbfe9128ed8e88388b7ade59f0de24239db"
   },
   "EllesmereUIQoL/EllesmereUIQoL_PasteCommands.lua": {
-   "bytes": 4532,
-   "sha256": "f1871f184636ee1c22f82d8487bdd690f1ef177358fcd82721ecf06b1868a851"
+   "bytes": 4553,
+   "sha256": "8ff76068869d86edddafc916425d0bf579a33feebbbcb93dc0f4b6719cf67bc7"
   },
   "EllesmereUIQoL/EllesmereUIQoL_RaidBuffCheck.lua": {
    "bytes": 31867,
    "sha256": "2234745005d4379c16698ab5d629a90b535fe94732bb1142a689eca8116a059a"
   },
   "EllesmereUIQoL/EllesmereUIQoL_RaidTools.lua": {
-   "bytes": 102828,
-   "sha256": "dc48e11581c594a862ff36c231fea3e89b33c4838f98110726389ad95c5f2c09"
+   "bytes": 104434,
+   "sha256": "44f3a6892e88fc699c20c655fd1cc65f55df69af13ba88ef0a22c55ab9e6e0ac"
   },
   "EllesmereUIQoL/EllesmereUIQoL_SelfCombatText.lua": {
-   "bytes": 20285,
-   "sha256": "c0a5834df2ec305c9a78fa489af84438708ea27e2fc2f97fa6cc106bfa99f7a8"
+   "bytes": 20831,
+   "sha256": "21489b899acc73a3fea8d9598902dd3c74c9568284d74caf67f9b148339f0840"
   },
   "EllesmereUIQoL/EllesmereUIQoL_Shifter.lua": {
    "bytes": 79200,
    "sha256": "b1cf94ef3ed7094a2a6c8c6259af9559a161e8d74908d3298439b5bdaad68bb0"
   },
   "EllesmereUIQoL/EllesmereUIQoL_TeleportPrompt.lua": {
-   "bytes": 23878,
-   "sha256": "9e7e06085280c8e1503bf59ba002644dd4f99c216d0e1c57efcabbe1febae8f0"
+   "bytes": 23905,
+   "sha256": "b6210b05a713afc639367f9c32b5192518b0b29521d62e3f81f0d7d510acea17"
   },
   "EllesmereUIQoL/EllesmereUIQoL_UpgradeTooltip.lua": {
    "bytes": 5707,
@@ -4027,8 +4023,8 @@
    "sha256": "a146ddb6219873f22f41050354596fb1c7a07bf93a3a203100b75ee730305310"
   },
   "EllesmereUIQoL/EllesmereUIQoL_WaypointArrow.lua": {
-   "bytes": 22417,
-   "sha256": "c6bf2e72c22398df4c2d1c50fbe2f1f01b9bbc12760dd5f292aaa536f3a5851d"
+   "bytes": 26359,
+   "sha256": "eaeb9e98f8c0ff33c80af2c88e8c1819e2c482373b76572aeeb73fb64e188217"
   },
   "EllesmereUIQoL/Media/Arrows/arrow.png": {
    "bytes": 748,
@@ -4075,56 +4071,56 @@
    "sha256": "952a56d0ead8a7b4782e5cb924c9d6edd2896b41af55f00c84f831c03ca5caf9"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker.lua": {
-   "bytes": 18933,
-   "sha256": "bfff95e2405a00aeb875b38adffc78c97c80026f7881d047d37252dddc184b68"
+   "bytes": 19659,
+   "sha256": "73a92e905a52e2df71d1bdfde7cd5e82967f53f8c8ef8e8d1490ec2d8031ef77"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker.toc": {
    "bytes": 887,
-   "sha256": "4a788acbd0809677df986520373bacb958ff1105f35f15ec7d75c0137f74f1be"
+   "sha256": "c48d9bf9029835306032df4b6281fc466e0ea904bfde41ddea8d7aa2da995d96"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker_Custom.lua": {
-   "bytes": 159736,
-   "sha256": "68749f6139f5d8813af7ea32ea0f9771df83bc0b5cea3e81497a0a09e34bb463"
+   "bytes": 162257,
+   "sha256": "cd0a3852a1ef2eeabc8daf3b7cc444f08bda654c447ded6df1c95e04e0128163"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker_Details.lua": {
    "bytes": 39388,
    "sha256": "caf1ce13b24d37b2e7d09ba91877a5ccdf5695e7232648ea6584a1262de8665f"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker_Forever.lua": {
-   "bytes": 47951,
-   "sha256": "d60e97048b93aaf9e1fb091c2e42c30e7069371936cd4cd0b959b3c2366e2760"
+   "bytes": 52754,
+   "sha256": "9fd424d0e3ea6de1bb3d87facac9176488296ef0c782cd1e3c7d3942a37326b7"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker_Kept.lua": {
-   "bytes": 35561,
-   "sha256": "4c52d3387945e166fa49234e0e91af6b0acb6f7e168340ed8a71b7f8ac3ddc20"
+   "bytes": 35690,
+   "sha256": "d1ddee3620952788f89604e8a46115a00275fb62d4b2913c0950d24a011e0153"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker_Position.lua": {
    "bytes": 15280,
    "sha256": "6306abc558b6b6f863551f18c9f40a3da4fa2471134a6f6b53d522f5212e26cf"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker_QoL.lua": {
-   "bytes": 25403,
-   "sha256": "9e86484f82da8128550e3f069f4cae4d45590a8c4b0ebb038f76090d5d2f9db6"
+   "bytes": 25691,
+   "sha256": "c31add907de871ae459f21ff06a8606abda91753de430314b7a336c380ddb7a4"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker_QuestAudio.lua": {
    "bytes": 4893,
    "sha256": "88375f9b3232730605117ac67a84cc03078d0f214e98bdc0458d471757282e31"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker_QuestLinks.lua": {
-   "bytes": 3766,
-   "sha256": "6d5f1159750fbcb41f282e2460fc23778e20bf51d9c1fa1bcbadb4ddd943a0a1"
+   "bytes": 3795,
+   "sha256": "07813c7068a1e04b92b9f6df530c3028ef4afa6cb121c455fc69efec42957f4e"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker_Sections.lua": {
-   "bytes": 39159,
-   "sha256": "18d35c5406c32f46d2b9336929cbeb101fbe326879b7e186cf42279524d2deeb"
+   "bytes": 39306,
+   "sha256": "666c009de12124da5a462c7d45cdc1677aa74c4101c29ffb560a97ef2130fd71"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker_Skin.lua": {
-   "bytes": 92665,
-   "sha256": "c781294f243eb97465c82753ba2a743ec724ac61500100b99f2f3cfa2487f1c5"
+   "bytes": 93038,
+   "sha256": "1cadbd35c10540ea6474e33a2d6096639047467c0c0e4c696b1161e71643fd9d"
   },
   "EllesmereUIQuestTracker/EllesmereUIQuestTracker_Visibility.lua": {
-   "bytes": 26639,
-   "sha256": "0b57361383cf39de1e73fa78719570063f56ef8c3f44dc9c7843916f02daa21c"
+   "bytes": 28015,
+   "sha256": "c5b583fc032be83a0ab1ea5f2a0ca5801114ca4ed3ea6b180123621e7d90eb07"
   },
   "EllesmereUIQuestTracker/media/quest-complete-dynamic.png": {
    "bytes": 3172,
@@ -4167,8 +4163,8 @@
    "sha256": "7b8a1af06d149d4ec4830806bc9b094e7882288536e5e5690c36ad5ac959a64b"
   },
   "EllesmereUIQuickdraw/EUI_Quickdraw_Actions.lua": {
-   "bytes": 65401,
-   "sha256": "b04fff82d023869a5138b31f7257e9201c4a28c5ce21dce83994ba7596f07e1d"
+   "bytes": 69240,
+   "sha256": "4c9bae67cba2ca4fda4ebbc3139c3f664a113487bc01fde43fdaed2577a339a7"
   },
   "EllesmereUIQuickdraw/EUI_Quickdraw_Advance.lua": {
    "bytes": 30010,
@@ -4191,16 +4187,16 @@
    "sha256": "582436d70587844cc74d5710bc57121d7ff63ba2154212c0f095bd4c7afb893b"
   },
   "EllesmereUIQuickdraw/EUI_Quickdraw_Paint.lua": {
-   "bytes": 48093,
-   "sha256": "b4060a2d7f5b18c20caa63dcab93fdbe66ad719d4b2d56785dc9ba530e2696e5"
+   "bytes": 48521,
+   "sha256": "9606fabb7214e606fe688c0393786cbab19007654a5405e6c1a813f67e33ecdf"
   },
   "EllesmereUIQuickdraw/EUI_Quickdraw_Pointer.lua": {
    "bytes": 20043,
    "sha256": "f886d8fc8e55d90548fb2933fc8538fbbfd6096e43da6939f965275624871605"
   },
   "EllesmereUIQuickdraw/EUI_Quickdraw_Runtime.lua": {
-   "bytes": 62512,
-   "sha256": "032e7ed8de3b2fe4c7c41b345f819ebf71e03b4f7bbbfd21b87bff5ae9ba8bd7"
+   "bytes": 64249,
+   "sha256": "5dc5591af54b713b7d6d8bf44c775db2c0add9aa55b01440603c9e1fab9d6e6b"
   },
   "EllesmereUIQuickdraw/EUI_Quickdraw_Secure.lua": {
    "bytes": 60968,
@@ -4215,92 +4211,92 @@
    "sha256": "2de56dd676d1916b6be57721c3e80566f18a1f24064714031413245580d69650"
   },
   "EllesmereUIQuickdraw/EllesmereUIQuickdraw.lua": {
-   "bytes": 48738,
-   "sha256": "b423e932a1220a383255a4f8e79f87660c7a3aa60c20ca7d4addd75d8078454d"
+   "bytes": 49524,
+   "sha256": "144707837f1ffadcf1c1750160b818dccef522cf5f809378da6f28a3700f1fbe"
   },
   "EllesmereUIQuickdraw/EllesmereUIQuickdraw.toc": {
    "bytes": 1447,
-   "sha256": "19ac36efa0f7b775f759f57076550d53d10fd48eecb122922fd20f1ad5c5f56a"
+   "sha256": "31d61b71fc5771c28d7da4ef60edd3233369b984b160611864d5ff29b0a524a7"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Absorb.lua": {
-   "bytes": 66370,
-   "sha256": "2725202c3a3b64d0b448b5afa9a0317400c77936ffd512f2e4ab499df84711f1"
+   "bytes": 66694,
+   "sha256": "34e220c52a85d02d1f3357e1154d7cbcbc5570118c63d1038717e1fc0b9e9e5f"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_AuraContainers.lua": {
-   "bytes": 188224,
-   "sha256": "5b59c9096ffa8619854feb26cdaae238c2cc2a657696422c2d6b23d0a6d91ade"
+   "bytes": 190454,
+   "sha256": "6f44eb7788b4804959e66f7045af871b693ff080e4bef97aec0b00c43d0ff70b"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_BossFrames.lua": {
-   "bytes": 55015,
-   "sha256": "33f93e6e59b23ff975dbd01165dee2b1142c0984ac75ac0ed7274841ae13812a"
+   "bytes": 55210,
+   "sha256": "8ea8e9fa273f9321e5dddc99c8c601cf2227ae44f47ab8c31d2e2670763fbf17"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_BuffManager.lua": {
-   "bytes": 229841,
-   "sha256": "3224ad22637afaa886a0cd192473ae360e2c3347afb0f029e5ab71e179aab1a9"
+   "bytes": 230333,
+   "sha256": "fe61b54507272f0f21b8aff4c6fe4574a4b03dd6ed0c8fa374b0c191979bddd6"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_BuffManager2.lua": {
-   "bytes": 81694,
-   "sha256": "25ce44ad8f241117bebd368f02ad1faf805c1fbc4f03adfd2fc476081e7df58c"
+   "bytes": 82413,
+   "sha256": "05d4ab591e60f407a8b2c3ff401b1971c61702801c32e2807b712618f2568015"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_ClickCast.lua": {
-   "bytes": 243909,
-   "sha256": "d3f346061220decbcc71261e4683c59306b9d7c204a8f10810805298b09d71b5"
+   "bytes": 250313,
+   "sha256": "9c982483e33c88920158bd425e5f878408a76f63a25a74cf82341f83afc275dc"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Colors.lua": {
-   "bytes": 69049,
-   "sha256": "f93bb30aea8510df066f9e6c9403b8cdeb9051c051bcf27fa82d300a830337ef"
+   "bytes": 69627,
+   "sha256": "a04ce84531ca5a9eb09f04b9fa416e483696c57fce430216fdd61a427216df08"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Compact.lua": {
    "bytes": 30539,
    "sha256": "7d12dc9a0a6b566c8337d175f30cbec9c2595eb873b6700ce013b9c855f014a0"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_DebuffManager.lua": {
-   "bytes": 192111,
-   "sha256": "1caf6873847c106142f5a665768bb1dc73b8f37ec04d041b57e520dbf5718393"
+   "bytes": 193028,
+   "sha256": "3290412e12e1af9f6a952934b6d03c8960699418120cf0d1557e2edcfa06ba9a"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Events.lua": {
-   "bytes": 45190,
-   "sha256": "66c9932cbdc0ad708a2c701f28927ac67bf469154a822b6103602a33c4607a7b"
+   "bytes": 46294,
+   "sha256": "a6309ee9765b09e1e8012023c672052f52bf4d99111daa975f04073241c7445a"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_ExtraFrames.lua": {
-   "bytes": 31506,
-   "sha256": "d027ec2c7629dbfd21ba09e3ecb12b72a9c71fd92ec0c8a16e1aabc1858a3ba8"
+   "bytes": 33268,
+   "sha256": "edc467eea6f0df3f308e4cf8e8395974601e7e9f2cc9e6f7e8016d1c887a84ba"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Extras.lua": {
-   "bytes": 27215,
-   "sha256": "ad672c46e34ff14400530d176abf6083fcc2857ce68c404525293c270451720e"
+   "bytes": 27661,
+   "sha256": "f2ca742ae90ddcec5a573d73c473b67290ceb4389bc298a7cb7df40f9dd06810"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_ForeverMissingBuffs.lua": {
-   "bytes": 35627,
-   "sha256": "004810a98c1ab37bcc08dcc5c0851636cc31fbe67adca5cccea72b8950daf1c8"
+   "bytes": 36951,
+   "sha256": "9fb62924539dba9c4939d2d2edafd1c822281a20ae2bc91d2900adc78c69a466"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Layout.lua": {
    "bytes": 28381,
    "sha256": "c3fdb20c08c534eed4280c9928311c75e3b851f845e71ee360ebc0dc059406fa"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Lifecycle.lua": {
-   "bytes": 37030,
-   "sha256": "add2d70dadf9a94eedcaef592234ace33658244860b02a80c50c47fed6764c2e"
+   "bytes": 37995,
+   "sha256": "726fe8aa40ca5830b44e3a8282814d0874c8193457a95af66f2000ab7d692634"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Party.lua": {
-   "bytes": 44553,
-   "sha256": "ff2bd8f9e4456bb7af831e72541caf5861c11fedd97aa9c0f20399ad6602893f"
+   "bytes": 44649,
+   "sha256": "61c4d684687f82dab2e95ea4279da35f489843cd98f5445d342836d9d34c286c"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_PartyLayout.lua": {
-   "bytes": 39055,
-   "sha256": "26e559601755e5463c83eca8314c04167dc7f0e9665e1dfc60044685ff223537"
+   "bytes": 39309,
+   "sha256": "f1f31fd1e4dbc854c3bb5d9a3e25196b8b69cdf104aff4f54f8b08b2cd8544d8"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_PartyTargets.lua": {
-   "bytes": 45415,
-   "sha256": "0ef2c973371cee5039a968c86ed7fcade1ddc95d60d87f7905baec7ed15e295b"
+   "bytes": 45413,
+   "sha256": "a01cf1a49708d0987f39c971c05d53df005b36714dd7b17b92125222c1548f64"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_PetFrames.lua": {
-   "bytes": 80907,
-   "sha256": "36b8eabdf131e2785c6b2039915f6ac31fc9093d4da8982c2964d5007ea6ee23"
+   "bytes": 80919,
+   "sha256": "d0a063a53e5d572525a46ac62651cfd3d39d8fdcee7dc287149decaf7b1ec45a"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Portrait.lua": {
-   "bytes": 50210,
-   "sha256": "a9241679c410ba3f64f092ce61ed62f94b81ac7a38c9c8c4fa47f68454cde810"
+   "bytes": 50978,
+   "sha256": "0b71331ae5841716af68169e90c82e0aebcd57a26c60dbf6751244f483dbceb4"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Preview.lua": {
    "bytes": 4124,
@@ -4315,40 +4311,40 @@
    "sha256": "9f35d66176256db25a9e92c5d36cafd898bde8569342b9015b45a5c53f22dd78"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_PreviewData.lua": {
-   "bytes": 74446,
-   "sha256": "b68847b433cb4ba4afbff98730b7fe4b40d77850d6901df44e3f42c19f7a6671"
+   "bytes": 73311,
+   "sha256": "f7756340f6ee1afba76c823ad76af9b6ee87cf2a11f243bf254d8344e3fb759a"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_PreviewFrame.lua": {
    "bytes": 29392,
    "sha256": "aa1f0fe78cf1bb4ac605f01cf1af1ef75bf5018158a52f107b564da979aef9e5"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_PreviewParty.lua": {
-   "bytes": 29564,
-   "sha256": "35b8788286f98e6533c6435734f1d83eda04c7e9ddb3d33737a085e20e866db2"
+   "bytes": 29490,
+   "sha256": "045999a31223181e965a3f88239919095f6c287595532b5a8938bdf1e3b43466"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_PreviewRaid.lua": {
-   "bytes": 30911,
-   "sha256": "a9dcde2b926ff60c3d2b9b222584a19fe03c6b46c43b46addcf044fd5270e3fa"
+   "bytes": 30920,
+   "sha256": "a7910b00556a257a8961a261f8ce6f796bf612916c7366752c7ff5ba00c7480f"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_PreviewRoles.lua": {
    "bytes": 10640,
    "sha256": "459878fd81991ffe87e4d67130e0606791c2cb0f78cad329bee5ada8e3d52440"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Reload.lua": {
-   "bytes": 47343,
-   "sha256": "8b9b70f04ae02ccab87bfe1850b258d4903d706fa654b1f64202d73139a051a1"
+   "bytes": 48472,
+   "sha256": "8fb98b2b1ca1c2e4bd1f2f3a9a8781de9bc80d7356ea5e802578ef7319cd88ef"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Sort.lua": {
    "bytes": 35117,
    "sha256": "38e0bdd805c324c2680369f15c2107125c139feb22c5a3235809452134d19b50"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Stock.lua": {
-   "bytes": 47261,
-   "sha256": "a517b55a6945cd897e211d1ca361912f031b099795368425d8a210d43fb7d656"
+   "bytes": 47821,
+   "sha256": "afe1614630e3737e10d342a734c82c7dd76ac7f46dc68a957e8dde90caec79a5"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Style.lua": {
-   "bytes": 69043,
-   "sha256": "e8153b901776fd864637700193d925db52d4f1010241f3852ae19a18b4bda566"
+   "bytes": 68583,
+   "sha256": "92362746b9b066eaef63b416ef03d89de22ae03246bff84a919f8bddcc083113"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_TextKeys.lua": {
    "bytes": 3764,
@@ -4359,60 +4355,60 @@
    "sha256": "fe8b30a276e8c7d1fe71f3f8aca8172053a0ebd262fd9143c6977d22dd5f4ccd"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Update.lua": {
-   "bytes": 67115,
-   "sha256": "fd15fca6b3110814d3273ebf2fd9e901cae8016d2f5aa847548b6fb6a62322f1"
+   "bytes": 67177,
+   "sha256": "9dcd7dbf2410ee359df051404f2dd77fab8e29f3e50c5a6008e0320cb9bd53bc"
   },
   "EllesmereUIRaidFrames/EUI_RaidFrames_Visibility.lua": {
    "bytes": 25502,
    "sha256": "71f76628cd4b66960b912c562b70ebb968fad44b3bfc525c69af84e3aabacd88"
   },
   "EllesmereUIRaidFrames/EllesmereUIRaidFrames.lua": {
-   "bytes": 89520,
-   "sha256": "671925a8669c8afa9ea590eba554ea0ed5992c9bc2c33ad417ce841728381518"
+   "bytes": 89669,
+   "sha256": "7aac564c59ca1019590226b6312635637997f7acaff50a5d1aa18fb6627cdd4d"
   },
   "EllesmereUIRaidFrames/EllesmereUIRaidFrames.toc": {
    "bytes": 2053,
-   "sha256": "af858cdffef3228bfbd7da83e2523cb117d267330bd1f03e86476bd69aeba679"
+   "sha256": "d9385fd74d743b5fc284e2ad2f4674511dd97112c2e3d89c3a59cded0b6446e2"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_Advanced.lua": {
    "bytes": 457,
    "sha256": "b07cb3638728772492ba4560c86ce328f41fad3be74e907d5f3a37d4e2695102"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_Anchors.lua": {
-   "bytes": 43731,
-   "sha256": "d2c7aa2d1f60a7f9c046e148e63f600405c51de58a8605159e071990a28f052b"
+   "bytes": 44508,
+   "sha256": "5484b8c371c218f736e665334c2dbb295570f8876ffd89b4c9c4e2bd55ffd7aa"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_ArcaneSoul.lua": {
-   "bytes": 42599,
-   "sha256": "2dd1d0924c0fb0287267b0845b68b7c752089b7b31a735c160fe8aa445f0e706"
+   "bytes": 42655,
+   "sha256": "2b5abf023eb7293435250ebf95cdd5bcd02fdec506bcdffcb838298e4bfcf947"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_BlizzClassArt.lua": {
    "bytes": 20427,
    "sha256": "075907dcafd749e8743276729a14540cc823ff36e59982d687897c8bf1d7fc44"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_Build.lua": {
-   "bytes": 89042,
-   "sha256": "72f9b8a5e8a471790d3c901a2611fce63881fab0e79d3e8a825b7dee38e9e331"
+   "bytes": 88756,
+   "sha256": "7e24a15539ca1c956d039011f86048252073167a9ad3ce93c34099a27937d145"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_CallTotemBar.lua": {
    "bytes": 31663,
    "sha256": "c2bb5e51bb73c9af045121e73fad919c108ded7d77912227ff1863db571c8741"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_CastBar.lua": {
-   "bytes": 103138,
-   "sha256": "c9beed76adf5331a94943a41d12558246bb25a61a8433e13d6b0c41e8f1287c8"
+   "bytes": 103563,
+   "sha256": "3b5da48ebc19c6b6556b76048432c3e3f331a6d68a5b342c0634aea00a6303f8"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_Defaults.lua": {
    "bytes": 35295,
    "sha256": "6911e67311fa1b8ce59fe3f8566aaaeadd4a61a096bafa5c20a1be73427a852f"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_EbonMight121.lua": {
-   "bytes": 13020,
-   "sha256": "59ddd595e804b3205324bf63568143497a24a91f01ca0dda1e9477eff8541087"
+   "bytes": 13101,
+   "sha256": "1b66ab6043efe9847c7fd3895e6ac9bfc9f7111726fa4012ba23eb1a4bb0ce39"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_Events.lua": {
-   "bytes": 52975,
-   "sha256": "3799e8103d5f63641ccdb611bc77b9f1743175b3b1903d1da19cdde14f850eec"
+   "bytes": 54625,
+   "sha256": "4e1e6b56f200969f4fb0c4d23d0829f42e259ad3a1e27dc92e0be6283a5912f2"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_FireBlast.lua": {
    "bytes": 7943,
@@ -4427,16 +4423,16 @@
    "sha256": "4df647dd52240f18395857d9b154e74e89c30e803d2463761c09bafc6ed6a794"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_Frames.lua": {
-   "bytes": 51337,
-   "sha256": "042558af22550fee60936cf7277d76eb9b5dcfd018ff55ed5418da0ee317c57a"
+   "bytes": 52165,
+   "sha256": "4f321f104a43803f0de167c0ad43b2995de01d43aee2c76b63bb05c2772550fc"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_GCD.lua": {
-   "bytes": 30450,
-   "sha256": "2937de0d04491cab18ead3d08bfe7be4cba765f20feade8c7885a616780e4566"
+   "bytes": 30669,
+   "sha256": "c5bf0de9bdf6d72b761be96aefdc05c8bd12361d0627d68e8a4a00067cc5f7ea"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_Groups.lua": {
-   "bytes": 39689,
-   "sha256": "8defbd86c41c1aa6244be529c1f266bf0e1d223ea61f79a17b33095bf66152d4"
+   "bytes": 39745,
+   "sha256": "3f23eb095cbfe3ca2065b41a85ff8d8524ff0dc11de41098f622e0a8886e44b5"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_HealthIndicators.lua": {
    "bytes": 16583,
@@ -4447,32 +4443,32 @@
    "sha256": "37d34a2462d737c8311eea7072d647e300b71c49f28e0c4c56d0b49229dbc60c"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_MirrorTimer.lua": {
-   "bytes": 35086,
-   "sha256": "692d869a1ce220d9e9fa144a267c2051e13f34428432105c451df3f24993c68a"
+   "bytes": 35326,
+   "sha256": "679e3c742f857c00286a7b79ef5b30670a97276c2b63edf1180ab0f429c0d51f"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_Style.lua": {
-   "bytes": 40357,
-   "sha256": "c1b0c2bd32d6958b538d5b4f714cb1b39714fe863b270fce1d7c2026e55267f3"
+   "bytes": 40513,
+   "sha256": "390ae8a4843f06915123f805b700bafbcf639233a3213300b9bf0bfbc06ffdaa"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_SwingTimer.lua": {
-   "bytes": 85797,
-   "sha256": "5f5c247f1d742b873a2d85b26d281aee965a0e02257910b1795b389e299a2e2c"
+   "bytes": 87331,
+   "sha256": "831c72153efd03aea80a85de577ad35fa33ca34f81cc71c7cb4f7d9d88ecebcd"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_Thresholds.lua": {
-   "bytes": 21481,
-   "sha256": "d1dddc6b00259748a2e08cb56ce8959f4a6ffe18f74594a47e7c8cd9c295d31e"
+   "bytes": 22037,
+   "sha256": "8c7c85e9ef46bd230fb23b08f170cd2c7dbb85280ca9b59291f5876877610bb4"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_Totem.lua": {
    "bytes": 21793,
    "sha256": "119e57543c3d037232b802257e925f5a747ee86971b6fdb3faa52bf2230e05b3"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_Update.lua": {
-   "bytes": 188133,
-   "sha256": "0f308dde2776d26c83a99a7147f6f784c92675c38e0304a0053daf3e4d2dca9d"
+   "bytes": 197708,
+   "sha256": "1259eb5886e6c787b28bcc493d7d52f02335d708a964842f312091449b6f5bf8"
   },
   "EllesmereUIResourceBars/EUI_ResourceBars_WarriorCharges.lua": {
-   "bytes": 7579,
-   "sha256": "a978d83451698a97ff9bedb0e90bd50723858665d9353e66c9fb4e02bf160b2b"
+   "bytes": 7937,
+   "sha256": "66048ed4b1979b8bfb84a4d91194dd8244f81b08e1af96f192ceba998d022647"
   },
   "EllesmereUIResourceBars/EllesmereUIResourceBars.lua": {
    "bytes": 40539,
@@ -4480,7 +4476,7 @@
   },
   "EllesmereUIResourceBars/EllesmereUIResourceBars.toc": {
    "bytes": 1238,
-   "sha256": "8d70e6656ebe7be68788a80bedff06545419e7912f494b63890e8f8ebb269a74"
+   "sha256": "b0bbff1307616ac9c3b1f05916b0ce90f2556149814ddf4710ff63cff68841db"
   },
   "EllesmereUISimpleLootCouncil/CombatQueue.lua": {
    "bytes": 232,
@@ -4660,11 +4656,11 @@
   },
   "EllesmereUISimpleLootCouncil/EllesmereUISimpleLootCouncil.toc": {
    "bytes": 1847,
-   "sha256": "24758a76be289f6d1b7085c1ae4a2f84bd238c92469b9be6b3680e30849fbfea"
+   "sha256": "f49a30dba4f69f4d717d1a4c12ceaf4d0bcf57f9fbca5a490051f41423c20449"
   },
   "EllesmereUISimpleLootCouncil/EllesmereUISimpleLootCouncil_Camelot.toc": {
    "bytes": 1783,
-   "sha256": "6aa279f3aae66b98b9d64461b088c914aad40eb4ffe7cead015416fd4f0691c5"
+   "sha256": "2226fd0baef38f293e39f15df775d404a308d0de5542f24f814da81055d153ea"
   },
   "EllesmereUISimpleLootCouncil/LICENSE.txt": {
    "bytes": 495,
@@ -4783,32 +4779,32 @@
    "sha256": "9f640701fe22d80c2cb5e68ed7d6d83d6577799738d0835d43e3360c7379ff4e"
   },
   "EllesmereUIUnitFrames/EUI_PlayerAuraBars_Bars.lua": {
-   "bytes": 67599,
-   "sha256": "87d9bc3d6095e6925f88224aa684118dbc602a19b5a4bac4dde57eb04462cbbf"
+   "bytes": 68550,
+   "sha256": "c10bc0a8ce2e94846d06ff8dce07e1e41d340ca0a958e9d7545a5ceafad651b2"
   },
   "EllesmereUIUnitFrames/EUI_PlayerAuraBars_Config.lua": {
-   "bytes": 29045,
-   "sha256": "8965ee19b81b2ff70df371a9c7ec991559f174bdc53233a59735bdaa1aa2ddb0"
+   "bytes": 29075,
+   "sha256": "ffa80f3fce71a9bfbe59c441424018ae5146f7a74eb01a7e9e9dbd9a81f4e860"
   },
   "EllesmereUIUnitFrames/EUI_PlayerAuraBars_CustomBars.lua": {
-   "bytes": 28311,
-   "sha256": "3101b6981fa93869e4faad01a68d4b86810b8844b6b2b8da00d22a9f96529193"
+   "bytes": 28301,
+   "sha256": "33e5c34ce22ff7557be0ef228af3fe49095c850d5dd4d8b2dcb65d82e4109ac2"
   },
   "EllesmereUIUnitFrames/EUI_PlayerAuraBars_Filters.lua": {
-   "bytes": 44076,
-   "sha256": "acd57b416ce7f4efdea06aaa82941b431ec87db1cf2a582b834a276b99792c54"
+   "bytes": 43603,
+   "sha256": "b44e8592ccb16890c10881dff8734238eca45d0dc22f7af077995804e8598354"
   },
   "EllesmereUIUnitFrames/EUI_PlayerAuraBars_Groups.lua": {
-   "bytes": 26291,
-   "sha256": "5c1bb5e3c991083a91b8bd4ff963751e9f6b366de08b04f757978792914b483c"
+   "bytes": 26358,
+   "sha256": "7600d5a3c7b7a04aff3e1ecfa1a12c429eba65e50a275ad2948dfdafa0e859ef"
   },
   "EllesmereUIUnitFrames/EUI_PlayerAuraBars_Lifecycle.lua": {
-   "bytes": 22290,
-   "sha256": "91ef27ab04e9dd3fb403c6a610b852b00257e2f6baa9421aaa187fef3150134f"
+   "bytes": 22406,
+   "sha256": "364fc32f6d0fb68006d7c256dcd59fa4e6108995eca66f15f0d8cf0f0f2d035a"
   },
   "EllesmereUIUnitFrames/EUI_PlayerAuraBars_Preview.lua": {
-   "bytes": 74334,
-   "sha256": "3a53debb7c2a359bc869cc67db88ca2503fddc89383690de843e9de1da0cb11b"
+   "bytes": 76433,
+   "sha256": "cb12bb00f4ca6483a6159a58a96ffaedab1cf10b2c9550f70324b0cb24d1c368"
   },
   "EllesmereUIUnitFrames/EUI_PlayerAuraBars_Style.lua": {
    "bytes": 37494,
@@ -4819,24 +4815,24 @@
    "sha256": "a5c5199b96e34102c4598928b3cefe2d1b44aeed888c146c8c313fbc0a38f284"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Absorb.lua": {
-   "bytes": 81545,
-   "sha256": "a99bbdecec5dbe293f156d293aa09d6ddd8d10cf71333f64b2be3bd6d4c1e31d"
+   "bytes": 82022,
+   "sha256": "cb8147676b25b9b6d1e99c52e7c15615e59e2baae1166f36673766e27435dd2c"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_AuraContainers.lua": {
-   "bytes": 213121,
-   "sha256": "85fd25dbb643c32d33b23fbf980160237083131e81b3239ba2a261a52179f5d1"
+   "bytes": 214772,
+   "sha256": "d30a517c242bd965394c9a4aee36345b2b5576c0f2f0f95950cc20b362e8a76e"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Builders.lua": {
    "bytes": 62161,
    "sha256": "06d771ceb26a7b0e441a3166d192ce4f8fb74c5d4e2817781859cab1308f77a9"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Castbar.lua": {
-   "bytes": 98440,
-   "sha256": "9423cc8bce6ff392a35c87c8ae194c10e7969f6cf4c87070548de07974ef7ce9"
+   "bytes": 97238,
+   "sha256": "695aa32b2418e5c953bf32be4a38565b6bc6f0537131882cace6daff0d1ed276"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_ClassPower.lua": {
-   "bytes": 38508,
-   "sha256": "5a0b33d1a11955ebd8c9e954f1e674fc93e97a85b67d6de8b353adaf2e242023"
+   "bytes": 43502,
+   "sha256": "42564935e4c5e76875f00772b8d32c523e20c9510a41ba11d9827931e9797baa"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Engine.lua": {
    "bytes": 53816,
@@ -4851,72 +4847,72 @@
    "sha256": "bcec4e467f58c7641693a7b524bdf954cb826c652ec718375fd11c1d0c5a4218"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_ForeverFormBar.lua": {
-   "bytes": 13155,
-   "sha256": "0547642eb2550f172a3d4ca5433ae21b0db3cce5bf7f214d393cfb915bdcab88"
+   "bytes": 16787,
+   "sha256": "554c0af7d91a99f4a75f1d0caecbf3693c2162b7504ecaf860073cbd078b7b48"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_ForeverImbues.lua": {
    "bytes": 13069,
    "sha256": "1ec61317446b4503a6fc7b3f57f0a1e776be5218a1bb114eb40fdb3994a3de44"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Init.lua": {
-   "bytes": 140613,
-   "sha256": "ab5c61d30d87446e996cb13d027401aa3dccac42ef595e274c29b3ca88dbef6b"
+   "bytes": 143487,
+   "sha256": "50b799ee56fac6778006a9dafd8913ca33d20a504864fd3496acd537d0ee876a"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Layout.lua": {
-   "bytes": 47416,
-   "sha256": "6e6184bc8fdede69eacd1f1e92c68c72603f60924ef3349fc25fa0ec16a658dd"
+   "bytes": 47800,
+   "sha256": "3db92305ba2b91ec8ccaca40657555acc4e13579bce1311e223fb7e1a0843ac4"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Lifecycle.lua": {
-   "bytes": 19538,
-   "sha256": "390e0cf00cb7c759d9b8b31857895a830bf863aced840cd808c97a34004b36f9"
+   "bytes": 19333,
+   "sha256": "3b7cbb97e919beff2fbccb4ac7d72809a0c02ea1901afea4640467fb59373cea"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_OptionsSetup.lua": {
-   "bytes": 39788,
-   "sha256": "224feed49345d7b06a133f94dfc4c084c813408f6de849279789907c92618c0d"
+   "bytes": 42968,
+   "sha256": "d5d1e824bb30511687eb24ba7ae4e8ef1fb1c558d46070ef5d242ecc3081e0a5"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Portrait.lua": {
-   "bytes": 90931,
-   "sha256": "662f9c7d742972b67cde430cd5d96bbc821536d53a4d1a45acb2986b80a32846"
+   "bytes": 91588,
+   "sha256": "19a288797d3beae3640d5ab360c066ca3dd9c8ffc402e2a03207fcef33227207"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Power.lua": {
-   "bytes": 41834,
-   "sha256": "8b064b9ae66e6c63488b622f181db89a2b9ceb0a5ca91d5b80ed8aa3726ef19b"
+   "bytes": 42304,
+   "sha256": "3414c191a02d5ce3c2b72afe33d07cdad7cde63574570ede01cac08b27c97c6b"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Reload.lua": {
-   "bytes": 119760,
-   "sha256": "95b08968485832a0d2c273152b87e2475563dc3476a559b87ba456027f2d4dd0"
+   "bytes": 121927,
+   "sha256": "11ef8c8cc3bab4a5977fc489bc3eadd2de3491983ff502cdcb6b825d86f8fe8a"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_StockStyles.lua": {
-   "bytes": 99334,
-   "sha256": "c8a320ae86881e7f7af9787f5b8b984e0295241cb69b70130ae1a4f783486a43"
+   "bytes": 99342,
+   "sha256": "f44a67d1730e0440ef1f602ebb6c21f5ddabaa9d71673cce41067f4798948b2a"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Text.lua": {
-   "bytes": 74697,
-   "sha256": "e355adaa21c370578e9a91ac6e47f9108b0ee0f10480349d191bfb2292f4c347"
+   "bytes": 74649,
+   "sha256": "68291ab70282c73fb80b47ee2378cb20982f2362b3a5fd9f30b3df66b73de4c2"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Threat.lua": {
    "bytes": 10175,
    "sha256": "c42796b9c04a143c9ce15958956da66a4a844d9747d6f8eea7ff768af5e1298f"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Unlock.lua": {
-   "bytes": 30366,
-   "sha256": "2b3ee16f21f69e4ca9112f11edba1fcfcb37ba50cf940ac6396420d6ca8b34a4"
+   "bytes": 32006,
+   "sha256": "e1f30b8ff71790906a340e78122088333cf86760956a8b336af7d186ae5cdfc4"
   },
   "EllesmereUIUnitFrames/EUI_UnitFrames_Visibility.lua": {
-   "bytes": 15573,
-   "sha256": "102518b4832fc1bed6db0a3bf4d5bb53274e0e7c43462f7b9b2abd238c215b35"
+   "bytes": 17046,
+   "sha256": "007705348b80faa773c9435050451d4c92cbad54af9edc0163708ecb1aacdcc5"
   },
   "EllesmereUIUnitFrames/EllesmereUIUnitFrames.lua": {
-   "bytes": 155836,
-   "sha256": "822e5713de590452770da2db097b984caf348c03e3736292323c3ed9bf005f32"
+   "bytes": 160587,
+   "sha256": "a5c67745246143f5c5294aa934ece4d628d73ae64fab09d2a02c08204583a931"
   },
   "EllesmereUIUnitFrames/EllesmereUIUnitFrames.toc": {
    "bytes": 1427,
-   "sha256": "d0c3d0d082615f34013ee8a24a18fc4480465b2ce4c3d7fbba85a16345362427"
+   "sha256": "32c63db9d4cc6c66f1628f6eaacdd1c9059ebe0de3db0b2af0123b6e6c347992"
   },
   "EllesmereUIUnitFrames/EllesmereUIUnitFrames_PlayerAuraBars.lua": {
-   "bytes": 41844,
-   "sha256": "feedd6f4ff8177ed7d5a27bf9bc6456f2c7efc64b37bfde5cea6a3979677260f"
+   "bytes": 42200,
+   "sha256": "1831fe6fa1771c840f731a2f54bb09f3fbfc9888361d6ceb3b16aabe0e19b6ad"
   },
   "EllesmereUIUnitFrames/Media/blizz-target-merged-mask.tga": {
    "bytes": 32812,
@@ -4967,8 +4963,8 @@
    "sha256": "ca250362d97f18f8db3427ac785c0c251639e51d187c0616c7d6418d08eebcd8"
   },
   "EllesmereUI_Colors.lua": {
-   "bytes": 37210,
-   "sha256": "b8179a3d60ce99d1130261fe3848b70d0b327337cf272e4b400b96674f99ae79"
+   "bytes": 37802,
+   "sha256": "97dcb3fd8b52d42d6015658ee701314891c4e73b827e7f5bdd1d3ff302bf1414"
   },
   "EllesmereUI_Communities.lua": {
    "bytes": 10880,
@@ -4979,28 +4975,28 @@
    "sha256": "f59ebe4a4e54d368c2741a1a08c98c29cd54bf43716678fcaaa24a5b9b386c3f"
   },
   "EllesmereUI_DebugMode.lua": {
-   "bytes": 8896,
-   "sha256": "cb6c9724973d40b4563ca9bce58e6c8e96ab8c6a4f2bc5126f7c21f58c5c9f23"
+   "bytes": 9468,
+   "sha256": "d28dfcb5d7a351a7b55f23632448cacf1a9a21aa13b9bf6d6fde4e65b42eedea"
   },
   "EllesmereUI_FirstInstall.lua": {
    "bytes": 1006,
    "sha256": "a3013bf14a6a526a54798bfc5b83fad2c128517b3987d186af4647af3bd4f547"
   },
   "EllesmereUI_Fonts.lua": {
-   "bytes": 69346,
-   "sha256": "e09aa58b03a721bf0dd7679bff8a62f5cce17e7a11fcd1b7299533fc771ce12d"
+   "bytes": 69700,
+   "sha256": "be532d2ee4df241311c11ce8651155da92284833d648fd20a607c4a0ffab57b8"
   },
   "EllesmereUI_FriendsKit.lua": {
-   "bytes": 77364,
-   "sha256": "c5dfb61da52e5817b2b3569b8e483507e5773cc866682673334d122c4db705c1"
+   "bytes": 77354,
+   "sha256": "e148c1a3057d2a4137cfc0c9082152e66c365cd054499dc2b10e768fc7dd866c"
   },
   "EllesmereUI_FriendsList.lua": {
-   "bytes": 81959,
-   "sha256": "f0bd0c4e521c45b469cbc50cf161780b5b3c8a26bb8abbc9c9f513932e390a7c"
+   "bytes": 82417,
+   "sha256": "fa04b5e0d51a7cb2c796e8781d446baf34f336b6c5c7dcbe4782c45c4aa83ae1"
   },
   "EllesmereUI_GlobalSearch.lua": {
-   "bytes": 88510,
-   "sha256": "8a7735f291bba0dac807ba33057bc887493e6bd644f9593aaf32fe3e93ebdd4c"
+   "bytes": 91022,
+   "sha256": "f74377cb2cb06f07137103c6039d5bd435901b8741c03e2551c7a95914699ec8"
   },
   "EllesmereUI_Glows.lua": {
    "bytes": 83820,
@@ -5015,28 +5011,28 @@
    "sha256": "8a627539ffd25179a55c51670624cbb2e849abcb0307e1a89c1976eb4f01472d"
   },
   "EllesmereUI_Kick.lua": {
-   "bytes": 18115,
-   "sha256": "f9919cabf9c8b571b87fa57d5c408b8233f004b44ea87fb61d9bffc99bde62c4"
+   "bytes": 17893,
+   "sha256": "ab1ca2f6819d3be96ea293064b5da83b627f87fdcb24f065dcc94780e0322388"
   },
   "EllesmereUI_KickData.lua": {
-   "bytes": 11430,
-   "sha256": "01a71798b5b15c9c91fff23b73e768c2b4560862c98187165b26bfd4f9061528"
+   "bytes": 11429,
+   "sha256": "7234668cb2b804240e54fcf4fdcab4864bb71debef8b2924fe0ec29d2a468a08"
   },
   "EllesmereUI_KickTrackerPopup.lua": {
    "bytes": 23516,
    "sha256": "e13ee3895f34329771d056eaa61f71fb9e3399fcacf4089971e66caba0c93971"
   },
   "EllesmereUI_KnownItems.lua": {
-   "bytes": 11654,
-   "sha256": "8c93f16c2771c8b0f879f66a95cf0b9bb200cd338603d8c1f10d2d23c38ddff2"
+   "bytes": 11860,
+   "sha256": "ab6a6a470c4be5374f1ae3ac5460ff0549a7d77f1bbe7d5f457d66dc856a77e3"
   },
   "EllesmereUI_LayoutSets.lua": {
    "bytes": 82912,
    "sha256": "d1bdd3cbe11be6f0dda15b904cadcb008bfeba2ea9dc1f7053181ee0a29f79ba"
   },
   "EllesmereUI_Lite.lua": {
-   "bytes": 31173,
-   "sha256": "240eb16d3fbc5c6333e123e7cf7fa3a57a2c96f966a84b07e5006feeca5ba9b0"
+   "bytes": 30201,
+   "sha256": "e73a5ceedf12a84fbc43966bae167214c83ff6be6f0a88676a3b415969e1cbac"
   },
   "EllesmereUI_Locale.lua": {
    "bytes": 14193,
@@ -5055,8 +5051,8 @@
    "sha256": "3630fd8aaa4b968f9e53cc9325c8e469fbfa735aeb894016d0585bc15e9880c0"
   },
   "EllesmereUI_Migration.lua": {
-   "bytes": 296171,
-   "sha256": "bffb3a75459054e19ada994b2191d204a1536ebc6db74a69f77e38e389395b4c"
+   "bytes": 311947,
+   "sha256": "d1e232d81a7c2b2c7e88e2057d7a11882fe3bfe625b5e1c519adc5956a3037d2"
   },
   "EllesmereUI_Motion.lua": {
    "bytes": 89543,
@@ -5067,84 +5063,84 @@
    "sha256": "fd236ef08e53ed17936ddd6a465511c46005fc64400941a16e8b3684562c85d9"
   },
   "EllesmereUI_NumberFormat.lua": {
-   "bytes": 25001,
-   "sha256": "e288e6b9c91365e13884e590f875479bedabea0c336af7614b9d4b206d22ec56"
+   "bytes": 25136,
+   "sha256": "25823bae59a61fb7a7a97d80141083ee74cf2341cd2b6e5435ba8c71004351f1"
   },
   "EllesmereUI_Panel.lua": {
-   "bytes": 318588,
-   "sha256": "02d0dc7216c823d478cc312866d2f56ed45559a0b2d9f50d82e45b92efe336c0"
+   "bytes": 323931,
+   "sha256": "3d9b25d885de1fa50a135d6941adf515e468f252238046268a8040cac7bbd703"
   },
   "EllesmereUI_PartyMode.lua": {
    "bytes": 45922,
    "sha256": "ebc0fad053bac42718853a2b98755f38fa8b48dd9b81bd10e40a34342d19c617"
   },
   "EllesmereUI_PixelPerfect.lua": {
-   "bytes": 137152,
-   "sha256": "763e1fbdc8375f321c3c47d258c3d959d5f0d344ee344a14ad7156078c07b772"
+   "bytes": 137492,
+   "sha256": "fadfd5925719760727c85ee4773a5ee040bbe286c7627719b00003b1b4a62f94"
   },
   "EllesmereUI_Popups.lua": {
-   "bytes": 92148,
-   "sha256": "84a1b3890d91989a42854aa8e85e5e8948f5d15275f878cbd9c84d0980d0bac0"
+   "bytes": 97195,
+   "sha256": "5922537fb0cecd9e6a1a980b979cccc2d3b7f6191fc1204a760c8d110516657d"
   },
   "EllesmereUI_Presets.lua": {
-   "bytes": 58107,
-   "sha256": "32ce375f76a3d6151b55d4c2813d40b4741b3b2ce741eac8751fcc52796ff434"
+   "bytes": 58248,
+   "sha256": "9afd3370bef13e1439eb4db63fd8e0f4bfbb0543e8d936242e97897e6c7615a4"
   },
   "EllesmereUI_ProfileSync.lua": {
-   "bytes": 59044,
-   "sha256": "10864ca9cb23d2174984193de00cdf9c10e538d883fce8a859ee1af374ee79f7"
+   "bytes": 68561,
+   "sha256": "47f31dfb9727741617191e792779eb84e4d54c2416b902acd55f9a031b9dbebb"
   },
   "EllesmereUI_Profiles.lua": {
-   "bytes": 317159,
-   "sha256": "7491dd790ecbf33725ac20c221f47bcdca0e6985efe0d10133d42a4c37f3554c"
+   "bytes": 361547,
+   "sha256": "952bdb74959c8bf10c3213798ef7b7aa908a789f3deb72f3d99022f7acc4e7f3"
   },
   "EllesmereUI_Range.lua": {
-   "bytes": 27607,
-   "sha256": "a0c463da6cfe34198df8744f38f283330cd9159555cdeaf0f67c80889f99fecb"
+   "bytes": 27616,
+   "sha256": "965ec3357eeb75efbd69f67240183cdd2ba4cfa0d56ddb568297f9bd2ea85729"
   },
   "EllesmereUI_Release10Popup.lua": {
-   "bytes": 40546,
-   "sha256": "7cf5a2f4e3fbed26de97d6fc60355e7a7810db2e7a2d320fe26e6ab7fe7443de"
+   "bytes": 40196,
+   "sha256": "222441721f0a68db1755959e41440f79b92b01ce16c6f062b8cdf5404f83eab4"
   },
   "EllesmereUI_RetailAtlas.lua": {
    "bytes": 37742,
    "sha256": "12c280f78b76d87b031befa69e91a2ae5765ba675b059b153f84e32ec5ad08a8"
   },
   "EllesmereUI_RoundedCorners.lua": {
-   "bytes": 97270,
-   "sha256": "905b5856acab7d199e87df75e75c7421b918b355f7d615704de172b1dcc73b1b"
+   "bytes": 98288,
+   "sha256": "dc79bbf861361b56bfbdfd020da7a5a93c9f0fb7b0971c848e66f5a0205b8d79"
   },
   "EllesmereUI_SLCPopup.lua": {
-   "bytes": 23151,
-   "sha256": "f7a4227549eb9d87450fc5dcf11af86cd95a4e4ade088590f06dfa2b5cb89527"
+   "bytes": 22754,
+   "sha256": "30cfffec16d7a19875a1d1d3e804b7e112130809e4a00fcb563affcd6d61e10c"
   },
   "EllesmereUI_SetupWizard.lua": {
-   "bytes": 67096,
-   "sha256": "4c09134974795f007f33972494d207aafe729126a2062fbee96f2fa11d547a19"
+   "bytes": 67335,
+   "sha256": "e44663836abf21e548a168d935c78dcaca7eeae93a31054aa078df9d1c8f5881"
   },
   "EllesmereUI_SetupWizard_Layout.lua": {
    "bytes": 57852,
    "sha256": "02647ed1b4cbedd1c4f7b40030456e40b547f13c8846faae6b6f06e363e1ae64"
   },
   "EllesmereUI_SetupWizard_MotionTheme.lua": {
-   "bytes": 12982,
-   "sha256": "4e0b018301109d189305fa4591ae52b9db95bad94770c929657f513094e41394"
+   "bytes": 13088,
+   "sha256": "d7b8a5133eb7fed5c7387bd38fbcff29552c1f752175be12d506e34acb2d32c8"
   },
   "EllesmereUI_SetupWizard_Windows.lua": {
-   "bytes": 25517,
-   "sha256": "b7e6c2c885d272452783aae9050e78548fcf944edf0375f6fd3c1e6700ce8e34"
+   "bytes": 25733,
+   "sha256": "3eb27f327eb5f37bae80c172a76cdf631300f29acf19472114ea98d1e0bc91c7"
   },
   "EllesmereUI_SharedHelpers.lua": {
    "bytes": 98398,
    "sha256": "45fb67472ec4054af2aaf82db97d1a5612f1a3e981d032e3ccca091b0015195e"
   },
   "EllesmereUI_SignupHelpers.lua": {
-   "bytes": 13603,
-   "sha256": "205c638400e9278e4f256ac0a3346aba7a132bbda3eb11eb5965fa3bc00d68f8"
+   "bytes": 14342,
+   "sha256": "a0565587e0db6bd83a23d8ded7ef82a172e9c855d51700fefc514a75f5efb05e"
   },
   "EllesmereUI_SpecOverrides.lua": {
-   "bytes": 44375,
-   "sha256": "df799c2c0216c3ed536268ee4a55c472ba988134f6f86bcb6b6affe72d06cf25"
+   "bytes": 47455,
+   "sha256": "6f839fb708c1330442a3119cc7e790fe0ad496d518242023e7f071a327277fad"
   },
   "EllesmereUI_SpellCostPrediction.lua": {
    "bytes": 12914,
@@ -5171,36 +5167,36 @@
    "sha256": "3ecd7e18c4246aa3d51960418362f3c1658f98eabd1d50956e499d55d3000912"
   },
   "EllesmereUI_UICore.lua": {
-   "bytes": 94039,
-   "sha256": "526777089c2b8f1a20e4bf3a8ee6eef647ddd2966e524b13d10d546797b1aefc"
+   "bytes": 94156,
+   "sha256": "1acb214252025e11787d4c3ddd09dcd787d6e6f962656e7439b99c60f732c2de"
   },
   "EllesmereUI_Uninstall.lua": {
-   "bytes": 38199,
-   "sha256": "9d54d5aea58eee21e5e9c48498e4756b2f2a5e947fc3b00f332f5c4a27934972"
+   "bytes": 40576,
+   "sha256": "87c596b491c88afbbe8a15f13d1512fa0800166467868f1ff1d5396f051b3d4e"
   },
   "EllesmereUI_VideoGuides.lua": {
-   "bytes": 55324,
-   "sha256": "f63fbab48507ce5946635cca16c289229d212a64d7558fc5425d497f02e3b9b2"
+   "bytes": 55368,
+   "sha256": "bf4266035e6d28452f65a3e6ae2ba423b69df6e570b7776daffbc0bd103f59ad"
   },
   "EllesmereUI_Visibility.lua": {
-   "bytes": 62432,
-   "sha256": "5a5a815213680ec1c054dead4fc8d75e359ca8afcfdf03cc84275a05cbc13e0f"
+   "bytes": 62136,
+   "sha256": "9858f9ab5d73536ee128717d14ea930695434e4ce9370930d1992847c4d6f3a6"
   },
   "EllesmereUI_VisibilityRules.lua": {
-   "bytes": 28409,
-   "sha256": "ebacc59822d9a181b6ae60fcc059b9ef02ac8138eecbc5373e12fe8e3eefb534"
+   "bytes": 28597,
+   "sha256": "0f3c89da084a9808f0fca9cc35c6fb1777efaa3ef82602597765389a07a3101b"
   },
   "EllesmereUI_WarriorCharges.lua": {
-   "bytes": 46032,
-   "sha256": "e9e60dc26b3beab527b0526e73df3fc8831aa7a4a31fce07ecf89902fce9ea90"
+   "bytes": 48409,
+   "sha256": "1b723a87810cf3894396db1ba45d241356f4e93fb66c11d835223071d3bf7778"
   },
   "EllesmereUI_WispAndRuin.lua": {
-   "bytes": 13166,
-   "sha256": "6867360f6e089038d8fb5432d8e4564c5d3875613c3047b0bee53aaeb04ccf9c"
+   "bytes": 13769,
+   "sha256": "4fb861bc5d9f20be9f224a2b0a96f22de715e0630e78c5d7d013100a6ecd81c7"
   },
   "PLUGINS_API.md": {
-   "bytes": 49527,
-   "sha256": "6314787d061ae7f985cbd0fecc1df1d2ed5a5e0ee2a9d162236e13aede434852"
+   "bytes": 50105,
+   "sha256": "89b403e232a4ec06ef48557c5a9854f4bd0dd3b6919135f1398198459a371641"
   },
   "README.md": {
    "bytes": 1186,
@@ -5769,6 +5765,38 @@
   "media/icons/class-full/arcade.tga": {
    "bytes": 604648,
    "sha256": "ffac55965468ff1feac086749342b6ebf2eeabba4093242adb1e9fc5fc3671dd"
+  },
+  "media/icons/class-full/by-id/arcade.png": {
+   "bytes": 129529,
+   "sha256": "caf51a49fed0bba2b16dcbed667d9b19717c879adae52dcfd31c242750348013"
+  },
+  "media/icons/class-full/by-id/glyph.png": {
+   "bytes": 113555,
+   "sha256": "3ace97792321e47f8f460082f0ec9e63ed26feaf7ccf24b3c385dd11b140eefc"
+  },
+  "media/icons/class-full/by-id/legend.png": {
+   "bytes": 101836,
+   "sha256": "6c3785ca737280997ba06c6c32877aaf9f1a2349e78213f8a3aee8cfb462ef2b"
+  },
+  "media/icons/class-full/by-id/midnight.png": {
+   "bytes": 115763,
+   "sha256": "8a17826078f2b3a9f94d79f8adc33d4e9af3c536df92458fc2ee6c11395f0af4"
+  },
+  "media/icons/class-full/by-id/modern.png": {
+   "bytes": 147829,
+   "sha256": "9073f7364ec9608bf6d415df1262779e06b83c185676b315975caf7a3b4e035a"
+  },
+  "media/icons/class-full/by-id/pixel.png": {
+   "bytes": 77075,
+   "sha256": "8ee3883006e4238da146e6c6576a4b9acf25cebc1c19ade0ed9383c74483359f"
+  },
+  "media/icons/class-full/by-id/pixelsComic.png": {
+   "bytes": 71184,
+   "sha256": "59e01fc2baa2d11aa915570136632140bbd5cb4c9bddeccdde05a4ea0561ada2"
+  },
+  "media/icons/class-full/by-id/runic.png": {
+   "bytes": 112307,
+   "sha256": "7c21d24025b4a0cbcef2486d391923c859258f46f2d539ebc3b15f3b155e4048"
   },
   "media/icons/class-full/glyph.tga": {
    "bytes": 518296,
@@ -9219,12 +9247,12 @@
    "sha256": "f6c1604c9ba047bef8ed416b03c9d31f117ac3267124f1d0a963ba6e3aed6033"
   }
  },
- "last_changed_utc": "2026-12-26T15:13:44Z",
+ "last_changed_utc": "2026-12-27T03:44:25Z",
  "source": "https://github.com/EllesmereGaming/EllesmereUI",
- "total_bytes": 85100888,
+ "total_bytes": 86605087,
  "upstream_commit": {
-  "date": "2026-12-26T08:38:39Z",
-  "message": "Merge pull request #4156 from scavienger/locales/koKR",
-  "sha": "4ef258b53d4cd2a316b7967a91b281146d1cab4a"
+  "date": "2026-12-27T02:36:14Z",
+  "message": "Merge pull request #4166 from JuJuFX-dev/fix/cdm-tip-overlap",
+  "sha": "b02f7a230f8758e8c9238a5505e2f64b62af3e0d"
  }
 }

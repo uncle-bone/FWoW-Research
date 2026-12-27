@@ -46,7 +46,7 @@ local raw_G = getmetatable(_G) and setmetatable(_G, nil) or _G
 local ATT = rawget(_G, "AllTheThings") or {}
 
 local out = { npc = {}, obj = {}, quest = {}, item = {}, qg = {}, qe = {}, spz = {}, drop = {}, odrop = {},
-              vend = {}, rew = {}, start = {}, cat = {}, files = loaded, errors = #errors }
+              vend = {}, rew = {}, start = {}, inst = {}, ind = {}, cat = {}, files = loaded, errors = #errors }
 
 local function num(v) return type(v) == "number" and v or tonumber(v) end
 local function addset(t, k, v)
@@ -146,6 +146,68 @@ for name, cat in pairs(ATT) do
     out.cat[#out.cat + 1] = tostring(name)
   end
 end
+
+-- dungeons and raids (2026-12-26): ATT's Instances, one row each: { i = ATT's id, a = area ids, lv, raid, b = the bosses in ATT's
+-- order { n = npc ids, e = encounter id, i = items }, r = rares, q = quests }; and ind["c<npc>"] = area ids for whoever ATT has
+-- inside without a spot of their own (outside the quest list, whose givers can stand anywhere)
+local QUESTS, RARES = -45, -46
+local HEADERS = { [-63] = true, [-19] = true, [-56] = true, [-31] = true, [-58] = true, [-55] = true, [-47] = true, [-44] = true, [-12] = true }
+local function areas(o)
+  local l = {}
+  if num(rawget(o, "zoneTextAreaID")) then l[1] = num(o.zoneTextAreaID) end
+  for _, a in ipairs(list(rawget(o, "zoneTextAreaIDs"))) do if num(a) then l[#l + 1] = num(a) end end
+  return l
+end
+local function itemsof(o, l, deep)
+  if deep > 6 then return l end
+  for _, k in ipairs(type(o) == "table" and (rawget(o, "groups") or rawget(o, "g")) or {}) do
+    if type(k) == "table" and not num(rawget(k, "questID")) then
+      if num(rawget(k, "itemID")) then l[#l + 1] = num(k.itemID) end
+      itemsof(k, l, deep + 1)
+    end
+  end
+  return l
+end
+local function inside(o, row, how)
+  for _, k in ipairs(rawget(o, "groups") or rawget(o, "g") or {}) do
+    if type(k) == "table" then
+      local h, quest = num(rawget(k, "headerID")), num(rawget(k, "questID"))
+      if quest and not rawget(k, "itemID") then
+        addset(row, "q", quest)
+      elseif h then
+        inside(k, row, h == QUESTS and "q" or h == RARES and "r" or HEADERS[h] and "x" or how)
+      else
+        local ids = {}
+        local id = num(rawget(k, "npcID") or rawget(k, "creatureID"))
+        if id and id > 0 then ids[1] = id end
+        for _, c in ipairs(list(rawget(k, "crs") or rawget(k, "cr"))) do if num(c) and num(c) ~= id then ids[#ids + 1] = num(c) end end
+        if how ~= "q" and #coords(k) == 0 then
+          for _, c in ipairs(ids) do for _, a in ipairs(row.a) do addset(out.ind, "c" .. c, a) end end
+        end
+        if #ids > 0 and not rawget(k, "itemID") then
+          if how == "b" and #coords(k) == 0 then row.b[#row.b + 1] = { n = ids, e = num(rawget(k, "encounterID")), i = itemsof(k, {}, 0) }
+          elseif how == "r" then addset(row, "r", ids[1]) end
+        end
+        -- (quest items' creatures and what a boss's own list names stand inside too, but nothing in the quest list counts)
+        if how ~= "q" then inside(k, row, "x") end
+      end
+    end
+  end
+end
+local function instances(o)
+  if type(o) ~= "table" then return end
+  if num(rawget(o, "instanceID")) then
+    local a = areas(o)
+    if #a > 0 then
+      local row = { i = num(o.instanceID), a = a, lv = num(rawget(o, "lvl")), raid = rawget(o, "isRaid") and true or nil, b = {}, r = {}, q = {} }
+      inside(o, row, "b")
+      out.inst[#out.inst + 1] = row
+    end
+  else
+    for _, k in ipairs(rawget(o, "groups") or rawget(o, "g") or o) do instances(k) end
+  end
+end
+if type(ATT.Instances) == "table" then instances(ATT.Instances) end
 
 -- items and quests ATT lists as never implemented (e.g. WoW Forever's "Beta Event": epic items low-level
 -- creatures dropped on the beta's last day, in the client's Item table but not obtainable in the live game).

@@ -40,7 +40,7 @@ PASS = ["qx", "nfac", "dng", "ind", "spwz", "wpath",   # single-source detail ta
         "zbord", "abord", "agrid", "tgrid",
         "qrw", "ptl", "qwk",
         "qgreet",                                                   # questgiver greetings (MaNGOS dumps)
-        "nyi",
+        "nyi", "inst", "indx",
         "trainer", "tspell", "vlim",
         "nsvc", "nevent", "gevent",                                 # NPC services (npcflag), event-only creatures (MaNGOS)
         "nspell",                                                   # what mobs cast (MaNGOS spell lists + EventAI)
@@ -144,6 +144,16 @@ def merge(sources):
             rep["sources"].setdefault(n, {})[t] = len(data[NAMES.index(n)].get(t) or {})
             rep["added_by"].setdefault(n, {})[t] = only.get(n, 0)
         rep["forever_only"][t] = forever_only
+    # a quest's minimum level: QuestieDB's Forever rows are partly the beta's, AllTheThings follows the live game. Where it asks
+    # for more, that is the live number (R-18: The New Plague 15 -> 16, Valley of Bones 30 -> 35) - not above the quest's own level
+    raised = 0
+    if "att" in NAMES:
+        for e, r in (data[NAMES.index("att")].get("quest") or {}).items():
+            lv, row = r[2] if len(r) > 2 else None, out["quest"].get(e)
+            if isinstance(lv, int) and row and isinstance(row[2], int) and row[2] < lv <= (row[1] or 0):
+                row[2] = lv
+                raised += 1
+    rep["questMinRaised"] = raised
 
     # ---------------- relations (union)
     for t in UNION:

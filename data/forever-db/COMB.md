@@ -1,322 +1,67 @@
-# Weekly checkup of other players' data (DBCollector + relays)
+# Checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-26 14:28 UTC against the published database (data da1947a859e0558d). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-27 02:32 UTC against the published database (data cf249f80b41129e9). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 55838 |
-| held (waiting for 2 players) | 12165 |
-| removed (junk / fake) | 264 |
-| recordings checked | 77 |
+| kept | 58804 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13371 |
+| removed (junk / fake) | 8 |
+| recordings checked | 78 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-5dmfb49rvidg | 19 | 47 | 0 |  |
-| relay-7diiwlb7g17l | 1050 | 29 | 0 |  |
+| relay-7diiwlb7g17l | 1156 | 40 | 0 |  |
 | relay-e99rmfaltjmr | 1027 | 43 | 0 |  |
 | relay-fmh2tcimhii3 | 450 | 429 | 0 |  |
-| relay-gy0hud | 23 | 0 | 1 |  |
+| relay-gy0hud | 13 | 14 | 0 |  |
 | relay-m8ua7qb3lt18 | 61 | 1 | 0 |  |
 | relay-omfe48s82oc9 | 596 | 11 | 0 |  |
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | relay-ugbpy8wgzns6 | 234 | 281 | 0 |  |
-| relay-vtim2y | 5 | 0 | 0 |  |
-| relay-z7lstn | 4 | 0 | 0 |  |
+| relay-vtim2y | 7 | 3 | 0 |  |
+| relay-z7lstn | 5 | 2 | 0 |  |
 | u13260d0f8fca | 39 | 0 | 0 |  |
 | u291dfdc68f12 | 998 | 34 | 0 |  |
 | u3f88c0b30b7f | 262 | 4 | 0 |  |
-| u4d75d9779c1b | 4378 | 107 | 1 |  |
-| u4f815cc1a4b6 | 2156 | 78 | 2 |  |
-| u526e7d695fad | 4348 | 120 | 35 |  |
-| u61d6b1f8015a | 1129 | 28 | 0 |  |
-| u673856c8f840 | 2777 | 94 | 66 |  |
+| u4d75d9779c1b | 4378 | 108 | 0 |  |
+| u4f815cc1a4b6 | 2235 | 75 | 0 |  |
+| u526e7d695fad | 4539 | 156 | 2 |  |
+| u61d6b1f8015a | 1133 | 24 | 0 |  |
+| u673856c8f840 | 3002 | 152 | 1 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
-| u84d7aaace3be | 5195 | 140 | 79 |  |
-| u8c967cb1ffe0 | 1003 | 1764 | 0 |  |
-| u93a104862cce | 3030 | 0 | 76 |  |
-| u9d49447a6009 | 3210 | 2098 | 1 |  |
+| u84d7aaace3be | 5448 | 214 | 1 |  |
+| u8c967cb1ffe0 | 999 | 1768 | 0 |  |
+| u93a104862cce | 3106 | 2 | 2 |  |
+| u9d49447a6009 | 4750 | 2898 | 0 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
-| uaa16cc386245 | 105 | 11 | 0 |  |
+| uaa16cc386245 | 190 | 14 | 0 |  |
 | uae51eaa1f37e | 582 | 841 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ucf7276ec3c14 | 7241 | 150 | 1 |  |
-| ud6ffba990f0b | 2468 | 1688 | 0 |  |
+| ucf7276ec3c14 | 7367 | 151 | 0 |  |
+| ud6ffba990f0b | 2621 | 1751 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 4293 | 3882 | 1 |  |
-| ufd99585026ee | 152 | 3 | 0 |  |
+| uf32e8563464f | 4408 | 4020 | 1 |  |
+| uf501b02fd5d1 | 0 | 4 | 0 |  |
+| ufd99585026ee | 176 | 2 | 0 |  |
 
-## Removed (264)
+## Removed (8)
 
-- `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
-- `u4f815cc1a4b6` obj 176215 - bad or test name '|cFFfff468Soy|r |cFF1e66d3[58]|r'
-- `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
-- `u526e7d695fad` resp c1054 - impossible respawn {'hi': 36, 'lo': 265, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c122 - impossible respawn {'lo': 62, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c126 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c127 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c14270 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c171 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c2554 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c2555 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c2556 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c255899 - impossible respawn {'lo': 55, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c256801 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c256807 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c257910 - impossible respawn {'lo': 33, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c263343 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c271988 - impossible respawn {'lo': 70, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c422 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c433 - impossible respawn {'lo': 54, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c434 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c436 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c437 - impossible respawn {'lo': 102, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c440 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c442 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c449 - impossible respawn {'lo': 8, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c486 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c504 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c545 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c547 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c578 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c590 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c626 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c712 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c7873 - impossible respawn {'lo': 29, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c7874 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u526e7d695fad` resp o32 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
+- `u526e7d695fad` dg 90 - 4 entries that aren't room names / landmarks / counts
+- `u526e7d695fad` drun 1798312699-90 - impossible run: qc
 - `u673856c8f840` dg 289 - 3 entries that aren't room names / landmarks / counts
-- `u673856c8f840` resp c1057 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
-- `u673856c8f840` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
-- `u673856c8f840` resp c11737 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
-- `u673856c8f840` resp c11738 - impossible respawn {'lo': 40, 'n': 0, 's': 0}
-- `u673856c8f840` resp c11739 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u673856c8f840` resp c11803 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u673856c8f840` resp c15200 - impossible respawn {'lo': 81, 'n': 0, 's': 0}
-- `u673856c8f840` resp c1826 - impossible respawn {'lo': 66, 'n': 0, 's': 0}
-- `u673856c8f840` resp c1831 - impossible respawn {'lo': 32, 'n': 0, 's': 0}
-- `u673856c8f840` resp c2358 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u673856c8f840` resp c2359 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
-- `u673856c8f840` resp c243509 - impossible respawn {'lo': 59, 'n': 0, 's': 0}
-- `u673856c8f840` resp c249053 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u673856c8f840` resp c249223 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
-- `u673856c8f840` resp c249490 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u673856c8f840` resp c249491 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u673856c8f840` resp c251199 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
-- `u673856c8f840` resp c2556 - impossible respawn {'lo': 70, 'n': 0, 's': 0}
-- `u673856c8f840` resp c2559 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
-- `u673856c8f840` resp c256801 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u673856c8f840` resp c256807 - impossible respawn {'hi': 394, 'lo': 10, 'n': 0, 's': 0}
-- `u673856c8f840` resp c257901 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
-- `u673856c8f840` resp c257910 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
-- `u673856c8f840` resp c257916 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u673856c8f840` resp c260422 - impossible respawn {'hi': 86, 'lo': 80, 'n': 0, 's': 0}
-- `u673856c8f840` resp c260444 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u673856c8f840` resp c260826 - impossible respawn {'lo': 86, 'n': 0, 's': 0}
-- `u673856c8f840` resp c262397 - impossible respawn {'lo': 23, 'n': 0, 's': 0}
-- `u673856c8f840` resp c263343 - impossible respawn {'lo': 58, 'n': 0, 's': 0}
-- `u673856c8f840` resp c269127 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u673856c8f840` resp c269275 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
-- `u673856c8f840` resp c270094 - impossible respawn {'lo': 46, 'n': 0, 's': 0}
-- `u673856c8f840` resp c4131 - impossible respawn {'lo': 65, 'n': 0, 's': 0}
-- `u673856c8f840` resp c4140 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
-- `u673856c8f840` resp c4142 - impossible respawn {'lo': 7, 'n': 0, 's': 0}
-- `u673856c8f840` resp c4147 - impossible respawn {'lo': 18, 'n': 0, 's': 0}
-- `u673856c8f840` resp c4151 - impossible respawn {'lo': 41, 'n': 0, 's': 0}
-- `u673856c8f840` resp c6011 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
-- `u673856c8f840` resp c6512 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
-- `u673856c8f840` resp c6514 - impossible respawn {'lo': 50, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7092 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7138 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7139 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7440 - impossible respawn {'lo': 55, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7442 - impossible respawn {'hi': 159, 'lo': 65, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7445 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7449 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7450 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7451 - impossible respawn {'lo': 195, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7455 - impossible respawn {'hi': 576, 'lo': 64, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7458 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
-- `u673856c8f840` resp c7872 - impossible respawn {'lo': 65, 'n': 0, 's': 0}
-- `u673856c8f840` resp c8956 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
-- `u673856c8f840` resp c8959 - impossible respawn {'lo': 23, 'n': 0, 's': 0}
-- `u673856c8f840` resp c9164 - impossible respawn {'lo': 121, 'n': 0, 's': 0}
-- `u673856c8f840` resp c9622 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u673856c8f840` resp c9683 - impossible respawn {'lo': 186, 'n': 0, 's': 0}
-- `u673856c8f840` resp c9684 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u673856c8f840` resp c9862 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
-- `u673856c8f840` resp o166863 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u673856c8f840` resp o19868 - impossible respawn {'lo': 40, 'n': 0, 's': 0}
-- `u673856c8f840` resp o19871 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u673856c8f840` resp o19873 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u673856c8f840` resp o20725 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
-- `u673856c8f840` resp o58 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
 - `u6f984c61879d` qst 7741 - bad or never-in-game quest
 - `u84d7aaace3be` drun 1798220300-189 - impossible run: level went down
-- `u84d7aaace3be` resp c11562 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c11858 - impossible respawn {'lo': 75, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c11876 - impossible respawn {'lo': 50, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c11910 - impossible respawn {'lo': 39, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c11912 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c11915 - impossible respawn {'lo': 19, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c13019 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1529 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1534 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1536 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1537 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1543 - impossible respawn {'lo': 68, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1544 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1553 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1654 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1655 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1656 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1660 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1665 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1675 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c1974 - impossible respawn {'hi': 222, 'lo': 40, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2249 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2261 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2272 - impossible respawn {'lo': 39, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2349 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2351 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2354 - impossible respawn {'lo': 85, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2360 - impossible respawn {'lo': 93, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2371 - impossible respawn {'lo': 112, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2374 - impossible respawn {'lo': 13, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2384 - impossible respawn {'lo': 65, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2403 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2555 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2559 - impossible respawn {'lo': 509, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c2587 - impossible respawn {'lo': 45, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c261367 - impossible respawn {'lo': 63, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c262119 - impossible respawn {'lo': 45, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c264079 - impossible respawn {'lo': 78, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c264096 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c267006 - impossible respawn {'lo': 376, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c270573 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c270575 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c275437 - impossible respawn {'lo': 426, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3238 - impossible respawn {'lo': 41, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3240 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3241 - impossible respawn {'lo': 54, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3242 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3243 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3244 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3272 - impossible respawn {'hi': 154, 'lo': 49, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3273 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3278 - impossible respawn {'lo': 70, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3375 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3381 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3385 - impossible respawn {'lo': 31, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3392 - impossible respawn {'hi': 126, 'lo': 79, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3393 - impossible respawn {'lo': 50, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3394 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3415 - impossible respawn {'lo': 48, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3459 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3461 - impossible respawn {'lo': 18, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c3471 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c4005 - impossible respawn {'lo': 21, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c4024 - impossible respawn {'lo': 380, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c4025 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c4036 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c4037 - impossible respawn {'lo': 34, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c4674 - impossible respawn {'lo': 90, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp c4712 - impossible respawn {'lo': 96, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp o1721 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp o175708 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp o1759 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp o1769 - impossible respawn {'hi': 701, 'lo': 568, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp o178104 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp o178106 - impossible respawn {'lo': 55, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp o22245 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp o3737 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u84d7aaace3be` resp o4072 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` dg 289 - 3 entries that aren't room names / landmarks / counts
-- `u93a104862cce` drun 1798091225-389 - impossible run: time inside 44684
-- `u93a104862cce` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
-- `u93a104862cce` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
-- `u93a104862cce` resp c11077 - impossible respawn {'lo': 24, 'n': 0, 's': 0}
-- `u93a104862cce` resp c11613 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
-- `u93a104862cce` resp c12433 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1501 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1502 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1504 - impossible respawn {'hi': 138, 'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1507 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1508 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1509 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1512 - impossible respawn {'lo': 34, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1522 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1523 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1525 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1529 - impossible respawn {'lo': 9, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1530 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1532 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1536 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1543 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1547 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1553 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1656 - impossible respawn {'lo': 31, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1660 - impossible respawn {'lo': 18, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1665 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1674 - impossible respawn {'lo': 68, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1769 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1778 - impossible respawn {'lo': 31, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1779 - impossible respawn {'lo': 45, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1782 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1816 - impossible respawn {'lo': 40, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1826 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1831 - impossible respawn {'lo': 39, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1888 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1890 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1915 - impossible respawn {'hi': 37, 'lo': 36, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1939 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1940 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1941 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1946 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1971 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u93a104862cce` resp c1983 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u93a104862cce` resp c2120 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
-- `u93a104862cce` resp c251143 - impossible respawn {'hi': 139, 'lo': 250, 'n': 0, 's': 0}
-- `u93a104862cce` resp c251169 - impossible respawn {'lo': 331, 'n': 0, 's': 0}
-- `u93a104862cce` resp c260428 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u93a104862cce` resp c271968 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
-- `u93a104862cce` resp c275437 - impossible respawn {'lo': 22, 'n': 0, 's': 0}
-- `u93a104862cce` resp c276020 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
-- `u93a104862cce` resp c2952 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u93a104862cce` resp c2954 - impossible respawn {'lo': 69, 'n': 0, 's': 0}
-- `u93a104862cce` resp c2955 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp c2961 - impossible respawn {'lo': 23, 'n': 0, 's': 0}
-- `u93a104862cce` resp c2966 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
-- `u93a104862cce` resp c3101 - impossible respawn {'lo': 67, 'n': 0, 's': 0}
-- `u93a104862cce` resp c3183 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
-- `u93a104862cce` resp c3198 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp c6497 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp c6511 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
-- `u93a104862cce` resp c6512 - impossible respawn {'n': 0, 's': 0}
-- `u93a104862cce` resp c6570 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
-- `u93a104862cce` resp c7047 - impossible respawn {'lo': 439, 'n': 0, 's': 0}
-- `u93a104862cce` resp c8596 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
-- `u93a104862cce` resp c8600 - impossible respawn {'lo': 57, 'n': 0, 's': 0}
-- `u93a104862cce` resp c9464 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp o141853 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp o1571 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
-- `u93a104862cce` resp o1594 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
-- `u93a104862cce` resp o172619 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
-- `u93a104862cce` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
-- `u93a104862cce` resp o176753 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
-- `u93a104862cce` resp o181098 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
-- `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
-- `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
-- `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
-- `uf32e8563464f` drun 1797963441-90 - impossible run: qc = -2700
-- `relay-gy0hud` osummon o164778 - impossible value
+- `u93a104862cce` drun 1798091225-389 - impossible run: time inside
+- `uf32e8563464f` drun 1797963441-90 - impossible run: qc
 
-## Held (12165)
+## Held (13371)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -347,24 +92,24 @@ Checked 2026-12-26 14:28 UTC against the published database (data da1947a859e055
 - `relay-5dmfb49rvidg` npc 6740 - name 'Aubergiste Allison', the database says 'Innkeeper Allison'
 - `relay-5dmfb49rvidg` npc 7380 - name 'Siamois', the database says 'Siamese'
 - `relay-5dmfb49rvidg` npc 8996 - name 'Sbire marcheur du Vide', the database says 'Voidwalker Minion'
-- `relay-5dmfb49rvidg` obj 112012 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 1620 - name 'Mage royal', the database says 'Mageroyal'
-- `relay-5dmfb49rvidg` obj 1622 - name 'Doulourante', the database says 'Bruiseweed'
-- `relay-5dmfb49rvidg` obj 1624 - name 'Sang-royal', the database says 'Kingsblood'
-- `relay-5dmfb49rvidg` obj 170035 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 170036 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 170037 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 170038 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 170039 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 170041 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 170042 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 170043 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 170044 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 170045 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 2044 - name 'Hivernale', the database says 'Wintersbite'
-- `relay-5dmfb49rvidg` obj 3694 - name 'Caisse de nourriture', the database says 'Food Crate'
-- `relay-5dmfb49rvidg` obj 696681 - name 'Chaise en bois', the database says 'Wooden Chair'
-- `relay-5dmfb49rvidg` obj 696682 - name 'Chaise en bois', the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 112012 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 1620 - another name, the database says 'Mageroyal'
+- `relay-5dmfb49rvidg` obj 1622 - another name, the database says 'Bruiseweed'
+- `relay-5dmfb49rvidg` obj 1624 - another name, the database says 'Kingsblood'
+- `relay-5dmfb49rvidg` obj 170035 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 170036 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 170037 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 170038 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 170039 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 170041 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 170042 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 170043 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 170044 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 170045 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 2044 - another name, the database says 'Wintersbite'
+- `relay-5dmfb49rvidg` obj 3694 - another name, the database says 'Food Crate'
+- `relay-5dmfb49rvidg` obj 696681 - another name, the database says 'Wooden Chair'
+- `relay-5dmfb49rvidg` obj 696682 - another name, the database says 'Wooden Chair'
 - `relay-7diiwlb7g17l` item 11968 - name 'Amber Hoop of the Champion', the database says 'Amber Hoop of the Monkey'
 - `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of Intellect'
 - `relay-7diiwlb7g17l` item 14179 - name "Watcher's Cape of the Bear", the database says "Watcher's Cape"
@@ -378,22 +123,33 @@ Checked 2026-12-26 14:28 UTC against the published database (data da1947a859e055
 - `relay-7diiwlb7g17l` item 15517 - name 'Spiked Chain Wristbands of Magic', the database says 'Spiked Chain Wristbands'
 - `relay-7diiwlb7g17l` item 15519 - name 'Spiked Chain Cloak of the Wolf', the database says 'Spiked Chain Cloak'
 - `relay-7diiwlb7g17l` item 15526 - name "Sentry's Cape of Spirit", the database says "Sentry's Cape"
-- `relay-7diiwlb7g17l` item 2072 - name 'Dwarven Magestaff of Strength', the database says 'Dwarven Magestaff'
+- `relay-7diiwlb7g17l` item 15912 - name "Buccaneer's Orb of Strength", the database says "Buccaneer's Orb"
+- `relay-7diiwlb7g17l` item 2072 - name 'Dwarven Magestaff of the Sorcerer', the database says 'Dwarven Magestaff'
 - `relay-7diiwlb7g17l` item 3740 - name 'Decapitating Sword of Stamina', the database says 'Decapitating Sword'
 - `relay-7diiwlb7g17l` item 4571 - name 'War Knife of Agility', the database says 'War Knife'
 - `relay-7diiwlb7g17l` item 6552 - name "Bard's Tunic of the Monkey", the database says "Bard's Tunic"
 - `relay-7diiwlb7g17l` item 6557 - name "Bard's Boots of Arcane Wrath", the database says "Bard's Boots"
 - `relay-7diiwlb7g17l` item 6570 - name 'Shimmering Sash of Spirit', the database says 'Shimmering Sash'
+- `relay-7diiwlb7g17l` item 6584 - name 'Scouting Tunic of Healing', the database says 'Scouting Tunic'
+- `relay-7diiwlb7g17l` item 6593 - name 'Battleforge Cloak of the Wolf', the database says 'Battleforge Cloak'
 - `relay-7diiwlb7g17l` item 6596 - name 'Battleforge Legguards of Holy Wrath', the database says 'Battleforge Legguards'
+- `relay-7diiwlb7g17l` item 6613 - name "Sage's Bracers of the Physician", the database says "Sage's Bracers"
+- `relay-7diiwlb7g17l` item 7367 - name "Elder's Mantle of the Whale", the database says "Elder's Mantle"
+- `relay-7diiwlb7g17l` item 7413 - name 'Infiltrator Cap of the Bandit', the database says 'Infiltrator Cap'
+- `relay-7diiwlb7g17l` item 7517 - name 'Gossamer Tunic of the Whale', the database says 'Gossamer Tunic'
+- `relay-7diiwlb7g17l` item 9461 - name 'Charged Gear of the Boar', the database says 'Charged Gear of the Elder'
 - `relay-7diiwlb7g17l` item 9773 - name 'Greenweave Robe of the Elder', the database says 'Greenweave Robe'
 - `relay-7diiwlb7g17l` item 9782 - name 'Bandit Jerkin of Healing', the database says 'Bandit Jerkin'
+- `relay-7diiwlb7g17l` item 9803 - name 'Superior Bracers of the Bandit', the database says 'Superior Bracers'
 - `relay-7diiwlb7g17l` item 9805 - name 'Superior Cloak of Fire Protection', the database says 'Superior Cloak'
+- `relay-7diiwlb7g17l` item 9811 - name 'Fortified Bracers of the Boar', the database says 'Fortified Bracers'
 - `relay-7diiwlb7g17l` item 9815 - name 'Fortified Leggings of Strength', the database says 'Fortified Leggings'
 - `relay-7diiwlb7g17l` item 9816 - name 'Fortified Shield of Stamina', the database says 'Fortified Shield'
 - `relay-7diiwlb7g17l` npc 1860 - name 'Mezzgorg', the database says 'Sartaz'
 - `relay-7diiwlb7g17l` npc 1863 - name 'Anrah', the database says 'Bronriel'
 - `relay-7diiwlb7g17l` npc 271481 - name 'Captive Fire Elemental', the database says 'Renegade Fire Elemental'
-- `relay-7diiwlb7g17l` obj 2849 - name 'Redridge Mystic', the database says 'Battered Chest'
+- `relay-7diiwlb7g17l` obj 2849 - another name, the database says 'Battered Chest'
+- `relay-7diiwlb7g17l` obj 696357 - another name, the database says 'Banc en pierre'
 - `relay-e99rmfaltjmr` item 10088 - name 'Gothic Plate Girdle of Spirit', the database says 'Gothic Plate Girdle'
 - `relay-e99rmfaltjmr` item 11118 - name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of the Wolf'
 - `relay-e99rmfaltjmr` item 14258 - name 'Bloodwoven Cord of Stamina', the database says 'Bloodwoven Cord'
@@ -426,17 +182,17 @@ Checked 2026-12-26 14:28 UTC against the published database (data da1947a859e055
 - `relay-e99rmfaltjmr` item 9916 - name "Tracker's Belt of the Bear", the database says "Tracker's Belt"
 - `relay-e99rmfaltjmr` item 9934 - name 'Brigade Pauldrons of the Falcon', the database says 'Brigade Pauldrons'
 - `relay-e99rmfaltjmr` npc 12241 - name 'Spirit of Magra', the database says 'Magra'
-- `relay-e99rmfaltjmr` obj 125477 - name 'Flint and Tinder', the database says 'Conspicuous Urn'
-- `relay-e99rmfaltjmr` obj 126049 - name "Krom Stoutarm's Chest", the database says 'Magenta Cap Clusters'
-- `relay-e99rmfaltjmr` obj 128293 - name 'Stonevault Rockchewer', the database says 'Magenta Cap Clusters'
-- `relay-e99rmfaltjmr` obj 1624 - name 'Young Stranglethorn Tiger', the database says 'Kingsblood'
-- `relay-e99rmfaltjmr` obj 1735 - name 'Low Plains Buzzard', the database says 'Iron Deposit'
-- `relay-e99rmfaltjmr` obj 2040 - name 'Helmfrith Hammer', the database says 'Mithril Deposit'
-- `relay-e99rmfaltjmr` obj 2041 - name 'Retribution Aura', the database says 'Liferoot'
-- `relay-e99rmfaltjmr` obj 2743 - name 'Stonevault Cave Hunter', the database says 'Carved Stone Urn'
-- `relay-e99rmfaltjmr` obj 2867 - name 'Long Soft Tail', the database says 'Excavation Supply Crate'
-- `relay-e99rmfaltjmr` obj 4149 - name 'Blind Eastwood', the database says 'Solid Chest'
-- `relay-e99rmfaltjmr` obj 623246 - name 'Twilight Neophyte', the database says 'Twilight Page'
+- `relay-e99rmfaltjmr` obj 125477 - another name, the database says 'Conspicuous Urn'
+- `relay-e99rmfaltjmr` obj 126049 - another name, the database says 'Magenta Cap Clusters'
+- `relay-e99rmfaltjmr` obj 128293 - another name, the database says 'Magenta Cap Clusters'
+- `relay-e99rmfaltjmr` obj 1624 - another name, the database says 'Kingsblood'
+- `relay-e99rmfaltjmr` obj 1735 - another name, the database says 'Iron Deposit'
+- `relay-e99rmfaltjmr` obj 2040 - another name, the database says 'Mithril Deposit'
+- `relay-e99rmfaltjmr` obj 2041 - another name, the database says 'Liferoot'
+- `relay-e99rmfaltjmr` obj 2743 - another name, the database says 'Carved Stone Urn'
+- `relay-e99rmfaltjmr` obj 2867 - another name, the database says 'Excavation Supply Crate'
+- `relay-e99rmfaltjmr` obj 4149 - another name, the database says 'Solid Chest'
+- `relay-e99rmfaltjmr` obj 623246 - another name, the database says 'Twilight Page'
 - `relay-fmh2tcimhii3` item 1015 - name 'Magere Wolfflanke', the database says 'Lean Wolf Flank'
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -607,15 +363,4 @@ Checked 2026-12-26 14:28 UTC against the published database (data da1947a859e055
 - `relay-fmh2tcimhii3` item 5220 - name 'Knarzklauenfangzahn', the database says 'Gnarlpine Fang'
 - `relay-fmh2tcimhii3` item 5239 - name 'Schwarzknochenzauberstab', the database says 'Blackbone Wand'
 - `relay-fmh2tcimhii3` item 5242 - name 'Glutstecken', the database says 'Cinder Wand'
-- `relay-fmh2tcimhii3` item 5482 - name 'Rezept: Kaldorei-Spinnenkebab', the database says 'Recipe: Kaldorei Spider Kabob'
-- `relay-fmh2tcimhii3` item 5516 - name 'Dreschadonfangzahn', the database says 'Threshadon Fang'
-- `relay-fmh2tcimhii3` item 5571 - name 'Kleiner schwarzer Beutel', the database says 'Small Black Pouch'
-- `relay-fmh2tcimhii3` item 5589 - name 'Moosbedeckte Stulpen', the database says 'Moss-covered Gauntlets'
-- `relay-fmh2tcimhii3` item 5601 - name 'Ausgebrüteter Eierbeutel', the database says 'Hatched Egg Sac'
-- `relay-fmh2tcimhii3` item 5741 - name 'Steinbruchstück', the database says 'Rock Chip'
-- `relay-fmh2tcimhii3` item 5772 - name 'Muster: Rote Wolltasche', the database says 'Pattern: Red Woolen Bag'
-- `relay-fmh2tcimhii3` item 6260 - name 'Blauer Farbstoff', the database says 'Blue Dye'
-- `relay-fmh2tcimhii3` item 6268 - name 'Pioniertunika der Magie', the database says 'Pioneer Tunic'
-- `relay-fmh2tcimhii3` item 6272 - name 'Muster: Blaue Leinenrobe', the database says 'Pattern: Blue Linen Robe'
-- `relay-fmh2tcimhii3` item 6318 - name 'Odos Leystab', the database says "Odo's Ley Staff"
-- ... and 11865 more (comb.json has them all)
+- ... and 13071 more (comb.json has them all)

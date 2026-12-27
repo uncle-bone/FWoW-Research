@@ -150,6 +150,134 @@ check("loot right after a skin is kill loot", DBCollectorData.loot["c:8888"] and
 DBCollectorData.loot["c:8888"], DBCollectorData.gold[8888], DBCollectorData.sp["c:8888"] = nil, nil, nil
 for k in pairs(DBCollectorData.pend) do if k:find("8888", 1, true) then DBCollectorData.pend[k] = nil end end
 advance(10)
+-- quest items (2026-12-26): counted over the corpses looted while the item is needed
+do
+  local log = { { isHeader = true, title = "Elwynn" }, { questID = 60 }, { questID = 61 }, { questID = 62 } }
+  local objs = { [60] = { { type = "monster", text = "x", finished = false }, { type = "item", text = "Large Candle: 0/8", finished = false } },
+    [61] = { { type = "item", text = "Gold Dust: 0/2", finished = false }, { type = "item", text = "Old Map: 1/1", finished = true } },
+    [62] = { { type = "item", text = "Rock: 3/3", finished = true } } }
+  C_QuestLog = { GetNumQuestLogEntries = function() return #log end, GetInfo = function(i) return log[i] end, GetQuestObjectives = function(q) return objs[q] end }
+  C_Item.GetItemNameByID = function(id) return ({ [772] = "Large Candle", [773] = "Gold Dust", [774] = "Old Map", [775] = "Rock" })[id] end
+  ForeverDB.qx = { [60] = { [10] = { 772 } }, [61] = { [10] = { 773, 774 } }, [62] = { [10] = { 775 } } }
+  ForeverDB.drop = { [772] = { { 6, 4000 } } }
+  local n, empty = 0, {}
+  units.player = { guid = "Player-1-ABC" }
+  CanLootUnit = function(g) if empty[g] == "?" then return nil end return not empty[g], true end
+  local function kill(e, by)
+    n = n + 1
+    empty[cguid(6, "Q" .. n)] = e
+    fire("PARTY_KILL", by or "Player-1-ABC", cguid(6, "Q" .. n))
+  end
+  local function corpse(...)
+    kill()
+    loot = {}
+    for _, it in ipairs({ ... }) do loot[#loot + 1] = { link = link(it, "x"), guid = cguid(6, "Q" .. n) } end
+    fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  end
+  local q = function() return DBCollectorData.lootq["c:6"] or {} end
+  corpse(25)
+  check("a corpse without the item counts for a source ForeverDB knows, not for one it doesn't", q()[772] and q()[772].n == 1 and q()[772].c == 0 and q()[773] == nil)
+  corpse(25, 772, 773, 774, 775)
+  check("needed items only: a finished objective's item isn't counted", q()[772].n == 2 and q()[772].c == 1 and q()[774] == nil and q()[775] == nil)
+  check("a source nobody knew starts counting after the first find", q()[773] and q()[773].n == 0 and q()[773].c == 0)
+  corpse(25); corpse(773)
+  check("... and counts every corpse from then on", q()[773].n == 2 and q()[773].c == 1 and q()[772].n == 4)
+  objs[60][2].finished = true
+  corpse(25)
+  check("the count stops when the objective is done", q()[772].n == 4 and q()[773].n == 3)
+  -- empty corpses open no window: they count too, but only your own kills, and only when the game can tell
+  kill(true); kill("?"); kill(true, "Player-1-MATE"); advance(2)
+  check("an empty corpse of your own counts for the item you need", q()[773].n == 4 and q()[773].c == 1)
+  local cp = DBCollectorData.corpse[6]
+  check("... and in the kills looked at: 5 looted ones and 1 empty", cp and cp.n == 6 and cp.e == 1)
+  IsInGroup = function() return true end
+  kill(true); advance(2)
+  IsInGroup = function() return false end
+  check("in a group only the quest item counts, somebody else may have emptied the corpse", cp.n == 6 and q()[773].n == 5)
+  loot = { { link = link(773, "x"), guid = cguid(6, "OTHER") } }
+  fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  check("somebody else's kill isn't counted for the quest item", q()[773].n == 5)
+  q()[773].n = 3
+  fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613)
+  corpse(773)
+  check("skinning isn't counted", q()[773].n == 3)
+  -- (independent review 2026-12-26) loot addons that empty the window before LOOT_OPENED; the game saying "empty" too early
+  advance(3)
+  empty = {}
+  local loots = DBCollectorData.loot["c:6"].n
+  local function reset() q()[773].n, q()[773].c, cp.n, cp.e = 3, 1, 10, 1 end
+  local function is(a, b, c, e) return q()[773].n == a and q()[773].c == b and cp.n == c and cp.e == e end
+  local one = function(it) return { { link = link(it, "x"), guid = cguid(6, "Q" .. n) } } end
+  reset(); kill(); loot = one(773); fire("LOOT_READY"); loot = {}; fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("a loot addon was faster: what the window showed first counts", is(4, 2, 11, 1))
+  reset(); kill(); advance(2); loot = one(25); fire("LOOT_READY"); loot = {}; fire("LOOT_CLOSED")
+  check("... also later, and when no window ever opens", is(4, 1, 11, 1))
+  reset(); kill(); loot = one(773); fire("LOOT_READY"); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("the usual order counts once", is(4, 2, 11, 1))
+  reset(); kill(true); advance(2)
+  check("a real empty one counts", is(4, 1, 11, 2))
+  loot = one(773); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  check("the game said empty too early: one kill, not two, and not empty", is(4, 2, 11, 1))
+  reset(); kill(true); advance(2); loot = one(2318)
+  fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(5)
+  check("skinning an empty corpse leaves it empty", is(4, 1, 11, 2))
+  reset(); kill(true); advance(2); loot = one(2318)
+  fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_READY"); fire("LOOT_CLOSED"); advance(5)
+  check("... also with a LOOT_READY in the open window", is(4, 1, 11, 2))
+  reset(); kill(); loot = one(773); fire("LOOT_READY"); loot = {}; objs[61][1].finished = true; fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("the last one needed counts, although the quest is done by the time the window closes", is(4, 2, 11, 1))
+  objs[61][1].finished = false
+  reset(); kill(); loot = one(773); loot[2] = { link = link(25, "x"), guid = loot[1].guid }; fire("LOOT_READY"); table.remove(loot, 1); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("a window half emptied already: what it showed first counts", is(4, 2, 11, 1))
+  loot = { { link = link(25, "x"), guid = "GameObject-0-1-2-3-4242-77" } }; fire("LOOT_READY"); loot = {}; fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  reset(); kill(); loot = one(773); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("a chest a loot addon emptied doesn't stop the counting", is(4, 2, 11, 1))
+  advance(5); reset(); fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613); loot = one(2318); fire("LOOT_READY"); loot = {}; fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  kill(); loot = one(773); fire("LOOT_READY"); loot = {}; fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("a loot addon: the kill right after skinning is a kill", is(4, 2, 11, 1))
+  reset(); kill(); loot = one(773); fire("LOOT_READY"); loot = {}; fire("LOOT_CLOSED"); fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  kill(); loot = one(773); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("LOOT_CLOSED before an empty LOOT_OPENED doesn't stop the counting", is(5, 3, 12, 1))
+  DBCollectorData.loot["c:6"].n = loots + 1
+  DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
+  q()[773].n = 3
+  -- names inside names, two items of one name, items everybody gets
+  objs[62] = { { type = "item", text = "Large Rock: 0/3", finished = true }, { type = "item", text = "Rock: 1/3", finished = false }, { type = "item", text = "Pebble: 0/1", finished = false },
+    { type = "item", text = "Murloc Eye: 0/8", finished = false } }
+  ForeverDB.qx[62] = { [10] = { 775, 776, 777, 778, 779 } }
+  C_Item.GetItemNameByID = function(id) return ({ [773] = "Gold Dust", [775] = "Rock", [776] = "Large Rock", [777] = "Pebble", [778] = "Pebble", [779] = "Murloc Eye" })[id] end
+  ForeverDB.item[779] = { "Murloc Eye", 1, 0, 5, 7, 11 }
+  corpse(775, 776, 777, 779)
+  check("each objective belongs to the item it names; two of one name and things everybody gets aren't counted",
+    q()[775] and q()[776] == nil and q()[777] == nil and q()[778] == nil and q()[779] == nil)
+  C_Item.GetItemNameByID = function(id) if id ~= 776 then return ({ [773] = "Gold Dust", [775] = "Rock", [777] = "Pebble", [778] = "Pebble", [779] = "Murloc Eye" })[id] end end
+  objs[62][1].finished = false
+  q()[775] = nil; corpse(775)
+  check("a name the game hasn't loaded yet: that quest waits", q()[775] == nil)
+  DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
+  q()[773].n, q()[775], ForeverDB.item[779] = 3, nil, nil
+  -- (last: it lasts for the session) nothing to see even at LOOT_READY
+  advance(5)
+  reset(); kill(); loot = {}; fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); kill(true); advance(2)
+  check("looted corpses can't be seen at all: the empty ones aren't counted either", is(3, 1, 10, 1))
+  loot = one(773); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  check("... nor single windows that did show something", is(3, 1, 10, 1))
+  DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
+  DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
+  for _, i in ipairs({ 776, 777, 779 }) do DBCollectorData.item[i], DBCollectorData.pend["i|" .. i] = nil, nil end
+  C_QuestLog.GetInfo = function() error("secret") end
+  corpse(25)
+  check("a quest log that can't be read stops nothing", q()[773].n == 3 and DBCollectorData.loot["c:6"].n == 8)
+  -- (leave everything as it was for the tests below)
+  units.player, CanLootUnit, DBCollectorData.corpse = nil, nil, {}
+  C_QuestLog, C_Item.GetItemNameByID, ForeverDB.qx, ForeverDB.drop = nil, nil, nil, nil
+  DBCollectorData.loot["c:6"], DBCollectorData.gold[6] = { n = 1, i = { [25] = 1, [9001] = 1 } }, { n = 1, c = 105, lo = 105, hi = 105 }
+  DBCollectorData.lootw[wk]["c:6"] = { n = 1, i = { [25] = 1, [9001] = 1 } }
+  for _, i in ipairs({ 772, 773, 774, 775 }) do DBCollectorData.item[i], DBCollectorData.pend["i|" .. i] = nil, nil end
+  DBCollectorData.skinl[6] = { n = 1, i = { [2318] = 1 } }
+  advance(10)
+end
+check("the game's build number is recorded", DBCollectorData.build == "1.60.1-71037")
 -- disenchanting: Disenchant waits for a target, the item is clicked, the cast succeeds, its loot window opens
 targeting = true
 C_Container.UseContainerItem(0, 1)
@@ -553,6 +681,129 @@ do
   check("install check: the wrong game and a missing ForeverDB", #iss == 2 and iss[1]:find("1.15.7") and iss[2]:find("isn't installed"))
   GetBuildInfo = oldBuild
   GetNumAddOns, GetAddOnInfo, GetAddOnEnableState, GetAddOnMetadata, GetAddOnDependencies, GetAddOnOptionalDependencies = nil, nil, nil, nil, nil, nil
+end
+
+-- the audit of 2026-12-26: one fix, one check
+do
+  local d, realInfo, realSrc, realUnits = DBCollectorData, GetLootSlotInfo, GetLootSourceInfo, units
+  units = {}
+  local function open(slots) loot = slots; fire("LOOT_OPENED"); fire("LOOT_CLOSED") end
+  local function obj(id, n) return "GameObject-0-1-2-3-" .. id .. "-" .. n end
+  -- names of looted objects
+  local tip
+  GameTooltip = { IsShown = function() return tip ~= nil end, GetTooltipData = function() return tip end }
+  GameTooltipTextLeft1 = { GetText = function() return "Someplayer the Patient" end }
+  tip = { guid = "Player-1-1", lines = { { leftText = "Someplayer the Patient" } } }
+  open({ { link = link(9001, "Forever Thing"), guid = obj(88001, "A") } })
+  check("audit D1: a tooltip on somebody else never names the chest", d.obj[88001] == nil and d.loot["o:88001"].n == 1)
+  tip = { guid = obj(88002, "A"), lines = { { leftText = "Old Chest" } } }
+  open({ { link = link(9001, "Forever Thing"), guid = obj(88002, "A") } })
+  check("audit D1: the tooltip of that very chest does", d.obj[88002] and d.obj[88002][1] == "Old Chest")
+  tip = nil
+  -- coin in another language, coin nobody can read, coin of several corpses
+  GOLD_AMOUNT, SILVER_AMOUNT, COPPER_AMOUNT = "%d Gold", "%d Silber", "%d Kupfer"
+  open({ { money = true, txt = "5 Silber\n20 Kupfer", guid = cguid(88010, "A") } })
+  check("audit D2: coin is read in the client's own words", d.gold[88010].c == 520 and d.gold[88010].n == 1)
+  open({ { money = true, txt = "5 ??", guid = cguid(88011, "A") } })
+  check("audit D2: coin that can't be read is not a kill without coin", d.gold[88011] == nil and d.loot["c:88011"].n == 1)
+  GOLD_AMOUNT, SILVER_AMOUNT, COPPER_AMOUNT = nil, nil, nil
+  GetLootSourceInfo = function() return cguid(88012, "A"), 10, cguid(88012, "B"), 20 end
+  open({ { money = true, txt = "30 Copper", guid = cguid(88012, "A") } })
+  check("audit D12: one slot with the coin of two corpses is shared out", d.gold[88012].c == 30 and d.gold[88012].n == 2 and d.gold[88012].lo == 10)
+  GetLootSourceInfo = realSrc
+  -- picking pockets, gathering in another language
+  local realSpell = GetSpellInfo
+  GetSpellInfo = function(id) return id == 921 and "Taschendiebstahl" or (id == 8613 or id == 8617) and "K\195\188rschnerei" or "Etwas" end
+  fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 921)
+  open({ { link = link(16884, "Sturdy Junkbox"), guid = cguid(88020, "A") } })
+  check("audit D3: a picked pocket is no kill loot", d.loot["c:88020"] == nil and d.gold[88020] == nil)
+  open({ { link = link(9001, "Forever Thing"), guid = cguid(88020, "A") } })
+  check("audit D3: and the same creature's real loot still counts", d.loot["c:88020"].n == 1 and d.loot["c:88020"].i[9001] == 1)
+  fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8617)
+  open({ { link = link(2318, "Light Leather"), guid = cguid(88021, "A") } })
+  check("audit D6: skinning is skinning in every language and rank", d.loot["c:88021"] == nil and d.skinl[88021].n == 1)
+  GetSpellInfo = realSpell
+  -- rested XP
+  check("audit D4: the rested part of the XP line, with and without a group", C.RestedPart("X dies, you gain 212 experience. (+100 exp Rested bonus, +12 group bonus)") == 100
+    and C.RestedPart("X dies, you gain 112 experience. (+12 group bonus)") == 0 and C.RestedPart("X dies, you gain 283 experience. (+141 exp Rested bonus)") == 141
+    and C.RestedPart("X dies, you gain 80 experience.") == 0)
+  local realEx = GetXPExhaustion
+  units.player = { lvl = 20 }; units.target = { guid = cguid(88030, "A"), name = "Rested Beast", lvl = 20 }
+  fire("PLAYER_TARGET_CHANGED")
+  GetXPExhaustion = function() return 900 end
+  fire("CHAT_MSG_COMBAT_XP_GAIN", "Rested Beast dies, you gain 290 experience.")
+  check("audit D4: rested, but the line doesn't say how much: not taken for what the kill gives", d.kxp[88030] == nil)
+  GetXPExhaustion = realEx; units = {}
+  -- strangers
+  local n0 = #sentMsgs
+  fire("CHAT_MSG_ADDON", "DBCollector", "C1", "YELL", "Stranger-Realm"); fire("CHAT_MSG_ADDON", "DBCollector", "?", "INSTANCE_CHAT", "Stranger-Realm"); advance(20)
+  local to = 0 for i = n0 + 1, #sentMsgs do if sentMsgs[i][4] == "Stranger-Realm" then to = to + 1 end end
+  check("audit D5: a stranger's yell or battleground chat doesn't make him one of ours", to == 0)
+  -- mail: five equal sales are five, the same inbox read again later isn't more
+  d.ahsold, d.ahseen = {}, {}
+  GetInboxNumItems = function() return 5 end
+  GetInboxInvoiceInfo = function() return "seller", "Copper Bar", "Zed", 4500, 5000, 120, 225, 0, 0, 0, 20 end
+  GetInboxHeaderInfo = function() return nil, nil, "Auction House", "x", 0, 0, 29.5 end
+  local function sales() local n = 0 for _, l in pairs(d.ahsold) do for _ in pairs(l) do n = n + 1 end end return n end
+  fire("MAIL_INBOX_UPDATE"); local first = sales()
+  advance(700); fire("MAIL_INBOX_UPDATE")
+  check("audit D7: equal sales each count, once", first == 5 and sales() == 5)
+  -- many inboxes of equal sales sent at different times, each opened again and again
+  local wrong = 0
+  for box = 1, 60 do
+    d.ahsold, d.ahseen = {}, {}
+    local n, left = 3 + box % 9, {}
+    for i = 1, n do left[i] = 29.9 - (i - 1) * (((box * 7) % 11) * 100 + 60) / 86400 end       -- (the inbox: newest first)
+    GetInboxNumItems = function() return n end
+    GetInboxHeaderInfo = function(i) return nil, nil, "Auction House", "x", 0, 0, left[box % 2 == 0 and i or n + 1 - i] end
+    for _ = 1, 8 do
+      fire("MAIL_INBOX_UPDATE")
+      T = T + 137; for i = 1, n do left[i] = left[i] - 137 / 86400 end
+    end
+    if sales() ~= n then wrong = wrong + 1 end
+  end
+  check("review: equal sales are counted right however often the mail is opened (" .. wrong .. " of 60 wrong)", wrong == 0)
+  d.ahsold, d.ahseen = {}, {}
+  -- a run with a logout in it
+  d.drun, d.runCur = {}, nil
+  INST = true; fire("PLAYER_ENTERING_WORLD"); for _ = 1, 5 do advance(60) end
+  local r = C:CurrentRun(); r.k = 3
+  T = T + 36000; INST = nil; fire("PLAYER_ENTERING_WORLD")
+  local k, e = next(d.drun)
+  check("audit D8: hours offline aren't hours in the dungeon", C:CurrentRun() == nil and e and e.act <= 400)
+  -- where the player stands: north first, like ForeverDB's spawns
+  UnitPosition = function() return -9465, 94, 0, 0 end
+  ForeverDB.spw.c88040 = { { 0, -9470, 90 } }
+  open({ { link = link(9001, "Forever Thing"), guid = cguid(88040, "A") } })
+  check("audit D10: a known spawn near the player is recognised", d.sp["c:88040"] == nil)
+  -- the auction house closed halfway
+  local house = { "Normal|x|1|Horde", "x", "Horde", {} }
+  C_AuctionHouse = { GetNumReplicateItems = function() return 100 end, GetReplicateItemInfo = function(i) if i < 40 then return "x", 1, 1, 1, true, 1, 1, 10, 1, 50, 0, "", "", "o", "o", 0, 2589 end end }
+  d.ah = {}
+  fire("AUCTION_HOUSE_SHOW"); fire("REPLICATE_ITEM_LIST_UPDATE")
+  for _, f in ipairs(frames) do if f.OnUpdate then f.OnUpdate(f, 0.01) end end
+  local houses = 0 for _, h in pairs(d.ah) do if h.scans and next(h.scans) then houses = houses + 1 end end
+  check("audit D11: less than nine tenths of a house read is no scan", houses == 0)
+  -- sold out, the wrong game, the next patch
+  merch = { { link = link(9100, "Rare Pattern"), price = 700, stack = 1 } }
+  local realM = GetMerchantItemInfo
+  GetMerchantItemInfo = function() return nil, nil, 700, 1, 0 end
+  local realG = UnitGUID
+  UnitGUID = function() return cguid(88050, "A") end
+  units.npc = { guid = cguid(88050, "A"), name = "Vendor", lvl = 20 }
+  fire("MERCHANT_SHOW"); advance(1)
+  check("audit D18: sold out is still a limited item", d.vend[88050] and d.vend[88050][9100][3] == 0)
+  GetMerchantItemInfo, UnitGUID = realM, realG; units = realUnits
+  local realB = GetBuildInfo
+  GetBuildInfo = function() return "12.0.7", "1" end
+  local wrong = C:Enabled()
+  GetBuildInfo = function() return "1.61.0", "1" end
+  local iss = C:CheckInstall(true)
+  check("audit D9/D17: nothing is recorded on another game; Forever's next patch is still Forever", not wrong and C:Enabled()
+    and not (iss[1] or ""):find("this game client"))
+  GetBuildInfo = realB
+  GameTooltip, GameTooltipTextLeft1, C_AuctionHouse = nil, nil, nil
+  for _, t in ipairs({ "drun", "ah", "ahsold", "ahseen" }) do d[t] = {} end
 end
 
 -- receipt: clear after sending

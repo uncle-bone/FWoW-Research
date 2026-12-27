@@ -1,4 +1,4 @@
-# spwz_dump.py <ForeverDB addon folder> [out dir]: ForeverDB spwz -> spwz0.txt / spwz1.txt (key x y z lines) for reach.py
+# spwz_all.py <ForeverDB addon folder> [out dir]: ForeverDB spwz -> spwz<map>.txt, every map (key x y z lines) for reach.py
 import re, os, sys
 src = sys.argv[1]; dst = os.path.expanduser(sys.argv[2] if len(sys.argv) > 2 else "~/work/nav")
 import collections; out = collections.defaultdict(list)
