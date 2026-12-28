@@ -1,4 +1,4 @@
--- Auction House's Auction House Category (the Waylaid Crates module's `list` part up to 1.10.0): a
+-- Auction House's Waylaid Crates Category (the Waylaid Crates module's `list` part up to 1.10.0): a
 -- Waylaid Crates row at the top or bottom of the auction house's category list that fills
 -- Blizzard's browse list with every item the crates in your bags still need, one row each, the
 -- way the Favorites star lists your favorites. What's still needed is every crate's bundles added

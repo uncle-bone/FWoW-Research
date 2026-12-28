@@ -1,11 +1,12 @@
 -- Item Tooltips: lines in item tooltips, each with its own checkbox: the vendor price of the whole
 -- stack (SellPrice.lua), what damaged gear costs to repair (RepairCost.lua), how many you own
 -- (ItemCount.lua), what disenchanting gives (Disenchant.lua); which quests an item is for, from
--- QuestieDB (ItemQuests.lua); each stat line in its stat's color (StatColors.lua); and Blizzard's
--- comparison on a bag recipe for gear (CraftedCompare.lua). This file has the settings every
--- line shares; each line is a part of the module (`module:NewPart`) with its own. The auction
--- price line was a part here up to 1.10.0 and is Auction House's now (layout 40); it still
--- follows the two settings here, through ns.ItemTooltip.Style.
+-- QuestieDB (ItemQuests.lua); whether an item is new to Forever (NewItem.lua); each stat line in
+-- its stat's color or in fewer words (StatColors.lua); short lines two to a row (PairLines.lua);
+-- and Blizzard's comparison on a bag recipe for gear (CraftedCompare.lua). This file has the
+-- settings every line shares; each line is a part of the module (`module:NewPart`) with its own.
+-- The auction price line was a part here up to 1.10.0 and is Auction House's now (layout 40); it
+-- still follows the two settings here, through ns.ItemTooltip.Style.
 local _, ns = ...
 
 local L = ns.L

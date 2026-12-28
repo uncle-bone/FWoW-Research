@@ -99,7 +99,7 @@ export function raidBuffsAtPull(
   // A first death strips every buff, so a buff that did not end there was not on.
   const died = new Set<number>();
   for (const d of events) {
-    if (d.type !== 'death' || d.feign || !states.has(d.targetID) || died.has(d.targetID)) continue;
+    if (d.type !== 'death' || !states.has(d.targetID) || died.has(d.targetID)) continue;
     died.add(d.targetID);
     if (!events.some((e) => e.type === 'removebuff' && e.targetID === d.targetID && Math.abs(e.t - d.t) <= SAME_MOMENT)) continue;
     const mine = states.get(d.targetID)!;

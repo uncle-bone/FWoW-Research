@@ -9,6 +9,8 @@ import {
   type Frame, type Mechanic, type Point, type ReplayData,
 } from '../analysis/replay';
 import { liftAt } from '../analysis/onyxia';
+import type { Cooldowns } from '../analysis/cooldowns';
+import { GLOW, cooldownIcons, cooldownsAt, createGlow } from './cooldownArt';
 import type { Report } from '../types';
 
 export type Bounds = Frame;
@@ -48,6 +50,8 @@ export interface StageFrame {
   trails: boolean;
   /** Damage dealers and the add each is on. */
   links?: { player: number; target: number }[];
+  /** Major cooldowns to show on the packs, and how long an icon rises off one, in fight time. */
+  cooldowns?: { all: Cooldowns; rise: number };
 }
 
 interface ActorPin {
@@ -366,6 +370,115 @@ export function createReplayScene(
     }
     return sprite;
   };
+  // Major cooldowns: a glow around the pack and badges at its edge while the effect lasts, and the icon rising off it when used.
+  const glowMap = own(new THREE.CanvasTexture(createGlow()));
+  glowMap.colorSpace = THREE.SRGBColorSpace;
+  const badgeMaps = new Map<number,THREE.CanvasTexture>();
+  const badgeMap = (id: number) => {
+    let map = badgeMaps.get(id);
+    if (!map && current?.cooldowns) {
+      for (const { id:spell, badge } of cooldownIcons(current.cooldowns.all,report)) {
+        if (badgeMaps.has(spell)) continue;
+        const texture = own(new THREE.CanvasTexture(badge.canvas));
+        texture.colorSpace = THREE.SRGBColorSpace;
+        badgeMaps.set(spell,texture);
+        void badge.ready.then(loaded => {
+          if (!loaded || disposed) return;
+          texture.needsUpdate = true;
+          render();
+        });
+      }
+      map = badgeMaps.get(id);
+    }
+    return map;
+  };
+  // Like the packs: always drawn off a boss, and on a boss's pixels only in front of it.
+  const twin = <M extends THREE.Material>(make: () => M): [M,M] => {
+    const open = own(make()), over = own(make());
+    open.depthTest = open.depthWrite = over.depthWrite = false;
+    onStencil(open,THREE.NotEqualStencilFunc);
+    onStencil(over,THREE.EqualStencilFunc);
+    return [open,over];
+  };
+  const packGlows = new Map<number,THREE.Mesh<THREE.BufferGeometry,THREE.MeshBasicMaterial>[]>();
+  const packGlow = (id: number) => {
+    let meshes = packGlows.get(id);
+    if (!meshes) {
+      meshes = twin(() => new THREE.MeshBasicMaterial({ map:glowMap, transparent:true })).map(material => {
+        const mesh = new THREE.Mesh(faceGeometry,material);
+        mesh.renderOrder = 3;
+        scene.add(mesh);
+        return mesh;
+      });
+      packGlows.set(id,meshes);
+    }
+    return meshes;
+  };
+  // Sprites are reused from frame to frame, in the order they are asked for.
+  const badgeSprites: THREE.Sprite[][] = [], risingSprites: THREE.Sprite[] = [];
+  const badgePair = (i: number) => badgeSprites[i] ??= twin(() => new THREE.SpriteMaterial({ transparent:true })).map(material => {
+    const sprite = new THREE.Sprite(material);
+    sprite.renderOrder = 5;
+    scene.add(sprite);
+    return sprite;
+  });
+  const risingSprite = (i: number) => {
+    let sprite = risingSprites[i];
+    if (!sprite) {
+      sprite = risingSprites[i] = new THREE.Sprite(own(new THREE.SpriteMaterial({ transparent:true, depthTest:false, depthWrite:false })));
+      sprite.renderOrder = 7;
+      scene.add(sprite);
+    }
+    return sprite;
+  };
+  const right = new THREE.Vector3(), above = new THREE.Vector3();
+  function drawCooldowns(t: number) {
+    for (const meshes of packGlows.values()) for (const mesh of meshes) mesh.visible = false;
+    for (const sprite of [...badgeSprites.flat(),...risingSprites]) sprite.visible = false;
+    if (!current?.cooldowns || current.time == null) return;
+    let badges = 0, rising = 0;
+    right.setFromMatrixColumn(camera.matrixWorld,0);
+    above.setFromMatrixColumn(camera.matrixWorld,1);
+    const show = (sprite: THREE.Sprite, map: THREE.Texture, opacity: number, size: number) => {
+      if (sprite.material.map !== map) { sprite.material.map = map; sprite.material.needsUpdate = true; }
+      sprite.material.opacity = opacity;
+      sprite.scale.set(size,size,1);
+      sprite.visible = true;
+    };
+    for (const [id,{ active, floating }] of cooldownsAt(current.cooldowns.all,t,current.cooldowns.rise)) {
+      const pin = pins.find(other => other.id === id);
+      if (!pin?.group.visible) continue;
+      const stale = pin.face.material.opacity < 1;
+      if (active.length && pin.face.visible) {
+        const pulse = reducedMotion.matches ? 1 : .86+.14*Math.sin(t*.004);
+        for (const mesh of packGlow(id)) {
+          mesh.position.copy(pin.group.position);
+          mesh.position.y += pin.height;
+          mesh.scale.setScalar(pin.radius*GLOW);
+          mesh.material.opacity = (stale ? .4 : 1)*pulse;
+          mesh.visible = true;
+        }
+        active.forEach((spell,i) => {
+          const map = badgeMap(spell);
+          if (!map) return;
+          for (const sprite of badgePair(badges)) {
+            sprite.position.copy(pin.group.position).addScaledVector(right,pin.radius*.8+i*1.3).addScaledVector(above,pin.radius*.8);
+            sprite.position.y += pin.height;
+            show(sprite,map,stale ? .5 : 1,1.55);
+          }
+          badges++;
+        });
+      }
+      floating.forEach(({ abilityID, age },i) => {
+        const map = badgeMap(abilityID);
+        if (!map) return;
+        const sprite = risingSprite(rising++);
+        const climb = reducedMotion.matches ? 1 : 1-(1-age)**2;
+        sprite.position.copy(pin.group.position).addScaledVector(above,pin.radius+1.2+climb*3.4).addScaledVector(right,(i-(floating.length-1)/2)*2.5);
+        show(sprite,map,Math.min(1,(1-age)*2.5),2.5);
+      });
+    }
+  }
   const markGeometry = own(new THREE.PlaneGeometry(4,4).rotateX(-Math.PI/2));
   const markRing = own(new THREE.RingGeometry(2.6,2.95,48).rotateX(-Math.PI/2));
   const markBeam = own(new THREE.CylinderGeometry(.07,.07,7,8).translate(0,3.5,0));
@@ -514,6 +627,7 @@ export function createReplayScene(
       group.visible = standing.has(mark);
       if (group.visible) group.position.copy(point(mark,bounds,.05));
     }
+    drawCooldowns(t);
     const iconLift = new Map<number,number>();
     for (const pin of pins) {
       const icon = pin.group.visible ? markAt(replay.data.marks?.[pin.id],t) : 0;

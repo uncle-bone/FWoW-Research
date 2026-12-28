@@ -13,6 +13,7 @@ local _, ns = ...
 local pairs, ipairs, type, time, format, tremove = pairs, ipairs, type, time, string.format, table.remove
 local sort, wipe, GetTime, C_CVar = table.sort, wipe, GetTime, C_CVar
 local lower, match, find, gsub, setmetatable = string.lower, string.match, string.find, string.gsub, setmetatable
+local date = date
 
 local L = ns.L
 
@@ -21,6 +22,9 @@ local module = ns.NewModule("WhisperWindow", L.WHISPERWINDOW_DESC, {
     openOnWhisper = true,
     hideInChat = false,
     chatButton = true,
+    classIcons = true,
+    dayLines = true,
+    nameLines = true,
     alpha = 100,
     movingAlpha = 60,
     combatAlpha = 40,
@@ -36,6 +40,8 @@ module.perCharacter = { conversations = true }
 module.internal = {}
 local internal = module.internal
 
+ns.Store.Keep(54, "WhisperWindow", { classIcons = false, dayLines = false, nameLines = false })
+
 local MAX_MESSAGES = 200 -- kept per conversation, the oldest go first
 local MAX_CONVERSATIONS = 50 -- the ones quiet longest go first
 local MAX_WHISPER = 255 -- bytes the game sends in one whisper
@@ -44,6 +50,7 @@ internal.MAX_MESSAGES = MAX_MESSAGES
 internal.MAX_TEXT = 1000 -- bytes the reply box takes, sent as several whispers past MAX_WHISPER
 
 local WINDOW = L.WHISPERWINDOW_SECTION_WINDOW
+local TALK = L.WHISPERWINDOW_SECTION_TALK
 local OPACITY = L.WHISPERWINDOW_SECTION_OPACITY
 
 local function opacity(key, name, description)
@@ -62,6 +69,12 @@ module.options = {
     -- Changed: above Chat Copy's, and in the speech bubble's menu on a short chat window.
     { key = "chatButton", name = L.WHISPERWINDOW_BUTTON, description = L.WHISPERWINDOW_BUTTON_DESC,
         section = WINDOW, changed = "1.4.0" },
+    { key = "classIcons", name = L.WHISPERWINDOW_ICONS, description = L.WHISPERWINDOW_ICONS_DESC,
+        section = TALK, added = "2.0.0" },
+    { key = "dayLines", name = L.WHISPERWINDOW_DAYS, description = L.WHISPERWINDOW_DAYS_DESC,
+        section = TALK, added = "2.0.0" },
+    { key = "nameLines", name = L.WHISPERWINDOW_NAMES, description = L.WHISPERWINDOW_NAMES_DESC,
+        section = TALK, added = "2.0.0" },
     opacity("alpha", L.WHISPERWINDOW_ALPHA, L.WHISPERWINDOW_ALPHA_DESC),
     opacity("movingAlpha", L.WHISPERWINDOW_MOVING, L.WHISPERWINDOW_MOVING_DESC),
     opacity("combatAlpha", L.WHISPERWINDOW_COMBAT, L.WHISPERWINDOW_COMBAT_DESC),
@@ -129,6 +142,38 @@ local function trimConversations()
     for i = MAX_CONVERSATIONS + 1, #list do
         conversations[list[i].key] = nil
     end
+end
+
+local TOGETHER = 5 * 60 -- seconds: whispers from one side closer than this share one name
+
+---A conversation's lines in the order they show: its messages, with Day Dividers a `day` (a time in
+---it) before the first of each day, and with Names Above Messages a `name` (the message it goes
+---over) where the other side speaks, or the same one after a while.
+---@param messages table[]
+---@param days boolean
+---@param names boolean
+---@return table[] parts each `{ day }`, `{ name }`, or `{ message }`
+function internal.Parts(messages, days, names)
+    local parts, day, kind, at = {}, nil, nil, 0
+    for _, message in ipairs(messages) do
+        local when = message.time or 0
+        local today = date("%Y-%m-%d", when)
+        if days and today ~= day then
+            parts[#parts + 1] = { day = when }
+            kind = nil
+        end
+        day = today
+        if names and message.kind == "info" then
+            kind = nil -- an away reply or an error stands by itself, with its time
+        elseif names then
+            if message.kind ~= kind or when - at > TOGETHER then
+                parts[#parts + 1] = { name = message }
+            end
+            kind, at = message.kind, when
+        end
+        parts[#parts + 1] = { message = message }
+    end
+    return parts
 end
 
 -- A conversation: `key`, `name` (who a reply goes to), `display`, `class` (a class token, when
@@ -551,8 +596,11 @@ local function onSystem(_, text)
     if not notFound and type(ERR_CHAT_PLAYER_NOT_FOUND_S) == "string" then
         notFound = "^" .. ns.Text.FormatPattern(ERR_CHAT_PLAYER_NOT_FOUND_S, true) .. "$"
     end
+    -- Found as it is, not through playerConversation: the name is the one typed, so a conversation
+    -- made from it still waits for the game to say whose it is.
     local name = notFound and match(text, notFound)
-    local conversation = name and playerConversation(name, false)
+    local conversations = internal.Conversations()
+    local conversation = name and (conversations[lower(name)] or conversations[sameName(name)])
     if conversation then
         add(conversation, "info", text)
     end

@@ -41,8 +41,122 @@ local type, pairs, ceil, format, setmetatable, wipe = type, pairs, math.ceil, st
 local CreateFrame, PlaySound, SOUNDKIT = CreateFrame, PlaySound, SOUNDKIT
 local L = ns.L
 local Quests = ns.Quests
-local module = ns.modules.QuestTracker
-local internal = module.internal
+local internal = ns.modules.QuestTracker.internal
+
+local module = ns.modules.QuestTracker:NewPart({
+    key = "zoneHeaders", name = L.QUESTTRACKER_ZONE_HEADERS, description = L.QUESTTRACKER_ZONE_HEADERS_DESC,
+    added = "2.0.0",
+}, {
+    zoneHeaders = false,
+    zoneSize = 110, -- percent of the quests' text size a zone's name is drawn at
+    zoneLone = false, -- no header while every tracked quest is under the same one
+    zoneColor = "gold", -- or "white" / "gray": the name and its line
+    zoneAlign = "left", -- or "quest" (in line with the quest names) / "center"
+    zoneLine = true, -- a thin line beside the name, across the tracker
+    zoneCount = "name", -- how many of the zone's quests are tracked: "off", after its "name", or at the "right"
+    -- A click on a zone's header hides its quests, and shows them again: "off", or the side of
+    -- the header its button is drawn at, "left" or "right".
+    zoneCollapse = "right",
+    zoneOutline = "global", -- ns.Fonts.GLOBAL: Text Style's, else the tracker text's own
+    zoneSmooth = "global",
+    -- Data, not settings: [zone's name] = true for each zone collapsed, per character.
+    zoneCollapsed = {},
+    zoneSpace = 2, -- pixels above a zone's name, past Blizzard's own space between two quests
+    zoneBelow = 5, -- pixels under a zone's name, down to its first quest's map button
+})
+module.perCharacter = { zoneCollapsed = true }
+-- Blizzard counts what fits without them (see Making room).
+module.notice = {
+    text = L.QUESTTRACKER_ZONE_HEADERS_NOTICE,
+    description = L.QUESTTRACKER_ZONE_HEADERS_NOTICE_DESC,
+}
+
+-- Zone Color's choices (ns.Colors.Option): Blizzard's white and gold text,
+-- and a gray between the objectives' two grays, so it reads as neither.
+local ZONE_COLORS = {
+    { "white", L.QUESTTRACKER_ZONE_COLOR_WHITE, rgb = function()
+        local color = _G.HIGHLIGHT_FONT_COLOR
+        if color then
+            return color.r, color.g, color.b
+        end
+        return 1, 1, 1
+    end },
+    { "gold", L.QUESTTRACKER_ZONE_COLOR_GOLD, rgb = function()
+        local color = _G.NORMAL_FONT_COLOR
+        if color then
+            return color.r, color.g, color.b
+        end
+        return 1, 0.82, 0
+    end },
+    { "gray", L.QUESTTRACKER_ZONE_COLOR_GRAY, 0.7, 0.7, 0.7 },
+}
+
+-- What the headers do, how they're placed, and their text.
+module:AddOptions({
+    {
+        key = "zoneLone",
+        name = L.QUESTTRACKER_ZONE_LONE,
+        description = L.QUESTTRACKER_ZONE_LONE_DESC,
+    },
+    {
+        key = "zoneCollapse",
+        name = L.QUESTTRACKER_ZONE_COLLAPSE,
+        description = L.QUESTTRACKER_ZONE_COLLAPSE_DESC,
+        choices = {
+            { "off", L.QUESTTRACKER_SORT_OFF },
+            { "left", L.POSITION_LEFT },
+            { "right", L.POSITION_RIGHT },
+        },
+    },
+    {
+        key = "zoneCount",
+        name = L.QUESTTRACKER_ZONE_COUNT,
+        description = L.QUESTTRACKER_ZONE_COUNT_DESC,
+        choices = {
+            { "off", L.QUESTTRACKER_SORT_OFF },
+            { "before", L.QUESTTRACKER_ZONE_COUNT_BEFORE },
+            { "name", L.QUESTTRACKER_ZONE_COUNT_NAME },
+            { "right", L.POSITION_RIGHT },
+        },
+    },
+    {
+        key = "zoneAlign",
+        name = L.QUESTTRACKER_ZONE_ALIGN,
+        description = L.QUESTTRACKER_ZONE_ALIGN_DESC,
+        choices = {
+            { "left", L.POSITION_LEFT },
+            { "quest", L.QUESTTRACKER_ZONE_ALIGN_QUEST },
+            { "center", L.POSITION_CENTER },
+        },
+    },
+    {
+        key = "zoneLine",
+        name = L.QUESTTRACKER_ZONE_LINE,
+        description = L.QUESTTRACKER_ZONE_LINE_DESC,
+    },
+    {
+        key = "zoneSpace",
+        name = L.QUESTTRACKER_ZONE_SPACE,
+        description = L.QUESTTRACKER_ZONE_SPACE_DESC,
+        min = 0, max = 20, step = 1, format = L.ICONMARK_PIXELS,
+    },
+    {
+        key = "zoneBelow",
+        name = L.QUESTTRACKER_ZONE_BELOW,
+        description = L.QUESTTRACKER_ZONE_BELOW_DESC,
+        min = 0, max = 20, step = 1, format = L.ICONMARK_PIXELS,
+    },
+    ns.Frames.ScaleOption("zoneSize", {
+        name = L.QUESTTRACKER_ZONE_SIZE,
+        description = L.QUESTTRACKER_ZONE_SIZE_DESC,
+    }),
+    ns.Colors.Option("zoneColor", ZONE_COLORS, {
+        name = L.QUESTTRACKER_ZONE_COLOR,
+        description = L.QUESTTRACKER_ZONE_COLOR_DESC,
+    }),
+    -- Global follows the tracker's own Outline and Smooth Text, which its font already carries.
+    ns.Fonts.TextOptions("zone"),
+})
 
 -- Pixels between a header and its zone's first quest before Space Below Zones: the quest's map
 -- button rises 5 above the quest (see The look), and 3 more keep a name off the button's art.
@@ -262,9 +376,9 @@ local function headerText(frame, view, n)
     -- font object's flags already carry: so Global here is the tracker's own look.
     local font = _G.ObjectiveTrackerLineFont
     local file, size, flags = font:GetFont()
-    local r, g, b = ns.Colors.Read(internal.ZONE_COLORS, db.zoneColor)
+    local r, g, b = ns.Colors.Read(ZONE_COLORS, db.zoneColor)
     if not r then
-        r, g, b = ns.Colors.Read(internal.ZONE_COLORS, "gold")
+        r, g, b = ns.Colors.Read(ZONE_COLORS, "gold")
     end
     for _, part in pairs({ text, text.count }) do
         part:SetFontObject(font)
@@ -381,7 +495,7 @@ function layout(available, sample)
     local db = module.db
     -- Every block is walked, off too, so the ones moved or hidden before go back.
     local count = 0
-    local on = module.enabled and db.zoneHeaders and not frame.isCollapsed and not view.off
+    local on = module.enabled and not frame.isCollapsed and not view.off
     local headers = on and (view.headers or Quests.LogHeaders())
     local template = frame.blockTemplate
     local block = frame.firstBlock
@@ -562,10 +676,8 @@ function layout(available, sample)
 end
 
 -- After each update of the section, with the room it was given.
-local function onSectionUpdate(frame, available)
-    if module.db.zoneHeaders or viewOf(frame).extended then
-        layout(type(available) == "number" and available or nil)
-    end
+local function onSectionUpdate(_, available)
+    layout(type(available) == "number" and available or nil)
 end
 
 ---Lays the headers out on a preview's sample section, with the code that lays out Blizzard's.
@@ -580,14 +692,26 @@ function internal.previewZoneHeaders(frame, headers, on, onChange)
     layout(nil, frame)
 end
 
----Lays the headers out or takes them away, as the module or Zone Headers turns on or off.
+---Lays the headers out again, after the tracker's font they're drawn in changed.
 function internal.updateZoneHeaders()
+    if module.enabled then
+        layout(nil)
+    end
+end
+
+function module:OnEnable()
     local frame = section()
-    if not frame then
-        return
+    if frame then
+        self:Hook(frame, "Update", onSectionUpdate)
+        layout(nil)
     end
-    if module.enabled and module.db.zoneHeaders then
-        module:Hook(frame, "Update", onSectionUpdate)
-    end
+end
+
+-- The blocks go back where Blizzard put them, and the section to its own height.
+function module:OnDisable()
+    layout(nil)
+end
+
+function module:OnOptionChanged()
     layout(nil)
 end

@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - 'tools/sims/stats.py'
+      - 'tools/sims/web.py'
       - '.github/workflows/update-stats.yml'
 
 permissions:
@@ -53,8 +54,7 @@ jobs:
       - name: Work out the stats
         if: steps.check.outputs.run == 'true'
         run: |
-          python3 tools/sims/stats.py --web "$wowsimforever" --cli "$wowsimcli" --specs wowsims/ui/specs --protos wowsims/proto \
-            --database wowsims/assets/database --version "${{ steps.check.outputs.tag }}"
+          python3 tools/sims/stats.py --web "$wowsimforever" --cli "$wowsimcli" --specs wowsims/ui/specs --version "${{ steps.check.outputs.tag }}"
       - name: Commit
         if: steps.check.outputs.run == 'true'
         run: |

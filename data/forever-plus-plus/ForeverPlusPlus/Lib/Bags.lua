@@ -6,6 +6,7 @@ local _, ns = ...
 
 local type, bit, select, pcall, rawget = type, bit, select, pcall, rawget
 local C_Container, C_Item = C_Container, C_Item
+local _G = _G
 
 local Bags = {}
 ns.Bags = Bags
@@ -131,6 +132,27 @@ function Bags.IsQuestItem(bag, slot, itemID)
     end
     local classID = select(6, C_Item.GetItemInfoInstant(itemID))
     return classID == (Enum and Enum.ItemClass and Enum.ItemClass.Questitem or 12)
+end
+
+---Whether the container in a bag slot is a lockbox still locked: the tooltip of the item in that
+---slot has Blizzard's red "Locked" line. Unknown counts as locked, so it's left alone.
+---@param bag number
+---@param slot number
+---@return boolean
+function Bags.LockedBox(bag, slot)
+    local data = C_TooltipInfo and C_TooltipInfo.GetBagItem and C_TooltipInfo.GetBagItem(bag, slot)
+    local lines = data and ns.IsReadable(data) and data.lines
+    if type(lines) ~= "table" then
+        return true
+    end
+    local word = _G.LOCKED
+    for i = 2, #lines do -- line 1 is the name
+        local text = lines[i].leftText
+        if word and ns.IsText(text) and text == word then
+            return true
+        end
+    end
+    return false
 end
 
 ---Whether Polestar says a quest in the log or ahead in the current guide needs this item.

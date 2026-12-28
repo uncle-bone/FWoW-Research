@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Loading } from '../components/Loading';
+import { ReportProblem } from '../components/ReportProblem';
 import { mechanicsAcrossPulls } from '../analysis/bossSummary';
 import { CLASS_COLORS, fmtNum, fmtTime } from '../analysis/overview';
 import { getFight, getReport } from '../data';
 import type { Fight, FightData, Report } from '../types';
 import { iconUrl, NotSignedIn } from '../wcl/api';
-import { BackToFights } from '../components/BackToFights';
+import { ReportNav } from '../components/ReportNav';
 import { RefreshPulls } from '../components/RefreshPulls';
 import { LoadError } from '../components/LoadError';
 import { HoverInfo } from '../components/InfoCard';
 import type { MechanicRow } from '../analysis/bossSummary';
+import { BossSpendTable, useSpending } from '../components/Spend';
 
 /** All pulls of one boss side by side: which mechanics hit which players in each pull. */
 export function BossPage({ code, encounterID }: { code: string; encounterID: number }) {
@@ -62,10 +64,11 @@ export function BossPage({ code, encounterID }: { code: string; encounterID: num
     };
   }, [code, encounterID, round]);
 
+  const spend = useSpending(report);
   const rows = useMemo(() => (report ? mechanicsAcrossPulls(report, loaded) : []), [report, loaded]);
 
-  if (error) return <><BackToFights code={code} /><LoadError message={error} signInTo={needLogin} /></>;
-  if (!report) return <><BackToFights code={code} /><Loading>{progress}</Loading></>;
+  if (error) return <><ReportNav code={code} boss={encounterID} /><LoadError message={error} signInTo={needLogin} /></>;
+  if (!report) return <><ReportNav code={code} boss={encounterID} /><Loading>{progress}</Loading></>;
   const pulls = report.fights.filter((f) => f.encounterID === encounterID);
   const bossName = pulls[0]?.name ?? 'Boss';
   const reasons = [...new Set(failed.values())];
@@ -73,8 +76,8 @@ export function BossPage({ code, encounterID }: { code: string; encounterID: num
 
   return (
     <div className="boss-page">
-      <div className="page-head with-back">
-        <BackToFights code={code} />
+      <div className="page-head">
+        <ReportNav code={code} boss={encounterID} />
         <div>
           <h2>{bossName} · all pulls</h2>
           <div className="muted">
@@ -91,7 +94,11 @@ export function BossPage({ code, encounterID }: { code: string; encounterID: num
         </div>
       )}
       <section className="card table-card">
-        <table className="players boss-mechanics">
+        <h3 className="prep-title">Mechanics<ReportProblem players={[...new Set(rows.flatMap((r) => [...r.byPull.values()].flat().map((h) => report.actors[h.playerID]?.name ?? 'Unknown')))].sort()} context={{
+          reportCode: code, fightName: `${bossName}, all pulls`, tab: 'All pulls', section: 'Mechanics',
+          snapshot: () => rows.map((r) => ({ name: r.name, abilities: r.abilityIDs, damage: r.totalDamage, hits: r.totalHits, pulls: r.byPull.size })),
+        }} /></h3>
+        <table className="players boss-mechanics" style={{ minWidth: 190 + pulls.length * 150 }}>
           <thead>
             <tr>
               <th className="mech-col">Mechanic</th>
@@ -148,6 +155,11 @@ export function BossPage({ code, encounterID }: { code: string; encounterID: num
             )}
           </tbody>
         </table>
+      </section>
+      <section className="card table-card">
+        {spend.spending ? <BossSpendTable spending={spend.spending} encounterID={encounterID} code={code} />
+          : spend.error ? <p className="muted spend-note">Could not count consumables: {spend.error}</p>
+          : <p className="muted spend-note">Counting consumables and looking up prices…</p>}
       </section>
     </div>
   );

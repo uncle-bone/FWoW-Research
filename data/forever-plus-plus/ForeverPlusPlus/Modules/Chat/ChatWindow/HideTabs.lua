@@ -1,5 +1,5 @@
--- Chat Window's Hide Tabs (a module of its own, HideChatTabs, up to 1.10.0): the chat windows' tabs can't be seen until the mouse is over the chat, and
--- fade in and out as Blizzard fades them.
+-- Chat Window's Fade Tabs (a module of its own, HideChatTabs, up to 1.10.0): the chat windows' tabs
+-- can't be seen until the mouse is over the chat, and fade in and out as Blizzard fades them.
 --
 -- Blizzard only dims a tab while the mouse is away: to 0.4 for the tab in front, 0.2 for the
 -- others (FCF_FadeOutChatFrame, and the two alphas ChatFrameUtil keeps for each tab). It sets

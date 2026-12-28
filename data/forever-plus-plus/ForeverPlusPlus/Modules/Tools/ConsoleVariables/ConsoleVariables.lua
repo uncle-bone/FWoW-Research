@@ -57,7 +57,7 @@ ns.MigrateCharacter(10, function(char, db)
     end
 end)
 module.title = L.CONSOLEVARIABLES_TITLE
-module.group = "developer" -- off, its page and command are gone; it costs nothing until opened
+module.group = "tools" -- off, its page and command are gone; it costs nothing until opened
 module.internal = {}
 local internal = module.internal
 
@@ -723,7 +723,7 @@ local function initRow(row, entry)
     local changed = default ~= nil and value ~= default
     -- A Popular one by its plain name, with the CVar's own after it in gray.
     if entry.title then
-        row.name:SetText(format("%s  |cff808080%s|r", entry.title, entry.name))
+        row.name:SetText(entry.title .. "  " .. ns.Colors.Gray(entry.name))
     else
         row.name:SetText(entry.name)
     end
@@ -785,7 +785,7 @@ function module:BuildPage(frame)
     loadAll()
     ui = { groupRows = {} }
 
-    local title = ns.SettingsKit.AddPageTitle(frame, module.title)
+    local _, link = ns.SettingsKit.AddPageTitle(frame, module.title, nil, module)
     local split = ns.SettingsKit.NewSplit(frame, LIST_WIDTH, true)
 
     -- In the title row at the top right. No Defaults button here: it resets Forever++'s settings,
@@ -805,16 +805,23 @@ function module:BuildPage(frame)
         ui.search:SetText(search)
     end
 
-    -- Between the title and the search box: what a CVar's 0 and 1 usually mean, for players who
-    -- haven't set one before. Each CVar's tooltip says the rest.
+    -- Between the title's Options link and the search box: what a CVar's 0 and 1 usually mean, for
+    -- players who haven't set one before. Only where the whole of it fits (the panel is narrow):
+    -- each CVar's tooltip says it too, and the rest.
     local note = frame:CreateFontString(nil, "OVERLAY", "GameFontDisable")
-    note:SetPoint("LEFT", title, "RIGHT", 14, -1)
-    if ui.search then
-        note:SetPoint("RIGHT", ui.search, "LEFT", -14, 0)
-    end
-    note:SetJustifyH("LEFT")
+    note:SetPoint("LEFT", link, "RIGHT", 14, 0)
     note:SetWordWrap(false)
     note:SetText(L.CONSOLEVARIABLES_ON_OFF)
+    if ui.search then
+        note:SetPoint("RIGHT", ui.search, "LEFT", -14, 0)
+        note:SetJustifyH("LEFT")
+        -- The next frame, when what it's anchored to has its size.
+        local fit = ns.Frames.Coalesce(function()
+            note:SetAlpha(ns.Text.Width(note) <= note:GetWidth() and 1 or 0)
+        end)
+        frame:HookScript("OnSizeChanged", fit)
+        fit()
+    end
 
     for _, group in ipairs(groups) do
         local row = newGroupRow(split.list, group)

@@ -13,8 +13,7 @@
 -- Hiding forgets nothing: hidden nodes are kept, for every character, and come back when shown.
 local _, ns = ...
 
-local ipairs, pairs, sort, format, lower, find, time = ipairs, pairs, table.sort, string.format,
-    string.lower, string.find, time
+local ipairs, pairs, sort, format, find, time = ipairs, pairs, table.sort, string.format, string.find, time
 local CreateFrame = CreateFrame
 
 local L = ns.L
@@ -175,7 +174,7 @@ local function collect()
 end
 
 local function matches(name)
-    return search == "" or find(lower(name), search, 1, true) ~= nil
+    return search == "" or find(ns.Text.Lower(name), search, 1, true) ~= nil
 end
 
 local function spotsText(spots)
@@ -803,7 +802,7 @@ function module:BuildPage(frame)
     ui = { headers = {}, rows = {}, tierRows = {}, frame = frame }
     Kit.AddPageTitle(frame, module.title)
     Kit.AddSearchBox(frame, nil, L.GATHERINGMAP_PAGE_SEARCH, function(text)
-        search = lower(text)
+        search = ns.Text.Lower(text)
         refresh()
     end)
 

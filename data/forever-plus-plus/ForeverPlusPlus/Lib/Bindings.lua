@@ -8,11 +8,15 @@
 -- call would leave it tainted for the player's next key there. One difference: a key something else
 -- uses is never taken without asking (`Bindings.UsedBy`, which Settings asks about).
 --
+-- A binding has two keys, as Blizzard's list has a column for each: a `slot` is 1 (the usual, when
+-- it's left out) or 2. The game only keeps them in order, so with the first gone the second is the
+-- first.
+--
 -- A module says which keys are its own with `module.keys` (docs/settings.md).
 -- The game refuses an addon's SetBinding in combat, so nothing here runs then.
 local _, ns = ...
 
-local _G, type, CreateFrame, InCombatLockdown = _G, type, CreateFrame, InCombatLockdown
+local _G, pairs, type, CreateFrame, InCombatLockdown = _G, pairs, type, CreateFrame, InCombatLockdown
 local GetBindingKey, GetBindingText, GetBindingAction = GetBindingKey, GetBindingText, GetBindingAction
 local SetBinding, SaveBindings, GetCurrentBindingSet = SetBinding, SaveBindings, GetCurrentBindingSet
 
@@ -27,11 +31,21 @@ local function contextOf(binding)
         and C_KeyBindings.GetBindingContextForAction(binding) or nil
 end
 
----The first key bound to `binding`, as the game writes it ("SHIFT-F" as "Shift-F"), or nil.
+-- The key in one of a binding's two slots, as the game stores it.
+local function keyIn(binding, slot, context)
+    local first, second = GetBindingKey(binding, nil, context)
+    if slot == 2 then
+        return second
+    end
+    return first
+end
+
+---The key bound to `binding`, as the game writes it ("SHIFT-F" as "Shift-F"), or nil.
 ---@param binding string a binding's name in Bindings.xml
+---@param slot? number 1 (the usual) or 2
 ---@return string?
-function Bindings.Text(binding)
-    local key = GetBindingKey(binding)
+function Bindings.Text(binding, slot)
+    local key = keyIn(binding, slot, contextOf(binding))
     return key and (GetBindingText(key) or key) or nil
 end
 
@@ -49,13 +63,14 @@ function Bindings.UsedBy(key, binding)
     return type(name) == "string" and name or action
 end
 
----Binds `key` to `binding` in place of its first key, and saves it. A second key the player gave
----it in Key Bindings stays, and whatever else had `key` loses it. When the game refuses the key
----(the mouse wheel, for a key that's held), everything is put back.
+---Binds `key` to `binding` in place of the key in `slot`, and saves it. The key in the other slot
+---stays, and whatever else had `key` loses it. When the game refuses the key (the mouse wheel, for
+---a key that's held), everything is put back.
 ---@param binding string
 ---@param key string
+---@param slot? number 1 (the usual) or 2
 ---@return boolean set false in combat, or for a key the game refuses
-function Bindings.Set(binding, key)
+function Bindings.Set(binding, key, slot)
     if InCombatLockdown() then
         return false
     end
@@ -68,30 +83,37 @@ function Bindings.Set(binding, key)
             SetBinding(each, nil, context)
         end
     end
+    local function bind(each)
+        if each then
+            SetBinding(each, binding, context)
+        end
+    end
     clear(first)
     clear(second)
+    local before = slot == 2 and first ~= key and first or nil
+    bind(before)
     local set = SetBinding(key, binding, context) and true or false
-    if not set then
+    if set then
+        bind(slot ~= 2 and second ~= key and second or nil)
+    else
         if had and had ~= "" and had ~= binding then
             SetBinding(key, had, context)
         end
-        if first then
-            SetBinding(first, binding, context)
-        end
-    end
-    if second and not (set and second == key) then
-        SetBinding(second, binding, context)
+        bind(not before and first or nil)
+        bind(second)
     end
     SaveBindings(GetCurrentBindingSet())
     return set
 end
 
----Takes the first key off `binding`, and saves it. A second one becomes the first.
+---Takes the key in `slot` off `binding`, and saves it. With the first gone, a second one becomes the
+---first.
 ---@param binding string
----@return boolean cleared false in combat, or with no key bound
-function Bindings.Clear(binding)
+---@param slot? number 1 (the usual) or 2
+---@return boolean cleared false in combat, or with no key there
+function Bindings.Clear(binding, slot)
     local context = contextOf(binding)
-    local key = GetBindingKey(binding, nil, context)
+    local key = keyIn(binding, slot, context)
     if not key or InCombatLockdown() then
         return false
     end
@@ -102,15 +124,53 @@ end
 
 -- Waiting for a key -----------------------------------------------------------------------------
 -- A clear frame over the whole screen while it waits, so every key and mouse button comes to it and
--- nothing under it is clicked. Escape, a left or right click, and combat stop the wait.
+-- nothing under it is clicked. Escape, a left or right click, and combat stop the wait. A click on
+-- another key's button goes on to it, as in Blizzard's list, which lifts its buttons over its own
+-- catcher for that: ours stay where they are, and the catcher finds the one under the mouse.
 
 local catcher
-local waiting -- { binding, onKey, onStop } while it waits
+local waiting -- { binding, slot, onKey, onStop } while it waits
+-- The buttons a key is set with: each -> { binding, slot, within }.
+local buttons = setmetatable({}, { __mode = "k" })
 
----The binding a key is being waited for, or nil.
----@return string?
+---The binding a key is being waited for, and which of its two, or nil.
+---@return string? binding
+---@return number? slot
 function Bindings.Waiting()
-    return waiting and waiting.binding
+    if waiting then
+        return waiting.binding, waiting.slot
+    end
+end
+
+---Says `button` sets a key of `binding`, so a click on it while another key is waited for clicks
+---it instead of only stopping the wait.
+---@param button table
+---@param binding string
+---@param slot? number 1 (the usual) or 2
+---@param within? table the scroll frame it's in, if any: a click isn't on it where it's scrolled out of sight
+function Bindings.AddButton(button, binding, slot, within)
+    buttons[button] = { binding = binding, slot = slot or 1, within = within }
+end
+
+-- The key button under the mouse, but for one that's scrolled away or greyed out.
+local function buttonUnderMouse()
+    for button, at in pairs(buttons) do
+        if button:IsVisible() and button:IsEnabled() and button:IsMouseOver()
+            and (not at.within or at.within:IsMouseOver()) then
+            return button, at
+        end
+    end
+end
+
+-- A left or right click while it waits: the wait ends, and the click goes on to the key button it's
+-- on. A left click on the one that waits only ends it.
+local function clicked(mouseButton)
+    local binding, slot = Bindings.Waiting()
+    local button, at = buttonUnderMouse()
+    Bindings.Stop()
+    if button and (mouseButton == "RightButton" or at.binding ~= binding or at.slot ~= slot) then
+        button:Click(mouseButton)
+    end
 end
 
 ---Stops waiting, with nothing bound.
@@ -161,7 +221,7 @@ local function makeCatcher()
     -- On the way up, so the release doesn't reach what's under it.
     frame:SetScript("OnMouseUp", function(_, button)
         if button == "LeftButton" or button == "RightButton" then
-            Bindings.Stop()
+            clicked(button)
         else
             take(button)
         end
@@ -179,14 +239,20 @@ end
 ---@param binding string
 ---@param onKey fun(key: string)
 ---@param onStop fun()
+---@param slot? number which of its two keys it's for (Bindings.Waiting), 1 without it
 ---@return boolean started false in combat
-function Bindings.Wait(binding, onKey, onStop)
+function Bindings.Wait(binding, onKey, onStop, slot)
     Bindings.Stop()
     if InCombatLockdown() then
         return false
     end
+    -- A box being typed in (the search) would take the key instead.
+    local typing = _G.GetCurrentKeyBoardFocus and _G.GetCurrentKeyBoardFocus()
+    if typing then
+        typing:ClearFocus()
+    end
     catcher = catcher or makeCatcher()
-    waiting = { binding = binding, onKey = onKey, onStop = onStop }
+    waiting = { binding = binding, slot = slot or 1, onKey = onKey, onStop = onStop }
     ns.On("PLAYER_REGEN_DISABLED", Bindings.Stop)
     catcher:Show()
     return true

@@ -24,7 +24,7 @@ The whole site changes its look on special days. Every look has its own small lo
 | Thanksgiving | A slice of pumpkin pie | Strip | Leaves |
 | Christmas | A tree | A string of lights | Snow |
 
-An overlay never takes a click, and pages with results get less of it, fainter. The button in the top bar stops it in that browser. With reduced motion set in the system nothing moves.
+An overlay never takes a click, and pages with results get less of it, fainter. The button in the top bar stops it in that browser. For Christmas that button is a picture: an ice princess for "Let it snow", crossed out for "Don't let it snow". She is our own drawing, not the film's. With reduced motion set in the system nothing moves.
 
 The art is in `src/seasonal/`, one file per time of year, and is downloaded only on special days.
 

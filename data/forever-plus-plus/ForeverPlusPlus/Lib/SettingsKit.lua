@@ -41,9 +41,9 @@ Kit.ART = ART
 -- Groups ----------------------------------------------------------------------------------------
 -- The Settings page's groups, its tabs:a module's `group`, its label, and a line
 -- saying what's in it, in the order of the tabs (by place on screen, then Forever++ itself, then
--- the tools for finding what's wrong, which most players never open). Here rather than in
--- Settings, so a module that lists modules by group (the Minimap Button's quick toggles) groups
--- them the same way.
+-- the tools: those for finding what's wrong, and on the tab every other module's own page too,
+-- Model.Tools). Here rather than in Settings, so a module that lists modules by group (the Minimap
+-- Button's quick toggles) groups them the same way.
 local L = ns.L
 local GROUPS = {
     { "interface", L.CATEGORY_INTERFACE, L.GROUP_BLURB_INTERFACE },
@@ -54,7 +54,7 @@ local GROUPS = {
     { "chat", L.CATEGORY_CHAT, L.GROUP_BLURB_CHAT },
     { "character", L.CATEGORY_CHARACTER, L.GROUP_BLURB_CHARACTER },
     { "system", L.CATEGORY_SYSTEM, L.GROUP_BLURB_SYSTEM },
-    { "developer", L.CATEGORY_DEVELOPER, L.GROUP_BLURB_DEVELOPER },
+    { "tools", L.CATEGORY_TOOLS, L.GROUP_BLURB_TOOLS },
 }
 local GROUP_NAMES, GROUP_RANKS = {}, {} -- by `group`: its label, its place in that order
 for i, group in ipairs(GROUPS) do
@@ -85,8 +85,11 @@ end
 ---@param frame table the page
 ---@param text string
 ---@param shape? table nothing is drawn with one: in our window the open tab names the page
----@return table? title the title's font string, for a note beside it
-function Kit.AddPageTitle(frame, text, shape)
+---@param module? table the module whose page it is, for a gold Options link after the title that
+---opens its options. For one of the Tools group's modules, whose row opens this page and not them.
+---@return table? title the title's font string
+---@return table? link the Options link, for a note beside it
+function Kit.AddPageTitle(frame, text, shape, module)
     if shape then
         return
     end
@@ -100,7 +103,14 @@ function Kit.AddPageTitle(frame, text, shape)
     divider:SetAtlas(ART.divider, true)
     divider:SetPoint("TOPLEFT", 7, -50)
     divider:SetPoint("TOPRIGHT", -28, -50)
-    return title
+    if not module then
+        return title
+    end
+    local link = Kit.NewLink(frame, L.SETTINGS_OPTIONS, function()
+        ns.OpenSettings(module.name)
+    end)
+    link:SetPoint("LEFT", title, "RIGHT", 14, -1)
+    return title, link
 end
 
 ---A scrolling area for a drawn page. Probe: falls back to the older template if Mainline's (the
@@ -234,6 +244,72 @@ end
 ---@return table button
 function Kit.NewButton(parent, text, width, fn)
     return ns.Frames.Button(parent, text, width, fn)
+end
+
+---A gold link, 20 high and as wide as its text: for what only shows or opens something (Go To, Open
+---Page, Key Bindings), so the red buttons are left for what changes something. White under the
+---mouse, gray while it's disabled. With `atlas`, that icon after the text, gray with it.
+---`link.SetLabel(text)` changes the text and fits the link to it.
+---@param parent table
+---@param text string
+---@param fn? fun() nil for one the caller scripts itself (Hold to Compare)
+---@param atlas? string
+---@return table link
+function Kit.NewLink(parent, text, fn, atlas)
+    local link = CreateFrame("Button", nil, parent)
+    local label = link:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    label:SetPoint("LEFT")
+    label:SetJustifyH("LEFT")
+    label:SetWordWrap(false)
+    link.text = label
+    local icon
+    if atlas and hasAtlas(atlas) then
+        icon = link:CreateTexture(nil, "ARTWORK")
+        icon:SetAtlas(atlas)
+        icon:SetSize(16, 16)
+        icon:SetPoint("LEFT", label, "RIGHT", 5, 0)
+    end
+    local over = false
+    local function paint()
+        local on = link:IsEnabled()
+        label:SetTextColor((not on and DISABLED_FONT_COLOR or over and HIGHLIGHT_FONT_COLOR
+            or NORMAL_FONT_COLOR):GetRGB())
+        if icon then
+            icon:SetDesaturated(not on)
+            icon:SetAlpha(on and 1 or 0.5)
+        end
+    end
+    function link.SetLabel(to)
+        label:SetText(to)
+        link:SetSize(ns.Text.Width(label) + 2 + (icon and 21 or 0), 20)
+    end
+    link.SetLabel(text)
+    link:SetScript("OnEnter", function()
+        over = true
+        paint()
+    end)
+    link:SetScript("OnLeave", function()
+        over = false
+        paint()
+    end)
+    link:SetScript("OnEnable", paint)
+    link:SetScript("OnDisable", paint)
+    if fn then
+        link:SetScript("OnClick", function()
+            if PlaySound and SOUNDKIT then
+                PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
+            end
+            fn()
+        end)
+    end
+    paint()
+    return link
+end
+
+---The art of the undo arrow (Kit.NewResetButton, and the page's Reset Page link), or nil.
+---@return string? atlas
+function Kit.UndoAtlas()
+    return ns.Frames.FirstAtlas("common-icon-undo", "talents-button-undo")
 end
 
 ---Blizzard's menu dropdown (WowStyle1DropdownTemplate), its menu built by `generator(owner, root)`
@@ -422,7 +498,7 @@ end
 ---@return table? button
 ---@return table? icon
 function Kit.NewResetButton(row, size, onClick)
-    local atlas = ns.Frames.FirstAtlas("common-icon-undo", "talents-button-undo")
+    local atlas = Kit.UndoAtlas()
     if not atlas then
         return nil
     end

@@ -26,6 +26,10 @@ do
     local frames = Chat.FramesFor("SYSTEM")
     eq(#frames == 1 and frames[1] == one, true, "frames for: only the window that shows system lines")
     eq(#Chat.FramesFor("LOOT"), 0, "frames for: none when no window shows that kind")
+    -- Blizzard takes a kind out by setting its place to nil, which leaves a hole.
+    one.messageTypeList = { "SAY", "EMOTE", "SYSTEM" }
+    one.messageTypeList[1] = nil
+    eq(#Chat.FramesFor("SYSTEM"), 1, "frames for: a kind after one that was unticked")
     ChatFrame1, ChatFrame2, ChatFrame3 = nil, nil, nil
 end
 -- Chat.HasTooltip: only the kinds of link the game's tooltip shows

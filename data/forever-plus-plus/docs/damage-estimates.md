@@ -1,6 +1,6 @@
 # Damage Estimates
 
-Enable **Units → Damage Estimates** in `/fpp`. The default is off. Hover a learned spell in
+Enable **Units → Tooltips → Damage Estimates** in `/fpp`. The default is off. Hover a learned spell in
 the spellbook or on an action bar. A white row estimates one noncritical hit on one target,
 before armor, resistance, absorbs and other target effects. The spell description stays intact unless **Estimate
 Placement**, **Damage per Tick**, or **Damage Type Colors** changes it.
@@ -42,42 +42,51 @@ say what it starts from, not what the client makes of it. In a language we don't
 replaced, and After needs the reviewed percentage and the rank's own flat damage.
 
 **Everything else** has its damage as numbers. `L.DAMAGEESTIMATES_SPELLS` finds each one by the words
-that name it, and each is compared with the part of the estimate it should be (`fits`):
+that name it, and which of them a part's is comes from the client's own description
+(`tools/datagen/damage-text.csv`, `at` and `of` in the generated file):
 
 - The game's number already has spell damage in it (below), so ours takes its place. Nothing is added
   to it, and spell damage never counts twice.
-- A number has to be about what we work out for that part, with or without what the client may leave
-  out (spell damage or attack power, and talents). Otherwise it's something else.
-- Direct and over-time damage each get their own number, in order: there must be as many as parts.
+- There must be as many numbers as the description has, or the estimate keeps its own line.
+- A number under 0.4 or over 2.5 times what it should be is something else, and keeps it too.
 - Where the text says one tick or missile ("56 Arcane damage each second"), so does ours.
 - A finisher's list has a row for each combo point. Only the row for the points on the target changes.
-- Two numbers about as big, only one of them ours, leave both alone (Hellfire's to the warlock).
+
+`damage-text.csv` was made offline by writing build 71619's descriptions out and noting which effect each
+number came from. `Value` is `full` where the number is the client's own full amount, `flat` where its
+spell or attack power share isn't in the client's table (Arcane Shot, Serpent Sting, Volley, Explosive
+Trap, Ice Lance, Thorns, Retribution Aura), and `raw` where it's the bare base amount (Frostbolt,
+Blizzard, Consecration, and others) or Physical. `Each` is 1 where it's one tick.
+
+**The game's number corrects ours** (`calibrate`). A `full` or `flat` number has every bonus the client
+knows. If it's about what we work out, with or without power and bonuses, ours stays. If not, ours is
+scaled by how far the game's is from it, within the same 0.4 to 2.5. So a bonus we don't know counts
+too, on the estimate's own line as well. `raw` and Physical numbers can't show one.
 
 Checked offline by writing build 71619's descriptions out with the tables' numbers for all 653 ranks,
-once with spell damage in them and once without, in the six languages. 589 ranks go in the text in
-English, Korean, and Traditional Chinese, 585 in German and Simplified Chinese, and 574 in Russian.
-Every rank placed in more than one language got the same numbers in each. Per class, in English:
+in the six languages. 595 ranks go in the text in English, Korean, and Traditional Chinese, 591 in
+Simplified Chinese, 589 in German, and 580 in Russian. Every rank placed in more than one language got
+the same numbers in each. Per class, in English:
 
 | Class | Ranks | In the text | Its own line, or no estimate |
 | --- | --- | --- | --- |
 | Druid | 97 | 87 | Ferocious Bite (5), Lacerate (5) |
 | Hunter | 49 | 47 | Auto Shot, Multi-Shot |
 | Mage | 103 | 103 | |
-| Paladin | 58 | 52 | Seal of Righteousness (3), Judgement, Reckoning, Eye for an Eye |
+| Paladin | 58 | 55 | Judgement, Reckoning, Eye for an Eye |
 | Priest | 93 | 83 | Mana Burn (5), Feedback (5) |
 | Rogue | 35 | 31 | Mutilate (3), Hack and Slash |
 | Shaman | 76 | 69 | Windfury Weapon (4), Windfury Totem (3) |
-| Warlock | 81 | 68 | Drain Life (6), Siphon Life (4), Hellfire (3) |
+| Warlock | 81 | 71 | Drain Life (6), Siphon Life (4) |
 | Warrior | 59 | 49 | Execute (5), Deep Wounds, Retaliation, Whirlwind, Spearing Strike, Weaponmaster |
 | Racial | 2 | 0 | Touch of the Grave (2) |
 
 Those left out have no damage number in the text (Auto Shot, Windfury, Judgement), a price for each
 point of mana, rage, or energy, health instead of damage, or more than one weapon or part in one
-phrase. Seal of Righteousness gives the range from the fastest to the slowest weapon. Its three were
-outside it with the test's weapon, and depend on the one worn. The other languages also leave out what
-theirs words another way or has wrong: Rend and Rake (health lost) and Claw (its numbers in each
-other's places) in Russian, Ravage (no percent sign) in Simplified Chinese, and the other three ranks
-of Seal of Righteousness and one of Consecration in German.
+phrase. The other languages also leave out what theirs words another way or has wrong: Rend and Rake
+(health lost) and Claw (its numbers in each other's places) in Russian, Ravage (no percent sign) in
+Simplified Chinese, and Seal of Righteousness in German. German's Consecration Rank 4 has its two
+numbers in each other's places. Ours go by the words, so they're the right way round.
 
 **The game's own number includes spell damage.** From one player's level 22 or higher mage
 (2026-12-23): Fireball Rank 4 read 100 to 129, ours 108 to 144 in total. With this build's base, spread,
@@ -85,6 +94,44 @@ levels, and coefficient, the one amount of spell damage that gives both is 27, a
 game's range without it. The client adds it as a fixed amount and spreads only the base, where logged
 hits spread both (WoWSims Forever's evidence), so our range is wider. That's one spell and one
 player, so `fits` allows for either.
+
+**It includes percent bonuses to a whole damage type too.** From one player's druid (2026-12-28):
+Starfire Rank 6 read 802 to 889, ours 705 to 832 on a line of its own though Replace was picked. At
+level 60 with 291 spell damage, which our range gives, the client's own arithmetic makes exactly 802
+to 889 with 10% more, and 729 to 808 without. Two things give a druid that 10%, and ours had neither:
+Moonkin Form (24905, Arcane and Nature damage) and Naturalist at 5 points (17069, all damage). Which
+one the player had isn't known. With either ours is 776 to 915, and it goes in the text.
+The bonuses now counted, all aura 79 (percent damage done by type) but Frigid Power (108):
+
+| Class | Bonus |
+| --- | --- |
+| Druid | Naturalist by its rank, and Moonkin Form while in it (form 31, `DRUID_MOONKIN_FORM_1` in Blizzard's Constants.lua) |
+| Mage | Frigid Power (1326891), 15% Frost damage from Ice Barrier |
+| Warlock | Demonic Sacrifice's Burning Shadow (18789) and Touch of Fire (18791), Soul Link (25228), and by their talent's rank Shadow and Flame (1293816, 426311) and Master Demonologist (23759, 23761) |
+
+These need something, stack, or come from gear (2026-12-28, from the tables of build 71619 and WoWSims
+Forever, not seen in game):
+
+| Bonus | What it takes |
+| --- | --- |
+| Paladin's Vengeance (20050) | 1, 2, or 3% Holy damage by rank for each of up to 5 stacks |
+| Paladin's Two-Handed Weapon Specialization (20111) | 2, 4, or 6% Holy damage with a two-handed weapon in hand |
+| Shaman's Maelstrom Weapon (408505) | 3 to 15% on Lightning Bolt by rank for each of up to 5 stacks |
+| Hunter's Clever Traps (19239) | 15 or 30% on Explosive Trap |
+| Hunter's Ranged Weapon Specialization (19507) | 1 to 5% on Arcane Shot, Serpent Sting, and Volley |
+| Hunter's Lone Wolf (415370), Focused Fire (1223755) | 15% with no living pet, 1 or 2% with one |
+| Sets | Demoniac's Threads, Plagueheart Raiment (Corruption), Doomcaller's Attire (Immolate), Finery of Infinite Wisdom (Shadow Word: Pain), Conqueror's Battlegear (Thunder Clap), Dreadnaught's Battlegear (Revenge), Deathdealer's Embrace (Eviscerate) |
+| Items | the PvP chain gloves (Multi-Shot), Libram of Law (Judgement), Rage of the Storm (Stormstrike) |
+| Any class | Ashenvale Rallying Cry, Battle Standard, Nature Aligned, Elixir of Endless Power (`damage-buffs.csv`) |
+
+Physical damage has the ones for a whole damage type from the character sheet already. Holy weapon
+attacks (Holy Strike, Seal of Command) take the sheet's weapon damage without its Physical multiplier,
+then these.
+
+Not counted: what depends on the target (Fire Power, Improved Shadow Bolt, Decimation, Soul Siphon, Rend and Tear,
+Power in Light, standing in Consecration), Improved Whirlwind's extra on the closest enemy, and items that
+add "up to" an amount (Idol of the Moon, Totem of the Storm), or other buffs from the world, but where
+the game's own number shows them.
 
 **Damage per Tick** (off by default) writes a total over time in the game's text for each tick:
 "3 Fire damage every 2 sec over 8 sec" for "12 Fire damage over 8 sec". It works with every Estimate
@@ -95,7 +142,7 @@ in its place. An estimate on its own line stays the total.
   for a ground effect, of the spell's own periodic trigger. `tools/datagen/damage-ticks.csv` has it for
   each part, and `damage.lua` writes it as `period`. The number of ticks is the estimate's.
 - `L.DAMAGEESTIMATES_TICKS` lists how each language's client words a total over time, and ours for it.
-- The total stays unless its number is the one we work out (`fits`), the words are ones we list, and
+- The total stays unless its number is the one we work out (`likely`), the words are ones we list, and
   the duration shown is exactly the number of ticks times how often they come. So where a talent or haste
   changes one of them and not the others, nothing is divided. None of these spells has the client's
   flags for ticks that speed up with haste (SpellMisc, attributes 5 and 8).
@@ -105,8 +152,8 @@ in its place. An estimate on its own line stays the total.
   Healing over time doesn't either: we have no healing amounts to check its number against.
 
 Checked offline on the same descriptions with the client's durations and no talents: 158 ranks of 27
-spells show per tick in English, Korean, and both Chinese, 157 in German (not the one Consecration
-above), and 145 in Russian (not Rend, Rake, or Frostfire Bolt).
+spells show per tick in English, Korean, German, and both Chinese, and 145 in Russian (not Rend, Rake,
+or Frostfire Bolt).
 
 **Damage Type Colors** (off by default) writes the numbers in the game's own combat log color for
 their school. Damage of two schools (Frostfire) stays white, as it does there.
@@ -127,22 +174,22 @@ ranks in `tools/datagen/damage-heals.csv` (SpellEffect's effects 10, 67, 75, and
 offline: every healing number of all 165 in the six languages is found, and nothing else is. There are
 no healing estimates.
 
-Estimates exclude unmodeled set bonuses, creature-specific damage, target debuffs, PvP rules,
+Estimates exclude set bonuses not listed above, creature-specific damage, target debuffs, PvP rules,
 future resources, stacked or refreshed effects and damage transferred from other spells.
 For example, Wrack includes its own channel only. Equipment and aura changes are read on the next
 tooltip fill. A restricted API, a missing input, an unknown spell or rank, a conflicting checked
 percentage or another client build can suppress the entire row.
 
-## Learn observed damage
+## Learn Observed Damage
 
-**Learn observed damage** is a second checkbox under **Units → Damage Estimates**. Both start
+**Learn Observed Damage** is an option of Damage Estimates. Both start
 off. With both on, a spell without a usable formula can show **Last observed hit (n=2)** and
 the most recent matching amount. The count includes all matching hits still in memory.
 The amount includes whatever happened on that hit, including a possible critical strike,
 the target's mitigation, buffs and target conditions. It cannot predict the next target.
 A usable estimate always wins. No observation supplies a coefficient or changes a formula.
 
-**Clear observed hits** clears this character's observations and cancels any pending sample.
+**Clear Observed Hits** clears this character's observations and cancels any pending sample.
 Turning either switch off stops the listeners and clears the data. Reload, logout, world entry,
 a group change, a level, gear or talent change, or a meter reset clears it too.
 Up to 32 samples across all spells are kept in memory. Only hits less than 30 minutes old
@@ -200,7 +247,7 @@ the sample. The feature never changes Blizzard's meter settings.
 1. Check `/dump GetBuildInfo()` for 1.60.1 and 71619. Verify the built-in meter works.
    With a fresh profile, check that neither switch is on. Enable Damage Estimates alone.
    Hover Shield Slam rank 2 (23923) in the spellbook and on the bar. Expect no learned row.
-2. Enable Learn observed damage. While solo outdoors, start a fight with an ordinary attack.
+2. Enable Learn Observed Damage. While solo outdoors, start a fight with an ordinary attack.
    Use that rank exactly once on the targeted creature, without a killing blow. Finish with
    auto attacks. Keep gear, stance, talents, block and AP unchanged. Wait at least three
    seconds out of combat. Check the player's Damage Done breakdown for that fight.
@@ -216,7 +263,7 @@ the sample. The feature never changes Blizzard's meter settings.
    twice one second apart. Use the actual sourceCreatureID if supplied. Confirm rank IDs,
    totals, creatureName, overkill and combatSpellDetails against one hit. A collapsed rank,
    hidden field or different session lifetime needs investigation before broadening support.
-5. Try Clear observed hits, each switch independently, a reload, and an equipment change.
+5. Try Clear Observed Hits, each switch independently, a reload, and an equipment change.
    Verify removal, no new samples while disabled, unchanged native lines and no UI errors.
    Recheck after same-build server hotfixes. Offline replay cannot establish live readability,
    event order, meter grouping or actual server damage.
@@ -245,6 +292,9 @@ other row, the counts and the eligibility list stayed the same.
   measures the percent scaling the flat amount too, 240 at rank 4, as effect 31 already does here.
 - Eureka! now covers Arcane Wrath 1 to 4.
 - Power Infusion repeats its effects for the priest and the target. The extractor counts it once.
+
+On 2026-12-28 the damage bonuses above were added, which changed only the modifiers of 182 parts. The
+trainer list's pin moved to 71619's `ClassSpells.lua`, which differs from 71346's only in the build it names.
 
 The evidence and code links below stay at the revision they were reviewed at, `09ff1b3`. Of the
 reports cited, only EV-0012 and EV-0101 changed since, neither in a number used here. EV-0267 now

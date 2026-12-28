@@ -2,7 +2,7 @@
  * Reads public reports from Warcraft Logs with the site's own client, so visitors need no sign-in.
  * It runs only the app's own queries, and keeps the answers: every visitor shares one hourly allowance.
  */
-import { QUERIES, type QueryName } from '../src/wcl/queries';
+import { CONSUMED_FILTER, QUERIES, type QueryName } from '../src/wcl/queries';
 import { type Env, reply } from './shared';
 
 const WCL = 'https://www.warcraftlogs.com';
@@ -12,7 +12,7 @@ const WCL = 'https://www.warcraftlogs.com';
  * asked for by its exact time span, so a longer one is a new question. Ranks move slowly. One day at
  * most, so a report made private does not stay readable here.
  */
-const KEEP: Record<QueryName, number> = { report: 15, events: 86_400, prep: 86_400, output: 3_600 };
+const KEEP: Record<QueryName, number> = { report: 15, events: 86_400, prep: 86_400, output: 3_600, snapshots: 300, consumed: 300 };
 
 /** Reads the question from the address; null when it is not one the app asks. */
 function parse(params: URLSearchParams) {
@@ -24,6 +24,18 @@ function parse(params: URLSearchParams) {
     const text = params.get(key) ?? '', value = Number(text);
     return /^\d{1,12}(\.\d{1,3})?$/.test(text) && value >= min && value <= max ? value : null;
   };
+  // Whole-report questions: a start time to page from, and for consumed the ability filter.
+  if (name === 'snapshots' || name === 'consumed') {
+    const start = number('start', 0, 1e11);
+    if (start === null) return null;
+    variables.start = start;
+    if (name === 'consumed') {
+      const filter = params.get('filter') ?? '';
+      if (!CONSUMED_FILTER.test(filter)) return null;
+      variables.filter = filter;
+    }
+    return { name, variables };
+  }
   const fight = number('fight', 1, 100_000);
   if (fight === null || !Number.isInteger(fight)) return null;
   variables.fight = fight;

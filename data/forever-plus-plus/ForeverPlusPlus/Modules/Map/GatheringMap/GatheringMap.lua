@@ -483,7 +483,7 @@ local Professions = ns.Professions
 local COLORS = {
     herb = { 0.35, 0.85, 0.35 },
     ore = { 0.95, 0.6, 0.25 },
-    treasure = { 1, 0.82, 0 },
+    treasure = ns.Colors.GOLD,
     fish = { 0.35, 0.65, 1 },
 }
 local CIRCLE = "Interface\\Buttons\\WHITE8X8" -- tinted and drawn round
@@ -780,6 +780,13 @@ end
 
 -- The remembered node whose icon (or the gold ring around it, which reaches past the icon's edge)
 -- is under the mouse on the minimap, how far it is from the player, and its map.
+-- None for one Show Nodes As hides near the player: there's no icon to point at.
+local viewed -- the minimap's view while a node is looked for
+
+local function drawnOnMinimap(node)
+    return internal.ShownOnMinimap(node) and not internal.HiddenNear(viewed, node)
+end
+
 local function nodeAtCursor()
     local v = ns.MinimapPins.View(internal.ZoneMap())
     local list = v and module.db.nodes[v.mapID]
@@ -788,7 +795,8 @@ local function nodeAtCursor()
     end
     local x, y = ns.MinimapPins.FromMinimap(v, ns.MinimapPins.CursorOffset())
     local reach = module.db.minimapSize / v.scale
-    local node = Gathering.Nearest(list, x, y, v.width, v.height, reach, internal.ShownOnMinimap)
+    viewed = v
+    local node = Gathering.Nearest(list, x, y, v.width, v.height, reach, drawnOnMinimap)
     if node then
         return node, Gathering.Distance(node.x, node.y, v.x, v.y, v.width, v.height), v.mapID
     end

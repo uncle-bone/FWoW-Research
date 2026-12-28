@@ -20,8 +20,8 @@
 --       inventory = { [guid] = { name, realm, class, level, money, seen, bags, bank } },
 --                                                     -- this account's characters' gold and items,
 --                                                     -- kept by Lib/Characters.lua while a module uses it
---       seenVersion, seenModules, seenUnreleased, hideExamples, foldedCategories, welcome, pickPreset, changelogByModule, selfTest,
---       playersPruned, ...
+--       seenVersion, seenModules, seenUnreleased, hideExamples, foldedCategories, welcome, pickPreset,
+--       foldedBands, changelogByModule, selfTest, playersPruned, ...
 --                                                     -- the core's own
 --       held = { [kind] = { [module] = { [key] = { value, at } } } },
 --                                                     -- what no module has now, set aside a while (see
@@ -76,7 +76,7 @@ ns.Store = Store
 -- Version 19 merges Auto Repair, Auto Sell Junk, Bulk Buy, and Wide Vendor Window into Vendors.
 -- Version 20 merges Auto Dismount and Mount Speed Gear into Mounts.
 -- Version 21 merges Square Minimap and Hide Minimap Buttons into Minimap.
--- Version 22 merges Auto Quest and Auto Gossip into Quest Givers.
+-- Version 22 merges Auto Quest and Auto Gossip into Quest Givers (now Talking to NPCs).
 -- Version 23 makes Train All a part of Trainers.
 -- Version 24 makes Auto Confirm a part of Enchanting.
 -- Version 25 merges Keep Tracking On and Gathering Skill Tooltips into Gathering.
@@ -116,7 +116,11 @@ ns.Store = Store
 -- Version 52 keeps Auto Screenshot on where 1.10.0's default had it on.
 -- Version 53 makes checkbox parts of Focus and Mark and Mute Creature Sounds, each with its dropdown
 -- under it.
-Store.VERSION = 53
+-- Version 54 keeps the looks of 1.10.0 for everyone who had them, where a fresh install starts with
+-- new ones (Store.Keep: the bar text, tooltips, waypoint arrow, and more).
+-- Version 55 moves parts between the modules 2.0.0's merges made, and makes parts of options that
+-- needed another part on (Store.MovePart).
+Store.VERSION = 55
 
 ---The id of the profile every `module.db` reads, or nil for Default. Lib/Profiles.lua sets it.
 ---@type string?
@@ -812,8 +816,8 @@ function Store.MoveKeys(root, old, new, keys)
     end
 end
 
----For a character step beside a move: takes a gone module's per-character data into another's, for
----this character. `keys` is as Store.MoveModule takes it.
+---For a character step beside a move: takes a module's per-character data into another's, for this
+---character. What's left is dropped when the module is gone. `keys` is as Store.MoveModule takes it.
 ---@param char table ForeverPlusPlusCharDB
 ---@param old string
 ---@param new string
@@ -832,11 +836,14 @@ function Store.MoveCharacterData(char, old, new, keys)
         if from[oldKey] ~= nil and to[newKey] == nil then
             to[newKey] = from[oldKey]
         end
+        from[oldKey] = nil
     end
     if next(to) ~= nil then
         data[new] = to
     end
-    data[old] = nil
+    if next(from) == nil or not (ns.modules and ns.modules[old]) then
+        data[old] = nil
+    end
 end
 
 ---For a move: modules that became checkbox parts of `new`, in one profile. `new` is on when any of
@@ -940,6 +947,151 @@ function Store.MergeParts(root, new, parts, db)
     end
 end
 
+-- Parts that moved: version -> the entries Store.MovePart added.
+local partMoves = {}
+local chatDropdowns -- set with layout 47, at the end of this file
+
+-- Whether a module is on in this profile, as saved, by its preset, or by its default. For the module
+-- a part comes from, `entry` says the last two when it's gone or when they aren't what they were.
+local function moduleOn(root, name, entry)
+    local module = ns.modules and ns.modules[name]
+    entry = entry or {}
+    if module and entry.fromDefault == nil and entry.fromPresets == nil then
+        local settings = root.settings[name]
+        if type(settings) == "table" and settings.enabled ~= nil then
+            return settings.enabled and true or false
+        end
+        return Store.Base(root, nil, name, "enabled", module.defaults) and true or false
+    end
+    local presets = { off = false }
+    for preset, value in pairs(entry.fromPresets or {}) do
+        presets[preset] = value
+    end
+    return Store.Was(root, name, "enabled", entry.fromDefault ~= false, presets) and true or false
+end
+
+-- One layout's moved parts, in one profile: every switch is read before any is written, so a module
+-- that both gives a part away and takes one in is read as it was.
+local function moveParts(root, list, db)
+    local targets, order = {}, {}
+    local switches = {}
+    for i, entry in ipairs(list) do
+        local on = moduleOn(root, entry.from, entry)
+        local set = true -- the part's own checkbox; a whole module that became a part has only its own
+        if not entry.whole then
+            set = Store.Was(root, entry.from, entry.was or entry.part, entry.default ~= false, entry.presets)
+                and true or false
+            local under = entry.under -- an option that did nothing with the part it was under off
+            if under and not Store.Was(root, entry.from, under.part, under.default ~= false, under.presets) then
+                set = false
+            end
+        end
+        -- `set` is what the part keeps while nothing here runs: a module that became a part of its
+        -- own keeps the default, for the day it's turned on.
+        local kept = set
+        if entry.whole then
+            kept = on
+            if entry.from == entry.to then
+                kept = entry.default ~= false
+            end
+        end
+        switches[i] = { entry = entry, on = on and set, set = kept }
+        local target = targets[entry.to]
+        if not target then
+            target = { on = moduleOn(root, entry.to), any = false, moved = {} }
+            targets[entry.to] = target
+            order[#order + 1] = entry.to
+        end
+        target.any = target.any or switches[i].on
+        if entry.part then
+            target.moved[entry.part] = true
+        end
+    end
+    -- A module that was off turns on for a part that was on, and for that part alone.
+    for _, name in ipairs(order) do
+        local target = targets[name]
+        if target.any and not target.on then
+            Store.Put(root, name, "enabled", true)
+            for _, part in ipairs(ns.modules[name].parts or {}) do
+                if not target.moved[part.key] then
+                    Store.Put(root, name, part.key, false)
+                end
+            end
+        end
+    end
+    for _, switch in ipairs(switches) do
+        local entry = switch.entry
+        local target = targets[entry.to]
+        if entry.part then
+            -- With both modules off nothing runs, so the part keeps how it was set for later.
+            local value = switch.on
+            if not (target.on or target.any) then
+                value = switch.set
+            end
+            Store.Put(root, entry.to, entry.part, value)
+        else
+            Store.Put(root, entry.to, "enabled", switch.on)
+        end
+        local was = entry.was or entry.part
+        local renamed = entry.from ~= entry.to or (not entry.whole and was ~= entry.part)
+        if renamed then
+            if entry.lead and switch.on then
+                Store.Rekey(root, entry.from, entry.to)
+            end
+            Store.Rekey(root, entry.from .. (entry.whole and "" or ":" .. was),
+                entry.to .. (entry.part and ":" .. entry.part or ""))
+        end
+        if entry.from ~= entry.to then
+            Store.MoveKeys(root, entry.from, entry.to, entry.keys or {})
+        end
+        local settings = root.settings[entry.from]
+        if type(settings) == "table" and not entry.whole and renamed then
+            settings[was] = nil
+            if next(settings) == nil then
+                root.settings[entry.from] = nil
+            end
+        end
+    end
+    for _, entry in ipairs(list) do
+        if not (ns.modules and ns.modules[entry.from]) then
+            Store.MoveModule(root, entry.from, entry.to, {}, db) -- what's left of a module that's gone
+        end
+    end
+end
+
+---Adds a part that moved from one module to another in layout `version`: it's on where it was on,
+---and nothing else turns on or off. `entry` is { from, to, part, was, default, presets, keys }: the
+---module it was in and the one that has it now, its key there and its key before (`was`, when that
+---differs), what it defaulted to before (true unless given) and what its presets said, and `keys` as
+---Store.MoveModule takes them, for the settings and account data that go along (a character's need
+---ns.MigrateCharacter). With no `part` the part became the module `to` itself, and with `whole` the
+---module `from` became the part. A `from` that's gone, or whose own switch defaults to something
+---else now, says what that defaulted to with `fromDefault` (true unless given) and `fromPresets`;
+---what's left of one that's gone is dropped. With `lead` it's what `from` was mostly for: a quick
+---toggle of the whole of `from` goes along where the part was on. A `whole` whose `from` is `to` is
+---a module that became one of its own parts beside others that moved in, and a `from` that's `to`
+---with no `part` a module that's now what one of its parts was. An option that needed another part
+---on and is a part now says so with `under`, { part, default, presets } of that part: it's off where
+---that part was, since it did nothing there. Its `from` is its `to` when it stayed in its module.
+---
+---Every part one layout moves is read before any is written, so it doesn't matter which file says so
+---first. A target that was off turns on for a part that was on, its other parts then off; both
+---modules must have their parts in ns.modules by login, as every file does.
+---@param version integer
+---@param entry table
+function Store.MovePart(version, entry)
+    local list = partMoves[version]
+    if not list then
+        list = {}
+        partMoves[version] = list
+        Store.Move(version, function(root, db)
+            moveParts(root, list, db)
+            chatDropdowns(root)
+        end)
+    end
+    list[#list + 1] = entry
+end
+
 ---For a move: what a module that's gone read for one of its settings in this profile, before the
 ---move drops it: what the player saved, else what the profile's preset said for it, else its
 ---default. The old module's file is gone, so the move says both: `default`, and `presets`,
@@ -986,6 +1138,34 @@ function Store.Put(root, name, key, value)
     own = own or {}
     own[key] = value
     settings[name] = own
+end
+
+-- Every look kept, module -> key -> the old value, for the merges spec to look past.
+Store.KEPT = {} ---@type table<string, table<string, any>>
+
+---For a release whose new default changes how something that shipped looks: everyone who already
+---plays keeps what they see. As a step of `version`, each key of `old` nothing is saved for gets the
+---value there, how it was, in every profile and in one imported from an older version. So the new
+---default is only a fresh install's and a new profile's, and the undo arrow gives it to anyone else.
+---Not for a key one of the presets sets.
+---@param version integer
+---@param name string the module
+---@param old table<string, any> key -> the value that was its default, or how it was before the option
+function Store.Keep(version, name, old)
+    Store.KEPT[name] = Store.KEPT[name] or {}
+    for key, value in pairs(old) do
+        Store.KEPT[name][key] = value
+    end
+    Store.Move(version, function(root)
+        local settings = child(root, "settings")
+        local own = type(settings[name]) == "table" and settings[name] or {}
+        for key, value in pairs(old) do
+            if own[key] == nil then
+                own[key] = value
+            end
+        end
+        settings[name] = own
+    end)
 end
 
 ---For a move: a dropdown part (on while it isn't "off") becomes a checkbox part with a dropdown
@@ -1315,9 +1495,10 @@ end
 -- Layout 47: every module's Chat Messages, a checkbox up to 1.10.0 and now a dropdown (ns.ChatOption),
 -- found by its choices in each loaded module and part, so no list of keys can go stale. A false
 -- saved is Off, a true Forever++ Style. It runs after every merge's move, so each key is already
--- under the module and name it has now. A plugin's Chat Messages is still a checkbox and isn't one.
+-- under the module and name it has now, but for one a later layout moves on, which that layout's
+-- moves do again (Store.MovePart). A plugin's Chat Messages is still a checkbox and isn't one.
 local CHAT_VALUES = { [false] = "off", [true] = "addon" }
-Store.Move(47, function(root)
+function chatDropdowns(root)
     for name, module in pairs(ns.modules or {}) do
         local own = root.settings[name]
         if type(own) == "table" then
@@ -1329,4 +1510,5 @@ Store.Move(47, function(root)
             end
         end
     end
-end)
+end
+Store.Move(47, chatDropdowns)

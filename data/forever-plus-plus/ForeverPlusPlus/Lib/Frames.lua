@@ -1,11 +1,12 @@
 -- Small frame helpers modules share: probing for Blizzard art and templates, the box tooltips are
 -- drawn in and a box of it whose border (the tooltip's, or the player frame's bronze rim), its
--- size, and background a player sets, our portrait windows and Escape closing them, Blizzard's panel button, saving and
+-- size, and background a player sets, the same borders round something of Blizzard's, our portrait windows and Escape closing them, Blizzard's panel button, saving and
 -- putting back a frame's anchors, red text in the error frame, a line in the raid warning's look,
 -- running something once after a burst of calls, a throttled OnUpdate, a timer that waits for one
 -- run at a time, and whether the player is in combat or moving.
 local _, ns = ...
 
+local _G, pairs, GetFileIDFromPath = _G, pairs, GetFileIDFromPath
 local select, ipairs, tinsert, CreateFrame, C_Timer = select, ipairs, table.insert, CreateFrame, C_Timer
 local pcall, UIParent, format = pcall, UIParent, string.format
 local setmetatable, type, unpack, InCombatLockdown = setmetatable, type, unpack, InCombatLockdown
@@ -343,6 +344,115 @@ function Frames.StyleBox(box, border, opacity, style, size)
     fitBorder(box)
 end
 
+-- The borders ours can draw round something that isn't a box of ours (a chat window, the squared
+-- minimap), one list so a look is the same art at the same size wherever it's offered: the Player
+-- Frame look's rim, and Blizzard's backdrop edge files at an edge size that suits a window. The line
+-- lies `outset` pixels past the thing's edge. `backdrop` is the global Blizzard keeps the file in,
+-- read first in case a patch moves it.
+local EDGES = {
+    hud = { name = L.FRAMES_BORDER_STYLE_HUD, rim = true, outset = BORDER_EDGE },
+    tooltip = { name = L.FRAMES_BORDER_STYLE_TOOLTIP, backdrop = "BACKDROP_TOOLTIP_16_16_5555",
+        file = "Interface\\Tooltips\\UI-Tooltip-Border", size = 16, outset = 4 },
+    dialog = { name = L.FRAMES_BORDER_STYLE_STONE, backdrop = "BACKDROP_DIALOG_32_32",
+        file = "Interface\\DialogFrame\\UI-DialogBox-Border", size = 16, outset = 5 },
+    gold = { name = L.FRAMES_BORDER_STYLE_GOLD, backdrop = "BACKDROP_GOLD_DIALOG_32_32",
+        file = "Interface\\DialogFrame\\UI-DialogBox-Gold-Border", size = 16, outset = 5 },
+}
+
+---Whether this client has a border's art (when it can say).
+---@param key string "hud", "tooltip", "dialog", or "gold"
+---@return boolean
+function Frames.HasEdge(key)
+    local edge = EDGES[key]
+    if not edge then
+        return false
+    elseif edge.rim then
+        return Frames.HasAtlas(HUD_RIM)
+    end
+    return not GetFileIDFromPath or GetFileIDFromPath(edge.file) ~= nil
+end
+
+---A border's dropdown choice, `{ key, name }`, or nil on a client without its art.
+---@param key string as Frames.HasEdge's
+---@return table? choice
+function Frames.EdgeChoice(key)
+    return Frames.HasEdge(key) and { key, EDGES[key].name } or nil
+end
+
+---A border for something that isn't a box of ours, hidden until it's drawn, as a child of `parent`
+---at `level`. Nil on a client without BackdropTemplate.
+--- - `edge.Draw(target, key, scale, left, top, right, bottom)` draws the border `key` names round
+---   `target`, or round the rectangle those move its edges to (as SetPoint counts: right and up are
+---   more), and returns how far it reaches past it. `scale` is Border Size's, 1 the art's own.
+--- - `edge.SetColor(r, g, b)` colors it, white for the art as Blizzard drew it. Draw keeps it.
+---@param parent table
+---@param level number
+---@return table? edge a frame
+function Frames.NewEdge(parent, level)
+    local edge = CreateFrame("Frame", nil, parent, "BackdropTemplate")
+    if not edge.SetBackdrop then
+        return nil
+    end
+    edge:SetFrameLevel(level)
+    edge:Hide()
+    local rim, scaled, red, green, blue = nil, 1, 1, 1, 1
+    local rimShown = false
+
+    local function paint()
+        if rimShown then
+            for name, piece in pairs(rim.pieces) do
+                local shade = #name == 2 and HUD_CORNER_SHADE or 1 -- "tl": a corner
+                piece:SetVertexColor(red * shade, green * shade, blue * shade)
+            end
+        else
+            edge:SetBackdropBorderColor(red, green, blue)
+        end
+    end
+    function edge.SetColor(r, g, b)
+        red, green, blue = r, g, b
+        paint()
+    end
+
+    function edge.Draw(target, key, scale, left, top, right, bottom)
+        local look = EDGES[key]
+        rimShown, scaled = look.rim == true, scale
+        if rimShown and not rim then
+            local info = C_Texture.GetAtlasInfo(HUD_RIM) -- there: HasEdge asked
+            local frame = CreateFrame("Frame", nil, edge)
+            rim = { rim = frame, info = info, pieces = buildRim(frame, info) }
+            edge:HookScript("OnSizeChanged", function()
+                if rimShown then
+                    layoutRim(rim, edge, scaled)
+                end
+            end)
+        end
+        if rim then
+            rim.rim:SetShown(rimShown)
+        end
+        -- The rim grows by its own pieces; an edge file by its frame's scale, which its offsets are in.
+        local by = rimShown and 1 or scale
+        local out = look.outset
+        edge:SetScale(by)
+        edge:ClearAllPoints()
+        edge:SetPoint("TOPLEFT", target, "TOPLEFT", (left or 0) / by - out, (top or 0) / by + out)
+        edge:SetPoint("BOTTOMRIGHT", target, "BOTTOMRIGHT", (right or 0) / by + out, (bottom or 0) / by - out)
+        if rimShown then
+            edge:SetBackdrop(nil)
+            layoutRim(rim, edge, scale)
+        else
+            local backdrop = _G[look.backdrop]
+            edge:SetBackdrop({
+                edgeFile = type(backdrop) == "table" and backdrop.edgeFile or look.file,
+                edgeSize = look.size,
+            })
+        end
+        paint() -- after SetBackdrop, which draws the pieces anew
+        edge:Show()
+        return out * scale
+    end
+    return edge
+end
+
 local withExtra = ns.OptionWith
 
 -- Each option helper here takes the module's key and `extra`, fields laid over the option
@@ -447,6 +557,7 @@ function Frames.BoxOptions(prefix, extra)
         return ns.Prefixed.Key(prefix, name)
     end
     local all = ns.FieldsExcept(extra, BOX_OWN)
+    all.look = "box" -- the page folds them into one Box Look row (Settings/Model.lua)
     local border = keyOf("border")
     local nested = withExtra(withExtra({}, all), { requires = border })
     local group = {
@@ -479,11 +590,24 @@ function Frames.CloseOnEscape(frame)
     tinsert(UISpecialFrames, name)
 end
 
+-- Holds a window by its top left corner where it is now, so a change of its height moves only its
+-- bottom edge, as a window of Blizzard's panels does.
+local function holdTop(frame)
+    local left, top = frame:GetLeft(), frame:GetTop()
+    if left and top then
+        frame:ClearAllPoints()
+        frame:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left, top)
+    end
+end
+
 -- Where the player left a window, and how big, into the table its module keeps for it.
 local function saveWindow(frame, opts)
     -- Saved here, not in the game's layout cache, which a moved named frame would go into.
     if frame.SetUserPlaced then
         frame:SetUserPlaced(false)
+    end
+    if opts.top then
+        holdTop(frame)
     end
     local layout = opts.layout and opts.layout()
     if not layout then
@@ -559,6 +683,8 @@ local function setUpWindow(frame, opts)
     if layout.point then
         frame:SetPoint(layout.point, UIParent, layout.relativePoint or layout.point, layout.x or 0,
             layout.y or 0)
+    elseif opts.top then
+        frame:SetPoint("TOP", 0, opts.top)
     else
         frame:SetPoint("CENTER")
     end
@@ -567,6 +693,9 @@ local function setUpWindow(frame, opts)
         Frames.WindowSize(layout.height, opts.height, bounds[2], bounds[4]))
     if opts.resize then
         addResizeGrip(frame, opts)
+    end
+    if opts.top and layout.point then
+        holdTop(frame) -- once it has its size, for a place kept by another corner
     end
 end
 
@@ -577,9 +706,10 @@ end
 ---@param parent table
 ---@param title string
 ---@param name? string a global name
+---@param template? string another of Blizzard's templates with a portrait, such as "PortraitFrameTemplate", which has no sunken box
 ---@return table frame
-function Frames.PortraitFrame(parent, title, name)
-    local ok, f = pcall(CreateFrame, "Frame", name, parent, "ButtonFrameTemplate")
+function Frames.PortraitFrame(parent, title, name, template)
+    local ok, f = pcall(CreateFrame, "Frame", name, parent, template or "ButtonFrameTemplate")
     if not (ok and f) then
         f = CreateFrame("Frame", name, parent, "BasicFrameTemplateWithInset")
     end
@@ -617,10 +747,10 @@ end
 ---switch. Give the table a default of `{}` in the module's defaults, which makes it data.
 ---@param name string the window's global name
 ---@param title string
----@param opts { width: number, height: number, strata: string?, layout: (fun(): table)?, resize: number[]?, resized: fun()? } `resize` is the least width and height, then the most, and adds Blizzard's grip; `resized` is called each time the player lets go of it
+---@param opts { width: number, height: number, strata: string?, layout: (fun(): table)?, resize: number[]?, resized: fun()?, template: string?, top: number? } `resize` is the least width and height, then the most, and adds Blizzard's grip; `resized` is called each time the player lets go of it; `template` is PortraitFrame's; `top` is for a window whose height changes: it's held by its top, which stays put, and starts that far from the screen's top (a negative number) rather than in the middle
 ---@return table frame
 function Frames.PortraitWindow(name, title, opts)
-    local f = Frames.PortraitFrame(UIParent, title, name)
+    local f = Frames.PortraitFrame(UIParent, title, name, opts.template)
     setUpWindow(f, opts)
     return f
 end
@@ -634,6 +764,30 @@ function Frames.Inset(parent)
         return inset
     end
     return CreateFrame("Frame", nil, parent)
+end
+
+local MONEY_ART = "Interface\\Common\\Moneyframe"
+
+---Draws the thin gold edge Blizzard puts round a sum of money on `frame`, about 20 high:
+---ThinGoldEdgeTemplate's art, drawn here since that template names its textures after the window
+---they're in, which would make globals of them.
+---@param frame table
+function Frames.GoldEdge(frame)
+    local function piece(left, right, top, bottom)
+        local texture = frame:CreateTexture(nil, "BACKGROUND")
+        texture:SetTexture(MONEY_ART)
+        texture:SetTexCoord(left, right, top, bottom)
+        texture:SetWidth(7)
+        return texture
+    end
+    local first, last = piece(0.953125, 0.9921875, 0, 0.296875), piece(0, 0.0546875, 0, 0.296875)
+    first:SetPoint("TOPLEFT")
+    first:SetPoint("BOTTOMLEFT")
+    last:SetPoint("TOPRIGHT")
+    last:SetPoint("BOTTOMRIGHT")
+    local middle = piece(0, 0.9921875, 0.3125, 0.609375)
+    middle:SetPoint("TOPLEFT", first, "TOPRIGHT")
+    middle:SetPoint("BOTTOMRIGHT", last, "BOTTOMLEFT")
 end
 
 ---A list row's highlight or selection: Blizzard's Settings list atlas where it exists, a plain

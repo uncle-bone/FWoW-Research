@@ -1,7 +1,7 @@
--- Chat Window's Hide Chat Buttons (a module of its own, HideChatButtons, up to 1.10.0): the
--- buttons beside the chat window (Blizzard's menu, channels, and social
--- buttons, and ours: Chat Copy's, Whisper Window's) can't be seen until the mouse is over the
--- chat, and fade in and out with its tabs.
+-- Chat Window's Fade Chat Buttons (Hide Chat Buttons, a module of its own, HideChatButtons, up to
+-- 1.10.0): the buttons beside the chat window (Blizzard's menu, channels, and social buttons, and
+-- ours: Chat Copy's, Whisper Window's) can't be seen until the mouse is over the chat, and fade in
+-- and out with its tabs.
 --
 -- Blizzard fades the tabs on FCF_FadeInChatFrame and FCF_FadeOutChatFrame, which FCF_OnUpdate calls
 -- as the mouse comes over the chat window, its tabs, or its buttons and leaves again. It fades the

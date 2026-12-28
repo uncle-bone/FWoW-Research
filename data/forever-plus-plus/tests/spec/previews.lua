@@ -42,11 +42,12 @@ eq(page, "", "previews: a stage only some parts paint (a quest giver's list) isn
 eq(bands, "bestQuestReward foreverIcons questLevels",
     "previews: it's in the first one's band, once, and the parts alone on theirs in their bands")
 
--- A part's own button, not the module's: Fishing Mode's, and Smart Buff's Reminder Button.
+-- A part's own button, not the module's: Fishing Mode's. Smart Buff's Reminder Button is its module's.
 page, bands = places("FishingKey")
 eq(page .. "|" .. bands, "|modeKey", "previews: Fishing Mode's button in its band")
-page, bands = places("Macros")
-eq(page .. "|" .. bands, "|smartBuff", "previews: Smart Buff's Reminder Button in its band")
+page, bands = places("SmartBuff")
+eq(bands, "", "previews: Smart Buff's Reminder Button on its page")
+eq(page ~= "", true, "previews: which has one")
 
 -- Item Marks: every mark paints the one bag, so it's the whole page's, and no band has its own.
 page, bands = places("ItemMarks")
@@ -64,6 +65,6 @@ local QuestDetails = ns.modules.QuestDetails
 eq(Previews.Beside(QuestDetails, "questLevels", COLUMN), true, "previews: a quest giver's list makes a column")
 eq(Previews.Beside(QuestDetails, "bestQuestReward", COLUMN), false, "previews: the rewards alone make none")
 eq(Previews.Fits(QuestDetails, "bestQuestReward", COLUMN), true, "previews: but join the page's")
-eq(Previews.Beside(ns.modules.Bags, "junkDelete", COLUMN), true, "previews: Delete Junk's loot window goes beside")
+eq(Previews.Beside(ns.modules.Loot, "junkDelete", COLUMN), true, "previews: Delete Junk's loot window goes beside")
 eq(Previews.Beside(ns.modules.Vendors, "bulkBuy", COLUMN), true, "previews: Bulk Buy's popup goes beside")
 eq(Previews.Fits(ns.modules.Bags, "bagSlotCounter", COLUMN), true, "previews: Bag Slot Counter's joins it")

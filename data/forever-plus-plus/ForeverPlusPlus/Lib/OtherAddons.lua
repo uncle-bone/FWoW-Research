@@ -1,11 +1,11 @@
 local _, ns = ...
 
 -- Whether Forever++ works with each other addon it knows, for the Lib files and modules that do.
--- The Compatible Addons module (Modules/System/CompatibleAddons) has a part per addon, and this
+-- The Use Installed Addons module (Modules/System/CompatibleAddons) has a part per addon, and this
 -- file is how the rest of the addon reads them without reaching into that module, as
 -- Lib/Fonts.lua reads Text Style: `OtherAddons.On(key)` where an addon is looked for, and
 -- `OtherAddons.OnChanged` for code that has to draw again when the player turns one on or off.
--- Standing in for an addon that isn't installed (API Compatibility, Lib/StandIns.lua) isn't here:
+-- Standing in for an addon that isn't installed (Stand In for Missing Addons, Lib/StandIns.lua) isn't here:
 -- that is about addons the player doesn't have.
 --
 -- Off means we leave that addon alone: no marks on its buttons, nothing read from it. It never
@@ -28,7 +28,7 @@ ns.OtherAddons = OtherAddons
 
 local MODULE = "CompatibleAddons"
 
----Each addon's key (its part's in the Compatible Addons module) and whether it's used by default.
+---Each addon's key (its part's in the Use Installed Addons module) and whether it's used by default.
 OtherAddons.DEFAULTS = {
     bagAddons = true,
     openMap = true,
@@ -40,7 +40,7 @@ OtherAddons.DEFAULTS = {
 }
 
 -- The item marks that can show in another addon's window, by the prefix their walk has
--- (ItemButtons.Walk's `opts.prefix`): the end of the option's key in the Compatible Addons module
+-- (ItemButtons.Walk's `opts.prefix`): the end of the option's key in the Use Installed Addons module
 -- (`journalUpgrade`, `polestarKnown`).
 local MARKS = {
     upgrade = "Upgrade", unusable = "Unusable", known = "Known", appearance = "Appearance",
@@ -55,7 +55,7 @@ local function module()
     return ready and ns.modules and ns.modules[MODULE] or nil
 end
 
----Whether we work with an addon: its part in the Compatible Addons module is on, and the module is.
+---Whether we work with an addon: its part in the Use Installed Addons module is on, and the module is.
 ---Its default before login.
 ---@param key string one of OtherAddons.DEFAULTS
 ---@return boolean
@@ -98,7 +98,7 @@ function OtherAddons.OnChanged(fn)
     listeners[#listeners + 1] = fn
 end
 
----Tells the listeners that an addon's part or options changed. The Compatible Addons module's.
+---Tells the listeners that an addon's part or options changed. The Use Installed Addons module's.
 ---Through ns.Call: one listener's error mustn't keep the change from the rest.
 ---@param key string
 function OtherAddons.Changed(key)
@@ -107,7 +107,7 @@ function OtherAddons.Changed(key)
     end
 end
 
----Says the module's settings are there to read. The Compatible Addons module's, from its OnLoad.
+---Says the module's settings are there to read. The Use Installed Addons module's, from its OnLoad.
 function OtherAddons.Ready()
     ready = true
 end

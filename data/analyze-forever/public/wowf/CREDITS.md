@@ -29,10 +29,14 @@ of a yard, so they line up with the rooms by translation alone (checked against 
 report mW4YDFdZvRC9jKhP: 92 to 100 percent of player samples fall on the room floor, except Amethrax,
 where the raid fights past the detailed room and lands on `context.json` instead).
 
-Hyjal rooms line up the same way, with two exceptions found against report WPFcAJyz1GRa24n6:
-Kathris the Haunted's room is drawn around her fighting spot, 46 yards west and 15 south of the guide's
-pin, and The Wild King has no usable pin, so his room is centred on where the raid stands in
-v2NMBYVqTcnrCA9f fight 46.
+Hyjal rooms are not centred on their map pins. Eleven were lined up by matching each room file to the world: its
+walls to the guide's Hyjal Summit zone map (89 to 99 percent of points within a yard in Kathris's, Gharalis's,
+Nythus's, Anara's, the Council's and the Ancient of Decay's rooms), and its ground to the game's own heights (within
+0.01 yards). The centres that came out are up to 26 yards from the pins and nearly all whole numbers, which is how the
+guide's author picked them. Kathris's and Gharalis's rooms are also drawn turned by 32 degrees; `turn` in
+`src/replay/rooms.ts` turns them back. Two could not be matched: Old Gloomlurker's flat cave floor fits in many
+places, so his room keeps the pin, and The Wild King's platform is not on the zone map, so his room is centred on where
+the raid stands in v2NMBYVqTcnrCA9f fight 46.
 
 Onyxia's page gives no map pin. Her room is centred at world east 213.1, north -14: the guide's eight air-phase
 hover spots then fall within a yard of where seven logged pulls put her (for example v2NMBYVqTcnrCA9f fight 4).

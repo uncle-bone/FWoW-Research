@@ -290,7 +290,7 @@ end
 -- DungeonJournal ---------------------------------------------------------------------------------
 
 local function journal()
-    -- The Compatible Addons module's DungeonJournal part is off: as without the addon.
+    -- The Use Installed Addons module's DungeonJournal part is off: as without the addon.
     if not ns.OtherAddons.On("journal") then
         return nil
     end

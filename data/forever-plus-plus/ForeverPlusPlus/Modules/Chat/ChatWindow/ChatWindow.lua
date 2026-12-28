@@ -1,7 +1,7 @@
 -- Chat Window: what's changed about the chat windows themselves, in parts: Chat Font (another of
--- the game's fonts, and one size), Chat Border (a border in the game's frame art), the tabs
--- (Resizable Tabs, Hide Tabs, Combat Log Tab), the buttons beside the chat (Chat Buttons on Every
--- Tab, Hide Chat Buttons, Social Button), the box chat is typed in (Edit Box on Top, Undimmed Edit
+-- the game's fonts, and one size), Chat Border (a border in the game's frame art), the tabs (Drag
+-- Tab to Resize, Fade Tabs, Combat Log Tab), the buttons beside the chat (Chat Buttons on Every
+-- Tab, Fade Chat Buttons, Social Button), the box chat is typed in (Edit Box on Top, Undimmed Edit
 -- Box), Keep Chat Visible (text that doesn't fade out), and Chat Toggle (a button that hides the
 -- chat). Each part is a file in this folder, written as the module it was; they share nothing but
 -- this page.
@@ -62,7 +62,7 @@ Store.Move(12, function(root, db)
         Store.Put(root, "ChatTabResize", "combatLog", hideLog and "hidden" or moveLog and "movable" or "off")
     end
     -- Each one's entry in a table kept by module name goes to its own part, which layout 41 then
-    -- takes to Chat Window's. Without this they'd all land on Resizable Tabs.
+    -- takes to Chat Window's. Without this they'd all land on Drag Tab to Resize.
     for old, part in pairs({ HideChatTabs = "hideTabs", HideCombatLogTab = "combatLog",
         MovableCombatLogTab = "combatLog" }) do
         Store.Rekey(root, old, "ChatTabResize:" .. part)
@@ -107,7 +107,7 @@ end)
 -- Layout 41: Chat Tabs, Chat Buttons, and Chat Edit Box open out, and Chat Font, Chat Border, and
 -- Keep Chat Visible become parts. Chat Border and Chat Edit Box were off by default, as their
 -- parts are. Chat Font's and Chat Border's settings had plain names (`size`, `color`, `fade`), so
--- they take their part's; Resizable Tabs' Save to Edit Mode and the edit box's two parts too.
+-- they take their part's; Drag Tab to Resize's Save to Edit Mode and the edit box's two parts too.
 Store.Move(41, function(root, db)
     Store.MergeParts(root, "ChatWindow", {
         { old = "ChatFont", part = "chatFont",

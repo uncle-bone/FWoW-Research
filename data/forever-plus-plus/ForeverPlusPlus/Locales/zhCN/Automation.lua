@@ -42,7 +42,8 @@ L.AUTOOPEN_SPECIAL = "打开特殊容器"
 L.AUTOOPEN_SPECIAL_DESC = "也打开少数通常留给你自己决定的容器：团队副本和世界首领掉落的宝石袋、节日礼物，"
     .. "以及装有任务物品、配方或装备的箱子和板条箱。"
 L.AUTOOPEN_PICK_LOCKS = "右键点击开锁"
-L.AUTOOPEN_PICK_LOCKS_DESC = "右键点击背包中上锁的宝箱即可对它施放开锁，之后它会被打开。"
+L.AUTOOPEN_PICK_LOCKS_DESC = "右键点击背包中上锁的宝箱即可对它施放开锁。启用“自动打开容器”时，之后它会自动打开。"
+L.PICKLOCKS_CLASS = "该角色不会开锁，因此不会有任何变化。"
 L.AUTOOPEN_CHAT_DESC = "在聊天中说明打开了什么。"
 L.AUTOOPEN_OPENED = "已打开%s。" -- one or more item links, each maybe with a count
 L.AUTOOPEN_COUNT = "%s x%d" -- item link, how many
@@ -120,7 +121,7 @@ L.GATHERINGTRACKING_BLOCKED = "游戏阻止了“保持追踪开启”更改追�
 
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "小帮手"
-L.SMALLHELPERS_DESC = "收起武器，在战场中释放灵魂，跳过过场动画，让小伙伴一直跟着你，随天赋更换装备，跟随你的声音设备，并关闭生物音效。"
+L.SMALLHELPERS_DESC = "收起武器，在战场中释放灵魂，跳过过场动画，让小伙伴一直跟着你，跟随你的声音设备，并关闭生物音效。"
 
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "关闭生物音效"
@@ -165,16 +166,6 @@ L.AUTOCOMPANION_NOTICE_DESC = "绝不在战场或竞技场中召唤，也不会�
 L.AUTOCOMPANION_BLOCKED = "游戏阻止了“自动召唤小伙伴”召唤小伙伴。"
 L.AUTOCOMPANION_BLOCKED_DESC = "它会停止工作，直到/reload。"
 
--- TalentGear
-L.TALENTGEAR_TITLE = "天赋装备方案"
-L.TALENTGEAR_DESC = "在主天赋和副天赋之间切换时，穿上你的一套装备配置方案。方案在装备管理中创建，选择按角色分别保存。"
-L.TALENTGEAR_PRIMARY = "主天赋"
-L.TALENTGEAR_SECONDARY = "副天赋"
-L.TALENTGEAR_SET_DESC = "选择切换到此天赋时要穿上的装备配置方案。"
-L.TALENTGEAR_NONE = "无"
-L.TALENTGEAR_NOTICE = "战斗中无法更换装备，因此会在战斗结束后再穿上。"
-L.TALENTGEAR_CHAT_DESC = "在聊天中说明穿上了哪套装备配置方案。"
-L.TALENTGEAR_EQUIPPED = "已穿上%s。"
 
 -- MountGear
 L.MOUNTGEAR_TITLE = "坐骑速度装备"
@@ -282,20 +273,6 @@ L.WHISPERINVITE_CHAT_DESC = "在聊天中说明你邀请了谁，以及谁在队
 L.WHISPERINVITE_INVITED = "已邀请密语求组的%s。" -- player name
 L.WHISPERINVITE_CONVERTED = "已将队伍转为团队并邀请了%s。" -- player name
 L.WHISPERINVITE_FULL = "%s密语请求邀请，但你的队伍已满。" -- player name
-
--- AutoConfirm
-L.AUTOCONFIRM_TITLE = "自动确认"
-L.AUTOCONFIRM_DESC = "附魔要替换物品原有的附魔时，自动对弹出的确认窗口回答“是”，让练习附魔时每次附魔"
-    .. "只需点击一次。也可以确认装备时会与你绑定的物品。"
-L.AUTOCONFIRM_REPLACE = "替换附魔"
-L.AUTOCONFIRM_REPLACE_DESC = "确认会替换物品原有附魔的附魔。"
-L.AUTOCONFIRM_BIND = "绑定物品"
-L.AUTOCONFIRM_BIND_DESC = "确认会使物品与你绑定的附魔。之后该物品无法交易或在拍卖行出售。"
-L.AUTOCONFIRM_TRADEBIND = "交易中绑定"
-L.AUTOCONFIRM_TRADEBIND_DESC = "关闭“在交易窗口中施放的附魔可能会绑定物品”的警告，让交易继续进行。"
-L.AUTOCONFIRM_EQUIPBIND = "装备会绑定的物品"
-L.AUTOCONFIRM_EQUIPBIND_DESC = "确认“装备该物品会使其与你绑定”的警告，让物品直接装备上。物品会不经询问"
-    .. "就与你绑定：之后该物品无法交易或在拍卖行出售。"
 
 -- AutoRelease
 L.AUTORELEASE_TITLE = "自动释放灵魂"

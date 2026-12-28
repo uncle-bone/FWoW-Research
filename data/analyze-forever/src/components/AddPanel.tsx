@@ -1,5 +1,5 @@
 import { CLASS_COLORS, fmtNum, fmtTime } from '../analysis/overview';
-import { focusAt, waveHealth, type AddFocus, type AddWave } from '../analysis/adds';
+import { focusAt, waveHealth, waveOutcome, type AddFocus, type AddWave } from '../analysis/adds';
 import type { FightData, Report } from '../types';
 
 export const waveName = (wave: AddWave) => wave.name + (wave.ids.length > 1 ? ` ×${wave.ids.length}` : '');
@@ -35,7 +35,7 @@ export function WaveDamage({ wave, report }: { wave: AddWave; report: Report }) 
 }
 
 export const waveSpan = (wave: AddWave) => wave.end == null
-  ? `Up from ${fmtTime(wave.start)}, not killed`
+  ? `Up from ${fmtTime(wave.start)}, ${waveOutcome(wave)}`
   : `Killed at ${fmtTime(wave.end)}, up for ${Math.round((wave.end - wave.start) / 1000)} s`;
 
 /** On the map: adds that are up with who is on them, and the breakdown once one dies. */
@@ -54,7 +54,7 @@ export function AddPanel({ focus, data, report, time, linger, hovered }: { focus
     <div className="add-panel">
       {shown && (
         <section className="add-killed">
-          <header><strong>{waveName(shown)}{!pointed && ' dead'}</strong><span>{shown.end == null ? 'not killed' : `${Math.round((shown.end - shown.start) / 1000)} s${pointed ? ' to kill' : ''}`}</span></header>
+          <header><strong>{waveName(shown)}{!pointed && ' dead'}</strong><span>{shown.end == null ? waveOutcome(shown) : `${waveOutcome(shown)}${pointed ? ' to kill' : ''}`}</span></header>
           <WaveDamage wave={shown} report={report} />
         </section>
       )}

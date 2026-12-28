@@ -54,6 +54,8 @@ L.FRAMES_BORDER_STYLE_DESC = "Рамка игрока: тонкая бронзо
     .. "тёмно-синем фоне."
 L.FRAMES_BORDER_STYLE_HUD = "Рамка игрока"
 L.FRAMES_BORDER_STYLE_TOOLTIP = "Подсказка"
+L.FRAMES_BORDER_STYLE_STONE = "Каменная" -- a border choice: the game's dialog border
+L.FRAMES_BORDER_STYLE_GOLD = "Золотая" -- a border choice: the game's gold dialog border
 L.FRAMES_BORDER_SIZE = "Толщина рамки"
 L.FRAMES_BORDER_SIZE_DESC = "Насколько толстая рамка. Более толстая растёт наружу, так что "
     .. "содержимому внутри хватает места."
@@ -178,7 +180,7 @@ L.SET_USAGE = "Использование: /fpp set <module> <option> [value]"
 L.MODULE_STATE_ALLOWED = "%s: %s (on, off)." -- module name, on/off
 L.NO_OPTION = "У модуля %s нет параметра %s. Список: /fpp options %s." -- module, option, module
 L.OPTION_STATE = "%s, %s: %s." -- module, option, value
-L.OPTION_STATE_ALLOWED = "%s, %s: |cffffd100%s|r (%s)." -- module, option, value, allowed values
+L.OPTION_STATE_ALLOWED = "%s, %s: %s (%s)." -- module, option, value, allowed values
 L.CHAT_MESSAGES = "Сообщения в чате" -- a module's dropdown for what it says in chat by itself
 L.CHAT_MESSAGES_GLOBAL = "Общий" -- Chat Messages' choice: whatever the Text Style module's Chat Messages Style sets
 L.CHAT_MESSAGES_OFF = "Откл." -- Chat Messages' choice that says nothing
@@ -208,16 +210,17 @@ L.CATEGORY_QUESTS = "Задания"
 L.CATEGORY_SYSTEM = "Система"
 L.CATEGORY_UNITS = "Рамки и индикаторы"
 L.CATEGORY_OTHER = "Прочее"
-L.CATEGORY_DEVELOPER = "Разработка"
+L.CATEGORY_TOOLS = "Инструменты"
 L.GROUP_BLURB_INTERFACE = "Панели, окна и всё, что на экране"
-L.GROUP_BLURB_UNITS = "Рамки юнитов, индикаторы здоровья и подсказки о юнитах"
-L.GROUP_BLURB_ITEMS = "Сумки, добыча, торговцы и аукцион"
+L.GROUP_BLURB_UNITS = "Рамки юнитов, индикаторы здоровья, подсказки, метки целей и редкие "
+    .. "противники"
+L.GROUP_BLURB_ITEMS = "Сумки, добыча, торговцы, аукцион и почта"
 L.GROUP_BLURB_MAP = "Карта мира, мини-карта и путешествия"
 L.GROUP_BLURB_QUESTS = "Список заданий, журнал и те, кто даёт задания"
 L.GROUP_BLURB_CHAT = "Окна чата, сообщения и приглашения"
 L.GROUP_BLURB_CHARACTER = "Ваше снаряжение, заклинания и профессии"
-L.GROUP_BLURB_SYSTEM = "Сам Forever++ и клиент игры"
-L.GROUP_BLURB_DEVELOPER = "Инструменты, чтобы найти, что не так"
+L.GROUP_BLURB_SYSTEM = "Сам Forever++, клиент игры и другие аддоны"
+L.GROUP_BLURB_TOOLS = "Веса характеристик, карта сбора, режим контроллера и средства поиска неполадок"
 L.DEBUG = "Отладка"
 L.SETTINGS_AFTER_COMBAT = "Настройки откроются после боя."
 L.ABOUT = "О модификации" -- the page with the version, links, credits, and commands
@@ -236,14 +239,19 @@ L.SETTINGS_CONTROLLER_LIMITED = "Ограничен с интерфейсом к
 L.SETTINGS_CONTROLLER_LIMITED_DESC = "Частично или полностью этот модуль требует щелчка мышью, "
     .. "перетаскивания, удержания клавиши или окна, до которого не дотянуться курсором контроллера, "
     .. "и при включенном интерфейсе контроллера ничего не делает."
--- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
-L.STATUSBARS_SOLID = "Сплошная полоса"
-L.STATUSBARS_SOLID_DESC = "Убрать с полосы разделительные линии, чтобы она была сплошной."
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "Выключен и заблокирован: игра сломала то, что делает этот модуль. Подробнее – "
     .. "в его настройках."
-L.SETTINGS_OPTIONS = "Параметры" -- the header over its options
+L.SETTINGS_OPTIONS = "Параметры" -- the header over its options, and the link to them on a tool's own page
 L.SETTINGS_NO_OPTIONS = "У этого модуля нет параметров."
+L.SETTINGS_EXTRAS = "Дополнительно" -- the header over a module's parts that are a checkbox and nothing more
+L.SETTINGS_LOOK_TEXT = "Вид текста" -- one row that stands for a text's outline and Smooth Text
+L.SETTINGS_LOOK_BOX = "Вид рамки" -- one row that stands for a box's border and background
+L.SETTINGS_LOOK_TEXT_DESC = "Показать параметры вида этого текста: %s." -- the settings' names
+L.SETTINGS_LOOK_BOX_DESC = "Показать параметры вида этой рамки: %s." -- the settings' names
+L.SETTINGS_LOOK_GLOBAL = "Как в «Стиль текста»" -- on Text Look's row; Text Style is a module's title
+L.SETTINGS_LOOK_DEFAULT = "По умолчанию" -- on Box Look's row while nothing in it was changed
+L.SETTINGS_LOOK_CUSTOM = "Свой" -- on either row once something in it was changed
 L.SETTINGS_CONFLICT_GO = "Перейти: %s" -- an option's name
 L.PREVIEW_TITLE = "Предпросмотр" -- the header over it
 L.PREVIEW_DESC = "Образец с выдуманным содержимым, нарисованный по вашим текущим настройкам. Ваш собственный интерфейс остаётся как есть."
@@ -310,11 +318,6 @@ L.ICONMARK_SIZE_DESC = "Размер метки на значке полного
 L.ICONMARK_PADDING = "Отступ"
 L.ICONMARK_PADDING_DESC = "На каком расстоянии от своего угла стоит метка: при значении 2 метка в левом "
     .. "верхнем углу сдвигается на 2 пикселя вправо и на 2 вниз."
--- Under a mark's Corner option while Upgrade Arrows has an arrow in the same corner
-L.ICONMARK_CONFLICT_ARROW = "Модуль «Стрелки улучшений» ставит стрелку в тот же угол, и они "
-    .. "перекрываются. Выберите другой угол для одной из них."
-L.ICONMARK_CONFLICT_DOWN = "Модуль «Стрелки улучшений» ставит стрелку ухудшения в тот же угол, "
-    .. "и они перекрываются. Выберите другой угол для одной из них."
 L.ICONMARK_SECTION_SHOW = "Где показывать" -- the header over the places a module marks items in
 L.ICONMARK_SECTION_MARK = "Отметка"
 L.ICONMARK_PLACE_BAGS = "Сумки"
@@ -340,16 +343,17 @@ L.SETTINGS_NO_MATCH = "Ничего не найдено по запросу «%s
 L.SETTINGS_MORE_RESULTS = "и еще %d" -- under a search's results: how many more it found than it lists
 -- The Settings page: a tab per group, a module's head, and its parts
 L.SETTINGS_GROUP_COUNT = "Включено модулей: %d из %d" -- in a group tab's tooltip
-L.SETTINGS_PARTS_ON = "Включено: %d из %d" -- beside a module's title: how many of its parts are on
 L.SETTINGS_OPTION_COUNT = { "%d параметр", "%d параметра", "%d параметров" } -- at the end of a part's row
 L.SETTINGS_MATCH_COUNT = { "%d совпадение", "%d совпадения", "%d совпадений" } -- on a module's bar in a search's results: how many of its parts and options were found
 L.SETTINGS_OPEN_PAGE = "Открыть страницу" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "Открыть" -- a button beside the name of a part's own page
+L.SETTINGS_RESET_PAGE = "Сбросить страницу" -- in a module's head: puts the module back to its defaults
+L.SETTINGS_RESET_PAGE_DESC = "Вернуть этому модулю и его параметрам значения по умолчанию. "
+    .. "Сначала спросит."
 L.SETTINGS_EXAMPLES = "Примеры" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "Показывать на странице каждого модуля предпросмотр того, что он меняет, и что он пишет в чат."
-L.SETTINGS_TOOLS = "Инструменты"
-L.SETTINGS_TOOLS_BLURB = "Все собственные страницы модулей в одном месте" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "Чтобы открыть эту страницу, включите «%s»." -- a module's name, or "Module > Part"
+L.SETTINGS_SEARCH_MODULES = { "Поиск в %d модуле", "Поиск в %d модулях", "Поиск в %d модулях" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "Сбросить параметры этого модуля до значений по умолчанию?\n\n%s" -- the module's name
 -- The states the Settings page's search can be narrowed to
@@ -363,6 +367,10 @@ L.SETTINGS_KEY_DESC = "Щелкните, затем нажмите клавиш�
 L.SETTINGS_KEY_PRESS = "Нажмите клавишу..." -- on a key's button while it waits for one
 L.SETTINGS_KEY_ASK = "%s уже назначено: «%s».\n\nИспользовать для «%s»?" -- the key, what it does now, what it would do
 L.SETTINGS_KEY_NEEDS = "Нужно включить: %s." -- an option's name
+L.SETTINGS_KEY_OFF = "%s: выкл." -- a module's or part's name, in place of its keys
+L.SETTINGS_KEY_MODULE = "Модуль" -- the column with each key's module
+-- [quotes: GAMEMENU_OPTIONS, SETTINGS_KEYBINDINGS_LABEL]
+L.SETTINGS_KEYS_SAME = "Те же клавиши: Параметры > Назначение клавиш > Forever++"
 -- [quotes: KEY_BINDINGS]
 L.SETTINGS_KEYS_DESC = "Показать все клавиши Forever++ по модулям и назначить их прямо здесь. "
     .. "В игре те же клавиши есть в меню «Назначение клавиш», в разделе Forever++."
@@ -392,6 +400,17 @@ L.PRESETS_DEVELOPER_DESC = "Настройки по умолчанию плюс 
 L.PRESETS_OFF = "Все модули выключены" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "Все модули выключены. Forever++ ничего не меняет, пока вы не включите модули."
 L.PRESETS_WELCOME = "Добро пожаловать в Forever++. Все модули выключены. Рекомендуемые настройки включают автоматические действия и меняют интерфейс Blizzard. Выбрать отдельные модули можно через /fpp."
+L.WELCOME_TITLE = "Добро пожаловать" -- the welcome window's title, after the addon's name
+L.WELCOME_HEADING = "Выберите, что включить"
+L.WELCOME_OFF = "Ничего не меняется, пока вы сами не включите. Лучше всего рядом с полной "
+    .. "заменой интерфейса, такой как ElvUI. «Начать» откроет настройки, где модули выбираются "
+    .. "по одному." -- on the All Modules Off card; Start is WELCOME_START
+L.WELCOME_RECOMMENDED = "Модули, которые нужны большинству игроков. Некоторые действуют сами, "
+    .. "например чинят вещи у торговцев, а некоторые меняют чат, подсказки и рамки юнитов "
+    .. "Blizzard." -- on the Recommended Defaults card
+L.WELCOME_MORE = { "и ещё %d", "и ещё %d", "и ещё %d" } -- after a card's few module names
+L.WELCOME_LATER = "Изменить можно в любой момент в настройках: /fpp"
+L.WELCOME_START = "Начать" -- the welcome window's button
 L.PROFILES_COPY_OF = "Копия: %s" -- a profile
 L.PROFILES_FROM_DEFAULTS = "Рекомендуемые настройки"
 L.PROFILES_IN_USE = "Используется этим персонажем"
@@ -406,6 +425,10 @@ L.PROFILES_RENAME_ASK = "Переименовать «%s» в:" -- profile
 L.PROFILES_DELETE = "Удалить"
 L.PROFILES_DELETE_DESC = "Удалить «%s». Персонажи с этим профилем вернутся на профиль «По умолчанию»." -- profile
 L.PROFILES_DELETE_ASK = "Удалить «%s»? Персонажи с этим профилем вернутся на профиль «По умолчанию»." -- profile
+L.PROFILES_RESET = "Сбросить..." -- a button
+L.PROFILES_RESET_DESC = "Вернуть всем модулям и параметрам профиля «%s» значения по умолчанию "
+    .. "или из набора. Сначала спросит." -- profile
+L.PROFILES_RESET_OTHER = "Сбросить можно только профиль, который использует этот персонаж."
 L.PROFILES_CHARACTERS_HEADER = "Персонажи"
 L.PROFILES_CHARACTER_LINE = "%2$s %1$d-го уровня" -- level, class
 L.PROFILES_THIS_CHARACTER = "этот персонаж"
@@ -440,6 +463,9 @@ L.PROFILES_IMPORT_NEWER = "Профиль создан в более новой 
 L.PROFILES_IMPORTED = "Импортированный профиль" -- the name of an import whose own name is empty
 L.PROFILES_IMPORT_DONE = "Импортирован профиль «%s»." -- profile
 L.PROFILES_MODULES_NOTE = "Профиль: %s" -- beside the Modules page's title, with more than one
+L.PROFILES_PICK = "Профиль" -- beside the dropdown at the top of the Settings window that picks this character's profile
+L.PROFILES_PICK_DESC = "Переключить этого персонажа на другой профиль."
+L.PROFILES_MANAGE = "Управление профилями..." -- that dropdown's last entry, which opens the Profiles page
 L.DEFAULTS_ASK_PROFILE = "Вернуть настройки Forever++ в профиле «%s» к значениям по умолчанию? "
     .. "Это затронет всех персонажей с этим профилем." -- profile
 
@@ -453,6 +479,11 @@ L.CHARACTERS_FORGET_ASK = "Забыть %s? Записи о золоте, сум
 L.CHARACTERS_NONE = "Других персонажей пока нет. Зайдите в игру каждым из них, чтобы добавить "
     .. "его."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
+L.CHARACTERS_RULESET_PVE = "Обычный"
+L.CHARACTERS_RULESET_PVP = "PvP"
+L.CHARACTERS_RULESET_RP = "Ролевой"
+L.CHARACTERS_RULESET_RPPVP = "Ролевой PvP"
+L.CHARACTERS_RULESET_HARDCORE = "Героический режим"
 
 -- Settings: Changelog page. The notes themselves are in Changelog.lua.
 L.CHANGELOG = "Список изменений"
@@ -473,7 +504,6 @@ L.CHANGELOG_COMMANDS = "Команды"
 
 -- Settings: the About page
 L.HOME_TAGLINE = "Небольшие дополнения и изменения стандартного интерфейса для WoW Forever."
-L.HOME_DEFAULTS = "По умолчанию"
 -- The popup of the Defaults button at the top right of the Modules, Changelog, and About pages
 L.DEFAULTS_ASK = "Вернуть все настройки Forever++ к значениям по умолчанию? Остальные настройки "
     .. "игры не изменятся."
@@ -492,7 +522,6 @@ L.LANGUAGE_DESC = "Язык текста Forever++. «Клиент игры» �
 L.LANGUAGE_WARNING = "Язык, на котором не работает сама игра, может отображаться не везде: буквы могут "
     .. "выглядеть как квадраты, а игровые названия в Forever++ останутся английскими."
 L.LANGUAGE_RELOAD = "Показывать Forever++ на языке «%s»? Интерфейс будет перезагружен." -- the language's name
-L.HOME_LINKS = "Ссылки"
 L.HOME_LINK_CURSEFORGE = "CurseForge"
 L.HOME_LINK_WAGO = "Wago"
 L.HOME_LINK_SOURCE = "Исходный код"

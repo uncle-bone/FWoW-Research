@@ -1,12 +1,12 @@
 -- Smart Buff's Buff Your Group: whom in the group the macro buffs next, and when with a buff's group
--- version. The module's own rules file is loaded onto a stand-in Macros module, so these are its
+-- version. The module's own rules file is loaded onto a stand-in Smart Buff module, so these are its
 -- real rules; nothing here needs a group or a frame.
 local T = ...
 local ns, eq, same = T.ns, T.eq, T.same
 
 local internal = {}
-ns.modules = { Macros = { internal = internal } }
-T.load("Modules/Character/Macros/SmartBuffGroup", ns)
+ns.modules = { SmartBuff = { internal = internal } }
+T.load("Modules/Character/SmartBuff/Group", ns)
 local plan = internal.PlanGroup
 
 -- Buffs as Data/Buffs.lua has them, with what matters here.

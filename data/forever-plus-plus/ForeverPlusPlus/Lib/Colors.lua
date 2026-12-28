@@ -9,11 +9,24 @@ local UnitLevel, GetQuestDifficultyColor, QuestDifficultyColors =
 local RECENT_ALLY_FONT_COLOR, UnitClass, C_ClassColor = RECENT_ALLY_FONT_COLOR, UnitClass, C_ClassColor
 local UnitIsPlayer, GetCreatureDifficultyColor = UnitIsPlayer, GetCreatureDifficultyColor
 local PLAYER_FACTION_COLORS = PLAYER_FACTION_COLORS
+local NORMAL_FONT_COLOR, GRAY_FONT_COLOR = NORMAL_FONT_COLOR, GRAY_FONT_COLOR
 local UnitReaction, UnitIsDead = UnitReaction, UnitIsDead
 
 local readable = ns.IsReadable
 
+-- A font color of Blizzard's as { r, g, b }, or the same written out for a client that drops it.
+local function fontColor(color, r, g, b)
+    if color then
+        r, g, b = color:GetRGB()
+    end
+    return { r, g, b }
+end
+
 local Colors = {
+    -- The one gold and the one gray of our text and marks: Blizzard's own. Text takes them through
+    -- Colors.Gold and Colors.Gray. Never write either out by hand.
+    GOLD = fontColor(NORMAL_FONT_COLOR, 1, 0.82, 0),
+    GRAY_TEXT = fontColor(GRAY_FONT_COLOR, 0.5, 0.5, 0.5),
     GRAY = { 0.65, 0.65, 0.65 }, -- a guild name or an NPC title that isn't highlighted
     RED = { 1, 0.25, 0.25 }, -- "You" as a target, and what can't be changed
     GUILD_GREEN = { 0.25, 1, 0.25 }, -- guild chat's green, for the player's own guild
@@ -47,6 +60,22 @@ end
 ---@return string
 function Colors.Text(color, text)
     return Colors.Code(color.r, color.g, color.b) .. text .. "|r"
+end
+
+---Text in the game's gold, for the part of a line that matters.
+---@param text string|number
+---@return string
+function Colors.Gold(text)
+    local color = Colors.GOLD
+    return Colors.Code(color[1], color[2], color[3]) .. text .. "|r"
+end
+
+---Text in the game's gray, for the part of a line that's only a detail.
+---@param text string|number
+---@return string
+function Colors.Gray(text)
+    local color = Colors.GRAY_TEXT
+    return Colors.Code(color[1], color[2], color[3]) .. text .. "|r"
 end
 
 ---The color of a level range (a zone's or a dungeon's) against the player's level, like a quest's:
@@ -141,6 +170,23 @@ local WHITE = { r = 1, g = 1, b = 1 }
 function Colors.Quality(quality)
     local colors = _G.ITEM_QUALITY_COLORS
     return quality and colors and colors[quality] or WHITE
+end
+
+---The color Blizzard borders an item button with for an item's quality, or nil for one it leaves
+---without a border: Common has a gray one, Poor none, and the player's own quality colors
+---(Blizzard's Accessibility settings) count. Probe: ColorManager is Mainline's; without it, the
+---quality's own color from Uncommon up.
+---@param quality number?
+---@return table? color with r, g, b
+function Colors.ItemBorder(quality)
+    if not quality then
+        return nil
+    end
+    local manager = _G.ColorManager
+    if manager and manager.GetColorDataForBagItemQuality then
+        return manager.GetColorDataForBagItemQuality(quality)
+    end
+    return quality >= 2 and Colors.Quality(quality) or nil
 end
 
 ---A class token's color (a ColorMixin), such as "MAGE"'s, or nil without one.
@@ -368,7 +414,7 @@ Colors.RULE_DIFFICULTY = { { 0.25, 0.75, 0.25 }, { 1, 1, 0 }, { 1, 0.1, 0.1 } }
 
 local SQUARE = "Interface\\Buttons\\WHITE8X8"
 local SWATCH_SIZE = 12
-local RULE = { { 1, 0.3, 0.3 }, { 1, 0.82, 0 }, { 0.3, 0.6, 1 } } -- a rule's stripes without its own
+local RULE = { { 1, 0.3, 0.3 }, Colors.GOLD, { 0.3, 0.6, 1 } } -- a rule's stripes without its own
 
 -- One strip of a square, `width` wide, in r, g, b: a texture escape tinted by its last fields.
 local function strip(width, r, g, b)

@@ -162,9 +162,8 @@ def environment(sources):
     return env
 
 
-def run_one(b, env, encounter, gear=None, iterations=None, seed=None, brief=False):
-    """Sim one build. gear replaces its equipment (a list of {id, enchant}); seed fixes the random numbers, so two
-    gear sets simmed with one seed differ by the gear alone; brief returns just the role's number."""
+def setup_of(b, env, encounter, gear=None, iterations=None, seed=None):
+    """Everything one build is simmed with, as WoWSims' IndividualSimSettings."""
     p, _ = player_of(b)
     p = copy.deepcopy(p)
     if gear is not None:
@@ -184,6 +183,14 @@ def run_one(b, env, encounter, gear=None, iterations=None, seed=None, brief=Fals
         p['inFrontOfTarget'] = True
     if role == 'healer':
         setup['targetDummies'] = 10  # the raid it heals: the sim's RaidHealing10 case
+    return setup
+
+
+def run_one(b, env, encounter, gear=None, iterations=None, seed=None, brief=False):
+    """Sim one build. gear replaces its equipment (a list of {id, enchant}); seed fixes the random numbers, so two
+    gear sets simmed with one seed differ by the gear alone; brief returns just the role's number."""
+    setup = setup_of(b, env, encounter, gear, iterations, seed)
+    p, role = setup['player'], b.get('role', 'dps')
     tmp = tempfile.mkdtemp()
     sj, ss, so = (os.path.join(tmp, n) for n in ('setup.json', 'setup.siml', 'out.json'))
     json.dump(setup, open(sj, 'w', encoding='utf-8'))

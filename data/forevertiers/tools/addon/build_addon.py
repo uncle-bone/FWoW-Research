@@ -62,7 +62,8 @@ def data():
     slots = gear['slots']
     raid_list = [{'id': r['id'], 'name': r['name'], 'bosses': r['bosses']} for r in raids['raids']]
     # raid items, with the boss drops only the pre-BiS lists name (same rule as the gear sim); Lua is 1-based
-    raid_item = {k: [v[0], v[1] + 1] for k, v in boss_items(raids, bis).items()}
+    extra = load('data/item-src.json') if os.path.exists(os.path.join(ROOT, 'data', 'item-src.json')) else {}
+    raid_item = {k: [v[0], v[1] + 1] + ([v[4]] if v[1] < 0 and len(v) > 4 and v[4] else []) for k, v in boss_items(raids, bis, extra).items()}
 
     # where each pre-BiS item comes from (the first spec list that names a source wins)
     src = {}
@@ -76,6 +77,11 @@ def data():
                     src[it['id']] = [x['t'], x.get('n', ''), it.get('zone', ''), x.get('id') or 0]
                 elif it.get('zone'):
                     src[it['id']] = ['zone', '', it['zone']]
+
+    # and what WoWSims' database says of the items no list names
+    for k, x in extra.items():
+        if int(k) not in src and int(k) not in raid_item:
+            src[int(k)] = [x['t'], x.get('n', ''), x.get('z', ''), x.get('id') or 0]
 
     def sheet(bid, name, p):
         """The stats of a set, one number per stat_keys; None when they were worked out for other items."""
@@ -127,6 +133,9 @@ def data():
         'statKeys': stat_keys,
         'sim': gear['sim'], 'generated': gear['generated'], 'iterations': gear['iterations'],
         'raids': raid_list, 'doors': {r['id']: DOORS[r['id']] for r in raid_list if r['id'] in DOORS}, 'raidItem': raid_item, 'src': src, 'order': order, 'builds': builds,
+        # items only one faction can get (1 Alliance, 2 Horde), and the same item of the other faction
+        'faction': {int(k): x['f'] for k, x in extra.items() if 'f' in x},
+        'twin': {int(k): x['twin'] for k, x in extra.items() if 'twin' in x},
         # where to walk without the Polestar addon: NPC id -> {area id, x, y}; quest id -> quest level
         'npc': {int(k): v for k, v in info['npcs'].items() if v and (v[1] or v[2])},
         'quest': {int(k): v for k, v in info['quests'].items() if v},

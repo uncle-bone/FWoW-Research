@@ -6,8 +6,9 @@ end
 
 -- ChatTools (its parts are ChatCopy, below, ChatHistory, and ChatArrowKeys)
 L.CHATTOOLS_TITLE = "Chatwerkzeuge"
-L.CHATTOOLS_DESC = "Kopiert den Chat oder eine Webadresse darin als Text, behält seine letzten Zeilen über das "
-    .. "Einloggen hinweg und lässt Euch die Pfeiltasten im Chatfeld nutzen, ohne Alt zu halten."
+L.CHATTOOLS_DESC = "Kopiert den Chat als Text, zeigt den Tooltip eines Links unter der Maus, "
+    .. "behält die letzten Zeilen über das Einloggen hinweg und lässt Euch die Pfeiltasten im "
+    .. "Chatfeld nutzen, ohne Alt zu halten."
 
 -- ChatCopy
 L.CHATCOPY_TITLE = "Chat kopieren"
@@ -49,8 +50,8 @@ L.CHATSOUNDS_SOUND_DESC = "Der abgespielte Sound. Zeilen, die innerhalb von zwei
 
 -- ChatText
 L.CHATTEXT_TITLE = "Chattext"
-L.CHATTEXT_DESC = "Ändert, was Chatzeilen sagen: Stufen der Spieler, kurze Kanalnamen, Tooltips für "
-    .. "Links, Questlinks, Euren Namen in Farbe und den spieleigenen Chatlärm, der draußen bleibt."
+L.CHATTEXT_DESC = "Ändert, was Chatzeilen sagen: Stufen der Spieler, kurze Kanalnamen, Quest- und "
+    .. "Weblinks, Euren Namen in Farbe und den spieleigenen Chatlärm, der draußen bleibt."
 
 -- ChatLevels
 L.CHATLEVELS_TITLE = "Stufen im Chat"
@@ -114,10 +115,10 @@ L.CHATHISTORY_DESC = "Behält die letzten Zeilen der Chatfenster beim Ausloggen 
     .. "sie beim Einloggen wieder. Flüstern wird nicht behalten."
 L.CHATHISTORY_LINES = "Gespeicherte Zeilen"
 L.CHATHISTORY_LINES_DESC = "Wie viele der letzten Zeilen jedes Chatfensters behalten werden."
-L.CHATHISTORY_DIVIDER = "-- Früherer Chat --"
+L.CHATHISTORY_DIVIDER = "Früherer Chat" -- Früherer Chat --"
 L.CHATHISTORY_DIVIDER_OPTION = "Trennzeile für früheren Chat"
-L.CHATHISTORY_DIVIDER_DESC = "Zeigt eine graue Zeile zwischen dem wiederhergestellten und dem neuen "
-    .. "Chat."
+L.CHATHISTORY_DIVIDER_DESC = "Zeigt eine dünne graue Linie mit Beschriftung zwischen dem "
+    .. "wiederhergestellten und dem neuen Chat."
 
 -- ChatArrowKeys
 L.CHATARROWKEYS_TITLE = "Pfeiltasten im Chat"
@@ -203,9 +204,6 @@ L.CHATBORDER_DESC = "Zeichnet einen Rand um jedes Chatfenster in der Rahmengrafi
     .. "auch immer sein Hintergrund eingestellt ist."
 L.CHATBORDER_STYLE = "Rand"
 L.CHATBORDER_STYLE_DESC = "Der Rand um die Chatfenster, in der Grafik des Spiels."
-L.CHATBORDER_STYLE_THIN = "Dünn" -- the tooltip border
-L.CHATBORDER_STYLE_STONE = "Stein" -- the dialog border
-L.CHATBORDER_STYLE_GOLD = "Gold" -- the gold dialog border
 L.CHATBORDER_COLOR = "Farbe"
 L.CHATBORDER_COLOR_DESC = "Die Farbe des Randes. „Standard“ lässt die Grafik, wie das Spiel sie "
     .. "zeichnet."
@@ -356,6 +354,7 @@ L.WHISPERWINDOW_DESC = "Hält Flüstern in einem eigenen Fenster, ein Gespräch 
     .. "Feld zum Antworten. Gespräche werden für jeden Charakter gespeichert."
 L.WHISPERWINDOW_WINDOW_TITLE = "Flüstern"
 L.WHISPERWINDOW_SECTION_WINDOW = "Fenster"
+L.WHISPERWINDOW_SECTION_TALK = "Gespräche"
 L.WHISPERWINDOW_SECTION_OPACITY = "Deckkraft"
 L.WHISPERWINDOW_OPEN = "Beim Flüstern öffnen"
 L.WHISPERWINDOW_OPEN_DESC = "Öffnet das Fenster, wenn ein Flüstern eingeht oder Ihr eines aus dem Chat "
@@ -372,6 +371,15 @@ L.WHISPERWINDOW_BUTTON_HIDDEN = "Die Chatknöpfe sind ausgeblendet, daher kann d
 L.WHISPERWINDOW_BUTTON_HIDDEN_DESC = "Blizzards Knöpfe neben dem Chatfenster sind ausgeblendet, "
     .. "wahrscheinlich durch ein anderes Chat-Addon, und der Chatknopf sitzt bei ihnen. Öffnet das "
     .. "Fenster mit /fpp whispers oder mit „Anzeigen“ unten."
+L.WHISPERWINDOW_ICONS = "Klassensymbole"
+L.WHISPERWINDOW_ICONS_DESC = "Zeigt das Klassensymbol jedes Spielers in der Liste und neben dem "
+    .. "Namen. Battle.net-Freunde haben das von Battle.net."
+L.WHISPERWINDOW_DAYS = "Tagestrenner"
+L.WHISPERWINDOW_DAYS_DESC = "Setzt über die erste Flüsternachricht jedes Tages eine Linie mit "
+    .. "dem Tag, zum Beispiel „Gestern“."
+L.WHISPERWINDOW_NAMES = "Namen über Nachrichten"
+L.WHISPERWINDOW_NAMES_DESC = "Setzt Name und Uhrzeit in eine eigene Zeile, einmal für "
+    .. "aufeinanderfolgende Nachrichten. Ausgeschaltet beginnt jede Nachricht mit beidem."
 L.WHISPERWINDOW_ALPHA = "Im Stillstand"
 L.WHISPERWINDOW_ALPHA_DESC = "Wie deckend das Fenster ist, während Ihr stillsteht, darauf zeigt oder "
     .. "darin tippt. Bei niedrigeren Werten scheint das Spiel durch."
@@ -395,10 +403,12 @@ L.WHISPERWINDOW_SUMMARY = { "%d Gespräch", "%d Gespräche" } -- how many
 L.WHISPERWINDOW_SUMMARY_UNREAD = "%s, %d ungelesen" -- "3 conversations", unread whispers
 L.WHISPERWINDOW_PREVIEW_YOU = "Ihr: %s" -- your last whisper, in the list
 L.WHISPERWINDOW_REPLY_HINT = "%s anflüstern" -- name
-L.WHISPERWINDOW_UNREAD = "%d neu" -- unread whispers in a conversation
 L.WHISPERWINDOW_NONE = "Kein Gespräch ausgewählt."
 L.WHISPERWINDOW_YOU = "Ihr"
 L.WHISPERWINDOW_LINE = "%s %s: %s" -- time, who, the whisper
+L.WHISPERWINDOW_NAME_LINE = "%s  %s" -- over their whispers: who, time
+L.WHISPERWINDOW_TODAY = "Heute" -- a day over its whispers
+L.WHISPERWINDOW_YESTERDAY = "Gestern" -- the same
 L.WHISPERWINDOW_INFO_LINE = "%s %s" -- time, what happened
 L.WHISPERWINDOW_FULL_NAME = "%s %s" -- first name, surname
 L.WHISPERWINDOW_LEVEL = "Stufe %d"

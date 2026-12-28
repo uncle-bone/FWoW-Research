@@ -55,14 +55,18 @@ def quest(i):
 
 def main():
     gear, raids, bis = load('gear.json'), load('raids.json'), load('bis.json')
-    raid = boss_items(raids, bis)
+    extra = load('item-src.json') if os.path.exists(os.path.join(ROOT, 'data', 'item-src.json')) else {}
+    raid = boss_items(raids, bis, extra)
     src = {}
     for spec in bis.values():
         for s in spec['slots']:
             for x in s['items']:
                 if usable(x.get('src')):
                     src.setdefault(x['id'], x['src'])
-    ids = [i for i in item_ids(gear) if i not in raid]
+    for k, x in extra.items():  # items the lists do not name: WoWSims' database
+        if x['t'] in ('npc', 'quest'):
+            src.setdefault(int(k), x)
+    ids = [i for i in item_ids(gear) | {x['twin'] for x in extra.values() if 'twin' in x} if i not in raid]
     want = {
         'npcs': {src[i]['id'] for i in ids if i in src and src[i]['t'] == 'npc' and src[i].get('id')},
         'quests': {src[i]['id'] for i in ids if i in src and src[i]['t'] == 'quest' and src[i].get('id')},

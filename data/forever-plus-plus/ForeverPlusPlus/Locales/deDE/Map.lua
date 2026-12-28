@@ -303,14 +303,8 @@ L.SQUAREMINIMAP_BORDER_WOOD = "Holz"
 L.SQUAREMINIMAP_BORDER_FACTION = "Fraktion" -- Alliance or Horde, by the player's side
 L.SQUAREMINIMAP_BORDER_DRAGON = "Dracheninseln"
 L.SQUAREMINIMAP_BORDER_ORIBOS = "Oribos"
-L.SQUAREMINIMAP_BORDER_DIALOG = "Stein" -- the dialog border
-L.SQUAREMINIMAP_BORDER_GOLD = "Gold" -- the gold dialog border
 L.SQUAREMINIMAP_BORDER_ACHIEVEMENT = "Erfolg" -- the achievement window's wood border
-L.SQUAREMINIMAP_BORDER_TOOLTIP = "Dünn" -- the tooltip border
 L.SQUAREMINIMAP_BORDER_NONE = "Keiner"
-L.SQUAREMINIMAP_BORDER_SCALE = "Randgröße"
-L.SQUAREMINIMAP_BORDER_SCALE_DESC = "Wie groß die Grafik des Randes ist, verglichen mit der eigenen "
-    .. "Größe des Spiels."
 L.SQUAREMINIMAP_GAP = "Abstand oben"
 -- [quotes: HUD_EDIT_MODE_SETTING_MINIMAP_HEADER_UNDERNEATH]
 L.SQUAREMINIMAP_GAP_DESC = "Wie weit die Karte vom Zonennamen, Aufspüren und Kalender darüber entfernt "
@@ -370,6 +364,12 @@ L.FLIGHTTIMER_STYLE_DOUBLE = "Zeit am rechten Rand"
 L.FLIGHTTIMER_STYLE_LINE = "Zeit hinter der Beschriftung"
 L.FLIGHTTIMER_STYLE_GRAY = "Zeit hinter der Beschriftung, grau"
 L.FLIGHTTIMER_COLOR = "Leistenfarbe"
+L.FLIGHTTIMER_BAR_STYLE = "Leistenstil"
+L.FLIGHTTIMER_BAR_STYLE_DESC = "Zauberleiste sieht aus wie Eure eigene Zauberleiste, mit Ort und "
+    .. "Zeit darunter. Kasten ist eine schlichte Leiste in einem Kasten, dessen Aussehen Ihr "
+    .. "einstellen könnt."
+L.FLIGHTTIMER_BAR_STYLE_CAST = "Zauberleiste"
+L.FLIGHTTIMER_BAR_STYLE_BOX = "Kasten"
 L.FLIGHTTIMER_COLOR_DESC = "Die Farbe der Timerleiste."
 L.FLIGHTTIMER_COLOR_GOLD = "Gold"
 L.FLIGHTTIMER_COLOR_CLASS = "Klassenfarbe"
@@ -412,6 +412,12 @@ L.WAYPOINTS_ARROW_DESC = "Zeigt den Weg zum Ziel. In 1.60.2 nutzt Forever++ den 
 L.WAYPOINTS_SECTION_MARKER = "Markierung"
 L.WAYPOINTS_SECTION_ARROW = "Pfeil"
 L.WAYPOINTS_SECTION_HIDING = "Ausblenden"
+L.WAYPOINTS_ARROW_STYLE = "Pfeilstil"
+L.WAYPOINTS_ARROW_STYLE_DESC = "Kräftig ist größer und hat einen Schatten. Der Pfeil wird "
+    .. "heller, wenn Ihr auf das Ziel zulauft, und blasser, wenn Ihr Euch abwendet. Schlicht ist "
+    .. "kleiner und sieht immer gleich aus."
+L.WAYPOINTS_ARROW_STYLE_BOLD = "Kräftig"
+L.WAYPOINTS_ARROW_STYLE_PLAIN = "Schlicht"
 L.WAYPOINTS_QUEST ="Ausgewählter Quest folgen"
 L.WAYPOINTS_QUEST_DESC = "Solange auf der Karte eine Quest ausgewählt ist, zeigt der Pfeil auf diese "
     .. "Quest statt auf Eure Kartenmarkierung und ohne Auswahl wieder auf die Markierung."
@@ -459,9 +465,9 @@ L.WAYPOINTS_STYLE_CLICK_BOTH = "<Klicken für „Pfeil und Markierung“>"
 L.WAYPOINTS_STYLE_UNUSABLE = "Aktiviert zuerst die Wegpunktanzeige unter Wegpunkte."
 L.WAYPOINTS_MARKER_SIZE = "Größe der Markierung"
 L.WAYPOINTS_MARKER_SIZE_DESC = "Wie groß die Markierung in der Welt ist."
-L.WAYPOINTS_HIDE = "Wegpunkte ausblenden" -- what the Waypoint Style Button's click switches
+L.WAYPOINTS_HIDE = "Wegpunkte ausblenden" -- what the Show/Hide Waypoints button's click switches
 L.WAYPOINTS_HIDE_BINDING = "Wegpunkte aus- oder einblenden" -- in Blizzard's Key Bindings
-L.WAYPOINTS_HIDDEN = "Wegpunkte ausgeblendet" -- on the Waypoint Style Button's tooltip
+L.WAYPOINTS_HIDDEN = "Wegpunkte ausgeblendet" -- on the Show/Hide Waypoints button's tooltip
 L.WAYPOINTS_CHARACTER_HIDDEN = "Wegpunkte sind für diesen Charakter ausgeblendet. Nutzt den Verfolgungsbutton oder die Taste, um sie einzublenden."
 L.WAYPOINTS_HINT_HIDE = "<Klicken, um Wegpunkte auszublenden>"
 L.WAYPOINTS_HINT_SHOW = "<Klicken, um Wegpunkte wieder zu zeigen>"
@@ -728,6 +734,9 @@ L.COMPASSBAR_TICKS_DOTS = "Punkte"
 L.COMPASSBAR_TICKS_LINES = "Striche"
 L.COMPASSBAR_NUMBERS = "Gradzahlen"
 L.COMPASSBAR_NUMBERS_DESC = "Schreibt alle 15 Grad die Gradzahl zwischen die Buchstaben."
+L.COMPASSBAR_DIAL_COLOR = "Farbe von Zahlen und Strichen"
+L.COMPASSBAR_DIAL_COLOR_DESC = "Die Farbe der Gradzahlen, Punkte und Striche zwischen den Buchstaben."
+L.COMPASSBAR_COLOR_CREAM = "Creme"
 L.COMPASSBAR_HEADING = "Blickrichtung"
 L.COMPASSBAR_HEADING_DESC = "Schreibt unter die Leiste, wohin Ihr schaut, etwa NO 42."
 L.COMPASSBAR_HEADING_TEXT = "%s %d\194\176" -- the direction's letters and the degrees: NE 42

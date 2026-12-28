@@ -293,7 +293,7 @@ L.OVERLAP_NOTICE_DESC = "둘 다 같은 일을 하므로 두 번 하거나 하�
     .. "애드온도 바꾸지 않습니다."
 
 -- APICompatibility
-L.APICOMPAT_TITLE = "애드온 API 제공"
+L.APICOMPAT_TITLE = "없는 애드온 대신하기"
 L.APICOMPAT_DESC = "Auctionator, Pawn, TomTom이 설치되어 있지 않을 때 그 자리를 대신하여, Cheap Upgrades나 "
     .. "Questie처럼 그 애드온용으로 만들어진 애드온이 Forever++의 경매 가격, 능력치 가중치, 지도 핀을 쓰게 합니다."
 L.AUCTIONATORCOMPAT_TITLE = "Auctionator"

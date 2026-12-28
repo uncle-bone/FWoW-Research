@@ -115,6 +115,8 @@ local DEBUG_TOOLS = {
             ns.SetWelcome(true)
             ns.Print(L.DEBUG_RESET_WELCOME_DONE)
         end },
+    { name = L.DEBUG_WELCOME, button = L.DEBUG_WELCOME_BUTTON, description = L.DEBUG_WELCOME_DESC,
+        debugSection = L.DEBUG_SECTION_PREVIEWS, fn = function() S.ShowWelcome(true) end },
     { name = L.DEBUG_INFO, button = L.DEBUG_INFO_BUTTON, description = L.DEBUG_INFO_DESC,
         debugSection = L.DEBUG_SECTION_DIAGNOSTICS,
         fn = function() ns.Prompt("DEBUG_INFO", L.DEBUG_INFO_PROMPT, debugInfo()) end },

@@ -13,17 +13,17 @@
 local _, ns = ...
 
 local _G, ipairs, type, setmetatable = _G, ipairs, type, setmetatable
-local CreateFrame = CreateFrame
 
 local L = ns.L
-local Chat = ns.Chat
+local Chat, Frames = ns.Chat, ns.Frames
 
 local module = ns.modules.ChatWindow:NewPart({
     key = "chatBorder", name = L.CHATBORDER_TITLE, description = L.CHATBORDER_DESC,
     section = L.CHATBORDER_TITLE, added = "1.9.0",
 }, {
     chatBorder = false,
-    borderStyle = "tooltip", -- a BORDERS key; set below to one this client has
+    borderStyle = "tooltip", -- one of BORDERS; set below to one this client has
+    borderSize = 100, -- percent
     borderColor = "default", -- a COLORS key
     borderOpacity = 100,
     borderFade = true,
@@ -33,28 +33,19 @@ local module = ns.modules.ChatWindow:NewPart({
 })
 module.presets = { developer = { options = { borderFade = false } } }
 
--- The borders, in the order the dropdown lists them: a backdrop edge file of Blizzard's, at an
--- edge size that suits a chat window, `outset` pixels past the window's background so the line
--- sits on the background's edge. `backdrop` is the global Blizzard keeps it in, read first in
--- case a patch moves the file. The same three, at the same sizes, as Square Minimap's.
-local BORDERS = {
-    { "tooltip", L.CHATBORDER_STYLE_THIN, backdrop = "BACKDROP_TOOLTIP_16_16_5555",
-        file = "Interface\\Tooltips\\UI-Tooltip-Border", size = 16, outset = 4 },
-    { "dialog", L.CHATBORDER_STYLE_STONE, backdrop = "BACKDROP_DIALOG_32_32",
-        file = "Interface\\DialogFrame\\UI-DialogBox-Border", size = 16, outset = 5 },
-    { "gold", L.CHATBORDER_STYLE_GOLD, backdrop = "BACKDROP_GOLD_DIALOG_32_32",
-        file = "Interface\\DialogFrame\\UI-DialogBox-Gold-Border", size = 16, outset = 5 },
-}
+-- The borders, in the order the dropdown lists them: Frames.NewEdge's, whose line sits on the
+-- edge of the window's background. Probe: only the ones whose art this client has.
+local BORDERS = { "tooltip", "hud", "dialog", "gold" }
 
 local STYLES, CHOICES = {}, {}
-for _, style in ipairs(BORDERS) do
-    -- Probe: only the borders whose art this client has, when it can say.
-    if not GetFileIDFromPath or GetFileIDFromPath(style.file) ~= nil then
-        STYLES[style[1]] = style
-        CHOICES[#CHOICES + 1] = { style[1], style[2] }
+for _, key in ipairs(BORDERS) do
+    local choice = Frames.EdgeChoice(key)
+    if choice then
+        STYLES[key] = true
+        CHOICES[#CHOICES + 1] = choice
     end
 end
-module.module.defaults.borderStyle =CHOICES[1] and CHOICES[1][1] or "tooltip"
+module.module.defaults.borderStyle = CHOICES[1] and CHOICES[1][1] or "tooltip"
 
 -- The colors, in the order the dropdown lists them: the art as Blizzard drew it, the character's
 -- class color, and a few of Blizzard's own font colors by the global each is kept in, with the
@@ -117,11 +108,12 @@ module:AddOptions({
         description = L.CHATBORDER_STYLE_DESC,
         choices = CHOICES,
     },
+    Frames.BorderSizeOption("borderSize", { added = "2.0.0" }),
     ns.Colors.Option("borderColor", COLORS, {
         name = L.CHATBORDER_COLOR,
         description = L.CHATBORDER_COLOR_DESC,
     }),
-    ns.Frames.OpacityOption("borderOpacity", {
+    Frames.OpacityOption("borderOpacity", {
         name = L.CHATBORDER_OPACITY,
         description = L.CHATBORDER_OPACITY_DESC,
     }),
@@ -131,7 +123,7 @@ module:AddOptions({
         description = L.CHATBORDER_FADE_DESC,
         slider = "borderFadeOpacity",
     },
-    ns.Frames.OpacityOption("borderFadeOpacity", {
+    Frames.OpacityOption("borderFadeOpacity", {
         name = L.CHATBORDER_FADE_OPACITY,
         description = L.CHATBORDER_FADE_OPACITY_DESC,
         requires = "borderFade",
@@ -178,36 +170,26 @@ end
 ---Draws a window's border in the chosen style, making its frame the first time.
 ---@param frame table a chat window
 local function apply(frame)
-    local style = STYLES[module.db.borderStyle]
+    local style = module.db.borderStyle
     local background = frame.Background
     local border = borders[frame]
-    if not (style and background and frame.GetFrameLevel) then
+    if not (STYLES[style] and background and frame.GetFrameLevel) then
         if border then
             border:Hide()
         end
         return
     end
     if not border then
-        border = CreateFrame("Frame", nil, frame, "BackdropTemplate")
-        if not border.SetBackdrop then
+        -- At the window's own level, under its tabs, buttons, and resize corner.
+        border = Frames.NewEdge(frame, frame:GetFrameLevel())
+        if not border then
             return
         end
-        -- At the window's own level, under its tabs, buttons, and resize corner.
-        border:SetFrameLevel(frame:GetFrameLevel())
         borders[frame] = border
     end
-    local backdrop = _G[style.backdrop]
-    border:SetBackdrop({
-        edgeFile = type(backdrop) == "table" and backdrop.edgeFile or style.file,
-        edgeSize = style.size,
-    })
-    -- After SetBackdrop, which draws the pieces anew.
-    border:SetBackdropBorderColor(borderColor())
-    border:ClearAllPoints()
-    border:SetPoint("TOPLEFT", background, "TOPLEFT", -style.outset, style.outset)
-    border:SetPoint("BOTTOMRIGHT", background, "BOTTOMRIGHT", style.outset, -style.outset)
+    border.SetColor(borderColor())
+    border.Draw(background, style, module.db.borderSize / 100)
     fade(frame, Chat.FadeAmount(frame))
-    border:Show()
 end
 
 local applyBox, clearBox
@@ -277,9 +259,9 @@ local function colorBox(box)
         return
     end
     if module.db.borderEditBoxChannel and state.focused and state.r then
-        state.border:SetBackdropBorderColor(state.r, state.g, state.b)
+        state.border.SetColor(state.r, state.g, state.b)
     else
-        state.border:SetBackdropBorderColor(borderColor())
+        state.border.SetColor(borderColor())
     end
 end
 
@@ -325,15 +307,15 @@ function applyBox(frame)
     if not (box and box.CreateTexture) then
         return
     end
-    local style = STYLES[module.db.borderStyle]
-    if not (style and module.db.borderEditBox) then
+    local style = module.db.borderStyle
+    if not (STYLES[style] and module.db.borderEditBox) then
         clearBox(box)
         return
     end
     local state = boxes[box]
     if not state then
-        local border = CreateFrame("Frame", nil, box, "BackdropTemplate")
-        if not border.SetBackdrop then
+        local border = Frames.NewEdge(box, box:GetFrameLevel() + 1)
+        if not border then
             return
         end
         -- Under the box's text, which is in a higher layer of the same frame.
@@ -346,22 +328,13 @@ function applyBox(frame)
         module:Hook(box, "SetFocusRegionsShown", onFocusShown)
         module:Hook(box, "SetFocusRegionVertexColors", onFocusColor)
     end
-    local border, outset = state.border, style.outset
-    local backdrop = _G[style.backdrop]
-    border:SetBackdrop({
-        edgeFile = type(backdrop) == "table" and backdrop.edgeFile or style.file,
-        edgeSize = style.size,
-    })
-    border:ClearAllPoints()
-    border:SetPoint("TOPLEFT", box, "TOPLEFT", 3 - outset, outset - 4)
-    border:SetPoint("BOTTOMRIGHT", box, "BOTTOMRIGHT", outset - 1, 2 - outset)
-    border:SetAlpha(module.db.borderOpacity / 100)
+    state.border.Draw(box, style, module.db.borderSize / 100, 3, -4, -1, 2)
+    state.border:SetAlpha(module.db.borderOpacity / 100)
     for _, region in ipairs(boxArt(box)) do
         region:SetAlpha(0)
     end
     state.shown = true
     colorBox(box)
-    border:Show()
     state.fill:Show()
 end
 

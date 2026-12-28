@@ -336,9 +336,12 @@ local function place(frame, container, name)
 end
 
 -- Puts the points on the target's plate, or hides them without one (no target, a plate off
--- screen, or a friendly plate the game forbids addons).
+-- screen, or a friendly plate the game forbids addons). While Settings' sample has them they stay
+-- there, whatever happens in the world behind it: the sample is painted again after each change.
 local function attach()
-    sampleCount = nil
+    if sampleCount then
+        return
+    end
     if not (hasPoints() or settings.preview) then
         if holder then
             holder:Hide()

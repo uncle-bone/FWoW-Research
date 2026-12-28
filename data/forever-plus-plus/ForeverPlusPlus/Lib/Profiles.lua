@@ -755,8 +755,8 @@ local function command(rest)
     ns.Print(L.PROFILES_HEADER)
     local current = Profiles.Current()
     for _, id in ipairs(Profiles.List()) do
-        ns.PrintLine(format("  %s%s  |cff999999%s|r", id == current and "|cff44dd44>|r " or "  ",
-            Profiles.Name(id), Profiles.UsersText(#Profiles.Users(id))))
+        ns.PrintLine(format("  %s%s  %s", id == current and "|cff44dd44>|r " or "  ",
+            Profiles.Name(id), ns.Colors.Gray(Profiles.UsersText(#Profiles.Users(id)))))
     end
 end
 ns.AddCommand("profiles", "[name]", L.SLASH_PROFILE, command)

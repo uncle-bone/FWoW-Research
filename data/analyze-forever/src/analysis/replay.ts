@@ -110,6 +110,21 @@ const UNLISTED: Record<string, (string | number)[]> = {
   'The Wild King': [1327341],
 };
 
+/**
+ * Casts the log writes under two or three spell ids, the wind-up and then the throw or shot:
+ * the later ids, and the one the cast is listed under.
+ */
+const FOLLOWS: Record<number, number> = {
+  1272962: 1272959,                   // Storm Leap
+  1291082: 1291084, 1291080: 1291084, // Boulder Toss
+  1288961: 1293958,                   // Multi-Shot
+  1270262: 1296416,                   // Emerald Lightning
+};
+const FOLLOW_MS = 3000;
+
+/** Boss mechanics the log blames on the player carrying them: Fractured Soul, Reeking Miasma, Mycosis, Assimilation. */
+const CARRIED = new Set([1269557, 1298630, 1258971, 1269532]);
+
 export function prepareReplay(report: Report, data: FightData): ReplayData {
   // In a known room, mechanics come from the bosses and the guide's own adds;
   // trash that wanders in (Fungal Brutes casting Curative Spores) stays out of the list.
@@ -131,7 +146,7 @@ export function prepareReplay(report: Report, data: FightData): ReplayData {
   const unlisted = new Set(UNLISTED[data.fight.name] ?? []);
   for (const event of data.events) {
     if (raid.has(event.targetID)) {
-      if (event.type === 'damage') damage.push(event);
+      if (event.type === 'damage' && !event.missed) damage.push(event);
       if (event.type === 'death' || event.type === 'resurrect') {
         if (event.type === 'death') deaths.push(event);
         const changes = actorChanges.get(event.targetID) ?? [];
@@ -158,6 +173,12 @@ export function prepareReplay(report: Report, data: FightData): ReplayData {
     if (event.type !== 'begincast' && event.type !== 'cast') continue;
     const last = pending.get(key);
     const targetID = raid.has(event.targetID) ? event.targetID : null;
+    const lead = active.get(event.sourceID + ':' + FOLLOWS[event.abilityID]);
+    if (lead && event.t - lead.start <= FOLLOW_MS) {
+      if (event.type === 'cast') lead.success = event.t;
+      lead.targetID ??= targetID;
+      continue;
+    }
     if (event.type === 'cast' && last && event.t - last.start <= 30_000) {
       last.success = event.t;
       last.targetID ??= targetID;
@@ -198,9 +219,12 @@ export function prepareReplay(report: Report, data: FightData): ReplayData {
     byName.set(steps[0]!.sourceID + ':' + name, key);
     if (!byName.has(name)) byName.set(name, key);
   }
-  // A Fireball lands up to 1.6 s after the cast finishes, often when the next one is
-  // already being cast, so it can only belong to a cast that has finished.
-  const canHitFrom = (step: Mechanic) => step.abilityID === FIREBALL ? step.success ?? step.start + 3000 : step.start;
+  // A spell's own hit lands when (or just after) its cast finishes, often when the next one is
+  // already being cast (Fireball up to 1.6 s later, Cosmic Wrath 0.3 s), so it can only belong
+  // to a cast that has finished. Damage under another id (an aura that keeps pulsing, Power
+  // Overwhelming) moves on to the next cast as soon as that one starts.
+  const canHitFrom = (step: Mechanic, own: boolean) =>
+    own || step.abilityID === FIREBALL ? step.success ?? (step.abilityID === FIREBALL ? step.start + 3000 : step.start) : step.start;
   const cursors = new Map<string, number>();
   const mechanicHits: FightEvent[] = [];
   for (const event of damage) {
@@ -213,13 +237,14 @@ export function prepareReplay(report: Report, data: FightData): ReplayData {
     const steps = intervals.get(key);
     if (!steps) continue;
     let index = cursors.get(key) ?? 0;
-    while (index + 1 < steps.length && canHitFrom(steps[index + 1]!) <= event.t) index++;
+    const own = event.abilityID === steps[0]!.abilityID;
+    while (index + 1 < steps.length && canHitFrom(steps[index + 1]!, own) <= event.t) index++;
     cursors.set(key, index);
     const step = steps[index]!;
     // Delayed effects (Out With a Bang explodes about 6 s after the cast, Ruinous Blight
     // leaves pools) still belong to the latest cast of the same ability, up to 15 s.
-    const next = steps[index + 1] ? canHitFrom(steps[index + 1]!) : Infinity;
-    if (canHitFrom(step) <= event.t && event.t < next && event.t <= (step.end ?? step.success ?? step.start) + 15_000) {
+    const next = steps[index + 1] ? canHitFrom(steps[index + 1]!, own) : Infinity;
+    if (canHitFrom(step, own) <= event.t && event.t < next && event.t <= (step.end ?? step.success ?? step.start) + 15_000) {
       step.impacts.push(event);
       mechanicHits.push(event);
     }
@@ -258,7 +283,7 @@ export function prepareReplay(report: Report, data: FightData): ReplayData {
   const byAbility = new Map<string, FightEvent[]>();
   for (const event of damage) {
     // Lava Eruption comes from the room itself, so it has no enemy as its source.
-    const fromEnemy = enemies.has(event.sourceID) || (onyxia && event.abilityID === LAVA);
+    const fromEnemy = enemies.has(event.sourceID) || CARRIED.has(event.abilityID) || (onyxia && event.abilityID === LAVA);
     if (matched.has(event) || !fromEnemy || event.abilityID <= 1) continue;
     const name = report.abilities[event.abilityID]?.name ?? '';
     if (/^(melee|auto attack)$/i.test(name)) continue;
@@ -309,6 +334,10 @@ const ZONE_FROM_CAST: Record<number, { name: string; radius: number; color: stri
 };
 /** Damage from ground the casts above already place; not inferred a second time. */
 const PLACED_DAMAGE = new Set(['Snowdrift', 'Out With a Bang', 'Shadow Barrage']);
+/** Bleeds, poisons, shots and blasts: they follow a player or hit once, however long that player stands still. */
+const NOT_GROUND = new Set(['Vicious Bite', 'Slow Poison', 'Shoot', 'Dire Laceration', 'Detonate', 'Burning Blade', 'Chilling Blade',
+  'Serrated Barb', 'Rip', 'Mass Insect Swarm', 'Lunar Mark', 'Lunar Expulsion', 'Umbral Expulsion', 'Lunar Venting', 'Malignancy',
+  'Fractured Soul', 'Reeking Miasma', 'Mycosis', 'Assimilation']);
 const HAZARD_COLORS = ['#ff9b54', '#7be05a', '#c39bff', '#5ad1ff', '#ff6fb5'];
 
 function groundZones(report: Report, data: FightData, casts: Mechanic[], hazardHits: FightEvent[]): GroundZone[] {
@@ -368,7 +397,7 @@ function groundZones(report: Report, data: FightData, casts: Mechanic[], hazardH
   const byName = new Map<string, FightEvent[]>();
   for (const event of hazardHits) {
     const name = report.abilities[event.abilityID]?.name ?? '';
-    if (!name || PLACED_DAMAGE.has(name)) continue;
+    if (!name || PLACED_DAMAGE.has(name) || NOT_GROUND.has(name)) continue;
     const list = byName.get(name) ?? [];
     list.push(event);
     byName.set(name, list);

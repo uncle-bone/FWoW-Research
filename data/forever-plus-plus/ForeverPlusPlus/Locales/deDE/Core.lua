@@ -54,6 +54,8 @@ L.FRAMES_BORDER_STYLE_DESC = "Spielerrahmen: der dünne Bronzerand um die Leiste
     .. "des Spiels, auf ihrem Dunkelblau."
 L.FRAMES_BORDER_STYLE_HUD = "Spielerrahmen"
 L.FRAMES_BORDER_STYLE_TOOLTIP = "Tooltip"
+L.FRAMES_BORDER_STYLE_STONE = "Stein" -- a border choice: the game's dialog border
+L.FRAMES_BORDER_STYLE_GOLD = "Gold" -- a border choice: the game's gold dialog border
 L.FRAMES_BORDER_SIZE = "Rahmenstärke"
 L.FRAMES_BORDER_SIZE_DESC = "Wie dick der Rahmen ist. Ein dickerer wächst nach außen, sodass der "
     .. "Inhalt darin seinen Platz behält."
@@ -179,7 +181,7 @@ L.SET_USAGE = "Verwendung: /fpp set <module> <option> [value]"
 L.MODULE_STATE_ALLOWED = "%s ist %s (on, off)." -- module name, on/off
 L.NO_OPTION = "%s hat keine Option %s. /fpp options %s listet sie auf." -- module, option, module
 L.OPTION_STATE = "%s %s ist %s." -- module, option, value
-L.OPTION_STATE_ALLOWED = "%s %s ist |cffffd100%s|r (%s)." -- module, option, value, allowed values
+L.OPTION_STATE_ALLOWED = "%s %s ist %s (%s)." -- module, option, value, allowed values
 L.CHAT_MESSAGES = "Chatnachrichten" -- a module's dropdown for what it says in chat by itself
 L.CHAT_MESSAGES_GLOBAL = "Global" -- Chat Messages' choice: whatever the Text Style module's Chat Messages Style sets
 L.CHAT_MESSAGES_OFF = "Aus" -- Chat Messages' choice that says nothing
@@ -210,16 +212,17 @@ L.CATEGORY_QUESTS = "Quests"
 L.CATEGORY_SYSTEM = "System"
 L.CATEGORY_UNITS = "Einheiten" -- unit frames and nameplates
 L.CATEGORY_OTHER = "Sonstiges"
-L.CATEGORY_DEVELOPER = "Entwickler"
+L.CATEGORY_TOOLS = "Werkzeuge"
 L.GROUP_BLURB_INTERFACE = "Leisten, Fenster und was auf dem Bildschirm ist"
-L.GROUP_BLURB_UNITS = "Einheitenfenster, Namensplaketten und Einheiten-Tooltips"
-L.GROUP_BLURB_ITEMS = "Taschen, Beute, Händler und das Auktionshaus"
+L.GROUP_BLURB_UNITS = "Einheitenfenster, Namensplaketten, Tooltips, Zielmarkierungen und rare "
+    .. "Gegner"
+L.GROUP_BLURB_ITEMS = "Taschen, Beute, Händler, das Auktionshaus und Post"
 L.GROUP_BLURB_MAP = "Weltkarte, Minikarte und Unterwegssein"
 L.GROUP_BLURB_QUESTS = "Questverfolgung, Questlog und Questgeber"
 L.GROUP_BLURB_CHAT = "Chatfenster, Nachrichten und Einladungen"
 L.GROUP_BLURB_CHARACTER = "Eure Ausrüstung, Zauber und Berufe"
-L.GROUP_BLURB_SYSTEM = "Forever++ selbst und der Spielclient"
-L.GROUP_BLURB_DEVELOPER = "Werkzeuge zur Fehlersuche"
+L.GROUP_BLURB_SYSTEM = "Forever++ selbst, der Spielclient und andere Addons"
+L.GROUP_BLURB_TOOLS = "Wertegewichtung, Sammelkarte, Controller-Modus und Werkzeuge zur Fehlersuche"
 L.DEBUG = "Debug"
 L.SETTINGS_AFTER_COMBAT = "Die Einstellungen öffnen sich nach dem Kampf."
 L.ABOUT = "Über" -- the page with the version, links, credits, and commands
@@ -238,14 +241,19 @@ L.SETTINGS_CONTROLLER_LIMITED = "Eingeschränkt mit der Controller-Oberfläche."
 L.SETTINGS_CONTROLLER_LIMITED_DESC = "Manches oder alles hiervon braucht einen Mausklick, ein Ziehen, "
     .. "eine gehaltene Taste oder ein Fenster, das der Cursor des Controllers nicht erreicht, und "
     .. "bewirkt nichts, solange die Controller-Oberfläche an ist."
--- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
-L.STATUSBARS_SOLID = "Durchgehende Leiste"
-L.STATUSBARS_SOLID_DESC = "Entfernt die Trennlinien, sodass die Leiste durchgehend ist."
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "Ausgeschaltet und gesperrt: Das Spiel hat beschädigt, was dieses Modul tut. "
     .. "Seine Einstellungen sagen mehr dazu."
-L.SETTINGS_OPTIONS = "Optionen" -- the header over its options
+L.SETTINGS_OPTIONS = "Optionen" -- the header over its options, and the link to them on a tool's own page
 L.SETTINGS_NO_OPTIONS = "Dieses Modul hat keine Optionen."
+L.SETTINGS_EXTRAS = "Extras" -- the header over a module's parts that are a checkbox and nothing more
+L.SETTINGS_LOOK_TEXT = "Aussehen des Textes" -- one row that stands for a text's outline and Smooth Text
+L.SETTINGS_LOOK_BOX = "Aussehen des Rahmens" -- one row that stands for a box's border and background
+L.SETTINGS_LOOK_TEXT_DESC = "Zeigt die Einstellungen dafür, wie dieser Text aussieht: %s." -- the settings' names
+L.SETTINGS_LOOK_BOX_DESC = "Zeigt die Einstellungen dafür, wie dieser Rahmen aussieht: %s." -- the settings' names
+L.SETTINGS_LOOK_GLOBAL = "Folgt Textstil" -- on Text Look's row; Text Style is a module's title
+L.SETTINGS_LOOK_DEFAULT = "Standard" -- on Box Look's row while nothing in it was changed
+L.SETTINGS_LOOK_CUSTOM = "Angepasst" -- on either row once something in it was changed
 L.SETTINGS_CONFLICT_GO = "Zu: %s" -- an option's name
 L.PREVIEW_TITLE = "Vorschau" -- the header over it
 L.PREVIEW_DESC = "Ein Beispiel mit erfundenem Inhalt, so gezeichnet, wie Eure Einstellungen gerade sind. Euer eigenes Interface bleibt, wie es ist."
@@ -312,11 +320,6 @@ L.ICONMARK_SIZE_DESC = "Wie groß die Markierung auf einem Symbol voller Größe
 L.ICONMARK_PADDING = "Abstand"
 L.ICONMARK_PADDING_DESC = "Wie weit die Markierung von ihrer Ecke nach innen rückt: Bei 2 rückt "
     .. "eine Markierung oben links 2 Pixel nach rechts und 2 nach unten."
--- Under a mark's Corner option while Upgrade Arrows has an arrow in the same corner
-L.ICONMARK_CONFLICT_ARROW = "Verbesserungspfeile setzt seinen Pfeil ebenfalls in diese Ecke, "
-    .. "sodass sich beide überdecken. Wählt für eines davon eine andere Ecke."
-L.ICONMARK_CONFLICT_DOWN = "Verbesserungspfeile setzt seinen Abwärtspfeil ebenfalls in diese Ecke, "
-    .. "sodass sich beide überdecken. Wählt für eines davon eine andere Ecke."
 L.ICONMARK_SECTION_SHOW = "Anzeigen in" -- the header over the places a module marks items in
 L.ICONMARK_SECTION_MARK = "Markierung"
 L.ICONMARK_PLACE_BAGS = "Taschen"
@@ -342,16 +345,17 @@ L.SETTINGS_NO_MATCH = "Nichts passt zu „%s“." -- the search text
 L.SETTINGS_MORE_RESULTS = "und %d weitere" -- under a search's results: how many more it found than it lists
 -- The Settings page: a tab per group, a module's head, and its parts
 L.SETTINGS_GROUP_COUNT = "Module an: %d von %d" -- in a group tab's tooltip
-L.SETTINGS_PARTS_ON = "%d von %d an" -- beside a module's title: how many of its parts are on
 L.SETTINGS_OPTION_COUNT = { "%d Option", "%d Optionen" } -- at the end of a part's row
 L.SETTINGS_MATCH_COUNT = { "%d Treffer", "%d Treffer" } -- on a module's bar in a search's results: how many of its parts and options were found
 L.SETTINGS_OPEN_PAGE = "Seite öffnen" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "Öffnen" -- a button beside the name of a part's own page
+L.SETTINGS_RESET_PAGE = "Seite zurücksetzen" -- in a module's head: puts the module back to its defaults
+L.SETTINGS_RESET_PAGE_DESC = "Setzt dieses Modul und seine Optionen auf die Standardwerte "
+    .. "zurück. Fragt vorher nach."
 L.SETTINGS_EXAMPLES = "Beispiele" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "Zeigt auf der Seite jedes Moduls eine Vorschau dessen, was es ändert, und was es im Chat schreibt."
-L.SETTINGS_TOOLS = "Werkzeuge"
-L.SETTINGS_TOOLS_BLURB = "Jede eigene Seite eines Moduls, an einem Ort" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "Schalte „%s“ ein, um diese Seite zu öffnen." -- a module's name, or "Module > Part"
+L.SETTINGS_SEARCH_MODULES = { "%d Modul durchsuchen", "%d Module durchsuchen" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "Die Optionen dieses Moduls auf die Standardwerte zurücksetzen?\n\n%s" -- the module's name
 -- The states the Settings page's search can be narrowed to
@@ -365,6 +369,10 @@ L.SETTINGS_KEY_DESC = "Klickt und drückt dann eine Taste oder Maustaste. Escape
 L.SETTINGS_KEY_PRESS = "Taste drücken ..." -- on a key's button while it waits for one
 L.SETTINGS_KEY_ASK = "%s ist bereits mit „%s“ belegt.\n\nStattdessen für „%s“ verwenden?" -- the key, what it does now, what it would do
 L.SETTINGS_KEY_NEEDS = "%s muss eingeschaltet sein." -- an option's name
+L.SETTINGS_KEY_OFF = "%s ist aus" -- a module's or part's name, in place of its keys
+L.SETTINGS_KEY_MODULE = "Modul" -- the column with each key's module
+-- [quotes: GAMEMENU_OPTIONS, SETTINGS_KEYBINDINGS_LABEL]
+L.SETTINGS_KEYS_SAME = "Dieselben Tasten wie unter Optionen > Tastaturbelegung > Forever++"
 -- [quotes: KEY_BINDINGS]
 L.SETTINGS_KEYS_DESC = "Zeigt alle Tasten von Forever++ nach Modul, um sie gleich hier festzulegen. "
     .. "Die „Tastaturbelegung“ des Spiels hat dieselben Tasten unter Forever++."
@@ -399,6 +407,16 @@ L.PRESETS_DEVELOPER_DESC = "Die Standardwerte, dazu die Module und Optionen, die
 L.PRESETS_OFF = "Alle Module aus" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "Jedes Modul aus. Forever++ ändert nichts, bis du Module einschaltest."
 L.PRESETS_WELCOME = "Willkommen bei Forever++. Alle Module sind aus. Empfohlene Einstellungen aktivieren automatische Aktionen und ändern Blizzards UI. Mit /fpp könnt Ihr einzelne Module auswählen."
+L.WELCOME_TITLE = "Willkommen" -- the welcome window's title, after the addon's name
+L.WELCOME_HEADING = "Wähle, was eingeschaltet wird"
+L.WELCOME_OFF = "Nichts ändert sich, bis du es einschaltest. Am besten neben einem kompletten "
+    .. "UI-Ersatz wie ElvUI. „Los“ öffnet die Einstellungen, wo du Module einzeln auswählst." -- on the All Modules Off card; Start is WELCOME_START
+L.WELCOME_RECOMMENDED = "Die Module, die die meisten Spieler wollen. Einige handeln von selbst, "
+    .. "etwa beim Reparieren bei Händlern, und einige ändern Blizzards eigenen Chat, Tooltips "
+    .. "und Einheitenfenster." -- on the Recommended Defaults card
+L.WELCOME_MORE = { "und %d weiteres", "und %d weitere" } -- after a card's few module names
+L.WELCOME_LATER = "Jederzeit in den Einstellungen änderbar: /fpp"
+L.WELCOME_START = "Los" -- the welcome window's button
 L.PROFILES_COPY_OF = "Kopie von %s" -- a profile
 L.PROFILES_FROM_DEFAULTS = "Empfohlene Einstellungen"
 L.PROFILES_IN_USE = "Von diesem Charakter verwendet"
@@ -413,6 +431,10 @@ L.PROFILES_RENAME_ASK = "%s umbenennen in:" -- profile
 L.PROFILES_DELETE = "Löschen"
 L.PROFILES_DELETE_DESC = "Löscht %s. Charaktere, die es verwenden, wechseln zurück zu Standard." -- profile
 L.PROFILES_DELETE_ASK = "%s löschen? Charaktere, die es verwenden, wechseln zurück zu Standard." -- profile
+L.PROFILES_RESET = "Zurücksetzen ..." -- a button
+L.PROFILES_RESET_DESC = "Setzt alle Module und Optionen von %s auf die Standardwerte oder eine "
+    .. "Vorlage zurück. Fragt vorher nach." -- profile
+L.PROFILES_RESET_OTHER = "Nur das Profil, das dieser Charakter benutzt, kann zurückgesetzt werden."
 L.PROFILES_CHARACTERS_HEADER = "Charaktere"
 L.PROFILES_CHARACTER_LINE = "Stufe %d %s" -- level, class
 L.PROFILES_THIS_CHARACTER = "dieser Charakter"
@@ -450,6 +472,9 @@ L.PROFILES_IMPORT_NEWER = "Dieses Profil stammt aus einer neueren Version von Fo
 L.PROFILES_IMPORTED = "Importiertes Profil" -- the name of an import whose own name is empty
 L.PROFILES_IMPORT_DONE = "Importiert: %s" -- profile
 L.PROFILES_MODULES_NOTE = "Profil: %s" -- beside the Modules page's title, with more than one
+L.PROFILES_PICK = "Profil" -- beside the dropdown at the top of the Settings window that picks this character's profile
+L.PROFILES_PICK_DESC = "Wechselt diesen Charakter zu einem anderen Profil."
+L.PROFILES_MANAGE = "Profile verwalten ..." -- that dropdown's last entry, which opens the Profiles page
 L.DEFAULTS_ASK_PROFILE = "Die Einstellungen von Forever++ im Profil %s auf Standard zurücksetzen? "
     .. "Jeder Charakter, der es verwendet, ändert sich mit." -- profile
 
@@ -464,6 +489,11 @@ L.CHARACTERS_FORGET_ASK = "%s vergessen? Gespeichertes Gold sowie Taschen- und B
 L.CHARACTERS_NONE = "Noch sind keine anderen Charaktere bekannt. Meldet Euch mit jedem einmal "
     .. "an, um ihn hinzuzufügen."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
+L.CHARACTERS_RULESET_PVE = "Normal"
+L.CHARACTERS_RULESET_PVP = "PvP"
+L.CHARACTERS_RULESET_RP = "Rollenspiel"
+L.CHARACTERS_RULESET_RPPVP = "RP-PvP"
+L.CHARACTERS_RULESET_HARDCORE = "Hardcore"
 
 -- Settings: Changelog page. The notes themselves are in Changelog.lua.
 L.CHANGELOG = "Änderungen"
@@ -484,7 +514,6 @@ L.CHANGELOG_COMMANDS = "Befehle"
 
 -- Settings: the About page
 L.HOME_TAGLINE = "Kleine Ergänzungen und Änderungen am Standard-Interface für WoW Forever."
-L.HOME_DEFAULTS = "Standard"
 -- The popup of the Defaults button at the top right of the Modules, Changelog, and About pages
 L.DEFAULTS_ASK = "Alle Einstellungen von Forever++ auf Standard zurücksetzen? Die übrigen "
     .. "Einstellungen des Spiels bleiben, wie sie sind."
@@ -504,7 +533,6 @@ L.LANGUAGE_WARNING = "Eine Sprache, in der das Spiel nicht läuft, wird womögli
     .. "dargestellt: Zeichen können als Kästchen erscheinen, und die spieleigenen Begriffe in Forever++ "
     .. "bleiben englisch."
 L.LANGUAGE_RELOAD = "Forever++ auf %s anzeigen? Das Interface wird dabei neu geladen." -- the language's name
-L.HOME_LINKS = "Links"
 L.HOME_LINK_CURSEFORGE = "CurseForge"
 L.HOME_LINK_WAGO = "Wago"
 L.HOME_LINK_SOURCE = "Quellcode"

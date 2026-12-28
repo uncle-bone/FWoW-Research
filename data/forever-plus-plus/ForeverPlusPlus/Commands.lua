@@ -4,6 +4,7 @@
 local _, ns = ...
 
 local ipairs, pairs, type, format, tostring = ipairs, pairs, type, string.format, tostring
+local select = select
 local concat, strsplit, strtrim = table.concat, strsplit, strtrim
 
 local L = ns.L
@@ -120,14 +121,14 @@ local function findModule(query)
 end
 
 -- A module that's gone by its old name (ns.Store.ModuleMoved), so `/fpp toggle HideChatTabs` keeps
--- working after a merge: the module it went to, and its entry.
+-- working after a merge: the module it went to, its entry, and its old name as it was written.
 local function findMoved(query)
     query = query:lower()
     for old, to in pairs(ns.Store.MovedModules()) do
         if old:lower() == query then
             local module = findModule(to.module)
             if module then
-                return module, to
+                return module, to, old
             end
         end
     end
@@ -148,9 +149,9 @@ local function list()
     for _, name in ipairs(ns.order) do
         local module = ns.modules[name]
         if not (module.alwaysOn or module.unavailable) then
-            ns.PrintLine(format("  %s  %s  |cff999999%s|r",
+            ns.PrintLine(format("  %s  %s  %s",
                 ns.StateText(module.db.enabled and not module.locked), name,
-                module.description))
+                ns.Colors.Gray(module.description)))
         end
     end
 end
@@ -235,12 +236,12 @@ local function listOptions(module)
     ns.Print(format(L.OPTIONS_HEADER, module.name, module.enabled and L.ON or L.OFF,
         module.name))
     if not module.options or #module.options == 0 then
-        ns.PrintLine(format("  |cff999999%s|r", L.OPTIONS_NONE))
+        ns.PrintLine("  " .. ns.Colors.Gray(L.OPTIONS_NONE))
     end
     for _, option in ipairs(module.options or {}) do
         local value, allowed = describe(module, option)
-        ns.PrintLine(format("  %s = |cffffd100%s|r  |cff999999%s (%s)%s|r", option.key, value,
-            option.name, allowed, option.debug and L.OPTIONS_DEBUG or ""))
+        ns.PrintLine(format("  %s = %s  %s", option.key, ns.Colors.Gold(value),
+            ns.Colors.Gray(format("%s (%s)%s", option.name, allowed, option.debug and L.OPTIONS_DEBUG or ""))))
     end
 end
 
@@ -298,7 +299,7 @@ local function set(rest, flip)
         new = ns.SliderValue(option, value)
     elseif kind == "dropdown" then
         for _, choice in ipairs(option.choices) do
-            if choice[1]:lower() == value then
+            if tostring(choice[1]):lower() == value then -- some are numbers
                 new = choice[1]
             end
         end
@@ -312,14 +313,24 @@ local function set(rest, flip)
     end
     if new == nil then
         local current, allowed = describe(module, option)
-        ns.Print(format(L.OPTION_STATE_ALLOWED, module.name, option.key, current, allowed))
+        ns.Print(format(L.OPTION_STATE_ALLOWED, module.name, option.key, ns.Colors.Gold(current), allowed))
         if option.description then
-            ns.PrintLine(format("  |cff999999%s: %s|r", option.name, option.description))
+            ns.PrintLine("  " .. ns.Colors.Gray(option.name .. ": " .. option.description))
         end
         return
     end
     ns.SetOption(module.name, option.key, new)
     ns.Print(format(L.OPTION_STATE, module.name, option.key, (describe(module, option))))
+end
+
+-- The module `/fpp <module>` opens Settings at, by its name or an old one, or nil for the page as
+-- it is.
+local function settingsFor(query)
+    local module = query ~= "" and findModule(query)
+    if module then
+        return module.name
+    end
+    return query ~= "" and select(3, findMoved(query)) or nil
 end
 
 SLASH_FOREVERPLUSPLUS1 = "/fpp"
@@ -354,14 +365,14 @@ SlashCmdList.FOREVERPLUSPLUS = function(message)
                 for _, name in ipairs(ns.order) do
                     ns.SetEnabled(name, false)
                 end
-                ForeverPlusPlusDB, ForeverPlusPlusCharDB = nil, nil
+                ForeverPlusPlusDB, ForeverPlusPlusCharDB, ForeverPlusPlusPlayersDB = nil, nil, nil
                 ReloadUI()
             end)
         end)
-    elseif command == "list" or command == "help" or not ns.OpenSettings() then
+    elseif command == "list" or command == "help" or not ns.OpenSettings(settingsFor(command)) then
         list()
         for _, line in ipairs(ns.Commands()) do
-            ns.PrintLine(format("  %s  |cff999999%s|r", line[1], line[2]))
+            ns.PrintLine(format("  %s  %s", line[1], ns.Colors.Gray(line[2])))
         end
     end
 end
@@ -377,14 +388,14 @@ end
 ---@return table lines { { "/fpp ...", description, command = "/fpp ...", usage = "", owner = module name? }, ... }
 function ns.Commands()
     local lines = {
-        commandLine("/fpp", "", L.SLASH_OPEN),
+        commandLine("/fpp", "[module]", L.SLASH_OPEN),
         commandLine("/fpp list", "", L.SLASH_LIST),
         commandLine("/fpp toggle", "<module> [option]", L.SLASH_TOGGLE),
         commandLine("/fpp options", "<module>", L.SLASH_OPTIONS),
         commandLine("/fpp set", "<module> <option> [value]", L.SLASH_SET),
         commandLine("/fpp reset", "", L.SLASH_RESET),
     }
-    lines[1][1] = "/fpp, /forever++"
+    lines[1][1] = "/fpp, /forever++ [module]"
     for _, name in ipairs(commandOrder) do
         local info = commands[name]
         if commandOn(info) then

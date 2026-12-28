@@ -1,10 +1,13 @@
--- Chat Tools: what Forever++ adds for working with chat's text, in parts: Chat Copy (the chat as
--- text to copy), Chat History (the latest lines kept across a login), and Chat Arrow Keys (the
--- arrow keys in the chat box without Alt). Each part is a file in this folder, written as the
--- module it was. What changes the chat window's frame is in other modules.
+-- Chat Tools: what Forever++ adds for working with chat, in parts: Chat Copy (the chat as text to
+-- copy), Chat History (the latest lines kept across a login), Chat Arrow Keys (the arrow keys in the
+-- chat box without Alt), and Chat Link Tooltips (a link's tooltip under the mouse). Each part is a
+-- file in this folder, written as the module it was. What changes the chat window's frame, or what
+-- its lines say, is in other modules.
 --
--- Up to 1.10.0 these were three modules, ChatCopy, ChatHistory, and ChatArrowKeys. The move below
--- (layout 28) gives each old module's on/off to its part and its settings and data to this module.
+-- Up to 1.10.0 these were modules, ChatCopy, ChatHistory, ChatArrowKeys, and ChatLinkTooltips. The
+-- move below (layout 28) gives each of the first three's on/off to its part and its settings and
+-- data to this module. Chat Link Tooltips went to Chat Text first (layout 38, ChatText.lua) and
+-- comes here from there.
 local _, ns = ...
 
 local L = ns.L
@@ -37,3 +40,9 @@ Store.ModuleMoved("ChatHistory", { module = "ChatTools", part = "history",
     options = { lines = "lines", divider = "divider" } })
 Store.ModuleMoved("ChatArrowKeys", { module = "ChatTools", part = "arrowKeys",
     title = "CHATARROWKEYS_TITLE", description = "CHATARROWKEYS_DESC", options = {} })
+
+-- Layout 55: Chat Link Tooltips comes from Chat Text.
+Store.MovePart(55, { from = "ChatText", to = "ChatTools", part = "chatLinkTooltips", keys = { "position" } })
+Store.ModuleMoved("ChatLinkTooltips", { module = "ChatTools", part = "chatLinkTooltips",
+    title = "CHATLINKTOOLTIPS_TITLE", description = "CHATLINKTOOLTIPS_DESC",
+    options = { position = "position" } })

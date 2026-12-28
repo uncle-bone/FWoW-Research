@@ -53,6 +53,8 @@ L.FRAMES_BORDER_STYLE_DESC = "플레이어 창: 플레이어 창의 바와 시�
     .. "툴팁: 게임 툴팁의 얇은 테두리, 툴팁의 짙은 파란 배경."
 L.FRAMES_BORDER_STYLE_HUD = "플레이어 창"
 L.FRAMES_BORDER_STYLE_TOOLTIP = "툴팁"
+L.FRAMES_BORDER_STYLE_STONE = "돌" -- a border choice: the game's dialog border
+L.FRAMES_BORDER_STYLE_GOLD = "금색" -- a border choice: the game's gold dialog border
 L.FRAMES_BORDER_SIZE = "테두리 두께"
 L.FRAMES_BORDER_SIZE_DESC = "테두리의 두께를 정합니다. 두꺼울수록 바깥쪽으로 커지므로 "
     .. "안쪽 내용은 자리를 그대로 유지합니다."
@@ -170,7 +172,7 @@ L.SET_USAGE = "사용법: /fpp set <module> <option> [value]"
 L.MODULE_STATE_ALLOWED = "%s: %s (on, off)." -- module name, on/off
 L.NO_OPTION = "%s 모듈에는 %s 옵션이 없습니다. /fpp options %s 명령어로 목록을 볼 수 있습니다." -- module, option, module
 L.OPTION_STATE = "%s %s: %s." -- module, option, value
-L.OPTION_STATE_ALLOWED = "%s %s: |cffffd100%s|r (%s)." -- module, option, value, allowed values
+L.OPTION_STATE_ALLOWED = "%s %s: %s (%s)." -- module, option, value, allowed values
 L.CHAT_MESSAGES = "대화창 메시지" -- a module's dropdown for what it says in chat by itself
 L.CHAT_MESSAGES_GLOBAL = "전체 설정" -- Chat Messages' choice: whatever the Text Style module's Chat Messages Style sets
 L.CHAT_MESSAGES_OFF = "끄기" -- Chat Messages' choice that says nothing
@@ -200,16 +202,16 @@ L.CATEGORY_QUESTS = "퀘스트"
 L.CATEGORY_SYSTEM = "시스템"
 L.CATEGORY_UNITS = "개체" -- unit frames and nameplates
 L.CATEGORY_OTHER = "기타"
-L.CATEGORY_DEVELOPER = "개발자"
+L.CATEGORY_TOOLS = "도구"
 L.GROUP_BLURB_INTERFACE = "단축바, 창, 화면에 보이는 것들"
-L.GROUP_BLURB_UNITS = "개체창, 이름표, 개체 툴팁"
-L.GROUP_BLURB_ITEMS = "가방, 전리품, 상인, 경매장"
+L.GROUP_BLURB_UNITS = "개체창, 이름표, 툴팁, 대상 표시기, 희귀 몬스터"
+L.GROUP_BLURB_ITEMS = "가방, 전리품, 상인, 경매장, 우편"
 L.GROUP_BLURB_MAP = "세계 지도, 미니맵, 이동"
 L.GROUP_BLURB_QUESTS = "퀘스트 추적기, 퀘스트 목록, 퀘스트 NPC"
 L.GROUP_BLURB_CHAT = "대화창, 메시지, 초대"
 L.GROUP_BLURB_CHARACTER = "내 장비, 주문, 전문 기술"
-L.GROUP_BLURB_SYSTEM = "Forever++ 자체와 게임 클라이언트"
-L.GROUP_BLURB_DEVELOPER = "문제를 찾는 도구"
+L.GROUP_BLURB_SYSTEM = "Forever++ 자체, 게임 클라이언트, 다른 애드온"
+L.GROUP_BLURB_TOOLS = "능력치 가중치, 채집 지도, 게임패드 모드, 문제를 찾는 도구"
 L.DEBUG = "디버그"
 L.SETTINGS_AFTER_COMBAT = "전투가 끝나면 설정이 열립니다."
 L.ABOUT = "정보" -- the page with the version, links, credits, and commands
@@ -228,14 +230,19 @@ L.SETTINGS_CONTROLLER_LIMITED = "게임패드 인터페이스에서는 일부가
 L.SETTINGS_CONTROLLER_LIMITED_DESC = "이 모듈의 일부 또는 전부는 마우스 클릭, 끌기, 키 누르고 있기, 또는 "
     .. "게임패드 커서가 닿지 않는 창이 필요하므로, 게임패드 인터페이스가 켜져 있는 동안에는 작동하지 "
     .. "않습니다."
--- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
-L.STATUSBARS_SOLID = "구분선 없는 막대"
-L.STATUSBARS_SOLID_DESC = "막대의 구분선을 없애 하나로 이어진 막대로 만듭니다."
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "꺼짐 및 잠김: 게임이 바뀌어 이 모듈의 기능이 작동하지 않습니다. 자세한 내용은 설정에 "
     .. "있습니다."
-L.SETTINGS_OPTIONS = "설정" -- the header over its options
+L.SETTINGS_OPTIONS = "설정" -- the header over its options, and the link to them on a tool's own page
 L.SETTINGS_NO_OPTIONS = "이 모듈에는 설정이 없습니다."
+L.SETTINGS_EXTRAS = "추가 기능" -- the header over a module's parts that are a checkbox and nothing more
+L.SETTINGS_LOOK_TEXT = "글자 표시" -- one row that stands for a text's outline and Smooth Text
+L.SETTINGS_LOOK_BOX = "상자 표시" -- one row that stands for a box's border and background
+L.SETTINGS_LOOK_TEXT_DESC = "이 글자가 표시되는 방식의 설정을 봅니다: %s." -- the settings' names
+L.SETTINGS_LOOK_BOX_DESC = "이 상자가 표시되는 방식의 설정을 봅니다: %s." -- the settings' names
+L.SETTINGS_LOOK_GLOBAL = "'글자 모양' 설정을 따름" -- on Text Look's row; Text Style is a module's title
+L.SETTINGS_LOOK_DEFAULT = "기본값" -- on Box Look's row while nothing in it was changed
+L.SETTINGS_LOOK_CUSTOM = "사용자 지정" -- on either row once something in it was changed
 L.SETTINGS_CONFLICT_GO = "'%s' 설정으로 이동" -- an option's name
 L.PREVIEW_TITLE = "미리 보기" -- the header over it
 L.PREVIEW_DESC = "지금 설정대로 그린, 꾸며 낸 내용의 예시입니다. 실제 인터페이스는 그대로 둡니다."
@@ -301,11 +308,6 @@ L.ICONMARK_SIZE_DESC = "원래 크기의 아이콘에서 표시의 크기입니�
 L.ICONMARK_PADDING = "여백"
 L.ICONMARK_PADDING_DESC = "표시가 모서리에서 얼마나 안쪽에 놓일지 정합니다. 2로 설정하면 왼쪽 위의 표시가 "
     .. "오른쪽으로 2픽셀, 아래로 2픽셀 이동합니다."
--- Under a mark's Corner option while Upgrade Arrows has an arrow in the same corner
-L.ICONMARK_CONFLICT_ARROW = "'업그레이드 화살표'도 이 모서리에 화살표를 표시하므로 둘이 겹칩니다. 둘 중 하나의 "
-    .. "모서리를 바꾸십시오."
-L.ICONMARK_CONFLICT_DOWN = "'업그레이드 화살표'도 이 모서리에 하향 화살표를 표시하므로 둘이 겹칩니다. 둘 중 "
-    .. "하나의 모서리를 바꾸십시오."
 L.ICONMARK_SECTION_SHOW = "표시 위치" -- the header over the places a module marks items in
 L.ICONMARK_SECTION_MARK = "표시"
 L.ICONMARK_PLACE_BAGS = "가방"
@@ -331,16 +333,16 @@ L.SETTINGS_NO_MATCH = "\"%s\"에 해당하는 항목이 없습니다." -- the se
 L.SETTINGS_MORE_RESULTS = "외 %d개" -- under a search's results: how many more it found than it lists
 -- The Settings page: a tab per group, a module's head, and its parts
 L.SETTINGS_GROUP_COUNT = "켜진 모듈: %d/%d" -- in a group tab's tooltip
-L.SETTINGS_PARTS_ON = "켜짐: %d/%d" -- beside a module's title: how many of its parts are on
 L.SETTINGS_OPTION_COUNT = { "설정 %d개" } -- at the end of a part's row
 L.SETTINGS_MATCH_COUNT = { "일치 %d개" } -- on a module's bar in a search's results: how many of its parts and options were found
 L.SETTINGS_OPEN_PAGE = "페이지 열기" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "열기" -- a button beside the name of a part's own page
+L.SETTINGS_RESET_PAGE = "페이지 초기화" -- in a module's head: puts the module back to its defaults
+L.SETTINGS_RESET_PAGE_DESC = "이 모듈과 그 설정을 기본값으로 되돌립니다. 먼저 확인합니다."
 L.SETTINGS_EXAMPLES = "예시" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "모든 모듈 페이지에 그 모듈이 바꾸는 것의 미리 보기와 채팅에 남기는 말을 표시합니다."
-L.SETTINGS_TOOLS = "도구"
-L.SETTINGS_TOOLS_BLURB = "모듈마다 따로 있는 페이지를 한곳에" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "이 페이지를 열려면 먼저 켜야 합니다: %s" -- a module's name, or "Module > Part"
+L.SETTINGS_SEARCH_MODULES = { "모듈 %d개 검색" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "이 모듈의 설정을 기본값으로 되돌리시겠습니까?\n\n%s" -- the module's name
 -- The states the Settings page's search can be narrowed to
@@ -354,6 +356,10 @@ L.SETTINGS_KEY_DESC = "클릭한 다음 키나 마우스 버튼을 누르세요.
 L.SETTINGS_KEY_PRESS = "키를 누르세요..." -- on a key's button while it waits for one
 L.SETTINGS_KEY_ASK = "%s 키는 이미 \"%s\"에 지정되어 있습니다.\n\n대신 \"%s\"에 사용하시겠습니까?" -- the key, what it does now, what it would do
 L.SETTINGS_KEY_NEEDS = "%s 켜짐이 필요합니다." -- an option's name
+L.SETTINGS_KEY_OFF = "%s 꺼짐" -- a module's or part's name, in place of its keys
+L.SETTINGS_KEY_MODULE = "모듈" -- the column with each key's module
+-- [quotes: GAMEMENU_OPTIONS, SETTINGS_KEYBINDINGS_LABEL]
+L.SETTINGS_KEYS_SAME = "설정 > 단축키 설정 > Forever++의 키와 같습니다"
 -- [quotes: KEY_BINDINGS]
 L.SETTINGS_KEYS_DESC = "Forever++의 모든 키를 모듈별로 보여 주며 여기서 바로 지정할 수 있습니다. "
     .. "게임의 단축키 설정에서도 Forever++ 항목에 같은 키가 있습니다."
@@ -382,6 +388,15 @@ L.PRESETS_DEVELOPER_DESC = "기본값에 개발자가 사용하는 모듈과 옵
 L.PRESETS_OFF = "모든 모듈 끄기" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "모든 모듈이 꺼집니다. 모듈을 켜기 전까지 Forever++는 아무것도 바꾸지 않습니다."
 L.PRESETS_WELCOME = "Forever++에 오신 것을 환영합니다. 모든 모듈이 꺼져 있습니다. 권장 기본값은 자동 동작을 켜고 블리자드 UI를 변경합니다. /fpp 설정에서 모듈을 개별적으로 선택할 수도 있습니다."
+L.WELCOME_TITLE = "환영합니다" -- the welcome window's title, after the addon's name
+L.WELCOME_HEADING = "무엇을 켤지 선택하세요"
+L.WELCOME_OFF = "직접 켜기 전까지 아무것도 바뀌지 않습니다. ElvUI 같은 전체 UI 대체 애드온과 "
+    .. "함께 쓸 때 좋습니다. 시작을 누르면 설정이 열려 모듈을 하나씩 고를 수 있습니다." -- on the All Modules Off card; Start is WELCOME_START
+L.WELCOME_RECOMMENDED = "대부분의 플레이어가 원하는 모듈입니다. 일부는 상인에게서 수리하는 "
+    .. "것처럼 스스로 동작하고, 일부는 블리자드 기본 대화창, 툴팁, 유닛 프레임을 바꿉니다." -- on the Recommended Defaults card
+L.WELCOME_MORE = { "외 %d개" } -- after a card's few module names
+L.WELCOME_LATER = "설정에서 언제든지 바꿀 수 있습니다: /fpp"
+L.WELCOME_START = "시작" -- the welcome window's button
 L.PROFILES_COPY_OF = "%s 복사본" -- a profile
 L.PROFILES_FROM_DEFAULTS = "권장 기본값"
 L.PROFILES_IN_USE = "이 캐릭터가 사용 중"
@@ -397,6 +412,10 @@ L.PROFILES_DELETE = "삭제"
 L.PROFILES_DELETE_DESC = "'%s' 프로필을 삭제합니다. 이 프로필을 사용하던 캐릭터는 '기본'으로 돌아갑니다." -- profile
 L.PROFILES_DELETE_ASK = "'%s' 프로필을 삭제하시겠습니까? 이 프로필을 사용하던 캐릭터는 '기본'으로 "
     .. "돌아갑니다." -- profile
+L.PROFILES_RESET = "초기화..." -- a button
+L.PROFILES_RESET_DESC = "'%s' 프로필의 모든 모듈과 설정을 기본값이나 프리셋으로 되돌립니다. 먼저 "
+    .. "확인합니다." -- profile
+L.PROFILES_RESET_OTHER = "이 캐릭터가 사용하는 프로필만 초기화할 수 있습니다."
 L.PROFILES_CHARACTERS_HEADER = "캐릭터"
 L.PROFILES_CHARACTER_LINE = "레벨 %d %s" -- level, class
 L.PROFILES_THIS_CHARACTER = "이 캐릭터"
@@ -428,6 +447,9 @@ L.PROFILES_IMPORT_NEWER = "더 새로운 Forever++에서 만든 프로필입니�
 L.PROFILES_IMPORTED = "가져온 프로필" -- the name of an import whose own name is empty
 L.PROFILES_IMPORT_DONE = "'%s' 프로필을 가져왔습니다." -- profile
 L.PROFILES_MODULES_NOTE = "프로필: %s" -- beside the Modules page's title, with more than one
+L.PROFILES_PICK = "프로필" -- beside the dropdown at the top of the Settings window that picks this character's profile
+L.PROFILES_PICK_DESC = "이 캐릭터를 다른 프로필로 전환합니다."
+L.PROFILES_MANAGE = "프로필 관리..." -- that dropdown's last entry, which opens the Profiles page
 L.DEFAULTS_ASK_PROFILE = "'%s' 프로필의 Forever++ 설정을 기본값으로 되돌리시겠습니까? 이 프로필을 사용하는 "
     .. "모든 캐릭터도 함께 바뀝니다." -- profile
 
@@ -440,6 +462,11 @@ L.CHARACTERS_FORGET_DESC = "삭제한 캐릭터처럼 다른 캐릭터 하나를
 L.CHARACTERS_FORGET_ASK = "%s 캐릭터를 잊을까요? 모든 프로필에서 저장된 소지금, 가방, 은행 기록이 삭제됩니다. 다시 로그인하고 은행을 열면 기록이 갱신됩니다." -- character
 L.CHARACTERS_NONE = "아직 기억된 다른 캐릭터가 없습니다. 각 캐릭터로 접속하면 추가됩니다."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
+L.CHARACTERS_RULESET_PVE = "일반"
+L.CHARACTERS_RULESET_PVP = "전쟁"
+L.CHARACTERS_RULESET_RP = "롤플레이"
+L.CHARACTERS_RULESET_RPPVP = "전쟁 롤플레이"
+L.CHARACTERS_RULESET_HARDCORE = "하드코어"
 
 -- Settings: Changelog page. The notes themselves are in Changelog.lua.
 L.CHANGELOG = "변경 내역"
@@ -460,7 +487,6 @@ L.CHANGELOG_COMMANDS = "명령어"
 
 -- Settings: the About page
 L.HOME_TAGLINE = "WoW Forever의 기본 UI에 더하는 작은 기능과 변경 사항입니다."
-L.HOME_DEFAULTS = "기본 설정"
 -- The popup of the Defaults button at the top right of the Modules, Changelog, and About pages
 L.DEFAULTS_ASK = "Forever++의 모든 설정을 기본값으로 되돌리시겠습니까? 게임의 다른 설정은 그대로 "
     .. "유지됩니다."
@@ -479,7 +505,6 @@ L.LANGUAGE_DESC = "Forever++의 문구에 사용할 언어입니다. '게임 클
 L.LANGUAGE_WARNING = "게임 클라이언트와 다른 언어는 일부 화면에서 제대로 표시되지 않을 수 있습니다. 글자가 네모로 "
     .. "보일 수 있으며, Forever++에 표시되는 게임 고유 용어는 영어로 남습니다."
 L.LANGUAGE_RELOAD = "Forever++를 다음 언어로 표시하시겠습니까? %s\n변경하면 UI를 재시작합니다." -- the language's name
-L.HOME_LINKS = "링크"
 L.HOME_LINK_CURSEFORGE = "CurseForge"
 L.HOME_LINK_WAGO = "Wago"
 L.HOME_LINK_SOURCE = "소스 코드"

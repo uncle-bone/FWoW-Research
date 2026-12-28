@@ -39,15 +39,31 @@ local function read(db, name, id)
     return values
 end
 
+-- A profile's settings without the looks Store.Keep saves for whoever already plays: no merge's.
+-- A module with nothing else saved is gone too.
+local function unkept(settings)
+    local out = {}
+    for name, values in pairs(settings or {}) do
+        local kept, own = Store.KEPT[name], {}
+        for key, value in pairs(values) do
+            if not (kept and kept[key] == value) then
+                own[key] = value
+            end
+        end
+        out[name] = (not kept or next(own) ~= nil) and own or nil
+    end
+    return out
+end
+
 -- A 1.10.0 export of these settings, imported now.
 local function import(settings)
-    return ns.ProfileShare.Validate({ v = 1, name = "Old", s = settings }).settings
+    return unkept(ns.ProfileShare.Validate({ v = 1, name = "Old", s = settings }).settings)
 end
 
 -- What the profile keeps saved for a module (what the player chose), not what it reads.
 local function saved(db, name, id)
     local root = Store.Root(db, id)
-    return root.settings and root.settings[name] or nil
+    return unkept(root.settings)[name]
 end
 
 -- Every old name is gone from every table kept by module name.
@@ -347,19 +363,20 @@ end
 -- E7 (layout 18) and layout 37: Quest Details ------------------------------------------------------
 -- Layout 18 made Quest Levels a part of Forever Quest Icons (ForeverQuestIcons, then titled Quest
 -- Names), its `color` checkbox `levelColor` (the icons' `color` is a dropdown). Layout 37 opens
--- that out: Forever Quest Icons and Quest Levels (on by default) and Gray Quest Icons (never
--- released, off) become Quest Details' parts beside Best Quest Reward (on), Quest Reputation, and
--- Quest Item Sparkles (off, on in Developer's Defaults). The two `icon`s take their part's name.
+-- that out: Forever Quest Icons and Quest Levels (on by default) become Quest Details' parts beside
+-- Best Quest Reward (on), Quest Reputation, and Quest Item Sparkles (off, on in Developer's
+-- Defaults). The two `icon`s take their part's name. Quest Names' third part, Gray Quest Icons
+-- (never released, off), goes on to Talking to NPCs (layout 55).
 do
     local function names(r)
-        return { r.enabled, r.foreverIcons, r.questLevels, r.grayIcons, r.bestQuestReward, r.questReputation,
+        return { r.enabled, r.foreverIcons, r.questLevels, r.bestQuestReward, r.questReputation,
             r.questItemSparkles }
     end
     local db = file({ ForeverQuestIcons = { color = "gold", log = false, icon = "star" },
         QuestLevels = { color = true }, BestQuestReward = { corner = "TOPRIGHT" },
         QuestReputation = { enabled = true, icon = "banner", show = "description" } })
     local r = read(db, "QuestDetails")
-    same(names(r), { true, true, true, false, true, true, false }, "quest details: each part as its module was")
+    same(names(r), { true, true, true, true, true, false }, "quest details: each part as its module was")
     same({ r.color, r.log, r.foreverIcon }, { "gold", false, "star" },
         "quest details: the icons' settings, their icon under its own name")
     eq(r.levelColor, true, "quest details: Quest Levels' color is levelColor")
@@ -372,14 +389,14 @@ do
         "quest details")
 
     db = file({ ForeverQuestIcons = { enabled = false } })
-    same(names(read(db, "QuestDetails")), { true, false, true, false, true, false, false },
+    same(names(read(db, "QuestDetails")), { true, false, true, true, false, false },
         "quest details: the icons off alone")
     db = file({ QuestLevels = { enabled = false }, BestQuestReward = { enabled = false } })
-    same(names(read(db, "QuestDetails")), { true, true, false, false, false, false, false },
+    same(names(read(db, "QuestDetails")), { true, true, false, false, false, false },
         "quest details: the icons on alone")
     db = file({ ForeverQuestIcons = { enabled = false }, QuestLevels = { enabled = false, color = true },
         BestQuestReward = { enabled = false } })
-    same(names(read(db, "QuestDetails")), { false, true, true, false, true, false, false },
+    same(names(read(db, "QuestDetails")), { false, true, true, true, false, false },
         "quest details: all off is the module off, its parts as new")
     eq(read(db, "QuestDetails").levelColor, true, "quest details: keeping Quest Levels' color")
     db = file({})
@@ -388,11 +405,11 @@ do
     same(import({ ForeverQuestIcons = { enabled = false }, QuestLevels = { color = true } }).QuestDetails,
         { foreverIcons = false, levelColor = true }, "quest details: an old export imports as it was")
     db = file({}, { preset = "off", settings = { QuestLevels = { enabled = true } } })
-    same(names(read(db, "QuestDetails", "p")), { true, false, true, false, false, false, false },
+    same(names(read(db, "QuestDetails", "p")), { true, false, true, false, false, false },
         "quest details: on All Modules Off, Quest Levels alone on is Quest Levels alone")
     db = file({}, { preset = "developer", settings = { QuestItemSparkles = { enabled = false } } })
     r = read(db, "QuestDetails", "p")
-    same({ r.questReputation, r.questItemSparkles, r.grayIcons }, { true, false, false },
+    same({ r.questReputation, r.questItemSparkles }, { true, false },
         "quest details: Developer's Defaults still turns the two on, but for what the player set")
 
     -- The player's own CVar value Quest Item Sparkles kept goes along, to be put back.
@@ -406,13 +423,15 @@ do
     db = { version = 18, settings = { ForeverQuestIcons = { questLevels = false, grayIcons = true, icon = "coin" } } }
     Store.Upgrade(db, { version = 18 })
     r = read(db, "QuestDetails")
-    same(names(r), { true, true, false, true, true, false, false }, "quest details: Quest Names' parts open out")
+    same(names(r), { true, true, false, true, false, false }, "quest details: Quest Names' parts open out")
     eq(r.foreverIcon, "coin", "quest details: with its settings")
+    eq(read(db, "QuestGivers").grayIcons, true, "quest details: Gray Quest Icons on in Talking to NPCs")
     db = { version = 18, settings = { ForeverQuestIcons = { enabled = false, grayIcons = true },
         QuestReputation = { enabled = true } } }
     Store.Upgrade(db, { version = 18 })
-    same(names(read(db, "QuestDetails")), { true, false, false, false, true, true, false },
+    same(names(read(db, "QuestDetails")), { true, false, false, true, true, false },
         "quest details: Quest Names off is its parts off")
+    eq(read(db, "QuestGivers").grayIcons, false, "quest details: Gray Quest Icons with them")
 
     local to = Store.MovedModule("ForeverQuestIcons")
     eq(to.module .. "." .. to.part .. "." .. to.options.icon, "QuestDetails.foreverIcons.foreverIcon",
@@ -608,23 +627,28 @@ do
     eq(ns.modules.Trainers.perCharacter.closed, true, "trainers: Trainer Spells' closed panel is each character's")
 end
 
--- Layout 24: Enchanting ----------------------------------------------------------------------------
--- A new module: Auto Confirm (off by default) becomes its part, beside Quick Disenchant, which was
--- never released as a module.
+-- Layout 24: Auto Confirm -------------------------------------------------------------------------
+-- Auto Confirm (off by default) becomes a part of Enchanting, a module that's gone again: layout 55
+-- takes it to Item Popups, its Equipping option a part of its own.
 do
-    local function enchanting(r)
-        return { r.enabled, r.quickDisenchant, r.autoConfirm }
+    local function popups(r)
+        return { r.enabled, r.autoConfirm, r.equipBind, r.easyDelete }
     end
 
     local db = file({ AutoConfirm = { enabled = true, bind = true } })
-    local r = read(db, "Enchanting")
-    same(enchanting(r), { true, false, true }, "enchanting: Auto Confirm on is its part on")
-    same({ r.replace, r.bind }, { true, true }, "enchanting: with its settings")
-    gone(db, { "AutoConfirm" }, "enchanting")
+    local r = read(db, "ItemPopups")
+    same(popups(r), { true, true, false, false }, "auto confirm: on is its part on")
+    same({ r.replace, r.bind }, { true, true }, "auto confirm: with its settings")
+    gone(db, { "AutoConfirm", "Enchanting" }, "auto confirm")
+    same(popups(read(file({ AutoConfirm = { enabled = true, equipBind = true } }), "ItemPopups")),
+        { true, true, true, false }, "auto confirm: Equipping on is its part on")
+    same(popups(read(file({ AutoConfirm = { enabled = false, equipBind = true } }), "ItemPopups")),
+        { true, false, false, false }, "auto confirm: Equipping did nothing with Auto Confirm off")
     db = file({})
-    eq(saved(db, "Enchanting"), nil, "enchanting: nothing saved, nothing written")
-    same(import({ AutoConfirm = { enabled = true, replace = false } }).Enchanting,
-        { autoConfirm = true, replace = false }, "enchanting: an old export imports as it was")
+    eq(saved(db, "ItemPopups"), nil, "auto confirm: nothing saved, nothing written")
+    eq(saved(db, "Enchanting"), nil, "auto confirm: nothing left in the module that's gone")
+    same(import({ AutoConfirm = { enabled = true, replace = false } }).ItemPopups,
+        { autoConfirm = true, replace = false }, "auto confirm: an old export imports as it was")
 end
 
 -- Layout 25: Gathering -----------------------------------------------------------------------------
@@ -730,7 +754,9 @@ do
     db = file({ ChatHistory = { enabled = false }, ChatArrowKeys = { enabled = false } })
     same(tools(read(db, "ChatTools")), { true, true, false, false }, "chattools: Chat Copy alone")
     db = file({ ChatCopy = { enabled = false }, ChatHistory = { enabled = false }, ChatArrowKeys = { enabled = false } })
-    same(tools(read(db, "ChatTools")), { false, true, true, true }, "chattools: all off stays off")
+    r = read(db, "ChatTools")
+    same(tools(r), { true, false, false, false }, "chattools: all off stays off")
+    eq(r.chatLinkTooltips, true, "chattools: beside Chat Link Tooltips, on by default and from Chat Text (layout 55)")
     db = file({})
     eq(saved(db, "ChatTools"), nil, "chattools: nothing saved, nothing written")
     same(import({ ChatArrowKeys = { enabled = false } }).ChatTools, { arrowKeys = false },
@@ -869,7 +895,7 @@ do
     gone(db, { "MovableWindows", "AddOnsList" }, "windows: data")
 
     db = file({ AddOnsList = { enabled = false }, LocalTime = { enabled = false },
-        MacroIconSearch = { enabled = false } })
+        MacroIconSearch = { enabled = false }, ClassColors = { enabled = false } })
     eq(read(db, "Windows").enabled, false, "windows: all off is the module off")
     db = file({})
     eq(saved(db, "Windows"), nil, "windows: nothing saved, nothing written")
@@ -957,13 +983,13 @@ do
 end
 
 -- Layout 36: Bags ------------------------------------------------------------------------------------
--- Bag Slot Counter and Comprehend Scrolls (on by default), Auto Open Containers (off), and Easy
--- Delete, Delete Junk for Loot, and Auto Weapon Buff (off, on in Developer's Defaults) become Bags'
--- parts. The two `special`s and the two `chat`s take their part's name.
+-- Bag Slot Counter and Comprehend Scrolls (on by default), Auto Open Containers (off), and Auto
+-- Weapon Buff (off, on in Developer's Defaults) become Bags' parts. The two `special`s take their
+-- part's name. Easy Delete and Delete Junk for Loot (off, on in Developer's Defaults) go on to Item
+-- Popups and Loot (layout 55), Delete Junk's `chat` junkDeleteChat.
 do
     local function parts(r)
-        return { r.enabled, r.bagSlotCounter, r.autoOpen, r.easyDelete, r.junkDelete, r.autoWeaponBuff,
-            r.comprehendScrolls }
+        return { r.enabled, r.bagSlotCounter, r.autoOpen, r.autoWeaponBuff, r.comprehendScrolls }
     end
     local db = file({ BagSlotCounter = { special = false, show = "each", x = 12, scale = 130 },
         AutoOpen = { enabled = true, special = true, chat = false, freeSlots = 2 },
@@ -972,11 +998,15 @@ do
         AutoWeaponBuff = { warnNoFit = false },
         ComprehendScrolls = { enabled = false } })
     local r = read(db, "Bags")
-    same(parts(r), { true, true, true, true, true, false, false }, "bags: each part as its module was")
+    same(parts(r), { true, true, true, false, false }, "bags: each part as its module was")
     same({ r.countSpecial, r.show, r.x, r.scale }, { false, "each", 12, 130 },
         "bags: Bag Slot Counter's settings, its special under its own name")
     same({ r.openSpecial, r.autoOpenChat, r.freeSlots }, { true, "off", 2 }, "bags: Auto Open Containers'")
-    same({ r.junkDeleteChat, r.place, r.warnNoFit }, { "off", "below", false }, "bags: Delete Junk's and Auto Weapon Buff's")
+    eq(r.warnNoFit, false, "bags: Auto Weapon Buff's")
+    local loot = read(db, "Loot")
+    same({ loot.enabled, loot.fastLoot, loot.junkDelete, loot.junkDeleteChat, loot.place },
+        { true, true, true, "off", "below" }, "bags: Delete Junk for Loot in Loot, with its settings")
+    eq(read(db, "ItemPopups").easyDelete, true, "bags: and Easy Delete in Item Popups")
     same({ saved(db, "Bags").special, saved(db, "Bags").chat }, {}, "bags: no key left shared")
     gone(db, { "BagSlotCounter", "AutoOpen", "EasyDelete", "JunkDelete", "AutoWeaponBuff", "ComprehendScrolls" },
         "bags")
@@ -985,26 +1015,32 @@ do
     eq(read(db, "Bags").enabled, false, "bags: all off is the module off")
     db = file({})
     eq(saved(db, "Bags"), nil, "bags: nothing saved, nothing written")
-    same(parts(read(db, "Bags")), { true, true, false, false, false, false, true }, "bags: the defaults are the modules'")
+    same(parts(read(db, "Bags")), { true, true, false, false, true }, "bags: the defaults are the modules'")
     same(import({ AutoOpen = { enabled = true, special = true }, BagSlotCounter = { special = false } }).Bags,
         { autoOpen = true, openSpecial = true, countSpecial = false }, "bags: an old export imports as it was")
 
     db = file({}, { preset = "developer", settings = { JunkDelete = { enabled = false } } })
     r = read(db, "Bags", "p")
-    same({ r.easyDelete, r.junkDelete, r.autoWeaponBuff, r.autoOpen }, { true, false, true, false },
-        "bags: Developer's Defaults still turns the three on, but for what the player set")
+    same({ read(db, "ItemPopups", "p").easyDelete, r.autoWeaponBuff, r.autoOpen }, { true, true, false },
+        "bags: Developer's Defaults still turns the two on")
+    eq(read(db, "Loot", "p").junkDelete, false, "bags: and not Delete Junk for Loot, which the player turned off")
+    db = file({ JunkDelete = { enabled = true }, FastLoot = { enabled = false }, BagSlotCounter = { enabled = false },
+        ComprehendScrolls = { enabled = false } })
+    r = read(db, "Loot")
+    same({ r.enabled, r.fastLoot, r.lootLog, r.junkDelete }, { true, false, false, true },
+        "bags: Delete Junk for Loot on alone is Loot on with it alone")
 
     local to = Store.MovedModule("AutoOpen")
     eq(to.module .. "." .. to.options.chat, "Bags.autoOpenChat", "bags: Auto Open's Chat Messages answers its old name")
 end
 
 -- Layout 38: Chat Text -------------------------------------------------------------------------------
--- Chat Link Tooltips and Quest Links (on by default), Chat Levels and Chat Filters (off), and Short
--- Channel Names (off, on in Developer's Defaults) become Chat Text's parts, every setting under
--- the name it had.
+-- Quest Links (on by default), Chat Levels and Chat Filters (off), and Short Channel Names (off, on
+-- in Developer's Defaults) become Chat Text's parts, every setting under the name it had. Chat Link
+-- Tooltips (on by default) goes on to Chat Tools (layout 55).
 do
     local function parts(r)
-        return { r.enabled, r.chatLevels, r.shortChannelNames, r.chatLinkTooltips, r.questLinks, r.chatFilters }
+        return { r.enabled, r.chatLevels, r.shortChannelNames, r.questLinks, r.chatFilters }
     end
     local db = file({ ChatLevels = { enabled = true, lookup = false },
         ShortChannelNames = { enabled = true, style = "number" },
@@ -1012,16 +1048,21 @@ do
         QuestLinks = { levels = true },
         ChatFilters = { enabled = true, online = true, duels = false } })
     local r = read(db, "ChatText")
-    same(parts(r), { true, true, true, false, true, true }, "chat text: each part as its module was")
-    same({ r.lookup, r.style, r.position, r.levels, r.online, r.duels },
-        { false, "number", "default", true, true, false }, "chat text: every setting under its name")
+    same(parts(r), { true, true, true, true, true }, "chat text: each part as its module was")
+    same({ r.lookup, r.style, r.levels, r.online, r.duels },
+        { false, "number", true, true, false }, "chat text: every setting under its name")
+    local tools = read(db, "ChatTools")
+    same({ tools.enabled, tools.copy, tools.chatLinkTooltips, tools.position }, { true, true, false, "default" },
+        "chat text: Chat Link Tooltips in Chat Tools, with its setting")
     gone(db, { "ChatLevels", "ShortChannelNames", "ChatLinkTooltips", "QuestLinks", "ChatFilters" }, "chat text")
 
     db = file({ ChatLinkTooltips = { enabled = false }, QuestLinks = { enabled = false } })
-    same(parts(read(db, "ChatText")), { false, false, false, true, true, false },
+    same(parts(read(db, "ChatText")), { false, false, false, true, false },
         "chat text: all off is the module off, its parts as new")
+    eq(read(db, "ChatTools").chatLinkTooltips, false, "chat text: and Chat Link Tooltips off in Chat Tools")
     db = file({})
     eq(saved(db, "ChatText"), nil, "chat text: nothing saved, nothing written")
+    eq(read(db, "ChatTools").chatLinkTooltips, true, "chat text: Chat Link Tooltips on as it was")
     same(import({ ChatFilters = { enabled = true, away = true } }).ChatText,
         { chatFilters = true, away = true }, "chat text: an old export imports as it was")
 
@@ -1167,9 +1208,9 @@ do
     }) do
         local name, key, choiceKey = case[1], case[2], case[3]
         for choice, want in pairs(case[4]) do
-            local db = { version = 52, settings = { [name] = { [key] = choice } } }
+            local db = { version = 52, settings = { [name] = { enabled = true, [key] = choice } } }
             Store.Upgrade(db, { version = 52 })
-            local r = read(db, name)
+            local r = read(db, name == "Macros" and "TargetMarkers" or name) -- layout 55
             same({ r[key], r[choiceKey] }, want, "part dropdowns: " .. key .. " " .. choice)
         end
     end
@@ -1489,6 +1530,364 @@ do
     to = Store.MovedModule("DungeonNameplates")
     same({ to.part, to.options.minions }, { "dungeons", "dungeonMinions" }, "nameplates: Dungeon Nameplates")
     eq(Store.MovedModule("NameplateHighlight"), nil, "nameplates: nothing answers for Nameplate Highlight")
+end
+
+-- Layout 55: parts that moved ----------------------------------------------------------------------
+-- 2.0.0's test builds had these parts in another module (Store.MovePart). A 1.10.0 file goes through
+-- both moves, which the sections above check where the part shipped; here is a test build's file.
+-- `tested` is one: layout 54, and optionally a profile `p`, as `file` has it.
+local function tested(settings, profile, data)
+    local db = { version = 54, settings = settings or {}, data = data or {} }
+    if profile then
+        db.profiles = { p = { name = "P", preset = profile.preset, settings = profile.settings or {}, data = {} } }
+    end
+    Store.Upgrade(db, { version = 54 })
+    return db
+end
+
+-- Gray Quest Icons, from Quest Details to Talking to NPCs: a part off by default.
+do
+    local function talking(db, id)
+        local r = read(db, "QuestGivers", id)
+        return { r.enabled, r.autoQuest, r.autoGossip, r.grayIcons }
+    end
+    local db = tested({ QuestDetails = { grayIcons = true, levelColor = true } })
+    same(talking(db), { true, false, false, true }, "gray quest icons: on stays on")
+    same(saved(db, "QuestDetails"), { levelColor = true }, "gray quest icons: Quest Details keeps its own")
+    db = tested({ QuestDetails = { grayIcons = true }, QuestGivers = { enabled = false, autoQuest = true } })
+    same(talking(db), { true, false, false, true },
+        "gray quest icons: it turns its module on, and not the parts that did nothing in it")
+    db = tested({ QuestDetails = { enabled = false, grayIcons = true }, QuestGivers = { autoQuest = true } })
+    same(talking(db), { true, true, false, false }, "gray quest icons: off with Quest Details stays off")
+    db = tested({ QuestDetails = { enabled = false, grayIcons = true }, QuestGivers = { enabled = false } })
+    same(talking(db), { false, false, false, true }, "gray quest icons: with both off it keeps its choice")
+    db = tested({})
+    same({ saved(db, "QuestDetails"), saved(db, "QuestGivers") }, {}, "gray quest icons: nothing saved, nothing written")
+    db = tested({}, { preset = "off", settings = { QuestDetails = { enabled = true, grayIcons = true } } })
+    same(talking(db, "p"), { true, false, false, true }, "gray quest icons: on All Modules Off, it alone")
+end
+
+-- Delete Junk for Loot, from Bags to Loot.
+do
+    local db = tested({ Bags = { junkDelete = true, junkDeleteChat = "game", freeSlots = 2 } })
+    local r = read(db, "Loot")
+    same({ r.enabled, r.fastLoot, r.junkDelete, r.junkDeleteChat }, { true, true, true, "game" },
+        "delete junk: on stays on, with its settings")
+    same(saved(db, "Bags"), { freeSlots = 2 }, "delete junk: Bags keeps its own")
+    db = tested({}, { preset = "developer" })
+    eq(read(db, "Loot", "p").junkDelete, true, "delete junk: on where a preset has it on")
+    same(db.profiles.p.settings.Loot or {}, {}, "delete junk: with nothing written")
+    db = tested({ Bags = { junkDelete = true } }, nil,
+        { MinimapButton = { quickToggles = { ["Bags:junkDelete"] = "loot" } } })
+    same(db.data.MinimapButton.quickToggles, { ["Loot:junkDelete"] = "loot" }, "delete junk: its quick toggle goes along")
+end
+
+-- Easy Delete from Bags, and Auto Confirm from the Enchanting module that's gone, to Item Popups;
+-- Quick Disenchant from there to Bags.
+do
+    local function popups(db, id)
+        local r = read(db, "ItemPopups", id)
+        return { r.enabled, r.easyDelete, r.autoConfirm, r.equipBind }
+    end
+    local db = tested({ Bags = { easyDelete = true, freeSlots = 2 },
+        Enchanting = { autoConfirm = true, equipBind = true, bind = true, quickDisenchant = true, quality = "purple" } })
+    same(popups(db), { true, true, true, true }, "item popups: on stays on")
+    eq(read(db, "ItemPopups").bind, true, "item popups: with Auto Confirm's settings")
+    same(saved(db, "Bags"), { freeSlots = 2, quickDisenchant = true, disenchantQuality = "purple" },
+        "item popups: Quick Disenchant and its quality in Bags, which keeps its own")
+    gone(db, { "Enchanting" }, "item popups")
+    db = tested({ Enchanting = { enabled = false, autoConfirm = true, quickDisenchant = true } })
+    same(popups(db), { true, false, false, false }, "item popups: off with Enchanting off")
+    eq(read(db, "Bags").quickDisenchant, false, "item popups: Quick Disenchant too")
+    db = tested({ Bags = { enabled = false, easyDelete = true }, Enchanting = { quickDisenchant = true } })
+    same(popups(db), { true, false, false, false }, "item popups: Easy Delete off with Bags off")
+    local bags = read(db, "Bags")
+    same({ bags.enabled, bags.quickDisenchant, bags.bagSlotCounter, bags.comprehendScrolls },
+        { true, true, false, false }, "item popups: Quick Disenchant turns Bags on for itself alone")
+    db = tested({ Enchanting = { enabled = true, autoConfirm = true } }, { preset = "off" })
+    same(popups(db, "p"), { false, false, false, false }, "item popups: the other profile's stay off")
+end
+
+-- Pick Locks on Right Click, an option of Auto Open Containers' in 1.10.0, is a part of Bags beside it.
+do
+    local function picks(db)
+        local r = read(db, "Bags")
+        return { r.autoOpen, r.pickLocks }
+    end
+    same(picks(tested({ Bags = { autoOpen = true, pickLocks = true } })), { true, true }, "pick locks: on stays on")
+    same(picks(tested({ Bags = { autoOpen = false, pickLocks = true } })), { false, false },
+        "pick locks: it did nothing with Auto Open Containers off")
+    same(picks(file({ AutoOpen = { enabled = true, pickLocks = true } })), { true, true }, "pick locks: 1.10.0's on")
+    same(picks(file({ AutoOpen = { pickLocks = true } })), { false, false }, "pick locks: 1.10.0's, with it off")
+end
+
+-- Chat Link Tooltips, on by default, from Chat Text to Chat Tools, and Web Links the other way.
+do
+    local function chat(db, id)
+        local text, tools = read(db, "ChatText", id), read(db, "ChatTools", id)
+        return { text.enabled, text.questLinks, text.webLinks, tools.enabled, tools.copy, tools.chatLinkTooltips }
+    end
+    same(chat(tested({})), { true, true, false, true, true, true }, "chat links: as new")
+    local db = tested({ ChatText = { position = "default" }, ChatTools = { webLinks = true } })
+    same(chat(db), { true, true, true, true, true, true }, "chat links: on stays on")
+    eq(read(db, "ChatTools").position, "default", "chat links: with its setting")
+    same(chat(tested({ ChatText = { enabled = false }, ChatTools = { webLinks = true } })),
+        { true, false, true, true, true, false }, "chat links: Web Links turns Chat Text on for itself alone")
+    same(chat(tested({ ChatTools = { enabled = false, webLinks = true } })),
+        { true, true, false, true, false, true }, "chat links: Chat Link Tooltips turns Chat Tools on for itself alone")
+    same(chat(tested({ ChatText = { enabled = false }, ChatTools = { enabled = false } })),
+        { false, true, false, false, true, true }, "chat links: with both off they keep their choices")
+    same(chat(tested({}, { preset = "off" }), "p"), { false, true, false, false, true, true },
+        "chat links: All Modules Off stays off")
+end
+
+-- Macros, one module with parts, comes apart: Smart Buff (on by default in it) is a module, Health
+-- and Mana (off) is what's left of it, and Focus and Mark (off) is Target Markers'. Developer's
+-- Defaults had Macros on, for Smart Buff.
+do
+    local function apart(db, id)
+        local buff, macros, markers = read(db, "SmartBuff", id), read(db, "Macros", id), read(db, "TargetMarkers", id)
+        return { buff.enabled, macros.enabled, markers.enabled, markers.ring, markers.focusMark }
+    end
+    for label, make in pairs({ ["1.10.0"] = file, tested = tested }) do
+        local function named(what)
+            return "macros, " .. label .. ": " .. what
+        end
+        local db = make({ Macros = { enabled = true, restore = true, restoreMana = false, smartBuffGroup = true } })
+        same(apart(db), { true, true, false, true, false }, named("both on stay on"))
+        same(saved(db, "Macros"), { enabled = true, restoreMana = false }, named("Health and Mana keeps its settings"))
+        same(saved(db, "SmartBuff"), { enabled = true, smartBuffGroup = true }, named("Smart Buff takes its own"))
+        db = make({ Macros = { enabled = true } })
+        same(apart(db), { true, false, false, true, false }, named("Smart Buff alone stays alone"))
+        db = make({ Macros = { enabled = true, smartBuff = false, restore = true } })
+        same(apart(db), { false, true, false, true, false }, named("and Health and Mana alone"))
+        db = make({ Macros = { restore = true, smartBuffKey = false } })
+        same(apart(db), { false, false, false, true, false }, named("off stays off"))
+        eq(read(db, "SmartBuff").smartBuffKey, false, named("with its settings"))
+        same({ saved(db, "Macros") }, { {} }, named("and nothing left behind"))
+        db = make({}, { preset = "developer" })
+        same(apart(db, "p"), { true, false, true, true, false }, named("Developer's Defaults has Smart Buff on"))
+        same({ saved(db, "Macros", "p"), saved(db, "SmartBuff", "p"), saved(db, "TargetMarkers", "p") }, { {}, {}, {} },
+            named("with nothing written"))
+        db = make({}, { preset = "developer", settings = { Macros = { enabled = false } } })
+        eq(apart(db, "p")[1], false, named("but not where the player turned it off"))
+        db = make({}, { preset = "off", settings = { Macros = { enabled = true } } })
+        same(apart(db, "p"), { true, false, false, true, false }, named("on All Modules Off, Smart Buff alone"))
+    end
+    local db = tested({ Macros = { enabled = true, smartBuff = false, focusMark = true, focusMarker = "3" } })
+    same(apart(db), { false, false, true, false, true }, "macros: Focus and Mark turns Target Markers on for itself alone")
+    eq(read(db, "TargetMarkers").focusMarker, "3", "macros: with its marker")
+    db = tested({ Macros = { enabled = true, focusMark = true }, TargetMarkers = { enabled = true, scale = 120 } })
+    same(apart(db), { true, false, true, true, true }, "macros: beside a ring that was on")
+    db = tested({ Macros = { focusMark = true }, TargetMarkers = { enabled = true } })
+    same(apart(db), { false, false, true, true, false }, "macros: off with Macros off")
+
+    -- What's kept: the account's record of the macros we wrote, the Reminder Button's place, a
+    -- character's pet, and quick toggles.
+    db = tested({ Macros = { enabled = true } }, nil, {
+        Macros = { managed = { ["Buff - F++"] = "text" }, left = {}, smartBuffX = 5, smartBuffScale = 120 },
+        MinimapButton = { quickToggles = { Macros = "other", ["Macros:restore"] = "loot" } },
+    })
+    same(db.macros, { managed = { ["Buff - F++"] = "text" } }, "macros: the record of what we wrote")
+    same(db.data.SmartBuff, { smartBuffX = 5, smartBuffScale = 120 }, "macros: the button's place and size")
+    eq(db.data.Macros, nil, "macros: nothing left under the old name")
+    same(db.data.MinimapButton.quickToggles, { SmartBuff = "other", Macros = "loot" }, "macros: the quick toggles")
+    local char = { version = 54, data = { Macros = { smartBuffPetState = { spell = 688 } } } }
+    Store.Upgrade({ version = 55 }, char)
+    same(char.data, { SmartBuff = { smartBuffPetState = { spell = 688 } } }, "macros: the character's pet")
+end
+
+-- Talent Planner is a part of its own module, titled Talents now, and Talent Gear Sets comes to it
+-- from Small Helpers.
+do
+    local function talents(db, id)
+        local r = read(db, "TalentPlanner", id)
+        return { r.enabled, r.planner, r.talentGear }
+    end
+    for label, make in pairs({ ["1.10.0"] = file, tested = tested }) do
+        same(talents(make({})), { true, true, false }, "talents, " .. label .. ": as new")
+        local db = make({ TalentPlanner = { enabled = true, glow = false, reminder = true } })
+        same(talents(db), { true, true, false }, "talents, " .. label .. ": on stays on")
+        same(saved(db, "TalentPlanner"), { enabled = true, glow = false, reminder = true },
+            "talents, " .. label .. ": with its settings")
+        same(talents(make({ TalentPlanner = { enabled = false } })), { false, true, false },
+            "talents, " .. label .. ": off stays off")
+        same(talents(make({}, { preset = "off" }), "p"), { false, true, false },
+            "talents, " .. label .. ": All Modules Off stays off")
+    end
+    local db = tested({ SmallHelpers = { talentGear = true, talentGearChat = "off" } })
+    same(talents(db), { true, true, true }, "talents: Talent Gear Sets stays on")
+    eq(read(db, "TalentPlanner").talentGearChat, "off", "talents: with its setting")
+    eq(saved(db, "SmallHelpers"), nil, "talents: and nothing left in Small Helpers")
+    db = tested({ SmallHelpers = { talentGear = true }, TalentPlanner = { enabled = false } })
+    same(talents(db), { true, false, true }, "talents: it turns the module on without the planner")
+    same(talents(tested({ SmallHelpers = { enabled = false, talentGear = true } })), { true, true, false },
+        "talents: off with Small Helpers off")
+    local char = { version = 54, data = { SmallHelpers = { talentGearSets = { 0, 3 }, last = 7 },
+        TalentPlanner = { builds = { {} } } } }
+    Store.Upgrade({ version = 55 }, char)
+    same(char.data, { SmallHelpers = { last = 7 }, TalentPlanner = { builds = { {} }, talentGearSets = { 0, 3 } } },
+        "talents: a character's sets go along, and the companion stays")
+end
+
+-- Buff Timers is a part of its own module, titled Buffs and Debuffs now, and its Sort Buffs dropdown a
+-- checkbox part with the side under it.
+do
+    local function buffs(db, id)
+        local r = read(db, "BuffTimers", id)
+        return { r.enabled, r.timers, r.sort, r.sortSide, r.hideTracking }
+    end
+    for label, make in pairs({ ["1.10.0"] = file, tested = tested }) do
+        same(buffs(make({})), { true, true, false, "left", false }, "buffs, " .. label .. ": as new")
+        local db = make({ BuffTimers = { enabled = true, limit = "all", sort = "right", hideTracking = true } })
+        same(buffs(db), { true, true, true, "right", true }, "buffs, " .. label .. ": each option its part")
+        eq(read(db, "BuffTimers").limit, "all", "buffs, " .. label .. ": the clocks' own setting stays")
+        same(buffs(make({ BuffTimers = { sort = "left" } })), { true, true, true, "left", false },
+            "buffs, " .. label .. ": sorted to the left")
+        same(buffs(make({ BuffTimers = { sort = "off" } })), { true, true, false, "left", false },
+            "buffs, " .. label .. ": Off is off")
+        same(buffs(make({ BuffTimers = { enabled = false, sort = "right" } })), { false, true, true, "right", false },
+            "buffs, " .. label .. ": off stays off, with its choice kept")
+        same(buffs(make({}, { preset = "developer" }), "p"), { true, true, false, "left", true },
+            "buffs, " .. label .. ": Developer's Defaults hides tracking")
+    end
+    same(import({ BuffTimers = { sort = "right" } }).BuffTimers, { sort = true, sortSide = "right" },
+        "buffs: an import's too")
+end
+
+-- Friends and Who List Colors, an option of Class Colors before it was a part of Windows.
+do
+    local function names(db, id)
+        local w, u = read(db, "Windows", id), read(db, "UnitFrames", id)
+        return { w.enabled, w.socialNames, w.offlineFriends, u.enabled, u.classColors }
+    end
+    for label, make in pairs({
+        ["1.10.0"] = function(colors, ...)
+            return file({ ClassColors = colors }, ...)
+        end,
+        tested = function(colors, ...)
+            local settings = colors and { UnitFrames = { classColors = colors.enabled,
+                socialNames = colors.socialNames, offlineFriends = colors.offlineFriends } } or {}
+            return tested(settings, ...)
+        end,
+    }) do
+        same(names(make(nil)), { true, true, true, true, true }, "social names, " .. label .. ": as new")
+        same(names(make({ socialNames = false })), { true, false, true, true, true },
+            "social names, " .. label .. ": off stays off")
+        same(names(make({ offlineFriends = false })), { true, true, false, true, true },
+            "social names, " .. label .. ": with its option")
+        same({ read(make({ enabled = false }), "Windows").socialNames }, { false },
+            "social names, " .. label .. ": off with Class Colors off")
+    end
+    local db = tested({ Windows = { enabled = false } })
+    same(names(db), { true, true, true, true, true }, "social names: Windows turns on for it")
+    local r = read(db, "Windows")
+    same({ r.movableWindows, r.addonsList, r.localCalendar, r.macroIconSearch }, { false, false, false, false },
+        "social names: and for it alone")
+    same(names(tested({ UnitFrames = { enabled = false } })), { true, false, true, false, true },
+        "social names: off with Unit Frames off")
+end
+
+-- Recipe List, Crafting Costs' options before it was a part.
+for label, make in pairs({ ["1.10.0"] = file, tested = tested }) do
+    local function parts(settings, ...)
+        local p = read(make({ Professions = settings }, ...), "Professions")
+        return { p.enabled, p.crafting, p.recipeList, p.craftingSort, p.craftingFlat }
+    end
+    same(parts(nil), { true, true, true, "off", false }, "recipe list, " .. label .. ": as new")
+    same(parts({ craftingSort = "profit", craftingFlat = true }), { true, true, true, "profit", true },
+        "recipe list, " .. label .. ": its sort stays")
+    same(parts({ crafting = false, craftingSort = "cost" }), { true, false, false, "cost", false },
+        "recipe list, " .. label .. ": off with Crafting Costs off")
+end
+
+-- Solid Bars, an option of each bar's text before it was a part, and Watch Faction You Gain With.
+for label, make in pairs({
+    ["1.10.0"] = function(xp, rep, ...)
+        return file({ XPBarText = xp, RepBarText = rep }, ...)
+    end,
+    tested = function(xp, rep, ...)
+        xp, rep = xp or {}, rep or {}
+        return tested({ XPRepBars = { xpText = xp.enabled, xpSolid = xp.solid, repText = rep.enabled,
+            repSolid = rep.solid, autoWatch = rep.autoWatch } }, ...)
+    end,
+}) do
+    local function solid(...)
+        local r = read(make(...), "XPRepBars")
+        return { r.solidBars, r.xpSolid, r.repSolid }
+    end
+    same(solid(), { false, true, true }, "solid bars, " .. label .. ": off, with both ticked for later")
+    same(solid({ solid = true }, { solid = true }), { true, true, true }, "solid bars, " .. label .. ": both")
+    same(solid({ solid = true }), { true, true, false }, "solid bars, " .. label .. ": the experience bar's alone")
+    same(solid(nil, { solid = true }), { true, false, true }, "solid bars, " .. label .. ": the reputation bar's alone")
+    same(solid({ solid = true, enabled = false }), { false, true, true },
+        "solid bars, " .. label .. ": off where its text was off, as it was")
+    local function watch(rep)
+        local r = read(make(nil, rep), "XPRepBars")
+        return { r.repText, r.autoWatch }
+    end
+    same(watch({ autoWatch = true }), { true, true }, "watch faction, " .. label .. ": on stays on")
+    same(watch({ autoWatch = true, enabled = false }), { false, false },
+        "watch faction, " .. label .. ": off where the text was off")
+end
+do
+    local db = file({}, { preset = "developer", settings = {} })
+    local r = read(db, "XPRepBars", "p")
+    same({ r.solidBars, r.xpSolid, r.repSolid }, { true, true, true }, "solid bars: both for Developer's Defaults")
+    eq(saved(db, "XPRepBars"), nil, "solid bars: nothing saved, nothing written")
+    db = tested({}, { preset = "developer", settings = { XPRepBars = { repSolid = false } } })
+    r = read(db, "XPRepBars", "p")
+    same({ r.solidBars, r.xpSolid, r.repSolid }, { true, true, false }, "solid bars: but for one it turned off")
+end
+
+-- Damage Estimates, a module of its own in the test builds, in Tooltips.
+do
+    local KEYS = { "damageEstimates", "damagePlace", "damageTicks", "damageColors", "damageLearn" }
+    local PARTS = { "enabled", "unitTooltips", "healthBar", "questObjectives", "iconsBorder", "position", "hide" }
+    local function pick(r, keys)
+        local list = {}
+        for i, key in ipairs(keys) do
+            list[i] = r[key]
+        end
+        return list
+    end
+    local ON = { true, true, true, true, true, true, true }
+    for label, make in pairs({ ["1.10.0"] = file, tested = tested }) do
+        local db = make({ Tooltips = { hideInCombat = true, border = "off", scale = 120 } })
+        local r = read(db, "Tooltips")
+        same(pick(r, PARTS), ON, "tooltips, " .. label .. ": every part that was there is on")
+        same({ r.hideInCombat, r.border, r.scale }, { true, "off", 120 }, "tooltips, " .. label .. ": its settings stay")
+        same(pick(r, KEYS), { false, "line", false, false, false }, "tooltips, " .. label .. ": Damage Estimates off")
+        eq(read(make({ Tooltips = { enabled = false } }), "Tooltips").enabled, false,
+            "tooltips, " .. label .. ": off stays off")
+    end
+    eq(saved(tested({}), "Tooltips"), nil, "damage estimates: nothing saved, nothing written")
+    local function set() -- a new table each time: a move empties the one it's given
+        return { enabled = true, place = "after", ticks = true, schoolColors = true, learn = true }
+    end
+    local db = tested({ DamageEstimates = set() })
+    local r = read(db, "Tooltips")
+    same(pick(r, KEYS), { true, "after", true, true, true }, "damage estimates: on with every setting")
+    same(pick(r, PARTS), ON, "damage estimates: beside the rest of Tooltips")
+    gone(db, { "DamageEstimates" }, "damage estimates")
+    r = read(tested({ DamageEstimates = set(), Tooltips = { enabled = false } }), "Tooltips")
+    same(pick(r, KEYS), { true, "after", true, true, true }, "damage estimates: turns Tooltips on")
+    same(pick(r, PARTS), { true, false, false, false, false, false, false }, "damage estimates: for itself alone")
+    r = read(tested({ DamageEstimates = { place = "replace", learn = true } }), "Tooltips")
+    same(pick(r, KEYS), { false, "replace", false, false, true }, "damage estimates: off keeps its settings")
+    r = read(tested({}, { preset = "developer", settings = { DamageEstimates = set() } }), "Tooltips", "p")
+    same(pick(r, KEYS), { true, "after", true, true, true }, "damage estimates: in a profile on a preset")
+    same({ r.sideIcon, r.hideClickHint }, { true, true }, "damage estimates: with the preset's own tooltips")
+end
+
+-- Hide Macro Names, an option of Keybind Text's before it was a part (Store.MovePart's `under`).
+do
+    local db = tested({ ActionBars = { keybindText = true, hideMacroNames = true } })
+    eq(read(db, "ActionBars").hideMacroNames, true, "hide macro names: on with Keybind Text stays on")
+    db = tested({ ActionBars = { hideMacroNames = true } })
+    eq(read(db, "ActionBars").hideMacroNames, false, "hide macro names: off with Keybind Text off, as it was")
+    db = tested({}, { preset = "developer", settings = { ActionBars = { hideMacroNames = true } } })
+    eq(read(db, "ActionBars", "p").hideMacroNames, true, "hide macro names: on where a preset had Keybind Text on")
 end
 
 -- Old names ---------------------------------------------------------------------------------------

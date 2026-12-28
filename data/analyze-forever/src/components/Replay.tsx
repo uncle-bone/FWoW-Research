@@ -1,5 +1,7 @@
 import { findCallouts } from '../analysis/callouts';
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { findCooldowns } from '../analysis/cooldowns';
+import { findOpportunities, totemsToLoad, type TotemCast } from '../analysis/opportunities';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { CLASS_COLORS, damageSources, fmtNum, fmtTime } from '../analysis/overview';
 import {
   canReplay, distance, estimatedFootprint, fightDuration, mapBounds, matchingCast,
@@ -10,8 +12,8 @@ import type { Bounds, CameraCommand, CameraSync } from '../replay/scene';
 import { followBounds } from '../replay/follow';
 import { abilityArt, guideURL, roomFor, type RoomInfo } from '../replay/wowf';
 import type { Fight, FightData, Report } from '../types';
-import { buildAddFocus, focusAt, type AddFocus, type Roles } from '../analysis/adds';
-import { iconUrl, loadPreparation } from '../wcl/api';
+import { buildAddFocus, focusAt, waveOutcome, type AddFocus, type Roles } from '../analysis/adds';
+import { iconUrl, loadCasts, loadPreparation } from '../wcl/api';
 import { WaveDamage, waveName, waveSpan } from './AddPanel';
 import { ReplayStage } from './ReplayStage';
 import { InfoCard } from './InfoCard';
@@ -40,6 +42,21 @@ function MechanicIcon({ id, report, fight }: { id: number; report: Report; fight
     ? <img className="mechanic-icon" src={src} alt="" onError={() => setFailed(value => value + 1)} />
     : <span className="mechanic-dot" style={{ background:mechanicColor(id) }} aria-hidden="true" />;
 }
+
+/** Four corners, pointing out to enter full screen and in to leave it. */
+function FullScreenIcon({ on }: { on: boolean }) {
+  return <svg viewBox="0 0 16 16" aria-hidden="true">
+    <path d={on ? 'M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4' : 'M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4'} />
+  </svg>;
+}
+
+/** A panel on the right, filled while it is open. */
+function SidePanelIcon({ open }: { open: boolean }) {
+  return <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v10H2zM10 3v10" />{open && <path d="M10 3h4v10h-4z" fill="currentColor" />}</svg>;
+}
+
+/** After a mouse click, Space should play and pause again instead of pressing the clicked button. */
+const releaseFocus = (event: MouseEvent<HTMLElement>) => { if (event.detail) event.currentTarget.blur(); };
 
 /** The whole room, widened to take in everywhere the raid went. */
 function roomView(room: RoomInfo, raid: Bounds): Bounds {
@@ -224,6 +241,23 @@ function useComparison(report: Report, fight: Fight | undefined): Async<FightDat
   return {status:'loading'} as const;
 }
 
+/** Full screen for one element. The state comes from the browser, which also leaves by itself (Esc, F11, switching apps). */
+function useFullScreen<T extends HTMLElement>() {
+  const element = useRef<T>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const read = () => setOn(document.fullscreenElement != null && document.fullscreenElement === element.current);
+    document.addEventListener('fullscreenchange', read);
+    return () => document.removeEventListener('fullscreenchange', read);
+  }, []);
+  const toggle = () => {
+    // A refused request changes nothing, and the button keeps showing the real state.
+    const change = document.fullscreenElement ? document.exitFullscreen() : element.current?.requestFullscreen();
+    change?.catch(() => {});
+  };
+  return { element, on, toggle };
+}
+
 /** Adds and who is on them. Waits for the players' roles, which decide who counts. */
 function useAddFocus(report: Report, data: FightData | null): AddFocus | undefined {
   const [loaded, setLoaded] = useState<{ data: FightData; roles: Roles | null } | null>(null);
@@ -242,8 +276,33 @@ function useAddFocus(report: Report, data: FightData | null): AddFocus | undefin
   }, [report, data, loaded]);
 }
 
-/** Off until someone turns it on, because it names players. */
-const CALLOUTS_KEY = 'af.callouts';
+/** Mistakes and opportunities are off until someone turns them on, because they name players for what went wrong. */
+const CALLOUT_KINDS = { mistakes: ['af.callouts','off'], opportunities: ['af.callouts.opportunities','off'], cooldowns: ['af.callouts.cooldowns','on'] } as const;
+type CalloutKind = keyof typeof CALLOUT_KINDS;
+const savedCallouts = () => Object.fromEntries(Object.entries(CALLOUT_KINDS).map(([kind,[key,first]]) => [kind,(localStorage.getItem(key) ?? first) === 'on'])) as Record<CalloutKind,boolean>;
+
+/** A pull's callouts of every kind. */
+function useCallouts(report: Report, data: FightData | null, version: string) {
+  const [before,setBefore] = useState<{ data: FightData; casts: TotemCast[] } | null>(null);
+  useEffect(() => {
+    if (!data) return;
+    const totems = totemsToLoad(report,data,version);
+    if (!totems.length) return;
+    let live = true;
+    // Without them, a shaman who may have put Tremor down before the pull is left out.
+    loadCasts(report.code,totems,Math.max(...report.fights.map(fight => fight.endTime))).then(
+      casts => live && setBefore({ data, casts:casts.filter(e => e.timestamp < data.fight.startTime)
+        .map(e => ({ t:e.timestamp-data.fight.startTime, sourceID:e.sourceID, abilityID:e.abilityGameID })) }),
+      () => {},
+    );
+    return () => { live = false; };
+  },[report,data,version]);
+  return useMemo(() => data ? {
+    mistakes: findCallouts(report,data,version),
+    opportunities: findOpportunities(report,data,version,before?.data === data ? before.casts : undefined)?.map(callout => ({ ...callout, missed:true })),
+    cooldowns: findCooldowns(report,data),
+  } : undefined,[report,data,version,before]);
+}
 
 export function Replay({ report, data }: { report: Report; data: FightData }) {
   const primary = useMemo(() => prepareReplay(report,data),[report,data]);
@@ -256,14 +315,14 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
   const duration = fightDuration(data);
   const [t,setT] = useState(0);
   const [playing,setPlaying] = useState(false);
-  const [speed,setSpeed] = useState(4);
+  const [speed,setSpeed] = useState(2);
   const [compareID,setCompareID] = useState<number | null>(null);
   const [anchorIndex,setAnchorIndex] = useState<number | null>(null);
   const [manualIndex,setManualIndex] = useState<number | null>(null);
   const [names,setNames] = useState(false);
   const [trails,setTrails] = useState(true);
   const [showAdds,setShowAdds] = useState(true);
-  const [showCallouts,setShowCallouts] = useState(() => localStorage.getItem(CALLOUTS_KEY) === 'on');
+  const [calling,setCalling] = useState(savedCallouts);
   // The camera glides after the raid and its mechanics until the user moves it.
   const [follow,setFollow] = useState(true);
   const [command,setCommand] = useState<{id:number;action:CameraCommand;focus:Bounds}>();
@@ -277,9 +336,9 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
   const roles = useRoles(report,data);
   const adds = useAddFocus(report,data);
   const version = useContext(GameVersionContext);
-  const callouts = useMemo(() => findCallouts(report,data,version),[report,data,version]);
+  const callouts = useCallouts(report,data,version);
   const addsB = useAddFocus(report,secondary ? secondaryData : null);
-  const calloutsB = useMemo(() => secondaryData ? findCallouts(report,secondaryData,version) : undefined,[report,secondaryData,version]);
+  const calloutsB = useCallouts(report,secondaryData,version);
   const bounds = useMemo(() => mapBounds(secondary ? [primary,secondary] : [primary]),[primary,secondary]);
   const openingBounds = useMemo(() => raidBounds(secondary ? [{replay:primary,time:0},{replay:secondary,time:0}] : [{replay:primary,time:0}]),[primary,secondary]);
   const selected = anchorIndex == null ? undefined : primary.casts[anchorIndex];
@@ -300,6 +359,9 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
   const activeB = secondary && timeB != null ? secondary.casts[lastStep(secondary.casts,timeB)] : undefined;
   const currentButton = useRef<HTMLButtonElement>(null);
   const [damageOpen,setDamageOpen] = useState(false);
+  const fullScreen = useFullScreen<HTMLDivElement>();
+  // Only full screen can hide the side panel; on the page it always shows.
+  const [sideOpen,setSideOpen] = useState(true);
 
   function seek(time: number) { setT(Math.min(duration,Math.max(0,time))); }
   function jump(index: number) {
@@ -380,7 +442,7 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
     const item = button.getBoundingClientRect();
     const viewport = list.getBoundingClientRect();
     if (item.top < viewport.top || item.bottom > viewport.bottom) list.scrollTop += item.top - viewport.top - 8;
-  },[currentIndex,playing,card]);
+  },[currentIndex,playing,card,sideOpen,fullScreen.on]);
 
   if (!ready) return (
     <div className="card">
@@ -402,6 +464,19 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
   // About five seconds of reading at the chosen speed.
   const linger = Math.max(8000,5000*speed);
   const showB = Boolean(secondary);
+  const lines = (found: typeof callouts) => {
+    const list = [...(calling.mistakes && found?.mistakes || []),...(calling.opportunities && found?.opportunities || [])];
+    return list.length ? list.sort((a,b) => a.t-b.t) : undefined;
+  };
+  // About two seconds to rise off the pack at the chosen speed.
+  const cooldowns = (found: typeof callouts) => calling.cooldowns && found ? { all:found.cooldowns, rise:2000*speed } : undefined;
+  const calloutOption = (kind: CalloutKind, text: string, title: string) => callouts?.[kind] && (
+    <label title={title}><input type="checkbox" checked={calling[kind]} onChange={event=>{
+      const on = event.target.checked;
+      setCalling(kinds => ({ ...kinds,[kind]:on }));
+      localStorage.setItem(CALLOUT_KINDS[kind][0],on ? 'on' : 'off');
+    }} /> {text}</label>
+  );
   const previous = lastStep(primary.casts,t-350);
   const next = primary.casts.findIndex(step=>step.start>t);
   const percent = duration > 0 ? 100*t/duration : 0;
@@ -457,7 +532,11 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
           <label><input type="checkbox" checked={names} onChange={event=>setNames(event.target.checked)} /> Names</label>
           <label><input type="checkbox" checked={trails} onChange={event=>setTrails(event.target.checked)} /> Trails</label>
           {adds && <label title="Lines from damage dealers to the add they are on, and damage per player when it dies"><input type="checkbox" checked={showAdds} onChange={event=>setShowAdds(event.target.checked)} /> Add focus</label>}
-          {callouts && <label title="Calls out failed mechanics as the replay plays, from this boss's own list of major mistakes"><input type="checkbox" checked={showCallouts} onChange={event=>{ setShowCallouts(event.target.checked); localStorage.setItem(CALLOUTS_KEY,event.target.checked ? 'on' : 'off'); }} /> Call out mistakes</label>}
+          <fieldset className="callout-options"><legend>Call out</legend>
+            {calloutOption('mistakes','Mistakes',"Failed mechanics as the replay plays, from this boss's own list of major mistakes")}
+            {calloutOption('opportunities','Opportunities','Fears with no Tremor Totem down, and debuffs left on for more than 1.5 seconds while someone could dispel them')}
+            {calloutOption('cooldowns','Cooldowns','Major cooldowns of 3 minutes or more: the icon rises off the pack when used, and stays on it while the effect lasts')}
+          </fieldset>
           <button type="button" className="ghost" onClick={()=>moveCamera("raid")}>Fit raid</button>
           <button type="button" className="ghost" onClick={()=>moveCamera("top")}>Top down</button>
           <button type="button" className="ghost" onClick={()=>moveCamera("full")}>{room ? "Whole room" : "Full pull"}</button>
@@ -472,14 +551,14 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
         {matchAvailable && <span className="muted sync-offset">{elapsed} from cast</span>}
         {selected && !matchAvailable && <span className="muted">Choose a sync point to align this mechanic.</span>}
       </div>}
-      <div className="replay-layout">
+      <div className={'replay-layout' + (sideOpen ? '' : ' side-closed')} ref={fullScreen.element}>
         <div className={'replay-maps' + (showB ? ' comparing' : '')}>
           <ReplayStage replay={primary} report={report} chillhowl={chillhowl} sync={camera} pull={primaryPull}
-            frame={{time:t,bounds,focus,follow,mechanic:active,names,trails,links}} step={active} command={command}
-            adds={showAdds ? adds : undefined} callouts={showCallouts ? callouts : undefined} linger={linger} onFollow={setFollow} />
+            frame={{time:t,bounds,focus,follow,mechanic:active,names,trails,links,cooldowns:cooldowns(callouts)}} step={active} command={command}
+            adds={showAdds ? adds : undefined} callouts={lines(callouts)} linger={linger} onFollow={setFollow} />
           {secondary && <ReplayStage replay={secondary} report={report} chillhowl={chillhowl} sync={camera} pull={pullNumberB}
-            frame={{time:timeB,bounds,focus,mechanic:activeB,names,trails,links:linksB}} step={activeB}
-            adds={showAdds ? addsB : undefined} callouts={showCallouts ? calloutsB : undefined} linger={linger} />}
+            frame={{time:timeB,bounds,focus,mechanic:activeB,names,trails,links:linksB,cooldowns:cooldowns(calloutsB)}} step={activeB}
+            adds={showAdds ? addsB : undefined} callouts={lines(calloutsB)} linger={linger} />}
         </div>
         <div className="replay-transport" aria-label="Playback controls">
           <button type="button" className="ghost transport-icon" aria-label="Previous mechanic" disabled={previous<0} onClick={()=>jump(previous)}>‹</button>
@@ -503,8 +582,14 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
           <select aria-label="Playback speed" value={speed} onChange={event=>setSpeed(Number(event.target.value))}>
             {speeds.map(value => <option key={value} value={value}>{value}×</option>)}
           </select>
+          {fullScreen.on && <button type="button" className="ghost transport-icon" aria-label="Mechanics list" aria-expanded={sideOpen} aria-controls="replay-sidebar"
+            title={sideOpen ? 'Hide mechanics list' : 'Show mechanics list'}
+            onClick={event=>{ releaseFocus(event); setSideOpen(open=>!open); }}><SidePanelIcon open={sideOpen} /></button>}
+          {document.fullscreenEnabled && <button type="button" className="ghost transport-icon" aria-label={fullScreen.on ? 'Exit full screen' : 'Full screen'}
+            title={fullScreen.on ? 'Exit full screen' : 'Full screen'}
+            onClick={event=>{ releaseFocus(event); fullScreen.toggle(); }}><FullScreenIcon on={fullScreen.on} /></button>}
         </div>
-        <aside className="replay-sidebar">
+        <aside className="replay-sidebar" id="replay-sidebar">
           <div className="mechanic-list-head"><h3>Mechanics</h3><span className="muted small">{primary.casts.length} casts</span></div>
           <div className="mechanic-list">
             {/* Name the caster when more than one enemy casts (Ravus and Darlissa, adds). */}
@@ -534,7 +619,7 @@ export function Replay({ report, data }: { report: Report; data: FightData }) {
                 aria-current={wave.start <= t && (wave.end ?? Infinity) > t ? 'step' : undefined}
                 aria-describedby={addCard.card?.value===index ? 'add-card' : undefined} {...addCard.triggerProps(index)}>
                 <span className="event-time">{fmtTime(wave.end ?? wave.start)}</span>
-                <span className="event-name">{waveName(wave)}<span className="muted small"> · {wave.end == null ? 'not killed' : `${Math.round((wave.end-wave.start)/1000)} s`}</span>
+                <span className="event-name">{waveName(wave)}<span className="muted small"> · {waveOutcome(wave)}</span>
                   <span className="mechanic-hits">{wave.players.filter(player=>player.total>0).slice(0,3).map(player => (
                     <span key={player.id} className="mechanic-hit"><PlayerName id={player.id} report={report} /> {shortNum(player.total)}</span>
                   ))}</span></span>

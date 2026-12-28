@@ -13,7 +13,7 @@ local hoverable = Previews.Hoverable
 -- numbers (`Previews.STATUS`): rested, with quests in the log, and partway into Honored with a
 -- faction. Each is shaped as Blizzard's bar is where our modules reach into it: `StatusBar` (the
 -- fill), `OverlayFrame` with Blizzard's `Text`, and `ShouldBarTextBeDisplayed`, true under the
--- mouse, as Blizzard's text shows only there. `bar.dividers` are the lines Solid Bar takes off,
+-- mouse, as Blizzard's text shows only there. `bar.dividers` are the lines Solid Bars takes off,
 -- and a module gives `bar.tooltip` what its tooltip for the bar is.
 
 local STATUS_WIDTH, STATUS_HEIGHT, STATUS_GAP = 380, 11, 16
@@ -181,6 +181,7 @@ local function resetStatus(stage)
 end
 
 Previews.NewStage("statusbar", {
+    world = true,
     width = STATUS_WIDTH,
     height = STATUS_HEIGHT * 2 + STATUS_GAP + 4,
     build = buildStatus,

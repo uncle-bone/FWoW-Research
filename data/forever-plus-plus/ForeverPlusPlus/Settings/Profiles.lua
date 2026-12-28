@@ -2,9 +2,10 @@
 -- which one new characters start on, at the top; under them the profiles in a list on the left,
 -- with how many characters use each and a mark on this character's, and the selected one on the
 -- right: its name, what it holds, who uses it, the preset it's based on (Based On), its buttons
--- (Use on This Character, Rename, Delete), every character seen with a checkbox each (checked uses
--- this profile), its Share buttons, and a note on what a profile holds. Defaults on the Modules
--- page resets the profile in use, so there is no Reset here. Drawn from Lib/Profiles.lua each time
+-- (Use on This Character, Rename, Delete, Reset), every character seen with a checkbox each (checked uses
+-- this profile), its Share buttons, and a note on what a profile holds. Reset puts everything
+-- in the profile in use back to the defaults or a preset (S.AskDefaults), the only button that
+-- does: a module's page resets only that module. Drawn from Lib/Profiles.lua each time
 -- something about the profiles changes.
 local _, ns = ...
 
@@ -59,6 +60,12 @@ local function switched(now, id)
     if now == false then
         ns.Print(format(L.PROFILES_AFTER_COMBAT, Profiles.Name(id)))
     end
+end
+
+---Switches this character to a profile, for the dropdown at the top of our window.
+---@param id string
+function S.SwitchProfile(id)
+    switched(Profiles.Switch(id), id)
 end
 
 local newDropdown = Kit.NewDropdown
@@ -349,6 +356,7 @@ local function drawPage()
     page.use.button:SetEnabled(id ~= current)
     page.rename.button:SetEnabled(id ~= Profiles.DEFAULT)
     page.delete.button:SetEnabled(id ~= Profiles.DEFAULT)
+    page.reset.button:SetEnabled(id == current)
     local characters = Profiles.Characters()
     for i, character in ipairs(characters) do
         local row = page.characterRows[i]
@@ -507,7 +515,11 @@ function S.BuildProfiles(frame, shape)
     end, tooltip = function()
         return L.PROFILES_DELETE, selectedID == Profiles.DEFAULT and always() or format(L.PROFILES_DELETE_DESC, selectedName())
     end }
-    Kit.AddEntry(stack, newButtonRow(stack, width, { page.use, page.rename, page.delete }), nil, 10)
+    page.reset = { text = L.PROFILES_RESET, fn = S.AskDefaults, tooltip = function()
+        return L.PROFILES_RESET, selectedID == Profiles.Current() and format(L.PROFILES_RESET_DESC, selectedName())
+            or L.PROFILES_RESET_OTHER
+    end }
+    Kit.AddEntry(stack, newButtonRow(stack, width, { page.use, page.rename, page.delete, page.reset }), nil, 10)
 
     Kit.AddEntry(stack, newHeader(stack, width, L.PROFILES_CHARACTERS_HEADER), nil, 10)
     page.characters = CreateFrame("Frame", nil, stack)

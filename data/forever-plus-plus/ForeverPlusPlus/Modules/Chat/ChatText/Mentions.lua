@@ -32,7 +32,7 @@ module.added = "2.0.0"
 
 local COLORS = {
     { "orange", L.MENTIONS_COLOR_ORANGE, 1, 0.5, 0 },
-    { "gold", L.MENTIONS_COLOR_GOLD, 1, 0.82, 0 }, -- NORMAL_FONT_COLOR
+    { "gold", L.MENTIONS_COLOR_GOLD, unpack(ns.Colors.GOLD) },
     { "red", L.MENTIONS_COLOR_RED, 1, 0.25, 0.25 },
     { "green", L.MENTIONS_COLOR_GREEN, 0.25, 1, 0.25 },
     { "white", L.MENTIONS_COLOR_WHITE, 1, 1, 1 },

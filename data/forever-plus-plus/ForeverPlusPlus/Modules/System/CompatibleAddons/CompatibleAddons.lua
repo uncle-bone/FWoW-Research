@@ -1,4 +1,4 @@
--- Compatible Addons: everything Forever++ does with another addon the player has, a part per
+-- Use Installed Addons: everything Forever++ does with another addon the player has, a part per
 -- addon, so each can be turned off when that addon changes under us and so the next addon is one
 -- more part here and not a checkbox in six places. Two kinds:
 --   we draw in its windows: Bag Addons (marks and click overlays on a bag addon's item buttons),
@@ -6,7 +6,7 @@
 --     map icons across its stitched map), Polestar (item marks on its item tiles);
 --   we read its data: Forever Leveling BiS (its stat weights, for Upgrade Arrows), QuestieDB,
 --     Polestar (quest items for Vendors), Total RP 3.
--- Standing in for an addon that isn't installed is API Compatibility's (Modules/System/
+-- Standing in for an addon that isn't installed is Stand In for Missing Addons' (Modules/System/
 -- APICompatibility), a module of its own: off by default, and the opposite of this one's job.
 -- The parts here do nothing themselves. The code that works with each addon is in Lib/ and asks
 -- `ns.OtherAddons.On(key)` (Lib/OtherAddons.lua), which reads these checkboxes; this file tells

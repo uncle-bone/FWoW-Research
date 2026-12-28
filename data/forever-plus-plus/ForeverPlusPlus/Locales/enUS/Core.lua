@@ -88,6 +88,8 @@ L.FRAMES_BORDER_STYLE_DESC = "Player Frame: the thin bronze rim round the player
     .. "the cast bar, on black. Tooltip: the thin border of the game's tooltips, on their dark blue."
 L.FRAMES_BORDER_STYLE_HUD = "Player Frame" -- a Border Style choice: the player frame's look
 L.FRAMES_BORDER_STYLE_TOOLTIP = "Tooltip" -- a Border Style choice: a tooltip's look
+L.FRAMES_BORDER_STYLE_STONE = "Stone" -- a border choice: the game's dialog border
+L.FRAMES_BORDER_STYLE_GOLD = "Gold" -- a border choice: the game's gold dialog border
 L.FRAMES_BORDER_SIZE = "Border Size"
 L.FRAMES_BORDER_SIZE_DESC = "How thick the border is. A thicker one grows out from the box, so "
     .. "what's inside keeps its room."
@@ -215,7 +217,7 @@ L.SET_USAGE = "Usage: /fpp set <module> <option> [value]"
 L.MODULE_STATE_ALLOWED = "%s is %s (on, off)." -- module name, on/off
 L.NO_OPTION = "%s has no option %s. /fpp options %s lists them." -- module, option, module
 L.OPTION_STATE = "%s %s is %s." -- module, option, value
-L.OPTION_STATE_ALLOWED = "%s %s is |cffffd100%s|r (%s)." -- module, option, value, allowed values
+L.OPTION_STATE_ALLOWED = "%s %s is %s (%s)." -- module, option, value, allowed values
 L.CHAT_MESSAGES = "Chat Messages" -- a module's dropdown for what it says in chat by itself
 L.CHAT_MESSAGES_GLOBAL = "Global" -- Chat Messages' choice: whatever the Text Style module's Chat Messages Style sets
 L.CHAT_MESSAGES_OFF = "Off" -- Chat Messages' choice that says nothing
@@ -245,19 +247,19 @@ L.CATEGORY_ITEMS = "Items"
 L.CATEGORY_MAP = "Map"
 L.CATEGORY_QUESTS = "Quests"
 L.CATEGORY_SYSTEM = "System"
-L.CATEGORY_UNITS = "Units" -- unit frames and nameplates
+L.CATEGORY_UNITS = "Units" -- unit frames, nameplates, tooltips
 L.CATEGORY_OTHER = "Other"
-L.CATEGORY_DEVELOPER = "Developer" -- tools for finding what's wrong (CPU Profiler, Taint Watcher), listed last
--- What's in each group, in a few words: a tab's tooltip, and beside the group's name on Home.
+L.CATEGORY_TOOLS = "Tools" -- tools for finding what's wrong (CPU Profiler, Taint Watcher), and every other module's page of its own; listed last
+-- What's in each group, in a few words: a tab's tooltip.
 L.GROUP_BLURB_INTERFACE = "Bars, windows, and what's on screen"
-L.GROUP_BLURB_UNITS = "Unit frames, nameplates, and unit tooltips"
-L.GROUP_BLURB_ITEMS = "Bags, loot, vendors, and the auction house"
+L.GROUP_BLURB_UNITS = "Unit frames, nameplates, tooltips, target markers, and rares"
+L.GROUP_BLURB_ITEMS = "Bags, loot, vendors, the auction house, and mail"
 L.GROUP_BLURB_MAP = "World map, minimap, and getting around"
 L.GROUP_BLURB_QUESTS = "The tracker, the log, and quest givers"
 L.GROUP_BLURB_CHAT = "Chat windows, messages, and invites"
 L.GROUP_BLURB_CHARACTER = "Your gear, spells, and professions"
-L.GROUP_BLURB_SYSTEM = "Forever++ itself and the game client"
-L.GROUP_BLURB_DEVELOPER = "Tools for finding what's wrong"
+L.GROUP_BLURB_SYSTEM = "Forever++ itself, the game client, and other addons"
+L.GROUP_BLURB_TOOLS = "Stat weights, the gathering map, controller setups, and tools for finding what's wrong"
 L.DEBUG = "Debug"
 L.SETTINGS_AFTER_COMBAT = "Settings open after combat."
 L.ABOUT = "About" -- the page with the version, links, credits, and commands
@@ -276,13 +278,18 @@ L.SETTINGS_CONTROLLER_LIMITED = "Limited with the controller interface."
 L.SETTINGS_CONTROLLER_LIMITED_DESC = "Some or all of this needs a mouse click, a drag, a held key, "
     .. "or a window the controller's cursor can't reach, and does nothing while the controller "
     .. "interface is on."
--- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
-L.STATUSBARS_SOLID = "Solid Bar"
-L.STATUSBARS_SOLID_DESC = "Take the divider lines off the bar, so it's one solid bar."
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED ="Turned off and locked: the game broke what this module does. Its settings say more."
-L.SETTINGS_OPTIONS = "Options" -- the header over its options
+L.SETTINGS_OPTIONS = "Options" -- the header over its options, and the link to them on a tool's own page
 L.SETTINGS_NO_OPTIONS = "This module has no options."
+L.SETTINGS_EXTRAS = "Extras" -- the header over a module's parts that are a checkbox and nothing more
+L.SETTINGS_LOOK_TEXT = "Text Look" -- one row that stands for a text's outline and Smooth Text
+L.SETTINGS_LOOK_BOX = "Box Look" -- one row that stands for a box's border and background
+L.SETTINGS_LOOK_TEXT_DESC = "Show the settings of how this text is drawn: %s." -- the settings' names
+L.SETTINGS_LOOK_BOX_DESC = "Show the settings of how this box is drawn: %s." -- the settings' names
+L.SETTINGS_LOOK_GLOBAL = "Follows Text Style" -- on Text Look's row; Text Style is a module's title
+L.SETTINGS_LOOK_DEFAULT = "Default" -- on Box Look's row while nothing in it was changed
+L.SETTINGS_LOOK_CUSTOM = "Custom" -- on either row once something in it was changed
 L.SETTINGS_CONFLICT_GO = "Go to %s" -- an option's name
 -- A module's preview on its Settings page (Lib/Previews.lua): a sample bag or action bar that the
 -- module draws on, and the states a sample can be shown in.
@@ -361,11 +368,6 @@ L.ICONMARK_SIZE_DESC = "How big the mark is on a full-size icon. Smaller icons, 
 L.ICONMARK_PADDING = "Padding"
 L.ICONMARK_PADDING_DESC = "How far in from its corner the mark sits: at 2, a mark in the top left "
     .. "moves 2 pixels right and 2 down."
--- Under a mark's Corner option while Upgrade Arrows has an arrow in the same corner
-L.ICONMARK_CONFLICT_ARROW = "Upgrade Arrows puts its arrow in this corner too, so the two "
-    .. "overlap. Pick another corner for one of them."
-L.ICONMARK_CONFLICT_DOWN = "Upgrade Arrows puts its downgrade arrow in this corner too, so the "
-    .. "two overlap. Pick another corner for one of them."
 L.ICONMARK_SECTION_SHOW ="Show On" -- the header over the places a module marks items in
 L.ICONMARK_SECTION_MARK = "Mark" -- the header over a mark's look: its corner, size, and padding
 L.ICONMARK_PLACE_BAGS = "Bags"
@@ -393,18 +395,16 @@ L.SETTINGS_NO_MATCH = "Nothing matches \"%s\"." -- the search text
 L.SETTINGS_MORE_RESULTS = "and %d more" -- under a search's results: how many more it found than it lists
 -- The Settings page: a tab per group, a module's head, and its parts
 L.SETTINGS_GROUP_COUNT = "Modules on: %d of %d" -- in a group tab's tooltip
-L.SETTINGS_PARTS_ON = "%d of %d on" -- beside a module's title: how many of its parts are on
 L.SETTINGS_OPTION_COUNT = { "%d option", "%d options" } -- at the end of a part's row
 L.SETTINGS_MATCH_COUNT = { "%d match", "%d matches" } -- on a module's bar in a search's results: how many of its parts and options were found
 L.SETTINGS_OPEN_PAGE = "Open Page" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "Open" -- a button beside the name of a part's own page
+L.SETTINGS_RESET_PAGE = "Reset Page" -- in a module's head: puts the module back to its defaults
+L.SETTINGS_RESET_PAGE_DESC = "Put this module and its options back to their defaults. Asks first."
 L.SETTINGS_EXAMPLES = "Examples" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "Show a preview of what each module changes, and what it says in chat, on every module's page."
--- The Settings page's tab of every module's page of its own (stat weights, Gathering Map, the
--- developer tools), after the groups' tabs
-L.SETTINGS_TOOLS = "Tools"
-L.SETTINGS_TOOLS_BLURB = "Every page of its own a module has, in one place" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "To open this page, turn on %s." -- a module's name, or "Module > Part"
+L.SETTINGS_SEARCH_MODULES = { "Search %d module", "Search %d modules" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "Reset this module's options to their defaults?\n\n%s" -- the module's name
 -- The states the Settings page's search can be narrowed to
@@ -419,10 +419,19 @@ L.SETTINGS_KEYS = "Key Bindings" -- [game: KEY_BINDINGS]
 L.SETTINGS_KEY_NONE = "Not Bound" -- [game: NOT_BOUND]
 L.SETTINGS_KEY_UNBIND = "<Right click to unbind>" -- [game: KEY_BINDING_TOOLTIP]
 L.SETTINGS_KEY_WHEEL = "Can't bind mousewheel to actions with up and down states" -- [game: KEYBINDINGFRAME_MOUSEWHEEL_ERROR]
+L.SETTINGS_KEY_COMMAND = "Command" -- [game: COMMAND]
+L.SETTINGS_KEY_FIRST = "Key 1" -- [game: KEY1]
+L.SETTINGS_KEY_SECOND = "Key 2" -- [game: KEY2]
+L.SETTINGS_KEY_BOUND = "Key Bound Successfully" -- [game: KEY_BOUND]
+L.SETTINGS_KEY_ASSIGN = "Assign Binding for \"%s\" or Press %s to Cancel" -- [game: SETTINGS_BIND_KEY_TO_COMMAND_OR_CANCEL]
 L.SETTINGS_KEY_DESC = "Click, then press a key or mouse button. Escape or a plain click cancels."
 L.SETTINGS_KEY_PRESS = "Press a key..." -- on a key's button while it waits for one
 L.SETTINGS_KEY_ASK = "%s is already bound to \"%s\".\n\nUse it for \"%s\" instead?" -- the key, what it does now, what it would do
 L.SETTINGS_KEY_NEEDS = "Needs %s turned on." -- an option's name
+L.SETTINGS_KEY_OFF = "%s is off" -- a module's or part's name, in place of its keys
+L.SETTINGS_KEY_MODULE = "Module" -- the column with each key's module
+-- [quotes: GAMEMENU_OPTIONS, SETTINGS_KEYBINDINGS_LABEL]
+L.SETTINGS_KEYS_SAME = "The same keys as Options > Keybindings > Forever++"
 -- [quotes: KEY_BINDINGS]
 L.SETTINGS_KEYS_DESC = "List every key Forever++ has, by module, to set right here. "
     .. "The game's Key Bindings has the same keys under Forever++."
@@ -447,6 +456,10 @@ L.DEBUG_RESET_WELCOME_BUTTON = "Reset"
 L.DEBUG_RESET_WELCOME_DESC = "Show the welcome again as on a fresh install: the NEW tag on the "
     .. "Minimap Button, which opens the About page once. Keeps all your settings."
 L.DEBUG_RESET_WELCOME_DONE = "The welcome shows again. Click the Minimap Button to see it."
+L.DEBUG_WELCOME = "Welcome Window"
+L.DEBUG_WELCOME_BUTTON = "Show"
+L.DEBUG_WELCOME_DESC = "Show the window a fresh install sees at its first login. Start only "
+    .. "closes it: your settings stay as they are."
 L.DEBUG_INFO = "Copy Debug Info"
 L.DEBUG_INFO_BUTTON = "Copy"
 L.DEBUG_INFO_DESC = "Show one line to copy into a bug report: the Forever++ version, the client "
@@ -490,9 +503,18 @@ L.PRESETS_NO_SUCH = "No preset called %s." -- what was asked for
 L.PRESETS_DEVELOPER_DESC = "The defaults with the modules and options the developer uses on top."
 L.PRESETS_OFF = "All Modules Off" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "Every module off. Forever++ changes nothing until you turn modules on."
--- The one popup a fresh install shows, above its buttons All Modules Off, Recommended Defaults, and
--- Presets...
+-- What a fresh install is asked with the controller interface on, over the buttons All Modules Off,
+-- Recommended Defaults, and Presets... With it off, it's the welcome window (WELCOME_...).
 L.PRESETS_WELCOME = "Welcome to Forever++. All modules are off. Recommended Defaults enable automatic actions and change Blizzard's UI. You can also choose individual modules in Settings with /fpp."
+L.WELCOME_TITLE = "Welcome" -- the welcome window's title, after the addon's name
+L.WELCOME_HEADING = "Choose what to turn on"
+L.WELCOME_OFF = "Nothing changes until you turn it on. Best beside a full UI replacement such as "
+    .. "ElvUI. Start opens Settings, to pick modules one at a time." -- on the All Modules Off card; Start is WELCOME_START
+L.WELCOME_RECOMMENDED = "The modules most players want. Some act by themselves, such as "
+    .. "repairing at vendors, and some change Blizzard's own chat, tooltips, and unit frames." -- on the Recommended Defaults card
+L.WELCOME_MORE = { "and %d more", "and %d more" } -- after a card's few module names
+L.WELCOME_LATER = "Change this any time in Settings: /fpp"
+L.WELCOME_START = "Start" -- the welcome window's button
 L.PROFILES_COPY_OF = "Copy of %s" -- a profile
 L.PROFILES_FROM_DEFAULTS = "Recommended Defaults"
 L.PROFILES_IN_USE = "In use by this character"
@@ -507,6 +529,10 @@ L.PROFILES_RENAME_ASK = "Rename %s to:" -- profile
 L.PROFILES_DELETE = "Delete"
 L.PROFILES_DELETE_DESC = "Delete %s. Characters using it go back to Default." -- profile
 L.PROFILES_DELETE_ASK = "Delete %s? Characters using it go back to Default." -- profile
+L.PROFILES_RESET = "Reset..." -- a button
+L.PROFILES_RESET_DESC = "Put every module and option of %s back to the defaults or a preset. "
+    .. "Asks first." -- profile
+L.PROFILES_RESET_OTHER = "Only the profile this character uses can be reset."
 L.PROFILES_CHARACTERS_HEADER = "Characters"
 L.PROFILES_CHARACTER_LINE = "Level %d %s" -- level, class
 L.PROFILES_THIS_CHARACTER = "this character"
@@ -540,6 +566,9 @@ L.PROFILES_IMPORT_NEWER = "That profile is from a newer Forever++. Update to imp
 L.PROFILES_IMPORTED = "Imported Profile" -- the name of an import whose own name is empty
 L.PROFILES_IMPORT_DONE = "Imported %s." -- profile
 L.PROFILES_MODULES_NOTE = "Profile: %s" -- beside the Modules page's title, with more than one
+L.PROFILES_PICK = "Profile" -- beside the dropdown at the top of the Settings window that picks this character's profile
+L.PROFILES_PICK_DESC = "Switch this character to another profile."
+L.PROFILES_MANAGE = "Manage Profiles..." -- that dropdown's last entry, which opens the Profiles page
 L.DEFAULTS_ASK_PROFILE = "Put the %s profile's Forever++ settings back to defaults? Every character "
     .. "using it changes too." -- profile
 
@@ -552,6 +581,12 @@ L.CHARACTERS_FORGET_DESC = "Pick one of your other characters, such as one you d
 L.CHARACTERS_FORGET_ASK = "Forget %s? This clears saved gold, bag and bank records across profiles. Log in and open the bank again to rebuild them." -- character
 L.CHARACTERS_NONE = "No other characters are remembered yet. Log in on each one to add it."
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
+-- The rulesets, Forever's realms, as that character's realm.
+L.CHARACTERS_RULESET_PVE = "Normal" -- [game: GDAPI_REALMTYPE_NORMAL]
+L.CHARACTERS_RULESET_PVP = "PvP" -- [game: GDAPI_REALMTYPE_PVP]
+L.CHARACTERS_RULESET_RP = "Roleplaying" -- [game: GDAPI_REALMTYPE_RP]
+L.CHARACTERS_RULESET_RPPVP = "RP-PvP"
+L.CHARACTERS_RULESET_HARDCORE = "Hardcore" -- [quotes: HARDCORE_REALM_NAME]
 
 -- Settings: Changelog page. The notes themselves are in Changelog.lua.
 L.CHANGELOG = "Changelog"
@@ -572,7 +607,6 @@ L.CHANGELOG_COMMANDS = "Commands"
 
 -- Settings: the About page
 L.HOME_TAGLINE = "Small additions and changes to the default UI for WoW Forever."
-L.HOME_DEFAULTS = "Defaults"
 -- The popup of the Defaults button at the top right of the Modules, Changelog, and About pages
 L.DEFAULTS_ASK = "Put all Forever++ settings back to defaults? The rest of the game's settings stay "
     .. "as they are."
@@ -591,7 +625,6 @@ L.LANGUAGE_DESC = "The language Forever++'s text is in. Game Client follows the 
 L.LANGUAGE_WARNING = "A language the game isn't in may not draw everywhere: its letters can show as "
     .. "boxes, and the game's own words in Forever++ stay English."
 L.LANGUAGE_RELOAD = "Show Forever++ in %s? This reloads the interface." -- the language's name
-L.HOME_LINKS = "Links"
 L.HOME_LINK_CURSEFORGE = "CurseForge"
 L.HOME_LINK_WAGO = "Wago"
 L.HOME_LINK_SOURCE = "Source"

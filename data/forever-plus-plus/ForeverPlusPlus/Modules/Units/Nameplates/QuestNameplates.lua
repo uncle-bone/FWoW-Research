@@ -3,6 +3,7 @@
 -- tooltip, which are the game's own word on which quest a creature belongs to and how far along
 -- it is, and draws a small frame of our own on the plate's UnitFrame. In a party the tooltip also
 -- lists members' progress, which the Party Progress option can add up or take the lowest of.
+-- Where the client keeps the tooltip from addons (dungeons), the icon shows without the count.
 local _, ns = ...
 
 local ipairs, pairs, setmetatable, tonumber, unpack, floor, max, min = ipairs, pairs, setmetatable,
@@ -10,7 +11,7 @@ local ipairs, pairs, setmetatable, tonumber, unpack, floor, max, min = ipairs, p
 local _G, tostring, type = _G, tostring, type
 local CreateFrame, C_TooltipInfo, C_QuestLog, UnitName = CreateFrame, C_TooltipInfo, C_QuestLog,
     UnitName
-local UnitIsPlayer, UnitGUID = UnitIsPlayer, UnitGUID
+local UnitIsPlayer, UnitGUID, UnitCanAttack = UnitIsPlayer, UnitGUID, UnitCanAttack
 
 local L = ns.L
 local Nameplates = ns.Nameplates
@@ -82,7 +83,7 @@ local FONTS = ns.Nameplates.FONTS
 
 -- Count Color's choices (ns.Colors.Option).
 local COLORS = {
-    { "gold", L.QUESTNAMEPLATES_COLOR_GOLD, 1, 0.82, 0 },
+    { "gold", L.QUESTNAMEPLATES_COLOR_GOLD, unpack(ns.Colors.GOLD) },
     { "white", L.QUESTNAMEPLATES_COLOR_WHITE, 1, 1, 1 },
 }
 
@@ -288,7 +289,7 @@ end
 -- (`kind` is the quest log's objective type, or false when it can't be matched; `percent` when it's
 -- a percentage, out of 100), or `current, needed, "done", percent` when all it lists are done,
 -- `false` when it has none, or nil when the game won't say (secret values in combat or an
--- instance), so the plate keeps what it shows.
+-- instance), so the plate keeps what it shows, or asks the quest log (isRelated).
 -- In a group the tooltip puts a QuestPlayer line with a name (the player's own too) before each
 -- member's objectives; lines before any name are the player's.
 local function scanTooltip(unit)
@@ -309,12 +310,17 @@ local function scanTooltip(unit)
     if not readable(me) then
         me = nil
     end
-    local quest, mine, inQuest, unknown = 0, true, false, false
+    local quest, mine, inQuest = 0, true, false
+    local unknown, hidden = false, false -- a quest's line we can't read, and any line we can't
     local objectives, order = {}, {} -- quest and objective text -> its members' progress, in tooltip order
     for _, line in ipairs(data.lines) do
         local text, kind = line.leftText, line.type
-        if not (ns.IsText(text) and readable(kind)) then
+        if not readable(kind) then
             unknown = true
+        elseif not ns.IsText(text) then
+            -- A secret name or level alone doesn't spoil objectives that do read.
+            hidden = true
+            unknown = unknown or kind == titleType or kind == playerType or kind == objectiveType
         elseif titleType and kind == titleType then
             inQuest, mine, quest = true, true, quest + 1
         elseif playerType and kind == playerType then
@@ -356,7 +362,29 @@ local function scanTooltip(unit)
     if doneCurrent then
         return doneCurrent, doneNeeded, "done", donePercent
     end
+    if hidden then
+        return nil
+    end
     return false
+end
+
+-- Whether the quest log says a creature is part of an objective the player still has to do: true,
+-- false, or nil when it won't say. For a plate whose tooltip can't be read: in dungeons the client
+-- keeps a creature's whole tooltip from addons, but not this answer. It says nothing of which
+-- objective, or how far along. Only for what can be attacked, as the icon is for creatures to kill
+-- or loot, not for someone a quest says to talk to.
+local RELATED = "related" -- the kind such a plate shows: the plain quest icon with no count
+
+local function isRelated(unit)
+    local ask = C_QuestLog and C_QuestLog.UnitIsRelatedToActiveQuest
+    if not ask then
+        return nil
+    end
+    local enemy, related = UnitCanAttack("player", unit), ask(unit)
+    if not (readable(enemy) and readable(related)) then
+        return nil
+    end
+    return enemy and related or false
 end
 
 -- Item Drops: the game's tooltip names a creature's quest only when the creature itself is the
@@ -616,11 +644,13 @@ local function place(box, frame, current, needed, kind, percent)
         if r then
             text:SetTextColor(r, g, b)
         else
-            text:SetTextColor(1, 0.82, 0)
+            text:SetTextColor(unpack(ns.Colors.GOLD))
         end
     end
     -- A finished objective has nothing remaining, so it shows its count either way.
-    if db.progress == "count" or (done and db.progress == "remaining") then
+    if kind == RELATED then
+        label = nil -- only that it's a quest's creature is known
+    elseif db.progress == "count" or (done and db.progress == "remaining") then
         label = percent and current .. "%" or current .. "/" .. needed
     elseif db.progress == "remaining" then
         label = max(needed - current, 0) .. (percent and "%" or "")
@@ -711,12 +741,21 @@ local function show(frame, current, needed, kind, percent)
     place(box, frame, current, needed, kind, percent)
 end
 
+-- Unit frames whose creature has been read since the plate came up. One that can't be read any more
+-- (a fight started) keeps what it shows; one that never could goes by the quest log's word.
+local known = setmetatable({}, { __mode = "k" })
+
 local function update(unit, frame)
     local read = Profiler.Call(PART_SCAN, scanInto, unit)
-    if read[1] == nil then
-        return
+    if read[1] ~= nil then
+        known[frame] = not settings.testIcons or nil -- made-up progress isn't kept
+        show(frame, read[1], read[2], read[3], read[4])
+    elseif not known[frame] then
+        local related = isRelated(unit)
+        if related ~= nil then
+            show(frame, related and 0, 0, RELATED)
+        end
     end
-    show(frame, read[1], read[2], read[3], read[4])
 end
 
 -- The sample plates (Lib/Previews.lua): the indicator the same way, with a sample's made-up
@@ -776,6 +815,7 @@ function module:OnEnable()
     Nameplates.Register(self, {
         OnAdded = update,
         OnRemoved = function(_, frame)
+            known[frame] = nil
             local box = indicators[frame]
             if box then
                 box:Hide()

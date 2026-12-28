@@ -7,8 +7,12 @@ export const ITEM_BY_SPELL: Record<number, number> = {
   439: 118, // Minor Healing Potion
   440: 858, // Lesser Healing Potion
   441: 929, // Healing Potion
+  673: 5997, // Elixir of Minor Defense
   2023: 3827, // Mana Potion
   2024: 1710, // Greater Healing Potion
+  2367: 2454, // Elixir of Minor Strength
+  2370: 2456, // Minor Rejuvenation Potion
+  2378: 2458, // Elixir of Minor Fortitude
   2379: 2459, // Swiftness Potion
   2828: 2862, // Rough Sharpening Stone
   2829: 2863, // Coarse Sharpening Stone
@@ -17,7 +21,9 @@ export const ITEM_BY_SPELL: Record<number, number> = {
   3113: 3240, // Coarse Weightstone
   3114: 3241, // Heavy Weightstone
   3160: 3390, // Elixir of Lesser Agility
+  3166: 3383, // Elixir of Wisdom
   3169: 3387, // Limited Invulnerability Potion
+  3222: 3388, // Lesser Troll's Blood Elixir
   3223: 3826, // Troll's Blood Elixir
   3593: 3825, // Elixir of Lesser Fortitude
   3594: 3824, // Shadow Oil
@@ -57,6 +63,7 @@ export const ITEM_BY_SPELL: Record<number, number> = {
   8118: 954, // Scroll of Strength
   8119: 2289, // Scroll of Strength II
   8120: 4426, // Scroll of Strength III
+  8212: 6662, // Elixir of Giant Growth
   9512: 7676, // Thistle Tea
   9900: 7964, // Solid Sharpening Stone
   9903: 7965, // Solid Weightstone
@@ -72,9 +79,11 @@ export const ITEM_BY_SPELL: Record<number, number> = {
   11334: 9187, // Elixir of Greater Agility
   11348: 13445, // Elixir of Greater Defense
   11349: 8951, // Elixir of Defense
+  11350: 8956, // Oil of Immolation
   11359: 9030, // Restorative Potion
   11364: 9036, // Magic Resistance Potion
   11371: 9088, // Gift of Arthas
+  11387: 9144, // Wildvine Potion
   11390: 9155, // Arcane Elixir
   11396: 9179, // Elixir of Greater Intellect
   11405: 9206, // Elixir of Greater Strength
@@ -91,6 +100,7 @@ export const ITEM_BY_SPELL: Record<number, number> = {
   12543: 10562, // Hi-Explosive Bomb
   13241: 10646, // Goblin Sapper Charge
   15700: 11951, // Whipper Root Tuber
+  15822: 12190, // Dreamless Sleep Potion
   15852: 12217, // Dragonbreath Chili
   16138: 12404, // Dense Sharpening Stone
   16323: 12451, // Juju Power
@@ -103,6 +113,7 @@ export const ITEM_BY_SPELL: Record<number, number> = {
   17530: 13443, // Superior Mana Potion
   17531: 13444, // Major Mana Potion
   17534: 13446, // Major Healing Potion
+  17537: 13453, // Elixir of Brute Force
   17538: 13452, // Elixir of the Mongoose
   17539: 13454, // Greater Arcane Elixir
   17540: 13455, // Greater Stoneshield Potion
@@ -124,6 +135,7 @@ export const ITEM_BY_SPELL: Record<number, number> = {
   21395: 17351, // Major Mana Draught
   21396: 17352, // Superior Mana Draught
   21920: 17708, // Elixir of Frost Power
+  22729: 18253, // Major Rejuvenation Potion
   22756: 18262, // Elemental Sharpening Stone
   22789: 18269, // Gordok Green Grog
   22790: 18284, // Kreeg's Stout Beatdown
@@ -139,6 +151,7 @@ export const ITEM_BY_SPELL: Record<number, number> = {
   23476: 19012, // 
   23477: 19013, // 
   23692: 19301, // Alterac Manna Biscuit
+  24360: 20002, // Greater Dreamless Sleep Potion
   24361: 20004, // Major Troll's Blood Elixir
   24363: 20007, // Mageblood Elixir
   24364: 20008, // Living Action Potion
@@ -152,6 +165,7 @@ export const ITEM_BY_SPELL: Record<number, number> = {
   25121: 20750, // Wizard Oil
   25122: 20749, // Brilliant Wizard Oil
   25123: 20748, // Brilliant Mana Oil
+  25722: 21114, // Rumsey Rum Dark
   25804: 21151, // Rumsey Rum Black Label
   27869: 20520, // Dark Rune
   28891: 23122, // Consecrated Sharpening Stone
@@ -160,9 +174,14 @@ export const ITEM_BY_SPELL: Record<number, number> = {
   450105: 223912, // 
   450106: 223913, // 
   450107: 223914, // 
+  1244863: 4596, // Minor Discolored Healing Potion
   1244865: 247240, // Discolored Healing Potion
+  1245244: 247754, // Minor Arcane Elixir
   1245249: 247755, // Elixir of Minor Force
+  1250889: 250327, // Potion of Predatory Senses
+  1250918: 250328, // Elixir of Cunning
   1250920: 250329, // Elixir of the Phalanx
+  1250922: 250330, // Minor Cleric's Elixir
   1250924: 250331, // Lesser Cleric's Elixir
   1250925: 250332, // Cleric's Elixir
   1250926: 250333, // Greater Cleric's Elixir
@@ -171,15 +190,43 @@ export const ITEM_BY_SPELL: Record<number, number> = {
   1250932: 250336, // Elixir of Wicked Regeneration
   1250940: 250337, // Elixir of the Owl
   1250941: 250338, // Elixir of Sages
+  1250942: 250339, // Minor Mageblood Elixir
   1250944: 250340, // Lesser Mageblood Elixir
   1250948: 250341, // Greater Mageblood Elixir
+  1250971: 250342, // Lesser Arcane Elixir
   1250972: 250343, // Elixir of Nature Power
+  1250974: 250344, // Elixir of Minor Spirit
+  1250976: 250345, // Elixir of Lesser Spirit
+  1250978: 250346, // Elixir of Spirit
+  1250979: 250347, // Elixir of Greater Spirit
   1250981: 250348, // Elixir of the Whale
+  1250984: 250349, // Elixir of Strength
+  1250985: 250350, // Elixir of Ferocity
   1250986: 250351, // Elixir of the Grizzly
+  1250988: 250353, // Elixir of Lesser Intellect
   1250989: 250354, // Elixir of Intellect
+  1251919: 250932, // Minor Spellblasting Potion
+  1251922: 250933, // Lesser Spellblasting Potion
   1251923: 250934, // Spellblasting Potion
+  1251924: 250935, // Greater Spellblasting Potion
   1251931: 250936, // Superior Spellblasting Potion
   1251932: 250937, // Major Spellblasting Potion
+  1251933: 250938, // Minor Frenzy Potion
+  1251935: 250939, // Lesser Frenzy Potion
+  1251936: 250940, // Frenzy Potion
+  1251937: 250941, // Greater Frenzy Potion
+  1251938: 250942, // Superior Frenzy Potion
+  1251940: 250943, // Major Frenzy Potion
+  1251942: 250944, // Minor Mender's Potion
+  1251944: 250945, // Lesser Mender's Potion
+  1251945: 250946, // Mender's Potion
+  1251946: 250947, // Greater Mender's Potion
+  1251947: 250948, // Superior Mender's Potion
+  1251948: 250949, // Major Mender's Potion
+  1251986: 250950, // Potion of Venomous Blood
+  1252525: 250951, // Caustic Smog Potion
+  1252544: 250952, // Disorienting Smog Potion
+  1252554: 250953, // Dragonfire Potion
   1252558: 250954, // Potion of Elemental Purging
   1252559: 250955, // Potion of Beast Slaying
   1293740: 274273, // Flask of Natural Accuracy
@@ -201,6 +248,7 @@ export const ITEM_BY_NAME: Record<string, number> = {
   "Blessed Wizard Oil": 23123,
   "Brilliant Mana Oil": 20748,
   "Brilliant Wizard Oil": 20749,
+  "Caustic Smog Potion": 250951,
   "Cerebral Cortex Compound": 8423,
   "Cleric's Elixir": 250332,
   "Coarse Sharpening Stone": 2863,
@@ -214,28 +262,45 @@ export const ITEM_BY_NAME: Record<string, number> = {
   "Dense Sharpening Stone": 12404,
   "Dense Weightstone": 12643,
   "Discolored Healing Potion": 247240,
+  "Disorienting Smog Potion": 250952,
   "Distilled Firewater": 246948,
   "Dragonbreath Chili": 12217,
+  "Dragonfire Potion": 250953,
+  "Dreamless Sleep Potion": 12190,
   "Elemental Sharpening Stone": 18262,
   "Elixir of Agility": 8949,
+  "Elixir of Brute Force": 13453,
+  "Elixir of Cunning": 250328,
   "Elixir of Defense": 8951,
+  "Elixir of Ferocity": 250350,
   "Elixir of Fire Power": 6373,
   "Elixir of Fortitude": 250334,
   "Elixir of Frost Power": 17708,
+  "Elixir of Giant Growth": 6662,
   "Elixir of Greater Agility": 9187,
   "Elixir of Greater Defense": 13445,
   "Elixir of Greater Fortitude": 250335,
   "Elixir of Greater Intellect": 9179,
+  "Elixir of Greater Spirit": 250347,
   "Elixir of Greater Strength": 9206,
   "Elixir of Holy Power": 21546,
   "Elixir of Intellect": 250354,
   "Elixir of Lesser Agility": 3390,
   "Elixir of Lesser Fortitude": 3825,
+  "Elixir of Lesser Intellect": 250353,
+  "Elixir of Lesser Spirit": 250345,
+  "Elixir of Minor Defense": 5997,
   "Elixir of Minor Force": 247755,
+  "Elixir of Minor Fortitude": 2458,
+  "Elixir of Minor Spirit": 250344,
+  "Elixir of Minor Strength": 2454,
   "Elixir of Nature Power": 250343,
   "Elixir of Sages": 250338,
   "Elixir of Shadow Power": 9264,
+  "Elixir of Spirit": 250346,
+  "Elixir of Strength": 250349,
   "Elixir of Wicked Regeneration": 250336,
+  "Elixir of Wisdom": 3383,
   "Elixir of the Grizzly": 250351,
   "Elixir of the Mongoose": 13452,
   "Elixir of the Owl": 250337,
@@ -252,6 +317,7 @@ export const ITEM_BY_NAME: Record<string, number> = {
   "Flask of Supreme Power": 13512,
   "Flask of the Titans": 13510,
   "Free Action Potion": 5634,
+  "Frenzy Potion": 250940,
   "Frost Oil": 3829,
   "Frost Protection Potion": 6050,
   "Gift of Arthas": 9088,
@@ -262,14 +328,18 @@ export const ITEM_BY_NAME: Record<string, number> = {
   "Greater Arcane Elixir": 13454,
   "Greater Arcane Protection Potion": 13461,
   "Greater Cleric's Elixir": 250333,
+  "Greater Dreamless Sleep Potion": 20002,
   "Greater Fire Protection Potion": 13457,
+  "Greater Frenzy Potion": 250941,
   "Greater Frost Protection Potion": 13456,
   "Greater Healing Potion": 1710,
   "Greater Healthstone": 5510,
   "Greater Mageblood Elixir": 250341,
   "Greater Mana Potion": 6149,
+  "Greater Mender's Potion": 250947,
   "Greater Nature Protection Potion": 13458,
   "Greater Shadow Protection Potion": 13459,
+  "Greater Spellblasting Potion": 250935,
   "Greater Stoneshield Potion": 13455,
   "Ground Scorpok Assay": 8412,
   "Healing Potion": 929,
@@ -282,24 +352,32 @@ export const ITEM_BY_NAME: Record<string, number> = {
   "Juju Might": 12460,
   "Juju Power": 12451,
   "Kreeg's Stout Beatdown": 18284,
+  "Lesser Arcane Elixir": 250342,
   "Lesser Cleric's Elixir": 250331,
+  "Lesser Frenzy Potion": 250939,
   "Lesser Healing Potion": 858,
   "Lesser Healthstone": 5511,
   "Lesser Mageblood Elixir": 250340,
   "Lesser Mana Oil": 20747,
   "Lesser Mana Potion": 3385,
+  "Lesser Mender's Potion": 250945,
+  "Lesser Spellblasting Potion": 250933,
   "Lesser Stoneshield Potion": 4623,
+  "Lesser Troll's Blood Elixir": 3388,
   "Lesser Wizard Oil": 20746,
   "Limited Invulnerability Potion": 3387,
   "Living Action Potion": 20008,
   "Lung Juice Cocktail": 8411,
   "Mageblood Elixir": 20007,
   "Magic Resistance Potion": 9036,
+  "Major Frenzy Potion": 250943,
   "Major Healing Draught": 17348,
   "Major Healing Potion": 13446,
   "Major Healthstone": 9421,
   "Major Mana Draught": 17351,
   "Major Mana Potion": 13444,
+  "Major Mender's Potion": 250949,
+  "Major Rejuvenation Potion": 18253,
   "Major Spellblasting Potion": 250937,
   "Major Troll's Blood Elixir": 20004,
   "Mana Agate": 5514,
@@ -307,17 +385,29 @@ export const ITEM_BY_NAME: Record<string, number> = {
   "Mana Jade": 5513,
   "Mana Potion": 3827,
   "Mana Ruby": 8008,
+  "Mender's Potion": 250946,
   "Mighty Rage Potion": 13442,
+  "Minor Arcane Elixir": 247754,
+  "Minor Cleric's Elixir": 250330,
+  "Minor Discolored Healing Potion": 4596,
+  "Minor Frenzy Potion": 250938,
   "Minor Healing Potion": 118,
   "Minor Healthstone": 5512,
+  "Minor Mageblood Elixir": 250339,
   "Minor Mana Oil": 20745,
   "Minor Mana Potion": 2455,
+  "Minor Mender's Potion": 250944,
+  "Minor Rejuvenation Potion": 2456,
+  "Minor Spellblasting Potion": 250932,
   "Minor Wizard Oil": 20744,
   "Nature Protection Potion": 6052,
+  "Oil of Immolation": 8956,
   "Potion of Beast Slaying": 250955,
   "Potion of Demon Slaying": 9224,
   "Potion of Elemental Purging": 250954,
   "Potion of Experience - Level 60": 274712,
+  "Potion of Predatory Senses": 250327,
+  "Potion of Venomous Blood": 250950,
   "Potion of Winterspring Shrouding": 281234,
   "Purification Potion": 13462,
   "R.O.I.D.S.": 8410,
@@ -326,6 +416,7 @@ export const ITEM_BY_NAME: Record<string, number> = {
   "Rough Sharpening Stone": 2862,
   "Rough Weightstone": 3239,
   "Rumsey Rum Black Label": 21151,
+  "Rumsey Rum Dark": 21114,
   "Scroll of Agility": 3012,
   "Scroll of Agility II": 1477,
   "Scroll of Agility III": 4425,
@@ -362,10 +453,12 @@ export const ITEM_BY_NAME: Record<string, number> = {
   "Spellblasting Potion": 250934,
   "Spirit of Zanza": 20079,
   "Stratholme Holy Water": 13180,
+  "Superior Frenzy Potion": 250942,
   "Superior Healing Draught": 17349,
   "Superior Healing Potion": 3928,
   "Superior Mana Draught": 17352,
   "Superior Mana Potion": 13443,
+  "Superior Mender's Potion": 250948,
   "Superior Spellblasting Potion": 250936,
   "Swiftness Potion": 2459,
   "Swiftness of Zanza": 20081,
@@ -373,6 +466,7 @@ export const ITEM_BY_NAME: Record<string, number> = {
   "Thorium Grenade": 15993,
   "Troll's Blood Elixir": 3826,
   "Whipper Root Tuber": 11951,
+  "Wildvine Potion": 9144,
   "Winterfall Firewater": 12820,
   "Wizard Oil": 20750,
 };
@@ -393,7 +487,10 @@ export const ITEM_ICON: Record<number, string> = {
   1712: "inv_scroll_01",
   2289: "inv_scroll_02",
   2290: "inv_scroll_01",
+  2454: "inv_potion_56",
   2455: "inv_potion_70",
+  2456: "inv_potion_02",
+  2458: "inv_potion_42",
   2459: "inv_potion_95",
   2862: "inv_stone_sharpeningstone_01",
   2863: "inv_stone_sharpeningstone_02",
@@ -403,8 +500,10 @@ export const ITEM_ICON: Record<number, string> = {
   3239: "inv_stone_weightstone_01",
   3240: "inv_stone_weightstone_02",
   3241: "inv_stone_weightstone_03",
+  3383: "inv_potion_06",
   3385: "inv_potion_71",
   3387: "inv_potion_62",
+  3388: "inv_potion_79",
   3390: "inv_potion_92",
   3824: "inv_potion_23",
   3825: "inv_potion_43",
@@ -419,6 +518,7 @@ export const ITEM_ICON: Record<number, string> = {
   4424: "inv_scroll_01",
   4425: "inv_scroll_02",
   4426: "inv_scroll_02",
+  4596: "inv_potion_35",
   4623: "inv_potion_67",
   5509: "inv_stone_04",
   5510: "inv_stone_04",
@@ -429,6 +529,7 @@ export const ITEM_ICON: Record<number, string> = {
   5631: "inv_potion_24",
   5633: "inv_potion_21",
   5634: "inv_potion_04",
+  5997: "inv_potion_63",
   6048: "inv_potion_44",
   6049: "inv_potion_16",
   6050: "inv_potion_13",
@@ -436,6 +537,7 @@ export const ITEM_ICON: Record<number, string> = {
   6052: "inv_potion_06",
   6149: "inv_potion_73",
   6373: "inv_potion_55",
+  6662: "inv_potion_10",
   7676: "inv_drink_milk_05",
   7964: "inv_stone_sharpeningstone_04",
   7965: "inv_stone_weightstone_04",
@@ -448,9 +550,11 @@ export const ITEM_ICON: Record<number, string> = {
   8424: "inv_misc_food_30",
   8949: "inv_potion_93",
   8951: "inv_potion_65",
+  8956: "inv_potion_11",
   9030: "inv_potion_01",
   9036: "inv_potion_120",
   9088: "inv_potion_28",
+  9144: "inv_potion_34",
   9155: "inv_potion_30",
   9179: "inv_potion_10",
   9187: "inv_potion_94",
@@ -467,6 +571,7 @@ export const ITEM_ICON: Record<number, string> = {
   10562: "inv_misc_bomb_07",
   10646: "spell_fire_selfdestruct",
   11951: "inv_misc_food_55",
+  12190: "inv_potion_83",
   12217: "inv_drink_17",
   12404: "inv_stone_sharpeningstone_05",
   12451: "inv_misc_monsterscales_11",
@@ -482,6 +587,7 @@ export const ITEM_ICON: Record<number, string> = {
   13445: "inv_potion_66",
   13446: "inv_potion_54",
   13452: "inv_potion_32",
+  13453: "inv_potion_40",
   13454: "inv_potion_109",
   13455: "inv_potion_69",
   13456: "inv_potion_20",
@@ -502,6 +608,7 @@ export const ITEM_ICON: Record<number, string> = {
   17351: "inv_potion_80",
   17352: "inv_potion_81",
   17708: "inv_potion_76",
+  18253: "inv_potion_47",
   18262: "inv_stone_02",
   18269: "inv_drink_03",
   18284: "inv_drink_05",
@@ -517,6 +624,7 @@ export const ITEM_ICON: Record<number, string> = {
   19012: "inv_stone_04",
   19013: "inv_stone_04",
   19301: "inv_misc_food_33",
+  20002: "inv_potion_83",
   20004: "inv_potion_82",
   20007: "inv_potion_137",
   20008: "inv_potion_07",
@@ -531,6 +639,7 @@ export const ITEM_ICON: Record<number, string> = {
   20748: "inv_potion_100",
   20749: "inv_potion_105",
   20750: "inv_potion_104",
+  21114: "inv_drink_04",
   21151: "inv_drink_04",
   21546: "inv_potion_62",
   23122: "inv_stone_sharpeningstone_02",
@@ -542,8 +651,12 @@ export const ITEM_ICON: Record<number, string> = {
   223914: "inv_potion_07",
   246948: "inv_potion_92",
   247240: "inv_potion_37",
+  247754: "inv_potion_106",
   247755: "inv_potion_77",
+  250327: "trade_alchemy_dpotion_d12",
+  250328: "inv_potion_166",
   250329: "trade_alchemy_dpotion_a25",
+  250330: "trade_alchemy_dpotion_a17",
   250331: "inv_potion_128",
   250332: "inv_potion_139",
   250333: "inv_potion_150",
@@ -552,15 +665,43 @@ export const ITEM_ICON: Record<number, string> = {
   250336: "trade_alchemy_dpotion_a22",
   250337: "inv_potion_164",
   250338: "inv_potion_165",
+  250339: "trade_alchemy_dpotion_a12",
   250340: "inv_potion_126",
   250341: "inv_potion_168",
+  250342: "inv_potion_107",
   250343: "inv_potion_97",
+  250344: "inv_potion_113",
+  250345: "inv_potion_114",
+  250346: "inv_potion_115",
+  250347: "inv_potion_116",
   250348: "inv_potion_163",
+  250349: "inv_potion_58",
+  250350: "inv_potion_161",
   250351: "inv_potion_160",
+  250353: "inv_potion_43",
   250354: "inv_potion_44",
+  250932: "trade_alchemy_dpotion_d14",
+  250933: "inv_misc_potionsetc",
   250934: "inv_potiond_2",
+  250935: "inv_potionf_4",
   250936: "inv_misc_potiona2",
   250937: "inv_potione_4",
+  250938: "trade_alchemy_dpotion_d12",
+  250939: "inv_misc_potionsetf",
+  250940: "inv_potiond_3",
+  250941: "inv_potionf_1",
+  250942: "inv_misc_potiona6",
+  250943: "inv_potione_6",
+  250944: "trade_alchemy_dpotion_d13",
+  250945: "inv_misc_potionsete",
+  250946: "inv_potiond_6",
+  250947: "inv_potionf_3",
+  250948: "inv_misc_potiona3",
+  250949: "inv_potione_2",
+  250950: "inv_potion_19",
+  250951: "trade_alchemy_dpotion_c26",
+  250952: "trade_alchemy_dpotion_c24",
+  250953: "inv_potion_33",
   250954: "inv_alchemy_80_potion02blue",
   250955: "inv_alchemy_80_potion02yellow",
   274273: "inv_potionc_5",

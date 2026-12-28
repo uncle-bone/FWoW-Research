@@ -43,7 +43,7 @@ local function entryMatches(entry, search)
         return true
     end
     local text = type(entry) == "table" and format("%s: %s", entry[1], entry[2]) or entry
-    return strlower(text):find(search, 1, true) ~= nil
+    return ns.Text.Lower(text):find(search, 1, true) ~= nil
 end
 
 -- How many of a release's entries the search finds (all of them without one).
@@ -271,7 +271,7 @@ end
 ---@param frame table the empty page
 ---@param shape? table our window's sizes (Page.lua): the releases in its left box at the module
 ---list's width, and the shown release's title, By Module, and the search box on a line over the
----notes in its right one, with no page title and no Defaults (the window has its own)
+---notes in its right one, with no page title
 function S.BuildChangelog(frame, shape)
     Kit.AddPageTitle(frame, L.CHANGELOG, shape)
     local listWidth = shape and shape.list or CHANGELOG_LIST_WIDTH
@@ -353,13 +353,10 @@ function S.BuildChangelog(frame, shape)
     end
     layoutStack(split.list)
 
-    -- Defaults and the search box at the top, as on the Modules page. The list keeps the releases
-    -- the search finds something in, and stays on the one shown while it's one of them, or else
-    -- shows the first.
-    -- Our window has Defaults in the strip under its title, for every tab.
-    local defaults = not shape and S.addPageDefaults(frame) or nil
-    local searchBox = Kit.AddSearchBox(frame, defaults, L.CHANGELOG_SEARCH, function(text)
-        search = text ~= "" and strlower(text) or nil
+    -- The search box at the top. The list keeps the releases the search finds something in, and
+    -- stays on the one shown while it's one of them, or else shows the first.
+    local searchBox = Kit.AddSearchBox(frame, nil, L.CHANGELOG_SEARCH, function(text)
+        search = text ~= "" and ns.Text.Lower(text) or nil
         empty.text:SetText(format(L.CHANGELOG_NO_MATCH, text))
         layoutStack(split.list)
         if shown and matches(shown) then
@@ -383,7 +380,13 @@ function S.BuildChangelog(frame, shape)
     -- A By Module checkbox left of the search box, like the Modules page's New, that groups the
     -- notes on the right under their modules instead of Added, Changed, and Fixed. Saved for the
     -- account, on by default: ns.db.changelogByModule is false once it's unchecked, nil while on.
-    local byModule = Kit.AddLabeledCheck(frame, searchBox or defaults, L.CHANGELOG_BY_MODULE,
+    local corner = searchBox
+    if not corner then
+        corner = CreateFrame("Frame", nil, frame)
+        corner:SetSize(1, 20)
+        corner:SetPoint("TOPRIGHT", -12, -19)
+    end
+    local byModule = Kit.AddLabeledCheck(frame, corner, L.CHANGELOG_BY_MODULE,
         function(checked)
             if checked then
                 ns.db.changelogByModule = nil

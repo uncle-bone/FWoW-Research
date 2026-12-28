@@ -1,37 +1,37 @@
--- The About page: what the addon is and how many modules are on across the top, with its version
--- and the game's at the right, then two columns. On the left the links (a button each, which
--- shows the link to copy), then who wrote the addon and the addons it works with, scrolling when
--- they run past the page's bottom; on the right every command, under the module that adds it,
--- with a search box. The Defaults button is at the top right like the Modules page's. Built the
--- first time it's shown; the module count, the credits' layout, and the commands of the modules
--- that are on are drawn again each time.
+-- The About page: the icon, the version, what the addon is, and how many modules are on across the
+-- top, with the language and the game's version at the right, then the links (each shows its link
+-- to copy). Under them, or in the window's two boxes, two columns: on the left who wrote the addon
+-- and the addons it works with, scrolling when they run past the page's bottom; on the right a
+-- table of every command and what it does, under the module that adds it, with a search box. Built
+-- the first time it's shown; the module count, the credits' layout, and the commands of the
+-- modules that are on are drawn again each time.
 local _, ns = ...
 
 local ipairs, format, concat = ipairs, string.format, table.concat
-local max = math.max
+local floor, max, min = math.floor, math.max, math.min
 local CreateFrame, GetBuildInfo, GetLocale, ReloadUI = CreateFrame, GetBuildInfo, GetLocale, ReloadUI
 local L = ns.L
 local S = ns.SettingsUI
 
 local LEFT = 16 -- the page's left margin
 local EDGE = 32 -- and its right one, which leaves room for the scroll bar
-local LEFT_WIDTH = 222 -- the links and credits column
+local LEFT_WIDTH = 222 -- the credits column
 local GUTTER = 28 -- between the columns, the line down its middle
 local BAR_GAP = 3 -- the left column's scroll bar, this far into the gutter
 local RIGHT = LEFT + LEFT_WIDTH + GUTTER -- where the commands column starts
-local COLUMNS_TOP = -152
+local HEADER = 74 -- the icon and the text beside it, down to the links
 local HEADING = 30 -- a heading, the line under it, and the space before what it heads
 local SECTION = 14 -- the space after a section, before the next heading
-local LINK_WIDTH, LINK_GAP = 108, 6 -- two link buttons fill the left column
-local LINK_PADDING = 24 -- room for the button's end caps around a link's text
-local LANGUAGE_WIDTH = 170 -- the Language dropdown, under the game's build
+local LINK_ROW, LINK_GAP = 20, 20 -- a row of links, and the space between two
+local COMMAND_SHARE, COMMAND_WIDE = 0.45, 300 -- the commands' own column: a share of the table, and its most
+local LANGUAGE_WIDTH = 170 -- the Language dropdown, over the game's build
 local LANGUAGE_LABEL = 80 -- and the room its label takes, left of it
 
 local WEBSITE = "https://github.com/xIGBClutchIx/ForeverPlusPlus"
 
 local metadata = ns.Metadata
 
--- A link can't be opened from the game, so each is a button that shows it in a popup to copy.
+-- A link can't be opened from the game, so a click on one shows it in a popup to copy.
 local LINKS = {
     { L.HOME_LINK_CURSEFORGE, "https://www.curseforge.com/wow/addons/foreverplusplus" },
     { L.HOME_LINK_WAGO, "https://addons.wago.io/addons/foreverplusplus" },
@@ -122,8 +122,8 @@ local function countModules()
     return on, total
 end
 
--- The top of the page: the icon, the name, what the addon is, and how many modules are on, with
--- the addon's version and the game's at the right.
+-- The top of the page: the icon, the name and version, what the addon is, and how many modules are
+-- on, with the language and the game's version at the right.
 local function buildHeader(frame, pageWidth, lay)
     local LEFT, EDGE = lay.headLeft, lay.edge -- where this page has them
     local icon = frame:CreateTexture(nil, "ARTWORK")
@@ -136,13 +136,13 @@ local function buildHeader(frame, pageWidth, lay)
     name:SetText(ns.title)
 
     local version = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge")
-    version:SetPoint("TOPRIGHT", -EDGE, lay.headTop - 4)
+    version:SetPoint("BOTTOMLEFT", name, "BOTTOMRIGHT", 8, 1)
     version:SetText(ns.version)
 
     -- For a bug report: which game build this is.
     local gameVersion, build = GetBuildInfo()
     local game = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    game:SetPoint("TOPRIGHT", version, "BOTTOMRIGHT", 0, -5)
+    game:SetPoint("TOPRIGHT", -EDGE, lay.headTop - 34)
     game:SetText(format(L.HOME_GAME_BUILD, gameVersion, build))
 
     -- Wraps before it would run into the game's version, or the Language dropdown under it.
@@ -164,7 +164,7 @@ local function buildHeader(frame, pageWidth, lay)
     update()
     frame:HookScript("OnShow", update) -- after /fpp or the Modules page changed some
 
-    -- The language the text is in, under the game's build: the client's, or one the player picks.
+    -- The language the text is in, over the game's build: the client's, or one the player picks.
     -- Every file read its text as it loaded, so a choice is saved and the interface reloaded.
     local chosen = ns.ChosenLanguage()
     local names = {}
@@ -193,7 +193,7 @@ local function buildHeader(frame, pageWidth, lay)
         end, name)
     end)
     if dropdown then
-        dropdown:SetPoint("TOPRIGHT", game, "BOTTOMRIGHT", 0, -8)
+        dropdown:SetPoint("TOPRIGHT", -EDGE, lay.headTop - 3)
         local label = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
         label:SetPoint("RIGHT", dropdown, "LEFT", -8, 0)
         label:SetText(L.LANGUAGE)
@@ -201,58 +201,36 @@ local function buildHeader(frame, pageWidth, lay)
     end
 end
 
--- The left column: links, credits, and the addons we work with.
+-- The links, one after another across the page under the header, wrapping where they run out of
+-- room. Gold text, not red buttons: each only shows its link. Returns the height they take.
+local function buildLinks(frame, lay, y, width)
+    local x, down = 0, 0
+    local function place(piece, wide)
+        if x > 0 and x + wide > width then
+            x, down = 0, down + LINK_ROW
+        end
+        piece:SetPoint("LEFT", frame, "TOPLEFT", lay.headLeft + x, y - down - LINK_ROW / 2)
+        x = x + wide + LINK_GAP
+    end
+    for _, link in ipairs(LINKS) do
+        local text = ns.SettingsKit.NewLink(frame, link[1], function()
+            ns.Prompt("ABOUT_LINK", L.HOME_COPY, link[2])
+        end)
+        ns.SettingsKit.AddTooltip(text, link[1], link[2])
+        place(text, text:GetWidth())
+    end
+    local hint = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    hint:SetText(L.HOME_LINK_HINT)
+    place(hint, ns.Text.Width(hint))
+    return down + LINK_ROW
+end
+
+-- The left column: credits, and the addons we work with.
 local function buildLeft(frame, lay)
     local LEFT = lay.left -- where this page has it
     local y = lay.leftTop
-    addHeading(frame, LEFT, y, L.HOME_LINKS, LEFT_WIDTH)
-    y = y - HEADING
-    local buttons = {}
-    for i, link in ipairs(LINKS) do
-        buttons[i] = ns.SettingsKit.NewButton(frame, link[1], LINK_WIDTH, function()
-            ns.Prompt("ABOUT_LINK", L.HOME_COPY, link[2])
-        end)
-    end
-    -- Two to a row, LINK_WIDTH each, the row filling the column. When one's text needs more, it
-    -- gets that and the other the rest. A pair whose text won't fit side by side (a longer
-    -- translation) takes a row each, the column's width.
-    local function need(button)
-        return button:GetTextWidth() + LINK_PADDING
-    end
-    local rows = 0
-    for i = 1, #buttons, 2 do
-        local first, second = buttons[i], buttons[i + 1]
-        if not second then
-            first:SetWidth(max(LINK_WIDTH, need(first)))
-            first:SetPoint("TOPLEFT", LEFT, y - rows * 26)
-            rows = rows + 1
-        elseif need(first) + LINK_GAP + need(second) <= LEFT_WIDTH then
-            local width = LINK_WIDTH
-            if need(first) > LINK_WIDTH and need(first) >= need(second) then
-                width = need(first)
-            elseif need(second) > LINK_WIDTH then
-                width = LEFT_WIDTH - LINK_GAP - need(second)
-            end
-            first:SetWidth(width)
-            second:SetWidth(LEFT_WIDTH - LINK_GAP - width)
-            first:SetPoint("TOPLEFT", LEFT, y - rows * 26)
-            second:SetPoint("TOPLEFT", LEFT + width + LINK_GAP, y - rows * 26)
-            rows = rows + 1
-        else
-            for _, button in ipairs({ first, second }) do
-                button:SetWidth(LEFT_WIDTH)
-                button:SetPoint("TOPLEFT", LEFT, y - rows * 26)
-                rows = rows + 1
-            end
-        end
-    end
-    y = y - rows * 26 - 2
-    local hint = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    hint:SetPoint("TOPLEFT", LEFT, y)
-    hint:SetText(L.HOME_LINK_HINT)
-    y = y - 12 - SECTION
 
-    -- Credits and the addons we work with scroll under the links, down to the page's bottom, for
+    -- They scroll, down to the page's bottom, for
     -- a longer translation or more credits. The bar sits in the gutter, left of its line, so the
     -- text keeps the column's width, and shows only when they don't fit.
     local scroll = ns.SettingsKit.NewScroll(frame, true)
@@ -320,8 +298,10 @@ local function buildCommands(frame, pageWidth, lay)
     content:SetSize(width, 1)
     scroll:SetScrollChild(content)
 
-    -- A row per command: the command with what follows it in gray, and its description under
-    -- it. Clicking one starts it in the chat box. Rows and group names are kept and reused.
+    -- A row per command: the command with what follows it in gray, and what it does in a column of
+    -- its own after it. Clicking one starts it in the chat box. Rows and group names are kept and
+    -- reused.
+    local commandWidth = floor(min(width * COMMAND_SHARE, COMMAND_WIDE))
     local rows, headers = {}, {}
     local query = ""
 
@@ -332,13 +312,13 @@ local function buildCommands(frame, pageWidth, lay)
         over:SetAllPoints()
         over:SetColorTexture(1, 1, 1, 0.08)
         row.command = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        row.command:SetPoint("TOPLEFT", 8, -3)
+        row.command:SetPoint("TOPLEFT", 8, -4)
+        row.command:SetWidth(commandWidth - 16)
         row.description = row:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-        row.description:SetPoint("TOPLEFT", row.command, "BOTTOMLEFT", 0, -1)
-        for _, text in ipairs({ row.command, row.description }) do
-            text:SetWidth(width - 16)
-            text:SetJustifyH("LEFT")
-        end
+        row.description:SetPoint("TOPLEFT", commandWidth, -4)
+        row.description:SetWidth(width - commandWidth - 8)
+        row.command:SetJustifyH("LEFT")
+        row.description:SetJustifyH("LEFT")
         row:SetScript("OnClick", function(self)
             local open = ChatFrameUtil and ChatFrameUtil.OpenChat or ChatFrame_OpenChat
             local line = self.line
@@ -350,7 +330,7 @@ local function buildCommands(frame, pageWidth, lay)
     end
 
     local function matches(line)
-        return query == "" or (line[1] .. " " .. line[2]):lower():find(query, 1, true)
+        return query == "" or ns.Text.Lower(line[1] .. " " .. line[2]):find(query, 1, true)
     end
 
     local function draw()
@@ -397,7 +377,7 @@ local function buildCommands(frame, pageWidth, lay)
                     row.command:SetText(plain(line[1]))
                 end
                 row.description:SetText(line[2])
-                local height = row.command:GetStringHeight() + row.description:GetStringHeight() + 7
+                local height = max(row.command:GetStringHeight(), row.description:GetStringHeight()) + 8
                 row:SetHeight(height)
                 row:ClearAllPoints()
                 row:SetPoint("TOPLEFT", 0, y)
@@ -416,7 +396,7 @@ local function buildCommands(frame, pageWidth, lay)
 
     -- On the heading's row, its right edge the column's.
     local box = ns.SettingsKit.AddSearchBox(frame, nil, L.HOME_COMMANDS_SEARCH, function(text)
-        query = text:lower()
+        query = ns.Text.Lower(text)
         draw()
     end)
     if box then
@@ -431,40 +411,39 @@ end
 
 ---Draws the About page, the first time it's shown.
 ---@param frame table the empty page
----@param shape? table our window's sizes (Page.lua): the links and credits in its left box, and
----the header over the commands in its right one, with no title and no Defaults (the window has
----its own)
+---@param shape? table our window's sizes (Page.lua): the credits in its left box, and the header
+---over the commands in its right one, with no title
 function S.BuildAbout(frame, shape)
     ns.SettingsKit.AddPageTitle(frame, L.ABOUT, shape)
     -- The NEW tag on the Minimap Button can go. On every show, since Reset Welcome sets it again.
     ns.SetWelcome(false)
     frame:HookScript("OnShow", function() ns.SetWelcome(false) end)
-    -- Our window has Defaults in the strip under its title, for every tab.
-    if not shape then
-        S.addPageDefaults(frame)
-    end
 
     local pageWidth = frame:GetWidth()
     pageWidth = pageWidth > 0 and pageWidth or 615
 
-    -- Where each piece goes: the two columns under the header, or the two boxes of our window.
-    local lay = { left = LEFT, leftTop = COLUMNS_TOP, leftBottom = 10, headLeft = LEFT, headTop = -66,
-        right = RIGHT, top = COLUMNS_TOP, edge = EDGE }
+    -- Where each piece goes: the two columns under the header and its links, or the two boxes of
+    -- our window.
+    local lay = { left = LEFT, leftBottom = 10, headLeft = LEFT, headTop = -66, right = RIGHT, edge = EDGE }
     if shape then
         local left = 7 + (shape.list - LEFT_WIDTH) / 2 -- the column in the middle of the list's box
         local top = -(shape.top + 4)
         lay = { left = left, leftTop = top, leftBottom = 10, headLeft = shape.paneLeft + 4, headTop = top,
-            right = shape.paneLeft + 4, top = top - 86, edge = shape.paneRight }
-    else
+            right = shape.paneLeft + 4, edge = shape.paneRight }
+    end
+    buildHeader(frame, pageWidth, lay)
+    local linksTop = lay.headTop - HEADER
+    lay.top = linksTop - buildLinks(frame, lay, linksTop, pageWidth - lay.headLeft - lay.edge) - 16
+    if not shape then
+        lay.leftTop = lay.top
         -- Down the middle of the gutter between the columns.
         local divider = frame:CreateTexture(nil, "ARTWORK")
         divider:SetColorTexture(1, 1, 1, 0.15)
         divider:SetWidth(1)
-        divider:SetPoint("TOPLEFT", RIGHT - GUTTER / 2, COLUMNS_TOP)
+        divider:SetPoint("TOPLEFT", RIGHT - GUTTER / 2, lay.top)
         divider:SetPoint("BOTTOMLEFT", RIGHT - GUTTER / 2, 10)
     end
 
-    buildHeader(frame, pageWidth, lay)
     buildLeft(frame, lay)
     buildCommands(frame, pageWidth, lay)
 end

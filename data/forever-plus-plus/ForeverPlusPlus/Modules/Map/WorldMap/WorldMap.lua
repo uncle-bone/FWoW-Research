@@ -107,9 +107,7 @@ module.internal = {}
 
 -- The OpenMap addon's map shows many zones at once, and ns.MapPins draws every layer's icons
 -- over all of them (Quest Pins', Gathering Map's, and Townsfolk's too, not only this module's).
--- The setting is the world map's module's; its checkbox sits in Points of Interest
--- (PointsOfInterest.lua) and only shows with OpenMap installed. With this module off, the icons
--- are drawn as they are with it checked.
+-- Its checkbox is Use Installed Addons' OpenMap part (CompatibleAddons.lua).
 
 -- Faded Opacity ------------------------------------------------------------------------------------
 -- The game fades the map to half while the player moves with it open (WorldMapMixin:OnShow gives

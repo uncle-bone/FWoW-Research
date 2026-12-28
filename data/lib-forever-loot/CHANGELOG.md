@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12.28.2
+
+- New loot: 1 item.
+  - Uldaman, Shared: Pattern: Fiery Cord (254042)
+- Chances updated from players' drops: 41 loot rows.
+- Where else items drop: 2684 items, from 1776 creatures and 470 objects (13 new, 173 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 372 bosses, 38 instances, 6563 item references, 6221 items; everything matches.
+
+## 2026.12.28
+
+- Where else items drop: 2671 items, from 1771 creatures and 470 objects (3 new, 47 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 372 bosses, 38 instances, 6549 item references, 6208 items; everything matches.
+
 ## 2026.12.27.2
 
 - Chances updated from players' drops: 103 loot rows.

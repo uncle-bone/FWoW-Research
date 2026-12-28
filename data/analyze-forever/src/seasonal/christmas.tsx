@@ -73,4 +73,30 @@ const Lights = () => (
   ))} />
 );
 
-export const christmas: Look = { Mark: Tree, Behind, Front, Garland: Lights, overlay: { name: 'snow', kind: 'snow' } };
+/** An ice princess with a braid over her shoulder. Our own drawing, 64 by 64. */
+const IcePrincess = () => (
+  <>
+    <circle cx="32" cy="32" r="32" fill="#2f6fb0" />
+    <path d="M10 64 Q12 47 32 46 Q52 47 54 64 Z" fill="#8fdcf5" />
+    <path d="M22 48 Q32 58 42 48 L38 45 H26 Z" fill="#f6d3bd" />
+    <path d="M27 38 H37 V50 Q32 54 27 50 Z" fill="#eebfa5" />
+    <path d="M13 28 Q12 6 33 6 Q53 7 51 29 Q50 40 44 43 H20 Q14 39 13 28 Z" fill="#e9cf8a" />
+    <path d="M18 27 Q18 15 32 15 Q46 15 46 27 Q46 44 32 46 Q18 44 18 27 Z" fill="#fbe0cf" />
+    <path d="M16 30 Q14 10 33 9 Q50 9 49 29 Q45 18 34 17 Q24 24 16 30 Z" fill="#f8e6ae" />
+    <path d="M22 12 Q30 7 40 11 M19 19 Q26 12 35 12" fill="none" stroke="#d3b266" strokeWidth="1.4" strokeLinecap="round" />
+    <ellipse cx="25.5" cy="30" rx="3" ry="3.8" fill="#fff" /><ellipse cx="38.5" cy="30" rx="3" ry="3.8" fill="#fff" />
+    <circle cx="25.8" cy="30.5" r="2.3" fill="#1f5f9c" /><circle cx="38.2" cy="30.5" r="2.3" fill="#1f5f9c" />
+    <path d="M21.5 27.5 Q25 24.5 29 27 M35 27 Q39 24.5 42.5 27.5" fill="none" stroke="#5b4030" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M27.5 38 Q32 42.5 36.5 38 Q32 39.5 27.5 38 Z" fill="#c43d5c" stroke="#c43d5c" strokeLinejoin="round" />
+    <circle cx="22" cy="36" r="2.4" fill="#f3a99a" opacity=".6" /><circle cx="42" cy="36" r="2.4" fill="#f3a99a" opacity=".6" />
+    <g fill="#f3dc9a" stroke="#c9a658" strokeWidth="1.2">
+      <ellipse cx="48" cy="38" rx="5" ry="4.5" /><ellipse cx="49" cy="45" rx="4.8" ry="4.3" /><ellipse cx="47.5" cy="52" rx="4.3" ry="4" /><path d="M44 55 Q47 58 45 63 Q51 61 51 55 Z" />
+    </g>
+    <path d="M32 0 V9 M28 2 L36 7 M36 2 L28 7" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+  </>
+);
+
+export const christmas: Look = {
+  Mark: Tree, Behind, Front, Garland: Lights, overlay: { name: 'snow', kind: 'snow' },
+  overlayButton: { Icon: IcePrincess, start: 'Let it snow', stop: "Don't let it snow" },
+};

@@ -235,10 +235,23 @@ same({ internal.BankAlt({ ["?"] = "A" }, characters, "PvE", "-") }, { "Bank-Vaul
 same({ internal.BankAlt({ ["?"] = "A" }, characters, nil, "-") }, { "Bank-Vault", characters[1] },
     "bank alt: and while it isn't")
 same({ internal.BankAlt({ PvE = "B" }, characters, "PvE", "-") }, { nil, "self" }, "bank alt: never the character playing")
-same({ internal.BankAlt({ ["?"] = "C" }, characters, "PvE", "-") }, { nil, "realm" }, "bank alt: never another realm's")
+same({ internal.BankAlt({ PvE = "C" }, characters, "PvE", "-") }, { nil, "realm" }, "bank alt: never another realm's")
+same({ internal.BankAlt({ ["?"] = "C" }, characters, "PvE", "-") }, { nil, "none" },
+    "bank alt: another realm's, picked where the realm wasn't known, is that realm's pick")
+eq(internal.BankAltSlot({ ["?"] = "C" }, characters, "PvE"), nil, "bank alt slot: so this realm's goes under its own")
 same({ internal.BankAlt({ PvE = "Z" }, characters, "PvE", "-") }, { nil, "none" }, "bank alt: none once forgotten")
 same({ internal.BankAlt({}, characters, "PvE", "-") }, { nil, "none" }, "bank alt: none picked")
 same({ internal.BankAlt(nil, characters, "PvE", "-") }, { nil, "none" }, "bank alt: none saved")
+same({ internal.BankAlt({ PvE = "A" }, characters, nil, "-") }, { "Bank-Vault", characters[1] },
+    "bank alt: a pick made where the realm was known counts where it isn't")
+same({ internal.BankAlt({ PvE = "A", PvP = "Z" }, characters, nil, "-") }, { "Bank-Vault", characters[1] },
+    "bank alt: a forgotten character's pick doesn't stand in its way")
+same({ internal.BankAlt({ PvE = "A", PvP = "C" }, characters, nil, "-") }, { nil, "none" },
+    "bank alt: never a guess between two realms' picks")
+eq(internal.BankAltSlot({ PvE = "A" }, characters, nil), "PvE", "bank alt slot: where the pick in use is kept")
+eq(internal.BankAltSlot({ ["?"] = "A" }, characters, "PvE"), "?", "bank alt slot: so clearing it clears that one")
+eq(internal.BankAltSlot({ PvE = "A", ["?"] = "C" }, characters, "PvE"), "PvE", "bank alt slot: the realm's own first")
+eq(internal.BankAltSlot({}, characters, "PvE"), nil, "bank alt slot: none")
 
 -- What a visit took -------------------------------------------------------------------------------------
 

@@ -297,12 +297,10 @@ local function getLootPatterns()
     return lootPatterns
 end
 
-local standingPattern -- "You are now %s with %s."
 -- Hated to Neutral, male and female: reaching these is a step down, or (Neutral) not worth a shot.
 local lowStandings
-local function getStanding()
-    if standingPattern == nil then
-        standingPattern = toPattern(FACTION_STANDING_CHANGED) or false
+local function isLow(standing)
+    if not lowStandings then
         lowStandings = {}
         for i = 1, 4 do
             for _, text in ipairs({ _G["FACTION_STANDING_LABEL" .. i],
@@ -311,7 +309,7 @@ local function getStanding()
             end
         end
     end
-    return standingPattern
+    return lowStandings[standing] or false
 end
 
 -- Events --------------------------------------------------------------------------------------
@@ -334,12 +332,14 @@ local function onLoot(_, text)
 end
 
 local function onStanding(_, text)
-    local pattern = getStanding()
-    if not (pattern and ns.IsText(text)) then
+    if not (ns.IsText(text) and type(FACTION_STANDING_CHANGED) == "string") then
         return
     end
-    local standing = text:match(pattern)
-    if standing and not lowStandings[standing] then
+    -- "You are now %s with %s.": the standing is its first argument, which some languages put
+    -- after the faction's name.
+    local args = ns.Text.FormatArgs(FACTION_STANDING_CHANGED, text)
+    local standing = args and args[1]
+    if standing and not isLow(standing) then
         request(L.AUTOSCREENSHOT_REPUTATION)
     end
 end

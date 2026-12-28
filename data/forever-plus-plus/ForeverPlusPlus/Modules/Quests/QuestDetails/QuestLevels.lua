@@ -117,7 +117,7 @@ end
 -- as the gossip window's are. Gray Quest Icons and Forever Quest Icons draw on the same list.
 module.preview = {
     stage = "window", kind = "gossip", title = ns.Previews.GiverTitle, rows = ns.Previews.GiverQuests,
-    tab = L.QUESTGIVERS_TITLE,
+    tab = L.FOREVERQUESTICONS_GIVERS,
     paint = function(stage, on)
         if on then
             for _, row in ipairs(stage.rows) do

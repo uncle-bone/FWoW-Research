@@ -82,6 +82,8 @@ CreateFrame = function()
     frame.Show = function(self) self.shown = true end
     frame.Hide = function(self) self.shown = false end
     frame.SetSize = function(self, width) self.size = width end
+    frame.SetFrameLevel = function(self, level) self.level = level end
+    frame.GetFrameLevel = function(self) return self.level or 0 end
     return frame
 end
 GameTooltip = { IsOwned = function() return false end }
@@ -181,3 +183,33 @@ eq(showing(), "0.7@20", "refresh: turned on while closed, it shows")
 icons:Disable()
 icons:Refresh()
 eq(showing(), "", "refresh: a layer that's off isn't drawn, open map or not")
+
+-- Which icon draws over which: by frame level, on Blizzard's scale. `above` clears the ring of a
+-- plain icon (a level over it), and an icon frame used again takes the level of what it shows now.
+close()
+WorldMapFrame.GetPinFrameLevelsManager = function()
+    return { GetValidFrameLevel = function() return 2015 end }
+end
+ns.MinimapPins = { NewRing = function() return setmetatable({}, QUIET) end, PlaceRing = function() end }
+local infos = { { ring = true }, { above = 1 }, { below = true }, { above = 2 } }
+local stacked = ns.MapPins.New(function(_, add)
+    for _, info in ipairs(infos) do
+        info.atlas, info.size = "icon", 10
+        add(0.5, 0.5, info)
+    end
+end)
+local function levels()
+    local out = {}
+    for i, pin in ipairs(stacked.pins) do
+        out[i] = pin.level - 2015
+    end
+    return table.concat(out, " ")
+end
+stacked:Enable()
+open()
+eq(levels(), "0 3 -1 4", "levels: above over the rest, a higher one over a lower, below under them")
+eq(stacked.pins[2].level > stacked.pins[1].ringFrame.level, true, "levels: above is over a plain icon's ring")
+infos[1], infos[2] = infos[2], infos[1]
+stacked:Refresh()
+eq(levels(), "3 0 -1 4", "levels: an icon used again takes its new level")
+stacked:Disable()

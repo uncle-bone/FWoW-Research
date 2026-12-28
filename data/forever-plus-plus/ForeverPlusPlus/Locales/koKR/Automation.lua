@@ -47,8 +47,9 @@ L.AUTOOPEN_SPECIAL = "특별한 용기도 열기"
 L.AUTOOPEN_SPECIAL_DESC = "보통은 직접 결정하도록 남겨 두는 몇몇 용기도 엽니다. 공격대와 필드 우두머리의 보석 "
     .. "자루, 명절 선물, 그리고 퀘스트 아이템이나 제조법, 장비가 든 궤짝과 상자입니다."
 L.AUTOOPEN_PICK_LOCKS = "오른쪽 클릭으로 자물쇠 따기"
-L.AUTOOPEN_PICK_LOCKS_DESC = "가방에서 잠긴 금고를 오른쪽 클릭하면 자물쇠 따기를 시전하고, 이어서 "
-    .. "엽니다."
+L.AUTOOPEN_PICK_LOCKS_DESC = "가방에서 잠긴 금고를 오른쪽 클릭하면 자물쇠 따기를 시전합니다. '용기 자동 열기' 기능이 켜져 있으면 이어서 저절로 "
+    .. "열립니다."
+L.PICKLOCKS_CLASS = "이 캐릭터는 자물쇠를 딸 수 없으므로 아무것도 바뀌지 않습니다."
 L.AUTOOPEN_CHAT_DESC = "무엇을 열었는지 대화창에 알립니다."
 L.AUTOOPEN_OPENED = "열었습니다: %s." -- one or more item links, each maybe with a count
 L.AUTOOPEN_COUNT = "%s x%d" -- item link, how many
@@ -131,8 +132,7 @@ L.GATHERINGTRACKING_BLOCKED = "게임이 '추적 유지'의 추적 변경을 막
 
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "작은 도우미"
-L.SMALLHELPERS_DESC = "무기를 집어넣고, 전장에서 자동으로 이동하며, 동영상을 건너뛰고, 애완동물을 "
-    .. "꺼내 두고, 특성에 맞춰 장비를 바꾸고, 소리 장치를 따라가며 생물 소리를 끕니다."
+L.SMALLHELPERS_DESC = "무기를 집어넣고, 전장에서 자동으로 이동하며, 동영상을 건너뛰고, 애완동물을 꺼내 두고, 소리 장치를 따라가며 생물 소리를 끕니다."
 
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "생물 소리 끄기"
@@ -186,17 +186,6 @@ L.AUTOCOMPANION_NOTICE_DESC = "전장이나 투기장에서는 소환하지 않�
 L.AUTOCOMPANION_BLOCKED = "게임이 '애완동물 자동 소환'의 소환을 막았습니다."
 L.AUTOCOMPANION_BLOCKED_DESC = "/reload 할 때까지 멈춥니다."
 
--- TalentGear
-L.TALENTGEAR_TITLE = "특성별 장비 구성"
-L.TALENTGEAR_DESC = "특성 1과 특성 2 사이를 전환할 때 장비 구성 하나를 착용합니다. 장비 구성은 "
-    .. "장비 관리창에서 만들며, 선택은 캐릭터별로 저장됩니다."
-L.TALENTGEAR_PRIMARY = "특성 1"
-L.TALENTGEAR_SECONDARY = "특성 2"
-L.TALENTGEAR_SET_DESC = "이 특성으로 전환할 때 착용할 장비 구성을 선택합니다."
-L.TALENTGEAR_NONE = "없음"
-L.TALENTGEAR_NOTICE = "전투 중에는 장비를 바꿀 수 없으므로 전투가 끝난 뒤 착용합니다."
-L.TALENTGEAR_CHAT_DESC = "어떤 장비 구성을 착용했는지 대화창에 알립니다."
-L.TALENTGEAR_EQUIPPED = "%s 착용."
 
 -- MountGear
 L.MOUNTGEAR_TITLE = "탈것 속도 장비"
@@ -318,23 +307,6 @@ L.WHISPERINVITE_INVITED = "귓속말 요청으로 초대했습니다: %s" -- pla
 L.WHISPERINVITE_CONVERTED = "파티를 공격대로 바꾸고 초대했습니다: %s" -- player name
 L.WHISPERINVITE_FULL = "귓속말로 초대를 요청했지만 파티가 가득 찼습니다: %s" -- player name
 
--- AutoConfirm
-L.AUTOCONFIRM_TITLE = "자동 확인"
-L.AUTOCONFIRM_DESC = "기존 마법부여 효과를 덮어쓸 때 확인 창에서 자동으로 '예'를 선택합니다. 마법부여 숙련도를 "
-    .. "올릴 때 마법부여 한 번에 클릭 한 번이면 됩니다. 착용하면 귀속되는 아이템을 착용할 때도 "
-    .. "확인할 수 있습니다."
-L.AUTOCONFIRM_REPLACE = "마법부여 교체"
-L.AUTOCONFIRM_REPLACE_DESC = "기존 마법부여 효과를 덮어쓸 때 확인 창에서 자동으로 '예'를 선택합니다."
-L.AUTOCONFIRM_BIND = "아이템 귀속"
-L.AUTOCONFIRM_BIND_DESC = "마법부여로 아이템이 캐릭터에 귀속될 때 자동으로 확인합니다. 귀속된 아이템은 거래하거나 "
-    .. "경매장에 올릴 수 없습니다."
-L.AUTOCONFIRM_TRADEBIND = "거래 중 귀속"
-L.AUTOCONFIRM_TRADEBIND_DESC = "거래창에서 시전한 마법부여가 아이템을 귀속시킬 수 있다는 경고를 닫아 거래가 "
-    .. "계속되게 합니다."
-L.AUTOCONFIRM_EQUIPBIND = "귀속되는 아이템 착용"
-L.AUTOCONFIRM_EQUIPBIND_DESC = "아이템을 착용하면 캐릭터에 귀속된다는 경고를 자동으로 확인해 바로 착용합니다. "
-    .. "아이템은 묻지 않고 귀속됩니다. 귀속된 아이템은 거래하거나 경매장에 올릴 수 없습니다."
-
 -- AutoRelease
 L.AUTORELEASE_TITLE = "사망 시 자동 이동"
 L.AUTORELEASE_DESC = "전장에서 사망하면 자동으로 '지금 이동'을 선택합니다. 스스로 부활할 수 있거나 다른 "
@@ -370,7 +342,6 @@ L.SKIPCINEMATICS_RESET_DESC = "어떤 인게임 영상과 동영상을 봤는지
     .. "합니다."
 L.SKIPCINEMATICS_RESET_CONFIRM = "어떤 인게임 영상과 동영상을 봤는지 기록을 지우시겠습니까?"
 L.SKIPCINEMATICS_RESET_DONE = "본 영상 기록을 지웠습니다."
-
 
 -- FishingKey (Fishing): Fishing Cast and Fishing Key, its parts
 L.FISHING_TITLE = "낚시"
@@ -433,7 +404,6 @@ L.FISHINGKEY_NO_POLE = "가방에 낚싯대가 없습니다."
 L.FISHINGKEY_UNBOUND = "%s 아이템은 착용하면 귀속되므로 처음에는 직접 착용하세요." -- an item link
 L.FISHINGKEY_BAGS_FULL = "가방이 가득 차서 %s 아이템을 그대로 착용합니다." -- an item link
 L.FISHINGKEY_MISSING = "%s 아이템을 다시 착용하지 못했습니다: 가방에 없습니다." -- an item link
-
 
 -- AutoWeaponBuff
 L.AUTOWEAPONBUFF_TITLE = "자동 무기 강화"

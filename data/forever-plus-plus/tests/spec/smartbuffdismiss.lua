@@ -44,8 +44,8 @@ local function advance(seconds)
         end
     end
 end
-local macros = ns.modules.Macros
-local part, internal = macros.partsByKey.smartBuff, macros.internal
+local part = ns.modules.SmartBuff
+local internal, macros = part.internal, part.macros
 ns.Frames.StyledBox, ns.Frames.StyleBox, ns.IconStyle.New = noop, noop, noop
 ns.EditMode, ns.Keys.Label, ns.Fonts.Apply = noop, noop, noop
 ns.AfterCombat = function(fn) if not combat then fn() end end
@@ -65,14 +65,13 @@ ns.Consumables.WellFed = function() return false end
 ns.Consumables.WellFedInBags = function()
     return { { id = 20452, level = 45, itemLevel = 55, count = 1 } }
 end
-internal.Ready = function() return true end
-internal.Mark = function() end
-internal.Write = function(_, body) assert(not combat) text = body return true end
+ns.Macros.Ready = function() return true end
+macros.Mark = function() end
+macros.Write = function(_, body) assert(not combat) text = body return true end
 key.SetAttribute = function(self, k, v) assert(not combat) self[k] = v end
 part.On = function(_, event, fn) events[event] = fn end
 part.OnUnit = function() end
 part.enabled = true
-macros.db = { left = {} }
 part.db = { smartBuffReminder = true, smartBuffReminderWhen = "always", smartBuffScale = 100,
     smartBuffDismiss = 1, smartBuffElixirs = true, smartBuffFood = true }
 part:OnEnable()

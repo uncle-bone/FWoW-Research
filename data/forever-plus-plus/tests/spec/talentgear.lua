@@ -18,7 +18,7 @@ local ns = T.Whole(function(e)
         return { Cancel = function() timer = nil end }
     end }
 end)
-local m = ns.modules.SmallHelpers
+local m = ns.modules.TalentPlanner
 local part = m.partsByKey.talentGear
 local events, options = {}, {}
 part.db, part.enabled = m.defaults, true

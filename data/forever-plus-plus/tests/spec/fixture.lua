@@ -40,6 +40,8 @@ local CHANGED = {
     -- "off" reads unticked.
     ["WaylaidCrates.costs"] = false,
     ["WaylaidCrates.list"] = false,
+    -- Buff Timers' Sort Buffs dropdown became a checkbox part (layout 55), with the side under it.
+    ["BuffTimers.sort"] = true,
 }
 
 -- Every Chat Messages checkbox became a dropdown (layout 47): false reads Off, true Forever++ Style.

@@ -4,7 +4,9 @@
 -- turns toward the waypoint as you turn, with the distance under it, for the pin set by /way or
 -- by clicking the map, or with Follow Selected Quest, for the quest selected on the map, or with
 -- Point to Corpse, for the player's corpse while they're a ghost. It reads only the player's own
--- position and facing, never another unit's. Clear Pin on Arrival takes the pin away once the
+-- position and facing, never another unit's. Arrow Style's Bold draws it bigger over a shadow of
+-- its own, brighter while the player heads for the spot and fading as they turn away; Plain is
+-- the small one it always was. Clear Pin on Arrival takes the pin away once the
 -- player is within its distance (5 to 100 yards, 10 by default), where the arrow and the marker
 -- go too. Time to Arrive adds the time left after the distance,
 -- from how fast the distance is closing (Lib/Arrival). Text after /way's coordinates is the pin's
@@ -19,7 +21,7 @@
 -- with it, for Dismiss For's minutes, as a right click on Smart Buff's button hides its buff: never
 -- saved, and a new map pin brings them back at once, since that's where the player means to go
 -- now. Its tooltip, which says so, has a checkbox of its own. Off, the arrow takes no mouse.
--- Hide Waypoints, a click on Quest Tracker's Waypoint Style Button or its own key, hides the
+-- Hide Waypoints, a click on Quest Tracker's Show/Hide Waypoints button or its own key, hides the
 -- arrow and the marker until it's clicked again, for while another addon leads the way (a
 -- leveling guide's arrow): saved per character, as Quick Post's hidden items are, so it lasts
 -- through a reload, and nothing but that click or key ends it. It wins over the dismissal, and
@@ -49,6 +51,7 @@ local module = ns.NewModule("Waypoints", L.WAYPOINTS_DESC, {
     eta = false,
     style = "arrow", -- "arrow" on screen, a marker "world" over the spot, or "both"
     markerScale = 100, -- percent, the marker in the world's
+    arrowStyle = "bold", -- or "plain", the small arrow up to 1.10.0
     scale = 100, -- percent
     x = 0, -- the arrow's offset from the center of the screen
     y = 296, -- near the top, under the Compass Bar's spot
@@ -67,6 +70,8 @@ module.title = L.WAYPOINTS_TITLE
 module.presets = { developer = { options = { eta = true } } } -- Time to Arrive
 module.group = "map"
 module.added = "0.8.0"
+
+ns.Store.Keep(54, "Waypoints", { arrowStyle = "plain" })
 
 -- 0.8.x saved every default as if the player chose it, so an arrow at (0, 530) is 0.8.4's
 -- default, not a place the player picked: let it take today's.
@@ -104,7 +109,7 @@ local function markerStyle()
     return worldStyle() or bothStyle()
 end
 
--- Whether Hide Waypoints (the Waypoint Style Button's click) hides the arrow and the
+-- Whether Hide Waypoints (the Show/Hide Waypoints button's click) hides the arrow and the
 -- marker. False until the settings load at login, since Quest Tracker's button may ask first.
 local function isHidden()
     local hidden = module.db and module.db.hidden
@@ -129,6 +134,12 @@ module.options = ns.Options({
         name = L.WAYPOINTS_MARKER_SIZE, description = L.WAYPOINTS_MARKER_SIZE_DESC, requires = "arrow",
         section = L.WAYPOINTS_SECTION_MARKER, added = "1.10.0",
         shown = function(db) return displayStyle(db) ~= "arrow" end }),
+    { key = "arrowStyle", name = L.WAYPOINTS_ARROW_STYLE, description = L.WAYPOINTS_ARROW_STYLE_DESC,
+        requires = "arrow", section = L.WAYPOINTS_SECTION_ARROW, added = "2.0.0",
+        choices = {
+            { "bold", L.WAYPOINTS_ARROW_STYLE_BOLD },
+            { "plain", L.WAYPOINTS_ARROW_STYLE_PLAIN },
+        } },
     -- These steer the arrow, which also shows in the marker's place where the game gives no spot.
     { key = "quest", name = L.WAYPOINTS_QUEST, description = L.WAYPOINTS_QUEST_DESC,
         requires = "arrow", section = L.WAYPOINTS_SECTION_ARROW, added = "0.9.0" },
@@ -404,6 +415,10 @@ local toward = WorldMap.FromPlayer
 local ARROW_ATLAS = "Navigation-Tracked-Arrow" -- the arrow of Blizzard's own waypoint marker
 local ARROW_TEXTURE = "Interface\\Minimap\\MiniMap-QuestArrow" -- older art, if the atlas is gone
 local SIZE = 48
+local PLAIN_SIZE, BOLD_SIZE = SIZE * 0.6, SIZE * 0.8 -- the arrow's own, by Arrow Style
+local SHADOW = { size = 1.12, down = 1.5, alpha = 0.6 } -- Bold's, the arrow again in black under it
+local ON_COURSE = math.pi / 6 -- how near the way it brightens: 30 degrees to either side
+local GLOW, AWAY = 0.45, 0.5 -- how much brighter it is dead ahead, and how strong pointing back
 -- Every frame: the arrow's turn and the marker's place at the screen's edge are what the eye
 -- follows, and at 0.03 seconds (about 33 a second) they stepped behind a UI drawn at 100 or more,
 -- most of all the clamped marker, which the game's region doesn't carry. What each turn reads is
@@ -432,6 +447,56 @@ local onArrowClick, onArrowEnter -- with the dismissal, below
 -- "120 yds", like Blizzard's own marker.
 local distanceText = ns.Text.Yards
 
+-- The arrow's art: Blizzard's, or the older texture if the atlas is gone.
+local function newArrow(f, layer, level)
+    local texture = f:CreateTexture(nil, layer, nil, level)
+    if ns.Frames.HasAtlas(ARROW_ATLAS) then
+        texture:SetAtlas(ARROW_ATLAS)
+    else
+        texture:SetTexture(ARROW_TEXTURE)
+    end
+    return texture
+end
+
+-- Turns an arrow to `radians` counter-clockwise from straight ahead. Bold's shadow turns with it,
+-- and it says how near the player's way it is: brightest dead ahead, faintest behind them.
+local function pointArrow(f, radians)
+    f.arrow:SetRotation(radians)
+    if not f.bold then
+        return
+    end
+    f.shadow:SetRotation(radians)
+    f.glow:SetRotation(radians)
+    local off = math.abs(atan2(math.sin(radians), math.cos(radians))) -- 0 ahead, pi behind
+    local alpha = 1 - (1 - AWAY) * off / math.pi
+    f.arrow:SetAlpha(alpha)
+    f.shadow:SetAlpha(SHADOW.alpha * alpha)
+    f.glow:SetAlpha(off < ON_COURSE and GLOW * (1 - off / ON_COURSE) or 0)
+end
+
+-- Draws an arrow in Arrow Style's look. The shadow and the glow are made the first time it's Bold.
+local function styleArrow(f)
+    local bold = module.db.arrowStyle ~= "plain"
+    f.bold = bold
+    if bold and not f.shadow then
+        f.shadow = newArrow(f, "BORDER")
+        f.shadow:SetVertexColor(0, 0, 0)
+        f.shadow:SetPoint("CENTER", 0, -SHADOW.down)
+        f.shadow:SetSize(BOLD_SIZE * SHADOW.size, BOLD_SIZE * SHADOW.size)
+        f.glow = newArrow(f, "ARTWORK", 1)
+        f.glow:SetBlendMode("ADD")
+        f.glow:SetAllPoints(f.arrow)
+    end
+    if f.shadow then
+        f.shadow:SetShown(bold)
+        f.glow:SetShown(bold)
+    end
+    local size = bold and BOLD_SIZE or PLAIN_SIZE
+    f.arrow:SetSize(size, size)
+    f.arrow:SetAlpha(1)
+    f.distance:SetPoint("TOP", f, "BOTTOM", 0, bold and 0 or 4) -- clear of the bigger arrow
+end
+
 -- The arrow with its two lines of text: the one on screen, and a second on the module's page.
 local function newFrame(parent)
     ---@type table
@@ -441,18 +506,12 @@ local function newFrame(parent)
     f:SetScript("OnMouseUp", function(self, button) onArrowClick(self, button) end)
     f:SetScript("OnEnter", function(self) onArrowEnter(self) end)
     f:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    f.arrow = f:CreateTexture(nil, "ARTWORK")
+    f.arrow = newArrow(f, "ARTWORK")
     f.arrow:SetPoint("CENTER")
-    if ns.Frames.HasAtlas(ARROW_ATLAS) then
-        f.arrow:SetAtlas(ARROW_ATLAS)
-    else
-        f.arrow:SetTexture(ARROW_TEXTURE)
-    end
-    f.arrow:SetSize(SIZE * 0.6, SIZE * 0.6)
     f.distance = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    f.distance:SetPoint("TOP", f, "BOTTOM", 0, 4)
     f.quest = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     f.quest:SetPoint("TOP", f.distance, "BOTTOM", 0, -2)
+    styleArrow(f)
     f:Hide()
     return f
 end
@@ -755,7 +814,7 @@ local function updateArrow()
         frame:Hide()
         return nil
     end
-    frame.arrow:SetRotation(angle - facing)
+    pointArrow(frame, angle - facing)
     local rounded = floor(yards + 0.5)
     -- Fed every turn; the estimator keeps a sample a few times a second and forgets the old ones
     -- by itself when the arrow was down a while or the target jumped.
@@ -997,7 +1056,7 @@ end
 local function sample(active)
     shownYards, shownSeconds, shownTitle = nil, nil, nil -- the sample's text replaces update's
     if active then
-        frame.arrow:SetRotation(0)
+        pointArrow(frame, 0)
         frame.distance:SetText(distanceLine(120, module.db.eta and 45 or nil))
         frame.quest:SetText(module.db.quest and module.db.questName and L.WAYPOINTS_QUEST_NAME_SAMPLE
             or "")
@@ -1060,7 +1119,7 @@ local sampleYards, sampleSeconds -- what the distance lines say now, so they're 
 
 local function drawSample()
     local f, now = sampleArrow, GetTime()
-    f.arrow:SetRotation(SAMPLE_TURN * math.sin(now / SAMPLE_TURN_SECONDS * 2 * math.pi))
+    pointArrow(f, SAMPLE_TURN * math.sin(now / SAMPLE_TURN_SECONDS * 2 * math.pi))
     local yards = SAMPLE_FAR - (now * SAMPLE_SPEED) % (SAMPLE_FAR - SAMPLE_NEAR)
     local rounded = floor(yards + 0.5)
     local seconds = module.db.eta and floor(yards / SAMPLE_SPEED) or nil
@@ -1096,6 +1155,7 @@ module.preview = {
         local arrowScale, markerScale = db.scale / 100, db.markerScale / 100
         f:SetScale(arrowScale)
         f:SetShown(db.arrow and showArrow)
+        styleArrow(f)
         ns.Fonts.Apply(f.distance, nil, nil, db.outline, db.smooth)
         ns.Fonts.Apply(f.quest, nil, nil, db.outline, db.smooth)
         f.quest:SetText(db.quest and db.questName and L.WAYPOINTS_QUEST_NAME_SAMPLE or "")
@@ -1140,6 +1200,7 @@ local function syncArrow()
             marker = marker or newMarker()
             marker:SetScale(module.db.markerScale / 100)
         end
+        styleArrow(frame)
         styleText()
         knownPin = pinKey() -- a pin already there when the arrow turns on isn't a new one
         -- The arrow is in Edit Mode whatever Show As says: it stands in for the marker where

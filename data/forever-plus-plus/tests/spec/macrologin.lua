@@ -1,5 +1,5 @@
--- Smart Macros at login: a macro we made before is waited for while the game's list loads, and made
--- again only once the list has had its time (Macros.lua, SETTLE).
+-- Our macros at login: a macro we made before is waited for while the game's list loads, and made
+-- again only once the list has had its time (Lib/Macros.lua, SETTLE).
 local T = ...
 local eq = T.eq
 local c = T.Core()
@@ -34,17 +34,17 @@ CreateFrame = function(kind, frameName, ...)
 end
 T.load("Locales/enUS/Character", ns)
 T.load("Lib/Providers", ns)
-T.load("Modules/Character/Macros/Macros", ns)
-T.load("Modules/Character/Macros/Focus", ns)
+T.load("Locales/enUS/Units", ns)
+T.load("Lib/Macros", ns)
+T.load("Modules/Units/TargetMarkers/TargetMarkers", ns)
+T.load("Modules/Units/TargetMarkers/FocusMark", ns)
 c.Login()
-local macros = ns.modules.Macros
-SlashCmdList.FOREVERPLUSPLUS("set Macros enabled on")
-ns.PartControl(macros, "focusMark").Set(true)
-macros.db.managed[NAME] = "what we wrote last time"
+ns.db.macros = { managed = { [NAME] = "what we wrote last time" } }
+ns.PartControl(ns.modules.TargetMarkers, "focusMark").Set(true)
 c.fire("PLAYER_ENTERING_WORLD")
 wait(1)
 eq(made, 0, "not made again while the list loads")
-eq(macros.db.managed[NAME], "what we wrote last time", "and still known as ours")
+eq(ns.db.macros.managed[NAME], "what we wrote last time", "and still known as ours")
 body = "what we wrote last time\n"
 c.fire("UPDATE_MACROS")
 c.wait(0)

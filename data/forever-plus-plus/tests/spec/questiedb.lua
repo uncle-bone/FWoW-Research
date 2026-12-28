@@ -372,7 +372,7 @@ same(quest, {
         { text = "Use the cage on it.", spawns = {}, instances = {}, npcs = { 800001 },
             objects = { 600001 }, items = {} },
         { spawns = { { uiMapID = 1411, x = 0.2, y = 0.3, areaID = 10 } }, instances = { 20 },
-            npcs = {}, objects = {}, items = {} },
+            npcs = {}, objects = {}, items = {}, logIndex = 1 },
     },
     objectivesText = { "Bring the bits." },
     prerequisites = { all = { 900000 }, any = {} },

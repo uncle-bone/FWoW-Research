@@ -134,7 +134,7 @@ end
 local art = {}
 
 local layer = MinimapPins.NewLayer(module, {
-    level = 1,
+    level = 2, -- over Points of Interest's and Objective Areas' icons, at 1
     levels = 1,
     find = function(v, add)
         for _, pin in ipairs(pinsOf(v.mapID)) do

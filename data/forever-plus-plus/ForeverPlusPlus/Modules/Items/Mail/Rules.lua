@@ -353,8 +353,47 @@ function internal.RealmKey(realm)
     return type(realm) == "string" and realm ~= "" and realm or "?"
 end
 
+---The realm key the pick for this realm is kept under in `saved`, or nil with none. A realm not
+---known on one login and named on the next (Characters.SameRealm) finds the same pick: the pick
+---under "?" counts for a realm the game names, unless it's a character known to be on another, and
+---with none there a login with no realm's name takes the one pick kept under a name, if there's just
+---one of a character still in the list.
+---@param saved table?
+---@param characters table[] Lib/Characters.lua's List()
+---@param realm? string this realm
+---@return string?
+function internal.BankAltSlot(saved, characters, realm)
+    if type(saved) ~= "table" then
+        return nil
+    end
+    local slot = internal.RealmKey(realm)
+    if saved[slot] ~= nil then
+        return slot
+    elseif slot ~= "?" then
+        for _, character in ipairs(characters or {}) do
+            if character.key == saved["?"] and not ns.Characters.SameRealm(character.realm, realm) then
+                return nil
+            end
+        end
+        return saved["?"] ~= nil and "?" or nil
+    end
+    local listed, only = {}, nil
+    for _, character in ipairs(characters or {}) do
+        listed[character.key] = true
+    end
+    for name, key in pairs(saved) do
+        if listed[key] then
+            if only then
+                return nil
+            end
+            only = name
+        end
+    end
+    return only
+end
+
 ---The bank alt picked for this realm (`saved`: realm key -> a character's key in Lib/Characters.lua,
----the pick under "?" counting for a realm the game names as well): its full name to send to and
+---found by internal.BankAltSlot): its full name to send to and
 ---its record, or nil and why there's none to send to: "none" (none picked, or it was forgotten),
 ---"self" (it's the character playing), or "realm" (it's on another realm).
 ---@param saved table?
@@ -364,16 +403,11 @@ end
 ---@return string? name
 ---@return table|string|nil characterOrWhy
 function internal.BankAlt(saved, characters, realm, separator)
-    if type(saved) ~= "table" then
+    local slot = internal.BankAltSlot(saved, characters, realm)
+    if not (saved and slot) then
         return nil, "none"
     end
-    local key = saved[internal.RealmKey(realm)]
-    if key == nil and realm then
-        key = saved["?"]
-    end
-    if key == nil then
-        return nil, "none"
-    end
+    local key = saved[slot]
     for _, character in ipairs(characters or {}) do
         if character.key == key and character.name then
             if character.current then

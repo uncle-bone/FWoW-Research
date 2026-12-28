@@ -8,8 +8,8 @@ end
 
 -- ChatTools (its parts are ChatCopy, below, ChatHistory, and ChatArrowKeys)
 L.CHATTOOLS_TITLE = "Chat Tools"
-L.CHATTOOLS_DESC = "Copy chat, or a web address in it, as text, keep its latest lines across a login, "
-    .. "and use the arrow keys in the chat box without holding Alt."
+L.CHATTOOLS_DESC = "Copy chat as text, see a link's tooltip under the mouse, keep the latest lines "
+    .. "across a login, and use the arrow keys in the chat box without holding Alt."
 
 -- ChatCopy
 L.CHATCOPY_TITLE = "Chat Copy"
@@ -50,8 +50,8 @@ L.CHATSOUNDS_SOUND_DESC = "The sound played. Lines that come within two seconds 
 
 -- ChatText
 L.CHATTEXT_TITLE = "Chat Text"
-L.CHATTEXT_DESC = "Change what chat lines say: players' levels, short channel names, tooltips for "
-    .. "links, quest links, your name in color, and the game's own noise kept out."
+L.CHATTEXT_DESC = "Change what chat lines say: players' levels, short channel names, quest and web "
+    .. "links, your name in color, and the game's own noise kept out."
 
 -- ChatLevels
 L.CHATLEVELS_TITLE = "Chat Levels"
@@ -112,9 +112,10 @@ L.CHATHISTORY_DESC = "Keep the chat windows' latest lines when you log out or re
     .. "show them again when you log in. Whispers aren't kept."
 L.CHATHISTORY_LINES = "Lines Saved"
 L.CHATHISTORY_LINES_DESC = "How many of each chat window's latest lines are kept."
-L.CHATHISTORY_DIVIDER = "-- Earlier chat --"
+L.CHATHISTORY_DIVIDER = "Earlier chat" -- Earlier chat --"
 L.CHATHISTORY_DIVIDER_OPTION = "Earlier Chat Line"
-L.CHATHISTORY_DIVIDER_DESC = "Show a gray line between the restored chat and new chat."
+L.CHATHISTORY_DIVIDER_DESC = "Show a thin gray line with its name between the restored chat and "
+    .. "new chat."
 
 -- ChatArrowKeys
 L.CHATARROWKEYS_TITLE = "Chat Arrow Keys"
@@ -195,9 +196,6 @@ L.CHATBORDER_DESC = "Draw a border around each chat window in the game's own fra
     .. "its background is set to."
 L.CHATBORDER_STYLE = "Border"
 L.CHATBORDER_STYLE_DESC = "The border around the chat windows, in the game's own art."
-L.CHATBORDER_STYLE_THIN = "Thin" -- the tooltip border
-L.CHATBORDER_STYLE_STONE = "Stone" -- the dialog border
-L.CHATBORDER_STYLE_GOLD = "Gold" -- the gold dialog border
 L.CHATBORDER_COLOR = "Color"
 L.CHATBORDER_COLOR_DESC = "The border's color. Default leaves the art as the game draws it."
 L.CHATBORDER_COLOR_DEFAULT = "Default"
@@ -243,8 +241,8 @@ L.MOVABLECOMBATLOGTAB_DESC = "Let the Combat Log's tab be dragged anywhere among
 
 -- ChatTabResize (Chat Tabs)
 L.CHATTABS_TITLE = "Chat Tabs" -- the header over Chat Window's parts for them
-L.CHATTABS_RESIZE = "Resizable Tabs"
-L.CHATTABS_HIDE = "Hide Tabs"
+L.CHATTABS_RESIZE = "Drag Tab to Resize"
+L.CHATTABS_HIDE = "Fade Tabs"
 L.CHATTABS_COMBATLOG = "Combat Log Tab"
 L.CHATTABS_COMBATLOG_DESC = "Let the Combat Log's tab be dragged anywhere among your chat tabs, or "
     .. "hide it. The log itself keeps working."
@@ -344,6 +342,7 @@ L.WHISPERWINDOW_DESC = "Keep whispers in a window of their own, a conversation p
     .. "box to reply in. Conversations are saved for each character."
 L.WHISPERWINDOW_WINDOW_TITLE = "Whispers"
 L.WHISPERWINDOW_SECTION_WINDOW = "Window"
+L.WHISPERWINDOW_SECTION_TALK = "Conversations"
 L.WHISPERWINDOW_SECTION_OPACITY = "Opacity"
 L.WHISPERWINDOW_OPEN = "Open for Whispers"
 L.WHISPERWINDOW_OPEN_DESC = "Open the window when a whisper comes in, or when you send one from "
@@ -358,6 +357,15 @@ L.WHISPERWINDOW_BUTTON_HIDDEN = "The chat buttons are hidden, so the Chat Button
 L.WHISPERWINDOW_BUTTON_HIDDEN_DESC = "Blizzard's buttons beside the chat window are hidden, most "
     .. "likely by another chat addon, and the Chat Button sits with them. Open the window with "
     .. "/fpp whispers, or Show below."
+L.WHISPERWINDOW_ICONS = "Class Icons"
+L.WHISPERWINDOW_ICONS_DESC = "Show each player's class icon in the list and beside their name. "
+    .. "Battle.net friends have Battle.net's."
+L.WHISPERWINDOW_DAYS = "Day Dividers"
+L.WHISPERWINDOW_DAYS_DESC = "Put a line with the day, such as Yesterday, over the first whisper "
+    .. "of each day."
+L.WHISPERWINDOW_NAMES = "Names Above Messages"
+L.WHISPERWINDOW_NAMES_DESC = "Put the name and time on a line of their own, once for whispers "
+    .. "that follow each other. Turned off, every whisper starts with both."
 L.WHISPERWINDOW_ALPHA = "Standing Still"
 L.WHISPERWINDOW_ALPHA_DESC = "How solid the window is while you stand still, point at it, or type "
     .. "in it. Lower lets the game show through."
@@ -380,10 +388,12 @@ L.WHISPERWINDOW_SUMMARY = { "%d conversation", "%d conversations" } -- how many
 L.WHISPERWINDOW_SUMMARY_UNREAD = "%s, %d unread" -- "3 conversations", unread whispers
 L.WHISPERWINDOW_PREVIEW_YOU = "You: %s" -- your last whisper, in the list
 L.WHISPERWINDOW_REPLY_HINT = "Whisper %s" -- name
-L.WHISPERWINDOW_UNREAD = "%d new" -- unread whispers in a conversation
 L.WHISPERWINDOW_NONE = "No conversation picked."
 L.WHISPERWINDOW_YOU = "You"
 L.WHISPERWINDOW_LINE = "%s %s: %s" -- time, who, the whisper
+L.WHISPERWINDOW_NAME_LINE = "%s  %s" -- over their whispers: who, time
+L.WHISPERWINDOW_TODAY = "Today" -- a day over its whispers
+L.WHISPERWINDOW_YESTERDAY = "Yesterday" -- the same
 L.WHISPERWINDOW_INFO_LINE = "%s %s" -- time, what happened
 L.WHISPERWINDOW_FULL_NAME = "%s %s" -- first name, surname
 L.WHISPERWINDOW_LEVEL = "Level %d"

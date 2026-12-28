@@ -53,6 +53,7 @@ do
         ["Core.lua CreateFrame"] = "the one frame every event comes through",
         ["Lib/CVars.lua ns.On"] = "puts back the CVars of modules that are off, once at login",
         ["Lib/Slash.lua ns.On"] = "notes when login is over, so a command added later is the player's doing",
+        ["Lib/Macros.lua ns.On"] = "notes when the player's macros can be read, once at login",
         ["Lib/GameToggles.lua ns.On"] = "makes the hidden buttons game setting keys click, once at login",
     }
     local costs, found = {}, 0
@@ -65,7 +66,7 @@ do
         end
     end
     table.sort(costs)
-    eq(found, 4, "modules: what loading costs is counted")
+    eq(found, 5, "modules: what loading costs is counted")
     eq(table.concat(costs, ", "), "", "modules: no file makes frames, hooks, timers, or listens as it loads")
 end
 
@@ -79,7 +80,7 @@ do
 end
 
 local GROUPS = { interface = true, units = true, items = true, map = true, quests = true, chat = true,
-    character = true, system = true, developer = true }
+    character = true, system = true, tools = true }
 local function version(text)
     return type(text) == "string" and text:match("^%d+%.%d+%.%d+$") ~= nil
         or type(text) == "string" and text:match("^%d+%.%d+%.%d+%-[%w%.]+$") ~= nil
@@ -91,7 +92,7 @@ end
 -- Every field an option may have (AGENTS.md's Options table, and what Core adds to a part's).
 local OPTION_FIELDS = {}
 for field in ([[key name description choices min max step format requires slider shown available prepare
-    needs section subsection added changed cvar linked debug debugSection conflicts part toggle swatches mixedText]]):gmatch("%S+") do
+    needs section subsection added changed cvar linked debug debugSection conflicts part toggle swatches look mixedText]]):gmatch("%S+") do
     OPTION_FIELDS[field] = true
 end
 
@@ -262,8 +263,8 @@ for _, name in ipairs(ns.order or {}) do
                 problem("%s's %s %s isn't a version", key, field, tostring(option[field]))
             end
         end
-        if option.prepare ~= nil and (option.prepare ~= true or not option.part or option.requires or option.toggle) then
-            problem("%s must be a child option without prerequisites to use prepare", key)
+        if option.prepare ~= nil and (option.prepare ~= true or option.requires or option.toggle) then
+            problem("%s must be a plain option without prerequisites to use prepare", key)
         end
         if option.shown ~= nil and type(option.shown) ~= "function" then
             problem("%s's shown isn't a function", key)
@@ -410,7 +411,7 @@ eq(none.healthBar, nil, "modules: no saved checkbox leaves Health Bar at its def
 -- The Settings page's groups, which the Minimap Button's Customize submenu shares.
 local Kit = ns.SettingsKit
 eq(Kit.GROUPS[1][1], "interface", "modules: Interface is the first group")
-eq(Kit.GROUPS[#Kit.GROUPS][1], "developer", "modules: Developer is the last group")
+eq(Kit.GROUPS[#Kit.GROUPS][1], "tools", "modules: Tools is the last group")
 eq(#Kit.GROUPS, 9, "modules: nine groups")
 eq(Kit.GroupOf({ group = "units" }), "units", "modules: a module's own group")
 eq(Kit.GroupOf({ category = "map" }), "map", "modules: a category from before 2.0.0 that is a group still")

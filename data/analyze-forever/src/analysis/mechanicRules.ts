@@ -164,8 +164,10 @@ const V1_60_1: Record<string, Record<string, MechanicRule>> = {
 /** A newer version replaces a boss's whole list. */
 const RULES: Guides<Record<string, MechanicRule>> = { '1.60.1': V1_60_1 };
 
+export const mechanicRulesFor = (encounter: string, version: string) => guideFor(RULES, encounter, version);
+
 export function mechanicRule(encounter: string, ability: string, version: string): Guide<MechanicRule> | undefined {
-  const rules = guideFor(RULES, encounter, version);
+  const rules = mechanicRulesFor(encounter, version);
   const guide = rules?.guide[ability];
   return guide && { guide, version: rules.version };
 }

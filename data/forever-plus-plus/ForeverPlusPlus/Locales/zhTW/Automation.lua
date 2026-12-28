@@ -43,7 +43,8 @@ L.AUTOOPEN_SPECIAL = "打開特殊容器"
 L.AUTOOPEN_SPECIAL_DESC = "也打開少數通常留給你自己決定的容器：團隊副本和世界首領的寶石袋、節日禮物，"
     .. "以及裝有任務物品、配方或裝備的箱子。"
 L.AUTOOPEN_PICK_LOCKS = "右鍵點擊開鎖"
-L.AUTOOPEN_PICK_LOCKS_DESC = "在背包中右鍵點擊上鎖的寶箱，就會對它施放開鎖，然後打開它。"
+L.AUTOOPEN_PICK_LOCKS_DESC = "在背包中右鍵點擊上鎖的寶箱，就會對它施放開鎖。啟用「自動開啟容器」時，之後它會自動打開。"
+L.PICKLOCKS_CLASS = "此角色不會開鎖，因此不會有任何變化。"
 L.AUTOOPEN_CHAT_DESC = "在聊天中顯示打開了什麼。"
 L.AUTOOPEN_OPENED = "已打開%s。" -- one or more item links, each maybe with a count
 L.AUTOOPEN_COUNT = "%s x%d" -- item link, how many
@@ -120,7 +121,7 @@ L.GATHERINGTRACKING_BLOCKED = "遊戲阻止「保持追蹤開啟」變更追蹤�
 
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "小幫手"
-L.SMALLHELPERS_DESC = "收起武器，在戰場中釋放靈魂，跳過過場動畫，讓小寵物一直跟著你，隨天賦更換裝備，跟隨你的音效裝置，並關閉生物音效。"
+L.SMALLHELPERS_DESC = "收起武器，在戰場中釋放靈魂，跳過過場動畫，讓小寵物一直跟著你，跟隨你的音效裝置，並關閉生物音效。"
 
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "關閉生物音效"
@@ -166,16 +167,6 @@ L.AUTOCOMPANION_NOTICE_DESC = "絕不在戰場或競技場中召喚，也不會�
 L.AUTOCOMPANION_BLOCKED = "遊戲阻止「自動召喚小寵物」召喚小寵物。"
 L.AUTOCOMPANION_BLOCKED_DESC = "它會停止運作，直到/reload。"
 
--- TalentGear
-L.TALENTGEAR_TITLE = "天賦裝備設定"
-L.TALENTGEAR_DESC = "在主要天賦和第二天賦之間切換時，穿上你的一套裝備設定。裝備設定在裝備管理員中建立，選擇依角色分別儲存。"
-L.TALENTGEAR_PRIMARY = "主要天賦"
-L.TALENTGEAR_SECONDARY = "第二天賦"
-L.TALENTGEAR_SET_DESC = "選擇切換到此天賦時要穿上的裝備設定。"
-L.TALENTGEAR_NONE = "無"
-L.TALENTGEAR_NOTICE = "戰鬥中無法更換裝備，因此會在戰鬥結束後再穿上。"
-L.TALENTGEAR_CHAT_DESC = "在聊天中顯示穿上了哪一套裝備設定。"
-L.TALENTGEAR_EQUIPPED = "已穿上%s。"
 
 -- MountGear
 L.MOUNTGEAR_TITLE = "坐騎速度裝備"
@@ -280,20 +271,6 @@ L.WHISPERINVITE_INVITED = "已邀請密語求組的%s。" -- player name
 L.WHISPERINVITE_CONVERTED = "已將隊伍轉為團隊並邀請了%s。" -- player name
 L.WHISPERINVITE_FULL = "%s密語請求邀請，但你的隊伍已滿。" -- player name
 
--- AutoConfirm
-L.AUTOCONFIRM_TITLE = "自動確認"
-L.AUTOCONFIRM_DESC = "當附魔將取代物品原有的附魔時，自動在詢問視窗中回答「是」，"
-    .. "讓練附魔時每次附魔只需點擊一次。也可以確認裝備時會綁定在你身上的物品。"
-L.AUTOCONFIRM_REPLACE = "取代附魔"
-L.AUTOCONFIRM_REPLACE_DESC = "確認會取代物品原有附魔的附魔。"
-L.AUTOCONFIRM_BIND = "綁定物品"
-L.AUTOCONFIRM_BIND_DESC = "確認會讓物品綁定在你身上的附魔。之後該物品將無法交易或拍賣。"
-L.AUTOCONFIRM_TRADEBIND = "交易中綁定"
-L.AUTOCONFIRM_TRADEBIND_DESC = "關閉「在交易視窗中施放的附魔可能會綁定物品」的警告，讓交易繼續進行。"
-L.AUTOCONFIRM_EQUIPBIND = "裝備會綁定的物品"
-L.AUTOCONFIRM_EQUIPBIND_DESC = "確認「裝備這件物品會將它綁定在你身上」的警告，讓物品直接裝備上。物品會"
-    .. "不經詢問就綁定在你身上：之後該物品將無法交易或拍賣。"
-
 -- AutoRelease
 L.AUTORELEASE_TITLE = "自動釋放靈魂"
 L.AUTORELEASE_DESC = "在戰場中死亡時自動釋放靈魂，除非你能自己復活，或有人正在復活你。"
@@ -325,7 +302,6 @@ L.SKIPCINEMATICS_RESET_BUTTON = "清除"
 L.SKIPCINEMATICS_RESET_DESC = "忘記你看過哪些過場動畫和影片，讓每一段都再播放一次。"
 L.SKIPCINEMATICS_RESET_CONFIRM = "要忘記你看過哪些過場動畫和影片嗎？"
 L.SKIPCINEMATICS_RESET_DONE = "已清除看過的動畫紀錄。"
-
 
 -- FishingKey (Fishing): Fishing Cast and Fishing Key, its parts
 L.FISHING_TITLE = "釣魚"
@@ -380,7 +356,6 @@ L.FISHINGKEY_NO_POLE = "你的背包裡沒有釣魚竿。"
 L.FISHINGKEY_UNBOUND = "%s裝備後會與你綁定，第一次請自己裝備它。" -- an item link
 L.FISHINGKEY_BAGS_FULL = "背包已滿，%s仍穿在身上。" -- an item link
 L.FISHINGKEY_MISSING = "無法重新裝備%s：它不在你的背包裡。" -- an item link
-
 
 -- AutoWeaponBuff
 L.AUTOWEAPONBUFF_TITLE = "自動武器強化"

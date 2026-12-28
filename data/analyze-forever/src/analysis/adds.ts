@@ -68,11 +68,13 @@ export function buildAddFocus(report: Report, data: FightData, roles: Roles | nu
     .filter(id => report.actors[id]?.subType !== 'Boss' && (perName.get(nameOf(id)) ?? 0) >= least)
     .flatMap(id => {
       const own = hits.filter(hit => hit.target === id);
-      if (!own.length) return [];
       const track = data.tracks[id];
+      // An add nobody hit is still listed, from when the log first shows it.
+      const seen = own[0]?.t ?? track?.[0]?.t ?? data.events.find(e => e.sourceID === id || e.targetID === id)?.t;
+      if (seen == null) return [];
       // Some adds vanish at 0 health without a logged death.
-      const end = died.get(id) ?? (track?.at(-1)?.hp === 0 ? own[own.length - 1]!.t : null);
-      return [{ id, name: nameOf(id), start: Math.min(own[0]!.t, track?.[0]?.t ?? Infinity), end }];
+      const end = died.get(id) ?? (own.length && track?.at(-1)?.hp === 0 ? own[own.length - 1]!.t : null);
+      return [{ id, name: nameOf(id), start: Math.min(seen, track?.[0]?.t ?? Infinity), end }];
     })
     .sort((a, b) => a.start - b.start);
 
@@ -108,6 +110,13 @@ export function buildAddFocus(report: Report, data: FightData, roles: Roles | nu
     return { name: group[0]!.name, ids, start, end, deaths, players: list, total, others };
   }).sort((a, b) => (a.end ?? Infinity) - (b.end ?? Infinity) || a.start - b.start);
   return { waves, aims, waveOf: new Map(waves.flatMap(wave => wave.ids.map(id => [id, wave] as const))) };
+}
+
+/** How a wave ended, for its row: "18 s", "4/5 killed", "not killed" or, when nobody hit it, "not attacked". */
+export function waveOutcome(wave: AddWave): string {
+  if (wave.end != null) return `${Math.round((wave.end - wave.start) / 1000)} s`;
+  if (wave.deaths.size) return `${wave.deaths.size}/${wave.ids.length} killed`;
+  return wave.total || wave.others ? 'not killed' : 'not attacked';
 }
 
 const damageOf = (event: FightEvent) => (event.amount ?? 0) + (event.absorbed ?? 0);

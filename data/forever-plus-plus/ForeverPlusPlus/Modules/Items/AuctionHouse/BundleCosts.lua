@@ -1,4 +1,4 @@
--- Auction House's Bundle Costs (the Waylaid Crates module's `costs` part up to 1.10.0): what
+-- Auction House's Waylaid Crate Costs (the Waylaid Crates module's `costs` part up to 1.10.0): what
 -- buying each bundle a crate takes costs at auction, the count times the item's lowest buyout.
 -- Blizzard's line is skipped and we draw it again, the same text in the same color, with each
 -- price beside its bundle ("beside": on the right, or after it with inline price lines) or

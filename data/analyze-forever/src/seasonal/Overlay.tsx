@@ -29,27 +29,34 @@ function sprite(shape: string, color: string) {
   return image;
 }
 
+/** How much is drawn above and below the screen, as a share of its height, so a fast scroll does not show an edge. */
+const MARGIN = 0.25;
+
+/** `top` is where the canvas starts on the page, so what is drawn keeps its place there when the page scrolls. */
+type Paint = (ctx: CanvasRenderingContext2D, width: number, height: number, top: number, now: number, seconds: number) => void;
+
 const mix = ([from, to]: [number, number], share: number) => from + (to - from) * share;
 
-function drift(look: Extract<OverlayLook, { kind: 'drift' | 'snow' }>, calm: boolean) {
+function drift(look: Extract<OverlayLook, { kind: 'drift' | 'snow' }>, calm: boolean): Paint {
   const snow = look.kind === 'snow';
   const { shapes, colors, count, size, across = [0, 0], down, spin }: Omit<Extract<OverlayLook, { kind: 'drift' }>, 'kind' | 'name'> = snow
     ? { shapes: [SNOWFLAKE], colors: ['#eef5ff'], count: 170, size: [7, 16], down: [22, 80] } : look;
   const images = shapes.flatMap((shape) => colors.map((color) => sprite(shape, color)));
-  const bits = Array.from({ length: Math.round(count * (calm ? 0.4 : 1)) }, (_, i) => {
+  const bits = Array.from({ length: Math.round(count * (1 + 2 * MARGIN) * (calm ? 0.4 : 1)) }, (_, i) => {
     // Nearer ones are larger, faster and brighter. Most snow is plain dots; every eighth flake shows its arms.
     const near = Math.random();
-    return { x: Math.random(), y: Math.random(), near, dot: snow && i % 8 > 0, image: images[i % images.length]!, turn: Math.random() * 6.28, spin: spin ? Math.random() * 2 - 1 : 0, sway: 8 + Math.random() * 20 };
+    return { x: Math.random(), y: Math.random(), lap: 0, near, dot: snow && i % 8 > 0, image: images[i % images.length]!, turn: Math.random() * 6.28, spin: spin ? Math.random() * 2 - 1 : 0, sway: 8 + Math.random() * 20 };
   });
-  return (ctx: CanvasRenderingContext2D, width: number, height: number, now: number, seconds: number) => {
+  return (ctx, width, height, top, now, seconds) => {
     ctx.fillStyle = '#fff';
     for (const bit of bits) {
       bit.x += (mix(across, bit.near) * seconds) / width;
       bit.y += (mix(down, bit.near) * seconds) / height;
-      if (bit.y > 1.05) { bit.y = -0.05; bit.x = Math.random(); }
-      if (bit.y < -0.05) { bit.y = 1.05; bit.x = Math.random(); }
-      if (bit.x > 1.05) { bit.x = -0.05; bit.y = Math.random(); }
-      const x = bit.x * width + Math.sin(now / 1600 + bit.turn) * bit.sway, y = bit.y * height;
+      if (bit.x > 1.05) { bit.x = -0.05; bit.y = Math.random(); bit.lap = Math.floor(bit.y - top / height); }
+      // One that leaves the canvas, by falling or by scrolling, comes back at the other end, out of sight, in a new column.
+      const lap = Math.floor(bit.y - top / height);
+      if (lap !== bit.lap) { bit.lap = lap; bit.x = Math.random(); }
+      const x = bit.x * width + Math.sin(now / 1600 + bit.turn) * bit.sway, y = (bit.y - lap) * height - top;
       ctx.globalAlpha = (0.35 + bit.near * 0.55) * (calm ? 0.45 : 1);
       if (bit.dot) { ctx.beginPath(); ctx.arc(x, y, 1 + bit.near * 2.4, 0, 6.29); ctx.fill(); continue; }
       const side = mix(size, bit.near);
@@ -62,18 +69,18 @@ function drift(look: Extract<OverlayLook, { kind: 'drift' | 'snow' }>, calm: boo
   };
 }
 
-function fireworks(colors: string[], calm: boolean) {
+function fireworks(colors: string[], calm: boolean): Paint {
   const LIFE = 1.9;
   let next = 0;
   const bursts: { x: number; y: number; age: number; size: number; color: string }[] = [];
-  return (ctx: CanvasRenderingContext2D, width: number, height: number, now: number, seconds: number) => {
+  return (ctx, width, height, top, now, seconds) => {
     if (now > next) {
-      bursts.push({ x: (0.06 + Math.random() * 0.88) * width, y: (0.1 + Math.random() * 0.45) * height, age: 0, size: 50 + Math.random() * 70, color: colors[Math.floor(Math.random() * colors.length)]! });
+      bursts.push({ x: (0.06 + Math.random() * 0.88) * width, y: top + (0.23 + Math.random() * 0.3) * height, age: 0, size: 50 + Math.random() * 70, color: colors[Math.floor(Math.random() * colors.length)]! });
       next = now + (calm ? 2600 : 900) * (0.6 + Math.random() * 0.8);
     }
     for (const burst of bursts) {
       burst.age += seconds;
-      const share = Math.min(1, burst.age / LIFE), reach = burst.size * (1 - (1 - share) ** 3), tail = burst.size * share * 0.8, sink = share * share * 26;
+      const share = Math.min(1, burst.age / LIFE), reach = burst.size * (1 - (1 - share) ** 3), tail = burst.size * share * 0.8, sink = share * share * 26 - top;
       ctx.globalAlpha = (1 - share ** 3) * (calm ? 0.4 : 1);
       ctx.strokeStyle = burst.color;
       ctx.lineWidth = 2.6 * (1 - share * 0.6);
@@ -91,7 +98,8 @@ function fireworks(colors: string[], calm: boolean) {
 }
 
 /**
- * The moving overlay, over the whole page. It never takes a click. `calm` is for pages with results:
+ * The moving overlay, over the whole page. It belongs to the page, not the screen: scrolling moves it along with the text.
+ * Only the part near the screen is drawn. It never takes a click. `calm` is for pages with results:
  * less and fainter, so tables and the replay stay readable.
  */
 export function Overlay({ look, calm }: { look: OverlayLook; calm: boolean }) {
@@ -100,16 +108,20 @@ export function Overlay({ look, calm }: { look: OverlayLook; calm: boolean }) {
     const canvas = ref.current, ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
     const paint = look.kind === 'fireworks' ? fireworks(look.colors, calm) : drift(look, calm);
-    let width = 0, height = 0, frame = 0, last = 0;
+    let width = 0, height = 0, margin = 0, frame = 0, last = 0;
     const resize = () => {
       const ratio = Math.min(devicePixelRatio, 2);
-      width = innerWidth; height = innerHeight;
+      margin = Math.round(innerHeight * MARGIN);
+      width = document.documentElement.clientWidth; height = innerHeight + 2 * margin;
       canvas.width = width * ratio; canvas.height = height * ratio;
+      canvas.style.height = `${height}px`;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     };
     const draw = (now: number) => {
+      const top = scrollY - margin;
+      canvas.style.transform = `translateY(${top}px)`;
       ctx.clearRect(0, 0, width, height);
-      paint(ctx, width, height, now, last ? Math.min(now - last, 50) / 1000 : 0);
+      paint(ctx, width, height, top, now, last ? Math.min(now - last, 50) / 1000 : 0);
       last = now;
       frame = requestAnimationFrame(draw);
     };
@@ -118,5 +130,5 @@ export function Overlay({ look, calm }: { look: OverlayLook; calm: boolean }) {
     addEventListener('resize', resize);
     return () => { cancelAnimationFrame(frame); removeEventListener('resize', resize); };
   }, [look, calm]);
-  return <canvas ref={ref} className="season-overlay" aria-hidden="true" />;
+  return <div className="season-overlay" aria-hidden="true"><canvas ref={ref} /></div>;
 }

@@ -5,10 +5,12 @@ import { CURRENT_API_VERSION } from '../constants/other';
 import { UnitMetadataList } from '../player/player';
 import type { Database } from '../proto/database';
 import { raidTargetProto } from '../proto/sim_tables_auto_gen';
+import { Stats } from '../proto/stats';
 import { targetMobType } from '../proto/target';
 import { Sim } from '../sim';
 import { batch } from '../state/batch';
-import { EncounterSlice, SimStore } from '../state/sim_store';
+import { EncounterSlice, patchSlice, SimStore } from '../state/sim_store';
+import { arrayEquals } from '../utils/collections';
 
 // An encounter's area types are a set: duplicates and Unknown drop, and the order is the enum order.
 const areaTypeSet = (areaTypes: ReadonlyArray<AreaType>): Array<AreaType> =>
@@ -68,7 +70,7 @@ export class Encounter {
 	}
 
 	private set(patch: Partial<EncounterSlice>) {
-		this.store.setState(s => ({ encounter: { ...s.encounter, ...patch } }));
+		patchSlice(this.store, 'encounter', patch);
 	}
 
 	// Read-only access. The returned protos are live objects — do NOT mutate
@@ -102,6 +104,8 @@ export class Encounter {
 			return;
 		}
 		const clone = TargetProto.clone(targets[index]);
+		// A saved target can hold fewer stats than there are, and a write past its end leaves a hole no JSON can hold.
+		clone.stats = new Stats(clone.stats).asProtoArray();
 		modify(clone);
 		targets[index] = clone;
 		this.set({ targets });
@@ -144,8 +148,7 @@ export class Encounter {
 	setAreaTypes(newAreaTypes: Array<AreaType>, zoneId = 0) {
 		const areaTypes = areaTypeSet(newAreaTypes);
 		const current = this.enc.areaTypes;
-		const sameSet = areaTypes.length == current.length && areaTypes.every((areaType, i) => areaType == current[i]);
-		if (sameSet && zoneId == this.enc.zoneId) return;
+		if (arrayEquals(areaTypes, current) && zoneId == this.enc.zoneId) return;
 		this.set({ areaTypes, zoneId });
 	}
 

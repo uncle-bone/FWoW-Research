@@ -14,16 +14,25 @@ local slots = { -- bag -> { { itemID, stackCount, isBound } per slot }
     [-1] = { { 2589, 20 }, { 4306, 3, true } }, -- the bank's own slots
     [6] = { { 4306, 2 } }, -- a bank bag
     [13] = { { 9999, 1 } }, -- the account bank, which isn't this character's
-    [-2] = { { 4500, 1 } }, -- Forever's Characterbanktab: a bag in the bank's bag slot, not in the bank
+    -- Forever's Characterbanktab: the bags in the bank's bag slots, not in the bank. The first is
+    -- the bank itself, then one with a bag, one bought and empty, and one not bought.
+    [-2] = { {}, { 4500, 1 }, {}, {} },
 }
 local bankShown = false
 UnitGUID = function() return me.guid end
 UnitName = function() return me.name, "Surname" end
 GetRealmName = function() return me.realm end
+-- Forever's rulesets, by the game's rules: none known until a check turns them on.
+local rulesets = { on = false }
+RegionalUniqueNamesEnabled = function() return rulesets.on end
+Enum.GameRule = { HardcoreRuleset = 1, RPRuleset = 2, PvPRuleset = 3 }
+C_GameRules = { IsGameRuleActive = function(rule) return rulesets[rule] or false end }
 UnitClass = function() return "Priest", me.class end
 UnitLevel = function() return me.level end
 GetMoney = function() return me.money end
-Enum.BagIndex = { Backpack = 0, Bank = -1, BankBag_1 = 6, AccountBankTab_1 = 13, ReagentBag = 5,
+Enum.BankType = { Character = 0 }
+C_Bank = { FetchMaxNumBankTabs = function() return 4 end, FetchNumPurchasedBankTabs = function() return 3 end }
+Enum.BagIndex = { Backpack = 0, Bank = -1, CharacterBankTab_1 = 6, AccountBankTab_1 = 13, ReagentBag = 5,
     Characterbanktab = -2, Accountbanktab = -3 }
 C_Container = {
     GetContainerNumSlots = function(bag) return slots[bag] and #slots[bag] or 0 end,
@@ -98,6 +107,45 @@ eq(Characters.SameRealm("Stormforge", "Classic Beta PvE"), false, "realms: two k
 eq(Characters.SameRealm(nil, "Stormforge"), true, "realms: not known here is the same")
 eq(Characters.SameRealm("Stormforge", ""), true, "realms: kept as \"\" is the same")
 eq(Characters.SameRealm(nil, nil), true, "realms: neither known")
+
+-- Rulesets, Forever's realms: from the game's rules, whatever GetRealmName says.
+local LIVE, SHARD = "", "CAMWOW US2 Realm 3 PvE"
+do
+    local real = me.realm
+    local function realmWith(name, ...)
+        me.realm = name
+        rulesets = { on = true }
+        for i = 1, select("#", ...) do
+            rulesets[(select(i, ...))] = true
+        end
+        return Characters.Realm()
+    end
+    eq(realmWith(LIVE), "PvE", "rulesets: none of the rules is Normal")
+    eq(realmWith(LIVE, 3), "PvP", "rulesets: PvP")
+    eq(realmWith(LIVE, 2), "RP", "rulesets: Roleplaying")
+    eq(realmWith(LIVE, 2, 3), "RP-PvP", "rulesets: Roleplaying with PvP")
+    eq(realmWith(LIVE, 1, 3), "Hardcore", "rulesets: Hardcore, with PvP or not")
+    eq(realmWith(SHARD, 3), "PvP", "rulesets: the rules before the realm's name")
+    local rule = Enum.GameRule.PvPRuleset
+    Enum.GameRule.PvPRuleset = nil
+    eq(realmWith(LIVE), nil, "rulesets: a rule the client doesn't have says nothing")
+    eq(realmWith(SHARD), "PvE", "rulesets: and the realm's name does, when it has one")
+    Enum.GameRule.PvPRuleset = rule
+    rulesets = { on = false }
+    me.realm = LIVE
+    eq(Characters.Realm(), nil, "rulesets: a client with realms, before it says which")
+    me.realm = real
+    eq(Characters.Realm(), "Stormforge", "rulesets: and its realm's name")
+end
+eq(Characters.SameRealm("PvE", "PvP"), false, "rulesets: two differ")
+eq(Characters.SameRealm("PvP", "RP-PvP"), false, "rulesets: PvP isn't Roleplaying with PvP")
+eq(Characters.SameRealm("PvE", ""), true, "rulesets: a character not seen since has none, and is the same")
+eq(Characters.SameRealm("PvE", SHARD), true, "rulesets: a realm's name that ends with it")
+eq(Characters.SameRealm("CAMWOW US2 Realm 5 PvE", SHARD), true, "rulesets: two shards of one")
+eq(Characters.SameRealm("PvP", "Classic Beta PvE"), false, "rulesets: a realm's name that ends with another")
+eq(Characters.SameRealm("PvE", "Stormforge"), true, "rulesets: a name that says none can't be told apart")
+eq(Characters.RealmLabel("PvE"), ns.L.CHARACTERS_RULESET_PVE, "rulesets: Normal, by its name in the game")
+eq(Characters.RealmLabel("Stormforge"), "Stormforge", "rulesets: a realm's own name")
 
 -- Nothing is kept before a module uses the list, and nothing before login.
 ns.db = nil
@@ -174,6 +222,12 @@ same(banked and banked[1].items[2], { id = 4306, count = 3, bound = true },
 eq(type(seenAt), "number", "characters: and when it was seen")
 banked[1].items[1].count = 99
 eq(Characters.BankSlots(me.guid)[1].items[1].count, 20, "characters: read back as copies")
+same(Characters.BankBagSlots(me.guid), {
+    { bag = 7, bought = true, item = { id = 4500, count = 1 } },
+    { bag = 8, bought = true },
+    { bag = 9, bought = false },
+}, "characters: the bank's bag slots after the bank's own, each with its container and its bag")
+eq(Characters.BankBagSlots("Player-1-NOBODY"), nil, "characters: none for a character not known")
 local mineInList
 for _, character in ipairs(Characters.List()) do
     if character.current then
@@ -202,8 +256,8 @@ eq(Characters.List()[2].money, 7000, "characters: this character's gold read liv
 eq(Characters.List()[2].surname, "Surname", "characters: this character's surname kept (UnitName's second value)")
 eq(Characters.List()[1].surname, nil, "characters: another's surname unknown until it logs in")
 local cy, bo = Characters.List()[4], Characters.List()[5]
-eq(Characters.Label(bo, "Stormforge"):find("(Classic Beta PvE)", 1, true) ~= nil, true,
-    "characters: another realm's character's name says its realm")
+eq(Characters.Label(bo, "Stormforge"):find("(Normal)", 1, true) ~= nil, true,
+    "characters: another realm's character's name says its realm, a ruleset by its name")
 eq(Characters.Label(bo, "Classic Beta PvE"):find("(", 1, true), nil, "characters: its own realm's doesn't")
 eq(Characters.Label(bo, nil):find("(", 1, true), nil, "characters: nor where this realm isn't known")
 eq(cy.realm, nil, "characters: a realm kept as \"\" reads as not known")
@@ -318,4 +372,27 @@ do
     fire("BAG_UPDATE_DELAYED")
     fire("BANKFRAME_CLOSED")
     eq(own.bank[4306], before + 10, "closing: nor one before the bank was counted this visit")
+end
+
+-- With rulesets: a character is kept under the one it plays, and another ruleset's says so.
+do
+    rulesets = { on = true, [3] = true }
+    me.guid, me.name, me.realm = "Player-4613-00000100", "Gil", ""
+    Characters.Release(ns)
+    Characters.Use(ns)
+    local entry = ns.db[Characters.KEY]["Player-4613-00000100"]
+    eq(entry.realm, "PvP", "rulesets: kept with the character")
+    rulesets = { on = true }
+    me.guid, me.name = "Player-4618-00000101", "Hal"
+    Characters.Release(ns)
+    Characters.Use(ns)
+    local gil
+    for _, character in ipairs(Characters.List()) do
+        if character.name == "Gil" then
+            gil = character
+        end
+    end
+    eq(Characters.SameRealm(gil.realm, Characters.Realm()), false, "rulesets: another ruleset's is another realm's")
+    eq(Characters.Label(gil, Characters.Realm()):find("(PvP)", 1, true) ~= nil, true,
+        "rulesets: and its name says which")
 end

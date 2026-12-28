@@ -386,7 +386,7 @@ t[7003]={c="Splendifimous!  Not only am I glad to see that you've returned with 
 t[7021]={c="Ho ho hello. I am Greatfather Winter, and I - courtesy of the fine folks of Smokywood Pastures... \"Fresh from our farm to your plate, it's Smokywood Pastures wholesome goodness\" - would like to wish you a fantastic Feast of Winter Veil.$B$BIf you've been good this year, maybe you will receive treats from Smokywood Pastures as your treat for the Feast of Winter Veil. Huzzah.",d="Have a wondrous Winter Veil, friend!  Be sure to say hello to Greatfather Winter, who's currently in Orgrimmar!  If you've been nice this year, you'll receive wondrous treats on the day of the Feast of Winter Veil.  Be sure to tell him what you hope to get this year!$B$BAlso, be sure to stock up on treats to give those who've been nice this year.  We have a great selection to choose from.  Fresh from our farm to your plate - it's Smokywood Pastures wholesome goodness!",o="Speak with Greatfather Winter; he is located near the Smokywood Pastures vendor area in Orgrimmar."}
 t[7022]={c="Ho ho hello. I am Greatfather Winter, and I - courtesy of the fine folks of Smokywood Pastures... \"Fresh from our farm to your plate, it's Smokywood Pastures wholesome goodness\" - would like to wish you a fantastic Feast of Winter Veil.$B$BIf you've been good this year, maybe you will receive treats from Smokywood Pastures as your treat for the Feast of Winter Veil. Huzzah.",d="Have a wondrous Winter Veil, friend!  Be sure to say hello to Greatfather Winter!  If you've been nice this year, you'll receive wondrous treats on the day of the Feast of Winter Veil.  Be sure to tell him what you hope to get this year!$B$BAlso, be sure to stock up on treats to give those who've been nice this year.  We have a great selection to choose from.  Fresh from our farm to your plate - it's Smokywood Pastures wholesome goodness!",o="Speak with Greatfather Winter; he is located near the Smokywood Pastures vendor area in Ironforge."}
 t[7023]={c="Ho ho hello.  I am Greatfather Winter, and I - courtesy of the fine folks of Smokywood Pastures... \"Fresh from our farm to your plate, it's Smokywood Pastures wholesome goodness\" - would like to wish you a fantastic Feast of Winter Veil.$B$BIf you've been good this year, maybe you will receive treats from Smokywood Pastures as your treat for the Feast of Winter Veil.  Huzzah.",d="Have a wondrous Winter Veil, friend!  Be sure to say hello to Greatfather Winter, who's currently in Ironforge!  If you've been nice this year, you'll receive wondrous treats on the day of the Feast of Winter Veil.  Be sure to tell him what you hope to get this year!$B$BAlso, be sure to stock up on treats to give those who've been nice this year.  We have a great selection to choose from.  Fresh from our farm to your plate - it's Smokywood Pastures wholesome goodness!",o="Speak with Greatfather Winter; he is located near the Smokywood Pastures vendor area in Ironforge."}
-t[7024]={c="Ho ho hello.  I am Greatfather Winter, and I - courtesy of the fine folks of Smokywood Pastures... \"Fresh from our farm to your plate, it's Smokywood Pastures wholesome goodness\" - would like to wish you a fantastic Feast of Winter Veil.$B$BIf you've been good this year, maybe you will receive treats from Smokywood Pastures as your treat for the Feast of Winter Veil.  Huzzah.",d="Have a wondrous Winter Veil, friend!  Be sure to say hello to Greatfather Winter, who's currently in Orgrimmar!  If you've been nice this year, you'll receive wondrous treats on the day of the Feast of Winter Veil.  Be sure to tell him what you hope to get this year!\n\nAlso, be sure to stock up on treats to give those who've been nice this year.  We have a great selection to choose from.  Fresh from our farm to your plate - it's Smokywood Pastures wholesome goodness!",o="Speak with Greatfather Winter; he is located near the Smokywood Pastures vendor area in Orgrimmar.",rec=1}
+t[7024]={c="Ho ho hello.  I am Greatfather Winter, and I - courtesy of the fine folks of Smokywood Pastures... \"Fresh from our farm to your plate, it's Smokywood Pastures wholesome goodness\" - would like to wish you a fantastic Feast of Winter Veil.\n\nIf you've been good this year, maybe you will receive treats from Smokywood Pastures as your treat for the Feast of Winter Veil.  Huzzah.",d="Have a wondrous Winter Veil, friend!  Be sure to say hello to Greatfather Winter, who's currently in Orgrimmar!  If you've been nice this year, you'll receive wondrous treats on the day of the Feast of Winter Veil.  Be sure to tell him what you hope to get this year!\n\nAlso, be sure to stock up on treats to give those who've been nice this year.  We have a great selection to choose from.  Fresh from our farm to your plate - it's Smokywood Pastures wholesome goodness!",o="Speak with Greatfather Winter; he is located near the Smokywood Pastures vendor area in Orgrimmar.",rec=1}
 t[7025]={c="You're quite the helper to ol' Greatfather Winter there, $N.  Have a great Feast of Winter Veil.$B$BHere's a little something... you know, for the effort.",d="Hey, can you do Greatfather Winter a favor, um, little $g boy : girl;?$B$BNot to needlessly talk about myself in the third person, but Greatfather Winter has been at this all day and he could use a treat himself.  Some gingerbread cookies and ice cold milk to wash them down with would really hit the spot.  Think you could be a friend to the Greatfather and fetch some for me?",o="Bring 5 Gingerbread Cookies and an Ice Cold Milk to Greatfather Winter in Ironforge.",p="All this talk of treats has given me a hankering for some myself.  Mmmm... gingerbread cookies and milk..."}
 t[7026]={c="Well done, soldier. I will notify you when I have stockpiled enough of the hides.$B$BCarry on!",d="The Stormpike Brigade cannot charge into battle bareback! We require harnesses for our mounts, after all, we are not savages.$B$BWhile we could easily slay the rams that roam near our base for the leather required to fashion a harness, doing so would be idiotic. We need those rams for mounts.$B$BYou must strike at our enemy's base, slaying the frostwolves they use as mounts and taking their hides. Return their hides to me so that harnesses may be made for the cavalry. Go!",o="null",p="The Stormpike Brigade cannot charge into battle bareback! We require harnesses for our mounts, after all, we are not savages.$B$BWhile we could easily slay the rams that roam near our base for the leather required to fashion a harness, doing so would be idiotic. We need those rams for mounts.$B$BYou must strike at our enemy's base, slaying the frostwolves they use as mounts and taking their hides. Return their hides to me so that harnesses may be made for the cavalry. Go!"}
 t[7027]={c="The stables will be full in no time at all. Keep up the good work!",d="Just look at the stables, $N! Empty! The Stormpike Brigade has no rams to ride - the cavalry is defunct.$B$BYou must help us, soldier. Take this training collar and enter the wilds of this valley. Locate the Alterac rams that roam throughout the area and use the collar to snare one. When you have captured a ram, return it to me and I shall place it in our stable.$B$BWhen we have enough rams, the ram rider commander will be notifed. With your help, the cavalry will be reborn!",e="Ram Collared and Returned",o="Locate an Alterac Ram in Alterac Valley. Use the Stormpike Training Collar when you are near the Alterac Ram to 'tame' the beast. Once tamed, the Alterac Ram will follow you back to the Stable Master. Speak with the Stable Master to earn credit for the capture.",p="Without your help, the Stormpike Ram Riders would not have mounts to ride into battle. You do us a great service!"}
@@ -814,7 +814,7 @@ t[8152]={c="These are dark tidings, indeed.\n\nNot a pretty sight for you to see
 t[8153]={c="You must possess keen sight and great patience to have obtained these. Well done.",d="The courser wears the mightiest antlers in the known lands.  Such antlers are used to defend the courser, goring an attacker and often damaging the points.  Perfect, natural antlers are the sign of an animal spirit with supreme confidence.$b$bTo hold such antlers will bestow the same confidence in you.$b$bHunt the mosshoof courser, find the perfect antlers and bring them to me.",o="Bring a pair of Perfect Courser Antlers to Ogtinc in Azshara.  Ogtinc resides atop the cliffs northeast of the Ruins of Eldarath.",p="Have you found the antlers?"}
 t[8154]={c="You got the Mark! Great job! I'll send the ressources to our quartermasters, who can quickly disperse them to our troops.$B$BThank you, $N. Indeed, performing successful missions like the one you achieved are how wars are truly won.",d="War must be fought with soldiers, any soldier will tell you.  They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important.  There are key areas in the basin that hold essential resources.  Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N.  Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a Mark of Honor.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="Do you have the Marks of Honor, $N? The League of Arathor can't fight a decent battle without them..."}
 t[8155]={c="You got the Mark! Great job! I'll send the ressources to our quartermasters, who can quickly disperse them to our troops.$B$BThank you, $N. Indeed, performing successful missions like the one you achieved are how wars are truly won.",d="War must be fought with soldiers, any soldier will tell you.  They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important.  There are key areas in the basin that hold essential resources.  Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N.  Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a Mark of Honor.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="Do you have the Marks of Honor, $N? The League of Arathor can't fight a decent battle without them..."}
-t[8156]={c="You got the Mark! Great job! I'll send the ressources to our quartermasters, who can quickly disperse them to our troops.$B$BThank you, $N. Indeed, performing successful missions like the one you achieved are how wars are truly won.",d="War must be fought with soldiers, any soldier will tell you.  They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important.  There are key areas in the basin that hold essential resources.  Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N.  Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a Mark of Honor.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="Do you have the Marks of Honor, $N? The League of Arathor can't fight a decent battle without them..."}
+t[8156]={c="You got the Mark! Great job! I'll send the ressources to our quartermasters, who can quickly disperse them to our troops.$B$BThank you, $N. Indeed, performing successful missions like the one you achieved are how wars are truly won.",d="War must be fought with soldiers, any soldier will tell you.  They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important.  There are key areas in the basin that hold essential resources.  Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N.  Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a Mark of Honor.",o="Win the battle for Arathi Basin, get an Arathi Basin Mark of Honor, and return it to Sergeant Maclear at Refuge Pointe.",p="Do you have the Marks of Honor, $N? The League of Arathor can't fight a decent battle without them..."}
 t[8157]={c="Very good. I will get these to our quartermasters immediately, and a commendation for your actions will be sent to my superiors.$B$BOnce again, thank you $N. Your contributions to our struggles are noticed by footman and field marshal alike.",d="War must be fought with soldiers, any soldier will tell you. They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important. There are key areas in the basin that hold essential resources. Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N. Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a crate of resources.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="$N, the League of Arathor has a standing mission for you to reenter Arathi Basin, procure more resource crates and bring them to me."}
 t[8158]={c="Very good. I will get these to our quartermasters immediately, and a commendation for your actions will be sent to my superiors.$B$BOnce again, thank you $N. Your contributions to our struggles are noticed by footman and field marshal alike.",d="War must be fought with soldiers, any soldier will tell you. They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important. There are key areas in the basin that hold essential resources. Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N. Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a crate of resources.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="$N, the League of Arathor has a standing mission for you to reenter Arathi Basin, procure more resource crates and bring them to me."}
 t[8159]={c="Very good. I will get these to our quartermasters immediately, and a commendation for your actions will be sent to my superiors.$B$BOnce again, thank you $N. Your contributions to our struggles are noticed by footman and field marshal alike.",d="War must be fought with soldiers, any soldier will tell you. They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important. There are key areas in the basin that hold essential resources. Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N. Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a crate of resources.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="$N, the League of Arathor has a standing mission for you to reenter Arathi Basin, procure more resource crates and bring them to me."}
@@ -1367,7 +1367,7 @@ t[8799]={c="The machine lets off a little rumble and a small amount of steam as 
 t[8800]={c="Kaldon sent you?  Very well, let's see what we can do for you.",d="As you complete the tasks you're assigned in the war you'll want to talk to Vargus, the blacksmith.  Show him any badges you've earned along the way. He'll provide you with gear to match your level of commitment to our cause.",o="Talk to Vargus at Cenarion Hold in Silithus."}
 t[8801]={c="We will leave this place on our own, $GLord:Lady; $N - once we are certain that the evil within has been wholly destroyed. Your journey of legend is almost at an end.",d="The walls of Ahn'Qiraj tremble. A force of evil, older than the world itself, has been destroyed.$B$BAs you look at the remnants of the colossal abomination your heart nearly freezes. Even in death you can feel the legacy of C'Thun's evil around you.$B$BYou have done what was thought to be impossible.$B$BYou grab at an eye stalk of the fiend, stowing it safely in your pack.$B$BTake the Eye of C'Thun to the dragons in the next chamber. ",o="Take the Eye of C'Thun to Caelastrasz in the Temple of Ahn'Qiraj.",p="$GLord:Lady; $N, you have freed us of its grasp."}
 t[8802]={c="The Master has left these for you, champion. From the timeless cache: A collection of artifacts spanning thousands of years - the choice is yours.",d="To the Caverns of Time you go, $G Lord:Lady; $N. Anachronos awaits your return. Give him the eye of C'Thun as he will undoubtedly wish to place it in his master's collection.\n",o="Take the Eye of C'Thun to Anachronos at the Caverns of Time.",p="$GLord:Lady; $N! It is over..."}
-t[8803]={c="The note on this present reads:$b$bTo $n,$b$bIn hoping this will help you spread warm tidings and holiday cheer to all of Azeroth.$b$bFrom Greatfather Winter"}
+t[8803]={c="The note on this present reads:\n\nTo $N,\n\nIn hoping this will help you spread warm tidings and holiday cheer to all of Azeroth.\n\nFrom Greatfather Winter",rec=1}
 t[8804]={d="With the arrival of fresh recruits to Cenarion Hold comes the problem of keeping them alive in the desert.  Dehydration as well as numerous poisonous creatures present a serious threat to inexperienced volunteers.  Gather the supplies necessary for a desert survival kit and bring them to Calandrath in Cenarion Hold.",o="Bring 4 Globes of Water, 4 Powerful Anti-Venom and 4 Smoked Desert Dumplings to Calandrath at the inn in Cenarion Hold in Silithus. You must also bring Logistics Task Briefing I in order to complete this quest."}
 t[8805]={d="The mounted division of the Cenarion Hold guard is in short supply of ornate mithril boots.  Procure a batch and deliver them immediately to Captain Vish Kozus in Cenarion Hold.",o="Bring 3 Ornate Mithril Boots to Vish Kozus, Captain of the Guard at Cenarion Hold in Silithus. You must also bring Logistics Task Briefing II in order to complete this quest."}
 t[8806]={d="The Cenarion Hold guard is in short supply of grinding stones.  Procure a batch and deliver them immediately to Captain Vish Kozus in Cenarion Hold.",o="Bring 10 Dense Grinding Stones, 10 Solid Grinding Stones and 10 Heavy Grinding Stones to Vish Kozus, Captain of the Guard at Cenarion Hold in Silithus. You must also bring Logistics Task Briefing III in order to complete this quest."}
@@ -1814,7 +1814,8 @@ t[78091]={o="Collect 14 Summoner's Salt from Blackrock Summoners in Redridge Mou
 t[78092]={o="Gather 12 Motes of Mannoroth from demons in Ashenvale. Bring them along with the Orb of Althalaxx to the Spear of Mannoroth at Demon Fall Canyon."}
 t[78093]={o="Return the Orb Shards to Delgren."}
 t[78127]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",p="Have you brought something to add to our collection?",rec=1}
-t[78142]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",p="Have you brought something to add to our collection?",rec=1}
+t[78142]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",o="Bring Bewitchments and Glamours to Garion Wendell in Stormwind City or Owen Thadd in the Undercity.",p="Have you brought something to add to our collection?",rec=1}
+t[78147]={o="Bring Crimes Against Anatomy to Garion Wendell in Stormwind City or Owen Thadd in the Undercity."}
 t[78150]={o="You will need to hand in 10 books to complete this quest, however you can hand 1 in at any time."}
 t[78261]={o="Find The Horn of Xelthos inside of Shadowfang Keep. Then, return it to C's dead drop near Pyrewood Village. You must complete the job alone."}
 t[78270]={o="Find The Horn of Xelthos inside of Shadowfang Keep. Then, return it to C's dead drop near Pyrewood Village."}
@@ -1828,6 +1829,8 @@ t[78917]={o="Bring the Blackfathom Pearl to Bashana Runetotem in Thunder Bluff."
 t[79007]={o="Charred remains of the note serve as your only guide."}
 t[79008]={o="Charred remains of the note serve as your only guide."}
 t[79090]={o="Bring the Warsong Outrider Mark to Felore Moonray, Priestess of the Moon, at the Moonwell base in Ashenvale."}
+t[79091]={o="Bring Archmage Antonidas: The Unabridged Autobiography to Garion Wendell in Stormwind City."}
+t[79093]={o="Bring Rumi of Gnomeregan: The Collected Works to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
 t[79097]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",p="Have you brought something to add to our collection?",rec=1}
 t[79098]={o="Bring the Silverwing Sentinel Charm to Kazragore, Far Seer, at the Bonfire base in Ashenvale."}
 t[79192]={o="You tear the note from the plank and read the scrawled writing."}
@@ -2210,8 +2213,8 @@ t[92345]={o="Speak to Mathrengyl Bearwalker at the Cenarion Enclave in Darnassus
 t[92346]={o="Speak to Nara Wildmane at Elder Rise in Thunder Bluff."}
 t[92401]={d="It's my husband Edward...\n\nHe has not returned from his weekly journey to the graveyard in the Lordaeron ruins. Our son was lost when Arthas razed the city, and my dear Edward is still filled with guilt and sorrow that we never found his body. I've tried to warn him against searching those overrun ruins, but he refuses to give up. I try not to worry, but it's been days.\n\nThere are things there I cannot contend with but if you are willing, I need to know the fate of my husband.",o="Investigate the disappearance of Edward Heartweaver in the Ruins of Lordaeron.",rec=1}
 t[92415]={o="Bring the Blood-Stained Letter to Orphan Matron Nightingale in Stormwind City."}
-t[92421]={d="As a paladin of the Forsaken, it is my duty to exact the will of our Dark Lady while tending to our people's needs. We are fortunate with an opportunity to accomplish both.\n\nAbove the Undercity, the scourge still roam unchecked in great numbers. Our forces dwindle trying to reclaim our land, and decaying flesh cannot be reknit. Not without replacements.\n\nWould that our glorious captain Garek Bandarion still be with us, I know what he would wish. To finish what he started and heal our kin. For Lordaeron!",o="Collect 25 Intact Limbs within The Ruins of Lordaeron for Morbin Lightbane in the Undercity.",rec=1}
-t[92422]={o="Kill Rath'mael in the Ruins of Lordaeron for Deathguard Kristof in Brill."}
+t[92421]={c="Let those who fall from the Banshee Queen's grace meet our justice!\n\nWith these parts, our brothers and sisters have hope to see another day. You do Captain Bandarion proud.",d="As a paladin of the Forsaken, it is my duty to exact the will of our Dark Lady while tending to our people's needs. We are fortunate with an opportunity to accomplish both.\n\nAbove the Undercity, the scourge still roam unchecked in great numbers. Our forces dwindle trying to reclaim our land, and decaying flesh cannot be reknit. Not without replacements.\n\nWould that our glorious captain Garek Bandarion still be with us, I know what he would wish. To finish what he started and heal our kin. For Lordaeron!",o="Collect 25 Intact Limbs within The Ruins of Lordaeron for Morbin Lightbane in the Undercity.",p="What remains of the invading scourge? Have you managed to find suitable replacement parts?",rec=1}
+t[92422]={c="While I have no doubt something of his kind will be replaced, we can only hope their ranks thin in the meantime.\n\nThank you $N.",d="Reports have come in from the Lordamere Overlook deep within the Ruins of Lordaeron. An unholy fog has taken over the streets and graveyard, affording the scourge up there some measure of stealth. \n\nOur scouts indicate they're being conjured by a new power within their ranks, a necromancer known as Rath'mael. We do not have the luxury of waiting this one out, $N.\n\nIf you have allies, summon them and their aid to the Forsaken. Drive this creature out of our lands.",o="Kill Rath'mael in the Ruins of Lordaeron for Deathguard Kristof in Brill.",rec=1}
 t[92432]={o="Report to the Image of Archmage Modera near the City of Dalaran."}
 t[92433]={o="Bring 6 Savory Stag Sliders to Hnaz Blunderflame in Elderwild."}
 t[92434]={o="Find a way into Dalaran along the Lordamere Lake."}
@@ -2305,6 +2308,7 @@ t[92752]={o="Return to Alba Fairmoon in Westfall."}
 t[92753]={o="Find the forge hidden in the Deadmines, and plant the Extra-Destructive Explosives nearby. Then, meet up with Alba Fairmoon at the Deadmines exit."}
 t[92754]={o="Maintain your reputation with the Magram, and bring 3 Greater Shadow Protection Potions to Mirda in the Magram Village in Desolace."}
 t[92755]={o="Maintain your reputation with the Gelkis, and bring 3 Greater Mystic Essences to Halea in the Gelkis Village in Desolace."}
+t[92812]={o="Bring 5 Carved Centaur Totems to Molkar, the Gelkis Clan Quartermaster in Desolace."}
 t[92814]={o="Maintain your reputation with the Gelkis, and bring a White Bandit Mask to Molkar in the Gelkis Village in Desolace."}
 t[92817]={o="Maintain your reputation with the Gelkis, and bring a Barbaric Harness to Talra in the Gelkis Village in Desolace."}
 t[92818]={o="Maintain your reputation with the Magram, and bring 2 Massive Iron Axes to Grolkar in the Magram Village in Desolace."}
@@ -2819,11 +2823,11 @@ t[95194]={o="Seek out the SI:7 agent stationed on Theramore Isle."}
 t[95195]={o="Collect 10 Bloodied Insignias and take them to General Marcus Jonathan in Stormwind City."}
 t[95196]={o="Meet Sully McCleary in Dustwallow Marsh and learn more about your mission."}
 t[95198]={o="Use the SI:7 Disguise Kit to eavesdrop on Jaina and her inner circle at the Theramore Mage Tower."}
-t[95204]={d="<A weathered crest depicting the mark of Lordaeron. With so few relics left after the kingdom's fall, someone in the Undercity would be very keen to get their hands on this.>",o="Bring the Crest of Lordaeron to Oran Snakewrithe in Undercity.",rec=1}
+t[95204]={c="<Oran bites the crest to ensure authenticity.>\n\nWell I'll be. A genuine relic of our home. Mostly intact, too. We need to be extra careful with this one.\n\nThank you for your aid in restoring our history, $c. I'll see to it that we take good care of this.",d="<A weathered crest depicting the mark of Lordaeron. With so few relics left after the kingdom's fall, someone in the Undercity would be very keen to get their hands on this.>",o="Bring the Crest of Lordaeron to Oran Snakewrithe in Undercity.",p="What have you got there, $c? A tasty morsel?",rec=1}
 t[95212]={o="Collect 6 Pristine Leopard Pelts and deliver them to Amberstill Ranch."}
 t[95213]={o="Bring the Empty Powder Keg to Quarrymaster Thesten at Gol'Bolar Quarry."}
 t[95214]={o="Recover 16 Stolen Blasting Powder from the troggs east of Gol'Bolar Quarry, then return to Quarrymaster Thesten."}
-t[95216]={d="Welcome to the most vital organ of the Undercity: The Apothecarium! Here we experiment on the most virulent of Azeroth's exotic specimens.\n\nYou've caught me in a good mood, so I will let you in on my latest investigation. It appears there is a particularly venomous arthropod stalking the ruins above our fair city. Its toxins are said to eat through even $r flesh. How exhilarating!\n\nI wish to validate these claims. Should you find yourself withering away from its bite, I should love a sample.",o="Collect the Highly Toxic Strain from Witherfang in Ruins of Lordaeron for Theodore Griffs in Undercity.",rec=1}
+t[95216]={c="You killed it??\n\nHmmph. Lucky for you this should be enough ichor to reverse engineer its properties. You do not wish to be an enemy of the Royal Apothecary Society.\n\nGet out of my sight!",d="Welcome to the most vital organ of the Undercity: The Apothecarium! Here we experiment on the most virulent of Azeroth's exotic specimens.\n\nYou've caught me in a good mood, so I will let you in on my latest investigation. It appears there is a particularly venomous arthropod stalking the ruins above our fair city. Its toxins are said to eat through even $r flesh. How exhilarating!\n\nI wish to validate these claims. Should you find yourself withering away from its bite, I should love a sample.",o="Collect the Highly Toxic Strain from Witherfang in Ruins of Lordaeron for Theodore Griffs in Undercity.",p="Any fool can tell you the most potent transmission method will always be through the blood.\n\nI must see this strain for myself!",rec=1}
 t[95217]={o="Collect 12 Copper Bars and 4 Toughened Boar Hides and deliver them to Frast Dokner."}
 t[95218]={o="Speak with Sefira Everbright."}
 t[95219]={o="Deliver the Cask of Powderfuse Port to Mardrack Greenwell at Feathermoon Stronghold in Feralas."}
@@ -2865,6 +2869,7 @@ t[95329]={o="Go to Terral's Watch to get a status report from Watcher Cornelius.
 t[95330]={o="Deliver Cassandra's surplus farm goods to Halligan Turner at Turner's Logging Camp."}
 t[95349]={o="Take the skycutter ship from Zephras Isle to Mulgore and speak with Alaana Stormwalker when you arrive."}
 t[95350]={o="Travel to Orgrimmar and speak with Thrall in the Valley of Wisdom."}
+t[95359]={o="Find a master engineer willing to teach you how to craft this legendary ritual component."}
 t[95378]={o="Retrieve the bones of Frezzlie Popwhiz, Tyaeha Darkoath and Dazka Shadowsleep."}
 t[95379]={o="Slay Brashann Grimdark and search his body for his soulstone."}
 t[95380]={o="Gather 8 Fel-Slime Ooze."}
@@ -3141,6 +3146,7 @@ t[96915]={o="Complete 3 Arathi Basin battles."}
 t[96916]={o="Kill 25 players of the enemy faction in Arathi Basin."}
 t[96917]={o="Complete 3 Darkspear Islands battles."}
 t[96918]={o="Kill 25 players of the enemy faction in Darkspear Islands."}
+t[96919]={o="Kill 25 players in the Battle Ring at Gurubashi Arena."}
 t[96930]={o="Return to the Curious Crow."}
 t[96931]={o="Touch the Crow Effigy on the bridge overlooking the Cradle of Tranquility to call the Wild God, Jereman."}
 t[96939]={o="Speak to the Wild God, Marrosis."}
@@ -3225,7 +3231,7 @@ t[97245]={o="Find the home of Kuramaa in the Shen'dar Highlands, and defeat the 
 t[97246]={o="Visit Borstan's Firepit and tell him Thatog wants you to deliver Migi's lunch to him personally."}
 t[97249]={o="Bring Migi's Lunch to him behind Grommash Hold."}
 t[97250]={o="Slay Alliance soldiers encroaching into the Barrens at the border to Dustwallow Marsh, then return to Grunt Logmar at Camp Taurajo."}
-t[97253]={o="Collect 5 Handfuls of Complicated Parts from the upper pirate camp south of Ratchet, then return to Wrenix the Wretched in Ratchet."}
+t[97253]={d="Hey, got a sec?\n\nSo, apparently, nobody I've sent to deal with the recent pirate problem has come back alive. After five or six attempts I thought, \"what if I sent a machine instead?\" Turns out, scimitars double as screwdrivers in a pinch, and before I could redirect it home, it was already in pieces and scattered across their camp!\n\nI need those parts back, and since this is a quick little retrieval mission, I'd wager your odds for survival are MUCH higher than the others. Whaddya say?",o="Collect 5 Handfuls of Complicated Parts from the upper pirate camp south of Ratchet, then return to Wrenix the Wretched in Ratchet.",rec=1}
 t[97257]={o="Wait for Olariaan to begin the ritual at the Brazier of Offering and follow his instructions. You must deliver the Eternal Flame to Valanaar before the timer runs out."}
 t[97263]={o="Deliver Eldrun's misplaced package."}
 t[97264]={o="Remove 12 Elder Shardtooth from nearby areas, then return to Sarna Brownhorn."}
@@ -3238,11 +3244,12 @@ t[97279]={c="Thank you for returning these weapons, $N. I will get to work repai
 t[97281]={o="Bring the Dull Stormy Orb to Rezlak near Drygulch Ravine."}
 t[97282]={o="Bring 5 Charged Thunder Lizard Organs to Rezlak near Drygulch Ravine."}
 t[97284]={o="Slay Burning Blade orcs at Thunder Axe Fortress in the Desolace, then return to Vahlarriel Demonslayer at Nijel's Point."}
+t[97286]={o="Speak with the librarian to be granted research access to the library."}
 t[97287]={o="Speak with the Image of Archmage Modera near Dalaran."}
-t[97288]={d="<As the creature falls, its head comes toppling off. It seems as if it has been reattached several times, and the connection gets weaker with each reconnection.\n\nSomeone in the Undercity would know more about this unique abomination.>",o="Deliver the Abominable Head to Master Apothecary Faranell within the Undercity.",rec=1}
-t[97289]={o="Bring the Head of the Baron to the body of Othmar in the Undercity."}
-t[97290]={o="Report your findings to Master Apothecary Faranell in Undercity."}
-t[97291]={o="Collect a Toxic Skullcap from Tawny Grisette in the Trade Quarter, Blisterweed near the Herbalism Trainer, and Essence of Agony from the poison vendor in the Rogues' Quarter for Master Apothecary Faranell in Undercity."}
+t[97288]={c="Oho! I believe I know this head. A cruel joke by our Dark Lady. A delicious one at that.\n\nI think I have a use for this.",d="<As the creature falls, its head comes toppling off. It seems as if it has been reattached several times, and the connection gets weaker with each reconnection.\n\nSomeone in the Undercity would know more about this unique abomination.>",o="Deliver the Abominable Head to Master Apothecary Faranell within the Undercity.",p="What have we here?",rec=1}
+t[97289]={c="<The body twitches to life, panicking as it relives its final moments.>\n\nYou...",d="We craft abomination heads all the time, but this one is special. It belonged to a Grand Marshal of the Alliance once. A particularly unpleasant one. Othmar, I believe its name was. The Dark Lady had the pleasure of dispatching this one herself.\n\nOoh the secrets it could tell if it could talk. And it can! If we reattach it to an appropriate host.\n\nGo ahead and place it next to the available body in the next room. But don't attach it. Not yet.",o="Bring the Head of the Baron to the body of Othmar in the Undercity.",p="<The abomination remains lifeless without a head to control it.>",rec=1}
+t[97290]={c="Not cooperating, eh? Excellent. I always love a challenge.",d="You... abomination...\n\nWhy should... help you...\n\nBe gone...",o="Report your findings to Master Apothecary Faranell in Undercity.",rec=1}
+t[97291]={d="With the head reattached, all we need now is to bind it to the Dark Lady's will. This should not be a problem. The beast barely has brains left as it is after all the beatings it's taken.\n\nWe simply need to motivate it.\n\nFetch me a Toxic Skullcap from Miss Grisette in the Trade Quarter. Oh, and some Blisterweed from our local herbalist trainers, the Alliestars. Feel free to just take some, they owe me. And lastly a bit of Essence of Agony. Any old poison vendor should do.\n\nWe have a potion to make!",o="Collect a Toxic Skullcap from Tawny Grisette in the Trade Quarter, Blisterweed near the Herbalism Trainer, and Essence of Agony from the poison vendor in the $Cs' Quarter for Master Apothecary Faranell in Undercity.",rec=1}
 t[97292]={o="Inject the Hissing Serum into the system above Othmar's body for Master Apothecary Faranell."}
 t[97319]={d="A cousin of mine on Kalimdor has been cutting his way through the most dangerous sites there and, last I heard, is on his way to Mount Hyjal.\n\nThis seems like a ridiculous waste of time.\n\nIf you ever find yourself out in that part of the world, it would be good to know that he hasn't gotten himself killed. Yet.",o="Find the missing cousin somewhere on Mount Hyjal.",rec=1}
 t[97326]={o="Return 8 Smooth Boulders to Thra behind Grommash Hold."}
@@ -3594,6 +3601,7 @@ t["c10778"]="John, honey, where are you?"
 t["c10781"]="I am an officer of the city, working in the capacity of the Undercity's census.  Since our liberation from the Scourge, we have tried to keep an accurate track of our city's populace.  Through arcane methods and sharpened mental discipline, I am able to access these records.  If you have business with me accordingly, please proceed.  You should know if you do, at any rate."
 t["c10837"]="Welcome to the front lines, $c.  While politicians may connive and scheme amongst themselves, they'll find no such luxury afforded to them here.  This is the Bulwark, and we fight for our continued survival on a daily basis here.\n\nIf you've come here looking for a chance to prove yourself as a hero, then you'll find plenty of opportunities to do so... especially as we push towards Andorhal and whatever malign force that controls the Scourge there."
 t["c10839"]="Well met, friend.  I am Officer Garush, and I am a proud member of a world-wide organization known as the Argent Dawn.  Our cause is to fight swiftly and mercilessly against any element of evil that surfaces in Azeroth.  We are not a political body, nor do we ever wish to become one.  Our cause is singular, and to that end we call both the Horde and Alliance as friends - friends in the cause of stamping out evil!\n\nFor the Dawn, my brother!"
+t["c10880"]="Greetings and salutations, hero!  I have the latest news from both continents and points beyond for your consideration."
 t["c10881"]="Greetings and salutations, hero!  I have the latest news from both continents and points beyond for your consideration."
 t["c10926"]="I never feel warm anymore..."
 t["c11033"]="I'm what you call a capitalist, $r."
@@ -3625,7 +3633,7 @@ t["c13418"]="Be sure to tell Greatfather Winter what secret surprise you'd like 
 t["c13429"]="Don't let the jingle of the bells take away from the jingle in your pocket!  Buy Smokywood Pastures treats for your Winter Veil festivities!"
 t["c1343"]="Well, if it isn't a young, bristling $c, no doubt drawn here by talk of my exploits in fields of battle!$B$BNo time for stories now, for there are great, important deeds that need doing!  So if you're looking for glory, then luck shines on you today..."
 t["c1344"]="Although we're trudging through a slow period at these ruins, I'm confident it won't last long.  But in the meantime, I could use someone like you.  Would you like to aid the Dwarven Explorers' Guild?"
-t["c13445"]="Yeah, sure, go ahead and tell ol' Greatfather Winter what you'd like for this Winter's Veil.\n\nHo ho hurry up."
+t["c13445"]="A wondrous Winter's Veil to you... uh... little boy.  Good children get special, um, discounts at any local Smokywood Pastures vendor.  Yum."
 t["c1356"]="I'm in the middle of a very important task.  Prospector business.  Unless you have something equally important to say, which I doubt, then you'll have to excuse me."
 t["c1374"]="Curse that Brewers' League! They have access to all the best ingredients, while we're stuck here grubbing for grain and hops!$B$BI really would like to give them some bitter tasting justice..."
 t["c1377"]="Driving a Steam Tank isn't for everyone.  It takes an iron grip and nerves of steel...lucky I have both!  How about you?  How's your mettle?  Want to prove it to me?"
@@ -3703,6 +3711,7 @@ t["c2498"]="What what?!?  We all have profit to make... and we won't do it by st
 t["c2500"]="They're out there!  I can hear them at night, laughing.  Oh, they'll pay!  They...will...pay!!"
 t["c2501"]="Oy!  You here for a game of knuckles?"
 t["c250686"]="Praise to the Banshee Queen, it isn't often I have visitors out here."
+t["c251001"]="What are you looking for?"
 t["c2519"]="Hello! The spirits say you here to aid my chief. Say it loud, they do."
 t["c253"]="Aha! Good day, good day, Master $C! Come, sit down and have a drink. You have an enterprising look in your eye, and I think you'll find speaking to me worth your time..."
 t["c2546"]="Yarrr... ye best not be trifling with my time, matey!"
@@ -3722,6 +3731,7 @@ t["c267009"]="Be careful, $c. There are cultists nearby."
 t["c2700"]="We at Refuge Pointe hold one of the few remaining patches of Stromgarde territory in the Arathi Highlands.  And we're losing ground...$B$BIf you have words for me, then I hope they are good tidings."
 t["c270191"]="<The woman on the riverbank is lifeless, soaked in blood from many visible wounds.>"
 t["c2706"]="Thanks to the Warchief, even here in the ruins of our former prison some hope remains, and the Horde rises anew."
+t["c271613"]="<The body looks incomplete and appears to be awaiting a head.>"
 t["c272"]="Hello, hello!  Welcome to my kitchen, $g sir : m'lady;!  This is where all of the Scarlet Raven Tavern's finest delicacies are made.  Ah, just smell the wonderful aroma!"
 t["c272526"]="Yes, I am the renowned trader who magnanimously fed the uh, starving... children...? ...of the Undercity during the recent war with the Scourge. Yes, I am the visionary businessgob and logistical genius who single-handedly armed the resistance and allowed our Dark Lady to found her nation of smelly corpses... um, I mean, \"Forsaken.\"\n\nYep, I'm him. Glix Xizzix. I'd be happy to sign an autograph. For a small fee, of course.\n\nWhat am I doing here running a barbershop, you ask? Well I got one word for you, bub--diversification. You've got to keep your revenue streams diversified!"
 t["c273"]="Keep the door closed, $C.  Never know when the Dark Riders will be passing through again."
@@ -3758,8 +3768,10 @@ t["c3222"]="What are you looking for?"
 t["c3337"]="The heft of an axe, the battlecry of your allies, the spray of blood in your face. These are the things a warrior craves, $n. I will carve out The Barrens with my sword in the name of the Horde."
 t["c3338"]="The land, the water and the sky are all as one. It is your eyes that deceive you with such separation. The Earthmother is all those things and more."
 t["c3339"]="This had better be good..."
-t["c3390"]="The Barrens holds a variety of substances for which we, the apothecaries of Lordaeron may find use."
+t["c3390"]="The Barrens holds a wealth of substances for which we, the apothecaries or Lordaeron, may find use."
 t["c3391"]="Thrall paid me and my boys well for helping out with the construction of Orgrimmar, so I decided to set up a port here. We do most of our business through Booty Bay and Baron Revilgaz."
+t["c3401"]="The Shattered Hand's influence dominates these lands. We are the veil which covers Kalimdor: The protectorates, the police, the judges, the jury, and ultimately, the executioners. We see all, we know all.\n\nYou have grown much in the time which you have spent in service of the Hand, $N. The time has come to send you into the field.\n\nAre you prepared to undertake your next mission?\n"
+t["c3402"]="Zando'zan of the Shattered Hand. How can Zando'zan help you? He can't! He won't!\n"
 t["c341"]="I don't have much time for idle talk, $N.  I've got to get this bridge rebuilt before the rains come.  I've finished every project on-time and under budget and I'm not about to start slipping now."
 t["c3419"]="For our people to survive, we must study the ways of nature and learn its secrets."
 t["c342"]="Hail, $N!  Welcome to my humble garden.  The weather has been perfect lately.  Let us hope it holds steady for a ripe harvest."
@@ -3846,6 +3858,8 @@ t["c6929"]="If we are to make these new lands ours then we must have places to r
 t["c6986"]="My name is Dran Droffers, and this over here is my dummy son Malton.  If you need salvage, or are looking to sell salvage, then we're who you need to be talking to!"
 t["c714"]="Greetings, $c! Fine day for hunting, wouldn't you say? I've been having more than a little luck with boars, myself. Perhaps you'd like a shot?"
 t["c715"]="Another fine day in the jungle!  It's going to be quite a hunt, I can feel it.  Once Barnil is done cleaning the guns, I'm taking the hunting party deep into the twisting vines.  Not such a bad way for an old war vet to spend his retirement, eh?"
+t["c7161"]="Pirates. I hate them. I don't just hate them; I despise them with every fiber of my being. What with all the 'ARRRRR!' and 'YARRR!' and those awful birds they keep as pets - how could anyone stand pirates, let alone be a pirate?"
+t["c7233"]="Something plagues this tower. I've fallen ill and the other Venture Co. employees that work near or in the tower have also become sick.\n\nJust last week, two of our patrollers died, only to instantly come back to life as mindless drones!\n\nThe lifeforce is draining from my body. I can feel myself losing control. Urges taking over... Bad urges... *Fizzule slaps himself in the face* Not yet... Listen... Mine is a position of power. This position privies me to some sensitive information. "
 t["c733"]="You watch where you step around here, $Gson:lass;.  You might not be a part of our outfit, but that doesn't mean I won't take a cane to you if you fall out of line!"
 t["c737"]="Well, hello there. You seem like you wouldn't be opposed to making some coin, hm? I can tell from the look in your eyes. I am Mogul Kebok, overseer of operations in Azeroth, and if it is riches you seek, perhaps I can make arrangements."
 t["c7407"]="The name's Bilgewhizzle, and I am the chief engineer of the Gadgetzan Water Company.  What can I assist you with?"
@@ -9661,7 +9675,7 @@ t[15022]="q"
 t[15042]="q"
 t[15070]="q"
 t[15077]="q"
-t[15078]="q"
+t[15078]="vq"
 t[15079]="q"
 t[15116]="q"
 t[15119]="q"
@@ -9952,6 +9966,7 @@ t[244512]="vt"
 t[244808]="t"
 t[246152]="t"
 t[246344]="t"
+t[246389]="t"
 t[247223]="t"
 t[247226]="t"
 t[247227]="t"
@@ -9967,8 +9982,10 @@ t[251376]="t"
 t[251507]="t"
 t[251537]="vr"
 t[251684]="t"
+t[251905]="v"
 t[251913]="vr"
 t[251965]="vr"
+t[251992]="t"
 t[251993]="vr"
 t[252376]="vt"
 t[252382]="t"
@@ -9977,8 +9994,10 @@ t[252479]="vr"
 t[252691]="v"
 t[253139]="v"
 t[253140]="v"
+t[254082]="t"
 t[254089]="vi"
 t[254151]="v"
+t[254358]="v"
 t[254411]="t"
 t[254695]="vr"
 t[255703]="v"
@@ -9991,6 +10010,7 @@ t[255993]="f"
 t[256389]="v"
 t[256400]="v"
 t[256571]="v"
+t[256575]="v"
 t[256655]="t"
 t[256657]="vr"
 t[256658]="t"
@@ -10016,6 +10036,7 @@ t[257294]="b"
 t[257421]="vr"
 t[257422]="vr"
 t[257595]="vi"
+t[258306]="v"
 t[258415]="v"
 t[258463]="v"
 t[258466]="v"
@@ -11128,7 +11149,7 @@ t[244512]="d"
 t[248198]="fd"
 t[248809]="f"
 t[251537]="fd"
-t[251905]="f"
+t[251905]="fd"
 t[251955]="f"
 t[252080]="fd"
 t[252083]="f"
@@ -11244,14 +11265,14 @@ t["10>76"]=289
 t["11>10"]=106
 t["11>13"]=141
 t["11>17"]=301
-t["11>18"]=880
-t["11>20"]=800
+t["11>18"]=572
+t["11>20"]=524
 t["11>21"]=337
 t["11>3203"]=584
 t["11>56"]=738
 t["11>68"]=262
-t["11>70"]=573
-t["11>75"]=543
+t["11>70"]=388
+t["11>75"]=370
 t["11>76"]=285
 t["12>14"]=517
 t["12>16"]=524
@@ -11297,6 +11318,7 @@ t["16>12"]=485
 t["16>14"]=86
 t["16>19"]=614
 t["16>2"]=386
+t["16>3276"]=355
 t["16>4"]=448
 t["16>43"]=72
 t["16>45"]=547
@@ -11311,6 +11333,7 @@ t["17>13"]=117
 t["17>18"]=651
 t["17>20"]=571
 t["17>21"]=259
+t["17>3203"]=326
 t["17>56"]=539
 t["17>68"]=229
 t["17>70"]=344
@@ -11331,7 +11354,7 @@ t["18>76"]=757
 t["19>12"]=175
 t["19>14"]=649
 t["19>16"]=655
-t["19>2"]=220
+t["19>2"]=230
 t["19>3276"]=362
 t["19>4"]=181
 t["19>43"]=768
@@ -11348,7 +11371,7 @@ t["20>10"]=802
 t["20>11"]=823
 t["20>13"]=704
 t["20>17"]=588
-t["20>18"]=82
+t["20>18"]=81
 t["20>21"]=327
 t["20>3203"]=375
 t["20>56"]=206
@@ -11379,7 +11402,7 @@ t["22>44"]=269
 t["22>48"]=419
 t["22>53"]=398
 t["22>55"]=239
-t["22>58"]=389
+t["22>58"]=396
 t["22>61"]=296
 t["22>69"]=532
 t["22>72"]=381
@@ -11404,13 +11427,13 @@ t["23>69"]=362
 t["23>72"]=492
 t["23>77"]=200
 t["23>79"]=495
-t["23>80"]=162
+t["23>80"]=161
 t["25>22"]=183
 t["25>23"]=142
 t["25>29"]=150
 t["25>30"]=184
 t["25>38"]=342
-t["25>40"]=303
+t["25>40"]=317
 t["25>42"]=252
 t["25>44"]=168
 t["25>48"]=253
@@ -11426,6 +11449,7 @@ t["26>27"]=85
 t["26>28"]=176
 t["26>31"]=627
 t["26>32"]=675
+t["26>3242"]=362
 t["26>33"]=181
 t["26>37"]=291
 t["26>39"]=689
@@ -11441,6 +11465,7 @@ t["27>26"]=86
 t["27>28"]=261
 t["27>31"]=781
 t["27>32"]=617
+t["27>3242"]=447
 t["27>33"]=267
 t["27>37"]=376
 t["27>39"]=774
@@ -11450,7 +11475,7 @@ t["27>52"]=365
 t["27>64"]=385
 t["27>65"]=274
 t["27>73"]=714
-t["27>79"]=946
+t["27>79"]=878
 t["27>80"]=520
 t["28>26"]=148
 t["28>27"]=231
@@ -11510,7 +11535,7 @@ t["30>69"]=568
 t["30>72"]=252
 t["30>77"]=137
 t["30>79"]=200
-t["30>80"]=245
+t["30>80"]=246
 t["31>27"]=776
 t["31>28"]=545
 t["31>32"]=159
@@ -11529,7 +11554,17 @@ t["3203>18"]=414
 t["3203>20"]=342
 t["3203>21"]=120
 t["3203>56"]=154
+t["3203>70"]=133
+t["3203>76"]=417
+t["3242>23"]=233
+t["3242>26"]=232
+t["3242>27"]=283
+t["3242>30"]=375
 t["3242>52"]=75
+t["3242>53"]=80
+t["3242>559"]=38
+t["3242>69"]=160
+t["3242>80"]=295
 t["3276>12"]=191
 t["3276>14"]=421
 t["3276>16"]=335
@@ -11539,10 +11574,12 @@ t["3276>4"]=264
 t["3276>5"]=131
 t["3276>6"]=282
 t["3276>7"]=324
+t["3276>71"]=123
+t["3276>74"]=211
 t["3276>8"]=173
 t["32>26"]=620
 t["32>27"]=619
-t["32>28"]=606
+t["32>28"]=392
 t["32>31"]=162
 t["32>33"]=540
 t["32>37"]=334
@@ -11566,7 +11603,7 @@ t["33>80"]=436
 t["37>26"]=282
 t["37>27"]=367
 t["37>28"]=273
-t["37>31"]=472
+t["37>31"]=386
 t["37>32"]=308
 t["37>33"]=120
 t["37>39"]=464
@@ -11574,6 +11611,7 @@ t["37>41"]=232
 t["37>49"]=433
 t["37>64"]=421
 t["37>73"]=387
+t["37>79"]=470
 t["37>80"]=422
 t["38>22"]=178
 t["38>23"]=385
@@ -11616,7 +11654,7 @@ t["40>38"]=400
 t["40>42"]=200
 t["40>44"]=448
 t["40>48"]=532
-t["40>53"]=669
+t["40>53"]=577
 t["40>55"]=222
 t["40>58"]=510
 t["40>61"]=439
@@ -11664,7 +11702,7 @@ t["43>19"]=658
 t["43>2"]=429
 t["43>3276"]=429
 t["43>4"]=492
-t["43>45"]=591
+t["43>45"]=559
 t["43>5"]=527
 t["43>6"]=256
 t["43>66"]=54
@@ -11678,10 +11716,12 @@ t["44>25"]=172
 t["44>29"]=322
 t["44>30"]=357
 t["44>38"]=416
+t["44>40"]=449
 t["44>42"]=423
 t["44>48"]=233
 t["44>53"]=131
 t["44>55"]=335
+t["44>559"]=249
 t["44>58"]=253
 t["44>61"]=94
 t["44>69"]=264
@@ -11690,6 +11730,7 @@ t["44>77"]=263
 t["44>79"]=556
 t["44>80"]=224
 t["45>12"]=91
+t["45>14"]=608
 t["45>16"]=576
 t["45>19"]=260
 t["45>2"]=189
@@ -11739,11 +11780,13 @@ t["49>73"]=771
 t["49>79"]=798
 t["49>80"]=854
 t["4>12"]=97
+t["4>14"]=510
+t["4>16"]=516
 t["4>19"]=185
 t["4>2"]=82
 t["4>45"]=186
 t["4>5"]=130
-t["4>6"]=331
+t["4>6"]=325
 t["4>67"]=636
 t["4>7"]=414
 t["4>71"]=191
@@ -11759,22 +11802,25 @@ t["52>37"]=553
 t["52>39"]=564
 t["52>41"]=734
 t["52>49"]=122
+t["52>559"]=118
 t["52>64"]=176
 t["52>65"]=122
 t["52>73"]=762
 t["52>79"]=668
 t["52>80"]=309
-t["53>22"]=529
+t["53>22"]=392
 t["53>23"]=305
 t["53>25"]=307
 t["53>29"]=456
 t["53>30"]=491
+t["53>3242"]=82
 t["53>38"]=550
 t["53>40"]=584
 t["53>42"]=558
 t["53>44"]=135
 t["53>48"]=196
 t["53>55"]=470
+t["53>559"]=119
 t["53>58"]=388
 t["53>61"]=228
 t["53>69"]=134
@@ -11782,9 +11828,19 @@ t["53>72"]=688
 t["53>77"]=397
 t["53>79"]=691
 t["53>80"]=357
+t["559>23"]=270
+t["559>25"]=301
+t["559>26"]=270
+t["559>27"]=320
+t["559>28"]=308
+t["559>32"]=357
 t["559>3242"]=38
+t["559>42"]=452
+t["559>48"]=234
 t["559>52"]=112
 t["559>53"]=117
+t["559>69"]=198
+t["559>80"]=298
 t["55>22"]=224
 t["55>23"]=217
 t["55>25"]=162
@@ -11812,7 +11868,7 @@ t["56>21"]=285
 t["56>3203"]=171
 t["56>68"]=774
 t["56>70"]=197
-t["56>75"]=341
+t["56>75"]=267
 t["56>76"]=587
 t["58>22"]=410
 t["58>23"]=256
@@ -11867,6 +11923,7 @@ t["64>27"]=384
 t["64>28"]=153
 t["64>31"]=398
 t["64>32"]=241
+t["64>33"]=305
 t["64>37"]=432
 t["64>39"]=391
 t["64>41"]=574
@@ -11925,7 +11982,7 @@ t["68>17"]=234
 t["68>18"]=884
 t["68>20"]=804
 t["68>21"]=492
-t["68>56"]=773
+t["68>56"]=713
 t["68>70"]=578
 t["68>75"]=547
 t["68>76"]=141
@@ -11934,7 +11991,8 @@ t["69>23"]=397
 t["69>25"]=353
 t["69>29"]=502
 t["69>30"]=537
-t["69>38"]=645
+t["69>3242"]=223
+t["69>38"]=692
 t["69>40"]=629
 t["69>42"]=604
 t["69>44"]=277
@@ -11970,7 +12028,7 @@ t["70>17"]=361
 t["70>18"]=472
 t["70>20"]=401
 t["70>21"]=101
-t["70>3203"]=141
+t["70>3203"]=137
 t["70>56"]=213
 t["70>68"]=589
 t["70>75"]=72
@@ -12086,7 +12144,7 @@ t["79>38"]=513
 t["79>39"]=104
 t["79>40"]=113
 t["79>41"]=258
-t["79>42"]=312
+t["79>42"]=224
 t["79>44"]=559
 t["79>48"]=645
 t["79>52"]=670
@@ -12106,10 +12164,11 @@ t["7>14"]=108
 t["7>16"]=113
 t["7>19"]=490
 t["7>2"]=261
+t["7>3276"]=346
 t["7>4"]=324
 t["7>43"]=176
 t["7>45"]=423
-t["7>5"]=359
+t["7>5"]=250
 t["7>6"]=89
 t["7>66"]=186
 t["7>67"]=324
@@ -12151,6 +12210,7 @@ t["8>14"]=250
 t["8>16"]=164
 t["8>19"]=508
 t["8>2"]=279
+t["8>3276"]=185
 t["8>4"]=342
 t["8>43"]=234
 t["8>45"]=441
@@ -12162,258 +12222,219 @@ t["8>74"]=152
 end)()
 D.ftimeEst = D.ftimeEst or {}
 ;(function() local t = D.ftimeEst
-t["10>3203"]=542
-t["12>67"]=715
-t["14>45"]=621
-t["14>5"]=493
-t["14>71"]=417
-t["16>3276"]=355
-t["16>5"]=509
-t["16>71"]=433
-t["16>74"]=326
-t["17>3203"]=305
-t["22>3242"]=550
-t["22>559"]=619
-t["23>559"]=450
-t["25>3242"]=450
-t["25>559"]=518
-t["25>69"]=431
-t["26>3242"]=432
-t["26>559"]=500
-t["27>3242"]=529
-t["27>559"]=598
-t["28>31"]=576
-t["28>3242"]=478
-t["28>39"]=572
-t["28>49"]=311
-t["28>559"]=546
-t["28>73"]=705
-t["28>79"]=687
-t["29>3242"]=611
-t["29>559"]=680
-t["29>69"]=592
-t["30>3242"]=655
-t["30>48"]=459
-t["30>53"]=516
-t["30>559"]=724
-t["31>26"]=659
-t["31>3242"]=733
-t["31>33"]=550
-t["31>52"]=596
-t["31>559"]=802
-t["31>65"]=700
-t["3203>10"]=544
-t["3203>68"]=582
-t["3203>70"]=124
-t["3203>75"]=180
-t["3203>76"]=431
-t["3242>22"]=540
-t["3242>23"]=404
-t["3242>25"]=454
-t["3242>26"]=404
-t["3242>27"]=501
-t["3242>28"]=470
-t["3242>29"]=616
-t["3242>30"]=650
-t["3242>31"]=731
-t["3242>32"]=558
-t["3242>33"]=597
-t["3242>37"]=707
-t["3242>38"]=710
-t["3242>39"]=726
-t["3242>40"]=755
-t["3242>41"]=889
-t["3242>42"]=718
-t["3242>44"]=271
-t["3242>48"]=332
-t["3242>49"]=251
-t["3242>53"]=124
-t["3242>55"]=628
-t["3242>559"]=57
-t["3242>58"]=554
-t["3242>61"]=376
-t["3242>64"]=305
-t["3242>65"]=251
-t["3242>69"]=270
-t["3242>72"]=862
-t["3242>73"]=935
-t["3242>77"]=557
-t["3242>79"]=842
-t["3242>80"]=452
-t["3276>43"]=422
-t["3276>45"]=304
-t["3276>66"]=487
-t["3276>67"]=597
-t["3276>71"]=114
-t["3276>74"]=230
-t["32>3242"]=562
-t["32>559"]=631
-t["33>3242"]=620
-t["33>39"]=614
-t["33>41"]=370
-t["33>49"]=340
-t["33>52"]=482
-t["33>559"]=689
-t["33>64"]=316
-t["33>65"]=379
-t["33>73"]=540
-t["37>3242"]=725
-t["37>52"]=588
-t["37>559"]=794
-t["37>65"]=484
-t["37>79"]=506
-t["38>3242"]=740
-t["38>559"]=809
-t["39>26"]=714
-t["39>3242"]=728
-t["39>559"]=797
-t["40>3242"]=754
-t["40>559"]=823
-t["41>559"]=969
-t["41>64"]=572
-t["41>65"]=670
-t["42>3242"]=724
-t["42>559"]=793
-t["43>71"]=462
-t["44>3242"]=270
-t["44>40"]=472
-t["44>559"]=338
-t["45>14"]=688
-t["48>3242"]=330
-t["49>3242"]=269
-t["49>559"]=338
-t["4>14"]=612
-t["4>16"]=614
-t["4>3276"]=265
-t["4>43"]=662
-t["4>66"]=658
-t["52>33"]=468
-t["52>559"]=195
-t["53>3242"]=127
-t["53>559"]=196
-t["559>22"]=589
-t["559>23"]=453
-t["559>25"]=504
-t["559>26"]=454
-t["559>27"]=551
-t["559>28"]=519
-t["559>29"]=666
-t["559>30"]=700
-t["559>31"]=781
-t["559>32"]=607
-t["559>33"]=647
-t["559>37"]=757
-t["559>38"]=760
-t["559>39"]=776
-t["559>40"]=805
-t["559>41"]=939
-t["559>42"]=768
-t["559>44"]=320
-t["559>48"]=382
-t["559>49"]=300
-t["559>55"]=678
-t["559>58"]=604
-t["559>61"]=426
-t["559>64"]=354
-t["559>65"]=300
-t["559>69"]=320
-t["559>72"]=912
-t["559>73"]=985
-t["559>77"]=607
-t["559>79"]=892
-t["559>80"]=501
-t["55>3242"]=610
-t["55>559"]=679
-t["55>69"]=604
-t["58>3242"]=556
-t["58>38"]=544
-t["58>42"]=492
-t["58>559"]=625
-t["58>72"]=636
-t["5>43"]=556
-t["61>3242"]=378
-t["61>559"]=446
-t["62>26"]=240
+t["10>3203"]=538
+t["12>67"]=708
+t["14>45"]=616
+t["14>5"]=486
+t["14>71"]=412
+t["16>5"]=502
+t["16>71"]=428
+t["16>74"]=322
+t["22>3242"]=502
+t["22>559"]=550
+t["23>559"]=381
+t["25>3242"]=401
+t["25>559"]=449
+t["25>69"]=429
+t["26>559"]=476
+t["27>559"]=572
+t["28>31"]=573
+t["28>3242"]=474
+t["28>39"]=568
+t["28>49"]=309
+t["28>559"]=522
+t["28>73"]=700
+t["28>79"]=682
+t["29>3242"]=561
+t["29>559"]=609
+t["29>69"]=589
+t["30>3242"]=605
+t["30>48"]=457
+t["30>53"]=513
+t["30>559"]=653
+t["31>26"]=657
+t["31>3242"]=728
+t["31>33"]=546
+t["31>52"]=592
+t["31>559"]=776
+t["31>65"]=697
+t["3203>10"]=540
+t["3203>68"]=578
+t["3203>75"]=178
+t["3242>22"]=492
+t["3242>25"]=407
+t["3242>28"]=466
+t["3242>29"]=567
+t["3242>31"]=726
+t["3242>32"]=554
+t["3242>33"]=592
+t["3242>37"]=702
+t["3242>38"]=661
+t["3242>39"]=721
+t["3242>40"]=704
+t["3242>41"]=884
+t["3242>42"]=669
+t["3242>44"]=225
+t["3242>48"]=286
+t["3242>49"]=249
+t["3242>55"]=579
+t["3242>58"]=505
+t["3242>61"]=329
+t["3242>64"]=303
+t["3242>65"]=249
+t["3242>72"]=811
+t["3242>73"]=928
+t["3242>77"]=508
+t["3242>79"]=822
+t["3276>43"]=418
+t["3276>45"]=300
+t["3276>66"]=482
+t["3276>67"]=592
+t["32>3242"]=559
+t["32>559"]=607
+t["33>3242"]=615
+t["33>39"]=611
+t["33>41"]=368
+t["33>49"]=338
+t["33>52"]=479
+t["33>559"]=663
+t["33>64"]=314
+t["33>65"]=377
+t["33>73"]=537
+t["37>3242"]=720
+t["37>52"]=584
+t["37>559"]=768
+t["37>65"]=482
+t["38>3242"]=690
+t["38>559"]=738
+t["39>26"]=710
+t["39>3242"]=723
+t["39>559"]=771
+t["40>3242"]=702
+t["40>559"]=750
+t["41>559"]=941
+t["41>64"]=569
+t["41>65"]=668
+t["42>3242"]=674
+t["42>559"]=722
+t["43>71"]=459
+t["44>3242"]=223
+t["48>3242"]=283
+t["49>3242"]=267
+t["49>559"]=315
+t["4>3276"]=263
+t["4>43"]=659
+t["4>66"]=655
+t["52>33"]=465
+t["559>22"]=540
+t["559>29"]=615
+t["559>30"]=649
+t["559>31"]=774
+t["559>33"]=640
+t["559>37"]=750
+t["559>38"]=709
+t["559>39"]=769
+t["559>40"]=752
+t["559>41"]=932
+t["559>44"]=273
+t["559>49"]=297
+t["559>55"]=627
+t["559>58"]=553
+t["559>61"]=377
+t["559>64"]=351
+t["559>65"]=297
+t["559>72"]=859
+t["559>73"]=976
+t["559>77"]=556
+t["559>79"]=870
+t["55>3242"]=560
+t["55>559"]=608
+t["55>69"]=601
+t["58>3242"]=506
+t["58>38"]=541
+t["58>42"]=490
+t["58>559"]=554
+t["58>72"]=632
+t["5>43"]=551
+t["61>3242"]=329
+t["61>559"]=377
+t["62>26"]=238
 t["62>27"]=142
-t["62>28"]=428
-t["62>31"]=891
-t["62>32"]=805
-t["62>3242"]=683
-t["62>33"]=432
-t["62>37"]=542
-t["62>39"]=974
-t["62>41"]=724
-t["62>49"]=402
-t["62>52"]=545
-t["62>559"]=752
-t["62>64"]=552
-t["62>65"]=442
-t["62>73"]=895
-t["62>79"]=999
-t["62>80"]=699
+t["62>28"]=424
+t["62>31"]=886
+t["62>32"]=800
+t["62>3242"]=676
+t["62>33"]=429
+t["62>37"]=539
+t["62>39"]=967
+t["62>41"]=721
+t["62>49"]=399
+t["62>52"]=540
+t["62>559"]=724
+t["62>64"]=549
+t["62>65"]=438
+t["62>73"]=890
+t["62>79"]=992
+t["62>80"]=694
 t["63>22"]=509
-t["63>23"]=729
-t["63>25"]=680
-t["63>29"]=703
-t["63>30"]=725
-t["63>3242"]=1071
-t["63>38"]=680
-t["63>40"]=811
-t["63>42"]=774
-t["63>44"]=790
-t["63>48"]=944
-t["63>53"]=932
-t["63>55"]=760
-t["63>559"]=1140
-t["63>58"]=922
-t["63>61"]=830
-t["63>69"]=1078
-t["63>72"]=918
-t["63>77"]=608
-t["63>79"]=930
-t["63>80"]=744
-t["64>3242"]=316
-t["64>33"]=318
-t["64>559"]=384
-t["65>3242"]=259
-t["65>33"]=381
-t["65>559"]=328
-t["66>3276"]=519
-t["67>3276"]=616
-t["67>5"]=651
-t["67>8"]=432
-t["68>3203"]=562
-t["69>3242"]=281
-t["69>559"]=350
+t["63>23"]=727
+t["63>25"]=678
+t["63>29"]=701
+t["63>30"]=723
+t["63>3242"]=1021
+t["63>38"]=678
+t["63>40"]=809
+t["63>42"]=772
+t["63>44"]=788
+t["63>48"]=941
+t["63>53"]=929
+t["63>55"]=758
+t["63>559"]=1069
+t["63>58"]=919
+t["63>61"]=827
+t["63>69"]=1073
+t["63>72"]=914
+t["63>77"]=606
+t["63>79"]=927
+t["63>80"]=740
+t["64>3242"]=314
+t["64>559"]=362
+t["65>3242"]=257
+t["65>33"]=379
+t["65>559"]=305
+t["66>3276"]=514
+t["67>3276"]=611
+t["67>5"]=646
+t["67>8"]=429
+t["68>3203"]=559
+t["69>559"]=282
 t["71>3276"]=123
-t["72>3242"]=865
-t["72>559"]=934
-t["72>58"]=646
-t["73>26"]=655
-t["73>28"]=711
-t["73>3242"]=929
-t["73>559"]=998
-t["74>16"]=358
-t["74>3276"]=231
-t["74>4"]=318
-t["74>5"]=172
-t["75>3203"]=201
-t["77>3242"]=541
-t["77>559"]=610
-t["77>69"]=522
-t["79>26"]=760
-t["79>3242"]=844
-t["79>33"]=651
-t["79>49"]=840
-t["79>559"]=913
-t["7>3276"]=347
-t["80>26"]=445
-t["80>3242"]=460
-t["80>559"]=528
-t["80>69"]=512
-t["8>3276"]=172
-t["8>67"]=424
-t["8>71"]=298
+t["72>3242"]=813
+t["72>559"]=861
+t["72>58"]=643
+t["73>26"]=653
+t["73>28"]=706
+t["73>3242"]=922
+t["73>559"]=970
+t["74>16"]=355
+t["74>3276"]=229
+t["74>4"]=314
+t["74>5"]=170
+t["75>3203"]=199
+t["77>3242"]=491
+t["77>559"]=539
+t["77>69"]=519
+t["79>26"]=757
+t["79>3242"]=825
+t["79>33"]=646
+t["79>49"]=833
+t["79>559"]=873
+t["80>26"]=443
+t["80>3242"]=456
+t["80>559"]=504
+t["80>69"]=508
+t["8>67"]=420
+t["8>71"]=296
 end)()
 D.bpitem = D.bpitem or {}
 ;(function() local t = D.bpitem

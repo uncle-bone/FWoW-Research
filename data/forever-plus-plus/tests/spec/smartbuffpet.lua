@@ -1,11 +1,11 @@
 -- Smart Buff's Summon Your Pet: which spell brings back a Hunter's pet or a Warlock's demon. The
--- module's own rules file is loaded onto a stand-in Macros module, so these are its real rules.
+-- module's own rules file is loaded onto a stand-in Smart Buff module, so these are its real rules.
 local T = ...
 local ns, eq = T.ns, T.eq
 
 local internal = {}
-ns.modules = { Macros = { internal = internal } }
-T.load("Modules/Character/Macros/SmartBuffPet", ns)
+ns.modules = { SmartBuff = { internal = internal } }
+T.load("Modules/Character/SmartBuff/Pet", ns)
 local spell = internal.PetSpell
 
 local PETS = {

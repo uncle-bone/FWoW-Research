@@ -50,13 +50,13 @@ local module = parent:NewPart({
 -- Each quest's color while Dot Colors is Each Quest, by its place in the log: bright enough to
 -- read on the map's parchment and apart from each other.
 local PALETTE = {
-    { 1, 0.82, 0 }, { 0.3, 0.65, 1 }, { 1, 0.35, 0.3 }, { 0.35, 0.9, 0.35 },
+    ns.Colors.GOLD, { 0.3, 0.65, 1 }, { 1, 0.35, 0.3 }, { 0.35, 0.9, 0.35 },
     { 0.8, 0.45, 1 }, { 1, 0.55, 0.15 }, { 0.2, 0.9, 0.9 }, { 1, 0.45, 0.75 },
 }
 -- Dot Colors' choices (ns.Colors.Option).
 local COLORS = {
     { "quest", L.QUESTPINS_AREAS_COLOR_QUEST, rule = { PALETTE[1], PALETTE[2], PALETTE[3] } },
-    { "gold", L.QUESTPINS_AREAS_COLOR_GOLD, 1, 0.82, 0 },
+    { "gold", L.QUESTPINS_AREAS_COLOR_GOLD, unpack(ns.Colors.GOLD) },
     { "red", L.QUESTPINS_AREAS_COLOR_RED, 1, 0.35, 0.3 },
     { "blue", L.QUESTPINS_AREAS_COLOR_BLUE, 0.3, 0.65, 1 },
     { "green", L.QUESTPINS_AREAS_COLOR_GREEN, 0.35, 0.9, 0.35 },
@@ -116,7 +116,7 @@ local DOT_TEXTURE = "Interface\\Buttons\\WHITE8X8"
 
 -- The quests shown -----------------------------------------------------------------------------------
 
-local quests -- { id, color, done, log } for each quest shown, in the log's order; nil when stale
+local quests -- { id, color, done, doneExtras, log } for each quest shown, in the log's order; nil when stale
 local dotsByMap = {} -- map ID -> its dots, made the first time it's drawn after a change
 
 -- The quests the tracker shows, quest ID -> true.
@@ -156,8 +156,9 @@ local function readQuests()
             place = place + 1
             if (not only or id == only) and (not watched or watched[id]) and not ns.Quests.IsReady(id) then
                 local entries = QuestieDB.LogObjectives(id)
+                local done, doneExtras = QuestieDB.FinishedObjectives(id, entries)
                 list[#list + 1] = { id = id, color = PALETTE[(place - 1) % #PALETTE + 1],
-                    done = QuestieDB.FinishedObjectives(id, entries), log = entries }
+                    done = done, doneExtras = doneExtras, log = entries }
             end
         end
     end
@@ -197,7 +198,8 @@ local function dotsOn(mapID)
         local groups, order = {}, {}
         for _, zone in ipairs(zones) do
             for _, spot in ipairs(QuestieDB.QuestSpots(quest.id, zone) or {}) do
-                if shown(spot, db) and not (spot.objective and quest.done[spot.objective]) then
+                if shown(spot, db) and not (spot.objective and quest.done[spot.objective])
+                    and not (spot.extra and quest.doneExtras[spot.extra]) then
                     local x, y = spot.x, spot.y
                     if zone ~= mapID then
                         x, y = MapPins.Translate(zone, mapID, x, y)
@@ -518,7 +520,8 @@ local function sameDots(old, new)
     end
     for i, quest in ipairs(new) do
         local was = old[i]
-        if was.id ~= quest.id or was.color ~= quest.color or not sameKeys(was.done, quest.done) then
+        if was.id ~= quest.id or was.color ~= quest.color or not sameKeys(was.done, quest.done)
+            or not sameKeys(was.doneExtras, quest.doneExtras) then
             return false
         end
     end

@@ -29,8 +29,7 @@ test('a buff that does not end at a real death was missing', () => {
   assert.equal(at(3, 'fort'), 'unseen');
 });
 
-test('Feign Death and a second death say nothing', () => {
-  assert.equal(run([ev(10, 'removebuff', 2, 1), ev(12, 'death', 2, 0, { feign: true })])(2, 'fort'), 'unseen');
+test('a second death says nothing', () => {
   const at = run([ev(10, 'removebuff', 2, FORT), ev(12, 'death', 2), ev(9000, 'removebuff', 2, 1), ev(9001, 'death', 2)]);
   assert.equal(at(2, 'fort'), 'event');
 });

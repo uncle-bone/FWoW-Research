@@ -532,6 +532,7 @@ local function layoutChat(stage)
 end
 
 Previews.NewStage("chat", {
+    world = true,
     tab = L.CHATWINDOW_TITLE,
     tall = true,
     width = CHAT_WIDTH,

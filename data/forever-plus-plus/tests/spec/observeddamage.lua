@@ -88,16 +88,17 @@ function tip:RebuildFromTooltipInfo()
     post(tip, primary)
     post(tip, primary)
 end
-for _, path in ipairs({ "Locales/enUS/Units", "Lib/GameData", "Lib/Equipment", "Lib/Durability", "Lib/Ammo",
-    "Lib/ActionButtons", "Lib/Spellbook", "Lib/Generated/DamageEstimates", "Modules/Units/DamageEstimates",
-    "Modules/Units/ObservedDamage" }) do
+for _, path in ipairs({ "Locales/enUS/Interface", "Lib/GameData", "Lib/Equipment", "Lib/Durability", "Lib/Ammo",
+    "Lib/ActionButtons", "Lib/Spellbook", "Lib/Generated/DamageEstimates", "Modules/Interface/Tooltips/Tooltips",
+    "Modules/Interface/Tooltips/DamageEstimates", "Modules/Interface/Tooltips/ObservedDamage" }) do
     T.load(path, ns)
 end
 c.Login()
 ns.Print = function() end
-local module = ns.modules.DamageEstimates
-local function toggle(suffix) SlashCmdList.FOREVERPLUSPLUS("toggle DamageEstimates" .. (suffix or "")) end
-local function learn() toggle(" learn") end
+local parent = ns.modules.Tooltips
+local module = parent.partsByKey.damageEstimates
+local function toggle(key) SlashCmdList.FOREVERPLUSPLUS("toggle Tooltips " .. (key or "damageEstimates")) end
+local function learn() toggle("damageLearn") end
 local function hover(id, text)
     primary = { id = id or 23923, lines = { {}, { leftText = text or "300%" } } }
     tip:RebuildFromTooltipInfo()
@@ -142,15 +143,14 @@ local function fight(id, amount)
     wait()
 end
 local event = "DAMAGE_METER_COMBAT_SESSION_UPDATED"
-eq(module.db.enabled, false, "estimates default off")
-eq(module.db.learn, false, "learning default off")
+eq(module.db.damageEstimates, false, "estimates default off")
+eq(module.db.damageLearn, false, "learning default off")
 eq(post, nil, "no hook")
-eq(ns.Switch("DamageEstimates").Description(), module.description, "formulas can start on their own")
 fight()
 eq(reads, 0, "neither switch")
 toggle()
-eq(module.enabled, true, "the module switch enables formulas with learning off")
-eq(module.db.learn, false, "formula opt-in preserves learning off")
+eq(module.enabled, true, "the part switch enables formulas with learning off")
+eq(module.db.damageLearn, false, "formula opt-in preserves learning off")
 fight()
 eq(c.registered(event), false, "no meter listener for formulas")
 eq(reads, 0, "no reads for formulas")
@@ -214,8 +214,8 @@ sp = 0
 eq(hover(1240044), "44 - 52  (+300%) 177 - 207", "verified formula first")
 eq(label, ns.L.DAMAGEESTIMATES_LINE, "formula label")
 sp, rank = 80, 2
-for _, key in ipairs({ "enabled", "learn" }) do eq(module.db[key], true, key) end
-for k in pairs(module.db) do eq(k == "enabled" or k == "learn", true, "only settings persist") end
+for _, key in ipairs({ "damageEstimates", "damageLearn" }) do eq(module.db[key], true, key) end
+for k in pairs(module.db) do eq(k == "damageEstimates" or k == "damageLearn", true, "only settings persist") end
 ap = 150
 eq(hover(), nil, "changed AP")
 ap, points = 140, 2

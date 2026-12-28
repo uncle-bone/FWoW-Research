@@ -194,7 +194,7 @@ local function confirm(index, ours)
         local info = C_Minimap.GetTrackingInfo(index[ours])
         local name = type(info) == "table" and info.name
         if ns.IsText(name) then
-            ns.Print(format(L.GATHERINGTRACKING_ANNOUNCED, name))
+            module:Print(format(L.GATHERINGTRACKING_ANNOUNCED, name), true) -- Say when Turned Back On's own
         end
     end
 end

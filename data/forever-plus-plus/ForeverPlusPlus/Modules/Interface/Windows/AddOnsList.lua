@@ -53,7 +53,7 @@ local ADDON = "Blizzard_AddOnList"
 local busy = false
 
 local function plain(text)
-    return lower(ns.Text.Plain(text or ""))
+    return ns.Text.Lower(ns.Text.Plain(text or ""))
 end
 
 local function addList()

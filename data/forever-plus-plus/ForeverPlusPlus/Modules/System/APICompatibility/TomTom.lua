@@ -1,8 +1,8 @@
--- API Compatibility's TomTom: off by default. Stands in for the TomTom addon while it isn't
--- installed, so an addon that sends its waypoints to TomTom puts Blizzard's map pin there instead,
--- with the waypoint's name, and Waypoints' arrow follows it as it follows any pin. It sets the
--- global `TomTom` (through Lib/StandIns.lua, never over the real one or another stand-in for it)
--- with the waypoint calls of TomTom's API that one pin can answer truthfully (TomTom
+-- Stand In for Missing Addons' TomTom: off by default. Stands in for the TomTom addon while it
+-- isn't installed, so an addon that sends its waypoints to TomTom puts Blizzard's map pin there
+-- instead, with the waypoint's name, and Waypoints' arrow follows it as it follows any pin. It sets
+-- the global `TomTom` (through Lib/StandIns.lua, never over the real one or another stand-in for
+-- it) with the waypoint calls of TomTom's API that one pin can answer truthfully (TomTom
 -- v4.3.8-release, TomTom.lua and TomTom_Waypoints.lua,
 -- https://www.curseforge.com/wow/addons/tomtom/files/8560433, read 2026-12-06):
 --   AddWaypoint(self, mapID, x, y, opts) and SetCustomWaypoint, the pin there, named opts.title

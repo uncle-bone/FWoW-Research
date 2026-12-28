@@ -43,12 +43,12 @@
   async function loadData() {
     if (state.bis) return;
     const opt = (u) => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    const [bis, items, sims, spells, talents, pvp, tbuilds, stats, enchants, raids, logs, gear] = await Promise.all([
+    const [bis, items, sims, spells, talents, pvp, tbuilds, stats, enchants, raids, logs, gear, itemSrc] = await Promise.all([
       fetch('data/bis.json').then(r => r.json()),
       fetch('data/items.json').then(r => r.json()),
-      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json'), opt('data/enchants.json'), opt('data/raids.json'), opt('data/logs.json'), opt('data/gear.json')
+      opt('data/sims.json'), opt('data/spells.json'), opt('data/talents.json'), opt('data/pvp.json'), opt('data/talent-builds.json'), opt('data/stats.json'), opt('data/enchants.json'), opt('data/raids.json'), opt('data/logs.json'), opt('data/gear.json'), opt('data/item-src.json')
     ]);
-    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats; state.enchants = enchants; state.raids = raids; state.logs = logs; state.gear = gear;
+    state.bis = bis; state.items = items; state.sims = sims; state.spells = spells || {}; state.talents = talents; state.pvp = pvp; state.tbuilds = tbuilds; state.stats = stats; state.enchants = enchants; state.raids = raids; state.logs = logs; state.gear = gear; state.itemSrc = itemSrc || {};
     rateSpecs();
   }
 
@@ -499,7 +499,9 @@
     if (s.t === 'craft') { icon = 'craft'; label = `${t('craft')}: ${skill(s.n)}`; }
     if (s.t === 'quest') { icon = 'quest'; label = `${t('quest')}: ${s.n}`; }
     if (s.t === 'rep') label = `${t('rep')}: ${s.n}`;
-    const where = it.zone && s.t === 'npc' ? ` · ${esc(it.zone)}` : '';
+    if (s.t === 'pvp') label = t('src_pvp');
+    if (s.n === 'World Drop') label = t('src_world');
+    const where = it.zone && (s.t === 'npc' || s.t === 'text') ? ` · ${esc(it.zone)}` : '';
     return `${svg(icon)}<span>${esc(label)}${where}</span>`;
   }
   const srcShort = (a) => {
@@ -614,7 +616,10 @@
   // Where a non-raid item comes from, as the Wowhead pre-BiS lists say (this spec's list first, then any other).
   function bisSource(specId, id) {
     const find = (sp) => { for (const sl of (state.bis[sp] || {}).slots || []) for (const x of sl.items) if (x.id === id && (x.src || x.zone)) return x; return null; };
-    return find(specId) || Object.keys(state.bis).reduce((f, sp) => f || find(sp), null);
+    // items no list names: WoWSims' database (data/item-src.json)
+    const x = state.itemSrc[id], raid = x && x.t === 'raid' && ((state.raids || {}).raids || []).find(r => r.id === x.raid);
+    const db = x && { src: { t: x.t, n: raid ? [x.n, raid.name].filter(Boolean).join(' · ') : x.n || '' }, zone: x.z };
+    return raid ? db : find(specId) || Object.keys(state.bis).reduce((f, sp) => f || find(sp), null) || db || null;
   }
   function simGearSection(s, focusId) {
     const G = state.gear;

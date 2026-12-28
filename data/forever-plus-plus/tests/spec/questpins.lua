@@ -12,6 +12,7 @@ UnitRace = function() return "Orc", "Orc", me.race end
 UnitClass = function() return "Warrior", "WARRIOR", me.class end
 
 local done, inLog = {}, {}
+local doneAgain -- whether the last Done was asked about a quest that can be taken again
 local db = {
     hidden = {},
     normal = true, repeatable = true, class = true, profession = true, dungeon = true, holiday = true,
@@ -22,7 +23,10 @@ local db = {
 local info = {}
 local internal = {
     info = info,
-    Done = function(id) return done[id] == true end,
+    Done = function(id, again)
+        doneAgain = again
+        return done[id] == true
+    end,
     InLog = function(id) return inLog[id] == true end,
 }
 ns.modules = { QuestPins = { internal = internal, db = db } }
@@ -54,6 +58,9 @@ same(check(quest(1)), { true }, "rules: a plain quest at the player's level show
 -- Already dealt with.
 done[2] = true
 same(check(quest(2)), { false, "done" }, "rules: turned in")
+eq(doneAgain, nil, "rules: a quest taken once")
+check(quest(2, { repeatable = true }))
+eq(doneAgain, true, "rules: and one that can be taken again")
 inLog[3] = true
 same(check(quest(3)), { false, "log" }, "rules: in the quest log")
 db.hidden[4] = true
@@ -418,6 +425,26 @@ local pins = addon.modules.QuestPins
 pins.enabled, pins.db = true, pins.defaults
 pins.db.minimap = true
 local rules = pins.internal
+-- What decides both the pins and the lists on NPC tooltips isn't greyed out by the pins' checkbox.
+for _, option in ipairs(pins.options) do
+    if option.section == addon.L.QUESTPINS_SECTION_KINDS or option.section == addon.L.QUESTPINS_SECTION_LEVELS then
+        eq(option.requires ~= "pins", true, "options: " .. option.key .. " works with the pins off")
+    end
+end
+-- A quest handed in is done, one that can be taken again only until it's offered again: with the
+-- pins off too, for the lists on NPC tooltips.
+local events
+for _, one in ipairs(pins.whiles or {}) do
+    if one.events.QUEST_TURNED_IN then events = one end
+end
+eq(events.when({ npcTooltips = true }) and not events.when({}), true, "done: heard for NPC tooltips alone")
+eq(rules.Done(7), false, "done: not yet")
+events.events.QUEST_TURNED_IN(nil, 7)
+eq(rules.Done(7), true, "done: handed in")
+eq(rules.Done(7, true), false, "done: one that can be taken again is offered again")
+events.events.QUEST_ACCEPTED(nil, 7)
+eq(rules.Done(7) or not rules.InLog(7), false, "done: and taken again, it's in the log")
+events.events.QUEST_REMOVED(nil, 7)
 rules.ready = true
 rules.Done, rules.InLog = function() return false end, function() return false end
 rules.ReadyQuests = function() return {} end

@@ -1,4 +1,4 @@
--- Quest Givers' Auto Quest: accepts quests and turns in finished ones as their windows open, and walks a quest
+-- Talking to NPCs' Auto Quest: accepts quests and turns in finished ones as their windows open, and walks a quest
 -- giver's list one quest at a time. It never picks among reward choices: with more than one, the
 -- reward window stays for the player. Hold the pause key (Shift by default) to do it yourself.
 local _, ns = ...
@@ -9,7 +9,7 @@ local UnitIsPlayer = UnitIsPlayer
 
 local L = ns.L
 
--- A part of Quest Givers; a module of its own (AutoQuest) up to 1.10.0.
+-- A part of Talking to NPCs; a module of its own (AutoQuest) up to 1.10.0.
 local module = ns.modules.QuestGivers:NewPart({
     key = "autoQuest", name = L.AUTOQUEST_TITLE, description = L.AUTOQUEST_DESC,
     section = L.AUTOQUEST_TITLE,

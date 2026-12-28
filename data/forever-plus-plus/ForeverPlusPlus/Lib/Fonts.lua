@@ -279,6 +279,7 @@ function Fonts.TextOptions(prefix, extra)
     local outline = ns.Prefixed.Key(prefix, "outline")
     local both = ns.FieldsExcept(extra, TEXT_OWN)
     extra = extra or {}
+    both.look = "text" -- the page folds the two into one Text Look row (Settings/Model.lua)
     return {
         withExtra(Fonts.OutlineOption(outline, both), extra.outline),
         withExtra(Fonts.SmoothOption(smoothKey(outline), both), extra.smooth),

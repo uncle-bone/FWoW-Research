@@ -653,4 +653,9 @@ const V1_60_1: Record<string, RotationReference> = {
 
 const REFERENCES: Guides<RotationReference> = { '1.60.1': V1_60_1 };
 
+export function rotationSpecs(version: string) {
+  const keys = new Set(Object.values(REFERENCES).flatMap((guides) => Object.keys(guides)));
+  return [...keys].filter((key) => guideFor(REFERENCES, key, version));
+}
+
 export const referenceFor = (className: string, spec: string | undefined, version: string) => guideFor(REFERENCES, `${className} ${spec?.replace(/\s+/g, '')}`, version);

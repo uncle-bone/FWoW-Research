@@ -318,7 +318,7 @@ L.OVERLAP_NOTICE_DESC = "Beide erledigen dieselbe Aufgabe, also geschieht sie do
     .. "das andere rückgängig. Forever++ ändert an keinem der beiden Addons etwas."
 
 -- APICompatibility
-L.APICOMPAT_TITLE = "Addon-APIs bereitstellen"
+L.APICOMPAT_TITLE = "Fehlende Addons vertreten"
 L.APICOMPAT_DESC = "Vertritt Auctionator, Pawn oder TomTom, solange es nicht installiert ist, damit "
     .. "Addons, die dafür gemacht sind, etwa Cheap Upgrades und Questie, stattdessen die Auktionspreise, "
     .. "die Wertegewichtung und die Kartenmarkierung von Forever++ nutzen."

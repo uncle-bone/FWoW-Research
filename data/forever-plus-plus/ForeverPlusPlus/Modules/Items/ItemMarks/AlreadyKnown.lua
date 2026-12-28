@@ -75,11 +75,10 @@ module:AddOptions(ns.Options({
     }),
     -- Its check lands on items Upgrade Arrows and Appearance Icons mark too, never on the gear
     -- Disenchant Icons and Item Levels mark.
-    ItemButtons.MarkOptions(module, {
+    ItemButtons.MarkOptions({
         prefix = PREFIX, shown = hasCheck, added = "1.2.0",
         corner = { description = L.ALREADYKNOWN_CORNER_DESC },
         size = { name = L.ALREADYKNOWN_SIZE },
-        mark = { marks = { known = true }, text = L.ALREADYKNOWN_CONFLICT, shows = hasCheck },
     }),
     ItemButtons.PlaceOption("bags", { description = L.ALREADYKNOWN_BAGS_DESC }, PREFIX),
     ItemButtons.PlaceOption("merchant", { description = L.ALREADYKNOWN_MERCHANT_DESC }, PREFIX),

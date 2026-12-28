@@ -71,16 +71,16 @@
    "sha256": "3ea747abcd5d9bae2243c34755dcfa4c08fae88fa5e1a7cb884cf53853d0ffcd"
   },
   "Specialization/Forever/Balance.lua": {
-   "bytes": 3760,
-   "sha256": "8f9b865b5b55d2e6aef536933cd67bb6065e033c54b889fb89b04154bcf6a37f"
+   "bytes": 3786,
+   "sha256": "c973e9df5e2eaf7ec2b9b3885491150038df4703255a543433d07e4e3495600b"
   },
   "Specialization/Forever/Feral.lua": {
-   "bytes": 3852,
-   "sha256": "478c6a4dc9a4c2f0cb20d7ff805e075fb99e5b7c7a8bef7e106568c63e019da2"
+   "bytes": 3878,
+   "sha256": "575f3a7bdb95c54e416f8103944aedd318d508d64ae754c1432b02b8c567884a"
   },
   "Specialization/Forever/Restoration.lua": {
-   "bytes": 3768,
-   "sha256": "79cc8810d8880a5f7b23a385558544ee6b07a05cc3c154898f37244a45acfa8b"
+   "bytes": 3794,
+   "sha256": "310b183e0e6c3e40dc26a4164d03546ed58c3d9570dde10ee7cfeb08a6b05806"
   },
   "Specialization/Guardian.lua": {
    "bytes": 3321,
@@ -135,12 +135,12 @@
    "sha256": "6a2319865c8ee9cc2800dc7c22d91a36f0477a8485493a7d09145b14f566a294"
   }
  },
- "last_changed_utc": "2026-12-27T03:44:26Z",
+ "last_changed_utc": "2026-12-28T19:25:27Z",
  "source": "https://github.com/kaminaris/MaxDps-Druid",
- "total_bytes": 349551,
+ "total_bytes": 349629,
  "upstream_commit": {
-  "date": "2026-11-11T06:40:21Z",
-  "message": "[Forever] Update All",
-  "sha": "b99e753902a4f73d1055196931d5d61db4564fea"
+  "date": "2026-12-28T11:59:58Z",
+  "message": "Update All Forever",
+  "sha": "065aae16ffe55ced278bf8c6b64cd7dca6ff6375"
  }
 }

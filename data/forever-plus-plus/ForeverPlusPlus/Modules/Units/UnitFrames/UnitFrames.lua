@@ -68,7 +68,7 @@ Store.ModuleMoved("ClassColors", { module = "UnitFrames", part = "classColors",
     title = "CLASSCOLORS_TITLE", description = "CLASSCOLORS_DESC",
     options = { healthBars = "healthBars", npcBars = "npcBars", brightFill = "brightFill",
         liftColors = "liftColors", nameColor = "nameColor", nameBackgrounds = "nameBackgrounds",
-        socialNames = "socialNames", offlineFriends = "offlineFriends", player = "colorPlayer",
+        player = "colorPlayer",
         target = "colorTarget", focus = "colorFocus", party = "colorParty",
         targetOfTarget = "colorTargetOfTarget" } })
 Store.ModuleMoved("DruidManaBar", { module = "UnitFrames", part = "druidManaBar",

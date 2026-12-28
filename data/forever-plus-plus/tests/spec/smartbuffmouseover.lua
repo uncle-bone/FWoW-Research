@@ -54,13 +54,12 @@ local ns = T.Whole(function(env)
         return timer
     end }
 end)
-local macros = ns.modules.Macros
-local part, internal = macros.partsByKey.smartBuff, macros.internal
-macros.db = { left = {} }
+local part = ns.modules.SmartBuff
+local internal, macros = part.internal, part.macros
 local text, writes = nil, 0
-internal.Ready = function() return true end
-internal.Mark = function() end
-internal.Write = function(_, body)
+ns.Macros.Ready = function() return true end
+macros.Mark = function() end
+macros.Write = function(_, body)
     text, writes = body, writes + 1
     return true
 end
@@ -177,13 +176,13 @@ self = SECRET
 eq(update(), prefix .. first .. low .. "; " .. bag, "a hover that may be you is still buffed")
 self = false
 local function castOffNotice()
-    for _, notice in ipairs(macros.notice) do
+    for _, notice in ipairs(part.notice) do
         if notice.option == "smartBuffMouseover" then
             return notice.shown() and true or false
         end
     end
 end
-part.db.enabled, macros.db.enabled, macros.db.smartBuff = true, true, true
+part.db.enabled = true
 eq(castOffNotice(), false, "no notice while the game's Mouseover Cast is on")
 enabled = false
 events.CVAR_UPDATE("CVAR_UPDATE", "enableMouseoverCast")

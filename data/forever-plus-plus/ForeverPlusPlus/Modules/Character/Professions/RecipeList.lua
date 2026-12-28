@@ -1,8 +1,9 @@
 -- Professions' recipe list: the one place that gives Blizzard's recipe list a tree of our own, for
 -- the parts that change what it holds or its order. Unlearned Recipes adds the recipes not known yet
--- (`List.adder`); Crafting Costs' Sort Recipe List orders each category's recipes by profit, cost,
--- or kind (`List.order`), or every recipe in one list with no categories (`List.flat`); Hide
--- Outdated Ranks leaves some out (`List.hide`). Each works alone, and together they build one tree.
+-- (`List.adder`); the Recipe List part (RecipeOrder.lua) orders each category's recipes by profit,
+-- cost, or kind (`List.order`), or every recipe in one list with no categories (`List.flat`), and its
+-- Hide Outdated Ranks leaves some out (`List.hide`). Each works alone, and together they build one
+-- tree.
 --
 -- How: Blizzard's list code already draws, sorts, collapses, and selects whatever its tree holds
 -- (Professions.GenerateCraftingDataProvider, Blizzard_ProfessionsTemplates). After Blizzard sets the
@@ -13,7 +14,7 @@
 -- when nothing of ours applies.
 local _, ns = ...
 
-local _G, ipairs, pairs, type = _G, ipairs, pairs, type
+local _G, ipairs, pairs, type, tostring = _G, ipairs, pairs, type, tostring
 local C_TradeSkillUI = C_TradeSkillUI
 
 local Professions = ns.Professions -- ours; Blizzard's global of the same name is _G.Professions
@@ -27,13 +28,13 @@ local List = {
     -- `{ learned = keep Blizzard's learned recipes, recipes = infos to add, searching = bool }`.
     -- `clear` is called whenever a build adds nothing of its.
     adder = nil,
-    -- Set by Crafting Costs: fn(recipes) -> a comparator of recipe infos (Professions.RecipeOrder,
+    -- Set by Recipe List: fn(recipes) -> a comparator of recipe infos (Professions.RecipeOrder,
     -- Professions.KindOrder), or nil for Blizzard's order. `recipes` is every recipe the tree will
     -- hold, for an order made over the whole list.
     order = nil,
-    -- Set by Crafting Costs: fn() -> true for one list in `order` with no categories under it.
+    -- Set by Recipe List: fn() -> true for one list in `order` with no categories under it.
     flat = nil,
-    -- Set by Hide Outdated Ranks: fn() -> a test of a recipe info, true to leave it out, or nil to
+    -- Set by Recipe List's Hide Outdated Ranks: fn() -> a test of a recipe info, true to leave it out, or nil to
     -- leave nothing out.
     hide = nil,
     -- How many recipes the last build left out, for the Filter menu.
@@ -118,10 +119,44 @@ local function tally(node, hidden)
     return total, left
 end
 
+-- A category in a tree: its group too, since Favorites and the rest can each have it.
+local function categoryKey(data)
+    return tostring(data.group) .. ":" .. data.categoryInfo.categoryID
+end
+
+-- Whether each category of the list's tree is folded (categoryKey -> bool). The player folds the
+-- tree the list has, which may be ours, so Blizzard's own doesn't know of it.
+local function foldsOf(provider)
+    local folds = {}
+    local function walk(node)
+        local data = node:GetData()
+        if data and data.categoryInfo and data.categoryInfo.categoryID then
+            folds[categoryKey(data)] = node:IsCollapsed() and true or false
+        end
+        for _, child in ipairs(node:GetNodes()) do
+            walk(child)
+        end
+    end
+    walk(provider:GetRootNode())
+    return folds
+end
+
+-- Folds a category's new node as `folds` has it, or as `folded` says for one it doesn't have.
+local function fold(node, folds, folded)
+    local data = node:GetData()
+    local kept = folds and data and data.categoryInfo and data.categoryInfo.categoryID and folds[categoryKey(data)]
+    if type(kept) == "boolean" then
+        folded = kept
+    end
+    if folded then
+        node:SetCollapsed(true, false, true)
+    end
+end
+
 -- A node of Blizzard's tree and what's under it, again in ours, with the same data: its recipes
 -- in `order` when there is one, everything else where it was. A recipe in `hidden` is left out,
 -- and so is a category it leaves with no recipes.
-local function copyNode(parent, source, order, hidden)
+local function copyNode(parent, source, order, hidden, folds)
     if hidden then
         local total, left = tally(source, hidden)
         if total > 0 and left == 0 then
@@ -129,29 +164,25 @@ local function copyNode(parent, source, order, hidden)
         end
     end
     local node = parent:Insert(source:GetData())
-    if source:IsCollapsed() then
-        node:SetCollapsed(true, false, true)
-    end
+    fold(node, folds, source:IsCollapsed())
     local children = source:GetNodes()
     if order then
         children = Professions.OrderAmong(children, recipeOf, order)
     end
     for _, child in ipairs(children) do
-        copyNode(node, child, order, hidden)
+        copyNode(node, child, order, hidden, folds)
     end
 end
 
 -- Our nodes for one category, in Blizzard's shapes (AttachTreeDataRecursive): its subcategories,
 -- then its recipes between a top and a bottom padding. In the order they're given: our tree has
 -- no sort comparators, since Professions.RecipeTree already put them in order.
-local function attach(parent, branch, collapses)
+local function attach(parent, branch, collapses, folds)
     local info = branch.info
     local node = parent:Insert({ categoryInfo = info, group = GROUP_LEARNED })
-    if collapses and collapses[info.categoryID] then
-        node:SetCollapsed(true, false, true)
-    end
+    fold(node, folds, collapses and collapses[info.categoryID])
     for _, child in ipairs(branch.categories) do
-        attach(node, child, collapses)
+        attach(node, child, collapses, folds)
     end
     if #branch.recipes > 0 then
         node:Insert({ topPadding = true, order = -1 })
@@ -337,8 +368,9 @@ end
 -- The list as the parts ask for it: Blizzard's own while nothing of ours applies; a copy of
 -- Blizzard's tree with each category's recipes in our order, less the hidden ones, while only a
 -- sort or Hide Outdated Ranks does; and a tree built from its learned recipes and the added ones
--- while Unlearned Recipes adds some.
-local function build(box, retain)
+-- while Unlearned Recipes adds some. `folds` is how the player had the categories (foldsOf), when
+-- the list is built again with nothing new from Blizzard.
+local function build(box, retain, folds)
     local was = ours
     ours = nil
     local own = theirs and List.OwnList()
@@ -393,7 +425,7 @@ local function build(box, retain)
                 recipes[i] = info
             end
             for _, favorite in ipairs(has.favorites) do
-                copyNode(root, favorite, order, hidden)
+                copyNode(root, favorite, order, hidden, folds)
             end
         end
         for _, info in ipairs(spec.recipes) do
@@ -405,11 +437,11 @@ local function build(box, retain)
         -- Not searching, Blizzard leaves out categories without recipes of their own; searching it
         -- keeps them (discardRootCategories).
         for _, branch in ipairs(Professions.RecipeTree(recipes, categoryOf, spec.searching, order)) do
-            attach(root, branch, collapses)
+            attach(root, branch, collapses, folds)
         end
     else
         for _, top in ipairs(theirs:GetRootNode():GetNodes()) do
-            copyNode(root, top, order, hidden)
+            copyNode(root, top, order, hidden, folds)
         end
     end
     ours = provider
@@ -430,8 +462,45 @@ local function onSetDataProvider(box, provider, retain)
     build(box, retain)
 end
 
+-- The recipe the list has highlighted, which a new tree loses: Blizzard's page picks it again
+-- after setting its own, and nothing does after ours.
+local function highlighted(list)
+    local behavior = list.selectionBehavior
+    if not (behavior and behavior.GetFirstSelectedElementData and behavior.SelectElementData) then
+        return nil
+    end
+    local node = behavior:GetFirstSelectedElementData()
+    local info = node and recipeOf(node)
+    -- The one the page shows and no other, or picking it would change the page.
+    return info and info.recipeID == list:GetPreviousRecipeID() and info or nil
+end
+
+-- Highlights it in the list's new tree: the same row (a favorite has two), or its other one.
+-- Found here, as Blizzard's search passes over a folded category's recipes.
+local function highlight(list, provider, info)
+    local same, other
+    local function walk(node)
+        local found = recipeOf(node)
+        if found and found.recipeID == info.recipeID then
+            if found.favoritesInstance == info.favoritesInstance then
+                same = same or node
+            else
+                other = other or node
+            end
+        end
+        for _, child in ipairs(node:GetNodes()) do
+            walk(child)
+        end
+    end
+    walk(provider:GetRootNode())
+    if same or other then
+        list.selectionBehavior:SelectElementData(same or other)
+    end
+end
+
 ---Builds the list again from Blizzard's last tree, after a part's filter, sort, or option changed,
 ---or the part turned on or off (with nothing of ours left, the list gets Blizzard's tree back).
+---The highlighted recipe and the folded categories stay as they were.
 function List.Refresh()
     local list = recipeList()
     local box = list and list.ScrollBox
@@ -444,7 +513,12 @@ function List.Refresh()
         theirs = current
     end
     if theirs then
-        build(box, ScrollBoxConstants and ScrollBoxConstants.RetainScrollPosition)
+        local picked = current and highlighted(list)
+        build(box, ScrollBoxConstants and ScrollBoxConstants.RetainScrollPosition, current and foldsOf(current))
+        local now = box.GetDataProvider and box:GetDataProvider()
+        if picked and now ~= current then
+            highlight(list, now, picked)
+        end
     elseif List.adder then
         List.adder.clear()
     end

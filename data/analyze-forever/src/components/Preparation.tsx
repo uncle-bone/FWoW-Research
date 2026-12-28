@@ -3,15 +3,17 @@ import { Loading } from './Loading';
 import { CLASS_COLORS, fmtTime } from '../analysis/overview';
 import { ReportProblem, type ReportContext } from './ReportProblem';
 import {
-  buildPreparation, COLUMNS, ELIXIR_GROUPS, GROUPS, ITEMS, RAID_BUFFS, SLOTS, specLabel, STAT_PROFILES, statProfileOf,
+  buildPreparation, COLUMNS, ELIXIR_GROUPS, FULL_UPTIME, GROUPS, ITEMS, RAID_BUFFS, SLOTS, specLabel, STAT_PROFILES, statProfileOf,
   type Need, type Owned, type PrepRow, type Profile,
 } from '../analysis/preparation';
 import type { FightData, Report } from '../types';
 import { ITEM_BY_NAME, ITEM_ICON } from '../analysis/itemIds';
 import type { BuffProof, EarlierBuff } from '../analysis/raidBuffs';
-import { iconUrl, loadEarlierBuffs, loadPreparation, type PlayerPrep } from '../wcl/api';
+import { iconUrl, loadEarlierBuffs, loadPreparation, loadSnapshots, type PlayerPrep } from '../wcl/api';
+import { readFoodTiers } from '../analysis/wellFed';
 import type { CardSource } from '../wcl/wowhead';
 import { HoverInfo } from './InfoCard';
+import { PlayerBuffsLink } from './PlayerBuffsLink';
 import { gearHit, type GearHit } from '../analysis/gearHit';
 import { statPriorityOf, type HitTarget } from '../analysis/statPriorities';
 import { versionOf } from '../analysis/gameVersion';
@@ -40,6 +42,7 @@ const COLUMN_LABEL: Record<Owned['item']['column'], string> = {
 export function Preparation({ report, data }: { report: Report; data: FightData }) {
   const [players, setPlayers] = useState<PlayerPrep[] | null>(null);
   const [earlier, setEarlier] = useState<EarlierBuff[] | null>(null);
+  const [foodTiers, setFoodTiers] = useState<Map<string, number>>(new Map());
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -47,6 +50,10 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
     setEarlier(null);
     // Without the earlier fights the pull itself still tells most of it.
     loadEarlierBuffs(report.code, data.fight).catch(() => []).then((b) => live && setEarlier(b));
+    // Food tiers come from comparing the report's snapshots; without them food just has no tier.
+    setFoodTiers(new Map());
+    loadSnapshots(report.code, Math.max(0, ...report.fights.map((f) => f.endTime)))
+      .then((s) => live && setFoodTiers(readFoodTiers(s)), () => undefined);
     loadPreparation(report.code, data.fight.id).then(
       (p) => live && setPlayers(p),
       (e) => live && setError(String((e as Error).message ?? e)),
@@ -56,7 +63,7 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
     };
   }, [report.code, data.fight]);
 
-  const prep = useMemo(() => (players ? buildPreparation(report, data, players, earlier ?? []) : null), [report, data, players, earlier]);
+  const prep = useMemo(() => (players ? buildPreparation(report, data, players, earlier ?? [], foodTiers) : null), [report, data, players, earlier, foodTiers]);
 
   if (error) return <div className="error">{error}</div>;
   if (!prep) return <Loading>Loading gear and buffs…</Loading>;
@@ -69,7 +76,7 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
   const missingRaid = rows.reduce((a, r) => a + [...r.raidExpected].filter((k) => !r.raid[k] && !r.raidUnseen.has(k)).length, 0);
   const unseenRaid = rows.reduce((a, r) => a + [...r.raidExpected].filter((k) => r.raidUnseen.has(k)).length, 0);
   const nameOf = (id: number) => report.actors[id]?.name;
-  const where = (section: string, snapshot?: unknown): ReportContext => ({
+  const where = (section: string, snapshot?: unknown): ReportContext & { fightID: number } => ({
     reportCode: report.code, fightID: data.fight.id, fightName: data.fight.name, tab: 'Preparation', section, snapshot,
   });
   const names = rows.map((r) => r.name);
@@ -81,7 +88,7 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
         <Stat label="All role elixirs" value={count((r) => !r.cells.elixir.missing.some((m) => !m.optional))} of={n} hint="Every elixir stat group this role benefits from" />
         <Stat label="Food buff" value={count((r) => r.cells.food.owned.some((o) => o.item.key === 'well-fed'))} of={n} />
         <Stat label="Weapon oil / stone" value={count((r) => r.cells.weapon.owned.length > 0)} of={n} />
-        <Stat label="Potion or rune used" value={count((r) => r.cells.potion.owned.length > 0)} of={n} />
+        <Stat label="Potion or rune used" value={count((r) => r.cells.potion.owned.some((o) => o.uses?.some((use) => use.kind === 'potion' || use.kind === 'rune')))} of={n} hint="Mana gems, healthstones, healing potions and explosives do not count" />
         <Stat label="Fully enchanted" value={count((r) => r.missingEnchants.length === 0)} of={n} />
         <div className="stat">
           <b className={!earlier ? 'muted' : missingRaid ? 'bad' : unseenRaid ? '' : 'ok'}>{earlier ? missingRaid : '…'}</b>
@@ -92,7 +99,7 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
       <section className="card table-card">
         <h3 className="prep-title">Consumables<ReportProblem context={where('Consumables', rows.map((r) => ({ name: r.name, cells: r.cells })))} players={names} /></h3>
         <p className="muted small prep-note">
-          <OlderGuide version={rows.map((r) => r.needsVersion).find((v) => v !== version)} />Each icon is one consumable; hover it for details. Bright: used. Faded: fell off before the end of the fight while the player was alive, or did nothing because another buff already gave that stat. Gray dashed: useful for this role but not used.
+          <OlderGuide version={rows.map((r) => r.needsVersion).find((v) => v !== version)} />Each icon is one consumable; hover it for details. Bright: used. A percentage on the icon: up for only part of the fight, counted as Warcraft Logs counts it; the bar under it shows when it was up (green) and down (red). Faded: up for less than half the fight while the player was alive, or did nothing because another buff already gave that stat. Gray dashed: useful for this role but not used.
         </p>
         <table className="players prep-table cons-table">
           <thead>
@@ -104,7 +111,7 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
             </tr>
           </thead>
           <tbody>
-            <Grouped rows={rows} cols={COLUMNS.length + 1}>
+            <Grouped rows={rows} cols={COLUMNS.length + 1} logs={{ code: report.code, fight: data.fight.id }}>
               {(r) =>
                 COLUMNS.map((c) => (
                   <td key={c.key} className={`col-${c.key}`}>
@@ -149,7 +156,7 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
             </tr>
           </thead>
           <tbody>
-            <Grouped rows={rows} cols={RAID_BUFFS.length + 1}>
+            <Grouped rows={rows} cols={RAID_BUFFS.length + 1} logs={{ code: report.code, fight: data.fight.id }}>
               {(r) =>
                 RAID_BUFFS.map((b) => {
                   const a = r.raid[b.key];
@@ -193,7 +200,7 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
             </tr>
           </thead>
           <tbody>
-            <Grouped rows={rows} cols={SLOTS.length + 1}>
+            <Grouped rows={rows} cols={SLOTS.length + 1} logs={{ code: report.code, fight: data.fight.id }}>
               {(r) =>
                 SLOTS.map((s) => {
                   const g = r.bySlot.get(s.slot);
@@ -241,7 +248,7 @@ const wclPlayerUrl = (context: ReportContext, id: number) =>
 /** Share of a Timesaver target below which a value is marked red. */
 const TARGET_SHARE = 0.8;
 
-function StatsCard({ rows, context }: { rows: PrepRow[]; context: ReportContext }) {
+function StatsCard({ rows, context }: { rows: PrepRow[]; context: ReportContext & { fightID: number } }) {
   // The log has no hit value, so hit is read off each player's gear.
   const version = useContext(GameVersionContext);
   const [hit, setHit] = useState<Map<number, GearHit>>(new Map());
@@ -289,7 +296,7 @@ function StatsCard({ rows, context }: { rows: PrepRow[]; context: ReportContext 
                   return (
                     <tr key={r.id}>
                       <td className="prep-player">
-                        <span className="cls-dot" style={{ background: CLASS_COLORS[r.className] ?? '#999' }} />
+                        <PlayerBuffsLink code={context.reportCode} fight={context.fightID} player={r.id} name={r.name} />
                         <span style={{ color: CLASS_COLORS[r.className] ?? undefined }}>{r.name}</span>{' '}
                         <span className="muted small">{specLabel(r)}</span>
                       </td>
@@ -389,8 +396,10 @@ function HitCard({ hit, target, player, low }: { hit: GearHit; target?: HitTarge
 }
 
 function OwnedChip({ o, row, nameOf }: { o: Owned; row: PrepRow; nameOf: (id: number) => string | undefined }) {
-  const faded = o.fate.kind === 'fell' || o.wasted;
-  const cls = ['cons-chip', faded ? 'faded' : '', o.offRole ? 'off-role' : '', o.item.column === 'potion' && /healing|healthstone/i.test(o.label) ? 'healing' : ''].join(' ');
+  const faded = o.wasted || (o.fate.kind === 'fell' && (o.uptime ?? 0) < 0.5);
+  const pct = o.uptime !== undefined ? Math.round(o.uptime * 100) : undefined;
+  const partial = o.uptime !== undefined && o.uptime < FULL_UPTIME;
+  const cls = ['cons-chip', faded ? 'faded' : '', partial ? (o.uptime! < 0.5 ? 'part low' : 'part') : '', o.offRole ? 'off-role' : '', o.item.column === 'potion' && /healing|healthstone/i.test(o.label) ? 'healing' : ''].join(' ');
   const src = o.aura ? nameOf(o.aura.source) : undefined;
   const groups = o.item.groups?.map((g) => ELIXIR_GROUPS[g]).join(', ');
   const card = (
@@ -402,6 +411,11 @@ function OwnedChip({ o, row, nameOf }: { o: Owned; row: PrepRow; nameOf: (id: nu
         </div>
       )}
       {o.uses && <div>Used at {o.uses.map((u) => fmtTime(u.t)).join(', ')}</div>}
+      {o.seen && (
+        <div>
+          Belched fire {o.seen.length === 1 ? `once, at ${fmtTime(o.seen[0]!)}` : `${o.seen.length} times, first at ${fmtTime(o.seen[0]!)}`}. The log has no buff for it, so how long it was up is not known.
+        </div>
+      )}
       {o.fate.kind === 'fell' && (
         <div className="bad">
           Fell off {Math.round(o.fate.beforeEnd / 1000)}s before the end of the fight (at {fmtTime(o.fate.t)}).
@@ -409,7 +423,10 @@ function OwnedChip({ o, row, nameOf }: { o: Owned; row: PrepRow; nameOf: (id: nu
         </div>
       )}
       {o.fate.kind === 'death' && <div className="muted">Removed when {row.name} died at {fmtTime(o.fate.t)}; not counted against them.</div>}
-      {o.aura && o.fate.kind === 'kept' && <div className="ok">Active for the whole fight.</div>}
+      {o.from !== undefined && <div className="warn">Not up at the pull: applied {fmtTime(o.from)} into the fight.</div>}
+      {o.uptime !== undefined && (partial
+        ? <div className={o.uptime < 0.5 ? 'bad' : 'warn'}>Up for {pct}% of the fight{o.fate.kind === 'death' ? ', until the death took it off' : ''}.</div>
+        : o.fate.kind === 'kept' && o.from === undefined && <div className="ok">Active for the whole fight.</div>)}
       {o.wasted && <div className="bad">Another elixir already gave this stat; only one counts.</div>}
       {o.offRole && <div className="warn">Not a usual pick for a {PROFILE_LABEL[row.profile]}.</div>}
     </>
@@ -427,6 +444,14 @@ function OwnedChip({ o, row, nameOf }: { o: Owned; row: PrepRow; nameOf: (id: nu
         <IconOrText icon={o.icon} label={o.label} />
         {o.uses && o.uses.length > 1 && <span className="cons-count">{o.uses.length}</span>}
         {o.aura?.stacks && o.aura.stacks > 1 ? <span className="cons-count">{o.aura.stacks}</span> : null}
+        {partial && (
+          <>
+            <span className="cons-pct">{pct}%</span>
+            <span className="cons-uptime" aria-label={`Up ${pct}% of the fight`}>
+              {o.spans?.map(([a, b], i) => <span key={i} style={{ left: `${a * 100}%`, width: `${(b - a) * 100}%` }} />)}
+            </span>
+          </>
+        )}
       </span>
     </HoverInfo>
   );
@@ -446,10 +471,10 @@ function MissingChip({ need, profile }: { need: Need; profile: Profile }) {
     <HoverInfo
       source={exampleID ? { kind: 'item', id: exampleID } : undefined}
       name={example ?? need.label}
-      subtitle={example === need.label ? 'Not used' : example ? `${need.label}, not used` : 'Not used'}
+      subtitle={need.unsure ? 'Not seen' : example === need.label ? 'Not used' : example ? `${need.label}, not used` : 'Not used'}
       card={
         <>
-          <div>Not used this pull{need.optional ? ' (optional)' : ''}.</div>
+          <div>{need.unsure ?? `Not used this pull${need.optional ? ' (optional)' : ''}.`}</div>
           {options.length > 0 && <div className="muted">Good for a {PROFILE_LABEL[profile]}: {options.join(', ')}.</div>}
           {need.column === 'potion' && <div className="muted">No potion, rune or gem was used during the pull.</div>}
         </>
@@ -481,8 +506,11 @@ function Stat({ label, value, of, hint }: { label: string; value: number; of: nu
 }
 
 /** Rows split under Tanks, Melee, Ranged and Healers headings. */
-export function Grouped<T extends Pick<PrepRow, 'id' | 'name' | 'className' | 'spec' | 'group' | 'deaths'>>({ rows, cols, children, detail, open, onToggle }: {
-  rows: T[]; cols: number; children: (r: T) => ReactNode;
+export function Grouped<T extends Pick<PrepRow, 'id' | 'name' | 'className' | 'spec' | 'group' | 'deaths'>>({ rows, cols, logs, children, detail, open, onToggle }: {
+  rows: T[]; cols: number;
+  /** The pull the names link to on Warcraft Logs. */
+  logs: { code: string; fight: number };
+  children: (r: T) => ReactNode;
   /** Extra row shown under an opened player. Players it returns nothing for cannot be opened. */
   detail?: (r: T) => ReactNode; open?: number | null; onToggle?: (id: number) => void;
 }) {
@@ -504,7 +532,7 @@ export function Grouped<T extends Pick<PrepRow, 'id' | 'name' | 'className' | 's
               <Fragment key={r.id}>
               <tr>
                 <td className="prep-player">
-                  <span className="cls-dot" style={{ background: CLASS_COLORS[r.className] ?? '#999' }} />
+                  <PlayerBuffsLink code={logs.code} fight={logs.fight} player={r.id} name={r.name} />
                   {more
                     ? <button type="button" className="player-toggle" aria-expanded={open === r.id} style={{ color: CLASS_COLORS[r.className] ?? undefined }} onClick={() => onToggle?.(r.id)}>{r.name}<small>{open === r.id ? '▾' : '▸'}</small></button>
                     : <span style={{ color: CLASS_COLORS[r.className] ?? undefined }}>{r.name}</span>}

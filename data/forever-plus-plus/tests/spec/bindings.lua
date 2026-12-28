@@ -109,6 +109,31 @@ same(keys(), { "G" }, "clear: the second is the first now")
 Bindings.Clear(RING)
 eq(Bindings.Clear(RING), false, "clear: nothing left")
 
+-- The second of its two keys.
+Bindings.Set(RING, "A", 2)
+same(keys(), { "A" }, "second: alone, it's the first, as the game keeps them")
+eq(Bindings.Set(RING, "SHIFT-B", 2), true, "second: set after the first")
+same(keys(), { "A", "SHIFT-B" }, "second: the first stays")
+eq(Bindings.Text(RING, 2), "Shift-B", "second: its text")
+eq(Bindings.Text(RING), "A", "second: the first's is the first's")
+Bindings.Set(RING, "C", 2)
+same(keys(), { "A", "C" }, "second: changed")
+eq(bound["SHIFT-B"], nil, "second: the old one is free")
+Bindings.Set(RING, "B", 1)
+same(keys(), { "B", "C" }, "second: stays as the first changes")
+refused.WHEEL = true
+eq(Bindings.Set(RING, "WHEEL", 2), false, "second: a key the game refuses")
+same(keys(), { "B", "C" }, "second: both are back, in order")
+eq(bound.WHEEL, "SHEATHE", "second: and so is what the key did")
+refused.WHEEL = nil
+eq(Bindings.Clear(RING, 2), true, "second: cleared")
+same(keys(), { "B" }, "second: the first stays")
+eq(Bindings.Clear(RING, 2), false, "second: nothing left there")
+Bindings.Set(RING, "C", 2)
+Bindings.Set(RING, "B", 2)
+same(keys(), { "B" }, "second: the first key put there leaves only it")
+Bindings.Clear(RING)
+
 inCombat = true
 saves = 0
 eq(Bindings.Set(RING, "K"), false, "combat: nothing is set")
@@ -161,4 +186,61 @@ eq(handlers.PLAYER_REGEN_DISABLED, nil, "wait: combat isn't listened for after")
 wait()
 wait("OTHER")
 eq(Bindings.Waiting(), "OTHER", "wait: another binding's takes over")
+Bindings.Stop()
+
+-- A box being typed in gives the keyboard up.
+local cleared = 0
+T.env.GetCurrentKeyBoardFocus = function()
+    return { ClearFocus = function() cleared = cleared + 1 end }
+end
+wait()
+eq(cleared, 1, "wait: the search box doesn't take the key")
+T.env.GetCurrentKeyBoardFocus = nil
+Bindings.Stop()
+
+-- A click on a key button while another waits. Each click on one starts a wait for it, as Settings'
+-- buttons do, or with the right button takes its key off.
+local over -- the button under the mouse
+local clicks = {}
+local list = { over = true, IsMouseOver = function(self) return self.over end }
+local function keyButton(name, binding, slot, off)
+    local button = {
+        IsVisible = function() return true end,
+        IsEnabled = function() return not off end,
+        IsMouseOver = function() return over == name end,
+        Click = function(_, mouseButton)
+            clicks[#clicks + 1] = name .. ":" .. mouseButton
+            if mouseButton == "LeftButton" then
+                Bindings.Wait(binding, function() end, function() end, slot)
+            end
+        end,
+    }
+    Bindings.AddButton(button, binding, slot, list)
+    return button
+end
+local held = { keyButton("ring1", RING, 1), keyButton("ring2", RING, 2), keyButton("other", "OTHER"),
+    keyButton("off", "OFF", 1, true) }
+local function click(name, mouseButton)
+    over = name
+    clicks = {}
+    frame.scripts.OnMouseUp(frame, mouseButton or "LeftButton")
+    return clicks[1]
+end
+held[1]:Click("LeftButton")
+eq(click("other"), "other:LeftButton", "click: on another key goes on to it")
+eq(Bindings.Waiting(), "OTHER", "click: which waits now")
+eq(click("ring2"), "ring2:LeftButton", "click: and on to a second key")
+same({ Bindings.Waiting() }, { RING, 2 }, "click: waiting for the second")
+eq(click("ring1"), "ring1:LeftButton", "click: from the second to the first of the same")
+same({ Bindings.Waiting() }, { RING, 1 }, "click: waiting for the first")
+eq(click("ring1"), nil, "click: on the one waiting only stops it")
+eq(Bindings.Waiting(), nil, "click: so nothing waits")
+held[1]:Click("LeftButton")
+eq(click("ring1", "RightButton"), "ring1:RightButton", "click: a right click on it goes on to it too")
+held[1]:Click("LeftButton")
+eq(click("off"), nil, "click: not on one that's greyed out")
+eq(Bindings.Waiting(), nil, "click: which stops the wait")
+held[1]:Click("LeftButton")
+list.over = false
+eq(click("other"), nil, "click: nor on one scrolled out of sight")
 Bindings.Stop()

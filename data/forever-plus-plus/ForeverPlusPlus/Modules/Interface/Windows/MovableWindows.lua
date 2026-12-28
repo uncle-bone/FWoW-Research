@@ -619,6 +619,15 @@ local function onGlobalMouseUp()
     end
 end
 
+-- A fight starting ends the drag of a window that holds protected frames where it is: in combat the
+-- game refuses to let go of one, which would leave it on the cursor until the fight is over. This
+-- event comes just before the lockdown.
+local function onCombatStart()
+    if dragging and dragging:IsProtected() then
+        stopDrag(dragging)
+    end
+end
+
 -- Resizing --------------------------------------------------------------------------------------
 -- With the scale key held, the mouse wheel makes the window under the mouse bigger or smaller. A
 -- window hears the wheel only if Blizzard gave it a wheel handler, and giving it one would be
@@ -866,6 +875,7 @@ function module:OnEnable()
     self:On("GLOBAL_MOUSE_DOWN", onGlobalMouseDown)
     self:On("GLOBAL_MOUSE_UP", onGlobalMouseUp)
     self:On("MODIFIER_STATE_CHANGED", onModifier)
+    self:On("PLAYER_REGEN_DISABLED", onCombatStart)
     -- Moves that waited out combat (a window holding protected frames).
     self:On("PLAYER_REGEN_ENABLED", placeAll)
 end

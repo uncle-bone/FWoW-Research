@@ -1,13 +1,13 @@
 -- Smart Buff in combat: which buff a press in combat casts, a rage buff always or, with Recast In
 -- Combat, one that drops mid-fight, and what's known there of the rage buff on the Reminder Button
 -- (unseen while it's up, back once it's gone). The module's own rules file is loaded onto a
--- stand-in Macros module, so these are its real rules.
+-- stand-in Smart Buff module, so these are its real rules.
 local T = ...
 local ns, eq, game = T.ns, T.eq, T.game
 
 local internal = {}
-ns.modules = { Macros = { internal = internal } }
-T.load("Modules/Character/Macros/SmartBuffCombat", ns)
+ns.modules = { SmartBuff = { internal = internal } }
+T.load("Modules/Character/SmartBuff/Combat", ns)
 local pick = internal.CombatBuff
 local huge = math.huge
 

@@ -1628,6 +1628,7 @@ t[84187]={o="Kehrt mit einem Paar Stiefel des Wildherzens, einem Kilt des Wildhe
 t[84188]={o="Kehrt mit einem Paar Bestienjägerstiefeln, einer Bestienjägerhose und einem Bestienjägermantel zu Mokvar in Orgrimmar zurück."}
 t[84189]={o="Kehrt mit einem Paar Stiefel des Magisters, Gamaschen des Magisters und einem Mantel des Magisters zu Mokvar in Orgrimmar zurück."}
 t[8419]={d="$n, ein Wichtel im Teufelswald namens Impsy hat nach Euch verlangt. Seine Bitte ist etwas merkwürdig, da er möchte, dass Ihr ihm ein Stück Teufelsstoff als Zeichen des guten Willens bringt. Bedenkt man die Macht, die Ihr bereits als Hexenmeister besitzt, kann ich nur vermuten, dass Ihr wisst, dass die Satyrn des Teufelswalds diesen Teufelsstoff bei sich tragen.$b$bIhr findet Impsy nördlich der Blutgiftfälle, von denen ich hörte, dass sie um diese Jahreszeit recht schön sein sollen.",o="Bringt ein Stück Teufelsstoff zu Impsy im Teufelswald."}
+t[84190]={o="Kehrt mit einem Paar Sandalen des Gläubigen, einem Rock des Gläubigen und einem Mantel des Gläubigen zu Mokvar in Orgrimmar zurück."}
 t[84192]={o="Kehrt mit einem Paar Stiefel der Elemente, einem Kilt der Elemente und Schulterstücken der Elemente zu Mokvar in Orgrimmar zurück."}
 t[84194]={o="Kehrt mit einem Paar Stiefel der Ehre, Beinplatten der Ehre und einer Schiftung der Ehre zu Mokvar in Orgrimmar zurück."}
 t[84195]={o="Gebt Deliana Eure Gugel des Wildherzens und Eure Weste des Wildherzens."}
@@ -1641,6 +1642,7 @@ t[84200]={o="Gebt Deliana Eure Kappe der Schattenkunst und Eure Tunika der Schat
 t[84203]={o="Gebt Mokvar Eure Gugel des Wildherzens und Eure Weste des Wildherzens."}
 t[84204]={o="Gebt Mokvar Eure Bestienjägerkappe und Eure Bestienjägertunika."}
 t[84205]={o="Gebt Mokvar Eure Krone des Magisters und Eure Roben des Magisters."}
+t[84207]={o="Gebt Mokvar Eure Kappe der Schattenkunst und Eure Tunika der Schattenkunst."}
 t[84208]={o="Gebt Mokvar Eure Helmkappe der Elemente und Eure Weste der Elemente."}
 t[8421]={d="Jetzt, da ich meinen Teufelsstoff habe, kann ich wirklich mit der Anfertigung *meines* Begleiters beginnen.$b$bIch werde etwas für die Augen brauchen. Vielleicht könnt Ihr mir etwas faules Holz vom Stamm der Eisenstämme besorgen, damit ich daraus ein Paar wunderschöne Augen schnitzen kann. Ihr findet sie im Norden, im Eisenwald.$b$bIch brauche auch etwas Blutgiftessenz, um meinem Begleiter diesen neuen dämonischen Duft zu verleihen. Die besudelten Schlamme haben diese Essenz und Ihr könnt sie gleich hier in der Nähe von Niby und mir finden.",o="Bringt 10 Stück faules Holz und 4 Blutgiftessenzen zu Impsy im Teufelswald."}
 t[84210]={o="Gebt Mokvar Euren Helm der Ehre und Eure Brustplatte der Ehre."}
@@ -3346,6 +3348,7 @@ t[96332]={o="Begebt Euch in das Gefängnis von Alcaz und tötet 15 Soldaten der 
 t[96334]={o="Begebt Euch in das Gefängnis von Alcaz und beschafft 8 blutrote Kopftücher von den menschlichen Wachen dort."}
 t[96335]={o="Beschafft den Fesselschlüssel von Alcaz vom Verhörer im Gefängnis von Alcaz."}
 t[96337]={o="Verwendet die von Mason Connery bereitgestellte Notiz, um seinen versteckten Schatz zu finden."}
+t[96351]={o="Erlangt 300 Fertigkeitspunkte in Schmiedekunst, Lederverarbeitung oder Schneiderei und sprecht dann mit Aisarra Nightmeadow auf dem Hyjal."}
 t[96369]={o="Meldet Euch bei Kommandant Folkar."}
 t[96381]={o="Begebt Euch in das Gefängnis von Alcaz und tötet 15 Soldaten der Strashaz sowie 8 Verzauberinnen der Strashaz und bringt den Kopf von Gezeitenherrin Ca'zass zu Sully McCleary."}
 t[96390]={o="Tötet 10 Spione der Dunkeleisenzwerge in Dun Morogh."}
@@ -3802,10 +3805,16 @@ t[98906]={o="Gewinnt ein Schlachtfeld auf den Darkspear-Inseln und kehrt dann zu
 t[98907]={o="Gewinnt ein Schlachtfeld auf den Darkspear-Inseln und kehrt dann zu Nizook Boof an der Händlerküste zurück."}
 t[98908]={o="Gewinnt ein Schlachtfeld auf den Darkspear-Inseln und kehrt dann zu Nizook Boof an der Händlerküste zurück."}
 t[98919]={o="Erringt den Sieg auf den Darkspear-Inseln, indem Ihr mindestens drei Basen gleichzeitig kontrolliert, und kehrt dann zu Nizook Boof an der Händlerküste zurück."}
+t[98969]={o="Begebt Euch zur Blackrockspitze und bringt dann Loren Rabenlocke das Auge von Blackhand und das Auge von Drakkisath."}
 t[98970]={o="Begebt Euch zur Blackrockspitze und bringt dann Loren Rabenlocke das Auge von Blackhand und das Auge von Drakkisath."}
 t[98974]={o="Begebt Euch zur Blackrockspitze und bringt dann Loren Rabenlocke das Auge von Blackhand und das Auge von Drakkisath."}
+t[98979]={o="Begebt Euch nach Stratholme und beschafft den Mantel des obersten Kreuzzüglers und die zerschmetterten Schulterstücke von Rivendare für Loren Rabenlocke."}
 t[99]={d="Je mehr ich über Arugals Magie erfahre, umso mehr wächst meine Verachtung für diesen jämmerlichen Narren. Bald werde ich meine Studien zu seiner so genannten 'Arznei' beendet haben.$b$bMein Wissen wird vollständig sein, sobald ich herausgefunden habe, welche Verzauberung die seltsamen Zustände in Pyrewood verursacht. Tagsüber scheinen die Arbeiter dort ganz gewöhnliche Menschen zu sein. Doch sobald die Sonne untergeht, verwandeln sich die Dorfbewohner in Moonrage-Worgs.$b$bIch muss Energie aus den verzauberten Fesseln ziehen, die Arugal auf sie gewirkt hat. Bringt mir 6 verzauberte Pyrewood-Fesseln, $N.",o="Bringt Dalar Dawnweaver 6 Pyrewood-Fesseln zum Grabmal."}
 t[990]={d="$N, meine Herrin Raene Wolfrunner erwartet Euch in Astranaar in Ashenvale. Mit Eurer Hilfe könnten wir vielleicht wenigstens eines Teils der Verderbnis Herr werden, die sich dort breit gemacht hat.$B$BGeht von hier aus nach Süden und haltet Euch dicht an der Straße. Wenn Ihr Euch an diese Richtungsangaben haltet, erreicht Ihr problemlos Euer Ziel.",o="Sucht Raene Wolfrunner in Ashenvale auf."}
+t[99004]={o="Begebt Euch nach Stratholme und beschafft den Mantel des obersten Kreuzzüglers und die zerschmetterten Schulterstücke von Rivendare für Loren Rabenlocke."}
+t[99008]={o="Begebt Euch nach Düsterbruch und beschafft das Blut von Immol'thar."}
+t[99033]={o="Begebt Euch nach Düsterbruch und beschafft die Kronjuwelen von Eldre'Thalas aus der Tributtruhe der Gordok."}
+t[99042]={o="Begebt Euch nach Scholomance und beschafft die Immerfrostprobe und Gandlings Siegelring."}
 t[99046]={o="Begebt Euch auf die Suche nach Schildwache Eralya Leafshadow auf der Straße in Richtung der Lichtung des Orakels."}
 t[99047]={o="Sucht für Schildwache Eralya Leafshadow Hilfe bei Byancie in Dolanaar."}
 t[99048]={o="Findet Heglan Shadeeye nördlich von Burg Tiragarde."}
@@ -3872,6 +3881,8 @@ t[994]={d="Gut, $n, dann sei es Gewalt. Lasst uns hier verschwinden, sobald Ihr 
 t[99411]={o="Ahab Weizhuf in Bloodhoof in Mulgore möchte, dass Ihr seinen geliebten Hund Kyle den Wilden füttert. Füttert Kyle mit zartem Schreiterfleisch und kehrt anschließend zu Ahab Weizhuf zurück."}
 t[99435]={o="Folgt Reginald Windsor durch Stormwind. Schützt ihn vor Gefahren! Sprecht mit Knappe Rowe, wenn Ihr Reginald Windsor nochmal kontaktieren müsst."}
 t[995]={d="Na gut... wenn Ihr sicher seid, werden wir uns hier hinausschleichen. Lasst uns verschwinden, sobald Ihr bereit seid.$B$BVergesst nicht, Euch in Auberdine mit Terenthis zu treffen, sobald Euch die Flucht gelungen ist. Ich werde mich auf eigene Faust dort hinbegeben, da ich wahrscheinlich schneller bin als Ihr.",o="Flieht aus der Furbolghöhle und trefft Euch in Auberdine mit Terenthis."}
+t[99600]={o="Steigt in die Tiefen unter dem Hyjal hinab und setzt Eure Suche nach dem Wildniskönig fort."}
+t[99602]={o="Tötet den Wildniskönig."}
 t[99670]={o="Kehrt zu Jereman bei der Wiege der Ruhe zurück."}
 t[997]={d="Seid Ihr nach Süden unterwegs? Zum Al'Amethsee? Wenn dem so ist, möchte ich Euch um einen Gefallen bitten...$B$BMein Kollege Denalan hat am Ostende des Sees ein Lager aufgeschlagen, in dem er die Pflanzenwelt Teldrassils studiert und Experimente betreibt. Er hat in Darnassus ein Gebinde rarer Erde bestellt, und die Lieferung kam erst kürzlich mit Verspätung hier in Dolanaar an.$B$BWürdet Ihr ihm dieses Gebinde wohl bringen?",o="Bringt Denalan am Al'Amethsee das Gebinde rarer Erde."}
 end)()
@@ -7043,6 +7054,7 @@ t[79949]="Ein Netz aus Lügen: Die Entzauberung von Mythen und Legenden"
 t[79950]="Dämonen und Ihr"
 t[79951]="Mumien: Ein Ratgeber zu unappetitlichen Untoten"
 t[79952]="RwlRwlRwlRwl!"
+t[79953]="Anleitung zur Pflege eines dämonischen Begleiters für Anfänger"
 t[79963]="Bei der Anmut des Lichts"
 t[79970]="Aeonas der Verteidigte"
 t[79974]="Feuchte Angelegenheit"
@@ -7454,6 +7466,7 @@ t[84187]="Anthions Abschiedsworte"
 t[84188]="Anthions Abschiedsworte"
 t[84189]="Anthions Abschiedsworte"
 t[8419]="Die Bitte eines Wichtels"
+t[84190]="Anthions Abschiedsworte"
 t[84192]="Anthions Abschiedsworte"
 t[84194]="Anthions Abschiedsworte"
 t[84195]="Das Beste gibt's zum Schluss"
@@ -7467,6 +7480,7 @@ t[84200]="Das Beste gibt's zum Schluss"
 t[84203]="Das Beste gibt's zum Schluss"
 t[84204]="Das Beste gibt's zum Schluss"
 t[84205]="Das Beste gibt's zum Schluss"
+t[84207]="Das Beste gibt's zum Schluss"
 t[84208]="Das Beste gibt's zum Schluss"
 t[8421]="Das richtige Zeug"
 t[84210]="Das Beste gibt's zum Schluss"
@@ -9428,6 +9442,7 @@ t[96394]="Die rastlosen Toten"
 t[96395]="Ein uralter Groll"
 t[964]="Skelettfragmente"
 t[96403]="Wichtige Erbstücke"
+t[96404]="Ein nützliches Gebräu"
 t[96408]="Ein Besucher in Dun Morogh"
 t[96422]="Staub zu Staub"
 t[96435]="Ein passendes Ende"
@@ -9609,11 +9624,13 @@ t[97245]="Ruf des Feuers"
 t[97246]="Mahlzeit oder Spielzeit"
 t[97249]="Lieblingsessen"
 t[97250]="Falsch verurteilt, angemessen vergolten"
+t[97252]="Das Geheimnis der Tiefengrabhügel"
 t[97253]="Teile und Stücke"
 t[97257]="Ruf des Feuers"
 t[97263]="Post ist da!"
 t[97264]="Den Splitterzahn ziehen"
 t[97265]="Zürnt den Zornsäern"
+t[97266]="Den ersten gibt's umsonst"
 t[97267]="Unbefleckte Eulenstatuette"
 t[97270]="Prügelei in Düsterbruch"
 t[97271]="Mehr Blut! Mehr Spektakel!"
@@ -9874,14 +9891,14 @@ t[98824]="Prähistorisches Prisma"
 t[98887]="Konflikt auf den Darkspear-Inseln"
 t[98888]="Konflikt auf den Darkspear-Inseln"
 t[98889]="Konflikt auf den Darkspear-Inseln"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[98890]="Konflikt auf den Darkspear-Inseln"
 t[98891]="Konflikt auf den Darkspear-Inseln"
 t[98892]="Konflikt auf den Darkspear-Inseln"
 t[98893]="Konflikt auf den Darkspear-Inseln"
 t[98894]="Konflikt auf den Darkspear-Inseln"
 t[98895]="Kampf um die Darkspear-Inseln"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[98896]="Kampf um die Darkspear-Inseln"
 t[98897]="Kampf um die Darkspear-Inseln"
 t[98898]="Kampf um die Darkspear-Inseln"
@@ -9897,10 +9914,16 @@ t[98907]="Die Schlacht um die Darkspear-Inseln!"
 t[98908]="Die Schlacht um die Darkspear-Inseln!"
 t[98912]="Verbessertes Überlebenspaket der Darkspear"
 t[98919]="Eroberung der Insel"
+t[98969]="Die Augen der Spitze"
 t[98970]="Die Augen der Spitze"
 t[98974]="Die Augen der Spitze"
+t[98979]="Die Last der Welt"
 t[99]="Arugals Torheit"
 t[990]="Marsch nach Ashenvale"
+t[99004]="Die Last der Welt"
+t[99008]="Blutpakt"
+t[99033]="Ein königlicher Tribut"
+t[99042]="Der Weg des Frosts"
 t[99046]="Die verlorene Botin"
 t[99047]="Noch nicht tot"
 t[99048]="Hand vermisst"
@@ -9980,6 +10003,8 @@ t[99411]="Kyle wird vermisst!"
 t[99435]="Die große Maskerade"
 t[995]="Flucht durch Verstohlenheit"
 t[996]="Verderbte Windblüte"
+t[99600]="Die Finsternis in der Tiefe"
+t[99602]="Der Wildniskönig muss sterben"
 t[99670]="Rückkehr zu Jereman"
 t[997]="Denalans Erde"
 t[998]="Verderbte Windblüte"

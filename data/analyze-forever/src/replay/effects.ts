@@ -321,6 +321,7 @@ const HAZARD_FX: Record<number, Fx> = {
   1315458: { kind: 'aoe', col: '#b98cff', r: 3 },       // Spore Explosion (Putrefaction mushrooms)
   1259290: { kind: 'aoe', col: '#b98cff', r: 3 },       // Putrefaction
   1263733: { kind: 'aoe', col: '#9fd86b', r: 3 },       // Rotting Spit pools
+  1269557: { kind: 'aoe', col: '#bcd8ff', r: 2 },       // Fractured Soul
   1294592: { kind: 'aoe', col: '#a98cff', r: 3 },       // Chaotic Attack
   1294208: { kind: 'aoe', col: '#9fd86b', r: 1.6 },     // Slow Poison
   1270830: { kind: 'aoe', col: '#cfe0ff', r: 2 },       // Lunar Expulsion

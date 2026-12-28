@@ -80,6 +80,7 @@ export function Gameplay({ report, data }: { report: Report; data: FightData }) 
           <Grouped
             rows={rows}
             cols={6}
+            logs={{ code: report.code, fight: data.fight.id }}
             open={open}
             onToggle={(id) => setOpen(open === id ? null : id)}
             detail={(r) => {

@@ -47,11 +47,14 @@ npm run check      # types, tests, build, licence list, secret scan
    logged hits, deaths, and a chaptered scrubber. Space toggles playback and arrows skip 5 seconds.
    Open **Compare pulls** to align a kill and wipe on a chosen mechanic or select a manual sync point.
    Details are in `docs/replay.md`.
+7. **Analysis Reference** - the rules and provider data behind the recommendations, warnings and totals: per class and spec,
+   per boss ability, per consumable, and those shared by all reports. Each one names its sources and has a flag to report it.
+   A link can open one rule for one game version.
 
 ## Documentation
 
 * `docs/replay.md` - how the positioning replay, hover cards and add focus work, and what the logs cannot tell.
-* `docs/callouts.md` - what the replay calls out as a major mistake, per boss, and how to add to it.
+* `docs/callouts.md` - what the replay calls out (mistakes, missed opportunities and cooldowns), per boss, and how to add to it.
 * `docs/game-versions.md` - how a pull is matched to the guides of its patch, and what to do when a patch comes out.
 * `docs/discord-bot.md` - the Discord bot that starts Claude on reports: how it works, setup and local runs.
 * `docs/live-logging.md` - following a log while it is uploaded: the refresh button, Warcraft Logs' limits, and what is not built.
@@ -127,3 +130,4 @@ such endpoint and always needs a sign-in.
 * `src/replay/effects.ts` - spell effects, weather and model poses after the WoWF Guides engine, placed at logged cast and hit times and positions.
 * `src/analysis/gameVersion.ts` - game versions, and picking the guides that belong to a pull.
 * `src/analysis/mechanicRules.ts` - who each boss ability should hit.
+* `src/reference/` - Analysis Reference. It reads the rules above; `items.ts` and `shared.ts` describe those that are only code.

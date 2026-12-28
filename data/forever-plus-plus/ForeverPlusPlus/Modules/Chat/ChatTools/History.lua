@@ -106,7 +106,7 @@ local function save()
             local whisper = not ns.IsReadable(chatTypeID)
                 or (type(chatTypeID) == "number" and whispers[chatTypeID])
             if not whisper and keepable(text)
-                and text ~= L.CHATHISTORY_DIVIDER
+                and text ~= Chat.Divider(L.CHATHISTORY_DIVIDER)
                 and ns.IsReadable(r) and ns.IsReadable(g) and ns.IsReadable(b) then
                 lines[#lines + 1] = { text, r, g, b }
             end
@@ -121,7 +121,7 @@ end
 -- The line after the lines put back, while Show Divider is on: its text and color.
 local function divider()
     if module.db.divider then
-        return L.CHATHISTORY_DIVIDER, 0.6, 0.6, 0.6
+        return Chat.Divider(L.CHATHISTORY_DIVIDER), 0.6, 0.6, 0.6
     end
 end
 

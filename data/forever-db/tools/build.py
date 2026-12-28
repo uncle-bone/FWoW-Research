@@ -40,7 +40,7 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact", "lpick")   # DBCollectorData
 SCHEMA = 1              # meta.schema: tables addons read only gain fields within one schema (API.md)
 QUEST_LOOT_MIN = 20     # corpses looted while a quest item was needed before its rate is published (seenq, drop)
 RECENT_WEEKS = 4        # seenr: loot from the current week and the 3 before it (about the last 30 days)
@@ -428,12 +428,16 @@ def from_others(path, var):
 
 
 OWNER_LOGS = "dbc-ownerlogs-clog.DBCollectorData"
+OWNER_PICKS = "dbc-ownerpicks-lpick.DBCollectorData"      # his 186 picks from skill 36 to 100 (2026-12-28), out of his chat history
+
+
+LPICK_N, LPICK_P = 1000, 10          # lockpicks at one skill from one player: tries, points
 
 
 def ours(recs):
     """the kept recordings (recorded/) the build uses: our own accounts' and the owner's combat logs, put there by hand with
     tools/import_clog.py. By its exact name: a player's upload never gets into that folder (from_others, before it is kept)."""
-    return [r for r in recs if not from_others(r[0], r[1]) or os.path.basename(str(r[0])) in (OWNER_LOGS, OWNER_LOGS + ".json")]
+    return [r for r in recs if not from_others(r[0], r[1]) or os.path.basename(str(r[0])) in (OWNER_LOGS, OWNER_LOGS + ".json", OWNER_PICKS, OWNER_PICKS + ".json")]
 
 
 def load_combed(folder):
@@ -739,9 +743,10 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact")}
+                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact", "lpick")}
     from comb import sender_of, ship_ride
     hand = {"clog": {}, "cfact": {}}         # the owner's logs read by hand: his app reads the same files, so never added up with it
+    lp_ = {}
     nocoin = coinless(recs)
     if nocoin and len(recs) > 1:
         print("money: %d recordings without readable coin left out" % len(nocoin))
@@ -789,6 +794,19 @@ def merge_extra(recs, agg):
                     e = ship_ride(e)
                     if e:
                         x["ship"].setdefault(str(int(k)), {})[(e[3], e[0])] = e
+        for key, rows in as_dict(r.get("lpick")).items():     # lockpicks: {"o<object>" / "i<item>" / "k<lock>": {skill: {n, p, o / y / g / x}}}
+            for sk, e in as_dict(rows).items():
+                e = as_dict(e)
+                if not own_ and os.path.basename(str(path_)) not in (OWNER_PICKS, OWNER_PICKS + ".json"):
+                    # one player's uploads together: no more points at a skill than characters can have got there
+                    t = lp_.setdefault((who_, int(sk)), [0, 0])
+                    if t[0] + int(e.get("n") or 0) > LPICK_N or t[1] + int(e.get("p") or 0) > LPICK_P:
+                        continue
+                    t[0], t[1] = t[0] + int(e.get("n") or 0), t[1] + int(e.get("p") or 0)
+                a = x["lpick"].setdefault(str(key), {}).setdefault(int(sk), {})
+                for f_, n in as_dict(e).items():
+                    if is_num(n):
+                        a[f_] = a.get(f_, 0) + int(n)
         by_hand = os.path.basename(str(path_)).startswith(OWNER_LOGS)
         for npc, maps in as_dict(r.get("clog")).items():      # the combat log's places (tools/import_clog.py): {npc: {map: {"x,y": n}}}
             for m, spots in as_dict(maps).items():
@@ -1161,7 +1179,9 @@ def apply_extra(db, x, names=frozenset()):
             q[2] = e["minlv"]                       # offered in game to somebody lower: the sources ask too much
         if e.get("item"):
             db["start"].setdefault(int(e["item"]), qid)   # item -> the quest it starts
-    db["qmiss"] = {qid: {npc: v[1] for npc, v in npcs.items() if v[0] >= QMISS_MIN}
+    # (offered there at that level or a lower one: the miss was something else, not the level)
+    offered = lambda qid, npc, lv: 0 < ((x.get("qoff") or {}).get(qid) or {}).get(npc, 0) <= lv
+    db["qmiss"] = {qid: {npc: v[1] for npc, v in npcs.items() if v[0] >= QMISS_MIN and not offered(qid, npc, v[1])}
                    for qid, npcs in x["qmiss"].items()}
     db["qmiss"] = {q: v for q, v in db["qmiss"].items() if v}
     # reputation a quest gives: the server databases, then what Questicus saw in game (wins per quest)
@@ -1848,27 +1868,48 @@ def digest(db):
 
 
 def chain_prereqs(db):
-    """A quest that another quest names as its next one (qx 7) but has no prerequisite of its own
-    (qx 3 / 4) needs one of those quests first. QuestieDB often has only the forward link, e.g.
-    The Goblin Trader -> Smuggler's Paradise. Returns how many quests got a prerequisite."""
-    qx = db.get("qx") or {}
+    """A quest without a prerequisite of its own (qx 3 / 4) that another names as its next one (qx 7) gets that one as its
+    prerequisite only where it is proven: nobody gives the quest, an item starts it, and only the quest before hands that
+    item out (the paladin's Tome of Divinity). Until 2026-12-28 every such pair became a prerequisite - a guess, and wrong for
+    quests that only send you to somebody (The New Horde -> Cutting Teeth). Returns how many quests got one."""
+    qx, start, qrw, qg = db.get("qx") or {}, {}, db.get("qrw") or {}, db.get("qg") or {}
+    for item, q in (db.get("start") or {}).items():
+        for one in q if isinstance(q, list) else [q]:
+            start.setdefault(str(one), set()).add(str(item))
+    look = lambda t, k: t.get(k) if k in t else t.get(str(k)) if str(k) in t else t.get(int(k))
     prev = {}
     for q, row in qx.items():
         if len(row) > 6 and row[6]:
             prev.setdefault(int(row[6]), set()).add(int(q))
+    elsewhere = {str(i) for t in ("drop", "odrop", "idrop", "vend", "vendx") for i, v in (db.get(t) or {}).items() if v}
     n = 0
     for q, prevs in prev.items():
-        row = qx.get(q) if q in qx else qx.get(str(q))
-        if row is None:
+        row = look(qx, q)
+        if row is None or (len(row) > 2 and row[2]) or (len(row) > 3 and row[3]) or look(qg, q):
             continue
-        has = (len(row) > 2 and row[2]) or (len(row) > 3 and row[3])
-        if has:
+        # (a reward to choose isn't one everybody has)
+        given = lambda p: {str(i) for i in ((look(qrw, p) or [None] * 4) + [None] * 4)[3] or []}
+        sure = [p for p in sorted(prevs) if given(p) & start.get(str(q), set()) - elsewhere]
+        if not sure:
             continue
         while len(row) < 3:
             row.append(None)
-        row[2] = sorted(prevs)
+        row[2] = sure
         n += 1
     return n
+
+
+def follow_up_misses(db):
+    """qmiss (an NPC didn't offer a quest) says nothing about a quest that comes after another one: up to Questicus 0.9.057
+    the recorder compared the giver's list from before a hand-in with a log where that hand-in was already done. Returns how
+    many quests were left out."""
+    qx, qm = db.get("qx") or {}, db.get("qmiss") or {}
+    after = {str(k) for k, x in qx.items() if any(len(x) > i and x[i] for i in (2, 3))}
+    after |= {str(x[i]) for x in qx.values() for i in (5, 6) if len(x) > i and x[i]}
+    gone = [k for k in qm if str(k) in after]
+    for k in gone:
+        del qm[k]
+    return len(gone)
 
 
 # test / placeholder creatures from the server databases (GM test NPCs, "World X Trainer", [UNUSED], [PH],
@@ -3152,6 +3193,7 @@ def main():
     inside(db)
     print("drops that can't be right: %d rows left out" % loose_drops(db))
     fixed = apply_fixes(db, a.fixes, agg["sp"], agg.get("removed"))
+    print("quests an NPC didn't offer: %d that follow another one left out" % follow_up_misses(db))
     # tables for addons built from the finished data (tools/features.py): quest flags, what's still missing,
     # recipes, gathering nodes, rares, treasures; the missing-data report goes next to the master file
     import features
@@ -3160,6 +3202,7 @@ def main():
     print("combat log: %d creatures with places, %d spots; %d creatures got their first spots on a map" % features.log_spots(db, (agg.get("x") or {}).get("clog")))
     print("combat log: health of %d creatures, spells of %d, immunities of %d, interrupts of %d, summons of %d; %d level ranges" % features.log_facts(
         db, (agg.get("x") or {}).get("cfact"), {n for n, e in agg["npc"].items() if isinstance(e[1], int) and e[1] > 0}))
+    print("lockpicking: %d picks with %d locks, %d gave a point" % features.lock_ups(db, (agg.get("x") or {}).get("lpick")))
     report = features.build_all(db, ui_place)
     out_dir = os.path.dirname(a.out) or "."
     os.makedirs(out_dir, exist_ok=True)

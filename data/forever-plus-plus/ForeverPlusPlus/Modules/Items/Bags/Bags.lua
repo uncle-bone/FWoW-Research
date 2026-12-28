@@ -1,12 +1,16 @@
 -- Bags: what the addon does with the bags and the items in them, in parts: Bag Slot Counter (free
--- slots on the bag buttons), Auto Open Containers, Easy Delete (DELETE typed for you), Delete Junk
--- for Loot (a button on the loot window), Auto Weapon Buff (a right click puts a stone, oil, or
--- poison on the weapon), and Comprehend Scrolls (a Mage's right click on a scroll). Each part is a
--- file in this folder, written as the module it was; they share nothing but this page.
+-- slots on the bag buttons), Auto Open Containers, Pick Locks on Right Click (a Rogue's right click
+-- on a lockbox), Auto Weapon Buff (one that puts a stone, oil, or poison on the weapon), Comprehend
+-- Scrolls (a Mage's right click on a scroll), Quick Disenchant (one key disenchants the item under
+-- the mouse), Auction Value (what the bags would sell for, on the money's tooltip), and Bank
+-- Snapshot (the bank as last seen, from anywhere). Each part is a file in this folder, written as a
+-- module; they share nothing but this page.
 --
--- Up to 1.10.0 these were six modules, BagSlotCounter, AutoOpen, EasyDelete, JunkDelete,
--- AutoWeaponBuff, and ComprehendScrolls. The move below (layout 36) gives each old module's on/off
--- to its part and its settings to this module.
+-- Up to 1.10.0 these were modules, BagSlotCounter, AutoOpen, EasyDelete, AutoWeaponBuff, and
+-- ComprehendScrolls. The move below (layout 36) gives each old module's on/off to its part and its
+-- settings to this module. Two of them go on from here in layout 55, JunkDelete to Loot and
+-- EasyDelete to Item Popups, as they do from 2.0.0's test builds, where they were parts of this
+-- module. Quick Disenchant comes from the Enchanting module those builds had.
 local _, ns = ...
 
 local L = ns.L
@@ -47,14 +51,16 @@ Store.ModuleMoved("AutoOpen", { module = "Bags", part = "autoOpen",
     title = "AUTOOPEN_TITLE", description = "AUTOOPEN_DESC",
     options = { freeSlots = "freeSlots", special = "openSpecial", pickLocks = "pickLocks",
         chat = "autoOpenChat" } })
-Store.ModuleMoved("EasyDelete", { module = "Bags", part = "easyDelete",
-    title = "EASYDELETE_TITLE", description = "EASYDELETE_DESC" })
-Store.ModuleMoved("JunkDelete", { module = "Bags", part = "junkDelete",
-    title = "DELETEJUNK_TITLE", description = "JUNKDELETE_DESC",
-    options = { common = "common", confirm = "confirm", place = "place", onButton = "onButton",
-        chat = "junkDeleteChat" } })
 Store.ModuleMoved("AutoWeaponBuff", { module = "Bags", part = "autoWeaponBuff",
     title = "AUTOWEAPONBUFF_TITLE", description = "AUTOWEAPONBUFF_DESC",
     options = { warnNoFit = "warnNoFit", printSteps = "printSteps" } })
 Store.ModuleMoved("ComprehendScrolls", { module = "Bags", part = "comprehendScrolls",
     title = "COMPREHENDSCROLLS_TITLE", description = "COMPREHENDSCROLLS_DESC" })
+
+-- Layout 55: Quick Disenchant comes from Enchanting, a module only 2.0.0's test builds had
+-- (Modules/Items/ItemPopups/ItemPopups.lua).
+Store.MovePart(55, { from = "Enchanting", to = "Bags", part = "quickDisenchant", default = false,
+    keys = { disenchantQuality = "quality" } })
+-- Pick Locks on Right Click was an option of Auto Open Containers', in 1.10.0 too.
+Store.MovePart(55, { from = "Bags", to = "Bags", part = "pickLocks", default = false,
+    under = { part = "autoOpen", default = false } })

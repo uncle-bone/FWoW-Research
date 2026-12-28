@@ -3,8 +3,8 @@
 -- already known to Auction Prices count.
 local _, ns = ...
 
-local _G, ipairs, format, time, max = _G, ipairs, string.format, time, math.max
-local CreateFrame, GameTooltip = CreateFrame, GameTooltip
+local _G, format, time, max = _G, string.format, time, math.max
+local CreateFrame, GameTooltip, GetMoney = CreateFrame, GameTooltip, GetMoney
 local L, Frames, Prices = ns.L, ns.Frames, ns.Prices
 
 local module = ns.modules.Bags:NewPart({
@@ -153,8 +153,11 @@ local function addFooter(money)
 end
 
 -- The separate backpack is 178 wide, and its coins left 42 for our text in game (2026-12-23), too
--- little for most values, and less with more gold. Its value is a tooltip line on the coins.
-local function addLine()
+-- little for most values, and less with more gold. Its value is a line in the tooltip on the money.
+local function addLine(short)
+    if short then
+        GameTooltip:AddLine(ns.Money(GetMoney()), 1, 1, 1)
+    end
     local copper, priced, eligible = Prices.BagValue()
     local value
     if not eligible then
@@ -170,55 +173,16 @@ local function addLine()
         end
     end
     GameTooltip:AddDoubleLine(format(L.PRICE_INFO_LINE, L.BAGVALUE_TITLE), value, 1, 1, 1, 1, 1, 1)
-    GameTooltip:Show()
 end
-
--- The coins can have a tooltip already: the game's when the amount is cut short, always owned by
--- the copper button (MoneyFrame_OnEnter), or Currency Bar's. Wait for the next frame, once every
--- OnEnter hook has run, and add our line to it.
-local hover = Frames.Timer(module)
-
-local function hookCoins(money)
-    local function enter(coin)
-        hover:Start(0, function()
-            if not (GameTooltip:IsOwned(coin) or GameTooltip:IsOwned(money.CopperButton)) then
-                GameTooltip:SetOwner(coin, "ANCHOR_TOP")
-            end
-            addLine()
-        end)
-    end
-    local function leave(coin)
-        hover:Cancel()
-        if GameTooltip:IsOwned(coin) then
-            GameTooltip:Hide()
-        end
-    end
-    for _, key in ipairs({ "GoldButton", "SilverButton", "CopperButton" }) do
-        module:HookScript(money[key], "OnEnter", enter)
-        module:HookScript(money[key], "OnLeave", leave)
-    end
-end
-
-local function moneyRow(name)
-    local bag = _G[name]
-    local money = bag and bag.MoneyFrame
-    if money and money.Border and money.GoldButton and money.SilverButton and money.CopperButton then
-        return money
-    end
-end
-
-local hooked
 
 function module:OnEnable()
     hadPrices = Prices.Available()
-    local combined, separate = moneyRow("ContainerFrameCombinedBags"), moneyRow("ContainerFrame1")
-    if combined and not footer then
-        addFooter(combined)
+    local combined = _G.ContainerFrameCombinedBags
+    local money = combined and combined.MoneyFrame
+    if money and money.Border and money.GoldButton and not footer then
+        addFooter(money)
     end
-    if separate and not hooked then
-        hooked = true
-        hookCoins(separate)
-    end
+    ns.BagMoney.SetLines("ContainerFrame1", self, 2, addLine) -- under Currency Bar's
     if footer then
         footer:Show()
     end
@@ -228,6 +192,7 @@ function module:OnEnable()
 end
 
 function module:OnDisable()
+    ns.BagMoney.SetLines("ContainerFrame1", self)
     if footer then
         footer:Hide()
     end

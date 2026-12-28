@@ -1,9 +1,9 @@
--- API Compatibility's Pawn: off by default. Stands in for the Pawn addon while it isn't installed, so
--- an addon made to read Pawn's stat weights and upgrades reads Item Marks' Upgrade Arrows instead.
--- It sets Pawn's globals (through Lib/StandIns.lua, never over the real ones): the saved table
--- `PawnCommon` with one scale, "Forever++", whose Values are the stat weights in use in Pawn's stat
--- names, and the functions other addons call (Pawn 2.14.13, Pawn.lua), each answering from
--- Upgrade Arrows' own scores and comparisons:
+-- Stand In for Missing Addons' Pawn: off by default. Stands in for the Pawn addon while it isn't
+-- installed, so an addon made to read Pawn's stat weights and upgrades reads Item Marks' Upgrade
+-- Arrows instead. It sets Pawn's globals (through Lib/StandIns.lua, never over the real ones): the
+-- saved table `PawnCommon` with one scale, "Forever++", whose Values are the stat weights in use in
+-- Pawn's stat names, and the functions other addons call (Pawn 2.14.13, Pawn.lua), each answering
+-- from Upgrade Arrows' own scores and comparisons:
 --   scales     PawnIsReady, PawnGetAllScales, PawnGetAllScalesEx, PawnDoesScaleExist,
 --              PawnIsScaleVisible, PawnGetScaleLocalizedName, PawnGetScaleColor, PawnGetStatValue
 --   items      PawnCanItemHaveStats, PawnGetItemData, PawnGetItemDataForInventorySlot,

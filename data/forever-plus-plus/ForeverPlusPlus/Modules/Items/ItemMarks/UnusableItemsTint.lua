@@ -92,6 +92,21 @@ local function isSkillLine(text)
     return text:find(skillPattern) ~= nil
 end
 
+-- What a lookup gives for an item a reputation keeps from the player, in place of true.
+local REPUTATION = "reputation"
+
+-- A "Requires Argent Dawn - Honored" line, in the client's own words.
+local reputationPattern
+local function isReputationLine(text)
+    if not ns.IsText(text) then
+        return false
+    end
+    if not reputationPattern then
+        reputationPattern = "^" .. ns.Text.FormatPattern(_G.ITEM_REQ_REPUTATION or "Requires %s - %s") .. "$"
+    end
+    return text:find(reputationPattern) ~= nil
+end
+
 -- Whether the item's own level is above the player's: the game's data for the item, so a
 -- recipe with a level of its own doesn't depend on where its "Requires Level" line is either.
 local function tooLowLevel(link)
@@ -101,7 +116,7 @@ local function tooLowLevel(link)
 end
 
 -- True when a line is red, false when none is, nil while the game has no tooltip for the item
--- yet (not cached), so that isn't taken for "usable".
+-- yet (not cached), so that isn't taken for "usable". REPUTATION for true when the red line is one.
 local function tooltipUnusable(link)
     local lines = ItemButtons.TooltipLines(link)
     if not lines then
@@ -127,7 +142,7 @@ local function tooltipUnusable(link)
         if (not crafted or isSkillLine(text))
             and not (alreadyKnown and ns.IsReadable(text) and text == alreadyKnown)
             and ItemButtons.IsRedLine(line) then
-            return true
+            return isReputationLine(text) and REPUTATION or true
         end
     end
     return false
@@ -137,7 +152,7 @@ end
 local Profiler = ns.Profiler
 local PART_LOOKUP = Profiler.Part(module, L.UNUSABLEITEMSTINT_PART_LOOKUP)
 
-local results = {} -- itemID -> true (can't use) or false, until the player changes
+local results = {} -- itemID -> true or REPUTATION (can't use) or false, until the player changes
 local waiting = {} -- itemID -> true while the game has no tooltip for it yet
 
 ---Whether an item link is one the player can't use. False for no item, or one not loaded yet.
@@ -157,7 +172,7 @@ local function unusable(link)
             waiting[itemID] = true
         end
     end
-    return result or false
+    return result and true or false
 end
 
 -- Tints -----------------------------------------------------------------------------------------
@@ -424,6 +439,16 @@ local function onPlayerChanged()
     refreshSoon()
 end
 
+-- A reputation gained: the items one keeps from the player are asked for again the next time
+-- they're drawn. Nothing is drawn for it, since this comes with every kill that gives any.
+local function onReputation()
+    for itemID, result in pairs(results) do
+        if result == REPUTATION then
+            results[itemID] = nil
+        end
+    end
+end
+
 -- Only items we couldn't answer for yet are worth another look; this fires for every item.
 local function onItemInfo(_, itemID)
     if itemID and waiting[itemID] then
@@ -438,6 +463,7 @@ function module:OnEnable()
     self:On("PLAYER_LEVEL_UP", onPlayerChanged)
     self:On("SKILL_LINES_CHANGED", onPlayerChanged)
     self:On("LEARNED_SPELL_IN_SKILL_LINE", onPlayerChanged)
+    self:On("UPDATE_FACTION", onReputation)
     syncBandages()
     refresh()
 end

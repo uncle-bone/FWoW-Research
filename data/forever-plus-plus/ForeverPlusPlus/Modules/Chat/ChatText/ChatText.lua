@@ -1,12 +1,12 @@
 -- Chat Text: what the lines in the chat windows say, in parts: Chat Levels (a player's level before
--- their name), Short Channel Names, Chat Link Tooltips (a link's tooltip under the mouse), Quest
--- Links (Questie's plain-text quests made links), and Chat Filters (the game's own chat noise kept
--- out). Each part is a file in this folder, written as the module it was; they share nothing but
--- this page.
+-- their name), Short Channel Names, Quest Links (Questie's plain-text quests made links), Web Links
+-- (web addresses made links), Mentions (the player's name in color), and Chat Filters (the game's
+-- own chat noise kept out). Each part is a file in this folder, written as a module; they share
+-- nothing but this page.
 --
--- Up to 1.10.0 these were five modules, ChatLevels, ShortChannelNames, ChatLinkTooltips,
--- QuestLinks, and ChatFilters. The move below (layout 38) gives each old module's on/off to its
--- part and its settings to this module.
+-- Up to 1.10.0 four of these were modules, ChatLevels, ShortChannelNames, QuestLinks, and
+-- ChatFilters. The move below (layout 38) gives each old module's on/off to its part and its
+-- settings to this module. A fifth, ChatLinkTooltips, goes on from here to Chat Tools (layout 55).
 local _, ns = ...
 
 local L = ns.L
@@ -38,12 +38,12 @@ Store.ModuleMoved("ChatLevels", { module = "ChatText", part = "chatLevels",
 Store.ModuleMoved("ShortChannelNames", { module = "ChatText", part = "shortChannelNames",
     title = "SHORTCHANNELNAMES_TITLE", description = "SHORTCHANNELNAMES_DESC",
     options = { style = "style", chatTypes = "chatTypes" } })
-Store.ModuleMoved("ChatLinkTooltips", { module = "ChatText", part = "chatLinkTooltips",
-    title = "CHATLINKTOOLTIPS_TITLE", description = "CHATLINKTOOLTIPS_DESC",
-    options = { position = "position" } })
 Store.ModuleMoved("QuestLinks", { module = "ChatText", part = "questLinks",
     title = "QUESTLINKS_TITLE", description = "QUESTLINKS_DESC", options = { levels = "levels" } })
 Store.ModuleMoved("ChatFilters", { module = "ChatText", part = "chatFilters",
     title = "CHATFILTERS_TITLE", description = "CHATFILTERS_DESC",
     options = { learned = "learned", duels = "duels", channels = "channels", drunk = "drunk",
         online = "online", away = "away", addon = "addon" } })
+
+-- Layout 55: Web Links, new in 2.0.0, comes from Chat Tools, where its test builds had it.
+Store.MovePart(55, { from = "ChatTools", to = "ChatText", part = "webLinks", default = false })

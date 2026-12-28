@@ -37,6 +37,23 @@ local function style(pin, node, close, size)
     end
 end
 
+-- Whether a node is drawn as one near the player: a herb or vein, by Show Nodes As's `how` and the
+-- `yards` that count as near.
+local function isClose(v, node, x, y, how, yards)
+    return (node.kind == "herb" or node.kind == "ore") and (how == "all" or (how ~= "show"
+        and Distance(x, y, v.x, v.y, v.width, v.height) <= yards))
+end
+
+---Whether Show Nodes As hides a node here, for being near the player: no icon, so no tooltip and
+---nothing to click.
+---@param v table the minimap's view (MinimapPins.View)
+---@param node table
+---@return boolean
+function internal.HiddenNear(v, node)
+    local db = module.db
+    return db.nearby == "hide" and isClose(v, node, node.x, node.y, "hide", db.nearYards)
+end
+
 -- Where a node's icon is drawn. Anywhere on the minimap (Show Nodes As's Empty Rings Everywhere),
 -- or within its yards of the player, a herb or vein is an empty ring or hidden, as GatherLite does
 -- close up: only the game's own dot can say whether a node is there now, so ours leaves room for
@@ -44,8 +61,7 @@ end
 -- (only a dwarf's Find Treasure does, for chests).
 local function place(v, node, x, y, right, up, size)
     local inset = size / 2
-    local close = (node.kind == "herb" or node.kind == "ore") and (nearby == "all" or (nearby ~= "show"
-        and Distance(x, y, v.x, v.y, v.width, v.height) <= nearYards))
+    local close = isClose(v, node, x, y, nearby, nearYards)
     local inside = Inside(right, up, inset)
     -- Keep at the Edge: a node past the minimap's edge sits on it, toward where it is.
     if not inside and edge and not close then

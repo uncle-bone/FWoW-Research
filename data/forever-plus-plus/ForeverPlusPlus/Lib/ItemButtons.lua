@@ -7,6 +7,7 @@ local _, ns = ...
 
 local _G, ipairs, pairs, type, setmetatable, floor = _G, ipairs, pairs, type, setmetatable, math.floor
 local next, tonumber, rawget, concat, format = next, tonumber, rawget, table.concat, string.format
+local tinsert, tremove = table.insert, table.remove
 local C_TooltipInfo, GetTime = C_TooltipInfo, GetTime
 
 local ItemButtons = {}
@@ -68,15 +69,6 @@ function ItemButtons.PaddingOption(extra)
     }, extra)
 end
 
--- Marks that share a corner ----------------------------------------------------------------------
--- Each mark's corner registers here (ItemButtons.MarkCorner), and the Corner option of whichever
--- of two marks shipped later gets the gray row saying the other is in that corner too (its
--- `conflicts`, which Settings shows only while both modules are on, and here only while both
--- parts are, for marks that are parts), so no module lists another by hand. Two marks meet only
--- on a kind of item both mark, and a mark shown in one place only (Best Quest Reward's quest
--- rewards) only while the other marks that place too.
-local corners = {}
-
 ---A mark's option key with its part's prefix: `corner` is `knownCorner` for the prefix "known".
 ---Marks that are parts of one module (Item Marks) each keep their own Corner, size, Padding, and
 ---Show On checkboxes this way.
@@ -87,86 +79,19 @@ function ItemButtons.Key(prefix, key)
     return ns.Prefixed.Key(prefix, key)
 end
 
--- Whether a registered mark's part is on (a mark of a module that isn't a part's always is: the
--- module's own on and off is Settings').
-local function partOn(entry)
-    local module = entry.part and ns.modules[entry.module]
-    return not module or ns.PartOn(module, entry.part)
-end
-
-local function overlap(a, b)
-    for kind in pairs(a.marks) do
-        if b.marks[kind] then
-            return true
-        end
-    end
-    return false
-end
-
--- The row on `newer`'s Corner while `older` sits in the same corner.
-local function conflictWith(newer, older)
-    return {
-        module = older.module, key = older.key, text = older.text,
-        when = function(db, other)
-            return partOn(newer) and partOn(older)
-                and (not newer.shows or newer.shows(db)) and (not older.shows or older.shows(other))
-                and db[newer.key] == other[older.key]
-                and (not newer.place or other[ItemButtons.Key(older.prefix, newer.place)])
-                and (not older.place or db[ItemButtons.Key(newer.prefix, older.place)])
-                and true or false
-        end,
-    }
-end
-
----Registers a corner a mark can sit in, for the rows that say another mark shares it, and returns
----those rows for the Corner option's `conflicts`: the list fills as other marks register.
----@param module table
----@param mark table `key` (its corner option); `marks`, the kinds of item it marks as a set (`gear`,
----`known`: two marks meet only on a kind both mark); `text`, the row another mark's Corner shows
----while this one is in the same corner; `shows(db)`, whether it's in that corner as set; `place`,
----the one place key it marks, if only one; `prefix`, its part's prefix on the Show On keys
----(`ItemButtons.Key`), when it has one; and `since`, the version its corner first shipped (the
----module's `added` unless given), which decides whose Corner gets the row. `module` can be a
----part: two parts of one module are two marks, and the row shows only while both are on.
----@return table conflicts
-function ItemButtons.MarkCorner(module, mark)
-    local toggle = module.toggle
-    local entry = {
-        module = module.name, part = toggle and module.key or nil, key = mark.key, marks = mark.marks or {},
-        text = mark.text, shows = mark.shows, place = mark.place, prefix = mark.prefix,
-        since = mark.since or module.added or (toggle and toggle.added) or "0", conflicts = {},
-    }
-    for _, other in ipairs(corners) do
-        if (other.module ~= entry.module or other.part ~= entry.part) and overlap(entry, other) then
-            -- The one registered later is the newer when both shipped in the same version.
-            local newer, older = entry, other
-            if ns.Text.NewerVersion(other.since, entry.since) then
-                newer, older = other, entry
-            end
-            if older.text then
-                newer.conflicts[#newer.conflicts + 1] = conflictWith(newer, older)
-            end
-        end
-    end
-    corners[#corners + 1] = entry
-    return entry.conflicts
-end
-
 -- The fields of MarkOptions' `extra` that are for one of its options, not all.
-local MARK_OWN = { corner = true, size = true, padding = true, mark = true, prefix = true }
+local MARK_OWN = { corner = true, size = true, padding = true, prefix = true }
 
 ---A mark's look as one group for `ns.Options`, the same set and order for every mark: Corner, its
 ---size, and Padding, under the Mark section unless `extra.section` names the module's own (or is
 ---false, for none). `extra`'s other fields go on all three (`shown`, `added`); `extra.corner`,
 ---`extra.size`, and `extra.padding` on one (the Corner's `description`, the size's `name`,
----`description`, and `min`); `extra.mark` registers the corner (`ItemButtons.MarkCorner`), with
----the Corner's `added` as its `since`. With `extra.prefix` the three keys take it
----(`ItemButtons.Key`: `knownCorner`, `knownSize`, `knownPadding`), for a mark that is one part of
----a module of marks; `ItemButtons.PlaceMark` reads them with the same prefix.
----@param module table the module, or the part the mark is
+---`description`, and `min`). With `extra.prefix` the three keys take it (`ItemButtons.Key`:
+---`knownCorner`, `knownSize`, `knownPadding`), for a mark that is one part of a module of marks;
+---`ItemButtons.PlaceMark` reads them with the same prefix.
 ---@param extra table
 ---@return table group
-function ItemButtons.MarkOptions(module, extra)
+function ItemButtons.MarkOptions(extra)
     local all = ns.FieldsExcept(extra, MARK_OWN)
     if all.section == nil then
         all.section = L.ICONMARK_SECTION_MARK
@@ -179,11 +104,8 @@ function ItemButtons.MarkOptions(module, extra)
         end
         return option
     end
-    local corner = own("corner")
-    corner.conflicts = ItemButtons.MarkCorner(module,
-        withExtra({ key = corner.key or "corner", since = corner.added, prefix = prefix }, extra.mark))
     return {
-        ItemButtons.CornerOption(corner),
+        ItemButtons.CornerOption(own("corner")),
         ItemButtons.SizeOption(own("size")),
         ItemButtons.PaddingOption(own("padding")),
     }
@@ -236,18 +158,107 @@ function ItemButtons.MarkSize(icon, size, reference)
     return size
 end
 
+-- Marks that share a corner ----------------------------------------------------------------------
+-- Several modules may mark one icon, each in the corner its own option picks, so two can pick the
+-- same one. Those line up instead of lying over each other: side by side while the icon is wide
+-- enough for them all, else one under the other (over, at the bottom). The first stays right in the
+-- corner. Only marks an `Overlays` set made take part, since it knows when one hides, and the rest
+-- close up then. Their order is the order the sets were made in, so it's the same on every icon.
+
+local ORDER = weak() -- a mark's region -> its set's place in that order
+local seats = weak() -- a mark's region -> { icon, corner, padding, under }
+local crowds = weak() -- icon -> corner -> the regions in it, in order
+local BETWEEN = 1 -- px between two of them
+
+local function widthOf(region)
+    local width = region.GetWidth and region:GetWidth()
+    return ns.IsNumber(width) and width or 0
+end
+
+-- Anchors every mark in a corner of an icon.
+local function lineUp(icon, corner)
+    local crowd = crowds[icon][corner]
+    local bottom, right = corner:find("BOTTOM") ~= nil, corner:find("RIGHT") ~= nil
+    local inward, downward = right and -1 or 1, bottom and 1 or -1
+    local across = -BETWEEN
+    for _, mark in ipairs(crowd) do
+        across = across + widthOf(mark) + BETWEEN
+        mark:ClearAllPoints() -- all of them first, so none is ever anchored to one that hangs on it
+    end
+    local first = seats[crowd[1]]
+    crowd[1]:SetPoint(corner, icon, corner, inward * first.padding, downward * first.padding)
+    if #crowd == 1 then
+        return
+    end
+    local row = across + first.padding <= widthOf(icon)
+    local beside = (bottom and "BOTTOM" or "TOP") .. (right and "LEFT" or "RIGHT")
+    local past = (bottom and "TOP" or "BOTTOM") .. (right and "RIGHT" or "LEFT")
+    for i = 2, #crowd do
+        local before = crowd[i - 1]
+        if row then
+            crowd[i]:SetPoint(corner, before, beside, inward * BETWEEN, 0)
+        else
+            crowd[i]:SetPoint(corner, seats[before].under or before, past, 0, downward * BETWEEN)
+        end
+    end
+end
+
+-- Takes a mark out of the corner it's in, if it's in one. The others close up.
+local function leaveCorner(mark)
+    local seat = seats[mark]
+    if not seat then
+        return
+    end
+    seats[mark] = nil
+    local crowd = crowds[seat.icon][seat.corner]
+    for i, other in ipairs(crowd) do
+        if other == mark then
+            tremove(crowd, i)
+            break
+        end
+    end
+    if #crowd > 0 then
+        lineUp(seat.icon, seat.corner)
+    end
+end
+
 ---Puts a mark in a corner of an icon (or any region), `padding` pixels in from it: right and down
----from the top left, left and up from the bottom right.
----@param mark table a Texture
+---from the top left, left and up from the bottom right. A mark of an `Overlays` set lines up with
+---the others in that corner. Size it, or set its text, before this: what fits is measured.
+---@param mark table a Texture or FontString
 ---@param icon table the region it sits on
 ---@param corner string TOPLEFT, TOPRIGHT, BOTTOMLEFT, or BOTTOMRIGHT
 ---@param padding? number
-function ItemButtons.PlaceInCorner(mark, icon, corner, padding)
+---@param under? table what hangs from the mark toward the icon's middle, for one below it to clear
+function ItemButtons.PlaceInCorner(mark, icon, corner, padding, under)
     padding = padding or 0
-    local x = corner:find("LEFT") and padding or -padding
-    local y = corner:find("TOP") and -padding or padding
-    mark:ClearAllPoints()
-    mark:SetPoint(corner, icon, corner, x, y)
+    local order = ORDER[mark]
+    if not order then
+        local x = corner:find("LEFT") and padding or -padding
+        local y = corner:find("TOP") and -padding or padding
+        mark:ClearAllPoints()
+        mark:SetPoint(corner, icon, corner, x, y)
+        return
+    end
+    local seat = seats[mark]
+    if seat and (seat.icon ~= icon or seat.corner ~= corner) then
+        leaveCorner(mark)
+        seat = nil
+    end
+    if seat then
+        seat.padding, seat.under = padding, under
+    else
+        seats[mark] = { icon = icon, corner = corner, padding = padding, under = under }
+        crowds[icon] = crowds[icon] or {}
+        local crowd = crowds[icon][corner] or {}
+        crowds[icon][corner] = crowd
+        local at = 1
+        while crowd[at] and ORDER[crowd[at]] < order do
+            at = at + 1
+        end
+        tinsert(crowd, at, mark)
+    end
+    lineUp(icon, corner)
 end
 
 ---Sizes and places a mark as its module's Size, Corner, and Padding options say (`db.size`,
@@ -676,7 +687,7 @@ local function journalContent()
     end
 end
 
----Whether the DungeonJournal addon is there, whatever the Compatible Addons module says of it: for
+---Whether the DungeonJournal addon is there, whatever the Use Installed Addons module says of it: for
 ---that module's part, which says so without the addon.
 ---@return boolean
 function ItemButtons.JournalInstalled()
@@ -686,7 +697,7 @@ function ItemButtons.JournalInstalled()
     return addons and addons.IsAddOnLoaded and addons.IsAddOnLoaded(JOURNAL) and true or false
 end
 
----Whether the DungeonJournal addon is there and we work with it (the Compatible Addons module's
+---Whether the DungeonJournal addon is there and we work with it (the Use Installed Addons module's
 ---DungeonJournal part).
 ---@return boolean
 function ItemButtons.HasJournal()
@@ -799,7 +810,7 @@ local function polestarWindow()
     end
 end
 
----Whether the Polestar addon is there, whatever the Compatible Addons module says of it: for that
+---Whether the Polestar addon is there, whatever the Use Installed Addons module says of it: for that
 ---module's part, which says so without the addon.
 ---@return boolean
 function ItemButtons.PolestarInstalled()
@@ -807,7 +818,7 @@ function ItemButtons.PolestarInstalled()
     return addons and addons.IsAddOnLoaded and addons.IsAddOnLoaded(POLESTAR) and true or false
 end
 
----Whether the Polestar addon is there and we work with it (the Compatible Addons module's Polestar
+---Whether the Polestar addon is there and we work with it (the Use Installed Addons module's Polestar
 ---part).
 ---@return boolean
 function ItemButtons.HasPolestar()
@@ -1192,6 +1203,7 @@ end
 
 local Overlays = {}
 Overlays.__index = Overlays
+local sets = 0 -- how many were made: each one's marks' place in a corner they share
 
 ---Shows the texture over `key` (an icon or a button), made the first time it's needed, or hides
 ---it. Returns it while it shows.
@@ -1206,12 +1218,14 @@ function Overlays:Set(key, on)
     if not on then
         if texture then
             texture:Hide()
+            leaveCorner(texture.corner or texture)
         end
         return nil
     end
     if not texture then
         texture = self.make(key)
         self.made[key] = texture
+        ORDER[texture.corner or texture] = self.order
     end
     texture:Show()
     return texture
@@ -1221,16 +1235,19 @@ end
 function Overlays:HideAll()
     for _, texture in pairs(self.made) do
         texture:Hide()
+        leaveCorner(texture.corner or texture)
     end
 end
 
 ---A set of our own textures, one per icon (or button), each made by `make(key)` the first time
 ---it's shown: `set:Set(key, on)` shows or hides it, `set:HideAll()` hides them all. Kept in a weak
----table, never on Blizzard's frames.
+---table, never on Blizzard's frames. A mark of more than one region is a table with Show and Hide,
+---and names the one that goes in the corner as `corner` (`PlaceInCorner`).
 ---@param make fun(key: table): table
 ---@return table set
 function ItemButtons.Overlays(make)
-    return setmetatable({ make = make, made = weak() }, Overlays)
+    sets = sets + 1
+    return setmetatable({ make = make, made = weak(), order = sets }, Overlays)
 end
 
 ---Gives `texture`, laid over `icon`, the masks the icon has, so it takes the icon's shape: the
@@ -1287,7 +1304,7 @@ end
 -- Every place at once ----------------------------------------------------------------------------
 
 local PLACES = { "bags", "bank", "snapshot", "guildbank", "merchant", "auction", "loot", "journal", "polestar" }
--- Another addon's window: on by its part in the Compatible Addons module and the mark's checkbox
+-- Another addon's window: on by its part in the Use Installed Addons module and the mark's checkbox
 -- there (Lib/OtherAddons.lua), never by a Show On checkbox of the mark's own.
 local ADDON_PLACES = { journal = true, polestar = true }
 -- A place with no Show On checkbox of its own, on by another's: the Bank Snapshot window is the

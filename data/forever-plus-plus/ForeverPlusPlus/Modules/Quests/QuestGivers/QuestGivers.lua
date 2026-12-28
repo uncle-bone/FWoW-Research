@@ -1,9 +1,10 @@
--- Quest Givers: talking to NPCs, in parts: Auto Quest (accepts and turns in quests) and Auto
--- Gossip (picks an NPC's only option). Each part is a file in this folder, written as the module
--- it was. Both are off by default, so the module does nothing until one is ticked.
+-- Talking to NPCs, in parts: Auto Quest (accepts and turns in quests), Auto Gossip (picks an NPC's
+-- only option), and Gray Quest Icons (a gray ? for a quest taken but not finished). Each part is a
+-- file in this folder. All are off by default, so the module does nothing until one is ticked.
 --
--- Up to 1.10.0 these were two modules, AutoQuest and AutoGossip. The move below (layout 22) gives
--- each old module's on/off to its part and its settings to this module.
+-- Up to 1.10.0 the first two were modules, AutoQuest and AutoGossip. The move below (layout 22)
+-- gives each old module's on/off to its part and its settings to this module. Gray Quest Icons is
+-- new in 2.0.0, and was a part of Quest Details in its test builds (layout 55 moves it).
 local _, ns = ...
 
 local L = ns.L
@@ -25,6 +26,7 @@ Store.Move(22, function(root, db)
             keys = { "banker", "vendor", "trainer", "taxi", "stable", "other", "skipKey", "printOptions" } },
     }, db)
 end)
+Store.MovePart(55, { from = "QuestDetails", to = "QuestGivers", part = "grayIcons", default = false })
 Store.ModuleMoved("AutoQuest", { module = "QuestGivers", part = "autoQuest",
     title = "AUTOQUEST_TITLE", description = "AUTOQUEST_DESC",
     options = { accept = "accept", repeatable = "repeatable", trivial = "trivial", shared = "shared",

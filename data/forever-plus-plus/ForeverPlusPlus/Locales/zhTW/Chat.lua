@@ -6,7 +6,7 @@ end
 
 -- ChatTools (its parts are ChatCopy, below, ChatHistory, and ChatArrowKeys)
 L.CHATTOOLS_TITLE = "聊天工具"
-L.CHATTOOLS_DESC = "將聊天或其中的網址複製為文字，登入後保留最近的聊天內容，並且不用按住Alt就能在聊天輸入框中使用方向鍵。"
+L.CHATTOOLS_DESC = "將聊天複製為文字，查看滑鼠指向的連結的提示資訊，登入後保留最近的聊天內容，並且不用按住Alt就能在聊天輸入框中使用方向鍵。"
 
 -- ChatCopy
 L.CHATCOPY_TITLE = "聊天複製"
@@ -41,7 +41,7 @@ L.CHATSOUNDS_SOUND_DESC = "播放的音效。在音效後兩秒內出現的訊�
 
 -- ChatText
 L.CHATTEXT_TITLE = "聊天文字"
-L.CHATTEXT_DESC = "改變聊天行的內容：玩家等級、簡短頻道名稱、連結的提示資訊、任務連結、替你的名字上色，並擋住遊戲本身的雜訊。"
+L.CHATTEXT_DESC = "改變聊天行的內容：玩家等級、簡短頻道名稱、任務連結和網址連結、替你的名字上色，並擋住遊戲本身的雜訊。"
 
 -- ChatLevels
 L.CHATLEVELS_TITLE = "聊天等級"
@@ -99,9 +99,9 @@ L.CHATHISTORY_TITLE = "聊天記錄"
 L.CHATHISTORY_DESC = "登出或重新載入時保留聊天視窗最近的訊息，並在登入時重新顯示。悄悄話不會保留。"
 L.CHATHISTORY_LINES = "保留行數"
 L.CHATHISTORY_LINES_DESC = "每個聊天視窗要保留幾行最近的訊息。"
-L.CHATHISTORY_DIVIDER = "-- 先前的聊天 --"
+L.CHATHISTORY_DIVIDER = "先前的聊天" -- 先前的聊天 --"
 L.CHATHISTORY_DIVIDER_OPTION = "先前聊天分隔線"
-L.CHATHISTORY_DIVIDER_DESC = "在恢復的聊天和新的聊天之間顯示一條灰色分隔線。"
+L.CHATHISTORY_DIVIDER_DESC = "在恢復的聊天和新的聊天之間顯示一條帶文字的灰色細線。"
 
 -- ChatArrowKeys
 L.CHATARROWKEYS_TITLE = "聊天方向鍵"
@@ -169,9 +169,6 @@ L.CHATBORDER_TITLE = "聊天邊框"
 L.CHATBORDER_DESC = "以遊戲本身的框架圖案為每個聊天視窗加上邊框，無論視窗背景如何設定。"
 L.CHATBORDER_STYLE = "鑲邊"
 L.CHATBORDER_STYLE_DESC = "聊天視窗周圍的邊框，使用遊戲本身的圖案。"
-L.CHATBORDER_STYLE_THIN = "細" -- the tooltip border
-L.CHATBORDER_STYLE_STONE = "石框" -- the dialog border
-L.CHATBORDER_STYLE_GOLD = "金框" -- the gold dialog border
 L.CHATBORDER_COLOR = "顏色"
 L.CHATBORDER_COLOR_DESC = "邊框的顏色。「預設」會維持遊戲原本繪製的圖案。"
 L.CHATBORDER_COLOR_DEFAULT = "預設"
@@ -214,7 +211,7 @@ L.MOVABLECOMBATLOGTAB_DESC = "讓戰鬥記錄的分頁可以拖曳到聊天分�
 -- ChatTabResize (Chat Tabs)
 L.CHATTABS_TITLE = "聊天分頁"
 L.CHATTABS_RESIZE = "拖曳分頁調整大小"
-L.CHATTABS_HIDE = "隱藏分頁"
+L.CHATTABS_HIDE = "淡出分頁"
 L.CHATTABS_COMBATLOG = "戰鬥記錄分頁"
 L.CHATTABS_COMBATLOG_DESC = "讓戰鬥記錄分頁可以拖曳到聊天分頁中的任何位置，或將其隱藏。"
     .. "記錄本身仍會繼續運作。"
@@ -297,6 +294,7 @@ L.WHISPERWINDOW_TITLE = "悄悄話視窗"
 L.WHISPERWINDOW_DESC = "將悄悄話放在專屬的視窗中，每個人一段對話，並附有回覆用的輸入框。對話會為每個角色儲存。"
 L.WHISPERWINDOW_WINDOW_TITLE = "悄悄話"
 L.WHISPERWINDOW_SECTION_WINDOW = "視窗"
+L.WHISPERWINDOW_SECTION_TALK = "對話"
 L.WHISPERWINDOW_SECTION_OPACITY = "透明度"
 L.WHISPERWINDOW_OPEN = "收到悄悄話時開啟"
 L.WHISPERWINDOW_OPEN_DESC = "收到悄悄話，或你從聊天中送出悄悄話時，開啟視窗。戰鬥中會等到戰鬥結束。"
@@ -308,6 +306,14 @@ L.WHISPERWINDOW_BUTTON_DESC = "在聊天視窗旁加入一個按鈕，可開啟�
 L.WHISPERWINDOW_BUTTON_HIDDEN = "聊天按鈕已隱藏，因此「聊天按鈕」無法顯示。"
 L.WHISPERWINDOW_BUTTON_HIDDEN_DESC = "暴雪在聊天視窗旁的按鈕已被隱藏，很可能是其他聊天插件所為，"
     .. "而「聊天按鈕」和它們放在一起。請用/fpp whispers或下方的「顯示」開啟視窗。"
+L.WHISPERWINDOW_ICONS = "職業圖示"
+L.WHISPERWINDOW_ICONS_DESC = "在清單中和名字旁顯示每位玩家的職業圖示。Battle.net好友顯示Battle.n"
+    .. "et圖示。"
+L.WHISPERWINDOW_DAYS = "日期分隔線"
+L.WHISPERWINDOW_DAYS_DESC = "在每天的第一則密語上方顯示帶日期的分隔線，例如「昨天」。"
+L.WHISPERWINDOW_NAMES = "名字顯示在訊息上方"
+L.WHISPERWINDOW_NAMES_DESC = "名字和時間單獨占一行，連續的密語只顯示一次。關閉後，每則密語都以名"
+    .. "字和時間開頭。"
 L.WHISPERWINDOW_ALPHA = "靜止時"
 L.WHISPERWINDOW_ALPHA_DESC = "你站著不動、滑鼠指向視窗或在其中輸入時，視窗的不透明程度。數值越低，越能透過它看見遊戲畫面。"
 L.WHISPERWINDOW_MOVING = "移動時"
@@ -329,10 +335,12 @@ L.WHISPERWINDOW_SUMMARY = { "%d段對話" } -- how many
 L.WHISPERWINDOW_SUMMARY_UNREAD = "%s，%d則未讀" -- "3 conversations", unread whispers
 L.WHISPERWINDOW_PREVIEW_YOU = "你：%s" -- your last whisper, in the list
 L.WHISPERWINDOW_REPLY_HINT = "對%s說悄悄話" -- name
-L.WHISPERWINDOW_UNREAD = "%d則新訊息" -- unread whispers in a conversation
 L.WHISPERWINDOW_NONE = "未選擇對話。"
 L.WHISPERWINDOW_YOU = "你"
 L.WHISPERWINDOW_LINE = "%s %s：%s" -- time, who, the whisper
+L.WHISPERWINDOW_NAME_LINE = "%s  %s" -- over their whispers: who, time
+L.WHISPERWINDOW_TODAY = "今天" -- a day over its whispers
+L.WHISPERWINDOW_YESTERDAY = "昨天" -- the same
 L.WHISPERWINDOW_INFO_LINE = "%s %s" -- time, what happened
 L.WHISPERWINDOW_FULL_NAME = "%s %s" -- first name, surname
 L.WHISPERWINDOW_LEVEL = "等級%d"

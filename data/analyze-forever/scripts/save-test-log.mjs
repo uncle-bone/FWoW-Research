@@ -41,7 +41,7 @@ const saved = {
       'critMelee', 'critRanged', 'critSpell', 'hasteMelee', 'hasteSpell', 'dodge', 'parry', 'block'])) },
   },
   events: events.map((e) => pick(e, ['timestamp', 'type', 'sourceID', 'targetID', 'abilityGameID', 'amount', 'absorbed', 'stack', 'hitPoints', 'maxHitPoints',
-    'x', 'y', 'facing', 'resourceActor', 'sourceInstance', 'targetInstance', 'feign', 'sourceMarker', 'targetMarker', 'icon'])),
+    'x', 'y', 'facing', 'resourceActor', 'sourceInstance', 'targetInstance', 'feign', 'killingAbilityGameID', 'sourceMarker', 'targetMarker', 'icon'])),
 };
 const text = JSON.stringify(saved);
 for (const a of report.masterData.actors) {

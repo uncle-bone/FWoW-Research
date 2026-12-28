@@ -115,7 +115,7 @@ local function unused()
 end
 
 local function api()
-    -- The Compatible Addons module's QuestieDB part is off: nothing is read from it.
+    -- The Use Installed Addons module's QuestieDB part is off: nothing is read from it.
     if unused() then
         return nil
     end
@@ -156,7 +156,7 @@ local function addon()
     return installed, loaded, loadable, onDemand
 end
 
----Whether the QuestieDB addon has loaded, whatever the Compatible Addons module says of it and
+---Whether the QuestieDB addon has loaded, whatever the Use Installed Addons module says of it and
 ---whether or not it fits: for that module's part, which says so without the addon.
 ---@return boolean
 function QuestieDB.Installed()
@@ -167,7 +167,7 @@ end
 ---(installed but turned off in the AddOns list, or it couldn't load), `"waiting"` (installed and
 ---loaded on demand, not loaded yet), `"contract"` (a version without our contract), or `"shape"`
 ---(its API lacks something we call). And `"unused"`: it's installed, and the player turned its
----part of the Compatible Addons module (or the module) off, so we read nothing from it.
+---part of the Use Installed Addons module (or the module) off, so we read nothing from it.
 ---@return string
 function QuestieDB.Status()
     if unused() and QuestieDB.Installed() then
@@ -507,7 +507,10 @@ local REFERENCES = { monster = "npcs", object = "objects", item = "items" }
 
 -- Extra objectives: what a quest has you do that its objectives don't list, such as the creature
 -- its item is used on (`{ spawnList?, icon, text?, objectiveIndex, references? }`, a reference
--- `{ "monster" | "object" | "item", id }`), as `{ text, spawns, instances, npcs, objects, items }`.
+-- `{ "monster" | "object" | "item", id }`), as `{ text, spawns, instances, npcs, objects, items,
+-- logIndex }`. Its objectiveIndex, our `logIndex`, is the place in the quest log's objectives of the
+-- one it's for: Questie takes the extra off the map once that one is done (its RealObjectiveIndex,
+-- Modules/Quest/QuestieQuest.lua, read 2026-12-25).
 local function extras(rows)
     local out = {}
     if type(rows) ~= "table" then
@@ -517,7 +520,7 @@ local function extras(rows)
         if type(row) == "table" then
             local list, instances = spawns(row[1])
             local extra = { text = str(row[3]), spawns = list, instances = instances, npcs = {},
-                objects = {}, items = {} }
+                objects = {}, items = {}, logIndex = id(row[4]) }
             for _, ref in ipairs(type(row[5]) == "table" and row[5] or {}) do
                 local into = type(ref) == "table" and REFERENCES[ref[1]]
                 if into and id(ref[2]) then
@@ -566,7 +569,8 @@ end
 ---`objectives` is a list of `{ kind, id, text }` (`kind` is `"npc"`, `"object"`, `"item"`,
 ---`"reputation"` with `value`, `"killCredit"` with `ids`, or `"spell"` with `itemID`). `extras` are
 ---what it has you do beyond those, such as the creature its item is used on: a list of `{ text,
----spawns, instances, npcs, objects, items }`, spawns and instances as `QuestieDB.Npc`'s. Every
+---spawns, instances, npcs, objects, items, logIndex }`, spawns and instances as `QuestieDB.Npc`'s and
+---`logIndex` the place in the quest log's objectives of the one it's for, if any. Every
 ---prerequisite in `all` and one of `any` must be done. `areaID` (and its `uiMapID`) is the zone the
 ---quest is listed in; `sortID` is the quest log category of one listed under a category instead.
 ---`races` and `classes` are masks, nil for anyone. `flags` and `specialFlags` are QuestieDB's
@@ -1049,7 +1053,8 @@ local MAX_SOURCES = 8 -- the most creatures or objects read for one item objecti
 local LOG_TYPES = { npc = "monster", killCredit = "monster", object = "object", item = "item",
     reputation = "reputation" }
 
-local questSpots = {} -- quest ID -> { byMap = { [mapID] = spots }, all, known, names, objectives }, or false
+-- quest ID -> { byMap = { [mapID] = spots }, all, known, names, objectives, extras }, or false
+local questSpots = {}
 local turnInSpots = {} -- quest ID -> { byMap = { [mapID] = spots }, all }, or false
 
 -- Adds a record's spawns to `into` as spots, `fields` copied onto each, up to MAX_SPOTS a map.
@@ -1091,7 +1096,8 @@ local function readQuestSpots(questID)
     if not quest then
         return false
     end
-    local found = { byMap = {}, all = {}, known = false, names = {}, objectives = quest.objectives }
+    local found = { byMap = {}, all = {}, known = false, names = {}, objectives = quest.objectives,
+        extras = quest.extras }
     for index, objective in ipairs(quest.objectives) do
         local kind = objective.kind
         if kind == "npc" then
@@ -1262,10 +1268,12 @@ end
 ---Which of a quest's objectives (by their place in `QuestieDB.Quest`'s `objectives`) the quest log
 ---says are finished, matched as LogObjectives matches them: `{ [index] = true }`, empty while the
 ---quest isn't in the log, nothing matches, or QuestieDB isn't ready. `entries` is what LogObjectives
----just gave for the quest, for a caller that has it.
+---just gave for the quest, for a caller that has it. Then the same of its `extras`: those for an
+---objective the log says is finished.
 ---@param questID number
 ---@param entries? table<number, table>
 ---@return table<number, boolean>
+---@return table<number, boolean> extras
 function QuestieDB.FinishedObjectives(questID, entries)
     local done = {}
     for index, entry in pairs(entries or QuestieDB.LogObjectives(questID)) do
@@ -1273,7 +1281,18 @@ function QuestieDB.FinishedObjectives(questID, entries)
             done[index] = true
         end
     end
-    return done
+    local extraDone, found, log = {}, spotsOf(questID), C_QuestLog
+    local list = found and next(found.extras) and log and log.GetQuestObjectives
+        and log.GetQuestObjectives(questID)
+    if type(list) == "table" then
+        for index, extra in ipairs(found.extras) do
+            local entry = extra.logIndex and list[extra.logIndex]
+            if type(entry) == "table" and ns.IsTrue(entry.finished) then
+                extraDone[index] = true
+            end
+        end
+    end
+    return done, extraDone
 end
 
 -- Quest links, the other way ------------------------------------------------------------------
@@ -1558,7 +1577,7 @@ function QuestieDB.PermissionNotice(option)
     }
 end
 
----Whether QuestieDB is installed and the player turned its part of the Compatible Addons module off,
+---Whether QuestieDB is installed and the player turned its part of the Use Installed Addons module off,
 ---for a module's `Problem()`: it's on and has nothing to read.
 ---@return boolean
 function QuestieDB.Unused()

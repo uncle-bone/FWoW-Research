@@ -7,3 +7,4 @@ lua5.1 tests/collector_two_test.lua ForeverDB_Collector/DBCollector.lua
 lua5.1 tests/api_test.lua slices/ForeverDB_API.lua
 lua5.1 tests/bugreport_test.lua ForeverDB_Collector/BugReport.lua
 lua5.1 tests/bugbutton_test.lua ForeverDB_BugButton/BugButton.lua
+lua5.1 tests/lockpick_test.lua

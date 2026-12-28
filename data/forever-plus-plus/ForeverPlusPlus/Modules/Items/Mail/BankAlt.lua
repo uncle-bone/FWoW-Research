@@ -79,9 +79,14 @@ local function bankAlt()
     return internal.BankAlt(module.db.bankAltTo, Characters.List(), Characters.Realm(), Characters.Separator())
 end
 
+-- Where this realm's pick is kept, or nil with none.
+local function pickedSlot()
+    return internal.BankAltSlot(module.db.bankAltTo, Characters.List(), Characters.Realm())
+end
+
 local function pickedKey()
-    local saved = module.db.bankAltTo
-    return type(saved) == "table" and saved[internal.RealmKey(Characters.Realm())] or nil
+    local slot = pickedSlot()
+    return slot and module.db.bankAltTo[slot]
 end
 
 local queueRefresh
@@ -89,7 +94,7 @@ local queueRefresh
 local function setBankAlt(key)
     local saved = module.db.bankAltTo
     if type(saved) == "table" then
-        saved[internal.RealmKey(Characters.Realm())] = key
+        saved[pickedSlot() or internal.RealmKey(Characters.Realm())] = key
     end
     queueRefresh()
 end
@@ -304,6 +309,13 @@ local function sendForm(name, subject)
     end
     if subjectBox then
         subjectBox:SetText(subject)
+    end
+    -- Send Mail's own button clears both before it sets its form's (SendMailFrame_SendMail,
+    -- Blizzard_MailFrame/MailFrame.lua), so gold or a C.O.D. a mail that failed left behind never
+    -- goes with this one.
+    if _G.SetSendMailCOD and _G.SetSendMailMoney then
+        _G.SetSendMailCOD(0)
+        _G.SetSendMailMoney(0)
     end
     if internal.Call(SEND, _G.SendMail, name, subject, "") then
         setWaiting(true)

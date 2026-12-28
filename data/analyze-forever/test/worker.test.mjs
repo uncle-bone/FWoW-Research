@@ -78,6 +78,27 @@ test('a good report reaches Discord once', async () => {
   assert.ok(file);
 });
 
+test('a reference rule can be reported with its source and patch and without a log', async () => {
+  const url = ORIGIN + '/#/reference/shared/pricing?version=1.60.1&rule=day';
+  const context = {
+    url, tab: 'Analysis Reference', section: 'Which day counts',
+    reference: { entry: 'Choosing a price for a raid', rule: 'Which day counts', version: '1.60.1', sources: 'AnalyzeForever decisions' },
+  };
+  const answer = await send({ report: report({ context, snapshot: { rule: 'Use the day the raid started.' } }), token: 'ok' });
+  assert.equal(answer.status, 200);
+  assert.equal(calls.length, 2);
+  const { message, file } = calls[1];
+  const [embed] = message.embeds;
+  assert.equal(embed.url, url);
+  const fields = Object.fromEntries(embed.fields.map(({ name, value }) => [name, value]));
+  assert.equal(fields.Entry, 'Choosing a price for a raid');
+  assert.equal(fields.Rule, 'Which day counts');
+  assert.equal(fields['Game version'], '1.60.1');
+  assert.equal(fields.Sources, 'AnalyzeForever decisions');
+  assert.equal(fields.Log, undefined);
+  assert.ok(file);
+});
+
 test('formatting is escaped and links to other sites are dropped', async () => {
   await send({ report: report({ description: '[x](https://evil.example)', context: { url: 'https://evil.example/' } }), token: 'ok' });
   const [embed] = calls[1].message.embeds;
@@ -145,11 +166,25 @@ test('a public report is read with the site\'s client and then kept', async () =
 
 test('only the app\'s own questions are passed on', async () => {
   for (const query of ['', 'q=other&code=' + code('b'), 'q=toString&code=' + code('b'), 'q=report&code=short',
-    'q=prep&code=' + code('b'), `q=events&code=${code('b')}&fight=1&start=9&end=1`]) {
+    'q=prep&code=' + code('b'), `q=events&code=${code('b')}&fight=1&start=9&end=1`,
+    `q=snapshots&code=${code('b')}`, `q=consumed&code=${code('b')}&start=0`,
+    `q=consumed&code=${code('b')}&start=0&filter=` + encodeURIComponent('ability.id IN (1) OR 1=1'),
+    `q=consumed&code=${code('b')}&start=0&filter=` + encodeURIComponent('ability.id IN (1) AND type IN ("damage")')]) {
     assert.equal((await ask(query)).status, 400, query);
   }
   assert.equal((await send({}, { path: '/api/wcl' })).status, 405);
   assert.deepEqual(calls, []);
+});
+
+test('whole-report consumable questions pass their start and checked filter on', async () => {
+  // With damage, and without it as pages opened before 0.6.9 ask.
+  for (const types of ['"cast","damage"', '"cast"']) {
+    const filter = `ability.id IN (17627,1250948) AND type IN ("applybuff","refreshbuff","removebuff",${types})`;
+    assert.equal((await ask(`q=consumed&code=${code('e')}&start=12&filter=${encodeURIComponent(filter)}`)).status, 200);
+    assert.deepEqual(calls.at(-1).question.variables, { code: code('e'), start: 12, filter });
+  }
+  assert.equal((await ask(`q=snapshots&code=${code('e')}&start=0`)).status, 200);
+  assert.deepEqual(calls.at(-1).question.variables, { code: code('e'), start: 0 });
 });
 
 test('private reports, an empty allowance and missing secrets ask for a sign-in', async () => {

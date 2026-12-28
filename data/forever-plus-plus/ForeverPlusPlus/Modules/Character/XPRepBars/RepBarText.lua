@@ -5,8 +5,6 @@
 -- in the same font and spot, shows ours instead. Each status bar container (Edit Mode's two) has
 -- its own reputation bar, so both get one. The bars come from Blizzard_StatusTrackingBar
 -- (Shared/ReputationBar.lua, Forever build 70938).
---
--- Watch Faction You Gain With moves the bar to the faction whose reputation last went up.
 local _, ns = ...
 
 local ipairs, floor, format, wipe, type, pcall = ipairs, math.floor, string.format, wipe, type, pcall
@@ -26,17 +24,13 @@ local module = ns.modules.XPRepBars:NewPart({
     standing = true,
     repRate = false,
     repTooltip = true,
-    autoWatch = false,
     repClick = false, --a click on the bar opens the Reputation tab at the watched faction
-    repSolid = false, -- no divider lines over the bar
     repOutline = "global", -- the bar's text: ns.Fonts.GLOBAL, Text Style's, else its own
     repSmooth = "global", -- Slug text on top of the outline: ns.Fonts.GLOBAL, "on", or "off"
 })
-module.presets = { developer = { options = { repSolid = true } } } -- Solid Bar
 module.added = "1.8.0"
 
 module:AddOptions(ns.Options({
-    { key = "autoWatch", name = L.REPBARTEXT_AUTO_WATCH, description = L.REPBARTEXT_AUTO_WATCH_DESC },
     { key = "repClick", name = L.REPBARTEXT_CLICK, description = L.REPBARTEXT_CLICK_DESC, added = "2.0.0" },
     -- The same sections as XP Bar Text's.
     { key = "repAlways", name = L.REPBARTEXT_ALWAYS, description = L.REPBARTEXT_ALWAYS_DESC,
@@ -50,9 +44,7 @@ module:AddOptions(ns.Options({
     ns.Fonts.TextOptions("rep", { section = L.SECTION_TEXT, added = "2.0.0" }),
     { key = "repTooltip", name = L.REPBARTEXT_TOOLTIP, description = L.REPBARTEXT_TOOLTIP_DESC,
         section = L.SECTION_BAR_TOOLTIP },
-    ns.StatusBars.SolidOption({ key = "repSolid", section = L.SECTION_BAR_TOOLTIP }),
 }))
-ns.StatusBars.Solid(module, "Reputation", "repSolid")
 
 local ADDON = "Blizzard_StatusTrackingBar"
 local EXALTED = 8 -- the last standing (Blizzard's MAX_REPUTATION_REACTION)
@@ -124,6 +116,9 @@ local function note(id, total)
         session[id] = { start = GetTime(), first = total }
     end
 end
+-- Watch Faction You Gain With sees a gain before the bar shows its faction, and notes the
+-- reputation from before it here, so the session counts that gain too.
+ns.modules.XPRepBars.internal.NoteReputation = note
 
 -- What the session gained with the faction, and that per hour (nil in its first minute and with
 -- nothing gained).
@@ -138,35 +133,6 @@ local function pace(info)
         return gained, nil
     end
     return gained, gained / elapsed * 3600
-end
-
--- Watch Faction You Gain With ------------------------------------------------------------------
-
-local known = {} -- faction ID -> its reputation at the last look
-
--- Walks the reputation list and gives the faction that went up the most since the last look, or
--- nil. A faction under a collapsed header isn't in the list, so it isn't seen.
-local function gainedWith()
-    if not (C_Reputation and C_Reputation.GetNumFactions and C_Reputation.GetFactionDataByIndex) then
-        return nil
-    end
-    local best, bestGain
-    for index = 1, (C_Reputation.GetNumFactions()) do
-        local data = C_Reputation.GetFactionDataByIndex(index)
-        local id, total = data and data.factionID, data and data.currentStanding
-        if isNumber(id) and id ~= 0 and isNumber(total) and (not data.isHeader or data.isHeaderWithRep) then
-            local old = known[id]
-            known[id] = total
-            if old and total > old then
-                -- The session counts from before this gain, not after it.
-                note(id, old)
-                if not bestGain or total - old > bestGain then
-                    best, bestGain = id, total - old
-                end
-            end
-        end
-    end
-    return best
 end
 
 -- The text and tooltip -------------------------------------------------------------------------
@@ -320,7 +286,6 @@ module.preview = {
         if on then
             ns.StatusBars.FitSample(stage, sampleTexts[bar])
         end
-        ns.StatusBars.SampleSolid(module, bar, on)
         bar.tooltip = on and module.db.repTooltip and sampleTooltip or nil
     end,
 }
@@ -332,19 +297,8 @@ local function updateAll()
 end
 ns.Fonts.Follow(module, updateAll)
 
--- UPDATE_FACTION often comes several times for one gain: look once, a frame later.
-local function onFaction()
-    local id = module.db.autoWatch and gainedWith()
-    if id and C_Reputation.SetWatchedFactionByID then
-        local watched = C_Reputation.GetWatchedFactionData and C_Reputation.GetWatchedFactionData()
-        if not (watched and watched.factionID == id) then
-            -- Blizzard's bars follow by themselves, and update() comes from their own Update.
-            C_Reputation.SetWatchedFactionByID(id)
-        end
-    end
-    updateAll()
-end
-local onFactionSoon = ns.Frames.Coalesce(onFaction, nil, module)
+-- UPDATE_FACTION often comes several times for one gain: draw once, a frame later.
+local onFactionSoon = ns.Frames.Coalesce(updateAll, nil, module)
 
 -- The pace on the bar drifts down while no reputation comes in, and first shows a minute in:
 -- redrawn each minute while it's on, not only when reputation changes.
@@ -378,14 +332,11 @@ local function setUp()
         module:HookScript(bar, "OnMouseUp", onClick)
     end
     updateAll()
-    ns.StatusBars.Refresh()
 end
 
 function module:OnEnable()
     ns.AddOns.WhenLoaded(ADDON, setUp)
     wipe(session)
-    wipe(known)
-    gainedWith() -- the first look only remembers where each faction stands
     self:On("UPDATE_FACTION", onFactionSoon)
     self:On("PLAYER_ENTERING_WORLD", onFactionSoon)
     tickRate()
@@ -397,18 +348,11 @@ function module:OnDisable()
         texts[bar]:Hide()
         bar.OverlayFrame:Show()
     end
-    ns.StatusBars.Refresh()
 end
 
 function module:OnOptionChanged(key)
     if key == "repRate" then
         tickRate()
-    elseif key == "autoWatch" then
-        -- Start from where each faction stands now, not from an old look.
-        wipe(known)
-        gainedWith()
-    elseif key == "repSolid" then
-        ns.StatusBars.Refresh()
     end
     updateAll()
 end

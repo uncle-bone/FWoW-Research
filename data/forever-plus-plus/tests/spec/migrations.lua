@@ -198,9 +198,10 @@ do
     -- A file with none of the old modules gets none of the new ones' settings made up.
     local plain = { modules = { ErrorCatcher = { enabled = true }, Waypoints = { enabled = true, x = 5, y = 100 } } }
     login(plain)
-    for _, name in ipairs({ "ItemTooltips", "WorldMap", "CharacterWindow", "MinimapButton", "WaylaidCrates" }) do
+    for _, name in ipairs({ "WorldMap", "CharacterWindow", "MinimapButton", "WaylaidCrates" }) do
         eq(plain.settings[name], nil, "0.7: no settings made up for " .. name)
     end
+    same(plain.settings.ItemTooltips, { questsGrouped = false }, "0.7: but a look the player had, which is kept")
     eq(plain.settings.Waypoints.y, 100, "0.7: and what was saved stays")
 end
 

@@ -8,8 +8,23 @@ end
 
 -- Tooltips
 L.TOOLTIPS_TITLE = "Tooltips"
-L.TOOLTIPS_DESC = "Color unit and item tooltips: borders and names by class, reaction, or "
-    .. "quality, with colored guild, level, and class, player titles, and who a unit is targeting."
+L.TOOLTIPS_DESC = "Color the game's tooltips and add to them, move and size them, and hide the "
+    .. "ones that get in the way."
+L.TOOLTIPS_UNIT = "Unit Tooltips"
+L.TOOLTIPS_UNIT_DESC = "Color player and NPC tooltips by class or reaction, and add player titles, "
+    .. "who a unit is targeting, and specialization."
+L.TOOLTIPS_QUESTS = "Quest Objectives"
+L.TOOLTIPS_QUESTS_DESC = "Pick which quest lines tooltips show, and add the chance a creature "
+    .. "drops a quest's item."
+L.TOOLTIPS_ICONS = "Icons and Quality Border"
+L.TOOLTIPS_ICONS_DESC = "Show an item's or spell's icon before its name, and color an item "
+    .. "tooltip's border by quality."
+L.TOOLTIPS_POSITION = "Position and Size"
+L.TOOLTIPS_POSITION_DESC = "Make the game's tooltips bigger or smaller, and show them at your "
+    .. "mouse."
+L.TOOLTIPS_HIDE = "Hide Tooltips"
+L.TOOLTIPS_HIDE_DESC = "Hide the tooltips and click hints that get in the way, such as in combat "
+    .. "or while you fish."
 L.TOOLTIPS_COLOR_CLASS = "Class (Reaction for NPCs)"
 L.TOOLTIPS_COLOR_REACTION = "Reaction"
 L.TOOLTIPS_COLOR_OFF = "Default"
@@ -17,8 +32,7 @@ L.TOOLTIPS_COMBAT_NOTICE = "In combat, a player's tooltip may stay as the game w
 L.TOOLTIPS_COMBAT_NOTICE_DESC = "The game can hide a player's tooltip lines from addons in combat, so "
     .. "Level Line, Side Icon by Name, Hide Class Line, and Class and Side on One Row leave them as "
     .. "they are until it ends."
-L.TOOLTIPS_SECTION_BORDERS = "Borders"
-L.TOOLTIPS_SECTION_TEXT = "Text Colors"
+L.TOOLTIPS_SECTION_COLORS = "Colors"
 L.TOOLTIPS_SECTION_LINES = "Extra Lines"
 L.TOOLTIPS_BORDER = "Unit Border Color"
 L.TOOLTIPS_BORDER_DESC = "Color the border of player and NPC tooltips by class, or by whether "
@@ -145,7 +159,6 @@ L.TOOLTIPS_QUEST_COUNTS = "Objective Counts at the Right"
 L.TOOLTIPS_QUEST_COUNTS_DESC = "Write a quest objective on a player's, NPC's, or object's "
     .. "tooltip with its count at the right edge: \"Tough Wolf Meat\" and \"6 / 8\" in place of "
     .. "\"6/8 Tough Wolf Meat\"."
-L.TOOLTIPS_SECTION_BEHAVIOR = "Behavior"
 L.TOOLTIPS_SCALE = "Scale"
 L.TOOLTIPS_SCALE_DESC = "How big tooltips are, with the item links you click and the tooltips that "
     .. "compare gear."
@@ -179,7 +192,8 @@ L.TOOLTIPS_HIDE_CLICK_HINT_DESC = "Leave the \"Right click for Frame Settings\" 
 L.TOOLTIPS_HIDE_TAB_TOOLTIP = "Hide Chat Tab Tooltips"
 L.TOOLTIPS_HIDE_TAB_TOOLTIP_DESC = "Show no tooltip over the tabs along the top of the chat "
     .. "windows: it only repeats the tab's name."
-L.TOOLTIPS_SECTION_HEALTH = "Health Bar"
+L.TOOLTIPS_HEALTH = "Health Bar"
+L.TOOLTIPS_HEALTH_DESC = "Write a unit's health on the bar under its tooltip, or hide the bar."
 L.TOOLTIPS_HEALTH_TEXT = "Health Text"
 L.TOOLTIPS_HEALTH_TEXT_DESC = "Write a unit's health on the health bar under its tooltip, as a "
     .. "percentage, as a number, or both."
@@ -203,6 +217,96 @@ L.TOOLTIPS_QUEST_LINES_SHOW = "Show"
 L.TOOLTIPS_QUEST_LINES_GROUP = "Hide Group Members' Progress"
 L.TOOLTIPS_QUEST_LINES_UNITS = "Hide on Players and NPCs"
 L.TOOLTIPS_QUEST_LINES_ALL = "Hide on Players, NPCs, and Objects"
+
+-- DamageEstimates
+L.DAMAGEESTIMATES_TITLE = "Damage Estimates"
+L.DAMAGEESTIMATES_DESC = "Show an estimate of the base damage a spell does to one target, before "
+    .. "mitigation, on its tooltip. It assumes the full duration and no critical hits, and leaves "
+    .. "out some bonuses that depend on the target."
+L.DAMAGEESTIMATES_BUILD = "Damage Estimates is inactive on this game version. Its spell data requires Forever build %s."
+L.DAMAGEESTIMATES_PLACE = "Estimate Placement"
+L.DAMAGEESTIMATES_PLACE_DESC = "Choose where the estimate goes. In the game's own text it only goes where its place is certain, "
+    .. "so some attacks keep it on its own line."
+L.DAMAGEESTIMATES_PLACE_LINE = "Its Own Line"
+L.DAMAGEESTIMATES_PLACE_AFTER = "After the Game's Numbers"
+L.DAMAGEESTIMATES_PLACE_REPLACE = "Replace the Game's Numbers"
+-- How the game words an attack's damage, and what it says once our estimate takes the numbers' place,
+-- a pair to a line, a longer phrase before a shorter one it starts with. The left side is the client's
+-- own words (Spell.db2, Description_lang) in each language, so the lines differ in number too.
+-- The ones without {p} are for attacks that only add to a weapon's damage.
+-- {p} is the percentage with its sign, {d} the one with a dagger, {f} the flat damage, {v} ours.
+L.DAMAGEESTIMATES_PHRASES = "Holy damage equal to {p} of normal weapon damage => {v} Holy damage\n"
+    .. "{p} weapon damage plus an additional {f} as Holy damage => {v} Holy damage\n"
+    .. "{p} weapon damage plus {f} => {v} damage\n"
+    .. "{p} normal damage plus {f} => {v} damage\n"
+    .. "{p} damage plus {f} => {v} damage\n"
+    .. "damage equal to {p} of your Attack Power plus {f} => {v} damage\n"
+    .. "{p} ({d} if a Dagger is equipped in your Main Hand) weapon damage => {v} damage\n"
+    .. "{p} weapon damage ({d} if a Dagger is equipped) => {v} damage\n"
+    .. "{p} melee weapon damage => {v} damage\n"
+    .. "{p} weapon damage => {v} damage\n"
+    .. "Increases the druid's next attack by {f} damage => The druid's next attack deals {v} damage\n"
+    .. "increases melee damage by {f} => deals {v} damage\n"
+    .. "increases ranged damage by {f} => deals {v} damage\n"
+    .. "{f} damage in addition to your normal weapon damage => {v} damage\n"
+    .. "your weapon damage plus {f} => {v} damage\n"
+    .. "melee weapon damage plus {f} => {v} damage\n"
+    .. "weapon damage plus {f} => {v} damage"
+-- How the game words a spell's own damage, for Damage Type Colors: a line for each, in the client's own
+-- words (Spell.db2, Description_lang) in each language, so the lines differ in number too. A digit is
+-- the damage type the words name (2 Holy, 3 Fire, 4 Nature, 5 Frost, 6 Shadow, 7 Arcane), 0 for words
+-- that name none and so mean the spell's own. "+" is what can stand between the number and those
+-- words, "~" what joins the two numbers of a range. Longer lines of a kind needn't come first.
+L.DAMAGEESTIMATES_SPELLS = "2 Holy damage\n3 Fire damage\n3 fire damage\n"
+    .. "4 Nature damage\n5 Frost damage\n6 Shadow damage\n"
+    .. "7 Arcane damage\n0 Frostfire damage\n0 damage\n+ additional\n"
+    .. "~ to\n~ -"
+-- How the game words what a spell heals for, for the same colors, {n} the number: a line for each, in
+-- the client's own words (Spell.db2, Description_lang) in each language, so the lines differ in number.
+L.DAMAGEESTIMATES_HEALS = "Heals a friendly target for {n}\n"
+    .. "Heals the friendly target for {n}\n"
+    .. "Heal your target for {n}\n"
+    .. "single target for {n}\n"
+    .. "Heals the target for {n}\n"
+    .. "and another {n} over\n"
+    .. "Heals the target of {n} damage\n"
+    .. "your pet {n} health\n"
+    .. "their party for {n}\n"
+    .. "yards for {n} every\n"
+    .. "yards for {n}. These effects\n"
+    .. "to restore {n} health\n"
+    .. "Gives {n} health\n"
+    .. "{n} healing to an ally\n"
+    .. "heals the caster for {n}\n"
+    .. "instantly restore {n} health\n"
+    .. "Health for {n}\n"
+    .. "heal the Paladin for {n}\n"
+    .. "healing the attacker for {n}"
+L.DAMAGEESTIMATES_TICK = "Damage per Tick"
+L.DAMAGEESTIMATES_TICK_DESC = "Write over-time damage in the game's own text for each tick, such as 3 every 2 sec over 8 sec "
+    .. "instead of 12 over 8 sec. The estimate's own line keeps the total."
+-- How often a tick comes, "3 Fire damage every 2 sec over 8 sec": %s is the seconds as the game writes
+-- them, "2 sec". The other one is for a tick each second.
+L.DAMAGEESTIMATES_EVERY = "every %s"
+L.DAMAGEESTIMATES_EACH = "every second"
+-- How the game words a total over time, then ours per tick, "what it says => what we say": a line for
+-- each, in the client's own words (Spell.db2, Description_lang) in each language, so the lines differ in
+-- number. {n} is the number with its damage type, {d} the duration, and {e} one of the two above. A word
+-- for "in total" goes. The first line that fits is used.
+L.DAMAGEESTIMATES_TICKS = "{n} over {d} => {n} {e} over {d}"
+L.DAMAGEESTIMATES_COLORS = "Damage Type Colors"
+L.DAMAGEESTIMATES_COLORS_DESC = "Color damage by its type, such as orange for Fire, and healing green, in the estimate and in the "
+    .. "game's own text for spells. Damage of two types stays as it is."
+L.DAMAGEESTIMATES_LEARN = "Learn Observed Damage"
+L.DAMAGEESTIMATES_LEARN_DESC = "Remember isolated single hits from the damage meter during solo outdoor fights. Shows the last hit, including critical hits and mitigation, and the sample count when no estimate applies. Cleared on disable or reload."
+L.DAMAGEESTIMATES_CLEAR = "Clear Observed Hits"
+L.DAMAGEESTIMATES_OBSERVED = "Last observed hit (n=%d)"
+L.DAMAGEESTIMATES_LINE = "Est. damage before mitigation:"
+L.DAMAGEESTIMATES_PROC = "(per proc)"
+L.DAMAGEESTIMATES_TOTAL = "(total)"
+L.DAMAGEESTIMATES_FIRST = "(first)"
+L.DAMAGEESTIMATES_BASE = "(base only)"
+L.DAMAGEESTIMATES_LIMIT = "(max)"
 
 -- RecipeColors, a part of Professions since 1.5.0: its title stays for its notes in the changelog.
 L.RECIPECOLORS_TITLE = "Recipe Colors"
@@ -281,12 +385,14 @@ L.SHORTKEYBINDS_DESC = "Write the keys on your action buttons in short, so they 
 
 -- KeybindText
 L.KEYBINDTEXT_TITLE = "Keybind Text"
-L.KEYBINDTEXT_DESC = "Write the keys on your action buttons in short so they fit, set their size, "
-    .. "outline, and Smooth Text, and hide macro names."
+L.KEYBINDTEXT_DESC = "Write the keys on your action buttons in short so they fit, and set their "
+    .. "size, outline, and Smooth Text."
 L.KEYBINDTEXT_SIZE = "Text Size"
 L.KEYBINDTEXT_SIZE_DESC = "How big the keys are, compared with the game's own size."
-L.KEYBINDTEXT_MACRO_NAMES = "Hide Macro Names"
-L.KEYBINDTEXT_MACRO_NAMES_DESC = "Hide the macro names written along the bottom of your action "
+
+-- MacroNames
+L.MACRONAMES_TITLE = "Hide Macro Names"
+L.MACRONAMES_DESC = "Hide the macro names written along the bottom of your action "
     .. "buttons."
 
 -- CooldownNumbers
@@ -471,10 +577,55 @@ L.MACROICONSEARCH_BOX = "Spell or Item"
 L.MACROICONSEARCH_TIP = "Shows the icons of the spells you know and the items you carry or wear "
     .. "whose name has this in it. Clear it to see every icon again."
 
+-- SocialNames: Windows' Friends and Who List Colors
+L.SOCIALNAMES_TITLE = "Friends and Who List Colors"
+L.SOCIALNAMES_DESC = "Show online friends' names in the friends list and names in the "
+    .. "who list in their class color."
+L.SOCIALNAMES_OFFLINE = "Offline Friends"
+L.SOCIALNAMES_OFFLINE_DESC = "Show offline friends' names in the class Forever++ last saw them "
+    .. "as, from your group, guild, chat, and players nearby."
+
 -- Windows
 L.WINDOWS_TITLE = "Windows"
 L.WINDOWS_DESC = "Move and resize Blizzard's windows, tidy the AddOns list, show the calendar in "
-    .. "your own time, and search the macro icons."
+    .. "your own time, search the macro icons, and color the friends and who lists by class."
+
+-- BuffTimers, the module (Buffs and Debuffs), with its parts Buff Timers, Sort Buffs, and Hide
+-- Tracking Buffs
+L.BUFFTIMERS_MODULE_TITLE = "Buffs and Debuffs"
+L.BUFFTIMERS_MODULE_DESC = "Show the time left on your buffs and debuffs as a clock, sort your "
+    .. "buffs by time left, and hide tracking buffs."
+L.BUFFTIMERS_TITLE = "Buff Timers"
+L.BUFFTIMERS_DESC = "Show the time left on your buffs and debuffs as a clock, like 1:23, instead "
+    .. "of rounded minutes like 2 m."
+L.BUFFTIMERS_NOTICE = "In combat, Blizzard's own timer may show instead." -- a gray row atop the module
+L.BUFFTIMERS_NOTICE_DESC = "In combat the game may hide aura times from addons. Then Blizzard's "
+    .. "rounded timer shows until it can read them again."
+L.BUFFTIMERS_BLIZZARD_OFF = "The game's buff durations are off." -- a gray row atop the module, with a button
+L.BUFFTIMERS_BLIZZARD_OFF_DESC = "No time shows under your buffs and debuffs, ours included."
+L.BUFFTIMERS_LIMIT = "Show Clock"
+L.BUFFTIMERS_LIMIT_DESC = "Which auras get a clock. Longer ones keep Blizzard's timer."
+L.BUFFTIMERS_LIMIT_1M = "Under 1 Minute"
+L.BUFFTIMERS_LIMIT_10M = "Under 10 Minutes"
+L.BUFFTIMERS_LIMIT_1H = "Under 1 Hour"
+L.BUFFTIMERS_LIMIT_ALL = "Always"
+L.BUFFTIMERS_SORT = "Sort Buffs"
+L.BUFFTIMERS_SORT_DESC = "Order your buffs by time left, so the next to run out sits at one end "
+    .. "and buffs that never run out at the other."
+L.BUFFTIMERS_SORT_SIDE = "Order"
+L.BUFFTIMERS_SORT_SIDE_DESC = "Choose which end the next buff to run out sits at. In a vertical "
+    .. "bar, left is the top."
+L.BUFFTIMERS_SORT_LEFT = "Shortest on the Left"
+L.BUFFTIMERS_SORT_RIGHT = "Shortest on the Right"
+L.BUFFTIMERS_SORT_NOTICE = "In combat, buffs may go back to Blizzard's order." -- a gray row atop the module
+L.BUFFTIMERS_SORT_NOTICE_DESC = "In combat the game may hide buff times from addons. A buff gained or "
+    .. "lost then puts your buffs back in Blizzard's order until the times can be read again."
+L.BUFFTIMERS_HIDE_TRACKING = "Hide Tracking Buffs"
+L.BUFFTIMERS_HIDE_TRACKING_DESC = "Leave minimap tracking, such as Find Herbs and Find Minerals, off "
+    .. "your buff bar. It still tracks, and you change it from the minimap's tracking menu."
+L.BUFFTIMERS_HIDE_NOTICE = "In combat, a tracking buff may show again." -- a gray row atop the module
+L.BUFFTIMERS_HIDE_NOTICE_DESC = "In combat the game may hide which buff is which from addons. A buff "
+    .. "gained or lost then shows the tracking buff until they can be read again."
 
 -- MovableWindows
 L.MOVABLEWINDOWS_TITLE = "Movable Windows"
@@ -523,8 +674,8 @@ L.MOVABLEWINDOWS_RESET_DONE = "Every window is back in its usual place, at its u
 
 -- CurrencyBar
 L.CURRENCYBAR_TITLE = "Currency Bar"
-L.CURRENCYBAR_DESC = "Show your gold and the currencies you track in a small box, so they are "
-    .. "always in view. Move and resize it in Edit Mode."
+L.CURRENCYBAR_DESC = "Show your gold and the currencies you track in a small box, on the money in "
+    .. "your bags, or both. Move and resize the box in Edit Mode."
 -- [quotes: SHOW_ON_BACKPACK, CURRENCY]
 L.CURRENCYBAR_HINT = "Track currencies by ticking Show on Backpack in the Currency tab."
 L.CURRENCYBAR_BAR = "On the Bar"
@@ -549,6 +700,11 @@ L.CURRENCYBAR_ON_BAGS = "Bag Money"
 L.CURRENCYBAR_ON_BOTH = "Bar and Bag Money"
 L.CURRENCYBAR_SESSION = "Session Change"
 L.CURRENCYBAR_SESSION_DESC = "Show what you gained or spent this session in the tooltip."
+L.CURRENCYBAR_RESET = "Reset Session"
+L.CURRENCYBAR_RESET_BUTTON = "Reset"
+L.CURRENCYBAR_RESET_DESC = "Start Session Change and Gold per Hour over from now, as if you had just "
+    .. "logged in. Gold per Hour shows again after a minute."
+L.CURRENCYBAR_RESET_DONE = "Your session starts over from now."
 -- [quotes: SHOW_ON_BACKPACK]
 L.CURRENCYBAR_CURRENCIES_DESC ="Show the currencies you have ticked Show on Backpack in the "
     .. "Currency tab."

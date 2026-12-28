@@ -30,7 +30,7 @@ local module = ns.NewModule("ControllerMode", L.CONTROLLERMODE_DESC, {
 })
 module.perCharacter = { applied = true }
 module.title = L.CONTROLLERMODE_TITLE
-module.group = "system"
+module.group = "tools"
 module.added = "1.9.0"
 
 local MODES = {
@@ -268,7 +268,7 @@ end
 function module:BuildPage(frame)
     local Kit = ns.SettingsKit
     page = { modes = {} }
-    Kit.AddPageTitle(frame, module.title)
+    Kit.AddPageTitle(frame, module.title, nil, module)
 
     -- Sets up for the interface in use now, where the Defaults button would be: for a setup just
     -- chosen, which otherwise waits for the next change of interface.

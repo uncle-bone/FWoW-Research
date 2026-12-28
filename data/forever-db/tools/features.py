@@ -448,6 +448,31 @@ def log_spots(db, clog):
     return len(out), sum(len(v) for v in out.values()), filled
 
 
+def lock_ups(db, picks):
+    """lockup[lock] = {skill: [picks, how many gave a point, colour]} - counted picks (DBCollector lpick), joined by the lock the
+    client's own tables give the object or item; colour (o y g x) only where every pick that noted one agrees"""
+    need = db.get("lockpickingByLock") or db.get("lockpick") or {}
+    locks, info, T = db.get("chestLock") or db.get("golock") or {}, db.get("iinfo") or {}, {}
+    for key, rows in sorted((picks or {}).items()):
+        kind, num = key[:1], key[1:]
+        row = _get(info, num) if kind == "i" else None
+        lock = int(num) if kind == "k" else _get(locks, num) if kind == "o" else row[6] if isinstance(row, list) and len(row) > 6 else None
+        if not lock or _get(need, lock) is None:
+            continue
+        for sk, e in rows.items():
+            a = T.setdefault(lock, {}).setdefault(sk, {})
+            for f, n in e.items():
+                a[f] = a.get(f, 0) + n
+    out = {}
+    for lock, rows in T.items():
+        for sk, e in sorted(rows.items()):
+            if e.get("n"):
+                col = [c for c in "oygx" if e.get(c)]
+                out.setdefault(lock, {})[sk] = [e["n"], e.get("p", 0)] + (col if len(col) == 1 else [])
+    db["lockup"] = out
+    return sum(e[0] for r in out.values() for e in r.values()), len(out), sum(e[1] for r in out.values() for e in r.values())
+
+
 def log_facts(db, cfact, met=()):
     """What the combat log says outright about creatures, each counted once per creature (so "at least that many"):
     nhp[npc] = [[level, full health, times, map], ...]; ncast[npc] = {spell: times}; nimm[npc] = {spell: [immune, hit]} (0 = melee);

@@ -2,9 +2,10 @@
 -- in its own file: Recipe Colors (the recipe list colored by the chance of a skill-up), Skill-Ups
 -- Left (how long each recipe keeps giving skill-ups), Skill Bar (the levels the selected recipe
 -- changes color at, from the game's tables in Data.lua), Crafting Costs (what a recipe costs
--- and makes, from auction and merchant prices), and Unlearned Recipes (the recipes not known yet,
--- in Blizzard's own list and Filter menu). Each part has its own checkbox heading its section
--- in Settings, works without the others, and shares only `module.internal` with them.
+-- and makes, from auction and merchant prices), Recipe List (the list's order, and outdated ranks
+-- left out), and Unlearned Recipes (the recipes not known yet, in Blizzard's own list and Filter
+-- menu). Each part has its own checkbox heading its section in Settings, works without the others,
+-- and shares only `module.internal` with them.
 local _, ns = ...
 
 local type, ipairs, pairs, sort, setmetatable = type, ipairs, pairs, table.sort, setmetatable
@@ -18,7 +19,7 @@ local module = ns.NewModule("Professions", L.PROFESSIONS_DESC, {
     smooth = "global", -- Slug text on top of the outline: ns.Fonts.GLOBAL, "on", or "off"
 })
 module.title = L.PROFESSIONS_TITLE
--- Crafting Costs' Sort Recipe List Without Categories, once a sort is picked.
+-- Recipe List's Sort Recipe List Without Categories, once a sort is picked.
 module.presets = { developer = { options = { craftingFlat = true } } }
 module.group = "character"
 module.added = "1.5.0"

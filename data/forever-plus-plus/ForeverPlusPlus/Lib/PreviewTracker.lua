@@ -263,6 +263,7 @@ local function resetTracker(stage)
 end
 
 Previews.NewStage("questtracker", {
+    world = true,
     tab = L.QUESTTRACKER_TITLE,
     tall = true,
     width = 400,

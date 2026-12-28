@@ -35,8 +35,8 @@
    "sha256": "b1b62ae87a4c415260d94e85183f06ac580054a801ea0e44fa0de6f9bc22352a"
   },
   "Buttons.lua": {
-   "bytes": 46883,
-   "sha256": "f5c65330c48a93240e84a26ed40b1a344ef76a6e06265904e3b868fdf6515c07"
+   "bytes": 47273,
+   "sha256": "ac2fd721bbbfdcfca735cc38929aed6cd2228889fc707523d60e98b4f526e88a"
   },
   "Cooldowns.lua": {
    "bytes": 29697,
@@ -47,8 +47,8 @@
    "sha256": "e474ab76f0c7451e04f9183a465b449a5ed8d2ff7aa56e9d56d46aea285ce288"
   },
   "Helper.lua": {
-   "bytes": 141589,
-   "sha256": "c1c4070d99a07972b57ac264de237f7b49bf1c3d8c770cb2945eb3ae30900f69"
+   "bytes": 141754,
+   "sha256": "d44576de0ed8a933022e5dea5dc7c356ad1e10d86a9ec0431a74a0c1b8947a14"
   },
   "LICENSE": {
    "bytes": 538,
@@ -87,8 +87,8 @@
    "sha256": "6d2d984df5911281a3b7fc827a13d81832237a158b18b64ee3ecd90a02387e3f"
   },
   "SecretHelper.lua": {
-   "bytes": 26162,
-   "sha256": "63f06f21ef6bd823f541c451bf6822c02ef2f003f13dae57136afc54ec6b683f"
+   "bytes": 26255,
+   "sha256": "5a729ec4d7f620f434cb872f309c6de5cbddbbd65f7e0610fad9b279ec4d2d65"
   },
   "SpellData.lua": {
    "bytes": 336812,
@@ -123,12 +123,12 @@
    "sha256": "9104824200dae20770e21dc28ebd1b21f3b811a3441607804394aed11d61c6ff"
   }
  },
- "last_changed_utc": "2026-12-27T03:44:26Z",
+ "last_changed_utc": "2026-12-28T19:25:27Z",
  "source": "https://github.com/kaminaris/MaxDps",
- "total_bytes": 2426200,
+ "total_bytes": 2426848,
  "upstream_commit": {
-  "date": "2026-12-21T20:58:36Z",
-  "message": "Add Buffs and Buff Names to Forever Helper",
-  "sha": "54251af1ddbeb5f37002d45f713ace2b27321af4"
+  "date": "2026-12-28T14:11:31Z",
+  "message": "Fix Normalize Names",
+  "sha": "ab55bbd57223bfef82414db805c9d301ef1df106"
  }
 }

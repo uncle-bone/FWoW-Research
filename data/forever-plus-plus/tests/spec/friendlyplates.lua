@@ -9,6 +9,7 @@ local SECRET = setmetatable({}, { __eq = function() error("a secret was compared
     __concat = function() error("a secret was joined") end })
 local now, target, dead = 100, nil, {}
 local timers = {}
+local frame = {} -- what C_Timer.After runs on the next frame
 local ns, env, broken = T.Whole(function(e)
     e.issecretvalue = function(value) return rawequal(value, SECRET) end
     e.GetTime = function() return now end
@@ -20,7 +21,7 @@ local ns, env, broken = T.Whole(function(e)
     e.UnitHealth = function() return 1 end
     e.UnitHealthMax = function() return 1 end
     e.UnitHealthPercent = function() return 1 end
-    e.C_Timer = { After = function() end, NewTimer = function(_, fn)
+    e.C_Timer = { After = function(_, fn) frame[#frame + 1] = fn end, NewTimer = function(_, fn)
         timers[#timers + 1] = fn
         return { Cancel = function() end }
     end }
@@ -199,3 +200,37 @@ plates:Remove("nameplate2")
 eq(drawn(function() plates:Add("nameplate2", b) end), "0 1", "friendly plates: a new unit of the same name draws")
 plates:Remove("nameplate2")
 eq(drawn(names), "0 0", "friendly plates: a plate given back draws nothing")
+
+-- Total RP 3's names outlast a profile switch, which turns the plates off and on in one frame:
+-- it tells a listener once. Off for good, they're forgotten.
+do
+    local listening
+    env.TRP3_NamePlates = {
+        RegisterCallback = function(listener) listening = listener end,
+        UnregisterCallback = function() listening = nil end,
+    }
+    local function nextFrame()
+        local calls = frame
+        frame = {}
+        for _, fn in ipairs(calls) do fn() end
+    end
+    plates:Disable()
+    plates.spec.Roleplay = function() return true end
+    plates:Enable()
+    plates:Add("nameplate1", a)
+    nextFrame()
+    listening:OnNamePlateDataUpdated("OnNamePlateDataUpdated", {}, "nameplate1", { name = "Lady Ann" })
+    eq(ns.FriendlyPlates.RoleplayName("nameplate1"), "Lady Ann", "friendly plates: a roleplay name")
+    plates:Disable()
+    plates:Remove("nameplate1")
+    plates:Enable()
+    plates:Add("nameplate1", a)
+    nextFrame()
+    eq(ns.FriendlyPlates.RoleplayName("nameplate1"), "Lady Ann", "friendly plates: kept off and right back on")
+    plates:Remove("nameplate1")
+    eq(ns.FriendlyPlates.RoleplayName("nameplate1"), nil, "friendly plates: gone with its plate")
+    listening:OnNamePlateDataUpdated("OnNamePlateDataUpdated", {}, "nameplate1", { name = "Lady Ann" })
+    plates:Disable()
+    nextFrame()
+    eq(listening == nil and ns.FriendlyPlates.RoleplayName("nameplate1"), nil, "friendly plates: and once off")
+end

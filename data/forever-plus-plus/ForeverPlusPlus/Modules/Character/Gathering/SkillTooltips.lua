@@ -527,30 +527,44 @@ end
 
 -- Items --------------------------------------------------------------------------------------
 
--- itemID -> { line index, Lockpicking needed } of the item's "Requires Lockpicking (N)" line, or
--- false for an item without one. Looked for once per item, since this runs before every line of
--- every item tooltip; after that, each line only compares line tables.
-local lockLines = {}
+-- itemID -> true for an item that is no lockbox. This runs before every line of every item tooltip,
+-- so the "Requires Lockpicking (N)" line is looked for once in an item without one. A lockbox is read
+-- for each tooltip: one already picked open has no such line, and another line in its place.
+local noLock = {}
+local readData, readLock -- the tooltip data last read, and its line
 
--- An item's Lockpicking line, learned for the box, or false. A box we know counts whatever the
--- skill's name says.
+-- An item's Lockpicking line as { line index, Lockpicking needed }, learned for the box, or false.
+-- A box we know counts whatever the skill's name says.
 local function lockLine(id, data)
-    local cached = lockLines[id]
-    if cached == nil then
+    if noLock[id] then
+        return false
+    end
+    if data ~= readData then
         local skill, need, index = ns.GameData.TooltipRequires(data)
+        local box = LOCKBOXES:Get(id)
+        readData, readLock = data, false
         -- Lockpicking's name in English or the client's language (known only to characters who
         -- can pick locks).
-        cached = skill and (LOCKBOXES:Get(id) or isProfessionName(skill, LOCK)) and { index, need } or false
-        if cached then
+        if skill and (box or isProfessionName(skill, LOCK)) then
+            readLock = { index, need }
             LOCKBOXES:Learn(id, need)
-        end
-        -- An item not loaded yet has a lone "Retrieving" line: don't remember that as "none".
-        local lines = data.lines
-        if cached or (type(lines) == "table" and #lines > 1) then
-            lockLines[id] = cached
+        elseif not box and type(data.lines) == "table" and #data.lines > 1 then
+            -- An item not loaded yet has a lone "Retrieving" line: don't remember that as "none".
+            noLock[id] = true
         end
     end
-    return cached
+    return readLock
+end
+
+-- Whether a box has been picked open: its tooltip says "<Right Click to Open>".
+local function isOpen(data)
+    for _, line in ipairs(type(data.lines) == "table" and data.lines or {}) do
+        local text = line.leftText
+        if ITEM_OPENABLE and ns.IsText(text) and ns.Text.Plain(text) == ITEM_OPENABLE then
+            return true
+        end
+    end
+    return false
 end
 
 -- Blizzard's own "Requires Lockpicking (25)" line on a lockbox: learned, and drawn again in the
@@ -573,11 +587,12 @@ local function onItemLine(tooltip, data, lineData)
 end
 
 -- The skill line and skill an item's line is about: a lockbox's Lockpicking, or a herb's or ore's
--- gathering skill. Nil for a lockbox whose tooltip already says it (onItemLine handles that).
+-- gathering skill. Nil for a lockbox whose tooltip already says it (onItemLine handles that), or one
+-- picked open.
 local function itemNeed(id, data)
     local lock = LOCKBOXES:Get(id)
     if lock then
-        if lockLine(id, data) then
+        if lockLine(id, data) or isOpen(data) then
             return nil
         end
         return LOCK, lock

@@ -9,7 +9,8 @@ Enum = {
     EditModeCooldownViewerSetting = { VisibleSetting = 1 },
     CooldownViewerVisibleSetting = { Always = 0, InCombat = 1, Hidden = 2 },
 }
-GetTime = function() return 1 end
+local now = 1
+GetTime = function() return now end
 C_EditMode = { GetLayouts = function() end }
 local layout, own, editing, writes = { layoutName = "A", 0, 1, 2 }, true, false, 0
 ns.EditMode = {
@@ -66,3 +67,11 @@ eq(writes, 0, "no stale write across layout, editability, frames, owner or profi
 queue()
 flush()
 eq(writes, 1, "a valid deferred edit still applies")
+
+-- Edit Mode's own Save may send no event: the rows read the layout again all the same.
+layout = { layoutName = "B", 0, 0, 0 }
+now = 2
+eq(parent.db.layoutSwing, "always", "layout: read")
+layout = { layoutName = "B", 2, 2, 2 }
+now = 3
+eq(parent.db.layoutSwing, "hidden", "layout: what Edit Mode saved shows")

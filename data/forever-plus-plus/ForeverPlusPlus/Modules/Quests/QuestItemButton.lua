@@ -11,14 +11,16 @@
 -- you, by the game's distance to it (C_QuestLog.GetDistanceSqToQuest), its own spot on the map
 -- (Lib/WorldMap.lua), or the nearest spawn on your zone's map of what QuestieDB says its
 -- objectives are; then a quest with an item but no distance known; then a quest item matched to
--- no quest. The choice is made again as the log, the bags, or the zone change, and every few
--- seconds as you move while there's more than one.
+-- no quest. In a dungeon or raid, where the game may give no distance to any of them, the quests
+-- the log files under that dungeon come before every other. The choice is made again as the log,
+-- the bags, or the zone change, and every few seconds as you move while there's more than one.
 --
 -- With Only Near Its Quest, a quest known to be far is left out, the selected one too: further
 -- than the slider's yards, on another continent by the game's word, with every place QuestieDB
--- lists for it on another map than your zone's, or a dungeon or raid quest while you're outside
--- an instance. A quest nothing gives a place for stays in, and so does every quest where your
--- own place can't be read, as in a dungeon. Outside an instance with no place to read (the
+-- lists for it on another map than your zone's, a dungeon or raid quest while you're outside
+-- an instance, or a quest the log files under another dungeon or raid than the one you're in. A
+-- quest nothing gives a place for stays in, and so does any other quest where your own place
+-- can't be read, as in a dungeon. Outside an instance with no place to read (the
 -- Deeprun Tram), a quest QuestieDB lists only on other maps than the one you're on, or the zone
 -- you were last on, is still far. Items With No Known Place off leaves those out as
 -- well (an item used anywhere, an item matched to no quest), but never the selected quest's, and
@@ -145,6 +147,7 @@ local wanted -- what the last choice picked, set on the button once out of comba
 local wantedQuest, wantedFromLog
 local keyText = "" -- the key label as last drawn, "" with no key bound
 local candidates = {} -- { itemID, questID? } in the order found: the quest log's, then the bags'
+local zones = {} -- quest ID -> the zone the quest log files it under, in the player's language
 local quests = {} -- quest ID -> QuestieDB's quest, or false: read once while the module is on
 local points = {} -- quest ID -> its map point (WorldMap.QuestPoint), or false
 local spots = {} -- quest ID -> QuestieDB spawns on spotsMap, or false
@@ -311,6 +314,7 @@ local function collect()
     if module.db.bags then
         readBags(log, done, add)
     end
+    zones = ns.Quests.LogHeaders()
     wipe(points)
 end
 
@@ -431,9 +435,11 @@ local function instanceQuest(questID)
     return quest ~= nil and quest.raid == true
 end
 
--- The candidate to use: the selected quest's, then the nearest quest's, then one with no distance
--- known, then an item with no quest, each in the order found. With Only Near Its Quest, never
--- one whose quest is known to be far, nor a dungeon or raid quest's while you're outside one.
+-- The candidate to use: the selected quest's, then a quest's of the dungeon or raid you're in, then
+-- the nearest quest's, then one with no distance known, then an item with no quest, each in the
+-- order found. With Only Near Its Quest, never one whose quest is known to be far, nor a dungeon or
+-- raid quest's while you're outside one or in another. The limit in yards isn't for a quest of the
+-- one you're in: any distance the game has for it may be to its way in.
 -- With Items With No Known Place off as well, nor one nothing gives a place for (a quest's with
 -- no distance, or an item matched to no quest), unless it's the selected quest's: only while
 -- you're outside an instance and your own place can be read, as otherwise every item has none.
@@ -450,17 +456,19 @@ local function choose()
     local best, bestRank, bestYards
     for _, candidate in ipairs(candidates) do
         local questID = candidate.questID
-        local rank, yards, far = 4, nil, nil
+        local rank, yards, far, inside = 5, nil, nil, nil
         if questID then
-            if outside and instanceQuest(questID) then
+            -- Nil outside an instance, and for a quest filed under a zone outside.
+            inside = instance and ns.Instances.IsHere(zones[questID])
+            if inside == false or (outside and instanceQuest(questID)) then
                 far = true
             -- The selected quest's distance only matters to the limit, and a lone quest's too.
             elseif limit or (several and questID ~= selected) then
                 yards, far = distance(questID, here, around, getDistance)
             end
-            rank = questID == selected and 1 or (yards and 2 or 3)
+            rank = questID == selected and 1 or (inside and 2) or (yards and 3 or 4)
         end
-        local tooFar = limit and (far or (yards and yards > limit))
+        local tooFar = limit and not inside and (far or (yards and yards > limit))
         local unplaced = placeless and not yards and not (questID ~= nil and questID == selected)
         if not tooFar and not unplaced and (not best or rank < bestRank
             or (rank == bestRank and yards and bestYards and yards < bestYards)) then
@@ -940,6 +948,7 @@ function module:OnDisable()
     QuestieDB.Cancel(onQuestieReady)
     wipe(candidates)
     wipe(quests)
+    wipe(zones)
     wipe(points)
     wipe(spots)
     wipe(elsewhere)

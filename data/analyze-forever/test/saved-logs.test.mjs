@@ -9,8 +9,10 @@ import { build } from 'esbuild';
 const bundle = await build({
   stdin: {
     contents: `export * from './src/wcl/api'; export { buildGameplay } from './src/analysis/gameplay';
-      export { buildPreparation } from './src/analysis/preparation'; export { buildOverview, defaultAvoidable } from './src/analysis/overview';
-      export { positionAt, prepareReplay } from './src/analysis/replay'; export { findCallouts, noteAt } from './src/analysis/callouts';`,
+      export { buildPreparation, itemForAura, useKind } from './src/analysis/preparation';
+      export { consumableAbilities, itemsSpent } from './src/analysis/spend'; export { buildOverview, defaultAvoidable } from './src/analysis/overview';
+      export { positionAt, prepareReplay } from './src/analysis/replay'; export { buildAddFocus, waveOutcome } from './src/analysis/adds'; export { findCallouts, noteAt } from './src/analysis/callouts';
+      export { findCooldowns } from './src/analysis/cooldowns'; export { findOpportunities, totemsToLoad } from './src/analysis/opportunities';`,
     resolveDir: process.cwd(), loader: 'ts',
   },
   bundle: true, write: false, format: 'esm', define: { 'import.meta.env.DEV': 'false' },
@@ -115,6 +117,50 @@ test('Sonya Darkhallow: only traps that root others, and who stepped in them', a
   ]);
 });
 
+/** What nobody answered in a saved pull. `before` is the totems cast earlier in the raid. */
+const missed = async (name, before) => {
+  const { m, report, data } = await open(name);
+  return m.findOpportunities(report, data, '1.60.1', before)?.map((c) => [c.t, c.did, c.players, m.noteAt(c, Infinity)]);
+};
+
+test('Chillhowl: major cooldowns, who used them and how long they lasted', async () => {
+  const { m, report, data } = await open('mW4YDFdZvRC9jKhP-7');
+  const { uses, effects } = m.findCooldowns(report, data);
+  const name = (c) => report.abilities[c.abilityID].name;
+  assert.deepEqual(uses.map((u) => [u.t, u.player, name(u)]), [
+    [380, 7, 'Arcane Power'], [829, 7, 'Presence of Mind'], [9319, 3, "Elune's Light"], [9732, 4, 'Rage of the Farseer'], [12350, 10, 'Power Infusion'],
+    [34688, 1, "Elune's Light"], [73963, 5, 'Death Wish'], [73963, 5, "Elune's Light"], [84756, 5, 'Recklessness'], [107735, 3, 'Innervate'],
+  ]);
+  // Death Wish is logged as a buff and a debuff, and still shows once.
+  assert.deepEqual(effects.filter((e) => e.player === 5).map((e) => [e.from, e.to, name(e)]), [
+    [73963, 103961, 'Death Wish'], [73963, 88975, "Elune's Light"], [84756, 99762, 'Recklessness'],
+  ]);
+  assert.equal(m.findOpportunities(report, data, '1.60.1'), undefined, 'nothing on Chillhowl can be dispelled');
+});
+
+test('The Wild King: fears without a Tremor Totem, and debuffs nobody took off', async () => {
+  const lines = await missed('wZJmDGvcjp8VHPWk-55');
+  assert.equal(lines.length, 13);
+  assert.deepEqual(lines.slice(0, 3), [
+    [38864, 'had no Tremor Totem down', [28, 18], 'Dreadful Screech feared 5 for up to 5.7 s'],
+    [40364, 'could have dispelled Dreadful Screech', [15, 10, 25, 20], 'On 3 players for up to 5.7 s'],
+    [71293, 'could have dispelled Malignancy', [15, 29, 28, 26, 18], 'On Player 17 for 2.9 s'],
+  ]);
+  // A Tremor Totem from before the pull counts for five minutes, unless another earth totem replaced it.
+  const { m, report, data } = await open('wZJmDGvcjp8VHPWk-55');
+  report.abilities[8143] = { gameID: 8143, name: 'Tremor Totem' };
+  report.abilities[10442] = { gameID: 10442, name: 'Strength of Earth Totem' };
+  assert.deepEqual(m.totemsToLoad(report, data, '1.60.1'), [8143, 10442]);
+  const fears = (before) => m.findOpportunities(report, data, '1.60.1', before).filter((c) => c.did.includes('Tremor')).map((c) => c.t);
+  const tremor = { t: -200_000, sourceID: 28, abilityID: 8143 };
+  assert.deepEqual(fears([tremor]), [120181, 151741]);
+  assert.deepEqual(fears([tremor, { t: -100_000, sourceID: 28, abilityID: 10442 }]), [38864, 120181, 151741]);
+});
+
+test('Onyxia: a wipe before the first fear has nothing to call out', async () => {
+  assert.deepEqual(await missed('QzjFtckKv2x3nCPf-4'), []);
+});
+
 test('Chillhowl: players stand where the log puts them', async () => {
   const { m, saved, fight, data } = await open('mW4YDFdZvRC9jKhP-7');
   let checked = 0;
@@ -148,12 +194,63 @@ test('Chillhowl: overview, preparation and gameplay', async () => {
 
   const { rows } = m.buildPreparation(report, data, players);
   const owned = (id) => Object.values(rows.find((r) => r.id === id).cells).flatMap((cell) => cell.owned.map((o) => o.label));
-  assert.deepEqual(owned(1), ['Flask of the Titans', 'Well Fed food', 'Scroll of Strength III', 'Dense Sharpening Stone', 'Rage Potion']);
+  assert.deepEqual(owned(1), ['Flask of the Titans', 'Strength food', 'Scroll of Strength III', 'Dense Sharpening Stone', 'Rage Potion']);
 
   const gameplay = m.buildGameplay(report, data, players).rows;
   const priest = gameplay.find((r) => r.id === 12);
   assert.equal(priest.casts, 53);
   near(priest.idlePct, 12.2, 0.1, 'idle time');
+});
+
+test('Dragonbreath Chili is known by its fire, the only thing the log has of it', async () => {
+  const { m, saved, report, data, players } = await open('mW4YDFdZvRC9jKhP-7');
+  const fire = saved.events.filter((e) => e.abilityGameID === 15851);
+  assert.ok(fire.length && fire.every((e) => e.type === 'damage'));
+  const eaters = [...new Set(fire.map((e) => e.sourceID))].sort((a, b) => a - b);
+  const { rows } = m.buildPreparation(report, data, players);
+  const seen = rows.flatMap((r) => r.cells.food.owned.filter((o) => o.item.key === 'chili').map((o) => [r.id, o.seen.length]));
+  assert.deepEqual(seen.sort((a, b) => a[0] - b[0]), eaters.map((id) => [id, fire.filter((e) => e.sourceID === id).length]));
+  assert.ok(rows.every((r) => !r.cells.food.missing.some((n) => n.label === 'Dragonbreath Chili') || !eaters.includes(r.id)));
+  // The pull is shorter than one chili lasts, so each player ate one.
+  assert.ok(m.consumableAbilities(report).includes(15851));
+  const spent = m.itemsSpent(report, [], fire).filter((s) => s.name === 'Dragonbreath Chili');
+  assert.deepEqual(spent.map((s) => s.player).sort((a, b) => a - b), eaters);
+  assert.ok(spent.every((s) => s.itemID === 12217));
+});
+
+test('Dragonfire Potion: one use per burst of damage, burn included', async () => {
+  const { m, report, fight, data, players } = await open('mW4YDFdZvRC9jKhP-63');
+  const who = players[0].id, potion = 1252554, at = [1000, 3000, 9000, 125_000, 127_000];
+  report.abilities[potion] = { gameID: potion, name: 'Dragonfire Potion', icon: 'inv_potion_33.jpg' };
+  data.events.push(...at.map((t) => ({ t, type: 'damage', sourceID: who, targetID: fight.enemyNPCs[0], abilityID: potion, amount: 1 })));
+  const row = m.buildPreparation(report, data, players).rows.find((r) => r.id === who);
+  assert.deepEqual(row.cells.potion.owned.find((o) => o.label === 'Dragonfire Potion').uses.map((u) => u.t), [1000, 125_000]);
+  const events = at.map((t) => ({ timestamp: fight.startTime + t, type: 'damage', sourceID: who, targetID: 99, abilityGameID: potion }));
+  assert.deepEqual(m.itemsSpent(report, [], events).map((s) => [s.name, s.itemID]), [['Dragonfire Potion', 250953], ['Dragonfire Potion', 250953]]);
+  // A log that has the use counts that instead.
+  assert.equal(m.itemsSpent(report, [], [{ ...events[0], type: 'cast' }, ...events]).length, 1);
+});
+
+test('a potion drunk before the log saw it counts once', async () => {
+  const { m, report, fight } = await open('mW4YDFdZvRC9jKhP-7');
+  report.abilities[17543] = { gameID: 17543, name: 'Fire Protection', icon: '' };
+  const event = (type, t) => ({ timestamp: fight.startTime + t, type, sourceID: 1, targetID: 1, abilityGameID: 17543 });
+  const names = (events) => m.itemsSpent(report, [], events).map((s) => s.name);
+  assert.deepEqual(names([event('removebuff', 20_000)]), ['Greater Fire Protection Potion']);
+  assert.deepEqual(names([event('cast', 5000), event('applybuff', 5000), event('removebuff', 20_000)]), ['Greater Fire Protection Potion']);
+});
+
+test('consumables whose logged name does not say so', async () => {
+  const m = await app();
+  const buff = (name, id) => m.itemForAura(name, id)?.key;
+  assert.deepEqual([buff('Armor', 11349), buff('Agility', 11328), buff('Agility', 8117), buff('Holy Power', 1310077), buff('Spirit of Boar', 10668)],
+    ['weak-defense', 'agility', 'scroll', 'holy-power', 'lung']);
+  // The log gives Swiftness the name of another flask.
+  assert.equal(buff('Flask of Natural Accuracy', 1293743), 'nat-swi');
+  assert.equal(buff('Armor', 1), undefined);
+  for (const [name, id] of [['Restore Energy', 9512], ['Resistance', 11364], ['Great Rage', 6613], ['Fire Shield', 11350]]) assert.equal(m.useKind(name, id), 'potion', name);
+  // Crafting and shield spikes are not explosives.
+  assert.deepEqual([m.useKind('Smelt Thorium'), m.useKind('Thorium Shield Spike'), m.useKind('Thorium Grenade')], [null, null, 'explosive']);
 });
 
 test('Anara Chillwind: a raid with adds, deaths and pulses', async () => {
@@ -165,6 +262,107 @@ test('Anara Chillwind: a raid with adds, deaths and pulses', async () => {
   assert.equal(casts(replay, 'Collapsing Star').length, 20);
   assert.equal(casts(replay, 'Lunar Mark')[0].impacts.length, 32);
   assert.equal(m.buildGameplay(report, data, players).rows.length, 20);
+});
+
+test('The Wild King: Feign Death is no death, and killing blows are the logged ones', async () => {
+  const { m, saved, report, fight, data, players } = await open('wZJmDGvcjp8VHPWk-55');
+  const HUNTER = 23, FEIGNED = 12845, DIED = 213626;
+  assert.ok(saved.events.some((e) => e.type === 'death' && e.feign && e.targetID === HUNTER && e.timestamp - fight.startTime === FEIGNED));
+  const real = saved.events.filter((e) => e.type === 'death' && !e.feign && fight.friendlyPlayers.includes(e.targetID));
+  const rows = m.buildOverview(report, data, new Set());
+  for (const row of rows) {
+    const death = real.find((e) => e.targetID === row.id);
+    assert.equal(row.deathTime, death ? death.timestamp - fight.startTime : null, row.name);
+    assert.equal(row.killingBlowID, death?.killingAbilityGameID ?? null, row.name);
+  }
+  assert.equal(rows.find((r) => r.id === HUNTER).deathTime, DIED);
+  assert.deepEqual(m.prepareReplay(report, data).deaths.map((e) => e.t), real.map((e) => e.timestamp - fight.startTime));
+  assert.deepEqual(m.buildGameplay(report, data, players).rows.find((r) => r.id === HUNTER).deaths, [DIED]);
+});
+
+test('Time-Lost Battalion: a player rezzed mid-pull keeps both deaths and the rez', async () => {
+  const { m, report, data } = await open('dbYNPnWk1XTfCzcJ-9');
+  const row = m.buildOverview(report, data, new Set()).find((r) => r.id === 19);
+  assert.deepEqual(row.deaths.map((d) => [Math.round(d.t / 100), d.killingBlowID]), [[270, 1], [968, 1291152]]);
+  assert.deepEqual(row.rezzes.map((t) => Math.round(t / 100)), [786]);
+  assert.equal(row.deathTime, row.deaths[0].t);
+  assert.equal(row.aliveAtEnd, false);
+});
+
+test('The Wild King: Spirit of Redemption ending is the same death, not a second one', async () => {
+  const { m, report, data } = await open('ZY1vBVjgG3AhNX4z-42');
+  const priest = m.buildOverview(report, data, new Set()).find((r) => r.id === 48);
+  assert.equal(priest.deaths.length, 1);
+  assert.equal(priest.deaths[0].killingBlowID, 1269904);
+  assert.deepEqual(priest.rezzes, []);
+});
+
+test('a report opened from a link uses the visitor\'s sign-in', async () => {
+  // Like the browser's: the stored names are its own keys.
+  const storage = Object.create({
+    getItem(key) { return Object.hasOwn(this, key) ? this[key] : null; }, setItem(key, value) { this[key] = String(value); }, removeItem(key) { delete this[key]; },
+  });
+  globalThis.localStorage = storage;
+  stored = storage;
+  const m = await app();
+  assert.equal(m.reportHost('jFQ3pgLrxqA91Wdc'), 'www');
+  stored['af.wcl.token.forever'] = JSON.stringify({ accessToken: 'test', expiresAt: Date.now() + 3_600_000 });
+  assert.equal(m.reportHost('jFQ3pgLrxqA91Wdc'), 'forever');
+  stored['af.host.jFQ3pgLrxqA91Wdc'] = 'classic';
+  assert.equal(m.reportHost('jFQ3pgLrxqA91Wdc'), 'forever');
+});
+
+test('a busy answer from the site is asked again after a wait', async () => {
+  const saved = read('dbYNPnWk1XTfCzcJ-9'), m = await app(), real = serve(saved);
+  let busy = 2, asked = 0;
+  globalThis.fetch = async (url) => (asked++, busy-- > 0 ? Response.json({ error: 'Too many requests.', signIn: true }, { status: 429 }) : real(url));
+  const timer = globalThis.setTimeout;
+  globalThis.setTimeout = (run, ms, ...rest) => (ms === m.BUSY_WAIT_MS ? timer(run, 0) : timer(run, ms, ...rest));
+  try {
+    assert.equal((await m.loadReport('dbYNPnWk1XTfCzcJ')).fights.length, 1);
+    assert.equal(asked, 3);
+  } finally {
+    globalThis.setTimeout = timer;
+  }
+});
+
+test('The Wild King: each Cosmic Wrath hit belongs to the cast that just finished', async () => {
+  const { m, report, data } = await open('aR7ncD4gzVYhrktF-53');
+  const wraths = casts(m.prepareReplay(report, data), 'Cosmic Wrath');
+  assert.equal(wraths.length, 14);
+  for (const w of wraths) {
+    assert.equal(w.impacts.length, 1, `cast at ${w.start}`);
+    assert.ok(w.impacts[0].t >= w.success && w.impacts[0].t - w.success < 1000, `cast at ${w.start}`);
+  }
+});
+
+test('The Wild King: every add is listed, and a wave with survivors says how many died', async () => {
+  const { m, report, data } = await open('tZ8adrBw9DL6cmgK-51');
+  const { waves } = m.buildAddFocus(report, data, null);
+  const count = (name) => waves.filter((w) => w.name === name).reduce((sum, w) => sum + w.ids.length, 0);
+  assert.equal(count('Wild Spirit'), data.fight.enemyNPCs.filter((id) => report.actors[id]?.name === 'Wild Spirit').length);
+  const tombs = waves.find((w) => w.name === 'Silken Tomb');
+  assert.equal(m.waveOutcome(tombs), '4/5 killed');
+  assert.ok(waves.some((w) => m.waveOutcome(w) === 'not attacked'));
+});
+
+test('Hyjal bosses tick the abilities their guide says should hit nobody', async () => {
+  const { m, report, fight, data } = await open('aR7ncD4gzVYhrktF-53');
+  const ticked = m.defaultAvoidable(fight.encounterID, '1.60.1', { encounter: fight.name, abilities: report.abilities });
+  assert.deepEqual([...new Set([...ticked].map((id) => report.abilities[id].name))], ['Savage Slam']);
+  assert.ok(m.buildOverview(report, data, ticked).some((r) => r.avoidableHits > 0));
+  assert.equal(m.defaultAvoidable(fight.encounterID, '1.60.1').size, 0);
+});
+
+test('The Wild King: Preparation and Overview count the same potion and rune users', async () => {
+  const { m, report, data, players } = await open('r6Pnyjqw2C3QMkdR-53');
+  const used = (o) => o.uses?.some((u) => u.kind === 'potion' || u.kind === 'rune');
+  const prep = m.buildPreparation(report, data, players).rows.filter((r) => r.cells.potion.owned.some(used)).map((r) => r.id).sort();
+  const overview = m.buildOverview(report, data, new Set()).filter((r) => r.combatPotions.length).map((r) => r.id).sort();
+  assert.deepEqual(overview, prep);
+  assert.equal(prep.length, 16);
+  // Mana gems and a grenade alone are not a potion.
+  assert.ok(m.buildOverview(report, data, new Set()).every((r) => r.combatPotions.every((u) => !/mana (ruby|citrine)|grenade/i.test(u.name))));
 });
 
 test('analysis code reads no storage, network, page or clock', () => {
@@ -193,6 +391,83 @@ test('a pull with no end of pages stops loading and says where', async () => {
   const report = await m.loadReport('mW4YDFdZvRC9jKhP');
   assert.equal((await m.loadFight(report, report.fights[0])).cutAt, 200);
   assert.equal(pages, 200);
+});
+
+test('Old Gloomlurker: attacks that missed are not hits', async () => {
+  const { m, saved, report, fight, data } = await open('wZJmDGvcjp8VHPWk-20');
+  const replay = m.prepareReplay(report, data);
+  const hits = (name) => replay.damage.filter((e) => report.abilities[e.abilityID]?.name === name).length;
+  // The hits Warcraft Logs' Damage Taken table shows for this pull.
+  assert.deepEqual(['Gruesome Wail', 'Mournful Blow', 'Writhing Agony', 'Melee'].map(hits), [94, 2, 940, 70]);
+  const raid = new Set(fight.friendlyPlayers);
+  assert.equal(replay.damage.length, saved.events.filter((e) => e.type === 'damage' && raid.has(e.targetID) && (e.amount || e.absorbed)).length);
+});
+
+test('Council of Thorns: a Treant that reuses a dead one\'s number is a new Treant', async () => {
+  const { report, data } = await open('wZJmDGvcjp8VHPWk-47');
+  const treants = data.fight.enemyNPCs.filter((id) => report.actors[id]?.name === 'Treant');
+  assert.equal(new Set(treants).size, treants.length);
+  for (const id of treants) {
+    const deaths = data.events.filter((e) => e.type === 'death' && e.targetID === id);
+    assert.ok(deaths.length <= 1, `Treant ${id} died ${deaths.length} times`);
+    if (deaths.length) assert.ok(!data.tracks[id].some((p) => p.hp > 0 && p.t > deaths[0].t + 300), `Treant ${id} walks after its death`);
+  }
+});
+
+test('Stillwind and Nythus: one cast under two spell ids is listed once, and a bleed is no ground', async () => {
+  const stillwind = await open('wZJmDGvcjp8VHPWk-45');
+  const replay = stillwind.m.prepareReplay(stillwind.report, stillwind.data);
+  assert.equal(casts(replay, 'Multi-Shot').length, 4);
+  assert.ok(casts(replay, 'Multi-Shot').every((c) => c.impacts.length));
+  assert.deepEqual([...new Set(replay.zones.map((z) => z.name))], ['Freezing Trap']);
+  const nythus = await open('wZJmDGvcjp8VHPWk-50');
+  const lightning = casts(nythus.m.prepareReplay(nythus.report, nythus.data), 'Emerald Lightning');
+  assert.equal(lightning.length, 14);
+  assert.ok(lightning.every((c) => c.targetID !== null && c.success > c.start));
+});
+
+test('damage past a player\'s last health counts as taken, as on Warcraft Logs', async () => {
+  const m = await app();
+  const hit = (targetID) => ({ timestamp: 1100, type: 'damage', sourceID: 9, targetID, abilityGameID: 5, amount: 300, overkill: 700, absorbed: 50 });
+  const fight = { id: 1, startTime: 1000, endTime: 2000, friendlyPlayers: [1], enemyNPCs: [9] };
+  assert.deepEqual(m.normalize(fight, [hit(1), hit(9)]).events.map((e) => e.amount), [1000, 300]);
+});
+
+test('Hyjal Summit, later bosses: failed mechanics are called out', async () => {
+  assert.deepEqual(await called('wZJmDGvcjp8VHPWk-20'), [
+    [77117, 'Renewing Fog healed Old Gloomlurker', [], undefined],
+  ]);
+  assert.deepEqual(await called('wZJmDGvcjp8VHPWk-45'), [
+    [16004, 'stayed in Multi-Shot', [5], 'Hit 3 times'],
+    [36655, 'stayed in Multi-Shot', [23], 'Hit 4 times'],
+    [66970, 'got left tanking without armor', [5], '6 swings without armor'],
+    [93908, 'got left tanking without armor', [5], '4 swings without armor'],
+    [127761, 'stayed in Multi-Shot', [23], 'Hit 4 times'],
+  ]);
+  assert.deepEqual(await called('wZJmDGvcjp8VHPWk-47'), [
+    [37899, 'stayed in the Hurricane', [22], 'Hit 3 times'],
+    [42525, 'stayed in the Hurricane', [26], 'Hit 4 times'],
+    [52203, 'stayed in the Hurricane', [18], 'Hit 4 times'],
+    [67125, 'Nobody interrupted Tranquility', [], undefined],
+  ]);
+  assert.deepEqual(await called('wZJmDGvcjp8VHPWk-50'), [
+    [41551, 'died in the Crushing Brambles', [23], 'Died after 8 seconds'],
+    [69795, 'stood in front of Breath of Decay', [2], 'Died'],
+    [104990, 'stood in front of Breath of Decay', [2], 'Died'],
+    [143503, 'died in the Crushing Brambles', [23], 'Died after 7 seconds'],
+    [176625, 'took a third Breath of Decay', [5], '3 stacks'],
+    [195986, 'died in the Crushing Brambles', [28], 'Died after 9 seconds'],
+  ]);
+  assert.deepEqual(await called('wZJmDGvcjp8VHPWk-55'), [
+    [155891, 'let a Wild Spirit reach them', [28], 'Hit 5 others'],
+    [169981, 'took a second Dire Laceration', [3], '2 stacks'],
+    [195871, 'let a Wild Spirit reach them', [19], 'Hit 10 others'],
+    [207569, 'took a second Dire Laceration', [5], '2 stacks'],
+    [213623, 'stood near the tank for Chain Lightning', [29, 23, 4, 17, 26], '4 died'],
+    [215645, 'let a Wild Spirit reach them', [16], 'Hit 3 others'],
+    [226950, 'stood near the tank for Chain Lightning', [21], undefined],
+    [228187, 'let a Wild Spirit reach them', [21], 'Hit nobody else'],
+  ]);
 });
 
 test('failures say what is wrong and what to do', async () => {

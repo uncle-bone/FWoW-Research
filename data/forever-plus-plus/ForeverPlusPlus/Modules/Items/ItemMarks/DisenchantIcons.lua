@@ -88,7 +88,7 @@ local COLORS = {
     { "purple", L.DISENCHANTICONS_COLOR_PURPLE, 0.64, 0.21, 0.93 }, -- epic quality
     { "blue", L.DISENCHANTICONS_COLOR_BLUE, 0, 0.44, 0.87 }, -- rare quality
     { "green", L.DISENCHANTICONS_COLOR_GREEN, 0.12, 1, 0 }, -- uncommon quality
-    { "gold", L.DISENCHANTICONS_COLOR_GOLD, 1, 0.82, 0 }, -- NORMAL_FONT_COLOR
+    { "gold", L.DISENCHANTICONS_COLOR_GOLD, unpack(ns.Colors.GOLD) },
     { "white", L.DISENCHANTICONS_COLOR_WHITE, 1, 1, 1 },
 }
 
@@ -152,11 +152,10 @@ module:AddOptions(ns.Options({
         available = ns.ItemTooltip.BorderEnabled, needs = L.DISENCHANTICONS_NEEDS_BORDER,
     },
     -- Its own section, with the icon's look above. Gear only, so Already Known never shares it.
-    ItemButtons.MarkOptions(module, {
+    ItemButtons.MarkOptions({
         prefix = PREFIX, section = SECTION_ICON,
         corner = { description = L.DISENCHANTICONS_CORNER_DESC },
         size = { name = L.DISENCHANTICONS_SIZE },
-        mark = { marks = { gear = true }, text = L.DISENCHANTICONS_CONFLICT },
     }),
     ItemButtons.PlaceOption("bags", { description = L.DISENCHANTICONS_BAGS_DESC }, PREFIX),
     ItemButtons.PlaceOption("bank", { description = L.DISENCHANTICONS_BANK_DESC }, PREFIX),

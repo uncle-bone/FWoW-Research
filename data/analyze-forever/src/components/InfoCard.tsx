@@ -15,6 +15,8 @@ interface CardContent {
   subtitle?: ReactNode;
   /** Defaults to Wowhead's icon. */
   icon?: ReactNode;
+  /** Links or other controls for a card that can receive focus. */
+  actions?: ReactNode;
   /** What the log says about it. */
   children?: ReactNode;
 }
@@ -24,7 +26,7 @@ interface CardContent {
  * passed as children). It sits left of its row so the list stays readable, and stays open
  * while the pointer is on it. Pair it with useHoverCard, or wrap one element in HoverInfo.
  */
-export function InfoCard({ id = 'info-card', source, name, subtitle, icon, anchor, onEnter, onLeave, children }: CardContent & {
+export function InfoCard({ id = 'info-card', source, name, subtitle, icon, actions, anchor, onEnter, onLeave, children }: CardContent & {
   id?: string; anchor: HTMLElement; onEnter: () => void; onLeave: () => void;
 }) {
   const [load, setLoad] = useState<Load>({ state: 'loading' });
@@ -60,7 +62,8 @@ export function InfoCard({ id = 'info-card', source, name, subtitle, icon, ancho
   const text = kind === 'item' ? 'item text' : 'spell text';
   const picture = icon ?? (info?.icon && info.icon !== 'temp' ? <img src={iconUrl(info.icon)} alt="" /> : null);
   return createPortal(
-    <div className="info-card" role="tooltip" id={id} ref={card} onMouseEnter={onEnter} onMouseLeave={onLeave}>
+    <div className="info-card" role={actions ? 'dialog' : 'tooltip'} aria-label={actions ? name : undefined}
+      id={id} ref={card} onMouseEnter={onEnter} onMouseLeave={onLeave}>
       {name && (
         <header>
           {picture}
@@ -79,9 +82,11 @@ export function InfoCard({ id = 'info-card', source, name, subtitle, icon, ancho
       {load.state === 'missing' && <p className="muted">Wowhead has no entry for this {kind}.</p>}
       {load.state === 'failed' && <p className="muted">Could not load the {text} from Wowhead.</p>}
       {children && <section>{children}</section>}
-      {info && source && <footer>{kind === 'item' ? 'Item' : 'Spell'} text from <a href={wowheadUrl(source)} target="_blank" rel="noreferrer">Wowhead ↗</a></footer>}
+      {actions ? <footer>{actions}</footer> : info && source &&
+        <footer>{kind === 'item' ? 'Item' : 'Spell'} text from <a href={wowheadUrl(source)} target="_blank" rel="noreferrer">Wowhead ↗</a></footer>}
     </div>,
-    document.body,
+    // Full screen draws only what is inside its element.
+    document.fullscreenElement ?? document.body,
   );
 }
 

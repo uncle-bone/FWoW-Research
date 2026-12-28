@@ -173,8 +173,8 @@ module.preview = {
 -- Whether every slider is where Blizzard has things: nothing to hook until one moves.
 local function idle()
     local db = module.db
-    for key in pairs(defaults) do
-        if db[key] ~= 100 then
+    for key, value in pairs(defaults) do
+        if value == 100 and db[key] ~= 100 then -- every slider's default; the part's own is false
             return false
         end
     end

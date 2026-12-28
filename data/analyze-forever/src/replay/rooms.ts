@@ -6,7 +6,8 @@
 // Room table only (no three.js), so the overview can use the art without
 // pulling the 3D code into the main bundle.
 //
-// Coordinates: every room file is in yards, centred on the boss's map pin.
+// Coordinates: every room file is in yards around `pin`, the room file's own centre.
+// For most Hyjal Summit rooms that is not the guide's map pin (see CREDITS.md).
 // Local x is east, local y is height over the pin, local z is south
 // (z = -(north - pin north)). Warcraft Logs report positions are world
 // east/north in hundredths of a yard, so a report point (x, y) sits at
@@ -54,6 +55,8 @@ export interface RoomInfo {
   encounterID: number;
   /** World east, north, up of the room centre, in yards. */
   pin: readonly [number, number, number];
+  /** Degrees the room file is turned to line up with the world, clockwise seen from above. */
+  turn?: number;
   /** Radius of the detailed room slice; the raid map fills in past it. */
   radius: number;
   tint?: number;
@@ -75,7 +78,7 @@ export interface RoomInfo {
 
 const HYJAL = 'https://wowfguides.com/hyjal-summit/';
 
-const ROOMS: RoomInfo[] = [
+export const ROOMS: readonly RoomInfo[] = [
   { key:'chillhowl', name:'Chillhowl', encounterID:3491, pin:[-232,800,595.4], radius:58, tint:0xbfc8cf, contextShade:1.3,
     models:[{match:/^Chillhowl$/,file:'chillhowl.json',scale:1.9,height:9.2}],
     art:{'Rime Slam':'rime.jpg','Stalagmite Upheaval':'stalag.jpg','Snowlder Toss':'snowlder.jpg','Frigid Squall':'squall.jpg',
@@ -155,21 +158,21 @@ const ROOMS: RoomInfo[] = [
       'Ignite Weapon':'ignite.jpg'} },
   // ---------- Hyjal Summit (https://wowfguides.com/hyjal-summit/). Rooms are discs drawn on their own, centred on the
   // guide's map pin, which matches log positions; The Wild King is through a portal, so his centre is taken from logs.
-  { key:'bandalar', name:'Bandalar, Summit Guardian', encounterID:3337, pin:[-4871.4,-5048.7,1194.6], radius:60, guide:HYJAL+'bandalar/',
+  { key:'bandalar', name:'Bandalar, Summit Guardian', encounterID:3337, pin:[-4870,-5050.6,1194.6], radius:60, guide:HYJAL+'bandalar/',
     standalone:true, outdoor:{cover:{r:22.6,y:-.08,tex:'wmo_330874.jpg',yd:16}},
     models:[
       {match:/^Bandalar/,file:'bandalar.json',scale:2.6,height:10.4},
       {match:/^Treant$/,file:'treant.json',scale:1.5,height:5},
     ],
     art:{'Entangling Roots':'roots.jpg',"Heaven's Wrath":'wrath.jpg','Force of Nature':'fon.jpg','Thorns Aura':'thorns.jpg','Wild Slash':'wildslash.jpg'} },
-  { key:'ancientofdecay', name:'Ancient of Decay', encounterID:3344, pin:[-4465.6,-5079.1,1126.8], radius:58, guide:HYJAL+'ancientofdecay/',
+  { key:'ancientofdecay', name:'Ancient of Decay', encounterID:3344, pin:[-4488,-5065,1125.1], radius:58, guide:HYJAL+'ancientofdecay/',
     standalone:true, outdoor:{},
     models:[
       {match:/^Ancient of Decay$/,file:'aod.json',scale:1.5,height:13.9},
       {match:/^Fungus$/,file:'fungus.json',scale:1.1,height:2.8,turn:false},
     ],
     art:{'Putrid Strike':'strike.jpg','Mycosis':'mycosis.jpg','Rotting Breath':'breath.jpg','Putrefaction':'putre.jpg','Spore Explosion':'putre.jpg'} },
-  { key:'battalion', name:'Time-Lost Battalion', encounterID:3339, pin:[-4179.2,-5035.4,1144.3], radius:58, guide:HYJAL+'battalion/',
+  { key:'battalion', name:'Time-Lost Battalion', encounterID:3339, pin:[-4170,-5045,1144.2], radius:58, guide:HYJAL+'battalion/',
     standalone:true, outdoor:{},
     models:[
       {match:/^Vaelorian$/,file:'vaelorian.json',scale:3,height:7.6},
@@ -182,7 +185,7 @@ const ROOMS: RoomInfo[] = [
       {match:/^Treant Sapling$/,file:'sapling.json',scale:1.4,height:4.6},
     ],
     art:{'Chaos Brand':'brand.jpg','Metamorphosis':'meta.jpg','Boulder Toss':'boulder.jpg','Prismatic Aegis':'aegis.jpg','Avalanche Wave':'wave.jpg'} },
-  { key:'hippogryph', name:'Sylvestris Dusksong', encounterID:3340, pin:[-3855.6,-5052.9,1190.1], radius:58, guide:HYJAL+'sylvestris/',
+  { key:'hippogryph', name:'Sylvestris Dusksong', encounterID:3340, pin:[-3856,-5052,1190.5], radius:58, guide:HYJAL+'sylvestris/',
     standalone:true, outdoor:{}, tint:0xb4b8b2,
     models:[
       {match:/^Sylvestris/,file:'syl.json',scale:1.8,height:4.2},
@@ -197,7 +200,7 @@ const ROOMS: RoomInfo[] = [
       {match:/^Mist-Forgotten Horror$/,file:'gloomlurker.json',scale:1.5,height:8.2,tex:{'t_589866.jpg':'t_589869.jpg','t_589867.png':'t_589870.png'}},
     ],
     art:{'Gruesome Wail':'wail.jpg','Beseech the Mists':'beseech.jpg','Renewing Fog':'fog.jpg','Mournful Blow':'blow.jpg'} },
-  { key:'gharalis', name:'Gharalis the Abyssal', encounterID:3345, pin:[-4418.5,-4907.2,446.6], radius:58, guide:HYJAL+'gharalis/',
+  { key:'gharalis', name:'Gharalis the Abyssal', encounterID:3345, pin:[-4411,-4909.9,446.6], radius:58, turn:32, guide:HYJAL+'gharalis/',
     standalone:true, outdoor:{base:-10,edgeTop:0x1d2a2c,water:{y:-1.94,color:0x2d5f6a,opacity:.72}},
     models:[
       {match:/^Gharalis/,file:'gharalis.json',scale:2.5,height:8.7},
@@ -205,19 +208,19 @@ const ROOMS: RoomInfo[] = [
     ],
     art:{'Rotting Spit':'spit.jpg','Boiling Scream':'scream.jpg','Reeking Miasma':'miasma.jpg','Vicious Bite':'bite.jpg',
       'Unstable Possession':'possession.jpg','Piercing Wail':'wail.jpg'} },
-  { key:'haunted', name:'Kathris the Haunted', encounterID:3346, pin:[-3751.1,-5381,373.4], radius:70, guide:HYJAL+'haunted/',
+  { key:'haunted', name:'Kathris the Haunted', encounterID:3346, pin:[-3732.9,-5365.6,373.4], radius:70, turn:32, guide:HYJAL+'haunted/',
     standalone:true, outdoor:{base:-10,edgeTop:0x1d2a2c},
     models:[
       {match:/^Kathris$/,file:'kathris.json',scale:2.6,height:8.8},
       {match:/^Fragmented Soul$/,file:'soul.json',scale:2.3,height:5.6,ghost:'#bfe6ff'},
     ],
     art:{'Shriek':'shriek.jpg','Shrouding Bolt':'bolt.jpg','Haunt':'haunt.jpg','Tortured Mind':'mind.jpg','Soul Tether':'tether.jpg','Soul Rip':'rip.jpg'} },
-  { key:'anara', name:'Anara Chillwind', encounterID:3341, pin:[-5010.3,-5320.6,1251.8], radius:58, guide:HYJAL+'anara/',
+  { key:'anara', name:'Anara Chillwind', encounterID:3341, pin:[-5000,-5316.9,1251.7], radius:58, guide:HYJAL+'anara/',
     standalone:true, outdoor:{}, tint:0x7f888f,
     models:[{match:/^Anara Chillwind$/,file:'anara.json',scale:1.8,height:4.2}],
     art:{'Lunar Mark':'lmark.jpg','Lunar Fire':'lfire.jpg','Starfall':'starfall.jpg','Lunar Cascade':'cascade.jpg','Umbral Mark':'umark.jpg',
       'Singularity':'sing.jpg','Astral Bulwark':'bulwark.jpg','Umbral Fire':'ufire.jpg'} },
-  { key:'minderel', name:'Elder Minderel', encounterID:3342, pin:[-5149.4,-5642.2,1334.5], radius:62, guide:HYJAL+'minderel/',
+  { key:'minderel', name:'Elder Minderel', encounterID:3342, pin:[-5160,-5642,1334.5], radius:62, guide:HYJAL+'minderel/',
     standalone:true, outdoor:{}, tint:0x76828b,
     models:[
       {match:/^Elder Minderel$/,file:'minderel.json',scale:2,height:4.7},
@@ -229,7 +232,7 @@ const ROOMS: RoomInfo[] = [
       {match:/^Ala'ro$/,file:'claw.json',scale:2.2,height:4},
     ],
     art:{'Lunar Rage':'rage.jpg','Crystallize':'crys.jpg','Cyclone':'cyclone.jpg','Cyclonic Winds':'cyclone.jpg','Prismatic Affliction':'prism.jpg'} },
-  { key:'stillwind', name:'Tracker Stillwind', encounterID:3343, pin:[-5348,-5575,1409.7], radius:58, guide:HYJAL+'stillwind/',
+  { key:'stillwind', name:'Tracker Stillwind', encounterID:3343, pin:[-5365,-5575,1410.8], radius:58, guide:HYJAL+'stillwind/',
     standalone:true, outdoor:{}, tint:0x6e7880,
     models:[
       {match:/^Tracker Stillwind$/,file:'stillwind.json',scale:2,height:4.7},
@@ -237,7 +240,7 @@ const ROOMS: RoomInfo[] = [
     ],
     art:{'Burning Blade':'bblade.jpg','Serrated Barb':'barb.jpg','Multi-Shot':'multi.jpg','Frosted Armaments':'frost.jpg',
       'Freezing Arrow':'arrow.jpg','Freezing Trap':'arrow.jpg','Howling Wind':'howl.jpg','Fiery Armaments':'fire.jpg','Enrage':'enrage.jpg'} },
-  { key:'council', name:'Council of Thorns', encounterID:3347, pin:[-5014,-5045,1042], radius:84, guide:HYJAL+'council/',
+  { key:'council', name:'Council of Thorns', encounterID:3347, pin:[-4998,-5046,1043], radius:84, guide:HYJAL+'council/',
     standalone:true, walk:22, outdoor:{base:-30,edgeTop:0x1f2b22}, face:'sendariel-face.png',
     models:[
       {match:/^Elder Sendariel$/,file:'sendariel.json',scale:1.8,height:4.2},
@@ -247,7 +250,7 @@ const ROOMS: RoomInfo[] = [
       {match:/^Treant$/,file:'treant2.json',scale:1.2,height:4},
     ],
     art:{'Force of Nature':'fon.jpg','Hurricane':'hurricane.jpg','Tranquility':'tranq.jpg','Empowering Roar':'roar.jpg','Starsurge':'surge.jpg'} },
-  { key:'nythus', name:'Nythus the Dreambound', encounterID:3348, pin:[-5065.4,-5047.1,1022.9], radius:50, guide:HYJAL+'nythus/',
+  { key:'nythus', name:'Nythus the Dreambound', encounterID:3348, pin:[-5050,-5045,1042], radius:50, guide:HYJAL+'nythus/',
     standalone:true, outdoor:{base:-26,edgeTop:0x1f2b22},
     models:[
       {match:/^Nythus/,file:'nythus.json',scale:7,height:31},

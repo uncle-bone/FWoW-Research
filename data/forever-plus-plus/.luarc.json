@@ -119,6 +119,7 @@
     "UnitInRaid",
     "UnitIsInMyGuild",
     "C_FriendList",
+    "C_Bank",
     "C_BattleNet",
     "C_RecentAllies",
     "RECENT_ALLY_FONT_COLOR",
@@ -155,6 +156,8 @@
     "CursorHasItem",
     "DeleteCursorItem",
     "EquipPendingItem",
+    "ConfirmLootSlot",
+    "ConfirmLootRoll",
     "LootSlot",
     "LootFrame",
     "GetNetStats",
@@ -252,6 +255,7 @@
     "PaperDollItemsFrame",
     "GetBuildInfo",
     "GetChatTypeIndex",
+    "GetClassAtlas",
     "C_AddOns",
     "LibQuestieDB",
     "ForeverLevelingBiS_API",
@@ -356,6 +360,7 @@
     "C_ToyBox",
     "LFGInvitePopup",
     "StaticPopup_FindVisible",
+    "StaticPopup_Visible",
     "DELETE_ITEM_CONFIRM_STRING",
     "C_GuildInfo",
     "BNGetNumFriends",
@@ -389,6 +394,7 @@
     "C_TradeSkillUI",
     "C_PetJournal",
     "ITEM_MIN_SKILL",
+    "ITEM_OPENABLE",
     "UnitPlayerControlled",
     "UnitIsTapDenied",
     "CreateColor",
@@ -474,6 +480,7 @@
     "TaxiGetNodeSlot",
     "TaxiNodeCost",
     "C_Secrets",
+    "C_RestrictedActions",
     "GetNumGroupMembers",
     "IsInRaid",
     "GetPartyAssignment",
@@ -673,6 +680,8 @@
     "GetMerchantItemMaxStack",
     "BuyMerchantItem",
     "StackSplitFrame",
-    "OKAY"
+    "OKAY",
+    "C_GameRules",
+    "RegionalUniqueNamesEnabled"
   ]
 }

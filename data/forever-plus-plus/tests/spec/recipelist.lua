@@ -6,7 +6,7 @@ local eq = T.eq
 
 local function tree()
     local function node(data)
-        local nodes = {}
+        local nodes, folded = {}, false
         return {
             Insert = function(self, child)
                 nodes[#nodes + 1] = node(child)
@@ -14,8 +14,8 @@ local function tree()
             end,
             GetNodes = function() return nodes end,
             GetData = function() return data end,
-            IsCollapsed = function() return false end,
-            SetCollapsed = function() end,
+            IsCollapsed = function() return folded end,
+            SetCollapsed = function(_, value) folded = value end,
         }
     end
     local root = node(nil)
@@ -131,3 +131,40 @@ List.adder, List.hide = nil, function() return function() return true end end
 page.SchematicForm.cleared = nil
 open({ 1, 2 }, true)
 eq(page.SchematicForm.cleared, true, "recipelist: an empty list clears the page")
+
+-- Built again with nothing new from Blizzard (prices changed under a sort): the highlight and the
+-- folded categories stay. A new provider clears the selection, as Blizzard's list does.
+List.hide = nil
+List.order = function() return function() return false end end
+page.SchematicForm.cleared = nil
+local selected
+list.selectionBehavior = {
+    GetFirstSelectedElementData = function() return selected end,
+    SelectElementData = function(_, node) selected = node end,
+}
+local set = list.ScrollBox.SetDataProvider
+list.ScrollBox.SetDataProvider = function(...)
+    selected = nil
+    set(...)
+end
+local function category() return provider:GetRootNode():GetNodes()[1] end
+open({ 1, 2, 3 }, true)
+list.previous = 2
+selected = category():GetNodes()[2]
+category():SetCollapsed(true)
+local before = provider
+List.Refresh()
+eq(provider ~= before, true, "recipelist: a sorted list is built again")
+eq(selected and selected == category():GetNodes()[2], true, "recipelist: with the same recipe highlighted")
+eq(category():IsCollapsed(), true, "recipelist: and the same categories folded")
+category():SetCollapsed(false)
+List.Refresh()
+eq(category():IsCollapsed(), false, "recipelist: or open again")
+list.previous = 3
+List.Refresh()
+eq(selected, nil, "recipelist: a recipe the page doesn't show isn't picked for it")
+list.previous = 1
+selected = category():GetNodes()[1]
+List.order = nil
+List.Refresh()
+eq(selected and selected == category():GetNodes()[1], true, "recipelist: Blizzard's own list back, highlighted too")

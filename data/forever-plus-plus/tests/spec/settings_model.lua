@@ -66,10 +66,12 @@ tool.alwaysOn = true
 local old = core.NewModule("Old", "Old.", { enabled = true })
 old.title, old.category = "Old", "professions"
 function old:BuildPage() end
--- A Developer group module with a page of its own, off.
+-- Two of the Tools group's own modules, off: one with a page, one without.
 local dev = core.NewModule("Dev", "Dev.", { enabled = false })
-dev.title, dev.group, dev.pageTitle = "Dev", "developer", "Dev Page"
+dev.title, dev.group, dev.pageTitle = "Dev", "tools", "Dev Page"
 function dev:BuildPage() end
+local peek = core.NewModule("Peek", "Peek.", { enabled = false })
+peek.title, peek.group = "Peek", "tools"
 -- One in another group, for the search's ranking.
 local look = core.NewModule("Look", "Draws text with an outline.", { enabled = true, outline = false,
     textOutline = false, glow = false })
@@ -88,9 +90,9 @@ c.Login()
 same(Model.Modules("items"), { "Bags", "Alpha", "Zed" },
     "groups: the order's modules first, then the rest by title, and no tool")
 same(Model.Modules("character"), { "Old" }, "groups: a category that's gone leads to its group")
-same(Model.All(), { "Look", "Bags", "Alpha", "Zed", "Old", "Dev" },"groups: every module, in the tabs' order")
+same(Model.All(), { "Look", "Bags", "Alpha", "Zed", "Old", "Dev", "Peek" }, "groups: every module, in the tabs' order")
 same({ Model.GroupCount("items") }, { 2, 3 }, "groups: modules on, of modules")
-eq(Kit.GROUPS[3][2] .. ": " .. Kit.GROUPS[3][3], "Items: Bags, loot, vendors, and the auction house",
+eq(Kit.GROUPS[3][2] .. ": " .. Kit.GROUPS[3][3], "Items: Bags, loot, vendors, the auction house, and mail",
     "groups: a title and a blurb each")
 
 -- Parts.
@@ -98,7 +100,7 @@ local keys = {}
 for i, part in ipairs(Model.Parts(bags)) do
     keys[i] = part.key
 end
-eq(table.concat(keys, " "), "counter junk open", "parts: in the order they were made")
+eq(table.concat(keys, " "), "junk open counter", "parts: those with nothing under them first, then the bands")
 same({ Model.PartCount(bags) }, { 2, 3 }, "parts: on, of parts")
 eq(Model.PartCount(zed), nil, "parts: none for a module without parts")
 local pages = Model.Pages(bags)
@@ -109,7 +111,8 @@ core.SetOption("Bags", "counter", false)
 eq(Model.PageOpen(bags, "counter"), false, "pages: not while it's off")
 core.ResetOption("Bags", "counter")
 
--- The Tools tab: every tool page in the page's order, a module's own before its parts'.
+-- The Tools tab: the other groups' tool pages in the page's order, a module's own before its
+-- parts', then the group's own modules, on or off.
 local function tools()
     local list = {}
     for i, tool in ipairs(Model.Tools()) do
@@ -117,8 +120,8 @@ local function tools()
     end
     return list
 end
-same(tools(), { "Bags/counter=Counts (Slot Counter)", "Old=Old" },
-    "tools: each page by its title in the page's order, the owner's name where it isn't the title")
+same(tools(), { "Bags/counter=Counts (Slot Counter)", "Old=Old", "Dev=Dev", "Peek=Peek" },
+    "tools: each page by its title in the page's order, the owner's name where it isn't the title, then its modules")
 eq(Model.ToolKey("Bags", "counter") .. " " .. Model.ToolKey("Old"), "Bags/counter Old", "tools: a page's key")
 eq(Model.Tool("Bags/counter").owner, counter, "tools: a page by its key, drawn by its part")
 eq(Model.Tool("Bags/junk"), nil, "tools: nothing for a part with no page")
@@ -129,7 +132,7 @@ eq(Model.ToolNeeds(Model.Tool("Old")), nil, "tools: a page that can open needs n
 do
     -- Off, a page stays listed and says what to turn on; Turn On turns that on, and only that.
     core.SetOption("Bags", "counter", false)
-    eq(#Model.Tools(), 2, "tools: a page whose part is off stays listed")
+    eq(#Model.Tools(), 4, "tools: a page whose part is off stays listed")
     eq(Model.ToolToOpen().key, "Old", "tools: the first page that can open, past one that can't")
     local tool = Model.Tool("Bags/counter")
     local text = Model.ToolNeeds(tool)
@@ -149,31 +152,44 @@ do
     bags.db.enabled = nil
     -- A page of a locked module or part isn't listed, nor one of a module this client doesn't get.
     old.locked = true
-    same(tools(), { "Bags/counter=Counts (Slot Counter)" }, "tools: no page of a locked module")
+    same(tools(), { "Bags/counter=Counts (Slot Counter)", "Dev=Dev", "Peek=Peek" }, "tools: no page of a locked module")
     old.locked = nil
     counter.locked = true
-    same(tools(), { "Old=Old" }, "tools: no page of a locked part")
+    same(tools(), { "Old=Old", "Dev=Dev", "Peek=Peek" }, "tools: no page of a locked part")
     counter.locked = nil
     old.unavailable = true
-    same(tools(), { "Bags/counter=Counts (Slot Counter)" }, "tools: no page of a module this client doesn't get")
+    same(tools(), { "Bags/counter=Counts (Slot Counter)", "Dev=Dev", "Peek=Peek" },
+        "tools: no page of a module this client doesn't get")
     old.unavailable = nil
+    dev.locked, peek.unavailable = true, true
+    same(tools(), { "Bags/counter=Counts (Slot Counter)", "Old=Old", "Dev=Dev" },
+        "tools: a module of its own is listed while it's locked, as in any group, but not one this client doesn't get")
+    eq(Model.ToolOpens(Model.Tool("Dev")), false, "tools: with no page to open while it's locked")
+    dev.locked, peek.unavailable = nil, nil
 end
 do
-    -- A Developer group page is listed only while its module is on, with no checkbox: its module
-    -- is turned on on the Developer tab. Every other page has one.
-    same(tools(), { "Bags/counter=Counts (Slot Counter)", "Old=Old" }, "tools: no Developer page while its module is off")
-    eq(#Model.Tools(true), 3, "tools: but every page the tab can list has it")
-    eq(Model.Tools(true)[3].key .. tostring(Model.Tools(true)[3].developer), "Devtrue", "tools: marked a Developer page")
-    eq(Model.Tool("Dev"), nil, "tools: so ns.OpenPage opens its module instead, on the Developer tab")
-    core.SetEnabled("Dev", true)
-    same(tools(), { "Bags/counter=Counts (Slot Counter)", "Old=Old", "Dev=Dev Page (Dev)" },
-        "tools: a Developer page listed while its module is on, last")
-    local checks = {}
-    for i, tool in ipairs(Model.Tools()) do
-        checks[i] = tostring(tool.check)
-    end
-    same(checks, { "true", "true", "false" }, "tools: a checkbox on every row but a Developer page's")
-    -- The search finds a page only while the tab lists it, where its result opens it.
+    -- One of the group's own modules is always listed, on or off, and its page opens while it's on:
+    -- till then its options show, so nothing says what to turn on.
+    local devTool, peekTool = Model.Tool("Dev"), Model.Tool("Peek")
+    eq(devTool.own and peekTool.own, true, "tools: the group's own modules are marked so")
+    eq(Model.Tool("Old").own or Model.Tool("Bags/counter").own, nil, "tools: and another group's page isn't")
+    eq(Model.ToolOpens(devTool), false, "tools: no page while its module is off")
+    eq(Model.ToolNeeds(devTool), nil, "tools: whose options show in its place")
+    eq(Model.ToolToOpen("Dev").key, "Dev", "tools: and which the tab still opens on when it's picked")
+    Model.SetToolOn(devTool, true)
+    eq(dev.db.enabled and Model.ToolOn(devTool) and Model.ToolOpens(devTool), true,
+        "tools: turned on where it's listed, its page opens")
+    Model.SetToolOn(peekTool, true)
+    eq(Model.ToolOn(peekTool), true, "tools: one with no page is turned on the same way")
+    eq(Model.ToolOpens(peekTool), false, "tools: and has only its options")
+    core.SetOption("Bags", "counter", false)
+    core.SetEnabled("Old", false)
+    eq(Model.ToolToOpen().key, "Dev", "tools: the tab opens on the first with a page to open")
+    core.SetEnabled("Dev", false)
+    eq(Model.ToolToOpen().key, "Bags/counter", "tools: not on one with none, but on the first")
+    core.ResetOption("Bags", "counter")
+    old.db.enabled, dev.db.enabled, peek.db.enabled = nil, nil, nil
+    -- The search finds a page while it's off too, since its result opens where it's turned on.
     local function pagesFound(text)
         local found = {}
         for _, result in ipairs(Model.Search(text)) do
@@ -183,12 +199,8 @@ do
         end
         return found
     end
-    same(pagesFound("dev page"), { "Dev Page" }, "tools: the search finds a Developer page while it's listed")
-    -- Turned off while picked: the tab falls back to the first page that can open.
-    core.SetEnabled("Dev", false)
-    same(pagesFound("dev page"), {}, "tools: and not while its module is off")
-    eq(Model.ToolToOpen("Dev").key, "Bags/counter", "tools: a Developer page turned off gives way to the first")
-    dev.db.enabled = nil
+    same(pagesFound("dev page"), { "Dev Page" }, "tools: the search finds a tool's page while it's off")
+    same(pagesFound("peek"), {}, "tools: and none for a module with no page")
 
     -- The checkbox: ticked while the page can open; ticking turns on what it needs, unticking
     -- turns off only the page's own owner.
@@ -230,7 +242,12 @@ local function kinds(module)
             text = "text:" .. row.text
         elseif row.kind == "page" then
             text = "page:" .. row.page.title
+        elseif row.kind == "switch" then
+            text = "switch:" .. row.part.key
+        elseif row.kind == "look" then
+            text = "look:" .. row.look .. #row.options
         end
+        text = text .. (row.fold and "^" or "")
         list[i] = text .. (row.partKey and "@" .. row.partKey or "")
     end
     return list
@@ -238,12 +255,11 @@ end
 same(kinds(bags), {
     "H:Options", "sort", "sizeOn+size",
     "H:More", "do:Sort Now", "deep>", "clash:sort~", "clash:loudZed",
+    "H:" .. core.L.SETTINGS_EXTRAS, "switch:junk@junk", "switch:open@open",
     "BAND:counter2@counter", "page:Counts@counter", "h:Look@counter", "counterColor@counter",
     "counterBig@counter", "do:Count Now@counter",
-    "BAND:junk0@junk", "text:Deletes junk.@junk",
-    "BAND:open0@open",
     "do:Reset",
-}, "rows: the module's own options under their headers, a band per part, then its other buttons")
+}, "rows: the module's own options under their headers, a switch per plain part, a band per other part, then its other buttons")
 same(kinds(zed), { "H:Options", "loud" }, "rows: a module with no parts")
 same(kinds(alpha), { "text:" .. core.L.SETTINGS_NO_OPTIONS }, "rows: one with nothing says so")
 same(kinds(old), {}, "rows: one with only a tool page has none")
@@ -382,7 +398,7 @@ end
 same(found("big"), { "option:Bags/counter.counterBig" }, "search: a part's option, with its part")
 same(found("trace"), {}, "search: not a Debug page option")
 eq(Model.Search("big")[1].path, "Items > Bags > Slot Counter", "search: a path of group, module, and part")
-same(found("a", "off"), { "module:Zed" }, "search: only what is off")
+same(found("a", "off"), { "page:Dev", "module:Zed" }, "search: only what is off, a tool's page too")
 same(found(nil, "changed"), { "module:Bags", "option:Bags.sort", "part:Bags/junk" },
     "search: everything changed, with no text")
 same(found(nil, "new"), { "module:Bags", "part:Bags/counter", "option:Bags/counter.counterBig" },
@@ -576,11 +592,17 @@ do
         end
         return out
     end
-    same(names(Model3.Search("", "keys")), { "key:RING", "key:LATER", "key:PET" },
-        "keys: the state lists each, on or off, but an unavailable part's")
-    same(names(Model3.Search("call", "keys")), { "key:PET" }, "keys: narrowed by text")
-    eq(#Model3.Search("marks", "keys"), 3, "keys: or by the module's name")
-    same(names(Model3.Search("call pet")), { "key:PET" }, "keys: a plain search finds one by name")
+    -- The Key Bindings page's list, as "binding:state:what it belongs to".
+    local function listed()
+        local out = {}
+        for i, key in ipairs(Model3.Keys()) do
+            out[i] = key.entry.binding .. ":" .. Model3.KeyState(key.module, key.entry) .. ":" .. key.owner
+        end
+        return out
+    end
+    same(listed(), { "LATER:on:Marks", "RING:off:Marks", "PET:needs:Pets" },
+        "keys: what works first, then the rest, but an unavailable part's")
+    same(names(Model3.Search("call pet")), { "key:PET" }, "keys: a search finds one by name")
     eq(#Model3.Search("call pet", "new"), 0, "keys: never as new or changed")
 
     local ring, later, pet = marks.keys[1], marks.keys[2], marks.keys[3]
@@ -593,4 +615,80 @@ do
     eq(Model3.KeyOn(marks, pet), true, "keys: live once it is")
     ns3.SetOption("Marks", "pets", false)
     eq(Model3.KeyOn(marks, pet), false, "keys: greyed with the part")
+    same(listed(), { "RING:on:Marks", "LATER:on:Marks", "PET:off:Pets" }, "keys: off with the part")
+    Model3.TurnOnKey(Model3.Keys()[3])
+    same(listed(), { "RING:on:Marks", "LATER:on:Marks", "PET:on:Pets" }, "keys: its part turned on")
+    ns3.SetEnabled("Marks", false)
+    for _, key in ipairs(Model3.Keys()) do
+        if key.entry == ring then
+            Model3.TurnOnKey(key)
+        end
+    end
+    eq(marks.db.enabled, true, "keys: a module's own turns the module on")
+end
+
+-- Plain parts under a section they share, the look options folded into one row, which bands start
+-- folded, and how a name is marked.
+do
+    local c4 = T.Core()
+    local ns4 = c4.ns
+    ns4.Fonts = { GLOBAL = "global" }
+    T.load("Lib/OtherAddons", ns4)
+    T.load("Lib/SettingsKit", ns4)
+    T.load("Settings/Model", ns4)
+    local Model4 = ns4.SettingsModel
+    local box = ns4.NewModule("Box", "Box.", { enabled = true, outline = "global", smooth = "global",
+        border = 80, background = 80, alone = "global" })
+    box.title, box.group = "Box", "items"
+    box.options = {
+        { key = "outline", name = "Outline", choices = { { "global", "Global" }, { "none", "None" } }, look = "text",
+            conflicts = { { key = "border", text = "Clash.", when = function() return true end } } },
+        { key = "smooth", name = "Smooth", choices = { { "global", "Global" }, { "on", "On" } }, look = "text" },
+        { key = "border", name = "Border", min = 0, max = 100, step = 5, look = "box" },
+        { key = "background", name = "Background", min = 0, max = 100, step = 5, look = "box" },
+        { key = "alone", name = "Alone", choices = { { "global", "Global" } }, look = "text" },
+    }
+    box:NewPart({ key = "first", name = "First", description = "First.", section = "Pair" })
+    box:NewPart({ key = "lone", name = "Lone", description = "Lone.", added = "0.9.0" })
+    box:NewPart({ key = "second", name = "Second", description = "Second.", section = "Pair" })
+    local big = box:NewPart({ key = "big", name = "Big", added = "0.9.0" }, { bigSize = 1 })
+    big:AddOptions({ { key = "bigSize", name = "Size", min = 1, max = 2, step = 1, added = "0.9.0" } })
+    ns4.changelog = { { version = "0.9.0" }, { version = "0.8.0", date = "2026-01-01" } }
+    c4.Login()
+
+    local shape = {}
+    for i, row in ipairs(Model4.Rows(box)) do
+        shape[i] = row.kind .. ":" .. (row.look or row.option and row.option.key or row.part and row.part.key
+            or row.text) .. (row.fold and "^" .. row.fold or "")
+    end
+    same(shape, { "header:" .. ns4.L.SETTINGS_OPTIONS, "look:text", "option:outline^outline", "conflict:outline^outline",
+        "option:smooth^outline", "look:box", "option:border^border", "option:background^border", "option:alone",
+        "header:" .. ns4.L.SETTINGS_EXTRAS, "switch:lone", "header:Pair", "switch:first", "switch:second", "band:big",
+        "option:bigSize" }, "looks: two or more options of one look fold into a row, with their conflicts")
+
+    local rows = Model4.Rows(box)
+    eq(Model4.LookState(box, rows[2]), "global", "looks: a text's follows Text Style")
+    eq(Model4.LookState(box, rows[6]), "default", "looks: a box's is as a reset leaves it")
+    ns4.SetOption("Box", "smooth", "on")
+    ns4.SetOption("Box", "background", 50)
+    eq(Model4.LookState(box, rows[2]) .. Model4.LookState(box, rows[6]), "customcustom", "looks: or set by the player")
+
+    eq(Model4.BandFolded(box, "big"), false, "bands: open on a short page")
+    Model4.FoldBand(box, "big", true)
+    eq(Model4.BandFolded(box, "big"), true, "bands: folded as the player left it")
+    Model4.FoldBand(box, "big", false)
+    eq(ns4.db.foldedBands.Box, nil, "bands: and nothing saved once it's as the page starts")
+    local long = Model4.LONG
+    Model4.LONG = 3
+    eq(Model4.BandFolded(box, "big"), true, "bands: folded to start with on a long page")
+    Model4.FoldBand(box, "big", false)
+    eq(Model4.BandFolded(box, "big"), false, "bands: and open once the player opened it")
+    Model4.LONG = long
+
+    Model4.MarkNew()
+    eq(Model4.Mark(box), "dot", "new: a dot on a module that only has something new in it")
+    eq(Model4.Mark(box, "lone") .. Model4.Mark(box, "big"), "newnew", "new: the word on a new part")
+    eq(Model4.Mark(box, "first"), false, "new: nothing on the rest")
+    eq(Model4.IsNew(big.options and big.options[1] or Model4.Option(box, "bigSize")), false,
+        "new: nor on a new part's own options")
 end

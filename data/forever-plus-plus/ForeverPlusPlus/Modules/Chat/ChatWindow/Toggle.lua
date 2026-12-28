@@ -37,7 +37,8 @@ local button -- ours, made when the module first turns on
 local peeking = false -- the chat shows while it's typed in, though hidden
 
 -- What each part we've made unseen had before, to give back: its alpha (the last Blizzard asked
--- for), and whether its mouse, mouse wheel, and links were on.
+-- for; none for a part inside one that's unseen), and whether its mouse, mouse wheel, and links
+-- were on.
 local kept = setmetatable({}, { __mode = "k" })
 local setting = false -- our own SetAlpha, which the hook lets through
 
@@ -58,13 +59,8 @@ local function onSetAlpha(part, alpha)
     setting = false
 end
 
----Makes one part unseen and lets the mouse through it.
----@param part table?
-local function conceal(part)
-    if not (part and part.SetAlpha and part.GetAlpha) or kept[part] then
-        return
-    end
-    local was = { alpha = part:GetAlpha() }
+-- Lets the mouse through one part, noting in `was` what it had on.
+local function letThrough(part, was)
     if part.IsMouseEnabled and part:IsMouseEnabled() then
         was.mouse = true
         part:EnableMouse(false)
@@ -77,6 +73,29 @@ local function conceal(part)
         was.links = true
         part:SetHyperlinksEnabled(false)
     end
+end
+
+---Lets the mouse through a part inside one already unseen, and through everything in it.
+---@param part table?
+local function passThrough(part)
+    if not part or kept[part] then
+        return
+    end
+    kept[part] = {}
+    letThrough(part, kept[part])
+    for _, child in ipairs({ part:GetChildren() }) do
+        passThrough(child)
+    end
+end
+
+---Makes one part unseen and lets the mouse through it.
+---@param part table?
+local function conceal(part)
+    if not (part and part.SetAlpha and part.GetAlpha) or kept[part] then
+        return
+    end
+    local was = { alpha = part:GetAlpha() }
+    letThrough(part, was)
     kept[part] = was
     module:Hook(part, "SetAlpha", onSetAlpha)
     setting = true
@@ -92,7 +111,9 @@ local function reveal(part)
         return
     end
     kept[part] = nil
-    part:SetAlpha(was.alpha)
+    if was.alpha then
+        part:SetAlpha(was.alpha)
+    end
     if was.mouse then
         part:EnableMouse(true)
     end
@@ -113,6 +134,10 @@ local function concealWindow(frame)
     conceal(name and _G[name .. "Tab"])
     conceal(frame.editBox)
     conceal(frame.minFrame)
+    -- Down the window's right edge, unseen with it but still in the mouse's way.
+    passThrough(frame.ScrollBar)
+    passThrough(frame.ScrollToBottomButton)
+    passThrough(frame.ResizeButton)
     local buttons = frame.buttonFrame
     if buttons then
         conceal(buttons)

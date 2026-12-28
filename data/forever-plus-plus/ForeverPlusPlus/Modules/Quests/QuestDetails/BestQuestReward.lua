@@ -22,16 +22,10 @@ local module = ns.modules.QuestDetails:NewPart({
     -- same buttons by default and the stack count is bottom right, so the coin covers neither.
     corner = "BOTTOMLEFT",
 })
--- The Corner every mark on an icon has, with the row every mark has for a corner another takes:
--- Upgrade Arrows marks the same reward buttons, in the same corner by default, while it marks
--- quest rewards.
+-- The Corner every mark on an icon has. Upgrade Arrows marks the same reward buttons; in one
+-- corner the two line up.
 module:AddOptions({
-    ItemButtons.CornerOption({
-        description = L.BESTQUESTREWARD_CORNER_DESC, added = "1.6.0",
-        conflicts = ItemButtons.MarkCorner(module, {
-            key = "corner", marks = { gear = true }, place = "quests", since = "1.6.0",
-        }),
-    }),
+    ItemButtons.CornerOption({ description = L.BESTQUESTREWARD_CORNER_DESC, added = "1.6.0" }),
 })
 
 -- How far past the icon's corner the coin hangs (a negative padding pushes it out).

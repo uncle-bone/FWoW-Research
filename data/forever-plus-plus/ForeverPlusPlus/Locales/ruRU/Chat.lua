@@ -6,8 +6,9 @@ end
 
 -- ChatTools (its parts are ChatCopy, below, ChatHistory, and ChatArrowKeys)
 L.CHATTOOLS_TITLE = "Инструменты чата"
-L.CHATTOOLS_DESC = "Копировать чат или веб-адрес из него как текст, сохранять его последние строки между входами в игру и "
-    .. "пользоваться стрелками в поле ввода чата, не удерживая Alt."
+L.CHATTOOLS_DESC = "Копировать чат как текст, видеть подсказку ссылки под курсором, сохранять "
+    .. "последние строки между входами в игру и пользоваться стрелками в поле ввода чата, не "
+    .. "удерживая Alt."
 
 -- ChatCopy
 L.CHATCOPY_TITLE = "Копирование чата"
@@ -49,8 +50,8 @@ L.CHATSOUNDS_SOUND_DESC = "Проигрываемый звук. Строки, п
 
 -- ChatText
 L.CHATTEXT_TITLE = "Текст чата"
-L.CHATTEXT_DESC = "Менять то, что написано в строках чата: уровни игроков, короткие названия каналов, "
-    .. "подсказки ссылок, ссылки на задания, ваше имя цветом и игровой шум, который убирается."
+L.CHATTEXT_DESC = "Менять то, что написано в строках чата: уровни игроков, короткие названия "
+    .. "каналов, ссылки на задания и веб-адреса, ваше имя цветом и игровой шум, который убирается."
 
 -- ChatLevels
 L.CHATLEVELS_TITLE = "Уровни в чате"
@@ -112,9 +113,10 @@ L.CHATHISTORY_DESC = "Сохранять последние строки око�
     .. "их снова при входе. Шепот не сохраняется."
 L.CHATHISTORY_LINES = "Сохранять строк"
 L.CHATHISTORY_LINES_DESC = "Сколько последних строк каждого окна чата сохраняется."
-L.CHATHISTORY_DIVIDER = "-- Предыдущие сообщения --"
+L.CHATHISTORY_DIVIDER = "Предыдущие сообщения" -- Предыдущие сообщения --"
 L.CHATHISTORY_DIVIDER_OPTION = "Разделитель истории"
-L.CHATHISTORY_DIVIDER_DESC = "Показывать серую строку между восстановленным и новым чатом."
+L.CHATHISTORY_DIVIDER_DESC = "Показывать тонкую серую линию с подписью между восстановленным и "
+    .. "новым чатом."
 
 -- ChatArrowKeys
 L.CHATARROWKEYS_TITLE = "Стрелки в чате"
@@ -195,9 +197,6 @@ L.CHATBORDER_DESC = "Рисовать рамку вокруг каждого о�
     .. "окна."
 L.CHATBORDER_STYLE = "Рамка"
 L.CHATBORDER_STYLE_DESC = "Рамка вокруг окон чата из графики игры."
-L.CHATBORDER_STYLE_THIN = "Тонкая" -- the tooltip border
-L.CHATBORDER_STYLE_STONE = "Каменная" -- the dialog border
-L.CHATBORDER_STYLE_GOLD = "Золотая" -- the gold dialog border
 L.CHATBORDER_COLOR = "Цвет"
 L.CHATBORDER_COLOR_DESC = "Цвет рамки. «По умолчанию» оставляет графику такой, какой ее рисует игра."
 L.CHATBORDER_COLOR_DEFAULT = "По умолчанию"
@@ -245,7 +244,7 @@ L.MOVABLECOMBATLOGTAB_DESC = "Разрешить перетаскивать вк
 -- ChatTabResize (Chat Tabs)
 L.CHATTABS_TITLE = "Вкладки чата"
 L.CHATTABS_RESIZE = "Размер перетаскиванием вкладки"
-L.CHATTABS_HIDE = "Скрыть вкладки"
+L.CHATTABS_HIDE = "Затухание вкладок"
 L.CHATTABS_COMBATLOG = "Вкладка журнала боя"
 L.CHATTABS_COMBATLOG_DESC = "Позволяет перетаскивать вкладку журнала боя в любое место среди "
     .. "вкладок чата или скрывает ее. Сам журнал продолжает работать."
@@ -342,6 +341,7 @@ L.WHISPERWINDOW_DESC = "Держать шепот в отдельном окне
     .. "для ответа. Разговоры сохраняются для каждого персонажа."
 L.WHISPERWINDOW_WINDOW_TITLE = "Шепот"
 L.WHISPERWINDOW_SECTION_WINDOW = "Окно"
+L.WHISPERWINDOW_SECTION_TALK = "Разговоры"
 L.WHISPERWINDOW_SECTION_OPACITY = "Непрозрачность"
 L.WHISPERWINDOW_OPEN = "Открывать при шепоте"
 L.WHISPERWINDOW_OPEN_DESC = "Открывать окно, когда приходит шепот или когда вы шепчете кому-то из "
@@ -357,6 +357,15 @@ L.WHISPERWINDOW_BUTTON_HIDDEN = "Кнопки чата скрыты, поэто�
 L.WHISPERWINDOW_BUTTON_HIDDEN_DESC = "Кнопки Blizzard рядом с окном чата скрыты, скорее всего другой "
     .. "модификацией чата, а кнопка в чате стоит вместе с ними. Открывайте окно командой "
     .. "/fpp whispers или кнопкой «Показать» ниже."
+L.WHISPERWINDOW_ICONS = "Значки классов"
+L.WHISPERWINDOW_ICONS_DESC = "Показывать значок класса каждого игрока в списке и рядом с именем. "
+    .. "У друзей из Battle.net показывается значок Battle.net."
+L.WHISPERWINDOW_DAYS = "Разделители дней"
+L.WHISPERWINDOW_DAYS_DESC = "Показывать над первым личным сообщением каждого дня линию с "
+    .. "названием дня, например «Вчера»."
+L.WHISPERWINDOW_NAMES = "Имена над сообщениями"
+L.WHISPERWINDOW_NAMES_DESC = "Показывать имя и время отдельной строкой, один раз для сообщений, "
+    .. "идущих подряд. Если выключено, с них начинается каждое сообщение."
 L.WHISPERWINDOW_ALPHA = "На месте"
 L.WHISPERWINDOW_ALPHA_DESC = "Насколько плотное окно, пока вы стоите на месте, наводите на него "
     .. "курсор или пишете в нем. Чем меньше значение, тем лучше сквозь него видна игра."
@@ -379,10 +388,12 @@ L.WHISPERWINDOW_SUMMARY = { "%d разговор", "%d разговора", "%d 
 L.WHISPERWINDOW_SUMMARY_UNREAD = "%s, непрочитанных: %d" -- "3 conversations", unread whispers
 L.WHISPERWINDOW_PREVIEW_YOU = "Вы: %s" -- your last whisper, in the list
 L.WHISPERWINDOW_REPLY_HINT = "Шепнуть: %s" -- name
-L.WHISPERWINDOW_UNREAD = "Новых: %d" -- unread whispers in a conversation
 L.WHISPERWINDOW_NONE = "Разговор не выбран."
 L.WHISPERWINDOW_YOU = "Вы"
 L.WHISPERWINDOW_LINE = "%s %s: %s" -- time, who, the whisper
+L.WHISPERWINDOW_NAME_LINE = "%s  %s" -- over their whispers: who, time
+L.WHISPERWINDOW_TODAY = "Сегодня" -- a day over its whispers
+L.WHISPERWINDOW_YESTERDAY = "Вчера" -- the same
 L.WHISPERWINDOW_INFO_LINE = "%s %s" -- time, what happened
 L.WHISPERWINDOW_FULL_NAME = "%s %s" -- first name, surname
 L.WHISPERWINDOW_LEVEL = "Уровень %d"

@@ -67,6 +67,8 @@ Q.QuestSpots = function(id)
     return {
         { uiMapID = 1411, x = id / 100, y = 0.1, kind = "kill", objective = 1, source = "npc", id = 1, name = "Boar" },
         { uiMapID = 1411, x = id / 100, y = 0.2, kind = "kill", objective = 2, source = "npc", id = 2, name = "Wolf" },
+        id == 6 and { uiMapID = 1411, x = 0.06, y = 0.3, kind = "extra", extra = 1, name = "Horn", text = "Horn" }
+            or nil,
     }
 end
 Q.LogObjectives = function(id)
@@ -75,6 +77,14 @@ Q.LogObjectives = function(id)
         out[i] = { text = one.text, finished = one.finished }
     end
     return out
+end
+local hornDone
+Q.FinishedObjectives = function(id, entries)
+    local out = {}
+    for i, entry in pairs(entries) do
+        out[i] = entry.finished and true or nil
+    end
+    return out, id == 6 and hornDone and { true } or {}
 end
 
 local function quest(id)
@@ -157,6 +167,12 @@ eq(shown()[3], "0.05,0.1 [30] Quest 5 Boar: 1/9", "areas: shows the new one's")
 quests[5].ready = true
 eq(update(), true, "areas: a quest ready to hand in")
 eq(#pins, 2, "areas: has none")
+log = { quest(6) }
+update()
+eq(#pins, 3, "areas: what a quest has you do besides its objectives")
+hornDone = true
+eq(update(), true, "areas: done with the objective it's for")
+eq(#pins, 2, "areas: takes its dot away")
 log = { 1, 2 }
 update()
 

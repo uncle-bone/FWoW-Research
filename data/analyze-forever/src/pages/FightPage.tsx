@@ -4,7 +4,7 @@ import { fmtTime } from '../analysis/overview';
 import { getFight, getReport, type Async } from '../data';
 import type { FightData, Report } from '../types';
 import { NotSignedIn } from '../wcl/api';
-import { BackToFights } from '../components/BackToFights';
+import { ReportNav } from '../components/ReportNav';
 import { RefreshPulls } from '../components/RefreshPulls';
 import { LoadError } from '../components/LoadError';
 import { Overview } from '../components/Overview';
@@ -51,8 +51,8 @@ export function FightPage({ code, fightID, tab }: { code: string; fightID: numbe
     return (latest ?? state.value.report).fights.filter((f) => f.encounterID === enc);
   }, [state, latest]);
 
-  if (state.status === 'loading') return <><BackToFights code={code} /><Loading>{state.msg ?? 'Loading fight…'}</Loading></>;
-  if (state.status === 'error') return <><BackToFights code={code} /><LoadError message={state.error} signInTo={needLogin} /></>;
+  if (state.status === 'loading') return <><ReportNav code={code} fight={fightID} /><Loading>{state.msg ?? 'Loading fight…'}</Loading></>;
+  if (state.status === 'error') return <><ReportNav code={code} fight={fightID} /><LoadError message={state.error} signInTo={needLogin} /></>;
   const { report, data } = state.value;
   const f = data.fight;
   const idx = siblings.findIndex((s) => s.id === f.id);
@@ -62,7 +62,7 @@ export function FightPage({ code, fightID, tab }: { code: string; fightID: numbe
     <GameVersionContext.Provider value={version}>
     <div className="fight-page">
       <div className="fight-head">
-        <BackToFights code={code} />
+        <ReportNav code={code} fight={fightID} />
         <div className="fight-title">
           <h2>
             {f.name} <span className={`badge ${f.kill ? 'kill' : 'wipe'}`}>{f.kill ? 'Kill' : `Wipe ${f.bossPercentage?.toFixed(1) ?? ''}%`}</span>

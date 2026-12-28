@@ -1,5 +1,6 @@
--- Docs: what AGENTS.md says the docs hold, checked against the code, and the click hints' format.
--- A new Lib file with no row, or a hint written another way, shows here instead of in a review.
+-- Docs: what AGENTS.md says the docs hold, checked against the code, where README.md and the project
+-- description list each module, and the click hints' format. A new Lib file with no row, a module
+-- under the wrong tab, or a hint written another way, shows here instead of in a review.
 local T = ...
 local ns, eq = T.ns, T.eq
 
@@ -27,6 +28,58 @@ do
     eq(count > 50, true, "docs: the TOC's Lib files are found (" .. count .. ")")
     eq(table.concat(unlisted, ", "), "", "docs: every Lib file is in AGENTS.md's Lib tables")
     eq(table.concat(undescribed, ", "), "", "docs: every Lib file is in docs/architecture.md")
+end
+
+-- README.md's table and docs/description.md list every module under its Settings tab, in the order
+-- the tab lists them: Settings/Model.lua's ORDER, with each module's title and group as
+-- tests/data/Snapshot.txt records them (the snapshot spec keeps that file true).
+do
+    local titles, groups = {}, {}
+    for line in (T.Read("tests/data/Snapshot.txt") or ""):gmatch("[^\r\n]+") do
+        local name, title, group = line:match("^module (%S+) | (.-) | (%S+) | ")
+        if name and group ~= "nil" then
+            titles[name], groups[name] = title, group
+        end
+    end
+    local model = T.Read("ForeverPlusPlus/Settings/Model.lua") or ""
+    local lists = model:match("\nlocal ORDER = {\n(.-)\n}\n") or ""
+    local wanted, placed = {}, {}
+    for _, group in ipairs({ "interface", "units", "items", "map", "quests", "chat", "character", "system", "tools" }) do
+        wanted[#wanted + 1] = "[" .. ns.L["CATEGORY_" .. group:upper()] .. "]"
+        for name in (lists:match("%f[%w]" .. group .. " = {(.-)}") or ""):gmatch('"([%w_]+)"') do
+            wanted[#wanted + 1] = titles[name] or ("no module " .. name)
+            placed[name] = group
+        end
+    end
+    local misplaced = {}
+    for name, group in pairs(groups) do
+        if placed[name] ~= group then
+            misplaced[#misplaced + 1] = name
+        end
+    end
+    table.sort(misplaced)
+    eq(table.concat(misplaced, ", "), "", "docs: every module is in its tab's list in Model.ORDER")
+
+    local readme = {}
+    local rows = (T.Read("README.md") or ""):gsub("\r", ""):match("\n| Module | What it does |\n(.-)\n\n") or ""
+    for row in rows:gmatch("[^\n]+") do
+        local heading, title = row:match("^| %*%*(.-)%*%* | |$"), row:match("^| ([^|*]-) | ")
+        if heading or title then
+            readme[#readme + 1] = heading and "[" .. heading .. "]" or title
+        end
+    end
+    local described = {}
+    local text = (T.Read("docs/description.md") or ""):gsub("\r", "")
+    for line in (text:match("\n## Modules\n(.-)\n## ") or ""):gmatch("[^\n]+") do
+        local heading, title = line:match("^### (.+)$"), line:match("^%- %*%*(.-)%*%*:")
+        if heading or title then
+            described[#described + 1] = heading and "[" .. heading .. "]" or title
+        end
+    end
+    eq(table.concat(readme, ", "), table.concat(wanted, ", "),
+        "docs: README.md lists the modules under the Settings tabs, in their order")
+    eq(table.concat(described, ", "), table.concat(wanted, ", "),
+        "docs: docs/description.md lists the modules under the Settings tabs, in their order")
 end
 
 -- A click hint is written as Blizzard's instruction lines are (AGENTS.md, "Click hints"): in

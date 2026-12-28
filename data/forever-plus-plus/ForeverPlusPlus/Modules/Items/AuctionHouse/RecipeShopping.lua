@@ -702,14 +702,14 @@ local function startPurchase(entry)
     if not open or buyBlocked(entry) then
         return
     end
-    local check = freshCheck(entry.itemID)
-    local quantity = entry.need
+    local check, commodity = freshCheck(entry.itemID), isCommodity(entry.itemID)
+    local quantity = commodity and entry.need or 1 -- anything else is bought an auction at a time
     if check and check.available and check.available > 0 then
         quantity = min(quantity, check.available)
     end
     purchase = {
         itemID = entry.itemID, name = entry.name, icon = entry.icon, quality = entry.quality,
-        need = entry.need, quantity = quantity, commodity = isCommodity(entry.itemID), state = "waiting",
+        need = entry.need, quantity = quantity, commodity = commodity, state = "waiting",
     }
     parts.box:Show()
     requestPrice()
@@ -746,7 +746,8 @@ local function onPriceUnavailable()
         AuctionSearch.Queue({ owner = BUY_OWNER, itemID = p.itemID, done = function(_, answer)
             if purchase == p and answer then
                 keepCheck(p.itemID, answer)
-                if answer.available > 0 and answer.available < p.quantity then
+                -- Not once Get Price was clicked again: that quote is for the number shown.
+                if p.state == "failed" and answer.available > 0 and answer.available < p.quantity then
                     p.quantity = answer.available
                 end
                 queueRefresh()
@@ -809,7 +810,7 @@ function updateBox()
     box.item:SetTextColor(color.r, color.g, color.b)
 
     local notes, red = {}, false
-    if p.quantity < p.need and p.state ~= "failed" then
+    if p.commodity and p.quantity < p.need and p.state ~= "failed" then
         notes[#notes + 1] = format(L.RECIPESHOPPING_ONLY_LISTED, p.quantity, p.need)
     end
     local primary, enabled = L.RECIPESHOPPING_BUY_NOW, false

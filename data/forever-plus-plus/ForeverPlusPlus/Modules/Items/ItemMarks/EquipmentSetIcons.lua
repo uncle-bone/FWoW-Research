@@ -91,7 +91,7 @@ defaults.setIcon = ICON_CHOICES[1][1]
 -- which on the gray shield is Baganator's gold one.
 local COLORS = {
     { "art", L.EQUIPMENTSETICONS_COLOR_ART },
-    { "gold", L.EQUIPMENTSETICONS_COLOR_GOLD, 1, 0.82, 0 },
+    { "gold", L.EQUIPMENTSETICONS_COLOR_GOLD, unpack(ns.Colors.GOLD) },
     { "blue", L.EQUIPMENTSETICONS_COLOR_BLUE, 0.45, 0.65, 1 },
     { "green", L.EQUIPMENTSETICONS_COLOR_GREEN, 0.45, 1, 0.45 },
     { "red", L.EQUIPMENTSETICONS_COLOR_RED, 1, 0.4, 0.4 },
@@ -114,11 +114,10 @@ module:AddOptions(ns.Options({
         end,
     }),
     -- Its icon lands on gear, where Bind on Equip Marks' mark and the other gear marks go.
-    ItemButtons.MarkOptions(module, {
+    ItemButtons.MarkOptions({
         prefix = PREFIX,
         corner = { description = L.EQUIPMENTSETICONS_CORNER_DESC },
         size = { name = L.EQUIPMENTSETICONS_SIZE },
-        mark = { marks = { gear = true }, text = L.EQUIPMENTSETICONS_CONFLICT },
     }),
     ItemButtons.PlaceOption("bags", { description = L.EQUIPMENTSETICONS_BAGS_DESC }, PREFIX),
     ItemButtons.PlaceOption("bank", { description = L.EQUIPMENTSETICONS_BANK_DESC }, PREFIX),

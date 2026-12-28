@@ -45,11 +45,10 @@ local ATLAS = "poi-transmogrifier" -- the transmogrifier on the map (29x36), dra
 
 module:AddOptions(ns.Options({
     -- Its icon lands on gear, and on items Already Known marks too.
-    ItemButtons.MarkOptions(module, {
+    ItemButtons.MarkOptions({
         prefix = PREFIX,
         corner = { description = L.APPEARANCEICONS_CORNER_DESC },
         size = { name = L.APPEARANCEICONS_SIZE },
-        mark = { marks = { gear = true, known = true }, text = L.APPEARANCEICONS_CONFLICT },
     }),
     ItemButtons.PlaceOption("bags", { description = L.APPEARANCEICONS_BAGS_DESC }, PREFIX),
     ItemButtons.PlaceOption("bank", { description = L.APPEARANCEICONS_BANK_DESC }, PREFIX),

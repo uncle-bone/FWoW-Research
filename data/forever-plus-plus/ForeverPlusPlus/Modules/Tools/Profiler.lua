@@ -22,7 +22,7 @@ local Profiler = ns.Profiler
 
 local module = ns.NewModule("Profiler", L.PROFILER_DESC, { enabled = false })
 module.title = L.PROFILER_TITLE
-module.group = "developer"
+module.group = "tools"
 
 local ROW_HEIGHT = 22 -- a module's row
 local PART_HEIGHT = 18 -- a part's row under it
@@ -240,7 +240,7 @@ local function refreshSpikes()
         if spike then
             local who = whoOf(spike.key, spike.source)
             if spike.combat then
-                who = who .. "  |cff808080" .. L.PROFILER_SPIKE_COMBAT .. "|r"
+                who = who .. "  " .. ns.Colors.Gray(L.PROFILER_SPIKE_COMBAT)
             end
             line:SetText(format(L.PROFILER_SPIKE, ns.Text.Clock(spike.at), spike.ms, who))
         else
@@ -354,7 +354,7 @@ end
 ---@param frame table the empty page
 function module:BuildPage(frame)
     ui = { refreshList = refreshList }
-    ns.SettingsKit.AddPageTitle(frame, module.title)
+    ns.SettingsKit.AddPageTitle(frame, module.title, nil, module)
 
     ui.reset = ns.Frames.Button(frame, L.PROFILER_RESET, 96, function()
         Profiler.Reset()

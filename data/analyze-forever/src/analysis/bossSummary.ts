@@ -35,7 +35,7 @@ export function mechanicsAcrossPulls(report: Report, pulls: { fight: Fight; data
     const spellName = (id: number) => (report.abilities[id]?.name ?? '').replace(/\s*\(Rank \d+\)$/, '');
     const ownSpells = new Set(data.events.filter((e) => e.type === 'cast' && players.has(e.sourceID)).map((e) => `${e.sourceID}:${spellName(e.abilityID)}`));
     for (const e of data.events) {
-      if (e.type !== 'damage' || !players.has(e.targetID) || isFriendly(e.sourceID)) continue;
+      if (e.type !== 'damage' || e.missed || !players.has(e.targetID) || isFriendly(e.sourceID)) continue;
       if (e.sourceID < 0 && ownSpells.has(`${e.targetID}:${spellName(e.abilityID)}`)) continue;
       const name = report.abilities[e.abilityID]?.name ?? `Ability ${e.abilityID}`;
       if (e.abilityID <= 1 || /^(melee|auto attack)$/i.test(name)) continue;

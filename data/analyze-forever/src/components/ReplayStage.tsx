@@ -6,10 +6,12 @@ import type { Report } from '../types';
 import type { Callout } from '../analysis/callouts';
 import { AddPanel } from './AddPanel';
 import { Callouts } from './Callouts';
+import { GLOW, cooldownIcons, cooldownsAt, createGlow } from '../replay/cooldownArt';
 import { createReplayScene, type Bounds, type CameraCommand, type CameraSync, type StageFrame } from '../replay/scene';
 import { bossActorID, createPuckFace, markerStyle } from '../replay/markers';
 import { loadFloor, roomFor, stageFiles, type Floor } from '../replay/wowf';
 
+let flatGlow: HTMLCanvasElement | undefined;
 type FallbackPuck = ReturnType<typeof createPuckFace> & { radius: number };
 
 function drawFallback(canvas: HTMLCanvasElement, frame: StageFrame, replay: ReplayData, report: Report, pucks: Map<number,FallbackPuck>, floor: Floor | null) {
@@ -65,6 +67,8 @@ function drawFallback(canvas: HTMLCanvasElement, frame: StageFrame, replay: Repl
     ctx.arc(x,y,Math.max(11,2.1*scale),0,Math.PI*2);
     ctx.stroke();
   }
+  const cooldowns = frame.cooldowns && cooldownsAt(frame.cooldowns.all,time,frame.cooldowns.rise);
+  const badges = frame.cooldowns && new Map(cooldownIcons(frame.cooldowns.all,report).map(({id,badge}) => [id,badge.canvas]));
   for (const [id,puck] of pucks) {
     const sample = positionAt(replay.data.tracks[id],time);
     const actor = report.actors[id];
@@ -78,7 +82,20 @@ function drawFallback(canvas: HTMLCanvasElement, frame: StageFrame, replay: Repl
       ctx.font = '15px system-ui';
       ctx.fillText('×',x-4,y+4);
     } else {
+      const active = cooldowns?.get(id)?.active ?? [], glow = radius*GLOW, badge = radius*1.1;
+      if (active.length) ctx.drawImage(flatGlow ??= createGlow(),x-glow,y-glow,glow*2,glow*2);
       ctx.drawImage(puck.canvas,x-radius,y-radius,radius*2,radius*2);
+      active.forEach((spell,i) => {
+        const icon = badges?.get(spell);
+        if (icon) ctx.drawImage(icon,x+radius*.3+i*badge*.85,y-radius*1.35,badge,badge);
+      });
+    }
+    for (const {abilityID,age} of cooldowns?.get(id)?.floating ?? []) {
+      const icon = badges?.get(abilityID), side = radius*1.7, alpha = ctx.globalAlpha;
+      if (!icon) continue;
+      ctx.globalAlpha = Math.min(1,(1-age)*2.5);
+      ctx.drawImage(icon,x-side/2,y-radius*(1.5+2*age)-side,side,side);
+      ctx.globalAlpha = alpha;
     }
     if (frame.names || frame.mechanic?.targetID === id || actor.type === 'NPC') {
       ctx.fillStyle = '#f0eff2';

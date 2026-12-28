@@ -10,7 +10,9 @@ The groups, the merges, and the page's tabs and lists are built (`Lib/SettingsKi
 when a module should sit somewhere else. The merges are real: each new module below is one module in code and in
 saved settings, and today's modules are its parts.
 
-A new account and a blank profile use All Modules Off. The default columns below describe the Recommended preset and its prepared part settings. A part can be prepared while the module is off. See `tests/data/Snapshot.txt` for the current registered defaults.
+A new account and a blank profile use All Modules Off. The default and option columns below are the registered
+defaults, as `tests/data/Snapshot.txt` records them ("on, 1 of 5" is the module on with one of its five parts
+on). A part can be on while its module is off: it's what turning the module on starts with.
 
 ## The four levels
 
@@ -18,14 +20,13 @@ A new account and a blank profile use All Modules Off. The default columns below
 | --- | --- | --- |
 | Group | A tab across the top | 9 |
 | Module | A row in the left list, with a checkbox and "on / total" for its parts | 62 |
-| Part | A checkbox under its module and in the band heading | 131 of today's modules, plus the parts some already have |
-| Option | A row under its part, under the part's section headers | as today |
+| Part | A checkbox under its module and in the band heading | 187 |
+| Option | A row under its part, under the part's section headers | 1164 |
 
-- A module with one source below is today's module, unchanged.
-- A module with several is a new name over today's modules, each of which becomes one of its parts
-  and is still turned on and off by itself.
-- A part that already has parts of its own (Chat Tabs, Quest Names) lists them as parts of the new
-  module beside the others, so the list never goes three levels deep. Those are marked "opens out".
+- A module listed as "itself" has no parts, or, with a part named after it, a use of its own beside that part.
+- A module in bold has several parts, each turned on and off by itself. Most of them were modules of
+  their own up to 1.10.0.
+- A part never has parts of its own, so the list never goes three levels deep.
 
 ## How it was sorted
 
@@ -33,7 +34,7 @@ A new account and a blank profile use All Modules Off. The default columns below
    its tab without knowing our module names.
 2. A family of small modules about one thing becomes one module with parts (the seven nameplate
    modules, the six item marks).
-3. Something automatic goes where it acts: Auto Repair at Vendors, Auto Quest at Quest Givers. Only
+3. Something automatic goes where it acts: Auto Repair at Vendors, Auto Quest at Talking to NPCs. Only
    helpers with no place on screen are left together, under System.
 4. Nine tabs, and no list longer than nine modules, so nothing needs a scroll bar.
 
@@ -45,153 +46,154 @@ did.
 
 ## Interface
 
-Bars, windows, and what's on screen. 9 modules.
+Bars, windows, and what's on screen. 8 modules.
 
-| Module | Parts (today's modules) | On by default | Options | Preview |
+| Module | Parts | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| **Action Bars** | Action Bar Colors, Keybind Text, Spell Ranks, Cooldown Numbers | 1 of 4 | 16 | actionbar |
-| **XP and Reputation Bars** | XP Bar Text, Reputation Bar Text | 2 of 2 | 20 | statusbar |
-| **Hide and Fade** | Hide Bag and Menu Bars, Hide Stance Bar, Fade Action Bars, Hide Unit Frames, Hide Damage Meter, Hide Swing Timer, Hide Zone Text, Hide Error Messages, Hide Beta Feedback, Layout Visibility | 0 of 10 | 48 | none |
-| **Edit Mode** | Dim Edit Mode Boxes, Shared Edit Mode Layout, Movable Framerate | 0 of 3 | 7 | frame (Movable Framerate) |
-| **Windows** | Movable Windows, AddOns List, Local Time in Calendar, Macro Icon Search | 3 of 4 | 14 | none |
-| Buff Timers | itself | on | 5 | buffs |
+| **Action Bars** | Spell Ranks, Action Bar Colors, Keybind Text, Hide Macro Names, Cooldown Numbers | on, 1 of 5 | 15 | actionbar |
+| **XP and Reputation Bars** | XP Bar Text, Reputation Bar Text, Solid Bars, Watch Faction You Gain With | on, 2 of 4 | 21 | statusbar |
+| **Hide and Fade** | Hide Bag and Menu Bars, Hide Stance Bar, Fade Action Bars, Hide Unit Frames, Hide Damage Meter, Hide Swing Timer, Hide Zone Text, Hide Error Messages, Hide Beta Feedback, Layout Visibility | on, 0 of 10 | 50 | screen, unitframes |
+| **Edit Mode** | Dim Edit Mode Boxes, Shared Edit Mode Layout, Movable Framerate | on, 0 of 3 | 7 | screen, frame |
+| **Windows** | Movable Windows, AddOns List, Local Time in Calendar, Macro Icon Search, Friends and Who List Colors | on, 4 of 5 | 15 | none |
+| **Buffs and Debuffs** | Buff Timers, Sort Buffs, Hide Tracking Buffs | on, 1 of 3 | 4 | buffs |
 | Combat Alert | itself | off | 9 | frame |
-| Currency Bar | itself | off | 15 | frame |
-| Text Style | itself | off | 3 | frame |
+| Currency Bar | itself | off | 16 | frame |
 
 ## Units
 
-Unit frames, nameplates, tooltips, and rares. 6 modules.
+Unit frames, nameplates, tooltips, target markers, and rares. 5 modules.
 
-| Module | Parts (today's modules) | On by default | Options | Preview |
+| Module | Parts | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| **Unit Frames** | Class Colors, Druid Mana Bar, Party Frame Text, Portrait Dragons, Taller Health Bar, Click Cast Exceptions | 2 of 6 | 30 | unitframes |
-| **Nameplates** | Player Nameplates, NPC Nameplates, Quest Nameplates, Nameplate Colors, Nameplate Combo Points, Nameplate Highlight, Dungeon Nameplates | 4 of 7 | 69 | nameplate |
-| Tooltips | itself, including Targeted By | on | 47 | unittooltip |
-| Damage Estimates (new in 2.0.0) | itself, with its part Learn observed damage | off | 1 | |
-| Target Markers | itself | off | 4 | frame |
-| Rare Alert (new in 2.0.0) | itself | off | 9 | frame |
+| **Unit Frames** | Class Colors, Druid Mana Bar, Party Frame Text, Portrait Dragons, Taller Health Bar, Click Cast Exceptions | on, 2 of 6 | 28 | unitframes |
+| **Nameplates** | Player Nameplates, NPC Nameplates, Quest Nameplates, Nameplate Colors, Nameplate Combo Points, Nameplate Highlight, Dungeon Nameplates | on, 4 of 7 | 82 | nameplate |
+| **Tooltips** | Unit Tooltips, Health Bar, Quest Objectives, Icons and Quality Border, Position and Size, Hide Tooltips, Damage Estimates (new in 2.0.0) | on, 6 of 7 | 52 | unittooltip |
+| **Target Markers** | Marker Ring, Focus and Mark | off, 1 of 2 | 6 | frame |
+| Rare Alert | itself | off | 9 | frame |
 
 ## Items
 
-Bags, loot, vendors, the auction house, and the mailbox. 7 modules.
+Bags, loot, vendors, the auction house, and mail. 8 modules.
 
-| Module | Parts (today's modules) | On by default | Options | Preview |
+| Module | Parts | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| **Item Marks** | Already Known, Appearance Icons, Item Levels, Disenchant Icons, Upgrade Arrows (with its stat weights page), Unusable Items Tint | 3 of 6 | 74 | bag |
-| Item Tooltips | itself, with 10 of its parts: Sell Price, Repair Cost, Item Count, Disenchant, Pair Short Lines, Color Stats, Short Stat Text, New in Forever, Quests, Compare Crafted Gear. Auction Prices leaves for Auction House | on | fewer than today's 24 | itemtooltip |
-| **Bags** | Bag Slot Counter, Auto Open Containers, Easy Delete, Delete Junk for Loot, Auto Weapon Buff, Comprehend Scrolls, Bank Snapshot, Auction Value | 2 of 8 | 23 | frame (Bag Slot Counter) |
-| **Loot** | Loot Log, Loot Rolls, Fast Loot, Auto Roll (new in 2.0.0) | 1 of 4 | 44 | frame |
-| **Vendors** | Auto Repair, Auto Sell Junk, Auto Restock, Quick Sell, Bulk Buy, Wide Vendor Window | 2 of 5 | 14 | none |
-| **Auction House** | Auction Prices (split out of Item Tooltips), Auction Totals, Quick Post, Recipe Shopping, Waylaid Crates (opens out: Bundle Costs, Auction House Category) | 3 of 5 | 7 and Auction Prices' | itemtooltip |
-| **Mail** | new in 2.0.0: Express Clicks, Recipients, Select Mail, Mail Summary | off, 0 of 4 | 2 | window (Select Mail) |
+| **Item Marks** | Already Known, Unusable Items Tint, Appearance Icons, Upgrade Arrows (with its stat weights page), Disenchant Icons, Item Levels, Bind on Equip Marks (new in 2.0.0), Equipment Set Icons (new in 2.0.0) | on, 3 of 8 | 93 | bag |
+| **Item Tooltips** | Sell Price, Repair Cost, Item Count, Disenchant, Pair Short Lines, Color Stats, Short Stat Text, New in Forever, Quests, Compare Crafted Gear | on, 6 of 10 | 18 | itemtooltip |
+| **Item Popups** | Easy Delete, Auto Confirm Enchants, Auto Confirm Equipping, Auto Confirm Looting, Auto Confirm Rolls (the last two new in 2.0.0) | on, 0 of 5 | 5 | none |
+| **Bags** | Bag Slot Counter, Auto Open Containers, Pick Locks on Right Click, Auto Weapon Buff, Comprehend Scrolls, Quick Disenchant, Auction Value, and Bank Snapshot (the last three new in 2.0.0) | on, 2 of 8 | 18 | frame |
+| **Loot** | Loot Log, Loot Rolls, Fast Loot, Delete Junk for Loot, Auto Roll (new in 2.0.0) | on, 1 of 5 | 52 | frame |
+| **Vendors** | Auto Repair, Auto Sell Junk, Auto Restock, Quick Sell, Dim Items at Vendors, Bulk Buy, Wide Vendor Window | on, 2 of 7 | 16 | frame |
+| **Auction House** | Auction Prices, Auction Totals, Quick Post, Recipe Shopping, Waylaid Crate Costs, Waylaid Crates Category | on, 4 of 6 | 21 | itemtooltip, frame |
+| **Mail** | new in 2.0.0: Express Clicks, Recipients, Select Mail, Bank Alt, Mail Summary | off, 0 of 5 | 3 | window, frame |
 
 ## Map
 
 World map, minimap, and getting around. 9 modules.
 
-| Module | Parts (today's modules) | On by default | Options | Preview |
+| Module | Parts | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| **World Map** | World Map (opens out: Coordinates, Game Icons, Zone Info, Unexplored Areas, Points of Interest), Hide Filter Reset | 2 of 2 | 82 | none |
-| **Minimap** | Square Minimap, Hide Minimap Buttons | 0 of 2 | 9 | none |
-| Townsfolk | itself | off | 18 | none |
-| Quest Pins | itself, with Quest Objective Areas (new in 2.0.0) | off, 0 of 1 | 51 | none |
-| Gathering Map | itself, with its page | on | 30 | none |
-| Waypoints | itself | on | 17 | frame |
-| Compass Bar | itself | off | 34 | frame |
-| Flight Timer | itself | on | 14 | frame |
-| **Mounts** | Auto Dismount, Mount Speed Gear | 1 of 2 | 10 | none |
+| **World Map** | Points of Interest, Zone Info, Unexplored Areas, Coordinates, Game Icons, Hide Filter Reset | on, 5 of 6 | 84 | worldmap |
+| **Quest Pins** | Available Quest Pins, Turn-In Pins, Quest Objective Areas (new in 2.0.0), NPC Tooltip Lines | off, 3 of 4 | 52 | worldmap |
+| Gathering Map | itself, with its page | on | 31 | worldmap |
+| Townsfolk | itself | off | 18 | worldmap |
+| **Minimap** | Square Minimap, Hide Minimap Buttons | on, 0 of 2 | 9 | minimap |
+| Waypoints | itself | on | 18 | frame |
+| Compass Bar | itself | off | 35 | frame |
+| Flight Timer | itself | on | 15 | frame |
+| **Mounts** | Auto Dismount, Mount Speed Gear | on, 1 of 2 | 10 | none |
 
 ## Quests
 
 The tracker, the log, and quest givers. 4 modules.
 
-| Module | Parts (today's modules) | On by default | Options | Preview |
+| Module | Parts | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| Quest Tracker | itself | on | 41 | questtracker |
-| **Quest Details** | Quest Names (opens out: Forever Quest Icons, Quest Levels, Gray Quest Icons), Best Quest Reward, Quest Reputation, Quest Item Sparkles | 2 of 4 | 14 | questtracker |
+| Quest Tracker | itself, with its part: Zone Headers | on, 0 of 1 | 40 | questtracker |
+| **Quest Details** | Forever Quest Icons, Quest Levels, Best Quest Reward, Quest Reputation, Quest Item Sparkles | on, 3 of 5 | 14 | questtracker, window, frame |
 | Quest Item Button | itself | off | 10 | frame |
-| **Quest Givers** | Auto Quest, Auto Gossip | 0 of 2 | 14 | none |
+| **Talking to NPCs** | Auto Quest, Auto Gossip, Gray Quest Icons | on, 0 of 3 | 15 | window |
 
 ## Chat
 
 Chat windows, messages, and invites. 6 modules.
 
-| Module | Parts (today's modules) | On by default | Options | Preview |
+| Module | Parts | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| **Chat Window** | Chat Tabs (opens out: Resizable Tabs, Hide Tabs, Combat Log Tab), Chat Buttons (opens out: Chat Buttons on Every Tab, Hide Chat Buttons, Social Button), Chat Edit Box (opens out: Edit Box on Top, Undimmed Edit Box), Chat Border, Chat Font, Keep Chat Visible, Chat Toggle | 4 of 7 | 14 | chat |
-| **Chat Tools** | Chat Copy, Chat History, Chat Arrow Keys, Web Links | 3 of 4 | 3 | chat |
-| **Chat Text** | Chat Levels, Short Channel Names, Chat Link Tooltips, Quest Links, Chat Filters, Mentions | 2 of 6 | 16 | chat |
+| **Chat Window** | Chat Font, Chat Border, Keep Chat Visible, Drag Tab to Resize, Fade Tabs, Combat Log Tab, Chat Buttons on Every Tab, Fade Chat Buttons, Social Button, Edit Box on Top, Undimmed Edit Box, Chat Toggle | on, 5 of 12 | 17 | chat |
+| **Chat Tools** | Chat Copy, Chat History, Chat Arrow Keys, Chat Link Tooltips | on, 4 of 4 | 4 | chat |
+| **Chat Text** | Chat Levels, Short Channel Names, Quest Links, Web Links (new in 2.0.0), Mentions (new in 2.0.0), Chat Filters | on, 1 of 6 | 15 | chat |
 | Chat Sounds | itself | off | 10 | none |
-| Whisper Window | itself | off | 6 | chat |
-| **Invites** | Party Invites (with its part Decline Other Invites), Whisper Invite, Auto Decline | 0 of 3 | 12 | none |
+| Whisper Window | itself | off | 9 | frame |
+| **Invites** | Party Invites, Whisper Invite, Auto Decline | on, 0 of 3 | 13 | none |
 
 ## Character
 
 Your gear, spells, and professions. 9 modules.
 
-| Module | Parts (today's modules) | On by default | Options | Preview |
+| Module | Parts | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| Character Window | itself, with its part: Hit Cap | on | 11 | none |
-| **Gear Warnings** | Durability Warning, Low Ammo Warning, Low Reagents Warning | 1 of 3 | 19 | frame |
-| Smart Macros | Smart Buff (including Key Only and Buff on Mouseover), Health and Mana, Focus and Mark | off | 35 | frame |
-| Talent Planner | itself | on | 3 | none |
-| **Trainers** | Trainer Spells, Train All | 0 of 2 | 4 | none |
-| Professions | itself, with its parts: Recipe Colors, Skill-Ups Left, Skill Bar, Crafting Costs, Unlearned Recipes | on | 25 | none |
-| **Gathering** | Keep Tracking On (including Pause in Battlegrounds), Gathering Skill Tooltips | 2 of 2 | 16 | itemtooltip |
-| Fishing | itself, with its parts: Double-Click Cast, Fishing Mode Key | off | 12 | frame |
-| **Enchanting** | Quick Disenchant, Auto Confirm | 0 of 2 | 5 | none |
+| Character Window | itself, with its part: Hit Cap | on, 0 of 1 | 10 | window |
+| **Gear Warnings** | Durability Warning, Low Ammo Warning, Low Reagents Warning | on, 1 of 3 | 19 | frame |
+| Smart Buff | itself, including Key Only and Buff on Mouseover | off | 35 | frame |
+| Health and Mana Macros | itself | off | 6 | none |
+| **Talents** | Talent Planner, Talent Gear Sets | on, 1 of 2 | 6 | none |
+| **Trainers** | Trainer Spells, Train All | on, 0 of 2 | 4 | frame |
+| **Professions** | Recipe Colors, Skill-Ups Left, Skill Bar, Crafting Costs, Recipe List, Unlearned Recipes | on, 6 of 6 | 30 | none |
+| **Gathering** | Keep Tracking On, Gathering Skill Tooltips | on, 2 of 2 | 16 | itemtooltip |
+| **Fishing** | Double-Click Cast, Fishing Mode | off, 2 of 2 | 12 | frame |
 
 ## System
 
-Forever++ itself, the game client, and the other addons beside it. 8 modules.
+Forever++ itself, the game client, and other addons. 7 modules.
 
-| Module | Parts (today's modules) | On by default | Options | Preview |
+| Module | Parts | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| Minimap Button | itself | on | 10 | frame |
-| Slash Commands | itself | on | 4 | none |
-| Error Catcher | itself | on | 2 | none |
-| Controller Mode | itself, with its page | off | 0 | none |
+| Minimap Button | itself | on | 13 | frame |
+| Text Style | itself (new in 2.0.0) | off | 4 | frame |
+| Command Shortcuts | itself | on | 4 | none |
 | Auto Screenshot | itself | off | 15 | none |
-| **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Talent Gear Sets, Follow Sound Device, Mute Creature Sounds | 2 of 7 | 18 | none |
-| **Use Installed Addons** | Bag Addons, DungeonJournal, Forever Leveling BiS, OpenMap (World Map's Icons Across OpenMap's Map up to 1.10.0), Polestar, QuestieDB, Total RP 3 (all new in 2.0.0) | on, 5 of 7 | 12 | none |
-| **Provide Addon APIs** | Auctionator, Pawn, TomTom (all new in 2.0.0) | off, 0 of 3 | 0 | none |
+| **Small Helpers** | Auto Stow, Auto Release, Skip Cinematics, Auto Summon Companion, Follow Sound Device, Mute Creature Sounds | on, 2 of 6 | 15 | none |
+| **Use Installed Addons** | Bag Addons, DungeonJournal, Forever Leveling BiS, OpenMap, Polestar, Polestar Quest Names, QuestieDB, Total RP 3 (all new in 2.0.0) | on, 6 of 8 | 12 | none |
+| **Stand In for Missing Addons** | Auctionator, Pawn, TomTom (all new in 2.0.0) | off, 0 of 3 | 0 | none |
 
-## Developer
+## Tools
 
-Tools for finding what's wrong. 4 modules.
+Controller Mode, and the tools for finding what's wrong. 6 modules, listed after every other group's tool page (see Pages that aren't modules). It was called Developer until 2026-12-27, with the pages on a Tools tab of their own after it. Controller Mode and Error Catcher came from System the same day.
 
-| Module | Parts (today's modules) | On by default | Options | Preview |
+| Module | Parts | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
+| Controller Mode | itself, with its page | off | 0 | none |
+| Error Catcher | itself | on | 3 | frame |
 | Console Variables | itself, with its page | off | 1 | none |
 | CPU Profiler | itself, with its page | off | 0 | none |
-| Taint Watcher | itself | off | 0 | none |
+| Taint Watcher | itself | off | 2 | none |
 | Debug | itself, with its page, which keeps the buttons for Self Test, Gear Probe, Memory Test, and Screenshots | off | 0 | none |
 
 ## Pages that aren't modules
 
 - **Profiles, Changelog, About** stay pages of their own under Forever++ in Blizzard's list.
 - **A module's tool page** (Upgrade Arrows' Stat Weights, Gathering Map, Controller Mode, Console
-  Variables, CPU Profiler, Debug) is on the Tools tab after the nine groups' (not a group of its
-  own: no module's `group` is Tools), and no longer needs a sidebar entry that comes and goes with
-  the module's switch. A Developer group page is listed there only while its module is on, so the
-  Developer tab is where those modules are turned on; the others are always listed, each with its
-  module's (or part's) checkbox a second time.
+  Variables, CPU Profiler, Debug) is on the Tools tab, and no longer needs a sidebar entry that
+  comes and goes with the module's switch. The first two are other groups' modules', so the tab
+  lists their pages before its own modules, each with its module's (or part's) checkbox a second
+  time. Everything on the tab is always listed, so a tool is turned on where it's used.
 
 ## The count
 
-| Group | Modules | Of them new names | Today's modules inside |
-| --- | --- | --- | --- |
-| Interface | 9 | 5 | 26 |
-| Units | 6 | 4 | 14 |
-| Items | 7 | 6 | 24 |
-| Map | 9 | 3 | 12 |
-| Quests | 4 | 2 | 8 |
-| Chat | 6 | 4 | 20 |
-| Character | 9 | 4 | 13 |
-| System | 8 | 1 | 10 |
-| Developer | 4 | 0 | 4 |
-| **All** | **62** | **29** | **131**, and the four Debug tools make 135 |
+| Group | Modules | Parts |
+| --- | --- | --- |
+| Interface | 8 | 30 |
+| Units | 5 | 22 |
+| Items | 8 | 52 |
+| Map | 9 | 14 |
+| Quests | 4 | 9 |
+| Chat | 6 | 25 |
+| Character | 9 | 18 |
+| System | 7 | 17 |
+| Tools | 6 | 0 |
+| **All** | **62** | **187** |
+
+The Debug page's four tools (Self Test, Gear Probe, Memory Test, Screenshots) are modules with no toggle, not counted.
 
 ## What changed from the artifact's map
 
@@ -205,8 +207,29 @@ Tools for finding what's wrong. 4 modules.
   would have been 15 checkboxes, the longest list; it's 12 now, all about the window's frame.
 - **Auction Prices** leaves Item Tooltips for Auction House. It reads the auction house and owns
   the price data `Lib/Prices.lua` serves, and the tooltip line is only one thing it does.
-- Everything else is where the artifact has it. Every module on main has one home, and no home
-  names a module that isn't there.
+
+## The placement review (2026-12-27)
+
+Every module and part was checked again before 2.0, and Cameron approved these. Settings move with
+each (layout 55 in `Lib/Store.lua`'s numbering), from 1.10.0 and from 2.0.0's test builds.
+
+- **To another module:** Delete Junk for Loot to Loot; Easy Delete and the two Auto Confirm parts to Item
+  Popups; Chat Link Tooltips to Chat Tools; Gray Quest Icons to Talking to NPCs; Friends and Who List
+  Colors, once two options of Class Colors, to Windows; Focus and Mark to Target Markers; Quick Disenchant
+  to Bags; Damage Estimates to Tooltips; Talent Gear Sets to Talents, with Talent Planner.
+- **Two modules from one:** Smart Macros is Smart Buff and Health and Mana Macros.
+- **To another tab:** Text Style, from Interface to System.
+- **Options that are parts now:** Hide Macro Names, Zone Headers, Sort Buffs and Hide Tracking Buffs, Solid
+  Bars and Watch Faction You Gain With, Recipe List, Pick Locks on Right Click, Tooltips' seven, and Quest
+  Pins' four.
+- **Names:** Quest Givers is Talking to NPCs, Provide Addon APIs is Stand In for Missing Addons, Bundle Costs is
+  Waylaid Crate Costs, Auction House Category is Waylaid Crates Category, Resizable Tabs is Drag Tab to
+  Resize, and Hide Tabs is Fade Tabs.
+- **Order:** the four modules that put icons on the world map are together at the top of the Map list.
+- Switch NPC Names' key is on NPC Nameplates' page, beside Switch Friendly NPC Nameplates'.
+
+Everything else is where it was. Every module on main has one home, and no home names a module that
+isn't there.
 
 ## Decided
 
@@ -216,4 +239,4 @@ Tools for finding what's wrong. 4 modules.
 | Hide Unit Frames | In Hide and Fade, with Layout Visibility, which drives it. |
 | Small Helpers | Keeps the name and Auto Summon Companion, a pet being no way of getting around. |
 | Gathering in two tabs | Left: Gathering Map is a map, the rest are about the character's professions. |
-| Buff Timers | Interface. |
+| Buff Timers | Interface, as a part of Buffs and Debuffs beside Sort Buffs and Hide Tracking Buffs. |

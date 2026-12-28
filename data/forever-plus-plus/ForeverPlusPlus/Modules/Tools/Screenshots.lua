@@ -42,6 +42,11 @@ local function shown(frame)
     return frame and frame:IsVisible() and true or false
 end
 
+-- The Settings page, in Blizzard's panel or in our own window.
+local function settingsShown()
+    return shown(SettingsPanel) or ns.SettingsUI.windowShown()
+end
+
 local function bagsShown()
     if shown(ContainerFrameCombinedBags) then
         return true
@@ -146,7 +151,7 @@ local SETTINGS_SCENE = {
             return L.SCREENSHOTS_NO_WINDOW
         end
     end,
-    isShown = function() return shown(SettingsPanel) end,
+    isShown = settingsShown,
 }
 
 -- Every scene in gallery order: Blizzard's windows, each module's own, then Settings.
@@ -377,7 +382,7 @@ end
 -- Settings is open when the run starts from the Debug module's button; the player closes it
 -- (closing it from our code would taint it), then the scenes start.
 local function waitForSettings()
-    if not shown(SettingsPanel) then
+    if not settingsShown() then
         waited = 0
         timer:Start(GAP, nextScene)
     elseif waited >= OPEN_TIMEOUT then
@@ -445,7 +450,7 @@ function module.Run(rest)
         return
     end
     ns.Print(format(L.SCREENSHOTS_START, #scenes))
-    if shown(SettingsPanel) then
+    if settingsShown() then
         ns.Print(L.SCREENSHOTS_CLOSE_SETTINGS)
     end
     waitForSettings()

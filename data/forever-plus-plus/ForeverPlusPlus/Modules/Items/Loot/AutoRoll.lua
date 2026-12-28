@@ -1,8 +1,8 @@
 -- Loot's Auto Roll: rolls on group loot by itself where the player set a rule: Greed or Pass on
 -- gear the character can't use, and Greed on green items that bind when equipped, and says in chat
 -- what it rolled. It never rolls Need, and never on an item that binds when picked up: the game
--- asks the player to confirm that roll (CONFIRM_LOOT_ROLL, which only Blizzard's popup answers,
--- with ConfirmLootRoll). AutoRollRules.lua has the rules; this file reads the roll and the item,
+-- asks the player to confirm that roll (CONFIRM_LOOT_ROLL, answered by Blizzard's popup or Item
+-- Popups' Auto Confirm Rolls). AutoRollRules.lua has the rules; this file reads the roll and the item,
 -- and rolls.
 --
 -- From the `forever` branch of Gethe/wow-ui-source (2026-12-06): START_LOOT_ROLL (rollID, rollTime)

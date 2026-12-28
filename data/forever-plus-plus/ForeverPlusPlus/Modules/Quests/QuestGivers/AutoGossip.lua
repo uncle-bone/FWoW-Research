@@ -1,4 +1,4 @@
--- Quest Givers' Auto Gossip: when an NPC's gossip has exactly one option (or one service beside plain chat) and
+-- Talking to NPCs' Auto Gossip: when an NPC's gossip has exactly one option (or one service beside plain chat) and
 -- no quests, pick it, so a banker, vendor, trainer, flight master and the rest open straight
 -- away. Each kind of NPC has its own checkbox. Hold the Skip Key (Shift by default) while talking
 -- to the NPC to skip it.
@@ -10,7 +10,7 @@ local GetTime = GetTime
 
 local L = ns.L
 
--- A part of Quest Givers; a module of its own (AutoGossip) up to 1.10.0.
+-- A part of Talking to NPCs; a module of its own (AutoGossip) up to 1.10.0.
 local module = ns.modules.QuestGivers:NewPart({
     key = "autoGossip", name = L.AUTOGOSSIP_TITLE, description = L.AUTOGOSSIP_DESC,
     section = L.AUTOGOSSIP_TITLE,

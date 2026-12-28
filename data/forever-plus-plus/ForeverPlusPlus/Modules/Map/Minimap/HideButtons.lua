@@ -71,14 +71,16 @@ local RESCAN = 1 -- seconds between looks for new buttons
 local EDGE = 2
 
 -- Blizzard's own frames in the minimap (Blizzard_Minimap's Minimap.xml, wow-ui-source's forever
--- branch): never taken for an addon's button.
+-- branch): never taken for an addon's button. Its event button is there only while there's an
+-- event to see, so like the mail icon it stays.
 local function blizzardChildren()
-    local minimap = _G.Minimap
+    local minimap, backdrop = _G.Minimap, _G.MinimapBackdrop
     return {
         [minimap.ZoomHitArea or false] = true,
         [minimap.ZoomIn or false] = true,
         [minimap.ZoomOut or false] = true,
-        [_G.MinimapBackdrop or false] = true,
+        [backdrop or false] = true,
+        [backdrop and backdrop.ExternalEventURLButton or false] = true,
         [_G.ExpansionLandingPageMinimapButton or false] = true,
     }
 end

@@ -552,7 +552,7 @@ local function matchLevelFont(label, levelFrame, scale, outline, sample)
         if color then
             text:SetTextColor(color:GetRGB())
         else
-            text:SetTextColor(1, 0.82, 0)
+            text:SetTextColor(unpack(ns.Colors.GOLD))
         end
     end
     return label.levelSize or size

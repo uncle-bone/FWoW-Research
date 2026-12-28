@@ -31,7 +31,18 @@ Elixir of Greater Strength|Elixir of Fire Power|Elixir of Holy Power|Elixir of L
 Elixir of Defense|Elixir of Greater Defense|Lesser Mageblood Elixir|Greater Mageblood Elixir|Cleric's Elixir|Lesser Cleric's Elixir
 Weak Troll's Blood Elixir|Strong Troll's Blood Elixir|Mighty Troll's Blood Elixir|Major Troll's Blood Elixir
 Weak Troll's Blood Potion|Strong Troll's Blood Potion|Mighty Troll's Blood Potion|Major Troll's Blood Potion
-Scroll of Strength|Scroll of Agility|Scroll of Intellect|Scroll of Spirit|Scroll of Stamina|Scroll of Protection""".replace('\n', '|').split('|')
+Scroll of Strength|Scroll of Agility|Scroll of Intellect|Scroll of Spirit|Scroll of Stamina|Scroll of Protection
+Elixir of Minor Strength|Minor Rejuvenation Potion|Elixir of Minor Fortitude|Elixir of Wisdom|Lesser Troll's Blood Elixir|Minor Discolored Healing Potion
+Elixir of Minor Defense|Elixir of Giant Growth|Oil of Immolation|Wildvine Potion|Dreamless Sleep Potion|Elixir of Brute Force
+Major Rejuvenation Potion|Greater Dreamless Sleep Potion|Mageblood Elixir|Rumsey Rum Dark|Minor Arcane Elixir|Elixir of Minor Force
+Potion of Predatory Senses|Elixir of Cunning|Elixir of the Phalanx|Minor Cleric's Elixir|Greater Cleric's Elixir|Elixir of Fortitude
+Elixir of Greater Fortitude|Elixir of Wicked Regeneration|Elixir of the Owl|Elixir of Sages|Minor Mageblood Elixir|Lesser Arcane Elixir
+Elixir of Nature Power|Elixir of Minor Spirit|Elixir of Lesser Spirit|Elixir of Spirit|Elixir of Greater Spirit|Elixir of the Whale
+Elixir of Strength|Elixir of Ferocity|Elixir of the Grizzly|Elixir of Lesser Intellect|Minor Spellblasting Potion|Lesser Spellblasting Potion
+Minor Frenzy Potion|Lesser Frenzy Potion|Frenzy Potion|Greater Frenzy Potion|Superior Frenzy Potion|Major Frenzy Potion
+Minor Mender's Potion|Lesser Mender's Potion|Mender's Potion|Greater Mender's Potion|Superior Mender's Potion|Major Mender's Potion
+Potion of Venomous Blood|Caustic Smog Potion|Disorienting Smog Potion|Dragonfire Potion|Flask of Natural Accuracy|Flask of Natural Aggression
+Flask of Natural Precision|Flask of Natural Swiftness""".replace('\n', '|').split('|')
 names = list(dict.fromkeys(names))
 
 def get(url):

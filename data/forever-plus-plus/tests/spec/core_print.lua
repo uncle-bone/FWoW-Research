@@ -48,6 +48,21 @@ eq(said[#said], "reply", "print: a reply to a command still shows while quiet")
 core.QuietModules(false)
 eq(say("hello"), true, "print: no longer quiet, the module speaks again")
 
+-- A line with a checkbox of its own (Say when Turned Back On): Off leaves it, quiet doesn't.
+core.SetOption("Talker", "chat", "off")
+local lines = #said
+talker:Print("own", true)
+eq(#said, lines + 1, "print: a line with its own checkbox shows with Chat Messages off")
+core.SetOption("Talker", "chat", "game")
+lines = #system
+talker:Print("own", true)
+eq(#system, lines + 1, "print: and follows Game Style")
+core.QuietModules(true)
+lines = #said + #system
+talker:Print("own", true)
+eq(#said + #system, lines, "print: quiet keeps it out as well")
+core.QuietModules(false)
+
 core.SetOption("Talker", "chat", "off")
 core.QuietModules(true)
 core.QuietModules(false)

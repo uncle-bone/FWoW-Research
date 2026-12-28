@@ -1,10 +1,10 @@
 -- Auction House: what's added to the auction house, in parts: Auction Prices (a scan when it opens,
 -- the lowest buyout in item tooltips, and the prices every other module reads through ns.Prices;
 -- AuctionPrices.lua and Scan.lua), Auction Totals, Quick Post, Recipe Shopping, and for Waylaid
--- Crates, Bundle Costs (each bundle's cost in a crate's tooltip) and Auction House Category (a
--- category listing what the crates still need). The last two are dropdowns, the rest checkboxes.
--- Each part is a file in this folder, written as the module or part it was; Crates.lua reads a
--- crate's bundles for the two crate parts, and Scan.lua shares Auction Prices' part.
+-- Crates, Waylaid Crate Costs (each bundle's cost in a crate's tooltip) and Waylaid Crates Category
+-- (a category listing what the crates still need). The last two have a Position dropdown each. Each
+-- part is a file in this folder, written as the module or part it was; Crates.lua reads a crate's
+-- bundles for the two crate parts, and Scan.lua shares Auction Prices' part.
 --
 -- Up to 1.10.0, Auction Prices was a part of Item Tooltips, Auction Totals, Quick Post, and Recipe
 -- Shopping were modules, and the two crate parts were the Waylaid Crates module's. The move below
@@ -25,8 +25,8 @@ module.group = "items"
 -- (Crates.lua, for BundleCosts.lua and CrateCategory.lua).
 module.internal = {}
 
--- Before 0.9.0, Bundle Costs was Item Tooltips' Waylaid Crate Costs option. It went to the
--- Waylaid Crates module then, which layout 40 below takes from.
+-- Before 0.9.0, Bundle Costs was an option of Item Tooltips', Waylaid Crate Costs as now. It went
+-- to the Waylaid Crates module then, which layout 40 below takes from.
 ns.Migrate(1, function(db)
     local saved = db.modules or {}
     local old = saved.ItemTooltips
@@ -61,7 +61,7 @@ Store.Move(40, function(root, db)
         } },
     }, db)
 end)
--- Layout 49: Bundle Costs and Crate List, dropdown parts since layout 40, become checkbox parts
+-- Layout 49: Waylaid Crate Costs and Crate List, dropdown parts since layout 40, become checkbox parts
 -- with their Position dropdown under each. Off was the part off.
 Store.Move(49, function(root)
     Store.ChoiceToCheckbox(root, "AuctionHouse", "bundleCosts", "bundleCostsPosition")

@@ -23,12 +23,12 @@ local WRITES = {
 -- code between the brackets.
 local DYNAMIC = {
     ["ForeverPlusPlus/Lib/Slash.lua"] = '"SLASH_" .. key .. "1"', -- slash commands a module adds
-    ["ForeverPlusPlus/Modules/Units/TargetMarkers.lua"] = '"BINDING_NAME_" .. BINDING',
+    ["ForeverPlusPlus/Modules/Units/TargetMarkers/Ring.lua"] = '"BINDING_NAME_" .. BINDING',
     ["ForeverPlusPlus/Modules/Quests/QuestItemButton.lua"] = '"BINDING_NAME_" .. BINDING',
     ["ForeverPlusPlus/Modules/Automation/Fishing/ModeKey.lua"] = '"BINDING_NAME_" .. BINDING',
-    ["ForeverPlusPlus/Modules/Character/Enchanting/QuickDisenchant.lua"] = '"BINDING_NAME_" .. BINDING',
-    ["ForeverPlusPlus/Modules/Character/Macros/Focus.lua"] = '"BINDING_NAME_" .. BINDING',
-    ["ForeverPlusPlus/Modules/Character/Macros/SmartBuff.lua"] = '"BINDING_NAME_" .. BINDING',
+    ["ForeverPlusPlus/Modules/Items/Bags/QuickDisenchant.lua"] = '"BINDING_NAME_" .. BINDING',
+    ["ForeverPlusPlus/Modules/Units/TargetMarkers/FocusMark.lua"] = '"BINDING_NAME_" .. BINDING',
+    ["ForeverPlusPlus/Modules/Character/SmartBuff/SmartBuff.lua"] = '"BINDING_NAME_" .. BINDING',
     ["ForeverPlusPlus/Modules/Items/Bags/BankSnapshot.lua"] = '"BINDING_NAME_" .. BINDING',
     ["ForeverPlusPlus/Lib/GameToggles.lua"] = '"BINDING_NAME_" .. BINDING',
     -- Another addon's globals, only where nothing is set (Pawn's, Auctionator's, TomTom's)

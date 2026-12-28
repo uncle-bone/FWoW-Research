@@ -1,7 +1,7 @@
--- XP and Reputation Bars: the numbers on Blizzard's two status bars, in parts: XP Bar Text and
--- Reputation Bar Text. Each part is a file in this folder, written as the module it was, with its
--- own text and bar options, since a player may want one bar's numbers always and the other's only
--- under the mouse.
+-- XP and Reputation Bars: Blizzard's two status bars, in parts. XP Bar Text and Reputation Bar Text
+-- show a bar's numbers, each with its own text options, since a player may want one bar's numbers
+-- always and the other's only under the mouse; Solid Bars takes the divider lines off; and Watch
+-- Faction You Gain With picks the faction the game's reputation bar shows. Each is a file here.
 --
 -- Up to 1.10.0 these were two modules, XPBarText and RepBarText. The move below (layout 30) gives
 -- each old module's on/off to its part and its settings to this module. Seven of their settings
@@ -17,10 +17,12 @@ local module = ns.NewModule("XPRepBars", L.XPREPBARS_DESC, {
 module.title = L.XPREPBARS_TITLE
 module.group = "interface"
 -- No `added`: its parts are older than it.
+module.internal = {} -- what the parts share
 
 -- Layout 30: the two modules become this one's parts. Developer's Defaults had XP per Hour and
 -- Solid Bar on for XP Bar Text, and Solid Bar for Reputation Bar Text; the parts' presets say the
--- same under the new names, so only what the player chose is saved.
+-- same under the new names, so only what the player chose is saved. (Each bar's Solid Bar went on
+-- from here to the Solid Bars part, layout 55 in SolidBars.lua.)
 Store.Move(30, function(root, db)
     Store.MergeParts(root, "XPRepBars", {
         { old = "XPBarText", part = "xpText",
@@ -38,8 +40,8 @@ Store.ModuleMoved("XPBarText", { module = "XPRepBars", part = "xpText",
     title = "XPBARTEXT_TITLE", description = "XPBARTEXT_DESC",
     options = { always = "xpAlways", percent = "xpPercent", rested = "rested", quests = "quests",
         questColor = "questColor", rate = "xpRate", questBar = "questBar", tooltip = "xpTooltip",
-        solid = "xpSolid" } })
+        solid = "solidBars" } })
 Store.ModuleMoved("RepBarText", { module = "XPRepBars", part = "repText",
     title = "REPBARTEXT_TITLE", description = "REPBARTEXT_DESC",
     options = { always = "repAlways", percent = "repPercent", standing = "standing", rate = "repRate",
-        tooltip = "repTooltip", autoWatch = "autoWatch", solid = "repSolid" } })
+        tooltip = "repTooltip", autoWatch = "autoWatch", solid = "solidBars" } })

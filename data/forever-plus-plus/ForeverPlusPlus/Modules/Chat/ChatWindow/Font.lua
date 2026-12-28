@@ -83,6 +83,7 @@ module:AddOptions(ns.Options({
 
 -- The font file each window or input box had before we changed it, to give back.
 local original = setmetatable({}, { __mode = "k" })
+local used = {} -- every font file we've put on a window this session
 
 ---Sets a font string or edit box to the given font, keeping its size and outline.
 ---@param region table
@@ -95,6 +96,7 @@ local function setFont(region, font)
     if original[region] == nil then
         original[region] = file
     end
+    used[font] = true
     if file ~= font then
         region:SetFont(font, size, flags)
     end
@@ -126,6 +128,19 @@ end
 local function copiedFrames()
     local communities = _G.CommunitiesFrame
     return { _G.GMChatFrame, communities and communities.Chat and communities.Chat.MessageFrame }
+end
+
+---Moves one of those from a font of ours it copied earlier to the one the windows have now.
+---@param frame table?
+---@param font string
+local function followFont(frame, font)
+    if not (frame and frame.GetFont) then
+        return
+    end
+    local file, size, flags = frame:GetFont()
+    if file and used[file] and file ~= font and file ~= original[_G.DEFAULT_CHAT_FRAME] then
+        frame:SetFont(font, size, flags)
+    end
 end
 
 ---Sets a font string's size, keeping its file and outline; true when it changed.
@@ -225,6 +240,9 @@ local function apply(frame)
     if isMain then
         local frames = copiedFrames()
         for i = 1, 2 do
+            if ns.Fonts.CanChange() then
+                followFont(frames[i], module.db.font)
+            end
             if styled() then
                 applyStyle(frames[i])
             else
@@ -289,7 +307,8 @@ function module:OnDisable()
         if blizzard and frame and frame.GetFont then
             file, size, flags = frame:GetFont()
         end
-        if file and file == self.db.font then
+        -- Any font of ours, not only the one picked now: Defaults has reset that by here.
+        if file and used[file] then
             frame:SetFont(blizzard, size, flags)
         end
     end

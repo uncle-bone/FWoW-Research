@@ -164,6 +164,10 @@ local function look(quests)
     return kind, colorOf(kind, internal.Level(quests[1]))
 end
 
+-- Quest pins go over our other map icons (`above`), the ? over the !: a flight master's icon was
+-- drawn over the ? of an NPC beside it (Light's Hope Chapel, a player's picture, 2026-12-26).
+local GIVER_ABOVE, TURN_IN_ABOVE = 1, 2
+
 -- A ! pin's art in `info`, as Lib/MapPins takes it: in `color` at Icon Size and Opacity. One of
 -- only upcoming or low-level quests (`faded`, its first quest's note from internal.Check) is
 -- faded, and a low-level one gray, as the game draws a quest too low to matter.
@@ -175,6 +179,7 @@ local function pinArt(info, color, faded)
     info.atlas, info.size, info.color = "QuestNormal", PIN_PIXELS * db.size / 100, color
     info.desaturated = color ~= nil or faded == "low"
     info.alpha = (faded and db.fadeAlpha or db.alpha) / 100
+    info.above = GIVER_ABOVE
     return info
 end
 
@@ -524,6 +529,7 @@ local TURN_IN_ATLAS = MapPins.Atlas("QuestTurnin", "UI-QuestIcon-TurnIn-Normal")
 local function turnInArt(info)
     local db = module.db
     info.atlas, info.size, info.alpha = TURN_IN_ATLAS, PIN_PIXELS * db.size / 100, db.alpha / 100
+    info.above = TURN_IN_ABOVE
     return info
 end
 internal.TurnInArt = turnInArt

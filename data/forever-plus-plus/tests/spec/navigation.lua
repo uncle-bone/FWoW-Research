@@ -24,7 +24,10 @@ local function client(interface)
         end
         e.C_QuestLog = {
             GetNumQuestLogEntries = function() return state.count or 1 end,
-            GetInfo = function(i) return { questID = i } end,
+            GetInfo = function(i)
+                local header = state.log and type(state.log[i]) == "string" and state.log[i]
+                return header and { isHeader = true, title = header } or { questID = i }
+            end,
             IsComplete = function() return false end,
             GetDistanceSqToQuest = function()
                 state.queries = state.queries + 1
@@ -32,13 +35,19 @@ local function client(interface)
                 return 100, true
             end,
         }
+        e.GetInstanceInfo = function() return state.dungeon, state.kind, 1, "Normal", 5, 0, false, state.mapID end
         e.GetQuestLogSpecialItemInfo = function(i) return "item:" .. i end
-        e.C_Item = { GetItemInfoInstant = function(link) return tonumber(link:match("%d+")) end }
+        e.C_Item = setmetatable({ GetItemInfoInstant = function(link) return tonumber(link:match("%d+")) end },
+            { __index = stub })
         e.C_Timer = { NewTimer = function(_, fn)
             state.run = fn
             return { Cancel = function() end }
         end }
-        e.CreateFrame = function() return setmetatable({}, { __index = stub }) end
+        e.CreateFrame = function()
+            return setmetatable({ SetAttribute = function(_, name, value)
+                if name == "item" then state.item = value end
+            end }, { __index = stub })
+        end
     end, function(path, addon, loaded)
         if not loaded and path == "Modules/Map/Waypoints.lua" then
             addon.WorldMap.FromPlayer = function(point)
@@ -137,3 +146,36 @@ eq(selectItem(16002, "pvp", true).queries, 1, "keep battleground distance")
 eq(selectItem(16002, nil, true).queries, 1, "keep open-world distance")
 eq(selectItem(16001, "party", true).queries, 1, "keep legacy dungeon distance")
 eq(selectItem(16002, nil, true, 1, true).points, 1, "unexpected refusal falls back to map")
+
+-- In a dungeon nothing gives a distance to a quest, and the first in the quest log used to win: in
+-- Stratholme, the item for a Blackrock Depths quest, filed above Stratholme's own. `log` is the
+-- quest log's entries: a zone header, or true for a quest, whose item is its place in the log.
+local function pick(log, options)
+    options = options or {}
+    local addon, s = client(16002)
+    s.kind, s.dungeon, s.mapID = options.kind or "party", "Stratholme", 329
+    s.log, s.count = log, #log
+    addon.WorldMap.PlayerZonePosition = function() return nil end
+    addon.WorldMap.QuestPoint = function() return options.yards and { uiMapID = 1 } or nil end
+    addon.WorldMap.FromPlayer = function() return options.yards end
+    addon.Quests.Selected = function() return options.selected end
+    addon.AfterCombat = function(fn) fn() end
+    local part = addon.modules.QuestItemButton
+    part.enabled, part.db = true, part.defaults
+    part.db.near, part.db.bags = options.near ~= false, false
+    part.On = function() end
+    part:OnEnable()
+    s.run()
+    return s.item
+end
+local both = { "Blackrock Depths", true, "Stratholme", true }
+eq(pick(both), "item:4", "this dungeon's quest, not the first in the log")
+eq(pick(both, { near = false }), "item:4", "this dungeon's quest first with Only Near Its Quest off too")
+eq(pick({ "Blackrock Depths", true }), nil, "another dungeon's quest is left out")
+eq(pick({ "Blackrock Depths", true }, { near = false }), "item:2", "and kept with Only Near Its Quest off")
+eq(pick(both, { selected = 2 }), "item:4", "another dungeon's quest is left out when it's selected too")
+eq(pick({ "Stratholme", true, true }, { selected = 3 }), "item:3", "the selected quest first in its dungeon")
+eq(pick({ "Booty Bay", true, "Stratholme", true }), "item:4", "a quest filed under a zone outside comes after")
+eq(pick({ "Booty Bay", true }), "item:2", "and stays, as it may send you into this dungeon")
+eq(pick({ "Stratholme", true }, { yards = 5000 }), "item:2", "no limit in yards in the quest's own dungeon")
+eq(pick(both, { kind = "pvp" }), "item:2", "a battleground is neither")

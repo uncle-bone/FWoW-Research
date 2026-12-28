@@ -17,24 +17,50 @@ export interface Rotation {
   auras: (ReferenceAura & { actual: number })[];
 }
 
-/** The build a player's casts give away when Warcraft Logs files it under an ordinary spec. */
-export function buildOf(report: Report, data: FightData, row: Pick<GameplayRow, 'id' | 'className' | 'spec' | 'group'>): string | undefined {
-  if (!['Mage', 'Paladin', 'Priest', 'Warlock'].includes(row.className)) return undefined;
+type BuildPlayer = Pick<GameplayRow, 'className' | 'spec' | 'group'>;
+type CastCount = (...names: string[]) => number;
+interface BuildRule {
+  spec: string;
+  explanation: string;
+  matches: (player: BuildPlayer, count: CastCount) => boolean;
+}
+
+/** The alternate build a player's casts give away when Warcraft Logs uses an ordinary spec. */
+export const BUILD_RULES: Readonly<Record<string, BuildRule>> = {
+  Mage: {
+    spec: 'Frostfire',
+    explanation: 'A Fire or Frost Mage casts Frostfire Bolt more often than Fireball and Frostbolt combined.',
+    matches: ({ spec }, count) => ['Fire', 'Frost'].includes(spec ?? '') && count('Frostfire Bolt') > count('Frostbolt', 'Fireball'),
+  },
+  Paladin: {
+    spec: 'Shockadin',
+    explanation: 'A Paladin in a damage role casts Holy Shock more than once.',
+    matches: ({ group }, count) => group !== 'healer' && group !== 'tank' && count('Holy Shock') > 1,
+  },
+  Priest: {
+    spec: 'Smite',
+    explanation: 'A Priest outside Shadow casts Smite more than Greater Heal, Heal, Flash Heal, Renew and Penance combined.',
+    matches: ({ spec }, count) => spec !== 'Shadow' && count('Smite') > count('Greater Heal', 'Heal', 'Flash Heal', 'Renew', 'Penance'),
+  },
+  Warlock: {
+    spec: 'DS/Ruin',
+    explanation: 'A Warlock outside Demonology casts Shadow Bolt more often than Wrack and Incinerate combined, with no Siphon Life or Conflagrate casts.',
+    // Siphon Life and Conflagrate sit too deep in their trees for a 20/11/20 build.
+    matches: ({ spec }, count) => spec !== 'Demonology' && !count('Siphon Life', 'Conflagrate') && count('Shadow Bolt') > count('Wrack', 'Incinerate'),
+  },
+};
+
+export function buildOf(report: Report, data: FightData, row: Pick<GameplayRow, 'id'> & BuildPlayer): string | undefined {
+  const build = Object.hasOwn(BUILD_RULES, row.className) ? BUILD_RULES[row.className] : undefined;
+  if (!build) return undefined;
   const casts = new Map<string, number>();
   for (const e of data.events) {
     if (e.sourceID !== row.id || e.type !== 'cast') continue;
     const name = baseName(report.abilities[e.abilityID]?.name ?? 'Unknown');
     casts.set(name, (casts.get(name) ?? 0) + 1);
   }
-  const count = (...names: string[]) => names.reduce((sum, n) => sum + (casts.get(n) ?? 0), 0);
-  const spec = row.spec ?? '';
-  switch (row.className) {
-    case 'Mage': return ['Fire', 'Frost'].includes(spec) && count('Frostfire Bolt') > count('Frostbolt', 'Fireball') ? 'Frostfire' : undefined;
-    case 'Paladin': return row.group !== 'healer' && row.group !== 'tank' && count('Holy Shock') > 1 ? 'Shockadin' : undefined;
-    case 'Priest': return spec !== 'Shadow' && count('Smite') > count('Greater Heal', 'Heal', 'Flash Heal', 'Renew', 'Penance') ? 'Smite' : undefined;
-    // Siphon Life and Conflagrate sit too deep in their trees for a 20/11/20 build.
-    default: return spec !== 'Demonology' && !count('Siphon Life', 'Conflagrate') && count('Shadow Bolt') > count('Wrack', 'Incinerate') ? 'DS/Ruin' : undefined;
-  }
+  const count: CastCount = (...names) => names.reduce((sum, name) => sum + (casts.get(name) ?? 0), 0);
+  return build.matches(row, count) ? build.spec : undefined;
 }
 
 /** One player's casts, cooldowns and buffs next to the simulated rotation for their spec. */

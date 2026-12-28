@@ -14,6 +14,9 @@ local fpp = SlashCmdList.FOREVERPLUSPLUS
 core.Print = function() end
 fpp("set Plain mode off")
 eq(plain.db.mode, "off", "commands: /fpp set takes a choice key")
+plain.options[#plain.options + 1] = { key = "quality", name = "Quality", choices = { { 1, "One" }, { 2, "Two" } } }
+fpp("set Plain quality 2")
+eq(plain.db.quality, 2, "commands: and one that's a number")
 eq(registered("BAG_UPDATE"), false, "commands: /fpp set tells the module")
 fpp("toggle Plain loud")
 eq(plain.db.loud, false, "commands: /fpp toggle flips a checkbox")
@@ -25,6 +28,20 @@ eq(plain.db.loud == false and plain.db.mode == "a", true, "commands: preset rese
 eq(registered("PLAYER_MONEY") or not registered("BAG_UPDATE"), false,
     "commands: preset tells the module")
 eq(host.enabled, true, "commands: preset turns default-on modules back on")
+
+-- /fpp <module> opens Settings there, whatever the case; anything unknown opens the page as it is.
+local opened
+core.OpenSettings = function(name)
+    opened = name or "page"
+    return true
+end
+fpp("plain")
+eq(opened, "Plain", "commands: /fpp <module> opens Settings at it")
+fpp("")
+eq(opened, "page", "commands: /fpp alone opens the page")
+fpp("nosuch")
+eq(opened, "page", "commands: and so does a name that's no module")
+
 local said, ran = nil, false
 core.Print = function(text) said = text end
 core.AddCommand("ping", "", "test", function() ran = true end, "Plain")
@@ -44,6 +61,8 @@ Store.ModuleMoved("OldLoud", { module = "Plain", option = "loud" })
 Store.ModuleMoved("OldTop", { module = "Host", option = "where", value = { "top", "bottom" } })
 Store.ModuleMoved("OldPlain", { module = "Plain" })
 core.SetOption("Host", "extra", true)
+fpp("oldextra")
+eq(opened, "OldExtra", "commands: an old name is opened where it went")
 fpp("toggle OldExtra")
 eq(host.db.extra, false, "commands: /fpp toggle <old name> flips the part it became")
 fpp("set oldextra noisy on")

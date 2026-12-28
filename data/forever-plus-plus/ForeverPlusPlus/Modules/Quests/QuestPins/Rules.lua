@@ -230,7 +230,7 @@ function internal.Check(id)
         return false, "unknown"
     end
     local db = module.db
-    if internal.Done(id) then
+    if internal.Done(id, info.repeatable) then
         return false, "done"
     elseif internal.InLog(id) then
         return false, "log"

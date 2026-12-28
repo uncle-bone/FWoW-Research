@@ -68,10 +68,11 @@ L.QUESTTRACKER_ZONE_BELOW = "Space Below Zones"
 L.QUESTTRACKER_ZONE_BELOW_DESC = "How much room sits between each zone's name and its first quest."
 -- A zone header over tracked quests the quest log files under no header
 L.QUESTTRACKER_ZONE_HEADERS_OTHER = "Other"
--- A gray row atop the module while Zone Headers is on
-L.QUESTTRACKER_ZONE_HEADERS_NOTICE = "Zone headers show only while the tracker has room for all of them."
-L.QUESTTRACKER_ZONE_HEADERS_NOTICE_DESC = "The game decides how many quests fit without them, so "
-    .. "a full tracker shows its quests without headers."
+-- A gray row under Zone Headers' checkbox while it's on
+L.QUESTTRACKER_ZONE_HEADERS_NOTICE = "With more quests than the tracker has room for, the last "
+    .. "ones are left out."
+L.QUESTTRACKER_ZONE_HEADERS_NOTICE_DESC = "The game decides how many quests fit without counting "
+    .. "the zone headers, so the quests at the bottom that no longer fit are hidden."
 L.QUESTTRACKER_ZONE = "Only Current Zone"
 L.QUESTTRACKER_ZONE_DESC = "Track only the quests of the zone you're in, and track the rest again "
     .. "when you get there. The quest your map follows always shows."
@@ -122,26 +123,7 @@ L.QUESTTRACKER_NPCNAMES = "NPC Names Button"
 -- [quotes: SHOW_NPC_NAMES, NPC_NAMES_DROPDOWN_TRACKED, NPC_NAMES_DROPDOWN_ALL, KEY_BINDINGS]
 L.QUESTTRACKER_NPCNAMES_DESC = "Put a button on the tracker's Quests header that switches the "
     .. "game's NPC Names setting between Quest NPCs and All NPCs. Key Bindings has a key for it too."
-L.QUESTTRACKER_NPCNAMES_TITLE = "NPC Names" -- [game: SHOW_NPC_NAMES]
-L.QUESTTRACKER_NPCNAMES_QUEST = "Quest NPCs" -- [game: NPC_NAMES_DROPDOWN_TRACKED]
-L.QUESTTRACKER_NPCNAMES_HOSTILE = "Hostile and Quest NPCs" -- [game: NPC_NAMES_DROPDOWN_HOSTILE]
-L.QUESTTRACKER_NPCNAMES_INTERACTIVE = "Hostile, Quest, and Interactive NPCs" -- [game: NPC_NAMES_DROPDOWN_INTERACTIVE]
-L.QUESTTRACKER_NPCNAMES_ALL = "All NPCs" -- [game: NPC_NAMES_DROPDOWN_ALL]
-L.QUESTTRACKER_NPCNAMES_NONE = "None" -- [game: NPC_NAMES_DROPDOWN_NONE]
--- [quotes: NPC_NAMES_DROPDOWN_ALL]
-L.QUESTTRACKER_NPCNAMES_TO_ALL = "<Click for All NPCs>"
--- [quotes: NPC_NAMES_DROPDOWN_TRACKED]
-L.QUESTTRACKER_NPCNAMES_TO_QUEST = "<Click for Quest NPCs>"
--- [quotes: NPC_NAMES_DROPDOWN_ALL]
-L.QUESTTRACKER_NPCNAMES_TO_ALL_RIGHT = "<Right click for All NPCs>" -- with Swap Click and Right Click
--- [quotes: NPC_NAMES_DROPDOWN_TRACKED]
-L.QUESTTRACKER_NPCNAMES_TO_QUEST_RIGHT = "<Right click for Quest NPCs>"
-L.QUESTTRACKER_NPCNAMES_COMBAT = "Changes once combat ends"
--- [quotes: SHOW_NPC_NAMES]
-L.QUESTTRACKER_NPCNAMES_BINDING = "Switch NPC Names" -- in Blizzard's Key Bindings
--- A game setting and the choice its quick toggle in the Minimap Button's menu is checked for,
--- "NPC Names: Quest NPCs"
-L.QUESTTRACKER_TOGGLE_LABEL = "%s: %s"
+L.QUESTTRACKER_INTERACT_COMBAT = "Changes once combat ends"
 -- A quick toggle's tooltip title and the key the player bound to it, "NPC Names (Alt-Q)"
 L.QUESTTRACKER_TOGGLE_TITLE_KEY = "%s (%s)"
 L.QUESTTRACKER_INTERACT = "Interact Key Button"
@@ -209,8 +191,8 @@ L.QUESTREPUTATION_ICON_BANNER = "Your Faction's Banner"
 -- QuestDetails: Forever Quest Icons, Quest Levels, and Gray Quest Icons here, and Best Quest Reward,
 -- Quest Reputation, and Quest Item Sparkles, its parts
 L.QUESTDETAILS_TITLE = "Quest Details"
-L.QUESTDETAILS_DESC = "Show more about a quest: an icon for quests new to Forever, the quest's level, "
-    .. "a gray ? for one you've taken but not finished, the reward worth most, and the reputation it gives."
+L.QUESTDETAILS_DESC = "Show more about a quest: an icon for quests new to Forever, the quest's "
+    .. "level, the reward worth most, and the reputation it gives."
 L.FOREVERQUESTICONS_TITLE = "Forever Quest Icons"
 L.FOREVERQUESTICONS_DESC = "Mark quests new to Forever with an icon after their name, in the quest "
     .. "log, the objective tracker, quest givers' lists, and the quest windows."
@@ -241,9 +223,9 @@ L.FOREVERQUESTICONS_COLOR_GOLD = "Gold"
 L.FOREVERQUESTICONS_COLOR_BLUE = "Forever Blue"
 
 -- QuestGivers (its parts are AutoQuest, below, and AutoGossip, in Automation.lua)
-L.QUESTGIVERS_TITLE = "Quest Givers"
-L.QUESTGIVERS_DESC = "Accept and turn in quests as you talk to quest givers, and have an NPC's only "
-    .. "option picked for you."
+L.QUESTGIVERS_TITLE = "Talking to NPCs"
+L.QUESTGIVERS_DESC = "Accept and turn in quests as you talk to quest givers, have an NPC's only "
+    .. "option picked for you, and show a gray ? for a quest you haven't finished."
 
 -- AutoQuest
 L.AUTOQUEST_TITLE = "Auto Quest"
@@ -390,7 +372,6 @@ L.QUESTITEMBUTTON_NONE_HIDDEN = "No hidden quest items on this character."
 L.QUESTPINS_TITLE = "Quest Pins"
 L.QUESTPINS_DESC = "Put a ! on the world map where each quest you can still take starts, and a ? "
     .. "where each finished quest is handed in, from the QuestieDB addon's data."
-L.QUESTPINS_SECTION_PINS = "Pins"
 L.QUESTPINS_SECTION_KINDS = "Show Quests"
 L.QUESTPINS_SECTION_LEVELS = "Levels"
 L.QUESTPINS_PINS = "Available Quest Pins" -- the ! pins; not the module's own name
@@ -455,7 +436,9 @@ L.QUESTPINS_HIDE_HIGH_DESC = "Hide quests that are this many levels or more abov
 L.QUESTPINS_HIGH_GAP = "Levels Above"
 L.QUESTPINS_HIGH_GAP_DESC = "How many levels above you a quest is when its pin is hidden."
 L.QUESTPINS_NPC_TOOLTIPS = "NPC Tooltip Lines"
-L.QUESTPINS_NPC_TOOLTIPS_DESC = "Add the quests an NPC offers that you can take (!) and the ones you can turn in to it (?) to its tooltip."
+L.QUESTPINS_NPC_TOOLTIPS_DESC = "Add the quests an NPC offers that you can take (!) and the ones "
+    .. "you can turn in to it (?) to its tooltip. Show Quests and Levels pick which quests you can "
+    .. "take it lists."
 L.QUESTPINS_CHAT_DESC = "Say in chat when pins are hidden."
 -- [english]
 L.QUESTPINS_DEBUG = "Quest Pin Details"

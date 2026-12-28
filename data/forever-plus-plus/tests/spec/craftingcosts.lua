@@ -39,6 +39,7 @@ end)
 assert(#broken == 0, table.concat(broken))
 local professions = ns.modules.Professions
 local part, list = professions.partsByKey.crafting, professions.internal.RecipeList
+local recipeList = professions.partsByKey.recipeList
 local db = { vendor = {}, craftingSell = "auction", craftingSort = "profit", craftingTooltip = true }
 local refreshes, providers, amounts = 0, {}, {}
 ns.AddOns.WhenLoaded = function() end
@@ -52,10 +53,14 @@ end
 ns.ItemTooltip.AddInfo = function(_, _, amount) amounts[#amounts + 1] = amount end
 ns.Money = function(copper) return tostring(copper) end
 ns.Prices.SetSource({ price = function(id) return auction[id] end, inline = function() return false end })
-part.On = function(_, event, fn) events[event] = fn end
+for _, entry in ipairs(professions.whiles) do -- the merchant's events are both parts', on the module
+    for event, fn in pairs(entry.events) do events[event] = fn end
+end
 list.Refresh = function() refreshes = refreshes + 1 end
 professions.internal.recipes = { { [4] = 10, [5] = 77 } }
+professions.enabled, professions.db = true, db
 part.enabled, part.db = true, db
+recipeList.enabled, recipeList.db = true, db
 part:OnEnable()
 local function flush()
     for _, fn in ipairs(queued) do fn() end
@@ -201,3 +206,20 @@ part.enabled = false
 part:OnDisable()
 eq(modifier, nil, "turning off Crafting Costs releases the modifier")
 eq(cost(), nil, "disabled part adds no recipe cost")
+
+-- Recipe List sorts by the same sums with Crafting Costs off, and learns prices for them.
+db.craftingSell = "auction"
+eq(first(), true, "sorting works with Crafting Costs off")
+offers = { { link = "item:10", price = 140, numAvailable = -1 } }
+local before = refreshes
+events.MERCHANT_SHOW()
+flush()
+eq(db.vendor[10], 140, "a merchant's price is learned for the sort alone")
+eq(refreshes, before + 1, "and the list sorts again")
+eq(first(), false, "by the new price")
+db.craftingSort = "kind"
+offers = { { link = "item:10", price = 90, numAvailable = -1 } }
+events.MERCHANT_SHOW()
+eq(db.vendor[10], 140, "nothing is learned while nothing uses a price")
+recipeList.enabled = false
+eq(list.order({}), nil, "with Recipe List off the order is Blizzard's")

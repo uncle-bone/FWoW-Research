@@ -1,10 +1,11 @@
 -- Quest Tracker's additions to the header of the tracker's Quests section (QuestObjectiveTracker's
 -- Header, Blizzard's ObjectiveTrackerModuleHeaderTemplate): the quest count beside its collapse
 -- button, a menu of the quest log's zones on a click, and small buttons that switch game settings
--- (NPC Names, Enable Interact Key) and Waypoints' arrow or marker. Everything here is a region or frame of our own on that header;
--- nothing of Blizzard's is moved, resized, or written to. QuestTracker.lua turns it on and off.
--- The two settings are declared as ns.GameToggles as this file loads, with their keys in Key
--- Bindings, so the keys and the Minimap Button's menu work whether or not their buttons show here.
+-- (NPC Names, Enable Interact Key) and Waypoints' arrow or marker. Everything here is a region or
+-- frame of our own on that header; nothing of Blizzard's is moved, resized, or written to.
+-- QuestTracker.lua turns it on and off. Enable Interact Key is declared as an ns.GameToggles as this
+-- file loads, with its key in Key Bindings, so the key and the Minimap Button's menu work whether or
+-- not its button shows here. NPC Names is NPC Nameplates', and the last Waypoints'.
 local _, ns = ...
 
 local type, ipairs, tonumber, format = type, ipairs, tonumber, string.format
@@ -24,62 +25,11 @@ local function header()
     return type(frame) == "table" and frame.CreateFontString and frame or nil
 end
 
--- Whether a CVar is on, as GetCVarBool reads it: anything but "0" or nothing. The player's own
--- value, not one a module holds it at for now (ns.CVars.Own).
-local function cvarOn(name)
-    local value = CVars.Own(name)
-    return value ~= nil and value ~= "0"
-end
-
--- NPC Names ---------------------------------------------------------------------------------------
--- Switches the game's own NPC Names setting (Options > Gameplay > Nameplates > Names) between
--- Quest NPCs and All NPCs, so a quest NPC's name stands out from afar. It sets exactly what
--- Blizzard's dropdown sets for those two choices (Blizzard_SettingsDefinitions_Frame/Nameplates.lua,
--- "NPC Names", SetValue 1 and 4), so the Options page always shows one of its own choices. It reads
--- the CVars for the current choice the way that dropdown's GetValue does. From a choice other than
--- those two (Hostile and Quest NPCs, the one with Interactive NPCs, None), a click goes to Quest
--- NPCs, the one this is for. On while only quest NPCs' names show.
-
--- The CVars the game's dropdown sets, and what it sets each to for the two choices this switches
--- between (build 1.60.1.71139). "UnitNameHostleNPC" is the game's own spelling.
-local NAME_CVARS = {
-    "UnitNameFriendlySpecialNPCName", "UnitNameNPC", "UnitNameHostleNPC", "UnitNameInteractiveNPC",
-    "ShowQuestUnitCircles",
-}
-local QUEST_NPCS = { "1", "0", "0", "0", "0" }
-local ALL_NPCS = { "0", "1", "0", "0", "1" }
-
--- The game's name of each choice of its dropdown.
-local CHOICE_TEXT = {
-    quest = L.QUESTTRACKER_NPCNAMES_QUEST,
-    hostile = L.QUESTTRACKER_NPCNAMES_HOSTILE,
-    interactive = L.QUESTTRACKER_NPCNAMES_INTERACTIVE,
-    all = L.QUESTTRACKER_NPCNAMES_ALL,
-    none = L.QUESTTRACKER_NPCNAMES_NONE,
-}
-
----The game's NPC Names choice, read as its dropdown reads it.
----@return string choice "quest", "hostile", "interactive", "all", or "none"
-local function namesChoice()
-    if cvarOn("UnitNameNPC") then
-        return "all"
-    end
-    local special, hostile = cvarOn("UnitNameFriendlySpecialNPCName"), cvarOn("UnitNameHostleNPC")
-    if special and hostile and cvarOn("UnitNameInteractiveNPC") then
-        return "interactive"
-    elseif special and hostile then
-        return "hostile"
-    elseif special then
-        return "quest"
-    end
-    return "none"
-end
-
 -- A click in combat waits for it to end (ns.GameToggles), the time the game keeps some settings
 -- from changing; this line says so.
 local function addCombatLine(tooltip, toggle)
     if InCombatLockdown() or toggle:Waiting() then
-        tooltip:AddLine(L.QUESTTRACKER_NPCNAMES_COMBAT, GRAY_FONT_COLOR:GetRGB())
+        tooltip:AddLine(L.QUESTTRACKER_INTERACT_COMBAT, GRAY_FONT_COLOR:GetRGB())
     end
 end
 
@@ -91,40 +41,6 @@ local function setTitle(tooltip, toggle, title)
         title = format(L.QUESTTRACKER_TOGGLE_TITLE_KEY, title, NORMAL_FONT_COLOR_CODE .. key .. FONT_COLOR_CODE_CLOSE)
     end
     GameTooltip_SetTitle(tooltip, title)
-end
-
-local names = ns.GameToggles.New({
-    key = "npcNames",
-    text = format(L.QUESTTRACKER_TOGGLE_LABEL, L.QUESTTRACKER_NPCNAMES_TITLE, L.QUESTTRACKER_NPCNAMES_QUEST),
-    IsOn = function()
-        return namesChoice() == "quest"
-    end,
-    -- All NPCs from Quest NPCs, else Quest NPCs, each CVar set as the player's own choice.
-    Switch = function()
-        local values = namesChoice() == "quest" and ALL_NPCS or QUEST_NPCS
-        for i, name in ipairs(NAME_CVARS) do
-            CVars.Choose(name, values[i])
-        end
-    end,
-    Available = function()
-        return C_CVar.GetCVar("UnitNameFriendlySpecialNPCName") ~= nil
-    end,
-    button = "ForeverPlusPlusNPCNamesButton", -- its key, in Bindings.xml
-    binding = L.QUESTTRACKER_NPCNAMES_BINDING,
-})
-function names.Tooltip(tooltip)
-    setTitle(tooltip, names, L.QUESTTRACKER_NPCNAMES_TITLE)
-    local choice = namesChoice()
-    tooltip:AddLine(CHOICE_TEXT[choice], HIGHLIGHT_FONT_COLOR:GetRGB())
-    local hint
-    if names:IsClick("LeftButton") then
-        hint = choice == "quest" and L.QUESTTRACKER_NPCNAMES_TO_ALL or L.QUESTTRACKER_NPCNAMES_TO_QUEST
-    else
-        hint = choice == "quest" and L.QUESTTRACKER_NPCNAMES_TO_ALL_RIGHT
-            or L.QUESTTRACKER_NPCNAMES_TO_QUEST_RIGHT
-    end
-    tooltip:AddLine(hint, GREEN_FONT_COLOR:GetRGB())
-    addCombatLine(tooltip, names)
 end
 
 -- Enable Interact Key ------------------------------------------------------------------------------
@@ -155,9 +71,8 @@ local interact = ns.GameToggles.New({
     button = "ForeverPlusPlusInteractKeyButton", -- its key, in Bindings.xml
     binding = L.QUESTTRACKER_INTERACT_BINDING,
 })
--- Their rows on the module's page. Both work with it off (ns.GameToggles).
+-- Its row on the module's page. It works with the module off (ns.GameToggles).
 module.keys = {
-    { binding = names.action, name = names.binding, named = true, always = true, section = L.QUESTTRACKER_SECTION_HEADER },
     { binding = interact.action, name = interact.binding, named = true, always = true,
         section = L.QUESTTRACKER_SECTION_HEADER },
 }
@@ -190,15 +105,16 @@ local BUTTON_GAP = 2 -- pixels between two of them
 
 -- Waypoints' button: a click shows or hides its arrow and marker, as the others turn their setting
 -- on and off, and a right click takes the next Show As (arrow, marker in the world, or both), the
--- toggle's `right`. Both are declared by Waypoints, which loads after this file, so its toggle is
--- found by its key (ns.GameToggles.Get) when its button is first made. Its icon is the art of the
+-- toggle's `right`. Both are declared by Waypoints, as NPC Names is by NPC Nameplates, and those load
+-- after this file, so such a toggle is found by its key (ns.GameToggles.Get) when its button is first
+-- made. Its icon is the art of the
 -- Show As in use (the toggle's Icon), gray while they're hidden or it can't be used (Waypoints or
 -- its arrow off). Each button's Swap Click and Right Click (its `swap` option) swaps the two, so
 -- one with a click alone switches on a right click and does nothing on a click: the toggle holds
 -- the swap (SwapClicks), so its tooltip's hints follow it, and it's put back while its button
 -- doesn't show. Its key always clicks the toggle itself.
 local BUTTONS = {
-    { option = "npcNames", swap = "npcNamesSwap", toggle = names, atlas = "questnormal" },
+    { option = "npcNames", swap = "npcNamesSwap", key = "npcNames", atlas = "questnormal" },
     { option = "interactKey", swap = "interactKeySwap", toggle = interact, atlas = "cursor_interact_32" },
     { option = "waypointStyle", swap = "waypointStyleSwap", key = "waypoints" },
 }

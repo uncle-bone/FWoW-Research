@@ -151,6 +151,54 @@ local zeroScan = { scannedAt = 0, prices = { [7] = 4800 } }
 Prices.PackHouse(zeroScan)
 eq(zeroScan.items[7], nil, "prices: a house scanned at 0 drops its old prices")
 
+-- Auction houses by ruleset and faction. 1.10.0 kept them by GetRealmName, "" on Forever.
+do
+    local DAY, UPDATED = 24 * 60 * 60, 1798200000
+    local fresh, aged = Prices.Pack(500, UPDATED - 60), Prices.Pack(400, UPDATED - 5 * DAY)
+    local houses = {
+        ["-Alliance"] = { scannedAt = UPDATED - 60, items = { [1] = fresh, [2] = aged } },
+        ["-Horde"] = { scannedAt = 7, items = { [1] = Prices.Pack(9, UPDATED) } },
+        ["Old Realm-Alliance"] = { scannedAt = 5, items = { [3] = aged } },
+    }
+    local pve = Prices.House(houses, "PvE", "", "Alliance", UPDATED)
+    T.same(pve.items, { [1] = fresh, [2] = aged }, "houses: the prices kept with no realm move to the ruleset")
+    eq(pve.scannedAt, UPDATED - 60, "houses: with their last scan")
+    eq(houses["-Alliance"], nil, "houses: and leave the old key")
+    eq(houses["PvE-Alliance"], pve, "houses: for the ruleset's")
+    eq(houses["Old Realm-Alliance"].items[3], aged, "houses: another realm's stay as they are")
+    eq(houses["-Horde"].scannedAt, 7, "houses: and the other faction's")
+    eq(Prices.House(houses, "PvE", "", "Alliance", UPDATED + 60), pve, "houses: the same one after")
+
+    -- Seen since on PvE alone: never PvP's.
+    local since = Prices.Pack(700, UPDATED + DAY)
+    pve.items[1], pve.items[4] = since, since
+    local pvp = Prices.House(houses, "PvP", "", "Alliance", UPDATED + 2 * DAY)
+    T.same(pvp.items, { [2] = aged }, "houses: another ruleset starts with those seen while they shared one")
+    eq(pvp.scannedAt, 0, "houses: and scans when it can")
+    pvp.items[2] = since
+    eq(pve.items[2], aged, "houses: a price seen in one isn't the other's")
+    T.same(Prices.House(houses, "RP", "", "Alliance", UPDATED + 40 * DAY).items, {},
+        "houses: a ruleset first played long after starts with none")
+    T.same(Prices.House(houses, "PvP", "", "Horde", UPDATED).items, { [1] = Prices.Pack(9, UPDATED) },
+        "houses: the other faction's go to the first of its own")
+
+    -- A login the ruleset wasn't known on, then one it was: the newer price of each item.
+    local unknown = Prices.House(houses, nil, "", "Alliance", UPDATED)
+    eq(houses["-Alliance"], unknown, "houses: with no realm known, the key 1.10.0 used")
+    unknown.items[1], unknown.items[2], unknown.scannedAt = fresh, since, UPDATED + 3 * DAY
+    pve = Prices.House(houses, "PvE", "", "Alliance", UPDATED + 4 * DAY)
+    T.same({ pve.items[1], pve.items[2], pve.scannedAt }, { since, since, UPDATED + 3 * DAY },
+        "houses: put back together by the newer price")
+
+    -- A realm the game names is one realm's prices, moved whole and never another's.
+    houses = { ["Shard 3 PvE-Alliance"] = { scannedAt = 3, items = { [1] = fresh } } }
+    eq(Prices.House(houses, "PvE", "Shard 3 PvE", "Alliance", UPDATED).items[1], fresh, "houses: a named realm's move")
+    T.same(Prices.House(houses, "PvP", "", "Alliance", UPDATED).items, {}, "houses: and no other ruleset copies them")
+    houses = {}
+    eq(Prices.House(houses, "Stormforge", "Stormforge", "Horde", UPDATED), houses["Stormforge-Horde"],
+        "houses: a client with realms keeps its key")
+end
+
 -- What a vendor pays: the eleventh value of the item's info, nil until the game has it.
 eq(Prices.Vendor(2589), nil, "vendor: nothing on a client without item info")
 local sells = { [2589] = 13, [6948] = 0 }

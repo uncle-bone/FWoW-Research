@@ -17,8 +17,9 @@
 --       bags = { [itemID] = count }, bank = { [itemID] = count } } }
 --
 -- keyed by the character's GUID ("Player-4618-0A1B2C3D"): on Forever a first name isn't one
--- character (two of an account's characters may share one, with different surnames), and the
--- realm is the ruleset's name (GetRealmName, "Classic Beta PvE"), never the GUID's realm ID.
+-- character (two of an account's characters may share one, with different surnames). `realm` is
+-- the ruleset ("PvE", see Realms below), or the realm's name where the client has no rulesets or
+-- an older build saved it, never the GUID's realm ID.
 -- `surname` is UnitName's second value (nil until the character logs in while a module uses the
 -- list), `class` the class token ("MAGE"), `money` copper, `seen` time() of the last write. Only
 -- items with a count are kept; `bank` is nil until the character has opened its bank.
@@ -27,11 +28,14 @@
 -- (Characters.Use(owner, { bankSlots = true })). Then each bank scan also keeps
 --
 --   bankSlots = { { bag, size, items = { [slot] = { id, count, link, icon, quality, bound } } }, ... },
---   bankSeen = time() of that scan
+--   bankSeen = time() of that scan,
+--   bankBags = { { bag, bought, item = { id, link, icon, quality, ... } }, ... }
 --
 -- one entry per bank container with slots, in the bank's order (the bank itself, then its bags
--- or tabs, then the reagent bank where the client has one). Without such a module nothing is kept
--- by slot, and what was kept stays as last seen.
+-- or tabs, then the reagent bank where the client has one). `bankBags` is the row of bag slots
+-- under them, in order: the container each one's bag is, whether the slot is bought, and the bag
+-- in it (nil where the client's bank has no such row). Without such a module nothing is kept by
+-- slot, and what was kept stays as last seen.
 --
 -- Up to 1.10.0 Item Count kept each character's bank counts under "Realm-Name" in its own data
 -- (data.ItemTooltips.banks). Layout 46 moves them here: each under the GUID the Profiles page's
@@ -43,12 +47,14 @@
 --   Characters.Use(owner, opts), Characters.Release(owner)  start and stop listening for `owner`
 --   Characters.List()            every character, as copies, this one marked `current`
 --   Characters.BankSlots(key)    a character's bank by slot as last seen, and when, or nil
+--   Characters.BankBagSlots(key) the bank's bag slots and the bags in them as last seen, or nil
 --   Characters.BankOpen()        whether this character is at its bank now
 --   Characters.Count(itemID)     every character holding the item, with its bag and bank counts
 --   Characters.Here(itemID)      this character's bag and bank counts, live where the game can
---   Characters.Current()         this character's key (its GUID), Characters.Realm() its realm
---   Characters.SameRealm(a, b)   whether two realms match, one not known (often, on Forever)
---                                counting as a match
+--   Characters.Current()         this character's key (its GUID)
+--   Characters.Realm()           this character's realm: on Forever its ruleset ("PvE", "PvP")
+--   Characters.SameRealm(a, b)   whether two realms match, one not known counting as a match
+--   Characters.RealmLabel(realm) a realm's name as the player reads it
 --   Characters.Label(character)  a character's name in its class color, for a line or a menu
 --   Characters.Forget(key)       drops another character
 --   Characters.OnChanged(fn)     `fn(key)` after a character's record changes
@@ -59,7 +65,8 @@ local pairs, ipairs, type, next, sort, format, strmatch, time = pairs, ipairs, t
     string.format, string.match, time
 local UnitGUID, UnitName, UnitClass, UnitLevel, GetRealmName, GetMoney = UnitGUID, UnitName, UnitClass,
     UnitLevel, GetRealmName, GetMoney
-local C_Item, C_Container = C_Item, C_Container
+local C_Item, C_Container, C_Bank = C_Item, C_Container, C_Bank
+local C_GameRules, RegionalUniqueNamesEnabled = C_GameRules, RegionalUniqueNamesEnabled
 
 local L = ns.L
 
@@ -113,13 +120,41 @@ function Characters.Current()
     end
 end
 
----This character's realm (GetRealmName, the ruleset's name), or nil when the game doesn't say.
----@return string?
-local function realmNow()
-    local realm = GetRealmName and GetRealmName()
-    return ns.IsText(realm, true) and realm or nil
+-- Realms ---------------------------------------------------------------------------------------
+-- Forever's realms are its rulesets, each a world of its own with its own auction house and mail,
+-- and a player can have characters on several. GetRealmName doesn't say which: it gives "" on the
+-- live game, and gave the same character "CAMWOW US2 Realm 3 PvE" and "... Realm 5 PvE" on a test
+-- realm. The game's rules do, read as AceDB reads them, whose keys here came out as "PvE" and
+-- "PvP" (docs/forever-api.md).
+
+-- Each ruleset, by the key it's saved under, and its name for the player.
+local RULESETS = {
+    PvE = L.CHARACTERS_RULESET_PVE,
+    PvP = L.CHARACTERS_RULESET_PVP,
+    RP = L.CHARACTERS_RULESET_RP,
+    ["RP-PvP"] = L.CHARACTERS_RULESET_RPPVP,
+    Hardcore = L.CHARACTERS_RULESET_HARDCORE,
+}
+
+-- The ruleset this character plays, or nil where the client can't say: one whose names aren't
+-- unique in the whole region has realms, and a rule it doesn't have can't be asked about.
+local function rulesetNow()
+    ---@type table<string, number>?
+    local rules = Enum and Enum.GameRule
+    if not (RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled() and C_GameRules
+        and C_GameRules.IsGameRuleActive and rules and rules.HardcoreRuleset and rules.RPRuleset
+        and rules.PvPRuleset) then
+        return nil
+    end
+    if C_GameRules.IsGameRuleActive(rules.HardcoreRuleset) then
+        return "Hardcore"
+    end
+    local pvp = C_GameRules.IsGameRuleActive(rules.PvPRuleset)
+    if C_GameRules.IsGameRuleActive(rules.RPRuleset) then
+        return pvp and "RP-PvP" or "RP"
+    end
+    return pvp and "PvP" or "PvE"
 end
-Characters.Realm = realmNow
 
 -- A realm as kept: nil for one not known, which 1.10.0's keys and Lib/Profiles.lua's records
 -- write as "".
@@ -127,16 +162,63 @@ local function knownRealm(realm)
     return ns.IsText(realm, true) and realm or nil
 end
 
----Whether two realms are the same as far as anyone can tell: equal, or either one not known. On
----Forever GetRealmName often gives "" (every live character's Profiles record has realm "", and
----every player Lib/Players.lua saw sits under "?"), so a character's realm may be known on one
----login and not the next, and one missing never means another realm.
+-- The ruleset a realm's name ends with ("PvE" for "Classic Beta PvE" and for "PvE" itself), else
+-- the name as it is.
+---@param realm string?
+---@return string?
+local function rulesetOf(realm)
+    if not realm or RULESETS[realm] then
+        return realm
+    elseif strmatch(realm, "RP%W?PvP$") then
+        return "RP-PvP"
+    end
+    for ruleset in pairs(RULESETS) do
+        if strmatch(realm, "%s" .. ruleset .. "$") then
+            return ruleset
+        end
+    end
+    return realm
+end
+
+-- GetRealmName's answer as it is, "" too: what 1.10.0 made its keys from.
+local function realmName()
+    local realm = GetRealmName and GetRealmName()
+    return ns.IsText(realm) and realm or ""
+end
+
+---This character's realm: on Forever its ruleset ("PvE", "PvP", "RP", "RP-PvP", or "Hardcore"),
+---else the realm's name, or nil when the game doesn't say. What saved data that differs between
+---realms is kept under.
+---@return string?
+local function realmNow()
+    return rulesetNow() or rulesetOf(knownRealm(realmName()))
+end
+Characters.Realm = realmNow
+
+---Whether two realms are the same as far as anyone can tell: the same ruleset or name, or either
+---one not known. A character that hasn't logged in since rulesets are kept has the name
+---GetRealmName gave, often none, so a missing one never means another realm, nor does a name that
+---says no ruleset beside a ruleset.
 ---@param a string?
 ---@param b string?
 ---@return boolean
 function Characters.SameRealm(a, b)
     a, b = knownRealm(a), knownRealm(b)
-    return a == nil or b == nil or a == b
+    if a == nil or b == nil then
+        return true
+    end
+    local first, second = rulesetOf(a), rulesetOf(b)
+    if first == second then
+        return true
+    end
+    return RULESETS[a] ~= nil and RULESETS[second] == nil or RULESETS[b] ~= nil and RULESETS[first] == nil
+end
+
+---A realm's name as the player reads it: a ruleset's in their language, else the name itself.
+---@param realm string
+---@return string
+function Characters.RealmLabel(realm)
+    return RULESETS[rulesetOf(realm)] or realm
 end
 
 -- Telling callers ------------------------------------------------------------------------------
@@ -177,8 +259,8 @@ local function mine(make)
         return type(entry) == "table" and entry or nil
     end
     -- 1.10.0 wrote GetRealmName() as it was, "" too: "-Name".
-    local name, realm = UnitName and UnitName("player"), realmNow() or ""
-    local old = ns.IsText(name, true) and oldKey(realm, name)
+    local name = UnitName and UnitName("player")
+    local old = ns.IsText(name, true) and oldKey(realmName(), name)
     entry = old and all[old]
     if type(entry) == "table" then
         all[old] = nil
@@ -320,6 +402,35 @@ local function slotItem(info)
     }
 end
 
+-- The bank's bag slots as Forever's bank shows them in a row: every one after the first, which is
+-- the bank itself, bought or not. The bag in one is an item of the container that holds the bank's
+-- bags, at the same number, and its contents are the bank container of that number
+-- (BankFrameMixin:RefreshBagButtons, BankItemButtonBagMixin:GetBagAndSlot and GetExactBankTabSlot,
+-- Blizzard_UIPanels_Game/Camelot/BankFrame.lua, wow-ui-source `forever` branch, build 71619, read
+-- 2026-12-25). Nil where the client's bank isn't that one.
+local function bankBagSlots()
+    local index, types = Enum and Enum.BagIndex, Enum and Enum.BankType
+    local held, first = index and index.Characterbanktab, index and index.CharacterBankTab_1
+    if not (held and first and types and types.Character and C_Bank and C_Bank.FetchMaxNumBankTabs
+        and C_Bank.FetchNumPurchasedBankTabs) then
+        return nil
+    end
+    local most = C_Bank.FetchMaxNumBankTabs(types.Character)
+    local bought = C_Bank.FetchNumPurchasedBankTabs(types.Character)
+    if not (ns.IsNumber(most) and ns.IsNumber(bought)) then
+        return nil
+    end
+    local list = {}
+    for slot = 2, most do
+        list[#list + 1] = {
+            bag = first + slot - 1,
+            bought = slot <= bought or nil,
+            item = slotItem(C_Container.GetContainerItemInfo(held, slot)),
+        }
+    end
+    return list
+end
+
 -- A count is waiting to run, and how many slots the last one this visit found.
 local bankWaits, bankSize = false, nil
 
@@ -361,6 +472,7 @@ local function scanBank(closing)
     entry.seen = time()
     if bySlot then
         entry.bankSlots = bySlot
+        entry.bankBags = bankBagSlots()
         entry.bankSeen = entry.seen
     end
     changed(Characters.Current())
@@ -500,12 +612,13 @@ end
 -- This realm's characters first, then each other realm's by its name; by name within a realm.
 local function byRealmAndName(here)
     return function(a, b)
-        local aHere, bHere = a.realm == here, b.realm == here
+        local aRealm, bRealm = rulesetOf(a.realm), rulesetOf(b.realm)
+        local aHere, bHere = aRealm == here, bRealm == here
         if aHere ~= bHere then
             return aHere
         end
-        if a.realm ~= b.realm then
-            return (a.realm or "") < (b.realm or "")
+        if aRealm ~= bRealm then
+            return (aRealm or "") < (bRealm or "")
         end
         if a.name ~= b.name then
             return a.name < b.name
@@ -599,6 +712,16 @@ function Characters.Count(itemID)
     return found
 end
 
+-- A kept slot's item, as a copy, or nil for an empty one.
+local function copyItem(item)
+    if type(item) == "table" and type(item.id) == "number" then
+        return {
+            id = item.id, count = item.count, link = item.link, icon = item.icon,
+            quality = item.quality, bound = item.bound,
+        }
+    end
+end
+
 ---A character's bank as it was laid out when last seen, kept while a module asked for it
 ---(Characters.Use's `bankSlots`): a list of the bank's containers in order, each
 ---`{ bag, size, items = { [slot] = { id, count, link?, icon?, quality?, bound? } } }`, as copies,
@@ -618,17 +741,35 @@ function Characters.BankSlots(key)
         if type(bag) == "table" and type(bag.size) == "number" and type(bag.items) == "table" then
             local items = {}
             for slot, item in pairs(bag.items) do
-                if type(slot) == "number" and type(item) == "table" and type(item.id) == "number" then
-                    items[slot] = {
-                        id = item.id, count = item.count, link = item.link, icon = item.icon,
-                        quality = item.quality, bound = item.bound,
-                    }
+                if type(slot) == "number" then
+                    items[slot] = copyItem(item)
                 end
             end
             bags[#bags + 1] = { bag = bag.bag, size = bag.size, items = items }
         end
     end
     return bags, entry.bankSeen
+end
+
+---The row of bag slots of a character's bank as last seen with `Characters.BankSlots`, in order, as
+---copies: `bag` the container the slot's bag is there (a `bag` of BankSlots, when one is in it),
+---`bought` whether the slot is, and `item` the bag itself, as an item there is. Nil when it wasn't
+---kept: a bank last seen before the row was, or a client whose bank has none.
+---@param key string a character's key (Characters.List's)
+---@return { bag: number, bought: boolean, item: table? }[]?
+function Characters.BankBagSlots(key)
+    local entry = type(key) == "string" and (saved() or {})[key]
+    local slots = type(entry) == "table" and entry.bankBags
+    if type(slots) ~= "table" then
+        return nil
+    end
+    local list = {}
+    for _, slot in ipairs(slots) do
+        if type(slot) == "table" and type(slot.bag) == "number" then
+            list[#list + 1] = { bag = slot.bag, bought = slot.bought == true, item = copyItem(slot.item) }
+        end
+    end
+    return list
 end
 
 -- Forgetting -----------------------------------------------------------------------------------
@@ -684,7 +825,7 @@ local function label(character, here)
     local full = Characters.FullName(character.name, character.surname)
     local name = color and ns.Colors.Text(color, full) or full
     if not Characters.SameRealm(character.realm, here) then
-        return format(L.CHARACTERS_OTHER_REALM, name, character.realm)
+        return format(L.CHARACTERS_OTHER_REALM, name, Characters.RealmLabel(character.realm))
     end
     return name
 end

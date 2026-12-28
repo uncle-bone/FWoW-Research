@@ -81,8 +81,6 @@ L.ALREADYKNOWN_PART_LOOKUP = "reading item tooltips" -- its row on the Profiler 
 L.ALREADYKNOWN_DESC = "Mark recipes, mounts, pets, toys, and other items you already know or "
     .. "have with a green check on their icon."
 -- On another mark's Corner while the check is in that corner too.
-L.ALREADYKNOWN_CONFLICT = "Already Known puts its check in this corner too, so the two "
-    .. "overlap. Pick another corner, or its Tint."
 L.ALREADYKNOWN_CORNER_DESC = "Which corner of the item's icon the check sits in."
 L.ALREADYKNOWN_SIZE = "Check Size"
 L.ALREADYKNOWN_STYLE = "Mark Style"
@@ -114,8 +112,6 @@ L.APPEARANCEICONS_DESC = "Mark gear whose appearance you haven't collected yet, 
     .. "that make it, with the transmogrifier icon."
 L.APPEARANCEICONS_CORNER_DESC = "Which corner of the item's icon the transmogrifier icon sits in."
 -- On another mark's Corner while the icon is in that corner too.
-L.APPEARANCEICONS_CONFLICT = "Appearance Icons puts its icon in this corner too, so the two "
-    .. "overlap. Pick another corner for one of them."
 L.APPEARANCEICONS_SIZE = "Icon Size"
 L.APPEARANCEICONS_BAGS_DESC = "Mark gear in your bags."
 L.APPEARANCEICONS_BANK_DESC = "Mark gear in the bank and guild bank."
@@ -147,8 +143,6 @@ L.DISENCHANTICONS_SKIP_SOLD_DESC = "Leave the icon off an item a vendor pays mor
     .. "no price yet is still marked."
 L.DISENCHANTICONS_CORNER_DESC = "Which corner of the item's icon the Disenchant icon sits in."
 -- On another mark's Corner while the icon is in that corner too.
-L.DISENCHANTICONS_CONFLICT = "Disenchant Icons puts its icon in this corner too, so the two "
-    .. "overlap. Pick another corner for one of them."
 L.DISENCHANTICONS_ICON = "Icon"
 L.DISENCHANTICONS_ICON_DESC = "Which art marks an item you can disenchant."
 L.DISENCHANTICONS_ICON_ROLL = "Loot Roll Crystal" -- the loot roll's Disenchant button
@@ -175,11 +169,6 @@ L.DISENCHANTICONS_BAGS_DESC = "Mark items in your bags you can disenchant."
 L.DISENCHANTICONS_BANK_DESC = "Mark items in the bank and guild bank you can disenchant."
 L.DISENCHANTICONS_AUCTION_DESC = "Mark items in the auction house's lists you could buy to disenchant."
 L.DISENCHANTICONS_LOOT_DESC = "Mark items in the loot window and on loot rolls you can disenchant."
-
--- Enchanting (its parts are QuickDisenchant, below, and AutoConfirm, in Automation.lua)
-L.ENCHANTING_TITLE = "Enchanting" -- the profession, as the game names it
-L.ENCHANTING_DESC = "Disenchant the item under the mouse with one key, and have the popups an "
-    .. "enchant asks answered for you."
 
 -- QuickDisenchant
 L.QUICKDISENCHANT_TITLE = "Quick Disenchant"
@@ -226,8 +215,6 @@ L.BINDMARKS_TEXT = "BoE"
 L.BINDMARKS_CORNER_DESC = "Which corner of the item's icon the mark sits in."
 L.BINDMARKS_SIZE = "Mark Size"
 -- On another mark's Corner while the mark is in that corner too.
-L.BINDMARKS_CONFLICT = "Bind on Equip Marks puts its mark in this corner too, so the two "
-    .. "overlap. Pick another corner for one of them."
 L.BINDMARKS_COMMON = "Poor and Common Items"
 L.BINDMARKS_COMMON_DESC = "Mark gray and white items too. Without it, only uncommon items and "
     .. "better are marked."
@@ -258,8 +245,6 @@ L.EQUIPMENTSETICONS_COLOR_RED = "Red"
 L.EQUIPMENTSETICONS_CORNER_DESC = "Which corner of the item's icon the mark sits in."
 L.EQUIPMENTSETICONS_SIZE = "Icon Size"
 -- On another mark's Corner while the icon is in that corner too.
-L.EQUIPMENTSETICONS_CONFLICT = "Equipment Set Icons puts its icon in this corner too, so the two "
-    .. "overlap. Pick another corner for one of them."
 L.EQUIPMENTSETICONS_BAGS_DESC = "Mark items in your bags that are in an equipment set."
 L.EQUIPMENTSETICONS_BANK_DESC = "Mark items in the bank that are in an equipment set."
 
@@ -300,10 +285,41 @@ L.ITEMCOUNT_OTHERS_DESC = "Add a line for each of your other characters on this 
     .. "the item, with its name in its class color. A character shows once it has logged in with "
     .. "Item Count on."
 
--- EasyDelete
+-- ItemPopups (its parts: EasyDelete, AutoConfirm, EquipBind, LootBind, RollBind)
 L.EASYDELETE_TITLE = "Easy Delete"
 -- [quotes: DELETE_ITEM_CONFIRM_STRING]
 L.EASYDELETE_DESC = "Type DELETE for you when you destroy a good item."
+L.ITEMPOPUPS_TITLE = "Item Popups"
+-- [quotes: DELETE_ITEM_CONFIRM_STRING]
+L.ITEMPOPUPS_DESC = "Answer the popups the game asks about an item for you: typing DELETE, "
+    .. "replacing an enchant, and binding it to you."
+L.AUTOCONFIRM_TITLE = "Auto Confirm"
+L.AUTOCONFIRM_ENCHANTS = "Auto Confirm Enchants"
+L.AUTOCONFIRM_DESC = "Answer Yes to the popup that asks before an enchant replaces the one an item "
+    .. "has, so leveling Enchanting takes one click per enchant."
+L.AUTOCONFIRM_REPLACE = "Replacing an Enchant"
+L.AUTOCONFIRM_REPLACE_DESC = "Confirm an enchant that replaces the one the item already has."
+L.AUTOCONFIRM_BIND = "Binding the Item"
+L.AUTOCONFIRM_BIND_DESC = "Confirm an enchant that binds the item to you. The item can't be "
+    .. "traded or sold at auction afterwards."
+L.AUTOCONFIRM_TRADEBIND = "Binding in a Trade"
+L.AUTOCONFIRM_TRADEBIND_DESC = "Close the warning that an enchant cast in the trade window may "
+    .. "bind the item, so the trade can go on."
+L.AUTOCONFIRM_EQUIPBIND = "Auto Confirm Equipping"
+L.AUTOCONFIRM_EQUIPBIND_DESC = "Confirm the warning that equipping an item will bind it to you, so "
+    .. "it goes on at once. The item binds to you without asking: it can't be traded or sold at "
+    .. "auction afterwards."
+L.AUTOCONFIRM_LOOTBIND = "Auto Confirm Looting"
+L.AUTOCONFIRM_LOOTBIND_DESC = "Confirm the warning that looting an item will bind it to you, so "
+    .. "it goes to your bags at once. The item binds to you without asking, in a group too: it "
+    .. "can't be traded or sold at auction afterwards."
+L.AUTOCONFIRM_ROLLBIND = "Auto Confirm Rolls"
+L.AUTOCONFIRM_ROLLBIND_DESC = "Confirm the warning after you roll on an item that binds when picked "
+    .. "up. You still pick each roll yourself."
+L.AUTOCONFIRM_ROLLNEED = "Need" -- a roll
+L.AUTOCONFIRM_ROLLNEED_DESC = "Confirm your Need rolls."
+L.AUTOCONFIRM_ROLLGREED = "Greed" -- a roll
+L.AUTOCONFIRM_ROLLGREED_DESC = "Confirm your Greed rolls, and Transmog rolls where that button takes its place."
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "Delete Junk for Loot"
@@ -509,10 +525,15 @@ L.ITEMQUESTS_DESC = "Name the quests an item is for, from QuestieDB: one it star
     .. "gives you to use. Quests in your log come first, and done ones are gray."
 L.ITEMQUESTS_LINE = "Quest" -- the tooltip line's label
 L.ITEMQUESTS_LEVEL_NAME = "%s %s" -- the quest's level ("[12]"), its name
-L.ITEMQUESTS_STATE = "%s %s" -- the quest, where it stands (ITEMQUESTS_IN_LOG or ITEMQUESTS_DONE)
+L.ITEMQUESTS_STATE = "%s %s" -- the quest, where it stands (ITEMQUESTS_IN_LOG, _NOT_IN_LOG, or _DONE)
 L.ITEMQUESTS_IN_LOG = "(in log)" -- in the quest log
+L.ITEMQUESTS_NOT_IN_LOG = "(not in log)" -- not in the quest log, and not done
 L.ITEMQUESTS_DONE = "(done)" -- the quest is done
 L.ITEMQUESTS_MORE = { "%d more quest", "%d more quests" } -- after the lines, the quests not named
+L.ITEMQUESTS_GROUPED = "One Quests Label"
+L.ITEMQUESTS_GROUPED_DESC = "Put every quest under one \"Quests\" label, and mark only the ones "
+    .. "that aren't in your log. Turned off, each quest has a label of its own, and the ones in "
+    .. "your log are marked."
 L.ITEMQUESTS_LINES = "Lines"
 L.ITEMQUESTS_LINES_DESC = "The most quests named on one tooltip. The rest are counted on a last line."
 L.ITEMQUESTS_SHOW_IN_LOG = "Quests in Your Log"
@@ -639,6 +660,12 @@ L.QUICKPOST_PRICE_CHECK = "Check Price First"
 L.QUICKPOST_QUEST = "Quest Items"
 L.QUICKPOST_QUEST_DESC = "List quest items that can be sold at auction too. Off leaves them out, so one "
     .. "a quest still needs is never a click from sold."
+L.QUICKPOST_GROUPS = "Group Items"
+L.QUICKPOST_GROUPS_DESC = "List the items ready to post apart from those with a price to check, "
+    .. "and show items whose last price is over a day old too. The total goes in a bar at the "
+    .. "bottom."
+L.QUICKPOST_GROUP_READY = "Ready to Post" -- a header in Quick Post's list
+L.QUICKPOST_GROUP_CHECK = "Price to Check" -- the other header
 L.QUICKPOST_TIP_CUT = "Auction House Cut"
 L.QUICKPOST_TIP_CUT_DESC = "Show the auction house's cut on the Post button's tooltip. What you receive is "
     .. "shown either way."
@@ -753,8 +780,8 @@ L.RECIPESHOPPING_CHECK_LISTINGS = "Prices can't be checked while the auction hou
 
 -- Bags
 L.BAGS_TITLE = "Bags"
-L.BAGS_DESC = "Count your free bag slots, open containers by themselves, make deleting quicker, and "
-    .. "put a stone, oil, or poison on your weapon with a right click."
+L.BAGS_DESC = "Count your free bag slots, see your bank from anywhere, open containers by "
+    .. "themselves, and pick locks, disenchant, or buff your weapon straight from your bags."
 
 -- BagSlotCounter
 L.BAGSLOTCOUNTER_TITLE = "Bag Slot Counter"
@@ -825,6 +852,10 @@ L.BANKSNAPSHOT_SEEN = "Last seen %s" -- how long ago, such as "3h ago"
 L.BANKSNAPSHOT_NEVER = "Not seen yet"
 L.BANKSNAPSHOT_EMPTY = "Open your bank once with Bank Snapshot on to see it here."
 L.BANKSNAPSHOT_HINT = "<Click to see your bank>"
+L.BANKSNAPSHOT_BAG_SLOTS = "Bag Slots:" -- [game: BAGSLOTTEXT_COLON]
+L.BANKSNAPSHOT_BAG = "Bag Slot" -- [game: BANK_BAG]
+L.BANKSNAPSHOT_BAG_LOCKED = "Purchasable Bag Slot" -- [game: BANK_BAG_PURCHASE]
+L.BANKSNAPSHOT_PAGE = "Page %d" -- [game: PAGE_NUMBER]
 L.BANKSNAPSHOT_COMMAND = "show your bank as you last saw it"
 L.BANKSNAPSHOT_OFF = "Bank Snapshot is off."
 L.BANKSNAPSHOT_BINDING = "Show Bank Snapshot" -- in Blizzard's Key Bindings
@@ -877,22 +908,22 @@ L.WAYLAIDCRATES_TITLE = "Waylaid Crates"
 L.WAYLAIDCRATES_DESC = "Help fill your Waylaid Crates: what each bundle a crate takes costs at auction, and an "
     .. "auction house category listing every item your crates still need, priced by Auction "
     .. "Prices."
-L.WAYLAIDCRATES_COSTS = "Bundle Costs"
+L.WAYLAIDCRATES_COSTS = "Waylaid Crate Costs"
 L.WAYLAIDCRATES_COSTS_DESC = "On a Waylaid Crate, show what buying each bundle it takes costs "
     .. "at the auction house (the count times the item's lowest buyout), beside or under each "
     .. "bundle."
-L.WAYLAIDCRATES_NO_PRICES = "Bundle Costs needs Auction House's Auction Prices."
-L.WAYLAIDCRATES_NO_PRICES_DESC = "Without auction prices, Bundle Costs has nothing to price, so a "
-    .. "crate's tooltip shows its bundles as the game does, with no costs."
+L.WAYLAIDCRATES_NO_PRICES = "Waylaid Crate Costs needs Auction House's Auction Prices."
+L.WAYLAIDCRATES_NO_PRICES_DESC = "Without auction prices, Waylaid Crate Costs has nothing to "
+    .. "price, so a crate's tooltip shows its bundles as the game does, with no costs."
 L.WAYLAIDCRATES_SAMPLE = "To see the costs, pick the crate in Auction Prices' preview."
-L.WAYLAIDCRATES_SAMPLE_DESC = "The page shows the item tooltip once, in Auction Prices' band: Bundle Costs "
-    .. "draws its costs on the crate there."
+L.WAYLAIDCRATES_SAMPLE_DESC = "The page shows the item tooltip once, in Auction Prices' band: "
+    .. "Waylaid Crate Costs draws its costs on the crate there."
 L.WAYLAIDCRATES_COSTS_POSITION = "Position"
 L.WAYLAIDCRATES_COSTS_POSITION_DESC = "Choose where each bundle's cost goes on the crate's tooltip."
 L.WAYLAIDCRATES_COSTS_BELOW = "Under Each Bundle"
 L.WAYLAIDCRATES_COSTS_BESIDE = "Beside Each Bundle"
 L.WAYLAIDCRATES_NO_PRICE = "No price"
-L.WAYLAIDCRATES_LIST = "Auction House Category"
+L.WAYLAIDCRATES_LIST = "Waylaid Crates Category"
 L.WAYLAIDCRATES_LIST_DESC = "Add a Waylaid Crates category to the auction house, at the top or the "
     .. "bottom, listing every item your crates still need, less what's in your bags and bank."
 L.WAYLAIDCRATES_LIST_POSITION = "Position"
@@ -1154,9 +1185,9 @@ L.UPGRADEARROWS_UNKNOWN_LIST = "Stats without a weight: %s"
 
 -- Loot
 L.LOOT_TITLE = "Loot"
-L.LOOT_DESC = "Take everything at once, see what you loot in a few lines on screen, place the Need, "
-    .. "Greed, and Pass rolls where you want them, and have Greed or Pass rolled for you on loot you "
-    .. "don't want."
+L.LOOT_DESC = "Take everything at once, see what you loot in a few lines on screen, place the "
+    .. "Need, Greed, and Pass rolls where you want them or have some rolled for you, and make room "
+    .. "for loot when your bags are full."
 
 -- AutoRoll
 L.AUTOROLL_TITLE = "Auto Roll"
@@ -1237,6 +1268,9 @@ L.LOOTLOG_GROW_DESC = "Where a new line comes in: at the bottom, pushing the old
     .. "the top, pushing them down."
 L.LOOTLOG_ALIGN_DESC = "Which side of the log the lines start from. On the right, the icon comes "
     .. "last."
+L.LOOTLOG_SHADE = "Shade Behind Lines"
+L.LOOTLOG_SHADE_DESC = "Draw a soft dark band behind each line that fades out to one side, so "
+    .. "loot stays easy to read over a bright place."
 L.LOOTLOG_REPUTATION = "Reputation"
 L.LOOTLOG_REPUTATION_DESC = "Show the reputation you gain and lose, by faction."
 L.LOOTLOG_EXPERIENCE = "Experience" -- [game: COMBAT_XP_GAIN]

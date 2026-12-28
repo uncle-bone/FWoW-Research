@@ -50,6 +50,8 @@ L.FRAMES_BORDER_STYLE = "邊框樣式"
 L.FRAMES_BORDER_STYLE_DESC = "玩家框架：玩家框架的條與施法條周圍的細青銅邊，黑色背景。滑鼠提示：遊戲滑鼠提示的細邊框，深藍色背景。"
 L.FRAMES_BORDER_STYLE_HUD = "玩家框架"
 L.FRAMES_BORDER_STYLE_TOOLTIP = "滑鼠提示"
+L.FRAMES_BORDER_STYLE_STONE = "石框" -- a border choice: the game's dialog border
+L.FRAMES_BORDER_STYLE_GOLD = "金框" -- a border choice: the game's gold dialog border
 L.FRAMES_BORDER_SIZE = "邊框粗細"
 L.FRAMES_BORDER_SIZE_DESC = "邊框有多粗。較粗的邊框向外延伸，裡面的內容不會被擠壓。"
 L.FRAMES_BACKGROUND = "背景不透明度"
@@ -168,7 +170,7 @@ L.SET_USAGE = "用法：/fpp set <module> <option> [value]"
 L.MODULE_STATE_ALLOWED = "%s：%s（on、off）。" -- module name, on/off
 L.NO_OPTION = "%s沒有名為%s的選項。輸入/fpp options %s可列出所有選項。" -- module, option, module
 L.OPTION_STATE = "%s %s：%s。" -- module, option, value
-L.OPTION_STATE_ALLOWED = "%s %s：|cffffd100%s|r（%s）。" -- module, option, value, allowed values
+L.OPTION_STATE_ALLOWED = "%s %s：%s（%s）。" -- module, option, value, allowed values
 L.CHAT_MESSAGES = "聊天訊息" -- a module's dropdown for what it says in chat by itself
 L.CHAT_MESSAGES_GLOBAL = "全域" -- Chat Messages' choice: whatever the Text Style module's Chat Messages Style sets
 L.CHAT_MESSAGES_OFF = "關閉" -- Chat Messages' choice that says nothing
@@ -198,16 +200,16 @@ L.CATEGORY_QUESTS = "任務"
 L.CATEGORY_SYSTEM = "系統"
 L.CATEGORY_UNITS = "單位"
 L.CATEGORY_OTHER = "其他"
-L.CATEGORY_DEVELOPER = "開發者"
+L.CATEGORY_TOOLS = "工具"
 L.GROUP_BLURB_INTERFACE = "快捷列、視窗和畫面上的內容"
-L.GROUP_BLURB_UNITS = "單位框架、名條和單位提示資訊"
-L.GROUP_BLURB_ITEMS = "背包、戰利品、商人和拍賣場"
+L.GROUP_BLURB_UNITS = "單位框架、名條、提示資訊、目標標記和稀有怪"
+L.GROUP_BLURB_ITEMS = "背包、戰利品、商人、拍賣場和郵件"
 L.GROUP_BLURB_MAP = "世界地圖、小地圖和移動"
 L.GROUP_BLURB_QUESTS = "任務追蹤器、任務日誌和任務給予者"
 L.GROUP_BLURB_CHAT = "聊天視窗、訊息和邀請"
 L.GROUP_BLURB_CHARACTER = "你的裝備、法術和專業技能"
-L.GROUP_BLURB_SYSTEM = "Forever++ 本身和遊戲客戶端"
-L.GROUP_BLURB_DEVELOPER = "找出問題的工具"
+L.GROUP_BLURB_SYSTEM = "Forever++ 本身、遊戲客戶端和其他插件"
+L.GROUP_BLURB_TOOLS = "屬性權重、採集地圖、控制器模式和找出問題的工具"
 L.DEBUG = "偵錯"
 L.SETTINGS_AFTER_COMBAT = "設定將在戰鬥結束後開啟。"
 L.ABOUT = "關於" -- the page with the version, links, credits, and commands
@@ -225,13 +227,18 @@ L.SETTINGS_CONTROLLER_HIDDEN_DESC = "控制器介面會隱藏這個模組所變�
 L.SETTINGS_CONTROLLER_LIMITED = "在控制器介面下功能受限。"
 L.SETTINGS_CONTROLLER_LIMITED_DESC = "這個模組的部分或全部功能需要滑鼠點擊、拖曳、按住按鍵，"
     .. "或是控制器游標無法觸及的視窗，因此控制器介面開啟時無作用。"
--- An option XP Bar Text and Reputation Bar Text share (Lib/StatusBars.lua)
-L.STATUSBARS_SOLID = "完整進度條"
-L.STATUSBARS_SOLID_DESC = "移除進度條上的分隔線，讓它成為一條完整的進度條。"
 -- The tooltip of the padlock in a locked module's checkbox's place
 L.SETTINGS_LOCKED = "已關閉並鎖定：遊戲使這個模組的功能失效。詳情請見它的設定。"
-L.SETTINGS_OPTIONS = "選項" -- the header over its options
+L.SETTINGS_OPTIONS = "選項" -- the header over its options, and the link to them on a tool's own page
 L.SETTINGS_NO_OPTIONS = "這個模組沒有選項。"
+L.SETTINGS_EXTRAS = "附加功能" -- the header over a module's parts that are a checkbox and nothing more
+L.SETTINGS_LOOK_TEXT = "文字外觀" -- one row that stands for a text's outline and Smooth Text
+L.SETTINGS_LOOK_BOX = "邊框外觀" -- one row that stands for a box's border and background
+L.SETTINGS_LOOK_TEXT_DESC = "顯示此文字外觀的設定：%s。" -- the settings' names
+L.SETTINGS_LOOK_BOX_DESC = "顯示此邊框外觀的設定：%s。" -- the settings' names
+L.SETTINGS_LOOK_GLOBAL = "跟隨文字樣式" -- on Text Look's row; Text Style is a module's title
+L.SETTINGS_LOOK_DEFAULT = "預設" -- on Box Look's row while nothing in it was changed
+L.SETTINGS_LOOK_CUSTOM = "自訂" -- on either row once something in it was changed
 L.SETTINGS_CONFLICT_GO = "前往%s" -- an option's name
 L.PREVIEW_TITLE = "預覽" -- the header over it
 L.PREVIEW_DESC = "一個內容虛構的範例，依你目前的設定繪製。你自己的介面保持不變。"
@@ -296,9 +303,6 @@ L.ICONMARK_PIXELS = "%d像素" -- a size or padding slider's value
 L.ICONMARK_SIZE_DESC = "標示在全尺寸圖示上的大小。較小的圖示上（例如拍賣場的）會更小。"
 L.ICONMARK_PADDING = "內邊距"
 L.ICONMARK_PADDING_DESC = "標示與所在角落的距離：設為2時，左上角的標示會向右移2像素、向下移2像素。"
--- Under a mark's Corner option while Upgrade Arrows has an arrow in the same corner
-L.ICONMARK_CONFLICT_ARROW = "「升級箭頭」也會在這個角落顯示箭頭，兩者會重疊。請為其中一個選擇其他角落。"
-L.ICONMARK_CONFLICT_DOWN = "「升級箭頭」也會在這個角落顯示降級箭頭，兩者會重疊。請為其中一個選擇其他角落。"
 L.ICONMARK_SECTION_SHOW = "顯示位置" -- the header over the places a module marks items in
 L.ICONMARK_SECTION_MARK = "標示"
 L.ICONMARK_PLACE_BAGS = "背包"
@@ -324,16 +328,16 @@ L.SETTINGS_NO_MATCH = "沒有符合「%s」的內容。" -- the search text
 L.SETTINGS_MORE_RESULTS = "還有%d項" -- under a search's results: how many more it found than it lists
 -- The Settings page: a tab per group, a module's head, and its parts
 L.SETTINGS_GROUP_COUNT = "已開啟的模組：%d/%d" -- in a group tab's tooltip
-L.SETTINGS_PARTS_ON = "已開啟%d/%d" -- beside a module's title: how many of its parts are on
 L.SETTINGS_OPTION_COUNT = { "%d個選項" } -- at the end of a part's row
 L.SETTINGS_MATCH_COUNT = { "%d項相符" } -- on a module's bar in a search's results: how many of its parts and options were found
 L.SETTINGS_OPEN_PAGE = "開啟頁面" -- a button: opens the module's own page (CPU Profiler's, Debug's)
 L.SETTINGS_OPEN = "開啟" -- a button beside the name of a part's own page
+L.SETTINGS_RESET_PAGE = "重置頁面" -- in a module's head: puts the module back to its defaults
+L.SETTINGS_RESET_PAGE_DESC = "將此模組及其選項恢復為預設值，會先詢問。"
 L.SETTINGS_EXAMPLES = "範例" -- a checkbox in a module's head: shows or hides every module's previews and chat examples
 L.SETTINGS_EXAMPLES_DESC = "在每個模組的頁面上顯示它所改變內容的預覽，以及它在聊天中發送的內容。"
-L.SETTINGS_TOOLS = "工具"
-L.SETTINGS_TOOLS_BLURB = "各模組自己的頁面，集中在一處" -- the tab's tooltip
 L.SETTINGS_TOOL_NEEDS = "開啟「%s」後才能開啟此頁面。" -- a module's name, or "Module > Part"
+L.SETTINGS_SEARCH_MODULES = { "搜尋%d個模組" } -- gray text in the empty search box
 -- The two places the Settings page is drawn: a window of our own, and the game's options.
 L.SETTINGS_MODULE_DEFAULTS_ASK = "要將這個模組的選項重置為預設值嗎？\n\n%s" -- the module's name
 -- The states the Settings page's search can be narrowed to
@@ -347,6 +351,10 @@ L.SETTINGS_KEY_DESC = "點擊後按下一個按鍵或滑鼠按鍵。按Esc或再
 L.SETTINGS_KEY_PRESS = "請按鍵……" -- on a key's button while it waits for one
 L.SETTINGS_KEY_ASK = "%s已設定給「%s」。\n\n要改為用於「%s」嗎？" -- the key, what it does now, what it would do
 L.SETTINGS_KEY_NEEDS = "需要開啟%s。" -- an option's name
+L.SETTINGS_KEY_OFF = "%s已關閉" -- a module's or part's name, in place of its keys
+L.SETTINGS_KEY_MODULE = "模組" -- the column with each key's module
+-- [quotes: GAMEMENU_OPTIONS, SETTINGS_KEYBINDINGS_LABEL]
+L.SETTINGS_KEYS_SAME = "與選項 > 按鍵綁定 > Forever++中的按鍵相同"
 -- [quotes: KEY_BINDINGS]
 L.SETTINGS_KEYS_DESC = "依模組列出Forever++的所有按鍵，可直接在此設定。"
     .. "遊戲的「按鍵設定」中Forever++底下也有這些按鍵。"
@@ -375,6 +383,15 @@ L.PRESETS_DEVELOPER_DESC = "在預設值之上，加上開發者自己使用的�
 L.PRESETS_OFF = "關閉所有模組" -- a preset: every module off, beside Recommended Defaults
 L.PRESETS_OFF_DESC = "所有模組都關閉。在你開啟模組之前，Forever++不做任何變更。"
 L.PRESETS_WELCOME = "歡迎使用 Forever++。所有模組已關閉。建議預設值會啟用自動操作並變更暴雪介面。也可輸入 /fpp 在設定中個別選擇模組。"
+L.WELCOME_TITLE = "歡迎" -- the welcome window's title, after the addon's name
+L.WELCOME_HEADING = "選擇要開啟的內容"
+L.WELCOME_OFF = "在你開啟之前，什麼都不會改變。適合搭配ElvUI這類完整的介面替換插件。點擊「開始」"
+    .. "會打開設定，可逐一選擇模組。" -- on the All Modules Off card; Start is WELCOME_START
+L.WELCOME_RECOMMENDED = "大多數玩家需要的模組。其中一些會自動執行動作，例如在商人處修理，另一些"
+    .. "會變更暴雪本身的聊天、浮動提示和單位框架。" -- on the Recommended Defaults card
+L.WELCOME_MORE = { "以及另外%d個" } -- after a card's few module names
+L.WELCOME_LATER = "可隨時在設定中更改：/fpp"
+L.WELCOME_START = "開始" -- the welcome window's button
 L.PROFILES_COPY_OF = "%s的複本" -- a profile
 L.PROFILES_FROM_DEFAULTS = "建議預設值"
 L.PROFILES_IN_USE = "此角色正在使用"
@@ -389,6 +406,9 @@ L.PROFILES_RENAME_ASK = "將%s重新命名為：" -- profile
 L.PROFILES_DELETE = "刪除"
 L.PROFILES_DELETE_DESC = "刪除%s。使用它的角色會改回「預設」。" -- profile
 L.PROFILES_DELETE_ASK = "要刪除%s嗎？使用它的角色會改回「預設」。" -- profile
+L.PROFILES_RESET = "重置..." -- a button
+L.PROFILES_RESET_DESC = "將%s的所有模組和選項恢復為預設值或某個範本，會先詢問。" -- profile
+L.PROFILES_RESET_OTHER = "只能重置此角色正在使用的設定檔。"
 L.PROFILES_CHARACTERS_HEADER = "角色"
 L.PROFILES_CHARACTER_LINE = "等級%d %s" -- level, class
 L.PROFILES_THIS_CHARACTER = "此角色"
@@ -419,6 +439,9 @@ L.PROFILES_IMPORT_NEWER = "這個設定檔來自較新版本的Forever++。請�
 L.PROFILES_IMPORTED = "匯入的設定檔" -- the name of an import whose own name is empty
 L.PROFILES_IMPORT_DONE = "已匯入%s。" -- profile
 L.PROFILES_MODULES_NOTE = "設定檔：%s" -- beside the Modules page's title, with more than one
+L.PROFILES_PICK = "設定檔" -- beside the dropdown at the top of the Settings window that picks this character's profile
+L.PROFILES_PICK_DESC = "將此角色切換到另一個設定檔。"
+L.PROFILES_MANAGE = "管理設定檔..." -- that dropdown's last entry, which opens the Profiles page
 L.DEFAULTS_ASK_PROFILE = "要將%s設定檔的Forever++設定恢復為預設值嗎？所有使用它的角色也會跟著改變。" -- profile
 
 -- Lib/Characters.lua: this account's characters, for Item Count's Other Characters and
@@ -429,6 +452,11 @@ L.CHARACTERS_FORGET_DESC = "選擇你的另一個角色（例如已刪除的角�
 L.CHARACTERS_FORGET_ASK = "忘記%s？這會清除所有設定檔共用的金幣、背包和銀行紀錄。重新登入並開啟銀行即可重新記錄。" -- character
 L.CHARACTERS_NONE = "還沒有記住其他角色。登入每個角色即可加入。"
 L.CHARACTERS_OTHER_REALM = "%s (%s)" -- a character's name, its realm
+L.CHARACTERS_RULESET_PVE = "一般"
+L.CHARACTERS_RULESET_PVP = "PvP"
+L.CHARACTERS_RULESET_RP = "角色扮演"
+L.CHARACTERS_RULESET_RPPVP = "RP PvP"
+L.CHARACTERS_RULESET_HARDCORE = "專家模式"
 
 -- Settings: Changelog page. The notes themselves are in Changelog.lua.
 L.CHANGELOG = "更新記錄"
@@ -449,7 +477,6 @@ L.CHANGELOG_COMMANDS = "指令"
 
 -- Settings: the About page
 L.HOME_TAGLINE = "為WoW Forever的預設介面帶來各種小小的增添與改變。"
-L.HOME_DEFAULTS = "預設值"
 -- The popup of the Defaults button at the top right of the Modules, Changelog, and About pages
 L.DEFAULTS_ASK = "要將Forever++的所有設定恢復為預設值嗎？遊戲的其他設定維持不變。"
 L.DEFAULTS_DEVELOPER = "開發者的預設值"
@@ -465,7 +492,6 @@ L.LANGUAGE_DESC = "Forever++文字使用的語言。「遊戲用戶端」表示�
 L.LANGUAGE_WARNING = "選擇遊戲用戶端以外的語言時，部分文字可能無法正常顯示（會變成方塊），"
     .. "而且Forever++中的遊戲內建名稱仍為英文。"
 L.LANGUAGE_RELOAD = "以%s顯示Forever++？這會重新載入介面。" -- the language's name
-L.HOME_LINKS = "連結"
 L.HOME_LINK_CURSEFORGE = "CurseForge"
 L.HOME_LINK_WAGO = "Wago"
 L.HOME_LINK_SOURCE = "原始碼"

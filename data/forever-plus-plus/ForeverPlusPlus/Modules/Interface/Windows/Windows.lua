@@ -1,11 +1,13 @@
 -- Windows: what Forever++ adds to Blizzard's own windows, in parts: Movable Windows (drag and
 -- resize them), AddOns List (a plainer list, and AddOn sets), Local Time in Calendar (the
--- calendar's times in the player's own), and Macro Icon Search (a search box in the macro icon
--- picker). Each part is a file in this folder, written as the module it was.
+-- calendar's times in the player's own), Macro Icon Search (a search box in the macro icon
+-- picker), and Friends and Who List Colors (names there in class colors). Each part is a file in
+-- this folder.
 --
--- Up to 1.10.0 these were four modules, MovableWindows, AddOnsList, LocalTime, and
+-- Up to 1.10.0 the first four were modules, MovableWindows, AddOnsList, LocalTime, and
 -- MacroIconSearch. The move below (layout 33) gives each old module's on/off to its part and its
--- settings and data to this module, each profile's window places and sizes among them.
+-- settings and data to this module, each profile's window places and sizes among them. Friends and
+-- Who List Colors was an option of Unit Frames' Class Colors.
 local _, ns = ...
 
 local L = ns.L

@@ -22,6 +22,8 @@ interface PackedMesh {
   tx?: Record<string, string>;
   /** Baked animation: vertex positions per frame (Int16, same scale as p), normals per frame, loop length in seconds. */
   f?: string[]; fn?: string[]; fd?: number;
+  /** Degrees to turn it, clockwise seen from above (from the room table, not in the file). */
+  turn?: number;
 }
 
 /** Hyjal Summit rooms are outdoor: a terrain disc, a platform model and placed props, with their textures inside. */
@@ -60,6 +62,18 @@ function positions(mesh: PackedMesh) {
   const packed = decode(mesh.p, Int16Array);
   const out = new Float32Array(packed.length);
   for (let i = 0; i < packed.length; i++) out[i] = packed[i]! * mesh.q[i % 3]! + mesh.q[3 + i % 3]!;
+  return turned(out, mesh.turn);
+}
+
+/** Turn x, y, z triples about the vertical axis, in place. */
+function turned(out: Float32Array, degrees = 0) {
+  if (!degrees) return out;
+  const cos = Math.cos(degrees * Math.PI / 180), sin = Math.sin(degrees * Math.PI / 180);
+  for (let i = 0; i < out.length; i += 3) {
+    const x = out[i]!, z = out[i + 2]!;
+    out[i] = cos * x - sin * z;
+    out[i + 2] = sin * x + cos * z;
+  }
   return out;
 }
 
@@ -151,7 +165,7 @@ function buildMesh(mesh: PackedMesh, options: BuildOptions) {
     const n = decode(mesh.n, Int8Array);
     const normals = new Float32Array(n.length);
     for (let i = 0; i < n.length; i++) normals[i] = n[i]! / 127;
-    attributes.normal = new THREE.BufferAttribute(normals, 3);
+    attributes.normal = new THREE.BufferAttribute(turned(normals, mesh.turn), 3);
   }
   if (mesh.u) {
     const u = decode(mesh.u, Int16Array);
@@ -340,6 +354,7 @@ export async function loadRoom(room: RoomInfo, onTexture: () => void): Promise<L
     room.outdoor ? json<ZoneFile>(dir + 'context.json').catch(() => null) : null,
   ]);
   registerPacked(dir, arena.tx);
+  if (arena.wmo) arena.wmo.turn = room.turn;
   const root = new THREE.Group();
   const floor = makeFloor(zone ? ZONE_REACH : FLOOR_REACH);
   if (zone) root.add(buildZone(zone, room, floor, onTexture));

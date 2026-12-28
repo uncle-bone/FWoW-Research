@@ -142,8 +142,8 @@ local BOXES = {
 }
 -- Hide Zone Text's lines, by its option names, in the zone text's colors (ZoneText.lua's).
 local ZONE_LINES = {
-    { "textZone", L.HIDEZONETEXT_ZONE, { 1, 0.82, 0 } },
-    { "textSubzone", L.HIDEZONETEXT_SUBZONE, { 1, 0.82, 0 } },
+    { "textZone", L.HIDEZONETEXT_ZONE, ns.Colors.GOLD },
+    { "textSubzone", L.HIDEZONETEXT_SUBZONE, ns.Colors.GOLD },
     { "textPvp", L.HIDEZONETEXT_PVP, { 1, 0.1, 0.1 } },
 }
 -- The errors, by the names the game knows them by: out of range (an ability's), not while mounted

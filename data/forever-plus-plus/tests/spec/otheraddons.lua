@@ -165,7 +165,7 @@ eq(OtherAddons.Overlap("ChatText", "shortChannelNames"), "Prat", "prat: Channel 
 eq(OtherAddons.Overlap("ChatText", "chatLevels"), nil, "prat: Player Names without Show Level")
 pratModules.PlayerNames.db.profile.level = true
 eq(OtherAddons.Overlap("ChatText", "chatLevels"), "Prat", "prat: Player Names with Show Level")
-eq(OtherAddons.Overlap("ChatText", "chatLinkTooltips"), nil, "prat: Hover Tips not loaded")
+eq(OtherAddons.Overlap("ChatTools", "chatLinkTooltips"), nil, "prat: Hover Tips not loaded")
 pratModules.ChannelNames.IsEnabled = function() return false end
 eq(OtherAddons.Overlap("ChatText", "shortChannelNames"), nil, "prat: Channel Names disabled")
 

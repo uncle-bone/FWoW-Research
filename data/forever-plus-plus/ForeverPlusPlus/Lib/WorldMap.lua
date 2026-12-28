@@ -640,8 +640,12 @@ local function questState(questID)
         return "ready"
     end
     local done = {}
-    for index in pairs(ns.QuestieDB.FinishedObjectives(questID)) do
+    local objectives, extras = ns.QuestieDB.FinishedObjectives(questID)
+    for index in pairs(objectives) do
         done[#done + 1] = index
+    end
+    for index in pairs(extras) do
+        done[#done + 1] = -index
     end
     sort(done)
     return "done:" .. concat(done, ",")
@@ -658,11 +662,11 @@ local function estimateSpots(questID, mapID, state)
         local anywhere = QuestieDB.TurnInSpots(questID)
         return nil, anywhere and anywhere[1]
     end
-    local done = QuestieDB.FinishedObjectives(questID)
+    local done, doneExtras = QuestieDB.FinishedObjectives(questID)
     local function open(list)
         local out = {}
         for _, spot in ipairs(list or {}) do
-            if not (spot.objective and done[spot.objective]) then
+            if not (spot.objective and done[spot.objective] or spot.extra and doneExtras[spot.extra]) then
                 out[#out + 1] = spot
             end
         end
@@ -721,7 +725,7 @@ end
 ---Where a quest is, as a point: the next stop the game routes through to get there (a quest in
 ---another zone), or else its spot on the player's map or a map above it, up to the continent.
 ---Both are the quest's own map icon, from Mainline's C_QuestLog. Where the game has none, as for
----nearly every Classic quest, QuestieDB's estimate while Compatible Addons' QuestieDB is on: who
+---nearly every Classic quest, QuestieDB's estimate while Use Installed Addons' QuestieDB is on: who
 ---takes a ready quest back, else the nearest spawn on the player's zone map of what its unfinished
 ---objectives ask for (or, with none there, one on another map). `from` asks for one of them alone:
 ---`"game"`, or `"questie"` for the estimate. Nil when neither has one.

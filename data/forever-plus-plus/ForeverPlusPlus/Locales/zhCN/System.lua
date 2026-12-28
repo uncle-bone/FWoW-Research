@@ -271,7 +271,7 @@ L.OVERLAP_NOTICE = "%s也在做同样的事，请关闭其中一个。"
 L.OVERLAP_NOTICE_DESC = "两者做的是同一件事，所以会做两遍，或者一个抵消另一个。Forever++不会更改任何一个插件。"
 
 -- APICompatibility
-L.APICOMPAT_TITLE = "提供插件 API"
+L.APICOMPAT_TITLE = "代替缺少的插件"
 L.APICOMPAT_DESC = "在未安装 Auctionator、Pawn 或 TomTom 时代替它们，让为它们制作的插件（例如 Cheap "
     .. "Upgrades 和 Questie）改为使用 Forever++ 的拍卖价格、属性权重和地图标记。"
 L.AUCTIONATORCOMPAT_TITLE = "Auctionator"

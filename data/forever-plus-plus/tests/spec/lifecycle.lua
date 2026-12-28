@@ -19,7 +19,7 @@ eq(table.concat(client.errors, "\n  "), "", "lifecycle: the addon starts with ev
 -- What stays on for the session once its module has been on, by what it is and the Lib file that
 -- asked for it, each with why.
 local STAYS = {
-    ["LOADING_SCREEN_DISABLED StatusBars.lua"] = "puts Blizzard's divider lines back once Solid Bar is off",
+    ["LOADING_SCREEN_DISABLED StatusBars.lua"] = "puts Blizzard's divider lines back once Solid Bars is off",
     ["wait MapPins.lua"] = "one hook on the world map for every layer of icons, whichever is on",
 }
 

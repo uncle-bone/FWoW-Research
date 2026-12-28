@@ -11,13 +11,15 @@ export function useHoverCard<T>() {
   const [card, setCard] = useState<{ value: T; anchor: HTMLElement } | null>(null);
   const timer = useRef(0);
   const keep = () => window.clearTimeout(timer.current);
+  const show = (value: T, anchor: HTMLElement) => {
+    keep();
+    if (closeOpenCard !== close) closeOpenCard?.();
+    closeOpenCard = close;
+    setCard({ value, anchor });
+  };
   const open = (value: T, anchor: HTMLElement) => {
     keep();
-    timer.current = window.setTimeout(() => {
-      if (closeOpenCard !== close) closeOpenCard?.();
-      closeOpenCard = close;
-      setCard({ value, anchor });
-    }, 120);
+    timer.current = window.setTimeout(() => show(value, anchor), 120);
   };
   // Leaving waits a moment, so the mouse can cross the gap between element and card.
   const leave = () => { keep(); timer.current = window.setTimeout(() => setCard(null), 220); };
@@ -39,6 +41,8 @@ export function useHoverCard<T>() {
 
   return {
     card,
+    show,
+    close,
     cardProps: { onEnter: keep, onLeave: leave },
     triggerProps: (value: T) => ({
       onMouseEnter: (event: MouseEvent<HTMLElement>) => open(value, event.currentTarget),

@@ -1,4 +1,4 @@
--- The Smart Macros dropdown, the macro it writes and its Pick Up action, with the game's
+-- Target Markers' Focus and Mark: its marker, the macro it writes, and its Pick Up action, with the game's
 -- general macro slot and action bars stubbed. The client interprets the two commands.
 local T = ...
 local c = T.Core()
@@ -30,6 +30,7 @@ DeleteMacro = function()
 end
 PickupMacro = function(index) picked = index end
 T.load("Locales/enUS/Character", ns)
+T.load("Locales/enUS/Units", ns)
 local key = {}
 local plainFrame = CreateFrame
 CreateFrame = function(kind, frameName, ...)
@@ -43,32 +44,33 @@ CreateFrame = function(kind, frameName, ...)
         end }
 end
 T.load("Lib/Providers", ns)
-T.load("Modules/Character/Macros/Macros", ns)
-T.load("Modules/Character/Macros/Focus", ns)
+T.load("Lib/Macros", ns)
+T.load("Modules/Units/TargetMarkers/TargetMarkers", ns)
+T.load("Modules/Units/TargetMarkers/FocusMark", ns)
 c.Login()
 local function selectMarker(value)
     if value ~= "off" then
-        SlashCmdList.FOREVERPLUSPLUS("set Macros focusMarker " .. value)
+        SlashCmdList.FOREVERPLUSPLUS("set TargetMarkers focusMarker " .. value)
     end
-    SlashCmdList.FOREVERPLUSPLUS("set Macros focusMark " .. (value == "off" and "off" or "on"))
+    SlashCmdList.FOREVERPLUSPLUS("set TargetMarkers focusMark " .. (value == "off" and "off" or "on"))
     c.wait(0)
 end
 
-SlashCmdList.FOREVERPLUSPLUS("set Macros enabled on")
+SlashCmdList.FOREVERPLUSPLUS("set TargetMarkers enabled on")
 c.wait(0)
-T.eq(writes, 0, "enabling Smart Macros alone leaves Focus and Mark off")
-local macros = ns.modules.Macros
-local control = ns.PartControl(macros, "focusMark")
-T.eq(ns.Switch("Macros:focusMark"), control, "a switch like any other part")
+T.eq(writes, 0, "enabling Target Markers alone leaves Focus and Mark off")
+local markers = ns.modules.TargetMarkers
+local control = ns.PartControl(markers, "focusMark")
+T.eq(ns.Switch("TargetMarkers:focusMark"), control, "a switch like any other part")
 control.Set(false)
-T.eq(macros.db.enabled, false, "Off cannot start a module")
+T.eq(markers.db.enabled, false, "Off cannot start a module")
 control.Set(true)
 c.wait(0)
 T.eq(writes, 0, "wait for the player's macros")
 c.fire("PLAYER_ENTERING_WORLD")
 c.wait(0)
 T.eq(name, "Focus - F++", "general macro name")
-ns.modules.Macros.actions[1].fn()
+markers.actions[1].fn()
 T.eq(picked, 1, "Pick Up puts the macro on the cursor")
 for i = 8, 1, -1 do
     selectMarker(tostring(i))
@@ -105,7 +107,7 @@ T.eq(key.macrotext:match("!%d"), "!3", "but the key follows the marker")
 -- The Minimap Button's submenu.
 local binding = "CLICK ForeverPlusPlusFocusMarkButton:LeftButton"
 T.eq(T.Read(T.ROOT .. "Bindings.xml"):find('"' .. binding .. '"', 1, true) ~= nil, true, "the binding is registered")
-T.eq(_G["BINDING_NAME_" .. binding], ns.L.MACROS_FOCUS, "and named")
+T.eq(_G["BINDING_NAME_" .. binding], ns.L.FOCUSMARK_TITLE, "and named")
 local focus = ns.Providers.Get("focusMarker")
 T.eq(focus.Picked(), "3", "the picked marker")
 T.eq(#focus.choices, 9, "eight markers and Off")
@@ -124,12 +126,12 @@ T.eq(key.macrotext, nil, "Off clears the key")
 -- Key Only: the key without a macro.
 name, body = nil, nil
 c.fire("UPDATE_MACROS")
-SlashCmdList.FOREVERPLUSPLUS("set Macros focusMarkKeyOnly on")
+SlashCmdList.FOREVERPLUSPLUS("set TargetMarkers focusMarkKeyOnly on")
 selectMarker("7")
 T.eq(name, nil, "Key Only makes no macro")
 T.eq(key.macrotext:match("!%d"), "!7", "but arms the key")
-SlashCmdList.FOREVERPLUSPLUS("set Macros focusMarkKeyOnly off")
+SlashCmdList.FOREVERPLUSPLUS("set TargetMarkers focusMarkKeyOnly off")
 c.wait(0)
 T.eq(body and body:match("!%d"), "!7", "turned off, the macro is made")
-SlashCmdList.FOREVERPLUSPLUS("set Macros enabled off")
-T.eq(ns.Providers.Get("focusMarker"), nil, "nothing offered while Smart Macros is off")
+SlashCmdList.FOREVERPLUSPLUS("set TargetMarkers enabled off")
+T.eq(ns.Providers.Get("focusMarker"), nil, "nothing offered while Target Markers is off")

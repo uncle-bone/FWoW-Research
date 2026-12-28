@@ -35,6 +35,10 @@
 -- into it, and a lookup for someone not kept finds nothing, never another character's level.
 -- Entries saved before 1.10.0 have neither and are taken as whoever asks, until seen again.
 --
+-- Mostly GetRealmName and a GUID's realm come back "" on Forever, so every ruleset's players are
+-- under "?" together. That mixes nobody up: a full name is unique in the whole region, whatever
+-- the ruleset, and so is a GUID, which tell namesakes apart as above.
+--
 --   ForeverPlusPlusPlayersDB = { [realm, no spaces] = { [first name, lowercased] =
 --       "guid;surname;kind;CLASS,level,minutes,race,guild" } }
 -- with a namesake under "first name surname" (or "first name guid" when no surname is known),

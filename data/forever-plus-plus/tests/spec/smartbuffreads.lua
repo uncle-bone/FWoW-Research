@@ -66,13 +66,12 @@ local ns = T.Whole(function(env)
         return timer
     end }
 end)
-local macros = ns.modules.Macros
-local part, internal = macros.partsByKey.smartBuff, macros.internal
-macros.db = { left = {} }
+local part = ns.modules.SmartBuff
+local internal, macros = part.internal, part.macros
 local text
-internal.Ready = function() return true end
-internal.Mark = function() end
-internal.Write = function(_, body)
+ns.Macros.Ready = function() return true end
+macros.Mark = function() end
+macros.Write = function(_, body)
     text = body
     return true
 end

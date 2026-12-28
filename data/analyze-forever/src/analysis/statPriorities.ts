@@ -63,5 +63,10 @@ const V1_60_1: Record<string, StatPriority> = {
 
 const STAT_PRIORITIES: Guides<StatPriority> = { '1.60.1': V1_60_1 };
 
+export function statSpecs(version: string) {
+  const keys = new Set(Object.values(STAT_PRIORITIES).flatMap((guides) => Object.keys(guides)));
+  return [...keys].filter((key) => guideFor(STAT_PRIORITIES, key, version));
+}
+
 export const statPriorityOf = (className: string, spec: string | undefined, version: string) =>
   (spec ? guideFor(STAT_PRIORITIES, `${className}:${spec.replace(/\s+/g, '')}`, version) : undefined);

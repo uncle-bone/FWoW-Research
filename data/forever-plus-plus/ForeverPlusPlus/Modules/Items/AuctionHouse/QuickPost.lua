@@ -63,6 +63,7 @@ local module = ns.modules.AuctionHouse:NewPart({
     quickPost = false,
     postPrice = "seen", -- "seen": post at the price last seen; "check": check it first
     postQuest = false, -- list quest items too; off, one a quest may still need never shows
+    postGroups = true, -- ready to post apart from prices to check, and the total in a bar at the bottom
     tipCut = true, -- the Post tooltip's Auction House Cut line
     tipVendor = true, -- the Post tooltip's Vendor Price line
     -- Data, not settings: [itemID] = true for each item kept off the list. Per character, since
@@ -71,6 +72,7 @@ local module = ns.modules.AuctionHouse:NewPart({
 })
 module.presets = { developer = { enabled = true } }
 module.added = "1.10.0"
+ns.Store.Keep(54, "AuctionHouse", { postGroups = false }) -- how it was up to 1.10.0
 module.perCharacter = { postHidden = true }
 
 -- Its searches' owner in Lib/AuctionSearch.lua and its view's name in Lib/AuctionPanel.lua: the
@@ -80,6 +82,7 @@ local OWNER = "QuickPost"
 module:AddOptions({
     { key = "postPrice", name = L.QUICKPOST_PRICE, description = L.QUICKPOST_PRICE_DESC, choices = PRICE_CHOICES },
     { key = "postQuest", name = L.QUICKPOST_QUEST, description = L.QUICKPOST_QUEST_DESC, added = "2.0.0" },
+    { key = "postGroups", name = L.QUICKPOST_GROUPS, description = L.QUICKPOST_GROUPS_DESC, added = "2.0.0" },
     { key = "tipCut", name = L.QUICKPOST_TIP_CUT, description = L.QUICKPOST_TIP_CUT_DESC, added = "2.0.0" },
     { key = "tipVendor", name = L.QUICKPOST_VENDOR, description = L.QUICKPOST_VENDOR_DESC, added = "2.0.0" },
 })
@@ -124,9 +127,10 @@ local function freshCheck(itemID, now)
     return nil
 end
 
--- Whether a click on the item's button checks its price instead of posting.
+-- Whether a click on the item's button checks its price instead of posting: with Check Price
+-- First, and for an item whose last price is too old to post at.
 local function needsCheck(entry)
-    return module.db.postPrice == "check" and not freshCheck(entry.itemID)
+    return (entry.stale or module.db.postPrice == "check") and not freshCheck(entry.itemID)
 end
 
 -- What's worth posting -------------------------------------------------------------------------
@@ -284,7 +288,8 @@ local queueCheck
 
 -- Posts the row's item at the row's price, from the click on its Post button. The slot is read
 -- again first: the bags can change between drawing the list and the click. With Check Price
--- First, a price that's no longer fresh is checked instead.
+-- First, a price that's no longer fresh is checked instead. A check answered since the row was drawn
+-- isn't in its price yet: the list is drawn again, and the next click posts at the new one.
 local function post(entry)
     if not (open and entry) or blocked(entry) then
         return
@@ -294,7 +299,8 @@ local function post(entry)
         return
     end
     local info = C_Container.GetContainerItemInfo(entry.bag, entry.slot)
-    if not (info and info.itemID == entry.itemID and not info.isLocked and not info.isBound) then
+    if entry.check ~= freshCheck(entry.itemID)
+        or not (info and info.itemID == entry.itemID and not info.isLocked and not info.isBound) then
         queueRefresh()
         return
     end
@@ -712,7 +718,7 @@ end
 -- BuildRow put it.
 local function placeBox(row, entry)
     local box = row.quantity
-    local boxed = box and not entry.hidden and entry.commodity and entry.count > 1 or false
+    local boxed = box and not entry.hidden and not entry.stale and entry.commodity and entry.count > 1 or false
     if box then
         -- A row the list gave another item: what was being typed was for the one before.
         if box:HasFocus() and (not boxed or row.boxItem ~= entry.itemID) then
@@ -755,6 +761,9 @@ local function initRow(row, entry)
         if mark then
             text, short = text .. " " .. mark, short .. " " .. mark
         end
+        if entry.stale then
+            text, short = ns.Colors.Gray(text), ns.Colors.Gray(short) -- a price to check, not to post at
+        end
         AuctionPanel.SetInfo(row, text, short, boxed and BOX_INDENT or nil)
     end
     updatePostButton(row)
@@ -784,12 +793,43 @@ end
 
 local view -- our view of the shared panel
 
+-- Group Items: the items a click posts under one header, and those a click checks first under
+-- another, the ones whose last price is too old among them (`stale`).
+local function grouped(list, stale)
+    local ready, toCheck = {}, {}
+    for _, entry in ipairs(list) do
+        local group = needsCheck(entry) and toCheck or ready
+        group[#group + 1] = entry
+    end
+    for _, entry in ipairs(stale) do
+        toCheck[#toCheck + 1] = entry
+    end
+    local rows = {}
+    local function add(header, group)
+        if #group > 0 then
+            rows[#rows + 1] = { header = header }
+            for _, entry in ipairs(group) do
+                rows[#rows + 1] = entry
+            end
+        end
+    end
+    add(L.QUICKPOST_GROUP_READY, ready)
+    add(L.QUICKPOST_GROUP_CHECK, toCheck)
+    return rows
+end
+
 local function refresh()
     if not (panel and open and AuctionPanel.Shows(view)) then
         return
     end
-    local list = showingHidden and AuctionPanel.HiddenItems(module.db.postHidden) or worthPosting()
-    parts.scrollBox:SetDataProvider(CreateDataProvider(list), ScrollBoxConstants.RetainScrollPosition)
+    local list, stale
+    if showingHidden then
+        list = AuctionPanel.HiddenItems(module.db.postHidden)
+    else
+        list, stale = worthPosting()
+    end
+    local rows = stale and module.db.postGroups and grouped(list, stale) or list
+    parts.scrollBox:SetDataProvider(CreateDataProvider(rows), ScrollBoxConstants.RetainScrollPosition)
     local count = 0
     for _ in pairs(module.db.postHidden) do
         count = count + 1
@@ -797,6 +837,7 @@ local function refresh()
     local toggleText
     if showingHidden then
         setSummary(format(ns.Text.Plural(L.QUICKPOST_HIDDEN_SUMMARY, #list), #list))
+        parts.setTotal(nil)
         parts.empty:SetText(#list == 0 and L.QUICKPOST_HIDDEN_EMPTY or "")
         toggleText = L.QUICKPOST_BACK
     else
@@ -819,11 +860,12 @@ local function refresh()
         elseif #list > 0 then
             local text = format(ns.Text.Plural(L.QUICKPOST_SUMMARY, #list), #list, ns.Money(total))
             local first, rest = text:match("^([^\n]*)\n(.*)$")
-            setSummary(first or text, rest)
+            setSummary(first or text, not module.db.postGroups and rest or nil)
         else
             setSummary()
         end
-        if #list > 0 then
+        parts.setTotal(module.db.postGroups and #list > 0 and total or nil)
+        if #rows > 0 then
             parts.empty:SetText("")
         else
             parts.empty:SetText(Prices.Available() and L.QUICKPOST_EMPTY or L.QUICKPOST_EMPTY_NO_PRICES)
@@ -905,6 +947,7 @@ local function build(f)
     parts.setSummary = setTop
 
     parts.scrollBox, parts.empty = AuctionPanel.List(f, initRow)
+    parts.setTotal = AuctionPanel.MoneyBar(f, parts.scrollBox, L.QUICKPOST_TOTAL_PRICE)
 
     -- The bottom row: the Hidden button at the left, and the Post Price dropdown in the rest. In
     -- line with the top row's text and Rescan button, clear of the window's border and the list.
@@ -1033,7 +1076,7 @@ function module:OnOptionChanged(key)
         if open then
             queueRefresh()
         end
-    elseif key == "postQuest" and open then
+    elseif (key == "postQuest" or key == "postGroups") and open then
         queueRefresh()
     end
 end

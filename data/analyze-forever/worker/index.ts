@@ -144,6 +144,7 @@ async function isHuman(token: unknown, ip: string, env: Env) {
 
 function discordMessage(report: Record<string, unknown>, id: string, description: string, origin: string) {
   const context = record(report.context);
+  const reference = record(context.reference);
   const url = field(context.url, 500);
   const fields = ([
     ['Kind', field(report.kind, 100)],
@@ -151,6 +152,11 @@ function discordMessage(report: Record<string, unknown>, id: string, description
     ['Where', [field(context.tab, 100), field(context.section, 100)].filter(Boolean).join(' › ')],
     ['Pull', [field(context.fightName, 100), typeof context.fightID === 'number' ? `#${context.fightID}` : ''].filter(Boolean).join(' ')],
     ['Log', field(context.reportCode, 40)],
+    ['Entry', field(reference.entry, 150)],
+    ['Rule', field(reference.rule, 150)],
+    ['Game version', field(reference.version, 30)],
+    ['Guide version', field(reference.guideVersion, 30)],
+    ['Sources', field(reference.sources, 280)],
     ['App', [field(context.appVersion, 20), field(context.viewport, 20)].filter(Boolean).join(' · ')],
   ] as [string, string][]).filter(([, value]) => value).map(([name, value]) => ({ name, value: plain(value), inline: true }));
 

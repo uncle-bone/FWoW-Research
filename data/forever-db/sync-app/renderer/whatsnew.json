@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.0.43",
+    "date": "2026-12-28",
+    "lines": [
+      "Rogues: the locks you pick now help to find out how often a pick gives a skill point. The lock's tooltip shows the chance once enough picks were counted near your skill."
+    ]
+  },
+  {
     "version": "1.0.42",
     "date": "2026-12-27",
     "lines": [

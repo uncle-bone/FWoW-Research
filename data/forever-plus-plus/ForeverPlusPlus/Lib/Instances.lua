@@ -169,6 +169,32 @@ function ns.Instances.InWorld()
     return ns.IsReadable(inside) and inside == false
 end
 
+---Whether a zone's name, as the quest log's headers have it, is the dungeon or raid the player is
+---in: true for this one, false for another one, and nil when nothing says (a zone outside, a name
+---the game writes another way for the instance, or a player in neither). No map or position is
+---asked for: a dungeon has none an addon can read.
+---@param zone string?
+---@return boolean?
+function ns.Instances.IsHere(zone)
+    local kind = ns.Instances.Here()
+    if not (kind == "party" or kind == "raid") or not ns.IsText(zone, true) then
+        return nil
+    end
+    local title, id, _
+    if GetInstanceInfo then
+        title, _, _, _, _, _, _, id = GetInstanceInfo()
+    end
+    local area = GetRealZoneText and GetRealZoneText()
+    if (ns.IsText(title) and title == zone) or (ns.IsText(area) and area == zone) then
+        return true
+    end
+    local instance = ns.Instances.ByName(zone)
+    if not (instance and instance[1] and ns.IsNumber(id)) then
+        return nil
+    end
+    return instance[1] == id
+end
+
 ---Blizzard's dungeon or raid entrance icon for an instance, as text to put before its name.
 ---@param instance table an entry of `byKey`, or one shaped like it
 ---@param size number pixels

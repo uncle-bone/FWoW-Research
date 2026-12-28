@@ -1,9 +1,9 @@
 -- Mail: the mailbox, in parts, each off by default: Express Clicks (Shift+click a mail to take
 -- everything in it, Ctrl+click to return it, Alt+click a bag item to attach it), Recipients (a menu
 -- beside To: of your characters, friends, guildmates, and recent recipients), Select (a checkbox on
--- each mail, and Open Selected and Return Selected), and Mail Summary (what a visit took, said in
--- chat). Each part is a file in this folder; Rules.lua has the rules they share, with no frames,
--- so the offline tests run them.
+-- each mail, and Open Selected and Return Selected), Bank Alt (sends what sells at auction to a
+-- character of yours), and Mail Summary (what a visit took, said in chat). Each part is a file in
+-- this folder; Rules.lua has the rules they share, with no frames, so the offline tests run them.
 --
 -- The game's own Open All Mail stays the game's. Forever's mail frame redraws through its mixins
 -- (InboxMixin:Update, OpenMailMixin:Update, build 70338 on; Gethe/wow-ui-source `forever` branch,

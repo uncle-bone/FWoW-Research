@@ -420,3 +420,27 @@ do
     db.settings.Compat.enabled = false
     eq(Store.SavedOn(db, {}, "Compat", "part"), false, "saved on: a part of a module that's off")
 end
+
+-- A look whose default changed (Store.Keep): everyone who already plays keeps the old one, in every
+-- profile and in one imported from before, and a fresh install reads the new default.
+do
+    local version = Store.VERSION
+    Store.Keep(version, "KeptLook", { style = "classic", grouped = false })
+    local db = { version = version - 1, settings = { KeptLook = { enabled = true } }, profiles = {
+        raid = { settings = { KeptLook = { style = "mine" } } },
+        bare = {},
+    } }
+    Store.Upgrade(db, { version = version - 1 })
+    same(db.settings.KeptLook, { enabled = true, style = "classic", grouped = false },
+        "store: a kept look is saved beside what the player set")
+    same(db.profiles.raid.settings.KeptLook, { style = "mine", grouped = false },
+        "store: and never over a choice they made")
+    same(db.profiles.bare.settings.KeptLook, { style = "classic", grouped = false },
+        "store: in a profile with nothing saved too")
+    local again = { version = version, settings = {} }
+    Store.Upgrade(again, { version = version })
+    eq(again.settings.KeptLook, nil, "store: only once, so an undo afterwards stays")
+    local fresh = {}
+    Store.Upgrade(fresh, {})
+    eq((fresh.settings or {}).KeptLook, nil, "store: and never on a fresh install")
+end

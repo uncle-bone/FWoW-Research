@@ -45,7 +45,7 @@ local ROUND_MASK_FILE = "Interface\\Masks\\CircleMaskScalable"
 -- as the setting changes.
 local ART = { "MinimapCompassTexture", "MinimapCompassTextureUnderlay" }
 
--- The borders, in the order the dropdown lists them. Two kinds, both Blizzard's own art:
+-- The borders, in the order the dropdown lists them. Three kinds, all Blizzard's own art:
 -- - `layout`: a frame from NineSliceLayouts (Blizzard_SharedXML/Mainline/NineSliceLayouts.lua,
 --   `forever` branch, checked 2026-11-09), drawn by NineSliceUtil, so Forever's own art and its
 --   offsets for it (Camelot/NineSliceLayoutOverrides.lua) come with it. (The windows' own frames,
@@ -54,11 +54,11 @@ local ART = { "MinimapCompassTexture", "MinimapCompassTextureUnderlay" }
 --   player's side, and Wood for anyone else. `atlas` is one of its pieces, to check this client
 --   has it. The frame's pieces lie inside it, so it sits `outset` of its edge's width past the
 --   minimap, which puts the middle of the line on the minimap's edge.
+-- - `edge`: one of the borders every module of ours shares (Frames.NewEdge).
 -- - `file`: a backdrop edge file at an edge size that suits the minimap, `outset` pixels past it.
---   `backdrop` is the global Blizzard keeps it in, read first in case a patch moves the file.
 local BORDERS = {
-    { "gold", L.SQUAREMINIMAP_BORDER_GOLD, backdrop = "BACKDROP_GOLD_DIALOG_32_32",
-        file = "Interface\\DialogFrame\\UI-DialogBox-Gold-Border", size = 16, outset = 5 },
+    { "gold", edge = true },
+    { "hud", edge = true },
     { "metal", L.SQUAREMINIMAP_BORDER_METAL, layout = "GenericMetal",
         atlas = "!UI-Frame-GenericMetal-EdgeLeft", outset = 0.5 },
     { "diamond", L.SQUAREMINIMAP_BORDER_DIAMOND, layout = "Dialog",
@@ -70,12 +70,10 @@ local BORDERS = {
         atlas = "!Dragonflight-NineSlice-EdgeLeft", outset = 0.5 },
     { "oribos", L.SQUAREMINIMAP_BORDER_ORIBOS, layout = "CovenantMissionFrame",
         atlas = "!Oribos-NineSlice-EdgeLeft", outset = 0.5 },
-    { "dialog", L.SQUAREMINIMAP_BORDER_DIALOG, backdrop = "BACKDROP_DIALOG_32_32",
-        file = "Interface\\DialogFrame\\UI-DialogBox-Border", size = 16, outset = 5 },
+    { "dialog", edge = true },
     { "achievement", L.SQUAREMINIMAP_BORDER_ACHIEVEMENT,
         file = "Interface\\AchievementFrame\\UI-Achievement-WoodBorder", size = 32, outset = 8 },
-    { "tooltip", L.SQUAREMINIMAP_BORDER_TOOLTIP, backdrop = "BACKDROP_TOOLTIP_16_16_5555",
-        file = "Interface\\Tooltips\\UI-Tooltip-Border", size = 16, outset = 4 },
+    { "tooltip", edge = true },
 }
 local FACTION_LAYOUTS = {
     Alliance = { layout = "BFAMissionAlliance", atlas = "!AllianceFrameTile-Left" },
@@ -89,7 +87,9 @@ local function hasLayout(layout, atlas)
         and ns.Frames.HasAtlas(atlas)
 end
 local function available(style)
-    if style.faction then
+    if style.edge then
+        return ns.Frames.HasEdge(style[1])
+    elseif style.faction then
         return hasLayout(FACTION_LAYOUTS.Alliance.layout, FACTION_LAYOUTS.Alliance.atlas)
             and hasLayout(FACTION_LAYOUTS.Horde.layout, FACTION_LAYOUTS.Horde.atlas)
     elseif style.layout then
@@ -102,7 +102,7 @@ local STYLES, CHOICES = {}, {}
 for _, style in ipairs(BORDERS) do
     if available(style) then
         STYLES[style[1]] = style
-        CHOICES[#CHOICES + 1] = { style[1], style[2] }
+        CHOICES[#CHOICES + 1] = style.edge and ns.Frames.EdgeChoice(style[1]) or { style[1], style[2] }
     end
 end
 CHOICES[#CHOICES + 1] = { "none", L.SQUAREMINIMAP_BORDER_NONE }
@@ -119,13 +119,9 @@ module:AddOptions({
         description = L.SQUAREMINIMAP_BORDER_DESC,
         choices = CHOICES,
     },
-    {
-        key = "borderScale",
-        name = L.SQUAREMINIMAP_BORDER_SCALE,
-        description = L.SQUAREMINIMAP_BORDER_SCALE_DESC,
-        min = 50, max = 150, step = 10, format = "%d%%",
+    ns.Frames.BorderSizeOption("borderScale", {
         shown = function(db) return db.border ~= "none" end,
-    },
+    }),
     {
         key = "gap",
         name = L.SQUAREMINIMAP_GAP,
@@ -231,9 +227,9 @@ local function setShape(map, art, square)
     end
 end
 
--- Our frames around a map, `frames.map`: one for a backdrop (`border`) and one for a nine-slice
--- frame (`slices`), since a frame keeps a layout's pieces once it has them, each made the first
--- time it's needed. Over the map, under the icons and buttons addons put on it (ours sit 4 and more
+-- Our frames around a map, `frames.map`: one for the borders every module shares (`edge`), one for
+-- a backdrop (`border`), and one for a nine-slice frame (`slices`), since a frame keeps a layout's
+-- pieces once it has them, each made the first time it's needed. Over the map, under the icons and buttons addons put on it (ours sit 4 and more
 -- up). The real minimap has one set, and the Settings page's sample another.
 local function newFrame(map, template)
     local frame = CreateFrame("Frame", nil, map, template)
@@ -265,11 +261,7 @@ local function drawBackdrop(frames, style, scale)
     frames.border = frames.border or newFrame(frames.map, "BackdropTemplate")
     local border = frames.border
     border:SetScale(scale)
-    local backdrop = _G[style.backdrop or ""]
-    border:SetBackdrop({
-        edgeFile = type(backdrop) == "table" and backdrop.edgeFile or style.file,
-        edgeSize = style.size,
-    })
+    border:SetBackdrop({ edgeFile = style.file, edgeSize = style.size })
     around(border, frames.map, style.outset)
     border:Show()
     return style.outset * scale
@@ -279,6 +271,9 @@ end
 -- Returns how far it reaches past the map's edge, in the map's pixels.
 local function drawBorderOn(frames, key)
     local style = key and STYLES[key]
+    if frames.edge then
+        frames.edge:Hide()
+    end
     if frames.border then
         frames.border:Hide()
     end
@@ -289,7 +284,10 @@ local function drawBorderOn(frames, key)
         return 0
     end
     local scale = module.db.borderScale / 100
-    if style.faction then
+    if style.edge then
+        frames.edge = frames.edge or ns.Frames.NewEdge(frames.map, frames.map:GetFrameLevel() + 2)
+        return frames.edge and frames.edge.Draw(frames.map, key, scale) or 0
+    elseif style.faction then
         local faction = FACTION_LAYOUTS[UnitFactionGroup("player") or ""] or FACTION_LAYOUTS.Neutral
         return drawLayout(frames, faction.layout, faction.atlas, style.outset, scale)
     elseif style.layout then

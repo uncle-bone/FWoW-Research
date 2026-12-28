@@ -398,6 +398,8 @@ jobs:
           done
           # the collector (hand-written, always loaded) ships in the same package with the same version
           sed -i "s/^## Version:.*/## Version: $VERSION/" ForeverDB_Collector/ForeverDB_Collector.toc
+          # which lock a chest has and what picks came to, for the lock tooltip (Lockpicking.lua)
+          python tools/lockdata.py dist/forever.json ForeverDB_Collector/LockData.lua
           # the bug button (its own folder so players can untick it in the AddOns list) too
           sed -i "s/^## Version:.*/## Version: $VERSION/" ForeverDB_BugButton/ForeverDB_BugButton.toc
           # the navmesh (built by hand on the user's PC from the client's files, tools/navmesh) keeps its OWN version:

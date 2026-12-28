@@ -247,8 +247,8 @@ local function checkMap()
         "hash_SlashCmdList" })
     present("map.arrow", { "C_Map.GetUserWaypoint", "C_Map.HasUserWaypoint",
         "C_Map.GetPlayerMapPosition", "C_Map.GetMapWorldSize", "GetPlayerFacing" })
-    -- Who has the TomTom global, for API Compatibility's TomTom (docs/forever-api.md).
-    info("map.tomtom", ns.StandIns.Owns("TomTom") and "TomTom is API Compatibility's stand-in"
+    -- Who has the TomTom global, for Stand In for Missing Addons' TomTom (docs/forever-api.md).
+    info("map.tomtom", ns.StandIns.Owns("TomTom") and "TomTom is Stand In for Missing Addons' stand-in"
         or ns.StandIns.Taken("TomTom") and "TomTom is another addon's" or "no TomTom")
     present("map.questarrow", { "C_SuperTrack.GetSuperTrackedQuestID",
         "C_QuestLog.GetNextWaypoint", "C_QuestLog.GetQuestsOnMap" })
@@ -298,7 +298,7 @@ local function checkMap()
         skip("map.rect", "no continent found above map " .. text(mapID))
     end
     for _, id in ipairs({ mapID, continent }) do
-        local shows = call("C_TaxiMap.ShouldMapShowTaxiNodes", id)
+        local _, shows = call("C_TaxiMap.ShouldMapShowTaxiNodes", id)
         local ok, taxi = call("C_TaxiMap.GetTaxiNodesForMap", id)
         local _, entrances = call("C_EncounterJournal.GetDungeonEntrancesForMap", id)
         local _, explored = call("C_MapExplorationInfo.GetExploredMapTextures", id)
@@ -450,9 +450,12 @@ local function checkItems()
     -- What Lib/Characters.lua reads of this character: its key, realm, and gold, the bank's bag
     -- ids it finds by name, and whether the client counts the bank away from it (the Hearthstone,
     -- 6948, kept in the bank for this shows it).
-    present("items.characters", { "GetMoney", "UnitGUID", "GetRealmName", "C_Item.GetItemCount",
+    present("items.characters", { "GetMoney", "UnitGUID", "GetRealmName", "RegionalUniqueNamesEnabled",
+        "C_GameRules.IsGameRuleActive", "Enum.GameRule.HardcoreRuleset", "Enum.GameRule.RPRuleset",
+        "Enum.GameRule.PvPRuleset", "C_Item.GetItemCount",
         "C_Container.GetContainerNumSlots", "C_Container.GetContainerItemInfo", "Enum.BagIndex" })
     info("items.character", "UnitGUID " .. text(UnitGUID("player")) .. "; realm " .. join(call("GetRealmName"))
+        .. "; ruleset " .. text(ns.Characters.Realm())
         .. "; GetMoney " .. join(call("GetMoney")))
     local bankBags = {}
     for name, id in pairs(get("Enum.BagIndex") or {}) do
@@ -650,7 +653,7 @@ local MANUAL = {
         .. "mouse and can be clicked, shows in combat with its keys working, and shows while dragging a spell, with "
         .. "the spellbook open, and with a flyout (a Mage's portals) open from it. Set Layout Visibility's Action "
         .. "Bar 1 to Hidden and check the mouse doesn't bring it back.",
-    "MANUAL macro names: turn on Keybind Text's Hide Macro Names, check a macro's name is gone from its button, "
+    "MANUAL macro names: turn on Action Bars' Hide Macro Names, check a macro's name is gone from its button, "
         .. "in combat too, and back when it's turned off.",
     "MANUAL stand and shapeshift: sit, then /cast a spell that needs standing; note whether autoStand "
         .. "stands you, and the cvar.autoStand default logged above.",
@@ -882,7 +885,7 @@ local function checkOverlaps()
         text(flb.Version()), flb.ShowsArrows() and "on" or "off",
         ns.OtherAddons.On("levelingBiS") and "on" or "off"))
     if not ns.OtherAddons.On("levelingBiS") then
-        skip("overlaps.weights", "Compatible Addons' Forever Leveling BiS is off")
+        skip("overlaps.weights", "Use Installed Addons' Forever Leveling BiS is off")
         return
     end
     local weights = flb.Weights()

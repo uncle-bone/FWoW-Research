@@ -5,9 +5,12 @@
 -- flights differ each way, and a flight with stops is not the sum of its parts. Times are saved
 -- for the whole account, since a flight is the same for every character. Before a route has been
 -- flown, Estimated Times gives it the time the game's own flight paths say (ns.Taxi), marked "~".
+-- Bar Style's Cast Bar is drawn from the pieces of Blizzard's own cast bar and mirror timers, with
+-- the place and the time under it as theirs have their text; Box is the plain bar up to 1.10.0.
 local _, ns = ...
 
-local ipairs, floor, format, max, min, tonumber = ipairs, math.floor, string.format, math.max, math.min, tonumber
+local ipairs, pairs = ipairs, pairs
+local floor, format, max, min, tonumber = math.floor, string.format, math.max, math.min, tonumber
 local Enum, GetTime, UnitOnTaxi, UnitGUID, time, wipe = Enum, GetTime, UnitOnTaxi, UnitGUID, time, wipe
 local GetNumRoutes, TaxiGetNodeSlot = GetNumRoutes, TaxiGetNodeSlot
 local CreateFrame, UIParent, GameTooltip = CreateFrame, UIParent, GameTooltip
@@ -22,6 +25,7 @@ local module = ns.NewModule("FlightTimer", L.FLIGHTTIMER_DESC, {
     estimates = true,
     landingSound = false,
     landingSoundKind = "readycheck", -- a key of ns.Sounds.CHOICES
+    barStyle = "cast", -- Blizzard's cast bar art, or "box", a plain bar in a box of ours
     barColor = "gold", -- a key of BAR_COLORS, or "class" for the character's class color
     barBorder = true, -- the thin border around the bar
     barBorderStyle = "tooltip", -- that border's look: a tooltip's, or "hud", the player frame's bronze rim
@@ -40,6 +44,27 @@ local module = ns.NewModule("FlightTimer", L.FLIGHTTIMER_DESC, {
 })
 module.perCharacter = { resume = true }
 module.title = L.FLIGHTTIMER_TITLE
+
+ns.Store.Keep(54, "FlightTimer", { barStyle = "box" })
+
+-- Blizzard's cast bar art, as CastingBarFrameBaseTemplate and MirrorTimerTemplate put it together
+-- (forever branch). A client without it gets the box.
+local CAST = {
+    fill = "ui-castingbar-filling-standard",
+    background = "ui-castingbar-background",
+    border = "ui-castingbar-frame",
+    text = "ui-castingbar-textbox",
+    spark = "ui-castingbar-pip",
+}
+local hasCast = true
+for _, atlas in pairs(CAST) do
+    hasCast = hasCast and ns.Frames.HasAtlas(atlas)
+end
+
+-- Whether the bar is the box, whose look the Box options set.
+local function isBox(db)
+    return db.barStyle == "box" or not hasCast
+end
 
 -- The bar's colors (ns.Colors.Option): gold is the cast bar's, the others near Blizzard's own bars
 -- (mana, health), and the character's class color.
@@ -97,14 +122,22 @@ module.options = ns.Options({
     -- The bar: its scale (Edit Mode's slider too), text, color, and box.
     ns.EditMode.ScaleOption(nil, { section = L.EDITMODE_SECTION }),
     ns.Fonts.TextOptions(nil, { section = L.EDITMODE_SECTION, requires = "bar", added = "2.0.0" }),
+    { key = "barStyle", name = L.FLIGHTTIMER_BAR_STYLE, description = L.FLIGHTTIMER_BAR_STYLE_DESC,
+        section = L.EDITMODE_SECTION, added = "2.0.0", shown = function() return hasCast end,
+        choices = {
+            { "cast", L.FLIGHTTIMER_BAR_STYLE_CAST },
+            { "box", L.FLIGHTTIMER_BAR_STYLE_BOX },
+        } },
     ns.Colors.Option("barColor", BAR_COLORS, {
         name = L.FLIGHTTIMER_COLOR, description = L.FLIGHTTIMER_COLOR_DESC,
         section = L.EDITMODE_SECTION, added = "1.6.1",
     }),
-    ns.Frames.BoxOptions("bar", { section = L.EDITMODE_SECTION, added = "1.10.0", style = { added = "2.0.0" } }),
+    ns.Frames.BoxOptions("bar", { section = L.EDITMODE_SECTION, added = "1.10.0", shown = isBox,
+        style = { added = "2.0.0" } }),
 })
 
 local WIDTH, HEIGHT = 208, 16 -- about Blizzard's cast bar
+local CAST_BAR, CAST_TEXT = 11, 14 -- the cast bar's own height, and its text's room under it
 -- The dark band behind the bar's empty part, at its darkest with no background at all, so the bar
 -- and its text still read over the world. It fades out as the background reaches its default.
 local BAND, BAND_GONE = 0.5, 80
@@ -214,20 +247,14 @@ local function newBar(parent)
     frame:SetSize(WIDTH, HEIGHT)
     -- No strata of its own: MEDIUM like Blizzard's cast bar, so windows draw over it.
     local fill = CreateFrame("StatusBar", nil, frame)
-    fill:SetPoint("TOPLEFT", 4, -4)
-    fill:SetPoint("BOTTOMRIGHT", -4, 4)
-    fill:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
     fill:SetMinMaxValues(0, 1)
     frame.fill = fill
     frame.band = fill:CreateTexture(nil, "BACKGROUND")
     frame.band:SetAllPoints(fill)
     frame.name = fill:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    frame.name:SetPoint("LEFT", 4, 0)
-    frame.name:SetPoint("RIGHT", -44, 0)
     frame.name:SetJustifyH("LEFT")
     frame.name:SetWordWrap(false)
     frame.time = fill:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    frame.time:SetPoint("RIGHT", -4, 0)
     -- An estimate's "~" is a string of its own: the game's font draws it at the top of the
     -- line, so it sits lower here, level with the middle of the digits.
     frame.mark = fill:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -238,18 +265,80 @@ local function newBar(parent)
     return frame
 end
 
+-- The cast bar's pieces on a bar, made the first time Bar Style is Cast Bar, where Blizzard's
+-- templates anchor theirs.
+local function newCast(frame)
+    local fill = frame.fill
+    local function piece(atlas, layer, level, left, top, right, bottom)
+        local texture = fill:CreateTexture(nil, layer, nil, level)
+        texture:SetAtlas(atlas)
+        texture:SetPoint("TOPLEFT", left, top)
+        texture:SetPoint("BOTTOMRIGHT", right, bottom)
+        return texture
+    end
+    local spark = fill:CreateTexture(nil, "OVERLAY", nil, 2)
+    spark:SetAtlas(CAST.spark)
+    spark:SetSize(8, 20)
+    return {
+        piece(CAST.text, "BACKGROUND", 0, 0, 0, 0, -CAST_TEXT),
+        piece(CAST.background, "BACKGROUND", 2, -1, 1, 1, -1),
+        piece(CAST.border, "ARTWORK", 4, -2, 2, 2, -2),
+        spark,
+    }
+end
+
+-- Puts a bar together as Bar Style says: the fill's art and place, and the text on it or under it.
+local function build(bar)
+    local box, fill = isBox(module.db), bar.fill
+    if not box and not bar.cast then
+        bar.cast = newCast(bar)
+    end
+    for _, texture in ipairs(bar.cast or {}) do
+        texture:SetShown(not box)
+    end
+    if bar.isBox == box then
+        return
+    end
+    bar.isBox = box
+    bar:SetSize(WIDTH, box and HEIGHT or CAST_BAR + CAST_TEXT)
+    local inset = box and 4 or 0
+    fill:ClearAllPoints()
+    fill:SetPoint("TOPLEFT", inset, -inset)
+    fill:SetPoint("BOTTOMRIGHT", -inset, box and inset or CAST_TEXT)
+    fill:SetStatusBarTexture(box and "Interface\\TargetingFrame\\UI-StatusBar" or CAST.fill)
+    if bar.cast then
+        bar.cast[#bar.cast]:SetPoint("CENTER", fill:GetStatusBarTexture(), "RIGHT") -- the spark
+    end
+    -- On the bar, or in the middle of the text's box under it.
+    local edge, x, y = box and "" or "BOTTOM", box and 4 or 6, box and 0 or -CAST_TEXT / 2
+    bar.name:ClearAllPoints()
+    bar.name:SetPoint("LEFT", fill, edge .. "LEFT", x, y)
+    bar.name:SetPoint("RIGHT", fill, edge .. "RIGHT", -x - 40, y)
+    bar.time:ClearAllPoints()
+    bar.time:SetPoint("RIGHT", fill, edge .. "RIGHT", -x, y)
+end
+
 -- A bar's color, box, and text as the options say: the real one's, or the sample's on the
 -- module's page.
 local function style(bar)
+    build(bar)
     local r, g, b = ns.Colors.Read(BAR_COLORS, module.db.barColor)
     if not r then
         r, g, b = GOLD[1], GOLD[2], GOLD[3]
     end
+    -- The cast bar's fill is gold already: as it is for Gold, and turned gray first for another.
+    local own = not bar.isBox and module.db.barColor == "gold"
+    if own then
+        r, g, b = 1, 1, 1
+    end
+    if bar.fill.SetStatusBarDesaturated then
+        bar.fill:SetStatusBarDesaturated(not bar.isBox and not own)
+    end
     bar.fill:SetStatusBarColor(r, g, b)
-    local background = module.db.barBackground
-    ns.Frames.StyleBox(bar, module.db.barBorder, background, module.db.barBorderStyle,
+    local background = bar.isBox and module.db.barBackground or 0
+    ns.Frames.StyleBox(bar, bar.isBox and module.db.barBorder, background, module.db.barBorderStyle,
         module.db.barBorderSize)
-    local band = BAND * (1 - min(background, BAND_GONE) / BAND_GONE)
+    local band = bar.isBox and BAND * (1 - min(background, BAND_GONE) / BAND_GONE) or 0
     bar.band:SetColorTexture(0, 0, 0, band)
     bar.band:SetShown(band > 0)
     for _, text in ipairs({ bar.name, bar.time, bar.mark }) do
@@ -653,7 +742,7 @@ function module:OnOptionChanged(option)
     if option == "landingSoundKind" then
         playLanding() -- hear the one picked
     end
-    if (option == "barColor" or option == "barBorder" or option == "barBorderStyle"
+    if (option == "barStyle" or option == "barColor" or option == "barBorder" or option == "barBorderStyle"
         or option == "barBorderSize" or option == "barBackground" or option == "outline"
         or option == "smooth") and bar then
         paint()

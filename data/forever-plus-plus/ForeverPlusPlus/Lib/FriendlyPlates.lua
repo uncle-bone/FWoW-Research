@@ -160,19 +160,19 @@ end
 
 -- A frame later: Total RP 3 starts itself at login too, and its core can't be listened to before.
 local function useRoleplay(plates, on)
-    -- Not while the Compatible Addons module's Total RP 3 part is off.
+    -- Not while the Use Installed Addons module's Total RP 3 part is off.
     roleplayUsers[plates] = on and ns.OtherAddons.On("totalRP3") or nil
     C_Timer.After(0, syncRoleplay)
 end
 
----Whether the Total RP 3 addon's nameplate data is here, whatever the Compatible Addons module says
+---Whether the Total RP 3 addon's nameplate data is here, whatever the Use Installed Addons module says
 ---of it: for that module's part, which says so without the addon.
 ---@return boolean
 function FriendlyPlates.RoleplayInstalled()
     return roleplayCore() ~= nil
 end
 
----Whether the Total RP 3 addon's nameplate data is here and we use it (the Compatible Addons module's
+---Whether the Total RP 3 addon's nameplate data is here and we use it (the Use Installed Addons module's
 ---Total RP 3 part), for an option that needs it.
 ---@return boolean
 function FriendlyPlates.HasRoleplay()
@@ -920,7 +920,11 @@ function Plates:Remove(unit)
         return
     end
     self.records[unit] = nil
-    roleplay[unit] = nil -- the unit's name goes to another unit; Total RP 3 says who as it's added
+    if active[self] then
+        roleplay[unit] = nil -- the unit's name goes to another unit; Total RP 3 says who as it's added
+    end
+    -- Else we turn off, and maybe right back on for another profile: Total RP 3, which we'd still
+    -- be listening to, won't say them again. syncRoleplay drops them once nothing listens.
     anchorBuffs(record, "blizzard")
     record.container:SetAlpha(1)
     fadeLevel(record, 1)

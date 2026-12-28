@@ -2,7 +2,8 @@
 -- beside it, and the health bar only shows while they're hurt or in combat. Players' pets,
 -- totems, and companions can keep Blizzard's plate instead, each kind with its own option.
 -- The plates themselves are ns.FriendlyPlates; this module picks the colors and the title line.
--- It also declares the Friendly NPC Nameplates quick toggle and its key (at the end of the file).
+-- It also declares two quick toggles for the game's own settings, each with a key: Friendly NPC
+-- Nameplates and NPC Names (at the end of the file).
 local _, ns = ...
 
 local ipairs, format, C_CVar, InCombatLockdown = ipairs, string.format, C_CVar, InCombatLockdown
@@ -209,16 +210,117 @@ local showNpcs = ns.GameToggles.New({
 })
 -- Works with the part off (ns.GameToggles).
 module.keys = { { binding = showNpcs.action, name = showNpcs.binding, named = true, always = true } }
-function showNpcs.Tooltip(tooltip)
-    local title, key = L.NPCNAMEPLATES_SHOW, showNpcs:Key()
+
+-- A toggle's tooltip title, with the key the player bound to it after it, as Blizzard's micro
+-- buttons show theirs.
+local function setTitle(tooltip, toggle, title)
+    local key = toggle:Key()
     if key then
-        title = format(L.NPCNAMEPLATES_SHOW_TITLE_KEY, title, NORMAL_FONT_COLOR_CODE .. key .. FONT_COLOR_CODE_CLOSE)
+        title = format(L.NPCNAMEPLATES_SHOW_TITLE_KEY, title,
+            NORMAL_FONT_COLOR_CODE .. key .. FONT_COLOR_CODE_CLOSE)
     end
     GameTooltip_SetTitle(tooltip, title)
+end
+
+-- A click in combat waits for it to end (ns.GameToggles); this line says so.
+local function addCombatLine(tooltip, toggle)
+    if InCombatLockdown() or toggle:Waiting() then
+        tooltip:AddLine(L.NPCNAMEPLATES_SHOW_COMBAT, GRAY_FONT_COLOR:GetRGB())
+    end
+end
+
+function showNpcs.Tooltip(tooltip)
+    setTitle(tooltip, showNpcs, L.NPCNAMEPLATES_SHOW)
     local on = showNpcs.IsOn()
     tooltip:AddLine(on and L.NPCNAMEPLATES_SHOW_ON or L.NPCNAMEPLATES_SHOW_OFF, HIGHLIGHT_FONT_COLOR:GetRGB())
     tooltip:AddLine(on and L.NPCNAMEPLATES_SHOW_TO_OFF or L.NPCNAMEPLATES_SHOW_TO_ON, GREEN_FONT_COLOR:GetRGB())
-    if InCombatLockdown() or showNpcs:Waiting() then
-        tooltip:AddLine(L.NPCNAMEPLATES_SHOW_COMBAT, GRAY_FONT_COLOR:GetRGB())
+    addCombatLine(tooltip, showNpcs)
+end
+
+-- NPC Names ---------------------------------------------------------------------------------------
+-- Switches the game's own NPC Names setting (Options > Gameplay > Nameplates > Names) between Quest
+-- NPCs and All NPCs, so a quest NPC's name stands out from afar: a key here, and a button on Quest
+-- Tracker's header. It sets exactly what Blizzard's dropdown sets for those two choices
+-- (Blizzard_SettingsDefinitions_Frame/Nameplates.lua, "NPC Names", SetValue 1 and 4), so the
+-- Options page always shows one of its own choices. It reads the CVars for the current choice the
+-- way that dropdown's GetValue does. From a choice other than those two (Hostile and Quest NPCs,
+-- the one with Interactive NPCs, None), a click goes to Quest NPCs, the one this is for. On while
+-- only quest NPCs' names show.
+
+-- Whether a CVar is on, as GetCVarBool reads it: anything but "0" or nothing. The player's own
+-- value, not one a module holds it at for now (ns.CVars.Own).
+local function cvarOn(name)
+    local value = ns.CVars.Own(name)
+    return value ~= nil and value ~= "0"
+end
+
+-- The CVars the game's dropdown sets, and what it sets each to for the two choices this switches
+-- between (build 1.60.1.71139). "UnitNameHostleNPC" is the game's own spelling.
+local NAME_CVARS = {
+    "UnitNameFriendlySpecialNPCName", "UnitNameNPC", "UnitNameHostleNPC", "UnitNameInteractiveNPC",
+    "ShowQuestUnitCircles",
+}
+local QUEST_NPCS = { "1", "0", "0", "0", "0" }
+local ALL_NPCS = { "0", "1", "0", "0", "1" }
+
+-- The game's name of each choice of its dropdown.
+local CHOICE_TEXT = {
+    quest = L.NPCNAMEPLATES_NAMES_QUEST,
+    hostile = L.NPCNAMEPLATES_NAMES_HOSTILE,
+    interactive = L.NPCNAMEPLATES_NAMES_INTERACTIVE,
+    all = L.NPCNAMEPLATES_NAMES_ALL,
+    none = L.NPCNAMEPLATES_NAMES_NONE,
+}
+
+---The game's NPC Names choice, read as its dropdown reads it.
+---@return string choice "quest", "hostile", "interactive", "all", or "none"
+local function namesChoice()
+    if cvarOn("UnitNameNPC") then
+        return "all"
     end
+    local special, hostile = cvarOn("UnitNameFriendlySpecialNPCName"), cvarOn("UnitNameHostleNPC")
+    if special and hostile and cvarOn("UnitNameInteractiveNPC") then
+        return "interactive"
+    elseif special and hostile then
+        return "hostile"
+    elseif special then
+        return "quest"
+    end
+    return "none"
+end
+
+local names = ns.GameToggles.New({
+    key = "npcNames",
+    text = format(L.NPCNAMEPLATES_NAMES_LABEL, L.NPCNAMEPLATES_NAMES_TITLE, L.NPCNAMEPLATES_NAMES_QUEST),
+    IsOn = function()
+        return namesChoice() == "quest"
+    end,
+    -- All NPCs from Quest NPCs, else Quest NPCs, each CVar set as the player's own choice.
+    Switch = function()
+        local values = namesChoice() == "quest" and ALL_NPCS or QUEST_NPCS
+        for i, name in ipairs(NAME_CVARS) do
+            ns.CVars.Choose(name, values[i])
+        end
+    end,
+    Available = function()
+        return C_CVar.GetCVar("UnitNameFriendlySpecialNPCName") ~= nil
+    end,
+    button = "ForeverPlusPlusNPCNamesButton", -- its key, in Bindings.xml
+    binding = L.NPCNAMEPLATES_NAMES_BINDING,
+})
+module.keys[#module.keys + 1] = { binding = names.action, name = names.binding, named = true, always = true }
+
+function names.Tooltip(tooltip)
+    setTitle(tooltip, names, L.NPCNAMEPLATES_NAMES_TITLE)
+    local choice = namesChoice()
+    tooltip:AddLine(CHOICE_TEXT[choice], HIGHLIGHT_FONT_COLOR:GetRGB())
+    local hint
+    if names:IsClick("LeftButton") then
+        hint = choice == "quest" and L.NPCNAMEPLATES_NAMES_TO_ALL or L.NPCNAMEPLATES_NAMES_TO_QUEST
+    else
+        hint = choice == "quest" and L.NPCNAMEPLATES_NAMES_TO_ALL_RIGHT
+            or L.NPCNAMEPLATES_NAMES_TO_QUEST_RIGHT
+    end
+    tooltip:AddLine(hint, GREEN_FONT_COLOR:GetRGB())
+    addCombatLine(tooltip, names)
 end

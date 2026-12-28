@@ -87,13 +87,18 @@ export function createPuckFace(marker: ReturnType<typeof markerStyle>) {
     disc(center,center,65,marker.color+'35');
 
     if (icon) {
-      disc(center,59,42,'#0B0D12');
+      // The class icon fills the pack inside its colored rim, darker at the bottom where the initials are.
       ctx.save();
       ctx.beginPath();
-      ctx.arc(center,59,36,0,Math.PI*2);
+      ctx.arc(center,center,66,0,Math.PI*2);
       ctx.clip();
       const cut = Math.min(icon.width,icon.height)*.88;
-      ctx.drawImage(icon,(icon.width-cut)/2,(icon.height-cut)/2,cut,cut,44,23,72,72);
+      ctx.drawImage(icon,(icon.width-cut)/2,(icon.height-cut)/2,cut,cut,center-66,center-66,132,132);
+      const shade = ctx.createLinearGradient(0,82,0,146);
+      shade.addColorStop(0,'#09090B00');
+      shade.addColorStop(1,'#09090BD0');
+      ctx.fillStyle = shade;
+      ctx.fillRect(0,82,size,size);
       ctx.restore();
     }
 
@@ -102,9 +107,9 @@ export function createPuckFace(marker: ReturnType<typeof markerStyle>) {
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
     ctx.strokeStyle = '#09090B';
-    ctx.lineWidth = 7;
+    ctx.lineWidth = icon ? 9 : 7;
     ctx.fillStyle = '#F0EFF2';
-    const y = icon ? 116 : 82;
+    const y = icon ? 118 : 82;
     ctx.strokeText(marker.caption,center,y,116);
     ctx.fillText(marker.caption,center,y,116);
   }

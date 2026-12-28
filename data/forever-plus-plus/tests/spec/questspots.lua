@@ -181,6 +181,12 @@ eq(matched[3], log[1][4], "questspots: an item's log line")
 eq(matched[4], log[1][1], "questspots: a kill credit's log line, by its text")
 same(Q.FinishedObjectives(1, { [4] = { finished = true }, [5] = { finished = false } }), { [4] = true },
     "questspots: finished, from lines the caller has")
+-- The horn is for the log's first objective, which is done; undone, or a secret flag, it's to do.
+same({ select(2, Q.FinishedObjectives(1)) }, { { true } }, "questspots: an extra done with the objective it's for")
+log[1][1].finished = false
+same({ select(2, Q.FinishedObjectives(1)) }, { {} }, "questspots: an extra to do with it")
+log[1][1].finished = true
+same({ select(2, Q.FinishedObjectives(2)) }, { {} }, "questspots: no extras for a quest without any")
 same(Q.LogObjectives(2), {}, "questspots: no log lines for a quest the log doesn't have")
 
 -- The nearest spot --------------------------------------------------------------------------------

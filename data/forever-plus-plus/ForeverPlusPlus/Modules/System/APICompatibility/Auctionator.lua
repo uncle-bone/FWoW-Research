@@ -1,10 +1,10 @@
--- API Compatibility's Auctionator: off by default. Stands in for the Auctionator addon while it isn't
--- installed, so an addon made to read Auctionator's prices reads Auction House's Auction Prices
--- instead. It sets the global `Auctionator` (through Lib/StandIns.lua, never over the real one)
--- with the price half of Auctionator's public API, `Auctionator.API.v1` (Auctionator 358,
--- Source/API/v1): an item's price, its age in days, whether there is one, the vendor's price, the
--- disenchant value, and RegisterForDBUpdate. Searches and shopping lists aren't ours to give, so
--- those functions are absent.
+-- Stand In for Missing Addons' Auctionator: off by default. Stands in for the Auctionator addon
+-- while it isn't installed, so an addon made to read Auctionator's prices reads Auction House's
+-- Auction Prices instead. It sets the global `Auctionator` (through Lib/StandIns.lua, never over
+-- the real one) with the price half of Auctionator's public API, `Auctionator.API.v1` (Auctionator
+-- 358, Source/API/v1): an item's price, its age in days, whether there is one, the vendor's price,
+-- the disenchant value, and RegisterForDBUpdate. Searches and shopping lists aren't ours to give,
+-- so those functions are absent.
 --
 -- Cheap Upgrades (0.18.20) reads no price from that API. It takes Auctionator's scan as it
 -- finishes, from three things inside Auctionator, which are here for it:

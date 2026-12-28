@@ -37,6 +37,7 @@
 local _, ns = ...
 
 local ipairs, pairs, min, max, ceil, CreateFrame = ipairs, pairs, math.min, math.max, math.ceil, CreateFrame
+local UnitClass, C_Texture = UnitClass, C_Texture
 
 local L = ns.L
 local Frames, Kit = ns.Frames, ns.SettingsKit
@@ -91,7 +92,8 @@ end
 ---`def.live` is a stage the game fills in, which no module paints, and `def.description` its
 ---tooltip in place of the shared one. `def.own` is a stage of the page's module or part alone,
 ---always painted on and with no Hold to Compare; `def.paged` one of the page's module and its
----parts alone, each painted on as it is (see Previews.Paint).
+---parts alone, each painted on as it is (see Previews.Paint). `def.world` is a stage of what the game
+---draws over the world (nameplates, unit frames, the bars), which gets a piece of it behind.
 ---@param name string
 ---@param def table
 function Previews.NewStage(name, def)
@@ -192,7 +194,7 @@ end
 ---once each. `bands` is the parts with a sample in their band (`[key] = true`), drawn over their
 ---options: a stage only that part paints on this page, a stage of its own (the frame stage), or a
 ---stage some of the parts paint but not all, in the first one's band (Quest Details' quest giver
----list, under Quest Levels; Gray Quest Icons, which paints it too, has none of its own). A part
+---list, under Quest Levels; Forever Quest Icons paints it too). A part
 ---on the stage of the module's own preview has no shelf of its own.
 ---`listed`, the parts that have a band on the page (`[key] = true`), leaves the others out.
 ---@param module table
@@ -406,6 +408,43 @@ end
 -- The shelf ---------------------------------------------------------------------------------------
 
 local PAD = 10
+-- The most a drawn stage is made bigger to fill its box, so a small sample (a bar, two buttons)
+-- isn't lost in the middle of it. Not a live one, whose tooltip sizes itself, nor a frame of ours,
+-- which shows at the size it is on the screen.
+local GROW = 1.5
+-- The art behind a stage of what the game draws over the world (`def.world`): the room of the
+-- player's class that Blizzard's dressing room stands in (DressUpFrames.lua, `ModelBackground`,
+-- forever branch, build 71619), dimmed so the sample stands out as it does in play. Probed; the
+-- box stays dark without it.
+local SCENE, SCENE_LIGHT = "dressingroom-background-", 0.55
+local scene -- its file and coordinates, or false; asked once
+
+local function sceneArt()
+    if scene == nil then
+        local _, class = UnitClass("player")
+        local info = ns.IsText(class) and C_Texture and C_Texture.GetAtlasInfo
+            and C_Texture.GetAtlasInfo(SCENE .. class:lower())
+        scene = info and (info.file or info.filename) and info.width and info.height and info.width > 0 and info or false
+    end
+    return scene
+end
+
+-- Fits the scene to a space `width` by `height`, cut to its shape from the middle of the art.
+local function cutScene(texture, info, width, height)
+    local left, right = info.leftTexCoord or 0, info.rightTexCoord or 1
+    local top, bottom = info.topTexCoord or 0, info.bottomTexCoord or 1
+    local share = (height / width) * (info.width / info.height)
+    if share <= 1 then
+        local spare = (bottom - top) * (1 - share)
+        top, bottom = top + spare / 2, bottom - spare / 2
+    else
+        local spare = (right - left) * (1 - 1 / share)
+        left, right = left + spare / 2, right - spare / 2
+    end
+    texture:SetTexture(info.file or info.filename)
+    texture:SetTexCoord(left, right, top, bottom)
+    texture:SetVertexColor(SCENE_LIGHT, SCENE_LIGHT, SCENE_LIGHT)
+end
 
 -- The least height of a stage that goes beside the options without saying so: a thin strip (the
 -- bag, the status bars, the buffs) is drawn smaller in the column for nothing, and reads best over
@@ -613,8 +652,12 @@ function Previews.NewShelf(parent, module, width, part, side, scrolls)
     -- controls their room in `room` (shelf.Fit sets both). The stage's width is its own
     -- (`stage.width`: a frame stage beside the options is as wide as its sample) or its def's.
     local most, room
+    local grow = (def.live or def.own) and 1 or GROW
+    local function wideScale(limit)
+        return min(limit, (width - 8 - 2 * PAD) / (stage.width or def.width))
+    end
     local function sideScale()
-        local scale = min(most or 1, (width - 8 - 2 * PAD) / (stage.width or def.width))
+        local scale = wideScale(most or grow)
         if room then
             scale = max(0.5, min(scale, (room - 4 * PAD - 60) / (stage.height or def.height)))
         end
@@ -810,8 +853,7 @@ function Previews.NewShelf(parent, module, width, part, side, scrolls)
             controls[#controls + 1] = newSituation(box, stage, situation, apply)
         end
     end
-    local compare = Frames.Button(box, L.PREVIEW_COMPARE, 120)
-    compare:SetWidth(compare:GetTextWidth() + 24)
+    local compare = Kit.NewLink(box, L.PREVIEW_COMPARE)
     local function setCompare(on)
         if stage.compare ~= on then
             stage.compare = on
@@ -867,8 +909,9 @@ function Previews.NewShelf(parent, module, width, part, side, scrolls)
         end)
     end
     -- The scale a stage on top is drawn at so its box stays held (shelf.Holds) while its options
-    -- scroll: as big as fits half the pane with its controls, at most its own size, and never
-    -- under HOLD_MIN_SCALE, where it's left at its own size to scroll away instead. A live stage
+    -- scroll: as big as fits half the pane with its controls and the box's width, at most GROW
+    -- times its own size, and never under HOLD_MIN_SCALE, where it's left at its own size to
+    -- scroll away instead. A live stage
     -- is fitted by its tooltip's own scale (fitTooltip, to `stage.holdTall`): its size can be
     -- secret, so only the stage's code can scale it. The pane's whole height, not what the
     -- page's held box leaves, so a part's box doesn't change size as that box comes and goes.
@@ -885,10 +928,24 @@ function Previews.NewShelf(parent, module, width, part, side, scrolls)
             return 1
         end
         local fit = most / (stage.height or def.height)
-        if fit >= 1 or fit < HOLD_MIN_SCALE then
-            return 1
+        return fit < HOLD_MIN_SCALE and 1 or min(fit, max(1, wideScale(grow)))
+    end
+    -- The world behind the sample, down to the controls: the stage's own texture (one, as its
+    -- frame is), so it goes with it to the shelf that shows.
+    local function placeScene()
+        local art = def.world and sceneArt()
+        if not (art and stage.shelf == shelf and stage.frame and laidOut) then
+            return
         end
-        return fit
+        if not stage.scene then
+            stage.scene = stage.frame:CreateTexture(nil, "BACKGROUND", nil, -8)
+        end
+        local edge, tall = 4, laidOut + 2 * PAD - 4
+        stage.scene:ClearAllPoints()
+        stage.scene:SetPoint("TOPLEFT", box, "TOPLEFT", edge / scale, -edge / scale)
+        stage.scene:SetPoint("TOPRIGHT", box, "TOPRIGHT", -edge / scale, -edge / scale)
+        stage.scene:SetHeight(tall / scale)
+        cutScene(stage.scene, art, width - 8 - 2 * edge, tall)
     end
     function layout()
         if overlay then
@@ -917,9 +974,13 @@ function Previews.NewShelf(parent, module, width, part, side, scrolls)
         if overlay then
             box:SetSize(width - 8, total)
         end
+        placeScene()
         return true
     end
     layout()
+    if overlay then
+        layout() -- again now that the controls' room is known, so it's at its scale from the start
+    end
 
     ---Makes the shelf `to` wide, its stage drawn as big as fits that, up to `most` times its own
     ---size (1 without it), and no taller than leaves the controls their room in `room`. For a
@@ -1006,6 +1067,7 @@ function Previews.NewShelf(parent, module, width, part, side, scrolls)
         stage.frame:ClearAllPoints()
         -- The offset is in the stage's own, scaled, units.
         stage.frame:SetPoint("TOP", box, "TOP", 0, -PAD / scale)
+        placeScene()
         stage.frame:Show()
         function stage.sync()
             for _, control in ipairs(controls) do
@@ -1024,7 +1086,7 @@ function Previews.NewShelf(parent, module, width, part, side, scrolls)
 
     ---Puts the sample in the situations a part of the page's module lists (`preview.situations`),
     ---where that part changes something, when the player picks the part: each one on, or the value
-    ---its `preview.show` gives (`{ mouseover = false }`: Hide Tabs, whose tabs go only while the
+    ---its `preview.show` gives (`{ mouseover = false }`: Fade Tabs, whose tabs go only while the
     ---mouse is away). Only a checkbox the page shows, on this shelf's stage. A dropdown goes to
     ---what the part's `preview.start` asks for (New in Forever's item). The player can change
     ---them again after.

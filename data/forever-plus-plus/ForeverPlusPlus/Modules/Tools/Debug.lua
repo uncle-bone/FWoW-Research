@@ -1,5 +1,5 @@
 -- Debug: every module's debug options and buttons, and the testing tools (Self Test, Gear Probe,
--- Screenshots), on its own page in the Settings sidebar while it's on (drawn by Settings/Debug.lua).
+-- Screenshots), on its own page, on the Tools tab, while it's on (drawn by Settings/Debug.lua).
 -- While it's off the page is gone, those tools' commands are gone, and every debug option is back
 -- at its default, so nothing set there goes on working out of sight.
 local _, ns = ...
@@ -9,7 +9,7 @@ local L = ns.L
 
 local module = ns.NewModule("Debug", L.DEBUG_DESC, { enabled = false })
 module.title = L.DEBUG
-module.group = "developer"
+module.group = "tools"
 module.presets = { developer = { enabled = true } }
 module.added = "1.0.0-beta.1"
 module.notice = { text = L.DEBUG_NOTICE, description = L.DEBUG_NOTICE_DESC }

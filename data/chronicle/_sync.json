@@ -4023,8 +4023,8 @@
    "sha256": "a97841f442dc543c5e57aace36b03fa967ec6160aca83731dab550411723cc66"
   },
   "combatlog/parser/common/instances/common.go": {
-   "bytes": 6610,
-   "sha256": "53453281b862a5f9a887e5aa848b73d61004c5b79b240a4d041bd0cd55fbc2b5"
+   "bytes": 6881,
+   "sha256": "50eeb971cc17f04761b95d8eb0d105838242ea6964f9849b19e248138cb5dbb0"
   },
   "combatlog/parser/common/instances/common_test.go": {
    "bytes": 6822,
@@ -4059,20 +4059,20 @@
    "sha256": "3da7b46f298fb67d34419708be20da481b0aa89ede3f7493f673d4bc6f0844e3"
   },
   "combatlog/parser/common/instances/forever_raids.go": {
-   "bytes": 13303,
-   "sha256": "dc9943c4a0457ac6f3f6ad1af479c416728e5dafa00559b8a0aa28ec34bc34b1"
+   "bytes": 15233,
+   "sha256": "d35cb78633fc29bae14d4bcf8c0b51f4b782ccb763a23ae809bf07678a944eaf"
   },
   "combatlog/parser/common/instances/forever_raids_test.go": {
-   "bytes": 14754,
-   "sha256": "05945bcad44490d2f38e25b549dbbed1327ba837f87ab5509be00e285b8bdfb2"
+   "bytes": 20240,
+   "sha256": "4b794c6f97a1516c4d560aacb935e97d99b7064d92601d1b7cbc31cd057e3238"
   },
   "combatlog/parser/common/instances/gnomeregan_test.go": {
    "bytes": 312,
    "sha256": "28d1ed21e3131798f853bbf990a4b1cc929776e8b22164414c27fecf1796967a"
   },
   "combatlog/parser/common/instances/hookable.go": {
-   "bytes": 61367,
-   "sha256": "446489716ec3ca30a1ae377d8e6cd0d2c994dcbfb87f63db76716a7a6fb8e82d"
+   "bytes": 62708,
+   "sha256": "de234d58d4f273f5d59925449bed1bb22c77c53a3f622235290af0e4e81451ce"
   },
   "combatlog/parser/common/instances/hostiles.go": {
    "bytes": 70849,
@@ -4360,7 +4360,7 @@
   },
   "combatlog/parser/common/registry/forever_raids_test.go": {
    "bytes": 3671,
-   "sha256": "d84b751545f81ffec2019f4df17d6418fac498c7a1e98bd90ae4bd3bc503a727"
+   "sha256": "4b198a0101dada581488c9bd04618e70e39836d1b3572ad0ce005b9045f77dfc"
   },
   "combatlog/parser/common/registry/instances.go": {
    "bytes": 4141,
@@ -10403,8 +10403,8 @@
    "sha256": "8242860b4ee5170c376bb2f4b0fb236399f0a06e59a1ffd375f1cf47dc552e19"
   },
   "docs/forever-level-60-raids.md": {
-   "bytes": 22257,
-   "sha256": "c4a6efa43c862627051477d5f08b407572a14b15f5f68fc91155a4cf5192f9c4"
+   "bytes": 22588,
+   "sha256": "6387660405333d9a8fdbb892ee18d953283addd89252bfa699c1f605da342124"
   },
   "docs/grafana/README.md": {
    "bytes": 13213,
@@ -29019,12 +29019,12 @@
    "sha256": "fc4a4202e7b3747de00692e33bbeef285429911bc210cef75c50be9c38c835b3"
   }
  },
- "last_changed_utc": "2026-12-27T15:38:02Z",
+ "last_changed_utc": "2026-12-28T19:25:05Z",
  "source": "https://github.com/Emyrk/chronicle",
- "total_bytes": 268132718,
+ "total_bytes": 268142077,
  "upstream_commit": {
-  "date": "2026-12-26T19:28:42Z",
-  "message": "Link directly to Sidekick downloads on the WoW Forever mobile homepage (#2282)",
-  "sha": "4a4d5c52727107ad86e97b32700fcef3a77260d0"
+  "date": "2026-12-28T00:20:15Z",
+  "message": "fix: preserve damage and healing across Time-Lost Battalion waves (#2283)",
+  "sha": "f69b9e0f3f6519abb0e57ab7b1c0d6507e85b289"
  }
 }

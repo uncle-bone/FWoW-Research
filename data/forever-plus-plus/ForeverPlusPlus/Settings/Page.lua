@@ -1,22 +1,25 @@
 -- The Settings page (docs/settings-layout.md): a tab per group across the top with a search box
 -- at its end, the picked group's modules in a list on the left with the picked module's parts open
--- under it, and that module's page on the right: a head (its checkbox and title, how many parts
--- are on, Defaults, and Open Page for a module with a tool page), then, scrolling,
--- its description, notices, preview, its own options under their headers, and a band per part.
+-- under it, and that module's page on the right: a head (its checkbox and title, Examples, Reset
+-- Page, and Open Page for a module with a tool page), then, scrolling, its description, notices,
+-- preview, its own options under their headers, its plain parts as switches, and a band per other
+-- part.
 --
 -- What it shows is Model.lua's to say; this file only draws it, with the rows Settings.lua has. One
 -- page is one S.NewPage(frame, form): everything it keeps is in that call, so the same code draws
 -- it in Blizzard's panel and, later, in a window of our own, each at its form's sizes.
 --
 -- A search shows what it finds in the page's place, the list dimmed behind it, and a result opens
--- where it is. Every tool page (`BuildPage`) is on the Tools tab after the groups' (Model.Tools):
--- in our window a list of them in the list's place, in the panel a row of small tabs over the
--- page, which hasn't the width for both, and the picked page beside or under it. Every way to a
--- tool page opens it there.
+-- where it is. Every tool page (`BuildPage`) is on the Tools tab, the last group's (Model.Tools):
+-- its list has the other groups' modules' pages before its own modules, and a page fills the place
+-- a module's options have. The panel hasn't the width for the list and a page, so there a row of
+-- small tabs over the page takes the list's place while one shows. Every way to a tool page opens
+-- it there.
 --
 -- Drawn in Blizzard's own Settings panel art (Kit.ART): the list's category header and buttons,
 -- the page title's font and divider, a part's band as the expand bar, and the rows' hover wash.
--- The list's minus and a band's bar fold for the session only, nothing saved.
+-- The list's minus and a folded look fold for the session only; a band stays as the player left it
+-- (Model.BandFolded).
 local _, ns = ...
 
 local ipairs, pairs, format, type = ipairs, pairs, string.format, type
@@ -37,24 +40,28 @@ local FORMS = {
         search = 130 },
     -- Our own window (Settings/Window.lua): wider, so every tab is at full size.
     window = { list = 250, control = 190, row = 24, part = 20, tabFont = "GameFontNormal", tabPad = 22,
-        search = 180, window = true },
+        search = 280, window = true },
 }
 
--- How wide the control column of a view `wide` across is: the form's, or up to CONTROL_WIDE on a
--- wide view, so a slider has room for its value beside it ("Until Reload") and every row's control
--- still starts at the one column. Seen in game (2026-12-07): a slider in the window's 190 was a stub.
+-- Puts a view `wide` across's control column where the form has it: the form's own width, or up to
+-- S.CONTROL_WIDE on a wide view, so a slider has room for its value beside it ("Until Reload") and
+-- every row's control still starts at the one column. Seen in game (2026-12-07): a slider in the
+-- window's 190 was a stub. On a wider view it stays near the names (S.setColumns).
 -- The control column follows only the page's width, never what a page holds, so every page at a
 -- size lines its controls up at the same place. CONTROL_SLIDER fits a checkbox's slider beside it
 -- with its value; CONTROL_NAME is the least an option's name keeps when the page is too narrow.
-local CONTROL_SHARE, CONTROL_WIDE, CONTROL_SLIDER, CONTROL_NAME = 0.45, 330, 260, 150
-local function controlColumn(form, wide)
-    local column = max(form.control, CONTROL_SLIDER, min(CONTROL_WIDE, floor(wide * CONTROL_SHARE)))
-    return max(form.control, min(column, wide - S.RESET_SIZE - CONTROL_NAME))
+local CONTROL_SHARE, CONTROL_SLIDER, CONTROL_NAME = 0.45, 260, 150
+local function setColumns(view, form, wide)
+    local column = max(form.control, CONTROL_SLIDER, min(S.CONTROL_WIDE, floor(wide * CONTROL_SHARE)))
+    S.setColumns(view, wide, max(form.control, min(column, wide - S.RESET_SIZE - CONTROL_NAME)))
 end
 
 -- Our window's own pages, tabs at the right end of its tab row: a key, the tab's string, and the
--- function of ns.SettingsUI that draws the page (set by a file that loads after this one).
+-- function of ns.SettingsUI that draws the page (set by a file that loads after this one). One with
+-- `fits` lays itself out again at every size of its frame, so it's made once; the others are made
+-- again at each width. The panel has only Key Bindings, behind a link under its list.
 local EXTRAS = {
+    { "keys", "SETTINGS_KEYS", "BuildKeys", fits = true },
     { "profiles", "PROFILES", "BuildProfiles" },
     { "changelog", "CHANGELOG", "BuildChangelog" },
     { "about", "ABOUT", "BuildAbout" },
@@ -106,21 +113,28 @@ end
 local toolPages = setmetatable({}, { __mode = "k" }) -- the BuildPage's owner -> its frame
 local TOOL_WIDTH, TOOL_HEIGHT = 615, 560 -- the panel's canvas, where it can't be measured
 
+local TOOLS = "tools" -- the group whose tab has every tool page too (Model.Tools)
 local TAB_TOP, TAB_HEIGHT = 6, 24 -- the tab row, from the page's top
 local TAB_MIN_PAD = 6 -- the least room around a tab's label, where the row is short of room
+local TAB_EASY_PAD = 12 -- and in our window, where the labels get smaller and the window stays wider first
+local TABS_LEFT, TABS_RIGHT = 7, 28 -- the tab row's ends, in from the page's edges
+local EXTRAS_GAP = 16 -- the least room between the groups' tabs and our window's own at the right
 local SEARCH_MIN = 90 -- the panel's search box, at its narrowest, so every tab fits beside it
 local BODY_TOP = 40 -- where the list and the page start, under the tabs
-local STRIP = 22 -- the panel's row of tool pages' tabs, over the page on the Tools tab
+local STRIP = 22 -- the panel's row of the Tools tab's rows as small tabs, over a tool page
+local STRIP_PAD, STRIP_MIN_PAD = 14, 6 -- the room around one's label, and the least where they're short of room
 local HEAD = 66 --the module's head: its title's line, and its buttons' under it
 local HEAD_LINE = 40 -- the title's line alone, where the buttons are on it (our window)
 local HEAD_TOP = 5 -- the room over the title's line, so the large title isn't tight under the tabs
-local HEAD_BUTTONS = 84 + 8 + 110 + 8 -- Defaults and Open Page, where they're on the title's line
+local HEAD_GAP = 18 -- between the links and the Examples checkbox on the head's right
 local BAND_INDENT = 8 -- a part's rows, in from its band's checkbox
 local BAR_HEIGHT = 26 -- a part's expand bar, in its band
 local TOGGLE = 16 -- the plus and minus before a module's checkbox in the list, and the room it takes
 -- A tall preview's column at the pane's right in our window, the room between it and the options,
 -- and the least width the options keep (a label, a control, and the undo arrow) for it to go there.
 local SIDE_WIDTH, SIDE_GAP, SIDE_OPTIONS = 360, 12, 400
+-- In a wider window the column takes what the options don't use (a whole row of theirs), up to this.
+local SIDE_ROWS, SIDE_MOST = 590, 560
 local BAND_COLUMN_TOP = 6 -- a part's own column, under its band's bar
 local DESCRIPTION_LINES = 4 -- a description is cut off after these, with the rest in its tooltip
 local MAX_RESULTS = 30 -- a search shows this many, and says how many more there are
@@ -151,6 +165,26 @@ local STATES = {
 
 local RESULT_INDENT = 18 -- a search result's row, in from its module's bar
 
+---The least width our window's page has room for every tab at, in the smaller of its fonts and with
+---TAB_EASY_PAD each, so the window isn't made narrower than that (Window.lua): every tab shows in
+---every language.
+---@return number width
+function S.LeastWidth()
+    local label = CreateFrame("Frame"):CreateFontString(nil, "ARTWORK", FORMS.panel.tabFont)
+    local total = TABS_LEFT + EXTRAS_GAP + TABS_RIGHT
+    local function add(text)
+        label:SetText(text)
+        total = total + ns.Text.Width(label) + TAB_EASY_PAD
+    end
+    for _, entry in ipairs(Kit.GROUPS) do
+        add(entry[2])
+    end
+    for _, entry in ipairs(EXTRAS) do
+        add(L[entry[2]])
+    end
+    return math.ceil(total)
+end
+
 ---Draws a Settings page in `frame` and returns it: `Open(name, partKey, key)` shows a module,
 ---scrolled to a part or an option of it; `OpenTool(name, partKey)` shows its tool page, or a
 ---part's, on the Tools tab; `Relayout()` lays it out again after something changed.
@@ -171,21 +205,25 @@ function S.NewPage(frame, formName)
 
     local group -- the tab that's open: a group's key
     local selected -- the module on the right
-    local lastIn = {} -- group -> the module last picked in it
+    local lastIn = {} -- group -> the module last picked in it (on Tools, a Model.ToolKey)
     local viewing -- the module the player is looking at, to call seen once they move on
-    local searching -- the search text while there is one, "" for the Key Bindings list with none
-    local state -- the state the search is narrowed to (one of STATES, or "keys"), nil for any
-    local onTools = false -- the Tools tab is open
-    local toolKey -- the tool page picked on it, for the session (Model.ToolKey)
+    local searching -- the search text while there is one
+    local state -- the state the search is narrowed to (one of STATES), nil for any
+    -- On the Tools tab: another group's page that's picked there (Model.ToolKey), nil while one of
+    -- the tab's own modules is (`selected`), and whether the player went to that one's options,
+    -- which show in its page's place then.
+    local toolKey
+    local onOptions = false
     local tabs, lists, rows, views = {}, {}, {}, {}
-    -- What's folded, for the session only: a module whose parts the list doesn't show (its minus
-    -- clicked), and per module the parts whose bands are folded on its page (name -> key -> true).
-    local listFolded, bandsFolded = {}, {}
+    -- What's folded or open, for the session only: a module whose parts the list doesn't show (its
+    -- minus clicked), per module the parts whose folded bands something opened to go to a row in
+    -- them (name -> key -> true), and the looks opened (name -> a look row's key -> true).
+    local listFolded, bandsOpened, looksOpen = {}, {}, {}
     -- A module's preview, for the session: `big` while its column is made wider by its corner
     -- button, and `at`, which of its previews shows. Kept here since the view is built again.
     local previewState = {}
-    local choose, setGroup, arrange, drawHead, openTools
-    local keysButton -- lists every key binding (page.ToggleKeys)
+    local choose, setGroup, arrange, drawHead, pickTool, shownTool
+    local keysLink -- the panel's way to Key Bindings
 
     -- Places -----------------------------------------------------------------------------------
     -- A list of places on the page (Model.SearchLayout's items), laid out by where they are: a
@@ -199,7 +237,7 @@ function S.NewPage(frame, formName)
     local resultsFolded = {} -- [module name] = true while its bar is folded; kept past a Resize
     local function newPlaces(parent, wide, resized)
         local view = Kit.NewView(parent, wide)
-        view.controlLeft = wide - controlColumn(form, wide) - S.RESET_SIZE
+        setColumns(view, form, wide)
         view.top, view.bottom = 2, 6
         local places = { view = view }
         local at, made, bound, listed, bands = {}, {}, {}, {}, {}
@@ -312,7 +350,7 @@ function S.NewPage(frame, formName)
                     page.OpenTool(name, result.partKey)
                 end
                 local row = S.addButtonRow(view, result.title, function() return true end, nil, L.SETTINGS_OPEN,
-                    open, L.SETTINGS_OPEN_PAGE, nil, RESULT_INDENT)
+                    open, L.SETTINGS_OPEN_PAGE, nil, RESULT_INDENT, true)
                 row:HookScript("OnMouseUp", open)
                 follow(name)
                 tag(key, from, function() return listed[key] == true and not resultsFolded[name] end)
@@ -329,7 +367,7 @@ function S.NewPage(frame, formName)
             end
             local option = Model.Option(module, result.key or result.partKey)
             local part = result.kind == "option" and result.partKey and Model.Option(module, result.partKey)
-            local label = part and part.name and format("%s  |cff808080%s|r", option.name, part.name) or nil
+            local label = part and part.name and option.name .. "  " .. ns.Colors.Gray(part.name) or nil
             local row = S.addOptionRow(view, module, option, NONE, {}, nil, RESULT_INDENT, label)
             if row then
                 row:HookScript("OnMouseUp", function()
@@ -459,58 +497,38 @@ function S.NewPage(frame, formName)
     -- One row, never wrapping: where a longer language doesn't fit, it scrolls sideways with the
     -- mouse wheel, and the open tab is brought into sight.
     local search
-    -- "tools" while a search was started on the Tools tab, so clearing it goes back there; nil
-    -- once something else is opened.
-    local searchedFrom
-    -- Out of a search or the Key Bindings list, for whatever opens instead.
+    -- Out of a search, for whatever opens instead.
     local function leaveSearch()
-        searchedFrom = nil
-        if state == "keys" then
-            state = nil
-        end
         if search and (searching or search:GetText() ~= "") then
             search:SetText("")
         end
         searching = nil
     end
     local gold = NORMAL_FONT_COLOR
-    -- In our window, three more tabs at the row's right end: the pages that are Blizzard's
-    -- sidebar entries in the panel, each shown in the page's place.
+    -- In our window, four more tabs at the row's right end, apart from the groups': Key Bindings, and
+    -- the pages that are Blizzard's sidebar entries in the panel, each shown in the page's place.
+    -- They're outside the row that scrolls, so all four always show (fitTabs places them).
     local extra -- which of them shows: its key in EXTRAS
-    local extrasWidth = 0
+    local extraTabs = {} -- in EXTRAS' order
     if form.window then
-        local right = -28
-        for i = #EXTRAS, 1, -1 do
-            local key = EXTRAS[i][1]
-            local tab = Kit.NewTab(frame, L[EXTRAS[i][2]], form.tabFont, form.tabPad, TAB_HEIGHT, 2)
-            tab:SetPoint("TOPRIGHT", right, -TAB_TOP)
-            right = right - tab:GetWidth()
+        for _, entry in ipairs(EXTRAS) do
+            local key = entry[1]
+            local tab = Kit.NewTab(frame, L[entry[2]], form.tabFont, form.tabPad, TAB_HEIGHT, 2)
             function tab.paint()
                 tab.SetOpen(extra == key)
             end
             tab:SetScript("OnClick", function()
                 page.OpenExtra(key)
             end)
+            extraTabs[#extraTabs + 1] = tab
             tabs[key] = tab
         end
-        extrasWidth = -28 - right
     end
-    -- The group tabs' room: short of the search box where it's in the row, or of those tabs.
-    local searchWidth = form.search -- made narrower where the tabs need it (fitTabs)
-    local function roomForTabs()
-        if form.window then
-            return width - 7 - extrasWidth - 28 - 16
-        end
-        return width - 7 - searchWidth - 44
-    end
-    local tabRoom = roomForTabs()
+    local searchWidth = form.search -- made narrower in the panel where the tabs need it (fitTabs)
+    local tabRoom = 0 -- how much of the row the groups' tabs have (fitTabs)
     local tabScroll = CreateFrame("ScrollFrame", nil, frame)
-    tabScroll:SetPoint("TOPLEFT", 7, -TAB_TOP)
-    tabScroll:SetSize(tabRoom, TAB_HEIGHT)
-    if form.window then
-        -- By its right edge too, so it's never over those tabs while the window is being resized.
-        tabScroll:SetPoint("TOPRIGHT", -(extrasWidth + 28 + 16), -TAB_TOP)
-    end
+    tabScroll:SetPoint("TOPLEFT", TABS_LEFT, -TAB_TOP)
+    tabScroll:SetHeight(TAB_HEIGHT)
     local tabRow = CreateFrame("Frame", nil, tabScroll)
     tabRow:SetHeight(TAB_HEIGHT)
     tabScroll:SetScrollChild(tabRow)
@@ -518,25 +536,20 @@ function S.NewPage(frame, formName)
     local rowTabs = {} -- the row's tabs in order, laid out by fitTabs
     local function newRowTab(label)
         local tab = Kit.NewTab(tabRow, label, form.tabFont, form.tabPad, TAB_HEIGHT, 2)
-        tab.label = tab.wide - form.tabPad -- its label's width
         rowTabs[#rowTabs + 1] = tab
         return tab
     end
     for _, entry in ipairs(Kit.GROUPS) do
         local key, label, blurb = entry[1], entry[2], entry[3]
         local tab = newRowTab(label)
-        local text = tab.text
         -- A small dot at the label's top right while a module in the group is marked NEW (the
-        -- list's marks go with it). Probe: without the atlas, no dot.
-        local dot
-        if ns.Frames.HasAtlas(Kit.ART.newDot) then
-            dot = tab:CreateTexture(nil, "OVERLAY")
-            dot:SetAtlas(Kit.ART.newDot)
-            dot:SetSize(12, 12)
-            dot:SetPoint("CENTER", text, "TOPRIGHT", 3, -1)
-        end
+        -- list's marks go with it). Probe: without the atlas, no dot. fitTabs places it, on the
+        -- tab and not on the label: with a dot anchored to it, a label whose tab is laid out
+        -- again drew nothing in the Forever client, and neither did the dot (2026-12-27).
+        local dot = S.newDot(tab)
+        tab.dot = dot
         function tab.paint()
-            local open = group == key and not searching and not extra and not onTools
+            local open = group == key and not searching and not extra
             if dot then
                 dot:SetShown(Model.GroupNew(key))
             end
@@ -544,74 +557,129 @@ function S.NewPage(frame, formName)
         end
         tab:SetScript("OnClick", function()
             leaveSearch() -- a tab is a way out of a search
-            onTools, extra = false, nil
+            extra = nil
             setGroup(key)
         end)
         tab:SetScript("OnEnter", function(self)
+            -- No count on Tools, whose list has other groups' pages among its own modules.
             local on, total = Model.GroupCount(key)
-            Kit.ShowTooltip(self, label, format("%s\n%s", blurb, format(L.SETTINGS_GROUP_COUNT, on, total)))
+            Kit.ShowTooltip(self, label, key == TOOLS and blurb
+                or format("%s\n%s", blurb, format(L.SETTINGS_GROUP_COUNT, on, total)))
         end)
         tab:SetScript("OnLeave", Kit.HideTooltip)
         tabs[key] = tab
     end
-    -- The Tools tab, after the groups': every tool page, not a group of modules (Model.Tools). No
-    -- NEW dot: a page has nothing of its own to mark. Made where any page could be listed, and
-    -- shown while one is (a Developer group page only while its module is on; arrange).
-    if #Model.Tools(true) > 0 then
-        local tab = newRowTab(L.SETTINGS_TOOLS)
-        function tab.paint()
-            tab.SetOpen(onTools and not searching and not extra)
-        end
-        tab:SetScript("OnClick", function()
-            openTools()
-        end)
-        Kit.AddTooltip(tab, L.SETTINGS_TOOLS, L.SETTINGS_TOOLS_BLURB)
-        tab:SetShown(#Model.Tools() > 0)
-        tabs.tools = tab
-    end
-    -- Lays the row out, its shown tabs: each its label and the form's room around it, less room
-    -- where that doesn't fit (down to TAB_MIN_PAD each), and in the panel the search box narrower
-    -- after that (down to SEARCH_MIN), so every tab shows in every language; scrolling the row is
-    -- what's left for a row that still doesn't fit. Again when the Tools tab shows or hides.
-    local function fitTabs()
-        local text, count = 0, 0
+    local labelWidths = {} -- font -> tab -> its label's width, measured once
+    -- Lays the row out: each tab its label and the form's room around it, less room
+    -- where that doesn't fit (down to TAB_MIN_PAD each). After that the panel's search box is
+    -- narrower (down to SEARCH_MIN). Our window's labels are in the panel's smaller font sooner,
+    -- where they'd have less than TAB_EASY_PAD, and the window gets no narrower than they fit at
+    -- (S.LeastWidth), so every tab shows in every language; scrolling the row is what's left for a
+    -- row that still doesn't fit. Our window's own tabs get the same room as the groups'. Again as our
+    -- window is dragged to another size (`wide`, before the page itself is fitted to it). A font set
+    -- anew takes its own color, so paint the tabs after.
+    local function fitTabs(wide)
+        wide = wide or width
+        local shown, text = {}, 0
         for _, tab in ipairs(rowTabs) do
-            if tab:IsShown() then
-                text, count = text + tab.label, count + 1
+            shown[#shown + 1] = tab
+        end
+        for _, tab in ipairs(extraTabs) do
+            shown[#shown + 1] = tab
+        end
+        local function measure(font)
+            local widths = labelWidths[font] or {}
+            labelWidths[font] = widths
+            text = 0
+            for _, tab in ipairs(shown) do
+                if not widths[tab] then
+                    tab.font = font
+                    tab.text:SetFontObject(font)
+                    widths[tab] = ns.Text.Width(tab.text)
+                end
+                tab.label = widths[tab]
+                text = text + tab.label
             end
+            return font
         end
         local function padFor(room)
-            return min(form.tabPad, max(TAB_MIN_PAD, math.floor((room - text) / count)))
+            return min(form.tabPad, max(TAB_MIN_PAD, floor((room - text) / #shown)))
         end
-        if not form.window then
+        local font = measure(form.tabFont)
+        local pad
+        if form.window then
+            local room = wide - TABS_LEFT - EXTRAS_GAP - TABS_RIGHT
+            if text + #shown * TAB_EASY_PAD > room then
+                font = measure(FORMS.panel.tabFont)
+            end
+            pad = padFor(room)
+            local right = TABS_RIGHT
+            for i = #extraTabs, 1, -1 do
+                local tab = extraTabs[i]
+                tab:SetSize(tab.label + pad, TAB_HEIGHT)
+                tab:SetPoint("TOPRIGHT", -right, -TAB_TOP)
+                right = right + tab.label + pad
+            end
+            tabRoom = wide - TABS_LEFT - EXTRAS_GAP - right
+            -- By its right edge too, so it's never over those tabs while the window is being resized.
+            tabScroll:SetPoint("TOPRIGHT", -(right + EXTRAS_GAP), -TAB_TOP)
+        else
+            local function room()
+                return wide - TABS_LEFT - searchWidth - 44
+            end
             searchWidth = form.search
-            tabRoom = roomForTabs()
+            pad = padFor(room())
+            if text + #shown * pad > room() then
+                searchWidth = max(SEARCH_MIN, form.search - (text + #shown * pad - room()))
+                pad = padFor(room())
+            end
+            tabRoom = room()
+            tabScroll:SetWidth(tabRoom)
         end
-        local pad = padFor(tabRoom)
-        if not form.window and text + count * pad > tabRoom then
-            searchWidth = max(SEARCH_MIN, form.search - (text + count * pad - tabRoom))
-            tabRoom = roomForTabs()
-            pad = padFor(tabRoom)
+        for _, tab in ipairs(shown) do
+            if tab.font ~= font then
+                tab.font = font
+                tab.text:SetFontObject(font)
+            end
         end
-        tabScroll:SetWidth(tabRoom)
         if search then
             search:SetWidth(searchWidth)
         end
         tabsWidth = 0
         for _, tab in ipairs(rowTabs) do
-            if tab:IsShown() then
-                tab:SetSize(tab.label + pad, TAB_HEIGHT)
-                tab:ClearAllPoints()
-                tab:SetPoint("LEFT", tabsWidth, 0)
-                tab.left = tabsWidth
-                tabsWidth = tabsWidth + tab:GetWidth()
+            tab:SetSize(tab.label + pad, TAB_HEIGHT)
+            tab:ClearAllPoints()
+            tab:SetPoint("LEFT", tabsWidth, 0)
+            tab.left = tabsWidth
+            if tab.dot then
+                -- At the label's top right: it's centered on the tab, and as tall as its font.
+                local _, size = tab.text:GetFont()
+                tab.dot:SetPoint("CENTER", tab, "CENTER", tab.label / 2 + 3, (size or 12) / 2 - 1)
             end
+            tabsWidth = tabsWidth + tab:GetWidth()
         end
         tabRow:SetWidth(max(tabsWidth, 1))
     end
     fitTabs()
     local function scrollTabs(to)
         tabScroll:SetHorizontalScroll(min(max(to, 0), max(tabsWidth - tabRoom, 0)))
+    end
+    if form.window then
+        -- The page waits until a drag of the window's corner settles (page.Resize), since its rows
+        -- are made anew at each width. The tabs are only moved, so they keep up with the drag.
+        frame:HookScript("OnSizeChanged", function()
+            local wide, font = frame:GetWidth(), rowTabs[1].font
+            if wide <= 0 then
+                return
+            end
+            fitTabs(wide)
+            scrollTabs(tabScroll:GetHorizontalScroll())
+            if rowTabs[1].font ~= font then
+                for _, tab in pairs(tabs) do
+                    tab.paint()
+                end
+            end
+        end)
     end
     -- Scrolls the row so a tab is in sight, where the row doesn't fit.
     local function bringTab(tab)
@@ -628,8 +696,8 @@ function S.NewPage(frame, formName)
     local divider = frame:CreateTexture(nil, "ARTWORK")
     divider:SetColorTexture(gold.r, gold.g, gold.b, 0.25)
     divider:SetHeight(1)
-    divider:SetPoint("TOPLEFT", 7, -(TAB_TOP + TAB_HEIGHT + 1))
-    divider:SetPoint("TOPRIGHT", -28, -(TAB_TOP + TAB_HEIGHT + 1))
+    divider:SetPoint("TOPLEFT", TABS_LEFT, -(TAB_TOP + TAB_HEIGHT + 1))
+    divider:SetPoint("TOPRIGHT", -TABS_RIGHT, -(TAB_TOP + TAB_HEIGHT + 1))
 
     -- The list ---------------------------------------------------------------------------------
     local listScroll = Kit.NewScroll(frame, true)
@@ -646,7 +714,9 @@ function S.NewPage(frame, formName)
     edge:SetPoint("BOTTOMLEFT", paneLeft - 10, 14)
     -- In our own window the list and the page each sit in one of Blizzard's sunken boxes, as the
     -- lists in the game's own windows do, in place of the line between them: the panel has
-    -- Blizzard's background behind it, the window nothing.
+    -- Blizzard's background behind it, the window nothing. Key Bindings has no list beside it, and
+    -- sits in one box across both.
+    local listBox, pageBox, wideBox
     if form.window then
         edge:SetAlpha(0)
         local function box(shade)
@@ -659,26 +729,55 @@ function S.NewPage(frame, formName)
             end
             return inset
         end
-        local listBox, pageBox = box(0.4), box(0.25)
+        listBox, pageBox, wideBox = box(0.4), box(0.25), box(0.25)
         listBox:SetPoint("TOPLEFT", 2, -(BODY_TOP - 2))
         listBox:SetPoint("BOTTOMRIGHT", frame, "BOTTOMLEFT", paneLeft - 14, 2)
         pageBox:SetPoint("TOPLEFT", paneLeft - 10, -(BODY_TOP - 2))
         pageBox:SetPoint("BOTTOMRIGHT", -2, 2)
+        wideBox:SetPoint("TOPLEFT", 2, -(BODY_TOP - 2))
+        wideBox:SetPoint("BOTTOMRIGHT", -2, 2)
+        wideBox:Hide()
     end
 
     -- "Profile: Raid" while there is more than one profile, so the player knows which one the
     -- checkboxes change: under the list in the panel, and in our window at the top left, in the
-    -- strip under its title.
-    local profile = frame:CreateFontString(nil, "OVERLAY", form.window and "GameFontNormal" or "GameFontDisableSmall")
-    if form.window then
-        profile:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 60, 10)
+    -- strip under its title, where it's a dropdown that switches to another (or opens the page
+    -- that makes them), whatever tab is open.
+    local profile = frame:CreateFontString(nil, "OVERLAY", form.window and "GameFontDisable" or "GameFontDisableSmall")
+    local profilePicker = form.window and Kit.NewMenuDropdown(frame, 170, function(_, root)
+        local Profiles = ns.Profiles
+        for _, id in ipairs(Profiles.List()) do
+            root:CreateRadio(Profiles.Name(id), function()
+                return Profiles.Current() == id
+            end, function()
+                S.SwitchProfile(id)
+            end)
+        end
+        root:CreateDivider()
+        root:CreateButton(L.PROFILES_MANAGE, function()
+            page.OpenExtra("profiles")
+        end)
+    end) or nil
+    if profilePicker then
+        profile:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 60, 11)
+        profile:SetText(L.PROFILES_PICK)
+        profilePicker:SetPoint("LEFT", profile, "RIGHT", 8, 0)
+        Kit.AddTooltip(profilePicker, L.PROFILES_PICK, L.PROFILES_PICK_DESC)
     else
-        profile:SetPoint("BOTTOMLEFT", 9, 31) -- over Key Bindings
+        if form.window then
+            profile:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 60, 10)
+        else
+            profile:SetPoint("BOTTOMLEFT", 9, 31) -- over Key Bindings
+        end
+        profile:SetWidth(form.window and 320 or form.list)
+        profile:SetJustifyH("LEFT")
+        profile:SetWordWrap(false)
     end
-    profile:SetWidth(form.window and 320 or form.list)
-    profile:SetJustifyH("LEFT")
-    profile:SetWordWrap(false)
     local function drawProfile()
+        if profilePicker then
+            profilePicker:GenerateMenu()
+            return
+        end
         local Profiles = ns.Profiles
         local shown = Profiles.Count() > 1
         profile:SetShown(shown)
@@ -723,16 +822,48 @@ function S.NewPage(frame, formName)
         end
     end)
 
-    -- Scrolls the page to a part's band, or an option's row, and lights it for a moment: an option
-    -- of a part (`partKey`) whose band is folded opens it first.
+    -- Whether a part's band is folded on its module's page (Model.BandFolded, but for one opened to
+    -- go to a row in it), and folding or opening it for good.
+    local function bandFolded(name, partKey)
+        if partKey == nil or bandsOpened[name] and bandsOpened[name][partKey] then
+            return false
+        end
+        return Model.BandFolded(ns.modules[name], partKey)
+    end
+    local function foldBand(name, partKey, fold)
+        if bandsOpened[name] then
+            bandsOpened[name][partKey] = nil
+        end
+        Model.FoldBand(ns.modules[name], partKey, fold)
+    end
+    -- Whether a look's options show under its one row, and showing them or not.
+    local function lookOpen(name, key)
+        return looksOpen[name] ~= nil and looksOpen[name][key] == true
+    end
+    local function openLook(name, key, open)
+        looksOpen[name] = looksOpen[name] or {}
+        looksOpen[name][key] = open or nil
+    end
+
+    -- Scrolls the page to a part's band, or an option's row, and lights it for a moment: a folded
+    -- band or look the row is in opens first. One only opened for that isn't saved as opened.
     local function goTo(key, partKey)
         local view = selected and views[selected]
         if not (view and key) then
             return
         end
-        local folds = bandsFolded[selected]
-        if partKey and folds and folds[partKey] then
-            folds[partKey] = nil
+        local opened = false
+        if partKey and key ~= partKey and bandFolded(selected, partKey) then
+            bandsOpened[selected] = bandsOpened[selected] or {}
+            bandsOpened[selected][partKey] = true
+            opened = true
+        end
+        local look = view.folds[key]
+        if look and not lookOpen(selected, look) then
+            openLook(selected, look, true)
+            opened = true
+        end
+        if opened then
             view.Refresh()
             arrange()
         end
@@ -774,12 +905,10 @@ function S.NewPage(frame, formName)
     headDivider:SetPoint("BOTTOMRIGHT", pane, "TOPRIGHT", 0, 1)
     headTitle:SetJustifyH("LEFT")
     headTitle:SetWordWrap(false)
-    local headCount = head:CreateFontString(nil, "OVERLAY", "GameFontDisable")
-    headCount:SetPoint("RIGHT", head, "TOPRIGHT", -4, -(HEAD_TOP + 13))
     -- Examples: every page's samples on or off at once (its previews, and what a module says in
     -- chat), for the account (ns.db.hideExamples), for a player who knows what the options do.
     -- A page is built again when it's next shown with the other choice (choose). On the title's
-    -- line in our window, before the buttons there; in the panel, which hasn't the room, at the
+    -- line in our window, before the links there; in the panel, which hasn't the room, at the
     -- right of the line under it.
     local examples = newCheckbox(head, 22, function(checked)
         ns.db.hideExamples = not checked or nil
@@ -796,12 +925,35 @@ function S.NewPage(frame, formName)
     if not form.window then
         examples:SetPoint("BOTTOMRIGHT", head, "BOTTOMRIGHT", -(examplesWidth - 22 + 4), 2)
     end
-    -- The title's room: short of the count, and of what's on its line (Defaults, and in our
-    -- window Open Page and Examples too). `wide`, without the count: the panel drops it for a
-    -- title that doesn't fit beside it, since the list's row has it too.
-    local function titleRoom(wide)
-        return paneWidth - 34 - (wide and 8 or 110 + 24)
-            - (form.window and HEAD_BUTTONS + examplesWidth + 10 or 84 + 8)
+    -- Reset Page puts the module back to what a reset gives, asking first: a gold link with the undo
+    -- arrow the rows have, gray while there's nothing to put back. Open Page opens the module's own
+    -- tool page. Both at the right of the title's line, but for Open Page in the panel, which
+    -- hasn't the room: on the line under it.
+    local resetPage = Kit.NewLink(head, L.SETTINGS_RESET_PAGE, function()
+        local name = selected
+        local module = name and ns.modules[name]
+        if module then
+            ns.Confirm("MODULE_DEFAULTS", format(L.SETTINGS_MODULE_DEFAULTS_ASK, module.title or name),
+                function() resetModule(name) end)
+        end
+    end, Kit.UndoAtlas())
+    Kit.AddTooltip(resetPage, L.SETTINGS_RESET_PAGE, L.SETTINGS_RESET_PAGE_DESC)
+    local openPage = Kit.NewLink(head, L.SETTINGS_OPEN_PAGE, function()
+        if selected then
+            page.OpenTool(selected)
+        end
+    end)
+    resetPage:SetPoint("TOPRIGHT", -4, -(HEAD_TOP + 3))
+    if form.window then
+        openPage:SetPoint("RIGHT", resetPage, "LEFT", -HEAD_GAP, 0)
+    else
+        openPage:SetPoint("BOTTOMLEFT", 4, 2)
+    end
+    -- The title's room: short of the info icon, and of what's on its line (Reset Page, and in our
+    -- window Open Page and Examples too).
+    local function titleRoom()
+        return paneWidth - 34 - 30 - resetPage:GetWidth() - HEAD_GAP
+            - (form.window and openPage:GetWidth() + HEAD_GAP + examplesWidth + HEAD_GAP or 0)
     end
     -- An info icon after the title for a module with limits (Model.Limits), each a line of its
     -- tooltip: what it waits for or can't do, which is the same whatever is set, kept out of the
@@ -820,14 +972,14 @@ function S.NewPage(frame, formName)
         for _, notice in ipairs(Model.Limits(module)) do
             GameTooltip:AddLine(notice.text, gold.r, gold.g, gold.b, true)
             if notice.description then
-                GameTooltip:AddLine(notice.description, 0.6, 0.6, 0.6, true)
+                local gray = ns.Colors.GRAY_TEXT
+                GameTooltip:AddLine(notice.description, gray[1], gray[2], gray[3], true)
             end
         end
         GameTooltip:Show()
     end)
     headInfo:SetScript("OnLeave", Kit.HideTooltip)
     local headNew = S.newLabel(head, headTitle, titleRoom()) -- made again by page.Resize
-    local headNewWide = S.newLabel(head, headTitle, titleRoom(true)) -- the same, without the count
     -- The whole search's results are named here in the head's place.
     local resultsTitle = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge")
     resultsTitle:SetPoint("TOPLEFT", head, "TOPLEFT", 4, -6)
@@ -836,28 +988,7 @@ function S.NewPage(frame, formName)
     resultsTitle:SetWordWrap(false)
     resultsTitle:Hide()
 
-    local defaults = newButton(head, SETTINGS_DEFAULTS or L.HOME_DEFAULTS, 84, function()
-        local name = selected
-        local module = name and ns.modules[name]
-        if module then
-            ns.Confirm("MODULE_DEFAULTS", format(L.SETTINGS_MODULE_DEFAULTS_ASK, module.title or name),
-                function() resetModule(name) end)
-        end
-    end)
-    local openPage = newButton(head, L.SETTINGS_OPEN_PAGE, 110, function()
-        if selected then
-            page.OpenTool(selected)
-        end
-    end)
-    -- Defaults on the title's line, at its right, with the count before it. Open Page beside it
-    -- in our window, and on a line of its own under the title in the panel, which hasn't the room.
-    defaults:SetPoint("TOPRIGHT", 0, -(HEAD_TOP + 2))
-    if form.window then
-        openPage:SetPoint("RIGHT", defaults, "LEFT", -8, 0)
-    else
-        openPage:SetPoint("BOTTOMLEFT", 0, 2)
-    end
-    -- The module's own tool page, which the head's Open Page button opens.
+    -- The module's own tool page, which the head's Open Page opens.
     local function ownPage(module)
         local own = module and Model.Pages(module)[1]
         return own and not own.part and own or nil
@@ -865,7 +996,7 @@ function S.NewPage(frame, formName)
 
     function drawHead()
         local module = selected and ns.modules[selected]
-        head:SetShown(module ~= nil and not searching and not onTools and not extra)
+        head:SetShown(module ~= nil and not searching and not extra and not shownTool())
         if not module then
             return
         end
@@ -877,30 +1008,17 @@ function S.NewPage(frame, formName)
         headTitle:SetText(module.title or selected)
         headTitle:SetTextColor(moduleColor(module))
         local own = ownPage(module)
-        local on, total = Model.PartCount(module)
-        -- The panel drops the count for a title too long to fit beside it.
-        local isNew = Model.ModuleNew(selected)
-        local tight = not form.window and total ~= nil
-            and ns.Text.Width(headTitle) + (isNew and 44 or 0) + 2 > titleRoom()
-        headNew(false)
-        headNewWide(false)
-        local after = (tight and headNewWide or headNew)(isNew)
-        headCount:SetShown(not tight)
-        headCount:ClearAllPoints()
+        local after = headNew(Model.ModuleNew(selected) and "new")
         if form.window then
             examples:ClearAllPoints()
-            examples:SetPoint("RIGHT", own and openPage or defaults, "LEFT", -(examplesWidth - 22 + 10), 0)
-            headCount:SetPoint("RIGHT", examples, "LEFT", -10, 0)
-        else
-            headCount:SetPoint("RIGHT", defaults, "LEFT", -10, 0)
+            examples:SetPoint("RIGHT", own and openPage or resetPage, "LEFT", -(examplesWidth - 22 + HEAD_GAP), 0)
         end
         examples:SetChecked(not ns.db.hideExamples)
         headInfo:SetShown(#Model.Limits(module) > 0)
         headInfo:ClearAllPoints()
         headInfo:SetPoint("LEFT", headTitle, "LEFT",
             min(ns.Text.Width(headTitle), headTitle:GetWidth()) + after + 4, 0)
-        headCount:SetText(total and format(L.SETTINGS_PARTS_ON, module.db.enabled and on or 0, total) or "")
-        defaults:SetEnabled(not locked)
+        resetPage:SetEnabled(not locked and Model.Changed(module))
         openPage:SetShown(own ~= nil)
         openPage:SetEnabled(Model.PageOpen(module))
     end
@@ -946,7 +1064,7 @@ function S.NewPage(frame, formName)
     -- at the option.
     -- The module's own are at the top of its page, less its limits, which the head's info icon
     -- holds (Model.Limits); a part's (`partKey`) are under that part's band.
-    local function addNotice(view, module, notice, shown)
+    local function addNotice(view, module, notice, shown, indent)
         local name = module.name
         local target = notice.goTo and not notice.button
             and Model.Option(ns.modules[notice.goTo.module], notice.goTo.key)
@@ -954,7 +1072,7 @@ function S.NewPage(frame, formName)
             S.addGrayRow(view, notice.text, shown, format(L.SETTINGS_CONFLICT_GO, target.name),
                 function()
                     page.Open(Model.Resolve(notice.goTo.module, notice.goTo.key))
-                end, notice.description)
+                end, notice.description, true, indent)
         else
             S.addGrayRow(view, notice.text, shown, notice.button, function()
                 notice.fn()
@@ -963,13 +1081,13 @@ function S.NewPage(frame, formName)
                 if C_Timer then
                     C_Timer.After(0.2, function() ns.RefreshSetting(name) end)
                 end
-            end, notice.description)
+            end, notice.description, nil, indent)
         end
     end
 
     -- One about a single option (`notice.option`) is under that option's row (a `notice` row of
     -- Model.Rows), unless the option isn't on the page (a Debug one, or gone).
-    local function addNotices(view, module, partKey)
+    local function addNotices(view, module, partKey, indent)
         local limits = {}
         for _, notice in ipairs(Model.Limits(module)) do
             limits[notice] = true
@@ -978,7 +1096,7 @@ function S.NewPage(frame, formName)
             local option = notice.option ~= nil and Model.Option(module, notice.option)
             local under = option and not option.debug
             if notice.part == partKey and not limits[notice] and not under then
-                addNotice(view, module, notice, notice.shown)
+                addNotice(view, module, notice, notice.shown, indent)
             end
         end
     end
@@ -1021,19 +1139,12 @@ function S.NewPage(frame, formName)
         end
     end
 
-    -- Whether a part's band is folded on its module's page, and folding or opening it.
-    local function bandFolded(name, partKey)
-        return partKey ~= nil and bandsFolded[name] ~= nil and bandsFolded[name][partKey] == true
-    end
-    local function foldBand(name, partKey, fold)
-        bandsFolded[name] = bandsFolded[name] or {}
-        bandsFolded[name][partKey] = fold or nil
-    end
-
-    -- A part's band: Blizzard's expand bar (Kit.NewExpandBar) with its checkbox and name in gold,
-    -- NEW, and how many options are under it toward its right, the undo arrow after it. Never a
-    -- dropdown: what a part lets the player pick is a row under the bar. A click on the bar, not on
-    -- its controls, folds the part's rows away and opens them again, its arrow following.
+    -- A part's band: Blizzard's expand bar (Kit.NewExpandBar) with its checkbox and name in white, a
+    -- size over the options' gold under it, NEW, and while it's folded how many options are under
+    -- it toward its right, the undo arrow after it. Never a dropdown: what a part lets the player
+    -- pick is a row under the bar. A click on the bar, not on its controls, folds the part's rows
+    -- away and opens them again, its arrow following.
+    local BAND_FONT = _G.GameFontHighlightMedium and "GameFontHighlightMedium" or "GameFontHighlight"
     local function addBand(view, module, row)
         local part, option = row.part, row.part.option
         local band = CreateFrame("Frame", nil, view)
@@ -1043,19 +1154,17 @@ function S.NewPage(frame, formName)
         bar:SetPoint("LEFT", 0, -2)
         bar:SetPoint("RIGHT", -(S.RESET_SIZE + 4), -2)
         bar:SetScript("OnClick", function()
-            local fold = not bandFolded(module.name, part.key)
-            foldBand(module.name, part.key, fold)
-            bar.SetOpen(not fold)
+            foldBand(module.name, part.key, not bandFolded(module.name, part.key))
             if PlaySound and SOUNDKIT then
                 PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
             end
+            view.Refresh()
             arrange()
         end)
         local function on()
             return S.optionLive(module, option)
         end
-        -- Gold on the bar, as Blizzard's; white over the plain line where the client hasn't it.
-        local title = bar:CreateFontString(nil, "OVERLAY", bar.art and "GameFontNormal" or "GameFontHighlightLarge")
+        local title = bar:CreateFontString(nil, "OVERLAY", bar.art and BAND_FONT or "GameFontHighlightLarge")
         title:SetJustifyH("LEFT")
         title:SetWordWrap(false)
         title:SetText(part.name)
@@ -1074,18 +1183,24 @@ function S.NewPage(frame, formName)
         if row.count > 0 then
             count:SetText(format(ns.Text.Plural(L.SETTINGS_OPTION_COUNT, row.count), row.count))
         end
-        local mark = S.newMark(bar, title, viewWidth - 34 - 110, function() return Model.PartNew(module, part.key) end)
+        local mark = S.newMark(bar, title, viewWidth - 34 - 110, function()
+            local at = Model.Mark(module, part.key)
+            -- Open, its new options say so themselves.
+            return (at == "new" or bandFolded(module.name, part.key)) and at
+        end)
         S.addResetButton(view, band, module, option, nil, on)
         Kit.AddTooltip(bar, part.name, S.optionDescription(option), box)
         view.updates[#view.updates + 1] = function()
             box:SetChecked(S.checked(module, part.option))
             box:SetEnabled(on())
             if module.db.enabled and not module.locked and ns.PartOn(module, part.key) then
-                title:SetTextColor((bar.art and gold or HIGHLIGHT_FONT_COLOR):GetRGB())
+                title:SetTextColor(HIGHLIGHT_FONT_COLOR:GetRGB())
             else
                 title:SetTextColor(DISABLED_FONT_COLOR:GetRGB())
             end
-            bar.SetOpen(not bandFolded(module.name, part.key))
+            local folded = bandFolded(module.name, part.key)
+            bar.SetOpen(not folded)
+            count:SetShown(folded)
             mark()
         end
         addEntry(view, band, nil, 14)
@@ -1129,15 +1244,17 @@ function S.NewPage(frame, formName)
         -- (they keep SIDE_OPTIONS, so everything can still be set beside the bigger sample).
         local state = previewState[name] or {}
         previewState[name] = state
-        local column = SIDE_WIDTH
+        local column = max(SIDE_WIDTH, min(SIDE_MOST, paneWidth - SIDE_ROWS - SIDE_GAP))
+        local plain = column
         if side and state.big then
-            column = max(SIDE_WIDTH, paneWidth - SIDE_OPTIONS - SIDE_GAP)
+            column = max(column, paneWidth - SIDE_OPTIONS - SIDE_GAP)
         end
         viewWidth = side and paneWidth - column - SIDE_GAP or paneWidth
         local view = Kit.NewView(content, viewWidth)
         view:SetPoint("TOPLEFT")
         view.examples = examplesShown
-        view.controlLeft = viewWidth - controlColumn(form, viewWidth) - S.RESET_SIZE
+        view.folds = {} -- an option's key -> the look row it's folded into
+        setColumns(view, form, viewWidth)
         view.scroll, view.scrollContent = pane, content
         view.top = 8 -- room between the head's divider and the description
         addDescription(view, module)
@@ -1239,7 +1356,7 @@ function S.NewPage(frame, formName)
                 -- as fits it (up to twice its size), and small again: for the session, and for a
                 -- look at a sample too small in the column (the world map). The options keep
                 -- their least width beside it, so the page is built again at the new widths.
-                if state.big and column > SIDE_WIDTH then
+                if state.big and column > plain then
                     if shelf.SetExpanded then
                         shelf.SetExpanded(true)
                     end
@@ -1303,7 +1420,7 @@ function S.NewPage(frame, formName)
         local function narrow(to)
             viewWidth = to
             view:SetWidth(to)
-            view.controlLeft = to - controlColumn(form, to) - S.RESET_SIZE
+            setColumns(view, form, to)
         end
         -- A big sample of a part's alone (Previews.Beside) is in a column at its band's right where
         -- our window leaves the rows the room, and not where the page's own sample already has the
@@ -1441,7 +1558,25 @@ function S.NewPage(frame, formName)
                     view.updates[#view.updates + 1] = shelf.Refresh
                     sample.shelf = shelf
                 end
+            elseif kind == "switch" then
+                S.addSwitchRow(view, module, row.part, function()
+                    view.ShowPreview(row.partKey)
+                end)
+                addNotices(view, module, row.partKey, S.SWITCH_INDENT)
+            elseif kind == "look" then
+                local key = row.key
+                S.addLookRow(view, module, row, indent, function()
+                    return lookOpen(name, key)
+                end, function()
+                    openLook(name, key, not lookOpen(name, key))
+                    view.Refresh()
+                    arrange()
+                end)
             elseif kind == "option" then
+                if row.fold then
+                    view.folds[row.option.key] = row.fold
+                    indent = indent + BAND_INDENT
+                end
                 S.addOptionRow(view, module, row.option, byKey, done, nil, indent)
                 if row.option.key == chatKey(row.partKey) then
                     addExample(view, module, row.partKey, live)
@@ -1452,7 +1587,7 @@ function S.NewPage(frame, formName)
                     return Model.ConflictShown(module, row)
                 end, not row.beside and format(L.SETTINGS_CONFLICT_GO, row.other.name) or nil, function()
                     page.Open(Model.Resolve(to, row.conflict.key))
-                end)
+                end, nil, true)
             elseif kind == "notice" then
                 local notice = row.notice
                 addNotice(view, module, notice, function()
@@ -1471,17 +1606,25 @@ function S.NewPage(frame, formName)
             elseif kind == "page" then
                 S.addButtonRow(view, row.page.title, live, nil, L.SETTINGS_OPEN, function()
                     page.OpenTool(name, row.partKey)
-                end, nil, nil, indent)
-            elseif kind == "text" and row.partKey then
-                local line = S.addGrayRow(view, row.text)
-                line:SetHeight(max(line:GetHeight() - 6, 20))
+                end, nil, nil, indent, true)
             elseif kind == "text" then
                 S.addLine(view, "GameFontDisable", row.text)
             end
+            -- A look's options, and what's under them, show while it's open.
+            if row.fold then
+                local fold = row.fold
+                for i = from + 1, #view.entries do
+                    local entry = view.entries[i]
+                    local shown = entry.shown
+                    entry.shown = function()
+                        return lookOpen(name, fold) and (not shown or shown())
+                    end
+                end
+            end
             -- A part's rows (its notices, example, options, Open row, and buttons) go
             -- while its band is folded: all but the band itself.
-            local partKey = row.partKey
-            if partKey then
+            local partKey = kind ~= "switch" and row.partKey
+            if partKey and not (row.part and row.part.plain) then
                 for i = from + 1, #view.entries do
                     local entry = view.entries[i]
                     if not (kind == "band" and i == from + 1) then
@@ -1536,8 +1679,8 @@ function S.NewPage(frame, formName)
 
     -- A row of a list on the left, as Blizzard's category buttons: the plus and minus's room at its
     -- left, then `box` (a checkbox made for it by `newBox(row, size)`, or its room left empty), its
-    -- name in gold, and a small gray text at its right (`row.count`). A group's module rows and the
-    -- Tools tab's page rows are both this, so they line up and look alike. Lit while
+    -- name in gold, and a small gray text at its right (`row.count`). A module's row and the row the
+    -- Tools tab has for another group's page are both this, so they line up and look alike. Lit while
     -- `isSelected()`, and under the mouse, its checkbox's too.
     local TEXT_LEFT = TOGGLE + 1 + form.row + 2 -- the name, after the checkbox's room
     local function newListRow(stack, isSelected, label, newBox)
@@ -1572,8 +1715,13 @@ function S.NewPage(frame, formName)
         local row = newListRow(stack, function() return selected == name end, module.title or name,
             function(parent, size) return S.newModuleCheck(parent, name, size) end)
         local text, count = row.text, row.count
-        -- Picking it lists its parts again, folded or not before.
+        -- Picking it lists its parts again, folded or not before. A tool's opens its page while it's on.
         local function pick()
+            if group == TOOLS then
+                leaveSearch()
+                pickTool(name)
+                return
+            end
             local folded = listFolded[name]
             if folded then
                 listFolded[name] = nil
@@ -1598,7 +1746,7 @@ function S.NewPage(frame, formName)
             toggles[toggle] = name
         end
         local room = form.list - TEXT_LEFT - 36 -- the count's
-        local mark = S.newMark(row, text, room, function() return Model.IsNew(name) end)
+        local mark = S.newMark(row, text, room, function() return Model.IsNew(name) and "dot" end)
         addCutTooltip(row, text, module.title or name)
         S.bind(name, function()
             text:SetTextColor(moduleColor(module, gold))
@@ -1607,6 +1755,48 @@ function S.NewPage(frame, formName)
             mark()
         end)
         row:SetScript("OnClick", pick)
+        return row
+    end
+
+    -- The Tools tab's row for another group's page: a checkbox where a module's is (Model.SetToolOn:
+    -- the same switch as its module's, or its part's), the page's title, gold while it can open and
+    -- gray while not (red while its module can't work), and its module's or part's name small at the
+    -- right where that isn't its title too and there's room. Its tooltip says where its module is,
+    -- or what to turn on while it can't open.
+    local pageRows = {} -- a page's key (Model.ToolKey) -> its row
+    local function newPageRow(stack, tool)
+        local module = ns.modules[tool.name]
+        local row = newListRow(stack, function() return toolKey == tool.key end, tool.title,
+            function(parent, size)
+                return newCheckbox(parent, size, function(checked)
+                    Model.SetToolOn(tool, checked)
+                    ns.RefreshSetting(tool.name)
+                end)
+            end)
+        local text, owner, box = row.text, row.count, row.box
+        owner:SetWordWrap(false)
+        owner:SetText(tool.ownerTitle or "")
+        text:SetWidth(min(ns.Text.Width(text) + 2, form.list - TEXT_LEFT - 4))
+        -- Only where the whole of it fits after the title (the panel's list is narrow).
+        owner:SetShown(ns.Text.Width(owner) + 6 <= form.list - TEXT_LEFT - 4 - text:GetWidth())
+        local where = Model.Path(module, tool.part)
+        Kit.AddTooltip(row, tool.title, function()
+            return Model.ToolNeeds(tool) or where
+        end, box)
+        -- In step with the module's other checkboxes wherever it changes (/fpp toggle, a profile).
+        S.bind(tool.name, function()
+            local on = Model.ToolOn(tool)
+            box:SetChecked(on)
+            if on then
+                text:SetTextColor(moduleColor(module, gold))
+            else
+                text:SetTextColor(DISABLED_FONT_COLOR:GetRGB())
+            end
+        end)
+        row:SetScript("OnClick", function()
+            leaveSearch()
+            pickTool(tool.key)
+        end)
         return row
     end
 
@@ -1627,7 +1817,7 @@ function S.NewPage(frame, formName)
         box:HookScript("OnLeave", function() Kit.Hover(row, false) end)
         text:SetPoint("LEFT", box, "RIGHT", 2, 0)
         local mark = S.newMark(row, text, form.list - indent - form.part - 8,
-            function() return Model.PartNew(module, part.key) end)
+            function() return Model.PartNew(module, part.key) and "dot" end)
         Kit.AddTooltip(row, part.name, S.optionDescription(part.option), box)
         S.bind(name, function()
             box:SetChecked(S.checked(module, part.option))
@@ -1656,7 +1846,7 @@ function S.NewPage(frame, formName)
     -- A group's list, made the first time its tab opens: Blizzard's category header naming the
     -- group (Kit.NewListHeader, the tab's own label; a search leaves the group's list dimmed
     -- under its results, so it keeps naming it), then each module, with its parts under it while
-    -- they're listed (partsListed).
+    -- they're listed (partsListed). On Tools, the other groups' pages come before its modules.
     local function listOf(key)
         local stack = lists[key]
         if stack then
@@ -1668,6 +1858,12 @@ function S.NewPage(frame, formName)
         local plate = Kit.NewListHeader(stack, form.list)
         plate.Label:SetText(Kit.GROUP_NAMES[key])
         addEntry(stack, plate)
+        for _, tool in ipairs(key == TOOLS and Model.Tools() or {}) do
+            if not tool.own then
+                pageRows[tool.key] = newPageRow(stack, tool)
+                addEntry(stack, pageRows[tool.key], function() return Model.Tool(tool.key) ~= nil end, 2)
+            end
+        end
         for _, name in ipairs(Model.Modules(key)) do
             rows[name] = newModuleRow(stack, name)
             addEntry(stack, rows[name], nil, 2)
@@ -1691,6 +1887,7 @@ function S.NewPage(frame, formName)
             end
         end)
         found.view:SetPoint("TOPLEFT")
+        found.view.clip = pane
         found.view:Hide()
     end
     newFound()
@@ -1717,11 +1914,6 @@ function S.NewPage(frame, formName)
             chip.SetOpen((state or "all") == key)
         end
         chip:SetScript("OnClick", function()
-            if key == "all" and searching == "" then
-                state = nil
-                page.ToggleKeys(true) -- all of no search: back to the page
-                return
-            end
             state = key ~= "all" and key or nil
             showAll = false
             pane:SetVerticalScroll(0)
@@ -1758,7 +1950,7 @@ function S.NewPage(frame, formName)
             for _, chip in ipairs(groupChips) do
                 local group = byKey[chip.key]
                 if group then
-                    chip.text:SetText(counted and format("%s |cff808080%d|r", group.name, group.count) or group.name)
+                    chip.text:SetText(counted and group.name .. " " .. ns.Colors.Gray(group.count) or group.name)
                     chip:SetWidth(ns.Text.Width(chip.text) + 14)
                     chip.left = x
                     x = x + chip:GetWidth() + 2
@@ -1799,13 +1991,7 @@ function S.NewPage(frame, formName)
         end
         found.Set(items, showAll and math.huge or MAX_RESULTS, function(shown)
             if total == 0 then
-                local text = searching or ""
-                for _, entry in ipairs(STATES) do
-                    if text == "" and entry[1] == state then
-                        text = entry[2]
-                    end
-                end
-                return format(L.SETTINGS_NO_MATCH, text)
+                return format(L.SETTINGS_NO_MATCH, searching or "")
             elseif shown < total then
                 return format(L.SETTINGS_MORE_RESULTS, total - shown), function()
                     showAll = true
@@ -1813,7 +1999,7 @@ function S.NewPage(frame, formName)
                 end
             end
         end)
-        resultsTitle:SetText(format("%s (%d)", state == "keys" and L.SETTINGS_KEYS or _G.SEARCH or "", total))
+        resultsTitle:SetText(format("%s (%d)", _G.SEARCH or "", total))
         content:SetHeight(found.view:GetHeight())
         for _, chip in ipairs(chips) do
             chip.paint()
@@ -1827,11 +2013,19 @@ function S.NewPage(frame, formName)
     end, 0.2)
 
     -- Our window's own pages ------------------------------------------------------------------------
-    -- One of our window's own Profiles, Changelog, and About pages (EXTRAS), drawn the first time
-    -- its tab is clicked by the function that draws Blizzard's sidebar entry of it: a second one
-    -- of the page, as wide as this one, laid out by `shape` as this page is, a list in the left
-    -- box and the rest in the right one. Made again after the window's width changes (Resize).
+    -- One of our window's own pages (EXTRAS), drawn the first time its tab is clicked. Profiles, the
+    -- Changelog, and About are drawn by the function that draws Blizzard's sidebar entry of each: a
+    -- second one of the page, as wide as this one, laid out by `shape` as this page is, a list in
+    -- the left box and the rest in the right one. Made again after the window's width changes
+    -- (Resize), but for Key Bindings, which fits itself to it.
     local extras = {}
+    local function extraEntry(key)
+        for _, entry in ipairs(EXTRAS) do
+            if entry[1] == key then
+                return entry
+            end
+        end
+    end
     local function extraFrame(key)
         local holder = extras[key]
         if holder then
@@ -1839,17 +2033,15 @@ function S.NewPage(frame, formName)
         end
         holder = CreateFrame("Frame", nil, frame)
         holder:SetPoint("TOPLEFT", 0, -BODY_TOP)
-        holder:SetPoint("BOTTOMRIGHT", 0, 0)
+        holder:SetPoint("BOTTOMRIGHT", 0, form.window and 4 or 28) -- over the panel's Key Bindings link
         holder:Hide()
-        local build
-        for _, entry in ipairs(EXTRAS) do
-            if entry[1] == key then
-                build = entry[3]
-            end
-        end
-        -- Where the list and the page beside it are, so the page puts its own list and pane there.
+        local build = extraEntry(key)[3]
+        -- Where the list and the page beside it are, so the page puts its own list and pane there,
+        -- and the edges of a page that's across both.
         local shape = { list = form.list, row = form.row, top = 4 + pad, paneLeft = paneLeft,
-            paneRight = paneRight }
+            paneRight = paneRight, left = form.window and 16 or 7, right = paneRight, open = function(...)
+                page.Open(...)
+            end }
         local inner = S.canvasFrame(function(self)
             S[build](self, shape)
         end)
@@ -1863,17 +2055,18 @@ function S.NewPage(frame, formName)
     end
 
     -- The Tools tab -----------------------------------------------------------------------------
-    -- Every tool page the tab lists (Model.Tools) and the one picked. In our window, a list of
-    -- them in the list's place, under a plate naming the tab, in the group lists' own rows
-    -- (newListRow), with the picked page beside it in the page's box. In the panel, whose canvas
-    -- hasn't the width for both, a row of small tabs over the page instead. A page other than a
-    -- Developer group one has its module's (or part's) checkbox in its row, and while it's off its
-    -- place says what to turn on, with a button that does; a Developer group page is listed only
-    -- while its module is on. Made the first time the tab opens.
+    -- A group's tab like the others, whose list also has every other group's tool page (listOf).
+    -- What's picked in it shows its page while that can open. Till then one of the tab's own modules
+    -- (Console Variables) shows its options, as every module does, and turning it on there puts its
+    -- page in their place; its page has an Options link back to them (Kit.AddPageTitle), and its
+    -- options Open Page. Another group's page says what to turn on, with a button that does.
+    --
+    -- The panel hasn't the width for the list and a page: while one shows, the list's rows are a
+    -- row of small tabs over it instead.
     --
     -- The page fills the place it's in. In our window that's the page's box, its title on the
     -- line a module's title is on and its rows starting where a module's description does; in the
-    -- panel, the canvas under the row of tabs.
+    -- panel, the canvas under the row of tabs. Each is made the first time it shows.
     local toolHolder = CreateFrame("Frame", nil, frame)
     local TOOL_TOP = form.window and BODY_TOP + pad - 12 or BODY_TOP + STRIP
     local TOOL_LEFT = form.window and paneLeft - 6 or 0
@@ -1881,8 +2074,6 @@ function S.NewPage(frame, formName)
     toolHolder:SetPoint("TOPLEFT", TOOL_LEFT, -TOOL_TOP)
     toolHolder:SetPoint("BOTTOMRIGHT", 0, TOOL_BOTTOM)
     toolHolder:Hide()
-    local toolStack -- our window's list of them
-    local toolRows = {} -- a page's key -> its row in that list, or its tab in the panel's row
     local toolOff -- what shows in the place of a page that can't open
 
     -- The holder's size, worked out from the frame's: anchors alone give it a frame late, and a
@@ -1950,109 +2141,101 @@ function S.NewPage(frame, formName)
         return toolOff
     end
 
-    -- Picks a page on the tab.
-    local function pickTool(key)
-        if PlaySound and SOUNDKIT then
-            PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
+    -- The tool whose page's place shows now, nil while the list and a module's options do: another
+    -- group's page that's picked, which can be off, or a module of the tab's own whose page can
+    -- open, unless the player went to its options.
+    function shownTool()
+        if group ~= TOOLS or searching or extra then
+            return nil
         end
-        toolKey = key
-        arrange()
+        local tool = Model.Tool(toolKey or selected)
+        if tool and (not tool.own or not onOptions and Model.ToolOpens(tool)) then
+            return tool
+        end
     end
 
-    -- A page's row in our window's list, a group list's row (newListRow) so the two line up: its
-    -- checkbox where a module's is (Model.SetToolOn: the same switch as its module's, or its
-    -- part's), or that room left empty for a Developer group page, which is listed only while on;
-    -- its title, gold while it can open and gray while not (red while its module can't work); and
-    -- its module's or part's name small at the right where that isn't its title too. Its tooltip
-    -- says where its module is, or what to turn on while it can't open.
-    local function newToolRow(stack, tool)
-        local module = ns.modules[tool.name]
-        local row = newListRow(stack, function() return toolKey == tool.key end, tool.title,
-            tool.check and function(parent, size)
-                return newCheckbox(parent, size, function(checked)
-                    Model.SetToolOn(tool, checked)
-                    ns.RefreshSetting(tool.name)
-                end)
-            end)
-        local text, owner, box = row.text, row.count, row.box
-        owner:SetWordWrap(false)
-        owner:SetText(tool.ownerTitle or "")
-        local ownerWidth = tool.ownerTitle and min(ns.Text.Width(owner) + 2, form.list / 2) or 0
-        owner:SetWidth(max(ownerWidth, 1))
-        text:SetWidth(min(ns.Text.Width(text) + 2, form.list - TEXT_LEFT - 4 - (ownerWidth > 0 and ownerWidth + 6 or 0)))
-        local where = Model.Path(module, tool.part)
-        Kit.AddTooltip(row, tool.title, function()
-            return Model.ToolNeeds(tool) or where
-        end, box)
-        function row.paint()
-            local on = Model.ToolOn(tool)
-            if box then
-                box:SetChecked(on)
-            end
-            if on then
-                text:SetTextColor(moduleColor(module, gold))
-            else
-                text:SetTextColor(DISABLED_FONT_COLOR:GetRGB())
-            end
-            Kit.Paint(row)
+    -- Picks something on the Tools tab by its key (Model.ToolKey, nil for where the tab opens): its
+    -- page while that can open, or with `options`, one of the tab's own modules' options.
+    function pickTool(key, options)
+        local tool = Model.ToolToOpen(key)
+        onOptions = options or false
+        toolKey = tool and not tool.own and tool.key or nil
+        if toolKey then
+            lastIn[TOOLS] = toolKey
         end
-        -- In step with the module's other checkboxes wherever it changes (/fpp toggle, a profile).
-        S.bind(tool.name, row.paint)
-        row:SetScript("OnClick", function()
-            pickTool(tool.key)
-        end)
-        return row
+        choose(tool and tool.own and tool.name or nil)
     end
 
-    -- A page's tab in the panel's row, the same: gold under its line while it's the one picked,
-    -- white while it can open, gray while not. No checkbox: the row hasn't the room, so a page
-    -- that's off says so in its place, with Turn On. Only the pages listed now show, each an equal
-    -- share of the row where they don't all fit, its title cut short (strip.Layout).
+    -- The panel's row of small tabs over a page: the list's rows, the one picked gold under its
+    -- line, the others white while they're on and gray while not. No checkbox, which the row hasn't
+    -- the room for: what's off is turned on in the page's place. Where they don't all fit, there's
+    -- less room around each (down to STRIP_MIN_PAD), and then the longest titles are cut short, the
+    -- whole of each in its tooltip.
     local function newToolStrip()
         local strip = CreateFrame("Frame", nil, frame)
         strip:SetPoint("TOPLEFT", 7, -BODY_TOP)
         strip:SetSize(width - 7 - paneRight, STRIP - 2)
         local list = {}
-        for _, tool in ipairs(Model.Tools(true)) do
+        for _, tool in ipairs(Model.Tools()) do
             local module = ns.modules[tool.name]
-            local tab = Kit.NewTab(strip, tool.title, "GameFontHighlightSmall", 14, STRIP - 2, 1)
+            local tab = Kit.NewTab(strip, tool.title, "GameFontHighlightSmall", STRIP_PAD, STRIP - 2, 1)
             tab.text:SetWordWrap(false)
             tab.key = tool.key
-            local where = Model.Path(module, tool.part)
+            local about = tool.own and module.description or Model.Path(module, tool.part)
             tab:SetScript("OnEnter", function(self)
-                Kit.ShowTooltip(self, tool.title, Model.ToolNeeds(tool) or where)
+                Kit.ShowTooltip(self, tool.title, Model.ToolNeeds(tool) or about)
             end)
             tab:SetScript("OnLeave", Kit.HideTooltip)
             tab:SetScript("OnClick", function()
+                if PlaySound and SOUNDKIT then
+                    PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
+                end
                 pickTool(tool.key)
             end)
             function tab.paint()
-                local picked = toolKey == tool.key
+                local picked = (toolKey or selected) == tool.key
                 tab.SetOpen(picked)
-                if not picked and not Model.PageOpen(module, tool.part) then
+                if not picked and not Model.ToolOn(tool) then
                     tab.text:SetTextColor(DISABLED_FONT_COLOR:GetRGB())
                 end
             end
             list[#list + 1] = tab
-            toolRows[tool.key] = tab
         end
         function strip.Layout()
-            local shown, total = {}, 0
+            local shown = {}
             for _, tab in ipairs(list) do
                 local listed = Model.Tool(tab.key) ~= nil
                 tab:SetShown(listed)
                 if listed then
+                    tab.paint()
                     shown[#shown + 1] = tab
-                    total = total + tab.wide + 2
                 end
             end
-            local room = strip:GetWidth()
-            local share = total > room and #shown > 0 and math.floor(room / #shown) - 2 or nil
+            local room, most = strip:GetWidth() - 2 * #shown, math.huge
+            local labels = 0
+            for _, tab in ipairs(shown) do
+                labels = labels + tab.wide - STRIP_PAD
+            end
+            local around = min(STRIP_PAD, max(STRIP_MIN_PAD, floor((room - labels) / max(#shown, 1))))
+            -- The most a tab may take: what's left once the ones shorter than that have theirs.
+            local widths = {}
+            for i, tab in ipairs(shown) do
+                widths[i] = tab.wide - STRIP_PAD + around
+            end
+            table.sort(widths)
+            for i, wide in ipairs(widths) do
+                local share = math.floor(room / (#widths - i + 1))
+                if wide > share then
+                    most = share
+                    break
+                end
+                room = room - wide
+            end
             local left = 0
             for _, tab in ipairs(shown) do
-                local wide = share and min(tab.wide, share) or tab.wide
+                local wide = min(tab.wide - STRIP_PAD + around, most)
                 tab:SetSize(wide, STRIP - 2)
-                tab.text:SetWidth(wide - 8)
+                tab.text:SetWidth(wide - 4)
                 tab:ClearAllPoints()
                 tab:SetPoint("LEFT", left, 0)
                 left = left + wide + 2
@@ -2060,53 +2243,15 @@ function S.NewPage(frame, formName)
         end
         return strip
     end
+    local toolStrip -- made the first time the panel shows a page
 
-    -- The picker the form has, made the first time the tab opens: a row for every page the tab
-    -- can list (Model.Tools(true)), each shown while it's listed now.
-    local toolStrip
-    local function toolPicker()
-        if form.window then
-            if not toolStack then
-                toolStack = Kit.NewStack(listContent, form.list, 1)
-                toolStack:SetPoint("TOPLEFT")
-                toolStack.bottom = 8
-                -- The group lists' plate, naming the tab as theirs names the group (listOf).
-                local plate = Kit.NewListHeader(toolStack, form.list)
-                plate.Label:SetText(L.SETTINGS_TOOLS)
-                addEntry(toolStack, plate)
-                for _, tool in ipairs(Model.Tools(true)) do
-                    local key = tool.key
-                    toolRows[key] = newToolRow(toolStack, tool)
-                    addEntry(toolStack, toolRows[key], function() return Model.Tool(key) ~= nil end, 2)
-                end
-            end
-            return toolStack
-        end
-        toolStrip = toolStrip or newToolStrip()
-        return toolStrip
-    end
-
-    -- Shows the Tools tab as it is: the picker, and the picked page or what it needs. A page
-    -- picked that's no longer listed (a Developer group one whose module was turned off) gives
-    -- way to the first that can open.
-    local function showTools()
-        local tool = Model.Tool(toolKey)
-        if not tool then
-            tool = Model.ToolToOpen(toolKey)
-            toolKey = tool and tool.key
-        end
-        local picker = toolPicker()
-        picker:Show()
-        if picker == toolStack then
-            layoutStack(toolStack)
-            listContent:SetHeight(toolStack:GetHeight())
-        else
+    -- Draws a tool's page's place: the page, or what it needs.
+    local function drawTool(tool)
+        if not form.window then
+            toolStrip = toolStrip or newToolStrip()
+            toolStrip:Show()
             toolStrip.Layout()
         end
-        for _, row in pairs(toolRows) do
-            row.paint()
-        end
-        toolHolder:Show()
         for _, inner in pairs(toolPages) do
             if inner:GetParent() == toolHolder then
                 inner:Hide()
@@ -2114,9 +2259,6 @@ function S.NewPage(frame, formName)
         end
         if toolOff then
             toolOff:Hide()
-        end
-        if not tool then
-            return
         end
         local needs = Model.ToolNeeds(tool)
         if not needs then
@@ -2127,21 +2269,6 @@ function S.NewPage(frame, formName)
         off.title:SetText(tool.title)
         off.line:SetText(needs)
         off:Show()
-    end
-
-    ---Opens the Tools tab on a page (a key, Model.ToolKey), else the one picked last this session,
-    ---else the first that can open (Model.ToolToOpen).
-    ---@param key? string
-    function openTools(key)
-        leaveSearch()
-        extra, onTools = nil, true
-        local tool = Model.Tool(key) or Model.ToolToOpen(toolKey)
-        toolKey = tool and tool.key
-        arrange()
-        local tab = tabs.tools
-        if onTools and tab and tab:IsShown() and tab.left then
-            bringTab(tab)
-        end
     end
 
     -- Showing ----------------------------------------------------------------------------------
@@ -2156,48 +2283,38 @@ function S.NewPage(frame, formName)
         end
     end
 
-    -- Shows what the page is on: one of our window's own pages, the Tools tab, a search's
-    -- results, or the list and the module.
+    -- Shows what the page is on: one of our window's own pages, a search's results, or the list and
+    -- the module, or a tool page on the Tools tab.
     function arrange()
-        -- The Tools tab while it lists a page: never with nothing to open on (a client with none
-        -- of the players' pages, and every Developer group module off).
-        local toolsTab = tabs.tools
-        if toolsTab then
-            local any = #Model.Tools() > 0
-            if any ~= (toolsTab:IsShown() and true or false) then
-                toolsTab:SetShown(any)
-                fitTabs()
-                scrollTabs(tabScroll:GetHorizontalScroll())
-            end
-            if not any and onTools then
-                onTools = false
-                setGroup(group) -- arranges again
-                return
+        for key, holder in pairs(extras) do
+            -- Hidden and shown again, a page is drawn again as things are now. Key Bindings keeps up
+            -- by itself: this would end its wait for a key, and list its rows in another order.
+            if key ~= extra or not extraEntry(key).fits then
+                holder:Hide()
             end
         end
-        for _, holder in pairs(extras) do
-            holder:Hide()
-        end
-        local tools = onTools and not extra
-        local plain = not tools and not extra -- the list and the page beside it
-        -- Our window's Tools tab lists its pages in the list's place.
-        local listed = plain or (tools and form.window)
-        listScroll:SetShown(listed)
+        local tool = shownTool()
+        local plain = not tool and not extra -- the list and the page beside it
+        listScroll:SetShown(plain or (tool and form.window) or false)
         edge:SetShown(plain)
         pane:SetShown(plain)
-        toolHolder:SetShown(tools)
-        if toolStack then
-            toolStack:SetShown(tools)
-        end
+        toolHolder:SetShown(tool ~= nil)
         if toolStrip then
-            toolStrip:SetShown(tools)
+            toolStrip:SetShown(tool ~= nil)
         end
         -- One line, but for a search (its chips are the second) and in the panel, whose Examples
         -- checkbox (and a module's Open Page button) is under the title.
         local second = searching or not form.window
         placePane(second and 2 or 1)
         profile:SetAlpha((plain or form.window) and 1 or 0)
-        keysButton:SetShown(plain or form.window)
+        if keysLink then
+            keysLink:SetShown(plain or extra == "keys")
+        end
+        if wideBox then
+            wideBox:SetShown(extra == "keys")
+            listBox:SetShown(extra ~= "keys")
+            pageBox:SetShown(extra ~= "keys")
+        end
         listScroll:SetAlpha(searching and 0.4 or 1)
         resultsTitle:SetShown(plain and searching ~= nil)
         chipRow:SetShown(plain and searching ~= nil)
@@ -2211,13 +2328,6 @@ function S.NewPage(frame, formName)
             holder.inner:Show()
             look(nil)
             return
-        elseif tools then
-            for _, stack in pairs(lists) do
-                stack:Hide()
-            end
-            showTools()
-            look(nil)
-            return
         end
         for key, stack in pairs(lists) do
             stack:SetShown(key == group)
@@ -2229,6 +2339,11 @@ function S.NewPage(frame, formName)
         end
         layoutStack(stack)
         listContent:SetHeight(stack:GetHeight())
+        if tool then
+            drawTool(tool)
+            look(frame:IsVisible() and selected or nil)
+            return
+        end
         for name, view in pairs(views) do
             view:SetShown(name == selected and not searching)
         end
@@ -2273,90 +2388,71 @@ function S.NewPage(frame, formName)
         for _, row in pairs(rows) do
             Kit.Paint(row)
         end
+        for _, row in pairs(pageRows) do
+            Kit.Paint(row)
+        end
         pane:SetVerticalScroll(0)
         arrange()
     end
 
-    -- Opens a group's tab, on the module last picked in it, or its first.
-    function setGroup(key, name)
+    -- Opens a group's tab, on a module, else the one last picked in it, or its first. On Tools
+    -- `name` is a Model.ToolKey, and with `options` it opens at a module's options (pickTool).
+    function setGroup(key, name, options)
         group = key
         ns.db.settingsGroup = key
         bringTab(tabs[key])
         listOf(key)
         listScroll:SetVerticalScroll(0)
-        choose(name or lastIn[key] or Model.Modules(key)[1])
+        toolKey = nil
+        if key == TOOLS then
+            pickTool(name or lastIn[key], options)
+        else
+            choose(name or lastIn[key] or Model.Modules(key)[1])
+        end
     end
 
     local function searchFor(text)
-        -- With no text the Key Bindings list stays, if that's what it was narrowed to.
-        searching = text ~= "" and text or (state == "keys" and "" or nil)
+        searching = text ~= "" and text or nil
         showAll = false
         if searching then
-            -- Its results show in the page's place from any tab, as from a group's.
-            if onTools then
-                searchedFrom = "tools"
-            end
-            onTools, extra = false, nil
+            extra = nil
             pane:SetVerticalScroll(0)
             settle()
-        elseif searchedFrom == "tools" then
-            searchedFrom = nil
-            onTools = true -- cleared: back to the page it was started on
         end
         arrange()
     end
-    -- Our window's Defaults for everything (the popup: Recommended Defaults or a preset), at the
-    -- right of the strip under its title, on every tab. A module's own is in its head.
-    local allDefaults
-    if form.window then
-        allDefaults = S.addPageDefaults(frame)
-        allDefaults:ClearAllPoints()
-        allDefaults:SetPoint("BOTTOMRIGHT", frame, "TOPRIGHT", -30, 7)
-    end
-    search = Kit.AddSearchBox(frame, nil, _G.SEARCH or "", searchFor)
+    -- In our window it says what it searches, with room to; the panel's hasn't it.
+    local modules = #Model.All()
+    search = Kit.AddSearchBox(frame, nil, form.window
+        and format(ns.Text.Plural(L.SETTINGS_SEARCH_MODULES, modules), modules) or _G.SEARCH or "", searchFor)
     if search then
         search:ClearAllPoints()
-        if allDefaults then
-            -- Over the page, left of Defaults in that strip.
-            search:SetPoint("RIGHT", allDefaults, "LEFT", -12, 0)
+        if form.window then
+            -- At the right of the strip under its title, on every tab.
+            search:SetPoint("BOTTOMRIGHT", frame, "TOPRIGHT", -30, 8)
         else
             search:SetPoint("TOPRIGHT", -30, -(TAB_TOP + 2))
         end
         search:SetWidth(searchWidth)
     end
 
-    ---Lists every key binding of the addon's in the page's place, by module, to set right there: the
-    ---search narrowed to them, with no text. While that shows, or with `close`, goes back to what
-    ---was open.
-    ---@param close? boolean
-    function page.ToggleKeys(close)
-        local from = (onTools or searchedFrom == "tools") and "tools" or nil
-        local open = close or (searching == "" and state == "keys")
-        leaveSearch()
-        extra = nil
-        if open then
-            onTools = from ~= nil
-        else
-            searchedFrom, state, groupKey, showAll, searching = from, "keys", nil, false, ""
-            onTools = false
-            pane:SetVerticalScroll(0)
-            drawResults()
-        end
-        arrange()
+    -- The panel's way to Key Bindings, under its list: its tab row has no room for another tab. A
+    -- second click goes back to the page.
+    if not form.window then
+        keysLink = Kit.NewLink(frame, L.SETTINGS_KEYS, function()
+            if extra == "keys" then
+                extra = nil
+                arrange()
+            else
+                page.OpenExtra("keys")
+            end
+        end)
+        keysLink:SetPoint("BOTTOMLEFT", 9, 6)
+        Kit.AddTooltip(keysLink, L.SETTINGS_KEYS, L.SETTINGS_KEYS_DESC)
     end
-    -- Its button: left of the search box in our window's strip, and under the list in the panel.
-    keysButton = newButton(frame, L.SETTINGS_KEYS, form.window and 130 or form.list, function()
-        page.ToggleKeys()
-    end)
-    if form.window and (search or allDefaults) then
-        keysButton:SetWidth(max(110, (keysButton:GetTextWidth() or 0) + 28))
-        keysButton:SetPoint("RIGHT", search or allDefaults, "LEFT", -14, 0)
-    else
-        keysButton:SetPoint("BOTTOMLEFT", 7, 4)
-    end
-    Kit.AddTooltip(keysButton, L.SETTINGS_KEYS, L.SETTINGS_KEYS_DESC)
 
-    ---Shows a module, scrolled to one of its parts or options, which lights up for a moment.
+    ---Shows a module, scrolled to one of its parts or options, which lights up for a moment. One of
+    ---the Tools tab's shows its options, not its page (page.OpenTool).
     ---@param name string a module on the page
     ---@param partKey? string
     ---@param key? string an option's
@@ -2366,35 +2462,36 @@ function S.NewPage(frame, formName)
             return
         end
         leaveSearch()
-        onTools, extra = false, nil
+        extra = nil
         listFolded[name] = nil
-        setGroup(Kit.GroupOf(module), name)
+        setGroup(Kit.GroupOf(module), name, true)
         goTo(key or partKey, partKey)
     end
 
-    ---Shows one of our window's own pages in the page's place: "profiles", "changelog", or
-    ---"about". Nothing in a form without them (the panel, where they're Blizzard's entries).
+    ---Shows one of our window's own pages in the page's place: "keys", "profiles", "changelog", or
+    ---"about". The panel has only "keys": the rest are Blizzard's entries there.
     ---@param key string
     ---@return boolean shown
     function page.OpenExtra(key)
-        if not (form.window and tabs[key]) then
+        if not extraEntry(key) or not (form.window or key == "keys") then
             return false
         end
         leaveSearch()
-        onTools, extra = false, key
+        extra = key
         arrange()
         return true
     end
 
-    ---Shows a module's tool page, or its part's, on the Tools tab: the page while it can open,
-    ---and what to turn on for it while it can't. A page the tab doesn't list now (a Developer
-    ---group one whose module is off) opens its module instead, where it's turned on.
+    ---Shows a module's tool page, or its part's, on the Tools tab: the page while it can open, and
+    ---where to turn it on while it can't. A page the tab doesn't list opens its module instead.
     ---@param name string
     ---@param partKey? string
     function page.OpenTool(name, partKey)
         local key = Model.ToolKey(name, partKey)
         if Model.Tool(key) then
-            openTools(key)
+            leaveSearch()
+            extra = nil
+            setGroup(TOOLS, key)
         else
             page.Open(name, partKey)
         end
@@ -2422,8 +2519,6 @@ function S.NewPage(frame, formName)
         width = now
         paneWidth = width - paneLeft - paneRight
         viewWidth = paneWidth
-        tabRoom = roomForTabs()
-        tabScroll:SetWidth(tabRoom)
         fitTabs()
         scrollTabs(tabScroll:GetHorizontalScroll())
         head:SetWidth(paneWidth)
@@ -2432,18 +2527,18 @@ function S.NewPage(frame, formName)
         chipRow:SetWidth(paneWidth)
         headNew(false)
         headNew = S.newLabel(head, headTitle, titleRoom())
-        headNewWide(false)
-        headNewWide = S.newLabel(head, headTitle, titleRoom(true))
         for name, view in pairs(views) do
             S.unbind(name, view.Changed)
             view:Hide()
         end
         wipe(views)
-        for _, holder in pairs(extras) do
-            holder:Hide()
-            S.dropPage(holder.inner)
+        for key, holder in pairs(extras) do
+            if not extraEntry(key).fits then
+                holder:Hide()
+                S.dropPage(holder.inner)
+                extras[key] = nil
+            end
         end
-        wipe(extras)
         found.Release()
         newFound()
         if searching then

@@ -1,5 +1,6 @@
--- Chat Window's Resizable Tabs (a module of its own, ChatTabResize, up to 1.10.0): dragging the main chat window's General tab up or down makes the
--- window taller or shorter, for a quick look at more chat (issue #29).
+-- Chat Window's Drag Tab to Resize (a module of its own, ChatTabResize, up to 1.10.0): dragging the
+-- main chat window's General tab up or down makes the window taller or shorter, for a quick look at
+-- more chat (issue #29).
 --
 -- Blizzard's tab drag does nothing for the main window: the tab's OnDragStart returns at once for
 -- DEFAULT_CHAT_FRAME, since Edit Mode owns its place and size (FloatingChatFrame.xml, build

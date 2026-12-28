@@ -70,3 +70,43 @@ do
     IsInInstance = nil
     game.secret = nil
 end
+
+-- Whether a quest log header names the dungeon or raid the player is in: by the game's name for the
+-- instance or for the zone the player is in, and another dungeon by its instance ID.
+do
+    local kind, title, id = "party", "Stratholme", 329
+    IsInInstance = function() return kind ~= nil, kind or "none" end
+    GetInstanceInfo = function() return title, kind, 1, "Normal", 5, 0, false, id, 5 end
+    eq(Instances.IsHere("Stratholme"), true, "is here: this dungeon")
+    eq(Instances.IsHere("Blackrock Depths"), false, "is here: another dungeon")
+    eq(Instances.IsHere("Molten Core"), false, "is here: a raid, from a dungeon")
+    eq(Instances.IsHere("Booty Bay"), nil, "is here: a zone outside says nothing")
+    eq(Instances.IsHere(nil), nil, "is here: a quest under no header")
+    eq(Instances.IsHere(""), nil, "is here: an empty header")
+    -- The map is named Stormwind Stockade; the quest log's header is The Stockade.
+    title, id = "Stormwind Stockade", 34
+    eq(Instances.IsHere("The Stockade"), true, "is here: named another way, told by its ID")
+    title, id = "Some New Dungeon", 9999
+    eq(Instances.IsHere("Some New Dungeon"), true, "is here: a dungeon we have no data for, by its name")
+    eq(Instances.IsHere("Some New Zone"), nil, "is here: its zone named another way says nothing")
+    setmetatable(game.zoneNames, { __index = function(_, asked)
+        return asked == nil and "Some New Zone" or nil
+    end })
+    eq(Instances.IsHere("Some New Zone"), true, "is here: the zone the player is in")
+    setmetatable(game.zoneNames, nil)
+    eq(Instances.IsHere("Stratholme"), false, "is here: a dungeon we know, from one we don't")
+    kind, title, id = "raid", "Molten Core", 409
+    eq(Instances.IsHere("Blackrock Depths"), false, "is here: from a raid")
+    kind = "pvp"
+    eq(Instances.IsHere("Molten Core"), nil, "is here: not in a battleground")
+    kind = nil
+    eq(Instances.IsHere("Molten Core"), nil, "is here: not out in the world")
+    kind = "party"
+    game.secret = "<secret>"
+    title, id = game.secret, game.secret
+    eq(Instances.IsHere("Blackrock Depths"), nil, "is here: nil while the game hides where")
+    game.secret = nil
+    GetInstanceInfo = nil
+    eq(Instances.IsHere("Blackrock Depths"), nil, "is here: nil on a client without GetInstanceInfo")
+    IsInInstance = nil
+end

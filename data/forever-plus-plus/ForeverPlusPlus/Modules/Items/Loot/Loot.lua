@@ -1,12 +1,14 @@
 -- Loot: taking loot and seeing what was taken, in parts: Fast Loot (everything at once, with the
 -- loot window hidden meanwhile), Loot Log (what you loot as a few lines on screen), Loot Rolls
--- (the Need, Greed, and Pass rolls placed in Edit Mode), and Auto Roll (Greed or Pass by itself on
--- the rolls the player set a rule for). Each part is a file in this folder, the first three written
--- as the module each was; they share nothing but this page, and Auto Roll's rules file shares
+-- (the Need, Greed, and Pass rolls placed in Edit Mode), Delete Junk for Loot (a button on the loot
+-- window that makes room in full bags), and Auto Roll (Greed or Pass by itself on the rolls the
+-- player set a rule for). Each part is a file in this folder, all but Auto Roll written as the
+-- module each was; they share nothing but this page, and Auto Roll's rules file shares
 -- `module.internal.autoRoll` with it.
 --
--- Up to 1.10.0 these were three modules, FastLoot, LootLog, and LootRolls. The move below (layout
--- 35) gives each old module's on/off to its part and its settings to this module.
+-- Up to 1.10.0 these were modules, FastLoot, LootLog, LootRolls, and JunkDelete. The move below
+-- (layout 35) gives each of the first three's on/off to its part and its settings to this module.
+-- Delete Junk for Loot went to Bags first (layout 36, Bags.lua) and comes here from there.
 local _, ns = ...
 
 local L = ns.L
@@ -49,3 +51,11 @@ Store.ModuleMoved("LootRolls", { module = "Loot", part = "lootRolls",
     title = "LOOTROLLS_TITLE", description = "LOOTROLLS_DESC",
     options = { timer = "timer", counts = "counts", names = "names", scale = "rollsScale",
         grow = "rollsGrow", spacing = "spacing", preview = "preview" } })
+
+-- Layout 55: Delete Junk for Loot comes from Bags.
+Store.MovePart(55, { from = "Bags", to = "Loot", part = "junkDelete", default = false,
+    presets = { developer = true }, keys = { "common", "confirm", "place", "onButton", "junkDeleteChat" } })
+Store.ModuleMoved("JunkDelete", { module = "Loot", part = "junkDelete",
+    title = "DELETEJUNK_TITLE", description = "JUNKDELETE_DESC",
+    options = { common = "common", confirm = "confirm", place = "place", onButton = "onButton",
+        chat = "junkDeleteChat" } })

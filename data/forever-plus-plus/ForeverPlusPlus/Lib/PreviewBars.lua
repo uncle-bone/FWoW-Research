@@ -249,6 +249,7 @@ local function resetBar(stage)
 end
 
 Previews.NewStage("actionbar", {
+    world = true,
     tab = L.CATEGORY_ACTIONBARS,
     width = #ACTIONS * ACTION + (#ACTIONS - 1) * ACTION_GAP,
     height = ACTION,
@@ -348,6 +349,7 @@ local function resetBuffs(stage)
 end
 
 Previews.NewStage("buffs", {
+    world = true,
     width = #BUFFS * BUFF + (#BUFFS - 1) * BUFF_GAP,
     height = BUFF + BUFF_TEXT,
     build = buildBuffs,

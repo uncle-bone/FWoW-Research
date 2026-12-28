@@ -227,7 +227,7 @@ local seamless = true -- MapPins.SetSeamless
 local REACH = 1
 
 ---Whether our icons from the zones beside the one under OpenMap's view are drawn too (on unless
----the player turns it off; the Compatible Addons module's OpenMap part is the checkbox).
+---the player turns it off; the Use Installed Addons module's OpenMap part is the checkbox).
 ---@param on boolean
 function MapPins.SetSeamless(on)
     on = on and true or false
@@ -645,6 +645,11 @@ function MapPins.SetArt(pin, info)
     end
 end
 
+-- An `above` pin goes this many frame levels up and its own number more: past the rest of ours and
+-- their rings (one up, see SetArt), and past Blizzard's delve entrances and flight points (one and
+-- two up).
+local ABOVE = 2
+
 -- `x` and `y` are where the pin goes on the map shown. A pin from a map beside it (see The
 -- OpenMap addon's map) also says which map it's of and where on that one (`fromMap`, `fromX`,
 -- `fromY`), which is where its `waypoint` goes.
@@ -660,11 +665,18 @@ function Layer:Add(map, x, y, info, fromMap, fromX, fromY)
     MapPins.SetArt(pin, info)
     -- Where Blizzard's own dungeon entrance icons go: above the map art and areas, below quests.
     -- A pin marked `below` goes one level under the rest of ours, so an icon it touches is drawn
-    -- over it and takes the mouse there: its tooltip and its click, not the lower pin's.
+    -- over it and takes the mouse there: its tooltip and its click, not the lower pin's. One marked
+    -- `above` goes over the rest of ours the same way, a higher number over a lower. Two pins at
+    -- one level draw in no set order.
     local manager = map.GetPinFrameLevelsManager and map:GetPinFrameLevelsManager()
     if manager then
         local level = manager:GetValidFrameLevel("PIN_FRAME_LEVEL_DUNGEON_ENTRANCE")
-        pin:SetFrameLevel(info.below and level > 1 and level - 1 or level)
+        if info.above then
+            level = level + ABOVE + info.above
+        elseif info.below and level > 1 then
+            level = level - 1
+        end
+        pin:SetFrameLevel(level)
         if pin.ringFrame then
             pin.ringFrame:SetFrameLevel(pin:GetFrameLevel() + 1)
         end
@@ -907,7 +919,8 @@ end
 ---atlas's outline), `color` ({ r, g, b } it's tinted),
 ---`alpha`, `rotation` (radians counterclockwise, for art that points a way), `ring` (the
 ---minimap's gold ring around it), `hollow` (only the ring, its art hidden), `below` (drawn under
----our other pins, which take the mouse where they touch it), and what a click on
+---our other pins, which take the mouse where they touch it) or `above` (1 or more: drawn over
+---them and takes the mouse there, a higher number over a lower), and what a click on
 ---it does (see Clicks above): `waypoint = true` (Ctrl+click puts
 ---Blizzard's map pin on its spot) or `ctrlClick` (`fn(pin)` in its place), `shiftClick`
 ---(`fn(pin, button)` with Shift held), and `click` (`fn(pin, button)` on a plain left click,

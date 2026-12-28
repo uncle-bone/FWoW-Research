@@ -67,8 +67,6 @@ L.ITEMMARKS_DESC = "背包、银行和其他窗口中物品图标上的标记：
 L.ALREADYKNOWN_TITLE = "已经学会"
 L.ALREADYKNOWN_PART_LOOKUP = "读取物品提示信息" -- its row on the Profiler page
 L.ALREADYKNOWN_DESC = "在你已经学会或已拥有的配方、坐骑、宠物、玩具和其他物品的图标上打一个绿色的勾。"
-L.ALREADYKNOWN_CONFLICT = "“已经学会”也会在这个角落显示勾，两者会重叠。请选择别的角落，或改用它的"
-    .. "“色调”。"
 L.ALREADYKNOWN_CORNER_DESC = "勾显示在物品图标的哪个角落。"
 L.ALREADYKNOWN_SIZE = "勾的大小"
 L.ALREADYKNOWN_STYLE = "标记样式"
@@ -94,7 +92,6 @@ L.APPEARANCEICONS_TITLE = "外观图标"
 L.APPEARANCEICONS_PART_LOOKUP = "读取物品提示信息" -- its row on the Profiler page
 L.APPEARANCEICONS_DESC = "用幻化师图标标记你尚未收藏其外观的装备，以及能制作它的配方。"
 L.APPEARANCEICONS_CORNER_DESC = "幻化师图标显示在物品图标的哪个角落。"
-L.APPEARANCEICONS_CONFLICT = "“外观图标”也会在这个角落显示图标，两者会重叠。请为其中一个选择别的角落。"
 L.APPEARANCEICONS_SIZE = "图标尺寸"
 L.APPEARANCEICONS_BAGS_DESC = "标记背包中的装备。"
 L.APPEARANCEICONS_BANK_DESC = "标记银行和公会银行中的装备。"
@@ -119,7 +116,6 @@ L.DISENCHANTICONS_SKIP_SOLD = "跳过出售更值钱的物品"
 L.DISENCHANTICONS_SKIP_SOLD_DESC = "如果商人的收购价高于其分解材料按拍卖价格计算的平均价值，就不标记该物品。材料"
     .. "尚无价格的物品仍会被标记。"
 L.DISENCHANTICONS_CORNER_DESC = "分解图标显示在物品图标的哪个角落。"
-L.DISENCHANTICONS_CONFLICT = "“分解图标”也会在这个角落显示图标，两者会重叠。请为其中一个选择别的角落。"
 L.DISENCHANTICONS_ICON = "图标"
 L.DISENCHANTICONS_ICON_DESC = "用哪种图案标记你可以分解的物品。"
 L.DISENCHANTICONS_ICON_ROLL = "掷骰水晶" -- the loot roll's Disenchant button
@@ -144,10 +140,6 @@ L.DISENCHANTICONS_BAGS_DESC = "标记背包中你可以分解的物品。"
 L.DISENCHANTICONS_BANK_DESC = "标记银行和公会银行中你可以分解的物品。"
 L.DISENCHANTICONS_AUCTION_DESC = "标记拍卖行列表中你可以买来分解的物品。"
 L.DISENCHANTICONS_LOOT_DESC = "在拾取窗口和战利品掷骰中标记你可以分解的物品。"
-
--- Enchanting
-L.ENCHANTING_TITLE = "附魔"
-L.ENCHANTING_DESC = "用一个按键分解鼠标指向的物品，并替你回答附魔时弹出的确认窗口。"
 
 -- QuickDisenchant
 L.QUICKDISENCHANT_TITLE = "快速分解"
@@ -185,7 +177,6 @@ L.BINDMARKS_STYLE_COIN = "硬币"
 L.BINDMARKS_TEXT = "装绑"
 L.BINDMARKS_CORNER_DESC = "标记显示在物品图标的哪个角落。"
 L.BINDMARKS_SIZE = "标记大小"
-L.BINDMARKS_CONFLICT = "“装备后绑定标记”也会在这个角落显示标记，两者会重叠。请为其中一个选择别的角落。"
 L.BINDMARKS_COMMON = "粗糙和普通物品"
 L.BINDMARKS_COMMON_DESC = "也标记灰色和白色物品。关闭时只标记优秀及以上品质的物品。"
 L.BINDMARKS_BAGS_DESC = "标记背包中装备后绑定的物品。"
@@ -211,7 +202,6 @@ L.EQUIPMENTSETICONS_COLOR_GREEN = "绿色"
 L.EQUIPMENTSETICONS_COLOR_RED = "红色"
 L.EQUIPMENTSETICONS_CORNER_DESC = "标记显示在物品图标的哪个角落。"
 L.EQUIPMENTSETICONS_SIZE = "图标尺寸"
-L.EQUIPMENTSETICONS_CONFLICT = "“装备方案图标”也会在这个角落显示图标，两者会重叠。请为其中一个选择别的角落。"
 L.EQUIPMENTSETICONS_BAGS_DESC = "标记背包中属于装备配置方案的物品。"
 L.EQUIPMENTSETICONS_BANK_DESC = "标记银行中属于装备配置方案的物品。"
 
@@ -246,10 +236,33 @@ L.ITEMCOUNT_IN_BANK = "银行%d" -- count
 L.ITEMCOUNT_OTHERS = "其他角色"
 L.ITEMCOUNT_OTHERS_DESC = "为你在此服务器上拥有该物品的每个其他角色添加一行，名字显示为职业颜色。角色需要在开启物品数量时登录过一次才会显示。"
 
--- EasyDelete
+-- ItemPopups
 L.EASYDELETE_TITLE = "轻松摧毁"
 -- [quotes: DELETE_ITEM_CONFIRM_STRING]
 L.EASYDELETE_DESC = "摧毁优秀物品时自动替你输入DELETE。"
+L.ITEMPOPUPS_TITLE = "物品确认窗口"
+L.ITEMPOPUPS_DESC = "替你回答游戏关于物品的确认窗口：输入DELETE、替换附魔以及与你绑定。"
+L.AUTOCONFIRM_TITLE = "自动确认"
+L.AUTOCONFIRM_ENCHANTS = "自动确认附魔"
+L.AUTOCONFIRM_DESC = "附魔要替换物品原有的附魔时，自动对弹出的确认窗口回答“是”，让练习附魔时每次附魔只需点击一次。"
+L.AUTOCONFIRM_REPLACE = "替换附魔"
+L.AUTOCONFIRM_REPLACE_DESC = "确认会替换物品原有附魔的附魔。"
+L.AUTOCONFIRM_BIND = "绑定物品"
+L.AUTOCONFIRM_BIND_DESC = "确认会使物品与你绑定的附魔。之后该物品无法交易或在拍卖行出售。"
+L.AUTOCONFIRM_TRADEBIND = "交易中绑定"
+L.AUTOCONFIRM_TRADEBIND_DESC = "关闭“在交易窗口中施放的附魔可能会绑定物品”的警告，让交易继续进行。"
+L.AUTOCONFIRM_EQUIPBIND = "自动确认装备"
+L.AUTOCONFIRM_EQUIPBIND_DESC = "确认“装备该物品会使其与你绑定”的警告，让物品直接装备上。物品会不经询问"
+    .. "就与你绑定：之后该物品无法交易或在拍卖行出售。"
+L.AUTOCONFIRM_LOOTBIND = "自动确认拾取"
+L.AUTOCONFIRM_LOOTBIND_DESC = "确认“拾取该物品会使其与你绑定”的警告，让物品直接进入背包。物品会不经询问"
+    .. "就与你绑定，在队伍中也是如此：之后该物品无法交易或在拍卖行出售。"
+L.AUTOCONFIRM_ROLLBIND = "自动确认掷骰"
+L.AUTOCONFIRM_ROLLBIND_DESC = "你对拾取后绑定的物品掷骰后，自动确认弹出的警告。每次掷骰仍由你自己选择。"
+L.AUTOCONFIRM_ROLLNEED = "需求"
+L.AUTOCONFIRM_ROLLNEED_DESC = "确认你的需求掷骰。"
+L.AUTOCONFIRM_ROLLGREED = "贪婪"
+L.AUTOCONFIRM_ROLLGREED_DESC = "确认你的贪婪掷骰；如果该位置是幻化按钮，也确认幻化掷骰。"
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "删除垃圾以拾取"
@@ -413,10 +426,14 @@ L.ITEMQUESTS_DESC = "根据QuestieDB注明物品用于哪些任务：由它开�
     .. "任务。任务日志中的任务排在最前，已完成的显示为灰色。"
 L.ITEMQUESTS_LINE = "任务" -- the tooltip line's label
 L.ITEMQUESTS_LEVEL_NAME = "%s %s" -- the quest's level ("[12]"), its name
-L.ITEMQUESTS_STATE = "%s%s" -- the quest, where it stands (ITEMQUESTS_IN_LOG or ITEMQUESTS_DONE)
+L.ITEMQUESTS_STATE = "%s%s" -- the quest, where it stands (ITEMQUESTS_IN_LOG, _NOT_IN_LOG, or _DONE)
 L.ITEMQUESTS_IN_LOG = "（进行中）" -- in the quest log
+L.ITEMQUESTS_NOT_IN_LOG = "（未接取）" -- not in the quest log, and not done
 L.ITEMQUESTS_DONE = "（已完成）" -- the quest is done
 L.ITEMQUESTS_MORE = { "还有%d个任务" } -- after the lines, the quests not named
+L.ITEMQUESTS_GROUPED = "合并任务标签"
+L.ITEMQUESTS_GROUPED_DESC = "将所有任务放在同一个“任务”标签下，只标出不在任务日志中的任务。关闭"
+    .. "后，每个任务各有一个标签，并标出日志中的任务。"
 L.ITEMQUESTS_LINES = "行数"
 L.ITEMQUESTS_LINES_DESC = "一个提示信息中最多列出的任务数。其余的在最后一行计数。"
 L.ITEMQUESTS_SHOW_IN_LOG = "任务日志中的任务"
@@ -523,6 +540,11 @@ L.QUICKPOST_PRICE_SEEN = "上次见到的价格"
 L.QUICKPOST_PRICE_CHECK = "先查询价格"
 L.QUICKPOST_QUEST = "任务物品"
 L.QUICKPOST_QUEST_DESC = "也列出可以在拍卖行出售的任务物品。关闭则不列出它们，以免任务仍需要的物品被一次点击卖掉。"
+L.QUICKPOST_GROUPS = "物品分组"
+L.QUICKPOST_GROUPS_DESC = "将可以上架的物品与需要查询价格的物品分开列出，并显示上次价格已超过一"
+    .. "天的物品。总价显示在底部的栏中。"
+L.QUICKPOST_GROUP_READY = "可以上架" -- a header in Quick Post's list
+L.QUICKPOST_GROUP_CHECK = "需要查询价格" -- the other header
 L.QUICKPOST_TIP_CUT = "拍卖费"
 L.QUICKPOST_TIP_CUT_DESC = "在“上架”按钮的鼠标提示中显示拍卖费。无论是否开启，都会显示你将获得的金额。"
 L.QUICKPOST_VENDOR = "商人价格"
@@ -619,7 +641,7 @@ L.RECIPESHOPPING_CHECK_LISTINGS = "拍卖行显示某件物品的拍卖，或“
 
 -- Bags
 L.BAGS_TITLE = "背包"
-L.BAGS_DESC = "统计背包的剩余空格，自动打开容器，让摧毁物品更快，并通过右键点击把磨刀石、油或毒药用在武器上。"
+L.BAGS_DESC = "统计背包的剩余空格，随处查看银行，自动打开容器，并直接在背包中开锁、分解物品或强化武器。"
 
 -- BagSlotCounter
 L.BAGSLOTCOUNTER_TITLE = "背包空格计数"
@@ -721,21 +743,19 @@ L.PROFTOOLTIPS_DRAGONKIN = "龙类" -- [game: CreatureType.2]
 L.WAYLAIDCRATES_TITLE = "遭劫的板条箱"
 L.WAYLAIDCRATES_DESC = "帮你装满遭劫的板条箱：显示板条箱所需的每份货物在拍卖行的价格，并在拍卖行加入一个分类，列出你"
     .. "的板条箱仍需的每件物品，按拍卖价格计价。"
-L.WAYLAIDCRATES_COSTS = "货物价格"
+L.WAYLAIDCRATES_COSTS = "遭劫的板条箱花费"
 L.WAYLAIDCRATES_COSTS_DESC = "在遭劫的板条箱上，于每份货物旁边或下方显示在拍卖行购买它所需的价格（数量乘以该物品的"
     .. "最低一口价）。"
-L.WAYLAIDCRATES_NO_PRICES = "“货物价格”需要“拍卖行”的“拍卖价格”。"
-L.WAYLAIDCRATES_NO_PRICES_DESC = "没有拍卖价格，“货物价格”就无从计价，因此板条箱的提示信息会像游戏默认的那样显示"
-    .. "货物，不带价格。"
+L.WAYLAIDCRATES_NO_PRICES = "“遭劫的板条箱花费”需要“拍卖行”的“拍卖价格”。"
+L.WAYLAIDCRATES_NO_PRICES_DESC = "没有拍卖价格，“遭劫的板条箱花费”就无从计价，因此板条箱的提示信息会像游戏默认的那样显示货物，不带价格。"
 L.WAYLAIDCRATES_SAMPLE = "要查看价格，请在“拍卖价格”的预览中选择板条箱。"
-L.WAYLAIDCRATES_SAMPLE_DESC = "页面只显示一次物品提示信息，位于“拍卖价格”一栏：“货物价格”会在那里的"
-    .. "板条箱上显示价格。"
+L.WAYLAIDCRATES_SAMPLE_DESC = "页面只显示一次物品提示信息，位于“拍卖价格”一栏：“遭劫的板条箱花费”会在那里的板条箱上显示价格。"
 L.WAYLAIDCRATES_COSTS_POSITION = "位置"
 L.WAYLAIDCRATES_COSTS_POSITION_DESC = "选择每份货物的价格在板条箱提示信息中的位置。"
 L.WAYLAIDCRATES_COSTS_BELOW = "每份货物下方"
 L.WAYLAIDCRATES_COSTS_BESIDE = "每份货物旁边"
 L.WAYLAIDCRATES_NO_PRICE = "无价格"
-L.WAYLAIDCRATES_LIST = "拍卖行分类"
+L.WAYLAIDCRATES_LIST = "“遭劫的板条箱”分类"
 L.WAYLAIDCRATES_LIST_DESC = "在拍卖行分类的顶部或底部加入“遭劫的板条箱”，列出你的板条箱仍需的每件物品，"
     .. "减去背包和银行中已有的。"
 L.WAYLAIDCRATES_LIST_POSITION = "位置"
@@ -955,8 +975,7 @@ L.UPGRADEARROWS_UNKNOWN_LIST = "没有权重的属性：%s"
 
 -- Loot
 L.LOOT_TITLE = "战利品"
-L.LOOT_DESC = "一次拾取全部物品，在屏幕上用几行显示你拾取的物品，把需求、贪婪和放弃的掷骰放在你想要的位置，"
-    .. "并替你对不想要的战利品选择贪婪或放弃。"
+L.LOOT_DESC = "一次拾取全部物品，在屏幕上用几行显示你拾取的物品，把需求、贪婪和放弃的掷骰放在你想要的位置，或替你掷一部分，并在背包满时为战利品腾出空间。"
 
 -- AutoRoll
 L.AUTOROLL_TITLE = "自动掷骰"
@@ -1023,6 +1042,9 @@ L.LOOTLOG_CHAT_WIDTH = "置顶时使用聊天窗口宽度。自定义宽度将�
 L.LOOTLOG_GROW = "新行位置"
 L.LOOTLOG_GROW_DESC = "新的一行出现在哪里：在底部并把旧的行向上推，或在顶部并把它们向下推。"
 L.LOOTLOG_ALIGN_DESC = "各行从记录的哪一侧开始。在右侧时，图标排在最后。"
+L.LOOTLOG_SHADE = "行后阴影"
+L.LOOTLOG_SHADE_DESC = "在每一行后面绘制一条柔和的暗色条，并向一侧淡出，让拾取信息在明亮的场景中"
+    .. "也清晰易读。"
 L.LOOTLOG_REPUTATION = "声望"
 L.LOOTLOG_REPUTATION_DESC = "按阵营显示你获得和失去的声望。"
 L.LOOTLOG_EXPERIENCE = "经验"

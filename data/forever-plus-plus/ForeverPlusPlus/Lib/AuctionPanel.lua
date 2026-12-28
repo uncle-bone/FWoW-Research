@@ -379,9 +379,81 @@ function AuctionPanel.TopRow(content, text, onClick)
     return button, setSummary
 end
 
+local HEADER_HEIGHT = 24
+local ROW_PARTS = { "icon", "button", "name", "info", "quantity" } -- a row's own, away while it's a header
+
+-- A list's row as a header: `text` in the game's gold over a thin line, and nothing to click. The
+-- scroll box hands one frame to a header and to a row in turn, so each puts the other's parts away.
+local function initHeader(row, text)
+    if not row.headerText then
+        row.headerText = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        row.headerText:SetPoint("BOTTOMLEFT", 8, 6)
+        row.headerLine = row:CreateTexture(nil, "ARTWORK")
+        row.headerLine:SetColorTexture(1, 1, 1, 0.12)
+        row.headerLine:SetHeight(1)
+        row.headerLine:SetPoint("BOTTOMLEFT", 7, 1)
+        row.headerLine:SetPoint("BOTTOMRIGHT", -4, 1)
+    end
+    row.entry = nil
+    for _, part in ipairs(ROW_PARTS) do
+        if row[part] then
+            row[part]:Hide()
+        end
+    end
+    row:EnableMouse(false)
+    row.headerText:SetText(text)
+    row.headerText:Show()
+    row.headerLine:Show()
+end
+
+local function clearHeader(row)
+    if not (row.headerText and row.headerText:IsShown()) then
+        return
+    end
+    row.headerText:Hide()
+    row.headerLine:Hide()
+    row:EnableMouse(true)
+    for _, part in ipairs(ROW_PARTS) do
+        if row[part] and part ~= "quantity" then -- the view shows its own box when a row has one
+            row[part]:Show()
+        end
+    end
+end
+
+local BAR_HEIGHT = 20
+local BAR_BOTTOM = 34 -- over the bottom row's button
+
+---A bar for a sum of money between the list and the bottom row, in the gold edge Blizzard puts
+---round its own: `label` in gold at the left, the money at the right. Returns
+---`setMoney(copper)`, which shows it and makes the list shorter by it, or puts it away with nil.
+---@param content table
+---@param scrollBox table from `AuctionPanel.List`
+---@param label string
+---@return fun(copper: number?) setMoney
+function AuctionPanel.MoneyBar(content, scrollBox, label)
+    local bar = CreateFrame("Frame", nil, content)
+    bar:SetHeight(BAR_HEIGHT)
+    bar:SetPoint("BOTTOMLEFT", 5, BAR_BOTTOM)
+    bar:SetPoint("BOTTOMRIGHT", -7, BAR_BOTTOM)
+    ns.Frames.GoldEdge(bar)
+    local name = bar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    name:SetPoint("LEFT", 10, 0)
+    name:SetText(label)
+    local money = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    money:SetPoint("RIGHT", -10, 0)
+    bar:Hide()
+    local inset = scrollBox:GetParent()
+    return function(copper)
+        bar:SetShown(copper ~= nil)
+        money:SetText(copper and ns.Money(copper) or "")
+        inset:SetPoint("BOTTOMRIGHT", -6, copper and BAR_BOTTOM + BAR_HEIGHT + 3 or 34)
+    end
+end
+
 ---The list under the top row: Blizzard's sunken box, a scroll box of rows `ROW_HEIGHT` high made
 ---by `initRow(row, entry)`, its scroll bar inside the box's border, and a gray line in the middle
----for when it's empty. The bottom row has the 34 px under it, or `bottom`.
+---for when it's empty. An entry `{ header = text }` is a header, which `initRow` never sees. The
+---bottom row has the 34 px under it, or `bottom`.
 ---@param content table
 ---@param initRow function
 ---@param rowHeight? number for rows taller than `ROW_HEIGHT` (Quick Sell's)
@@ -401,8 +473,17 @@ function AuctionPanel.List(content, initRow, rowHeight, bottom)
     scrollBar:SetPoint("TOPLEFT", scrollBox, "TOPRIGHT", 5, -4)
     scrollBar:SetPoint("BOTTOMLEFT", scrollBox, "BOTTOMRIGHT", 5, 4)
     local view = _G.CreateScrollBoxListLinearView()
-    view:SetElementExtent(rowHeight or AuctionPanel.ROW_HEIGHT)
-    view:SetElementInitializer("Button", initRow)
+    view:SetElementExtentCalculator(function(_, entry)
+        return entry.header and HEADER_HEIGHT or rowHeight or AuctionPanel.ROW_HEIGHT
+    end)
+    view:SetElementInitializer("Button", function(row, entry)
+        if entry.header then
+            initHeader(row, entry.header)
+        else
+            clearHeader(row)
+            initRow(row, entry)
+        end
+    end)
     _G.ScrollUtil.InitScrollBoxListWithScrollBar(scrollBox, scrollBar, view)
 
     local empty = inset:CreateFontString(nil, "OVERLAY", "GameFontDisable")

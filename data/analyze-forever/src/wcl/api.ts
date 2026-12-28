@@ -4,7 +4,7 @@ import type { EarlierBuff } from '../analysis/raidBuffs';
 import type { Ability, Actor, Fight, FightData, FightEvent, PositionSample, Report } from '../types';
 import { forgetToken, getToken, signedInHosts, type Host } from './auth';
 import { collectMarks } from './marks';
-import { QUERIES, type QueryName } from './queries';
+import { consumedFilter, QUERIES, type QueryName } from './queries';
 
 /** Only the published site has a server that can read public reports; the dev server needs a sign-in. */
 export const SITE_READS_REPORTS = !import.meta.env.DEV;
@@ -16,16 +16,20 @@ export const SITE_READS_REPORTS = !import.meta.env.DEV;
 export function parseReportHost(input: string, code: string): Host {
   const m = input.match(/(?:^|\/\/|\s)([a-z]+)\.warcraftlogs\.com/i);
   if (m) return m[1]!.toLowerCase();
-  const known = reportHost(code);
-  return getToken(known) ? known : signedInHosts()[0] ?? known;
+  return reportHost(code);
 }
 
 // Which host a report code lives on (remembered from the pasted link).
 export function setReportHost(code: string, host: Host) {
   localStorage.setItem(`af.host.${code}`, host);
 }
+/**
+ * The host this report was opened on before, or else one the visitor is signed in to: any sign-in can read
+ * any public report, so a signed-in visitor who follows a link uses their own allowance, not the site's.
+ */
 export function reportHost(code: string): Host {
-  return localStorage.getItem(`af.host.${code}`) || 'www';
+  const known = localStorage.getItem(`af.host.${code}`) || 'www';
+  return getToken(known) ? known : signedInHosts()[0] ?? known;
 }
 
 /** Pulls the report code out of a pasted link, or takes a bare report ID (with or without ?fight=). */
@@ -80,11 +84,20 @@ async function fetchJson(url: string, init: RequestInit = {}): Promise<{ res: Re
 const UNREADABLE = 'Warcraft Logs sent an answer this site cannot read.';
 interface Answer { data?: unknown; errors?: { message: string }[] }
 
-/** Asks the site's own server, which reads public reports without a sign-in. */
+/** The site's server allows each visitor a number of questions a minute; past that it answers 429 for a while. */
+export const BUSY_WAIT_MS = 20_000;
+const BUSY_TRIES = 3;
+const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+/** Asks the site's own server, which reads public reports without a sign-in. When it is busy, waits and asks again. */
 async function askSite(host: Host, name: QueryName, variables: Record<string, string | number>) {
   const params = new URLSearchParams({ q: name });
   for (const [key, value] of Object.entries(variables)) params.set(key, String(value));
-  const { res, body } = await fetchJson(`/api/wcl?${params}`);
+  let { res, body } = await fetchJson(`/api/wcl?${params}`);
+  for (let tries = 1; res.status === 429 && tries < BUSY_TRIES; tries++) {
+    await wait(BUSY_WAIT_MS);
+    ({ res, body } = await fetchJson(`/api/wcl?${params}`));
+  }
   if (res.ok) return body as Answer | null;
   const problem = body as { error?: string; signIn?: boolean } | null;
   if (problem?.signIn) throw new NotSignedIn(host, problem.error);
@@ -190,6 +203,9 @@ interface RawEvent {
   abilityGameID?: number;
   amount?: number;
   absorbed?: number;
+  blocked?: number;
+  /** Damage past what killed the target; not part of `amount`. */
+  overkill?: number;
   /** How many stacks a buff or debuff reached. */
   stack?: number;
   hitPoints?: number;
@@ -204,6 +220,8 @@ interface RawEvent {
   targetInstance?: number;
   /** Set on a death that was only Feign Death. */
   feign?: boolean;
+  /** What a death was dealt by. Missing when the log does not say, as for a priest whose Spirit of Redemption ends. */
+  killingAbilityGameID?: number;
   /** Raid target icon (1 star to 8 skull) on the source and on the target, when they have one. */
   sourceMarker?: number;
   targetMarker?: number;
@@ -221,7 +239,7 @@ export const instanceID = (id: number, instance?: number) =>
   instance && instance > 1 && id >= 0 ? INSTANCE_BASE + id * 1000 + instance : id;
 export const baseActorID = (id: number) => id >= INSTANCE_BASE ? Math.floor((id - INSTANCE_BASE) / 1000) : id;
 
-const KEEP = new Set(['damage', 'heal', 'cast', 'begincast', 'applybuff', 'removebuff', 'applydebuff', 'removedebuff', 'death', 'resurrect']);
+const KEEP = new Set(['damage', 'heal', 'cast', 'begincast', 'applybuff', 'removebuff', 'applydebuff', 'removedebuff', 'death', 'resurrect', 'instakill']);
 
 /** A pull stops loading after this many pages, so a broken answer cannot load forever. */
 const MAX_PAGES = 200;
@@ -269,7 +287,8 @@ export function loadFight(report: Report, fight: Fight, onProgress?: (msg: strin
       const kinds = new Set(fight.enemyNPCs.map((id) => report.actors[id]?.gameID).filter(Boolean));
       const seen = new Set(all.flatMap((e) => [e.sourceID ?? -1, e.targetID ?? -1]));
       const twins = [...seen].filter((id) => !listed.has(id) && report.actors[id]?.type === 'NPC' && kinds.has(report.actors[id].gameID));
-      const data = normalize({ ...fight, enemyNPCs: [...fight.enemyNPCs, ...twins] }, all);
+      const bosses = fight.enemyNPCs.filter((id) => report.actors[id]?.subType === 'Boss');
+      const data = normalize({ ...fight, enemyNPCs: [...fight.enemyNPCs, ...twins] }, all, new Set(bosses));
       data.cutAt = cutAt;
       // Each extra add copy is listed as an actor of its own, named like the first.
       for (const id of data.fight.enemyNPCs) {
@@ -284,9 +303,44 @@ export function loadFight(report: Report, fight: Fight, onProgress?: (msg: strin
   return fightCache.get(key)!;
 }
 
-/** Turns raw WCL events into our event list + per-actor position tracks. */
-export function normalize(fight: Fight, raw: RawEvent[]): FightData {
+/** A dead add can still be named by an event this soon after its death. */
+const LAST_BREATH = 300;
+
+/**
+ * The game hands a dead add's copy number to a later add (Treants, Blackthorne Sentinels).
+ * Each of those lives gets a copy number of its own, from its first sign of health after the
+ * death, so the later add is not taken for a dead one.
+ */
+function copyNumbers(fight: Fight, raw: RawEvent[], bosses: Set<number>) {
+  const adds = new Set(fight.enemyNPCs.filter((id) => !bosses.has(id)));
+  const highest = new Map<number, number>();
+  const diedAt = new Map<string, number>();
+  const lives = new Map<string, { from: number; copy: number }[]>();
+  for (const r of raw) for (const [id, copy] of [[r.sourceID, r.sourceInstance], [r.targetID, r.targetInstance]]) {
+    if (id !== undefined && adds.has(id)) highest.set(id, Math.max(highest.get(id) ?? 1, copy ?? 1));
+  }
+  for (const r of raw) {
+    if (r.type === 'death' && r.targetID !== undefined && adds.has(r.targetID)) {
+      diedAt.set(`${r.targetID}:${r.targetInstance ?? 1}`, r.timestamp);
+    }
+    if (!r.hitPoints || r.x === undefined) continue;
+    const [id, copy] = r.resourceActor === 2 ? [r.targetID, r.targetInstance] : [r.sourceID, r.sourceInstance];
+    const key = `${id}:${copy ?? 1}`, died = diedAt.get(key);
+    if (id === undefined || died === undefined || r.timestamp <= died + LAST_BREATH) continue;
+    const next = highest.get(id)! + 1;
+    highest.set(id, next);
+    lives.set(key, [...(lives.get(key) ?? []), { from: r.timestamp, copy: next }]);
+    diedAt.delete(key);
+  }
+  return (id: number, copy: number | undefined, timestamp: number) =>
+    instanceID(id, lives.get(`${id}:${copy ?? 1}`)?.filter((life) => life.from <= timestamp).at(-1)?.copy ?? copy);
+}
+
+/** Turns raw WCL events into our event list + per-actor position tracks. `bosses` keep one id even if they die and return. */
+export function normalize(fight: Fight, raw: RawEvent[], bosses = new Set<number>()): FightData {
   raw.sort((a, b) => a.timestamp - b.timestamp);
+  const actorID = copyNumbers(fight, raw, bosses);
+  const raid = new Set(fight.friendlyPlayers);
   const events: FightEvent[] = [];
   const stacks: NonNullable<FightData['stacks']> = [];
   const tracks: Record<number, PositionSample[]> = {};
@@ -294,7 +348,7 @@ export function normalize(fight: Fight, raw: RawEvent[]): FightData {
     const t = r.timestamp - fight.startTime;
     if (r.type === 'worldmarkerplaced' || r.type === 'worldmarkerremoved') continue;
     if (r.x !== undefined && r.y !== undefined) {
-      const who = r.resourceActor === 2 ? instanceID(r.targetID ?? -1, r.targetInstance) : instanceID(r.sourceID ?? -1, r.sourceInstance);
+      const who = r.resourceActor === 2 ? actorID(r.targetID ?? -1, r.targetInstance, r.timestamp) : actorID(r.sourceID ?? -1, r.sourceInstance, r.timestamp);
       if (who !== undefined && who >= 0) {
         const track = (tracks[who] ??= []);
         const last = track[track.length - 1];
@@ -312,19 +366,22 @@ export function normalize(fight: Fight, raw: RawEvent[]): FightData {
       }
     }
     if ((r.type === 'applydebuffstack' || r.type === 'applybuffstack') && r.stack) {
-      stacks.push({ t, targetID: instanceID(r.targetID ?? -1, r.targetInstance), abilityID: r.abilityGameID ?? 0, stack: r.stack });
+      stacks.push({ t, targetID: actorID(r.targetID ?? -1, r.targetInstance, r.timestamp), abilityID: r.abilityGameID ?? 0, stack: r.stack });
     }
     if (!KEEP.has(r.type)) continue;
+    // A hunter's Feign Death is logged as a death, but nobody died.
+    if (r.type === 'death' && r.feign) continue;
     events.push({
       t,
       type: r.type as FightEvent['type'],
-      sourceID: instanceID(r.sourceID ?? -1, r.sourceInstance),
-      targetID: instanceID(r.targetID ?? -1, r.targetInstance),
+      sourceID: actorID(r.sourceID ?? -1, r.sourceInstance, r.timestamp),
+      targetID: actorID(r.targetID ?? -1, r.targetInstance, r.timestamp),
       abilityID: r.abilityGameID ?? 0,
       position: r.resourceActor === 2 && r.x !== undefined && r.y !== undefined ? { x: r.x, y: r.y } : undefined,
-      amount: r.amount,
+      amount: r.type === 'damage' && r.overkill && raid.has(r.targetID ?? -1) ? (r.amount ?? 0) + r.overkill : r.amount,
       absorbed: r.absorbed,
-      feign: r.feign || undefined,
+      missed: r.type === 'damage' && !r.amount && !r.absorbed && !r.blocked ? true : undefined,
+      killingAbilityID: r.killingAbilityGameID,
       hp:
         r.resourceActor === 2 && r.maxHitPoints ? (100 * (r.hitPoints ?? 0)) / r.maxHitPoints : undefined,
     });
@@ -339,7 +396,7 @@ export function normalize(fight: Fight, raw: RawEvent[]): FightData {
     if (id !== baseActorID(id) && enemies.has(baseActorID(id))) copies.add(id);
   }
   const enemyNPCs = [...fight.enemyNPCs, ...[...copies].sort((a, b) => a - b)];
-  const { marks, worldMarks } = collectMarks(raw, fight.startTime, instanceID);
+  const { marks, worldMarks } = collectMarks(raw, fight.startTime, actorID);
   return { fight: { ...fight, enemyNPCs }, events, stacks, tracks, marks, worldMarks };
 }
 
@@ -545,4 +602,97 @@ export function loadOutput(code: string, fightID: number): Promise<Map<number, P
     outputCache.set(key, p);
   }
   return outputCache.get(key)!;
+}
+
+// ---------- Consumables across the whole report ----------
+
+/** One player's snapshot at the start of a pull: buffs, weapon enchants and faction. */
+export interface Snapshot {
+  /** Report time of the pull start. */
+  timestamp: number;
+  fight: number;
+  sourceID: number;
+  /** As the game logs it: 0 Horde, 1 Alliance. */
+  faction?: number;
+  auras?: PullAura[];
+  gear?: GearItem[];
+  /** Character sheet values at the pull, buffs included. */
+  strength?: number;
+  agility?: number;
+  stamina?: number;
+  intellect?: number;
+  spirit?: number;
+}
+
+/** A consumable buff going on or off, or an item used, anywhere in the report. */
+export interface ConsumedEvent {
+  timestamp: number;
+  type: 'applybuff' | 'refreshbuff' | 'removebuff' | 'cast' | 'damage';
+  sourceID: number;
+  targetID: number;
+  abilityGameID: number;
+}
+
+async function allPages<T>(code: string, name: 'snapshots' | 'consumed', variables: Record<string, string | number>): Promise<T[]> {
+  const out: T[] = [];
+  let start = 0;
+  for (let page = 0; page < 100; page++) {
+    const data = await gql<{ reportData: { report: { events: { data: T[]; nextPageTimestamp: number | null } } } }>(
+      reportHost(code), name, { code, start, ...variables },
+    );
+    const ev = data.reportData.report.events;
+    out.push(...ev.data);
+    if (!ev.nextPageTimestamp || ev.nextPageTimestamp <= start) break;
+    start = ev.nextPageTimestamp;
+  }
+  return out;
+}
+
+const snapshotCache = new Map<string, Promise<Snapshot[]>>();
+
+/** Every pull snapshot in the report, trash included. */
+export function loadSnapshots(code: string, until: number): Promise<Snapshot[]> {
+  // The end of the last pull is in the key, so a live log that grew is read again.
+  const key = `${code}:${until}`;
+  if (!snapshotCache.has(key)) {
+    const p = allPages<Snapshot>(code, 'snapshots', {});
+    p.catch(() => snapshotCache.delete(key));
+    snapshotCache.set(key, p);
+  }
+  return snapshotCache.get(key)!;
+}
+
+const castCache = new Map<string, Promise<ConsumedEvent[]>>();
+
+/** Every cast of these abilities in the report, trash included: a totem put down before a pull is not in the pull's events. */
+export function loadCasts(code: string, abilities: number[], until: number): Promise<ConsumedEvent[]> {
+  const filter = consumedFilter([...new Set(abilities)].sort((a, b) => a - b));
+  const key = `${code}:${until}:${filter}`;
+  if (!castCache.has(key)) {
+    const p = (abilities.length ? allPages<ConsumedEvent>(code, 'consumed', { filter }) : Promise.resolve([]))
+      .then((events) => events.filter((e) => e.type === 'cast'));
+    p.catch(() => castCache.delete(key));
+    castCache.set(key, p);
+  }
+  return castCache.get(key)!;
+}
+
+const consumedCache = new Map<string, Promise<{ snapshots: Snapshot[]; events: ConsumedEvent[] }>>();
+
+/**
+ * Pull snapshots and consumable events for the whole report, trash included, so a flask
+ * drunk once and kept over three bosses is seen as one flask.
+ */
+export function loadConsumed(code: string, abilities: number[], until: number) {
+  const filter = consumedFilter([...new Set(abilities)].sort((a, b) => a - b));
+  const key = `${code}:${until}:${filter}`;
+  if (!consumedCache.has(key)) {
+    const p = Promise.all([
+      loadSnapshots(code, until),
+      abilities.length ? allPages<ConsumedEvent>(code, 'consumed', { filter }) : Promise.resolve([]),
+    ]).then(([snapshots, events]) => ({ snapshots, events }));
+    p.catch(() => consumedCache.delete(key));
+    consumedCache.set(key, p);
+  }
+  return consumedCache.get(key)!;
 }

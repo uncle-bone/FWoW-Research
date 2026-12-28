@@ -1,9 +1,10 @@
 -- Item Tooltips' quests: which quests an item is for, just above the prices, from the QuestieDB
 -- addon (ns.QuestieDB): a quest the item starts, asks for, or that hands it over to be used. A
--- "Quest:" line for each, its level and name in the quest's difficulty color as the quest log has
--- it, "(in log)" in gray for one in the quest log, and the whole line gray with "(done)" for one
--- already done, so an old quest item that can go stands out. Quests the player's race or class
--- can't take aren't named, which leaves out the other side's.
+-- line for each, its level and name in the quest's difficulty color as the quest log has it, and
+-- the whole line gray with "(done)" for one already done, so an old quest item that can go stands
+-- out. With One Quests Label (questsGrouped) they stand under one "Quests:", and only one that isn't
+-- in the quest log says so; without it each has its own "Quest:", "(in log)" after one that is.
+-- Quests the player's race or class can't take aren't named, which leaves out the other side's.
 --
 -- The quests in the log come first, then the ones not done, then the done ones, each kind with
 -- its own checkbox, at most Lines of them (three by default) and a gray count of the rest. An item more than five of the player's quests ask for is a
@@ -27,6 +28,7 @@ local module = ns.modules.ItemTooltips:NewPart({
     available = QuestieDB.IsAvailable, needs = format(L.SETTINGS_NEEDS_ADDON, "QuestieDB"),
 }, {
     itemQuests = true,
+    questsGrouped = true, -- one "Quests:" over them all, rather than a "Quest:" for each
     questLines = 3, -- quests named on one tooltip; a count of the rest after them
     questsInLog = true, -- name the quests in the quest log
     questsOpen = false, -- name the quests neither in the log nor done
@@ -34,8 +36,12 @@ local module = ns.modules.ItemTooltips:NewPart({
 })
 
 module.notice = QuestieDB.PermissionNotice()
+ns.Store.Keep(54, "ItemTooltips", { questsGrouped = false }) -- how it was up to 1.10.0
 
 module:AddOptions({
+    {
+        key = "questsGrouped", name = L.ITEMQUESTS_GROUPED, description = L.ITEMQUESTS_GROUPED_DESC, added = "2.0.0",
+    },
     {
         key = "questLines", name = L.ITEMQUESTS_LINES, description = L.ITEMQUESTS_LINES_DESC,
         min = 1, max = 10, step = 1, format = "%d",
@@ -119,8 +125,9 @@ local function playerQuests(itemID)
     return out
 end
 
--- "[12] Name" in the quest's difficulty color, with "(in log)" in gray after one in the log; all
--- gray with "(done)" for one done. Nil for a quest with no name.
+-- "[12] Name" in the quest's difficulty color, with where it stands in gray after it ("(in log)", or
+-- under one label "(not in log)" for one that isn't); all gray with "(done)" for one done. Nil for a
+-- quest with no name.
 local function questText(entry)
     local questID, info = entry.id, entry.info
     local name = Quests.Title(questID, info.name)
@@ -136,8 +143,14 @@ local function questText(entry)
     if color then
         text = Colors.Text(color, text)
     end
-    if entry.state == IN_LOG then
-        text = format(L.ITEMQUESTS_STATE, text, GRAY_FONT_COLOR:WrapTextInColorCode(L.ITEMQUESTS_IN_LOG))
+    local mark
+    if module.db.questsGrouped then
+        mark = entry.state == OPEN and L.ITEMQUESTS_NOT_IN_LOG
+    else
+        mark = entry.state == IN_LOG and L.ITEMQUESTS_IN_LOG
+    end
+    if mark then
+        text = format(L.ITEMQUESTS_STATE, text, GRAY_FONT_COLOR:WrapTextInColorCode(mark))
     end
     return text
 end
@@ -155,23 +168,29 @@ local function addQuests(tooltip, data)
     local lines = db.questLines
     local wanted = { [IN_LOG] = db.questsInLog, [OPEN] = db.questsOpen, [DONE] = db.questsDone }
     local common = #list > COMMON
-    local shown, more = 0, 0
+    local texts, more = {}, 0
     for _, entry in ipairs(list) do
         if common and entry.state ~= IN_LOG then
             break -- the log's come first
         end
         local text = wanted[entry.state] and questText(entry)
         if text then
-            if shown < lines then
-                shown = shown + 1
-                ItemTooltip.AddInfo(tooltip, L.ITEMQUESTS_LINE, text, align, "white")
+            if #texts < lines then
+                texts[#texts + 1] = text
             else
                 more = more + 1
             end
         end
     end
+    local grouped = db.questsGrouped
+    -- One label over them all: on the first line, "Quest:" for a single one.
+    local label = grouped and #texts + more > 1 and L.ITEMQUESTS_TITLE or L.ITEMQUESTS_LINE
+    for i, text in ipairs(texts) do
+        ItemTooltip.AddInfo(tooltip, (i == 1 or not grouped) and label or nil, text, align, "white")
+    end
     if more > 0 then
-        ItemTooltip.AddInfo(tooltip, L.ITEMQUESTS_LINE, format(Text.Plural(L.ITEMQUESTS_MORE, more), more), align, "gray")
+        ItemTooltip.AddInfo(tooltip, not grouped and label or nil,
+            format(Text.Plural(L.ITEMQUESTS_MORE, more), more), align, "gray")
     end
 end
 

@@ -56,11 +56,10 @@ module:AddOptions(ns.Options({
             { "coin", L.BINDMARKS_STYLE_COIN },
         },
     },
-    ItemButtons.MarkOptions(module, {
+    ItemButtons.MarkOptions({
         prefix = PREFIX,
         corner = { description = L.BINDMARKS_CORNER_DESC },
         size = { name = L.BINDMARKS_SIZE },
-        mark = { marks = { gear = true }, text = L.BINDMARKS_CONFLICT },
     }),
     ns.Fonts.TextOptions(PREFIX, { section = L.ICONMARK_SECTION_MARK, shown = isText }),
     {

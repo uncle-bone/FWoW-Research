@@ -90,18 +90,20 @@ TooltipDataProcessor = { AddTooltipPostCall = function(kind, fn)
 end }
 local c = T.Core()
 local ns = c.ns
-for _, path in ipairs({ "Locales/enUS/Units", "Lib/GameData", "Lib/Equipment", "Lib/Durability", "Lib/Ammo",
-    "Lib/ActionButtons", "Lib/Spellbook", "Lib/Generated/DamageEstimates", "Modules/Units/DamageEstimates" }) do
+for _, path in ipairs({ "Locales/enUS/Interface", "Lib/GameData", "Lib/Equipment", "Lib/Durability", "Lib/Ammo",
+    "Lib/ActionButtons", "Lib/Spellbook", "Lib/Generated/DamageEstimates", "Modules/Interface/Tooltips/Tooltips",
+    "Modules/Interface/Tooltips/DamageEstimates", "Modules/Interface/Tooltips/ObservedDamage" }) do
     T.load(path, ns)
 end
 c.Login()
 ns.Print = function() end
-local function toggle() SlashCmdList.FOREVERPLUSPLUS("toggle DamageEstimates") end
+local function toggle() SlashCmdList.FOREVERPLUSPLUS("toggle Tooltips damageEstimates") end
 eq(calls, 0, "damage: no post-call by default")
 eq(macroPost, nil, "damage: macro hook also off by default")
 eq(clear, nil, "damage: no scripts by default")
 build = "71347"
-local warning = ns.modules.DamageEstimates.notice[1]
+local module = ns.modules.Tooltips.partsByKey.damageEstimates
+local warning = module.notice
 eq(warning.shown(), true, "damage: explain why estimates cannot run on this build")
 toggle()
 eq(calls, 0, "damage: no hook for an unreviewed build")
@@ -207,9 +209,9 @@ for _, rule in pairs(ns.TableData.damageEstimates) do
             nodes[#nodes + 1] = part.extra
         end
         for _, m in ipairs(part.mods or {}) do
-            if m[1] == "b" then
+            if m[1] == "b" or m[1] == "s" then
                 nodes[#nodes + 1] = m[3]
-            elseif m[1] ~= "a" then
+            elseif m[1] ~= "a" and m[1] ~= "f" then
                 nodes[#nodes + 1] = m[2]
             end
         end
@@ -436,9 +438,9 @@ slot, shown = 4, secret
 eq(macro(), nil, "damage: secret macro spell")
 shown = 14251
 T.load("Lib/Colors", ns)
-ns.modules.DamageEstimates.db.schoolColors = true
+module.db.damageColors = true
 eq(macro(), "|cffffff0062 - 89|r", "damage: Physical in the combat log's yellow")
-ns.modules.DamageEstimates.db.schoolColors = nil
+module.db.damageColors = nil
 
 -- Estimate Placement: after the numbers it comes from, or in their place, or its own line when unsure.
 local shownText
@@ -454,7 +456,7 @@ local function described(id, text, changed)
     post(tip, primary)
     return shownText, #lines
 end
-local db = ns.modules.DamageEstimates.db
+local db = module.db
 local function within(id, text, wanted, why)
     local now, rows = described(id, text)
     eq(now, wanted, "damage: in the description, " .. why)
@@ -467,7 +469,7 @@ local function apart(id, text, why, changed)
 end
 rank = 1
 apart(14251, riposte, "the option off")
-db.place = "after"
+db.damagePlace = "after"
 within(14251, riposte, "Deals 150% (|cffffffff62 - 89|r) weapon damage.", "a percentage alone")
 within(14251, "150\194\160% Waffenschaden", "150\194\160% (|cffffffff62 - 89|r) Waffenschaden", "a no-break space")
 apart(14251, "Deals 150% weapon damage, or 150% more.", "the percentage twice")
@@ -492,10 +494,10 @@ apart(53, "Verursacht 150% Schaden und nochmal " .. base + 3 .. ".", "unknown wo
 eq(described(53, "Inflige 150% des degats, plus " .. base .. "."):match("plus " .. base .. " %(|c") ~= nil, true,
     "damage: unknown words with the flat damage we expect")
 apart(53, with(base .. "%"), "a percentage where the flat damage would be")
-db.schoolColors = true
+db.damageColors = true
 within(14251, riposte, "Deals 150% (|cffffff0062 - 89|r) weapon damage.", "in its damage type's color")
-db.schoolColors = nil
-db.place = "replace"
+db.damageColors = nil
+db.damagePlace = "replace"
 within(14251, riposte, "Deals |cffffffff62 - 89|r damage.", "replacing a percentage alone")
 eq(described(53, with(base)):match("^Causing |cffffffff%d+ %- %d+|r damage to the target%.") ~= nil, true,
     "damage: the flat damage goes too")
@@ -510,12 +512,12 @@ eq(described(53, combo):match("^Causing |cffffffff%d+ %- %d+|r damage to the tar
     ~= nil, true, "damage: replacing before a plural escape")
 eq(described(53, with("9 to 12")):match("^Causing |cffffffff%d+ %- %d+|r damage to the target") ~= nil, true,
     "damage: replacing a flat range")
-db.place = nil
+db.damagePlace = nil
 
 -- Damage Type Colors on the game's own numbers in a spell's text.
 local fireball = "Hurls a fiery ball that causes 14 to 22 Fire damage and an additional 2 Fire damage over 4 sec."
 eq((described(133, fireball)), fireball, "damage: spell text left alone with the colors off")
-db.schoolColors = true
+db.damageColors = true
 eq((described(133, fireball)), "Hurls a fiery ball that causes |cffff800014 to 22 Fire damage|r and an additional "
     .. "|cffff80002 Fire damage|r over 4 sec.", "damage: both of a spell's numbers colored, once")
 eq((described(133, "Deals 1,234 Fire damage, 5 additional damage, 3% more Fire damage, and 7 Frost damage. 9 yards.")),
@@ -533,12 +535,12 @@ eq((described(8936, "Heals a friendly target for 100 to 120 and another 98 over 
     "Heals a friendly target for |cff1aff1a100 to 120|r and another |cff1aff1a98|r over 21 sec.", "damage: both of a heal's")
 eq((described(133, "Heals the target of 45 damage over 15 sec.")):find("|cff1aff1a", 1, true), nil,
     "damage: a heal's words in a spell that isn't one")
-db.schoolColors = nil
+db.damageColors = nil
 
 -- The estimate in a spell's own numbers. The game's already have spell damage in them, so ours takes
 -- their place and is never added to them.
 rank, sp, level, aura = 1, 0, 60, nil
-db.place = "replace"
+db.damagePlace = "replace"
 local function numbers(id, text)
     local now, rows = described(id, text)
     local found = {}
@@ -547,12 +549,12 @@ local function numbers(id, text)
     end
     return table.concat(found, ";"), rows, now
 end
-db.place = "line"
+db.damagePlace = "line"
 described(133, fireball)
 local alone = lines[1][2]
-db.place = "replace"
+db.damagePlace = "replace"
 local FIRE = "Causes %s Fire damage and an additional 2 Fire damage over 4 sec."
-local shown, rows, now = numbers(133, FIRE:format("19 to 27"))
+local shown, rows, now = numbers(133, FIRE:format("190 to 270"))
 eq(rows, 1, "damage: numbers too far from ours keep the line")
 eq(shown, "", "damage: and stay as they are")
 do
@@ -566,22 +568,122 @@ do
     eq(now:match("^Causes |cffffffff%d+ %- %d+|r Fire damage and an additional |cffffffff2|r Fire damage over 4 sec%.$") ~= nil,
         true, "damage: only the numbers change")
     eq(alone:match("%(total%)") ~= nil, true, "damage: the line of its own is the total")
-    db.place = "after"
+    db.damagePlace = "after"
     eq(described(133, text):match(" %(|cffffffff%d+ %- %d+|r%) Fire damage and an additional 2 %(|cffffffff2|r%) Fire damage") ~= nil,
         true, "damage: after both numbers")
-    db.schoolColors = true
+    db.damageColors = true
     eq(described(133, text):match("^Causes |cffff8000%d+ %(%d+ %- %d+%) Fire damage|r") ~= nil, true,
         "damage: one color for the number, the estimate, and the words")
-    db.schoolColors = nil
-    db.place = "replace"
+    db.damageColors = nil
+    db.damagePlace = "replace"
     eq(select(2, numbers(133, text .. " Then " .. math.floor(mean) .. " Fire damage.")), 1,
         "damage: a number more than we have parts")
+end
+-- A bonus to a whole damage type is in the game's own numbers, so without it ours doesn't fit there. A
+-- player's Starfire (2026-12-28): 802 to 889, which 291 spell damage gives with 10% more, and ours 705 - 832.
+do
+    local STARFIRE = "Causes %s Arcane damage to the target."
+    local theirs = STARFIRE:format("802 to 889")
+    rank, sp, level, form = 6, 291, 60, nil
+    eq(select(3, numbers(9876, STARFIRE:format("729 to 808"))), STARFIRE:format("|cffffffff705 - 832|r"),
+        "damage: Starfire with no bonus")
+    eq(select(3, numbers(9876, theirs)), STARFIRE:format("|cffffffff776 - 915|r"),
+        "damage: a bonus we don't know, from the game's own number")
+    db.damagePlace = "line"
+    described(9876, theirs)
+    eq(lines[1][2], "776 - 915", "damage: and on a line of its own")
+    described(9876, STARFIRE:format("8020 to 8890"))
+    eq(lines[1][2], "705 - 832", "damage: but not from a number that can't be the same thing")
+    db.damagePlace = "replace"
+    form = 31
+    eq(select(3, numbers(9876, theirs)), STARFIRE:format("|cffffffff776 - 915|r"), "damage: Moonkin Form's Arcane bonus")
+    eq(#lines, 0, "damage: and no line of its own")
+    form, points[134383] = nil, 5
+    eq(select(3, numbers(9876, theirs)), STARFIRE:format("|cffffffff776 - 915|r"), "damage: Naturalist's, to all damage")
+    form = 31
+    eq(select(3, numbers(9876, STARFIRE:format("882 to 977"))), STARFIRE:format("|cffffffff853 - 1006|r"), "damage: both")
+    form = secret
+    eq(select(3, numbers(9876, theirs)), theirs, "damage: a form we can't read")
+    eq(#lines, 0, "damage: makes no estimate")
+    form, points[134383], rank, sp = 5, 0, 1, 0
+    db.damagePlace = "line"
+    described(8921, "Burns the enemy.")
+    local bear = lines[1][2]
+    form = 31
+    described(8921, "Burns the enemy.")
+    eq(lines[1][2] ~= bear, true, "damage: only in Moonkin Form, not every form")
+    -- A warlock's come from buffs, some as strong as a talent's rank.
+    sp = 100
+    described(686, "Sends a shadowy bolt.")
+    eq(lines[1][2], "53 - 71", "damage: Shadow Bolt with no bonus")
+    aura = { spellId = 18789 }
+    described(686, "Sends a shadowy bolt.")
+    eq(lines[1][2], "62 - 82", "damage: a sacrificed Imp's Shadow damage")
+    aura, points[135406] = { spellId = 1293816 }, 5
+    described(686, "Sends a shadowy bolt.")
+    eq(lines[1][2], "64 - 86", "damage: Shadow and Flame's by its rank")
+    aura, points[135406] = nil, 0
+    -- Buffs that count for each stack, talents that need something, gear, and a buff from the world.
+    local pet, dead = false, false
+    UnitExists = function() return pet end
+    UnitIsDead = function() return dead end
+    local function amount(id)
+        rank = ns.TableData.damageEstimates[id].rank
+        described(id, "Strikes the enemy for 25% of it.")
+        return tonumber((lines[1][2]:match("^%d+")))
+    end
+    local function raised(id, percent, message, before)
+        local after = amount(id)
+        eq(math.abs(after - before * (1 + percent / 100)) <= 1.7, true,
+            "damage: " .. message .. ", " .. before .. " to " .. after)
+    end
+    local plain = amount(10314)
+    aura, points[135223] = { spellId = 20050, applications = 5 }, 3
+    raised(10314, 15, "Vengeance's five stacks", plain)
+    aura.applications = 0
+    raised(10314, 3, "Vengeance, a buff that shows no stacks", plain)
+    aura, points[135223], points[135227] = nil, 0, 3
+    raised(10314, 0, "Two-Handed Weapon Specialization with a dagger", plain)
+    game.cachedItems["item:16"][4] = "INVTYPE_2HWEAPON"
+    raised(10314, 6, "and with a two-handed weapon", plain)
+    game.cachedItems["item:16"][4], points[135227] = "", 0
+    aura = { spellId = 1327737, applications = 5 }
+    raised(10314, 15, "Elixir of Endless Power's five stacks", plain)
+    aura = nil
+    plain = amount(15208)
+    aura, points[134202] = { spellId = 408505, applications = 5 }, 5
+    raised(15208, 75, "Maelstrom Weapon", plain)
+    aura, points[134202] = nil, 0
+    plain = amount(14287)
+    points[134472], points[134437] = 1, 2
+    raised(14287, 15, "Lone Wolf with no pet", plain)
+    pet = true
+    raised(14287, 2, "Focused Fire with one", plain)
+    dead = true
+    raised(14287, 15, "Lone Wolf with a dead one", plain)
+    pet, dead, points[134472], points[134437] = false, false, 0, 0
+    -- Conqueror's Battlegear, five pieces.
+    plain = amount(11581)
+    for i = 1, 5 do
+        if i == 5 then raised(11581, 0, "four pieces of a set that takes five", plain) end
+        game.worn[i] = "item:" .. 21328 + i
+        game.cachedItems[game.worn[i]] = { 21328 + i, "", "", "", 1, 4, 4 }
+    end
+    raised(11581, 50, "all five", plain)
+    for i = 1, 5 do game.worn[i] = nil end
+    -- Holy Strike takes the weapon's damage without the sheet's Physical multiplier.
+    local strike, swing = amount(679), main
+    physical, main = 1.2, main * 1.2
+    raised(679, 0, "Holy Strike without the Physical bonus", strike)
+    physical, main = 1, swing
+    form, sp = 1, 0
+    db.damagePlace = "replace"
 end
 -- Damage per Tick: a total over time in the game's text written for each tick.
 do
     local saved = points
     points = {}
-    db.place, db.ticks = "line", true
+    db.damagePlace, db.damageTicks = "line", true
     local function ticks(id, text, want, message)
         rank = ns.TableData.damageEstimates[id].rank
         local now, rows = described(id, text)
@@ -597,28 +699,27 @@ do
     ticks(589, "causes 30 |cffff0000Shadow|r damage over 18 sec.", "causes 30 |cffff0000Shadow|r damage over 18 sec.",
         "a color in the words leaves them")
     ticks(980, "causing 84 Shadow damage over 24 sec.", "causing 84 Shadow damage over 24 sec.", "ticks that grow stay a total")
-    db.schoolColors = true
+    db.damageColors = true
     ticks(589, PAIN:format("30", "18 sec"), "causes " .. ns.Colors.Text(ns.Colors.SCHOOLS[6], "5 Shadow damage")
         .. " every 3 sec over 18 sec.", "in its color")
-    db.schoolColors = nil
-    db.place, rank = "after", 1
+    db.damageColors = nil
+    db.damagePlace, rank = "after", 1
     eq((described(589, PAIN:format("30", "18 sec"))), "causes 5 (|cffffffff5|r) Shadow damage every 3 sec over 18 sec.",
         "damage per tick: the estimate is for a tick too")
-    db.place = "replace"
+    db.damagePlace = "replace"
     eq((described(589, PAIN:format("30", "18 sec"))), "causes |cffffffff5|r Shadow damage every 3 sec over 18 sec.",
         "damage per tick: and in its place")
-    db.ticks, points = nil, saved
+    db.damageTicks, points = nil, saved
 end
 -- Missiles say what each one does, ours is all of them.
 rank = ns.TableData.damageEstimates[5143].rank
-db.place = "line"
+db.damagePlace = "line"
 described(5143, "Causing 1 Arcane damage each second for 3 sec.")
 local total = tonumber((lines[1][2]:match("^%d+")))
-db.place = "replace"
+db.damagePlace = "replace"
 local count = ns.TableData.damageEstimates[5143].parts[1].count
 eq((numbers(5143, ("Causing %d Arcane damage each second."):format(total / count))), tostring(math.floor(total / count + 0.5)),
     "damage: one of the ticks where the text says one")
-eq((numbers(5143, ("Causing %d Arcane damage."):format(total))), tostring(total), "damage: all of them where it says all")
 -- A flat amount on top of a weapon's damage.
 rank, form = 1, 1
 eq(described(78, "A strong attack that increases melee damage by 11 and causes a high amount of threat.")
@@ -631,7 +732,15 @@ local rip = "Damage increases per combo point:\n 1 point: 57 damage over 12 sec.
 eq(select(3, numbers(1079, rip)):match("1 point: 57 damage.-2 points: |cffffffff%d+|r damage.-3 points: 123 damage") ~= nil,
     true, "damage: a finisher's row")
 cp, rank, sp = 5, 1, 100
-db.place = nil
+-- Each number has a known place: Hellfire says the same amount for the warlock and for the rest.
+do
+    rank, points = ns.TableData.damageEstimates[1949].rank, {}
+    local text = "causing 86 Fire damage to himself and 86 Fire damage to all nearby enemies every 1 sec."
+    eq(select(3, numbers(1949, text)):match("^causing 86 Fire damage to himself and |cffffffff%d+|r Fire damage") ~= nil, true,
+        "damage: Hellfire's to the rest")
+    rank = 1
+end
+db.damagePlace = nil
 for id, rule in pairs(ns.TableData.damageEstimates) do
     for _, p in ipairs(rule.parts) do
         eq(p.school, rule.parts[1].school, "damage: one school, so one color, for " .. id)

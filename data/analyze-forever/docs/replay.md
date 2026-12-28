@@ -6,6 +6,7 @@ opens up when a cast, its hits or new ground cover more room (`src/replay/follow
 its current angle. Rotating, moving or zooming by hand turns it off, and then nothing moves the camera but the buttons:
 Fit raid frames the current positions and Whole room shows the room plus everywhere the raid went. With the system's
 reduced motion setting the camera re-frames at once, and only when the raid leaves the view.
+The replay starts at 2×. The button next to the speed opens the map, playback controls and mechanics list in full screen; the same button or Esc leaves it. The panel button beside it hides or shows the list.
 Cast cues illustrate the mechanic without changing player tracks. Coral impact rings and First impact jumps use recorded damage timestamps.
 Each cast in the Mechanics list shows the players it hit and how much damage each took. Hovering one opens
 a card with the spell's text and that cast's hits.
@@ -14,7 +15,14 @@ Where a boss guide says who an ability should hit, the card says so too, and pla
 Ground a mechanic leaves behind is shaded on the floor for as long as it lasts. Snowdrift, Sonya's void zones,
 Out With a Bang pools and Corrupted Tear fel puddles are placed by rules taken from the WoWF Guides walkthroughs.
 Other ground is inferred where players kept taking the same enemy damage in one spot (three hits or more,
-from a source that stood still).
+from a source that stood still). Bleeds, poisons, shots and blasts are never ground, however long a player stands still
+(`NOT_GROUND` in `src/analysis/replay.ts`).
+
+What counts as a hit follows Warcraft Logs' Damage Taken: an attack that missed, was dodged, parried or resisted, or met
+an immune player is no hit, and damage to a player includes overkill. Fractured Soul, Reeking Miasma, Mycosis and
+Assimilation are logged as damage from the player who carries them; they are drawn as the boss mechanics they are.
+A cast the log writes under several spell ids (Storm Leap, Boulder Toss, Multi-Shot, Emerald Lightning) is one row.
+The game gives a dead add's copy number to a later add, so each life gets its own id when a pull is read.
 
 ## Raid markers
 
@@ -29,11 +37,12 @@ All nine Barrow Deeps bosses, Onyxia and all thirteen Hyjal Summit bosses replay
 pictures, from [WoWF Guides](https://wowfguides.com/), used with the author's permission. See
 `public/wowf/CREDITS.md` for what is there and how to rebuild it (`scripts/wowf/`).
 
-* Each room is centred on the guide's map pin for that boss. Log positions are world east/north, so a
-  translation lines them up; markers stand on the room's floor height.
+* Each room is placed by its own centre (`pin` in `src/replay/rooms.ts`): the guide's map pin in Barrow Deeps, and a centre
+  matched to the zone map and the game's ground in Hyjal Summit. Log positions are world east/north, so a
+  translation lines them up (Kathris's and Gharalis's rooms are also turned by 32 degrees); markers stand on the room's floor height.
 * Hyjal rooms are outdoors: a textured terrain disc with the guide's trees, rocks and ruins placed on it,
-  and water where the guide has it. Tracker Stillwind's wind plays its baked animation. Kathris's and The Wild
-  King's rooms are centred from the logs (see `public/wowf/CREDITS.md`).
+  and water where the guide has it. Tracker Stillwind's wind plays its baked animation. The Wild
+  King's room is centred from the logs (see `public/wowf/CREDITS.md`).
 * Around the eight surface Hyjal rooms, 360 yards of the zone are drawn so raids that kite out (Ancient of
   Decay, Minderel, Gloomlurker, Anara) stand on ground at its real height. The ground is generated from the
   game's own terrain: its height grid (points 4.17 yd apart, with its holes) and a new 1024-pixel picture per
@@ -61,7 +70,7 @@ pictures, from [WoWF Guides](https://wowfguides.com/), used with the author's pe
 
 Class icons in `public/replay-assets/classes/` come from the installed WoW Forever 1.60.1.71542 client
 (file data IDs 625998–626008, 1260827, 4574311). They belong to Blizzard
-Entertainment, Inc. When one is missing, its puck keeps its class color and initials.
+Entertainment, Inc. The icon fills the puck, with the initials on it. When one is missing, its puck keeps its class color and initials.
 
 ## Hover cards
 
@@ -104,6 +113,6 @@ damage dealer's casts, then their damage, over the last 3 seconds.
 * Ticked abilities and potions: potions are matched by ability name; ticked abilities default to a
   per-boss list in `src/analysis/overview.ts` and can be ticked in the UI.
 
-## Mistake callouts
+## Callouts
 
-**Call out mistakes** rolls major mistakes up the left side of the map, on bosses with conditions in `src/analysis/callouts.ts`. The list per boss, and how to add to it, is in [callouts.md](callouts.md).
+**Mistakes** and **Opportunities** roll up the left side of the map, on bosses that have some listed. **Cooldowns** shows major cooldowns on the packs: the icon rises off when used, then the pack glows and wears it as a badge while the effect lasts. What each one counts per boss, and how to add to it, is in [callouts.md](callouts.md).

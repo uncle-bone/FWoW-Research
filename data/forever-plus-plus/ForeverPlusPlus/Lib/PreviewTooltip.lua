@@ -219,7 +219,7 @@ local TIP_ITEMS = {
 
 ---Items of the list that one module's lines are about, for its preview to start on
 ---(`preview.start = { item = ... }`): a locked box and a herb, for Gathering Skill Tooltips, and
----a Waylaid Crate, in the list for Auction House's Bundle Costs. And a gray item (in ItemSparse, build 1.60.1.71139), not in the list, for a
+---a Waylaid Crate, in the list for Auction House's Waylaid Crate Costs. And a gray item (in ItemSparse, build 1.60.1.71139), not in the list, for a
 ---module's example of a chat line about junk (`module.example`).
 Previews.ITEM = {
     lockbox = Item(4633, "Heavy Bronze Lockbox"),
@@ -242,7 +242,7 @@ Previews.ITEM = {
     green = Item(2018, "Skeletal Longsword"),
     -- An item Classic never had, for Item Tooltips' New in Forever, whose part picks it: the
     -- Cozy Sleeping Bag, in Forever's item table and not Classic's (Data/Items.lua's, where it's
-    -- kept for Smart Macros' Sleeping Bag). In the list too.
+    -- kept for Smart Buff's Sleeping Bag). In the list too.
     newItem = next(ns.Data.sleepingBags),
 }
 

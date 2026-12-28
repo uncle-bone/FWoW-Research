@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 787,
+ "file_count": 826,
  "files": {
   ".claude/launch.json": {
    "bytes": 147,
@@ -35,12 +35,12 @@
    "sha256": "29ab7946f7ad17628e98147a91d5f809a80d98ef1be770cb2482f4909d5fa9c3"
   },
   "README.md": {
-   "bytes": 9775,
-   "sha256": "afc4ec68dd7b1e9dfe8f1712a36598cf2792dc22eb298f39fa75656b9a940526"
+   "bytes": 10233,
+   "sha256": "4724bc54360b06c513000397ddf87af222fe2723221e8c4f9edf608d2867831a"
   },
   "docs/DECISIONS.md": {
-   "bytes": 9024,
-   "sha256": "30256e9f1bac44832c3174b871d29e76e58cf9d22b86cab375a00721d33b2a54"
+   "bytes": 21124,
+   "sha256": "8eec20feb1756348d917ca6c962a42e9c016ae18ff00ca0d58e16c9433bec895"
   },
   "docs/NON_FUNCTIONAL_REQUIREMENTS.md": {
    "bytes": 22773,
@@ -51,8 +51,8 @@
    "sha256": "4e4729272ab4098cd5f1e9b06799e4c287e34fa6d1a292acffc7e80b482773d8"
   },
   "docs/callouts.md": {
-   "bytes": 4043,
-   "sha256": "54eccfd3a54d615c7cad955193e9c4194f41840ba92c2969de330bb724d92bbc"
+   "bytes": 8053,
+   "sha256": "c440345525d002caf6704928fcc60165e3cb25ccedf7cfa666b67776f530ad8b"
   },
   "docs/design.md": {
    "bytes": 8588,
@@ -71,16 +71,16 @@
    "sha256": "595edfc9b5aeb9fdc7199bdf77280ef9e5bd48033ec6546817a90bb4bff3466a"
   },
   "docs/replay.md": {
-   "bytes": 8799,
-   "sha256": "8d46b5d2e1952a920fd2d798f019abeca32833fbf9440fbab7b2edff1b737617"
+   "bytes": 10062,
+   "sha256": "b6c22aceae45e02bce9a7675d6ec894aa977b9e3c28cd3ef8cbf7d3d18bbbebd"
   },
   "docs/seasonal-looks.png": {
    "bytes": 556069,
    "sha256": "2b199e34bbdd00c9da7e1c3c5715de0c73408e43afc04c81352b839aca43f10a"
   },
   "docs/seasonal.md": {
-   "bytes": 3761,
-   "sha256": "be6bbd1d1d54cc775f7c68571fe8ba6422919f3a6b2b86ba6b56354dcf2bc81d"
+   "bytes": 3913,
+   "sha256": "b157d9fddb666c0cfc9d342d73c95ec32ea214bc760df8fb7d738df5e8d60c89"
   },
   "index.html": {
    "bytes": 604,
@@ -88,15 +88,15 @@
   },
   "package-lock.json": {
    "bytes": 119681,
-   "sha256": "34dc20b286c7b877a43036ea80ab0fad3d1295febd615af89db5a1cc19653ada"
+   "sha256": "5143b9f5ce00dc1ee2614527a07e8d1bd58c75c9622ef7ca3907797ba8b67492"
   },
   "package.json": {
-   "bytes": 1247,
-   "sha256": "ba65cfb6e4c75ef80b6466ff025ab0f3d9b0b9a21dbd98444c34ae51d59c544e"
+   "bytes": 1292,
+   "sha256": "e0b560e236a9d12d13aada7522bc103892fa413d26ab81008129f6626eba4523"
   },
   "public/_headers": {
-   "bytes": 523,
-   "sha256": "455032660a39c5522f0335f968cad882d9358aaa45ae197244ea7b464bb800a9"
+   "bytes": 548,
+   "sha256": "ced3d5530087f21f7d29ebd343b7b8e54c8ead9b19afccbe98ef229716543a02"
   },
   "public/favicon-16.png": {
    "bytes": 394,
@@ -113,6 +113,14 @@
   "public/favicon.svg": {
    "bytes": 491,
    "sha256": "93dd1cdba886b295e4afc0f2b5d3c3484648a6d3660cdc96ae4f7cfd0ae2bc5e"
+  },
+  "public/reference-icons/umbral-market.png": {
+   "bytes": 17689,
+   "sha256": "55552f511399ccad554974a4a77f95a1beeb506069c7925559dcbfde2702c2ca"
+  },
+  "public/reference-icons/wowhead.png": {
+   "bytes": 3946,
+   "sha256": "f1e217cebb9670de6d9da79d5344dbf893e4654255b17b1ec4d4de694acdf12f"
   },
   "public/replay-assets/classes/classicon_druid.png": {
    "bytes": 5168,
@@ -149,6 +157,10 @@
   "public/replay-assets/classes/classicon_warrior.png": {
    "bytes": 4494,
    "sha256": "f9a7e8add61c449f10040a00f3c85be471bf120ae4a37e6be9c8aca93c78ee8d"
+  },
+  "public/warcraft-logs.png": {
+   "bytes": 3811,
+   "sha256": "892d103338bed26352d8f1afa79c2ff585cbbeab7d700281a6750175643e3442"
   },
   "public/wowf/3d/amethrax/amethrax.json": {
    "bytes": 84824,
@@ -207,16 +219,16 @@
    "sha256": "49bf5694b515d34630e4e41aefdba8a16c77f761883913e4e463acb339b98acc"
   },
   "public/wowf/3d/anara/context.json": {
-   "bytes": 501166,
-   "sha256": "fea029a418fe45aacbfb7d3e2f22fab6f62187b9f483b49890978ad26f210299"
+   "bytes": 530760,
+   "sha256": "42db77b21f978747b0afa9d2b5766da2091dc31cd3fa741174c90875581fe041"
   },
   "public/wowf/3d/anara/ground.jpg": {
    "bytes": 106030,
    "sha256": "c32fd6bfc762789f1ac78077d2146879776d22754d95f5cc7c2cdec4c9bd210b"
   },
   "public/wowf/3d/anara/zone.jpg": {
-   "bytes": 195031,
-   "sha256": "fb9595c13c280ae430aa499dbc538ce35df574fe2f73238d27a407847f855e1b"
+   "bytes": 195797,
+   "sha256": "7ba2197fd800bd801b96c0cd26ec763946d10e9f3ef0071a94364f5d8902e0a0"
   },
   "public/wowf/3d/ancientofdecay/aod.json": {
    "bytes": 33399,
@@ -227,8 +239,8 @@
    "sha256": "76387fbdacfa79e68d73543d2624f7e81f1287de7119b87b88064fc2890463ed"
   },
   "public/wowf/3d/ancientofdecay/context.json": {
-   "bytes": 1113103,
-   "sha256": "975851afb6ad1aa67b65b5a861725542bc9379d4a6ed3e97e12c3bb0c11e8f69"
+   "bytes": 1159976,
+   "sha256": "2e86a143800c75f97e34392d7daee66d70b5d341d507cebf613f7a8ed17d7516"
   },
   "public/wowf/3d/ancientofdecay/fungus.json": {
    "bytes": 9108,
@@ -243,8 +255,8 @@
    "sha256": "7f45d5df442368751cd5353d359a18d62edb797dd3cec79e1eeb87954e83b06d"
   },
   "public/wowf/3d/ancientofdecay/zone.jpg": {
-   "bytes": 196235,
-   "sha256": "321af4ddc71004cdf7e5528e663747ada089077b52ed5d8f279101f2a304bd26"
+   "bytes": 197009,
+   "sha256": "df47ba49abf7c571ea9e03f77b125042dbfc00ae161923688e8c8db69c787a99"
   },
   "public/wowf/3d/bandalar/arena.json": {
    "bytes": 118143,
@@ -255,8 +267,8 @@
    "sha256": "2b12b7b7d9b808adc99c5165a06b55adfbdb431e5cfbd92f0f0f8a5f925c1d43"
   },
   "public/wowf/3d/bandalar/context.json": {
-   "bytes": 946253,
-   "sha256": "b812ff63077ef7de55de5e8e8e058379e2377aafc37d8dc0d8085a03db6c2ec8"
+   "bytes": 948853,
+   "sha256": "7df042e501283d9cb9eb3725d27d7f522de5b4c8717f66b3865396640d3e603c"
   },
   "public/wowf/3d/bandalar/ground.jpg": {
    "bytes": 166784,
@@ -287,8 +299,8 @@
    "sha256": "5cb14e15fafe0ea9268d232a49279cf6a1aa34d822809d40fe558cbbafe1a58c"
   },
   "public/wowf/3d/battalion/context.json": {
-   "bytes": 849528,
-   "sha256": "601c320d9f0a1923d4dc7be2388aea8e04c740808c804aceac763dca7118c6d2"
+   "bytes": 869141,
+   "sha256": "60ddd7315ebb8d91c89b769b4ce872614f8fbb9fe1a28535f3db7f0b520dddcb"
   },
   "public/wowf/3d/battalion/dryad.json": {
    "bytes": 53488,
@@ -339,8 +351,8 @@
    "sha256": "de8644882983fd646846b773531a6251ea9411fff8d90562753506b4a136ebed"
   },
   "public/wowf/3d/battalion/zone.jpg": {
-   "bytes": 183713,
-   "sha256": "61f0d8b0623c55c86f13b2980a987d9efa2235f72728e6d563c27a4c35f45943"
+   "bytes": 183126,
+   "sha256": "cd23774333b14bc45860a5d5b3fa2c23b0895dd4a20598d0955b249f317e3577"
   },
   "public/wowf/3d/chillhowl/arena.json": {
    "bytes": 87752,
@@ -543,8 +555,8 @@
    "sha256": "437ad6871ba9053c70e9f57fe6f676952c892cbb58078392bdb7d04a601df2ed"
   },
   "public/wowf/3d/hippogryph/context.json": {
-   "bytes": 614483,
-   "sha256": "d1d038a01f155f24844e82a1ee2a9f55094a6301bccf9f0d23ffbc19fff803c7"
+   "bytes": 614116,
+   "sha256": "0e8dedde4df43dc19b15654b4fe1991e8801276973d1ec4d48048be911b8f397"
   },
   "public/wowf/3d/hippogryph/ground.jpg": {
    "bytes": 94622,
@@ -563,8 +575,8 @@
    "sha256": "9f824baafec8355f1874fc3908ab7feed6740d2686861096a525a1c66b77dce2"
   },
   "public/wowf/3d/hippogryph/zone.jpg": {
-   "bytes": 130925,
-   "sha256": "7c90fb376a08a31511794feb015217f24aac1310906f0c719fb7aa3afd86c9e1"
+   "bytes": 130876,
+   "sha256": "1b0a5e24305a2b6737aa648d5d9a497454fa65d12283dc9f6025b7a0930107c4"
   },
   "public/wowf/3d/hyjalmap/w000.jpg": {
    "bytes": 1207,
@@ -1163,8 +1175,8 @@
    "sha256": "f1c53e7ffbaf0929a4dd0bac50f37b3c382c5b93c9b704ab60be8168e7b52112"
   },
   "public/wowf/3d/minderel/context.json": {
-   "bytes": 295123,
-   "sha256": "72b527110fb64dcf74ffae97bf220b8325cace0f4e64cdb73eaab9c59119af28"
+   "bytes": 295262,
+   "sha256": "3656f3cd1b25d5a474d44c60806a53dd3199c1556a20070125cc4513062e473a"
   },
   "public/wowf/3d/minderel/ground.jpg": {
    "bytes": 126052,
@@ -1191,8 +1203,8 @@
    "sha256": "8259b9b8b1c402600e2f7bbbaebc147bd696c16bbc9edca922a039d774e4ae26"
   },
   "public/wowf/3d/minderel/zone.jpg": {
-   "bytes": 157501,
-   "sha256": "7a0843ed0ecb70b27c489aa8e6c110e115ff8961e1b40838618aee72f360db8d"
+   "bytes": 157739,
+   "sha256": "4b174348ae95c3bdb0e4a880be5000f6ef2d7676fd31c744adc40e7f111c56d2"
   },
   "public/wowf/3d/nythus/arena.json": {
    "bytes": 274823,
@@ -1603,8 +1615,8 @@
    "sha256": "19ea47d0477e0905c2d9e07e623c5b3d447cecb72e0f4ac410301534401c44d2"
   },
   "public/wowf/3d/stillwind/context.json": {
-   "bytes": 295443,
-   "sha256": "eccedbcb3e312ff84a4f63466a9f73e13cf8971198ac4ecc94a2ee1609989647"
+   "bytes": 291119,
+   "sha256": "bfc886840db701d5d4e163baca32f3b0f361015bdc4d06c91c53e25f6e1ca58f"
   },
   "public/wowf/3d/stillwind/ground.jpg": {
    "bytes": 65494,
@@ -1623,8 +1635,8 @@
    "sha256": "dc6d21b475edc44a2494291d54c57da62ca6e7279c6aa0f94e4d43b713477667"
   },
   "public/wowf/3d/stillwind/zone.jpg": {
-   "bytes": 164037,
-   "sha256": "04482c9f5f65685dc4aef3b6447d3ec185a07d9952b12fa85e9d789958147c3c"
+   "bytes": 163151,
+   "sha256": "64fdb5529e569156933fbef2b2043be33d925ec1262943a40b86da11d42a253f"
   },
   "public/wowf/3d/tangleclaw/arena.json": {
    "bytes": 65465,
@@ -1923,8 +1935,8 @@
    "sha256": "2fcb4e19741f61aded228b17f21eaccb5f69f9cdb463c92a8fa9f83bfecea6c7"
   },
   "public/wowf/CREDITS.md": {
-   "bytes": 4237,
-   "sha256": "e73048d6b298fee9652ea2c512c5eb4629e588c4761904780d71fd16ccd34b9a"
+   "bytes": 4764,
+   "sha256": "41dee9d6badfb91c8eb2ce3882f94dd8018723661fadcb26e05f003e48e0c160"
   },
   "public/wowf/img/amethrax/attune.jpg": {
    "bytes": 1785,
@@ -2686,9 +2698,13 @@
    "bytes": 13634,
    "sha256": "998a30bfdb4c518c33d046bbe8a2867fa84964d963fe28abac1a58285dbfc5b8"
   },
+  "scripts/build-gear-enchants.mjs": {
+   "bytes": 5320,
+   "sha256": "47b8f5a012d55541afdd33ac5272221c373074db46c3bcef3c8c5edb351fc609"
+  },
   "scripts/build-item-ids.py": {
-   "bytes": 5766,
-   "sha256": "05f1f444a79708022ad72d1c04614e65d103f6461fdf7964c4a814bd626523b4"
+   "bytes": 7169,
+   "sha256": "842017ef4824b0ff11a8822880040cdf6f2077fdec022714e2c364dac27f3900"
   },
   "scripts/bundle-size.mjs": {
    "bytes": 743,
@@ -2699,12 +2715,12 @@
    "sha256": "07788563dec0b3f6bfebe5a21c10c2770618a8f92f6ca11bb4ad367f2fd497e0"
   },
   "scripts/check.mjs": {
-   "bytes": 2128,
-   "sha256": "3149fccf81548b05e2c9fb498dc5419ab4dd3465930ac02e27d8e6d75f5ec08e"
+   "bytes": 2332,
+   "sha256": "2c44edaaaef8cc818e0d12e2062d135ca37913fc226e06bfb1b107754b4734bd"
   },
   "scripts/save-test-log.mjs": {
-   "bytes": 3373,
-   "sha256": "91fb12602e619479fe8ca834669c06703e7345ea3a7705450698d4b69c9edf18"
+   "bytes": 3397,
+   "sha256": "61837454979c8f94460732aef742132796cd7344520b6936b1562c3e91a50094"
   },
   "scripts/secret-scan-excludes.txt": {
    "bytes": 153,
@@ -2743,20 +2759,28 @@
    "sha256": "64cf917cdfcdd9c5a6fb75e7c0ba6e6bf2dd95e3b86c87ed3dab539de4ce0456"
   },
   "src/App.tsx": {
-   "bytes": 4426,
-   "sha256": "863aa4ddddabda0530f5e6432f8c30e1109ad9bb07cfc036ac0baa7240f02ba3"
+   "bytes": 5491,
+   "sha256": "dd6d9559f09e6ac61d6f307fbcfc91e1a985839505ce01604e3378d04d11f59e"
   },
   "src/analysis/adds.ts": {
-   "bytes": 7556,
-   "sha256": "21afc2f1a0634cdb569d905d69e6cc8fbd410f978951a9f8bf8f87395f2f2c81"
+   "bytes": 8158,
+   "sha256": "b64f363ee3ffa74cf073ab0d05ad0f06552e7ff373a997d59d57d795ae31a07b"
   },
   "src/analysis/bossSummary.ts": {
-   "bytes": 3102,
-   "sha256": "ebab8e59ad720d773d377b10079f488a99f259510a14eb340442db7629e0a0ba"
+   "bytes": 3114,
+   "sha256": "d562b8dcbd37c40344b2263cbc6765fcffa6dfeba5a61d87b2d9dd8ff859e6ce"
+  },
+  "src/analysis/bound.ts": {
+   "bytes": 2997,
+   "sha256": "1732467faf7bea70f9b46c308e3ef33b4e14dbfd41e05ead51d1f97e7127c067"
   },
   "src/analysis/callouts.ts": {
-   "bytes": 20863,
-   "sha256": "ee606175260ac32fe1418af1b025aa13048cf651905cbeeec85cb7c84404d04d"
+   "bytes": 32370,
+   "sha256": "3ccb05b14b601c4bf455891c470d3560c678170e19c0d29d9a7252bc96083a32"
+  },
+  "src/analysis/cooldowns.ts": {
+   "bytes": 4329,
+   "sha256": "8fa42aca2398a17c44b4900073823bcce8c321acf9bc42e80bbec737e704198b"
   },
   "src/analysis/gameVersion.ts": {
    "bytes": 2214,
@@ -2766,65 +2790,81 @@
    "bytes": 11721,
    "sha256": "5c84836f27278df31916b3ffdec48d6f9a962ad985c5dfa4967c9f902be8b57f"
   },
+  "src/analysis/gearEnchants.ts": {
+   "bytes": 16007,
+   "sha256": "18603f1a3a19c6644d241531e1e8cb75d0ecfa7adcbad5c6d579dc0c36b1d8ba"
+  },
   "src/analysis/gearHit.ts": {
    "bytes": 2776,
    "sha256": "d45c77d74fd45e89f667d710f338d1b950cc9d2e11215cbc3afb85c49fefb65c"
   },
+  "src/analysis/gearValue.ts": {
+   "bytes": 6242,
+   "sha256": "767e72e16972009a6ff9eea2ec1e2aceeb4ef6269d4474050ea3ea1d44130cf8"
+  },
   "src/analysis/itemIds.ts": {
-   "bytes": 19515,
-   "sha256": "7820ca3f031921bbbb38e575ae85ea72fe6f1c8def7739c133a3bbce2ac8f29b"
+   "bytes": 24571,
+   "sha256": "6755ac15aa1fb199be39ad559128cfddf15db831a4fe5efe17803de178274141"
   },
   "src/analysis/mechanicRules.ts": {
-   "bytes": 11721,
-   "sha256": "15b258bbce6115712a879a87901921ce714f9fe859b18a02756a8c63b08e410b"
+   "bytes": 11832,
+   "sha256": "bebab612c61473014af05987a5b9b6c5bc83cc62b374da9d714bdee82373233e"
   },
   "src/analysis/onyxia.ts": {
    "bytes": 3832,
    "sha256": "52f68e73a178e384c74f857be22935e883a93728facbf2e25b7af73b008a5a1f"
   },
+  "src/analysis/opportunities.ts": {
+   "bytes": 8544,
+   "sha256": "6a47ff0645c183a47292a33105189ef56390545dca24bb50a32081bccdd96d16"
+  },
   "src/analysis/overview.ts": {
-   "bytes": 6795,
-   "sha256": "8972d1e79eb6255b85c79874be3122ebbeb7234ee0dedf1a5cf560db7e816c99"
+   "bytes": 9155,
+   "sha256": "11625705395c1f20cdfde800b033b5105bce973cb8bce44f7e608391ae19e41e"
   },
   "src/analysis/preparation.ts": {
-   "bytes": 33490,
-   "sha256": "2d21e7a8148b42cc2180905cf55ff3dd084e5dfdebf991feaed152605c31836b"
+   "bytes": 43979,
+   "sha256": "176f12cba2cc6d12c6842a886d1c27d07e51a0d7240e9f328127bb2c2844c71d"
   },
   "src/analysis/pullList.ts": {
    "bytes": 1101,
    "sha256": "bdd76c53e74a1f4a17dd247977840d3d6815256d0c56fc58cba69fb63c6f196a"
   },
   "src/analysis/raidBuffs.ts": {
-   "bytes": 6370,
-   "sha256": "6e64882efa7783e6a5d0ace61f3eb1dde21a2a3fc19450497b1d96e6c0012073"
+   "bytes": 6359,
+   "sha256": "ebf0617409d4d0cd64a4a36a1e580c51b6a37c38c2aab3c9b996b1ff5e3dfdec"
   },
   "src/analysis/replay.ts": {
-   "bytes": 24700,
-   "sha256": "4d41a6441e71b0fa5d4a5067e834ad8f6ac78f1d5b2913dd3c70e89a967d2041"
+   "bytes": 26432,
+   "sha256": "92c9aa3ffd76c0b7e30f2043ec9ede33dcf93464380d41e25fdbeaae8303a346"
   },
   "src/analysis/rotation.ts": {
-   "bytes": 5840,
-   "sha256": "79907eb40678bebf681cbd4dbd9944f9cd6e14f37aafd77c2b77e4f24c9d84cf"
+   "bytes": 6751,
+   "sha256": "4faa840f8ef574cf4d1858d983e086aed6b66cf8174d62eeaba2d7eb9f6f5a8d"
   },
   "src/analysis/rotationReference.ts": {
-   "bytes": 39886,
-   "sha256": "68d3cc6c4bc832bf47200d90fe67433290638e23f994a469a4d5108395fb8fd2"
+   "bytes": 40102,
+   "sha256": "fd25d0a441452af485ebdc6a74ed26f3b763d0be5a73789507d979b8e0d32415"
+  },
+  "src/analysis/spend.ts": {
+   "bytes": 21185,
+   "sha256": "0d3dc8ba54fdcbb681392c74fd74f0b540e9c7ec4e507b5cfc5a594d7e3ea8af"
   },
   "src/analysis/statPriorities.ts": {
-   "bytes": 8979,
-   "sha256": "77f6af92c7950d3fc1e0c4c524d7f7d9c250e2cb7da7b273fb477c447b0bfdf3"
+   "bytes": 9201,
+   "sha256": "eb2f9ef1380c799d341a68015c73ac16f07a99c5be94b060879de0708f61da33"
+  },
+  "src/analysis/wellFed.ts": {
+   "bytes": 12779,
+   "sha256": "0fae047eec1331c67613097f8353cc1df54d2b23c4b5cedaa1c431bf0e51ebe0"
   },
   "src/components/AddPanel.tsx": {
-   "bytes": 4277,
-   "sha256": "8b255dfd3e39d3214d690c3c1c553b82ca5660bf60fecd8c0ec883d793d5255e"
-  },
-  "src/components/BackToFights.tsx": {
-   "bytes": 420,
-   "sha256": "ba6bcaa80611f22b2a492ee9c48a0422d0be6ddf30fdc25d1951f2cf12468c02"
+   "bytes": 4278,
+   "sha256": "984b4feb076f86c5dc68eb4b183827d1d19e53cd92d33719fe6bb4a90979f32f"
   },
   "src/components/Callouts.tsx": {
-   "bytes": 1594,
-   "sha256": "d5da23da0bd79d9d79ed33676b1c98eac1ba025dc0fe0d0b31dad3579a474e62"
+   "bytes": 1841,
+   "sha256": "99e3761c2e1b6037da963870a27324df8fd0468766067a4a5b287ced10608aec"
   },
   "src/components/ErrorBoundary.tsx": {
    "bytes": 3038,
@@ -2835,12 +2875,16 @@
    "sha256": "25e7fe451dce9876b45407846af6f8678a59fd5ed5fe9d0f7f945aec12bdf92c"
   },
   "src/components/Gameplay.tsx": {
-   "bytes": 8319,
-   "sha256": "7883dbe2798f372978c09a06a4710fef723c5bc56480aef202230ed613a042eb"
+   "bytes": 8382,
+   "sha256": "767764efbc45f620f1586a99e4cc7b0138caee17de4c74232fbb184e8a39d04e"
+  },
+  "src/components/GearValue.tsx": {
+   "bytes": 9873,
+   "sha256": "35a3f983a2c6ca6d20f950498f82457089ec3eebc4cc39e104e340785963fb7e"
   },
   "src/components/InfoCard.tsx": {
-   "bytes": 5102,
-   "sha256": "bc65b80563a7ad0b2c1ebf1dd530f04687b04e97ed72c7603b5cb5099c2b23f9"
+   "bytes": 5406,
+   "sha256": "82fb28582d34780ad2da2b0970763d1776d91f76d29803a3e3549500ae7ae41b"
   },
   "src/components/LoadError.tsx": {
    "bytes": 879,
@@ -2851,32 +2895,44 @@
    "sha256": "2b8c84b1369f9308fc3d81012a6832f516d45df2fbec6e21bb6a6c407d19aecb"
   },
   "src/components/Overview.tsx": {
-   "bytes": 11005,
-   "sha256": "80a174fcd34d2631dba640358486756fa0c75ed993bc53e15f72546dd50c185e"
+   "bytes": 12270,
+   "sha256": "d88fa458ff56e4bd1d9bcce4c84ad93ae784825815525f5e9c75e8c12f3626b2"
+  },
+  "src/components/PlayerBuffsLink.tsx": {
+   "bytes": 616,
+   "sha256": "d67c2761618acb0d613822c189770a8b4f6c46f5a037f49986bc8f5a6d71e67a"
   },
   "src/components/Preparation.tsx": {
-   "bytes": 25966,
-   "sha256": "f0d28b94aa08073ac48621cbb14451411edc3eb9330b1d27e509c02a6571089b"
+   "bytes": 28304,
+   "sha256": "cdcd78a4a340204fa5693390c8252faeb6f24b5364ec9c531dcbb07801e91bc9"
   },
   "src/components/RefreshPulls.tsx": {
    "bytes": 1806,
    "sha256": "a6d7d7ecf4901e161a5b7483991a6aa9df6b583c8b97280482186b986b70c8e2"
   },
   "src/components/Replay.tsx": {
-   "bytes": 35333,
-   "sha256": "2ae255e8bacbf9e0d2cad01479c45f7643b2cfd3d1451977901631c7577bda3f"
+   "bytes": 40574,
+   "sha256": "02752352e75cf3aa0cad2995f929ccbdab25e490a76609fb3052630555e35c83"
   },
   "src/components/ReplayStage.tsx": {
-   "bytes": 12409,
-   "sha256": "5f556b24e07456bd86b83139744ba0e52808d32cb64ea9694bb8e9f228fc8c99"
+   "bytes": 13476,
+   "sha256": "499f4292b683dce2322c8818f4ae7a96649adf2c1112ca11a89b187b7eb35e1a"
+  },
+  "src/components/ReportNav.tsx": {
+   "bytes": 1324,
+   "sha256": "e9d0416da25701b5d30debfb6364cbc3cb1a199304019ef3bf553388d6721204"
   },
   "src/components/ReportProblem.tsx": {
-   "bytes": 9184,
-   "sha256": "f20c933b4e7f22ba1610ca0f4e4a00a2e2e3f9eefa6b23170186b8a46c70b8d2"
+   "bytes": 10979,
+   "sha256": "dfcd1aca3bf2e6774edadb703259c1325a1ab1b6890c7b25a021b8888387495e"
   },
   "src/components/RotationCompare.tsx": {
    "bytes": 4824,
    "sha256": "786ab7702b63dd9ee04b58a98031a8c024ec6ff27e586e5a16d68caf7c0d8ce4"
+  },
+  "src/components/Spend.tsx": {
+   "bytes": 24289,
+   "sha256": "c52add3ae747731c6b3015bc4f84924cd30e35466c14db1b7cc42623790ed40b"
   },
   "src/components/TicketStatus.tsx": {
    "bytes": 2861,
@@ -2887,16 +2943,16 @@
    "sha256": "dd928c7661d8e0ae9da2366f4449aed59826e24b19ca73a6b43af93c1a9a78fd"
   },
   "src/components/info-card.css": {
-   "bytes": 2031,
-   "sha256": "288a7e0e1c98dbd840f2afd78b15cfa2842d88d5d4c0e8070a50932eb265c010"
+   "bytes": 2532,
+   "sha256": "02604fb8515875d4bc821a56da2897636be5f3b31579671a74bdb33fa5ef72a6"
   },
   "src/components/tickedAbilities.ts": {
-   "bytes": 1038,
-   "sha256": "f51a24e61ca559749af974f1aa0938e4f0bb77c41747675f4809bf46239133e0"
+   "bytes": 1129,
+   "sha256": "b0d17ec7667dbdc2922c09e707ff435436c59a43a11fbf2f86834404c95746e5"
   },
   "src/components/useHoverCard.ts": {
-   "bytes": 2171,
-   "sha256": "6f2ced730d102b90c5d77745e661e9b72a695257da0f5a38fa1b050c22cef0d2"
+   "bytes": 2267,
+   "sha256": "bf69fb482a8213a0329218501e3da2587d3345c4f850d541e46d0229742dd332"
   },
   "src/data.ts": {
    "bytes": 556,
@@ -2911,64 +2967,112 @@
    "sha256": "46c317f5f7b064ca55f57571133010b81c70255d3fcedd05471535ca4af41924"
   },
   "src/pages/BossPage.tsx": {
-   "bytes": 9072,
-   "sha256": "1202134b5235ac92ab318ff36d516c3c50ac8b707a18afa5f72ade0cf4489f44"
+   "bytes": 10183,
+   "sha256": "cc6020193603f572daa93b89394f669d87b1cd843b8c402f17f62a9318e54bc2"
   },
   "src/pages/FightPage.tsx": {
-   "bytes": 5588,
-   "sha256": "43b128900c71ac5c0878cc6f22842a8d948f54ee33b2e62e3696a93081dd7e0a"
+   "bytes": 5621,
+   "sha256": "032062c53c48069ee0ba3f5405798f0eca0e9aeb297b336f5dc41325b8a862a7"
   },
   "src/pages/Home.tsx": {
    "bytes": 4669,
    "sha256": "bbb9a8e9e5e2f8915486c1eb8b171f5772db21c9bfc41db1e7714ae85c4a8fa6"
   },
+  "src/pages/ReferencePage.tsx": {
+   "bytes": 1475,
+   "sha256": "f13a3a8565c6ba1f774788a240d1f7ae56ad7e1322538f0a8681232a273e91ee"
+  },
   "src/pages/ReportPage.tsx": {
-   "bytes": 5306,
-   "sha256": "d6750fb72375be669a90c25cd9e5a1682af74c3e112d4443930a7a8e2fe08cfa"
+   "bytes": 6266,
+   "sha256": "a43c6fad98dfb34e2b223068e985c2ea03459976a2dc87da9a3b22f46732d353"
+  },
+  "src/pages/reference.css": {
+   "bytes": 9541,
+   "sha256": "462befb13a3d387d56de4c7d72dfac5f081e87df264b7c63b36b13916ece796e"
+  },
+  "src/reference/Bosses.tsx": {
+   "bytes": 9909,
+   "sha256": "58d05818436f1731d5e191055343cc29f4241ffa1d292259bf920472d3186b5c"
+  },
+  "src/reference/Classes.tsx": {
+   "bytes": 11285,
+   "sha256": "b7686aea826208f9de87579fe191bc318cfef82c1e7b5877a95f0fc47e547977"
+  },
+  "src/reference/Entries.tsx": {
+   "bytes": 3644,
+   "sha256": "c7e9827dfffa495d8446ead34ce99db33b22d90cc56e4f37a1b480121babec1e"
+  },
+  "src/reference/ItemIcon.tsx": {
+   "bytes": 2791,
+   "sha256": "41956ec09d5e7a5118705afa8ad93fa705213d5f67acd66322dd510660ee18ed"
+  },
+  "src/reference/abilityIcons.ts": {
+   "bytes": 2475,
+   "sha256": "06594153b62ee1759403bc7ca070b45b42bc8fb232c4f8e69cc0a5ac43d4a7ab"
+  },
+  "src/reference/items.ts": {
+   "bytes": 7003,
+   "sha256": "0c16bdbab5a104cd8e57b2e22021e0368385d01cba1c4dfc5997ee797e94708c"
+  },
+  "src/reference/model.ts": {
+   "bytes": 2969,
+   "sha256": "b2add83d6284c00777befec92a7b132a1e5e916a326b0f6462e891afd2d7a09b"
+  },
+  "src/reference/shared.ts": {
+   "bytes": 9946,
+   "sha256": "cf62b311f2c037401b37cae1831baa7a372947ee0a4b98b5556a79d6bb412fa8"
+  },
+  "src/reference/ui.tsx": {
+   "bytes": 5400,
+   "sha256": "b42e7d3bb2c89bb80b685ac47235dd5b1eea15e07c4623f5a866b0ad4e77390f"
+  },
+  "src/replay/cooldownArt.ts": {
+   "bytes": 4366,
+   "sha256": "2e3e3c475fffa4fb945be473f51d59e18dc763b5ed5484d4b13ff284045d4bce"
   },
   "src/replay/cues.ts": {
    "bytes": 3121,
    "sha256": "3aa247f532eb258872ad78333532abe65876c2933b91382d59f209649c80a8f6"
   },
   "src/replay/effects.ts": {
-   "bytes": 67392,
-   "sha256": "7186f0ac63e0e7aaf3a105c361e762c6602c4668bf828c4097b771323e8a1b92"
+   "bytes": 67466,
+   "sha256": "3bcfae3f0d14c19b824ff520ea274d2f61e2529829d3496795aef42dac8c81a1"
   },
   "src/replay/follow.ts": {
    "bytes": 4196,
    "sha256": "66531cdbd6dabff824c40eb71eaf4cf3f39e4e6c45e5af6cc70027dffe626783"
   },
   "src/replay/markers.ts": {
-   "bytes": 4010,
-   "sha256": "c4b44226dcbce4cf11aed67b729fa140bf2ae5ae70a0a51a5549bc4bef4bcba9"
+   "bytes": 4318,
+   "sha256": "b753f708c395b1033fef32957b6e6a4b76f486d0c34390085c6b1b69acc336f1"
   },
   "src/replay/raidMarkers.ts": {
    "bytes": 3760,
    "sha256": "52f89edeeafd4a450ee13caae082c8c68f185b83fcd80eed9f1af00e728d7ad1"
   },
   "src/replay/rooms.ts": {
-   "bytes": 18803,
-   "sha256": "76fe8764712bc49f06c1f387131f6f4307ce5639fad5d7542d864da7826b0d16"
+   "bytes": 19014,
+   "sha256": "b9637c3d90636ea8717546894e53b603d413863fcfc73dd54275ae79cfb585c4"
   },
   "src/replay/scene.ts": {
-   "bytes": 40002,
-   "sha256": "2a1014793069608daaa92bdc8fb0a87c3f18e921e5f536670ca83beb0049a232"
+   "bytes": 45205,
+   "sha256": "818f90437d944896e268c70f8569105c5bf77a75b884ab563c107d3b2851e003"
   },
   "src/replay/theme.css": {
-   "bytes": 14554,
-   "sha256": "5f43931123be29ca32cade8e8183a11807e2e495a64baf788ff6b02e45320e1f"
+   "bytes": 15810,
+   "sha256": "7180a469e9a15a85c4b2c98d0fc923b386d46cc985532ae8ac1c9b752eb16e9f"
   },
   "src/replay/wowf.ts": {
-   "bytes": 26968,
-   "sha256": "fcccd66e27130343277f5a879a7af8e5e6268186657ca794939a72c342081d1b"
+   "bytes": 27567,
+   "sha256": "89368f3f7b78fd2b9c9fb5ed0b3ab2e21fae9c9be0bb315a57a4d542fd7f6761"
   },
   "src/seasonal/Overlay.tsx": {
-   "bytes": 5882,
-   "sha256": "4286c71674831818d58f7b2a77f5a058982b35e93b34da518d52681dd191b7e4"
+   "bytes": 6759,
+   "sha256": "c944ebf37c828e9e9c65380a542a6b4c71cf183705ce3d2c62e9347038cf02c5"
   },
   "src/seasonal/accents.css": {
-   "bytes": 3694,
-   "sha256": "6532611a58fcf9db57f9517f4da114e35cd0f9b3ac80946058ab866a61f36ca9"
+   "bytes": 4220,
+   "sha256": "bde531e04ef5c810050ed2bdd750e819f9fda7f3580f34385b857d3be6a786ee"
   },
   "src/seasonal/autumn.tsx": {
    "bytes": 8944,
@@ -2979,16 +3083,16 @@
    "sha256": "b9abb733800e02454bbfd6abfc3e1ced93a61a7dfdf5cd16d1799953aa5759da"
   },
   "src/seasonal/christmas.tsx": {
-   "bytes": 4298,
-   "sha256": "e884d69cc44bf28fb18b35395d38202ee4a4591e21ec8d17e122f54d5ac8ed99"
+   "bytes": 6137,
+   "sha256": "1aa5a52d498589eaadd26b46bd4d82c0baee2a7128dc2f60d30c50fd540ac34c"
   },
   "src/seasonal/looks.ts": {
    "bytes": 866,
    "sha256": "0aec69482be38cbd031f23f59efc171f09c9fe12a080c26e4647d0a976360b57"
   },
   "src/seasonal/parts.tsx": {
-   "bytes": 7823,
-   "sha256": "09097295278271572c95959ddb736599125498d930e8d19181b73b6c8df7d4be"
+   "bytes": 8019,
+   "sha256": "72d51ff8414396a3af3f27479f9ea1d3c4f374c19d334d82b6b4eaccb162e7d2"
   },
   "src/seasonal/spring.tsx": {
    "bytes": 12150,
@@ -3007,28 +3111,32 @@
    "sha256": "a2bf72cc747e982c2304cdd51e963638946fa6709977fa3b701faeb7128b86ad"
   },
   "src/styles.css": {
-   "bytes": 22765,
-   "sha256": "ba12ae83ac1e6db6016b8138e191668c6d9fe3e2b276c391e82ff1c2c72429cb"
+   "bytes": 28717,
+   "sha256": "dd3578dcf1e8cfa545940cf3a9a47f16af44bc3a9531e10fb41c414f8ef961b4"
   },
   "src/types.ts": {
-   "bytes": 2922,
-   "sha256": "078156c9f7d9676a1c78c9cddc2fcadda3360f1c8af2cb49047aae501f7e90da"
+   "bytes": 3343,
+   "sha256": "9f01752c2dc4a877a669e45e3cb0528b7e0b6cf4fdf54cf43804a48711cc8433"
   },
   "src/wcl/api.ts": {
-   "bytes": 23163,
-   "sha256": "eb7c86afe478b4ce549431a39d5b3975ae68d52d3c1a8dee0e769e7a4d42ea0b"
+   "bytes": 30081,
+   "sha256": "81e24c6d43de490a125a19bee9fd2544b9f3ebbad0fbcbb523f14dcf5abcc8f5"
   },
   "src/wcl/auth.ts": {
    "bytes": 4701,
    "sha256": "8bf411519cbf99ddba9f656631411c458813fabd835c4730a7bdf72b0c2b1c9b"
   },
   "src/wcl/marks.ts": {
-   "bytes": 2424,
-   "sha256": "ae08d23a7c43c966fef810550fd4b01279096b3cdb195514b236ee87d1410eea"
+   "bytes": 2480,
+   "sha256": "ae95abca55082f724d33b5a9a22df42896b890fcea888bde4b90eeaf7b22fed8"
+  },
+  "src/wcl/prices.ts": {
+   "bytes": 8027,
+   "sha256": "3215564c9ae410aa1ae61e1aba44f92b799c7317b8a0d9d41a130e2a1e1b51c4"
   },
   "src/wcl/queries.ts": {
-   "bytes": 1909,
-   "sha256": "5d3d94c1bc93d09ae203ebd22bf183023a8f8ea5f24e111ae89315cdb9acec6f"
+   "bytes": 3280,
+   "sha256": "829b52bd9f61fbee8bc42e68394c9b926b71d3391b8329ca4854cb63ec2dfc0b"
   },
   "src/wcl/wowhead.ts": {
    "bytes": 6575,
@@ -3050,6 +3158,18 @@
    "bytes": 207208,
    "sha256": "0497ffda3809b801ef4d8be770ccffe20ccc58bdba0c7cdfb45720dd81f141d8"
   },
+  "test/logs/ZY1vBVjgG3AhNX4z-42.json.gz": {
+   "bytes": 172614,
+   "sha256": "97cfaba3f24ca1b5cd61f57391e36fd09bd45ce6aeebe8fa97d0eebe3bee77fc"
+  },
+  "test/logs/aR7ncD4gzVYhrktF-53.json.gz": {
+   "bytes": 393226,
+   "sha256": "c3e788d57e49800c10f273ce77e51bdfbc4fddf0b11f0386393245a1978b7f03"
+  },
+  "test/logs/dbYNPnWk1XTfCzcJ-9.json.gz": {
+   "bytes": 234809,
+   "sha256": "64ef4c96beba19d99bd81a5af0b1fc06796b2ad188eed685f32419762e4d9a44"
+  },
   "test/logs/mW4YDFdZvRC9jKhP-34.json.gz": {
    "bytes": 118715,
    "sha256": "3f26155eae52f6e575357d857846a6f3fcca5a98fd3f9777b210b48595b71504"
@@ -3062,17 +3182,53 @@
    "bytes": 76156,
    "sha256": "88d2f99f2e01f5e16606780d3c7c16481bdaab3058c2ce2ef0cd6652428d876a"
   },
+  "test/logs/r6Pnyjqw2C3QMkdR-53.json.gz": {
+   "bytes": 347294,
+   "sha256": "7396ddfbce04f3ca68d5896c5005dc7f7b8be819690d4c3a7c011a3511c520a1"
+  },
+  "test/logs/tZ8adrBw9DL6cmgK-51.json.gz": {
+   "bytes": 410156,
+   "sha256": "800341765465c743dc3406ed46e56ad50fbf70380361d065804af20bdb7608b2"
+  },
+  "test/logs/wZJmDGvcjp8VHPWk-20.json.gz": {
+   "bytes": 214019,
+   "sha256": "3765186ecc41a50b91d4d6a3f7a6511df87d47d5249c3356aadc0922e7981eb0"
+  },
+  "test/logs/wZJmDGvcjp8VHPWk-45.json.gz": {
+   "bytes": 218546,
+   "sha256": "03c9137b02d135c89986c17d3e94fd837c9b16c22d2a15af3d1a298e62a95118"
+  },
+  "test/logs/wZJmDGvcjp8VHPWk-47.json.gz": {
+   "bytes": 157873,
+   "sha256": "9b4a7669a6896a656076dee0f5b078186bcdb66f270adacf1adf0d3a3e82c4ce"
+  },
+  "test/logs/wZJmDGvcjp8VHPWk-50.json.gz": {
+   "bytes": 325418,
+   "sha256": "30aea7b6be50d25aabbbe996498042afd0aa0f4e8cdec85cbada037dc32edf7b"
+  },
+  "test/logs/wZJmDGvcjp8VHPWk-55.json.gz": {
+   "bytes": 321136,
+   "sha256": "401414664d1b2a96dba8a1025df506115c15eaf20739cd7a2f01109e78983977"
+  },
+  "test/prices.test.mjs": {
+   "bytes": 6987,
+   "sha256": "c4ac9e817e1eee258422d18cd2730b8c8a7e50182fda32e35c0442d1b848444c"
+  },
   "test/pull-list.test.mjs": {
    "bytes": 1150,
    "sha256": "9b76831227f797127cc94b9c240cc4f6dd8de970d4c1104491d98e7109efda1b"
   },
   "test/raid-buffs.test.mjs": {
-   "bytes": 3419,
-   "sha256": "f0884fbff8f3e451aa8d24bff5b02862e4b7d52cb8ac46ef425ed01808a8603e"
+   "bytes": 3292,
+   "sha256": "ffc1ba25a15b53565db8d44889e68ecbbbe5d9441b80a715ce864c3789a34465"
   },
   "test/raid-markers.test.mjs": {
    "bytes": 1774,
    "sha256": "ee29234f5388b8e9670dce86e823b5df83c1e3c952287c7204fdb618d55d41ce"
+  },
+  "test/reference.test.mjs": {
+   "bytes": 3258,
+   "sha256": "c4f8a831c0439c07179801d3f71c06b912293992cdce5c3cd2c21915fc070bcf"
   },
   "test/ring-check.js": {
    "bytes": 1573,
@@ -3083,16 +3239,16 @@
    "sha256": "fe3f77689d831f3365e8ac7d6bd122427e9caf29b52fa349d11d7fa251ff0a2c"
   },
   "test/saved-logs.test.mjs": {
-   "bytes": 12222,
-   "sha256": "47ac2c5d27ae0861233f7319ec4b56699c0c1d22a28254216619d345fdb1ac50"
+   "bytes": 29732,
+   "sha256": "b1c4fcf2583afd874f459e377155d7023b7008e52adddb4fc3ddd79ffa975632"
   },
   "test/seasonal.test.mjs": {
    "bytes": 2827,
    "sha256": "c996953923c52349cdeec20c1a51c6a2bc91b003ee7e55c3905fdf133037b0a5"
   },
   "test/worker.test.mjs": {
-   "bytes": 8005,
-   "sha256": "efd0e88595d5e26a72d0ba47114ff639b6d09a41c977ecadd5aa7f2bb415c21b"
+   "bytes": 10103,
+   "sha256": "487f3cc9bbd93c4b55270fe31fb46a5460f365e5b5e8da8332c06fa5de262151"
   },
   "tsconfig.json": {
    "bytes": 368,
@@ -3123,8 +3279,8 @@
    "sha256": "f084c61b2ffd8aad396ae7bfa9e0871af1ce1fc2fa147e2bfbc6f972a1be276c"
   },
   "worker/index.ts": {
-   "bytes": 8695,
-   "sha256": "bb3fe32ab39d56fb42f22f4363e5af0d076e841e9ab68ed3779a424dec6eab36"
+   "bytes": 8986,
+   "sha256": "2030e7da2c8c8d673f7a6d7e707df57e07b696d6b1e5b534692ddaefae9887d2"
   },
   "worker/runs.ts": {
    "bytes": 10992,
@@ -3143,20 +3299,20 @@
    "sha256": "9f49ee8adba4face818315ddc1a37c044aa150bdcea2bd05356c9a6ef1975456"
   },
   "worker/wcl.ts": {
-   "bytes": 5338,
-   "sha256": "b80085355b9738214df97af66c2745bdd7b97efea7829c0b548af8c50819376f"
+   "bytes": 5851,
+   "sha256": "e3adfd6d32b456ce7596efc4e84b49277c597fca028b21f1b7297c8cbed3bfc5"
   },
   "wrangler.jsonc": {
    "bytes": 1413,
    "sha256": "b25a24bfe88e4f4ef74747aa67c127a53398ee67f45e7c891a66956c62dbf42f"
   }
  },
- "last_changed_utc": "2026-12-26T15:12:46Z",
+ "last_changed_utc": "2026-12-28T19:24:38Z",
  "source": "https://github.com/aronbodogai/AnalyzeForever",
- "total_bytes": 25595785,
+ "total_bytes": 28828555,
  "upstream_commit": {
-  "date": "2026-12-25T21:07:15Z",
-  "message": "Merge pull request #22 from aronbodogai/fail-callouts",
-  "sha": "e91e9e0eacb9185000a4dff31d46e152d90bb76f"
+  "date": "2026-12-28T18:04:19Z",
+  "message": "Merge pull request #38 from aronbodogai/feature/analysis-reference",
+  "sha": "1e3c854ada03c4fbc2d5655aa94eb78dcaeeceb6"
  }
 }

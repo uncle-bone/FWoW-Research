@@ -21,6 +21,7 @@ local _, ns = ...
 local ipairs, format, tremove, GetTime = ipairs, string.format, table.remove, GetTime
 local max, abs = math.max, math.abs
 local CreateFrame, UIParent, C_Item, C_CurrencyInfo = CreateFrame, UIParent, C_Item, C_CurrencyInfo
+local CreateColor = CreateColor
 local GameTooltip, IsModifiedClick, GRAY_FONT_COLOR = GameTooltip, IsModifiedClick, GRAY_FONT_COLOR
 local UnitXP, UnitXPMax = UnitXP, UnitXPMax
 
@@ -55,6 +56,7 @@ local module = ns.modules.Loot:NewPart({
     hideInChat = false,
     logOutline = "global", -- ns.Fonts.GLOBAL: Text Style's, else the chat font's own
     logSmooth = "global", -- Slug text on top of the outline: ns.Fonts.GLOBAL, "on", or "off"
+    logShade = true, -- a dark band behind each line, fading out to its far side
     -- Seen through, like a chat window: no border and no background, unlike the 80% other styled
     -- boxes start at, since the log sits over the world.
     border = false,
@@ -70,6 +72,7 @@ local module = ns.modules.Loot:NewPart({
 })
 module.quickToggle = "loot"
 module.added = "1.10.0"
+ns.Store.Keep(54, "Loot", { logShade = false }) -- how it was up to 1.10.0
 
 local QUALITIES = {
     { 0, L.LOOTLOG_QUALITY_POOR },
@@ -122,6 +125,8 @@ module:AddOptions(ns.Options({
         section = L.LOOTLOG_SECTION_LINES, added = "2.0.0",
         choices = { { "off", L.LOOTLOG_VALUE_OFF }, { "vendor", L.LOOTLOG_VALUE_VENDOR },
             { "auction", L.LOOTLOG_VALUE_AUCTION } } },
+    { key = "logShade", name = L.LOOTLOG_SHADE, description = L.LOOTLOG_SHADE_DESC,
+        section = L.LOOTLOG_SECTION_LINES, added = "2.0.0" },
     ns.Fonts.TextOptions("log", { section = L.LOOTLOG_SECTION_LINES, added = "2.0.0" }),
     ns.Sounds.Option("sound", { description = L.LOOTLOG_SOUND_DESC,
         section = L.LOOTLOG_SECTION_LINES, added = "2.0.0" }),
@@ -152,6 +157,7 @@ module:AddOptions(ns.Options({
 local LINE_HEIGHT, ICON = 16, 14
 local PAD = 6 -- inside the box, so a border doesn't touch the lines
 local FADE = 2 -- seconds a line takes to fade out
+local SHADE = 0.6 -- how dark the band behind a line is under its icon
 local MERGE = 10 -- seconds: the same loot again within this adds to its line instead
 local COIN_ICON = "Interface\\Icons\\INV_Misc_Coin_01"
 -- The icons of a reputation line and an experience line, which have none of their own.
@@ -370,10 +376,14 @@ local function onMouseUp(line, button)
     end
 end
 
--- What a line is drawn with: its icon and its text. A real line's, and a sample's on the
--- module's page.
+-- What a line is drawn with: the band behind it, its icon, and its text. A real line's, and a
+-- sample's on the module's page.
 local function dressLine(line)
     line:SetSize(1, LINE_HEIGHT) -- as wide as its box, once it's put in one (anchor)
+    line.shade = line:CreateTexture(nil, "BACKGROUND")
+    line.shade:SetPoint("TOPLEFT", -PAD, 0)
+    line.shade:SetPoint("BOTTOMRIGHT", PAD, 0)
+    line.shade:SetColorTexture(1, 1, 1, 1) -- colored by its gradient
     line.icon = line:CreateTexture(nil, "ARTWORK")
     line.icon:SetSize(ICON, ICON)
     line.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93) -- the icon's own edge trimmed, as the bags do
@@ -391,13 +401,19 @@ local function styleLine(line)
 end
 
 -- The icon and text on the side Alignment says: the icon first on the left, last on the right,
--- and the value at the other side, the text stopping short of it.
+-- and the value at the other side, the text stopping short of it. The band is darkest at the icon.
 local function alignLine(line)
     local right = module.db.align == "right"
+    -- Probe: SetGradient with colors is Mainline's; without it there's no band.
+    line.shade:SetShown(module.db.logShade and CreateColor ~= nil and line.shade.SetGradient ~= nil)
     if line.right == right then
         return
     end
     line.right = right
+    if CreateColor and line.shade.SetGradient then
+        line.shade:SetGradient("HORIZONTAL", CreateColor(0, 0, 0, right and 0 or SHADE),
+            CreateColor(0, 0, 0, right and SHADE or 0))
+    end
     local icon, text, value = line.icon, line.text, line.value
     icon:ClearAllPoints()
     text:ClearAllPoints()

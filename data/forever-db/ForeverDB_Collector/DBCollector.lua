@@ -57,7 +57,7 @@ local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
 local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold",
-  "drun", "kxp", "gift", "lootw", "lootq", "corpse" }
+  "drun", "kxp", "gift", "lootw", "lootq", "corpse", "lpick" }
 -- lootq[key][item] = { n, c }: a quest's item only drops for somebody who is on the quest and still needs it, so its rate is
 -- counted apart: n of your own kills while it was needed (empty corpses too), c that had it (2026-12-26; loot keeps counting
 -- everything as before)

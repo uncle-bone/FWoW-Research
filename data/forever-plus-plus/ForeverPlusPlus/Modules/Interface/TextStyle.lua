@@ -20,7 +20,7 @@ local module = ns.NewModule("TextStyle", L.TEXTSTYLE_DESC, {
     chatStyle = "addon", -- Chat Messages' Global: "addon" (Forever++ Style) or "game" (Game Style)
 })
 module.title = L.TEXTSTYLE_TITLE
-module.group = "interface"
+module.group = "system" -- it styles only what Forever++ writes, not the game
 module.added = "2.0.0"
 
 module.options = {

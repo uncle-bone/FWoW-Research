@@ -67,6 +67,11 @@
 .callout { display:grid; gap:1px; margin-top:6px; padding:6px 9px; color:var(--secondary); background:#25181bea; border:1px solid #543238; border-left:3px solid var(--wipe); border-radius:4px; }
 .callout strong { color:var(--text); font-size:14px; line-height:1.3; }
 .callout b { color:var(--wipe); font-variant-numeric:tabular-nums; }
+.callout.missed { background:#26200fea; border-color:#5a4a22; border-left-color:#e4b66b; }
+.callout.missed em { color:#e4b66b; font-size:11px; font-style:normal; font-weight:600; }
+.callout.missed b { color:#e4b66b; }
+.callout-options { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:0; padding:0; border:0; }
+.callout-options legend { float:left; padding:0; color:var(--secondary); }
 @keyframes callout-roll { from { grid-template-rows:0fr; } }
 @media (prefers-reduced-motion:reduce) { .stage-callouts li { animation:none; } }
 .replay-maps.comparing .stage-callouts { width:min(214px,60%); }
@@ -97,6 +102,7 @@
   border-top:1px solid var(--line); background:var(--panel);
 }
 .replay-transport .transport-icon { padding:3px 6px; width:34px; height:35px; font-weight:700; font-size:15px; }
+.replay-transport .transport-icon svg { display:block; width:16px; height:16px; margin:auto; fill:none; stroke:currentColor; stroke-width:1.8; }
 .replay-scrub { position:relative; z-index:0; flex:1; display:flex; min-width:48px; align-items:center; }
 .replay-track { position:absolute; left:0; right:0; height:7px; background:#282d37; z-index:-1; }
 .replay-progress { height:100%; background:#686f80; }
@@ -126,6 +132,13 @@
 .replay-damage-sources meter { width:100%; height:12px; }
 .replay-damage-sources li > :last-child { text-align:right; font-variant-numeric:tabular-nums; }
 .replay-help { margin:9px 0 0; display:flex; gap:4px 16px; flex-wrap:wrap; justify-content:space-between; }
+
+/* Full screen: the map and side panel take everything above the playback controls. Closing the panel gives the map its width. */
+.replay-layout:fullscreen { grid-template-columns:minmax(0,1fr) 290px; grid-template-rows:minmax(0,1fr) auto; grid-template-areas:'maps sidebar' 'transport transport'; border:0; border-radius:0; }
+.replay-layout:fullscreen.side-closed { grid-template-columns:minmax(0,1fr); grid-template-areas:'maps' 'transport'; }
+.replay-layout:fullscreen .replay-stage { height:auto; min-height:0; }
+.replay-layout:fullscreen .replay-sidebar { max-height:none; border-top:0; border-left:1px solid var(--line); }
+.replay-layout:fullscreen.side-closed .replay-sidebar { display:none; }
 
 @media (max-width: 1030px) {
   .replay-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:'maps' 'transport' 'sidebar'; }

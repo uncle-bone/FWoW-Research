@@ -16,7 +16,7 @@ local _G, type, pairs, ipairs, pcall = _G, type, pairs, ipairs, pcall
 local LevelingBiS = {}
 ns.LevelingBiS = LevelingBiS
 
-local KEY = "levelingBiS" -- its part in the Compatible Addons module (ns.OtherAddons)
+local KEY = "levelingBiS" -- its part in the Use Installed Addons module (ns.OtherAddons)
 local GLOBAL = "ForeverLevelingBiS_API" -- by name, since wowlua-ls knows no other addon's globals
 
 -- Its stat keys (API.md, Stat keys) and ours (Lib/ItemStats.lua). Both are per point of a stat,
@@ -155,7 +155,7 @@ local function changed()
 end
 
 ---Its weights for the player's main spec, level, and weapon setup, as it judges gear (API v2), in
----our stat keys: a new table each time. Nil while Compatible Addons' Forever Leveling BiS is off,
+---our stat keys: a new table each time. Nil while Use Installed Addons' Forever Leveling BiS is off,
 ---the addon isn't there, or it can't answer yet (before its login, or a class it doesn't know).
 ---@return table? weights our stat key -> weight
 function LevelingBiS.Weights()
@@ -176,7 +176,7 @@ end
 
 ---Calls `fn()` when the weights `Weights` gives may be different now: the addon's changed, as
 ---far as they go. Never taken away: a listener that belongs to a module checks that it's on.
----Compatible Addons' part turned on or off is `ns.OtherAddons.OnChanged`'s, as for any addon.
+---Use Installed Addons' part turned on or off is `ns.OtherAddons.OnChanged`'s, as for any addon.
 ---@param fn fun()
 function LevelingBiS.OnChanged(fn)
     listeners[#listeners + 1] = fn

@@ -100,7 +100,7 @@ window.FT_I18N = {
     raid_items: 'itens', raid_trash: 'Monstros da raide', raid_src: 'Loot no Wowhead', ilvl: 'Nível', raid_none_t: 'Sem itens de raide', raid_none_p: 'Nenhum item das raides listado no Wowhead serve para esta spec por enquanto.',
     alts: 'alternativas', alt1: 'alternativa',
     rk_bis: 'BiS', rk_great: 'Ótimo', rk_good: 'Bom', rk_option: 'Opção',
-    craft: 'Profissão', drop: 'Drop', quest: 'Missão', rep: 'Reputação', vendor: 'Vendedor',
+    craft: 'Profissão', drop: 'Drop', quest: 'Missão', rep: 'Reputação', src_pvp: 'PvP (honra ou patente)', src_world: 'Drop aleatório pelo mundo', vendor: 'Vendedor',
     guide_src: 'Lista de BiS completa no Wowhead',
     tier_src: 'Tier list no Wowhead',
     slots: {
@@ -234,7 +234,7 @@ window.FT_I18N = {
     raid_items: 'items', raid_trash: 'Raid trash', raid_src: 'Loot on Wowhead', ilvl: 'iLvl', raid_none_t: 'No raid items', raid_none_p: 'No raid drop listed on Wowhead suits this spec yet.',
     alts: 'alternatives', alt1: 'alternative',
     rk_bis: 'BiS', rk_great: 'Great', rk_good: 'Good', rk_option: 'Option',
-    craft: 'Profession', drop: 'Drop', quest: 'Quest', rep: 'Reputation', vendor: 'Vendor',
+    craft: 'Profession', drop: 'Drop', quest: 'Quest', rep: 'Reputation', src_pvp: 'PvP (honor or rank)', src_world: 'World drop', vendor: 'Vendor',
     guide_src: 'Full BiS list on Wowhead',
     tier_src: 'Tier list on Wowhead',
     slots: {

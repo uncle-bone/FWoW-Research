@@ -71,6 +71,7 @@ local CLOSING = 0.5
 local hidden -- each piece made see-through, and the alpha to give it back, while the window is hidden
 local sweeper -- our frame whose OnUpdate keeps the pieces see-through, made the first time
 local timer = ns.Frames.Timer(module)
+local bindTimer = ns.Frames.Timer(module)
 
 local function log(text, ...)
     if module.db.fastLootLog then
@@ -246,9 +247,16 @@ local function onHidden()
 end
 
 -- Something the player has to see to: a bind on pickup item to confirm, or bags too full to take
--- the rest.
+-- the rest. The popup is looked for a frame later, since an addon (Item Popups' Auto Confirm
+-- Looting) may answer it in the same event, and then there's nothing to see to.
+local function showBind()
+    if StaticPopup_Visible("LOOT_BIND") then
+        show("LOOT_BIND_CONFIRM")
+    end
+end
+
 local function onBind()
-    show("LOOT_BIND_CONFIRM")
+    bindTimer:Start(0, showBind)
 end
 
 local function onError(_, _, message)

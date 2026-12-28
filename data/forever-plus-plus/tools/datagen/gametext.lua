@@ -87,7 +87,8 @@ function M.Build(t, build, script, root)
         local strings = {}
         for _, row in ipairs(CSV.Records(t[code .. ".GlobalStrings"], "GlobalStrings", { "BaseTag", "TagText_lang" })) do
             if wanted[row.BaseTag] then
-                strings[row.BaseTag] = row.TagText_lang
+                -- The table keeps a quote escaped (\"%s\"); the client's global has the quote alone.
+                strings[row.BaseTag] = (row.TagText_lang:gsub('\\"', '"'))
             end
         end
         for name, column in pairs(NAMED) do

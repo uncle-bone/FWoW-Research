@@ -47,7 +47,8 @@ function Chat.FramesFor(group)
     for _, frame in ipairs(Chat.Frames()) do
         local groups = frame.messageTypeList
         if type(groups) == "table" then
-            for _, each in ipairs(groups) do
+            -- Not ipairs: a kind the player unticks leaves a hole (ChatFrameMixin:RemoveMessageGroup).
+            for _, each in pairs(groups) do
                 if each == group then
                     frames[#frames + 1] = frame
                     break
@@ -972,6 +973,20 @@ function Chat.Selected()
     return dock and dock.selected or _G.ChatFrame1
 end
 
+-- Blizzard's own divider (its menus' and tooltips'): a thin line through the middle of clear art.
+Chat.DIVIDER_ART = "Interface\\Common\\UI-TooltipDivider-Transparent"
+-- In text, its height is written out, since a height of 0 makes the width a multiple of the text's.
+local DIVIDER = "|T" .. Chat.DIVIDER_ART .. ":10:60|t"
+
+---A line of text that parts what's above it from what's below, for a chat window: small words with
+---a short thin line on each side. The lines can't follow the window's width, and wrap when they
+---don't fit it; a frame of ours draws DIVIDER_ART as textures instead (Whisper Window's days).
+---@param words string
+---@return string
+function Chat.Divider(words)
+    return DIVIDER .. " " .. words .. " " .. DIVIDER
+end
+
 ---A small button in the art of Blizzard's chat menu and channel buttons, with an icon on it, for
 ---the column (Chat.AddButton). It sits in the frame that holds them, so it fades with them.
 ---@param texture string the icon's texture path
@@ -1207,7 +1222,7 @@ local function addFolded(_, root)
             local button = entry.button
             local label = entry.label or entry.key
             if badges[entry.key] then
-                label = format("%s |cffffd200(%d)|r", label, badges[entry.key])
+                label = label .. " " .. ns.Colors.Gold(format("(%d)", badges[entry.key]))
             end
             root:CreateButton(label, function()
                 button:Click()
@@ -1276,7 +1291,7 @@ end
 
 ---Calls `fn` after every layout of the column: a button was added, taken away, folded into the
 ---menu, or brought back, each at the alpha the column gives it. For a module that sets the
----buttons' alpha itself (Hide Chat Buttons), to set it again. A callback can't be taken away, so
+---buttons' alpha itself (Fade Chat Buttons), to set it again. A callback can't be taken away, so
 ---`fn` checks whether its module is on. Add it once, as the file loads.
 ---@param fn function
 function Chat.OnLayout(fn)

@@ -24,6 +24,8 @@ local ROW_HEIGHT = 38
 local REPLY_MIN, REPLY_MAX = 24, 66 -- the reply box's height: one line, growing to four
 local STRIP = 28 -- the strip under the list and the conversation, for New Whisper and the reply box
 local ICON = "Interface\\ChatFrame\\UI-ChatWhisperIcon"
+local BNET_ICON = "Interface\\FriendsFrame\\Battlenet-Portrait"
+local ROW_ICON, HEAD_ICON = 24, 30 -- Class Icons: in the list, and beside the name on the right
 
 -- The window, and the Settings page's sample of it, are each a frame of ours built by newWindow,
 -- holding their own state: `selected` (the conversation open on the right) and `list` (the
@@ -64,8 +66,6 @@ local function lineColor(conversation, kind)
     return chatColor(kind == "in" and "WHISPER" or "WHISPER_INFORM")
 end
 
-local GRAY = "|cff808080"
-
 -- A conversation's name in its class color, when its class is known.
 local function coloredName(conversation)
     local color = conversation.class and Colors.ClassToken(conversation.class)
@@ -73,6 +73,23 @@ local function coloredName(conversation)
         return Colors.Text(color, conversation.display)
     end
     return conversation.display
+end
+
+-- Shows a conversation's face: Blizzard's class icon, Battle.net's for a friend there, and the
+-- whisper icon, dimmed, for a player whose class isn't known yet.
+local function setIcon(icon, conversation)
+    local class = conversation.class
+    local atlas = class and GetClassAtlas and GetClassAtlas(class)
+    icon:SetAlpha(1)
+    icon:SetTexCoord(0, 1, 0, 1)
+    if atlas and Frames.HasAtlas(atlas) then
+        icon:SetAtlas(atlas)
+    elseif conversation.bnet then
+        icon:SetTexture(BNET_ICON)
+    else
+        icon:SetTexture(ICON)
+        icon:SetAlpha(0.5)
+    end
 end
 
 -- Your name as the other side sees it: with your surname (UnitName's second value on Forever, not
@@ -115,31 +132,103 @@ local function detailsText(conversation)
     tags[#tags + 1] = d.guild and L.WHISPERWINDOW_GUILD or nil
     tags[#tags + 1] = d.online == false and L.WHISPERWINDOW_OFFLINE or nil
     if #tags > 0 then
-        parts[#parts + 1] = GRAY .. table.concat(tags, ", ") .. "|r"
+        parts[#parts + 1] = ns.Colors.Gray(table.concat(tags, ", "))
     end
     if #parts == 0 then
-        return GRAY .. L.WHISPERWINDOW_UNKNOWN .. "|r"
+        return ns.Colors.Gray(L.WHISPERWINDOW_UNKNOWN)
     end
     return table.concat(parts, "  -  ")
 end
 
 -- The messages ----------------------------------------------------------------------------------
 
+-- When a message came: the time alone today, and under a day's own divider.
 local function stamp(seconds)
-    if date("%Y-%m-%d", seconds) == date("%Y-%m-%d") then
-        return date("%H:%M", seconds)
-    end
-    return date("%m-%d %H:%M", seconds)
+    local today = module.db.dayLines or date("%Y-%m-%d", seconds) == date("%Y-%m-%d")
+    return tostring(date(today and "%H:%M" or "%m-%d %H:%M", seconds))
 end
 
 -- A message as a line in the message frame, in its color, with its time and who said it.
 local function messageLine(conversation, message)
-    local when = GRAY .. "[" .. stamp(message.time or time()) .. "]|r"
+    local when = ns.Colors.Gray("[" .. stamp(message.time or time()) .. "]")
     if message.kind == "info" then
         return format(L.WHISPERWINDOW_INFO_LINE, when, message.text)
     end
+    if module.db.nameLines then
+        return message.text -- its name and time are over it
+    end
     local who = message.kind == "in" and coloredName(conversation) or playerName()
     return format(L.WHISPERWINDOW_LINE, when, who, message.text)
+end
+
+-- The day a divider names: today, yesterday, or the date as the game writes it.
+local function dayName(seconds)
+    local day, now = date("%Y-%m-%d", seconds), time()
+    if day == date("%Y-%m-%d", now) then
+        return L.WHISPERWINDOW_TODAY
+    elseif day == date("%Y-%m-%d", now - 24 * 60 * 60) then
+        return L.WHISPERWINDOW_YESTERDAY
+    end
+    local at = date("*t", seconds)
+    if FormatShortDate then
+        return FormatShortDate(at.day, at.month, at.year)
+    end
+    return day
+end
+
+-- A day's divider is a message of the day alone, marked with DAY. Its lines are textures of ours on
+-- each side of the words, placed every time the message frame has drawn its lines: after new
+-- messages, a scroll, a resize, or another font. Lines drawn in the text itself wrapped to a second
+-- row when they came out wider than the frame.
+local DAY = "day"
+local DAY_LINE_HEIGHT, DAY_LINE_GAP, DAY_LINE_MIN = 10, 6, 8 -- px; no lines where they'd be shorter
+
+local function newDayLine(messages)
+    local line = messages.FontStringContainer:CreateTexture(nil, "ARTWORK")
+    line:SetTexture(ns.Chat.DIVIDER_ART)
+    line:SetHeight(DAY_LINE_HEIGHT)
+    return line
+end
+
+-- Whether a line of the message frame shows a day.
+local function isDay(text)
+    local extra = text.messageInfo and text.messageInfo.extraData
+    return extra ~= nil and extra[1] == DAY
+end
+
+-- Has the message frame center its days and draw their lines. The frame uses its lines again for
+-- other messages, so each is set every time.
+local function drawDayLines(messages)
+    local pairsMade = {} -- { left, right } textures, used again from the first at each drawing
+    messages:AddOnDisplayRefreshedCallback(function()
+        local used = 0
+        for _, text in ipairs(messages.visibleLines) do
+            local day = isDay(text)
+            text:SetJustifyH(day and "CENTER" or "LEFT")
+            local half = day and text:GetStringWidth() / 2 + DAY_LINE_GAP
+            if half and text:GetWidth() / 2 - half >= DAY_LINE_MIN then
+                used = used + 1
+                local lines = pairsMade[used]
+                if not lines then
+                    lines = { newDayLine(messages), newDayLine(messages) }
+                    pairsMade[used] = lines
+                end
+                local left, right = lines[1], lines[2]
+                left:ClearAllPoints()
+                left:SetPoint("LEFT", text, "LEFT")
+                left:SetPoint("RIGHT", text, "CENTER", -half, 0)
+                left:Show()
+                right:ClearAllPoints()
+                right:SetPoint("LEFT", text, "CENTER", half, 0)
+                right:SetPoint("RIGHT", text, "RIGHT")
+                right:Show()
+            end
+        end
+        for i = used + 1, #pairsMade do
+            pairsMade[i][1]:Hide()
+            pairsMade[i][2]:Hide()
+        end
+    end)
 end
 
 local function showMessages(f)
@@ -147,6 +236,8 @@ local function showMessages(f)
     local conversation = f.selected
     if not conversation then
         f.name:SetText(L.WHISPERWINDOW_NONE)
+        f.name:SetPoint("TOPLEFT", 12, -10)
+        f.icon:Hide()
         f.details:SetText("")
         f.invite:Hide()
         f.reply:Hide()
@@ -154,12 +245,27 @@ local function showMessages(f)
     end
     f.details:SetText(detailsText(conversation)) -- first: it may learn the class
     f.name:SetText(coloredName(conversation))
+    local icons = module.db.classIcons
+    f.icon:SetShown(icons)
+    if icons then
+        setIcon(f.icon, conversation)
+    end
+    f.name:SetPoint("TOPLEFT", icons and 12 + HEAD_ICON + 8 or 12, -10)
     f.edit.hint:SetText(format(L.WHISPERWINDOW_REPLY_HINT, conversation.display))
     f.edit.hint:SetShown((f.edit:GetText() or "") == "")
     f.invite:SetShown(not conversation.bnet)
     f.reply:Show()
-    for _, message in ipairs(conversation.messages) do
-        f.messages:AddMessage(messageLine(conversation, message), lineColor(conversation, message.kind))
+    for _, part in ipairs(internal.Parts(conversation.messages, module.db.dayLines, module.db.nameLines)) do
+        local message = part.message
+        if message then
+            f.messages:AddMessage(messageLine(conversation, message), lineColor(conversation, message.kind))
+        elseif part.day then
+            f.messages:AddMessage(dayName(part.day), 0.6, 0.6, 0.6, DAY)
+        else
+            local who = part.name.kind == "in" and coloredName(conversation) or playerName()
+            f.messages:AddMessage(format(L.WHISPERWINDOW_NAME_LINE, who,
+                Colors.Gray(stamp(part.name.time or time()))), lineColor(conversation, part.name.kind))
+        end
     end
     f.messages:ScrollToBottom()
 end
@@ -171,6 +277,7 @@ local refreshDetails = Frames.Coalesce(function()
     if internal.IsShown() and selected then
         window.details:SetText(detailsText(selected))
         window.name:SetText(coloredName(selected))
+        setIcon(window.icon, selected) -- the class may have come with them
     end
 end, 0.5, module)
 
@@ -330,8 +437,10 @@ local function buildRow(f, row)
     row.owner = f -- the window, or the sample, the row is in
     row.selected = Frames.RowTexture(row, "BACKGROUND", "Options_List_Active", 1, 0.82, 0, 0.15)
     row:SetHighlightTexture(Frames.RowTexture(row, "HIGHLIGHT", "Options_List_Hover", 1, 1, 1, 0.08))
+    row.icon = row:CreateTexture(nil, "ARTWORK")
+    row.icon:SetSize(ROW_ICON, ROW_ICON)
+    row.icon:SetPoint("LEFT", 7, 0)
     row.name = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    row.name:SetPoint("TOPLEFT", 8, -6)
     row.name:SetJustifyH("LEFT")
     row.name:SetWordWrap(false)
     row.remove = newRemoveButton(row)
@@ -340,9 +449,12 @@ local function buildRow(f, row)
     row.name:SetPoint("RIGHT", row.info, "LEFT", -4, 0)
     row:SetScript("OnEnter", updateHover)
     row:SetScript("OnLeave", updateHover)
+    -- How many are unread, as on the chat button.
+    row.count = row:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
+    row.count:SetPoint("BOTTOMRIGHT", -6, 5)
+    row.count:SetTextColor(GREEN_FONT_COLOR:GetRGB())
     row.preview = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    row.preview:SetPoint("BOTTOMLEFT", 8, 6)
-    row.preview:SetPoint("BOTTOMRIGHT", -6, 6)
+    row.preview:SetPoint("RIGHT", row.count, "LEFT", -4, 0)
     row.preview:SetJustifyH("LEFT")
     row.preview:SetWordWrap(false)
     row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
@@ -361,14 +473,19 @@ local function initRow(f, row, conversation)
     end
     row.conversation = conversation
     row.name:SetText(coloredName(conversation))
-    local unread = conversation.unread or 0
-    if unread > 0 then
-        row.info:SetFontObject("GameFontGreenSmall")
-        row.info:SetText(format(L.WHISPERWINDOW_UNREAD, unread))
-    else
-        row.info:SetFontObject("GameFontDisableSmall")
-        row.info:SetText(ns.Text.Ago(time() - (conversation.last or time())))
+    local icons = module.db.classIcons
+    row.icon:SetShown(icons)
+    if icons then
+        setIcon(row.icon, conversation)
     end
+    local left = icons and 7 + ROW_ICON + 7 or 8
+    row.name:SetPoint("TOPLEFT", left, -6)
+    row.preview:SetPoint("BOTTOMLEFT", left, 6)
+    row.info:SetText(ns.Text.Ago(time() - (conversation.last or time())))
+    -- A row with unread whispers is white with their count; one that's read is gray.
+    local unread = conversation.unread or 0
+    row.count:SetText(unread > 0 and unread or "")
+    row.preview:SetFontObject(unread > 0 and "GameFontHighlightSmall" or "GameFontDisableSmall")
     local last = conversation.messages[#conversation.messages]
     local preview = last and ns.Text.Plain(last.text) or ""
     if last and last.kind == "out" then
@@ -631,7 +748,7 @@ local function newMessages(f, parent)
     messages:SetFontObject(ChatFontNormal)
     messages:SetJustifyH("LEFT")
     messages:SetFading(false)
-    messages:SetMaxLines(internal.MAX_MESSAGES + 20)
+    messages:SetMaxLines(internal.MAX_MESSAGES * 3) -- a name and a day may stand over each
     messages:SetHyperlinksEnabled(true)
     messages:EnableMouseWheel(true)
     messages:SetScript("OnMouseWheel", function(self, delta)
@@ -667,6 +784,7 @@ local function newMessages(f, parent)
         end
     end)
     messages:SetScript("OnHyperlinkLeave", GameTooltip_Hide)
+    drawDayLines(messages)
     return messages
 end
 
@@ -713,6 +831,10 @@ local function buildWindow(f)
         end
     end)
     f.invite:SetPoint("TOPRIGHT", -8, -6)
+    f.icon = details:CreateTexture(nil, "ARTWORK")
+    f.icon:SetSize(HEAD_ICON, HEAD_ICON)
+    f.icon:SetPoint("TOPLEFT", 12, -9)
+    f.icon:Hide()
     f.name = details:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     f.name:SetPoint("TOPLEFT", 12, -10)
     f.name:SetPoint("RIGHT", f.invite, "LEFT", -8, 0)
@@ -1015,5 +1137,9 @@ function internal.OptionChanged(key)
     elseif window and window:IsShown() then
         shownAlpha = nil
         updateAlpha()
+        if key == "classIcons" or key == "dayLines" or key == "nameLines" then
+            refreshList(window)
+            showMessages(window)
+        end
     end
 end

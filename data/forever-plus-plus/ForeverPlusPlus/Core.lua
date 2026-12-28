@@ -878,8 +878,9 @@ end
 ---(`ns.QuietModules`). A module that prints these puts `chat = "global"` (`ns.CHAT_GLOBAL`) in its
 ---defaults and `ns.ChatOption(...)` in its options.
 ---@param message string
-function Module:Print(message)
-    local style = self:ChatStyle()
+---@param own boolean? the line has a checkbox of its own, so Chat Messages' Off leaves it be
+function Module:Print(message, own)
+    local style = self:ChatStyle() or own and ns.ChatGlobal()
     if not style or quietModules then
         return
     end

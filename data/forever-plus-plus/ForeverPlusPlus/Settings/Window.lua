@@ -5,11 +5,11 @@
 -- account (`ns.db.settingsWindow`).
 --
 -- Nothing is made until the window is first opened. The page puts the profile in use and its
--- search box in the strip under the window's title, and has Profiles, the Changelog, and About as
--- tabs at the right end of its tab row (Page.lua's `window` form).
+-- search box in the strip under the window's title, and has Key Bindings, Profiles, the Changelog,
+-- and About as tabs at the right end of its tab row (Page.lua's `window` form).
 local _, ns = ...
 
-local pairs, type, rawget = pairs, type, rawget
+local pairs, type, rawget, max, min, floor = pairs, type, rawget, math.max, math.min, math.floor
 local CreateFrame = CreateFrame
 local L = ns.L
 local S = ns.SettingsUI
@@ -70,12 +70,15 @@ end
 ---@return table page
 function S.showWindow()
     if not window then
+        -- No narrower than its tabs, which a language's longer words can make wider than MIN_WIDTH,
+        -- but never wider than the screen for it (the tabs scroll then).
+        local least = max(MIN_WIDTH, min(S.LeastWidth() + SIDE * 2, floor(UIParent:GetWidth())))
         window = ns.Frames.PortraitWindow(NAME, L.CHANGELOG_SETTINGS, {
-            width = WIDTH,
+            width = max(WIDTH, least),
             height = HEIGHT,
             strata = "HIGH", -- as Blizzard's panel is: under the popups and menus the page opens
             layout = saved,
-            resize = { MIN_WIDTH, MIN_HEIGHT, MAX_WIDTH, MAX_HEIGHT }, -- the grip in its bottom right corner
+            resize = { least, MIN_HEIGHT, max(MAX_WIDTH, least), MAX_HEIGHT }, -- the grip in its bottom right corner
             resized = settle,
         })
         -- Blizzard's Settings panel is a flat dark panel the game shows through a little

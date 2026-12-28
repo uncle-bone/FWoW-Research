@@ -18,7 +18,7 @@ export const QUERIES = {
           maps { id }
         }
         masterData {
-          actors { id name type subType petOwner gameID }
+          actors { id name type subType petOwner gameID server }
           abilities { gameID name icon type }
         }
       }
@@ -65,5 +65,37 @@ export const QUERIES = {
     }
   }
 `,
+  /** Every player's pull snapshot (buffs and weapon enchants) in every pull of the report. */
+  snapshots: /* GraphQL */ `
+  query Snapshots($code: String!, $start: Float!) {
+    reportData {
+      report(code: $code) {
+        events(dataType: CombatantInfo, startTime: $start, endTime: 1e13, limit: 10000) {
+          data
+          nextPageTimestamp
+        }
+      }
+    }
+  }
+`,
+  /** Consumables used across the whole report, trash included: the buffs going on and off, and items used. */
+  consumed: /* GraphQL */ `
+  query Consumed($code: String!, $start: Float!, $filter: String!) {
+    reportData {
+      report(code: $code) {
+        events(startTime: $start, endTime: 1e13, filterExpression: $filter, limit: 10000) {
+          data
+          nextPageTimestamp
+        }
+      }
+    }
+  }
+`,
 };
+
+/** The filter for the consumed query: only these abilities, only their uses, buff changes and damage (some log nothing else). */
+export const consumedFilter = (abilities: number[]) =>
+  `ability.id IN (${abilities.join(',')}) AND type IN ("applybuff","refreshbuff","removebuff","cast","damage")`;
+/** What the server lets through. Pages opened before damage was asked for still send the shorter list. */
+export const CONSUMED_FILTER = /^ability\.id IN \(\d{1,9}(,\d{1,9}){0,499}\) AND type IN \("applybuff","refreshbuff","removebuff","cast"(,"damage")?\)$/;
 export type QueryName = keyof typeof QUERIES;

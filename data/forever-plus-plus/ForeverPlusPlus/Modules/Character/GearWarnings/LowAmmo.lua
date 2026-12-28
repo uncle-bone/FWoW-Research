@@ -126,7 +126,7 @@ local function draw(f, level, count)
         f.text:SetTextColor(Colors.RED[1], Colors.RED[2], Colors.RED[3])
     else
         f.text:SetText(format(ns.Text.Plural(L.LOWAMMOWARNING_ALERT_LOW, count), count))
-        f.text:SetTextColor(1, 0.82, 0) -- NORMAL_FONT_COLOR
+        f.text:SetTextColor(unpack(ns.Colors.GOLD))
     end
     ns.EditMode.FitText(f, f.text)
 end

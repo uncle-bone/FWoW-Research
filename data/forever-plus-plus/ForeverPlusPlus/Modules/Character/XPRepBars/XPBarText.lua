@@ -9,7 +9,7 @@
 -- green, the way Blizzard's bar already shows rested XP ahead of it (ExhaustionLevelFillBar).
 local _, ns = ...
 
-local ipairs, floor, format, min = ipairs, math.floor, string.format, math.min
+local ipairs, floor, format, min, max = ipairs, math.floor, string.format, math.min, math.max
 local CreateFrame, GetTime, UnitLevel = CreateFrame, GetTime, UnitLevel
 local UnitXP, UnitXPMax, GetXPExhaustion = UnitXP, UnitXPMax, GetXPExhaustion
 local C_QuestLog = C_QuestLog
@@ -23,6 +23,7 @@ local module = ns.modules.XPRepBars:NewPart({
     section = L.XPBARTEXT_TITLE,
 }, {
     xpAlways = true, -- false: only while the mouse is over the bar, like Blizzard's
+    xpLayout = "spread", -- the total, percent, and what's left along the bar, or "line", all in one line
     xpPercent = true,
     rested = true,
     quests = "complete", -- "off", "complete" (ready to turn in), or "all"
@@ -30,13 +31,17 @@ local module = ns.modules.XPRepBars:NewPart({
     xpRate = false,
     questBar = true,
     xpTooltip = true,
-    xpSolid = false, -- no divider lines over the bar
     xpOutline = "global", -- the bar's text: ns.Fonts.GLOBAL, Text Style's, else its own
     xpSmooth = "global", -- Slug text on top of the outline: ns.Fonts.GLOBAL, "on", or "off"
 })
--- XP per Hour, Solid Bar
-module.presets = { developer = { options = { xpRate = true, xpSolid = true } } }
+module.presets = { developer = { options = { xpRate = true } } } -- XP per Hour
 module.added = "0.8.0"
+ns.Store.Keep(54, "XPRepBars", { xpLayout = "line" }) -- how it was up to 1.10.0
+
+-- Whether the text is one line in the middle, which has room for more than the bar's numbers.
+local function oneLine(db)
+    return db.xpLayout == "line"
+end
 
 module:AddOptions(ns.Options({
     {
@@ -44,12 +49,20 @@ module:AddOptions(ns.Options({
         section = L.SECTION_TEXT,
     },
     {
+        key = "xpLayout", name = L.XPBARTEXT_LAYOUT, description = L.XPBARTEXT_LAYOUT_DESC,
+        choices = {
+            { "spread", L.XPBARTEXT_LAYOUT_SPREAD },
+            { "line", L.XPBARTEXT_LAYOUT_LINE },
+        },
+        section = L.SECTION_TEXT, added = "2.0.0",
+    },
+    {
         key = "xpPercent", name = L.XPBARTEXT_PERCENT, description = L.XPBARTEXT_PERCENT_DESC,
         section = L.SECTION_TEXT,
     },
     {
         key = "rested", name = L.XPBARTEXT_RESTED, description = L.XPBARTEXT_RESTED_DESC,
-        section = L.SECTION_TEXT,
+        section = L.SECTION_TEXT, shown = oneLine,
     },
     {
         key = "quests", name = L.XPBARTEXT_QUESTS, description = L.XPBARTEXT_QUESTS_DESC,
@@ -58,15 +71,15 @@ module:AddOptions(ns.Options({
             { "all", L.XPBARTEXT_QUESTS_ALL },
             { "off", L.XPBARTEXT_QUESTS_OFF },
         },
-        section = L.SECTION_TEXT,
+        section = L.SECTION_TEXT, shown = oneLine,
     },
     {
         key = "questColor", name = L.XPBARTEXT_QUEST_COLOR, description = L.XPBARTEXT_QUEST_COLOR_DESC,
-        added = "0.9.0", section = L.SECTION_TEXT, requires = "quests",
+        added = "0.9.0", section = L.SECTION_TEXT, requires = "quests", shown = oneLine,
     },
     {
         key = "xpRate", name = L.XPBARTEXT_RATE, description = L.XPBARTEXT_RATE_DESC,
-        added = "1.1.0", section = L.SECTION_TEXT,
+        added = "1.1.0", section = L.SECTION_TEXT, shown = oneLine,
     },
     ns.Fonts.TextOptions("xp", { section = L.SECTION_TEXT, added = "2.0.0" }),
     {
@@ -77,9 +90,7 @@ module:AddOptions(ns.Options({
         key = "xpTooltip", name = L.XPBARTEXT_TOOLTIP, description = L.XPBARTEXT_TOOLTIP_DESC,
         added = "0.9.0", section = L.SECTION_BAR_TOOLTIP,
     },
-    ns.StatusBars.SolidOption({ key = "xpSolid", section = L.SECTION_BAR_TOOLTIP, added = "1.8.0" }),
 }))
-ns.StatusBars.Solid(module, "Experience", "xpSolid")
 
 local ADDON = "Blizzard_StatusTrackingBar"
 -- The reputation bar's green, a fill made for this bar.
@@ -248,7 +259,7 @@ end
 
 local GAP = "    " -- between the parts of our text
 
--- Our text for the bar.
+-- Our text for the bar, in one line.
 local function barText(xp)
     local current, max, questXP = xp.current, xp.max, xp.quests
     local text = format(L.XPBARTEXT_XP, number(current), number(max))
@@ -273,6 +284,53 @@ local function barText(xp)
             ns.Text.Clock((max - current) / rate * 3600))
     end
     return text
+end
+
+-- Spread out, the bar's fills show between the texts: the total at the bar's left end, the percent
+-- in the middle, and what's left at its right end. Rested and quest XP are on the bar as fills and
+-- in its tooltip, with the pace. The two at the ends are made the first time they're needed.
+local ENDS_IN, ENDS_GAP = 8, 16 -- in from the bar's ends, and the least room between two texts
+local ends = setmetatable({}, { __mode = "k" }) -- our font string in the middle -> { left, right }
+
+local function endsOf(middle)
+    local pair = ends[middle]
+    if not pair then
+        pair = {}
+        local holder = middle:GetParent()
+        for i, point in ipairs({ "LEFT", "RIGHT" }) do
+            local text = holder:CreateFontString(nil, "ARTWORK", "TextStatusBarText")
+            text:SetDrawLayer("ARTWORK", 5)
+            text:SetPoint(point, holder, point, i == 1 and ENDS_IN or -ENDS_IN, 0)
+            text:Hide()
+            pair[i] = text
+        end
+        ends[middle] = pair
+    end
+    return pair
+end
+
+local function hideEnds(middle)
+    for _, text in ipairs(ends[middle] or {}) do
+        text:Hide()
+    end
+end
+
+-- Writes the text along the bar, `middle` our font string in its middle. Returns how wide a bar it
+-- all needs. On a bar too narrow for that, the right end goes.
+local function spread(middle, xp, shown)
+    local left, right = endsOf(middle)[1], endsOf(middle)[2]
+    local current, needed = xp.current, xp.max
+    left:SetText(format(L.XPBARTEXT_XP, number(current), number(needed)))
+    middle:SetText(module.db.xpPercent and format("%d%%", floor(current / needed * 100)) or "")
+    right:SetText(format(L.XPBARTEXT_TO_GO, number(needed - current)))
+    for _, text in ipairs(endsOf(middle)) do
+        ns.Fonts.Apply(text, nil, nil, module.db.xpOutline, module.db.xpSmooth)
+    end
+    local half = middle:GetStringWidth() / 2
+    local wide = 2 * (max(left:GetStringWidth(), right:GetStringWidth()) + half + ENDS_GAP + ENDS_IN)
+    left:SetShown(shown)
+    right:SetShown(shown and wide <= middle:GetParent():GetWidth() + 1)
+    return wide
 end
 
 -- Our green fill from the end of Blizzard's XP fill, as long as the ready quests' XP, up to the
@@ -300,7 +358,7 @@ end
 local sampleTexts = setmetatable({}, { __mode = "k" }) -- a sample bar on our page -> our font string
 
 -- Draws a bar from `xp`: the quest fill and our text. With nil (the module off, or XP that can't
--- be read) ours go and Blizzard's own text stays.
+-- be read) ours go and Blizzard's own text stays. Returns how wide our text is.
 local function draw(bar, xp)
     local ours = texts[bar] or sampleTexts[bar]
     if not ours then
@@ -309,14 +367,21 @@ local function draw(bar, xp)
     updateFill(bar, xp)
     if not xp then
         ours:Hide()
+        hideEnds(ours)
         bar.OverlayFrame:Show()
         return
     end
     bar.OverlayFrame:Hide()
     ns.Fonts.Apply(ours, nil, nil, module.db.xpOutline, module.db.xpSmooth)
-    ours:SetText(barText(xp))
-    ours:SetShown(module.db.xpAlways or (bar.ShouldBarTextBeDisplayed
-        and bar:ShouldBarTextBeDisplayed()) or false)
+    local shown = module.db.xpAlways or (bar.ShouldBarTextBeDisplayed
+        and bar:ShouldBarTextBeDisplayed()) or false
+    ours:SetShown(shown)
+    if oneLine(module.db) then
+        ours:SetText(barText(xp))
+        hideEnds(ours)
+        return ours:GetStringWidth()
+    end
+    return spread(ours, xp, shown)
 end
 
 local function update(bar)
@@ -409,12 +474,11 @@ module.preview = {
             sampleTexts[bar] = ns.StatusBars.NewText(bar, true)
             addFill(bar)
         end
-        draw(bar, on and sampleXP() or nil)
+        local wide = draw(bar, on and sampleXP() or nil)
         -- Wider bars for text that needs them, and the quest fill again for the new width.
-        if on and ns.StatusBars.FitSample(stage, sampleTexts[bar]) then
+        if on and ns.StatusBars.FitSample(stage, wide or 0) then
             draw(bar, sampleXP())
         end
-        ns.StatusBars.SampleSolid(module, bar, on)
         bar.tooltip = on and module.db.xpTooltip and sampleTooltip or nil
     end,
 }
@@ -438,7 +502,6 @@ local function setUp()
         module:Hook(bar.ExhaustionTick, "ExhaustionToolTipText", addTooltip)
     end
     refreshQuests()
-    ns.StatusBars.Refresh()
 end
 
 function module:OnEnable()
@@ -460,17 +523,15 @@ function module:OnDisable()
     ns.AddOns.Cancel(ADDON, setUp)
     for _, bar in ipairs(bars) do
         texts[bar]:Hide()
+        hideEnds(texts[bar])
         fills[bar]:Hide()
         bar.OverlayFrame:Show()
     end
-    ns.StatusBars.Refresh()
 end
 
 function module:OnOptionChanged(key)
     if key == "xpRate" then
         tickRate()
-    elseif key == "xpSolid" then
-        ns.StatusBars.Refresh()
     end
     refreshQuests()
 end

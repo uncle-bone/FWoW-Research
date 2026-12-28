@@ -26,7 +26,7 @@ local call = ns.Call
 local EditMode = {}
 ns.EditMode = EditMode
 
-local GOLD = { NORMAL_FONT_COLOR:GetRGB() }
+local GOLD = ns.Colors.GOLD
 
 -- frame -> { label, onMove, onChange, scale, reset, selection, grab while dragged, and module and
 -- apply for RegisterModule's }

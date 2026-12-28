@@ -1,12 +1,11 @@
 -- Action Bars: what Forever++ adds to Blizzard's action buttons, in parts: Spell Ranks, Action Bar
--- Colors, Keybind Text, and Cooldown Numbers. Each part is a file in this folder, written as the
--- module it was, and each draws on the buttons through Lib/ActionButtons.lua, so none knows of
--- another.
+-- Colors, Keybind Text, Hide Macro Names, and Cooldown Numbers. Each part is a file in this folder,
+-- and each draws on the buttons through Lib/ActionButtons.lua, so none knows of another.
 --
 -- Up to 1.10.0 three of these were modules, SpellRanks, ActionBarColors, and ShortKeybinds
 -- (Short Keybinds, which became Keybind Text in 2.0.0). The move below (layout 31) gives each old
--- module's on/off to its part and its settings to this module. Cooldown Numbers is new in 2.0.0
--- and was never a module in a release, so nothing moves for it.
+-- module's on/off to its part and its settings to this module. Cooldown Numbers and Hide Macro
+-- Names are new in 2.0.0 and were never modules in a release, so nothing moves for them there.
 local _, ns = ...
 
 local L = ns.L

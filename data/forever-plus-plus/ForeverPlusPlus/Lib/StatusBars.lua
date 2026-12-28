@@ -8,31 +8,30 @@
 local _, ns = ...
 
 local ipairs, pairs, setmetatable, hooksecurefunc = ipairs, pairs, setmetatable, hooksecurefunc
-local CreateFrame = CreateFrame
-
-local L = ns.L
+local CreateFrame, type = CreateFrame, type
 
 local StatusBars = {}
 ns.StatusBars = StatusBars
 
-local wanted = {} -- bar kind ("Experience", "Reputation") -> the module that owns its Solid Bar
-local solidKeys = setmetatable({}, { __mode = "k" }) -- that module -> its Solid Bar setting's key
+-- Bar kind ("Experience", "Reputation") -> { module, key }: whose setting says its bar is solid.
+local wanted = {}
 
--- Whether a module that owns a Solid Bar has it on.
-local function wantsSolid(module)
-    return module.db[solidKeys[module] or "solid"] and true or false
+-- Whether the module that owns a kind of bar has it solid.
+local function wantsSolid(kind)
+    local owner = wanted[kind]
+    return owner and owner.module.enabled and owner.module.db[owner.key] and true or false
 end
 local hooked = setmetatable({}, { __mode = "k" }) -- containers and bars already hooked
 
--- Whether the container shows a bar whose module has Solid Bar on.
+-- Whether the container shows a bar its module wants solid.
 local function solid(container)
     local kinds = StatusTrackingBarInfo and StatusTrackingBarInfo.BarsEnum
     if not (kinds and container.bars) then
         return false
     end
-    for kind, module in pairs(wanted) do
+    for kind in pairs(wanted) do
         local bar = kinds[kind] and container.bars[kinds[kind]]
-        if bar and bar:IsShown() and module.enabled and wantsSolid(module) then
+        if bar and bar:IsShown() and wantsSolid(kind) then
             return true
         end
     end
@@ -42,7 +41,7 @@ end
 local apply
 
 -- At login the lines came back after ours were faded, with nothing of the above run again
--- (in game, 2026-11-16: 19 lines at alpha 1 beside a shown bar with Solid Bar on; reported again
+-- (in game, 2026-11-16: 19 lines at alpha 1 beside a shown bar that was solid; reported again
 -- 2026-12-02, on a first login). So every change is also looked at a frame later and a second
 -- later, the container's own fades say when they start and end, and while a bar is solid a watcher
 -- looks twice a second (see watch), so whatever puts the lines back, they don't stay.
@@ -60,10 +59,10 @@ local ANIMATIONS = { "FadeInAnimation", "FadeOutAnimation", "MaxLevelFadeOutAnim
 local listening
 local watcher -- our own frame, shown (so its OnUpdate runs) only while a bar is solid
 
--- Whether any module that owns a Solid Bar is on with it on.
+-- Whether any bar is wanted solid.
 local function anyWanted()
-    for _, module in pairs(wanted) do
-        if module.enabled and wantsSolid(module) then
+    for kind in pairs(wanted) do
+        if wantsSolid(kind) then
             return true
         end
     end
@@ -155,20 +154,18 @@ function apply()
 end
 
 ---Fades each container's divider lines out or back in, for what it shows now. A module calls it
----when it turns on or off and when its Solid Bar option changes.
+---when it turns on or off and when an option it gave `StatusBars.Solid` changes.
 function StatusBars.Refresh()
     onChange()
 end
 
----Gives a module's bar its Solid Bar option: the bar's divider lines are off while the module is
----on with its Solid Bar setting true. The module lists `StatusBars.SolidOption()` in its options
----and calls `StatusBars.Refresh()` as above.
----@param module table the module, or the part, whose bar it is
+---Says whose setting takes the divider lines off a kind of bar: they're off while the module is on
+---with the setting true. The module calls `StatusBars.Refresh()` as above.
+---@param module table the module, or the part
 ---@param kind string a key of `StatusTrackingBarInfo.BarsEnum`: "Experience" or "Reputation"
----@param key? string the setting, "solid" unless the option was given another key
+---@param key string the setting
 function StatusBars.Solid(module, kind, key)
-    wanted[kind] = module
-    solidKeys[module] = key
+    wanted[kind] = { module = module, key = key }
 end
 
 -- Our text over a bar ------------------------------------------------------------------------------
@@ -201,13 +198,12 @@ function StatusBars.NewText(bar, sample)
     return ours
 end
 
----A sample bar's divider lines off while `module` is `on` with Solid Bar, and on otherwise: the
----status bar stage's bars, in a module's `preview.paint`.
----@param module table
+---A sample bar's divider lines, off while it's `solid`: the status bar stage's bars, in a module's
+---`preview.paint`.
 ---@param bar table a sample bar with `dividers`
----@param on any whether the module's drawing shows
-function StatusBars.SampleSolid(module, bar, on)
-    local alpha = on and wantsSolid(module) and 0 or 1
+---@param solid any
+function StatusBars.SampleSolid(bar, solid)
+    local alpha = solid and 0 or 1
     for _, line in ipairs(bar.dividers) do
         line:SetAlpha(alpha)
     end
@@ -221,10 +217,10 @@ local SAMPLE_MARGIN = 24 -- the bar's room past a sample's text, both ends toget
 ---the text keeps its size and its one line. In a module's `preview.paint`, after it writes the
 ---text. Returns whether the bars grew, for the module to draw again what it sized to the bar.
 ---@param stage table the status bar stage
----@param text table the font string `NewText(bar, true)` made
+---@param text table|number the font string `NewText(bar, true)` made, or how wide the text is
 ---@return boolean
 function StatusBars.FitSample(stage, text)
-    local wide = text:GetStringWidth()
+    local wide = type(text) == "number" and text or text:GetStringWidth()
     return ns.IsNumber(wide) and stage.Widen(wide + SAMPLE_MARGIN) or false
 end
 
@@ -263,13 +259,4 @@ function StatusBars.Texts(kind, needs, made)
         end
     end
     return bars, texts
-end
-
----The Solid Bar checkbox, for a module's options (its default, `solid = false`, in its defaults).
----@param extra? table more fields for the option, such as `section` and `added`, or a `key` of its
----own where two parts of a module each have one (given to `StatusBars.Solid` too)
----@return table option
-function StatusBars.SolidOption(extra)
-    return ns.OptionWith({ key = "solid", name = L.STATUSBARS_SOLID, description = L.STATUSBARS_SOLID_DESC },
-        extra)
 end

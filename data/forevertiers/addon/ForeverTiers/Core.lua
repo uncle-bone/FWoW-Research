@@ -71,7 +71,10 @@ local function whereText(itemID)
 	if r then
 		for _, raid in ipairs(D.raids) do
 			if raid.id == r[1] then
-				local boss = raid.bosses[r[2]] or ""
+				local boss = raid.bosses[r[2]] or r[3]
+				if not boss then
+					return raid.name
+				end
 				if boss == "Trash Drops" then
 					boss = L.trash
 				end
@@ -92,11 +95,48 @@ local function whereText(itemID)
 		return L.rep .. ": " .. name
 	elseif kind == "zone" then
 		return zone
+	elseif kind == "pvp" then
+		return L.pvp
+	elseif name == "World Drop" then
+		return L.world_drop
+	end
+	if name == "" then
+		return zone
 	end
 	if zone ~= "" and kind == "npc" then
 		return name .. " · " .. zone
 	end
 	return name
+end
+
+-- Some items are sold to one faction only, mostly with an equal one for the other: show the player's own. Items of the
+-- other faction with no equal say so in their source line.
+local function useFaction()
+	local mine = UnitFactionGroup("player") == "Horde" and 2 or 1
+	local function own(id)
+		local f = D.faction[id]
+		return f and f ~= mine and D.twin[id] or id
+	end
+	local function fix(part)
+		for i, id in ipairs(part.gear) do
+			part.gear[i] = own(id)
+		end
+		for _, lists in ipairs({ part.up or {}, part.alts or {} }) do
+			for _, list in pairs(lists) do
+				for _, c in ipairs(list) do
+					c[1] = own(c[1])
+				end
+			end
+		end
+	end
+	for _, b in pairs(D.builds) do
+		fix(b.pre)
+		fix(b.bis)
+		for _, part in pairs(b.raids) do
+			fix(part)
+		end
+	end
+	ns.faction = mine
 end
 
 -- "Lv 57 · Prince Tortheldrin · Dire Maul"
@@ -110,6 +150,10 @@ end
 
 local function levelAndWhere(itemID)
 	local lv, where = levelText(itemID), whereText(itemID)
+	local f = D.faction[itemID]
+	if f and f ~= ns.faction then
+		where = "|cffff6666" .. (f == 1 and L.only_alliance or L.only_horde) .. "|r" .. (where ~= "" and " · " .. where or "")
+	end
 	if lv and where ~= "" then
 		return lv .. " · " .. where
 	end
@@ -1039,6 +1083,7 @@ function events.PLAYER_LOGIN()
 		end)
 	end
 	char = db.chars[guid]
+	useFaction()
 	if char.build and not D.builds[char.build] then
 		char.build = nil -- a build the data no longer has
 	end

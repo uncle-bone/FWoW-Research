@@ -22,7 +22,7 @@ export interface MarkedEvent {
  * Every event names the icon on its source and its target, so a unit without one has none.
  */
 export function collectMarks(
-  raw: MarkedEvent[], startTime: number, actorID: (id: number, instance?: number) => number | undefined,
+  raw: MarkedEvent[], startTime: number, actorID: (id: number, instance: number | undefined, timestamp: number) => number | undefined,
 ) {
   const marks: Record<number, RaidMark[]> = {};
   const worldMarks: WorldMark[] = [];
@@ -50,8 +50,8 @@ export function collectMarks(
     }
     // Combatant info is a snapshot taken before the pull, without icons.
     if (r.type === 'combatantinfo') continue;
-    if (r.sourceID !== undefined && r.sourceID >= 0) mark(actorID(r.sourceID, r.sourceInstance), r.sourceMarker, t);
-    if (r.targetID !== undefined && r.targetID >= 0 && r.targetID !== r.sourceID) mark(actorID(r.targetID, r.targetInstance), r.targetMarker, t);
+    if (r.sourceID !== undefined && r.sourceID >= 0) mark(actorID(r.sourceID, r.sourceInstance, r.timestamp), r.sourceMarker, t);
+    if (r.targetID !== undefined && r.targetID >= 0 && r.targetID !== r.sourceID) mark(actorID(r.targetID, r.targetInstance, r.timestamp), r.targetMarker, t);
   }
   return { marks, worldMarks };
 }

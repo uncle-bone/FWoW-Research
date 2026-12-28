@@ -73,8 +73,9 @@ L.AUTOOPEN_SPECIAL_DESC = "Also open the few containers usually left for you to 
     .. "and world boss sacks of gems, holiday gifts, and trunks and crates that hold a quest item, "
     .. "a recipe, or a piece of gear."
 L.AUTOOPEN_PICK_LOCKS = "Pick Locks on Right Click"
-L.AUTOOPEN_PICK_LOCKS_DESC = "Right-click a locked lockbox in your bags to cast Pick Lock on it, "
-    .. "then it's opened."
+L.AUTOOPEN_PICK_LOCKS_DESC = "Right-click a locked lockbox in your bags to cast Pick Lock on it. "
+    .. "With Auto Open Containers on, it then opens by itself."
+L.PICKLOCKS_CLASS = "This character can't pick locks, so nothing changes." -- a notice, on any class but Rogue
 L.AUTOOPEN_CHAT_DESC ="Say in chat what was opened."
 L.AUTOOPEN_OPENED = "Opened %s." -- one or more item links, each maybe with a count
 L.AUTOOPEN_COUNT = "%s x%d" -- item link, how many
@@ -162,7 +163,7 @@ L.GATHERINGTRACKING_BLOCKED = "The game blocked Keep Tracking On from changing t
 -- SmallHelpers
 L.SMALLHELPERS_TITLE = "Small Helpers"
 L.SMALLHELPERS_DESC = "Put your weapons away, release in battlegrounds, skip cinematics, keep a "
-    .. "companion pet out, change gear with your talents, follow your sound device, and mute creature sounds."
+    .. "companion pet out, follow your sound device, and mute creature sounds."
 
 -- MuteCreatureSounds
 L.MUTECREATURES_TITLE = "Mute Creature Sounds"
@@ -233,20 +234,6 @@ L.AUTOCOMPANION_NOTICE_DESC = "Never summons in battlegrounds or arenas, and nev
 L.AUTOCOMPANION_BLOCKED = "The game blocked Auto Summon Companion from summoning a companion."
 L.AUTOCOMPANION_BLOCKED_DESC = "It stops until /reload."
 
--- TalentGear. Primary Talents, Secondary Talents, and Equipment Manager are the game's own words,
--- taken by hand from its tables (TALENT_SPEC_PRIMARY, TALENT_SPEC_SECONDARY, EQUIPMENT_MANAGER,
--- build 71139).
-L.TALENTGEAR_TITLE = "Talent Gear Sets"
-L.TALENTGEAR_DESC = "Put on one of your equipment sets when you switch between your primary and "
-    .. "secondary talents. Sets are made in the Equipment Manager, and the picks are kept for each "
-    .. "character."
-L.TALENTGEAR_PRIMARY = "Primary Talents"
-L.TALENTGEAR_SECONDARY = "Secondary Talents"
-L.TALENTGEAR_SET_DESC = "Choose the equipment set to put on when you switch to these talents."
-L.TALENTGEAR_NONE = "None"
-L.TALENTGEAR_NOTICE = "Gear can't be changed in combat, so a set goes on once the fight ends."
-L.TALENTGEAR_CHAT_DESC = "Say in chat which equipment set was put on."
-L.TALENTGEAR_EQUIPPED = "Put on %s."
 
 -- MountGear
 L.MOUNTGEAR_TITLE = "Mount Speed Gear"
@@ -390,24 +377,6 @@ L.WHISPERINVITE_INVITED = "Invited %s, who whispered for an invite." -- player n
 L.WHISPERINVITE_CONVERTED = "Made the party a raid and invited %s." -- player name
 L.WHISPERINVITE_FULL = "%s whispered for an invite, but your group is full." -- player name
 
--- AutoConfirm
-L.AUTOCONFIRM_TITLE = "Auto Confirm"
-L.AUTOCONFIRM_DESC = "Answer Yes to the popup that asks before an enchant replaces the one an "
-    .. "item has, so leveling Enchanting takes one click per enchant. It can also confirm "
-    .. "equipping an item that binds to you when it's worn."
-L.AUTOCONFIRM_REPLACE = "Replacing an Enchant"
-L.AUTOCONFIRM_REPLACE_DESC = "Confirm an enchant that replaces the one the item already has."
-L.AUTOCONFIRM_BIND = "Binding the Item"
-L.AUTOCONFIRM_BIND_DESC = "Confirm an enchant that binds the item to you. The item can't be "
-    .. "traded or sold at auction afterwards."
-L.AUTOCONFIRM_TRADEBIND = "Binding in a Trade"
-L.AUTOCONFIRM_TRADEBIND_DESC = "Close the warning that an enchant cast in the trade window may "
-    .. "bind the item, so the trade can go on."
-L.AUTOCONFIRM_EQUIPBIND = "Equipping an Item that Binds"
-L.AUTOCONFIRM_EQUIPBIND_DESC = "Confirm the warning that equipping an item will bind it to you, so "
-    .. "it goes on at once. The item binds to you without asking: it can't be traded or sold at "
-    .. "auction afterwards."
-
 -- AutoRelease
 L.AUTORELEASE_TITLE = "Auto Release"
 L.AUTORELEASE_DESC = "Release your spirit when you die in a battleground, unless you can "
@@ -450,7 +419,6 @@ L.SKIPCINEMATICS_PRINT_DESC = "Print each cinematic's or movie's key in chat as 
     .. "whether it was seen and skipped."
 L.SKIPCINEMATICS_PRINT_LINE = "Cinematic %s: seen=%s skip=%s" -- key (movie ID or map:subzone), seen, skip
 -- [/english]
-
 
 -- FishingKey (Fishing): Double-Click Cast and Fishing Mode Key, its parts
 L.FISHING_TITLE = "Fishing"
@@ -518,7 +486,6 @@ L.FISHINGKEY_NO_POLE = "There's no fishing pole in your bags."
 L.FISHINGKEY_UNBOUND = "%s would bind to you, so put it on yourself the first time." -- an item link
 L.FISHINGKEY_BAGS_FULL = "Your bags are full, so %s stays on." -- an item link
 L.FISHINGKEY_MISSING = "Couldn't put %s back on: it isn't in your bags." -- an item link
-
 
 -- AutoWeaponBuff
 L.AUTOWEAPONBUFF_TITLE = "Auto Weapon Buff"

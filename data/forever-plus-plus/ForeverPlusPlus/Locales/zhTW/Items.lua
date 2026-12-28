@@ -69,8 +69,6 @@ L.ITEMMARKS_DESC = "背包、銀行和其他視窗中物品圖示上的標示：
 L.ALREADYKNOWN_TITLE = "已經學會"
 L.ALREADYKNOWN_PART_LOOKUP = "讀取物品提示資訊" -- its row on the Profiler page
 L.ALREADYKNOWN_DESC = "在你已經學會或擁有的配方、坐騎、寵物、玩具等物品圖示上，標示綠色勾號。"
-L.ALREADYKNOWN_CONFLICT = "「已經學會」也會在這個角落顯示勾號，兩者會重疊。"
-    .. "請選擇其他角落，或改用它的「覆蓋」。"
 L.ALREADYKNOWN_CORNER_DESC = "勾號位於物品圖示的哪個角落。"
 L.ALREADYKNOWN_SIZE = "勾號大小"
 L.ALREADYKNOWN_STYLE = "標示樣式"
@@ -96,8 +94,6 @@ L.APPEARANCEICONS_TITLE = "外觀圖示"
 L.APPEARANCEICONS_PART_LOOKUP = "讀取物品提示資訊" -- its row on the Profiler page
 L.APPEARANCEICONS_DESC = "以塑形師圖示標示你尚未收集外觀的裝備，以及能製作它的配方。"
 L.APPEARANCEICONS_CORNER_DESC = "塑形師圖示位於物品圖示的哪個角落。"
-L.APPEARANCEICONS_CONFLICT = "「外觀圖示」也會在這個角落顯示圖示，兩者會重疊。"
-    .. "請為其中一個選擇其他角落。"
 L.APPEARANCEICONS_SIZE = "圖示大小"
 L.APPEARANCEICONS_BAGS_DESC = "標示背包中的裝備。"
 L.APPEARANCEICONS_BANK_DESC = "標示銀行和公會銀行中的裝備。"
@@ -122,8 +118,6 @@ L.DISENCHANTICONS_SKIP_SOLD = "略過賣給商人較划算的物品"
 L.DISENCHANTICONS_SKIP_SOLD_DESC = "若商人收購的價格高於分解材料以拍賣價格計算的平均價值，就不標示該物品。"
     .. "材料尚無價格的物品仍會被標示。"
 L.DISENCHANTICONS_CORNER_DESC = "分解圖示位於物品圖示的哪個角落。"
-L.DISENCHANTICONS_CONFLICT = "「分解圖示」也會在這個角落顯示圖示，兩者會重疊。"
-    .. "請為其中一個選擇其他角落。"
 L.DISENCHANTICONS_ICON = "圖示"
 L.DISENCHANTICONS_ICON_DESC = "用哪種圖案標示可以分解的物品。"
 L.DISENCHANTICONS_ICON_ROLL = "拾取擲骰水晶" -- the loot roll's Disenchant button
@@ -148,10 +142,6 @@ L.DISENCHANTICONS_BAGS_DESC = "標示背包中可以分解的物品。"
 L.DISENCHANTICONS_BANK_DESC = "標示銀行和公會銀行中可以分解的物品。"
 L.DISENCHANTICONS_AUCTION_DESC = "標示拍賣場清單中可以買來分解的物品。"
 L.DISENCHANTICONS_LOOT_DESC = "標示拾取視窗和拾取擲骰中可以分解的物品。"
-
--- Enchanting
-L.ENCHANTING_TITLE = "附魔"
-L.ENCHANTING_DESC = "用一個按鍵分解滑鼠指向的物品，並替你回答附魔時彈出的確認視窗。"
 
 -- QuickDisenchant
 L.QUICKDISENCHANT_TITLE = "快速分解"
@@ -189,7 +179,6 @@ L.BINDMARKS_STYLE_COIN = "硬幣"
 L.BINDMARKS_TEXT = "裝綁"
 L.BINDMARKS_CORNER_DESC = "標記位於物品圖示的哪個角落。"
 L.BINDMARKS_SIZE = "標記大小"
-L.BINDMARKS_CONFLICT = "「裝備後綁定標記」也會在這個角落顯示標記，兩者會重疊。請為其中一個選擇別的角落。"
 L.BINDMARKS_COMMON = "粗糙和普通物品"
 L.BINDMARKS_COMMON_DESC = "也標示灰色和白色物品。關閉時只標示優秀及以上品質的物品。"
 L.BINDMARKS_BAGS_DESC = "標示背包中裝備後綁定的物品。"
@@ -215,7 +204,6 @@ L.EQUIPMENTSETICONS_COLOR_GREEN = "綠色"
 L.EQUIPMENTSETICONS_COLOR_RED = "紅色"
 L.EQUIPMENTSETICONS_CORNER_DESC = "標記位於物品圖示的哪個角落。"
 L.EQUIPMENTSETICONS_SIZE = "圖示大小"
-L.EQUIPMENTSETICONS_CONFLICT = "「裝備設定圖示」也會在這個角落顯示圖示，兩者會重疊。請為其中一個選擇別的角落。"
 L.EQUIPMENTSETICONS_BAGS_DESC = "標示背包中屬於裝備設定的物品。"
 L.EQUIPMENTSETICONS_BANK_DESC = "標示銀行中屬於裝備設定的物品。"
 
@@ -250,10 +238,33 @@ L.ITEMCOUNT_IN_BANK = "銀行%d" -- count
 L.ITEMCOUNT_OTHERS = "其他角色"
 L.ITEMCOUNT_OTHERS_DESC = "為你在此伺服器上擁有該物品的每個其他角色加上一行，名字以職業顏色顯示。角色需要在開啟物品數量時登入過一次才會顯示。"
 
--- EasyDelete
+-- ItemPopups
 L.EASYDELETE_TITLE = "輕鬆刪除"
 -- [quotes: DELETE_ITEM_CONFIRM_STRING]
 L.EASYDELETE_DESC = "摧毀好物品時自動替你輸入「DELETE」。"
+L.ITEMPOPUPS_TITLE = "物品確認視窗"
+L.ITEMPOPUPS_DESC = "替你回答遊戲關於物品的確認視窗：輸入「DELETE」、取代附魔以及綁定在你身上。"
+L.AUTOCONFIRM_TITLE = "自動確認"
+L.AUTOCONFIRM_ENCHANTS = "自動確認附魔"
+L.AUTOCONFIRM_DESC = "當附魔將取代物品原有的附魔時，自動在詢問視窗中回答「是」，讓練附魔時每次附魔只需點擊一次。"
+L.AUTOCONFIRM_REPLACE = "取代附魔"
+L.AUTOCONFIRM_REPLACE_DESC = "確認會取代物品原有附魔的附魔。"
+L.AUTOCONFIRM_BIND = "綁定物品"
+L.AUTOCONFIRM_BIND_DESC = "確認會讓物品綁定在你身上的附魔。之後該物品將無法交易或拍賣。"
+L.AUTOCONFIRM_TRADEBIND = "交易中綁定"
+L.AUTOCONFIRM_TRADEBIND_DESC = "關閉「在交易視窗中施放的附魔可能會綁定物品」的警告，讓交易繼續進行。"
+L.AUTOCONFIRM_EQUIPBIND = "自動確認裝備"
+L.AUTOCONFIRM_EQUIPBIND_DESC = "確認「裝備這件物品會將它綁定在你身上」的警告，讓物品直接裝備上。物品會"
+    .. "不經詢問就綁定在你身上：之後該物品將無法交易或拍賣。"
+L.AUTOCONFIRM_LOOTBIND = "自動確認拾取"
+L.AUTOCONFIRM_LOOTBIND_DESC = "確認「拾取這件物品會將它綁定在你身上」的警告，讓物品直接進入背包。物品會"
+    .. "不經詢問就綁定在你身上，在隊伍中也是如此：之後該物品將無法交易或拍賣。"
+L.AUTOCONFIRM_ROLLBIND = "自動確認擲骰"
+L.AUTOCONFIRM_ROLLBIND_DESC = "你對拾取後綁定的物品擲骰後，自動確認彈出的警告。每次擲骰仍由你自己選擇。"
+L.AUTOCONFIRM_ROLLNEED = "需求"
+L.AUTOCONFIRM_ROLLNEED_DESC = "確認你的需求擲骰。"
+L.AUTOCONFIRM_ROLLGREED = "貪婪"
+L.AUTOCONFIRM_ROLLGREED_DESC = "確認你的貪婪擲骰；如果該位置是塑形按鈕，也確認塑形擲骰。"
 
 -- JunkDelete
 L.DELETEJUNK_TITLE = "刪除垃圾以拾取"
@@ -417,10 +428,14 @@ L.ITEMQUESTS_DESC = "根據QuestieDB註明物品用於哪些任務：由它開�
     .. "任務。任務日誌中的任務排在最前，已完成的顯示為灰色。"
 L.ITEMQUESTS_LINE = "任務" -- the tooltip line's label
 L.ITEMQUESTS_LEVEL_NAME = "%s %s" -- the quest's level ("[12]"), its name
-L.ITEMQUESTS_STATE = "%s%s" -- the quest, where it stands (ITEMQUESTS_IN_LOG or ITEMQUESTS_DONE)
+L.ITEMQUESTS_STATE = "%s%s" -- the quest, where it stands (ITEMQUESTS_IN_LOG, _NOT_IN_LOG, or _DONE)
 L.ITEMQUESTS_IN_LOG = "（進行中）" -- in the quest log
+L.ITEMQUESTS_NOT_IN_LOG = "（未接取）" -- not in the quest log, and not done
 L.ITEMQUESTS_DONE = "（已完成）" -- the quest is done
 L.ITEMQUESTS_MORE = { "還有%d個任務" } -- after the lines, the quests not named
+L.ITEMQUESTS_GROUPED = "合併任務標籤"
+L.ITEMQUESTS_GROUPED_DESC = "將所有任務放在同一個「任務」標籤下，只標出不在任務日誌中的任務。關"
+    .. "閉後，每個任務各有一個標籤，並標出日誌中的任務。"
 L.ITEMQUESTS_LINES = "行數"
 L.ITEMQUESTS_LINES_DESC = "一個提示資訊中最多列出的任務數。其餘的在最後一行計數。"
 L.ITEMQUESTS_SHOW_IN_LOG = "任務日誌中的任務"
@@ -530,6 +545,11 @@ L.QUICKPOST_PRICE_SEEN = "上次看到的價格"
 L.QUICKPOST_PRICE_CHECK = "先查詢價格"
 L.QUICKPOST_QUEST = "任務物品"
 L.QUICKPOST_QUEST_DESC = "也列出可以在拍賣場賣出的任務物品。關閉則不列出它們，以免任務仍需要的物品被一次點擊賣掉。"
+L.QUICKPOST_GROUPS = "物品分組"
+L.QUICKPOST_GROUPS_DESC = "將可以上架的物品與需要查詢價格的物品分開列出，並顯示上次價格已超過一"
+    .. "天的物品。總價顯示在底部的欄中。"
+L.QUICKPOST_GROUP_READY = "可以上架" -- a header in Quick Post's list
+L.QUICKPOST_GROUP_CHECK = "需要查詢價格" -- the other header
 L.QUICKPOST_TIP_CUT = "拍賣費"
 L.QUICKPOST_TIP_CUT_DESC = "在「上架」按鈕的滑鼠提示中顯示拍賣費。無論是否開啟，都會顯示你將獲得的金額。"
 L.QUICKPOST_VENDOR = "商人價格"
@@ -626,7 +646,7 @@ L.RECIPESHOPPING_CHECK_LISTINGS = "拍賣場顯示某件物品的拍賣，或「
 
 -- Bags
 L.BAGS_TITLE = "背包"
-L.BAGS_DESC = "統計背包的剩餘空格，自動打開容器，讓摧毀物品更快，並透過右鍵點擊把磨刀石、油或毒藥用在武器上。"
+L.BAGS_DESC = "統計背包的剩餘空格，隨處查看銀行，自動打開容器，並直接在背包中開鎖、分解物品或強化武器。"
 
 -- BagSlotCounter
 L.BAGSLOTCOUNTER_TITLE = "背包空格計數"
@@ -729,21 +749,19 @@ L.PROFTOOLTIPS_DRAGONKIN = "龍類"
 L.WAYLAIDCRATES_TITLE = "伏擊貨箱"
 L.WAYLAIDCRATES_DESC = "協助你裝滿伏擊貨箱：顯示貨箱所需的每一捆物品在拍賣場的花費，"
     .. "並在拍賣場加入一個類別，列出你的貨箱還需要的每一件物品，以「拍賣價格」計價。"
-L.WAYLAIDCRATES_COSTS = "每捆花費"
+L.WAYLAIDCRATES_COSTS = "伏擊貨箱花費"
 L.WAYLAIDCRATES_COSTS_DESC = "在伏擊貨箱上，於每一捆物品旁或下方，顯示在拍賣場購買所需的花費"
     .. "（數量乘以該物品的最低直購價）。"
-L.WAYLAIDCRATES_NO_PRICES = "「每捆花費」需要「拍賣場」的「拍賣價格」。"
-L.WAYLAIDCRATES_NO_PRICES_DESC = "沒有拍賣價格時，「每捆花費」沒有東西可以計價，"
-    .. "因此貨箱的提示資訊會像遊戲原本一樣顯示所需物品，不含花費。"
+L.WAYLAIDCRATES_NO_PRICES = "「伏擊貨箱花費」需要「拍賣場」的「拍賣價格」。"
+L.WAYLAIDCRATES_NO_PRICES_DESC = "沒有拍賣價格時，「伏擊貨箱花費」沒有東西可以計價，因此貨箱的提示資訊會像遊戲原本一樣顯示所需物品，不含花費。"
 L.WAYLAIDCRATES_SAMPLE = "要查看花費，請在「拍賣價格」的預覽中選擇貨箱。"
-L.WAYLAIDCRATES_SAMPLE_DESC = "頁面只會顯示一次物品提示資訊，在「拍賣價格」一欄：「每捆花費」會在那裡的"
-    .. "貨箱上顯示花費。"
+L.WAYLAIDCRATES_SAMPLE_DESC = "頁面只會顯示一次物品提示資訊，在「拍賣價格」一欄：「伏擊貨箱花費」會在那裡的貨箱上顯示花費。"
 L.WAYLAIDCRATES_COSTS_POSITION = "位置"
 L.WAYLAIDCRATES_COSTS_POSITION_DESC = "選擇每捆物品的花費在貨箱提示資訊中的位置。"
 L.WAYLAIDCRATES_COSTS_BELOW = "每捆下方"
 L.WAYLAIDCRATES_COSTS_BESIDE = "每捆旁邊"
 L.WAYLAIDCRATES_NO_PRICE = "無價格"
-L.WAYLAIDCRATES_LIST = "拍賣場類別"
+L.WAYLAIDCRATES_LIST = "「伏擊貨箱」類別"
 L.WAYLAIDCRATES_LIST_DESC = "在拍賣場類別的最上方或最下方加入「伏擊貨箱」，列出你的貨箱還需要的每一件物品，"
     .. "扣除背包和銀行中已有的。"
 L.WAYLAIDCRATES_LIST_POSITION = "位置"
@@ -965,8 +983,7 @@ L.UPGRADEARROWS_UNKNOWN_LIST = "沒有權重的屬性：%s"
 
 -- Loot
 L.LOOT_TITLE = "戰利品"
-L.LOOT_DESC = "一次拾取全部物品，在畫面上以幾行顯示你拾取的物品，把需求、貪婪和放棄的擲骰放在你想要的位置，"
-    .. "並替你對不想要的戰利品選擇貪婪或放棄。"
+L.LOOT_DESC = "一次拾取全部物品，在畫面上以幾行顯示你拾取的物品，把需求、貪婪和放棄的擲骰放在你想要的位置，或替你擲一部分，並在背包滿時為戰利品騰出空間。"
 
 -- AutoRoll
 L.AUTOROLL_TITLE = "自動擲骰"
@@ -1033,6 +1050,9 @@ L.LOOTLOG_CHAT_WIDTH = "置頂時使用聊天視窗寬度。自訂寬度會保�
 L.LOOTLOG_GROW = "新行位置"
 L.LOOTLOG_GROW_DESC = "新的一行出現在哪裡：在底部並把舊的行向上推，或在頂部並把它們向下推。"
 L.LOOTLOG_ALIGN_DESC = "各行從記錄的哪一側開始。在右側時，圖示排在最後。"
+L.LOOTLOG_SHADE = "行後陰影"
+L.LOOTLOG_SHADE_DESC = "在每一行後面繪製一條柔和的暗色條，並向一側淡出，讓拾取資訊在明亮的場景中"
+    .. "也清楚易讀。"
 L.LOOTLOG_REPUTATION = "聲望"
 L.LOOTLOG_REPUTATION_DESC = "依陣營顯示你獲得和失去的聲望。"
 L.LOOTLOG_EXPERIENCE = "經驗值"

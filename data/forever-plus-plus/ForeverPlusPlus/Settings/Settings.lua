@@ -3,14 +3,14 @@
 --   Forever++        the Settings page (Page.lua): a tab per group, the group's modules in a list
 --                    with their parts, and the picked module's page. The only place modules turn on
 --                    and off. Every tool page a module draws itself (`BuildPage`) is on its
---                    Tools tab, after the groups' tabs.
+--                    Tools tab, the last of the groups' tabs.
 --     Profiles       which profile this character and new characters use, and the profiles with
 --                    who uses each, to make, rename, delete, share, and move characters between
 --                    (Profiles.lua)
 --     Changelog      the releases in Changelog.lua in a list, with the selected one's notes beside
---                    it, and a By Module checkbox, a search box and the Defaults button at the top
+--                    it, and a By Module checkbox and a search box at the top
 --     About          what the addon is, how many modules are on, the version, links, and the /fpp
---                    commands, with the Defaults button at the top right
+--                    commands
 -- Without subpages (an older Settings API), the Settings page is the only page.
 --
 -- This file has what the pages share, through `S` (ns.SettingsUI): the rows a module's options
@@ -22,7 +22,7 @@ local _, ns = ...
 
 local ipairs, pairs, next, format, type, sort = ipairs, pairs, next, string.format, type, table.sort
 local strlower = string.lower
-local min, max, tostring = math.min, math.max, tostring
+local min, max, tostring, concat = math.min, math.max, tostring, table.concat
 local InCombatLockdown, CreateFrame = InCombatLockdown, CreateFrame
 local wipe = wipe
 local C_Timer = C_Timer
@@ -96,8 +96,8 @@ end
 -- of it) and sized like a plain confirmation: Recommended Defaults | Cancel | Presets..., the last
 -- a menu of Forever++'s presets (Lib/Presets.lua). A preset bases the profile in use on it;
 -- Recommended Defaults on none. With more than one profile, it says it resets the profile in use
--- (Lib/Profiles.lua).
-local function askDefaults()
+-- (Lib/Profiles.lua). The Profiles page's Reset opens it: the one way to reset everything.
+function S.AskDefaults()
     local Profiles = ns.Profiles
     local text = L.DEFAULTS_ASK
     if Profiles.Count() > 1 then
@@ -109,79 +109,93 @@ local function askDefaults()
     })
 end
 
----The off base is already in effect. Escape or dismissing the welcome keeps it.
----Called at login (Init.lua), after ns.Start marks the install fresh (`ns.db.pickPreset`).
-function ns.OfferPresets()
-    if not (ns.db and ns.db.pickPreset) then
-        return
-    end
-    ns.db.pickPreset = nil -- asked once, whatever the answer
-    ns.AfterCombat(function()
-        ns.ConfirmButtons("PRESETS_WELCOME", L.PRESETS_WELCOME, {
-            { text = L.DEFAULTS_RECOMMENDED, fn = function() ns.ApplyPreset() end },
-            ns.Presets.MenuButton(ns.UsePreset),
-        }, L.PRESETS_OFF)
-    end)
-end
-
 -- NEW labels ----------------------------------------------------------------------------------
--- What's marked NEW is the model's to say (Model.MarkNew, Model.IsNew). A marked module, part, or
--- option gets Blizzard's NEW label after its name, the one Blizzard's own new settings get. A
--- module's labels stay while it shows, and go once the player has clicked it and moved on (to
--- another module, or off the page).
+-- What's marked NEW is the model's to say (Model.MarkNew, Model.IsNew, Model.Mark). The word goes
+-- once, after the name of the thing that is new: a module, a part, or an option. What only has
+-- something new in it (a tab, a module or part in the list, a page's head, a folded row) gets a
+-- small dot instead, so one new option doesn't light up four words. A module's marks stay while it
+-- shows, and go once the player has clicked it and moved on (to another module, or off the page).
 
--- Probe: NewFeatureLabelTemplate is Mainline's (LibUIDropDownMenu uses it on Forever).
+-- Blizzard's NEW label, the one its own new settings get, at the size they get it (its Settings
+-- panel's are at 0.8) and without the pulse. Probe: both templates are Mainline's (Forever's own
+-- source, build 71619, has them).
+local LABEL_SCALE = 0.8
+local LABEL = hasTemplate("NewFeatureLabelNoAnimateTemplate") and "NewFeatureLabelNoAnimateTemplate"
+    or "NewFeatureLabelTemplate"
 local function canLabel()
-    return hasTemplate("NewFeatureLabelTemplate")
+    return hasTemplate(LABEL)
 end
 
 local TAG_GAP = 6 -- between a text's end and its label
 local TAG_PADDING = 8 -- the room a label takes after its text, besides its own text
+local DOT = 12 -- the dot's art, which has a faint glow around it
 
--- A function that shows a NEW label just after `text`, a font string, or hides it: the text at most
--- `room` wide, less the label's room while it shows. With `after` (an option's checkbox), the label
--- goes just after that instead, so the text keeps its room and the labels line up beside their
--- checkboxes. It returns how far past the text's end the label reaches (0 while hidden or
--- after `after`), for something after it. The label is made the first time it's needed.
-local function newLabel(parent, text, room, after)
-    local label
-    return function(shown)
-        if shown and not label and canLabel() then
-            label = CreateFrame("Frame", nil, parent, "NewFeatureLabelTemplate")
+---The small dot that says something in here is new, hidden: `size` square, or the marks' size. Nil
+---without its atlas.
+---@param parent table
+---@param size? number
+---@return table? dot a texture for the caller to place
+function S.newDot(parent, size)
+    if not ns.Frames.HasAtlas(Kit.ART.newDot) then
+        return nil
+    end
+    local dot = parent:CreateTexture(nil, "OVERLAY")
+    dot:SetAtlas(Kit.ART.newDot)
+    dot:SetSize(size or DOT, size or DOT)
+    dot:Hide()
+    return dot
+end
+
+-- A function that marks `text`, a font string, just after its end: with "new" (or true) the NEW
+-- label, with "dot" the dot (the label where this client hasn't its art), else nothing. The text is
+-- at most `room` wide, less the mark's room while one shows. It returns how far past the text's end
+-- the mark reaches (0 with none), for something after it. Each is made the first time it's needed.
+local function newLabel(parent, text, room)
+    local label, dot
+    return function(mark)
+        if mark == "dot" and not dot then
+            dot = S.newDot(parent)
+        end
+        local dotted = mark == "dot" and dot ~= nil
+        local worded = mark and not dotted
+        if worded and not label and canLabel() then
+            label = CreateFrame("Frame", nil, parent, LABEL)
+            label:SetScale(LABEL_SCALE)
         end
         local tag = 0
-        if shown and label and label.Label then
-            tag = ns.Text.Width(label.Label) -- Blizzard's own NEW, in the game's language
-        elseif shown then
-            tag = 26
+        if dotted then
+            tag = DOT
+        elseif worded and label and label.Label then
+            tag = ns.Text.Width(label.Label) * LABEL_SCALE -- Blizzard's own NEW, in the game's language
+        elseif worded then
+            tag = 26 * LABEL_SCALE
         end
         local full = ns.Text.Width(text)
-        local beside = shown and after
-        local inline = shown and not beside
-        text:SetWidth(min(full + 2, room - (inline and tag + TAG_PADDING or 0)))
+        text:SetWidth(min(full + 2, room - (mark and tag + TAG_PADDING or 0)))
+        -- After the text's end, or where it's cut short.
+        local from = min(full, text:GetWidth()) + (dotted and TAG_GAP / 2 or TAG_GAP)
+        if dot then
+            dot:ClearAllPoints()
+            dot:SetPoint("LEFT", text, "LEFT", from, 0)
+            dot:SetShown(dotted)
+        end
         if label then
             -- Half the label's text past where it starts: the template centers its text on the
-            -- frame. On the text's line, it starts after the text, or where it's cut short.
+            -- frame. Its offsets are in its own scale.
             label:ClearAllPoints()
-            if beside then
-                label:SetPoint("CENTER", after, "RIGHT", TAG_GAP + tag / 2, 0)
-            else
-                local width = min(full, text:GetWidth())
-                label:SetPoint("CENTER", text, "LEFT", width + TAG_GAP + tag / 2, 0)
-            end
-            label:SetShown(shown and true or false)
+            label:SetPoint("CENTER", text, "LEFT", (from + tag / 2) / LABEL_SCALE, 0)
+            label:SetShown(worded and true or false)
         end
-        return inline and TAG_GAP + tag or 0
+        return mark and TAG_GAP + tag or 0
     end
 end
 S.newLabel = newLabel
 
--- An update that keeps a NEW label just after `text` while `isNew()` is true. With `after`, as
--- newLabel.
-local function newMark(parent, text, room, isNew, after)
-    local show = newLabel(parent, text, room, after)
+-- An update that marks `text` as `getMark()` says, as newLabel's function takes it.
+local function newMark(parent, text, room, getMark)
+    local show = newLabel(parent, text, room)
     return function()
-        return show(isNew())
+        return show(getMark())
     end
 end
 S.newMark = newMark
@@ -290,9 +304,9 @@ function S.optionSwitch(module, option)
 end
 
 function S.optionLive(module, option)
-    -- Choose the output before enabling a part that would create a general macro.
-    if option.prepare and option.part and not option.requires then
-        local control = ns.PartControl(module, option.part)
+    -- Choose the output before enabling a module or part that would create a general macro.
+    if option.prepare and not option.requires then
+        local control = ns.Switch(option.part and module.name .. ":" .. option.part or module.name)
         return control and control.Offered() and (not option.available or option.available())
     end
     local switch = S.optionSwitch(module, option)
@@ -344,14 +358,6 @@ S.actionFn = actionFn
 local ROW_HEIGHT = 26 -- an option's row, as in Blizzard's lists
 local INDENT = 10 -- an option under another (`requires`)
 local CONTROL_LEFT = 165 -- where an option's control starts, after its name, unless the view says
-
--- Our Defaults button (askDefaults) at the top right of a page we draw: Changelog, About.
-local function addPageDefaults(frame)
-    local button = newButton(frame, SETTINGS_DEFAULTS or L.HOME_DEFAULTS, 96, askDefaults)
-    button:SetPoint("TOPRIGHT", -10, -18)
-    return button
-end
-S.addPageDefaults = addPageDefaults
 
 -- A padlock, Blizzard's own (the group finder's, the quest log's), for a locked module. Probe: the
 -- atlases are Mainline's, seen in the Forever UI source (build 70862); the file is older art.
@@ -486,12 +492,18 @@ local function controlLeft(view)
     return view.controlLeft or CONTROL_LEFT
 end
 
+-- How wide a row is: the view, or on a wide one what `S.setColumns` leaves it, so the undo arrow and
+-- the hover wash end just past the control.
+local function rowWidth(view)
+    return view.rowWidth or view:GetWidth()
+end
+
 -- A row: `text` on the left, gold while `on()` and grey otherwise, and the space after it for a
 -- control. Shown only while `shown()` is true, when given.
 local function addRow(view, text, indent, on, shown)
     local row = CreateFrame("Frame", nil, view)
     row:EnableMouse(true)
-    row:SetWidth(view:GetWidth())
+    row:SetWidth(rowWidth(view))
     local label = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     label:SetPoint("LEFT", 4 + indent, 0)
     label:SetWidth(controlLeft(view) - 8 - indent)
@@ -532,6 +544,22 @@ local SLIDER_WIDTH = 180
 local RESET_SIZE = 20
 S.RESET_SIZE = RESET_SIZE
 
+-- The most room an option's name gets before its control, and the most a row's controls get. A row
+-- as wide as our window put a checkbox some 700 pixels from its name; Blizzard's own rows start
+-- their controls about 240 in, however wide the panel.
+local NAME_WIDE, CONTROL_WIDE = 240, 330
+S.CONTROL_WIDE = CONTROL_WIDE
+
+---Says where a view's controls start and its rows end: `column` in from the right edge of `wide`,
+---or NAME_WIDE after the names' left where that's nearer.
+---@param view table
+---@param wide number
+---@param column number
+function S.setColumns(view, wide, column)
+    view.controlLeft = min(wide - column - RESET_SIZE, NAME_WIDE)
+    view.rowWidth = min(wide, view.controlLeft + CONTROL_WIDE + RESET_SIZE)
+end
+
 -- How wide a slider's value label gets: the wider of its text at the slider's two ends.
 local function valueWidth(parent, option)
     local measure = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -566,12 +594,12 @@ local function defaultText(module, option)
     return value and L.SETTINGS_CHECKED or L.SETTINGS_UNCHECKED
 end
 
--- The undo arrow at the end of an option's row (and the slider in it, `pair`), shown while either
--- isn't what a reset gives (its base: the profile's preset's value, else its default), that puts
--- them back. Like the undo buttons on Blizzard's Talents and Transmog windows. Probe: their
--- atlases are Mainline's; without one, no arrow.
-local function addResetButton(view, row, module, option, pair, on)
-    local keys = { option, pair }
+-- The undo arrow at the end of an option's row (and the slider in it, `pair`; or `all` the options
+-- of a look folded into the row), shown while any isn't what a reset gives (its base: the profile's
+-- preset's value, else its default), that puts them back. Like the undo buttons on Blizzard's
+-- Talents and Transmog windows. Probe: their atlases are Mainline's; without one, no arrow.
+local function addResetButton(view, row, module, option, pair, on, all)
+    local keys = all or { option, pair }
     local button, icon = Kit.NewResetButton(row, RESET_SIZE, function()
         for _, each in ipairs(keys) do
             ns.ResetOption(module.name, each.key) -- forgets the choice, not just the value
@@ -595,6 +623,12 @@ local function addResetButton(view, row, module, option, pair, on)
         local text = defaultText(module, option)
         if pair then
             text = format(L.SETTINGS_RESET_PAIR, text, defaultText(module, pair))
+        elseif all then
+            local lines = {}
+            for i, each in ipairs(all) do
+                lines[i] = format("%s: %s", each.name, defaultText(module, each))
+            end
+            text = "\n" .. concat(lines, "\n")
         end
         showTooltip(self, option.cvar and L.SETTINGS_RESET_GAME or L.SETTINGS_RESET,
             format(L.SETTINGS_RESET_TO, text))
@@ -669,17 +703,16 @@ local function addOptionRow(view, module, option, byKey, done, gate, base, name)
         box = newCheckbox(row, 30, function(checked) setOption(module, option, checked) end)
         box:SetPoint("LEFT", left, 0)
     end
-    -- The name wraps narrower while it's marked NEW, so the row's height follows it, unless the
-    -- mark goes after a lone checkbox instead. A slider in the row has no name of its own here, so
-    -- its mark goes on the row's.
+    -- The name wraps narrower while it's marked NEW, so the row's height follows it. A slider in
+    -- the row has no name of its own here, so its mark goes on the row's.
     local mark = newMark(row, label, left - 8 - indent, function()
         return Model.IsNew(option) or (pair and Model.IsNew(pair)) or false
-    end, not paired and box or nil)
+    end)
     updates[#updates + 1] = function()
         mark()
         row:SetHeight(max(ROW_HEIGHT, label:GetStringHeight() + 8))
     end
-    local room = view:GetWidth() - left - RESET_SIZE
+    local room = rowWidth(view) - left - RESET_SIZE
     -- Blizzard's hover wash, from just left of the name to the row's end, over the row and its
     -- controls alike (each follows it as it's made below).
     local _, hover = Kit.AddHoverWash(row, indent)
@@ -737,12 +770,126 @@ local function addOptionRow(view, module, option, byKey, done, gate, base, name)
     return row
 end
 
--- A row with a button: one of `module.actions`, the module's notice, or the way to a tool page.
+-- A part with nothing under it (a `switch` row of Model.Rows), as one row: its checkbox at the left,
+-- where a band's is, its name, and what it does in gray under that, in at most two lines with the
+-- whole of it in the tooltip. `ticked()` is called after the player turns it on.
+local SWITCH_TEXT = 34 -- where its name and line start
+local function addSwitchRow(view, module, part, ticked)
+    local option = part.option
+    local wide = rowWidth(view)
+    local row = CreateFrame("Frame", nil, view)
+    row:EnableMouse(true)
+    local function on()
+        return S.optionLive(module, option)
+    end
+    local box = newCheckbox(row, 24, function(checked)
+        setOption(module, option, checked)
+        if checked and ticked then
+            ticked()
+        end
+    end)
+    box:SetPoint("TOPLEFT", 5, -3)
+    local title = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    title:SetPoint("TOPLEFT", SWITCH_TEXT, -3)
+    title:SetJustifyH("LEFT")
+    title:SetWordWrap(false)
+    title:SetText(part.name)
+    local line = row:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    line:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -2)
+    line:SetWidth(wide - SWITCH_TEXT - RESET_SIZE - 8)
+    line:SetJustifyH("LEFT")
+    line:SetText("X\nX")
+    local most = line:GetStringHeight()
+    line:SetText(option.description or "")
+    if line.SetMaxLines then
+        line:SetMaxLines(2) -- longer text ends in "..."
+    end
+    local tall = min(line:GetStringHeight(), most)
+    line:SetHeight(max(tall, 1))
+    row:SetSize(wide, max(30, 3 + title:GetStringHeight() + 2 + tall + 5))
+    addEntry(view, row)
+    view.optionRows[option.key] = addFound(view, row)
+    local _, hover = Kit.AddHoverWash(row, 0)
+    hover(box)
+    hover(addResetButton(view, row, module, option, nil, on))
+    local mark = newMark(row, title, wide - SWITCH_TEXT - RESET_SIZE - 8, function()
+        return Model.Mark(module, option.key)
+    end)
+    addTooltip(row, part.name, S.optionDescription(option), box)
+    view.updates[#view.updates + 1] = function()
+        box:SetChecked(S.checked(module, option))
+        box:SetEnabled(on())
+        local lit = module.db.enabled and not module.locked and ns.PartOn(module, option.key)
+        title:SetFontObject(lit and "GameFontNormal" or "GameFontDisable")
+        mark()
+    end
+    return row
+end
+S.addSwitchRow = addSwitchRow
+S.SWITCH_INDENT = SWITCH_TEXT - 4 -- under a switch's name, for a notice of it
+
+-- What a folded look says it comes to (Model.LookState).
+local LOOK_STATES = { global = L.SETTINGS_LOOK_GLOBAL, default = L.SETTINGS_LOOK_DEFAULT, custom = L.SETTINGS_LOOK_CUSTOM }
+
+-- The one row that stands for the options of a look (a `look` row of Model.Rows): its name, a plus,
+-- and what they come to. A click opens them under it and folds them away again: `isOpen()` says
+-- whether they show, and `toggle()` turns that round.
+local function addLookRow(view, module, look, indent, isOpen, toggle)
+    local options, tips = {}, {}
+    for i, each in ipairs(look.options) do
+        options[i], tips[i] = each.option, each.option.name
+    end
+    local first = options[1]
+    local function on()
+        return S.optionLive(module, first)
+    end
+    local function shown()
+        for _, option in ipairs(options) do
+            if not option.shown or option.shown(module.db) then
+                return true
+            end
+        end
+        return false
+    end
+    local name = look.look == "text" and L.SETTINGS_LOOK_TEXT or L.SETTINGS_LOOK_BOX
+    indent = indent + look.depth * INDENT
+    local row, label = addRow(view, name, indent, on, shown)
+    local left = controlLeft(view)
+    local plus = Kit.NewListToggle(row, 16, toggle)
+    plus:SetPoint("LEFT", left + 7, 0)
+    local state = Kit.NewLink(row, "", toggle)
+    state:SetPoint("LEFT", plus, "RIGHT", 6, 0)
+    local _, hover = Kit.AddHoverWash(row, indent)
+    hover(plus)
+    hover(state)
+    hover(addResetButton(view, row, module, first, nil, on, options))
+    row:SetScript("OnMouseUp", toggle)
+    addTooltip(row, name, format(look.look == "text" and L.SETTINGS_LOOK_TEXT_DESC or L.SETTINGS_LOOK_BOX_DESC,
+        concat(tips, ", ")), plus, state)
+    local mark = newMark(row, label, left - 8 - indent, function()
+        for _, option in ipairs(options) do
+            if Model.IsNew(option) then
+                return not isOpen() and "dot"
+            end
+        end
+    end)
+    view.updates[#view.updates + 1] = function()
+        plus.SetOpen(isOpen())
+        state.SetLabel(LOOK_STATES[Model.LookState(module, look)])
+        mark()
+    end
+    return row
+end
+S.addLookRow = addLookRow
+
+-- A row with a button: one of `module.actions`, or the way to a tool page, which with `link` is a
+-- gold link instead, since it only opens something.
 -- `title` heads its tooltip when `text` isn't plain. `indent` moves its name in from the left.
-local function addButtonRow(view, text, on, shown, button, fn, tooltip, title, indent)
+local function addButtonRow(view, text, on, shown, button, fn, tooltip, title, indent, link)
     local row = addRow(view, text, indent or 0, on, shown)
     local left = controlLeft(view)
-    local control = newButton(row, button, min(180, view:GetWidth() - left - 16), fn)
+    local control = link and Kit.NewLink(row, button, fn)
+        or newButton(row, button, min(180, rowWidth(view) - left - 16), fn)
     control:SetPoint("LEFT", left + 6, 0)
     if on then
         view.updates[#view.updates + 1] = function()
@@ -753,50 +900,73 @@ local function addButtonRow(view, text, on, shown, button, fn, tooltip, title, i
     return row
 end
 
--- Sets a key, and says why when the game won't take it.
-local function bindKey(entry, key)
-    if ns.Bindings.Set(entry.binding, key) then
-        return
+-- What a key button says when nothing else shows it: only that something went wrong, in the middle
+-- of the screen as the game says it.
+local function sayError(text, bad)
+    if bad then
+        ns.Frames.ErrorMessage(text)
     end
-    ns.Frames.ErrorMessage(InCombatLockdown() and _G.ERR_NOT_IN_COMBAT or L.SETTINGS_KEY_WHEEL)
 end
 
--- A row with a key binding of the module's (`entry`, one of `module.keys`), on a button like those
--- of Blizzard's Key Bindings: a click waits for a key, a right click takes the key off. A key
--- something else uses is asked about first. `name` is the row's label.
-local function addKeyRow(view, module, entry, indent, name)
+---A button with one of a key binding's keys (`entry`, one of `module.keys`), as those of Blizzard's
+---Key Bindings: a click waits for a key, a right click takes the key off, and a click on another
+---one goes on to it. A key something else uses is asked about first. `button.paint()` shows the key
+---it has now, greyed out while `on()` is false, and `button.SetRoom(width)` sizes it.
+---@param parent table
+---@param entry table
+---@param slot number which of its keys: 1 or 2
+---@param width number
+---@param on fun(): boolean
+---@param within? table the scroll frame it's in, if any
+---@param say? fun(text: string?, bad: boolean?) shows what's being bound and how it went, nil for nothing now; without it only errors show, in the middle of the screen
+---@return table button
+function S.newKeyButton(parent, entry, slot, width, on, within, say)
     local Bindings = ns.Bindings
-    local function on()
-        return Model.KeyOn(module, entry)
-    end
-    local row = addRow(view, name, indent or 0, on)
-    view.optionRows[entry.binding] = addFound(view, row)
-    local left = controlLeft(view)
+    say = say or sayError
     local template = "KeyBindingFrameBindingButtonTemplate"
     local native = ns.Frames.HasTemplate(template)
-    local button = CreateFrame("Button", nil, row, native and template or "UIPanelButtonTemplate")
-    button:SetSize(min(180, view:GetWidth() - left - 16), 22)
-    button:SetPoint("LEFT", left + 6, 0)
+    local button = CreateFrame("Button", nil, parent, native and template or "UIPanelButtonTemplate")
     button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-    local function paint()
-        local waiting = Bindings.Waiting() == entry.binding
+    Bindings.AddButton(button, entry.binding, slot, within)
+    function button.SetRoom(room)
+        button:SetSize(room, 22)
+        -- The template's label and glow are made for its own list's button, 160 wide.
+        if native and button.Text then
+            button.Text:SetWidth(room - 10)
+        end
+        if button.SelectedHighlight then
+            button.SelectedHighlight:SetWidth(room)
+        end
+    end
+    button.SetRoom(width)
+    function button.paint()
+        local binding, at = Bindings.Waiting()
+        local waiting = binding == entry.binding and at == slot
         if waiting then
             button:SetText(L.SETTINGS_KEY_PRESS)
         else
-            button:SetText(Bindings.Text(entry.binding) or format("|cff808080%s|r", L.SETTINGS_KEY_NONE))
+            button:SetText(Bindings.Text(entry.binding, slot) or ns.Colors.Gray(L.SETTINGS_KEY_NONE))
         end
         if button.SelectedHighlight then
             button.SelectedHighlight:SetShown(waiting)
         end
         button:SetEnabled(on())
     end
+    local function bindKey(key)
+        if Bindings.Set(entry.binding, key, slot) then
+            say(L.SETTINGS_KEY_BOUND)
+        else
+            say(InCombatLockdown() and _G.ERR_NOT_IN_COMBAT or L.SETTINGS_KEY_WHEEL, true)
+        end
+    end
     button:SetScript("OnClick", function(_, mouseButton)
         if InCombatLockdown() then
-            ns.Frames.ErrorMessage(_G.ERR_NOT_IN_COMBAT)
+            say(_G.ERR_NOT_IN_COMBAT, true)
             return
         elseif mouseButton == "RightButton" then
-            Bindings.Clear(entry.binding)
-            paint()
+            Bindings.Clear(entry.binding, slot)
+            say(nil)
+            button.paint()
             return
         end
         if PlaySound and SOUNDKIT then
@@ -806,35 +976,74 @@ local function addKeyRow(view, module, entry, indent, name)
             local used = Bindings.UsedBy(key, entry.binding)
             if used then
                 ns.Confirm("SETTINGS_KEY", "%s", function()
-                    bindKey(entry, key)
+                    bindKey(key)
                 end, format(L.SETTINGS_KEY_ASK, GetBindingText(key) or key, used, entry.name))
             else
-                bindKey(entry, key)
+                bindKey(key)
             end
-        end, paint)
-        paint()
+        end, function()
+            say(nil)
+            button.paint()
+        end, slot)
+        say(format(L.SETTINGS_KEY_ASSIGN, entry.name, GetBindingText("ESCAPE") or "ESCAPE"))
+        button.paint()
     end)
-    view.updates[#view.updates + 1] = paint
-    local description = format("%s\n\n|cff20ff20%s|r", L.SETTINGS_KEY_DESC, L.SETTINGS_KEY_UNBIND)
-    addTooltip(row, entry.name, S.optionDescription({ description = description, available = entry.available,
-        needs = entry.needs }), button)
+    return button
+end
+
+---What a key button's tooltip says it does, and in red what the key needs first (`needs`).
+---@param entry table one of `module.keys`
+---@return string|function|nil
+function S.keyDescription(entry)
+    return S.optionDescription({
+        description = format("%s\n\n|cff20ff20%s|r", L.SETTINGS_KEY_DESC, L.SETTINGS_KEY_UNBIND),
+        available = entry.available, needs = entry.needs,
+    })
+end
+
+-- A row with a key binding of the module's (`entry`, one of `module.keys`), its first key on a
+-- button; the Key Bindings page (Keys.lua) has both. `name` is the row's label.
+local function addKeyRow(view, module, entry, indent, name)
+    local function on()
+        return Model.KeyOn(module, entry)
+    end
+    local row = addRow(view, name, indent or 0, on)
+    view.optionRows[entry.binding] = addFound(view, row)
+    local left = controlLeft(view)
+    local button = S.newKeyButton(row, entry, 1, min(180, rowWidth(view) - left - 16), on,
+        view.scroll or view.clip)
+    button:SetPoint("LEFT", left + 6, 0)
+    view.updates[#view.updates + 1] = button.paint
+    addTooltip(row, entry.name, S.keyDescription(entry), button)
     return row
 end
 S.addKeyRow = addKeyRow
 
 -- A gray row across the view while `shown()` is true (always without one): a module's notice, or
--- a conflict between two options. With `button`, a button after the text that calls `fn`.
--- `tooltip` goes under `text` in the row's tooltip; without it there's none.
-local function addGrayRow(view, text, shown, button, fn, tooltip)
-    local gray = format("|cff999999%s|r", text)
-    local title = tooltip and { text = text, wrap = true } or text
+-- a conflict between two options. With `button`, a button right after the text that calls `fn`, or
+-- with `link` a gold link, for one that only goes somewhere (Go To).
+-- `tooltip` goes under `text` in the row's tooltip; without it there's none. `indent` moves it in
+-- from the left.
+local function addGrayRow(view, text, shown, button, fn, tooltip, link, indent)
+    local wide = view:GetWidth()
+    local row, label = addRow(view, text, indent or 0, nil, shown)
+    row:SetWidth(wide)
+    label:SetFontObject("GameFontDisable")
+    local control
+    local room = wide - 8 - (indent or 0)
     if button then
-        return addButtonRow(view, gray, nil, shown, button, fn, tooltip, title)
+        if link then
+            control = Kit.NewLink(row, button, fn)
+        else
+            control = newButton(row, button, 110, fn)
+            control:SetWidth(min(200, max(110, (control:GetTextWidth() or 0) + 28)))
+        end
+        room = room - control:GetWidth() - 20
+        control:SetPoint("LEFT", label, "RIGHT", 12, 0)
     end
-    local row, label = addRow(view, gray, 0, nil, shown)
-    label:SetWidth(view:GetWidth() - 8)
+    label:SetWidth(min(ns.Text.Width(label) + 2, room))
     row:SetHeight(max(ROW_HEIGHT, label:GetStringHeight() + 8))
-    addTooltip(row, title, tooltip)
+    addTooltip(row, tooltip and { text = text, wrap = true } or text, tooltip, control)
     return row
 end
 
@@ -880,7 +1089,7 @@ local DEBUG_CONTROL = 170
 ---@param frame table the empty page
 function S.BuildDebugPage(frame)
     local module = ns.modules.Debug
-    Kit.AddPageTitle(frame, module.pageTitle or module.title)
+    Kit.AddPageTitle(frame, module.pageTitle or module.title, nil, module)
     local scroll = Kit.NewScroll(frame)
     scroll:SetPoint("TOPLEFT", 4, -60)
     scroll:SetPoint("BOTTOMRIGHT", -28, 8)
@@ -898,7 +1107,7 @@ function S.BuildDebugPage(frame)
         end
         built = width
         local each = Kit.NewView(scroll, width)
-        each.controlLeft = width - DEBUG_CONTROL - RESET_SIZE
+        S.setColumns(each, width, DEBUG_CONTROL)
         scroll:SetScrollChild(each)
         S.AddDebugRows(each, debugOn)
         view = each
@@ -1117,9 +1326,9 @@ function ns.OpenSettings(name, key)
 end
 
 ---Opens a module's tool page (`BuildPage`), or a part's, on the Settings page's Tools tab, where
----a page whose module or part is off says what to turn on, with a button that does. A Developer
----group page whose module is off isn't on the tab: its module opens instead, on the Developer
----tab, where it's turned on.
+---one that's off is turned on: a tool of the tab's own (Console Variables) shows its options then,
+---and another tab's module's page says what to turn on, with a button that does. A page the tab
+---doesn't list (a locked part's) opens its module instead.
 ---@param name string a module
 ---@param partKey? string the part whose page it is
 ---@return boolean opened false when this client's Settings can't open to it

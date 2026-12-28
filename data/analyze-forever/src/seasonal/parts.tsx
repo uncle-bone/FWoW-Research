@@ -11,6 +11,8 @@ export interface Look {
   /** Hangs under the top bar in place of the plain colour strip. */
   Garland?: () => ReactNode;
   overlay?: OverlayLook;
+  /** A picture for the overlay's button instead of words. It gets a cross over it while the button stops the overlay. */
+  overlayButton?: { Icon: () => ReactNode; start: string; stop: string };
 }
 
 const WHOLE = 'M0 -110 L62 0 H-62 Z';

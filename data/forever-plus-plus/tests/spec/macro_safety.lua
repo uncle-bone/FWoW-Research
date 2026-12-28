@@ -20,8 +20,8 @@ local ns, _, broken = T.Whole(function(e)
 end)
 assert(#broken == 0, table.concat(broken))
 local m = ns.modules.Macros
-local a, accept = m.internal
-m.enabled, m.db = true, { managed = {}, left = {} }
+local a, accept = m.macros
+m.enabled, m.On, ns.db = true, function() end, {}
 local said = 0
 ns.Frames.ErrorMessage = function() said = said + 1 end
 ns.Confirm = function(_, _, fn) accept = fn end
@@ -37,7 +37,7 @@ said = 0
 eq(a.Write(name, "third"), false, "rejects external changes")
 a.Write(name, "fourth")
 eq(said, 1, "says so once")
-eq(m.db.left[name], "player edit", "and remembers which text, for the next login")
+eq(ns.db.macros.left[name], "player edit", "and remembers which text, for the next login")
 list[1] = "another edit"
 a.Write(name, "third")
 eq(said, 2, "a new edit is said again")
@@ -94,10 +94,10 @@ local edited = {
     "#showtooltip" .. CLICK .. "\n/cast [mod:shift,@player] Thorns", ours[3] .. "\n/dance",
 }
 local function try(macro, body)
-    name, list[1], list[121], m.db.managed = macro, nil, nil, {}
+    name, list[1], list[121], ns.db.macros = macro, nil, nil, nil
     a.Want(name)
     a.Pickup(name, function() a.Write(name, "made") end) -- reads the list of names again
-    list[1], m.db.managed = body, {}
+    list[1], ns.db.macros = body, nil
     return a.Write(name, "new") and list[1] == "new"
 end
 for i, body in ipairs(ours) do
@@ -108,14 +108,14 @@ for i, body in ipairs(edited) do
     eq(list[1], body, "and keeps its text " .. i)
 end
 list[1] = ours[3]
-m.db.managed = { ["Buff - F++"] = "written since" }
+ns.db.macros = { managed = { ["Buff - F++"] = "written since" } }
 a.Want("Buff - F++")
 eq(a.Write("Buff - F++", "new"), false, "one with a record is never taken over by its shape")
 
 -- After a relog the game may give the text back with a line break at its end.
 for _, ending in ipairs({ "\n", "\r\n", " \n" }) do
-    list[1], m.db.managed = "ours" .. ending, { [name] = "ours" }
-    eq(a.Managed(name), true, "still ours after a relog")
+    list[1], ns.db.macros = "ours" .. ending, { managed = { [name] = "ours" } }
+    eq(ns.Macros.Managed(name), true, "still ours after a relog")
     eq(a.Write(name, "new") and list[1], "new", "and goes on updating")
     eq(try("Buff - F++", ours[3] .. ending), true, "an old release's too")
 end
@@ -130,7 +130,7 @@ for i, body in ipairs({ "#showtooltip", use .. "[combat] item:1; item:2", use ..
     use .. "[combat] item:1; Conjure Food(Rank 7)\n/use [combat] item:2",
     use .. "[nocombat] Conjure Food" }) do
     eq(try("Health - F++", body), true, "Health's old macro " .. i .. " goes on updating")
-    list[1], m.db.managed = body .. "\n", { [name] = "behind" }
+    list[1], ns.db.macros = body .. "\n", { managed = { [name] = "behind" } }
     eq(a.Write(name, "new"), true, "with a record that's behind too " .. i)
     eq(try("Mana - F++", body), true, "and Mana's " .. i)
 end

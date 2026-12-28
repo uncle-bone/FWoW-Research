@@ -29,6 +29,7 @@ local module = ns.NewModule("CompassBar", L.COMPASSBAR_DESC, {
     letters = "all",
     ticks = "dots",
     numbers = true,
+    dialColor = "gold", -- the numbers' and ticks': a key of DIAL_COLORS, or the player's own
     heading = false,
     background = "frame",
     -- The Frame background's box: a tooltip's, solid, as it always was.
@@ -64,11 +65,20 @@ module.group = "map"
 module.added = "1.5.0"
 module.quickToggle = "world"
 ns.Fonts.MigrateSmooth("CompassBar", "smooth")
+ns.Store.Keep(54, "CompassBar", { dialColor = "cream" }) -- the one color it had up to 1.10.0
 ns.Fonts.Follow(module, function(self)
     self:OnOptionChanged("outline")
 end)
 
 local PIXELS = L.ICONMARK_PIXELS
+
+local Colors = ns.Colors
+local DIAL_COLORS = {
+    { "gold", L.PRICE_COLOR_GOLD, Colors.GOLD[1], Colors.GOLD[2], Colors.GOLD[3] },
+    { "white", L.PRICE_COLOR_WHITE, 1, 1, 1 },
+    { "gray", L.PRICE_COLOR_GRAY, Colors.GRAY_TEXT[1], Colors.GRAY_TEXT[2], Colors.GRAY_TEXT[3] },
+    { "cream", L.COMPASSBAR_COLOR_CREAM, 0.85, 0.81, 0.7 },
+}
 
 local function isFrame(db)
     return db.background == "frame"
@@ -145,6 +155,9 @@ module.options = ns.Options({
         } },
     { key = "numbers", name = L.COMPASSBAR_NUMBERS, description = L.COMPASSBAR_NUMBERS_DESC,
         section = L.COMPASSBAR_SECTION_BAR },
+    Colors.Option("dialColor", DIAL_COLORS, { name = L.COMPASSBAR_DIAL_COLOR,
+        description = L.COMPASSBAR_DIAL_COLOR_DESC, section = L.COMPASSBAR_SECTION_BAR, added = "2.0.0",
+        shown = function(db) return db.numbers or db.ticks ~= "off" end }),
     { key = "heading", name = L.COMPASSBAR_HEADING, description = L.COMPASSBAR_HEADING_DESC,
         section = L.COMPASSBAR_SECTION_BAR },
     -- The bar's letters and numbers, and the markers' names and distances: last in Bar, after the
@@ -221,7 +234,7 @@ end
 local NODE_COLORS = {
     herb = { 0.35, 0.85, 0.35 },
     ore = { 0.95, 0.6, 0.25 },
-    treasure = { 1, 0.82, 0 },
+    treasure = ns.Colors.GOLD,
     fish = { 0.35, 0.65, 1 },
 }
 
@@ -428,6 +441,10 @@ local function build()
         return t
     end
     local height = db.height
+    local r, g, b = Colors.Read(DIAL_COLORS, db.dialColor)
+    if not r then
+        r, g, b = Colors.GOLD[1], Colors.GOLD[2], Colors.GOLD[3]
+    end
     for angle = 0, 360 - STEP, STEP do
         local cardinal, between = angle % 90 == 0, angle % 45 == 0 and angle % 90 ~= 0
         local region
@@ -440,15 +457,15 @@ local function build()
         elseif db.numbers and angle % 15 == 0 then
             region = fontString("GameFontHighlight", max(8, floor(height * 0.36)))
             region:SetText(tostring(angle))
-            region:SetTextColor(0.8, 0.76, 0.68)
+            region:SetTextColor(r * 0.94, g * 0.94, b * 0.94) -- a touch darker: bigger than a tick
         elseif db.ticks == "dots" and angle % 15 == 0 then
             region = texture()
             local size = angle % 45 == 0 and 4 or 3
-            region:SetColorTexture(0.85, 0.81, 0.7, 0.9)
+            region:SetColorTexture(r, g, b, 0.9)
             region:SetSize(size, size)
         elseif db.ticks == "lines" then
             region = texture()
-            region:SetColorTexture(0.85, 0.81, 0.7, 0.9)
+            region:SetColorTexture(r, g, b, 0.9)
             region:SetSize(1, floor(height * (angle % 15 == 0 and 0.42 or 0.22)))
         end
         if region then
@@ -546,7 +563,7 @@ local function addQuests(px, py, selected)
         end
     end
     -- The log's quests the game has no spot for, as nearly every Classic quest: QuestieDB's
-    -- estimate on this map, while Compatible Addons' QuestieDB is on (Lib/WorldMap.lua).
+    -- estimate on this map, while Use Installed Addons' QuestieDB is on (Lib/WorldMap.lua).
     local count = C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetNumQuestLogEntries() or 0
     for index = 1, count do
         local info = C_QuestLog.GetInfo(index)
@@ -905,17 +922,22 @@ local function draw(heading, facing, sample)
     -- The bar's own width, not the setting's: the page's bar is no wider than the page has room for.
     local width, half = bar:GetWidth(), db.fov / 2
     local fade = db.fadeEdges and width * EDGE_FADE or nil
-    for _, mark in ipairs(marks) do
-        local delta = wrap(mark.angle - heading)
-        local region = mark.region
-        if abs(delta) > half then
-            region:Hide()
-        else
-            local x = width / 2 + delta * width / db.fov
-            region:ClearAllPoints()
-            region:SetPoint("CENTER", strip, "LEFT", x, 0)
-            region:SetAlpha(fade and min(1, min(x, width - x) / fade) or 1)
-            region:Show()
+    -- The marks go by the heading alone, so they stay as they are while the player runs straight or
+    -- stands still. What they were last laid out for is kept on their list, which build() empties.
+    if marks.heading ~= heading or marks.width ~= width or marks.half ~= half or marks.fade ~= fade then
+        marks.heading, marks.width, marks.half, marks.fade = heading, width, half, fade
+        for _, mark in ipairs(marks) do
+            local delta = wrap(mark.angle - heading)
+            local region = mark.region
+            if abs(delta) > half then
+                region:Hide()
+            else
+                local x = width / 2 + delta * width / db.fov
+                region:ClearAllPoints()
+                region:SetPoint("CENTER", strip, "LEFT", x, 0)
+                region:SetAlpha(fade and min(1, min(x, width - x) / fade) or 1)
+                region:Show()
+            end
         end
     end
     -- The markers.
@@ -1133,7 +1155,7 @@ end
 
 function module:OnOptionChanged(key)
     if key == "width" or key == "height" or key == "letters" or key == "ticks" or key == "numbers"
-        or key == "background" or key == "frameBorder" or key == "frameBorderStyle"
+        or key == "dialColor" or key == "background" or key == "frameBorder" or key == "frameBorderStyle"
         or key == "frameBorderSize" or key == "frameBackground" or key == "outline" or key == "smooth" then
         place()
     end

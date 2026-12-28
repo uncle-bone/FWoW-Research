@@ -35,12 +35,14 @@ env.ChatFrame1 = false -- mask the fallback frame stub
 eq(width.available(), true, "no chat frame uses custom width")
 eq(loot.db.width, 300, "docking preserves custom width")
 local tools = ns.modules.Tooltips
-tools.db = { itemBorder = true }
+tools.db = { itemBorder = true, iconsBorder = true }
 eq(ns.ItemTooltip.BorderEnabled(), false, "border owner off")
 tools.enabled = true
 eq(ns.ItemTooltip.BorderEnabled(), true, "border available")
 tools.db.itemBorder = false
 eq(ns.ItemTooltip.BorderEnabled(), false, "item border off")
+tools.db.itemBorder, tools.db.iconsBorder = true, false
+eq(ns.ItemTooltip.BorderEnabled(), false, "border's part off")
 for _, m in pairs(ns.modules) do
     for _, row in ipairs(model.Notices(m)) do
         if row.goTo then

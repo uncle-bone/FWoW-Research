@@ -98,7 +98,7 @@ ns.Data.overlaps = {
         on = leatrix("AutomateGossip") }, -- Automate gossip
     { addon = "Leatrix_Plus", title = "Leatrix Plus", module = "Loot", part = "fastLoot",
         on = leatrix("FasterLooting") }, -- Faster auto loot
-    { addon = "Leatrix_Plus", title = "Leatrix Plus", module = "Bags", part = "easyDelete",
+    { addon = "Leatrix_Plus", title = "Leatrix Plus", module = "ItemPopups", part = "easyDelete",
         on = leatrix("EasyItemDestroy") }, -- Easy item destroy
     { addon = "Leatrix_Plus", title = "Leatrix Plus", module = "Minimap", part = "square",
         on = leatrix("SquareMinimap", "MinimapModder") }, -- Square minimap
@@ -158,6 +158,6 @@ ns.Data.overlaps = {
             local db = module and type(module.db) == "table" and module.db.profile
             return type(db) == "table" and db.level == true
         end },
-    { addon = "Prat-3.0", title = "Prat", module = "ChatText", part = "chatLinkTooltips",
+    { addon = "Prat-3.0", title = "Prat", module = "ChatTools", part = "chatLinkTooltips",
         on = function() return pratModule("HoverTips") ~= nil end },
 }

@@ -145,12 +145,12 @@ end
 -- The layout in use -------------------------------------------------------------------------------
 
 -- The layout in use as last read: `{ time, layout, own }`. Reading it copies every preset, so one
--- read serves a whole page of rows: good for the frame it was made in, and while the module is
--- on, until the game says the layouts changed.
+-- read serves a whole page of rows, for the frame it was made in. Not kept longer: Edit Mode's own Save
+-- (C_EditMode.SaveLayouts) isn't known to send EDIT_MODE_LAYOUTS_UPDATED.
 local cache
 local function current()
     local now = GetTime()
-    if not cache or (cache.time ~= now and not module.enabled) then
+    if not cache or cache.time ~= now then
         local layout, own = EditMode.ActiveLayout()
         cache = { time = now, layout = layout, own = own }
     end
@@ -494,6 +494,11 @@ local follow = ns.Frames.Coalesce(look, 0, module)
 
 function module:OnEnable()
     self:On("EDIT_MODE_LAYOUTS_UPDATED", follow)
+    -- The rows are greyed out while Edit Mode is open, and it may have saved other choices.
+    if EditModeManagerFrame then
+        self:HookScript(EditModeManagerFrame, "OnShow", refresh)
+        self:HookScript(EditModeManagerFrame, "OnHide", refresh)
+    end
     if mainBar() then
         fighting = InCombatLockdown()
         self:On("PLAYER_REGEN_DISABLED", onCombat)

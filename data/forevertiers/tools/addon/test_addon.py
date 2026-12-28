@@ -70,6 +70,8 @@ function GetLocale() return LOCALE end
 EQUIPPED = {}
 BAGS = {}
 CLASS = "WARRIOR"
+FACTION = "Horde"
+function UnitFactionGroup() return FACTION, FACTION end
 function UnitClass() return "Class", CLASS end
 function UnitGUID() return "Player-1-" .. CLASS end
 function GetInventoryItemID(unit, slot) return EQUIPPED[slot] end
@@ -191,6 +193,24 @@ ROUTES = r'''function(ns)
 	local s = D.src[npc]
 	local at = D.npc[s[4]]
 	local qid = D.src[quest][4]
+	-- faction: as Horde, no Alliance item that has a Horde equal is left in any list, and back again
+	local function left(f)
+		local bad = 0
+		local function see(id) if D.faction[id] == f and D.twin[id] then bad = bad + 1 end end
+		for _, b in pairs(D.builds) do
+			for _, p in ipairs({ b.pre, b.bis }) do
+				for _, id in ipairs(p.gear) do see(id) end
+				for _, l in pairs(p.alts or {}) do for _, c in ipairs(l) do see(c[1]) end end
+			end
+		end
+		return bad
+	end
+	eq(left(1), 0, "Alliance items shown to a Horde player")
+	FACTION = "Alliance"
+	ns.frame:GetScript("OnEvent")(ns.frame, "PLAYER_LOGIN")
+	eq(left(2), 0, "Horde items shown to an Alliance player")
+	FACTION = "Horde"
+	ns.frame:GetScript("OnEvent")(ns.frame, "PLAYER_LOGIN")
 	-- alone: the game's own map pin, or nothing
 	AREAS = { [at[1]] = true }
 	eq(R.Go(npc, "X"), "point", "npc alone")

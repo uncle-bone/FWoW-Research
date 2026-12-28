@@ -206,7 +206,12 @@ for side, maps in pairs(SIDES) do
     end
 end
 
--- Dungeons in a zone whose entrance Data/PointsOfInterest.lua doesn't place (the game's own
--- entrance list puts them on the map), by zone map ID: instance keys of Data/Instances.lua.
--- None today: every dungeon the game has is placed.
-ns.Data.zoneDungeons = {}
+-- Dungeons and raids in a zone whose entrance Data/PointsOfInterest.lua doesn't place (the game's
+-- own entrance list puts them on the map), by zone map ID: instance keys of Data/Instances.lua.
+-- Today the two raids Forever opened 2026-12-09. Guides agree on their zones, the Barrow Deeps with
+-- a way in from each of two, but not yet on where in the zone (Warcraft Tavern, Icy Veins, and
+-- Destructoid, read 2026-12-25).
+ns.Data.zoneDungeons = {
+    [2482] = { "hyjalSummit", "barrowDeeps" }, -- Hyjal
+    [1452] = { "barrowDeeps" }, -- Winterspring
+}

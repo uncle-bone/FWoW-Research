@@ -11,6 +11,7 @@ import {
 	type ComputeStatsResult,
 	ErrorOutcome,
 	ErrorOutcomeType,
+	Player as PlayerProto,
 	PlayerStats,
 	PrecisionMetric,
 	Raid as RaidProto,
@@ -44,6 +45,7 @@ import {
 	ItemSwap,
 	Profession,
 	PseudoStat,
+	Race,
 	RangedWeaponType,
 	Stat,
 	UnitReference,
@@ -73,7 +75,7 @@ import type { BulkSimOverrides } from './bulk/types';
 import { dedupeGearSets, throwIfAborted } from './bulk/utils';
 import { CURRENT_PHASE, LOCAL_STORAGE_PREFIX } from './constants/other';
 import { Player, professionSlots, UnitMetadata } from './player/player';
-import { addDebuffItems, addPartyBuffItems } from './proto/buff_items';
+import { addRaidBuffItems } from './proto/buff_items';
 import { Database } from './proto/database';
 import { Gear } from './proto/gear';
 import { extendPlayerProtoWithMissingEffects } from './proto/proto_migration';
@@ -125,16 +127,12 @@ interface SimProps {
 }
 
 export type RunSimOptions = {
-	silent?: boolean; // If true, don't emit the simResultEmitter event.
 	debug?: boolean;
 	singleIteration?: boolean; // If true, only run a single iteration (for testing purposes).
 	iterations?: number;
 	precision?: boolean; // In Target ± mode, runs until the setting's ± is reached, in place of singleIteration or iterations.
 	targetErrorPct?: number; // Runs until this ± is reached in any precision mode, with the setting's cap.
-	// Replaces the request player's equipment and database, rather than merging into them.
-	gear?: Gear;
 	onProgress?: WorkerProgressCallback;
-	raw?: boolean;
 };
 
 export type StatWeightsOptions = {
@@ -155,6 +153,8 @@ const LEGACY_RAID_ZONE_IDS = new Map<RaidFilterOption, number>([
 	[RaidFilterOption.RaidAQ40, 3428],
 	[RaidFilterOption.RaidNaxx, 3456],
 ]);
+
+const isEnchanter = (player: PlayerProto): boolean => [player.profession1, player.profession2].includes(Profession.Enchanting);
 
 // Core Sim module which deals only with api types, no UI-related stuff.
 export class Sim {
@@ -320,10 +320,8 @@ export class Sim {
 					return;
 				}
 
-				const isEnchanter = [player.profession1, player.profession2].includes(Profession.Enchanting);
-
 				// Remove ring enchants if not an enchanter.
-				if (!isEnchanter) {
+				if (!isEnchanter(player)) {
 					player.equipment = this.db.lookupEquipmentSpec(player.equipment).withoutEnchanting().asSpec();
 				}
 
@@ -381,7 +379,11 @@ export class Sim {
 	}
 
 	// Runs `run` registered as `type`, so an abort of that type or of every type reaches its signals.
-	private async runRegistered<T>(type: RequestTypes, run: (signals: SimSignals) => Promise<T>): Promise<T> {
+	private async runRegistered<T>(
+		type: RequestTypes,
+		run: (signals: SimSignals) => Promise<T>,
+		failed: (error: unknown) => Error = () => new Error(i18n.t('sim.run_errors.sim_failed')),
+	): Promise<T> {
 		this.requireRunnableSetup();
 
 		const signals = this.signalManager.registerRunning(type);
@@ -391,7 +393,7 @@ export class Sim {
 		} catch (error) {
 			if (error instanceof SimError) throw error;
 			console.error(error);
-			throw new Error(i18n.t('sim.run_errors.sim_failed'));
+			throw failed(error);
 		} finally {
 			this.signalManager.unregisterRunning(signals);
 		}
@@ -415,31 +417,14 @@ export class Sim {
 		return this.workerPool.raidSimAsync(request, onProgress, signals);
 	}
 
-	runSim(options: RunSimOptions & { raw: true }): Promise<[RaidSimRequest, RaidSimResult] | ErrorOutcome>;
-	runSim(options?: RunSimOptions & { raw?: false }): Promise<SimResult | ErrorOutcome>;
-	runSim(options: RunSimOptions = {}): Promise<SimResult | ErrorOutcome | [RaidSimRequest, RaidSimResult]> {
-		return this.runRegistered(RequestTypes.IndividualSim, async (signals): Promise<SimResult | ErrorOutcome | [RaidSimRequest, RaidSimResult]> => {
+	runSim(options: RunSimOptions = {}): Promise<SimResult | ErrorOutcome> {
+		return this.runRegistered(RequestTypes.IndividualSim, async signals => {
 			const request = this.makeRaidSimRequest(options);
-			const player = request.raid!.parties[0].players[0];
-
-			if (options.gear) {
-				const gear = Sim.prepareGear(options.gear, [player.profession1, player.profession2].includes(Profession.Enchanting));
-				player.database = gear.toDatabase(this.db);
-				addPartyBuffItems(player.database, this.db, request.raid!.parties[0].buffs);
-				addDebuffItems(player.database, this.db, request.raid!.debuffs);
-				player.equipment = gear.asSpec();
-				if (player.consumables) player.consumables = gear.adjustImbues(player.consumables);
-			}
-
 			const result = await this.simulate(request, options.onProgress ?? noop, signals);
 			if (result.error) return result.error;
 
-			if (options.raw) return [request, result];
-
 			const simResult = await SimResult.makeNew(request, result);
-			if (!options.silent) {
-				this.simResultEmitter.emit(simResult);
-			}
+			this.simResultEmitter.emit(simResult);
 			return simResult;
 		});
 	}
@@ -454,10 +439,10 @@ export class Sim {
 		);
 	}
 
-	// Normalizes gear for a sim/bulk/reforge request
-	private static prepareGear(gear: Gear, isEnchanter: boolean): Gear {
+	// Normalizes gear for a bulk request
+	private static prepareGear(gear: Gear, enchanter: boolean): Gear {
 		// Remove ring enchants if not an enchanter.
-		if (!isEnchanter) {
+		if (!enchanter) {
 			gear = gear.withoutEnchanting();
 		}
 		return gear;
@@ -478,7 +463,7 @@ export class Sim {
 		raid.debuffs = entry.debuffs ?? Debuffs.create();
 		party.buffs = entry.partyBuffs ?? PartyBuffs.create();
 		player.buffs = entry.playerBuffs ?? IndividualBuffs.create();
-		player.race = entry.race;
+		if (entry.race in Race) player.race = entry.race;
 		// A rank stays where its profession does not change, as setProfession1/2 keep it.
 		player.prof1Rank = profession1 == player.profession1 ? player.prof1Rank : 0;
 		player.prof2Rank = profession2 == player.profession2 ? player.prof2Rank : 0;
@@ -511,8 +496,7 @@ export class Sim {
 
 		const swapDatabase = itemSwapGear.toDatabase(this.db);
 		player.database = player.database ? Database.mergeSimDatabases(player.database, swapDatabase) : swapDatabase;
-		addPartyBuffItems(player.database, this.db, party.buffs);
-		addDebuffItems(player.database, this.db, raid.debuffs);
+		addRaidBuffItems(player.database, this.db, party.buffs, raid.debuffs);
 		extendPlayerProtoWithMissingEffects(player, this.db);
 	}
 
@@ -546,10 +530,10 @@ export class Sim {
 				player.cooldowns = Cooldowns.create({ hpPercentForDefensives: overrides.build.rotation.simple?.cooldowns?.hpPercentForDefensives ?? 0 });
 			}
 		}
-		const isEnchanter = [player.profession1, player.profession2].includes(Profession.Enchanting);
+		const enchanter = isEnchanter(player);
 
-		const baselineGear = Sim.prepareGear(overrides.baselineGear ?? this.raid.getActivePlayers()[0].getGear(), isEnchanter);
-		const preparedCandidates = overrides.candidates?.map(gear => Sim.prepareGear(gear, isEnchanter));
+		const baselineGear = Sim.prepareGear(overrides.baselineGear ?? this.raid.getActivePlayers()[0].getGear(), enchanter);
+		const preparedCandidates = overrides.candidates?.map(gear => Sim.prepareGear(gear, enchanter));
 		const explicitCandidates = preparedCandidates
 			? dedupeGearSets(
 					preparedCandidates.map(gear => gear.asSpec()),
@@ -594,65 +578,57 @@ export class Sim {
 		return this.prepareBulkSimRequest(bulkSettings, overrides).request;
 	}
 
-	async runBulkSim(
+	runBulkSim(
 		onProgress: WorkerProgressCallback,
 		bulkSettings: BulkSettings,
 		abortSignal?: AbortSignal,
 		overrides: BulkSimOverrides = {},
 	): Promise<BulkSimResult | ErrorOutcome> {
-		this.requireRunnableSetup();
-
-		const signals = this.signalManager.registerRunning(RequestTypes.BulkSim);
-		try {
-			await this.waitForInit();
-
-			const { request: bulkRequest, baselineGear, preparedCandidates } = this.prepareBulkSimRequest(bulkSettings, overrides);
-			// Building a bulk request records no seed, so a count or a Drops cache read leaves the last run's.
-			this.setLastUsedRngSeed(Number(bulkRequest.baseRequest!.simOptions!.randomSeed));
-			const player = bulkRequest.baseRequest!.raid!.parties[0].players[0];
-			// When the request carries none, the native sim generates the candidates itself. A wasm worker does not.
-			if ((await this.isWasm()) && !preparedCandidates) {
-				const bulkCandidatesResult = await this.getBulkCandidates(bulkSettings);
-				if (bulkCandidatesResult.error) {
-					throw new SimError(bulkCandidatesResult.error.message || i18n.t('sim.run_errors.bulk_candidates_failed'));
+		return this.runRegistered(
+			RequestTypes.BulkSim,
+			async signals => {
+				const { request: bulkRequest, baselineGear, preparedCandidates } = this.prepareBulkSimRequest(bulkSettings, overrides);
+				// Building a bulk request records no seed, so a count or a Drops cache read leaves the last run's.
+				this.setLastUsedRngSeed(Number(bulkRequest.baseRequest!.simOptions!.randomSeed));
+				const player = bulkRequest.baseRequest!.raid!.parties[0].players[0];
+				// When the request carries none, the native sim generates the candidates itself. A wasm worker does not.
+				if ((await this.isWasm()) && !preparedCandidates) {
+					const bulkCandidatesResult = await this.getBulkCandidates(bulkSettings);
+					if (bulkCandidatesResult.error) {
+						throw new SimError(bulkCandidatesResult.error.message || i18n.t('sim.run_errors.bulk_candidates_failed'));
+					}
+					const gearSets = bulkCandidatesResult.candidates.flatMap(candidate => (candidate.gear ? [candidate.gear] : []));
+					bulkRequest.candidates = dedupeGearSets(gearSets, [baselineGear.asSpec()]).map((gear, index) => ({ index, gear }));
 				}
-				const gearSets = bulkCandidatesResult.candidates.flatMap(candidate => (candidate.gear ? [candidate.gear] : []));
-				bulkRequest.candidates = dedupeGearSets(gearSets, [baselineGear.asSpec()]).map((gear, index) => ({ index, gear }));
-			}
-			throwIfAborted(abortSignal);
-			const bulkGearDatabase = preparedCandidates
-				? makeBulkGearDatabase(
-						this.db,
-						[baselineGear, ...preparedCandidates],
-						[],
-						bulkSettings.enchants.flatMap(options => options.effectIds),
-					)
-				: makeBulkItemDatabaseFromSpecs(this.db, baselineGear, bulkSettings);
-			player.database = player.database ? Database.mergeSimDatabases(player.database, bulkGearDatabase) : bulkGearDatabase;
-			throwIfAborted(abortSignal);
-			const result = (await this.shouldUseWasmConcurrency())
-				? await runConcurrentBulkSim(bulkRequest, this.workerPool, onProgress, signals)
-				: await this.workerPool.bulkSimAsync(bulkRequest, onProgress, signals);
-			if (result.error) {
-				if (result.error.type != ErrorOutcomeType.ErrorOutcomeError) return result.error;
-				throw new SimError(result.error.message);
-			}
+				throwIfAborted(abortSignal);
+				const bulkGearDatabase = preparedCandidates
+					? makeBulkGearDatabase(
+							this.db,
+							[baselineGear, ...preparedCandidates],
+							[],
+							bulkSettings.enchants.flatMap(options => options.effectIds),
+						)
+					: makeBulkItemDatabaseFromSpecs(this.db, baselineGear, bulkSettings);
+				player.database = player.database ? Database.mergeSimDatabases(player.database, bulkGearDatabase) : bulkGearDatabase;
+				throwIfAborted(abortSignal);
+				const result = (await this.shouldUseWasmConcurrency())
+					? await runConcurrentBulkSim(bulkRequest, this.workerPool, onProgress, signals)
+					: await this.workerPool.bulkSimAsync(bulkRequest, onProgress, signals);
+				if (result.error) {
+					if (result.error.type != ErrorOutcomeType.ErrorOutcomeError) return result.error;
+					throw new SimError(result.error.message);
+				}
 
-			return result;
-		} catch (error) {
-			if (error instanceof SimError) throw error;
-			console.error(error);
-			throw new Error(i18n.t('sim.run_errors.bulk_sim_failed'), { cause: error });
-		} finally {
-			this.signalManager.unregisterRunning(signals);
-		}
+				return result;
+			},
+			error => new Error(i18n.t('sim.run_errors.bulk_sim_failed'), { cause: error }),
+		);
 	}
 
 	private makeBulkBaseRequest(bulkSettings: BulkSettings): RaidSimRequest {
 		const baseRequest = this.makeRaidSimRequest({ precision: true }, false);
 		const player = baseRequest.raid!.parties[0].players[0];
-		const isEnchanter = [player.profession1, player.profession2].includes(Profession.Enchanting);
-		const baselineGear = Sim.prepareGear(this.raid.getActivePlayers()[0].getGear(), isEnchanter);
+		const baselineGear = Sim.prepareGear(this.raid.getActivePlayers()[0].getGear(), isEnchanter(player));
 		const bulkGearDatabase = makeBulkItemDatabaseFromSpecs(this.db, baselineGear, bulkSettings);
 		player.database = player.database ? Database.mergeSimDatabases(player.database, bulkGearDatabase) : bulkGearDatabase;
 		player.equipment = baselineGear.asSpec();
@@ -701,8 +677,7 @@ export class Sim {
 		const raidProto = this.getModifiedRaidProto();
 		const player = raidProto.parties[0].players[0];
 		player.database = gear.toDatabase(this.db);
-		addPartyBuffItems(player.database, this.db, raidProto.parties[0].buffs);
-		addDebuffItems(player.database, this.db, raidProto.debuffs);
+		addRaidBuffItems(player.database, this.db, raidProto.parties[0].buffs, raidProto.debuffs);
 		player.equipment = gear.asSpec();
 		extendPlayerProtoWithMissingEffects(player, this.db);
 
@@ -788,9 +763,9 @@ export class Sim {
 				[],
 				config.enchantOptions.flatMap(options => options.effectIds),
 			);
-			addPartyBuffItems(player.database, this.db, raid.parties[0].buffs);
-			addDebuffItems(player.database, this.db, raid.debuffs);
+			addRaidBuffItems(player.database, this.db, raid.parties[0].buffs, raid.debuffs);
 			player.equipment = config.gear.asSpec();
+			extendPlayerProtoWithMissingEffects(player, this.db);
 			raid.parties[0].players[0] = player;
 
 			const request = ReforgeOptimizeRequest.create({

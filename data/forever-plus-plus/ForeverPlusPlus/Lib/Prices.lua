@@ -10,7 +10,7 @@ local _, ns = ...
 local C_Item = C_Item
 local floor, ceil, format, tonumber, type, pairs, ipairs = math.floor, math.ceil, string.format, tonumber, type,
     pairs, ipairs
-local pcall, time, select, sort, huge = pcall, time, select, table.sort, math.huge
+local pcall, time, select, sort, huge, max = pcall, time, select, table.sort, math.huge, math.max
 
 local Prices = {}
 ns.Prices = Prices
@@ -75,6 +75,59 @@ function Prices.PackHouse(house)
     house.scannedAt = house.scannedAt or 0
 end
 
+local SHARED_FOR = 30 * 24 * 60 * 60 -- seconds another ruleset may still copy a shared house
+
+-- Puts another house's prices into `house`, the newer of two for one item, leaving out any seen
+-- after `untilTime` when it's given.
+local function addPrices(house, from, untilTime)
+    for itemID, saved in pairs(from.items) do
+        local _, seenAt = Prices.Unpack(saved)
+        local _, mine = Prices.Unpack(house.items[itemID])
+        if seenAt and (not mine or seenAt > mine) and (not untilTime or seenAt <= untilTime) then
+            house.items[itemID] = saved
+        end
+    end
+end
+
+local function isHouse(house)
+    return type(house) == "table" and type(house.items) == "table"
+end
+
+---The auction house of a realm and faction in `houses` (`key`, "PvE-Alliance"), made on the first
+---visit. Up to 1.10.0 a house was kept under GetRealmName()'s answer (`oldKey`), so its prices
+---move here. Forever mostly answers "", which put every ruleset's prices of a faction in one
+---house, "-Alliance", and nothing says whose each was: the first ruleset to look takes them all,
+---the house marked with when (`shared`), and another that looks within a month starts with a copy
+---of those seen up to then, as it had them before. A scan replaces what it finds listed.
+---@param houses table<string, table>
+---@param realm string? Characters.Realm()
+---@param oldRealm string what GetRealmName gives, "" too
+---@param faction string
+---@param now number time()
+---@return table house { scannedAt, items, shared }
+function Prices.House(houses, realm, oldRealm, faction, now)
+    local ending = "-" .. faction
+    local key, oldKey = (realm or oldRealm) .. ending, oldRealm .. ending
+    local house, old = houses[key], oldKey ~= key and houses[oldKey] or nil
+    if not isHouse(house) then
+        house = { scannedAt = 0, items = {} }
+        for otherKey, other in pairs(houses) do
+            if isHouse(other) and type(other.shared) == "number" and now - other.shared < SHARED_FOR
+                and otherKey:sub(-#ending) == ending then
+                addPrices(house, other, other.shared)
+            end
+        end
+        houses[key] = house
+    end
+    if isHouse(old) then
+        addPrices(house, old)
+        house.scannedAt = max(house.scannedAt or 0, old.scannedAt or 0)
+        house.shared = oldRealm == "" and now or house.shared
+        houses[oldKey] = nil
+    end
+    return house
+end
+
 -- Auctionator ----------------------------------------------------------------------------------
 -- Only its public API (Auctionator.API.v1), never its code or saved data. UNVERIFIED on Forever:
 -- Auctionator hasn't been run alongside us there, so these calls follow its Retail documentation.
@@ -86,7 +139,7 @@ local DAY = 86400
 -- Auctionator's API, or nil when it isn't loaded. Looked up at each call, not at load, since it
 -- can load after us (OptionalDeps should load it first).
 local function auctionatorAPI()
-    -- Our own stand-in for it (API Compatibility's Auctionator) gives our prices back: not Auctionator.
+    -- Our own stand-in for it (Stand In for Missing Addons' Auctionator) gives our prices back: not Auctionator.
     if ns.StandIns.Owns("Auctionator") then
         return nil
     end

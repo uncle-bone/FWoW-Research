@@ -1,14 +1,20 @@
--- Quest Pins on an NPC's tooltip: the quests it offers that the player can take (!) and the quests
--- in the log that are ready to turn in to it (?), from QuestieDB's lists for that NPC.
+-- NPC Tooltip Lines, a part of Quest Pins: on an NPC's tooltip, the quests it offers that the player
+-- can take (!) and the quests in the log that are ready to turn in to it (?), from QuestieDB's lists
+-- for that NPC.
 local _, ns = ...
 
 local type, ipairs, format, sort = type, ipairs, string.format, table.sort
 local GameTooltip = GameTooltip
 local GetQuestDifficultyColor, NORMAL_FONT_COLOR = GetQuestDifficultyColor, NORMAL_FONT_COLOR
 
+local L = ns.L
 local QuestieDB = ns.QuestieDB
-local module = ns.modules.QuestPins
-local internal = module.internal
+local parent = ns.modules.QuestPins
+local internal = parent.internal
+
+local module = parent:NewPart({
+    key = "npcTooltips", name = L.QUESTPINS_NPC_TOOLTIPS, description = L.QUESTPINS_NPC_TOOLTIPS_DESC,
+})
 
 local function row(id, marker)
     local title = internal.Title(id)
@@ -18,8 +24,8 @@ end
 
 local function onUnit(tooltip, data)
     local db = module.db
-    if tooltip ~= GameTooltip or not db.npcTooltips or not internal.ready
-        or (tooltip.IsForbidden and tooltip:IsForbidden()) or ns.Instances.Here() then
+    if tooltip ~= GameTooltip or not internal.ready or (tooltip.IsForbidden and tooltip:IsForbidden())
+        or ns.Instances.Here() then
         return
     end
     local id = data and ns.Units.NpcID(data.guid)
@@ -56,7 +62,6 @@ local function onUnit(tooltip, data)
     end
 end
 
----Adds the lines to unit tooltips, while the module is on.
-function internal.HookTooltips()
-    module:TooltipPostCall(Enum.TooltipDataType.Unit, onUnit)
+function module:OnEnable()
+    self:TooltipPostCall(Enum.TooltipDataType.Unit, onUnit)
 end

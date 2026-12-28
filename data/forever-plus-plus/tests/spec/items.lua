@@ -162,74 +162,82 @@ do
         "place mark: its own reference, and no padding")
 end
 
--- A mark's look as one group, and the rows its Corner gets for a mark that shares the corner.
+-- A mark's look as one group.
 do
     local IB, L = ns.ItemButtons, ns.L
-    local group = IB.MarkOptions({ name = "Old", added = "1.0.0" }, {
+    local group = IB.MarkOptions({
         shown = "fn", size = { name = "Arrow Size", min = 12 }, corner = { description = "Where." },
-        mark = { marks = { gear = true }, text = "Old's here." },
     })
     eq(group[1].key .. " " .. group[2].key .. " " .. group[3].key, "corner size padding",
         "mark options: Corner, size, Padding")
     eq(group[1].section .. group[3].section .. group[1].shown .. group[3].shown,
         L.ICONMARK_SECTION_MARK .. L.ICONMARK_SECTION_MARK .. "fnfn", "mark options: the Mark section, and shared fields")
     eq(group[2].name .. group[2].min .. group[1].description, "Arrow Size12Where.", "mark options: each one's own")
-    eq(IB.MarkOptions({ name = "Own" }, { section = "Arrow" })[2].section, "Arrow",
+    eq(IB.MarkOptions({ section = "Arrow" })[2].section, "Arrow",
         "mark options: a section of the module's own")
-    eq(IB.MarkOptions({ name = "None" }, { section = false })[1].section, false, "mark options: or none")
-
-    -- Whichever registers first, the Corner of the one that shipped later gets the row.
-    local newer = IB.MarkCorner({ name = "New", added = "2.0.0" }, {
-        key = "corner", marks = { gear = true, known = true }, text = "New's here.", place = "quests",
-        shows = function(db) return db.on end,
-    })
-    local older = IB.MarkCorner({ name = "Older", added = "0.5.0" }, { key = "corner", marks = { gear = true } })
-    eq(#older, 0, "mark corner: the older mark gets no row")
-    eq(#newer, 1, "mark corner: the newer gets one for each older mark it meets that has words")
-    eq(newer[1].module .. " " .. newer[1].key .. " " .. newer[1].text, "Old corner Old's here.",
-        "mark corner: pointing at the other's corner")
-    local when = newer[1].when
-    eq(when({ on = true, corner = "TOPLEFT" }, { corner = "TOPLEFT", quests = true }), true,
-        "mark corner: the same corner, where both mark")
-    eq(when({ on = true, corner = "TOPLEFT" }, { corner = "TOPRIGHT", quests = true }), false,
-        "mark corner: not in another corner")
-    eq(when({ on = false, corner = "TOPLEFT" }, { corner = "TOPLEFT", quests = true }), false,
-        "mark corner: not while the mark isn't shown")
-    eq(when({ on = true, corner = "TOPLEFT" }, { corner = "TOPLEFT" }), false,
-        "mark corner: not while the other doesn't mark its one place")
-    eq(#IB.MarkCorner({ name = "Known", added = "3.0.0" }, { key = "corner", marks = { spells = true } }), 0,
-        "mark corner: marks on different things never meet")
+    eq(IB.MarkOptions({ section = false })[1].section, false, "mark options: or none")
 
     -- A mark that is one part of a module of marks keeps its options under the part's prefix.
     eq(IB.Key("known", "corner") .. IB.Key(nil, "corner") .. IB.Key("", "bags"), "knownCornercornerbags",
         "key: a prefix goes before the key, and none leaves it")
-    local prefixed = IB.MarkOptions({ name = "Marks" }, { prefix = "level", mark = { marks = { pets = true } } })
+    local prefixed = IB.MarkOptions({ prefix = "level" })
     eq(prefixed[1].key .. prefixed[2].key .. prefixed[3].key, "levelCornerlevelSizelevelPadding",
         "mark options: a part's prefix on all three")
     eq(IB.PlaceOption("bags", { description = "In bags." }, "level").key, "levelBags",
         "place option: and on a Show On checkbox")
-    -- Two parts of one module are two marks; a part's own two corners aren't.
-    local marks = { name = "Marks" }
-    local first = { name = "Marks", key = "first", toggle = { added = "1.0.0" } }
-    local second = { name = "Marks", key = "second", toggle = { added = "1.5.0" } }
-    local on = { first = true, second = true }
-    local modules, partOn = ns.modules, ns.PartOn
-    ns.modules = { Marks = marks } -- this spec has no Core
-    ns.PartOn = function(module, key) return module == marks and on[key] end
-    IB.MarkCorner(first, { key = "firstCorner", marks = { toys = true }, text = "First's here.", prefix = "first" })
-    eq(#IB.MarkCorner(first, { key = "firstDownCorner", marks = { toys = true }, prefix = "first" }), 0,
-        "mark corner: one part's two corners never pair")
-    local rows = IB.MarkCorner(second, { key = "secondCorner", marks = { toys = true }, prefix = "second",
-        place = "quests" })
-    eq(#rows, 1, "mark corner: two parts of one module meet as two modules do")
-    eq(rows[1].module .. " " .. rows[1].key, "Marks firstCorner", "mark corner: the row names the other part's corner")
-    local db = { firstCorner = "TOPLEFT", secondCorner = "TOPLEFT", firstQuests = true }
-    eq(rows[1].when(db, db), true, "mark corner: the same corner, the older part marking the newer's one place")
-    db.firstQuests = false
-    eq(rows[1].when(db, db), false, "mark corner: read by the other part's prefixed key")
-    db.firstQuests, on.first = true, false
-    eq(rows[1].when(db, db), false, "mark corner: and never while either part is off")
-    ns.PartOn, ns.modules = partOn, modules
+end
+
+-- Marks that share a corner line up: beside each other while they fit the icon, else under.
+do
+    local IB = ns.ItemButtons
+    local function mark(name, width)
+        local at = { name = name, width = width, shown = false }
+        function at:GetWidth() return self.width end
+        function at:SetSize(size) self.width = size end
+        function at:ClearAllPoints() self.at = nil end
+        function at:SetPoint(point, to, relative, x, y)
+            self.at = ("%s>%s:%s:%d:%d"):format(point, to.name, relative, x, y)
+        end
+        function at:Show() self.shown = true end
+        function at:Hide() self.shown = false end
+        return at
+    end
+    local icon = mark("icon", 37)
+    local function set(name, width)
+        return IB.Overlays(function() return mark(name, width) end)
+    end
+    local one, two, three = set("one", 18), set("two", 12), set("three", 12)
+    local function show(which, corner, padding, under)
+        local shown = which:Set(icon, true)
+        IB.PlaceInCorner(shown, icon, corner, padding, under)
+        return shown
+    end
+    local b = show(two, "TOPLEFT", 1)
+    eq(b.at, "TOPLEFT>icon:TOPLEFT:1:-1", "shared corner: a mark alone sits right in it")
+    local a = show(one, "TOPLEFT", 1)
+    eq(a.at .. " " .. b.at, "TOPLEFT>icon:TOPLEFT:1:-1 TOPLEFT>one:TOPRIGHT:1:0",
+        "shared corner: two sit side by side, in the sets' order whichever came first")
+    local c = show(three, "TOPLEFT", 1)
+    eq(b.at .. " " .. c.at, "TOPLEFT>one:BOTTOMLEFT:0:-1 TOPLEFT>two:BOTTOMLEFT:0:-1",
+        "shared corner: three too wide for the icon go under each other")
+    two:Set(icon, false)
+    eq(a.at .. " " .. c.at, "TOPLEFT>icon:TOPLEFT:1:-1 TOPLEFT>one:TOPRIGHT:1:0",
+        "shared corner: the rest close up when one hides")
+    show(three, "BOTTOMRIGHT", 2)
+    eq(c.at, "BOTTOMRIGHT>icon:BOTTOMRIGHT:-2:2", "shared corner: a mark that moves leaves it")
+    show(one, "BOTTOMRIGHT", 0)
+    eq(a.at .. " " .. c.at, "BOTTOMRIGHT>icon:BOTTOMRIGHT:0:0 BOTTOMRIGHT>one:BOTTOMLEFT:-1:0",
+        "shared corner: from the right, the next is to the left")
+    icon.width = 24
+    show(one, "BOTTOMRIGHT", 0, mark("percent", 20))
+    eq(c.at, "BOTTOMRIGHT>percent:TOPRIGHT:0:1",
+        "shared corner: at the bottom, over the first and what hangs from it")
+    one:HideAll()
+    eq(c.at, "BOTTOMRIGHT>icon:BOTTOMRIGHT:-2:2", "shared corner: hiding a whole set closes up too")
+    local plain = mark("plain", 12)
+    IB.PlaceInCorner(plain, icon, "BOTTOMRIGHT", 0)
+    eq(plain.at .. " " .. c.at, "BOTTOMRIGHT>icon:BOTTOMRIGHT:0:0 BOTTOMRIGHT>icon:BOTTOMRIGHT:-2:2",
+        "shared corner: a mark no set made takes no part")
 end
 
 local stats = ItemStats.Normalize({

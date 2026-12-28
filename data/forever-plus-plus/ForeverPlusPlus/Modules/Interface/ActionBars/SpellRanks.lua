@@ -45,7 +45,7 @@ module:AddOptions(ns.Options({
         },
     },
     -- On action buttons, where no other mark goes; few enough options for no sections.
-    ItemButtons.MarkOptions(module, {
+    ItemButtons.MarkOptions({
         section = false, shown = hasBadge, added = "1.2.0",
         corner = { description = L.SPELLRANKS_CORNER_DESC },
         size = { key = "rankSize", name = L.SPELLRANKS_SIZE },

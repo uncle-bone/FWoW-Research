@@ -1,15 +1,15 @@
 -- Quest Details: what a quest's name, details, and rewards show, in parts: Forever Quest Icons (an
--- icon after the name of a quest new to Forever), Quest Levels (the level before a name), Gray
--- Quest Icons (a gray ? for a quest taken but not finished), Best Quest Reward (a coin on the
--- reward worth most), Quest Reputation (the reputation a quest gives), and Quest Item Sparkles
--- (the sparkle on quest items in the world). Each part is a file in this folder, written as the
--- module it was; they share nothing but this page.
+-- icon after the name of a quest new to Forever), Quest Levels (the level before a name), Best
+-- Quest Reward (a coin on the reward worth most), Quest Reputation (the reputation a quest gives),
+-- and Quest Item Sparkles (the sparkle on quest items in the world). Each part is a file in this
+-- folder, written as the module it was; they share nothing but this page.
 --
--- Up to 1.10.0 five of these were modules, ForeverQuestIcons, QuestLevels, BestQuestReward,
--- QuestReputation, and QuestItemSparkles; Gray Quest Icons is new in 2.0.0. Two moves bring them
--- here. Layout 18 made Quest Levels a part of ForeverQuestIcons, then titled Quest Names, a module
--- of parts that was never released. Layout 37 opens that out: its three parts become parts of
--- this module beside the other three, each on when Quest Names and that part of it both were.
+-- Up to 1.10.0 these were modules, ForeverQuestIcons, QuestLevels, BestQuestReward,
+-- QuestReputation, and QuestItemSparkles. Two moves bring them here. Layout 18 made Quest Levels a
+-- part of ForeverQuestIcons, then titled Quest Names, a module of parts that was never released.
+-- Layout 37 opens that out: its parts become parts of this module beside the others, each on when
+-- Quest Names and that part of it both were. Its third, Gray Quest Icons, was here until layout 55
+-- took it to Talking to NPCs (QuestGivers.lua).
 local _, ns = ...
 
 local L = ns.L

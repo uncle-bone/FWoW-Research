@@ -2,12 +2,12 @@
 -- buyout in item tooltips, under the sell price, with how long ago it was seen. Like the sell
 -- price, it counts the stack (Shift for one), or the other way round, and sits where Item
 -- Tooltips' Alignment puts a price (ns.ItemTooltip.Style). Its prices are every module's through
--- ns.Prices: the Professions module's Crafting Costs and Bundle Costs read them there. The
+-- ns.Prices: the Professions module's Crafting Costs and Waylaid Crate Costs read them there. The
 -- auction house scan that finds them is in Scan.lua, which shares this part and its saved prices
 -- through `internal.auction`.
 local _, ns = ...
 
-local pairs, format, time = pairs, string.format, time
+local pairs, time = pairs, time
 local GetTime = GetTime
 local GetRealmName, UnitFactionGroup = GetRealmName, UnitFactionGroup
 local C_Item, Enum = C_Item, Enum
@@ -24,8 +24,8 @@ local module = auctionHouse:NewPart({
     hideJunk = false, -- no price on gray items (they do sell at auction on Forever)
     -- "price" (beside the auction price), "right" or "inline" (a line of its own, placed as the
     -- price line's alignment places a value), or "off"
-    scanAge = "right",
-    scanAgeColor = "age", -- "age" (green when fresh to red when old), "gray", "white", or "gold"
+    scanAge = "price",
+    scanAgeColor = "gray", -- "age" (green when fresh to red when old), "gray", "white", or "gold"
     scanAgeRedHours = 12, -- hours old at which "age" is fully red
     scanOnOpen = true,
     scanInterval = 15, -- minutes between automatic scans (15 is what Auctionator waits)
@@ -33,10 +33,10 @@ local module = auctionHouse:NewPart({
     auctionator = false, -- Auctionator's prices instead of our scans, while it's loaded
     scanChat = "global",
     -- Data, not settings: it isn't in the options.
-    -- Per auction house ("Realm-Faction"): { scannedAt = time(), items = { [itemID] =
-    -- ns.Prices.Pack(copper, seenAt) } }. scannedAt is the last full scan and decides when to scan
-    -- again; seenAt is when that item's price was last seen, which the tooltip's age shows, since
-    -- an item missing from a scan keeps its older price.
+    -- Per auction house, a ruleset's and faction's ("PvE-Alliance", ns.Prices.House): { scannedAt =
+    -- time(), items = { [itemID] = ns.Prices.Pack(copper, seenAt) } }. scannedAt is the last full
+    -- scan and decides when to scan again; seenAt is when that item's price was last seen, which the
+    -- tooltip's age shows, since an item missing from a scan keeps its older price.
     houses = {},
 })
 
@@ -44,11 +44,13 @@ local module = auctionHouse:NewPart({
 local auction = { part = module }
 auctionHouse.internal.auction = auction
 module.chatKey = "scanChat"
+-- The defaults up to 1.10.0: a line of its own, colored by age.
+ns.Store.Keep(54, "AuctionHouse", { scanAge = "right", scanAgeColor = "age" })
 -- No price on gray items in Developer's Defaults.
 module.presets = { developer = { options = { hideJunk = true } } }
 -- A stack of Linen Cloth's tooltip with this part's price line, in this part's band: the tooltip
 -- is one part of Auction House, not the whole module, so it isn't the page's preview. A crate is
--- in its item dropdown for Bundle Costs' prices beside each bundle, since a page shows the item
+-- in its item dropdown for Waylaid Crate Costs' prices beside each bundle, since a page shows the item
 -- tooltip once.
 module.preview = { stage = "itemtooltip", start = { item = ns.Previews.ITEM.cloth } }
 
@@ -112,7 +114,7 @@ module:AddOptions({
     ns.ChatOption({ key = "scanChat", description = L.AUCTIONPRICES_CHAT_DESC }),
 })
 
--- The auction house this character sees. Realms share one per faction. Kept once found, since
+-- The auction house this character sees: each ruleset has one per faction. Kept once found, since
 -- every item tooltip asks and neither changes while logged in.
 local houseData
 
@@ -121,12 +123,7 @@ local function house()
         return houseData
     end
     local faction = UnitFactionGroup("player")
-    local key = format("%s-%s", GetRealmName(), faction or "")
-    local data = module.db.houses[key]
-    if not (data and data.items) then
-        data = { scannedAt = 0, items = {} } -- first visit to this auction house
-        module.db.houses[key] = data
-    end
+    local data = ns.Prices.House(module.db.houses, ns.Characters.Realm(), GetRealmName(), faction or "", time())
     if faction then
         houseData = data -- without a faction yet (early in login), look again next time
     end

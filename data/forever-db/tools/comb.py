@@ -40,6 +40,7 @@ ILVL_GAP = 15          # item level this far above the creature's level is unusu
 SPOT_MAX = 400
 HZ_N = 20              # one player's word for a standing spot counts at most this many times
 LEVEL_GAP = 3          # a level this far outside what the database has for a creature is unusual
+PICKS_MAX, PICK_UPS = 1000, 10   # lockpicks at one skill: tries with one lock, points one player can have got (one a character)
 CFACT_KEYS, CFACT_ALL = 400, 30000   # combat log facts: of one kind about one creature, and of all, from one recording
 CLOG_SPOTS, CLOG_ALL = 400, 20000    # combat log: places of one creature on one map, and of all of them, from one recording
 HZ_FAR = 60            # yd: a player standing this far from every known spawn of what they talked to is unusual
@@ -50,6 +51,7 @@ TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "
           "gift",                                                                                 # gossip hand-overs (v7)
           "lootw",                                                                                # weekly loot tallies (v8)
           "lootq",                                                                                # quest items: only corpses looted while needed
+          "lpick",                                                                                # lockpicks and how many gave a skill point
           "corpse",                                                                               # own kills, how many corpses were empty
           "clog",                                                                                 # where creatures were, from the game's combat log
           "cfact",                                                                                # their level, health, spells, immunities ... from there
@@ -920,6 +922,45 @@ class Comb:
                 continue
             out[str(good_id(k))] = {"n": int(n), "e": int(c)}
             self.note("ok", s, "corpse", k, "", st)
+        return out or None
+
+    def t_lpick(self, tbl, s, st):
+        """{"o<object>" / "i<item>": {skill: {n picks, p with a point, o / y / g / x the lock's colour}}}: only locks Lockpicking
+        opens; a lock's picks wait for a second player who picked the same one"""
+        db, out, ups = self.db, {}, defaultdict(int)
+        need = db.get("lockpickingByLock") or db.get("lockpick") or {}
+        locks, info = db.get("chestLock") or db.get("golock") or {}, db.get("iinfo") or {}
+        for k, rows in tbl.items():
+            m = re.fullmatch(r"([oi])([1-9]\d{0,8})", str(k))
+            lock = None
+            if m:
+                row = locks.get(m[2]) if m[1] == "o" else (as_list(info.get(m[2])) + [None] * 7)[6]
+                lock = row if num(row) and str(row) in need else None
+            if lock is None:
+                self.note("removed", s, "lpick", k, "not a lock Lockpicking opens", st)
+                continue
+            keep, bad = {}, 0
+            whole = lambda v: num(v) and abs(v) < 1e9 and v == int(v)
+            for sk, e in as_dict(rows).items():
+                e, sk = as_dict(e), str(sk)
+                n, p = e.get("n"), e.get("p")
+                # (a character gets the point from one skill to the next once, whatever the lock)
+                if not re.fullmatch(r"[1-9]\d{0,2}", sk) or int(sk) > 300 or not whole(n) or not whole(p) \
+                        or not 1 <= n <= PICKS_MAX or not 0 <= p <= n or ups[sk] + p > PICK_UPS:
+                    bad += 1
+                    continue
+                ups[sk] += int(p)
+                keep[sk] = {"n": int(n), "p": int(p)}
+                keep[sk].update({c: int(e[c]) for c in "oygx" if whole(e.get(c)) and 1 <= e[c] <= n})
+            if bad:
+                self.note("removed", s, "lpick", k, "%d impossible rows" % bad, st)
+            if not keep:
+                continue
+            if not self.ok_vote(self.unusual("lpick", str(lock), ["picked"], s), s):
+                self.note("held", s, "lpick", k, "nobody else picked that lock yet (needs %d players)" % CONFIRM, st)
+                continue
+            out[m[1] + str(int(m[2]))] = keep
+            self.note("ok", s, "lpick", k, "", st)
         return out or None
 
     def t_skinl(self, tbl, s, st):

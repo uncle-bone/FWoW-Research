@@ -317,7 +317,7 @@ L.OVERLAP_NOTICE_DESC = "Обе делают одну и ту же работу,
     .. "отменяет другую. Forever++ ничего не меняет ни в одной из модификаций."
 
 -- APICompatibility
-L.APICOMPAT_TITLE = "Предоставлять API аддонов"
+L.APICOMPAT_TITLE = "Замена отсутствующих аддонов"
 L.APICOMPAT_DESC = "Заменять Auctionator, Pawn или TomTom, пока они не установлены, чтобы модификации, "
     .. "созданные для них, например Cheap Upgrades и Questie, использовали цены аукциона, веса "
     .. "характеристик и точку на карте Forever++."

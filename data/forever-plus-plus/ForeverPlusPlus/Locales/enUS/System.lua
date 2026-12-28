@@ -341,7 +341,7 @@ L.OVERLAP_NOTICE_DESC = "Both do the same job, so it's done twice or one undoes 
 
 -- APICompatibility. Auctionator, Pawn, TomTom, Cheap Upgrades, and Questie are other addons' names,
 -- and its parts' names as they are; Forever++ is the name of the one Pawn scale. None is translated.
-L.APICOMPAT_TITLE = "Provide Addon APIs"
+L.APICOMPAT_TITLE = "Stand In for Missing Addons"
 L.APICOMPAT_DESC = "Stand in for Auctionator, Pawn, or TomTom while it isn't installed, so addons made "
     .. "for them, such as Cheap Upgrades and Questie, use Forever++'s auction prices, stat weights, "
     .. "and map pin instead."

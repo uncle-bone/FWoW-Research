@@ -95,6 +95,7 @@ ok(Professions.PassesUnlearned({ item = 1, state = "now", inBags = true }, bags)
 ok(Professions.MatchesSearch("Iron Buckle", "buck"), "search: any case, anywhere")
 ok(not Professions.MatchesSearch("Iron Buckle", "mace"), "search: no match")
 ok(Professions.MatchesSearch("Iron Buckle", ""), "search: empty")
+ok(Professions.MatchesSearch("\208\158\208\188\209\131\209\130", "\208\190\208\188\209\131"), "search: any case in Russian")
 ok(Professions.MatchesSearch("Iron (Heavy)", "(heavy"), "search: plain text, not a pattern")
 
 -- Junk.
