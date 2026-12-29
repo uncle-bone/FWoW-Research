@@ -190,6 +190,7 @@ option AutoScreenshot.pvpRank | checkbox false
 option AutoScreenshot.reputation | checkbox false
 option AutoScreenshot.title | checkbox false
 option Bags.autoOpenChat | dropdown "global" of global,off,addon,game | part autoOpen
+option Bags.bagValueSkipHidden | checkbox false | part bagValue
 option Bags.bankButton | dropdown "topright" of topright,topleft,off | part bankSnapshot
 option Bags.color | checkbox true | part bagSlotCounter
 option Bags.controller | checkbox true | part bagSlotCounter
@@ -240,6 +241,7 @@ option ChatText.duels | checkbox true | part chatFilters
 option ChatText.learned | checkbox true | part chatFilters
 option ChatText.levels | checkbox false | part questLinks
 option ChatText.lookup | checkbox true | part chatLevels
+option ChatText.lootRolls | checkbox false | part chatFilters
 option ChatText.mentionColor | dropdown "orange" of orange,gold,red,green,white,#rrggbb | part mentions
 option ChatText.mentionFlash | checkbox false | part mentions
 option ChatText.mentionName | checkbox true | part mentions
@@ -628,8 +630,11 @@ option ItemTooltips.shortSkill | checkbox true | part shortStats
 option ItemTooltips.shortSpell | checkbox true | part shortStats
 option Loot.align | dropdown "left" of left,right | part lootLog
 option Loot.autoRollChat | dropdown "global" of global,off,addon,game | part autoRoll
-option Loot.autoRollGreens | dropdown "off" of greed,off | part autoRoll
+option Loot.autoRollGreens | dropdown "off" of greed,pass,off | part autoRoll
+option Loot.autoRollLog | checkbox false | part autoRoll | debug
+option Loot.autoRollQuality | dropdown 3 of 2,3,4 | part autoRoll
 option Loot.autoRollRaids | checkbox true | part autoRoll
+option Loot.autoRollRest | dropdown "off" of greed,pass,off | part autoRoll
 option Loot.autoRollSkipKey | dropdown "shift" of shift,ctrl,alt,none | part autoRoll
 option Loot.autoRollUnusable | dropdown "greed" of greed,pass,off | part autoRoll
 option Loot.background | slider 0 in 0..100 step 5 | part lootLog
@@ -646,6 +651,7 @@ option Loot.experience | checkbox false | part lootLog
 option Loot.fade | checkbox true | part lootLog
 option Loot.fastLootLog | checkbox false | part fastLoot | debug
 option Loot.group | checkbox false | part lootLog
+option Loot.groupRolls | checkbox false | part lootLog
 option Loot.hideInChat | checkbox false | part lootLog
 option Loot.hideWindow | checkbox false | part fastLoot
 option Loot.items | checkbox true | part lootLog
@@ -654,6 +660,7 @@ option Loot.keep | checkbox false | part lootLog
 option Loot.keepDuration | slider 30 in 15..300 step 15 | part lootLog
 option Loot.keepQuality | dropdown 3 of 0,1,2,3,4 | part lootLog
 option Loot.lines | slider 8 in 3..20 step 1 | part lootLog
+option Loot.logClear | dropdown "off" of off,enter,leave,group,either | part lootLog
 option Loot.logGrow | dropdown "up" of up,down | part lootLog
 option Loot.logOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part lootLog
 option Loot.logScale | slider 100 in 50..200 step 10 | part lootLog
@@ -661,16 +668,23 @@ option Loot.logShade | checkbox true | part lootLog
 option Loot.logSmooth | dropdown "global" of global,on,off | part lootLog
 option Loot.money | checkbox true | part lootLog
 option Loot.mouse | checkbox false | part lootLog
+option Loot.nameColors | checkbox true | part lootLog
 option Loot.names | checkbox true | part lootRolls
 option Loot.onButton | checkbox false | part junkDelete
 option Loot.place | dropdown "corner" of corner,below | part junkDelete
 option Loot.preview | slider 1 in 1..4 step 1 | part lootRolls
 option Loot.quality | dropdown 0 of 0,1,2,3,4 | part lootLog
 option Loot.reputation | checkbox false | part lootLog
+option Loot.rollList | checkbox false | part lootRolls
+option Loot.rollListColumn | slider 20 in 10..40 step 5 | part lootRolls
+option Loot.rollListPlayers | slider 5 in 3..40 step 1 | part lootRolls
+option Loot.rollListSide | dropdown "grow" of grow,top,bottom | part lootRolls
 option Loot.rollsGrow | dropdown "up" of up,down,left,right | part lootRolls
 option Loot.rollsOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part lootRolls
 option Loot.rollsScale | slider 100 in 50..200 step 10 | part lootRolls
 option Loot.rollsSmooth | dropdown "global" of global,on,off | part lootRolls
+option Loot.scroll | checkbox false | part lootLog
+option Loot.scrollReturn | slider 10 in 5..60 step 5 | part lootLog
 option Loot.sound | dropdown "off" of off,buzz,denied,horn,boss,raidwarning,gm,alarm,whisper,readycheck | part lootLog
 option Loot.soundQuality | dropdown 3 of 0,1,2,3,4 | part lootLog
 option Loot.spacing | slider 4 in 0..30 step 2 | part lootRolls
@@ -862,6 +876,8 @@ option QuestGivers.turnIn | checkbox true | part autoQuest
 option QuestGivers.vendor | checkbox true | part autoGossip
 option QuestItemButton.bags | checkbox true
 option QuestItemButton.button | checkbox true
+option QuestItemButton.dismiss | checkbox false
+option QuestItemButton.dismissFor | slider 5 in 1..31 step 1
 option QuestItemButton.finished | checkbox true
 option QuestItemButton.glow | dropdown "none" of none,edge,alert
 option QuestItemButton.iconStyle | dropdown "action" of action,cropped,plain

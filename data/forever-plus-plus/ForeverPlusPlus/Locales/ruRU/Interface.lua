@@ -713,6 +713,25 @@ L.LOOTROLLS_NAMES_DESC = "При наведении на кнопку «Мне �
     .. "показывать, кто из группы её выбрал, по истории добычи игры."
 -- the rest of the names on a Need, Greed, or Pass button's tooltip, past the ones listed
 L.LOOTROLLS_NAMES_MORE = { "и ещё %d", "и ещё %d", "и ещё %d" }
+L.LOOTROLLS_LIST = "Список бросков"
+L.LOOTROLLS_LIST_DESC = "Показывать у каждого розыгрыша, кто что выбирает, а затем победителя и броски всех "
+    .. "игроков ещё 10 секунд после его окончания. В списке лидирующие игроки и кнопка, "
+    .. "которая показывает остальных. Если розыгрышей несколько, каждый занимает одну строку: наведите на "
+    .. "неё курсор, чтобы увидеть всех."
+L.LOOTROLLS_LIST_SIDE = "Положение списка"
+L.LOOTROLLS_LIST_SIDE_DESC = "С какой стороны от розыгрыша находится список. «По направлению» ставит его "
+    .. "сверху, если выбрано направление «Вверх», иначе снизу."
+L.LOOTROLLS_LIST_SIDE_GROW = "По направлению"
+L.LOOTROLLS_LIST_PLAYERS = "Показывать игроков"
+L.LOOTROLLS_LIST_PLAYERS_DESC = "Сколько игроков видно в списке до кнопки, которая показывает остальных. Вы всегда среди них."
+L.LOOTROLLS_LIST_PLAYERS_ALL = "Все" -- the slider's last step
+L.LOOTROLLS_LIST_COLUMN = "Игроков в столбце"
+L.LOOTROLLS_LIST_COLUMN_DESC = "Сколько игроков помещается в один столбец, прежде чем список начнёт следующий рядом."
+-- The button under a long list, and once it shows everyone.
+L.LOOTROLLS_LIST_MORE = { "Показать ещё %d", "Показать ещё %d", "Показать ещё %d" }
+L.LOOTROLLS_LIST_LESS = "Свернуть"
+-- On a roll's list: how many in the group haven't picked yet.
+L.LOOTROLLS_LIST_CHOOSING = { "выбирает: %d", "выбирают: %d", "выбирают: %d" }
 
 -- TextStyle
 L.TEXTSTYLE_TITLE = "Стиль текста"

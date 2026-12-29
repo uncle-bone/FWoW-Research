@@ -573,8 +573,14 @@ def main():
           sp["spell"]["686"] == {"n": "Shadow Bolt", "r": "Rank 1", "d": "Sends a shadowy bolt.", "cast": 1700, "rng": [0, 30],
                                  "school": 32, "cost": 25, "gcd": 1500, "lvl": 1, "base": 1})
     check("spells: reagents and the spell focus a transmute needs", sp["spell"]["17007"]["reag"] == {"7076": 1} and sp["spell"]["17007"]["focus"] == 883)
-    check("talents and item set bonuses", sp["talent"]["1003"] == {"tab": 301, "tier": 0, "col": 1, "ranks": [1120]}
-          and sp["iset"]["203"]["bonus"] == [[3, 23046]] and sp["ttab"]["301"]["n"] == "Affliction")
+    check("talents and item set bonuses", len(sp["talent"]) == 52 and sorted(sum(e["tab"] == t for e in sp["talent"].values()) for t in (301, 302, 303)) == [16, 17, 19]
+          and sp["talent"]["105921"] == {"tab": 302, "tier": 0, "col": 0, "ranks": [sp["talent"]["105921"]["ranks"][0]] * len(sp["talent"]["105921"]["ranks"])}
+          and max(e["tier"] for e in sp["talent"].values()) == 6 and sum("pre" in e for e in sp["talent"].values()) == 8 and all(len(e["ranks"]) <= 5 for e in sp["talent"].values())
+          and sp["iset"]["203"]["bonus"] == [[3, 23046]] and sp["ttab"]["302"]["n"] == "Affliction")
+    fx_t = os.path.join(tmp, "fx-talents"); shutil.copytree(os.path.join(HERE, "fixtures", "spells"), fx_t)
+    os.remove(os.path.join(fx_t, "TraitCond.enUS.csv"))
+    r_t = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "import_spells.py"), "1.0", os.path.join(tmp, "scache"), os.path.join(tmp, "sp-none.json"), "--files", fx_t], capture_output=True, text=True)
+    check("talents: trees that don't add up are not written (the last good copy stays)", r_t.returncode != 0 and "talents:" in r_t.stderr and not os.path.exists(os.path.join(tmp, "sp-none.json")))
     check("what a spell makes, lockpicking per lock, flight costs (client)", sp["smake"] == {"3275": 1251, "1229737": 279981}
           and sp["lockpick"] == {"5": 70, "7": 175} and sp["tcost"] == {"2>4": 120, "4>2": 120})
     fb = json.load(open(os.path.join(tmp, "base.json")))
@@ -2064,7 +2070,7 @@ def feature_checks(tmp, check):
     got = CL.tables(CL.read(log))["clog"]
     check("combat log: the first place of each creature, no pets, totems or players, commas in names, nothing about anybody",
           got == {"11320": {"389": {"-18.9,-50.1": 2}}})
-    check("combat log: only WoW Forever's, only with advanced logging", not CL.read([head % (0, "1.60.1")] + log[1:]) and not CL.read([head % (1, "1.15.7")] + log[1:]) and not CL.read(log[1:]))
+    check("combat log: only WoW Forever's, only with advanced logging", not any(CL.read(l).units for l in ([head % (0, "1.60.1")] + log[1:], [head % (1, "1.15.7")] + log[1:], log[1:])))
     with tempfile.TemporaryDirectory() as dl:
         lp, op = os.path.join(dl, "WoWCombatLog-1.txt"), os.path.join(dl, "o.json")
         open(lp, "w", encoding="utf-8").write("\n".join(log)); open(os.path.join(dl, "Archive-WoWCombatLog-1.txt"), "w", encoding="utf-8").write("\n".join(log))
@@ -2134,7 +2140,55 @@ def feature_checks(tmp, check):
     d_c = os.path.join(ROOT, "tests", "clog")
     want_c = json.load(open(os.path.join(d_c, "expected.json"), encoding="utf-8"))
     got_c = CL.tables(CL.read(open(os.path.join(d_c, "WoWCombatLog-sample.txt"), encoding="utf-8")))
-    check("combat log facts: level and health, casts, immunities, interrupts and summons, by the game's own lines only", got_c == want_c)
+    check("combat log facts: level and health, casts, immunities, interrupts and summons, by the game's own lines only", {t: got_c[t] for t in ("clog", "cfact")} == want_c)
+    data_s = json.load(open(os.path.join(d_c, "stats-data.json"), encoding="utf-8"))
+    got_s = CL.tables(CL.read(open(os.path.join(d_c, "WoWCombatLog-stats.txt"), encoding="utf-8", newline="\n"), data_s))
+    want_s = json.load(open(os.path.join(d_c, "expected-stats.json"), encoding="utf-8"))
+    check("combat log numbers: armor and damage only while nothing was on it, swings, timings, resistances, outcomes, deaths, procs", {t: got_s[t] for t in want_s} == want_s)
+    S1 = {"cstat": {"7": {"a": {"60:3500": 9, "60:9999999": 1, "0:5": 1}, "m": {"60:500": {"n": 2, "s": 220, "lo": 100, "hi": 120}, "60:400": {"n": 2, "s": 900, "lo": 100, "hi": 120}, "60:300": 5},
+                          "r": {"4": {"h": 30, "r": -5, "a": 900, "f": 1}, "1": {"h": 1, "r": 0, "a": 1, "f": 0}, "8": {"h": 1, "r": 5, "a": 1, "f": 0}}, "w": {"2.0": 15, "2.1": 9, "9.0": 1}, "t": {"100:9": 2, "100:12": 1, "100:300": 1, "55:9": 1},
+                          "v": {"h": 30, "z": 1}, "d": {"200": 3, "Bob": 1}, "o": {"1": 1}, "k": {"60": 2}, "q": {"1": 1}}, "555": {"k": {"5": 1}}, "8": {"p": {"5:50": float("nan")}}},
+          "cdead": {"389": {"100,-210": 30, "105,5": 1, "99990,0": 1}, "4242": {"0,0": 1}},
+          "cproc": {"i40": {"f": 2, "s": 100, "h": 50, "p100": 4}, "i41": {"f": 1, "s": 100, "h": 1, "p100": 1}, "e55": {"f": 1, "s": 5, "h": 1, "p100": 1}, "i42": {"f": 1, "s": 100, "h": 1, "p7": 1}},
+          "skup": {"r300": {"60": {"n": 5, "p": 2}, "61": {"n": 2, "p": 3}}, "o10": {"5": {"n": 1, "p": 11}}, "c7": {"40": {"n": 1, "p": 1}}, "f": {"10": {"n": 9, "p": 4}}, "r999": {"1": {"n": 1, "p": 1}}, "x": 5},
+          "pick": {"7": {"n": 10, "m": 4, "c": 90, "i": {"40": 3, "99": 1, "42": 11}}, "8": {"n": 1, "m": 2, "c": 5}, "Bob": {"n": 1}}}
+    db_s = {"npc": {"7": ["Seven", None, 60, 60, 0], "8": ["Eight", None, 5, 5, 0]}, "spell": {"100": {}, "200": {}}, "inst": {"389": {}}, "item": {"40": ["X"], "42": ["Y"]}, "ench": {"55": ["E"]}, "recipe": {"300": {"s": 165}}, "obj": {"10": ["Herb"]}}
+    ups_ = lambda u, t: ("dbc-u%s-e1" % (u * 12 + "xdddddd"), "DBCollectorData", json.loads(json.dumps(t)))
+    jm_, CB.JUNK_MIN = CB.JUNK_MIN, 100
+    cs_ = CB.Comb(db_s, {}); cs_.files = []
+    o_s = list(cs_.run([ups_("1", S1)])[0].values())[0]
+    check("combat log numbers, checkup: one player's word waits, only deaths come through, 20 a spot", {k: v for k, v in o_s.items() if k != "build"} == {"cdead": {"389": {"100,-210": 20}}})
+    good_s = {"cstat": {"7": {"a": {"60:3500": 9}, "m": {"60:500": {"n": 2, "s": 220, "lo": 100, "hi": 120}}, "r": {"4": {"h": 30, "r": -5, "a": 900, "f": 1}}, "w": {"2.0": 15, "2.1": 9}, "t": {"100:9": 2, "100:12": 1},
+                              "v": {"h": 30}, "d": {"200": 3}, "o": {"1": 1}, "k": {"60": 2}}}, "cdead": {"389": {"100,-210": 20}}, "cproc": {"i40": {"f": 2, "s": 100, "h": 50, "p100": 4}, "i41": None},
+              "skup": {"r300": {"60": {"n": 5, "p": 2}}, "c7": {"40": {"n": 1, "p": 1}}, "f": {"10": {"n": 9, "p": 4}}}, "pick": {"7": {"n": 10, "m": 4, "c": 90, "i": {"40": 3}}}}
+    del good_s["cproc"]["i41"]
+    cs_ = CB.Comb(db_s, {}); cs_.files = []
+    o_s = cs_.run([ups_("1", S1), ups_("2", S1)])[0]
+    check("combat log numbers, skill points, pockets, checkup: two players are enough; impossible ones are out", len(o_s) == 2 and all({k: e for k, e in v.items() if k != "build"} == good_s for v in o_s.values()))
+    CB.JUNK_MIN = jm_
+    ag_s = {}
+    B.merge_extra([("recorded/dbc-ownerlogs-clog.DBCollectorData.json", "DBCollectorData", {"cstat": {"7": {"a": {"60:1": 99}}}}), ("combed/dbc-u111111111111xdddddd-e1.DBCollectorData.json", "DBCollectorData", good_s),
+                   ("combed/dbc-u222222222222xdddddd-e1.DBCollectorData.json", "DBCollectorData", good_s)], ag_s)
+    n_s = F.log_stats(db_s, ag_s["x"]); F.skill_ups(db_s, ag_s["x"])
+    check("combat log numbers: the tables", (db_s["narmor"], db_s["nmelee"], db_s["nswing"], db_s["nres"], db_s["navoid"], db_s["ncd"], db_s["ndebuff"], db_s["nkills"], db_s["died"], db_s["proc"])
+          == ({7: [[60, 3500, 18, 18]]}, {7: [[60, 500, 4, 110, 100, 120]]}, {7: [2.0, 48, 48, 1]}, {7: {4: [60, -6, 2]}}, {7: {"h": 60}}, {7: {100: [9, 9, 6]}}, {7: {200: 6}}, {7: {60: 2}}, {389: [[100, -210, 20]]}, {"i40": [4, 200, 100, {100: 8}]}))
+    check("skill points and pockets: the tables", db_s["skillup"] == {"c7": {40: [2, 2]}, "f": {10: [18, 8]}, "r300": {60: [10, 4]}} and db_s["pocket"] == {7: [20, 8, 180, [[40, 6]]]})
+    JK = {"cstat": {str(900000 + i): {"k": {"5": 1}} for i in range(20)}, "cdead": {str(70000 + i): {"0,0": 1} for i in range(20)}, "cproc": dict({"e%d" % (900 + i): {"f": 1, "s": 50, "h": 1, "p100": 1} for i in range(20)}, i40={"f": float("nan"), "s": 100, "h": 1, "p100": 1}),
+          "skup": {"c%d" % (900000 + i): {"40": {"n": 1, "p": 0}} for i in range(20)}, "pick": {"7": {"n": 5, "m": float("nan"), "c": 0, "i": {str(8000 + i): 1 for i in range(20)}}}}
+    cs_ = CB.Comb(db_s, {}); cs_.files = []
+    _, _, bl_s = cs_.run([ups_("3", JK)])
+    check("checkup: things the database doesn't know yet block nobody, a number that is none costs only its row", not bl_s)
+    d_t = {"npc": db_s["npc"]}
+    F.log_stats(d_t, {"cstat": {(7, "t"): {"100:%d" % g: 200000 for g in range(1, 121)}}})
+    check("combat log numbers: the middle of millions of timings without a list of them", d_t["ncd"] == {7: {100: [1, 61, 24000000]}})
+    d_o = {"npc": db_s["npc"]}
+    F.log_stats(d_o, {"cstat": {(7, "w"): {"1.0": 11, "2.0": 11}, (7, "a"): {"60:1": 2, "60:2": 2, "61:5": 1}, (99, "k"): {"1": 1}}})
+    check("combat log numbers: no swing time and no armor where two are as likely", d_o["nswing"] == {} and d_o["narmor"] == {7: [[61, 5, 1, 1]]} and d_o["nkills"] == {})
+    import logdata as LG
+    check("log data: resistance spells, chance on hit, worn auras that set a spell off", LG.data({"spell": {"1": {"ad": "Fire resistance reduced by 10."}, "2": {"ad": "x"}}, "seff": {"5": [[0, 6, 42, 9]], "6": [[0, 6, 4, 9]]},
+          "ieff": {"7": [[3, 2], [5, 1], [6, 1], [4, 0]], "8": [[6, 1]]}, "ench": {"30": ["E", [1, 3], [3, 5], [7, 1]], "31": ["F"]}}) == {"res": [1], "procs": {"i7": [3, 9], "e30": [3, 9]}})
+    ld_ = json.load(open(os.path.join(ROOT, "sync-app", "lib", "logdata.json")))
+    check("log data: the app's copy is filled", len(ld_["res"]) > 100 and len(ld_["procs"]) > 500 and 20007 in ld_["procs"]["e1900"])
     # the checkup: every fact of another player waits for a second one; only the game's own spells, creatures and maps
     db_f = {"npc": {"7": ["Seven", None, 10, 12, 0], "8": ["Eight", None, None, None, 0]}, "spell": {"100": {}, "200": {}, "300": {}}, "inst": {"389": {}}, "nspell": {"7": {"300": ["c", 1, 2]}}}
     F1 = {"7": {"h": {"389:11:500": 99, "4242:11:500": 1, "389:0:5": 1, "389:11:x": 1}, "c": {"100": 2, "300": 1, "999": 1, "Bob": 1}, "i": {"200": 3, "0": 1}, "l": {"200": 1, "100": 4}, "k": {"100": 1}, "s": {"100:8": 1, "100:55": 1}, "z": {"1": 1}}, "555": {"c": {"100": 1}}, "8": 5}

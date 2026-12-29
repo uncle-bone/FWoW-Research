@@ -124,7 +124,7 @@
   },
   ".github/workflows/player-reports.yml": {
    "bytes": 1479,
-   "sha256": "0097bc26d25bfb852e3ccaa0c8317d2c68e9b9b4b716933bf448713b5a5a6b4a"
+   "sha256": "d0e131480953bafa46d7baff0d493a1b29836eb9ff6739e67ba1ac201e4883fd"
   },
   ".github/workflows/pr-title.yml": {
    "bytes": 643,
@@ -163,8 +163,8 @@
    "sha256": "a7f10ae045f69d77766db4781a6c93a1f2a711f17fafa165cd80227743ce1d3d"
   },
   "CHANGELOG.md": {
-   "bytes": 315795,
-   "sha256": "20732e48db15e9698b0b7a8270f848dff48e5c4fc819f58ba82d1e2ce03ed404"
+   "bytes": 316388,
+   "sha256": "f8cf8d2a9e4d3331a965ba39c3272287a37b1336e8b650390b7e18856ca9dba5"
   },
   "CODE_OF_CONDUCT.md": {
    "bytes": 5473,
@@ -912,11 +912,11 @@
   },
   "companion/package-lock.json": {
    "bytes": 114247,
-   "sha256": "17da8e1f3cb5abbd4a4004088ede1d46cf8edc53a4507dc9ff5ac8dbadae5ef6"
+   "sha256": "afdc2a61ad8a3c1ed53e4135d9a699c8a5145314ef100be82988fd39a0159373"
   },
   "companion/package.json": {
    "bytes": 830,
-   "sha256": "fd6d6adb4198119f41603aab06fc8efb0225cb9bc72b11f0a1b2a4388e31f0a6"
+   "sha256": "95c503325b60c1e514ef18631ab881a5f5bfd3fb4297252a3217898b553a7903"
   },
   "companion/scripts/write-answers-fixture.ts": {
    "bytes": 754,
@@ -1140,11 +1140,11 @@
   },
   "desktop/package-lock.json": {
    "bytes": 227680,
-   "sha256": "05741a6954e818d829005993ed769aee19e49dce711166e42f510c3768350b91"
+   "sha256": "dcd3b887994b59b054818717efc96e03dd10cf00e9348eae5c4b298dabdb2f37"
   },
   "desktop/package.json": {
    "bytes": 2644,
-   "sha256": "4b20f1ce3b9a1559f138b7baad46b25f6a9488ff31c663fcfd0eca0120dc1be7"
+   "sha256": "4bccc8253fb7369e77fc59792db34b22da074026f95fb1fbfb6ebd3b0a4ebb05"
   },
   "desktop/scripts/build.mjs": {
    "bytes": 3088,
@@ -2823,8 +2823,8 @@
    "sha256": "ca1544804988be8fdd321535aa47eb6c5781e4fb0444b6e7cca1ed5c8de1a4e5"
   },
   "kb/changes/ecosystem.json": {
-   "bytes": 13898,
-   "sha256": "f16528feea86da1bffbcadb7deba2fa97ae020b76384345b2f86f7f5098f0b96"
+   "bytes": 13583,
+   "sha256": "2f5a9e0e1db4aa0f4f1f4534d687e700c26de2e1d298acb413eca6d0dc4e6950"
   },
   "kb/curated/blue-accounts.json": {
    "bytes": 699,
@@ -3083,12 +3083,12 @@
    "sha256": "4839c91cec8b152fadfec0cf98599ea68485c5c25c76d2ccd77f267201f599e2"
   },
   "kb/package-lock.json": {
-   "bytes": 135211,
-   "sha256": "8f6d8524e0407040b0d69e0681c67e7459e657c443dfadcf92a0e84765ca1d49"
+   "bytes": 135810,
+   "sha256": "664f8248e838ef4c5d5c9e3324c54ec188a8e7af5aef305fbfd1fe9e839e1e16"
   },
   "kb/package.json": {
    "bytes": 1068,
-   "sha256": "326837b92742d9e7a1a9d544bc11fab80d757fc990a0eb2122874048e893109d"
+   "sha256": "d607e07af21924696de89f635114bda8c64ecedc57ddadf6d86de5a807e95b71"
   },
   "kb/render.yaml": {
    "bytes": 624,
@@ -5443,12 +5443,12 @@
    "sha256": "f1c9727e878017b501ce7eda378dbfcbc1e6baa697afe8b2be23a55582e89a51"
   },
   "packages/protocol/package-lock.json": {
-   "bytes": 67954,
-   "sha256": "6750fc006ac677d0a084af14fcfa23ff1138da1a00ba3ea66d6cc83379a5714f"
+   "bytes": 68553,
+   "sha256": "ba2c5e06023b35e789011fccd28e4cfa4f45dfe5096452687ad90bbdf9859e1f"
   },
   "packages/protocol/package.json": {
    "bytes": 1346,
-   "sha256": "f92dc091e07988c643417e6d48dcd54391aebc1bc4f63bd2dc6bdd693df7d778"
+   "sha256": "04f886533bffcfe67143c76d999116a629e6316c141ae4948ce1abbca74d19a5"
   },
   "packages/protocol/schema/api/apiError.json": {
    "bytes": 420,
@@ -6847,12 +6847,12 @@
    "sha256": "0faf57eaaa9fee64ad425f9eac2ddab652b63cb310778b892d5ca025369ce76c"
   },
   "web/package-lock.json": {
-   "bytes": 349580,
-   "sha256": "7b54bbae5cfa3eb89039a7b915511594d99052c46a907078b1072c14da98f34d"
+   "bytes": 337753,
+   "sha256": "aa8d5f1c5b5f5e06c806c8479b3120acef9db19d8a3e6a1ec8bd461c8c7a9e68"
   },
   "web/package.json": {
-   "bytes": 2407,
-   "sha256": "a47a11230bf62236889bf2b9ce38c8a66b906441c18cf4008e2b84804a58fe4c"
+   "bytes": 2406,
+   "sha256": "5bbf5a71c50b895aa0e79698fc6819701917eafa580a787c25e3a46ae72028b2"
   },
   "web/postcss.config.js": {
    "bytes": 83,
@@ -8563,8 +8563,8 @@
    "sha256": "f6d46408219c0b631be93e82173176d16b3068fdd06da19e5400ac176b679b36"
   },
   "web/src/app/armory/[region]/[slug]/character-data.tsx": {
-   "bytes": 8967,
-   "sha256": "70b2afadc6010be3dae2f5cb57353799437a530d02a0d928795e59ad2f247c8a"
+   "bytes": 9034,
+   "sha256": "47f672cb5c116fbd9bd3c4fa8feb739a188dc652a5ba066eff52303b684f5292"
   },
   "web/src/app/armory/[region]/[slug]/gear/candidates.tsx": {
    "bytes": 5367,
@@ -8595,24 +8595,24 @@
    "sha256": "8f0393a528e37eec3f11f24aa7f8b153ef3774b20845ca57ff6259668f6c4eed"
   },
   "web/src/app/armory/[region]/[slug]/page.tsx": {
-   "bytes": 14485,
-   "sha256": "3e7bdfdbfea845f9fdd06399037f59a909e9911a6f0553c2d3bff12764af9938"
+   "bytes": 14233,
+   "sha256": "b9d183ee78d68a73e7267d182da10ffb8f888ac64b52822c061ba5f1e9fdb99e"
   },
   "web/src/app/armory/[region]/[slug]/refresh/route.ts": {
    "bytes": 921,
    "sha256": "b7b80ad44339c0f716b8641b32b29efcd0dcb5eb61c1fee4dd6198d16f1aae27"
   },
   "web/src/app/armory/[region]/[slug]/sheet.tsx": {
-   "bytes": 14211,
-   "sha256": "f2b6383b9e953e3e8c8defc7289c3c646ea56044b7ead18c7d6796175044b207"
+   "bytes": 19702,
+   "sha256": "4ca68cf9c08c1b890c9de2982edb6ab4addeeea2cc41cd6c203d4abcc65c8ec3"
   },
   "web/src/app/armory/[region]/[slug]/tab-action.tsx": {
    "bytes": 955,
    "sha256": "de9cc3bf64756f6f4d4c1880c61231ee33839a91c19462a26b3abd72d8ee7c65"
   },
   "web/src/app/armory/[region]/[slug]/tracking.tsx": {
-   "bytes": 9965,
-   "sha256": "5cce37b5b26521720b4f0e8c925bdfb18995ee6882a0f9b6dfbe682cc04efde5"
+   "bytes": 9880,
+   "sha256": "4bbf10810594bda0e4841af37b86be8a11dc9e746da2375283ffc3572596aa6e"
   },
   "web/src/app/armory/[region]/guilds/[slug]/edit/actions.ts": {
    "bytes": 2400,
@@ -8639,8 +8639,8 @@
    "sha256": "96f7c19bb7fec43e2f53409dd81701879574bec62e6b3c5a66de243193dc6638"
   },
   "web/src/app/armory/armory.test.tsx": {
-   "bytes": 53116,
-   "sha256": "9036002a20878284261b0128fce211df30bd6854fbfbfa876ef4e5303a524c93"
+   "bytes": 53908,
+   "sha256": "651bf56b49f1c2726a0fe7eb362480f8288add2a273a322cda23782b5fb6facc"
   },
   "web/src/app/armory/association.test.ts": {
    "bytes": 3310,
@@ -8655,8 +8655,8 @@
    "sha256": "6c1b45e1a8d3d7f2cfccf43db9251a2e980deecd8ad709d7888f4336d1cab7be"
   },
   "web/src/app/armory/character-sheet.test.tsx": {
-   "bytes": 18833,
-   "sha256": "ad28ac70904412476c2c494beb35b908697d29ef1a95ef09d535bc68cd1ea9ea"
+   "bytes": 25117,
+   "sha256": "7ce6f7e9fba4caa08f9c3d34ecf28420cf5a4c1abc0c3ae84cd10a33bf84a42f"
   },
   "web/src/app/armory/character-tabs.test.tsx": {
    "bytes": 11074,
@@ -8675,8 +8675,8 @@
    "sha256": "8ab9f7e95e811fab377ae0fb59211e79e884298e1bc6e91efda84aa3a2333cff"
   },
   "web/src/app/armory/compare/compare.test.tsx": {
-   "bytes": 15848,
-   "sha256": "7c02be022ac0917d3bf65cf25b4b31fd8c703d956cd8ee75091311215f137e0e"
+   "bytes": 15884,
+   "sha256": "5b471e7546fb8407ac86ae2f5b32347d91b42048ca10ac6759117ac921734c2d"
   },
   "web/src/app/armory/compare/page.tsx": {
    "bytes": 19601,
@@ -8747,16 +8747,16 @@
    "sha256": "38fae9e5dae5833490c9307e7119a1103cbc35e8d4eae1afbe8d1227c9273f28"
   },
   "web/src/app/armory/portrait.tsx": {
-   "bytes": 1619,
-   "sha256": "d4c1285ed1417d88e030e4dc39a8946313ad8a919fe01cb1663407dac0d7ea6b"
+   "bytes": 1107,
+   "sha256": "0286dc8176a774adec05f6b0a572c568b7f3ce3e0e6e395ef81d7f031ea22e02"
   },
   "web/src/app/armory/profile.test.tsx": {
-   "bytes": 15849,
-   "sha256": "7b85d560cb8f926960bbbbd0abbf376624571bb7301a1f34a9c1dc0f4f214374"
+   "bytes": 16546,
+   "sha256": "c5cca46d362b16f3b15549e4fd8646781f0fd038776f3c3ea0ea784bc167f48d"
   },
   "web/src/app/armory/profile.tsx": {
-   "bytes": 22566,
-   "sha256": "fbf4d4d46d4f2919281c89cac7f992e7681df953706301c37ce100dce229749e"
+   "bytes": 22792,
+   "sha256": "4473430ff6646dda648c190a87c764d83a55dff0d0ebd6d9df3385719b3d7e0f"
   },
   "web/src/app/armory/rankings/[metric]/page.tsx": {
    "bytes": 9563,
@@ -10783,20 +10783,20 @@
    "sha256": "25ec3bf135f483c39af41e8512f34a73a7c91fb2917235bae077a5d529e72ca6"
   },
   "web/src/app/tools/auctions/activity/market-timing.tsx": {
-   "bytes": 6419,
-   "sha256": "3be7126f6f01f047e2c35e8ff778f2fa4843d222a751b69a83590b2c03442556"
+   "bytes": 6417,
+   "sha256": "9cf69d4282a4b845dc2516293e88d979630bdecc07c484c54536d3fae1cca665"
   },
   "web/src/app/tools/auctions/activity/page.tsx": {
-   "bytes": 1663,
-   "sha256": "7c8d4835aa8dec1b4ae2fe4a293808b2077e00936da9fc10a125a3b0e9d35668"
+   "bytes": 1689,
+   "sha256": "0042eff7fbb1a6e79d63ae0733236054c3c3ee474734fe5e1c263af18895c12f"
   },
   "web/src/app/tools/auctions/activity/sale-report.test.tsx": {
-   "bytes": 3405,
-   "sha256": "15f8b7e67bb3f8eb0485be6bf2b904f012c5e6f64f32724ed9199ecf627a1e9d"
+   "bytes": 8694,
+   "sha256": "ff44f58c5a530ca36b01fd33c713dc8e4aa04a803a19a39efc0577d5b54c45f6"
   },
   "web/src/app/tools/auctions/activity/sale-report.tsx": {
-   "bytes": 8254,
-   "sha256": "13b0b99e04e0d4d89ab88ebf528d4415fe5f04bd40cea5ab1179bf1bfdaa8677"
+   "bytes": 11685,
+   "sha256": "9e953ec0f380fefee3709cf06ec02e53f895a984f1f0cbe48b99821d988566ba"
   },
   "web/src/app/tools/auctions/ahledger-crafting.test.tsx": {
    "bytes": 9699,
@@ -12495,8 +12495,8 @@
    "sha256": "33c9c569c6e1f66a9442c8b52e2d97a9454019c295f6c4d89e253fff43558ae5"
   },
   "web/src/components/ui/Tabs.tsx": {
-   "bytes": 5002,
-   "sha256": "10a9e83fff6ed9746807bced8a1e8fb349b47622e099102059f1cf76a343d9c7"
+   "bytes": 6100,
+   "sha256": "b8b1e853ac857f6fab805950b3f8acfc0e1e86e7bf9bd1a3db8a370e87ed24b6"
   },
   "web/src/components/ui/Tooltip.tsx": {
    "bytes": 2650,
@@ -12575,8 +12575,8 @@
    "sha256": "17517602eff3d708a297052c540a533ffc59786bcaa1a3db5835da5931020998"
   },
   "web/src/components/ui/tabs.test.tsx": {
-   "bytes": 8220,
-   "sha256": "d02044886682a49a0cefa79618d52fe47b031dbd0cfebe4c4b8a1d152be33e50"
+   "bytes": 9334,
+   "sha256": "8fd44e7f9dedc79184dda93dc1c49408bbe925d485c5484ae8878f8adef83fa8"
   },
   "web/src/components/ui/tooltip-lines.test.tsx": {
    "bytes": 9338,
@@ -16011,12 +16011,12 @@
    "sha256": "aaa4cf272b291c98f36cd04f0900e548c95d3e31de240c67acf912625af6c509"
   }
  },
- "last_changed_utc": "2026-12-28T19:24:00Z",
+ "last_changed_utc": "2026-12-29T16:44:57Z",
  "source": "https://github.com/Everloot/everloot",
- "total_bytes": 120320405,
+ "total_bytes": 120333753,
  "upstream_commit": {
-  "date": "2026-12-28T18:39:51Z",
-  "message": "feat(kb): give item_page the game files' item level, sell price and stack size (#2318)",
-  "sha": "9b32eeba6c1a95f5a24a2c21df459e0b4045981f"
+  "date": "2026-12-29T16:34:30Z",
+  "message": "feat(web): put the numbers and the gear first on the armory character page (#2278)",
+  "sha": "ef54d3524d3571857772bac1f9675028c515b95d"
  }
 }

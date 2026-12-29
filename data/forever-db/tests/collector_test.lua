@@ -140,6 +140,23 @@ fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613)
 loot = { { link = link(2318, "Light Leather"), guid = cguid(6, "B1") } }
 fire("LOOT_OPENED"); fire("LOOT_CLOSED")
 check("skinning separate", DBCollectorData.skinl[6].n == 1 and DBCollectorData.loot["c:6"].n == 1 and DBCollectorData.loot["c:6"].i[2318] == nil)
+-- a picked pocket: apart from kill loot and money, only while its owner is alive (2026-12-29)
+do
+  local dead, ot, oldDead = false, units.target, UnitIsDead
+  UnitIsDead = function() return dead end
+  local function pocket(id, n, d2)
+    dead = d2 or false
+    units.target = { guid = cguid(id, n), name = "Thug", lvl = 9 }
+    fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 921)
+    loot = { { link = link(25, "Worn Shortsword"), guid = cguid(id, n) }, { money = true, txt = "1 Silver 5 Copper", guid = cguid(id, n) } }
+    fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  end
+  pocket(38, "P1"); pocket(38, "P2"); pocket(38, "P3", true)
+  local e, dd = DBCollectorData.pick[38], DBCollectorData
+  check("pockets: counted apart, not from the dead", e and e.n == 2 and e.m == 2 and e.c == 210 and e.i[25] == 2 and dd.loot["c:38"] == nil and dd.gold[38] == nil)
+  dd.pick[38], units.target, UnitIsDead = nil, ot, oldDead
+  advance(10)
+end
 -- (audit 2026-12-13) a fresh corpse looted right after skinning is kill loot, not skinning
 fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613)
 loot = { { link = link(2318, "Light Leather"), guid = cguid(6, "B1") } }

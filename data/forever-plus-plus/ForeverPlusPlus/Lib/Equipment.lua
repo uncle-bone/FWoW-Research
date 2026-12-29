@@ -1,11 +1,11 @@
 -- What the player wears, and what a piece of gear would replace: a piece of gear's level, the
 -- inventory slots an item's type goes in, the worn item in each, which item a link is (ItemKey),
 -- putting gear on from the bags and taking it off (Swap, Unequip), whether the character can use
--- an item, an armor piece's type and the heaviest the character can wear (ArmorType,
--- HeaviestArmor, IsLighterArmor), whether an item has a Use: effect (HasUse), and the worn items
--- an item competes with (rings and trinkets against the weaker, a two-hander against both hands,
--- a one-hander against either hand when dual wielding, a hand item only where the character's
--- way of fighting puts it: HandStyle, HandSlots), asked of the client's own item
+-- an item now (CanUse) or ever (NeverUse), an armor piece's type and the heaviest the character can
+-- wear (ArmorType, HeaviestArmor, IsLighterArmor), whether an item has a Use: effect (HasUse), and
+-- the worn items an item competes with (rings and trinkets against the weaker, a two-hander
+-- against both hands, a one-hander against either hand when dual wielding, a hand item only where
+-- the character's way of fighting puts it: HandStyle, HandSlots), asked of the client's own item
 -- comparison first (C_TooltipComparison, the "Equipped" tooltips' source; it answers addon code
 -- on Forever, Gear Probe, build 70425) and worked out from the slot rules when it doesn't answer.
 -- Nothing is cached: the worn links are cheap to read, and they change under us. The one
@@ -16,7 +16,7 @@ local _, ns = ...
 local _G, ipairs, pairs, type, pcall, select, format = _G, ipairs, pairs, type, pcall, select, string.format
 local next = next
 local GetWeaponEnchantInfo = GetWeaponEnchantInfo
-local GetInventoryItemLink, UnitLevel = GetInventoryItemLink, UnitLevel
+local GetInventoryItemLink, UnitLevel, UnitClass = GetInventoryItemLink, UnitLevel, UnitClass
 local CanDualWield, GetInventoryItemID = CanDualWield, GetInventoryItemID
 local CursorHasItem, ClearCursor, PickupInventoryItem = CursorHasItem, ClearCursor, PickupInventoryItem
 local IsInventoryItemLocked, concat = IsInventoryItemLocked, table.concat
@@ -385,6 +385,20 @@ local function usableButForLevel(link, minLevel)
     return true
 end
 
+-- Whether the client's own check says the character can't use an item now (class, race, armor and
+-- weapon proficiencies, and level). False when it can't say.
+local function clientRefuses(link)
+    if not (C_PlayerInfo and C_PlayerInfo.CanUseItem and C_Item and C_Item.GetItemInfoInstant) then
+        return false
+    end
+    local itemID = C_Item.GetItemInfoInstant(link)
+    if not itemID then
+        return false
+    end
+    local ok, usable = pcall(C_PlayerInfo.CanUseItem, itemID)
+    return ok and ns.IsReadable(usable) and usable == false
+end
+
 ---Whether the character can use an item: its class and proficiencies by the client's own check,
 ---and its level requirement against the character's level. True when the client can't say.
 ---@param link string
@@ -402,16 +416,67 @@ function Equipment.CanUse(link, minLevel, ahead)
             tooLow = level < minLevel
         end
     end
-    if C_PlayerInfo and C_PlayerInfo.CanUseItem and C_Item and C_Item.GetItemInfoInstant then
-        local itemID = C_Item.GetItemInfoInstant(link)
-        if itemID then
-            local ok, usable = pcall(C_PlayerInfo.CanUseItem, itemID)
-            if ok and ns.IsReadable(usable) and usable == false then
-                return tooLow and usableButForLevel(link, minLevel)
-            end
-        end
+    if clientRefuses(link) then
+        return tooLow and usableButForLevel(link, minLevel)
     end
     return true
+end
+
+-- Whether a tooltip line is a red "Classes: ..." or "Races: ..." (or a faction's), which no level or
+-- training changes. Forever's client names what a requirement line is about (`requirementType`, as
+-- Blizzard's Trading Post reads it: Gethe/wow-ui-source `forever`, build 1.60.1.71619); without
+-- that, the line's own words tell.
+local function isBarred(line)
+    if not ns.ItemButtons.IsRedLine(line) then
+        return false
+    end
+    local kinds = Enum and Enum.TooltipDataUsageRequirementType
+    if kinds and ns.IsNumber(line.requirementType) then
+        return line.requirementType == kinds.RaceClass or line.requirementType == kinds.Faction
+    end
+    local text = line.leftText
+    for _, name in ipairs({ "ITEM_CLASSES_ALLOWED", "ITEM_RACES_ALLOWED" }) do
+        local allowed = _G[name]
+        if allowed and ns.IsText(text) and text:find("^" .. ns.Text.FormatPattern(allowed)) then
+            return true
+        end
+    end
+    return false
+end
+
+---Whether the character can never use an item, whatever their level and whatever they train: a
+---weapon or armor type their class never learns (Lib/Generated/ClassGear.lua), or an item for other
+---classes or races by its tooltip. False for one they only can't use yet (plate for a Warrior
+---under 40, a weapon type a weapon master teaches, a profession's skill), and when the client says
+---they can use it or can't say. Nil while the item's tooltip isn't loaded, so nobody acts on a guess.
+---@param link string
+---@param classID number? the item's class (Enum.ItemClass)
+---@param subclassID number? the item's subclass
+---@return boolean?
+function Equipment.NeverUse(link, classID, subclassID)
+    if not clientRefuses(link) then
+        return false
+    end
+    local _, class
+    if UnitClass then
+        _, class = UnitClass("player")
+    end
+    local never = ns.TableData and ns.TableData.neverUse
+    local types = never and ns.IsText(class) and never[class]
+    local subclasses = types and classID and types[classID]
+    if subclasses and subclassID and subclasses[subclassID] then
+        return true
+    end
+    local lines = ns.ItemButtons.TooltipLines(link)
+    if not lines then
+        return nil
+    end
+    for i = 2, #lines do -- line 1 is the name, in its quality color
+        if isBarred(lines[i]) then
+            return true
+        end
+    end
+    return false
 end
 
 -- Armor types --------------------------------------------------------------------------------------

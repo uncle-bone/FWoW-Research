@@ -7,7 +7,12 @@
 -- is bigger on Forever (see it below). Kept by hand:
 -- tools/datagen/Reference.txt lists those tables' points for a newer build to check these against
 -- (still the same in 70888). The tables have no spirit healers, and their dungeon entrances are
--- where a ghost appears, not the door (docs/table-survey.md). The flight points are a seed: where
+-- where a ghost appears, not the door. An entrance's icon is on the way in from outside (a cave's
+-- mouth, a building's door), so it can be well off from the portal inside on purpose: Uldaman,
+-- Gnomeregan, the Deadmines, the Wailing Caverns, Blackfathom Deeps, Maraudon, Scarlet Monastery's
+-- one icon for its wings, and Blackrock Mountain's two ways in. All were checked against the
+-- doorways and portals in build 71619's map files (docs/table-survey.md says how, and which have
+-- nothing there to check against). The flight points are a seed: where
 -- a flight master's map puts one wins, and ones it lists that aren't here are added (see
 -- learnFlights in Points of Interest's Flights.lua). Each point is one of:
 --   { "dungeon" or "raid", x, y, instance key (Data/Instances.lua's, or one of poiPlaces) }
@@ -104,11 +109,14 @@ ns.Data.poiPoints = {
     -- 1.60.1.71139: 4302 by 2867 yards against Classic's 3871 by 2581), so Classic's coordinates
     -- are off by up to 10% here. The flight masters are TaxiNodes' (Reference.txt), and the
     -- spirit healers Classic's spots moved onto Forever's map through the two maps' edges.
-    -- They were Classic's own up to 1.10.0 (seen in game, 2026-12-02).
+    -- They were Classic's own up to 1.10.0 (seen in game, 2026-12-02). The entrances are from
+    -- build 71619's map files: between the main gate's two portals (26.5 and 25.7, 10.4), the
+    -- service gate's outer door (its portal is inside, at 41.8, 15.9), and the middle of
+    -- Naxxramas' ziggurat. They were 40 to 110 yards south of those up to 1.10.0.
     [1423] = { -- Eastern Plaguelands
-        { "dungeon", 27.8, 11.6, "stratholmeMain" },
-        { "dungeon", 43.6, 19.5, "stratholmeService" },
-        { "raid", 33.7, 20.7, "naxxramas" },
+        { "dungeon", 26.1, 10.4, "stratholmeMain" },
+        { "dungeon", 41.4, 17.7, "stratholmeService" },
+        { "raid", 34.3, 19.5, "naxxramas" },
         { "flight", 71.7, 49.6, "A", "Light's Hope Chapel" },
         { "flight", 70.4, 47.6, "H", "Light's Hope Chapel" },
         { "spirit", 40.8, 36.0 },
@@ -245,7 +253,7 @@ ns.Data.poiPoints = {
     },
     [1413] = { -- The Barrens
         { "dungeon", 46.0, 36.4, "wailing" },
-        { "dungeon", 42.9, 90.2, "razorfenKraul" },
+        { "dungeon", 42.3, 89.9, "razorfenKraul" }, -- the door, with the portal in it
         { "dungeon", 49.0, 93.9, "razorfenDowns" },
         { "flight", 63.1, 37.2, "N", "Ratchet" },
         { "flight", 51.5, 30.3, "H", "The Crossroads" },

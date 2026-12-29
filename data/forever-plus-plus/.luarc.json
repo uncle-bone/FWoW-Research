@@ -206,6 +206,7 @@
     "TooltipDataProcessor",
     "GRAY_FONT_COLOR",
     "LOOT_HISTORY_OFF_SPEC_FMT",
+    "LOOT_HISTORY_ALL_PASSED",
     "Professions",
     "ProfessionsFrame",
     "ProfessionsRecipeListRecipeMixin",

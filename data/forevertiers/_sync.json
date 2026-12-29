@@ -111,36 +111,36 @@
    "sha256": "4d5569334b1a92e82a0ee83b259e76166ff06959d2279ba5c65ec51b724dd314"
   },
   "data/bis.json": {
-   "bytes": 188801,
-   "sha256": "f1806c065b7dabb70d83b25506bbdefb7922b810e35fab3fb1d007dadce073d9"
+   "bytes": 189622,
+   "sha256": "24163a1ebc6c23e9214a3d37f37e885ef97470f79f41460846ed6d4df4af85da"
   },
   "data/enchants.json": {
    "bytes": 77022,
    "sha256": "e5a23bb8674a48e6cd5f16ee799ade7909bd9cfeef0ce87e3203f68731a96e48"
   },
   "data/gear-stats.json": {
-   "bytes": 146499,
-   "sha256": "15efd732c25e64ea7fcabae21f6b052991b72223b06cf30d4b9585e47a9bb14b"
+   "bytes": 146404,
+   "sha256": "44a06ac2b907b4dce956c7d36f8ca4bc17359d4a06656aed49873e318af079b6"
   },
   "data/gear.json": {
-   "bytes": 641282,
-   "sha256": "8372819b0a36117eddc7a62b9a8ebfa3d4066bf17a84abda6759e181d48981c2"
+   "bytes": 641368,
+   "sha256": "56961a3bcf22aaef767d81767fa64af3c9f9a891d86b9f34459e9487c37781d9"
   },
   "data/item-info.json": {
-   "bytes": 2975,
-   "sha256": "da98ca114fd05707920ec62858074049a4ebd6f63a4b5bdaf620c482eef9b8b9"
+   "bytes": 3066,
+   "sha256": "4a00859eb4ccc4d30d22327d3df63acb06181ad3ce132e317eaeaa244ac80fcd"
   },
   "data/item-src.json": {
-   "bytes": 111812,
-   "sha256": "a0a8e6ec7c948e8596a348b8a8d90ccab6865701b8c7156872883cc4ec97d226"
+   "bytes": 111453,
+   "sha256": "9728dfdf1bb24fc29c485da01821dc98ae67259ddc8cf79b3b8664a59f1b0cda"
   },
   "data/items.json": {
-   "bytes": 207968,
-   "sha256": "96054052c28dc1a0c9b77515fec19e929e3776683884d2ce2df5014c333e8ca9"
+   "bytes": 210301,
+   "sha256": "6db9e675d5e8da581f0653b84d3cc57b295be6db38339b014ab9625efb27a073"
   },
   "data/logs.json": {
-   "bytes": 33137,
-   "sha256": "d09a95525de680916082c95be902d080eb84384bc833ed8ca482bc0bb9941cd0"
+   "bytes": 33153,
+   "sha256": "c914c42ea6b31a49e64e4fc0302f8ca17f63acad686ffbbf288b25e8d370cebb"
   },
   "data/pvp.json": {
    "bytes": 6225,
@@ -152,15 +152,15 @@
   },
   "data/sims.json": {
    "bytes": 45798,
-   "sha256": "353fa59121364526b8f03e64d0e5b1703a1db5ef7f08247c72150005ca157765"
+   "sha256": "27efb50e1f96c2ca3ec01efa98255672369113a019637fd952cdc2872b1b0e7e"
   },
   "data/spells.json": {
    "bytes": 93187,
    "sha256": "e8be6f910da5a9c838e92b08a1738ceefc44370b9e9a90139709fb828704f7cc"
   },
   "data/stats.json": {
-   "bytes": 25801,
-   "sha256": "134934bd9a426421f99dd5bc68db4ba96fc870c70d05f265d2d16c6ea0062f82"
+   "bytes": 25802,
+   "sha256": "136cbd25b3712df101e5d3005fd2c3b076877653dc2812b7697474f0ac059238"
   },
   "data/talent-builds.json": {
    "bytes": 19492,
@@ -168,7 +168,7 @@
   },
   "data/talents.json": {
    "bytes": 56238,
-   "sha256": "a2c45a85b0cf1a16b5e6c1ba531ec379215bc2a5717fa7f318bccb27d1e14e27"
+   "sha256": "bbf7851050a26f8ac6f6ebf09bfd2f44a981f8d2c3c9a785aefdab61c8d6477e"
   },
   "index.html": {
    "bytes": 6031,
@@ -195,8 +195,8 @@
    "sha256": "febaaf9f196d8f5423d7b26b4f7cf843dc279435ee0f8ad841ba38253b96ca82"
   },
   "tools/bis/names.json": {
-   "bytes": 3286,
-   "sha256": "a86c5a2ce0f06f876f467216510026fcdf03000239a601b1df57f77b9f4f65cc"
+   "bytes": 3504,
+   "sha256": "20769dbba6898c851499e26750184ddd5bc160451fbe23d596b38a70e83394ea"
   },
   "tools/bis/parse.py": {
    "bytes": 4254,
@@ -224,7 +224,7 @@
   },
   "tools/guides/synced.json": {
    "bytes": 1279,
-   "sha256": "e9262339d4cd5c6bddc7774ab322e8da564bc063b0dca362dd65b73e5b02bcf6"
+   "sha256": "9c0dae9ac2017ed933d426d15bad1355de61cf978ae8b5aba5ea7a6a4042fee9"
   },
   "tools/guides/update.py": {
    "bytes": 6921,
@@ -283,8 +283,8 @@
    "sha256": "48d9edbbe5b9185a0052cbe6e8a4483dc6cb5f3c98b99578c60f230334459306"
   },
   "tools/stats/wowhead_stats.json": {
-   "bytes": 11244,
-   "sha256": "992df1607e370cc23fcb59bb210bad66e4959918002315d6c835c5899c30427b"
+   "bytes": 11245,
+   "sha256": "80ea2e25a7ecca2a721573c3a0e2c009d2a258127ab6ba9780962088e2982b6d"
   },
   "tools/talents/build_guides.py": {
    "bytes": 4510,
@@ -299,12 +299,12 @@
    "sha256": "9b23664a218913e9ee4ca1bb5bcc190f2bf917a637a3bc5d40cdc7e53c0fff9f"
   }
  },
- "last_changed_utc": "2026-12-28T19:24:40Z",
+ "last_changed_utc": "2026-12-29T16:45:36Z",
  "source": "https://github.com/forevertiers/forevertiers.github.io",
- "total_bytes": 8441503,
+ "total_bytes": 8444616,
  "upstream_commit": {
-  "date": "2026-12-28T16:26:09Z",
-  "message": "Gear stats: WoWSims Forever v1.0.159",
-  "sha": "14bedabfd8a40c3d43ff0e817b54707e68b1d85e"
+  "date": "2026-12-29T15:31:39Z",
+  "message": "Gear stats: WoWSims Forever v1.0.164",
+  "sha": "399fc01a95400af950e8ec1e7da9ea7faba7e5d6"
  }
 }

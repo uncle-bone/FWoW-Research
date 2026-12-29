@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026.12.29.2
+
+- New loot: 5 items.
+  - Ragefire Chasm, Shared: Plans: Acolyte's Chain Shirt (251343)
+  - Wailing Caverns, Lady Anacondra: Plans: Guard's Chain Shirt (251341)
+  - Shadowfang Keep, Deathsworn Captain: Pattern: Totemic Leather Pants (252795)
+  - Shadowfang Keep, Commander Springvale: Plans: Protector's Chain Leggings (251347)
+  - Shadowfang Keep, Shared: Plans: Acolyte's Chain Shirt (251343)
+- Loot gone: 1 item.
+  - Ragefire Chasm, Oggleflint: Plans: Acolyte's Chain Shirt (251343)
+- Chances updated from players' drops: 57 loot rows.
+- Where else items drop: 2698 items, from 1788 creatures and 470 objects (13 new, 269 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 372 bosses, 38 instances, 6581 item references, 6238 items; everything matches.
+
+## 2026.12.29
+
+- Where else items drop: 2685 items, from 1779 creatures and 470 objects (1 new, 98 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 372 bosses, 38 instances, 6564 item references, 6222 items; everything matches.
+
 ## 2026.12.28.2
 
 - New loot: 1 item.

@@ -45,20 +45,24 @@
 -- Censer) isn't wanted up all the time, so the player says it. Hidden items are kept for each
 -- character, as Quest Pins' hidden pins are: they're that character's quests.
 --
+-- With Right Click to Dismiss, a plain right click no longer uses the item but leaves it out the
+-- same way for a while: Dismiss For's minutes, or until the reload. That's kept only in memory.
+--
 -- The key clicks a secure action button whose `item` is the item's ID. Its attributes can only be
 -- set out of combat, so in combat the key and the button keep the item they had; both pick again
 -- once combat ends. The button only shows and hides out of combat for the same reason: it's faded
 -- out instead while there's nothing to use or Button on Screen is off, and never hidden while the
 -- module is on, so the key always has a button to click. A left click with any modifier (the key)
--- and a plain right click use the item; a Shift right click has no secure action at all, so the
--- PostClick that hides the item never meets one.
+-- and a plain right click use the item; a Shift right click, and a plain one with Right Click to
+-- Dismiss, has no secure action at all, so the PostClick that hides the item never meets one.
 local _, ns = ...
 
 local format, ipairs, pairs, next, select, wipe = string.format, ipairs, pairs, next, select, wipe
-local sqrt, sort, pcall, type = math.sqrt, table.sort, pcall, type
+local sqrt, huge, sort, pcall, type = math.sqrt, math.huge, table.sort, pcall, type
 local CreateFrame, UIParent = CreateFrame, UIParent
 local GetBindingKey, GetBindingText = GetBindingKey, GetBindingText
 local InCombatLockdown, IsShiftKeyDown, GameTooltip = InCombatLockdown, IsShiftKeyDown, GameTooltip
+local IsControlKeyDown, IsAltKeyDown, GetTime = IsControlKeyDown, IsAltKeyDown, GetTime
 local UnitExists, UnitCanAttack = UnitExists, UnitCanAttack
 local C_QuestLog, C_Item, C_Container, C_Map = C_QuestLog, C_Item, C_Container, C_Map
 
@@ -77,6 +81,8 @@ local module = ns.NewModule("QuestItemButton", L.QUESTITEMBUTTON_DESC, {
     nearYards = 500,
     nowhere = true, -- with near, still use an item whose quest has no known place
     finished = true, -- leave out a bag item whose quest is ready to hand in
+    dismiss = false, -- a right click hides the item for a while instead of using it
+    dismissFor = 5, -- minutes, or DISMISS_RELOAD for the rest of the session
     scale = 100, -- percent
     x = 0, -- the button's offset from the center of the screen
     y = -150,
@@ -98,6 +104,7 @@ _G["BINDING_NAME_" .. BINDING] = L.QUESTITEMBUTTON_BINDING
 local QUEST_CLASS = Enum and Enum.ItemClass and Enum.ItemClass.Questitem or 12
 local DELAY = 0.5 -- seconds for a burst of log and bag updates to settle
 local RECHECK = 3 -- seconds between looks at which quest is nearest, while there's a choice
+local DISMISS_RELOAD = 31 -- Dismiss For's last step: hidden until the reload, not for 31 minutes
 local ICON_SIZE = 36 -- drawn as Icon Style and Glow say (Lib/IconStyle.lua)
 local SAMPLE_ICON = "Interface\\Icons\\INV_Misc_QuestionMark"
 local RANGE_TICK = 0.2 -- seconds between range looks, as the tracker's button (TOOLTIP_UPDATE_TIME)
@@ -133,6 +140,19 @@ module.options = {
         key = "nowhere", name = L.QUESTITEMBUTTON_NOWHERE, description = L.QUESTITEMBUTTON_NOWHERE_DESC,
         requires = "near",
     },
+    {
+        key = "dismiss", name = L.QUESTITEMBUTTON_DISMISS, description = L.QUESTITEMBUTTON_DISMISS_DESC,
+        requires = "button", slider = "dismissFor", added = "2.0.0",
+    },
+    {
+        key = "dismissFor", name = L.QUESTITEMBUTTON_DISMISS_FOR,
+        description = L.QUESTITEMBUTTON_DISMISS_FOR_DESC, requires = "dismiss", added = "2.0.0",
+        -- One step past 30 minutes: until the reload, as long as the session lasts.
+        min = 1, max = DISMISS_RELOAD, step = 1,
+        format = function(minutes)
+            return minutes >= DISMISS_RELOAD and L.QUESTITEMBUTTON_DISMISS_RELOAD or ns.Text.Minutes(minutes)
+        end,
+    },
     -- The button's frame: its scale (Edit Mode's slider too) and its look.
     ns.EditMode.ScaleOption(nil, { requires = "button", section = L.EDITMODE_SECTION }),
     ns.IconStyle.StyleOption("iconStyle", { requires = "button", section = L.EDITMODE_SECTION, added = "2.0.0" }),
@@ -157,6 +177,9 @@ local lastZone -- the zone map the player was last placed on
 local away = {} -- quest ID -> true when QuestieDB lists places for it, and none on awayMap
 local awayMap -- the map away was worked out on, where no place can be read
 local recheck = ns.Frames.Timer(module)
+local dismissed = {} -- item ID -> when a right click's dismissal ends (GetTime), or huge
+local dismissTimer = ns.Frames.Timer(module)
+local rightDismisses = false -- the button's right click has no secure action, so it can dismiss
 
 -- Items ------------------------------------------------------------------------------------------
 
@@ -305,7 +328,7 @@ local function collect()
     local hidden = module.db.hidden
     -- `fromLog`: the quest log gave it, so its range is the log's.
     local function add(itemID, questID, fromLog)
-        if itemID and not seen[itemID] and not hidden[itemID] then
+        if itemID and not seen[itemID] and not hidden[itemID] and not dismissed[itemID] then
             seen[itemID] = true
             candidates[#candidates + 1] = { itemID = itemID, questID = questID, fromLog = fromLog }
         end
@@ -630,6 +653,16 @@ local function onEnter(self)
         GameTooltip:AddDoubleLine(L.QUESTITEMBUTTON_FOR, title, 1, 1, 1, 1, 1, 1)
     end
     local green = _G.GREEN_FONT_COLOR
+    local dismisses = module.db.dismiss
+    if self == button then
+        dismisses = rightDismisses -- what a click does now: the option waits for combat to end
+    end
+    if dismisses then
+        local minutes = module.db.dismissFor
+        GameTooltip:AddLine(minutes >= DISMISS_RELOAD and L.QUESTITEMBUTTON_DISMISS_HINT_RELOAD
+            or format(ns.Text.Plural(L.QUESTITEMBUTTON_DISMISS_HINT, minutes), minutes),
+            green.r, green.g, green.b)
+    end
     GameTooltip:AddLine(L.QUESTITEMBUTTON_HINT_HIDE, green.r, green.g, green.b)
     GameTooltip:Show()
 end
@@ -638,13 +671,19 @@ local function onLeave()
     GameTooltip:Hide()
 end
 
-local hide -- set below, once refresh is
+local hide, dismiss -- set below, once refresh is
 
--- After the secure click: a Shift right click, which has no secure action, hides the item. On
--- release only, as clicks come on press too.
+-- After the secure click: a Shift right click, which has no secure action, hides the item, and a
+-- plain one dismisses it while the button gives that no action either. On release only, as clicks
+-- come on press too.
 local function onPostClick(_, mouseButton, down)
-    if not down and mouseButton == "RightButton" and IsShiftKeyDown() and current then
+    if down or mouseButton ~= "RightButton" or not current then
+        return
+    end
+    if IsShiftKeyDown() then
         hide(current)
+    elseif rightDismisses and not IsControlKeyDown() and not IsAltKeyDown() then
+        dismiss(current)
     end
 end
 
@@ -730,14 +769,16 @@ local function apply()
         end
         local on = module.enabled
         local itemID = on and wanted or nil
-        if itemID ~= current then
-            -- A left click with any modifier, and a plain right click; nothing for a Shift right
-            -- click, which hides the item instead (onPostClick).
+        local dismisses = on and module.db.dismiss or false
+        if itemID ~= current or dismisses ~= rightDismisses then
+            -- A left click with any modifier, and a plain right click unless that dismisses the
+            -- item; nothing for a Shift right click, which hides it instead (onPostClick).
             local kind = itemID and "item" or nil
             button:SetAttribute("*type1", kind)
-            button:SetAttribute("type2", kind)
+            button:SetAttribute("type2", not dismisses and kind or nil)
             button:SetAttribute("item", itemID and ("item:" .. itemID) or nil)
         end
+        rightDismisses = dismisses
         current, currentQuest = itemID, on and wantedQuest or nil
         currentFromLog = on and wantedFromLog or nil
         button:EnableMouse(shownAlpha() > 0)
@@ -801,6 +842,36 @@ hide = function(itemID)
     GameTooltip:Hide()
     ns.Print(format(L.QUESTITEMBUTTON_HID, itemText(itemID)))
     refresh()
+end
+
+-- Brings back the items whose time is up, and waits for the next one's.
+local function endDismissals()
+    local now, soonest = GetTime(), huge
+    for itemID, back in pairs(dismissed) do
+        if back <= now then
+            dismissed[itemID] = nil
+        elseif back < soonest then
+            soonest = back
+        end
+    end
+    if soonest < huge then
+        dismissTimer:Start(soonest - now + 0.1, endDismissals)
+    else
+        dismissTimer:Cancel() -- none, or only those out until the reload
+    end
+    refresh()
+end
+
+-- Keeps an item off the button and the key for Dismiss For's time. As with hide, one dismissed in
+-- combat stays on the button until combat ends.
+dismiss = function(itemID)
+    if not module.enabled then
+        return
+    end
+    local minutes = module.db.dismissFor
+    dismissed[itemID] = minutes >= DISMISS_RELOAD and huge or GetTime() + minutes * 60
+    GameTooltip:Hide()
+    endDismissals()
 end
 
 -- An item's name for the menu (its icon goes beside it), or "Item 1234".
@@ -947,6 +1018,7 @@ end
 function module:OnDisable()
     QuestieDB.Cancel(onQuestieReady)
     wipe(candidates)
+    wipe(dismissed)
     wipe(quests)
     wipe(zones)
     wipe(points)
@@ -975,6 +1047,11 @@ function module:OnOptionChanged(key)
         wantQuestie()
         update()
     elseif key == "finished" then
+        queue()
+    elseif key == "dismiss" then
+        wipe(dismissed) -- turned off, it brings back what it hid
+        dismissTimer:Cancel()
+        apply() -- what a right click does
         queue()
     elseif key == "selected" or key == "nearYards" or key == "nowhere" then
         update()

@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.44",
+    "date": "2026-12-29",
+    "lines": [
+      "The combat log now also gives the database what enemies are made of: armor, damage and swing speed, resistances, how often they dodge, parry and block, how long they wait between abilities, and which debuffs they put on you. Also how often weapons, trinkets and enchants go off in boss fights, and the spots where players die (never who or when).",
+      "Combat logs that are still in your Logs folder are read once more for this, by themselves. That first sync can take a little longer.",
+      "Crafting, gathering, skinning, fishing and pickpocketing now count too, so the database can say how often each gives a skill point and what is in whose pockets."
+    ]
+  },
+  {
     "version": "1.0.43",
     "date": "2026-12-28",
     "lines": [

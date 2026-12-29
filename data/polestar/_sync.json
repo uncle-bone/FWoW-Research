@@ -1,6 +1,6 @@
 {
  "branch": "next",
- "file_count": 8763,
+ "file_count": 8769,
  "files": {
   ".agents/plugins/marketplace.json": {
    "bytes": 310,
@@ -6494,6 +6494,26 @@
    "bytes": 225,
    "sha256": "0c4b1cffd0b992ef5d1a0422cd4c98e6936ef240efd1ab9a5e8252498fc80377"
   },
+  "changes/7178-ci-reporter-file-url.md": {
+   "bytes": 194,
+   "sha256": "a09628215cbcaacd57dd508bea7995dba63053e59a5c9ed2ac88d9b498840ccf"
+  },
+  "changes/7181-tests-shell-script-skip.md": {
+   "bytes": 177,
+   "sha256": "36f5b188b73c4197b5acb5bcff1ba41cb668783ba3199525cf0bda3dc9af0b97"
+  },
+  "changes/7236-group-quests-memory-luajit.md": {
+   "bytes": 239,
+   "sha256": "8e7a8576e11029fb21f53637099a4a70faf00f47e096ebabd071a2262cda73e1"
+  },
+  "changes/7290-tests-needs-map-frames.md": {
+   "bytes": 173,
+   "sha256": "495d8c0bc1e30c61cef0e8d3cc468419cba30fde0e7911bc28c4edf7ce32ab5f"
+  },
+  "changes/7303-win-path-separators.md": {
+   "bytes": 168,
+   "sha256": "839d06c2422d075ac7adbd86179c2b8c00a88038b14188cbae0a09375df24cc8"
+  },
   "changes/README.md": {
    "bytes": 1113,
    "sha256": "bced51298e114109bef85a0b9559a7a7c525282d9136aa299dc59d177e786eec"
@@ -6545,6 +6565,10 @@
   "changes/cave-objective-heights.md": {
    "bytes": 145,
    "sha256": "0a6292496be9984a3c08a7def77cdb5dfc0c097506165f756cc5435142117882"
+  },
+  "changes/clippy-rust-1101.md": {
+   "bytes": 170,
+   "sha256": "3f295d32c2b38c8593d1b32c17f8ff1ec3fd90658f09d69a856ff6d30eb12378"
   },
   "changes/commission-pickup.md": {
    "bytes": 228,
@@ -24063,8 +24087,8 @@
    "sha256": "218cbac4e3360b0d7371364f22c380a1a9712166ddc5acbe453f70fee86333a9"
   },
   "rust/crates/forge-judge/src/honest/world.rs": {
-   "bytes": 16310,
-   "sha256": "a047d174015aca2b9aaf61919c7af46c9afffecfbd2281d41e0431dae3b8fdf1"
+   "bytes": 16312,
+   "sha256": "86cc7913795a31bbbc77dd9d43f5699a1a05d6dbb32ed828cfc9caa3310332fd"
   },
   "rust/crates/forge-judge/src/levels.rs": {
    "bytes": 12795,
@@ -24787,8 +24811,8 @@
    "sha256": "ff7835fc9c32b056a04db6b8f52452a95ec03097189a4234d6f6958508d4e600"
   },
   "rust/crates/forge-navmesh/src/offmesh.rs": {
-   "bytes": 68944,
-   "sha256": "823631fd0971dce0f13a2540cda88e9fb0c86980a0a06f785e30b27315e40741"
+   "bytes": 68936,
+   "sha256": "44442aa5fca4a2cfa6f1d432db0dd62558ae9f5d9ec66d41458bebe21c69b50d"
   },
   "rust/crates/forge-navmesh/src/overlay.rs": {
    "bytes": 26109,
@@ -25667,8 +25691,8 @@
    "sha256": "af35aa5e6594898f7f8b3c4e1eb76057fcf403f28e565e4599b42b71cfeb8c88"
   },
   "rust/crates/forge/src/fights.rs": {
-   "bytes": 24484,
-   "sha256": "7b1a5a5ef2c6d843241f6430ac84118532a3738047d50f173790c9316660a1b8"
+   "bytes": 24488,
+   "sha256": "34eca1c22a03c6b76f877d0e17f597a1e5047e30f495682349731e5cfa361dd6"
   },
   "rust/crates/forge/src/gate.rs": {
    "bytes": 18484,
@@ -28663,8 +28687,8 @@
    "sha256": "10290ec98ad330804e7117d316dd9c0780278245b838ae647c724f3e790875e1"
   },
   "tests/ci-failures.test.js": {
-   "bytes": 12186,
-   "sha256": "36cd0027e65681c3df19213e763222f40ce5364e9cfdcbcae094853552fae2df"
+   "bytes": 12280,
+   "sha256": "4b31c30376e8bc46ec20b12d1510b160510f69f632cfdb500e6e862ac207b8de"
   },
   "tests/ci-lane.test.js": {
    "bytes": 45586,
@@ -28675,8 +28699,8 @@
    "sha256": "43320e7ca2f3ad70a72a061a406fc80d4125accec49056ea9fb4627e08711dda"
   },
   "tests/ci-shards.test.js": {
-   "bytes": 4749,
-   "sha256": "9fcd4a1b28085de575acbb73d108328ed0a17a57da9c3f9e34411859487188ad"
+   "bytes": 4873,
+   "sha256": "7806b13087711b6e785c322a325851d5ed40e690bc2f8a2e407f8fb7a71413c7"
   },
   "tests/class-quest-alerts.test.js": {
    "bytes": 15231,
@@ -30679,8 +30703,8 @@
    "sha256": "d483d8e1a7e275cf38570a4881b005ea799b1484db706922c112131232a4bd55"
   },
   "tests/group-quests-memory.test.js": {
-   "bytes": 1822,
-   "sha256": "8046a26a3edaef5585622e83b4da63a05662ad4c700e31c42023ad16ade15ddb"
+   "bytes": 1848,
+   "sha256": "37e9ca795f54dc74d2b2398e1ada82ed07e87ec2f5a52869d360ad357116c6ca"
   },
   "tests/guide-audit.test.js": {
    "bytes": 12621,
@@ -31067,8 +31091,8 @@
    "sha256": "4900574e313d277c8a54f578a1fbec359c85011e153f91228590e86ec8181242"
   },
   "tests/issue-comment.test.js": {
-   "bytes": 5589,
-   "sha256": "ff55e115aeba6a387fee289490023018ada7a7f0e79ff2aedbf78b386c66a4e4"
+   "bytes": 5803,
+   "sha256": "168ec26547358d7a67f73b052d1c161dcafb299b7f97af1e39625a7cea5a41cd"
   },
   "tests/item-guides-index-sliced.test.js": {
    "bytes": 5229,
@@ -31455,8 +31479,8 @@
    "sha256": "2e95c5695e894d8039931f43d5c4451d8e4d113513d447e351ed38fc1bd68a64"
   },
   "tests/nav-funnel-smoothing.test.js": {
-   "bytes": 10906,
-   "sha256": "01fbfe950ecb4b2a1dd90125367d2fb083a07c72befb1083f185a9f720e8ac25"
+   "bytes": 11044,
+   "sha256": "b077390b9aa44f70a998614a8abfd03ac43528f5821bd3190a6290cb387c3011"
   },
   "tests/nav-game-marker.test.js": {
    "bytes": 12321,
@@ -31479,8 +31503,8 @@
    "sha256": "4afd7a84fef2d99891a0be6e1baa9cbfe77d53632718344a13650c27b05de53a"
   },
   "tests/nav-historical-replay.test.js": {
-   "bytes": 14331,
-   "sha256": "34d2000bb552a3076e374b9de08e64e9cc43c521fb208a79361a2a66409279f6"
+   "bytes": 14616,
+   "sha256": "e986bae9000621ed23a9b672daeeff16133afe88f51c5997b2246c9eb82c2f80"
   },
   "tests/nav-interior-chains.test.js": {
    "bytes": 6911,
@@ -31531,12 +31555,12 @@
    "sha256": "3a4652b60cd18ec4552a1eb10cbcd462efbdbf13c2b355fdaff462457d01307e"
   },
   "tests/nav-pathjobs-churn.test.js": {
-   "bytes": 14076,
-   "sha256": "08c56e5128efbfb569745904e2ccccf243771c68cf02b6a053534f11ce7511fd"
+   "bytes": 14212,
+   "sha256": "9a3fb49881ec90405615e7d7ececfbf7acbc2d37e40d89dfd6c8ca0f6bebb3ec"
   },
   "tests/nav-perf-gates.test.js": {
-   "bytes": 34766,
-   "sha256": "6b646c979a84b31fe6cbcaab99aa405604b63a1b8e4cb07d796fa13f0fa3b73e"
+   "bytes": 34902,
+   "sha256": "76022cfb70b5d7127cb7c10c2b5bed77ffa491672c1603f53887196711ce2bad"
   },
   "tests/nav-pins-hulls.test.js": {
    "bytes": 8655,
@@ -31595,8 +31619,8 @@
    "sha256": "9bd17ab98d35e1f928febbc0ca1d8bbde6b1a37119523d873eca2b014fc64ed4"
   },
   "tests/nav-short-approach.test.js": {
-   "bytes": 4327,
-   "sha256": "4ddfc2b18d2a45cfd25bec65d5a2a756480b5484af58c902ba83cb8e962d800a"
+   "bytes": 4463,
+   "sha256": "56b42d53de27440c223d22a6645972746dc0362fc98881851e4d04ded6b78fa3"
   },
   "tests/nav-spawn-spots.test.js": {
    "bytes": 1827,
@@ -31619,8 +31643,8 @@
    "sha256": "0fd73068f141530b0df9ffd03767becb742b3be076e43ddeba57482d5425af9b"
   },
   "tests/nav-terminal-sweep.test.js": {
-   "bytes": 6261,
-   "sha256": "3b32a9a394fb990af9b5ace2f0612af6ca10defd8e849fe65cdba686f6897b7b"
+   "bytes": 6397,
+   "sha256": "39af195ec95b1cd90aa238cfbfabb77cad3e87a8a1460b498efef3ab17fa10ba"
   },
   "tests/nav-terrain-cases.test.js": {
    "bytes": 8999,
@@ -31707,8 +31731,8 @@
    "sha256": "644ffcef165608af1f7c198fff69b2620d7a63d2ae5d5005ae1b509bd281145b"
   },
   "tests/nav-world-trail-nav3d-fixes.test.js": {
-   "bytes": 22294,
-   "sha256": "0bd8ca37fd4d4fbaff6576c97e89ea0c206c460b74ebec742a87f89342789da9"
+   "bytes": 22579,
+   "sha256": "fa966789cb7fb41e8cfe3659603acc8947083fa572e24c006f974af500f031e0"
   },
   "tests/nav-world-trail-no-way.test.js": {
    "bytes": 3448,
@@ -31847,8 +31871,8 @@
    "sha256": "6212cc9ea8aa3a7bec8abc1d3c1e432c377686fcc57fb725af2cc5aa5bc8986d"
   },
   "tests/perf-flight-pathjobs-skin-switch.test.js": {
-   "bytes": 15522,
-   "sha256": "cb3f09573b90706c5b8dfa2fb4882aa6306800aa2d273d2a5e3fcb93ee264a5c"
+   "bytes": 15658,
+   "sha256": "ab38f7825aebeba08051dea5f67187edd117dbc9df82b916b335f6b0bbe78367"
   },
   "tests/perf-guide-menu-scans.test.js": {
    "bytes": 7404,
@@ -32599,8 +32623,8 @@
    "sha256": "a3e1ee64cd17665d6cc3bf4cf3f17c04dc5d6752bd479bd0c564a87f9668a51f"
   },
   "tests/testsel.test.js": {
-   "bytes": 5636,
-   "sha256": "caee77e1956f489bfdc2cb5b016e42be6a8b9d5624b4eaa897f6fe3e1dbe8c7a"
+   "bytes": 5772,
+   "sha256": "91aea3b6051d0e5d9c5e3daa5630dd3c7cd14b2e95ef7219f6df621bee28c485"
   },
   "tests/tetris-load.test.js": {
    "bytes": 3225,
@@ -32963,8 +32987,8 @@
    "sha256": "434202dbbfe0aa3c0e269c936ca0e0d621babe8c635d4c6ab8f6b2b95411e650"
   },
   "tools/ci-tests.sh": {
-   "bytes": 3041,
-   "sha256": "8c421b48d8accb95dfe06cd311f2240a3a52f6476a3d7dccef8493f58c32e664"
+   "bytes": 3133,
+   "sha256": "9478c518d9292b18abdb30ef4506dd74a475d8ddae5841f37dbb32b97cd5c79d"
   },
   "tools/commands/classquests.js": {
    "bytes": 7818,
@@ -35055,12 +35079,12 @@
    "sha256": "ef6ad019c6ff056d38fe842571665aa31390706f852de05b2a2b966c34b9649c"
   }
  },
- "last_changed_utc": "2026-12-24T15:55:00Z",
+ "last_changed_utc": "2026-12-29T16:46:22Z",
  "source": "https://github.com/Polestar-Guides/polestar",
- "total_bytes": 361797606,
+ "total_bytes": 361800799,
  "upstream_commit": {
-  "date": "2026-12-24T11:15:22Z",
-  "message": "Merge pull request #7309 from Polestar-Guides/fix/premature-guide-completion",
-  "sha": "9f56f01aac0498f838c356a80ffac883a151de69"
+  "date": "2026-12-29T05:44:08Z",
+  "message": "Merge pull request #7239 from diegopzz/diegopzz/fix-luajit-group-quests-memory-7236",
+  "sha": "faf271e1798a8e984bcf1983a5a5deb93d971d59"
  }
 }

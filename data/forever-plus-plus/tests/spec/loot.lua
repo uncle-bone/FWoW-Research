@@ -114,3 +114,86 @@ local EUL, REUL = "\236\157\132", "\235\165\188"
 LOOT_ITEM_CREATED_SELF = "%s|1" .. EUL .. ";" .. REUL .. ";" .. MADE
 same(Loot.Parse("CHAT_MSG_LOOT", CLOTH .. REUL .. MADE),
     { kind = "item", link = CLOTH, count = 1 }, "loot: koKR particle, the word picked")
+
+-- Group rolls (enUS, build 1.60.1.71619): each line of one, then the whole roll put together.
+local HISTORY = "|HlootHistory:%d|h[Loot]|h: "
+LOOT_ROLL_GREED = HISTORY .. "%s has selected Greed for: %s"
+LOOT_ROLL_GREED_SELF = HISTORY .. "You have selected Greed for: %s"
+LOOT_ROLL_NEED = HISTORY .. "%s has selected Need for: %s"
+LOOT_ROLL_PASSED = HISTORY .. "%s passed on: %s"
+LOOT_ROLL_PASSED_SELF = HISTORY .. "You passed on: %s"
+LOOT_ROLL_ALL_PASSED = HISTORY .. "Everyone passed on: %s"
+LOOT_ROLL_ROLLED_NEED = HISTORY .. "Need Roll - %d for %s by %s"
+LOOT_ROLL_ROLLED_GREED = HISTORY .. "Greed Roll - %d for %s by %s"
+LOOT_ROLL_WON = HISTORY .. "%s won: %s"
+LOOT_ROLL_YOU_WON = HISTORY .. "You won: %s"
+LOOT_ROLL_WON_NO_SPAM_GREED = HISTORY .. "%s (Greed - %d) Won: %s"
+
+local function roll(text)
+    return Loot.Parse("CHAT_MSG_LOOT", "|HlootHistory:7|h[Loot]|h: " .. text)
+end
+same(roll("Billy Strange has selected Greed for: " .. CLOTH),
+    { kind = "roll", step = "picked", choice = "greed", who = "Billy Strange", link = CLOTH }, "roll: a choice")
+same(roll("You have selected Greed for: " .. CLOTH),
+    { kind = "roll", step = "picked", choice = "greed", link = CLOTH }, "roll: your own choice")
+same(roll("Greed Roll - 72 for " .. CLOTH .. " by Skyda Ulfson"),
+    { kind = "roll", step = "rolled", choice = "greed", who = "Skyda Ulfson", link = CLOTH, roll = 72 },
+    "roll: a number")
+same(roll("Billy Strange (Greed - 72) Won: " .. CLOTH),
+    { kind = "roll", step = "won", choice = "greed", who = "Billy Strange", link = CLOTH, roll = 72 },
+    "roll: the winner with their roll")
+same(roll("Everyone passed on: " .. CLOTH), { kind = "roll", step = "allPassed", link = CLOTH },
+    "roll: everyone passed")
+eq(roll("Billy Strange won: nothing"), nil, "roll: a line with no item")
+
+local rolls = Loot.NewRolls()
+local function feed(now, ...)
+    local result
+    for _, text in ipairs({ ... }) do
+        result = rolls:Add(roll(text), now, "Xh Awk")
+    end
+    return result
+end
+-- Two players tied: the one the game says won comes first.
+same(feed(1, "You have selected Greed for: " .. CLOTH, "Godly One passed on: " .. CLOTH,
+    "Greed Roll - 72 for " .. CLOTH .. " by Skyda Ulfson",
+    "Greed Roll - 72 for " .. CLOTH .. " by Billy Strange",
+    "Greed Roll - 1 for " .. CLOTH .. " by Xh Awk", "Billy Strange won: " .. CLOTH),
+    { link = CLOTH, who = "Billy Strange", choice = "greed", roll = 72, allPassed = false, players = {
+        { who = "Billy Strange", choice = "greed", roll = 72, won = true },
+        { who = "Skyda Ulfson", choice = "greed", roll = 72 },
+        { who = "Xh Awk", choice = "greed", roll = 1 },
+        { who = "Godly One", choice = "pass" },
+    } }, "rolls: a whole roll, a tie won by one")
+-- A Need over a Greed, won by the player: `who` is left out as in the game's own loot lines.
+same(feed(2, "Billy Strange has selected Greed for: " .. CLOTH,
+    "Need Roll - 5 for " .. CLOTH .. " by Xh Awk", "You won: " .. CLOTH),
+    { link = CLOTH, choice = "need", roll = 5, allPassed = false, players = {
+        { who = "Xh Awk", choice = "need", roll = 5, won = true },
+        { who = "Billy Strange", choice = "greed" },
+    } }, "rolls: your own win, nothing left of the roll before")
+eq(feed(3, "You passed on: " .. CLOTH), nil, "rolls: nothing until it ends")
+eq(#feed(2000, "Everyone passed on: " .. CLOTH).players, 0, "rolls: one long unfinished is forgotten")
+eq(feed(2001, "You passed on: " .. CLOTH), nil, "rolls: another begins")
+rolls:Clear()
+local passed = feed(2002, "Everyone passed on: " .. CLOTH)
+eq(passed.allPassed and #passed.players, 0, "rolls: cleared")
+
+-- ruRU's unnumbered choice names the item first.
+LOOT_ROLL_GREED = HISTORY .. "%s. %s: Greed."
+same(roll(CLOTH .. ". Billy Strange: Greed."),
+    { kind = "roll", step = "picked", choice = "greed", who = "Billy Strange", link = CLOTH },
+    "roll: the item before the player, unnumbered")
+
+-- The game's question about a roll, answered once when two parts answer it.
+local now, answers = 100, {}
+GetTime = function() return now end
+ConfirmLootRoll = function(rollID, rollType) answers[#answers + 1] = rollID .. ":" .. rollType end
+eq(Loot.ConfirmRoll(7, 2), true, "confirm: the first answer is made")
+eq(Loot.ConfirmRoll(7, 2), false, "confirm: the second of the same roll isn't")
+eq(Loot.ConfirmRoll(8, 2), true, "confirm: another roll's is")
+now = 102
+eq(Loot.ConfirmRoll(8, 2), true, "confirm: asked again later, answered again")
+same(answers, { "7:2", "8:2", "8:2" }, "confirm: what the game was told")
+ConfirmLootRoll = function() error("refused") end
+eq(Loot.ConfirmRoll(9, 2), false, "confirm: a call that fails says so")

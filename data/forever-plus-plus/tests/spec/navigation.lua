@@ -18,6 +18,9 @@ local function client(interface)
         e.C_Map = { HasUserWaypoint = function() return true end, GetUserWaypoint = function() return pin end }
         e.GetPlayerFacing = function() return 0 end
         e.UnitIsGhost = function() return false end
+        e.GetTime = function() return state.now or 0 end
+        local function up() return false end
+        e.IsShiftKeyDown, e.IsControlKeyDown, e.IsAltKeyDown = up, up, up
         e.IsInInstance = function()
             if state.kind == "unknown" then return nil end
             return state.kind ~= nil, state.kind or "none"
@@ -46,6 +49,9 @@ local function client(interface)
         e.CreateFrame = function()
             return setmetatable({ SetAttribute = function(_, name, value)
                 if name == "item" then state.item = value end
+                if name == "type2" then state.type2 = value end
+            end, SetScript = function(_, name, fn)
+                if name == "PostClick" then state.click = fn end
             end }, { __index = stub })
         end
     end, function(path, addon, loaded)
@@ -179,3 +185,48 @@ eq(pick({ "Booty Bay", true, "Stratholme", true }), "item:4", "a quest filed und
 eq(pick({ "Booty Bay", true }), "item:2", "and stays, as it may send you into this dungeon")
 eq(pick({ "Stratholme", true }, { yards = 5000 }), "item:2", "no limit in yards in the quest's own dungeon")
 eq(pick(both, { kind = "pvp" }), "item:2", "a battleground is neither")
+
+-- Right Click to Dismiss: a plain right click uses the item while it's off. While it's on it has no
+-- secure action, and leaves the item out until its time is up or the option turns off.
+local function dismissing(minutes)
+    local addon, s = client(16002)
+    s.now, s.count = 100, 1
+    addon.AfterCombat = function(fn) if s.combat then s.after = fn else fn() end end
+    local part = addon.modules.QuestItemButton
+    part.enabled, part.db = true, part.defaults
+    part.db.near, part.db.bags, part.db.dismissFor = false, false, minutes
+    part.On = function() end
+    part:OnEnable()
+    s.run()
+    return part, s
+end
+local quest, d = dismissing(5)
+eq(d.type2, "item", "a right click uses the item with the option off")
+d.click(nil, "RightButton", false)
+eq(d.item, "item:1", "and hides nothing")
+d.combat, quest.db.dismiss = true, true
+quest:OnOptionChanged("dismiss")
+d.click(nil, "RightButton", false)
+d.run()
+d.combat = false
+d.after()
+eq(d.item, "item:1", "nor while combat keeps the old click")
+eq(d.type2, nil, "with it on, a right click has no secure action")
+d.click(nil, "RightButton", true)
+eq(d.item, "item:1", "the press does nothing")
+d.click(nil, "RightButton", false)
+eq(d.item, nil, "the release leaves the item out")
+d.now = 100 + 5 * 60 + 1
+d.run()
+eq(d.item, "item:1", "and it comes back when the time is up")
+eq(d.type2, nil, "still with no secure action")
+quest, d = dismissing(31)
+quest.db.dismiss = true
+quest:OnOptionChanged("dismiss")
+d.click(nil, "RightButton", false)
+eq(d.item, nil, "left out until the reload")
+quest.db.dismiss = false
+quest:OnOptionChanged("dismiss")
+d.run()
+eq(d.item, "item:1", "turning the option off brings it back")
+eq(d.type2, "item", "and a right click uses it again")

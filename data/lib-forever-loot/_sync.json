@@ -35,16 +35,16 @@
    "sha256": "c7f9e22b6f10d45b08e0f4fcd5c88f0c0952d28ff7454663f7def6d75ef1243a"
   },
   "CHANGELOG.md": {
-   "bytes": 47894,
-   "sha256": "8c8e6f558fcbaf202d04582673b6c7307fa486b47b3d2b17e34e23ff4868239f"
+   "bytes": 49048,
+   "sha256": "518cdb4b8a5d432127792e468b9ab1cf150aedb6c75b924d0cb370ef7d455cef"
   },
   "Data/Drops.lua": {
-   "bytes": 141094,
-   "sha256": "28ac9fbe4b8c31634e6dd133d6a352773eb097c5c3f62c60cbf6b928a267ae23"
+   "bytes": 142277,
+   "sha256": "27fab48f3694ba5cabd05002ccc2be62e5f865048a03278a4c61f56dc4f18a0e"
   },
   "Data/Instances.lua": {
-   "bytes": 76669,
-   "sha256": "23be8a845ddf05decbce146e82a79b1a6e01b0782fe728bf6c9aefe508e40322"
+   "bytes": 76755,
+   "sha256": "da97dad9d9ccf9778044332c798061a9ba74e6c4e98808125fda140514442bd9"
   },
   "Data/Names.lua": {
    "bytes": 86218,
@@ -60,11 +60,11 @@
   },
   "LibForeverLoot.lua": {
    "bytes": 13712,
-   "sha256": "f1cae1d6dda03a39ce6b74f18d10e4ed76b7f98b233339763a0f181dd1900c62"
+   "sha256": "0bc0e1d28ee1584767cee9751744ecfbd3efe8d3627808b26aa95057ba4754cb"
   },
   "LibForeverLoot.toc": {
    "bytes": 1394,
-   "sha256": "e7383d3afc0a5ed72ded3872b1e88dc641d7d86cedabae688c931d5fbdac5bd2"
+   "sha256": "9bcb14c4b29de365b10b1894ce65dd7eb0ae78eec7caead32cdadc567196ca86"
   },
   "LibStub/LibStub.lua": {
    "bytes": 2196,
@@ -83,8 +83,8 @@
    "sha256": "9fe47433a889bb41b8860aa9a0c2f3e2d842f6c1807196e111d1427ff7d327fc"
   },
   "dataset/forever-loot.json": {
-   "bytes": 1197517,
-   "sha256": "47d96208381380b06378e4921560954e8de7c91ec0ea08927e98d750894fe638"
+   "bytes": 1202519,
+   "sha256": "7c0264b1ecf61e99398c5d5b0cf4218462a3fe9c117c32a141e49a120c80686f"
   },
   "lib.xml": {
    "bytes": 345,
@@ -107,12 +107,12 @@
    "sha256": "9785b190a77b9a12008afcfdcaa6ae688d9512cbf4fa6a3e6afdbabf640d13f5"
   }
  },
- "last_changed_utc": "2026-12-28T19:24:03Z",
+ "last_changed_utc": "2026-12-29T16:44:59Z",
  "source": "https://github.com/Danpiel/LibForeverLoot",
- "total_bytes": 1915335,
+ "total_bytes": 1922760,
  "upstream_commit": {
-  "date": "2026-12-28T13:44:18Z",
-  "message": "Data 2026.12.28.2",
-  "sha": "e20eabd6676e75cb4ca5b7d0dabb98b71de062a9"
+  "date": "2026-12-29T13:09:39Z",
+  "message": "Data 2026.12.29.2",
+  "sha": "5674c60963db3e5ab683463310772994cdc9771d"
  }
 }

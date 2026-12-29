@@ -1,10 +1,12 @@
 // What the game's own combat log says about creatures: where they stood, their level and health, what they cast, were immune
-// to, were interrupted at and summoned. The same rules as tools/import_clog.py (one test log, one answer: tests/clog).
+// to, were interrupted at and summoned (and lib/logstats.js: armor, damage, resistances, timings, procs, deaths). The same rules as tools/import_clog.py (one test log, one answer: tests/clog).
 // Reading changes nothing. clearSent() deletes logs whose every line was read and sent (a switch in Settings). What leaves this file is numbers - no names, no GUIDs, no times.
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { Stats, clock, plus } = require("./logstats");
+const LOGDATA = require("./logdata.json");
 
 const NPC = 0x800, BY_NPC = 0x200, BY_PLAYER = 0x100;
 const wild = (fl) => (fl & NPC) !== 0 && (fl & BY_NPC) !== 0 && (fl & BY_PLAYER) === 0;
@@ -29,9 +31,18 @@ function tenth(v) {
 }
 
 // units: Map creature -> { m, n, w (its first line had it as a wild one), o (somebody's), p (its place is known), f: Set of facts }.
-// found(kind, unit, key) is told every new thing once per creature.
+// found(kind, unit, key) is told every new thing once per creature; stat(table, key, kind, what, value) what lib/logstats.js counts.
+// only = just those numbers (logs an older app read without them).
 class Reader {
-  constructor(units, found) { this.units = units || new Map(); this.found = found || (() => {}); this.adv = false; this.ours = false; this.seq = 0; }
+  constructor(units, found, stat, { only = false, data = LOGDATA } = {}) {
+    this.units = units || new Map(); this.adv = false; this.ours = false; this.seq = 0; this.reading = 0;
+    this.found = found && !only ? found : () => {}; this.stat = stat || (() => {}); this.only = only;
+    this.stats = new Stats(data, this.stat);
+    this.fresh = (u) => u.r === this.reading;
+    this.statFact = (u, k) => { if (!u.f.has(k)) { u.f.add(k); this.stat("cstat", u.n, k[0], k.slice(1), 1); } };
+  }
+  // another log, or another piece of one: what went on before isn't known
+  begin() { this.reading++; this.stats.reset(); }
   unit(g, fl) {
     if (!g.startsWith("Creature-")) return null;
     const key = short(g);
@@ -39,7 +50,7 @@ class Reader {
     if (!u) {
       const c = creature(g);
       if (!c) return null;
-      u = { m: c[0], n: c[1], w: wild(fl), o: false, p: false, f: new Set() };
+      u = { m: c[0], n: c[1], w: wild(fl), o: false, p: false, f: new Set(), r: this.reading, key };
       this.units.set(key, u);
     }
     u.t = ++this.seq;                    // (the ones seen last are remembered longest)
@@ -59,8 +70,15 @@ class Reader {
       if (this.adv && this.ours) this.build = f[b + 1];
       return;
     }
-    if (!this.adv || !this.ours || !FACTS.test(ev) || ln.indexOf("Creature-", comma) < 0) return;
-    const f = ln.slice(comma + 1).replace(/[\r\n]+$/, "").replace(/"[^"]*"/g, "").split(",");
+    if (!this.adv || !this.ours) return;
+    const other = ev === "ZONE_CHANGE" || ev === "ENCOUNTER_START" || ev === "ENCOUNTER_END" || ev === "COMBATANT_INFO", died = ev === "UNIT_DIED", nature = ev === "ENVIRONMENTAL_DAMAGE";
+    if (!other && !died && !nature && (!FACTS.test(ev) || ln.indexOf("Creature-", comma) < 0 && ln.indexOf("Player-", comma) < 0)) return;
+    const rest = ln.slice(comma + 1).replace(/[\r\n]+$/, "").replace(/"[^"]*"/g, "");
+    const t = clock(ln.slice(0, at));
+    if (other) return this.stats.other(t, ev, rest);
+    const f = rest.split(",");
+    if (died) return this.stats.died(t, f);
+    if (nature) return f.length < 9 ? undefined : this.stats.nature(t, f);
     if (f.length < 9 || !HEX.test(f[2]) || !HEX.test(f[6])) return;
     const sf = parseInt(f[2], 16), df = parseInt(f[6], 16);
     const src = this.unit(f[0], sf), dst = this.unit(f[4], df);
@@ -76,6 +94,8 @@ class Reader {
       }
     }
     if (ev === "SPELL_ABSORBED") return;                                // (another layout)
+    this.stats.player(t, ev, f, k);
+    this.stats.line(t, ev, f, k, src, dst, wild(sf), wild(df), u && (nobody || f[k + 1].startsWith("Creature-")) ? u : null, sf, df, this.fresh, this.statFact);
     if (u && wild(u === src ? sf : df) && (nobody || f[k + 1].startsWith("Creature-"))) {
       const lv = f[k + 18], hp = f[k + 3];                              // (a line without details has level 0)
       if (/^\d{1,2}$/.test(lv) && Number(lv) >= 1 && /^\d{1,8}$/.test(hp) && Number(hp) >= 1) this.fact(u, "h" + u.m + ":" + Number(lv) + ":" + Number(hp));
@@ -100,7 +120,7 @@ const short = (g) => crypto.createHash("sha1").update(g).digest("base64").slice(
 
 // ---- the state between two reads (clog.json in the app's folder)
 const today = (now) => Math.floor(now / 86400000);
-function freshBatch(epoch, now) { return { epoch, saved: 0, from: now, clog: {}, cfact: {}, n: 0 }; }
+function freshBatch(epoch, now) { return { epoch, saved: 0, from: now, clog: {}, cfact: {}, cstat: {}, cdead: {}, cproc: {}, n: 0 }; }
 function loadState(raw, now, readBefore) {
   const obj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
   const batchOk = (b) => obj(b) && Number.isInteger(b.epoch) && b.epoch > 0 && Number.isFinite(b.saved) && Number.isFinite(b.from) && Number.isFinite(b.n) && obj(b.clog) && obj(b.cfact)
@@ -113,8 +133,10 @@ function loadState(raw, now, readBefore) {
     f.took = !!(f.ours && f.adv);
     if (s.batch.saved && s.batch.saved === s.batch.sent && block(s.batch, "", obj(s.imm) ? s.imm : {}).entries !== s.batch.sentEntries) f.keep = 1;
   }
+  for (const b of [s.batch, ...s.done]) for (const t of STAT_TABLES) if (!obj(b[t])) b[t] = {};      // (1.0.43 and older didn't count these:
+  for (const f of Object.values(s.files)) if (f.st === undefined) f.st = f.took && f.off > 0 ? 0 : 1;      // what it read is read for them once more)
   const units = new Map();
-  for (const u of s.units) if (Array.isArray(u) && u.length >= 7) units.set(u[0], { m: u[1], n: u[2], w: !!u[3], o: !!u[4], p: !!u[5], t: u[6], f: new Set(u[7] ? String(u[7]).split(" ") : []) });
+  for (const u of s.units) if (Array.isArray(u) && u.length >= 7) units.set(u[0], { m: u[1], n: u[2], w: !!u[3], o: !!u[4], p: !!u[5], t: u[6], f: new Set(u[7] ? String(u[7]).split(" ") : []), a: !!u[8] });
   return { v: 1, files: s.files, units, done: s.done, batch: s.batch, seq: Number(s.seq) || 0, imm: obj(s.imm) ? s.imm : {}, skip: Number(s.skip) || 0, since: Number(s.since) || now };
 }
 function saveState(s) {
@@ -123,7 +145,7 @@ function saveState(s) {
   const all = Object.entries(s.files), here = Math.max(0, ...all.map((f) => f[1].t || 0));
   const files = all.filter((f) => f[1].t === here).concat(all.filter((f) => f[1].t !== here).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).slice(0, FILES));
   return { v: 1, files: Object.fromEntries(files), done: s.done, batch: s.batch, seq: s.seq, imm: s.imm, skip: s.skip, since: s.since,
-    units: units.map(([k, u]) => [k, u.m, u.n, u.w ? 1 : 0, u.o ? 1 : 0, u.p ? 1 : 0, u.t, [...u.f].join(" ")]) };
+    units: units.map(([k, u]) => [k, u.m, u.n, u.w ? 1 : 0, u.o ? 1 : 0, u.p ? 1 : 0, u.t, [...u.f].join(" "), ...(u.a ? [1] : [])]) };
 }
 
 // the oldest first, by the date and time in the name (WoWCombatLog-MMDDYY_HHMMSS.txt); others after them
@@ -173,7 +195,7 @@ function clearSent(state, wowPath, { from = Infinity, running = true } = {}) {
     if (f.arch || !at || !(Math.min(at, f.born, f.at) >= from)) continue;
     try {
       const s = state.files[headOf(f.file)];
-      if (!s || !s.took || s.keep || s.name !== name || s.off !== f.size) continue;
+      if (!s || !s.took || !s.st || s.keep || s.name !== name || s.off !== f.size) continue;
       const st = fs.statSync(f.file);
       if (st.size !== s.off || st.mtimeMs !== f.at) continue;          // (written to just now)
       fs.unlinkSync(f.file);
@@ -190,6 +212,27 @@ function headOf(file) {
   } finally { fs.closeSync(fd); }
 }
 
+const STAT_TABLES = ["cstat", "cdead", "cproc"];
+function addStat(batch, table, key, kind, what, v) {
+  const way = [key, kind, what].filter((k) => k !== null).map(String), last = way.pop();
+  let t = batch[table];
+  for (const k of way) t = Object.hasOwn(t, k) ? t[k] : (t[k] = {});
+  if (!Object.hasOwn(t, last)) batch.n++;
+  if (typeof v === "object") t[last] = plus(Object.hasOwn(t, last) ? t[last] : {}, v);
+  else t[last] = (Object.hasOwn(t, last) ? t[last] : 0) + v;
+}
+// a whole table of these into a batch: how many entries came in
+function merge(batch, table, from) {
+  let n = 0;
+  for (const [a, v] of Object.entries(from)) {
+    if (table === "cproc") { addStat(batch, table, a, null, null, v); n++; continue; }
+    for (const [b, w] of Object.entries(v)) {
+      if (table === "cdead") { addStat(batch, table, a, null, b, w); n++; continue; }
+      for (const [c, x] of Object.entries(w)) { addStat(batch, table, a, b, c, x); n++; }
+    }
+  }
+  return n;
+}
 function add(batch, table, u, key) {
   const a = batch[table][u.n] || (batch[table][u.n] = {});
   const part = table === "clog" ? String(u.m) : key[0], k = table === "clog" ? key : key.slice(1);
@@ -198,6 +241,27 @@ function add(batch, table, u, key) {
   e[k] = (e[k] || 0) + 1;
 }
 
+// one stretch of a log through a reader: { read, end (bytes read to), off (whole lines to), took }. done = told after every piece
+// how far it is, so nothing counts twice when the next one can't be read
+async function pieces(reader, fd, from, to, most, was, pause, done = () => {}) {
+  reader.begin();
+  if (was.map) reader.stats.map = was.map;
+  reader.adv = was.adv; reader.ours = was.ours;
+  const buf = Buffer.alloc(PIECE);
+  let rest = "", off = from, left = most, took = false;
+  while (left > 0 && off < to) {
+    const n = fs.readSync(fd, buf, 0, Math.min(PIECE, to - off), off);
+    if (!n) break;
+    off += n; left -= n;
+    const text = rest + buf.toString("latin1", 0, n), lines = text.split("\n");
+    rest = lines.pop();                                                 // (the game may still be writing this line)
+    if (rest.length > LONGEST) rest = "";
+    for (const ln of lines) { try { reader.line(ln); } catch (e) { /* a damaged line says nothing */ } if (reader.adv && reader.ours) took = true; }
+    done(off - rest.length, took);
+    await pause();
+  }
+  return { read: off - from, end: off, off: off - rest.length, took };
+}
 // reads what is new in every log, at most maxBytes of it. The app stays usable: a short piece at a time.
 async function readNew(state, wowPath, { maxBytes = 512 * 1024 * 1024, now = Date.now(), pause = () => new Promise((ok) => setImmediate(ok)) } = {}) {
   let left = maxBytes, read = 0, more = false;
@@ -210,8 +274,36 @@ async function readNew(state, wowPath, { maxBytes = 512 * 1024 * 1024, now = Dat
     if (table === "cfact" && key[0] === "i") state.imm[pair] = 1;
     add(state.batch, table, u, key);
     if (table === "clog" || key[0] !== "l" || state.imm[pair]) news++;      // (a hit only matters where it was immune once)
-  });
+  }, (...a) => { addStat(state.batch, ...a); news++; });
   reader.seq = state.seq;
+  // logs an older app read without lib/logstats.js: from their start to where it was, for those numbers only
+  // (counted apart and put in when the whole log is through: one that can't be read to the end is begun again next time)
+  let apart = [], marks = [];
+  const again = new Reader(new Map(), null, (...a) => { apart.push(a); if (apart.length > 50000) pack(); }, { only: true });
+  // (u.a: an earlier log, read once more, had it already - then this isn't its first sight)
+  again.fresh = (u) => u.r === again.reading && !(state.units.get(u.key) || {}).a;
+  let sum = freshBatch(0, now), stuck = false;
+  const pack = () => { for (const a of apart) addStat(sum, ...a); apart = []; };
+  const counted = again.statFact;
+  again.statFact = (u, k) => { const was = state.units.get(u.key); if (was && was.f.has(k)) { u.f.add(k); return; } if (was && !u.f.has(k)) marks.push([was, k]); counted(u, k); };
+  const again1 = async (fd, s) => {
+    const seen = new Map([...again.units].map(([k, u]) => [k, new Set(u.f)]));
+    sum = freshBatch(0, now); apart = []; marks = [];
+    try {
+      const r = await pieces(again, fd, 0, s.off, s.off, { adv: false, ours: false }, pause);
+      if (r.end < s.off) throw new Error("the log got shorter");
+      pack();
+      for (const [u, k] of marks) u.f.add(k);
+      for (const [k, u] of again.units) if (u.r === again.reading || !seen.has(k)) { const was = state.units.get(k); if (was) was.a = true; }
+      if (s.map === undefined) s.map = again.stats.map;
+      for (const t of STAT_TABLES) news += merge(state.batch, t, sum[t]);
+      return r;
+    } catch (e) {
+      stuck = true;                                                     // (the later ones wait for it: their creatures may be in here)
+      for (const [k, u] of [...again.units]) { const f0 = seen.get(k); if (f0) u.f = f0; else again.units.delete(k); }
+      throw e;
+    }
+  };
   for (const f of logFiles(wowPath)) {
     if (f.size < HEAD) continue;
     let fd;
@@ -223,27 +315,25 @@ async function readNew(state, wowPath, { maxBytes = 512 * 1024 * 1024, now = Dat
       let s = state.files[id];
       if (!s) {
         s = state.files[id] = { off: 0, adv: false, ours: false, took: false, t: now };
+        s.st = 1;
         if (state.skip && f.born < state.skip) { s.off = f.size; s.keep = 1; }          // the memory was lost: logs from before that count as read
       }
       s.t = now;
       if (!s.name) s.name = path.basename(f.file);                      // (only the file that was read is ever cleared)
+      if (!s.st && s.off > f.size) { s.st = 1; s.keep = 1; }             // (cut short since: what it said can't be read once more)
+      if (!s.st) {
+        if (left <= 0 || stuck) { more = more || !stuck; continue; }
+        const r = await again1(fd, s);                                  // (one log whole: a creature's story isn't cut in two)
+        read += r.read; left -= r.read;
+        s.st = 1;
+      }
       if (s.off >= f.size) continue;
       if (left <= 0) { more = true; continue; }
-      reader.adv = s.adv; reader.ours = s.ours;
-      const buf = Buffer.alloc(PIECE);
-      let rest = "", off = s.off;
-      while (left > 0) {
-        const n = fs.readSync(fd, buf, 0, PIECE, off);
-        if (!n) break;
-        off += n; left -= n; read += n;
-        const text = rest + buf.toString("latin1", 0, n);
-        const lines = text.split("\n");
-        rest = lines.pop();                                             // (the game may still be writing this line)
-        if (rest.length > LONGEST) rest = "";
-        for (const ln of lines) { reader.line(ln); if (reader.adv && reader.ours) s.took = true; }
-        await pause();
-      }
-      s.off = off - rest.length; s.adv = reader.adv; s.ours = reader.ours;
+      const r = await pieces(reader, fd, s.off, f.size + PIECE, left, s, pause, (o, took) => {
+        s.off = o; s.adv = reader.adv; s.ours = reader.ours; s.map = reader.stats.map; if (took) s.took = true;
+      });
+      read += r.read; left -= r.read;
+      const off = r.end;
       if (off < f.size) more = true;
     } catch (e) { /* unreadable now: next time from where it was */
     } finally { fs.closeSync(fd); }
@@ -263,7 +353,7 @@ function nextBatch(state, now) {
 // a batch as the DBCollectorData block the server takes. Its id is this install's own, apart from the collectors' of the game.
 const batchId = (install) => crypto.createHash("sha256").update("clog:" + install).digest("hex").slice(0, 12);
 function block(batch, install, imm = {}) {
-  const clog = {}, cfact = {}, counts = { clog: 0, cfact: 0 };
+  const clog = {}, cfact = {}, counts = { clog: 0, cfact: 0, cstat: 0, cdead: 0, cproc: 0 };
   for (const [n, maps] of Object.entries(batch.clog)) { clog[n] = maps; for (const e of Object.values(maps)) counts.clog += Object.keys(e).length; }
   for (const [n, kinds] of Object.entries(batch.cfact)) {
     const o = {};
@@ -273,13 +363,18 @@ function block(batch, install, imm = {}) {
     cfact[n] = o;
     for (const e of Object.values(o)) counts.cfact += Object.keys(e).length;
   }
+  for (const e of Object.values(batch.cstat || {})) for (const kind of Object.values(e)) counts.cstat += Object.keys(kind).length;
+  for (const e of Object.values(batch.cdead || {})) counts.cdead += Object.keys(e).length;
+  counts.cproc = Object.keys(batch.cproc || {}).length;
+  const entries = Object.values(counts).reduce((a, b) => a + b, 0);
   const lua = (v, d) => typeof v === "number" ? String(v)
     : "{\n" + Object.entries(v).map(([k, e]) => "\t".repeat(d) + "[" + JSON.stringify(k) + "] = " + lua(e, d + 1) + ",\n").join("") + "\t".repeat(d - 1) + "}";
   const id = batchId(install);
   const text = `DBCollectorData = {\n\t["v"] = 1,\n\t["id"] = "${id}",\n\t["epoch"] = ${batch.epoch},\n\t["saved"] = ${batch.saved},\n\t["build"] = "${batch.build || ""}",\n`
-    + `\t["clog"] = ${lua(clog, 2)},\n\t["cfact"] = ${lua(cfact, 2)},\n}`;
+    + `\t["clog"] = ${lua(clog, 2)},\n\t["cfact"] = ${lua(cfact, 2)},\n`
+    + STAT_TABLES.filter((t) => counts[t]).map((t) => `\t["${t}"] = ${lua(batch[t], 2)},\n`).join("") + "}";
   for (const k of Object.keys(counts)) if (!counts[k]) delete counts[k];
-  return { id, epoch: batch.epoch, saved: batch.saved, block: text, bytes: Buffer.byteLength(text), counts, entries: (counts.clog || 0) + (counts.cfact || 0), clog, cfact };
+  return { id, epoch: batch.epoch, saved: batch.saved, block: text, bytes: Buffer.byteLength(text), counts, entries, clog, cfact, cstat: batch.cstat || {}, cdead: batch.cdead || {}, cproc: batch.cproc || {} };
 }
 
-module.exports = { Reader, loadState, saveState, readNew, nextBatch, block, batchId, logFiles, logBytes, archiveBytes, usesWarcraftLogs, clearSent, keepAll, logsBefore, begun, tenth };
+module.exports = { Reader, loadState, saveState, readNew, nextBatch, block, batchId, logFiles, logBytes, archiveBytes, usesWarcraftLogs, clearSent, keepAll, logsBefore, begun, tenth, addStat };

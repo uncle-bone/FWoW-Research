@@ -12298,6 +12298,7 @@ data/forever-db/ForeverDB_Collector/ForeverDB_Collector.toc
 data/forever-db/ForeverDB_Collector/LockData.lua
 data/forever-db/ForeverDB_Collector/Lockpicking.lua
 data/forever-db/ForeverDB_Collector/Sent.lua
+data/forever-db/ForeverDB_Collector/Skillups.lua
 data/forever-db/ForeverDB_Full/ForeverDB_Full.lua
 data/forever-db/ForeverDB_Full/ForeverDB_Full.toc
 data/forever-db/ForeverDB_Full/ForeverDB_Full_10.lua
@@ -12353,6 +12354,7 @@ data/forever-db/combed/dbc-relay-7diiwlb7g17l.DBCollectorData.json
 data/forever-db/combed/dbc-relay-e99rmfaltjmr.DBCollectorData.json
 data/forever-db/combed/dbc-relay-fmh2tcimhii3.DBCollectorData.json
 data/forever-db/combed/dbc-relay-m8ua7qb3lt18.DBCollectorData.json
+data/forever-db/combed/dbc-relay-nzhoezooriah.DBCollectorData.json
 data/forever-db/combed/dbc-relay-omfe48s82oc9.DBCollectorData.json
 data/forever-db/combed/dbc-relay-rx3arspcuu2o.DBCollectorData.json
 data/forever-db/combed/dbc-relay-ugbpy8wgzns6.DBCollectorData.json
@@ -12402,6 +12404,8 @@ data/forever-db/combed/dbc-uaa16cc386245xe3frym-e1.DBCollectorData.json
 data/forever-db/combed/dbc-uae51eaa1f37ex5ptro4-e1.DBCollectorData.json
 data/forever-db/combed/dbc-ubd6262608c0cx5915gm-e1.DBCollectorData.json
 data/forever-db/combed/dbc-ucf7276ec3c14x6zcx2d-e1.DBCollectorData.json
+data/forever-db/combed/dbc-ud00fd4d74618x87448d-e20816.DBCollectorData.json
+data/forever-db/combed/dbc-ud00fd4d74618xjz70qf-e1.DBCollectorData.json
 data/forever-db/combed/dbc-ud6ffba990f0bxon8qyz-e1.DBCollectorData.json
 data/forever-db/combed/dbc-udee98454002dxa6ptna-e1.DBCollectorData.json
 data/forever-db/combed/dbc-ue5e94c147cc3xafgw54-e1.DBCollectorData.json
@@ -12430,6 +12434,7 @@ data/forever-db/incoming/dbc-relay-e99rmfaltjmr.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-fmh2tcimhii3.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-kzlo9t3xyoef.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-m8ua7qb3lt18.DBCollectorData.json
+data/forever-db/incoming/dbc-relay-nzhoezooriah.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-omfe48s82oc9.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-rx3arspcuu2o.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-ugbpy8wgzns6.DBCollectorData.json
@@ -12482,6 +12487,8 @@ data/forever-db/incoming/dbc-uaa16cc386245xe3frym-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-uae51eaa1f37ex5ptro4-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-ubd6262608c0cx5915gm-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-ucf7276ec3c14x6zcx2d-e1.DBCollectorData.json
+data/forever-db/incoming/dbc-ud00fd4d74618x87448d-e20816.DBCollectorData.json
+data/forever-db/incoming/dbc-ud00fd4d74618xjz70qf-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-ud6ffba990f0bxon8qyz-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-udee98454002dxa6ptna-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-ue5e94c147cc3xafgw54-e1.DBCollectorData.json
@@ -12544,6 +12551,8 @@ data/forever-db/sync-app/lib/combatlog.js
 data/forever-db/sync-app/lib/database.js
 data/forever-db/sync-app/lib/devrepos.js
 data/forever-db/sync-app/lib/linux.js
+data/forever-db/sync-app/lib/logdata.json
+data/forever-db/sync-app/lib/logstats.js
 data/forever-db/sync-app/lib/lua.js
 data/forever-db/sync-app/lib/presence.js
 data/forever-db/sync-app/lib/qrec.js
@@ -12571,8 +12580,12 @@ data/forever-db/tests/api_test.lua
 data/forever-db/tests/bugbutton_test.lua
 data/forever-db/tests/bugreport_test.lua
 data/forever-db/tests/clog/WoWCombatLog-sample.txt
+data/forever-db/tests/clog/WoWCombatLog-stats.txt
+data/forever-db/tests/clog/expected-stats.json
 data/forever-db/tests/clog/expected.json
 data/forever-db/tests/clog/make.py
+data/forever-db/tests/clog/make_stats.py
+data/forever-db/tests/clog/stats-data.json
 data/forever-db/tests/collector_test.lua
 data/forever-db/tests/collector_two_test.lua
 data/forever-db/tests/dbc1.lua
@@ -12624,6 +12637,8 @@ data/forever-db/tests/fixtures/spells/ItemSparse.enUS.csv
 data/forever-db/tests/fixtures/spells/Lock.enUS.csv
 data/forever-db/tests/fixtures/spells/QuestV2.enUS.csv
 data/forever-db/tests/fixtures/spells/SkillLineAbility.enUS.csv
+data/forever-db/tests/fixtures/spells/SkillLineXTraitTree.enUS.csv
+data/forever-db/tests/fixtures/spells/SkillRaceClassInfo.enUS.csv
 data/forever-db/tests/fixtures/spells/Spell.enUS.csv
 data/forever-db/tests/fixtures/spells/SpellCastTimes.enUS.csv
 data/forever-db/tests/fixtures/spells/SpellCastingRequirements.enUS.csv
@@ -12640,12 +12655,21 @@ data/forever-db/tests/fixtures/spells/SpellReagents.enUS.csv
 data/forever-db/tests/fixtures/spells/Talent.enUS.csv
 data/forever-db/tests/fixtures/spells/TalentTab.enUS.csv
 data/forever-db/tests/fixtures/spells/TaxiPath.enUS.csv
+data/forever-db/tests/fixtures/spells/TraitCond.enUS.csv
+data/forever-db/tests/fixtures/spells/TraitDefinition.enUS.csv
+data/forever-db/tests/fixtures/spells/TraitEdge.enUS.csv
+data/forever-db/tests/fixtures/spells/TraitNode.enUS.csv
+data/forever-db/tests/fixtures/spells/TraitNodeEntry.enUS.csv
+data/forever-db/tests/fixtures/spells/TraitNodeGroupXTraitCond.enUS.csv
+data/forever-db/tests/fixtures/spells/TraitNodeGroupXTraitNode.enUS.csv
+data/forever-db/tests/fixtures/spells/TraitNodeXTraitNodeEntry.enUS.csv
 data/forever-db/tests/fixtures/terrain/make.py
 data/forever-db/tests/lockpick_test.lua
 data/forever-db/tests/mini.sql
 data/forever-db/tests/rec1.lua
 data/forever-db/tests/rec2.lua
 data/forever-db/tests/run_tests.py
+data/forever-db/tests/skillups_test.lua
 data/forever-db/tests/vm_mini.sql
 data/forever-db/tools/approved_routes.py
 data/forever-db/tools/att/prepare.py
@@ -12653,6 +12677,7 @@ data/forever-db/tools/att/preprocess.py
 data/forever-db/tools/att/run.lua
 data/forever-db/tools/build.py
 data/forever-db/tools/changes.py
+data/forever-db/tools/clog_stats.py
 data/forever-db/tools/comb.py
 data/forever-db/tools/economy.py
 data/forever-db/tools/features.py
@@ -12671,6 +12696,7 @@ data/forever-db/tools/import_locales.py
 data/forever-db/tools/import_spells.py
 data/forever-db/tools/import_terrain.py
 data/forever-db/tools/lockdata.py
+data/forever-db/tools/logdata.py
 data/forever-db/tools/lua/export.lua
 data/forever-db/tools/lua/inflight.lua
 data/forever-db/tools/luatable.py
@@ -12841,6 +12867,7 @@ data/forever-plus-plus/ForeverPlusPlus/Lib/GameToggles.lua
 data/forever-plus-plus/ForeverPlusPlus/Lib/Gamepad.lua
 data/forever-plus-plus/ForeverPlusPlus/Lib/Gathering.lua
 data/forever-plus-plus/ForeverPlusPlus/Lib/Generated/BuffItems.lua
+data/forever-plus-plus/ForeverPlusPlus/Lib/Generated/ClassGear.lua
 data/forever-plus-plus/ForeverPlusPlus/Lib/Generated/ClassSpells.lua
 data/forever-plus-plus/ForeverPlusPlus/Lib/Generated/ComprehendScrolls.lua
 data/forever-plus-plus/ForeverPlusPlus/Lib/Generated/DamageEstimates.lua
@@ -13173,9 +13200,11 @@ data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Loot/AutoRoll.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Loot/AutoRollRules.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Loot/FastLoot.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Loot/JunkDelete.lua
+data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Loot/LogHistory.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Loot/Loot.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Loot/LootLog.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Loot/LootRolls.lua
+data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Loot/RollList.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Mail/BankAlt.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Mail/Express.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Items/Mail/Mail.lua
@@ -13338,6 +13367,7 @@ data/forever-plus-plus/tests/spec/api.lua
 data/forever-plus-plus/tests/spec/arrival.lua
 data/forever-plus-plus/tests/spec/auctionsearch.lua
 data/forever-plus-plus/tests/spec/autoroll.lua
+data/forever-plus-plus/tests/spec/autorollflow.lua
 data/forever-plus-plus/tests/spec/autoscreenshot.lua
 data/forever-plus-plus/tests/spec/bagaddons.lua
 data/forever-plus-plus/tests/spec/bagclicks.lua
@@ -13405,6 +13435,7 @@ data/forever-plus-plus/tests/spec/levelingbislive.lua
 data/forever-plus-plus/tests/spec/lifecycle.lua
 data/forever-plus-plus/tests/spec/locales.lua
 data/forever-plus-plus/tests/spec/lockboxes.lua
+data/forever-plus-plus/tests/spec/loghistory.lua
 data/forever-plus-plus/tests/spec/loot.lua
 data/forever-plus-plus/tests/spec/macro_safety.lua
 data/forever-plus-plus/tests/spec/macrologin.lua
@@ -13451,6 +13482,7 @@ data/forever-plus-plus/tests/spec/recipeorder.lua
 data/forever-plus-plus/tests/spec/reciperows.lua
 data/forever-plus-plus/tests/spec/release.lua
 data/forever-plus-plus/tests/spec/restoremacro.lua
+data/forever-plus-plus/tests/spec/rolllist.lua
 data/forever-plus-plus/tests/spec/rules.lua
 data/forever-plus-plus/tests/spec/secret.lua
 data/forever-plus-plus/tests/spec/settings_clarity.lua
@@ -13503,6 +13535,7 @@ data/forever-plus-plus/tools/check.sh
 data/forever-plus-plus/tools/datagen/BUILD
 data/forever-plus-plus/tools/datagen/Reference.txt
 data/forever-plus-plus/tools/datagen/buffitems.lua
+data/forever-plus-plus/tools/datagen/classgear.lua
 data/forever-plus-plus/tools/datagen/classspells.lua
 data/forever-plus-plus/tools/datagen/csv.lua
 data/forever-plus-plus/tools/datagen/damage-buffs.csv
@@ -17452,6 +17485,11 @@ data/polestar/changes/7104-rank-pickups.md
 data/polestar/changes/7123-mining-trainers.md
 data/polestar/changes/7124-where-fixes-go.md
 data/polestar/changes/7161-guide-progress.md
+data/polestar/changes/7178-ci-reporter-file-url.md
+data/polestar/changes/7181-tests-shell-script-skip.md
+data/polestar/changes/7236-group-quests-memory-luajit.md
+data/polestar/changes/7290-tests-needs-map-frames.md
+data/polestar/changes/7303-win-path-separators.md
 data/polestar/changes/README.md
 data/polestar/changes/alliance-bloodsail-return.md
 data/polestar/changes/arathi-gem-hunting-goggles.md
@@ -17465,6 +17503,7 @@ data/polestar/changes/burning-steppes-spawns.md
 data/polestar/changes/capital-workshops.md
 data/polestar/changes/cat-form-pickup.md
 data/polestar/changes/cave-objective-heights.md
+data/polestar/changes/clippy-rust-1101.md
 data/polestar/changes/commission-pickup.md
 data/polestar/changes/compact-gathering-spawns.md
 data/polestar/changes/currency-pvprank-authoring.md
@@ -59413,6 +59452,7 @@ data/wowsims-forever/docs/evidence/EV-0340-embrace-of-the-viper-proc-rate.md
 data/wowsims-forever/docs/evidence/EV-0341-rotmenders-raiment-proc-rate.md
 data/wowsims-forever/docs/evidence/EV-0344-totem-of-the-maelstrom-priced-on-lightning-bolts-cast-time.md
 data/wowsims-forever/docs/evidence/EV-0345-enrage-on-self-damage.md
+data/wowsims-forever/docs/evidence/EV-0346-cooldown-on-event-starts-when-the-buff-ends.md
 data/wowsims-forever/docs/evidence/README.md
 data/wowsims-forever/docs/i18n_guide.md
 data/wowsims-forever/docs/installation.md
@@ -59617,6 +59657,7 @@ data/wowsims-forever/sim/common/shared/spell_data_weapon_rate_test.go
 data/wowsims-forever/sim/common/shared/versus.go
 data/wowsims-forever/sim/common/shared/wand_shoot.go
 data/wowsims-forever/sim/common/shared/wand_shoot_test.go
+data/wowsims-forever/sim/cooldown_start_test.go
 data/wowsims-forever/sim/core/TestProtoVersioning.results
 data/wowsims-forever/sim/core/_sim_concurrent_test.go
 data/wowsims-forever/sim/core/action_source.go

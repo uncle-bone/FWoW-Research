@@ -2,8 +2,8 @@
 -- game's own chat noise out of the chat windows, each kind a checkbox. Lines are found by the client's format strings (Chat.LinePatterns), so they match in
 -- the player's language, and a line that can't be read (secret) always shows.
 --
--- System lines are dropped by a chat filter. Channel notices can't be: Blizzard's handler does its
--- bookkeeping for one (YOU_LEFT clears the window's channel list, YOU_CHANGED adds a regional
+-- System lines and group loot rolls (read by ns.Loot) are dropped by a chat filter. Channel notices
+-- can't be: Blizzard's handler does its bookkeeping for one (YOU_LEFT clears the window's channel list, YOU_CHANGED adds a regional
 -- channel no window has) only after the filters let it through (ChatFrameOverrides.lua,
 -- wow-ui-source's `forever` branch, read 2026-11-29). So a notice's filter only marks the window,
 -- and the line is emptied as soon as that window adds it (Chat.EmptyLines, which leaves the
@@ -32,6 +32,7 @@ local module = ns.modules.ChatText:NewPart({
     drunk = true,
     online = false,
     away = false,
+    lootRolls = false,
     addon = false,
 })
 module.added = "1.10.0"
@@ -71,6 +72,13 @@ for _, key in ipairs({ "learned", "duels", "channels", "drunk", "online", "away"
         section = L.CHATFILTERS_SECTION_GAME,
     }
 end
+options[#options + 1] = {
+    key = "lootRolls",
+    name = L.CHATFILTERS_LOOTROLLS,
+    description = L.CHATFILTERS_LOOTROLLS_DESC,
+    section = L.CHATFILTERS_SECTION_GAME,
+    added = "2.0.0",
+}
 -- Every module's own lines (module:Print), through Core, so no module's Chat Messages changes.
 options[#options + 1] = {
     key = "addon",
@@ -114,6 +122,15 @@ local function systemFilter(_, _, text)
     return false
 end
 
+-- Each player's choice and roll on group loot. Who won, and that everyone passed, still shows.
+local function lootFilter(_, event, text)
+    if not module.db.lootRolls then
+        return false
+    end
+    local entry = ns.Loot.ParseCached(event, text)
+    return entry ~= nil and entry.kind == "roll" and entry.step ~= "won" and entry.step ~= "allPassed"
+end
+
 local pending = setmetatable({}, { __mode = "k" }) -- window -> a notice it's about to add
 
 -- Marks the window for the notice's line, and lets it through.
@@ -148,9 +165,11 @@ local function setFilters(on)
     if on then
         Chat.AddFilter("CHAT_MSG_SYSTEM", systemFilter)
         Chat.AddFilter("CHAT_MSG_CHANNEL_NOTICE", noticeFilter)
+        Chat.AddFilter("CHAT_MSG_LOOT", lootFilter)
     else
         Chat.RemoveFilter("CHAT_MSG_SYSTEM", systemFilter)
         Chat.RemoveFilter("CHAT_MSG_CHANNEL_NOTICE", noticeFilter)
+        Chat.RemoveFilter("CHAT_MSG_LOOT", lootFilter)
     end
 end
 

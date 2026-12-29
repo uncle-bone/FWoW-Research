@@ -171,6 +171,7 @@ Lib\TalentPlan.lua
 Lib\Slash.lua
 Lib\SettingsKit.lua
 Lib\ItemStats.lua
+Lib\Generated\ClassGear.lua
 Lib\Equipment.lua
 Lib\Durability.lua
 Lib\Ammo.lua
@@ -278,7 +279,9 @@ Modules\Items\ItemMarks\BindMarks.lua
 Modules\Items\ItemMarks\EquipmentSetIcons.lua
 Modules\Items\Loot\Loot.lua
 Modules\Items\Loot\FastLoot.lua
+Modules\Items\Loot\LogHistory.lua
 Modules\Items\Loot\LootLog.lua
+Modules\Items\Loot\RollList.lua
 Modules\Items\Loot\LootRolls.lua
 Modules\Items\Loot\JunkDelete.lua
 Modules\Items\Mail\Mail.lua
@@ -288,8 +291,8 @@ Modules\Items\Mail\Recipients.lua
 Modules\Items\Mail\Select.lua
 Modules\Items\Mail\Summary.lua
 Modules\Items\Mail\BankAlt.lua
-Modules\Items\Loot\AutoRoll.lua
 Modules\Items\Loot\AutoRollRules.lua
+Modules\Items\Loot\AutoRoll.lua
 Modules\Interface\Tooltips\Tooltips.lua
 Modules\Interface\Tooltips\UnitTooltips.lua
 Modules\Interface\Tooltips\HealthBar.lua

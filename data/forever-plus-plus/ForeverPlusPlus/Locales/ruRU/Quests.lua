@@ -341,6 +341,18 @@ L.QUESTITEMBUTTON_NEAR_YARDS_DESC = "На каком расстоянии от �
 L.QUESTITEMBUTTON_NOWHERE = "Предметы без известного места"
 L.QUESTITEMBUTTON_NOWHERE_DESC = "Также использовать предмет задания без известного места, например "
     .. "предмет, который можно использовать где угодно, или предмет для нового задания Forever."
+L.QUESTITEMBUTTON_DISMISS = "Скрывать правым щелчком"
+L.QUESTITEMBUTTON_DISMISS_DESC = "Щелчок правой кнопкой мыши по кнопке на время скрывает ее предмет, "
+    .. "а не использует его. Клавиша тоже его пропускает."
+L.QUESTITEMBUTTON_DISMISS_FOR = "Скрывать на"
+L.QUESTITEMBUTTON_DISMISS_FOR_DESC = "На сколько правый щелчок по кнопке скрывает ее предмет."
+L.QUESTITEMBUTTON_DISMISS_RELOAD = "До перезагрузки" -- Dismiss For's last step
+L.QUESTITEMBUTTON_DISMISS_HINT_RELOAD = "<Щелкните правой кнопкой мыши, чтобы скрыть этот предмет до перезагрузки>" -- on the button's tooltip
+L.QUESTITEMBUTTON_DISMISS_HINT = { -- minutes; on the button's tooltip
+    "<Щелкните правой кнопкой мыши, чтобы скрыть этот предмет на %d минуту>",
+    "<Щелкните правой кнопкой мыши, чтобы скрыть этот предмет на %d минуты>",
+    "<Щелкните правой кнопкой мыши, чтобы скрыть этот предмет на %d минут>",
+}
 L.QUESTITEMBUTTON_FOR = "Задание:" -- on the button's tooltip, before the quest's name
 L.QUESTITEMBUTTON_HINT_HIDE = "<Щелкните правой кнопкой мыши, удерживая Shift, чтобы скрыть этот предмет>"
 -- %s: the item's link

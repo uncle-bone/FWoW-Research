@@ -94,6 +94,15 @@ function module:IsAvailable()
         and _G.ItemLocation and true or false
 end
 
+-- The items kept off the list, for Bags' Auction Value to leave out, with this part on or off.
+function module:OnLoad()
+    ns.Providers.Set("postHidden", {
+        Items = function()
+            return module.db.postHidden
+        end,
+    })
+end
+
 -- Without auction prices nothing can be judged worth posting.
 function module:Problem()
     return not Prices.Available()
@@ -458,6 +467,7 @@ end
 local function toggleHidden(entry)
     local hidden = module.db.postHidden
     hidden[entry.itemID] = not hidden[entry.itemID] or nil
+    ns.Providers.Changed("postHidden")
     queueRefresh()
 end
 

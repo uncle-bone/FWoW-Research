@@ -1,6 +1,6 @@
 {
  "source": "Wowhead",
- "checked": "2026-12-24",
+ "checked": "2026-12-28",
  "specs": {
   "warrior-fury": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/stat-priority-pve-dps",
@@ -248,7 +248,7 @@
   },
   "rogue-assassination": {
    "url": "https://www.wowhead.com/forever/guide/classes/rogue/assassination/stat-priority-pve-dps",
-   "updated": "2026-12-02",
+   "updated": "2026-12-27",
    "speculative": false,
    "lists": [
     {
@@ -282,7 +282,7 @@
   },
   "rogue-combat": {
    "url": "https://www.wowhead.com/forever/guide/classes/rogue/combat/stat-priority-pve-dps",
-   "updated": "2026-12-02",
+   "updated": "2026-12-27",
    "speculative": false,
    "lists": [
     {
@@ -502,8 +502,8 @@
   },
   "rogue-subtlety": {
    "url": "https://www.wowhead.com/forever/guide/classes/rogue/subtlety/stat-priority-pve-dps",
-   "updated": "2026-10-30",
-   "speculative": true,
+   "updated": "2026-12-27",
+   "speculative": false,
    "lists": [
     {
      "h": null,
@@ -836,7 +836,7 @@
   },
   "shaman-restoration": {
    "url": "https://www.wowhead.com/forever/guide/classes/shaman/restoration/stat-priority-pve-healer",
-   "updated": "2026-11-01",
+   "updated": "2026-12-27",
    "speculative": false,
    "lists": [
     {

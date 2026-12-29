@@ -350,6 +350,17 @@ L.QUESTITEMBUTTON_NEAR_YARDS_DESC = "How far from where its quest takes you an i
 L.QUESTITEMBUTTON_NOWHERE = "Items with No Known Place"
 L.QUESTITEMBUTTON_NOWHERE_DESC = "Also use the item of a quest with no known place, such as one you "
     .. "can use anywhere or one for a quest new to Forever."
+L.QUESTITEMBUTTON_DISMISS = "Right Click to Dismiss"
+L.QUESTITEMBUTTON_DISMISS_DESC = "Right-click the button to hide its item for a while instead of using it. "
+    .. "The key skips it too."
+L.QUESTITEMBUTTON_DISMISS_FOR = "Dismiss For"
+L.QUESTITEMBUTTON_DISMISS_FOR_DESC = "How long a right-click on the button hides its item."
+L.QUESTITEMBUTTON_DISMISS_RELOAD = "Until Reload" -- Dismiss For's last step
+L.QUESTITEMBUTTON_DISMISS_HINT_RELOAD = "<Right click to hide this item until you reload>" -- on the button's tooltip
+L.QUESTITEMBUTTON_DISMISS_HINT = { -- minutes; on the button's tooltip
+    "<Right click to hide this item for %d minute>",
+    "<Right click to hide this item for %d minutes>",
+}
 L.QUESTITEMBUTTON_FOR = "Quest:" -- on the button's tooltip, before the quest's name
 L.QUESTITEMBUTTON_HINT_HIDE = "<Shift right click to hide this item>"
 -- %s: the item's link

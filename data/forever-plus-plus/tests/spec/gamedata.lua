@@ -172,6 +172,24 @@ eq(boxes[16885], 250, "lockboxes: Heavy Junkbox, 250 in the tables")
 eq(boxes[227937], 175, "lockboxes: Forever's Puzzle Box")
 eq(boxes[241233], nil, "lockboxes: test items left out")
 
+-- What each class can never use, generated from the client's skill and class tables (Auto Roll's).
+T.load("Lib/Generated/ClassGear")
+local never = ns.TableData.neverUse
+local classes = 0
+for _ in pairs(never) do
+    classes = classes + 1
+end
+eq(classes, 9, "class gear: Forever's nine classes")
+eq(never.MAGE[4][4], true, "class gear: a Mage never wears plate")
+eq(never.WARRIOR[4][4], nil, "class gear: a Warrior does, from 40")
+eq(never.HUNTER[4][3], nil, "class gear: a Hunter wears mail, from 40")
+eq(never.DRUID[4][3], true, "class gear: a Druid never does")
+eq(never.DRUID[4][8], nil, "class gear: a Druid's idol")
+eq(never.PALADIN[4][8], true, "class gear: not a Paladin's")
+eq(never.ROGUE[2][5], true, "class gear: a Rogue never learns two-handed maces")
+eq(never.WARLOCK[2][7], nil, "class gear: a Warlock can train swords")
+eq(never.PRIEST[2][19], nil, "class gear: a Priest's wand")
+
 -- Comprehend Scrolls' and Auto Weapon Buff's seeds, generated from the client's tables.
 T.load("Lib/Generated/ComprehendScrolls")
 T.load("Lib/Generated/WeaponBuffs")

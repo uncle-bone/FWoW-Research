@@ -590,6 +590,19 @@ function Frames.CloseOnEscape(frame)
     tinsert(UISpecialFrames, name)
 end
 
+---Makes the X of one of our windows hide it in combat too. The template's own click goes through
+---HideUIPanel, which refuses an addon's call in combat (docs/forever-api.md), and our windows
+---aren't Blizzard's panels, so a plain Hide is all they need. Call it before hooking the X: it
+---replaces the click.
+---@param frame table a frame of ours, made from one of Blizzard's window templates
+function Frames.CloseOnClick(frame)
+    if frame.CloseButton then
+        frame.CloseButton:SetScript("OnClick", function()
+            frame:Hide()
+        end)
+    end
+end
+
 -- Holds a window by its top left corner where it is now, so a change of its height moves only its
 -- bottom edge, as a window of Blizzard's panels does.
 local function holdTop(frame)
@@ -664,7 +677,7 @@ local function addResizeGrip(frame, opts)
 end
 
 -- What every window of ours does alike: dragged by any part of it, kept on the screen, closed by
--- Escape, and back where the player left it.
+-- Escape or its X, and back where the player left it.
 local function setUpWindow(frame, opts)
     frame:SetFrameStrata(opts.strata or "DIALOG")
     frame:SetToplevel(true)
@@ -677,6 +690,7 @@ local function setUpWindow(frame, opts)
         saveWindow(self, opts)
     end)
     Frames.CloseOnEscape(frame)
+    Frames.CloseOnClick(frame)
 
     local layout = opts.layout and opts.layout() or {}
     frame:ClearAllPoints()

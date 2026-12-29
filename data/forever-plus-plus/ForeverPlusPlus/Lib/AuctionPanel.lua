@@ -40,6 +40,7 @@ local TAB_MIN_WIDTH = 70
 
 local views = {} -- the views added, in order
 local panel -- the shell, once built
+local tabRow -- a plain frame in the panel that holds its tabs (newTabRow)
 local reopen -- the button under the auction house that brings a closed panel back
 local selected -- the view the panel shows
 local open = false -- the auction house is open
@@ -96,11 +97,25 @@ local function selectView(view)
     layout()
 end
 
+-- The tabs' parent. They aren't the panel's own children because other addons look for the auction
+-- house's tabs among its children and their children (Forever Leveling BiS 1.23.0, for tabs on
+-- another addon's holder): with ours there, it put its tab after ours and took our lit tab for the
+-- house's picked one. One frame deeper, ours are out of that search.
+local function newTabRow()
+    local row = CreateFrame("Frame", nil, panel)
+    row:SetAllPoints(panel)
+    row:SetFrameLevel(panel:GetFrameLevel()) -- so the tabs draw as high as the panel's own children would
+    -- PanelTabButtonTemplate's OnShow sizes its tabs from their parent's.
+    row.tabPadding, row.minTabWidth = TAB_PADDING, TAB_MIN_WIDTH
+    return row
+end
+
 -- A tab of Blizzard's under the panel, or a plain button where the template is missing.
 local function newTab(view)
-    local ok, tab = pcall(CreateFrame, "Button", nil, panel, "PanelTabButtonTemplate")
+    tabRow = tabRow or newTabRow()
+    local ok, tab = pcall(CreateFrame, "Button", nil, tabRow, "PanelTabButtonTemplate")
     if not (ok and tab) then
-        tab = ns.Frames.Button(panel, nil, 100)
+        tab = ns.Frames.Button(tabRow, nil, 100)
     end
     tab:SetText(view.title)
     tab:SetScript("OnClick", function()
@@ -181,8 +196,7 @@ function AuctionPanel.NewShell(parent)
         f.Inset:Hide() -- each view has its own
     end
     f:EnableMouse(true)
-    -- Our own frame: PanelTabButtonTemplate's OnShow sizes its tabs from these.
-    f.tabPadding, f.minTabWidth = TAB_PADDING, TAB_MIN_WIDTH
+    ns.Frames.CloseOnClick(f)
     f:SetWidth(AuctionPanel.WIDTH)
     f:Hide()
     return f

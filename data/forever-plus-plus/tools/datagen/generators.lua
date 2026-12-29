@@ -25,4 +25,5 @@ return {
     require("zonecrossings"),
     require("classspells"),
     require("recipekinds"),
+    require("classgear"),
 }

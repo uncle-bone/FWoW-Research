@@ -482,11 +482,12 @@ end
 ---The bags' gross buyout value at recent prices. Unlike BagItems, this counts even a sale
 ---that would pay less than a vendor. Check each stack separately, but look up each price once.
 ---Nil without a price source or the game's way to tell which stacks the house takes.
+---@param hidden table|nil [itemID] = true for items left out, of the stack counts too
 ---@return number|nil copper nil when no stack has a recent price
 ---@return number|nil priced stacks included
 ---@return number|nil eligible sellable stacks, including those without a recent price
 ---@return number|nil oldest time() of the oldest price included
-function Prices.BagValue()
+function Prices.BagValue(hidden)
     local house, locations = _G.C_AuctionHouse, _G.ItemLocation
     if not (source and house and house.IsSellItemValid and locations and locations.CreateFromBagAndSlot) then
         return nil
@@ -495,7 +496,7 @@ function Prices.BagValue()
     local total, priced, eligible, oldest = 0, 0, 0, nil
     ns.Bags.Each(function(bag, slot, info)
         local id = info and info.itemID
-        if not id or info.isBound or info.isLocked then
+        if not id or info.isBound or info.isLocked or (hidden and hidden[id]) then
             return
         end
         local location = locations:CreateFromBagAndSlot(bag, slot)

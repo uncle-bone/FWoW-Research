@@ -47,7 +47,7 @@ PASS = ["qx", "nfac", "dng", "ind", "spwz", "wpath",   # single-source detail ta
         "toy",
         "spell", "talent", "ttab", "iset", "sfocus",                # the client's spells, talents, item sets (import_spells)
         "gofocus", "petstats", "iprice", "golock", "gofish",        # ... chest locks, fishing pools (MaNGOS)
-        "smake", "lockpick", "glock", "tcost",
+        "smake", "lockpick", "glock", "tcost", "ench",
         "iflight",
         "slagone", "sbuild", "sobj", "isparse", "ipic",
         "nftmpl", "rfac", "ftrep", "rfaci", "qrepb", "krep",

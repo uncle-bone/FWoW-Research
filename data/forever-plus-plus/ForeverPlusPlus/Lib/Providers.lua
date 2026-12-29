@@ -3,6 +3,9 @@
 -- Auction Prices gives Lib/Prices.lua its source (Prices.SetSource). So nothing outside a module
 -- reaches into it, and nothing is offered while it's off. A module also says when what it offers
 -- changed, and listeners (the API's callbacks) hear it.
+--
+-- `postHidden` is the one offered while its part is off too, from OnLoad: the items the player hid
+-- from Quick Post's list are saved data that Bags' Auction Value can leave out either way.
 local _, ns = ...
 
 local ipairs = ipairs

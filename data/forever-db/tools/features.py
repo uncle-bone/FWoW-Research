@@ -448,6 +448,82 @@ def log_spots(db, clog):
     return len(out), sum(len(v) for v in out.values()), filled
 
 
+RES_HITS, SWING_HITS, SWING_PART, OUTCOMES, TIMED = 20, 20, 0.6, 20, 3      # fewer than that says nothing yet: left out
+
+
+def log_stats(db, x):
+    """The numbers out of the combat log (tools/clog_stats.py), all counted, none worked out from a formula:
+    narmor / nap[npc] = [[level, value, creatures it was seen on, creatures of that level looked at], ...] the value most of them had
+      before anything was on them (a creature can come with a buff already: that is why "of how many" stands beside it);
+    nmelee[npc] = [[level, attack power, hits, average, least, most], ...] melee hits before armor, no crits;
+    nswing[npc] = [seconds, swings that far apart (0.1 s either side), all] only where most were, 2nd weapon = 1 at the end;
+    nres[npc] = {school: [hits, share of the damage resisted x 1000, spells resisted in full]};
+    navoid[npc] / nhits[npc] = {h c g x m d p b: n} what became of players' melee swings at it / of its at players;
+    ncd[npc] = {spell: [shortest, middle, times]} seconds between two uses; ndebuff / nbuff[npc] = {spell: creatures that did};
+    nkills[npc] = {its level: players}; died[map] = [[x, y, players], ...]; proc["i<item>" / "e<enchant>"] = [boss fights, seconds, melee hits, {spell: procs}]"""
+    cs, npcs = x.get("cstat") or {}, db.get("npc") or {}
+    T = {k: {} for k in ("narmor", "nap", "nmelee", "nswing", "nres", "navoid", "nhits", "ncd", "ndebuff", "nbuff", "nkills", "died", "proc")}
+    for (npc, kind), rows in sorted(cs.items()):
+        if not _name(_get(npcs, npc)):
+            continue
+        if kind in "ap":
+            by = {}
+            for k, n in rows.items():
+                lv, v = map(int, k.split(":"))
+                by.setdefault(lv, []).append((n, v))
+            # (two values equally often: neither is its own yet)
+            out = [[lv, max(l)[1], max(l)[0], sum(n for n, _ in l)] for lv, l in sorted(by.items()) if sum(n == max(l)[0] for n, _ in l) == 1]
+            if out:
+                T["narmor" if kind == "a" else "nap"][npc] = out
+        elif kind == "m":
+            T["nmelee"][npc] = [[*map(int, k.split(":")), e["n"], round(e["s"] / e["n"]), e["lo"], e["hi"]] for k, e in sorted(rows.items(), key=lambda r: (int(r[0].split(":")[0]), -r[1]["n"], r[0]))]
+        elif kind == "w":
+            t = {round(float(k) * 10): n for k, n in rows.items()}
+            near = {k: sum(t.get(k + d, 0) for d in (-1, 0, 1)) for k in t}
+            best, n = max(t, key=lambda k: (near[k], t[k], -k)), sum(t.values())
+            if n >= SWING_HITS and near[best] >= SWING_PART * n:
+                T["nswing"][npc] = [best / 10, near[best], n] + ([1] if cs.get((npc, "o")) else [])
+        elif kind == "r":
+            out = {int(k): [e["h"], round(1000 * e["r"] / e["a"]) if e["a"] else 0, e["f"]] for k, e in sorted(rows.items(), key=lambda r: int(r[0])) if e["h"] + e["f"] >= RES_HITS}
+            if out:
+                T["nres"][npc] = out
+        elif kind in "vu":
+            if sum(rows.values()) >= OUTCOMES:
+                T["navoid" if kind == "v" else "nhits"][npc] = dict(sorted(rows.items()))
+        elif kind == "t":
+            by = {}
+            for k, n in rows.items():
+                s, g = map(int, k.split(":"))
+                by.setdefault(s, {})[g] = n
+            out = {}
+            for s, l in sorted(by.items()):
+                all_, at = sum(l.values()), 0
+                for g in sorted(l):
+                    at += l[g]
+                    if at > all_ // 2:
+                        break
+                if all_ >= TIMED:
+                    out[s] = [min(l), g, all_]
+            if out:
+                T["ncd"][npc] = out
+        elif kind in "dbk":
+            T[{"d": "ndebuff", "b": "nbuff", "k": "nkills"}[kind]][npc] = {int(k): n for k, n in sorted(rows.items(), key=lambda r: int(r[0]))}
+    for m, spots in sorted((x.get("cdead") or {}).items(), key=lambda r: int(r[0])):
+        T["died"][int(m)] = [[*map(int, k.split(",")), n] for k, n in sorted(spots.items(), key=lambda r: (-r[1], r[0]))]
+    for k, e in sorted((x.get("cproc") or {}).items()):
+        T["proc"][k] = [e["f"], e["s"], e["h"], {int(a[1:]): n for a, n in sorted(e.items()) if a[0] == "p"}]
+    db.update(T)
+    return tuple(len(T[k]) for k in ("narmor", "nap", "nmelee", "nswing", "nres", "navoid", "nhits", "ncd", "ndebuff", "nbuff", "nkills", "died", "proc"))
+
+
+def skill_ups(db, x):
+    """skillup["r<recipe spell>" / "o<herb, ore>" / "c<skinned npc>" / "f" (fishing)] = {skill before: [tries, points]};
+    pocket[npc] = [pockets picked, with coin, copper in all, [[item, pockets that had it], ...]] - counted by the collector"""
+    db["skillup"] = {k: dict(sorted(rows.items())) for k, rows in sorted((x.get("skup") or {}).items())}
+    db["pocket"] = {n: [e["n"], e["m"], e["c"], [list(i) for i in sorted(e["i"].items(), key=lambda r: (-r[1], r[0]))]] for n, e in sorted((x.get("pick") or {}).items()) if e["n"]}
+    return sum(e[0] for r in db["skillup"].values() for e in r.values()), len(db["skillup"]), len(db["pocket"])
+
+
 def lock_ups(db, picks):
     """lockup[lock] = {skill: [picks, how many gave a point, colour]} - counted picks (DBCollector lpick), joined by the lock the
     client's own tables give the object or item; colour (o y g x) only where every pick that noted one agrees"""

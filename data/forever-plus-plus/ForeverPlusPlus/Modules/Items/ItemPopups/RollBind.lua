@@ -9,7 +9,7 @@
 -- CONFIRM_DISENCHANT_ROLL, which is left to the player.
 local _, ns = ...
 
-local ConfirmLootRoll, pcall = ConfirmLootRoll, pcall
+local ConfirmLootRoll = ConfirmLootRoll
 
 local L = ns.L
 
@@ -47,7 +47,7 @@ local function onConfirmRoll(_, rollID, rollType)
         return
     end
     ns.Errors.Note(NOTE)
-    if pcall(ConfirmLootRoll, rollID, rollType) and not refused then
+    if ns.Loot.ConfirmRoll(rollID, rollType) and not refused then
         ns.ClosePopup("CONFIRM_LOOT_ROLL")
     end
 end

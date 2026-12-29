@@ -665,6 +665,24 @@ L.LOOTROLLS_NAMES_DESC = "게임의 전리품 기록을 바탕으로, 입찰, �
     .. "사람을 표시합니다."
 -- the rest of the names on a Need, Greed, or Pass button's tooltip, past the ones listed
 L.LOOTROLLS_NAMES_MORE = { "외 %d명" }
+L.LOOTROLLS_LIST = "주사위 목록"
+L.LOOTROLLS_LIST_DESC = "각 주사위 굴림 창 옆에 누가 무엇을 고르는지 표시하고, 끝나면 10초 동안 획득한 사람과 "
+    .. "모두의 주사위 결과를 표시합니다. 앞선 사람들을 표시하고, 나머지는 버튼으로 볼 수 있습니다. "
+    .. "창이 여러 개면 각각 한 줄로 표시되며, 가리키면 모두 볼 수 있습니다."
+L.LOOTROLLS_LIST_SIDE = "목록 위치"
+L.LOOTROLLS_LIST_SIDE_DESC = "목록을 주사위 굴림 창의 어느 쪽에 둘지 정합니다. 쌓는 방향 따름은 쌓는 방향이 위이면 "
+    .. "위에, 아니면 아래에 둡니다."
+L.LOOTROLLS_LIST_SIDE_GROW = "쌓는 방향 따름"
+L.LOOTROLLS_LIST_PLAYERS = "표시할 인원"
+L.LOOTROLLS_LIST_PLAYERS_DESC = "나머지를 보는 버튼 앞에 목록에 표시할 인원입니다. 자신은 항상 포함됩니다."
+L.LOOTROLLS_LIST_PLAYERS_ALL = "모두" -- the slider's last step
+L.LOOTROLLS_LIST_COLUMN = "열당 인원"
+L.LOOTROLLS_LIST_COLUMN_DESC = "목록이 옆에 새 열을 시작하기 전까지 한 열에 표시할 인원입니다."
+-- The button under a long list, and once it shows everyone.
+L.LOOTROLLS_LIST_MORE = { "%d명 더 보기" }
+L.LOOTROLLS_LIST_LESS = "간단히"
+-- On a roll's list: how many in the group haven't picked yet.
+L.LOOTROLLS_LIST_CHOOSING = { "%d명 선택 중" }
 
 -- TextStyle
 L.TEXTSTYLE_TITLE = "글자 모양"

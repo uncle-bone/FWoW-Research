@@ -283,6 +283,15 @@ L.QUESTITEMBUTTON_NEAR_YARDS = "距離"
 L.QUESTITEMBUTTON_NEAR_YARDS_DESC = "離任務指引的地點多遠以內仍使用其物品。"
 L.QUESTITEMBUTTON_NOWHERE = "沒有已知位置的物品"
 L.QUESTITEMBUTTON_NOWHERE_DESC = "也使用沒有已知位置的任務之物品，例如可在任何地方使用的物品，或Forever新任務的物品。"
+L.QUESTITEMBUTTON_DISMISS = "右鍵點擊隱藏"
+L.QUESTITEMBUTTON_DISMISS_DESC = "右鍵點擊按鈕可暫時隱藏其物品，而不是使用它。按鍵也會略過該物品。"
+L.QUESTITEMBUTTON_DISMISS_FOR = "隱藏時長"
+L.QUESTITEMBUTTON_DISMISS_FOR_DESC = "右鍵點擊按鈕後隱藏其物品多長時間。"
+L.QUESTITEMBUTTON_DISMISS_RELOAD = "直到重新載入" -- Dismiss For's last step
+L.QUESTITEMBUTTON_DISMISS_HINT_RELOAD = "<右鍵點擊以隱藏此物品，直到重新載入介面>" -- on the button's tooltip
+L.QUESTITEMBUTTON_DISMISS_HINT = { -- minutes; on the button's tooltip
+    "<右鍵點擊以隱藏此物品%d分鐘>",
+}
 L.QUESTITEMBUTTON_FOR = "任務：" -- on the button's tooltip, before the quest's name
 L.QUESTITEMBUTTON_HINT_HIDE = "<按住Shift鍵右鍵點擊以隱藏此物品>"
 -- %s: the item's link

@@ -11,8 +11,13 @@ local module = ns.modules.Bags:NewPart({
     key = "bagValue", name = L.BAGVALUE_TITLE, description = L.BAGVALUE_DESC,
 }, {
     bagValue = false,
+    bagValueSkipHidden = false, -- leave out what the player hid from Quick Post's list
 })
 module.added = "2.0.0"
+
+module:AddOptions({
+    { key = "bagValueSkipHidden", name = L.BAGVALUE_SKIP_HIDDEN, description = L.BAGVALUE_SKIP_HIDDEN_DESC },
+})
 
 function module:IsAvailable()
     local house, locations = _G.C_AuctionHouse, _G.ItemLocation
@@ -99,6 +104,11 @@ module.preview = {
     end,
 }
 
+local function bagValue()
+    local posts = module.db.bagValueSkipHidden and ns.Providers.Get("postHidden")
+    return Prices.BagValue(posts and posts.Items() or nil)
+end
+
 local footer -- in the combined bags' money row
 local expiry = Frames.Timer(module)
 
@@ -107,7 +117,7 @@ local function refresh()
     if not footer:IsVisible() then
         return
     end
-    local copper, priced, eligible, oldest = Prices.BagValue()
+    local copper, priced, eligible, oldest = bagValue()
     draw(footer, copper, priced, eligible)
     -- The price can age out while the bags stay open and nothing in them changes.
     if oldest then
@@ -130,6 +140,12 @@ Prices.OnChanged(function()
             hadPrices = Prices.Available()
             ns.RefreshSetting(module.name)
         end
+        changed()
+    end
+end)
+
+ns.Providers.OnChanged("postHidden", function()
+    if module.enabled and module.db.bagValueSkipHidden then
         changed()
     end
 end)
@@ -158,7 +174,7 @@ local function addLine(short)
     if short then
         GameTooltip:AddLine(ns.Money(GetMoney()), 1, 1, 1)
     end
-    local copper, priced, eligible = Prices.BagValue()
+    local copper, priced, eligible = bagValue()
     local value
     if not eligible then
         value = L.AUCTIONPRICES_NEEDED
@@ -189,6 +205,10 @@ function module:OnEnable()
     self:On("BAG_UPDATE_DELAYED", changed)
     self:On("ITEM_LOCK_CHANGED", changed)
     self:On("GET_ITEM_INFO_RECEIVED", changed)
+end
+
+function module:OnOptionChanged()
+    changed()
 end
 
 function module:OnDisable()

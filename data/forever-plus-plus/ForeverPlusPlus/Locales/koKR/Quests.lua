@@ -309,6 +309,16 @@ L.QUESTITEMBUTTON_NEAR_YARDS_DESC = "퀘스트가 이끄는 곳에서 얼마나 
 L.QUESTITEMBUTTON_NOWHERE = "위치를 모르는 아이템"
 L.QUESTITEMBUTTON_NOWHERE_DESC = "어디서나 쓸 수 있는 아이템이나 Forever의 새 퀘스트 아이템처럼, 위치를 모르는 "
     .. "퀘스트의 아이템도 사용합니다."
+L.QUESTITEMBUTTON_DISMISS = "오른쪽 클릭으로 숨기기"
+L.QUESTITEMBUTTON_DISMISS_DESC = "버튼을 오른쪽 클릭하면 아이템을 사용하는 대신 잠시 숨깁니다. "
+    .. "키도 그 아이템을 건너뜁니다."
+L.QUESTITEMBUTTON_DISMISS_FOR = "숨기는 시간"
+L.QUESTITEMBUTTON_DISMISS_FOR_DESC = "버튼을 오른쪽 클릭했을 때 아이템을 숨기는 시간입니다."
+L.QUESTITEMBUTTON_DISMISS_RELOAD = "UI 재시작까지" -- Dismiss For's last step
+L.QUESTITEMBUTTON_DISMISS_HINT_RELOAD = "<이 아이템을 UI 재시작까지 숨기려면 오른쪽 클릭>" -- on the button's tooltip
+L.QUESTITEMBUTTON_DISMISS_HINT = { -- minutes; on the button's tooltip
+    "<이 아이템을 %d분 동안 숨기려면 오른쪽 클릭>",
+}
 L.QUESTITEMBUTTON_FOR = "퀘스트:" -- on the button's tooltip, before the quest's name
 L.QUESTITEMBUTTON_HINT_HIDE = "<이 아이템을 숨기려면 Shift 오른쪽 클릭>"
 -- %s: the item's link

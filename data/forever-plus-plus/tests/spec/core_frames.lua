@@ -17,6 +17,15 @@ eq(Frames.WindowSize(100, 640, 480, 1200), 480, "window: not below the least")
 eq(Frames.WindowSize(5000, 640, 480, 1200), 1200, "window: nor above the most")
 eq(Frames.WindowSize(5000, 640), 5000, "window: no bounds, no clamp")
 
+-- A window's X hides it by itself, never through HideUIPanel, which refuses addons in combat.
+local click, hidden
+local shown = { Hide = function() hidden = true end }
+Frames.CloseOnClick(shown) -- a template with no X is left be
+shown.CloseButton = { SetScript = function(_, script, fn) click = script == "OnClick" and fn end }
+Frames.CloseOnClick(shown)
+click()
+eq(hidden, true, "window: its X hides it")
+
 -- An option list opens its groups out in place, nested ones too.
 local function keys(list)
     local out = {}

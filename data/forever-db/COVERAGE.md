@@ -1,4 +1,4 @@
-# What ForeverDB still lacks (ForeverDB 2026-12-28)
+# What ForeverDB still lacks (ForeverDB 2026-12-29)
 
 Quests, quest givers / enders, vendors and trainers the database has no giver, ender, spot, details or name for yet. ForeverDB_Collector fills these in as players meet them (the gaps are also in the database itself: `gaps`). Letters: g no giver, e no ender, s giver without a spot, t ender without a spot, x no quest details, n no title / name.
 
@@ -11,7 +11,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-1329 spots checked against the known spawns: 12 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
+1376 spots checked against the known spawns: 13 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | c10881 | Bluff Runner Windstrider | 1 | -1289.8 | 101.9 | 57 | 1 |
 | o2043 | Khadgar's Whisker | 0 | -1850.0 | -3047.2 | 54 | 1 |
 | c10665 | Junior Apothecary Holland | 0 | 2397.8 | 397.1 | 52 | 1 |
+| c8361 | Chepi | 1 | -1218.6 | 92.8 | 46 | 1 |
 
 ## Wanted: items nobody has shown us yet
 

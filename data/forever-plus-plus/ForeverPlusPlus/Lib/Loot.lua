@@ -2,15 +2,36 @@
 -- CHAT_MSG_MONEY read back into what was got, by whom, and how many, and those of
 -- CHAT_MSG_COMBAT_FACTION_CHANGE into the reputation gained or lost. They're read with the
 -- client's own format strings (LOOT_ITEM_SELF and the rest, GlobalStrings), so this works in any
--- language the client is in and never matches English text. Pure logic: nothing here makes a
--- frame or listens to an event.
+-- language the client is in and never matches English text. A group roll's lines (who picked what,
+-- each roll, and who won) are read too, and `Loot.NewRolls` puts them together. Pure logic: nothing
+-- here makes a frame or listens to an event, and the one call to the game is `Loot.ConfirmRoll`'s:
+-- the answer to its question about a roll, shared by the two parts that give it.
 local _, ns = ...
 
 local _G, ipairs, tonumber, type = _G, ipairs, tonumber, type
 local find, gmatch, gsub, match, sub = string.find, string.gmatch, string.gsub, string.match, string.sub
+local sort = table.sort
 
 local Loot = {}
 ns.Loot = Loot
+
+local confirmedID, confirmedType, confirmedAt -- the last roll answered
+
+---Says Okay for the player to the game's question about a roll on a bind on pickup item. Two parts
+---may answer the same question (Auto Confirm Rolls, and Auto Roll for a roll it made): the second
+---within a second does nothing. The caller notes the call first (ns.Errors.Note), and closes the
+---popup after unless the game refused it, so the player can still answer.
+---@param rollID number
+---@param rollType number
+---@return boolean made whether this call made the answer
+function Loot.ConfirmRoll(rollID, rollType)
+    local now = _G.GetTime()
+    if confirmedID == rollID and confirmedType == rollType and now - confirmedAt < 1 then
+        return false
+    end
+    confirmedID, confirmedType, confirmedAt = rollID, rollType, now
+    return (_G.pcall(_G.ConfirmLootRoll, rollID, rollType))
+end
 
 -- What each event's lines are made from: a format string's name and what its arguments are, in
 -- the English string's order (a language that moves them says so with "%2$s"). A string with a
@@ -61,6 +82,47 @@ local REPUTATION_UP = {
 local REPUTATION_DOWN = {
     { "FACTION_STANDING_DECREASED", { "name", "count" } },
     { "FACTION_STANDING_DECREASED_ACCOUNT_WIDE", { "name", "count" } },
+}
+-- Group rolls, which CHAT_MSG_LOOT tells of as well: what a line says (`step`) and the choice it
+-- names, if any. A string that would also match another's lines goes after it: the player's own
+-- before anyone's, and the winner with their roll (what the game writes with showLootSpam off)
+-- before the winner alone. LOOT_ROLL_STARTED isn't here: it's only an item after "[Loot]:", so its
+-- pattern matches every other line. Read in GlobalStrings, build 1.60.1.71619.
+local SELF_ROLL, OTHER_ROLL = { "id", "roll", "link" }, { "id", "who", "roll", "link" }
+local SELF_PICK, OTHER_PICK = { "id", "link" }, { "id", "who", "link" }
+local ROLLED = { "id", "roll", "link", "who" }
+local ROLLS = {
+    { "LOOT_ROLL_YOU_WON_NO_SPAM_NEED", SELF_ROLL, "won", "need" },
+    { "LOOT_ROLL_YOU_WON_NO_SPAM_NEED_OFF_SPEC", SELF_ROLL, "won", "need" },
+    { "LOOT_ROLL_YOU_WON_NO_SPAM_GREED", SELF_ROLL, "won", "greed" },
+    { "LOOT_ROLL_YOU_WON_NO_SPAM_DE", SELF_ROLL, "won", "disenchant" },
+    { "LOOT_ROLL_YOU_WON_NO_SPAM_TRANSMOG", SELF_ROLL, "won", "transmog" },
+    { "LOOT_ROLL_WON_NO_SPAM_NEED", OTHER_ROLL, "won", "need" },
+    { "LOOT_ROLL_WON_NO_SPAM_NEED_OFF_SPEC", OTHER_ROLL, "won", "need" },
+    { "LOOT_ROLL_WON_NO_SPAM_GREED", OTHER_ROLL, "won", "greed" },
+    { "LOOT_ROLL_WON_NO_SPAM_DE", OTHER_ROLL, "won", "disenchant" },
+    { "LOOT_ROLL_WON_NO_SPAM_TRANSMOGRIFICATION", OTHER_ROLL, "won", "transmog" },
+    { "LOOT_ROLL_ROLLED_NEED_ROLE_BONUS", { "roll", "link", "who" }, "rolled", "need" },
+    { "LOOT_ROLL_ROLLED_NEED", ROLLED, "rolled", "need" },
+    { "LOOT_ROLL_ROLLED_GREED", ROLLED, "rolled", "greed" },
+    { "LOOT_ROLL_ROLLED_TRANSMOG", ROLLED, "rolled", "transmog" },
+    { "LOOT_ROLL_ROLLED_DE", { "roll", "link", "who" }, "rolled", "disenchant" },
+    { "LOOT_ROLL_LOST_ROLL", { "id", "type", "roll", "link" }, "lost" },
+    { "LOOT_ROLL_YOU_WON", SELF_PICK, "won" },
+    { "LOOT_ROLL_ALL_PASSED", SELF_PICK, "allPassed" },
+    { "LOOT_ROLL_NEED_SELF", SELF_PICK, "picked", "need" },
+    { "LOOT_ROLL_NEED_SELF_OFF_SPEC", SELF_PICK, "picked", "need" },
+    { "LOOT_ROLL_GREED_SELF", SELF_PICK, "picked", "greed" },
+    { "LOOT_ROLL_DISENCHANT_SELF", SELF_PICK, "picked", "disenchant" },
+    { "LOOT_ROLL_PASSED_SELF_AUTO", SELF_PICK, "picked", "pass" },
+    { "LOOT_ROLL_PASSED_SELF", SELF_PICK, "picked", "pass" },
+    { "LOOT_ROLL_NEED", OTHER_PICK, "picked", "need" },
+    { "LOOT_ROLL_GREED", OTHER_PICK, "picked", "greed" },
+    { "LOOT_ROLL_DISENCHANT", { "who", "link" }, "picked", "disenchant" },
+    { "LOOT_ROLL_PASSED_AUTO", { "who", "link" }, "picked", "pass" },
+    { "LOOT_ROLL_PASSED_AUTO_FEMALE", { "who", "link" }, "picked", "pass" },
+    { "LOOT_ROLL_PASSED", OTHER_PICK, "picked", "pass" },
+    { "LOOT_ROLL_WON", OTHER_PICK, "won" },
 }
 -- A coin's name in money text ("12 Silver"), and the copper it's worth.
 local COINS = { { "GOLD_AMOUNT", 10000 }, { "SILVER_AMOUNT", 100 }, { "COPPER_AMOUNT", 1 } }
@@ -140,7 +202,8 @@ local function compile(formatString)
     return entry
 end
 
--- What `text` says by the first of `list`'s strings it was made from: its arguments by name, or nil.
+-- What `text` says by the first of `list`'s strings it was made from: its arguments by name, and
+-- that string's entry in `list`. Nil when it's none of them.
 local function read(list, text)
     for _, item in ipairs(list) do
         local formatString = _G[item[1]]
@@ -156,11 +219,32 @@ local function read(list, text)
                             result[name] = found[i]
                         end
                     end
-                    return result
+                    return result, item
                 end
             end
         end
     end
+end
+
+local ITEM_LINK = "|Hitem:"
+
+-- What a line about a group roll says, or nil.
+local function readRoll(text)
+    local result, item = read(ROLLS, text)
+    if not result then
+        return nil
+    end
+    local who, link = result.who, result.link
+    -- ruRU's strings name the item before the player without numbering them, so which is which is
+    -- told by the item's link.
+    if who and find(who, ITEM_LINK, 1, true) then
+        who, link = link, who
+    end
+    if not find(link, ITEM_LINK, 1, true) then
+        return nil
+    end
+    return { kind = "roll", step = item[3], choice = item[4], who = who, link = link,
+        roll = tonumber(result.roll) }
 end
 
 ---How much copper money text such as "1 Gold, 23 Silver, 4 Copper" is, in the client's words for
@@ -200,7 +284,10 @@ end
 ---CHAT_MSG_CURRENCY: `{ kind = "currency", link, count }`. For CHAT_MSG_MONEY, the player's own
 ---only: `{ kind = "money", money (the text), copper (nil when its coins can't be read) }`. For
 ---CHAT_MSG_COMBAT_FACTION_CHANGE: `{ kind = "reputation", name (the faction), count }`, `count`
----below zero for reputation lost.
+---below zero for reputation lost. A CHAT_MSG_LOOT line about a group roll is `{ kind = "roll",
+---step, choice, who, link, roll }`: `step` is "picked", "rolled", "lost" (your own losing roll),
+---"won", or "allPassed"; `choice` "need", "greed", "transmog", "disenchant", or "pass", when the
+---line names it; and `who` nil for the player where the game writes "You".
 ---@param event string
 ---@param text any the event's first argument, which may be secret
 ---@return table?
@@ -230,6 +317,9 @@ function Loot.Parse(event, text)
     elseif event == "CHAT_MSG_LOOT" then
         kind = "item"
         result = read(SELF_ITEMS, text) or read(GROUP_ITEMS, text)
+        if not result then
+            return readRoll(text)
+        end
     elseif event == "CHAT_MSG_CURRENCY" then
         kind = "currency"
         result = read(CURRENCY, text)
@@ -266,4 +356,95 @@ function Loot.ParseCached(event, text)
         lastEvent, lastText, lastResult = event, text, Loot.Parse(event, text)
     end
     return lastResult
+end
+
+-- Group rolls ------------------------------------------------------------------------------------
+
+local ROLL_AGE = 600 -- seconds: a roll with no end heard by then is forgotten
+-- The order a finished roll lists its players in: by choice, then the highest roll.
+local RANK = { need = 1, transmog = 2, greed = 3, disenchant = 3, pass = 4 }
+
+---@class LootRoller
+---@field who string
+---@field choice string? "need", "greed", "transmog", "disenchant", or "pass"
+---@field roll number? nil for someone who didn't roll
+---@field won boolean?
+
+---@class LootRollResult
+---@field link string
+---@field who string? the winner, nil for the player or when everyone passed
+---@field choice string? the winner's
+---@field roll number? the winner's
+---@field allPassed boolean
+---@field players LootRoller[] the winner first
+
+---Puts a group roll's chat lines together. `rolls:Add(entry, now, me)` takes each "roll" entry
+---Loot.Parse gives, with GetTime() and the player's own name, and returns the whole roll
+---(LootRollResult) on the line that ends it, else nil. A roll is known by its item's link, so two
+---of one item rolled on at once can mix up who passed; each one's rolls and winner come together,
+---so those stay right. `rolls:Clear()` forgets the ones not finished.
+---@return table
+function Loot.NewRolls()
+    local open = {} -- item link -> { at, players }
+    local rolls = {}
+
+    local function playerOf(players, who)
+        for _, player in ipairs(players) do
+            if player.who == who then
+                return player
+            end
+        end
+        local player = { who = who }
+        players[#players + 1] = player
+        return player
+    end
+
+    function rolls:Add(entry, now, me)
+        local drop = open[entry.link]
+        if not drop or now - drop.at > ROLL_AGE then
+            drop = { players = {} }
+            open[entry.link] = drop
+        end
+        drop.at = now
+        local players = drop.players
+        local who = entry.who or me
+        local player = entry.step ~= "allPassed" and who and playerOf(players, who) or nil
+        if player then
+            player.choice = entry.choice or player.choice
+            player.roll = entry.roll or player.roll
+        end
+        if entry.step ~= "won" and entry.step ~= "allPassed" then
+            return nil
+        end
+        open[entry.link] = nil
+        for i, other in ipairs(players) do
+            other.won = other == player or nil
+            other.at = i
+        end
+        sort(players, function(a, b)
+            if a.won ~= b.won then
+                return a.won == true
+            end
+            local rankA, rankB = RANK[a.choice] or 5, RANK[b.choice] or 5
+            if rankA ~= rankB then
+                return rankA < rankB
+            end
+            local rollA, rollB = a.roll or 0, b.roll or 0
+            if rollA ~= rollB then
+                return rollA > rollB
+            end
+            return a.at < b.at
+        end)
+        for _, other in ipairs(players) do
+            other.at = nil
+        end
+        return { link = entry.link, who = entry.who, choice = player and player.choice,
+            roll = player and player.roll, allPassed = entry.step == "allPassed", players = players }
+    end
+
+    function rolls:Clear()
+        open = {}
+    end
+
+    return rolls
 end

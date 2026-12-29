@@ -4,6 +4,11 @@
 -- and who, on each button's tooltip. Its place, scale, Grow, and text look are `rolls...` keys,
 -- since Loot Log has a frame too.
 --
+-- Roll List puts a box over or under each roll that says who picked what as they pick, then who won and
+-- everyone's numbers (RollList.lua draws it), from the loot history. Blizzard takes a roll's frame
+-- away once the player has picked, so the box stays by itself, after the rolls still waiting for
+-- the player, until a few seconds past the roll's end.
+--
 -- Blizzard stacks the roll frames (GroupLootFrame1 to 4) up from GroupLootContainer's bottom, 100
 -- apart (GroupLootContainer_Update, Blizzard_UIPanels_Game/Mainline/GroupLootFrame.lua, `forever`
 -- branch). Right after it does, each roll frame is anchored to our own Edit Mode frame instead.
@@ -13,13 +18,15 @@
 -- Blizzard's roll template drops a frame without a real roll from the container when it shows.
 local _, ns = ...
 
-local ipairs, pairs, format, floor, type, setmetatable, pcall =
-    ipairs, pairs, string.format, math.floor, type, setmetatable, pcall
+local ipairs, pairs, format, floor, max, type, setmetatable, pcall =
+    ipairs, pairs, string.format, math.floor, math.max, type, setmetatable, pcall
+local tremove, GetTime = table.remove, GetTime
 local CreateFrame, UIParent = CreateFrame, UIParent
 
 local L = ns.L
 local readable = ns.IsReadable
 local EditMode, ItemButtons = ns.EditMode, ns.ItemButtons
+local list = ns.modules.Loot.internal.rollList
 
 local module = ns.modules.Loot:NewPart({
     key = "lootRolls", name = L.LOOTROLLS_TITLE, description = L.LOOTROLLS_DESC,
@@ -29,12 +36,16 @@ local module = ns.modules.Loot:NewPart({
     rollsX = 0, -- the first roll's offset from the center of the screen (Edit Mode)
     rollsY = -170,
     rollsScale = 100, -- percent
-    rollsGrow = "up", -- a key of STEPS: which way more rolls stack
+    rollsGrow = "up", -- "up", "down", "left", or "right": which way more rolls stack
     spacing = 4, -- pixels between rolls
     preview = 1, -- example rolls shown in Edit Mode
     timer = true,
     counts = true,
     names = true,
+    rollList = false, -- a box at each roll: who picked what, then who won
+    rollListSide = "grow", -- the box over the roll ("top"), under it ("bottom"), or as Grow goes
+    rollListPlayers = 5, -- players in the box until its button shows the rest; a whole raid is all
+    rollListColumn = 20, -- and in each column, so a raid of 40 is two and fits the screen
     rollsOutline = "global", -- the seconds and counts: ns.Fonts.GLOBAL, Text Style's, else their own
     rollsSmooth = "global", -- Slug text on top of the outline: ns.Fonts.GLOBAL, "on", or "off"
 })
@@ -47,6 +58,24 @@ module:AddOptions(ns.Options({
     { key = "timer", name = L.LOOTROLLS_TIMER, description = L.LOOTROLLS_TIMER_DESC },
     { key = "counts", name = L.LOOTROLLS_COUNTS, description = L.LOOTROLLS_COUNTS_DESC },
     { key = "names", name = L.LOOTROLLS_NAMES, description = L.LOOTROLLS_NAMES_DESC, added = "1.10.0" },
+    { key = "rollList", name = L.LOOTROLLS_LIST, description = L.LOOTROLLS_LIST_DESC, added = "2.0.0" },
+    {
+        key = "rollListSide", name = L.LOOTROLLS_LIST_SIDE, description = L.LOOTROLLS_LIST_SIDE_DESC,
+        requires = "rollList", added = "2.0.0",
+        choices = { { "grow", L.LOOTROLLS_LIST_SIDE_GROW }, { "top", L.POSITION_TOP },
+            { "bottom", L.POSITION_BOTTOM } },
+    },
+    {
+        key = "rollListPlayers", name = L.LOOTROLLS_LIST_PLAYERS, description = L.LOOTROLLS_LIST_PLAYERS_DESC,
+        requires = "rollList", added = "2.0.0", min = 3, max = list.RAID, step = 1,
+        format = function(value)
+            return value >= list.RAID and L.LOOTROLLS_LIST_PLAYERS_ALL or format("%d", value)
+        end,
+    },
+    {
+        key = "rollListColumn", name = L.LOOTROLLS_LIST_COLUMN, description = L.LOOTROLLS_LIST_COLUMN_DESC,
+        requires = "rollList", added = "2.0.0", min = 10, max = list.RAID, step = 5, format = "%d",
+    },
     ns.EditMode.ScaleOption("rollsScale", { section = L.EDITMODE_SECTION }),
     ns.Fonts.TextOptions("rolls", { section = L.EDITMODE_SECTION, added = "2.0.0" }),
     {
@@ -71,8 +100,7 @@ module:AddOptions(ns.Options({
 
 local ROLLS = _G.NUM_GROUP_LOOT_FRAMES or 4
 local ROLL_WIDTH, ROLL_HEIGHT = 277, 67 -- GroupLootFrameBaseTemplate's size
--- Which way each next roll goes from the one before.
-local STEPS = { up = { 0, 1 }, down = { 0, -1 }, left = { -1, 0 }, right = { 1, 0 } }
+local LIST_GAP = 1 -- between a roll and its box
 
 local weak = { __mode = "k" }
 local anchor -- our Edit Mode frame: where the first roll sits, one roll's size
@@ -84,32 +112,129 @@ end
 
 local gamepad = ns.Gamepad.On
 
--- Places a roll (or an example of one) `k` rolls on from the first, at our scale.
-local function put(frame, k)
+-- Our text on a roll (its seconds, counts, and box) in the module's Outline and Smooth Text.
+local function style(text)
+    ns.Fonts.Apply(text, nil, nil, module.db.rollsOutline, module.db.rollsSmooth)
+end
+
+-- Places a roll (or an example of one) at our scale, its middle at (x, y) from our frame's.
+local function put(frame, x, y)
     if ownScale[frame] == nil then
         ownScale[frame] = frame:GetScale()
     end
     frame:SetScale(module.db.rollsScale / 100)
-    local step = STEPS[module.db.rollsGrow] or STEPS.up
-    local gap = module.db.spacing
     frame:ClearAllPoints()
-    frame:SetPoint("CENTER", anchor, "CENTER", step[1] * k * (ROLL_WIDTH + gap), step[2] * k * (ROLL_HEIGHT + gap))
+    frame:SetPoint("CENTER", anchor, "CENTER", x, y)
 end
 
--- After Blizzard stacks the rolls: each one against our frame, in Blizzard's order, with no gaps
--- left by a roll that ended.
+-- Whether a roll's box is over it: List Position, which by default is the way the rolls grow.
+local function listOnTop()
+    local side = module.db.rollListSide
+    return side == "top" or (side ~= "bottom" and module.db.rollsGrow == "up")
+end
+
+-- Draws a card's box as the options say, and returns its height.
+local function fillBox(card, compact, alone)
+    return list.FillBox(card.box, card.view, card.title, compact, alone, module.db.rollListPlayers,
+        module.db.rollListColumn)
+end
+
+-- Places rolls in order, each { frame, card }: a roll with its box over or under it, or either
+-- alone. With more than one up, each box is only its top line. The first roll sits on our frame,
+-- and a box whose roll has gone stays on its side of where the roll was.
+local function arrange(rolls)
+    local heights, top = {}, listOnTop()
+    for i, roll in ipairs(rolls) do
+        local card, box = roll.card, 0
+        if card then
+            box = fillBox(card, #rolls > 1, not roll.frame) + LIST_GAP
+        end
+        heights[i] = list.Heights(roll.frame and ROLL_HEIGHT or nil, box, top)
+    end
+    -- The line between a roll and its box: the roll's top edge or its bottom one.
+    local edge = top and ROLL_HEIGHT / 2 or -ROLL_HEIGHT / 2
+    for i, place in ipairs(list.Stack(heights, module.db.rollsGrow, module.db.spacing, ROLL_WIDTH)) do
+        local roll, x, y = rolls[i], place[1], place[2] + edge
+        if roll.frame then
+            put(roll.frame, x, y - edge)
+        end
+        if roll.card then
+            roll.card.box:ClearAllPoints()
+            roll.card.box:SetPoint(top and "BOTTOM" or "TOP", anchor, "CENTER", x,
+                top and y + LIST_GAP or y - LIST_GAP)
+            -- A raid's drops can stack past the screen's edge: a box with no roll left to click goes.
+            local box = roll.card.box
+            local scale, screen = box:GetEffectiveScale(), UIParent:GetEffectiveScale()
+            local high, low = box:GetTop(), box:GetBottom()
+            if not roll.frame and i > 1 and high and low
+                and (high * scale > UIParent:GetTop() * screen or low * scale < 0) then
+                box:Hide()
+            end
+        end
+    end
+end
+
+-- The rolls up now, in the order they're placed: Blizzard's roll frames first, each { frame,
+-- rollID, key (which item it is), card }, then boxes whose roll frame has gone. A card is a Roll
+-- List box and what it shows: { id, box, view, title, at }, `at` when it last changed.
+local slots = {}
+
+local editing = false -- Edit Mode is open
+local showPreview -- its example rolls, further down
+
+-- After Blizzard stacks the rolls, or a box changed: each roll against our frame, in the order they
+-- came, with no gaps left by one that ended.
 local function placeRolls()
-    local container = GroupLootContainer
-    if not (module.enabled and anchor and container and container.rollFrames) or gamepad() then
+    if not (module.enabled and anchor) then
         return
     end
-    local k = 0
-    for i = 1, container.maxIndex or 0 do
-        local frame = container.rollFrames[i]
-        if frame then
-            put(frame, k)
-            k = k + 1
+    local container = GroupLootContainer
+    local up, taken = {}, {}
+    if container and container.rollFrames and not gamepad() then
+        for i = 1, container.maxIndex or 0 do
+            local frame = container.rollFrames[i]
+            if frame then
+                up[#up + 1] = frame
+                up[frame] = true
+            end
         end
+    end
+    local framed, alone = {}, {}
+    for _, slot in ipairs(slots) do
+        if slot.frame and up[slot.frame] and slot.frame.rollID == slot.rollID then
+            taken[slot.frame] = true
+            framed[#framed + 1] = slot
+        elseif slot.card then
+            slot.gone = slot.gone or slot.frame ~= nil
+            slot.frame = nil
+            alone[#alone + 1] = slot
+        end
+    end
+    for _, frame in ipairs(up) do
+        if not taken[frame] then
+            local rollID = frame.rollID
+            local link = rollID and GetLootRollItemLink and GetLootRollItemLink(rollID)
+            local key = ns.IsText(link, true) and ns.Equipment.ItemKey(link) or nil
+            local slot
+            -- The history can tell of a roll before its frame shows: the frame joins its box.
+            for i, other in ipairs(alone) do
+                if key and other.key == key and not other.gone and not other.card.view.over then
+                    slot = tremove(alone, i)
+                    break
+                end
+            end
+            slot = slot or { key = key }
+            slot.frame, slot.rollID = frame, rollID
+            framed[#framed + 1] = slot
+        end
+    end
+    for _, slot in ipairs(alone) do
+        framed[#framed + 1] = slot
+    end
+    slots = framed
+    arrange(slots)
+    if editing then
+        showPreview() -- the examples make way for a real roll, and come back after it
     end
 end
 
@@ -136,11 +261,6 @@ end
 -- Time left ------------------------------------------------------------------------------------------
 
 local timers = setmetatable({}, weak) -- a timer bar -> our seconds beside it
-
--- Our text on a roll (its seconds and counts) in the module's Outline and Smooth Text.
-local function style(text)
-    ns.Fonts.Apply(text, nil, nil, module.db.rollsOutline, module.db.rollsSmooth)
-end
 
 -- True while the module's page draws its sample roll, which shows the seconds and counts as the
 -- options say whether the module is on or off.
@@ -197,7 +317,7 @@ end
 
 -- Whether anything on the rolls reads the loot history.
 local function wantsHistory(db)
-    return db.counts or db.names
+    return db.counts or db.names or db.rollList
 end
 
 -- Each count at its button's corner: a cosmetic roll shows Transmog where Greed is, and its count
@@ -422,10 +542,137 @@ local function countDrop(drop)
     end
 end
 
--- Someone picked: the loot history's drop again, for the counts and the names alike.
+-- Roll List ----------------------------------------------------------------------------------------
+
+local KEEP = 10 -- seconds a box stays once its roll is over
+local STALE = 120 -- and one whose end was never heard, since it last changed
+local MAX_CARDS = 8
+
+local boxes, spare = {}, {} -- every box made for real rolls, and those not in use
+local expiry = ns.Frames.Timer(module)
+
+local function release(card)
+    card.box:Hide()
+    card.box.all = nil
+    spare[#spare + 1] = card.box
+end
+
+-- Takes away the boxes `gone(card)` is true for, or all of them without it.
+local function dropCards(gone)
+    for _, slot in ipairs(slots) do
+        if slot.card and (not gone or gone(slot.card)) then
+            release(slot.card)
+            slot.card = nil
+        end
+    end
+end
+
+local function endOf(card)
+    return card.at + (card.view.over and KEEP or STALE)
+end
+
+local function watchExpiry()
+    local first
+    for _, slot in ipairs(slots) do
+        local at = slot.card and endOf(slot.card)
+        if at and (not first or at < first) then
+            first = at
+        end
+    end
+    if not first then
+        expiry:Cancel()
+        return
+    end
+    expiry:Start(max(first - GetTime(), 0.1), function()
+        local now = GetTime()
+        dropCards(function(card)
+            if endOf(card) > now then
+                return false
+            elseif card.box:IsMouseOver() then
+                card.at = card.at + 2 -- being read
+                return false
+            end
+            return true
+        end)
+        placeRolls()
+        watchExpiry()
+    end)
+end
+
+-- The slot a drop's new box goes in: its roll frame's, or one of its own, unless too many are up.
+local function slotFor(link)
+    local key = ns.IsText(link, true) and ns.Equipment.ItemKey(link) or nil
+    local cards = 0
+    for _, slot in ipairs(slots) do
+        if slot.card then
+            cards = cards + 1
+        elseif key and slot.key == key then
+            return slot
+        end
+    end
+    if cards < MAX_CARDS then
+        local slot = { key = key }
+        slots[#slots + 1] = slot
+        return slot
+    end
+end
+
+-- A drop as the loot history has it now, in its box. A drop first heard of when it's over gets none.
+local function listDrop(encounterID, drop)
+    if not (module.db.rollList and drop and ns.IsNumber(encounterID) and ns.IsNumber(drop.lootListKey)) then
+        return
+    end
+    local view = list.View(drop)
+    if not view then
+        return
+    end
+    local id = format("%d:%d", encounterID, drop.lootListKey)
+    local card
+    for _, slot in ipairs(slots) do
+        if slot.card and slot.card.id == id then
+            card = slot.card
+        end
+    end
+    if not card then
+        local slot = not view.over and slotFor(drop.itemHyperlink)
+        if not slot then
+            return
+        end
+        local box = tremove(spare)
+        if not box then
+            box = list.NewBox(anchor, style, placeRolls)
+            -- Behind the Settings windows. Blizzard's rolls are over them (DIALOG), as our frame is
+            -- for their sake, but a list has nothing that must be clicked in time.
+            box:SetFrameStrata("MEDIUM")
+            boxes[#boxes + 1] = box
+        end
+        card = { id = id, box = box }
+        slot.card = card
+    end
+    if not (card.view and card.view.over) then
+        card.at = GetTime()
+    end
+    card.view, card.title = view, drop.itemHyperlink
+    placeRolls()
+    watchExpiry()
+end
+
+-- The game forgot its history (a new instance, another group): no end will be heard of a roll in it.
+local function onHistoryCleared()
+    dropCards(function(card)
+        return not card.view.over
+    end)
+    placeRolls()
+    watchExpiry()
+end
+module:OnWhile("rollList", { LOOT_HISTORY_CLEAR_HISTORY = onHistoryCleared })
+
+-- Someone picked: the loot history's drop again, for the counts, the names, and the list alike.
 local function onDrop(_, encounterID, lootListKey)
     if C_LootHistory and C_LootHistory.GetSortedInfoForDrop then
-        countDrop(C_LootHistory.GetSortedInfoForDrop(encounterID, lootListKey))
+        local drop = C_LootHistory.GetSortedInfoForDrop(encounterID, lootListKey)
+        countDrop(drop)
+        listDrop(encounterID, drop)
     end
 end
 module:OnWhile(wantsHistory, { LOOT_HISTORY_UPDATE_DROP = onDrop })
@@ -441,6 +688,7 @@ local function countFromHistory(frame)
         for _, drop in ipairs(C_LootHistory.GetSortedDropsForEncounter(encounter.encounterID) or {}) do
             if not finished(drop) and rollFor(drop.itemHyperlink) == frame then
                 setPicks(frame, sortRolls(drop))
+                listDrop(encounter.encounterID, drop)
                 return
             end
         end
@@ -480,6 +728,7 @@ local EXAMPLES = {
 }
 local LOOT_TOAST = "Interface\\LootFrame\\LootToast"
 local examples = {} -- our example roll frames, made when first shown
+local exampleCards = {} -- and each one's Roll List box, on it
 
 local function qualityBorder(quality)
     if ColorManager and ColorManager.GetAtlasDataForLootBorderItemQuality then
@@ -578,25 +827,85 @@ local function fillExample(frame, example)
     ItemButtons.MarkExampleRoll(frame.Icon, link)
 end
 
--- The roll on the module's page: one example, with the seconds and counts the options show, at
--- the frame's scale. Where the rolls go and how they stack is Edit Mode's to show.
+-- Made-up rolls for an example's box, from the sample party, as the loot history gives them: the
+-- counts on the example's buttons, with the player still choosing, or once it's over.
+local function exampleDrop(over)
+    local rolls = {}
+    for i, pick in ipairs({ { 0, 87 }, { 0, 34 }, { 3 }, { 5 } }) do
+        local speaker = ns.Previews.SPEAKERS[i]
+        rolls[i] = { playerName = speaker.name, playerClass = speaker.class, state = pick[1],
+            roll = over and pick[2] or nil, isWinner = over and i == 1 }
+    end
+    local _, class = UnitClass("player")
+    rolls[#rolls + 1] = { playerName = UnitName("player"), playerClass = class, state = over and 5 or 4 }
+    return { rollInfos = rolls, winner = over and rolls[1] or nil }
+end
+
+-- Fills an example's card: its box, made on `parent` the first time, and what it shows.
+local function exampleCard(card, parent, example, over)
+    card = card or { box = list.NewBox(parent, style) }
+    card.view = list.View(exampleDrop(over))
+    local name = C_Item and C_Item.GetItemNameByID and C_Item.GetItemNameByID(example.id)
+    card.title = ns.IsText(name, true) and ns.Colors.Text(ns.Colors.Quality(example.quality), name) or ""
+    return card
+end
+
+-- The roll on the module's page: one example, with the seconds, counts, and Roll List the options
+-- show, at the frame's scale, and with Roll List a second roll's box as it is once that's over.
+-- Where the rolls go and how they stack is Edit Mode's to show.
+local PAGE_GAP = 10
+
 module.preview = {
     stage = "frame",
     side = true, -- a tall stack of rolls: beside the options where the page has the room
-    build = newExample,
+    build = function(parent)
+        local sample = CreateFrame("Frame", nil, parent)
+        sample.roll = newExample(sample)
+        return sample
+    end,
     paint = function(stage)
-        stage.sample:SetScale(module.db.rollsScale / 100)
+        local sample = stage.sample
+        sample:SetScale(module.db.rollsScale / 100)
+        sample.roll:SetFrameStrata(sample:GetFrameStrata())
+        sample.roll:Show()
         sampling = true
-        fillExample(stage.sample, EXAMPLES[1])
+        fillExample(sample.roll, EXAMPLES[1])
         sampling = false
+        -- From the roll on, the way its box is: down from the sample's top, or up from its bottom.
+        local top = listOnTop()
+        local side, way = top and "BOTTOM" or "TOP", top and 1 or -1
+        sample.roll:ClearAllPoints()
+        sample.roll:SetPoint(side)
+        local height = ROLL_HEIGHT
+        if module.db.rollList then
+            sample.live = exampleCard(sample.live, sample, EXAMPLES[1], false)
+            sample.done = exampleCard(sample.done, sample, EXAMPLES[2], true)
+            for _, card in ipairs({ sample.live, sample.done }) do
+                local alone = card == sample.done
+                -- The item's name is over a box whichever way they go.
+                local title = alone and list.TITLE or 0
+                height = height + (alone and PAGE_GAP or LIST_GAP) + (top and 0 or title)
+                card.box:ClearAllPoints()
+                card.box:SetPoint(side, sample, side, 0, way * height)
+                height = height + fillBox(card, false, alone)
+                    + (top and title or 0)
+                for _, text in ipairs(card.box.texts) do
+                    style(text)
+                end
+            end
+        elseif sample.live then
+            sample.live.box:Hide()
+            sample.done.box:Hide()
+        end
+        sample:SetSize(ROLL_WIDTH, height)
     end,
 }
 
-local editing = false -- Edit Mode is open
-
--- The example rolls while Edit Mode is open: as many as Preview Rolls says, where rolls will go.
-local function showPreview()
-    local count = (module.enabled and editing) and module.db.preview or 0
+-- The example rolls while Edit Mode is open: as many as Preview Rolls says, where rolls will go. None
+-- while a real roll or its box is up, which is in that same place.
+function showPreview()
+    local count = (module.enabled and editing and #slots == 0) and module.db.preview or 0
+    local rolls = {}
     for k = 1, #EXAMPLES do
         local frame = examples[k]
         if k <= count then
@@ -605,11 +914,19 @@ local function showPreview()
                 examples[k] = frame
             end
             fillExample(frame, EXAMPLES[k])
-            put(frame, k - 1)
             frame:Show()
+            if module.db.rollList then
+                exampleCards[k] = exampleCard(exampleCards[k], frame, EXAMPLES[k], false)
+            elseif exampleCards[k] then
+                exampleCards[k].box:Hide()
+            end
+            rolls[k] = { frame = frame, card = module.db.rollList and exampleCards[k] or nil }
         elseif frame then
             frame:Hide()
         end
+    end
+    if #rolls > 0 then
+        arrange(rolls)
     end
 end
 
@@ -652,6 +969,16 @@ local function restyle()
             style(text)
         end
     end
+    for _, box in ipairs(boxes) do
+        for _, text in ipairs(box.texts) do
+            style(text)
+        end
+    end
+    for _, card in pairs(exampleCards) do
+        for _, text in ipairs(card.box.texts) do
+            style(text)
+        end
+    end
 end
 ns.Fonts.Follow(module, restyle)
 
@@ -684,6 +1011,8 @@ function module:OnDisable()
         anchor:Hide()
     end
     showPreview()
+    dropCards()
+    slots = {}
     giveBack()
     refreshRolls()
     for _, texts in pairs(tallies) do
@@ -697,6 +1026,9 @@ function module:OnOptionChanged(key)
     if key == "rollsOutline" or key == "rollsSmooth" then
         restyle()
         return
+    end
+    if key == "rollList" and not module.db.rollList then
+        dropCards()
     end
     apply()
     refreshRolls()

@@ -196,7 +196,7 @@ Rules the Lib files carry, for code anywhere:
 | `Reagents.lua` | `Reagents` | The class reagents this character uses, how many are held, and how many to buy. |
 | `Disenchant.lua` | `Disenchant` | Which items disenchant, into what, and their value. |
 | `NewItems.lua` | `NewItems` | Which items Classic never had. |
-| `Loot.lua` | `Loot` | Chat's loot, money, and reputation lines read back into what they say. |
+| `Loot.lua` | `Loot` | Chat's loot, money, and reputation lines read back into what they say, and the answer to the game's question about a bind on pickup roll. |
 | `Consumables.lua` | `Consumables` | Potions, food and drink, bandages, Well Fed food, elixirs, and stones: what each gives and the best to use. |
 | `AuctionSearch.lua` | `AuctionSearch` | Searches of the auction house for one item, queued across modules. |
 
@@ -237,7 +237,7 @@ Rules the Lib files carry, for code anywhere:
 | `Quests.lua` | `Quests` | Quest windows, quest levels and tags, quest text, and quest log headers. |
 | `QuestieDB.lua` | `QuestieDB` | The QuestieDB addon: item sources, quest spots, and quest XP. |
 
-**Generated**, in `Lib/Generated/` (never edit by hand): `InstanceLevels.lua`, `DisenchantBrackets.lua`, `NoDisenchant.lua`, `LockboxSkills.lua`, `ComprehendScrolls.lua`, `DamageEstimates.lua`, `WeaponBuffs.lua`, `Restores.lua`, `WellFed.lua`, `BuffItems.lua`, `TaxiRoutes.lua`, `NewItems.lua`, `ExplorableMaps.lua`, `ZoneCrossings.lua`, `ClassSpells.lua`, `RecipeKinds.lua`.
+**Generated**, in `Lib/Generated/` (never edit by hand): `InstanceLevels.lua`, `DisenchantBrackets.lua`, `NoDisenchant.lua`, `LockboxSkills.lua`, `ComprehendScrolls.lua`, `DamageEstimates.lua`, `WeaponBuffs.lua`, `Restores.lua`, `WellFed.lua`, `BuffItems.lua`, `TaxiRoutes.lua`, `NewItems.lua`, `ExplorableMaps.lua`, `ZoneCrossings.lua`, `ClassSpells.lua`, `RecipeKinds.lua`, `ClassGear.lua`.
 
 ### Modules
 
@@ -265,7 +265,7 @@ Rules the Lib files carry, for code anywhere:
 
 ### Generated data
 
-`lua5.1 tools/datagen/generate.lua [build]` downloads the tables a `wowf` build needs from wago.tools and writes every generated file: Unexplored Areas' and Professions' `Data.lua`, the fourteen files in `Lib/Generated/` made from tables (with `--terrain`, also `ZoneCrossings.lua`, worked out from the continents' map files), `tests/data/GameText.lua` (the client's own text in each language we ship, for the locales spec), `Locales/Game.lua` (the keys read from the game at run time), and `Reference.txt` (what the tables say about data kept by hand, so a new build's diff shows what to check). [docs/architecture.md](docs/architecture.md#generated-data-toolsdatagen) has what each comes from, `summary.lua` and `survey.lua`, and the `table-data.yml` workflow that regenerates for a new build and opens a pull request.
+`lua5.1 tools/datagen/generate.lua [build]` downloads the tables a `wowf` build needs from wago.tools and writes every generated file: Unexplored Areas' and Professions' `Data.lua`, the fifteen files in `Lib/Generated/` made from tables (with `--terrain`, also `ZoneCrossings.lua`, worked out from the continents' map files), `tests/data/GameText.lua` (the client's own text in each language we ship, for the locales spec), `Locales/Game.lua` (the keys read from the game at run time), and `Reference.txt` (what the tables say about data kept by hand, so a new build's diff shows what to check). [docs/architecture.md](docs/architecture.md#generated-data-toolsdatagen) has what each comes from, `summary.lua` and `survey.lua`, and the `table-data.yml` workflow that regenerates for a new build and opens a pull request.
 
 - **Never edit a generated file by hand.** Change the generator (one module per file, listed in `generators.lua`) and run it again.
 - Damage Estimates has a separate reviewed build pin. Run `lua5.1 tools/datagen/generate.lua --damage` to regenerate it offline. See [docs/damage-estimates.md](docs/damage-estimates.md).

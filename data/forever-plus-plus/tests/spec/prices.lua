@@ -368,6 +368,8 @@ C_AuctionHouse = {
 bagSlots[ns.Bags.REAGENT] = { { itemID = 2589, stackCount = 2 }, { itemID = 999 } }
 same({ Prices.BagValue() }, { 29 * 120 + 3 * 10 + 4 * 500, 5, 7, NOW - 60 },
     "bag value: gross buyouts, excluding bound, locked and rejected stacks, two without recent prices")
+same({ Prices.BagValue({ [2589] = true, [999] = true }) }, { 3 * 10 + 4 * 500, 2, 3, NOW - 60 },
+    "bag value: hidden items leave the value and the stack counts")
 bagSlots = { [0] = { { itemID = 2589 }, { itemID = 2589 }, { itemID = 2592 } } }
 local reads = 0
 Prices.SetSource({

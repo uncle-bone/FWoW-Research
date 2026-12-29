@@ -759,6 +759,24 @@ L.LOOTROLLS_NAMES_DESC = "Point at a roll's Need, Greed, or Pass button to see w
     .. "picked it, from the game's loot history."
 -- the rest of the names on a Need, Greed, or Pass button's tooltip, past the ones listed
 L.LOOTROLLS_NAMES_MORE = { "and %d more", "and %d more" }
+L.LOOTROLLS_LIST = "Roll List"
+L.LOOTROLLS_LIST_DESC = "Show with each roll who picks what, then who won and everyone's numbers, for "
+    .. "10 seconds after it ends. It lists the leading players, with a button for the rest. With "
+    .. "more than one roll up, each is a single line: point at it to see everyone."
+L.LOOTROLLS_LIST_SIDE = "List Position"
+L.LOOTROLLS_LIST_SIDE_DESC = "Which side of its roll the list is on. Follow Grow puts it on top while "
+    .. "Grow is Up, and at the bottom otherwise."
+L.LOOTROLLS_LIST_SIDE_GROW = "Follow Grow"
+L.LOOTROLLS_LIST_PLAYERS = "Players Shown"
+L.LOOTROLLS_LIST_PLAYERS_DESC = "How many players the list shows before its button for the rest. You're always among them."
+L.LOOTROLLS_LIST_PLAYERS_ALL = "Everyone" -- the slider's last step
+L.LOOTROLLS_LIST_COLUMN = "Players in a Column"
+L.LOOTROLLS_LIST_COLUMN_DESC = "How many players go in one column before the list starts another beside it."
+-- The button under a long list, and once it shows everyone.
+L.LOOTROLLS_LIST_MORE = { "Show %d More", "Show %d More" }
+L.LOOTROLLS_LIST_LESS = "Show Less"
+-- On a roll's list: how many in the group haven't picked yet.
+L.LOOTROLLS_LIST_CHOOSING = { "%d choosing", "%d choosing" }
 
 -- TextStyle
 L.TEXTSTYLE_TITLE = "Text Style"

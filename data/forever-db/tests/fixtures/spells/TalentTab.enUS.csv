@@ -1,2 +1,4 @@
 ID,Name_lang,ClassMask,PetTalentMask,OrderIndex,SpellIconID
-301,Affliction,256,0,0,88
+301,Destruction,256,0,2,136186
+302,Affliction,256,0,0,136145
+303,Demonology,256,0,1,136172

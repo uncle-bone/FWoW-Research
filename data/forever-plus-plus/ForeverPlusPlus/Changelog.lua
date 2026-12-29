@@ -55,7 +55,8 @@ ns.changelog = {
                 { L.BAGS_TITLE, "Auction Value, off by default, shows a recent auction estimate beside your "
                     .. "money in the combined bag, or in a tooltip on your money in separate bags. A "
                     .. "fraction or star marks a partial estimate. Your currency controls stay "
-                    .. "clickable." },
+                    .. "clickable. Leave Out Hidden Items, off by default, doesn't count items you hid "
+                    .. "from Quick Post's list." },
                 { L.GATHERING_TITLE, "Keep Tracking On can pause in battlegrounds. It leaves your "
                     .. "tracking alone until you leave. Off by default." },
                 { L.SMALLHELPERS_TITLE, "Mute Creature Sounds, off by default, silences the "
@@ -525,11 +526,16 @@ ns.changelog = {
                     .. "minimap, where Minimap Dot Size can size them apart from the map's. Ctrl+click "
                     .. "a dot to set a map pin there." },
                 { L.AUTOROLL_TITLE, "A new part of the Loot module, off by default, that rolls for "
-                    .. "you on group loot: Greed or Pass on gear your character can't use (Greed to "
-                    .. "start with), and Greed on green items that bind when equipped if you like. It "
-                    .. "never rolls Need, never on an item that binds when picked up, and by default "
-                    .. "never in a raid group; hold the Skip Key as a roll appears to roll yourself. "
-                    .. "Chat says what it rolled on each item, and why." },
+                    .. "you on group loot. Pick Greed, Pass, or Off for each of three kinds of "
+                    .. "items: gear your character can never use (Greed to start with), green "
+                    .. "items that bind when equipped, and everything else (both Off). Highest "
+                    .. "Quality, Rare to start with, keeps it off anything better, so an epic is "
+                    .. "always left to you unless you raise it. Gear you could use later, at a "
+                    .. "higher level or once you train the weapon, doesn't count as gear you can't "
+                    .. "use. It never rolls Need, by default never in a raid group, and confirms "
+                    .. "the game's bind on pickup warning only for a roll it made; hold the Skip "
+                    .. "Key as a roll appears to roll yourself. Chat says what it rolled on each "
+                    .. "item, and why." },
                 "For addon authors: the public API knows a module's parts. IsPartEnabled says "
                     .. "whether one is working, GetModuleInfo lists a module's parts and says which "
                     .. "part each option belongs to, and the PART_TOGGLED callback tells when one "
@@ -643,6 +649,30 @@ ns.changelog = {
                 { L.ITEMPOPUPS_TITLE, "Auto Confirm Rolls, off by default, says Okay to the same warning "
                     .. "after you roll on an item that binds when picked up. Pick whether it covers "
                     .. "Need, Greed, or both." },
+                { L.QUESTITEMBUTTON_TITLE, "Right Click to Dismiss, off by default, makes a right click hide "
+                    .. "the item for a while instead of using it. Dismiss For sets how long, from 1 "
+                    .. "minute to until you reload." },
+                { L.LOOT_TITLE, "Loot Log's Group Rolls, off by default, gives each roll on group loot "
+                    .. "one line: the item, who won it, and their choice and roll. With Tooltip on, "
+                    .. "pointing at it lists everyone's. With Hide Loot in Chat on too, none of the "
+                    .. "roll's lines show in chat. Thanks to xh43k for the suggestion." },
+                { L.LOOT_TITLE, "Loot Log's Class Colors shows your party and raid members' names in "
+                    .. "their class color on Group Loot and Group Rolls lines, on for a new install "
+                    .. "and off for yours. Turn on either one to see the option." },
+                { L.LOOT_TITLE, "Loot Rolls' Roll List, off by default, shows with each roll who "
+                    .. "picks what as they pick, then who won and everyone's numbers for 10 seconds "
+                    .. "after. List Position puts it above or below the roll, or follows Grow. "
+                    .. "It lists the five leading players, you always among them, with a button for the "
+                    .. "rest, so it stays small in a raid; Players Shown and Players in a Column set "
+                    .. "how many. Edit Mode's example rolls now hide while a real roll is up, instead of drawing over it. With more than one roll up, each is a single line, and pointing at it "
+                    .. "lists everyone. Thanks to xh43k for the suggestion." },
+                { L.LOOT_TITLE, "Loot Log's Scroll Back, off by default, looks back through the last "
+                    .. "100 lines with the mouse wheel over the log, faded ones too. It goes back to "
+                    .. "the newest lines by itself, 10 seconds after you last scroll unless you pick "
+                    .. "another time. Clear the Log, off by default, empties it when you enter or "
+                    .. "leave an instance or leave your group, and a Clear button does it any time." },
+                { L.CHATTEXT_TITLE, "Chat Filters has Loot Rolls, off by default, which hides each "
+                    .. "player's choice and roll on group loot from chat and leaves who won." },
             } },
             { L.CHANGELOG_CHANGED, {
                 { L.SMARTBUFF_TITLE, "Macros is now two modules, Smart Buff and Health and Mana "
@@ -882,10 +912,15 @@ ns.changelog = {
                     .. "All six are on, with your settings as they were." },
             } },
             { L.CHANGELOG_FIXED, {
+                "The X on Forever++'s own windows, such as Settings, Whisper Window, and Error Catcher, "
+                    .. "closes them in combat too. Only Escape did.",
                 "Disenchant, Disenchant Icons, and Quick Disenchant leave out items the game doesn't let you "
                     .. "disenchant, such as the quest item Enchanted Moonstalker Cloak.",
                 { L.TRAINERS_TITLE, "Train All keeps going until it has learned everything you can afford. It could "
                     .. "stop after a few spells and need another click." },
+                { L.AUCTIONHOUSE_TITLE, "With Quick Post and Recipe Shopping both on, Forever Leveling BiS's "
+                    .. "Best Buys tab stays with the auction house's own tabs instead of joining the "
+                    .. "panel's." },
                 { L.TOWNSFOLK_TITLE, "Quest marks are drawn over townsfolk icons on the map." },
                 { L.QUESTPINS_TITLE, "The ! and ? pins are drawn over all other Forever++ icons on the world map, "
                     .. "the ? on top. A flight master's icon could cover them." },
@@ -993,6 +1028,8 @@ ns.changelog = {
                 { L.WORLDMAP_TITLE, "Points of Interest shows Light's Hope Chapel's flight masters "
                     .. "and Eastern Plaguelands' spirit healers where they are. Forever's map of the "
                     .. "zone is bigger than Classic's, and they sat too far to the south-east." },
+                { L.WORLDMAP_TITLE, "Points of Interest's icons for Stratholme's two gates, Naxxramas, and "
+                    .. "Razorfen Kraul sit on their entrances. They were up to about 110 yards off." },
                 { L.QUESTITEMBUTTON_TITLE, "A quest item in your bags that can't be used, such as "
                     .. "Ancient Moonstone Seal, no longer shows on the button. Thanks to xh43k for "
                     .. "the report." },

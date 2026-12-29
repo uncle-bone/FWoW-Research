@@ -351,6 +351,17 @@ L.QUESTITEMBUTTON_NEAR_YARDS_DESC = "Wie weit von dem Ort entfernt, an den seine
 L.QUESTITEMBUTTON_NOWHERE = "Gegenstände ohne bekannten Ort"
 L.QUESTITEMBUTTON_NOWHERE_DESC = "Benutzt auch den Gegenstand einer Quest ohne bekannten Ort, etwa "
     .. "einen, den Ihr überall benutzen könnt, oder einen für eine neue Quest von Forever."
+L.QUESTITEMBUTTON_DISMISS = "Rechtsklick zum Ausblenden"
+L.QUESTITEMBUTTON_DISMISS_DESC = "Ein Rechtsklick auf die Schaltfläche blendet ihren Gegenstand vorübergehend "
+    .. "aus, statt ihn zu benutzen. Auch die Taste überspringt ihn dann."
+L.QUESTITEMBUTTON_DISMISS_FOR = "Ausblenden für"
+L.QUESTITEMBUTTON_DISMISS_FOR_DESC = "Wie lange ein Rechtsklick auf die Schaltfläche ihren Gegenstand ausblendet."
+L.QUESTITEMBUTTON_DISMISS_RELOAD = "Bis zum Neuladen" -- Dismiss For's last step
+L.QUESTITEMBUTTON_DISMISS_HINT_RELOAD = "<Rechtsklick, um diesen Gegenstand bis zum Neuladen auszublenden>" -- on the button's tooltip
+L.QUESTITEMBUTTON_DISMISS_HINT = { -- minutes; on the button's tooltip
+    "<Rechtsklick, um diesen Gegenstand %d Minute auszublenden>",
+    "<Rechtsklick, um diesen Gegenstand %d Minuten auszublenden>",
+}
 L.QUESTITEMBUTTON_FOR = "Quest:" -- on the button's tooltip, before the quest's name
 L.QUESTITEMBUTTON_HINT_HIDE = "<Umschalt-Rechtsklick, um diesen Gegenstand auszublenden>"
 -- %s: the item's link

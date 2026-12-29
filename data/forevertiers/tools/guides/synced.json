@@ -15,10 +15,10 @@
     "mage-frost": "2026-12-19",
     "mage-fire": "2026-12-19",
     "warlock-affliction": "2026-12-24",
-    "druid-balance": "2026-12-17",
+    "druid-balance": "2026-12-28",
     "druid-feral-tank": "2026-12-23",
     "druid-feral-dps": "2026-12-18",
-    "druid-restoration": "2026-12-24",
+    "druid-restoration": "2026-12-28",
     "hunter-beast-mastery": "2026-12-25",
     "paladin-holy": "2026-12-27",
     "warrior-protection": "2026-12-23",
@@ -26,10 +26,10 @@
     "priest-discipline": "2026-12-20",
     "warlock-destruction": "2026-12-24",
     "warrior-fury": "2026-12-26",
-    "shaman-restoration": "2026-12-21",
+    "shaman-restoration": "2026-12-27",
     "warlock-demonology": "2026-12-24",
-    "rogue-combat": "2026-12-24",
-    "rogue-assassination": "2026-12-24",
-    "rogue-subtlety": "2026-12-24"
+    "rogue-combat": "2026-12-27",
+    "rogue-assassination": "2026-12-27",
+    "rogue-subtlety": "2026-12-27"
   }
 }

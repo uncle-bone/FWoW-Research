@@ -40,7 +40,7 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact", "lpick")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick")   # DBCollectorData
 SCHEMA = 1              # meta.schema: tables addons read only gain fields within one schema (API.md)
 QUEST_LOOT_MIN = 20     # corpses looted while a quest item was needed before its rate is published (seenq, drop)
 RECENT_WEEKS = 4        # seenr: loot from the current week and the 3 before it (about the last 30 days)
@@ -743,10 +743,11 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact", "lpick")}
+                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick")}
     from comb import sender_of, ship_ride
     hand = {"clog": {}, "cfact": {}}         # the owner's logs read by hand: his app reads the same files, so never added up with it
-    lp_ = {}
+    lp_, su_, most = {}, {}, {}
+    from import_clog import plus
     nocoin = coinless(recs)
     if nocoin and len(recs) > 1:
         print("money: %d recordings without readable coin left out" % len(nocoin))
@@ -807,7 +808,36 @@ def merge_extra(recs, agg):
                 for f_, n in as_dict(e).items():
                     if is_num(n):
                         a[f_] = a.get(f_, 0) + int(n)
+        for key, rows in as_dict(r.get("skup")).items():     # the other professions the same way: {"r<recipe>" / "o<node>" / "c<npc>" / "f": {skill: {n, p}}}
+            for sk, e in as_dict(rows).items():
+                n, p = int(as_dict(e).get("n") or 0), int(as_dict(e).get("p") or 0)
+                if not own_:
+                    t = su_.setdefault((who_, str(key), int(sk)), [0, 0])
+                    if t[0] + n > LPICK_N or t[1] + p > LPICK_P:
+                        continue
+                    t[0], t[1] = t[0] + n, t[1] + p
+                a = x["skup"].setdefault(str(key), {}).setdefault(int(sk), [0, 0])
+                a[0], a[1] = a[0] + n, a[1] + p
+        for npc, e in as_dict(r.get("pick")).items():        # picked pockets: {npc: {n, m, c, i {item: pockets}}}
+            e, a = as_dict(e), x["pick"].setdefault(int(npc), {"n": 0, "m": 0, "c": 0, "i": {}})
+            for k in "nmc":
+                a[k] += int(e.get(k) or 0)
+            for it, n in as_dict(e.get("i")).items():
+                a["i"][int(it)] = a["i"].get(int(it), 0) + int(n)
+        # the combat log's numbers (tools/clog_stats.py): they add up over everybody. Never out of the file read by hand
         by_hand = os.path.basename(str(path_)).startswith(OWNER_LOGS)
+        for npc, kinds in as_dict(r.get("cstat")).items() if not by_hand else ():
+            for kind, rows in as_dict(kinds).items():
+                # players of one group log the same deaths: the most one of them saw, never added up
+                a = x["cstat"].setdefault((int(npc), str(kind)), {}) if kind != "k" else most.setdefault(("k", int(npc)), {}).setdefault(who_, {})
+                for k, v in as_dict(rows).items():
+                    if isinstance(v, dict):
+                        plus(a.setdefault(str(k), {}), v)
+                    else:
+                        a[str(k)] = a.get(str(k), 0) + v
+        for t in ("cdead", "cproc") if not by_hand else ():
+            for key, e in as_dict(r.get(t)).items():
+                plus(x[t].setdefault(str(key), {}) if t == "cproc" else most.setdefault((t, str(key)), {}).setdefault(who_, {}), as_dict(e))
         for npc, maps in as_dict(r.get("clog")).items():      # the combat log's places (tools/import_clog.py): {npc: {map: {"x,y": n}}}
             for m, spots in as_dict(maps).items():
                 for xy, n in as_dict(spots).items():
@@ -1063,6 +1093,11 @@ def merge_extra(recs, agg):
             a = x[t].setdefault(k, {})
             for p, n in rows.items():
                 a[p] = max(a.get(p, 0), n)
+    for (t, key), by in most.items():
+        best = x["cstat"].setdefault((key, "k"), {}) if t == "k" else x[t].setdefault(key, {})
+        for rows in by.values():
+            for k, n in rows.items():
+                best[k] = max(best.get(k, 0), n)
     agg["x"] = x
     return x
 
@@ -3203,6 +3238,9 @@ def main():
     print("combat log: health of %d creatures, spells of %d, immunities of %d, interrupts of %d, summons of %d; %d level ranges" % features.log_facts(
         db, (agg.get("x") or {}).get("cfact"), {n for n, e in agg["npc"].items() if isinstance(e[1], int) and e[1] > 0}))
     print("lockpicking: %d picks with %d locks, %d gave a point" % features.lock_ups(db, (agg.get("x") or {}).get("lpick")))
+    print("combat log: armor of %d creatures, attack power %d, melee damage %d, swing time %d, resistances %d, outcomes %d / %d, ability timing %d, debuffs %d, own buffs %d, "
+          "players killed by %d; deaths on %d maps, %d things that proc" % features.log_stats(db, agg.get("x") or {}))
+    print("skill points: %d tries at %d things; pockets of %d creatures" % features.skill_ups(db, agg.get("x") or {}))
     report = features.build_all(db, ui_place)
     out_dir = os.path.dirname(a.out) or "."
     os.makedirs(out_dir, exist_ok=True)

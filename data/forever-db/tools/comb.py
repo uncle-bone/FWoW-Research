@@ -42,6 +42,8 @@ HZ_N = 20              # one player's word for a standing spot counts at most th
 LEVEL_GAP = 3          # a level this far outside what the database has for a creature is unusual
 PICKS_MAX, PICK_UPS = 1000, 10   # lockpicks at one skill: tries with one lock, points one player can have got (one a character)
 CFACT_KEYS, CFACT_ALL = 400, 30000   # combat log facts: of one kind about one creature, and of all, from one recording
+CSTAT_KEYS, CSTAT_ALL, CSTAT_N = 600, 60000, 200000   # combat log numbers: of one kind about one creature, of all, the highest count
+DEATHS_SPOT, DEATHS_ALL = 20, 5000    # players' deaths: on one spot, and spots, from one recording
 CLOG_SPOTS, CLOG_ALL = 400, 20000    # combat log: places of one creature on one map, and of all of them, from one recording
 HZ_FAR = 60            # yd: a player standing this far from every known spawn of what they talked to is unusual
 DG_INST, DG_ROOMS, DG_KEYS, DG_GO = 200, 120, 200, 400   # dungeon rooms (nav.dg): instances, rooms, landmarks a room, joins
@@ -51,6 +53,9 @@ TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "
           "gift",                                                                                 # gossip hand-overs (v7)
           "lootw",                                                                                # weekly loot tallies (v8)
           "lootq",                                                                                # quest items: only corpses looted while needed
+          "skup",                                                                                 # crafts, nodes, skinned creatures, catches: tries and skill points
+          "pick",                                                                                 # picked pockets
+          "cstat", "cdead", "cproc",                                                              # combat log: armor, damage, timings ...; deaths; procs
           "lpick",                                                                                # lockpicks and how many gave a skill point
           "corpse",                                                                               # own kills, how many corpses were empty
           "clog",                                                                                 # where creatures were, from the game's combat log
@@ -500,6 +505,101 @@ class Comb:
             if row:
                 out[npc] = row
                 self.note("ok", s, "cfact", npc, "", st)
+        return out or None
+
+    # ---- the numbers out of the combat log (tools/clog_stats.py, 2026-12-29)
+    def t_cstat(self, tbl, s, st):
+        """{npc: {kind: {key: n or numbers}}} - checked, and nothing of another player counts before a second one saw the same:
+        the very value (armor, attack power, damage at an attack power, auras), or for tallies the same creature and kind
+        (and school, and spell) at all."""
+        out, total, spells = {}, 0, self.db.get("spell") or {}
+        whole = lambda v, lo=0, hi=CSTAT_N: num(v) and v == v and abs(v) < 1e15 and v == int(v) and lo <= v <= hi
+        lv, spell = r"[1-9]\d?", lambda v: re.fullmatch(r"[1-9]\d{0,7}", v) is not None and (not spells or v in spells)
+        keys = {"a": lv + r":\d{1,5}", "p": lv + r":\d{1,6}", "m": lv + r":\d{1,6}", "w": r"[0-6]\.\d", "o": "1", "r": "2|4|8|16|32|64",
+                "v": "[hcgxmdpba]", "u": "[hcgxmdpba]", "t": r"[1-9]\d{0,7}:([1-9]\d?|1[01]\d|120)", "d": r"\d+", "b": r"\d+", "k": lv}
+        def good(kind, k, v):
+            if not re.fullmatch(keys[kind], k) or kind in "db" and not spell(k) or kind == "t" and not spell(k.split(":")[0]):
+                return None
+            if kind == "m":
+                v = {a: v.get(a) for a in ("n", "s", "lo", "hi")} if isinstance(v, dict) else {}
+                ok = v and whole(v["n"], 1) and all(whole(v[a], 1, 1e11) for a in ("s", "lo", "hi")) and v["lo"] <= v["hi"] <= 1e6 and v["lo"] * v["n"] <= v["s"] <= v["hi"] * v["n"]
+                return {a: int(x) for a, x in v.items()} if ok else None
+            if kind == "r":
+                v = {a: v.get(a) for a in ("h", "r", "a", "f")} if isinstance(v, dict) else {}
+                ok = v and whole(v["h"]) and whole(v["f"]) and v["h"] + v["f"] > 0 and whole(v["a"], 0, 1e11) and whole(v["r"], -1e11, 1e11) and v["r"] <= v["a"] and (v["a"] > 0) == (v["h"] > 0) and (v["h"] or not v["r"])
+                return {a: int(x) for a, x in v.items()} if ok else None
+            return int(v) if whole(v, 1) else None
+        for npc, kinds in tbl.items():
+            if not self.npc_known("c%s" % npc, "cstat", s, st):
+                continue
+            npc, row, bad, wait = str(int(npc)), {}, 0, 0
+            for kind, rows in as_dict(kinds).items():
+                if kind not in keys:
+                    bad += 1
+                    continue
+                keep = {}
+                for k, v in list(as_dict(rows).items())[:CSTAT_KEYS]:
+                    k, v = str(k), good(kind, str(k), v)
+                    if v is None:
+                        bad += 1
+                        continue
+                    if total >= CSTAT_ALL:
+                        break
+                    total += 1
+                    sig = [kind, k] if kind in "apmdb" else [kind, k.split(":")[0]] if kind in "rt" else [kind]
+                    if not self.ok_vote(self.unusual("cstat", npc, sig, s), s):
+                        wait += 1
+                        continue
+                    keep[k] = v
+                if keep:
+                    row[kind] = keep
+            if bad:
+                self.note("removed", s, "cstat", npc, "%d impossible numbers" % bad, st)
+            if wait:
+                self.note("held", s, "cstat", npc, "%d numbers nobody else saw yet (needs %d players)" % (wait, CONFIRM), st)
+            if row:
+                out[npc] = row
+                self.note("ok", s, "cstat", npc, "", st)
+        return out or None
+
+    def t_cdead(self, tbl, s, st):
+        """{map: {"x,y": players that died there}} - from anyone: real maps, 10 yd squares, few a spot"""
+        out, total = {}, 0
+        for m, spots in tbl.items():
+            if re.fullmatch(r"\d{1,5}", str(m)) and int(m) not in self.real_maps():
+                continue                                  # (one the database doesn't know yet: no junk of the sender's)
+            if not re.fullmatch(r"\d{1,5}", str(m)):
+                self.note("removed", s, "cdead", m, "no map", st)
+                continue
+            keep = {}
+            for xy, n in as_dict(spots).items():
+                p = re.fullmatch(r"(0|-?[1-9]\d{0,3}0),(0|-?[1-9]\d{0,3}0)", str(xy))
+                if p and max(abs(int(p[1])), abs(int(p[2]))) <= 17100 and num(n) and 1 <= n <= 1000000 and n == int(n) and total < DEATHS_ALL:
+                    keep[str(xy)] = int(n) if self.trusted(s) else min(int(n), DEATHS_SPOT)
+                    total += 1
+            if keep:
+                out[str(int(m))] = keep
+                self.note("ok", s, "cdead", m, "", st)
+            else:
+                self.note("removed", s, "cdead", m, "no real spot", st)
+        return out or None
+
+    def t_cproc(self, tbl, s, st):
+        """{"i<item>" / "e<enchant>": {f fights, s seconds, h melee hits, "p<spell>": procs}} - waits for a second player who wore it"""
+        out, spells = {}, self.db.get("spell") or {}
+        for k, e in tbl.items():
+            m, e = re.fullmatch(r"([ie])([1-9]\d{0,8})", str(k)), as_dict(e)
+            if m and m[2] not in (self.db.get("item" if m[1] == "i" else "ench") or {}):
+                continue                                  # (one the database doesn't know yet)
+            ok = m and all(num(e.get(a)) and 0 <= e[a] <= 1e8 and e[a] == int(e[a]) for a in "fsh") and e["f"] >= 1 and 10 * e["f"] <= e["s"] <= 3600 * e["f"] and e["h"] <= 40 * e["s"]
+            procs = {a: int(v) for a, v in e.items() if re.fullmatch(r"p[1-9]\d{0,7}", str(a)) and str(a)[1:] in spells and num(v) and 0 <= v <= 40 * e["s"] and v == int(v)} if ok else {}
+            if not procs:
+                self.note("removed", s, "cproc", k, "impossible count", st)
+            elif not self.ok_vote(self.unusual("cproc", k, ["worn"], s), s):
+                self.note("held", s, "cproc", k, "nobody else wore that yet (needs %d players)" % CONFIRM, st)
+            else:
+                out[str(k)] = dict({a: int(e[a]) for a in "fsh"}, **procs)
+                self.note("ok", s, "cproc", k, "", st)
         return out or None
 
     # ---- where creatures were, out of the game's own combat log (tools/import_clog.py, 2026-12-27)
@@ -961,6 +1061,74 @@ class Comb:
                 continue
             out[m[1] + str(int(m[2]))] = keep
             self.note("ok", s, "lpick", k, "", st)
+        return out or None
+
+    def t_skup(self, tbl, s, st):
+        """{"r<recipe spell>" / "o<herb, ore>" / "c<skinned npc>" / "f" (fishing): {skill: {n tries, p with a point}}}: a thing the
+        database knows; each waits for a second player who did the same"""
+        db, out, ups = self.db, {}, defaultdict(int)
+        whole = lambda v: num(v) and abs(v) < 1e9 and v == int(v)
+        for k, rows in tbl.items():
+            k = str(k)
+            t = {"r": "recipe", "o": "obj", "c": "npc"}.get(k[:1])
+            if k != "f" and not (t and re.fullmatch(r"[1-9]\d{0,8}", k[1:])):
+                self.note("removed", s, "skup", k, "nothing that trains a skill", st)
+                continue
+            if t and k[1:] not in (db.get(t) or {}):
+                continue                                  # (one the database doesn't know yet)
+            line = str((db["recipe"].get(k[1:]) or {}).get("s")) if t == "recipe" else k[:1]
+            keep, bad = {}, 0
+            for sk, e in as_dict(rows).items():
+                e, sk = as_dict(e), str(sk)
+                n, p = e.get("n"), e.get("p")
+                # (a character gets the point from one skill to the next once, whatever it did; "o" is two professions)
+                if not re.fullmatch(r"[1-9]\d{0,2}", sk) or int(sk) > 375 or not whole(n) or not whole(p) \
+                        or not 1 <= n <= PICKS_MAX or not 0 <= p <= n or ups[line, sk] + p > PICK_UPS * (2 if line == "o" else 1):
+                    bad += 1
+                    continue
+                ups[line, sk] += int(p)
+                keep[sk] = {"n": int(n), "p": int(p)}
+            if bad:
+                self.note("removed", s, "skup", k, "%d impossible rows" % bad, st)
+            if not keep:
+                continue
+            if not self.ok_vote(self.unusual("skup", k, ["tried"], s), s):
+                self.note("held", s, "skup", k, "nobody else did that yet (needs %d players)" % CONFIRM, st)
+                continue
+            out[k] = keep
+            self.note("ok", s, "skup", k, "", st)
+        return out or None
+
+    def t_pick(self, tbl, s, st):
+        """picked pockets {npc: {n pockets, m with coin, c copper, i {item: pockets that had it}}}: an item waits for a second
+        player who found it on the same creature"""
+        out, items = {}, self.db.get("item") or {}
+        whole = lambda v, hi: num(v) and 0 <= v <= hi and v == int(v)
+        for npc, e in tbl.items():
+            if not self.npc_known("c%s" % npc, "pick", s, st):
+                continue
+            npc, e = str(int(npc)), as_dict(e)
+            n, m, c = e.get("n"), e.get("m") or 0, e.get("c") or 0
+            if not (whole(n, MAX_KILLS) and n >= 1 and whole(m, n) and whole(c, 1000000 * n) and (c > 0) == (m > 0)):
+                self.note("removed", s, "pick", npc, "impossible count", st)
+                continue
+            row, wait = {"n": int(n), "m": int(m), "c": int(c), "i": {}}, 0
+            if not self.ok_vote(self.unusual("pick", npc, ["picked"], s), s):
+                self.note("held", s, "pick", npc, "nobody else picked that pocket yet (needs %d players)" % CONFIRM, st)
+                continue
+            for it, x in as_dict(e.get("i")).items():
+                if re.fullmatch(r"[1-9]\d{0,8}", str(it)) and str(it) not in items:
+                    continue
+                if str(it) not in items or not whole(x, n) or x < 1:
+                    self.note("removed", s, "pick", npc, "no such item", st)
+                elif not self.ok_vote(self.unusual("pick", npc, ["i", str(it)], s), s):
+                    wait += 1
+                else:
+                    row["i"][str(it)] = int(x)
+            if wait:
+                self.note("held", s, "pick", npc, "%d items nobody else found there yet (needs %d players)" % (wait, CONFIRM), st)
+            out[npc] = row
+            self.note("ok", s, "pick", npc, "", st)
         return out or None
 
     def t_skinl(self, tbl, s, st):

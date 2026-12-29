@@ -10,6 +10,7 @@ local wornIDs = {} -- GetInventoryItemID: slot -> item ID
 local usable = {} -- C_PlayerInfo.CanUseItem: item ID -> answer, or "error" to throw
 local tooltips = {} -- C_TooltipInfo.GetHyperlink: link -> { lines }
 local links = {} -- C_Item.GetItemLinkByGUID: GUID -> link
+local class = "WARRIOR" -- UnitClass
 local places = {} -- C_Item.GetItemLocation: GUID -> "worn", "bag", "error", or anything else as it is
 local SECRET = {} -- the one value the test client calls secret, once game.secret is it
 
@@ -41,7 +42,11 @@ C_Item.GetItemLocation = function(guid)
     end
     return place
 end
+UnitClass = function()
+    return "", class
+end
 ITEM_MIN_LEVEL = "Requires Level %d"
+T.load("Lib/Generated/ClassGear")
 T.load("Lib/ItemButtons")
 T.load("Lib/Equipment")
 local Equipment = ns.Equipment
@@ -232,6 +237,49 @@ tooltips["item:5"] = tooltip({ leftText = "Chest", leftColor = WHITE, rightText 
 eq(Equipment.CanUse("item:5", 31, 5), false, "can use: ahead, but the armor type on the right is red")
 tooltips["item:5"] = tooltip({ leftText = "Requires Level 40", leftColor = RED })
 eq(Equipment.CanUse("item:5", 31, 5), false, "can use: a red level line for another level counts")
+
+-- Whether the character can ever use an item: plate for a Mage never, plate for a young Warrior later.
+local PLATE, MAIL, SWORD, WAND = 4, 3, 7, 19 -- subclasses
+game.cachedItems["item:6"] = 6
+tooltips["item:6"] = tooltip(level31)
+usable[6] = false
+eq(Equipment.NeverUse("item:6", ARMOR, PLATE), false, "never use: plate for a Warrior under 40 is for later")
+eq(Equipment.NeverUse("item:6", WEAPON, SWORD), false, "never use: nor a weapon a Warrior can train")
+eq(Equipment.NeverUse("item:6", WEAPON, WAND), true, "never use: a wand for a Warrior")
+class = "MAGE"
+eq(Equipment.NeverUse("item:6", ARMOR, PLATE), true, "never use: plate for a Mage")
+eq(Equipment.NeverUse("item:6", ARMOR, MAIL), true, "never use: mail for a Mage")
+eq(Equipment.NeverUse("item:6", ARMOR, 1), false, "never use: cloth for a Mage")
+eq(Equipment.NeverUse("item:6", WEAPON, SWORD), false, "never use: a sword for a Mage")
+eq(Equipment.NeverUse("item:6", WEAPON, 20), false, "never use: a fishing pole is anyone's")
+class = "NEWCLASS"
+eq(Equipment.NeverUse("item:6", ARMOR, PLATE), false, "never use: a class the tables don't know")
+class = "MAGE"
+usable[6] = true
+eq(Equipment.NeverUse("item:6", ARMOR, PLATE), false, "never use: the client's yes is a yes")
+usable[6] = "error"
+eq(Equipment.NeverUse("item:6", ARMOR, PLATE), false, "never use: a client error is no never")
+usable[6] = false
+-- What only the tooltip says: an item for other classes or races.
+ITEM_CLASSES_ALLOWED, ITEM_RACES_ALLOWED = "Classes: %s", "Races: %s"
+tooltips["item:6"] = nil
+eq(Equipment.NeverUse("item:6", ARMOR, 1), nil, "never use: tooltip not loaded yet")
+eq(Equipment.NeverUse("item:6", ARMOR, PLATE), true, "never use: a type that's never needs no tooltip")
+tooltips["item:6"] = tooltip({ leftText = "Classes: Priest", leftColor = RED })
+eq(Equipment.NeverUse("item:6", ARMOR, 1), true, "never use: for another class")
+tooltips["item:6"] = tooltip({ leftText = "Classes: Mage", leftColor = WHITE }, level31)
+eq(Equipment.NeverUse("item:6", ARMOR, 1), false, "never use: for this one, at a later level")
+tooltips["item:6"] = tooltip({ leftText = "Races: Orc", leftColor = RED })
+eq(Equipment.NeverUse("item:6", ARMOR, 1), true, "never use: for another race")
+tooltips["item:6"] = tooltip({ leftText = "Requires Argent Dawn - Honored", leftColor = RED })
+eq(Equipment.NeverUse("item:6", ARMOR, 1), false, "never use: a reputation can be earned")
+-- Forever's client says what a requirement line is about.
+Enum.TooltipDataUsageRequirementType = { RaceClass = 0, Faction = 1, Skill = 2, Level = 5 }
+tooltips["item:6"] = tooltip({ leftText = "Klassen: Priester", leftColor = RED, requirementType = 0 })
+eq(Equipment.NeverUse("item:6", ARMOR, 1), true, "never use: by the line's kind, in any language")
+tooltips["item:6"] = tooltip({ leftText = "Requires Swords", leftColor = RED, requirementType = 2 })
+eq(Equipment.NeverUse("item:6", ARMOR, 1), false, "never use: a skill can be learned")
+Enum.TooltipDataUsageRequirementType = nil
 
 -- Use: effects -----------------------------------------------------------------------------------
 ITEM_SPELL_TRIGGER_ONUSE = "Use:"

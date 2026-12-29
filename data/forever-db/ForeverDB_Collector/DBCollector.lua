@@ -57,7 +57,9 @@ local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
 local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold",
-  "drun", "kxp", "gift", "lootw", "lootq", "corpse", "lpick" }
+  "drun", "kxp", "gift", "lootw", "lootq", "corpse", "lpick", "skup", "pick" }
+-- skup: Skillups.lua. pick[npc] = { n, m, c, i = { [item] = times } }: pockets picked that had something in them, how many had
+-- coin, how much in all, and the items (2026-12-29; never part of loot and gold)
 -- lootq[key][item] = { n, c }: a quest's item only drops for somebody who is on the quest and still needs it, so its rate is
 -- counted apart: n of your own kills while it was needed (empty corpses too), c that had it (2026-12-26; loot keeps counting
 -- everything as before)
@@ -594,13 +596,18 @@ end
 local lastSpell, lastSpellAt = nil, 0
 -- disenchanting: the item clicked while Disenchant waits for a target, then the cast, then its loot window
 local deTarget, deTargetAt, deItem, deItemAt = nil, 0, nil, 0
-local function onCast(unit, _, spellID)
-  if unit ~= "player" or not spellID or secret(spellID) then return end
+local function gatherOf(spellID)
   local nm = spellName(spellID)
   local what = GATHER_ID[spellID] or (nm and GATHER[nm])
   if nm and not what then
     for id, w in pairs(GATHER_ID) do if spellName(id) == nm then what = w break end end
   end
+  return what or nil, nm
+end
+C.GatherOf = gatherOf
+local function onCast(unit, _, spellID)
+  if unit ~= "player" or not spellID or secret(spellID) then return end
+  local what = gatherOf(spellID)
   if what then lastSpell, lastSpellAt = what, GetTime() end
   if what == "dis" then
     lastSpell, lastSpellAt = "dis", GetTime()
@@ -865,7 +872,16 @@ local function onLoot()
           mark("k", sid)
         end
       elseif kind == "c" and spell then
-        -- mining / herbing a corpse, a picked pocket: not kill loot, and not a table the database has yet
+        -- mining / herbing a corpse, a picked pocket: not kill loot. A pocket counts while its owner is known to be alive (a
+        -- pick that failed, then a kill looted right after, must not look like one); coin that can't be read: not at all
+        if spell == "pick" and core and not unread[guid] and UnitGUID and clean(UnitGUID("target")) == guid and UnitIsDead
+          and clean(UnitIsDead("target")) == false then
+          local e = d.pick[sid] or { n = 0, m = 0, c = 0, i = {} }
+          e.n = e.n + 1
+          if (copper[guid] or 0) > 0 then e.m, e.c = e.m + 1, e.c + copper[guid] end
+          for it in pairs(items[guid] or {}) do e.i[it] = (e.i[it] or 0) + 1 end
+          d.pick[sid] = e
+        end
       else
         if kind == "c" and extra and not unread[guid] then
           local g = d.gold[sid] or { n = 0, c = 0 }

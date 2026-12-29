@@ -15,13 +15,18 @@ sync-app/lib/combatlog.js reads the same things out of players' logs, by the sam
          k {"spell": n}             spells of its that players interrupted
          s {"spell:npc": n}         creatures it summoned, with which spell
 
+  cstat, cdead, cproc: armor, damage, swings, resistances, timings, deaths, procs - see tools/clog_stats.py
+
 Places leave out whatever a player controls and whatever somebody brought along or called (the log names an owner); facts leave
 out what a player controls, at that moment. Nothing about players is read into the result: no names, no GUIDs, no times.
 
   python tools/import_clog.py <log or folder> ... --out recorded/dbc-ownerlogs-clog.DBCollectorData.json
 
 Read all logs in one go (the same folder again is fine): "times" is the most one reading found, so at least that often."""
-import argparse, glob, json, os, re, sys
+import argparse, glob, hashlib, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import clog_stats
 
 QUOTED = re.compile(r'"[^"]*"')
 NPC, BY_NPC, BY_PLAYER = 0x800, 0x200, 0x100          # unit flags: an NPC, controlled by the game, controlled by a player
@@ -30,6 +35,28 @@ FACTS = ("SWING", "SPELL", "RANGE", "DAMAGE_SHIELD")
 FOREVER = re.compile(r"1\.[6-9]\d\.")
 SPELL = re.compile(r"[1-9]\d{0,7}")
 KINDS = "hcilks"
+TABLES = ("clog", "cfact", "cstat", "cdead", "cproc")
+LOGDATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sync-app", "lib", "logdata.json")
+
+
+def plus(a, b):
+    """two tables of numbers together: they add up, lo / hi are the least / the most"""
+    for k, v in b.items():
+        a[k] = v if k not in a else min(a[k], v) if k == "lo" else max(a[k], v) if k == "hi" else a[k] + v
+    return a
+
+
+def add(tables, table, key, kind, what, v):
+    """one new thing into the tables"""
+    t = tables[table]
+    way = [str(k) for k in (key, kind, what) if k is not None]
+    for k in way[:-1]:
+        t = t.setdefault(k, {})
+    k = way[-1]
+    if isinstance(v, dict):
+        plus(t.setdefault(k, {}), v)
+    else:
+        t[k] = t.get(k, 0) + v
 
 
 def wild(fl):
@@ -45,10 +72,18 @@ def creature(g):
 
 
 class Reader:
-    """units[GUID] = [map, npc, first flags are a wild creature's, somebody's, (x, y) or None, {facts}]"""
+    """units[GUID] = [map, npc, first flags are a wild creature's, somebody's, (x, y) or None, {facts}, number of the reading]"""
 
-    def __init__(self):
-        self.units, self.adv, self.ours = {}, False, False
+    def __init__(self, data=None):
+        self.units, self.adv, self.ours, self.reading = {}, False, False, 0
+        self.tables = {t: {} for t in TABLES}
+        self.stats = clog_stats.Stats(data or {}, lambda *a: add(self.tables, *a))
+
+    def begin(self):
+        """another log (or another piece of one): what went on before isn't known"""
+        self.reading += 1
+        self.adv = self.ours = False
+        self.stats.reset()
 
     def unit(self, g, fl):
         u = self.units.get(g)
@@ -56,11 +91,16 @@ class Reader:
             c = creature(g)
             if c is None:
                 return None
-            u = self.units[g] = [c[0], c[1], wild(fl), False, None, set()]
+            u = self.units[g] = [c[0], c[1], wild(fl), False, None, set(), self.reading]
         return u
 
+    def fact(self, u, k):
+        if k not in u[5]:
+            u[5].add(k)
+            add(self.tables, "cstat" if k[0] in "apdbo" else "cfact", u[1], k[0], k[1:], 1)
+
     def line(self, ln):
-        _, _, body = ln.partition("  ")
+        head, _, body = ln.partition("  ")
         ev, _, rest = body.partition(",")
         if ev == "COMBAT_LOG_VERSION":
             f = rest.strip().split(",")
@@ -68,10 +108,22 @@ class Reader:
             build = (f[f.index("BUILD_VERSION") + 1:] or [""])[0] if "BUILD_VERSION" in f else ""
             self.ours = bool(FOREVER.match(build))     # (only WoW Forever's own logs: 1.60 and later)
             return
-        if not self.adv or not self.ours or "Creature-" not in rest or not ev.startswith(FACTS):
+        if not self.adv or not self.ours:
+            return
+        if ev in ("ZONE_CHANGE", "ENCOUNTER_START", "ENCOUNTER_END", "COMBATANT_INFO"):
+            self.stats.other(clog_stats.clock(head), ev, QUOTED.sub("", rest.rstrip("\r\n")))
+            return
+        if ev not in ("UNIT_DIED", "ENVIRONMENTAL_DAMAGE") and (not ev.startswith(FACTS) or "Creature-" not in rest and "Player-" not in rest):
             return
         f = QUOTED.sub("", rest.rstrip("\r\n")).split(",")
         if len(f) < 9:
+            return
+        t = clog_stats.clock(head)
+        if ev == "UNIT_DIED":
+            self.stats.died(t, f)
+            return
+        if ev == "ENVIRONMENTAL_DAMAGE":
+            self.stats.nature(t, f)
             return
         try:
             sf, df = int(f[2], 16), int(f[6], 16)
@@ -91,55 +143,55 @@ class Reader:
                     x = y = 0
                 if (x or y) and abs(x) < 17100 and abs(y) < 17100:
                     u[4] = (x, y)
+                    add(self.tables, "clog", u[1], u[0], "%g,%g" % (x + 0.0, y + 0.0), 1)
         if ev == "SPELL_ABSORBED":                    # (another layout)
             return
+        self.stats.player(t, ev, f, k)
         if u is not None and wild(sf if u is src else df) and (not f[k + 1].strip("0") or f[k + 1].startswith("Creature-")):
             # (a line without details has level 0)
             if f[k + 18].isdigit() and 1 <= int(f[k + 18]) <= 99 and f[k + 3].isdigit() and 1 <= int(f[k + 3]) <= 99999999:
-                u[5].add("h%d:%d:%d" % (u[0], int(f[k + 18]), int(f[k + 3])))
+                self.fact(u, "h%d:%d:%d" % (u[0], int(f[k + 18]), int(f[k + 3])))
+        ws, wd = wild(sf), wild(df)
+        if src is not None or dst is not None or u is None:
+            self.stats.line(t, ev, f, k, src, dst, ws, wd, u if u is not None and (not f[k + 1].strip("0") or f[k + 1].startswith("Creature-")) else None,
+                            sf, df, lambda x: x[6] == self.reading, self.fact)
         spell = "0" if k == 8 else f[8] if SPELL.fullmatch(f[8]) else None
         if spell is None:
             return
         if src is not None and wild(sf) and k == 11:
             if ev in CASTS:
-                src[5].add("c" + spell)
+                self.fact(src, "c" + spell)
             elif ev == "SPELL_SUMMON" and dst is not None:
-                src[5].add("s%s:%d" % (spell, dst[1]))
+                self.fact(src, "s%s:%d" % (spell, dst[1]))
         if dst is not None and wild(df):
             if sf & BY_PLAYER:
                 if ev.endswith("_MISSED"):
                     if len(f) > (k if k == 8 else 11) and f[k] == "IMMUNE":
-                        dst[5].add("i" + spell)
+                        self.fact(dst, "i" + spell)
                 elif ev.endswith("_DAMAGE") or ev in ("DAMAGE_SHIELD", "SPELL_AURA_APPLIED"):
-                    dst[5].add("l" + spell)
+                    self.fact(dst, "l" + spell)
             if sf & BY_PLAYER and ev == "SPELL_INTERRUPT" and len(f) > 11 and SPELL.fullmatch(f[11]):
-                dst[5].add("k" + f[11])
+                self.fact(dst, "k" + f[11])
 
 
-def read(lines):
-    r = Reader()
+def read(lines, data=None):
+    r = Reader(data)
+    r.begin()
     for ln in lines:
         r.line(ln)
-    return r.units
+    return r
 
 
-def tables(units):
-    clog, cfact = {}, {}
-    for m, npc, _, _, p, facts in units.values():
-        if p:
-            e = clog.setdefault(str(npc), {}).setdefault(str(m), {})
-            k = "%g,%g" % (p[0] + 0.0, p[1] + 0.0)
-            e[k] = e.get(k, 0) + 1
-        for f in facts:
-            e = cfact.setdefault(str(npc), {}).setdefault(f[0], {})
-            e[f[1:]] = e.get(f[1:], 0) + 1
+def tables(r):
+    out = json.loads(json.dumps(r.tables))
+    cfact = out["cfact"]
     for npc in list(cfact):                          # hits only matter where the creature was immune to the same spell once
         e = cfact[npc]
         e["l"] = {k: n for k, n in (e.get("l") or {}).items() if k in (e.get("i") or {})}
         cfact[npc] = {k: v for k, v in e.items() if v}
         if not cfact[npc]:
             del cfact[npc]
-    return {"clog": clog, "cfact": cfact}
+    return out
 
 
 def when(p):
@@ -152,25 +204,34 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("logs", nargs="+")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--all", action="store_true", help="everything these logs say, in place of what the file held")
     a = ap.parse_args()
     files = []
     for p in a.logs:
         files += sorted(glob.glob(os.path.join(p, "**", "*WoWCombatLog*.txt"), recursive=True)) if os.path.isdir(p) else [p]
-    seen = {}
+    data = {}
+    if os.path.exists(LOGDATA):
+        with open(LOGDATA, encoding="utf-8") as f:
+            data = json.load(f)
+    r, heads = Reader(data), set()
     for p in sorted(files, key=when):                # (the oldest first: a creature's first place is in there)
+        with open(p, "rb") as f:
+            head = hashlib.sha1(f.read(2048)).digest()
+        if head in heads:                            # (a log and its archived copy)
+            continue
+        heads.add(head)
+        r.begin()
         with open(p, encoding="utf-8", errors="replace", newline="\n") as f:
-            for g, u in read(f).items():
-                o = seen.setdefault(g, u)              # (a log and its archived copy hold the same creatures)
-                if o is not u:
-                    o[4] = o[4] or (u[4] if not o[3] else None)
-                    o[5] |= u[5]
-    new = tables(seen)
-    old = {}
-    if os.path.exists(a.out):
+            for ln in f:
+                r.line(ln)
+    new = tables(r)
+    # recorded/ holds places and facts only: what adds up (cstat ...) comes from the app alone, or his logs would count twice
+    old = new if a.all else {}
+    if not a.all and os.path.exists(a.out):
         with open(a.out, encoding="utf-8") as f:
             old = json.load(f)
-    for t, tbl in new.items():
-        for npc, groups in tbl.items():
+    for t in () if a.all else ("clog", "cfact"):
+        for npc, groups in new[t].items():
             for m, rows in groups.items():
                 e = old.setdefault(t, {}).setdefault(npc, {}).setdefault(m, {})
                 for k, n in rows.items():
@@ -178,7 +239,7 @@ def main():
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(old, f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)
     print("combat logs: %d files, %d creatures with a place, %d kinds; facts about %d kinds: %s" % (
-        len(files), sum(1 for u in seen.values() if u[4]), len(new["clog"]), len(new["cfact"]),
+        len(heads), sum(1 for u in r.units.values() if u[4]), len(new["clog"]), len(new["cfact"]),
         ", ".join("%s %d" % (k, sum(len(e.get(k) or {}) for e in new["cfact"].values())) for k in KINDS)))
 
 

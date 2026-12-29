@@ -720,7 +720,7 @@ const clogTests = (async () => {
   check("combat log: the block parses, is one block, has the build and its own id, and names nobody", (() => {
     const lua = require("../lib/lua"), d = lua.parse(b.block.slice(b.block.indexOf("{")));
     return d.id === cl.batchId("x".repeat(48)) && /^[0-9a-f]{12}$/.test(d.id) && d.build === "1.60.1" && d.epoch === 20814 && d.saved === b.saved && same(d, want)
-      && !/Bob|Rex|Player|Creature|Realm/.test(b.block) && b.counts.clog === 4 && b.entries === b.counts.clog + b.counts.cfact && !/^(?!DBCollectorData\b)[A-Za-z_][A-Za-z0-9_]*\s*=/m.test(b.block);
+      && !/Bob|Rex|Player|Creature|Realm/.test(b.block) && b.counts.clog === 4 && b.entries === Object.values(b.counts).reduce((x, y) => x + y, 0) && !/^(?!DBCollectorData\b)[A-Za-z_][A-Za-z0-9_]*\s*=/m.test(b.block);
   })(), b.block.slice(0, 200));
   check("combat log: nothing readable about players or creatures' ids stays in the app's own file", !/Bob|Rex|Player-|Creature-|Realm/.test(JSON.stringify(cl.saveState(s))));
   const saved = s.batch.saved;
@@ -731,7 +731,63 @@ const clogTests = (async () => {
   check("combat log: the archived copy is the same log", r.read === 0);
   fs.writeFileSync(path.join(logs, "WoWCombatLog-122726_080000.txt"), text.replace("07:17:13.984", "08:00:00.000"), "latin1");
   r = await cl.readNew(s, w, { now: T0 + 60000 });
-  check("combat log: the same creatures in another log count once", r.read > 0 && r.news === 0 && same(cl.block(s.batch, "x"), want));
+  check("combat log: the same creatures in another log count once", r.read > 0 && same(cl.block(s.batch, "x"), want));
+  // the numbers (lib/logstats.js): the same answer as tools/clog_stats.py
+  const wantS = JSON.parse(fs.readFileSync(path.join(dir, "expected-stats.json"), "utf8")), dataS = JSON.parse(fs.readFileSync(path.join(dir, "stats-data.json"), "utf8"));
+  const textS = fs.readFileSync(path.join(dir, "WoWCombatLog-stats.txt"), "latin1"), json = (o) => JSON.stringify(sorted(o));
+  const numbers = (only) => {
+    const got = { cstat: {}, cdead: {}, cproc: {} }, rd = new cl.Reader(new Map(), () => { if (only) throw new Error("places and facts again"); }, (...a) => cl.addStat({ ...got, n: 0 }, ...a), { data: dataS, only });
+    rd.begin(); for (const ln of textS.split("\n")) rd.line(ln);
+    return got;
+  };
+  check("combat log numbers: the same answer as the database's own reader, also on their own", json(numbers(false)) === json(wantS) && json(numbers(true)) === json(wantS), json(numbers(false)));
+  // a log that 1.0.43 read without them: read once more for them alone, not cleared before, and nothing counts twice
+  const w2 = path.join(tmp, "wowlog2"), file2 = path.join(w2, "Logs", "WoWCombatLog-122726_235800.txt");
+  fs.mkdirSync(path.dirname(file2), { recursive: true });
+  fs.writeFileSync(file2, textS, "latin1");
+  let n1 = cl.loadState(null, T0);
+  await cl.readNew(n1, w2, { now: T0 });
+  const all1 = cl.block(n1.batch, "x");
+  const o43 = JSON.parse(JSON.stringify(cl.saveState(n1)));
+  for (const f of Object.values(o43.files)) delete f.st;
+  for (const t of ["cstat", "cdead", "cproc"]) delete o43.batch[t];
+  for (const u of o43.units) u[7] = u[7].split(" ").filter((k) => !"apdbo".includes(k[0])).join(" ");
+  o43.batch.sent = o43.batch.saved; o43.batch.sentEntries = 5;
+  const saved43 = o43.batch.saved;
+  let n2 = cl.loadState(o43, T0);
+  const kept43 = cl.clearSent(n2, w2, { from: 0, running: false });
+  const r2 = await cl.readNew(n2, w2, { now: T0 });
+  const all2 = cl.block(n2.batch, "x");
+  check("combat log numbers: a log 1.0.43 read is read once more for them alone, and not deleted before", kept43.files === 0 && r2.news > 0 && n2.batch.saved > saved43
+    && ["clog", "cfact", "cstat", "cdead", "cproc"].every((t) => json(all1[t]) === json(all2[t])), [kept43, r2]);
+  n2 = again(n2);
+  const r3 = await cl.readNew(n2, w2, { now: T0 });
+  fs.appendFileSync(file2, textS.split("\r\n").slice(2, 6).join("\r\n") + "\r\n", "latin1");
+  await cl.readNew(n2, w2, { now: T0 });
+  const all3 = cl.block(n2.batch, "x");
+  check("combat log numbers: once only; a creature known from before is no longer taken as untouched", r3.read === 0 && json(all3.cstat["9001"].a) === json(all1.cstat["9001"].a) && json(all3.cstat["9001"].m) === json(all1.cstat["9001"].m)
+    && json(all3.cstat["9001"].w) === json(all1.cstat["9001"].w) && all3.cstat["9001"].u.h > all1.cstat["9001"].u.h);
+  // a log that can't be read to its end: nothing counts twice at the next try, neither new ones nor the ones read once more
+  const w3 = path.join(tmp, "wowlog3"), file3 = path.join(w3, "Logs", "WoWCombatLog-122726_235900.txt"), long = textS + textS.split("\r\n").slice(1).join("\r\n").repeat(1100);
+  fs.mkdirSync(path.dirname(file3), { recursive: true });
+  fs.writeFileSync(file3, long, "latin1");
+  const read0 = fs.readSync, failAt = (n) => { let k = 0; fs.readSync = (...a) => { if (a[3] > 2048 && ++k === n) { const e = new Error("EBUSY"); e.code = "EBUSY"; throw e; } return read0(...a); }; };
+  const whole3 = cl.loadState(null, T0); await cl.readNew(whole3, w3, { now: T0 });
+  const cut3 = cl.loadState(null, T0);
+  failAt(3); await cl.readNew(cut3, w3, { now: T0 }); fs.readSync = read0;
+  const off3 = Object.values(cut3.files)[0].off;
+  await cl.readNew(cut3, w3, { now: T0 });
+  const sums = (s) => { const x = cl.block(s.batch, "x"); return [x.cdead, x.cstat["9002"].v, x.cstat["9001"].r, x.cstat["9001"].u]; };
+  check("combat log: a read error half way loses nothing and counts nothing twice", long.length > 9e6 && off3 > 4e6 && off3 < long.length && json(sums(cut3)) === json(sums(whole3)), [long.length, off3]);
+  const old3 = JSON.parse(JSON.stringify(cl.saveState(whole3)));
+  for (const f of Object.values(old3.files)) delete f.st;
+  for (const t of ["cstat", "cdead", "cproc"]) delete old3.batch[t];
+  for (const u of old3.units) u[7] = u[7].split(" ").filter((k) => !"apdbo".includes(k[0])).join(" ");
+  const re3 = cl.loadState(old3, T0);
+  failAt(3); await cl.readNew(re3, w3, { now: T0 }); fs.readSync = read0;
+  const none3 = Object.keys(cl.block(re3.batch, "x").cstat).length;
+  await cl.readNew(re3, w3, { now: T0 });
+  check("combat log: ... nor in the second reading of an old log", none3 === 0 && json(cl.block(re3.batch, "x").cstat) === json(cl.block(whole3.batch, "x").cstat) && json(sums(re3)) === json(sums(whole3)));
   // a full or old batch is closed, the next one has a number of its own
   await cl.readNew(s, w, { now: T0 + 8 * 86400000 });
   check("combat log: a new batch after a week, the old one kept until it is sent", s.done.length === 1 && s.done[0].epoch === 20814 && s.batch.epoch === 20822 && s.batch.n === 0 && same(cl.block(s.done[0], "x"), want));

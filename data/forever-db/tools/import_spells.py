@@ -8,7 +8,7 @@ from the game.
                cancelled), rng = {min, max} yards, cost = power cost, pct = % of base mana, ptype = power type
                (0 mana, 1 rage, 3 energy ...), cd = ms, ccd = category ms, gcd = ms, reag = {item: count},
                lvl = spell level, base = base level, max = max level, focus = spell focus (sfocus), school = mask}
-  talent[id] = {tab = talent tab, tier, col, ranks = {spell, ...}, pre = {talent, rank}}
+  talent[node id] = {tab = talent tab, tier, col, ranks = {its spell, once a point}, pre = {talent, rank - 1}} (trait_talents)
   ttab[id]   = {n = name, cls = class mask, pet = pet talent mask, order, icon}
   iset[id]   = {n = name, items = {item, ...}, bonus = {{pieces, spell}, ...}, skill, skillRank}
   sfocus[id] = name of a spell focus ("Moonwell", "Anvil", "Forge" ...)
@@ -56,6 +56,82 @@ def by(rows, key="ID"):
     return out
 
 
+def trait_talents(T, ttab):
+    """WoW Forever's own talents. The game keeps them in the Trait tables, one tree a class; the client's Talent table still holds
+    Classic's (432 that nobody can take, 2026-12-29): it only says which third of a class tree is Arms, Fury ... (the talents both have).
+    talent[node] = {tab, tier 0-6, col 0-3, ranks {the same spell once a point}, pre {node, its last rank}}; the ids are what C_Traits calls node ids."""
+    classes = {num(r.get("TraitTreeID")): num(r.get("SkillLineID")) for r in T("SkillLineXTraitTree")}
+    masks = {}
+    for r in T("SkillRaceClassInfo"):
+        masks.setdefault(num(r.get("SkillID")), set()).add(num(r.get("ClassMask")))
+    nodes = {num(r["ID"]): r for r in T("TraitNode") if num(r.get("TraitTreeID")) in classes}
+    entry, entries, defs = {}, by(T("TraitNodeEntry")), by(T("TraitDefinition"))
+    for r in T("TraitNodeXTraitNodeEntry"):
+        if num(r.get("TraitNodeID")) in nodes:
+            entry.setdefault(num(r["TraitNodeID"]), []).append(num(r.get("TraitNodeEntryID")))
+    old = {}
+    for r in T("Talent"):
+        ranks = [num(x) for x in cols(r, "SpellRank") if num(x)] or [num(r.get("SpellID"))]
+        old[ranks[0]] = num(r.get("TabID"))
+    # the points a row needs: a group's condition (points spent in the tree it belongs to)
+    conds, need = by(T("TraitCond")), {}
+    group = {}
+    for r in T("TraitNodeGroupXTraitCond"):
+        c = conds.get(num(r.get("TraitCondID")))
+        if c and num(c.get("CondType")) == 0 and num(c.get("SpentAmountRequired")):
+            group.setdefault(num(r.get("TraitNodeGroupID")), []).append(num(c["SpentAmountRequired"]))
+    for r in T("TraitNodeGroupXTraitNode"):
+        for n in group.get(num(r.get("TraitNodeGroupID")), ()):
+            i = num(r.get("TraitNodeID"))
+            need[i] = max(need.get(i, 0), n)
+    out, bad = {}, []
+    for tree, line in classes.items():
+        mine = sorted((i for i, r in nodes.items() if num(r["TraitTreeID"]) == tree), key=lambda i: num(nodes[i]["PosX"]))
+        # three trees side by side: the two widest gaps part them
+        xs = sorted({num(nodes[i]["PosX"]) for i in mine})
+        gaps = sorted(sorted(range(1, len(xs)), key=lambda k: xs[k - 1] - xs[k])[:2])
+        starts = [xs[0]] + [xs[k] for k in gaps]
+        top = min(num(nodes[i]["PosY"]) for i in mine)
+        row = {i: round((num(nodes[i]["PosY"]) - top) / 600) for i in mine}          # (two warlock talents sit 10 too high)
+        third = {i: sum(num(nodes[i]["PosX"]) >= s for s in starts) - 1 for i in mine}
+        spell = {i: num(defs[num(entries[entry[i][0]]["TraitDefinitionID"])]["SpellID"]) for i in mine if len(entry.get(i) or ()) == 1}
+        tabs = {}
+        for n in range(3):
+            votes = {}
+            for i in mine:
+                t = old.get(spell.get(i))
+                if third[i] == n and t in ttab and ttab[t].get("cls") in masks.get(line, ()):
+                    votes[t] = votes.get(t, 0) + 1
+            best = max(votes, key=votes.get) if votes else None
+            if best is None or votes[best] * 2 <= sum(votes.values()):
+                bad.append("tree %s part %d: %s" % (tree, n, votes))
+            tabs[n] = best
+        if len(starts) != 3 or len(set(tabs.values())) != 3 or set(row.values()) != set(range(7)):
+            bad.append("tree %s: %s starts, tabs %s, rows %s" % (tree, starts, tabs, sorted(set(row.values()))))
+            continue
+        step = min(b - a for a, b in zip(xs, xs[1:]))
+        seen = set()
+        for i in mine:
+            tier, col = row[i], (num(nodes[i]["PosX"]) - starts[third[i]]) / step
+            place = (third[i], tier, col)
+            if i not in spell or col != int(col) or not 0 <= col <= 3 or need.get(i, 0) != 5 * tier or place in seen:
+                bad.append("talent %s: row %d, column %s, asks for %s points, %d entries" % (i, tier, col, need.get(i, 0), len(entry.get(i) or ())))
+                continue
+            seen.add(place)
+            out[i] = {"tab": tabs[third[i]], "tier": tier, "col": int(col), "ranks": [spell[i]] * num(entries[entry[i][0]]["MaxRanks"])}
+    for r in T("TraitEdge"):
+        a, b = num(r.get("LeftTraitNodeID")), num(r.get("RightTraitNodeID"))
+        if num(r.get("Type")) in (2, 3) and a in out and b in out and out[a]["tier"] <= out[b]["tier"]:
+            # (2, 3: the one on the right asks for the left one, full; drawn both ways it can only be the upper one)
+            if "pre" in out[b]:
+                bad.append("talent %s asks for two" % b)
+            out[b]["pre"] = [a, len(out[a]["ranks"]) - 1]
+    if bad or not out:
+        sys.exit("talents: the client's trait trees aren't what they were - not written: %s" % "; ".join(bad[:8]))
+    print("talents: %d in %d trees" % (len(out), len({e["tab"] for e in out.values()})))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("build")
@@ -81,19 +157,9 @@ def main():
             continue
         ttab[i] = {k: v for k, v in (("n", r.get("Name_lang")), ("cls", num(r.get("ClassMask"))), ("pet", num(r.get("PetTalentMask"))),
                                      ("order", num(r.get("OrderIndex"))), ("icon", num(r.get("SpellIconID")))) if v not in (None, "")}
-    for r in T("Talent"):
-        i = num(r.get("ID"))
-        if i is None:
-            continue
-        ranks = [num(x) for x in cols(r, "SpellRank") if num(x)]
-        if not ranks and num(r.get("SpellID")):
-            ranks = [num(r.get("SpellID"))]
-        pre = [[num(t_), num(rk) or 0] for t_, rk in zip(cols(r, "PrereqTalent"), cols(r, "PrereqRank")) if num(t_)]
-        e = {"tab": num(r.get("TabID")), "tier": num(r.get("TierID")), "col": num(r.get("ColumnIndex")), "ranks": ranks}
-        if pre:
-            e["pre"] = pre[0] if len(pre) == 1 else pre
-        talent[i] = e
-        want.update(ranks)
+    talent = trait_talents(T, ttab)
+    for e in talent.values():
+        want.update(e["ranks"])
 
     # --- item sets and their bonuses
     iset = {}
@@ -375,6 +441,12 @@ def main():
                 lockpick[i] = num(sk) or 0
             elif i and num(ty) == 2 and num(ix) in (2, 3) and i not in glock:
                 glock[i] = ["h" if num(ix) == 2 else "m", num(sk) or 0]
+    # enchants: ench[id] = [name, [effect kind, spell], ...] (kind 1 = chance on hit, 3 = while worn, 7 = on use)
+    ench = {}
+    for r in T("SpellItemEnchantment"):
+        i = num(r.get("ID"))
+        if i:
+            ench[i] = [r.get("Name_lang") or ""] + [[num(k), num(v)] for k, v in zip(cols(r, "Effect"), cols(r, "EffectArg")) if num(k) in (1, 3, 7) and num(v)]
     # flight costs: TaxiPath -> tcost["from>to"] = copper
     tcost = {}
     for r in T("TaxiPath"):
@@ -391,7 +463,7 @@ def main():
         sys.exit("spells: %d tables could not be fetched (%s) - not written" % (len(src.failed), ", ".join(src.failed[:8])))
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus,
-                   "smake": smake, "lockpick": lockpick, "glock": glock, "tcost": tcost, "sla": sla_out,
+                   "smake": smake, "lockpick": lockpick, "glock": glock, "tcost": tcost, "ench": ench, "sla": sla_out,
                    "slagone": {str(x): 1 for x in sla_gone}, "sbuild": {"build": a.build},
                    "sobj": sobj, "isparse": isparse, "rfac": rfac, "ftrep": ftrep, "rfaci": rfaci,
                    "drule": {"rules": drule}, "ipic": ipic, "item": item_rows, "iprice": iprice_c, "iinfo": iinfo, "qclient": qclient,
