@@ -287,7 +287,7 @@ the addon's data. `item` is an item ID or link.
 |---|---|
 | `quest` | `id` (the quest ID), `name`, `zoneId`, `level`, `reqLevel`, `minLevel`, `reqRace`, `reqClass` (race and class masks) |
 | `drop` | `npc`, `npcId`, `zoneId`, `zone` (the dungeon or raid), `pct` (drop chance in %), `boe`, `raid` |
-| `boe` | a Bind on Equip drop, from the Auction House: `dungeon` with its `zone` and `zoneId`, else a world drop |
+| `boe` | a Bind on Equip drop, from the Auction House: `dungeon` with its `zone` and `zoneId`, `auction` when nothing says where it comes from, else a world drop |
 | `vendor` | `npc`, `npcId`, `zoneId`, `x`, `y` (map coordinates in %), `price` (in copper), `repFaction`, `repStanding` (the reputation it needs: faction ID and standing, 5 = Friendly ... 8 = Exalted) |
 | `crafted` | `spellId` (the recipe), `profession`, `skill` (the skill it needs), `bop` (the crafter keeps it) |
 

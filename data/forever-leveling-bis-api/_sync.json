@@ -3,16 +3,16 @@
  "file_count": 1,
  "files": {
   "README.md": {
-   "bytes": 26862,
-   "sha256": "67d15a644e10a46620e0663fee32c398fa84260f39638b6173dfd9a6f182a390"
+   "bytes": 26911,
+   "sha256": "eaa3c067bd44f186221012f73807af499ce8a2e77f30b51d1651408ad1cd2518"
   }
  },
- "last_changed_utc": "2026-12-22T18:28:50Z",
+ "last_changed_utc": "2026-12-30T16:20:48Z",
  "source": "https://github.com/thunder426/ForeverLevelingBiS-API",
- "total_bytes": 26862,
+ "total_bytes": 26911,
  "upstream_commit": {
-  "date": "2026-12-21T02:37:48Z",
-  "message": "API reference for v1.21.0",
-  "sha": "289c1bdb675eae4f082b62626dfbef05ce03f06b"
+  "date": "2026-12-29T20:20:45Z",
+  "message": "API reference for v1.23.1",
+  "sha": "14accab586ef711d234a606b98bfb68d7198ffd9"
  }
 }
