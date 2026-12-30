@@ -3,11 +3,15 @@
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import { convertV4MiniflareOptions, Miniflare, Response } from 'miniflare';
+import { exportJWK, generateKeyPair, SignJWT } from 'jose';
 import { build } from 'vite';
-import { unstable_getMiniflareWorkerOptions as readConfig } from 'wrangler';
+import { unstable_getMiniflareWorkerOptions as readConfig, unstable_readConfig as readFile } from 'wrangler';
 
 const ORIGIN = 'https://analyzeforever.aroncreates.com';
-let mf, bare, calls, human, discordStatus, wcl, address = 0;
+const TEAM = 'https://team.cloudflareaccess.com';
+const { privateKey, publicKey } = await generateKeyPair('RS256');
+const stranger = await generateKeyPair('RS256');
+let mf, bare, open, gated, calls, human, discordStatus, wcl, claude, address = 0;
 
 function outside(request) {
   const url = new URL(request.url);
@@ -28,34 +32,46 @@ function outside(request) {
       return wcl(question);
     });
   }
+  if (request.url === TEAM + '/cdn-cgi/access/certs') return exportJWK(publicKey).then((key) => Response.json({ keys: [{ ...key, kid: 'k', alg: 'RS256' }] }));
+  if (url.hostname === 'claude.test') {
+    return request.json().then(({ text }) => {
+      calls.push({ text, token: request.headers.get('Authorization') });
+      return claude();
+    });
+  }
   throw new Error('Unexpected request to ' + url.hostname);
 }
 
 before(async () => {
   const { output } = await build({
-    configFile: false, publicDir: false, logLevel: 'error',
+    configFile: false, publicDir: false, logLevel: 'error', ssr: { noExternal: true, target: 'webworker' },
     build: { ssr: 'worker/index.ts', write: false, rollupOptions: { output: { format: 'es' } } },
   });
   assert.equal(output.length, 1);
   const script = output[0].code;
   const { workerOptions } = readConfig('wrangler.jsonc');
-  const { compatibilityDate, compatibilityFlags, ratelimits, bindings, durableObjects, d1Databases } = workerOptions;
+  const { compatibilityDate, compatibilityFlags, ratelimits, durableObjects, d1Databases } = workerOptions;
+  // Straight from the file: workerOptions also holds the secrets of a local .dev.vars.
+  const { vars } = readFile({ config: 'wrangler.jsonc' });
   const make = (secrets) => new Miniflare(convertV4MiniflareOptions({
     modules: [{ type: 'ESModule', path: 'index.mjs', contents: script }],
     compatibilityDate, compatibilityFlags, ratelimits, durableObjects, d1Databases,
-    bindings: { ...bindings, ...secrets },
+    bindings: { ...vars, ...secrets },
     outboundService: outside,
   }));
-  mf = make({ TURNSTILE_SECRET: 'test', DISCORD_WEBHOOK_URL: 'https://discord.test/hook', WCL_CLIENT_ID: 'id', WCL_CLIENT_SECRET: 'test' });
+  mf = make({ TURNSTILE_SECRET: 'test', DISCORD_WEBHOOK_URL: 'https://discord.test/hook', WCL_CLIENT_ID: 'id', WCL_CLIENT_SECRET: 'test', CLAUDE_ASK_URL: 'https://claude.test/fire', CLAUDE_ASK_TOKEN: 'ask-token', ACCESS_TEAM: 'team', ACCESS_AUD: 'aud', ASK_LOCAL: '1' });
   bare = make({});
-  await Promise.all([mf.ready, bare.ready]);
+  gated = make({ ACCESS_TEAM: 'team', ACCESS_AUD: 'aud' });
+  open = make({ CLAUDE_ASK_URL: 'https://claude.test/fire', CLAUDE_ASK_TOKEN: 'ask-token', ASK_LOCAL: '1' });
+  await Promise.all([mf.ready, bare.ready, open.ready, gated.ready]);
 });
-after(() => Promise.all([mf?.dispose(), bare?.dispose()]));
+after(() => Promise.all([mf?.dispose(), bare?.dispose(), open?.dispose(), gated?.dispose()]));
 beforeEach(() => {
   calls = [];
   human = { success: true, action: 'report', hostname: new URL(ORIGIN).hostname };
   discordStatus = 204;
   wcl = () => Response.json({ data: { reportData: { report: { code: 'x' } } } });
+  claude = () => Response.json({ type: 'routine_fire' });
   address++;
 });
 
@@ -166,6 +182,8 @@ test('a public report is read with the site\'s client and then kept', async () =
 
 test('only the app\'s own questions are passed on', async () => {
   for (const query of ['', 'q=other&code=' + code('b'), 'q=toString&code=' + code('b'), 'q=report&code=short',
+    // The weekly report's questions would use up the allowance visitors share.
+    'q=parses&code=' + code('b'), 'q=guildLogs&guild=1&start=0&end=1&page=1',
     'q=prep&code=' + code('b'), `q=events&code=${code('b')}&fight=1&start=9&end=1`,
     `q=snapshots&code=${code('b')}`, `q=consumed&code=${code('b')}&start=0`,
     `q=consumed&code=${code('b')}&start=0&filter=` + encodeURIComponent('ability.id IN (1) OR 1=1'),
@@ -207,4 +225,100 @@ test('one address can pass on 60 questions a minute', async () => {
   const seen = [];
   for (let i = 1; i <= 61; i++) seen.push((await ask(`q=prep&code=${code('d')}&fight=${i}`)).status);
   assert.deepEqual([seen.filter((status) => status === 200).length, seen[60]], [60, 429]);
+});
+
+// ---------- Questions about the weekly report ----------
+
+const PLAN = { cannot: '', week: 'shown', values: [{ measure: 'parse', of: [], change: false }], order: 'highest', role: 'healer', classes: [], specs: [], players: [], minBosses: 3, limit: 10 };
+const token = ({ email = `raider${address}@example.com`, issuer = TEAM, audience = 'aud', expires = '1h', key = privateKey } = {}) =>
+  new SignJWT({ email }).setProtectedHeader({ alg: 'RS256', kid: 'k' }).setIssuer(issuer).setAudience(audience).setIssuedAt().setExpirationTime(expires).sign(key);
+const QUESTION = { question: 'Who were the top healers?', context: { weeksAgo: 1, raids: [{ name: 'Hyjal Summit', bosses: ['Anara Chillwind'] }] }, earlier: [] };
+const askWeek = async (body = QUESTION, { jwt, to = mf, path = '/api/ask', method = 'POST', type = 'application/json' } = {}) => to.dispatchFetch(ORIGIN + path, {
+  method, redirect: 'manual', headers: { 'Content-Type': type, ...(jwt && { 'Cf-Access-Jwt-Assertion': jwt }) }, body: method === 'GET' ? undefined : JSON.stringify(body),
+});
+
+/** What the page and Claude's run do after a question. */
+const state = async (id, jwt, to = mf) => { const r = await askWeek(undefined, { jwt, to, method: 'GET', path: '/api/ask?id=' + id }); return [r.status, await r.json()]; };
+const sendPlan = async (key, plan, to = mf) => (await send({ key, plan }, { path: '/api/plan', to })).status;
+const keyIn = ({ text }) => text.match(/^Answer key: (\S+)/)[1];
+const own = (question) => ({ ...QUESTION, question });
+
+test('a signed-in question starts one run, and its plan reaches only the person who asked', async () => {
+  const jwt = await token(), other = await token({ email: 'other@example.com' });
+  const { id } = await (await askWeek(QUESTION, { jwt })).json();
+  assert.equal(calls[0].token, 'Bearer ask-token');
+  assert.match(calls[0].text, /last week[^]*Anara Chillwind[^]*Question: Who were the top healers/);
+  const key = keyIn(calls[0]);
+  assert.notEqual(key, id);
+  assert.ok(!calls[0].text.includes(id) && !calls[0].text.includes('@'));
+  assert.deepEqual(await state(id, jwt), [200, { ok: true, waiting: true }]);
+  assert.equal(await sendPlan(key, { ...PLAN, week: 'next' }), 400);
+  assert.equal(await sendPlan(id, PLAN), 404);
+  assert.equal(await sendPlan(key, PLAN), 200);
+  assert.equal(await sendPlan(key, { ...PLAN, limit: 1 }), 404);
+  assert.deepEqual((await state(id, jwt))[1].plan, PLAN);
+  assert.equal((await state(id, other))[0], 404);
+  assert.equal((await state(id, undefined))[0], 401);
+  // The same question again needs no run.
+  assert.deepEqual((await (await askWeek(QUESTION, { jwt })).json()).plan, PLAN);
+  assert.equal(calls.length, 1);
+});
+
+test('a follow-up brings the earlier question and its plan', async () => {
+  await askWeek({ ...QUESTION, question: 'and only druids?', earlier: [{ question: 'Top healers?', plan: PLAN }] }, { jwt: await token() });
+  assert.match(calls[0].text, /Earlier question: Top healers\?\nIts plan: \{"cannot"[^]*Question: and only druids\?$/);
+});
+
+test('a question without a valid Access token never reaches Claude', async () => {
+  const wrong = [undefined, 'x', await token({ key: stranger.privateKey }), await token({ audience: 'other' }), await token({ issuer: 'https://other.cloudflareaccess.com' }), await token({ expires: '-1h' }), await token({ email: '' })];
+  // ASK_LOCAL is set here too: it must not open a Worker that has Access.
+  for (const jwt of wrong) assert.equal((await askWeek(QUESTION, { jwt })).status, 401);
+  assert.equal((await askWeek(undefined, { path: '/api/ask/sign-in', method: 'GET' })).status, 401);
+  assert.deepEqual(calls, []);
+});
+
+test('questions are off without Access, and open locally with ASK_LOCAL', async () => {
+  assert.equal((await askWeek(QUESTION, { to: bare })).status, 503);
+  assert.equal((await askWeek(QUESTION, { to: open })).status, 200);
+});
+
+test('Access is checked before the task is connected', async () => {
+  assert.equal((await askWeek(QUESTION, { to: gated })).status, 401);
+  assert.equal((await askWeek(QUESTION, { to: gated, jwt: await token({ audience: 'other' }) })).status, 401);
+  assert.equal((await askWeek(QUESTION, { to: gated, jwt: await token() })).status, 503);
+});
+
+test('signing in returns to the weekly report and nowhere else', async () => {
+  const jwt = await token();
+  const back = async (to) => (await askWeek(undefined, { jwt, method: 'GET', path: '/api/ask/sign-in?' + new URLSearchParams({ back: to }) })).headers.get('Location');
+  assert.equal(await back('/week/123456/2026-12-23?compare=Ann'), '/#/week/123456/2026-12-23?compare=Ann');
+  for (const bad of ['https://evil.example', '//evil.example', '/week\r\nX: y', '/weekend', '']) assert.equal(await back(bad), '/#/week');
+});
+
+test('bad questions are refused before Claude is asked', async () => {
+  const jwt = await token();
+  for (const [body, status] of [[{ ...QUESTION, question: '' }, 400], [{ ...QUESTION, question: 'x'.repeat(501) }, 400], [{ ...QUESTION, context: {} }, 400], [{ ...QUESTION, earlier: [{ question: 'x', plan: {} }] }, 400], [{ ...QUESTION, more: 'x'.repeat(40_000) }, 413]]) assert.equal((await askWeek(body, { jwt })).status, status);
+  assert.equal((await askWeek(QUESTION, { jwt, type: 'text/plain' })).status, 415);
+  assert.equal((await askWeek(QUESTION, { jwt, method: 'PUT' })).status, 405);
+  assert.equal((await askWeek(undefined, { jwt, method: 'GET' })).status, 404);
+  assert.equal((await askWeek(QUESTION, { jwt, path: '/api/ask/other' })).status, 404);
+  assert.deepEqual(calls, []);
+});
+
+test('a task that is busy or refuses is told, and the question is forgotten', async () => {
+  const jwt = await token();
+  claude = () => Response.json({}, { status: 429, headers: { 'Retry-After': '600' } });
+  const busy = await askWeek(own('busy?'), { jwt });
+  assert.equal(busy.status, 503);
+  assert.match((await busy.json()).error, /10 minutes/);
+  claude = () => Response.json({ error: { message: 'x' } }, { status: 401 });
+  assert.equal((await askWeek(own('refused?'), { jwt })).status, 502);
+  for (const call of calls) assert.equal(await sendPlan(keyIn(call), PLAN), 404);
+});
+
+test('one person can ask ten questions a minute', async () => {
+  const jwt = await token();
+  const statuses = [];
+  for (let i = 0; i < 11; i++) statuses.push((await askWeek(QUESTION, { jwt })).status);
+  assert.deepEqual([statuses.slice(0, 10).every((s) => s === 200), statuses[10]], [true, 429]);
 });

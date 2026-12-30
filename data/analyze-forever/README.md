@@ -50,14 +50,21 @@ npm run check      # types, tests, build, licence list, secret scan
 7. **Analysis Reference** - the rules and provider data behind the recommendations, warnings and totals: per class and spec,
    per boss ability, per consumable, and those shared by all reports. Each one names its sources and has a flag to report it.
    A link can open one rule for one game version.
+8. **Weekly Report** - every raid a guild logged in a week, per player: best parse on each boss, gold spent on consumables, and one
+   score. Tick players to compare them side by side. Open a guild with a link to it, one of its logs or a member. It always
+   needs a sign-in. The rules are under Shared Rules in the Analysis Reference. People let in by Cloudflare Access can ask
+   questions about the raids in their own words (`docs/ask.md`).
 
 ## Documentation
 
 * `docs/replay.md` - how the positioning replay, hover cards and add focus work, and what the logs cannot tell.
-* `docs/callouts.md` - what the replay calls out (mistakes, missed opportunities and cooldowns), per boss, and how to add to it.
+* `docs/callouts.md` - which real pulls the replay's callouts were checked on, what waits for a log, and how to add one.
 * `docs/game-versions.md` - how a pull is matched to the guides of its patch, and what to do when a patch comes out.
 * `docs/discord-bot.md` - the Discord bot that starts Claude on reports: how it works, setup and local runs.
+* `docs/ask.md` - questions about the weekly report: how an answer is made, who may ask, setup.
 * `docs/live-logging.md` - following a log while it is uploaded: the refresh button, Warcraft Logs' limits, and what is not built.
+* `knowledge/` - the knowledge base: what Analysis Reference says, one Markdown page per subject. Start with its `README.md`.
+* `docs/reference-check.md` - the hook that keeps Analysis Reference and the code in step.
 * `docs/NON_FUNCTIONAL_REQUIREMENTS.md` - requirements; `docs/DECISIONS.md` - trade-offs, with dates.
 * `docs/design.md` - colors, type and layout.
 * `docs/THIRD_PARTY.md` - licences of the npm packages.
@@ -112,22 +119,5 @@ such endpoint and always needs a sign-in.
 
 ## Code map
 
-* `worker/` - the site's server code: public reports, problem reports and the Discord bot.
-* `test/` - tests for the server code, and a hit-ring check for the replay.
-* `scripts/` - the checks behind `npm run check`, and tools that rebuild item IDs and boss rooms.
-* `src/wcl/` - PKCE auth and GraphQL loader (pagination, normalization into `src/types.ts`).
-* `src/analysis/overview.ts` - overview rows, damage sources, boss cast timeline.
-* `src/analysis/pullList.ts` - which pulls are listed, and which are new after a refresh.
-* `src/analysis/preparation.ts` - role groups, consumable and raid buff sorting, enchant checks.
-* `src/analysis/raidBuffs.ts` - who had which raid buff at the pull, from the buff events.
-* `src/components/Preparation.tsx` - the Preparation tab.
-* `src/components/Replay.tsx` - playback, mechanic selection, and pull comparison.
-* `src/analysis/replay.ts` - sample interpolation, cast pairing, and hit attribution.
-* `src/replay/scene.ts` - 3D positioning, shared cameras, and local art.
-* `src/replay/follow.ts` - what the follow camera keeps in view.
-* `src/replay/rooms.ts` - boss room table (pins, models, ability art).
-* `src/replay/wowf.ts` - packed mesh decoder, floor heights, room and model loading.
-* `src/replay/effects.ts` - spell effects, weather and model poses after the WoWF Guides engine, placed at logged cast and hit times and positions.
-* `src/analysis/gameVersion.ts` - game versions, and picking the guides that belong to a pull.
-* `src/analysis/mechanicRules.ts` - who each boss ability should hit.
-* `src/reference/` - Analysis Reference. It reads the rules above; `items.ts` and `shared.ts` describe those that are only code.
+[`.claude/skills/code-map/SKILL.md`](.claude/skills/code-map/SKILL.md) lists every source file and what it holds. Claude Code reads it as a skill,
+and a test fails when a file is missing from it. Rules for AI agents are in [AGENTS.md](AGENTS.md).

@@ -5,13 +5,13 @@ const path = require("path");
 const crypto = require("crypto");
 const lua = require("./lua");
 
-const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "gift", "lootq", "corpse", "lpick", "skup", "pick"];          // (lootq / corpse: collector 2026-12-26, requests-sync-app R-12)
+const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "gift", "lootq", "corpse", "lpick", "skup", "pick", "trn", "rback"];          // (lootq / corpse: collector 2026-12-26, requests-sync-app R-12)
 const LABELS = {
   loot: "Loot sources", skinl: "Skinning", gold: "Money per kill", vend: "Vendors", svc: "NPC services", qst: "Quests",
   npc: "NPCs", obj: "Objects", item: "Items", sp: "Map spots", de: "Disenchanting", ftime: "Flight times", ah: "Auction house scans",
   ahsold: "Finished auctions", drun: "Dungeon runs", kxp: "XP per kill", gift: "Gossip hand-overs", relay: "Carried for others",
   lootq: "Quest item drops", corpse: "Empty corpses", lpick: "Lockpicks", clog: "Creature places (combat log)", cfact: "Creature facts (combat log)",
-  cstat: "Creature stats (combat log)", cdead: "Danger spots (combat log)", cproc: "Procs (combat log)", skup: "Skill-ups", pick: "Picked pockets",
+  cstat: "Creature stats (combat log)", cdead: "Danger spots (combat log)", cproc: "Procs (combat log)", skup: "Skill-ups", pick: "Picked pockets", trn: "Trainers", rback: "Rares seen again",
 };
 const size = (t) => (t && typeof t === "object" ? Object.keys(t).length : 0);
 // auction house tables count what's inside each house / rule set (scans, finished auctions), not the houses
@@ -92,7 +92,7 @@ function readBatch(file, account) {
   if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
   let block = lua.block(text, "DBCollectorData");
   if (!block) return null;
-  for (const k of ["recent", "pend", "rpend", "ahseen", "installSaid", "installAt", "clogOn", "clogSaid"]) block = lua.dropKey(block, k);   // (installs of collector v8 before DBCollectorLocal)
+  for (const k of ["recent", "pend", "rpend", "ahseen", "rkill", "installSaid", "installAt", "clogOn", "clogSaid"]) block = lua.dropKey(block, k);   // (installs of collector v8 before DBCollectorLocal)
   const ds = dropSent(block);
   block = ds.text;
   const data = ds.data || lua.parse(block.slice(block.indexOf("{")));
@@ -117,7 +117,7 @@ function readBatch(file, account) {
   return {
     account: crypto.createHash("sha256").update(account).digest("hex").slice(0, 12),
     id: data.id, epoch: Number(data.epoch) || 1, saved: Number(data.saved) || 0,
-    recording: data.on !== false, logs: data.clog !== false, counts, entries, block, bytes: Buffer.byteLength(block), ahUpTo,
+    recording: data.on !== false, logs: data.clog !== false, loc: String(data.loc || ""), counts, entries, block, bytes: Buffer.byteLength(block), ahUpTo,
   };
 }
 // the last read of each SavedVariables file, by its time and size: the app asks for its status often

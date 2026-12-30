@@ -10,5 +10,5 @@ export const LOOKS: Record<SeasonId, Look> = {
   'new-year': newYear, 'lunar-new-year': lunarNewYear, valentines, ramadan, 'eid-al-fitr': eid, 'st-patricks': stPatricks, 'april-fools': aprilFools,
   easter, 'may-day': mayDay, 'mothers-day': mothersDay, midsummer, 'hungary-august-20': august20, 'back-to-school': backToSchool, oktoberfest, halloween, thanksgiving, christmas,
 };
-export { LogoArt, SceneArt } from './parts';
+export { LogoArt, SceneArt, SeasonButton } from './parts';
 export { Overlay } from './Overlay';

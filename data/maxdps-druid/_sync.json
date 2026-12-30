@@ -138,9 +138,5 @@
  "last_changed_utc": "2026-12-28T19:25:27Z",
  "source": "https://github.com/kaminaris/MaxDps-Druid",
  "total_bytes": 349629,
- "upstream_commit": {
-  "date": "2026-12-28T11:59:58Z",
-  "message": "Update All Forever",
-  "sha": "065aae16ffe55ced278bf8c6b64cd7dca6ff6375"
- }
+ "upstream_commit": {}
 }

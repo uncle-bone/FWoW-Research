@@ -34,15 +34,15 @@ export interface GameplayRow {
 /** Shortest gap worth listing on its own. Shorter ones still count towards the total. */
 export const LONG_GAP = 2000;
 
-const GCD = 1500;
-const FAST_GCD = 1000;
-/** Cat Form abilities, which like all Rogue abilities have a 1 second global cooldown. */
-const CAT = /^(Shred|Claw|Rake|Rip|Ferocious Bite|Mangle \(Cat\)|Tiger's Fury|Pounce|Ravage|Savage Roar)\b/;
+export const GCD = 1500;
+export const FAST_GCD = 1000;
+/** What has the shorter global cooldown, besides all Rogue abilities: Cat Form, totems and Reckless Swings. */
+const FAST = /Totem$|^(Reckless Swings|Shifting Power|Shred|Claw|Rake|Rip|Ferocious Bite|Mangle \(Cat\)|Tiger's Fury|Pounce|Ravage|Savage Roar)\b/;
 
 /** Channelled spells and their full length. The log only marks where they start. */
 const CHANNELS: Record<string, number> = {
   'Mind Flay': 3000, Wrack: 6000, Evocation: 8000, Blizzard: 8000, Hurricane: 10_000, Tranquility: 10_000,
-  Penance: 2000, 'Rain of Fire': 8000, Hellfire: 15_000, 'Drain Life': 5000, 'Drain Mana': 5000, 'Drain Soul': 15_000,
+  'Rain of Fire': 8000, Hellfire: 15_000, 'Drain Life': 5000, 'Drain Mana': 5000, 'Drain Soul': 15_000,
   'Health Funnel': 10_000, Volley: 6000, 'First Aid': 8000,
 };
 
@@ -51,26 +51,28 @@ export const NOT_CASTS = new Set([0, 1, 75, 20424]);
 
 /**
  * Pressed (or triggered) without using the global cooldown, so they never fill time.
- * Checked against the test report: other casts regularly land within a second of these.
+ * Checked on the saved pulls: other casts land within a second of these. A button that never has one
+ * that close (Death Wish, Barkskin, Spearing Strike) uses the global cooldown and stays out.
  */
 const OFF_GCD = new Set([
   // Warrior
-  'Heroic Strike', 'Cleave', 'Battle Stance', 'Defensive Stance', 'Berserker Stance', 'Berserker Rage', 'Bloodrage', 'Shield Block',
-  'Shield Wall', 'Recklessness', 'Retaliation', 'Death Wish', 'Last Stand', 'Taunt', 'Charge', 'Intercept', 'Pummel', 'Shield Bash', 'Reckless Swings', 'Spearing Strike',
+  'Heroic Strike', 'Cleave', 'Battle Stance', 'Defensive Stance', 'Berserker Stance', 'Bloodrage', 'Shield Block',
+  'Retaliation', 'Last Stand', 'Taunt', 'Charge', 'Intercept', 'Pummel', 'Shield Bash',
   // Druid
-  'Maul', 'Growl', 'Barkskin', 'Enrage', 'Feral Charge', 'Feral Charge (Bear)', 'Frenzied Regeneration', 'Dash', "Nature's Swiftness",
+  'Maul', 'Growl', 'Enrage', 'Feral Charge', 'Feral Charge (Bear)', 'Dash', "Nature's Swiftness",
   // Mage
   'Arcane Power', 'Presence of Mind', 'Combustion', 'Cold Snap', 'Counterspell', 'Missile Barrage',
   // Paladin, priest, shaman
-  'Judgement', 'Divine Favor', 'Inner Focus', 'Elemental Mastery', 'Maelstrom Ready!',
+  'Judgement', 'Divine Favor', 'Inner Focus', 'Elemental Mastery', 'Lightning Mastery', 'Swift Judgement', 'Maelstrom Ready!',
   // Rogue, hunter, warlock
-  'Kick', 'Evasion', 'Sprint', 'Vanish', 'Cold Blood', 'Adrenaline Rush', 'Preparation', 'Rapid Fire', 'Bestial Wrath', 'Raptor Strike',
+  'Kick', 'Evasion', 'Sprint', 'Vanish', 'Cold Blood', 'Premeditation', 'Adrenaline Rush', 'Preparation', 'Rapid Fire', 'Bestial Wrath', 'Raptor Strike',
   'Amplify Curse', 'Fel Domination',
   // Racials
   'Blood Fury', 'Berserking', 'Stoneform', 'Will of the Forsaken',
   // Trinkets, set bonuses, potions and other items
   'Restore Mana', 'Replenish Mana', 'Rage', 'Mighty Rage', 'Goblin Sapper Charge', "Elune's Light", 'Damage Sigmoid', 'Eye of the Beast',
   "Blackhand's Breadth", 'Eureka!', 'Serenity', 'Contingency Plan', 'Analyzing Weaknesses', 'Second Wind', 'Seed of Eternity', 'Rage of the Farseer',
+  'Emerald Weakness', 'Astral Weakness', 'Assimilation', 'Unstable Dream', 'Restore Energy', 'Sanctified Orb', 'Burst of Knowledge', 'Mindtap', 'Stabilized', 'Fire Shield',
 ]);
 const ITEM_NAME = /\b(Potion|Protection|Healthstone|Rune)$/;
 
@@ -79,16 +81,18 @@ export const baseName = (name: string) => name.replace(/ \(Rank \d+\)$/, '');
 export const fillsTime = (name: string) => !OFF_GCD.has(name) && !ITEM_NAME.test(name) && !useKind(name);
 
 /**
- * Arcane Missiles logs a cast for each of its five missiles instead of one for the channel.
+ * Arcane Missiles and Penance log a cast for each missile instead of one for the channel.
  * Returns a check, to be called on casts in order, for the missiles after the first.
  */
+const MISSILES: Record<string, number> = { 'Arcane Missiles': 5, Penance: 3 };
 export function isMissileTick(): (name: string, t: number) => boolean {
-  let last = -Infinity, missiles = 0;
+  const channels = new Map<string, { last: number; missiles: number }>();
   return (name, t) => {
-    if (name !== 'Arcane Missiles') return false;
-    const same = t - last <= 1300 && missiles < 5;
-    last = t;
-    missiles = same ? missiles + 1 : 1;
+    const most = MISSILES[name];
+    if (!most) return false;
+    const before = channels.get(name);
+    const same = before !== undefined && t - before.last <= 1300 && before.missiles < most;
+    channels.set(name, { last: t, missiles: same ? before.missiles + 1 : 1 });
     return same;
   };
 }
@@ -116,14 +120,14 @@ export function buildGameplay(report: Report, data: FightData, players: PlayerPr
 function playerRow(report: Report, player: PlayerPrep, events: FightEvent[], lives: FightEvent[], end: number): GameplayRow {
   const nameOf = (e: FightEvent) => baseName(report.abilities[e.abilityID]?.name ?? 'Unknown');
   const ticks = isMissileTick();
-  /** First missile of each Arcane Missiles channel, and when its later ones left. */
+  /** First missile of each Arcane Missiles or Penance channel, and when its later ones left. */
   const missiles = new Map<FightEvent, number[]>();
   let channel: number[] = [];
   const casts = events.filter((e) => {
     if ((e.type !== 'cast' && e.type !== 'begincast') || NOT_CASTS.has(e.abilityID)) return false;
     const name = nameOf(e);
     if (e.type === 'cast' && ticks(name, e.t)) { channel.push(e.t); return false; }
-    if (name === 'Arcane Missiles') missiles.set(e, channel = [e.t]);
+    if (MISSILES[name]) missiles.set(e, channel = [e.t]);
     return fillsTime(name);
   });
   const castTimes = usualCastTimes(casts);
@@ -134,7 +138,7 @@ function playerRow(report: Report, player: PlayerPrep, events: FightEvent[], liv
 
   casts.forEach((e, i) => {
     const name = nameOf(e);
-    const gcd = player.className === 'Rogue' || CAT.test(name) ? FAST_GCD : GCD;
+    const gcd = player.className === 'Rogue' || FAST.test(name) ? FAST_GCD : GCD;
     if (e.type === 'begincast') {
       const next = casts[i + 1];
       const finish = finishOf(casts, i);
@@ -150,8 +154,8 @@ function playerRow(report: Report, player: PlayerPrep, events: FightEvent[], liv
     if (started.has(e)) return;
     const shots = missiles.get(e);
     if (shots) {
-      // The first missile leaves one interval into the channel.
-      const from = e.t - (shots.length > 1 ? shots[1]! - shots[0]! : 500);
+      // Arcane Missiles' first missile leaves one interval into the channel, Penance's at once.
+      const from = name === 'Penance' ? e.t : e.t - (shots.length > 1 ? shots[1]! - shots[0]! : 500);
       used.push({ from, to: Math.max(shots[shots.length - 1]!, from + gcd), name });
       return;
     }

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/scripts/reference-sync.mjs"],
+            "timeout": 200,
+            "statusMessage": "Checking Analysis Reference against the code"
+          }
+        ]
+      }
+    ]
+  }
+}

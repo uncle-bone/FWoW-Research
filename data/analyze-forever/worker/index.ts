@@ -3,9 +3,11 @@
  * report, checks its CAPTCHA and posts it to Discord. The Discord bot (gateway.ts)
  * reads what arrives in the reports channel; /api/bot starts it and says whether it is connected, and
  * /api/answer takes what Claude found out (runs.ts). /api/ticket tells the sender of a report what became of it
- * (tickets.ts).
+ * (tickets.ts). /api/ask takes questions about the weekly report from people let in by Cloudflare Access, and
+ * /api/plan what Claude made of them (ask.ts).
  * Everything else is static files, served without running this Worker (see wrangler.jsonc).
  */
+import { handleAsk } from './ask';
 import { type Env, record, reply } from './shared';
 import { handleWcl } from './wcl';
 
@@ -30,13 +32,14 @@ export default {
         return reply(502, 'Warcraft Logs did not answer. Try again in a minute, or sign in with Warcraft Logs.', { signIn: true });
       }
     }
+    if (pathname === '/api/ask' || pathname.startsWith('/api/ask/')) return handleAsk(request, env, (path, body) => botAt(env, path, body));
     if (pathname === '/api/bot') {
       if (request.method !== 'GET') return reply(405, 'Use GET.');
       return bot(env);
     }
-    if (pathname === '/api/answer') {
+    if (pathname === '/api/answer' || pathname === '/api/plan') {
       if (request.method !== 'POST') return reply(405, 'Use POST.');
-      return handleAnswer(request, env);
+      return handleAnswer(request, env, pathname === '/api/plan' ? 'plan' : 'answer');
     }
     if (pathname === '/api/ticket') {
       if (request.method !== 'GET') return reply(405, 'Use GET.');
@@ -67,7 +70,7 @@ const botAt = (env: Env, path: string, body?: string) =>
 const bot = (env: Env) => botAt(env, '');
 
 /** Only keys that look right reach the bot, which knows the ones it gave out. */
-async function handleAnswer(request: Request, env: Env) {
+async function handleAnswer(request: Request, env: Env, kind: 'answer' | 'plan') {
   if (Number(request.headers.get('Content-Length') ?? 0) > MAX_ANSWER) return reply(413, 'The answer is too large.');
   const text = await request.text();
   if (text.length > MAX_ANSWER) return reply(413, 'The answer is too large.');
@@ -78,7 +81,7 @@ async function handleAnswer(request: Request, env: Env) {
     return reply(400, 'The answer is not valid JSON.');
   }
   if (typeof key !== 'string' || !UUID.test(key)) return reply(400, '"key" is missing or incomplete.');
-  return botAt(env, 'answer', text);
+  return botAt(env, kind, text);
 }
 
 /** One line per report request. No text, names or addresses: only what became of it, and its number. */

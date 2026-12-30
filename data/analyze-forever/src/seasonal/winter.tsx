@@ -1,3 +1,4 @@
+import { Cupid, PartyGuest, SmilingLantern } from './icons';
 import { At, Burst, Garland, Glow, Ground, HEART, Lantern, Mark, PETAL, Shade, SPARK, STAR, flags, type Look } from './parts';
 
 const Glass = ({ x, r }: { x: number; r: number }) => (
@@ -10,6 +11,7 @@ const Glass = ({ x, r }: { x: number; r: number }) => (
 );
 
 export const newYear: Look = {
+  name: 'New Year', Icon: PartyGuest,
   Mark: () => (
     <>
       <Mark light="#4a63ad" dark="#4a63ad">
@@ -32,7 +34,7 @@ export const newYear: Look = {
   ),
   Front: () => <><Glass x={118} r={-7} /><Glass x={302} r={7} /></>,
   Garland: () => <Garland rope="#c9a653" items={flags(['#f0cf74', '#4a63ad', '#fff3d0', '#d8a943', '#33477f', '#f8eab9'])} />,
-  overlay: { name: 'fireworks', kind: 'fireworks', colors: ['#ffd97a', '#7fc4ff', '#f58ab0', '#8ce2b8', '#ffffff'] },
+  overlay: { kind: 'fireworks', colors: ['#ffd97a', '#7fc4ff', '#f58ab0', '#8ce2b8', '#ffffff'] },
 };
 
 const Blossom = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
@@ -46,6 +48,7 @@ const Cloud = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
 );
 
 export const lunarNewYear: Look = {
+  name: 'Lunar New Year', Icon: SmilingLantern,
   Mark: () => (
     <>
       <Mark light="#dc3a40" dark="#dc3a40">
@@ -72,12 +75,13 @@ export const lunarNewYear: Look = {
     </>
   ),
   Garland: () => <Garland rope="#c9973f" items={['#d42a36', '#e8b64f', '#b51f30', '#d42a36', '#e8b64f', '#b51f30'].map((color) => <><ellipse cy="8" rx="9" ry="7.5" fill={color} /><path d="M-4 0 H4 M-4 16 H4 M0 16 V22" stroke="#f3cb70" strokeWidth="2.2" /></>)} />,
-  overlay: { name: 'petals', kind: 'drift', shapes: [PETAL], colors: ['#f7a8b8', '#ffd3da', '#e2677f'], count: 60, size: [9, 19], across: [6, 24], down: [18, 48], spin: true },
+  overlay: { kind: 'drift', shapes: [PETAL], colors: ['#f7a8b8', '#ffd3da', '#e2677f'], count: 60, size: [9, 19], across: [6, 24], down: [18, 48], spin: true },
 };
 
 const Heart = ({ x, y, s, color, r = 0 }: { x: number; y: number; s: number; color: string; r?: number }) => <At x={x} y={y} s={s} r={r}><path d={HEART} fill={color} /></At>;
 
 export const valentines: Look = {
+  name: "Valentine's Day", Icon: Cupid,
   Mark: () => (
     <>
       <Mark light="#f07fa8" dark="#b23b6c" />
@@ -100,7 +104,7 @@ export const valentines: Look = {
       <Heart x={0} y={1} s={0.8} color="#d6304f" />
     </At>
   ),
-  overlay: { name: 'hearts', kind: 'drift', shapes: [HEART], colors: ['#f07fa8', '#d6456f', '#ffc2d3'], count: 46, size: [9, 24], down: [-18, -52] },
+  overlay: { kind: 'drift', shapes: [HEART], colors: ['#f07fa8', '#d6456f', '#ffc2d3'], count: 46, size: [9, 24], down: [-18, -52] },
 };
 
 export const STARS = [[62, 40, 1.5], [104, 74, 1.2], [128, 24, 1.8], [40, 92, 1.2], [296, 30, 1.4], [330, 64, 1.8], [372, 36, 1.3], [390, 88, 1.4]]

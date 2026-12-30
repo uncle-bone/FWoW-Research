@@ -75,7 +75,13 @@ L.DRUIDMANABAR_FORM_COLOR_DESC = "Заливать полосу маны бол�
     .. "спутать с полосой маны самой рамки игрока над ней."
 -- Taller Health Bar
 L.TALLHEALTHBAR_TITLE = "Высокая полоса здоровья"
-L.TALLHEALTHBAR_DESC = "Удвоить высоту вашей полосы здоровья и перенести ваше имя над ней."
+L.TALLHEALTHBAR_DESC = "Удвоить высоту полосы здоровья на выбранных вами рамках и перенести имя над ней."
+L.TALLHEALTHBAR_PLAYER = "Рамка игрока"
+L.TALLHEALTHBAR_PLAYER_DESC = "Сделать выше вашу собственную полосу здоровья."
+L.TALLHEALTHBAR_TARGET = "Рамка цели"
+L.TALLHEALTHBAR_TARGET_DESC = "Сделать выше полосу здоровья вашей цели. Цвет позади имени поднимается вместе с ним."
+L.TALLHEALTHBAR_FOCUS = "Рамка выделенной цели"
+L.TALLHEALTHBAR_FOCUS_DESC = "То же для рамки выделенной цели."
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "Драконы на портрете"
 L.PLAYERPORTRAIT_TITLE = "Портрет игрока"

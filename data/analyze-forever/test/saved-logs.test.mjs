@@ -15,7 +15,7 @@ const bundle = await build({
       export { findCooldowns } from './src/analysis/cooldowns'; export { findOpportunities, totemsToLoad } from './src/analysis/opportunities';`,
     resolveDir: process.cwd(), loader: 'ts',
   },
-  bundle: true, write: false, format: 'esm', define: { 'import.meta.env.DEV': 'false' },
+  bundle: true, write: false, format: 'esm', loader: { '.md': 'text' }, define: { 'import.meta.env.DEV': 'false' },
 });
 /** A fresh copy of the app's code, with nothing loaded yet. */
 let copies = 0;
@@ -190,7 +190,8 @@ test('Chillhowl: overview, preparation and gameplay', async () => {
   }
   const shaman = overview.find((row) => row.id === 4);
   assert.deepEqual(shaman.combatPotions.map((p) => p.name), ['Potion of Elemental Purging']);
-  assert.equal(shaman.avoidableHits, 3);
+  // Being picked by Stalagmite Upheaval cannot be avoided; only standing next to the one it picked can.
+  assert.equal(shaman.avoidableHits, 1);
 
   const { rows } = m.buildPreparation(report, data, players);
   const owned = (id) => Object.values(rows.find((r) => r.id === id).cells).flatMap((cell) => cell.owned.map((o) => o.label));
@@ -200,6 +201,56 @@ test('Chillhowl: overview, preparation and gameplay', async () => {
   const priest = gameplay.find((r) => r.id === 12);
   assert.equal(priest.casts, 53);
   near(priest.idlePct, 12.2, 0.1, 'idle time');
+});
+
+test('Preparation expects the potion against the enemy type, from the specs it helps', async () => {
+  const potions = async (pull) => {
+    const { m, report, data, players } = await open(pull);
+    return m.buildPreparation(report, data, players).rows.map((r) => ({ who: `${r.spec} ${r.className}`, role: r.role,
+      drunk: r.cells.potion.owned.map((o) => o.label), missing: r.cells.potion.missing.filter((n) => n.items) }));
+  };
+  // Chillhowl is a Beast: attack power counts, and a spell damage potion would do nothing.
+  const chillhowl = await potions('mW4YDFdZvRC9jKhP-7');
+  assert.deepEqual([...new Set(chillhowl.flatMap((r) => r.missing.map((n) => n.label)))], ['Potion of Beast Slaying']);
+  assert.ok(chillhowl.find((r) => r.who === 'Fury Warrior').missing.length);
+  const drinker = chillhowl.find((r) => r.drunk.includes('Potion of Beast Slaying'));
+  assert.equal(drinker.who, 'Retribution Paladin');
+  assert.deepEqual(drinker.missing, []);
+
+  // Well of Sorrow is an Elemental.
+  const well = await potions('mW4YDFdZvRC9jKhP-34');
+  assert.deepEqual(well.filter((r) => r.missing.some((n) => n.label === 'Potion of Elemental Purging' && !n.optional)).map((r) => r.who).sort(),
+    ['Arcane Mage', 'Balance Druid', 'Retribution Paladin', 'Shadow Priest']);
+  assert.ok(well.filter((r) => r.role === 'healer').every((r) => !r.missing.length));
+  assert.ok(well.some((r) => r.who === 'Enhancement Shaman' && r.drunk.includes('Potion of Elemental Purging') && !r.missing.length));
+
+  // Only adds are Elementals at Time-Lost Battalion, and nobody is one at Sonya Darkhallow.
+  const battalion = (await potions('dbYNPnWk1XTfCzcJ-9')).flatMap((r) => r.missing);
+  assert.ok(battalion.length && battalion.every((n) => n.optional && /Treant Sapling/.test(n.why)));
+  assert.deepEqual((await potions('mW4YDFdZvRC9jKhP-63')).flatMap((r) => r.missing), []);
+});
+
+test('Preparation: what meets a need, and what only gets a note', async () => {
+  const { m, report, data, players } = await open('mW4YDFdZvRC9jKhP-7');
+  const rowOf = (id, change = {}) => m.buildPreparation(report, data, players.map((p) => p.id === id ? { ...p, ...change } : p)).rows.find((r) => r.id === id);
+  const { id, gear } = players.find((p) => p.className === 'Warrior' && p.role !== 'tank');
+  const missing = (row, column) => row.cells[column].missing.map((n) => n.why ?? n.label);
+  const stone = gear.find((g) => g.slot === 15).temporaryEnchant;
+  assert.ok(stone);
+  // Two weapons: one stone is not enough, a shield needs none.
+  const armed = (offHand) => rowOf(id, { spec: 'Fury', gear: [...gear.filter((g) => g.slot !== 16), ...(offHand ? [{ ...gear.find((g) => g.slot === 15), slot: 16, ...offHand }] : [])] });
+  assert.deepEqual(missing(armed({}), 'weapon'), []);
+  assert.deepEqual(missing(armed(null), 'weapon'), []);
+  assert.deepEqual(missing(armed({ temporaryEnchant: undefined }), 'weapon'), ['Only on one of the two weapons: the off hand had none that fits.']);
+  assert.deepEqual(missing(armed({ temporaryEnchant: undefined, icon: 'inv_shield_05.jpg' }), 'weapon'), []);
+  // A caster has no use for a sharpening stone or Strength food.
+  const caster = rowOf(1, { className: 'Mage', spec: 'Fire', role: 'dps' });
+  assert.deepEqual(missing(caster, 'weapon'), ['Wizard Oil']);
+  assert.ok(caster.cells.weapon.owned.every((o) => o.offRole) && caster.cells.food.owned.find((o) => o.label === 'Strength food').offRole);
+  assert.deepEqual(missing(caster, 'food'), []);
+  // The log cannot show a healer's elixirs at the pull, so those come with a note.
+  const healer = players.find((p) => p.role === 'healer');
+  assert.ok(rowOf(healer.id).cells.elixir.missing.filter((n) => !n.optional).every((n) => n.unsure));
 });
 
 test('Dragonbreath Chili is known by its fire, the only thing the log has of it', async () => {
@@ -435,7 +486,7 @@ test('damage past a player\'s last health counts as taken, as on Warcraft Logs',
 
 test('Hyjal Summit, later bosses: failed mechanics are called out', async () => {
   assert.deepEqual(await called('wZJmDGvcjp8VHPWk-20'), [
-    [77117, 'Renewing Fog healed Old Gloomlurker', [], undefined],
+    [77117, 'Renewing Fog healed the Mist-Forgotten Horror', [], undefined],
   ]);
   assert.deepEqual(await called('wZJmDGvcjp8VHPWk-45'), [
     [16004, 'stayed in Multi-Shot', [5], 'Hit 3 times'],
@@ -445,8 +496,9 @@ test('Hyjal Summit, later bosses: failed mechanics are called out', async () => 
     [127761, 'stayed in Multi-Shot', [23], 'Hit 4 times'],
   ]);
   assert.deepEqual(await called('wZJmDGvcjp8VHPWk-47'), [
-    [37899, 'stayed in the Hurricane', [22], 'Hit 3 times'],
-    [42525, 'stayed in the Hurricane', [26], 'Hit 4 times'],
+    [36888, 'stayed in the Hurricane', [22, 18, 5, 19, 28], undefined],
+    [39426, 'stayed in the Hurricane', [15, 16, 26, 20, 3], undefined],
+    [49725, 'stayed in the Hurricane', [19], 'Hit 7 times'],
     [52203, 'stayed in the Hurricane', [18], 'Hit 4 times'],
     [67125, 'Nobody interrupted Tranquility', [], undefined],
   ]);

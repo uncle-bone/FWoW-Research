@@ -615,6 +615,7 @@ IsInventoryItemLocked = function()
     return false
 end
 C_PaperDollInfo = nil
+T.load("Lib/Units")
 T.load("Lib/Equipment")
 Equipment = ns.Equipment
 
@@ -623,6 +624,11 @@ eq(cleared, 0, "swap: nothing left on the cursor to clear")
 refuse = true
 eq(Equipment.Swap(0, 1, 13), false, "swap: refused, the item still held is no swap")
 eq(cursor, nil, "swap: a refused swap leaves the cursor empty")
+refuse, cleared = false, 0
+SpellCanTargetItem = function() return true end
+eq(Equipment.Swap(0, 1, 13), false, "swap: not while a spell waits for an item")
+eq(cleared, 0, "swap: a waiting spell means nothing was picked up")
+SpellCanTargetItem = nil
 
 -- Armor types ------------------------------------------------------------------------------------
 

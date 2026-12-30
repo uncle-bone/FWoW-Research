@@ -31,6 +31,16 @@ function Units.PlayerCasting()
         or busy(UnitChannelInfo and UnitChannelInfo("player"))
 end
 
+---Whether a spell or an item's use waits for the player to pick an item (Pick Lock, Comprehend
+---Scroll, an enchant, a sharpening stone), as Blizzard's bag button asks. Using a bag item or
+---picking up a worn one would then answer it, which the game refuses from addon code
+---(ADDON_ACTION_FORBIDDEN), so code that does either by itself asks here first.
+---@return boolean
+function Units.SpellWaits()
+    return busy(SpellCanTargetItem and SpellCanTargetItem())
+        or busy(SpellCanTargetItemID and SpellCanTargetItemID())
+end
+
 ---Why the player can't be made to act right now, or nil when they can: "combat", "dead" (or a
 ---ghost), "taxi" (on a flight), or "casting" (a cast or a channel).
 ---@return string? reason

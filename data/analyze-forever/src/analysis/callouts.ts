@@ -282,14 +282,14 @@ const CALLOUTS: Guides<Condition[]> = {
       { ability: 'Snowdrift', when: 'A player takes three consecutive ice ticks or dies during the sequence.', did: 'camped in the ice patch', advice: 'Get out of the Snowdrift', find: stayed(1305338, 3, 2500) },
     ],
     'Elder Tangleclaw': [
-      { ability: 'Crushing Waters', when: 'A player is left in the water bubble for at least 10 seconds.', did: 'got left in the water bubble', advice: 'Break Crushing Waters first', find: kept(1301177, 10_000) },
+      { ability: 'Crushing Waters', when: 'A player is left in the water bubble for at least 10 seconds.', did: 'got left in the water bubble', advice: 'Break the bubble: at once for a healer or melee, after the Fire and Wind Totems for ranged', find: kept(1301177, 10_000) },
       { ability: 'Fire Totem', when: 'The Fire Totem reaches five stacks.', did: 'Fire Totem left up', advice: 'Kill it before the boss', find: stacked(1298921, 5, false) },
     ],
     'Khalith the Dreadspinner': [
       { ability: 'Coiled Gallows', when: "Khalith's Coiled Gallows cast catches a player.", did: 'got caught by Khalith', advice: 'Kite her, and run when Fixate changes', find: (log) => log.events(1308194, 'cast').filter((e) => log.players.has(e.targetID)).map((e) => ({ t: e.t, players: [e.targetID] })) },
     ],
     'Well of Sorrow': [
-      { ability: 'Power Overwhelming', when: 'A player reaches 41 stacks.', did: 'kept parsing instead of cleansing', advice: 'Clear Power Overwhelming in a green puddle', find: stacked(1293537, 41) },
+      { ability: 'Power Overwhelming', when: 'A player reaches 41 stacks. That limit is ours: guides say about 18, or as soon as healers struggle.', did: 'kept parsing instead of cleansing', advice: 'Clear Power Overwhelming in a green puddle', find: stacked(1293537, 41) },
     ],
     Amethrax: [
       { ability: 'Crystal Breaker', when: 'A non-tank is hit by the frontal in a group below the raid-wide threshold.', did: 'stood in front of Crystal Breaker', advice: FRONT, find: inFront(1322304) },
@@ -308,7 +308,7 @@ const CALLOUTS: Guides<Condition[]> = {
     'Sonya Darkhallow': [
       { ability: 'Trap of Night', when: 'A player triggers the trap and it roots someone else.', did: 'stepped in a Trap of Night', advice: 'Go around the glowing runes', find: steppedInTrap },
       { ability: 'Shadow Barrage', when: 'A player is hit by Shadow Barrage.', did: 'got caught in Shadow Barrage', advice: 'Move on as soon as Sonya blinks', find: hit(1305053) },
-      { ability: 'Mark of the Raven', when: 'A player takes three consecutive beam ticks or dies during the sequence.', did: 'stayed in the Raven beam', advice: 'Get out of the beam', find: stayed(1310753, 3, 1500) },
+      { ability: 'Mark of the Raven', when: 'A player takes three consecutive beam ticks or dies during the sequence.', did: 'stayed in the Raven beam', advice: 'Keep running if it follows you, away from others; everyone else steps out', find: stayed(1310753, 3, 1500) },
       { ability: 'Shadow Strike', when: 'The boss lands three swings on the affected tank, counting swings two seconds after the debuff or later.', did: 'got left tanking without armor', advice: 'The other tank taunts right after Shadow Strike', find: notTaunted },
       { ability: 'Shadow Pool', when: 'A player takes three consecutive pool ticks or dies during the sequence.', did: 'camped in a Shadow Pool', advice: 'Get out of the pool', find: stayed(1305343, 3, 1500) },
     ],
@@ -324,10 +324,10 @@ const CALLOUTS: Guides<Condition[]> = {
     ],
     'Time-Lost Battalion': [
       { ability: 'Boulder Toss', when: 'A player is hit by the boulder.', did: 'got hit by the boulder', advice: 'Move out of the line Basaltus faces', find: hit(1291088) },
-      { ability: 'Arcane Bloom', when: 'The dispel applies the bloom effect to at least three other players.', did: 'blew up Arcane Bloom in the group', advice: 'Walk out before it is dispelled', find: amongOthers(1313330, 1291383, 3, 'applydebuff') },
+      { ability: 'Arcane Bloom', when: 'The Bloom bursts on at least three other players.', did: 'blew up Arcane Bloom in the group', advice: 'It bursts after 5 seconds: walk out, or get it dispelled', find: amongOthers(1313330, 1291383, 3, 'applydebuff') },
     ],
     'Sylvestris Dusksong': [
-      { ability: 'Ruination', when: 'The curse lasts long enough to reach its roughly 10-second limit.', did: 'never got decursed', advice: 'Ruination kills after 10 seconds', find: kept(1272973, 9900) },
+      { ability: 'Ruination', when: 'The curse lasts long enough to reach its roughly 15-second limit.', did: 'never got decursed', advice: 'Ruination hits for about 10,000 after 15 seconds', find: kept(1272973, 14_900) },
       { ability: 'Rain of Arrows', when: 'A player takes three consecutive ticks or dies during the sequence.', did: 'stayed in Rain of Arrows', advice: 'Move out of the arrows', find: stayed(1272606, 3, 1500) },
     ],
     'Gharalis the Abyssal': [
@@ -340,6 +340,7 @@ const CALLOUTS: Guides<Condition[]> = {
     'Anara Chillwind': [
       { ability: 'Starfall', when: 'A player is hit by Starfall.', did: 'stood still in Starfall', advice: 'Move on with the raid after the cast', find: hit(1294728) },
       { ability: 'Lunar Fire', when: 'The dispel hits at least two other players.', did: 'had Lunar Fire go off in the group', advice: 'Run to the far side before the dispel', find: amongOthers(1270650, 1270830, 2) },
+      { ability: 'Umbral Fire', when: 'Its burst hits at least two other players.', did: 'had Umbral Fire go off in the group', advice: 'Run to the far side before the dispel', find: amongOthers(1270651, 1271008, 2) },
       { ability: 'Lunar Mark', when: 'A player dies to Lunar Mark after carrying it for at least six seconds.', did: 'never got dispelled', advice: 'Dispel Lunar Mark once they are clear of the raid', find: neverDispelled(1271351, 6000) },
       { ability: 'Umbral Collapse', when: 'A player takes three consecutive ticks or dies during the sequence.', did: 'stayed in the Umbral Collapse', advice: 'Get away from the void', find: stayed(1294914, 3, 2500) },
     ],
@@ -347,7 +348,7 @@ const CALLOUTS: Guides<Condition[]> = {
       { ability: 'Lucent Beam', when: 'A player takes three consecutive ticks or dies during the sequence.', did: 'stayed in the Lucent Beam', advice: 'Move out of the beam', find: stayed(1300821, 3, 3500) },
     ],
     'Old Gloomlurker': [
-      { ability: 'Renewing Fog', when: 'The log shows a Renewing Fog application to an enemy. The callout names the raid.', did: 'Renewing Fog healed Old Gloomlurker', advice: 'Drag him away from the Horror', find: bossGot(1289927, 'applybuff') },
+      { ability: 'Renewing Fog', when: 'The log shows a Renewing Fog application to an enemy. The callout names the raid.', did: 'Renewing Fog healed the Mist-Forgotten Horror', advice: 'Drag Old Gloomlurker 30+ yards away from it', find: bossGot(1289927, 'applybuff') },
     ],
     'Tracker Stillwind': [
       { ability: 'Multi-Shot', when: 'A player takes three consecutive hits or dies during the sequence.', did: 'stayed in Multi-Shot', advice: 'Move out of the cone', find: stayed(1289053, 3, 1500) },
@@ -357,7 +358,7 @@ const CALLOUTS: Guides<Condition[]> = {
     'Council of Thorns': [
       { ability: 'Tranquility', when: 'The boss completes a Tranquility cast.', did: 'Nobody interrupted Tranquility', advice: 'Interrupt every cast of it', find: castThrough(1280634) },
       { ability: 'Mass Insect Swarm', when: 'The debuff lasts long enough to reach its roughly 21-second limit.', did: 'never got dispelled', advice: 'Dispel Mass Insect Swarm at once', find: kept(1289133, 20_900) },
-      { ability: 'Hurricane', when: 'A player takes three consecutive ticks or dies during the sequence.', did: 'stayed in the Hurricane', advice: 'Get out of the Hurricane', find: stayed(1289130, 3, 2500) },
+      { ability: 'Hurricane', when: 'A player takes three consecutive ticks or dies during the sequence.', did: 'stayed in the Hurricane', advice: 'Get out of the Hurricane', find: stayed(1289130, 3, 3500) },
     ],
     'Nythus the Dreambound': [
       { ability: 'Crushing Brambles', when: 'A player dies to Crushing Brambles while the debuff is on them.', did: 'died in the Crushing Brambles', advice: 'Break your own roots, and help the others', find: neverDispelled(1271000, 0) },

@@ -33,6 +33,14 @@
 .ref-entry-link:hover { text-decoration: none; }
 .ref-tile { min-height: 92px; padding: 12px; }
 .ref-tile .ref-icon { width: 52px; height: 52px; }
+.ref-scene-tile { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; color: var(--text); }
+.ref-scene-tile:hover { background: var(--hover); border-color: var(--gold); text-decoration: none; }
+.ref-scene { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.ref-scene-name { display: flex; gap: 12px; align-items: center; min-height: 68px; padding: 10px 12px; }
+.ref-scene-tile .ref-icon { width: 44px; height: 44px; }
+.ref-scene-tile strong { display: block; font-size: 16px; }
+.ref-scene-tile small { display: block; color: var(--secondary); margin-top: 3px; line-height: 1.4; }
+.ref-scene-tile i { margin-left: auto; color: var(--secondary); font-style: normal; font-size: 18px; }
 .ref-tile strong, .ref-entry-link strong { display: block; font-size: 15px; }
 .ref-tile small, .ref-entry-link small { display: block; color: var(--secondary); margin-top: 3px; line-height: 1.4; }
 .ref-tile i, .ref-list i, .ref-entry-link i { margin-left: auto; color: var(--secondary); font-style: normal; font-size: 18px; }
@@ -67,8 +75,30 @@
 .ref-rule-head { justify-content: space-between; margin-bottom: 5px; }
 .ref-rule h3 { margin: 0; font-size: 15px; }
 .ref-rule p { margin: 0; color: var(--secondary); line-height: 1.55; }
-.ref-rule p + p { margin-top: 5px; }
+.ref-rule p + p, .ref-rule ul + p { margin-top: 10px; }
+.ref-rule > ul:not(.ref-links) { margin: 8px 0 0; padding-left: 20px; color: var(--secondary); line-height: 1.55; }
+.ref-rule-head + ul:not(.ref-links) { margin-top: 0; }
+.ref-rule > ul.ref-spell-list { display: grid; gap: 7px; padding: 0; list-style: none; }
+.ref-rule > ul .ref-item-trigger { margin: 0 6px 0 0; vertical-align: middle; }
+.ref-rule > ul .ref-icon { width: 28px; height: 28px; }
 .ref-rule p.ref-carried { color: var(--gold); font-size: 12px; }
+.ref-item-lists { display: grid; gap: 8px; margin: 0; color: var(--secondary); }
+.ref-item-lists > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ref-item-lists dt { flex: 0 0 190px; font-size: 14px; }
+.ref-item-lists dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.ref-item-lists .ref-item-note { flex-basis: 100%; font-size: 13px; }
+.ref-item-lists .ref-icon { width: 34px; height: 34px; }
+.ref-item-lists > .ref-item-effects { display: block; }
+.ref-item-lists > .ref-item-effects + div { margin-top: 8px; }
+.ref-item-effects dt { margin-bottom: 7px; color: var(--text); font-weight: 600; }
+.ref-item-effects dd { display: block; }
+.ref-item-effects .ref-item-note { margin-top: 7px; }
+.ref-item-effects ul, .ref-links { display: grid; gap: 7px 18px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; }
+.ref-item-effects ul { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.ref-item-effects li, .ref-links li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ref-links { margin-top: 8px; }
+.ref-links .ref-icon { width: 34px; height: 34px; }
+.ref-links small { display: block; color: var(--secondary); font-size: 13px; }
 .ref-rule-actions, .ref-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .ref-rule-actions { justify-content: flex-end; margin-left: auto; }
 .ref-sources a { font-size: 12px; }
@@ -87,10 +117,16 @@
 .ref-table thead th { background: var(--panel-2); color: var(--secondary); white-space: nowrap; }
 .ref-table th[scope=row] { font-weight: 500; }
 .ref-table td.ref-number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ref-rule-head h3 .ref-item-trigger { margin-right: 9px; vertical-align: middle; }
+.ref-rule-head h3 .ref-icon { width: 28px; height: 28px; }
+.ref-rule p .ref-item-trigger, .ref-table td .ref-item-trigger, .ref-panel-note .ref-item-trigger { margin: 0 2px; vertical-align: middle; }
+.ref-rule p .ref-icon, .ref-table td .ref-icon, .ref-panel-note .ref-icon { width: 24px; height: 24px; }
 .ref-spell { display: flex; align-items: center; gap: 8px; }
 .ref-expand { border-top: 1px solid var(--line); }
 .ref-expand summary { padding: 10px 14px; color: var(--gold); cursor: pointer; }
 .ref-extra { margin-top: 14px; }
+.ref-enemies h2 { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 16px; }
+.ref-rule p + .ref-item-lists:not(:empty) { margin-top: 10px; }
 .ref-linked-rule { background: var(--selected); }
 .ref-empty { padding: 16px; color: var(--secondary); border: 1px solid var(--line); border-radius: 6px; }
 .ref-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

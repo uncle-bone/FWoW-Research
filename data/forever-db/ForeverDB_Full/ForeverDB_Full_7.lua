@@ -2377,7 +2377,7 @@ t[93225]={o="Acquire 5 Carved Centaur Totems by slaying centaur of any clan thro
 t[93226]={o="Bring the Totem Tote to the Magram Quartermaster at Magram Village in the Desolace to significantly increase your reputation with that clan. You must be of at least Neutral standing with the Magram Clan Centaur."}
 t[93227]={o="Bring the Totem Tote to the Gelkis Quartermaster at Gelkis Village in the Desolace to significantly increase your reputation with that clan. You must be of at least Neutral standing with the Gelkis Clan Centaur."}
 t[93269]={o="Take mail from Everlook up to Innkeeper Sebelia on the summit of Mount Hyjal."}
-t[93314]={o="Fully explore the Verdant Labyrinth, the Undergrove, and the Southern Peaks areas of Hyjal Summit."}
+t[93314]={d="<Jereman shifts her weight, her feathers bristling in anger as she clacks her beak in displeasure.>\n\nI do not know what awaits us here, but there is an overwhelming sense of wrongness about the mountain I have not felt in centuries. Having gotten a taste of the Wild King's magic first-talon however, I know he must be stopped.\n\nI only pray we have arrived in time to save the other Wild Gods who reside here.",o="Fully explore the Verdant Labyrinth, the Undergrove, and the Southern Peaks areas of Hyjal Summit.",p="The depravity I've witnessed here is enough to turn my feathers white, underwing.\n\nA single death is not nearly enough for this \"Wild King\". Those who seek power this grand seldom stop before the damage is irreversible. We must stop him.",rec=1}
 t[93317]={o="Collect 6 pieces of Windsong Crawler Meat."}
 t[93318]={o="Kill Vulgara the Insatiable in the Shen'dar Highlands and bring her head to Danarii Bellowveil."}
 t[93319]={o="Collect 10 Pilfered Windstones from the Highlands Bandits in the Shen'dar Highlands."}
@@ -3011,7 +3011,7 @@ t[96083]={o="Speak to Sister Rowland at the chapel in Farholde Keep."}
 t[96084]={o="Collect a sample of drinking water from the plains for Sister Rowland at the chapel in Farholde Keep."}
 t[96085]={o="Find whatever creature is causing the drinking water contamination and eliminate it. Then, return to Sister Rowland at the chapel in Farholde Keep."}
 t[96087]={o="Acquire Headmaster's Records from Darkmaster Gandling, Grain Shipment Orders from Baron Rivendare, and Dathrohan's Correspondence from Grand Crusader Saidan Dathrohan, and bring them to Pix Xizzix in Booty Bay."}
-t[96088]={o="Acquire Ysera's Tear from the Shade of Eranikus in the Sunken Temple, a Mark of Xavius from Varrox Bleakhoof in Blackmaw Hold, and Freya's Sigil from Nanaya in the Shaper's Terrace, and bring them to Pix Xizzix in Booty Bay."}
+t[96088]={c="Well done. My buyers will pay well for these. Enjoy the spoils!",d="Some researchers from Dalaran are looking for relics from the Titans and their followers, as well as their enemies in the Burning Legion. The relics are located in some tricky spots I can't reach. Recover them for me and I'll reward you generously.\n\nRetrieve Ysera's Tear from the Shade of Eranikus in the Temple of Atal'Hakkar, a Mark of Xavius from Varrox Bleakhoof in Blackmaw Hold, and Freya's Sigil from Nanaya in the Shaper's Terrace.",o="Acquire Ysera's Tear from the Shade of Eranikus in the Sunken Temple, a Mark of Xavius from Varrox Bleakhoof in Blackmaw Hold, and Freya's Sigil from Nanaya in the Shaper's Terrace, and bring them to Pix Xizzix in Booty Bay.",p="You fetch me those relics yet?",rec=1}
 t[96101]={o="Sit near Raan's Basic Campfire and wait until you receive the Boosted Rest buff."}
 t[96102]={o="Speak with Snang in Orgrimmar to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
 t[96103]={o="Bring the Gnawed Skull to Neza Bloodsnout at Rog'mar."}
@@ -3056,6 +3056,7 @@ t[96334]={o="Enter Alcaz Prison and collect 8 Blood Red Bandanas from the human 
 t[96335]={o="Recover the Alcaz Shackle Key from The Questioner in Alcaz Prison."}
 t[96337]={o="Use the note provided by Mason Connery to find his hidden treasure."}
 t[96351]={o="Attain 300 Skill in either Blacksmithing, Leatherworking, or Tailoring, then speak with Aisarra Nightmeadow atop Mount Hyjal."}
+t[96366]={o="Speak with Aisarra Nightmeadow to choose which slot of armor you wish to focus your crafting efforts toward."}
 t[96369]={o="Report back to Commander Folkar."}
 t[96381]={o="Enter the Alcaz Prison and slay 15  Strashasz Soldiers, 8 Strashaz Enchantresses, and bring the head of Tidemistress Ca'zass to Sully McCleary."}
 t[96390]={o="Slay 10 Dark Iron Spies in Dun Morogh."}
@@ -3689,6 +3690,7 @@ t["c2229"]="To think, the place the Warchief was born and raised lies so close."
 t["c2263"]="I hope you're here to work, $C.  We have a lot to do and the Horde, the Syndicate and the Ogres aren't going to help us."
 t["c2276"]="When I was first offered the title of Southshore Magistrate I was exalted to have earned such a commission so early in my career.$B$BBut now that I'm here, I wonder if I'd have been better off shuffling papers in Stormwind."
 t["c2277"]="I have a great deal of work to do.  Are you here to aid me with my research?"
+t["c227853"]="Impulse purchases are the most fun kind of purchases!"
 t["c228216"]="<Nami is preoccupied, adjusting the viewfinder of the gigantic telescope.>"
 t["c2285"]="My family boasts the finest collection of jewelry and objects of fine art among all the nobles of Stormwind!$B$BAnd we are always wishing to increase the size our collection..."
 t["c230317"]="Thrall has shown great kindness in granting me sanctuary within his domain.  I do not wish to overstay my welcome, at any rate.  It would be a great dishonor if I brought any trouble to our leader."
@@ -8533,7 +8535,7 @@ t[6236]="q"
 t[6241]="q"
 t[6244]="q"
 t[6247]="q"
-t[6251]="q"
+t[6251]="tq"
 t[6252]="q"
 t[6254]="q"
 t[6266]="q"
@@ -9962,6 +9964,7 @@ t[214954]="vr"
 t[227853]="vr"
 t[230317]="v"
 t[230319]="v"
+t[243815]="v"
 t[243855]="vr"
 t[244512]="vt"
 t[244808]="t"
@@ -9979,6 +9982,7 @@ t[248200]="v"
 t[248201]="v"
 t[248202]="v"
 t[248809]="v"
+t[249968]="t"
 t[251364]="vr"
 t[251376]="t"
 t[251507]="t"
@@ -10039,6 +10043,7 @@ t[257421]="vr"
 t[257422]="vr"
 t[257595]="vi"
 t[258306]="v"
+t[258380]="v"
 t[258415]="v"
 t[258463]="v"
 t[258466]="v"
@@ -10074,6 +10079,7 @@ t[265574]="v"
 t[265575]="v"
 t[265576]="v"
 t[265577]="v"
+t[265866]="vr"
 t[265883]="vr"
 t[265944]="t"
 t[266861]="vr"
@@ -11173,6 +11179,7 @@ t[256731]="fd"
 t[257006]="fd"
 t[257057]="f"
 t[257595]="fd"
+t[258380]="d"
 t[259860]="d"
 t[259863]="fd"
 t[259962]="fd"
@@ -12290,10 +12297,10 @@ t["3242>72"]=811
 t["3242>73"]=928
 t["3242>77"]=508
 t["3242>79"]=822
-t["3276>43"]=418
+t["3276>43"]=429
 t["3276>45"]=300
-t["3276>66"]=482
-t["3276>67"]=592
+t["3276>66"]=493
+t["3276>67"]=603
 t["32>3242"]=559
 t["32>559"]=607
 t["33>3242"]=615
@@ -12359,7 +12366,7 @@ t["58>38"]=541
 t["58>42"]=490
 t["58>559"]=554
 t["58>72"]=632
-t["5>43"]=551
+t["5>43"]=562
 t["61>3242"]=329
 t["61>559"]=377
 t["62>26"]=238

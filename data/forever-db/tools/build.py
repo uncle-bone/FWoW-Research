@@ -40,7 +40,7 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick", "trn", "rback")   # DBCollectorData
 SCHEMA = 1              # meta.schema: tables addons read only gain fields within one schema (API.md)
 QUEST_LOOT_MIN = 20     # corpses looted while a quest item was needed before its rate is published (seenq, drop)
 RECENT_WEEKS = 4        # seenr: loot from the current week and the 3 before it (about the last 30 days)
@@ -743,7 +743,7 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick")}
+                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick", "rback")}
     from comb import sender_of, ship_ride
     hand = {"clog": {}, "cfact": {}}         # the owner's logs read by hand: his app reads the same files, so never added up with it
     lp_, su_, most = {}, {}, {}
@@ -888,8 +888,17 @@ def merge_extra(recs, agg):
         for npc, e in as_dict(r.get("trn")).items():
             e = as_dict(e)
             cur = x["trn"].get(int(npc))
-            if cur is None or (e.get("t") or 0) >= (cur.get("t") or 0):
-                x["trn"][int(npc)] = e
+            # (Questicus' own reading says whose class trainer it is, and some of the collector's lines may wait at the checkup: added, not lost)
+            if cur is None:
+                x["trn"][int(npc)] = dict(e, s=dict(as_dict(e.get("s"))))
+            elif (e.get("t") or 0) >= (cur.get("t") or 0):
+                cur.update({k: v for k, v in e.items() if k != "s"}, s={**as_dict(cur.get("s")), **as_dict(e.get("s"))})
+            else:
+                cur["s"] = {**as_dict(e.get("s")), **as_dict(cur.get("s"))}
+                cur.setdefault("cls", e.get("cls"))
+        for npc, e in as_dict(r.get("rback")).items():       # rares seen alive again: the shortest time anybody had
+            e, a = as_dict(e), x["rback"].setdefault(int(npc), [int(as_dict(e).get("hi") or 86400), 0])
+            a[0], a[1] = min(a[0], int(e.get("hi") or 86400)), a[1] + int(e.get("n") or 0)
         # quest dialog as the game showed it (Questicus Record.lua): newest text per quest and field
         for qid, e in as_dict(r.get("qtext")).items():
             e = as_dict(e)
@@ -3011,6 +3020,37 @@ def fix_spf(db, fx):
     return n
 
 
+def fix_portals(db, fx):
+    """fixes.json "portal": {instance map id: {"at": [x, y], "z": height, "names": [...]}} completes a row of spf.Entrances (R-27,
+    2026-12-29): the height only where the source has none and the portal still stands within 5 yd of "at", where the height was
+    checked; other names of the same portal as `names`. "gate": {dungeon area id: instance map id, "spots": [...]} marks a dng row
+    whose spots are only the gates of the mountain around it: its 4th value says whose portal in spf.Entrances is the real way in.
+    Not marked once the row's spots are other ones. Each needs its "_about_portal_<id>" / "_about_gate" line. -> how many"""
+    n, num = 0, lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    ent = (db.get("spf") or {}).get("Entrances")
+    ent = ent if isinstance(ent, dict) else {}
+    for k, f in (fx.get("portal") or {}).items():
+        e = ent.get(str(k))
+        if not isinstance(e, dict) or not fx.get("_about_portal_%s" % k):
+            continue
+        at = f.get("at")
+        if num(f.get("z")) and e.get("z") is None and at and num(e.get("x")) and num(e.get("y")) \
+                and (e["x"] - at[0]) ** 2 + (e["y"] - at[1]) ** 2 <= 25:
+            e["z"] = f["z"]
+            n += 1
+        if f.get("names"):
+            e["names"] = list(f["names"])
+            n += 1
+    gate = fx.get("gate") or {}
+    dng = db.get("dng") or {}
+    for a, inst in gate.items() if fx.get("_about_gate") else ():
+        r = dng.get(a) or (dng.get(int(a)) if a.isdigit() else None)
+        if a != "spots" and isinstance(r, list) and len(r) == 3 and r[2] == gate.get("spots") and str(inst) in ent:
+            r.append(inst)
+            n += 1
+    return n
+
+
 def apply_fixes(db, path, recorded_sp=None, removed=None):
     """fixes.json: hand-checked corrections that win over the sources. Spots recorded in game stay (unless a player
     removed them in game)."""
@@ -3040,6 +3080,7 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
         n += 1
     n += drop_spots(db, fx, recorded_sp)
     n += fix_spf(db, fx)
+    n += fix_portals(db, fx)
     for t in ("qg", "qe"):
         tbl = db.setdefault(t, {})
         for q, keys in (fx.get(t) or {}).items():
@@ -3241,7 +3282,9 @@ def main():
     print("combat log: armor of %d creatures, attack power %d, melee damage %d, swing time %d, resistances %d, outcomes %d / %d, ability timing %d, debuffs %d, own buffs %d, "
           "players killed by %d; deaths on %d maps, %d things that proc" % features.log_stats(db, agg.get("x") or {}))
     print("skill points: %d tries at %d things; pockets of %d creatures" % features.skill_ups(db, agg.get("x") or {}))
+    db["rback"] = {n: v for n, v in sorted(((agg.get("x") or {}).get("rback") or {}).items())}
     report = features.build_all(db, ui_place)
+    print("still to collect: %d places on %d maps, %d without a place" % features.todo(db))
     out_dir = os.path.dirname(a.out) or "."
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "coverage.json"), "w", encoding="utf-8") as f:

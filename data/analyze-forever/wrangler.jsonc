@@ -62,6 +62,15 @@
 				"limit": 60,
 				"period": 60
 			}
+		},
+		// Questions about the weekly report, per signed-in person. Each one is paid for.
+		{
+			"name": "ASK_LIMIT",
+			"namespace_id": "4803",
+			"simple": {
+				"limit": 10,
+				"period": 60
+			}
 		}
 	],
 	"observability": {

@@ -237,6 +237,15 @@
    }
   }
  },
+ "portal": {"48": {"at": [4249.12, 748.39], "z": -22.5}, "109": {"at": [-10170.1, -3995.97], "z": -113.5}, "329": {"at": [3392.32, -3378.48], "z": 143.3}, "469": {"at": [-7663.41, -1218.67], "z": 288.5}, "229": {"names": ["Lower Blackrock Spire", "Upper Blackrock Spire"]}},
+ "_about_portal": "What a row of spf.Entrances lacks: {instance map id: {at (where it was checked), z, names}}. A height the source has stays. Each needs its own _about_portal_<id> source line.",
+ "_about_portal_48": "The height is the floor of ForeverDB's walking map (made from the WoW Forever client's own world files) at the portal's spot; which of the floors there: -22.5 or 144.0; Classic Era's trigger 257, 9 yd away, is at -23.1. R-27, 2026-12-29.",
+ "_about_portal_109": "The height is the floor of ForeverDB's walking map (made from the WoW Forever client's own world files) at the portal's spot; which of the floors there: -113.5, 22.5, 57.2 or 59.1; Classic Era's trigger 446, 8 yd away, is at -108.0. R-27, 2026-12-29.",
+ "_about_portal_329": "The height is the floor of ForeverDB's walking map (made from the WoW Forever client's own world files) at the portal's spot; which of the floors there: 134.4, 143.3 or 164.5; Classic Era's triggers 2216 and 2217, 17-18 yd away, are at 143.1 and 142.8. R-27, 2026-12-29.",
+ "_about_portal_469": "The height is the floor of ForeverDB's walking map (made from the WoW Forever client's own world files) at the portal's spot; which of the floors there: 288.5 or 299.0; the game's trigger 3847, on the very spot, is at 287.8. R-27, 2026-12-29.",
+ "_about_portal_229": "Lower and Upper Blackrock Spire are one instance map (229) with one portal in Blackrock Mountain. EverArrow R-27, 2026-12-29.",
+ "gate": {"spots": [1427, 348, 853, 1428, 294, 383], "1583": 229, "7307": 229, "10003": 229, "10004": 229, "10005": 229, "10006": 229, "10007": 229, "1584": 230, "1585": 230, "2717": 409, "2677": 469},
+ "_about_gate": "dng rows whose spots are only Blackrock Mountain's two gates (Searing Gorge, Burning Steppes): {area id: the instance map id whose portal in spf.Entrances is the real way in}. The portals stand inside the mountain (BWL's about 150 yd from the nearer gate). Only while the row's spots are exactly these. EverArrow R-27, 2026-12-29.",
  "_about_spf": "Shortest Path Forever rows checked as wrong, replaced whole: {table: {key: row}}; each needs its own _about_spf_<table>_<key> source line, and only a key spf already has is replaced. COVERAGE.md lists entrances 1000+ yd from QuestieDB's spot.",
  "_about_spf_Entrances_3001": "The Shaper's Terrace (Forever dungeon, instance map 3001): spf had map 1 -2108, -437 (Mulgore, Bloodhoof Village). QuestieDB's dungeon spot (dng 16667: Un'Goro Crater 1449, 48.0, 6.0, by Marshal's Refuge) and Questicus' map data agree on Un'Goro; position = that map spot in world yards (no height - the navmesh gives it). EyeKneed request R-8, 2026-12-19.",
  "qrw": {

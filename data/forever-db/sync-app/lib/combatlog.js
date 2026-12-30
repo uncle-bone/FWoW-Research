@@ -1,6 +1,7 @@
 // What the game's own combat log says about creatures: where they stood, their level and health, what they cast, were immune
 // to, were interrupted at and summoned (and lib/logstats.js: armor, damage, resistances, timings, procs, deaths). The same rules as tools/import_clog.py (one test log, one answer: tests/clog).
-// Reading changes nothing. clearSent() deletes logs whose every line was read and sent (a switch in Settings). What leaves this file is numbers - no names, no GUIDs, no times.
+// Since 1.0.45 also what the game calls a creature (names: English clients' only, never one with a player's name in it).
+// Reading changes nothing. clearSent() deletes logs whose every line was read and sent (a switch in Settings). What leaves this file is numbers and creatures' names - nothing about players, no GUIDs, no times.
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -17,11 +18,15 @@ const CREATURES = 20000;              // creatures remembered, so none counts tw
 const FILES = 400;                    // logs remembered that aren't on the disk any more (those that are: all)
 const BATCH_DAYS = 7, BATCH_ENTRIES = 15000;
 
+// (some bosses are vehicles to the game: Vehicle-0-...)
 function creature(g) {
   const p = g.split("-");
-  if (p.length !== 7 || p[0] !== "Creature" || !/^\d{1,5}$/.test(p[3]) || !/^\d{1,7}$/.test(p[5]) || !Number(p[5])) return null;
+  if (p.length !== 7 || p[0] !== "Creature" && p[0] !== "Vehicle" || !/^\d{1,5}$/.test(p[3]) || !/^\d{1,7}$/.test(p[5]) || !Number(p[5])) return null;
   return [Number(p[3]), Number(p[5])];
 }
+const NOT_A_NAME = /(?<!\p{L}|\p{N}|_)(DNT|UNUSED|PH|test|debug|placeholder|unknown|trigger|bunny|visual|dummy|invisible)(?!\p{L}|\p{N}|_)|unknown|[\[\](){}<>|\\/\d_:@#*]|^\s*$/iu;
+const TWO = /^[^,"]*,(?:("[^"]*")|[^,"]*),[^,"]*,[^,"]*,[^,"]*,(?:("[^"]*")|[^,"]*),/;       // who did it, to whom: id, name, flags, flags
+const utf8 = (s) => Buffer.from(s, "latin1").toString("utf8");          // (logs are read byte by byte)
 // one decimal, halves to the even digit where the number is exactly between two (the log has two decimals; as Python's round)
 function tenth(v) {
   const n = Number(v), a = Math.abs(n), r = Number(a.toFixed(1));
@@ -34,23 +39,51 @@ function tenth(v) {
 // found(kind, unit, key) is told every new thing once per creature; stat(table, key, kind, what, value) what lib/logstats.js counts.
 // only = just those numbers (logs an older app read without them).
 class Reader {
-  constructor(units, found, stat, { only = false, data = LOGDATA } = {}) {
+  constructor(units, found, stat, { only = false, more = false, data = LOGDATA } = {}) {
     this.units = units || new Map(); this.adv = false; this.ours = false; this.seq = 0; this.reading = 0;
-    this.found = found && !only ? found : () => {}; this.stat = stat || (() => {}); this.only = only;
-    this.stats = new Stats(data, this.stat);
+    this.told = found || (() => {}); this.found = (kind, u, key) => { if (!only || u.v) this.told(kind, u, key); }; this.stat = stat || (() => {}); this.only = only;
+    this.stats = new Stats(data, (...a) => this.stat(...a), more);
+    this.names = new Map(); this.players = new Set(); this.seen = {};
     this.fresh = (u) => u.r === this.reading;
     this.statFact = (u, k) => { if (!u.f.has(k)) { u.f.add(k); this.stat("cstat", u.n, k[0], k.slice(1), 1); } };
   }
   // another log, or another piece of one: what went on before isn't known
   begin() { this.reading++; this.stats.reset(); }
+  // the two names of a line, looked at once a creature: who did it, to whom
+  name(rest, f, src, dst) {
+    let m = null;
+    for (const [i, g, u] of [[1, f[0], src], [2, f[4], dst]]) {
+      if (!(u ? u.w && !u.o && u.q !== this.seen : g.startsWith("Player-") && !this.players.has(g))) continue;
+      m = m || TWO.exec(rest) || [];
+      const n = m[i] ? utf8(m[i].slice(1, -1)) : "";                  // (nil without quotes: nobody, or not known: the next line then)
+      if (!n) continue;
+      if (!u) { this.players.add(g); this.players.add(n.split("-", 1)[0].toLowerCase()); continue; }
+      u.q = this.seen;
+      let e = this.names.get(u.n);
+      if (!e) this.names.set(u.n, e = new Map());
+      if (!e.has(n)) e.set(n, []);
+      e.get(n).push(u);
+    }
+  }
+  // the name of each kind: { npc: name }, "" where one goes by two. Not somebody's after all (a pet's name), not one with a player's name in it
+  called() {
+    const out = {};
+    for (const [npc, names] of this.names) {
+      const l = [...names].filter(([, us]) => us.some((u) => !u.o)).map((e) => e[0]);
+      if (l.length > 1) { out[npc] = ""; continue; }
+      if (l.length && [...l[0]].length <= 60 && !NOT_A_NAME.test(l[0]) && !l[0].toLowerCase().split(/[^\p{L}\p{N}_]+/u).some((w) => this.players.has(w))) out[npc] = l[0];
+    }
+    return out;
+  }
   unit(g, fl) {
-    if (!g.startsWith("Creature-")) return null;
+    if (!g.startsWith("Creature-") && !g.startsWith("Vehicle-")) return null;
     const key = short(g);
     let u = this.units.get(key);
     if (!u) {
       const c = creature(g);
       if (!c) return null;
       u = { m: c[0], n: c[1], w: wild(fl), o: false, p: false, f: new Set(), r: this.reading, key };
+      if (g[0] === "V") u.v = true;
       this.units.set(key, u);
     }
     u.t = ++this.seq;                    // (the ones seen last are remembered longest)
@@ -72,8 +105,8 @@ class Reader {
     }
     if (!this.adv || !this.ours) return;
     const other = ev === "ZONE_CHANGE" || ev === "ENCOUNTER_START" || ev === "ENCOUNTER_END" || ev === "COMBATANT_INFO", died = ev === "UNIT_DIED", nature = ev === "ENVIRONMENTAL_DAMAGE";
-    if (!other && !died && !nature && (!FACTS.test(ev) || ln.indexOf("Creature-", comma) < 0 && ln.indexOf("Player-", comma) < 0)) return;
-    const rest = ln.slice(comma + 1).replace(/[\r\n]+$/, "").replace(/"[^"]*"/g, "");
+    if (!other && !died && !nature && (!FACTS.test(ev) || ln.indexOf("Creature-", comma) < 0 && ln.indexOf("Vehicle-", comma) < 0 && ln.indexOf("Player-", comma) < 0)) return;
+    const said = ln.slice(comma + 1).replace(/[\r\n]+$/, ""), rest = said.replace(/"[^"]*"/g, "");
     const t = clock(ln.slice(0, at));
     if (other) return this.stats.other(t, ev, rest);
     const f = rest.split(",");
@@ -82,10 +115,11 @@ class Reader {
     if (f.length < 9 || !HEX.test(f[2]) || !HEX.test(f[6])) return;
     const sf = parseInt(f[2], 16), df = parseInt(f[6], 16);
     const src = this.unit(f[0], sf), dst = this.unit(f[4], df);
+    this.name(said, f, src, dst);
     const k = ev.startsWith("SWING") ? 8 : 11;                          // who did it, to whom (4 each), the spell (3), then the unit's details
     const g = f.length > k + 18 ? f[k] : "";
     const u = g === "" ? null : g === f[0] ? src : g === f[4] ? dst : null;
-    const nobody = u && /^0*$/.test(f[k + 1]);
+    const nobody = u && /^0*$/.test(f[k + 1]), its = u && (nobody || /^(Creature|Vehicle)-/.test(f[k + 1]));      // (or another creature's)
     if (u) {
       if (!nobody) u.o = true;                                          // somebody's: a pet, a totem, called in the fight
       else if (!u.p && u.w && !u.o && !ev.startsWith("DAMAGE") && NUM.test(f[k + 14]) && NUM.test(f[k + 15])) {
@@ -95,8 +129,8 @@ class Reader {
     }
     if (ev === "SPELL_ABSORBED") return;                                // (another layout)
     this.stats.player(t, ev, f, k);
-    this.stats.line(t, ev, f, k, src, dst, wild(sf), wild(df), u && (nobody || f[k + 1].startsWith("Creature-")) ? u : null, sf, df, this.fresh, this.statFact);
-    if (u && wild(u === src ? sf : df) && (nobody || f[k + 1].startsWith("Creature-"))) {
+    this.stats.line(t, ev, f, k, src, dst, wild(sf), wild(df), its ? u : null, sf, df, this.fresh, this.statFact);
+    if (its && wild(u === src ? sf : df)) {
       const lv = f[k + 18], hp = f[k + 3];                              // (a line without details has level 0)
       if (/^\d{1,2}$/.test(lv) && Number(lv) >= 1 && /^\d{1,8}$/.test(hp) && Number(hp) >= 1) this.fact(u, "h" + u.m + ":" + Number(lv) + ":" + Number(hp));
     }
@@ -120,7 +154,7 @@ const short = (g) => crypto.createHash("sha1").update(g).digest("base64").slice(
 
 // ---- the state between two reads (clog.json in the app's folder)
 const today = (now) => Math.floor(now / 86400000);
-function freshBatch(epoch, now) { return { epoch, saved: 0, from: now, clog: {}, cfact: {}, cstat: {}, cdead: {}, cproc: {}, n: 0 }; }
+function freshBatch(epoch, now) { return { epoch, saved: 0, from: now, clog: {}, cfact: {}, cstat: {}, cdead: {}, cproc: {}, npc: {}, n: 0 }; }
 function loadState(raw, now, readBefore) {
   const obj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
   const batchOk = (b) => obj(b) && Number.isInteger(b.epoch) && b.epoch > 0 && Number.isFinite(b.saved) && Number.isFinite(b.from) && Number.isFinite(b.n) && obj(b.clog) && obj(b.cfact)
@@ -133,10 +167,10 @@ function loadState(raw, now, readBefore) {
     f.took = !!(f.ours && f.adv);
     if (s.batch.saved && s.batch.saved === s.batch.sent && block(s.batch, "", obj(s.imm) ? s.imm : {}).entries !== s.batch.sentEntries) f.keep = 1;
   }
-  for (const b of [s.batch, ...s.done]) for (const t of STAT_TABLES) if (!obj(b[t])) b[t] = {};      // (1.0.43 and older didn't count these:
-  for (const f of Object.values(s.files)) if (f.st === undefined) f.st = f.took && f.off > 0 ? 0 : 1;      // what it read is read for them once more)
+  for (const b of [s.batch, ...s.done]) for (const t of [...STAT_TABLES, "npc"]) if (!obj(b[t])) b[t] = {};      // (1.0.43 and older didn't count these, 1.0.44 by a stricter rule:
+  for (const f of Object.values(s.files)) if (f.st === undefined) f.st = f.took && f.off > 0 ? 0 : 2;      // what they read is read for the rest once more: st 0, 1; 2 = done)
   const units = new Map();
-  for (const u of s.units) if (Array.isArray(u) && u.length >= 7) units.set(u[0], { m: u[1], n: u[2], w: !!u[3], o: !!u[4], p: !!u[5], t: u[6], f: new Set(u[7] ? String(u[7]).split(" ") : []), a: !!u[8] });
+  for (const u of s.units) if (Array.isArray(u) && u.length >= 7) units.set(u[0], { m: u[1], n: u[2], w: !!u[3], o: !!u[4], p: !!u[5], t: u[6], f: new Set(u[7] ? String(u[7]).split(" ") : []), a: !!u[8] && Number(s.rule) >= RULE });
   return { v: 1, files: s.files, units, done: s.done, batch: s.batch, seq: Number(s.seq) || 0, imm: obj(s.imm) ? s.imm : {}, skip: Number(s.skip) || 0, since: Number(s.since) || now };
 }
 function saveState(s) {
@@ -144,7 +178,7 @@ function saveState(s) {
   if (units.length > CREATURES) { units.sort((a, b) => b[1].t - a[1].t); units = units.slice(0, CREATURES); s.units = new Map(units); }
   const all = Object.entries(s.files), here = Math.max(0, ...all.map((f) => f[1].t || 0));
   const files = all.filter((f) => f[1].t === here).concat(all.filter((f) => f[1].t !== here).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).slice(0, FILES));
-  return { v: 1, files: Object.fromEntries(files), done: s.done, batch: s.batch, seq: s.seq, imm: s.imm, skip: s.skip, since: s.since,
+  return { v: 1, rule: RULE, files: Object.fromEntries(files), done: s.done, batch: s.batch, seq: s.seq, imm: s.imm, skip: s.skip, since: s.since,
     units: units.map(([k, u]) => [k, u.m, u.n, u.w ? 1 : 0, u.o ? 1 : 0, u.p ? 1 : 0, u.t, [...u.f].join(" "), ...(u.a ? [1] : [])]) };
 }
 
@@ -195,7 +229,7 @@ function clearSent(state, wowPath, { from = Infinity, running = true } = {}) {
     if (f.arch || !at || !(Math.min(at, f.born, f.at) >= from)) continue;
     try {
       const s = state.files[headOf(f.file)];
-      if (!s || !s.took || !s.st || s.keep || s.name !== name || s.off !== f.size) continue;
+      if (!s || !s.took || s.st !== 2 || s.keep || s.name !== name || s.off !== f.size) continue;
       const st = fs.statSync(f.file);
       if (st.size !== s.off || st.mtimeMs !== f.at) continue;          // (written to just now)
       fs.unlinkSync(f.file);
@@ -212,6 +246,8 @@ function headOf(file) {
   } finally { fs.closeSync(fd); }
 }
 
+// what the numbers are counted by: 2 = "own" (1.0.45). A creature marked "an earlier log had it" was so for a second pass by the older rule
+const RULE = 2;
 const STAT_TABLES = ["cstat", "cdead", "cproc"];
 function addStat(batch, table, key, kind, what, v) {
   const way = [key, kind, what].filter((k) => k !== null).map(String), last = way.pop();
@@ -263,37 +299,57 @@ async function pieces(reader, fd, from, to, most, was, pause, done = () => {}) {
   return { read: off - from, end: off, off: off - rest.length, took };
 }
 // reads what is new in every log, at most maxBytes of it. The app stays usable: a short piece at a time.
-async function readNew(state, wowPath, { maxBytes = 512 * 1024 * 1024, now = Date.now(), pause = () => new Promise((ok) => setImmediate(ok)) } = {}) {
+async function readNew(state, wowPath, { english = false, maxBytes = 512 * 1024 * 1024, now = Date.now(), pause = () => new Promise((ok) => setImmediate(ok)) } = {}) {
   let left = maxBytes, read = 0, more = false;
   const b0 = state.batch;
   if (b0.n && (now - b0.from > BATCH_DAYS * 86400000 || b0.n > BATCH_ENTRIES)) nextBatch(state, now);
   const n0 = state.batch;
   let news = 0;
-  const reader = new Reader(state.units, (table, u, key) => { 
+  const tellNew = (table, u, key) => {
     const pair = u.n + ":" + key.slice(1);
     if (table === "cfact" && key[0] === "i") state.imm[pair] = 1;
     add(state.batch, table, u, key);
     if (table === "clog" || key[0] !== "l" || state.imm[pair]) news++;      // (a hit only matters where it was immune once)
-  }, (...a) => { addStat(state.batch, ...a); news++; });
+  };
+  const reader = new Reader(state.units, tellNew, (...a) => { addStat(state.batch, ...a); news++; });
   reader.seq = state.seq;
-  // logs an older app read without lib/logstats.js: from their start to where it was, for those numbers only
+  // logs an older app read: from their start to where it was, for what it left out only - all of lib/logstats.js (st 0, before 1.0.44),
+  // or what its rule from before 2026-12-30 and its blindness for vehicles cost (st 1)
   // (counted apart and put in when the whole log is through: one that can't be read to the end is begun again next time)
   let apart = [], marks = [];
-  const again = new Reader(new Map(), null, (...a) => { apart.push(a); if (apart.length > 50000) pack(); }, { only: true });
+  const tell = (...a) => { apart.push(a); if (apart.length > 50000) pack(); };
+  let places = [];
+  const older = [0, 1].map((st) => new Reader(new Map(), (...a) => places.push(a), tell, { only: true, more: st === 1 }));
   // (u.a: an earlier log, read once more, had it already - then this isn't its first sight)
-  again.fresh = (u) => u.r === again.reading && !(state.units.get(u.key) || {}).a;
+  for (const again of older) again.fresh = (u) => u.r === again.reading && !(state.units.get(u.key) || {}).a;
   let sum = freshBatch(0, now), stuck = false;
   const pack = () => { for (const a of apart) addStat(sum, ...a); apart = []; };
-  const counted = again.statFact;
-  again.statFact = (u, k) => { const was = state.units.get(u.key); if (was && was.f.has(k)) { u.f.add(k); return; } if (was && !u.f.has(k)) marks.push([was, k]); counted(u, k); };
+  for (const again of older) { const counted = again.statFact; again.statFact = (u, k) => { const was = state.units.get(u.key); if (was && was.f.has(k)) { u.f.add(k); return; } if (was && !u.f.has(k)) marks.push([was, k]); counted(u, k); }; }
+  // (a creature 1.0.44 took nothing from, though nothing seemed to be on it: it knew it from a log that is gone by now)
+  older[1].stats.had = (u, k) => { const was = state.units.get(u.key); return !!was && was.f.has(k); };
+  // a vehicle's place and facts: as reader's, known from now on
+  const known = (u) => {
+    let was = state.units.get(u.key);
+    if (!was) { was = { m: u.m, n: u.n, w: u.w, o: u.o, p: false, f: new Set(), t: ++state.seq, r: 0, key: u.key }; state.units.set(u.key, was); }
+    return was;
+  };
+  const vehicle = (table, u, key) => {
+    const was = known(u);
+    if (table === "clog" ? was.p : was.f.has(key)) return;
+    if (table === "clog") was.p = true; else was.f.add(key);
+    tellNew(table, was, key);
+  };
   const again1 = async (fd, s) => {
+    const again = older[s.st === 1 ? 1 : 0];
     const seen = new Map([...again.units].map(([k, u]) => [k, new Set(u.f)]));
-    sum = freshBatch(0, now); apart = []; marks = [];
+    sum = freshBatch(0, now); apart = []; marks = []; places = [];
     try {
       const r = await pieces(again, fd, 0, s.off, s.off, { adv: false, ours: false }, pause);
       if (r.end < s.off) throw new Error("the log got shorter");
       pack();
       for (const [u, k] of marks) u.f.add(k);
+      for (const [table, u, key] of places) vehicle(table, u, key);
+      for (const [k, u] of again.units) if (u.v && (u.r === again.reading || !seen.has(k))) { const was = known(u); for (const x of u.f) was.f.add(x); if (u.o) was.o = true; }
       for (const [k, u] of again.units) if (u.r === again.reading || !seen.has(k)) { const was = state.units.get(k); if (was) was.a = true; }
       if (s.map === undefined) s.map = again.stats.map;
       for (const t of STAT_TABLES) news += merge(state.batch, t, sum[t]);
@@ -307,7 +363,10 @@ async function readNew(state, wowPath, { maxBytes = 512 * 1024 * 1024, now = Dat
   for (const f of logFiles(wowPath)) {
     if (f.size < HEAD) continue;
     let fd;
-    try { fd = fs.openSync(f.file, "r"); } catch (e) { continue; }       // (somebody has it locked: next time)
+    try { fd = fs.openSync(f.file, "r"); } catch (e) {       // (somebody has it locked: next time, and the later ones that are to be read once more with it)
+      if (Object.values(state.files).some((x) => x.name === path.basename(f.file) && x.st !== 2)) { stuck = true; more = true; }
+      continue;
+    }
     try {
       const head = Buffer.alloc(HEAD);
       if (fs.readSync(fd, head, 0, HEAD, 0) < HEAD) continue;
@@ -315,17 +374,17 @@ async function readNew(state, wowPath, { maxBytes = 512 * 1024 * 1024, now = Dat
       let s = state.files[id];
       if (!s) {
         s = state.files[id] = { off: 0, adv: false, ours: false, took: false, t: now };
-        s.st = 1;
+        s.st = 2;
         if (state.skip && f.born < state.skip) { s.off = f.size; s.keep = 1; }          // the memory was lost: logs from before that count as read
       }
       s.t = now;
       if (!s.name) s.name = path.basename(f.file);                      // (only the file that was read is ever cleared)
-      if (!s.st && s.off > f.size) { s.st = 1; s.keep = 1; }             // (cut short since: what it said can't be read once more)
-      if (!s.st) {
+      if (s.st !== 2 && s.off > f.size) { s.st = 2; s.keep = 1; }             // (cut short since: what it said can't be read once more)
+      if (s.st !== 2) {
         if (left <= 0 || stuck) { more = more || !stuck; continue; }
         const r = await again1(fd, s);                                  // (one log whole: a creature's story isn't cut in two)
         read += r.read; left -= r.read;
-        s.st = 1;
+        s.st = 2;
       }
       if (s.off >= f.size) continue;
       if (left <= 0) { more = true; continue; }
@@ -338,7 +397,13 @@ async function readNew(state, wowPath, { maxBytes = 512 * 1024 * 1024, now = Dat
     } catch (e) { /* unreadable now: next time from where it was */
     } finally { fs.closeSync(fd); }
   }
-  state.seq = reader.seq;
+  state.seq = Math.max(state.seq, reader.seq);
+  if (english) for (const r of [reader, ...older]) for (const [npc, name] of Object.entries(r.called())) {
+    const was = n0.npc[npc];
+    if (was === name || was === "") continue;
+    n0.npc[npc] = was === undefined ? name : "";                      // ("" = goes by two names: not said)
+    n0.n++; news++;
+  }
   if (reader.build) n0.build = reader.build;
   if (news) n0.saved = Math.max(n0.saved + 1, Math.floor(now / 1000));
   return { read, more, news };
@@ -353,7 +418,9 @@ function nextBatch(state, now) {
 // a batch as the DBCollectorData block the server takes. Its id is this install's own, apart from the collectors' of the game.
 const batchId = (install) => crypto.createHash("sha256").update("clog:" + install).digest("hex").slice(0, 12);
 function block(batch, install, imm = {}) {
-  const clog = {}, cfact = {}, counts = { clog: 0, cfact: 0, cstat: 0, cdead: 0, cproc: 0 };
+  const clog = {}, cfact = {}, counts = { clog: 0, cfact: 0, cstat: 0, cdead: 0, cproc: 0, npc: 0 };
+  const npc = Object.fromEntries(Object.entries(batch.npc || {}).filter((e) => e[1]).map(([k, n]) => [k, [n]]));
+  counts.npc = Object.keys(npc).length;
   for (const [n, maps] of Object.entries(batch.clog)) { clog[n] = maps; for (const e of Object.values(maps)) counts.clog += Object.keys(e).length; }
   for (const [n, kinds] of Object.entries(batch.cfact)) {
     const o = {};
@@ -367,14 +434,15 @@ function block(batch, install, imm = {}) {
   for (const e of Object.values(batch.cdead || {})) counts.cdead += Object.keys(e).length;
   counts.cproc = Object.keys(batch.cproc || {}).length;
   const entries = Object.values(counts).reduce((a, b) => a + b, 0);
-  const lua = (v, d) => typeof v === "number" ? String(v)
+  const lua = (v, d) => typeof v === "number" ? String(v) : typeof v === "string" ? '"' + v.replace(/["\\\u0000-\u001f\u007f]/g, "") + '"' : Array.isArray(v) ? "{ " + v.map((e) => lua(e, d)).join(", ") + " }"
     : "{\n" + Object.entries(v).map(([k, e]) => "\t".repeat(d) + "[" + JSON.stringify(k) + "] = " + lua(e, d + 1) + ",\n").join("") + "\t".repeat(d - 1) + "}";
   const id = batchId(install);
   const text = `DBCollectorData = {\n\t["v"] = 1,\n\t["id"] = "${id}",\n\t["epoch"] = ${batch.epoch},\n\t["saved"] = ${batch.saved},\n\t["build"] = "${batch.build || ""}",\n`
     + `\t["clog"] = ${lua(clog, 2)},\n\t["cfact"] = ${lua(cfact, 2)},\n`
+    + (counts.npc ? `\t["loc"] = "enUS",\n\t["npc"] = ${lua(npc, 2)},\n` : "")
     + STAT_TABLES.filter((t) => counts[t]).map((t) => `\t["${t}"] = ${lua(batch[t], 2)},\n`).join("") + "}";
   for (const k of Object.keys(counts)) if (!counts[k]) delete counts[k];
-  return { id, epoch: batch.epoch, saved: batch.saved, block: text, bytes: Buffer.byteLength(text), counts, entries, clog, cfact, cstat: batch.cstat || {}, cdead: batch.cdead || {}, cproc: batch.cproc || {} };
+  return { id, epoch: batch.epoch, saved: batch.saved, block: text, bytes: Buffer.byteLength(text), counts, entries, clog, cfact, cstat: batch.cstat || {}, cdead: batch.cdead || {}, cproc: batch.cproc || {}, npc };
 }
 
 module.exports = { Reader, loadState, saveState, readNew, nextBatch, block, batchId, logFiles, logBytes, archiveBytes, usesWarcraftLogs, clearSent, keepAll, logsBefore, begun, tenth, addStat };

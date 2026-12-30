@@ -10,7 +10,7 @@ import json, os, sys
 SMALL = 50
 CORE, KEEP_CORE, KEEP = ("npc", "item", "quest", "drop"), 0.9, 0.7
 # what is still missing / recent things: these are meant to go down
-MOVING = {"gaps", "qmiss", "qnoclient", "npcgone", "seenr", "seenq", "ahsales", "ahprice", "ahhouse", "ahday", "ahmid", "resp"}
+MOVING = {"gaps", "todo", "qmiss", "qnoclient", "npcgone", "seenr", "seenq", "ahsales", "ahprice", "ahhouse", "ahday", "ahmid", "resp"}
 
 
 def count(v):

@@ -1,0 +1,18 @@
+## Interface: 16001, 120007
+## Title: |cffe0a87fDB|r-Builder
+## Notes: Shows what ForeverDB still lacks and where to go for it: shops and trainers to open, enemies to fight, rares to time, crafts to try. Leads you there with EverArrow and ticks each job off by itself. /dbbuilder
+## Author: Fatedfr
+## Version: 1.0.0
+## SavedVariables: DBBuilderDB
+## Dependencies: ForeverDB_Collector
+## OptionalDeps: ForeverDB, EverArrow, Questicus, CommandCenter, CCTester, GuineaPig
+## IconTexture: Interface\AddOns\DBBuilder\Media\icon
+## X-License: GPL-3.0
+## X-Website: https://github.com/foreverfraddons/forever-db
+
+Kit.lua
+Sync.lua
+Jobs.lua
+Lead.lua
+Window.lua
+Card.lua

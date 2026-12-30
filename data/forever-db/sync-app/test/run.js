@@ -669,6 +669,7 @@ const auditTests = (async () => {
   await auditTests;
   await new Promise((ok) => setImmediate(ok));          // (clogTests is defined below)
   await clogTests;
+  await builderTests;
   const db = new Database();
   const t0 = Date.now();
   const ov = await db.load(fake, path.join(tmp, "cache"), async () => { throw new Error("no network in tests"); });
@@ -696,6 +697,44 @@ const auditTests = (async () => {
   check("qrec: one block per account, the PC script's account hash, no settings, no recent list", got.length === 1 && got[0].acct === want
     && got[0].text.startsWith("QuesticusCollect = {") && !got[0].text.includes("secret") && !got[0].text.includes("recent") && got[0].text.includes("walls"), got);
 }
+
+// DB-Builder (1.0.45): finds out of the game, the answer back into it, and the server's side
+const builderTests = (async () => {
+  const bl = require("../lib/builder"), lua = require("../lib/lua");
+  const w = path.join(tmp, "wowdbb"), add = path.join(w, "Interface", "AddOns", "DBBuilder"), sv = (n) => path.join(w, "WTF", "Account", n, "SavedVariables");
+  check("DB-Builder: nothing installed, nothing written", !bl.installed(w) && bl.write(w, null) === false && !Object.keys(bl.read(w).finds).length);
+  fs.mkdirSync(add, { recursive: true }); fs.writeFileSync(path.join(add, "DBBuilder.toc"), "x");
+  fs.mkdirSync(sv("A#1"), { recursive: true }); fs.mkdirSync(sv("B#1"), { recursive: true }); fs.mkdirSync(sv("C#1"), { recursive: true });
+  fs.writeFileSync(path.join(sv("A#1"), "DBBuilder.lua"), 'DBBuilderDB = {\r\n["finds"] = {\r\n["v:12"] = { ["t"] = 100, ["n"] = "A \\"B\\"" },\r\n["bad key"] = { ["t"] = 5 },\r\n["g:q5"] = { ["t"] = 7 },\r\n["__proto__"] = { ["t"] = 7 },\r\n},\r\n["login"] = "yes",\r\n["loginAt"] = 50,\r\n}\r\n');
+  fs.writeFileSync(path.join(sv("B#1"), "DBBuilder.lua"), 'DBBuilderDB = {\n["finds"] = {\n["v:12"] = { ["t"] = 90 },\n["e:3"] = { ["t"] = "x" },\n},\n["login"] = "no",\n["loginAt"] = 60,\n}\n');
+  fs.writeFileSync(path.join(sv("C#1"), "DBBuilder.lua"), "DBBuilderDB = { broken");
+  const d = bl.read(w);
+  check("DB-Builder: every account's finds once, real ones only, the newest answer counts", JSON.stringify(d.finds) === '{"v:12":90,"g:q5":7}' && d.login === "no" && d.loginAt === 60, d);
+  const me = { nick: 'Fa"t|e\\d', at: 5, points: 3, sent: { "v:12": 1, "x]] os.exit()": 1 } };
+  const wrote = bl.write(w, me), t = fs.readFileSync(path.join(add, "Sync.lua"), "utf8"), g = lua.parse(t.slice(t.indexOf("{")));
+  check("DB-Builder: what the game reads", wrote && g.on === true && g.points === 3 && g.sent["v:12"] === 1 && Object.keys(g.sent).length === 1 && g.nick === 'Fa"t||e\\d', t);
+  check("DB-Builder: only written when something is new", bl.write(w, Object.assign({}, me, { at: 99 })) === false && bl.write(w, Object.assign({}, me, { points: 4 })) === true && bl.write(w, null, 60) === true && /on = false, no = 60/.test(fs.readFileSync(path.join(add, "Sync.lua"), "utf8")));
+  let race = ""; try { race = require("child_process").execFileSync(process.execPath, [path.join(__dirname, "builder-login.js")], { encoding: "utf8" }); } catch (e) { race = "FAIL " + e.stdout; }
+  check("DB-Builder: logging in and out, also while finds are being sent (builder-login.js)", !/FAIL/.test(race) && race.split("\n").length > 9, race);
+  let sqlite = null;
+  try { sqlite = require("node:sqlite"); } catch (e) { return; }                       // (older node: the server part isn't tested here)
+  const { Collectors } = await import("../../server/src/collectors.js");
+  const db = new sqlite.DatabaseSync(":memory:");
+  const hub = { sql: { exec: (q, ...a) => { if (a.length) db.prepare(q).run(...a); else db.exec(q); } }, one: (q, ...a) => db.prepare(q).get(...a), rows: (q, ...a) => db.prepare(q).all(...a) };
+  db.exec("CREATE TABLE users (id TEXT, nick TEXT); INSERT INTO users VALUES ('u1', 'Ann'), ('u2', 'Bob')");
+  const c = new Collectors(hub), ask = async (p, body, u) => { const r = await c.handle(p, new Request("http://x/", { method: "POST", body: JSON.stringify(body) }), new URL("http://x/"), u); return Object.assign({ status: r.status }, await r.json()); };
+  const u1 = { id: "u1", nick: "Ann" }, boss = { id: "u2", nick: "Bob", owner: 1 };
+  const a1 = await ask("builder/finds", { finds: [{ k: "v:12", t: 90 }, { k: "v:12", t: 91 }, { k: "<b>", t: 1 }, { k: "g:q5", t: 9e15 }, null] }, u1);
+  const a2 = await ask("builder/finds", { finds: [{ k: "v:12", t: 90 }] }, u1);
+  check("DB-Builder server: a find counts once a player, junk not at all", a1.ok && a1.have === 2 && a1.got.length === 2 && a2.have === 2 && a2.got[0] === "v:12" && a2.points === 0 && a2.nick === "Ann", [a1, a2]);
+  const many = (from, n) => ({ finds: Array.from({ length: n }, (_, i) => ({ k: "e:" + (from + i), t: 5 })) }), u3 = { id: "u3", nick: "Cy" };
+  const m1 = await ask("builder/finds", many(1, 500), u3), m2 = await ask("builder/finds", many(501, 500), u3), m3 = await ask("builder/finds", many(1001, 9), u3);
+  check("DB-Builder server: a day's limit: the rest is told to come later", m2.have === 1000 && !m2.enough && m1.got.length === 500 && m3.enough && !m3.got.length && m3.have === 1000, [m2.have, m3]);
+  c.dropFinds("u3"); check("DB-Builder server: a junk sender's finds go", !db.prepare("SELECT 1 FROM finds WHERE user = 'u3'").get() && c.finder("u3").n === 0);
+  const no = await ask("owner/points", { user: "u1", p: 5 }, u1), yes = await ask("owner/points", { user: "u1", p: 5, why: "thanks" }, boss), less = await ask("owner/points", { user: "u1", p: -2 }, boss);
+  const bad = [await ask("owner/points", { user: "u1", p: 1.5 }, boss), await ask("owner/points", { user: "nobody", p: 5 }, boss), await ask("owner/points", { user: "u1", p: 0 }, boss)];
+  check("DB-Builder server: only the owner gives points, whole ones, to somebody who is there", no.status === 403 && yes.points === 5 && less.points === 3 && bad.every((x) => x.status >= 400) && (await ask("builder/finds", {}, u1)).points === 3, [no, yes, less, bad]);
+})();
 
 // the game's combat log (1.0.41): the same log and the same answer as tools/import_clog.py (tests/clog)
 const clogTests = (async () => {
@@ -732,6 +771,56 @@ const clogTests = (async () => {
   fs.writeFileSync(path.join(logs, "WoWCombatLog-122726_080000.txt"), text.replace("07:17:13.984", "08:00:00.000"), "latin1");
   r = await cl.readNew(s, w, { now: T0 + 60000 });
   check("combat log: the same creatures in another log count once", r.read > 0 && same(cl.block(s.batch, "x"), want));
+  // a creature's own numbers under auras, vehicles, names (1.0.45): the same answer as tools/import_clog.py; logs that 1.0.44 read are read
+  // once more for what it left out, and only that
+  {
+    const wantO = JSON.parse(fs.readFileSync(path.join(dir, "expected-own.json"), "utf8")), data = JSON.parse(fs.readFileSync(path.join(dir, "own-data.json"), "utf8"));
+    const LD = require("../lib/logdata.json"), keepLD = Object.assign({}, LD);
+    Object.assign(LD, data);
+    try {
+      const w = path.join(tmp, "wowown"), file = path.join(w, "Logs", "WoWCombatLog-122726_235800.txt"), full = fs.readFileSync(path.join(dir, "WoWCombatLog-own.txt"));
+      fs.mkdirSync(path.join(w, "Logs"), { recursive: true }); fs.writeFileSync(file, full);
+      const only = (b, want) => Object.fromEntries(Object.keys(want).map((t) => [t, t === "npc" ? Object.fromEntries(Object.entries(b.npc).filter((e) => e[1]).map(([k, n]) => [k, [n]])) : t === "cfact" ? cl.block(b, "x").cfact : b[t]]));
+      const s1 = cl.loadState(null, 1e12, 0);
+      await cl.readNew(s1, w, { now: 1e12, english: true });
+      check("combat log: own numbers under auras, vehicles, names - as the database's own reader", JSON.stringify(sorted(only(s1.batch, wantO.all))) === JSON.stringify(sorted(wantO.all)), JSON.stringify(only(s1.batch, wantO.all)));
+      const b = cl.block(s1.batch, "x"), back = lua.parse(b.block.slice(b.block.indexOf("{")));
+      check("combat log: names as the collector's, with the language", back.loc === "enUS" && JSON.stringify(back.npc["7001"]) === '["Big Boss"]' && back.npc["7010"][0] === "Sh\u00e9 Wolf's Den-Mother" && b.counts.npc === 8 && !/Bob|Ann|Zed|Fluffy|DNT|Guard/.test(b.block), back.npc);
+      const s0 = cl.loadState(null, 1e12, 0);
+      await cl.readNew(s0, w, { now: 1e12 });
+      check("combat log: no names from a client in another language", !Object.keys(s0.batch.npc).length && !/"npc"|"loc"/.test(cl.block(s0.batch, "x").block));
+      const by44 = (n) => n === 7004 || n === 7012;                 // (nothing was on these two at first)
+      const id = Object.keys(s1.files)[0], s44 = cl.loadState(null, 1e12, 0);
+      s44.files[id] = Object.assign({}, s1.files[id], { st: 1 });
+      for (const [k, u] of s0.units) if (!u.v) s44.units.set(k, Object.assign({}, u, { f: new Set([...u.f].filter((x) => "ap".includes(x[0]) && by44(u.n))) }));      // (what 1.0.44 noted)
+      const st = cl.loadState(JSON.parse(JSON.stringify(cl.saveState(s44))), 1e12, 1);
+      check("combat log: a log isn't cleared before it was read once more", cl.clearSent(Object.assign(st, { batch: Object.assign(st.batch, { sent: 0, saved: 0 }) }), w, { from: 0, running: false }).files === 0);
+      await cl.readNew(st, w, { now: 1e12, english: true });
+      check("combat log: what 1.0.44 left out, and only that", JSON.stringify(sorted(only(st.batch, wantO.left))) === JSON.stringify(sorted(wantO.left)) && !Object.keys(st.batch.cdead).length && st.files[id].st === 2, JSON.stringify(only(st.batch, wantO.left)));
+      const n = JSON.stringify(st.batch);
+      await cl.readNew(st, w, { now: 1e12, english: true });
+      check("combat log: ... once", JSON.stringify(st.batch) === n);
+      // 1.0.43 -> 1.0.44 -> now: 1.0.44 marked every creature it read once more, by the older rule
+      const old = JSON.parse(JSON.stringify(cl.saveState(s1)));
+      delete old.rule; old.files[id].st = 1; old.batch = Object.assign(cl.loadState(null, 1e12, 0).batch);
+      for (const u of old.units) { u[7] = String(u[7]).split(" ").filter((k) => !/^[ap]/.test(k) || by44(u[2])).join(" "); u[8] = 1; }
+      old.units = old.units.filter((u) => u[2] !== 7005);
+      const s43 = cl.loadState(old, 1e12, 1);
+      await cl.readNew(s43, w, { now: 1e12, english: true });
+      check("combat log: the same after 1.0.43 and 1.0.44", JSON.stringify(sorted(s43.batch.cstat)) === JSON.stringify(sorted(wantO.left.cstat)), JSON.stringify(s43.batch.cstat));
+      check("combat log: the marks of this rule stay", [...cl.loadState(JSON.parse(JSON.stringify(cl.saveState(s43))), 1e12, 1).units.values()].some((u) => u.a));
+      // a log 1.0.44 read a part of, with a vehicle in it, and the game wrote on: nothing of it counts twice
+      const w2 = path.join(tmp, "wowveh"), f2 = path.join(w2, "Logs", "WoWCombatLog-122726_235800.txt"), text = full.toString("latin1");
+      const vline = text.split("\r\n").find((l) => l.includes("SPELL_CAST_SUCCESS,Vehicle-")), aura = vline.split("  ")[0] + "  SPELL_AURA_APPLIED," + vline.split("SPELL_CAST_SUCCESS,")[1].split(",").slice(0, 13).join(",") + ",DEBUFF\r\n";
+      const part = Buffer.from(text + aura, "latin1");
+      fs.mkdirSync(path.join(w2, "Logs"), { recursive: true }); fs.writeFileSync(f2, Buffer.concat([part, Buffer.from(aura + vline + "\r\n", "latin1")]));
+      const sv = cl.loadState(null, 1e12, 0);
+      sv.files[id] = { off: part.length, adv: true, ours: true, took: true, t: 1e12, st: 1, name: path.basename(f2) };
+      await cl.readNew(sv, w2, { now: 1e12, english: true });
+      const bv = cl.block(sv.batch, "x");
+      check("combat log: a vehicle in a log that goes on counts once", JSON.stringify(sv.batch.cstat["7005"].d) === '{"55":1}' && JSON.stringify(bv.cfact["7005"].c) === '{"55":1}' && JSON.stringify(sv.batch.cstat["7005"].a) === '{"60:4000":1}', [sv.batch.cstat["7005"], bv.cfact["7005"]]);
+    } finally { for (const k of Object.keys(LD)) delete LD[k]; Object.assign(LD, keepLD); }
+  }
   // the numbers (lib/logstats.js): the same answer as tools/clog_stats.py
   const wantS = JSON.parse(fs.readFileSync(path.join(dir, "expected-stats.json"), "utf8")), dataS = JSON.parse(fs.readFileSync(path.join(dir, "stats-data.json"), "utf8"));
   const textS = fs.readFileSync(path.join(dir, "WoWCombatLog-stats.txt"), "latin1"), json = (o) => JSON.stringify(sorted(o));

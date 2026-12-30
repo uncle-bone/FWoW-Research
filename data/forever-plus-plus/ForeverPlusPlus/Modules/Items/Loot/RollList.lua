@@ -1,7 +1,7 @@
 -- Loot Rolls' Roll List: the box over or under a group loot roll that says who picked what. What it
 -- shows is worked out here from a drop in the game's loot history (`View`, `Shown`), where each roll
 -- and its box go too (`Heights`, `Stack`), all from plain values so the offline tests run them, and
--- the box is drawn here (`NewBox`, `FillBox`). LootRolls.lua says when each one shows.
+-- the box is drawn here (`NewBox`, `FillBox`, `SetMouse`). LootRolls.lua says when each one shows.
 local _, ns = ...
 
 local ipairs, format, sort, type = ipairs, string.format, table.sort, type
@@ -116,6 +116,19 @@ function list.Shown(rollers, count)
     return shown
 end
 
+---The player's own roller, for the line under a one-line box (Your Roll). Nil while they're still
+---choosing, and when the top line already says it: they won, or everyone passed.
+---@param view table from View
+---@return table?
+function list.Own(view)
+    for _, roller in ipairs(view.rollers) do
+        if ns.IsTrue(roller.info.isSelf) then
+            local said = roller.won or view.allPassed or roller.choice == "waiting"
+            return not said and roller or nil
+        end
+    end
+end
+
 list.RAID = 40 -- the most players a roll can have
 list.TITLE = 16 -- the item's name over a box whose roll has gone
 
@@ -125,14 +138,15 @@ list.TITLE = 16 -- the item's name over a box whose roll has gone
 ---@param roll number? the roll's height, nil once it has gone
 ---@param box number its box's, 0 without one
 ---@param top boolean
+---@param title number the room the item's name takes, `list.TITLE` at the box's scale
 ---@return number[] heights { above, below }
-function list.Heights(roll, box, top)
+function list.Heights(roll, box, top, title)
     if top then
-        local title = roll and 0 or list.TITLE
+        local name = roll and 0 or title
         local below = roll or 0
-        return { box + title, below }
+        return { box + name, below }
     end
-    local above = roll or list.TITLE
+    local above = roll or title
     return { above, box }
 end
 
@@ -168,6 +182,7 @@ end
 -- The box ------------------------------------------------------------------------------------------
 
 local WIDTH, PAD = 265, 7
+list.WIDTH = WIDTH -- one column's
 local ROW, ICON = 15, 14
 
 local function markup(atlas)
@@ -264,16 +279,48 @@ local function hideTooltip(box)
     end
 end
 
+-- Takes a frame's clicks, or lets them through to what's behind. Only called on a change: the setter
+-- is one the game may refuse in combat on a frame it protects, which ours aren't.
+local function takeClicks(frame, on)
+    on = on and true or false
+    if frame.clicks ~= on and frame.SetMouseClickEnabled then
+        frame.clicks = on
+        frame:SetMouseClickEnabled(on)
+    end
+end
+
+-- A click on a box, or on the item's name over it. A Shift click on the name links the item in the
+-- chat box being typed in, the part of HandleModifiedItemClick that links (ItemButtonTemplate.lua,
+-- wow-ui-source's `forever` branch), and never closes the list.
+local function onMouseUp(frame, button)
+    local box = frame.box or frame
+    if button ~= "LeftButton" or not frame:IsMouseOver() then
+        return
+    end
+    if IsModifiedClick("CHATLINK") then
+        local util = _G.ChatFrameUtil
+        local insert = util and util.InsertLink or _G.ChatEdit_InsertLink
+        if frame.link and box.mouse.link and insert then
+            insert(frame.link)
+        end
+    elseif box.mouse.close and box.onClose then
+        box.onClose(box)
+    end
+end
+
 ---A box, hidden and empty. `style(text)` gives each text on it the look the player set. With
 ---`onToggle` pointing at it lists everyone in a tooltip, and a button under a long list shows them
----all or the first few again, then calls it. A click anywhere else goes to what's behind.
+---all or the first few again, then calls it. A click anywhere else goes to what's behind, unless
+---`SetMouse` says a click closes the box, which calls `onClose(box)`.
 ---@param parent table
 ---@param style fun(text: table)
 ---@param onToggle? fun()
+---@param onClose? fun(box: table)
 ---@return table
-function list.NewBox(parent, style, onToggle)
+function list.NewBox(parent, style, onToggle, onClose)
     local box = ns.Frames.StyledBox(parent)
     box.style, box.texts, box.rows = style, {}, {}
+    box.mouse, box.onClose = {}, onClose
     box:SetWidth(WIDTH)
     box:EnableMouse(false)
     box.item = newText(box, "LEFT")
@@ -295,6 +342,7 @@ function list.NewBox(parent, style, onToggle)
             box:SetScript("OnEnter", showTooltip)
             box:SetScript("OnLeave", hideTooltip)
             box:SetScript("OnHide", hideTooltip)
+            box:SetScript("OnMouseUp", onMouseUp)
         end
         local button = CreateFrame("Button", nil, box)
         button:SetHeight(ROW)
@@ -346,25 +394,89 @@ local function fillTop(box, view)
     end
 end
 
+local function showItem(hover)
+    if not hover.box.mouse.tooltip then
+        return
+    end
+    GameTooltip:SetOwner(hover, "ANCHOR_RIGHT")
+    GameTooltip:SetHyperlink(hover.link)
+end
+
+---What the mouse does on a box and on the item's name over it, each only while its option is on:
+---`does.tooltip`, pointing at the name shows the item's tooltip, as pointing at the item in the game's
+---own Loot Rolls window does (LootHistoryElementMixin:Init, LootHistory.lua, build 1.60.1.71619);
+---`does.link`, a Shift click on the name links it in chat; `does.close`, a click on either closes the
+---box. Only the name's own width takes the mouse. Called after `FillBox`, which writes the name.
+---@param box table from NewBox
+---@param link any the item's link while its name is over the box
+---@param does table { tooltip, link, close }
+function list.SetMouse(box, link, does)
+    local hover = box.hover
+    box.mouse = does
+    takeClicks(box, does.close)
+    if not ((does.tooltip or does.link or does.close) and ns.IsText(link, true)) then
+        if hover then
+            hover:Hide()
+        end
+        return
+    end
+    if not hover then
+        hover = CreateFrame("Frame", nil, box)
+        hover.box = box
+        hover:Hide()
+        hover:EnableMouse(false)
+        if hover.SetMouseMotionEnabled then
+            hover:SetMouseMotionEnabled(true)
+        end
+        hover:SetPoint("BOTTOMLEFT", box, "TOPLEFT", PAD, 0)
+        hover:SetHeight(list.TITLE)
+        hover:SetScript("OnEnter", showItem)
+        hover:SetScript("OnLeave", hideTooltip)
+        hover:SetScript("OnHide", hideTooltip)
+        hover:SetScript("OnMouseUp", onMouseUp)
+        box.hover = hover
+    end
+    hover.link = link
+    takeClicks(hover, does.link or does.close)
+    hover:SetWidth(max(min(ns.Text.Width(box.item), box:GetWidth() - PAD * 2), 1))
+    hover:Show()
+end
+
+---Whether the mouse is on a box, or on the item's name over it while that takes the mouse.
+---@param box table
+---@return boolean
+function list.IsMouseOver(box)
+    local hover = box.hover
+    return box:IsMouseOver() or hover ~= nil and hover:IsVisible() and hover:IsMouseOver()
+end
+
 ---Shows a view in a box, and returns the box's height. It lists the first `players` players, or
----everyone once its button was clicked (`box.all`), `column` in each column. `compact` leaves only its top line, for when
----several rolls are up. `title` is the item's name or link, shown over the box while `alone`, once
----its roll has gone.
+---everyone once its button was clicked (`box.all`), `column` in each column. `compact` leaves only
+---its top line, for when several rolls are up, and with `own` the player's under it (`Own`). `title`
+---is the item's name or link, shown over the box while `alone`, once its roll has gone, after `icon`
+---(a file) when given one.
 ---@param box table from NewBox
 ---@param view table from View
----@param title string?
----@param compact boolean
----@param alone boolean
----@param players number
----@param column number
+---@param show table { title, icon, compact, alone, players, column, own }
 ---@return number height
-function list.FillBox(box, view, title, compact, alone, players, column)
+function list.FillBox(box, view, show)
+    local title, icon, compact, alone = show.title, show.icon, show.compact, show.alone
+    local players, column = show.players, show.column
     box.view, box.title = view, title
+    if icon and ns.IsText(title, true) then
+        title = format("|T%d:%d:%d|t %s", icon, ICON, ICON, title)
+    end
     box.item:SetText(alone and title or "")
     fillTop(box, view)
     local total = #view.rollers
-    local count = compact and 0 or box.all and total or min(total, players)
-    local shown = list.Shown(view.rollers, count)
+    local count = box.all and total or min(total, players)
+    local shown
+    if compact then
+        shown = { show.own and list.Own(view) or nil }
+        count = #shown
+    else
+        shown = list.Shown(view.rollers, count)
+    end
     local columns = max(ceil(count / column), 1)
     local first = -PAD - ROW - 5 -- the first row's
     local y = first

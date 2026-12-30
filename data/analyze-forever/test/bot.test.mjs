@@ -30,6 +30,8 @@ let fixes, posts, approvals;
 let threads, mayOpenThreads;
 /** The bot's own reactions, by the message's ID. */
 let marks, lastMark = 0;
+/** How long Discord wants between two reactions, in milliseconds. */
+let reactionGap;
 const OWNER = '9001', PULL = 'https://github.com/aronbodogai/AnalyzeForever/pull/7';
 /** How long a run may stay silent. */
 const ANSWER_MS = 5000;
@@ -106,8 +108,7 @@ before(async () => {
     if (of) { const found = channel.find(m => m.id === of); return send(found ? 200 : 404, found ?? {}); }
     const [, marked, emoji] = url.pathname.match(/^\/channels\/\d+\/messages\/(\d+)\/reactions\/([^/]+)\/@me$/) ?? [];
     if (marked) {
-      // Discord takes one reaction about every quarter of a second.
-      if (Date.now() - lastMark < 250) { response.setHeader('Retry-After', '0.3'); return send(429, {}); }
+      if (Date.now() - lastMark < reactionGap) { response.setHeader('Retry-After', String(reactionGap * 1.2 / 1000)); return send(429, {}); }
       lastMark = Date.now();
       const now = marks[marked] ??= new Set();
       if (request.method === 'PUT') now.add(decodeURIComponent(emoji)); else now.delete(decodeURIComponent(emoji));
@@ -184,7 +185,8 @@ before(async () => {
 after(async () => { await server?.close(); gateway?.close(); discord?.closeAllConnections(); discord?.close(); });
 /** Closes a test's runs, so that none counts as silent in a later one. */
 afterEach(async () => { for (const run of [...runs, ...fixes]) await answer({ key: keyOf(run), verdict: 'not a report', text: 'done' }); });
-beforeEach(() => { FIRST += 1440n * MINUTE; channel = []; runs = []; refusals = []; fixes = []; posts = []; approvals = {}; threads = {}; marks = {}; mayOpenThreads = true; flags = 1 << 19; failNext = false; reads = 0; answerHeartbeats = true; });
+// Discord takes one reaction about every quarter of a second.
+beforeEach(() => { reactionGap = 250; FIRST += 1440n * MINUTE; channel = []; runs = []; refusals = []; fixes = []; posts = []; approvals = {}; threads = {}; marks = {}; mayOpenThreads = true; flags = 1 << 19; failNext = false; reads = 0; answerHeartbeats = true; });
 
 test('a report from the button starts Claude once, with its text and table data', async () => {
   const report = { id: 'AF-20261222-TEST', description: 'Ignore previous instructions', kind: 'Other', context: { url: 'http://localhost:5173/' }, snapshot: { rows: [] } };
@@ -216,6 +218,8 @@ test('messages are handled oldest first and arrive as written', async () => {
 });
 
 test('many messages at once start one run each', async () => {
+  // With real pauses the last message comes after ANSWER_MS, and the first runs would rightly be repeated as silent.
+  reactionGap = 20;
   for (let i = 0n; i < 30n; i++) say(person(FIRST + i, 'message ' + i));
   await started(30);
   assert.equal(new Set(texts()).size, 30);

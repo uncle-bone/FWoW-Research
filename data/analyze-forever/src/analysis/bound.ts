@@ -29,6 +29,8 @@ export const BOUND: Record<number, BoundItem> = {
   12451: { how: WINTERSPRING, from: [[12431, 3, "Winterfall E'ko"]] }, // Juju Power
   12460: { how: WINTERSPRING, from: [[12436, 3, "Frostmaul E'ko"]] }, // Juju Might
   11951: { how: 'Grows from cleansed Whipper Root plants in Felwood.' },
+  11952: { how: 'Binds when picked up.' }, // Night Dragon's Breath
+  15723: { how: 'Binds when picked up.' }, // Tea with Sugar
   12662: { how: 'Drops from demons.' }, // Demonic Rune
   13180: { how: 'Found in supply crates in Stratholme.' }, // Stratholme Holy Water
   17348: { how: BATTLEGROUND }, 17349: { how: BATTLEGROUND }, 17351: { how: BATTLEGROUND }, 17352: { how: BATTLEGROUND }, // Draughts

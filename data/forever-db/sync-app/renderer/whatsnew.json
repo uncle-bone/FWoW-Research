@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.0.45",
+    "date": "2026-12-30",
+    "lines": [
+      "New: DB-Builder, an addon that lists what the database still lacks and leads you there, can log in through this app. Say yes here once, and every find is put down to you.",
+      "Settings shows how many finds were sent and the points you got for them, with a button to log out again.",
+      "The combat log now also gives armor, damage and swing times of creatures that are debuffed, so bosses count too. Only debuffs that change a number stop it from counting, and only while they last.",
+      "Bosses the game treats as vehicles are read now, and creatures' names come out of the log where the game is in English.",
+      "Logs that were read already are read once more for this, the first time."
+    ]
+  },
+  {
     "version": "1.0.44",
     "date": "2026-12-29",
     "lines": [

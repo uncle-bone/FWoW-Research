@@ -114,6 +114,8 @@ function ReportDialog({ context: live, players, onClose }: { context: ReportTarg
   const [token, setToken] = useState<string | null>(import.meta.env.DEV ? DEV_TOKEN : null);
   const [attempt, setAttempt] = useState(0);
   const ready = Boolean(description.trim()) && token != null;
+  // The CAPTCHA is usually invisible, so the button says what it is waiting for.
+  const checking = Boolean(description.trim()) && token == null && !error;
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const first = useRef<HTMLSelectElement>(null);
@@ -223,7 +225,7 @@ function ReportDialog({ context: live, players, onClose }: { context: ReportTarg
             {error && <p className="error small" role="alert">{error}</p>}
             <div className="report-actions">
               <button type="button" className="secondary" onClick={onClose}>Cancel</button>
-              <button type="submit" className="primary" disabled={busy || !ready}>{busy ? 'Sending…' : 'Send report'}</button>
+              <button type="submit" className="primary" disabled={busy || !ready}>{busy ? 'Sending…' : checking ? 'Checking…' : 'Send report'}</button>
             </div>
           </form>
         )}

@@ -120,7 +120,7 @@ export function Gameplay({ report, data }: { report: Report; data: FightData }) 
 }
 
 /** Warcraft Logs' colors for each percentile band. */
-const parseColor = (percent: number) =>
+export const parseColor = (percent: number) =>
   percent >= 100 ? '#e5cc80' : percent >= 99 ? '#e268a8' : percent >= 95 ? '#ff8000' : percent >= 75 ? '#a335ee' : percent >= 50 ? '#0070ff' : percent >= 25 ? '#1eff00' : '#808080';
 
 function ParseValue({ parse, loading, metric }: { parse?: Parse; loading: boolean; metric: string }) {

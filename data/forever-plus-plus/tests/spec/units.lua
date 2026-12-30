@@ -43,6 +43,15 @@ eq(ns.Units.PlayerCasting(), false, "busy: not casting")
 me.channel = "Fishing"
 eq(ns.Units.PlayerBusy(), "casting", "busy: a channel")
 eq(ns.Units.PlayerCasting(), true, "busy: a channel is casting")
+eq(ns.Units.SpellWaits(), false, "busy: a client without the calls has no spell waiting for an item")
+local picks = {}
+SpellCanTargetItem = function() return picks.item or false end
+SpellCanTargetItemID = function() return picks.itemID or false end
+eq(ns.Units.SpellWaits(), false, "busy: no spell waits for an item")
+picks.item = true
+eq(ns.Units.SpellWaits(), true, "busy: a spell waits for an item")
+picks.item, picks.itemID = nil, true
+eq(ns.Units.SpellWaits(), true, "busy: a spell waits for an item by its ID")
 me.channel, me.cast = nil, SECRET
 eq(ns.Units.PlayerBusy(), "casting", "busy: a cast the game hides counts")
 me.taxi = true

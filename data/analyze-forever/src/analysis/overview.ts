@@ -8,7 +8,7 @@ import { useKind, useName } from './preparation';
 // Built-in defaults per encounter id. Visitors can tick others (components/tickedAbilities.ts).
 const DEFAULT_AVOIDABLE: Guides<number[]> = {
   '1.60.1': {
-    3491: [1302846, 1302989, 1305105, 1304936, 1305338],
+    3491: [1302846, 1305105, 1304936, 1305338],
   },
 };
 

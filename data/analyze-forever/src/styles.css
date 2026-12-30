@@ -276,7 +276,6 @@ input[type=checkbox] { accent-color: var(--gold); }
 .report-attached dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 6px 0 0; }
 .report-attached dt { color: var(--secondary); }
 .report-attached dd { margin: 0; }
-.report-captcha { min-height: 65px; }
 .report-dialog .error { margin: 0; }
 .report-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 .report-done p { margin: 6px 0; }

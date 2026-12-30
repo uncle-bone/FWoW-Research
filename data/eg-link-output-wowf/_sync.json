@@ -31,8 +31,8 @@
    "sha256": "b03434e1f2f4c4ea1809914e342021338310515b95a5fb4e90d616d4f89d3721"
   },
   "data/index.json": {
-   "bytes": 84045,
-   "sha256": "9dd639fedc41ee6234f2902282ff096f018bb7a1be23139133996998ba556a5e"
+   "bytes": 84046,
+   "sha256": "48609267d40b104347b6add6c1cefb408d9521024cf307bb53daf8787e8c9bb6"
   },
   "data/wow_classic_beta/1.60.1.70009/creatures.json": {
    "bytes": 352750,
@@ -2152,11 +2152,11 @@
   },
   "data/wowf/1.60.1.70959/stat_scan.enUS.json": {
    "bytes": 69403,
-   "sha256": "bfb6f57b27dc7cce8eaeb867f74fa5a8eadedb427f0bceaa652f06f638bcd691"
+   "sha256": "6b956cde084000feee7448613201371f96e774c510258c46c425fc8579d5123a"
   },
   "data/wowf/1.60.1.70959/talent_scan.enUS.json": {
    "bytes": 1520904,
-   "sha256": "fcf2027c58b869c4dd51cee8a29a8060a5ac6d2c1e6fcf0196cda2693823c651"
+   "sha256": "38ca2bf42da084eab55bfe166636f8157ef111fcc1cbe2c4c77f88ba82b3f7e0"
   },
   "data/wowf/1.60.1.70959/texts.enUS.json": {
    "bytes": 873108,
@@ -2164,7 +2164,7 @@
   },
   "data/wowf/1.60.1.70959/tooltip_scan.enUS.json": {
    "bytes": 863075,
-   "sha256": "df9974bf5175bcbe11ea924a914283c094eab224a98273c431a7c0e06870b80a"
+   "sha256": "0d6880de167b79ec6f6175d52c197a43b9bcd49b45b9ef35a11df00e3f80e10e"
   },
   "data/wowf/1.60.1.70959/trainers.json": {
    "bytes": 878945,
@@ -2324,7 +2324,7 @@
   },
   "data/wowf/1.60.1.71091/character_stats.json": {
    "bytes": 130445,
-   "sha256": "07cc2630dc7214c78672151bc0ceb5d995ba8b54aea3696380130f2671ce717b"
+   "sha256": "46d54353ca0425684fa96016593db4c06113d48fe71087d00adb7cd2783192d8"
   },
   "data/wowf/1.60.1.71091/creature_details.enUS.json": {
    "bytes": 1679347,
@@ -2332,7 +2332,7 @@
   },
   "data/wowf/1.60.1.71091/creatures.json": {
    "bytes": 745900,
-   "sha256": "aa6cd32591b9f57eafc7640ac12166f80a3d0e56f05985c1544c44b241671305"
+   "sha256": "1c7e5eba4f7183df5393defdc0810af8a5e594baddffcd6b435de1f154fe5ab6"
   },
   "data/wowf/1.60.1.71091/durability.json": {
    "bytes": 17409,
@@ -2344,11 +2344,11 @@
   },
   "data/wowf/1.60.1.71091/flights.json": {
    "bytes": 41632,
-   "sha256": "7529ad8a0587e38607992ba56b531813c3846f80ddb948587e6bd0f4afa7378e"
+   "sha256": "fdcdccb2ea0aa1895d58f9c9e1d33e424f236c2aa7a044cf4d50616678801e0f"
   },
   "data/wowf/1.60.1.71091/game_rules.json": {
    "bytes": 19194,
-   "sha256": "e1f18962d5649ae573f4681f8f6d9bf6550770fe8a13df72f260ccb71313df35"
+   "sha256": "13ae185c12ccc291c5f76c8019b714dcc8f4b39bb6054ae970b315db79f24914"
   },
   "data/wowf/1.60.1.71091/hotfixes.enUS.json": {
    "bytes": 4565546,
@@ -2356,7 +2356,7 @@
   },
   "data/wowf/1.60.1.71091/hunter_pets.json": {
    "bytes": 4290,
-   "sha256": "f9ccd67e0b71dda15eeba337f8192d0ec7dd2814236cf2a4f46a439c6a2c43d1"
+   "sha256": "bb108c3f9518f7c4d95ce93f9b9a7837b66f06a0bf3b647f1fb1b429bf42006b"
   },
   "data/wowf/1.60.1.71091/item_hotfixes.enUS.json": {
    "bytes": 1267420,
@@ -2364,15 +2364,15 @@
   },
   "data/wowf/1.60.1.71091/item_uses.json": {
    "bytes": 10147,
-   "sha256": "e3c951588da2e717819147f2d5c6e25a074becaf89d78f6c4513ed9426cfb2cb"
+   "sha256": "d067f34b8a8984237a8442b36c6b3452f82b0f4829d0173c7c08851f00f663b4"
   },
   "data/wowf/1.60.1.71091/loot.json": {
    "bytes": 658936,
-   "sha256": "3b0fe6479a521f6e715e72e6c775f7367297808a4054eb83cc0bc9efaf9f70b3"
+   "sha256": "df608ee23c38b16e759967ea9575e202e8fd6be7ff9c674d8dbadcd0ab53bb27"
   },
   "data/wowf/1.60.1.71091/npcs.json": {
    "bytes": 319621,
-   "sha256": "c39407dd7368b6b9d95454231ea5daf071758a8b0a5db3d6552908cc9b1e5713"
+   "sha256": "eb67c287d952d9a112cc4345719d9b00ff82aa97ffff704949a2b7642a04594a"
   },
   "data/wowf/1.60.1.71091/object_details.enUS.json": {
    "bytes": 1428660,
@@ -2380,11 +2380,11 @@
   },
   "data/wowf/1.60.1.71091/objectives.json": {
    "bytes": 150727,
-   "sha256": "d6bc83b370686da24cf3fee210efcc1c0cc482470d23bb4eba2edc6eadd6801b"
+   "sha256": "2a0608d12a6e4e1c629856aa1af2ea1c9bd1f9105c5c24ab38f9dcc1183b7558"
   },
   "data/wowf/1.60.1.71091/probes.json": {
    "bytes": 943,
-   "sha256": "2798dc282b78de6a709ce03d995fcd174abf9e45dae0bf243871682d3a94cfe4"
+   "sha256": "39605b16c14378fe3d02cc3bb602fbcea4d667bde04d83170135861dd9eb46c1"
   },
   "data/wowf/1.60.1.71091/quest_prerequisites.json": {
    "bytes": 1431452,
@@ -2404,7 +2404,7 @@
   },
   "data/wowf/1.60.1.71091/texts.enUS.json": {
    "bytes": 388931,
-   "sha256": "1594c8011555786733fe4f742034288fbfad70e594f214195325cedb08f1491f"
+   "sha256": "af51a29e6372eadf868afb4e0614fc857ddb6d78a071ffc9c6d5937b5baf34ff"
   },
   "data/wowf/1.60.1.71091/tooltip_scan.enUS.json": {
    "bytes": 777476,
@@ -2412,15 +2412,15 @@
   },
   "data/wowf/1.60.1.71091/trainers.json": {
    "bytes": 419906,
-   "sha256": "5d73a2caa8183fe67be1610eb875182a0550238046b399073086f2dc6ae4fc63"
+   "sha256": "0bd8b4709e6de58a3d698702718ba0eef569a5651a3581e1ce3873e14058e4c5"
   },
   "data/wowf/1.60.1.71091/turn_ins.json": {
    "bytes": 97650,
-   "sha256": "990cf10393996c9614b4df3d2d1ed66f599a1db2d194a7ececbd6ca59dfe9667"
+   "sha256": "af1ceba5bfd0a32c60f114dce78c3585ad380f34f002d7491517779e8f189cb2"
   },
   "data/wowf/1.60.1.71091/vendors.json": {
    "bytes": 237282,
-   "sha256": "ec886db3eb33a456ee297eea4fb06940821c28425e0185e45e83ad4791dfb43d"
+   "sha256": "0236e82d4ef59e8dc58459365015e87423ac5dbd90ea42ac3f9632e4f1338075"
   },
   "data/wowf/1.60.1.71139/barber.json": {
    "bytes": 20693,
@@ -2440,7 +2440,7 @@
   },
   "data/wowf/1.60.1.71139/character_stats.json": {
    "bytes": 391465,
-   "sha256": "689a43cd18fb36ee79dd15ade9b36077b144602b2278e8a8d670b8366e34e1ed"
+   "sha256": "274a32dbd2e508d37464d87d9831d9d0851d1f480cbe87fa30b0a0ce76305683"
   },
   "data/wowf/1.60.1.71139/creature_details.deDE.json": {
    "bytes": 89111,
@@ -2456,11 +2456,11 @@
   },
   "data/wowf/1.60.1.71139/creatures.json": {
    "bytes": 2525627,
-   "sha256": "f89856123cc325a5605a429b308c636809e82af902e22ce824d4349af00bf4cd"
+   "sha256": "fb2ad3b09aaaa151ba9f113671869e2be80ce43ba30bbcbf3db3b665a331700e"
   },
   "data/wowf/1.60.1.71139/durability.json": {
    "bytes": 45678,
-   "sha256": "139eb0c7cb979cc98cb9abbb906a068f994d7e961139e25a05097bc235bda43f"
+   "sha256": "688013be583128a359ca9468bda954774a93cbf40ace44e3eabe3185091051cb"
   },
   "data/wowf/1.60.1.71139/encounters.json": {
    "bytes": 62138,
@@ -2468,11 +2468,11 @@
   },
   "data/wowf/1.60.1.71139/flights.json": {
    "bytes": 89504,
-   "sha256": "b86a5a8013331244b5ac9fcda91a542dd4adc6ef6af1646d52fa517a24c98aeb"
+   "sha256": "419cdd7cf87cb547dc28b76e492b7ac0cd74c512be693d65e9110b790052a496"
   },
   "data/wowf/1.60.1.71139/game_rules.json": {
    "bytes": 42841,
-   "sha256": "e76130271012d5b90eae47cf416d67a33bd35aa8788617307a7bd12623178e03"
+   "sha256": "2ca7154df7dabba98b01d2ba365f327dd56f40ea8d2e5cbbbe17d2436edd7e3c"
   },
   "data/wowf/1.60.1.71139/hotfixes.deDE.json": {
    "bytes": 4213425,
@@ -2488,7 +2488,7 @@
   },
   "data/wowf/1.60.1.71139/hunter_pets.json": {
    "bytes": 7092,
-   "sha256": "806939081a710ac9cc39da7dfb262842fd312b51c63f3fbaab95ac678c9a146e"
+   "sha256": "cf31e718f7111afccb03851c5ccc4d9649e248b6d1cd3a2113d535d967218a7f"
   },
   "data/wowf/1.60.1.71139/item_hotfixes.deDE.json": {
    "bytes": 925541,
@@ -2504,15 +2504,15 @@
   },
   "data/wowf/1.60.1.71139/item_uses.json": {
    "bytes": 44515,
-   "sha256": "7c4cb2df5e90d2ea8bae4525731053e5ff985f5a18c9d87658eb7e12de1ebe1a"
+   "sha256": "13fa3909e4e8111b47d159095421268f35f8c2ea738ae030b2a5865b5fc32a6a"
   },
   "data/wowf/1.60.1.71139/loot.json": {
    "bytes": 2766323,
-   "sha256": "949ea69257e48d7292433ff1adaf0ac89263c82c73606235de5ab9eda808f6f8"
+   "sha256": "dea2508173cdfc8bba36fc6ccf45e8994a0d8075533ed09fe32a0036e4ef97c0"
   },
   "data/wowf/1.60.1.71139/npcs.json": {
    "bytes": 1269305,
-   "sha256": "b1d684aaf3599e0b7716e5a27450a75bd52c6e0766335f48fd81d03bf0a321ba"
+   "sha256": "76724594d8dae3dd4d588afde8b7d0dd3750b4dba79d4fc2df153582e0b2928d"
   },
   "data/wowf/1.60.1.71139/object_details.deDE.json": {
    "bytes": 121177,
@@ -2528,11 +2528,11 @@
   },
   "data/wowf/1.60.1.71139/objectives.json": {
    "bytes": 617854,
-   "sha256": "e3aa3e4c9a777c722ebbb9fc45075a48d36e89cd09bb3cd9257002b79cca9500"
+   "sha256": "cc854a4942e5ce83e4f0c7d7944dd714a51680bfaf2c2d613882c67613639bb6"
   },
   "data/wowf/1.60.1.71139/probes.json": {
    "bytes": 1197,
-   "sha256": "7054ae74e0f43be2849622673442fae29b3105535fe7c61a830f6e61b073e0b6"
+   "sha256": "01025c5c4b066806edbee136194e4f73e6b8046b1101cc8117881c8ae960a3be"
   },
   "data/wowf/1.60.1.71139/quest_prerequisites.json": {
    "bytes": 2564688,
@@ -2540,7 +2540,7 @@
   },
   "data/wowf/1.60.1.71139/quest_scan.json": {
    "bytes": 850990,
-   "sha256": "8c5671611c0a52e450bc7e945d465823747c5662116508052eadc01dcd5dbdc8"
+   "sha256": "7e3f8befcd1f9585d366db973492525c6fd6117d4cc44cf0de8cd8eaed265d01"
   },
   "data/wowf/1.60.1.71139/quests.deDE.json": {
    "bytes": 141909,
@@ -2560,15 +2560,15 @@
   },
   "data/wowf/1.60.1.71139/stat_scan.enUS.json": {
    "bytes": 68791,
-   "sha256": "4e649be6789ca8f809430fcdef1b9d9232a9c574394ff39642d6d125854179ef"
+   "sha256": "6a2bbf274f4f46ff81fd8c0651f91fc60879a8552b7d3357d34e1225314246b7"
   },
   "data/wowf/1.60.1.71139/talent_scan.enUS.json": {
    "bytes": 1522456,
-   "sha256": "a81b8ea8e46d0e64e6670b9f6e91034e2b22f41120b32e1ea9ef7577f092af40"
+   "sha256": "dacb732b94acf547a3e1749848c7d30c41f51d27bbd2e7bbb2edc670460effd6"
   },
   "data/wowf/1.60.1.71139/texts.enUS.json": {
    "bytes": 1591221,
-   "sha256": "22ebd40c2d4a77ea0c14d5bec76fa504756e86c9b81c9c71b35b19a4f70451fb"
+   "sha256": "6d06f479e10fce62d0be12afa98152cd5d18b128672fbcb8aa8bc69bf64c6b55"
   },
   "data/wowf/1.60.1.71139/texts.koKR.json": {
    "bytes": 35896,
@@ -2580,15 +2580,15 @@
   },
   "data/wowf/1.60.1.71139/trainers.json": {
    "bytes": 1471528,
-   "sha256": "3a04eb9a4fee2fe5b928b4f23d49cc527638fd0fef0def69a01970386ba81398"
+   "sha256": "1800f18478fc670f2ae8696727ea5c707c2122d1fd1bc7b23856d799d08a0095"
   },
   "data/wowf/1.60.1.71139/turn_ins.json": {
    "bytes": 347972,
-   "sha256": "2aed43f31a5f2b964e5fe20698d69af2cf2dba90da14a0dad8871eba115c2915"
+   "sha256": "589501919289feb3e27dcfeaf6f2a9ff8e23a5763d8e93c944950d623655a5f3"
   },
   "data/wowf/1.60.1.71139/vendors.json": {
    "bytes": 640545,
-   "sha256": "96dbc6fb3a1e8155625cfaad15f8f332ab865927c6c61543b266d774d0d92b3b"
+   "sha256": "093c9b4db30550cfc5b8aab5344c81b3fc92a265b7b539f3ff6e980c714ee306"
   },
   "data/wowf/1.60.1.71309/barber.json": {
    "bytes": 22876,
@@ -2852,7 +2852,7 @@
   },
   "data/wowf/1.60.1.71427/character_stats.json": {
    "bytes": 163444,
-   "sha256": "b21e9c98d4a66fda0729ec10fe77504593a91d857308194fc1aa3e56bfcc2f3a"
+   "sha256": "2e6daed0295a522daa5b992877fdcdc363d4e0605aca796924b3212431ad9758"
   },
   "data/wowf/1.60.1.71427/creature_details.enUS.json": {
    "bytes": 2807977,
@@ -2860,7 +2860,7 @@
   },
   "data/wowf/1.60.1.71427/creatures.json": {
    "bytes": 820406,
-   "sha256": "8d18a37820c4f01cbe1b0b4041f21e0106e51f6ddc6499d7b5e77b41dc00001d"
+   "sha256": "8c5f9290e8e003e91abcec66434ded9e5add57db7f07fb035a778e4e5dd7b686"
   },
   "data/wowf/1.60.1.71427/durability.json": {
    "bytes": 20701,
@@ -2872,11 +2872,11 @@
   },
   "data/wowf/1.60.1.71427/flights.json": {
    "bytes": 58726,
-   "sha256": "c783be1067f5008482bd4f2ea753ea9e9177e4170bcf38ed33dc21543e1855f1"
+   "sha256": "25ef2a6cbae27e0400f6b452d09bcc783942fe0352faf69aeeb6372510beee57"
   },
   "data/wowf/1.60.1.71427/game_rules.json": {
    "bytes": 17620,
-   "sha256": "495c0affbb4d42e7281f5f9f9fc5a13d958d2d3a6f06920511e95db3646014b9"
+   "sha256": "d52c9a6fee15faeea614b4227077259897078526df5fa054a943914e534aca1b"
   },
   "data/wowf/1.60.1.71427/hotfixes.enUS.json": {
    "bytes": 5283137,
@@ -2884,7 +2884,7 @@
   },
   "data/wowf/1.60.1.71427/hunter_pets.json": {
    "bytes": 1228,
-   "sha256": "856f011ebcf3f466b2de0a2dbc0ea71bf7d7f4afaed939822f8cb43562f83263"
+   "sha256": "ce000d73b0b66774f896248b1756eb62dd7b198a23dd3ade3fad1ef6af908e32"
   },
   "data/wowf/1.60.1.71427/item_hotfixes.enUS.json": {
    "bytes": 1161211,
@@ -2892,15 +2892,15 @@
   },
   "data/wowf/1.60.1.71427/item_uses.json": {
    "bytes": 8446,
-   "sha256": "f519f24cf9f339def5ac622de12a4a8e7fe15fa63e4d4f5369c01dfa477c9520"
+   "sha256": "3974b58a91738ff04848dd6c29d0756a0da55aa0771c1909294a4d4008f3745a"
   },
   "data/wowf/1.60.1.71427/loot.json": {
    "bytes": 483357,
-   "sha256": "a38d904c08634a2df4c448dc2b6c05bac0af3448f7eb663d7f726387f22bd099"
+   "sha256": "ed8e98f5e9bbd9693f88e3b032aab0e4868fcb9333805a9ddf47dfc7537c1124"
   },
   "data/wowf/1.60.1.71427/npcs.json": {
    "bytes": 401774,
-   "sha256": "1c86723e7db110e59a1095607f50effbd62c99b46e6f4094fdfa8c7569a3b5b1"
+   "sha256": "654abb07bf88d08863b33924bc19ba0642c5185444e08b4b2f48c3b389efcc5a"
   },
   "data/wowf/1.60.1.71427/object_details.enUS.json": {
    "bytes": 2155130,
@@ -2908,7 +2908,7 @@
   },
   "data/wowf/1.60.1.71427/objectives.json": {
    "bytes": 119703,
-   "sha256": "f238d86a21a0fc9b1acaf3927578e6638aef3807523521a435a0e98a6108a4d6"
+   "sha256": "b24a006a4965e59e7af4a5233077f81f4031ff36491bb2fc1d1b1a6134a464cf"
   },
   "data/wowf/1.60.1.71427/probes.json": {
    "bytes": 735,
@@ -2940,7 +2940,7 @@
   },
   "data/wowf/1.60.1.71427/texts.enUS.json": {
    "bytes": 428896,
-   "sha256": "1c24942f47d121aa0c0fc10cce2f32218b88bd24b16cb9f045b6c9a823a5219f"
+   "sha256": "9de562e547f1f141ea3ff4582da468c0ec7d254eab5b50b7b2d78992c4264c7c"
   },
   "data/wowf/1.60.1.71427/tooltip_scan.enUS.json": {
    "bytes": 788964,
@@ -2948,15 +2948,15 @@
   },
   "data/wowf/1.60.1.71427/trainers.json": {
    "bytes": 58806,
-   "sha256": "cbe933344a4d4d088ce05f7756aa32ff0bbaba096cd7fa2c1785286c7afe8dcb"
+   "sha256": "892cf703089774f54f6653495e2f43910bcc19b97addcf8404e408c8e586607d"
   },
   "data/wowf/1.60.1.71427/turn_ins.json": {
    "bytes": 66648,
-   "sha256": "a2bd212f9cd272376cc5214e7f3885626d4cfbef6b6c085a4d130824a9def627"
+   "sha256": "88c26b12f11ada1a22e852fbe06c082c7c62f1fb191d8a9c3eb772051ba00bf1"
   },
   "data/wowf/1.60.1.71427/vendors.json": {
    "bytes": 224756,
-   "sha256": "a57f2818211300895889b98b7542942d0a02bbff17a52f4ccb29a9c0a7490eb6"
+   "sha256": "233ef735d1abe29f300060ad7db91df3c9d63b62548a9400d06e4f6216311fed"
   },
   "data/wowf/1.60.1.71542/broadcast_text.enUS.json": {
    "bytes": 118427,
@@ -3040,11 +3040,11 @@
   },
   "data/wowf/1.60.1.71542/stat_scan.enUS.json": {
    "bytes": 79104,
-   "sha256": "d928fe89d54488329e6b7d54cbd36593a84276a59ba6258fb99db945c9e8a03d"
+   "sha256": "8fa20855b450b5e5208e9da76e1ca4f99aa64931813831f918dec58297a0e4f9"
   },
   "data/wowf/1.60.1.71542/talent_scan.enUS.json": {
    "bytes": 1524228,
-   "sha256": "0215e691934bfb0cc048f7608f4f0fc44e21ec09ebe0ebdea2020f8613526d03"
+   "sha256": "d41a9fc989acd2ef6e102c11e36f889f496fe94864765794b70563f4b543bf60"
   },
   "data/wowf/1.60.1.71542/texts.enUS.json": {
    "bytes": 353605,
@@ -3068,127 +3068,127 @@
   },
   "data/wowf/1.60.1.71619/barber.json": {
    "bytes": 48263,
-   "sha256": "77a1cb9efd1f83d53c0d5637bcbe75c13592803a0785d45629b52ebed7e92294"
+   "sha256": "2514f786413707c53dba1686529b4e74be2299035eafbb5909316bafb63a50b6"
   },
   "data/wowf/1.60.1.71619/broadcast_text.enUS.json": {
-   "bytes": 84085,
-   "sha256": "506d7cd1d889ecac1034101d77485a161d08b80b127353847bd3024f53a4288d"
+   "bytes": 93799,
+   "sha256": "0da7f541993ff2e927f9d83b8a9d356bac241bde798f1c37b42b95452b0d3560"
   },
   "data/wowf/1.60.1.71619/character_stats.json": {
-   "bytes": 193960,
-   "sha256": "2972c1b785b0119417c92721886f37ee6c1fb98d52844f390b3165c736fae041"
+   "bytes": 222600,
+   "sha256": "35d79d9a0249396dff67251bdca42f81b270adab5fdffbdc1125776e0294f912"
   },
   "data/wowf/1.60.1.71619/creature_details.enUS.json": {
-   "bytes": 2519502,
-   "sha256": "c4ad82fbc9db5b69d6cd89f1239bff1d26aec708b7c76dd459edbb96f48fd9ba"
+   "bytes": 2947769,
+   "sha256": "a72508535bf7546d42fb7778f63011e9026c4a9dc0537d1b73d5fa8113e9044c"
   },
   "data/wowf/1.60.1.71619/creatures.json": {
-   "bytes": 928503,
-   "sha256": "af504b0074394584d77e510924827426f10a796d84d9c27560574f0a74a08951"
+   "bytes": 1223104,
+   "sha256": "9ecae627fb6f69fd3997e9eebe810ef622b2421f4755c6239d6e2da75f2cf424"
   },
   "data/wowf/1.60.1.71619/durability.json": {
-   "bytes": 25366,
-   "sha256": "d4e22f7c65c4e2e6ec13ebfbf4ac87bcd39b19cef5a0bbea4005d2caf1d4c697"
+   "bytes": 29017,
+   "sha256": "bdda2b0f0dd6e6370faea1aeea926f1021a6e0a5fa3bd5ae6027e5fac5d7e181"
   },
   "data/wowf/1.60.1.71619/encounters.json": {
-   "bytes": 25654,
-   "sha256": "6b84a136ee038c10e3c30d9e27873abf57d8f13a7baf3a66d6fe4ab70c3a3419"
+   "bytes": 34518,
+   "sha256": "3084556576da1ae3d8752a42c9f4fc10645b20e6e664551b6053ad3fbead5303"
   },
   "data/wowf/1.60.1.71619/flights.json": {
-   "bytes": 57663,
-   "sha256": "4b08a92e130c6554fad8253514649eb7ed9c9df031b6ccc30ae30601cf07f24d"
+   "bytes": 75526,
+   "sha256": "a85fb39a64616d2855e8bfc79517b7746a852a4525a45c66f2291e02e7db18ca"
   },
   "data/wowf/1.60.1.71619/game_rules.json": {
-   "bytes": 20047,
-   "sha256": "eb8e8b0bf4013c786f4f5dc781bd670f72365548b8cc81a8e3d5bcda2fdb8694"
+   "bytes": 21422,
+   "sha256": "2becf7a1d8fb14fe837ceea5c7f3fadace68955569e382bf3f757738b36ce579"
   },
   "data/wowf/1.60.1.71619/hotfixes.enUS.json": {
-   "bytes": 5366734,
-   "sha256": "0e21383fd375e7f7df8f92a81994a58b6bf4327979033aab9edb3672c5300075"
+   "bytes": 5387497,
+   "sha256": "107ccd94691b8315d6227019a71c42081ca4fac6e4e20050de1f3a1033ee95c2"
   },
   "data/wowf/1.60.1.71619/hunter_pets.json": {
-   "bytes": 3213,
-   "sha256": "0a6d43dc7e87d1013397c23ba85e16354949cd2aa84a144004d5b9561b43496f"
+   "bytes": 8630,
+   "sha256": "5ba4a2876588de3e00d04b555b6c2299530f5536cacbec024058771fb42a8476"
   },
   "data/wowf/1.60.1.71619/item_hotfixes.enUS.json": {
-   "bytes": 1136006,
-   "sha256": "e77395317116886a72c6dda23a2c6538120aae1d91ead5d7b4bb2de394753c7f"
+   "bytes": 1137600,
+   "sha256": "48abe178033542ff2c3e6feb29c9b793b4d4b6924ff94d61445d439d3bc2213b"
   },
   "data/wowf/1.60.1.71619/item_uses.json": {
-   "bytes": 6389,
-   "sha256": "f7818f13fd1c379ec04cf519704da2790553f0f00dadf61453169f06d082928d"
+   "bytes": 7015,
+   "sha256": "6c57ff7bcfa7d3439f486a94289ceb49cfbafa7479706ac63b63928498f7b41f"
   },
   "data/wowf/1.60.1.71619/loot.json": {
-   "bytes": 572081,
-   "sha256": "839e94d30d10c74bdb4d654d5894dc9dd7075056612d5c834d56b492e84a8e8c"
+   "bytes": 738879,
+   "sha256": "43067eb892c2515c703d2d83a33eff7d6e1285dad569d96f6b6acd3726663242"
   },
   "data/wowf/1.60.1.71619/npcs.json": {
-   "bytes": 256082,
-   "sha256": "035b5d3763d1992b293b4c27960cf6efb91815637d7b2897477310e80f48ace2"
+   "bytes": 314179,
+   "sha256": "452287eedfc387401492ed20f6453a69ab49cf6f3dc31e290bc96cda620f10d3"
   },
   "data/wowf/1.60.1.71619/object_details.enUS.json": {
-   "bytes": 2193352,
-   "sha256": "36e9b2650187ced6f186bb9e64205ba3c87ef8e2d4848dedfd7956aa58f6f197"
+   "bytes": 2348644,
+   "sha256": "d8a916ef4833483ad4df39cf81f6d55046ffb5ef80401e0437b0dcefd054518d"
   },
   "data/wowf/1.60.1.71619/objectives.json": {
-   "bytes": 117651,
-   "sha256": "7eef368669c6a6aa03df9d65aea54fbe553e445c7fdb0f21ade7059fef2389a0"
+   "bytes": 168130,
+   "sha256": "6d76234168efd270e988fa3fa671ffbdcaf4e312bbab69e1a268e46ceed16a3a"
   },
   "data/wowf/1.60.1.71619/probes.json": {
-   "bytes": 882,
-   "sha256": "a58f536079dbb2a64b721ff83f6c785db6f126be9869731e71c4455664a35994"
+   "bytes": 917,
+   "sha256": "81efb1ceb06af4e4d0b2749533414f5e9f6864bff8f915438cc3dfe7014c5f98"
   },
   "data/wowf/1.60.1.71619/quest_prerequisites.json": {
-   "bytes": 3126807,
-   "sha256": "a96fbccbf4231098f393c56f0bd59ea401608e195a5afe1e788fef5755597d70"
+   "bytes": 3129025,
+   "sha256": "ebf6efeba0323b8290b006a5492db312827244f3be2e6763fd19ab2b87b29248"
   },
   "data/wowf/1.60.1.71619/quest_scan.json": {
-   "bytes": 843085,
-   "sha256": "7429f860afa0159843a6e9459fd0c8a116f9c331fd5aba9c9a857816fa3b7369"
+   "bytes": 846294,
+   "sha256": "3ccad1727772b735b83e9d507762478d48a478621a360045dd0264a728042bd5"
   },
   "data/wowf/1.60.1.71619/quests.enUS.json": {
-   "bytes": 5898649,
-   "sha256": "e8cbd99e844627ed8b263be62e0401d278b51080d5b8f0bad50d08316ee25cdf"
+   "bytes": 5912852,
+   "sha256": "d932718afd7b771d30b560f34a3bf0c9141427446d327a520fab44adf7eac8fa"
   },
   "data/wowf/1.60.1.71619/rank_scan.enUS.json": {
-   "bytes": 201217,
-   "sha256": "a18a78832c3afd9039fee51c1fbc43a47e266eecea2eef20ef86f2f72238f54d"
+   "bytes": 211282,
+   "sha256": "dd80acee80063d9762678d6facd8415d363d39823bbba542969168a5051482b2"
   },
   "data/wowf/1.60.1.71619/stat_scan.enUS.json": {
    "bytes": 64451,
-   "sha256": "14a6b8d0c42792c1be2b9c8d84f0a1f99802aa69fb81d91ecf6517c386f76b9a"
+   "sha256": "a01e7bc143347887a34317265d577b77c792a7b089e92b6d45caa0ba4e85d926"
   },
   "data/wowf/1.60.1.71619/talent_scan.enUS.json": {
    "bytes": 1524303,
    "sha256": "738a20e6902685b0a0f7e55b1ef99625139d56fe0e4f22d2ac1d41e570c0deaa"
   },
   "data/wowf/1.60.1.71619/texts.enUS.json": {
-   "bytes": 371647,
-   "sha256": "3f9e92f40aa71a00a810197346a00c6ad9ea1dd13bf56b8cc27b6aa78697fbaa"
+   "bytes": 463770,
+   "sha256": "afefefee6bfd51200ba48bfd4ee161350f6107591573b50568e85f235d68ee0d"
   },
   "data/wowf/1.60.1.71619/tooltip_scan.enUS.json": {
    "bytes": 801438,
-   "sha256": "b35caf4188557571b00c95a09062b2b2d8e57e9807137bf14a682a9d4e4001d0"
+   "sha256": "bb8a8122075130b53fc0ff912c96ae6cd3fba7cc1c8e5b8e3ff73e72b035c0e4"
   },
   "data/wowf/1.60.1.71619/trainers.json": {
-   "bytes": 538972,
-   "sha256": "8075226e48b89da1c2af29cc8a18c168e09178c5c95d8cb616bb350cabaab588"
+   "bytes": 711569,
+   "sha256": "81bd154ecc27cd409a1a7eea3f0ef359fdee14f049e510130ad8a2127e054969"
   },
   "data/wowf/1.60.1.71619/turn_ins.json": {
-   "bytes": 134828,
-   "sha256": "f66401fa22b74c3d84debc26a249f8246d7e35c18a7ed662d6535b1955f3498a"
+   "bytes": 170056,
+   "sha256": "724595a59d95ed512c26643dfa7f43994d0822fdc753c95f69decfb811f3de9f"
   },
   "data/wowf/1.60.1.71619/vendors.json": {
-   "bytes": 203516,
-   "sha256": "b28dbb16c78c7560e2dfad61e935efe8e818ab444a1c64223596f86b2cf8d667"
+   "bytes": 269433,
+   "sha256": "9a087cb5a8bcf9834832a6e2a759d47f0fca98a4222532a1cb8f9697bd12f1a7"
   }
  },
- "last_changed_utc": "2026-12-29T16:45:30Z",
+ "last_changed_utc": "2026-12-30T16:30:02Z",
  "source": "https://github.com/JIVESCORP/eg-link-output-wowf",
- "total_bytes": 490137004,
+ "total_bytes": 491784641,
  "upstream_commit": {
-  "date": "2026-12-29T11:28:25Z",
-  "message": "Data to 2026-12-29: 787 datasets, 38 sources",
-  "sha": "c98f75e483a30efe6d0e7aa324687a384dd337cb"
+  "date": "2026-12-30T11:28:44Z",
+  "message": "Data to 2026-12-30: 787 datasets, 38 sources",
+  "sha": "317277ba6363a43dc1262854d7a3598a868e70a8"
  }
 }

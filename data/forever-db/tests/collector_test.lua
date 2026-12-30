@@ -607,6 +607,33 @@ do
     check("log: our own is switched off again", state == false)
     SlashCmdList.DBCOLLECTOR("log on"); advance(1); fire("PLAYER_ENTERING_WORLD", false, true); advance(13); SlashCmdList.DBCOLLECTOR("log off")
     check("log: ours is still ours after a /reload", state == false)
+    -- a log that ran when we looked and is stopped by its addon just after (a slow loading screen on the way out of a raid)
+    SlashCmdList.DBCOLLECTOR("log on"); advance(1); state = true; fire("PLAYER_ENTERING_WORLD"); advance(13); state = false; advance(15)
+    local early = state; advance(20); check("log: stopped by another addon just after we looked: on again", early == false and state == true)
+    local n_ = calls; for _ = 1, 20 do advance(13) end check("log: ... and no more looks after that", calls == n_); SlashCmdList.DBCOLLECTOR("log off")
+    -- the Archon app's addon: warns when another addon switches the log, and puts it on again in a raid
+    do
+      local plain, warned, raid = LoggingCombat, 0, false
+      LoggingCombat = function(...)
+        local now_ = plain(...)
+        if select("#", ...) > 0 then
+          if not ArchonLoggerSaved.Muted then warned = warned + 1 end
+          if (...) == false and raid then plain(true) end
+        end
+        return now_
+      end
+      ArchonLoggerSaved = { Muted = false }
+      SlashCmdList.DBCOLLECTOR("log on"); advance(1); local on = state; SlashCmdList.DBCOLLECTOR("log off")
+      check("log: Archon's addon doesn't warn about us, its setting stays", on == true and state == false and warned == 0 and ArchonLoggerSaved.Muted == false)
+      SlashCmdList.DBCOLLECTOR("log on"); advance(1); raid = true; SlashCmdList.DBCOLLECTOR("log off")
+      check("log: in a raid Archon's log goes on when ours stops", state == true and DBCollectorData.clogOn == nil); raid, state = false, false
+      ArchonLoggerSaved.Muted = true; SlashCmdList.DBCOLLECTOR("log on"); advance(1); SlashCmdList.DBCOLLECTOR("log off")
+      check("log: one the player muted stays muted", ArchonLoggerSaved.Muted == true)
+      local ok = LoggingCombat; LoggingCombat = function(...) if select("#", ...) > 0 then error("x") end return state end
+      ArchonLoggerSaved.Muted = false; SlashCmdList.DBCOLLECTOR("log on"); advance(1); check("log: also when the game's call fails", ArchonLoggerSaved.Muted == false)
+      LoggingCombat = ok; for _ = 1, 7 do advance(13) end SlashCmdList.DBCOLLECTOR("log off")
+      LoggingCombat, ArchonLoggerSaved = plain, nil; state = false
+    end
     SlashCmdList.DBCOLLECTOR("log on"); advance(1); limited = 1; SlashCmdList.DBCOLLECTOR("log off")
     local still = state; advance(13)
     check("log: off is tried again when the game doesn't answer", still == true and state == false and DBCollectorData.clogOn == nil)
@@ -907,6 +934,8 @@ do
   units.npc = { guid = cguid(88050, "A"), name = "Vendor", lvl = 20 }
   fire("MERCHANT_SHOW"); advance(1)
   check("audit D18: sold out is still a limited item", d.vend[88050] and d.vend[88050][9100][3] == 0)
+  UnitGUID = function() return cguid(5111, "TR") end
+  fire("TRAINER_SHOW"); check("a trainer without gossip: his place is written down", d.sp["c:5111"] ~= nil)
   GetMerchantItemInfo, UnitGUID = realM, realG; units = realUnits
   local realB = GetBuildInfo
   GetBuildInfo = function() return "12.0.7", "1" end

@@ -67,7 +67,7 @@ body { position: relative; min-height: 100vh; }
 @keyframes twinkle { 50% { opacity: .4; } }
 @media (prefers-reduced-motion: reduce) { .season-bulb, .season-lights circle, .season-twinkle { animation: none; } }
 
-/* A picture as the overlay's button, crossed out while it would stop the overlay. */
+/* The picture that turns the look off and on, crossed out while it would turn it off. */
 .ghost.season-button { padding:2px; border-radius:50%; line-height:0; }
 .season-button svg { width:36px; height:36px; border-radius:50%; }
 .season-cross { fill:none; stroke:#e5484d; stroke-width:5; stroke-linecap:round; filter:drop-shadow(0 0 1.5px #000); }

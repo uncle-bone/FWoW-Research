@@ -4,7 +4,7 @@ import type { EarlierBuff } from '../analysis/raidBuffs';
 import type { Ability, Actor, Fight, FightData, FightEvent, PositionSample, Report } from '../types';
 import { forgetToken, getToken, signedInHosts, type Host } from './auth';
 import { collectMarks } from './marks';
-import { consumedFilter, QUERIES, type QueryName } from './queries';
+import { consumedFilter, GUILD_QUERIES, QUERIES, type GuildQueryName, type QueryName } from './queries';
 
 /** Only the published site has a server that can read public reports; the dev server needs a sign-in. */
 export const SITE_READS_REPORTS = !import.meta.env.DEV;
@@ -105,11 +105,11 @@ async function askSite(host: Host, name: QueryName, variables: Record<string, st
 }
 
 /** Signed-in visitors ask Warcraft Logs themselves: that opens their private reports and uses their own allowance. */
-async function askWarcraftLogs(host: Host, token: string, name: QueryName, variables: Record<string, string | number>) {
+async function askWarcraftLogs(host: Host, token: string, query: string, variables: Record<string, string | number>) {
   const { res, body } = await fetchJson(`https://${apiHost(host)}.warcraftlogs.com/api/v2/user`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ query: QUERIES[name], variables }),
+    body: JSON.stringify({ query, variables }),
   });
   if (res.status === 401) {
     forgetToken(host);
@@ -123,10 +123,21 @@ async function askWarcraftLogs(host: Host, token: string, name: QueryName, varia
 async function gql<T>(host: Host, name: QueryName, variables: Record<string, string | number>): Promise<T> {
   const token = getToken(host);
   if (!token && !SITE_READS_REPORTS) throw new NotSignedIn(host);
-  const json = token ? await askWarcraftLogs(host, token, name, variables) : await askSite(host, name, variables);
+  const json = token ? await askWarcraftLogs(host, token, QUERIES[name], variables) : await askSite(host, name, variables);
+  return answerOf<T>(json);
+}
+
+function answerOf<T>(json: Answer | null): T {
   if (json?.errors?.length) throw new Error(json.errors.map((e) => e.message).join('; '));
   if (!json?.data) throw new Error(UNREADABLE);
   return json.data as T;
+}
+
+/** Asks one of the weekly report's questions, always with the visitor's own sign-in. */
+export async function askGuild<T>(name: GuildQueryName, variables: Record<string, string | number>): Promise<T> {
+  const host = signedInHosts()[0], token = host && getToken(host);
+  if (!token) throw new NotSignedIn('forever', 'The weekly report reads many logs, so it needs your own Warcraft Logs sign-in.');
+  return answerOf<T>(await askWarcraftLogs(host, token, GUILD_QUERIES[name], variables));
 }
 
 interface RawReport {

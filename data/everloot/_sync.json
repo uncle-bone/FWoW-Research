@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 4002,
+ "file_count": 4003,
  "files": {
   ".dockerignore": {
    "bytes": 567,
@@ -163,8 +163,8 @@
    "sha256": "a7f10ae045f69d77766db4781a6c93a1f2a711f17fafa165cd80227743ce1d3d"
   },
   "CHANGELOG.md": {
-   "bytes": 316388,
-   "sha256": "f8cf8d2a9e4d3331a965ba39c3272287a37b1336e8b650390b7e18856ca9dba5"
+   "bytes": 316595,
+   "sha256": "f3f302933d08326822aa98e88b77a06af5cf3a0100bde421e0b23da9b1b7e9a4"
   },
   "CODE_OF_CONDUCT.md": {
    "bytes": 5473,
@@ -3139,8 +3139,8 @@
    "sha256": "fd8fb067b88fbac6bbb110eba78eda8d10d79d91b19f9da6face6cc35801c069"
   },
   "kb/src/answer-sources.ts": {
-   "bytes": 26063,
-   "sha256": "706857cf814f5e72fbcdeedc1a583485ceddf3d1992f0ef013f43e302f95352f"
+   "bytes": 26243,
+   "sha256": "42e19d7e770d9abaa7df8f711fa5237619cfb34b6cb68b4a3a3af2830d9bccc8"
   },
   "kb/src/args.ts": {
    "bytes": 628,
@@ -3619,8 +3619,8 @@
    "sha256": "1202ec1c1e7372fbafabcebc246b6292d39962e85f3b54e4f06d3ee9a5efede9"
   },
   "kb/src/drop-rate-question.ts": {
-   "bytes": 2238,
-   "sha256": "16517f23e731452f6df8921050bbf4808feab56036ced6413a963a1b97bda3ea"
+   "bytes": 3285,
+   "sha256": "7d0c435332ff5bb2d8bca5242d42a43a90643a8a23a9f4e636c3a432541566d0"
   },
   "kb/src/drop-rate-settling.ts": {
    "bytes": 2542,
@@ -4163,8 +4163,8 @@
    "sha256": "7f5f7a79382fade417945fa345d709f03d3b78f242ae540b9f6689a5baca2664"
   },
   "kb/test/answer-sources.test.ts": {
-   "bytes": 37392,
-   "sha256": "d60ee27c488088e383471e8620abc3dbd84010928e36dab24bcb166d95581872"
+   "bytes": 38144,
+   "sha256": "827a651581cde71e480e6ab52fdf9e312d7440ef01e0b45666e48f57f67569f4"
   },
   "kb/test/args.test.ts": {
    "bytes": 1144,
@@ -4557,6 +4557,10 @@
   "kb/test/disenchant.test.ts": {
    "bytes": 6681,
    "sha256": "d25fe51665e7be573c5986ff7314d0c7e94a8de645ea4e2ab1225d6991dca995"
+  },
+  "kb/test/drop-rate-question.test.ts": {
+   "bytes": 2208,
+   "sha256": "a25a19d8af738a82a970c04722e695db2ef30a1e6ed7ed6cf9c4721f5cdd8529"
   },
   "kb/test/drop-rate-settling.test.ts": {
    "bytes": 4226,
@@ -13683,12 +13687,12 @@
    "sha256": "59cec3daaaaa26c77c0562828e03f609bbcefccd6576bdc24d91523c209205ce"
   },
   "web/src/lib/chat/agent.test.ts": {
-   "bytes": 107416,
-   "sha256": "8468d2b5621b747c33a19bc9652b6e74d36817c68856012245fbf92aac823701"
+   "bytes": 108055,
+   "sha256": "55d9bd183074214e5adde873245bf6237e4f7f2063d87de401c52207f1406d21"
   },
   "web/src/lib/chat/agent.ts": {
-   "bytes": 61820,
-   "sha256": "fc5954c5fa09066cc9fe425edc0fd0b47da41426ff34c6a28954478e9a91ae53"
+   "bytes": 62438,
+   "sha256": "970747a5b900b1eaaf63b724dc28861cdf2d5823e1dd34849a6313ee76d5838c"
   },
   "web/src/lib/chat/ai-options.test.ts": {
    "bytes": 7474,
@@ -16011,12 +16015,12 @@
    "sha256": "aaa4cf272b291c98f36cd04f0900e548c95d3e31de240c67acf912625af6c509"
   }
  },
- "last_changed_utc": "2026-12-29T16:44:57Z",
+ "last_changed_utc": "2026-12-30T16:29:28Z",
  "source": "https://github.com/Everloot/everloot",
- "total_bytes": 120333753,
+ "total_bytes": 120339404,
  "upstream_commit": {
-  "date": "2026-12-29T16:34:30Z",
-  "message": "feat(web): put the numbers and the gear first on the armory character page (#2278)",
-  "sha": "ef54d3524d3571857772bac1f9675028c515b95d"
+  "date": "2026-12-30T04:37:17Z",
+  "message": "fix(kb): keep yes-or-no loot answers on the named source (#2381)",
+  "sha": "02875b685e87532d68134b7d7e9a296aa51fb4bd"
  }
 }

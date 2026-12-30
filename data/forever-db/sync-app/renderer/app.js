@@ -581,6 +581,9 @@ async function loadCollectors(quiet) {
     $("#colAt").textContent = "updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     $("#navCollectorsOn").textContent = r.totals.online ? String(r.totals.online) : "";
     renderColTiles(); listCollectors();
+    // (not while the owner writes points for somebody: a fresh page would wipe the form)
+    const pts = [...document.querySelectorAll("#colView .ptsform input")];
+    if (colOpen && pts.some((i) => i.value || i === document.activeElement)) return;
     if (colOpen) openCollector(colOpen, true); else colOverview();
   } finally { colLoading = false; }
 }
@@ -669,6 +672,26 @@ async function openCollector(id, quiet) {
   for (const [t, n] of tables.slice(0, 40)) { const x = el("span", "chip"); x.append(el("b", "", t), document.createTextNode(" " + fmt(n))); tb.append(x); }
   if (!tables.length) tb.append(el("span", "muted", "Nothing yet."));
   v.append(tb);
+  // DB-Builder: what they found, and the points the owner gives by hand
+  const bl = c.builder || { kinds: {}, last: [], given: [], points: 0 }, KIND = { v: "Shops", t: "Trainers", r: "Rares", e: "Enemies", g: "Quest gaps" };
+  const nf = Object.values(bl.kinds).reduce((n, x) => n + x, 0);
+  v.append(el("h3", "", `DB-Builder (${fmt(nf)} find${nf === 1 ? "" : "s"}, ${fmt(bl.points)} points)`));
+  const bk = el("div", "tblchips");
+  for (const [k, n] of Object.entries(bl.kinds)) { const x = el("span", "chip"); x.append(el("b", "", KIND[k] || k), document.createTextNode(" " + fmt(n))); bk.append(x); }
+  if (!nf) bk.append(el("span", "muted", "Nothing found with DB-Builder yet, or not logged in there."));
+  v.append(bk);
+  const pf = el("form", "ptsform"), pn = el("input", "in"), pw = el("input", "in"), pb = el("button", "btn", "Give points"), pm = el("span", "muted");
+  pn.type = "number"; pn.step = "1"; pn.placeholder = "Points"; pn.setAttribute("aria-label", "Points"); pw.placeholder = "What for (optional)"; pw.maxLength = 120; pw.setAttribute("aria-label", "What for");
+  pf.append(pn, pw, pb, pm); v.append(pf);
+  pf.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!Number.isInteger(Number(pn.value)) || !Number(pn.value)) { pm.textContent = "A whole number, please (below 0 takes some back)."; return; }
+    pb.disabled = true;
+    const a = await window.api.ownerPoints(c.id, Number(pn.value), pw.value);
+    pb.disabled = false;
+    if (a.ok) openCollector(c.id, true); else pm.textContent = "Couldn't give them: " + a.error;
+  });
+  if (bl.given.length) { const gl = el("div", "verlist"); for (const x of bl.given) { const r = el("div"); r.append(el("span", "", new Date(x.at).toLocaleString() + (x.why ? " · " + x.why : "")), el("b", "", (x.p > 0 ? "+" : "") + fmt(x.p))); gl.append(r); } v.append(gl); }
   // addons
   const ads = (c.addons || []).slice().sort((a, b) => (b.mine - a.mine) || (b.on - a.on) || a.n.localeCompare(b.n));
   v.append(el("h3", "", `Addons (${c.addonsOn} on, ${ads.length} installed)` + (c.addonsAt ? " · list from " + ago(c.addonsAt) : "")));
@@ -735,6 +758,12 @@ function render() {
   const me = online && online.ok ? online.me : null, all = online && online.ok ? online.all : null;
 
   applyLook();
+  const bd = s.builder || {};
+  $("#dbbBar").hidden = !bd.ask;
+  if (bd.ask) $("#dbbNick").textContent = (me && me.nick) || $("#whoName").textContent;
+  $("#sBuilderRow").hidden = !(bd.on || bd.finds);
+  $("#sBuilder").textContent = (bd.on ? "Logged in. " : "Logged out: new finds are not sent. ") + `${fmt(bd.finds)} find${bd.finds === 1 ? "" : "s"} sent, ${fmt(bd.points)} points.`;
+  $("#sBuilderBtn").textContent = bd.on ? "Log out" : "Log in";
   // bug reports: waiting count for everyone, the owner's ticket tab + count
   const waitingBugs = ((s.bugs && s.bugs.waiting) || []).length;
   $("#navReports").textContent = waitingBugs ? String(waitingBugs) : "";
@@ -1060,6 +1089,9 @@ const save = async (patch) => { state = await window.api.setSettings(patch); ren
 $("#sEvery").addEventListener("change", (e) => save({ everyMinutes: Number(e.target.value) }));
 $("#sClear").addEventListener("change", (e) => save({ clearAfterSend: e.target.checked }));
 $("#sLogs").addEventListener("change", (e) => save({ readLogs: e.target.checked }));
+$("#dbbYes").addEventListener("click", async () => { state = await window.api.builderAnswer(true); render(); });
+$("#dbbNo").addEventListener("click", async () => { state = await window.api.builderAnswer(false); render(); });
+$("#sBuilderBtn").addEventListener("click", async () => { state = await window.api.builderAnswer(!(state.builder && state.builder.on)); render(); });
 $("#sLogsClear").addEventListener("change", async (e) => { state = await window.api.clearLogs(e.target.checked); render(); });
 $("#logsBtn").addEventListener("click", () => window.api.openLogs());
 $("#sStart").addEventListener("change", (e) => save({ startWithWindows: e.target.checked }));

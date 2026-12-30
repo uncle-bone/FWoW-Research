@@ -63,7 +63,8 @@ ns.changelog = {
                     .. "Mechanostrider's engine loop, the Succubus's idle sound, or both. Other "
                     .. "creatures that use those sounds lose them too." },
                 { L.UNITFRAMES_TITLE, "Taller Health Bar, off by default, makes your health bar more than twice as "
-                    .. "tall, up to the frame's top edge, and moves your name above it." },
+                    .. "tall, up to the frame's top edge, and moves your name above it. Target Frame and Focus "
+                    .. "Frame, also off by default, do the same for your target and your focus." },
                 { L.TARGETMARKERS_TITLE, "Focus and Mark, off by default, makes a macro that sets your "
                     .. "living target as your focus and marks it when permitted. With no target, it "
                     .. "takes the mark off your focus and clears it. Pick a marker, then put the macro "
@@ -661,11 +662,16 @@ ns.changelog = {
                     .. "and off for yours. Turn on either one to see the option." },
                 { L.LOOT_TITLE, "Loot Rolls' Roll List, off by default, shows with each roll who "
                     .. "picks what as they pick, then who won and everyone's numbers for 10 seconds "
-                    .. "after. List Position puts it above or below the roll, or follows Grow. "
+                    .. "after, or as long as Show Finished For says. List Position puts it above or below the roll, or follows Grow. "
                     .. "It lists the five leading players, you always among them, with a button for the "
                     .. "rest, so it stays small in a raid; Players Shown and Players in a Column set "
-                    .. "how many. Edit Mode's example rolls now hide while a real roll is up, instead of drawing over it. With more than one roll up, each is a single line, and pointing at it "
-                    .. "lists everyone. Thanks to xh43k for the suggestion." },
+                    .. "how many. List Size, Item Icon, and Box Look, its border and background, "
+                    .. "change how it looks. Edit Mode's example rolls now hide while a real roll is up, instead of drawing over it. With more than one roll up, each is a single line, and pointing at it "
+                    .. "lists everyone. Item Tooltip, off by default, shows the item's tooltip when "
+                    .. "you point at its name above a list. Three more are off by default: Your Roll "
+                    .. "adds what you picked and rolled under each single line, Shift Click to Link "
+                    .. "links the item from that name in chat, and Click to Close closes a finished "
+                    .. "list early. Thanks to xh43k for the suggestion." },
                 { L.LOOT_TITLE, "Loot Log's Scroll Back, off by default, looks back through the last "
                     .. "100 lines with the mouse wheel over the log, faded ones too. It goes back to "
                     .. "the newest lines by itself, 10 seconds after you last scroll unless you pick "
@@ -1037,6 +1043,13 @@ ns.changelog = {
                     .. "Buff, Quick Disenchant, Comprehend Scrolls, or Auto Open Containers' lock "
                     .. "picking has that item marked for its own right-click. The game could refuse "
                     .. "the use with an error.",
+                "Casting Comprehend Scroll, Pick Lock, or an enchant from your action bar and then "
+                    .. "clicking the item in your bags works when Comprehend Scrolls, Pick Locks on "
+                    .. "Right Click, or Quick Disenchant has that item marked for its own use. The "
+                    .. "game refused it with an error. Thanks to loboduck for the report.",
+                "Auto Open Containers, Auto Sell Junk, Mount Speed Gear, and Fishing Mode leave your "
+                    .. "bags and gear alone while a spell waits for you to pick an item, such as Pick "
+                    .. "Lock cast from your action bar. The game could refuse them with an error.",
                 "A box with the Player Frame border style (Smart Buff's Reminder Button by default, "
                     .. "and any box you set to it) has a black background, as the player frame's bars "
                     .. "do, so at Background Opacity 100% it matches the player frame. It was the "

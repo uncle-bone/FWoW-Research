@@ -3,7 +3,7 @@ import { Bosses } from '../reference/Bosses';
 import { Classes } from '../reference/Classes';
 import { Entries } from '../reference/Entries';
 import { CATEGORIES, parseReference, referenceHref, type Category } from '../reference/model';
-import { GameIcon } from '../reference/ui';
+import { GameIcon } from '../reference/GameIcon';
 import './reference.css';
 
 export default function ReferencePage({ hash }: { hash: string }) {

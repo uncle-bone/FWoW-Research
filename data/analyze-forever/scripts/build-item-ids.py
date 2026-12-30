@@ -42,7 +42,9 @@ Elixir of Strength|Elixir of Ferocity|Elixir of the Grizzly|Elixir of Lesser Int
 Minor Frenzy Potion|Lesser Frenzy Potion|Frenzy Potion|Greater Frenzy Potion|Superior Frenzy Potion|Major Frenzy Potion
 Minor Mender's Potion|Lesser Mender's Potion|Mender's Potion|Greater Mender's Potion|Superior Mender's Potion|Major Mender's Potion
 Potion of Venomous Blood|Caustic Smog Potion|Disorienting Smog Potion|Dragonfire Potion|Flask of Natural Accuracy|Flask of Natural Aggression
-Flask of Natural Precision|Flask of Natural Swiftness""".replace('\n', '|').split('|')
+Flask of Natural Precision|Flask of Natural Swiftness|Elixir of the Sages|Ez-Thro Dynamite|Arcane Bomb|SAF-T Clever Dynamite
+EZ-Thro Thorium Grenade|EZ-Thro Dark Bomb|EZ-Thro Mana Bomb|Scroll of Greater Cryoblast|Major Discolored Healing Potion
+Night Dragon's Breath|Tea with Sugar|Greater Holy Protection Potion|Bogling Root|Soaring Pamplona|Clam Linguine""".replace('\n', '|').split('|')
 names = list(dict.fromkeys(names))
 
 def get(url):

@@ -57,7 +57,7 @@ local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
 local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold",
-  "drun", "kxp", "gift", "lootw", "lootq", "corpse", "lpick", "skup", "pick" }
+  "drun", "kxp", "gift", "lootw", "lootq", "corpse", "lpick", "skup", "pick", "trn", "rback" }
 -- skup: Skillups.lua. pick[npc] = { n, m, c, i = { [item] = times } }: pockets picked that had something in them, how many had
 -- coin, how much in all, and the items (2026-12-29; never part of loot and gold)
 -- lootq[key][item] = { n, c }: a quest's item only drops for somebody who is on the quest and still needs it, so its rate is
@@ -68,7 +68,7 @@ local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "i
 -- (v8) lootw[week][key] = { n, i }: the same loot tallies per week (time() / 604800), the last LOOTW_WEEKS weeks only,
 -- so the database can give a recent drop rate beside the all-time one
 local WEEK, LOOTW_WEEKS = 604800, 5
-local STATE = { "recent", "pend", "rpend", "relay", "ahseen" }
+local STATE = { "recent", "pend", "rpend", "relay", "ahseen", "rkill" }
 local SPOT_NEAR, SPOT_MAX = 15, 40          -- 1.5% of a map = the same spot; spots kept per map
 local WORLD_NEAR = 60                       -- yards: a known spawn this close = the same spot
 local RECENT = 15 * 60
@@ -1151,6 +1151,7 @@ local function onMerchant()
   end
   if changed then list.t = now(); d.vend[id] = list; mark("v", id) end
 end
+C.ReadShop = onMerchant                                     -- (Rounds.lua: once more, when every item has arrived)
 
 ---------------------------------------------------------------------------
 -- Quests
@@ -2134,13 +2135,27 @@ local logTry, logNo, logHook = 0, nil, nil         -- D().clogOn: the log that r
 local function logWanted()
   return C:Enabled() and D().clog ~= false and not logNo and isSink() and rawget(_G, "DBCollectorSyncLogs") and type(LoggingCombat) == "function"
 end
+-- switches the log on or off. The Archon app's addon (!ArchonLogger) prints a warning whenever another addon does, though both get along
+-- (it logs raids and dungeons, we the rest of the time): its warning is held back for this one call, its own setting stays as it is
+local function logSwitch(on)
+  local a = rawget(_G, "ArchonLoggerSaved")
+  if type(a) ~= "table" or a.Muted ~= false then return pcall(LoggingCombat, on) end
+  a.Muted = true
+  local ok, now_ = pcall(LoggingCombat, on)
+  a.Muted = false
+  return ok, now_
+end
 -- (the game answers nil when asked too often - 5 times in 10 s - or right after a loading screen: once more, 12 s later, six times at most)
 local logStart
 function logStart(again)
   if not again then logTry = 0 end
   if not logWanted() then return end
   local ok, on = pcall(LoggingCombat)
-  if ok and on == true then return end
+  if ok and on == true then
+    -- (it may be another addon's from the raid you just left, about to be stopped: one more look)
+    if again ~= "last" and C_Timer and C_Timer.After then C_Timer.After(30, function() logStart("last") end) end
+    return
+  end
   if ok and on == false then
     local cv = C_CVar or {}
     local get, set = cv.GetCVar or GetCVar, cv.SetCVar or SetCVar
@@ -2148,7 +2163,7 @@ function logStart(again)
       local okC, v = pcall(get, "advancedCombatLogging")
       if okC and v ~= "1" then pcall(set, "advancedCombatLogging", "1") end
     end
-    local okS, now_ = pcall(LoggingCombat, true)
+    local okS, now_ = logSwitch(true)
     if okS and now_ == true then
       D().clogOn = true
       if not D().clogSaid then
@@ -2187,7 +2202,7 @@ function C.LogStop()
     local function stop()
       if not D().clogOn or logWanted() then return end      -- (switched on again meanwhile)
       tries = tries + 1
-      local ok, on = pcall(LoggingCombat, false)
+      local ok, on = logSwitch(false)
       if ok and on == false then D().clogOn = nil
       elseif tries < 6 and C_Timer and C_Timer.After then C_Timer.After(12, stop) end      -- (asked too often: nothing changed)
     end
@@ -2328,7 +2343,7 @@ H.UPDATE_MOUSEOVER_UNIT = function()
   lastMo = GetTime()
   noteUnit("mouseover")
 end
-H.TRAINER_SHOW = function() gossipClear(); noteSvc("npc", "t") end
+H.TRAINER_SHOW = function() if coreOn() then local id = noteUnit("npc"); if id then noteSpot("c", id) end end; gossipClear(); noteSvc("npc", "t") end
 H.TAXIMAP_OPENED = function() gossipClear(); noteSvc("npc", "f") end
 H.BANKFRAME_OPENED = function() gossipClear(); noteSvc("npc", "b") end
 H.AUCTION_HOUSE_SHOW = function()

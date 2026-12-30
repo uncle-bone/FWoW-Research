@@ -1,5 +1,57 @@
 # Changelog
 
+## 2026.12.30.2
+
+- New in Zul'Farrak: Shared, 1 item.
+- New in Hyjal Summit: Sylvestris Dusksong, 18 items.
+- New in Hyjal Summit: Shared, 2 items.
+- New loot: 14 items.
+  - Maraudon, Shared: Pattern: Skycaller's Leather Gauntlets (252870)
+  - Hyjal Summit, Tracker Stillwind: Legplates of Predatory Instinct (278411)
+  - The Barrow Deeps, Umbrinoth: Demonhide Harness (278608)
+  - The Barrow Deeps, Umbrinoth: Pit Lord Pauldrons (278613)
+  - The Barrow Deeps, Umbrinoth: Drazhuul, Harvester of Empires (278678)
+  - The Barrow Deeps, Umbrinoth: Armplates of Dominion (278685)
+  - The Barrow Deeps, Umbrinoth: Pauldrons of Shattered Summits (278915)
+  - The Barrow Deeps, Umbrinoth: Legion Commander Mantle (278922)
+  - The Barrow Deeps, Umbrinoth: Grips of Tortured Worlds (278923)
+  - The Barrow Deeps, Umbrinoth: Skullforged Pauldrons (278925)
+  - The Barrow Deeps, Umbrinoth: Worldbreaker Belt (278989)
+  - The Barrow Deeps, Sonya Darkhallow: Waistguard of the Inexorable (278944)
+  - The Barrow Deeps, Sonya Darkhallow: Bracers of Unending Watch (278978)
+  - The Barrow Deeps, Sonya Darkhallow: Talons of the Iron Raven (279503)
+- Loot gone: 22 items.
+  - Maraudon, Noxxion: Pattern: Skycaller's Leather Gauntlets (252870)
+  - Hyjal Summit, Council of Thorns: Legplates of Predatory Instinct (278411)
+  - Hyjal Summit, Council of Thorns: Astralthorn Dagger (278454)
+  - Hyjal Summit, Council of Thorns: Footpads of the Sisterhood (278522)
+  - Hyjal Summit, Sylvestris Dusksong: Belt of Restorative Gales (278272)
+  - Hyjal Summit, Sylvestris Dusksong: Great-Horn Gauntlets (278537)
+  - Hyjal Summit, Sylvestris Dusksong: Eskhandar's Right Claw (18203)
+  - Hyjal Summit, Sylvestris Dusksong: Featherstorm Longbow (278219)
+  - Hyjal Summit, Sylvestris Dusksong: Stormwraith's Talon (278220)
+  - Hyjal Summit, Sylvestris Dusksong: Roostkeeper's Visage (278273)
+  - Hyjal Summit, Sylvestris Dusksong: Summitrider Footpads (278274)
+  - Hyjal Summit, Sylvestris Dusksong: Cuirass of the Broken Oath (278275)
+  - Hyjal Summit, Sylvestris Dusksong: Huntmaster's Gauntlets (278277)
+  - Hyjal Summit, Sylvestris Dusksong: Libram of the Wild Sky (278278)
+  - Hyjal Summit, Sylvestris Dusksong: Tempestwing Circlet (278280)
+  - Hyjal Summit, Sylvestris Dusksong: Dusksong Dungarees (278294)
+  - Hyjal Summit, Sylvestris Dusksong: Girdle of Soothing Winds (278295)
+  - Hyjal Summit, Sylvestris Dusksong: Aerieguard Breastplate (278296)
+  - Hyjal Summit, Sylvestris Dusksong: Thundercrest Pauldrons (278297)
+  - Hyjal Summit, Sylvestris Dusksong: Skywarden Pendant (278298)
+  - Hyjal Summit, Sylvestris Dusksong: Shockseed Amulet (278546)
+  - Hyjal Summit, Sylvestris Dusksong: Nighthunt Signet (278547)
+- Chances updated from players' drops: 60 loot rows.
+- Where else items drop: 2720 items, from 1798 creatures and 473 objects (18 new, 174 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 375 bosses, 38 instances, 6616 item references, 6266 items; everything matches.
+
+## 2026.12.30
+
+- Where else items drop: 2702 items, from 1794 creatures and 470 objects (4 new, 93 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 372 bosses, 38 instances, 6585 item references, 6242 items; everything matches.
+
 ## 2026.12.29.2
 
 - New loot: 5 items.

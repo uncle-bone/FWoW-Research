@@ -4,27 +4,35 @@ The whole site changes its look on special days. Every look has its own small lo
 
 ![Every look: logo, decoration under the top bar and title graphic](seasonal-looks.png)
 
-| Look | The mark becomes | Under the top bar | Moves over the page |
-| --- | --- | --- | --- |
-| New Year | A party hat | Pennants | Fireworks |
-| Lunar New Year | A red envelope with a gold coin | Lanterns | Petals |
-| Valentine's Day | A pink mark with a heart | Strip | Hearts |
-| Ramadan | A lit window under a crescent | Strip | Nothing |
-| Eid al-Fitr | A jade mark with a gold star | Stars and crescents | Nothing |
-| St. Patrick's Day | A green mark with a hat | Strip | Clovers |
-| April Fools' Day | An upside-down jester | Pennants | Confetti |
-| Easter | A painted egg with rabbit ears | Strip | Nothing |
-| May Day | A maypole with ribbons | Pennants | Nothing |
-| Mother's Day | A bouquet | Strip | Nothing |
-| Midsummer | Leaves with a flower crown | Flowers | Petals |
-| August 20 | The Hungarian tricolour, by the Chain Bridge | Pennants | Fireworks |
-| Back to school | A set square | Strip | Nothing |
-| Oktoberfest | A festival tent | Pennants | Nothing |
-| Halloween | A carved pumpkin | Pumpkins and bats | Bats |
-| Thanksgiving | A slice of pumpkin pie | Strip | Leaves |
-| Christmas | A tree | A string of lights | Snow |
+| Look | The mark becomes | Under the top bar | Moves over the page | On the button |
+| --- | --- | --- | --- | --- |
+| New Year | A party hat | Pennants | Fireworks | Someone in a party hat |
+| Lunar New Year | A red envelope with a gold coin | Lanterns | Petals | A smiling lantern |
+| Valentine's Day | A pink mark with a heart | Strip | Hearts | Cupid |
+| Ramadan | A lit window under a crescent | Strip | Nothing | A lamp under a crescent |
+| Eid al-Fitr | A jade mark with a gold star | Stars and crescents | Nothing | A crescent and a star |
+| St. Patrick's Day | A green mark with a hat | Strip | Clovers | A leprechaun |
+| April Fools' Day | An upside-down jester | Pennants | Confetti | A jester |
+| Easter | A painted egg with rabbit ears | Strip | Nothing | A bunny with an egg |
+| May Day | A maypole with ribbons | Pennants | Nothing | Someone in a straw hat |
+| Mother's Day | A bouquet | Strip | Nothing | A mother and her baby |
+| Midsummer | Leaves with a flower crown | Flowers | Petals | Someone in a flower crown |
+| August 20 | The Hungarian tricolour, by the Chain Bridge | Pennants | Fireworks | A baker with the new bread |
+| Back to school | A set square | Strip | Nothing | A pupil in glasses |
+| Oktoberfest | A festival tent | Pennants | Nothing | A man in a feathered hat |
+| Halloween | A carved pumpkin | Pumpkins and bats | Bats | A witch |
+| Thanksgiving | A slice of pumpkin pie | Strip | Leaves | A turkey |
+| Christmas | A tree | A string of lights | Snow | An ice princess |
 
 An overlay never takes a click, and pages with results get less of it, fainter. The button in the top bar stops it in that browser. For Christmas that button is a picture: an ice princess for "Let it snow", crossed out for "Don't let it snow". She is our own drawing, not the film's. With reduced motion set in the system nothing moves.
+
+## Turning a look off
+
+A round picture in the top bar turns today's look off and on. One click covers everything the look has: logo, title graphic, strip or decoration under the top bar, and moving overlay. While the look is on, the picture is crossed out, because a click takes the look away. When it is off, the site looks as it does on an ordinary day, and only the picture stays. On days without a look there is no button.
+
+The choice is kept in the browser for each look (`af.season.<look>`), so turning Christmas off leaves New Year on. Visitors who had stopped the snow with the old button start with the looks off. A system set to less motion never gets the moving overlay.
+
+A new look needs a `name` and an `Icon` of its own, drawn in `src/seasonal/icons.tsx`; the type check fails without them. The button itself is shared (`SeasonButton` in `parts.tsx`).
 
 The art is in `src/seasonal/`, one file per time of year, and is downloaded only on special days.
 

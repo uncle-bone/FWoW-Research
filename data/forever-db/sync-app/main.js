@@ -17,6 +17,7 @@ const testing = require("./lib/testing");
 const routes = require("./lib/routes");
 const qrec = require("./lib/qrec");
 const clog = require("./lib/combatlog");
+const builder = require("./lib/builder");
 const { spawn } = require("child_process");
 
 const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/sync-app/server.json";
@@ -94,10 +95,10 @@ function publicState() {
   if (wowOk) batches = col.readBatches(settings.wowPath).filter((b) => !b.error).map(({ block, ...rest }) => rest);
   const sentKey = new Set(history.filter((h) => h.ok).map((h) => h.id + "/" + h.epoch + "/" + h.saved));
   return {
-    version: app.getVersion(), platform: process.platform, settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
+    version: app.getVersion(), platform: process.platform, settings: Object.assign({}, settings, { install: undefined, builder: undefined }), labels: col.LABELS,
     wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
     batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
-    logs: { on: settings.readLogs !== false, bytes: logBytes, clear: clearsLogs(), wcl: usesWcl(), archive: logArchive }, history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), testing: testingSummary(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
+    logs: { on: settings.readLogs !== false, bytes: logBytes, clear: clearsLogs(), wcl: usesWcl(), archive: logArchive }, history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), testing: testingSummary(), builder: builderPublic(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
   };
 }
 const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state", publicState()); };
@@ -212,6 +213,11 @@ function logsOffered() {
 }
 // ... and it is read: /dbc log off on any account of this PC stops that (the logs don't say whose they are)
 const logsOn = () => logsOffered() && !col.readBatches(settings.wowPath).some((b) => !b.error && b.logs === false);
+// creatures' names only from a client that writes them in English on every account here (the log doesn't say its language)
+function english() {
+  const all = col.readBatches(settings.wowPath).filter((b) => !b.error && b.loc);
+  return all.length > 0 && all.every((b) => /^en[A-Z]{2}$/.test(b.loc));
+}
 async function sendLogs() {
   measureLogs();
   if (!logsOn()) return { news: 0, gone: null };
@@ -219,7 +225,7 @@ async function sendLogs() {
   const size = logBytes;
   const said = status.message;
   if (size !== logRead) { logRead = size; status.message = "Reading the combat log ..."; push(); }
-  try { await clog.readNew(logState, settings.wowPath); } finally { status.message = said; }
+  try { await clog.readNew(logState, settings.wowPath, { english: english() }); } finally { status.message = said; }
   writeJson("clog.json", clog.saveState(logState), true);          // (before the batch's number: that one says there is a memory)
   if (settings.logsBatch !== logState.batch.epoch) { settings.logsBatch = logState.batch.epoch; writeJson("settings.json", settings); }
   let news = 0, refused = "";
@@ -405,12 +411,13 @@ function schedule() {
   if (watcher) { watcher.close(); watcher = null; }
   if (settings.watchGame && col.isWowPath(settings.wowPath)) {
     // the game writes its saved data at logout and /reload: send a moment after that
-    let wait, waitT;
+    let wait, waitT, waitB = null;
     try {
       watcher = fs.watch(path.join(settings.wowPath, "WTF", "Account"), { recursive: true }, (_, name) => {
         if (name && String(name).endsWith("ForeverDB_Collector.lua")) { clearTimeout(wait); wait = setTimeout(() => syncNow("game"), 8000); }
         // the tester addon's answers: sent a moment after the game saved them
         if (name && /(CCTester|GuineaPig|EyeKneed)\.lua$/.test(String(name))) { clearTimeout(waitT); waitT = setTimeout(() => testingTick(false), 8000); }
+        if (name && /DBBuilder\.lua$/.test(String(name))) { clearTimeout(waitB); waitB = setTimeout(builderTick, 5000); }
       });
     } catch (e) { watcher = null; }
   }
@@ -461,6 +468,7 @@ else {
     setInterval(() => checkIn(), 3 * 60000);                // the owner's Collectors page: app open / playing / addons
     setInterval(() => ownerTick(), 30000);                  // the owner's bug tickets: new ones every 30 seconds
     setTimeout(() => testingTick(false), 15000);
+    setTimeout(builderTick, 12000); setInterval(builderTick, 5 * 60000);          // DB-Builder: finds, points
     setInterval(() => testingTick(false), 30000);           // Testing: test lists, answers, CCTester's files
     setTimeout(() => refreshMine(), 12000);
     setTimeout(() => inboxTick(), 10000);
@@ -888,6 +896,7 @@ async function checkIn() {
   presenceBusy = false;
 }
 ipcMain.handle("owner-collectors", async () => ownerCall(() => api("owner/collectors")));
+ipcMain.handle("owner-points", async (_, user, p, why) => ownerCall(() => api("owner/points", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ user: String(user || ""), p: Number(p), why: String(why || "") }) })));
 ipcMain.handle("owner-collector", async (_, id) => ownerCall(() => api("owner/collector?id=" + encodeURIComponent(String(id || "")))));
 
 // ------------------------------------------------------------------ the owner's bug tickets (only his PC)
@@ -1038,6 +1047,59 @@ ipcMain.handle("owner-send", async (_, id, slugs) => ownerCall(() => sendToClaud
 ipcMain.handle("owner-jobs", (_, id) => ({ ok: true, jobs: jobsFor(Number(id)) }));
 ipcMain.handle("owner-open-jobs", () => { fs.mkdirSync(jobsDir(), { recursive: true }); shell.openPath(jobsDir()); return { ok: true }; });
 ipcMain.handle("bugs-mine", async () => refreshMine());
+
+// ------------------------------------------------------------------ DB-Builder (lib/builder.js)
+// settings.builder = { on, answered (the time of the in-game question this answers), sent { key: 1 }, points, nick, at }. Nothing about
+// finds leaves this PC before the player said yes here.
+// b is always the same object, so an answer given while finds are being sent counts for the very next piece.
+let bRun = null, bAgain = false, bAsk = 0;                                 // (bAsk = the time of the in-game question that waits here)
+const builderMe = () => settings.builder || (settings.builder = { on: false, answered: 0, sent: {}, points: 0 });
+const builderPublic = () => ({ ask: bAsk > 0, on: !!(settings.builder && settings.builder.on), finds: Object.keys((settings.builder && settings.builder.sent) || {}).length, points: (settings.builder && settings.builder.points) || 0 });
+function builderTick() {
+  if (bRun) { bAgain = true; return bRun; }
+  bRun = (async () => { do { bAgain = false; await builderOnce(); } while (bAgain); })().finally(() => { bRun = null; push(); });
+  return bRun;
+}
+async function builderOnce() {
+  const wow = col.isWowPath(settings.wowPath) ? settings.wowPath : "";
+  if (!wow || !builder.installed(wow)) return;
+  try {
+    const d = builder.read(wow), b = builderMe();
+    if (d.login === "no" && d.loginAt > (b.answered || 0)) { b.on = false; b.answered = d.loginAt; writeJson("settings.json", settings); }
+    const ask = d.login === "yes" && d.loginAt > (b.answered || 0) && !b.on;
+    if (ask && !bAsk && Notification.isSupported()) {
+      const n = new Notification({ title: "DB-Builder: log in?", body: "Click to open ForeverDB Sync and say yes.", icon: path.join(__dirname, "build", "icon.png") });
+      n.on("click", () => { win.show(); win.focus(); }); n.show();
+    }
+    bAsk = ask ? d.loginAt : 0;
+    if (b.on) {
+      if (d.login === "yes" && d.loginAt > (b.answered || 0)) b.answered = d.loginAt;
+      // the server had enough for now (limits a day): not again before the evening. Nothing new: only now and then, for the points
+      const todo = Date.now() < (b.wait || 0) ? [] : Object.entries(d.finds).filter(([k]) => !Object.hasOwn(b.sent, k)).map(([k, t]) => ({ k, t }));
+      let r = null;
+      if (todo.length || !b.nick || Date.now() - (b.at || 0) * 1000 > 3600000) {
+        for (let i = 0; b.on && (i === 0 || i < todo.length); i += 500) {
+          r = await api("builder/finds", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ finds: todo.slice(i, i + 500) }) });
+          if (!r || r.ok !== true || !Array.isArray(r.got)) throw new Error("no receipt");
+          for (const k of r.got) if (builder.KEY.test(String(k))) b.sent[k] = 1;
+          if (r.enough) { b.wait = Date.now() + 6 * 3600000; break; }
+        }
+        if (r) { b.points = Number(r.points) || 0; b.nick = String(r.nick || ""); b.at = Math.floor(Date.now() / 1000); }
+        writeJson("settings.json", settings);
+      }
+    }
+    builder.write(wow, b.on && b.nick ? b : null, b.answered);
+  } catch (e) { /* offline or the game writes its file: at the next look */ }
+}
+ipcMain.handle("builder-answer", (_, yes) => {
+  const wow = col.isWowPath(settings.wowPath) ? settings.wowPath : "", d = wow ? builder.read(wow) : { login: "", loginAt: 0 }, b = builderMe();
+  const till = Math.max(bAsk, b.answered || 0);
+  b.on = yes === true && !(d.login === "no" && d.loginAt > till);          // (a no said in game since then is newer)
+  b.answered = Math.max(till, d.loginAt); b.at = 0;                         // (at 0: ask the server right away)
+  bAsk = 0; writeJson("settings.json", settings);
+  builderTick();                                                            // (the page hears of it when it is done)
+  return publicState();
+});
 
 // ------------------------------------------------------------------ Testing (CC Tester addon, requests-sync-app.md R-1)
 // Testers (signed in through the dev portal) and the owner only. Every 30 seconds: the owner's app sends the chats' test

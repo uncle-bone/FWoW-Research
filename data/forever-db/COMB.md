@@ -1,25 +1,25 @@
 # Checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-29 10:01 UTC against the published database (data 6917e7d13e4248ed). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
+Checked 2026-12-30 11:51 UTC against the published database (data 2f34b57317e5e223). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 67935 |
-| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 15754 |
-| removed (junk / fake) | 59 |
-| recordings checked | 85 |
+| kept | 71979 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 16295 |
+| removed (junk / fake) | 67 |
+| recordings checked | 88 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-5dmfb49rvidg | 104 | 378 | 0 |  |
-| relay-7diiwlb7g17l | 1191 | 42 | 0 |  |
+| relay-7diiwlb7g17l | 1368 | 53 | 0 |  |
 | relay-e99rmfaltjmr | 1027 | 43 | 0 |  |
 | relay-fmh2tcimhii3 | 450 | 429 | 0 |  |
 | relay-gy0hud | 13 | 14 | 0 |  |
 | relay-m8ua7qb3lt18 | 61 | 1 | 0 |  |
-| relay-nzhoezooriah | 60 | 4 | 0 |  |
+| relay-nzhoezooriah | 119 | 6 | 0 |  |
 | relay-omfe48s82oc9 | 596 | 11 | 0 |  |
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | relay-ugbpy8wgzns6 | 234 | 281 | 0 |  |
@@ -27,38 +27,47 @@ Checked 2026-12-29 10:01 UTC against the published database (data 6917e7d13e4248
 | relay-z7lstn | 5 | 2 | 0 |  |
 | u13260d0f8fca | 39 | 0 | 0 |  |
 | u291dfdc68f12 | 999 | 33 | 0 |  |
-| u3f88c0b30b7f | 284 | 4 | 0 |  |
-| u4d75d9779c1b | 5098 | 123 | 0 |  |
-| u4f815cc1a4b6 | 2627 | 87 | 0 |  |
-| u526e7d695fad | 5384 | 392 | 2 |  |
+| u3f88c0b30b7f | 500 | 9 | 0 |  |
+| u4d75d9779c1b | 5643 | 125 | 0 |  |
+| u4f815cc1a4b6 | 2712 | 89 | 0 |  |
+| u526e7d695fad | 5570 | 487 | 2 |  |
 | u61d6b1f8015a | 1133 | 24 | 0 |  |
-| u673856c8f840 | 3607 | 392 | 1 |  |
+| u673856c8f840 | 3649 | 419 | 1 |  |
 | u6dc422ef42ba | 874 | 21 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
-| u84d7aaace3be | 6837 | 259 | 1 |  |
+| u84d7aaace3be | 7217 | 269 | 1 |  |
 | u8c967cb1ffe0 | 1202 | 1950 | 0 |  |
-| u93a104862cce | 4160 | 3 | 3 |  |
+| u93a104862cce | 5888 | 5 | 11 |  |
 | u9d49447a6009 | 5039 | 2965 | 0 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
-| uaa16cc386245 | 594 | 32 | 0 |  |
-| uae51eaa1f37e | 786 | 1103 | 0 |  |
+| uaa16cc386245 | 600 | 35 | 0 |  |
+| uae51eaa1f37e | 913 | 1209 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ucf7276ec3c14 | 7610 | 156 | 0 |  |
-| ud00fd4d74618 | 1310 | 66 | 0 |  |
-| ud6ffba990f0b | 3198 | 2002 | 0 |  |
+| ucf7276ec3c14 | 7635 | 156 | 0 |  |
+| ud00fd4d74618 | 1426 | 218 | 0 |  |
+| ud6ffba990f0b | 3343 | 2038 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 4820 | 4475 | 1 |  |
+| uec45d392afb6 | 81 | 0 | 0 |  |
+| uf32e8563464f | 4945 | 4565 | 1 |  |
 | uf501b02fd5d1 | 8 | 30 | 0 |  |
-| ufd99585026ee | 448 | 169 | 50 |  |
+| ufd99585026ee | 449 | 167 | 50 |  |
 
-## Removed (59)
+## Removed (67)
 
 - `u526e7d695fad` dg 90 - 4 entries that aren't room names / landmarks / counts
 - `u526e7d695fad` drun 1798312699-90 - impossible run: qc
 - `u673856c8f840` dg 289 - 3 entries that aren't room names / landmarks / counts
 - `u6f984c61879d` qst 7741 - bad or never-in-game quest
 - `u84d7aaace3be` drun 1798220300-189 - impossible run: level went down
+- `u93a104862cce` cfact 249790 - 1 impossible facts
+- `u93a104862cce` cfact 250070 - 1 impossible facts
+- `u93a104862cce` cfact 250079 - 1 impossible facts
+- `u93a104862cce` cfact 250080 - 2 impossible facts
+- `u93a104862cce` cfact 250082 - 1 impossible facts
+- `u93a104862cce` cstat 10372 - 1 impossible numbers
+- `u93a104862cce` cstat 10762 - 1 impossible numbers
+- `u93a104862cce` cstat 9818 - 1 impossible numbers
 - `u93a104862cce` dg 289 - 3 entries that aren't room names / landmarks / counts
 - `u93a104862cce` dg 2999 - 1 entries that aren't room names / landmarks / counts
 - `u93a104862cce` drun 1798091225-389 - impossible run: time inside
@@ -114,7 +123,7 @@ Checked 2026-12-29 10:01 UTC against the published database (data 6917e7d13e4248
 - `ufd99585026ee` clog 257521 - 1 impossible places
 - `ufd99585026ee` clog 271712 - 1 impossible places
 
-## Held (15754)
+## Held (16295)
 
 - `relay-5dmfb49rvidg` item 10290 - name 'Teinture rose', the database says 'Pink Dye'
 - `relay-5dmfb49rvidg` item 10647 - name "Encre d'ingénieur", the database says "Engineer's Ink"
@@ -416,4 +425,4 @@ Checked 2026-12-29 10:01 UTC against the published database (data 6917e7d13e4248
 - `relay-5dmfb49rvidg` obj 170044 - another name, the database says 'Wooden Chair'
 - `relay-5dmfb49rvidg` obj 170045 - another name, the database says 'Wooden Chair'
 - `relay-5dmfb49rvidg` obj 175030 - another name, the database says 'Wooden Chair'
-- ... and 15454 more (comb.json has them all)
+- ... and 15995 more (comb.json has them all)

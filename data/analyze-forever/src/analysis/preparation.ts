@@ -1,4 +1,6 @@
-import type { FightData, Report } from '../types';
+import type { Fight, FightData, Report } from '../types';
+import { roomFor } from '../replay/rooms';
+import { bossTypeOf, namesOf, typesOf, type EnemyType } from './enemyTypes';
 import type { GearItem, PlayerPrep, PlayerStats, PullAura } from '../wcl/api';
 import { raidBuffsAtPull, type BuffProof, type EarlierBuff } from './raidBuffs';
 import { guideFor, versionOf, type Guides } from './gameVersion';
@@ -75,7 +77,35 @@ export const ELIXIR_GROUPS: Record<string, string> = {
   nature: 'Nature damage',
   holy: 'Holy damage',
   spirit: 'Spirit',
+  sta: 'Stamina',
 };
+
+/** How much of each stat group an elixir gives: in-game item -> group -> amount. From the Wowhead tooltips for WoW: Forever. */
+export const ELIXIR_STRENGTH: Record<number, Record<string, number>> = {
+  13447: { int: 18, spirit: 18 },
+  2454: { str: 4 }, 250349: { str: 10 }, 9206: { str: 25 }, 12451: { str: 30 },
+  13453: { str: 18, sta: 18 }, 250350: { str: 18, agi: 18 }, 250351: { str: 25, crit: 2 },
+  3390: { agi: 8 }, 8949: { agi: 15 }, 9187: { agi: 25 }, 13452: { agi: 25, crit: 2 }, 250328: { agi: 25, int: 25 },
+  12460: { ap: 40 }, 12820: { ap: 35 }, 246948: { ap: 35 },
+  247754: { sp: 5 }, 250342: { sp: 15 }, 9155: { sp: 20 }, 13454: { sp: 35 },
+  250330: { heal: 10 }, 250331: { heal: 20 }, 250332: { heal: 30 }, 250333: { heal: 40 },
+  3383: { int: 3 }, 250353: { int: 6 }, 250354: { int: 10 }, 9179: { int: 25 }, 250337: { int: 25, crit: 2 },
+  250344: { spirit: 3 }, 250345: { spirit: 6 }, 250346: { spirit: 10 }, 250347: { spirit: 18 },
+  250338: { spirit: 25, crit: 2 }, 250348: { spirit: 25, crit: 2 },
+  2458: { health: 27 }, 3825: { health: 120 }, 250334: { health: 200 }, 250335: { health: 400 }, 250329: { health: 400, armor: 500 },
+  5997: { armor: 50 }, 8951: { armor: 250 }, 13445: { armor: 450 },
+  250339: { mregen: 3 }, 250340: { mregen: 6 }, 20007: { mregen: 12 }, 250341: { mregen: 20 }, 250336: { mregen: 10, hregen: 9 },
+  3388: { hregen: 6 }, 3826: { hregen: 12 }, 20004: { hregen: 20 },
+  9264: { shadow: 40 }, 6373: { fire: 10 }, 21546: { holy: 40 }, 17708: { frost: 15 }, 250343: { nature: 40 },
+};
+
+/** A group's amount in words: "+25 Strength". */
+export const elixirBonus = (group: string, amount: number) => '+' + amount + (group === 'crit' ? '% crit' : group === 'mregen' ? ' mana every 5 sec'
+  : group === 'hregen' ? ' health every 5 sec' : ' ' + ELIXIR_GROUPS[group]!);
+
+/** Amount of a stat group from an elixir, or undefined when it is not known. */
+export const elixirStrength = (item: Item, group: string, itemID = ITEM_BY_NAME[item.name]): number | undefined =>
+  ELIXIR_STRENGTH[itemID ?? -1]?.[group];
 
 export interface Item {
   key: string;
@@ -94,20 +124,20 @@ const I = (key: string, name: string, column: Column, note: string, re?: RegExp,
 
 export const ITEMS: Item[] = [
   // Flasks (2 hours, persist through death)
-  I('titans', 'Flask of the Titans', 'flask', '+400 max health. Tanks and melee.', /^flask of the titans$/i, 'inv_potion_62'),
+  I('titans', 'Flask of the Titans', 'flask', '+1200 max health. For survival: it adds no damage.', /^flask of the titans$/i, 'inv_potion_62'),
   I('supreme', 'Flask of Supreme Power', 'flask', '+150 spell damage. Casters and Retribution.', /^(flask of )?supreme power$/i, 'inv_potion_41'),
   I('wisdom', 'Flask of Distilled Wisdom', 'flask', '+2000 max mana. Healers.', /^(flask of )?distilled wisdom$/i, 'inv_potion_97'),
   I('chromatic', 'Flask of Chromatic Resistance', 'flask', '+25 to all resistances. Tanks, magic-heavy fights.', /^(flask of )?chromatic resistance$/i, 'inv_potion_48'),
   I('petrify', 'Flask of Petrification', 'flask', 'Immune to damage but cannot act. Niche.', /^(flask of )?petrification$/i, 'inv_potion_26'),
   I('nat-acc', 'Flask of Natural Accuracy', 'flask', '+30 Stamina and hit in Hyjal and Barrow Deeps. Casters, hunters.', /natural accuracy/i),
-  I('nat-agg', 'Flask of Natural Aggression', 'flask', '+30 Stamina and 2% crit in Hyjal and Barrow Deeps. Healers, hunters.', /natural aggression/i),
+  I('nat-agg', 'Flask of Natural Aggression', 'flask', '+30 Stamina and 2% crit in Hyjal and Barrow Deeps. Melee, hunters, healers.', /natural aggression/i),
   I('nat-pre', 'Flask of Natural Precision', 'flask', '+30 Stamina and expertise in Hyjal and Barrow Deeps. Melee only.', /natural precision/i),
   I('nat-swi', 'Flask of Natural Swiftness', 'flask', '+30 Stamina and 2% haste in Hyjal and Barrow Deeps. Healers, casters.', /natural swiftness/i),
 
   // Elixirs and juju (one per stat group)
   I('juju-power', 'Juju Power', 'elixir', '+30 Strength. Overwrites Elixir of Greater Strength.', /^juju power$/i, 'inv_misc_monsterscales_11', ['str']),
   I('minor-str', 'Elixir of Strength', 'elixir', 'A weaker Strength elixir.', /^lesser strength$|^elixir of strength$/i, 'inv_potion_58', ['str']),
-  I('brute', 'Elixir of Brute Force', 'elixir', '+18 Strength and Stamina.', /^elixir of brute force$/i, 'inv_potion_40', ['str']),
+  I('brute', 'Elixir of Brute Force', 'elixir', '+18 Strength and Stamina.', /^elixir of brute force$/i, 'inv_potion_40', ['str', 'sta']),
   I('ferocity', 'Elixir of Ferocity', 'elixir', '+18 Strength and Agility.', /^elixir of ferocity$/i, 'inv_potion_161', ['str', 'agi']),
   I('giants', 'Elixir of Greater Strength', 'elixir', '+25 Strength.', /^(greater strength|elixir of giants)$/i, 'inv_potion_61', ['str']),
   I('grizzly', 'Elixir of the Grizzly', 'elixir', 'Strength and 2% crit (only one elixir crit bonus counts).', /grizzly/i, undefined, ['str', 'crit']),
@@ -116,34 +146,35 @@ export const ITEMS: Item[] = [
   I('agility', 'Elixir of Agility', 'elixir', 'A weaker Agility elixir.', undefined, 'inv_potion_93', ['agi']),
   I('cunning', 'Elixir of Cunning', 'elixir', '+25 Agility and Intellect.', /^elixir of cunning$/i, 'inv_potion_166', ['agi', 'int']),
   I('juju-might', 'Juju Might', 'elixir', '+40 attack power.', /^juju might$/i, 'inv_misc_monsterscales_07', ['ap']),
-  I('firewater', 'Winterfall Firewater', 'elixir', '+35 attack power.', /^winterfall firewater$/i, 'inv_potion_92', ['ap']),
-  I('distilled-fw', 'Distilled Firewater', 'elixir', 'Attack power.', /^distilled firewater$/i, undefined, ['ap']),
+  I('firewater', 'Winterfall Firewater', 'elixir', '+35 melee attack power. Distilled Firewater gives the same buff, so the log cannot tell them apart.', /^winterfall firewater$/i, 'inv_potion_92', ['ap']),
+  I('distilled-fw', 'Distilled Firewater', 'elixir', '+35 melee attack power. Logged as Winterfall Firewater.', /^distilled firewater$/i, undefined, ['ap']),
   I('arcane', 'Greater Arcane Elixir', 'elixir', '+35 spell damage.', /arcane elixir$/i, 'inv_potion_25', ['sp']),
   I('cleric', "Greater Cleric's Elixir", 'elixir', 'More healing. The only elixir that raises healing directly.', /cleric's elixir/i, undefined, ['heal']),
-  I('owl', 'Elixir of the Owl', 'elixir', '2% spell crit, plus a stat.', /^elixir of the owl$/i, undefined, ['crit']),
-  I('sages', 'Elixir of Sages', 'elixir', '2% crit, plus a stat.', /^elixir of (the )?sages$/i, undefined, ['crit']),
-  I('whale', 'Elixir of the Whale', 'elixir', '2% crit, plus a stat.', /^elixir of the whale$/i, undefined, ['crit']),
+  I('owl', 'Elixir of the Owl', 'elixir', '+25 Intellect and 2% crit.', /^elixir of the owl$/i, undefined, ['crit', 'int']),
+  I('sages', 'Elixir of Sages', 'elixir', '+25 Spirit and 2% crit.', /^elixir of sages$/i, undefined, ['crit', 'spirit']),
+  I('the-sages', 'Elixir of the Sages', 'elixir', '+18 Intellect and Spirit. Not the same as Elixir of Sages.', /^elixir of the sages$/i, 'inv_potion_29', ['int', 'spirit']),
+  I('whale', 'Elixir of the Whale', 'elixir', '+25 Spirit and 2% crit.', /^elixir of the whale$/i, undefined, ['crit', 'spirit']),
   I('intellect', 'Elixir of Greater Intellect', 'elixir', 'Intellect. Does not stack with Arcane Intellect.', /^(lesser|greater) intellect$|^elixir of ((lesser|greater) )?intellect$/i, undefined, ['int']),
   I('phalanx', 'Elixir of the Phalanx', 'elixir', 'Max health and armor (fills both groups).', /phalanx/i, undefined, ['health', 'armor']),
   I('greater-fort', 'Elixir of Greater Fortitude', 'elixir', 'Raises max health.', /^elixir of greater fortitude$/i, undefined, ['health']),
-  I('fortitude', 'Elixir of Fortitude', 'elixir', '+120 max health.', /^health ii$|^elixir of fortitude$/i, 'inv_potion_44', ['health']),
+  I('fortitude', 'Elixir of Fortitude', 'elixir', 'Raises max health.', /^health ii$|^elixir of fortitude$/i, 'inv_potion_44', ['health']),
   I('defense', 'Elixir of Greater Defense', 'elixir', '+450 armor.', /^greater armor$|^elixir of (superior|greater) defense$/i, 'inv_potion_66', ['armor']),
   I('weak-defense', 'Elixir of Defense', 'elixir', 'A weaker armor elixir.', /^elixir of (minor )?defense$/i, 'inv_potion_65', ['armor']),
   I('weak-health', 'Elixir of Minor Fortitude', 'elixir', '+27 max health.', undefined, 'inv_potion_42', ['health']),
   I('spirit', 'Elixir of Greater Spirit', 'elixir', 'Spirit.', /^elixir of ((minor|lesser|greater) )?spirit$/i, 'inv_potion_116', ['spirit']),
-  I('mageblood', 'Mageblood Elixir', 'elixir', 'Mana every 5 seconds.', /mageblood|^mana regeneration$/i, 'inv_potion_45', ['mregen']),
-  I('trolls', "Troll's Blood Elixir", 'elixir', 'Health every 5 seconds.', /troll's blood/i, undefined, ['hregen']),
+  I('mageblood', 'Greater Mageblood Elixir', 'elixir', 'Mana every 5 seconds.', /mageblood|^mana regeneration$/i, 'inv_potion_45', ['mregen']),
+  I('trolls', "Major Troll's Blood Elixir", 'elixir', 'Health every 5 seconds.', /troll's blood/i, undefined, ['hregen']),
   I('wicked', 'Elixir of Wicked Regeneration', 'elixir', 'Health and mana regen.', /wicked regeneration/i, undefined, ['mregen', 'hregen']),
   I('shadow-power', 'Elixir of Shadow Power', 'elixir', '+40 shadow damage.', /^shadow power$/i, 'inv_potion_46', ['shadow']),
   I('fire-power', 'Elixir of Fire Power', 'elixir', 'Fire damage. Also boosts Dragonbreath Chili.', /^(greater )?fire ?power$/i, 'inv_potion_60', ['fire']),
   I('holy-power', 'Elixir of Holy Power', 'elixir', '+40 holy damage.', /^elixir of holy power$/i, 'inv_potion_62', ['holy']),
   I('frost-power', 'Elixir of Frost Power', 'elixir', '+15 frost damage.', /^frost power$/i, 'inv_potion_03', ['frost']),
   I('nature-power', 'Elixir of Nature Power', 'elixir', 'Nature damage. New in WoW: Forever.', /^elixir of nature power$/i, undefined, ['nature']),
-  I('minor-force', 'Elixir of Minor Force', 'elixir', 'Physical damage.', /minor force|bogling root/i),
+  I('minor-force', 'Elixir of Minor Force', 'elixir', 'Physical damage.', /minor force|bogling/i),
 
   // Food and drink
   I('well-fed', 'Well Fed food', 'food', 'One Well Fed buff at a time. The log does not say which food.', /^well fed$/i),
-  I('chili', 'Dragonbreath Chili', 'food', 'Fire proc that scales with spell power. Stacks with Well Fed. Tanks, Retribution, Enhancement.', /dragonbreath chili/i),
+  I('chili', 'Dragonbreath Chili', 'food', 'Fire proc that scales with spell power. Stacks with Well Fed. For everyone who fights in melee.', /dragonbreath chili/i),
   I('rumsey', 'Rumsey Rum Black Label', 'food', '+15 Stamina. Alcohol: stacks with food and elixirs.', /rumsey rum/i, 'inv_drink_04'),
   I('kreeg', "Kreeg's Stout Beatdown", 'food', 'Spirit. Alcohol: stacks with food and elixirs.', /kreeg's stout/i),
   I('grog', 'Gordok Green Grog', 'food', 'Stamina. Alcohol.', /gordok green grog/i),
@@ -159,6 +190,9 @@ export const ITEMS: Item[] = [
   I('arthas', 'Gift of Arthas', 'extra', 'Enemies that hit you take more damage.', /^gift of arthas$/i, 'inv_potion_28'),
   I('zanza', 'Zanza', 'extra', 'Zandalar potion.', /of zanza$/i),
   I('scroll', 'Scroll', 'extra', 'Scroll buff.', /^(strength|agility|intellect|spirit|stamina|protection)$/i, 'inv_scroll_02'),
+  I('purging', 'Potion of Elemental Purging', 'potion', '+105 spell damage against Elementals for 5 minutes.', /^potion of elemental purging$/i),
+  I('beast-slaying', 'Potion of Beast Slaying', 'potion', '+180 attack power against Beasts for 5 minutes.', /^potion of beast slaying$/i),
+  I('demon-slaying', 'Potion of Demon Slaying', 'potion', '+180 attack power against Demons for 5 minutes.', /^potion of demon ?slaying$/i),
   I('slaying', 'Slaying potion', 'potion', 'Bonus damage against one creature type.', /^potion of .* (slaying|purging)$/i),
   I('prepot', 'Potion', 'potion', 'Potion buff active at the pull.', /potion|^mighty rage$|^restore mana$/i),
 ];
@@ -167,12 +201,14 @@ const ITEM = new Map(ITEMS.map((i) => [i.key, i]));
 /** Buffs whose logged name is too plain to go by, or names another item: spell ID -> item. */
 const ITEM_KEY_BY_SPELL: Record<number, string> = {
   673: 'weak-defense', 11349: 'weak-defense', 2378: 'weak-health', 3160: 'agility', 11328: 'agility', 8212: 'growth', 1310077: 'holy-power',
+  8091: 'scroll', 8094: 'scroll', 8095: 'scroll', 12175: 'scroll', // Scrolls of Protection, logged as "Armor"
   1293743: 'nat-swi', // logged as "Flask of Natural Accuracy"
 };
 
-/** Potion uses whose logged name does not say potion: resistances and protections, Thistle Tea, Oil of Immolation and the like. */
+/** Potion uses whose logged name does not say potion: resistances and protections, Thistle Tea, Oil of Immolation, sleep and shield potions and the like. */
 const POTION_SPELLS = new Set([
   2379, 6613, 7233, 7239, 7242, 7245, 7254, 7396, 9512, 11350, 11364, 17543, 17544, 17546, 17548, 17549,
+  3169, 4941, 6615, 11359, 15822, 17540, 17545, 17550, 24360, 24364, 1251986,
 ]);
 
 /** Item for a buff, or null when it is not a consumable. */
@@ -281,7 +317,7 @@ export function usesFromDamage(times: number[], every: number): number[] {
 export function useKind(name: string, spell?: number): UseKind | null {
   if (spell !== undefined && POTION_SPELLS.has(spell)) return 'potion';
   if (/\btrap\b|\(rank \d+\)$/i.test(name)) return null; // Explosive Trap and other spells
-  if (/healthstone|heal(ing)? potion|discolored healing|healing draught|^restore health$|whipper root/i.test(name)) return 'healing';
+  if (/healthstone|heal(ing)? potion|discolored healing|healing draught|^restore health$|whipper root|night dragon's breath|tea with sugar/i.test(name)) return 'healing';
   if (/^(demonic|dark) rune$/i.test(name)) return 'rune';
   if (/sapper|dynamite|bomb|grenade|explosive|cryoblast|holy water/i.test(name)) return 'explosive';
   if (/^replenish mana$|^mana (ruby|citrine|jade|agate)$/i.test(name)) return 'gem';
@@ -317,8 +353,14 @@ export interface Need {
   items?: string[];
   /** ...or any elixir in this stat group. */
   group?: string;
+  /** Well Fed stats that help. Food with another one counts, with a note. */
+  stats?: string[];
+  /** Asked for on both weapons of someone who wears two. */
+  bothHands?: boolean;
   /** Nice to have; shown fainter when missing. */
   optional?: boolean;
+  /** Why it helps in this fight, when it does not in every fight. */
+  why?: string;
   /** Why it may have been used all the same. */
   unsure?: string;
 }
@@ -328,90 +370,141 @@ const CHILI: Need = {
   unsure: 'No fire from it in this pull. The log shows a chili only when it belches fire, so one that never did looks the same.',
 };
 
-const STONES = ['Dense Sharpening Stone', 'Dense Weightstone', 'Elemental Sharpening Stone'];
+const ELEMENTAL = 'Elemental Sharpening Stone', DENSE = ['Dense Sharpening Stone', 'Dense Weightstone'];
+const WIZARD_OILS = ['Wizard Oil', 'Brilliant Wizard Oil'], MANA_OILS = ['Lesser Mana Oil', 'Brilliant Mana Oil'];
+/** Extra damage against Undead only. */
+const UNDEAD_WEAPON = ['Consecrated Sharpening Stone', 'Blessed Wizard Oil'];
 
-const flask = (items: string[]): Need => ({ column: 'flask', label: 'Flask', items });
-const elixir = (group: string, optional = false): Need => ({ column: 'elixir', label: `${ELIXIR_GROUPS[group]} elixir`, group, optional });
-const food: Need = { column: 'food', label: 'Well Fed food', items: ['well-fed'] };
-const weapon = (items: string[]): Need => ({ column: 'weapon', label: items[0]!, items });
+/** Elixirs the game leaves out of the buffs it lists when a pull starts (checked on the saved pulls). */
+const UNLISTED = new Set(['heal', 'mregen', 'holy']);
+const flask = (...items: string[]): Need => ({ column: 'flask', label: 'Flask', items });
+const elixir = (group: string, optional = false): Need => ({
+  column: 'elixir', label: `${ELIXIR_GROUPS[group]} elixir`, group, optional,
+  ...(UNLISTED.has(group) ? { unsure: 'Not seen in this pull. The game does not list this kind of elixir when a pull starts, so the log shows it only when it is drunk or ends during the pull.' } : {}),
+});
+const food = (...stats: string[]): Need => ({ column: 'food', label: 'Well Fed food', items: ['well-fed'], stats });
+const weapon = (items: string[], bothHands = false): Need => ({ column: 'weapon', label: items[0]!, items, bothHands });
 const potion: Need = { column: 'potion', label: 'Combat potion', optional: true };
+const manaPotion: Need = { ...potion, label: 'Mana or combat potion' };
+// The Firewaters raise melee attack power only.
+const JUJU_MIGHT: Need = { column: 'elixir', label: 'Juju Might', items: ['juju-might'] };
+const RUM: Need = { column: 'food', label: 'Rumsey Rum Black Label', items: ['rumsey', 'grog'], optional: true };
 
-/** What each profile should bring, from Wowhead's consumables guide. */
+/** The elixir for the kind of damage a caster does. For mages it adds little, so it is only nice to have. */
+function schoolElixir(p: PrepIdentity): Need[] {
+  if (p.className === 'Paladin' || (p.className === 'Priest' && p.spec !== 'Shadow')) return [elixir('holy')];
+  if (p.className === 'Warlock' || p.spec === 'Shadow') return [elixir('shadow')];
+  if (p.spec === 'Balance' || p.spec === 'Elemental' || p.spec === 'Enhancement') return [elixir('nature')];
+  if (p.spec === 'Fire' || p.spec === 'Frost') return [elixir(p.spec.toLowerCase(), true)];
+  return [];
+}
+
+/**
+ * What each spec should bring, checked against MythicSim's simulated gains, Method's class guides and Wowhead's
+ * consumables guide. knowledge/items/role-needs.md says what makes one expected or nice to have.
+ * https://mythicsim.com/wow-forever/consumables/
+ */
 const NEEDS: Guides<(p: PrepIdentity) => Need[]> = {
   '1.60.1': {
-    tank: (p) => {
-      const pal = p.className === 'Paladin';
-      return [
-        flask(['titans', 'chromatic', 'petrify', 'nat-pre']),
-        elixir('health'),
-        elixir('armor'),
-        ...(pal ? [] : [elixir('agi')]),
-        food,
-        CHILI,
-        { column: 'food', label: 'Rumsey Rum Black Label', items: ['rumsey', 'grog'], optional: true },
-        weapon(pal ? ['Shadow Oil', 'Frost Oil', ...STONES] : STONES),
-        potion,
-      ];
-    },
-    physical: (p) => {
-      const rogue = p.className === 'Rogue';
-      return [
-        flask(['titans', 'nat-pre']),
-        ...(rogue ? [] : [elixir('str')]),
-        elixir('agi'),
-        elixir('ap'),
-        food,
-        weapon(STONES),
-        potion,
-      ];
-    },
-    hybrid: () => [
-      flask(['supreme', 'titans', 'nat-pre']),
-      elixir('str'),
-      elixir('agi'),
-      elixir('ap'),
-      food,
-      CHILI,
-      weapon(['Shadow Oil', 'Frost Oil', ...STONES]),
+    tank: (p) => p.className === 'Paladin' ? [
+      flask('supreme', 'titans', 'nat-pre', 'chromatic'),
+      elixir('health'), elixir('armor'), elixir('sp'), elixir('holy'), elixir('agi'), elixir('crit'), elixir('str', true), elixir('ap', true),
+      food('Stamina', 'Spell Damage', 'Strength', 'Agility', 'Attack Power'), CHILI, RUM,
+      weapon([...WIZARD_OILS, 'Frost Oil', 'Shadow Oil', ELEMENTAL, ...DENSE]),
+      manaPotion,
+    ] : [
+      flask('titans', 'nat-pre', 'chromatic'),
+      elixir('health'), elixir('armor'), elixir('str'), elixir('agi'), elixir('crit'), elixir('ap', true),
+      food('Stamina', 'Strength', 'Agility', 'Attack Power'), CHILI, RUM,
+      weapon([ELEMENTAL, ...DENSE]),
       potion,
     ],
-    hunter: () => [flask(['nat-acc', 'nat-agg']), elixir('agi'), food, potion],
-    caster: (p) => {
-      const school =
-        p.className === 'Warlock' || p.spec === 'Shadow' ? 'shadow'
-        : p.spec === 'Fire' ? 'fire'
-        : p.spec === 'Frost' ? 'frost'
-        : p.spec === 'Balance' || p.spec === 'Elemental' ? 'nature'
-        : null;
+    physical: (p) => [
+      ...[p.spec === 'Fury' || p.spec === 'Combat' ? flask('nat-pre', 'nat-agg', 'nat-acc', 'nat-swi', 'titans') : flask('nat-agg', 'nat-pre', 'nat-acc', 'nat-swi', 'titans')],
+      elixir('str'), elixir('agi'), elixir('crit'), elixir('ap'),
+      food('Strength', 'Agility', 'Attack Power', 'Crit'), CHILI,
+      p.className === 'Druid' ? weapon([...DENSE, ELEMENTAL]) : weapon([ELEMENTAL, ...DENSE], p.className === 'Rogue' || p.spec === 'Fury'),
+      potion,
+    ],
+    hybrid: (p) => [
+      flask('supreme', 'nat-pre', 'nat-agg'),
+      elixir('str'), elixir('agi'), elixir('crit'), elixir('ap'), elixir('sp'), ...schoolElixir(p), elixir('mregen', true),
+      food('Spell Damage', 'Strength', 'Agility', 'Attack Power', 'Intellect', 'Crit'), CHILI,
+      weapon([ELEMENTAL, ...WIZARD_OILS, 'Shadow Oil', 'Frost Oil', ...(p.className === 'Shaman' ? DENSE : [])]),
+      manaPotion,
+    ],
+    // The chili and a stone need melee hits, which only Survival goes in for.
+    hunter: (p) => {
+      const melee = p.spec === 'Survival';
       return [
-        flask(['supreme', 'nat-acc', 'nat-swi']),
-        elixir('sp'),
-        ...(school ? [elixir(school)] : []),
-        elixir('crit', true),
-        food,
-        weapon(['Brilliant Wizard Oil', 'Wizard Oil', 'Blessed Wizard Oil']),
-        potion,
+        melee ? flask('wisdom', 'nat-pre', 'nat-agg', 'nat-acc') : flask('nat-agg', 'wisdom', 'nat-acc', 'nat-pre'),
+        elixir('agi'), elixir('crit'), JUJU_MIGHT, ...(melee ? [elixir('str', true), elixir('mregen', true)] : []),
+        food('Agility', 'Attack Power', 'Intellect', 'Crit'),
+        ...(melee ? [CHILI, weapon([ELEMENTAL, ...DENSE])] : []),
+        manaPotion,
       ];
     },
-    healer: () => [
-      flask(['wisdom', 'nat-agg', 'nat-swi']),
-      elixir('heal'),
-      elixir('mregen'),
-      food,
-      { column: 'food', label: "Kreeg's Stout Beatdown", items: ['kreeg'], optional: true },
-      weapon(['Brilliant Mana Oil', 'Lesser Mana Oil']),
-      potion,
+    caster: (p) => [
+      flask('supreme', 'nat-acc', 'nat-swi', 'nat-agg'),
+      elixir('sp'), ...schoolElixir(p), elixir('crit'), ...(p.spec === 'Shadow' || p.spec === 'Elemental' ? [] : [elixir('mregen', true)]),
+      food('Spell Damage', 'Intellect', 'Crit'),
+      weapon(WIZARD_OILS),
+      manaPotion,
+    ],
+    healer: (p) => [
+      flask('wisdom', 'nat-agg', 'nat-swi', 'nat-acc'),
+      elixir('heal'), elixir('mregen'), elixir('crit', true),
+      food('Healing Power', 'Spirit', 'Intellect'),
+      ...(p.className === 'Paladin' ? [] : [{ column: 'food', label: "Kreeg's Stout Beatdown", items: ['kreeg'], optional: true } as Need]),
+      weapon([...MANA_OILS, ...(p.className === 'Priest' ? [] : WIZARD_OILS)]),
+      manaPotion,
     ],
   },
 };
 
-export function preparationNeedsFor(player: PrepIdentity, version: string, profile = profileOf(player)) {
-  const guide = guideFor(NEEDS, profile, version);
-  return guide && { version: guide.version, guide: guide.guide(player) };
+/** The potions that work against one type of enemy, by the power they raise. */
+const TYPE_POTIONS: { item: string; type: EnemyType; power: 'spell' | 'attack' }[] = [
+  { item: 'purging', type: 'Elemental', power: 'spell' },
+  { item: 'beast-slaying', type: 'Beast', power: 'attack' },
+  { item: 'demon-slaying', type: 'Demon', power: 'attack' },
+];
+
+/** Whose damage grows with spell damage or attack power. Hybrids and tanking paladins use both; healers are left out, as the potions add no healing. */
+const usesPower = (p: PrepIdentity, profile: Profile, power: 'spell' | 'attack') => profile === 'hybrid' || (profile === 'tank' && p.className === 'Paladin')
+  || (power === 'spell' ? profile === 'caster' : profile === 'physical' || profile === 'hunter' || profile === 'tank');
+
+/** The potions against an enemy type that suit a player, whatever the fight. */
+export const typePotionsFor = (player: PrepIdentity, profile = profileOf(player)) => TYPE_POTIONS.filter(({ power }) => usesPower(player, profile, power))
+  .map(({ item, type }) => ({ name: ITEM.get(item)!.name, type }));
+
+/** Those that help in this fight. Optional when only some of the enemies beside the boss are of the type. */
+function typeNeeds(player: PrepIdentity, profile: Profile, fight: Pick<Fight, 'encounterID' | 'name'>): Need[] {
+  const room = roomFor(fight);
+  if (!room) return [];
+  return TYPE_POTIONS.filter(({ type, power }) => typesOf(room.key).includes(type) && usesPower(player, profile, power)).map(({ item, type }) => ({
+    column: 'potion', label: ITEM.get(item)!.name, items: [item], optional: bossTypeOf(room.key) !== type,
+    why: `${type} in this fight: ${namesOf(room.key, type).join(', ')}.`,
+  }));
 }
 
+/** What a player should bring. With a fight, also the potions against its enemies. */
+export function preparationNeedsFor(player: PrepIdentity, version: string, profile = profileOf(player), fight?: Pick<Fight, 'encounterID' | 'name'>) {
+  const guide = guideFor(NEEDS, profile, version);
+  if (!guide) return guide;
+  const room = fight && roomFor(fight);
+  // The Natural flasks' second stat works in Mount Hyjal, Hyjal Summit and the Barrow Deeps only.
+  const own = guide.guide(player).map((need) => room?.key === 'onyxia' && profile === 'physical' && need.column === 'flask'
+    ? { ...need, optional: true, why: 'Only for survival: no flask raises melee damage in this raid.' }
+    : room && need.column === 'weapon' && typesOf(room.key).includes('Undead') ? { ...need, items: [...need.items!, ...UNDEAD_WEAPON] } : need);
+  return { version: guide.version, guide: [...own, ...(fight ? typeNeeds(player, profile, fight) : [])] };
+}
+
+/** Names of the elixirs giving a stat, strongest first. */
+export const elixirsOf = (group: string) => ITEMS.filter((item) => item.groups?.includes(group))
+  .sort((a, b) => (elixirStrength(b, group) ?? 0) - (elixirStrength(a, group) ?? 0)).map((item) => item.name);
+
 export function needAlternatives(need: Need): string[] {
-  if (need.group) return ITEMS.filter((item) => item.groups?.includes(need.group!)).map((item) => item.name);
+  if (need.group) return elixirsOf(need.group);
   return need.items?.map((key) => ITEM.get(key)?.name ?? key) ?? [];
 }
 
@@ -434,7 +527,7 @@ export interface Owned {
   fate: Fate;
   /** Not one of the items recommended for this player's role. */
   offRole?: boolean;
-  /** Same elixir group already filled by a stronger buff. */
+  /** Every stat it gives also came from an elixir at least as strong. */
   wasted?: boolean;
   weapon?: WeaponBuff;
   uses?: Use[];
@@ -448,7 +541,6 @@ export interface Owned {
   seen?: number[];
 }
 
-/** Uptime at or above this rounds to 100% and shows as a full fight. */
 /** A Well Fed buff named by its food where the tier is known, with the bonus and the foods in its note. */
 function wellFed(item: Item, spell: number, bonus: number | undefined): Partial<Owned> {
   const w = item.key === 'well-fed' ? WELL_FED[spell] : undefined;
@@ -459,6 +551,7 @@ function wellFed(item: Item, spell: number, bonus: number | undefined): Partial<
   return { item: { ...item, note: foodNote(w, tier) }, label: foodName(w, tier), itemID: one?.id, icon: (tier ?? w.tiers[w.tiers.length - 1]!).foods[0]!.icon };
 }
 
+/** Uptime at or above this rounds to 100% and shows as a full fight. */
 export const FULL_UPTIME = 0.995;
 
 export interface ColumnCell {
@@ -532,6 +625,41 @@ export interface Preparation {
 
 /** The item's own icon; spells cast by items often carry only the game's "temp" placeholder. */
 export const spellIcon = (spell: number, logged?: string) => ITEM_ICON[ITEM_BY_SPELL[spell] ?? -1] ?? (logged && !/^temp\b/.test(logged) ? logged : undefined);
+
+/** Share (0-1) of the time `a` was up that `b` was up too. Without a timeline, a buff counts as up all along. */
+function sharedTime(a: Owned, b: Owned): number {
+  const mine = a.spans ?? [[0, 1]];
+  const theirs = b.spans ?? [[0, 1]];
+  let total = 0;
+  let both = 0;
+  for (const [from, to] of mine) {
+    total += to - from;
+    for (const [start, end] of theirs) both += Math.max(0, Math.min(to, end) - Math.max(from, start));
+  }
+  return total > 0 ? both / total : 0;
+}
+
+/** The share of an elixir's time a stronger one has to be up as well to make it useless. */
+export const WASTED_SHARE = 0.9;
+
+/**
+ * Marks elixirs that did nothing: for every stat they give, one at least as strong was up nearly all the same time.
+ * Between equals the one that gives more stats is kept, then the first. Unknown strengths never count against anyone.
+ */
+export function markWasted(owned: Owned[]) {
+  const groupsOf = (o: Owned) => o.item.groups ?? [];
+  const covers = (b: Owned, a: Owned, group: string) => {
+    const mine = elixirStrength(a.item, group, a.itemID);
+    const theirs = elixirStrength(b.item, group, b.itemID);
+    return mine !== undefined && theirs !== undefined && theirs >= mine && sharedTime(a, b) >= WASTED_SHARE;
+  };
+  // Judged from the most replaceable on, so two equals cannot rule each other out.
+  const order = [...owned].reverse().sort((a, b) => groupsOf(a).length - groupsOf(b).length);
+  for (const o of order) {
+    const others = owned.filter((b) => b !== o && !b.wasted);
+    if (groupsOf(o).length && groupsOf(o).every((g) => others.some((b) => covers(b, o, g)))) o.wasted = true;
+  }
+}
 
 const DEATH_WINDOW = 20000;
 
@@ -631,7 +759,7 @@ export function buildPreparation(report: Report, data: FightData, players: Playe
 
   const rows: PrepRow[] = players.map((p) => {
     const profile = profileOf(p);
-    const role = preparationNeedsFor(p, version, profile);
+    const role = preparationNeedsFor(p, version, profile, data.fight);
     const needs = role?.guide ?? [];
     const cells = Object.fromEntries(COLUMNS.map((c) => [c.key, { owned: [], missing: [] } as ColumnCell])) as Record<Column, ColumnCell>;
 
@@ -716,29 +844,35 @@ export function buildPreparation(report: Report, data: FightData, players: Playe
       });
     }
 
-    // Elixirs: the second of a stat group adds only its other stats.
-    const seen = new Set<string>();
-    for (const o of cells.elixir.owned) {
-      const groups = o.item.groups ?? [];
-      if (groups.length && groups.every((g) => seen.has(g))) o.wasted = true;
-      groups.forEach((g) => seen.add(g));
-    }
+    markWasted(cells.elixir.owned);
 
     // Placeholders for what this role should have used.
     const ownedKeys = new Set(Object.values(cells).flatMap((c) => c.owned.map((o) => o.item.key)));
-    const weaponNames = new Set(cells.weapon.owned.map((o) => o.label));
     for (const n of needs) {
       let ok: boolean;
       if (n.group) ok = cells.elixir.owned.some((o) => o.item.groups?.includes(n.group!));
-      else if (n.column === 'weapon') ok = cells.weapon.owned.length > 0;
+      else if (n.column === 'weapon') ok = cells.weapon.owned.some((o) => n.items!.includes(o.label));
       else if (n.column === 'flask') ok = cells.flask.owned.length > 0;
-      else if (n.column === 'potion') ok = cells.potion.owned.length > 0;
-      else ok = (n.items ?? []).some((k) => ownedKeys.has(k)) || weaponNames.has(n.items?.[0] ?? '');
+      // One drunk in the pull is there by the item's name, one from before it by the buff.
+      else if (n.column === 'potion' && n.items) ok = cells.potion.owned.some((o) => o.label === n.label);
+      // A healthstone, rune, gem or bomb is no potion.
+      else if (n.column === 'potion') ok = cells.potion.owned.some((o) => !o.uses || o.uses.some((u) => u.kind === 'potion'));
+      else ok = (n.items ?? []).some((k) => ownedKeys.has(k));
       if (!ok) cells[n.column].missing.push(n);
+      else if (n.bothHands) {
+        const bare = p.gear.find((g) => (g.slot === 15 || g.slot === 16) && g.id && !/shield/i.test(g.icon ?? '') && !n.items!.includes(weaponBuff(g)?.name ?? ''));
+        if (bare) cells.weapon.missing.push({ ...n, why: `Only on one of the two weapons: the ${bare.slot === 15 ? 'main' : 'off'} hand had none that fits.` });
+      }
     }
-    // A flask outside the role's list is still a flask, but worth a note.
-    const flaskNeed = needs.find((n) => n.column === 'flask');
-    for (const o of cells.flask.owned) if (flaskNeed?.items && !flaskNeed.items.includes(o.item.key)) o.offRole = true;
+    // A flask or food outside the role's list still counts, but is worth a note. So is an oil or stone that does not.
+    const need = (column: Column) => needs.find((n) => n.column === column && !n.optional) ?? needs.find((n) => n.column === column);
+    const flasks = need('flask')?.items, stats = need('food')?.stats, weapons = need('weapon')?.items;
+    for (const o of cells.flask.owned) if (flasks && !flasks.includes(o.item.key)) o.offRole = true;
+    for (const o of cells.weapon.owned) if (weapons && !weapons.includes(o.label)) o.offRole = true;
+    for (const o of cells.food.owned) {
+      const fed = o.item.key === 'well-fed' ? WELL_FED[o.aura?.ability ?? 0] : undefined;
+      if (stats && fed && !stats.includes(fed.stat)) o.offRole = true;
+    }
 
     const raid: PrepRow['raid'] = {};
     const raidProof: PrepRow['raidProof'] = {};

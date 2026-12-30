@@ -16,11 +16,11 @@ A patch that is missing from the list is not noticed: its logs count as the newe
 |---|---|---|---|
 | Rotations | SixtySim | `src/analysis/rotationReference.ts` | class and spec |
 | Stat priorities and hit targets | Timesaver | `src/analysis/statPriorities.ts` | class and spec |
-| Consumables a role should bring | Wowhead | `NEEDS` in `src/analysis/preparation.ts` | role |
-| Who a boss ability should hit | Method, Warcraft Tavern | `src/analysis/mechanicRules.ts` | boss |
+| Consumables a role should bring | MythicSim, Method, Wowhead | `NEEDS` in `src/analysis/preparation.ts` | role and spec |
+| Who a boss ability should hit | Method, Warcraft Tavern | `knowledge/bosses/` | boss |
 | Abilities ticked at first in Overview | | `src/analysis/overview.ts` | encounter |
 
-Not versioned: hover card text, which Wowhead only has for the current game; links to a guide's page, which shows its
+Not versioned: enemy types and the potions against them; hover card text, which Wowhead only has for the current game; links to a guide's page, which shows its
 newest text; expected raid buffs, item and enchant names; and boss rooms and models.
 
 ## When a patch comes out

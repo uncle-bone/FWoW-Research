@@ -198,9 +198,5 @@
  "last_changed_utc": "2026-12-22T19:57:01Z",
  "source": "https://github.com/grizmin/forever-net-worth",
  "total_bytes": 1069478,
- "upstream_commit": {
-  "date": "2026-12-20T17:17:45Z",
-  "message": "Spec chart opens on the damage meter with others' buffs in the giver's colour; Net worth button",
-  "sha": "0f991eb1054b662a3bd130baf9ad34cef34ec1e66f8d374c2897d060a1b83deb"
- }
+ "upstream_commit": {}
 }

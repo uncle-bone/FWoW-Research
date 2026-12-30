@@ -21,7 +21,8 @@ World of Warcraft names, art, models and icons belong to Blizzard Entertainment,
   Textures sit inside the files as data URLs. Tracker Stillwind's wind has a baked loop animation
   (`f`, `fn`, `fd` frames). Sylvestris Dusksong's files are under `hippogryph`.
 - `3d/<boss>/*.json` (other files): boss and add models. `3d/map/`: textures used by `context.json`.
-- `img/`: boss portraits, role icons and ability pictures.
+- `img/`: boss portraits, role icons and ability pictures. `img/scenes/`: the pictures behind the guide's front
+  page, one for each boss and two raid maps, made smaller.
 - `manifest.json`: boss list, map pins (world east, north, up in yards) and ability name to picture.
 
 Each room is centred on its map pin. Warcraft Logs positions are world east and north in hundredths

@@ -1,11 +1,10 @@
 import { useEffect, useRef } from 'react';
 
-/** What moves over the page. `name` completes "Stop the …" on the button. */
-export type OverlayLook = { name: string } & (
+/** What moves over the page. */
+export type OverlayLook =
   | { kind: 'drift'; shapes: string[]; colors: string[]; count: number; size: [number, number]; /** Pixels a second, for the farthest and the nearest. */ across?: [number, number]; down: [number, number]; spin?: boolean }
   | { kind: 'snow' }
-  | { kind: 'fireworks'; colors: string[] }
-);
+  | { kind: 'fireworks'; colors: string[] };
 
 const SNOWFLAKE = 'M0 0V-10M-3 -8.500L0 -5.700L3 -8.5';
 
@@ -39,7 +38,7 @@ const mix = ([from, to]: [number, number], share: number) => from + (to - from) 
 
 function drift(look: Extract<OverlayLook, { kind: 'drift' | 'snow' }>, calm: boolean): Paint {
   const snow = look.kind === 'snow';
-  const { shapes, colors, count, size, across = [0, 0], down, spin }: Omit<Extract<OverlayLook, { kind: 'drift' }>, 'kind' | 'name'> = snow
+  const { shapes, colors, count, size, across = [0, 0], down, spin }: Omit<Extract<OverlayLook, { kind: 'drift' }>, 'kind'> = snow
     ? { shapes: [SNOWFLAKE], colors: ['#eef5ff'], count: 170, size: [7, 16], down: [22, 80] } : look;
   const images = shapes.flatMap((shape) => colors.map((color) => sprite(shape, color)));
   const bits = Array.from({ length: Math.round(count * (1 + 2 * MARGIN) * (calm ? 0.4 : 1)) }, (_, i) => {

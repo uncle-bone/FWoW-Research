@@ -23,6 +23,8 @@ local ns = T.Whole(function(e)
     e.ClearCursor = function() cursor = nil end
     e.GetCursorInfo = function() return nil end
     e.CursorHasItem = function() return cursor ~= nil end
+    e.SpellCanTargetItem = function() return false end
+    e.SpellCanTargetItemID = function() return false end
     e.C_PaperDollInfo = { CursorCanGoInSlot = function() return true end }
     e.C_Container = {
         GetContainerNumSlots = function() return 20 end,

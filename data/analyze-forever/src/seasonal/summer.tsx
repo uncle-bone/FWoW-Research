@@ -1,8 +1,10 @@
+import { Baker, FlowerCrown } from './icons';
 import { At, Burst, Flower, Garland, Glow, Ground, Mark, PETAL, Shade, type Look } from './parts';
 
 const CROWN: [number, number, string][] = [[-32, -84, '#fff'], [-17, -78, '#f58ab0'], [0, -76, '#f5d547'], [17, -78, '#6fa8e8'], [32, -84, '#fff']];
 
 export const midsummer: Look = {
+  name: 'Midsummer', Icon: FlowerCrown,
   Mark: () => (
     <>
       <Mark light="#8cc65e" dark="#8cc65e">
@@ -27,10 +29,11 @@ export const midsummer: Look = {
   ),
   Front: () => <>{[[60, 204, '#fff'], [118, 202, '#6fa8e8'], [138, 207, '#fff'], [284, 206, '#f58ab0'], [310, 200, '#fff'], [340, 204, '#6fa8e8'], [368, 205, '#f5d547']].map(([x = 0, y = 0, color = '']) => <Flower key={x} x={+x} y={+y} color={String(color)} heart={color === '#f5d547' ? '#b9722d' : undefined} />)}</>,
   Garland: () => <Garland rope="#4d8f45" items={['#fff', '#f58ab0', '#f5d547', '#6fa8e8', '#fff', '#f58ab0'].map((color) => <><path d="M-12 -2 Q-6 8 0 1 Q6 8 12 -2" fill="#4d8f45" /><Flower x={0} y={7} s={0.95} color={color} heart={color === '#f5d547' ? '#b9722d' : undefined} /></>)} />,
-  overlay: { name: 'petals', kind: 'drift', shapes: [PETAL], colors: ['#ffffff', '#f7a8c4', '#f8e08a', '#a9cbf5'], count: 46, size: [8, 16], across: [8, 26], down: [14, 40], spin: true },
+  overlay: { kind: 'drift', shapes: [PETAL], colors: ['#ffffff', '#f7a8c4', '#f8e08a', '#a9cbf5'], count: 46, size: [8, 16], across: [8, 26], down: [14, 40], spin: true },
 };
 
 export const august20: Look = {
+  name: 'August 20', Icon: Baker,
   Mark: () => (
     <>
       <Mark light="#fff" dark="#fff">
@@ -60,5 +63,5 @@ export const august20: Look = {
     </At>
   ),
   Garland: () => <Garland rope="#a9b2c5" items={['#dd3454', '#ffffff', '#268a56', '#dd3454', '#ffffff', '#268a56'].map((color) => <path d="M-10 -2 H10 L0 16Z" fill={color} />)} />,
-  overlay: { name: 'fireworks', kind: 'fireworks', colors: ['#f0506e', '#ffffff', '#4cc38a', '#ffd97a'] },
+  overlay: { kind: 'fireworks', colors: ['#f0506e', '#ffffff', '#4cc38a', '#ffd97a'] },
 };

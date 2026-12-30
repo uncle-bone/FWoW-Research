@@ -1,8 +1,12 @@
 import { useId, type ReactNode } from 'react';
 import type { OverlayLook } from './Overlay';
 
-/** One occasion's look. The mark and the title graphic are required (NFR-UX-12); the rest is for occasions it fits. */
+/** One occasion's look. The button, the mark and the title graphic are required (NFR-UX-12); the rest is for occasions it fits. */
 export interface Look {
+  /** For the button: "Christmas" gives "Christmas look is on. Turn it off". */
+  name: string;
+  /** The picture on the button that turns the whole look off and on, 64 by 64 (`icons.tsx`). */
+  Icon: () => ReactNode;
   /** The site's ◭ dressed for the day: light left half, dark right half, around x = 0, standing on y = 0, about 110 high. */
   Mark: () => ReactNode;
   /** What stands around the mark in the title graphic, behind and in front of it. The canvas is 420 by 216, the ground at about y = 188. */
@@ -11,8 +15,6 @@ export interface Look {
   /** Hangs under the top bar in place of the plain colour strip. */
   Garland?: () => ReactNode;
   overlay?: OverlayLook;
-  /** A picture for the overlay's button instead of words. It gets a cross over it while the button stops the overlay. */
-  overlayButton?: { Icon: () => ReactNode; start: string; stop: string };
 }
 
 const WHOLE = 'M0 -110 L62 0 H-62 Z';
@@ -142,6 +144,19 @@ export const flags = (colors: string[]) => colors.map((color) => <path key={colo
 
 export function LogoArt({ look }: { look: Look }) {
   return <svg className="season-logo" viewBox="-70 -146 140 152" aria-hidden="true"><look.Mark /></svg>;
+}
+
+/** Turns the whole look off and on. Its picture is crossed out while a click would turn the look off. */
+export function SeasonButton({ look, on, onClick }: { look: Look; on: boolean; onClick: () => void }) {
+  const label = on ? `${look.name} look is on. Turn it off` : `${look.name} look is off. Turn it on`;
+  return (
+    <button className="ghost season-button" onClick={onClick} aria-label={label} title={label}>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <look.Icon />
+        {on && <path className="season-cross" d="M10 10 L54 54 M54 10 L10 54" />}
+      </svg>
+    </button>
+  );
 }
 
 export function SceneArt({ look }: { look: Look }) {

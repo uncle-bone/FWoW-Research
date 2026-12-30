@@ -11,10 +11,18 @@ import { DAMAGE_ONLY, isConjured, itemForAura, spellIcon, USE_ITEM, USE_LABEL, u
 
 const MINUTE = 60_000;
 /** Longest a buff can last after it went up, when the log never says it ran out. */
-const LASTS: Partial<Record<Item['column'], number>> = { flask: 120 * MINUTE, food: 15 * MINUTE };
-const BUFF_LASTS = 60 * MINUTE;
-/** Weapon oils and stones last 30 minutes; seen again later, they were put on again. */
-const WEAPON_LASTS = 30 * MINUTE;
+export const LASTS: Partial<Record<Item['column'], number>> = { flask: 120 * MINUTE, food: 15 * MINUTE };
+export const BUFF_LASTS = 60 * MINUTE;
+/** Items whose tooltip says otherwise, by catalog entry or name. */
+export const LASTS_ITEM: Record<string, number> = {
+  zanza: 120 * MINUTE, 'juju-might': 10 * MINUTE, 'juju-power': 30 * MINUTE, firewater: 30 * MINUTE, scroll: 30 * MINUTE, growth: 2 * MINUTE,
+  'Consecrated Sharpening Stone': 60 * MINUTE, 'Blessed Wizard Oil': 60 * MINUTE,
+};
+const lastsFor = (item: Item) => LASTS_ITEM[item.key] ?? LASTS[item.column] ?? BUFF_LASTS;
+/** Items that cast the same spell, so the log cannot tell which it was: the cheapest prices it. */
+const SAME_SPELL: Record<number, number[]> = { 17038: [12820, 246948] }; // Winterfall and Distilled Firewater
+/** Weapon oils and stones seen again after this long were put on again. */
+export const WEAPON_LASTS = 30 * MINUTE;
 /** A potion used this long before a pull is for that pull (the pre-pot). */
 const PREPOT = 30_000;
 /** No potion's buff lasts longer: signs of one within this time are the same potion. */
@@ -42,7 +50,7 @@ export interface Spent {
   name: string;
   itemID?: number;
   icon?: string;
-  /** Items that could have given it (Well Fed): the cheapest prices it. */
+  /** Items that could have given it (Well Fed, Firewater): the cheapest prices it. */
   foods?: number[];
   /** Well Fed whose tier the log does not show: no price. */
   tierUnknown?: boolean;
@@ -82,11 +90,11 @@ function relistedBuffs(report: Report, marks: Map<string, Mark[]>) {
   const again = new Map<string, { flask: boolean; marks: Mark[] }>();
   for (const [k, list] of marks) {
     const [who, spell] = k.split(':').map(Number) as [number, number];
-    const column = report.abilities[spell] && itemForAura(report.abilities[spell]!.name, spell)?.column;
+    const item = report.abilities[spell] && itemForAura(report.abilities[spell]!.name, spell), column = item?.column;
     if (!column || !BUFF_COLUMNS.has(column)) continue;
     let up = -Infinity;
     for (const m of list.sort((a, b) => a.t - b.t)) {
-      if (m.kind === 'on' && !m.refresh && m.t > up && m.t - up <= (LASTS[column] ?? BUFF_LASTS)) {
+      if (m.kind === 'on' && !m.refresh && m.t > up && m.t - up <= lastsFor(item!)) {
         const at = again.get(`${who}:${m.t}`) ?? { flask: false, marks: [] };
         at.flask ||= column === 'flask';
         at.marks.push(m);
@@ -147,7 +155,7 @@ export function itemsSpent(report: Report, snapshots: Snapshot[], events: Consum
       unloggedPotions(who, spell, ab, list);
       continue;
     }
-    const lasts = LASTS[item.column] ?? BUFF_LASTS;
+    const lasts = lastsFor(item);
     // The buff often carries the item's own name ("Rumsey Rum Light"); the catalog entry can cover several items.
     const name = item.key === 'well-fed' ? 'Well Fed food' : /elixir|flask|rum\b|stout|grog|juju|firewater/i.test(ab.name) ? ab.name.replace(/ \(Rank \d+\)$/, '') : item.name;
     list.sort((a, b) => a.t - b.t);
@@ -176,7 +184,7 @@ export function itemsSpent(report: Report, snapshots: Snapshot[], events: Consum
         out.push(tier
           ? { kind: 'food', player: who, fight: pull.id, kept, key: label, name: label, itemID: one?.id, icon, foods: tier.foods.map((x) => x.id) }
           : { kind: 'food', player: who, fight: pull.id, kept, key: label, name: label, icon, tierUnknown: true });
-      } else out.push({ ...spent(item.column, who, pull.id, spell, name, ab.icon), kept });
+      } else out.push({ ...spent(item.column, who, pull.id, spell, name, ab.icon), kept, ...(SAME_SPELL[spell] ? { foods: SAME_SPELL[spell] } : {}) });
       open = null;
     };
     for (const m of list) {
@@ -237,13 +245,13 @@ export function itemsSpent(report: Report, snapshots: Snapshot[], events: Consum
       if (!g.temporaryEnchant) continue;
       const k = `${s.sourceID}:${g.slot}`;
       const last = weapons.get(k);
-      if (last && last.enchant === g.temporaryEnchant && s.timestamp - last.at < WEAPON_LASTS) {
+      const w = weaponBuff(g);
+      if (last && last.enchant === g.temporaryEnchant && s.timestamp - last.at < (LASTS_ITEM[w?.name ?? ''] ?? WEAPON_LASTS)) {
         if (last.spent && last.spent.fight !== s.fight) last.spent.kept!.push(s.fight);
         continue;
       }
       const on: { enchant: number; at: number; spent?: Spent } = { enchant: g.temporaryEnchant, at: s.timestamp };
       weapons.set(k, on);
-      const w = weaponBuff(g);
       if (!w || w.name.startsWith('Enchant ')) continue;
       const itemID = ITEM_BY_NAME[w.name];
       on.spent = { kind: 'weapon', player: s.sourceID, fight: s.fight, kept: [], key: itemID ? String(itemID) : w.name, name: w.name, itemID, icon: (itemID && ITEM_ICON[itemID]) || w.icon };

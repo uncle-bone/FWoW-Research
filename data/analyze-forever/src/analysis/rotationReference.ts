@@ -181,8 +181,8 @@ const V1_60_1: Record<string, RotationReference> = {
     caveat: 'It swaps between Seal of Fury and Seal of Righteousness, so a Seal of Command build will differ on seals.',
     abilities: [
       { name: 'Judgement', spell: 20271, perMinute: 7.7, damage: 13.5, hits: ['Judgement of Command', 'Judgement of Righteousness', 'Judgement of Fury'], use: 'On cooldown, with Seal of Righteousness up' },
-      { name: 'Seal of Righteousness', spell: 20293, perMinute: 7.7, damage: 26.8, use: 'Just before Judgement, and once Fury has stored a copy' },
-      { name: 'Seal of Fury', spell: 0, perMinute: 7.5, damage: 6.3, use: 'Once Righteousness has stored three copies' },
+      { name: 'Seal of Righteousness', spell: 20293, perMinute: 7.7, damage: 26.8, use: 'Just before Judgement, and once Seal of Fury has stored a copy' },
+      { name: 'Seal of Fury', spell: 20423, perMinute: 7.5, damage: 6.3, use: 'Once Seal of Righteousness has stored three copies' },
       { name: 'Consecration', spell: 20924, perMinute: 7.3, damage: 10.1, use: 'On cooldown' },
       { name: 'Holy Strike', spell: 10333, perMinute: 5.9, damage: 8.8, use: 'On cooldown' },
       { name: 'Hammer of Wrath', spell: 24239, perMinute: 2.0, damage: 4.7, use: 'Whenever ready below 20% health' },

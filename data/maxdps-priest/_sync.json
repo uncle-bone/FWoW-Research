@@ -118,9 +118,5 @@
  "last_changed_utc": "2026-12-27T03:44:28Z",
  "source": "https://github.com/kaminaris/MaxDps-Priest",
  "total_bytes": 151738,
- "upstream_commit": {
-  "date": "2026-11-05T20:14:57Z",
-  "message": "Update All Forever",
-  "sha": "f2b5d40414407c8e98564c9c83662a329e4cbfe6"
- }
+ "upstream_commit": {}
 }

@@ -13,6 +13,13 @@ test('every occasion has a strip and a line in the docs', () => {
   assert.deepEqual([...docs.matchAll(/^\| `([a-z0-9-]+)`/gm)].map((m) => m[1]).sort(), [...SEASON_IDS].sort());
 });
 
+test('every look has a picture of its own for the button', () => {
+  const art = ['autumn', 'christmas', 'spring', 'summer', 'winter'].map((file) => readFileSync(new URL(`../src/seasonal/${file}.tsx`, import.meta.url), 'utf8')).join('');
+  const icons = [...art.matchAll(/\bIcon: (\w+)/g)].map((m) => m[1]);
+  assert.equal(icons.length, SEASON_IDS.length);
+  assert.equal(new Set(icons).size, icons.length);
+});
+
 test('a day starts and ends at midnight in Budapest, wherever the visitor is', () => {
   const on = (time) => seasonOn(new Date(time));
   assert.equal(on('2026-08-19T21:59:59Z'), undefined);

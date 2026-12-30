@@ -511,7 +511,7 @@ local function buildTargetFrame(stage, parent, sample)
     health:SetPoint("BOTTOMRIGHT", container, "LEFT", 147, -9)
     local bar = newUnitBar(health, 126, 20, "Target-PortraitOn-Bar-Health", 0, 1, 0)
     bar:SetPoint("TOPLEFT", health, "TOPLEFT", 0, 3)
-    maskUnitBar(bar, health, "Target-PortraitOn-Bar-Health-Mask", health, -1, 9)
+    health.HealthBarMask = maskUnitBar(bar, health, "Target-PortraitOn-Bar-Health-Mask", health, -1, 9)
     health.HealthBar, main.HealthBarsContainer = bar, health
     frame.healthbar, bar.unitFrame, bar.unit = bar, frame, frame.unit
     unitTexts(frame, bar, health,{ "HealthBarText", "LeftText", "RightText" },

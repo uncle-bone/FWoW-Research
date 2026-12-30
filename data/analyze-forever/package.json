@@ -1,7 +1,7 @@
 {
   "name": "analyze-forever",
   "private": true,
-  "version": "0.9.0",
+  "version": "0.12.0",
   "type": "module",
   "engines": {
     "node": "24.x"
@@ -12,12 +12,13 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "check:worker": "tsc -p worker",
-    "test": "node --test --disable-warning=ExperimentalWarning test/game-version.test.mjs test/raid-buffs.test.mjs test/pull-list.test.mjs test/rotation.test.mjs test/saved-logs.test.mjs test/reference.test.mjs test/seasonal.test.mjs test/raid-markers.test.mjs test/prices.test.mjs test/worker.test.mjs test/bot.test.mjs",
+    "test": "node --test --disable-warning=ExperimentalWarning test/game-version.test.mjs test/raid-buffs.test.mjs test/pull-list.test.mjs test/rotation.test.mjs test/saved-logs.test.mjs test/reference.test.mjs test/elixirs.test.mjs test/reference-sync.test.mjs test/code-map.test.mjs test/seasonal.test.mjs test/raid-markers.test.mjs test/prices.test.mjs test/week.test.mjs test/ask.test.mjs test/worker.test.mjs test/bot.test.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
     "deploy": "npm run check:secrets && npm run build && npm run check:worker && wrangler deploy && curl -sS https://analyzeforever.aroncreates.com/api/bot",
     "check": "node scripts/check.mjs"
   },
   "dependencies": {
+    "jose": "^6.3.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.188.0"

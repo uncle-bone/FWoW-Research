@@ -2,32 +2,35 @@ import { useState } from 'react';
 import { calloutRulesFor, TURNED } from '../analysis/callouts';
 import { mechanicRulesFor, RULE_TEXT } from '../analysis/mechanicRules';
 import { CLASSES, opportunitiesFor, REACH, REACTION } from '../analysis/opportunities';
+import { ENEMY_TYPES, namesOf, typesOf } from '../analysis/enemyTypes';
 import { defaultAvoidable } from '../analysis/overview';
-import { abilityArt, bossPortrait, ROOMS } from '../replay/rooms';
+import { iconUrl } from '../wcl/api';
+import { abilityArt, bossPortrait, ROOMS, scenePicture } from '../replay/rooms';
 import { ABILITY_ICONS } from './abilityIcons';
-import { findText, projectSource, referenceHref, slug, type ReferenceRoute, type Rule } from './model';
-import { BreadCrumbs, Filter, GameIcon, ReferenceFlag, ReferenceHeading, ReportHint, RuleRow, Search, Tile } from './ui';
+import { bossItems, enemyRules } from './enemies';
+import { GameIcon } from './GameIcon';
+import { ItemLists } from './ItemLists';
+import { SpellIcon } from './ItemIcon';
+import { BOSS_SPELLS, linkSpells, OPPORTUNITY_SPELLS, PLAYER_SPELLS } from './spells';
+import { findText, plainText, projectSource, referenceHref, slug, type ReferenceRoute, type Rule } from './model';
+import { BreadCrumbs, ReferenceFlag, ReferenceHeading, ReportHint, RuleRow, SceneTile, Search } from './ui';
 
-const ALL_RAIDS = 'All raids';
-const RAIDS = ['The Barrow Deeps', 'Hyjal Summit', 'Onyxia’s Lair'];
+export const RAIDS = [
+  { id: 'barrow-deeps', name: 'The Barrow Deeps', picture: 'barrow-deeps' },
+  { id: 'hyjal-summit', name: 'Hyjal Summit', picture: 'hyjal-summit' },
+  { id: 'onyxias-lair', name: 'Onyxia’s Lair', picture: 'onyxia' },
+] as const;
 type Room = (typeof ROOMS)[number];
-const raidOf = (room: Room) => room.key === 'onyxia' ? RAIDS[2]! : room.guide?.includes('/hyjal-summit/') ? RAIDS[1]! : RAIDS[0]!;
+const raidOf = (room: Room) => room.key === 'onyxia' ? RAIDS[2] : room.guide?.includes('/hyjal-summit/') ? RAIDS[1] : RAIDS[0];
 
 const CALL_OUT = projectSource('src/analysis/callouts.ts');
 const CALL_OUT_CHECKS = projectSource('docs/callouts.md', 'Warcraft Logs checks');
 const CHILLHOWL_TICKS: Record<number, string> = {
-  1302846: 'Snowlder Toss', 1302989: 'Stalagmite Upheaval', 1305105: 'Stalagmite Upheaval',
+  1302846: 'Snowlder Toss', 1305105: 'Stalagmite Upheaval',
   1304936: 'Furious Smash', 1305338: 'Snowdrift',
 };
 
 const OPPORTUNITY = projectSource('src/analysis/opportunities.ts');
-/** The spells in opportunities.ts by name, as docs/callouts.md lists them. */
-const OPPORTUNITY_SPELLS: Record<number, string> = {
-  22686: 'Bellowing Roar', 1292328: 'Ruinous Blight', 1300193: 'Frost Nova', 1250381: 'Entangling Roots',
-  1290729: 'Fel Kindling', 1313152: 'Curse of the Mountain', 1294208: 'Slow Poison', 1272973: 'Ruination',
-  1294620: 'Aura of Fear', 1289435: 'Tortured Mind', 1288558: 'Enfeeble', 1288559: 'Bloom', 1288560: 'Wither',
-  1280468: 'Moonfire', 1289133: 'Mass Insect Swarm', 1269585: 'Dreadful Screech', 1269624: 'Malignancy',
-};
 
 /** What the replay's Opportunities can say about a boss, one rule per spell. */
 function opportunityRules(room: Room, version: string): { ability: string; rule: Rule }[] {
@@ -40,12 +43,15 @@ function opportunityRules(room: Room, version: string): { ability: string; rule:
     ...fears.map((id) => ({ ability: nameOf(id), rule: { ...shared, id: 'opportunity-tremor', title: 'Opportunity callout · had no Tremor Totem down',
       text: 'A player is feared while a living shaman has no Tremor Totem standing. When the fear hits fewer than ' + TURNED
         + ' players, shamans are named only if no Tremor Totem stood at all.' } })),
-    ...(Object.keys(dispels) as (keyof typeof CLASSES)[]).flatMap((school) => dispels[school]!.map((id) => ({ ability: nameOf(id),
+    ...(Object.keys(dispels) as (keyof typeof CLASSES)[]).flatMap((school) => [...new Set(dispels[school]!.map(nameOf))].map((ability) => ({ ability,
       rule: { ...shared, id: 'opportunity-dispel', title: 'Opportunity callout · could have dispelled it',
-        text: school + ' effect. It stays on for more than ' + REACTION / 1000 + ' seconds and nobody casts a dispel on that player. Names each '
+        text: school + ' effect. It stays on for more than ' + REACTION / 1000 + ' seconds and nobody casts a dispel on that player in that time. Cleansing totems that already stand are not counted. Names each '
           + CLASSES[school].join(', ').replace(/, ([^,]*)$/, ' or $1') + ' within ' + REACH + ' yards who was alive, free to act and not tanking.' } }))),
   ];
 }
+
+/** The room's own spells, and the two of players that its texts name. */
+const spellsOf = (room: Room) => ({ 'Tremor Totem': PLAYER_SPELLS['Tremor Totem'], 'Fear Ward': PLAYER_SPELLS['Fear Ward'], ...BOSS_SPELLS[room.key] });
 
 const abilityName = (name: string) => name === 'Breath' ? 'Deep Breath' : name;
 
@@ -72,7 +78,7 @@ export function bossRules(room: Room, version: string) {
       });
     }
     rules.push(...opportunities.filter(({ ability }) => ability === name).map(({ rule }) => rule));
-    return { name, id: slug(name), rules };
+    return { name, id: slug(name), rules: rules.map((rule) => ({ ...rule, text: linkSpells(rule.text, spellsOf(room)) })) };
   });
 }
 
@@ -84,14 +90,25 @@ function OverviewDefaults({ room, route }: { room: Room; route: ReferenceRoute }
   const abilities = [...new Set([...builtIn, ...avoidable].filter(Boolean))];
   if (!abilities.length) return null;
   const rule = { id: 'overview-defaults', title: 'Overview damage selection',
-    text: 'Overview starts with ' + abilities.join(', ') + ' ticked, because nobody should be hit by them. Readers can change this per boss.',
-    sources: [projectSource('src/analysis/overview.ts'), projectSource('src/analysis/mechanicRules.ts', 'Boss guide rules')] };
+    text: 'Overview starts with ' + linkSpells(abilities.join(', '), spellsOf(room)) + ' ticked, because nobody should be hit by them. Readers can change this per boss.',
+    sources: [projectSource('src/analysis/overview.ts'), projectSource('knowledge/bosses', 'Boss guide rules')] };
   return <div className="ref-panel ref-extra"><RuleRow entry={{ route, title: room.name }} rule={rule} /></div>;
+}
+
+/** The types of enemies in the fight, and the items that do more against each. */
+function Enemies({ room, route }: { room: Room; route: ReferenceRoute }) {
+  const rules = enemyRules(room.key);
+  const entry = { route, title: room.name + ' · Enemy types', rules, sources: rules.flatMap((rule) => rule.sources) };
+  return <div className="ref-panel ref-extra ref-enemies">
+    <h2>Enemy types and what helps against them</h2>
+    {rules.map((rule) => <RuleRow key={rule.id} entry={entry} rule={rule}>
+      <ItemLists lists={bossItems(ENEMY_TYPES.find((type) => type === rule.title)!)} />
+    </RuleRow>)}
+  </div>;
 }
 
 export function Bosses({ route }: { route: ReferenceRoute }) {
   const [query, setQuery] = useState('');
-  const [raid, setRaid] = useState(ALL_RAIDS);
   const base = { ...route, entry: undefined, detail: undefined, rule: undefined };
   const room = ROOMS.find((item) => item.key === route.entry);
 
@@ -101,12 +118,13 @@ export function Bosses({ route }: { route: ReferenceRoute }) {
     const current = { ...base, entry: room.key, detail: shown?.id };
     const iconFor = (name: string) => ABILITY_ICONS[name];
     const artFor = (name: string) => iconFor(name) ? undefined : abilityArt(room, name);
+    const spell = shown && BOSS_SPELLS[room.key]?.[shown.name];
     const entry = shown && { route: current, title: room.name + ' · ' + abilityName(shown.name), rules: shown.rules,
       sources: shown.rules.flatMap((rule) => rule.sources) };
 
     return <>
-      <BreadCrumbs links={[{ text: 'Boss Mechanics', href: referenceHref(base) }]} title={room.name} />
-      <ReferenceHeading title={room.name} subtitle={raidOf(room)} route={current} src={bossPortrait(room)} />
+      <BreadCrumbs links={[{ text: 'Boss Mechanics', href: referenceHref(base) }, { text: raidOf(room).name, href: referenceHref({ ...base, entry: raidOf(room).id }) }]} title={room.name} />
+      <ReferenceHeading title={room.name} subtitle={raidOf(room).name} route={current} src={bossPortrait(room)} />
       {shown && entry ? <div className="ref-split">
         <nav className="ref-panel ref-list ref-mechanics" aria-label="Abilities">
           <h2>Abilities</h2>
@@ -116,41 +134,45 @@ export function Bosses({ route }: { route: ReferenceRoute }) {
         </nav>
         <div className="ref-panel">
           <div className="ref-detail-head">
-            <GameIcon icon={iconFor(shown.name)} src={artFor(shown.name)} />
+            {spell ? <SpellIcon id={spell[0]} name={shown.name} src={artFor(shown.name) ?? iconUrl(iconFor(shown.name))} />
+              : <GameIcon icon={iconFor(shown.name)} src={artFor(shown.name)} />}
             <h2>{abilityName(shown.name)}</h2>
             <ReferenceFlag entry={entry} prominent />
           </div>
           <ReportHint />
           {shown.rules.map((rule) => <RuleRow key={rule.id} rule={rule} entry={entry} />)}
         </div>
-      </div> : <p className="ref-empty">No published hit rules or mistake callouts for this encounter on {route.version}.</p>}
+      </div> : <p className="ref-empty">No hit rules or mistake callouts for this encounter on {route.version} yet.</p>}
+      <Enemies room={room} route={current} />
       <OverviewDefaults room={room} route={current} />
     </>;
   }
 
+  const raid = RAIDS.find((item) => item.id === route.entry);
+  const inRaid = (group: (typeof RAIDS)[number]) => ROOMS.filter((item) => raidOf(item) === group);
+  // The first page shows the raids. Searching there looks through the bosses of all of them.
+  const bosses = raid || query.trim() ? (raid ? inRaid(raid) : RAIDS.flatMap(inRaid)).flatMap((item) => {
+    const abilities = bossRules(item, route.version);
+    const names = abilities.map((ability) => abilityName(ability.name));
+    if (!findText([item.name, raidOf(item).name, ...names, ...typesOf(item.key).flatMap((type) => [type, ...namesOf(item.key, type)]), ...abilities.flatMap((ability) => ability.rules.map((rule) => plainText(rule.text)))], query)) return [];
+    const match = query.trim() ? abilities.find((ability) => findText([abilityName(ability.name)], query)) : undefined;
+    return [{ item, names, detail: match?.id }];
+  }) : null;
+
   return <>
-    <ReferenceHeading title="Boss Mechanics" subtitle="See who should be hit, how to handle each ability, and what the replay calls out." route={base} />
-    {route.entry && <p className="ref-empty">This encounter could not be found.</p>}
-    <div className="ref-controls"><Search label="Search bosses or abilities" value={query} onChange={setQuery} />
-      <Filter label="Raids" value={raid} options={[ALL_RAIDS, ...RAIDS]} onChange={setRaid} /></div>
-    {(() => {
-      const results = RAIDS.filter((group) => raid === ALL_RAIDS || raid === group).flatMap((group) => {
-        const rooms = ROOMS.filter((item) => raidOf(item) === group).flatMap((item) => {
-          const abilities = bossRules(item, route.version);
-          const names = abilities.map((ability) => abilityName(ability.name));
-          if (!findText([item.name, group, ...names, ...abilities.flatMap((ability) => ability.rules.map((rule) => rule.text))], query)) return [];
-          const match = query.trim() ? abilities.find((ability) => findText([abilityName(ability.name)], query)) : undefined;
-          return [{ item, names, detail: match?.id }];
-        });
-        return rooms.length ? [{ group, rooms }] : [];
-      });
-      return results.length ? results.map(({ group, rooms }) => <section key={group} className="ref-tile-group">
-        <h2>{group} <small>{rooms.length} {rooms.length === 1 ? 'encounter' : 'encounters'}</small></h2>
-        <div className="ref-tiles">{rooms.map(({ item, names, detail }) => <Tile key={item.key}
-          title={item.name} subtitle={names.slice(0, 2).join(' · ') || 'No published rules'} src={bossPortrait(item)}
-          href={referenceHref({ ...base, entry: item.key, detail })} />)}</div>
-      </section>) : <p className="ref-empty" role="status">No encounters match your search.</p>;
-    })()}
+    {raid && <BreadCrumbs links={[{ text: 'Boss Mechanics', href: referenceHref(base) }]} title={raid.name} />}
+    <ReferenceHeading title={raid?.name ?? 'Boss Mechanics'} route={{ ...base, entry: raid?.id }}
+      subtitle="See who should be hit, how to handle each ability, and what the replay calls out." />
+    {route.entry && !raid && <p className="ref-empty">This encounter could not be found.</p>}
+    <div className="ref-controls"><Search label="Search bosses or abilities" value={query} onChange={setQuery} /></div>
+    {!bosses ? <div className="ref-tiles">{RAIDS.map((group) => {
+      const count = inRaid(group).length;
+      return <SceneTile key={group.id} title={group.name} subtitle={count + (count === 1 ? ' boss' : ' bosses')}
+        picture={scenePicture(group.picture)} href={referenceHref({ ...base, entry: group.id })} />;
+    })}</div>
+      : bosses.length ? <div className="ref-tiles">{bosses.map(({ item, names, detail }) => <SceneTile key={item.key}
+        title={item.name} subtitle={names.slice(0, 2).join(' · ') || 'No published rules'} src={bossPortrait(item)}
+        picture={scenePicture(item.key)} href={referenceHref({ ...base, entry: item.key, detail })} />)}</div>
+        : <p className="ref-empty" role="status">No encounters match your search.</p>}
   </>;
 }
-

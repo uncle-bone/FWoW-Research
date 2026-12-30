@@ -10,6 +10,7 @@
  * starts with a read as well, so whatever was sent in the meantime is picked up.
  */
 import { discord } from './discord';
+import { readQuestionState, startQuestion, takePlan } from './ask';
 import { handleMessages } from './inbox';
 import { APPROVE, awaitsApproval, checkSilent, ClaudeBusy, startApproved, takeAnswer } from './runs';
 import { type Env, record, reply, type Storage } from './shared';
@@ -53,6 +54,12 @@ export class DiscordConnection {
         this.report(error);
         return reply(502, 'Discord did not take the answer. Try again in a minute.');
       }
+    }
+    // Questions about the weekly report need this object's storage, not the bot.
+    if (pathname === '/plan') return takePlan(this.ctx.storage, record(await request.json()));
+    if (pathname === '/question') {
+      return request.method === 'GET' ? readQuestionState(this.ctx.storage, searchParams.get('id') ?? '', searchParams.get('who') ?? '')
+        : startQuestion(this.env, this.ctx.storage, record(await request.json()));
     }
     const missing = this.missing();
     if (pathname === '/ticket') {

@@ -2,11 +2,11 @@
 sync-app/lib/logstats.js has the same rules (tests/clog: one log, one answer).
 
   cstat  {"<npc>": {kind: {...}}}
-         a {"level:armor": n}, p {"level:attack power": n}     creatures that showed it, as long as nothing was on them ("bare")
-         m {"level:attack power": {n, s sum, lo, hi}}          melee hits before armor, bare, no crits
-         w {"seconds": n}                                      time between two melee swings, bare, no cast in between
+         a {"level:armor": n}, p {"level:attack power": n}     creatures that showed it while nothing on them changed it ("own", below)
+         m {"level:attack power": {n, s sum, lo, hi}}          melee hits before armor, its own, no crits
+         w {"seconds": n}                                      time between two melee swings, its own, no cast in between
          o {"1": n}                                            it has a second weapon (then w mixes two hands)
-         r {"school": {h hits, r resisted, a whole damage, f resisted in full}}   players' spells; not once something changed its resistances
+         r {"school": {h hits, r resisted, a whole damage, f resisted in full}}   players' spells; not while something changes its resistances
          v {outcome: n}, u {outcome: n}                        players' melee swings at it / its at players:
                                                                h hit, c crit, g glancing, x crushing, m miss, d dodge, p parry, b blocked (part or all), a absorbed
          t {"spell:seconds": n}                                time between two uses of a spell by one creature
@@ -15,7 +15,11 @@ sync-app/lib/logstats.js has the same rules (tests/clog: one log, one answer).
   cdead  {"<map>": {"x,y": n}}                                 where players died (10 yd squares); who and when isn't kept
   cproc  {"i<item>" / "e<enchant>": {f boss fights of somebody wearing it, s seconds, h melee swings that hit, "p<spell>": procs}}
 
-"bare" = first seen in this very reading, and no aura of any kind came on it since. A hit's own "resisted" number can be below
+"own" (2026-12-30; before that only creatures without any aura counted, so hardly a boss did): first seen in this very reading, so every
+aura on it is known, and each one that is on it leaves the number alone. logdata.json "quiet" says which auras do (tools/logdata.py: by
+the game's own text, checked on logs); one it doesn't know never does. When the last one that doesn't is gone, a second later the number
+is its own again. An aura that shows up without having come on (refreshed, gone, at work) = the story isn't known: never again.
+more = only what the old rule left out, for logs that were read by it. A hit's own "resisted" number can be below
 zero (it took more): counted as it is."""
 import re
 
@@ -30,8 +34,10 @@ MISSES = {"MISS": "m", "DODGE": "d", "PARRY": "p", "BLOCK": "b", "ABSORB": "a"}
 AURAS = ("SPELL_AURA_APPLIED", "SPELL_AURA_REFRESH", "SPELL_AURA_APPLIED_DOSE", "SPELL_AURA_REMOVED", "SPELL_AURA_REMOVED_DOSE", "SPELL_AURA_BROKEN", "SPELL_AURA_BROKEN_SPELL",
          "SPELL_PERIODIC_DAMAGE", "SPELL_PERIODIC_HEAL")          # an aura comes, goes or works: there is (or was) one
 PROCS = ("SPELL_DAMAGE", "SPELL_AURA_APPLIED", "SPELL_AURA_REFRESH", "SPELL_HEAL", "SPELL_ENERGIZE", "SPELL_EXTRA_ATTACKS")
-SWING_MAX, CAST_MAX, HIT_AGO, FIGHT_MIN = 60, 120, 10, 10      # tenths of a second, seconds, seconds, seconds
+SWING_MAX, CAST_MAX, HIT_AGO, FIGHT_MIN, SETTLED = 60, 120, 10, 10, 1000      # tenths of a second, seconds, seconds, seconds
 BY_PLAYER = 0x100
+ARMOR, POWER, DAMAGE, SWING, RESIST = 1, 2, 4, 8, 16           # what an aura can change (the first four as in logdata.json)
+DAY = 86400000
 
 
 def clock(t):
@@ -43,24 +49,78 @@ def clock(t):
 class Stats:
     """found(table, key1, key2, key3, value): value 1, or a table of numbers to add up (lo / hi: the least / the most)"""
 
-    def __init__(self, data, found):
+    def __init__(self, data, found, more=False):
         self.res = {str(s) for s in data.get("res") or ()}
         self.procs = data.get("procs") or {}
-        self.found = found
+        self.quiet = {str(s): int(k) for k, l in (data.get("quiet") or {}).items() for s in l}
+        self.found, self.more = found, more
         self.reset()
 
     def reset(self):
         self.st, self.pl, self.map, self.fight = {}, {}, None, None
 
-    # what this reading knows of a creature: bare, resistances untouched, last swing, last use of each spell
+    # what this reading knows of a creature: bare / res = the old rule's; on = its auras {spell: whose}, loud = for each number the
+    # auras that change it now, since = when the last one went, never = numbers whose story isn't known; last swing, last use of each spell
     def of(self, u, fresh):
         s = self.st.get(id(u))
         if s is None:
-            s = self.st[id(u)] = {"bare": fresh, "res": fresh, "sw": None, "c": {}, "u": u}
+            s = self.st[id(u)] = {"bare": fresh, "res": fresh, "on": {}, "loud": {}, "since": {}, "never": 0 if fresh else 31, "sw": None, "c": {}, "u": u}
         return s
 
-    def num(self, npc, kind, key, v=1):
-        self.found("cstat", npc, kind, key, v)
+    def left(self, u, old=True):
+        """to be counted? more = only what the old rule left out: that, and creatures the game calls vehicles, which it didn't see at all"""
+        return not self.more or not old or u[7]
+
+    def num(self, u, kind, key, v=1, old=True):
+        if self.left(u, old):
+            self.found("cstat", u[1], kind, key, v)
+
+    def changes(self, spell):
+        """what this aura may change"""
+        return (15 & ~self.quiet.get(spell, 0)) | (RESIST if spell in self.res else 0)
+
+    def aura(self, x, t, ev, spell, who):
+        """an aura came on this creature, went, or did something"""
+        by, on = self.changes(spell), x["on"].get(spell)
+        if by & SWING:
+            x["sw"] = None                              # (also one that comes and goes between two swings)
+        if ev == "SPELL_AURA_APPLIED":
+            x["on"].setdefault(spell, set()).add(who)
+            for b in (1, 2, 4, 8, 16):
+                if by & b:
+                    x["loud"].setdefault(b, set()).add((spell, who))
+        elif ev == "SPELL_AURA_REMOVED":
+            if on and who in on:
+                on.discard(who)
+                if not on:
+                    del x["on"][spell]
+                for b in (1, 2, 4, 8, 16):
+                    l = x["loud"].get(b)
+                    if l and (spell, who) in l:
+                        l.discard((spell, who))
+                        if not l:
+                            x["since"][b] = t
+                            x["never"] |= b if t is None else 0
+            elif not on:
+                x["never"] |= 15 | by
+        elif ev in ("SPELL_PERIODIC_DAMAGE", "SPELL_PERIODIC_HEAL"):
+            if not on:
+                x["never"] |= by                        # (fire on the ground isn't an aura: one that changes nothing says nothing)
+        elif not on:
+            x["never"] |= 15 | by
+
+    def own(self, x, bits, t):
+        """are these numbers of the creature its own now?"""
+        if x["never"] & bits:
+            return False
+        for b in (1, 2, 4, 8, 16):
+            if bits & b:
+                if x["loud"].get(b):
+                    return False
+                since = x["since"].get(b)
+                if since is not None and (t is None or (t - since) % DAY < SETTLED):
+                    return False
+        return True
 
     # lines that aren't about a creature
     def other(self, t, ev, rest):
@@ -95,7 +155,7 @@ class Stats:
         for w in f["who"].values():
             for k in w["worn"]:
                 mine = [x for x, o in w["by"].items() if o == k]
-                if mine:
+                if mine and not self.more:
                     self.found("cproc", k, None, None, dict([("f", 1), ("s", sec), ("h", w["hits"])] + [("p" + x, w["n"].get(x, 0)) for x in mine]))
 
     def died(self, t, f):
@@ -109,10 +169,10 @@ class Stats:
         if u == "player":
             return
         m = str(u[0]) if u else self.map
-        if m is not None:
+        if m is not None and not self.more:
             self.found("cdead", m, None, "%d,%d" % (p["x"], p["y"]), 1)          # (a creature's map is the log's own)
         if u and p.get("lv"):
-            self.num(u[1], "k", p["lv"])
+            self.num(u, "k", p["lv"])
 
     # a fall, fire, water: whoever hit him before didn't kill him
     def nature(self, t, f):
@@ -130,17 +190,21 @@ class Stats:
         d = self.of(dst, fresh(dst)) if dst is not None and wd else None
         details = u is not None and re.fullmatch(r"\d{1,3}", f[k + 18]) and 1 <= int(f[k + 18]) <= 99 and all(WHOLE.fullmatch(f[k + i]) for i in (3, 4, 6))
         lv = str(int(f[k + 18])) if details else None
-        # an aura ends "bare", before anything of this line counts
+        # an aura counts before anything else of its line does
         if dst is not None and ev in AURAS:
             x = d or self.of(dst, False)
+            self.aura(x, t, ev, spell, f[0])
             x["bare"] = False
             if spell in self.res:
                 x["res"] = False
         if details:
             x = s if u is src else d
-            if x and x["bare"] and int(f[k + 3]) > 0:
-                fact(u, "a%s:%d" % (lv, int(f[k + 6])))
-                fact(u, "p%s:%d" % (lv, int(f[k + 4])))
+            if x and int(f[k + 3]) > 0:
+                for b, key in ((ARMOR, "a%s:%d" % (lv, int(f[k + 6]))), (POWER, "p%s:%d" % (lv, int(f[k + 4])))):
+                    if x["bare"] and not self.left(u):
+                        u[5].add(key)                  # (the old rule had it)
+                    elif self.own(x, b, t):
+                        fact(u, key)
         dmg = f[k + 19:k + 29] if ev in ("SWING_DAMAGE", "SPELL_DAMAGE") and len(f) >= k + 29 else None
         if dmg and not (SIGNED.fullmatch(dmg[0]) and SIGNED.fullmatch(dmg[1]) and SIGNED.fullmatch(dmg[4]) and SIGNED.fullmatch(dmg[5]) and SIGNED.fullmatch(dmg[6])):
             dmg = None
@@ -149,18 +213,19 @@ class Stats:
         if s is not None and swing and (dmg or missed) and f[4].startswith("Player-"):
             c = MISSES.get(missed) if missed else self.outcome(dmg)
             if c:
-                self.num(src[1], "u", c)
-            if missed and f[9:10] == ["1"]:
+                self.num(src, "u", c)
+            if missed and f[9:10] == ["1"] and self.left(src):
                 fact(src, "o1")
-            if dmg and s["bare"] and u is src and lv and dmg[7] == "nil" and dmg[8] == "nil" and dmg[9] == "nil" and int(dmg[1]) > 0:
+            if dmg and self.own(s, POWER | DAMAGE, t) and u is src and lv and dmg[7] == "nil" and dmg[8] == "nil" and dmg[9] == "nil" and int(dmg[1]) > 0:
                 r = int(dmg[1])
-                self.num(src[1], "m", "%s:%d" % (lv, int(f[k + 4])), {"n": 1, "s": r, "lo": r, "hi": r})
+                self.num(src, "m", "%s:%d" % (lv, int(f[k + 4])), {"n": 1, "s": r, "lo": r, "hi": r}, s["bare"])
         if s is not None and swing and (dmg or missed):
-            if s["bare"] and s["sw"] is not None and t is not None:
+            mine = self.own(s, SWING, t)
+            if mine and s["sw"] is not None and t is not None:
                 g = (t - s["sw"] + 50) // 100
                 if 3 <= g <= SWING_MAX:
-                    self.num(src[1], "w", "%d.%d" % (g // 10, g % 10))
-            s["sw"] = t
+                    self.num(src, "w", "%d.%d" % (g // 10, g % 10), old=s["bare"])
+            s["sw"] = t if mine else None                 # (both swings have to be its own)
         if s is not None and not swing:
             if ev in ("SPELL_CAST_START", "SPELL_CAST_SUCCESS"):
                 s["sw"] = None
@@ -169,9 +234,9 @@ class Stats:
                 if was is not None and t is not None:
                     g = (t - was + 500) // 1000
                     if 1 <= g <= CAST_MAX:
-                        self.num(src[1], "t", "%s:%d" % (spell, g))
+                        self.num(src, "t", "%s:%d" % (spell, g))
                 s["c"][spell] = t
-            if ev == "SPELL_AURA_APPLIED" and SPELL.fullmatch(spell) and len(f) > 11:
+            if ev == "SPELL_AURA_APPLIED" and SPELL.fullmatch(spell) and len(f) > 11 and self.left(src):
                 if f[11] == "DEBUFF" and f[4].startswith("Player-"):
                     fact(src, "d" + spell)
                 elif f[11] == "BUFF" and dst is src:
@@ -181,13 +246,13 @@ class Stats:
             if swing and (dmg or missed):
                 c = MISSES.get(missed) if missed else self.outcome(dmg)
                 if c:
-                    self.num(dst[1], "v", c)
-            elif not swing and d["res"] and dmg and dmg[3] in SCHOOLS and dmg[3] != "1":
+                    self.num(dst, "v", c)
+            elif not swing and dmg and self.own(d, RESIST, t) and dmg[3] in SCHOOLS and dmg[3] != "1":
                 a, r = int(dmg[0]), int(dmg[4])
                 if a + r > 0 and int(dmg[6]) == 0:                # (what a shield took isn't resisted and isn't in the number)
-                    self.num(dst[1], "r", dmg[3], {"h": 1, "r": r, "a": a + r, "f": 0})
-            elif ev == "SPELL_MISSED" and d["res"] and len(f) > 11 and f[11] == "RESIST" and re.fullmatch(r"0x[0-9a-f]+", f[10]) and str(int(f[10], 16)) in SCHOOLS and f[10] != "0x1":
-                self.num(dst[1], "r", str(int(f[10], 16)), {"h": 0, "r": 0, "a": 0, "f": 1})
+                    self.num(dst, "r", dmg[3], {"h": 1, "r": r, "a": a + r, "f": 0}, d["res"])
+            elif ev == "SPELL_MISSED" and self.own(d, RESIST, t) and len(f) > 11 and f[11] == "RESIST" and re.fullmatch(r"0x[0-9a-f]+", f[10]) and str(int(f[10], 16)) in SCHOOLS and f[10] != "0x1":
+                self.num(dst, "r", str(int(f[10], 16)), {"h": 0, "r": 0, "a": 0, "f": 1}, d["res"])
         # who hit a player last, and where he is
         if f[4].startswith("Player-") and ev.endswith("_DAMAGE"):
             p = self.pl.setdefault(f[4], {})

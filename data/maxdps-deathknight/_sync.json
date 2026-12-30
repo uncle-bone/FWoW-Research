@@ -94,9 +94,5 @@
  "last_changed_utc": "2026-12-27T03:44:31Z",
  "source": "https://github.com/kaminaris/MaxDps-DeathKnight",
  "total_bytes": 271587,
- "upstream_commit": {
-  "date": "2026-11-04T06:10:20Z",
-  "message": "Update TOC",
-  "sha": "a7f81bfb03d94d3239a1c2bc1b6a29396a7d7e12"
- }
+ "upstream_commit": {}
 }

@@ -211,14 +211,17 @@ end
 ---Swaps the item in a bag slot with what's worn in an inventory slot (or puts it in an empty one),
 ---as Blizzard's equipment manager does: pick up the bag item, then the inventory slot, so the worn
 ---item lands where the other came from and full bags don't matter. False when the client
----wouldn't (the item can't go there, one of them is locked, or the item is still on the cursor
----after the inventory slot's pick up, which the client refused), with the cursor left empty. Not
----in combat: the caller waits for it to end.
+---wouldn't (the item can't go there, one of them is locked, a spell waits for an item, or the item
+---is still on the cursor after the inventory slot's pick up, which the client refused), with the
+---cursor left empty. Not in combat: the caller waits for it to end.
 ---@param bag number
 ---@param bagSlot number
 ---@param invSlot number
 ---@return boolean
 function Equipment.Swap(bag, bagSlot, invSlot)
+    if ns.Units.SpellWaits() then
+        return false
+    end
     C_Container.PickupContainerItem(bag, bagSlot)
     if not CursorHasItem() then
         return false
@@ -240,13 +243,16 @@ end
 
 ---Takes off what's worn in an inventory slot into the first free slot of a bag that takes
 ---anything (Bags.FreeSlot). True when it went, "full" when there's no room, false when the client
----refused (the cursor is left empty). Not in combat.
+---refused (the cursor is left empty) or a spell waits for an item. Not in combat.
 ---@param invSlot number
 ---@return boolean|string
 function Equipment.Unequip(invSlot)
     local bag, bagSlot = ns.Bags.FreeSlot()
     if not bag then
         return "full"
+    end
+    if ns.Units.SpellWaits() then
+        return false
     end
     PickupInventoryItem(invSlot)
     if not CursorHasItem() then

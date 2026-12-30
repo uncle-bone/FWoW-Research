@@ -78,9 +78,5 @@
  "last_changed_utc": "2026-12-27T03:44:30Z",
  "source": "https://github.com/kaminaris/MaxDps-Monk",
  "total_bytes": 188071,
- "upstream_commit": {
-  "date": "2026-11-04T06:14:45Z",
-  "message": "Update TOC",
-  "sha": "639dc36014cd491c5330ff387394b3632d04d962"
- }
+ "upstream_commit": {}
 }

@@ -291,6 +291,9 @@ export function bossPortrait(fight: Pick<Fight,'encounterID'|'name'>) {
   return room ? `${wowfBase()}img/${room.key}/${room.face ?? 'boss-face.png'}` : undefined;
 }
 
+/** A picture of a boss's room or, for the raids that have one, of the whole raid. */
+export const scenePicture = (key: string) => `${wowfBase()}img/scenes/${key}.jpg`;
+
 export function modelFor(room: RoomInfo | null, actor: Actor | undefined) {
   if (!room || !actor || actor.type === 'Player') return null;
   return room.models.find(model => model.match.test(actor.name)) ?? null;

@@ -1659,6 +1659,16 @@ def feature_checks(tmp, check):
     check("R-8: fixes.json spf replaces a sourced row spf has; not without a source line, not a new key or table",
           d13["spf"]["Entrances"]["3001"]["x"] == -6114.7 and d13["spf"]["Entrances"]["36"]["x"] == -11208
           and "999" not in d13["spf"]["Entrances"] and "Portals" not in d13["spf"])
+    # R-27 (EverArrow): portals' heights and names, dungeons whose spots are only the gates around them
+    fx27 = json.load(open(os.path.join(ROOT, "fixes.json"), encoding="utf-8"))
+    g27 = [1427, 348, 853, 1428, 294, 383]
+    d27 = lambda: {"spf": {"Entrances": {"469": {"map": 0, "x": -7663.4, "y": -1218.7}, "48": {"map": 1, "x": 4300, "y": 748}, "109": {"map": 0, "x": -10170.1, "y": -3996, "z": -112}, "229": {"map": 0, "name": "Blackrock Spire", "x": 1, "y": 1, "z": 287}, "230": {}}},
+                   "dng": {"7307": ["Upper Blackrock Spire", 51, list(g27)], 1583: ["Blackrock Spire", 51, list(g27)], "1584": ["Blackrock Depths", 51, [1427, 300, 800]], "2677": ["Blackwing Lair", 46, list(g27)], "2717": ["Molten Core", 46, list(g27)]}}
+    a27 = d27(); n27 = B.fix_portals(a27, fx27); e27 = a27["spf"]["Entrances"]
+    check("R-27: a height only where none is known and the portal stands where it was checked; other names; gates marked, not once the spots change or without a portal",
+          e27["469"]["z"] == 288.5 and "z" not in e27["48"] and e27["109"]["z"] == -112 and e27["229"]["z"] == 287 and e27["229"]["names"] == ["Lower Blackrock Spire", "Upper Blackrock Spire"]
+          and [a27["dng"][k][3:] for k in ("7307", 1583, "1584", "2677", "2717")] == [[229], [229], [], [469], []] and n27 == 5)
+    b27 = d27(); check("R-27: nothing without a source line", B.fix_portals(b27, {k: v for k, v in fx27.items() if not k.startswith("_about")}) == 0 and b27 == d27())
     d14 = {"umaa": {"1": [1449, 1, 490, 0, 0, 1, 1, -8433.33, -3166.67, -1000000, -5966.67, 533.33, 1000000],
                     "2": [1436, 0, 40, 0, 0, 1, 1, -12000, 0, -1e6, -10000, 2000, 1e6]},
            "dng": {"16667": ["The Shaper's Terrace", 490, [1449, 480, 60]], "1581": ["The Deadmines", 40, [1436, 425, 717]]},
@@ -1989,11 +1999,12 @@ def feature_checks(tmp, check):
           and hw_({"qrw": {"783": [[1, 10], [2, 20]]}}, {"qrw": {"783": lv(5)}}) == {"qrw": {"783": lv(1, 2, 5)}})
     # every folder has its picture for the game's AddOns list, and the sync app is told to fetch it
     tocs = [("slices/%s.toc" % f, "slices/icon.tga", n) for f, n in (("forever", "ForeverDB"), ("forever_full", "ForeverDB_Full"), ("forever_locales", "ForeverDB_Locales"))]
-    tocs += [("%s/%s.toc" % (n, n), n + "/icon.tga", n) for n in sorted(os.listdir(ROOT)) if os.path.exists(os.path.join(ROOT, n, n + ".toc"))]
+    tocs += [("%s/%s.toc" % (n, n), n + "/icon.tga", n) for n in sorted(os.listdir(ROOT)) if n != "DBBuilder" and os.path.exists(os.path.join(ROOT, n, n + ".toc"))]
     noicon = [t for t, pic, n in tocs if "## IconTexture: Interface\\AddOns\\%s\\icon\n" % n not in open(os.path.join(ROOT, t)).read().replace("\r", "")
               or not re.search(r"(?m)^## X-Extra-Files:.*\bicon\.tga\b", open(os.path.join(ROOT, t)).read())
               or open(os.path.join(ROOT, pic), "rb").read(18)[2:3] != b"\x02" or os.path.getsize(os.path.join(ROOT, pic)) < 18 + 64 * 64 * 4]
     check("AddOns list: every folder has an icon (%d folders)" % len(tocs), len(tocs) == 10 and noicon == [])
+    check("DB-Builder: its icon is there", os.path.getsize(os.path.join(ROOT, "DBBuilder/Media/icon.tga")) >= 18 + 64 * 64 * 4 and "IconTexture: Interface\\AddOns\\DBBuilder\\Media\\icon" in open(os.path.join(ROOT, "DBBuilder/DBBuilder.toc")).read())
     # N-6: the terrain under Orgrimmar and Stormwind isn't in the walking map, and heights learned there aren't given out
     sys.path.insert(0, os.path.join(ROOT, "tools", "navmesh"))
     import under as UN
@@ -2145,6 +2156,19 @@ def feature_checks(tmp, check):
     got_s = CL.tables(CL.read(open(os.path.join(d_c, "WoWCombatLog-stats.txt"), encoding="utf-8", newline="\n"), data_s))
     want_s = json.load(open(os.path.join(d_c, "expected-stats.json"), encoding="utf-8"))
     check("combat log numbers: armor and damage only while nothing was on it, swings, timings, resistances, outcomes, deaths, procs", {t: got_s[t] for t in want_s} == want_s)
+    # a creature's own numbers while auras are on it, bosses that are vehicles, names (2026-12-30; tests/clog/make_own.py)
+    data_o = json.load(open(os.path.join(d_c, "own-data.json"), encoding="utf-8"))
+    want_o = json.load(open(os.path.join(d_c, "expected-own.json"), encoding="utf-8"))
+    def own_o(more):
+        r = CL.Reader(data_o, more)
+        r.begin()
+        with open(os.path.join(d_c, "WoWCombatLog-own.txt"), encoding="utf-8", newline="\n") as f:
+            for ln in f:
+                r.line(ln)
+        return CL.tables(r)
+    got_o = own_o(False)
+    check("combat log: a number is a creature's own while nothing on it changes that number, and again a second after; bosses that are vehicles; names", {t: v for t, v in got_o.items() if v} == want_o["all"])
+    check("combat log: a second look adds just what the old rule left out", own_o(True)["cstat"] == want_o["left"]["cstat"])
     S1 = {"cstat": {"7": {"a": {"60:3500": 9, "60:9999999": 1, "0:5": 1}, "m": {"60:500": {"n": 2, "s": 220, "lo": 100, "hi": 120}, "60:400": {"n": 2, "s": 900, "lo": 100, "hi": 120}, "60:300": 5},
                           "r": {"4": {"h": 30, "r": -5, "a": 900, "f": 1}, "1": {"h": 1, "r": 0, "a": 1, "f": 0}, "8": {"h": 1, "r": 5, "a": 1, "f": 0}}, "w": {"2.0": 15, "2.1": 9, "9.0": 1}, "t": {"100:9": 2, "100:12": 1, "100:300": 1, "55:9": 1},
                           "v": {"h": 30, "z": 1}, "d": {"200": 3, "Bob": 1}, "o": {"1": 1}, "k": {"60": 2}, "q": {"1": 1}}, "555": {"k": {"5": 1}}, "8": {"p": {"5:50": float("nan")}}},
@@ -2184,11 +2208,45 @@ def feature_checks(tmp, check):
     d_o = {"npc": db_s["npc"]}
     F.log_stats(d_o, {"cstat": {(7, "w"): {"1.0": 11, "2.0": 11}, (7, "a"): {"60:1": 2, "60:2": 2, "61:5": 1}, (99, "k"): {"1": 1}}})
     check("combat log numbers: no swing time and no armor where two are as likely", d_o["nswing"] == {} and d_o["narmor"] == {7: [[61, 5, 1, 1]]} and d_o["nkills"] == {})
+    # trainers and rares seen again (Rounds.lua), and what is still to collect (todo, DB-Builder's lists)
+    db_r = {"npc": {"7": ["Teacher", "Trainer", 40, 40, 0], "8": ["Rare", None, 20, 20, 4], "9": ["Shop", None, 5, 5, 0], "10": ["Wolf", None, 9, 10, 0], "13": ["Riding Horse", None, 1, 1, None], "41": ["Read", None, 5, 5, 0], "11": ["Friend", None, 9, 10, 0], "12": ["Known", None, 9, 10, 0]}, "rarenpc": {"8": {}}, "trn": {"7": {"Old": [5, 1, None, None]}}}
+    R1 = {"trn": {"7": {"t": 1700000000, "s": {"Stab (Rank 2)": [100, 4, False, False], "Lock": [200, 18, "Lockpicking", 20], "Old": [5, 1], "Bad": [-1, 1], "Worse": ["x"], "www.gold.com": [1, 1]}}, "555": {"s": {"A": [1, 1]}}},
+          "rback": {"8": {"hi": 700, "n": 2}, "7": {"hi": 700, "n": 1}, "9": {"hi": 5, "n": 1}}}
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    o_r = list(cr_.run([ups_("1", R1)])[0].values())[0]
+    check("trainers and rares, checkup: one player's word waits, what the database has already comes through", {k: v for k, v in o_r.items() if k != "build" and v} == {"trn": {"7": {"t": 1700000000, "s": {"Old": [5, 1, None, None]}}}})
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    o_r = list(cr_.run([ups_("1", R1), ups_("2", R1)])[0].values())
+    check("trainers and rares, checkup: two players are enough; impossible lines are out", all(o["trn"]["7"]["s"] == {"Stab (Rank 2)": [100, 4, None, None], "Lock": [200, 18, "Lockpicking", 20], "Old": [5, 1, None, None]} and o["rback"] == {"8": {"hi": 700, "n": 2}} for o in o_r))
+    three = [ups_(str(i), {"rback": {"8": {"hi": h, "n": 1}}}) for i, h in ((1, 7200), (2, 7100), (3, 60))]
+    two = [ups_("1", {"rback": {"8": {"hi": 500, "n": 1}}}), ups_("2", {"rback": {"8": {"hi": 600, "n": 1}}}), ("dbc-u%s-e2" % ("1" * 12 + "xdddddd"), "DBCollectorData", {"rback": {"8": {"hi": 7000, "n": 1}}})]
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    check("rares, checkup: one player's made-up short time doesn't win, the time two agree on does", min(o["rback"]["8"]["hi"] for o in cr_.run(three)[0].values()) == 7100)
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    check("rares, checkup: a player's later, longer time doesn't replace his shortest", min(o["rback"]["8"]["hi"] for o in cr_.run(two)[0].values()) == 600)
+    ag_r = {}
+    B.merge_extra([("collected/a.QuesticusCollect.json", "QuesticusCollect", {"trn": {"7": {"t": 5, "cls": "ROGUE", "s": {"Stab (Rank 2)": [90, 4], "Gone": [1, 1]}}}}),
+                   ("combed/dbc-u111111111111xdddddd-e1.DBCollectorData.json", "DBCollectorData", dict(o_r[0], rback={"8": {"hi": 900, "n": 1}})), ("combed/dbc-u222222222222xdddddd-e1.DBCollectorData.json", "DBCollectorData", o_r[1])], ag_r)
+    check("trainers: readings are added, the newest price wins, whose class trainer it is stays; rares: the shortest time",
+          ag_r["x"]["trn"][7]["cls"] == "ROGUE" and ag_r["x"]["trn"][7]["s"]["Stab (Rank 2)"][0] == 100 and "Gone" in ag_r["x"]["trn"][7]["s"] and ag_r["x"]["rback"] == {8: [700, 3]})
+    db_t = dict(db_r, vend={"40": [9, 41]}, vendx={}, vp={"41": {}}, gold={"10": [1], "11": [1], "12": [1]}, trainer={"7": {}}, trn={}, nsvc={"9": "v", "7": "t"}, nfac={"11": "AH"}, narmor={12: 1}, nmelee={12: 1}, umap={"1411": ["Zone"]}, gaps={"q5": "e", "c77": "s", "q6": "g"}, qg={"5": ["c9"]}, qe={"6": ["c9"]},
+                spm={"c9": {"1411": [100, 100]}, "c7": {"1411": [200, 200]}, "c8": {"1411": [0, 0, 500, 500, 1000, 1000]}, "c10": {"1411": [300, 300], "99": [1, 1]}, "c11": {"1411": [1, 1]}, "c12": {"1411": [1, 1]}, "c13": {"1411": [1, 1]}, "c41": {"1411": [1, 1]}})
+    n_t = F.todo(db_t)
+    check("todo: what is missing, where, a real spot; a friend of both sides is no enemy, what is known isn't asked for, a gap without a place or giver is listed apart; a riding horse and a shop whose prices were read are no jobs",
+          db_t["todo"] == {1411: [["c7", "t", 200, 200, 1], ["c8", "r", 500, 500, 3], ["c9", "v", 100, 100, 1], ["c10", "e", 300, 300, 1], ["q5", "g", 100, 100, 1]], 0: [["c77", "g", "s"], ["q6", "g", "g"]]} and n_t == (5, 1, 2))
     import logdata as LG
     check("log data: resistance spells, chance on hit, worn auras that set a spell off", LG.data({"spell": {"1": {"ad": "Fire resistance reduced by 10."}, "2": {"ad": "x"}}, "seff": {"5": [[0, 6, 42, 9]], "6": [[0, 6, 4, 9]]},
-          "ieff": {"7": [[3, 2], [5, 1], [6, 1], [4, 0]], "8": [[6, 1]]}, "ench": {"30": ["E", [1, 3], [3, 5], [7, 1]], "31": ["F"]}}) == {"res": [1], "procs": {"i7": [3, 9], "e30": [3, 9]}})
+          "ieff": {"7": [[3, 2], [5, 1], [6, 1], [4, 0]], "8": [[6, 1]]}, "ench": {"30": ["E", [1, 3], [3, 5], [7, 1]], "31": ["F"]}}) == {"res": [1], "quiet": {}, "procs": {"i7": [3, 9], "e30": [3, 9]}})
+    q_ = {"Armor decreased by 450.": 14, "Decreases armor by 505.  Cannot stealth or turn invisible.": 14, "Reduces melee attack power by $w1.": 1, "All attackers gain 90 Ranged Attack Power against this target.": 15, "57 Shadow damage every $t1 seconds.": 15,
+          "Bleeding.": 15, "Bleeding for $w1 damage every $t1 sec.": 15, "Taking $w1% increased Shadow damage from the caster.": 15, "Increases physical damage taken by 8.": 15, "Damage taken is reduced by 75%.": 15, "Time between attacks increased by 20%.": 7,
+          "Attack speed increased by 30%.": 7, "Stunned.": 7, "Damage done increased by 15%.": 3, "Physical damage dealt is increased by 50. Attack speed increased by 60%.": 3, "Physical damage done reduced by $w1.": 3, "Damage increased by 5%.": 3,
+          "Assumed the form of a bear.": 0, "Strength increased by 10.": 0, "": 0, None: 0, "Disarmed!": 3, "Movement speed slowed by 60%.": 7, "Attack power lowered by 180.": 1, "Immune to fear effects. All attacks do critical hits. Armor reduced by 35%.": 2, "Increased damage dealt by 10% and damage taken by 10%.": 3, "Stunned after 10 sec and reduces damage dealt by 25%.": 3,
+          "Increases all damage caused by 30%.": 3, "Attack speed and power increased by 30%.": 1, "Frenzied!": 3, "Empowered by sheer, raw fury.": 3, "Damage or healing of your next attack increased by 40.": 3, "Damage increases by 5% every 3 sec.": 3,
+          "Target takes 34 Nature damage every $t1 seconds and 4% increased Fire damage.": 15, "Chance to be critically struck by the caster increased by 5%.": 15, "Summoning stars from the sky.": 3}
+    check("log data: what an aura leaves alone, by its text", {t: LG.quiet(t) for t in q_} == q_)
+    check("log data: only auras that last, unknown ones never", LG.data({"spell": {"1": {"ad": "Bleeding.", "dur": 5}, "2": {"ad": "Bleeding."}, "3": {"dur": 5}, "355": {}}})["quiet"] == {"15": [1], "3": [355]})
     ld_ = json.load(open(os.path.join(ROOT, "sync-app", "lib", "logdata.json")))
-    check("log data: the app's copy is filled", len(ld_["res"]) > 100 and len(ld_["procs"]) > 500 and 20007 in ld_["procs"]["e1900"])
+    check("log data: the app's copy is filled", len(ld_["res"]) > 100 and len(ld_["procs"]) > 500 and 20007 in ld_["procs"]["e1900"] and 11672 in ld_["quiet"]["15"] and 11597 in ld_["quiet"]["14"] and sum(map(len, ld_["quiet"].values())) > 5000)
     # the checkup: every fact of another player waits for a second one; only the game's own spells, creatures and maps
     db_f = {"npc": {"7": ["Seven", None, 10, 12, 0], "8": ["Eight", None, None, None, 0]}, "spell": {"100": {}, "200": {}, "300": {}}, "inst": {"389": {}}, "nspell": {"7": {"300": ["c", 1, 2]}}}
     F1 = {"7": {"h": {"389:11:500": 99, "4242:11:500": 1, "389:0:5": 1, "389:11:x": 1}, "c": {"100": 2, "300": 1, "999": 1, "Bob": 1}, "i": {"200": 3, "0": 1}, "l": {"200": 1, "100": 4}, "k": {"100": 1}, "s": {"100:8": 1, "100:55": 1}, "z": {"1": 1}}, "555": {"c": {"100": 1}}, "8": 5}

@@ -69,6 +69,10 @@
       <div><b id="updTitle">An update is ready</b><span id="updText">Restart ForeverDB Sync to finish installing it.</span></div>
       <button class="btn dark" id="updNow">Restart now</button><button class="btn plain" id="updLater">Later</button>
     </div>
+    <div class="updbar" id="dbbBar" hidden role="status">
+      <div><b>DB-Builder wants to log in</b><span>Is that you, <em id="dbbNick"></em>? Then every find is put down to you and you can get points for it. Only what you found and when is sent.</span></div>
+      <button class="btn dark" id="dbbYes">Yes, that is me</button><button class="btn plain" id="dbbNo">No</button>
+    </div>
     <div class="demo" id="demo" hidden>Preview with made-up sample data - not real numbers</div>
 
     <section class="page" id="page-dashboard">
@@ -191,9 +195,10 @@
         <div class="setrow"><div><b>Send automatically every</b><span class="muted">Also sends a few seconds after you log out or /reload.</span></div>
           <select class="in" id="sEvery"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">hour</option><option value="180">3 hours</option><option value="720">12 hours</option></select></div>
         <label class="setrow"><div><b>Clear recorded data after sending</b><span class="muted">Once a batch has arrived, the collector drops it at your next login and starts a fresh one. Nothing is sent twice either way.</span></div><input type="checkbox" class="sw-in" id="sClear"></label>
-        <label class="setrow"><div><b>Read the game's combat log</b><span class="muted">Takes creatures out of it: where they stand, their level, health and spells. No names, nothing about players, and the log itself never leaves this PC. While this is on, the game writes the log as you play (<code>/dbc log off</code> in game stops that, for the account you type it on, and this app's reading).</span></div><input type="checkbox" class="sw-in" id="sLogs"></label>
+        <label class="setrow"><div><b>Read the game's combat log</b><span class="muted">Takes creatures out of it: where they stand, their names, level, health, armor, damage and spells. Nothing that says who you or other players are, and the log itself never leaves this PC. While this is on, the game writes the log as you play (<code>/dbc log off</code> in game stops that, for the account you type it on, and this app's reading).</span></div><input type="checkbox" class="sw-in" id="sLogs"></label>
         <label class="setrow"><div><b>Clear the log after each sync</b><span class="muted" id="sLogClear"></span></div><input type="checkbox" class="sw-in" id="sLogsClear"></label>
         <div class="setrow"><div><b>Combat log files</b><span class="muted" id="sLogSize"></span></div><button class="btn" id="logsBtn">Open the folder</button></div>
+        <div class="setrow" id="sBuilderRow" hidden><div><b>DB-Builder</b><span class="muted" id="sBuilder"></span></div><button class="btn" id="sBuilderBtn"></button></div>
         <label class="setrow"><div><b id="sStartName">Start with Windows</b><span class="muted">Runs quietly in the tray.</span></div><input type="checkbox" class="sw-in" id="sStart"></label>
         <label class="setrow"><div><b>Keep running when I close the window</b><span class="muted">Right-click the tray icon to quit.</span></div><input type="checkbox" class="sw-in" id="sTray"></label>
       </div>

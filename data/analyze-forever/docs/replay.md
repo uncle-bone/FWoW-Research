@@ -11,7 +11,7 @@ Cast cues illustrate the mechanic without changing player tracks. Coral impact r
 Each cast in the Mechanics list shows the players it hit and how much damage each took. Hovering one opens
 a card with the spell's text and that cast's hits.
 Where a boss guide says who an ability should hit, the card says so too, and players hit outside that rule are underlined
-(`src/analysis/mechanicRules.ts`). Abilities without a clear rule are never judged.
+(`knowledge/bosses/`). Abilities without a clear rule are never judged.
 Ground a mechanic leaves behind is shaded on the floor for as long as it lasts. Snowdrift, Sonya's void zones,
 Out With a Bang pools and Corrupted Tear fel puddles are placed by rules taken from the WoWF Guides walkthroughs.
 Other ground is inferred where players kept taking the same enemy damage in one spot (three hits or more,
@@ -115,4 +115,4 @@ damage dealer's casts, then their damage, over the last 3 seconds.
 
 ## Callouts
 
-**Mistakes** and **Opportunities** roll up the left side of the map, on bosses that have some listed. **Cooldowns** shows major cooldowns on the packs: the icon rises off when used, then the pack glows and wears it as a badge while the effect lasts. What each one counts per boss, and how to add to it, is in [callouts.md](callouts.md).
+**Mistakes** and **Opportunities** roll up the left side of the map, on bosses that have some listed. **Cooldowns** shows major cooldowns on the packs: the icon rises off when used, then the pack glows and wears it as a badge while the effect lasts. What each one counts is in Analysis Reference, under Replay callouts and on the boss pages. [callouts.md](callouts.md) has what each mistake was checked on, and how to add one.

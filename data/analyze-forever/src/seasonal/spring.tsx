@@ -1,9 +1,11 @@
+import { Bunny, EidMoon, Jester, Leprechaun, MotherAndBaby, Picnicker, RamadanLamp } from './icons';
 import { At, CLOVER, CRESCENT, Flower, Garland, Glow, Ground, HEART, Lantern, Mark, Shade, STAR8, flags, type Look } from './parts';
 import { Star, STARS } from './winter';
 
 const Crescent = ({ x, y, s, color = '#f3d27a', r = -20 }: { x: number; y: number; s: number; color?: string; r?: number }) => <At x={x} y={y} s={s} r={r}><path d={CRESCENT} fill={color} /></At>;
 
 export const ramadan: Look = {
+  name: 'Ramadan', Icon: RamadanLamp,
   Mark: () => (
     <>
       <Mark light="#4a6aa5" dark="#4a6aa5">
@@ -28,6 +30,7 @@ export const ramadan: Look = {
 const Gift = ({ x, color }: { x: number; color: string }) => <At x={x} y={200}><path d="M-15 -24 H15 V0 H-15Z M-17 -29 H17 V-22 H-17Z" fill={color} /><path d="M0 0 V-29 M0 -29 Q-13 -42 -11 -31 Q-7 -27 0 -29 Q13 -42 11 -31 Q7 -27 0 -29" fill="none" stroke="#f5dc8a" strokeWidth="3" /></At>;
 
 export const eid: Look = {
+  name: 'Eid al-Fitr', Icon: EidMoon,
   Mark: () => (
     <>
       <Mark light="#42bba6" dark="#0b6f72" />
@@ -52,6 +55,7 @@ export const eid: Look = {
 const Clover = ({ x, y, s = 1, color = '#5fc58a' }: { x: number; y: number; s?: number; color?: string }) => <At x={x} y={y} s={s}><path d={CLOVER} fill={color} /></At>;
 
 export const stPatricks: Look = {
+  name: "St. Patrick's Day", Icon: Leprechaun,
   Mark: () => (
     <>
       <Mark light="#4cb87a" dark="#1f7048" />
@@ -78,7 +82,7 @@ export const stPatricks: Look = {
       <Clover x={88} y={192} s={1.2} /><Clover x={116} y={200} s={0.8} color="#8fd9a0" /><Clover x={58} y={202} s={0.8} color="#8fd9a0" /><Clover x={304} y={202} s={0.8} color="#8fd9a0" />
     </>
   ),
-  overlay: { name: 'clovers', kind: 'drift', shapes: [CLOVER], colors: ['#5fc58a', '#3b9a63', '#a5dba9'], count: 44, size: [11, 24], down: [18, 46], spin: true },
+  overlay: { kind: 'drift', shapes: [CLOVER], colors: ['#5fc58a', '#3b9a63', '#a5dba9'], count: 44, size: [11, 24], down: [18, 46], spin: true },
 };
 
 const Eyes = ({ x, y, s = 1, look = 2 }: { x: number; y: number; s?: number; look?: number }) => (
@@ -88,6 +92,7 @@ const Upright = ({ x, y, s, look }: { x: number; y: number; s: number; look: num
 
 /** The mark is upside down. That is the joke. */
 export const aprilFools: Look = {
+  name: "April Fools' Day", Icon: Jester,
   Mark: () => (
     <>
       <g transform="translate(0 -104) scale(1 -1) translate(0 0)"><path d="M0 -104 L60 0 H-60Z" fill="#8745aa" stroke="#8745aa" strokeWidth="5" strokeLinejoin="round" /><path d="M0 -104 V0 H-60Z" fill="#f5d547" stroke="#f5d547" strokeWidth="5" strokeLinejoin="round" /></g>
@@ -107,7 +112,7 @@ export const aprilFools: Look = {
   ),
   Front: () => <><Upright x={78} y={196} s={0.42} look={5} /><Upright x={122} y={202} s={0.3} look={5} /><Upright x={336} y={198} s={0.4} look={-5} /></>,
   Garland: () => <Garland rope="#8a6fa8" items={flags(['#f5d547', '#d8437f', '#37b9b0', '#8745aa', '#ff9f43', '#80e3da'])} />,
-  overlay: { name: 'confetti', kind: 'drift', shapes: ['M-7 -3 H7 V3 H-7Z', 'M-4 0 A4 4 0 1 0 4 0 A4 4 0 1 0 -4 0Z'], colors: ['#f5d547', '#d8437f', '#37b9b0', '#a874d8'], count: 90, size: [7, 16], down: [30, 90], spin: true },
+  overlay: { kind: 'drift', shapes: ['M-7 -3 H7 V3 H-7Z', 'M-4 0 A4 4 0 1 0 4 0 A4 4 0 1 0 -4 0Z'], colors: ['#f5d547', '#d8437f', '#37b9b0', '#a874d8'], count: 90, size: [7, 16], down: [30, 90], spin: true },
 };
 
 const Egg = ({ x, y, s = 1, r = 0, color, stripe }: { x: number; y: number; s?: number; r?: number; color: string; stripe: string }) => (
@@ -115,6 +120,7 @@ const Egg = ({ x, y, s = 1, r = 0, color, stripe }: { x: number; y: number; s?: 
 );
 
 export const easter: Look = {
+  name: 'Easter', Icon: Bunny,
   Mark: () => (
     <>
       <g fill="#f6eef8"><path d="M-6 -92 Q-34 -140 -20 -145 Q-4 -144 -1 -96Z" /><path d="M6 -92 Q34 -140 20 -145 Q4 -144 1 -96Z" /></g>
@@ -142,6 +148,7 @@ const RIBBONS = ['#d8453f', '#f6ead0', '#f0a64f', '#4c9a5b', '#f6ead0', '#d8453f
 
 /** Ribbons from the top of a maypole. */
 export const mayDay: Look = {
+  name: 'May Day', Icon: Picnicker,
   Mark: () => (
     <>
       <Mark light="#c0453a" dark="#c0453a">
@@ -168,6 +175,7 @@ const BOUQUET: [number, number, number, string][] = [[-46, -100, 2.1, '#e2708f']
 
 /** A bouquet, so the paper cone points down. */
 export const mothersDay: Look = {
+  name: "Mother's Day", Icon: MotherAndBaby,
   Mark: () => (
     <>
       <path d="M-58 -92 Q-70 -118 -50 -122 M58 -92 Q70 -118 50 -122 M-4 -110 Q-8 -140 2 -142" fill="none" stroke="#5f9e62" strokeWidth="6" strokeLinecap="round" />

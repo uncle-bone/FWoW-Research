@@ -85,7 +85,7 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
     <div className="prep">
       <div className="prep-summary">
         <Stat label="Flask" value={count((r) => r.cells.flask.owned.length > 0)} of={n} />
-        <Stat label="All role elixirs" value={count((r) => !r.cells.elixir.missing.some((m) => !m.optional))} of={n} hint="Every elixir stat group this role benefits from" />
+        <Stat label="All role elixirs" value={count((r) => !r.cells.elixir.missing.some((m) => !m.optional && !m.unsure))} of={n} hint="Every elixir stat group this role benefits from. One the log cannot show is not held against anyone" />
         <Stat label="Food buff" value={count((r) => r.cells.food.owned.some((o) => o.item.key === 'well-fed'))} of={n} />
         <Stat label="Weapon oil / stone" value={count((r) => r.cells.weapon.owned.length > 0)} of={n} />
         <Stat label="Potion or rune used" value={count((r) => r.cells.potion.owned.some((o) => o.uses?.some((use) => use.kind === 'potion' || use.kind === 'rune')))} of={n} hint="Mana gems, healthstones, healing potions and explosives do not count" />
@@ -99,7 +99,7 @@ export function Preparation({ report, data }: { report: Report; data: FightData 
       <section className="card table-card">
         <h3 className="prep-title">Consumables<ReportProblem context={where('Consumables', rows.map((r) => ({ name: r.name, cells: r.cells })))} players={names} /></h3>
         <p className="muted small prep-note">
-          <OlderGuide version={rows.map((r) => r.needsVersion).find((v) => v !== version)} />Each icon is one consumable; hover it for details. Bright: used. A percentage on the icon: up for only part of the fight, counted as Warcraft Logs counts it; the bar under it shows when it was up (green) and down (red). Faded: up for less than half the fight while the player was alive, or did nothing because another buff already gave that stat. Gray dashed: useful for this role but not used.
+          <OlderGuide version={rows.map((r) => r.needsVersion).find((v) => v !== version)} />Each icon is one consumable; hover it for details. Bright: used. A percentage on the icon: up for only part of the fight, counted as Warcraft Logs counts it; the bar under it shows when it was up (green) and down (red). Faded: up for less than half the fight while the player was alive, or did nothing because another buff already gave that stat. Gray dashed: useful for this role but not used; fainter when it is only nice to have.
         </p>
         <table className="players prep-table cons-table">
           <thead>
@@ -427,7 +427,7 @@ function OwnedChip({ o, row, nameOf }: { o: Owned; row: PrepRow; nameOf: (id: nu
       {o.uptime !== undefined && (partial
         ? <div className={o.uptime < 0.5 ? 'bad' : 'warn'}>Up for {pct}% of the fight{o.fate.kind === 'death' ? ', until the death took it off' : ''}.</div>
         : o.fate.kind === 'kept' && o.from === undefined && <div className="ok">Active for the whole fight.</div>)}
-      {o.wasted && <div className="bad">Another elixir already gave this stat; only one counts.</div>}
+      {o.wasted && <div className="bad">An equal or stronger elixir gave the same stat; only one counts.</div>}
       {o.offRole && <div className="warn">Not a usual pick for a {PROFILE_LABEL[row.profile]}.</div>}
     </>
   );
@@ -476,7 +476,8 @@ function MissingChip({ need, profile }: { need: Need; profile: Profile }) {
         <>
           <div>{need.unsure ?? `Not used this pull${need.optional ? ' (optional)' : ''}.`}</div>
           {options.length > 0 && <div className="muted">Good for a {PROFILE_LABEL[profile]}: {options.join(', ')}.</div>}
-          {need.column === 'potion' && <div className="muted">No potion, rune or gem was used during the pull.</div>}
+          {need.why && <div className="muted">{need.why}</div>}
+          {need.column === 'potion' && !need.items && <div className="muted">No mana, damage or protection potion was used during the pull.</div>}
         </>
       }
     >

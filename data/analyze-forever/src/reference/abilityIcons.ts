@@ -13,7 +13,7 @@ export const ABILITY_ICONS: Record<string, string> = {
   // Onyxia's Lair
   Cleave: 'ability_warrior_cleave', 'Lava Eruption': 'spell_fire_fire', 'Knock Away': 'inv_gauntlets_05',
   // Hyjal Summit
-  'Arcane Bloom': 'spell_mage_arcaneorb', 'Fel Fire': 'spell_fire_felfire', Rupture: 'ability_rogue_rupture',
+  'Arcane Bloom': 'spell_mage_arcaneorb', 'Fel Fire': 'spell_fire_felfire', Rupture: 'ability_druid_ravage',
   'Writhing Agony': 'spell_warlock_soulburn',
   'Umbral Collapse': 'inv_engineering_90_blackhole', 'Collapsing Star': 'spell_nature_wispsplode',
   'Lucent Beam': 'ability_druid_cresentburn',

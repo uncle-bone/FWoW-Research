@@ -73,7 +73,13 @@ L.DRUIDMANABAR_FORM_COLOR_DESC = "마나 막대를 더 밝은 파란색으로 �
     .. "막대와 헷갈리지 않게 합니다."
 -- Taller Health Bar
 L.TALLHEALTHBAR_TITLE = "더 높은 생명력 막대"
-L.TALLHEALTHBAR_DESC = "내 생명력 막대의 높이를 두 배로 늘리고 그 위로 이름을 옮깁니다."
+L.TALLHEALTHBAR_DESC = "선택한 개체창의 생명력 막대 높이를 두 배로 늘리고 그 위로 이름을 옮깁니다."
+L.TALLHEALTHBAR_PLAYER = "플레이어 개체창"
+L.TALLHEALTHBAR_PLAYER_DESC = "내 생명력 막대를 더 높게 만듭니다."
+L.TALLHEALTHBAR_TARGET = "대상 창"
+L.TALLHEALTHBAR_TARGET_DESC = "대상의 생명력 막대를 더 높게 만듭니다. 이름 뒤의 색상도 이름과 함께 위로 옮겨집니다."
+L.TALLHEALTHBAR_FOCUS = "주시 개체창"
+L.TALLHEALTHBAR_FOCUS_DESC = "주시 개체창에도 똑같이 적용합니다."
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "초상화 용 장식"
 L.PLAYERPORTRAIT_TITLE = "플레이어 초상화"

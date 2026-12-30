@@ -23,6 +23,7 @@ module.group = "units"
 -- Two parts draw their own art in place of Blizzard's on a player frame's container, Druid Mana Bar
 -- (art with a third bar) and Taller Health Bar (art without the divider), and both can be on. By
 -- container: which of them does, and Druid Mana Bar's art, which is hidden while Taller Health Bar draws.
+-- Taller Health Bar does the same on the target and focus frames' containers.
 local internal = { art = setmetatable({}, { __mode = "k" }) }
 module.internal = internal
 

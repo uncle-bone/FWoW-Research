@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { seasonOn, SEASON_IDS } from './calendar';
+import { seasonOn, SEASON_IDS, type SeasonId } from './calendar';
 
 /** On a development server, `?season=halloween` shows that look on any day. */
 function today() {
@@ -24,13 +24,17 @@ export function useSeason() {
   return { season, art };
 }
 
-const STORE = 'af.season-overlay';
+const STORE = (season: SeasonId) => `af.season.${season}`;
+/** Until 2026-12-30 the button stopped only the overlay, for all looks at once. Who stopped it starts with the looks off. */
+const OLD_STORE = 'af.season-overlay';
 
-/** Whether the overlay moves: yes, unless the visitor stopped it here or asks their system for less motion. */
-export function useOverlay() {
-  const [moving, setMoving] = useState(() => localStorage.getItem(STORE) !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
-  return [moving, () => {
-    localStorage.setItem(STORE, moving ? 'off' : 'on');
-    setMoving(!moving);
+/** Whether the visitor wants this look, chosen per look and kept in the browser. Off turns off everything the look has. */
+export function useSeasonSwitch(season: SeasonId | undefined) {
+  const [chosen, setChosen] = useState<Partial<Record<SeasonId, boolean>>>({});
+  if (!season) return [false, () => {}] as const;
+  const on = chosen[season] ?? (localStorage.getItem(STORE(season)) ?? localStorage.getItem(OLD_STORE)) !== 'off';
+  return [on, () => {
+    localStorage.setItem(STORE(season), on ? 'off' : 'on');
+    setChosen({ ...chosen, [season]: !on });
   }] as const;
 }

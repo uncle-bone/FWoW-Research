@@ -77,6 +77,11 @@ check("GetInstance: bosses in order with loot and minute, entrance, quests, rare
   and inst.bosses[1].npcs[2] == 62 and inst.bosses[1].items[2] == 5187 and inst.bosses[1].minute == 7.5 and inst.bosses[2].name == nil and inst.quests[1] == 166
   and inst.rares[1] == 599 and inst.runs.cleared == 3 and inst.rooms.go["A>B"] == 2)
 check("GetInstance: text ids, unknown ids; Instances", A.GetInstance("36").id == 36 and A.GetInstance(1) == nil and A.GetInstance() == nil and A.Instances()[1] == 36)
+check("GetInstance: no portal known", inst.portal == nil and inst.gates == nil)
+ForeverDB.inst[229] = { n = "Blackrock Spire", a = { 1583 } }; ForeverDB.dng = { [1583] = { "Blackrock Spire", 51, { 1427, 348, 853 }, 229 } }
+ForeverDB.spf = { Entrances = { ["229"] = { map = 0, x = -7522.5, y = -1233, z = 287.2, names = { "Lower Blackrock Spire", "Upper Blackrock Spire" } } } }
+local spire = A.GetInstance(229); check("GetInstance: the portal, and that the entrances are only the mountain's gates", spire.gates == true and spire.portal.z == 287.2 and spire.portal.names[2] == "Upper Blackrock Spire")
+ForeverDB.inst[229], ForeverDB.dng, ForeverDB.spf = nil, nil, nil
 inst.bosses[1].items[1] = 0
 check("GetInstance: a copy", ForeverDB.inst[36].b[1].i[1] == 872)
 ForeverDB.drop[772] = { 6, 4000 }

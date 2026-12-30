@@ -93,6 +93,56 @@ export const QUERIES = {
 `,
 };
 
+/**
+ * Questions of the weekly report. The server does not run these: one guild's week costs about a quarter of an
+ * hourly allowance, and the site's own is shared by every visitor. They need the visitor's own sign-in.
+ */
+export const GUILD_QUERIES = {
+  guild: /* GraphQL */ `
+  query Guild($guild: Int!) {
+    guildData { guild(id: $guild) { id name server { region { slug } } } }
+  }
+`,
+  reportGuild: /* GraphQL */ `
+  query ReportGuild($code: String!) {
+    reportData { report(code: $code) { guild { id name server { region { slug } } } } }
+  }
+`,
+  characterGuild: /* GraphQL */ `
+  query CharacterGuild($character: Int!) {
+    characterData { character(id: $character) { guilds { id name server { region { slug } } } } }
+  }
+`,
+  guildLogs: /* GraphQL */ `
+  query GuildLogs($guild: Int!, $start: Float!, $end: Float!, $page: Int!) {
+    reportData {
+      reports(guildID: $guild, startTime: $start, endTime: $end, limit: 100, page: $page) {
+        has_more_pages
+        data { code title startTime endTime }
+      }
+    }
+  }
+`,
+  roster: /* GraphQL */ `
+  query Roster($guild: Int!, $page: Int!) {
+    characterData { characters(guildID: $guild, limit: 100, page: $page) { has_more_pages data { id name } } }
+  }
+`,
+  /** Every ranked kill of a report. Asking for fewer fights is not cheaper. */
+  parses: /* GraphQL */ `
+  query Parses($code: String!) {
+    reportData { report(code: $code) { dps: rankings(playerMetric: dps) hps: rankings(playerMetric: hps) } }
+  }
+`,
+  /** One character's newest logs, those uploaded without a guild included. */
+  characterLogs: /* GraphQL */ `
+  query CharacterLogs($character: Int!, $page: Int!) {
+    characterData { character(id: $character) { recentReports(limit: 100, page: $page) { has_more_pages data { code title startTime endTime } } } }
+  }
+`,
+};
+export type GuildQueryName = keyof typeof GUILD_QUERIES;
+
 /** The filter for the consumed query: only these abilities, only their uses, buff changes and damage (some log nothing else). */
 export const consumedFilter = (abilities: number[]) =>
   `ability.id IN (${abilities.join(',')}) AND type IN ("applybuff","refreshbuff","removebuff","cast","damage")`;

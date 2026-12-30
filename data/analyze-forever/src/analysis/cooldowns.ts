@@ -1,7 +1,6 @@
 /**
- * Major cooldowns for the replay: who used one, and who has its effect for how long. Major is decided by
- * hand: a cooldown of 3 minutes or more that adds damage or healing, or saves someone. docs/callouts.md
- * lists what is left out.
+ * Major cooldowns for the replay: who used one, and who has its effect for how long. Which are major is
+ * decided by hand; knowledge/shared/major-cooldowns.md says how, and lists what is left out.
  */
 import type { FightData, Report } from '../types';
 
@@ -11,28 +10,24 @@ export interface Cooldowns { uses: CooldownUse[]; effects: CooldownEffect[] }
 
 /**
  * By spell name, so every rank counts. The effect is the buff of the same name, on whoever has it, unless
- * it only counts on its caster, lasts a fixed time the log does not show, or there is none.
+ * it only counts on its caster, lasts a fixed time the log does not show, or there is none. What each does is
+ * told to players in knowledge/shared/major-cooldowns.md.
  */
-const COOLDOWNS: Record<string, 'buff' | 'caster' | 'none' | number> = {
-  // Warrior
-  Recklessness: 'buff', 'Death Wish': 'buff', Retaliation: 'buff', 'Shield Wall': 'buff', 'Last Stand': 'buff', 'Challenging Shout': 'none',
-  // Paladin
-  'Divine Shield': 'buff', 'Divine Protection': 'buff', 'Blessing of Protection': 'buff', "Templar's Bulwark": 'buff', 'Lay on Hands': 'none', 'Divine Intervention': 'buff',
-  // Priest
-  'Power Infusion': 'buff', 'Contingency Plan': 'buff', 'Desperate Prayer': 'none', Lightwell: 'none',
-  // Druid. Tranquility's buff is on the whole group.
-  Innervate: 'buff', Tranquility: 'caster', Rebirth: 'none', 'Frenzied Regeneration': 'buff', "Nature's Swiftness": 'buff', 'Challenging Roar': 'none',
-  // Shaman. The log shows the totem going down, not how long it stands.
-  'Mana Tide Totem': 12_000, 'Rage of the Farseer': 'buff',
-  // Mage
-  'Arcane Power': 'buff', 'Presence of Mind': 'buff', Combustion: 'buff', Evocation: 'buff', 'Ice Block': 'buff', 'Cold Snap': 'none',
-  // Rogue and hunter
-  'Adrenaline Rush': 'buff', Evasion: 'buff', Preparation: 'none', 'Rapid Fire': 'buff', Deterrence: 'buff', Readiness: 'none',
-  // Racial
-  "Elune's Light": 'buff', Berserking: 'buff',
+type Effect = 'buff' | 'caster' | 'none' | number;
+export const COOLDOWNS_BY_CLASS: Record<string, Record<string, Effect>> = {
+  Warrior: { Recklessness: 'buff', 'Death Wish': 'buff', Retaliation: 'buff', 'Shield Wall': 'buff', 'Last Stand': 'buff', 'Challenging Shout': 'none' },
+  Paladin: { 'Divine Shield': 'buff', 'Divine Protection': 'buff', 'Blessing of Protection': 'buff', "Templar's Bulwark": 'buff', 'Lay on Hands': 'none', 'Divine Intervention': 'buff' },
+  Hunter: { 'Rapid Fire': 'buff', Deterrence: 'buff', Readiness: 'none' },
+  Rogue: { 'Adrenaline Rush': 'buff', 'Cold Blood': 'buff', Evasion: 'buff', Preparation: 'none' },
+  Priest: { 'Power Infusion': 'buff', 'Contingency Plan': 'buff', 'Desperate Prayer': 'none', 'Divine Grace': 'none', Lightwell: 'none' },
+  // The log shows the totem going down, not how long it stands.
+  Shaman: { "Nature's Swiftness": 'buff', 'Mana Tide Totem': 12_000, 'Rage of the Farseer': 'buff' },
+  Mage: { 'Arcane Power': 'buff', 'Presence of Mind': 'buff', Combustion: 'buff', Evocation: 'buff', 'Ice Block': 'buff', 'Cold Snap': 'none' },
+  // Tranquility's buff is on the whole group.
+  Druid: { Innervate: 'buff', Tranquility: 'caster', Rebirth: 'none', 'Frenzied Regeneration': 'buff', "Nature's Swiftness": 'buff', 'Challenging Roar': 'none' },
+  Racials: { "Elune's Light": 'buff', Berserking: 'buff' },
 };
-
-export const MAJOR_COOLDOWNS = Object.keys(COOLDOWNS);
+const COOLDOWNS: Record<string, Effect> = Object.assign({}, ...Object.values(COOLDOWNS_BY_CLASS));
 
 export function findCooldowns(report: Report, data: FightData): Cooldowns {
   const players = new Set(data.fight.friendlyPlayers), end = data.fight.endTime - data.fight.startTime;

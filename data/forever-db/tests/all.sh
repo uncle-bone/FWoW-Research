@@ -9,3 +9,4 @@ lua5.1 tests/bugreport_test.lua ForeverDB_Collector/BugReport.lua
 lua5.1 tests/bugbutton_test.lua ForeverDB_BugButton/BugButton.lua
 lua5.1 tests/lockpick_test.lua
 lua5.1 tests/skillups_test.lua
+lua5.1 tests/dbbuilder_test.lua

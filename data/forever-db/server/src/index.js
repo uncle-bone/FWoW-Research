@@ -38,7 +38,7 @@ const MAX_QREC = 24 * 1024 * 1024;         // the owner's Questicus recording of
 const RESEND_MS = 5 * 60000;            // a fresh copy of the same batch at most every 5 minutes (each /reload saves one)
 const CHAT_KEEP = 500;
 const CHAT_GAP_MS = 1500;
-const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "gift", "relay", "lootq", "corpse", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick"];
+const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "gift", "relay", "lootq", "corpse", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick", "trn", "rback"];
 
 // the sender's network address, as a short hash (never stored as it is): one address's daily upload space
 async function ipKey(request) {
@@ -188,7 +188,7 @@ export class Hub extends DurableObject {
       if (path === "upload" && request.method === "POST") return this.upload(request, url, u);
       if (path === "owner/qrec" && request.method === "POST") return this.qrec(request, url, u);
       if (path.startsWith("dev/")) return this.dev.handle(path, request, url, u);
-      if (path === "presence" || path === "owner/collectors" || path === "owner/collector") return this.collectors.handle(path, request, url, u);
+      if (path === "presence" || path === "builder/finds" || path === "owner/points" || path === "owner/collectors" || path === "owner/collector") return this.collectors.handle(path, request, url, u, path === "builder/finds" ? await ipKey(request) : null);
       if (path.startsWith("routes/") || path === "owner/routes" || path === "owner/route" || path === "owner/rshot") return this.routes.handle(path, request, url, u);
       if (path.startsWith("testing/") || path === "owner/tests" || path === "owner/test" || path === "owner/void" || path === "owner/approve" || path === "owner/tshot") return this.testing.handle(path, request, url, u);
       if (Talk.ROUTES.has(path)) return this.talk.handle(path, request, url, u);
@@ -480,7 +480,7 @@ export class Hub extends DurableObject {
     if (b.unmuteNick) this.sql.exec("UPDATE users SET muted = 0 WHERE lower(nick) = lower(?)", String(b.unmuteNick));
     if (b.dropUploadsOfNick) {
       const u = this.one("SELECT id FROM users WHERE lower(nick) = lower(?)", String(b.dropUploadsOfNick));
-      if (u) { for (const t of ["uploads", "blobs", "syncs"]) this.sql.exec(`DELETE FROM ${t} WHERE user = ?`, u.id); this.rebuildSums(); }
+      if (u) { for (const t of ["uploads", "blobs", "syncs"]) this.sql.exec(`DELETE FROM ${t} WHERE user = ?`, u.id); this.collectors.dropFinds(u.id); this.rebuildSums(); }
     }
     return json({ ok: true });
   }

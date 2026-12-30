@@ -32,10 +32,19 @@ export interface Env {
   /** A Warcraft Logs client with a secret ("Public Client" not ticked). */
   WCL_CLIENT_ID?: string;
   WCL_CLIENT_SECRET?: string;
+  /** Questions about the weekly report (ask.ts): the API trigger of their Claude Code task. */
+  CLAUDE_ASK_URL?: string;
+  CLAUDE_ASK_TOKEN?: string;
+  /** Cloudflare Access: the team's name and the application's audience tag. Neither is secret. */
+  ACCESS_TEAM?: string;
+  ACCESS_AUD?: string;
+  /** Only in .dev.vars: "1" lets anyone ask, because there is no Access in front of a local Worker. */
+  ASK_LOCAL?: string;
   /** The Discord bot, see gateway.ts. */
   BOT: { idFromName(name: string): unknown; get(id: unknown): { fetch(url: string, init?: RequestInit): Promise<Response> } };
   REPORT_LIMIT: RateLimit;
   WCL_LIMIT: RateLimit;
+  ASK_LIMIT: RateLimit;
 }
 
 export const reply = (status: number, error?: string, extra?: Record<string, unknown>) => Response.json(error ? { error, ...extra } : { ok: true, ...extra }, {

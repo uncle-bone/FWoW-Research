@@ -40,6 +40,8 @@ export function Turnstile({ onToken, onError }: { onToken: (token: string | null
       api = loaded;
       id = loaded.render(host.current, {
         sitekey: SITE_KEY, action: 'report', theme: 'dark', size: 'flexible',
+        // The widget is in managed mode: Cloudflare decides who has to tick a box, and only they see it.
+        appearance: 'interaction-only',
         callback: (token: string) => callbacks.current.onToken(token),
         'expired-callback': () => callbacks.current.onToken(null),
         'error-callback': () => { callbacks.current.onError(); return true; },

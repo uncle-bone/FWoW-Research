@@ -187,6 +187,7 @@ The table covers npm packages in the pinned lockfile, including development and 
 | has-tostringtag@1.0.2 | MIT |
 | hasown@2.0.4 | MIT |
 | humanize-ms@1.2.1 | MIT |
+| jose@6.3.1 | MIT |
 | js-tokens@4.0.0 | MIT |
 | jsesc@3.1.0 | MIT |
 | json5@2.2.3 | MIT |

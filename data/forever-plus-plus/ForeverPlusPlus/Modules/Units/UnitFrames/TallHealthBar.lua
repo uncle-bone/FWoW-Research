@@ -1,6 +1,9 @@
 -- Unit Frames' Taller Health Bar: use the player's name strip for health too. Camelot's
 -- PlayerFrame.lua sets the bar and its shared mask on both art swaps. Mainline's PlayerFrame.xml
 -- centers the texts on the container and anchors animated loss and predictions to the bar.
+--
+-- This file has the part, its options, and the player frame. The target and focus frames, off by
+-- default, are TallTargetBar.lua's, since Blizzard lays those out again on every new target.
 local _, ns = ...
 
 local C_Texture, InCombatLockdown, ipairs = C_Texture, InCombatLockdown, ipairs
@@ -9,9 +12,24 @@ local L = ns.L
 local module = ns.modules.UnitFrames:NewPart({
     key = "tallHealthBar", name = L.TALLHEALTHBAR_TITLE, description = L.TALLHEALTHBAR_DESC,
     section = L.TALLHEALTHBAR_TITLE,
-}, { tallHealthBar = false })
+}, {
+    tallHealthBar = false,
+    tallPlayer = true,
+    tallTarget = false,
+    tallFocus = false,
+})
 module.added = "2.0.0"
 local internal = ns.modules.UnitFrames.internal
+
+module:AddOptions({
+    { key = "tallPlayer", name = L.TALLHEALTHBAR_PLAYER, description = L.TALLHEALTHBAR_PLAYER_DESC },
+    { key = "tallTarget", name = L.TALLHEALTHBAR_TARGET, description = L.TALLHEALTHBAR_TARGET_DESC },
+    { key = "tallFocus", name = L.TALLHEALTHBAR_FOCUS, description = L.TALLHEALTHBAR_FOCUS_DESC },
+})
+
+-- What this file and TallTargetBar.lua share.
+local Tall = {}
+internal.Tall = Tall
 
 -- Every number below is from build 1.60.1.71619: Camelot's PlayerFrame.lua and Mainline's
 -- PlayerFrame.xml (Gethe's `forever` branch), and the pixels of the client's own art, in the frame's
@@ -61,11 +79,12 @@ local CENTER_X, CENTER_Y = 116, 50 -- of the frame, where Camelot centers the ag
 -- By container: our pieces of the art and of the aggro glow, and whether each shows.
 local drawn = setmetatable({}, { __mode = "k" })
 
-local function atlasInfo(name)
+function Tall.AtlasInfo(name)
     local info = C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(name)
     return info and info.file and info.leftTexCoord and info.width and info.width > 0 and info.height > 0
         and info or nil
 end
+local atlasInfo = Tall.AtlasInfo
 
 -- Shows on `texture`, which has the atlas's file (SetTexture), the part of the atlas between two
 -- points of it, in its own units.
@@ -76,12 +95,25 @@ local function crop(texture, info, left, top, right, bottom)
         info.topTexCoord + top * down, info.topTexCoord + bottom * down)
 end
 
-local function newPiece(container, layer, level)
+function Tall.NewPiece(container, layer, level)
     local piece = container:CreateTexture(nil, layer, nil, level)
     piece:SetSnapToPixelGrid(false) -- as the art itself is drawn
     piece:SetTexelSnappingBias(0)
     piece:Hide()
     return piece
+end
+local newPiece = Tall.NewPiece
+
+-- Draws on `piece` its part of the art of `info`, whose top left corner is at `artX`, `artY` on the
+-- frame: `place` is { left, top, right, bottom, from top, from bottom, from left }, where a missing
+-- bottom is the art's own and a missing "from" is where the piece itself is.
+function Tall.Place(piece, container, info, place, artX, artY)
+    local left, top, right, bottom = place[1], place[2], place[3], place[4] or artY + info.height
+    local from = (place[7] or left) - artX
+    piece:SetTexture(info.file)
+    piece:SetSize(right - left, bottom - top)
+    piece:SetPoint("TOPLEFT", container, "TOPLEFT", left, -top)
+    crop(piece, info, from, (place[5] or top) - artY, from + right - left, (place[6] or bottom) - artY)
 end
 
 -- Whether the art with a third power bar is the one to draw: Blizzard's bar, or Druid Mana Bar's.
@@ -98,11 +130,7 @@ local function drawArt(container)
     end
     for i, place in ipairs(PIECES) do
         local piece = drawn[container].art[i]
-        local left, top, right, bottom = place[1], place[2], place[3], place[4] or ART_Y + info.height
-        piece:SetTexture(info.file)
-        piece:SetSize(right - left, bottom - top)
-        piece:SetPoint("TOPLEFT", container, "TOPLEFT", left, -top)
-        crop(piece, info, left - ART_X, (place[5] or top) - ART_Y, right - ART_X, (place[6] or bottom) - ART_Y)
+        Tall.Place(piece, container, info, place, ART_X, ART_Y)
         piece:Show()
     end
     return true
@@ -222,7 +250,8 @@ module.preview = {
     stage = "unitframes",
     situations = {},
     paint = function(stage, on)
-        layout(stage.player, on)
+        layout(stage.player, on and module.db.tallPlayer)
+        Tall.LayoutTarget(stage.target, on and module.db.tallTarget)
     end,
 }
 
@@ -264,17 +293,24 @@ local pending
 local function apply()
     pending = false
     local frame = _G.PlayerFrame
-    layout(frame, module.enabled and frame and frame.state ~= "vehicle")
+    layout(frame, module.enabled and module.db.tallPlayer and frame and frame.state ~= "vehicle")
+    for _, target in ipairs(Tall.TARGETS) do
+        Tall.LayoutTarget(_G[target.frame], module.enabled and module.db[target.key], target.unit)
+    end
+end
+
+local function later()
+    if not pending then
+        pending = true
+        ns.AfterCombat(apply)
+    end
 end
 
 local function queue()
     if InCombatLockdown() then
         uncover()
     end
-    if not pending then
-        pending = true
-        ns.AfterCombat(apply)
-    end
+    later()
 end
 
 -- Blizzard has just set its glows' atlases and sizes, so each shows whole again until ours is laid
@@ -298,7 +334,12 @@ function module:OnEnable()
     self:Hook(flash, "Show", onFlashShow)
     self:Hook(flash, "Hide", onFlashHide)
     self:Hook(flash, "SetVertexColor", onFlashColor)
+    Tall.HookTargets(self)
     queue()
+end
+
+function module:OnOptionChanged()
+    later()
 end
 
 function module:OnDisable()
@@ -306,5 +347,6 @@ function module:OnDisable()
     if ours then
         ours.aggro = false -- not followed from here on
     end
+    Tall.ForgetAggro()
     queue()
 end

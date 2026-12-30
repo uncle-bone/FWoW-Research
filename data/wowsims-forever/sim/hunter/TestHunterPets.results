@@ -503,6 +503,14 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestHunterPets-AllItems-BurstofKnowledge-11832"
+ value: {
+  dps: 683.43327
+  tps: 449.91628
+  dtps: 4.12468
+ }
+}
+dps_results: {
  key: "TestHunterPets-AllItems-CadaverousGarb"
  value: {
   dps: 635.14194
@@ -1710,6 +1718,14 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestHunterPets-AllItems-LeftTuskofUmbrinoth-278990"
+ value: {
+  dps: 690.30718
+  tps: 456.37193
+  dtps: 4.34019
+ }
+}
+dps_results: {
  key: "TestHunterPets-AllItems-LegwrapsofGatheringFlame-278970"
  value: {
   dps: 671.24694
@@ -1851,6 +1867,14 @@ dps_results: {
   dps: 684.18818
   tps: 452.44504
   dtps: 4.32571
+ }
+}
+dps_results: {
+ key: "TestHunterPets-AllItems-MindCarver-18396"
+ value: {
+  dps: 661.9305
+  tps: 436.26978
+  dtps: 3.92743
  }
 }
 dps_results: {
@@ -2122,6 +2146,14 @@ dps_results: {
  value: {
   dps: 663.31183
   tps: 419.85904
+  dtps: 4.49732
+ }
+}
+dps_results: {
+ key: "TestHunterPets-AllItems-RobesofInsight-940"
+ value: {
+  dps: 665.61231
+  tps: 438.66074
   dtps: 4.49732
  }
 }

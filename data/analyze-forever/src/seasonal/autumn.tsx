@@ -1,8 +1,10 @@
+import { FestivalGuest, Pupil, Turkey, Witch } from './icons';
 import { At, BAT, Garland, Glow, Ground, HEART, LEAF, Mark, Pumpkin, Shade, flags, type Look } from './parts';
 import { STARS } from './winter';
 
 /** A set square: the mark with a hole and a scale. */
 export const backToSchool: Look = {
+  name: 'Back to school', Icon: Pupil,
   Mark: () => (
     <>
       <path fillRule="evenodd" d="M0 -110 L62 0 H-62Z M0 -62 L-29 -18 H29Z" fill="#d2912d" stroke="#d2912d" strokeWidth="5" strokeLinejoin="round" />
@@ -40,6 +42,7 @@ const Beer = ({ x, flip = 1 }: { x: number; flip?: number }) => (
 const PRETZEL = 'M0 8 C-20 -2 -18 -22 -6 -18 C4 -14 2 0 -10 8 M0 8 C20 -2 18 -22 6 -18 C-4 -14 -2 0 10 8';
 
 export const oktoberfest: Look = {
+  name: 'Oktoberfest', Icon: FestivalGuest,
   Mark: () => (
     <>
       <Mark light="#f4f8ff" dark="#f4f8ff"><path d={LOZENGES} fill="#3b7cc4" /><Shade /></Mark>
@@ -64,6 +67,7 @@ export const oktoberfest: Look = {
 const Bat = ({ x, y, s, color = '#5d4a86' }: { x: number; y: number; s: number; color?: string }) => <At x={x} y={y} s={s}><path d={BAT} fill={color} /></At>;
 
 export const halloween: Look = {
+  name: 'Halloween', Icon: Witch,
   Mark: () => (
     <>
       <Mark light="#f39a3d" dark="#c4601c" />
@@ -87,13 +91,14 @@ export const halloween: Look = {
     </>
   ),
   Garland: () => <Garland rope="#5d4a86" items={[0, 1, 2, 3, 4, 5].map((i) => i % 2 ? <At x={0} y={8} s={0.8}><path d={BAT} fill="#8d6fc4" /></At> : <Pumpkin x={0} y={18} s={0.62} face />)} />,
-  overlay: { name: 'bats', kind: 'drift', shapes: [BAT], colors: ['#8d6fc4', '#6a529c', '#b59be0'], count: 26, size: [18, 44], across: [40, 130], down: [-14, 10] },
+  overlay: { kind: 'drift', shapes: [BAT], colors: ['#8d6fc4', '#6a529c', '#b59be0'], count: 26, size: [18, 44], across: [40, 130], down: [-14, 10] },
 };
 
 const Leaf = ({ x, y, s = 1, r = 0, color }: { x: number; y: number; s?: number; r?: number; color: string }) => <At x={x} y={y} s={s} r={r}><path d={LEAF} fill={color} /></At>;
 
 /** A slice of pumpkin pie. */
 export const thanksgiving: Look = {
+  name: 'Thanksgiving', Icon: Turkey,
   Mark: () => (
     <>
       <Mark light="#e08e3f" dark="#b5622a"><circle cx="-22" cy="-30" r="2.5" fill="#b5622a" /><circle cx="22" cy="-34" r="2.5" fill="#8f4a1c" /><circle cx="-8" cy="-66" r="2.5" fill="#b5622a" /></Mark>
@@ -115,5 +120,5 @@ export const thanksgiving: Look = {
       <Leaf x={296} y={202} s={1.3} r={15} color="#c9502c" /><Leaf x={366} y={202} s={1.4} r={-30} color="#e0a03c" /><Leaf x={52} y={205} r={40} color="#d97a2b" />
     </>
   ),
-  overlay: { name: 'leaves', kind: 'drift', shapes: [LEAF], colors: ['#c9502c', '#e0a03c', '#a83a2a', '#d97a2b'], count: 46, size: [12, 28], across: [10, 40], down: [22, 58], spin: true },
+  overlay: { kind: 'drift', shapes: [LEAF], colors: ['#c9502c', '#e0a03c', '#a83a2a', '#d97a2b'], count: 46, size: [12, 28], across: [10, 40], down: [22, 58], spin: true },
 };

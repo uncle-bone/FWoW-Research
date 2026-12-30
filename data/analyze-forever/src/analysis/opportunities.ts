@@ -15,14 +15,14 @@ export interface Opportunities {
   dispels?: Partial<Record<School, number[]>>;
 }
 
-/** From the bosses' spell tooltips; every id was seen in a real pull. docs/callouts.md says what is left out. */
+/** From the bosses' spell tooltips; every id was seen in a real pull. knowledge/shared/opportunities.md says what is left out. */
 const OPPORTUNITIES: Guides<Opportunities> = {
   '1.60.1': {
     Onyxia: { fears: [22686] },
     'Khalith the Dreadspinner': { dispels: { Poison: [1292328] } },
     Amethrax: { dispels: { Magic: [1300193] } },
     'Bandalar, Summit Guardian': { dispels: { Magic: [1250381] } },
-    'Time-Lost Battalion': { dispels: { Magic: [1290729], Curse: [1313152], Poison: [1294208] } },
+    'Time-Lost Battalion': { dispels: { Magic: [1290729], Curse: [1313152, 1313153], Poison: [1294208] } },
     'Sylvestris Dusksong': { dispels: { Curse: [1272973] } },
     'Kathris the Haunted': { fears: [1294620], dispels: { Curse: [1289435] } },
     'Elder Minderel': { dispels: { Curse: [1288558], Poison: [1288559], Disease: [1288560] } },
@@ -42,6 +42,9 @@ export const CLASSES: Record<School, string[]> = {
 };
 /** None of these has a cooldown, so whoever is not already using one is free to. */
 const DISPEL = /^(Dispel Magic|Cleanse|Purify|Remove Curse|Remove Lesser Curse|(Cure|Abolish) (Poison|Disease)|(Poison|Disease) Cleansing Totem)\b/;
+/** A Felhunter eats magic off the raid by itself, so it gets longer than a player before the debuff counts as missed. */
+const DEVOUR = /^Devour Magic\b/;
+export const DEVOUR_TIME = 3000;
 /** Keeps working on its target after the cast. */
 const ABOLISH = /^Abolish /;
 /** Their range in yards. */
@@ -56,7 +59,7 @@ const TREMOR = /^Tremor Totem\b/;
 /** A shaman has one earth totem at a time, so another one replaces Tremor. */
 const EARTH = /^(Tremor|Stoneskin|Stoneclaw|Strength of Earth|Earthbind) Totem\b/;
 const RECALL = /^Totemic Recall\b/;
-const TOTEM_LASTS = 300_000;
+export const TOTEM_LASTS = 300_000;
 
 /** A totem put down or called back, in time from the pull (negative before it). */
 export interface TotemCast { t: number; sourceID: number; abilityID: number }
@@ -108,10 +111,12 @@ export function findOpportunities(report: Report, data: FightData, version: stri
 
   // ---------- Debuffs nobody took off ----------
   const cures = casts.filter((e) => DISPEL.test(name(e.abilityID)));
+  const devoured = data.events.filter((e) => e.type === 'cast' && DEVOUR.test(name(e.abilityID)));
   const abolishing = [...new Set(cures.map((e) => e.abilityID))].filter((id) => ABOLISH.test(name(id))).flatMap((id) => log.auras(id));
   const dispels = Object.entries(list.dispels ?? {}).flatMap(([school, spells]) => spells.flatMap((spell) => {
     const missed = log.auras(spell).filter((a) => log.players.has(a.id) && a.to - a.from > REACTION
       && !cures.some((e) => e.targetID === a.id && e.t >= a.from && e.t <= a.from + REACTION)
+      && !devoured.some((e) => e.targetID === a.id && e.t >= a.from && e.t <= a.from + DEVOUR_TIME)
       && !abolishing.some((b) => b.id === a.id && b.from <= a.from + REACTION && b.to >= a.from));
     return runs(missed.map((a) => ({ ...a, t: a.from + REACTION })), SAME_LINE).flatMap((group): Callout[] => {
       const from = group[0]!.from, t = group.at(-1)!.t;

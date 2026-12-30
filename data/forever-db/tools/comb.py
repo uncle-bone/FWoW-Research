@@ -54,6 +54,7 @@ TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "
           "lootw",                                                                                # weekly loot tallies (v8)
           "lootq",                                                                                # quest items: only corpses looted while needed
           "skup",                                                                                 # crafts, nodes, skinned creatures, catches: tries and skill points
+          "trn", "rback",                                                                         # trainers opened, rares seen again after a kill
           "pick",                                                                                 # picked pockets
           "cstat", "cdead", "cproc",                                                              # combat log: armor, damage, timings ...; deaths; procs
           "lpick",                                                                                # lockpicks and how many gave a skill point
@@ -218,6 +219,7 @@ class Comb:
         self.umap = set((db.get("umap") or {}).keys())
         self.npc_names = {(r[0] or "").lower() for r in (db.get("npc") or {}).values() if isinstance(r, list) and r}
         self.votes = defaultdict(set)     # what each unusual entry is: senders that reported it
+        self.back = {}                   # rare -> {sender: seconds}
         self._real = None
         self.maps, self.found = None, defaultdict(set)      # nspawn: map rows; (npc, continent) -> {(x, y, sender)}
         self.inc_items, self.inc_npcs = set(), set()
@@ -321,6 +323,9 @@ class Comb:
                     self.blocked.add(s)
             for v in self.votes.values():
                 v -= self.blocked
+            for b in self.back.values():
+                for s in self.blocked & set(b):
+                    del b[s]
             for f in self.found.values():
                 f -= {p for p in f if p[2] in self.blocked}
         for name, _, data in wrong:
@@ -344,7 +349,7 @@ class Comb:
         self.foreign = isinstance(data.get("loc"), str) and not data["loc"].startswith("en")
         relay_q = var == "QuesticusCollect"
         for t, v in data.items():
-            if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink", "ahseen", "runCur", "cleared", "peers",
+            if t in ("recent", "pend", "rpend", "rkill", "relay", "relayAck", "sink", "ahseen", "runCur", "cleared", "peers",
                      "installSaid", "installAt", "clogOn", "clogSaid") or t == "clog" and v is False:   # the collector's own state
                 continue
             if t in ("ah", "ahsold", "ahscan"):         # auction house: checked and archived by tools/economy.py
@@ -1097,6 +1102,67 @@ class Comb:
                 continue
             out[k] = keep
             self.note("ok", s, "skup", k, "", st)
+        return out or None
+
+    def t_trn(self, tbl, s, st):
+        """trainers opened {npc: {t, s {"Name (Rank 2)": [copper, level, skill, skill needed]}}}: each line waits for a second
+        player who read the same (a price can be lower with a standing), unless it is what the database has already"""
+        out, has = {}, self.db.get("trn") or {}
+        whole = lambda v, hi: num(v) and 0 <= v <= hi and v == int(v)
+        for npc, e in tbl.items():
+            if self.foreign or not self.npc_known("c%s" % npc, "trn", s, st):
+                continue
+            npc, e = str(int(npc)), as_dict(e)
+            rows, bad, wait = {}, 0, 0
+            for name, r in list(as_dict(e.get("s")).items())[:400]:
+                r = (as_list(r) + [None] * 4)[:4]
+                r = [None if v is False else v for v in r]
+                if not good_text(name, 80) or not whole(r[0], MAX_PRICE) or r[1] is not None and not whole(r[1], 60) \
+                        or r[2] is not None and not good_text(r[2], 40) or r[3] is not None and not whole(r[3], 375):
+                    bad += 1
+                    continue
+                r = [int(r[0]), int(r[1]) if r[1] is not None else None, r[2], int(r[3]) if r[3] is not None else None]
+                if as_list(as_dict(has.get(npc)).get(name))[:4] != r and not self.ok_vote(self.unusual("trn", npc, [name] + r, s), s):
+                    wait += 1
+                    continue
+                rows[name] = r
+            if bad:
+                self.note("removed", s, "trn", npc, "%d impossible lines" % bad, st)
+            if wait:
+                self.note("held", s, "trn", npc, "%d lines nobody else read yet (needs %d players)" % (wait, CONFIRM), st)
+            if rows:
+                t = e.get("t")
+                out[npc] = {"t": int(t) if num(t) and 0 < t <= time.time() + 2 * 86400 else 0, "s": rows}
+                self.note("ok", s, "trn", npc, "", st)
+        return out or None
+
+    def t_rback(self, tbl, s, st):
+        """rares seen alive again after a kill {npc: {hi seconds at the latest, n}} - waits for a second player who saw it too"""
+        out = {}
+        for npc, e in tbl.items():
+            e = as_dict(e)
+            hi, n = e.get("hi"), e.get("n")
+            if not self.npc_known("c%s" % npc, "rback", s, st):
+                continue
+            npc = str(int(npc))
+            if not (num(hi) and 60 <= hi <= 86400 and num(n) and 1 <= n <= 10000 and n == int(n)):
+                self.note("removed", s, "rback", npc, "impossible time", st)
+                continue
+            if npc not in (self.db.get("rarenpc") or {}):
+                continue
+            # the time itself needs two players as well: the second shortest one, or a trusted player's own (a made-up 60 s
+            # could never be corrected upwards)
+            key = self.unusual("rback", npc, ["seen"], s)
+            if s in self.votes[key] and not s.startswith("relay-"):
+                b = self.back.setdefault(npc, {})
+                b[s] = min(int(hi), b.get(s, 86400))
+            if not self.ok_vote(key, s):
+                self.note("held", s, "rback", npc, "nobody else saw it again yet (needs %d players)" % CONFIRM, st)
+            else:
+                times = self.back.get(npc) or {}
+                sure = sorted(times.values())[1:2] + [v for k, v in times.items() if self.trusted(k)]
+                out[npc] = {"hi": max([int(hi)] + ([min(sure)] if sure and not self.trusted(s) else [])), "n": int(n)}
+                self.note("ok", s, "rback", npc, "", st)
         return out or None
 
     def t_pick(self, tbl, s, st):

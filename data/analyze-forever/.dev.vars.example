@@ -6,6 +6,13 @@ TURNSTILE_SECRET=1x0000000000000000000000000000000AA
 # The same webhook as the live site: channel settings > Integrations > Webhooks > Copy Webhook URL.
 DISCORD_WEBHOOK_URL=
 
+# Questions about the weekly report (docs/ask.md). These values use the stand-in for the Claude Code task, which
+# `node scripts/ask-local.mjs` starts: the real task sends its plans to the live site, never to this computer.
+CLAUDE_ASK_URL=http://127.0.0.1:8799
+CLAUDE_ASK_TOKEN=local
+# Lets anyone ask, because there is no Cloudflare Access in front of a local Worker. Never set it on the live site.
+ASK_LOCAL=1
+
 # The rest runs the bot locally as well. Leave it empty while the live bot runs, or every message starts
 # two Claude runs.
 # Developer Portal > the app > Bot > Reset Token.

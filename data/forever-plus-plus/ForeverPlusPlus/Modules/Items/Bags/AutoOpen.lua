@@ -4,7 +4,7 @@
 -- new one needs no list; a short list says which to leave for the player. It waits whenever opening
 -- would get in the way: in combat or dead, while a loot, merchant, mail, bank, trade, auction,
 -- quest, gossip, or trainer window is open, while stealthed (opening breaks stealth) or casting,
--- with something on the cursor, and while the bags are nearly full.
+-- with something on the cursor or a spell waiting for an item, and while the bags are nearly full.
 --
 -- A lockbox a Rogue unlocks (Pick Locks on Right Click, PickLocks.lua) is opened as any other
 -- container once its lock is off.
@@ -87,7 +87,7 @@ local function safe()
     if InCombatLockdown() or (UnitIsDeadOrGhost and ns.IsTrueOrSecret(UnitIsDeadOrGhost("player"))) then
         return false
     end
-    if windowOpen() or casting() then
+    if windowOpen() or casting() or ns.Units.SpellWaits() then
         return false
     end
     if (IsStealthed and ns.IsTrueOrSecret(IsStealthed())) or (GetCursorInfo and GetCursorInfo() ~= nil) then

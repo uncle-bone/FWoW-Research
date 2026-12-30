@@ -76,7 +76,8 @@ function module:example()
 end
 
 local function onMerchantShow()
-    if ns.Keys.IsDown(module.db.sellJunkSkipKey) then
+    -- With a spell waiting for an item, a sale would hand the junk to it (Units.SpellWaits).
+    if ns.Keys.IsDown(module.db.sellJunkSkipKey) or ns.Units.SpellWaits() then
         return
     end
     local limit = module.db.buybackOnly and buybackRoom() or nil

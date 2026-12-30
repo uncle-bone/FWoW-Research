@@ -1,0 +1,46 @@
+.week-page { display: flex; flex-direction: column; gap: 16px; }
+.week-page .page-head { margin-bottom: 0; }
+.week-page td.num, .week-page th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.week-page .prep-title { padding-bottom: 10px; margin: 0; }
+.week-steps { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.week-search { display: flex; align-items: center; gap: 12px; }
+.week-search input { width: 320px; background: #000; border: 1px solid var(--control-line); color: var(--text); padding: 9px 12px; font: inherit; }
+.week-absent, .week-raids { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.week-personal { display: inline-flex; align-items: center; gap: 8px; }
+.week-personal button { padding: 4px 10px; font-size: 13px; }
+.week-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 0 16px 10px; font-size: 13px; color: var(--secondary); }
+.week-filters select { margin-left: 4px; padding: 4px 8px; font: inherit; color: var(--text); background: #000; border: 1px solid var(--control-line); }
+.week-scroll { overflow-x: auto; }
+.week-page .spend-table td { vertical-align: middle; }
+.week-detail > td { padding: 12px 16px 14px 44px !important; background: var(--panel-2); white-space: normal !important; }
+.week-bosses { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 16px; margin-bottom: 12px; }
+.week-bosses a { color: var(--text); }
+.week-bosses .parse { display: inline-block; min-width: 30px; text-align: right; margin-right: 4px; }
+.week-raids { margin-bottom: 10px; }
+.week-note { margin: 0; padding: 10px 16px; white-space: normal; border-top: 1px solid var(--line); }
+.week-note a { text-decoration: underline; }
+.week-compare { width: auto !important; min-width: 50%; }
+.week-compare tbody th { background: none; color: var(--secondary); font-weight: 400; border-top: 1px solid var(--line); }
+.week-compare .week-group th { background: var(--panel-2); color: var(--muted); font-size: 12px; font-weight: 600; }
+.week-compare thead td { background: var(--panel-2); border: 0; }
+/* Room is kept for the mark in every cell, so the numbers stay in line. */
+.week-compare td.num { position: relative; padding-right: 28px; }
+.week-compare thead th.num { padding-right: 28px; }
+.week-top { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 10px; color: var(--gold); }
+.week-remove { padding: 0 4px; border: 0; background: none; color: var(--muted); }
+.week-remove:hover { color: var(--text); }
+/* The same width with and without a change, so the numbers beside it stay in line. */
+.week-trend { display: inline-block; width: 46px; padding-left: 8px; font-size: 12px; font-weight: 400; text-align: left; white-space: nowrap; }
+.week-trend > [aria-hidden] { font-size: 9px; margin-right: 3px; vertical-align: 1px; }
+.week-page .sort-btn { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.week-ask-row { display: flex; gap: 8px; padding: 0 16px 10px; }
+.week-ask-row input { flex: 1; min-width: 0; background: #000; border: 1px solid var(--control-line); color: var(--text); padding: 9px 12px; font: inherit; }
+.week-examples { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.week-examples button { padding: 4px 10px; font-size: 13px; }
+.week-turn { margin-bottom: 14px; border-top: 1px solid var(--line); }
+.week-question { margin: 0; padding: 10px 16px; font-weight: 600; white-space: normal; overflow-wrap: anywhere; }
+.week-reason, .week-rules { margin: 0; padding: 0 16px 8px; white-space: normal; }
+.week-rules { padding-top: 8px; }
+.week-page .week-answer { width: auto; min-width: 50%; }
+.week-all { margin: 8px 16px 0; padding: 4px 10px; font-size: 13px; }

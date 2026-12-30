@@ -86,7 +86,15 @@ L.DRUIDMANABAR_FORM_COLOR_DESC = "Füllt die Manaleiste in einem helleren Blau, 
     .. "Manaleiste des Spielerfensters darüber aussieht."
 -- Taller Health Bar
 L.TALLHEALTHBAR_TITLE = "Höhere Gesundheitsleiste"
-L.TALLHEALTHBAR_DESC = "Verdoppelt die Höhe Eurer Gesundheitsleiste und verschiebt Euren Namen darüber."
+L.TALLHEALTHBAR_DESC = "Verdoppelt die Höhe der Gesundheitsleiste auf den Fenstern, die Ihr auswählt, und "
+    .. "verschiebt den Namen darüber."
+L.TALLHEALTHBAR_PLAYER = "Spielerfenster"
+L.TALLHEALTHBAR_PLAYER_DESC = "Macht Eure eigene Gesundheitsleiste höher."
+L.TALLHEALTHBAR_TARGET = "Zielfenster"
+L.TALLHEALTHBAR_TARGET_DESC = "Macht die Gesundheitsleiste Eures Ziels höher. Die Farbe hinter dem Namen wandert "
+    .. "mit nach oben."
+L.TALLHEALTHBAR_FOCUS = "Fokusfenster"
+L.TALLHEALTHBAR_FOCUS_DESC = "Ebenso für das Fokusfenster."
 -- PlayerPortrait
 L.PORTRAITDRAGONS_TITLE = "Porträtdrachen"
 L.PLAYERPORTRAIT_TITLE = "Spielerporträt"

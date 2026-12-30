@@ -55,23 +55,28 @@ const allRuns = async (storage: Storage) => [...(await storage.list<Run>({ prefi
 /** Fixing is optional: without its task, Claude only investigates. */
 const canFix = (env: Env) => Boolean(env.CLAUDE_FIX_URL && env.CLAUDE_FIX_TOKEN);
 
-export async function startRun(env: Env, storage: Storage, kind: Kind, message: string, text: string) {
-  const before = await storage.get<Run>(nameOf(kind, message));
-  const run: Run = { key: before?.key ?? crypto.randomUUID(), kind, message, state: 'waiting', started: Date.now(), tries: (before?.tries ?? 0) + 1 };
-  const [url, token] = kind === 'fix' ? [env.CLAUDE_FIX_URL!, env.CLAUDE_FIX_TOKEN] : [env.CLAUDE_FIRE_URL!, env.CLAUDE_FIRE_TOKEN];
+/** Starts a Claude Code task through its API trigger. Returns the address of its session. */
+export async function fire(url: string, token: string | undefined, text: string) {
   const answer = await fetch(url, {
     method: 'POST',
     headers: {
       Authorization: 'Bearer ' + token, 'Content-Type': 'application/json',
       'anthropic-version': '2023-06-01', 'anthropic-beta': 'experimental-cc-routine-2026-04-01',
     },
-    body: JSON.stringify({ text: `Answer key: ${run.key}\n\n${text}` }),
+    body: JSON.stringify({ text }),
     signal: AbortSignal.timeout(30_000),
   });
   if (answer.status === 429) throw new ClaudeBusy(Date.now() + 1000 * (Number(answer.headers.get('Retry-After')) || 300));
   const result = await answer.json().catch(() => ({})) as { claude_code_session_url?: string; error?: { message?: string } };
   if (!answer.ok) throw new Error(`Claude answered ${answer.status}: ${result.error?.message ?? 'no reason given'}`);
-  run.session = result.claude_code_session_url;
+  return result.claude_code_session_url;
+}
+
+export async function startRun(env: Env, storage: Storage, kind: Kind, message: string, text: string) {
+  const before = await storage.get<Run>(nameOf(kind, message));
+  const run: Run = { key: before?.key ?? crypto.randomUUID(), kind, message, state: 'waiting', started: Date.now(), tries: (before?.tries ?? 0) + 1 };
+  const [url, token] = kind === 'fix' ? [env.CLAUDE_FIX_URL!, env.CLAUDE_FIX_TOKEN] : [env.CLAUDE_FIRE_URL!, env.CLAUDE_FIRE_TOKEN];
+  run.session = await fire(url, token, `Answer key: ${run.key}\n\n${text}`);
   await save(storage, run);
 }
 

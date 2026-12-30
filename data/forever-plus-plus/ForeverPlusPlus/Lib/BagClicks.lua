@@ -3,16 +3,18 @@
 --
 -- Forever forbids addons from answering the targeting cursor themselves (PickupInventoryItem is
 -- ADDON_ACTION_FORBIDDEN there), so this lays an invisible secure button over each matching item.
--- Its right-click does what the module's attributes say; every other click, drag, and the tooltip
--- go through to the bag slot as before. Secure buttons can't be placed in combat, so the overlays
--- leave when combat starts and the bags work as Blizzard's until it ends. Only a bag that is on
--- screen gets overlays: Blizzard's, or a bag addon's whose buttons Lib/BagAddons.lua knows
--- (Baganator, GW2 UI, Bagnon, and the others listed there). The overlays are ours, on UIParent, never children of the other addon's
--- frames, so its windows stay free to hide in combat and nothing of its own is changed.
+-- Its right-click does what the module's attributes say, and any click answers a spell that waits
+-- for an item with the slot's; every other click, drag, and the tooltip go through to the bag slot
+-- as before. Secure buttons can't be placed in combat, so the overlays leave when combat starts and
+-- the bags work as Blizzard's until it ends. Only a bag that is on screen gets overlays: Blizzard's,
+-- or a bag addon's whose buttons Lib/BagAddons.lua knows (Baganator, GW2 UI, Bagnon, and the others
+-- listed there). The overlays are ours, on UIParent, never children of the other addon's frames, so
+-- its windows stay free to hide in combat and nothing of its own is changed.
 local _, ns = ...
 
 local C_Container = C_Container
 local CreateFrame, InCombatLockdown, IsModifierKeyDown = CreateFrame, InCombatLockdown, IsModifierKeyDown
+local IsModifiedClick = IsModifiedClick
 local GameTooltip, UIParent = GameTooltip, UIParent
 local pairs, setmetatable, _G = pairs, setmetatable, _G
 local tremove = table.remove
@@ -36,7 +38,7 @@ end
 local ABOVE = { BACKGROUND = "LOW", LOW = "MEDIUM", MEDIUM = "HIGH", HIGH = "DIALOG", DIALOG = "FULLSCREEN",
     FULLSCREEN = "FULLSCREEN_DIALOG" }
 
-local info = {} -- overlay -> { set, bag, slot, button, value, handled }
+local info = {} -- overlay -> { set, bag, slot, button, value, handled, answered }
 
 -- Whether a plain right-click on the slot uses its item, rather than puts it on. Gear stays the
 -- bag button's: a secure button puts gear on by name (SECURE_ACTIONS.item, SecureTemplates.lua on
@@ -47,10 +49,28 @@ local function usesItem(bag, slot)
     return itemID ~= nil and not (C_Item and C_Item.IsEquippableItem and C_Item.IsEquippableItem(itemID))
 end
 
+-- Whether the click gives the slot's item to a waiting spell (Comprehend Scroll or Pick Lock cast
+-- from an action bar, an enchant), as an unmodified one on Blizzard's bag button does. That is
+-- C_Container.UseContainerItem, which the game refuses from a click an addon passed on
+-- (ADDON_ACTION_FORBIDDEN, issue 121), so the overlay has to do it itself.
+local function answersSpell(mouseButton)
+    return ns.Units.SpellWaits() and not IsModifiedClick()
+        and (mouseButton == "LeftButton" or mouseButton == "RightButton" and not busy())
+end
+
 -- Clicks come on both press and release (the secure template acts on whichever the client's
--- ActionButtonUseKeyDown setting says); everything is worked out again for each.
+-- ActionButtonUseKeyDown setting says); everything is worked out again for each, but for the
+-- release of a press that answered a spell. That one is still aimed at the slot, for a template
+-- that acts on release, and is never passed on: after a press that acted, no spell waits any more,
+-- and Blizzard's button would pick the item up.
 local function onPreClick(self, mouseButton, down)
     local data = info[self]
+    local answered = data.answered
+    data.answered = nil
+    if not down and answered == mouseButton then
+        data.handled = true
+        return
+    end
     local handled = false
     if not InCombatLockdown() then
         self:SetAttribute("type2", nil)
@@ -62,7 +82,14 @@ local function onPreClick(self, mouseButton, down)
         -- that button, and the overlays are laid again.
         local button = data.button
         local moved = button.GetBagID and (button:GetBagID() ~= data.bag or button:GetID() ~= data.slot)
-        if moved then
+        if answersSpell(mouseButton) then
+            -- No action of its own: the secure template gives a waiting spell the item at
+            -- `target-bag` and `target-slot` (OnActionButtonClick, SecureTemplates.lua).
+            self:SetAttribute("target-bag", moved and button:GetBagID() or data.bag)
+            self:SetAttribute("target-slot", moved and button:GetID() or data.slot)
+            data.answered = down and mouseButton or nil
+            handled = true
+        elseif moved then
             data.set:Refresh()
         elseif mouseButton == "RightButton" and not IsModifierKeyDown() and not busy() then
             handled = data.set.click(self, data.value, data.bag, data.slot, down) and true or false
@@ -82,7 +109,8 @@ end
 
 -- Anything the secure click didn't do goes to Blizzard's bag button, as if it had been clicked,
 -- once, on release like Blizzard's: a left click, a click with a modifier, a right-click while a
--- merchant or the bank has the bags, and a right-click on gear (see usesItem). None of those cast.
+-- merchant or the bank has the bags, and a right-click on gear (see usesItem). None of those cast,
+-- since a click that answers a spell never gets here (see answersSpell).
 local function onPostClick(self, mouseButton, down)
     local data = info[self]
     if not down and not data.handled then
@@ -93,6 +121,15 @@ end
 local function onDrag(self)
     local data = info[self]
     C_Container.PickupContainerItem(data.bag, data.slot)
+end
+
+-- The mouse moved a little during a click that answers a spell: like Blizzard's button, never pick
+-- the item up then. Only a secure click may give it to the spell, so a template that acts on
+-- release leaves the spell waiting for another click.
+local function onDragStart(self)
+    if not info[self].answered and not ns.Units.SpellWaits() then
+        onDrag(self)
+    end
 end
 
 local function onEnter(self)
@@ -128,7 +165,7 @@ local function newOverlay(set)
     overlay:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
     overlay:SetScript("PreClick", onPreClick)
     overlay:SetScript("PostClick", onPostClick)
-    overlay:SetScript("OnDragStart", onDrag)
+    overlay:SetScript("OnDragStart", onDragStart)
     overlay:SetScript("OnReceiveDrag", onDrag)
     overlay:SetScript("OnEnter", onEnter)
     overlay:SetScript("OnLeave", onLeave)
@@ -160,7 +197,8 @@ end
 function Set:Place(button, bag, slot, value)
     local overlay = tremove(self.spare) or newOverlay(self)
     local data = info[overlay]
-    data.bag, data.slot, data.button, data.value, data.handled = bag, slot, button, value, false
+    data.bag, data.slot, data.button, data.value = bag, slot, button, value
+    data.handled, data.answered = false, nil
     -- A strata above the bag's: bags are top-level frames, and raising one when it's clicked or
     -- opened lifts its buttons over anything at their own strata.
     overlay:SetFrameStrata(ABOVE[button:GetFrameStrata()] or "DIALOG")

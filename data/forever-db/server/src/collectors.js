@@ -6,7 +6,11 @@ import { readJson, SMALL } from "./body.js";
 //   POST /v1/presence          the app checks in every 3 minutes: { app, wow, running, lastPlayed, game, addonsHash, addons? }  (X-Install)
 //                              answers { needAddons } when the server doesn't have that addon list yet
 //   GET  /v1/owner/collectors  everyone, newest activity first, + totals and the most used addons                     (X-Install, owner)
+//   POST /v1/builder/finds      { finds: [{ k, t }] } what a player found with DB-Builder -> { ok, have, points, nick }              (X-Install)
+//   POST /v1/owner/points       { user, p, why } the owner gives points (or takes some back)                            (X-Install, owner)
 //   GET  /v1/owner/collector   ?id=<user id>  one collector in full                                                   (X-Install, owner)
+const FIND = /^(?:[vtre]:[1-9]\d{0,8}|g:[cqoi][1-9]\d{0,8})$/, FINDS_MAX = 20000, FINDS_AT_ONCE = 500;
+const DAY_USER = 1000, DAY_IP = 2000, DAY_ALL = 20000;                 // new finds a day (the free plan: 100,000 rows written, 5 million read)
 const ONLINE_MS = 7 * 60000;        // checked in within this -> "app open"
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 const line = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
@@ -17,6 +21,13 @@ export class Collectors {
     hub.sql.exec(`CREATE TABLE IF NOT EXISTS presence (
       user TEXT PRIMARY KEY, at INTEGER, first INTEGER, app TEXT, wow INTEGER, running INTEGER, playing_since INTEGER, last_played INTEGER,
       game TEXT, addons_hash TEXT, addons TEXT, addons_at INTEGER, os TEXT)`);
+    // DB-Builder: one row a player and find, so the same one never counts twice; points are only ever given by hand
+    hub.sql.exec("CREATE TABLE IF NOT EXISTS finds (user TEXT, k TEXT, at INTEGER, got INTEGER, PRIMARY KEY (user, k)) WITHOUT ROWID");
+    // how many a player has, today's, and his points: one small row instead of counting each time
+    hub.sql.exec("CREATE TABLE IF NOT EXISTS finders (user TEXT PRIMARY KEY, n INTEGER, day INTEGER, today INTEGER, points INTEGER) WITHOUT ROWID");
+    this.day = { d: 0, all: 0, ip: new Map() };
+    hub.sql.exec("CREATE TABLE IF NOT EXISTS points (id INTEGER PRIMARY KEY AUTOINCREMENT, user TEXT, p INTEGER, why TEXT, at INTEGER)");
+    hub.sql.exec("CREATE INDEX IF NOT EXISTS points_user ON points (user)");
   }
   checkIn(b, u) {
     const now = Date.now();
@@ -39,6 +50,43 @@ export class Collectors {
     const have = this.hub.one("SELECT addons_hash, addons FROM presence WHERE user = ?", u.id);
     return json({ ok: true, needAddons: !!hash && (!have.addons || have.addons_hash !== hash) });
   }
+
+  finder(user) { return this.hub.one("SELECT n, day, today, points FROM finders WHERE user = ?", user) || { n: 0, day: 0, today: 0, points: 0 }; }
+  keepFinder(user, f) {
+    this.hub.sql.exec(`INSERT INTO finders (user, n, day, today, points) VALUES (?, ?, ?, ?, ?) ON CONFLICT (user) DO UPDATE SET n = excluded.n,
+      day = excluded.day, today = excluded.today, points = excluded.points`, user, f.n, f.day, f.today, f.points);
+  }
+  finds(b, u, ip) {
+    const now = Date.now(), list = Array.isArray(b.finds) ? b.finds.slice(0, FINDS_AT_ONCE) : [], day = Math.floor(now / 86400000);
+    if (this.day.d !== day) this.day = { d: day, all: 0, ip: new Map() };
+    const f = this.finder(u.id), got = [], seen = new Set(), n0 = f.n;
+    if (f.day !== day) { f.day = day; f.today = 0; }
+    let enough = false;                                              // -> the app comes back with the rest much later
+    for (const e of list) {
+      const k = String((e && e.k) || ""), t = Math.floor(Number(e && e.t));
+      if (!FIND.test(k) || seen.has(k)) continue;
+      const from = (ip && this.day.ip.get(ip)) || 0;
+      if (f.n >= FINDS_MAX || f.today >= DAY_USER || from >= DAY_IP || this.day.all >= DAY_ALL) { enough = true; break; }
+      seen.add(k); got.push(k);
+      if (this.hub.one("SELECT 1 AS y FROM finds WHERE user = ? AND k = ?", u.id, k)) continue;
+      this.hub.sql.exec("INSERT INTO finds (user, k, at, got) VALUES (?, ?, ?, ?)", u.id, k, t > 0 && t * 1000 < now + 86400000 ? t : Math.floor(now / 1000), now);
+      f.n++; f.today++; this.day.all++; if (ip) this.day.ip.set(ip, from + 1);
+    }
+    if (f.n !== n0) this.keepFinder(u.id, f);
+    return json({ ok: true, got, have: f.n, points: f.points, nick: u.nick, enough });
+  }
+  givePoints(b) {
+    const user = String(b.user || ""), p = Number(b.p);
+    if (!Number.isInteger(p) || !p || Math.abs(p) > 1000000) return json({ error: "a whole number, please" }, 400);
+    if (!this.hub.one("SELECT 1 AS y FROM users WHERE id = ?", user)) return json({ error: "no such collector" }, 404);
+    this.hub.sql.exec("INSERT INTO points (user, p, why, at) VALUES (?, ?, ?, ?)", user, p, line(b.why, 120), Date.now());
+    const f = this.finder(user);
+    f.points = this.hub.one("SELECT COALESCE(SUM(p), 0) AS n FROM points WHERE user = ?", user).n;
+    this.keepFinder(user, f);
+    return json({ ok: true, points: f.points });
+  }
+  // a junk sender's finds go with its uploads; points stay: the owner gave them by hand and can take them back by hand
+  dropFinds(user) { this.hub.sql.exec("DELETE FROM finds WHERE user = ?", user); const f = this.finder(user); f.n = 0; this.keepFinder(user, f); }
 
   // everything known about each collector: one grouped pass over each table (not one query per collector -
   // that read the whole sync history once per player and used up the free plan's daily reads, 2026-12-12)
@@ -114,15 +162,24 @@ export class Collectors {
     const days = this.hub.rows(`SELECT CAST(at / 86400000 AS INTEGER) AS day, SUM(entries) AS entries, COUNT(*) AS syncs FROM syncs
       WHERE user = ? AND at > ? GROUP BY day ORDER BY day`, id, Date.now() - 30 * 86400000);
     const tickets = this.hub.rows("SELECT id, title, status, created FROM bugs WHERE user = ? ORDER BY id DESC LIMIT 20", id);
-    return json({ collector: Object.assign(c, { perTable, recent, days, tickets }) });
+    const kinds = {};
+    for (const r of this.hub.rows("SELECT SUBSTR(k, 1, 1) AS kind, COUNT(*) AS n FROM finds WHERE user = ? GROUP BY kind", id)) kinds[r.kind] = r.n;
+    const builder = { kinds, last: this.hub.rows("SELECT k, at FROM finds WHERE user = ? ORDER BY got DESC, k LIMIT 40", id), points: this.finder(id).points,
+      given: this.hub.rows("SELECT p, why, at FROM points WHERE user = ? ORDER BY id DESC LIMIT 20", id) };
+    return json({ collector: Object.assign(c, { perTable, recent, days, tickets, builder }) });
   }
 
-  async handle(path, request, url, u) {
+  async handle(path, request, url, u, ip) {
     if (path === "presence" && request.method === "POST") {
       const b = await readJson(request, SMALL).catch(() => ({}));
       return this.checkIn(b && typeof b === "object" ? b : {}, u);
     }
+    if (path === "builder/finds" && request.method === "POST") {
+      const b = await readJson(request, SMALL).catch(() => null);
+      return b ? this.finds(b, u, ip) : json({ error: "not a list of finds" }, 400);
+    }
     if (!(u && u.owner)) return json({ error: "locked" }, 403);
+    if (path === "owner/points" && request.method === "POST") return this.givePoints(await readJson(request, SMALL).catch(() => ({})));
     if (path === "owner/collectors") return json(this.list());
     if (path === "owner/collector") return this.one(url);
     return json({ error: "not found" }, 404);

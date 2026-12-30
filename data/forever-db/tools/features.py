@@ -516,6 +516,63 @@ def log_stats(db, x):
     return tuple(len(T[k]) for k in ("narmor", "nap", "nmelee", "nswing", "nres", "navoid", "nhits", "ncd", "ndebuff", "nbuff", "nkills", "died", "proc"))
 
 
+def todo(db):
+    """todo[uiMap] = [["c<npc>", kinds, x, y, spots], ...]: what the database still lacks and where to go for it (DB-Builder's lists).
+    kinds: v a vendor nobody opened, t a trainer nobody opened, r a rare nobody timed, e an enemy without armor or melee damage,
+    g a gap of a quest whose giver is known (the key is then "q<quest>"). x, y (0-1000) is the known spot
+    nearest to the middle of them all, so a real one. todo[0] = [[key, "g", letters], ...]: gaps whose place is what's missing."""
+    npcs, spm, spz = db.get("npc") or {}, db.get("spm") or {}, db.get("spz") or {}
+    has = lambda t, i: _get(db.get(t) or {}, i) is not None
+    want = {}
+    add = lambda i, k: want.setdefault(int(i), set()).add(k)
+    for l in (db.get("vend") or {}).values():
+        for i in l if isinstance(l, list) else ():
+            if not has("vendx", i) and not has("vp", i):
+                add(i, "v")
+    for i in db.get("trainer") or {}:
+        if not has("trn", i):
+            add(i, "t")
+    for i in db.get("rarenpc") or {}:
+        if not has("rback", i) and _get(db.get("resp") or {}, "c%s" % i) is None:
+            add(i, "r")
+    fights = {str(i) for t in ("gold", "kxp", "skin", "krep", "ncast") for i in db.get(t) or {}}
+    fights |= {str(r[0]) for l in (db.get("drop") or {}).values() if isinstance(l, list) for r in l if isinstance(r, list) and r}
+    for i, b in npcs.items():
+        # (only what somebody has killed or was hit by: riding horses, signposts and triggers are creatures too. Who serves you or is a
+        # friend of both sides is no enemy; a rare is met once, not five times)
+        if isinstance(b, list) and len(b) > 2 and b[2] and not has("nsvc", i) and _get(db.get("nfac") or {}, i) != "AH" \
+                and str(i) in fights and not has("rarenpc", i) and not (has("narmor", i) and has("nmelee", i)):
+            add(i, "e")
+    out, n = {}, 0
+    def place(key, name, kinds):
+        got = False
+        for m, s in (spm.get(key) or spz.get(key) or {}).items():
+            p = [(s[j], s[j + 1]) for j in range(0, len(s) - 1, 2)] if isinstance(s, list) else []
+            if not p or not str(m).isdigit() or _get(db.get("umap") or {}, m) is None:
+                continue
+            cx, cy = sum(a for a, _ in p) / len(p), sum(b for _, b in p) / len(p)
+            x, y = min(p, key=lambda q: ((q[0] - cx) ** 2 + (q[1] - cy) ** 2, q))
+            out.setdefault(int(m), []).append([name, kinds, x, y, len(p)])
+            got = True
+        return got
+    for i, k in sorted(want.items()):
+        if _name(_get(npcs, i)) and place("c%d" % i, "c%d" % i, "".join(c for c in "vtreg" if c in k)):
+            n += 1
+    nowhere = []
+    for key, letters in sorted((db.get("gaps") or {}).items()):
+        who = None                           # (at its giver, never at its ender: there only who has the quest already sees it)
+        if key[:1] == "q":
+            who = next((w for w in _get(db.get("qg") or {}, key[1:]) or () if spm.get(w) or spz.get(w)), None)
+        if who and place(who, key, "g"):
+            n += 1
+        else:
+            nowhere.append([key, "g", letters])
+    if nowhere:
+        out[0] = nowhere
+    db["todo"] = out
+    return n, sum(1 for m in out if m), len(nowhere)
+
+
 def skill_ups(db, x):
     """skillup["r<recipe spell>" / "o<herb, ore>" / "c<skinned npc>" / "f" (fishing)] = {skill before: [tries, points]};
     pocket[npc] = [pockets picked, with coin, copper in all, [[item, pockets that had it], ...]] - counted by the collector"""

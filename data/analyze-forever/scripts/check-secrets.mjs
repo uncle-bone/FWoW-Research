@@ -12,6 +12,12 @@ if (list.status !== 0) {
   process.exit(1);
 }
 const names = new Set(JSON.parse(list.stdout.slice(list.stdout.indexOf('['))).map((secret) => secret.name));
+if (names.has('ASK_LOCAL')) {
+  console.error('ASK_LOCAL is set on the live Worker. It is for local runs only: remove it with `npx wrangler secret delete ASK_LOCAL`.');
+  process.exit(1);
+}
+const ASK = ['CLAUDE_ASK_URL', 'CLAUDE_ASK_TOKEN', 'ACCESS_TEAM', 'ACCESS_AUD'].filter((name) => !names.has(name));
+if (ASK.length) console.log(`Note: questions about the weekly report are off. Not set: ${ASK.join(', ')}.`);
 const missing = REQUIRED.filter((name) => !names.has(name));
 if (!/^VITE_WCL_CLIENT_ID=\S+/m.test(readFileSync('.env.production', 'utf8'))) missing.push('VITE_WCL_CLIENT_ID (.env.production)');
 for (const name of OPTIONAL) if (!names.has(name)) console.log(`Note: ${name} is not set, so approved fixes do not start by themselves.`);

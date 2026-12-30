@@ -224,7 +224,8 @@ function API.Gaps(key) return row("gaps", key) end
 -- id = the instance map id (GetInstanceInfo's 8th value) -> { id, name, level (lowest), raid, areas = { area id, ... },
 -- entrances = { { map = uiMap, x, y (0-1000) }, ... }, bosses = { { npcs = { id, ... }, name, encounter, items = { item, ... },
 -- minute (into the run, players' median) }, ... } in order, rares, quests, runs = { runs, cleared, minutes, xp, level, groupSize },
--- rooms = API.Dungeon(id) }, or nil
+-- rooms = API.Dungeon(id), portal = { map = continent, x, y, z (world yards; z only when known), names }, gates = true when `entrances`
+-- are only the gates of the mountain around it and `portal` is the real way in }, or nil
 function API.GetInstance(id)
   id = num(id)
   local r = id and row("inst", id)
@@ -240,6 +241,10 @@ function API.GetInstance(id)
     local k = st and st.boss and b.e and (st.boss[tostring(b.e)] or st.boss[b.e])
     o.bosses[#o.bosses + 1] = { npcs = npcs, name = n and n[1] or e and e[1] or nil, encounter = b.e, items = list(b.i), minute = k and k[2] or nil }
   end
+  local e = (t("spf") or {}).Entrances
+  e = e and (e[tostring(id)] or e[id])
+  if e then o.portal = { map = e.map, x = e.x, y = e.y, z = e.z, names = list(e.names) } end
+  for _, a in ipairs(o.areas) do local d = row("dng", a) if e and d and d[4] == id then o.gates = true end end
   if st then o.runs = { runs = st.runs, cleared = st.clr, minutes = st.t, xp = st.xp, level = st.lv, groupSize = st.g } end
   return o
 end

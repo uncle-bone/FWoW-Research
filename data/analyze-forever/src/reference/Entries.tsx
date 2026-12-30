@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { ITEMS_REFERENCE } from './items';
 import { SHARED_REFERENCE } from './shared';
 import { ItemIcon } from './ItemIcon';
-import { findText, referenceHref, type ReferenceRoute } from './model';
-import { Filter, GameIcon, ReferenceFlag, ReferenceHeading, ReportHint, RuleRow, Search } from './ui';
+import { ItemLists } from './ItemLists';
+import { findText, plainText, referenceHref, type ReferenceRoute } from './model';
+import { GameIcon } from './GameIcon';
+import { Filter, ReferenceFlag, ReferenceHeading, ReportHint, RuleRow, Search } from './ui';
 
 const ALL = 'All';
 
@@ -14,7 +16,7 @@ export function Entries({ route }: { route: ReferenceRoute }) {
   const [filter, setFilter] = useState(ALL);
   const groups = [...new Set(entries.map((entry) => entry.group))];
   const visible = entries.filter((entry) => (filter === ALL || entry.group === filter)
-    && findText([entry.title, entry.subtitle, entry.group, ...entry.rules.map((rule) => rule.title + ' ' + rule.text)], query));
+    && findText([entry.title, entry.subtitle, entry.group, ...entry.rules.map((rule) => rule.title + ' ' + plainText(rule.text))], query));
   const selected = visible.find((entry) => entry.id === route.entry) ?? visible[0];
   const reportEntry = selected && {
     route: { ...route, entry: selected.id },
@@ -36,7 +38,7 @@ export function Entries({ route }: { route: ReferenceRoute }) {
         {groups.map((group) => {
           const members = visible.filter((entry) => entry.group === group);
           return members.length > 0 && <div key={group} className="ref-entry-group">
-            {isItems && <h2>{group}</h2>}
+            <h2>{group}</h2>
             {members.map((entry) => <div className="ref-entry-row" key={entry.id}>
               {entry.itemID ? <ItemIcon id={entry.itemID} name={entry.title} icon={entry.icon} /> : <GameIcon icon={entry.icon} />}
               <a className="ref-entry-link" href={referenceHref({ ...route, entry: entry.id, detail: undefined, rule: undefined })}
@@ -53,7 +55,9 @@ export function Entries({ route }: { route: ReferenceRoute }) {
           <div><h2>{selected.title}</h2><p>{selected.subtitle}</p></div>
           <ReferenceFlag entry={reportEntry} prominent /></div>
         <ReportHint />
-        {selected.rules.map((rule) => <RuleRow key={rule.id} entry={reportEntry} rule={rule} />)}
+        {selected.rules.map((rule) => <RuleRow key={rule.id} entry={reportEntry} rule={rule}>
+          {rule.items && <ItemLists lists={rule.items} />}
+        </RuleRow>)}
       </div>
     </div> : <p className="ref-empty" role="status">No entries match your search.</p>}
   </>;

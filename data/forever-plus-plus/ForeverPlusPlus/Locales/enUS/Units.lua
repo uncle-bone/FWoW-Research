@@ -88,7 +88,13 @@ L.DRUIDMANABAR_FORM_COLOR_DESC = "Fill the mana bar a lighter blue, so it never 
     .. "player frame's own mana bar above it."
 -- Taller Health Bar
 L.TALLHEALTHBAR_TITLE = "Taller Health Bar"
-L.TALLHEALTHBAR_DESC = "Double the height of your health bar and move your name above it."
+L.TALLHEALTHBAR_DESC = "Double the height of the health bar on the frames you pick, and move the name above it."
+L.TALLHEALTHBAR_PLAYER = "Player Frame"
+L.TALLHEALTHBAR_PLAYER_DESC = "Make your own health bar taller."
+L.TALLHEALTHBAR_TARGET = "Target Frame"
+L.TALLHEALTHBAR_TARGET_DESC = "Make your target's health bar taller. The color behind the name moves up with it."
+L.TALLHEALTHBAR_FOCUS = "Focus Frame"
+L.TALLHEALTHBAR_FOCUS_DESC = "The same for the focus frame."
 -- PlayerPortrait (Portrait Dragons)
 L.PORTRAITDRAGONS_TITLE = "Portrait Dragons"
 L.PLAYERPORTRAIT_TITLE = "Player Portrait" -- the module's title up to 1.10.0, for the changelog
