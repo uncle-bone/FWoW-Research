@@ -1,3 +1,7 @@
+import { useNavigate, useParams } from "react-router-dom";
+import { ReplayView } from "./ReplayView";
+import { GolfSound } from "./sound";
+import { AbortRound } from "./AbortRound";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState, useEffect } from "react";
 import { Flame, Trophy, Play, Flag, CirclePlay } from "lucide-react";
@@ -17,13 +21,14 @@ import {
   version,
   GolfError,
   resume,
-  storageKey,
   type Attempt,
   type Entry,
-  type Replay,
+  replayPath,
   type Session,
 } from "./rounds";
 import "./player.css";
+
+type Standing = Entry | Pick<Entry, "username" | "score">;
 
 type Status = {
   remaining: number;
@@ -38,22 +43,28 @@ function toPar(score: number) {
   return score < par ? "−" + (par - score) : "+" + (score - par);
 }
 export default function PlayerGolf() {
+  const { game_uuid: id } = useParams();
+  const navigate = useNavigate();
+  const [sound] = useState(() => new GolfSound());
+  useEffect(() => () => sound.dispose(), [sound]);
+  useEffect(() => {
+    if (!id) sound.dispose();
+  }, [sound, id]);
   const [session, setSession] = useState<Session>();
   const [status, setStatus] = useState<Status>();
   const [view, setView] = useState("all");
   const personal = view === "mine";
   const [page, setPage] = useState(1);
   const [more, setMore] = useState(false);
-  const [board, setBoard] = useState<Entry[]>();
+  const [board, setBoard] = useState<Standing[]>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [resultsError, setResultsError] = useState("");
   const [guest, setGuest] = useState(false);
   const [refresh, setRefresh] = useState(0);
-  const [reported, setReported] = useState<string[]>([]);
   const active = status?.attempts.find((a) => a.state === "active");
   useEffect(() => {
-    if (session) return;
+    if (session || id) return;
     document.title = "Ragefire Chasm • Chronicle Golf";
     let live = true;
     setStatus(undefined);
@@ -65,8 +76,10 @@ export default function PlayerGolf() {
       })
       .catch((e) => {
         if (!live) return;
-        if (e.status === 401) setGuest(true);
-        else
+        if (e.status === 401) {
+          setGuest(true);
+          setView("all");
+        } else
           setMessage(
             e.status === 403
               ? "Ranked play is suspended. Practice is available."
@@ -76,15 +89,15 @@ export default function PlayerGolf() {
     return () => {
       live = false;
     };
-  }, [session, refresh]);
+  }, [id, session, refresh]);
   useEffect(() => {
-    if (session) return;
+    if (session || id) return;
     let live = true;
     setBoard(undefined);
     setResultsError("");
     const results = personal
       ? request<{ rounds: Entry[]; more: boolean }>("results?page=" + page)
-      : request<Entry[]>("leaderboard").then((rounds) => ({
+      : request<Standing[]>("leaderboard").then((rounds) => ({
           rounds,
           more: false,
         }));
@@ -96,7 +109,7 @@ export default function PlayerGolf() {
         }
       })
       .catch((e) => {
-        if (live && e.status !== 401)
+        if (live && (!personal || e.status !== 401))
           setResultsError(
             personal
               ? "Could not load your results."
@@ -106,21 +119,22 @@ export default function PlayerGolf() {
     return () => {
       live = false;
     };
-  }, [session, refresh, personal, page]);
+  }, [id, session, refresh, personal, page]);
   useEffect(() => {
-    if (!status || session) return;
+    if (!status || session || id) return;
     const timer = setTimeout(
       () => setRefresh((n) => n + 1),
       Math.max(1000, Date.parse(status.reset_at) - Date.now() + 500),
     );
     return () => clearTimeout(timer);
-  }, [status, session]);
+  }, [status, session, id]);
   async function run(action: () => Promise<void>) {
     setBusy(true);
     setMessage("");
     try {
       await action();
     } catch (e) {
+      sound.dispose();
       setMessage(
         e instanceof GolfError
           ? e.message
@@ -131,6 +145,7 @@ export default function PlayerGolf() {
     }
   }
   function leave() {
+    sound.dispose();
     if (session?.mode === "ranked") {
       setView("all");
       setPage(1);
@@ -138,15 +153,9 @@ export default function PlayerGolf() {
     setSession(undefined);
     setStatus(undefined);
   }
-  if (session) return <Golf session={session} leave={leave} />;
-  function abort(round: Attempt) {
-    if (!confirm("Abort this round? The attempt stays spent.")) return;
-    void run(async () => {
-      await request("rounds/" + round.id + "/abort", true);
-      localStorage.removeItem(storageKey(round.id));
-      setRefresh((n) => n + 1);
-    });
-  }
+  if (id) return <ReplayView key={id} id={id} sound={sound} />;
+  if (session)
+    return <Golf playerSound={sound} session={session} leave={leave} />;
   return (
     <section className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-8 sm:py-8">
       <Card className="golf-lobby grid gap-0 overflow-hidden py-0 md:grid-cols-[1fr_minmax(17rem,24rem)]">
@@ -249,19 +258,27 @@ export default function PlayerGolf() {
               </Button>
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Resume in this browser before the reset. Aborting uses an attempt.
-              Other players can watch completed ranked rounds.
+              Save and resume in this browser before the reset. Aborting won’t
+              refund an attempt. Other players can watch completed ranked
+              rounds.
             </p>
             {active && (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="-ml-3 text-destructive"
-                disabled={busy}
-                onClick={() => abort(active)}
+              <AbortRound
+                round={active}
+                onAborted={() => {
+                  setStatus(undefined);
+                  setRefresh((n) => n + 1);
+                }}
               >
-                Abort round
-              </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="-ml-3 text-destructive"
+                  disabled={busy}
+                >
+                  Abort round
+                </Button>
+              </AbortRound>
             )}
           </div>
         </div>
@@ -295,7 +312,7 @@ export default function PlayerGolf() {
               </CardDescription>
               <TabsList aria-label="Golf standings">
                 <TabsTrigger value="all">All time</TabsTrigger>
-                <TabsTrigger value="mine">My results</TabsTrigger>
+                {status && <TabsTrigger value="mine">My results</TabsTrigger>}
               </TabsList>
             </CardHeader>
             <TabsContent value={view}>
@@ -311,7 +328,7 @@ export default function PlayerGolf() {
                   </Button>
                 </p>
               )}
-              {!board?.length && (guest || !(message || resultsError)) && (
+              {!board?.length && !(message || resultsError) && (
                 <div className="golf-empty border-t px-6 py-10 text-center">
                   <Flag
                     size={32}
@@ -320,21 +337,17 @@ export default function PlayerGolf() {
                     aria-hidden="true"
                   />
                   <p className="mt-3 font-wow text-xl">
-                    {guest
-                      ? "Sign in to view results"
-                      : board
-                        ? personal
-                          ? "No completed rounds yet"
-                          : "The top spot is open"
-                        : "Loading scores…"}
+                    {board
+                      ? personal
+                        ? "No completed rounds yet"
+                        : "The top spot is open"
+                      : "Loading scores…"}
                   </p>
-                  {(guest || board) && (
+                  {board && (
                     <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-                      {guest
-                        ? "Sign in to view scores and watch ranked rounds."
-                        : personal
-                          ? "Finish a ranked round to see your score and replay here."
-                          : `No scores yet. Finish all ${defaults.length} holes to set the score to beat.`}
+                      {personal
+                        ? "Finish a ranked round to see your score and replay here."
+                        : `No scores yet. Finish all ${defaults.length} holes to set the score to beat.`}
                     </p>
                   )}
                 </div>
@@ -351,24 +364,27 @@ export default function PlayerGolf() {
                       <th className="hidden w-16 text-right sm:table-cell">
                         Par
                       </th>
-                      <th
-                        className={cn(
-                          "pr-4 text-right",
-                          personal ? "w-24" : "w-32 sm:w-40",
-                        )}
-                      >
-                        Replay
-                      </th>
+                      {"id" in board[0] && (
+                        <th
+                          className={cn(
+                            "pr-4 text-right",
+                            personal ? "w-24" : "w-32 sm:w-40",
+                          )}
+                        >
+                          Replay
+                        </th>
+                      )}
                     </tr>
                   </thead>
                   <tbody>
-                    {board.map((entry, i) => {
+                    {board.map((entry) => {
                       const rank =
                         board.findIndex((row) => row.score === entry.score) + 1;
-                      const mine = personal || entry.mine;
+                      const round = "id" in entry ? entry : undefined;
+                      const mine = personal || round?.mine;
                       return (
                         <tr
-                          key={entry.id}
+                          key={round?.id ?? entry.username}
                           className={cn(
                             "border-t hover:bg-muted/50",
                             !personal && mine && "bg-primary/10",
@@ -382,18 +398,18 @@ export default function PlayerGolf() {
                                 : "text-muted-foreground",
                             )}
                           >
-                            {personal ? entry.attempt : rank}
+                            {personal ? round?.attempt : rank}
                           </td>
                           <td
                             className="truncate font-medium"
-                            title={personal ? entry.play_day : entry.username}
+                            title={personal ? round?.play_day : entry.username}
                           >
                             {personal ? (
                               <time
                                 className="text-xs sm:text-sm"
-                                dateTime={entry.play_day}
+                                dateTime={round?.play_day}
                               >
-                                {entry.play_day}
+                                {round?.play_day}
                               </time>
                             ) : (
                               entry.username
@@ -408,68 +424,26 @@ export default function PlayerGolf() {
                           <td className="hidden text-right text-muted-foreground sm:table-cell">
                             {toPar(entry.score)}
                           </td>
-                          <td>
-                            <div className="flex items-center justify-end gap-1 py-1 pr-2">
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                title={"Watch " + entry.username}
-                                disabled={busy}
-                                onClick={() =>
-                                  run(async () => {
-                                    const { replay } = await request<{
-                                      replay: Replay;
-                                    }>("rounds/" + entry.id);
-                                    if (replay.course !== version)
-                                      throw new GolfError(
-                                        400,
-                                        "This replay uses another course version.",
-                                      );
-                                    setSession({
-                                      mode: "watch",
-                                      log: replay,
-                                      entry,
-                                    });
-                                  })
-                                }
-                              >
-                                <CirclePlay size={18} /> Watch
-                              </Button>
-                              {!mine && (
+                          {round && (
+                            <td>
+                              <div className="flex items-center justify-end gap-1 py-1 pr-2">
                                 <Button
                                   variant="ghost"
-                                  size="icon-sm"
-                                  className="text-muted-foreground"
-                                  title="Report suspicious round"
-                                  aria-label={"Report round " + (i + 1)}
-                                  disabled={busy || reported.includes(entry.id)}
+                                  size="sm"
+                                  title={"Watch " + entry.username}
+                                  disabled={busy}
                                   onClick={() => {
-                                    if (
-                                      confirm(
-                                        "Flag this round for admin review?",
-                                      )
-                                    )
-                                      void run(async () => {
-                                        await request(
-                                          "rounds/" + entry.id + "/report",
-                                          true,
-                                        );
-                                        setReported((ids) => [
-                                          ...ids,
-                                          entry.id,
-                                        ]);
-                                      });
+                                    sound.unlock();
+                                    navigate(replayPath(round.id, 1), {
+                                      state: { watch: true },
+                                    });
                                   }}
                                 >
-                                  {reported.includes(entry.id) ? (
-                                    "Sent"
-                                  ) : (
-                                    <Flag size={14} />
-                                  )}
+                                  <CirclePlay size={18} /> Watch
                                 </Button>
-                              )}
-                            </div>
-                          </td>
+                              </div>
+                            </td>
+                          )}
                         </tr>
                       );
                     })}

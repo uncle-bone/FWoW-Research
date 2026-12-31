@@ -120,7 +120,9 @@ ns.Store = Store
 -- new ones (Store.Keep: the bar text, tooltips, waypoint arrow, and more).
 -- Version 55 moves parts between the modules 2.0.0's merges made, and makes parts of options that
 -- needed another part on (Store.MovePart).
-Store.VERSION = 55
+-- Version 56 makes Level Size a part of Unit Frames of its own, and version 57 gives each of its
+-- parts a checkbox for every frame.
+Store.VERSION = 57
 
 ---The id of the profile every `module.db` reads, or nil for Default. Lib/Profiles.lua sets it.
 ---@type string?
@@ -200,7 +202,8 @@ function Store.SetPreset(db, id, name)
 end
 
 ---What a setting reads when the player hasn't set it, so what a reset gives: what the profile's
----preset says, else the module's default. `defaults` is the module's.
+---preset says, else the module's default. `defaults` is the module's. One frame's value of an option
+---the player also sets for all frames (`module.follows`, see Core's Frames) reads what that one does.
 ---@param db? table
 ---@param id? string the profile, nil for Default
 ---@param name string the module
@@ -215,7 +218,30 @@ function Store.Base(db, id, name, key, defaults)
             return value
         end
     end
+    local module = ns.modules and ns.modules[name]
+    local all = module and module.follows and module.follows[key]
+    if all then
+        local settings = db and Store.Root(db, id).settings
+        local own = type(settings) == "table" and settings[name]
+        if type(own) == "table" and own[all] ~= nil then
+            return own[all]
+        end
+        return Store.Base(db, id, name, all, defaults)
+    end
     return defaults[key]
+end
+
+---Whether the player set a setting themself in a profile, whatever to, rather than leaving it to
+---read what Store.Base gives.
+---@param db table
+---@param id? string the profile, nil for Default
+---@param name string the module
+---@param key string
+---@return boolean
+function Store.IsSet(db, id, name, key)
+    local settings = Store.Root(db, id).settings
+    local own = type(settings) == "table" and settings[name]
+    return type(own) == "table" and own[key] ~= nil
 end
 
 ---Every profile's root, Default's (the account's) first, for whatever must treat them all alike:
@@ -1199,7 +1225,8 @@ end
 local movedModules, movedOptions = {}, {}
 
 ---Says where a module that's gone went. `to.module` is the module that took it in, and then
----one of: `part` (a part's key: on while that part is), `option` with `value` (a dropdown's value,
+---one of: `part` (a part's key: on while that part is, with `frame` for that one of its module's
+---frames), `option` with `value` (a dropdown's value,
 ---or a list of values, that means on; the first is what turning it on sets, and `off`, "off" by
 ---default, what turning it off sets), `option` alone (a checkbox: on while it is), or none of them
 ---(a module renamed: on while the new one is). Optionally `title` and `description` (ns.L keys the
@@ -1260,6 +1287,9 @@ function Store.MovedOn(to, enabled, db)
         return true
     end
     local value = db[key]
+    if to.frame and not db[ns.FrameKey(key, to.frame)] then
+        return false
+    end
     if to.option and to.value ~= nil then
         local values = type(to.value) == "table" and to.value or { to.value }
         for _, each in ipairs(values) do
@@ -1338,11 +1368,14 @@ end
 ---@param perCharacter? table<string, boolean>
 ---@param linked? table<string, { get: (fun(): any), set: fun(value: any) }>
 ---@param perProfile? table<string, boolean>
+---@param follows? table<string, string> a key here reads the one it names while nothing is saved for it
+---(one frame's value of an option set for all frames)
 ---@return table view
-function Store.Load(db, char, name, defaults, perCharacter, linked, perProfile)
+function Store.Load(db, char, name, defaults, perCharacter, linked, perProfile, follows)
     perCharacter = perCharacter or {}
     linked = linked or {}
     perProfile = perProfile or {}
+    follows = follows or {}
     -- Looked up on each use, not kept: Store.Tidy drops empty tables before the game saves, and
     -- a write after it (a module saving at logout) makes them again; and the profile can change.
     local function settingsTable()
@@ -1411,7 +1444,7 @@ function Store.Load(db, char, name, defaults, perCharacter, linked, perProfile)
         end
     end
     return setmetatable({}, {
-        __index = function(_, key)
+        __index = function(view, key)
             if isData(defaults, key) then
                 local store = dataTable(key)
                 return type(store[key]) == "table" and store[key] or dataFor(key)
@@ -1430,6 +1463,9 @@ function Store.Load(db, char, name, defaults, perCharacter, linked, perProfile)
                     if value ~= nil then
                         return value
                     end
+                end
+                if follows[key] then
+                    return view[follows[key]]
                 end
                 return defaults[key]
             end

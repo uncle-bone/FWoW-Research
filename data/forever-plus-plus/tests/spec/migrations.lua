@@ -51,7 +51,8 @@ end
 -- a value that reads back here ended up under a key the module really uses.
 local function read(db, name, char)
     local module = ns.modules[name]
-    return Store.Load(db, char or {}, name, module.defaults, module.perCharacter, nil, module.perProfile)
+    return Store.Load(db, char or {}, name, module.defaults, module.perCharacter, nil, module.perProfile,
+        module.follows)
 end
 
 -- A module's saved settings as they are, before anything reads them.

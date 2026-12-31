@@ -72,7 +72,8 @@ local function views(db, char, id)
     Store.profile = id
     local out = {}
     for name, module in pairs(ns.modules) do
-        out[name] = Store.Load(db, char, name, module.defaults, module.perCharacter, nil, module.perProfile)
+        out[name] = Store.Load(db, char, name, module.defaults, module.perCharacter, nil, module.perProfile,
+            module.follows)
     end
     Store.profile = saved
     return out

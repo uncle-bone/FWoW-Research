@@ -194,5 +194,9 @@
  "last_changed_utc": "2026-12-26T15:12:48Z",
  "source": "https://github.com/Nibbelz/Comparity",
  "total_bytes": 3846616,
- "upstream_commit": {}
+ "upstream_commit": {
+  "date": "2026-12-26T10:19:16Z",
+  "message": "Comparity 1.2.0: bessere Spielersuche",
+  "sha": "9f96f47137aca8b5cc58b3aa4fda18331a2708d0"
+ }
 }

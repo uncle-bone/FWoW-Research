@@ -30,7 +30,7 @@
 -- held the same six checkboxes at first, and was taken out: a whole second window for that.
 local _, ns = ...
 
-local _G, ipairs, pairs, setmetatable = _G, ipairs, pairs, setmetatable
+local _G, ipairs, setmetatable = _G, ipairs, setmetatable
 local CreateFrame = CreateFrame
 
 local L = ns.L
@@ -38,15 +38,9 @@ local L = ns.L
 local module = ns.modules.UnitFrames:NewPart({
     key = "clickCastExceptions", name = L.CLICKCAST_TITLE, description = L.CLICKCAST_DESC,
     section = L.CLICKCAST_TITLE,
+    frames = { player = true, target = true, focus = false, tot = false, party = false, pet = false },
 }, {
     clickCastExceptions = false,
-    -- The frames it covers, named apart from Class Colors' checkboxes of the same frames.
-    clickPlayer = true,
-    clickPet = false,
-    clickTarget = true,
-    clickTot = false,
-    clickFocus = false,
-    clickParty = false,
 })
 module.added = "2.0.0"
 
@@ -54,30 +48,21 @@ module.notice = {
     { text = L.CLICKCAST_NOTICE, description = L.CLICKCAST_NOTICE_DESC },
 }
 
-module:AddOptions({
-    { key = "clickPlayer", name = L.CLICKCAST_PLAYER, description = L.CLICKCAST_PLAYER_DESC },
-    { key = "clickPet", name = L.CLICKCAST_PET, description = L.CLICKCAST_PET_DESC },
-    { key = "clickTarget", name = L.CLICKCAST_TARGET, description = L.CLICKCAST_TARGET_DESC },
-    { key = "clickTot", name = L.CLICKCAST_TOT, description = L.CLICKCAST_TOT_DESC },
-    { key = "clickFocus", name = L.CLICKCAST_FOCUS, description = L.CLICKCAST_FOCUS_DESC },
-    { key = "clickParty", name = L.CLICKCAST_PARTY, description = L.CLICKCAST_PARTY_DESC },
-})
-
 -- Blizzard's frames, by global name (the `forever` branch's Blizzard_UnitFrame: PlayerFrame.xml,
 -- PetFrame.xml, TargetFrame.xml, and TargetFrameMixin:CreateTargetofTarget's "<name>ToT"), each
--- with the option that ignores it, its unit, and the option of the frame it sits inside.
+-- with its key in the module's frames, its unit, and the key of the frame it sits inside.
 local FRAMES = {
-    { key = "clickPlayer", name = "PlayerFrame", unit = "player" },
-    { key = "clickPet", name = "PetFrame", unit = "pet", inside = "clickPlayer" },
-    { key = "clickTarget", name = "TargetFrame", unit = "target" },
-    { key = "clickTot", name = "TargetFrameToT", unit = "targettarget", inside = "clickTarget" },
-    { key = "clickFocus", name = "FocusFrame", unit = "focus" },
-    { key = "clickTot", name = "FocusFrameToT", unit = "focustarget", inside = "clickFocus" },
+    { key = "player", name = "PlayerFrame", unit = "player" },
+    { key = "pet", name = "PetFrame", unit = "pet", inside = "player" },
+    { key = "target", name = "TargetFrame", unit = "target" },
+    { key = "tot", name = "TargetFrameToT", unit = "targettarget", inside = "target" },
+    { key = "focus", name = "FocusFrame", unit = "focus" },
+    { key = "tot", name = "FocusFrameToT", unit = "focustarget", inside = "focus" },
 }
 -- The party frames (not the raid-style ones): PartyFrame's pool of four, each kept under its
 -- parentKey MemberFrame1 to 4 (Shared/PartyFrame.lua, InitializePartyMemberFrames).
 for i = 1, 4 do
-    FRAMES[#FRAMES + 1] = { key = "clickParty", party = i, unit = "party" .. i }
+    FRAMES[#FRAMES + 1] = { key = "party", party = i, unit = "party" .. i }
 end
 
 -- How far above Blizzard's frame our button sits: over the bars and portrait inside it. The same
@@ -126,10 +111,9 @@ local function applyOne(entry)
     if not frame then
         return
     end
-    local db = module.db
     local on = module.enabled and not editing()
-    local ignore = on and db[entry.key] == true
-    local cover = ignore or (on and entry.inside ~= nil and db[entry.inside] == true)
+    local ignore = on and module:Covers(entry.key)
+    local cover = ignore or (on and entry.inside ~= nil and module:Covers(entry.inside))
     local button = buttons[frame]
     if not cover then
         if button then
@@ -167,7 +151,6 @@ end
 -- The module's page: our buttons can't be seen in the game, so the sample frames that would have
 -- one are outlined, by the options. On Unit Frames' page only: the outline is no part of how the
 -- frames look, so another page's sample (Hide and Fade's) would show a box that means nothing there.
-local SAMPLES = { clickPlayer = "player", clickTarget = "target", clickParty = "party" }
 local outlines = setmetatable({}, { __mode = "k" }) -- a sample frame -> its outline's four edges
 
 local function outline(sample, shown)
@@ -202,15 +185,8 @@ module.preview = {
     situations = {},
     paint = function(stage, on)
         on = on and stage.page == ns.modules.UnitFrames
-        for key, name in pairs(SAMPLES) do
-            local shown = on and module.db[key] == true
-            if name == "party" then
-                for _, member in ipairs(stage.party) do
-                    outline(member, shown)
-                end
-            else
-                outline(stage[name], shown)
-            end
+        for _, frame in ipairs(stage.frames) do
+            outline(frame, on and module:Covers(frame.sample.part))
         end
     end,
 }

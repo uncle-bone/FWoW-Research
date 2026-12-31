@@ -170,6 +170,68 @@ local function shownOptions(module)
     return options
 end
 
+-- Whether an option belongs among a page's rows: one of the options themselves on the page's All
+-- Frames tab (`frame` nil, and the whole page of a module with no frames), and on a frame's tab that
+-- frame's own of each, with a part of one frame's as they are (Core's Frames).
+local function inScope(module, option, frame)
+    if not frame then
+        return option.frame == nil
+    elseif option.frame then
+        return option.frame == frame and not option.frameOf
+    end
+    local part = option.part and module.partsByKey[option.part]
+    return part ~= nil and part.frames ~= nil and not part.frameKeys and part.frames[frame] ~= nil
+end
+
+---The frames a module's page has a tab for beside All Frames: each of `module.frames` that one of
+---its parts covers, `{ key, name }`. Nil for a module with fewer than two.
+---@param module table
+---@return table[]? frames
+function Model.Frames(module)
+    local frames = {}
+    for _, entry in ipairs(module.frames or {}) do
+        for _, part in ipairs(module.parts or {}) do
+            if part.frames and part.frames[entry[1]] ~= nil and not part.unavailable then
+                frames[#frames + 1] = entry
+                break
+            end
+        end
+    end
+    return #frames > 1 and not module.locked and frames or nil
+end
+
+---The name of one of a module's frames.
+---@param module table
+---@param frame string
+---@return string
+function Model.FrameName(module, frame)
+    for _, entry in ipairs(module.frames or {}) do
+        if entry[1] == frame then
+            return entry[2]
+        end
+    end
+    return frame
+end
+
+---The names of the frames that have their own value for an option, or for the slider in its row.
+---@param module table
+---@param option table
+---@param pair? table
+---@return string[] names
+function Model.OwnFrames(module, option, pair)
+    local names = {}
+    for _, entry in ipairs(module.frames or {}) do
+        for _, each in ipairs({ option, pair }) do
+            local own = Model.Option(module, ns.FrameKey(each.key, entry[1]))
+            if own and own.follows == each.key and Model.OptionChanged(module, own) then
+                names[#names + 1] = entry[2]
+                break
+            end
+        end
+    end
+    return names
+end
+
 -- A module's parts in the order they were made: each `{ key, name, option, part }`.
 local function partsMade(module)
     local parts = {}
@@ -560,12 +622,13 @@ end
 ---while the option is on (a checkbox ticked, a dropdown not at "off").
 ---@param module table
 ---@param notice table
+---@param key? string the option's key on a frame's tab, where it's that frame's own
 ---@return boolean
-function Model.OptionNoticeShown(module, notice)
+function Model.OptionNoticeShown(module, notice, key)
     if notice.shown then
         return notice.shown() and true or false
     end
-    local value = module.db[notice.option]
+    local value = module.db[key or notice.option]
     return value ~= nil and value ~= false and value ~= "off"
 end
 
@@ -616,7 +679,7 @@ local function foldLooks(rows)
     local out, open = {}, nil
     for i, row in ipairs(rows) do
         local look = row.kind == "option" and row.option.look or nil
-        if open and row.kind ~= "option" and (row.kind == "conflict" or row.kind == "notice")
+        if open and (row.kind == "conflict" or row.kind == "notice" or row.kind == "own")
             and open.keys[row.option.key] then
             row.fold = open.key
         elseif open and look == open.look and row.partKey == open.partKey then
@@ -631,7 +694,7 @@ local function foldLooks(rows)
                 if after.kind == "option" then
                     more = after.option.look == look and after.partKey == row.partKey
                     break
-                elseif after.kind ~= "conflict" and after.kind ~= "notice" then
+                elseif after.kind ~= "conflict" and after.kind ~= "notice" and after.kind ~= "own" then
                     break
                 end
             end
@@ -652,7 +715,9 @@ end
 --- - `header`: a section's name (`text`), `small` for one inside a part's band.
 --- - `switch`: a part with nothing under it (`part`, one of Model.Parts, `plain`): its checkbox, its
 ---   name, and what it does in gray, in one row.
---- - `band`: a part (`part`, one of Model.Parts), with `count`, the options under it.
+--- - `band`: a part (`part`, one of Model.Parts), with `count`, the options under it, and `option`,
+---   its checkbox: on a frame's tab, the one for that frame.
+--- - `frames`: which of its frames a part is on for (`part`), first in its band.
 --- - `look`: the options after it that set one look (`look`, "text" or "box"), folded into this
 ---   one row: `options`, the option rows, each with `fold`, this row's `key`, as their conflicts and
 ---   notices have.
@@ -661,6 +726,8 @@ end
 --- - `conflict`: under an option, `conflict` (one of its `conflicts`), `other` (the option it
 ---   clashes with), `otherModule` (that option's module, when it's another's), and `beside`, true
 ---   when the other is within two rows and needs no button to reach.
+--- - `own`: under an option on the All Frames tab, for the names of the frames that have their own
+---   value for it (Model.OwnFrames of `option` and `pair`): shown while any has.
 --- - `notice`: under an option, after its conflicts, `notice` (one of the module's notices that
 ---   names it with `option`).
 --- - `action`: a button (`action`, and `index`, its place in `module.actions`).
@@ -675,18 +742,32 @@ end
 ---after options of the module's own), then a band per other part with its options under the part's
 ---own headers and its buttons at its end, then the module's other buttons. A locked module has no
 ---rows.
+---
+---A module with frames (Model.Frames) has a tab for all of them, whose rows these are, and one for
+---each: with `frame`, the parts that cover it, with that frame's own checkboxes and options, and
+---nothing else.
 ---@param module table
+---@param frame? string
 ---@return table[] rows
-function Model.Rows(module)
+function Model.Rows(module, frame)
     local rows = {}
     if module.locked then
         return rows
     end
-    local options, byKey = shownOptions(module), {}
-    for _, option in ipairs(options) do
+    local options, byKey = {}, {}
+    for _, option in ipairs(shownOptions(module)) do
         byKey[option.key] = option
+        if inScope(module, option, frame) then
+            options[#options + 1] = option
+        end
     end
-    local parts = Model.Parts(module)
+    local parts = {}
+    for _, part in ipairs(Model.Parts(module)) do
+        local covers = part.part and part.part.frames
+        if not frame or covers and covers[frame] ~= nil then
+            parts[#parts + 1] = part
+        end
+    end
     local bySection = {} -- a part's section -> the part's key
     for _, part in ipairs(parts) do
         if part.option.section then
@@ -696,7 +777,8 @@ function Model.Rows(module)
     -- The buttons: a part's in its band, one with a section at the top of that section, the rest
     -- at the end of the page.
     local partActions, sectionActions, looseActions = {}, {}, {}
-    for i, action in ipairs(module.actions or {}) do
+    local actions = not frame and module.actions or {}
+    for i, action in ipairs(actions) do
         local entry = { kind = "action", action = action, index = i }
         local partKey = action.part or (action.section and bySection[action.section])
         local list = looseActions
@@ -712,7 +794,7 @@ function Model.Rows(module)
     end
     -- The key bindings, by the part or the section they go first in ("" for the module's own top).
     local partKeys, sectionKeys = {}, {}
-    for _, entry in ipairs(module.keys or {}) do
+    for _, entry in ipairs(not frame and module.keys or {}) do
         local lists, at = sectionKeys, entry.section or ""
         if entry.part then
             lists, at = partKeys, entry.part
@@ -777,7 +859,7 @@ function Model.Rows(module)
         end
     end
     -- Buttons of a section no option is in, under its own header.
-    for _, action in ipairs(module.actions or {}) do
+    for _, action in ipairs(actions) do
         local list = action.section and sectionActions[action.section]
         if list then
             rows[#rows + 1] = { kind = "header", text = action.section }
@@ -789,7 +871,7 @@ function Model.Rows(module)
     -- A band per part.
     local pages = {}
     for _, page in ipairs(Model.Pages(module)) do
-        if page.part then
+        if page.part and not frame then
             pages[page.part] = page
         end
     end
@@ -806,8 +888,14 @@ function Model.Rows(module)
     end
     local function addBand(part)
         local key = part.key
-        local band = { kind = "band", part = part, partKey = key, count = 0 }
+        local frameKeys = part.part and part.part.frameKeys
+        local band = { kind = "band", part = part, partKey = key, count = 0, frame = frame,
+            option = frame and frameKeys and byKey[frameKeys[frame]] or part.option }
         rows[#rows + 1] = band
+        local top = #rows + 1
+        if frameKeys and not frame then
+            rows[#rows + 1] = { kind = "frames", part = part, partKey = key }
+        end
         if pages[key] then
             rows[#rows + 1] = { kind = "page", page = pages[key], partKey = key }
         end
@@ -825,9 +913,9 @@ function Model.Rows(module)
                 end
             end
         end
-        if band.count == 0 and part.option.description then
-            rows[#rows + 1] = { kind = "text", text = part.option.description, partKey = key }
-            keysAt = #rows + 1 -- after the line that says what the part does
+        if band.count == 0 and part.option.description and not (frame and frameKeys) then
+            table.insert(rows, top, { kind = "text", text = part.option.description, partKey = key })
+            keysAt = keysAt + 1 -- after the line that says what the part does
         end
         for i, row in ipairs(partKeys[key] or {}) do
             table.insert(rows, keysAt + i - 1, row)
@@ -841,10 +929,14 @@ function Model.Rows(module)
     end
     addAll(looseActions)
 
-    -- Each option's conflicts, right under it.
+    -- Each option's conflicts, right under it, after the frames that don't follow it.
     local out = {}
     for _, row in ipairs(rows) do
         out[#out + 1] = row
+        local part = not frame and row.kind == "option" and row.partKey and module.partsByKey[row.partKey]
+        if part and part.frameKeys and row.option.frames ~= false then
+            out[#out + 1] = { kind = "own", option = row.option, pair = row.pair, partKey = row.partKey }
+        end
         for _, conflict in ipairs(row.kind == "option" and row.option.conflicts or {}) do
             local otherModule = conflict.module and ns.modules[conflict.module]
             local other, beside = nil, false
@@ -866,9 +958,11 @@ function Model.Rows(module)
         -- And the notices about it, or about the slider in its row.
         if row.kind == "option" then
             for _, notice in ipairs(Model.Notices(module)) do
-                if notice.option ~= nil
-                    and (notice.option == row.option.key or (row.pair and notice.option == row.pair.key)) then
-                    out[#out + 1] = { kind = "notice", option = row.option, notice = notice, partKey = row.partKey }
+                for _, option in ipairs({ row.option, row.pair }) do
+                    if notice.option ~= nil and notice.option == (option.follows or option.key) then
+                        out[#out + 1] = { kind = "notice", option = row.option, notice = notice,
+                            partKey = row.partKey, key = option.key }
+                    end
                 end
             end
         end
@@ -887,7 +981,7 @@ Model.LONG = 40
 local function startsFolded(module)
     local count = 0
     for _, option in ipairs(shownOptions(module)) do
-        if not option.toggle then
+        if not option.toggle and not option.frame then
             count = count + 1
         end
     end
@@ -1017,11 +1111,15 @@ end
 -- Changed -------------------------------------------------------------------------------------------
 
 ---Whether an option isn't what a reset gives (ns.BaseValue: the profile's preset's value, else its
----default).
+---default). One frame's own is once the player gave it a value, whatever that is: a reset has it
+---follow the option for all frames again.
 ---@param module table
 ---@param option table
 ---@return boolean
 function Model.OptionChanged(module, option)
+    if option.follows and ns.Store.IsSet(ns.db, ns.Store.profile, module.name, option.key) then
+        return true
+    end
     return module.db[option.key] ~= ns.BaseValue(module, option.key)
 end
 
@@ -1458,7 +1556,8 @@ function Model.Search(text, state)
             end
         end
         for _, option in ipairs(not module.locked and shownOptions(module) or {}) do
-            if has(Model.OptionText(option)) then
+            -- A frame's own of an option only among what's changed: the option itself is the hit.
+            if (not option.frame or state == "changed") and has(Model.OptionText(option)) then
                 if option.toggle then
                     if inState(state, module, option.key) then
                         add({ kind = "part", name = name, partKey = option.key, title = option.name,
@@ -1466,7 +1565,9 @@ function Model.Search(text, state)
                     end
                 elseif withOptions and inState(state, module, option.part, option) then
                     add({ kind = "option", name = name, partKey = option.part, key = option.key,
-                        title = option.name, path = Model.Path(module, option.part) })
+                        title = option.follows and format(L.SETTINGS_FRAME_OPTION, option.name,
+                            Model.FrameName(module, option.frame)) or option.name,
+                        path = Model.Path(module, option.part) })
                 end
             end
         end

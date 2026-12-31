@@ -27,7 +27,8 @@
 -- situations its preview lists (`preview.situations`, a list of their keys; all of them without
 -- one), and the sample is in none of the others there, so a page shows what its module changes.
 -- A module's page shows the situations of every part of it on that stage. `stage.page` is the
--- module whose page the stage is on.
+-- module whose page the stage is on, and `stage.pageFrame` the one of its frames whose own settings
+-- the page shows (shelf.ShowFrame).
 --
 -- A live stage (`def.live`) is the real thing instead: a tooltip of our own that the game fills in,
 -- so every module's tooltip hooks draw on it as on any tooltip, with nothing to paint. A module
@@ -1005,6 +1006,7 @@ function Previews.NewShelf(parent, module, width, part, side, scrolls)
     end
 
     -- The one stage frame comes to the shelf that shows.
+    local pageFrame
     local function attach()
         if not stage.frame then
             stage.frame = CreateFrame("Frame", nil, box)
@@ -1036,7 +1038,7 @@ function Previews.NewShelf(parent, module, width, part, side, scrolls)
         stage.shelf, stage.owner, stage.preview = shelf, owner, declared
         -- The module whose page it's on, for a part that changes the whole sample (one that
         -- hides it) and so draws only on its own module's page.
-        stage.page = module
+        stage.page, stage.pageFrame = module, pageFrame
         stage.apply = apply
         apply()
         -- The stage's height is the stage's, and this shelf may have last shown it at another.
@@ -1126,6 +1128,17 @@ function Previews.NewShelf(parent, module, width, part, side, scrolls)
                 stage.sync()
             end
             Previews.Paint(stage.name)
+        end
+    end
+
+    ---The one of Blizzard's frames whose own settings the page shows (a module's `frames`), or nil
+    ---for the settings of them all: `stage.pageFrame`, for a stage that shows one frame as another.
+    ---The page paints the stage again after it.
+    ---@param frame? string
+    function shelf.ShowFrame(frame)
+        pageFrame = frame
+        if stage.shelf == shelf then
+            stage.pageFrame = frame
         end
     end
 

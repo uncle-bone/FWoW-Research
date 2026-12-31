@@ -22,7 +22,7 @@ local L = ns.L
 
 local module = ns.modules.UnitFrames:NewPart({
     key = "druidManaBar", name = L.DRUIDMANABAR_TITLE, description = L.DRUIDMANABAR_DESC,
-    section = L.DRUIDMANABAR_TITLE,
+    section = L.DRUIDMANABAR_TITLE, frames = { player = true },
 }, {
     everyForm = false, -- caster, Travel, and Aquatic Form too, where the frame's own bar is mana
     formColor = true, -- a lighter blue than the frame's own mana bar
@@ -93,7 +93,8 @@ local function playerFrame()
 end
 
 -- Whether the bar should show: a form without mana, on the player's own frame (not a vehicle's),
--- with no bar of Blizzard's in the slot. A value that can't be read counts as no.
+-- with no bar of Blizzard's in the slot. The most mana there is can be hidden in a fight, which is no
+-- reason to hide the bar: only a druid has it, and a druid has mana.
 local function wanted()
     local frame = playerFrame()
     if not (module.enabled and frame) or UNIT_FRAME_SHOW_HEALTH_ONLY then
@@ -103,7 +104,7 @@ local function wanted()
         return false
     end
     local max = UnitPowerMax("player", Enum.PowerType.Mana)
-    if not (ns.IsNumber(max) and max > 0) then
+    if ns.IsReadable(max) and not (max and max > 0) then
         return false
     end
     local power = UnitPowerType("player")
@@ -115,16 +116,17 @@ end
 -- SetFormattedText takes one, and so may AbbreviateLargeNumbers (Mainline made the number
 -- helpers take secrets; a pcall falls back to the plain number if this client's doesn't). The
 -- percent comes from the game, scaled to 0-100, where it has UnitPowerPercent.
-local function setNumber(text, format, value, max)
+local function setNumber(text, format, value, ...)
     local short = AbbreviateLargeNumbers
+    local max, both = ..., select("#", ...) > 0 -- counted, since a hidden one can't be tested
     if not (short and pcall(function()
-        if max then
+        if both then
             text:SetFormattedText(format, short(value), short(max))
         else
             text:SetFormattedText(format, short(value))
         end
     end)) then
-        if max then
+        if both then
             text:SetFormattedText(format, value, max)
         else
             text:SetFormattedText(format, value)
@@ -165,11 +167,11 @@ local function writeText(value, max, shown)
     bar.Text:SetText("")
     bar.LeftText:SetText("")
     bar.RightText:SetText("")
-    if not (module.db.text and shown and ns.IsNumber(max) and max > 0) then
+    if not (module.db.text and shown) or ns.IsReadable(max) and not (max and max > 0) then
         return
     end
     local mode = C_CVar.GetCVar("statusTextDisplay")
-    if ns.IsNumber(value) then
+    if ns.IsNumber(value) and ns.IsNumber(max) then
         local middle, left, right = ns.Text.StatusText(value, max, mode)
         bar.Text:SetText(middle)
         bar.LeftText:SetText(left)
@@ -299,6 +301,8 @@ local function newBar(container, main)
     end
     new.Text, new.LeftText, new.RightText = newText(new, "CENTER", 0), newText(new, "LEFT", 2),
         newText(new, "RIGHT", -2)
+    internal.druidBar[container] = new
+    internal.StyleBarText(container:GetParent())
     new:Hide()
     return new, newArt
 end

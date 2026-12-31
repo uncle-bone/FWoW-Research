@@ -593,11 +593,21 @@ end
 ---is never on, whatever is saved for it.
 ---@param module table the module the part belongs to
 ---@param key string the part's toggle key
+---@param frame? string one of the module's frames (`module.frames`): whether it's on for that one
 ---@return boolean
-function ns.PartOn(module, key)
+function ns.PartOn(module, key, frame)
     local part = module.partsByKey and module.partsByKey[key]
     if part and (part.unavailable or part.locked) then
         return false
+    end
+    if frame and part and part.frames then
+        if part.frames[frame] == nil then
+            return false -- it does nothing on that frame
+        end
+        local switch = part.frameKeys and part.frameKeys[frame]
+        if switch and not optionOn(module, switch) then
+            return false
+        end
     end
     return optionOn(module, key)
 end
@@ -636,7 +646,11 @@ end
 ---@param option table one of `module.options`
 ---@return boolean
 function ns.OptionOn(module, option)
-    if not module.db.enabled or module.locked or option.part and not ns.PartOn(module, option.part) then
+    if not module.db.enabled or module.locked then
+        return false
+    end
+    -- A part's checkbox for one frame turns the part on there, so it works while the part is off.
+    if option.part and not option.frameOf and not ns.PartOn(module, option.part, option.frame) then
         return false
     end
     -- A locked part's own checkbox can't turn it on.
@@ -1028,7 +1042,8 @@ end
 ---`part:Problem()` (the module's name shows red while the part is on and it's true),
 ---`part:OnLoad()`, `part.chatKey` (the key of its own Chat Messages checkbox, see
 ---ns.ChatOption), and `part:example()` (the line it says in chat, which the Settings page shows
----under its band; Model.Example reads it from the part).
+---under its band; Model.Example reads it from the part). `toggle.frames` says which of the module's
+---frames it covers (see Frames below).
 ---@param toggle table the checkbox option: `key`, `name`, `description`, and `section`, the header its options go under
 ---@param defaults? table its settings; the checkbox defaults to on
 ---@return table part
@@ -1073,6 +1088,158 @@ function Module:AddOptions(options)
         option.part = self.key
         self.own[option.key] = true
         module.options[#module.options + 1] = option
+    end
+end
+
+-- Frames ----------------------------------------------------------------------------------------
+-- A module that changes several of Blizzard's frames the same way (Unit Frames: the player's, the
+-- target's, the focus's) lists them in `module.frames`, { { "player", "Player" }, ... }, and each of
+-- its parts says on its toggle which of them it covers: `frames = { player = true, focus = false }`,
+-- with whether it's on there once the part is. The player then sets the part once for all of them,
+-- and may give any frame a setting of its own. For a part that covers more than one, two kinds of
+-- options are made from what it declares, so neither the part nor Settings writes anything twice:
+--
+--   the part's checkbox for a frame   `tallHealthBar_target` (`frame`, and `frameOf` the part's key)
+--   an option's value for a frame     `healthTextColor_target` (`frame`, and `follows` its key)
+--
+-- The second reads what the option itself does until the player sets it (Store.Load's `follows`), so
+-- it follows the one for all frames, and goes back to that when it's reset. An option that only does
+-- something on some of the part's frames says which with `frames = { target = true }`, and one that
+-- can't differ between frames has `frames = false`. A part reads its settings for a frame through
+-- `part:For(frame)`, and whether it's on there from `part:Covers(frame)`.
+
+---The key of a part's checkbox, or of an option, for one of the module's frames.
+---@param key string
+---@param frame string
+---@return string
+function ns.FrameKey(key, frame)
+    return key .. "_" .. frame
+end
+
+-- A module's settings as one frame reads them: its own value where it has one, else the one for all.
+local function frameView(module, frame)
+    local views = child(module, "frameViews")
+    local view = views[frame]
+    if not view then
+        local own = {} -- key -> the key this frame reads it by
+        view = setmetatable({}, { __index = function(_, key)
+            local mine = own[key]
+            if not mine then
+                mine = ns.FrameKey(key, frame)
+                mine = module.follows and module.follows[mine] and mine or key
+                own[key] = mine
+            end
+            return module.db[mine]
+        end })
+        views[frame] = view
+    end
+    return view
+end
+
+---A part's settings as it reads them on one frame: `part:For("target").textPadding`. Safe to keep
+---past a profile switch: it's read from `module.db` each time.
+---@param frame string
+---@return table settings
+function Module:For(frame)
+    return frameView(self.module or self, frame)
+end
+
+---Whether a part is at work on one frame: on, and on for that frame.
+---@param frame string
+---@return boolean
+function Module:Covers(frame)
+    return self.enabled and ns.PartOn(self.module, self.key, frame) and true or false
+end
+
+-- An option's copy for one frame, reading and naming that frame's settings throughout.
+local function frameOption(module, option, frame)
+    local own = {}
+    for field, value in pairs(option) do
+        own[field] = value
+    end
+    local function key(name)
+        local mine = name and ns.FrameKey(name, frame)
+        return mine and module.follows[mine] and mine or name
+    end
+    own.key, own.frame, own.follows, own.frames = key(option.key), frame, option.key, nil
+    own.requires, own.slider = key(option.requires), key(option.slider)
+    own.added, own.changed = nil, nil -- the option itself has the NEW mark
+    local shown = option.shown
+    if shown then
+        own.shown = function() return shown(frameView(module, frame)) end
+    end
+    if option.conflicts then
+        own.conflicts = {}
+        for i, conflict in ipairs(option.conflicts) do
+            local copied = {}
+            for field, value in pairs(conflict) do
+                copied[field] = value
+            end
+            if not conflict.module then
+                copied.key = key(conflict.key)
+            end
+            local when = conflict.when
+            copied.when = function(_, other) return when(frameView(module, frame), other) end
+            own.conflicts[i] = copied
+        end
+    end
+    return own
+end
+
+-- Makes a part's checkbox and options for each frame it covers, at login (ns.JoinParts).
+local function joinFrames(module, part)
+    local covers = part.toggle.frames
+    if not covers then
+        return
+    end
+    part.frames = covers
+    local list = {}
+    for _, entry in ipairs(module.frames) do
+        if covers[entry[1]] ~= nil then
+            list[#list + 1] = entry
+        end
+    end
+    part.frameList = list
+    if #list < 2 then
+        return -- on that one frame its options are the frame's own already
+    end
+    module.follows = module.follows or {}
+    part.frameKeys = {}
+    local function add(key, default)
+        if module.defaults[key] ~= nil then
+            error("Forever++: " .. module.name .. " already has a setting called " .. key, 2)
+        end
+        module.defaults[key] = default
+        part.own[key] = true
+    end
+    for _, entry in ipairs(list) do
+        local frame = entry[1]
+        local key = ns.FrameKey(part.key, frame)
+        part.frameKeys[frame] = key
+        add(key, covers[frame])
+        module.options[#module.options + 1] = { key = key, name = entry[2], part = part.key, frame = frame,
+            description = part.toggle.description, frameOf = part.key }
+    end
+    local options = {}
+    for _, option in ipairs(module.options) do
+        if option.part == part.key and not option.frame and not option.debug and option.frames ~= false then
+            options[#options + 1] = option
+        end
+    end
+    for _, entry in ipairs(list) do
+        local frame, mine = entry[1], {}
+        for _, option in ipairs(options) do
+            if not option.frames or option.frames[frame] then
+                local key = ns.FrameKey(option.key, frame)
+                add(key, module.defaults[option.key])
+                module.follows[key] = option.key
+                mine[#mine + 1] = option
+            end
+        end
+        -- Once every key of the frame's is known, for the options that name another.
+        for _, option in ipairs(mine) do
+            module.options[#module.options + 1] = frameOption(module, option, frame)
+        end
     end
 end
 
@@ -1163,6 +1330,7 @@ function ns.JoinParts()
             local withProblem = {}
             for _, part in ipairs(module.parts) do
                 joinPart(module, part, withProblem)
+                joinFrames(module, part)
             end
             if #withProblem > 0 then
                 local own = module.Problem
@@ -1264,7 +1432,7 @@ local function optionChanged(module, key)
                 enable(part)
             end
         elseif part.own[key] and part.enabled and part.OnOptionChanged then
-            call(part.OnOptionChanged, part, key)
+            call(part.OnOptionChanged, part, module.follows and module.follows[key] or key)
         end
         syncWhiles(part) -- a part's OnWhile may name any of the module's options
     end
@@ -1443,7 +1611,7 @@ local function loadModule(module)
         module.notice = { module.notice }
     end
     module.db = ns.Store.Load(ns.db, ns.charDB, module.name, module.defaults, module.perCharacter,
-        cvarOptions(module), module.perProfile)
+        cvarOptions(module), module.perProfile, module.follows)
     for _, part in ipairs(module.parts or {}) do
         part.db = module.db
     end
@@ -1645,6 +1813,23 @@ function ns.Suspend(name, off)
     end
 end
 
+-- A part about to go on that's off for every one of its frames would do nothing: back to the ones
+-- it starts on.
+local function wakeFrames(module, part)
+    local keys = part and part.frameKeys
+    if not keys then
+        return
+    end
+    for _, key in pairs(keys) do
+        if module.db[key] then
+            return
+        end
+    end
+    for _, key in pairs(keys) do
+        module.db[key] = nil
+    end
+end
+
 ---Changes one of a module's options (from `module.options`) and tells the module. The value is
 ---saved even when it's the default, so it stays the player's choice until they reset it.
 ---@param name string
@@ -1652,8 +1837,58 @@ end
 ---@param value any
 function ns.SetOption(name, key, value)
     local module = ns.modules[name]
+    local option = module.frames and optionByKey(module, key)
+    if option and option.frameOf then
+        ns.SetPartFrame(module, option.frameOf, option.frame, value)
+        return
+    elseif option and option.toggle and value then
+        wakeFrames(module, module.partsByKey[key])
+    end
     module.db[key] = value
     optionChanged(module, key)
+end
+
+---Turns a part on or off for one of its module's frames. With the part off, on is for that frame
+---alone; and with no frame left it's off, as a part that does nothing anywhere is, and starts on its
+---usual frames the next time it's turned on.
+---@param module table
+---@param partKey string
+---@param frame string
+---@param on any
+function ns.SetPartFrame(module, partKey, frame, on)
+    local part = module.partsByKey[partKey]
+    local db, before = module.db, {}
+    for _, key in pairs(part.frameKeys) do
+        before[key] = db[key]
+    end
+    local was, left = ns.PartOn(module, partKey), false
+    for each, key in pairs(part.frameKeys) do
+        if each == frame then
+            db[key] = on and true or false
+        elseif on and not was then
+            db[key] = false
+        end
+        left = left or db[key]
+    end
+    if not left then
+        wakeFrames(module, part)
+    end
+    -- The part's own checkbox last as it goes on and first as it goes off, so it hears nothing of
+    -- frames while it's off.
+    if not left and was then
+        db[partKey] = false
+        optionChanged(module, partKey)
+    end
+    for _, entry in ipairs(part.frameList) do
+        local key = part.frameKeys[entry[1]]
+        if db[key] ~= before[key] then
+            optionChanged(module, key)
+        end
+    end
+    if on and not was then
+        db[partKey] = true
+        optionChanged(module, partKey)
+    end
 end
 
 ---What one of a module's settings reads when the player hasn't set it, in the profile in use: what
@@ -1675,6 +1910,11 @@ end
 function ns.ResetOption(name, key)
     local module = ns.modules[name]
     local before = module.db[key]
+    local option = module.frames and optionByKey(module, key)
+    if option and option.frameOf and before and not ns.BaseValue(module, key)
+        and ns.PartOn(module, option.frameOf) then
+        ns.SetPartFrame(module, option.frameOf, option.frame, false) -- off with it, on its last frame
+    end
     module.db[key] = nil
     if module.db[key] ~= before then
         optionChanged(module, key)
@@ -1733,7 +1973,8 @@ local function moduleSwitch(module)
     return switch
 end
 
-local function partSwitch(module, part)
+-- With `frame`, the part's switch for that one frame.
+local function partSwitch(module, part, frame)
     local key = part.key
     local switch = { id = module.name .. ":" .. key, name = module.name, part = key, module = module }
     function switch.Title() return part.toggle.name or key end
@@ -1743,7 +1984,14 @@ local function partSwitch(module, part)
         return not module.alwaysOn and not module.unavailable and not module.locked
             and not part.unavailable and not part.locked
     end
-    function switch.IsOn() return module.db.enabled and ns.PartOn(module, key) or false end
+    function switch.IsOn() return module.db.enabled and ns.PartOn(module, key, frame) or false end
+    local function set(on)
+        if frame then
+            ns.SetPartFrame(module, key, frame, on)
+        else
+            ns.SetOption(module.name, key, on and true or false)
+        end
+    end
     local function start(only)
         if only then
             for _, other in ipairs(module.parts) do
@@ -1752,7 +2000,18 @@ local function partSwitch(module, part)
                 end
             end
         end
-        module.db[key] = true
+        if frame then
+            -- A part that's only on by default starts on this frame alone, as it was asked for; one
+            -- the player had on comes back as they had it, with this frame.
+            local saved = ns.Store.Root(ns.db, ns.Store.profile).settings[module.name] or {}
+            if saved[key] == nil then
+                module.db[key] = false
+            end
+            ns.SetPartFrame(module, key, frame, true)
+        else
+            wakeFrames(module, part)
+            module.db[key] = true
+        end
         ns.SetEnabled(module.name, true)
     end
     function switch.Set(on, noninteractive)
@@ -1781,7 +2040,7 @@ local function partSwitch(module, part)
             end
             start(true)
         else
-            ns.SetOption(module.name, key, on and true or false)
+            set(on)
         end
         return true
     end
@@ -1791,10 +2050,15 @@ end
 ---A part's switch (see above), or nil for a key that isn't a part's.
 ---@param module table
 ---@param key string
+---@param frame? string for a part's checkbox for one of the module's frames
 ---@return table? switch
-function ns.PartControl(module, key)
+function ns.PartControl(module, key, frame)
     local part = module.partsByKey and module.partsByKey[key]
-    if part then
+    if part and frame and part.frameKeys and part.frameKeys[frame] then
+        part.frameSwitches = part.frameSwitches or {}
+        part.frameSwitches[frame] = part.frameSwitches[frame] or partSwitch(module, part, frame)
+        return part.frameSwitches[frame]
+    elseif part then
         part.switch = part.switch or partSwitch(module, part)
         return part.switch
     end

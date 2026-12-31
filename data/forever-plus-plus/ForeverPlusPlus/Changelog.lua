@@ -62,9 +62,57 @@ ns.changelog = {
                 { L.SMALLHELPERS_TITLE, "Mute Creature Sounds, off by default, silences the "
                     .. "Mechanostrider's engine loop, the Succubus's idle sound, or both. Other "
                     .. "creatures that use those sounds lose them too." },
-                { L.UNITFRAMES_TITLE, "Taller Health Bar, off by default, makes your health bar more than twice as "
-                    .. "tall, up to the frame's top edge, and moves your name above it. Target Frame and Focus "
-                    .. "Frame, also off by default, do the same for your target and your focus." },
+                { L.UNITFRAMES_TITLE, "Every part has one setting for all your frames, and any "
+                    .. "frame can have its own. The Unit Frames page has a tab for All Frames and "
+                    .. "one each for the player, target, focus, target of target, party, raid, and "
+                    .. "pet frames. All Frames sets every frame at once, and Frames under each "
+                    .. "part picks which it's on for. Change something on a frame's tab and only that "
+                    .. "frame has it; its undo arrow has the frame follow the rest again. Your "
+                    .. "frames look as they did." },
+                { L.UNITFRAMES_TITLE, "Taller Health Bar, a new part, off by default, makes the "
+                    .. "health bar more than twice as tall, up to the frame's top edge, and moves "
+                    .. "the name above it, on the player, target, and focus frames or the ones "
+                    .. "you pick. The target's and focus's name takes the color of the strip the "
+                    .. "taller bar hides." },
+                { L.UNITFRAMES_TITLE, "Bar Text, a new part, off by default, styles the health "
+                    .. "and power numbers on the player, target, focus, party, and pet frames. "
+                    .. "Health Text Color and Power Text Color are the game's own, gold, a color "
+                    .. "you pick, or By Amount Left, from white over yellow to red as health or "
+                    .. "mana drops. Text Size, Outline, and Smooth Text set how they look, and "
+                    .. "Text Padding moves them in from the ends of the bars. Party Frames is Bar "
+                    .. "Text on the party frames now, and keeps the size you had." },
+                { L.UNITFRAMES_TITLE, "Hide Name Backgrounds, a new option of Class Colors, off "
+                    .. "by default, hides the colored strip behind the target's and focus's name "
+                    .. "and puts its color on the name, with or without a taller health bar." },
+                { L.UNITFRAMES_TITLE, "Level Size is a part of its own, and does the focus frame "
+                    .. "too. Its sizes were options of Portrait Dragons and worked only while "
+                    .. "that was on. If you changed them, they stay as you had them." },
+                { L.UNITFRAMES_TITLE, "Portrait Dragons can put a dragon around a player you have "
+                    .. "as your focus, as it can for your target." },
+                { L.UNITFRAMES_TITLE, "Smart Aggro Glow, a new part, off by default, shows the "
+                    .. "game's red glow around the player, target, and focus frames only when it "
+                    .. "tells you something. Hide While Alone hides it while you have no group "
+                    .. "and no pet, and Warn Tanks makes it glow for a tank when another player "
+                    .. "is close to taking the enemy or has it, instead of while you hold it. The "
+                    .. "focus's glow is around the focus frame, where the game puts it on the "
+                    .. "target frame." },
+                { L.UNITFRAMES_TITLE, "Low Health Glow, a new part, off by default, lights up the "
+                    .. "player, target, or focus frame while whoever is on it has little health "
+                    .. "left. Glow Below sets how little, 20% to start with, and Glow Color its "
+                    .. "color." },
+                { L.UNITFRAMES_TITLE, "Mouseover Highlight, a new part, off by default, lights up "
+                    .. "the party or raid frame under the mouse, so you can see who a mouseover "
+                    .. "heal will go to. It works on raid-style party and raid frames and on the "
+                    .. "regular party frames. Style brightens the health bar, puts a border "
+                    .. "around the frame, or both, and you can pick its color and how strong it "
+                    .. "is." },
+                { L.UNITFRAMES_TITLE, "Buff and Debuff Size, a new part, off by default, makes "
+                    .. "the buffs and debuffs under the target and focus frames bigger or "
+                    .. "smaller, your own apart from everyone else's." },
+                { L.UNITFRAMES_TITLE, "Threat Percentage and Everyone's Debuffs are two settings "
+                    .. "the game has with no checkbox of its own. The first shows how close you "
+                    .. "are to pulling an enemy, in percent over its name, and the second shows "
+                    .. "every debuff on an enemy, not only yours. Both are off by default." },
                 { L.TARGETMARKERS_TITLE, "Focus and Mark, off by default, makes a macro that sets your "
                     .. "living target as your focus and marks it when permitted. With no target, it "
                     .. "takes the mark off your focus and clears it. Pick a marker, then put the macro "
@@ -273,9 +321,10 @@ ns.changelog = {
                     .. "Details a sample quest tracker, XP Bar Text and Reputation Bar Text sample "
                     .. "experience and reputation bars, Buff Timers a row of sample buffs counting "
                     .. "down, Bag Slot Counter a sample bag bar, and Class Colors, Portrait Dragons, "
-                    .. "Party Frame Text, and Druid Mana Bar sample player, target, and party frames, "
-                    .. "with a player, an enemy, or a friendly NPC as the target. Combat Alert, "
-                    .. "Compass Bar (which turns from side to side), Currency Bar, Low Ammo Warning, "
+                    .. "Bar Text, Druid Mana Bar, and Unit Frames' other parts sample player, target, "
+                    .. "target of target, party, and pet frames, with a player, an enemy, or a "
+                    .. "friendly NPC as the target. Combat Alert, Compass Bar (which turns from side "
+                    .. "to side), Currency Bar, Low Ammo Warning, "
                     .. "Durability Warning, Flight Timer, Quest Item Button, Fishing, Smart Buff, Loot "
                     .. "Log, Loot Rolls, Minimap Button, Movable Framerate, Text Style, and Waypoints "
                     .. "show their own text, box, bar, arrow, or button, and Target Markers its ring, "
@@ -843,9 +892,9 @@ ns.changelog = {
                 { L.CHATTEXT_TITLE, "Chat Levels, Short Channel Names, Quest Links, and Chat Filters "
                     .. "are one module, Chat Text, each a part of it with its own checkbox and its own "
                     .. "options." },
-                { L.UNITFRAMES_TITLE, "Class Colors, Druid Mana Bar, Portrait Dragons, and Party Frame "
-                    .. "Text are one module, Unit Frames, each a part of it with its own checkbox and "
-                    .. "its own options." },
+                { L.UNITFRAMES_TITLE, "Class Colors, Druid Mana Bar, Player Portrait (Portrait "
+                    .. "Dragons now), and Party Frames (Bar Text now) are one module, Unit Frames, "
+                    .. "each a part of it with its own checkbox and its own options." },
                 { L.AUCTIONHOUSE_TITLE, "Item Tooltips' Auction Prices, Auction Totals, Quick Post, "
                     .. "Recipe Shopping, and Waylaid Crates' Bundle Costs (now Waylaid Crate Costs) "
                     .. "and Auction House Category (now Waylaid Crates Category) are one module, "

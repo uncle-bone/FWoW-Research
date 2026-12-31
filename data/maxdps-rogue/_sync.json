@@ -130,5 +130,9 @@
  "last_changed_utc": "2026-12-27T03:44:30Z",
  "source": "https://github.com/kaminaris/MaxDps-Rogue",
  "total_bytes": 252457,
- "upstream_commit": {}
+ "upstream_commit": {
+  "date": "2026-12-04T07:22:01Z",
+  "message": "Update All Forever",
+  "sha": "c6e0d33be78caa300beceb34d62a85960bd0b057"
+ }
 }

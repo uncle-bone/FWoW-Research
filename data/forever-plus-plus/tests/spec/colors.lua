@@ -126,3 +126,19 @@ for width in C.Swatch(C.RULE_CLASS):gmatch(":12:(%d+):0:0:") do
     widths = widths + tonumber(width)
 end
 eq(widths, 12, "Swatch: the stripes make one square")
+
+-- A run of colors by place, as Bar Text's numbers take it, and the client's curve of the same points.
+local run = { { 0.2, { 1, 0, 0 } }, { 0.6, { 1, 1, 0 } }, { 1, { 1, 1, 1 } } }
+local function along(at, want, what)
+    r, g, b = ns.Colors.Along(run, at)
+    near(r, want[1], what .. ", red")
+    near(g, want[2], what .. ", green")
+    near(b, want[3], what .. ", blue")
+end
+along(0, { 1, 0, 0 }, "below the first place")
+along(0.2, { 1, 0, 0 }, "at the first place")
+along(0.4, { 1, 0.5, 0 }, "halfway between two")
+along(0.6, { 1, 1, 0 }, "at a place between")
+along(0.8, { 1, 1, 0.5 }, "halfway to the last")
+along(1, { 1, 1, 1 }, "at the last place")
+along(2, { 1, 1, 1 }, "past the last place")

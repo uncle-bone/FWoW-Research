@@ -222,6 +222,9 @@ function S.NewPage(frame, formName)
     -- A module's preview, for the session: `big` while its column is made wider by its corner
     -- button, and `at`, which of its previews shows. Kept here since the view is built again.
     local previewState = {}
+    -- A module with frames' open tab (Model.Frames), by its name: a frame's key, nil for All Frames.
+    -- For the session, so a page built again opens on the one it was on.
+    local frameShown = {}
     local choose, setGroup, arrange, drawHead, pickTool, shownTool
     local keysLink -- the panel's way to Key Bindings
 
@@ -852,6 +855,9 @@ function S.NewPage(frame, formName)
         if not (view and key) then
             return
         end
+        if view.ShowFrameFor then
+            view.ShowFrameFor(key)
+        end
         local opened = false
         if partKey and key ~= partKey and bandFolded(selected, partKey) then
             bandsOpened[selected] = bandsOpened[selected] or {}
@@ -1086,8 +1092,9 @@ function S.NewPage(frame, formName)
     end
 
     -- One about a single option (`notice.option`) is under that option's row (a `notice` row of
-    -- Model.Rows), unless the option isn't on the page (a Debug one, or gone).
-    local function addNotices(view, module, partKey, indent)
+    -- Model.Rows), unless the option isn't on the page (a Debug one, or gone). On a frame's tab
+    -- (`scope`), not those that aren't about the frames (`notice.frames` false).
+    local function addNotices(view, module, partKey, indent, scope)
         local limits = {}
         for _, notice in ipairs(Model.Limits(module)) do
             limits[notice] = true
@@ -1095,7 +1102,8 @@ function S.NewPage(frame, formName)
         for _, notice in ipairs(Model.Notices(module)) do
             local option = notice.option ~= nil and Model.Option(module, notice.option)
             local under = option and not option.debug
-            if notice.part == partKey and not limits[notice] and not under then
+            if notice.part == partKey and not limits[notice] and not under
+                and not (scope and notice.frames == false) then
                 addNotice(view, module, notice, notice.shown, indent)
             end
         end
@@ -1146,7 +1154,8 @@ function S.NewPage(frame, formName)
     -- away and opens them again, its arrow following.
     local BAND_FONT = _G.GameFontHighlightMedium and "GameFontHighlightMedium" or "GameFontHighlight"
     local function addBand(view, module, row)
-        local part, option = row.part, row.part.option
+        local part, option = row.part, row.option
+        local ofFrame = option.frameOf and option.frame -- on a frame's tab, with that frame's checkbox
         local band = CreateFrame("Frame", nil, view)
         band:SetSize(viewWidth, 32)
         band:EnableMouse(true)
@@ -1167,7 +1176,7 @@ function S.NewPage(frame, formName)
         local title = bar:CreateFontString(nil, "OVERLAY", bar.art and BAND_FONT or "GameFontHighlightLarge")
         title:SetJustifyH("LEFT")
         title:SetWordWrap(false)
-        title:SetText(part.name)
+        title:SetText(ofFrame and part.name .. "  " .. ns.Colors.Gray(option.name) or part.name)
         local count = bar:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
         count:SetPoint("RIGHT", -(bar.capWidth + 4), 0)
         -- Smaller than the bar, with room around it: the bar's own height pressed on it.
@@ -1184,16 +1193,16 @@ function S.NewPage(frame, formName)
             count:SetText(format(ns.Text.Plural(L.SETTINGS_OPTION_COUNT, row.count), row.count))
         end
         local mark = S.newMark(bar, title, viewWidth - 34 - 110, function()
-            local at = Model.Mark(module, part.key)
+            local at = not ofFrame and Model.Mark(module, part.key)
             -- Open, its new options say so themselves.
             return (at == "new" or bandFolded(module.name, part.key)) and at
         end)
         S.addResetButton(view, band, module, option, nil, on)
         Kit.AddTooltip(bar, part.name, S.optionDescription(option), box)
         view.updates[#view.updates + 1] = function()
-            box:SetChecked(S.checked(module, part.option))
+            box:SetChecked(S.checked(module, option))
             box:SetEnabled(on())
-            if module.db.enabled and not module.locked and ns.PartOn(module, part.key) then
+            if module.db.enabled and not module.locked and ns.PartOn(module, part.key, ofFrame) then
                 title:SetTextColor(HIGHLIGHT_FONT_COLOR:GetRGB())
             else
                 title:SetTextColor(DISABLED_FONT_COLOR:GetRGB())
@@ -1207,7 +1216,7 @@ function S.NewPage(frame, formName)
         -- Lit on the bar, over its art (the band's own texture would be under the bar).
         local found = S.addFound(view, bar)
         found.highlight:SetDrawLayer("BORDER")
-        view.optionRows[part.key] = found
+        view.optionRows[part.key], view.optionRows[option.key] = found, found
     end
 
     -- The module on the right: its description, notices, and preview, then its rows as the model
@@ -1263,6 +1272,10 @@ function S.NewPage(frame, formName)
         -- dropdown that picks how the line shows, or turns it off. Only one with no such row keeps the old place: the
         -- module's here, a part's under its band.
         local rows = Model.Rows(module)
+        -- A module with frames has a tab for all of them, whose rows these are, and one for each,
+        -- whose rows are made the first time it's opened (addRows).
+        local frames = Model.Frames(module)
+        view.frame = frames and frameShown[name] or nil
         local chatRows = {} -- by part key, false for the module's own
         local function chatKey(partKey)
             local part = partKey and module.partsByKey and module.partsByKey[partKey]
@@ -1406,7 +1419,7 @@ function S.NewPage(frame, formName)
         local function on()
             return module.db.enabled and not module.locked and true or false
         end
-        local byKey, done = {}, {}
+        local byKey, done = {}, {} -- `done` is made again with each tab's rows
         for _, option in ipairs(module.options or {}) do
             if not option.debug then
                 byKey[option.key] = option
@@ -1469,7 +1482,7 @@ function S.NewPage(frame, formName)
             local spacer = CreateFrame("Frame", nil, view)
             spacer:SetSize(1, 1)
             addEntry(view, spacer, function()
-                local open = not bandFolded(name, band.key)
+                local open = not bandFolded(name, band.key) and view.frame == nil
                 shelf:SetShown(open)
                 if not open then
                     return false
@@ -1511,7 +1524,8 @@ function S.NewPage(frame, formName)
             end)
             shelf:SetPoint("TOPRIGHT", view, "TOPRIGHT", 0, -1)
         end
-        for _, row in ipairs(rows) do
+        -- The page's rows, or with `scope` those of a frame's tab.
+        local function addRow(row, scope)
             local kind = row.kind
             local indent = row.partKey and BAND_INDENT or 0
             if sample and row.partKey ~= sample.key then
@@ -1540,13 +1554,13 @@ function S.NewPage(frame, formName)
                 -- time the band shows, and kept. Where the page has a column (bandColumns), every
                 -- band's that fits it is there (Previews.Fits: a small one too, beside rows that
                 -- would leave the room empty); else it's over its options.
-                if bandPreviews[partKey] then
+                if bandPreviews[partKey] and not scope then
                     sample = { key = partKey, bar = #view.entries }
                     sample.column = bandColumns and ns.Previews.Fits(module, partKey, SIDE_WIDTH) or nil
                     sample.first = #view.entries + 1
                 end
-                addNotices(view, module, partKey)
-                if not chatRows[partKey] then
+                addNotices(view, module, partKey, nil, scope)
+                if not chatRows[partKey] and not scope then
                     addExample(view, module, partKey, function()
                         return on() and ns.PartOn(module, partKey)
                     end)
@@ -1578,7 +1592,7 @@ function S.NewPage(frame, formName)
                     indent = indent + BAND_INDENT
                 end
                 S.addOptionRow(view, module, row.option, byKey, done, nil, indent)
-                if row.option.key == chatKey(row.partKey) then
+                if row.option.key == chatKey(row.partKey) and not scope then
                     addExample(view, module, row.partKey, live)
                 end
             elseif kind == "conflict" then
@@ -1588,10 +1602,14 @@ function S.NewPage(frame, formName)
                 end, not row.beside and format(L.SETTINGS_CONFLICT_GO, row.other.name) or nil, function()
                     page.Open(Model.Resolve(to, row.conflict.key))
                 end, nil, true)
+            elseif kind == "frames" then
+                S.addFramesRow(view, module, row.part, indent)
+            elseif kind == "own" then
+                S.addOwnRow(view, module, row.option, row.pair, indent)
             elseif kind == "notice" then
                 local notice = row.notice
                 addNotice(view, module, notice, function()
-                    return Model.OptionNoticeShown(module, notice)
+                    return Model.OptionNoticeShown(module, notice, row.key)
                 end)
             elseif kind == "action" then
                 local action = row.action
@@ -1608,7 +1626,7 @@ function S.NewPage(frame, formName)
                     page.OpenTool(name, row.partKey)
                 end, nil, nil, indent, true)
             elseif kind == "text" then
-                S.addLine(view, "GameFontDisable", row.text)
+                S.addText(view, row.text, indent)
             end
             -- A look's options, and what's under them, show while it's open.
             if row.fold then
@@ -1636,9 +1654,68 @@ function S.NewPage(frame, formName)
                 end
             end
         end
-        endBand()
-        -- The view is as wide as the pane's room again, so each band's column is at its right.
-        narrow(fullWidth)
+        -- Makes a tab's rows (`scope` a frame, nil for All Frames, and the whole of a page with no
+        -- frames), which show only while it's the open one.
+        local made = {} -- a frame's key, false for All Frames -> its rows by option (view.optionRows)
+        local function addRows(scope)
+            viewWidth = fullWidth
+            narrow(rowWidth)
+            done = {}
+            view.optionRows = {}
+            made[scope or false] = view.optionRows
+            local from = #view.entries
+            for _, row in ipairs(scope and Model.Rows(module, scope) or rows) do
+                addRow(row, scope)
+            end
+            endBand()
+            for i = from + 1, frames and #view.entries or 0 do
+                local entry = view.entries[i]
+                local shown = entry.shown
+                entry.shown = function()
+                    return view.frame == scope and (not shown or shown())
+                end
+            end
+            -- The view is as wide as the pane's room again, so each band's column is at its right.
+            narrow(fullWidth)
+            viewWidth = paneWidth
+        end
+        if frames then
+            local frameTabs = S.newFrameTabs(view, fullWidth, frames, function(frame)
+                view.ShowFrame(frame)
+            end)
+            frameTabs.paint(view.frame)
+            local function showSamples()
+                for _, shelf in ipairs(shelves) do
+                    shelf.ShowFrame(view.frame)
+                end
+            end
+            showSamples()
+            addEntry(view, frameTabs, nil, 12)
+            view.updates[#view.updates + 1] = function()
+                frameTabs.paint(view.frame)
+            end
+            ---Opens a frame's tab, or All Frames' without one. The page stays where it's scrolled to.
+            function view.ShowFrame(frame)
+                view.frame, frameShown[name] = frame, frame
+                if made[frame or false] then
+                    view.optionRows = made[frame or false]
+                else
+                    addRows(frame)
+                end
+                showSamples()
+                view.Refresh()
+                arrange()
+            end
+            ---Opens the tab that has the row of option or part `key`: the open one where it does.
+            function view.ShowFrameFor(key)
+                local option = Model.Option(module, key)
+                local frame = option and option.frame
+                if frame and frame ~= view.frame or not frame and not view.optionRows[key] and view.frame then
+                    view.ShowFrame(frame)
+                end
+            end
+        end
+        addRows(view.frame)
         -- Refreshed only while it's the module picked on a page that shows: choose() refreshes any
         -- other as it's picked, and the page's OnShow this one.
         function view.Changed()
@@ -1647,7 +1724,6 @@ function S.NewPage(frame, formName)
             end
         end
         S.bind(name, view.Changed)
-        viewWidth = paneWidth
         return view
     end
 

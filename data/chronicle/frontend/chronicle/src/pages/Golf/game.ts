@@ -1,5 +1,7 @@
+import type { GolfSound } from "./sound";
 import type { Shot } from "./rounds";
-import { defaults } from "./venue";
+import { overheadMap } from "./overheadMap";
+import { course, defaults } from "./venue";
 import * as T from "three";
 import { measure } from "./rangefinder";
 import { markers } from "./markers";
@@ -34,6 +36,7 @@ export function game(
   label: HTMLSpanElement,
   angleLabel: HTMLSpanElement,
   report: (score: Score) => void,
+  sound: GolfSound,
 ) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
   let resolution = Math.min(1.5, devicePixelRatio);
@@ -56,6 +59,7 @@ export function game(
   const projected = new T.Vector3();
   const pins = new T.Group();
   scene.add(pins);
+  let disposed = false;
   let paused = false;
   let walking = false;
   const scout = new T.Vector3();
@@ -98,6 +102,7 @@ export function game(
   }
   let shot: ReturnType<typeof simulate> | undefined;
   let frame = 0;
+  let impactIndex = 0;
   let floor = 0;
   let lieHeight = 0;
   let world: T.Group | undefined;
@@ -232,6 +237,8 @@ export function game(
       lieHeight,
       recorded?.result === "lost" ? recorded.end : undefined,
     );
+    impactIndex = 0;
+    sound.strike(club, strength);
     last.copy(position);
     frame = 0;
     recap = "";
@@ -318,13 +325,46 @@ export function game(
     );
   }
   canvas.addEventListener("wheel", zoomBall, { passive: false });
+  let pinch: { id: number; x: number; y: number; scale: number } | undefined;
   canvas.onpointerdown = (e) => {
-    if (locked || drag || phase !== "ready") return;
+    if (locked || phase !== "ready") return;
+    if (drag) {
+      if (walking || overview || pinch || e.pointerType !== "touch") return;
+      canvas.setPointerCapture(e.pointerId);
+      drag.moved = true; // Neither finger should place a range marker.
+      const distance = Math.hypot(e.clientX - drag.x, e.clientY - drag.y);
+      pinch = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        scale: targetZoom * Math.max(1, distance),
+      };
+      return;
+    }
     canvas.setPointerCapture(e.pointerId);
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
   };
   canvas.onpointermove = (e) => {
-    if (locked || drag?.id !== e.pointerId || phase !== "ready") return;
+    if (locked || !drag || phase !== "ready") return;
+    if (pinch) {
+      const finger =
+        e.pointerId === drag.id
+          ? drag
+          : e.pointerId === pinch.id
+            ? pinch
+            : undefined;
+      if (!finger) return;
+      finger.x = e.clientX;
+      finger.y = e.clientY;
+      const distance = Math.hypot(pinch.x - drag.x, pinch.y - drag.y);
+      targetZoom = T.MathUtils.clamp(
+        pinch.scale / Math.max(1, distance),
+        0.45,
+        3.5,
+      );
+      return;
+    }
+    if (drag.id !== e.pointerId) return;
     if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5)
       return;
     drag.moved = true;
@@ -382,8 +422,10 @@ export function game(
     )
       range(new T.Vector2(x, z));
   };
-  canvas.onlostpointercapture = () => {
+  canvas.onlostpointercapture = (e) => {
+    if (drag?.id !== e.pointerId && pinch?.id !== e.pointerId) return;
     drag = undefined;
+    pinch = undefined;
     if (tilting) {
       tilting = false;
       notify();
@@ -408,6 +450,14 @@ export function game(
     if (phase === "rolling" && shot) {
       const { frames, result } = shot;
       frame = Math.min(frames.length - 1, Math.floor(elapsed / step));
+      // A slow render can advance across several physics frames.
+      while (
+        impactIndex < shot.impacts.length &&
+        shot.impacts[impactIndex].frame <= frame
+      ) {
+        sound.bounce(shot.impacts[impactIndex++].speed);
+      }
+      if (frame === frames.length - 1) sound.finish(result);
       const p = frames[frame];
       const delta = new T.Vector3(p.x - position.x, 0, p.z - position.y);
       ball.rotateOnWorldAxis(
@@ -553,7 +603,12 @@ export function game(
     async load() {
       const { terrain } = await import("./terrain");
       const site = await terrain();
+      if (disposed) return;
       world = site.world;
+      const terrainUrl =
+        course.key === "deadmines" && site.map
+          ? overheadMap(renderer, world, site.map)
+          : undefined;
       ground = site.ground;
       cameraFraction = site.cameraFraction;
       // Cut the opening only in this view. Replay geometry and textures are shared.
@@ -591,13 +646,14 @@ export function game(
       scene.add(world);
       camera.far = 2500;
       camera.updateProjectionMatrix();
-      return site.map;
+      return site.map && { ...site.map, terrainUrl };
     },
     toggleWalk() {
       if (locked || phase !== "ready" || !ground) return;
       walking = !walking;
       tilting = false;
       drag = undefined;
+      pinch = undefined;
       releaseKeys();
       overview = false;
       dots.visible = !walking;
@@ -620,6 +676,7 @@ export function game(
       locked = value;
       tilting = false;
       drag = undefined;
+      pinch = undefined;
     },
     nudge(direction: number) {
       if (!locked && phase === "ready") {
@@ -645,6 +702,7 @@ export function game(
       return overview;
     },
     dispose() {
+      disposed = true;
       window.removeEventListener("blur", releaseKeys);
       window.removeEventListener("keyup", releaseKey);
       canvas.removeEventListener("wheel", zoomBall);

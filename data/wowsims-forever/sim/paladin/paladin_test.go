@@ -3,6 +3,7 @@ package paladin_test
 import (
 	"fmt"
 	"math"
+	"slices"
 	"testing"
 	"time"
 
@@ -525,6 +526,32 @@ func TestJudgementRollsLeftTuskOfUmbrinothOnceUnderEachSeal(t *testing.T) {
 	}
 }
 
+// Seal of Fury's shield is worth the seal's hit less the health the target's level adds.
+func TestSealOfFuryShieldLosesTheHealthOfTheTargetsLevel(t *testing.T) {
+	sim, pal, target := paladinWearing(t, map[proto.ItemSlot]int32{proto.ItemSlot_ItemSlotOffHand: 13083}) // Garrett Family Crest
+	seal := paladin.SealOfFuryRankMap.Highest()
+	var hit *core.Spell
+	for _, spell := range pal.Spellbook {
+		if spell.Matches(paladin.SpellMaskSealOfFuryProc) && spell.Tag == 0 {
+			hit = spell
+		}
+	}
+	shield := pal.GetAuraByID(core.ActionID{SpellID: seal.ID}.WithTag(1))
+	if hit == nil || shield == nil {
+		t.Fatalf("the paladin has the seal's hit %v and its shield %v, want both", hit != nil, shield != nil)
+	}
+	taken := func() float64 { return hit.CalcAndDealDamage(sim, &pal.Unit, 100, hit.OutcomeAlwaysHit).Damage }
+	bare := taken()
+
+	hit.SkipCastAndApplyEffects(sim, target)
+	core.StepFor(t, sim, 2*core.SpellBatchWindow)
+	dealt := hit.SpellMetrics[target.UnitIndex].TotalDamage
+	absorbed := bare - taken()
+	if want := dealt * target.LevelBasedDamageMultiplier(); dealt == 0 || math.Abs(absorbed-want) > 1e-6 {
+		t.Errorf("a hit of %.3f raised a shield of %.3f, want %.3f", dealt, absorbed, want)
+	}
+}
+
 // Landing procs in EV-0115.
 func TestConsecrationCastSetsOffNoTouchOfTheGrave(t *testing.T) {
 	const casts = 100
@@ -738,6 +765,37 @@ func TestHealsAimedAtTheEnemyHealThePaladin(t *testing.T) {
 		}
 		if healing == 0 {
 			t.Errorf("%s healed the paladin for nothing", name)
+		}
+	}
+}
+
+// With no target Oath of Light and Light's Vigil go on the paladin, and with one they go only on the unit it names.
+func TestAllyBuffsAimedAtTheEnemyBuffThePaladin(t *testing.T) {
+	for _, spell := range []struct {
+		name         string
+		castID, aura int32
+	}{
+		{"Oath of Light", 1328548, 1328548},
+		{"Light's Vigil", paladin.LightsVigilRankMap.Highest().ID, paladin.LightsVigilRankMap.Highest().Refs()[0].ID},
+	} {
+		hasBuff := func(unit *proto.UnitMetrics) bool {
+			return slices.ContainsFunc(unit.Auras, func(aura *proto.AuraMetrics) bool {
+				return aura.Id.GetSpellId() == spell.aura && aura.UptimeSecondsAvg > 0
+			})
+		}
+		for _, target := range []struct {
+			json   string
+			buffed int
+		}{
+			{"", 0},
+			{`, "target": {"type": "Self"}`, 0},
+			{`, "target": {"type": "Player", "index": 1}`, 1},
+		} {
+			for i, player := range paladinsCasting(t, spell.castID, target.json) {
+				if got, want := hasBuff(player), i == target.buffed; got != want {
+					t.Errorf("%s cast with target %q: on player %d %v, want %v", spell.name, target.json, i, got, want)
+				}
+			}
 		}
 	}
 }

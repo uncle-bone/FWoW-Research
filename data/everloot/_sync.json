@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 4003,
+ "file_count": 4005,
  "files": {
   ".dockerignore": {
    "bytes": 567,
@@ -163,8 +163,8 @@
    "sha256": "a7f10ae045f69d77766db4781a6c93a1f2a711f17fafa165cd80227743ce1d3d"
   },
   "CHANGELOG.md": {
-   "bytes": 316595,
-   "sha256": "f3f302933d08326822aa98e88b77a06af5cf3a0100bde421e0b23da9b1b7e9a4"
+   "bytes": 316830,
+   "sha256": "d39d7505684022737714df3a6c297d2bbf5dbd3a54ddc0067c072fc533d178f4"
   },
   "CODE_OF_CONDUCT.md": {
    "bytes": 5473,
@@ -10099,8 +10099,8 @@
    "sha256": "4099240dd4d22701308cd7f0e7f4d036d79808845699801e0ab4d5f4f004e6e3"
   },
   "web/src/app/home.test.tsx": {
-   "bytes": 6427,
-   "sha256": "bcf1ae81fabde65f174ae1ceb0c0bdb3f39a47c0ed37a4eb2cdb1782247b3e2a"
+   "bytes": 6557,
+   "sha256": "945339f3a0dfd244327601014a32c28c2a8a0cc881dcf754cbd7bdf6d9399d39"
   },
   "web/src/app/home/home.test.tsx": {
    "bytes": 23939,
@@ -10383,8 +10383,8 @@
    "sha256": "e963214f6e086ff578ec3873298118808deaa9769d01ef5d5d55c04bf66c0d9c"
   },
   "web/src/app/page.tsx": {
-   "bytes": 7640,
-   "sha256": "4da76d4fcaa1b769cb43c5bc38849683f26cc81b12eb8cc9506454fb668347cd"
+   "bytes": 7924,
+   "sha256": "590b527a70e186b384850d0e31f5c791c662395f875f0b57ad96e5e8247e4ea0"
   },
   "web/src/app/players/[ruleset]/[realm]/[name]/route.ts": {
    "bytes": 912,
@@ -10555,24 +10555,24 @@
    "sha256": "9dcb1b2fdc1dc4d6b91b73e7435a6b10ee51f892b725be808d70349e7e3a6f2f"
   },
   "web/src/app/search/PeopleResults.tsx": {
-   "bytes": 5527,
-   "sha256": "f30cab1fcc32fac849a7ccd8e2f37a7615eb244f8b91c577eb82aac3ec08a3fd"
+   "bytes": 8913,
+   "sha256": "ee4c156cd8e6b93e271d814b2ac31b4340710596a6339c95c402ea14e6e471b9"
   },
   "web/src/app/search/page.test.tsx": {
-   "bytes": 29657,
-   "sha256": "895360cfb4e366ed52f5d1aa1a28263816ea4a54dabc856dd888550ba3ecef4a"
+   "bytes": 32503,
+   "sha256": "3a846df260ccf798597e8746e4e9c28fd06305475ad0766b4e120cd5e5f501b1"
   },
   "web/src/app/search/page.tsx": {
-   "bytes": 26785,
-   "sha256": "5f25bbdb409cf484eebbc2a50ace541f27c2334875296944c0f05e793e3dec07"
+   "bytes": 27913,
+   "sha256": "66f9dddfb2e3b95f6aca15c4043b55453078771b235ba33ac39829f7aa1b5a7d"
   },
   "web/src/app/search/pending-results.test.tsx": {
    "bytes": 2059,
    "sha256": "23ad98a443701d4d2fc3043834627f6947517b65fe8248960fa7f285dd294577"
   },
   "web/src/app/search/people-results.test.tsx": {
-   "bytes": 6076,
-   "sha256": "9c3d632e794b1890daa3270cb7cfe1b533c1f7332ee7c1503d520a29f61e900e"
+   "bytes": 11197,
+   "sha256": "8a722541dfb5761e6f86d862da38c6dad0ba02778d70037924a1323d8db40f15"
   },
   "web/src/app/search/people/lookup.test.ts": {
    "bytes": 2824,
@@ -11515,8 +11515,8 @@
    "sha256": "90078d84c3c1632212aa45b79f53a623958bdda23a664d2b66ca66b540157b6a"
   },
   "web/src/components/HomeSearch.tsx": {
-   "bytes": 1820,
-   "sha256": "32425e1b73e725b255e30e1a04466447027335da824a4501bb2051aa55a6343b"
+   "bytes": 2536,
+   "sha256": "2d5bb14c1b5190ea1ed7fdd2adb2c4f5858e606aafdaaaad00852bdb702b1790"
   },
   "web/src/components/JsonLd.tsx": {
    "bytes": 382,
@@ -12017,6 +12017,10 @@
   "web/src/components/header.test.tsx": {
    "bytes": 13172,
    "sha256": "635db7044ebd337885941f6be4aaadacf6159b4f31c5164b04bd11831b682bf3"
+  },
+  "web/src/components/home-search.test.tsx": {
+   "bytes": 2368,
+   "sha256": "cde200b413bc17b6f34729cddc3a36834e4e508017c1f2a50001cfac657e98c7"
   },
   "web/src/components/home/Avatar.tsx": {
    "bytes": 1122,
@@ -14971,16 +14975,16 @@
    "sha256": "d7df1b4de68c1e861009f0467e818a97dbaf99ad0b06a77c412ffe917d5add21"
   },
   "web/src/lib/people-search-types.ts": {
-   "bytes": 1000,
-   "sha256": "47f7301af655e223b956c07682a225ea6925e2f15a8d52a2338f205102b55d3a"
+   "bytes": 1136,
+   "sha256": "b461fc10f44cc4f9608a3eca2781deaf2f4733a51da4c9f8e11edf59508ebb94"
   },
   "web/src/lib/people-search.test.ts": {
-   "bytes": 20039,
-   "sha256": "27fcc6099ce683774861fc7c700954374413a13771cdba2df85c2a88c937bab9"
+   "bytes": 20365,
+   "sha256": "099eea89d149e2d6ed24a8795793d405560c4116293f4206a5c15cd7dd3e5735"
   },
   "web/src/lib/people-search.ts": {
-   "bytes": 10213,
-   "sha256": "ea1034dbc5da36656c61a5cbdc44b39c064020777d3e8673a6946d6368da0516"
+   "bytes": 10427,
+   "sha256": "a6df15aa1365a4cbffb8dc8285a77c3ce4ca8de78442e46eaa6762f01d33378c"
   },
   "web/src/lib/pick-item.ts": {
    "bytes": 2970,
@@ -15774,6 +15778,10 @@
    "bytes": 836,
    "sha256": "f7b9b88a69c1d09cb0a657b82296faf2e9c4c3351a319ed0ac924768efbd246e"
   },
+  "web/src/lib/use-wide.ts": {
+   "bytes": 654,
+   "sha256": "08f4897165855b890a8c84e3f5be12708785eb8f2d7205858610f31a2bff47c4"
+  },
   "web/src/lib/utility-jsonld.test.tsx": {
    "bytes": 2002,
    "sha256": "cf03bc099fbb446de11b52a6d1256ecef92947f43157258801e5e0591daad539"
@@ -16015,12 +16023,12 @@
    "sha256": "aaa4cf272b291c98f36cd04f0900e548c95d3e31de240c67acf912625af6c509"
   }
  },
- "last_changed_utc": "2026-12-30T16:29:28Z",
+ "last_changed_utc": "2026-12-31T16:42:26Z",
  "source": "https://github.com/Everloot/everloot",
- "total_bytes": 120339404,
+ "total_bytes": 120356948,
  "upstream_commit": {
-  "date": "2026-12-30T04:37:17Z",
-  "message": "fix(kb): keep yes-or-no loot answers on the named source (#2381)",
-  "sha": "02875b685e87532d68134b7d7e9a296aa51fb4bd"
+  "date": "2026-12-31T01:21:45Z",
+  "message": "feat(web): list matching players and guilds first in search (#2273)",
+  "sha": "7611aa513483b7b9ab8bf24ccfcfb2d390cce754"
  }
 }

@@ -7,6 +7,7 @@ local _, ns = ...
 local UnitInParty, UnitInRaid, UnitGUID, UnitIsInMyGuild = UnitInParty, UnitInRaid, UnitGUID, UnitIsInMyGuild
 local C_FriendList, C_BattleNet, C_TooltipInfo, type = C_FriendList, C_BattleNet, C_TooltipInfo, type
 local tonumber = tonumber
+local UnitHasEffectivelyTankAura, UnitGroupRolesAssigned = UnitHasEffectivelyTankAura, UnitGroupRolesAssigned
 local C_RecentAllies, C_GuildInfo, IsInGuild, IsGuildMember = C_RecentAllies, C_GuildInfo, IsInGuild, IsGuildMember
 local BNGetNumFriends, GetNumGuildMembers, GetGuildRosterInfo = BNGetNumFriends, GetNumGuildMembers, GetGuildRosterInfo
 local UnitPlayerControlled, UnitCreatureType, UnitIsOtherPlayersPet = UnitPlayerControlled, UnitCreatureType, UnitIsOtherPlayersPet
@@ -55,6 +56,17 @@ function Units.PlayerBusy()
         return "casting"
     end
     return nil
+end
+
+---Whether the player is tanking, by what the game's own nameplates go by: a stance, form, or aura
+---that makes a tank, or the Tank role. False when the game hides both.
+---@return boolean
+function Units.PlayerTanks()
+    if ns.IsTrue(UnitHasEffectivelyTankAura and UnitHasEffectivelyTankAura("player")) then
+        return true
+    end
+    local role = UnitGroupRolesAssigned and UnitGroupRolesAssigned("player")
+    return readable(role) and role == "TANK"
 end
 
 -- How each class fights with its weapons. Paladins and Shamans count as melee whatever their

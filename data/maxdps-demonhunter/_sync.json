@@ -62,5 +62,9 @@
  "last_changed_utc": "2026-12-27T03:44:31Z",
  "source": "https://github.com/kaminaris/MaxDps-DemonHunter",
  "total_bytes": 237231,
- "upstream_commit": {}
+ "upstream_commit": {
+  "date": "2026-11-04T06:10:59Z",
+  "message": "Update TOC",
+  "sha": "f518b68ead055f977d210fafee9ee5b1554559d4"
+ }
 }

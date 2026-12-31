@@ -692,3 +692,75 @@ do
     eq(Model4.IsNew(big.options and big.options[1] or Model4.Option(box, "bigSize")), false,
         "new: nor on a new part's own options")
 end
+
+-- A module whose parts change several of Blizzard's frames: a tab for all of them and one for each,
+-- what every tab lists, which frames have their own value, and the search.
+do
+    local c5 = T.Core()
+    local ns5 = c5.ns
+    T.load("Lib/OtherAddons", ns5)
+    T.load("Lib/SettingsKit", ns5)
+    T.load("Settings/Model", ns5)
+    local Model5 = ns5.SettingsModel
+    local bars = ns5.NewModule("Bars", "Bars.", { enabled = true, plain = false })
+    bars.title, bars.group = "Bars", "units"
+    bars.frames = { { "player", "Player" }, { "target", "Target" }, { "pet", "Pet" }, { "boss", "Boss" } }
+    bars.options = { { key = "plain", name = "Plain" } }
+    bars:NewPart({ key = "tall", name = "Tall", frames = { player = true, target = true } }, { tall = false,
+        size = 100, corner = false }):AddOptions({
+        { key = "size", name = "Size", min = 50, max = 200, step = 10 },
+        { key = "corner", name = "Corner", frames = { target = true } },
+    })
+    bars:NewPart({ key = "text", name = "Text", frames = { target = true, pet = false } }, { text = false,
+        shade = "dark" }):AddOptions({
+        { key = "shade", name = "Shade", choices = { { "dark", "Dark" }, { "light", "Light" } } },
+    })
+    bars:NewPart({ key = "mana", name = "Mana", frames = { player = true } }, { mana = false, glow = false })
+        :AddOptions({ { key = "glow", name = "Glow" } })
+    c5.Login()
+
+    local function shape(frame)
+        local list = {}
+        for i, row in ipairs(Model5.Rows(bars, frame)) do
+            list[i] = row.kind .. ":" .. (row.option and row.option.key or row.part and row.part.key or row.text)
+        end
+        return table.concat(list, " ")
+    end
+    local names = {}
+    for i, entry in ipairs(Model5.Frames(bars) or {}) do
+        names[i] = entry[2]
+    end
+    same(names, { "Player", "Target", "Pet" }, "frames: a tab for each frame a part covers")
+    eq(Model5.Frames(zed), nil, "frames: and none for a module without frames")
+    eq(shape(), "header:" .. ns5.L.SETTINGS_OPTIONS .. " option:plain band:tall frames:tall option:size own:size"
+        .. " option:corner own:corner band:text frames:text option:shade own:shade band:mana option:glow",
+        "frames: All Frames has everything, and room for who has their own")
+    eq(shape("player"), "band:tall_player option:size_player band:mana option:glow", "frames: the player's has its own of each, and a part of it alone")
+    eq(shape("target"), "band:tall_target option:size_target option:corner_target band:text_target"
+        .. " option:shade_target", "frames: the target's has the option only it can have")
+    eq(shape("pet"), "band:text_pet option:shade_pet", "frames: the pet's has the one part that covers it")
+
+    local size = Model5.Option(bars, "size")
+    same(Model5.OwnFrames(bars, size), {}, "frames: no frame has its own at first")
+    ns5.SetOption("Bars", "size_target", 100)
+    same(Model5.OwnFrames(bars, size), { "Target" }, "frames: one has once it's set, to the same value too")
+    eq(bars.partsByKey.tall:For("target").size .. bars.partsByKey.tall:For("player").size, "100100",
+        "frames: both read the same")
+    ns5.SetOption("Bars", "size", 150)
+    eq(bars.partsByKey.tall:For("target").size .. "," .. bars.partsByKey.tall:For("player").size, "100,150",
+        "frames: and its own stays when the setting for all changes")
+
+    local function hits(text, state)
+        local list = {}
+        for i, hit in ipairs(Model5.Search(text, state)) do
+            list[i] = hit.kind .. ":" .. hit.title
+        end
+        return table.concat(list, "|")
+    end
+    eq(hits("size"), "option:Size", "frames: the search has the option once")
+    eq(hits("", "changed"), "module:Bars|part:Tall|option:Size|option:Size (Target)",
+        "frames: and among what's changed, the frame's own beside it")
+    ns5.ResetOption("Bars", "size_target")
+    same(Model5.OwnFrames(bars, size), {}, "frames: a reset has it follow All Frames again")
+    eq(bars.partsByKey.tall:For("target").size, 150, "frames: with that value")
+end

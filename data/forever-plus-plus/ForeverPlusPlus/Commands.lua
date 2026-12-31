@@ -189,7 +189,7 @@ local function setMoved(module, to, value, flip, name)
         local values = type(to.value) == "table" and to.value or { to.value }
         new = on and values[1] or to.off or "off"
     end
-    local switch = to.part and ns.Switch(module.name .. ":" .. key)
+    local switch = to.part and ns.PartControl(module, key, to.frame)
     if switch then
         if not switch.Set(on, true) and switch.Offered() then
             return true -- the switch explained the conflict
@@ -213,9 +213,18 @@ local function findOption(module, query)
     end
 end
 
+-- What an option reads. A part's checkbox for one frame (Core's Frames) is off with its part, as
+-- Settings shows it, whatever is saved for the next time the part goes on.
+local function valueOf(module, option)
+    if option.frameOf then
+        return ns.PartOn(module, option.frameOf, option.frame)
+    end
+    return module.db[option.key]
+end
+
 -- "on", "off", the choice key, or the number, and what it may be set to.
 local function describe(module, option)
-    local value = module.db[option.key]
+    local value = valueOf(module, option)
     local kind = ns.OptionKind(option)
     if kind == "slider" then
         return tostring(value), format("%s-%s", option.min, option.max)
@@ -238,10 +247,26 @@ local function listOptions(module)
     if not module.options or #module.options == 0 then
         ns.PrintLine("  " .. ns.Colors.Gray(L.OPTIONS_NONE))
     end
+    local Store = ns.Store
     for _, option in ipairs(module.options or {}) do
-        local value, allowed = describe(module, option)
-        ns.PrintLine(format("  %s = %s  %s", option.key, ns.Colors.Gold(value),
-            ns.Colors.Gray(format("%s (%s)%s", option.name, allowed, option.debug and L.OPTIONS_DEBUG or ""))))
+        -- One frame's own (Core's Frames) only once the player gave it one: it reads the option
+        -- above it till then.
+        if not option.frame or Store.IsSet(ns.db, Store.profile, module.name, option.key) then
+            local value, allowed = describe(module, option)
+            ns.PrintLine(format("  %s = %s  %s", option.key, ns.Colors.Gold(value),
+                ns.Colors.Gray(format("%s (%s)%s", option.name, allowed, option.debug and L.OPTIONS_DEBUG or ""))))
+        end
+    end
+    for _, part in ipairs(module.parts or {}) do
+        if part.frameKeys and not part.unavailable then
+            local names = {}
+            for i, frame in ipairs(module.frames) do
+                names[i] = frame[1]
+            end
+            ns.PrintLine("  " .. ns.Colors.Gray(format(L.OPTIONS_FRAMES,
+                part.frameKeys[part.frameList[1][1]], concat(names, ", "))))
+            break
+        end
     end
 end
 
@@ -309,7 +334,7 @@ local function set(rest, flip)
     elseif value then
         new = booleans[value]
     elseif flip then
-        new = not module.db[option.key]
+        new = not valueOf(module, option)
     end
     if new == nil then
         local current, allowed = describe(module, option)

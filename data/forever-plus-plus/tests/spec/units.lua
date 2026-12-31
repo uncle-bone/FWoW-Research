@@ -190,6 +190,23 @@ eq(Units.NpcID("Player-4444-00ABCDEF"), nil, "npc id: a player has none")
 eq(Units.NpcID(SECRET), nil, "npc id: a secret GUID isn't read")
 eq(Units.NpcID(nil), nil, "npc id: nothing")
 
+-- Tanking, for Smart Aggro Glow: by the client's own tank aura, or the Tank role.
+eq(Units.PlayerTanks(), false, "tanks: a client without the calls")
+local tank = {}
+UnitHasEffectivelyTankAura = function() return tank.aura end
+UnitGroupRolesAssigned = function() return tank.role end
+T.load("Lib/Units", ns)
+Units = ns.Units
+eq(Units.PlayerTanks(), false, "tanks: neither")
+tank.aura = true
+eq(Units.PlayerTanks(), true, "tanks: in a tank's stance or form")
+tank.aura, tank.role = SECRET, "DAMAGER"
+eq(Units.PlayerTanks(), false, "tanks: a hidden aura isn't one, with another role")
+tank.role = "TANK"
+eq(Units.PlayerTanks(), true, "tanks: by role")
+tank.role = SECRET
+eq(Units.PlayerTanks(), false, "tanks: both hidden")
+
 -- How a character fights, for Hide Swing Timer: by class, and a Druid by the power of its form.
 Enum.PowerType = { Mana = 0, Rage = 1, Focus = 2, Energy = 3 }
 for _, class in ipairs({ "WARRIOR", "ROGUE", "PALADIN", "SHAMAN" }) do

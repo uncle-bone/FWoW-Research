@@ -197,6 +197,21 @@ Every rule and behavior of the Settings pages, in full. `AGENTS.md` has the shor
 - Nest an option that only matters while another is on with `requires`.
 - **Options that set one look are one row.** `option.look = "text"` (an outline and Smooth Text) or `"box"` (a border, its size, and a background) marks options that belong together, set by `ns.Fonts.TextOptions` and `ns.Frames.BoxOptions`, never by hand. A run of them, one right after the other, folds into one row, Text Look or Box Look, that says what they come to (Follows Text Style, Default, or Custom) and has one undo arrow for all of them; a click opens them under it. An option on its own stays a row. A search finds each by its own name and opens the row it's in.
 
+## Frames
+
+A module that changes several of Blizzard's frames the same way (Unit Frames) lets the player set a part once for all of them, or give one frame a setting of its own.
+
+- The module lists its frames in `module.frames` (`{ { "player", L.UNITFRAMES_PLAYER }, ... }`), and each part's toggle has `frames = { player = true, focus = false }`: the ones it can change, and whether it's on there once the part is. Nothing else is declared: Core makes the checkbox and the options for each frame ([architecture.md](architecture.md#corelua)).
+- **Never an option named for a frame** ("Target Level Size", a Player checkbox). An option says what it changes, and the tab says where. Unit Frames had both kinds before, and they grew a copy per frame.
+- An option that does something on some of the part's frames only says `frames = { target = true, focus = true }` (Class Colors' name strips), and shows on those tabs. One that can't differ between frames says `frames = false`.
+- The page has a row of tabs over its rows: All Frames, then each frame a part covers, on a second line where they don't fit. All Frames has every part, with a Frames dropdown at the top of each part's band that ticks the frames it's on for. A frame's tab has the parts that cover it, each with that frame's checkbox, and its options.
+- **A frame follows All Frames until the player changes something on its tab.** Then that option is its own, whatever its value, and its undo arrow has it follow again. Under an option on All Frames a gray line names the frames with their own ("Own setting: Party, Pet"), since changing it does nothing there.
+- Ticking a frame while the part is off turns it on for that frame alone. Unticking the last turns the part off, and it starts on its usual frames the next time.
+- A notice shows on every tab. One that isn't about a frame (Class Colors' nameplate ones) sets `frames = false`, and shows on All Frames only.
+- The preview shows the open tab's settings: `stage.pageFrame` is the frame, for a stage that has one sample stand in for another (the target's for the focus's).
+- A part that changes one frame only (Druid Mana Bar) lists that one, and has no checkbox for it.
+- `/fpp set UnitFrames textSize_party 80` sets a frame's own: the option's key, `_`, and the frame's.
+
 ## Parts
 
 - A part (`module:NewPart`) with anything under it is a band on its module's page, after the module's own options, in the order the parts were made: Blizzard's expand bar, with its checkbox and its name on it, white and a size larger than the gold of the options under it so it reads as their heading, NEW, while it's folded how many options it has toward the bar's right, before the arrow in its cap, and the undo arrow after the bar while it isn't at its base. A click on the bar, not on its controls, folds everything under the band away (its notices, example, preview, Open row, options, and buttons) and opens it again, the arrow following.

@@ -1623,6 +1623,7 @@ t[84181]={o="Kehrt mit einem Paar Stiefel des Magisters, Gamaschen des Magisters
 t[84182]={o="Kehrt mit einem Paar Stiefel des Lichts, Beinplatten des Lichts, und einer Schiftung des Lichts zu Deliana in Ironforge zurück."}
 t[84183]={o="Kehrt mit einem Paar Sandalen des Gläubigen, einem Rock des Gläubigen und einem Mantel des Gläubigen zu Deliana in Ironforge zurück."}
 t[84184]={o="Kehrt mit einem Paar Stiefel der Schattenkunst, einer Hose der Schattenkunst und einer Schiftung der Schattenkunst zu Deliana in Ironforge zurück."}
+t[84185]={o="Kehrt mit einem Paar Sandalen der Furcht, Gamaschen der Furcht und einem Mantel der Furcht zu Deliana in Ironforge zurück."}
 t[84186]={o="Kehrt mit einem Paar Stiefel der Ehre, Beinplatten der Ehre und einer Schiftung der Ehre zu Deliana in Ironforge zurück."}
 t[84187]={o="Kehrt mit einem Paar Stiefel des Wildherzens, einem Kilt des Wildherzens und einer Schiftung des Wildherzens zu Mokvar in Orgrimmar zurück."}
 t[84188]={o="Kehrt mit einem Paar Bestienjägerstiefeln, einer Bestienjägerhose und einem Bestienjägermantel zu Mokvar in Orgrimmar zurück."}
@@ -2121,9 +2122,9 @@ t[8987]={d="Hört mir gut zu, $C. Jetzt, da wir wissen, wo das letzte Stück des
 t[8988]={d="Hört mir gut zu, $C. Jetzt, da wir wissen, wo das letzte Stück des Amuletts zu finden ist, brauchen wir noch ein paar weitere Dinge, die wir in das Räuchergefäß hineingeben müssen. Wir brauchen einen Fokus, der stark genug ist, um den Geist meines verstorbenen Kameraden herbeizurufen.$B$BKormok, ein Ogernekromant, der unsererm Bund angehörte, liebte es die Seelen der verbannten Toten von der Fegefeuerinsel, nahe der Südküste der Vorgebirge des Hügellands, herbeizurufen. Geht dorthin und beschafft mir etwas Seelenasche der Verbannten von ihren Überresten.",o="Bringt Bodley im Blackrock etwas Seelenasche der Verbannten."}
 t[8989]={d="Ein Freund von mir, Mor Grauhuf, war der Erste, der Lord Valthalaks Amulett und dem darin enthaltenen, korrumpierenden Seelenfragment zum Opfer fiel. Nachdem wir Valthalaks Zauberbuch und Amulett gestohlen hatten, flohen wir um unser Leben aus dem oberen Teil der Schwarzfelsspitze. Während unserer überstürzten Flucht fiel Mor in den unteren Teil der Schwarzfelsspitze hinab.$B$BWir erfuhren später, dass er den Fall überlebt hatte und von Kriegsmeister Voone gefangen genommen und gefoltert worden war. Später schlichen sich spektrale Assassine in die Schwarzfelsspitze ein und erschlugen Mor vor Voones Augen.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Mor Grayhoof zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[899]={d="Vielleicht kennt Ihr diesen Schmerz der Ungewissheit, $C, vielleicht auch nicht. Doch wisset: Ich stehe hier jeden Tag, vom Aufgang der Sonne bis zu ihrem Untergang, und suche den Horizont nach diesen Monstern ab. Ich habe jeden Schweinemenschen getötet, den ich seitdem gesehen habe, doch der Durst nach ihrem Blut ist noch lange nicht gestillt. Vielleicht hätte ich mich nach Taurajo begeben sollen, statt nördlich nach Crossroads.$B$BIhr, $C, könntet mir helfen.$B$BTötet sie. Tötet so viele Ihr könnt und bringt mir ihre Hauer, dann werden wir ihren Tod miteinander feiern.",o="Bringt Mankrik in Crossroads 60 Stacheleberhauer der Borstennacken."}
-t[8990]={d="Wir erfuhren später, während wir alle unser Bestes taten, um zu überleben, dass Isalien, eine Nachtelfenpriesterin, die unserer Gruppe angehörte, in die Heimatstadt der Urahnen der Nachtelfen zurückgekehrt war - jetzt als Düsterbruch bekannt. Demzufolge, was uns berichtet wurde, zog es sie sowohl aus persönlichen Gründen dorthin zurück, als auch weil sie die Geheimnisse ihres Stücks des Amuletts ergründen wollte.$B$BAllerdings gelang es ihr nicht, dieses Wissen zu erlangen. Wie uns zugetragen wurde, wurde sie am Schrein von Eldretharr von Alzzin dem Wildformer und seinen Schergen in einen Hinterhalt gelockt.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Isalien zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["qtext"]
+t[8990]={d="Wir erfuhren später, während wir alle unser Bestes taten, um zu überleben, dass Isalien, eine Nachtelfenpriesterin, die unserer Gruppe angehörte, in die Heimatstadt der Urahnen der Nachtelfen zurückgekehrt war - jetzt als Düsterbruch bekannt. Demzufolge, was uns berichtet wurde, zog es sie sowohl aus persönlichen Gründen dorthin zurück, als auch weil sie die Geheimnisse ihres Stücks des Amuletts ergründen wollte.$B$BAllerdings gelang es ihr nicht, dieses Wissen zu erlangen. Wie uns zugetragen wurde, wurde sie am Schrein von Eldretharr von Alzzin dem Wildformer und seinen Schergen in einen Hinterhalt gelockt.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Isalien zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[8991]={d="Die Geschwister, Jarien und Sothos, beschlossen, sich dem Scharlachroten Kreuzzug anzuschließen, nachdem sich unser Söldnerbund aufgelöst hatte. Das rechte Stück von Valthalaks Amulett nahmen sie mit sich. Ich war froh, sie los zu sein, aber jetzt brauchen wir dieses Stück zurück.$B$BUnseren Informationen zufolge, wurden sie vom Obersten Kreuzfahrer Dathrohan höchstpersönlich hingerichtet, da sie die Initiationsriten in seiner Kammer in der Scharlachroten Bastion nicht bestanden hatten. $B$BWie dem auch sei, wir... und damit meine ich Ihr, müssen dieses Stück des Amuletts zurückbekommen.",o="Benutzt das Räuchergefäß der Beschwörung, um die Geister von Jarien und Sothos zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[8992]={d="Jetzt, wo wir alles beisammen haben, was wir benötigen, wird es Zeit, uns darüber zu unterhalten, wen Ihr als Nächstes beschwören werdet.$B$BKormok war für einen Oger ganz okay, bis er sich der Nekromantie zuwandte. Von da ab wurde es für jeden im Bund ganz schön gruselig. Es überraschte also niemanden, dass er mit seinem Stück des Amuletts in sein neues Zuhause verschwand, Scholomance.$B$BAber selbst dort, oder vielleicht gerade dort, war er nicht vor den spektralen Assassinen sicher. Sie erschlugen ihn vor den Augen seines Meisters, Ras Frostraunen.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Kormok zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[8994]={d="Wir sind nun beinah bereit, $C. Ich brauche nur noch einige weitere Komponenten, um das Räuchergefäß darauf abzustimmen, Lord Valthalak herbeizurufen.$B$BFür den Anfang würde ich Euch darum bitten, Euch in die Schwarzfelsspitze zu begeben und die dort heimischen Orcs zu töten. Ihre Armschienen enthalten Metallspuren, die ich benötigen werde. Da diese Armschienen nur Spuren des Metalls enthalten, werde ich eine Menge von ihnen benötigen. Um den Abstimmungsprozess abzuschließen, brauche ich weiterhin noch ein Fläschchen der obersten Macht.$B$BViel Glück, $n!",o="Bringt Bodley im Blackrock 40 Blackrockarmschienen und ein Fläschchen mit oberster Macht."}
@@ -3302,6 +3303,7 @@ t[96082]={o="Bandagiert 3 verwundete Soldaten für Bruder Lowley."}
 t[96083]={o="Sprecht mit Schwester Rowland in der Kapelle in Farholde."}
 t[96084]={o="Sammelt für Schwester Rowland in der Kapelle in Farholde eine Probe des Trinkwassers aus den Ebenen."}
 t[96085]={o="Findet die Kreatur, die das Trinkwasser kontaminiert, und beseitigt sie. Kehrt dann zu Schwester Rowland in der Kapelle in Farholde zurück."}
+t[96087]={o="Holt die Aufzeichnungen des Direktors von Dunkelmeister Gandling, Getreidelieferungsprotokolle von Baron Rivendare und Dathrohans Korrespondenz vom Obersten Kreuzfahrer Saidan Dathrohan. Bringt sie dann Pix Xizzix in Booty Bay."}
 t[96088]={o="Holt Yseras Träne von Eranikus' Schemen im Versunkenen Tempel, ein Mal von Xavius von Varrox Bleakhoof in der Schwarzschlundfeste und Freyas Siegel von Nanaya auf der Terrasse des Formers. Bringt die Relikte dann Pix Xizzix in Booty Bay."}
 t[96101]={o="Setzt Euch an Raans einfaches Lagerfeuer und wartet, bis Ihr den verbesserten Ruhebonus erhalten habt."}
 t[96102]={o="Geht nach Orgrimmar und sprecht mit Snang, um zu lernen, wie Ihr einen Lagergegenstand für Euren Beruf herstellt, nachdem Ihr Euer Geschick in Eurer Fertigkeit unter Beweis gestellt habt."}
@@ -3447,6 +3449,7 @@ t[96915]={o="Schließt 3 Schlachten im Arathibecken ab."}
 t[96916]={o="Tötet 25 Spielercharaktere der gegnerischen Fraktion im Arathibecken."}
 t[96917]={o="Schließt 3 Schlachten auf den Darkspear-Inseln ab."}
 t[96918]={o="Tötet 25 Spielercharaktere der gegnerischen Fraktion auf den Darkspear-Inseln."}
+t[96919]={o="Tötet 25 Spielercharaktere im Kampfring in der Arena der Gurubashi."}
 t[96930]={o="Kehrt zur seltsamen Krähe zurück."}
 t[96931]={o="Berührt das Krähenbildnis auf der Brücke über der Wiege der Ruhe, um die Wilde Göttin Jereman zu rufen."}
 t[96939]={o="Sprecht mit dem wilden Gott, Marrosis."}
@@ -3813,6 +3816,8 @@ t[99]={d="Je mehr ich über Arugals Magie erfahre, umso mehr wächst meine Verac
 t[990]={d="$N, meine Herrin Raene Wolfrunner erwartet Euch in Astranaar in Ashenvale. Mit Eurer Hilfe könnten wir vielleicht wenigstens eines Teils der Verderbnis Herr werden, die sich dort breit gemacht hat.$B$BGeht von hier aus nach Süden und haltet Euch dicht an der Straße. Wenn Ihr Euch an diese Richtungsangaben haltet, erreicht Ihr problemlos Euer Ziel.",o="Sucht Raene Wolfrunner in Ashenvale auf."}
 t[99004]={o="Begebt Euch nach Stratholme und beschafft den Mantel des obersten Kreuzzüglers und die zerschmetterten Schulterstücke von Rivendare für Loren Rabenlocke."}
 t[99008]={o="Begebt Euch nach Düsterbruch und beschafft das Blut von Immol'thar."}
+t[99015]={o="Begebt Euch nach Düsterbruch und beschafft das Blut von Immol'thar."}
+t[99020]={o="Begebt Euch zur Terrasse des Formers und beschafft das schlagende Herz der Matriarchin und das steinerne Herz des Behüters for Loren Rabenlocke."}
 t[99033]={o="Begebt Euch nach Düsterbruch und beschafft die Kronjuwelen von Eldre'Thalas aus der Tributtruhe der Gordok."}
 t[99042]={o="Begebt Euch nach Scholomance und beschafft die Immerfrostprobe und Gandlings Siegelring."}
 t[99046]={o="Begebt Euch auf die Suche nach Schildwache Eralya Leafshadow auf der Straße in Richtung der Lichtung des Orakels."}
@@ -7461,6 +7466,7 @@ t[84181]="Anthions Abschiedsworte"
 t[84182]="Anthions Abschiedsworte"
 t[84183]="Anthions Abschiedsworte"
 t[84184]="Anthions Abschiedsworte"
+t[84185]="Anthions Abschiedsworte"
 t[84186]="Anthions Abschiedsworte"
 t[84187]="Anthions Abschiedsworte"
 t[84188]="Anthions Abschiedsworte"
@@ -9378,6 +9384,7 @@ t[96082]="Krankenpflege"
 t[96083]="Klerikale Quarantäne"
 t[96084]="Da ist was im Wasser"
 t[96085]="Kontamination im Fluss"
+t[96087]="Gefragt: Seuchenaufzeichnungen"
 t[96088]="Gefragt: Relikte der Titanen"
 t[961]="Onu meditiert"
 t[96101]="Die große weite Welt"
@@ -9444,6 +9451,7 @@ t[964]="Skelettfragmente"
 t[96403]="Wichtige Erbstücke"
 t[96404]="Ein nützliches Gebräu"
 t[96408]="Ein Besucher in Dun Morogh"
+t[96414]="Die Munition Eurer Wahl"
 t[96422]="Staub zu Staub"
 t[96435]="Ein passendes Ende"
 t[96438]="Die Schlacht an Mannorocs Koven"
@@ -9533,6 +9541,7 @@ t[96915]="Feld der Ehre: Woche 4"
 t[96916]="Feld der Ehre: Woche 5"
 t[96917]="Feld der Ehre: Woche 6"
 t[96918]="Feld der Ehre: Woche 7"
+t[96919]="Feld der Ehre: Woche 8"
 t[96930]="Ein verschmitzter Vogel"
 t[96931]="Hoch oben auf dem Berg"
 t[96939]="Der Grat zwischen Leben und Tod"
@@ -9887,12 +9896,12 @@ t[98738]="Segen des großen windgetragenen Katzengeistes"
 t[98739]="Segen des großen Katzengeistes"
 t[98815]="Hochlandbälge"
 t[98823]="Irdenes Echo"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[98824]="Prähistorisches Prisma"
 t[98887]="Konflikt auf den Darkspear-Inseln"
 t[98888]="Konflikt auf den Darkspear-Inseln"
 t[98889]="Konflikt auf den Darkspear-Inseln"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[98890]="Konflikt auf den Darkspear-Inseln"
 t[98891]="Konflikt auf den Darkspear-Inseln"
 t[98892]="Konflikt auf den Darkspear-Inseln"
@@ -9913,6 +9922,7 @@ t[98906]="Die Schlacht um die Darkspear-Inseln!"
 t[98907]="Die Schlacht um die Darkspear-Inseln!"
 t[98908]="Die Schlacht um die Darkspear-Inseln!"
 t[98912]="Verbessertes Überlebenspaket der Darkspear"
+t[98915]="Verbessertes Überlebenspaket von Theramore"
 t[98919]="Eroberung der Insel"
 t[98969]="Die Augen der Spitze"
 t[98970]="Die Augen der Spitze"
@@ -9922,6 +9932,8 @@ t[99]="Arugals Torheit"
 t[990]="Marsch nach Ashenvale"
 t[99004]="Die Last der Welt"
 t[99008]="Blutpakt"
+t[99015]="Blutpakt"
+t[99020]="Herz aus Fleisch, Herz aus Stein"
 t[99033]="Ein königlicher Tribut"
 t[99042]="Der Weg des Frosts"
 t[99046]="Die verlorene Botin"
@@ -49656,6 +49668,7 @@ t[6670]="Westfall Woodworker"
 t[6687]="Druid 40 (faster)!"
 t[6688]="Druid 40 (fastest!)"
 t[669]="Skullsplitter Hunter"
+t[67]="[UNUSED] Marlon Darnik"
 t[670]="Skullsplitter Witch Doctor"
 t[6706]="Baritanas Skyriver"
 t[6707]="Fahrad"
@@ -50426,9 +50439,9 @@ t[804]="Dana"
 t[805]="Cameron"
 t[8055]="Thelsamar Mountaineer"
 t[806]="John"
-t[807]="Lisa"
 end)()
 ;(function() if not W["enUS"] then return end local t = D.loc["enUS"]["npc"]
+t[807]="Lisa"
 t[8075]="Edana Hatetalon"
 t[808]="Grik'nir the Cold"
 t[8095]="Sul'lithuz Sandcrawler"

@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 7300,
+ "file_count": 7309,
  "files": {
   ".agents/skills/ad-placements/SKILL.md": {
    "bytes": 15181,
@@ -1527,8 +1527,8 @@
    "sha256": "13eabee7e254561d6336f9d9538fc622127fd9dba88746286918242f96dc16a7"
   },
   "api/api.go": {
-   "bytes": 43478,
-   "sha256": "3a908de143d83288107984c80d5e4d201a926466cce90947ba86b4ef1d425aae"
+   "bytes": 43411,
+   "sha256": "2757759e3747542ee75640a1115260ec08859685791401a4b74bc27e7d27890e"
   },
   "api/armory.go": {
    "bytes": 9317,
@@ -2307,16 +2307,16 @@
    "sha256": "4ed619af476d72e35f27cfaf17cef3da09765237e1e367f61c0aad68fca18247"
   },
   "api/golf_rounds.go": {
-   "bytes": 4778,
-   "sha256": "8bfb09cded873edfbd1a1d00344f8036e381ae7d0994d459c8f6faa34e989653"
+   "bytes": 5340,
+   "sha256": "22321b062b36324051c40ac02a3e33d9499a68fd1e6fd9dfa9cac113d751af91"
   },
   "api/golf_rounds_test.go": {
-   "bytes": 4454,
-   "sha256": "76bd2e8cb53ff1fca5ed0a5368a25b3cf6715b80c87ae517c444be883f710063"
+   "bytes": 5041,
+   "sha256": "71e84069ba0a02e52da3214d9d0f8aac3033c3772d39aa1df95b534e11e78d86"
   },
   "api/golf_test.go": {
-   "bytes": 1791,
-   "sha256": "a7561428055312304b194dc2edb569d68d0119e89427c77c7afb2557bc42dd38"
+   "bytes": 2216,
+   "sha256": "f2a68f77e104f73af80079810a2b6de63cf9dae4c6f6b0aab0d6f9573d7385a2"
   },
   "api/guild_analytics.go": {
    "bytes": 4233,
@@ -5847,12 +5847,12 @@
    "sha256": "f060f8cba204a780f8602981393e2db006aa1a96c0a05c05188917352e8f43c1"
   },
   "database/authz/policy/policy_gen.go": {
-   "bytes": 155313,
-   "sha256": "a55a813e3d935e1cee51f5703e86521f4d7fbb23e8f4f7dff9b261295c5b9bc5"
+   "bytes": 155902,
+   "sha256": "ed0c702755c857046bcbe332ffb22cc4c15dcf0a337fb3b2c970a663c051ec94"
   },
   "database/authz/policy/schema.zed": {
-   "bytes": 12496,
-   "sha256": "075dc35075f3da4e855b6ea50f7e1ea45e92f20dc7f930ef9c5823f170c13225"
+   "bytes": 12549,
+   "sha256": "1781ef2328f32f3c23045c1f1eb994b1e7862e92433d242d5ca08c837fb91346"
   },
   "database/authz/reparse_permissions_test.go": {
    "bytes": 2515,
@@ -12807,8 +12807,8 @@
    "sha256": "1ce5ece1766a939f86822fab6125dcfe4edc85e6008ab7d12f61b0eb3493ca29"
   },
   "frontend/chronicle/scripts/verify-player-golf.mjs": {
-   "bytes": 6724,
-   "sha256": "de7fccc46bbfbecfdf9bd017fe6c6a2c9b0d61facaaea6a86402d0fdb5d1750a"
+   "bytes": 16599,
+   "sha256": "8b6475b88c82e9fe94be816eb1329ecdd9c38628b37e9a319118da63083a32fd"
   },
   "frontend/chronicle/scripts/verify-practice.mjs": {
    "bytes": 3534,
@@ -12819,8 +12819,8 @@
    "sha256": "a0715e0a09edbd0fbde65816a75e0fa0fc8b314c5260c0768c19bf3aac22621a"
   },
   "frontend/chronicle/src/App.tsx": {
-   "bytes": 35203,
-   "sha256": "18f619f6591b5073acefbad22c8f63d7c14f44ac60a46feb1fd41ef5d18a6c15"
+   "bytes": 35231,
+   "sha256": "d78d7a8daa32d54f26eef70404f29dd7ce3b7c62600243113c2b1dd904b59c36"
   },
   "frontend/chronicle/src/api/armoryLootHistory.test.ts": {
    "bytes": 3001,
@@ -13111,20 +13111,20 @@
    "sha256": "669f417e60d8229ed2df173837aec66edebc5fc3440bcd3fa153ec63d56bb519"
   },
   "frontend/chronicle/src/components/Ads/AdSlot.test.tsx": {
-   "bytes": 24815,
-   "sha256": "9330a8cd4ea1af0a70c02277df519ebbdaaa7a2bec88047449d780d3bc0279fb"
+   "bytes": 25626,
+   "sha256": "e4b8ee91a2afcbd5d42307fdfd98cdbdc82c8e09bdd715b63a5882b63b24bda4"
   },
   "frontend/chronicle/src/components/Ads/AdSlot.tsx": {
-   "bytes": 16901,
-   "sha256": "5f4b3f7e1f8011851fa378be293f4e858bac727668f94630279bb7b72fe78521"
+   "bytes": 17281,
+   "sha256": "39d5407f57d0e28eceda7a0cc36df1a1e2f5d3541f349c46ae1e3dba45dda69d"
   },
   "frontend/chronicle/src/components/Ads/AdSuppressionProvider.tsx": {
    "bytes": 319,
    "sha256": "f2e9fb5ec4f6d1416fae6b58f68668ac9a6f2944e37ef0f2be0163ab76d2ce01"
   },
   "frontend/chronicle/src/components/Ads/MobileBottomAd.tsx": {
-   "bytes": 2580,
-   "sha256": "c389a78b871710a0291e11a8fb06f41ce9e5903c5ac9a30f8fa3d7bf37f1a724"
+   "bytes": 3891,
+   "sha256": "2ca6c12a9de19ae0b02542e3766b8cc4802731bd27cfb69a47603d476a8c360a"
   },
   "frontend/chronicle/src/components/Ads/NitroPayRuntime.tsx": {
    "bytes": 1156,
@@ -13475,8 +13475,8 @@
    "sha256": "0fe3695ff95eb812391feef7c50f022d2a60d33bbcf26a854b739f3c7c9619fd"
   },
   "frontend/chronicle/src/components/NavBar/navItems.ts": {
-   "bytes": 5991,
-   "sha256": "051da19af053dc87e36eead90133c2f0d1bd4d57ac985b78046a40401518bc29"
+   "bytes": 6000,
+   "sha256": "b2662104331452776d7936afb675e765b7352095b9433a193dee66b348207809"
   },
   "frontend/chronicle/src/components/NoticeBanner/NoticeBanner.test.tsx": {
    "bytes": 1913,
@@ -15115,16 +15115,12 @@
    "sha256": "4c9750da28789f5fdbfb96790f655e0a55bafd33796ba18741f82343b6b1c07b"
   },
   "frontend/chronicle/src/pages/CommunityWorkshop/CommunityWorkshop.test.tsx": {
-   "bytes": 3265,
-   "sha256": "2a55dc56f63d4f6c58b1fc923ee7ab16b17c1a9d3f551ea921a92f08f746ee3b"
+   "bytes": 3377,
+   "sha256": "0c1c5ceaf50509a28fadc9a7354701f044a0b2a3b5e7da2b376efbf28a47d2b1"
   },
   "frontend/chronicle/src/pages/CommunityWorkshop/CommunityWorkshop.tsx": {
-   "bytes": 5212,
-   "sha256": "3dfbb1303acd5ac153ee95bc6cffe6d53658a2ae4adcad45a447383dfd257e7f"
-  },
-  "frontend/chronicle/src/pages/CommunityWorkshop/CommunityWorkshopRoute.tsx": {
-   "bytes": 495,
-   "sha256": "5a428c6c5254fd3cdfa7f3c122ab92801ed8ebb0badba0d6eaa9f9a5046e1ca4"
+   "bytes": 7589,
+   "sha256": "88049cca9b4edf1495cf7928b034fefc0504a5b66add299d796d27f2b4ba611f"
   },
   "frontend/chronicle/src/pages/Contact.tsx": {
    "bytes": 1920,
@@ -15426,6 +15422,10 @@
    "bytes": 19977,
    "sha256": "9de64122c341c89e7ad5dc681c40555891088c790b52ec497461b243c2e6be94"
   },
+  "frontend/chronicle/src/pages/Golf/AbortRound.tsx": {
+   "bytes": 3026,
+   "sha256": "a808777f2393be3f7112134514e658b5a49a3dad83ebbe02f6a27babeb8df646"
+  },
   "frontend/chronicle/src/pages/Golf/CarryDial.tsx": {
    "bytes": 2641,
    "sha256": "56ecd536102932cf60f2402dfc633d65e59a5d0a702f525c13ec22ae85b76700"
@@ -15435,52 +15435,64 @@
    "sha256": "7cebd50c2f07994889106cc66b41ae0dfdca87a277cc1d693c4c7267b6a247c5"
   },
   "frontend/chronicle/src/pages/Golf/CourseMap.tsx": {
-   "bytes": 3773,
-   "sha256": "0374afc9ed34baeed81840356a826b0b086e0f6b40d8702d7dfd63f46896e044"
+   "bytes": 3803,
+   "sha256": "9dac1f3785983206b4a68111e16dc0dd5c01daa423d4928690ca1a877fda7177"
   },
   "frontend/chronicle/src/pages/Golf/Editor.tsx": {
-   "bytes": 13462,
-   "sha256": "d738225007966f3e0b842e595bffaeb6f3f95f72c25382dc09505cd701c096e3"
+   "bytes": 14464,
+   "sha256": "1215e771cf1ffb8a1ed6251065687f784aebb9176d3c779e543c64e0b9b9fca3"
   },
   "frontend/chronicle/src/pages/Golf/Golf.tsx": {
-   "bytes": 27038,
-   "sha256": "d451f07d67318c1036ddf9e93e956239bcd7a78f93f1bf4c90e2bd925b35558b"
+   "bytes": 30727,
+   "sha256": "c33062353e5bf8b31422a18d40ec243b4d4e18c05ec0ddec1991ebcc125fcfb9"
   },
   "frontend/chronicle/src/pages/Golf/GolfExperiment.tsx": {
-   "bytes": 654,
-   "sha256": "41567960510c14b73c368cedbc30f8f66b6936d6bae44af22a64264be0f62509"
+   "bytes": 658,
+   "sha256": "5b45f63faf3758b87a02583fad8f18586e85e40f659ee90b4619d4f211e1acde"
   },
   "frontend/chronicle/src/pages/Golf/PlayerGolf.tsx": {
-   "bytes": 19312,
-   "sha256": "25940ebbc3efa6325c42294c0ecf947bceff471c5690b7dcd9bf424f3e5680b5"
+   "bytes": 17698,
+   "sha256": "bf9bc68732a51877cfa21d7a6200f8bd7cdb58d552db398b36de75b11f09c8d2"
+  },
+  "frontend/chronicle/src/pages/Golf/ReplayShare.tsx": {
+   "bytes": 3482,
+   "sha256": "e91b69465cbcd21e0983c3a965a145d82aa64796f5c21ae755f28e2760f03633"
+  },
+  "frontend/chronicle/src/pages/Golf/ReplayView.tsx": {
+   "bytes": 7336,
+   "sha256": "980fa9b9a39c3715e5f52aee287c7d28b419e63f3fab88e13425a3659cd8a828"
   },
   "frontend/chronicle/src/pages/Golf/Swing.tsx": {
-   "bytes": 2660,
-   "sha256": "86d51b56738196e968b8521c60c6939c73a3a20097a1f61dac65ef44b73f0c93"
+   "bytes": 2836,
+   "sha256": "d6bc0c9c6a886e8965b4635e6db47f507939352c6ab6db4bb9de481e73291c6d"
   },
   "frontend/chronicle/src/pages/Golf/course.go": {
    "bytes": 177,
    "sha256": "61f36dd11feaf897c9de876f2d9ff7977c060b36363f358e3b0973d990bb3a31"
   },
   "frontend/chronicle/src/pages/Golf/course.test.ts": {
-   "bytes": 7715,
-   "sha256": "9bce61ef8f801a4fb6a65655a71ab1c004ef944992e6114b3c1a5566b49d40af"
+   "bytes": 8130,
+   "sha256": "c4c16336b7f8e3c937b8502d180116906f13d0f204f80cb6feb8083934f6425a"
   },
   "frontend/chronicle/src/pages/Golf/course.ts": {
-   "bytes": 10277,
-   "sha256": "82f2c2e2bdc18cf921693aa686741bf795cfe8d3e3f7bfd02f58e2b34b9c002f"
+   "bytes": 10560,
+   "sha256": "e678ee30e25865cfdb60ab481c4b274d84d4a2d2f3ff68b9442574083986262e"
+  },
+  "frontend/chronicle/src/pages/Golf/courseMapData.test.ts": {
+   "bytes": 2119,
+   "sha256": "893d4abb24a53d083cb0b1fb39fd02a871b0616aae7b6b1e1c77d330442d6c09"
   },
   "frontend/chronicle/src/pages/Golf/courseMapData.ts": {
-   "bytes": 2363,
-   "sha256": "54a27e1ef764d7d38fb7c740095ac7cdb803ec1750593e59cb9872d8835a272b"
+   "bytes": 3827,
+   "sha256": "3f80045f38c54b2d7bc267b2ac5daa795fe1c8b2ef446273b5235ba81f2684e2"
   },
   "frontend/chronicle/src/pages/Golf/game.ts": {
-   "bytes": 20235,
-   "sha256": "4091e134ff2f6623068df9648b07138c6e82c8ba9a2ad0f5a0c814fc8b9b2dd3"
+   "bytes": 22139,
+   "sha256": "2e8168e881db1c19f21c28d9ce5c3c31b0dcce77590500d255b9b75534c86019"
   },
   "frontend/chronicle/src/pages/Golf/golf.css": {
-   "bytes": 13167,
-   "sha256": "8ca20834cf9b9053347a6ede82f0d511c2aba0f2c86b3dcab7b65a74e7aaa83b"
+   "bytes": 13326,
+   "sha256": "9fa8cbc013cf3feced8e9f3fa4785b36d1d1a7a438faed15a5218439e881d1c8"
   },
   "frontend/chronicle/src/pages/Golf/layout.test.ts": {
    "bytes": 1216,
@@ -15498,9 +15510,17 @@
    "bytes": 2832,
    "sha256": "0162028d97531feca91214fa70656a381feeba1a09ccfbb49fa5fc9bd657cf5e"
   },
+  "frontend/chronicle/src/pages/Golf/overheadMap.test.ts": {
+   "bytes": 1472,
+   "sha256": "1bd9071cd78d02534c3fc19dc69b8083b5f2452b94c356fe7acac31a12086998"
+  },
+  "frontend/chronicle/src/pages/Golf/overheadMap.ts": {
+   "bytes": 1482,
+   "sha256": "559e75cd9fc0f601a761cd559fd1b1d86af2c54c410fdfa9b319c36b595811e3"
+  },
   "frontend/chronicle/src/pages/Golf/player.css": {
-   "bytes": 4677,
-   "sha256": "034337671199b648a8db8f4ff82e23ce6a0500b144443af35ee5bf2185835924"
+   "bytes": 14936,
+   "sha256": "ed2eb780eeea44264f13ffcf8cd6df18cbda9c80d9aefdc9cfb8f527cc53e5cc"
   },
   "frontend/chronicle/src/pages/Golf/ragefire-chasm-course.json": {
    "bytes": 2511,
@@ -15511,12 +15531,16 @@
    "sha256": "c1ce9a3d75a4b58c4985eff794e8b8062af184f78e1bd6440ce2bddcec1f3e24"
   },
   "frontend/chronicle/src/pages/Golf/rounds.test.ts": {
-   "bytes": 799,
-   "sha256": "235dc194a196fb04e807880ef46f092274d779c85371725c0e149028750061a1"
+   "bytes": 1796,
+   "sha256": "83d3eb1e3043e3a661187ad00e2b483465048dca8d3e3ebd19406a672dbbd7b2"
   },
   "frontend/chronicle/src/pages/Golf/rounds.ts": {
-   "bytes": 1990,
-   "sha256": "ab5d1c8d4c01d00835268705c56cdca6910259d72c9c34000e21b325c55d2fe6"
+   "bytes": 2846,
+   "sha256": "dc537c1126e44ba40ca0659f93b73f6f6d44f0452bae830630a5f2be378c42fb"
+  },
+  "frontend/chronicle/src/pages/Golf/sound.ts": {
+   "bytes": 5773,
+   "sha256": "f3e45a86283c7e41882f1e6df4f4de9c90efbfa3f7266488fd40a64bc4b4bc46"
   },
   "frontend/chronicle/src/pages/Golf/swing.test.ts": {
    "bytes": 541,
@@ -15526,13 +15550,17 @@
    "bytes": 328,
    "sha256": "1d8bbd47161ea7b6454ca4eb56846408677bf0e772518c6172d16fe054e85e74"
   },
+  "frontend/chronicle/src/pages/Golf/terrain.test.ts": {
+   "bytes": 3659,
+   "sha256": "24efe418655fa97113b2f3b48b442bb89977f34e87fbdbbaabcb30ae0d24d0e6"
+  },
   "frontend/chronicle/src/pages/Golf/terrain.ts": {
-   "bytes": 5241,
-   "sha256": "7438cf48a907b710e8a02c75411a7bb6a9f8d4870b0124a92fb270198f9607a7"
+   "bytes": 6809,
+   "sha256": "a52461d0e3743a70ef533d37f08557dc98218654e0e899f00ec8b54911c11ed4"
   },
   "frontend/chronicle/src/pages/Golf/venue.ts": {
-   "bytes": 778,
-   "sha256": "765ebf3db71e4dd6b029c38b1e38fb875585268b66f53cf4de3117928373a508"
+   "bytes": 1775,
+   "sha256": "db9025c7314d7f226d7e60265dfa336632b0f6d62f9eb8a26dfb10cae19e8597"
   },
   "frontend/chronicle/src/pages/Guides/package/archive.ts": {
    "bytes": 8532,
@@ -24515,8 +24543,8 @@
    "sha256": "ba5dfef0d7dd1a493b919a0768aca55e89ff48ef341c03440f1c04b880a4364b"
   },
   "frontend/landing/src/components/HomeCaseStudies.tsx": {
-   "bytes": 1533,
-   "sha256": "d9541a30fc66788d9f193ba99f8398efb30ea6dac1cc2a7f696724dff2d46c4c"
+   "bytes": 10456,
+   "sha256": "59232aaacbcde074813312f95a76b048c8b15745fa93b36c7f4dd2a07d965b28"
   },
   "frontend/landing/src/components/PrivacyPage.tsx": {
    "bytes": 12341,
@@ -24635,8 +24663,8 @@
    "sha256": "f3cc1d64a4211b7ce38edc71354cb44f88c2f3b4f42103a98ddeb9d295a4cfac"
   },
   "frontend/landing/src/data/caseStudies.ts": {
-   "bytes": 2552,
-   "sha256": "b71928b7201d4d199e03740548f81ca2e64dbd0834d060b886cdf5eedc540284"
+   "bytes": 2491,
+   "sha256": "227a4f4613a97a6bea77a68a9bd4abfd3dc4033b3c126769e2b4470b7ad41097"
   },
   "frontend/landing/src/data/cleaveBwl.json": {
    "bytes": 41847,
@@ -24787,8 +24815,8 @@
    "sha256": "a50fc83113b50229e2168c15669bee8d9f8769cb04eed4693af5fb7fd64a4679"
   },
   "frontend/landing/test/home-content.test.mjs": {
-   "bytes": 4468,
-   "sha256": "a5d7f73c411e963cc0f5884a49b8c541f089704e645712070bd7571fb089526c"
+   "bytes": 4729,
+   "sha256": "760d6221b08e68ce90d3350967790c89582cc9f77a3a5fb1527c19a17908cc29"
   },
   "frontend/landing/test/seo.test.mjs": {
    "bytes": 5677,
@@ -26651,16 +26679,16 @@
    "sha256": "a94b08160fd6c2f41b7b47a25ee4c3707a48a6962f85cf11745667c0f8104e43"
   },
   "internal/services/serviceog/og.go": {
-   "bytes": 20116,
-   "sha256": "7eb8e568a52a3c6425c47ab53e44ee1aa85ade6197556c744d51a5aafd34ab99"
+   "bytes": 20538,
+   "sha256": "adeba77c7542ae2b3bed6521e92b6fc47b5bb01a5ea7812fbdb0fde94fa6abd1"
   },
   "internal/services/serviceog/og_brand.go": {
    "bytes": 2729,
    "sha256": "8ca5fd3fe01c507504384d5fbeb2576bb35f312052569b9d653ecc06df045164"
   },
   "internal/services/serviceog/og_brand_test.go": {
-   "bytes": 5299,
-   "sha256": "44d38aadb71de76204912ac64a507abcfbae73b6360dcca3e41baea083eeb895"
+   "bytes": 6099,
+   "sha256": "8aafc06f8ebd88a79bd443a088e64a403e870a90466529ed23fcf1978f765484"
   },
   "internal/services/serviceog/og_cache_test.go": {
    "bytes": 1054,
@@ -28567,8 +28595,8 @@
    "sha256": "bf09f700ba5e0fc8b61c17c1b713f3d1b66378bdc27e865e558cdc716454eb27"
   },
   "services/og/README.md": {
-   "bytes": 19921,
-   "sha256": "b555ef9b068f8c9f66efd8514a7cf3df634f3a9de1cc5229d1410a8d938c7e80"
+   "bytes": 19993,
+   "sha256": "7b099fa8a7d3c9ea28c662c6e6b3abf2267777560d080da20705dc40c1c1bae6"
   },
   "services/og/app/api/[ogKey]/route.tsx": {
    "bytes": 276,
@@ -28606,13 +28634,17 @@
    "bytes": 8591,
    "sha256": "6845667faf95ca5fdfad3695472e7519110e5f7a9ac81adab8412852ba1a1853"
   },
+  "services/og/app/api/og/themes/golf.tsx": {
+   "bytes": 1236,
+   "sha256": "8084313e6155e9fa9445c0714d8d2c6639dcc82b254e2f1a429f179446e9b647"
+  },
   "services/og/app/api/og/themes/guild.tsx": {
    "bytes": 10000,
    "sha256": "39c5b55df371e6aee1c4bb01911171d6843f0c7287fe78b4054785dd3bcdec2a"
   },
   "services/og/app/api/og/themes/index.ts": {
-   "bytes": 747,
-   "sha256": "14dfa2680ca5a2a012a62f98ea435bdf610cd4eb0300977e3b03d1197fe2224b"
+   "bytes": 802,
+   "sha256": "3e08deb87ba08794db3ab734494e935f3dff414f8cf5c4756fd7a996d1a42fc1"
   },
   "services/og/app/api/og/themes/kit.tsx": {
    "bytes": 13749,
@@ -28655,8 +28687,8 @@
    "sha256": "afedb384eee0885a1da53087db20f75f84f9591711dc279f2cefcd84ba397feb"
   },
   "services/og/app/lib/og-preview-cases.json": {
-   "bytes": 20356,
-   "sha256": "3784e14a9c8c75cde9ec3713f5161a913c3f07c9a676a7847092c1f350ee4559"
+   "bytes": 20578,
+   "sha256": "c31f3c2bb22ba15b0ca39901ab38320506ae268bf625075967ddd925331b77b0"
   },
   "services/og/app/lib/og-remote-image.ts": {
    "bytes": 16559,
@@ -28675,8 +28707,8 @@
    "sha256": "aa745cc2210d20c680dc003012003f223550105054f89f4ce0c598b51c3461f5"
   },
   "services/og/app/lib/og-themes.ts": {
-   "bytes": 2296,
-   "sha256": "a2ddcb1c63869f0400d2e9ee3f9a19d8df9bc1f78f21820c82633433fed8a262"
+   "bytes": 2422,
+   "sha256": "768e2b1e5f07787caf42902d56ae65601c745565f1dbe76386264d4b3b8bc95b"
   },
   "services/og/app/page.tsx": {
    "bytes": 5397,
@@ -28705,6 +28737,10 @@
   "services/og/proxy.ts": {
    "bytes": 387,
    "sha256": "486f60c23778a81dcdba271962b5cb4e8c3058deb572552c6d0acf9e4b1a1e0f"
+  },
+  "services/og/public/chronicle/golf.jpg": {
+   "bytes": 322138,
+   "sha256": "98c0a17ea247b788fb517889b4721b0116671436bd633a34ee9b85c9a2a4f4bf"
   },
   "services/og/public/chronicle/logo-center.png": {
    "bytes": 25186,
@@ -29203,8 +29239,12 @@
    "sha256": "fc4a4202e7b3747de00692e33bbeef285429911bc210cef75c50be9c38c835b3"
   }
  },
- "last_changed_utc": "2026-12-30T16:34:31Z",
+ "last_changed_utc": "2026-12-31T16:43:30Z",
  "source": "https://github.com/Emyrk/chronicle",
- "total_bytes": 268392524,
- "upstream_commit": {}
+ "total_bytes": 268793813,
+ "upstream_commit": {
+  "date": "2026-12-31T16:37:44Z",
+  "message": "feat: share golf replays by round, hole or shot (#2307)",
+  "sha": "f47d0870f5ded059cbd7f53e276bb815cb0b7c20"
+ }
 }

@@ -1141,37 +1141,160 @@ option Trainers.available | checkbox true | part trainerSpells
 option Trainers.known | checkbox false | part trainerSpells
 option Trainers.outranked | checkbox false | part trainerSpells
 option Trainers.upcoming | checkbox true | part trainerSpells
+option UnitFrames.aggroGlow_focus | checkbox true | part aggroGlow
+option UnitFrames.aggroGlow_player | checkbox true | part aggroGlow
+option UnitFrames.aggroGlow_target | checkbox true | part aggroGlow
+option UnitFrames.auraSize_focus | checkbox true | part auraSize
+option UnitFrames.auraSize_target | checkbox true | part auraSize
+option UnitFrames.barTextOutline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part barText
+option UnitFrames.barTextOutline_focus | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part barText
+option UnitFrames.barTextOutline_party | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part barText
+option UnitFrames.barTextOutline_pet | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part barText
+option UnitFrames.barTextOutline_player | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part barText
+option UnitFrames.barTextOutline_target | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part barText
+option UnitFrames.barTextSmooth | dropdown "global" of global,on,off | part barText
+option UnitFrames.barTextSmooth_focus | dropdown "global" of global,on,off | part barText
+option UnitFrames.barTextSmooth_party | dropdown "global" of global,on,off | part barText
+option UnitFrames.barTextSmooth_pet | dropdown "global" of global,on,off | part barText
+option UnitFrames.barTextSmooth_player | dropdown "global" of global,on,off | part barText
+option UnitFrames.barTextSmooth_target | dropdown "global" of global,on,off | part barText
+option UnitFrames.barText_focus | checkbox true | part barText
+option UnitFrames.barText_party | checkbox true | part barText
+option UnitFrames.barText_pet | checkbox true | part barText
+option UnitFrames.barText_player | checkbox true | part barText
+option UnitFrames.barText_target | checkbox true | part barText
 option UnitFrames.brightFill | checkbox true | part classColors
-option UnitFrames.chain | dropdown "elite" of off,elite,rare,rareelite | part portraitDragons
-option UnitFrames.clickFocus | checkbox false | part clickCastExceptions
-option UnitFrames.clickParty | checkbox false | part clickCastExceptions
-option UnitFrames.clickPet | checkbox false | part clickCastExceptions
-option UnitFrames.clickPlayer | checkbox true | part clickCastExceptions
-option UnitFrames.clickTarget | checkbox true | part clickCastExceptions
-option UnitFrames.clickTot | checkbox false | part clickCastExceptions
-option UnitFrames.colorFocus | checkbox true | part classColors
-option UnitFrames.colorParty | checkbox true | part classColors
-option UnitFrames.colorPlayer | checkbox true | part classColors
-option UnitFrames.colorTarget | checkbox true | part classColors
-option UnitFrames.colorTargetOfTarget | checkbox true | part classColors
+option UnitFrames.brightFill_focus | checkbox true | part classColors
+option UnitFrames.brightFill_party | checkbox true | part classColors
+option UnitFrames.brightFill_player | checkbox true | part classColors
+option UnitFrames.brightFill_target | checkbox true | part classColors
+option UnitFrames.brightFill_tot | checkbox true | part classColors
+option UnitFrames.chain | dropdown "elite" of elite,rare,rareelite | part portraitDragons
+option UnitFrames.chain_focus | dropdown "elite" of elite,rare,rareelite | part portraitDragons
+option UnitFrames.chain_player | dropdown "elite" of elite,rare,rareelite | part portraitDragons
+option UnitFrames.chain_target | dropdown "elite" of elite,rare,rareelite | part portraitDragons
+option UnitFrames.classColors_focus | checkbox true | part classColors
+option UnitFrames.classColors_party | checkbox true | part classColors
+option UnitFrames.classColors_player | checkbox true | part classColors
+option UnitFrames.classColors_target | checkbox true | part classColors
+option UnitFrames.classColors_tot | checkbox true | part classColors
+option UnitFrames.clickCastExceptions_focus | checkbox false | part clickCastExceptions
+option UnitFrames.clickCastExceptions_party | checkbox false | part clickCastExceptions
+option UnitFrames.clickCastExceptions_pet | checkbox false | part clickCastExceptions
+option UnitFrames.clickCastExceptions_player | checkbox true | part clickCastExceptions
+option UnitFrames.clickCastExceptions_target | checkbox true | part clickCastExceptions
+option UnitFrames.clickCastExceptions_tot | checkbox false | part clickCastExceptions
+option UnitFrames.everyDebuff | cvar noBuffDebuffFilterOnTarget
 option UnitFrames.everyForm | checkbox false | part druidManaBar
 option UnitFrames.formColor | checkbox true | part druidManaBar
+option UnitFrames.glowAlone | checkbox true | part aggroGlow
+option UnitFrames.glowAlone_focus | checkbox true | part aggroGlow
+option UnitFrames.glowAlone_player | checkbox true | part aggroGlow
+option UnitFrames.glowAlone_target | checkbox true | part aggroGlow
+option UnitFrames.glowBelow | slider 20 in 5..50 step 5 | part lowHealthGlow
+option UnitFrames.glowBelow_focus | slider 20 in 5..50 step 5 | part lowHealthGlow
+option UnitFrames.glowBelow_player | slider 20 in 5..50 step 5 | part lowHealthGlow
+option UnitFrames.glowBelow_target | slider 20 in 5..50 step 5 | part lowHealthGlow
+option UnitFrames.glowColor | dropdown "white" of white,gold,red,#rrggbb | part lowHealthGlow
+option UnitFrames.glowColor_focus | dropdown "white" of white,gold,red,#rrggbb | part lowHealthGlow
+option UnitFrames.glowColor_player | dropdown "white" of white,gold,red,#rrggbb | part lowHealthGlow
+option UnitFrames.glowColor_target | dropdown "white" of white,gold,red,#rrggbb | part lowHealthGlow
+option UnitFrames.glowTank | checkbox true | part aggroGlow
+option UnitFrames.glowTank_focus | checkbox true | part aggroGlow
+option UnitFrames.glowTank_player | checkbox true | part aggroGlow
+option UnitFrames.glowTank_target | checkbox true | part aggroGlow
 option UnitFrames.healthBars | checkbox true | part classColors
-option UnitFrames.levelSize | slider 80 in 50..200 step 10 | part portraitDragons
+option UnitFrames.healthBars_focus | checkbox true | part classColors
+option UnitFrames.healthBars_party | checkbox true | part classColors
+option UnitFrames.healthBars_player | checkbox true | part classColors
+option UnitFrames.healthBars_target | checkbox true | part classColors
+option UnitFrames.healthBars_tot | checkbox true | part classColors
+option UnitFrames.healthTextColor | dropdown "left" of default,left,gold,#rrggbb | part barText
+option UnitFrames.healthTextColor_focus | dropdown "left" of default,left,gold,#rrggbb | part barText
+option UnitFrames.healthTextColor_party | dropdown "left" of default,left,gold,#rrggbb | part barText
+option UnitFrames.healthTextColor_pet | dropdown "left" of default,left,gold,#rrggbb | part barText
+option UnitFrames.healthTextColor_player | dropdown "left" of default,left,gold,#rrggbb | part barText
+option UnitFrames.healthTextColor_target | dropdown "left" of default,left,gold,#rrggbb | part barText
+option UnitFrames.hideNameBackgrounds | checkbox false | part classColors
+option UnitFrames.hideNameBackgrounds_focus | checkbox false | part classColors
+option UnitFrames.hideNameBackgrounds_target | checkbox false | part classColors
+option UnitFrames.highlightColor | dropdown "white" of white,blue,green,#rrggbb | part mouseoverHighlight
+option UnitFrames.highlightColor_party | dropdown "white" of white,blue,green,#rrggbb | part mouseoverHighlight
+option UnitFrames.highlightColor_raid | dropdown "white" of white,blue,green,#rrggbb | part mouseoverHighlight
+option UnitFrames.highlightStrength | slider 25 in 10..60 step 5 | part mouseoverHighlight
+option UnitFrames.highlightStrength_party | slider 25 in 10..60 step 5 | part mouseoverHighlight
+option UnitFrames.highlightStrength_raid | slider 25 in 10..60 step 5 | part mouseoverHighlight
+option UnitFrames.highlightStyle | dropdown "both" of both,bright,border | part mouseoverHighlight
+option UnitFrames.highlightStyle_party | dropdown "both" of both,bright,border | part mouseoverHighlight
+option UnitFrames.highlightStyle_raid | dropdown "both" of both,bright,border | part mouseoverHighlight
+option UnitFrames.levelCircle_focus | checkbox true | part levelCircle
+option UnitFrames.levelCircle_player | checkbox true | part levelCircle
+option UnitFrames.levelCircle_target | checkbox true | part levelCircle
+option UnitFrames.levelPlayers | checkbox false | part levelCircle
+option UnitFrames.levelPlayers_focus | checkbox false | part levelCircle
+option UnitFrames.levelPlayers_target | checkbox false | part levelCircle
+option UnitFrames.levelSize | slider 80 in 50..200 step 10 | part levelCircle
+option UnitFrames.levelSize_focus | slider 80 in 50..200 step 10 | part levelCircle
+option UnitFrames.levelSize_player | slider 80 in 50..200 step 10 | part levelCircle
+option UnitFrames.levelSize_target | slider 80 in 50..200 step 10 | part levelCircle
 option UnitFrames.liftColors | checkbox false | part classColors
+option UnitFrames.liftColors_focus | checkbox false | part classColors
+option UnitFrames.liftColors_party | checkbox false | part classColors
+option UnitFrames.liftColors_player | checkbox false | part classColors
+option UnitFrames.liftColors_target | checkbox false | part classColors
+option UnitFrames.liftColors_tot | checkbox false | part classColors
+option UnitFrames.lowHealthGlow_focus | checkbox true | part lowHealthGlow
+option UnitFrames.lowHealthGlow_player | checkbox true | part lowHealthGlow
+option UnitFrames.lowHealthGlow_target | checkbox true | part lowHealthGlow
+option UnitFrames.mouseoverHighlight_party | checkbox true | part mouseoverHighlight
+option UnitFrames.mouseoverHighlight_raid | checkbox true | part mouseoverHighlight
 option UnitFrames.nameBackgrounds | checkbox true | part classColors
+option UnitFrames.nameBackgrounds_focus | checkbox true | part classColors
+option UnitFrames.nameBackgrounds_target | checkbox true | part classColors
 option UnitFrames.nameColor | dropdown "default" of default,white,class,#rrggbb | part classColors
+option UnitFrames.nameColor_focus | dropdown "default" of default,white,class,#rrggbb | part classColors
+option UnitFrames.nameColor_party | dropdown "default" of default,white,class,#rrggbb | part classColors
+option UnitFrames.nameColor_player | dropdown "default" of default,white,class,#rrggbb | part classColors
+option UnitFrames.nameColor_target | dropdown "default" of default,white,class,#rrggbb | part classColors
+option UnitFrames.nameColor_tot | dropdown "default" of default,white,class,#rrggbb | part classColors
 option UnitFrames.npcBars | checkbox true | part classColors
+option UnitFrames.npcBars_focus | checkbox true | part classColors
+option UnitFrames.npcBars_target | checkbox true | part classColors
+option UnitFrames.npcBars_tot | checkbox true | part classColors
+option UnitFrames.otherAuras | slider 100 in 50..150 step 10 | part auraSize
+option UnitFrames.otherAuras_focus | slider 100 in 50..150 step 10 | part auraSize
+option UnitFrames.otherAuras_target | slider 100 in 50..150 step 10 | part auraSize
 option UnitFrames.outline | dropdown "global" of global,default,,OUTLINE,THICKOUTLINE | part druidManaBar
+option UnitFrames.ownAuras | slider 130 in 50..150 step 10 | part auraSize
+option UnitFrames.ownAuras_focus | slider 130 in 50..150 step 10 | part auraSize
+option UnitFrames.ownAuras_target | slider 130 in 50..150 step 10 | part auraSize
+option UnitFrames.portraitDragons_focus | checkbox false | part portraitDragons
+option UnitFrames.portraitDragons_player | checkbox true | part portraitDragons
+option UnitFrames.portraitDragons_target | checkbox false | part portraitDragons
+option UnitFrames.powerTextColor | dropdown "default" of default,left,gold,#rrggbb | part barText
+option UnitFrames.powerTextColor_focus | dropdown "default" of default,left,gold,#rrggbb | part barText
+option UnitFrames.powerTextColor_party | dropdown "default" of default,left,gold,#rrggbb | part barText
+option UnitFrames.powerTextColor_pet | dropdown "default" of default,left,gold,#rrggbb | part barText
+option UnitFrames.powerTextColor_player | dropdown "default" of default,left,gold,#rrggbb | part barText
+option UnitFrames.powerTextColor_target | dropdown "default" of default,left,gold,#rrggbb | part barText
 option UnitFrames.smooth | dropdown "global" of global,on,off | part druidManaBar
-option UnitFrames.tallFocus | checkbox false | part tallHealthBar
-option UnitFrames.tallPlayer | checkbox true | part tallHealthBar
-option UnitFrames.tallTarget | checkbox false | part tallHealthBar
-option UnitFrames.targetChain | dropdown "off" of off,elite,rare,rareelite | part portraitDragons
-option UnitFrames.targetLevelPlayers | checkbox false | part portraitDragons
-option UnitFrames.targetLevelSize | slider 100 in 50..200 step 10 | part portraitDragons
+option UnitFrames.tallHealthBar_focus | checkbox true | part tallHealthBar
+option UnitFrames.tallHealthBar_player | checkbox true | part tallHealthBar
+option UnitFrames.tallHealthBar_target | checkbox true | part tallHealthBar
 option UnitFrames.text | checkbox true | part druidManaBar
-option UnitFrames.textSize | slider 100 in 50..200 step 10 | part partyFrameText
+option UnitFrames.textPadding | slider 3 in 0..10 step 1 | part barText
+option UnitFrames.textPadding_focus | slider 3 in 0..10 step 1 | part barText
+option UnitFrames.textPadding_party | slider 3 in 0..10 step 1 | part barText
+option UnitFrames.textPadding_pet | slider 3 in 0..10 step 1 | part barText
+option UnitFrames.textPadding_player | slider 3 in 0..10 step 1 | part barText
+option UnitFrames.textPadding_target | slider 3 in 0..10 step 1 | part barText
+option UnitFrames.textSize | slider 100 in 50..200 step 10 | part barText
+option UnitFrames.textSize_focus | slider 100 in 50..200 step 10 | part barText
+option UnitFrames.textSize_party | slider 100 in 50..200 step 10 | part barText
+option UnitFrames.textSize_pet | slider 100 in 50..200 step 10 | part barText
+option UnitFrames.textSize_player | slider 100 in 50..200 step 10 | part barText
+option UnitFrames.textSize_target | slider 100 in 50..200 step 10 | part barText
+option UnitFrames.threatPercent | cvar threatShowNumeric
 option Vendors.buybackOnly | checkbox true | part sellJunk
 option Vendors.funds | dropdown "guildFirst" of guildFirst,guild,own | part repair
 option Vendors.minCost | dropdown "0" of 0,100,1000,10000 | part repair
@@ -1496,10 +1619,15 @@ part Tooltips.questObjectives | checkbox true
 part Tooltips.unitTooltips | checkbox true
 part Trainers.trainAll | checkbox false
 part Trainers.trainerSpells | checkbox false
+part UnitFrames.aggroGlow | checkbox false
+part UnitFrames.auraSize | checkbox false
+part UnitFrames.barText | checkbox false
 part UnitFrames.classColors | checkbox true
 part UnitFrames.clickCastExceptions | checkbox false
 part UnitFrames.druidManaBar | checkbox true
-part UnitFrames.partyFrameText | checkbox false
+part UnitFrames.levelCircle | checkbox false
+part UnitFrames.lowHealthGlow | checkbox false
+part UnitFrames.mouseoverHighlight | checkbox false
 part UnitFrames.portraitDragons | checkbox false
 part UnitFrames.tallHealthBar | checkbox false
 part Vendors.bulkBuy | checkbox true

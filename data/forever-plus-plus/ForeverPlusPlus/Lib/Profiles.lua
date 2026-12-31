@@ -703,7 +703,10 @@ local function count(settings, preset)
                     value = given[key]
                 end
                 local default = module.defaults[key]
-                if key ~= "enabled" and default ~= nil and type(default) ~= "table" and value ~= default then
+                -- One frame's own value of an option counts even at the default: without it the
+                -- frame has what's set for all frames.
+                local differs = value ~= default or module.follows and module.follows[key] ~= nil
+                if key ~= "enabled" and default ~= nil and type(default) ~= "table" and differs then
                     changedCount = changedCount + 1
                 end
             end

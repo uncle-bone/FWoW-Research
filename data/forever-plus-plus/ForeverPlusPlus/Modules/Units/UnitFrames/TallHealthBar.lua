@@ -2,33 +2,25 @@
 -- PlayerFrame.lua sets the bar and its shared mask on both art swaps. Mainline's PlayerFrame.xml
 -- centers the texts on the container and anchors animated loss and predictions to the bar.
 --
--- This file has the part, its options, and the player frame. The target and focus frames, off by
--- default, are TallTargetBar.lua's, since Blizzard lays those out again on every new target.
+-- This file has the part and the player frame. The target and focus frames are TallTargetBar.lua's,
+-- since Blizzard lays those out again on every new target.
 local _, ns = ...
 
-local C_Texture, InCombatLockdown, ipairs = C_Texture, InCombatLockdown, ipairs
+local C_Texture, InCombatLockdown, ipairs, pairs = C_Texture, InCombatLockdown, ipairs, pairs
 
 local L = ns.L
 local module = ns.modules.UnitFrames:NewPart({
     key = "tallHealthBar", name = L.TALLHEALTHBAR_TITLE, description = L.TALLHEALTHBAR_DESC,
     section = L.TALLHEALTHBAR_TITLE,
+    frames = { player = true, target = true, focus = true },
 }, {
     tallHealthBar = false,
-    tallPlayer = true,
-    tallTarget = false,
-    tallFocus = false,
 })
 module.added = "2.0.0"
 local internal = ns.modules.UnitFrames.internal
 
-module:AddOptions({
-    { key = "tallPlayer", name = L.TALLHEALTHBAR_PLAYER, description = L.TALLHEALTHBAR_PLAYER_DESC },
-    { key = "tallTarget", name = L.TALLHEALTHBAR_TARGET, description = L.TALLHEALTHBAR_TARGET_DESC },
-    { key = "tallFocus", name = L.TALLHEALTHBAR_FOCUS, description = L.TALLHEALTHBAR_FOCUS_DESC },
-})
-
 -- What this file and TallTargetBar.lua share.
-local Tall = {}
+local Tall = { module = module }
 internal.Tall = Tall
 
 -- Every number below is from build 1.60.1.71619: Camelot's PlayerFrame.lua and Mainline's
@@ -69,7 +61,9 @@ local PIECES = {
 -- The aggro glow (FrameFlash) and the rest and combat glow (StatusTexture) also light up the old
 -- name strip and divider, which would show through the background. Each is cut off at the opening:
 -- the first keeps the portrait and the left border, and a piece of ours adds its top border back,
--- the second keeps the portrait, the rest of it being the divider's.
+-- the second keeps the portrait, the rest of it being the divider's. With a third power bar of its
+-- own, Blizzard lights Mainline's frame, whose lines are elsewhere than those of Forever's art
+-- (the client has no c60 one), so ours is always the first, which fits that art too.
 local FLASH, POWER_FLASH = "UI-HUD-UnitFrame-Player-PortraitOn-InCombat",
     "UI-HUD-UnitFrame-Player-PortraitOn-ClassResource-InCombat"
 local STATUS = "UI-HUD-UnitFrame-Player-PortraitOn-Status"
@@ -151,7 +145,7 @@ end
 -- to 1 across the atlas, not the file, as Blizzard's BuilderSpenderFrame.lua uses it.
 local function cutGlows(container, main, tall)
     local ours, flash, status = drawn[container], container.FrameFlash, main.StatusTexture
-    local name = ours.power and POWER_FLASH or FLASH
+    local name = ours.power and not tall and POWER_FLASH or FLASH
     local info = flash and atlasInfo(name)
     if info then
         flash:SetAtlas(name, true)
@@ -182,6 +176,25 @@ local function cutGlows(container, main, tall)
     end
 end
 
+---The shape of a glow around the player frame as it is now: Blizzard's own, or cut for the tall bar.
+---@param frame table PlayerFrame or the preview's sample player
+---@return table? info the atlas's, or nil on a client without it
+---@return table? shape pieces for Tall.Place, with `x` and `y`, the art's own corner
+function Tall.PlayerGlow(frame)
+    local container = frame.PlayerFrameContainer
+    local ours = drawn[container]
+    local info = atlasInfo(FLASH)
+    if not info then
+        return nil
+    end
+    local left, top = CENTER_X - info.width / 2, CENTER_Y - info.height / 2
+    local right = left + info.width
+    if ours and ours.tall then
+        return info, { x = left, y = top, { left, top, FLASH_CUT }, { FLASH_CUT, top, right, FLASH_BOTTOM } }
+    end
+    return info, { x = left, y = top, { left, top, right } }
+end
+
 local function layout(frame, tall)
     local content = frame and frame.PlayerFrameContent
     local main = content and content.PlayerFrameContentMain
@@ -205,6 +218,10 @@ local function layout(frame, tall)
             ours.art[i] = newPiece(container, "BACKGROUND", 2) -- Blizzard's frame art's layer
         end
         ours.glow = newPiece(container, "OVERLAY", 0) -- the aggro glow's
+        if container.FrameFlash and not frame.sample then
+            ours.aggro = ns.IsTrue(container.FrameFlash:IsShown())
+            ours.glow:SetVertexColor(container.FrameFlash:GetVertexColor())
+        end
     end
     ours.power = frame.activeAlternatePowerBar ~= nil
     if tall and drawArt(container) then
@@ -250,8 +267,8 @@ module.preview = {
     stage = "unitframes",
     situations = {},
     paint = function(stage, on)
-        layout(stage.player, on and module.db.tallPlayer)
-        Tall.LayoutTarget(stage.target, on and module.db.tallTarget)
+        layout(stage.player, on and module:Covers("player"))
+        Tall.LayoutTarget(stage.target, on and module:Covers(stage.target.sample.part))
     end,
 }
 
@@ -293,9 +310,9 @@ local pending
 local function apply()
     pending = false
     local frame = _G.PlayerFrame
-    layout(frame, module.enabled and module.db.tallPlayer and frame and frame.state ~= "vehicle")
-    for _, target in ipairs(Tall.TARGETS) do
-        Tall.LayoutTarget(_G[target.frame], module.enabled and module.db[target.key], target.unit)
+    layout(frame, module:Covers("player") and frame and frame.state ~= "vehicle")
+    for unit, name in pairs(Tall.TARGETS) do
+        Tall.LayoutTarget(_G[name], module:Covers(unit), unit)
     end
 end
 

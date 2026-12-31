@@ -16,6 +16,7 @@ on:
     paths:
       - 'tools/sims/**'
       - 'data/talent-builds.json'
+      - '.github/workflows/update-sims.yml'
 
 permissions:
   contents: write
@@ -90,10 +91,14 @@ jobs:
         run: |
           git config user.name "forever-tiers-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Another run may have pushed its numbers meanwhile: start from the newest main and put this run's files on it,
+          # so the push never conflicts.
+          for f in sims spells talents; do cp data/$f.json /tmp/$f.json; done
+          git fetch --quiet origin main && git reset --quiet --hard origin/main
+          for f in sims spells talents; do cp /tmp/$f.json data/$f.json; done
           git add data/sims.json data/spells.json data/talents.json
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -m "Sim numbers: WoWSims Forever $TAG"
-          git pull --rebase --quiet origin main
           git push
 
       - name: Fail when some builds did not sim

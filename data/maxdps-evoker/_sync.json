@@ -66,5 +66,9 @@
  "last_changed_utc": "2026-12-27T03:44:32Z",
  "source": "https://github.com/kaminaris/MaxDps-Evoker",
  "total_bytes": 103723,
- "upstream_commit": {}
+ "upstream_commit": {
+  "date": "2026-11-04T06:12:20Z",
+  "message": "Update TOC",
+  "sha": "134eb19122e18c4a3bc1d91433924766b99870b7"
+ }
 }

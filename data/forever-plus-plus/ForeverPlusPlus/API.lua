@@ -237,6 +237,8 @@ local function optionInfo(module, option, key)
         part = not key and (option.part or option.toggle and option.key) or nil,
         -- A color option (2.0.0): its value may be a color of the player's own, "#rrggbb".
         color = option.swatches and true or nil,
+        -- One frame's own of an option (or part) the player also sets for all frames (2.0.0).
+        frame = option.frame,
     }
 end
 
@@ -244,7 +246,9 @@ end
 ---parts }, where options is a list of { key, name, kind ("checkbox", "dropdown", or "slider"),
 ---value, default, choices (a dropdown's values), min, max, part (the key of the part it belongs
 ---to), color (added in 2.0.0: true on a dropdown that also takes a color of the player's own,
----"#rrggbb", as its value) }, as the Settings page shows them, and parts (added in 2.0.0) a list of { key, name,
+---"#rrggbb", as its value), frame (added in 2.0.0: "target", say, on one unit frame's own value of an
+---option, which reads the option for all frames until the player sets it) }, as the Settings page
+---shows them, and parts (added in 2.0.0) a list of { key, name,
 ---description, kind ("checkbox" or "dropdown"), enabled (as IsPartEnabled), locked } in the page's
 ---order, empty for a module with none and for an old name. Nil for a module that isn't there.
 export("GetModuleInfo", function(name)

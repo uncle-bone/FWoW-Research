@@ -77,18 +77,18 @@ lib.instances = {
 	{ -- Shadowfang Keep
 		map = 33, name = "Shadowfang Keep", kind = "dungeon", lfg = { 800 }, minLevel = 20, maxLevel = 30, sizes = { 5 },
 		bosses = {
-			{ kind = "boss", name = "Rethilgore", encounter = 2748, creatures = { 3914 }, portrait = 524, seen = 6, loot = { 273457, 66.7, 5254, 33.3, 273456, 0 } },
-			{ kind = "boss", name = "Razorclaw the Butcher", encounter = 2749, creatures = { 3886 }, portrait = 524, seen = 6, loot = { 6226, 50, 6633, 33.3, 1292, 16.7, 273096, 16.7 } },
-			{ kind = "boss", name = "Baron Silverlaine", encounter = 2750, creatures = { 3887 }, portrait = 3222, seen = 6, loot = { 6321, 50, 273637, 33.3, 6323, 16.7, 276631, 0, 277490, 0 } },
-			{ kind = "boss", name = "Commander Springvale", encounter = 2751, creatures = { 4278 }, portrait = 3223, seen = 6, loot = { 6320, 50, 273643, 50, 251346, 16.7, 251347, 16.7, 3191, 0, 6341, 0, 273105, 0 } },
-			{ kind = "boss", name = "Odo the Blindwatcher", encounter = 2752, creatures = { 4279 }, portrait = 522, seen = 6, loot = { 273645, 66.7, 6318, 16.7, 6319, 16.7 } },
-			{ kind = "boss", name = "Fenrus the Devourer", encounter = 2753, creatures = { 4274 }, portrait = 2352, seen = 6, loot = { 3230, 50, 273646, 33.3, 6340, 16.7, 251380, 0 } },
-			{ kind = "boss", name = "Wolf Master Nandos", encounter = 2754, creatures = { 3927 }, portrait = 11179, seen = 6, loot = { 6314, 66.7, 3748, 0, 273647, 0 } },
-			{ kind = "boss", name = "Archmage Arugal", encounter = 2755, creatures = { 4275 }, portrait = 2353, seen = 7, loot = { 6324, 42.9, 6220, 14.3, 6392, 14.3, 5442, 85.7 } },
-			{ kind = "rare", name = "Deathsworn Captain", creatures = { 3872 }, portrait = 3224, seen = 2, loot = { 6641, 50, 6642, 50, 252795, 50 } },
+			{ kind = "boss", name = "Rethilgore", encounter = 2748, creatures = { 3914 }, portrait = 524, seen = 7, loot = { 273457, 57.1, 5254, 42.9, 273456, 0 } },
+			{ kind = "boss", name = "Razorclaw the Butcher", encounter = 2749, creatures = { 3886 }, portrait = 524, seen = 7, loot = { 6226, 42.9, 6633, 42.9, 1292, 14.3, 273096, 14.3 } },
+			{ kind = "boss", name = "Baron Silverlaine", encounter = 2750, creatures = { 3887 }, portrait = 3222, seen = 7, loot = { 6321, 42.9, 273637, 42.9, 6323, 14.3, 276631, 0, 277490, 0 } },
+			{ kind = "boss", name = "Commander Springvale", encounter = 2751, creatures = { 4278 }, portrait = 3223, seen = 7, loot = { 273643, 57.1, 6320, 42.9, 251346, 14.3, 251347, 14.3, 3191, 0, 6341, 0, 273105, 0 } },
+			{ kind = "boss", name = "Odo the Blindwatcher", encounter = 2752, creatures = { 4279 }, portrait = 522, seen = 7, loot = { 273645, 57.1, 6318, 28.6, 6319, 14.3 } },
+			{ kind = "boss", name = "Fenrus the Devourer", encounter = 2753, creatures = { 4274 }, portrait = 2352, seen = 7, loot = { 3230, 42.9, 6340, 28.6, 273646, 28.6, 251380, 0 } },
+			{ kind = "boss", name = "Wolf Master Nandos", encounter = 2754, creatures = { 3927 }, portrait = 11179, seen = 7, loot = { 6314, 85.7, 273647, 14.3, 3748, 0 } },
+			{ kind = "boss", name = "Archmage Arugal", encounter = 2755, creatures = { 4275 }, portrait = 2353, seen = 8, loot = { 6324, 50, 6220, 12.5, 6392, 12.5, 5442, 87.5 } },
+			{ kind = "rare", name = "Deathsworn Captain", creatures = { 3872 }, portrait = 3224, seen = 2, loot = { 6641, 50, 6642, 50 } },
 			{ kind = "boss", name = "Arugal's Voidwalker", creatures = { 4627 }, portrait = 1131, seen = 3, loot = { 5943, 33.3 } },
-			{ kind = "trash", name = "Trash", loot = { 252775, 20, 932, 20, 1318, 0, 1482, 0, 1483, 0, 1484, 0, 1489, 0, 1935, 0, 1974, 0, 2205, 0, 2292, 0, 2807, 0, 3194, 0 } },
-			{ kind = "shared", name = "Shared", loot = { 253912, 33.3, 251343, 16.7, 251344, 16.7, 251345, 16.7, 251349, 14.3 } },
+			{ kind = "trash", name = "Trash", loot = { 252775, 16.67, 932, 16.67, 1318, 0, 1482, 0, 1483, 0, 1484, 0, 1489, 0, 1935, 0, 1974, 0, 2205, 0, 2292, 0, 2807, 0, 3194, 0 } },
+			{ kind = "shared", name = "Shared", loot = { 252795, 50, 253912, 28.6, 251343, 14.3, 251344, 14.3, 251345, 14.3, 253940, 14.3, 251349, 12.5 } },
 		},
 	},
 	{ -- Blackfathom Deeps
@@ -557,7 +557,7 @@ lib.instances = {
 	{ -- Onyxia's Lair
 		map = 249, name = "Onyxia's Lair", kind = "raid", lfg = { 838 }, minLevel = 60, maxLevel = 60, sizes = { 40 },
 		bosses = {
-			{ kind = "boss", name = "Onyxia", encounter = 1084, creatures = { 10184 }, portrait = 8570, seen = 6, loot = { 279031, 100, 279032, 100, 279033, 100, 278552, 50, 17064, 33.3, 17067, 33.3, 278548, 33.3, 278549, 33.3, 278553, 16.7, 17068, 0, 17075, 0, 17078, 0, 18205, 0, 18813, 0, 228162, 0, 228165, 0, 228166, 0, 278550, 0, 278551, 0, 279047, 0, 18422, 83.3, 18423, 0, 18705, 0, 17413, 83.3, 13013, 66.7, 10252, 66.7, 17966, 66.7, 17963, 50 } },
+			{ kind = "boss", name = "Onyxia", encounter = 1084, creatures = { 10184 }, portrait = 8570, seen = 8, loot = { 279031, 100, 279032, 100, 279033, 100, 278552, 62.5, 278548, 50, 17064, 25, 17067, 25, 278549, 25, 278553, 12.5, 17068, 0, 17075, 0, 17078, 0, 18205, 0, 18813, 0, 228162, 0, 228165, 0, 228166, 0, 278550, 0, 278551, 0, 279047, 0, 18422, 87.5, 18423, 0, 18705, 0, 17413, 62.5, 13013, 50, 13008, 37.5, 17966, 75, 10252, 50, 17963, 37.5 } },
 		},
 	},
 	{ -- The Barrow Deeps

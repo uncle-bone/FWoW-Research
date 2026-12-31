@@ -40,6 +40,8 @@ local CHANGED = {
     -- "off" reads unticked.
     ["WaylaidCrates.costs"] = false,
     ["WaylaidCrates.list"] = false,
+    -- Portrait Dragons' None is the player frame's checkbox (layout 57), with the dragon still to pick.
+    ["PlayerPortrait.chain"] = "elite",
     -- Buff Timers' Sort Buffs dropdown became a checkbox part (layout 55), with the side under it.
     ["BuffTimers.sort"] = true,
 }
@@ -77,7 +79,8 @@ local function read(db, name, id)
     local module = ns.modules[name]
     local saved = Store.profile
     Store.profile = id
-    local view = Store.Load(db, {}, name, module.defaults, module.perCharacter, nil, module.perProfile)
+    local view = Store.Load(db, {}, name, module.defaults, module.perCharacter, nil, module.perProfile,
+        module.follows)
     local values = {}
     for key, default in pairs(module.defaults) do
         if type(default) ~= "table" then

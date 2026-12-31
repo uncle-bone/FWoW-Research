@@ -38,6 +38,11 @@ export function Swing({ recap, onLock, onShot }: Props) {
         !e.target.closest(".golf")
       )
         return;
+      if (
+        e.target instanceof Element &&
+        e.target.closest('.sound-toggle, [aria-haspopup="dialog"]')
+      )
+        return;
       if (e.code === "Space" && !(e.target instanceof HTMLSelectElement)) {
         e.preventDefault();
         if (!e.repeat) button.current?.click();
@@ -63,7 +68,7 @@ export function Swing({ recap, onLock, onShot }: Props) {
       <p aria-live="polite">
         {busy ? (
           <>
-            Tap or press Space to hit ·{" "}
+            Tap<span className="key-hint"> or press Space</span> to hit ·{" "}
             <button className="cancel-swing" onClick={cancel}>
               Cancel
             </button>

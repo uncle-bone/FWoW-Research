@@ -3883,7 +3883,6 @@ data/chronicle/frontend/chronicle/src/pages/ClassDetails/useSpecInferenceTrigger
 data/chronicle/frontend/chronicle/src/pages/ClassDetails/useSpecInferenceTriggers.ts
 data/chronicle/frontend/chronicle/src/pages/CommunityWorkshop/CommunityWorkshop.test.tsx
 data/chronicle/frontend/chronicle/src/pages/CommunityWorkshop/CommunityWorkshop.tsx
-data/chronicle/frontend/chronicle/src/pages/CommunityWorkshop/CommunityWorkshopRoute.tsx
 data/chronicle/frontend/chronicle/src/pages/Contact.tsx
 data/chronicle/frontend/chronicle/src/pages/Debug/ProtoDecode.tsx
 data/chronicle/frontend/chronicle/src/pages/Disclaimer.tsx
@@ -3959,6 +3958,7 @@ data/chronicle/frontend/chronicle/src/pages/Gear/weights/StatWeightsPage.tsx
 data/chronicle/frontend/chronicle/src/pages/Gear/weights/WeightSetForm.tsx
 data/chronicle/frontend/chronicle/src/pages/Gear/weights/presets.test.ts
 data/chronicle/frontend/chronicle/src/pages/Gear/weights/presets.ts
+data/chronicle/frontend/chronicle/src/pages/Golf/AbortRound.tsx
 data/chronicle/frontend/chronicle/src/pages/Golf/CarryDial.tsx
 data/chronicle/frontend/chronicle/src/pages/Golf/CourseCard.tsx
 data/chronicle/frontend/chronicle/src/pages/Golf/CourseMap.tsx
@@ -3966,10 +3966,13 @@ data/chronicle/frontend/chronicle/src/pages/Golf/Editor.tsx
 data/chronicle/frontend/chronicle/src/pages/Golf/Golf.tsx
 data/chronicle/frontend/chronicle/src/pages/Golf/GolfExperiment.tsx
 data/chronicle/frontend/chronicle/src/pages/Golf/PlayerGolf.tsx
+data/chronicle/frontend/chronicle/src/pages/Golf/ReplayShare.tsx
+data/chronicle/frontend/chronicle/src/pages/Golf/ReplayView.tsx
 data/chronicle/frontend/chronicle/src/pages/Golf/Swing.tsx
 data/chronicle/frontend/chronicle/src/pages/Golf/course.go
 data/chronicle/frontend/chronicle/src/pages/Golf/course.test.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/course.ts
+data/chronicle/frontend/chronicle/src/pages/Golf/courseMapData.test.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/courseMapData.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/game.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/golf.css
@@ -3977,13 +3980,17 @@ data/chronicle/frontend/chronicle/src/pages/Golf/layout.test.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/layout.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/markers.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/molten-core-course.json
+data/chronicle/frontend/chronicle/src/pages/Golf/overheadMap.test.ts
+data/chronicle/frontend/chronicle/src/pages/Golf/overheadMap.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/player.css
 data/chronicle/frontend/chronicle/src/pages/Golf/ragefire-chasm-course.json
 data/chronicle/frontend/chronicle/src/pages/Golf/rangefinder.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/rounds.test.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/rounds.ts
+data/chronicle/frontend/chronicle/src/pages/Golf/sound.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/swing.test.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/swing.ts
+data/chronicle/frontend/chronicle/src/pages/Golf/terrain.test.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/terrain.ts
 data/chronicle/frontend/chronicle/src/pages/Golf/venue.ts
 data/chronicle/frontend/chronicle/src/pages/Guides/package/archive.ts
@@ -6698,6 +6705,7 @@ data/chronicle/services/og/app/api/og/themes/census.tsx
 data/chronicle/services/og/app/api/og/themes/character.tsx
 data/chronicle/services/og/app/api/og/themes/cjk-fonts.ts
 data/chronicle/services/og/app/api/og/themes/clear.tsx
+data/chronicle/services/og/app/api/og/themes/golf.tsx
 data/chronicle/services/og/app/api/og/themes/guild.tsx
 data/chronicle/services/og/app/api/og/themes/index.ts
 data/chronicle/services/og/app/api/og/themes/kit.tsx
@@ -11322,6 +11330,7 @@ data/everloot/web/src/components/header-menu.test.tsx
 data/everloot/web/src/components/header-phone-menu.test.tsx
 data/everloot/web/src/components/header-search-surface.test.tsx
 data/everloot/web/src/components/header.test.tsx
+data/everloot/web/src/components/home-search.test.tsx
 data/everloot/web/src/components/home/Avatar.tsx
 data/everloot/web/src/components/home/CharacterSwitch.tsx
 data/everloot/web/src/components/home/Greeting.tsx
@@ -12261,6 +12270,7 @@ data/everloot/web/src/lib/upload-store.ts
 data/everloot/web/src/lib/usage-metrics.test.ts
 data/everloot/web/src/lib/usage-metrics.ts
 data/everloot/web/src/lib/use-measured-width.ts
+data/everloot/web/src/lib/use-wide.ts
 data/everloot/web/src/lib/utility-jsonld.test.tsx
 data/everloot/web/src/lib/webp.test.ts
 data/everloot/web/src/lib/webp.ts
@@ -12518,6 +12528,7 @@ data/forever-db/combed/dbc-u84d7aaace3bexjsexlj-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u8c967cb1ffe0xttttg2-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u93a104862ccex47ab79-e20814.DBCollectorData.json
 data/forever-db/combed/dbc-u93a104862ccex47ab79-e20816.DBCollectorData.json
+data/forever-db/combed/dbc-u93a104862ccex47ab79-e20818.DBCollectorData.json
 data/forever-db/combed/dbc-u93a104862ccexlvurli-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u93a104862ccexp1rn1v-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u9d49447a6009x6dbsmk-e1.DBCollectorData.json
@@ -12604,6 +12615,7 @@ data/forever-db/incoming/dbc-u84d7aaace3bexjsexlj-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u8c967cb1ffe0xttttg2-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u93a104862ccex47ab79-e20814.DBCollectorData.json
 data/forever-db/incoming/dbc-u93a104862ccex47ab79-e20816.DBCollectorData.json
+data/forever-db/incoming/dbc-u93a104862ccex47ab79-e20818.DBCollectorData.json
 data/forever-db/incoming/dbc-u93a104862ccexlvurli-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u93a104862ccexp1rn1v-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u9d49447a6009x6dbsmk-e1.DBCollectorData.json
@@ -13442,10 +13454,15 @@ data/forever-plus-plus/ForeverPlusPlus/Modules/Units/RareAlert/RareRules.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Units/TargetMarkers/FocusMark.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Units/TargetMarkers/Ring.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Units/TargetMarkers/TargetMarkers.lua
+data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/AggroGlow.lua
+data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/AuraSize.lua
+data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/BarText.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/ClassColors.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/ClickCastExceptions.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/DruidManaBar.lua
-data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/PartyFrameText.lua
+data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/LevelSize.lua
+data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/LowHealthGlow.lua
+data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/MouseoverHighlight.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/PortraitDragons.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/TallHealthBar.lua
 data/forever-plus-plus/ForeverPlusPlus/Modules/Units/UnitFrames/TallTargetBar.lua
@@ -13498,6 +13515,7 @@ data/forever-plus-plus/tests/locales/zhTW.txt
 data/forever-plus-plus/tests/run.lua
 data/forever-plus-plus/tests/snapshot.lua
 data/forever-plus-plus/tests/spec/addons.lua
+data/forever-plus-plus/tests/spec/aggroglow.lua
 data/forever-plus-plus/tests/spec/ammo.lua
 data/forever-plus-plus/tests/spec/api.lua
 data/forever-plus-plus/tests/spec/arrival.lua
@@ -13510,6 +13528,7 @@ data/forever-plus-plus/tests/spec/bagclicks.lua
 data/forever-plus-plus/tests/spec/bagmoney.lua
 data/forever-plus-plus/tests/spec/bags.lua
 data/forever-plus-plus/tests/spec/barfader.lua
+data/forever-plus-plus/tests/spec/bartext.lua
 data/forever-plus-plus/tests/spec/bindings.lua
 data/forever-plus-plus/tests/spec/characters.lua
 data/forever-plus-plus/tests/spec/chat.lua
@@ -13525,6 +13544,7 @@ data/forever-plus-plus/tests/spec/core_language.lua
 data/forever-plus-plus/tests/spec/core_loading.lua
 data/forever-plus-plus/tests/spec/core_modules.lua
 data/forever-plus-plus/tests/spec/core_parts.lua
+data/forever-plus-plus/tests/spec/core_perframe.lua
 data/forever-plus-plus/tests/spec/core_pluginkit.lua
 data/forever-plus-plus/tests/spec/core_plugins.lua
 data/forever-plus-plus/tests/spec/core_presets.lua
@@ -13585,7 +13605,9 @@ data/forever-plus-plus/tests/spec/minimappins.lua
 data/forever-plus-plus/tests/spec/modules.lua
 data/forever-plus-plus/tests/spec/money.lua
 data/forever-plus-plus/tests/spec/mountgear.lua
+data/forever-plus-plus/tests/spec/mouseoverhighlight.lua
 data/forever-plus-plus/tests/spec/mutecreaturesounds.lua
+data/forever-plus-plus/tests/spec/namestrip.lua
 data/forever-plus-plus/tests/spec/navigation.lua
 data/forever-plus-plus/tests/spec/observeddamage.lua
 data/forever-plus-plus/tests/spec/optin.lua
@@ -59594,6 +59616,12 @@ data/wowsims-forever/docs/evidence/EV-0348-left-tusk-of-umbrinoth-proc-rate.md
 data/wowsims-forever/docs/evidence/EV-0349-demonheart-raiment-multiplies-with-improved-life-tap.md
 data/wowsims-forever/docs/evidence/EV-0350-shadow-resistance-aura-stacks-with-shadow-protection.md
 data/wowsims-forever/docs/evidence/EV-0351-mind-carver-rate-and-raid-bosses-refuse-cast-slows.md
+data/wowsims-forever/docs/evidence/EV-0352-resistance-left-after-piercing-resists-along-a-line.md
+data/wowsims-forever/docs/evidence/EV-0353-infernos-infernal.md
+data/wowsims-forever/docs/evidence/EV-0354-bane-of-havoc-copies-no-self-damage.md
+data/wowsims-forever/docs/evidence/EV-0355-what-is-made-of-a-hit-loses-the-health-a-level-adds.md
+data/wowsims-forever/docs/evidence/EV-0356-imbue-striking-chance-icd-and-rolls.md
+data/wowsims-forever/docs/evidence/EV-0357-hunter-base-attributes-at-60.md
 data/wowsims-forever/docs/evidence/README.md
 data/wowsims-forever/docs/i18n_guide.md
 data/wowsims-forever/docs/installation.md
@@ -59861,6 +59889,7 @@ data/wowsims-forever/sim/core/base_stats.go
 data/wowsims-forever/sim/core/base_stats_auto_gen.go
 data/wowsims-forever/sim/core/buff_hooks.go
 data/wowsims-forever/sim/core/buffs/amounts.go
+data/wowsims-forever/sim/core/buffs/arcanite_dragonling.go
 data/wowsims-forever/sim/core/buffs/battle_shout.go
 data/wowsims-forever/sim/core/buffs/buffs.go
 data/wowsims-forever/sim/core/buffs/buffs_auto_gen.go
@@ -61232,6 +61261,7 @@ data/wowsims-forever/sim/warlock/drain_soul.go
 data/wowsims-forever/sim/warlock/hellfire.go
 data/wowsims-forever/sim/warlock/immolate.go
 data/wowsims-forever/sim/warlock/incinerate.go
+data/wowsims-forever/sim/warlock/inferno.go
 data/wowsims-forever/sim/warlock/item_sets.go
 data/wowsims-forever/sim/warlock/items.go
 data/wowsims-forever/sim/warlock/lifetap.go
@@ -61722,6 +61752,7 @@ data/wowsims-forever/ui/app/SimTabsSection.test.tsx
 data/wowsims-forever/ui/app/SimTabsSection.tsx
 data/wowsims-forever/ui/app/UpgradesRunSlot.tsx
 data/wowsims-forever/ui/app/apply_build_files.test.ts
+data/wowsims-forever/ui/app/browser_env.test.ts
 data/wowsims-forever/ui/app/browser_env.ts
 data/wowsims-forever/ui/app/crash_report.test.ts
 data/wowsims-forever/ui/app/crash_report.ts
@@ -63203,6 +63234,7 @@ data/wowsims-forever/ui/i18n/config.ts
 data/wowsims-forever/ui/i18n/entity_mapping.test.ts
 data/wowsims-forever/ui/i18n/entity_mapping.ts
 data/wowsims-forever/ui/i18n/locale_keys.test.ts
+data/wowsims-forever/ui/i18n/locale_service.test.ts
 data/wowsims-forever/ui/i18n/locale_service.ts
 data/wowsims-forever/ui/i18n/localization.ts
 data/wowsims-forever/ui/index.html
@@ -63484,7 +63516,7 @@ data/wowsims-forever/ui/specs/druid/feralbear/presets.ts
 data/wowsims-forever/ui/specs/druid/feralbear/spec.ts
 data/wowsims-forever/ui/specs/druid/feralcat/apls/adaptive.apl.siml
 data/wowsims-forever/ui/specs/druid/feralcat/gear_sets/cat.gear.siml
-data/wowsims-forever/ui/specs/druid/feralcat/gear_sets/hybrid.gear.siml
+data/wowsims-forever/ui/specs/druid/feralcat/gear_sets/phase_1.gear.siml
 data/wowsims-forever/ui/specs/druid/feralcat/inputs.ts
 data/wowsims-forever/ui/specs/druid/feralcat/presets.ts
 data/wowsims-forever/ui/specs/druid/feralcat/spec.ts
@@ -63672,6 +63704,7 @@ data/wowsims-forever/ui/testing/apl/builders.ts
 data/wowsims-forever/ui/testing/apl/dom.ts
 data/wowsims-forever/ui/testing/apl/player.ts
 data/wowsims-forever/ui/testing/apl/rotation_json.ts
+data/wowsims-forever/ui/testing/blocked_storage.ts
 data/wowsims-forever/ui/testing/build_info.ts
 data/wowsims-forever/ui/testing/chart-js-mock.ts
 data/wowsims-forever/ui/testing/gear.ts

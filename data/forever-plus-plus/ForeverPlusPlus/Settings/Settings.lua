@@ -296,10 +296,13 @@ local function setEnabled(name, on)
 end
 S.setEnabled = setEnabled
 
--- Ticking a part's checkbox starts just that part (ns.PartControl).
+-- Ticking a part's checkbox starts just that part (ns.PartControl), and its checkbox for one frame
+-- just that part on that frame.
 function S.optionSwitch(module, option)
     if option.toggle then
         return ns.PartControl(module, option.key)
+    elseif option.frameOf then
+        return ns.PartControl(module, option.frameOf, option.frame)
     end
 end
 
@@ -601,8 +604,13 @@ end
 local function addResetButton(view, row, module, option, pair, on, all)
     local keys = all or { option, pair }
     local button, icon = Kit.NewResetButton(row, RESET_SIZE, function()
-        for _, each in ipairs(keys) do
-            ns.ResetOption(module.name, each.key) -- forgets the choice, not just the value
+        -- Those a reset ticks before the rest: a part with no frame left on turns off.
+        for _, ticks in ipairs({ true, false }) do
+            for _, each in ipairs(keys) do
+                if (ns.BaseValue(module, each.key) == true) == ticks then
+                    ns.ResetOption(module.name, each.key) -- forgets the choice, not just the value
+                end
+            end
         end
         ns.RefreshSetting(module.name)
     end)
@@ -629,6 +637,10 @@ local function addResetButton(view, row, module, option, pair, on, all)
                 lines[i] = format("%s: %s", each.name, defaultText(module, each))
             end
             text = "\n" .. concat(lines, "\n")
+        end
+        if option.follows then
+            showTooltip(self, L.SETTINGS_FRAME_FOLLOW, format(L.SETTINGS_FRAME_FOLLOW_TO, text))
+            return
         end
         showTooltip(self, option.cvar and L.SETTINGS_RESET_GAME or L.SETTINGS_RESET,
             format(L.SETTINGS_RESET_TO, text))
@@ -1047,6 +1059,110 @@ local function addGrayRow(view, text, shown, button, fn, tooltip, link, indent)
     return row
 end
 
+-- The tabs over the rows of a module with frames (Model.Frames): All Frames, then each frame, on as
+-- many lines as they need (the panel's page is narrow), and under them a gray line on what the open
+-- one's settings do. `onPick(frame)` is given the frame's key, nil for All Frames, and
+-- `row.paint(frame)` shows which is open.
+local FRAME_TAB = 22
+function S.newFrameTabs(parent, width, frames, onPick)
+    local row = CreateFrame("Frame", nil, parent)
+    local tabs, left, top = {}, 0, 0
+    local function add(frame, label)
+        local tab = Kit.NewTab(row, label, "GameFontHighlight", 18, FRAME_TAB, 2)
+        if left > 0 and left + tab.wide > width then
+            left, top = 0, top + FRAME_TAB + 2
+        end
+        tab:SetPoint("TOPLEFT", left, -top)
+        left = left + tab.wide + 2
+        tab:SetScript("OnClick", function()
+            if PlaySound and SOUNDKIT then
+                PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
+            end
+            onPick(frame)
+        end)
+        tabs[#tabs + 1] = { frame = frame, tab = tab }
+    end
+    add(nil, L.SETTINGS_FRAMES_ALL)
+    for _, entry in ipairs(frames) do
+        add(entry[1], entry[2])
+    end
+    local line = row:CreateTexture(nil, "ARTWORK")
+    line:SetColorTexture(1, 1, 1, 0.1)
+    line:SetHeight(1)
+    line:SetPoint("TOPLEFT", 0, -(top + FRAME_TAB))
+    line:SetPoint("TOPRIGHT", 0, -(top + FRAME_TAB))
+    local text = row:CreateFontString(nil, "OVERLAY", "GameFontDisable")
+    text:SetPoint("TOPLEFT", 4, -(top + FRAME_TAB + 7))
+    text:SetWidth(width - 8)
+    text:SetJustifyH("LEFT")
+    function row.paint(open)
+        for _, each in ipairs(tabs) do
+            each.tab.SetOpen(each.frame == open)
+        end
+        text:SetText(open and L.SETTINGS_FRAMES_ONE_HINT or L.SETTINGS_FRAMES_ALL_HINT)
+        row:SetSize(width, top + FRAME_TAB + 7 + text:GetStringHeight())
+    end
+    return row
+end
+
+-- Which of its frames a part is on for (a `frames` row of Model.Rows): a dropdown with a checkbox
+-- for each, whose own text names the ticked ones (Blizzard's DropdownSelectionTextMixin). Unticking
+-- the last turns the part off (ns.SetPartFrame).
+function S.addFramesRow(view, module, part, indent)
+    local function on()
+        return module.db.enabled and not module.locked and ns.PartOn(module, part.key) and true or false
+    end
+    local options, list = {}, part.part.frameList
+    for i, entry in ipairs(list) do
+        options[i] = Model.Option(module, part.part.frameKeys[entry[1]])
+    end
+    local row = addRow(view, L.SETTINGS_FRAMES, indent, on)
+    local left = controlLeft(view)
+    local _, hover = Kit.AddHoverWash(row, indent)
+    hover(addResetButton(view, row, module, options[1], nil, on, options))
+    local dropdown = Kit.NewMenuDropdown(row, controlWidth(rowWidth(view) - left - RESET_SIZE), function(_, root)
+        for _, option in ipairs(options) do
+            root:CreateCheckbox(option.name, function()
+                return module.db[option.key] and true or false
+            end, function()
+                setOption(module, option, not module.db[option.key])
+            end)
+        end
+    end)
+    if not dropdown then
+        return row
+    end
+    hover(dropdown)
+    dropdown:SetPoint("LEFT", left + 6, 0)
+    view.updates[#view.updates + 1] = function()
+        dropdown:GenerateMenu()
+        dropdown:SetEnabled(on())
+    end
+    addTooltip(row, L.SETTINGS_FRAMES, L.SETTINGS_FRAMES_DESC, dropdown)
+    return row
+end
+
+-- Under an option for all frames, the frames that have their own value for it (an `own` row of
+-- Model.Rows), since changing the option does nothing on those. Only there while any has.
+function S.addOwnRow(view, module, option, pair, indent)
+    local names = {}
+    local row = CreateFrame("Frame", nil, view)
+    row:SetSize(rowWidth(view), 18)
+    row:EnableMouse(true)
+    local text = row:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    text:SetPoint("TOPLEFT", 4 + indent + INDENT, -1)
+    text:SetWidth(rowWidth(view) - 8 - indent - INDENT)
+    text:SetJustifyH("LEFT")
+    addEntry(view, row, function() return #names > 0 end, 0)
+    view.updates[#view.updates + 1] = function()
+        names = Model.OwnFrames(module, option, pair)
+        text:SetText(format(L.SETTINGS_FRAMES_OWN, concat(names, ", ")))
+        row:SetHeight(max(18, text:GetStringHeight() + 6))
+    end
+    addTooltip(row, option.name, L.SETTINGS_FRAMES_OWN_DESC)
+    return row
+end
+
 -- Scrolls a view to the row of option or part `key` and lights it up for a moment. The view says
 -- what it scrolls in (`view.scroll`, `view.scrollContent`).
 local FLASH = 1.5 -- seconds
@@ -1076,6 +1192,23 @@ local function addLine(view, font, text, gap, indent)
     return row
 end
 S.addOptionRow, S.addButtonRow, S.addLine, S.addGrayRow = addOptionRow, addButtonRow, addLine, addGrayRow
+
+---A row of gray text, wrapped to the rows' width and as tall as it comes to: what a part does,
+---where nothing else under its band would say it.
+---@param view table
+---@param text string
+---@param indent number
+function S.addText(view, text, indent)
+    local row = CreateFrame("Frame", nil, view)
+    local width = rowWidth(view)
+    local line = row:CreateFontString(nil, "OVERLAY", "GameFontDisable")
+    line:SetPoint("TOPLEFT", 4 + indent, -4)
+    line:SetWidth(width - 8 - indent)
+    line:SetJustifyH("LEFT")
+    line:SetText(text)
+    row:SetSize(width, max(ROW_HEIGHT, line:GetStringHeight() + 8))
+    addEntry(view, row, nil, 0)
+end
 
 -- The control column of the Debug page's rows, from their right edge, as the Settings page's
 -- module pages have theirs (Page.lua's FORMS: the panel's).

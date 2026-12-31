@@ -28,7 +28,8 @@ local function read(db, name, id)
     local module = ns.modules[name]
     local saved = Store.profile
     Store.profile = id
-    local view = Store.Load(db, {}, name, module.defaults, module.perCharacter, nil, module.perProfile)
+    local view = Store.Load(db, {}, name, module.defaults, module.perCharacter, nil, module.perProfile,
+        module.follows)
     local values = {}
     for key, default in pairs(module.defaults) do
         if type(default) ~= "table" then
@@ -1074,12 +1075,21 @@ end
 
 -- Layout 39: Unit Frames -----------------------------------------------------------------------------
 -- Class Colors and Druid Mana Bar (on by default), and Portrait Dragons and Party Frame Text (off)
--- become Unit Frames' parts. Class Colors' frame checkboxes take a `color` prefix, since Click Cast
--- Exceptions, new beside them, names the same frames.
+-- become Unit Frames' parts. Layout 57 then makes one frame's checkbox or size that frame's own, and
+-- Party Frame Text Bar Text on the party frames.
 do
     local function parts(r)
-        return { r.enabled, r.classColors, r.druidManaBar, r.portraitDragons, r.partyFrameText,
-            r.clickCastExceptions }
+        return { r.enabled, r.classColors, r.druidManaBar, r.portraitDragons, r.barText, r.clickCastExceptions }
+    end
+    -- Which frames a part is on for, in the order of the module's own.
+    local function frames(r, part)
+        local on = {}
+        for _, frame in ipairs(ns.modules.UnitFrames.frames) do
+            if r[part] and r[ns.FrameKey(part, frame[1])] then
+                on[#on + 1] = frame[1]
+            end
+        end
+        return table.concat(on, " ")
     end
     local db = file({ ClassColors = { enabled = true, player = false, party = false, nameColor = "class" },
         DruidManaBar = { enabled = false, everyForm = true },
@@ -1087,10 +1097,15 @@ do
         PartyFrames = { enabled = true, textSize = 120 } })
     local r = read(db, "UnitFrames")
     same(parts(r), { true, true, false, true, true, false }, "unit frames: each part as its module was")
-    same({ r.colorPlayer, r.colorParty, r.colorTarget, r.nameColor, r.everyForm, r.chain, r.levelSize, r.textSize },
-        { false, false, true, "class", true, "rare", 60, 120 }, "unit frames: every setting, the frames renamed")
-    same({ r.clickPlayer, r.clickParty }, { true, false },
-        "unit frames: Class Colors' frames don't reach Click Cast Exceptions'")
+    same({ r.nameColor, r.everyForm, r.chain, r.levelSize, r.textSize, r.textSize_party },
+        { "class", true, "rare", 60, 100, 120 }, "unit frames: every setting")
+    eq(frames(r, "classColors"), "target focus tot", "unit frames: Class Colors on the frames it was on")
+    eq(frames(r, "portraitDragons"), "player", "unit frames: the dragon on the player's frame alone, as it was")
+    eq(frames(r, "barText"), "party", "unit frames: Party Frame Text is Bar Text on the party frames alone")
+    same({ r.healthTextColor_party, r.powerTextColor_party, r.textPadding_party, r.barTextOutline_party,
+        r.barTextSmooth_party }, { "default", "default", 0, ns.Fonts.KEEP, "off" },
+        "unit frames: with nothing of Bar Text's but the size")
+    eq(r.clickCastExceptions_party, false, "unit frames: Class Colors' frames don't reach Click Cast Exceptions'")
     gone(db, { "ClassColors", "DruidManaBar", "PlayerPortrait", "PartyFrames" }, "unit frames")
 
     db = file({ ClassColors = { enabled = false }, DruidManaBar = { enabled = false } })
@@ -1099,12 +1114,75 @@ do
     db = file({})
     eq(saved(db, "UnitFrames"), nil, "unit frames: nothing saved, nothing written")
     same(import({ PartyFrames = { enabled = true, textSize = 80 }, ClassColors = { focus = false } }).UnitFrames,
-        { partyFrameText = true, textSize = 80, colorFocus = false },
+        { barText = true, barText_player = false, barText_target = false, barText_focus = false, barText_pet = false,
+            textSize_party = 80, healthTextColor_party = "default", textPadding_party = 0,
+            barTextOutline_party = ns.Fonts.KEEP, barTextSmooth_party = "off", classColors_focus = false },
         "unit frames: an old export imports as it was")
+    r = read(file({ PartyFrames = { enabled = true } }), "UnitFrames")
+    eq(r.barText, false, "unit frames: Party Frame Text on at the game's own size did nothing, so nothing is on")
+    r = read(file({ PartyFrames = { textSize = 130 } }), "UnitFrames")
+    same({ r.barText, r.textSize, r.textSize_party }, { false, 100, 130 },
+        "unit frames: a size chosen while it was off is still the party's")
+    r = read(file({ ClassColors = { player = false, target = false, focus = false, party = false,
+        targetOfTarget = false } }), "UnitFrames")
+    eq(r.classColors, false, "unit frames: a part on for no frame is off")
+
+    -- The parts the test builds had before layout 57, each as it was on the frames it changed.
+    local function since(settings)
+        local db56 = { version = 56, settings = { UnitFrames = settings }, data = {} }
+        Store.Upgrade(db56, { version = 56 })
+        return read(db56, "UnitFrames"), db56.settings.UnitFrames
+    end
+    eq(frames(since({ tallHealthBar = true }), "tallHealthBar"), "player", "taller health bar: only the player's, as it was")
+    eq(frames(since({ tallHealthBar = true, tallPlayer = false, tallFocus = true }), "tallHealthBar"), "focus",
+        "taller health bar: the frames picked")
+    eq(since({ tallHealthBar = true, tallPlayer = false }).tallHealthBar, false, "taller health bar: none picked is off")
+    r = since({ tallPlayer = false })
+    same({ r.tallHealthBar, r.tallHealthBar_player, r.tallHealthBar_target }, { false, false, true },
+        "taller health bar: while it was off, only what was picked is kept")
+    r = since({ barText = true, healthTextColor = "gold", textSize = 120, partyFrameText = true })
+    eq(frames(r, "barText"), "player target focus party", "bar text: beside Party Frame Text, both as they were")
+    same({ r.healthTextColor, r.healthTextColor_party, r.textSize, r.textSize_party }, { "gold", "default", 100, 120 },
+        "bar text: each with its own look")
+    eq(frames(since({ barText = true }), "barText"), "player target focus", "bar text: the party and pet frames left alone")
+    eq(frames(since({ clickCastExceptions = true, clickParty = true, clickTarget = false }), "clickCastExceptions"),
+        "player party", "click cast exceptions: the frames picked")
+    local _, left = since({ colorPlayer = true, tallTarget = false, clickTot = true, targetChain = "rare",
+        targetLevelSize = 90, targetLevelPlayers = true, partyFrameText = false })
+    for _, key in ipairs({ "colorPlayer", "tallTarget", "clickTot", "targetChain", "targetLevelSize",
+        "targetLevelPlayers", "partyFrameText" }) do
+        eq(left[key], nil, "unit frames: nothing is left of " .. key)
+    end
+
+    -- Layout 56: Portrait Dragons' level sizes are a part of their own, on where they did something.
+    local function level(settings)
+        local u = read(file({ PlayerPortrait = settings }), "UnitFrames")
+        return { frames(u, "portraitDragons"), frames(u, "levelCircle"), u.levelSize_player, u.levelSize_target }
+    end
+    same(level({ enabled = true }), { "player", "player", 80, 80 }, "level size: on with the dragons, at the size it was")
+    same(level({ enabled = true, levelSize = 100 }), { "player", "", 80, 80 },
+        "level size: off where both were the game's own")
+    same(level({ enabled = true, levelSize = 100, targetLevelSize = 120 }), { "player", "target", 120, 120 },
+        "level size: on for the target's alone")
+    same(level({ enabled = true, levelSize = 60, targetLevelSize = 120 }), { "player", "player target", 60, 120 },
+        "level size: a size of the target's own")
+    same(level({ enabled = false, levelSize = 60 }), { "", "", 60, 60 }, "level size: off with the dragons")
+    same(level({ enabled = true, chain = "off", targetChain = "rare" }), { "target", "player", 80, 80 },
+        "portrait dragons: around a player you target alone")
+    r = read(file({ PlayerPortrait = { enabled = true, chain = "off", targetChain = "rare" } }), "UnitFrames")
+    eq(r.chain_target, "rare", "portrait dragons: with the dragon picked for them")
+    r = read(file({ PlayerPortrait = { enabled = true, targetChain = "rareelite", targetLevelPlayers = true } }),
+        "UnitFrames")
+    same({ frames(r, "portraitDragons"), r.chain, r.chain_target, r.levelPlayers, r.levelPlayers_target },
+        { "player target", "elite", "rareelite", false, true }, "portrait dragons: a dragon each")
 
     local to = Store.MovedModule("ClassColors")
-    eq(to.module .. "." .. to.options.targetOfTarget, "UnitFrames.colorTargetOfTarget",
+    eq(to.module .. "." .. to.options.targetOfTarget, "UnitFrames.classColors_tot",
         "unit frames: Class Colors' Target of Target answers its old name")
+    to = Store.MovedModule("PartyFrames")
+    eq(Store.MovedOn(to, true, { barText = true, barText_party = true }), true, "unit frames: Party Frames answers on")
+    eq(Store.MovedOn(to, true, { barText = true, barText_party = false }), false,
+        "unit frames: and off while Bar Text isn't on for the party frames")
 end
 
 -- Layout 40: Auction House ---------------------------------------------------------------------------

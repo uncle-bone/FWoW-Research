@@ -65,7 +65,7 @@ Unit frames, nameplates, tooltips, target markers, and rares. 5 modules.
 
 | Module | Parts | On by default | Options | Preview |
 | --- | --- | --- | --- | --- |
-| **Unit Frames** | Class Colors, Druid Mana Bar, Party Frame Text, Portrait Dragons, Taller Health Bar, Click Cast Exceptions | on, 2 of 6 | 31 | unitframes |
+| **Unit Frames** | Class Colors, Taller Health Bar, Bar Text, Smart Aggro Glow, Low Health Glow, Mouseover Highlight, Buff and Debuff Size, Level Size, Portrait Dragons, Druid Mana Bar, Click Cast Exceptions | on, 2 of 11 | 43, and a tab per frame | unitframes |
 | **Nameplates** | Player Nameplates, NPC Nameplates, Quest Nameplates, Nameplate Colors, Nameplate Combo Points, Nameplate Highlight, Dungeon Nameplates | on, 4 of 7 | 82 | nameplate |
 | **Tooltips** | Unit Tooltips, Health Bar, Quest Objectives, Icons and Quality Border, Position and Size, Hide Tooltips, Damage Estimates (new in 2.0.0) | on, 6 of 7 | 52 | unittooltip |
 | **Target Markers** | Marker Ring, Focus and Mark | off, 1 of 2 | 6 | frame |
@@ -227,6 +227,17 @@ each (layout 55 in `Lib/Store.lua`'s numbering), from 1.10.0 and from 2.0.0's te
   Resize, and Hide Tabs is Fade Tabs.
 - **Order:** the four modules that put icons on the world map are together at the top of the Map list.
 - Switch NPC Names' key is on NPC Nameplates' page, beside Switch Friendly NPC Nameplates'.
+
+On 2026-12-30 Unit Frames' settings were checked again, as Cameron asked: what works on any frame isn't a
+part's option just because that part needed it first. Portrait Dragons' level sizes are Level Size
+(layout 56), the target's and focus's name and the strip behind it are Class Colors' at any bar height,
+Text Padding is Bar Text's, and the parts for every frame come before the ones for some.
+
+The same day Cameron asked that each part can be set for all frames at once or for one frame. So Unit
+Frames' page has a tab for All Frames and one for each frame ([settings.md](settings.md#frames)), an
+option no longer names one frame (Target Level Size, Target Dragon, Class Colors' five frame checkboxes;
+layout 57), and Party Frame Text, which was Bar Text's size for one frame, is Bar Text on the party
+frames.
 
 Everything else is where it was. Every module on main has one home, and no home names a module that
 isn't there.

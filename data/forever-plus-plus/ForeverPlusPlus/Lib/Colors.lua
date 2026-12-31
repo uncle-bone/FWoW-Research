@@ -305,6 +305,28 @@ function Colors.Lift(r, g, b, target)
     return r * high, g * high, b * high
 end
 
+---The color at a place along a run of them, blended between the two beside it. The client does the
+---same for a value Lua can't read (`ns.ColorCurve`).
+---@param points table[] { place, { r, g, b } } each, from the lowest place to the highest
+---@param at number
+---@return number r
+---@return number g
+---@return number b
+function Colors.Along(points, at)
+    local low = points[1]
+    for _, high in ipairs(points) do
+        if at <= high[1] then
+            local span = high[1] - low[1]
+            local share = span > 0 and max((at - low[1]) / span, 0) or 0
+            local from, to = low[2], high[2]
+            return from[1] + (to[1] - from[1]) * share, from[2] + (to[2] - from[2]) * share,
+                from[3] + (to[3] - from[3]) * share
+        end
+        low = high
+    end
+    return low[2][1], low[2][2], low[2][3]
+end
+
 ---Like `Colors.Class`, but nil for anything that isn't a player.
 ---@param unit string
 ---@return table?

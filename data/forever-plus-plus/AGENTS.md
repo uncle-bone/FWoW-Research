@@ -91,6 +91,7 @@ What `Core.lua` gives every file through `ns`:
 
 - **Events:** `ns.On`, `ns.Off`, `ns.OnUnit` (a UNIT_* event of one or two units), `ns.HasEvent` (before an event a patch may add or drop).
 - **Modules:** `ns.NewModule`, `ns.SetEnabled`, `ns.OnModuleChanged`. A module made of parts uses `module:NewPart`; `ns.PartOn` says whether one is on, and `ns.OptionOn` whether an option does anything as things are set (what Settings greys out by). A part declares its notices, buttons, presets, kept data, and availability on itself, as a module does ([docs/settings.md](docs/settings.md#parts)). `ns.Switches` and `ns.Switch(id)` give every module and checkbox part as one kind of thing to list and turn on and off.
+- **Frames:** a module that changes several of Blizzard's frames the same way lists them in `module.frames`, and each part's toggle says which it covers (`frames`). Core makes a checkbox and a copy of every option for each frame, which follows the option for all frames until the player sets it. A part reads `part:For(frame)` and `part:Covers(frame)`, never `module.db` for something a frame can have of its own; `ns.SetPartFrame` ticks a frame ([docs/settings.md](docs/settings.md#frames)).
 - **While a module is on:** `module:On`, `module:OnUnit`, `module:OnWhile(when, events)`, `module:Hook`, `module:HookScript`, `module:TooltipPostCall`, `module:TooltipLinePreCall`. These stop or do nothing while the module is off, and skip a target this client doesn't have.
 - **Timers:** `ns.Frames.Timer(module)` and `ns.Frames.Coalesce(fn, delay, module)` are cancelled when their module turns off.
 - **Settings:** `module.db`, `ns.Options` (a list of options with groups opened out), `ns.SetOption`, `ns.ResetOption`, `ns.BaseValue`, `ns.Migrate`, `ns.MigrateCharacter`, `ns.MoveSettings`, `ns.ChangeProfile`.
@@ -134,7 +135,7 @@ Rules the Lib files carry, for code anywhere:
 
 | File | `ns` | For |
 | --- | --- | --- |
-| `Secret.lua` | `IsReadable`, `IsText`, `IsNumber`, `IsTrue`, `IsTrueOrSecret`, `AurasReadable`, `AuraMaybeSecret`, `EachAura`, `HealthStepCurve`, `EmptyStepCurve` | Guards for values that may be secret, and curves that turn secret health or power into a widget value. |
+| `Secret.lua` | `IsReadable`, `IsText`, `IsNumber`, `IsTrue`, `IsTrueOrSecret`, `AurasReadable`, `AuraMaybeSecret`, `EachAura`, `HealthStepCurve`, `LowStepCurve`, `EmptyStepCurve` | Guards for values that may be secret, and curves that turn secret health or power into a widget value. |
 | `Colors.lua` | `Colors` | Shared colors (class, difficulty, reaction, quality, stats), and the color option every color dropdown is. |
 | `Text.lua` | `Text` | Numbers, durations, yards, versions, lowercase, and the client's format strings as patterns. |
 | `Money.lua` | `Money`, `MoneyShort` | Copper as coin text. |
@@ -165,7 +166,7 @@ Rules the Lib files carry, for code anywhere:
 | `IconStyle.lua` | `IconStyle` | How a module's own icon button is drawn, with the Icon Style and Glow dropdowns. |
 | `Previews.lua` | `Previews` | A module's preview on its Settings page: stages of Blizzard look-alikes our code draws on. |
 | `PreviewBars.lua` | | The `bag`, `actionbar`, and `buffs` stages. |
-| `PreviewUnits.lua` | | The `nameplate` and `unitframes` stages. |
+| `PreviewUnits.lua` | | The `nameplate` and `unitframes` stages, and a sample raid-style group. |
 | `PreviewChat.lua` | | The `chat` stage. |
 | `PreviewStatus.lua` | | The `statusbar` stage. |
 | `PreviewTracker.lua` | | The `questtracker` stage. |
@@ -462,6 +463,7 @@ The goal is to add to Blizzard frames without tainting or breaking them.
 | `module.actions` | Buttons after the options. One with a `section` sits at the top of that section. |
 | `module.preview = { stage, paint }` | A sample of what it changes, over its options (`ns.Previews`): `paint(stage, on)` draws on the stage's samples with the code that draws on the real frames. An item mark's is `walk:Preview()`. `situations` lists the stage's situations its page shows (all without it, none with `{}`). `tab` names it on a page with more than one preview, for what the sample is (Quest Levels' quest giver list), where its stage has no name of its own (`def.tab`: Quest Tracker); without either it's named for its module or part. A live stage (`unittooltip`, `itemtooltip`) needs no `paint`; `start = { item = ns.Previews.ITEM.lockbox }` is the item its page starts on, and a part's the item the page's sample goes to when the player picks or turns on the part (New in Forever's). A frame of our own (Currency Bar's box) is `{ stage = "frame", build = fn(parent), paint = fn(stage) }`: `build` makes a second one with the function that makes the real one, and `paint` draws `stage.sample`. A tall one of those sets `side = true`, to go beside the options in the window as the tall stages do (a frame stage goes beside only with it), and `side = false` keeps any preview over them. Only a big preview goes beside: a tall stage, `side = true`, or a stage at least 150 high. A part's goes beside its own band. `show = { mouseover = false }` is what a part's listed `situations` are set to when the player picks the part or turns it on (each on without it). |
 | `module:example()` | What a module that acts by itself says in chat, for a row on its page (a part's under its band): the line or lines its own `module:Print` would, from the same function that builds them, with made-up values, or nil when it would say nothing as the options are now. The page shows it in the style Chat Messages picks (`ns.ChatText`) and hides it while that is Off. |
+| `module.frames = { { key, name }, ... }` | The frames of Blizzard's its parts can change: a tab for all of them and one for each on its page (Unit Frames). |
 | `module:OnOptionChanged(key)` | Called when an option changes. |
 
 A profile based on a preset reads the preset's values for whatever the player hasn't set. So anything asking whether a setting is "at its default" compares with `ns.BaseValue(module, key)`, never `module.defaults[key]`.
@@ -482,6 +484,7 @@ An option is `{ key, name, description }` in `module.options`, with its default 
 | `added`, `changed` | The version it first shipped or last changed in; marks it NEW. Options of a new module aren't marked. |
 | `cvar = "name"` | A checkbox that is one of Blizzard's own settings: it reads and sets that CVar and saves nothing of ours. Say so in its description. |
 | `linked = { get, set }` | Its value is kept somewhere else that isn't a CVar (a setting in Blizzard's Edit Mode layout, another module's checkbox): it reads `get()` and writes `set(value)`, and saves nothing of ours. `set(nil)` is a reset. |
+| `frames = { target = true }` | On a part's toggle: the module's frames it covers, each with whether it's on there to start with. On an option: the only ones it does something on, or `false` for one that can't differ between frames. Never an option named for a frame ([docs/settings.md](docs/settings.md#frames)). |
 | `debug = true` | Moves it to the Debug page (a checkbox or dropdown only), under its `debugSection`. `section` is only ever a header on the module's own page. |
 | `look = "text"` or `"box"` | Options that set one look: a run of them is one row, Text Look or Box Look, that opens them. Set by `ns.Fonts.TextOptions` and `ns.Frames.BoxOptions`, never by hand. |
 | `swatches = true` | A color option: a dropdown whose choices are colors, each with its square, and Custom... after them for a color of the player's own, saved in the same key as `"#rrggbb"`. Made with `ns.Colors.Option(key, choices, extra)`, never set by hand, and read with `ns.Colors.Read(choices, value)`. Every dropdown that picks a color is one. |
@@ -498,6 +501,7 @@ An option is `{ key, name, description }` in `module.options`, with its default 
 - A notice with no `button` only says why the module does less. One with no `shown` is always there: put a module's warnings and limits (out of combat only, an estimate) in one, not in its description. The page keeps a module's limits in the tooltip of an info icon after its title, and a part's notices under that part's band, so only what needs a look or a click is a row at the top.
 - Give each thing one way in: a notice's tooltip says what doesn't work, not where else to turn it on, and a description doesn't repeat a notice.
 - A notice about one option of the module's own gives `option = key`: it sits under that option's row, shown while the option is on (or by its `shown`), never at the top.
+- A notice that isn't about a frame, in a module with `frames`, gives `frames = false` and shows on the All Frames tab only.
 - A notice about another module's option being off gives `goTo = { module, key }` in place of a `button`: a "Go to" button that opens that module at the option.
 - **Overlap:** another addon doing the same job as a module or part is an entry in `Data/Overlaps.lua`, never a notice of the module's own. Settings gives it one gray row (`L.OVERLAP_NOTICE`, `Model.OverlapNotices`) while ours and the other addon's feature are on: no popup, and no setting changed in either addon. An entry's `on` only reads the other addon's own setting.
 - **Words:** names, descriptions, choices, notices, and buttons follow the Text style rules in [docs/settings.md](docs/settings.md#text-style): imperative one- or two-sentence descriptions, the shared `L.POSITION_*` choices and notice strings, a notice as one sentence with a period.

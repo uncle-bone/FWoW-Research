@@ -1,5 +1,12 @@
+import { ReplayShare } from "./ReplayShare";
+import { AbortRound } from "./AbortRound";
 import { useEffect, useRef, useState } from "react";
 import {
+  Volume2,
+  VolumeX,
+  ArrowLeft,
+  Menu,
+  X,
   RotateCcw,
   Map,
   Pencil,
@@ -14,6 +21,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { game, type Score } from "./game";
+import { GolfSound } from "./sound";
 import { Swing } from "./Swing";
 import { CarryDial } from "./CarryDial";
 import { bag, carryChart } from "./rangefinder";
@@ -29,9 +37,13 @@ const initialCourse =
   molten && practiceMode ? parseLayout(courseFile) : defaults;
 
 export function Golf({
+  onSeek,
+  playerSound,
   session,
   leave,
 }: {
+  onSeek?: (hole: number, stroke?: number) => void;
+  playerSound?: GolfSound;
   session?: Session;
   leave?: () => void;
 }) {
@@ -42,6 +54,8 @@ export function Golf({
   const [save, setSave] = useState("");
   const [retry, setRetry] = useState(0);
   const [cursor, setCursor] = useState(0);
+  const [sharing, setSharing] = useState(false);
+  const [currentShot, setCurrentShot] = useState(0);
   const [diverged, setDiverged] = useState(false);
   const [storageError, setStorageError] = useState(false);
   const finished = initial.length === defaults.length;
@@ -81,6 +95,12 @@ export function Golf({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [art, setArt] = useState<CourseArt>();
+  const [sound] = useState(() => playerSound ?? new GolfSound());
+  useEffect(() => {
+    if (!playerSound) return () => sound.dispose();
+  }, [playerSound, sound]);
+  const [muted, setMuted] = useState(sound.muted);
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [raid, setRaid] = useState(false);
   const [map, setMap] = useState(false);
   const [
@@ -117,11 +137,13 @@ export function Golf({
       label.current!,
       angleLabel.current!,
       report,
+      sound,
     );
     api.current = instance;
     instance
       .load()
       .then((art) => {
+        if (api.current !== instance) return;
         if (initialCourse !== defaults) instance.startHole(0, initialCourse);
         if (ranked) {
           const i = Math.min(initial.length, defaults.length - 1);
@@ -139,16 +161,20 @@ export function Golf({
         setArt(art);
         setLoading(false);
       })
-      .catch((err) =>
+      .catch((err) => {
+        if (api.current !== instance) return;
         setError(
           err instanceof Error ? err.message : "Could not load " + venue + ".",
-        ),
-      );
-    return () => instance.dispose();
-  }, [ranked, initial, finished]);
+        );
+      });
+    return () => {
+      api.current = null;
+      instance.dispose();
+    };
+  }, [ranked, initial, finished, sound]);
   useEffect(() => {
-    api.current?.pause(editor || raid);
-  }, [editor, raid]);
+    api.current?.pause(editor || raid || sharing);
+  }, [editor, raid, sharing]);
   const adjusted =
     loft === clubs[club].loft
       ? bag
@@ -217,6 +243,18 @@ export function Golf({
     api.current?.toggleWalk();
   }
   const ready = !loading && phase === "ready";
+  const abortRound = ranked && leave && !(last && complete) && (
+    <AbortRound round={ranked.round} onAborted={leave}>
+      <button
+        className="restart retry"
+        disabled={locked || (!ready && !complete)}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <X size={16} aria-hidden="true" />
+        Abort round
+      </button>
+    </AbortRound>
+  );
   useEffect(() => {
     if (!ranked || !last || !complete || loading) return;
     let live = true;
@@ -243,13 +281,24 @@ export function Golf({
     };
   }, [ranked, last, complete, loading, retry]);
   useEffect(() => {
-    if (!watch || !ready || diverged) return;
+    if (!watch || loading) return;
+    const { log, hole, stroke } = watch;
+    api.current?.startHole(hole, defaults, log.holes[hole].slice(0, stroke));
+    setScores(progress(log).slice(0, hole));
+    setCurrentShot(stroke);
+    setCursor(stroke);
+    setDiverged(false);
+    setFeedback("");
+  }, [watch, loading]);
+  useEffect(() => {
+    if (!watch || !ready || diverged || sharing) return;
     const timer = setTimeout(() => {
       const shot = watch.log.holes[scores.length]?.[cursor];
       if (!shot) {
         setDiverged(true);
         return;
       }
+      setCurrentShot(cursor);
       setFeedback(shot.club + " · " + shot.power + "% · " + shot.loft + "°");
       const actual = api.current?.shoot(shot.power, shot);
       if (
@@ -261,7 +310,7 @@ export function Golf({
       setCursor((c) => c + 1);
     }, 850);
     return () => clearTimeout(timer);
-  }, [watch, ready, diverged, cursor, scores.length]);
+  }, [watch, ready, diverged, cursor, scores.length, sharing]);
 
   useEffect(() => {
     if (watch) return;
@@ -309,9 +358,21 @@ export function Golf({
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [editor, rules, raid, ready, locked, walking, watch]);
+  const soundToggle = (
+    <button
+      title={muted ? "Unmute sound" : "Mute sound"}
+      aria-label="Sound effects"
+      aria-pressed={!muted}
+      className="sound-toggle"
+      onClick={() => setMuted(sound.toggle())}
+    >
+      {muted ? <VolumeX /> : <Volume2 />}
+    </button>
+  );
   return (
     <div className={session ? "golf golf-player" : "golf"}>
       <canvas
+        onPointerDown={() => setToolsOpen(false)}
         style={{ pointerEvents: rules || watch ? "none" : "auto" }}
         ref={canvas}
         aria-label="Drag sideways to aim, up to raise the shot and down to lower it"
@@ -322,7 +383,7 @@ export function Golf({
           <div>
             <small>
               {watch
-                ? "REPLAY · " + watch.entry.username
+                ? "REPLAY · " + watch.username
                 : ranked
                   ? "RANKED · " + ranked.round.attempt
                   : practice
@@ -376,9 +437,9 @@ export function Golf({
           </small>
           <h1>How to play</h1>
           <p>
-            <b>Explore.</b> Scroll up to zoom in on the ball or down to zoom
-            out. Press G to walk with WASD, drag to look around and press G
-            again to return to the ball.
+            <b>Explore.</b> Pinch or scroll to zoom in and out. Press G to walk
+            with WASD, drag to look around and press G again to return to the
+            ball.
           </p>
           <p>
             <b>Aim.</b> Drag left or right, or use the arrows for fine
@@ -429,7 +490,15 @@ export function Golf({
         !raid &&
         !rules && (
           <div className="finder">
-            <small>{custom ? "MARKED SPOT" : "RANGEFINDER · PIN"}</small>
+            <small>
+              {custom ? (
+                "MARKED SPOT"
+              ) : (
+                <>
+                  <span className="wide-only">RANGEFINDER · </span>PIN
+                </>
+              )}
+            </small>
             <div>
               <strong>{reading.distance.toFixed(1)} m</strong> ·{" "}
               {Math.abs(reading.elevation) < 0.05
@@ -530,20 +599,21 @@ export function Golf({
             disabled={!!ranked && last && complete && !save}
             onClick={leave}
           >
-            {watch
-              ? "Exit replay"
-              : ranked && !(last && complete)
-                ? "Save & leave"
-                : "Clubhouse"}
+            <ArrowLeft size={18} />
+            <span>
+              {watch
+                ? "Exit replay"
+                : ranked && !(last && complete)
+                  ? "Save & leave"
+                  : "Clubhouse"}
+            </span>
           </button>
           {watch && !loading && (
             <select
               aria-label="Replay hole"
               className="practice-picker"
               value={scores.length}
-              onChange={(e) =>
-                start(progress(watch.log).slice(0, Number(e.target.value)))
-              }
+              onChange={(e) => onSeek?.(Number(e.target.value))}
             >
               {holes.map((h, i) => (
                 <option key={i} value={i}>
@@ -551,6 +621,11 @@ export function Golf({
                 </option>
               ))}
             </select>
+          )}
+          {watch && !loading && (
+            <button onClick={() => setSharing(true)}>
+              Share · Shot {currentShot + 1}
+            </button>
           )}
           {storageError && (
             <span>Storage unavailable. Leaving loses progress.</span>
@@ -562,71 +637,99 @@ export function Golf({
           )}
         </div>
       )}
+      {watch && sharing && (
+        <ReplayShare
+          id={watch.id}
+          hole={scores.length}
+          shots={watch.log.holes[scores.length]}
+          current={currentShot}
+          close={() => setSharing(false)}
+          play={(shot) => {
+            setSharing(false);
+            onSeek?.(scores.length, shot);
+          }}
+        />
+      )}
+      {watch && <aside>{soundToggle}</aside>}
       {!watch && !walking && !complete && !rules && !raid && !editor && (
         <aside>
-          {!session && art && (
+          {session && (
+            <button
+              className="course-tools"
+              aria-label="Course tools"
+              aria-expanded={toolsOpen}
+              onClick={() => setToolsOpen(!toolsOpen)}
+            >
+              {toolsOpen ? <X /> : <Menu />}
+            </button>
+          )}
+          <div className="tool-list" onClick={() => setToolsOpen(false)}>
+            {soundToggle}
+            {!session && art && (
+              <button
+                disabled={!ready || locked}
+                title="Course editor"
+                onClick={() => setEditor(true)}
+              >
+                <Pencil />
+              </button>
+            )}
+            {art && (
+              <button
+                disabled={!ready || locked}
+                title="Course map"
+                onClick={() => setRaid(true)}
+              >
+                <Map />
+              </button>
+            )}
+            <button
+              disabled={locked || loading}
+              title={map ? "Ball view" : "Course view"}
+              onClick={() => {
+                setRaid(false);
+                setMap(api.current!.toggle());
+              }}
+            >
+              {map ? <View /> : <Binoculars />}
+            </button>
+            <button
+              title="Reset aim"
+              disabled={!ready || locked}
+              onClick={() => api.current?.aim()}
+            >
+              <Crosshair />
+            </button>
+            {practice && (
+              <button
+                className="restart"
+                title="Reset hole"
+                onClick={() => start(scores, true)}
+              >
+                <RotateCcw size={16} />
+                Reset hole
+              </button>
+            )}
+            {!ranked && (
+              <button
+                className="restart"
+                title="Restart round"
+                disabled={loading || !fullCourse}
+                onClick={resetCourse}
+              >
+                <RotateCcw size={16} />
+                Reset course
+              </button>
+            )}
             <button
               disabled={!ready || locked}
-              title="Course editor"
-              onClick={() => setEditor(true)}
+              title="Round rules"
+              onClick={() => setRules(true)}
             >
-              <Pencil />
+              <CircleHelp />
             </button>
-          )}
-          {art && (
-            <button
-              disabled={!ready || locked}
-              title="Course map"
-              onClick={() => setRaid(true)}
-            >
-              <Map />
-            </button>
-          )}
-          <button
-            disabled={locked || loading}
-            title={map ? "Ball view" : "Course view"}
-            onClick={() => {
-              setRaid(false);
-              setMap(api.current!.toggle());
-            }}
-          >
-            {map ? <View /> : <Binoculars />}
-          </button>
-          <button
-            title="Reset aim"
-            disabled={!ready || locked}
-            onClick={() => api.current?.aim()}
-          >
-            <Crosshair />
-          </button>
-          {practice && (
-            <button
-              className="restart"
-              title="Reset hole"
-              onClick={() => start(scores, true)}
-            >
-              <RotateCcw size={16} />
-              Reset hole
-            </button>
-          )}
-          {!ranked && (
-            <button
-              className="restart"
-              title="Restart round"
-              disabled={loading || !fullCourse}
-              onClick={resetCourse}
-            >
-              <RotateCcw size={16} />
-              Reset course
-            </button>
-          )}
-          <button
-            disabled={!ready || locked}
-            title="Round rules"
-            onClick={() => setRules(true)}
-          >
-            <CircleHelp />
-          </button>
+            {abortRound}
+          </div>
         </aside>
       )}
       {walking ? (
@@ -731,15 +834,24 @@ export function Golf({
               )}
             </>
           )}
+          {watch && (
+            <button onClick={() => setSharing(true)}>Share replay</button>
+          )}
           {last && session ? (
             <button disabled={!!ranked && !save} onClick={leave}>
               Leaderboard
             </button>
           ) : (
-            <button disabled={diverged} onClick={() => start(last ? [] : card)}>
+            <button
+              disabled={diverged}
+              onClick={() =>
+                watch ? onSeek?.(scores.length + 1) : start(last ? [] : card)
+              }
+            >
               {last ? "Play again" : "Next hole"}
             </button>
           )}
+          {abortRound}
           {!ranked &&
             !watch &&
             (!last || fullCourse !== holes) &&
@@ -764,7 +876,7 @@ export function Golf({
           Returning to your last spot
         </div>
       ) : (
-        <footer>
+        <footer onPointerDown={() => setToolsOpen(false)}>
           {!ready || watch ? (
             <p aria-live="polite">{feedback}</p>
           ) : (
@@ -790,7 +902,8 @@ export function Golf({
                   >
                     {name}
                     <span>
-                      {(carry || total).toFixed(1)} m {carry ? "carry" : "roll"}
+                      {(carry || total).toFixed(1)} m
+                      <i className="wide-only">{carry ? " carry" : " roll"}</i>
                     </span>
                   </button>
                 ))}
@@ -815,12 +928,14 @@ export function Golf({
                 recap={recap ? feedback + " · " + recap : ""}
                 key={round + ":" + club}
                 onLock={(value) => {
+                  if (value) sound.unlock();
                   api.current?.lock(value);
                   setLocked(value);
                 }}
                 onShot={(power) => {
                   setFeedback(club + " · " + power + "% power");
                   setLocked(false);
+                  sound.unlock();
                   const shot = api.current?.shoot(power);
                   if (shot && ranked) {
                     const shots = (ranked.log.holes[scores.length] ??= []);

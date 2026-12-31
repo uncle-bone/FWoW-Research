@@ -118,5 +118,9 @@
  "last_changed_utc": "2026-12-27T03:44:29Z",
  "source": "https://github.com/kaminaris/MaxDps-Shaman",
  "total_bytes": 303027,
- "upstream_commit": {}
+ "upstream_commit": {
+  "date": "2026-12-15T01:26:40Z",
+  "message": "Update Forever Enhancement",
+  "sha": "41c1114aa5f300cd8579dd56f8c91f6fd4540cc4"
+ }
 }

@@ -226,5 +226,9 @@
  "last_changed_utc": "2026-12-22T18:59:37Z",
  "source": "https://github.com/Thunderz96/forever-addon-kit",
  "total_bytes": 1285287,
- "upstream_commit": {}
+ "upstream_commit": {
+  "date": "2026-09-25T11:27:35Z",
+  "message": "README: EllesmereUI 9.2.9 removed its secure-snippet checks (#2143 closed)",
+  "sha": "8dc297689059dd204bf8663a05aaa36d6a628b76"
+ }
 }
