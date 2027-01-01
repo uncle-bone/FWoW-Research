@@ -35082,9 +35082,5 @@
  "last_changed_utc": "2026-12-29T16:46:22Z",
  "source": "https://github.com/Polestar-Guides/polestar",
  "total_bytes": 361800799,
- "upstream_commit": {
-  "date": "2026-12-29T05:44:08Z",
-  "message": "Merge pull request #7239 from diegopzz/diegopzz/fix-luajit-group-quests-memory-7236",
-  "sha": "faf271e1798a8e984bcf1983a5a5deb93d971d59"
- }
+ "upstream_commit": {}
 }

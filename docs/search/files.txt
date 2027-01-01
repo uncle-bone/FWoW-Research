@@ -274,6 +274,8 @@ data/analyze-forever/src/components/RotationCompare.tsx
 data/analyze-forever/src/components/Spend.tsx
 data/analyze-forever/src/components/TicketStatus.tsx
 data/analyze-forever/src/components/Turnstile.tsx
+data/analyze-forever/src/components/WeekAnswer.tsx
+data/analyze-forever/src/components/WeekChart.tsx
 data/analyze-forever/src/components/info-card.css
 data/analyze-forever/src/components/tickedAbilities.ts
 data/analyze-forever/src/components/useHoverCard.ts
@@ -6644,6 +6646,7 @@ data/chronicle/scripts/render-map/README.md
 data/chronicle/scripts/render-map/local.example.yaml
 data/chronicle/scripts/render-map/requirements.txt
 data/chronicle/scripts/render-map/shell.nix
+data/chronicle/scripts/render-map/tests/check_wall_export.sh
 data/chronicle/scripts/render-map/tests/test_adt2obj.py
 data/chronicle/scripts/render-map/tests/test_fetch_map.py
 data/chronicle/scripts/render-map/tests/test_floor_config.py
@@ -12482,6 +12485,7 @@ data/forever-db/collected/README.md
 data/forever-db/comb.json
 data/forever-db/combed/dbc-relay-5dmfb49rvidg.DBCollectorData.json
 data/forever-db/combed/dbc-relay-7diiwlb7g17l.DBCollectorData.json
+data/forever-db/combed/dbc-relay-b47mcokq9rx7.DBCollectorData.json
 data/forever-db/combed/dbc-relay-e99rmfaltjmr.DBCollectorData.json
 data/forever-db/combed/dbc-relay-fmh2tcimhii3.DBCollectorData.json
 data/forever-db/combed/dbc-relay-m8ua7qb3lt18.DBCollectorData.json
@@ -12490,6 +12494,8 @@ data/forever-db/combed/dbc-relay-omfe48s82oc9.DBCollectorData.json
 data/forever-db/combed/dbc-relay-rx3arspcuu2o.DBCollectorData.json
 data/forever-db/combed/dbc-relay-ugbpy8wgzns6.DBCollectorData.json
 data/forever-db/combed/dbc-u13260d0f8fcaxwfb8tw-e29.DBCollectorData.json
+data/forever-db/combed/dbc-u1966d23b7a56x54588f-e20818.DBCollectorData.json
+data/forever-db/combed/dbc-u1966d23b7a56xgunj56-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u291dfdc68f12x45yfhg-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u3f88c0b30b7fxhojych-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u4d75d9779c1bxh0otkm-e1.DBCollectorData.json
@@ -12532,6 +12538,7 @@ data/forever-db/combed/dbc-u93a104862ccex47ab79-e20818.DBCollectorData.json
 data/forever-db/combed/dbc-u93a104862ccexlvurli-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u93a104862ccexp1rn1v-e1.DBCollectorData.json
 data/forever-db/combed/dbc-u9d49447a6009x6dbsmk-e1.DBCollectorData.json
+data/forever-db/combed/dbc-u9d49447a6009xc4b505-e20814.DBCollectorData.json
 data/forever-db/combed/dbc-ua33bbe570418xqmtcxw-e1.DBCollectorData.json
 data/forever-db/combed/dbc-uaa16cc386245xbee670-e20816.DBCollectorData.json
 data/forever-db/combed/dbc-uaa16cc386245xe3frym-e1.DBCollectorData.json
@@ -12565,6 +12572,7 @@ data/forever-db/feed/feed.json
 data/forever-db/fixes.json
 data/forever-db/incoming/dbc-relay-5dmfb49rvidg.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-7diiwlb7g17l.DBCollectorData.json
+data/forever-db/incoming/dbc-relay-b47mcokq9rx7.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-e99rmfaltjmr.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-fmh2tcimhii3.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-kzlo9t3xyoef.DBCollectorData.json
@@ -12574,6 +12582,8 @@ data/forever-db/incoming/dbc-relay-omfe48s82oc9.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-rx3arspcuu2o.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-ugbpy8wgzns6.DBCollectorData.json
 data/forever-db/incoming/dbc-u13260d0f8fcaxwfb8tw-e29.DBCollectorData.json
+data/forever-db/incoming/dbc-u1966d23b7a56x54588f-e20818.DBCollectorData.json
+data/forever-db/incoming/dbc-u1966d23b7a56xgunj56-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u291dfdc68f12x45yfhg-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u3f88c0b30b7fxhojych-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u4d75d9779c1bxh0otkm-e1.DBCollectorData.json
@@ -12619,6 +12629,7 @@ data/forever-db/incoming/dbc-u93a104862ccex47ab79-e20818.DBCollectorData.json
 data/forever-db/incoming/dbc-u93a104862ccexlvurli-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u93a104862ccexp1rn1v-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-u9d49447a6009x6dbsmk-e1.DBCollectorData.json
+data/forever-db/incoming/dbc-u9d49447a6009xc4b505-e20814.DBCollectorData.json
 data/forever-db/incoming/dbc-ua33bbe570418xqmtcxw-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-uaa16cc386245xbee670-e20816.DBCollectorData.json
 data/forever-db/incoming/dbc-uaa16cc386245xe3frym-e1.DBCollectorData.json

@@ -22,9 +22,5 @@
  "last_changed_utc": "2026-12-22T18:59:42Z",
  "source": "https://github.com/uncle-bone/Dreadwatch",
  "total_bytes": 11093,
- "upstream_commit": {
-  "date": "2026-11-04T03:36:51Z",
-  "message": "Retain historical client findings without retired probe instructions",
-  "sha": "5002ef2fd2c64b0ebdac588f143da5ed412463ad"
- }
+ "upstream_commit": {}
 }

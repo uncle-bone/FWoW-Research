@@ -10,7 +10,7 @@
  * starts with a read as well, so whatever was sent in the meantime is picked up.
  */
 import { discord } from './discord';
-import { readQuestionState, startQuestion, takePlan } from './ask';
+import { readQuestionState, startQuestion, takePlan, tidyQuestions } from './ask';
 import { handleMessages } from './inbox';
 import { APPROVE, awaitsApproval, checkSilent, ClaudeBusy, startApproved, takeAnswer } from './runs';
 import { type Env, record, reply, type Storage } from './shared';
@@ -21,6 +21,7 @@ interface GatewayEvent { op: number; d: any; s: number | null; t: string | null 
 
 /** Discord resets the bot's token after 1000 new sessions in a day. This allows 864. */
 const RECONNECT_MS = 100_000;
+const HOUR = 3_600_000;
 const GUILD_MESSAGES = 1 << 9, GUILD_MESSAGE_REACTIONS = 1 << 10;
 
 export class DiscordConnection {
@@ -37,6 +38,8 @@ export class DiscordConnection {
   private approvals = false;
   /** Set when it is time to look for runs that never answered. */
   private silent = false;
+  /** When old questions about the weekly report were last looked for. */
+  private tidied = 0;
   /** Set when Claude takes no more runs for now. */
   private pausedUntil = 0;
   /** The newest message Discord announced, in case its history shows it a moment later. */
@@ -86,6 +89,10 @@ export class DiscordConnection {
     if (this.missing().length) return;
     // First, so that nothing below can end the chain of alarms.
     await this.ctx.storage.setAlarm(Date.now() + this.interval);
+    if (Date.now() - this.tidied > HOUR) {
+      this.tidied = Date.now();
+      await tidyQuestions(this.ctx.storage).catch(error => console.error('Old questions were not removed', String(error)));
+    }
     if (!this.socket) return this.connect();
     if (!this.acknowledged) return this.drop('Discord stopped answering heartbeats.');
     this.heartbeat();

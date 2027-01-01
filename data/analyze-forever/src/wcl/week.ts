@@ -93,7 +93,7 @@ async function pages<T>(ask: (page: number) => Promise<Page<T>>, enough: (data: 
 
 // ---------- What was read before ----------
 
-const KEPT = 'af.week.1.', DAY = 86_400_000;
+const KEPT = 'af.week.2.', KEPT_BEFORE = 'af.week.1.', DAY = 86_400_000;
 /** A log this old is finished, and its ranks move slowly. A newer one is read again after a quarter of an hour. */
 const keepFor = (endTime: number) => Date.now() - endTime > DAY ? 7 * DAY : 900_000;
 
@@ -115,6 +115,7 @@ function keep(kind: string, log: LogEntry, data: unknown) {
 }
 function dropOld() {
   for (const key of Object.keys(localStorage)) {
+    if (key.startsWith(KEPT_BEFORE)) localStorage.removeItem(key);
     if (!key.startsWith(KEPT)) continue;
     let until = 0;
     try { until = (JSON.parse(localStorage.getItem(key)!) as { until: number }).until; } catch { /* broken: drop it */ }
@@ -124,7 +125,7 @@ function dropOld() {
 
 // ---------- Reading logs ----------
 
-interface RankedCharacter { id: number; name: string; spec?: string; rankPercent?: number | null }
+interface RankedCharacter { id: number; name: string; spec?: string; rankPercent?: number | null; amount?: number }
 type RawRanks = { data?: { fightID: number; roles?: Record<string, { characters?: RankedCharacter[] }> }[] } | null;
 
 /** Every player's percentile in every ranked kill: healing for healers, damage for the rest. */
@@ -133,7 +134,7 @@ export function readParses(dps: RawRanks, hps: RawRanks): WeekParse[] {
   const read = (ranks: RawRanks, group: string, role: Role) => {
     for (const fight of ranks?.data ?? []) for (const c of fight.roles?.[group]?.characters ?? []) {
       if (typeof c.rankPercent !== 'number') continue;
-      out.push({ fight: fight.fightID, character: c.id, name: c.name, spec: c.spec ?? '', role, percent: c.rankPercent });
+      out.push({ fight: fight.fightID, character: c.id, name: c.name, spec: c.spec ?? '', role, percent: c.rankPercent, ...(typeof c.amount === 'number' && { perSecond: c.amount }) });
     }
   };
   read(dps, 'tanks', 'tank');
@@ -150,17 +151,28 @@ async function readLog(entry: LogEntry, fresh: boolean): Promise<WeekLog> {
   return log;
 }
 
-async function readDetail(entry: LogEntry, fresh: boolean): Promise<WeekDetail> {
+async function readRanks(entry: LogEntry, fresh: boolean): Promise<WeekParse[]> {
+  const old = !fresh && kept<WeekParse[]>('parses', entry);
+  if (old) return old;
+  const { reportData } = await askGuild<{ reportData: { report: { dps: RawRanks; hps: RawRanks } | null } }>('parses', { code: entry.code });
+  return readParses(reportData.report?.dps ?? null, reportData.report?.hps ?? null);
+}
+
+/** Without `gold` only the parses are read, which is much cheaper. */
+async function readDetail(entry: LogEntry, fresh: boolean, gold: boolean): Promise<WeekDetail> {
   const old = !fresh && kept<WeekDetail>('detail', entry);
   if (old) return old;
-  const [report, { reportData }] = await Promise.all([
-    loadReport(entry.code), askGuild<{ reportData: { report: { dps: RawRanks; hps: RawRanks } | null } }>('parses', { code: entry.code }),
-  ]);
+  if (!gold) {
+    const parses = await readRanks(entry, fresh);
+    keep('parses', entry, parses);
+    return { parses, gold: null };
+  }
+  const [report, parses] = await Promise.all([loadReport(entry.code), readRanks(entry, fresh)]);
   const { snapshots, events } = await loadConsumed(entry.code, consumableAbilities(report), Math.max(0, ...report.fights.map((f) => f.endTime)));
   const book = await reportBook(report, snapshots).catch(() => null);
   const spending = book && await priceSpending(report, itemsSpent(report, snapshots, events), book);
   const detail: WeekDetail = {
-    parses: readParses(reportData.report?.dps ?? null, reportData.report?.hps ?? null),
+    parses,
     gold: spending && Object.fromEntries(spending.players.map((p) => [p.name, p.byPull])),
   };
   // Without prices it is asked again next time: the price site may only be down.
@@ -191,7 +203,7 @@ async function eachLog(list: LogEntry[], failed: WeekData['failed'], job: (entry
 export const loadLogList = (guild: number, start: number): Promise<LogEntry[]> =>
   pages((page) => askGuild<{ reportData: { reports: Page<LogEntry> } }>('guildLogs', { guild, start, end: nextWeek(start) - 1, page }).then((d) => d.reportData.reports));
 
-export async function loadWeek(entries: LogEntry[], fresh: boolean, onProgress: (text: string) => void): Promise<WeekData> {
+export async function loadWeek(entries: LogEntry[], fresh: boolean, onProgress: (text: string) => void, gold = true): Promise<WeekData> {
   dropOld();
   const data: WeekData = { entries, logs: [], details: new Map(), only: new Map(), failed: [] };
   onProgress(`Reading the pulls of ${entries.length} logs…`);
@@ -201,11 +213,25 @@ export async function loadWeek(entries: LogEntry[], fresh: boolean, onProgress: 
   const say = () => onProgress(`Reading parses and consumables… ${done} of ${needed.length} logs`);
   say();
   await eachLog(needed, data.failed, async (entry) => {
-    data.details.set(entry.code, await readDetail(entry, fresh));
+    data.details.set(entry.code, await readDetail(entry, fresh, gold));
     done++;
     say();
   });
   return data;
+}
+
+const earlierWeeks = new Map<string, Promise<WeekData>>();
+
+/** A week for a chart over time. Charts next to each other share it, and one that has the gold also serves those without. */
+export function loadEarlierWeek(guild: number, start: number, gold: boolean): Promise<WeekData> {
+  const key = (withGold: boolean) => `${guild}/${start}/${withGold}`;
+  const known = earlierWeeks.get(key(true)) ?? earlierWeeks.get(key(gold));
+  if (known) return known;
+  const week = loadLogList(guild, start).then((list) => loadWeek(list, false, () => {}, gold));
+  // One with unread logs is shown, but not kept for the next chart.
+  week.then((data) => data.failed.length && earlierWeeks.delete(key(gold)), () => earlierWeeks.delete(key(gold)));
+  earlierWeeks.set(key(gold), week);
+  return week;
 }
 
 /** Adds one player's raids that the guild's logs do not have, from logs uploaded without the guild. Returns how many logs added something. */
@@ -223,7 +249,7 @@ export async function addPersonalLogs(data: WeekData, player: { character: numbe
   const own = ownPulls(all, new Set([...data.only.keys(), ...extra.map((l) => l.code)]));
   const useful = extra.filter((log) => log.pulls.some((p) => own.get(log.code)!.has(p.id) && p.players.includes(player.name)));
   await eachLog(found.filter((e) => useful.some((l) => l.code === e.code)), next.failed, async (entry) => {
-    next.details.set(entry.code, await readDetail(entry, false));
+    next.details.set(entry.code, await readDetail(entry, false, true));
     next.logs.push(useful.find((l) => l.code === entry.code)!);
     next.entries.push(entry);
     next.only.set(entry.code, new Set([player.name]));

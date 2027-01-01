@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 906,
+ "file_count": 908,
  "files": {
   ".claude/launch.json": {
    "bytes": 147,
@@ -11,8 +11,8 @@
    "sha256": "d5ca023ae4c77b79b11f602961a2db4c75b2e27df45ce85ce664797828b810fb"
   },
   ".claude/skills/code-map/SKILL.md": {
-   "bytes": 11745,
-   "sha256": "ab6223647e98ba9864bb6af51a40168a93c392edd2c8fede98021b9ca70b3ab3"
+   "bytes": 11948,
+   "sha256": "168ce9c0fa347283b6325956978617d082fee70f29eb881a3375ea167fa297a6"
   },
   ".dev.vars.example": {
    "bytes": 1301,
@@ -47,8 +47,8 @@
    "sha256": "ce00e638eb136328d810d1b87d59573495f5fd8e1de584521bc22b7bf42f5ef0"
   },
   "docs/DECISIONS.md": {
-   "bytes": 31461,
-   "sha256": "ab79f88e03c8fabc44da9b2700a900b8388b5eea959176b4976ffc559741d047"
+   "bytes": 32266,
+   "sha256": "185f29cadf831cbb7b47d9ace60b2546aed8a4b4037a3cac93cd7f2184b1f011"
   },
   "docs/NON_FUNCTIONAL_REQUIREMENTS.md": {
    "bytes": 22793,
@@ -59,8 +59,8 @@
    "sha256": "db3d69f50f021c2a45b26789c2f04b45e8ec401221863b4480ac6f4e25af7631"
   },
   "docs/ask.md": {
-   "bytes": 4374,
-   "sha256": "78e37fb60ad9d9070a580156da1a318c4583d5512b1ae2023a5e97183f20f388"
+   "bytes": 5755,
+   "sha256": "0b0c077f59947942554cb5a537f456512195023f0b4cecf669349c12ec10a394"
   },
   "docs/callouts.md": {
    "bytes": 3562,
@@ -204,11 +204,11 @@
   },
   "package-lock.json": {
    "bytes": 120059,
-   "sha256": "1a45e723b90d34e58d7ffaf33e7fd3be1f53cfb2fdeb503debca147442c5975c"
+   "sha256": "193437615b2ce6f4167dec9a2eceb1c82974a74fa04ed1396abab7c950a8bb60"
   },
   "package.json": {
    "bytes": 1426,
-   "sha256": "a4e44da8730380538beab839ebf484f9d2356b7fdcb33c28b49b5a964e9c1f0b"
+   "sha256": "bf819f54ee066717030a8ca0b0953b01970692ca3f4adfb54cedd48f5ba05d2f"
   },
   "public/_headers": {
    "bytes": 548,
@@ -2915,8 +2915,8 @@
    "sha256": "998a30bfdb4c518c33d046bbe8a2867fa84964d963fe28abac1a58285dbfc5b8"
   },
   "scripts/ask-local.mjs": {
-   "bytes": 1957,
-   "sha256": "682fb12e7fc599e993ea45efd3ab657581ccabf9436136f0044bda46557b55b1"
+   "bytes": 2188,
+   "sha256": "8433026e7e856a8c6acbbd51ff835540289d6e8873876462baebf63668b0a122"
   },
   "scripts/build-gear-enchants.mjs": {
    "bytes": 5320,
@@ -2931,8 +2931,8 @@
    "sha256": "a2b11bfc5f499a8520b7286b5f1775028a2e4775023503374e0adee868c152c2"
   },
   "scripts/check-secrets.mjs": {
-   "bytes": 1807,
-   "sha256": "b78f607ea3319c6a86b7b01e9676b9784d78de1b23efe817eac579ea15173597"
+   "bytes": 1821,
+   "sha256": "043e0fdd9ecd3e1b4386d79b0750376b65086f6dc6bb616a02a0c8ffec3ff038"
   },
   "scripts/check.mjs": {
    "bytes": 2678,
@@ -2991,12 +2991,12 @@
    "sha256": "b64f363ee3ffa74cf073ab0d05ad0f06552e7ff373a997d59d57d795ae31a07b"
   },
   "src/analysis/ask.ts": {
-   "bytes": 10429,
-   "sha256": "d6892fcc5abe278b2144f6b23e8066cb236714f131a3dc6f52a1efc584f6d50c"
+   "bytes": 18385,
+   "sha256": "db480047c4c14a6429fe9315b8bc21b0a81309a2cf0e4d7bda05a8342677c783"
   },
   "src/analysis/askPlan.ts": {
-   "bytes": 3501,
-   "sha256": "2a535bc693fddf5e9f32c6bb4a56fafe7f78a59a3e7edeb8744ccbb7b305d613"
+   "bytes": 4187,
+   "sha256": "b32e38194242bf813528f66a4b5fcb38d16cc8794614a7a8fa93e1b22834d5e0"
   },
   "src/analysis/bossSummary.ts": {
    "bytes": 3114,
@@ -3095,8 +3095,8 @@
    "sha256": "486420dce8d60c360d4eacdca1d41f8bef074d4a02f2c82d7b90e9e7e099fa05"
   },
   "src/analysis/week.ts": {
-   "bytes": 11531,
-   "sha256": "46824ad1a73e7fd27f020af5856592a9f4e0f551fc45aab0406757d6a089c1ab"
+   "bytes": 12456,
+   "sha256": "4133e62540d6202a93a22d8314a4a4077566d40479238994bd14bad2c69fe936"
   },
   "src/analysis/wellFed.ts": {
    "bytes": 12890,
@@ -3107,8 +3107,8 @@
    "sha256": "984b4feb076f86c5dc68eb4b183827d1d19e53cd92d33719fe6bb4a90979f32f"
   },
   "src/components/AskReport.tsx": {
-   "bytes": 9045,
-   "sha256": "563dd78ed7f8af26e74eabf3963c01fb2928189fe271852dd56f6a0188ebd0d6"
+   "bytes": 7332,
+   "sha256": "21de80ddb5f63bef06c5da07625c2ccc39cc5d60f50e76192bd2e7cc425c22f2"
   },
   "src/components/Callouts.tsx": {
    "bytes": 1841,
@@ -3190,6 +3190,14 @@
    "bytes": 2318,
    "sha256": "b5d16f903ddfc297d8551126a4e07f26357810264fdfba18f9a70d394c780c6d"
   },
+  "src/components/WeekAnswer.tsx": {
+   "bytes": 12152,
+   "sha256": "bc58fe69efbc64e7958a5e7c1ba3e4219f33ea4bcf78792c44629d7d3464358f"
+  },
+  "src/components/WeekChart.tsx": {
+   "bytes": 5907,
+   "sha256": "7ce8fb85088da7fb4e99eeee1d8339d5e5615293a486c3231a41b343f65bafa5"
+  },
   "src/components/info-card.css": {
    "bytes": 2532,
    "sha256": "02604fb8515875d4bc821a56da2897636be5f3b31579671a74bdb33fa5ef72a6"
@@ -3239,16 +3247,16 @@
    "sha256": "a43c6fad98dfb34e2b223068e985c2ea03459976a2dc87da9a3b22f46732d353"
   },
   "src/pages/WeekPage.tsx": {
-   "bytes": 27075,
-   "sha256": "41f227ed2b8e3e04fe87b794d7e96fd172fb74f61bedc7a2f8b1f86a22c08a55"
+   "bytes": 27145,
+   "sha256": "c45cbdecb4c38759ed482807a0ca007dd1e299410b3aba4973e033248bb60633"
   },
   "src/pages/reference.css": {
    "bytes": 12503,
    "sha256": "0e14e1b0e63b3549965f591a2f00ed3b74492289e3cfb3f36a0dffe6d578fb41"
   },
   "src/pages/week.css": {
-   "bytes": 3842,
-   "sha256": "14f0badb5cddf1c401c630a404b93204f93f4cba4bd5b07e8c5e579a613fefb3"
+   "bytes": 6243,
+   "sha256": "53ca08bb708e54b91ddfb20ba08f4eb7d0fb1e4a68cc2a4c6e0ccdbcbcc6e41c"
   },
   "src/reference/Bosses.tsx": {
    "bytes": 11531,
@@ -3427,16 +3435,16 @@
    "sha256": "51d4dee70254f83d6af2b44e5b1ae5d005c22b540a6f6623f3623be9614f4cd3"
   },
   "src/wcl/week.ts": {
-   "bytes": 11721,
-   "sha256": "c9ee3ecf7e27161f4ef24221f923da6e5080b1c424e121d751e962bc7256a38e"
+   "bytes": 13153,
+   "sha256": "5675d5236161872e6e2882cec97dab2fd2547a31c94245ca8dd015aa0cac7ebc"
   },
   "src/wcl/wowhead.ts": {
    "bytes": 6575,
    "sha256": "5abe08a4ae2e1ea41da16549d215252cabf85512db80603343780c6791162cb0"
   },
   "test/ask.test.mjs": {
-   "bytes": 7235,
-   "sha256": "3188ce75008b4b584b338478b369ed9999ba372814d4333abd10cbb51e52ad19"
+   "bytes": 11590,
+   "sha256": "6054a1cf39dc5e0df1f2fb6659f7f7b267f5b8333ae30304f997d53331ae9c10"
   },
   "test/bot.test.mjs": {
    "bytes": 22423,
@@ -3559,8 +3567,8 @@
    "sha256": "49115c656e24a06606637aa4ebd3be624960d0e2e0ddcc638ebffa18db9e2fb6"
   },
   "test/worker.test.mjs": {
-   "bytes": 17948,
-   "sha256": "c60180ece8640a56f102ea9a6528bd4e2ea7c7190ccfae7c53640ba8b0aac41f"
+   "bytes": 19599,
+   "sha256": "ff3bcfbb6005e163ca796bdf77e132fdaceecffd593fbbaf15eac4e263eb8655"
   },
   "tsconfig.json": {
    "bytes": 368,
@@ -3571,12 +3579,12 @@
    "sha256": "ab76e4337113e7f179b8d2f00e416f76bcb447b0a5c5e5195a4e8eff4082db7b"
   },
   "worker/ask.ts": {
-   "bytes": 9248,
-   "sha256": "65c17722ebe0163e0a949a26125eee7d797528f30336bf0489be968e69eb2df1"
+   "bytes": 10610,
+   "sha256": "4603dfde83afa6b4f4b32dba3d11221ea7a2cbd8468221b2f51d6b57b684fe16"
   },
   "worker/claude-ask-task.md": {
-   "bytes": 4879,
-   "sha256": "f194225e8f04e14402bf12b809306f8cc7c32ef4c6ed278ba8031c3a04effd75"
+   "bytes": 6636,
+   "sha256": "54a98dad99b18133739bbac7952358c99a129974dd9d853ec80b649f0c8aefd1"
   },
   "worker/claude-fix-task.md": {
    "bytes": 1873,
@@ -3591,24 +3599,24 @@
    "sha256": "94611caa2f4a911b712064ece6d805f799c7cd5f03f61d44fae20e64bc5641bd"
   },
   "worker/gateway.ts": {
-   "bytes": 9417,
-   "sha256": "0cdc9669cb7da35d292e3d99497b58a816b20908502912f31cf50790f19fc28d"
+   "bytes": 9757,
+   "sha256": "5fa128a80cfa6d33866faf78ad1857ce2afc3926326c78aa8330ef0c83c36446"
   },
   "worker/inbox.ts": {
    "bytes": 3766,
    "sha256": "f084c61b2ffd8aad396ae7bfa9e0871af1ce1fc2fa147e2bfbc6f972a1be276c"
   },
   "worker/index.ts": {
-   "bytes": 9399,
-   "sha256": "f35e2d89056f670dcb608c418b4850751153989ff002fb598c30512213048dd9"
+   "bytes": 9626,
+   "sha256": "3bcbb1b0eb2c80d77ab63cbf5a994cffbf34612a8574b6cf7568ca91160d3395"
   },
   "worker/runs.ts": {
    "bytes": 11205,
    "sha256": "9d1065d9d67c467a2386e7c6e9113bd625d19396292f6199a4601957cb307f45"
   },
   "worker/shared.ts": {
-   "bytes": 2514,
-   "sha256": "0064b9ec73ad13ca9af9908cefc26c17fa9927cdb900333c34cfa483e4c75e72"
+   "bytes": 2695,
+   "sha256": "f6f8afa9a05df19eda4bbc29f365ab89d8672aa0b7898087da3b50f3ab4fb426"
   },
   "worker/tickets.ts": {
    "bytes": 4830,
@@ -3623,16 +3631,12 @@
    "sha256": "e3adfd6d32b456ce7596efc4e84b49277c597fca028b21f1b7297c8cbed3bfc5"
   },
   "wrangler.jsonc": {
-   "bytes": 1611,
-   "sha256": "5269b7e7ffc086a23f78feee139fba87b36b5d7486732f98a67e1e0545d6dec3"
+   "bytes": 1813,
+   "sha256": "2ad057be47aa489c088b5895bbb2dd6c53df7a7ec43b523d13af22ac0dedd23e"
   }
  },
- "last_changed_utc": "2026-12-30T16:30:06Z",
+ "last_changed_utc": "2027-01-01T17:03:01Z",
  "source": "https://github.com/aronbodogai/AnalyzeForever",
- "total_bytes": 29950150,
- "upstream_commit": {
-  "date": "2026-12-30T08:28:03Z",
-  "message": "Merge pull request #45 from aronbodogai/feature/ask-weekly-report",
-  "sha": "e89df0914b137b9324c1793f40fe9df216dad8c7"
- }
+ "total_bytes": 29992675,
+ "upstream_commit": {}
 }

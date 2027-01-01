@@ -38,6 +38,8 @@ export interface Env {
   /** Cloudflare Access: the team's name and the application's audience tag. Neither is secret. */
   ACCESS_TEAM?: string;
   ACCESS_AUD?: string;
+  /** Who may ask, separated by commas. Checked on top of Access's own rules, so widening those by mistake lets nobody else in. */
+  ASK_EMAILS?: string;
   /** Only in .dev.vars: "1" lets anyone ask, because there is no Access in front of a local Worker. */
   ASK_LOCAL?: string;
   /** The Discord bot, see gateway.ts. */
@@ -45,6 +47,7 @@ export interface Env {
   REPORT_LIMIT: RateLimit;
   WCL_LIMIT: RateLimit;
   ASK_LIMIT: RateLimit;
+  ANSWER_LIMIT: RateLimit;
 }
 
 export const reply = (status: number, error?: string, extra?: Record<string, unknown>) => Response.json(error ? { error, ...extra } : { ok: true, ...extra }, {

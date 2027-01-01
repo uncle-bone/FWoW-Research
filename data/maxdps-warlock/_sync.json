@@ -118,9 +118,5 @@
  "last_changed_utc": "2026-12-27T15:38:27Z",
  "source": "https://github.com/kaminaris/MaxDps-Warlock",
  "total_bytes": 338947,
- "upstream_commit": {
-  "date": "2026-12-27T05:01:10Z",
-  "message": "Update All Forever",
-  "sha": "d095f41b7e680d767cc7324b403c6ff4a8f2280a"
- }
+ "upstream_commit": {}
 }

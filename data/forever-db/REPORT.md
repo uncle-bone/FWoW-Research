@@ -10,7 +10,7 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | spells | 190 (4 only here) | 0 (0 only here) | 19470 (0 only here) | 0 (0 only here) |
 | client | 0 (0 only here) | 0 (0 only here) | 32080 (4919 only here) | 0 (0 only here) |
 | questie | 15681 (5139 only here) | 7604 (756 only here) | 24569 (246 only here) | 6185 (193 only here) |
-| att | 1855 (2 only here) | 304 (2 only here) | 15300 (3 only here) | 5237 (98 only here) |
+| att | 1855 (2 only here) | 304 (2 only here) | 15304 (3 only here) | 5237 (98 only here) |
 | vmangos | 10381 (0 only here) | 9354 (492 only here) | 17707 (0 only here) | 4433 (0 only here) |
 | cmangos | 10384 (0 only here) | 10743 (650 only here) | 17718 (0 only here) | 4245 (0 only here) |
 | pfquest | 10385 (4 only here) | 8985 (19 only here) | 17712 (0 only here) | 4433 (0 only here) |

@@ -943,8 +943,8 @@
    "sha256": "31e331a925e82899375b125b10cf1b0d9de06bc0a1e7308e08a1fa6cb062fb44"
   },
   "docs/consumables.md": {
-   "bytes": 46301,
-   "sha256": "93cdeb2a8b3c7e06786c4b2bba5aea25c7ec4c07732ca0f5e449416646237fa6"
+   "bytes": 46665,
+   "sha256": "b41da142350130d48560c35f870c8a96769fdc124be031f21602cab51b15c306"
   },
   "docs/evidence/EV-0001-thrash-blade-area-strike-rolls.md": {
    "bytes": 1300,
@@ -1167,8 +1167,8 @@
    "sha256": "14ce9912082c85d5471ce0b69c4e58891041cb6cb5b1780e0adcc4c4b290119c"
   },
   "docs/evidence/EV-0062-vindication-and-seal-of-the-crusader.md": {
-   "bytes": 2029,
-   "sha256": "035a800daf98aba5e537b570bc5988c4ae9bc5e4c726801a3c87262164b893e8"
+   "bytes": 10443,
+   "sha256": "dc4b6f291ee1fd06679fa078b7098274fb93dd9d4ff72b59695f22a3d9c19cf5"
   },
   "docs/evidence/EV-0063-sanctified-judgement-benediction-refund.md": {
    "bytes": 3326,
@@ -1955,8 +1955,8 @@
    "sha256": "c0ded30af1b322375579381e1265c58f842d4a891215a145728a70df2b6a506c"
   },
   "docs/evidence/EV-0270-arcanite-dragonling.md": {
-   "bytes": 34790,
-   "sha256": "416cc43ce530a20d34b127a53434b47e9b6825868c6d7397999e0b2001c98672"
+   "bytes": 36586,
+   "sha256": "94845f904367b633006a198df8e4eafbe859334a724a24a2012a31bf29b17a4d"
   },
   "docs/evidence/EV-0271-proc-rate-of-treants-bane.md": {
    "bytes": 3313,
@@ -2275,8 +2275,8 @@
    "sha256": "563b6811c4679998f1f629939789075324ae4eb4580e01ff89a1d91b4715ffd3"
   },
   "docs/evidence/EV-0356-imbue-striking-chance-icd-and-rolls.md": {
-   "bytes": 8162,
-   "sha256": "1b9d73dcffb3fe5875831d380bdab56375d5451a9f6966628a689cb7e7634705"
+   "bytes": 34124,
+   "sha256": "6a59d03d6858571702bceff62a117e3368dda8553910520e3ebd18a2b73cdb90"
   },
   "docs/evidence/EV-0357-hunter-base-attributes-at-60.md": {
    "bytes": 8340,
@@ -2595,8 +2595,8 @@
    "sha256": "09c80245412f4dbef29a1755c7aa887ade2dc25738796da231a1f6ab85552e4f"
   },
   "docs/spell_data/procs.md": {
-   "bytes": 27330,
-   "sha256": "d40d44ae41f3a614a3cd273a6204199c0a7b30e1238a38dadd33eaa80612f47f"
+   "bytes": 27516,
+   "sha256": "119d106fb95bc7fee380eb354e88e9c123d02b3745c3da9751cd7b517328cbba"
   },
   "docs/spell_data/reading-by-hand.md": {
    "bytes": 12723,
@@ -2779,8 +2779,8 @@
    "sha256": "bcf45a6ab54bf278255c4c1397071d8dd193c1ba7f41a0bdd4f5758d85a05bcf"
   },
   "sim/common/forever/consumables_juju_flurry.go": {
-   "bytes": 1525,
-   "sha256": "44ccc2e0117e86590f025f9cf3eb9aa714498be338e7465ac1fbf164aca9ce9c"
+   "bytes": 1577,
+   "sha256": "ceb425351af52373418f906f96409be9cd869fe159f6961cd00c2486088f1e7e"
   },
   "sim/common/forever/consumables_juju_flurry_test.go": {
    "bytes": 2915,
@@ -2947,8 +2947,8 @@
    "sha256": "30e5e0d6320dd2b22dfb4be28cb3940f44ddba6750e58ad821b130afb08e1ce5"
   },
   "sim/common/shared/consumable_imbues_test.go": {
-   "bytes": 30625,
-   "sha256": "45bb7fe218742e756a6ff1efc472ea15c8edaf7283c3c14ac45cf4ce76f79c78"
+   "bytes": 33082,
+   "sha256": "d60a0e022e28099da254738807215ac9522bbd55d4d745e072af733396428747"
   },
   "sim/common/shared/consumable_potion.go": {
    "bytes": 13432,
@@ -2975,8 +2975,8 @@
    "sha256": "d4904a0a44dd9579468c4ef718200b24d8591c9ed5dca1a9226f972c4852e59a"
   },
   "sim/common/shared/item_sets.go": {
-   "bytes": 10856,
-   "sha256": "94b45804748ba86b91ae0bd2308c90f0c127cb724a0b8a9360e9f2666221994c"
+   "bytes": 12653,
+   "sha256": "b6746f85e84b11289eeb369ea5091ae97a4c75a48101767832962021d088a591"
   },
   "sim/common/shared/item_sets_test.go": {
    "bytes": 1455,
@@ -3931,8 +3931,8 @@
    "sha256": "f3277b267be27bdc9c999ac87dc1f0bb9ef57b7d16d224c72916fb31efbeb454"
   },
   "sim/core/procs.go": {
-   "bytes": 16175,
-   "sha256": "20b8cd7799fc5a104e66f24deb581d13ef6b9a4da73d27f1478192a241d57977"
+   "bytes": 17235,
+   "sha256": "d1971c43d9d52dbaa4895bc96aeced564dcd4e7572f1f5a93bb0286d34594784"
   },
   "sim/core/procs_test.go": {
    "bytes": 7796,
@@ -4359,8 +4359,8 @@
    "sha256": "ac468084a101130d4b970c7f8019e0690d22774d864bd6c2603eb2dba68873b1"
   },
   "sim/core/spelldata/resolve_proc.go": {
-   "bytes": 11877,
-   "sha256": "e92e1e97778540e409a89505a3d04b024706c1b770f6d7cdc2d1f78771faa053"
+   "bytes": 11492,
+   "sha256": "7c93dd143fdf4cd8a9fd2eb2b5fa9c7bf0e685a2405cecaa1b8c88cb99909015"
   },
   "sim/core/spelldata/resolve_proc_test.go": {
    "bytes": 20599,
@@ -4435,8 +4435,8 @@
    "sha256": "aece2efc42040a2c6561188de8a6242e2d2efc4b19e2a557a2b41021281c7824"
   },
   "sim/core/stats/stats.go": {
-   "bytes": 23840,
-   "sha256": "28a480e128c0c2e73c31ad9e7277e45a0b0e43db38744e946a47b06eb84d0a1a"
+   "bytes": 23850,
+   "sha256": "1f8c9ec67b6e23826688628842f24e6912e70f94d44d73f54bd7544051d3e065"
   },
   "sim/core/stats/stats_test.go": {
    "bytes": 4320,
@@ -4543,8 +4543,8 @@
    "sha256": "db237bef5f416135ea0de1cad46432b1e66c0a2e73db0ba5c0fc1a0638d0452f"
   },
   "sim/core/unit.go": {
-   "bytes": 46828,
-   "sha256": "78027174ecfe2cc067a1dabd686c6b582e2b1356a62755a9ecb038b24c418167"
+   "bytes": 46838,
+   "sha256": "73218d1145bf222b48f9a322e5c41e28c303a2e833c7b922ea3d3e59432e8055"
   },
   "sim/core/utils.go": {
    "bytes": 9051,
@@ -4575,8 +4575,8 @@
    "sha256": "7e4353d4c2e5815be16a28ea1cf4a4a82747ae1c6311adfc0b28c6d624f0912a"
   },
   "sim/core/weapon_speed_ppm_test.go": {
-   "bytes": 1137,
-   "sha256": "8dc3a466df2520b9c39126790d9c524d9a9f203f643b8ad8abf35724dbf97dee"
+   "bytes": 2404,
+   "sha256": "ba97381d861825ffb6e2bb2aa7039773fd3f995b0ae146eb4b0f3c8469486887"
   },
   "sim/core/weapon_table_dps_test.go": {
    "bytes": 1455,
@@ -4687,8 +4687,8 @@
    "sha256": "0205549293e9fbba7ecbcd0e756c5f4bc9e1ea8f3d55b029a008e4258463ec3a"
   },
   "sim/druid/feralbear/mechanics_test.go": {
-   "bytes": 32227,
-   "sha256": "b7116bfee00c3530dd64dcdcd55c79ebcb457892bf109df6dd8dbb0e62356266"
+   "bytes": 33535,
+   "sha256": "45d75f86e23e6ab258b8597698d9bd91f231f36a617bec5589684ee53bf270be"
   },
   "sim/druid/feralbear/rotation_test.go": {
    "bytes": 25913,
@@ -4815,8 +4815,8 @@
    "sha256": "03e6f0276e33762aaaf880732b7c20fc0b0e10ab860a3eec4942b800caa3d522"
   },
   "sim/druid/omen_of_clarity.go": {
-   "bytes": 4083,
-   "sha256": "bff3aac2c8236abafac34aff5b2061171c937442ab45f72a3ca6f26b6fcc1a2a"
+   "bytes": 4268,
+   "sha256": "9e34202b4e44ef0002d463a44007e92a8e332cfd9a58879c2dfd3f6fb5731d3b"
   },
   "sim/druid/poised.go": {
    "bytes": 1923,
@@ -5455,8 +5455,8 @@
    "sha256": "1b471994b93088588c7408b2bfb64628fa320ca1effafb657e878e502d12d97b"
   },
   "sim/paladin/retribution/TestRetribution.results": {
-   "bytes": 54696,
-   "sha256": "39d841733d738876b1350eebf06f1355ce626811eaba1c03e47f57123ed5fc34"
+   "bytes": 54697,
+   "sha256": "79c87d326807912f355be2527af3941081cb820bc115be9635454df02895e092"
   },
   "sim/paladin/retribution/conviction_test.go": {
    "bytes": 7539,
@@ -5483,16 +5483,16 @@
    "sha256": "05304515ea150606d400ce7a4d55085ba6e49c49c59a908de3e4816c8cb70da7"
   },
   "sim/paladin/retribution/seal_of_the_crusader_test.go": {
-   "bytes": 4831,
-   "sha256": "515f26eedd26f142e008adb84b7c09b8e095a5917beba39aac0a0eeceb598119"
+   "bytes": 4807,
+   "sha256": "c708179ab820591c2652c4bed80bb54af996c45a85d40b4d08d3ecee9b94357e"
   },
   "sim/paladin/retribution/taken_bonus_test.go": {
    "bytes": 8562,
    "sha256": "f160c37550f605606a44721a41ce874602c511a09f995c11b7357d6c7ff107cd"
   },
   "sim/paladin/retribution/unsealed_wrath_test.go": {
-   "bytes": 15912,
-   "sha256": "032dd9c1be5ac80b4b4a2a252275b05a6e8c2aaaab70146cf54c4d2891d20537"
+   "bytes": 17834,
+   "sha256": "4ca0ea66a26be81596c6631c4d9d892ac279f82b32deabd69a2edd56f789fd35"
   },
   "sim/paladin/retribution_aura.go": {
    "bytes": 966,
@@ -5503,8 +5503,8 @@
    "sha256": "562767eff32d4cf4a7d7d1f6eb77440a890de092fe40028ac34fe88d8be98e72"
   },
   "sim/paladin/seal_of_command.go": {
-   "bytes": 5680,
-   "sha256": "379bf6a43851110b499f08bd6fc185c7927c81e1010953811d2a70b80c74123a"
+   "bytes": 5759,
+   "sha256": "1a9f046b534713622aa9e2099c72e311c5284889084c9f42fbedb599073ddfd0"
   },
   "sim/paladin/seal_of_fury.go": {
    "bytes": 5306,
@@ -5563,8 +5563,8 @@
    "sha256": "ac1c1740e47853d95802c1c0e71c321480693fa39826bce1f279a73b392cc454"
   },
   "sim/paladin/talents_retribution.go": {
-   "bytes": 14190,
-   "sha256": "044f1e7cf540d876dbee5511bba2096d5bdb314751dd902a1f31807f00244364"
+   "bytes": 14231,
+   "sha256": "2be9670ab0c6752e9b06c30bf6324ffd78802c3d5cf5224c0676b05b7b1f70f8"
   },
   "sim/paladin/templars_bulwark.go": {
    "bytes": 1574,
@@ -6464,7 +6464,7 @@
   },
   "sim/siml/testdata/builds/paladin_retribution_holy_shock.json": {
    "bytes": 2905,
-   "sha256": "2913470191fcfb1b91b657f342318f42b4a4c4bc17c14a6cd96dc862c41a2c90"
+   "sha256": "811c2d821a9d12b7a746b7da9e2c5bc19b65cd7801e64e5f8efa423ca3d6d9b1"
   },
   "sim/siml/testdata/builds/paladin_retribution_unsealed_wrath.json": {
    "bytes": 2875,
@@ -18144,7 +18144,7 @@
   },
   "ui/specs/paladin/retribution/builds/holy_shock.siml": {
    "bytes": 840,
-   "sha256": "30ac4cc3309b3786d6fc4b24cc1044352e16f911ac1c76ee3efbbb348a1ba0e9"
+   "sha256": "fb615e5df699fa952c6c5edfda348169fa037721143a4676a60a2df211c3c278"
   },
   "ui/specs/paladin/retribution/builds/unsealed_wrath.siml": {
    "bytes": 800,
@@ -18295,8 +18295,8 @@
    "sha256": "fa281b6d34f1a8b1542e1d6ce7a2acc61506ff7d103f0a20ea046436156a506f"
   },
   "ui/specs/rogue/dps/presets.ts": {
-   "bytes": 10433,
-   "sha256": "a0e28eb8e45f9558dd47c22812de954a6ca2dbf3a59e13c26ef16b9a164695c7"
+   "bytes": 10432,
+   "sha256": "c7d648751abf877dd4207229f79c9560d326f9c674946a92cd9c1671177eeaab"
   },
   "ui/specs/rogue/dps/spec.test.ts": {
    "bytes": 4733,
@@ -20567,12 +20567,8 @@
    "sha256": "20f5c54ffba69d33b9ad73e9d48f8bd7af0faf9d39b9dc533a28864f1a04e008"
   }
  },
- "last_changed_utc": "2026-12-31T16:43:14Z",
+ "last_changed_utc": "2027-01-01T17:07:14Z",
  "source": "https://github.com/wowsims/forever",
- "total_bytes": 68101533,
- "upstream_commit": {
-  "date": "2026-12-31T16:07:27Z",
-  "message": "Merge pull request #1892 from wowsims/hunter/base-stats",
-  "sha": "21793274c3355ca58c41c7288b7c29d277e79f45"
- }
+ "total_bytes": 68148034,
+ "upstream_commit": {}
 }

@@ -422,9 +422,5 @@
  "last_changed_utc": "2026-12-22T19:56:58Z",
  "source": "https://github.com/alcaras/forever-ref",
  "total_bytes": 40619518,
- "upstream_commit": {
-  "date": "2026-12-16T02:20:54Z",
-  "message": "Data refresh: build 1.60.2.71347, QuestieDB 5c14272",
-  "sha": "83b16814351da72f283c73d72bb6cf13eb979737"
- }
+ "upstream_commit": {}
 }

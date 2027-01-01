@@ -71,6 +71,15 @@
 				"limit": 10,
 				"period": 60
 			}
+		},
+		// What Claude's runs send back. High enough for several runs behind one address.
+		{
+			"name": "ANSWER_LIMIT",
+			"namespace_id": "4804",
+			"simple": {
+				"limit": 120,
+				"period": 60
+			}
 		}
 	],
 	"observability": {

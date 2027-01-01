@@ -2,6 +2,10 @@
 
 Trade-offs in this project, newest first. One line each, with the date and who decided when it was the owner.
 
+- **2026-12-31, owner:** the weekly report draws charts over several weeks, such as everyone's DPS on one boss with the average of all as a dashed line. DPS and HPS are Warcraft Logs' numbers for ranked kills, so wipes are not in them.
+- **2026-12-31:** at most eight players are in color in a chart, because more colors cannot be told apart. The others are gray lines that are named on hover, and the table below has every number.
+- **2026-12-31:** a dashboard is a list of kept plans in the visitor's browser, worked out again for the week on screen. It costs no run of Claude, but it is not shared between devices or people.
+- **2026-12-31, owner:** only the owner's address may ask questions. The Worker compares it itself with a secret, on top of Cloudflare Access, and starts at most 50 runs a day.
 - **2026-12-30:** Claude turns a question about the weekly report into a plan and the page works out the numbers, so an answer cannot hold an invented one. The cost is that only what the plan can express can be asked.
 - **2026-12-30, owner:** a scheduled Claude Code task with a fire URL reads the questions, not the Claude API, so there is no API key and no separate bill. The cost is about 15 seconds an answer and 30 new questions an hour for everyone together.
 - **2026-12-30, owner:** only asking needs Cloudflare Access; the rest of the site stays open. The Worker checks Access's token as well, so a wrong path in its settings turns asking off instead of opening it to everyone.

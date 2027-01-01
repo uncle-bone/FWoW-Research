@@ -1,5 +1,30 @@
 # Changelog
 
+## 2027.01.01
+
+- New loot: 9 items.
+  - Wailing Caverns, Shared: Pattern: Brawler's Leather Pants (252792)
+  - Shadowfang Keep, Shared: Pattern: Brawler's Leather Pants (252792)
+  - Shadowfang Keep, Trash: Pattern: Brawler's Leather Armor (252771)
+  - Sunken Temple, Avatar of Hakkar: Pattern: Mender's Leather Gauntlets (252871)
+  - Blackrock Depths, Emperor Dagran Thaurissan: Red Winter Hat (21524)
+  - Dire Maul (East), Hydrospawn: Essence of Water (7080)
+  - Dire Maul (North), Guard Mol'dar: Gordok Shackle Key (18250)
+  - Dire Maul (West), Trash: Orphic Bracers (18337)
+  - The Barrow Deeps, Trash: Pattern: Wild Leather Armor Kit (279307)
+- Loot gone: 3 items.
+  - Wailing Caverns, Lord Pythas: Pattern: Brawler's Leather Pants (252792)
+  - Stratholme (Service Gate), Ramstein the Gorger: Blasthorn Bow (15288)
+  - The Barrow Deeps, Trash: Essence of Water (7080)
+- Chances updated from players' drops: 599 loot rows.
+- Where else items drop: 2808 items, from 1842 creatures and 486 objects (68 new, 594 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 375 bosses, 38 instances, 6712 item references, 6344 items; everything matches.
+
+## 2026.12.31.3
+
+- Where else items drop: 2740 items, from 1812 creatures and 480 objects (4 new, 25 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 375 bosses, 38 instances, 6638 item references, 6287 items; everything matches.
+
 ## 2026.12.31.2
 
 - New loot: 3 items.

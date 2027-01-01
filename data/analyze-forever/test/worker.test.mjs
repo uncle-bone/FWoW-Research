@@ -11,7 +11,7 @@ const ORIGIN = 'https://analyzeforever.aroncreates.com';
 const TEAM = 'https://team.cloudflareaccess.com';
 const { privateKey, publicKey } = await generateKeyPair('RS256');
 const stranger = await generateKeyPair('RS256');
-let mf, bare, open, gated, calls, human, discordStatus, wcl, claude, address = 0;
+let mf, bare, open, gated, unlisted, calls, human, discordStatus, wcl, claude, address = 0;
 
 function outside(request) {
   const url = new URL(request.url);
@@ -42,6 +42,9 @@ function outside(request) {
   throw new Error('Unexpected request to ' + url.hostname);
 }
 
+/** Everyone the tests sign in as, but for one stranger. */
+const ASK_EMAILS = ['other@example.com', ...Array.from({ length: 200 }, (_, i) => `Raider${i}@example.com`)].join(', ');
+
 before(async () => {
   const { output } = await build({
     configFile: false, publicDir: false, logLevel: 'error', ssr: { noExternal: true, target: 'webworker' },
@@ -59,13 +62,14 @@ before(async () => {
     bindings: { ...vars, ...secrets },
     outboundService: outside,
   }));
-  mf = make({ TURNSTILE_SECRET: 'test', DISCORD_WEBHOOK_URL: 'https://discord.test/hook', WCL_CLIENT_ID: 'id', WCL_CLIENT_SECRET: 'test', CLAUDE_ASK_URL: 'https://claude.test/fire', CLAUDE_ASK_TOKEN: 'ask-token', ACCESS_TEAM: 'team', ACCESS_AUD: 'aud', ASK_LOCAL: '1' });
+  mf = make({ TURNSTILE_SECRET: 'test', DISCORD_WEBHOOK_URL: 'https://discord.test/hook', WCL_CLIENT_ID: 'id', WCL_CLIENT_SECRET: 'test', CLAUDE_ASK_URL: 'https://claude.test/fire', CLAUDE_ASK_TOKEN: 'ask-token', ACCESS_TEAM: 'team', ACCESS_AUD: 'aud', ASK_EMAILS, ASK_LOCAL: '1' });
   bare = make({});
-  gated = make({ ACCESS_TEAM: 'team', ACCESS_AUD: 'aud' });
+  gated = make({ ACCESS_TEAM: 'team', ACCESS_AUD: 'aud', ASK_EMAILS });
+  unlisted = make({ CLAUDE_ASK_URL: 'https://claude.test/fire', CLAUDE_ASK_TOKEN: 'ask-token', ACCESS_TEAM: 'team', ACCESS_AUD: 'aud', ASK_LOCAL: '1' });
   open = make({ CLAUDE_ASK_URL: 'https://claude.test/fire', CLAUDE_ASK_TOKEN: 'ask-token', ASK_LOCAL: '1' });
-  await Promise.all([mf.ready, bare.ready, open.ready, gated.ready]);
+  await Promise.all([mf.ready, bare.ready, open.ready, gated.ready, unlisted.ready]);
 });
-after(() => Promise.all([mf?.dispose(), bare?.dispose(), open?.dispose(), gated?.dispose()]));
+after(() => Promise.all([mf?.dispose(), bare?.dispose(), open?.dispose(), gated?.dispose(), unlisted?.dispose()]));
 beforeEach(() => {
   calls = [];
   human = { success: true, action: 'report', hostname: new URL(ORIGIN).hostname };
@@ -229,7 +233,7 @@ test('one address can pass on 60 questions a minute', async () => {
 
 // ---------- Questions about the weekly report ----------
 
-const PLAN = { cannot: '', week: 'shown', values: [{ measure: 'parse', of: [], change: false }], order: 'highest', role: 'healer', classes: [], specs: [], players: [], minBosses: 3, limit: 10 };
+const PLAN = { cannot: '', week: 'shown', values: [{ measure: 'parse', of: [], change: false }], order: 'highest', role: 'healer', classes: [], specs: [], players: [], minBosses: 3, limit: 10, chart: false, weeks: 1 };
 const token = ({ email = `raider${address}@example.com`, issuer = TEAM, audience = 'aud', expires = '1h', key = privateKey } = {}) =>
   new SignJWT({ email }).setProtectedHeader({ alg: 'RS256', kid: 'k' }).setIssuer(issuer).setAudience(audience).setIssuedAt().setExpirationTime(expires).sign(key);
 const QUESTION = { question: 'Who were the top healers?', context: { weeksAgo: 1, raids: [{ name: 'Hyjal Summit', bosses: ['Anara Chillwind'] }] }, earlier: [] };
@@ -277,6 +281,15 @@ test('a question without a valid Access token never reaches Claude', async () =>
   assert.deepEqual(calls, []);
 });
 
+test('an account that Access lets in but that is not on the list never reaches Claude', async () => {
+  const jwt = await token({ email: 'stranger@example.com' });
+  assert.equal((await askWeek(QUESTION, { jwt })).status, 403);
+  assert.equal((await state('x', jwt))[0], 403);
+  // Without a list nobody may ask, not even with ASK_LOCAL set.
+  assert.equal((await askWeek(QUESTION, { to: unlisted, jwt: await token() })).status, 503);
+  assert.deepEqual(calls, []);
+});
+
 test('questions are off without Access, and open locally with ASK_LOCAL', async () => {
   assert.equal((await askWeek(QUESTION, { to: bare })).status, 503);
   assert.equal((await askWeek(QUESTION, { to: open })).status, 200);
@@ -321,4 +334,16 @@ test('one person can ask ten questions a minute', async () => {
   const statuses = [];
   for (let i = 0; i < 11; i++) statuses.push((await askWeek(QUESTION, { jwt })).status);
   assert.deepEqual([statuses.slice(0, 10).every((s) => s === 200), statuses[10]], [true, 429]);
+});
+
+// Last: it uses up the day's runs.
+test('the same question asked twice at once starts one run, and a day has a limit', async () => {
+  const same = await Promise.all([1, 2].map(async () => (await askWeek(own('twice?'), { to: open })).json()));
+  const again = await (await askWeek(own('twice?'), { to: open })).json();
+  assert.ok(same.some(({ id }) => id === again.id));
+  let status = 200, tries = 0;
+  // Signed in as another person each time, because one person can only ask ten a minute.
+  while (status === 200 && tries++ < 60) status = (await askWeek(own(`many ${tries}?`), { jwt: await token({ email: `raider${100 + tries}@example.com` }) })).status;
+  assert.equal(status, 503);
+  assert.ok(calls.length <= 52, String(calls.length));
 });

@@ -1,6 +1,6 @@
 {
  "source": "Wowhead",
- "checked": "2026-12-28",
+ "checked": "2026-12-31",
  "specs": {
   "warrior-fury": {
    "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/stat-priority-pve-dps",
@@ -934,7 +934,7 @@
   },
   "druid-feral-tank": {
    "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/stat-priority-pve-tank",
-   "updated": "2026-12-06",
+   "updated": "2026-12-31",
    "speculative": false,
    "lists": [
     {

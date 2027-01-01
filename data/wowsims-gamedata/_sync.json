@@ -5114,9 +5114,5 @@
  "last_changed_utc": "2026-12-25T15:57:53Z",
  "source": "https://github.com/wowsims/gamedata",
  "total_bytes": 34496094,
- "upstream_commit": {
-  "date": "2026-12-25T04:12:12Z",
-  "message": "Hotfix: 1.60.1.71619 hotfix 115238, 17063419 (2026-12-25) (#615)",
-  "sha": "4c6da28aee693b8c3eb1a6f3916eb44df4efc38d"
- }
+ "upstream_commit": {}
 }

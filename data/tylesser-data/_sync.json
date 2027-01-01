@@ -190,9 +190,5 @@
  "last_changed_utc": "2026-12-22T19:56:27Z",
  "source": "https://github.com/Tylesser/TylesserData",
  "total_bytes": 5153628,
- "upstream_commit": {
-  "date": "2026-12-15T00:14:27Z",
-  "message": "Data update 1.3.1",
-  "sha": "56daa4e8a281ccc8a094e4643bf4bdee29b0945c"
- }
+ "upstream_commit": {}
 }

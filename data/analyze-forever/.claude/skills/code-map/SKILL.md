@@ -34,7 +34,7 @@ When you add, move or delete a source file, change its line here (`test/code-map
 | Game patch | `src/analysis/gameVersion.ts`; steps in `docs/game-versions.md` |
 | Analysis Reference page or text | `src/reference/`, tested by `test/reference.test.mjs` |
 | Problem reports or the Discord bot | `worker/`, `src/components/ReportProblem.tsx`; `docs/discord-bot.md` |
-| Questions about the weekly report | `src/components/AskReport.tsx`, `src/analysis/ask.ts`, `worker/ask.ts`; `docs/ask.md` |
+| Questions, charts and the dashboard of the weekly report | `src/components/AskReport.tsx`, `WeekAnswer.tsx`, `WeekChart.tsx`, `src/analysis/ask.ts`, `worker/ask.ts`; `docs/ask.md` |
 
 ## `src/`
 
@@ -87,7 +87,8 @@ When you add, move or delete a source file, change its line here (`test/code-map
 
 ## `src/components/`
 
-* `AskReport.tsx` - the question box in the weekly report and its answers.
+* `AskReport.tsx` - the question box in the weekly report and the dashboard of kept questions.
+* `WeekAnswer.tsx`, `WeekChart.tsx` - what a question's plan gives: a ranking, or lines over several weeks with their table.
 * `Overview.tsx`, `Preparation.tsx`, `Gameplay.tsx`, `Replay.tsx` - the four tabs. `Replay.tsx` (676 lines) holds the panels and controls.
 * `ReplayStage.tsx` - playback, camera controls and timeline around the 3D scene.
 * `Callouts.tsx`, `AddPanel.tsx` - callout lines and add damage in the replay.

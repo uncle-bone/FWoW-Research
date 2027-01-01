@@ -71,6 +71,8 @@ const bot = (env: Env) => botAt(env, '');
 
 /** Only keys that look right reach the bot, which knows the ones it gave out. */
 async function handleAnswer(request: Request, env: Env, kind: 'answer' | 'plan') {
+  // Open to everyone, and each one is looked up by the bot.
+  if (!(await env.ANSWER_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? '' })).success) return reply(429, 'Too many answers. Try again in a minute.');
   if (Number(request.headers.get('Content-Length') ?? 0) > MAX_ANSWER) return reply(413, 'The answer is too large.');
   const text = await request.text();
   if (text.length > MAX_ANSWER) return reply(413, 'The answer is too large.');

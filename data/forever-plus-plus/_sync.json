@@ -3146,9 +3146,5 @@
  "last_changed_utc": "2026-12-31T16:42:19Z",
  "source": "https://github.com/xIGBClutchIx/ForeverPlusPlus",
  "total_bytes": 16089462,
- "upstream_commit": {
-  "date": "2026-12-30T21:21:43Z",
-  "message": "feat(unitframes): light up the party or raid frame under the mouse",
-  "sha": "da3253bd10a5d15993dd22833296e10f35b984bf"
- }
+ "upstream_commit": {}
 }

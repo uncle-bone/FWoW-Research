@@ -43,4 +43,35 @@
 .week-reason, .week-rules { margin: 0; padding: 0 16px 8px; white-space: normal; }
 .week-rules { padding-top: 8px; }
 .week-page .week-answer { width: auto; min-width: 50%; }
+.week-page .week-answer.week-wide { width: 100%; }
+.week-question button, .week-question .muted { margin-left: 12px; font-weight: 400; }
+.week-question button { padding: 3px 10px; font-size: 13px; }
+.week-dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(660px, 100%), 1fr)); gap: 16px; align-items: start; }
+.week-dashboard > .card { min-width: 0; }
+.week-dashboard .prep-title { white-space: normal; overflow-wrap: anywhere; }
+.week-bar { width: 45%; min-width: 160px; }
+.week-bar > div { position: relative; height: 14px; }
+.week-bar i { position: absolute; top: 0; bottom: 0; min-width: 1px; border-radius: 0 4px 4px 0; background: #338ced; }
+.week-bar i.below { border-radius: 4px 0 0 4px; background: #eb6263; }
+.week-time { padding-bottom: 8px; }
+.week-time h4 { margin: 0; padding: 0 16px 6px; font-size: 14px; }
+.week-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0 16px 8px; font-size: 13px; color: var(--secondary); }
+.week-legend i, .week-tip i { display: inline-block; width: 16px; height: 2px; margin-right: 6px; vertical-align: middle; }
+.week-legend .gray { background: var(--control-line); }
+.week-legend .dashed, .week-tip .dashed { height: 0; border-top: 2px dashed var(--secondary); }
+.week-chart { position: relative; margin: 0 16px 8px; }
+.week-chart svg { display: block; }
+.week-chart svg:focus-visible { outline: 1px solid var(--gold); }
+.week-chart text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.week-chart path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.week-chart .grid { stroke: var(--line); }
+.week-chart .cross { stroke: var(--control-line); }
+.week-chart .rest { stroke: var(--control-line); opacity: .5; }
+.week-chart .rest circle { fill: var(--control-line); stroke: none; }
+.week-chart .near { stroke: var(--text); opacity: 1; }
+.week-chart .average { stroke: var(--secondary); stroke-width: 1.5; stroke-dasharray: 6 4; stroke-linecap: butt; }
+.week-chart .picked path { stroke-width: 2; }
+.week-chart .picked circle { stroke: var(--panel); stroke-width: 2; }
+.week-tip { position: absolute; top: 8px; z-index: 1; padding: 8px 10px; border: 1px solid var(--control-line); background: var(--panel-2); font-size: 13px; pointer-events: none; white-space: nowrap; }
+.week-average td { border-top: 1px solid var(--control-line) !important; color: var(--secondary); }
 .week-all { margin: 8px 16px 0; padding: 4px 10px; font-size: 13px; }

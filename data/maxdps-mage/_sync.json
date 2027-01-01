@@ -126,9 +126,5 @@
  "last_changed_utc": "2026-12-27T03:44:30Z",
  "source": "https://github.com/kaminaris/MaxDps-Mage",
  "total_bytes": 294759,
- "upstream_commit": {
-  "date": "2026-12-04T07:21:05Z",
-  "message": "Update All Forever",
-  "sha": "85a98bd29bb79729674a952c87f422d823eaca40"
- }
+ "upstream_commit": {}
 }

@@ -111,36 +111,36 @@
    "sha256": "4d5569334b1a92e82a0ee83b259e76166ff06959d2279ba5c65ec51b724dd314"
   },
   "data/bis.json": {
-   "bytes": 189943,
-   "sha256": "4493aa807f5ab37253ed4b4a9a43b15955a83011f2796ee5b06a6c069e2fb0ac"
+   "bytes": 189953,
+   "sha256": "98ccc72a4023fb6c1f81b882ec8c60e4b7ecd7b2e5a8f3bc9737070e8a3df972"
   },
   "data/enchants.json": {
    "bytes": 77022,
    "sha256": "e5a23bb8674a48e6cd5f16ee799ade7909bd9cfeef0ce87e3203f68731a96e48"
   },
   "data/gear-stats.json": {
-   "bytes": 142235,
-   "sha256": "f22738cec55cb336e3f030c32325a4e547b86905059cd90d4b6ad1dff0bce83e"
+   "bytes": 142137,
+   "sha256": "f047e9e2375611b884090276a815c58de1e0859aec8ef2281cea393f1967e86a"
   },
   "data/gear.json": {
-   "bytes": 642112,
-   "sha256": "127572abc410028986238884f858363e382da937a1a2d151b5b6c13df56ac983"
+   "bytes": 642143,
+   "sha256": "7e2e48100a21c52d393f7028e27dd1432c6b78f0c5608b6bcaa0c2801131f481"
   },
   "data/item-info.json": {
-   "bytes": 3131,
-   "sha256": "8518b9743152932da1dd2ffe2e9fa6a7751e0b7b0e2c5f26ef62884a98eaee8d"
+   "bytes": 3143,
+   "sha256": "8608d93434518900337ce739c3147dc5dc988389ad358e4c66dceb121c48e661"
   },
   "data/item-src.json": {
-   "bytes": 111339,
-   "sha256": "10f0c690838c6fdc10ba5cafc7186df530986f48eeb17cbda91ce485496a7c17"
+   "bytes": 111710,
+   "sha256": "d6855900e3915bfc921fa8559819b103f449fb2e0a4588d4bafa994576cc646f"
   },
   "data/items.json": {
-   "bytes": 217390,
-   "sha256": "9f81517d0cee40f93439b13892ba4391b58b1a2d89f383880b91d55edb3e675e"
+   "bytes": 218520,
+   "sha256": "96aa24ab967ed474014d416ea531dbd47d8ecc5cb9095945d8db8f59ec9cd7b3"
   },
   "data/logs.json": {
-   "bytes": 33212,
-   "sha256": "3b8441cced12a764bcbb4e54ac67482e46eb52bea564d15dcb2c4ce5b78ab4f5"
+   "bytes": 33218,
+   "sha256": "23322d2e4dd0fa10bc1e90edd2d624e513077ce2d6ca885a1546748e4bb04afa"
   },
   "data/pvp.json": {
    "bytes": 6225,
@@ -148,11 +148,11 @@
   },
   "data/raids.json": {
    "bytes": 26753,
-   "sha256": "4181af355fe33b3e0db69fb283c1da60ad152ab0637f3a16f2c1c5ef6dc6c2ce"
+   "sha256": "076f8e4b1cd448577c02af09fb8fa7adb8bceb958e0c3ae6e257b1a5581f1107"
   },
   "data/sims.json": {
-   "bytes": 45572,
-   "sha256": "979d6e4679562452ddfa4d3fbe15d0a68c21be77c8b1c0ab42580b57e1b87a86"
+   "bytes": 45566,
+   "sha256": "40aefe910e148e9a3359f07faddf4f928725e0b13fe09be657621d43b8fb1b6d"
   },
   "data/spells.json": {
    "bytes": 93187,
@@ -160,7 +160,7 @@
   },
   "data/stats.json": {
    "bytes": 25802,
-   "sha256": "136cbd25b3712df101e5d3005fd2c3b076877653dc2812b7697474f0ac059238"
+   "sha256": "6bf13e9d595dd0230c34c9cbab6f880c705bf948a274b9179eb488eac9abc3bf"
   },
   "data/talent-builds.json": {
    "bytes": 19492,
@@ -168,7 +168,7 @@
   },
   "data/talents.json": {
    "bytes": 56238,
-   "sha256": "f565cc7e75f9e6f87fec9bdcd30226b56ba3dc1e411e1dcc152ce36fd69ca529"
+   "sha256": "1ee3bc311f1c47c0b360acc68fa2de8cb41618efe7962fc5c40dd35377acfcf1"
   },
   "index.html": {
    "bytes": 6031,
@@ -224,7 +224,7 @@
   },
   "tools/guides/synced.json": {
    "bytes": 1279,
-   "sha256": "2d3dfd11f99a602fd634259f8dbbc55f193c1ab1ef93d07958d3958b4574607c"
+   "sha256": "5dc9b38476e6a83f99c0e00295002e9a076dff79c37ba75d4d30c881c43d84a8"
   },
   "tools/guides/update.py": {
    "bytes": 6921,
@@ -284,7 +284,7 @@
   },
   "tools/stats/wowhead_stats.json": {
    "bytes": 11245,
-   "sha256": "80ea2e25a7ecca2a721573c3a0e2c009d2a258127ab6ba9780962088e2982b6d"
+   "sha256": "5c931423f407d3ee85ec8c46c92cf8d8389f34fff3641ad426fb173cfa524537"
   },
   "tools/talents/build_guides.py": {
    "bytes": 4510,
@@ -299,12 +299,8 @@
    "sha256": "9b23664a218913e9ee4ca1bb5bcc190f2bf917a637a3bc5d40cdc7e53c0fff9f"
   }
  },
- "last_changed_utc": "2026-12-31T16:43:05Z",
+ "last_changed_utc": "2027-01-01T17:05:03Z",
  "source": "https://github.com/forevertiers/forevertiers.github.io",
- "total_bytes": 8448816,
- "upstream_commit": {
-  "date": "2026-12-31T15:31:05Z",
-  "message": "Gear stats: WoWSims Forever v1.0.177",
-  "sha": "5c2daafa0ddbf9ed4030c94d75e04f2c1e0938ed"
- }
+ "total_bytes": 8450272,
+ "upstream_commit": {}
 }

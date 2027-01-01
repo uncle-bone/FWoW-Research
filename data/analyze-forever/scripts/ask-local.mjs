@@ -21,6 +21,8 @@ function claude(text) {
 }
 
 createServer(async (request, response) => {
+  // Any website open in a browser here could reach this address, but not with this header. It is CLAUDE_ASK_TOKEN in .dev.vars.example.
+  if (request.headers.authorization !== 'Bearer local') return response.writeHead(401).end();
   let body = '';
   for await (const part of request) body += part;
   response.setHeader('Content-Type', 'application/json').end(JSON.stringify({ type: 'routine_fire' }));

@@ -36,6 +36,8 @@ export interface WeekParse {
   spec: string;
   role: Role;
   percent: number;
+  /** Healing per second for healers, damage per second for the rest. */
+  perSecond?: number;
 }
 
 /** What a log says beyond its pulls. */
@@ -149,6 +151,10 @@ export interface WeekPlayer {
   best: Record<number, BestParse>;
   /** Average of the best parses. */
   parse?: number;
+  /** Damage per second over their kills as tank or damage dealer: the average on each boss, then over the bosses. */
+  dps?: number;
+  /** The same for healing on their kills as healer. */
+  hps?: number;
   pulls: number;
   raids: RaidPart[];
   /** Undefined without prices. */
@@ -174,13 +180,21 @@ function mostCommon<T>(xs: T[]): T | undefined {
   return [...n].sort((a, b) => b[1] - a[1])[0]?.[0];
 }
 
+/** Each boss counts once, however often it was killed. */
+function perSecond(kills: (WeekParse & { boss: number })[]): number | undefined {
+  const bosses = new Map<number, number[]>();
+  for (const { boss, perSecond } of kills) if (perSecond !== undefined) bosses.set(boss, [...(bosses.get(boss) ?? []), perSecond]);
+  const averages = [...bosses.values()].map((xs) => sum(xs) / xs.length);
+  return averages.length ? sum(averages) / averages.length : undefined;
+}
+
 /**
  * Adds the logs up. `only` names, for a personal log from outside the guild, the players it was read for: the
  * others in that raid set its median but get no row. `counts` keeps only some bosses, for one raid on its own.
  */
 export function compileWeek(logs: WeekLog[], details: ReadonlyMap<string, WeekDetail>, only: ReadonlyMap<string, ReadonlySet<string>> = new Map(), counts: (encounterID: number) => boolean = () => true): Week {
   const own = ownPulls(logs, new Set(only.keys()));
-  const rows = new Map<string, WeekPlayer & { kills: WeekParse[] }>();
+  const rows = new Map<string, WeekPlayer & { kills: (WeekParse & { boss: number })[] }>();
   const bosses = new Map<number, WeekBoss>();
   let copper = 0;
   for (const log of logs) {
@@ -213,7 +227,7 @@ export function compileWeek(logs: WeekLog[], details: ReadonlyMap<string, WeekDe
       const row = rows.get(parse.name), boss = encounter.get(parse.fight);
       if (!row || boss === undefined || wanted && !wanted.has(parse.name)) continue;
       row.character = parse.character;
-      row.kills.push(parse);
+      row.kills.push({ ...parse, boss });
       if (!row.best[boss] || parse.percent > row.best[boss].percent) {
         row.best[boss] = { percent: parse.percent, spec: parse.spec, role: parse.role, code: log.code, fight: parse.fight };
       }
@@ -229,6 +243,7 @@ export function compileWeek(logs: WeekLog[], details: ReadonlyMap<string, WeekDe
       ...row, parse, ratio, role, spec: mostCommon(kills.filter((k) => k.role === role).map((k) => k.spec)),
       copper: priced.length ? spent : undefined, copperPerPull: priced.length ? spent / sum(priced.map((r) => r.pulls)) : undefined,
       score: weekScore(parse, ratio),
+      dps: perSecond(kills.filter((k) => k.role !== 'healer')), hps: perSecond(kills.filter((k) => k.role === 'healer')),
     };
   }).sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.name.localeCompare(b.name));
   return { players, bosses: [...bosses.values()].sort((a, b) => a.encounterID - b.encounterID), copper };

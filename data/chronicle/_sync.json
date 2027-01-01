@@ -1,6 +1,6 @@
 {
  "branch": "main",
- "file_count": 7309,
+ "file_count": 7310,
  "files": {
   ".agents/skills/ad-placements/SKILL.md": {
    "bytes": 15181,
@@ -24543,8 +24543,8 @@
    "sha256": "ba5dfef0d7dd1a493b919a0768aca55e89ff48ef341c03440f1c04b880a4364b"
   },
   "frontend/landing/src/components/HomeCaseStudies.tsx": {
-   "bytes": 10456,
-   "sha256": "59232aaacbcde074813312f95a76b048c8b15745fa93b36c7f4dd2a07d965b28"
+   "bytes": 10541,
+   "sha256": "e34958b25f24df642b03c5ed18470e162275892fe72e386f91569a7326cb1511"
   },
   "frontend/landing/src/components/PrivacyPage.tsx": {
    "bytes": 12341,
@@ -28375,8 +28375,8 @@
    "sha256": "8518f9f547973ac7bf8f74854720122aa7599c04cd675658fcb151e69ff90603"
   },
   "scripts/render-map/README.md": {
-   "bytes": 41653,
-   "sha256": "9ec521c1d63600c9c6eaac5b245e12e49af51129fd22c2db9147358552957568"
+   "bytes": 42449,
+   "sha256": "c44b0d4facca00c3f2d93729dc29009dff29d5a167c452be39101e3f69335d8e"
   },
   "scripts/render-map/local.example.yaml": {
    "bytes": 1577,
@@ -28389,6 +28389,10 @@
   "scripts/render-map/shell.nix": {
    "bytes": 573,
    "sha256": "6d9fe71153e8e080939e7ccfe3f2ab1505989b049ad43f3b5dfbe8a99196a90c"
+  },
+  "scripts/render-map/tests/check_wall_export.sh": {
+   "bytes": 1510,
+   "sha256": "3b351c22fdf4c6b441c86934318675c23b8f572ff9591a2c4a7dade1f472f316"
   },
   "scripts/render-map/tests/test_adt2obj.py": {
    "bytes": 3817,
@@ -28451,8 +28455,8 @@
    "sha256": "d285d38ccd5fee339b54e3d341d3edc6295f0bec4a6d76e10c7f63483e9b52db"
   },
   "scripts/render-map/tools/export_glb.py": {
-   "bytes": 51297,
-   "sha256": "7f37f4d5d11fb7d8b89ce5f4f08f9e53618a9f07e217fd7a82a3eb55f68a5852"
+   "bytes": 52749,
+   "sha256": "09486cde30b0b2285f6a43c90e642c86d265dee57aa9b3053ee25c6dee51eb21"
   },
   "scripts/render-map/tools/fetch_map.py": {
    "bytes": 40370,
@@ -28503,8 +28507,8 @@
    "sha256": "87d8b8533558deee31c958a2a70c41c2408ae5c2c71697b8decf33994072c639"
   },
   "scripts/render-map/tools/render_set.py": {
-   "bytes": 22202,
-   "sha256": "40fa08a4472951744c2f3caa432cf434981784f724344988bbeb5073a6e2249e"
+   "bytes": 22229,
+   "sha256": "647cd7b888c588e8e38e11e940fbf3ec3344e3ab8b4250dea107414d8eea4c80"
   },
   "scripts/render-map/tools/rmconfig.py": {
    "bytes": 5943,
@@ -29239,12 +29243,8 @@
    "sha256": "fc4a4202e7b3747de00692e33bbeef285429911bc210cef75c50be9c38c835b3"
   }
  },
- "last_changed_utc": "2026-12-31T16:43:30Z",
+ "last_changed_utc": "2027-01-01T17:08:02Z",
  "source": "https://github.com/Emyrk/chronicle",
- "total_bytes": 268793813,
- "upstream_commit": {
-  "date": "2026-12-31T16:37:44Z",
-  "message": "feat: share golf replays by round, hole or shot (#2307)",
-  "sha": "f47d0870f5ded059cbd7f53e276bb815cb0b7c20"
- }
+ "total_bytes": 268797683,
+ "upstream_commit": {}
 }

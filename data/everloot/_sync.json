@@ -16026,9 +16026,5 @@
  "last_changed_utc": "2026-12-31T16:42:26Z",
  "source": "https://github.com/Everloot/everloot",
  "total_bytes": 120356948,
- "upstream_commit": {
-  "date": "2026-12-31T01:21:45Z",
-  "message": "feat(web): list matching players and guilds first in search (#2273)",
-  "sha": "7611aa513483b7b9ab8bf24ccfcfb2d390cce754"
- }
+ "upstream_commit": {}
 }

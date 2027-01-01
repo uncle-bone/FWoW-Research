@@ -118,9 +118,5 @@
  "last_changed_utc": "2026-12-27T03:44:28Z",
  "source": "https://github.com/kaminaris/MaxDps-Paladin",
  "total_bytes": 218539,
- "upstream_commit": {
-  "date": "2026-12-10T18:06:31Z",
-  "message": "[Forever] Update Ret",
-  "sha": "62575ca3221f934930ca27e37145f173ad40eb40"
- }
+ "upstream_commit": {}
 }

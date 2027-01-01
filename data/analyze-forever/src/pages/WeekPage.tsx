@@ -4,7 +4,8 @@ import { change, compileWeek, GOLD_SHARE, nextWeek, ownPulls, sharedParses, TYPI
 import { parseColor } from '../components/Gameplay';
 import { LoadError } from '../components/LoadError';
 import { Loading } from '../components/Loading';
-import { AskReport, day } from '../components/AskReport';
+import { AskReport } from '../components/AskReport';
+import { day } from '../components/WeekAnswer';
 import { ReportProblem } from '../components/ReportProblem';
 import { PlayerName } from '../components/Spend';
 import { NotSignedIn } from '../wcl/api';
@@ -212,7 +213,7 @@ function WeekReport({ guild, start, data, onData, onRefresh }: Loaded & { onData
         </ul>
       )}
 
-      {!wanted && week.players.length > 0 && <AskReport shown={data} before={last.data} start={start} region={guild.region} compared={compared} onCompare={toggle} />}
+      {!wanted && week.players.length > 0 && <AskReport key={guild.id} region={guild.region} report={{ guild: guild.id, start, shown: data, before: last.data, compared, onCompare: toggle }} />}
 
       {!wanted && comparison}
 
