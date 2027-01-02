@@ -3,6 +3,10 @@
 A small app (Windows, and Linux as an AppImage) for players of WoW: Forever who have the ForeverDB addon. It sends what the in-game collector
 (`ForeverDB_Collector`, `/dbc`) found to the database, and shows:
 
+- **DB-Builder** (a bar on the dashboard) - an optional addon: Install puts it into AddOns, Remove takes it out again (recycle
+  bin). Never installed by itself; once there it is updated with the ForeverDB addon, by its own version. Raise the version in
+  `DBBuilder/DBBuilder.toc` with every change, and name new pictures under `X-Extra-Files`. In the Dev portal it is an entry of
+  its own although it is a folder of this repository (`PARTS` in `server/src/dev.js`).
 - **Dashboard** - entries you sent, how many syncs, your share of all player data, what is waiting, uploads per
   day (everyone and you), recent uploads, a small chat, the database's all-time totals and the top collectors.
 - **My uploads** - the batches on this PC, what you sent per table, the full upload history.
@@ -44,7 +48,7 @@ on first start; the server only ever sees a hash of it and the name you choose.
 Opened with **Ctrl+Alt+Shift+D** in the app - there is no button for it. A tester signs in once with the name and
 password the owner gave them; the server then marks that app install as unlocked, so the app keeps no password and
 never asks again (until the owner removes the tester or gives them a new password).
-The portal lists the addon repositories (default: Questicus, EyeKneed, Command Center, HealAssist), their branches and
+The portal lists the addon repositories (default: Questicus, EyeKneed, HealAssist), their branches and
 newest commits. "Install selected commit" puts that exact commit into the game's AddOns folder: the release copy is
 moved to `<game>\_ForeverDB-Sync-backups\` first and comes back with "Back to release"; map art and other `Media\`
 files the release has and the repository doesn't are kept. "Keep up to date with <branch>" installs every new commit

@@ -59,7 +59,7 @@ local addons = {
   { "Questicus", "|cff4fd1c5Questicus|r", { Version = "0.9.41", Author = "Fatedfr" } },
   { "Questicus_deDE", "Questicus - German", { Author = "Fatedfr" } },
   { "Details", "Details!", { Version = "1.2", Author = "Tercio" } },
-  { "CCPlates", "CCPlates", { Version = "r38", ["X-CommandCenter-Module"] = "1" } },
+  { "CCPlates", "CCPlates", { Version = "r38", Author = "Fatedfr" } },
   { "Bartender4", "Bartender4", { Version = "4.1" }, false },
 }
 C_AddOns = {

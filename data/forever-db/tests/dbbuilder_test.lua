@@ -118,6 +118,24 @@ function GetTrainerServiceSkillReq(i) return serv[i][5], serv[i][6], true end
 units.npc = guid(3, "A"); fire("TRAINER_SHOW"); advance(3)
 local t = DBCollectorData.trn[3]
 check("a trainer: the whole list, filters put back", t and t.s.Backstab[1] == 100 and t.s.Ambush[2] == 18 and t.s.Ambush[3] == "Lockpicking" and t.s.Ambush[4] == 20 and J.Done("t:3") and filters.unavailable == nil)
+-- every rank of a spell, and which spell it is (R-28)
+do
+  check("a trainer: every line read, marked whole; no standing told, none noted", t.w == 1 and t.r == nil and t.s.Backstab[5] == nil)
+  local keep, ids_, names_, ranks_ = serv, { 11, 12, 13, 14, 15, 16 }, { [11] = "Heal", [12] = "Heal", [13] = "Heal", [14] = "Other", [15] = "Smith", [16] = "Bolt" }, { [11] = "Rank 1", [12] = "Rank 2", [15] = "Apprentice", [16] = "Rank 1" }
+  serv = { { "Heal", "used", 90, 0 }, { "Heal", "available", 900, 12 }, { "Heal", "unavailable", 9000, 20 }, { "Wrong", "available", 5, 5 }, { "Smith", "available", 10, 1 }, { "Bolt", "available", 50, 4 } }
+  C_TooltipInfo = { GetTrainerService = function(i) return { type = i == 6 and 0 or 1, id = ids_[i] } end }
+  C_Spell.GetSpellName = function(id) return names_[id] end
+  C_Spell.GetSpellSubtext = function(id) return ranks_[id] or "" end
+  UnitReaction = function(a, b) return a == "npc" and b == "player" and 6 or 4 end
+  DBCollectorData.trn[3] = { t = 1, s = { ["Heal (Rank 1)"] = { 100, 6, false, false, 11 }, Heal = { 9000, 54, false, false } } }
+  fire("TRAINER_SHOW"); advance(3); local e = DBCollectorData.trn[3]; local s = e.s
+  check("ranks: each its own line, with its spell; a level told before stays when the game says 0", s["Heal (Rank 1)"][5] == 11 and s["Heal (Rank 1)"][2] == 6 and s["Heal (Rank 1)"][1] == 90 and s["Heal (Rank 2)"][5] == 12 and s.Heal[5] == 13 and s.Heal[2] == 20 and e.w == 1 and e.r == 6)
+  check("ranks: no spell when the tooltip names another one or isn't a spell's; a profession's rank isn't added", s.Wrong and s.Wrong[5] == nil and s.Smith and s.Smith[5] == 15 and s.Bolt and s.Bolt[5] == nil)
+  C_TooltipInfo = nil; serv = { { "Heal", "available", 90, 6 }, { "Heal", "available", 900, 12 } }; DBCollectorData.trn = {}; fire("TRAINER_SHOW"); advance(3); s = DBCollectorData.trn[3].s
+  check("ranks: without tooltips two of a name are kept apart by level", s.Heal[2] == 6 and s["Heal (Level 12)"][1] == 900 and DBCollectorData.trn[3].w == 1)
+  serv[3] = { "Heal", "available", 950, 12 }; fire("TRAINER_SHOW"); advance(3); check("ranks: what can't be told apart isn't a whole list", DBCollectorData.trn[3].w == nil and DBCollectorData.trn[3].s["Heal (Level 12)"][1] == 900)
+  serv = keep; UnitReaction = nil
+end
 locale = "deDE"; DBCollectorData.trn = {}; fire("TRAINER_SHOW"); advance(3); check("a trainer in another language isn't written down, and is no job there", next(DBCollectorData.trn) == nil and not J.Fits("c3", "t")); locale = "enUS"
 -- leading, fights
 local wolf; for _, j in ipairs(J.Zone(1422)) do if j.id == "e:5" then wolf = j end end

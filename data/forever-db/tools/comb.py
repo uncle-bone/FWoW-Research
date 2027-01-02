@@ -1105,7 +1105,7 @@ class Comb:
         return out or None
 
     def t_trn(self, tbl, s, st):
-        """trainers opened {npc: {t, s {"Name (Rank 2)": [copper, level, skill, skill needed]}}}: each line waits for a second
+        """trainers opened {npc: {t, w, r, s {"Name (Rank 2)": [copper, level, skill, skill needed, spell]}}}: each line waits for a second
         player who read the same (a price can be lower with a standing), unless it is what the database has already"""
         out, has = {}, self.db.get("trn") or {}
         whole = lambda v, hi: num(v) and 0 <= v <= hi and v == int(v)
@@ -1113,19 +1113,28 @@ class Comb:
             if self.foreign or not self.npc_known("c%s" % npc, "trn", s, st):
                 continue
             npc, e = str(int(npc)), as_dict(e)
-            rows, bad, wait = {}, 0, 0
+            rows, bad, wait, said = {}, 0, 0, []
             for name, r in list(as_dict(e.get("s")).items())[:400]:
+                sp = (as_list(r) + [None] * 5)[4]
                 r = (as_list(r) + [None] * 4)[:4]
                 r = [None if v is False else v for v in r]
                 if not good_text(name, 80) or not whole(r[0], MAX_PRICE) or r[1] is not None and not whole(r[1], 60) \
-                        or r[2] is not None and not good_text(r[2], 40) or r[3] is not None and not whole(r[3], 375):
+                        or r[2] is not None and not good_text(r[2], 40) or r[3] is not None and not whole(r[3], 375) \
+                        or sp not in (None, False) and not (whole(sp, 1e7) and sp > 0):
                     bad += 1
                     continue
-                r = [int(r[0]), int(r[1]) if r[1] is not None else None, r[2], int(r[3]) if r[3] is not None else None]
-                if as_list(as_dict(has.get(npc)).get(name))[:4] != r and not self.ok_vote(self.unusual("trn", npc, [name] + r, s), s):
+                r = [int(r[0]), int(r[1]) if r[1] is not None else None, r[2], int(r[3]) if r[3] is not None else None] + ([int(sp)] if sp else [])
+                h = as_list(as_dict(has.get(npc)).get(name))
+                said.append(name)
+                # (level 0: the game doesn't tell it to somebody who knows the spell already. That contradicts nobody)
+                same = h[:1] + h[2:4] == r[:1] + r[2:4] and (not sp or h[4:5] == r[4:]) and (not r[1] or h[1:2] == r[1:2])
+                line = self.ok_vote(self.unusual("trn", npc, [name, r[0]] + r[2:], s), s)
+                level = not r[1] or self.ok_vote(self.unusual("trn", npc, [name, "level", r[1]], s), s)
+                if not same and not (line and level):
                     wait += 1
                     continue
                 rows[name] = r
+            all_ = e.get("w") == 1 and not bad and len(as_dict(e.get("s"))) <= 400 and self.ok_vote(self.unusual("trn", npc, ["whole"] + sorted(said), s), s)
             if bad:
                 self.note("removed", s, "trn", npc, "%d impossible lines" % bad, st)
             if wait:
@@ -1133,6 +1142,13 @@ class Comb:
             if rows:
                 t = e.get("t")
                 out[npc] = {"t": int(t) if num(t) and 0 < t <= time.time() + 2 * 86400 else 0, "s": rows}
+                # every line of the window, all of them believed - and that nothing is missing from it, two players must say too
+                if all_ and not wait:
+                    out[npc]["w"] = 1
+                if num(e.get("r")) and 1 <= e["r"] <= 8 and e["r"] == int(e["r"]):
+                    out[npc]["r"] = int(e["r"])
+                    if isinstance(e.get("p"), dict) and any(n in e["p"] for n in rows):       # (build's high_water: plain prices)
+                        out[npc]["p"] = {n: 1 for n in rows if n in e["p"]}
                 self.note("ok", s, "trn", npc, "", st)
         return out or None
 
@@ -1422,6 +1438,15 @@ class Comb:
                     self.note("removed", s, "qst", k, "bad or never-in-game reward", st)
                 if good:
                     q[f] = good
+            # the spells it teaches: believed when the database says so too, else from a second player
+            sp = [int(x) for x in as_list(e.get("s"))[:5] if good_id(x) and x == int(x)]
+            if len(sp) < len(as_list(e.get("s"))):
+                self.note("removed", s, "qst", k, "bad spell", st)
+            elif sp:
+                if sorted(sp) == sorted(as_list(self.dbrow("qspell", qid))) or self.ok_vote(self.unusual("qst", qid, ["spells"] + sorted(sp), s), s):
+                    q["s"] = sp
+                else:
+                    self.note("held", s, "qst", k, "spells %s: no second player yet" % shown(sp), st)
             if q:
                 out[str(qid)] = q
                 self.note("ok", s, "qst", k, "", st)

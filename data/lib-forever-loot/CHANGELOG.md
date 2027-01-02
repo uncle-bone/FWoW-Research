@@ -1,5 +1,67 @@
 # Changelog
 
+## 2027.01.02.3
+
+- Gone from Hyjal Summit: Sylvestris Dusksong.
+- Gone from Hyjal Summit: Shared.
+- New loot: 21 items.
+  - Hyjal Summit, Sylvestris Dusksong: Eskhandar's Right Claw (18203)
+  - Hyjal Summit, Sylvestris Dusksong: Belt of Restorative Gales (278272)
+  - Hyjal Summit, Sylvestris Dusksong: Thundercrest Pauldrons (278297)
+  - Hyjal Summit, Sylvestris Dusksong: Great-Horn Gauntlets (278537)
+  - Hyjal Summit, Sylvestris Dusksong: Featherstorm Longbow (278219)
+  - Hyjal Summit, Sylvestris Dusksong: Stormwraith's Talon (278220)
+  - Hyjal Summit, Sylvestris Dusksong: Roostkeeper's Visage (278273)
+  - Hyjal Summit, Sylvestris Dusksong: Summitrider Footpads (278274)
+  - Hyjal Summit, Sylvestris Dusksong: Cuirass of the Broken Oath (278275)
+  - Hyjal Summit, Sylvestris Dusksong: Huntmaster's Gauntlets (278277)
+  - Hyjal Summit, Sylvestris Dusksong: Libram of the Wild Sky (278278)
+  - Hyjal Summit, Sylvestris Dusksong: Tempestwing Circlet (278280)
+  - Hyjal Summit, Sylvestris Dusksong: Dusksong Dungarees (278294)
+  - Hyjal Summit, Sylvestris Dusksong: Girdle of Soothing Winds (278295)
+  - Hyjal Summit, Sylvestris Dusksong: Aerieguard Breastplate (278296)
+  - Hyjal Summit, Sylvestris Dusksong: Skywarden Pendant (278298)
+  - Hyjal Summit, Sylvestris Dusksong: Shockseed Amulet (278546)
+  - Hyjal Summit, Sylvestris Dusksong: Nighthunt Signet (278547)
+  - Hyjal Summit, Council of Thorns: Legplates of Predatory Instinct (278411)
+  - Hyjal Summit, Council of Thorns: Astralthorn Dagger (278454)
+  - Hyjal Summit, Council of Thorns: Footpads of the Sisterhood (278522)
+- Loot gone: 1 item.
+  - Hyjal Summit, Tracker Stillwind: Legplates of Predatory Instinct (278411)
+- Chances updated from players' drops: 6 loot rows.
+- Where else items drop: 2831 items, from 1850 creatures and 490 objects (6 gone).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 373 bosses, 38 instances, 6742 item references, 6376 items; everything matches.
+
+## 2027.01.02.2
+
+- New loot: 12 items.
+  - Razorfen Downs, Shared: Plans: Prefect's Boots (251401)
+  - Scarlet Monastery - Cathedral, Shared: Pattern: Skycaller's Leather Shoes (252846)
+  - Scarlet Monastery - Cathedral, Shared: Pattern: Radiant Cord (254048)
+  - Uldaman, Galgann Firehammer: Pattern: Stalker's Mail Boots (252896)
+  - Uldaman, Shared: Plans: Prefect's Boots (251401)
+  - Uldaman, Shared: Pattern: Skycaller's Leather Shoes (252846)
+  - Uldaman, Shared: Plans: Officer's Boots (251398)
+  - Uldaman, Shared: Pattern: Radiant Cord (254048)
+  - Uldaman, Shared: Pattern: Fiery Gloves (254100)
+  - Uldaman, Archaedas: Plans: Warder's Gloves (251405)
+  - Uldaman, Ancient Stone Keeper: Pattern: Skycaller's Mail Boots (252897)
+  - Blackrock Depths, Shared: Pattern: Fiery Gloves (254100)
+- Loot gone: 5 items.
+  - Razorfen Downs, Amnennar the Coldbringer: Plans: Prefect's Boots (251401)
+  - Scarlet Monastery - Cathedral, High Inquisitor Whitemane: Pattern: Skycaller's Leather Shoes (252846)
+  - Scarlet Monastery - Cathedral, High Inquisitor Whitemane: Pattern: Radiant Cord (254048)
+  - Uldaman, Obsidian Sentinel: Plans: Officer's Boots (251398)
+  - Blackrock Depths, Pyromancer Loregrain: Pattern: Fiery Gloves (254100)
+- Chances updated from players' drops: 322 loot rows.
+- Where else items drop: 2837 items, from 1851 creatures and 490 objects (27 new, 371 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 375 bosses, 38 instances, 6748 item references, 6376 items; everything matches.
+
+## 2027.01.02
+
+- Where else items drop: 2810 items, from 1842 creatures and 486 objects (2 new, 24 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 375 bosses, 38 instances, 6714 item references, 6346 items; everything matches.
+
 ## 2027.01.01
 
 - New loot: 9 items.

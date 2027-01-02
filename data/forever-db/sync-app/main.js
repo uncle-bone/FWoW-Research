@@ -98,7 +98,7 @@ function publicState() {
     version: app.getVersion(), platform: process.platform, settings: Object.assign({}, settings, { install: undefined, builder: undefined }), labels: col.LABELS,
     wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
     batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
-    logs: { on: settings.readLogs !== false, bytes: logBytes, clear: clearsLogs(), wcl: usesWcl(), archive: logArchive }, history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), testing: testingSummary(), builder: builderPublic(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
+    logs: { on: settings.readLogs !== false, bytes: logBytes, clear: clearsLogs(), wcl: usesWcl(), archive: logArchive }, history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), testing: testingSummary(), builder: builderPublic(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: Object.assign({}, addonState, { installed: wowOk ? addon.installed(settings.wowPath) : {}, optional: wowOk ? addon.optional(settings.wowPath) : {}, optBusy, optError }), serverReady: !!status.server, downloads: DOWNLOADS,
   };
 }
 const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state", publicState()); };
@@ -286,8 +286,16 @@ ipcMain.handle("open-logs", () => { const d = path.join(settings.wowPath || "", 
 
 // ------------------------------------------------------------------ the ForeverDB addon itself, kept up to date
 let addonState = { state: "idle", installed: {}, published: "" };
+let optBusy = "", optError = "";           // the optional addon being installed / removed, and what went wrong
 let addonBusy = false, addonRetryAt = 0, addonEtag = "";
 const addonMissing = new Set();            // "<version>/<folder>": that published version has no such folder
+// one at a time: whatever puts folders into AddOns or takes them out (updates, DB-Builder, the Dev portal's test builds)
+async function withAddons(fn) {
+  for (let i = 0; addonBusy && i < 1200; i++) await new Promise((r) => setTimeout(r, 500));
+  if (addonBusy) throw new Error("The ForeverDB addon is still being updated. Try again in a moment.");
+  addonBusy = true;
+  try { return await fn(); } finally { addonBusy = false; }
+}
 async function checkAddon(manual) {
   if (addonBusy || !col.isWowPath(settings.wowPath) || (!settings.autoAddon && !manual)) return;
   addonBusy = true;
@@ -297,7 +305,7 @@ async function checkAddon(manual) {
     const v = addonState.published;
     const have = addon.installed(settings.wowPath);
     addonState.installed = have; addonState.checked = Date.now();
-    const want = [...addon.ALWAYS, ...addon.IF_PRESENT.filter((f) => have[f])];
+    const want = [...addon.ALWAYS, ...[...addon.IF_PRESENT, ...addon.OPTIONAL].filter((f) => have[f])];
     const behind = want.filter((f) => have[f] !== v && !addonMissing.has(v + "/" + f) && !(have[f] && addon.newer(have[f], v)));
     if (v && behind.length && (manual || Date.now() >= addonRetryAt)) {
       addonState.state = "updating"; addonState.message = "Updating the ForeverDB addon to " + v + " ..."; push();
@@ -322,6 +330,28 @@ async function checkAddon(manual) {
     addonBusy = false; push();
   }
 }
+
+// An optional addon (DB-Builder), only when the player asks for it on the dashboard - and off again the same way
+async function optionalAddon(name, on) {
+  if (!addon.OPTIONAL.includes(name) || !col.isWowPath(settings.wowPath) || optBusy) return;
+  const wow = settings.wowPath, title = name === "DBBuilder" ? "DB-Builder" : name;
+  optBusy = on ? "Installing ..." : "Removing ..."; optError = ""; push();
+  try { await withAddons(async () => {
+    if (on) {
+      if (addon.optional(wow)[name].dev) return;             // (the Dev portal was first)
+      const p = await addon.published("");
+      addonState.published = p.version; addonEtag = p.etag;
+      const r = await addon.update(wow, p.version, { only: [name] });
+      if (!r.folders.includes(name) && !r.same.includes(name)) throw new Error(title + " comes with the next ForeverDB version. Try again in about half an hour.");
+      if (name === "DBBuilder") setTimeout(builderTick, 1000);
+    } else {
+      if (addon.optional(wow)[name].dev) throw new Error("This is a test build: remove it in the Dev portal.");
+      await shell.trashItem(path.join(wow, "Interface", "AddOns", name));
+    }
+    addonState.installed = addon.installed(wow);
+  }); } catch (e) { optError = String(e.message || e); } finally { optBusy = ""; push(); }
+}
+ipcMain.handle("optional-addon", async (_, name, on) => { await optionalAddon(String(name), on === true); return publicState(); });
 
 // ------------------------------------------------------------------ updates (from this repository's releases)
 async function checkUpdate(manual) {
@@ -1559,7 +1589,7 @@ async function devInstall(repo, branch, sha, message, quiet, number) {
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "The server answered " + r.status);
     const buf = Buffer.from(await r.arrayBuffer());
     devState.message = "Installing ..."; push();
-    const done = devrepos.install(settings.wowPath, repo, { branch, sha, message, number }, buf);
+    const done = await withAddons(() => devrepos.install(settings.wowPath, repo, { branch, sha, message, number }, buf));
     if (!quiet) devState.message = "";
     try {
       if (quiet && Notification.isSupported()) new Notification({ title: repo.split("/")[1] + " test build updated",
@@ -1595,10 +1625,10 @@ async function devFollowTick() {
 // release version of each repo's main folder (folder named like the repository, else the repo name itself)
 // (R-2: repos whose folder has another name are listed under the repository's name too; the new folder first, then the old one,
 // until each rename has shipped - Guinea Pig, Psst!. Command Center is no longer in the portal, 2026-12-25)
-const REPO_FOLDER = { BOAB: ["CCBOAB"], Testerfr: ["GuineaPig", "CCTester"], "Psst-": ["PsstMessenger", "CCMessenger"] };
+const REPO_FOLDER = { BOAB: ["CCBOAB"], Testerfr: ["GuineaPig", "CCTester"], "Psst-": ["PsstMessenger", "CCMessenger"], "DB-Builder": ["DBBuilder"] };
 function releaseVersions(wow) {
   const out = devrepos.versions(wow, ["Questicus", "EyeKneed", "iNeed", "HealAssist", "GuildRaffle", "EverArrow", "AltOrders", "WelcomeMat", "ItemRightClickMenu",
-    "CCBOAB", "GuineaPig", "CCTester", "PsstMessenger", "CCMessenger",
+    "CCBOAB", "GuineaPig", "CCTester", "PsstMessenger", "CCMessenger", "DBBuilder",
     // The Collective's addons (requests-sync-app R-13; each folder is named as its repository)
     "AnySecond", "BadIdea", "Baseline", "BlahBlah", "BuddySystem", "CatToy", "Convene", "EverybodyIn", "FreshPaint", "GoodHabits",
     "EyeContact", "HappyDance", "Keyline", "RunningOnEmpty", "ShelfLife", "StageName", "TheCollective", "Tidbits"]);
@@ -1629,10 +1659,10 @@ ipcMain.handle("dev-install", async (_, repo, branch, sha, message, number) => {
   try { const r = await devInstall(String(repo), String(branch), String(sha), String(message || ""), false, Number(number) || null); return Object.assign({ ok: true, done: r }, devPublic()); }
   catch (e) { devState.message = ""; return Object.assign({ ok: false, error: String(e.message || e) }, devPublic()); }
 });
-ipcMain.handle("dev-restore", (_, repo) => {
+ipcMain.handle("dev-restore", async (_, repo) => {
   try {
     if (settings.devFollow && settings.devFollow[repo]) { delete settings.devFollow[repo]; writeJson("settings.json", settings); }
-    const r = devrepos.restore(settings.wowPath, String(repo));
+    const r = await withAddons(() => devrepos.restore(settings.wowPath, String(repo)));
     return Object.assign({ ok: true, done: r }, devPublic());
   } catch (e) { return Object.assign({ ok: false, error: String(e.message || e) }, devPublic()); }
 });

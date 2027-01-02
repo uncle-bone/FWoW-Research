@@ -4,7 +4,7 @@ const call = (name) => (...args) => ipcRenderer.invoke(name, ...args);
 contextBridge.exposeInMainWorld("api", {
   state: call("state"), syncNow: call("sync-now"), setSettings: call("set-settings"), pickFolder: call("pick-folder"),
   online: call("online"), setNick: call("set-nick"), chatInfo: call("chat-info"),
-  updateCheck: call("update-check"), addonCheck: call("addon-check"),
+  updateCheck: call("update-check"), addonCheck: call("addon-check"), optionalAddon: call("optional-addon"),
   devMe: call("dev-me"), devLogin: call("dev-login"), devRepos: call("dev-repos"), devCommits: call("dev-commits"),
   devInstall: call("dev-install"), devRestore: call("dev-restore"), devFollow: call("dev-follow"), shots: call("shots"), setBg: call("set-bg"), pickImage: call("pick-image"), bgImage: call("bg-image"), updateInstall: call("update-install"),
   ownerMe: call("owner-me"), ownerLogin: call("owner-login"), ownerLogout: call("owner-logout"), ownerList: call("owner-list"), ownerTicket: call("owner-ticket"),

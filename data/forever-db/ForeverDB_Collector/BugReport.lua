@@ -1,5 +1,5 @@
 -- ForeverDB bug reporter: /bug (also /bugreport, /fdbbug) opens a small window to report a bug in any of
--- Fatedfr's addons (Command Center and its modules, Questicus, EyeKneed, EverArrow, ForeverDB ...) or one
+-- Fatedfr's addons (Questicus, EyeKneed, EverArrow, ForeverDB ...) or one
 -- you're not sure about. It ships inside ForeverDB_Collector, so every ForeverDB player has it.
 --
 -- An addon can't send anything over the internet, so a report waits in ForeverDBBugs (SavedVariables, this
@@ -129,9 +129,9 @@ local addonInfo = api("C_AddOns", "GetAddOnInfo")
 local addonMeta = api("C_AddOns", "GetAddOnMetadata")
 local addonLoaded = api("C_AddOns", "IsAddOnLoaded")
 
--- Fatedfr's addons (also found by their toc: Author Fatedfr, a foreverfraddons link, or a Command Center module)
+-- Fatedfr's addons (also found by their toc: Author Fatedfr or a foreverfraddons link)
 local KNOWN = {
-  CommandCenter = true, Questicus = true, EyeKneed = true, EverArrow = true, HealAssist = true, Radialz = true,
+  Questicus = true, EyeKneed = true, EverArrow = true, HealAssist = true, Radialz = true,
   CCPlates = true, CCButtonBox = true, CCPhotographer = true, CCReminders = true, CCMessenger = true, StinkyFart = true,
   LexiconChat = true, CCBOAB = true, ForeverDB = true, ForeverDB_Collector = true, ForeverDB_Nav = true,
   AltOrders = true, ItemRightClickMenu = true, LeaderLockbox = true, CCTester = true,
@@ -150,7 +150,7 @@ local function addonList()
       local isLoaded = addonLoaded and addonLoaded(name) and true or false
       local ver = meta(name, "Version")
       local author, site = meta(name, "Author") or "", meta(name, "X-Website") or ""
-      local mine = KNOWN[name] or author:find("Fatedfr") or site:find("foreverfraddons") or meta(name, "X-CommandCenter-Module")
+      local mine = KNOWN[name] or author:find("Fatedfr") or site:find("foreverfraddons")
       -- language packs and data parts go under their main addon
       local part = name:match("^Questicus_") or name:match("^LexiconChat_") or name:match("^ForeverDB_Full$") or name:match("^ForeverDB_Locales$") or name:match("^ForeverDB_BugButton$")
       if isLoaded or mine then

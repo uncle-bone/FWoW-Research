@@ -2222,5 +2222,9 @@
  "last_changed_utc": "2026-12-26T15:12:14Z",
  "source": "https://github.com/danielalanbates/wow-completionist-data",
  "total_bytes": 121099523,
- "upstream_commit": {}
+ "upstream_commit": {
+  "date": "2026-12-26T04:17:25Z",
+  "message": "Contributions: issue #5",
+  "sha": "4cfc47b33e72770c6888ed4f9ac15a97e8e0b695"
+ }
 }

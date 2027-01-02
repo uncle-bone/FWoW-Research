@@ -62,7 +62,7 @@ function tocOf(dir, name) {
   if (!text) return null;
   const field = (k) => { const m = new RegExp("^## " + k + ":\\s*(.*)$", "mi").exec(text); return m ? m[1].trim() : ""; };
   return { title: field("Title").replace(/\|c[0-9a-f]{8}|\|r|\|T.*?\|t/gi, "").slice(0, 80), version: field("Version").slice(0, 40),
-    author: field("Author"), site: field("X-Website"), module: !!field("X-CommandCenter-Module") };
+    author: field("Author"), site: field("X-Website") };
 }
 
 // which addons are switched on: the newest AddOns.txt of any character (WTF\Account\<acc>\<realm>\<char>\AddOns.txt)
@@ -103,7 +103,7 @@ function addons(wowPath) {
     if (n.startsWith("_") || n.startsWith(".")) continue;
     const toc = tocOf(path.join(dir, n), n);
     if (!toc) continue;
-    const mine = /fatedfr/i.test(toc.author) || /foreverfraddons/i.test(toc.site) || toc.module;
+    const mine = /fatedfr/i.test(toc.author) || /foreverfraddons/i.test(toc.site);
     // not listed in AddOns.txt = the game's default (switched on)
     out.push({ n, t: toc.title || n, v: toc.version, on: on[n.toLowerCase()] !== false, mine });
     if (out.length >= 400) break;

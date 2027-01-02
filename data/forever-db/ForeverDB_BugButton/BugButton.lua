@@ -74,7 +74,7 @@ local function build()
       if (BB.count or 0) > 0 then
         GameTooltip:AddLine(BB.count .. " update" .. (BB.count == 1 and "" or "s") .. " on your bug reports - click, then My reports.", 1, 0.82, 0, true)
       end
-      GameTooltip:AddLine("Found something broken in Command Center, Questicus, EyeKneed, EverArrow, ForeverDB or another of Fatedfr's addons? Click to tell the developer.", 1, 1, 1, true)
+      GameTooltip:AddLine("Found something broken in Questicus, EyeKneed, EverArrow, ForeverDB or another of Fatedfr's addons? Click to tell the developer.", 1, 1, 1, true)
       GameTooltip:AddLine(" ")
       GameTooltip:AddDoubleLine("Click", "report a bug", 0.6, 0.6, 0.6, 1, 1, 1)
       GameTooltip:AddDoubleLine("Drag", "move the bug", 0.6, 0.6, 0.6, 1, 1, 1)
@@ -160,7 +160,7 @@ local function showAsk()
     f.text:SetWidth(340)
     f.text:SetJustifyH("LEFT")
     f.text:SetText("Put a little blue bug on your screen? Click it any time to report a bug in one of Fatedfr's addons "
-      .. "(Command Center, Questicus, EyeKneed, EverArrow, ForeverDB ...). Drag it anywhere.\n\n"
+      .. "(Questicus, EyeKneed, EverArrow, ForeverDB ...). Drag it anywhere.\n\n"
       .. "Turn it off any time: untick |cffffffffForeverDB - Bug Button|r in the AddOns list, or type /bug button.")
     f.yes = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
     f.yes:SetSize(150, 24)

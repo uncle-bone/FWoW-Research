@@ -28,6 +28,7 @@ COLUMNS = {
     "idrop": (ITEM, ["* [container item id, chance per 10000 (0 = not known)]"]), "skin": (ITEM, ["* [npc id, chance per 10000]"]),
     "vend": (ITEM, ["* npc id"]), "rew": (ITEM, ["* quest id"]), "rmade": (ITEM, ["* recipe spell id"]), "start": (ITEM, None),
     "qrw": (QUEST, ["copper", "XP", "items to choose from", "items everyone gets"]),
+    "qspell": (QUEST, ["* spell id"]),
     "iprice": (ITEM, ["price to buy, copper", "price it sells for, copper", "how many the buying price is for"]),
     "iinfo": (ITEM, ["bonding", "stack size", "max count", "bag slots", "weapon speed, ms", "item set", "lock", "starts quest", "bag family", "PvP rank",
                      "description", "material", "time limit"]),

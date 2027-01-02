@@ -16,7 +16,7 @@ A World of Warcraft: Forever database that rebuilds itself and feeds any number 
 | [Shortest Path Forever](https://github.com/cjber/shortest-path-forever) | Travel network: flight paths and times, boats/zeppelins with timetables, portals, teleports, dungeon entrances, trainers, food/drink vendors, town areas | GPL-3.0-or-later |
 | [Drop Tables](https://github.com/valcheffnet/DropTables) | Real WoW Forever loot counts (players' shares + Blackthornes Farmer, EG Link, Everloot): drop chances per kill, gold per kill, skinning, kill spots. Counted like our own recordings: after 20 kills the Forever rate replaces the base rate | data CC BY-SA 4.0 |
 | [Kovarel](https://kovarel.com/wow-forever/factions) (used with permission) | WoW Forever reputation reference: every faction's rewards by standing, the quartermasters selling them, the quests and the reputation they give. Fills gaps only (fetched weekly by `kovarel.yml` into `kovarel/kovarel.json`) | compiled by Kovarel; game facts are Blizzard's |
-| Command Center + Questicus recordings (`CommandCenterCollect`, `QuesticusCollect`) | What players actually see in Forever; replaces a drop rate from the first loot on | - |
+| Our own recordings (`DBCollectorData`, `QuesticusCollect`, and the older `CommandCenterCollect`) | What players actually see in Forever; replaces a drop rate from the first loot on | - |
 
 Left out on purpose: MaNGOS Zero (CC BY-NC-SA, not compatible with GPL or CurseForge rewards), and every addon or
 website that does not allow reuse (all-rights-reserved addons such as Blackthornes Farmer,
@@ -29,7 +29,7 @@ was built by the Questie team from Wowhead's Forever pages; set the repository v
 
 **The rule: WoW Forever's own data and what players record in game always win, and are never overwritten.**
 - The Forever client tables win every field they have; then the other Forever sources (QuestieDB Forever, AllTheThings); the 1.12 server databases only fill what's missing.
-- Recordings (Command Center's Collector, Questicus) replace the sources and Drop Tables for everything they cover, from the first loot: names, levels, drop chances, money, skinning, fishing, quest rewards, givers, map spots. Drop Tables (other players' counts) replaces a base rate after 20 kills.
+- Recordings (ForeverDB's collector, Questicus) replace the sources and Drop Tables for everything they cover, from the first loot: names, levels, drop chances, money, skinning, fishing, quest rewards, givers, map spots. Drop Tables (other players' counts) replaces a base rate after 20 kills.
 - Recordings are kept for good in `recorded/` (one JSON per recording file): counts only go up, spots and entries are only added, so a reset SavedVariables or a deleted file never takes recorded data out. An empty table in a new recording takes nothing out either. Character names don't stay in them: Questicus' `route` log is kept under a number made of the name.
 - **Other players' data is combed before it's released.** DBCollector recordings and anything relayed in game from another player are kept in `incoming/` and never go into the database directly. Every 30 minutes (`.github/workflows/comb.yml`, or by hand) `tools/comb.py` checks them against the published database: junk and fakes are removed (spam or links in names, test names, impossible levels / counts / prices / money, never-in-game items, spots off the map, unknown tables), unusual entries are held until a second player uploads the same thing (an item far above the creature's level, a vendor price far from the item's price, an object named like a creature, an unknown vendor or item, a creature's level or rank far from the database's; a copy carried by another player confirms nothing, it could be the carrier's own), another name for something the database knows is only taken from the maintainer's accounts, and a sender whose data is mostly junk is blocked whole. What passed is committed to `combed/` with the report `COMB.md`; only `combed/` is used by the build, so nothing reaches CurseForge uncombed. `incoming/` is never edited. `fixes.json`: `combtrust` (senders whose held entries pass - your own accounts), `combblock` (always left out).
 - `fixes.json` (hand-checked in game) corrects the sources, but recorded spots stay next to the corrected ones. The size caps in the slices never cut a recorded drop.
@@ -94,7 +94,7 @@ The **ForeverDB** CurseForge package holds seven addon folders. Two are always l
 | `ForeverDB_Full` | `ForeverDBFull` | uncapped `drop` lists, every world and map position, and `src` (which source has each entry) |
 | `ForeverDB_Locales` | `ForeverDBLocale` | names in 9 languages besides English: `loc[locale][npc/obj/item/quest][id]` |
 
-The **ForeverDB** addon is published on its own. Addons that use it list it as a required dependency on CurseForge, and the CurseForge app installs it for players. It is LoadOnDemand: an addon calls `C_AddOns.LoadAddOn("ForeverDB")`, then reads the global `ForeverDB`. Command Center does this.
+The **ForeverDB** addon is published on its own. Addons that use it list it as a required dependency on CurseForge, and the CurseForge app installs it for players. It is LoadOnDemand: an addon calls `C_AddOns.LoadAddOn("ForeverDB")`, then reads the global `ForeverDB`. Questicus does this.
 
 ## Layout
 
@@ -137,7 +137,7 @@ means and the name of every position in its rows. `CHANGES.md` beside it lists w
 
 > Uses data from [ForeverDB](https://github.com/foreverfraddons/forever-db), the open World of Warcraft: Forever database.
 
-Used by: Command Center, Questicus, EverArrow, EyeKneed and B.O.A.B., by the same author. Yours too? Open an issue with its link and we
+Used by: Questicus, EverArrow, EyeKneed and B.O.A.B., by the same author. Yours too? Open an issue with its link and we
 add it here.
 
 **Own slice** (other tables or limits, shipped inside your addon):
@@ -163,7 +163,7 @@ Tables:
 | `vend` | per item: vendor ids, every one (until 2026-12-25 cut at 30 per item, lowest ids first) |
 | `vp` | prices seen |
 | `vlim` | `{npc: {item: [how many the vendor has, seconds until one more comes back]}}` limited-stock (restocking) items: recipes, rare materials ... (VMaNGOS / cMaNGOS `npc_vendor` maxcount / incrtime; the count seen in game wins). `vendx[npc][item].n` is the count players saw |
-| `trainer` | `{npc: {t = type (0 class, 1 mounts, 2 professions, 3 pets), cl = class, need = spell you must know, s = {spell: [cost copper, needed skill, needed skill value, needed level]}}}` everything a trainer teaches (VMaNGOS / cMaNGOS `npc_trainer` + templates) |
+| `trainer` | `{npc: {t = type (0 class, 1 mounts, 2 professions, 3 pets), cl = class, own = 1 (a class trainer whose whole window was read in WoW Forever: that is the list; level 0 = the game didn't say; r = 6: read by somebody he gives a discount, so the prices are his lower ones), need = spell you must know, s = {spell: [cost copper, needed skill, needed skill value, needed level]}}}` everything a trainer teaches (VMaNGOS / cMaNGOS `npc_trainer` + templates) |
 | `tspell` | `{spell: {n = name, learn = spell it teaches, skill = skill line, step = 1 Apprentice / 2 Journeyman / 3 Expert / 4 Artisan}}` for the spells trainers teach |
 | `prank` | `{skill line: {step: {npc, ...}}}` which trainers teach each profession rank, e.g. `prank[164][3]` = the Expert Blacksmithing trainers (server data + trainers players opened in WoW Forever, `trn`) |
 | `rew` | quest rewards |
@@ -227,6 +227,7 @@ Tables:
 | `repquest` / `repkill` | `{faction: [quests / creatures that give it]}` (Full) |
 | `toy` | `{item: 1}` the client's toy list (Toy.db2), when the client has one |
 | `bpet` | `{species: [creature, summon spell, icon, pet type, flags, source type]}` battle pet species (BattlePetSpecies.db2) - [1] is the companion's creature, not an item; `bpitem = {species: {item, ...}}` the items that teach it (an item whose use spell is the summon spell) |
+| `qspell` | `{quest: {spell, ...}}` the spells a quest's reward window shows as learned or cast ("You will learn"): the game's own where a player recorded it, else the server databases' (Classic's; only spells the client still has) |
 | `qreplaced` | `{old quest: new quest}` older versions the game replaced (no quest details while a quest with the same title has them, and never met in game): left out of `quest` / `qg` / `qe` / `qtext` / `qrw` / `qwk`, `start` points to the new one |
 | `nyi` | `{"i<item>" / "q<quest>": 1}` never implemented in WoW Forever (AllTheThings), e.g. the Beta Event's Molten Core look-alikes (Earthshaker 288900, Band of Sulfuras 288929, the "Endless" elixirs ...) that low-level creatures dropped on the beta's last day. The sources' drop / vendor / container rows for them are left out; a drop our own recorders see on the live servers still counts |
 | `zbord` | `{zone areaID: {c = continent mapID, ui = uiMapID, n = map chunks, w = {{x, y, x, y, ...}, ...} world-yard loops (outlines and holes), m = the same loops on the zone's map, 0-1000}}` zone borders from the WoW Forever client's own terrain (every ADT map chunk's area) |
@@ -316,9 +317,8 @@ The merged data is GPL-3.0. Every slice ships `LICENSE-DATA.txt` (sources and th
 ## Bug reports: `/bug` (in the `ForeverDB_Collector` folder)
 
 `ForeverDB_Collector/BugReport.lua` gives every ForeverDB player `/bug` (also `/bugreport`, `/fdbbug`; `/bug` only when no
-other addon uses it): a small window to report a bug in any of Fatedfr's addons - Command Center and its modules,
-Questicus, EyeKneed, EverArrow, ForeverDB ... (found by their toc: Author Fatedfr, a foreverfraddons link, or a Command
-Center module) - or one the player isn't sure about. Other addons can open it pre-filled: `ForeverDBBugReport:Open("Questicus")`.
+other addon uses it): a small window to report a bug in any of Fatedfr's addons - Questicus,
+ EyeKneed, EverArrow, ForeverDB ... (found by their toc: Author Fatedfr, or a foreverfraddons link) - or one the player isn't sure about. Other addons can open it pre-filled: `ForeverDBBugReport:Open("Questicus")`.
 
 - A report holds the addon picked, a title, what happened, how bad (small thing / gets in the way / broken), up to 3
   screenshots (taken from the window as JPG, or the ones taken with Print Screen in the last 15 minutes) and, so the bug
@@ -344,8 +344,7 @@ Center module) - or one the player isn't sure about. Other addons can open it pr
   `Documents\ForeverDB Bug Tickets\T-<n> <title>\ticket.md` + the screenshots and copies the text. New tickets raise a
   Windows notification (checked every 30 seconds). Server: `server/src/bugs.js` (10 reports a day per player, JPEG only).
 - **Send to Claude** (ticket page, sync app 1.0.20): the app works out which chats fix the bug - from the fresh Lua errors
-  (where an error happens counts 3x, the rest of its stack 1x; Command Center errors go to the chat that owns the file:
-  UnitFrames.lua -> Unit Frames, ...), the addon the owner set, the player's pick - ticks the best one, and the owner
+  (where an error happens counts 3x, the rest of its stack 1x), the addon the owner set, the player's pick - ticks the best one, and the owner
   can tick more or add any chat. Pressing **Send to Claude** (the owner's approval) exports the ticket and writes a job
   into the shared folder `Documents\ForeverDB Bug Tickets\_Chat Jobs\jobs-<chat>.md` (newest first, never twice),
   which every Claude chat reads when it starts working; the ticket goes to "Looking into it". The chats' answers
@@ -376,7 +375,7 @@ the build only stamps its version.
 - **Recent loot (v8):** `lootw[week][key] = { n, i }` - the same loot tallies per week (`time() / 604800`), the last 5
   weeks kept; the database turns them into `seenr` (the last 4 weeks). Not shared in game, not counted separately by
   the sync app (it mirrors `loot`).
-- **Other recorders:** Command Center's Collector hands over to it. While Questicus' Record.lua records the same
+- **Other recorders:** while Questicus' Record.lua records the same
   tables it stands down for those (until Questicus calls `DBCollector:TakeOver("questicus")`).
 - **Leaving the PC:** saved in `DBCollectorData` (SavedVariables\ForeverDB_Collector.lua).
   - The sync tool (CommandCenter repo, `sync/sync-recordings.ps1`) sends it as `collected/dbc-<account>-e<batch>.lua`.

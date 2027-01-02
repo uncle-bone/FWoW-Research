@@ -11,6 +11,10 @@ const ALWAYS = ["ForeverDB", "ForeverDB_Collector", "ForeverDB_BugButton", "Fore
 // ForeverDB_Nav (the walking map, ~16 MB) keeps its own version: it only changes when the map is rebuilt, so it is
 // downloaded only when the tag's ForeverDB_Nav.toc names a version the player doesn't have
 const IF_PRESENT = ["ForeverDB_Full", "ForeverDB_Locales"];    // only updated when the player already has them
+// asked for on the dashboard, never installed by itself (DB-Builder; Jeffrey 2026-12-31); once there it is kept up to date like
+// the others, by its own version - but not a test build from the Dev portal, that one is the portal's
+const OPTIONAL = ["DBBuilder"];
+const DEV_MARK = ".fdbsync-dev.json";
 const LICENCES = ["LICENSE-DATA.txt", "LICENSE-GPL.txt", "LICENSE-pfQuest.txt", "LICENSE-AllTheThings.txt", "LICENSE-DropTables.txt", "LICENSE-InFlight.txt"];
 const TMP = ".fdbsync-new", OLD = ".fdbsync-old";
 
@@ -26,6 +30,17 @@ function installed(wow) {
   const out = {};
   for (const f of [...ALWAYS, ...IF_PRESENT]) {
     try { out[f] = versionOf(fs.readFileSync(path.join(addonsDir(wow), f, f + ".toc"), "utf8")) || "?"; } catch (e) { /* not installed */ }
+  }
+  for (const [f, o] of Object.entries(optional(wow))) if (o.version && !o.dev) out[f] = o.version;
+  return out;
+}
+// { DBBuilder: { version: "" when it isn't there, dev: a test build } }
+function optional(wow) {
+  const out = {};
+  for (const f of OPTIONAL) {
+    const dir = path.join(addonsDir(wow), f);
+    out[f] = { version: "", dev: false };
+    try { out[f] = { version: versionOf(fs.readFileSync(path.join(dir, f + ".toc"), "utf8")) || "?", dev: fs.existsSync(path.join(dir, DEV_MARK)) }; } catch (e) { /* not installed */ }
   }
   return out;
 }
@@ -70,6 +85,10 @@ async function fetchFolder(get, version, folder, dir, haveVersion) {
   const toc = await tocRes.text();
   const own = versionOf(toc);
   if (own && haveVersion && own === haveVersion) return "same";
+  // (a newer copy put there by hand isn't taken back)
+  if (OPTIONAL.includes(folder) && own && haveVersion && newer(haveVersion, own)) return "same";
+  // (a version from before it could be installed from here: its toc doesn't name its pictures)
+  if (OPTIONAL.includes(folder) && !extrasOf(toc).length) return null;
   const files = filesOf(toc);
   if (!files.length) throw new Error(folder + ": empty file list");
   fs.rmSync(dir, { recursive: true, force: true });
@@ -98,20 +117,21 @@ async function fetchFolder(get, version, folder, dir, haveVersion) {
 
 // Sent.lua belongs to this PC (written by the sync): keep it through an update of the collector
 function carryOver(folder, from, to) {
-  if (folder !== "ForeverDB_Collector") return;
+  // (DB-Builder's Sync.lua: who is logged in and the points, written by this app)
+  const names = { ForeverDB_Collector: ["Sent.lua", "BugNews.lua"], DBBuilder: ["Sync.lua"] }[folder] || [];
   // (BugNews.lua too: the player's bug report news, written by this app)
-  for (const name of ["Sent.lua", "BugNews.lua"]) {
+  for (const name of names) {
     const mine = path.join(from, name);
     try { if (fs.existsSync(mine) && /written by/.test(fs.readFileSync(mine, "utf8"))) fs.copyFileSync(mine, path.join(to, name)); } catch (e) { /* the next sync writes it again */ }
   }
 }
 
-// bring the game's copy to `version`. Folders are swapped whole, so the game never sees half an addon.
-async function update(wow, version, { get = (u) => fetch(u, { signal: AbortSignal.timeout(10 * 60000) }), onStep } = {}) {
+// bring the game's copy to `version` (only: just these folders). Folders are swapped whole, so the game never sees half an addon.
+async function update(wow, version, { get = (u) => fetch(u, { signal: AbortSignal.timeout(10 * 60000) }), onStep, only } = {}) {
   const root = addonsDir(wow);
   if (!fs.existsSync(root)) throw new Error("No AddOns folder in the game folder.");
   const have = installed(wow);
-  const want = [...ALWAYS, ...IF_PRESENT.filter((f) => have[f])];
+  const want = only || [...ALWAYS, ...IF_PRESENT.filter((f) => have[f]), ...OPTIONAL.filter((f) => have[f])];
   const ready = [], same = [];
   try {
     for (const folder of want) {
@@ -138,4 +158,4 @@ async function update(wow, version, { get = (u) => fetch(u, { signal: AbortSigna
   }
 }
 
-module.exports = { versionOf, newer, installed, published, filesOf, extrasOf, update, ALWAYS, IF_PRESENT };
+module.exports = { versionOf, newer, installed, published, filesOf, extrasOf, update, optional, ALWAYS, IF_PRESENT, OPTIONAL };

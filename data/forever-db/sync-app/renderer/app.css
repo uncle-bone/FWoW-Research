@@ -214,6 +214,7 @@ input[type="range"] { accent-color: var(--mint); width: 180px; }
 .addonbar.warn .light { background: var(--warn); box-shadow: 0 0 0 4px rgba(242, 198, 109, 0.2), 0 0 14px rgba(242, 198, 109, 0.55); }
 .addonbar.bad .light { background: var(--bad); box-shadow: 0 0 0 4px rgba(255, 143, 143, 0.2), 0 0 14px rgba(255, 143, 143, 0.55); }
 .addonbar.busy .light { background: var(--warn); animation: pulse 1s infinite; } .addonbar.warn { border-color: rgba(242, 198, 109, 0.45); } .addonbar.bad { border-color: rgba(255, 143, 143, 0.45); }
+.optbar img { flex: none; border-radius: 8px; } .optbar b em { font-style: normal; font-weight: 500; font-size: 12px; color: var(--text2); margin-left: 6px; }
 html.has-bg .addonbar { background: color-mix(in srgb, var(--panel) 82%, transparent); backdrop-filter: blur(10px); }
 @media (prefers-reduced-motion: reduce) { .addonbar.busy .light { animation: none; } }
 

@@ -2,12 +2,13 @@
 ## Title: |cffe0a87fDB|r-Builder
 ## Notes: Shows what ForeverDB still lacks and where to go for it: shops and trainers to open, enemies to fight, rares to time, crafts to try. Leads you there with EverArrow and ticks each job off by itself. /dbbuilder
 ## Author: Fatedfr
-## Version: 1.0.0
+## Version: 1.0.1
 ## SavedVariables: DBBuilderDB
 ## Dependencies: ForeverDB_Collector
-## OptionalDeps: ForeverDB, EverArrow, Questicus, CommandCenter, CCTester, GuineaPig
+## OptionalDeps: ForeverDB, EverArrow, Questicus, CCTester, GuineaPig
 ## IconTexture: Interface\AddOns\DBBuilder\Media\icon
 ## X-License: GPL-3.0
+## X-Extra-Files: Media/dot.tga Media/edge.tga Media/fill.tga Media/i_bag.tga Media/i_book.tga Media/i_clock.tga Media/i_dbbuilder.tga Media/i_hammer.tga Media/i_pin.tga Media/i_ring.tga Media/i_sword.tga Media/i_test.tga Media/i_tick.tga Media/i_x.tga Media/icon.tga
 ## X-Website: https://github.com/foreverfraddons/forever-db
 
 Kit.lua

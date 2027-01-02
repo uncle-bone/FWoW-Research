@@ -1,6 +1,9 @@
 -- What trainers teach, and how fast rares are back (2026-12-29, for DB-Builder's jobs, but noted for everybody):
---   trn[npc]   = { t = time, s = { ["Name"] / ["Name (Rank 2)"] = { copper, level, skill, skill needed } } } the whole list of a trainer
---                you opened (English clients: the database keeps these by their English names)
+--   trn[npc]   = { t = time, w = 1, r = standing, s = { ["Name"] / ["Name (Rank 2)"] = { copper, level, skill, skill needed, spell } } } the list of a
+--                trainer you opened (English clients: the database keeps these by their English names). w: every line of the window is in it.
+--                r: how the trainer stands to you (4 neutral .. 8 exalted; from 6, honored, he takes less).
+--                The spell only when the line's tooltip names one the game calls the same; two lines of one name whose rank isn't known are
+--                kept apart by their level (R-28)
 --   rback[npc] = { hi, n } a rare you killed was seen alive again after hi seconds at the latest (the shortest of n times). Only the
 --                same layer counts (its zone id is part of a creature's id), at most a day. When exactly it came back nobody can say.
 -- And the news for DB-Builder: C.Listen(fn) -> fn("kill" / "vend" / "trn" / "back", npc id, more)
@@ -64,9 +67,20 @@ H.NAME_PLATE_UNIT_ADDED = function(unit) look(unit) end
 -- ---- trainers
 local function english() local l = GetLocale and clean(GetLocale()) return l == "enUS" or l == "enGB" end
 R.English = english
+-- the spell a line of the window teaches: only when the game calls it by the line's own name
+local function spellOf(tips, i, name)
+  if type(tips) ~= "function" then return nil end
+  local ok, tip = pcall(tips, i)
+  if not ok or type(tip) ~= "table" or secret(tip) then return nil end
+  local typ, id = clean(tip.type), clean(tip.id)
+  if typ ~= 1 or type(id) ~= "number" or id <= 0 then return nil end
+  local fn = C_Spell and C_Spell.GetSpellName or GetSpellInfo
+  local okN, called = pcall(fn, id)
+  return okN and clean(called) == name and id or nil
+end
 local STATES, quiet = { available = true, unavailable = true, used = true }, 0
 local function read()
-  if not C:Enabled() or not GetNumTrainerServices or not UnitGUID then return end
+  if not C:Enabled() or not GetNumTrainerServices or not UnitGUID or not english() then return end
   local npc = parts(UnitGUID("npc"))
   if not npc then return end
   local back = {}
@@ -77,6 +91,8 @@ local function read()
     end
   end
   local list, n, whole = {}, 0, true
+  local old = type(C.Data().trn[npc]) == "table" and C.Data().trn[npc].s or nil
+  local tips = C_TooltipInfo and C_TooltipInfo.GetTrainerService
   local okN, count = pcall(GetNumTrainerServices)
   for i = 1, okN and tonumber(clean(count)) or 0 do
     local ok, name, sub, cat = pcall(GetTrainerServiceInfo, i)
@@ -87,15 +103,33 @@ local function read()
       local cost, lvl = get(GetTrainerServiceCost), get(GetTrainerServiceLevelReq)
       local skill, need = get(GetTrainerServiceSkillReq), get(GetTrainerServiceSkillReq, 3)
       if type(cost) == "number" then
-        list[name .. (type(sub) == "string" and sub ~= "" and " (" .. sub .. ")" or "")] = { cost, type(lvl) == "number" and lvl or false, type(skill) == "string" and skill or false, type(need) == "number" and need or false }
-        n = n + 1
+        local id = spellOf(tips, i, name)
+        local rank = type(sub) == "string" and sub ~= "" and sub or nil
+        if id and not rank then
+          local okR, r = pcall(C_Spell and C_Spell.GetSpellSubtext or GetSpellSubtext, id)
+          r = okR and clean(r) or nil
+          rank = type(r) == "string" and r:find("^Rank %d+$") and r or nil      -- (a profession's "Apprentice" is in the name already)
+        end
+        lvl = type(lvl) == "number" and lvl or false
+        local key = name .. (rank and " (" .. rank .. ")" or "")
+        if list[key] then key = name .. " (Level " .. (lvl or 0) .. ")" end
+        if list[key] then whole = false
+        else
+          -- (the game says level 0 for what you know already: what it said before stays)
+          local was = type(old) == "table" and type(old[key]) == "table" and old[key]
+          if lvl == 0 and was and type(was[2]) == "number" and was[2] > 0 and was[5] == id and (id or was[1] == cost) then lvl = was[2] end
+          list[key] = { cost, lvl, type(skill) == "string" and skill or false, type(need) == "number" and need or false, id }
+          n = n + 1
+        end
       else whole = false end
-    end
+    elseif cat ~= "header" and sub ~= "header" then whole = false end
   end
   for _, k in ipairs(back) do pcall(SetTrainerServiceTypeFilter, k, false) end
   if #back > 0 then quiet = GetTime() + 0.5 end                  -- (our own filters update the list)
-  if n == 0 or not english() then return end
-  C.Data().trn[npc] = { t = now(), s = list }
+  if n == 0 then return end
+  local okS, stand = pcall(UnitReaction, "npc", "player")
+  stand = okS and clean(stand) or nil
+  C.Data().trn[npc] = { t = now(), w = whole and 1 or nil, r = type(stand) == "number" and stand or nil, s = list }
   if whole then C.Tell("trn", npc, n) end
 end
 local pending
@@ -107,7 +141,7 @@ H.TRAINER_UPDATE = function()
   if C_Timer and C_Timer.After then C_Timer.After(0.6, function() pending = nil pcall(read) end) else pending = nil end
 end
 -- a shop is read once every item of it had arrived from the server, and what was new about it is written down (DBCollector.lua; with
--- Questicus or Command Center recording, theirs is written from the same items)
+-- Questicus recording, its own is written from the same items)
 local function shop(npc, try)
   if not UnitGUID or parts(UnitGUID("npc")) ~= npc or not C:Enabled() then return end
   local n = GetMerchantNumItems and tonumber(clean(GetMerchantNumItems())) or 0

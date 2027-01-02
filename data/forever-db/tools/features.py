@@ -33,6 +33,10 @@ def _k(v):
     return int(v) if isinstance(v, str) and v.lstrip("-").isdigit() else v
 
 
+TRAINER_CLASS = {"%s Trainer" % c: i for c, i in (("Warrior", 1), ("Paladin", 2), ("Hunter", 3), ("Rogue", 4), ("Priest", 5),
+                                                   ("Shaman", 7), ("Mage", 8), ("Warlock", 9), ("Druid", 11))}
+
+
 def _get(t, k):
     if not isinstance(t, dict):
         return None
@@ -409,8 +413,8 @@ def recipes(db):
 
 # ------------------------------------------------------------------ where creatures were, from the game's combat log
 CLOG_NEAR = 5        # yd: sightings this close are one spot
-# Questicus knows these dungeons' maps only after its start (INSTANCE_AREA, DG.Extras) and drops their `ind` lists once a creature
-# has a spot: until it's fixed there (requests-questicus R-16) their places are in cseen only
+# Questicus 0.9.061 knows these three, but names a dungeon's other creatures (`ind`) only while most of them have no spot: with these
+# places more than half would have one and the rest be gone from its list. In cseen only until it asks creature by creature (requests-questicus R-19)
 CLOG_LATER = {2974, 2999, 3001}
 CLOG_FILL = 60       # spots a creature with none on that map gets in spw
 
@@ -529,8 +533,10 @@ def todo(db):
         for i in l if isinstance(l, list) else ():
             if not has("vendx", i) and not has("vp", i):
                 add(i, "v")
-    for i in db.get("trainer") or {}:
-        if not has("trn", i):
+    # (a class trainer until his window was read whole: older readings have one rank of each spell, R-28)
+    cls = lambda i: str((_get(npcs, i) or [None, None])[1] or "") in TRAINER_CLASS
+    for i in {str(k) for k in db.get("trainer") or {}} | {str(k) for k in npcs if cls(k)}:
+        if not (_get(db.get("trainer") or {}, i) or {}).get("own") if cls(i) else not has("trn", i):
             add(i, "t")
     for i in db.get("rarenpc") or {}:
         if not has("rback", i) and _get(db.get("resp") or {}, "c%s" % i) is None:

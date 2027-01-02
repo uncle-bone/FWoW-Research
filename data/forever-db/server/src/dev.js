@@ -47,6 +47,7 @@ const LATER_REPOS = [
   ["foreverfraddons/ShelfLife", "Shelf Life"],
   ["foreverfraddons/StageName", "Stage Name"],
   ["foreverfraddons/Tidbits", "Tidbits"],
+  ["foreverfraddons/DB-Builder", "DB-Builder"],
 ];
 // changes to repos already in the list, each done once (Jeffrey 2026-12-25: the new addon names, Command Center out of the portal)
 const REPO_RENAMES = [
@@ -59,6 +60,7 @@ const REPO_REMOVED = ["foreverfraddons/CommandCenter"];
 // what each addon is, shown on its card (Jeffrey 2026-12-26: "Provide a description of what each addon is in the dev portal").
 // A repository not listed here shows its GitHub description instead.
 const ABOUT = {
+  "foreverfraddons/db-builder": "Shows what the database still lacks and where to go for it: shops and trainers to open, enemies to fight, rares to time. EverArrow leads you there, each job ticks itself off, and your finds can earn points.",
   "foreverfraddons/questicus": "A questing guide. It plans the quickest route through your quests for your level, shows one step at a time with waypoints and map info, and points out gear upgrades along the way.",
   "foreverfraddons/ineed": "An \"I need...\" button. Find the nearest repairs, food and water, innkeeper, banker, mailbox, flight master, stable master or your trainers, and get led there. It also has farming routes for herbs, ore and more.",
   "foreverfraddons/healassist": "Healing frames for party and raid: click a member to heal with the right spell and rank, cure buttons, debuffs, heal-over-time timers and a glow when they're in reach.",
@@ -88,6 +90,9 @@ const ABOUT = {
   "foreverfraddons/stagename": "For streaming: one switch gives you a stage name, covers whispers and Battle.net names, and shows a small lamp while it is on.",
   "foreverfraddons/tidbits": "Slim bars with the bits you want to know: gold, bags, gear, experience, friends, mail, the clock and more. Put them on any edge or anywhere.",
 };
+// an addon that lives in a folder of another repository: listed under a name of its own, with the updates that touch that folder,
+// and its files packed here (Jeffrey 2026-12-31: DB-Builder into the dev portal; the database's whole repository is far too big)
+const PARTS = { "foreverfraddons/DB-Builder": { repo: "foreverfraddons/forever-db", path: "DBBuilder" } };
 const about = (repo, gh) => String(ABOUT[String(repo).toLowerCase()] || (gh && gh.description) || "").replace(/\s+/g, " ").trim().slice(0, 400);
 const CACHE_MS = 30000;
 
@@ -120,6 +125,34 @@ function newPassword() {
   return s;
 }
 const cleanName = (s) => String(s || "").trim().replace(/[^\p{L}\p{N} _.\-]/gu, "").replace(/\s+/g, " ").slice(0, 24);
+// a zip without compression: [{ name, data: Uint8Array }] -> Uint8Array
+const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1; return n >>> 0; });
+export function storeZip(files) {
+  const parts = [], dir = [];
+  let at = 0, dirSize = 0;
+  for (const { name, data } of files) {
+    const nm = new TextEncoder().encode(name);
+    let crc = 0xffffffff;
+    for (const b of data) crc = (CRC[(crc ^ b) & 255] ^ (crc >>> 8)) >>> 0;
+    crc = (crc ^ 0xffffffff) >>> 0;
+    const head = (size, sig, off) => {                    // the fields both headers share start at `off`
+      const v = new DataView(new ArrayBuffer(size)); v.setUint32(0, sig, true);
+      v.setUint16(off, 20, true); v.setUint16(off + 2, 0x800, true); v.setUint16(off + 8, 0x21, true);       // needs 2.0, names in UTF-8, stored, 1980-01-01
+      v.setUint32(off + 10, crc, true); v.setUint32(off + 14, data.length, true); v.setUint32(off + 18, data.length, true); v.setUint16(off + 22, nm.length, true);
+      return v;
+    };
+    const c = head(46, 0x02014b50, 6); c.setUint16(4, 20, true); c.setUint32(42, at, true);
+    parts.push(new Uint8Array(head(30, 0x04034b50, 4).buffer), nm, data);
+    dir.push(new Uint8Array(c.buffer), nm);
+    at += 30 + nm.length + data.length; dirSize += 46 + nm.length;
+  }
+  const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true);
+  e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, dirSize, true); e.setUint32(16, at, true);
+  const out = new Uint8Array(at + dirSize + 22);
+  let p = 0;
+  for (const x of [...parts, ...dir, new Uint8Array(e.buffer)]) { out.set(x, p); p += x.length; }
+  return out;
+}
 const repoOk = (r) => /^[A-Za-z0-9_.\-]+\/[A-Za-z0-9_.\-]+$/.test(r);
 const refOk = (r) => /^[0-9a-f]{40}$/.test(r);
 const branchOk = (b) => /^[A-Za-z0-9_.\-/]{1,100}$/.test(b) && !b.includes("..");
@@ -184,12 +217,13 @@ export class Dev {
   }
 
   // how many commits a branch has up to its newest one: the "update number" testers see (#123); it only grows
-  async count(repo, sha) {
-    const key = "count:" + repo + "@" + sha;
+  async count(name, sha) {
+    const { repo, path } = PARTS[name] || { repo: name };
+    const key = "count:" + name + "@" + sha;
     const hit = this.cache.get(key);
     if (hit) return hit.data;
     const token = this.hub.env.GITHUB_TOKEN;
-    const go = (auth) => fetch(`https://api.github.com/repos/${repo}/commits?sha=${sha}&per_page=1`, {
+    const go = (auth) => fetch(`https://api.github.com/repos/${repo}/commits?sha=${sha}&per_page=1${path ? "&path=" + path : ""}`, {
       headers: Object.assign({ accept: "application/vnd.github+json", "user-agent": "ForeverDB-Sync-server" }, auth ? { authorization: "Bearer " + auth } : {}),
     });
     let r = await go(token);
@@ -224,7 +258,16 @@ export class Dev {
   async repos() {
     const out = [];
     for (const { repo, name } of this.repoList()) {
+      const part = PARTS[repo];
       try {
+        if (part) {
+          const info = await this.gh("repos/" + part.repo, 5 * 60000), main = info.default_branch;
+          const [c] = await this.gh(`repos/${part.repo}/commits?sha=${encodeURIComponent(main)}&path=${part.path}&per_page=15`);
+          if (!c) throw new Error("no updates of " + part.path + " found");
+          out.push({ repo, name, about: about(repo), branch: main, private: !!info.private, url: `${info.html_url}/tree/${main}/${part.path}`, pushed: c.commit.committer && c.commit.committer.date,
+            branches: [{ name: main, sha: c.sha }] });
+          continue;
+        }
         const info = await this.gh("repos/" + repo, 5 * 60000);
         const branches = await this.gh("repos/" + repo + "/branches?per_page=30");
         out.push({ repo, name, about: about(repo, info), branch: info.default_branch, private: !!info.private, url: info.html_url, pushed: info.pushed_at,
@@ -238,7 +281,8 @@ export class Dev {
   async commits(url) {
     const repo = url.searchParams.get("repo") || "", branch = url.searchParams.get("branch") || "";
     if (!this.known(repo) || !branchOk(branch)) return json({ error: "unknown repository or branch" }, 400);
-    const list = await this.gh(`repos/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=15`);
+    const part = PARTS[repo];
+    const list = await this.gh(`repos/${part ? part.repo : repo}/commits?sha=${encodeURIComponent(branch)}${part ? "&path=" + part.path : ""}&per_page=15`);
     const top = list.length ? await this.count(repo, list[0].sha) : null;
     return json({ commits: list.map((c, i) => ({ sha: c.sha, number: top ? top - i : null, message: String(c.commit.message || "").split("\n")[0].slice(0, 160),
       author: (c.commit.author && c.commit.author.name) || "", at: c.commit.author && c.commit.author.date })) });
@@ -246,12 +290,31 @@ export class Dev {
   async head(url) {
     const repo = url.searchParams.get("repo") || "", branch = url.searchParams.get("branch") || "";
     if (!this.known(repo) || !branchOk(branch)) return json({ error: "unknown repository or branch" }, 400);
-    const c = await this.gh(`repos/${repo}/commits/${encodeURIComponent(branch)}`);
+    const part = PARTS[repo];
+    const c = part ? (await this.gh(`repos/${part.repo}/commits?sha=${encodeURIComponent(branch)}&path=${part.path}&per_page=15`))[0] : await this.gh(`repos/${repo}/commits/${encodeURIComponent(branch)}`);
+    if (!c) return json({ error: "no updates found" }, 404);
     return json({ sha: c.sha, number: await this.count(repo, c.sha), message: String(c.commit.message || "").split("\n")[0].slice(0, 160), at: c.commit.author && c.commit.author.date });
+  }
+  // one folder of a repository at one commit, packed like GitHub's own zips (everything under one top folder)
+  raw(url) { return fetch(url); }
+  async partZip(part, ref) {
+    const tree = await this.gh(`repos/${part.repo}/git/trees/${ref}:${part.path}?recursive=1`);
+    const list = (tree.tree || []).filter((f) => f.type === "blob");
+    if (tree.truncated || !list.length || list.length > 200 || list.reduce((n, f) => n + (f.size || 0), 0) > 20e6) return json({ error: "unexpected files in " + part.path }, 502);
+    const files = [];
+    for (let i = 0; i < list.length; i += 6) {
+      files.push(...await Promise.all(list.slice(i, i + 6).map(async (f) => {
+        const r = await this.raw(`https://raw.githubusercontent.com/${part.repo}/${ref}/${part.path}/${f.path.split("/").map(encodeURIComponent).join("/")}`);
+        if (!r.ok) throw new Error("GitHub answered " + r.status + " for " + f.path);
+        return { name: `${part.path}-${ref.slice(0, 7)}/${part.path}/${f.path}`, data: new Uint8Array(await r.arrayBuffer()) };
+      })));
+    }
+    return new Response(storeZip(files), { headers: { "content-type": "application/zip" } });
   }
   async zip(url) {
     const repo = url.searchParams.get("repo") || "", ref = url.searchParams.get("ref") || "";
     if (!this.known(repo) || !refOk(ref)) return json({ error: "unknown repository or commit" }, 400);
+    if (PARTS[repo]) return this.partZip(PARTS[repo], ref);
     const token = this.hub.env.GITHUB_TOKEN;
     const go = (auth) => fetch(`https://api.github.com/repos/${repo}/zipball/${ref}`, {
       headers: Object.assign({ "user-agent": "ForeverDB-Sync-server" }, auth ? { authorization: "Bearer " + auth } : {}), redirect: "follow",

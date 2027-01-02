@@ -27,7 +27,7 @@
 --   kxp    [npc] = { ["<your level>:<group size>"] = { n = kills, s = XP, r = rested bonus } }  XP per kill, anywhere
 --   vend   [npc] = { [item] = { price, stack, limited }, t }       vendor rows ForeverDB lacks or has differently
 --   svc    [npc] = "letters"   v vendor, r repairs, i innkeeper, t trainer, b banker, a auctioneer, s stable, f flights
---   qst    [quest] = { n = title, lv, g = givers, e = enders, r = rewards, c = reward choices }
+--   qst    [quest] = { n = title, lv, g = givers, e = enders, r = rewards, c = reward choices, s = spells it teaches }
 --   npc    [id] = { name, min level, max level, rank, reaction }
 --   obj    [id] = { name }        item [id] = { name, quality }
 --   sp     ["c:id" / "o:id"] = { [uiMap] = { x, y, ... } }         map spots (0-1000)
@@ -130,13 +130,8 @@ local function isSink()
 end
 function C:IsSink() return isSink() end
 
--- Other recorders. Until they hand over (C:TakeOver), the collector leaves their tables to them so
--- nothing is counted twice: Command Center's Collector (loot, vendors, npcs, quests, items, spots) and
--- Questicus' Record.lua (money, skinning; and the Command Center set when Command Center isn't there).
-local function loaded(name)
-  if C_AddOns and C_AddOns.IsAddOnLoaded then return C_AddOns.IsAddOnLoaded(name) and true or false end
-  return IsAddOnLoaded and IsAddOnLoaded(name) and true or false
-end
+-- Other recorders. Until it hands over (C:TakeOver), the collector leaves Questicus' Record.lua its tables, so nothing is
+-- counted twice (loot, vendors, npcs, quests, items, spots, money, skinning).
 -- (active: optional function - while it answers false the collector does that job again itself)
 function C:TakeOver(who, active) self.takeover[who] = type(active) == "function" and active or true end
 local function taken(who)
@@ -144,14 +139,11 @@ local function taken(who)
   if type(t) == "function" then local ok, v = pcall(t); return ok and v and true or false end
   return t and true or false
 end
-local function ccRecords()
-  return not C.takeover.cc and loaded("CommandCenter") and type(rawget(_G, "CommandCenterCollect")) == "table"
-end
 local function qRecords()
   local q = rawget(_G, "Questicus")
   return not C.takeover.questicus and type(q) == "table" and type(q.Record) == "table"
 end
-local function coreOn() return C:Enabled() and not ccRecords() and not qRecords() end
+local function coreOn() return C:Enabled() and not qRecords() end
 local function extraOn() return C:Enabled() and not qRecords() end
 C.CoreOn, C.ExtraOn = coreOn, extraOn
 
@@ -419,6 +411,12 @@ function K.quest(q, title, lvl)
 end
 function K.reward(q, item)
   local f = FDB(); return f and f.rew and inList(f.rew[item], q) or false
+end
+function K.qspell(q, list)
+  local f = FDB(); local l = f and f.qspell and f.qspell[q]
+  if type(l) ~= "table" or #l ~= #list then return false end
+  for _, s in ipairs(list) do if not inList(l, s) then return false end end
+  return true
 end
 -- a spot: near a known map spot, or (world coordinates) near a known spawn
 function K.spot(key, m, x, y, wm, wx, wy)
@@ -1200,6 +1198,16 @@ local function onQuest(ending)
   else
     local lvl = C_QuestLog and C_QuestLog.GetQuestDifficultyLevel and clean(C_QuestLog.GetQuestDifficultyLevel(qid))
     if lvl and lvl > 0 and e.lv ~= lvl and not K.quest(qid, nil, lvl) then e.lv = lvl; changed = true end
+  end
+  -- the spells it teaches ("You will learn"), as the window shows them (R-29)
+  local fn = C_QuestInfoSystem and C_QuestInfoSystem.GetQuestRewardSpells
+  local okS, spells = pcall(fn or error, qid)
+  spells = okS and clean(spells) or nil
+  if type(spells) == "table" then
+    local l = {}
+    for _, s in ipairs(spells) do s = clean(s); if type(s) == "number" and s > 0 and #l < 5 then l[#l + 1] = s end end
+    table.sort(l)
+    if #l > 0 and not K.qspell(qid, l) and table.concat(e.s or {}, ",") ~= table.concat(l, ",") then e.s = l; changed = true end
   end
   if changed then d.qst[qid] = e; mark("q", qid) end
 end
@@ -1983,9 +1991,7 @@ local function command(msg)
     local s = C:Stats()
     say(("recording is %s (batch %d). New to the database: %d loot sources, %d vendors, %d quests, %d NPCs, %d items, %d spots, %d services, %d disenchanted items."):format(
       C:Enabled() and "on" or "off", s.epoch, s.loot, s.vend, s.qst, s.npc, s.item, s.sp, s.svc, s.de or 0))
-    if ccRecords() or qRecords() then
-      say((ccRecords() and "Command Center" or "Questicus") .. " records loot, vendors and NPCs itself on this PC.")
-    end
+    if qRecords() then say("Questicus records loot, vendors and NPCs itself on this PC.") end
     if isSink() then say(("this PC uploads to ForeverDB (sync tool). Carrying %d other collectors' findings."):format(s.senders))
     else say(("%d of your findings wait for a collector that uploads. Carrying %d other collectors' findings%s."):format(s.pending, s.senders,
       C:IsHub() and "" or " (taking new ones is off)")) end

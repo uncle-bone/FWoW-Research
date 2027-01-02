@@ -190,9 +190,10 @@ local function list_remove(cur, rem)
   return out
 end
 
-local function enum_table(t)
-  -- unknown constants read as 0 so arithmetic on masks/flags never fails
-  return setmetatable(t or {}, { __index = function(_, k) return 0 end })
+local unknown = {}
+local function enum_table(t, name)
+  -- unknown constants read as 0 so arithmetic on masks/flags never fails - but they are said aloud (R-29: every class mask had been 0)
+  return setmetatable(t or {}, { __index = function(_, k) if name then unknown[name .. "." .. tostring(k)] = true end return 0 end })
 end
 
 function apply_corrections(root, env, modules, QDB, tables, skip_generated)
@@ -221,11 +222,13 @@ function apply_corrections(root, env, modules, QDB, tables, skip_generated)
   modules.QuestieDB = Q
   local keysets = { Npc = Q.npcKeys, Object = Q.objectKeys, Item = Q.itemKeys, Quest = Q.questKeys }
   Q.npcKeys, Q.objectKeys, Q.itemKeys, Q.questKeys = aliased(Q.npcKeys), aliased(Q.objectKeys), aliased(Q.itemKeys), aliased(Q.questKeys)
-  Q.raceKeys = enum_table(F.raceKeys or F.raceIDs)
-  Q.classKeys = enum_table(F.classKeys or F.classIDs)
-  Q.npcFlags = enum_table(F.npcFlags)
+  -- (like QuestieDB's own activeConstants: what the Forever table doesn't have is the Classic rules' - its class masks)
+  local C = (Enum.byExpansion or {}).Classic or {}
+  Q.raceKeys = enum_table(F.raceKeys or F.raceIDs or C.raceKeys, "race")
+  Q.classKeys = enum_table(F.classKeys or F.classIDs or C.classKeys, "class")
+  Q.npcFlags = enum_table(F.npcFlags or C.npcFlags, "npcFlags")
   for _, k in ipairs({ "sortKeys", "specialFlags", "factionIDs", "waypointPresets", "questFlags", "itemClasses", "dropCorrectionKeys" }) do
-    Q[k] = enum_table(Enum[k])
+    Q[k] = enum_table(Enum[k], k)
   end
   setmetatable(Q, { __index = function(t, k) local v = enum_table({}); rawset(t, k, v); return v end })
   local Z = modules.ZoneDB or { private = {} }
@@ -254,6 +257,7 @@ function apply_corrections(root, env, modules, QDB, tables, skip_generated)
     for name, idx in pairs(ks or {}) do inverse[kind][idx] = name end
   end
 
+  local seenClass, authored = {}, {}
   local function apply(kind, corr, stats)
     local db = tables[kind]
     local inv = inverse[kind]
@@ -263,6 +267,12 @@ function apply_corrections(root, env, modules, QDB, tables, skip_generated)
         if row == nil then row = {}; db[id] = row; stats.created = stats.created + 1 end
         stats.rows = stats.rows + 1
         for key, val in pairs(fields) do
+          if kind == "Quest" and key == keysets.Quest.requiredClasses then
+            -- R-29: the traces' class masks are the classes players were SEEN with, not who may take it. One counts only when the
+            -- quest log puts the quest under that very class (below) and no hand-written fix says otherwise
+            if stats.file == "traces/foreverQuestTraces" then seenClass[id] = val; if val ~= 0 then key = nil end   -- (NONE: every class was seen)
+            elseif stats.file == "foreverQuestFixes" then authored[id] = true end
+          end
           if type(key) == "number" then
             if key > 0 and key < OFFSET then
               if type(val) == "table" and next(val) == nil then row[key] = nil else row[key] = val end
@@ -334,6 +344,26 @@ function apply_corrections(root, env, modules, QDB, tables, skip_generated)
     end
     report[#report + 1] = stats
     end
+  end
+  local SORT = { [-61] = 256, [-81] = 1, [-82] = 64, [-141] = 2, [-161] = 128, [-162] = 8, [-261] = 4, [-262] = 16, [-263] = 1024 }
+  local cls, sort = keysets.Quest and keysets.Quest.requiredClasses, keysets.Quest and keysets.Quest.zoneOrSort
+  for id, mask in pairs(cls and sort and seenClass or {}) do
+    local row = tables.Quest[id]
+    if row and not authored[id] and mask ~= 0 then
+      local own = row[cls] or 0
+      if own == 0 then if SORT[row[sort] or 0] == mask then row[cls] = mask end
+      else      -- (a source's mask, but players of another class took it: nobody knows)
+        local a, b, other = own, mask, false
+        while b > 0 do if b % 2 == 1 and a % 2 == 0 then other = true end a, b = math.floor(a / 2), math.floor(b / 2) end
+        if other then row[cls] = 0 end
+      end
+    end
+  end
+  local names = {}
+  for k in pairs(unknown) do names[#names + 1] = k end
+  if #names > 0 then
+    table.sort(names)
+    io.stderr:write("::warning::QuestieDB constants we don't know, read as 0: " .. table.concat(names, ", ") .. "\n")
   end
   return report
 end

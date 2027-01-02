@@ -2,7 +2,7 @@ WoW Forever database (forever-db / ForeverDB)
 
 This data is merged from several open World of Warcraft Classic / WoW Forever databases,
 cross-checked against each other, plus in-game recordings made by WoW Forever players
-with Command Center's recorder. The merged data as a whole is distributed under the
+with this project's own recorders. The merged data as a whole is distributed under the
 GNU General Public License v3.0 (see LICENSE-GPL.txt next to this file).
 
 Sources and their licences:
@@ -52,7 +52,7 @@ Sources and their licences:
   TotalPackage, 2022 Deranjata, 2025-2026 LudiusMaximus; full text in LICENSE-InFlight.txt. Only the
   numbers are used (read from its Defaults.lua); none of its code is shipped. Times recorded in game
   by Questicus replace them.
-- WoW Forever in-game recordings (Command Center's recorder).
+- WoW Forever in-game recordings (this project's own recorders).
 
 Wowhead is not scraped by this project.
 

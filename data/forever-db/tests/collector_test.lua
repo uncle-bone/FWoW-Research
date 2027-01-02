@@ -350,6 +350,18 @@ check("vendor: only the new row", v and v[25] == nil and v[9001][1] == 7 and v[9
 check("service: repair new, vendor known", DBCollectorData.svc[54] == "r")
 fire("QUEST_DETAIL")
 check("quest giver recorded", DBCollectorData.qst[50001].g[1] == "c54" and DBCollectorData.qst[50001].n == "Skyborne Welcome")
+do  -- the spells a quest teaches (R-29)
+  check("quest spells: a client without them records none", DBCollectorData.qst[50001].s == nil)
+  local give = { 697, 12 }
+  C_QuestInfoSystem = { GetQuestRewardSpells = function(q) return q == 50001 and give or nil end }
+  fire("QUEST_DETAIL"); local s = DBCollectorData.qst[50001].s
+  check("quest spells recorded", s and #s == 2 and s[1] == 12 and s[2] == 697)
+  give = { 697 }; fire("QUEST_COMPLETE"); check("quest spells: what the window says last", #DBCollectorData.qst[50001].s == 1 and DBCollectorData.qst[50001].s[1] == 697)
+  give = {}; fire("QUEST_DETAIL"); check("quest spells: nothing said changes nothing", DBCollectorData.qst[50001].s[1] == 697)
+  DBCollectorData.qst[50001].s = nil; ForeverDB.qspell = { [50001] = { 697 } }; give = { 697 }; fire("QUEST_DETAIL")
+  check("quest spells: what the database has isn't recorded again", DBCollectorData.qst[50001].s == nil)
+  C_QuestInfoSystem.GetQuestRewardSpells = function() error("x") end; fire("QUEST_DETAIL"); C_QuestInfoSystem = nil; ForeverDB.qspell = nil
+end
 
 -- sharing: everyone is a hub. Sender -> Carrier (an ordinary player) -> Sink (its PC runs the sync tool)
 local function count(tb) local n = 0 for _ in pairs(tb) do n = n + 1 end return n end
@@ -460,12 +472,15 @@ check("off: nothing recorded", DBCollectorData.npc[888] == nil)
 C:SetEnabled(true)
 
 -- another recorder present: stand down, then take over
-CommandCenterCollect = {}
-C_AddOns = { IsAddOnLoaded = function(n) return n == "CommandCenter" end }
-fire("PLAYER_TARGET_CHANGED")
-check("Command Center records: collector stands down", DBCollectorData.npc[888] == nil)
-C:TakeOver("cc"); fire("PLAYER_TARGET_CHANGED")
-check("after hand-over it records", DBCollectorData.npc[888] ~= nil)
+do
+  local was = Questicus
+  Questicus = { Record = {} }
+  fire("PLAYER_TARGET_CHANGED")
+  check("Questicus records: collector stands down", DBCollectorData.npc[888] == nil)
+  C:TakeOver("questicus"); fire("PLAYER_TARGET_CHANGED")
+  check("after hand-over it records", DBCollectorData.npc[888] ~= nil)
+  C.takeover.questicus = nil; Questicus = was
+end
 
 -- auction house: ruleset in the house key, every auction detail, scans kept with their time, sold auctions from mail
 do

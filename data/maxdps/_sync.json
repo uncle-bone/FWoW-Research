@@ -126,5 +126,9 @@
  "last_changed_utc": "2026-12-28T19:25:27Z",
  "source": "https://github.com/kaminaris/MaxDps",
  "total_bytes": 2426848,
- "upstream_commit": {}
+ "upstream_commit": {
+  "date": "2026-12-28T14:11:31Z",
+  "message": "Fix Normalize Names",
+  "sha": "ab55bbd57223bfef82414db805c9d301ef1df106"
+ }
 }

@@ -38,7 +38,7 @@ PASS = ["qx", "nfac", "dng", "ind", "spwz", "wpath",   # single-source detail ta
         "legacy", "lcrit", "explore", "spf",
         # zone and sub-zone borders from the Forever client's terrain (tools/import_terrain.py)
         "zbord", "abord", "agrid", "tgrid",
-        "qrw", "ptl", "qwk",
+        "qrw", "qspell", "ptl", "qwk",
         "qgreet",                                                   # questgiver greetings (MaNGOS dumps)
         "nyi", "inst", "indx",
         "trainer", "tspell", "vlim",

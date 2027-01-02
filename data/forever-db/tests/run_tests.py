@@ -765,6 +765,9 @@ def main():
         check("dungeon entrances (dng) incl. alternative area ids",
               qs["dng"].get("1581", [None])[0] == "The Deadmines" and qs["dng"].get("10029", [None])[0] == "The Deadmines"
               and qs["dng"]["717"][2][1:] == [524, 700])
+        check("questie class and race masks: what its Forever table lacks (the classes) comes from the Classic rules' (R-29)", qs["qx"]["50001"][:2] == [8589934624, 129])
+        check("questie: classes only SEEN on a quest are no requirement, unless the quest log has it under that class and no fix says otherwise (R-29)",
+              [(qs["qx"][q] + [None] * 2)[1] or 0 for q in ("50011", "50012", "50013", "50014", "50015", "50016")] == [128, 0, 0, 0, 0, 0])
         check("questie authored fix", qs["npc"]["101"][0] == "Kobold Tunneler")
         check("questie dynamic (per character) fixes skipped", qs["npc"]["101"][0] != "SHOULD NOT APPLY")
         check("questie spawn on Forever map", qs["spz"]["c99999"] == {"1429": [255, 402]})
@@ -1211,6 +1214,11 @@ def audit_2612(tmp, check):
     js = lambda n, v: (json.dump(v, open(os.path.join(tmp, "a2612", n), "w")), os.path.join(tmp, "a2612", n))[1]
     big = {"npc": {str(i): 1 for i in range(100)}, "spf": {"Routes": {str(i): 1 for i in range(100)}}}
     g = lambda what, new, old_, **env: subprocess.run([sys.executable, os.path.join(ROOT, "tools", "guard.py"), what, new, old_], capture_output=True, env=dict(os.environ, **env)).returncode
+    json.dump({"meta": {"counts": {"qclass": 5, "qx": 6000}}}, open(os.path.join(tmp, "g-n.json"), "w"))
+    json.dump({"counts": {"qclass": 191, "qx": 6100}}, open(os.path.join(tmp, "g-o.json"), "w"))
+    json.dump({"counts": {"qclass": 191, "qx": 9000}}, open(os.path.join(tmp, "g-p.json"), "w"))
+    check("guard: class hints may go down, quest details may not (R-29)", g("build", os.path.join(tmp, "g-n.json"), os.path.join(tmp, "g-o.json")) == 0
+          and g("build", os.path.join(tmp, "g-n.json"), os.path.join(tmp, "g-p.json")) == 1)
     o_, e_ = js("old.json", big), js("empty.json", {"npc": {}, "spf": {"Routes": {}}})
     m = lambda n, **c: js(n, {"meta": {"counts": c}, "counts": c})
     check("audit E3/E5: an empty import or a table that vanished stops, one level down too; 'force' lets it through",
@@ -1693,6 +1701,33 @@ def feature_checks(tmp, check):
     cq = import_base.build({"quest_template": {"cols": qcols, "rows": [(8376, "Armaments of War", 60, 58, 0, 3960)]}})["qrw"]
     check("R-11: VMaNGOS' RewXP is the XP, not its level-60 gold; cMaNGOS keeps the formula",
           vq[8376][1] == 6600 and 5 not in vq and cq[8376][1] == 6600)
+    sq = import_base.build({"quest_template": {"cols": qcols + ["rewspell"], "rows": [(1504, "The Binding", 11, 10, 0, 0, 697), (5, "None", 60, 58, 0, 0, 0)]}})["qspell"]
+    check("R-29: the spell a quest teaches, from the server databases", sq == {1504: [697]})
+    agq = B.merge_recordings([("rec-a", "DBCollectorData", {"qst": {"7": {"n": "Q", "s": [33, 44]}, "8": {"n": "R", "s": [999]}}})])
+    dsq = B.build({"loc": {}, "src": {}, "qtext": {}, "quest": {"1": ["A", 1, 1], "2": ["B", 1, 1], "7": ["Q", 1, 1]}, "spell": {"697": {"n": "Summon Voidwalker"}, "33": {"n": "X"}}, "qspell": {"1": [697], "2": [555], "7": [697]}}, agq)
+    check("R-29: a player's recording wins, a spell the client doesn't have any more is left out", dsq["qspell"] == {1: [697], 7: [33, 44], 8: [999]})
+    two = lambda *l: B.merge_recordings([("dbc-u%sxaaaaaa-e1" % (str(i) * 12), "DBCollectorData", {"qst": {"7": {"n": "Q", "s": v}}}) for i, v in enumerate(l, 1)])["qst"][7]["s"]
+    check("R-29: recordings that differ aren't mixed: most players, then the last", two([33], [44]) == [44] and two([33], [33], [44]) == [33] and two({1: 33, 2: 5}) == [33, 5])
+    json.dump({"qspellOut": {"1": 697, "7": 1}, "_about_qspellOut": "x"}, open(os.path.join(tmp, "fx-qs.json"), "w"))
+    dxo = {"qspell": {1: [697], 7: [33]}, "npc": {}, "obj": {}, "item": {}, "quest": {}}
+    B.apply_fixes(dxo, os.path.join(tmp, "fx-qs.json"))
+    check("R-29: a wrong spell is taken out, never another one", dxo["qspell"] == {7: [33]})
+    dxo = {"qspell": {1: [697]}, "_qsrec": {1}, "npc": {}, "obj": {}, "item": {}, "quest": {}}
+    B.apply_fixes(dxo, os.path.join(tmp, "fx-qs.json"))
+    check("R-29: ... nor what a player recorded", dxo["qspell"] == {1: [697]} and "_qsrec" not in dxo)
+    dbs = {"quest": {"7": ["Q"], "8": ["R"]}, "qspell": {"8": [697]}}
+    sp_ = lambda who, t: ("dbc-u%sxaaaaaa-e1" % (who * 12), "DBCollectorData", {"build": "1.60.1-1", "qst": t})
+    def crun_(files):
+        cb = _comb.Comb(dbs, {})
+        cb.files = []
+        return cb.run(files)[0]
+    cs1 = crun_([sp_("1", {"7": {"n": "Q", "s": [33]}, "8": {"n": "R", "s": [697]}})])
+    cs2 = crun_([sp_("1", {"7": {"n": "Q", "s": [33]}}), sp_("2", {"7": {"n": "Q", "s": [33]}})])
+    cs3 = crun_([sp_("1", {"7": {"n": "Q", "s": [33, "x"]}})])
+    check("R-29, checkup: a new spell needs a second player, one the database has doesn't, rubbish goes",
+          list(cs1.values())[0]["qst"] == {"7": {"n": "Q"}, "8": {"n": "R", "s": [697]}} and all(o["qst"]["7"]["s"] == [33] for o in cs2.values()) and len(cs2) == 2 and "s" not in list(cs3.values())[0]["qst"]["7"])
+    fxr = json.load(open(os.path.join(ROOT, "fixes.json"), encoding="utf-8"))
+    check("R-29: voidwalker, Skyborne druids", fxr["races"]["1501"] == 146 and fxr["races"]["6128"] == (1 << 33) + 32 and fxr["races"]["29"] == (1 << 32) + 8 and "_about_races" in fxr)
     fxq = os.path.join(tmp, "fx-qrw.json")
     json.dump({"qrw": {"1": [350, 440, None, None], "2": [1, 1, None, None], "3": [1, 1], "4": [9, 9, None, None]}, "_about_qrw": "x"}, open(fxq, "w"))
     dq = {"quest": {1: ["a", 1, 1], 2: ["b", 1, 1], 3: ["c", 1, 1]}, "qrw": {2: [7, 70, None, None]}}
@@ -2218,6 +2253,67 @@ def feature_checks(tmp, check):
     cr_ = CB.Comb(db_r, {}); cr_.files = []
     o_r = list(cr_.run([ups_("1", R1), ups_("2", R1)])[0].values())
     check("trainers and rares, checkup: two players are enough; impossible lines are out", all(o["trn"]["7"]["s"] == {"Stab (Rank 2)": [100, 4, None, None], "Lock": [200, 18, "Lockpicking", 20], "Old": [5, 1, None, None]} and o["rback"] == {"8": {"hi": 700, "n": 2}} for o in o_r))
+    # R-28: a class trainer's whole window becomes his list
+    W1 = {"trn": {"7": {"t": 1700000000, "w": 1, "r": 6, "s": {"Heal (Rank 1)": [90, 6, False, 0, 11], "Old": [5, 1]}}}}
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    check("trainers, checkup: a window with a line that waits isn't whole", list(cr_.run([ups_("1", W1)])[0].values())[0]["trn"] == {"7": {"t": 1700000000, "r": 6, "s": {"Old": [5, 1, None, None]}}})
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    check("trainers, checkup: whole, with spell and standing, once two players read the same", all(o["trn"]["7"] == {"t": 1700000000, "w": 1, "r": 6, "s": {"Heal (Rank 1)": [90, 6, None, 0, 11], "Old": [5, 1, None, None]}} for o in cr_.run([ups_("1", W1), ups_("2", W1)])[0].values()))
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    o_w = {"trn": {"7": {"t": 5, "w": 1, "s": {"Old": [5, 1], "Bad": [5, 1, None, None, "x"], "Worse": [5, 1, None, None, -4]}}}}
+    check("trainers, checkup: a spell that is no number is an impossible line", list(cr_.run([ups_("1", o_w), ups_("2", o_w)])[0].values())[0]["trn"] == {"7": {"t": 5, "s": {"Old": [5, 1, None, None]}}})
+    W0 = {"trn": {"7": {"t": 1700000000, "w": 1, "s": {"Heal (Rank 1)": [90, 0, False, 0, 11], "Old": [5, 0]}}}}
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    o_w = [next(iter(o.values())) if "trn" not in o else o for o in cr_.run([ups_("1", W1), ups_("2", W0), ups_("3", W1)])[0].values()]
+    check("trainers, checkup: who knows a spell already (level 0) contradicts nobody", len(o_w) == 3 and all(o["trn"]["7"]["w"] == 1 for o in o_w))
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    o_w = {tuple(o["trn"]["7"]["s"]) for o in cr_.run([ups_("1", W1), ups_("2", W0)])[0].values()}
+    check("trainers, checkup: a level only one player saw still waits", o_w == {("Old",), ("Heal (Rank 1)", "Old")})
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    check("trainers, checkup: the one with a waiting line still says what a whole window holds", sorted((o["trn"]["7"].get("w"), len(o["trn"]["7"]["s"])) if o["trn"]["7"].get("w") else (0, len(o["trn"]["7"]["s"])) for o in cr_.run([ups_("1", W1), ups_("2", W0)])[0].values()) == [(0, 1), (1, 2)])
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    check("trainers, checkup: one player alone can't call a window whole, not even with lines the database has", all("w" not in o["trn"]["7"] for o in cr_.run([ups_("1", {"trn": {"7": {"t": 5, "w": 1, "s": {"Old": [5, 1]}}}}), ups_("2", {"trn": {"7": {"t": 5, "s": {"Old": [5, 1]}}}})])[0].values()))
+    hw = lambda *l: B.high_water({"trn": {"7": l[0]}}, {"trn": {"7": l[1]}})["trn"]["7"]
+    e_old, e_new = {"t": 5, "r": 6, "s": {"Heal": [9, 54], "Heal (Rank 1)": [90, 6, None, 0, 11]}}, {"t": 9, "w": 1, "r": 4, "s": {"Heal (Rank 1)": [100, 0, None, 0, 11]}}
+    e_out = {"t": 9, "w": 1, "r": 4, "s": {"Heal (Rank 1)": [100, 6, None, 0, 11]}}
+    check("trainers: a whole window isn't mixed with other readings, only a level comes from them", hw(e_old, e_new) == e_out and hw(e_new, dict(e_old, t=20)) == e_out and hw(e_out, dict(e_new, t=30)) == dict(e_out, t=30))
+    p_, h_ = {"t": 5, "w": 1, "r": 4, "s": {"A": [1000, 6], "B": [10, 1]}}, {"t": 9, "w": 1, "r": 6, "s": {"A": [900, 6], "B": [9, 1]}}
+    check("trainers: the plain price stays when the same player reads the window again at a discount", hw(p_, h_) == {"t": 9, "w": 1, "r": 6, "p": {"A": 1, "B": 1}, "s": {"A": [1000, 6], "B": [10, 1]}} and hw(h_, {"t": 12, "r": 4, "s": {"A": [1000, 6]}}) == {"t": 9, "w": 1, "r": 6, "p": {"A": 1}, "s": {"A": [1000, 6], "B": [9, 1]}})
+    h2 = hw(hw(p_, {"t": 9, "w": 1, "r": 6, "s": {"A": [900, 6], "C": [50, 1]}}), {"t": 20, "w": 1, "r": 6, "s": {"A": [900, 0], "C": [50, 1]}})
+    mw = {}
+    B.merge_window(mw, 7, h2); B.merge_window(mw, 7, {"t": 30, "r": 6, "s": {"A": [900, 6]}}); B.merge_window(mw, 7, {"t": 1, "r": 4, "s": {"C": [55, 1]}})
+    cr_ = CB.Comb(db_r, {}); cr_.files = []
+    check("trainers, checkup: which prices are plain ones is passed on for believed lines", list(cr_.run([ups_("1", {"trn": {"7": {"t": 5, "r": 6, "p": {"Old": 1, "New": 1}, "s": {"Old": [5, 1], "New": [6, 1]}}}})])[0].values())[0]["trn"]["7"] == {"t": 5, "r": 6, "p": {"Old": 1}, "s": {"Old": [5, 1, None, None]}})
+    check("trainers: ... and the next time, line by line", h2 == {"t": 20, "w": 1, "r": 6, "p": {"A": 1}, "s": {"A": [1000, 6], "C": [50, 1]}} and mw[7]["s"] == {"A": [1000, 6], "C": [55, 1]})
+    mw = {}
+    B.merge_window(mw, 7, {"t": 9, "r": 6, "s": {"A": [90, 6], "B": [90, 6], "C": [90, 0]}})
+    B.merge_window(mw, 7, {"t": 5, "r": 4, "s": {"A": [100, 6], "C": [90, 8]}})
+    B.merge_window(mw, 7, {"t": 12, "s": {"B": {1: 110, 2: 0, 5: 33}, "A": [70, 6]}})
+    check("trainers: a price at a standing never beats the plain one, else the newest; a level that isn't told", mw[7]["s"] == {"A": [100, 6], "B": [110, 0, None, None, 33], "C": [90, 8]} and mw[7]["t"] == 12)
+    def cl_db(win):
+        sp = lambda n, l, r=None: {"n": n, "lvl": l, "r": r}
+        d = {"_trnw": win, "_trnr": {8}, "npc": {"7": ["P", "Paladin Trainer"], "8": ["Q", "Paladin Trainer"], "9": ["S", "Smith"], "6": ["Low", "Paladin Trainer"]},
+                "spell": {"11": sp("Heal", 1, "Rank 1"), "12": sp("Heal", 6, "Rank 2"), "13": sp("Heal", 6), "20": sp("Kings", 20), "30": sp("Racial", 10), "50": sp("Sword", 1), "60": sp("Curse", 60), "61": sp("Curse", 40)},
+                "tspell": {111: {"n": "Holy Heal", "learn": 11}, 119: {"n": "Heal", "learn": 19}, 140: {"n": "Light", "learn": 40}, 141: {"n": "Curse", "learn": 41}, 130: {"n": "Racial", "learn": 30}, 142: {"n": "Totem", "learn": 42}, 161: {"n": "Hex", "learn": 61}},
+                "trainer": {"8": {"t": 0, "cl": 2, "s": {"111": [10, 0, 0, 1], "119": [9, 0, 0, 9], "140": [10, 0, 0, 18], "141": [10, 0, 0, 60], "130": [10, 0, 0, 10], "142": [10, 0, 0, 12], "161": [10, 0, 0, 40]}},
+                            "5": {"t": 0, "cl": 2, "s": {"111": [10, 0, 0, 1], "140": [10, 0, 0, 18], "141": [10, 0, 0, 60]}}, "4": {"t": 0, "cl": 1, "s": {"140": [10, 0, 0, 18]}}}}
+        return {k: B.keyed(v) if isinstance(v, dict) else v for k, v in d.items()}           # (as build() has them)
+    sla_ = {k: [[594, 1, 0, 0, 0, 2, 1, 0]] for k in ("11", "12", "13", "20", "30")}
+    w8 = {8: {"Heal (Rank 1)": [15, 0, None, 0, 11], "Heal (Rank 2)": [100, 6, None, 0, 12], "Kings": [3100, 20], "Sword": [100, 0, None, 0, 50], "Curse": [100, 60, None, 0, 60]}}
+    dc = cl_db({**w8, 7: {"Heal (Rank 1)": [15, 1, None, 0, 11]}, 9: {"Heal": [1, 1]}})
+    n_c = B.class_lists(dc, sla_, {"40", "41"})
+    check("class trainers: a whole window is the list: its ranks and prices, a level from another window, the trainer's own spell id kept, the old rank and what the client dropped gone, another race's spell stays",
+          dc["trainer"][8] == {"t": 0, "cl": 2, "own": 1, "r": 6, "s": {"111": [15, 0, 0, 1], "12": [100, 0, 0, 6], "20": [3100, 0, 0, 20], "50": [100, 0, 0, 0], "60": [100, 0, 0, 60], "130": [10, 0, 0, 10]}} and dc["tspell"][20] == {"n": "Kings", "learn": 20} and dc["tspell"][111] == {"n": "Heal", "learn": 11}
+          and n_c == (2, 1) and bool(B.digest(dc)) and all(isinstance(k, int) for k in dc["tspell"]))
+    check("class trainers: one without a list gets his; no smith does", dc["trainer"][7] == {"t": 0, "cl": 2, "own": 1, "s": {"111": [15, 0, 0, 1]}} and 9 not in dc["trainer"] and "_trnw" not in dc)
+    check("class trainers: another one loses only what the client dropped and a window that goes as high doesn't name; other classes nothing",
+          dc["trainer"][5]["s"] == {"111": [10, 0, 0, 1], "141": [10, 0, 0, 60]} and dc["trainer"][4]["s"] == {"140": [10, 0, 0, 18]})
+    for why, w_ in (("two spells of that level", {"Heal": [5, 6]}), ("a spell of another name", {"Kings": [5, 20, None, 0, 11]}), ("no level, no spell", {"Kings": [5, 0]}), ("unknown", {"Nothing": [5, 5]})):
+        dc = cl_db({7: dict({"Heal (Rank 1)": [15, 1, None, 0, 11]}, **w_)})
+        check("class trainers: no list from a window with an unclear line (%s)" % why, B.class_lists(dc, sla_, {"40"}) == (0, 0) and 7 not in dc["trainer"])
+    dt_ = {"npc": {"7": ["P", "Paladin Trainer"], "8": ["Q", "Paladin Trainer"], "9": ["S", "Smith"]}, "trainer": {"8": {"t": 0, "own": 1}, "9": {}}, "trn": {"7": {"A": [1]}, "9": {"A": [1]}}, "spm": {"c7": {"1411": [1, 1]}, "c8": {"1411": [1, 1]}, "c9": {"1411": [1, 1]}}, "umap": {"1411": ["Zone"]}}
+    F.todo(dt_)
+    check("todo: a class trainer until his window was read whole, listed before or not", dt_["todo"].get(1411) == [["c7", "t", 1, 1, 1]])
     three = [ups_(str(i), {"rback": {"8": {"hi": h, "n": 1}}}) for i, h in ((1, 7200), (2, 7100), (3, 60))]
     two = [ups_("1", {"rback": {"8": {"hi": 500, "n": 1}}}), ups_("2", {"rback": {"8": {"hi": 600, "n": 1}}}), ("dbc-u%s-e2" % ("1" * 12 + "xdddddd"), "DBCollectorData", {"rback": {"8": {"hi": 7000, "n": 1}}})]
     cr_ = CB.Comb(db_r, {}); cr_.files = []

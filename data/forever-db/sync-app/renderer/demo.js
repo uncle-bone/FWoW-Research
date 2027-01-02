@@ -16,6 +16,7 @@ if (!window.api) {
       || { state: "ok", installed: { ForeverDB: "2026.12.06.83", ForeverDB_Collector: "2026.12.06.83" }, published: "2026.12.06.83", updatedAt: now - 40 * 60000 },
     history: hist, status: { syncing: false, last: { at: now - 0.02 * day, ok: true, sent: 1, entries: 184 }, message: "Sent 184 new entries.", server: "demo" },
   };
+  state.addon.optional = { DBBuilder: { version: ({ on: "1.0.1", dev: "1.0.1" })[new URLSearchParams(location.search).get("opt")] || "", dev: new URLSearchParams(location.search).get("opt") === "dev" } };
   const days = (scale) => Array.from({ length: 30 }, (_, i) => ({ day: Math.floor(now / day) - 29 + i, entries: Math.round(scale * (40 + 30 * Math.sin(i / 2.3) + (i * 37 % 23) + i * 1.6)), syncs: 3 }));
   const me = { nick: "Fatedfr", syncs: 23, entries: 4812, share: 0.184, rank: 2, perTable: { loot: 2210, sp: 1034, gold: 640, npc: 388, vend: 301, item: 139, qst: 100 }, days: days(1).map((d, i) => Object.assign(d, { entries: i % 4 === 3 ? 0 : Math.round(d.entries * 0.9) })) };
   const all = { users: 41, syncs: 512, entries: 26140, online: 7, perTable: { loot: 11020, sp: 6120, gold: 3310, npc: 2140, vend: 1620, item: 900, qst: 610, svc: 420 }, days: days(5.2),
@@ -64,7 +65,7 @@ if (!window.api) {
     online: () => ok({ ok: true, me, all }), setNick: (nick) => ok({ ok: true, nick }), chatInfo: () => ok({ url: "", demo: true }),
     dbOverview: () => ok({ ok: true, build: "2026-12-06", source: "sample", total: 270931, tables }),
     dbRows: (t, q) => { const rows = npc.filter((r) => !q.search || r.join(" ").toLowerCase().includes(q.search.toLowerCase())).map(([key, name, value]) => ({ key, name, value })); return ok({ total: rows.length, of: 15013, rows }); },
-    updateCheck: () => ok(state), addonCheck: () => ok(state),
+    updateCheck: () => ok(state), addonCheck: () => ok(state), optionalAddon: (n, on) => { state.addon.optional = { DBBuilder: { version: on ? "1.0.1" : "", dev: false } }; return ok(state); },
     devMe: () => ok(window.DEMO_DEV), devLogin: (n, p) => ok(p === "demo" ? Object.assign(window.DEMO_DEV, { ok: true, dev: n || "Tester" }) : { ok: false, error: "That name and password don't match." }),
     devRepos: () => ok(Object.assign({ ok: true, repos: [
       { repo: "foreverfraddons/Questicus", name: "Questicus", about: "A questing guide. It plans the quickest route through your quests for your level, shows one step at a time with waypoints and map info, and points out gear upgrades along the way.", branch: "main", branches: [{ name: "main" }, { name: "arrow-fix" }] },
@@ -82,9 +83,9 @@ if (!window.api) {
     bugsMine: () => ok(state.bugs), onGo: () => {},
     ownerCollectors: () => ok(Object.assign({ ok: true }, window.DEMO_COLS)),
     ownerCollector: (id) => ok({ ok: true, collector: Object.assign({}, window.DEMO_COLS.collectors.find((c) => c.id === id), window.DEMO_COLDETAIL) }),
-    ownerRoutes: (id) => ok({ ok: true, chats: { everarrow: "EverArrow", questicus: "Questicus", "command-center": "Command Center hub", ccplates: "CCPlates", boab: "B.O.A.B." },
+    ownerRoutes: (id) => ok({ ok: true, chats: { everarrow: "EverArrow", questicus: "Questicus", buttonbox: "Junk Drawer", ccplates: "CCPlates", boab: "B.O.A.B." },
       routes: id === 43 ? [{ slug: "everarrow", name: "EverArrow", weight: 42, why: "error in EverArrow/Nav.lua (14x)" }, { slug: "questicus", name: "Questicus", weight: 14, why: "in the stack: Questicus/Arrow.lua; the player picked Questicus" }] : [{ slug: "boab", name: "B.O.A.B.", weight: 0, why: "set as the addon it belongs to" }],
-      jobs: id === 40 ? [{ slug: "command-center", name: "Command Center hub", status: "Done", done: "Command Center 3.0.9, commit 1a2b3c: the dock keeps clear of the minimap at any size. Player line: \"The dock no longer covers the minimap.\"", player: "The dock no longer covers the minimap." }] : [] }),
+      jobs: id === 40 ? [{ slug: "buttonbox", name: "Junk Drawer", status: "Done", done: "Junk Drawer 1.0.9, commit 1a2b3c: the box keeps clear of the minimap at any size. Player line: \"The box no longer covers the minimap.\"", player: "The box no longer covers the minimap." }] : [] }),
     ownerSend: (id, slugs) => ok({ ok: true, sent: slugs, already: [], dir: "C:\\Users\\you\\Documents\\ForeverDB Bug Tickets\\_Chat Jobs" }),
     ownerJobs: () => ok({ ok: true, jobs: [{ slug: "everarrow", name: "EverArrow", status: "Open", done: "", player: "" }] }), ownerOpenJobs: () => ok({ ok: true }),
     inbox: () => ok(state.bugs.inbox), inboxRead: () => ok(Object.assign(state.bugs.inbox, { unread: 0, notes: state.bugs.inbox.notes.map((n) => Object.assign(n, { read: true })) })),
@@ -112,7 +113,7 @@ if (!window.api) {
   };
   window.DEMO_DEV = new URLSearchParams(location.search).get("dev") === "open"
     ? { dev: "Kovarel", installed: { "foreverfraddons/Questicus": { repo: "foreverfraddons/Questicus", branch: "main", sha: "8".repeat(40), number: 311, version: "0.9.041", message: "Escort steps keep their pin after /reload", at: Date.now() - 600000 },
-      "foreverfraddons/CommandCenter": { repo: "foreverfraddons/CommandCenter", branch: "main", sha: "9".repeat(40), number: 54, folders: ["CommandCenter"], at: Date.now() - 86400000 } }, release: { iNeed: "1.4.2" }, appVersion: "1.0.14", follow: { "foreverfraddons/Questicus": "main" } }
+      "foreverfraddons/JunkDrawer": { repo: "foreverfraddons/JunkDrawer", branch: "main", sha: "9".repeat(40), number: 54, folders: ["JunkDrawer"], at: Date.now() - 86400000 } }, release: { iNeed: "1.4.2" }, appVersion: "1.0.14", follow: { "foreverfraddons/Questicus": "main" } }
     : { dev: null, installed: {}, follow: {} };
   state.bugs = { waiting: [{ rid: "k2", title: "Bags don't open after /reload", addon: "B.O.A.B.", at: now - 3 * 60000, shots: 1 }, { rid: "k3", title: "Map pins vanish", addon: "Questicus", at: now - 40 * 60000, shots: 0, refused: "Too many reports from this PC today - try again tomorrow." }],
     mine: [{ ticket: 43, title: "Arrow points through the wall in Ragefire", addonTitle: "Questicus", status: "need-info", unread: 2, reply: "Which floor were you on when it happened?", created: now - 2 * day, updated: now - 0.3 * day },
@@ -129,7 +130,7 @@ if (!window.api) {
   state.owner = { on: new URLSearchParams(location.search).get("owner") === "1", fresh: 2, counts: { new: 2 } };
   window.DEMO_OWNER = { on: state.owner.on, fresh: 2 };
   const ctx = { game: "1.60.1 (71309, 11507)", locale: "enUS", realm: "Forever", class: "WARRIOR", race: "Orc", level: 23, faction: "Horde", zone: "Orgrimmar", sub: "Ragefire Chasm", map: 1454, x: 52.1, y: 30, group: "party", fps: 58, combat: false,
-    addons: ["Questicus 0.9.41 *", "EverArrow 0.4.2 *", "ForeverDB 2026.12.10.172 *", "CommandCenter 3.4.0 *", "Details 1.2"],
+    addons: ["Questicus 0.9.41 *", "EverArrow 0.4.2 *", "ForeverDB 2026.12.10.172 *", "JunkDrawer 3.4.0 *", "Details 1.2"],
     errors: [{ m: "Interface/AddOns/EverArrow/Nav.lua:412: attempt to index field 'floor' (a nil value)", s: "[string \"@Interface/AddOns/EverArrow/Nav.lua\"]:412: in function 'Route'\n[string \"@Interface/AddOns/Questicus/Arrow.lua\"]:88: in function <Interface/AddOns/Questicus/Arrow.lua:80>", n: 14, a: "EverArrow", k: "error" },
       { m: "Blocked: CCPlates tried to call SetAttribute()", n: 1, a: "CCPlates", k: "blocked", prev: true }] };
   window.DEMO_TICKETS = [
@@ -138,14 +139,14 @@ if (!window.api) {
       messages: [{ id: 2, who: "dev", kind: "status", text: "need-info", at: now - 20 * 60000 }, { id: 3, who: "dev", kind: "msg", text: "Which floor were you on? A short video would help.", at: now - 20 * 60000 },
         { id: 6, who: "player", kind: "msg", text: "The bottom one, right after the lift. Clip attached.", at: now - 4 * 60000, files: 2, src: "app", list: [{ n: 1, name: "arrow.jpg", type: "image/jpeg", size: 480000 }, { n: 2, name: "ragefire.mp4", type: "video/mp4", size: 18400000 }] }] },
     { id: 42, nick: "Tinkwick", created: now - 3 * 3600000, updated: now - 3 * 3600000, addon: "", addonTitle: "", title: "Bags don't open after /reload", sev: 2, shots: 0, status: "new", guess: "BOAB", preview: "Pressing B does nothing", text: "Pressing B does nothing after a /reload.", ctx: Object.assign({}, ctx, { errors: [] }), note: "", reply: "" },
-    { id: 40, nick: "Brakk", created: now - 2 * day, updated: now - day, addon: "CommandCenter", addonTitle: "Command Center", title: "Dock icons overlap the minimap", sev: 1, shots: 1, status: "looking", guess: "CommandCenter", preview: "At 1440p the dock", text: "At 1440p the dock icons sit on top of the minimap border.", ctx, note: "Sent to the hub chat", reply: "" }];
+    { id: 40, nick: "Brakk", created: now - 2 * day, updated: now - day, addon: "JunkDrawer", addonTitle: "Junk Drawer", title: "Box icons overlap the minimap", sev: 1, shots: 1, status: "looking", guess: "JunkDrawer", preview: "At 1440p the box", text: "At 1440p the box icons sit on top of the minimap border.", ctx, note: "Sent to its chat", reply: "" }];
   const ads = [{ n: "Questicus", t: "Questicus", v: "0.9.046", on: true, mine: true }, { n: "EverArrow", t: "EverArrow", v: "0.6.10", on: true, mine: true },
-    { n: "ForeverDB", t: "ForeverDB", v: "2026.12.12.204", on: true, mine: true }, { n: "CommandCenter", t: "Command Center", v: "3.0.8", on: false, mine: true },
+    { n: "ForeverDB", t: "ForeverDB", v: "2026.12.12.204", on: true, mine: true }, { n: "JunkDrawer", t: "Junk Drawer", v: "3.0.8", on: false, mine: true },
     { n: "Details", t: "Details! Damage Meter", v: "1.2", on: true, mine: false }, { n: "BugSack", t: "BugSack", v: "10.2", on: true, mine: false }];
   window.DEMO_COLS = { totals: { collectors: 14, online: 4, playing: 2, inChat: 3, activeToday: 7, activeWeek: 11, entries: 1840211, entriesToday: 12844 },
     apps: { "1.0.22": 5, "1.0.21": 6, "1.0.19": 3 }, games: { "1.60.1.71346": 9, "1.60.1.71309": 2 },
     addons: [{ n: "ForeverDB", t: "ForeverDB", mine: true, players: 11 }, { n: "Questicus", t: "Questicus", mine: true, players: 9 }, { n: "Details", t: "Details! Damage Meter", players: 7 },
-      { n: "EverArrow", t: "EverArrow", mine: true, players: 6 }, { n: "BugSack", t: "BugSack", players: 4 }, { n: "CommandCenter", t: "Command Center", mine: true, players: 3 }],
+      { n: "EverArrow", t: "EverArrow", mine: true, players: 6 }, { n: "BugSack", t: "BugSack", players: 4 }, { n: "JunkDrawer", t: "Junk Drawer", mine: true, players: 3 }],
     collectors: [
       { id: "a1", nick: "Fatedfr", online: true, playing: true, inChat: true, playingSince: now - 85 * 60000, seen: now - 60000, lastPlayed: now, entries: 942110, syncs: 412, app: "1.0.22", game: "1.60.1.71346", lastSync: now - 4 * 60000, joined: now - 6 * day },
       { id: "a2", nick: "Thistlewick", online: true, playing: true, inChat: false, playingSince: now - 20 * 60000, seen: now - 120000, lastPlayed: now, entries: 210445, syncs: 88, app: "1.0.21", game: "1.60.1.71346", lastSync: now - 30 * 60000, joined: now - 4 * day },

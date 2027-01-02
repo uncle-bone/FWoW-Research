@@ -312,7 +312,7 @@ def mob_spells(T, out):
 
 def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
-    out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "spwz", "wpath", "qrw",
+    out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "spwz", "wpath", "qrw", "qspell",
                            "qtext", "qgreet",
                            "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "gofish", "smake", "nftmpl", "qrepb", "krep", "idis", "dloot", "nspell"]}
 
@@ -615,6 +615,7 @@ def build(tables):
     # rewards: money, full XP, choice items, fixed items. VMaNGOS has the XP itself (RewXP); its RewMoneyMaxLevel is the
     # gold patch 1.10 gives at level 60 instead (up to 10 x the XP formula's at 55+; R-11). cMaNGOS: the classic formula
     q_money, q_maxmoney, q_xp = qt.col("reworreqmoney"), qt.col("rewmoneymaxlevel"), qt.col("rewxp")
+    q_spell = qt.col("rewspell")                    # the spell the reward window shows ("You will learn"); R-29
     ch_cols = [(qt.col("rewchoiceitemid%d" % k), qt.col("rewchoiceitemcount%d" % k)) for k in range(1, 7)]
     fx_cols = [(qt.col("rewitemid%d" % k), qt.col("rewitemcount%d" % k)) for k in range(1, 5)]
 
@@ -647,6 +648,8 @@ def build(tables):
         xp = max(0, int(r[q_xp] or 0)) if q_xp is not None else full_xp(r[q_lv] if q_lv is not None else None, maxm)
         if money > 0 or xp or ch or fixed:
             out["qrw"][r[q_e]] = [max(0, money or 0), xp, ch or None, fixed or None]
+        if q_spell is not None and r[q_spell]:
+            out["qspell"][r[q_e]] = [r[q_spell]]
         # quest dialog: d = details (the NPC's offer), o = objectives, p = progress ("have you got them?"),
         # c = completion (the turn-in text), e = end text, ot = the objectives' own lines
         tx = {}

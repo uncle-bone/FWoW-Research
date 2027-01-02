@@ -7789,6 +7789,7 @@ data/ellesmereui/EllesmereUIBags/EllesmereUIBags_Visibility.lua
 data/ellesmereui/EllesmereUIBlizzardSkin/ARCHITECTURE.md
 data/ellesmereui/EllesmereUIBlizzardSkin/Core/EUI_BlizzardSkin_Borders.lua
 data/ellesmereui/EllesmereUIBlizzardSkin/Core/EUI_BlizzardSkin_Core.lua
+data/ellesmereui/EllesmereUIBlizzardSkin/Core/EUI_BlizzardSkin_GearScore.lua
 data/ellesmereui/EllesmereUIBlizzardSkin/Core/EUI_BlizzardSkin_SkinAPI.lua
 data/ellesmereui/EllesmereUIBlizzardSkin/Core/EUI_BlizzardSkin_WindowEngine.lua
 data/ellesmereui/EllesmereUIBlizzardSkin/EllesmereUIBlizzardSkin.toc
@@ -7861,6 +7862,7 @@ data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_ForeverFrigidPower.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_ForeverLinkedAura.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_ForeverSwing.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_ForeverSwingSweep.lua
+data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_ForeverWeakenedSoul.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_Glows.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_HookCustomBuffs.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_HookDecorate.lua
@@ -7874,6 +7876,8 @@ data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_HookResolve.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_HookTrinkets.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_HookViewers.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_Icons.lua
+data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_ImmuneMarks.lua
+data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_ImmuneRules.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_Lifecycle.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_Rebuild.lua
 data/ellesmereui/EllesmereUICooldownManager/EUI_CDM_Reconcile.lua
@@ -12017,6 +12021,7 @@ data/everloot/web/src/lib/mcp-mount.ts
 data/everloot/web/src/lib/mcp-response-cache.test.ts
 data/everloot/web/src/lib/mcp-response-cache.ts
 data/everloot/web/src/lib/mcp-stored-facts.test.ts
+data/everloot/web/src/lib/mcp-stored-files.test.ts
 data/everloot/web/src/lib/money-input.test.ts
 data/everloot/web/src/lib/money-input.ts
 data/everloot/web/src/lib/money-ledger.insights.test.ts
@@ -12186,6 +12191,8 @@ data/everloot/web/src/lib/settled-cache.ts
 data/everloot/web/src/lib/settled-protocol.test.ts
 data/everloot/web/src/lib/settled-store.test.ts
 data/everloot/web/src/lib/settled-store.ts
+data/everloot/web/src/lib/shared-facts-store.test.ts
+data/everloot/web/src/lib/shared-facts-store.ts
 data/everloot/web/src/lib/sharing-store.test.ts
 data/everloot/web/src/lib/sharing-store.ts
 data/everloot/web/src/lib/showcase-gear-art.ts
@@ -12493,6 +12500,8 @@ data/forever-db/combed/dbc-relay-nzhoezooriah.DBCollectorData.json
 data/forever-db/combed/dbc-relay-omfe48s82oc9.DBCollectorData.json
 data/forever-db/combed/dbc-relay-rx3arspcuu2o.DBCollectorData.json
 data/forever-db/combed/dbc-relay-ugbpy8wgzns6.DBCollectorData.json
+data/forever-db/combed/dbc-u09c4ff619a44x258qju-e1.DBCollectorData.json
+data/forever-db/combed/dbc-u09c4ff619a44x44dba5-e20820.DBCollectorData.json
 data/forever-db/combed/dbc-u13260d0f8fcaxwfb8tw-e29.DBCollectorData.json
 data/forever-db/combed/dbc-u1966d23b7a56x54588f-e20818.DBCollectorData.json
 data/forever-db/combed/dbc-u1966d23b7a56xgunj56-e1.DBCollectorData.json
@@ -12549,6 +12558,8 @@ data/forever-db/combed/dbc-ud00fd4d74618x87448d-e20816.DBCollectorData.json
 data/forever-db/combed/dbc-ud00fd4d74618xjz70qf-e1.DBCollectorData.json
 data/forever-db/combed/dbc-ud6ffba990f0bxon8qyz-e1.DBCollectorData.json
 data/forever-db/combed/dbc-udee98454002dxa6ptna-e1.DBCollectorData.json
+data/forever-db/combed/dbc-ue1d8885e4716xf05977-e20819.DBCollectorData.json
+data/forever-db/combed/dbc-ue1d8885e4716xnbin6l-e1.DBCollectorData.json
 data/forever-db/combed/dbc-ue5e94c147cc3xafgw54-e1.DBCollectorData.json
 data/forever-db/combed/dbc-ue5e94c147cc3xafgw54-e13.DBCollectorData.json
 data/forever-db/combed/dbc-ue5e94c147cc3xafgw54-e14.DBCollectorData.json
@@ -12581,6 +12592,8 @@ data/forever-db/incoming/dbc-relay-nzhoezooriah.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-omfe48s82oc9.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-rx3arspcuu2o.DBCollectorData.json
 data/forever-db/incoming/dbc-relay-ugbpy8wgzns6.DBCollectorData.json
+data/forever-db/incoming/dbc-u09c4ff619a44x258qju-e1.DBCollectorData.json
+data/forever-db/incoming/dbc-u09c4ff619a44x44dba5-e20820.DBCollectorData.json
 data/forever-db/incoming/dbc-u13260d0f8fcaxwfb8tw-e29.DBCollectorData.json
 data/forever-db/incoming/dbc-u1966d23b7a56x54588f-e20818.DBCollectorData.json
 data/forever-db/incoming/dbc-u1966d23b7a56xgunj56-e1.DBCollectorData.json
@@ -12640,6 +12653,8 @@ data/forever-db/incoming/dbc-ud00fd4d74618x87448d-e20816.DBCollectorData.json
 data/forever-db/incoming/dbc-ud00fd4d74618xjz70qf-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-ud6ffba990f0bxon8qyz-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-udee98454002dxa6ptna-e1.DBCollectorData.json
+data/forever-db/incoming/dbc-ue1d8885e4716xf05977-e20819.DBCollectorData.json
+data/forever-db/incoming/dbc-ue1d8885e4716xnbin6l-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-ue5e94c147cc3xafgw54-e1.DBCollectorData.json
 data/forever-db/incoming/dbc-ue5e94c147cc3xafgw54-e10.DBCollectorData.json
 data/forever-db/incoming/dbc-ue5e94c147cc3xafgw54-e12.DBCollectorData.json
@@ -12780,7 +12795,11 @@ data/forever-db/tests/fixtures/questiedb/data/Forever/foreverItemDB.lua
 data/forever-db/tests/fixtures/questiedb/data/Forever/foreverNpcDB.lua
 data/forever-db/tests/fixtures/questiedb/data/Forever/foreverQuestDB.lua
 data/forever-db/tests/fixtures/questiedb/src/corrections/Forever/foreverNPCFixes.lua
+data/forever-db/tests/fixtures/questiedb/src/corrections/Forever/foreverQuestFixes.lua
 data/forever-db/tests/fixtures/questiedb/src/corrections/Forever/generated/foreverBaseNpc.lua
+data/forever-db/tests/fixtures/questiedb/src/corrections/Forever/generated/foreverBaseQuest.lua
+data/forever-db/tests/fixtures/questiedb/src/corrections/Forever/traces/foreverQuestTraces.lua
+data/forever-db/tests/fixtures/questiedb/src/corrections/enum/expansions.lua
 data/forever-db/tests/fixtures/questiedb/src/corrections/enum/zones.lua
 data/forever-db/tests/fixtures/questiedb/support/Forever/Zones/dungeons.lua
 data/forever-db/tests/fixtures/spells/Creature.enUS.csv
@@ -59633,6 +59652,7 @@ data/wowsims-forever/docs/evidence/EV-0354-bane-of-havoc-copies-no-self-damage.m
 data/wowsims-forever/docs/evidence/EV-0355-what-is-made-of-a-hit-loses-the-health-a-level-adds.md
 data/wowsims-forever/docs/evidence/EV-0356-imbue-striking-chance-icd-and-rolls.md
 data/wowsims-forever/docs/evidence/EV-0357-hunter-base-attributes-at-60.md
+data/wowsims-forever/docs/evidence/EV-0358-a-casting-unit-avoids-nothing.md
 data/wowsims-forever/docs/evidence/README.md
 data/wowsims-forever/docs/i18n_guide.md
 data/wowsims-forever/docs/installation.md
@@ -63520,7 +63540,7 @@ data/wowsims-forever/ui/specs/druid/feral_ep.ts
 data/wowsims-forever/ui/specs/druid/feralbear/apls/adaptive.apl.siml
 data/wowsims-forever/ui/specs/druid/feralbear/ep.ts
 data/wowsims-forever/ui/specs/druid/feralbear/gear_sets/bear.gear.siml
-data/wowsims-forever/ui/specs/druid/feralbear/gear_sets/hybrid.gear.siml
+data/wowsims-forever/ui/specs/druid/feralbear/gear_sets/phase_1.gear.siml
 data/wowsims-forever/ui/specs/druid/feralbear/inputs.ts
 data/wowsims-forever/ui/specs/druid/feralbear/presets.test.ts
 data/wowsims-forever/ui/specs/druid/feralbear/presets.ts

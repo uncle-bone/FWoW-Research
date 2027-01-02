@@ -69,7 +69,7 @@ function C.Found(id)
   B.After(4, function() if foundAt == mark then foundAt = nil; card.log:ClearAllPoints(); card.log:SetPoint("TOPLEFT", 12, -104); C.Paint() end end)
 end
 
--- ---- minimap button, slash command, Command Center tile
+-- ---- minimap button, slash command
 local function minimap()
   if not Minimap or C.mini then return end
   local db = J.DB()
@@ -90,17 +90,7 @@ local function minimap()
   b:SetScript("OnLeave", function() GameTooltip:Hide() end)
   place(); b:SetShown(not db.nomini)
 end
-function B.Ready()
-  local CC, tile = rawget(_G, "CommandCenter"), false
-  if type(CC) == "table" and CC.RegisterTool then
-    local ok, res = pcall(CC.RegisterTool, CC, { label = "DB-Builder", desc = "What ForeverDB still needs, and where to go for it", icon = B.MEDIA .. "i_dbbuilder", tint = true, window = "DBBuilderWindow",
-      available = function() return true end, isOn = function() return B.W.win ~= nil and B.W.win:IsShown() or false end,
-      set = function(on) if on ~= (B.W.win ~= nil and B.W.win:IsShown() or false) then B.Toggle() end end })
-    tile = ok and res and true or false
-  end
-  if not tile then minimap() end
-  C.tile = tile
-end
+B.Ready = minimap
 SLASH_DBBUILDER1, SLASH_DBBUILDER2 = "/dbbuilder", "/dbb"
 SlashCmdList.DBBUILDER = function(msg)
   msg = tostring(msg or ""):lower():match("^%s*(.-)%s*$")

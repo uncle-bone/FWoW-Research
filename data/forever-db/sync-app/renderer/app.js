@@ -876,6 +876,21 @@ function render() {
   else { title = "ForeverDB addon " + av; text = "Checking for the latest version ..."; }
   bar.className = "addonbar " + cls; $("#addonTitle").textContent = title; $("#addonText").textContent = text;
   act.hidden = !btn; act.textContent = btn; act.dataset.what = btn;
+  // DB-Builder: an extra for whoever wants it (Jeffrey 2026-12-31)
+  const o = (a.optional || {}).DBBuilder, ob = $("#optAct");
+  $("#optBar").hidden = !s.wowOk || !o;
+  if (o) {
+    const err = a.optError ? "That didn't work: " + a.optError : "";
+    let ot = "Shows what the database still lacks, leads you there and ticks it off by itself. Every find helps all players.", obtn = "Install";
+    if (a.optBusy) { ot = a.optBusy; obtn = ""; }
+    else if (o.dev) { ot = "A test build from the Dev portal is installed. Type /dbb in game to open it."; obtn = ""; }
+    else if (o.version) { ot = err || "Installed. New to the game: restart it once, then type /dbb to open it. It is kept up to date with the ForeverDB addon."; obtn = "Remove"; }
+    else if (!av || !a.installed.ForeverDB_Collector) { ot = "Shows what the database still lacks and leads you there. Install the ForeverDB addon first."; obtn = ""; }
+    else if (err) { ot = err; obtn = "Try again"; }
+    $("#optTag").textContent = o.version ? o.version + (o.dev ? " · test build" : "") : "optional addon";
+    $("#optText").textContent = ot;
+    ob.hidden = !obtn; ob.textContent = obtn; ob.className = "btn" + (obtn === "Remove" ? " ghost" : " primary");
+  }
   const u = s.update || { state: "idle" };
   const uText = { checking: "Checking for updates ...", none: "You have the newest version.", available: "Version " + u.version + " is available.",
     downloading: "Downloading version " + u.version + " ... " + Math.round((u.progress || 0) * 100) + "%", ready: "Version " + u.version + " is ready - restart to update.",
@@ -1118,6 +1133,10 @@ $("#bgShots").addEventListener("click", async () => {
 $("#addonAct").addEventListener("click", async () => {
   if ($("#addonAct").dataset.what === "Open Settings") { go("settings"); return; }
   $("#addonAct").hidden = true; state = await window.api.addonCheck(); render();
+});
+$("#optAct").addEventListener("click", async () => {
+  const on = $("#optAct").textContent !== "Remove"; $("#optAct").hidden = true;
+  state = await window.api.optionalAddon("DBBuilder", on); render();
 });
 $("#sAddonAuto").addEventListener("change", (e) => save({ autoAddon: e.target.checked }));
 $("#addonBtn").addEventListener("click", async () => { $("#addonBtn").disabled = true; state = await window.api.addonCheck(); render(); });

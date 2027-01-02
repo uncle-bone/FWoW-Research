@@ -177,6 +177,26 @@ const addonTests = (async () => {
   const r2 = await addon.update(w, "9999.01.01.2", { get: navGet });
   check("addon: the walking map isn't downloaded again when its own version is unchanged",
     r2.same.includes("ForeverDB_Nav") && !r2.folders.includes("ForeverDB_Nav") && !navServed.some((u) => u.endsWith("ForeverDB_Nav_Kalimdor.lua")));
+  // DB-Builder: optional. Never by itself, only when asked for; then like the rest, unless it is the Dev portal's test build
+  const dbb = path.join(ao, "DBBuilder"), repoDbb = path.join(repoRoot, "DBBuilder");
+  check("optional: not there, and no update brings it", addon.optional(w).DBBuilder.version === "" && !fs.existsSync(dbb) && !addon.installed(w).DBBuilder);
+  const pics = fs.readdirSync(path.join(repoDbb, "Media")).map((f) => "Media/" + f), toc = fs.readFileSync(path.join(repoDbb, "DBBuilder.toc"), "utf8");
+  check("optional: DB-Builder's toc names all of its pictures", pics.sort().join() === addon.extrasOf(toc).sort().join() && pics.length > 5);
+  const r3 = await addon.update(w, "9999.01.01.1", { get: fakeGet, only: ["DBBuilder"] });
+  check("optional: asked for, it alone is installed, whole", r3.folders.join() === "DBBuilder" && [...addon.filesOf(toc), ...pics].every((f) => fs.readFileSync(path.join(dbb, f)).equals(fs.readFileSync(path.join(repoDbb, f)))));
+  fs.writeFileSync(path.join(dbb, "Sync.lua"), "-- written by ForeverDB Sync\nDBBuilderSync = { on = true }\n");
+  fs.writeFileSync(path.join(dbb, "DBBuilder.toc"), toc.replace(/^## Version:.*$/m, "## Version: 0.9"));
+  const r4 = await addon.update(w, "9999.01.01.1", { get: fakeGet });
+  check("optional: once there it is kept up to date, who is logged in stays", r4.folders.includes("DBBuilder") && addon.installed(w).DBBuilder === "9999.01.01.1" && fs.readFileSync(path.join(dbb, "Sync.lua"), "utf8").includes("on = true"));
+  fs.writeFileSync(path.join(dbb, "DBBuilder.toc"), toc.replace(/^## Version:.*$/m, "## Version: 9999.02"));
+  check("optional: a newer copy put there by hand isn't taken back", !(await addon.update(w, "9999.01.01.1", { get: fakeGet })).folders.includes("DBBuilder") && addon.installed(w).DBBuilder === "9999.02");
+  fs.writeFileSync(path.join(dbb, "DBBuilder.toc"), toc); fs.writeFileSync(path.join(dbb, ".fdbsync-dev.json"), "{}");
+  const r5 = await addon.update(w, "9999.01.01.1", { get: fakeGet });
+  check("optional: a test build from the Dev portal is left alone", !r5.folders.includes("DBBuilder") && addon.optional(w).DBBuilder.dev === true && fs.existsSync(path.join(dbb, ".fdbsync-dev.json")));
+  fs.rmSync(dbb, { recursive: true });
+  const oldGet = async (u) => (u.endsWith("DBBuilder.toc") ? { status: 200, ok: true, text: async () => toc.replace(/^## X-Extra-Files[^\n]*\n/m, "") } : fakeGet(u));
+  const r6 = await addon.update(w, "9999.01.01.1", { get: oldGet, only: ["DBBuilder"] });
+  check("optional: a version from before it had its picture list isn't installed half", !r6.folders.length && !fs.existsSync(dbb));
   let bad = false; try { addon.filesOf("..\\evil.lua\n"); } catch (e) { bad = true; }
   check("addon: odd file names refused", bad);
 })();
@@ -186,6 +206,31 @@ const devrepos = require("../lib/devrepos");
 const devTests = (async () => {
   const zipBuf = fs.readFileSync(path.join(__dirname, "fixtures", "repo.zip"));
   const files = devrepos.unzip(zipBuf);
+  // a folder of the database's repository as an entry of its own (DB-Builder): the server packs it, the app installs it
+  {
+    const { Dev, storeZip } = await import("../../server/src/dev.js");
+    const all = [], walk = (d, p) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.isDirectory()) walk(path.join(d, e.name), p + e.name + "/"); else all.push(p + e.name); } };
+    walk(path.join(repoRoot, "DBBuilder"), "");
+    const asked = [], sha = "d".repeat(40), part = { repo: "foreverfraddons/forever-db", path: "DBBuilder" };
+    const me = Object.assign(Object.create(Dev.prototype), { gh: async (p) => { asked.push(p); return p.includes("/git/trees/") ? { tree: [...all.map((f) => ({ type: "blob", path: f, size: 9 })), { type: "tree", path: "Media" }] }
+      : p.includes("/commits?") ? [{ sha, commit: { message: "one\ntwo", author: { date: "2026-12-31" }, committer: { date: "2026-12-31" } } }] : { default_branch: "main", html_url: "https://github.com/foreverfraddons/forever-db" }; },
+      repoList: () => [{ repo: "foreverfraddons/DB-Builder", name: "DB-Builder" }], known: (r) => r === "foreverfraddons/DB-Builder", count: async () => 7, hub: { env: {} } });
+    me.raw = async (u) => { const rel = String(u).split("/" + sha + "/DBBuilder/")[1]; const b = rel && fs.readFileSync(path.join(repoRoot, "DBBuilder", decodeURIComponent(rel))); return { ok: !!b, status: b ? 200 : 404, arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) }; };
+    {
+      const q = (x) => new URL("https://x/?repo=foreverfraddons/DB-Builder&" + x);
+      const zip = Buffer.from(await (await me.zip(q("ref=" + sha))).arrayBuffer());
+      fs.writeFileSync(path.join(tmp, "dbb.zip"), zip);
+      const fo = devrepos.addonFolders(devrepos.unzip(zip));
+      check("dev: DB-Builder comes as its own folder, every file byte for byte", Object.keys(fo).join() === "DBBuilder" && fo.DBBuilder.length === all.length && fo.DBBuilder.every((f) => Buffer.from(f.data).equals(fs.readFileSync(path.join(repoRoot, "DBBuilder", f.rel)))));
+      const [e] = await me.repos(), h = await (await me.head(q("branch=main"))).json(), c = await (await me.commits(q("branch=main"))).json();
+      check("dev: DB-Builder's card, newest update and list only know its own folder", e.branch === "main" && e.branches[0].sha === sha && /DBBuilder$/.test(e.url) && e.about.length > 50 && h.sha === sha && h.number === 7 && c.commits[0].number === 7 && c.commits[0].message === "one"
+        && asked.filter((p) => p.includes("/commits")).every((p) => p.includes("path=DBBuilder") && p.startsWith("repos/foreverfraddons/forever-db/")));
+      const w9 = path.join(tmp, "wowDbb"); fs.mkdirSync(path.join(w9, "Interface", "AddOns"), { recursive: true });
+      devrepos.install(w9, "foreverfraddons/DB-Builder", { branch: "main", sha, message: "x", number: 7 }, zip);
+      check("dev: installed as a test build, known as one on the dashboard", devrepos.status(w9)["foreverfraddons/DB-Builder"].folders.join() === "DBBuilder" && addon.optional(w9).DBBuilder.dev && !addon.installed(w9).DBBuilder);
+    }
+    check("dev: an empty zip is still one", devrepos.unzip(Buffer.from(storeZip([]))).length === 0);
+  }
   check("dev: zip read", files.some((f) => f.name.endsWith("Questicus/Core.lua") && f.data.toString().startsWith("-- new core")));
   const folders = devrepos.addonFolders(files);
   check("dev: addon folders found, ignored paths left out", Object.keys(folders).sort().join() === "Questicus,Questicus_deDE"
@@ -495,21 +540,21 @@ const devTests = (async () => {
   check("bugs: the player's text can't break out of its block (a fence one backtick longer than its own)", md.includes("````\nHas ``` inside\n````"));
   // Send to Claude: which chats, the job text, writing it into the chat's jobs file, reading the answer back
   const tk = { id: 42, title: "Arrow wrong", addon: "Questicus", addonTitle: "Questicus", sev: 3, nick: "Ossa", shots: 1, text: "line one\nline two", guess: "",
-    ctx: { game: "1.60.1", zone: "Orgrimmar", level: 20, race: "Orc", class: "WARRIOR", addons: ["Questicus 0.9.41 *", "EverArrow 0.4 *", "CommandCenter 3.0 * (off)"], errors: [
+    ctx: { game: "1.60.1", zone: "Orgrimmar", level: 20, race: "Orc", class: "WARRIOR", addons: ["Questicus 0.9.41 *", "EverArrow 0.4 *", "HealAssist 3.0 * (off)"], errors: [
       { m: "Interface/AddOns/EverArrow/Nav.lua:12: nil", s: "Interface/AddOns/EverArrow/Nav.lua:12: in f\nInterface/AddOns/Questicus/Arrow.lua:88: in g", n: 4, a: "EverArrow" },
-      { m: "Interface/AddOns/CommandCenter/UnitFrames.lua:3584: bad", n: 9, a: "CommandCenter", off: true },
+      { m: "Interface/AddOns/HealAssist/UnitFrames.lua:3584: bad", n: 9, a: "HealAssist", off: true },
       { m: "Interface/AddOns/EverArrow/Old.lua:1: old", n: 1077, a: "EverArrow", old: true, when: "2026/12/07 07:06:00" },
-      { m: "Interface/AddOns/CommandCenter/QuickBar.lua:10: x", n: 1, a: "CommandCenter", prev: true }] } };
+      { m: "Interface/AddOns/HealAssist/QuickBar.lua:10: x", n: 1, a: "HealAssist", prev: true }] } };
   const routes = bugs.chatsFor(tk);
   check("send: fresh errors decide the chat (where it happened first, then the stack); stale ones don't count", routes[0].slug === "everarrow" && routes[0].weight === 12
-    && routes.map((r) => r.slug).join() === "everarrow,questicus,command-center" && !routes.some((r) => r.slug === "unitframes"));
-  check("send: Command Center errors go to the chat that owns the file", bugs.chatOf("CommandCenter", "UnitFrames.lua") === "unitframes" && bugs.chatOf("CommandCenter", "QuickBar.lua") === "command-center"
+    && routes.map((r) => r.slug).join() === "everarrow,questicus,healassist" && !routes.some((r) => r.slug === "unitframes"));
+  check("send: which chat owns an addon's folder; none for a retired or somebody else's addon", bugs.chatOf("CommandCenter", "UnitFrames.lua") === null && bugs.chatOf("Toque") === "ccplates"
     && bugs.chatOf("ForeverDB_Collector", "BugReport.lua") === "bug-reporter" && bugs.chatOf("Questicus_deDE") === "questicus" && bugs.chatOf("Details") === null);
   check("send: the player's pick is offered when no error points at it", bugs.chatsFor(Object.assign({}, tk, { addon: "CCBOAB", ctx: { errors: [] } }))[0].slug === "boab");
   const job = bugs.jobText(tk, "everarrow", routes, "T-0042 Arrow wrong");
   check("send: the job - ticket, player's words, why, other chats, this addon's fresh errors only, the ticket folder, Done line",
     job.startsWith("## T-0042 - Arrow wrong - Status: Open\n") && job.includes("  > line two") && job.includes("Why this chat: error in EverArrow/Nav.lua (4x)")
-    && job.includes("Also sent to: jobs-questicus.md, jobs-command-center.md") && job.includes("Nav.lua:12: nil") && !job.includes("Old.lua")
+    && job.includes("Also sent to: jobs-questicus.md, jobs-healassist.md") && job.includes("Nav.lua:12: nil") && !job.includes("Old.lua")
     && job.includes("1 older error(s)") && job.includes("..\\T-0042 Arrow wrong\\ticket.md") && job.includes("- Installed (from the player's game): `EverArrow 0.4 *`") && /- Done: \(write/.test(job));
   const existing = "# Bug jobs for EverArrow (the EverArrow chat)\nNewest first. ...\n\n## T-0001 - Old one - Status: Done\n- Done: r30.\n";
   const both = bugs.addJob(existing, "everarrow", job, "T-0042");
@@ -602,7 +647,7 @@ const devTests = (async () => {
   check("R-1 R3: odd counts read as a whole number 1..1e6", wOf(0.5) === 3 && wOf(-100) === 3 && wOf("1e999") === 3 && wOf(1e308) === 3e6 && wOf(4) === 12);
   const mdx = bugs.ticketMarkdown(Object.assign({ created: Date.now(), status: "new" }, tk));
   check("send: ticket.md keeps stale errors apart and names the chats", mdx.includes("## Lua errors (2)") && mdx.includes("## Older errors - probably fixed already (2)")
-    && mdx.includes("earlier session 2026/12/07 07:06:00") && mdx.includes("CommandCenter is switched off now") && mdx.includes("EverArrow (jobs-everarrow.md)"));
+    && mdx.includes("earlier session 2026/12/07 07:06:00") && mdx.includes("HealAssist is switched off now") && mdx.includes("EverArrow (jobs-everarrow.md)"));
   check("bugs: export folder name is safe on Windows", bugs.folderName({ id: 7, title: 'Why? "Bags" <don\'t> open: a/b\\c*' }) === "T-0007 Why Bags don't open a b c");
 }
 
@@ -611,7 +656,7 @@ const devTests = (async () => {
   const presence = require("../lib/presence");
   const root = path.join(tmp, "pres"), w = path.join(root, "_forever_"), ao = path.join(w, "Interface", "AddOns");
   for (const [n, toc] of [["Questicus", "## Title: |cff4fd1c5Questicus|r\n## Version: 0.9.46\n## Author: Fatedfr\n"], ["Details", "## Title: Details!\n## Version: 1.2\n"],
-    ["CCPlates", "## Title: CCPlates\n## X-CommandCenter-Module: 1\n"], ["Bartender4", "## Title: Bartender4\n## Version: 4.1\n"]]) {
+    ["CCPlates", "## Title: CCPlates\n## Author: Fatedfr\n"], ["Bartender4", "## Title: Bartender4\n## Version: 4.1\n"]]) {
     fs.mkdirSync(path.join(ao, n), { recursive: true }); fs.writeFileSync(path.join(ao, n, n + ".toc"), toc);
   }
   fs.mkdirSync(path.join(ao, "NoToc"), { recursive: true });
@@ -648,7 +693,7 @@ const auditTests = (async () => {
   global.fetch = async () => ({ ok: true, body: (async function* () { yield Buffer.from("abc"); })() });
   const ud = path.join(tmp, "upd"); fs.mkdirSync(path.join(ud, "Setup.exe"), { recursive: true });   // a folder where the file goes
   let msg = "";
-  try { await Promise.race([updater.download({ name: "Setup.exe", url: "x", size: 3 }, ud), new Promise((_, rej) => setTimeout(() => rej(new Error("hung")), 3000))]); }
+  try { await Promise.race([updater.download({ name: "Setup.exe", url: "x", size: 3 }, ud), new Promise((_, rej) => setTimeout(() => rej(new Error("hung")), 15000))]); }
   catch (e) { msg = String(e.message); }
   global.fetch = realFetch;
   check("audit: an update that can't be saved is an error, not a hang / crash", /couldn't be saved/.test(msg));

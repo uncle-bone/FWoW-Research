@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.46",
+    "date": "2027-01-01",
+    "lines": [
+      "New on the dashboard: DB-Builder, an optional addon. It shows what the database still lacks, leads you there and ticks each job off by itself. One click installs it, one click removes it.",
+      "Once installed it is kept up to date together with the ForeverDB addon."
+    ]
+  },
+  {
     "version": "1.0.45",
     "date": "2026-12-30",
     "lines": [

@@ -216,6 +216,8 @@ def main():
                 for k in spells or {}:
                     if num(k):
                         want.add(num(k))
+            for spells in (d.get("qspell") or {}).values():      # what quests teach
+                want.update(num(k) for k in spells or [] if num(k))
             for rows in (d.get("ieff") or {}).values():
                 for e in rows or []:
                     if isinstance(e, list) and e and num(e[0]):

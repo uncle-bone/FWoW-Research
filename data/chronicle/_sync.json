@@ -15479,8 +15479,8 @@
    "sha256": "e678ee30e25865cfdb60ab481c4b274d84d4a2d2f3ff68b9442574083986262e"
   },
   "frontend/chronicle/src/pages/Golf/courseMapData.test.ts": {
-   "bytes": 2119,
-   "sha256": "893d4abb24a53d083cb0b1fb39fd02a871b0616aae7b6b1e1c77d330442d6c09"
+   "bytes": 3496,
+   "sha256": "5c6d0b97900cdd50fcef4ac062292f490ca8a6fc3b09aa251acbdfe16792d47d"
   },
   "frontend/chronicle/src/pages/Golf/courseMapData.ts": {
    "bytes": 3827,
@@ -15559,8 +15559,8 @@
    "sha256": "a52461d0e3743a70ef533d37f08557dc98218654e0e899f00ec8b54911c11ed4"
   },
   "frontend/chronicle/src/pages/Golf/venue.ts": {
-   "bytes": 1775,
-   "sha256": "db9025c7314d7f226d7e60265dfa336632b0f6d62f9eb8a26dfb10cae19e8597"
+   "bytes": 2045,
+   "sha256": "c4e1514689027e206c2d81af14ef83911c9b68b7adf502f440055242a8a2c344"
   },
   "frontend/chronicle/src/pages/Guides/package/archive.ts": {
    "bytes": 8532,
@@ -29243,8 +29243,12 @@
    "sha256": "fc4a4202e7b3747de00692e33bbeef285429911bc210cef75c50be9c38c835b3"
   }
  },
- "last_changed_utc": "2027-01-01T17:08:02Z",
+ "last_changed_utc": "2027-01-02T15:45:09Z",
  "source": "https://github.com/Emyrk/chronicle",
- "total_bytes": 268797683,
- "upstream_commit": {}
+ "total_bytes": 268799330,
+ "upstream_commit": {
+  "date": "2027-01-02T04:44:07Z",
+  "message": "feat: add Zul'Farrak to the golf experiment (#2315)",
+  "sha": "413a4240813ff03608f5ca1dd3dbefdc88bb57c5"
+ }
 }

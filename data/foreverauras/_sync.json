@@ -7043,8 +7043,12 @@
    "sha256": "ba854e95d83b0599af85f7703c95417b2e99e7aa1968fd5996e5b117400d533d"
   }
  },
- "last_changed_utc": "2027-01-01T16:55:40Z",
+ "last_changed_utc": "2027-01-02T15:43:52Z",
  "source": "https://github.com/neroxrw/foreverauras",
  "total_bytes": 52253518,
- "upstream_commit": {}
+ "upstream_commit": {
+  "date": "2027-01-01T05:40:08Z",
+  "message": "Merge pull request #312 from neroxrw/v1.4.87",
+  "sha": "47936183563b111304771a7306e7cb36366304ab"
+ }
 }

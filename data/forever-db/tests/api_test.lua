@@ -33,6 +33,7 @@ ForeverDB = {
     b = { { n = { 61, 62 }, e = 2741, i = { 872, 5187 } }, { n = { 999 }, i = {} } } } },
   dstat = { [36] = { n = "Deadmines", runs = 4, clr = 3, t = 38.5, boss = { ["2741"] = { 4, 7.5 } } } }, enc = { [2741] = { "Rhahk'Zor", 36 } },
   hotfix = { { "2026-12-17", "Twice the herbs", { "i13468" } } },
+  qspell = { [7] = { 697 } },
   spfar = { c436 = { { 0, -8719, -2342, -8696, -2349 } } },
 }
 assert(loadfile(path))()
@@ -43,6 +44,7 @@ check("GetNPC: name, levels, rank, its rare entry", n.name == "Thuros Lightfinge
   and n.rare.respawnHint == 891 and n.rare.levels[1] == 11)
 check("unknown ids give nil", A.GetNPC(999) == nil and A.GetItem(999) == nil and A.GetQuest(999) == nil and A.GetRecipe(1) == nil)
 local q = A.GetQuest(7)
+check("GetQuest: the spells it teaches", q.teaches[1] == 697 and #q.teaches == 1)
 check("GetQuest: givers, prerequisites, flags, gaps", q.title == "Kobold Camp Cleanup" and q.givers[1] == "c197" and q.preQuestSingle[1] == 783
   and q.nextInChain == 15 and q.flags.allianceOnly and q.flags.repeatable and not q.flags.breadcrumb and q.gaps == "s")
 local d = A.GetDrops(2770)

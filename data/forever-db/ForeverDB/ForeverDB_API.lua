@@ -79,6 +79,7 @@ function API.GetQuest(id)
   local x = row("qx", id) or {}
   return { id = id, title = r[1], level = r[2], minLevel = r[3], givers = list(row("qg", id)), enders = list(row("qe", id)),
     preQuestSingle = copy(x[3]), preQuestGroup = copy(x[4]), exclusiveTo = copy(x[5]), breadcrumbFor = x[6], nextInChain = x[7],
+    teaches = list(row("qspell", id)),
     likelyClass = not x[2] and row("qclass", id) or nil, flags = API.QuestFlags(id), gaps = API.Gaps("q" .. id), secret = API.Secret("q" .. id) }
 end
 

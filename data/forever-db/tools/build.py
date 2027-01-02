@@ -188,6 +188,15 @@ def stamp(e):
     return num_of(e.get("t")) or num_of(e.get("at"))
 
 
+def with_level(row, other):
+    """a trainer's line [copper, level, skill, skill needed, spell] whose level the game didn't tell (0: known already) takes it from
+    another reading of the same line"""
+    a, b = ((v if isinstance(v, list) else cells(v, 6)) if v else [] for v in (row, other))
+    if len(a) > 1 and len(b) > 1 and not a[1] and b[1] and (a[4:5] == b[4:5] and a[4:5] not in ([], [None]) or a[0] == b[0] and a[4:5] == b[4:5]):
+        return [a[0], b[1]] + a[2:]
+    return row
+
+
 def high_water(old, new, path=()):
     """Merge two snapshots of the same recording: numbers never go down (but LOWEST), dict keys are only added, spot lists
     gain the new spots, other lists / rows and text take the newest non-empty value."""
@@ -202,6 +211,17 @@ def high_water(old, new, path=()):
     if isinstance(old, dict) and isinstance(new, dict):
         if len(path) == WHOLE.get(path[0] if path else None):   # one whole entry, the newest (so a "del" goes too)
             return new if stamp(new) >= stamp(old) else old
+        if len(path) == 2 and path[0] == "trn" and (old.get("w") or new.get("w")):      # a trainer's whole window stays one piece
+            win, lose = (new, old) if new.get("w") and (not old.get("w") or stamp(new) >= stamp(old)) else (old, new)
+            # (p: the lines whose price is the plain one although the window was read at a discount, r 6 and up)
+            was, out, low, plain = as_dict(lose.get("s")), {}, is_num(win.get("r")) and win["r"] > 5, dict(as_dict(win.get("p")))
+            sure = lambda n: is_num(lose.get("r")) and lose["r"] <= 5 or n in as_dict(lose.get("p"))
+            for n, v in as_dict(win.get("s")).items():
+                o = was.get(n)
+                if low and n not in plain and sure(n) and isinstance(v, list) and isinstance(o, list) and o and v[4:5] == o[4:5]:
+                    v, plain[n] = [o[0]] + v[1:], 1
+                out[n] = with_level(v, o)
+            return dict(win, s=out, **({"p": plain} if low and plain else {}))
         if len(path) == 2 and path[0] == "qwork":        # an average over n runs: the one over the most
             return new if num_of(new.get("n")) >= num_of(old.get("n")) else old
         out = dict(old)
@@ -554,6 +574,10 @@ def merge_recordings(recs, others=()):
             for k in ("n", "lv"):
                 if e.get(k):
                     a[k] = e[k]
+            if e.get("s"):                                       # the spells it teaches: what most players' games say, the last one of two
+                told = a.setdefault("_s", [])
+                told.append([int(v) for v in (e["s"] if isinstance(e["s"], list) else as_dict(e["s"]).values())])
+                a["s"] = max(reversed(told), key=told.count)
             for k in ("g", "e", "r", "c"):
                 for v in (e.get(k) or []):
                     a.setdefault(k, [])
@@ -738,6 +762,30 @@ def clean_froute(k, e):
     return {"i": int(e["i"]), "n": [round(float(v), 1) if j % 3 != 2 else int(v) for j, v in enumerate(n)], "t": int(e["t"])}
 
 
+def merge_window(all_, npc, e):
+    """one reading of a trainer's window joins the others: the newest line wins, but not one read at a standing where the trainer
+    takes less (r 6, honored, and up) over the plain price, and a level the game didn't tell (0: known already) is no level"""
+    lines, t, r = as_dict(e.get("s")), e.get("t") or 0, e.get("r")
+    base, sure = 1 if not isinstance(r, (int, float)) else 0 if r <= 5 else 2, as_dict(e.get("p"))
+    cur = all_.setdefault(npc, {"t": 0, "s": {}, "q": {}})
+    for n, v in lines.items():
+        v = list(v) if isinstance(v, list) else cells(v, 6)
+        while v and v[-1] is None:
+            v.pop()
+        old, was, dear = cur["s"].get(n), cur["q"].get(n), 0 if n in sure else base
+        if old is not None:
+            new = (-dear, t) >= (-was[0], was[1])
+            win, lose = (v, old) if new else (old, v)
+            v, q = with_level(win, lose), (dear, t) if new else was
+        else:
+            q = (dear, t)
+        cur["s"][n], cur["q"][n] = v, q
+    if t >= cur["t"]:
+        cur.update({k: v for k, v in e.items() if k not in ("s", "q", "w", "r", "p")}, t=t)
+    elif e.get("cls"):
+        cur.setdefault("cls", e["cls"])
+
+
 def merge_extra(recs, agg):
     """The tables only Questicus' Record.lua fills: money, skinning, fishing, flight costs, trainers,
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
@@ -886,16 +934,10 @@ def merge_extra(recs, agg):
             if cur is None or (e.get("t") or 0) >= (cur.get("t") or 0):
                 x["fcost"][int(npc)] = e
         for npc, e in as_dict(r.get("trn")).items():
-            e = as_dict(e)
-            cur = x["trn"].get(int(npc))
             # (Questicus' own reading says whose class trainer it is, and some of the collector's lines may wait at the checkup: added, not lost)
-            if cur is None:
-                x["trn"][int(npc)] = dict(e, s=dict(as_dict(e.get("s"))))
-            elif (e.get("t") or 0) >= (cur.get("t") or 0):
-                cur.update({k: v for k, v in e.items() if k != "s"}, s={**as_dict(cur.get("s")), **as_dict(e.get("s"))})
-            else:
-                cur["s"] = {**as_dict(e.get("s")), **as_dict(cur.get("s"))}
-                cur.setdefault("cls", e.get("cls"))
+            merge_window(x["trn"], int(npc), as_dict(e))
+            if as_dict(e).get("w") == 1:                     # every line of the window (R-28): for class_lists
+                merge_window(x.setdefault("trnw", {}), int(npc), as_dict(e))
         for npc, e in as_dict(r.get("rback")).items():       # rares seen alive again: the shortest time anybody had
             e, a = as_dict(e), x["rback"].setdefault(int(npc), [int(as_dict(e).get("hi") or 86400), 0])
             a[0], a[1] = min(a[0], int(e.get("hi") or 86400)), a[1] + int(e.get("n") or 0)
@@ -1152,6 +1194,8 @@ def apply_extra(db, x, names=frozenset()):
                    for npc, e in x["fcost"].items()}
     db["trn"] = {npc: {str(n): (v if isinstance(v, list) else cells(v, 5))
                        for n, v in as_dict(e.get("s")).items()} for npc, e in x["trn"].items()}
+    db["_trnw"] = {npc: e["s"] for npc, e in (x.get("trnw") or {}).items()}      # whole windows: class_lists takes them
+    db["_trnr"] = {npc for npc, e in (x.get("trnw") or {}).items() if any(q[0] == 2 for q in e["q"].values())}   # read at a lower price
     # class training: every ability's cost and level per class, from class trainers players opened
     # ("Name (Rank 2)" -> [cost copper, level]); older recordings keep the state in the name: dropped
     import re
@@ -1670,7 +1714,7 @@ def build(base, agg):
     # quests never in the game (fixes.json "q<id>", e.g. 7741 "<NYI> <TXT>"): no quest row, giver, ender or chain
     nyq = {int(k[1:]) for k in (db.get("nyi") or {}) if str(k).startswith("q") and str(k)[1:].isdigit()}
     for q in nyq:
-        for t in ("quest", "qg", "qe", "qx", "qsp", "qtext", "qrw"):
+        for t in ("quest", "qg", "qe", "qx", "qsp", "qtext", "qrw", "qspell"):
             if isinstance(db.get(t), dict):
                 db[t].pop(q, None)
                 db[t].pop(str(q), None)
@@ -1832,10 +1876,18 @@ def build(base, agg):
                 lst = db[dst].setdefault(qid, [])
                 if w not in lst:
                     lst.append(w)
+        if e.get("s"):                                       # the spells it teaches, as the game's own reward window named them
+            db.setdefault("qspell", {})[qid] = [int(s) for s in e["s"]]
         for it in e.get("r", []) + e.get("c", []):
             lst = db["rew"].setdefault(int(it), [])
             if qid not in lst:
                 lst.append(qid)
+    # (the server databases' spells are Classic's: one the client doesn't have any more isn't said)
+    if db.get("spell"):
+        has = lambda s: s in db["spell"] or str(s) in db["spell"]
+        rec = {q for q, e in agg["qst"].items() if e.get("s")}
+        db["_qsrec"] = rec
+        db["qspell"] = {q: l for q, l in (db.get("qspell") or {}).items() if q in rec or all(has(s) for s in l)}
     # quest objective areas / sources seen in game (Questicus)
     db["qsp"] = {q: {m: p for m, p in maps.items() if p} for q, maps in agg["qsp"].items()}
     db["qsrc"] = {}
@@ -2035,6 +2087,89 @@ def trainer_lists(db, sla, sname):
     return seen
 
 
+def class_lists(db, sla, gone):
+    """R-28: a class trainer's window, read whole in WoW Forever, is his list: trainer[npc] = {t 0, cl, own 1, s}. Each line's spell is
+    the one its tooltip named, else the only spell of that class in the client with that name and rank (or level); a window with a line
+    that stays unclear makes no list. A level nobody was told stays 0. Of the server databases' old list only what the window doesn't name at all stays, unless
+    the client dropped it (it can be another race's). r = 6: the prices were read by somebody he gives a discount. Trainers whose window nobody read lose a spell only when both say so:
+    the client has dropped it, and a whole window of that class that goes at least that high doesn't name it.
+    -> trainers with their own list, spells taken off the others'"""
+    from features import TRAINER_CLASS, _get
+    cheap = db.pop("_trnr", None) or ()
+    windows, spells, ts = db.pop("_trnw", None) or {}, db.get("spell") or {}, db.setdefault("tspell", {})
+    trainer = db.setdefault("trainer", {})
+    spell = lambda k: _get(spells, k) or {}
+    teach = lambda k: _get(ts, k) if isinstance(_get(ts, k), dict) else {}
+    made = lambda k: str(teach(k).get("learn") or k)
+    named = lambda k: teach(k).get("n") or spell(made(k)).get("n")
+    dropped = lambda k: made(k) in gone or not spell(made(k))        # (the client was asked for every spell a trainer teaches)
+    of = {}
+    for k, rows in sla.items():
+        for r in rows or []:
+            if isinstance(r, list) and len(r) > 5 and r[5] and spell(k).get("n"):
+                for c in TRAINER_CLASS.values():
+                    if r[5] >> (c - 1) & 1:
+                        of.setdefault((c, spell(k)["n"]), set()).add(str(k))
+    keys = {}                                            # (class, spell learned) -> the trainers' own spell for it
+    for tr in trainer.values():
+        if isinstance(tr, dict) and tr.get("t") == 0:
+            for k in tr.get("s") or {}:
+                keys.setdefault((tr.get("cl"), made(k)), k)
+    read, seen, unclear = {}, {}, []
+    for npc, rows in windows.items():
+        c = TRAINER_CLASS.get(str((_get(db.get("npc") or {}, npc) or [None, None])[1] or ""))
+        if not c or not rows:
+            continue
+        out = {}
+        for line, row in rows.items():
+            m = re.fullmatch(r"(.*?)(?: \((?:(Rank \d+)|Level \d+)\))?", str(line), re.S)
+            name, rank = m[1], m[2]
+            level = int(row[1] or 0) if len(row) > 1 else 0
+            if len(row) > 4 and isinstance(row[4], (int, float)):
+                hit = [str(int(row[4]))] if spell(int(row[4])).get("n") == name else []
+            else:
+                hit = [k for k in of.get((c, name), ()) if (spell(k).get("r") == rank if rank else level and spell(k).get("lvl") == level)]
+            if len(hit) != 1 or row[0] is None:
+                out = None
+                unclear.append("%s %s" % (npc, line))
+                break
+            out[hit[0]] = [int(row[0]), level or out.get(hit[0], [0, 0])[1], name]
+        if out:
+            read[npc] = (c, out)
+            seen.setdefault(c, []).append(({v[2] for v in out.values()}, max(v[1] or spell(k).get("lvl") or 0 for k, v in out.items())))
+    levels = {(c, k): v[1] for c, out in read.values() for k, v in out.items() if v[1]}
+    for npc, (c, out) in read.items():
+        key = npc if npc in trainer else str(npc) if str(npc) in trainer else npc
+        tr = trainer.setdefault(key, {"t": 0, "cl": c, "s": {}})
+        if tr.get("t") != 0:
+            continue
+        names = {v[2] for v in out.values()}
+        old = {made(k): k for k in tr.get("s") or {}}
+        lst = {k: row for k, row in (tr.get("s") or {}).items() if named(k) not in names and spell(made(k)).get("n") not in names and not dropped(k)}
+        for k, (cost, level, name) in out.items():
+            sp = old.get(k) or keys.get((c, k)) or k
+            if not teach(sp):
+                ts[int(sp)] = {"n": name, "learn": int(k)}
+            elif teach(sp).get("n") != name:             # (Forever renamed it)
+                teach(sp)["n"] = name
+            was = (tr.get("s") or {}).get(sp)
+            lst[sp] = [cost, 0, 0, level or levels.get((c, k)) or (was[3] if isinstance(was, list) and len(was) > 3 else 0) or 0]
+        tr.update(s=lst, cl=c, own=1, **({"r": 6} if npc in cheap else {}))
+    off = 0
+    for tr in trainer.values():
+        if not isinstance(tr, dict) or tr.get("t") != 0 or tr.get("own"):
+            continue
+        for k, row in list((tr.get("s") or {}).items()):
+            if dropped(k) and isinstance(row, list) and len(row) > 3 and row[3] and named(k) \
+                    and not any(named(k) in names for names, _ in seen.get(tr.get("cl"), ())) \
+                    and any(top >= row[3] for _, top in seen.get(tr.get("cl"), ())):
+                del tr["s"][k]
+                off += 1
+    if unclear:
+        print("class trainers' windows with an unclear line, no list made: %s" % "; ".join(unclear[:10]))
+    return len([1 for n in read if (_get(trainer, n) or {}).get("own")]), off
+
+
 def profession_spells(db):
     """the newest client decides which profession a recipe belongs to and when it turns yellow / green / grey:
     - recipes the client removed (slagone, e.g. the old Alchemy healing potions now made with First Aid) leave
@@ -2109,6 +2244,7 @@ def profession_spells(db):
             names.setdefault(r[0], []).append(i)
     spells = db.get("spell") or {}
     seen = trainer_lists(db, sla, sname)
+    print("class trainers: %d lists read in game, %d spells the client dropped taken off others" % class_lists(db, sla, gone))
     fixed = {str(k): v for k, v in (fx.get("skill") or {}).items() if isinstance(v, int) and v > 0} if fx.get("_about_skill") else {}
     wiki = {str(k): v for k, v in (fx.get("skillwiki") or {}).items() if isinstance(v, int) and v > 0} if fx.get("_about_skillwiki") else {}
     # "a player with that skill knows it already": never learnable later than that (a recorded list or a hand-set skill wins)
@@ -2747,7 +2883,7 @@ def more_tables(db, agg, recs=()):
             if q not in qx and new and q not in recorded:
                 replaced[q] = min(new, key=lambda n: (abs((db["quest"][n][1] or 0) - (db["quest"][q][1] or 0)), -n))
     for q in replaced:
-        for t in ("quest", "qg", "qe", "qtext", "qrw", "qwk"):
+        for t in ("quest", "qg", "qe", "qtext", "qrw", "qspell", "qwk"):
             (db.get(t) or {}).pop(q, None)
         for lang in (db.get("loc") or {}).values():
             for t in ("quest", "qtext"):
@@ -2783,7 +2919,7 @@ def more_tables(db, agg, recs=()):
             have = {str(q): q for q in (db.get("quest") or {})}
             gone = sorted(set(gone) | {have[q] for q in hand if q in have}, key=lambda q: int(q))
         for q in gone:
-            for t in ("quest", "qg", "qe", "qtext", "qrw", "qwk", "qx", "qsp", "qsrc", "qrep", "qnoclient"):
+            for t in ("quest", "qg", "qe", "qtext", "qrw", "qspell", "qwk", "qx", "qsp", "qsrc", "qrep", "qnoclient"):
                 (db.get(t) or {}).pop(q, None)
                 (db.get(t) or {}).pop(str(q), None)
             for lang in (db.get("loc") or {}).values():
@@ -3118,6 +3254,11 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
             row.append(None)
         row[0] = int(mask)
         n += 1
+    told = db.pop("_qsrec", None) or ()
+    for q in (fx.get("qspellOut") or {}) if fx.get("_about_qspellOut") else ():     # a spell a source has wrong: {quest: that spell}
+        if int(q) not in told and (db.get("qspell") or {}).get(int(q)) == [fx["qspellOut"][q]]:
+            del db["qspell"][int(q)]
+            n += 1
     note = db.setdefault("note", {})
     for key, text in (fx.get("note") or {}).items():
         note[key] = text
